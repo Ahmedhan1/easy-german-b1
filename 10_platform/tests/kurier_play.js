@@ -29,23 +29,27 @@ async function ride(p, plan, how) {
     const box = await p.$eval('#kc', (c) => { const r = c.getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width, h: r.height }; }), cur = (await p.evaluate(() => __kurier.state())).lane;
     if (lane === cur) return; const dir = lane > cur ? 1 : -1; const y = box.y + box.h * 0.6, x0 = box.x + box.w / 2;
     await p.mouse.move(x0, y); await p.mouse.down(); await p.mouse.move(x0 + dir * 80, y, { steps: 4 }); await p.mouse.up(); } };
-  let lastK = -1, wrongs = 0;
+  let lastK = -1, wrongs = 0, ph = null; const lost = [];   // why each heart went: a door (k moved on) or a cone
   for (let n = 0; n < 4000; n++) {
-    const s = await p.evaluate(() => window.__kurier && __kurier.state()); if (!s || s.screen === 'end') break;
+    const s = await p.evaluate(() => window.__kurier && __kurier.state()); if (s && ph && s.hearts < ph.hearts) lost.push(s.k > ph.k ? 'door' : 'cone'); if (s) ph = s; if (!s || s.screen === 'end') break;
     if (s.screen === 'ride') {
       // like a player: the door decides while it is close, a cone close by is dodged, a bottle is picked up when the door is still far
       let want = null; const gateLane = s.gate != null && s.word ? (plan(s.k, s.word) ?? ART.indexOf(s.word[0])) : null;
       const cone = s.extras.find((e) => e.t === 'cone' && e.z > 0.5 && e.z < 0.85), bot = s.extras.find((e) => e.t === 'bottle' && e.z > 0.35 && e.z < 0.84);
       if (gateLane != null && (s.gate > 0.55 || !cone && !bot)) want = gateLane;
       else if (bot && (!cone || cone.lane !== bot.lane)) want = bot.lane; else if (gateLane != null) want = gateLane;
+      if (want == null) want = s.lane;   // nothing to ride for (the pause after a door): still dodge a cone in this lane
       if (cone && want === cone.lane && !(gateLane != null && s.gate > 0.7)) want = [0, 1, 2].filter((l) => l !== cone.lane).sort((x, y) => Math.abs(x - (gateLane ?? s.lane)) - Math.abs(y - (gateLane ?? s.lane)))[0];
-      if (want != null && want !== s.lane) { if (how === 'swipe' && Math.abs(want - s.lane) > 1) await tap(s.lane + Math.sign(want - s.lane)); else await tap(want); }
+      // a swipe crosses the middle lane: never swipe into a lane whose cone is about to reach the rider
+      const step = how === 'swipe' && Math.abs(want - s.lane) > 1 ? s.lane + Math.sign(want - s.lane) : want;
+      const near = s.extras.some((e) => e.t === 'cone' && e.lane === step && e.z > 0.72);
+      if (want !== s.lane && !(near && step !== want)) await tap(step);
       if (s.k !== lastK) lastK = s.k;
     }
     await p.waitForTimeout(60);
   }
   await p.waitForSelector('.kres', { timeout: 15000 });
-  return p.evaluate(() => ({ title: document.querySelector('.kres h1').textContent, stars: document.querySelectorAll('.kres .kstars i.on').length, review: [...document.querySelectorAll('.kres .kw b')].map((b) => b.textContent), stats: [...document.querySelectorAll('.kstats b')].map((b) => b.textContent), next: !!document.getElementById('knext'), win: document.querySelector('.kres').classList.contains('win') }));
+  return { lost, ...(await p.evaluate(() => ({ title: document.querySelector('.kres h1').textContent, stars: document.querySelectorAll('.kres .kstars i.on').length, review: [...document.querySelectorAll('.kres .kw b')].map((b) => b.textContent), stats: [...document.querySelectorAll('.kstats b')].map((b) => b.textContent), next: !!document.getElementById('knext'), win: document.querySelector('.kres').classList.contains('win') }))) };
 }
 const fits = (p) => p.evaluate(() => { const vw = visualViewport.width; const small = [...document.querySelectorAll('button, a, input')].filter((e) => { const r = e.getBoundingClientRect(); return r.width && r.height && r.bottom > 0 && r.right > 0 && r.top < innerHeight * 3 && (r.height < 44 && e.type !== 'checkbox') && getComputedStyle(e).visibility !== 'hidden'; }).map((e) => (e.id || e.className || e.tagName) + ':' + Math.round(e.getBoundingClientRect().height));
   return { side: document.documentElement.scrollWidth <= vw + 1 && innerWidth === Math.round(vw), small }; });
