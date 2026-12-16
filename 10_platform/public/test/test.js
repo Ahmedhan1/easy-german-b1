@@ -156,7 +156,7 @@
   // the level: DDScore.decide (score.js) – conservative, see the rules there
   function score() {
     const pct = (arr) => (arr.length ? Math.round((arr.filter((x) => x.ok).length / arr.length) * 100) : null);
-    const D = DDScore.decide({ g: S.g, r: S.r, h: S.hNoAudio ? [] : S.h, writing: { text: S.w, min: S.wMin || 50, taskLevel: LV.indexOf(S.wLevel) }, books: B.books });
+    const D = DDScore.decide({ g: S.g, r: S.r, h: S.hNoAudio ? [] : S.h, writing: { text: S.w, min: S.wMin || 50, taskLevel: LV.indexOf(S.wLevel), mins: LV.map((l) => (B.writing[l] || {}).min) }, books: B.books });
     const W = D.writing || { words: 0, conns: 0, ind: 0 };
     const label = D.level < 0 ? (D.plus ? TX.a1b : TX.begin) : D.label;
     const weak = {}; S.g.filter((x) => !x.ok).forEach((x) => (weak[x.topic] = (weak[x.topic] || 0) + 1));

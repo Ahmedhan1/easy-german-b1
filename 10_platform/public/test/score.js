@@ -38,7 +38,7 @@
     return W.words >= W.min && W.conns >= 2 && W.ind >= 60;
   }
   /**
-   * @param {{ g: any[], r: any[], h: any[], writing?: { text: string, min: number, taskLevel: number }, books?: Record<string, number> }} S
+   * @param {{ g: any[], r: any[], h: any[], writing?: { text: string, min: number, taskLevel: number, mins?: number[] }, books?: Record<string, number> }} S
    *   g/r/h: answered questions { lv, ok, n (options), topic? }; a skipped question is a wrong one.
    */
   function decide(S) {
@@ -72,7 +72,10 @@
     // writing: from A2 up the text has to carry the level
     const W = S.writing ? { ...writingOf(S.writing.text, S.writing.min), min: S.writing.min, taskLevel: S.writing.taskLevel } : null;
     let capped = false;
-    if (lvl >= 1 && !writingConfirms(lvl, W)) { lvl--; plus = true; capped = true; }   // one step: writing is one skill of four
+    // a task above the level being confirmed (the routing climbed on lucky guesses) is measured against that level's own
+    // length: a 56-word A2 email written for a B1 task (80 words) still carries A2, never more (taskLevel ≥ i stays)
+    const mins = S.writing && S.writing.mins, Wat = (i) => (W && mins && W.taskLevel > i && mins[i] && mins[i] < W.min ? { ...writingOf(S.writing.text, mins[i]), min: mins[i], taskLevel: W.taskLevel } : W);
+    if (lvl >= 1 && !writingConfirms(lvl, Wat(lvl))) { lvl--; plus = true; capped = true; }   // one step: writing is one skill of four
     if (capped) why.push("writing does not yet carry the level");
     const overall = lvl < 0 ? "A1" : LV[lvl];
     const label = lvl < 0 ? (plus ? "A1 (Einstieg)" : "unter A1") : overall + (plus ? "+" : "");

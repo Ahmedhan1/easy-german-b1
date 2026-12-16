@@ -39,6 +39,14 @@ const run = (g, r, h, writing) => SC.decide({ g, r, h, writing });
   ok('B1 answers without any writing: A2+', D.label === 'A2+', D.label);
   D = run(...B1ok(), good(1, 50));
   ok('a text written for an A2 task cannot confirm B1: A2+', D.label === 'A2+', D.label);
+  // the routing climbed to B1 on lucky guesses, so the writing task was B1 (80 words): a good 56-word A2 email still carries
+  // A2 (measured against the A2 length, 50), but can never carry B1 (CI run 49800005923 gave A1+ here before the fix)
+  const A2mail = 'Liebe Mona, am Samstag war ich auf der Hochzeit von meinem Cousin. Viele Leute waren da, weil die Familie sehr groß ist. Wir haben getanzt und viel gegessen, aber die Musik war zu laut. Trotzdem war es ein schöner Abend und ich bin erst um drei Uhr nach Hause gekommen. Wie war dein Wochenende? Viele Grüße';
+  const A2ok = () => [[...items('A1', 6, 6), ...items('A2', 6, 6), ...items('B1', 3, 9)], items('A2', 4, 4, 2), items('A2', 4, 4)];
+  D = run(...A2ok(), { text: A2mail, min: 80, taskLevel: 2, mins: [30, 50, 80, 120] });
+  ok('A2 answers, a 56-word A2 email written for the B1 task (routing climbed): A2 or A2+, not A1+', /^A2\+?$/.test(D.label), D.label + ' ' + D.why.join(' | '));
+  D = run([...items('A1', 3, 3), ...items('A2', 3, 3), ...items('B1', 8, 9)], items('B1', 4, 4), items('B1', 4, 4), { text: A2mail, min: 80, taskLevel: 2, mins: [30, 50, 80, 120] });
+  ok('…the same 56-word text cannot carry B1 (B1 keeps its own 80 words): A2+', D.label === 'A2+', D.label);
   // the floor: B1 answered well, but A2 badly → no B1
   D = run([...items('A1', 3, 3), ...items('A2', 1, 3), ...items('B1', 8, 9)], items('B1', 4, 4), items('B1', 4, 4), good(2, 80));
   ok('B1 answered well but A2 only 1/3: not B1 (A1 at most)', D.level <= 0, D.label);
