@@ -46,7 +46,8 @@ python3 tools/stamp_assets.py                                                   
 
 ## Next exact steps
 
-0. Update `tests/live_smoke.js` (learn/*.json are subscribers-only; voice.json format).
+0. Done: `tests/live_smoke.js` updated (98c312d4). Books CSP fix waits for a deploy (owner's go).
+   Audits: `DAILY_READING_AUDIT.md` (close G1, G6, G4, then G8, each test-first) and `COMMUNITY_PLAN.md` (C0–C7).
 1. M2 (my words is mostly done in M1): flash-card polish, collections.
 2. M3 rest: automatic briefs from Wikipedia/Wikinews once A3 is decided (source registry, licence fields filled from the API).
 3. M4 images, M5 knowledge centre, M6–M7 community, M8 rewards, M9 analytics and the regression.

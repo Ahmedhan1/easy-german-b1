@@ -41,8 +41,10 @@ Production checks after the deploy, read-only, as a visitor (from the session, n
 - Release checks (scratch `live_new.sh`): 29/29 – test/score.js, test.js, bank.js, app/learn.js, app/reading.js,
   admin/reading.js, admin/index.html byte-identical to `git show fb3c68c0:10_platform/public/…`; placement fix and mastery
   helper live; every `/api/me*` and `/api/admin/*` route of this release gives a visitor exactly 401 `{ok:false}`.
-- `tests/live_smoke.js`: OUT OF DATE – expects `learn/*.json` to be public (they are subscribers-only: 403, correct) and
-  crashes on the current voice.json format. To be updated.
+- `tests/live_smoke.js` (updated in 98c312d4: subscribers-only learn/*.json must give a visitor exactly 403 + no-store,
+  teaser files 200 without answer keys, new voice.json kinds): 93 passed, 1 failed. The failure is real: the books CSP
+  blocks the Cloudflare Analytics beacon (console error in en/ar/de). Fixed in 98c312d4 (books worker CSP + bookshadow
+  assertion); **not live until the next CI + deploy run, which needs the owner's go**.
 - **Student and admin production tests: NOT RUN** (no test credentials; admin login needs Turnstile). The script is ready
   (`live_auth_smoke.js`, GET-only; locally 26/26 with no change in any of 42 tables).
 
@@ -50,7 +52,13 @@ Local regression on fb3c68c0 / 27e7b690 (local server, not CI): all suites liste
 
 ## Open
 
-- Update `tests/live_smoke.js`; add the authenticated smoke script to the repo once the owner provides a test account.
-- Repository privacy: prepare the change (Actions minutes on a private repo, collaborators, the dabei-deutsch mirror); owner decides.
-- Roadmap: Daily Reading automation (A3 Wikimedia contact), five articles a day, My Words, editorial images (M4),
-  community/profiles (M6–M7), gamification/rewards (M8, flags off).
+- Books CSP fix (98c312d4) waits for the next CI + deploy (owner's go).
+- Authenticated student/admin production smoke: NOT RUN; needs a dedicated test account and an admin session from the owner.
+- Repository privacy: read-only report `docs/ops/REPO_PRIVACY_REPORT.md` (Actions minutes, Cloudflare tokens, the
+  dabei-deutsch mirror's own deploy workflows and token, owner checks). Visibility unchanged; owner decides.
+- Daily Reading: audit `docs/social_reading/DAILY_READING_AUDIT.md`: gaps G1 licence allowlist, G4 vocabulary-level
+  CEFR check, G6 independent quiz check, G8 images (M4 not built); a staging-only e2e test is prepared, not run. Flags
+  enabled/auto/daily stay off in production.
+- Community: `docs/social_reading/COMMUNITY_PLAN.md`: only messages, the leaderboard, reports and XP exist; plan C0–C7
+  behind a flag that is off by default, additive tables only, rollback by the flag. Needs owner decision A6 (moderation).
+- Roadmap: Daily Reading automation (A3 Wikimedia contact), My Words, M4 images, M6–M7, M8 rewards (flags off).
