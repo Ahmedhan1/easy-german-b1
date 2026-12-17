@@ -37,9 +37,11 @@ const sec = (t) => { const [m, s] = String(t).split(':').map(Number); return m *
       ok(`${dev}: device clock 3 h ahead: the exam still has 60 minutes (server time)`, sec(clk) > 59 * 60 && sec(clk) <= 3600, clk);
       ok(`${dev}: one attempt on the server`, sql(`SELECT COUNT(*) n FROM exam_attempts WHERE user_id = ${uid} AND submitted IS NULL`)[0].n === 1);
       const total = await p.$$eval('input[type=radio]', (xs) => new Set(xs.map((x) => x.name)).size);
-      ok(`${dev}: counter starts at 0 / ${total}`, (await p.textContent('#exCnt')).startsWith(`0 / ${total}`), await p.textContent('#exCnt'));
+      // the «n / N» part is wrapped in a left-to-right isolate (U+2066 … U+2069) so it does not turn into «N / n» on Arabic screens
+      const cntT = async () => (await p.textContent('#exCnt')) || '', plain = (t) => t.replace(/[\u2066-\u2069]/g, '');
+      { const t = await cntT(); ok(`${dev}: counter starts at 0 / ${total}, kept left to right`, plain(t).startsWith(`0 / ${total}`) && t.startsWith(`\u20660 / ${total}\u2069`), JSON.stringify(t)); }
       await p.check('input[name="g0"][value="0"]'); await p.check('input[name="r0"][value="1"]');
-      ok(`${dev}: counter follows the answers`, (await p.textContent('#exCnt')).startsWith(`2 / ${total}`), await p.textContent('#exCnt'));
+      { const t = await cntT(); ok(`${dev}: counter follows the answers`, plain(t).startsWith(`2 / ${total}`) && t.startsWith(`\u2066`), JSON.stringify(t)); }
       // far down the page (Teil 5) the clock and the counter are still in view
       await p.click('[data-teil="5"]'); await p.waitForTimeout(900);
       // visible = the topmost element in the middle of the bar belongs to the bar (not covered by the app menu)
