@@ -97,6 +97,7 @@ jobs:
           cp "$OUT/wrangler.site.toml" live/10_platform/wrangler.toml
           cp 05_digital/scale/wrangler.standby.toml live/05_digital/scale/wrangler.standby.toml
           { printf '/*\n  X-Robots-Tag: noindex, nofollow\n\n'; cat live/10_platform/public/_headers 2>/dev/null; } > "$OUT/h" && mv "$OUT/h" live/10_platform/public/_headers
+          printf 'User-agent: *\nDisallow: /\n' > live/10_platform/public/robots.txt   # _headers does not reach responses of _worker.js, robots.txt is a plain file
       - name: Standby website (Pages project dabei-standby)
         if: steps.p.outputs.standby == 'true'
         working-directory: live/10_platform
@@ -123,7 +124,7 @@ jobs:
           node 12_ops/dr/dr.mjs verify
           site=$(python3 -c "import json; print(json.load(open('$OUT/ids.json'))['site'])"); sleep 20; bad=0
           for p in / /app/ /api/config; do c=$(curl -s -o /dev/null -w '%{http_code}' "$site$p"); echo "standby $p → $c"; echo "- standby $p → $c" >> "$GITHUB_STEP_SUMMARY"; [ "$c" = 200 ] || bad=1; done
-          r=$(curl -sI "$site/" | grep -i '^x-robots-tag' || true); echo "noindex header: ${r:-missing}"; [ -n "$r" ] || bad=1
+          rb=$(curl -s "$site/robots.txt"); echo "robots.txt: $(echo "$rb" | tr '\n' ' ')"; echo "$rb" | grep -qx 'Disallow: /' || bad=1
           exit $bad
       - name: Clean up
         if: always()
