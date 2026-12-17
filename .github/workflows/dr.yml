@@ -1,0 +1,130 @@
+# Disaster recovery to the backup Cloudflare account (docs/ops/DR_RUNBOOK.md, tool 12_ops/dr/dr.mjs).
+# Every day: database dump + licences (+ book files weekly) into the private bucket dabei-dr of the backup account,
+# uploads mirrored file by file into its dabei-uploads. Sundays (or «standby» when run by hand): the standby copy of the
+# website and the books on the backup account is refreshed from the live commit and its database restored from the
+# dump, then checked. Reads production only; writes only to the backup account. This repository is public: the logs
+# carry counts and names, never data or tokens.
+name: Disaster recovery (backup account)
+on:
+  schedule:
+    - cron: "23 1 * * *"   # daily 01:23 UTC; takes effect once this file is on the default branch
+  push:   # only so that GitHub registers this workflow for «Run workflow» on this branch; the job never runs on a push
+    paths: [".github/workflows/dr.yml"]
+  workflow_dispatch:
+    inputs:
+      standby:
+        description: "Also refresh the standby site/books and restore its database now"
+        type: boolean
+        default: true
+      books:
+        description: "Also copy the book files (KV BOOKS) today"
+        type: boolean
+        default: false
+      force_restore:
+        description: "Restore the database even above the free daily write limit (emergency only)"
+        type: boolean
+        default: false
+permissions: { contents: read }
+concurrency: { group: dr-backup, cancel-in-progress: false }
+env:
+  OUT: ${{ github.workspace }}/out/dr
+jobs:
+  dr:
+    if: github.repository == 'ahmedhan1/easy-german-b1' && github.event_name != 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      # main carries only this file (GitHub runs schedules from the default branch only); the tool lives on the working branch
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+        with: { ref: "${{ github.event_name == 'schedule' && 'claude/peaceful-hopper-z1wh4p' || github.ref }}" }
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020  # v4
+        with: { node-version: "20" }
+      - name: Secrets present (names only)
+        env: { A: "${{ secrets.CF_BACKUP_API_TOKEN }}", B: "${{ secrets.CF_BACKUP_ACCOUNT_ID }}", C: "${{ secrets.CLOUDFLARE_API_TOKEN }}" }
+        run: |
+          miss=""; [ -n "$A" ] || miss="$miss CF_BACKUP_API_TOKEN"; [ -n "$B" ] || miss="$miss CF_BACKUP_ACCOUNT_ID"; [ -n "$C" ] || miss="$miss CLOUDFLARE_API_TOKEN"
+          [ -z "$miss" ] || { echo "::error::missing repository secrets:$miss"; exit 1; }
+          echo "all three secrets are set"
+      - name: Plan
+        id: p
+        run: |
+          sb=false; bk=false; [ "$(date -u +%u)" = 7 ] && { sb=true; bk=true; }
+          [ "${{ github.event_name }}" = workflow_dispatch ] && { sb=${{ inputs.standby }}; [ "${{ inputs.books }}" = true ] && bk=true; }
+          echo "standby=$sb" >> "$GITHUB_OUTPUT"; echo "books=$bk" >> "$GITHUB_OUTPUT"; echo "standby=$sb books=$bk"
+      - name: Token check (permissions only)
+        env: { CLOUDFLARE_API_TOKEN: "${{ secrets.CLOUDFLARE_API_TOKEN }}", BK_TOKEN: "${{ secrets.CF_BACKUP_API_TOKEN }}", BK_ACCOUNT: "${{ secrets.CF_BACKUP_ACCOUNT_ID }}" }
+        run: node 12_ops/dr/dr.mjs check
+      - name: Backup account resources (created once)
+        env: { CLOUDFLARE_API_TOKEN: "${{ secrets.CLOUDFLARE_API_TOKEN }}", BK_TOKEN: "${{ secrets.CF_BACKUP_API_TOKEN }}", BK_ACCOUNT: "${{ secrets.CF_BACKUP_ACCOUNT_ID }}" }
+        run: node 12_ops/dr/dr.mjs ensure
+      - name: Backup (database, licences, uploads)
+        env: { CLOUDFLARE_API_TOKEN: "${{ secrets.CLOUDFLARE_API_TOKEN }}", BK_TOKEN: "${{ secrets.CF_BACKUP_API_TOKEN }}", BK_ACCOUNT: "${{ secrets.CF_BACKUP_ACCOUNT_ID }}" }
+        run: node 12_ops/dr/dr.mjs backup ${{ steps.p.outputs.books == 'true' && '--books' || '' }}
+
+      # ---------------- standby (Sundays, or by hand)
+      - name: Standby KV (changed keys only, within the free write limit)
+        if: steps.p.outputs.standby == 'true'
+        env: { BK_TOKEN: "${{ secrets.CF_BACKUP_API_TOKEN }}", BK_ACCOUNT: "${{ secrets.CF_BACKUP_ACCOUNT_ID }}" }
+        run: node 12_ops/dr/dr.mjs mirror-kv --cap 900
+      - name: Standby database restore
+        if: steps.p.outputs.standby == 'true'
+        env: { BK_TOKEN: "${{ secrets.CF_BACKUP_API_TOKEN }}", BK_ACCOUNT: "${{ secrets.CF_BACKUP_ACCOUNT_ID }}", CLOUDFLARE_API_TOKEN: "${{ secrets.CF_BACKUP_API_TOKEN }}", CLOUDFLARE_ACCOUNT_ID: "${{ secrets.CF_BACKUP_ACCOUNT_ID }}" }
+        run: |
+          node 12_ops/dr/dr.mjs restore-prep ${{ inputs.force_restore && '--force' || '' }}
+          if [ -f "$OUT/restore.skip" ]; then echo "restore skipped (row limit)"; exit 0; fi
+          npx --yes wrangler@4 d1 execute dabei --remote --file "$OUT/restore.sql" -c "$OUT/wrangler.d1.toml" -y > "$OUT/restore.log" 2>&1 || { tail -5 "$OUT/restore.log" | grep -v INSERT; exit 1; }
+          grep -E "Executed|rows|✅|🌀" "$OUT/restore.log" | grep -v INSERT | tail -3 || true
+          rm -f "$OUT/restore.sql"
+      - name: Live commit of production
+        if: steps.p.outputs.standby == 'true'
+        id: live
+        env: { T: "${{ secrets.CLOUDFLARE_API_TOKEN }}" }
+        run: |
+          sha=$(curl -s -H "Authorization: Bearer $T" "https://api.cloudflare.com/client/v4/accounts/4679bb21f13d7a85e83c68ea96972c34/pages/projects/dabeideutsch" | python3 -c "import json,sys; print(json.load(sys.stdin)['result']['canonical_deployment']['deployment_trigger']['metadata']['commit_hash'])")
+          [ ${#sha} = 40 ] || { echo "::error::cannot read the live commit"; exit 1; }
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"; echo "live commit: $sha" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+        if: steps.p.outputs.standby == 'true'
+        with: { ref: "${{ steps.live.outputs.sha }}", path: live }
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5
+        if: steps.p.outputs.standby == 'true'
+        with: { python-version: "3.12" }
+      - name: Standby configs (backup account resources, no custom domains, not indexed)
+        if: steps.p.outputs.standby == 'true'
+        env: { BK_TOKEN: "${{ secrets.CF_BACKUP_API_TOKEN }}", BK_ACCOUNT: "${{ secrets.CF_BACKUP_ACCOUNT_ID }}" }
+        run: |
+          node 12_ops/dr/dr.mjs config
+          cp "$OUT/wrangler.site.toml" live/10_platform/wrangler.toml
+          cp 05_digital/scale/wrangler.standby.toml live/05_digital/scale/wrangler.standby.toml
+          { printf '/*\n  X-Robots-Tag: noindex, nofollow\n\n'; cat live/10_platform/public/_headers 2>/dev/null; } > "$OUT/h" && mv "$OUT/h" live/10_platform/public/_headers
+      - name: Standby website (Pages project dabei-standby)
+        if: steps.p.outputs.standby == 'true'
+        working-directory: live/10_platform
+        env: { CLOUDFLARE_API_TOKEN: "${{ secrets.CF_BACKUP_API_TOKEN }}", CLOUDFLARE_ACCOUNT_ID: "${{ secrets.CF_BACKUP_ACCOUNT_ID }}" }
+        run: |
+          npx --yes wrangler@4 pages secret list --project-name dabei-standby 2>/dev/null | grep -q "SECRET" || { openssl rand -hex 32 | npx --yes wrangler@4 pages secret put SECRET --project-name dabei-standby >/dev/null && echo "standby SECRET set (new random value, never shown)"; }
+          npx --yes wrangler@4 pages deploy --project-name dabei-standby --branch main --commit-hash "${{ steps.live.outputs.sha }}" --commit-dirty=true 2>&1 | grep -vi "token" | tail -4
+      - name: Standby books (Worker dabei-books-standby on workers.dev)
+        if: steps.p.outputs.standby == 'true'
+        continue-on-error: true   # the workers.dev subdomain of a new account must be chosen once in the dashboard
+        working-directory: live/05_digital/scale
+        env: { PRIMARY: "${{ secrets.CLOUDFLARE_API_TOKEN }}", CLOUDFLARE_API_TOKEN: "${{ secrets.CF_BACKUP_API_TOKEN }}", CLOUDFLARE_ACCOUNT_ID: "${{ secrets.CF_BACKUP_ACCOUNT_ID }}" }
+        run: |
+          pip install -q requests
+          CLOUDFLARE_API_TOKEN="$PRIMARY" CLOUDFLARE_ACCOUNT_ID=4679bb21f13d7a85e83c68ea96972c34 python stage_from_kv.py | tail -2
+          npx --yes wrangler@4 deploy -c wrangler.standby.toml 2>&1 | grep -E "Uploaded|Deployed|workers.dev|Version ID|ERROR|error" | grep -vi token | head -8
+          have=$(npx --yes wrangler@4 secret list --name dabei-books-standby 2>/dev/null || true)
+          for s in SECRET ADMIN_PASSWORD; do echo "$have" | grep -q "\"$s\"" || { openssl rand -hex 32 | npx --yes wrangler@4 secret put "$s" --name dabei-books-standby >/dev/null && echo "standby books $s set (new random value, never shown)"; }; done
+          rm -rf dist
+      - name: Standby checks (database = dump, uploads complete, pages answer)
+        if: steps.p.outputs.standby == 'true'
+        env: { BK_TOKEN: "${{ secrets.CF_BACKUP_API_TOKEN }}", BK_ACCOUNT: "${{ secrets.CF_BACKUP_ACCOUNT_ID }}" }
+        run: |
+          node 12_ops/dr/dr.mjs verify
+          site=$(python3 -c "import json; print(json.load(open('$OUT/ids.json'))['site'])"); sleep 20; bad=0
+          for p in / /app/ /api/config; do c=$(curl -s -o /dev/null -w '%{http_code}' "$site$p"); echo "standby $p → $c"; echo "- standby $p → $c" >> "$GITHUB_STEP_SUMMARY"; [ "$c" = 200 ] || bad=1; done
+          r=$(curl -sI "$site/" | grep -i '^x-robots-tag' || true); echo "noindex header: ${r:-missing}"; [ -n "$r" ] || bad=1
+          exit $bad
+      - name: Clean up
+        if: always()
+        run: rm -rf "$OUT" live
