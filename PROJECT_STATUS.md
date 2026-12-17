@@ -1,5 +1,17 @@
 # Project status (2026-12-16, UTC)
 
+## Handover 2026-12-17 (work in flight)
+
+- **Deploy run 50011894204** (commit 9371b5fa: audit fixes, exam duplicates replaced): checks were running at handover. `deploy.yml` verifies the live site itself and **rolls back automatically** if verification fails. Check the result in Actions → «Check and deploy». It is not verified live by me.
+- **Disaster recovery** (`docs/ops/DR_RUNBOOK.md`):
+  - Run 1 failed on my KV check (fixed); run 2 failed on the book-files size (fixed: dumps in 48 MB parts).
+  - **Run 3 (50019208848, commit e5084193)** was running at handover. Its result is not known to me.
+  - If it fails: open the log, fix `12_ops/dr/dr.mjs`, then run «Disaster recovery (backup account)» again from the branch with standby ✔ and books ✔.
+  - Already created on the backup account: buckets `dabei-dr` and `dabei-uploads`, D1 `dabei`, KV `dabei-LIC` / `dabei-BOOKS`, Pages `dabei-standby` (https://dabei-standby.pages.dev).
+  - The production database dump worked (35 tables, 415 rows), and so did the licences (101 keys).
+- **Daily DR schedule needs owner approval:** GitHub runs schedules only from `main`, so `.github/workflows/dr.yml` must be pushed to `main` (that file only). Until then, DR runs only by hand.
+- **House of Jobs:** waiting for the owner's answer (build it on the job-German section: call center, hotel, nursing, logistics).
+
 ## Production release
 
 | | |
