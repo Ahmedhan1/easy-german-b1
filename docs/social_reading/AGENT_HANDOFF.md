@@ -57,3 +57,8 @@ python3 tools/stamp_assets.py                                                   
 
 See `RISKS_AND_APPROVALS.md` (A1–A10). Do not deploy, migrate production, turn the flags on in production, or add rewards
 that touch packages without the owner.
+
+## 2026-12-17 – external audit AR-1
+Fixes 8245f8c9 + ce10f01b, see docs/transformation/AUDIT_AR_1_RESPONSE.md. New tests: tests/hw_integrity.js,
+tests/booking_atomic.js (full_check), tests/migrations_replay.mjs (fast gate). Interview tests tick `#ivAI` where uploads
+are expected. Exam-repeat patch is kept outside the repo until it is private.

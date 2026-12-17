@@ -56,9 +56,16 @@ Global Transformation Pack, step 01 (`docs/transformation/GT_PHASE_REPORT_01.md`
 interrupt button (0e9c4a9c); game fixes, background pause and readable door signs (adbcb537); Arabic counters in games
 and app (30e061d5 + this step). Local evidence only. Production unchanged (fb3c68c0).
 
+External Arabic audit (18 findings), response in `docs/transformation/AUDIT_AR_1_RESPONSE.md` (8245f8c9, ce10f01b):
+homework upload ownership + points after insert, atomic session booking, interview feedback opt-in (per-account
+choices, «n of N assessed»), Kurier colour key order, real voice check in lod_play, roles.js restore in finally,
+migrations replay check in the fast gate. Duplicate periodic-test items: patch ready outside the repo (paid content,
+public repo). Local evidence only; not deployed.
+
 ## Open
 
-- Books CSP fix (98c312d4) and the transformation step 01 changes wait for the next CI + deploy (owner's go).
+- CI + deploy of 56e2998d (run 49981218125, approved) in progress; the audit fixes after it need another approved deploy.
+- Audit owner decisions: repository privacy, interview recording retention (R2 lifecycle + privacy.html), Train to Hire «C1» wording.
 - Authenticated student/admin production smoke: NOT RUN; needs a dedicated test account and an admin session from the owner.
 - Repository privacy: read-only report `docs/ops/REPO_PRIVACY_REPORT.md` (Actions minutes, Cloudflare tokens, the
   dabei-deutsch mirror's own deploy workflows and token, owner checks). Visibility unchanged; owner decides.
