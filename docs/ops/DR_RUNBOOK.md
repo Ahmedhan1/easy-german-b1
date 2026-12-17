@@ -17,7 +17,7 @@ Secrets (set by the owner, never seen by anyone else): `CF_BACKUP_API_TOKEN`, `C
 | Sundays (or «standby») | KV copied into the standby namespaces `dabei-LIC` / `dabei-BOOKS` (changed keys only, ≤ 900 writes a run) | KV |
 | Sundays (or «standby») | Standby database emptied and restored from the latest dump | D1 `dabei` |
 | Sundays (or «standby») | Standby website (live commit) on Pages `dabei-standby`, standby books Worker `dabei-books-standby` | Pages / Workers |
-| Sundays (or «standby») | **Drill:** every table's row count equals the dump, uploads complete, `/`, `/app/`, `/api/config` answer 200, `noindex` header present | – |
+| Sundays (or «standby») | **Drill:** every table's row count equals the dump, uploads complete, `/`, `/app/`, `/api/config` answer 200, robots.txt blocks search engines (`Disallow: /`) | – |
 
 The standby books Worker needs a workers.dev name on the backup account; the workflow creates one (`dabei-standby`, or that name with a short random suffix if it is taken). The standby URL is printed in the run summary («Standby»).
 
