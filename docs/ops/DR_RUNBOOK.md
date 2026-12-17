@@ -9,8 +9,8 @@ Secrets (set by the owner, never seen by anyone else): `CF_BACKUP_API_TOKEN`, `C
 | When | What | Where (backup account) |
 |---|---|---|
 | Every day 01:23 UTC | D1 database dump (gzip) | bucket `dabei-dr`: `daily/<date>/d1.sql.gz`, `latest/d1.sql.gz` |
-| Every day | KV licences (`LIC`) | `daily/<date>/kv-LIC.json.gz`, `latest/…` |
-| Sundays (or «books») | KV book files (`BOOKS`) | `daily/<date>/kv-BOOKS.json.gz`, `latest/…` |
+| Every day | KV licences (`LIC`), JSON lines in gzip parts of about 48 MB | `daily/<date>/kv-LIC/part-*.jsonl.gz` + `kv-LIC.parts.json`, same under `latest/` |
+| Sundays (or «books») | KV book files (`BOOKS`); latest only, because it is course content, not student data, and daily copies would fill the free 10 GB | `latest/kv-BOOKS/part-*.jsonl.gz` + `latest/kv-BOOKS.parts.json` |
 | Every day | Uploads (recordings, homework, PDFs, Arcade files): changed files only, **with their owner metadata** (R2 S3 API) | bucket `dabei-uploads` |
 | Every day | Index of every upload and a manifest with row counts per table | `daily/<date>/r2-index.json.gz`, `manifest.json` |
 | Every day | Daily copies older than 35 days are deleted | – |
@@ -19,7 +19,7 @@ Secrets (set by the owner, never seen by anyone else): `CF_BACKUP_API_TOKEN`, `C
 | Sundays (or «standby») | Standby website (live commit) on Pages `dabei-standby`, standby books Worker `dabei-books-standby` | Pages / Workers |
 | Sundays (or «standby») | **Drill:** every table's row count equals the dump, uploads complete, `/`, `/app/`, `/api/config` answer 200, `noindex` header present | – |
 
-The standby URL is printed in the run summary («Standby»).
+The standby books Worker needs a workers.dev name on the backup account; the workflow creates one (`dabei-standby`, or that name with a short random suffix if it is taken). The standby URL is printed in the run summary («Standby»).
 
 **Free limits respected:**
 - KV: 1,000 writes a day per account. The first fill of the book files can take a few Sundays; the summary says how many keys are left.

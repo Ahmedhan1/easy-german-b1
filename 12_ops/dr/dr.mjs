@@ -103,6 +103,10 @@ async function ensure(print = true) {
   if (!pr) { pr = (await B.post(`/accounts/${BA}/pages/projects`, { json: { name: PROJECT, production_branch: "main" } })).result; log("created Pages project", PROJECT); }
   o.site = "https://" + pr.subdomain;
   let sub = null; try { sub = (await B.get(`/accounts/${BA}/workers/subdomain`)).result.subdomain; } catch {}
+  for (let i = 0; !sub && i < 4; i++) {   // a new account has no workers.dev name yet: the standby books Worker needs one
+    const want = i ? `dabei-standby-${crypto.randomBytes(3).toString("hex")}` : "dabei-standby";
+    try { sub = (await B.put(`/accounts/${BA}/workers/subdomain`, { json: { subdomain: want } })).result.subdomain; log("created workers.dev name", sub); } catch (e) { log("workers.dev name", want, "not available:", String(e.message || e).slice(0, 120)); }
+  }
   o.books = sub ? `https://${BOOKS_WORKER}.${sub}.workers.dev` : null;
   fs.writeFileSync(path.join(OUT, "ids.json"), JSON.stringify(o, null, 2));
   if (print) { log("standby site", o.site, "| books", o.books || "(workers.dev subdomain not set yet)"); summary(`### Standby\n- site: ${o.site}\n- books: ${o.books || "workers.dev subdomain not set yet"}`); }
@@ -128,23 +132,49 @@ export function tableCounts(sql) {
   for (const m of sql.matchAll(/^CREATE TABLE (?:IF NOT EXISTS )?"?([A-Za-z0-9_]+)"?/gim)) c[m[1]] = c[m[1]] || 0;
   return c;
 }
-async function kvDump(name) {
+// KV dumps are JSON lines in gzip parts of about 48 MB: a whole namespace in one string is over the JS string limit
+const PART = 48 * 1024 * 1024;
+let S3 = null;
+const s3c = async () => S3 || (S3 = r2s3(BA, s3Keys(await tokenId(), process.env.BK_TOKEN)));
+async function bkPutBig(key, buf, ct) {
+  const w = await (await s3c()).put(DR, key, buf, { contentType: ct });
+  if (!w.ok) throw new Error(`put ${key}: HTTP ${w.status}`);
+}
+async function kvDump(name, prefixes) {
   const id = IDS.kv[name], keys = []; let cursor = null;
   do {
     const j = await P.get(`/accounts/${PA}/storage/kv/namespaces/${id}/keys?limit=1000${cursor ? "&cursor=" + encodeURIComponent(cursor) : ""}`);
     keys.push(...j.result); cursor = j.result_info && j.result_info.cursor;
   } while (cursor);
-  const out = new Array(keys.length);
-  await pool(keys.map((k, i) => async () => {
-    const r = await P.raw(`/accounts/${PA}/storage/kv/namespaces/${id}/values/${encodeURIComponent(k.name)}`);
-    if (r.status === 404) return; if (!r.ok) throw new Error(`KV ${name}: HTTP ${r.status}`);
-    out[i] = { n: k.name, v: Buffer.from(await r.arrayBuffer()).toString("base64"), ...(k.expiration ? { exp: k.expiration } : {}), ...(k.metadata ? { meta: k.metadata } : {}) };
-  }), 4);
-  return out.filter(Boolean);
+  const parts = []; let lines = [], size = 0, n = 0;
+  const flush = async () => {
+    if (!lines.length) return;
+    const b = gz(Buffer.from(lines.join("\n") + "\n")), nm = `part-${String(parts.length + 1).padStart(4, "0")}.jsonl.gz`;
+    for (const p of prefixes) await bkPutBig(`${p}/kv-${name}/${nm}`, b, "application/gzip");
+    parts.push({ name: nm, keys: lines.length, bytes: b.length }); lines = []; size = 0;
+  };
+  for (let i = 0; i < keys.length; i += 200) {
+    const batch = keys.slice(i, i + 200), out = new Array(batch.length);
+    await pool(batch.map((k, j) => async () => {
+      const r = await P.raw(`/accounts/${PA}/storage/kv/namespaces/${id}/values/${encodeURIComponent(k.name)}`);
+      if (r.status === 404) return; if (!r.ok) throw new Error(`KV ${name}: HTTP ${r.status}`);
+      out[j] = { n: k.name, v: Buffer.from(await r.arrayBuffer()).toString("base64"), ...(k.expiration ? { exp: k.expiration } : {}), ...(k.metadata ? { meta: k.metadata } : {}) };
+    }), 4);
+    for (const e of out) if (e) { const l = JSON.stringify(e); lines.push(l); size += l.length; n++; }
+    if (size >= PART) await flush();
+  }
+  await flush();
+  const idx = Buffer.from(JSON.stringify({ name, keys: n, parts }));
+  for (const p of prefixes) {
+    await bkPut(`${p}/kv-${name}.parts.json`, idx, "application/json");
+    const keep = new Set(parts.map((x) => `${p}/kv-${name}/${x.name}`));
+    for (const o of await list(B, BA, DR, `${p}/kv-${name}/`)) if (!keep.has(o.key)) await B.raw(`/accounts/${BA}/r2/buckets/${DR}/objects/${keyPath(o.key)}`, { method: "DELETE" });
+  }
+  return { keys: n, parts: parts.length, bytes: parts.reduce((a, x) => a + x.bytes, 0) };
 }
 async function mirrorR2() {
   const src = await list(P, PA, IDS.r2), dst = new Map((await list(B, BA, UP)).map((o) => [o.key, o]));
-  const s3 = r2s3(BA, s3Keys(await tokenId(), process.env.BK_TOKEN));
+  const s3 = await s3c();
   const todo = src.filter((o) => { const d = dst.get(o.key); return !d || +d.size !== +o.size || (o.etag && d.etag && String(d.etag).replace(/"/g, "") !== String(o.etag).replace(/"/g, "")); });
   let done = 0, bytes = 0, failed = 0;
   await pool(todo.map((o) => async () => {
@@ -167,11 +197,11 @@ async function backup() {
   man.sha256 = { d1: crypto.createHash("sha256").update(sql).digest("hex") };
   await bkPut(`daily/${day}/d1.sql.gz`, sqlGz, "application/gzip"); await bkPut(`latest/d1.sql.gz`, sqlGz, "application/gzip");
   log(`D1: ${Object.keys(man.tables).length} tables, ${man.counts.d1_rows} rows`);
-  const names = ["LIC", ...(flag("books") || !(await bkGet("latest/kv-BOOKS.json.gz")) ? ["BOOKS"] : [])];
+  // licences: a copy per day; book files (course content, not student data): latest only, to stay inside the free 10 GB
+  const names = ["LIC", ...(flag("books") || !(await bkGet("latest/kv-BOOKS.parts.json")) ? ["BOOKS"] : [])];
   for (const n of names) {
-    const d = await kvDump(n), b = gz(Buffer.from(JSON.stringify(d)));
-    await bkPut(`daily/${day}/kv-${n}.json.gz`, b, "application/gzip"); await bkPut(`latest/kv-${n}.json.gz`, b, "application/gzip");
-    man.counts["kv_" + n] = d.length; log(`KV ${n}: ${d.length} keys`);
+    const d = await kvDump(n, n === "LIC" ? [`daily/${day}`, "latest"] : ["latest"]);
+    man.counts["kv_" + n] = d.keys; man.bytes["kv_" + n] = d.bytes; log(`KV ${n}: ${d.keys} keys in ${d.parts} part(s)`);
   }
   const r2 = await mirrorR2();
   man.counts.r2 = r2.total; man.counts.r2_copied = r2.copied; man.bytes.r2_copied = r2.bytes;
@@ -186,35 +216,44 @@ async function backup() {
 }
 
 // ---------------- KV mirror (free plan: 1,000 KV writes a day per account → changed keys only, capped)
+export const kvHash = (e) => crypto.createHash("sha256").update(e.v + "|" + (e.exp || "") + "|" + JSON.stringify(e.meta || null)).digest("hex").slice(0, 32);
 export function kvPlan(dump, state, now = Date.now() / 1000) {
   const want = new Map(), put = [], del = [];
   for (const e of dump) {
     if (e.exp && e.exp < now + 120) continue;   // expired or about to: not worth a write
-    const h = crypto.createHash("sha256").update(e.v + "|" + (e.exp || "") + "|" + JSON.stringify(e.meta || null)).digest("hex").slice(0, 32);
+    const h = kvHash(e);
     want.set(e.n, h); if (state[e.n] !== h) put.push({ ...e, h });
   }
   for (const k of Object.keys(state)) if (!want.has(k)) del.push(k);
   return { put, del };
 }
 async function mirrorKv() {
-  need(); const I = await ids(); let cap = +opt("cap", 900); const rep = [];
+  need(); const I = await ids(); let cap = +opt("cap", 900); const rep = [], now = Date.now() / 1000;
   for (const n of ["LIC", "BOOKS"]) {   // LIC first: licences matter more than book files
-    const raw = await bkGet(`latest/kv-${n}.json.gz`); if (!raw) { rep.push(`${n}: no dump yet`); continue; }
-    const dump = JSON.parse(gunz(raw)), sk = `state/kv-${n}.json`, st = JSON.parse((await bkGet(sk)) || "{}");
-    const { put, del } = kvPlan(dump, st); let w = 0;
-    for (let i = 0; i < put.length && cap > 0; i += 100) {
-      const chunk = put.slice(i, i + Math.min(100, cap));
-      await B.put(`/accounts/${BA}/storage/kv/namespaces/${I.kv[n]}/bulk`, { json: chunk.map((e) => ({ key: e.n, value: e.v, base64: true, ...(e.exp ? { expiration: e.exp } : {}), ...(e.meta ? { metadata: e.meta } : {}) })) });
-      for (const e of chunk) st[e.n] = e.h; cap -= chunk.length; w += chunk.length;
-      await bkPut(sk, Buffer.from(JSON.stringify(st)), "application/json");
+    const pl = await bkGet(`latest/kv-${n}.parts.json`); if (!pl) { rep.push(`${n}: no dump yet`); continue; }
+    const sk = `state/kv-${n}.json`, st = JSON.parse((await bkGet(sk)) || "{}"), want = new Set();
+    let w = 0, todo = 0;
+    const save = () => bkPut(sk, Buffer.from(JSON.stringify(st)), "application/json");
+    for (const p of JSON.parse(pl).parts) {   // one part in memory at a time
+      const raw = await bkGet(`latest/kv-${n}/${p.name}`); if (!raw) throw new Error(`KV ${n}: part ${p.name} missing`);
+      const entries = gunz(raw).toString("utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l));
+      for (const e of entries) if (!(e.exp && e.exp < now + 120)) want.add(e.n);
+      const { put } = kvPlan(entries, st, now); todo += put.length;
+      for (let i = 0; i < put.length && cap > 0; i += 100) {
+        const chunk = put.slice(i, i + Math.min(100, cap));
+        await B.put(`/accounts/${BA}/storage/kv/namespaces/${I.kv[n]}/bulk`, { json: chunk.map((e) => ({ key: e.n, value: e.v, base64: true, ...(e.exp ? { expiration: e.exp } : {}), ...(e.meta ? { metadata: e.meta } : {}) })) });
+        for (const e of chunk) st[e.n] = e.h; cap -= chunk.length; w += chunk.length;
+        await save();
+      }
     }
+    const del = Object.keys(st).filter((k) => !want.has(k)); todo += del.length;
     for (let i = 0; i < del.length && cap > 0; i += 100) {
       const chunk = del.slice(i, i + Math.min(100, cap));
       await B.post(`/accounts/${BA}/storage/kv/namespaces/${I.kv[n]}/bulk/delete`, { json: chunk });
       for (const k of chunk) delete st[k]; cap -= chunk.length; w += chunk.length;
-      await bkPut(sk, Buffer.from(JSON.stringify(st)), "application/json");
+      await save();
     }
-    const left = put.length + del.length - w;
+    const left = todo - w;
     rep.push(`${n}: ${w} written, ${left} left for the next run${left ? " (free KV write limit)" : " – in step"}`);
   }
   rep.forEach((l) => log("KV mirror", l)); summary("### KV mirror\n" + rep.map((l) => "- " + l).join("\n"));
