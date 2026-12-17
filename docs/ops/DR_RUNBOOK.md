@@ -14,7 +14,7 @@ Secrets (set by the owner, never seen by anyone else): `CF_BACKUP_API_TOKEN`, `C
 | Every day | Uploads (recordings, homework, PDFs, Arcade files): changed files only, **with their owner metadata** (R2 S3 API) | bucket `dabei-uploads` |
 | Every day | Index of every upload and a manifest with row counts per table | `daily/<date>/r2-index.json.gz`, `manifest.json` |
 | Every day | Daily copies older than 35 days are deleted | – |
-| Sundays (or «standby») | KV copied into the standby namespaces `dabei-LIC` / `dabei-BOOKS` (changed keys only, ≤ 900 writes a run) | KV |
+| Sundays (or «standby») | KV copied into the standby namespaces `dabei-LIC` / `dabei-BOOKS` (changed keys only, ≤ 900 writes a day, counted across every run of the day) | KV |
 | Sundays (or «standby») | Standby database emptied and restored from the latest dump | D1 `dabei` |
 | Sundays (or «standby») | Standby website (live commit) on Pages `dabei-standby`, standby books Worker `dabei-books-standby` | Pages / Workers |
 | Sundays (or «standby») | **Drill:** every table's row count equals the dump, uploads complete, `/`, `/app/`, `/api/config` answer 200, robots.txt blocks search engines (`Disallow: /`) | – |

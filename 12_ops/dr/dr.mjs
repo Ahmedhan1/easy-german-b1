@@ -228,7 +228,10 @@ export function kvPlan(dump, state, now = Date.now() / 1000) {
   return { put, del };
 }
 async function mirrorKv() {
-  need(); const I = await ids(); let cap = +opt("cap", 900); const rep = [], now = Date.now() / 1000;
+  need(); const I = await ids(); const rep = [], now = Date.now() / 1000;
+  // the free write limit is per account per UTC day, so count the writes of every run of the day
+  const usedKey = `state/kv-writes-${day}.json`, used = JSON.parse((await bkGet(usedKey)) || '{"n":0}');
+  let cap = Math.max(0, +opt("cap", 900) - used.n); const cap0 = cap;
   for (const n of ["LIC", "BOOKS"]) {   // LIC first: licences matter more than book files
     const pl = await bkGet(`latest/kv-${n}.parts.json`); if (!pl) { rep.push(`${n}: no dump yet`); continue; }
     const sk = `state/kv-${n}.json`, st = JSON.parse((await bkGet(sk)) || "{}"), want = new Set();
@@ -256,6 +259,8 @@ async function mirrorKv() {
     const left = todo - w;
     rep.push(`${n}: ${w} written, ${left} left for the next run${left ? " (free KV write limit)" : " – in step"}`);
   }
+  used.n += cap0 - cap; await bkPut(usedKey, Buffer.from(JSON.stringify(used)), "application/json");
+  rep.push(`writes today: ${used.n} of ${+opt("cap", 900)}`);
   rep.forEach((l) => log("KV mirror", l)); summary("### KV mirror\n" + rep.map((l) => "- " + l).join("\n"));
 }
 
