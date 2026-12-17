@@ -62,7 +62,7 @@ async function check() {
   need(); const res = [];
   const t = async (label, fn) => { try { await fn(); res.push(["ok", label]); } catch (e) { res.push(["FAIL", `${label}: ${String(e.message).slice(0, 120)}`]); } };
   await t("primary: D1 read", () => P.get(`/accounts/${PA}/d1/database/${IDS.d1}`));
-  await t("primary: KV read", () => P.get(`/accounts/${PA}/storage/kv/namespaces/${IDS.kv.LIC}/keys?limit=1`));
+  await t("primary: KV read", () => P.get(`/accounts/${PA}/storage/kv/namespaces/${IDS.kv.LIC}/keys?limit=10`));
   await t("primary: R2 read", () => P.get(`/accounts/${PA}/r2/buckets/${IDS.r2}/objects?per_page=1`));
   await t("backup: account", () => B.get(`/accounts/${BA}`));
   await t("backup: token id (for R2 S3 keys)", async () => { await tokenId(); });
