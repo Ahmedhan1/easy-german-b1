@@ -27,9 +27,12 @@ window.DDInterview = (ctx) => {
   }[lang] || {});
   // the room's phase chip and the interrupt button
   Object.assign(L, {
-    ar: { phIv: "المحاوِر بيتكلّم", phYou: "دورك: اتكلّم دلوقتي", phWait: "استنّى السؤال الجاي", skip: "قاطِع وجاوب", skipX: "وقّف المحاوِر" },
-    en: { phIv: "Interviewer speaking", phYou: "Your turn: speak now", phWait: "Next question coming", skip: "Interrupt and answer", skipX: "Stop the interviewer" },
-    de: { phIv: "Die Interviewerin spricht", phYou: "Du bist dran: sprich jetzt", phWait: "Gleich kommt die nächste Frage", skip: "Unterbrechen", skipX: "Interviewer stoppen" },
+    ar: { aiC: "ابعت إجاباتي المسجّلة للتقييم الآلي", aiX: "كل إجابة بتترفع لحسابك ونصّها بيتكتب ويتقيّم بخدمات تصحيح آلي خارجية (Groq و Google Gemini). من غيرها المقابلة بتشتغل عادي وتاخد الإجابات النموذجية والنصايح بس.", scoredN: (n, t) => `اتقيّم ${n} من ${t} إجابة`, noAIoff: "إنت اخترت من غير تقييم آلي: مفيش تسجيل اتبعت.",
+      phIv: "المحاوِر بيتكلّم", phYou: "دورك: اتكلّم دلوقتي", phWait: "استنّى السؤال الجاي", skip: "قاطِع وجاوب", skipX: "وقّف المحاوِر" },
+    en: { aiC: "Send my recorded answers for automatic feedback", aiX: "Each answer is uploaded to your account, written down and assessed by external automatic grading services (Groq and Google Gemini). Without it the interview works the same and you get the model answers and tips only.", scoredN: (n, t) => `${n} of ${t} answers assessed`, noAIoff: "You chose no automatic feedback: no recording was sent.",
+      phIv: "Interviewer speaking", phYou: "Your turn: speak now", phWait: "Next question coming", skip: "Interrupt and answer", skipX: "Stop the interviewer" },
+    de: { aiC: "Meine aufgenommenen Antworten automatisch bewerten lassen", aiX: "Jede Antwort wird in dein Konto hochgeladen, verschriftlicht und von externen automatischen Bewertungsdiensten (Groq und Google Gemini) bewertet. Ohne das läuft das Gespräch genauso, du bekommst nur die Musterantworten und Tipps.", scoredN: (n, t) => `${n} von ${t} Antworten bewertet`, noAIoff: "Du hast keine automatische Bewertung gewählt: keine Aufnahme wurde gesendet.",
+      phIv: "Die Interviewerin spricht", phYou: "Du bist dran: sprich jetzt", phWait: "Gleich kommt die nächste Frage", skip: "Unterbrechen", skipX: "Interviewer stoppen" },
   }[lang] || {});
   let BANK = null;
   const bank = () => BANK || fetch("/learn/lv/paid/interview.json", { credentials: "same-origin" }).then((r) => { if (!r.ok) throw new Error(L.lock); return r.json(); }).then((b) => (BANK = b));
@@ -132,6 +135,7 @@ ${f ? "" : `<path d="M150 212 C 160 252 240 252 250 212 C 246 262 154 262 150 21
       pause: () => rec.state === "recording" && rec.pause(), resume: (more) => { max += more || 0; if (rec.state === "paused") rec.resume(); } };
   }
   async function feedback(T, q, blob) {
+    if (!aiOn()) return { off: true };   // no upload at all without the student's choice
     if (!blob || blob.size < 1500) return { skipped: true };
     const up = await fetch("/api/upload?kind=hw", { method: "POST", headers: { "Content-Type": blob.type || "audio/webm" }, body: blob }).then((r) => r.json()).catch(() => ({}));
     if (!up.key) return { error: "upload" };
@@ -140,8 +144,10 @@ ${f ? "" : `<path d="M150 212 C 160 252 240 252 250 212 C 246 262 154 262 150 21
   }
 
   // live words use the browser's speech service (Chrome: Google, Safari: Apple): only when the student turns it on
-  const LWK = "dd_iv_lw", srOK = () => !!(window.SpeechRecognition || window.webkitSpeechRecognition);
+  const LWK = "dd_iv_lw_u" + uid, AIK = "dd_iv_ai_u" + uid, srOK = () => !!(window.SpeechRecognition || window.webkitSpeechRecognition);
   const liveWords = () => { try { return srOK() && localStorage.getItem(LWK) === "1"; } catch { return false; } };
+  // sending the recordings for automatic feedback is the student's explicit choice (off until they tick it, per account)
+  const aiOn = () => { try { return localStorage.getItem(AIK) === "1"; } catch { return false; } };
   // ------------------------------------------------------------------ the room
   // A conversation, not a fixed list: after each question the interviewer listens (microphone level: DDIvLive.turns),
   // shows the student's words while they speak (browser speech recognition where it exists), notices the end of the
@@ -278,7 +284,7 @@ ${f ? "" : `<path d="M150 212 C 160 252 240 252 250 212 C 246 262 154 262 150 21
     const when = new Date(R.t0 || Date.now()).toLocaleString(lang === "ar" ? "ar-EG-u-nu-latn" : lang === "de" ? "de-DE" : "en-GB", { dateStyle: "medium", timeStyle: "short" });
     sum.innerHTML = `<div class="ivRH"><div><b class="de" dir="ltr">${esc(T.de)}</b><br><span class="muted small">${esc(T.iv.name)} · ${esc(T3(T.iv.role))}</span></div>
 <div class="small muted" dir="auto">${esc(when)} · <span dir="ltr">${mmss(R.sec || 0)}</span> · ${answers.length}/${T.q.length} ${L.q}${R.fu ? ` · ${R.fu} ${R.fu === 1 ? L.fus1 : L.fus}` : ""}</div></div>` +
-      (avg != null ? `<div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:12px"><div class="ivScore">${avg}<small style="font-size:16px">/100</small></div><div><b>${L.overall}</b><br>${esc(vd)}</div></div>` : `<p>${L.noAI}</p>`) +
+      (avg != null ? `<div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:12px"><div class="ivScore">${avg}<small style="font-size:16px">/100</small></div><div><b>${L.overall}</b><br>${esc(vd)}<br><small class="muted" id="ivScored">${L.scoredN(scored.length, answers.length)}</small></div></div>` : `<p>${res.length && res.every((r) => r && r.off) ? L.noAIoff : L.noAI}</p>`) +
       `<div class="ivNoPrint" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button type="button" class="btn gold sm" data-ivgo='${esc(JSON.stringify(["interview", T.id]))}'>${L.again}</button><button type="button" class="btn soft sm" data-ivgo='["interview"]'>${L.other}</button><button type="button" class="btn soft sm" id="ivPrint">${icon("notebook")} ${L.print}</button></div>`;
     document.getElementById("ivPrint").onclick = () => window.print();
     // competencies: [label, value shown, 0..2 (needs work / fair / good) or null, what it means]
@@ -327,11 +333,13 @@ ${r.better ? `<p><b>${L.better}:</b><br><span class="de" dir="ltr">${esc(r.bette
 <div class="card"><h3 class="mt0">${icon("user-check")} ${esc(T.iv.name)} · <span class="muted">${esc(T3(T.iv.role))}</span></h3><p class="muted">${esc(T3(T.x))}</p><p class="small muted">${L.sim}</p>
 <div style="display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap"><div class="ivPrev" id="ivPrev"></div><div style="flex:1;min-width:180px"><p class="small">${L.camX}</p>
 <button type="button" class="btn soft" id="ivCam">${icon("video")} ${L.cam}</button><p><button type="button" class="btn soft sm" id="ivNoCam" hidden>${L.noCam}</button></p><p class="small" id="ivErr" role="status" aria-live="polite" style="color:#B91C1C"></p></div></div>
+<div class="ivCk"><label><input type="checkbox" id="ivAI"${aiOn() ? " checked" : ""}> <span>${L.aiC}<br><small class="muted">${L.aiX}</small></span></label></div>
 ${srOK() ? `<div class="ivCk"><label><input type="checkbox" id="ivLW"${liveWords() ? " checked" : ""}> <span>${L.liveW}<br><small class="muted">${L.liveWX}</small></span></label></div>` : ""}
 <p><button type="button" class="btn gold" id="ivGo" disabled>${L.enter} →</button></p></div></div>`;
     style(); let media = "";
     const ok = () => { document.getElementById("ivGo").disabled = !(document.getElementById("ivDress").checked && media); };
     document.getElementById("ivDress").onchange = ok;
+    document.getElementById("ivAI").onchange = (e) => { try { localStorage.setItem(AIK, e.currentTarget.checked ? "1" : "0"); } catch {} };
     const lw = document.getElementById("ivLW"); if (lw) lw.onchange = () => { try { localStorage.setItem(LWK, lw.checked ? "1" : "0"); } catch {} };
     document.getElementById("ivCam").onclick = async (e) => {
       const err = document.getElementById("ivErr"), btn = e.currentTarget; err.textContent = "";

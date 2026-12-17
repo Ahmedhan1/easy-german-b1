@@ -874,9 +874,10 @@ async function api(req, env, ctx, p) {
     if (!(await turnstileOk(env, b.ts, ip))) return json({ ok: false, error: msg(req, "ts") }, 403);
     const phone = str(b.phone, 30).replace(/[^\d+]/g, "");
     if (str(b.name, 80).length < 2 || phone.length < 8) return json({ ok: false, error: msg(req, "contact") }, 400);
-    const upd = await env.DB.prepare("UPDATE slots SET booked = booked + 1 WHERE id = ?1 AND booked < capacity AND starts_at > ?2").bind(int(b.slot_id), now()).run();
+    // seat and booking in one transaction (see the student booking below)
+    const [upd] = await env.DB.batch([env.DB.prepare("UPDATE slots SET booked = booked + 1 WHERE id = ?1 AND booked < capacity AND starts_at > ?2").bind(int(b.slot_id), now()),
+      env.DB.prepare("INSERT INTO bookings (slot_id, created, name, phone, note) SELECT ?1,?2,?3,?4,?5 WHERE changes() = 1").bind(int(b.slot_id), now(), str(b.name, 80), phone, str(b.note, 500))]);
     if (!upd.meta.changes) return json({ ok: false, error: msg(req, "taken") }, 409);
-    await env.DB.prepare("INSERT INTO bookings (slot_id, created, name, phone, note) VALUES (?1,?2,?3,?4,?5)").bind(int(b.slot_id), now(), str(b.name, 80), phone, str(b.note, 500)).run();
     return json({ ok: true });
   }
 
@@ -2311,15 +2312,20 @@ async function studentApi(req, env, p, ctx) {
       if (wk && (!wk.open || (it && it.lock))) return json({ ok: false, error: "locked", lock: (it && it.lock) || { r: "week", w: wk.w - 1 } }, 403); }
     const text = str(b.text, 5000), key = new RegExp(`^hw/[\\w.-]+$`).test(b.audio_key || "") ? b.audio_key : null;
     if (text.length < 10 && !key) return json({ ok: false, error: Mfor(req, b).empty }, 400);
+    // a recording only from the student's own upload (the upload stores who sent it): never another student's file or a
+    // key that was never uploaded
+    if (key) { const hd = await env.UPLOADS.head(key); if (!hd || (hd.customMetadata || {}).user !== String(u.id)) return json({ ok: false, error: "audio" }, 403); }
     const due = Date.parse(enr.start) + a.due_days * 864e5, late = Date.now() > due ? 1 : 0;
-    const first = !(await DB.prepare("SELECT id FROM submissions WHERE user_id = ?1 AND assignment_id = ?2").bind(u.id, a.id).first());
     let ai = null; const s = await getSettings(env), cfg = s.ai;
     if (cfg.enabled && (await aiReady(env)) && (await aiBudget(env, cfg))) {
       ai = /** @type {Record<string, any>} */ ({});
       try { if (text.length >= 10) ai.writing = await assessWriting(env, cfg, lang(b.lang), a.task, level, text); } catch {}
       try { if (key) { const o = await env.UPLOADS.get(key); if (o) ai.speaking = await assessSpeaking(env, cfg, lang(b.lang), a.task, level, await stt(env, cfg, await o.blob(), o.httpMetadata?.contentType || "audio/webm")); } } catch {}
     }
-    await DB.prepare("INSERT INTO submissions (user_id, assignment_id, created, text, audio_key, ai, late, status) VALUES (?1,?2,?3,?4,?5,?6,?7,?8)").bind(u.id, a.id, now(), text, key, ai ? JSON.stringify(ai) : null, late, a.required === 0 ? "done" : "submitted").run();
+    const ins = /** @type {any} */ (await DB.prepare("INSERT INTO submissions (user_id, assignment_id, created, text, audio_key, ai, late, status) VALUES (?1,?2,?3,?4,?5,?6,?7,?8) RETURNING id").bind(u.id, a.id, now(), text, key, ai ? JSON.stringify(ai) : null, late, a.required === 0 ? "done" : "submitted").first());
+    // points for the first version only, decided after it is stored: of two hand-ins sent at once (a retry after a network
+    // drop) only the one with the lower id is the first
+    const first = ins && ins.id === (/** @type {any} */ (await DB.prepare("SELECT MIN(id) m FROM submissions WHERE user_id = ?1 AND assignment_id = ?2").bind(u.id, a.id).first())).m;
     if (first) { await addPoints(env, u.id, PTS.homework + (late ? 0 : PTS.ontime), "homework"); }
     return json({ ok: true, ai, points: first ? PTS.homework + (late ? 0 : PTS.ontime) : 0, model: a.model || null });
   }
@@ -2446,9 +2452,11 @@ async function studentApi(req, env, p, ctx) {
         const need = hireNeed(await hireBooked(env, u.id), await hireReady(env, u.id));
         if (need.miss.length) return json({ ok: false, error: (/** @type {Record<string, string>} */ ({ ar: `لازم تخلّص واجب ${need.miss.map((x) => x.toUpperCase()).join("، ")} الأول (كل الأجزاء + الكتابة + الرسالة الصوتية) عشان تحجز السيشن الجاية.`, en: `First finish the homework of ${need.miss.map((x) => x.toUpperCase()).join(", ")} (every part + writing + voice memo) to book the next session.`, de: `Bitte zuerst die Hausaufgaben von ${need.miss.map((x) => x.toUpperCase()).join(", ")} fertig machen (alle Teile + Schreiben + Sprachnachricht), dann kannst du die nächste Session buchen.` }))[lang(b.lang || u.lang)] || "", code: "hire_hw", miss: need.miss }, 400);
       }
-      const upd = await DB.prepare("UPDATE slots SET booked = booked + 1 WHERE id = ?1 AND kind = 'session' AND booked < capacity AND starts_at > ?2 AND (level IS NULL OR level = '' OR level = ?3 OR (level = 'HIRE' AND ?4 = 1))").bind(sid, now(), level, isHire ? 1 : 0).run();
+      // seat and booking in one transaction (batch): the booking row only if the seat was taken (changes() = 1), and a
+      // failed booking gives the seat back (audit: the counter and the bookings never drift apart)
+      const [upd] = await DB.batch([DB.prepare("UPDATE slots SET booked = booked + 1 WHERE id = ?1 AND kind = 'session' AND booked < capacity AND starts_at > ?2 AND (level IS NULL OR level = '' OR level = ?3 OR (level = 'HIRE' AND ?4 = 1))").bind(sid, now(), level, isHire ? 1 : 0),
+        DB.prepare("INSERT INTO bookings (slot_id, created, name, phone, user_id) SELECT ?1,?2,?3,?4,?5 WHERE changes() = 1").bind(sid, now(), u.name, u.phone, u.id)]);
       if (!upd.meta.changes) return json({ ok: false, error: msg(req, "taken") }, 409);
-      await DB.prepare("INSERT INTO bookings (slot_id, created, name, phone, user_id) VALUES (?1,?2,?3,?4,?5)").bind(sid, now(), u.name, u.phone, u.id).run();
       return json({ ok: true });
     }
     const Es = await entitlements(env, req, u), hireOn = (/** @type {string[]} */ (Es.sec || [])).includes("hire") ? 1 : 0;

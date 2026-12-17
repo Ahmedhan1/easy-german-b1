@@ -17,7 +17,8 @@ const ok = (c, m) => { if (c) { passes++; console.log('PASS', m); } else { fails
 (async () => {
   const b = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required', '--use-gl=swiftshader', '--enable-unsafe-swiftshader'] });
   for (const [name, opt] of [['desktop', { viewport: { width: 1366, height: 800 }, locale: 'en-US' }], ['mobile', { ...devices['Pixel 7'], locale: 'ar-EG' }]]) {
-    const c = await b.newContext(opt), p = await c.newPage(), errs = []; const TW = await require('./_toastwatch')(p);
+    const c = await b.newContext(opt); await c.addInitScript(() => { window.__vo = []; const pl = HTMLMediaElement.prototype.play; HTMLMediaElement.prototype.play = function () { if (!window.__vo.includes(this)) window.__vo.push(this); return pl.apply(this, arguments); }; });
+    const p = await c.newPage(), errs = []; const TW = await require('./_toastwatch')(p);
     p.on('pageerror', (e) => errs.push(e.message)); p.on('console', (m) => { if (m.type() === 'error' && !/^https:\/\/challenges\.cloudflare\.com\//.test((m.location() || {}).url || '') && !/Failed to load resource|play\(\)|NotAllowedError|NotSupportedError|GPU stall|WebGL/.test(m.text())) errs.push(m.text()); });
     // axe measures colours: wait until fade-ins (finite animations) are over, so a half-transparent button is not
     // measured mid-fade (TST-04); infinite background animations are left alone, at most 3 s
@@ -47,8 +48,9 @@ const ok = (c, m) => { if (c) { passes++; console.log('PASS', m); } else { fails
     // cinematic: voiced lines, captions, renderer
     await p.waitForSelector('.lsub.on .lline', { timeout: 20000 }); await p.waitForTimeout(1200); await shot('04_cine', false);
     ok(await p.evaluate(() => !document.querySelector('.lview').classList.contains('nogl')), `${name}: WebGL renderer active`);
-    const voiced = await p.evaluate(() => new Promise((res) => { const a = [...document.querySelectorAll('audio')]; res(true); }));
-    ok(voiced, `${name}: voice line playing`);
+    // the voice lines are played by a detached Audio element: watch play() and ask whether one really sounds (time moves on)
+    const voiced = await p.waitForFunction(() => (window.__vo || []).some((a) => /\.(mp3|ogg|m4a|webm|opus)(\?|$)/.test(a.src) && !a.paused && a.currentTime > 0.1 && !a.error), null, { timeout: 8000 }).then(() => true).catch(() => false);
+    ok(voiced, `${name}: voice line playing` + (voiced ? '' : ' — ' + JSON.stringify(await p.evaluate(() => (window.__vo || []).map((a) => [a.src.split('/').pop(), a.paused, +a.currentTime.toFixed(2), a.error && a.error.code])))));
     await p.click('.lskip');
     await until('.lskip'); await p.click('.lskip');   // second cinematic (gallery)
     // evidence: wrong card first (server says wrong, try 2 of 3), then the right one (half points)

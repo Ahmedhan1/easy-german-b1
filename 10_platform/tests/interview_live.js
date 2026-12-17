@@ -120,9 +120,9 @@ async function student(p, script, log) {
     await c0.close();
 
     // ---------------------------------------------------------------- A. visa interview with live words
-    const open = async (withSR, track, dev, long) => {
+    const open = async (withSR, track, dev, long, noAI) => {
       const c = await b.newContext({ ...devices[dev || 'Pixel 7'] }); await c.addCookies(cookies(P.c)); if (long) await c.addInitScript(() => { window.__long = true; });
-      await c.addInitScript(() => { try { localStorage.setItem('dd_lang', 'en'); localStorage.setItem('dd_welcome_seen', '1'); } catch {} });
+      await c.addInitScript(() => { try { localStorage.setItem('dd_lang', 'en'); localStorage.setItem('dd_welcome_seen', '1'); localStorage.setItem('dd_iv_lw', '1'); } catch {} });   // a choice left by someone else on this browser (old shared key) must not switch anything on
       await c.addInitScript(MIC, withSR);
       const p = await c.newPage(), errs = []; p.on('pageerror', (e) => errs.push(e.message)); 
       await p.goto(L + '/app/'); await appReady(p); await openTab(p, 'interview'); await p.waitForSelector(`[data-ivgo='["interview","${track}"]']`);
@@ -131,8 +131,10 @@ async function student(p, script, log) {
       ok(`${dev || 'Pixel 7'}: briefing fits the screen (no wider layout), «no camera?» only after a failure`, fit.w === fit.vv && fit.sw <= fit.vv && !fit.nocam, JSON.stringify(fit));
       const lw = await p.$('#ivLW'); ok(`${dev || 'Pixel 7'}: «show my words» offered only where the browser has speech recognition, off by default, says where the voice goes`, withSR ? !!lw && !(await lw.isChecked()) && /Google/.test(await p.$eval('#ivLW', (x) => x.closest('label').textContent)) : !lw);
       if (withSR) await p.check('#ivLW');
+      { const ai = await p.$('#ivAI'); ok(`${dev || 'Pixel 7'}: «send my answers for automatic feedback» is offered, off by default, names the outside services`, !!ai && !(await ai.isChecked()) && /Groq/.test(await p.$eval('#ivAI', (x) => x.closest('label').textContent))); }
+      if (!noAI) await p.check('#ivAI');
       await p.check('#ivDress'); await p.click('#ivCam'); await p.waitForSelector('#ivPrev video');
-      await p.click('#ivGo'); if (long) return { c, p, errs }; await p.waitForSelector('#ivHear');
+      await p.click('#ivGo'); if (long) return { c, p, errs, ups: () => p.evaluate(() => window.__up) }; await p.waitForSelector('#ivHear');
       const room = await p.evaluate(() => { const r = document.getElementById('ivRoom').getBoundingClientRect(), h = document.getElementById('ivHear').getBoundingClientRect(), vw = visualViewport.width; return { w: Math.round(r.width), vw: Math.round(vw), btns: [...document.querySelectorAll('#ivRoom button')].every((b) => { const q = b.getBoundingClientRect(); return q.left >= 0 && q.right <= vw + 1; }), hear: h.bottom <= innerHeight }; });
       ok(`${dev || 'Pixel 7'}: the room fills the screen, every button inside it`, room.w === room.vw && room.btns && room.hear, JSON.stringify(room));
       await p.click('#ivHear');
@@ -160,6 +162,7 @@ async function student(p, script, log) {
     ok('A: report header: interview, interviewer, date, duration, questions, follow-ups', /Visa|Visum/.test(repA.sum) && /Frau Schulz/.test(repA.sum) && /\d\d:\d\d/.test(repA.sum) && /6\/6/.test(repA.sum) && /1 follow-up/.test(repA.sum), repA.sum.replace(/\s+/g, ' ').slice(0, 200));
     ok('A: competency table with the AI scores and our own measures (response time, speaking time, speed, linking words, reasons, key points)', repA.rows.length >= 9 && ['Content', 'German', 'Time to answer', 'Speaking time', 'Speech rate', 'Linking words', 'Answers with a reason', 'Key points'].every((k) => repA.rows.some((r) => r.startsWith(k))), repA.rows.map((r) => r.split(' ')[0]).join());
     ok('A: full transcript: interviewer lines and the student\'s own words in order', repA.log.some((l) => /^iv/.test(l) && l.includes(F.elab)) && repA.log.some((l) => /^me/.test(l) && l.includes('Sperrkonto')) && repA.log.some((l) => /^me/.test(l) && /wiederholen/.test(l)) && repA.log.length >= 25, String(repA.log.length));
+    ok('A: the report says how many answers were assessed', /6 of 6 answers assessed/.test(await pA.$eval('#ivScored', (x) => x.textContent).catch(() => '')));
     ok('A: one card per question, printable, fits the phone', repA.cards === 6 && repA.print && repA.sx);
     { const tp = await pA.evaluate(() => ({ y: Math.round(scrollY), top: Math.round(document.getElementById('ivSum').getBoundingClientRect().top), h: innerHeight, se: document.scrollingElement.scrollTop, ae: document.activeElement && (document.activeElement.id || document.activeElement.tagName) })); ok('A: the report opens at its top', tp.y === 0 && tp.top < tp.h / 2, JSON.stringify(tp)); }
     const wpm = repA.rows.find((r) => r.startsWith('Speech rate')); ok('A: words per minute in a human range (pauses between words count as speaking)', wpm && +wpm.match(/(\d+)/)[1] >= 70 && +wpm.match(/(\d+)/)[1] <= 190, wpm);
@@ -195,7 +198,7 @@ async function student(p, script, log) {
 
     // ---------------------------------------------------------------- D. interrupting the interviewer, phases, waveform
     {
-      const D1 = await open(false, 'visum', 'Pixel 7', true), pD = D1.p;
+      const D1 = await open(false, 'visum', 'Pixel 7', true, true), pD = D1.p;   // no consent to automatic feedback
       // the opening line keeps playing (a real recording on loop) until the student interrupts it
       await pD.waitForFunction(() => window.DSpeak && !DSpeak.el.paused && DSpeak.el.currentTime > 0.2 && document.getElementById('ivSkip'), null, { timeout: 20000 });
       const ph0 = await pD.evaluate(() => ({ ph: document.getElementById('ivRoom').dataset.ph, chip: document.getElementById('ivPh').textContent, btn: document.getElementById('ivSkip').getAttribute('aria-label') }));
@@ -216,6 +219,8 @@ async function student(p, script, log) {
         return { shown: !document.getElementById('ivMt').hidden, px: n, all: c.width * c.height }; });
       ok('D: the waveform is visible and drawn while the student speaks', wv.shown && wv.px > wv.all * 0.04, JSON.stringify(wv));
       await shot(pD, 'barge_turn');
+      await pD.waitForFunction(() => document.getElementById('ivRoom').dataset.ph !== 'you', null, { timeout: 20000 }); await pD.waitForTimeout(1500);
+      ok('D: without the student\'s consent the answer is not uploaded anywhere', (await D1.ups()).length === 0, JSON.stringify(await D1.ups()));
       pD.on('dialog', (d) => d.accept()); await pD.click('#ivEnd'); await pD.waitForFunction(() => !document.getElementById('ivRoom'), null, { timeout: 10000 });
       ok('D: interview ended: no audio left playing, camera and microphone off', await pD.evaluate(() => DSpeak.el.paused && window.__S.every((s) => s.getTracks().every((t) => t.readyState === 'ended'))));
       ok('D: no script errors', D1.errs.length === 0, D1.errs.slice(0, 2).join(' | '));

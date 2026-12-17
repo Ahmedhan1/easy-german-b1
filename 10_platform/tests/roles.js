@@ -112,6 +112,7 @@ const AUDIO = Buffer.concat([Buffer.from([0x1a, 0x45, 0xdf, 0xa3]), Buffer.alloc
   // level exam: AI off → writing and speaking wait for the trainer, no certificate yet
   const S = (await get(A, '/api/admin/settings')).j; const aiWas = S.ai;
   await put(A, '/api/admin/settings', { ai: { ...aiWas, enabled: false } });
+  try {   // the AI setting is put back even when a step below throws (it used to stay off for every later test)
   for (const a of st[0].list.slice(1).filter((x) => x.required)) await post(st[0].c, '/api/me/submit', { assignment_id: a.id, text: 'Ich lerne Deutsch, weil ich in Deutschland arbeiten möchte.' });
   const exUp = await upload(st[0].c, 'hw');
   ok((await post(st[0].c, '/api/me/exam', { action: 'start' })).j?.attempt, 'student 1 starts the exam (the server keeps the clock, EX-05)');
@@ -134,7 +135,7 @@ const AUDIO = Buffer.concat([Buffer.from([0x1a, 0x45, 0xdf, 0xa3]), Buffer.alloc
   await post(st[1].c, '/api/me/exam', { action: 'start' });
   const ex2 = await post(st[1].c, '/api/me/exam', { answers: ANS, writing: '', audio_key: null });
   ok(ex2.j?.ok && !ex2.j.passed && !ex2.j.cert && ex2.j.detail.Schreiben === 0 && ex2.j.detail.Sprechen === 0, 'empty writing + no recording → not passed (used to pass on multiple choice only)');
-  await put(A, '/api/admin/settings', { ai: aiWas });
+  } finally { await put(A, '/api/admin/settings', { ai: aiWas }); }
   // stopping a trainer: their students show up for the others
   await post(A, '/api/admin/trainers', { delete: tr[1].id });
   const q1b = (await get(TC[0], '/api/admin/queue')).j; const ov = (await get(A, '/api/admin/overview')).j;
