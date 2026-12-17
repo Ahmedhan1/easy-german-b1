@@ -9,8 +9,11 @@
   - If it fails: open the log, fix `12_ops/dr/dr.mjs`, then run «Disaster recovery (backup account)» again from the branch with standby ✔ and books ✔.
   - Already created on the backup account: buckets `dabei-dr` and `dabei-uploads`, D1 `dabei`, KV `dabei-LIC` / `dabei-BOOKS`, Pages `dabei-standby` (https://dabei-standby.pages.dev).
   - The production database dump worked (35 tables, 415 rows), and so did the licences (101 keys).
-- **Daily DR schedule needs owner approval:** GitHub runs schedules only from `main`, so `.github/workflows/dr.yml` must be pushed to `main` (that file only). Until then, DR runs only by hand.
-- **House of Jobs:** waiting for the owner's answer (build it on the job-German section: call center, hotel, nursing, logistics).
+- **Queued after it: deploy run 50021496258 (commit 91a181d7)**, which also brings the new call-centre field. It starts by itself when the first run ends, with the same automatic checks and rollback.
+- **Daily DR schedule is now on `main`** (commit 627d6782, the workflow file only). It runs every day at 01:23 UTC and takes the tool from this branch. If the branch is deleted or renamed, change the `ref` in the workflow's first checkout step.
+- **House of Jobs**, built on job German:
+  - Fields: call centre / customer service (new: 3 dialogues + a system-note task), hotel, nursing, logistics, and the other existing fields.
+  - Next steps: more dialogues per field, recorded voices for the new dialogues, and a «House of Jobs» landing title, which needs the owner's wording.
 
 ## Production release
 
