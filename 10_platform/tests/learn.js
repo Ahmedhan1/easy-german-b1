@@ -28,6 +28,8 @@ const DS = (() => { const w = {}; new Function('window', 'document', 'Audio', 'f
     ok('natural voices: every reading sentence and dialogue line is recorded', !miss.length, miss.length + ' of ' + want.length + ' missing'); }
   ok('reading questions: one right answer each', R.texts.every((t) => t.q.length >= 6 && t.q.every((q) => q.t === 'rf' ? [0, 1].includes(q.a) : q.t === 'order' ? q.o.length >= 3 : q.a >= 0 && q.a < q.o.length)));
   ok('reading pictures exist', R.texts.every((t) => fs.existsSync(__dirname + '/../public/learn/img/' + t.img)));
+  { const dup = Object.entries(E.tests).flatMap(([l, ts]) => { const seen = new Map(); return ts.flatMap((t, ti) => t.items.flatMap(([q], qi) => { const k = q.trim().toLowerCase(), was = seen.get(k); if (was) return [`${l} test ${was} = test ${ti + 1} q${qi + 1}: ${q}`]; seen.set(k, `${ti + 1} q${qi + 1}`); return []; })); });
+    ok('periodic tests: no question is repeated in another test of the same level (each test checks new items)', !dup.length, dup.slice(0, 3).join(' | ')); }
   ok('exam training for every level (4 parts, official links, 2 tests)', ['A1', 'A2', 'B1', 'B2'].every((l) => E.levels[l].parts.length >= 2 && E.levels[l].official.length >= 2 && E.tests[l].length >= 3 && E.tests[l].every((t) => t.items.every((i) => i[1].length === 3 && i[2] === 0))));
   ok('writing tasks for every level, with model answers', ['A1', 'A2', 'B1', 'B2'].every((l) => W.tasks.filter((t) => t.lv === l && t.model && t.red.length && t.check.length).length >= 4));
   ok('videos: every item has words and questions', F.items.every((i) => /^[\w-]{11}$/.test(i.yt) && i.words.length && i.q.length && F.series.some((s) => s.id === i.s)));
