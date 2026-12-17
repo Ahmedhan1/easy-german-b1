@@ -16,6 +16,8 @@ AI_MOCK=1
 MAIL_MOCK=1
 E
 for f in schema.sql migrations/*.sql; do npx wrangler@4 d1 execute dabei --local --file "$f"; done   # first time only
+# 0002–0006 stop with «duplicate column» / «already exists»: expected, schema.sql already contains them.
+# tests/migrations_replay.mjs (fast check) fails if any other statement breaks or a declared table/column/index is missing.
 npx wrangler@4 pages dev --port 8788 --ip 127.0.0.1
 ```
 
