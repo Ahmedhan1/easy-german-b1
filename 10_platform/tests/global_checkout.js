@@ -69,6 +69,8 @@ if (!['localhost','127.0.0.1'].includes(new URL(baseURL).hostname)) throw Error(
     assert(!(await api(g,'shop/orders')).orders.length);
     const report=x=>api(x,'shop/transfer',{id,confirm:true});
     assert.equal((await report(g)).status,409);
+    await g.goto('/shop/orders/?id='+id+'&lang=en');await g.waitForLoadState('networkidle');
+    {const other=await g.innerText('body');assert(!other.includes('80 USD')&&!other.includes('Beneficiary')&&!(await g.$('#bankTransfer')),'another student must not see this order');}
     p.once('dialog',d=>d.accept());
     await Promise.all([p.waitForRequest(r=>r.url().startsWith('https://wa.me/')),p.click('#usdReceipt',{noWaitAfter:true})]);
     await p.goto('/shop/orders/?id='+id);await p.waitForSelector('#usdReceipt');
