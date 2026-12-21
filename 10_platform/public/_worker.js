@@ -3463,6 +3463,7 @@ function usdBank(raw) {
     return check===1 ? {bank:b.bank,beneficiary:b.beneficiary,iban,account:b.account,swift:b.swift} : null;
   } catch {return null;}
 }
+/** @param {any} o @param {any} S @param {any} cfg @param {"ar"|"en"|"de"} L */
 const pubOrder = (o, S, cfg, L) => {
   const usd = o.currency==="USD", bank = usd && ["awaiting_payment","info","rejected"].includes(o.status) ? cfg.transferBank : null;
   const items=JSON.parse(o.items || "[]").map((/** @type {any} */ item)=>item.t==="p" && item.label ?
