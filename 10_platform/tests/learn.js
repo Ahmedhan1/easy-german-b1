@@ -20,8 +20,9 @@ const DS = (() => { const w = {}; new Function('window', 'document', 'Audio', 'f
   const WORD = /[A-Za-zÄÖÜäöüßé]+(?:-[A-Za-zÄÖÜäöüßé0-9]+)*/g;
   const miss = R.texts.flatMap((t) => t.paras.join(' ').match(WORD).filter((w) => R.forms[w] == null && R.forms[w.toLowerCase()] == null));
   ok('every word of every reading text has a dictionary entry', !miss.length, miss.slice(0, 5).join(', '));
-  ok('4 reading texts per level', ['A1', 'A2', 'B1', 'B2'].every((l) => R.texts.filter((t) => t.lv === l).length >= 4));
+  ok('4 reading texts per level', ['A1', 'A2', 'B1', 'B2', 'C1'].every((l) => R.texts.filter((t) => t.lv === l).length >= 4));
   ok('listening: ≥20 dialogues per level, known speakers, 3 options per question', ['A1', 'A2', 'B1', 'B2'].every((l) => H.items.filter((d) => d.lv === l).length >= 20) && H.items.every((d) => d.lines.every(([w]) => d.who[w]) && d.q.length >= 3 && d.q.every(([, o, a]) => o.length === 3 && a >= 0 && a < 3) && d.words.length >= 5));
+  ok('listening C1: at least 12 dialogues', H.items.filter((d) => d.lv === 'C1').length >= 12);
   // 2026-12-21: only vetted videos (tools/yt_vet.py: no alcohol, LGBT topics, swearing, violence, sexual content, pork); each playlist plays its clean ids only
   ok('playlists: at least 3 per level and 20 in all, each a vetted list of videos or one video', ['A1', 'A2', 'B1', 'B2'].every((l) => F.playlists.filter((x) => x.lv === l).length >= 3) && F.playlists.length >= 20 && F.playlists.every((x) => (Array.isArray(x.vids) && x.vids.length && x.vids.every((v) => /^[\w-]{11}$/.test(v)) && !x.pl) || /^[\w-]{11}$/.test(x.yt || '')));
   { const want = [...R.texts.flatMap((t) => t.paras.flatMap((x) => DS.split(x).map((y) => DS.key('h', y)))), ...H.items.flatMap((d) => d.lines.flatMap(([w, x]) => DS.split(x).map((y) => DS.key({ A: 'f', B: 'h', N: 'h', C: 's', D: 'n' }[w], y))))];
@@ -29,8 +30,8 @@ const DS = (() => { const w = {}; new Function('window', 'document', 'Audio', 'f
     ok('natural voices: every reading sentence and dialogue line is recorded', !miss.length, miss.length + ' of ' + want.length + ' missing'); }
   ok('reading questions: one right answer each', R.texts.every((t) => t.q.length >= 6 && t.q.every((q) => q.t === 'rf' ? [0, 1].includes(q.a) : q.t === 'order' ? q.o.length >= 3 : q.a >= 0 && q.a < q.o.length)));
   ok('reading pictures exist', R.texts.every((t) => fs.existsSync(__dirname + '/../public/learn/img/' + t.img)));
-  ok('exam training for every level (4 parts, official links, 2 tests)', ['A1', 'A2', 'B1', 'B2'].every((l) => E.levels[l].parts.length >= 2 && E.levels[l].official.length >= 2 && E.tests[l].length >= 3 && E.tests[l].every((t) => t.items.every((i) => i[1].length === 3 && i[2] === 0))));
-  ok('writing tasks for every level, with model answers', ['A1', 'A2', 'B1', 'B2'].every((l) => W.tasks.filter((t) => t.lv === l && t.model && t.red.length && t.check.length).length >= 4));
+  ok('exam training for every level (4 parts, official links, 2 tests)', ['A1', 'A2', 'B1', 'B2', 'C1'].every((l) => E.levels[l].parts.length >= 2 && E.levels[l].official.length >= 2 && E.tests[l].length >= 3 && E.tests[l].every((t) => t.items.every((i) => i[1].length === 3 && i[2] === 0))));
+  ok('writing tasks for every level, with model answers', ['A1', 'A2', 'B1', 'B2', 'C1'].every((l) => W.tasks.filter((t) => t.lv === l && t.model && t.red.length && t.check.length).length >= 4));
   ok('videos: every item has words and questions', F.items.every((i) => /^[\w-]{11}$/.test(i.yt) && i.words.length && i.q.length && F.series.some((s) => s.id === i.s)));
 
   const b = await chromium.launch(), errs = [];
