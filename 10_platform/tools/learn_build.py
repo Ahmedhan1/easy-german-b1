@@ -153,7 +153,10 @@ def read_grammar(texts):
     for g in out:
         assert g.get("r") and len(g["f"]) >= 2 and len(g["x"]) >= 2 and len(g["q"]) >= 6, g["id"]
         suf = g["id"].split("-", 1)[1]
-        g["v"] = (V.get(g["id"]) or next((V[k] for k in V if k.split("-", 1)[1] == suf), []))[:2]
+        vs = list(V.get(g["id"], []))   # own videos first, then the same topic at another level
+        for k in V:
+            if k != g["id"] and k.split("-", 1)[1] == suf: vs += [v for v in V[k] if v["y"] not in {x["y"] for x in vs}]
+        g["v"] = vs[:2]
         rx = re.compile(g.pop("k", "^$"), re.I)
         g["rd"] = [t["id"] for t in texts if t.get("gram") and rx.search(t["gram"])][:6]
     return out
