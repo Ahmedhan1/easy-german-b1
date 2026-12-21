@@ -1,0 +1,116 @@
+// Local kingdom simulation. The presentation-only WebGL renderer is replaced by a frame observer.
+const {chromium}=require("playwright"),assert=require("node:assert/strict");
+const baseURL=process.env.BASE||"http://127.0.0.1:8788";
+assert(["localhost","127.0.0.1"].includes(new URL(baseURL).hostname));
+(async()=>{
+ const browser=await chromium.launch();
+ try{
+ const p=await browser.newPage({baseURL,viewport:{width:360,height:780}});
+ const errors=[];p.on("pageerror",e=>errors.push(e.message));
+ let staff=false;
+ await p.route("**/api/me/arcade",r=>r.fulfill({json:{ok:true,arcade:{open:true,staff}}}));
+ await p.route("**/krone/valley.js",async r=>{
+   const res=await r.fetch();
+   const src=(await res.text()).split("export function valley(")[0];
+   await r.fulfill({response:res,body:src+"export function valley(){return {build(){},draw(s){window.snap=structuredClone(s)}}}"});
+ });
+ await p.addInitScript(()=>{
+   let next,ms=0;
+   window.requestAnimationFrame=f=>{next=f;return 1};
+   window.tick=(n=1)=>{for(let i=0;i<n;i++)next(ms+=50)};
+ });
+ const go=()=>p.goto("/arcade/krone/?lang=en");
+ const ready=()=>p.waitForFunction(()=>!!document.querySelector("#name"),null,{polling:50});
+ await go();await p.waitForFunction(()=>document.body.innerText.includes('Staff preview'),null,{polling:50});
+ staff=true;await go();await ready();
+ const out=await p.evaluate(()=>{
+   const $=id=>document.getElementById(id);
+   const press=a=>{const b=$(a)||document.querySelector('[data-do="'+a+'"]');if(!b||b.disabled)throw Error(a);b.click()};
+   const ok=(yes,name)=>{if(!yes)throw Error(name)};
+   function key(code,n){document.dispatchEvent(new KeyboardEvent("keydown",{code}));tick(n);document.dispatchEvent(new KeyboardEvent("keyup",{code}));tick(12)}
+   const read=()=>JSON.parse(localStorage.getItem('dd.krone.save.1'));
+   $("name").value="<World>";press("enter");tick();
+   ok($("realm").textContent.includes("<World>")&&!$("realm").children.length,"name");
+   press("learn");press("gather");ok(read().known.includes(16),"learn");
+   press("learn");ok(document.querySelector('[data-do="gather"]').disabled,"cooldown");press("back");
+   press("mount");tick();ok(!snap.mounted,"walk");press("attack");tick();ok(snap.fx>0,"sword");
+   press("mount");press("land");tick();ok(snap.mounted&&snap.y>6,"mount");
+   const start=snap.z;key("KeyW",13);ok(snap.z<start-5,"forward");key("KeyS",13);ok(Math.abs(snap.z-start)<.5,"reverse");
+   key("KeyQ",35);ok(snap.y>23,"climb");key("KeyD",31);ok(Math.abs(snap.heading-3.1)<.12,"turn");
+   press("land");tick();ok(snap.y===2,"landing");
+   press("build");for(const i of [0,1,6]){press("lot"+i);press("buy1")}
+   ok(read().lots.filter(Boolean).length===3,"placement");
+   ok(document.querySelector('[data-do="upgrade"]').disabled,"insufficient funds");
+   press("back");press("raid");press("invade");tick(900);
+   ok(read().wave===1&&snap.enemies.length===0,"automated defence");
+   press("build");press("lot0");press("upgrade");ok(read().lots[0][1]===2,"upgrade");
+   press("lot1");press("remove");press("delete");ok(!read().lots[1],"remove");
+   press("lot2");press("buy0");press("back");const food=read().bag[2];tick(620);
+   ok(read().bag[2]>food,"farm output");
+   press("target");press("to1");ok($("target").textContent.includes("Westwood"),"waypoint");
+   // Navigate through real steering and altitude inputs, with no state injection.
+   function travel(i,x,z){
+     press("target");press("to"+i);
+     key("KeyQ",90);
+     document.dispatchEvent(new KeyboardEvent("keydown",{code:"KeyW"}));
+     for(let j=0;j<300&&Math.hypot(snap.x-x,snap.z-z)>2.35;j++)tick();
+     document.dispatchEvent(new KeyboardEvent("keyup",{code:"KeyW"}));tick(20);
+     ok(Math.hypot(snap.x-x,snap.z-z)<3,"reach "+i);
+     press("land");tick(4);press("learn");
+   }
+   for(const [i,x,z] of [[1,-55,0],[2,55,0],[3,0,-66],[4,0,67]]){
+      travel(i,x,z);press("gather");ok(read().visits.includes(i),"collect "+i);
+   }
+   for(const [i,x,z] of [[5,-6,5],[6,7,11],[7,-4,27]]){
+      travel(i,x,z);press("claim");ok(read().quests.includes(i),"complete "+i);
+   }
+   press("target");press("warp2");tick();ok(snap.x===55&&snap.mounted,"fast travel reward");
+   press("saga");
+   ok(document.querySelector('[data-do="breed1"]').disabled,"locked dragon");
+   press("reward");press("reward");press("sell");press("reward");
+   ok(read().chapter===3,"supply chain");
+   function fly(n){
+     press("fly"+n);tick(410);
+     ok(snap.mode==="lesson"&&document.querySelector('[data-do="gather"]'),"arrived "+n);
+   }
+   fly(11);press("restore");press("saga");press("reward");
+   ok(read().levels[3]===1,"port");
+   function campaign(n){
+     fly(n);press("fight");
+     if(n===9){ok($("learn").textContent.includes("Steig"),"climb signal");key("KeyQ",14);ok($("learn").textContent.includes("Lande"),"landing signal");press("land");tick(4);ok(!$("learn").textContent.includes("Lande"),"landing bonus")}
+     for(let j=0;j<18&&!read().free[n-8];j++){
+       press("target");press("attack");tick(15);
+     }
+     ok(read().free[n-8],"free "+n);
+     press("saga");press("reward");press("back");press("learn");press("restore");
+     press("saga");press("reward");press("breed"+(n-7));ok(read().breed===n-7,"ride "+n);
+   }
+   campaign(8);press("reward");press("reward");
+   campaign(9);campaign(10);
+   ok(read().chapter===12,"three cities");
+   press("back");tick(3400);press("saga");
+   for(const n of [8,9,10,11]){
+     fly(n);press("restore");press("saga");
+   }
+   press("reward");ok(read().chapter===13&&read().levels.every(v=>v===2),"trade alliance");
+   return read().wave;
+ });
+ assert.equal(out,1);
+ await go();await ready();assert.equal(await p.inputValue("#name"),"<World>");
+ await p.evaluate(()=>{
+   const key="dd.krone.save.1",d=JSON.parse(localStorage.getItem(key));
+   if(d.chapter!==13||d.breed!==3||!d.levels.every(l=>l===2))throw Error("realm progress");
+   for(const key of ["chapter","breed","levels","free"])delete d[key];
+   Object.assign(d,{gold:"invalid",spent:null,known:[0,888]});
+   localStorage.setItem(key,JSON.stringify(d));
+ });
+ await go();await ready();
+ await p.click('[data-do="enter"]');await p.click("#book");
+ assert.equal(await p.locator(".entry").count(),1);
+ await p.click('[data-do="back"]');await p.click("#saga");
+ assert.equal(await p.locator('[data-do="breed1"]').isDisabled(),true);
+ assert.deepEqual(errors,[]);
+ console.log("PASS access, name escaping, journal, cooldown, sword, mount, climb, reverse, turning, land, plots, price guard, defence, upgrade, demolition, production, waypoint, all four gates, three quests, fast travel, market, port, four dragons, three sieges, production, upgrades, all 13 orders and reload");
+ console.log("1 passed, 0 failed");
+ }finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exitCode=1});
