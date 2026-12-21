@@ -70,3 +70,14 @@ outside Egypt → EN/DE with Arabic available; rewrite package texts; real photo
 0. Owner: C1 package price; confirm converting all platform Arabic to MSA; C1 reading pictures.
 1. Owner: decide deploy route (private + token, recommended) and approve deploy; then turn daily reading on and set USD_BANK_JSON.
 2. Before any public window: move EXAM out of code (D1/secret) and replace the exam items (old ones are in history).
+
+## Release 2026-12-21 (evening)
+- Live: deployment c91dccce, commit 7e1fcdda. Rollback: d149d942 (c4a64a44).
+- 2c34c127: the plan card's trainer line opens the chat.
+- 7e1fcdda: the daily reading collects briefs from German Wikinews and Wikipedia by itself (CC licences, content filter). Turn it off with `reading.collect=false`.
+- Production settings:
+  - `reading.enabled` is now true (backup in `backup:reading:20261221`);
+  - Mostafa Nasser (id 3) is no longer staff_only (backup in `backup:trainer_perms:20261221`).
+- Tests: reading 74/74, reading_pipeline 51/51; plancard and subscribe fail only on gis (Google blocked in the sandbox).
+- Not checked: the collector against the real Wikinews/Wikipedia hosts, which the sandbox cannot reach. Check the first run in admin → reading, or in the `reading_runs` table.
+- Next: check today's reading_runs; the kids' course; the remaining Arabic UI; photos once the Drive link arrives.
