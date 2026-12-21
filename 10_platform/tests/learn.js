@@ -22,8 +22,8 @@ const DS = (() => { const w = {}; new Function('window', 'document', 'Audio', 'f
   ok('every word of every reading text has a dictionary entry', !miss.length, miss.slice(0, 5).join(', '));
   ok('4 reading texts per level', ['A1', 'A2', 'B1', 'B2'].every((l) => R.texts.filter((t) => t.lv === l).length >= 4));
   ok('listening: ≥20 dialogues per level, known speakers, 3 options per question', ['A1', 'A2', 'B1', 'B2'].every((l) => H.items.filter((d) => d.lv === l).length >= 20) && H.items.every((d) => d.lines.every(([w]) => d.who[w]) && d.q.length >= 3 && d.q.every(([, o, a]) => o.length === 3 && a >= 0 && a < 3) && d.words.length >= 5));
-  // 2026-12-21: the owner removed every playlist with alcohol, profanity, violence or LGBT topics; only vetted ones stay (12), so the bar is one per level until vetted replacements are added
-  ok('playlists: at least 1 per level and 12 in all, each a playlist or a video', ['A1', 'A2', 'B1', 'B2'].every((l) => F.playlists.filter((x) => x.lv === l).length >= 1) && F.playlists.length >= 12 && F.playlists.every((x) => /^PL[\w-]{14,40}$/.test(x.pl || '') || /^[\w-]{11}$/.test(x.yt || '')));
+  // 2026-12-21: only vetted videos (tools/yt_vet.py: no alcohol, LGBT topics, swearing, violence, sexual content, pork); each playlist plays its clean ids only
+  ok('playlists: at least 3 per level and 20 in all, each a vetted list of videos or one video', ['A1', 'A2', 'B1', 'B2'].every((l) => F.playlists.filter((x) => x.lv === l).length >= 3) && F.playlists.length >= 20 && F.playlists.every((x) => (Array.isArray(x.vids) && x.vids.length && x.vids.every((v) => /^[\w-]{11}$/.test(v)) && !x.pl) || /^[\w-]{11}$/.test(x.yt || '')));
   { const want = [...R.texts.flatMap((t) => t.paras.flatMap((x) => DS.split(x).map((y) => DS.key('h', y)))), ...H.items.flatMap((d) => d.lines.flatMap(([w, x]) => DS.split(x).map((y) => DS.key({ A: 'f', B: 'h', N: 'h', C: 's', D: 'n' }[w], y))))];
     const miss = want.filter((k) => !VOICE.has(k) || !fs.existsSync(__dirname + '/../public/voice/' + k + '.mp3'));
     ok('natural voices: every reading sentence and dialogue line is recorded', !miss.length, miss.length + ' of ' + want.length + ' missing'); }
@@ -149,9 +149,12 @@ const DS = (() => { const w = {}; new Function('window', 'document', 'Audio', 'f
     // playlists with a subtitle switch
     ok(lg + ': video subtitle switch (German / Arabic / English / off)', (await p.$$('[data-cc]')).length === 4);
     await openTab(p, 'fun'); await p.waitForSelector('.tcard.pl');
-    ok(lg + ': playlists listed under the episodes', (await p.$$('.tcard.pl')).length >= 12 && !!(await p.$('#plH')));
+    ok(lg + ': playlists listed under the episodes', (await p.$$('.tcard.pl')).length >= 20 && !!(await p.$('#plH')));
     await p.click('.tcard.pl'); await p.waitForSelector('iframe.ytbox');
     ok(lg + ': a playlist plays inside the platform', /youtube-nocookie\.com\/embed\/(videoseries\?list=PL|[\w-]{11}\?)/.test(await p.$eval('iframe.ytbox', (e) => e.src)));
+    { const src = await p.$eval('iframe.ytbox', (e) => e.src), parts = await p.$$('[data-plpart]');
+      ok(lg + ': playlist plays only its vetted videos (list of ids, parts of 50)', /youtube-nocookie\.com\/embed\/[\w-]{11}\?playlist=[\w-]{11}(,[\w-]{11})*&/.test(src) && !/videoseries/.test(src) && (src.match(/playlist=([^&]*)/)[1].split(',').length <= 50), src.slice(0, 90));
+      if (parts.length > 1) { await parts[1].click(); ok(lg + ': playlist part 2 loads the next 50 videos', (await p.$eval('iframe.ytbox', (e) => e.src)) !== src); } }
     ok(lg + ': player accepts caption commands', /enablejsapi=1/.test(await p.$eval('iframe.ytbox', (e) => e.src)));
     await p.click('[data-cc=ar]'); ok(lg + ': Arabic subtitles chosen (sent to the player, no reload)', /gold/.test(await p.getAttribute('[data-cc=ar]', 'class')) && !!(await p.$('iframe.ytbox')));
     await p.click('#plOk'); ok(lg + ': playlist marked as watched', /soft/.test(await p.$eval('#plOk', (e) => e.className)));
