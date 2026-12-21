@@ -71,3 +71,53 @@ button:disabled{opacity:.66;cursor:default}
 #voice{position:absolute;top:max(95px,14%);left:3%;padding:8px;min-width:44px}
 @media(max-width:600px){#voice{top:auto;bottom:116px} .hint{max-width:47vw} #labels button{font-size:13px;padding:5px} .task{font-size:1.12rem}}
 @media(max-height:490px){#flare{width:56px;height:56px} #voice{top:auto;bottom:76px} .hud .info{font-size:11px;padding:3px}}
+#ui.front:has(.book){background:linear-gradient(#04102273,#031423de)}
+.book{width:min(990px,96%);padding:20px;margin:auto;background:linear-gradient(125deg,#102942fa,#081529f7);border:1px solid #87b3bb7a;border-radius:22px;box-shadow:0 25px 80px #021226a8}
+.bookhead,.relics,.book nav,.partyrow{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.book nav{margin:14px auto}
+.book nav button,.partyrow button{flex:1}
+.page{display:grid;grid-template-columns:42% 1fr;gap:22px}
+.face{background-image:url(crew.webp);background-size:300% 100%;aspect-ratio:1;border-radius:14px;box-shadow:inset 0 -15px 32px #0006}
+.page article{margin:0}
+.page .face{max-width:286px;margin:auto}
+.page h2{color:#ffdb8f;margin:10px 0}
+.page p{line-height:1.6;margin:0}
+.trail{display:grid;gap:8px}
+.trail button{display:flex;align-items:center;text-align:start;gap:16px;padding:8px 14px;background:linear-gradient(115deg,#173954,#102535)}
+.trail button:disabled{opacity:.55}
+.trail span{font:italic bold 1.5rem Georgia;color:#75ebdd}
+.trail em{margin-inline-start:auto;color:#ffd561;white-space:nowrap;font-style:normal}
+.trail small{color:#abcee3}
+.relics{margin-top:15px;padding:12px;color:#fdd28e;border-top:1px solid #ffffff33}
+.partyrow{margin-bottom:10px}
+.partyrow button{padding:4px}
+.partyrow .face{margin-bottom:4px}
+#focus{position:absolute;right:3%;bottom:116px;background:#282157;border-color:#c7baff}
+.runes{color:#f6bd4b;font:26px system-ui}
+.board{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:3px;width:min(90%,330px);margin:16px auto}
+.board button{position:relative;aspect-ratio:1;padding:0;border-radius:8px;min-height:0;margin:0;color:#7e98b1}
+.board button.lit{color:#54ffdc;background:#164953}
+.board button.path{border-color:gold}
+.board i{position:absolute;top:0;height:50%;left:44%;width:12%;background:currentColor;transform-origin:50% 100%;box-shadow:0 0 10px currentColor}
+.board button:first-child:before,.board button:last-child:before{content:"→";position:absolute;left:-23px;top:25%;color:#ffda60}
+.board button:last-child:before{left:103%}
+@media(max-width:690px){
+ .book{padding:10px}
+ .book nav button{font-size:.83rem;padding:6px}
+ .page{display:block}
+ .page article{display:flow-root;margin-bottom:10px}
+ .page .face{float:inline-start;width:108px;margin-inline-end:12px}
+ .page h2{font-size:1rem}
+ .page p{font-size:.9rem}
+ .trail button{padding:6px 10px;gap:10px}
+ .relics{display:block}
+ .relics small{display:block}
+ .party{padding:12px}
+ .card .partyrow button{min-width:0}
+}
+#ui.front{touch-action:pan-y;overscroll-behavior:contain}
+#partner{position:absolute;bottom:180px;right:3%;display:flex;flex-direction:column;align-items:center;background:#08223edb;padding:5px;border-radius:12px;font-size:.76rem}
+#partner .face{width:46px}
+@media(max-height:550px){#partner{display:none}}
+@media(max-width:370px){.hero p{font-size:.88rem}.hero .gold{font-size:1rem}.hero .row button,.hero a{padding:7px}}
+.council .face{width:min(20vh,145px);margin:auto}.page article small{color:#ffe39c}

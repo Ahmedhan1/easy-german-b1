@@ -34,45 +34,112 @@ function bake(p){
  g.setAttribute("color",new T.Float32BufferAttribute(col,3));
  g.computeVertexNormals();p.clear();mesh(p,g,solid,0,0,0);
 }
+const hide=new T.IcosahedronGeometry(1,3);
 function dragon(scene,enemy=false){
  const body=group(scene),core=group(body),wings=[],tail=[];
- const skin=enemy?0x302158:0x11aabb,fin=enemy?0xf33758:0xffac24,belly=enemy?0xb050ad:0xffdd85;
- mesh(core,rock,skin,0,0,0,.56,.56,1.12);
- mesh(core,rock,belly,0,-.24,-.17,.45,.42,.83);
- mesh(core,rock,skin,0,.32,-.88,.42,.59,.5);
- mesh(core,rock,skin,0,.63,-1.31,.68,.57,.63);
- mesh(core,rock,skin,0,.47,-1.78,.52,.32,.44);
- mesh(core,rock,belly,0,.32,-1.74,.45,.22,.4);
+ const skin=enemy?0x302158:0x0c6274,fin=enemy?0xf33758:0xffa345,belly=enemy?0xb050ad:0xffdd85;
+ mesh(core,hide,skin,0,0,0,.56,.56,1.12);
+ mesh(core,hide,belly,0,-.24,-.17,.45,.42,.83);
+ mesh(core,hide,skin,0,.32,-.88,.42,.59,.5);
+ mesh(core,hide,skin,0,.63,-1.31,.68,.57,.63);
+ mesh(core,hide,skin,0,.47,-1.78,.52,.32,.44);
+ mesh(core,hide,belly,0,.32,-1.74,.45,.22,.4);
  for(let i=0;i<5;i++)mesh(core,cone,fin,0,.65-i*.048,-.52+i*.34,.16,.46,.22).rotation.x=.5;
  for(const s of [-1,1]){
    mesh(core,cone,belly,.39*s,1.15,-1.04,.16,.96,.15).rotation.set(.67,0,-.45*s);
-   mesh(core,rock,0x071830,.415*s,.71,-1.65,.215,.236,.157);
-   mesh(core,rock,0xffffec,.45*s,.78,-1.76,.069);
-   mesh(core,rock,0x133245,.22*s,.61,-2.11,.068);
-   mesh(core,rock,skin,.41*s,-.32,.46,.22,.3,.4);
+   mesh(core,hide,0x071830,.415*s,.71,-1.65,.215,.236,.157);
+   mesh(core,hide,0xffffec,.45*s,.78,-1.76,.069);
+   mesh(core,hide,0x133245,.22*s,.61,-2.11,.068);
+   mesh(core,hide,skin,.41*s,-.32,.46,.22,.3,.4);
    mesh(core,cone,belly,.47*s,-.44,.86,.105,.4,.12).rotation.x=1.85;
+   // Overlapping dorsal scales, cheek spines, ridged ivory horns and talons.
+   mesh(core,hide,0xfdb836,.46*s,.705,-1.758,.14,.15,.078);
+   mesh(core,hide,0x0b1114,.466*s,.705,-1.827,.042,.129,.025);
+   mesh(core,hide,0xc4f9fe,.493*s,.775,-1.84,.029);
+   mesh(core,hide,skin,.46*s,.882,-1.57,.25,.104,.34).rotation.z=.32*s;
+   for(let j=0;j<4;j++){
+     mesh(core,cone,j%2?fin:belly,s*(.55+j*.036),.38+j*.151,-1.05,.123,.59,.138).rotation.set(1.1,0,-s*.55);
+     mesh(core,cone,belly,.36*s,.29,-1.6-j*.11,.043,.16,.05).rotation.x=3;
+     mesh(core,hide,0x593027,s*(.42+j*.047),1+j*.082,-1.14+j*.076,.184-j*.029,.062,.163-j*.022).rotation.x=.67;
+   }
+   for(let row=0;row<4;row++)for(let j=0;j<10;j++){
+     const z=-.79+j*.158+row*.04,r=Math.sqrt(1-z*z/1.36)*.568,a=.24+row*.39;
+     mesh(core,jewel,row===0?0xe69739:(j+row)%2?0x158795:0x15445c,s*r*sin(a),r*cos(a),z,.16,.059,.214).rotation.z=-s*a;
+   }
+   for(let j=-1;j<=1;j++)mesh(core,cone,0xffd488,.43*s+.103*j,-.52,.91,.062,.32,.078).rotation.x=1.53;
    const w=group(body,s*.33,.16,-.31);
    const nodes=[[0,0,0],[1,.53,-.42],[2.75,.36,-.82],[2.2,.22,.1],[2.41,.17,.69],[1.66,.19,.52],[1.52,.05,1.04],[.9,.14,.74],[.44,0,1.23],[0,0,.76]];
    const faces=[[0,1,9],[1,2,3],[1,3,4],[1,4,5],[1,5,6],[1,6,7],[1,7,9],[7,8,9]];
    for(const [i,f] of faces.entries()){
      const g=new T.BufferGeometry();
      g.setAttribute("position",new T.Float32BufferAttribute(f.flatMap(j=>nodes[j]),3));
-     mesh(w,g,i%2?fin:enemy?0x9f1f72:0xed5529,0,0,0);
+     mesh(w,g,i%2?fin:enemy?0x9f1f72:0xac301e,0,0,0);
    }
    for(const i of [0,2,4,6,8])limb(w,nodes[1],nodes[i],i===0?.108:.048,skin);
    mesh(w,cone,belly,1,.68,-.48,.08,.42,.08).rotation.x=-.45;
+   for(const k of [2,4,6,8]){
+     const tip=nodes[k];
+     mesh(w,cone,belly,tip[0],tip[1],tip[2],.066,.39,.07).rotation.set(k===2?-.8:1,0,-1.2);
+     for(let j=1;j<8;j++){
+       const point=n=>nodes[1].map((v,i)=>v+(nodes[n][i]-v)*j/8);
+       limb(w,point(k),point(k===2?3:k-1),.009,0xfda96b);
+     }
+   }
    bake(w);w.scale.x=s;wings.push(w);
+   const g=w.children[0].geometry;
+   w.userData.rest=g.attributes.position.array.slice();
  }
  bake(core);
  for(let i=0;i<8;i++){
    const p=group(body,0,0,.82+i*.26);
-   mesh(p,rock,skin,0,0,0,.31-i*.031,.29-i*.029,.39);
+   mesh(p,hide,skin,0,0,0,.31-i*.031,.29-i*.029,.39);
    mesh(p,jewel,fin,0,.27-i*.025,0,.095,i===7?.31:.18,.19);bake(p);tail.push(p);
  }
  return {body,animate(t){
-   wings.forEach((w,i)=>w.rotation.z=(i?1:-1)*(.12+.51*sin(t*5)));
+   wings.forEach((w,i)=>{
+     w.rotation.z=(i?1:-1)*(.08+.46*sin(t*4));
+     const v=w.children[0].geometry.attributes.position,rest=w.userData.rest;
+     for(let j=0;j<v.count;j++){
+       const span=rest[j*3]/2.75;
+       v.setY(j,rest[j*3+1]+span*span*(.52*sin(t*4-1.2)-.21)+.11*rest[j*3+2]*cos(t*4));
+     }
+     v.needsUpdate=true;
+   });
    tail.forEach((p,i)=>{p.position.x=.057*i*sin(t*3-i*.4);p.position.y=.041*i*cos(t*3-i*.35);});
  }};
+}
+// Each companion has an individual silhouette, harness and articulated cape.
+function rider(body,index){
+ const seat=group(body,0,.47,-.13),kit=group(seat);
+ const cloth=[0x9f2023,0x432f23,0x363476][index];
+ const hair=[0x26171d,0x8c4a34,0xd9dded][index];
+ const metal=index===2?0xc4e3ff:0xfdb555;
+ const face=[0xa46845,0xc3896b,0xe0a584][index];
+ mesh(kit,rock,0x4e2221,0,.025,.05,.45,.15,.51);
+ mesh(kit,hide,cloth,0,.36,0,index===1?.255:.21,.34,.17);
+ mesh(kit,hide,face,0,.76,-.12,.185,.222,.172);
+ mesh(kit,hide,hair,0,.84,-.07,.205,.19,.179);
+ mesh(kit,drum,metal,0,.89,-.076,.21,.045,.19);
+ mesh(kit,drum,0x593322,0,.19,.01,.23,.095,.19);
+ mesh(kit,drum,index===0?0x1e7157:metal,0,.58,-.08,.2,.09,.2);
+ if(index===1)mesh(kit,rock,hair,0,.61,-.203,.164,.219,.1);
+ for(const side of [-1,1]){
+   mesh(kit,rock,metal,.205*side,.5,-.046,.14,.096,.178);
+   limb(kit,[.2*side,.51,-.045],[.28*side,.3,-.33],.078,cloth);
+   limb(kit,[.28*side,.3,-.33],[.23*side,.32,-.52],.06,metal);
+   limb(kit,[.12*side,.18,.08],[.45*side,-.05,-.21],.104,0x462739);
+   limb(kit,[.45*side,-.05,-.21],[.55*side,-.31,.015],.077,0x291e29);
+   limb(kit,[.23*side,.32,-.52],[.48*side,.01,-1.33],.016,0x653322);
+   if(index===0||index===1&&side===1)mesh(kit,hide,0x276875,side*.092,.823,-.246,.073,.056,.036);
+   if(index===2)mesh(kit,cone,metal,.133*side,.995,-.147,.046,.26,.043);
+   if(index!==1)for(let i=0;i<6;i++)mesh(kit,rock,hair,side*.147,.79-i*.055,.05+i*.054,.053,.093,.084);
+ }
+ bake(kit);
+ const cape=group(seat,0,.54,.06);
+ for(let i=0;i<7;i++){
+   mesh(cape,cube,i===0||i===6?metal:cloth,(i-3)*.056,-.07,(i%2)*.04+.4,.066,.022,.82).rotation.x=.17;
+ }
+ bake(cape);return {seat,cape};
 }
 function island(type){
  const p=new T.Group(),stone=0x514763,grassy=0x389676;
@@ -126,28 +193,23 @@ export function world(canvas){
  scene.add(new T.HemisphereLight(0xfffaff,0xc5a1db,2.32));
  const light=add(scene,new T.DirectionalLight(0xffefc6,2.15),-8,14,6);
  add(scene,new T.DirectionalLight(0xaaffff,1.12),7,1,-6);
+ const horizon=new T.TextureLoader().load("./fjord.webp");
+ horizon.colorSpace=T.SRGBColorSpace;
  const sky=new T.ShaderMaterial({side:T.BackSide,depthWrite:false,
- uniforms:{topC:{value:new T.Color()},bottomC:{value:new T.Color()},sun:{value:new T.Color()}},
- vertexShader:'varying vec3 v;void main(){v=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
- fragmentShader:`varying vec3 v;uniform vec3 topC,bottomC,sun;void main(){
- vec3 d=normalize(v);float r=distance(d,normalize(vec3(.34,.22,-1.)));
- vec3 c=mix(bottomC,topC,smoothstep(-.09,.5,d.y));
- c+=sun*(.22*exp(-r*6.)+1.5*(1.-smoothstep(.086,.09,r)));
- gl_FragColor=vec4(c,1.);
- #include <colorspace_fragment>
+ uniforms:{photo:{value:horizon},tint:{value:new T.Color()},time:{value:0}},
+ vertexShader:'varying vec3 dir;void main(){dir=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+ fragmentShader:`varying vec3 dir;uniform sampler2D photo;uniform vec3 tint;uniform float time;
+ void main(){
+   vec3 d=normalize(dir);
+   vec2 uv=vec2(.5+atan(d.x,-d.z)*.39,.55+asin(d.y)*.54);
+   float lake=1.-smoothstep(.31,.35,uv.y);
+   uv.x+=lake*.003*sin(uv.y*580.+time*2.);
+   vec3 col=texture2D(photo,clamp(uv,.001,.999)).rgb;
+   col*=tint;
+   gl_FragColor=vec4(col,1.);
+   #include <colorspace_fragment>
  }`});
- mesh(scene,new T.SphereGeometry(180,40,24),sky,0,0,0);
- const water=mesh(scene,new T.PlaneGeometry(280,240,70,60),0x23949a,0,-8,-60);
- water.rotation.x=-pi/2;
- const attr=water.geometry.attributes.position;
- for(let i=0;i<attr.count;i++)attr.setZ(i,.9*sin(i*734.1));
- water.geometry.computeVertexNormals();
- const clouds=group(scene);
- for(let i=0;i<54;i++){
-   const x=sin(i*34)*83,y=7+cos(i*19)*16,z=-44-i%6*11;
-   for(let j=-1;j<2;j++)mesh(clouds,rock,0xfff8eb,x+j*4,y,z,6,j===0?3:1.8,4);
- }
- bake(clouds);
+ mesh(scene,new T.SphereGeometry(180,48,32),sky,0,0,0);
  const sparkle=new T.BufferGeometry(),dust=[];
  for(let i=0;i<900;i++)dust.push(sin(i*1.34)*47,cos(i*23)*33,-i%80);
  sparkle.setAttribute("position",new T.Float32BufferAttribute(dust,3));
@@ -166,6 +228,7 @@ export function world(canvas){
    line.frustumCulled=false;return {path,sign,line};
  });
  const player=dragon(scene),boss=dragon(scene,true);
+ const riders=[0,1,2].map(index=>rider(player.body,index));
  boss.body.rotation.y=pi;boss.body.scale.setScalar(2.35);
  const ring=new T.TorusGeometry(1,.075,8,40),pools=new Map();
  const glow=c=>new T.MeshBasicMaterial({color:c});
@@ -199,9 +262,9 @@ export function world(canvas){
  }
  resize();window.addEventListener("resize",resize);
  function zone(i){
-   const [a,b,c,d]=palettes[i];
-   sky.uniforms.topC.value.setHex(a);sky.uniforms.bottomC.value.setHex(b);sky.uniforms.sun.value.setHex(d);
-   water.material.color.setHex(c);scene.fog.color.setHex(b);
+   const b=palettes[i][1];
+   sky.uniforms.tint.value.setHex([0xfff8f5,0xff917d,0x4862ad][i]);
+   scene.fog.color.setHex(b);
    light.color.setHex(i===2?0x98d8ff:0xffedca);
  }
  zone(0);
@@ -209,7 +272,7 @@ export function world(canvas){
    burstTime=t;origin.set(x,y,0);
    shards.forEach(o=>o.material=bad?hot:gold);
  },draw(state,dt){
-   t+=dt;
+   t+=dt;sky.uniforms.time.value=t;
    const {x,y,bank,objects,distance,menu,fight}=state;
    const portrait=camera.aspect<1;
    const side=document.documentElement.dir==="rtl"?-1:1;
@@ -217,15 +280,20 @@ export function world(canvas){
    camera.lookAt(menu?0:x*.27,menu?3.7:3.25,-6);camera.rotateZ(menu?0:-bank*.12);
    camera.updateMatrixWorld();
    player.body.position.set(menu?(portrait?0:2.55*side):x,menu?(portrait?6.1:3.8)+sin(t*2)*.2:y,menu?1:0);
-   player.body.scale.setScalar(menu?(portrait?1.07:1.52):1);
+   player.body.scale.setScalar(menu?(portrait?.94:1.28):1);
    player.body.rotation.set(menu?.1:-state.pitch,menu?pi-side*(.6+sin(t*.6)*.34):bank*.26,menu?.14:bank);
    player.animate(t);
+   riders.forEach(({seat,cape},i)=>{
+     seat.visible=state.rider===i;
+     cape.rotation.x=.09+.13*sin(t*6);
+     seat.rotation.z=-bank*.42;
+   });
    for(const {path,sign,line} of streams){
      line.visible=!menu;
      const attr=path.attributes.position;
      for(let j=0;j<18;j++){
-       const u=j/17,flap=.12+.51*sin((t-u*.34)*5);
-       attr.setXYZ(j,x+sign*(.33+2.7*cos(flap))+bank*u*2,y+sign*bank*2.6+.42+2.7*sin(flap)-u*.5,6*u-1.05);
+       const u=j/17,flap=.08+.46*sin((t-u*.34)*4);
+       attr.setXYZ(j,x+sign*(.33+2.7*cos(flap))+bank*u*2,y+sign*bank*2.6+.21+.52*sin((t-u*.34)*4-1.2)+2.7*sin(flap)-u*.5,6*u-1.05);
      }
      attr.needsUpdate=true;
    }
