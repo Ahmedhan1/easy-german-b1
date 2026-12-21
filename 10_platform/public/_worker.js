@@ -137,7 +137,7 @@ async function getSettings(env) {
 // what each package gives (the entitlement behind the price): levels (or a list the student picks one level from),
 // months of access, speaking sessions, a personal trainer. «manual» = the team sets the levels when approving (club, 1:1).
 const PKG_ENT = {
-  a1: { levels: ["A1"], months: 2, sessions: 0 }, a2: { levels: ["A2"], months: 3, sessions: 0 }, b1: { levels: ["B1"], months: 3, sessions: 0 }, b2: { levels: ["B2"], months: 3, sessions: 0 },
+  a1: { levels: ["A1"], months: 2, sessions: 0 }, a2: { levels: ["A2"], months: 3, sessions: 0 }, b1: { levels: ["B1"], months: 3, sessions: 0 }, b2: { levels: ["B2"], months: 3, sessions: 0 }, c1: { levels: ["C1"], months: 3, sessions: 0 },
   pro: { pick: ["A1", "A2", "B1", "B2"], months: 3, sessions: 12, trainer: 1 }, ziel: { levels: ["A1", "A2", "B1"], months: 9, sessions: 36, trainer: 1 },
   komplett: { levels: ["A1", "A2", "B1", "B2"], months: 12, sessions: 48, trainer: 1 }, exam: { pick: ["B1", "B2"], months: 2, sessions: 4, trainer: 1 },
   club: { manual: 1, months: 1, sessions: 4 }, private: { manual: 1, months: 3, sessions: 10, trainer: 1 },
@@ -151,6 +151,7 @@ const PLAN_INTRO = {
   a2: tri("الحياة اليومية بثقة: السكن، التسوّق، المواصلات، الدكتور والشغل، مع رسايل وإيميلات قصيرة.","Everyday life with confidence: housing, shopping, transport, the doctor and work, plus short messages and emails.","Sicher im Alltag: Wohnen, Einkaufen, Verkehr, Arztbesuch und Arbeit, dazu kurze Nachrichten und E-Mails."),
   b1: tri("الاستقلالية في الكلام والكتابة: التعبير عن الرأي، حكاية التجارب، ومراسلات الشغل والحياة. المستوى المطلوب غالبًا للسفر والشغل.","Independent speaking and writing: giving opinions, telling experiences, handling private and work correspondence. Often the level required for visas and jobs.","Selbstständig sprechen und schreiben: Meinungen begründen, Erlebnisse erzählen, private und berufliche Korrespondenz. Oft das Niveau für Visum und Job."),
   b2: tri("ألماني للدراسة والشغل الاحترافي: نقاش موضوعات معقّدة، تلخيص نصوص، وكتابة رسمية بحجج واضحة.","German for study and professional work: discussing complex topics, summarising texts and formal writing with clear arguments.","Deutsch für Studium und Beruf: komplexe Themen diskutieren, Texte zusammenfassen und formell mit klaren Argumenten schreiben."),
+  c1: tri("الألمانية للجامعة والمهن المتخصصة: فهم النصوص الأكاديمية والمحاضرات، والكتابة الرسمية المتماسكة، والنقاش والعرض بثقة.","German for university and specialist professions: academic texts and lectures, coherent formal writing, confident discussion and presentation.","Deutsch für Studium und Fachberufe: anspruchsvolle Texte und Vorträge verstehen, zusammenhängend formell schreiben, sicher diskutieren und präsentieren."),
   pro: tri("مستوى كامل يتم اختياره من A1 لـ B2، مع مدرّب شخصي يتابع ويصحّح، وجلسات كلام مباشرة.","One full level of your choice (A1–B2) with a personal trainer who follows up and corrects, plus live speaking sessions.","Eine Stufe deiner Wahl (A1–B2) mit persönlicher Betreuung, Korrekturen und Live-Sprechterminen."),
   ziel: tri("مسار ألمانيا من الصفر لـ B1 (A1 + A2 + B1) مع مدرّب شخصي وجلسات كلام طول المدة، وتحضير للامتحان والمقابلات.","The Germany path from zero to B1 (A1 + A2 + B1) with a personal trainer, speaking sessions throughout, and exam and interview preparation.","Der Weg nach Deutschland von null bis B1 (A1 + A2 + B1) mit persönlicher Betreuung, Sprechterminen über die ganze Zeit sowie Prüfungs- und Bewerbungsvorbereitung."),
   komplett: tri("الرحلة كاملة A1 → B2 في مسار واحد متصل، مع مدرّب شخصي وجلسات كلام، وامتحان وشهادة لكل مستوى.","The whole journey A1 → B2 in one continuous path, with a personal trainer, speaking sessions, and an exam and certificate for every level.","Die ganze Reise A1 → B2 in einem durchgehenden Lernweg, mit persönlicher Betreuung, Sprechterminen sowie Prüfung und Zertifikat pro Stufe."),
@@ -1170,8 +1171,8 @@ async function api(req, env, ctx, p) {
 // ===================== Phase 3: students, trainers, homework, exams, certificates =====================
 // (inserted into public/_worker.js by tools/assemble_worker.py)
 
-const LEVELS = ["A1", "A2", "B1", "B2"];
-const BANDS = { A1: [1, 2, 3, 4, 5], A2: [6, 7, 8, 9, 10, 11], B1: [21, 22, 23, 24, 25, 26, 27], B2: [12, 13, 14, 15, 16] };
+const LEVELS = ["A1", "A2", "B1", "B2", "C1"];
+const BANDS = { A1: [1, 2, 3, 4, 5], A2: [6, 7, 8, 9, 10, 11], B1: [21, 22, 23, 24, 25, 26, 27], B2: [12, 13, 14, 15, 16], C1: [] };   // C1: no book yet (learning area and exam only)
 const PTS = { homework: 10, ontime: 5, exam: 50, session: 10, perfect: 10 };
 
 // Level exams (server-side only, never sent with answers). Original items in Goethe/telc task formats.
@@ -1216,12 +1217,23 @@ const EXAM = {
     w: "Ihre Stadt möchte die Innenstadt autofrei machen. Schreiben Sie einen Leserbrief an die Lokalzeitung: Nehmen Sie Stellung, nennen Sie Vor- und Nachteile und machen Sie einen eigenen Vorschlag. (ca. 150 Wörter)",
     s: "Halten Sie einen kurzen Vortrag (ca. 2 Minuten): „Sollten Unternehmen ihren Mitarbeitenden Weiterbildung bezahlen müssen?“ Nennen Sie Argumente und Ihre Meinung.",
   },
+  C1: {
+    g: [["___ der angespannten Haushaltslage wurde das Projekt bewilligt.", ["Ungeachtet", "Aufgrund", "Zwecks"], 0], ["Die bis Ende Mai ___ Anträge liegen bereits vor.", ["bearbeiteten", "zu bearbeitenden", "bearbeitende"], 1], ["Der Sprecher betonte, man ___ an einer Lösung.", ["arbeite", "arbeitet", "hätte gearbeitet"], 0], ["Die Mieten steigen weiter, ___ die Einkommen stagnieren.", ["zumal", "wohingegen", "sodass"], 1],
+      ["Er ___ den Fehler bemerkt haben – so behauptet er jedenfalls.", ["soll", "will", "muss"], 1], ["Wir hätten das Problem früher erkennen ___.", ["müssen", "gemusst", "zu müssen"], 0], ["Die neue Regelung tritt im Herbst in ___.", ["Kraft", "Betracht", "Anspruch"], 0], ["Er hat die Prüfung bestanden, ___ niemand gerechnet hatte.", ["was", "womit", "worauf"], 1]],
+    r: { text: "Lange galt Mehrsprachigkeit bei Kindern als Belastung. Inzwischen zeichnet die Forschung ein differenzierteres Bild: Wer mit zwei Sprachen aufwächst, mischt zwar anfangs Wörter, beherrscht aber in der Regel beide Systeme. Umstritten bleibt, ob Zweisprachigkeit allgemeine geistige Fähigkeiten fördert; frühere Befunde ließen sich in größeren Studien nicht immer bestätigen. Relativ gut belegt sei hingegen, dass sich Symptome einer Demenz bei lebenslang Zweisprachigen im Durchschnitt später zeigten. Fachleute raten Familien daher, die Herkunftssprache keinesfalls aus Sorge vor Nachteilen aufzugeben.",
+      items: [["Das Mischen von Wörtern ist laut Text ein Zeichen dafür, dass Kinder keine Sprache richtig lernen.", ["richtig", "falsch"], 1], ["Was gilt für mögliche geistige Vorteile der Zweisprachigkeit?", ["Sie sind eindeutig bewiesen.", "Sie sind umstritten.", "Es gibt keine Studien."], 1], ["Was ist laut Text relativ gut belegt?", ["Demenzsymptome zeigen sich später.", "Zweisprachige lernen schneller lesen.", "Zweisprachigkeit verhindert Krankheiten."], 0], ["Was raten Fachleute?", ["Nur noch Deutsch zu sprechen", "Die Herkunftssprache nicht aufzugeben", "Erst in der Schule eine zweite Sprache zu lernen"], 1]] },
+    h: [{ lines: [["B", "Meine Damen und Herren, das größte Missverständnis beim Lernen ist das wiederholte Lesen. Es erzeugt ein Gefühl der Vertrautheit, das trügt. Wirksamer ist es, das Buch zu schließen und sich selbst abzufragen. Außerdem sollten Wiederholungen über mehrere Tage verteilt werden, statt alles an einem Abend zu lernen."]], items: [["Was hält der Redner für ein Missverständnis?", ["Selbsttests", "Wiederholtes Lesen", "Verteiltes Lernen"], 1], ["Was empfiehlt er?", ["Sich selbst abzufragen und Wiederholungen zu verteilen", "Alles an einem Abend zu lernen", "Mehr zu markieren"], 0]] },
+      { lines: [["A", "Ein generelles Handyverbot an Schulen halte ich für überfällig. Die Konzentration im Unterricht hat bei uns spürbar zugenommen."], ["B", "Kurzfristig mag das stimmen. Aber wenn wir die Geräte nur wegsperren, lernen Jugendliche nie, verantwortungsvoll damit umzugehen."], ["A", "Medienbildung findet bei uns trotzdem statt, nur eben mit schuleigenen Tablets."], ["B", "Dann schlage ich vor, die Regeln gemeinsam mit den Schülern zu entwickeln. Solche Regeln werden erfahrungsgemäß eher eingehalten."]], items: [["Welches Argument bringt die zweite Person gegen ein Verbot?", ["Die Geräte sind zu teuer.", "Jugendliche lernen keinen verantwortungsvollen Umgang.", "Die Lehrkräfte brauchen Handys."], 1], ["Was schlägt sie vor?", ["Regeln gemeinsam mit den Schülern zu entwickeln", "Das Verbot sofort aufzuheben", "Tablets abzuschaffen"], 0]] }],
+    w: "In einem Forum wird diskutiert: „Sollte jede Stadt Reparaturcafés fördern, statt neue Geräte zu subventionieren?“ Schreiben Sie einen Beitrag: Erläutern Sie das Problem, wägen Sie Argumente ab, beziehen Sie sich auf Ihr Land und begründen Sie Ihre Position. (ca. 230 Wörter)",
+    s: "Halten Sie einen Vortrag (ca. 3 Minuten): „Lebenslanges Lernen – Pflicht oder Chance?“ Gliedern Sie den Vortrag, nennen Sie Beispiele und schließen Sie mit einer begründeten Einschätzung.",
+  },
 };
 const DEFAULT_ASSIGNMENTS = {
   A1: [["Ich stelle mich vor", "Schreiben Sie 5–6 Sätze über sich: Name, Herkunft, Wohnort, Sprachen, Hobbys. Nehmen Sie den Text danach als Sprachnachricht auf."], ["Mein Tag", "Beschreiben Sie Ihren Tagesablauf mit Uhrzeiten (mindestens 6 Sätze). Sprechen Sie ihn danach laut."], ["Einkaufen", "Schreiben Sie einen Einkaufszettel für ein Abendessen mit Freunden und einen kurzen Dialog im Supermarkt."]],
   A2: [["Mein letztes Wochenende", "Erzählen Sie im Perfekt, was Sie am Wochenende gemacht haben (ca. 60 Wörter)."], ["Beim Arzt", "Schreiben Sie einen Dialog: Sie rufen in der Arztpraxis an und machen einen Termin."], ["Meine Stadt", "Vergleichen Sie Ihre Stadt mit einer deutschen Stadt (Komparativ!)."]],
   B1: [["Meine Meinung", "Homeoffice oder Büro? Schreiben Sie Ihre Meinung mit zwei Gründen und einem Beispiel (ca. 100 Wörter)."], ["Eine Beschwerde", "Schreiben Sie eine höfliche E-Mail an Ihren Vermieter: Die Heizung ist kaputt."], ["Erfahrung im Ausland", "Erzählen Sie von einer Situation, die Ihnen in einem fremden Land peinlich war."]],
   B2: [["Leserbrief", "Nehmen Sie Stellung zum Thema „Vier-Tage-Woche“ (ca. 150 Wörter) mit Pro- und Contra-Argumenten."], ["Grafik beschreiben", "Beschreiben Sie eine Statistik Ihrer Wahl zum Thema Arbeit und interpretieren Sie sie."], ["Vortrag", "Bereiten Sie einen 2-minütigen Vortrag vor: Vor- und Nachteile von KI im Alltag. Nehmen Sie ihn auf."]],
+  C1: [["Forumsbeitrag", "Schreiben Sie einen Forumsbeitrag (ca. 230 Wörter): Sollten Unternehmen KI bei der Personalauswahl einsetzen dürfen? Wägen Sie Chancen und Risiken ab."], ["Zusammenfassung", "Fassen Sie einen Sachtext Ihrer Wahl (C1-Lesetexte) in ca. 140 Wörtern zusammen und geben Sie Aussagen in indirekter Rede wieder."], ["Stellungnahme", "Nehmen Sie in 3 Minuten Stellung zu Studiengebühren für internationale Studierende. Nehmen Sie den Vortrag auf."]],
 };
 
 // ---------- user session ----------
@@ -1578,7 +1590,7 @@ async function setBooksActive(env, key, active) {
 // 80 % or more (the AI mark counts at once, the trainer's grade replaces it; «redo» or a grade under 80 closes the next week
 // again). Locked lessons are not sent to the browser (only their titles), open lessons come without the answer key until
 // they are passed. Staff and the preview account see everything. Additive tables: migrations/0013_course_mastery.sql.
-const CWEEKS = /** @type {Record<string, number>} */ ({ A1: 8, A2: 12, B1: 12, B2: 12 });
+const CWEEKS = /** @type {Record<string, number>} */ ({ A1: 8, A2: 12, B1: 12, B2: 12, C1: 12 });
 const CRANK = /** @type {Record<string, number>} */ ({ gram: 1, voc: 2, read: 3, hear: 4, fun: 5, dict: 6, speak: 7, write: 8, test: 12, mock: 13, exam: 14 });
 const CPASS = 80, CQUIZ = ["gram", "voc", "read", "hear", "fun", "test"], CHW = ["speak", "write"], CTRY = { n: 5, ms: 6 * 3600e3 };
 // a pass is exact: ok / n ≥ 80 % (4 of 5 passes, 79.2 % does not); the score shown is rounded down so it never says 80 for less
@@ -4261,7 +4273,7 @@ export default {
     const pk = p.match(/^\/learn\/pack\/([\w-]+)\.json$/);
     if (pk && req.method === "GET") {
       const E = env.SECRET ? await entitlements(env, req).catch(() => null) : null;
-      const want = [...new Set(String(new URL(req.url).searchParams.get("b") || "").split(","))].filter((b) => /^(common|trial|teaser|paid|A1|A2|B1|B2)$/.test(b)).slice(0, 8);
+      const want = [...new Set(String(new URL(req.url).searchParams.get("b") || "").split(","))].filter((b) => /^(common|trial|teaser|paid|A1|A2|B1|B2|C1)$/.test(b)).slice(0, 8);
       if (!E || !want.some((b) => mayRead(E, b, pk[1]))) return new Response(JSON.stringify({ ok: false, error: "subscribers only" }), { status: 403, headers: { "Content-Type": "application/json", "Cache-Control": "private, no-store" } });
       const filtered = (b) => !E.all && mayRead(E, b, pk[1]) && CWEEKS[b] && ["grammar", "reading", "listening", "fun", "speaking", "writing", "exams"].includes(pk[1]);
       const u = want.some(filtered) ? await userSession(env, req).catch(() => null) : null;
@@ -4276,7 +4288,7 @@ export default {
       return new Response(JSON.stringify(parts), { status: 200, headers: { "Content-Type": "application/json; charset=utf-8",
         ...(want.some(filtered) ? { "Cache-Control": "private, no-store" } : { "Cache-Control": "private, max-age=600", Vary: "Cookie" }) } });
     }
-    const lvm = p.match(/^\/learn\/lv\/(common|trial|teaser|paid|A1|A2|B1|B2)\/([\w-]+)\.json$/);
+    const lvm = p.match(/^\/learn\/lv\/(common|trial|teaser|paid|A1|A2|B1|B2|C1)\/([\w-]+)\.json$/);
     if (lvm || (/^\/learn\/[\w-]+\.json$/.test(p) && p !== "/learn/voice.json") || p === "/app/videos.json" || p.startsWith("/learn/lv/")) {
       const E = env.SECRET ? await entitlements(env, req).catch(() => null) : null;
       if (!lvm ? !(E && E.all) : !mayRead(E, lvm[1], lvm[2])) return new Response(JSON.stringify({ ok: false, error: "subscribers only" }), { status: 403, headers: { "Content-Type": "application/json", "Cache-Control": "private, no-store" } });

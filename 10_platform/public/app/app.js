@@ -113,7 +113,7 @@
     const W = document.createElement("div"); V.before(W); W.append(V);   // keep the page in its grid column
     W.insertAdjacentHTML("afterbegin", `<div class="card" id="pvBar" style="margin:16px clamp(14px,2vw,26px) 0;max-width:1098px;border:2px dashed var(--gold);background:#FFFBEA;display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between">
       <span>👀 <b>وضع المعاينة</b>: إنت شايف المنصة زي طالب مشترك في كل المستويات والكتب. اللي بتعمله هنا مش بيظهر للترينرز ولا في الإحصائيات، ومفيش شهادات ولا حجز حقيقي.</span>
-      <span style="display:flex;gap:8px;align-items:center"><label class="small">المستوى</label><select class="f small" id="pvLv" style="width:auto">${["A1", "A2", "B1", "B2"].map((l) => `<option${l === cur ? " selected" : ""}>${l}</option>`).join("")}</select><a class="btn navy sm" href="/admin/">↩ لوحة التحكم</a><button type="button" class="btn soft sm" id="pvExit">✕ خروج من المعاينة</button></span></div>`);
+      <span style="display:flex;gap:8px;align-items:center"><label class="small">المستوى</label><select class="f small" id="pvLv" style="width:auto">${["A1", "A2", "B1", "B2", "C1"].map((l) => `<option${l === cur ? " selected" : ""}>${l}</option>`).join("")}</select><a class="btn navy sm" href="/admin/">↩ لوحة التحكم</a><button type="button" class="btn soft sm" id="pvExit">✕ خروج من المعاينة</button></span></div>`);
     // leave the preview: the student session of the preview account ends, the admin session stays (audit #23)
     $("#pvExit").onclick = async () => { leaving = true; await post("/api/auth/logout", {}); location.replace("/admin/"); };
     $("#pvLv").onchange = async (e) => { e.target.disabled = true; const r = await post("/api/me/preview-level", { level: e.target.value }); if (r.ok) location.reload(); else { e.target.disabled = false; alert("المستوى متغيرش، جرّب تاني."); } };
@@ -215,7 +215,7 @@
       ${late ? `<p class="msg err" style="margin:0 0 8px">${WX.late(late)}</p>` : ""}
       <b>${WX.todo}</b>${its.length ? `<ul style="list-style:none;padding:0;margin:6px 0">${its.map((a) => `<li style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:5px 0;border-bottom:1px dashed var(--line)"><span aria-hidden="true">${doneSt(a) ? "✅" : a.status === "redo" ? "🔁" : a.status === "late" ? "⏰" : "⬜"}</span><span style="flex:1;min-width:0"><span>${SK[a.skill] || ""}</span> <span class="de">${esc(a.title)}</span></span><small class="muted">${WX.due} ${dt(a.due, { day: "numeric", month: "short" })}</small></li>`).join("")}</ul>` : ""}
       ${nextA ? `<p style="margin:10px 0 0"><b>${WX.next}:</b> <span class="de">${esc(nextA.title)}</span></p>` : `<p class="muted" style="margin:10px 0 0">${WX.none}</p>`}
-      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn navy sm" data-go="hw">${WX.all}</button>${["A1", "A2", "B1", "B2"].includes(lv) ? `<button type="button" class="btn soft sm" data-lgo='${esc(JSON.stringify(["prep", lv, "mock"]))}'>📝 ${WX.mock}${mk != null ? ` · ${mk}%` : ""}</button>` : ""}</div></div>`;
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn navy sm" data-go="hw">${WX.all}</button>${["A1", "A2", "B1", "B2", "C1"].includes(lv) ? `<button type="button" class="btn soft sm" data-lgo='${esc(JSON.stringify(["prep", lv, "mock"]))}'>📝 ${WX.mock}${mk != null ? ` · ${mk}%` : ""}</button>` : ""}</div></div>`;
     let seen = false; try { seen = !!localStorage.getItem("dd_onb"); } catch {}
     if (w <= 1 && !seen && $("#onbC")) {
       $("#onbC").innerHTML = `<div class="card" id="onbCard" style="margin-top:14px;border:2px solid var(--gold)"><h3 class="mt0">👋 ${WX.onT}</h3><ol style="margin:0 0 10px;padding-inline-start:20px">${WX.onX.map((x) => `<li style="margin:4px 0">${esc(x)}</li>`).join("")}</ol><button type="button" class="btn gold sm" id="onbOk">${WX.ok}</button></div>`;
@@ -268,7 +268,7 @@
     },
     async watch(lv) {
       const [G, VD] = await Promise.all([gdata(), api("/api/me/videos").catch(() => ({ topics: [] }))]);
-      const LV = ["A1", "A2", "B1", "B2"], mine = String(ME.level || "A1").slice(0, 2).toUpperCase();
+      const LV = ["A1", "A2", "B1", "B2", "C1"], mine = String(ME.level || "A1").slice(0, 2).toUpperCase();
       const E0 = ME.ent || {}, seeLv = (l) => E0.all || (E0.levels || []).includes(l) || (E0.trial && l === "A1");
       lv = LV.includes(lv) && seeLv(lv) ? lv : seeLv(mine) ? mine : LV.find(seeLv) || "A1";
       const T = (VD.topics || []).filter((t) => t.level === lv && t.vids && t.vids.length);
