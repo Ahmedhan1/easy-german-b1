@@ -21,6 +21,7 @@ body{background:#EEF1F7}.side{position:fixed;inset-block:0;inset-inline-start:0;
 table.t{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;font-size:14.5px}table.t th,table.t td{padding:10px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}table.t th{background:#F6F7FB;font-size:13px;color:var(--muted)}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}@media(max-width:700px){.row2,.row3{grid-template-columns:1fr}}
 .pkE{border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px;background:#fff}.small{font-size:13px}.wtext{white-space:pre-wrap;direction:ltr;text-align:left;background:#F6F7FB;border-radius:8px;padding:8px;max-height:160px;overflow:auto;font-family:var(--fl);font-size:13.5px}
+@media(max-width:860px){#setNav{top:64px!important}.card[id^=setC],#paCard{scroll-margin-top:130px!important}}#setNav{position:sticky;top:0;z-index:5;display:flex;gap:6px;overflow-x:auto;padding:8px 0;margin-bottom:10px;background:#EEF1F7}#setNav .btn{white-space:nowrap;flex:none}.card[id^=setC],#paCard{scroll-margin-top:64px}
 .save{position:sticky;bottom:0;background:#EEF1F7;padding:12px 0;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .langbar{display:flex;gap:6px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px 10px;margin-bottom:14px;width:fit-content}.langbar button{font:600 14px var(--f);border:0;background:none;padding:6px 12px;border-radius:8px;cursor:pointer}.langbar button.on{background:var(--navy2);color:#fff}
 .ok-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#C9CED8;margin-inline-end:6px}.ok-dot.on{background:var(--ok)}
@@ -336,6 +337,8 @@ const emailHtml = (e) => esc(e || "").replace(/([@.])/g, "<wbr>$1").replace(/-/g
       const draw = (justRead) => { if (justRead) return read(); const f = S.flash || {};
         V.innerHTML = `<h2>إعدادات المنصة</h2>
         <div class="card" id="paCard"><header><div><b>صلاحيات الباقات</b><p class="small">اختار الباقة وحدد الأقسام المتاحة لكل المشتركين فيها. لتفعيل طالب بعينه افتح «الطلاب» ثم «تفعيل».</p></div><strong id="paCount"></strong></header>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 10px"><button class="btn gold sm" type="button" id="paStu">🎓 فعّل باقة لطالب</button><button class="btn soft sm" type="button" id="paReset">↺ رجّع أقسام الباقة دي للأصل</button></div>
+        <p class="small muted mt0">الأقسام اللي بتعلّم عليها هنا هي نفسها اللي بتظهر في وصف الباقة في صفحة الأسعار، وهي اللي بتتفتح للطالب أول ما تفعّله.</p>
         <label class="f" for="paPlan">الباقة أو التجربة</label><select class="f" id="paPlan">${pkgList.map(p=>`<option value="${esc(p.id)}">${esc(p.n)}</option>`).join("")}<option value="@trial">التجربة المجانية</option></select>
         <p id="paInfo"></p><div id="paGrid"></div><div id="paExtra"><p id="paRead"></p>
         <label class="f" for="paTier">ألعاب الباقة</label><select id="paTier" class="f"><option value="entry">أساسي</option><option value="middle">متوسط</option><option value="top">متقدم</option></select><p id="paGames" class="small"></p></div><p class="muted small">إلغاء قسم مشترك يحصره في باقي الباقات الحالية. الألعاب لها حدود منفصلة بالأسفل، والقراءة اليومية لها إعدادات نشر مستقلة. تغيير الأقسام لا يغيّر مدة الاشتراكات الحالية أو رصيد الجلسات.</p></div>
@@ -359,7 +362,17 @@ const emailHtml = (e) => esc(e || "").replace(/([@.])/g, "<wbr>$1").replace(/-/g
           <label class="f">جلسات في اليوم – متقدم</label><input class="f" type="number" min="0" max="20" id="arT3" value="${(t.top || {}).daily ?? 3}" style="max-width:140px">
           <p class="small muted">جرّبها الأول من «عرض المنصة» ← <a href="/arcade/" target="_blank" rel="noopener">/arcade/</a></p></div>`; })()}
         <div class="save"><button class="btn gold" id="saveS">حفظ الإعدادات</button><span class="msg ok" role="status" id="sm"></span></div>`; $("#lb").replaceWith(langbar(draw));
-        $("#paPlan").value=chosen; $("#paPlan").onchange=e=>{chosen=e.target.value;renderAccess();}; renderAccess(); };
+        $("#paPlan").value=chosen; $("#paPlan").onchange=e=>{chosen=e.target.value;renderAccess();}; renderAccess();
+        // jump bar: one chip per card of this long page
+        const cards = $$(".card", V).filter((c) => c.querySelector("b")), nav = document.createElement("nav"); nav.id = "setNav";
+        nav.innerHTML = cards.map((c, i) => { c.id = c.id || "setC" + i; return `<button type="button" class="btn soft sm" data-jump="${c.id}">${esc(c.querySelector("b").textContent.replace(/\(.*\)/, "").trim().slice(0, 28))}</button>`; }).join("");
+        V.querySelector("h2").after(nav);
+        $("#paReset").onclick = () => {
+          for (const k of Object.keys(SECN)) { const d = DEFPA[k], r = rules[k];
+            if (chosen === "@trial") r.trial = d.trial;
+            else { const on = d.pkgs === "*" || d.pkgs.includes(chosen); if (r.pkgs === "*") { if (!on) r.pkgs = [...pkgList.map((p) => p.id), "hire"].filter((x) => x !== chosen); } else { const ids = new Set(r.pkgs); on ? ids.add(chosen) : ids.delete(chosen); r.pkgs = Array.from(ids); } } }
+          renderAccess(); $("#sm").textContent = "رجعت للأصل · اضغط «حفظ الإعدادات»"; };
+        $("#paStu").onclick = () => { const b = $('.side button[data-v="students"]'); if (b) b.click(); }; };
       // Compare the form to its own initial rendering. A plan edit must not rewrite
       // translations, sales numbers, or settings edited elsewhere.
       const snapshot = () => {
@@ -372,6 +385,7 @@ const emailHtml = (e) => esc(e || "").replace(/([@.])/g, "<wbr>$1").replace(/-/g
       V.onclick = async (e) => { const t = e.target;
         if (t.dataset.addph) $("#ph_" + t.dataset.addph).insertAdjacentHTML("beforeend", phRow());
         if (t.hasAttribute("data-rmph")) t.closest(".phr").remove();
+        if (t.dataset.jump) document.getElementById(t.dataset.jump)?.scrollIntoView({ behavior: "smooth", block: "start" });
         if (t.id === "saveS") {
           t.disabled=true;
           try {
