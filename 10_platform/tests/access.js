@@ -14,7 +14,7 @@ const FILES = ['reading', 'listening', 'writing', 'grammar', 'speaking', 'exams'
   const st = []; for (const f of FILES) st.push((await anon.goto(L + '/learn/' + f + '.json')).status());
   ok('logged out: every content file refused', st.every((s) => s === 403), st.join(','));
   ok('logged out: videos list refused', (await anon.goto(L + '/app/videos.json')).status() === 403);
-  ok('pictures stay public', (await anon.goto(L + '/learn/img/a1-kairo.svg')).status() === 200);
+  ok('pictures stay public', (await anon.goto(L + '/learn/img/read/a1-kairo.webp')).status() === 200);
   ok('voice list stays public (open placement test)', (await anon.goto(L + '/learn/voice.json')).status() === 200);
   const ts = String(Date.now()).slice(-7), email = 'access' + ts + '@example.com';
   const rc = await b.newContext(), rp = await rc.newPage(); await rp.goto(L + '/account/');

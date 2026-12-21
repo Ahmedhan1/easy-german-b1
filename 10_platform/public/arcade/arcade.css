@@ -129,7 +129,7 @@ main{max-width:1100px;margin:0 auto;padding:20px 16px 60px}main:focus{outline:no
 .arc .chap b{flex:1 1 90px}
 .arc .chap .abtn{min-height:44px}
 .arc .games{grid-template-columns:repeat(3,minmax(0,1fr))}
-.arc .courier{display:flex;gap:20px;justify-content:space-between;align-items:center;flex-wrap:wrap;background:linear-gradient(100deg,#172d43 45%,#16244359),url(/assets/berlin.svg) right 52%/58% auto no-repeat;border-radius:20px;padding:26px;margin-block:20px}
+.arc .courier{display:flex;gap:20px;justify-content:space-between;align-items:center;flex-wrap:wrap;background:linear-gradient(100deg,#172d43 45%,#16244359),url(/assets/photo/city.webp) right 52%/58% auto no-repeat;border-radius:20px;padding:26px;margin-block:20px}
 .arc .courier b{font-size:24px;display:block}
 .arc .courier div{padding:10px 14px;background:#0b182bbf;border-radius:14px}
 .arc .courier a{color:#0f1626;text-decoration:none}

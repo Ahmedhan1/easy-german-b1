@@ -1875,8 +1875,8 @@ async function practiceOfDay(db) {
     .map(([q,correct,x,y],i)=>{const a=(day+i)%3,o=[x,y];o.splice(a,0,correct);return {q,o,a};});
   const words = [{l:place,g:"die",ar,en},{l:"Eintritt",g:"der",ar:"دخول",en:"admission"},{l:"frei",ar:"مجاني",en:"free"},{l:"heute",ar:"اليوم",en:"today"},{l:"Schluss",g:"der",ar:"النهاية",en:"end"}];
   const rows=paras.map(t=>rdSplit(t).map(x=>{const i=words.findIndex(w=>w.l===x);return i<0?x:[x,i];}));
-  await db.prepare("INSERT OR IGNORE INTO reading_articles (id,lv,cat,title,summary,paras,words,quiz,src,img,minutes,status,published_at,created,by) VALUES (?1,'A1','Übung',?2,?3,?4,?5,?6,?7,'/assets/study.svg',1,'published',?8,?8,'practice')")
-    .bind(-day,"Heute in der "+place,paras[0],JSON.stringify(rows),JSON.stringify(words),JSON.stringify(quiz),JSON.stringify({name:"Dabei Deutsch · Übung"}),at).run();
+  await db.prepare("INSERT OR IGNORE INTO reading_articles (id,lv,cat,title,summary,paras,words,quiz,src,img,minutes,status,published_at,created,by) VALUES (?1,'A1','Übung',?2,?3,?4,?5,?6,?7,?9,1,'published',?8,?8,'practice')")
+    .bind(-day,"Heute in der "+place,paras[0],JSON.stringify(rows),JSON.stringify(words),JSON.stringify(quiz),JSON.stringify({name:"Dabei Deutsch · Übung"}),at,"/learn/img/rd/practice-"+RD_PLACES[day%7]+".webp").run();
 }
 /** @param {Env} env */
 async function rdLexicon(env) {
@@ -1972,9 +1972,18 @@ async function xpStreak(env, uid) {
   while (days.has(d.toISOString().slice(0, 10))) { n++; d = new Date(d.getTime() - 864e5); }
   return n;
 }
+/** the photo of an article: its own one, the place photo of a practice article, or the photo of its category */
+const RD_PLACES = ["bibliothek", "schule", "werkstatt", "musikschule", "sporthalle", "galerie", "kueche"];
+/** @param {any} a */
+const rdImg = (a) => {
+  if (a.id < 0 && (!a.img || a.img === "/assets/study.svg")) return "/learn/img/rd/practice-" + RD_PLACES[-a.id % 7] + ".webp";
+  if (a.img) return a.img;
+  const c = RD_CATS.includes(a.cat) ? a.cat : "Gesellschaft";
+  return "/learn/img/rd/" + c.toLowerCase().replace(/ü/g, "ue").replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ß/g, "ss").replace(/[^a-z]+/g, "-").replace(/^-|-$/g, "") + ".webp";
+};
 /** the card of an article in a list @param {any} a @param {any} pr */
 const rdCard = (a, pr) => { let src = /** @type {any} */ ({}); try { src = JSON.parse(a.src || "{}"); } catch {}
-  return { id: a.id, lv: a.lv, cat: a.cat, title: a.title, summary: a.summary, img: a.img, alt: a.alt, minutes: a.minutes, published_at: a.published_at, src: { name: src.name || "", url: src.url || "" }, st: pr ? (pr.done ? "done" : "open") : "new", best: pr ? pr.best : null }; };
+  return { id: a.id, lv: a.lv, cat: a.cat, title: a.title, summary: a.summary, img: rdImg(a), alt: a.alt, minutes: a.minutes, published_at: a.published_at, src: { name: src.name || "", url: src.url || "" }, st: pr ? (pr.done ? "done" : "open") : "new", best: pr ? pr.best : null }; };
 /** @param {any} a @param {number} days */
 const rdActive = (a, days) => a.status === "published" && !!a.published_at && a.published_at > rdSince(days);
 
