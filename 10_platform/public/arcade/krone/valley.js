@@ -1,3 +1,4 @@
+import {skyDuel} from "./sky.js";
 import {ports,channel} from "./frontier.js";
 import * as T from "../drache/three.mjs";
 import {V,pi,sin,cos,mat,group,block,round,cyl,cone,rock,rod,put,batch,stone,grass,roof,bark,beast,knight} from "./models.js";
@@ -86,6 +87,16 @@ function scenery(scene){
  const soil=put(scene,new T.Mesh(geo,grass));soil.receiveShadow=true;
  for(const z of [9,-20])block(land,0xbb9966,0,.059+2,z,82,.1,3.5);
  block(land,0xc5a371,0,2.054,14,4,.108,40);
+ // Irregular stone verges and lit wayposts mark the roads at dusk.
+ for(const road of [9,-20])for(const side of [-1,1])for(let i=-40;i<=40;i++){
+   const z=road+side*1.82;
+   block(land,i%3?0x92785a:0xb89a7a,i,2.13,z,.96,.18,.34);
+   if(Math.abs(i)%17===6){
+     cyl(land,wood,i,3.15,z,.085,2.3,.11);
+     block(land,glow,i,4.46,z,.34,.53,.34);
+     cone(land,0x2d3c4d,i,4.89,z,.43,.43,.43);
+   }
+ }
  for(let i=0;i<1150;i++){
    const a=rand()*2*pi,r=44+rand()**1.5*191,x=r*sin(a),z=r*cos(a),y=ground(x,z);
    if(ports.some(([a,b])=>Math.hypot(x-a,z-b)<26)||y<.9||Math.abs(x)<4||Math.abs(z)<4)continue;
@@ -94,6 +105,14 @@ function scenery(scene){
      rock(land,stone,x,y,z,2.9*size,4.7*size,3.1*size).rotation.z=rand();continue;
    }
    cyl(land,wood,x,y+size*1.73,z,.18,3.6*size,.18);
+   if(i%3===1&&z>-115){
+     const leaf=x>110?[0x882c12,0xd86a21,0xf1a23a]:[0x143726,0x326b37,0x719339];
+     for(let branch=0;branch<6;branch++){
+       const a=branch*2.4;
+       rock(land,leaf[branch%3],x+size*1.35*sin(a),y+size*(3.26+branch*.39),z+size*1.35*cos(a),1.85*size,1.6*size,1.69*size).rotation.y=a;
+     }
+     continue;
+   }
    const green=z<-115?0xc7e1e5:x>113?0x974929:[0x183c2e,0x275841,0x3b612d,0x8b581b][i%4];
    for(let j=0;j<3;j++){
      const crown=cone(land,green,x,y+(2.41+1.32*j)*size,z,(1.65-j*.31)*size,3.95*size,(1.65-j*.31)*size);
@@ -263,6 +282,8 @@ export function valley(canvas){
  dust.setAttribute("position",new T.BufferAttribute(flake,3));
  const weather=put(scene,new T.Points(dust,new T.PointsMaterial({size:.14,transparent:true,opacity:.85,depthWrite:false})));
  weather.frustumCulled=false;
+ const tailLight=new T.MeshBasicMaterial({transparent:true,opacity:.82,blending:T.AdditiveBlending,depthWrite:false});
+ const trail=Array.from({length:40},()=>rock(scene,tailLight,0,0,0,.05));
  const dest=new V(),eye=new V();
  let started=false,lastMode="",lastMounted=false;
  function draw(s,t,dt){
@@ -304,6 +325,15 @@ export function valley(canvas){
    wyrm.body.position.set(d.x,d.y+1.62+.063*sin(t*2),d.z);
    wyrm.body.rotation.set(0,-d.heading,flight?-s.bank*.4:0,"YXZ");
    wyrm.pose(t,flight,mounted?s.bank:0,s.fx>0&&mounted);
+   tailLight.color.set([0x8fdcff,0x5bffff,0xff6126,0xffdf61][s.relic]);
+   trail.forEach((p,i)=>{
+     p.visible=mounted&&flight&&Math.abs(s.speed)>4;
+     if(!p.visible)return;
+     const u=(i/40+t*.85)%1,side=(i%2?1:-1)*(3.3+.29*sin(i*27)),back=u*8*Math.sign(s.speed);
+     p.position.set(x+side*cos(heading)-back*sin(heading),y+1.7+.81*sin(t*4.8-u*2)+u*cos(i*46),
+       z+side*sin(heading)+back*cos(heading));
+     p.scale.setScalar((1-u)*(s.relic?.115:.055));
+   });
    player.body.position.set(x,y+(mounted?1.59:0),z);
    player.body.rotation.y=-heading;
    player.pose(t,Math.min(1,Math.abs(s.speed)/6),mounted?0:sin(pi*s.fx/.46),mounted);
@@ -367,5 +397,6 @@ export function valley(canvas){
    const day=.5+.5*cos(t*.014);sun.intensity=.84+day*1.5;hemi.intensity=1.26+.71*day;sky.uniforms.bright.value=.36+.62*day;
    renderer.render(scene,camera);
  }
- return {draw,build};
+ let skyPass;
+ return {draw,build,duel(f,breed){skyPass??=skyDuel(renderer);skyPass(f,breed)}};
 }

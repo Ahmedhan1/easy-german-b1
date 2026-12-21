@@ -1,3 +1,4 @@
+import {cries,paths,arrows,loadout,duel,step,command,sound} from "./storm.js";
 import {ports,orders,companions,channel,calls} from "./frontier.js";
 import {valley,positions,ground} from "./valley.js";
 import {V,pi,sin,cos} from "./models.js";
@@ -49,14 +50,14 @@ const names=[t("القلعة","Keep","Burg"),t("غابة الغرب","Westwood",
 ports.forEach(([x,z],j)=>{sites.push([x,z,18+j]);rewards.push([1,1,2])});
 names.push(t("غابة الزمرد","Emerald Grove","Smaragdwald"),t("حصن الرماد","Ash Keep","Ascheburg"),t("مدينة الجليد","Ice City","Eisstadt"),t("الجسر الغربي","West Bridge","Westbrücke"));
 const distance=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z),clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
-const key="dd.krone.save.1",base={name:"",bag:[20,18,10],lots:Array(9).fill(null),known:[],visits:[],wave:0,health:100,quests:[],spent:{},chapter:0,levels:[0,0,0,0],free:[false,false,false,true],sold:false,breed:0,gold:8};
+const key="dd.krone.save.1",base={relic:0,wins:0,best:0,name:"",bag:[20,18,10],lots:Array(9).fill(null),known:[],visits:[],wave:0,health:100,quests:[],spent:{},chapter:0,levels:[0,0,0,0],free:[false,false,false,true],sold:false,breed:0,gold:8};
 let data=structuredClone(base),saved=true;
 try{
  const d=JSON.parse(localStorage.getItem(key));
  if(d&&typeof d.name==="string"&&Array.isArray(d.lots)&&d.lots.length===9&&d.lots.every(b=>!b||Number.isInteger(b[0])&&titles[b[0]]&&[1,2,3].includes(b[1]))&&d.bag?.length===3&&d.bag.every(Number.isFinite)&&[d.known,d.visits,d.quests].every(Array.isArray))data={...base,...d};
 }catch{saved=false}
 // Saves predate the campaign. Keep valid progress when optional fields are missing or damaged.
-for(const field of ["gold","health","wave"]){
+for(const field of ["gold","health","wave","wins","best"]){
  if(!Number.isSafeInteger(data[field])||data[field]<0)data[field]=base[field];
 }
 data.known=[...new Set(data.known.filter(i=>Number.isInteger(i)&&words[i]))];
@@ -66,7 +67,8 @@ if(!Array.isArray(data.free)||data.free.length!==4)data.free=[false,false,false,
 data.free=data.free.map((v,i)=>i===3||v===true||data.levels[i]>0);
 if(![0,1,2,3].includes(data.breed)||data.breed&&!data.levels[data.breed-1])data.breed=0;
 if(!Number.isInteger(data.chapter)||data.chapter<0||data.chapter>orders.length)data.chapter=0;
-const s={breed:data.breed,x:0,z:21,y:2,heading:0,bank:0,pitch:0,orbit:0,zoom:1,speed:0,mode:"loading",mounted:true,
+if(!data.wins||![0,1,2,3].includes(data.relic))data.relic=0;
+const s={relic:data.relic,breed:data.breed,x:0,z:21,y:2,heading:0,bank:0,pitch:0,orbit:0,zoom:1,speed:0,mode:"loading",mounted:true,
  dragon:{x:0,y:2,z:21,heading:0},blocks:[],enemies:[],fx:0,aim:new V(),bolt:0,from:new V(),to:new V()};
 const keys=new Set(),stick={x:0,y:0};
 let view,now=0,last=0,dt=0,cool=0,raid=false,notice,production=0,word=7,nearest=null,destination=0,plot=0,voice=true;
@@ -106,7 +108,7 @@ function show(mode,html,cls=""){
  panel.scrollTop=0;toast("");
 }
 function intro(){
- show("intro",`<small dir="ltr">DABEI　/　DRACHENREICH</small><h1>${t("مملكة التنانين","Dragon Realm","Drachenreich")}</h1>
+ show("intro",`<small dir="ltr">DABEI　/　DRACHENREICH　✦</small><h1>${t("مملكة التنانين","Dragon Realm","Drachenreich")}</h1>
  <p>${t("حراس الرماد قطعوا طريق النهر. افتح «العهد» واسمع نداء التنين بالألماني عشان توحّد الممالك.","The Ash Guard cut the river route. Open Saga and follow your dragon’s German calls to reunite the realms.","Die Aschewache blockiert den Fluss. Öffne die Saga und folge den Rufen deines Drachen, um die Reiche zu vereinen.")}</p>
  <label>${t("اسم المملكة","Realm name","Name des Reichs")}<input maxlength="24" id="name" dir="auto" value="${esc(data.name||"Falkenstein")}"></label>
  <div class="row">${btn("enter",data.name?t("كمّل","Continue","Weiter"):t("ادخل العالم","Enter","Betreten"),true)}
@@ -169,7 +171,7 @@ function speak(i){
  };
  const local=window.speechSynthesis?.getVoices().find(v=>v.localService&&v.lang.startsWith("de"));
  if(!local)return fallback();
- const u=new SpeechSynthesisUtterance(words[i]?words[i][0]+". "+words[i][3]:[...orders,...calls][i-words.length][0]);
+ const u=new SpeechSynthesisUtterance(words[i]?words[i][0]+". "+words[i][3]:[...orders,...calls,...cries][i-words.length][0]);
  u.voice=local;u.lang="de-DE";u.rate=.84;u.onerror=fallback;speechSynthesis.speak(u);
 }
 function lesson(i,collect=false){
@@ -304,7 +306,7 @@ function action(a){
    s.y=air()?y:y+8;s.speed=0;
  }
  if(a==="attack"&&cool<=0){
-   cool=s.mounted?.66:.49;s.fx=.46;
+   cool=s.mounted?(data.relic===2?.45:.66):.49;s.fx=.46;
    const f=new V(sin(s.heading),0,-cos(s.heading)),range=s.mounted?24:4.6;
    s.aim.set(s.x+f.x*range,s.y+1,s.z+f.z*range);
    const strength=data.lots.reduce((v,b)=>v+(b?.[0]===3?b[1]:0),0);
@@ -317,7 +319,7 @@ function action(a){
      if(first)s.aim.set(e.x,ground(e.x,e.z)+1,e.z);
      first=false;
    }
-   if(first&&!raid&&nearest&&cool>0){toast(words[word][0]+" · "+meaning(word));speak(word)}
+   if(first&&!raid&&nearest&&cool>0){toast(words[word][0]+(lang==="de"?"":" · "+meaning(word)));speak(word)}
  }
  refresh();
 }
@@ -370,6 +372,7 @@ function battle(){
 }
 
 function refresh(){
+ $("storm").textContent="ϟ "+t("العاصفة","Storm","Sturm");$("storm").disabled=raid;
  $("saga").textContent="♛ "+t("العهد","Saga","Saga")+(orders[data.chapter]?.[4](data)?" ✓":"");
  $("realm").textContent="♜ "+data.name;
  $("stock").textContent=bag(data.bag);
@@ -377,7 +380,7 @@ function refresh(){
  $("target").innerHTML=`<span style="display:inline-block;transform:rotate(${dir}rad)">↑</span> ${names[destination]} · ${r} m`;
  if(raid)$("target").textContent=t("واجه أقرب عدو","Face nearest foe","Gegner anvisieren");
  $("status").textContent=`${siege>=0?"🛡 "+shield:"♥ "+data.health+"/"+hp()}　${raid?"⚔ "+s.enemies.length:(air()?Math.round(s.y-ground(s.x,s.z))+" m":s.mounted?t("على الأرض","Ground","Boden"):t("فارس","Rider","Ritter"))}`;
- $("learn").textContent=signal>=0?"▷ "+calls[signal][0]+" · "+Math.ceil(expires-now):"▷ "+words[word][0]+" · "+meaning(word);
+ $("learn").textContent=signal>=0?"▷ "+calls[signal][0]+" · "+Math.ceil(expires-now):"▷ "+words[word][0]+(lang==="de"?"":" · "+meaning(word));
  $("mount").textContent=s.mounted?t("انزل","Dismount","Absteigen"):distance(s,s.dragon)>6.8?t("نادِ","Call","Rufen"):t("اركب","Ride","Reiten");
  $("land").textContent=air()?t("اهبط","Land","Landen"):t("طير","Fly","Fliegen");
  $("attack").textContent=s.mounted?t("نار","Fire","Feuer"):t("سيف","Sword","Schwert");
@@ -416,7 +419,7 @@ function update(){
    if(s.y>29)dir=1;
  }
  s.heading+=turn*dt*(s.mounted?2:2.8);s.bank+=(turn-s.bank)*(1-Math.exp(-dt*6));
- const speed=(s.mounted?(air()?(data.quests.includes(5)?26:19)*(data.breed===0?1.18:1):6):5)*dir*(down("ShiftLeft")?1.6:1);
+ const speed=(s.mounted?(air()?(data.quests.includes(5)?26:19)*(data.breed===0?1.18:1)*(data.relic===1?1.25:1):6):5)*dir*(down("ShiftLeft")?1.6:1);
  s.speed+=(speed-s.speed)*(1-Math.exp(-dt*8));
  const x=s.x+sin(s.heading)*s.speed*dt,z=s.z-cos(s.heading)*s.speed*dt;
  const floor=ground(x,z),flying=air()||s.mounted&&lift>0;
@@ -435,15 +438,94 @@ function update(){
  production+=dt;
  if(production>=30){
    production=0;const [forest,ash,ice,dock]=data.levels,inc=[2*forest,2*ash,2*dock];
-   data.gold+=ice*3+dock;if(ice||dock)save();
+   data.gold+=ice*3+dock+(data.relic===3?3:0);if(ice||dock||data.relic===3)save();
    for(const b of data.lots)if(b&&[0,4,5].includes(b[0]))inc[b[0]===0?2:b[0]-4]+=2*b[1];
    if(inc.some(Boolean)){earn(inc);toast("+ "+bag(inc))}
  }
  syncClock+=dt;if(syncClock>.13){syncClock=0;scan();refresh()}
 }
+const skyTitle=t("عرش العاصفة","Storm Throne","Sturmthron");
+const voiceIndex=words.length+orders.length+calls.length;
+let fight=null,hint=false;
+const skyHUD=$("duel");
+function relics(){
+ if(!data.wins)return "";
+ const choices=[t("الريح · سرعة الطيران +٢٥٪","Wind · +25% flight","Wind · +25% Flugtempo"),
+ t("الجمر · نار كل ٠٫٤٥ ثانية","Ember · fire every 0.45 s","Glut · Feuer alle 0,45 s"),
+ t("التاج · ٣ ذهب كل ٣٠ ثانية","Crown · 3 gold per 30 s","Krone · 3 Gold je 30 s")];
+ return `<h3>${t("اختار أثر واحد للمملكة","Equip one realm relic","Ein Reichsrelikt wählen")}</h3>
+ <div class="grid">${choices.map((label,i)=>btn("relic"+(i+1),(data.relic===i+1?"✓ ":"")+label,data.relic===i+1)).join("")}</div>`;
+}
+function briefing(){
+ if(raid)return;
+ const kit=loadout(data);
+ show("brief",`<small>DRACHENREICH　✦　VOLTAR</small><h1>${skyTitle}</h1>
+ <p>${t("فولتار بيحاصر قوافل النهر. نفّذ اتجاهات الألماني بالترتيب قبل البرق. اضغط الجملة للترجمة. تقدر تعيد الحركة قبل انتهاء الوقت.","Voltar hunts the river caravans. Enter each German direction in order before lightning strikes. Tap the sentence for a hint. Re-enter to correct.","Voltar jagt die Flusskarawanen. Gib die Richtungen vor dem Blitz der Reihe nach ein. Tippe für Hilfe. Erneute Eingabe korrigiert.")}</p>
+ <p>${t("بعد التفادي اختار نار أو علاج. ٣ مراوغات بتشحن ضربة ثلاثية. الحدّاد والأبراج بيزوّدوا الضرر والأسوار بتقوّي درعك.","After dodging, fire or heal. Three dodges charge triple damage. Forges and towers add damage. Walls add armour.","Nach dem Ausweichen feuern oder heilen. Dreimal ausweichen lädt den Dreifachschlag. Schmieden und Türme stärken Angriffe, Mauern den Schutz.")}</p>
+ <b dir="ltr">${dragons[data.breed][0]}　🛡 ${kit.armor}　⚔ ${kit.power}+${kit.support}　✚ ${kit.repair}</b>
+ <div class="row">${btn("normal",t("ابدأ المواجهة","Challenge","Kampf"),true)}${btn("elite",t("النخبة","Elite","Elite")+(data.wins?"":" 🔒"),false,!data.wins)}</div>
+ ${relics()}<div class="row">${back()}<span>♛ ${data.wins}　★ ${data.best}</span></div>`,"intro tempest");
+}
+function renderDuel(){
+ const f=fight,warn=f.mode==="warn",open=f.mode==="open",c=cries[f.cue];
+ $("throne").textContent=`VOLTAR　${["I","II","III"][f.phase-1]}　${f.boss} / ${f.total}`;
+ $("foe").style.width=100*f.boss/f.total+"%";
+ $("shield").textContent=`🛡 ${f.hp}　${"◆".repeat(f.charge)}${"◇".repeat(3-f.charge)}　×${f.chain}`;
+ $("call").textContent=warn?"▷ "+c[0]:open?t("اضرب أو اتعافى","Fire or heal","Feuern oder heilen"):f.mode==="strike"?f.chain?"✓":"−"+((f.hard?32:21)+3*f.phase):f.heal?"✚":"⚡";
+ $("cue").textContent=warn?(hint?t(c[1],c[2],paths[f.cue].map(i=>arrows[i]).join(" "))+"　":"")+paths[f.cue].map((_,i)=>arrows[f.steps[i]]||"·").join(" "):"";
+ $("maneuver").hidden=!warn;$("counter").hidden=!open;
+ $("burst").disabled=f.charge<3;$("heal").disabled=f.hp>=f.armor;
+}
+function duelEvent(event){
+ if(!event)return;
+ sound(event,voice);
+ if(event==="warn"){hint=false;speak(voiceIndex+fight.cue)}
+ if(event==="win"||event==="loss"){
+   silence();skyHUD.hidden=true;
+   const won=event==="win",f=fight,value=f.hard?32:14;
+   if(won){data.gold+=value;data.wins++;data.best=Math.max(data.best,Math.round(1000*f.perfect/f.turn)+f.hp+(f.hard?500:0));save()}
+   show("verdict",`<small>VOLTAR　/　${skyTitle}</small>
+    <h2>${won?t("الطريق آمن!","The route is safe!","Der Weg ist frei!"):t("انسحبت القافلة","The caravan withdrew","Die Karawane floh")}</h2>
+    <p>${t("مراوغات ناجحة","Dodges","Ausgewichen")}　${f.perfect}/${f.turn}　${won?"🪙 +"+value:""}</p>
+    <div class="row">${btn("storm",won?t("اختار أثر","Choose relic","Relikt wählen"):t("جولة جديدة","New run","Neue Runde"),true)}${back()}</div>`);
+   fight=null;return;
+ }
+ renderDuel();
+}
+function duelPause(){
+ silence();skyHUD.hidden=true;
+ show("break",`<h2>${skyTitle}</h2><div class="row">${btn("resume",t("كمّل","Resume","Weiter"),true)}${btn("retreat",t("انسحاب","Withdraw","Rückzug"))}</div>`);
+}
+function duelAction(a){
+ if(a==="storm"){briefing();return}
+ if(s.mode==="brief"&&data.wins&&/^relic[123]$/.test(a)){
+   s.relic=data.relic=Number(a.at(-1));save();briefing();return;
+ }
+ if(s.mode==="brief"&&(a==="normal"||a==="elite"&&data.wins)){
+   fight=duel(data,a==="elite");
+   $("fire").textContent=t("نار","Fire","Feuer")+" · F";$("heal").textContent=t("علاج","Heal","Heilen")+" · H";
+   $("burst").textContent=t("غضب","Fury","Wut")+" ×3 · X";
+   panel.hidden=true;skyHUD.hidden=false;s.mode="duel";duelEvent("warn");return;
+ }
+ if(s.mode==="break"){
+   if(a==="retreat"){fight=null;enter()}
+   if(a==="resume"){panel.hidden=true;skyHUD.hidden=false;s.mode="duel";if(fight.mode==="warn")speak(voiceIndex+fight.cue)}
+   return;
+ }
+ if(s.mode!=="duel")return;
+ if(a==="hold")return duelPause();
+ if(a==="call"&&fight.mode==="warn"){hint=true;speak(voiceIndex+fight.cue);renderDuel();return}
+ duelEvent(command(fight,a.startsWith("dir")?Number(a.slice(3)):a));
+}
+
+
 function animate(ms){
  dt=Math.min(.094,(ms-last)*.001);last=ms;
- if(["play","intro","build"].includes(s.mode)){
+ if(s.mode==="duel"){
+   duelEvent(step(fight,dt));
+   if(fight){$("timer").style.width=100*fight.left/fight.span+"%";view.duel(fight,data.breed)}
+ }
+ if(["play","build"].includes(s.mode)){
    now+=dt;if(s.mode==="play")update();
    view.draw(s,now,dt);
  }
@@ -458,6 +540,7 @@ function raidMenu(){
 document.addEventListener("click",e=>{
  const b=e.target.closest("button");if(!b||b.disabled)return;
  const a=b.dataset.do||b.id,i=Number(a.replace(/^[a-z]+/,""));
+ if(a==="storm"||["duel","brief","break"].includes(s.mode)&&a!=="back")return duelAction(a);
  council(a,i);
  if(a==="enter"){
    data.name=$("name").value.trim().slice(0,24)||"Falkenstein";save();enter();toast(saved?instructions.slice(0,instructions.indexOf(".")+1):"⚠ Storage");return;
@@ -503,6 +586,11 @@ document.addEventListener("click",e=>{
  if(["land","mount","attack"].includes(a))action(a);
 });
 document.onkeydown=e=>{
+ if(s.mode==="duel"){
+   const action={ArrowLeft:"dir0",ArrowRight:"dir1",ArrowUp:"dir2",ArrowDown:"dir3",KeyA:"dir0",KeyD:"dir1",KeyW:"dir2",KeyS:"dir3",KeyH:"heal",KeyF:"fire",KeyX:"burst",Escape:"hold",KeyG:"call"}[e.code];
+   if(action){e.preventDefault();if(!e.repeat)duelAction(action)}
+   return;
+ }
  if(s.mode!=="play"){if(e.key==="Enter"&&e.target.id==="name")panel.querySelector("button").click();return}
  if(e.key==="Escape")return help();
  if(e.code==="Space"||e.key.startsWith("Arrow"))e.preventDefault();
@@ -513,7 +601,7 @@ document.onkeydown=e=>{
  }
 };
 document.onkeyup=e=>keys.delete(e.code);
-window.onblur=()=>{keys.clear();pointed=false;stick.x=stick.y=0;if(s.mode==="play")help()};
+window.onblur=()=>{keys.clear();pointed=false;stick.x=stick.y=0;if(s.mode==="duel")duelPause();else if(s.mode==="play")help()};
 const pad=$("stick");
 function move(e){
  const r=pad.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2;

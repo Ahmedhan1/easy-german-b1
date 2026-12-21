@@ -97,3 +97,70 @@ input{width:100%;margin-top:6px;background:#0b2139bd}
 .brood i{float:inline-start;width:62px;height:62px;margin-inline-end:10px}
 @media(max-width:540px){.brood i{float:none;margin:0 auto 4px}.brood button{text-align:center;padding:8px}.order .wyrm{width:76px;height:76px}}
 @media(max-height:510px) and (orientation:landscape){.tools{grid-template-columns:repeat(4,auto);gap:3px}.tools button{padding:4px;font-size:.76rem}}
+#panel.intro,html[dir=rtl] #panel.intro{background:linear-gradient(90deg,#020e19f5,#071527bd 33%,transparent 69%),url("./storm.webp") center/cover}
+.intro .card{margin:auto auto auto 5vw;width:min(435px,44vw)}
+.intro h1{color:#ffdf9f;letter-spacing:-.025em;text-wrap:balance}
+.intro small{font-size:.75rem;letter-spacing:2px}
+.intro p{color:#e1eef4;line-height:1.72}
+#storm{color:#9ff9ff;border-color:#58b7de;background:linear-gradient(135deg,#183c52,#081628)}
+#duel{position:fixed;inset:0;background:linear-gradient(#030f1b9e,transparent 24%,transparent 66%,#04101bd9);text-align:center;touch-action:none;user-select:none}
+#duel button{box-shadow:0 4px 20px #02102088}
+#hold{position:absolute;right:3%;top:3%}
+#gauges,#orders,#maneuver,#counter{position:absolute;left:50%;translate:-50% 0}
+#gauges{width:min(490px,65%);top:3%;text-shadow:0 1px 5px #000;letter-spacing:2px}
+.track{background:#081328db;border:1px solid #ffda9663;border-radius:99px;height:8px;overflow:hidden;margin:6px 0}
+.track i{display:block;height:100%;background:linear-gradient(90deg,#bd3955,#ffb857)}
+#shield{color:#b3f8ff;letter-spacing:1px}
+#orders{bottom:calc(11% + 50px);width:min(400px,88%)}
+#call{font-size:clamp(16px,2vw,21px);width:100%;border-color:#ace8ff96}
+#timer{background:linear-gradient(90deg,#2bbcf4,#d1faff)}
+#cue{font-size:1.18rem;font-weight:bold;text-shadow:0 1px 4px black;color:#fff3bb;min-height:28px}
+#maneuver,#counter{bottom:max(4%,env(safe-area-inset-bottom));white-space:nowrap}
+#maneuver button{width:min(19vw,80px);font-size:26px;line-height:1;border-radius:18px;background:linear-gradient(#284966ed,#081526);min-height:54px;border-color:#a2dcf995}
+#duel button+button{margin-inline-start:7px}
+#burst{color:#91f8ff}
+@media(max-width:780px) and (orientation:portrait){
+ #panel.intro,html[dir=rtl] #panel.intro{background:linear-gradient(transparent 20%,#041220b8 46%,#05101d 74%),url("./storm.webp") 73% top/auto 60% no-repeat,#05101d}
+ .intro .card{margin:auto auto 0;width:100%;background:linear-gradient(transparent,#05101de0 18%);padding-top:25px}
+ .intro p{line-height:1.5}
+ #orders{bottom:14%}
+}
+@media(max-height:610px){
+ .tools{gap:3px}
+ #orders{bottom:5%;max-width:40%}
+ #maneuver,#counter{bottom:4%;width:96%;display:flex;justify-content:space-between;pointer-events:none}
+ #counter button{font-size:12px;padding:5px}
+ #counter button:nth-child(2){margin-inline-end:auto}
+ #maneuver button:nth-child(3){margin-inline-start:auto}
+ #maneuver[hidden],#counter[hidden]{display:none}
+ #cue{min-height:20px}
+}
+@media(max-height:550px) and (orientation:landscape){
+ .tools{grid-template-columns:repeat(5,auto);left:23%;max-width:49%;top:12px}
+ .tools button{font-size:.78rem;min-height:36px;padding:3px}
+}
+.tempest h1{font-size:clamp(30px,3.2vw,51px)}
+.tempest h3{margin-bottom:0}
+.tempest .grid button{font-size:.86rem}
+#notice{top:37%;max-width:52%}
+@media(max-height:610px){#notice{top:40%}#orders{bottom:2%;max-width:36%}#counter button{max-width:14vw;white-space:normal}}
+@media(max-width:480px){#notice{max-width:56%;font-size:.85rem}}
+#actions button{padding-inline:5px}
+@media(orientation:landscape){
+ #actions{max-width:min(34vw,228px)}
+ #orders{bottom:2.5%;width:min(37%,370px)}
+ #maneuver,#counter{bottom:4%;display:flex;justify-content:space-between;width:95%;pointer-events:none}
+ #maneuver[hidden],#counter[hidden]{display:none}
+ #maneuver button{width:min(12vw,80px)}
+ #maneuver button:nth-child(3){margin-inline-start:auto}
+ #counter button{max-width:13vw;white-space:normal}
+ #counter button:nth-child(2){margin-inline-end:auto}
+ #cue:empty{display:none}
+}
+@media(orientation:landscape) and (max-height:490px){
+ #orders{bottom:1%;max-width:35%}
+ #call{font-size:14px;padding:4px}
+ #gauges{font-size:.82rem;top:2%;width:44%}
+ #gauges .track{margin:2px 0;height:6px}
+ #cue{font-size:.96rem}
+}

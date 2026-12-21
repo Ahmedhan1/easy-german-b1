@@ -12,7 +12,7 @@ assert(["localhost","127.0.0.1"].includes(new URL(baseURL).hostname));
  await p.route("**/krone/valley.js",async r=>{
    const res=await r.fetch();
    const src=(await res.text()).split("export function valley(")[0];
-   await r.fulfill({response:res,body:src+"export function valley(){return {build(){},draw(s){window.snap=structuredClone(s)}}}"});
+   await r.fulfill({response:res,body:src+"export function valley(){return {build(){},duel(){},draw(s){window.snap=structuredClone(s)}}}"});
  });
  await p.addInitScript(()=>{
    let next,ms=0;
@@ -93,13 +93,49 @@ assert(["localhost","127.0.0.1"].includes(new URL(baseURL).hostname));
      fly(n);press("restore");press("saga");
    }
    press("reward");ok(read().chapter===13&&read().levels.every(v=>v===2),"trade alliance");
+   // Voltar uses the real combat logic and a renderer double on the accelerated clock.
+   press("storm");ok(document.querySelector('[data-do=elite]').disabled,"elite initially locked");
+   const gold=read().gold;
+   press("normal");tick(10);press("hold");tick(900);press("resume");
+   press("call");ok($("cue").innerText.length>2,"translation");
+   tick(1100);ok(read().wins===0&&read().gold===gold&&!$("panel").hidden,"defeat without penalty");
+   const actions={
+     "Flieg nach links!":[0],"Weich nach rechts aus!":[1],"Steig höher!":[2],"Tauch nach unten!":[3],
+     "Links, dann nach oben!":[0,2],"Rechts, dann nach unten!":[1,3],
+     "Nach oben, dann nach rechts!":[2,1],"Nach unten, dann nach links!":[3,0]
+   };
+   function flyBattle(level){
+     press("storm");press(level);
+     let dodges=0,bursts=0,healed=false;
+     for(let n=0;n<3000&&$("panel").hidden;n++){
+       if(!$("maneuver").hidden){
+         const seq=actions[$("call").textContent.slice(2)];
+         ok(seq,"German combat prompt");
+         if(dodges++)for(const j of seq)press("dir"+j);
+         while(!$("maneuver").hidden&&$("panel").hidden)tick();
+       }else if(!$("counter").hidden){
+         if(!healed){press("heal");healed=true}
+         else if(!$("burst").disabled){press("burst");bursts++}
+         else press("fire");
+       }
+       tick();
+     }
+     ok(healed&&bursts&&dodges>4&&!$("panel").hidden,"healing, fury and result");
+   }
+   flyBattle("normal");ok(read().wins===1&&read().gold===gold+14,"normal reward");
+   press("storm");press("relic1");press("relic3");press("back");
+   ok(read().relic===3,"one equipped relic");
+   const before=read().gold;tick(605);ok(read().gold>=before+3,"realm income");
+   flyBattle("elite");ok(read().wins===2&&read().best>0,"elite reward");
+   press("back");press("storm");press("normal");press("hold");press("retreat");tick();
+   ok(snap.mode==="play"&&read().wins===2,"safe retreat");
    return read().wave;
  });
  assert.equal(out,1);
  await go();await ready();assert.equal(await p.inputValue("#name"),"<World>");
  await p.evaluate(()=>{
    const key="dd.krone.save.1",d=JSON.parse(localStorage.getItem(key));
-   if(d.chapter!==13||d.breed!==3||!d.levels.every(l=>l===2))throw Error("realm progress");
+   if(d.wins!==2||d.relic!==3||d.chapter!==13||d.breed!==3||!d.levels.every(l=>l===2))throw Error("realm progress");
    for(const key of ["chapter","breed","levels","free"])delete d[key];
    Object.assign(d,{gold:"invalid",spent:null,known:[0,888]});
    localStorage.setItem(key,JSON.stringify(d));
@@ -110,7 +146,7 @@ assert(["localhost","127.0.0.1"].includes(new URL(baseURL).hostname));
  await p.click('[data-do="back"]');await p.click("#saga");
  assert.equal(await p.locator('[data-do="breed1"]').isDisabled(),true);
  assert.deepEqual(errors,[]);
- console.log("PASS access, name escaping, journal, cooldown, sword, mount, climb, reverse, turning, land, plots, price guard, defence, upgrade, demolition, production, waypoint, all four gates, three quests, fast travel, market, port, four dragons, three sieges, production, upgrades, all 13 orders and reload");
+ console.log("PASS access, name escaping, journal, cooldown, sword, mount, climb, reverse, turning, land, plots, price guard, defence, upgrade, demolition, production, waypoint, all four gates, three quests, fast travel, market, port, four dragons, three sieges, production, upgrades, all 13 orders, Voltar defeat, normal and elite victory, fury, healing, retreat, relics and reload");
  console.log("1 passed, 0 failed");
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});
