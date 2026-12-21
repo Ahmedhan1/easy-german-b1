@@ -1,3 +1,5 @@
+import {islands,islandAt,shore} from "./isles.js";
+import {coast} from "./coast.js";
 import {skyDuel} from "./sky.js";
 import {ports,channel} from "./frontier.js";
 import * as T from "../drache/three.mjs";
@@ -5,6 +7,11 @@ import {V,pi,sin,cos,mat,group,block,round,cyl,cone,rock,rod,put,batch,stone,gra
 const clamp=T.MathUtils.clamp;
 export const ground=(x,z)=>{
  const r=Math.hypot(x,z),edge=clamp((r-39)/34,0,1);
+ if(r>258){
+   const id=islandAt(x,z);
+   if(id<0)return -4;
+   const [a,b]=islands[id];return shore(x-a,z-b);
+ }
  const river=Math.abs(Math.abs(x)-channel(z));
  const road=clamp((Math.abs(z)-4)/9,0,1);
  if(road===0&&Math.abs(x)<160)return 2;
@@ -53,14 +60,14 @@ function fortress(p){
  }
  for(const y of [1,3.16])block(p,0x302c28,0,y,4.96,3.26,.183,.14);
 }
-function house(p,type,lv){
+function house(p,type,lv,tiles=0x963f29,plaster=cream){
  const h=2.81+lv*.61;
- block(p,cream,0,h/2,0,5.22,h,4.7);
+ block(p,plaster,0,h/2,0,5.22,h,4.7);
  block(p,stone,0,.31,0,5.55,.72,4.93);
  for(let i=-2;i<=2;i++)block(p,wood,i*1.24,h/2,0,.14,h,4.885);
  for(const i of [-1,1]){
    block(p,wood,0,h-.15,i*2.3,5.51,.23,.32);
-   block(p,type===3?roof:0x963f29,0,h+.97,i*1.45,6,.32,3.72).rotation.x=i*.611;
+   block(p,type===3?roof:tiles,0,h+.97,i*1.45,6,.32,3.72).rotation.x=i*.611;
    block(p,glow,1.8*i,1.81,2.38,.79,.91,.215);
  }
  block(p,wood,0,1.36,2.49,1.46,2.72,.27);
@@ -129,8 +136,8 @@ function scenery(scene){
  const ridge=new T.PlaneGeometry(1,1,156,8),v=ridge.attributes.position;
  for(let i=0;i<v.count;i++){
    const a=(v.getX(i)+.5)*2*pi,u=v.getY(i)+.5;
-   const radius=266+u*29+4*cos(a*11)+rand()*5;
-   v.setXYZ(i,sin(a)*radius,u*(17+5*sin(13*a)+7*cos(7*a)+rand()*10)-8,cos(a)*radius);
+   const radius=263+u*29+4*cos(a*11)+rand()*5;
+   v.setXYZ(i,sin(a)*radius,Math.min(22,u*(17+5*sin(13*a)+7*cos(7*a)+rand()*10))*Math.min(1,Math.abs(sin(a*2))*4)-8,cos(a)*radius);
  }
  ridge.computeVertexNormals();
  put(land,new T.Mesh(ridge,mat(0x485064)));
@@ -186,14 +193,18 @@ export function valley(canvas){
  const surface=new T.MeshPhongMaterial({color:0x18677b,shininess:85,specular:0xafd0db});
  surface.onBeforeCompile=shader=>{
    shader.uniforms.tide=tide;
-   shader.fragmentShader="uniform float tide;\n"+shader.fragmentShader.replace("#include <normal_fragment_maps>",`
+   shader.vertexShader="varying vec2 ocean;\n"+shader.vertexShader.replace("#include <begin_vertex>","#include <begin_vertex>\n ocean=position.xy;");
+   shader.fragmentShader="varying vec2 ocean; uniform float tide;\n"+shader.fragmentShader.replace("#include <normal_fragment_maps>",`
      #include <normal_fragment_maps>
-     vec2 p=vViewPosition.xz;
+     vec2 p=ocean*.72;
+     p+=.58*vec2(sin(.33*p.y+tide),cos(.41*p.x-.8*tide));
+     float drift=sin(.87*p.x+.72*p.y+tide*.68);
+     float nearWater=1.-smoothstep(40.,155.,length(vViewPosition));
      float wave=sin(2.3*p.y+sin(p.x*1.8+tide)+tide*1.4);
-     normal=normalize(normal+vec3(.07*cos(p.x*2.+tide),.08*wave,.06*wave));
-     diffuseColor.rgb+=.045*wave;`);
+     normal=normalize(normal+(.02+.06*nearWater)*vec3(cos(p.x*2.+tide),wave,drift));
+     diffuseColor.rgb+=.012*wave*nearWater+.012*drift;`);
  };
- const water=put(scene,new T.Mesh(new T.PlaneGeometry(760,760),surface));
+ const water=put(scene,new T.Mesh(new T.PlaneGeometry(1700,1700),surface));
  water.rotation.x=-pi/2;
  const sun=put(scene,new T.DirectionalLight(0xffe2ad,2.21),-35,55,28);
  const hemi=put(scene,new T.HemisphereLight(0xcdeaff,0xc7a880,1.42));
@@ -201,7 +212,7 @@ export function valley(canvas){
  sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);
  Object.assign(sun.shadow.camera,{left:-49,right:49,bottom:-49,top:49,near:1,far:155});sun.shadow.camera.updateProjectionMatrix();sun.shadow.normalBias=.055;
  scene.fog=new T.FogExp2(0xf7d9ad,.0105);
- const keep=scenery(scene);
+ const keep=scenery(scene),drawCoast=coast(scene,house,tower);
  const wyrm=beast(scene),player=knight(scene),buildings=[],raiders=[],folks=[],sparks=[];
  const flame=put(scene,new T.PointLight(0xff6600,0,12));
  const bolt=put(scene,new T.Mesh(new T.CylinderGeometry(.055,.055,1,6),glow));
@@ -300,12 +311,14 @@ export function valley(canvas){
    if(cursor.visible){const [x,z]=positions[s.plot];cursor.position.set(x,2.29,z)}
    if(mode==="play"&&frames%4===0)renderer.shadowMap.needsUpdate=true;
    tide.value=t;
+   scene.fog.density=mode==="design"?.002:.0105;
    wyrm.tint(s.breed);
-   const zone=x<-108?0:x>108?1:z<-119?2:-1;
-   scene.fog.color.lerp(new T.Color([0xb5dccc,0xffb07a,0xc3e3ff][zone]??0xf7d9ad),dt*2);
-   weather.visible=zone>=0;
+   const coastId=islandAt(x,z,112);
+   const zone=coastId>=0?coastId:x<-108?0:x>108?1:z<-119?2:-1;
+   scene.fog.color.lerp(new T.Color([0xb5dccc,0xffb07a,0xc3e3ff,0xfcd092][zone]??0xf7d9ad),dt*2);
+   weather.visible=zone>=0&&mode!=="design";
    if(weather.visible){
-     weather.material.color.set([0xffed76,0xff782f,0xffffff][zone]);
+     weather.material.color.set([0xffed76,0xff782f,0xffffff,0xffe59c][zone]);
      weather.position.set(x,y,z);
      for(let i=0;i<flake.length;i+=3){
        flake[i]=21*sin(i*8.4)+sin(t+i);
@@ -314,10 +327,10 @@ export function valley(canvas){
      }
      dust.attributes.position.needsUpdate=true;
    }
-   guardian.body.visible=zone>=0;
+   guardian.body.visible=zone>=0&&mode!=="design";
    if(zone>=0){
-     const [gx,gz]=ports[zone],a=t*.38;
-     guardian.tint(zone+1);guardian.body.position.set(gx+24*cos(a),27+4*sin(t),gz+24*sin(a));
+     const [gx,gz]=coastId>=0?islands[coastId]:ports[zone],a=t*.38;
+     guardian.tint((zone+1)%4);guardian.body.position.set(gx+24*cos(a),27+4*sin(t),gz+24*sin(a));
      guardian.body.rotation.set(0,a+pi,-.28);guardian.pose(t+.7,true,.3,false);
    }
    const d=mounted?s:dragon;
@@ -362,7 +375,9 @@ export function valley(canvas){
    districts.forEach(b=>b.o.visible=mode!=="build"&&Math.hypot(b.o.position.x-x,b.o.position.z-z)<185);
    keep.visible=true;
    buildings.forEach(b=>b.o.visible=true);
-   if(mode==="intro"){
+   drawCoast(s,t,camera,eye,dest);
+   if(mode==="design"){/* coast sets the overhead camera */}
+   else if(mode==="intro"){
      const a=2.39+.36*sin(t*.37)-d.heading;
      eye.set(d.x+sin(a)*(portrait?12:10),d.y+(portrait?2.7:3.32),d.z+cos(a)*(portrait?12:10));
      dest.set(d.x+(portrait?0:document.documentElement.dir==="rtl"?-2.5:2.5),d.y+(portrait?-.2:2.3),d.z);
@@ -376,6 +391,12 @@ export function valley(canvas){
      dest.set(x+sin(a)*3,y+(mounted?2.48:1.64),z-cos(a)*3);
      // Cut away an obstructing settlement rather than pushing the lens inside the rider.
      for(const b of s.blocks){
+       if(b.custom){
+         const dx=eye.x-x,dz=eye.z-z;
+         const q=clamp(((b.x-x)*dx+(b.z-z)*dz)/(dx*dx+dz*dz),0,1);
+         if(q>0&&Math.hypot(x+dx*q-b.x,z+dz*q-b.z)<b.r+1&&eye.y<b.h)eye.y=b.h+3;
+         continue;
+       }
        const dx=eye.x-x,dz=eye.z-z;
        const u=clamp(((b.x-x)*dx+(b.z-z)*dz)/(dx*dx+dz*dz),0,1);
        if(u>0&&Math.hypot(x+dx*u-b.x,z+dz*u-b.z)<b.r+1.3&&y+(eye.y-y)*u<b.h+1){
@@ -398,5 +419,12 @@ export function valley(canvas){
    renderer.render(scene,camera);
  }
  let skyPass;
- return {draw,build,duel(f,breed){skyPass??=skyDuel(renderer);skyPass(f,breed)}};
+ function pick(x,y,id){
+   const ray=new T.Raycaster(),pt=new V();
+   ray.setFromCamera({x:x/innerWidth*2-1,y:1-y/innerHeight*2},camera);
+   if(!ray.ray.intersectPlane(new T.Plane(new V(0,1,0),-4.36),pt))return null;
+   const u=Math.round((pt.x-islands[id][0])/9)+3,v=Math.round((pt.z-islands[id][1])/9)+3;
+   return u>=0&&v>=0&&u<7&&v<7?v*7+u:null;
+ }
+ return {draw,build,pick,duel(f,breed){skyPass??=skyDuel(renderer);skyPass(f,breed)}};
 }

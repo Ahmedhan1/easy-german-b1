@@ -164,3 +164,27 @@ input{width:100%;margin-top:6px;background:#0b2139bd}
  #gauges .track{margin:2px 0;height:6px}
  #cue{font-size:.96rem}
 }
+#atlas{position:absolute;left:2%;top:235px;background:#153f48;color:#ffe3a1}
+.atlas{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.atlas button{padding:0 0 8px;overflow:hidden}
+.atlas i,.panorama{display:block;background:url("./islands.webp") no-repeat;background-size:200% 200%;aspect-ratio:16/9;margin-bottom:8px}
+.panorama{margin-top:16px;border-radius:10px}
+#panel.planning{background:none;backdrop-filter:none;pointer-events:none;padding:0}
+.planning .card{width:100%;background:none;border:0;box-shadow:none;padding:0}
+.planTop,.planBottom{position:fixed;left:50%;translate:-50%;width:min(710px,98vw);padding:8px;background:#051325ed;border-radius:13px;border:1px solid #edbd745e;pointer-events:auto;text-align:center}
+.planTop{top:1%}.planBottom{bottom:1%}
+.planning .row{margin:0;gap:4px}
+.planning button{font-size:.9rem;padding:5px 8px}
+#blueprint{color:#ffde9c;margin-top:4px}
+.palette{display:flex;overflow:auto;padding:4px;gap:5px;margin-bottom:4px;touch-action:pan-x}
+.palette button{flex:1 0 auto}
+.palette .selected{background:#135451}
+#cell{min-width:30px}
+@media(max-width:780px){#atlas{top:161px;font-size:.82rem}}
+@media(max-height:550px) and (orientation:landscape){
+ #atlas{top:115px}
+ .planTop,.planBottom{width:25%;left:1%;translate:none;top:3%;bottom:auto;max-height:94%;overflow:auto}
+ .planBottom{left:auto;right:1%}
+ .palette{display:grid;grid-template-columns:1fr 1fr}
+ .planning button{font-size:.8rem;min-height:34px}
+}

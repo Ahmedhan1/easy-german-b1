@@ -129,13 +129,45 @@ assert(["localhost","127.0.0.1"].includes(new URL(baseURL).hostname));
    flyBattle("elite");ok(read().wins===2&&read().best>0,"elite reward");
    press("back");press("storm");press("normal");press("hold");press("retreat");tick();
    ok(snap.mode==="play"&&read().wins===2,"safe retreat");
+   function put(tile,kind){
+     const code=tile>snap.tile?"ArrowRight":"ArrowLeft";
+     for(let i=0;i<50&&snap.tile!==tile;i++)key(code,1);
+     ok(snap.tile===tile,"select tile");
+     press("tool"+kind);press("place");tick();
+   }
+   const plans=[[1,2,1,3,2,3,5],[4,8,4,5,1,4,5],[6,4,6,1,8,6,1],[5,6,5,2,8,5,8]];
+   for(let i=0;i<4;i++){
+     press("atlas");press("island"+i);press("fly"+(12+i));tick(980);
+     press("finish"+i);
+     const [kind,a,b,c,d,e,f]=plans[i];
+     const setup=()=>{press("design"+i);tick()};
+     const claim=n=>{press("finish"+i);ok(read().towns[i].stage===n,"island "+i+" stage "+n)};
+     setup();put(24,kind);press("rotate");ok(read().towns[i].tiles[24]===kind+8,"rotation");
+     press("undo");ok(read().towns[i].tiles[24]===kind,"undo");
+     put(25,kind);if(i===2)put(26,kind);claim(2);
+     setup();put(24,a);put(25,b);claim(3);
+     press("runes"+i);key("KeyQ",30);
+     for(let n=0;n<3;n++){
+       press("target");
+       document.dispatchEvent(new KeyboardEvent("keydown",{code:"KeyW"}));
+       for(let j=0;j<140&&snap.rune?.count===n;j++)tick();
+       document.dispatchEvent(new KeyboardEvent("keyup",{code:"KeyW"}));tick(14);
+     }
+     ok(read().towns[i].stage===4,"spire circuit "+i);
+     setup();put(24,c);put(25,d);claim(5);
+     setup();put(24,e);put(25,0);put(26,f);
+     ok(!document.querySelector('[data-do="finish'+i+'"]'),"disconnected road rejected");
+     put(25,7);claim(6);setup();put(24,5);put(26,8);put(18,3);
+     press("dock"+i);tick();
+   }
+   const income=read().gold;tick(601);ok(read().gold>=income+15,"four trade routes plus crown");
    return read().wave;
  });
  assert.equal(out,1);
  await go();await ready();assert.equal(await p.inputValue("#name"),"<World>");
  await p.evaluate(()=>{
    const key="dd.krone.save.1",d=JSON.parse(localStorage.getItem(key));
-   if(d.wins!==2||d.relic!==3||d.chapter!==13||d.breed!==3||!d.levels.every(l=>l===2))throw Error("realm progress");
+   if(!d.towns.every(v=>v.stage===6&&v.tiles[25]===7)||d.wins!==2||d.relic!==3||d.chapter!==13||d.breed!==3||!d.levels.every(l=>l===2))throw Error("realm progress");
    for(const key of ["chapter","breed","levels","free"])delete d[key];
    Object.assign(d,{gold:"invalid",spent:null,known:[0,888]});
    localStorage.setItem(key,JSON.stringify(d));
@@ -146,7 +178,7 @@ assert(["localhost","127.0.0.1"].includes(new URL(baseURL).hostname));
  await p.click('[data-do="back"]');await p.click("#saga");
  assert.equal(await p.locator('[data-do="breed1"]').isDisabled(),true);
  assert.deepEqual(errors,[]);
- console.log("PASS access, name escaping, journal, cooldown, sword, mount, climb, reverse, turning, land, plots, price guard, defence, upgrade, demolition, production, waypoint, all four gates, three quests, fast travel, market, port, four dragons, three sieges, production, upgrades, all 13 orders, Voltar defeat, normal and elite victory, fury, healing, retreat, relics and reload");
+ console.log("PASS access, name escaping, journal, cooldown, sword, mount, climb, reverse, turning, land, plots, price guard, defence, upgrade, demolition, production, waypoint, all four gates, three quests, fast travel, market, port, four dragons, three sieges, production, upgrades, all 13 orders, Voltar defeat, normal and elite victory, fury, healing, retreat, relics, all 24 island objectives, rotation, undo, disconnected roads, spire circuits, four active trade routes and reload");
  console.log("1 passed, 0 failed");
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

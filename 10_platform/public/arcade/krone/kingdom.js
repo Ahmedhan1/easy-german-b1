@@ -1,3 +1,4 @@
+import {exportsOf,islands,islandAt,spires,routes,restoreIsles,tileType,tileNames,plotXY,journeys,goal} from "./isles.js";
 import {cries,paths,arrows,loadout,duel,step,command,sound} from "./storm.js";
 import {ports,orders,companions,channel,calls} from "./frontier.js";
 import {valley,positions,ground} from "./valley.js";
@@ -68,7 +69,8 @@ data.free=data.free.map((v,i)=>i===3||v===true||data.levels[i]>0);
 if(![0,1,2,3].includes(data.breed)||data.breed&&!data.levels[data.breed-1])data.breed=0;
 if(!Number.isInteger(data.chapter)||data.chapter<0||data.chapter>orders.length)data.chapter=0;
 if(!data.wins||![0,1,2,3].includes(data.relic))data.relic=0;
-const s={relic:data.relic,breed:data.breed,x:0,z:21,y:2,heading:0,bank:0,pitch:0,orbit:0,zoom:1,speed:0,mode:"loading",mounted:true,
+data.towns=restoreIsles(data.towns);
+const s={towns:data.towns,tile:24,land:0,rune:null,relic:data.relic,breed:data.breed,x:0,z:21,y:2,heading:0,bank:0,pitch:0,orbit:0,zoom:1,speed:0,mode:"loading",mounted:true,
  dragon:{x:0,y:2,z:21,heading:0},blocks:[],enemies:[],fx:0,aim:new V(),bolt:0,from:new V(),to:new V()};
 const keys=new Set(),stick={x:0,y:0};
 let view,now=0,last=0,dt=0,cool=0,raid=false,notice,production=0,word=7,nearest=null,destination=0,plot=0,voice=true;
@@ -92,6 +94,11 @@ function updateTown(){
    const [x,z]=positions[i];
    s.blocks.push({x,z,lot:i,r:b[0]===1?2.4:4.45,h:b[0]===1?14+2*b[1]:10});
  });
+ data.towns.forEach((v,i)=>v.tiles.forEach((value,k)=>{
+   if(!value||[2,7].includes(tileType(value)))return;
+   const [x,z]=islands[i],[dx,dz]=plotXY(k);
+   s.blocks.push({x:x+dx,z:z+dz,r:3.7,h:20,custom:true});
+ }));
  ports.slice(0,3).forEach(([x,z],i)=>{
    const level=data.levels[i];
    s.blocks.push({x,z:z-15,r:4,h:13+2*i+level*5,district:i});
@@ -102,7 +109,117 @@ function updateTown(){
    }
  });
 }
+const isleTitle=t("الجزر","Islands","Inseln"),pieces=tileNames(t);
+const islandNames=[t("تلال الزمرّد","Emerald Hills","Smaragdhügel"),t("ساحل الرماد","Cinder Coast","Aschenküste"),t("جزيرة البلّور","Crystal Isle","Kristallinsel"),t("خليج التجّار","Merchant Bay","Händlerbucht")];
+islands.forEach(([x,z],i)=>{sites.push([x,z+39,21]);names.push(islandNames[i])});
+let undo=[],brush=1;
+const voyageIndex=words.length+orders.length+calls.length+cries.length;
+function atlas(){
+ if(raid)return;
+ show("atlas",`<div class="row">${back()}<strong>${isleTitle} · ${data.towns.reduce((a,b)=>a+b.stage,0)}/24</strong></div>
+ <p>${t("اختار جزيرة. حلّق بنفسك أو استخدم الطيران المساعد. بعد أول هبوط هيفتح السفر الفوري والبناء الحر.","Fly yourself or use assisted flight. First landing unlocks instant travel and free building.","Fliege selbst oder mit Flugassistent. Nach der Landung kannst du frei bauen und schnellreisen.")}</p>
+ <div class="atlas">${data.towns.map((v,i)=>btn("island"+i,`<i style="background-position:${i%2*100}% ${i>1?100:0}%"></i>${islandNames[i]} · ${v.stage}/6`)).join("")}</div>
+ <details><summary>${t("طرق التجارة","Trade routes","Handelswege")}</summary><p>${t("وصّل السوق والمنارة بنفس الطريق. كل ٣٠ ثانية هتكسب ذهب واحد، أو ٣ لكل جزيرة لو فتحت طريقين. وصل البستان للخشب والبرج للحجر والطاحونة للطعام.","Link a market and beacon to one road. Earn one gold per 30 seconds, or three per island with two or more routes. Add gardens for wood, towers for stone and mills for food.","Verbinde Markt und Leuchtturm mit einem Weg. Alle 30 Sekunden gibt es ein Gold, ab zwei Inseln je drei. Gärten liefern Holz, Türme Stein, Mühlen Nahrung.")}</p></details>
+ <div class="row">${btn("home",t("القلعة","Keep","Burg"))}</div>`);
+}
+function shipping(i){
+ const v=exportsOf(data.towns[i].tiles),count=data.towns.filter(d=>exportsOf(d.tiles).active).length;
+ return v.active?`⚓ +${count>1?3:1} 🪙 · ${bag(v.goods)} / 30 s`:t("وصّل السوق بالمنارة بطريق لتصدير المنتجات.","Connect market and beacon by road for exports.","Verbinde Markt und Leuchtturm mit einem Weg für den Export.");
+}
+function card(i){
+ const v=data.towns[i],n=6*i+v.stage,line=journeys[n];
+ const here=islandAt(s.x,s.z)===i;
+ const arrived=here&&!air()&&Math.hypot(s.x-islands[i][0],s.z-islands[i][1]-39)<12;
+ const ok=v.stage===0?arrived:goal(i,v);
+ show("island",`<div class="row">${btn("atlas","‹ "+isleTitle)}${back()}</div>
+ <div class="panorama" style="background-position:${i%2*100}% ${i>1?100:0}%"></div>
+ <small>${islandNames[i]}　${v.stage}/6</small>
+ ${v.stage===6?`<h2>${t("ازدهرت المدينة!","City flourishing!","Die Stadt blüht!")}</h2>`:`<h2 dir="ltr" lang="de">${line[0]}</h2><p>${t(line[1],line[2],"")}</p>
+ ${btn("say"+(voyageIndex+n),"▷ Deutsch")}
+ ${ok?btn("finish"+i,"✓ +5 🪙",true):""}`}
+ <div class="row">${btn("to"+(12+i),t("اتجاه","Heading","Richtung"))}${btn("fly"+(12+i),t("رحلة","Fly","Flug"),!v.stage&&!arrived,!s.mounted)}
+ ${v.stage?btn("dock"+i,t("سفر فوري","Warp","Sofort")):""}</div>
+ ${v.stage?`<p>${shipping(i)}</p><div class="row">${btn("design"+i,t("بناء حر","Free build","Frei bauen"),true)}${v.stage===3?btn("runes"+i,t("سباق الأبراج","Spire run","Runenflug"),true):""}</div>`:""}`);
+ if(v.stage<6)speak(voyageIndex+n);
+}
+function finish(i){
+ const v=data.towns[i];
+ if(v.stage>=6)return;
+ v.stage++;data.gold+=5;save();card(i);
+}
+function dock(i){
+ const [x,z]=islands[i];
+ Object.assign(s,{x,z:z+39,y:4,mounted:true,heading:0,speed:0,rune:null});
+ destination=i+12;enter();
+}
+function designer(i){
+ const v=data.towns[i];
+ s.land=i;
+ show("design",`<div class="planTop"><div class="row">${btn("island"+i,islandNames[i]+"　"+v.stage+"/6")}${btn("dock"+i,t("تجوّل","Explore","Erkunden"))}${back()}</div>
+ <div id="blueprint"></div></div>
+ <div class="planBottom"><div class="palette">${pieces.map((p,n)=>btn("tool"+n,p)).join("")}</div>
+ <div class="row">${btn("rotate","↻ 90°")}${btn("undo",t("تراجع","Undo","Zurück"))}${btn("place",t("وضع","Place","Setzen"),true)}<b id="cell" dir="ltr"></b></div></div>`,"planning");
+ syncDesign();
+}
+function syncDesign(){
+ const v=data.towns[s.land],j=v.stage;
+ $("blueprint").innerHTML=goal(s.land,v)?btn("finish"+s.land,"✓ +5 🪙",true):j<6?esc(t(journeys[s.land*6+j][1],journeys[s.land*6+j][2],journeys[s.land*6+j][0])):shipping(s.land);
+ $("cell").textContent=String.fromCharCode(65+s.tile%7)+(1+Math.floor(s.tile/7));
+ document.querySelectorAll(".palette button").forEach((b,n)=>b.classList.toggle("selected",brush===n));
+ panel.querySelector('[data-do="undo"]').disabled=!undo.length;
+ panel.querySelector('[data-do="rotate"]').disabled=!v.tiles[s.tile];
+}
+function edit(a){
+ const i=s.land,v=data.towns[i],k=s.tile;
+ if(a==="undo"&&undo.length)v.tiles=undo.pop();
+ else if(a==="rotate"||a==="place"){
+   const old=v.tiles[k],next=a==="rotate"?old?(old-1+8)%32+1:0:brush;
+   if(next===old)return;
+   const [x,z]=islands[i],[dx,dz]=plotXY(k);
+   if(next&&next!==7&&[s,...(s.mounted?[]:[s.dragon])].some(p=>Math.hypot(p.x-x-dx,p.z-z-dz)<4.8&&p.y<20))
+     return toast(t("ابعد عن مكان البناء","Clear the plot","Platz freimachen"));
+   undo.push(v.tiles);if(undo.length>60)undo.shift();
+   v.tiles=v.tiles.slice();v.tiles[k]=next;
+ }
+ save();updateTown();syncDesign();
+}
+function chart(a,i){
+ if(raid)return;
+ if(a==="atlas")return atlas();
+ if(a==="place"||a==="rotate"||a==="undo"){if(s.mode==="design")edit(a);return}
+ if(a.startsWith("tool")&&s.mode==="design"){brush=i;syncDesign();return}
+ if(!/^(island|finish|design|dock|runes)\d+$/.test(a)||!islands[i])return;
+ const v=data.towns[i],[x,z]=islands[i];
+ if(a==="island"+i){s.rune=null;card(i)}
+ if(a==="finish"+i&&(goal(i,v)||!v.stage&&!air()&&Math.hypot(s.x-x,s.z-z-39)<12))finish(i);
+ if(!v.stage)return;
+ if(a==="design"+i){undo=[];s.tile=24;brush=1;designer(i)}
+ if(a==="dock"+i)dock(i);
+ if(a==="runes"+i&&v.stage===3){
+   dock(i);s.y=22;
+   s.rune={island:i,count:0,next:routes[i][0],last:-1,hint:false};
+   orientRune();speak(voyageIndex+i*6+3);refresh();
+ }
+}
+function orientRune(){
+ const r=s.rune,[x,z]=islands[r.island],[dx,dz]=spires[r.next];
+ s.heading=Math.atan2(x+dx-s.x,s.z-z-dz);s.orbit=0;
+}
+function checkRune(){
+ const r=s.rune,[x,z]=islands[r.island];
+ if(Math.hypot(s.x-x,s.z-z)>100){s.rune=null;return}
+ const k=spires.findIndex(([dx,dz])=>Math.hypot(s.x-x-dx,s.z-z-dz)<7.5);
+ if(k===r.last)return;
+ if(!air()){r.last=-1;return}r.last=k;if(k<0)return;
+ if(k===r.next)r.count++;else{r.count=0;toast(t("جرّب الترتيب تاني","Try the order again","Reihenfolge wiederholen"))}
+ if(r.count===3){s.rune=null;finish(r.island);return}
+ r.next=routes[r.island][r.count];
+ if(r.hint)orientRune();
+}
+
+
 function show(mode,html,cls=""){
+ if(!["pause","lesson"].includes(mode))s.rune=null;
  cruise=false;s.mode=mode;keys.clear();stick.x=stick.y=0;s.speed=0;$("stick").firstChild.style.translate="0px 0px";
  hud.hidden=true;panel.hidden=false;panel.className=cls;panel.innerHTML=`<section class="card">${html}</section>`;
  panel.scrollTop=0;toast("");
@@ -171,21 +288,22 @@ function speak(i){
  };
  const local=window.speechSynthesis?.getVoices().find(v=>v.localService&&v.lang.startsWith("de"));
  if(!local)return fallback();
- const u=new SpeechSynthesisUtterance(words[i]?words[i][0]+". "+words[i][3]:[...orders,...calls,...cries][i-words.length][0]);
+ const u=new SpeechSynthesisUtterance(words[i]?words[i][0]+". "+words[i][3]:[...orders,...calls,...cries,...journeys][i-words.length][0]);
  u.voice=local;u.lang="de-DE";u.rate=.84;u.onerror=fallback;speechSynthesis.speak(u);
 }
 function lesson(i,collect=false){
  const [name,,,line,a,e]=words[i],j=nearest?.site??-1;
+ if(collect&&j>=12&&!raid)return card(j-12);
  if(!data.known.includes(i)){data.known.push(i);earn([1,1,1])}
 
- let story=collect&&j>=8?province(j-8):"";
+ let story=collect&&j>=8&&j<12?province(j-8):"";
  if(collect&&j>=5&&j<=7){
    const active=jobs[j-5],done=data.quests.includes(j);
    story=`<div class="speaker"><i style="background-position:${(j-5)*50}% center"></i><div><b>${names[j]}</b> · <span lang="de" dir="ltr">${stories[j-5][0]}</span><br>${stories[j-5][1]}</div></div><p>${names[j]} · ${t("استكشف","Visit","Erkunde")} ${active.map(n=>names[n]).join(" + ")}</p>${done?"✓":btn("claim",t("استلم المكافأة","Claim","Abholen")+" "+bag([8,8,4]),true,!active.every(n=>data.visits.includes(n)))}`;
  }
  show("lesson",`<small>${meaning(i)}</small><p class="letter" dir="ltr" lang="de">${name}</p>
  <h2 dir="ltr" lang="de">${line}</h2><p>${t(a,e,"")}</p>${story}
- ${collect&&j>=0?btn("gather",air()?t("اهبط أولًا","Land first","Zuerst landen"):Date.now()<data.spent[j]?t("بيتجدّد خلال دقيقة","Refills in one minute","In einer Minute wieder bereit"):t("اجمع","Gather","Sammeln")+" "+bag(rewards[j]),true,!!air()||Date.now()<data.spent[j]):""}
+ ${collect&&j>=0&&j<12?btn("gather",air()?t("اهبط أولًا","Land first","Zuerst landen"):Date.now()<data.spent[j]?t("بيتجدّد خلال دقيقة","Refills in one minute","In einer Minute wieder bereit"):t("اجمع","Gather","Sammeln")+" "+bag(rewards[j]),true,!!air()||Date.now()<data.spent[j]):""}
  <div class="row">${btn("say"+i,"▷ Deutsch")}${back()}</div>`);speak(i);
 }
 function journal(){
@@ -372,32 +490,42 @@ function battle(){
 }
 
 function refresh(){
+ $("atlas").textContent="✦ "+isleTitle;$("atlas").disabled=raid;
  $("storm").textContent="ϟ "+t("العاصفة","Storm","Sturm");$("storm").disabled=raid;
  $("saga").textContent="♛ "+t("العهد","Saga","Saga")+(orders[data.chapter]?.[4](data)?" ✓":"");
  $("realm").textContent="♜ "+data.name;
  $("stock").textContent=bag(data.bag);
  const [x,z]=sites[destination],r=Math.round(Math.hypot(s.x-x,s.z-z)),dir=Math.atan2(x-s.x,s.z-z)-s.heading;
  $("target").innerHTML=`<span style="display:inline-block;transform:rotate(${dir}rad)">↑</span> ${names[destination]} · ${r} m`;
+ if(s.rune)$("target").textContent="▷ "+t("دليل الأبراج","Spire hint","Runenhilfe")+" "+s.rune.count+"/3";
  if(raid)$("target").textContent=t("واجه أقرب عدو","Face nearest foe","Gegner anvisieren");
  $("status").textContent=`${siege>=0?"🛡 "+shield:"♥ "+data.health+"/"+hp()}　${raid?"⚔ "+s.enemies.length:(air()?Math.round(s.y-ground(s.x,s.z))+" m":s.mounted?t("على الأرض","Ground","Boden"):t("فارس","Rider","Ritter"))}`;
  $("learn").textContent=signal>=0?"▷ "+calls[signal][0]+" · "+Math.ceil(expires-now):"▷ "+words[word][0]+(lang==="de"?"":" · "+meaning(word));
  $("mount").textContent=s.mounted?t("انزل","Dismount","Absteigen"):distance(s,s.dragon)>6.8?t("نادِ","Call","Rufen"):t("اركب","Ride","Reiten");
  $("land").textContent=air()?t("اهبط","Land","Landen"):t("طير","Fly","Fliegen");
  $("attack").textContent=s.mounted?t("نار","Fire","Feuer"):t("سيف","Sword","Schwert");
+ if(nearest?.site>=12&&!raid)$("learn").textContent="✦ "+names[nearest.site];
+ if(s.rune)$("learn").textContent="▷ "+journeys[s.rune.island*6+3][0];
  for(const id of ["land","rise","lower"])$(id).disabled=!s.mounted;
  $("mount").disabled=!!air();$("build").disabled=raid;$("raid").disabled=raid;
  $("raid").textContent="⚔ "+t("غارة","Raid","Angriff")+" "+(data.wave+1);
+ const scale=Math.hypot(s.x,s.z)>235||destination>=12?.267:.47;
  const c=$("map").getContext("2d");c.clearRect(0,0,260,260);c.fillStyle="#0c253ae0";c.fillRect(0,0,260,260);
  function dot(x,z,r,color){
-   c.beginPath();c.arc(x*.47+130,z*.47+130,r,0,2*pi);c.fillStyle=color;c.fill();
+   c.beginPath();c.arc(x*scale+130,z*scale+130,r,0,2*pi);c.fillStyle=color;c.fill();
  }
- dot(0,0,104,"#49634b");dot(0,0,19,"#796d46");
+ dot(0,0,228*scale,"#49634b");dot(0,0,40*scale,"#796d46");
+ for(const [a,b] of islands)dot(a,b,64*scale,"#5f805d");
+ if(s.rune){
+   const [a,b]=islands[s.rune.island];
+   spires.forEach(([u,v],i)=>dot(a+u,b+v,5,s.rune.hint&&s.rune.next===i?"#ffd452":"#abedff"));
+ }
  for(let z=-210;z<210;z+=5)for(const sign of [-1,1])dot(sign*channel(z),z,4,"#316882");
  sites.forEach(([x,z],i)=>dot(x,z,i===destination?9:5,i===destination?"#ffdc65":"#d4edef"));
  data.lots.forEach((b,i)=>{if(b)dot(...positions[i],4,"#fff0b7")});
  s.enemies.forEach(e=>dot(e.x,e.z,6,"#ff4545"));
  if(!s.mounted)dot(s.dragon.x,s.dragon.z,6,"#7ae2ed");
- c.save();c.translate(130+s.x*.47,130+s.z*.47);c.rotate(s.heading);c.fillStyle="white";c.beginPath();c.moveTo(0,-14);c.lineTo(-8,8);c.lineTo(8,8);c.fill();c.restore();
+ c.save();c.translate(130+s.x*scale,130+s.z*scale);c.rotate(s.heading);c.fillStyle="white";c.beginPath();c.moveTo(0,-14);c.lineTo(-8,8);c.lineTo(8,8);c.fill();c.restore();
 }
 function update(){
  const down=(...a)=>a.some(k=>keys.has(k))?1:0;
@@ -419,13 +547,17 @@ function update(){
    if(s.y>29)dir=1;
  }
  s.heading+=turn*dt*(s.mounted?2:2.8);s.bank+=(turn-s.bank)*(1-Math.exp(-dt*6));
- const speed=(s.mounted?(air()?(data.quests.includes(5)?26:19)*(data.breed===0?1.18:1)*(data.relic===1?1.25:1):6):5)*dir*(down("ShiftLeft")?1.6:1);
+ let speed=(s.mounted?(air()?(data.quests.includes(5)?26:19)*(data.breed===0?1.18:1)*(data.relic===1?1.25:1):6):5)*dir*(down("ShiftLeft")?1.6:1);
+ if(cruise&&destination>=12){
+   const [gx,gz]=sites[destination];
+   if(Math.hypot(gx-s.x,gz-s.z)>31)speed*=2.2;
+ }
  s.speed+=(speed-s.speed)*(1-Math.exp(-dt*8));
  const x=s.x+sin(s.heading)*s.speed*dt,z=s.z-cos(s.heading)*s.speed*dt;
  const floor=ground(x,z),flying=air()||s.mounted&&lift>0;
  const y=flying?Math.min(47,Math.max(floor,1.12,s.y+lift*dt*10)):floor;
  const blocked=s.blocks.some(b=>Math.hypot(x-b.x,z-b.z)<b.r&&y<b.h);
- if(!blocked&&Math.hypot(x,z)<259&&(flying||floor>.52)){
+ if(!blocked&&Math.hypot(x,z)<467&&(flying||floor>.52)){
    s.x=x;s.z=z;s.y=y;
  }else{
    s.speed=0;
@@ -434,11 +566,14 @@ function update(){
  if(!pointed)s.orbit*=Math.exp(-dt*4);
  s.fx=Math.max(0,s.fx-dt);cool-=dt;s.bolt-=dt;
  if(down("KeyF","Space","attack"))action("attack");
+ if(s.rune)checkRune();
  if(raid)battle();
  production+=dt;
  if(production>=30){
    production=0;const [forest,ash,ice,dock]=data.levels,inc=[2*forest,2*ash,2*dock];
-   data.gold+=ice*3+dock+(data.relic===3?3:0);if(ice||dock||data.relic===3)save();
+   const trade=data.towns.map(v=>exportsOf(v.tiles)).filter(v=>v.active);
+   for(const {goods} of trade)goods.forEach((n,k)=>inc[k]+=n);
+   data.gold+=trade.length*(trade.length>1?3:1)+ice*3+dock+(data.relic===3?3:0);if(trade.length||ice||dock||data.relic===3)save();
    for(const b of data.lots)if(b&&[0,4,5].includes(b[0]))inc[b[0]===0?2:b[0]-4]+=2*b[1];
    if(inc.some(Boolean)){earn(inc);toast("+ "+bag(inc))}
  }
@@ -525,7 +660,7 @@ function animate(ms){
    duelEvent(step(fight,dt));
    if(fight){$("timer").style.width=100*fight.left/fight.span+"%";view.duel(fight,data.breed)}
  }
- if(["play","build"].includes(s.mode)){
+ if(["play","build","design"].includes(s.mode)){
    now+=dt;if(s.mode==="play")update();
    view.draw(s,now,dt);
  }
@@ -541,6 +676,9 @@ document.addEventListener("click",e=>{
  const b=e.target.closest("button");if(!b||b.disabled)return;
  const a=b.dataset.do||b.id,i=Number(a.replace(/^[a-z]+/,""));
  if(a==="storm"||["duel","brief","break"].includes(s.mode)&&a!=="back")return duelAction(a);
+ if(a==="target"&&s.rune){s.rune.hint=true;orientRune();speak(voyageIndex+s.rune.island*6+3);return}
+ if(a==="home"){s.rune=null;destination=0}
+ if(/^(atlas|island|design|finish|runes|dock|tool|place|rotate|undo)/.test(a))return chart(a,i);
  council(a,i);
  if(a==="enter"){
    data.name=$("name").value.trim().slice(0,24)||"Falkenstein";save();enter();toast(saved?instructions.slice(0,instructions.indexOf(".")+1):"⚠ Storage");return;
@@ -552,7 +690,7 @@ document.addEventListener("click",e=>{
  if(a==="help"||a==="pause")help();
  if(a==="voice"){silence();voice=!voice;help()}
  if(a==="home"){Object.assign(s,{mounted:true,x:0,y:2,z:21,heading:0});enter()}
- if(a==="build"&&!raid)town();
+ if(a==="build"&&!raid){const i=islandAt(s.x,s.z);if(i>=0)card(i);else town()}
  if(a.startsWith("lot")){plot=i;town()}
  if(a.startsWith("buy"))construct(i);
  if(a==="upgrade")construct(data.lots[plot][0]);
@@ -562,6 +700,7 @@ document.addEventListener("click",e=>{
  if(a==="book")journal();
  if(a==="target"&&raid)faceTarget();else if(["target","nav"].includes(a))nav();
  if(a.startsWith("to")){destination=i;enter();faceTarget()}
+ if(a==="learn"&&s.rune){speak(voyageIndex+s.rune.island*6+3);return}
  if(a==="learn"){
    if(signal>=0){speak(words.length+orders.length+signal);toast(t(calls[signal][1],calls[signal][2],calls[signal][0]))}
    else{scan();lesson(word,true)}
@@ -586,6 +725,13 @@ document.addEventListener("click",e=>{
  if(["land","mount","attack"].includes(a))action(a);
 });
 document.onkeydown=e=>{
+ if(s.mode==="design"){
+   const delta={ArrowLeft:-1,ArrowRight:1,ArrowUp:-7,ArrowDown:7}[e.code];
+   if(delta){e.preventDefault();s.tile=clamp(s.tile+delta,0,48);syncDesign()}
+   if(e.code==="Space"){e.preventDefault();edit("place")}
+   if(e.code==="Escape")card(s.land);
+   return;
+ }
  if(s.mode==="duel"){
    const action={ArrowLeft:"dir0",ArrowRight:"dir1",ArrowUp:"dir2",ArrowDown:"dir3",KeyA:"dir0",KeyD:"dir1",KeyW:"dir2",KeyS:"dir3",KeyH:"heal",KeyF:"fire",KeyX:"burst",Escape:"hold",KeyG:"call"}[e.code];
    if(action){e.preventDefault();if(!e.repeat)duelAction(action)}
@@ -615,7 +761,13 @@ for(const id of ["rise","lower","attack"]){
  $(id).onpointerdown=e=>{if(!$(id).disabled){$(id).setPointerCapture(e.pointerId);keys.add(id);if(id==="attack")action(id)}};
  $(id).onlostpointercapture=()=>keys.delete(id);
 }
-canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);pointed=true};
+canvas.onpointerdown=e=>{
+ if(s.mode==="design"){
+   const id=view.pick(e.clientX,e.clientY,s.land);
+   if(id!==null){s.tile=id;syncDesign()}
+   return;
+ }
+ canvas.setPointerCapture(e.pointerId);pointed=true};
 canvas.onpointermove=e=>{if(canvas.hasPointerCapture(e.pointerId)){
    s.orbit+=e.movementX*.008;s.pitch=clamp(s.pitch+e.movementY*.004,-.19,.74);
  }};
