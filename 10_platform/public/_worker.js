@@ -1361,6 +1361,9 @@ async function hwTables(env) {
   if (hwReady) return;
   for (const c of ["week INTEGER", "skill TEXT", "model TEXT", "ref TEXT", "required INTEGER DEFAULT 1", "src TEXT"]) await env.DB.prepare(`ALTER TABLE assignments ADD COLUMN ${c}`).run().catch(() => {});
   await env.DB.prepare("CREATE UNIQUE INDEX IF NOT EXISTS asg_plan ON assignments(level, ref) WHERE src = 'plan'").run().catch(() => {});
+  // every gated learning file, /api/me/course and /api/me/assignments read one level's assignments: without this index
+  // each read scanned the whole table (about 210 rows locally, more in production)
+  await env.DB.prepare("CREATE INDEX IF NOT EXISTS asg_level ON assignments(level, sort, id)").run().catch(() => {});
   hwReady = true;
 }
 // One static JSON read per isolate. Compare by stable ref, including inactive
@@ -1384,7 +1387,17 @@ async function hwPlan(env, level, /** @type {any[]} */ rows) {
   await env.DB.batch(additions);
   return true;
 }
+// One level's assignments, kept for 60 s per isolate (content the team edits rarely; every write in this isolate clears it,
+// other isolates see an edit within a minute). Copies are returned, so callers can never change the cached rows.
+const ASG = new Map();
 async function assignmentsFor(env, level) {
+  const hit = ASG.get(level);
+  if (hit && Date.now() - hit.at < 60e3) return hit.rows.map((/** @type {any} */ a) => ({ ...a }));
+  const rows = await assignmentsLoad(env, level);
+  ASG.set(level, { at: Date.now(), rows });
+  return rows.map((/** @type {any} */ a) => ({ ...a }));
+}
+async function assignmentsLoad(env, level) {
   await hwTables(env);
   const read = async () => (await env.DB.prepare("SELECT * FROM assignments WHERE level = ?1 ORDER BY sort, id").bind(level).all()).results || [];
   let r = await read();
@@ -2510,6 +2523,7 @@ async function studentApi(req, env, p, ctx) {
       .bind(900 + (["b1", "b2", "c1"].indexOf(unit.slice(0, 2)) * 8 + +unit.slice(3)) * 2 + (part === "s" ? 1 : 0), `Train to Hire · ${unit.toUpperCase()} · ${part === "w" ? "Schreiben" : "Sprachnachricht"}`,
         part === "w" ? "Schreibaufgabe der Einheit (Aufgabe und Musterlösung: Trainerhandbuch / App → Train to Hire). Bitte korrigieren und kurz Feedback geben." : "Sprachnachricht der Einheit (Aufgabe: Trainerhandbuch / App → Train to Hire). Aussprache, Struktur, Wortschatz und Freundlichkeit bewerten.",
         part === "w" ? "text" : "audio", part === "w" ? "schreiben" : "sprechen", ref).first();
+    ASG.clear();
     const ins = await DB.prepare("INSERT INTO submissions (user_id, assignment_id, created, text, audio_key, late, status) VALUES (?1,?2,?3,?4,?5,0,'submitted') RETURNING id").bind(u.id, a.id, now(), part === "w" ? text : str(b.text, 300), key || null).first();
     return json({ ok: true, id: ins.id });
   }
@@ -2617,6 +2631,7 @@ async function studentApi(req, env, p, ctx) {
     let a = await DB.prepare("SELECT id FROM assignments WHERE level = ?1 AND src = 'shadow'").bind(level).first();
     if (!a) a = await DB.prepare("INSERT INTO assignments (level, sort, title, task, kind, due_days, active, required, src, skill) VALUES (?1, 999, ?2, ?3, 'audio', 0, 0, 0, 'shadow', 'sprechen') RETURNING id")
       .bind(level, "Shadowing aus den Büchern", "Shadowing mit den Videos der interaktiven Bücher: Aufnahme anhören, Aussprache, Rhythmus und Betonung bewerten und kurz Feedback geben.").first();
+    ASG.clear();
     const band = Math.max(0, Math.min(99, int(b.band))), parts = [band ? "Buch " + str(b.book, 20) + " (Band " + band + ")" : "", str(b.chapter, 120), b.video ? "Video: " + str(b.video, 160) : "", b.range ? "Stelle: " + str(b.range, 30) : ""].filter(Boolean);
     const ins = await DB.prepare("INSERT INTO submissions (user_id, assignment_id, created, text, audio_key, late, status) VALUES (?1,?2,?3,?4,?5,0,'submitted') RETURNING id").bind(u.id, a.id, now(), parts.join(" · ").slice(0, 600), key).first();
     return json({ ok: true, id: ins.id });
@@ -3290,6 +3305,7 @@ async function staffApi(req, env, p, staff) {
     const model = b.model === undefined ? old.model || null : str(b.model, 4000).trim() || null;
     if (b.id) await DB.prepare("UPDATE assignments SET title = ?2, task = ?3, due_days = ?4, active = ?5, sort = ?6, week = ?7, skill = ?8, required = ?9, model = ?10 WHERE id = ?1").bind(int(b.id), str(b.title, 120), str(b.task, 2000), dd, b.active ? 1 : 0, int(b.sort), wk, sk, req1, model).run();
     else await DB.prepare("INSERT INTO assignments (level, sort, title, task, due_days, week, skill, required, model, kind) VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10)").bind(LEVELS.includes(b.level) ? b.level : "A1", int(b.sort, 99), str(b.title, 120), str(b.task, 2000), dd, wk, sk, req1, model, sk === "sprechen" ? "audio" : "both").run();
+    ASG.clear();
     return json({ ok: true });
   }
   if (p === "/api/admin/files" && staff.can("files")) {
@@ -4133,14 +4149,59 @@ function booksOrigin(req) {
 }
 /** @param {string} o @param {Record<string, string>} extra */
 const corsH = (o, extra) => ({ "Access-Control-Allow-Origin": o, "Access-Control-Allow-Credentials": "true", Vary: "Origin", ...extra });
+// Local capacity measurement only (AI_MOCK=1 and D1_METER=1, never set in production): every D1 statement, KV and R2
+// call is logged as «[meter] <path> <kind> <rows_read> <rows_written>» so tools/capacity can add them up per journey.
+/** @param {Env} env @param {string} path @returns {Env} */
+function meterEnv(env, path) {
+  const log = (/** @type {string} */ k, rr = 0, rw = 0, q = "") => console.log(`[meter] ${path} ${k} ${rr} ${rw}${rr > 20 ? " " + q.replace(/\s+/g, " ").slice(0, 160) : ""}`);
+  const real = new WeakMap();
+  /** @param {any} st @param {string} [q] @returns {any} */
+  const wrap = (st, q = "") => { const w = new Proxy(st, { get(t, k) {
+    if (k === "bind") return (/** @type {any[]} */ ...a) => wrap(t.bind(...a), q);
+    if (k === "first") return async (/** @type {string|undefined} */ col) => { const r = await t.all(); log("d1", r.meta?.rows_read || 0, r.meta?.rows_written || 0, q); const row = r.results?.[0]; return row == null ? null : col ? row[col] ?? null : row; };
+    if (k === "all" || k === "run") return async () => { const r = await t[k](); log("d1", r.meta?.rows_read || 0, r.meta?.rows_written || 0, q); return r; };
+    if (k === "raw") return async (/** @type {any} */ o) => { log("d1raw"); return t.raw(o); };
+    const v = t[k]; return typeof v === "function" ? v.bind(t) : v; } }); real.set(w, st); return w; };
+  const db = env.DB, DB = new Proxy(db, { get(t, k) {
+    if (k === "prepare") return (/** @type {string} */ q) => wrap(t.prepare(q), q);
+    if (k === "batch") return async (/** @type {any[]} */ list) => { const r = await t.batch(list.map((x) => real.get(x) || x)); for (const x of r) log("d1", x.meta?.rows_read || 0, x.meta?.rows_written || 0); return r; };
+    if (k === "exec") return async (/** @type {string} */ q) => { log("d1exec"); return t.exec(q); };
+    const v = /** @type {any} */ (t)[k]; return typeof v === "function" ? v.bind(t) : v; } });
+  /** @param {any} b @param {string} n */
+  const ops = (b, n) => b && new Proxy(b, { get(t, k) { const v = t[k]; if (typeof v !== "function") return v;
+    return (/** @type {any[]} */ ...a) => { log(n + "." + String(k)); return v.apply(t, a); }; } });
+  return /** @type {Env} */ ({ ...env, DB, LIC: ops(env.LIC, "kv"), UPLOADS: ops(env.UPLOADS, "r2") });
+}
 export default {
   async fetch(req, env, ctx) {
     const p = new URL(req.url).pathname;
+    if (env.D1_METER === "1" && env.AI_MOCK === "1") { env = meterEnv(env, p); console.log(`[meter] ${p} req 0 0`); }
     // the learning content (texts, dialogues, exercises, video lists) is for subscribers only: active student with an
     // active enrolment, the admin's preview account, or staff. Pictures and voice.json (only the list of recorded
     // sentences, used by the open placement test) stay public.
     // per-level files (tools/learn_split.py): each bucket checked against the student's entitlements. The whole files
     // (/learn/<name>.json, /app/videos.json) hold every level and are only for the admin and the preview account.
+    // one section of the learning area in one request (/learn/pack/<file>.json?b=common,A1,…): the same per-level files
+    // and the same checks as /learn/lv/<bucket>/<file>.json below, as a list in the order asked; a bucket this account
+    // may not read comes back as {} (as the client treated the 403 before); none at all: 403. Half the Worker calls of asking each file.
+    const pk = p.match(/^\/learn\/pack\/([\w-]+)\.json$/);
+    if (pk && req.method === "GET") {
+      const E = env.SECRET ? await entitlements(env, req).catch(() => null) : null;
+      const want = [...new Set(String(new URL(req.url).searchParams.get("b") || "").split(","))].filter((b) => /^(common|trial|teaser|paid|A1|A2|B1|B2)$/.test(b)).slice(0, 8);
+      if (!E || !want.some((b) => mayRead(E, b, pk[1]))) return new Response(JSON.stringify({ ok: false, error: "subscribers only" }), { status: 403, headers: { "Content-Type": "application/json", "Cache-Control": "private, no-store" } });
+      const filtered = (b) => !E.all && mayRead(E, b, pk[1]) && CWEEKS[b] && ["grammar", "reading", "listening", "fun", "speaking", "writing", "exams"].includes(pk[1]);
+      const u = want.some(filtered) ? await userSession(env, req).catch(() => null) : null;
+      const parts = await Promise.all(want.map(async (b) => {
+        if (!mayRead(E, b, pk[1])) return {};
+        const r = await env.ASSETS.fetch(new Request(new URL("/learn/lv/" + b + "/" + pk[1] + ".json", req.url)));
+        if (!r.ok) return {};
+        if (!filtered(b)) return r.json();
+        const S = u ? await courseState(env, u, b, E).catch(() => null) : null;
+        return S ? courseFilter(pk[1], await r.json(), S, String(env.SECRET) + "|" + u.id) : {};
+      }));
+      return new Response(JSON.stringify(parts), { status: 200, headers: { "Content-Type": "application/json; charset=utf-8",
+        ...(want.some(filtered) ? { "Cache-Control": "private, no-store" } : { "Cache-Control": "private, max-age=600", Vary: "Cookie" }) } });
+    }
     const lvm = p.match(/^\/learn\/lv\/(common|trial|teaser|paid|A1|A2|B1|B2)\/([\w-]+)\.json$/);
     if (lvm || (/^\/learn\/[\w-]+\.json$/.test(p) && p !== "/learn/voice.json") || p === "/app/videos.json" || p.startsWith("/learn/lv/")) {
       const E = env.SECRET ? await entitlements(env, req).catch(() => null) : null;
@@ -4153,6 +4214,9 @@ export default {
         h.delete("ETag"); h.delete("Content-Length"); h.set("Content-Type", "application/json; charset=utf-8");
         return new Response(JSON.stringify(await courseFilter(lvm[2], await r.json(), S, String(env.SECRET) + "|" + u.id)), { status: 200, headers: h });
       }
+      // files that are the same for every student who may read them: kept 10 minutes in this browser only («private»,
+      // never a shared cache), keyed on the sign-in cookie (Vary), so another account on the same browser asks again.
+      if (lvm && r.ok) { h.set("Cache-Control", "private, max-age=600"); h.set("Vary", "Cookie"); }
       return new Response(r.body, { status: r.status, headers: h });
     }
     if (p.startsWith("/arcade/media/")) { if (!env.SECRET) return new Response("server not configured", { status: 500 }); try { return await arcadeMedia(req, env, p); } catch { return new Response("error", { status: 500 }); } }

@@ -28,7 +28,7 @@ window.DDLearn = (ctx) => {
   const P = (() => { try { return JSON.parse(localStorage.getItem(LKEY) || "{}"); } catch { return {}; } })();
   const iso = (d) => new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10), today = () => iso(new Date());
   let pushT = null, dirty = false;
-  const flush = () => { if (!dirty) return; dirty = false; clearTimeout(pushT); fetch("/api/me/learn", { method: "POST", keepalive: true, headers: { "Content-Type": "application/json" }, body: JSON.stringify({ data: P }) }).then((r) => { if (!r.ok) dirty = true; }).catch(() => { dirty = true; }); };
+  const flush = () => { if (!dirty) return; dirty = false; clearTimeout(pushT); api.drop && api.drop(); fetch("/api/me/learn", { method: "POST", keepalive: true, headers: { "Content-Type": "application/json" }, body: JSON.stringify({ data: P }) }).then((r) => { if (!r.ok) dirty = true; }).catch(() => { dirty = true; }); };
   const push = () => { dirty = true; clearTimeout(pushT); pushT = setTimeout(flush, 1200); };
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") flush(); });
   const save = (sync = true) => { try { localStorage.setItem(LKEY, JSON.stringify(P)); } catch {} if (sync) push(); };
@@ -87,7 +87,8 @@ window.DDLearn = (ctx) => {
     } return o; };
   const data = (n) => cache[n] || (cache[n] = ENT.all ? fetchJ("/learn/" + n + ".json")
     : n === "beruf" ? fetchJ("/learn/lv/paid/beruf.json")
-    : Promise.all(["common", ...(ENT.levels || []), ...((ENT.trial || ENT.paid) && !(ENT.levels || []).includes("A1") ? ["trial"] : [])].map((b) => fetchJ("/learn/lv/" + b + "/" + n + ".json").catch(() => ({})))).then(mergeJ));
+    : fetchJ("/learn/pack/" + n + ".json?b=" + ["common", ...(ENT.levels || []), ...((ENT.trial || ENT.paid) && !(ENT.levels || []).includes("A1") ? ["trial"] : [])].join(","))
+      .then((a) => Array.isArray(a) ? a : [], () => []).then(mergeJ));   // one request per section: the worker sends every part the account may read
   // a level outside the plan is never rendered: asking for it (old link, typed hash) shows your own level instead
   const canSee = (l) => isOpen(l) || (ENT.trial && l === "A1");
   const myLv = (lv) => { const c = String(ctx.level || "").slice(0, 2).toUpperCase(), first = LV.find(canSee) || "A1";
@@ -291,10 +292,13 @@ const KIND = { gespraech: "", telefon: "", durchsage: "", interview: "", monolog
   const CK = { gram: 1, voc: 2, read: 3, hear: 4, fun: 5, dict: 6, speak: 7, write: 8, test: 12, mock: 13, exam: 14 };
   // the course comes from the server (/api/me/course): the same weeks and lessons for every device, with what is passed
   // (marked on the server, 80 % or more), what is open and what is locked and why. Staff and the preview see everything.
-  const CQ = {}, CS = {};
+  // CT: when the course was last asked; «fresh» asks again only after 30 s (one screen asks several times), a passed
+  // check (cRefresh) or a write (api.drop / «dd:write») always asks again.
+  const CQ = {}, CS = {}, CT = {};
+  addEventListener("dd:write", () => { for (const k of Object.keys(CT)) delete CT[k]; });
   const cSig = (S) => S ? JSON.stringify(S.weeks.map((w) => [w.open, w.items.map((i) => i.st + (i.lock ? "L" : ""))])) : "";
   const cState = (lv, fresh) => {
-    if (!fresh && CQ[lv]) return CQ[lv];
+    if (CQ[lv] && (!fresh || Date.now() - (CT[lv] || 0) < 30e3)) return CQ[lv];
     const request = fetch("/api/me/course?lv=" + encodeURIComponent(lv), { cache:"no-store" })
       .then(r => r.ok ? r.json() : null).catch(() => null).then(S => {
         if (CQ[lv] !== request) return CQ[lv] || null;
@@ -303,10 +307,10 @@ const KIND = { gespraech: "", telefon: "", durchsage: "", interview: "", monolog
         CS[lv] = S;
         return S;
       });
-    CQ[lv] = request;
+    CQ[lv] = request; CT[lv] = Date.now();
     return request;
   };
-  const cRefresh = (lv) => { delete CQ[lv]; for (const k of Object.keys(cache)) delete cache[k]; return cState(lv, true); };
+  const cRefresh = (lv) => { delete CQ[lv]; delete CT[lv]; api.drop && api.drop(); for (const k of Object.keys(cache)) delete cache[k]; return cState(lv, true); };
   async function course(lv, fresh) {
     await ready; const S = await cState(lv, fresh); if (!S) throw new Error("course");
     const M = S.weeks.map((wk) => { const items = wk.items.map((o) => ({ ...o, t: o.k === "mock" ? CX.mock : o.k === "exam" ? CX.exam : o.t, done: o.st === "pass" || (!S.gate && got(o.k, o.id)) }));

@@ -65,7 +65,13 @@
   const dt = (s, o = { weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }) => new Date(s).toLocaleString(loc, { timeZone: "Africa/Cairo", ...o });
   // set while signing out: a request still in flight then gets 401 and must not send the page to /account/ instead
   let leaving = false;
-  const api = (p) => fetch(p).then((r) => (r.status === 401 ? (leaving || location.replace("/account/"), {}) : r.json())).catch((e) => { throw new Error(lang === "ar" ? "مفيش اتصال، جرّب تاني." : lang === "de" ? "Keine Verbindung, bitte erneut versuchen." : "No connection, please try again."); });
+  // a few student reads are asked by several parts of one screen (continue, weekly plan, words): one answer is shared
+  // for 30 s, and dropped at once after any write (DD.post fires «dd:write»; learn.js calls api.drop()).
+  const MEMO = new Map(), MEMO_P = new Set(["/api/me/continue", "/api/me/assignments", "/api/me/words"]);
+  const api0 = (p) => fetch(p).then((r) => (r.status === 401 ? (leaving || location.replace("/account/"), {}) : r.json())).catch((e) => { throw new Error(lang === "ar" ? "مفيش اتصال، جرّب تاني." : lang === "de" ? "Keine Verbindung, bitte erneut versuchen." : "No connection, please try again."); });
+  const api = (p) => { if (!MEMO_P.has(p)) return api0(p); const m = MEMO.get(p); if (m && Date.now() - m.at < 30e3) return m.q;
+    const q = api0(p); MEMO.set(p, { at: Date.now(), q }); q.catch(() => MEMO.delete(p)); return q; };
+  api.drop = () => MEMO.clear(); addEventListener("dd:write", api.drop);
   let ME = await api("/api/me").catch(() => ({}));
   if (!ME.ok) return location.replace("/account/");
   const C = await DD.config();

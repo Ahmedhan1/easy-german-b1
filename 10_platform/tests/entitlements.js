@@ -20,13 +20,21 @@ const reg = async (tag) => { const ts = String(Date.now()).slice(-7) + tag; cons
   const expect = (who, got, open) => { const bad = Object.entries(got).filter(([f, s]) => (open.includes(f) ? s !== 200 : s !== 403)); ok(`${who}: opens exactly ${open.length ? open.join(', ') : 'nothing'}`, !bad.length, bad.map(([f, s]) => f + '=' + s).join(' ')); };
 
   expect('guest', await row(''), []);
+  // the packed section (/learn/pack/<file>.json?b=…): the same rule per part; a part not allowed is {} (never its content)
+  const pack = async (who, c, want, cache) => { const x = await call('/learn/pack/reading.json?b=common,trial,A1,A2', null, c);
+    const got = Array.isArray(x.j) ? x.j.map((o) => (o && Object.keys(o).length ? 1 : 0)).join('') : 'status ' + x.r.status;
+    ok(`${who}: pack opens ${want}`, got === want, got);
+    if (cache) ok(`${who}: pack cache «${cache}»`, (x.r.headers.get('cache-control') || '') === cache && (cache.includes('no-store') || /cookie/i.test(x.r.headers.get('vary') || '')), x.r.headers.get('cache-control') + ' / ' + x.r.headers.get('vary')); };
+  { const x = await call('/learn/pack/reading.json?b=common,A1', null, ''); ok('guest: pack refused', x.r.status === 403, x.r.status); }
   const R = await reg('r'); expect('registered, no trial', await row(R.c), []);
+  await pack('registered, no trial', R.c, 'status 403');
   let me = (await call('/api/me', null, R.c)).j; ok('/api/me says: no access yet', me.ent && !me.ent.trial && !me.ent.paid && !me.ent.all, JSON.stringify(me.ent));
 
   // free trial: A1.1 sample only
   const T = await reg('t'); const t1 = await call('/api/me/trial', {}, T.c); T.c = t1.c;
   ok('trial starts', t1.j && t1.j.ok && t1.j.ent.trial && t1.j.ent.until > Date.now(), JSON.stringify(t1.j));
   expect('free trial', await row(T.c), ['lv/common/reading.json', 'lv/trial/reading.json']);
+  await pack('free trial', T.c, '1100', 'private, max-age=600');
   const tr = (await call('/learn/lv/trial/reading.json', null, T.c)).j;
   ok('trial reading = the 3 A1.1 sample texts', tr.texts.length === 3 && tr.texts.every((x) => x.lv === 'A1'), tr.texts.map((x) => x.id).join(','));
   const vids = (await call('/api/me/videos', null, T.c)).j;
@@ -46,12 +54,13 @@ const reg = async (tag) => { const ts = String(Date.now()).slice(-7) + tag; cons
   // paid
   const P1 = await reg('a'); await enrol(P1.email, ['A1']);
   expect('paid A1', await row(P1.c), ['lv/common/reading.json', 'lv/trial/reading.json', 'lv/A1/reading.json', 'lv/paid/beruf.json']);
+  await pack('paid A1', P1.c, '1110', 'private, no-store');   // A1 reading is filtered per student (course locks): never cached
   const P2 = await reg('b'); await enrol(P2.email, ['A2']);
   expect('paid A2', await row(P2.c), ['lv/common/reading.json', 'lv/trial/reading.json', 'lv/A2/grammar.json', 'lv/paid/beruf.json']);
   const v2 = (await call('/api/me/videos', null, P2.c)).j; ok('paid A2 video list = A2 topics only', v2.topics.length > 0 && v2.topics.every((t) => t.level === 'A2'), v2.topics.length);
   // a paid student who is stopped by the admin loses access at once
   const uid2 = sql(`SELECT id FROM users WHERE email = '${P2.email}'`)[0].id; sql(`UPDATE users SET status = 'paused' WHERE id = ${uid2}`);
-  expect('paid A2, paused', await row(P2.c), []); sql(`UPDATE users SET status = 'active' WHERE id = ${uid2}`);
+  expect('paid A2, paused', await row(P2.c), []); await pack('paid A2, paused', P2.c, 'status 403'); sql(`UPDATE users SET status = 'active' WHERE id = ${uid2}`);
 
   // the subscription runs out: inside the grace days nothing changes, after them the paid content closes (nothing deleted)
   const uid1 = sql(`SELECT id FROM users WHERE email = '${P1.email}'`)[0].id, endOf = () => sql(`SELECT end FROM enrollments WHERE user_id = ${uid1} AND status = 'active'`)[0].end;

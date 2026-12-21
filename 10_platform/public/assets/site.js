@@ -45,9 +45,12 @@ window.DD = (() => {
     }
   } catch {}
   let CFG = null;
+  // /api/config is the same for every page of a visit: kept 10 minutes in this tab (one Worker call instead of one per
+  // page). Prices shown from it are only a display: checkout re-checks the price on the server (409 when it changed).
   async function config() {
     if (CFG) return CFG;
-    try { CFG = await fetch("/api/config").then((r) => r.json()); } catch { CFG = cached() || {}; }
+    try { const s = JSON.parse(sessionStorage.getItem("dd_cfg_s") || "null"); if (s && Date.now() - s.at < 600e3 && s.cfg && s.cfg.ok !== false) return (CFG = s.cfg); } catch {}
+    try { CFG = await fetch("/api/config").then((r) => r.json()); try { sessionStorage.setItem("dd_cfg_s", JSON.stringify({ at: Date.now(), cfg: CFG })); } catch {} } catch { CFG = cached() || {}; }
     try { localStorage.setItem("dd_cfg", JSON.stringify({ flash: CFG.flash || null })); } catch {}
     return CFG;
   }
@@ -185,6 +188,7 @@ window.DD = (() => {
   }
   async function post(url, data) {
     const r = await fetch(url + (url.includes("?") ? "&" : "?") + "lang=" + lang, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...data, lang }) });
+    try { dispatchEvent(new Event("dd:write")); } catch {} // pages that keep recent answers (the student app) drop them
     return r.json().catch(() => ({ ok: false, error: t("err") }));
   }
   // AI feedback rendering (writing / speaking)
