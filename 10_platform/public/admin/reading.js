@@ -15,9 +15,14 @@ window.DDAdminReading = (X) => {
   const lvSel = (id, v) => `<select id="${id}">${LV.map((l) => `<option ${l === v ? "selected" : ""}>${l}</option>`).join("")}</select>`;
   const issues = (c) => (c && c.issues && c.issues.length ? `<div class="small" style="color:#9a3412">${c.issues.map(esc).join("<br>")}</div>` : "");
 
+  // one click turns the module on (keeps every other reading setting as it is)
+  if (!V.dataset.rdOn) V.dataset.rdOn = "1", V.addEventListener("click", async (e) => { if (!e.target.closest || !e.target.closest("#rdOn")) return;
+    const S = await api("settings"), reading = { ...(S.reading || {}), enabled: true };
+    const r = await api("settings", { method: "PUT", body: { reading } }); notify(r && r.ok !== false ? "القراءة اليومية اتشغّلت للطلاب ✓" : "✗ مااتحفظش", r && r.ok !== false); if (r && r.ok !== false) list(); });
   async function list() {
     const D = await api("reading" + (filt ? "?status=" + filt : "")); cats = D.cats || cats;
     V.innerHTML = `<h2>📰 القراءة اليومية</h2>${bar()}
+      ${D.enabled ? "" : `<div class="card" id="rdOff" role="alert" style="border:2px solid #dc2626;background:#fef2f2;margin-bottom:12px"><b>⛔ القراءة اليومية مقفولة لكل الطلاب دلوقتي</b><p class="small" style="margin:6px 0">عشان كده الطالب مش بيشوف لا مقالات ولا نقاط ولا التمرين اليومي. أول ما تشغّلها، المشتركين (حسب أقسام باقتهم) بيلاقوا قسم «القراءة اليومية» بالنقاط، ولو مفيش مقال منشور بيظهر لهم تمرين اليوم تلقائيًا.</p><button type="button" class="btn gold" id="rdOn">▶️ شغّل القراءة اليومية للطلاب</button></div>`}
       <p class="small muted">المقالة بتفضل منشورة ${D.days} أيام وبعدها بتنتهي لوحدها (ولا حاجة بتتمسح: الطلاب اللي فتحوها بيلاقوها في السجل). الوحدة ${D.enabled ? "<b>شغالة</b> للطلاب" : "<b>مقفولة</b> للطلاب (الأدمن والمعاينة بس)"} · منشور دلوقتي: <b>${D.active}</b></p>
       <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">${Object.entries(ST).map(([k, n]) => `<button type="button" class="btn ${filt === k ? "navy" : "soft"} sm" data-rf="${k}">${n}</button>`).join("")}</div>
       ${D.items.length ? `<table class="t" id="rdT"><tr><th>العنوان</th><th>المستوى</th><th>القسم</th><th>الحالة</th><th>اتنشرت</th><th></th></tr>${D.items.map((a) => `<tr data-id="${a.id}"><td><bdi lang="de">${esc(a.title)}</bdi></td><td>${a.lv}</td><td>${esc(a.cat || "")}</td><td>${stName(a)}</td><td>${a.published_at ? dt(a.published_at) : "—"}</td>

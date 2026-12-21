@@ -157,7 +157,7 @@ const FACTS = (w) => [`In ${w} gibt es seit Montag neue Fahrräder.`, 'Die Stadt
     await b.close();
   } catch (e) { ok('no crash', false, e.stack + ' cause: ' + (e.cause && (e.cause.code || e.cause.message))); }
   finally {
-    await call('/api/admin/settings', { reading: before || { enabled: false } }, A, 'PUT');
+    await call('/api/admin/settings', { reading: before || {} }, A, 'PUT');
     try { sql("UPDATE reading_briefs SET status = 'skipped' WHERE status = 'new'"); } catch {}
   }
   console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);

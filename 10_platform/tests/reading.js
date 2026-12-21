@@ -179,7 +179,7 @@ const findTok = (a, s) => { for (const [pi, row] of a.paras.entries()) for (cons
     ok('no JS errors', !errs.length, errs.join(' | '));
     await b.close();
   } finally {
-    await put(before.reading || { enabled: false });   // the module goes back to how it was for the other tests
+    await put(before.reading || {});   // the module goes back to how it was for the other tests
   }
   console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);
 })().catch((e) => { console.error(e); console.log(`\n${pass} passed, ${fail + 1} failed`); process.exit(1); });
