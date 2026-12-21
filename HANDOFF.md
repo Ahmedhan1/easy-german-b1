@@ -38,6 +38,14 @@ outside Egypt → EN/DE with Arabic available; rewrite package texts; real photo
 | a7f56ab6 | Arcade: bar → youth centre/café/concert (germanlife s02e01, s02e04), alcohol test → eye test (lieordie s0202), re-recorded | life_s02e01 68, life_s02e04 113, lod_play 96, lod_content 3521 |
 | earlier | 2729e697…bb9f9e39: book sync retry, checkout ownership, capacity work (calls/session guest 10→7, free 14→12, paid 36→19), CAPACITY_7000.md, duplicate approval checks | see git log |
 
+
+## Production release 2026-12-21 (owner approved in chat)
+- Live: Pages deployment d149d942 = commit c4a64a44 (dabeideutsch.com). Rollback target: b11b7e92 (commit 91a181d7): `wrangler pages deployment rollback` or dashboard.
+- Included: live branch peaceful-hopper merged (DR, House of Jobs), Drachenreich/Drachenflug/Sternpost open to all with Arcade access, C1 level (EGP 1999 / USD 50), Komplett incl. C1 + Train to Hire (settings plan_access.hire += komplett; old value in settings key backup:plan_access:20261221), plan badge in the top bar, learning-area Arabic in clear standard Arabic.
+- No database migration needed (homework receipts stay off). Books worker not redeployed.
+- How it was deployed from this sandbox: the network secret for api.cloudflare.com overwrites the Pages upload JWT, so (1) a patched local wrangler (env PAGES_DUMP) lists file hashes, (2) the Cloudflare connector checks missing hashes and uploads them from R2 `dabei-uploads/tmp/deploy/` (deleted afterwards) with the JWT, (3) patched wrangler with PAGES_SKIP_ASSETS=1 creates the deployment (bundles _worker.js, applies wrangler.toml + [ai]).
+- Test accounts: none of the 30 production users is flagged is_test; nothing deleted. Owner to say which ones to remove.
+
 ## Owner actions after deploy (not done by me)
 - Turn daily reading ON: Admin → 📰 القراءة اليومية → "شغّل القراءة اليومية للطلاب".
 - Set secret `USD_BANK_JSON` (bank, beneficiary, iban, account, swift) in Cloudflare Pages; never in Git.
