@@ -67,6 +67,7 @@ const findTok = (a, s) => { for (const [pi, row] of a.paras.entries()) for (cons
     list = (await call('/api/me/reading', null, S1)).j;
     const card = list.items.find((a) => a.id === id);
     ok('published: listed with level, category, minutes, date, source and status «new»', card && card.lv === 'A1' && card.cat === 'Bildung' && card.minutes >= 1 && card.published_at && card.src.name === SRC.name && card.st === 'new', JSON.stringify(card));
+    ok('an article without its own picture shows the photo of its category', card && card.img === '/learn/img/rd/bildung.webp' && (await fetch(L + card.img)).status === 200, card && card.img);
     r = await call('/api/me/reading/a?id=' + id, null, S1);
     ok('the article comes with its words and source, the quiz without answers or explanations', r.j.ok && r.j.a.words.length > 10 && r.j.a.src.lic === 'CC BY-SA 4.0' && r.j.a.quiz.length === 3 && r.j.a.quiz.every((q) => !('a' in q) && !('x' in q)) && !JSON.stringify(r.j.a.quiz).includes('Satz 1'));
 
