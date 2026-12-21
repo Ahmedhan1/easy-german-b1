@@ -39,7 +39,7 @@ const SH = process.env.SHOTS;
       await p.goto(L + '/app/'); await appReady(p);
       if (tag === 'granted') ok('the site lets the app use the camera and the microphone (Permissions-Policy)', await p.evaluate(() => !document.featurePolicy || (document.featurePolicy.allowsFeature('camera') && document.featurePolicy.allowsFeature('microphone'))));
       await openTab(p, 'interview'); await p.waitForSelector(`[data-ivgo='["interview","visum"]']`);
-      await p.click(`[data-ivgo='["interview","visum"]']`); await p.waitForSelector('#ivGo'); await p.check('#ivDress');
+      await p.click(`[data-ivgo='["interview","visum"]']`); await p.waitForSelector('#ivGo'); await p.check('#ivAI'); await p.check('#ivDress');
       await p.click('#ivCam'); await p.waitForTimeout(1500);
       const s = async () => p.evaluate(() => ({ video: !!document.querySelector('#ivPrev video'), go: !document.getElementById('ivGo').disabled, err: document.getElementById('ivErr').textContent.trim(), noCam: !document.getElementById('ivNoCam').hidden }));
       let st = await s();

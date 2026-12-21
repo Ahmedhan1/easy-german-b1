@@ -3,6 +3,21 @@
 Update this file after every milestone. A new agent continues from the latest pushed commit and this file. It does not need
 the chat history.
 
+## Handover 2026-12-17 (work in flight)
+
+- **Deploy run 50011894204** (commit 9371b5fa: audit fixes, exam duplicates replaced): checks were running at handover. `deploy.yml` verifies the live site itself and **rolls back automatically** if verification fails. Check the result in Actions → «Check and deploy». It is not verified live by me.
+- **Disaster recovery** (`docs/ops/DR_RUNBOOK.md`):
+  - Run 1 failed on my KV check (fixed); run 2 failed on the book-files size (fixed: dumps in 48 MB parts).
+  - **Run 3 (50019208848, commit e5084193)** was running at handover. Its result is not known to me.
+  - If it fails: open the log, fix `12_ops/dr/dr.mjs`, then run «Disaster recovery (backup account)» again from the branch with standby ✔ and books ✔.
+  - Already created on the backup account: buckets `dabei-dr` and `dabei-uploads`, D1 `dabei`, KV `dabei-LIC` / `dabei-BOOKS`, Pages `dabei-standby` (https://dabei-standby.pages.dev).
+  - The production database dump worked (35 tables, 415 rows), and so did the licences (101 keys).
+- **Queued after it: deploy run 50021496258 (commit 91a181d7)**, which also brings the new call-centre field. It starts by itself when the first run ends, with the same automatic checks and rollback.
+- **Daily DR schedule is now on `main`** (commit 627d6782, the workflow file only). It runs every day at 01:23 UTC and takes the tool from this branch. If the branch is deleted or renamed, change the `ref` in the workflow's first checkout step.
+- **House of Jobs**, built on job German:
+  - Fields: call centre / customer service (new: 3 dialogues + a system-note task), hotel, nursing, logistics, and the other existing fields.
+  - Next steps: more dialogues per field, recorded voices for the new dialogues, and a «House of Jobs» landing title, which needs the owner's wording.
+
 ## State (2026-12-16, UTC)
 
 - Repository `ahmedhan1/easy-german-b1`, branch `claude/peaceful-hopper-z1wh4p`. No PR (the owner has not asked for one).
@@ -57,3 +72,8 @@ python3 tools/stamp_assets.py                                                   
 
 See `RISKS_AND_APPROVALS.md` (A1–A10). Do not deploy, migrate production, turn the flags on in production, or add rewards
 that touch packages without the owner.
+
+## 2026-12-17 – external audit AR-1
+Fixes 8245f8c9 + ce10f01b, see docs/transformation/AUDIT_AR_1_RESPONSE.md. New tests: tests/hw_integrity.js,
+tests/booking_atomic.js (full_check), tests/migrations_replay.mjs (fast gate). Interview tests tick `#ivAI` where uploads
+are expected. Exam-repeat patch is kept outside the repo until it is private.

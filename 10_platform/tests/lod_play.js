@@ -17,7 +17,8 @@ const ok = (c, m) => { if (c) { passes++; console.log('PASS', m); } else { fails
 (async () => {
   const b = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required', '--use-gl=swiftshader', '--enable-unsafe-swiftshader'] });
   for (const [name, opt] of [['desktop', { viewport: { width: 1366, height: 800 }, locale: 'en-US' }], ['mobile', { ...devices['Pixel 7'], locale: 'ar-EG' }]]) {
-    const c = await b.newContext(opt), p = await c.newPage(), errs = []; const TW = await require('./_toastwatch')(p);
+    const c = await b.newContext(opt); await c.addInitScript(() => { window.__vo = []; const pl = HTMLMediaElement.prototype.play; HTMLMediaElement.prototype.play = function () { if (!window.__vo.includes(this)) window.__vo.push(this); return pl.apply(this, arguments); }; });
+    const p = await c.newPage(), errs = []; const TW = await require('./_toastwatch')(p);
     p.on('pageerror', (e) => errs.push(e.message)); p.on('console', (m) => { if (m.type() === 'error' && !/^https:\/\/challenges\.cloudflare\.com\//.test((m.location() || {}).url || '') && !/Failed to load resource|play\(\)|NotAllowedError|NotSupportedError|GPU stall|WebGL/.test(m.text())) errs.push(m.text()); });
     // axe measures colours: wait until fade-ins (finite animations) are over, so a half-transparent button is not
     // measured mid-fade (TST-04); infinite background animations are left alone, at most 3 s

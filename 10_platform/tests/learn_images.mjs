@@ -16,8 +16,8 @@ ok(files.length + " Speaking/Listening pictures exist as 768×512 WebP", !bad.le
 ok("every picture is within the 80 KB photo budget", !big.length, big.slice(0, 5).join(", "));
 const bild = J("speaking").units.filter((u) => u.kind === "bild"), drawn = { "s-a1-bild-markt": "scene/markt.webp", "s-a1-wohnung": "scene/wohnung.webp", "s-a2-bild-klinik": "scene/klinik.webp", "s-b1-bild-pflege": "scene/pflege.webp", "s-b2-bild-uni": "scene/uni.webp" };
 ok("picture-description units whose photo did not match the model text use the drawn picture", Object.entries(drawn).every(([id, f]) => bild.find((u) => u.id === id)?.img === f));
-for (const lv of ["A1", "A2", "B1", "B2"]) { const s = JSON.parse(fs.readFileSync(`${ROOT}/public/learn/lv/${lv}/speaking.json`, "utf8")); ok(lv + ": the per-level file has the same pictures", s.units.every((u) => (u.img || "") === (J("speaking").units.find((x) => x.id === u.id).img || ""))); }
-for (const f of ["reading", ...["A1", "A2", "B1", "B2", "trial"].map((l) => "lv/" + l + "/reading")]) {
+for (const lv of ["A1", "A2", "B1", "B2", "C1"]) { const s = JSON.parse(fs.readFileSync(`${ROOT}/public/learn/lv/${lv}/speaking.json`, "utf8")); ok(lv + ": the per-level file has the same pictures", s.units.every((u) => (u.img || "") === (J("speaking").units.find((x) => x.id === u.id).img || ""))); }
+for (const f of ["reading", ...["A1", "A2", "B1", "B2", "C1", "trial"].map((l) => "lv/" + l + "/reading")]) {
   const T = J(f).texts, miss = T.filter((t) => !t.img || !fs.existsSync(IMG + t.img) || /\.svg$/.test(t.img)).map((t) => t.id);
   ok(f + ": every story has a photo (" + T.length + ")", !miss.length, miss.slice(0, 5).join(", "));
 }

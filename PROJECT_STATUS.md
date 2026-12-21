@@ -1,5 +1,20 @@
 # Project status (2026-12-16, UTC)
 
+## Handover 2026-12-17 (work in flight)
+
+- **Deploy run 50011894204** (commit 9371b5fa: audit fixes, exam duplicates replaced): checks were running at handover. `deploy.yml` verifies the live site itself and **rolls back automatically** if verification fails. Check the result in Actions → «Check and deploy». It is not verified live by me.
+- **Disaster recovery** (`docs/ops/DR_RUNBOOK.md`):
+  - Run 1 failed on my KV check (fixed); run 2 failed on the book-files size (fixed: dumps in 48 MB parts).
+  - **Run 3 (50019208848, commit e5084193)** was running at handover. Its result is not known to me.
+  - If it fails: open the log, fix `12_ops/dr/dr.mjs`, then run «Disaster recovery (backup account)» again from the branch with standby ✔ and books ✔.
+  - Already created on the backup account: buckets `dabei-dr` and `dabei-uploads`, D1 `dabei`, KV `dabei-LIC` / `dabei-BOOKS`, Pages `dabei-standby` (https://dabei-standby.pages.dev).
+  - The production database dump worked (35 tables, 415 rows), and so did the licences (101 keys).
+- **Queued after it: deploy run 50021496258 (commit 91a181d7)**, which also brings the new call-centre field. It starts by itself when the first run ends, with the same automatic checks and rollback.
+- **Daily DR schedule is now on `main`** (commit 627d6782, the workflow file only). It runs every day at 01:23 UTC and takes the tool from this branch. If the branch is deleted or renamed, change the `ref` in the workflow's first checkout step.
+- **House of Jobs**, built on job German:
+  - Fields: call centre / customer service (new: 3 dialogues + a system-note task), hotel, nursing, logistics, and the other existing fields.
+  - Next steps: more dialogues per field, recorded voices for the new dialogues, and a «House of Jobs» landing title, which needs the owner's wording.
+
 ## Production release
 
 | | |
@@ -56,9 +71,16 @@ Global Transformation Pack, step 01 (`docs/transformation/GT_PHASE_REPORT_01.md`
 interrupt button (0e9c4a9c); game fixes, background pause and readable door signs (adbcb537); Arabic counters in games
 and app (30e061d5 + this step). Local evidence only. Production unchanged (fb3c68c0).
 
+External Arabic audit (18 findings), response in `docs/transformation/AUDIT_AR_1_RESPONSE.md` (8245f8c9, ce10f01b):
+homework upload ownership + points after insert, atomic session booking, interview feedback opt-in (per-account
+choices, «n of N assessed»), Kurier colour key order, real voice check in lod_play, roles.js restore in finally,
+migrations replay check in the fast gate. Duplicate periodic-test items: patch ready outside the repo (paid content,
+public repo). Local evidence only; not deployed.
+
 ## Open
 
-- Books CSP fix (98c312d4) and the transformation step 01 changes wait for the next CI + deploy (owner's go).
+- CI + deploy of 56e2998d (run 49981218125, approved) in progress; the audit fixes after it need another approved deploy.
+- Audit owner decisions: repository privacy, interview recording retention (R2 lifecycle + privacy.html), Train to Hire «C1» wording.
 - Authenticated student/admin production smoke: NOT RUN; needs a dedicated test account and an admin session from the owner.
 - Repository privacy: read-only report `docs/ops/REPO_PRIVACY_REPORT.md` (Actions minutes, Cloudflare tokens, the
   dabei-deutsch mirror's own deploy workflows and token, owner checks). Visibility unchanged; owner decides.

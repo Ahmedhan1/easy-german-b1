@@ -196,7 +196,7 @@ def read_listen():
 def read_beruf():
     """content/learn/beruf/*.txt -> {"fields": [...]}; stops on a malformed line (the format is described in pflege.txt)."""
     d, fields, cur, obj = os.path.join(SRC, "beruf"), [], None, None
-    order = ["bewerbung", "pflege", "mfa", "it", "hotel", "koch", "handel", "logistik", "kfz"]
+    order = ["bewerbung", "callcenter", "pflege", "mfa", "it", "hotel", "koch", "handel", "logistik", "kfz"]
     tri = lambda *x: {"ar": x[0], "en": x[1]}
     for fn in sorted(os.listdir(d)):
         if not fn.endswith(".txt"): continue
