@@ -139,7 +139,7 @@ def read_grammar(texts):
             if not ln.strip() or ln.startswith("#"): continue
             tag, _, rest = ln.partition(" "); p = [x.strip() for x in rest.split(" | ")]
             if tag == "@g":
-                assert len(p) == 5 and p[1] in ("A1", "A2", "B1", "B2"), where
+                assert len(p) == 5 and p[1] in ("A1", "A2", "B1", "B2", "C1"), where
                 cur = {"id": p[0], "lv": p[1], "de": p[2], "en": p[3], "ar": p[4], "f": [], "x": [], "q": []}; out.append(cur)
             elif tag == "K": cur["k"] = rest.strip()
             elif tag == "R": assert len(p) == 2, where; cur["r"] = {"ar": p[0], "en": p[1]}

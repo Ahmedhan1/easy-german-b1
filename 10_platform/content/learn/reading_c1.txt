@@ -1,0 +1,263 @@
+# C1 reading texts (format: see reading.txt and reading_a1.txt). No images yet: the owner adds them later (docs/IMAGES_TODO).
+
+@text c1-ki-arbeit
+lv C1
+title Wenn der Kollege ein Algorithmus ist
+ar لما زميلك في الشغل يبقى برنامج ذكاء اصطناعي
+en When your colleague is an algorithm
+min 9
+gram Nominalstil · Konjunktiv I · Partizipialattribut
+---
+Kaum eine technische Entwicklung hat die Arbeitswelt in so kurzer Zeit so stark verunsichert wie die künstliche Intelligenz. Programme, die Texte verfassen, Bilder erzeugen oder Daten auswerten, sind innerhalb weniger Jahre aus den Forschungslaboren in die Büros gewandert. Während manche Beobachter das Ende ganzer Berufsgruppen vorhersagen, halten andere die Aufregung für übertrieben. Die Wahrheit dürfte, wie so oft, irgendwo dazwischen liegen.
+
+Unbestritten ist, dass sich vor allem Tätigkeiten verändern, die aus wiederkehrenden Abläufen bestehen. Wer täglich Rechnungen prüft, Standardbriefe formuliert oder Termine koordiniert, bekommt zunehmend digitale Unterstützung. Studien zufolge betrifft das nicht nur einfache Arbeiten, sondern auch Aufgaben hochqualifizierter Fachkräfte: Juristinnen lassen Verträge vorsortieren, Ärzte nutzen Programme zur Auswertung von Röntgenbildern, Übersetzer bearbeiten maschinell erstellte Rohfassungen.
+
+Ob dadurch Arbeitsplätze verloren gehen, ist eine andere Frage. Historisch betrachtet hat technischer Fortschritt zwar immer wieder einzelne Berufe verdrängt, zugleich aber neue hervorgebracht. Ein Arbeitsmarktforscher aus Nürnberg betont, entscheidend sei nicht die Technik selbst, sondern die Geschwindigkeit des Wandels. Wenn sich Anforderungen schneller änderten, als Menschen umlernen könnten, entstünden Brüche, die die Gesellschaft auffangen müsse.
+
+Für die Beschäftigten bedeutet das vor allem eines: Weiterbildung wird zur Daueraufgabe. Gefragt sind künftig weniger Routinekenntnisse als die Fähigkeit, Ergebnisse kritisch zu prüfen, Zusammenhänge zu erkennen und mit Menschen zu kommunizieren. Gerade die angeblich „weichen“ Kompetenzen wie Empathie, Urteilsvermögen und Verantwortungsbewusstsein lassen sich kaum automatisieren.
+
+Hinzu kommen rechtliche und ethische Fragen. Wer haftet, wenn ein Programm eine falsche Empfehlung gibt? Wie lässt sich verhindern, dass Algorithmen bestehende Vorurteile verstärken, etwa bei der Auswahl von Bewerbern? Die Europäische Union hat mit einem eigenen Gesetz erste Regeln aufgestellt, die je nach Risiko unterschiedliche Pflichten vorsehen. Kritiker bemängeln allerdings, die Regeln seien entweder zu streng oder kämen zu spät.
+
+Fest steht: Die Frage ist nicht mehr, ob künstliche Intelligenz die Arbeit verändert, sondern wie. Unternehmen, die ihre Belegschaft frühzeitig einbinden und schulen, haben dabei offenbar bessere Chancen als solche, die die neue Technik lediglich zur Kostensenkung einsetzen.
+---
+Q mc | Wie beurteilt der Text die Debatte über künstliche Intelligenz im ersten Absatz? | Die Warnungen sind berechtigt. ; *Die Wahrheit liegt wahrscheinlich zwischen den Extremen. ; Die Aufregung ist völlig unbegründet. | «Die Wahrheit dürfte … irgendwo dazwischen liegen». | «… irgendwo dazwischen liegen».
+Q rf | Nur einfache Tätigkeiten werden durch künstliche Intelligenz verändert. | f | النص بيقول إنها بتأثر كمان على شغل المتخصصين. | It also affects highly qualified work.
+Q mc | Was hält der Arbeitsmarktforscher für entscheidend? | die Technik selbst ; *die Geschwindigkeit des Wandels ; die Kosten der Programme | «… entscheidend sei nicht die Technik selbst, sondern die Geschwindigkeit des Wandels». | The speed of change.
+Q mc | Welche Fähigkeiten werden laut Text künftig wichtiger? | Routinekenntnisse ; *kritisches Prüfen, Zusammenhänge erkennen, Kommunikation ; Programmieren für alle | «… Ergebnisse kritisch zu prüfen, Zusammenhänge zu erkennen und mit Menschen zu kommunizieren». | Critical checking, seeing links, communication.
+Q rf | Empathie und Urteilsvermögen lassen sich leicht automatisieren. | f | «… lassen sich kaum automatisieren». | «… kaum automatisieren».
+Q mc | Was kritisieren manche an den Regeln der EU? | Sie gelten nur für große Firmen. ; *Sie seien zu streng oder kämen zu spät. ; Sie verbieten künstliche Intelligenz. | «… die Regeln seien entweder zu streng oder kämen zu spät». | Too strict or too late.
+Q mc | Welche Unternehmen haben laut Text bessere Chancen? | die die Technik nur zum Sparen nutzen ; *die ihre Mitarbeitenden früh einbinden und schulen ; die auf die Technik verzichten | «… die ihre Belegschaft frühzeitig einbinden und schulen». | Those that involve and train staff early.
+Q order | Die Unsicherheit in der Arbeitswelt ; Welche Tätigkeiten sich verändern ; Verlust und Entstehung von Berufen ; Weiterbildung und menschliche Kompetenzen ; Rechtliche und ethische Fragen | القلق، الشغل اللي بيتغير، الوظايف، التعلم، القانون. | Uncertainty, tasks, jobs, learning, law.
+V verunsichern ; auswerten ; wiederkehrend ; Ablauf ; Fachkraft ; verdrängen ; hervorbringen ; Wandel ; Anforderung ; Weiterbildung ; Urteilsvermögen ; haften ; bemängeln ; Belegschaft
+E Die Wahrheit liegt irgendwo dazwischen. | الحقيقة في النص. | The truth lies somewhere in between.
+E Brüche auffangen | يخفف آثار التغيير المفاجئ | to cushion disruptions
+E Fest steht: … | الأكيد إن … | One thing is certain: …
+
+@text c1-anerkennung
+lv C1
+title Der lange Weg zur Anerkennung
+ar الطريق الطويل لمعادلة الشهادة
+en The long road to recognition
+min 9
+gram Passiversatz · Präpositionen mit Genitiv · Funktionsverbgefüge
+---
+Deutschland sucht händeringend Fachkräfte. In der Pflege, im Handwerk, in der Informatik und an Schulen bleiben Stellen monatelang unbesetzt. Gleichzeitig arbeiten zahlreiche Zugewanderte unterhalb ihrer Qualifikation: Die Ingenieurin räumt Regale ein, der Arzt fährt Taxi. Ein wesentlicher Grund dafür ist das Verfahren zur Anerkennung ausländischer Berufsabschlüsse, das vielen als langwierig und undurchschaubar gilt.
+
+Grundsätzlich unterscheidet das deutsche Recht zwischen reglementierten und nicht reglementierten Berufen. Wer als Ärztin, Pflegekraft, Lehrer oder Anwältin arbeiten möchte, benötigt zwingend eine staatliche Anerkennung oder Zulassung. Bei nicht reglementierten Berufen, etwa in der Industrie oder im kaufmännischen Bereich, ist eine Anerkennung zwar nicht vorgeschrieben, sie erleichtert jedoch die Bewerbung, weil Arbeitgeber den Abschluss besser einschätzen können. Für akademische Abschlüsse ohne reglementierten Beruf genügt in vielen Fällen eine Bewertung durch eine zentrale Stelle.
+
+Im Verfahren wird geprüft, ob die ausländische Ausbildung einer deutschen gleichwertig ist. Dafür sind Zeugnisse, Fächerlisten und Nachweise über Berufserfahrung vorzulegen, häufig in beglaubigter Übersetzung. Stellt die Behörde wesentliche Unterschiede fest, wird keineswegs automatisch abgelehnt. Vielmehr können die Unterschiede durch eine Anpassungsmaßnahme oder eine Kenntnisprüfung ausgeglichen werden. Auch Berufserfahrung kann fehlende Inhalte teilweise ersetzen.
+
+Kritik entzündet sich vor allem an der Dauer. Obgleich das Gesetz eine Bearbeitungszeit von drei bis vier Monaten nach Eingang der vollständigen Unterlagen vorsieht, warten Antragsteller nicht selten deutlich länger. Hinzu kommt, dass die Zuständigkeiten je nach Beruf und Bundesland verschieden geregelt sind. Wer nicht weiß, an welche Stelle er sich wenden muss, verliert schnell den Überblick.
+
+Mittlerweile haben Politik und Verwaltung reagiert. Beratungsstellen helfen kostenlos bei der Vorbereitung, ein offizielles Online-Portal informiert in mehreren Sprachen über die Schritte. Seit einer Reform des Einwanderungsrechts können Fachkräfte unter bestimmten Bedingungen sogar einreisen und arbeiten, bevor das Verfahren vollständig abgeschlossen ist, sofern ihr Arbeitgeber sie bei der Anerkennung unterstützt.
+
+Für Betroffene lohnt es sich, frühzeitig aktiv zu werden. Experten raten, Unterlagen bereits im Herkunftsland zu sammeln und übersetzen zu lassen, Deutschkenntnisse gezielt auf das Niveau des Berufs auszurichten und die Beratungsangebote in Anspruch zu nehmen. Denn eine erfolgreiche Anerkennung entscheidet oft darüber, ob jemand in Deutschland seinen erlernten Beruf ausüben kann.
+---
+Q mc | Welches Problem beschreibt der erste Absatz? | Es gibt zu wenige Zugewanderte. ; *Viele Zugewanderte arbeiten unter ihrer Qualifikation. ; Ausländische Abschlüsse sind schlechter. | «… arbeiten zahlreiche Zugewanderte unterhalb ihrer Qualifikation». | Many work below their qualification.
+Q rf | Für einen reglementierten Beruf wie Pflegekraft ist eine Anerkennung Pflicht. | r | «… benötigt zwingend eine staatliche Anerkennung». | «… zwingend».
+Q mc | Warum lohnt sich eine Anerkennung auch bei nicht reglementierten Berufen? | Sie ist kostenlos. ; *Arbeitgeber können den Abschluss besser einschätzen. ; Man bekommt mehr Urlaub. | «… weil Arbeitgeber den Abschluss besser einschätzen können». | Employers can judge it better.
+Q mc | Was passiert, wenn die Behörde wesentliche Unterschiede feststellt? | Der Antrag wird sofort abgelehnt. ; *Die Unterschiede können durch eine Maßnahme oder Prüfung ausgeglichen werden. ; Man muss die ganze Ausbildung wiederholen. | «… können … durch eine Anpassungsmaßnahme oder eine Kenntnisprüfung ausgeglichen werden». | They can be made up.
+Q rf | Alle Verfahren dauern höchstens drei Monate. | f | الناس كتير بتستنى أكتر بكتير. | Applicants often wait much longer.
+Q mc | Was erschwert das Verfahren zusätzlich? | die hohen Gebühren ; *unterschiedliche Zuständigkeiten je nach Beruf und Bundesland ; fehlende Übersetzer | «… die Zuständigkeiten … verschieden geregelt». | Different responsibilities.
+Q mc | Was erlaubt die Reform des Einwanderungsrechts? | Arbeiten ohne Deutschkenntnisse ; *Einreise und Arbeit vor dem Ende des Verfahrens unter Bedingungen ; Anerkennung ohne Unterlagen | «… einreisen und arbeiten, bevor das Verfahren vollständig abgeschlossen ist». | Work before the procedure ends.
+Q order | Fachkräftemangel und Arbeit unter Qualifikation ; Reglementierte und nicht reglementierte Berufe ; Ablauf des Verfahrens ; Kritik an der Dauer ; Reaktionen von Politik und Verwaltung | المشكلة، أنواع المهن، الخطوات، النقد، الحلول. | Problem, professions, procedure, criticism, responses.
+V händeringend ; unbesetzt ; Anerkennung ; reglementiert ; Zulassung ; gleichwertig ; beglaubigt ; Anpassungsmaßnahme ; Kenntnisprüfung ; Zuständigkeit ; Antragsteller ; ausüben
+E händeringend suchen | بيدوّر بيأس / محتاج جدًا | to be desperate to find
+E den Überblick verlieren | يتوه في التفاصيل | to lose track
+E in Anspruch nehmen | يستفيد من | to make use of
+
+@text c1-schwammstadt
+lv C1
+title Die Stadt als Schwamm
+ar المدينة اللي بتشرب المية زي الإسفنجة
+en The city as a sponge
+min 8
+gram Passiversatz · Konnektoren · Nominalstil
+---
+Hitzewellen, die wochenlang andauern, und Starkregen, der innerhalb einer Stunde ganze Straßenzüge überflutet: Beides hat in Mitteleuropa in den vergangenen Jahren zugenommen. Besonders verwundbar sind Städte. Asphalt und Beton speichern die Wärme des Tages und geben sie nachts wieder ab, sodass sich Innenstädte im Sommer um mehrere Grad stärker aufheizen als das Umland. Zugleich kann das Wasser auf versiegelten Flächen nicht versickern, die Kanalisation läuft über.
+
+Stadtplaner setzen deshalb zunehmend auf ein Konzept, das unter dem Namen „Schwammstadt“ bekannt geworden ist. Die Idee: Regenwasser soll nicht mehr möglichst schnell abgeleitet, sondern dort gespeichert werden, wo es fällt. Begrünte Dächer, Mulden in Parks, durchlässige Pflaster und unterirdische Speicher nehmen das Wasser auf wie ein Schwamm. In Trockenzeiten wird es langsam wieder abgegeben, verdunstet und kühlt so die Umgebung. Bäume, die ausreichend Wasser bekommen, spenden zudem Schatten und verbessern die Luft.
+
+Vorbilder gibt es bereits. In Kopenhagen wurde nach verheerenden Überschwemmungen ein umfassender Plan beschlossen, der Straßen in Notfällen gezielt in Kanäle verwandelt. In Berlin entsteht ein ganzes Wohnviertel, in dem kein Tropfen Regenwasser in die Kanalisation gelangen soll. Auch kleinere Gemeinden entsiegeln Schulhöfe und Parkplätze.
+
+Allerdings ist der Umbau aufwendig. Bestehende Straßen lassen sich nicht über Nacht umgestalten, unterirdisch liegen Leitungen, die nicht ohne Weiteres verlegt werden können. Zudem sind viele Flächen in privater Hand. Kommunen versuchen daher, Eigentümer mit Förderprogrammen und niedrigeren Abwassergebühren für begrünte Dächer zu gewinnen.
+
+Fachleute betonen, dass die Schwammstadt kein Allheilmittel sei. Gegen extreme Wetterereignisse helfe nur eine Kombination verschiedener Maßnahmen, von Frühwarnsystemen bis zum Hochwasserschutz an Flüssen. Dennoch gilt das Konzept als einer der wirksamsten Ansätze, Städte an den Klimawandel anzupassen, zumal es mehrere Probleme gleichzeitig angeht: Hitze, Überflutung und Trockenheit. Nicht zuletzt steigt durch mehr Grün auch die Lebensqualität, was sich wiederum positiv auf die Gesundheit der Bewohner auswirkt.
+---
+Q mc | Warum heizen sich Innenstädte stärker auf als das Umland? | weil dort mehr Menschen leben ; *weil Asphalt und Beton Wärme speichern und nachts abgeben ; weil es dort weniger regnet | «Asphalt und Beton speichern die Wärme des Tages». | Asphalt and concrete store heat.
+Q mc | Was ist die Grundidee der Schwammstadt? | Regenwasser schnell ableiten ; *Regenwasser dort speichern, wo es fällt ; mehr Kanäle bauen | «… dort gespeichert werden, wo es fällt». | Store water where it falls.
+Q rf | Gespeichertes Wasser kühlt in Trockenzeiten die Umgebung. | r | «… verdunstet und kühlt so die Umgebung». | «… kühlt so die Umgebung».
+Q mc | Was wurde in Kopenhagen beschlossen? | ein Bauverbot ; *ein Plan, der Straßen im Notfall zu Kanälen macht ; der Abriss alter Viertel | «… der Straßen in Notfällen gezielt in Kanäle verwandelt». | Streets become canals in emergencies.
+Q mc | Wie versuchen Kommunen, private Eigentümer zu gewinnen? | mit Strafen ; *mit Förderprogrammen und niedrigeren Gebühren ; mit neuen Gesetzen | «… mit Förderprogrammen und niedrigeren Abwassergebühren». | Funding and lower fees.
+Q rf | Laut Fachleuten löst die Schwammstadt allein alle Probleme mit extremem Wetter. | f | «… kein Allheilmittel». | «… kein Allheilmittel».
+Q mc | Warum gilt das Konzept trotzdem als besonders wirksam? | weil es billig ist ; *weil es Hitze, Überflutung und Trockenheit gleichzeitig angeht ; weil es schnell umgesetzt ist | «… zumal es mehrere Probleme gleichzeitig angeht». | It tackles several problems at once.
+Q order | Hitze und Starkregen in Städten ; Die Idee der Schwammstadt ; Beispiele aus Kopenhagen und Berlin ; Schwierigkeiten beim Umbau ; Bewertung durch Fachleute | المشكلة، الفكرة، الأمثلة، الصعوبات، التقييم. | Problem, idea, examples, difficulties, assessment.
+V verwundbar ; versiegelt ; versickern ; ableiten ; durchlässig ; verdunsten ; verheerend ; Überschwemmung ; entsiegeln ; aufwendig ; Allheilmittel ; anpassen
+E über Nacht | بين يوم وليلة | overnight
+E nicht ohne Weiteres | مش بسهولة | not just like that
+E Nicht zuletzt … | وكمان، وده مهم … | Last but not least …
+
+@text c1-mehrsprachig
+lv C1
+title Zwei Sprachen, ein Gehirn
+ar لغتين في مخ واحد
+en Two languages, one brain
+min 8
+gram Konjunktiv II · Relativsätze · Modalverben der Vermutung
+---
+Lange Zeit galt Mehrsprachigkeit bei Kindern als Risiko. Eltern wurde geraten, sich auf eine Sprache zu beschränken, damit das Kind nicht durcheinanderkomme. Heute weiß man, dass diese Sorge weitgehend unbegründet war. Weltweit wächst vermutlich mehr als die Hälfte aller Menschen mit mehr als einer Sprache auf, und das Gehirn ist offenbar bestens darauf vorbereitet.
+
+Dass mehrsprachige Kinder Wörter aus verschiedenen Sprachen mischen, ist kein Zeichen von Verwirrung, sondern ein normaler Teil der Entwicklung. Sprachwissenschaftler sprechen von „Code-Switching“ und betonen, dass auch Erwachsene, die beide Sprachen sicher beherrschen, je nach Situation und Gesprächspartner wechseln. Wer so etwas tut, zeigt vielmehr, dass er die Regeln beider Systeme kennt und gezielt einsetzt.
+
+Umstritten ist dagegen, ob Mehrsprachigkeit auch andere geistige Fähigkeiten fördert. Einige Studien deuteten darauf hin, dass zweisprachige Menschen Aufgaben besser lösen, bei denen man irrelevante Informationen ausblenden oder schnell zwischen Regeln wechseln muss. Spätere Untersuchungen mit größeren Gruppen konnten diesen Vorteil jedoch nicht immer bestätigen. Möglicherweise hängt er davon ab, wie intensiv beide Sprachen im Alltag genutzt werden.
+
+Relativ gut belegt ist hingegen ein anderer Befund: Bei Menschen, die ihr Leben lang zwei Sprachen verwenden, scheinen sich die Symptome einer Demenz im Durchschnitt später zu zeigen. Forscher erklären das mit der sogenannten kognitiven Reserve. Das Gehirn, das ständig zwischen Sprachen auswählen müsse, baue zusätzliche Verbindungen auf, die Schäden eine Zeit lang ausgleichen könnten. Vor einer Erkrankung schützt Mehrsprachigkeit allerdings nicht.
+
+Für Familien bedeutet das: Die Herkunftssprache sollte nicht aus Angst vor Nachteilen aufgegeben werden. Im Gegenteil, eine gut entwickelte Erstsprache erleichtert häufig das Lernen weiterer Sprachen. Entscheidend ist, dass Kinder in jeder Sprache genug und abwechslungsreichen Input bekommen, zum Beispiel durch Geschichten, Gespräche und Lieder. Wer seinem Kind die eigene Sprache vorenthielte, würde ihm nicht nur einen Teil der Familiengeschichte nehmen, sondern auch eine wertvolle Fähigkeit.
+
+Und für Erwachsene, die spät eine neue Sprache lernen? Auch hier lohnt sich die Mühe. Zwar fällt die Aussprache oft schwerer als Kindern, doch Erwachsene können bewusster lernen, Strategien anwenden und auf ihr Wissen über Sprache zurückgreifen.
+---
+Q mc | Was riet man Eltern früher? | mehrere Sprachen zu sprechen ; *sich auf eine Sprache zu beschränken ; erst spät mit Sprachen zu beginnen | «Eltern wurde geraten, sich auf eine Sprache zu beschränken». | To stick to one language.
+Q rf | Wenn Kinder Sprachen mischen, ist das ein Zeichen von Verwirrung. | f | ده جزء عادي من التطور. | It is a normal part of development.
+Q mc | Was zeigt Code-Switching laut Sprachwissenschaftlern? | dass man keine Sprache richtig kann ; *dass man die Regeln beider Sprachen kennt und gezielt nutzt ; dass man müde ist | «… dass er die Regeln beider Systeme kennt und gezielt einsetzt». | Knowledge of both systems.
+Q mc | Was sagt der Text über geistige Vorteile der Zweisprachigkeit? | Sie sind eindeutig bewiesen. ; *Sie sind umstritten und konnten nicht immer bestätigt werden. ; Es gibt keine Studien dazu. | «Umstritten ist dagegen …». | They are disputed.
+Q mc | Was ist relativ gut belegt? | Mehrsprachigkeit verhindert Demenz. ; *Demenzsymptome zeigen sich bei Mehrsprachigen oft später. ; Mehrsprachige lernen schneller lesen. | «… die Symptome einer Demenz … später zu zeigen». | Symptoms appear later.
+Q rf | Laut Text schützt Mehrsprachigkeit vor einer Erkrankung. | f | «Vor einer Erkrankung schützt Mehrsprachigkeit allerdings nicht». | It does not protect.
+Q mc | Was ist für mehrsprachige Kinder entscheidend? | nur eine Sprache in der Schule ; *genug und abwechslungsreicher Input in jeder Sprache ; früher Unterricht mit Grammatik | «… in jeder Sprache genug und abwechslungsreichen Input». | Enough varied input.
+Q order | Frühere Sorgen und heutiges Wissen ; Code-Switching ; Umstrittene geistige Vorteile ; Die kognitive Reserve ; Tipps für Familien und Erwachsene | زمان والنهارده، الخلط، الفوايد، الاحتياطي، النصايح. | Past fears, switching, benefits, reserve, advice.
+V Mehrsprachigkeit ; beschränken ; unbegründet ; beherrschen ; umstritten ; ausblenden ; bestätigen ; Befund ; Reserve ; ausgleichen ; Herkunftssprache ; vorenthalten ; zurückgreifen
+E durcheinanderkommen | يتلخبط | to get confused
+E darauf hindeuten, dass … | يدل على إن … | to suggest that …
+E Im Gegenteil, … | بالعكس، … | On the contrary, …
+
+@text c1-desinformation
+lv C1
+title Wahr oder falsch? Leben mit Desinformation
+ar صح ولا غلط؟ إزاي نتعامل مع الأخبار الكدابة
+en True or false? Living with disinformation
+min 9
+gram Redewiedergabe · Modalverben der Vermutung · Passiversatz
+---
+Ein angebliches Zitat einer Ministerin, ein Foto von einer Überschwemmung, die nie stattgefunden hat, ein Video, in dem ein Arzt vor einem Medikament warnt: Solche Beiträge verbreiten sich in sozialen Netzwerken oft schneller als jede Richtigstellung. Fachleute unterscheiden dabei zwischen Fehlinformation, die aus Versehen weitergegeben wird, und Desinformation, die gezielt in die Welt gesetzt wird, um zu täuschen, zu verunsichern oder Gewinn zu machen.
+
+Warum fallen so viele Menschen darauf herein? Psychologen verweisen auf mehrere Mechanismen. Wir glauben eher, was zu unserer bestehenden Meinung passt, und wir halten Informationen für glaubwürdiger, wenn wir sie mehrfach gesehen haben, selbst wenn sie falsch sind. Beiträge, die starke Gefühle wie Angst oder Empörung auslösen, werden häufiger geteilt. Die Algorithmen der Plattformen, die vor allem auf Aufmerksamkeit ausgerichtet sind, verstärken diesen Effekt zusätzlich.
+
+Neue technische Möglichkeiten verschärfen das Problem. Mithilfe künstlicher Intelligenz lassen sich täuschend echte Bilder, Stimmen und Videos in wenigen Minuten herstellen. Ein Politiker soll etwas gesagt haben, was er nie gesagt hat, und die Fälschung ist mit bloßem Auge kaum noch zu erkennen. Experten warnen, das eigentliche Risiko bestehe nicht nur darin, dass Menschen Falsches glauben, sondern auch darin, dass sie irgendwann gar nichts mehr glauben.
+
+Was lässt sich dagegen tun? Plattformen sind in der Europäischen Union inzwischen verpflichtet, gegen illegale Inhalte vorzugehen und ihre Empfehlungssysteme transparenter zu machen. Redaktionen haben eigene Teams gegründet, die verdächtige Beiträge überprüfen. Doch letztlich, so betonen Bildungsforscher, sei Medienkompetenz die wirksamste Schutzimpfung.
+
+Dazu gehören einfache Fragen, die man sich vor dem Teilen stellen sollte: Wer steckt hinter der Quelle? Berichten auch andere, seriöse Medien darüber? Ist das Bild vielleicht alt oder stammt aus einem anderen Zusammenhang? Mit einer umgekehrten Bildersuche lässt sich das oft in Sekunden herausfinden. Wer unsicher ist, sollte lieber nichts weiterleiten.
+
+Schulen in mehreren Ländern haben das Thema bereits in den Unterricht aufgenommen. Studien deuten darauf hin, dass schon kurze Übungen, in denen Jugendliche typische Tricks der Täuschung kennenlernen, die Anfälligkeit messbar verringern. Das Prinzip ähnelt einer Impfung: Wer eine abgeschwächte Form der Manipulation erlebt hat, erkennt sie später leichter.
+---
+Q mc | Was unterscheidet Desinformation von Fehlinformation? | Desinformation ist immer politisch. ; *Desinformation wird absichtlich verbreitet, Fehlinformation aus Versehen. ; Fehlinformation ist gefährlicher. | «… aus Versehen … gezielt in die Welt gesetzt». | Deliberate vs. by mistake.
+Q mc | Welche Informationen halten wir laut Psychologen für glaubwürdiger? | solche aus Büchern ; *solche, die wir mehrfach gesehen haben ; solche mit vielen Zahlen | «… wenn wir sie mehrfach gesehen haben». | Ones we have seen several times.
+Q rf | Beiträge, die Angst oder Empörung auslösen, werden seltener geteilt. | f | بتتشير أكتر (häufiger). | They are shared more often.
+Q mc | Worin sehen Experten das eigentliche Risiko gefälschter Videos? | dass sie teuer sind ; *dass Menschen irgendwann gar nichts mehr glauben ; dass sie verboten werden | «… dass sie irgendwann gar nichts mehr glauben». | People stop believing anything.
+Q mc | Was halten Bildungsforscher für den besten Schutz? | strenge Gesetze ; *Medienkompetenz ; weniger Internet | «… sei Medienkompetenz die wirksamste Schutzimpfung». | Media literacy.
+Q rf | Mit einer umgekehrten Bildersuche kann man oft schnell prüfen, woher ein Bild stammt. | r | «… lässt sich das oft in Sekunden herausfinden». | «… in Sekunden».
+Q mc | Warum vergleicht der Text die Übungen mit einer Impfung? | weil sie im Krankenhaus stattfinden ; *weil man nach einer abgeschwächten Form die Manipulation später leichter erkennt ; weil sie nur einmal nötig sind | «Wer eine abgeschwächte Form der Manipulation erlebt hat, erkennt sie später leichter». | Weak exposure builds recognition.
+Q order | Fehlinformation und Desinformation ; Psychologische Mechanismen ; Neue technische Fälschungen ; Maßnahmen von Plattformen und Redaktionen ; Fragen vor dem Teilen ; Übungen in Schulen | الفرق، النفسية، التزييف، الإجراءات، الأسئلة، المدارس. | Terms, psychology, fakes, measures, questions, schools.
+V verbreiten ; Richtigstellung ; täuschen ; hereinfallen ; glaubwürdig ; Empörung ; auslösen ; verschärfen ; Fälschung ; verpflichtet ; verdächtig ; Quelle ; Anfälligkeit ; verringern
+E in die Welt setzen | يطلّع إشاعة / ينشر | to put into circulation
+E mit bloßem Auge | بالعين المجردة | with the naked eye
+E Wer steckt dahinter? | مين ورا الموضوع؟ | Who is behind it?
+
+@text c1-ehrenamt
+lv C1
+title Ohne Ehrenamt geht es nicht
+ar من غير التطوع الدنيا تقف
+en It does not work without volunteers
+min 8
+gram Relativsätze · Konnektoren · Partizipialattribut
+---
+Sie trainieren Kinder im Fußballverein, begleiten Geflüchtete zu Behörden, löschen Brände bei der freiwilligen Feuerwehr oder lesen Senioren im Pflegeheim vor: Rund ein Drittel der Menschen in Deutschland engagiert sich ehrenamtlich. Ohne sie würden viele Angebote, die man für selbstverständlich hält, schlicht nicht existieren. In ländlichen Regionen etwa besteht die Feuerwehr fast ausschließlich aus Freiwilligen.
+
+Was Menschen zum Ehrenamt bewegt, ist sehr unterschiedlich. Viele möchten etwas zurückgeben oder die Gesellschaft mitgestalten, andere suchen Kontakte, wollen neue Fähigkeiten erwerben oder einfach Spaß haben. Für Zugewanderte kann ein Ehrenamt ein Weg sein, Sprache und Menschen kennenzulernen und sich ein Netzwerk aufzubauen, wovon sie später auch beruflich profitieren können. Wer sich engagiert, berichtet nicht selten, er habe mindestens so viel bekommen, wie er gegeben habe.
+
+Allerdings verändert sich das Engagement. Die klassische Mitgliedschaft in einem Verein, verbunden mit festen Ämtern und wöchentlichen Treffen, verliert an Anziehungskraft. Gerade jüngere Menschen bevorzugen Projekte, die zeitlich begrenzt sind und sich mit Beruf und Familie vereinbaren lassen. Manche helfen spontan nach einer Katastrophe, andere unterstützen Organisationen online, indem sie Texte übersetzen oder Webseiten pflegen.
+
+Für die Vereine bedeutet das eine Herausforderung. Vorstandsposten bleiben unbesetzt, weil sich niemand findet, der die damit verbundene Verantwortung und Bürokratie übernehmen möchte. Hinzu kommen steigende Anforderungen, etwa beim Datenschutz oder bei Hygienevorschriften. Viele Vorsitzende klagen, sie verbrächten mehr Zeit mit Formularen als mit der eigentlichen Arbeit.
+
+Politik und Verbände versuchen gegenzusteuern. Ehrenamtskarten bieten Ermäßigungen, eine Pauschale für Übungsleiter ist bis zu einer bestimmten Höhe steuerfrei, und in manchen Städten vermitteln Freiwilligenagenturen passende Tätigkeiten. Kritiker warnen jedoch davor, das Ehrenamt als billigen Ersatz für staatliche Aufgaben zu missbrauchen. Wo Pflege, Integration oder Bildung dauerhaft von Freiwilligen abhängen, werde die Verantwortung des Staates auf Einzelne abgewälzt.
+
+Unstrittig ist, dass freiwilliges Engagement den Zusammenhalt stärkt. Menschen, die sich sonst nie begegnen würden, arbeiten gemeinsam an einem Ziel. Gerade in Zeiten, in denen viele über eine zunehmende Spaltung der Gesellschaft klagen, ist das ein Wert, der sich nicht in Geld messen lässt.
+---
+Q mc | Wie viele Menschen in Deutschland engagieren sich laut Text ehrenamtlich? | etwa ein Zehntel ; *rund ein Drittel ; mehr als die Hälfte | «Rund ein Drittel der Menschen». | About a third.
+Q mc | Welchen Vorteil kann ein Ehrenamt für Zugewanderte haben? | eine bessere Wohnung ; *Sprache lernen, Menschen kennenlernen, ein Netzwerk aufbauen ; einen höheren Lohn | «… Sprache und Menschen kennenzulernen und sich ein Netzwerk aufzubauen». | Language, people, network.
+Q rf | Jüngere Menschen bevorzugen feste Ämter mit wöchentlichen Treffen. | f | بيفضلوا مشاريع ليها مدة محددة. | They prefer time-limited projects.
+Q mc | Warum bleiben Vorstandsposten unbesetzt? | weil sie zu schlecht bezahlt sind ; *weil niemand die Verantwortung und Bürokratie übernehmen möchte ; weil es zu viele Bewerber gibt | «… der die damit verbundene Verantwortung und Bürokratie übernehmen möchte». | Responsibility and red tape.
+Q mc | Wovor warnen Kritiker? | vor zu vielen Vereinen ; *das Ehrenamt als billigen Ersatz für staatliche Aufgaben zu missbrauchen ; vor zu hohen Steuern | «… als billigen Ersatz für staatliche Aufgaben zu missbrauchen». | Misusing volunteering as a cheap substitute.
+Q rf | Eine Pauschale für Übungsleiter ist bis zu einer bestimmten Höhe steuerfrei. | r | «… bis zu einer bestimmten Höhe steuerfrei». | «… steuerfrei».
+Q mc | Welchen Wert hat Ehrenamt laut letztem Absatz? | Es spart dem Staat Geld. ; *Es stärkt den Zusammenhalt der Gesellschaft. ; Es schafft Arbeitsplätze. | «… dass freiwilliges Engagement den Zusammenhalt stärkt». | It strengthens cohesion.
+Q order | Bereiche des Ehrenamts ; Motive der Freiwilligen ; Veränderung des Engagements ; Probleme der Vereine ; Maßnahmen und Kritik ; Bedeutung für den Zusammenhalt | المجالات، الدوافع، التغيير، المشاكل، الحلول، الأهمية. | Areas, motives, change, problems, measures, value.
+V ehrenamtlich ; sich engagieren ; selbstverständlich ; ausschließlich ; mitgestalten ; erwerben ; Anziehungskraft ; vereinbaren ; Vorstand ; Ermäßigung ; Pauschale ; missbrauchen ; abwälzen ; Zusammenhalt ; Spaltung
+E an Anziehungskraft verlieren | يقل جاذبيته | to lose appeal
+E sich mit … vereinbaren lassen | يتوافق مع … | to be compatible with …
+E Das lässt sich nicht in Geld messen. | ده ملوش تمن. | You cannot measure that in money.
+
+@text c1-lebensmittel
+lv C1
+title Zu gut für die Tonne
+ar الأكل أغلى من إنه يترمي
+en Too good for the bin
+min 8
+gram Nominalstil · Präpositionen mit Genitiv · Passiv
+---
+Jedes Jahr landen in Deutschland Schätzungen zufolge rund elf Millionen Tonnen Lebensmittel im Müll. Mehr als die Hälfte davon stammt nicht etwa aus Supermärkten oder Restaurants, sondern aus privaten Haushalten. Rechnerisch wirft jeder Mensch pro Jahr um die 75 Kilogramm Essen weg, darunter Brot, Obst, Gemüse und Reste von Mahlzeiten. Angesichts von weltweit Hunderten Millionen hungernder Menschen erscheint diese Verschwendung nicht nur ökonomisch, sondern auch moralisch fragwürdig.
+
+Hinzu kommen die ökologischen Folgen. Für die Herstellung von Nahrungsmitteln werden Flächen, Wasser und Energie benötigt; beim Transport, bei der Kühlung und bei der Entsorgung entstehen Treibhausgase. Wer Lebensmittel wegwirft, verschwendet also nicht nur das Produkt selbst, sondern sämtliche Ressourcen, die in seiner Erzeugung stecken.
+
+Ein häufig genannter Grund für die Verschwendung ist ein Missverständnis: das Mindesthaltbarkeitsdatum. Viele Verbraucher halten es für ein Verfallsdatum und entsorgen Joghurt oder Nudeln, sobald es überschritten ist. Tatsächlich garantiert der Hersteller lediglich, dass das Produkt bis zu diesem Tag seine typischen Eigenschaften behält. Danach ist es in den meisten Fällen noch einwandfrei genießbar. Anders verhält es sich beim Verbrauchsdatum, das auf leicht verderblichen Waren wie frischem Fleisch steht: Ist es abgelaufen, sollte man das Produkt nicht mehr essen.
+
+Weitere Ursachen liegen im Einkaufsverhalten. Großpackungen, Sonderangebote und ein fehlender Überblick über die Vorräte verleiten dazu, mehr zu kaufen, als man verbrauchen kann. Auch die Erwartung, dass Obst und Gemüse makellos aussehen müssen, führt dazu, dass ein Teil der Ernte gar nicht erst in den Handel gelangt.
+
+Gegen die Verschwendung gibt es inzwischen zahlreiche Initiativen. Tafeln sammeln überschüssige Lebensmittel bei Händlern ein und geben sie an Bedürftige weiter. Apps vermitteln übrig gebliebene Speisen von Bäckereien und Restaurants zu reduzierten Preisen. Beim sogenannten Foodsharing tauschen Nachbarn, was sie selbst nicht mehr brauchen. Einige Länder, darunter Frankreich, haben großen Supermärkten gesetzlich untersagt, genießbare Ware zu vernichten.
+
+Für den Einzelnen beginnt die Veränderung im Kleinen: mit einem Einkaufszettel, einer sinnvollen Lagerung im Kühlschrank und der Bereitschaft, Reste kreativ zu verwerten. Wer seine Sinne nutzt und schaut, riecht und probiert, statt sich blind auf ein Datum zu verlassen, rettet nicht nur Lebensmittel, sondern spart auch Geld.
+---
+Q mc | Woher stammt der größte Teil der Lebensmittelabfälle? | aus Supermärkten ; *aus privaten Haushalten ; aus Restaurants | «… sondern aus privaten Haushalten». | From private households.
+Q mc | Warum ist Verschwendung laut Text auch ökologisch problematisch? | weil Müll teuer ist ; *weil alle Ressourcen der Herstellung mit verschwendet werden ; weil Verpackungen schädlich sind | «… sämtliche Ressourcen, die in seiner Erzeugung stecken». | All resources are wasted too.
+Q rf | Nach dem Mindesthaltbarkeitsdatum ist ein Produkt meistens noch genießbar. | r | «… in den meisten Fällen noch einwandfrei genießbar». | Usually still fine.
+Q mc | Was gilt für das Verbrauchsdatum? | Es ist nur eine Empfehlung. ; *Nach Ablauf sollte man das Produkt nicht mehr essen. ; Es steht auf Nudeln. | «Ist es abgelaufen, sollte man das Produkt nicht mehr essen». | Do not eat after it.
+Q mc | Was führt dazu, dass ein Teil der Ernte nicht in den Handel kommt? | schlechtes Wetter ; *die Erwartung, dass Obst und Gemüse makellos aussehen ; zu hohe Preise | «… dass Obst und Gemüse makellos aussehen müssen». | Expectation of flawless looks.
+Q rf | Tafeln verkaufen Lebensmittel zu reduzierten Preisen an Restaurants. | f | الـ Tafeln بتوزعها على المحتاجين. | They give food to people in need.
+Q mc | Was empfiehlt der letzte Absatz? | nur noch frisch einkaufen ; *mit den Sinnen prüfen statt sich blind auf das Datum zu verlassen ; keine Reste aufheben | «Wer seine Sinne nutzt … statt sich blind auf ein Datum zu verlassen». | Use your senses.
+Q order | Ausmaß der Verschwendung ; Ökologische Folgen ; Das Mindesthaltbarkeitsdatum ; Einkaufsverhalten ; Initiativen gegen Verschwendung ; Tipps für den Alltag | الحجم، البيئة، التاريخ، الشراء، المبادرات، النصايح. | Scale, ecology, date, shopping, initiatives, tips.
+V Verschwendung ; fragwürdig ; Entsorgung ; Treibhausgas ; sämtlich ; Mindesthaltbarkeitsdatum ; einwandfrei ; genießbar ; verderblich ; Vorrat ; verleiten ; makellos ; überschüssig ; Bedürftige ; verwerten
+E Anders verhält es sich bei … | الموضوع مختلف في … | It is different with …
+E im Kleinen beginnen | يبدأ من الحاجات الصغيرة | to start small
+E sich blind auf etwas verlassen | يعتمد على حاجة من غير تفكير | to rely on something blindly
+
+@text c1-schlaf
+lv C1
+title Die unterschätzte Kraft des Schlafs
+ar قوة النوم اللي بنستهون بيها
+en The underestimated power of sleep
+min 8
+gram Konjunktiv II · Satzbau · Wortbildung
+---
+Wer viel leisten will, so lautete lange eine verbreitete Überzeugung, müsse eben weniger schlafen. Erfolgreiche Manager prahlten damit, mit vier Stunden pro Nacht auszukommen. Die Schlafforschung zeichnet ein anderes Bild. Sie zeigt, dass Schlaf keineswegs verlorene Zeit ist, sondern eine Phase höchster Aktivität, in der Körper und Gehirn lebenswichtige Aufgaben erledigen.
+
+Während wir schlafen, durchlaufen wir mehrmals pro Nacht verschiedene Stadien. Im Tiefschlaf werden Gewebe repariert, das Immunsystem wird gestärkt, und Wachstumshormone werden ausgeschüttet. Im sogenannten REM-Schlaf, in dem wir besonders lebhaft träumen, verarbeitet das Gehirn Gefühle und Erlebnisse. Darüber hinaus werden Inhalte, die tagsüber gelernt wurden, gefestigt und mit vorhandenem Wissen verknüpft. Wer nach dem Lernen gut schläft, behält deshalb nachweislich mehr.
+
+Fehlt dieser Schlaf dauerhaft, hat das weitreichende Folgen. Bereits nach einer durchwachten Nacht sind Reaktionsfähigkeit und Konzentration ähnlich eingeschränkt wie bei deutlicher Erschöpfung nach einem langen Arbeitstag. Langfristig steigt das Risiko für Übergewicht, Herz-Kreislauf-Erkrankungen und Depressionen. Auch Unfälle im Straßenverkehr und am Arbeitsplatz werden häufig durch Müdigkeit verursacht.
+
+Wie viel Schlaf ein Mensch braucht, ist individuell verschieden. Für die meisten Erwachsenen empfehlen Fachgesellschaften sieben bis neun Stunden, Jugendliche benötigen mehr. Hinzu kommt der persönliche Rhythmus: Manche Menschen sind von Natur aus früh wach, andere werden erst abends richtig munter. Gerade Jugendliche verschieben ihren Rhythmus biologisch bedingt nach hinten, was mit frühem Schulbeginn schwer zu vereinbaren ist. Einige Schulen haben deshalb mit einem späteren Unterrichtsbeginn experimentiert, mit überwiegend positiven Ergebnissen.
+
+Zu den größten Feinden des Schlafs zählen Stress, unregelmäßige Arbeitszeiten und das Licht von Bildschirmen, das die Ausschüttung des Schlafhormons Melatonin hemmt. Schlafmediziner raten daher zu festen Zeiten, einem kühlen, dunklen Schlafzimmer und einer Pause von Handy und Laptop vor dem Zubettgehen. Wer abends noch schwer verdauliches Essen oder Kaffee zu sich nimmt, erschwert sich das Einschlafen zusätzlich.
+
+Hätte man diese Erkenntnisse früher ernst genommen, wären vielleicht manche Arbeitszeitmodelle anders gestaltet worden. Immerhin setzt sich langsam die Einsicht durch, dass ausgeschlafene Menschen nicht nur gesünder, sondern auch kreativer und produktiver sind.
+---
+Q mc | Welche Überzeugung war früher verbreitet? | Schlaf macht kreativ. ; *Wer viel leisten will, muss weniger schlafen. ; Kinder brauchen wenig Schlaf. | «Wer viel leisten will … müsse eben weniger schlafen». | Less sleep, more work.
+Q mc | Was passiert im Tiefschlaf? | Man träumt besonders lebhaft. ; *Gewebe werden repariert und das Immunsystem gestärkt. ; Man verarbeitet Gefühle. | «Im Tiefschlaf werden Gewebe repariert, das Immunsystem wird gestärkt». | Repair and immunity.
+Q rf | Im REM-Schlaf verarbeitet das Gehirn Gefühle und Erlebnisse. | r | «… verarbeitet das Gehirn Gefühle und Erlebnisse». | Yes.
+Q mc | Warum sollte man nach dem Lernen gut schlafen? | weil man sonst Kopfschmerzen bekommt ; *weil das Gelernte im Schlaf gefestigt wird ; weil man dann früher aufsteht | «… werden Inhalte … gefestigt und mit vorhandenem Wissen verknüpft». | Learning is consolidated.
+Q rf | Alle Erwachsenen brauchen genau acht Stunden Schlaf. | f | ده بيختلف من شخص للتاني، غالبًا 7–9. | It varies, mostly 7–9 hours.
+Q mc | Warum passt früher Schulbeginn schlecht zu Jugendlichen? | weil sie zu viel lernen ; *weil sich ihr Rhythmus biologisch nach hinten verschiebt ; weil sie weit fahren müssen | «… verschieben ihren Rhythmus biologisch bedingt nach hinten». | Their rhythm shifts later.
+Q mc | Was hemmt die Ausschüttung von Melatonin? | Stille ; *das Licht von Bildschirmen ; ein kühles Zimmer | «… das Licht von Bildschirmen, das die Ausschüttung … hemmt». | Screen light.
+Q order | Ein alter Irrtum ; Was im Schlaf passiert ; Folgen von Schlafmangel ; Individueller Schlafbedarf ; Tipps gegen Schlafprobleme ; Ausblick | الغلطة، النوم، النقص، الاحتياج، النصايح، المستقبل. | Myth, sleep, deprivation, needs, tips, outlook.
+V Überzeugung ; auskommen ; Stadium ; Gewebe ; Immunsystem ; verarbeiten ; festigen ; verknüpfen ; nachweislich ; weitreichend ; eingeschränkt ; verursachen ; munter ; hemmen ; Einsicht
+E ein anderes Bild zeichnen | يوضح صورة تانية | to paint a different picture
+E von Natur aus | بطبيعته | by nature
+E Die Einsicht setzt sich durch. | الفكرة بدأت تنتشر وتتقبل. | The insight is gaining ground.
