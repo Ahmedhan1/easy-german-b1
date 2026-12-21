@@ -188,6 +188,16 @@ function describePlan(p,rules,games,settings) {
   }));
   return {...p,features,duration,tagline:Object.hasOwn(PLAN_INTRO,id)?{...PLAN_INTRO[id],...p.intro}:p.intro || p.tagline};
 }
+// The one source of international (USD) prices. Subscription plans have fixed public USD prices (owner, 2026-12:
+// the previous EGP/40 quote + 5 USD, Speaking Club 25, Pro + Trainer 80). Books, PDF bundles and the builder's levels and
+// add-ons keep the EGP/40 conversion until the owner approves a change for them. A plan whose EGP price is 0 (coming soon)
+// stays 0. Orders store the price at creation, so existing orders keep their amounts.
+const USD_PLAN_PRICES = Object.freeze({ a1: 30, a2: 35, b1: 45, b2: 50, pro: 80, ziel: 205, komplett: 255, exam: 47, club: 25, private: 93 });
+/** @param {unknown} n EGP amount @param {string} [id] plan id, only for the plan's current (new) price */
+function usdPrice(n, id = "") {
+  if (!(Number(n) > 0)) return 0;
+  return id && Object.hasOwn(USD_PLAN_PRICES, id) ? USD_PLAN_PRICES[/** @type {keyof typeof USD_PLAN_PRICES} */ (id)] : Math.max(1, Math.round(Number(n) / 40));
+}
 // Regional catalogue prices are derived from EGP. Never trust client country, totals or currency.
 /** @param {Request & {cf?: {country?:string}}} req @param {Env} env */
 function market(req, env) {
@@ -196,7 +206,7 @@ function market(req, env) {
   const usd = /^[A-Z]{2}$/.test(cc) && !["EG","XX"].includes(cc);
   const ui = usd ? (["DE","AT","LI"].includes(cc) || /^de(-|,|;|$)/i.test(req.headers.get("Accept-Language") || "") ? "de" : "en") : "";
   return { ui, code: usd ? "USD" : "EGP", labels: usd ? tri("USD","USD","USD") : null,
-    price: (/** @type {unknown} */ n, id = "") => !usd ? Number(n) : Number(n) > 0 ? Math.max(1,Math.round(Number(n) / 40)) : 0 };
+    price: (/** @type {unknown} */ n, id = "") => !usd ? Number(n) : usdPrice(n, id) };
 }
 /** @param {Env} env @returns {Promise<Array<{id:string,name:any,ent:any,active:number,coming_soon?:boolean|number,price_new?:number,price_old?:number,[key:string]:any}>>} */
 async function getPackages(env, all = false) {
@@ -1058,7 +1068,7 @@ async function api(req, env, ctx, p) {
         const rules=sectionRules(settings.plan_access?.sections || {}),games=gameRules(settings.arcade || {});
         return json(all.map(x=>{
           const display=describePlan({...x,extras:{ar:[],en:[],de:[]}},rules,games,settings);
-          return {...x,preview:display.features,intro:display.tagline,extras:x.extras || (Object.hasOwn(PLAN_INTRO,x.id)?{}:x.features)};
+          return {...x,usd:usdPrice(x.price_new,x.id),usd_fixed:Object.hasOwn(USD_PLAN_PRICES,x.id),preview:display.features,intro:display.tagline,extras:x.extras || (Object.hasOwn(PLAN_INTRO,x.id)?{}:x.features)};
         }));
       }
       if (Mth === "PUT") {
@@ -3385,7 +3395,7 @@ async function shopApi(req, env, p) {
       en: ["This package is not available right now.", "Choose the level you want to start.", "You already have a subscription request with a receipt under review. We'll get back to you soon.", "Please enter a valid mobile / WhatsApp number."],
       de: ["Dieses Paket ist gerade nicht verfügbar.", "Wähle das Niveau, mit dem du starten willst.", "Du hast schon eine Abo-Anfrage mit Beleg in Prüfung. Wir melden uns bald.", "Bitte gib eine gültige Handy-/WhatsApp-Nummer an."] }[L];
     if (!pk || !(int(pk.price_new) > 0)) return json({ ok: false, error: E3[0] }, 400);
-    if (b.quote && (b.quote.currency!==region.code || b.quote.total!==region.price(pk.price_new)))
+    if (b.quote && (b.quote.currency!==region.code || b.quote.total!==region.price(pk.price_new, pk.id)))
       return json({ok:false,error:tri("السعر اتغير. حدّث الصفحة وراجع الإجمالي.","Price changed. Refresh and check the total.","Preis geändert. Bitte neu laden und Betrag prüfen.")[L]},409);
     const en = pk.ent; let levels = en.levels;
     if (en.pick) { if (!en.pick.includes(b.level)) return json({ ok: false, error: E3[1], pick: en.pick }, 400); levels = [b.level]; }

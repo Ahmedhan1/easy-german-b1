@@ -224,8 +224,8 @@ const emailHtml = (e) => esc(e || "").replace(/([@.])/g, "<wbr>$1").replace(/-/g
     },
     async packages() {
       let P = await api("packages");
-      const usd = n=>n>0 ? Math.max(1,Math.round(n/40)) : 0;
-      const preview=(p,i)=>`<div class="planInfo small"><b dir="ltr" id="usd${i}">${usd(p.price_new)} USD</b><br>${esc((p.preview?.[CL]||[]).join(" • "))}</div>`;
+      // the USD price comes from the server (one price table); a changed EGP price shows its USD price after saving
+      const preview=(p,i)=>`<div class="planInfo small"><b dir="ltr" id="usd${i}">${p.usd ?? "–"} USD</b>${p.usd_fixed ? ` <span class="muted">(سعر دولار ثابت للباقة)</span>` : ""}<br>${esc((p.preview?.[CL]||[]).join(" • "))}</div>`;
       const CATS = [["level", "باقة مستوى"], ["bundle", "باقة شاملة"], ["special", "تدريب خاص"]];
       const read = () => $$("[data-i]").forEach((el) => { const p = P[+el.dataset.i], k = el.dataset.k;
         if (el.type === "checkbox") p[k] = el.checked ? 1 : 0; else if (el.type === "number") p[k] = +el.value;
@@ -233,7 +233,7 @@ const emailHtml = (e) => esc(e || "").replace(/([@.])/g, "<wbr>$1").replace(/-/g
         else if (k === "extras") p[k] = sL(Array.isArray(p[k]) ? p[k] : p[k], el.value.split("\n").map((x) => x.trim()).filter(Boolean));
         else p[k] = el.value; });
       const draw = (justRead) => { if (justRead) return read();
-        V.innerHTML = `<h2>الباقات والأسعار</h2><p class="muted">اكتب نصوص كل باقة بالعربي، وبعدين بدّل اللغة فوق واكتبها بالإنجليزي والألماني (لو سبتها فاضية بيظهر العربي). الأسعار بالجنيه. خارج مصر بنقسم على ٤٠ ونقرّب لأقرب دولار كامل. الصلاحيات الأساسية بتتولد من الإعدادات، وأي وصف إضافي لا يفتح صلاحيات.</p><div id="lb"></div>` + P.map((p, i) => { const feats = gL(p.extras); return `<div class="pkE"><div class="row3">
+        V.innerHTML = `<h2>الباقات والأسعار</h2><p class="muted">اكتب نصوص كل باقة بالعربي، وبعدين بدّل اللغة فوق واكتبها بالإنجليزي والألماني (لو سبتها فاضية بيظهر العربي). الأسعار بالجنيه. خارج مصر: الباقات ليها سعر دولار ثابت (بيظهر تحت كل باقة)، والكتب والإضافات بنقسمها على ٤٠ ونقرّب لأقرب دولار كامل. الصلاحيات الأساسية بتتولد من الإعدادات، وأي وصف إضافي لا يفتح صلاحيات.</p><div id="lb"></div>` + P.map((p, i) => { const feats = gL(p.extras); return `<div class="pkE"><div class="row3">
           <div><label class="f">اسم الباقة</label><input class="f de" data-i="${i}" data-k="name" value="${esc(gL(p.name))}"></div><div><label class="f">وصف قصير</label><input class="f" data-i="${i}" data-k="intro" value="${esc(gL(p.intro))}"></div><div><label class="f">النوع</label><select class="f" data-i="${i}" data-k="category">${CATS.map(([v, t]) => `<option value="${v}"${(p.category || "bundle") === v ? " selected" : ""}>${t}</option>`).join("")}</select></div>
           <div><label class="f">السعر القديم</label><input class="f" type="number" data-i="${i}" data-k="price_old" value="${p.price_old || 0}"></div><div><label class="f">السعر الجديد</label><input class="f" type="number" data-i="${i}" data-k="price_new" value="${p.price_new || 0}"></div><div><label class="f">مدة الوصول</label><b>${p.coming_soon ? "قريبًا" : (p.ent?.months||3)*30+" يوم"}</b></div>
           <div><label class="f">شارة (اختياري)</label><input class="f" data-i="${i}" data-k="badge" value="${esc(gL(p.badge))}" placeholder="مثلاً: أوفر سعر"></div><div><label class="f">الكود</label><input class="f de" data-i="${i}" data-k="id" value="${esc(p.id)}"></div><div></div></div>
@@ -242,7 +242,7 @@ const emailHtml = (e) => esc(e || "").replace(/([@.])/g, "<wbr>$1").replace(/-/g
           <button class="btn soft sm" data-up="${i}"${i === 0 ? " disabled" : ""}>↑ لفوق</button><button class="btn soft sm" data-rm="${i}">حذف</button></div></div>`; }).join("") + `<div class="save"><button class="btn soft" id="addP">+ باقة جديدة</button><button class="btn gold" id="saveP">حفظ الباقات</button><span class="msg ok" id="pm"></span></div>`;
         $("#lb").replaceWith(langbar(draw)); };
       draw();
-      V.oninput = e=>{if(e.target.dataset.k==="price_new") $("#usd"+e.target.dataset.i).textContent=usd(+e.target.value)+" USD";};
+      V.oninput = e=>{const i=e.target.dataset.i;if(e.target.dataset.k==="price_new" && !P[+i]?.usd_fixed) $("#usd"+i).textContent="يتحدّث بعد الحفظ";};
       V.onclick = async (e) => { const t = e.target;
         if (t.id === "addP") { read(); P.push({ id: "new" + P.length, category: "bundle", name: { ar: "باقة جديدة" }, tagline: {}, price_old: 0, price_new: 0, duration: {}, features: {}, highlight: 0, coming_soon: 0, active: 1 }); draw(); }
         if (t.dataset.rm) { read(); if (await ask("تحذف الباقة دي؟")) P.splice(+t.dataset.rm, 1); draw(); }

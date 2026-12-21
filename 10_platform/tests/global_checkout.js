@@ -21,10 +21,15 @@ if (!['localhost','127.0.0.1'].includes(new URL(baseURL).hostname)) throw Error(
     assert.deepEqual(await Promise.all([e,g,p].map(readLang)),['ar','de','en']);
     const local=await api(e,'config'),foreign=await api(p,'config');
     assert.equal(local.currency.en,'EGP');assert.equal(foreign.currency.en,'USD');
+    // books, bundles, builder levels and add-ons: EGP/40 in whole dollars; plans: the owner's fixed USD list (2026-12)
     const price=n=>n>0?Math.max(1,Math.round(n/40)):0;
+    const PLAN_USD={a1:30,a2:35,b1:45,b2:50,pro:80,ziel:205,komplett:255,exam:47,club:25,private:93};
+    const EGP={a1:999,a2:1199,b1:1599,b2:1799,pro:2999,ziel:7999,komplett:9999,exam:1699,club:599,private:3500};
     for(const product of foreign.packages){
       const eg=local.packages.find(x=>x.id===product.id);
-      for(const k of ['price_new','price_old'])assert.equal(product[k],price(eg[k]));
+      if(product.id in EGP)assert.equal(eg.price_new,EGP[product.id],'EGP price unchanged for '+product.id);
+      assert.equal(product.price_new,eg.price_new>0?PLAN_USD[product.id]??price(eg.price_new):0,'USD plan price '+product.id);
+      assert.equal(product.price_old,price(eg.price_old));
       if(!product.coming_soon)for(const l of ['ar','en','de'])assert(product.features[l].length && product.tagline[l]);
     }
     const books=await api(p,'shop/catalog'),home=await api(e,'shop/catalog');
@@ -46,19 +51,20 @@ if (!['localhost','127.0.0.1'].includes(new URL(baseURL).hostname)) throw Error(
     await p.click('[data-pk=pro] [data-pkgo]');await p.waitForSelector('#bankTransfer');
     const id=new URL(p.url()).searchParams.get('id');assert(id);
     const order=(await api(p,'shop/orders')).orders.find(x=>x.id===id);
-    assert.equal(order.total,75);assert.equal(order.method,'whatsapp');assert.deepEqual(order.items[0].levels,['A2']);
+    assert.equal(order.total,80);assert.equal(order.method,'whatsapp');assert.deepEqual(order.items[0].levels,['A2']);
     assert(order.bank && order.bank.iban.length===29 && order.bank.iban.endsWith(order.bank.account));
-    assert.equal((await api(p,'shop/package',{id:'pro',level:'A2',quote:{currency:'EGP',total:75}})).status,409);
+    assert.equal((await api(p,'shop/package',{id:'pro',level:'A2',quote:{currency:'EGP',total:80}})).status,409);
     for(const [l,word,w] of [['en','Beneficiary',1280],['de','Kontoinhaber',360],['ar','اسم المستفيد',390]]) {
       await p.setViewportSize({width:w,height:844});
       await p.goto('/shop/orders/?id='+id+'&lang='+l);await p.waitForSelector('#bankTransfer');
       const body=await p.innerText('body');
-      assert(body.includes(word)&&body.includes('75 USD')&&!/InstaPay/i.test(body));
+      assert(body.includes(word)&&body.includes('80 USD')&&!/InstaPay/i.test(body));
       const link=new URL(await p.getAttribute('#usdReceipt','href')), text=link.searchParams.get('text');
-      assert(link.hostname==='wa.me' && /^\/\d{8,15}$/.test(link.pathname) && text.includes(id) && text.includes('A2') && text.includes('75 USD') && !text.includes(order.bank.account));
+      assert(link.hostname==='wa.me' && /^\/\d{8,15}$/.test(link.pathname) && text.includes(id) && text.includes('A2') && text.includes('80 USD') && !text.includes(order.bank.account));
       await fit(p);await p.locator('#bankTransfer').evaluate(el=>el.scrollIntoView({behavior:'instant',block:'start'}));await shot(p,'transfer-'+l);
     }
-    console.log('PASS signed-in home to Pro A2 order, 75 USD, language, masked bank screenshots, receipt links, stale quote blocked');
+    assert.equal((await api(p,'shop/package',{id:'pro',level:'A2',quote:{currency:'USD',total:75}})).status,409,'the old 75 USD quote is refused');
+    console.log('PASS signed-in home to Pro A2 order, 80 USD, language, masked bank screenshots, receipt links, stale quote blocked');
     await register(g);
     assert(!(await api(g,'shop/orders')).orders.length);
     const report=x=>api(x,'shop/transfer',{id,confirm:true});
