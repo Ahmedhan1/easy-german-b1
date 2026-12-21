@@ -19,6 +19,7 @@ const ALLOW = [
   ["SELECT id, name, phone, email FROM users WHERE role = 'trainer'", 'admin panel only: trainer list'],
   ["SELECT id, name, phone, email, status, (SELECT COUNT(*) FROM users s WHERE s.trainer_id", 'admin panel only: trainers with student counts'],
   ["SELECT * FROM users WHERE role = 'preview' AND note", 'admin preview login, rare'],
+  ["SELECT id FROM users t WHERE role = 'trainer' AND status = 'active' ORDER BY (SELECT COUNT(*) FROM users s WHERE s.trainer_id", 'admin approving a plan with a personal trainer: the least busy trainer (counts by the users_trainer index)'],
   ['SELECT user_id FROM submissions WHERE audio_key = ?1 UNION ALL SELECT user_id FROM exams WHERE json_extract', 'the exams half reads exams by a JSON field; only when an audio file is not a homework file (trainer playing an exam recording)'],
   ['SELECT id FROM leads WHERE speaking_key', 'placement speaking file served to staff, rare'],
   ['SELECT b.id, b.slot_id, b.user_id, b.attended, u.name, u.phone FROM bookings b', 'admin sessions list (upcoming bookings)'],

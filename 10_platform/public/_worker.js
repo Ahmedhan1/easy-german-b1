@@ -3572,10 +3572,19 @@ async function adminShop(req, env, p, staff) {
       // the same order can never enrol twice: the status flips first, only if it is still open
       const lock = await DB.prepare("UPDATE shop_orders SET status = 'approved', decided_at = ?2, decided_by = ?3, admin_note = ?4 WHERE id = ?1 AND status IN ('review','awaiting_payment','rejected','info')").bind(o.id, now(), by, str(b.note, 500)).run();
       if (!lock.meta || !lock.meta.changes) return json({ ok: true, already: true });
-      const r = await enrollUser(env, su, { levels, package: pit.id, months: int(b.months, pit.months || 3), sessions: int(b.sessions, pit.sessions || 0), ...(b.trainer_id ? { trainer_id: b.trainer_id } : {}) });
+      // a plan sold with a personal trainer starts with one: the team's choice, else the one the student already has,
+      // else the active trainer with the fewest active students (the admin can change it in «الطلاب»)
+      let trainerId = b.trainer_id ? int(b.trainer_id) : null, trainerAuto = false;
+      const pkE = ((await getPackages(env)).find((x) => x.id === pit.id) || {}).ent || {};
+      if (!trainerId && pkE.trainer && !(su.trainer_id && (await DB.prepare("SELECT id FROM users WHERE id = ?1 AND role = 'trainer' AND status = 'active'").bind(su.trainer_id).first()))) {
+        const t = await DB.prepare("SELECT id FROM users t WHERE role = 'trainer' AND status = 'active' ORDER BY (SELECT COUNT(*) FROM users s WHERE s.trainer_id = t.id AND s.role = 'student' AND s.status = 'active'), id LIMIT 1").first();
+        if (t) { trainerId = t.id; trainerAuto = true; }
+      }
+      const r = await enrollUser(env, su, { levels, package: pit.id, months: int(b.months, pit.months || 3), sessions: int(b.sessions, pit.sessions || 0), ...(trainerId ? { trainer_id: trainerId } : {}) });
       if (!r.ok) { await DB.prepare("UPDATE shop_orders SET status = ?2 WHERE id = ?1").bind(o.id, o.status).run(); return json(r, 400); }
       await DB.prepare("INSERT INTO messages (user_id, created, sender, body) VALUES (?1,?2,'trainer',?3)").bind(o.user_id, now(), `✅ اشتراكك (${pit.title}) اتفعّل – المستويات المفتوحة: ${levels.join(" + ")} لحد ${r.end.slice(0, 10)}. ادخل من ${SITE}/app/`).run();
-      return json({ ok: true, enrolled: levels, books_ok: r.books_ok, wa_customer: o.phone ? `https://wa.me/${String(o.phone).replace(/\D/g, "").replace(/^0/, "20")}?text=${encodeURIComponent(`أهلاً ${o.name || ""} 👋\nاشتراكك في dabei Deutsch (${pit.title}) اتفعّل ✓\nادخل وابدأ من هنا: ${SITE}/app/\nبالتوفيق!`)}` : "" });
+      const trainer = pkE.trainer ? await DB.prepare("SELECT t.id, t.name FROM users u JOIN users t ON t.id = u.trainer_id WHERE u.id = ?1").bind(su.id).first() : null;
+      return json({ ok: true, enrolled: levels, books_ok: r.books_ok, ...(pkE.trainer ? { trainer: trainer ? { id: trainer.id, name: trainer.name, auto: trainerAuto } : null } : {}), wa_customer: o.phone ? `https://wa.me/${String(o.phone).replace(/\D/g, "").replace(/^0/, "20")}?text=${encodeURIComponent(`أهلاً ${o.name || ""} 👋\nاشتراكك في dabei Deutsch (${pit.title}) اتفعّل ✓\nادخل وابدأ من هنا: ${SITE}/app/\nبالتوفيق!`)}` : "" });
     }
     if (b.action === "info") {
       if (!["review", "awaiting_payment", "rejected"].includes(o.status)) return json({ ok: false, error: "الطلب ده مش مستني مراجعة." }, 400);

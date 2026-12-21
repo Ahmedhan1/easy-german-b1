@@ -730,6 +730,7 @@ const emailHtml = (e) => esc(e || "").replace(/([@.])/g, "<wbr>$1").replace(/-/g
           if (a === "info") { note = await askText("محتاج إيه من العميل؟ (بيظهر له ويتبعتله رسالة). مثال: الإيصال مش واضح، ارفع صورة أوضح فيها رقم العملية."); if (note === null) return; }
           if (a === "revoke") { if (!(await ask("تسحب الكتب من العميل؟ مش هيقدر يحمّلها تاني."))) return; }
           const r = await api("shop/order", { method: "POST", body: { id, action: a, note, ...(a === "approve" ? extra : {}) } }); if (!r.ok) return notify("✗ " + (r.error || "فشل"), false);
+          if (a === "approve" && isPkg && "trainer" in r) notify(r.trainer ? `👤 الترينر: ${r.trainer.name}${r.trainer.auto ? " (اتعيّن تلقائي – الأقل طلاب. تقدر تغيّره من «الطلاب»)" : ""}` : "⚠️ الباقة فيها ترينر شخصي، بس مفيش ترينر مفعّل. ضيف ترينر واختاره للطالب من «الطلاب».", !!r.trainer);
           if (a === "approve" && isPkg && r.books_ok === false) notify("⚠️ الاشتراك اتفعّل، بس الكتب ما اتفتحتش على موقع الكتب. افتح «الطلاب» واضغط «🔁 إعادة فتح الكتب».", false); else
           notify(a === "approve" ? (isPkg ? "✓ الاشتراك اتفعّل والمستويات اتفتحت للطالب." : "✓ اتفعّل. الكتب ظهرت للعميل في صفحة المتجر.") : "✓ اتحفظ", true);
           if (a === "approve" && r.wa_customer && (await ask("تبعت للعميل رسالة واتساب إن طلبه اتفعّل؟"))) window.open(r.wa_customer, "_blank", "noopener");
