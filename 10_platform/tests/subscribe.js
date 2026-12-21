@@ -59,7 +59,7 @@ let pass = 0, fail = 0; const ok = (n, c, x = '') => { c ? pass++ : fail++; cons
     ok('A2 content opens, B1 stays closed', JSON.stringify(st) === '[200,403]', JSON.stringify(st));
     await p.goto(L + '/app/?lang=en#home'); await p.reload(); await p.waitForTimeout(2500);
     ok('student app: subscribed now (no locked tabs)', (await p.$$('#nav button.lk')).length === 0);
-    ok('message to the student', sql(`SELECT COUNT(*) n FROM messages WHERE user_id = (SELECT id FROM users WHERE email = '${email}') AND body LIKE '%اتفعّل%'`)[0].n >= 1);
+    ok('message to the student', sql(`SELECT COUNT(*) n FROM messages WHERE user_id = (SELECT id FROM users WHERE email = '${email}') AND body LIKE '%فُعّل%'`)[0].n >= 1);
     ok('no JS errors', !errs.length, errs.join(' | '));
   } finally { await b.close(); }
   console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);

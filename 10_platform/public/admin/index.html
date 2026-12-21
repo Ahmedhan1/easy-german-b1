@@ -11,7 +11,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 
 <link rel="stylesheet" href="/assets/fonts/main.css?v=38d8c3efeb">
-<script src="/assets/i18n.js?v=36dad62722"></script>
+<script src="/assets/i18n.js?v=1bb314ee07"></script>
 <link rel="stylesheet" href="/assets/site.css?v=05ca295ec2">
 <style>
 body{background:#EEF1F7}.side{position:fixed;inset-block:0;inset-inline-start:0;width:240px;background:var(--deep);color:#fff;padding:18px 12px;overflow:auto}.side img{height:38px;margin:0 6px 18px}
@@ -52,7 +52,7 @@ table.t{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;o
     <button data-admin data-v="reading">📰 القراءة اليومية</button><button data-admin data-v="videos">🎬 فيديوهات القواعد</button><button data-admin data-v="settings">⚙️ الإعدادات والباقات</button><button data-admin data-v="ai">🤖 التصحيح الفوري (إعدادات)</button><button data-admin data-v="signature">✍️ التوقيع على الشهادات</button><button data-admin data-v="account">🔐 الحساب</button><button type="button" id="pvGo">👀 عرض المنصة كطالب</button><a class="sideLink" href="/" target="_blank" rel="noopener">↗ فتح الموقع</a></aside>
   <main class="mainA" id="view"></main>
 </div>
-<script src="/assets/site.js?v=8b6f6da30b"></script>
+<script src="/assets/site.js?v=1d01aa41c7"></script>
 <script src="reading.js?v=8c66d52e04"></script>
 <script>
 (() => {
@@ -147,9 +147,9 @@ const emailHtml = (e) => esc(e || "").replace(/([@.])/g, "<wbr>$1").replace(/-/g
   const sL = (v, val) => { const o = v && typeof v === "object" && !Array.isArray(v) ? { ...v } : { ar: v ?? "" }; if (val === "" || (Array.isArray(val) && !val.length)) delete o[CL]; else o[CL] = val; return o; };
   const langbar = (redraw) => { const el = document.createElement("div"); el.className = "langbar"; el.innerHTML = `<span class="small muted">لغة المحتوى:</span>${[["ar", "العربية"], ["en", "English"], ["de", "Deutsch"]].map(([k, n]) => `<button data-cl="${k}" class="${CL === k ? "on" : ""}">${n}</button>`).join("")}`; el.onclick = (e) => { const b = e.target.closest("[data-cl]"); if (b) { redraw(true); CL = b.dataset.cl; redraw(); } }; return el; };
   const V = $("#view");
-      const SECN = { gram: "القواعد", read: "القراءة", hear: "الاستماع", write: "الكتابة", speak: "الكلام", watch: "الفيديوهات", fun: "الترفيه", prep: "تدريب الامتحانات", beruf: "Ausbildung والشغل", interview: "محاكي الإنترفيو", hire: "Train to Hire (كورس الكول سنتر B1→C1)" };
+      const SECN = { gram: "القواعد", read: "القراءة", hear: "الاستماع", write: "الكتابة", speak: "الكلام", watch: "الفيديوهات", fun: "الترفيه", prep: "تدريب الامتحانات", beruf: "Ausbildung والشغل", interview: "محاكي الإنترفيو", hire: "Train to Hire (كورس الكول سنتر B1→C1)", kids: "كورس الأطفال (5–15 سنة)" };
   const planName = p => (typeof p.name === "string" ? p.name : p.name?.ar || p.name?.en) || p.id;
-  const notes = {gram:"شرح القواعد وتطبيقاتها",read:"نصوص المستوى وأسئلة الفهم",hear:"تسجيلات وتمارين فهم المسموع",write:"موضوعات وتدريبات الكتابة",speak:"تدريب النطق والمحادثة",watch:"فيديوهات المستوى",fun:"أنشطة الترفيه التعليمية، غير ألعاب Arcade",prep:"نماذج تدريبية، غير الامتحان النهائي",beruf:"اللغة المهنية والتقديم للعمل",interview:"تدريب المقابلات، الصوت الذكي حسب توافر الخدمة",hire:"مسار خدمة العملاء المتخصص"};
+  const notes = {gram:"شرح القواعد وتطبيقاتها",read:"نصوص المستوى وأسئلة الفهم",hear:"تسجيلات وتمارين فهم المسموع",write:"موضوعات وتدريبات الكتابة",speak:"تدريب النطق والمحادثة",watch:"فيديوهات المستوى",fun:"أنشطة الترفيه التعليمية، غير ألعاب Arcade",prep:"نماذج تدريبية، غير الامتحان النهائي",beruf:"اللغة المهنية والتقديم للعمل",interview:"تدريب المقابلات، الصوت الذكي حسب توافر الخدمة",hire:"مسار خدمة العملاء المتخصص",kids:"24 وحدة للأطفال بألعاب وقصص. باقات الأطفال تفتح هذا القسم فقط"};
   const planMeta = e => [e.pick ? "مستوى واحد من " + e.pick.join(" / ") : e.levels.join(" + ") || "المستويات باختيار الإدارة", e.months+" شهر", e.sessions+" جلسة", e.trainer ? "يشمل متابعة مدرّب" : "بدون متابعة مدرّب تلقائية"].join(" · ");
 
   async function exportXlsx(L) {
@@ -271,7 +271,7 @@ const emailHtml = (e) => esc(e || "").replace(/([@.])/g, "<wbr>$1").replace(/-/g
 
       const pkgList = (Array.isArray(PKS) ? PKS : PKS.packages || []).map((p) => ({ id: String(p.id).toLowerCase(), ent:p.ent, n: (p.name && (p.name.ar || p.name.en || p.name)) || p.id }));
 
-      const DEFPA = { gram: { trial: true, pkgs: "*" }, read: { trial: true, pkgs: "*" }, hear: { trial: true, pkgs: "*" }, write: { trial: true, pkgs: "*" }, speak: { trial: true, pkgs: "*" }, watch: { trial: true, pkgs: "*" }, fun: { trial: true, pkgs: "*" }, prep: { trial: true, pkgs: "*" }, beruf: { trial: false, pkgs: "*" }, interview: { trial: false, pkgs: ["pro", "ziel", "komplett", "private"] }, hire: { trial: false, pkgs: ["hire"] } };
+      const DEFPA = { gram: { trial: true, pkgs: "*" }, read: { trial: true, pkgs: "*" }, hear: { trial: true, pkgs: "*" }, write: { trial: true, pkgs: "*" }, speak: { trial: true, pkgs: "*" }, watch: { trial: true, pkgs: "*" }, fun: { trial: true, pkgs: "*" }, prep: { trial: true, pkgs: "*" }, beruf: { trial: false, pkgs: "*" }, interview: { trial: false, pkgs: ["pro", "ziel", "komplett", "private"] }, hire: { trial: false, pkgs: ["hire"] }, kids: { trial: false, pkgs: ["kids", "kids_pro", "komplett"] } };
       if (!pkgList.length) return notify("تعذّر تحميل الباقات. أعد فتح الإعدادات.");
       const rules = Object.fromEntries(Object.keys(SECN).map(k => [k,{...DEFPA[k], ...S.plan_access?.sections?.[k]}]));
       S.plan_access = {sections:rules};

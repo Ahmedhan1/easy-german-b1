@@ -65,7 +65,7 @@ const PNG = Buffer.concat([Buffer.from('89504e470d0a1a0a', 'hex'), Buffer.alloc(
   ok('receipt uploaded → order under review', up.j?.ok && up.j.order.status === 'review' && up.j.order.receipt, JSON.stringify(up.j).slice(0, 120));
   // the shop page shows the order and the payment panel
   await sp.goto(L + '/shop/?lang=ar#mine'); await sp.waitForSelector('#mine .ord');
-  ok('student page: the order is listed with its status', (await sp.textContent('#mine')).includes(o.id) && /بنراجع/.test(await sp.textContent('#mine')));
+  ok('student page: the order is listed with its status', (await sp.textContent('#mine')).includes(o.id) && /نراجع/.test(await sp.textContent('#mine')));
   // ---------- admin approves through the link from the WhatsApp message ----------
   const lc = await b.newContext({ viewport: { width: 1366, height: 860 } }), lp = await lc.newPage(); watch(lp, 'admin ui');
   await lp.goto(L + '/robots.txt'); await call(lp, '/api/admin/login', 'POST', { password: ADMIN_PW });

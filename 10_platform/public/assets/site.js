@@ -4,7 +4,7 @@
 (() => {
   let sent = 0, shown = 0;
   const L = (document.documentElement.lang || "ar").slice(0, 2);
-  const TXT = { ar: "حصلت مشكلة صغيرة. جرّب تاني، ولو اتكررت حدّث الصفحة.", en: "Something went wrong. Please try again, or reload the page.", de: "Etwas ist schiefgelaufen. Bitte erneut versuchen oder die Seite neu laden." };
+  const TXT = { ar: "حصلت مشكلة صغيرة. جرّب مرة أخرى، وإذا تكرّرت حدّث الصفحة.", en: "Something went wrong. Please try again, or reload the page.", de: "Etwas ist schiefgelaufen. Bitte erneut versuchen oder die Seite neu laden." };
   const show = () => {
     if (Date.now() - shown < 4000) return; shown = Date.now();
     const el = document.createElement("div"); el.setAttribute("role", "alert");
@@ -77,7 +77,7 @@ window.DD = (() => {
   function footer(c) {
     const ph = (list) => (list || []).map((p) => `<a class="de" href="${p.whatsapp ? wa(p.number, askText(c)) : "tel:" + esc(p.number)}" target="_blank" rel="noopener">${esc(p.number)}</a>`).join("");
     return `<footer><div class="wrap"><div class="cols"><div><img src="/assets/logo-dark.svg" alt="dabei Deutsch"><p>${t("footer_tag")}</p></div>
-      <div><p class="fh">${t("f_platform")}</p><a href="/#features">${t("nav_features")}</a><a href="/#packages">${t("nav_packages")}</a><a href="/test/">${t("nav_test")}</a><a href="/aussprache/">${t("nav_phon")}</a><a href="/shop/">${t("nav_shop")}</a><a href="/#levels">${t("nav_levels")}</a><a href="/courses/a1/">Deutsch A1</a><a href="/courses/a2/">Deutsch A2</a><a href="/courses/b1/">Deutsch B1</a><a href="/courses/b2/">Deutsch B2</a><a href="/goethe-telc/">Goethe · telc · ÖSD</a><a href="/german-for-work/">Ziel Deutschland</a><a href="/train-to-hire/">Train to Hire · Call Center</a></div>
+      <div><p class="fh">${t("f_platform")}</p><a href="/#features">${t("nav_features")}</a><a href="/#packages">${t("nav_packages")}</a><a href="/test/">${t("nav_test")}</a><a href="/aussprache/">${t("nav_phon")}</a><a href="/shop/">${t("nav_shop")}</a><a href="/#levels">${t("nav_levels")}</a><a href="/courses/a1/">Deutsch A1</a><a href="/courses/a2/">Deutsch A2</a><a href="/courses/b1/">Deutsch B1</a><a href="/courses/b2/">Deutsch B2</a><a href="/courses/c1/">Deutsch C1</a><a href="/german-for-kids/">Deutsch für Kinder</a><a href="/goethe-telc/">Goethe · telc · ÖSD</a><a href="/german-for-work/">Ziel Deutschland</a><a href="/train-to-hire/">Train to Hire · Call Center</a></div>
       <div><p class="fh">${t("g_sales")}</p>${ph(c.phones?.sales)}<p class="fh" style="margin-top:14px">${t("g_trainer")}</p>${ph(c.phones?.trainer)}</div>
       <div><p class="fh">${t("g_support")}</p>${ph(c.phones?.support)}<p class="fh" style="margin-top:14px">${t("f_help")}</p><a href="/contact">${t("nav_contact")}</a><a href="/privacy">${({ ar: "الخصوصية", en: "Privacy", de: "Datenschutz" })[(document.documentElement.lang || "ar").slice(0, 2)] || "Privacy"}</a>${soc(c)}</div></div>
       <div class="bottom"><span>© ${new Date().getFullYear()} dabei Deutsch · ${t("rights")}</span><span class="de">Ich bin dabei.</span></div></div></footer>
@@ -179,7 +179,7 @@ window.DD = (() => {
       warning.textContent = {ar:"تعذّر تحميل التحقق الأمني.", en:"Security check could not load.", de:"Sicherheitsprüfung nicht geladen."}[lang];
       const retry = document.createElement("input");
       retry.type = "button"; retry.className = "btn soft sm";
-      retry.value = {ar:"حاول تاني",en:"Try again",de:"Erneut versuchen"}[lang];
+      retry.value = {ar:"حاول مرة أخرى",en:"Try again",de:"Erneut versuchen"}[lang];
       retry.onclick = () => { challengeScript = null; start(); };
       el.append(warning, retry);
     };
@@ -193,7 +193,7 @@ window.DD = (() => {
   }
   // AI feedback rendering (writing / speaking)
   const AIL = {
-    ar: { w: "تقييم الكتابة (تصحيح فوري)", s: "تقييم الكلام (تصحيح فوري)", score: "الدرجة", tf: "تنفيذ المهمة", g: "القواعد", v: "المفردات", c: "الترابط", fl: "الطلاقة", corr: "التصحيحات", better: "نسخة محسّنة", tips: "نصايح", heard: "سمعناك بتقول", str: "نقاط قوتك", imp: "حسّن في" },
+    ar: { w: "تقييم الكتابة (تصحيح فوري)", s: "تقييم الكلام (تصحيح فوري)", score: "الدرجة", tf: "تنفيذ المهمة", g: "القواعد", v: "المفردات", c: "الترابط", fl: "الطلاقة", corr: "التصحيحات", better: "نسخة محسّنة", tips: "نصائح", heard: "سمعناك تقول", str: "نقاط قوتك", imp: "حسّن في" },
     en: { w: "Instant feedback – writing", s: "Instant feedback – speaking", score: "Score", tf: "Task", g: "Grammar", v: "Vocabulary", c: "Coherence", fl: "Fluency", corr: "Corrections", better: "Improved version", tips: "Tips", heard: "We heard", str: "Strengths", imp: "Work on" },
     de: { w: "Sofortkorrektur – Schreiben", s: "Sofortkorrektur – Sprechen", score: "Punkte", tf: "Aufgabe", g: "Grammatik", v: "Wortschatz", c: "Kohärenz", fl: "Flüssigkeit", corr: "Korrekturen", better: "Verbesserte Fassung", tips: "Tipps", heard: "Wir haben gehört", str: "Stärken", imp: "Daran arbeiten" },
   }[lang];
@@ -217,8 +217,8 @@ window.DD = (() => {
     document.documentElement.classList.add("has-coach");
     if (!document.querySelector('link[href="/assets/coach.css"]')) document.head.insertAdjacentHTML("beforeend", '<link rel="stylesheet" href="/assets/coach.css">');
     const CX = {
-      ar: { sub: "أونلاين · بيرد بالعربي والإنجليزي والألماني", foot: "ردود آلية فورية وممكن تغلط أحيانًا – الترينر بتاعك بيراجع معاك.", err: "حصلت مشكلة في الاتصال، جرّب تاني.",
-        chips: ["صحّحلي: Ich habe gestern ins Kino gegangen.", "إيه الفرق بين haben و sein في الماضي؟", "اشرحلي Akkusativ ببساطة", "إزاي أقول «أنا عايز أحجز ميعاد» بالألماني؟"] },
+      ar: { sub: "أونلاين · يرد بالعربي والإنجليزي والألماني", foot: "ردود آلية فورية وقد تخطئ أحيانًا – الترينر الخاص بك يراجع معك.", err: "حصلت مشكلة في الاتصال، جرّب مرة أخرى.",
+        chips: ["صحّح لي: Ich habe gestern ins Kino gegangen.", "ما الفرق بين haben و sein في الماضي؟", "اشرحلي Akkusativ ببساطة", "كيف أقول «أريد أن أحجز موعدًا» بالألماني؟"] },
       en: { sub: "Online · replies in English, Arabic or German", foot: "Automated instant answers can make mistakes – your trainer reviews with you.", err: "Connection problem – please try again.",
         chips: ["Correct me: Ich habe gestern ins Kino gegangen.", "haben or sein in the past tense?", "Explain the Akkusativ simply", "How do I say “I'd like to book an appointment”?"] },
       de: { sub: "Online · antwortet auf Deutsch, Englisch oder Arabisch", foot: "Automatische Sofortantworten können sich irren – dein Trainer prüft mit dir.", err: "Verbindungsproblem – bitte nochmal.",
@@ -267,7 +267,7 @@ window.DD = (() => {
   }
   // copy that always works: Clipboard API, then the old way, then select the text so the user can copy it
   async function copy(text, btn) {
-    const done = { ar: "اتنسخ ✓", en: "Copied ✓", de: "Kopiert ✓" }[lang] || "✓";
+    const done = { ar: "نُسخ ✓", en: "Copied ✓", de: "Kopiert ✓" }[lang] || "✓";
     let ok = false;
     try { if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(text); ok = true; } } catch (e) {}
     if (!ok) try { const ta = document.createElement("textarea"); ta.value = text; ta.setAttribute("readonly", ""); ta.style.cssText = "position:fixed;top:0;left:0;opacity:0"; document.body.appendChild(ta); ta.select(); ok = document.execCommand("copy"); ta.remove(); } catch (e) {}

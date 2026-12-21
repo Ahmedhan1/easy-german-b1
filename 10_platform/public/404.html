@@ -2,13 +2,13 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<title>الصفحة مش موجودة – dabei Deutsch</title>
+<title>الصفحة غير موجودة – dabei Deutsch</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0B1222">
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-96x96.png" type="image/png" sizes="96x96">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="/assets/fonts/main.css?v=38d8c3efeb">
-<script src="/assets/i18n.js?v=36dad62722"></script><link rel="stylesheet" href="/assets/site.css?v=05ca295ec2">
+<script src="/assets/i18n.js?v=1bb314ee07"></script><link rel="stylesheet" href="/assets/site.css?v=05ca295ec2">
 <style>
 .nf{max-width:640px;margin:0 auto;padding:80px 18px 100px;text-align:center}
 .nf .code{font:800 120px/1 "Inter",sans-serif;color:var(--gold);letter-spacing:-4px}
@@ -25,10 +25,10 @@
   <p id="p"></p>
   <div class="ctas"><a class="btn gold" href="/" id="b1"></a><a class="btn soft" href="/test/" id="b2"></a></div>
 </main>
-<script src="/assets/site.js?v=8b6f6da30b"></script>
+<script src="/assets/site.js?v=1d01aa41c7"></script>
 <script>
 (async () => {
-  const X = { ar: ["الصفحة دي مش موجودة", "يمكن اللينك اتكتب غلط أو الصفحة اتنقلت. ابدأ من الصفحة الرئيسية أو اعمل اختبار المستوى المجاني.", "الصفحة الرئيسية", "اختبار المستوى"],
+  const X = { ar: ["هذه الصفحة غير موجودة", "يمكن الرابط اتكتب خطأ أو الصفحة اتنقلت. ابدأ من الصفحة الرئيسية أو خذ اختبار المستوى المجاني.", "الصفحة الرئيسية", "اختبار المستوى"],
     en: ["This page doesn't exist", "The link may be mistyped or the page has moved. Start from the home page or take the free placement test.", "Home page", "Placement test"],
     de: ["Diese Seite gibt es nicht", "Der Link ist vielleicht falsch oder die Seite wurde verschoben. Starte auf der Startseite oder mach den kostenlosen Einstufungstest.", "Startseite", "Einstufungstest"] }[DD.lang] ;
   ["h", "p", "b1", "b2"].forEach((id, i) => (document.getElementById(id).textContent = X[i]));

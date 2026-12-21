@@ -143,7 +143,7 @@ const AUDIO = Buffer.concat([Buffer.from([0x1a, 0x45, 0xdf, 0xa3]), Buffer.alloc
   const q1b = (await get(TC[0], '/api/admin/queue')).j; const ov = (await get(A, '/api/admin/overview')).j;
   ok((await get(TC[0], '/api/admin/students')).j.students.some((x) => x.id === st[1].id), 'after trainer 2 is stopped, trainer 1 sees student 2');
   ok((await post(TC[1], '/api/admin/login', { email: tr[1].email, password: 'trainerpass123' })).s >= 400, 'the stopped trainer cannot log in');
-  ok(JSON.stringify(ov).includes('من غير ترينر'), 'overview warns about students without an active trainer');
+  ok(JSON.stringify(ov).includes('بدون ترينر'), 'overview warns about students without an active trainer');
   await post(A, '/api/admin/trainers', { activate: tr[1].id });
   console.log(`\n${pass} passed, ${fail} failed`);
   await BR.close(); process.exit(fail ? 1 : 0);

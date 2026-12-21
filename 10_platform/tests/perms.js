@@ -64,7 +64,7 @@ const post = (c, u, d) => c.call(u, 'POST', d), get = (c, u) => c.call(u, 'GET')
     const r = await post(C, '/api/admin/preview', {});
     ok(r.j?.ok && r.j.url === '/app/', `${who}: preview account ready`);
     const me = (await get(C, '/api/me')).j;
-    ok(me.user.role === 'preview' && me.enrollment && JSON.parse(JSON.stringify(me.enrollment.levels)).length === 4 && me.user.lic_key, `${who}: subscribed to all 4 levels with a book key (${me.user.lic_key})`);
+    ok(me.user.role === 'preview' && me.enrollment && JSON.parse(JSON.stringify(me.enrollment.levels)).length === 5 && me.user.lic_key, `${who}: subscribed to all 5 levels with a book key (${me.user.lic_key})`);
     ok((await post(C, '/api/me/preview-level', { level: 'B1' })).j?.ok && (await get(C, '/api/me')).j.level === 'B1', `${who}: switches the level to B1`);
     const ex = (await get(C, '/api/me/exam')).j; ok(ex.exam && ex.exam.level === 'B1', `${who}: B1 exam opens without doing the homework`);
     await post(C, '/api/me/preview-level', { level: 'A1' });
