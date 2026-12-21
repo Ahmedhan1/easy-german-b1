@@ -205,7 +205,7 @@ function market(req, env) {
   const cc = String(mock ? req.headers.get("X-Test-Market") || "EG" : req.cf?.country || "").toUpperCase();
   const usd = /^[A-Z]{2}$/.test(cc) && !["EG","XX"].includes(cc);
   const ui = usd ? (["DE","AT","LI"].includes(cc) || /^de(-|,|;|$)/i.test(req.headers.get("Accept-Language") || "") ? "de" : "en") : "";
-  return { ui, code: usd ? "USD" : "EGP", labels: usd ? tri("USD","USD","USD") : null,
+  return { cc, ui, code: usd ? "USD" : "EGP", labels: usd ? tri("USD","USD","USD") : null,
     price: (/** @type {unknown} */ n, id = "") => !usd ? Number(n) : usdPrice(n, id) };
 }
 /** @param {Env} env @returns {Promise<Array<{id:string,name:any,ent:any,active:number,coming_soon?:boolean|number,price_new?:number,price_old?:number,[key:string]:any}>>} */
@@ -222,6 +222,22 @@ async function limited(env, key, max, windowSec) {
   const r = await env.DB.prepare("INSERT INTO hits (k, n, exp) VALUES (?1, 1, ?2) ON CONFLICT(k) DO UPDATE SET n = n + 1 RETURNING n").bind(k, t + windowSec).first();
   if (Math.random() < 0.02) await env.DB.prepare("DELETE FROM hits WHERE exp < ?1").bind(t).run();
   return r && r.n > max;
+}
+// one row per browser test run (sid is random, kept in the visitor's localStorage); created on first use
+let runsReady = false;
+/** @param {D1Database} DB */
+async function runsTable(DB) {
+  if (runsReady) return;
+  await DB.prepare("CREATE TABLE IF NOT EXISTS placement_runs (id INTEGER PRIMARY KEY AUTOINCREMENT, at TEXT NOT NULL, sid TEXT NOT NULL UNIQUE, level TEXT, label TEXT, scores TEXT, goal TEXT, lang TEXT, country TEXT, mobile INTEGER NOT NULL DEFAULT 0, minutes INTEGER, user_id INTEGER, lead_id INTEGER)").run();
+  await DB.prepare("CREATE INDEX IF NOT EXISTS placement_runs_at ON placement_runs(at)").run();
+  runsReady = true;
+}
+/** link a test run to the registration that came out of it (the same browser's sid)
+ * @param {Env} env @param {unknown} sid @param {number} leadId @param {number|null} userId */
+async function linkRun(env, sid, leadId, userId) {
+  if (typeof sid !== "string" || !/^[\w-]{8,40}$/.test(sid)) return;
+  await runsTable(env.DB);
+  await env.DB.prepare("UPDATE placement_runs SET lead_id = ?2, user_id = COALESCE(?3, user_id) WHERE sid = ?1").bind(sid, leadId, userId || null).run();
 }
 /** @param {Env} env */
 async function turnstileOk(env, token, ip) {
@@ -830,6 +846,20 @@ async function api(req, env, ctx, p) {
     await meter(env,"activity_"+b.stage);
     return json({ok:true});
   }
+  // every finished placement test, also from visitors who leave no contact: level, section scores, goal, country
+  // (from Cloudflare, no IP is kept), device and a random browser id that links the run to a later registration
+  if (p === "/api/placement/run" && Mth === "POST") {
+    const b = await body(req, 3000), sid = /^[\w-]{8,40}$/.test(b?.sid || "") ? b.sid : null;
+    if (!sid || !/^(A1|A2|B1|B2|C1|C2|-)/.test(String(b.level || "-"))) return json({ ok: false }, 400);
+    if (await limited(env, "prun:" + ip, 12, 86400)) return json({ ok: false }, 429);
+    await runsTable(env.DB);
+    const sc = /** @type {Record<string, any>} */ ({}), src = b.scores && typeof b.scores === "object" ? b.scores : {};
+    for (const k of ["Grammatik", "Lesen", "Hören", "Schreiben", "Sprechen"]) if (src[k] != null && isFinite(+src[k])) sc[k] = Math.max(0, Math.min(100, Math.round(+src[k])));
+    const ua = req.headers.get("User-Agent") || "";
+    await env.DB.prepare("INSERT INTO placement_runs (at, sid, level, label, scores, goal, lang, country, mobile, minutes) VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10) ON CONFLICT(sid) DO UPDATE SET at = ?1, level = ?3, label = ?4, scores = ?5, goal = ?6, minutes = ?10")
+      .bind(now(), sid, str(b.level, 10), str(b.label, 20), JSON.stringify(sc), str(b.goal, 80), lang(b.lang), /^[A-Z]{2}$/.test(market(req, env).cc) ? market(req, env).cc : "", /Mobi|Android|iPhone/i.test(ua) ? 1 : 0, Math.max(0, Math.min(600, int(b.minutes) || 0))).run();
+    return json({ ok: true });
+  }
   // errors seen in visitors' browsers (site.js reports them); kept: the last 100
   if (p === "/api/client-error" && Mth === "POST") {
     if (await limited(env, "ce:" + ip, 20, 3600)) return new Response(null, { status: 204 });
@@ -877,6 +907,7 @@ async function api(req, env, ctx, p) {
     const r = await env.DB.prepare("INSERT INTO leads (created, name, phone, email, goal, level, scores, detail, writing, speaking_key, package, trial_until, lang) VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,?12,?13) RETURNING id")
       .bind(now(), name, phone, str(b.email, 120), str(b.goal, 80), str(b.level, 10), JSON.stringify(b.scores || {}).slice(0, 4000), JSON.stringify(b.detail || {}).slice(0, 20000),
         str(b.writing, 4000), /^tests\/[\w.-]+$/.test(b.speaking_key || "") ? b.speaking_key : null, str(b.package, 40), new Date(until).toISOString(), lang(b.lang)).first();
+    await linkRun(env, b.sid, r.id, null);
     const token = await hmac(env.SECRET, "lead:" + r.id), extra = trial === "active" ? { "Set-Cookie": await trialCookie(env, until, r.id) } : {};
     return json({ ok: true, id: r.id, token, trial, trial_until: until }, 200, extra);
   }
@@ -1011,6 +1042,8 @@ async function api(req, env, ctx, p) {
         activity: { visits: await meterGet(env,"activity_visit"), started: await meterGet(env,"activity_start"), finished: await meterGet(env,"activity_finish"),
           sent: (await q("SELECT COUNT(*) n FROM leads WHERE created >= ?1 AND review IN ('pending','released')",today)).n },
         leads_total: (await q("SELECT COUNT(*) n FROM leads")).n, leads_24h: (await q("SELECT COUNT(*) n FROM leads WHERE created > ?1", day)).n,
+        runs_24h: await runsTable(DB).then(() => q("SELECT COUNT(*) n FROM placement_runs WHERE at > ?1", day)).then((r) => r.n).catch(() => 0),
+        runs_7d: await runsTable(DB).then(() => q("SELECT COUNT(*) n FROM placement_runs WHERE at > ?1", week)).then((r) => r.n).catch(() => 0),
         leads_7d: (await q("SELECT COUNT(*) n FROM leads WHERE created > ?1", week)).n, leads_new: (await q("SELECT COUNT(*) n FROM leads WHERE status = 'new'")).n,
         won: (await q("SELECT COUNT(DISTINCT e.user_id) n FROM enrollments e JOIN users u ON u.id = e.user_id WHERE e.status = 'active' AND u.role = 'student'")).n, trials_active: (await q("SELECT COUNT(*) n FROM leads WHERE trial_until > ?1", now())).n,
         questions_new: (await q("SELECT COUNT(*) n FROM questions WHERE status = 'new'")).n,
@@ -1456,6 +1489,17 @@ async function syncBooks(env, u, levels, end, maxDevices = 3) {
 /** @param {Env} env @returns {Promise<Array<{user_id:number,at:string}>>} */
 const bookSyncFails = (env) => env.DB.prepare("SELECT user_id, at FROM book_sync_fail").all().then((r) => /** @type {any} */ (r.results || [])).catch(() => []);
 // enrol a student: ends the running enrolment, opens the levels' books on the same key, activates the account
+// a plan sold with a personal trainer starts with one: the team's choice, else the student's current active trainer, else the
+// active trainer with the fewest active students (the admin can change it in «الطلاب»). null when the plan has no trainer.
+/** @param {Env} env @param {any} su @param {string} pkgId @param {any} chosen */
+async function trainerFor(env, su, pkgId, chosen) {
+  const pkE = ((await getPackages(env)).find((x) => x.id === pkgId) || {}).ent || {};
+  if (!pkE.trainer) return { plan: false, id: chosen ? int(chosen) : null, auto: false };
+  if (chosen) return { plan: true, id: int(chosen), auto: false };
+  if (su.trainer_id && (await env.DB.prepare("SELECT id FROM users WHERE id = ?1 AND role = 'trainer' AND status = 'active'").bind(su.trainer_id).first())) return { plan: true, id: su.trainer_id, auto: false };
+  const t = await env.DB.prepare("SELECT id FROM users t WHERE role = 'trainer' AND status = 'active' ORDER BY (SELECT COUNT(*) FROM users s WHERE s.trainer_id = t.id AND s.role = 'student' AND s.status = 'active'), id LIMIT 1").first();
+  return { plan: true, id: t ? t.id : null, auto: !!t };
+}
 async function enrollUser(env, u, b) {
   const DB = env.DB, levels = (b.levels || []).filter((l) => LEVELS.includes(l)); if (!levels.length) return { ok: false, error: "اختار مستوى" };
   if (b.trainer_id && !(await DB.prepare("SELECT id FROM users WHERE id = ?1 AND role = 'trainer' AND status = 'active'").bind(int(b.trainer_id)).first())) return { ok: false, error: "الترينر اللي اخترته موقوف. اختار ترينر شغال." };
@@ -2426,6 +2470,7 @@ async function studentApi(req, env, p, ctx) {
     const r = await DB.prepare("INSERT INTO leads (created, name, phone, email, goal, level, scores, detail, writing, speaking_key, package, trial_until, lang, user_id, review, country, city) VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,?12,?13,?14,'pending',?15,?16) RETURNING id")
       .bind(now(), u.name, u.phone, u.email, str(b.goal, 80), str(b.level, 10), JSON.stringify(b.scores || {}).slice(0, 4000), JSON.stringify({ ...(b.detail || {}), tasks: { w: str(b.task, 600), s: str(b.speak_task, 400) } }).slice(0, 20000),
         str(b.writing, 4000), /^tests\/[\w.-]+$/.test(b.speaking_key || "") ? b.speaking_key : null, str(b.package, 40), new Date(until).toISOString(), lang(b.lang), u.id, u.country, u.city).first();
+    await linkRun(env, b.sid, r.id, u.id);
     // AI pre-assessment for the reviewing trainer (runs after the response)
     const cfg = s0.ai;
     if (cfg.enabled && (await aiReady(env)) && ctx) ctx.waitUntil((async () => {
@@ -2987,6 +3032,14 @@ async function staffApi(req, env, p, staff) {
     return json({ ok: false }, 405);
   }
   if (p === "/api/admin/whoami") return json({ ok: true, role: staff.role, uid: staff.uid, perms: staff.perms });
+  // every finished placement test (visitors too), newest first, with the registration it led to, if any
+  if (p === "/api/admin/placement-runs" && Mth === "GET") {
+    if (!staff.can("placements")) return json({ ok: false, error: "مراجعة اختبار المستوى محتاجة صلاحية من الأدمن." }, 403);
+    await runsTable(DB);
+    const days = Math.max(1, Math.min(365, int(new URL(req.url).searchParams.get("days"), 30))), since = new Date(Date.now() - days * 864e5).toISOString();
+    const rows = (await DB.prepare("SELECT r.id, r.at, r.level, r.label, r.scores, r.goal, r.lang, r.country, r.mobile, r.minutes, r.user_id, r.lead_id, l.name, l.phone, l.email, l.review FROM placement_runs r LEFT JOIN leads l ON l.id = r.lead_id WHERE r.at >= ?1 ORDER BY r.at DESC LIMIT 500").bind(since).all()).results;
+    return json({ ok: true, days, runs: rows.map((x) => ({ ...x, scores: JSON.parse(String(x.scores || "{}")) })) });
+  }
   if (p === "/api/admin/placements") {
     if (!staff.can("placements")) return json({ ok: false, error: "مراجعة اختبار المستوى محتاجة صلاحية من الأدمن." }, 403);
     if (Mth === "GET") {
@@ -3084,7 +3137,10 @@ async function staffApi(req, env, p, staff) {
           b.months = e.months; b.sessions = e.sessions;
         }
         if (!Array.isArray(b.levels) || b.levels.some((/** @type {string} */ l) => !LEVELS.includes(l))) return json({ok:false,error:"راجع المستويات"},400);
-        const r = await enrollUser(env, u, b);
+        let tf = null;
+        if (b.catalog) { tf = await trainerFor(env, u, b.package, b.trainer_id); if (tf.plan && tf.id) b.trainer_id = tf.id; }
+        const r = /** @type {Record<string, any>} */ (await enrollUser(env, u, b));
+        if (r.ok && tf && tf.plan) r.trainer = tf.id ? { id: tf.id, auto: tf.auto, name: ((await DB.prepare("SELECT name FROM users WHERE id = ?1").bind(tf.id).first()) || {}).name || "" } : null;
         if (r.ok) await audit(env, staff, "student_enroll", u.id, {package:b.package,levels:r.levels,end:r.end}).catch(()=>{});
         return json(r, r.ok ? 200 : 400);
       }
@@ -3572,14 +3628,7 @@ async function adminShop(req, env, p, staff) {
       // the same order can never enrol twice: the status flips first, only if it is still open
       const lock = await DB.prepare("UPDATE shop_orders SET status = 'approved', decided_at = ?2, decided_by = ?3, admin_note = ?4 WHERE id = ?1 AND status IN ('review','awaiting_payment','rejected','info')").bind(o.id, now(), by, str(b.note, 500)).run();
       if (!lock.meta || !lock.meta.changes) return json({ ok: true, already: true });
-      // a plan sold with a personal trainer starts with one: the team's choice, else the one the student already has,
-      // else the active trainer with the fewest active students (the admin can change it in «الطلاب»)
-      let trainerId = b.trainer_id ? int(b.trainer_id) : null, trainerAuto = false;
-      const pkE = ((await getPackages(env)).find((x) => x.id === pit.id) || {}).ent || {};
-      if (!trainerId && pkE.trainer && !(su.trainer_id && (await DB.prepare("SELECT id FROM users WHERE id = ?1 AND role = 'trainer' AND status = 'active'").bind(su.trainer_id).first()))) {
-        const t = await DB.prepare("SELECT id FROM users t WHERE role = 'trainer' AND status = 'active' ORDER BY (SELECT COUNT(*) FROM users s WHERE s.trainer_id = t.id AND s.role = 'student' AND s.status = 'active'), id LIMIT 1").first();
-        if (t) { trainerId = t.id; trainerAuto = true; }
-      }
+      const tf = await trainerFor(env, su, pit.id, b.trainer_id), trainerId = tf.id, trainerAuto = tf.auto, pkE = { trainer: tf.plan };
       const r = await enrollUser(env, su, { levels, package: pit.id, months: int(b.months, pit.months || 3), sessions: int(b.sessions, pit.sessions || 0), ...(trainerId ? { trainer_id: trainerId } : {}) });
       if (!r.ok) { await DB.prepare("UPDATE shop_orders SET status = ?2 WHERE id = ?1").bind(o.id, o.status).run(); return json(r, 400); }
       await DB.prepare("INSERT INTO messages (user_id, created, sender, body) VALUES (?1,?2,'trainer',?3)").bind(o.user_id, now(), `✅ اشتراكك (${pit.title}) اتفعّل – المستويات المفتوحة: ${levels.join(" + ")} لحد ${r.end.slice(0, 10)}. ادخل من ${SITE}/app/`).run();

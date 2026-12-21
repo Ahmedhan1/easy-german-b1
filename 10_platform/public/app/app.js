@@ -602,7 +602,10 @@
   const badge = () => {
     if (!ENT.paid || ENT.all || !ENT.pkg) return "";
     const pkg = (C.packages||[]).find(p=>p.id===ENT.pkg);
-    return `<span id="activePlan" style="display:inline-flex;align-items:center;gap:8px;border-radius:24px;padding:8px 16px;background:#102c4c;color:white;font-weight:800;margin:6px 0 14px;max-width:100%;overflow-wrap:anywhere"><span style="color:#ffcd52">✦</span> ${PLX.pkg} · <bdi>${esc(pkg ? pkName(pkg.name) : ENT.pkg)}</bdi></span>`;
+    // a clear «subscribed» banner: plan, levels and the last day of access (SUB: the student must see at once what is active)
+    const sub = { ar: "✅ مشترك", en: "✅ Subscribed", de: "✅ Abonniert" }[lang] || "✅", lv = (ENT.levels || []).join(" · "), until = ENT.grace || ENT.until;
+    const d = until ? new Date(until).toLocaleDateString(lang === "ar" ? "ar-EG-u-nu-latn" : lang, { day: "numeric", month: "short", year: "numeric" }) : "";
+    return `<div id="activePlan" role="status" style="display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;border-radius:16px;padding:12px 16px;background:linear-gradient(135deg,#102c4c,#1c4a7a);color:white;margin:6px 0 14px;box-shadow:0 6px 18px rgba(16,44,76,.25);max-width:100%;overflow-wrap:anywhere"><b style="background:#2BA37A;border-radius:20px;padding:3px 10px">${sub}</b><b style="font-size:1.08em"><span style="color:#ffcd52">✦</span> <bdi>${esc(pkg ? pkName(pkg.name) : ENT.pkg)}</bdi></b>${lv ? `<span class="de" style="background:rgba(255,255,255,.14);border-radius:12px;padding:2px 10px">${esc(lv)}</span>` : ""}${d ? `<span style="opacity:.9">${esc(PLX.until)} <bdi>${esc(d)}</bdi></span>` : ""}</div>`;
   };
   const planCard = () => {
     const e = ME.enrollment, E = ME.ent || {}; if (!e || !E.paid || E.all) return "";

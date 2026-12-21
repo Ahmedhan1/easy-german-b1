@@ -199,8 +199,11 @@
   }[lang];
   const preview = (lv, start) => `<div class="blurwrap"><div class="blurred"><div class="hero2"><div><small class="muted">${TX.now}</small><div class="big de">${esc(lv)}</div></div><div><small class="muted">${TX.from}</small><div class="big de" style="color:var(--red)">${esc(start || lv + ".1")}</div></div></div>
     <div class="mockcert"><img src="/assets/logo.svg" alt="" style="height:30px"><b class="de">Einstufungstest · ${esc(lv)}</b><div class="de">Hören ██,██ / 25 · Lesen ██,██ / 25<br>Schreiben ██,██ / 25 · Sprechen ██,██ / 25</div><div class="de"><b>Gesamt ██ / 100</b></div></div></div><div class="lockb">${icon("lock")} ${RX.prev}</div></div>`;
+  // one random id per finished test in this browser: links the run to the registration that follows (no personal data)
+  function runSid() { const id = (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2)).replace(/[^\w-]/g, "").slice(0, 40); try { sessionStorage.setItem("dd_run", id); } catch {} return id; }
   async function contact() {
-    clearInterval(timer); S.res = score(); post("/api/activity",{stage:"finish"}).catch(()=>{}); try { localStorage.setItem("dd_level", TX.waLevel(S.res)); localStorage.setItem("dd_test_done", "1"); } catch {}
+    clearInterval(timer); S.res = score(); post("/api/activity",{stage:"finish"}).catch(()=>{}); S.sid = runSid();
+    post("/api/placement/run", { sid: S.sid, level: S.res.overall || "-", label: S.res.label, scores: S.res.skills, goal: S.goal, lang, minutes: S.res.minutes }).catch(() => {}); try { localStorage.setItem("dd_level", TX.waLevel(S.res)); localStorage.setItem("dd_test_done", "1"); } catch {}
     const me = await fetch("/api/me").then((r) => r.json()).catch(() => ({}));
     const formHtml = me.ok ? `<p class="center">${RX.logged(esc(me.user.first_name || me.user.name))}</p><button class="btn gold block" id="sendL">${RX.sendL} ${icon("arrow-right", "ic flipx")}</button>`
       : `<p>${RX.why}</p><form method="post" action="#" id="rf" class="regf"><div class="g2f"><div><label class="f">${RX.first}</label><input class="f" name="first_name" required maxlength="50" autocomplete="given-name"></div><div><label class="f">${RX.last}</label><input class="f" name="last_name" required maxlength="50" autocomplete="family-name"></div>
@@ -213,7 +216,7 @@
     const submit = async () => {
       const m = $("#lm"); m.className = "msg"; m.textContent = RX.sending; let key = null;
       if (S.blob && S.blob.size > 1000) { const u = await fetch("/api/upload", { method: "POST", headers: { "Content-Type": S.blob.type || "audio/webm" }, body: S.blob }).then((r) => r.json()).catch(() => ({})); key = u.key || null; }
-      const R = S.res, r = await post("/api/placement", { goal: S.goal, level: R.overall, scores: { label: R.label, start: R.start, ...R.skills }, detail: { byLv: R.byLv, weak: R.weak, strong: R.strong, writing: R.writing, minutes: R.minutes, plus: R.plus, why: R.why, rule: R.rule }, writing: S.w, speaking_key: key, package: R.pkg, task: S.wTask, speak_task: S.spTask });
+      const R = S.res, r = await post("/api/placement", { goal: S.goal, level: R.overall, scores: { label: R.label, start: R.start, ...R.skills }, detail: { byLv: R.byLv, weak: R.weak, strong: R.strong, writing: R.writing, minutes: R.minutes, plus: R.plus, why: R.why, rule: R.rule }, writing: S.w, speaking_key: key, package: R.pkg, task: S.wTask, speak_task: S.spTask, sid: S.sid });
       if (!r.ok) { m.className = "msg err"; m.textContent = r.error || "✗"; return; }
       box.innerHTML = `<div class="card tcard center"><h2 class="mt0">${RX.ok}</h2><p class="muted">${RX.okx}</p>${r.trial === "active" ? `<div class="trialok"><b>${RX.trial}</b><a class="btn gold" href="/trial/">${icon("player-play")} ${RX.openTrial}</a></div>` : ""}<a class="btn navy" href="/app/#placement">${icon("user-check")} ${RX.myAcc}</a></div>`;
     };
