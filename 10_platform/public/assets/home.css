@@ -41,7 +41,7 @@
 .sample #samplePlay[aria-pressed=true]{background:#194751}
 .sample .pin{position:absolute;inset:20px auto auto 20px;font:700 13px var(--fl);color:white;letter-spacing:.14em;background:#102d35df;border-radius:10px;padding:10px 16px}
 @media(max-width:940px){.home .hero .wrap{grid-template-columns:1fr;gap:28px;max-width:680px}.home .hero h1{font-size:clamp(36px,6vw,48px)}}
-@media(max-width:700px){.home .stats .wrap>div:nth-child(3){border:0}.home .hero .sub{font-size:16px}.home .hero h1{margin-block:14px}.sample{padding-bottom:78px}.sample figcaption{inset-inline:3%;gap:10px;padding:12px}.sample b{font-size:15px}.sample #samplePlay{width:44px;height:44px}.sample .pin{font-size:11px;inset:12px auto auto 12px}.home .hero .ctas .lnk{display:none}}
+@media(max-width:700px){.home .stats .wrap>div:nth-child(3){border:0}.home .hero .sub{font-size:16px}.home .hero h1{margin-block:14px}.sample{padding-bottom:78px}.sample figcaption{inset-inline:3%;gap:10px;padding:12px}.sample b{font-size:15px}.sample #samplePlay{width:44px;height:44px}.sample .pin{font-size:12px;inset:12px auto auto 12px}.home .hero .ctas .lnk{display:none}}
 
 @media(max-width:700px){
  .home .fab{width:44px;height:44px;bottom:10px;inset-inline-end:8px}
