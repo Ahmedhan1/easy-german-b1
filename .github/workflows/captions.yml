@@ -16,7 +16,8 @@ jobs:
         with: {node-version: "22"}
       - run: pip install -q "yt-dlp[default,curl-cffi]" youtube-transcript-api
       - name: Fetch captions (one video at a time, 20 s pause, stops after repeated blocks)
-        run: python3 00_project/scripts/gh_fetch_captions.py ${{ github.event.inputs.limit }}
+        run: python3 00_project/scripts/gh_fetch_captions.py "$LIMIT"
+        env: { LIMIT: "${{ github.event.inputs.limit }}" }
       - name: Commit results
         if: always()
         run: |

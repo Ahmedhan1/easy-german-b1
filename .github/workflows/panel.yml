@@ -15,7 +15,8 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020  # v4
         with: {node-version: "22"}
       - run: npm i --no-save playwright@1.49.1 && npx playwright install --with-deps chromium
-      - run: node tools/panel_fetch.js ${{ github.event.inputs.limit }}
+      - run: node tools/panel_fetch.js "$LIMIT"
+        env: { LIMIT: "${{ github.event.inputs.limit }}" }
       - name: Commit results
         if: always()
         run: |
