@@ -95,7 +95,8 @@ const cookies = (c) => c.split('; ').filter(Boolean).map((p) => { const [k, ...v
             return !!e.closest('#nav') || Math.max(q.top, r.top) >= n.bottom; }).map((e) => (e.innerText || e.getAttribute('aria-label') || e.tagName).trim().slice(0, 30)); });
         ok(`${T} «${v}» ${y ? 'end' : 'top'}: the coach button covers no control`, !cov.length, cov.join(' | '));
       }
-      const end = await p.evaluate(() => { const last = [...document.querySelectorAll('#view *')].filter((e) => e.getBoundingClientRect().height > 0).pop(); const bn = document.getElementById('bnav').getBoundingClientRect(); return last ? { last: Math.round(last.getBoundingClientRect().bottom), bar: Math.round(bn.top) } : null; });
+      // only what is shown counts: the content of a closed <details> keeps a box in Chromium but is not on screen
+      const end = await p.evaluate(() => { const last = [...document.querySelectorAll('#view *')].filter((e) => e.getBoundingClientRect().height > 0 && (!e.checkVisibility || e.checkVisibility())).pop(); const bn = document.getElementById('bnav').getBoundingClientRect(); return last ? { last: Math.round(last.getBoundingClientRect().bottom), bar: Math.round(bn.top) } : null; });
       ok(`${T} «${v}»: the end of the page scrolls clear of the bottom bar`, !end || end.last <= end.bar + 1, JSON.stringify(end));
     }
     await c.close();
