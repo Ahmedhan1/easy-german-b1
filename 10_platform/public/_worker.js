@@ -2078,6 +2078,54 @@ async function rdWrite(env, S, brief) {
   G.factcheck = (fc && parseJson(fc.text)) || { ok: false, issues: ["fact check did not answer"] };
   return G;
 }
+// ---- daily brief collector: fills reading_briefs from German Wikinews (CC BY 2.5) and the German Wikipedia article of
+// the day (CC BY-SA 4.0), the two sources briefSourceAllowed permits. Topics against the platform's content rules are skipped.
+const RD_BLOCK = /\b(krieg|kriege|mord|ermordet|getötet|töt|tote[nr]?|leiche|anschlag|terror|attentat|bombe|explosion|schie(ß|ss)|erschossen|waffe|gewalt|vergewaltig|massaker|folter|hinricht|selbstmord|suizid|alkohol|bier|wein|whisky|wodka|schnaps|brauerei|rausch|droge|kokain|cannabis|homosex|lesb|schwul|queer|lgbt|transgender|pride|sex|porno|prostitu|kasino|glücksspiel|wetten?\b|sportwette)/i;
+/** @param {string} t */
+const rdGuessCat = (t) => {
+  const r = /** @type {[RegExp,string][]} */ ([[/fußball|olympi|meisterschaft|turnier|tennis|sportler|weltmeister|liga/i, "Sport"], [/künstliche intelligenz|\bki\b|roboter/i, "KI"],
+    [/computer|software|internet|smartphone|technik|technolog|rakete|satellit|raumfahrt/i, "Technologie"], [/klima|umwelt|energie|emission|wetter|hochwasser/i, "Umwelt"],
+    [/forsch|wissenschaft|studie|entdeck|astronom|physik|chemie|biolog/i, "Wissenschaft"], [/krankenhaus|gesundheit|medizin|krankheit|impf|arzt/i, "Gesundheit"],
+    [/wirtschaft|unternehmen|firma|markt|euro|bank|preis|handel/i, "Wirtschaft"], [/schule|universität|studium|bildung|lehrer/i, "Bildung"],
+    [/musik|film|theater|museum|kunst|maler|literatur|roman|dichter|komponist/i, "Kultur"], [/tier|pflanze|wald|vogel|insekt|gebirge|fluss|natur/i, "Natur"],
+    [/jahrhundert|kaiser|könig|mittelalter|antike|gegründet|historisch|dynastie/i, "Geschichte"], [/reise|tourist|stadt|insel|urlaub/i, "Reisen"],
+    [/essen|küche|lebensmittel|ernährung|gericht|rezept/i, "Ernährung"], [/wahl|regierung|minister|parlament|partei|präsident/i, "Politik"]]);
+  for (const [re, c] of r) if (re.test(t)) return c;
+  return "Gesellschaft";
+};
+/** @param {string} url */
+const rdWiki = async (url) => {
+  const r = await fetch(url, { headers: { "User-Agent": "DabeiDeutschReader/1.0 (https://dabeideutsch.com)", "Api-User-Agent": "DabeiDeutschReader/1.0" }, signal: AbortSignal.timeout(8000) });
+  if (!r.ok) throw new Error("wiki " + r.status);
+  return r.json();
+};
+/** full plain text of one page, without the reference and link sections @param {string} host @param {string} title */
+const rdExtract = async (host, title) => {
+  const j = /** @type {any} */ (await rdWiki(`https://${host}/w/api.php?action=query&prop=extracts&explaintext=1&exsectionformat=plain&redirects=1&format=json&formatversion=2&titles=${encodeURIComponent(title)}`));
+  const p = j && j.query && j.query.pages && j.query.pages[0];
+  return String((p && p.extract) || "").split(/\n(Quellen|Einzelnachweise|Weblinks|Literatur|Siehe auch|Anmerkungen)\n/)[0].replace(/\n{3,}/g, "\n\n").trim();
+};
+/** @param {Env} env @param {number} need */
+async function rdCollect(env, need) {
+  const LV = ["A2", "B1", "A1", "B2", "C1"], day = Math.floor(Date.now() / 864e5), cands = /** @type {{host:string,title:string,src:any}[]} */ ([]);
+  const wn = /** @type {any} */ (await rdWiki("https://de.wikinews.org/w/api.php?action=query&list=categorymembers&cmtitle=" + encodeURIComponent("Kategorie:Veröffentlicht") + "&cmsort=timestamp&cmdir=desc&cmtype=page&cmlimit=15&format=json&formatversion=2").catch(() => null));
+  for (const m of (wn && wn.query && wn.query.categorymembers) || []) cands.push({ host: "de.wikinews.org", title: String(m.title), src: { name: "Wikinews – " + m.title, url: "https://de.wikinews.org/wiki/" + encodeURIComponent(String(m.title).replace(/ /g, "_")), lic: "CC BY 2.5", lic_url: "https://creativecommons.org/licenses/by/2.5/" } });
+  const d = new Date(), feed = /** @type {any} */ (await rdWiki(`https://de.wikipedia.org/api/rest_v1/feed/featured/${d.getUTCFullYear()}/${String(d.getUTCMonth() + 1).padStart(2, "0")}/${String(d.getUTCDate()).padStart(2, "0")}`).catch(() => null));
+  const wp = [feed && feed.tfa, ...((feed && feed.mostread && feed.mostread.articles) || []).slice(0, 10)].filter(Boolean);
+  for (const a of wp) { const t = String(a.titles && a.titles.normalized || a.title || "").trim(); if (t) cands.splice(1 + (cands.length ? 1 : 0), 0, { host: "de.wikipedia.org", title: t, src: { name: "Wikipedia – " + t, url: "https://de.wikipedia.org/wiki/" + encodeURIComponent(t.replace(/ /g, "_")), lic: "CC BY-SA 4.0", lic_url: "https://creativecommons.org/licenses/by-sa/4.0/" } }); }
+  let added = 0;
+  for (const c of cands) {
+    if (added >= need) break;
+    if (RD_BLOCK.test(c.title) || !briefSourceAllowed(c.src)) continue;
+    if (await env.DB.prepare("SELECT 1 FROM reading_briefs WHERE src LIKE ?1 LIMIT 1").bind("%" + JSON.stringify(c.src.url).slice(1, -1) + "%").first()) continue;
+    const text = await rdExtract(c.host, c.title).catch(() => "");
+    const facts = text.slice(0, 6000);
+    if (facts.length < 200 || RD_BLOCK.test(facts)) continue;
+    await env.DB.prepare("INSERT INTO reading_briefs (created, topic, cat, lv, facts, src) VALUES (?1,?2,?3,?4,?5,?6)").bind(now(), c.title.slice(0, 160), rdGuessCat(c.title + " " + facts.slice(0, 1500)), LV[(day + added) % 5], facts, JSON.stringify(c.src)).run();
+    added++;
+  }
+  return added;
+}
 /** a run: the daily one (once per UTC day, counting today's articles) or a manual one (force) @param {Env} env @param {boolean} force @returns {Promise<any>} */
 async function rdRun(env, force) {
   await readTables(env); await rdPipeTables(env);
@@ -2085,7 +2133,11 @@ async function rdRun(env, force) {
   const first = await env.DB.prepare("INSERT INTO reading_runs (day, started, state) VALUES (?1,?2,'{}') ON CONFLICT(day) DO NOTHING RETURNING day").bind(day, now()).first();
   if (!first && !force) return { ok: true, skipped: "already ran today" };
   const made = force ? 0 : /** @type {any} */ (await env.DB.prepare("SELECT COUNT(*) n FROM reading_articles WHERE by = 'pipeline' AND created >= ?1").bind(day).first()).n;
-  const briefs = /** @type {any[]} */ ((await env.DB.prepare("SELECT * FROM reading_briefs WHERE status = 'new' ORDER BY id LIMIT 30").all()).results || []);
+  let briefs = /** @type {any[]} */ ((await env.DB.prepare("SELECT * FROM reading_briefs WHERE status = 'new' ORDER BY id LIMIT 30").all()).results || []);
+  if (cfg.collect !== false && briefs.length < target - made) {   // fetch today's licensed sources when the editors left too few briefs
+    const got = await rdCollect(env, target - made - briefs.length).catch(() => 0);
+    if (got) briefs = /** @type {any[]} */ ((await env.DB.prepare("SELECT * FROM reading_briefs WHERE status = 'new' ORDER BY id LIMIT 30").all()).results || []);
+  }
   // one brief per category first (variety), then the rest in order
   const seen = new Set(), one = [], rest = [];
   for (const b of briefs) { if (seen.has(b.cat)) rest.push(b); else { seen.add(b.cat); one.push(b); } }
