@@ -32,7 +32,7 @@ for lv, n in WEEKS.items():
                           'task': f"Hören Sie „{t['t']}“ (App → Hören → {lv}) zuerst ohne Text und beantworten Sie die Fragen. Notieren Sie hier 3 Informationen, die Sie verstanden haben. / اسمع من غير ما تقرا النص، جاوب الأسئلة، واكتب هنا 3 معلومات فهمتها."})
         if i < len(w):
             t = w[i]
-            items.append({'week': wk, 'skill': 'schreiben', 'kind': 'text', 'required': 1, 'ref': ['write', lv, t['id']],
+            items.append({'week': wk, 'skill': 'schreiben', 'kind': 'text', 'required': 0 if t.get('optional') else 1, 'ref': ['write', lv, t['id']],
                           'title': f"Schreiben · {t['exam']}",
                           'task': t['t'] + '\n' + '\n'.join('– ' + p for p in t['points']) + f"\n({t['words'][0]}–{t['words'][1]} Wörter) / {t['ar']}",
                           'model': t['model']})
@@ -43,6 +43,11 @@ for lv, n in WEEKS.items():
                           'task': t['t']['de'] + ' Nehmen Sie Ihre Antwort auf (1–2 Minuten). / ' + t['t']['ar'] + ' سجّل إجابتك (دقيقة لـ 2).',
                           'model': '\n'.join(f"{t['who'].get(a, a)}: {x}" for a, x in t.get('lines', []))})
         if wk == n:
+            # An extra reading case, with automatic checking in the exam trainer.
+            for case in ld('exams')['tests'][lv]:
+                if not case.get('optional'): continue
+                items.append({'week': wk, 'skill': 'lesen', 'kind': 'text', 'required': 0, 'ref': ['prep', lv, case['id']],
+                              'title': case['t'], 'task': 'Bearbeiten Sie die fünf Fragen. Begründen Sie zwei Antworten mit je einer Textstelle. / جاوب على الخمس أسئلة، واكتب الدليل من النص لإجابتين.'})
             items.append({'week': wk, 'skill': 'pruefung', 'kind': 'text', 'required': 0, 'ref': ['prep', lv, 'mock'],
                           'title': f"Probeprüfung {lv}",
                           'task': f"Machen Sie die komplette Probeprüfung {lv} (App → Prüfungstraining) und schreiben Sie hier Ihr Ergebnis pro Modul und was Ihnen schwer gefallen ist. / اعمل الامتحان التجريبي الكامل واكتب هنا نتيجتك في كل جزء وإيه اللي كان صعب."})

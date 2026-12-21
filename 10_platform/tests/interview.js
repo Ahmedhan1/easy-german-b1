@@ -80,6 +80,8 @@ const cookies = (c) => c.split('; ').filter(Boolean).map((p) => { const [k, ...v
     ok('briefing: still disabled without camera', await p2.$eval('#ivGo', (x) => x.disabled));
     await p2.click('#ivCam'); await p2.waitForSelector('#ivPrev video');
     await shot(p2, 'brief'); ok('briefing: camera preview on the device, enter enabled', !(await p2.$eval('#ivGo', (x) => x.disabled)));
+    ok('AI feedback audio is opt-in', !(await p2.isChecked('#ivSendAudio')));
+    await p2.check('#ivSendAudio');
     await p2.click('#ivGo'); await p2.waitForSelector('#ivRoom .ivPhoto, #ivRoom .ivAv');
     ok('room: our own photo interviewer (not the drawn fallback)', !!(await p2.$('#ivRoom canvas.ivPhoto')) && !(await p2.$('#ivRoom .ivAv')));
     if (process.env.REALVOICE && SH) { for (let f = 0; f < +(process.env.FRAMES || 6); f++) { await p2.waitForTimeout(+(process.env.STEP || 180)); await p2.locator('#ivRoom canvas.ivPhoto').screenshot({ path: SH + '/iv_face' + f + '.png' }); } console.log('frames saved'); process.exit(0); }
@@ -97,6 +99,7 @@ const cookies = (c) => c.split('; ').filter(Boolean).map((p) => { const [k, ...v
     await p2.waitForSelector('#ivSum:not([aria-busy])', { timeout: 30000 });
     ok('the interviewer said greeting, all questions and goodbye', await p2.evaluate((n) => window.__said.length >= n * 2 + 1, N), String(await p2.evaluate(() => window.__said.length)));
     ok('only audio was uploaded, one per answer', ups.length === N && ups.every((t) => /^audio\//.test(t)), ups.join());
+    ok('report counts graded questions, not just answers', (await p2.textContent('#ivCoverage')).includes(N + ' / ' + N));
     await shot(p2, 'report'); ok('report: overall score', /\d+\s*\/100/.test(await p2.$eval('#ivSum', (x) => x.textContent)));
     const cards = await p2.$$eval('#ivList .card', (xs) => xs.map((x) => x.textContent));
     ok('report: one card per answer with transcript, improved answer and model answer', cards.length === N && cards.every((t) => /What we understood/.test(t) && /improved/.test(t) && /Model answer/.test(t)), String(cards.length));
@@ -114,7 +117,8 @@ const cookies = (c) => c.split('; ').filter(Boolean).map((p) => { const [k, ...v
     ok('endpoint: unknown question refused', (await call('/api/me/interview', { audio_key: key, track: 'visum', q: 'zz9' }, P2.c)).r.status === 400);
     const P3 = await reg('i3'); await enrol(P3.email, ['B1'], 'pro');
     ok("endpoint: another student's recording refused", (await call('/api/me/interview', { audio_key: key, track: 'visum', q: 'vi1' }, P3.c)).r.status === 403);
-    const fb = await call('/api/me/interview', { audio_key: key, track: 'visum', q: 'vi1', lang: 'en' }, P2.c);
+    ok('feedback requires audio consent', (await call('/api/me/interview', {audio_key:key, track:'visum', q:'vi1'}, P2.c)).r.status === 403);
+    const fb = await call('/api/me/interview', { audio_key: key, track: 'visum', q: 'vi1', lang: 'en', consent:'interview-audio-v1' }, P2.c);
     ok('endpoint: own recording gets feedback', fb.j && fb.j.ok && typeof fb.j.ai.score === 'number' && !!fb.j.ai.transcript, JSON.stringify(fb.j).slice(0, 120));
     await c2.close();
     // the admin opens it for the free trial

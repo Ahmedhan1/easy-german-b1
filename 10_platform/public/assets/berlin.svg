@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 840 610">
+<title>Berlin · Spree und Fernsehturm</title>
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#5e9fc3"/><stop offset=".39" stop-color="#ffbc91"/><stop offset=".64" stop-color="#ffe7a8"/></linearGradient>
+ <linearGradient id="river" x2=".2" y2="1"><stop stop-color="#f79c83"/><stop offset=".34" stop-color="#888eab"/><stop offset="1" stop-color="#254a68"/></linearGradient>
+ <linearGradient id="sphere"><stop stop-color="#303958"/><stop offset=".46" stop-color="#746780"/><stop offset=".73" stop-color="#f7a17e"/><stop offset="1" stop-color="#fff2bb"/></linearGradient>
+ <pattern id="flats" width="37" height="42" patternUnits="userSpaceOnUse"><path fill="#29365a" d="M6 5h14v24H6z"/><path fill="#ffca83" d="M8 7h4v8H8zm6 0h4v8h-4zM8 18h10v9H8z"/><path stroke="#342f47" stroke-width="3" d="M3 30h20"/></pattern>
+ <pattern id="city" width="133" height="155" patternUnits="userSpaceOnUse"><path d="M0 155V40h17V29h20V13h2v16h9v66h12V63h31v18h9V39l16-19 17 19v116" fill="#925c71"/><path d="M5 50h36m-36 9h36m-36 9h36m-36 9h36m67-28h15m-15 11h15m-15 11h15" stroke="#ffd5a0" stroke-width="4" stroke-dasharray="5 3"/></pattern>
+ <g id="dome" fill="#3c415e"><path d="M-46 0v-60h6q-8-43 31-64v-15l9-21 9 21v15q39 21 31 64h6V0"/><path d="M0-123Q35-105 32-65H0M0-57h35V0H0" fill="#ad6c6c"/><path d="M0-123q18 17 18 59M0-123q28 15 29 59M0-143v-30M-45-62h90" fill="none" stroke="#f4b482" stroke-width="3"/><path d="M-34-50v40m17-40v40M0-50v40m17-40v40m17-40v40" stroke="#282f4e" stroke-width="8"/></g>
+ <g id="car">
+  <rect x="0" width="212" y="0" height="69" fill="#151d37" rx="8"/><rect width="206" y="1" height="61" fill="#ffb409" rx="7"/>
+  <path stroke="#ffdd6b" stroke-width="3" d="M6 5h194M0 51h206"/>
+  <path d="M12 9h38v36H12zm46 0h26v50H58zm35 0h37v36H93zm45 0h26v50h-26zm34 0h27v36h-27z" fill="#252f4c"/>
+  <path d="M15 12h31v22H15zm80 0h32v22H95zm80 0h21v22h-21z" fill="#88758a"/>
+  <path d="M15 13h32m48 0h33m47 0h23" stroke="#ffe7ac" stroke-width="3"/>
+  <path d="M71 9v50m80-50v50M58 36h26m54 0h26" stroke="#ffbb1c" stroke-width="2"/>
+  <path d="M7 62h191" stroke="#b96823" stroke-width="4"/>
+  <g fill="#262e49"><circle cx="26" cy="29" r="5"/><circle cx="40" cy="31" r="4"/><circle cx="105" cy="31" r="4"/><circle cx="118" cy="28" r="5"/></g>
+ </g>
+ <g id="lamp" stroke="#152840" stroke-width="5"><path d="M0 0v-148q0-23 22-23h12" fill="none"/><path d="M19-165q12-15 26 0z" fill="#ffeaa0"/><circle cx="32" cy="-159" r="5" stroke="none" fill="#fff4c2"/></g>
+ <g id="branch" fill="#12263a"><path d="M0 0Q69 8 150 112Q53 29 0 22"/><ellipse rx="54" ry="14" transform="translate(75 29) rotate(8)"/><ellipse rx="45" ry="15" transform="translate(111 53) rotate(15)"/><ellipse rx="57" ry="12" transform="translate(62 64) rotate(48)"/><ellipse rx="45" ry="11" transform="translate(103 90) rotate(55)"/><ellipse rx="42" ry="11" transform="translate(155 93) rotate(31)"/></g>
+</defs>
+<path fill="url(#sky)" d="M0 0h840v610H0z"/>
+<circle cx="528" cy="235" r="132" fill="#fff1bf" opacity=".16"/><circle cx="528" cy="235" r="96" fill="#fff7c5"/>
+<path fill="#ffdfbf" opacity=".65" d="M251 113h123l-53-6-13-8-16 2-9 5zm313 47h200l-65-7-22-9-16 6-18-2-32 8zM0 173h232l-79-11-43 3-35-12-53 10zM347 248h170l-53-5-27-6-28 6z"/>
+<g stroke="#35405b" stroke-width="3" fill="none" stroke-linecap="round"><path d="M530 93q9-3 14 5 2-9 11-11m-41 29q6-2 10 4 2-7 8-8m46-27q5-2 9 2 1-5 6-7"/></g>
+<path fill="url(#city)" opacity=".47" d="M0 257h840v150H0z" transform="translate(0 53)"/>
+<g transform="translate(371 0)">
+ <path fill="#444159" d="M-13 369l10-247h6l10 247"/><path d="M2 144l10 225H0Z" fill="#ec9a7a"/>
+ <path stroke="#49384a" stroke-width="3" d="M0 38v109"/><path stroke="#e5d6ca" stroke-width="6" d="M0 64v71"/><path stroke="#b34c48" stroke-dasharray="10" stroke-width="6" d="M0 64v71"/>
+ <circle cy="154" r="27" fill="url(#sphere)"/><path d="M-26 148q26 5 52 0" stroke="#333550" stroke-width="7" fill="none"/>
+ <path d="M-14 185h28m-26 5h24" stroke="#473d56" stroke-width="3"/>
+</g>
+<use xlink:href="#dome" transform="translate(215 350) scale(.91)"/><use xlink:href="#dome" transform="translate(151 350) scale(.44 .75)"/><use xlink:href="#dome" transform="translate(279 350) scale(.42 .71)"/>
+<path fill="#514764" d="M0 361v-93h63v22l31-22 30 22v36h180v35m141 0v-42h69v-14h35v-21l20-31 19 31v21h45v56"/>
+<path fill="#794657" d="M630 388v-86l38-45 32 14v-44l33-52 67 49v-64h40v228Z"/>
+<path fill="#dd825a" d="M632 303l68-23v98h-68zm72-69 96 27v108h-96z"/>
+<path fill="url(#flats)" d="M632 312l68-24v98h-68zm72-67 96 27v100h-96zm96-60h40v180h-40z"/>
+<path fill="url(#river)" d="M0 389h840v221H0z"/>
+<path d="M464 403h123m-100 11h55m-86 20h150m-90 15h60m-105 18h50m-28 21h107m-86 23h41m-68 25h90" fill="none" stroke="#ffd19c" stroke-width="5" opacity=".68"/>
+<g transform="translate(-40 289) skewY(4)"><use xlink:href="#car"/><use xlink:href="#car" x="212"/><use xlink:href="#car" x="424"/>
+<path fill="#222b45" d="M636 67V28l-14-26h10l11 27v38"/><path fill="#fff4aa" d="M637 45h6v6h-6z"/>
+<path fill="#182943" d="M0 67h950v176H800v-54c0-97-230-97-230 0v54h-51v-54c0-97-223-97-223 0v54h-51v-54c0-97-211-97-211 0v54H0Z"/>
+<path stroke="#ca7851" stroke-width="6" d="M0 74h950M0 97h952"/><path stroke="#547285" stroke-dasharray="3 10" stroke-width="15" d="M0 85h950"/>
+</g>
+<use xlink:href="#lamp" transform="translate(98 397) scale(1.1)"/><use xlink:href="#lamp" transform="translate(759 447) scale(-1.25 1.25)"/>
+<path fill="#172a42" d="M0 435l294 112 101 63H0zm840-17-236 125-83 67h319z"/>
+<path fill="#24394b" d="M0 610V452l361 158zm840-135L622 610h218z"/>
+<use xlink:href="#branch" transform="translate(-9 15) scale(1.55)"/><use xlink:href="#branch" transform="translate(27 -27) scale(1.6 .95)"/><use xlink:href="#branch" transform="translate(-30 95) rotate(15)"/>
+<use xlink:href="#branch" transform="translate(857 33) scale(-1.25 1.4)"/><use xlink:href="#branch" transform="translate(793 -42) scale(-1.4 1)"/>
+</svg>

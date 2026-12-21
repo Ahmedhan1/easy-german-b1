@@ -133,12 +133,47 @@ window.DD = (() => {
     I18N.apply();
     return c;
   }
+  let challengeScript;
+  function loadChallenge() {
+    if (window.turnstile) return Promise.resolve(true);
+    if (!challengeScript) challengeScript = new Promise(resolve => {
+      const script = document.createElement("script");
+      const timer = setTimeout(() => finish(false), 10000);
+      function finish(ok) {
+        clearTimeout(timer);
+        script.onload = script.onerror = null;
+        if (!ok) script.remove();
+        resolve(ok);
+      }
+      script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+      script.onload = () => finish(!!window.turnstile);
+      script.onerror = () => finish(false);
+      document.head.appendChild(script);
+    });
+    return challengeScript;
+  }
   async function turnstile(el) {
     const c = await config(); if (!c.turnstile || !el) return () => "";
-    if (!window.turnstile) await new Promise((res) => { const s = document.createElement("script"); s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"; s.onload = res; s.onerror = res; document.head.appendChild(s); });
-    if (!window.turnstile) return () => "";
-    const id = window.turnstile.render(el, { sitekey: c.turnstile, language: lang });
-    return () => window.turnstile.getResponse(id) || "";
+    let id;
+    const start = async () => {
+      el.replaceChildren();
+      try {
+        if (await loadChallenge()) {
+          id = window.turnstile.render(el, { sitekey: c.turnstile, language: lang });
+          return;
+        }
+      } catch {}
+      const warning = document.createElement("p");
+      warning.setAttribute("role","status");
+      warning.textContent = {ar:"تعذّر تحميل التحقق الأمني.", en:"Security check could not load.", de:"Sicherheitsprüfung nicht geladen."}[lang];
+      const retry = document.createElement("input");
+      retry.type = "button"; retry.className = "btn soft sm";
+      retry.value = {ar:"حاول تاني",en:"Try again",de:"Erneut versuchen"}[lang];
+      retry.onclick = () => { challengeScript = null; start(); };
+      el.append(warning, retry);
+    };
+    await start();
+    return () => id == null ? "" : window.turnstile.getResponse(id) || "";
   }
   async function post(url, data) {
     const r = await fetch(url + (url.includes("?") ? "&" : "?") + "lang=" + lang, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...data, lang }) });

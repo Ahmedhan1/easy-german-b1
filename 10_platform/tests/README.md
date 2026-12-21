@@ -14,8 +14,10 @@ SECRET=local-only-secret-at-least-24-characters-long
 ADMIN_PASSWORD=local-test-pass-123
 AI_MOCK=1
 MAIL_MOCK=1
+GOOGLE_MOCK=1
+COURSE_TEST_EXEMPT=1
 E
-for f in schema.sql migrations/*.sql; do npx wrangler@4 d1 execute dabei --local --file "$f"; done   # first time only
+python3 tools/bootstrap_local.py   # local only, safe to repeat
 npx wrangler@4 pages dev --port 8788 --ip 127.0.0.1
 ```
 

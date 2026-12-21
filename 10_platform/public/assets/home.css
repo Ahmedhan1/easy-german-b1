@@ -1,0 +1,50 @@
+/* An illustrated first listening exercise. The course tour keeps the full screenshots. */
+.home{--paper:#faf8f2;--ocean:#103d45;--leaf:#006857;--ink:#142e35;--deep:#102d35;--gold:#ffbf37;--navy2:#123e44;--bg:var(--paper)}
+.home .flash{background:#103d45;color:#fff4cf;font-size:14px}
+.home .top{background:#fffdf9ed}
+.home .hero{padding:clamp(32px,4.6vw,76px) 0;background:var(--paper);color:var(--ink)}
+.home .hero::before,.home .hero::after{display:none}
+.home .hero .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:5%}
+.home .hero h1{font-size:clamp(40px,4.3vw,64px);line-height:1.16;letter-spacing:-.035em;margin-block:20px;text-wrap:balance}
+.home .hero h1 em{background:none;color:var(--leaf);-webkit-text-fill-color:currentColor}
+.home:lang(ar) .hero h1{line-height:1.4;letter-spacing:0}
+.home .hero .sub{color:#415a61;font-size:18px;line-height:1.7}
+.home .hero .pill{background:#d7efe4;color:#155843;border:0;padding:6px 12px}
+.home .hero .pill svg{color:inherit}
+.home .hero .ctas{margin:22px 0 12px;gap:10px}
+.home .hero .ctas .lnk{color:var(--leaf)}
+.home .hero .ghost{color:var(--ocean);border-color:#8caaa5}
+.home .hero .note{color:#52676a;line-height:1.6;font-size:14px}
+.home .hero .trust{display:none}
+.home .btn.gold{box-shadow:0 3px 0 #ca841c}
+.home .stats{background:var(--ocean);color:#eef8ef;border:0}
+.home .stats b{color:#ffd378;font-size:32px}
+.home .stats span{color:#ecf9f6}
+.home .stats .wrap{padding-block:24px}
+.home .stats .wrap>div+div{border-inline-start:1px solid #ffffff33}
+.home .feat{border:1px solid #dce3df;box-shadow:none;border-radius:18px}
+.home .feat .icw{background:#e3f2eb;color:var(--leaf)}
+.home .eyebrow{color:var(--leaf)}
+.home .alt{background:#edf4f1}
+.home .head h2{text-wrap:balance}
+.sample{isolation:isolate;position:relative;margin:0;padding-bottom:54px;min-width:0}
+.sample>img{display:block;width:100%;height:auto;border-radius:28px}
+.sample figcaption{border-radius:20px;position:absolute;inset:auto 5% 0;background:white;box-shadow:0 18px 38px #103d451c,0 2px 3px #103d4512;padding:16px 19px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;line-height:1.4}
+.sample button{border:0;cursor:pointer;background:#e9f1ee;color:var(--leaf);width:44px;height:44px;border-radius:50%;display:grid;place-items:center;flex:none}
+.sample #samplePlay{width:54px;height:54px;background:var(--leaf);color:white}
+.sample button:focus-visible,.home .btn:focus-visible{outline:3px solid #126cc3;outline-offset:3px}
+.sample small{display:block;font:700 12px var(--fl);letter-spacing:.1em;color:var(--leaf)}
+.sample b{display:block;font-size:18px;margin-block:4px}
+.sample .meaning{color:#52676a;font-size:14px}
+.sample .duration{height:3px;border-radius:5px;background:#dfebe6;margin-top:8px}
+.sample .duration i{display:block;background:#00836e;border-radius:inherit;width:0;height:100%}
+.sample #samplePlay[aria-pressed=true]{background:#194751}
+.sample .pin{position:absolute;inset:20px auto auto 20px;font:700 13px var(--fl);color:white;letter-spacing:.14em;background:#102d35df;border-radius:10px;padding:10px 16px}
+@media(max-width:940px){.home .hero .wrap{grid-template-columns:1fr;gap:28px;max-width:680px}.home .hero h1{font-size:clamp(36px,6vw,48px)}}
+@media(max-width:700px){.home .stats .wrap>div:nth-child(3){border:0}.home .hero .sub{font-size:16px}.home .hero h1{margin-block:14px}.sample{padding-bottom:78px}.sample figcaption{inset-inline:3%;gap:10px;padding:12px}.sample b{font-size:15px}.sample #samplePlay{width:44px;height:44px}.sample .pin{font-size:11px;inset:12px auto auto 12px}.home .hero .ctas .lnk{display:none}}
+
+@media(max-width:700px){
+ .home .fab{width:44px;height:44px;bottom:10px;inset-inline-end:8px}
+ .home .fab .ic{width:23px;height:23px}
+ .home .sample figcaption{padding-inline-end:28px}
+}

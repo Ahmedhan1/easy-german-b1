@@ -37,6 +37,16 @@ const ok = (c, m) => { if (c) { passes++; console.log('PASS', m); } else { fails
     ok(keyStatus === 404, `${name}: key.json is not served (${keyStatus})`);
     const sj = await p.evaluate(() => fetch('/arcade/media/lieordie/s0101/stage.json').then((r) => r.text()));
     ok(!/"answer"|"answers"|"why"/.test(sj), `${name}: stage.json holds no answers or explanations`);
+    await p.addInitScript(() => {
+      const play = HTMLMediaElement.prototype.play;
+      HTMLMediaElement.prototype.play = function(...args) {
+        if (this.tagName === 'AUDIO') this.addEventListener('timeupdate', () => {
+          if (this.currentSrc.includes('/lieordie/') && /\/v_[^/]+\.mp3/.test(this.currentSrc) && this.currentTime > .08 && !this.muted && this.volume > 0 && !this.paused)
+            window.__stageAudioPlayed = true;
+        }, {signal: AbortSignal.timeout(8000)});
+        return play.apply(this,args);
+      };
+    });
     await p.goto(B + '/arcade/'); await p.waitForSelector('[data-lod]', { timeout: 15000 }); await shot('01_hub');
     await p.click('[data-lod]'); await p.waitForSelector('.ltile[data-s="s0101"]', { timeout: 15000 }); await p.waitForTimeout(600); await shot('02_map');
     ok(await p.isEnabled('.ltile[data-s="s0101"]'), `${name}: stage 1 open`);
@@ -47,7 +57,7 @@ const ok = (c, m) => { if (c) { passes++; console.log('PASS', m); } else { fails
     // cinematic: voiced lines, captions, renderer
     await p.waitForSelector('.lsub.on .lline', { timeout: 20000 }); await p.waitForTimeout(1200); await shot('04_cine', false);
     ok(await p.evaluate(() => !document.querySelector('.lview').classList.contains('nogl')), `${name}: WebGL renderer active`);
-    const voiced = await p.evaluate(() => new Promise((res) => { const a = [...document.querySelectorAll('audio')]; res(true); }));
+    const voiced = await p.waitForFunction(() => window.__stageAudioPlayed === true, null, {timeout:5000}).then(()=>true,()=>false);
     ok(voiced, `${name}: voice line playing`);
     await p.click('.lskip');
     await until('.lskip'); await p.click('.lskip');   // second cinematic (gallery)

@@ -27,10 +27,77 @@ window.DDInterview = (ctx) => {
   }[lang] || {});
   // the room's phase chip and the interrupt button
   Object.assign(L, {
-    ar: { phIv: "المحاوِر بيتكلّم", phYou: "دورك: اتكلّم دلوقتي", phWait: "استنّى السؤال الجاي", skip: "قاطِع وجاوب", skipX: "وقّف المحاوِر" },
-    en: { phIv: "Interviewer speaking", phYou: "Your turn: speak now", phWait: "Next question coming", skip: "Interrupt and answer", skipX: "Stop the interviewer" },
-    de: { phIv: "Die Interviewerin spricht", phYou: "Du bist dran: sprich jetzt", phWait: "Gleich kommt die nächste Frage", skip: "Unterbrechen", skipX: "Interviewer stoppen" },
+    ar: { phIv: "المحاوِر بيتكلّم", phYou: "دورك: اتكلّم دلوقتي", phWait: "استنّى السؤال الجاي", interrupt: "قاطِع وجاوب", skipX: "وقّف المحاوِر" },
+    en: { phIv: "Interviewer speaking", phYou: "Your turn: speak now", phWait: "Next question coming", interrupt: "Interrupt and answer", skipX: "Stop the interviewer" },
+    de: { phIv: "Die Interviewerin spricht", phYou: "Du bist dran: sprich jetzt", phWait: "Gleich kommt die nächste Frage", interrupt: "Unterbrechen", skipX: "Interviewer stoppen" },
   }[lang] || {});
+  const privacy = {
+    ar: {send:"أوافق على رفع تسجيلاتي لتفريغ الصوت والتقييم الآلي. عرض الكلمات باستخدام خدمة المتصفح اختيار منفصل.", local:"تدريب بدون تقييم آلي. تقدر تسمع إجابتك هنا، ومفيش درجة هتتحفظ."},
+    en: {send:"Upload my recordings for transcription and AI feedback. Live captions use a separate browser speech service.", local:"Practice without AI feedback. Replay your answers here. No score will be saved."},
+    de: {send:"Meine Aufnahmen für Transkription und KI-Feedback hochladen. Live-Untertitel verwenden einen separaten Sprachdienst des Browsers.", local:"Übung ohne KI-Feedback. Du kannst deine Antworten hier anhören. Es wird keine Note gespeichert."}
+  }[lang];
+  const drill = {
+    ar: ["تدريب على سؤال واحد", "اختار سؤال واكتب إجابتك بالألماني. الكلام بيفضل على الجهاز ومش بيتحسب في النتيجة.", "راجع إجابتي", "جرّب تبدأ بالسؤال ده", "اسمع السؤال ببطء", "كلمات مقترحة، وممكن تستخدم مرادفاتها", "مثال للمقارنة", "ابدأ الإجابة بجملة كاملة.", "ضيف سبب باستخدام weil أو denn.", "ادّي مثال محدد من تجربتك.", "راجع ترتيب الفعل واقرأ إجابتك بصوت عالي.", "التقييم مش متاح للإجابة دي. راجع تسجيلك والمثال.", "تم تقييم", "تدريب هادي · وقت أطول للتفكير", "السؤال اللي بعده"],
+    en: ["Single-question practice", "Pick a question and type in German. Your draft stays on this device and does not affect your score.", "Review my draft", "Practise this question next", "Play the question slowly", "Suggested words · synonyms are fine", "Compare with a sample", "Start with a full sentence.", "Give a reason using weil or denn.", "Add a specific example from your experience.", "Check the verb position and say your answer aloud.", "Feedback unavailable. Compare your recording with the sample.", "Assessed", "Relaxed pace · longer pauses", "Next question"],
+    de: ["Eine Frage üben", "Wähle eine Frage und antworte schriftlich. Dein Entwurf bleibt auf diesem Gerät und zählt nicht für die Bewertung.", "Entwurf prüfen", "Übe als Nächstes diese Frage", "Frage langsam anhören", "Wortideen · Synonyme sind möglich", "Musterantwort vergleichen", "Beginne mit einem vollständigen Satz.", "Begründe deine Antwort mit weil oder denn.", "Nenne ein konkretes Beispiel aus deiner Erfahrung.", "Prüfe die Verbstellung und lies deine Antwort laut vor.", "Keine Bewertung möglich. Vergleiche deine Aufnahme mit dem Beispiel.", "Bewertet", "In Ruhe üben · längere Pausen", "Nächste Frage"]
+  }[lang];
+  const reviewLabels = {
+    ar: ["بداية ممكنة", "راجع بنفسك بعد الإجابة", "سؤال متابعة"],
+    en: ["One way to start", "Check your own answer", "Follow-up"],
+    de: ["Möglicher Einstieg", "Prüfe deine Antwort", "Rückfrage"]
+  }[lang];
+  // Deliberately local: no transcript, microphone or score goes to the server.
+  function practice(host, T, first = 0, recommended = false) {
+    host.innerHTML = `<details class="card ivDrill ivNoPrint"><summary>${recommended ? drill[3] : drill[0]}</summary>
+      <p class="muted">${drill[1]}</p>
+      <select dir="ltr" lang="de" aria-label="${drill[0]}">${T.q.map((q,i)=>`<option value="${i}">${i+1}. ${esc(q.de)}</option>`).join("")}</select>
+      <h3 dir="ltr" lang="de"></h3><p class="ivMeaning"></p>
+      <button type="button" class="btn soft sm ivSlow">${icon("volume")} ${drill[4]}</button>
+      <p class="ivStarter small"></p>
+      <textarea dir="ltr" lang="de" rows="4" maxlength="1500" autocomplete="off" spellcheck="false"></textarea>
+      <button type="button" class="btn navy ivCheck">${drill[2]}</button>
+      <button type="button" class="btn soft ivNext">${drill[14]}</button>
+      <div role="status"></div></details>`;
+    const el = sel => host.querySelector(sel), select = el("select"), draft = el("textarea"), result = el("[role=status]");
+    const drafts = new Map();
+    const current = () => T.q[select.selectedIndex];
+    function show() {
+      window.DSpeak?.stop();
+      const q = current();
+      el("h3").textContent = q.de;
+      el(".ivMeaning").textContent = T3(q.t);
+      el(".ivStarter").innerHTML = q.starter ? reviewLabels[0] + ' · <bdi lang="de" dir="ltr">' + esc(q.starter) + '</bdi>' : "";
+      draft.setAttribute("aria-label", q.de);
+      draft.value = drafts.get(q.id) || "";
+      result.replaceChildren();
+    }
+    select.selectedIndex = first;
+    select.onchange = show;
+    draft.oninput = () => { drafts.set(current().id, draft.value); result.replaceChildren(); };
+    el(".ivSlow").onclick = () => window.DSpeak?.speak([[T.iv.voice,current().de]], .8);
+    el(".ivNext").onclick = () => { select.selectedIndex = (select.selectedIndex + 1) % T.q.length; show(); draft.focus(); };
+    el(".ivCheck").onclick = () => {
+      const q = current(), engine = window.DDIvLive, m = engine.measure(draft.value, q);
+      const advice = !m.words ? 7 : /^warum/i.test(q.de) && !m.reason ? 8 :
+        engine.RE.exampleQ.test(q.de) && !m.example ? 9 : m.words < 5 ? 7 : 10;
+      const action = engine.next(m, q, { fu:0, maxFu:1, asked:new Set() });
+      const follow = action.act === "follow" && BANK?.live?.follow?.[T.iv.voice]?.[action.kind];
+      const outline = q.outline?.length ? q.outline : [
+        "Habe ich die Frage direkt beantwortet?",
+        engine.RE.exampleQ.test(q.de) ? "Habe ich eine konkrete Situation beschrieben?" : "Habe ich einen Grund genannt?",
+        "Habe ich meine Antwort mit einem passenden Detail ergänzt?"
+      ];
+      const checklist = `<fieldset dir="ltr" lang="de"><legend lang="${lang}" dir="auto">${reviewLabels[1]}</legend>
+        ${outline.map(item => `<label><input type="checkbox"> ${esc(item)}</label>`).join("")}</fieldset>`;
+      result.innerHTML = `<p><b>${m.words} ${L.m.words}</b> · ${drill[advice]}</p><p>${esc(T3(q.tip))}</p>
+        ${checklist}
+        ${follow ? `<p>${reviewLabels[2]} · <bdi lang="de" dir="ltr">${esc(follow)}</bdi> <button type="button" class="btn soft sm ivFollow">${icon("volume")} ${L.listen}</button></p>` : ""}
+        <small>${drill[5]}</small><div dir="ltr" lang="de">${(q.kw || []).map(k=>`<span class="pill ${m.kw.includes(k) ? 'ivK2' : ''}">${m.kw.includes(k) ? '✓ ' : ''}${esc(k)}</span>`).join(" ")}</div>
+        <details><summary>${drill[6]}</summary><p dir="ltr" lang="de">${esc(q.model)}</p><button type="button" class="btn soft sm" data-ivsay="${esc(q.model)}">${L.listen}</button></details>`;
+      if (follow) el(".ivFollow").onclick = () => window.DSpeak?.speak([[T.iv.voice,follow]], .9);
+    };
+    show();
+  }
   let BANK = null;
   const bank = () => BANK || fetch("/learn/lv/paid/interview.json", { credentials: "same-origin" }).then((r) => { if (!r.ok) throw new Error(L.lock); return r.json(); }).then((b) => (BANK = b));
   const PK = "dd_iv_u" + uid, prog = () => { try { return JSON.parse(localStorage.getItem(PK) || "{}"); } catch { return {}; } };
@@ -77,6 +144,47 @@ window.DDInterview = (ctx) => {
 .ivK0{background:#FEE2E2;color:#991B1B}.ivK1{background:#FEF3C7;color:#92400E}.ivK2{background:#DCFCE7;color:#166534}
 .ivLog{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px}.ivLog li{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:8px;padding:8px 10px;border-radius:10px;background:#F8FAFC}.ivLog li.me{background:#ECFDF5}.ivLog li>b{grid-column:2;font-size:13px}.ivLog li>.de{grid-column:2}.ivLog .t{grid-row:span 2;color:#64748B;font-size:12px;padding-top:2px}
 @media print{body:has(#ivReport) *{visibility:hidden}#ivReport,#ivReport *{visibility:visible!important}#ivReport{position:absolute;inset:0 0 auto 0}#ivReport .ivNoPrint,#ivReport audio{display:none!important}#ivReport .card{break-inside:avoid;box-shadow:none;border:1px solid #DDD}.ivLogD>summary{list-style:none}}
+.ivDrill{margin:14px 0;border-inline-start:4px solid var(--gold)}
+.ivDrill fieldset{min-width:0;border:1px solid #b8d4ca;border-radius:12px;background:#f1faf5;padding:8px 16px;margin:12px 0}
+.ivDrill fieldset label{display:flex;gap:9px;align-items:center;min-height:44px;cursor:pointer}
+.ivDrill fieldset input{width:20px;height:20px;flex:none;accent-color:#006857}
+.ivDrill .ivStarter{overflow-wrap:anywhere}
+.ivDrill summary{cursor:pointer;font-weight:700;padding:8px 0}
+.ivDrill select,.ivDrill textarea{display:block;width:100%;min-width:0;max-width:100%;border:1px solid #8494a9;border-radius:12px;font:inherit;padding:10px;margin:14px 0;background:white;color:#17233d}
+.ivDrill .pill{margin:4px}.ivDrill button{margin:4px 0}
+#ivRoom{background:radial-gradient(ellipse at top,#233858,#091321 80%);overflow:auto}
+#ivRoom .ivTop{padding:14px 20px;background:transparent}
+#ivRoom .ivStage{margin-inline:12px;border-radius:20px;min-height:130px}
+#ivRoom .ivTag{backdrop-filter:blur(12px);padding:9px 14px;border:1px solid #ffffff38;border-radius:12px}
+#ivRoom .ivSelf{border:2px solid #ffffffab;box-shadow:0 5px 25px #06153452}
+#ivRoom .ivCap{background:transparent;text-align:center;padding:16px 20px 0;text-wrap:pretty;overflow:auto;max-height:31dvh}
+#ivRoom .ivBar{background:transparent;padding-bottom:max(16px,env(safe-area-inset-bottom))}
+#ivRoom .ivMeter{flex:0 0 100%;min-height:36px;max-width:360px;overflow:hidden}
+#ivRoom .ivPh{max-width:calc(76% - 32px);line-height:1.3}
+#ivRoom .ivBar{flex-shrink:0}
+#ivRoom .ivCap{overflow-wrap:anywhere}
+#ivRoom .ivBar .btn:focus-visible{outline:3px solid #a1f4d9;outline-offset:3px}
+#ivRoom .ivBar .btn{margin:0}
+#ivRoom .ivMic{box-shadow:none}
+@media(max-height:650px){#ivRoom .ivTop{padding:6px 12px}#ivRoom .ivCap{padding:6px 12px 0}#ivRoom .ivBar{gap:5px;padding-block:5px}}
+#ivRoom .ivDot[hidden],#ivRoom .ivMeter[hidden]{display:none}
+#ivRoom #ivEnd{background:#552338;color:#ffe2e7}
+#ivRoom #ivSub[aria-pressed=true]{background:#a1f4d9;color:#102b32}
+#ivRoom progress{width:100%;height:5px;border:none;accent-color:#ffcc39;display:block}
+#ivRoom progress::-webkit-progress-bar{background:#ffffff22}
+#ivRoom progress::-webkit-progress-value{background:#ffd04c}
+#ivRoom #ivClock{font:600 14px monospace;color:#a1f4d9}
+.ivPortrait{width:68px;height:80px;object-fit:cover;object-position:50% 25%;border-radius:16px;float:inline-end;margin-inline-start:12px}
+@media(min-width:900px) and (min-height:520px){
+ #ivRoom{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(360px,1fr);grid-template-rows:auto 5px minmax(0,1fr) auto;gap:12px;padding:10px 2vw 3vh}
+ #ivRoom .ivTop,#ivRoom progress{grid-column:1/-1}
+ #ivRoom .ivStage{grid-row:3/5;margin:0}
+ #ivRoom .ivCap{align-self:center;text-align:start;font-size:clamp(21px,2vw,32px);max-height:100%;padding:24px}
+ #ivRoom .ivCap .tr{font-size:18px;margin-top:16px}
+ #ivRoom .ivBar{padding:20px;border-radius:18px;background:#ffffff0a}
+ #ivRoom #ivBtns{width:100%}
+}
+@media(max-height:500px){#ivRoom .ivCap{font-size:14px;padding:6px;min-height:42px}#ivRoom .ivBar{padding:4px;gap:4px}#ivRoom .ivTop{padding:5px 10px}}
 .ivPrev{width:160px;aspect-ratio:3/4;border-radius:10px;background:#1F2937;overflow:hidden}.ivPrev video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}`;
   const style = () => { if (!document.getElementById("ivCss")) { const s = document.createElement("style"); s.id = "ivCss"; s.textContent = CSS; document.head.appendChild(s); } };
   // two interviewers: A (woman, voice kerstin) and B (man, voice thorsten)
@@ -109,6 +217,7 @@ ${f ? "" : `<path d="M150 212 C 160 252 240 252 250 212 C 246 262 154 262 150 21
         say: (text, rate) => new Promise((res) => { el.classList.remove("nod"); el.classList.add("talk"); const fin = () => { el.classList.remove("talk"); res(); };
           if (window.DSpeak) DSpeak.speak([[who, text]], rate || 1, { onEnd: fin }); else setTimeout(fin, 1500); }),
         listen: (on) => el.classList.toggle("nod", !!on),
+        talk: (on) => el.classList.toggle("talk", !!on),
         stop: () => { if (window.DSpeak) DSpeak.stop(); el.classList.remove("talk", "nod"); },
         hush: () => { if (window.DSpeak) DSpeak.stop(); el.classList.remove("talk"); },   // the student interrupts: this line only
       };
@@ -131,17 +240,16 @@ ${f ? "" : `<path d="M150 212 C 160 252 240 252 250 212 C 246 262 154 262 150 21
     return { done: () => rec.state !== "inactive" && rec.stop(), cancel: () => { ch.length = 0; rec.state !== "inactive" && rec.stop(); }, result: p,
       pause: () => rec.state === "recording" && rec.pause(), resume: (more) => { max += more || 0; if (rec.state === "paused") rec.resume(); } };
   }
-  async function feedback(T, q, blob) {
+  async function feedback(T, q, blob, follow) {
     if (!blob || blob.size < 1500) return { skipped: true };
     const up = await fetch("/api/upload?kind=hw", { method: "POST", headers: { "Content-Type": blob.type || "audio/webm" }, body: blob }).then((r) => r.json()).catch(() => ({}));
     if (!up.key) return { error: "upload" };
-    const r = await DD.post("/api/me/interview", { audio_key: up.key, track: T.id, q: q.id, lang }).catch(() => ({}));
+    const r = await DD.post("/api/me/interview", { audio_key: up.key, track: T.id, q: q.id, lang, follow, consent:"interview-audio-v1" }).catch(() => ({}));
     return r && r.ok ? r.ai : { error: (r && r.error) || "ai" };
   }
 
   // live words use the browser's speech service (Chrome: Google, Safari: Apple): only when the student turns it on
-  const LWK = "dd_iv_lw", srOK = () => !!(window.SpeechRecognition || window.webkitSpeechRecognition);
-  const liveWords = () => { try { return srOK() && localStorage.getItem(LWK) === "1"; } catch { return false; } };
+  const srOK = () => !!(window.SpeechRecognition || window.webkitSpeechRecognition);
   // ------------------------------------------------------------------ the room
   // A conversation, not a fixed list: after each question the interviewer listens (microphone level: DDIvLive.turns),
   // shows the student's words while they speak (browser speech recognition where it exists), notices the end of the
@@ -150,11 +258,18 @@ ${f ? "" : `<path d="M150 212 C 160 252 240 252 250 212 C 246 262 154 262 150 21
   // no example (at most a few per interview), and leaves out the hardest questions for a student who struggles.
   // The answer and the reply to the follow-up are one recording (the recorder pauses while the interviewer speaks), so
   // the AI feedback is still one call per question.
-  async function room(T) {
+  let exitRoom = null, replay = [];
+  function release() {
+    if (exitRoom) exitRoom("leave");
+    stopMedia();
+    replay.forEach(url => URL.revokeObjectURL(url));
+    replay = [];
+  }
+  async function room(T, relaxed, sendAudio, useSpeechService) {
     style(); const B = await bank(), who = T.iv.voice, Q = T.q, LV = window.DDIvLive, LIVE = B.live || {}, FU = (LIVE.follow || {})[who] || {}, FT = LIVE.t || {};
     const R = document.createElement("div"); R.id = "ivRoom"; R.setAttribute("role", "dialog"); R.setAttribute("aria-label", L.name);
     R.innerHTML = `<div class="ivTop"><span class="ivDot" hidden></span><b class="de" dir="ltr">${esc(T.de)}</b><span id="ivN"></span><span id="ivClock" dir="ltr">00:00</span></div>
-<div class="ivStage" id="ivStage"><div class="ivPh" id="ivPh" role="status" aria-live="polite"><i></i><span></span></div><div class="ivWin"></div><div class="ivShelf"></div><div class="ivPlant"></div><div class="ivDesk"></div>
+<progress aria-label="${esc(L.q)}" value="0" max="${Q.length}"></progress><div class="ivStage" id="ivStage"><div class="ivPh" id="ivPh" role="status" aria-live="polite"><i></i><span></span></div><div class="ivWin"></div><div class="ivShelf"></div><div class="ivPlant"></div><div class="ivDesk"></div>
 <div class="ivTag"><b>${esc(T.iv.name)}</b><br><span style="opacity:.8">${esc(T3(T.iv.role))}</span></div>${stream && stream.getVideoTracks().length ? `<div class="ivSelf"><video autoplay muted playsinline></video></div>` : ""}</div>
 <div class="ivCap" aria-live="polite"><div class="de" dir="ltr" id="ivDe"></div><div class="tr" id="ivTr" hidden></div><div class="ivMe" id="ivMe" hidden><b>${L.you}:</b> <span class="de" dir="ltr"></span></div></div>
 <div class="ivBar"><div class="ivState" id="ivSt" role="status"></div><div class="ivMeter" id="ivMt" hidden><span class="ivMic" aria-hidden="true">${icon("microphone")}</span><canvas id="ivWave" width="320" height="36" aria-hidden="true"></canvas></div><span id="ivBtns" style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center"></span>
@@ -174,7 +289,7 @@ ${f ? "" : `<path d="M150 212 C 160 252 240 252 250 212 C 246 262 154 262 150 21
     // starts right away). S.barge keeps how long the audio took to stop (ms), for the report and the tests.
     const say = async (de, tr, rate) => { if (over) return; me(""); cap(de, tr); st(""); lg("iv", de); ph("iv");
       const hold = $r("#ivBtns").innerHTML; let cut; const cutP = new Promise((r) => (cut = r));
-      btns(`<button type="button" class="btn soft sm" id="ivSkip" aria-label="${esc(L.skipX)}">${icon("microphone")} ${esc(L.skip)}</button>`);
+      btns(`<button type="button" class="btn soft sm" id="ivSkip" aria-label="${esc(L.skipX)}">${icon("microphone")} ${esc(L.interrupt)}</button>`);
       $r("#ivSkip").onclick = () => { const t = performance.now(), el = window.DSpeak && DSpeak.el; if (AV.hush) AV.hush(); else if (window.DSpeak) DSpeak.stop();
         const ms = Math.round(performance.now() - t); S.barge.push(el ? (el.paused ? ms : -1) : ms); lg("me", "", { barge: true }); cut("cut"); };
       const how = await Promise.race([AV.say(de, rate || 1).then(() => "end"), cutP]);
@@ -183,6 +298,7 @@ ${f ? "" : `<path d="M150 212 C 160 252 240 252 250 212 C 246 262 154 262 150 21
     const answers = [], skipped = [], S = { barge: /** @type {number[]} */ ([]), fu: 0, maxFu: Math.min(3, Math.ceil(Q.length / 2)), asked: new Set(), scores: [] };
     const finish = () => { if (over) return; over = true; clearInterval(clock); AV.stop(); if (cur) cur.cancel(); stopMedia(); R.remove(); document.body.style.overflow = ""; };
     let quit; const quitP = new Promise((r) => (quit = r));
+    exitRoom = quit;
     $r("#ivEnd").onclick = () => { if (confirm(L.endQ)) quit("end"); };
     let tick = "";   // «· 12s / 90s» of the running answer
     // one student turn inside the running recording: ends by a pause (automatic), the button, the time limit, a request
@@ -195,13 +311,13 @@ ${f ? "" : `<path d="M150 212 C 160 252 240 252 250 212 C 246 262 154 262 150 21
           g.fillRect(i * w + 1, (cv.height - h) / 2, w - 3, h); }); g.globalAlpha = 1; raf = requestAnimationFrame(draw); };
       btns(`<button type="button" class="btn gold" id="ivDone">${L.done}</button><button type="button" class="btn soft sm" id="ivRep">${L.rep}</button>`);
       let words = "", endNow; const endP = new Promise((r) => (endNow = r)), ts = Date.now();
-      const sr = LV && liveWords() && LV.recognizer({ lang: "de-DE", onText: (f, i) => { words = f; me((f + " " + i).trim()); } });
+      const sr = LV && useSpeechService && LV.recognizer({ lang: "de-DE", onText: (f, i) => { words = f; me((f + " " + i).trim()); } });
       let talking = false;
-      const vad = LV && LV.turns(stream, { onStart: () => { talking = true; st(L.speaking + tick); }, onEnd: () => endNow("pause"), onLevel: (v) => { lv = v; } });
+      const vad = LV && LV.turns(stream, { endSilence: relaxed ? 3600 : 1700, onStart: () => { talking = true; st(L.speaking + tick); }, onEnd: () => endNow("pause"), onLevel: (v) => { lv = v; } });
       raf = requestAnimationFrame(draw);
       st((vad ? L.listening : L.rec) + tick);
       const tk = setInterval(() => st((talking ? L.speaking : vad ? L.listening : L.rec) + tick), 500);
-      const quiet = vad && silentCheck ? setTimeout(() => { if (!vad.started) endNow("silent"); }, 9000) : null;
+      const quiet = vad && silentCheck ? setTimeout(() => { if (!vad.started) endNow("silent"); }, relaxed ? 16000 : 9000) : null;
       const act = await Promise.race([endP, click("ivDone").then(() => "done"), click("ivRep").then(() => "rep"), cur.result.then(() => "time"), quitP.then(() => "quit")]);
       clearTimeout(quiet); clearInterval(tk); cancelAnimationFrame(raf);
       const speechMs = vad ? vad.speechMs : Date.now() - ts, latencyMs = vad ? vad.latencyMs : null; if (vad) vad.stop();
@@ -215,7 +331,8 @@ ${f ? "" : `<path d="M150 212 C 160 252 240 252 250 212 C 246 262 154 262 150 21
       for (let i = 0; i < Q.length && !over; i++) {
         const q = Q[i], lv = LV ? LV.level(S) : { rate: 1 }; $r("#ivN").textContent = `${i + 1}/${Q.length}`;
         if (lv.skipHard && q.hard) { skipped.push(q); continue; }   // adapts to the student: the hardest questions only for those who manage the others
-        const rate = lv.rate || 1, start = () => { cur = recorder(q.sec, (s, max) => (tick = ` · ${s}s / ${max}s`)); };
+        $r("progress").value = i + 1;
+        const rate = relaxed ? .82 : lv.rate || 1, start = () => { cur = recorder(q.sec, (s, max) => (tick = ` · ${s}s / ${max}s`)); };
         const how = await say(q.de, T3(q.t), rate); if (over) break;
         if (how !== "cut") { st(L.get); await new Promise((r) => setTimeout(r, 700)); if (over) break; }
         start(); let reps = 0, silent = false, fu = null; const parts = [];
@@ -245,14 +362,18 @@ ${f ? "" : `<path d="M150 212 C 160 252 240 252 250 212 C 246 262 154 262 150 21
         const text = parts.map((p) => p.text).filter(Boolean).join(" "), live = { text, asr: parts.some((p) => p.asr), fu,
           speechMs: parts.reduce((s, p) => s + (p.speechMs || 0), 0), latencyMs: parts[0] ? parts[0].latencyMs : null };
         if (LV) S.scores.push(LV.quality(LV.measure(text, q, live)));
-        answers.push({ q, i, sec: res.sec, url: URL.createObjectURL(res.blob), fb: feedback(T, q, res.blob), live });
+        answers.push({ q, i, sec: res.sec, url: URL.createObjectURL(res.blob), fb: sendAudio ? feedback(T, q, res.blob, fu) : Promise.resolve({ local:true }), live });
         if (i < Q.length - 1) { const F = B.fillers[who]; await say(F[i % F.length]); }
       }
       if (!over) await say(T.close);
       return "done";
     })();
-    await Promise.race([run, quitP]); finish();
-    return { answers, log, skipped, fu: S.fu, barge: S.barge, t0, sec: at(), asr: answers.some((a) => a.live.asr) };
+    let reason;
+    try { reason = await Promise.race([run, quitP]); }
+    finally { exitRoom = null; finish(); }
+    replay = answers.map(a => a.url);
+    if (reason === "leave") { release(); return null; }
+    return { answers, log, skipped, sendAudio, fu: S.fu, barge: S.barge, t0, sec: at(), asr: answers.some((a) => a.live.asr) };
   }
 
   // ------------------------------------------------------------------ pages
@@ -267,20 +388,30 @@ ${f ? "" : `<path d="M150 212 C 160 252 240 252 250 212 C 246 262 154 262 150 21
     // site scrolls smoothly, and a smooth scroll was cut short when the report filled in (it stopped mid-page)
     const toTop = () => window.scrollTo({ top: 0, left: 0, behavior: "instant" }); toTop();
     V.innerHTML = top(`${icon("award")} ${L.repT}`, back(["interview"])) + `<div id="ivReport"><div class="card" id="ivSum" aria-busy="true"><p class="muted mt0">${L.wait}</p></div><div id="ivComp"></div><div id="ivLog"></div><div id="ivList"></div></div>`;
+    const reportNode = document.getElementById("ivReport");
     const res = await Promise.all(answers.map((a) => a.fb.catch(() => ({ error: "x" }))));
+    if (!reportNode?.isConnected) return;
     answers.forEach((a, i) => { const r = res[i] || {}; a.text = a.live.text || r.transcript || ""; a.m = LV ? LV.measure(a.text, a.q, a.live) : null; });
     const scored = res.filter((r) => r && typeof r.score === "number"), avg = scored.length ? Math.round(scored.reduce((s, r) => s + r.score, 0) / scored.length) : null;
     const mean = (k) => { const v = scored.map((r) => r[k]).filter((x) => typeof x === "number"); return v.length ? Math.round(v.reduce((s, x) => s + x, 0) / v.length) : null; };
-    if (avg != null) save(T.id, avg);
+    if (avg != null && scored.length === answers.length && answers.length === T.q.length) save(T.id, avg);
     const X = LV ? LV.summary(answers) : null;
     const vd = avg == null ? "" : avg >= 75 ? L.v.strong : avg >= 55 ? L.v.ok : L.v.weak;
     const sum = document.getElementById("ivSum"); if (!sum) return; toTop(); sum.removeAttribute("aria-busy");
     const when = new Date(R.t0 || Date.now()).toLocaleString(lang === "ar" ? "ar-EG-u-nu-latn" : lang === "de" ? "de-DE" : "en-GB", { dateStyle: "medium", timeStyle: "short" });
+    const partial = scored.length < T.q.length;
+    const label = {ar:"إجابات اتقيّمت", en:"Answers scored", de:"Bewertete Antworten"}[lang];
+    const incomplete = {ar:"النتيجة غير مكتملة ومش هتتحفظ كأفضل نتيجة. راجع الإجابات أو جرّب تاني.",en:"Incomplete assessment. This won't count as a best score. Review your answers or try again.",de:"Unvollständige Auswertung. Kein neuer Bestwert. Prüfe deine Antworten oder versuche es erneut."}[lang];
     sum.innerHTML = `<div class="ivRH"><div><b class="de" dir="ltr">${esc(T.de)}</b><br><span class="muted small">${esc(T.iv.name)} · ${esc(T3(T.iv.role))}</span></div>
-<div class="small muted" dir="auto">${esc(when)} · <span dir="ltr">${mmss(R.sec || 0)}</span> · ${answers.length}/${T.q.length} ${L.q}${R.fu ? ` · ${R.fu} ${R.fu === 1 ? L.fus1 : L.fus}` : ""}</div></div>` +
-      (avg != null ? `<div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:12px"><div class="ivScore">${avg}<small style="font-size:16px">/100</small></div><div><b>${L.overall}</b><br>${esc(vd)}</div></div>` : `<p>${L.noAI}</p>`) +
+<div class="small muted" dir="auto">${esc(when)} · <span dir="ltr">${mmss(R.sec || 0)}</span> · <bdi dir="ltr">${answers.length}/${T.q.length}</bdi> ${L.q}${R.fu ? ` · ${R.fu} ${R.fu === 1 ? L.fus1 : L.fus}` : ""}</div></div>` +
+      `<p class="small" id="ivCoverage">${label} <bdi dir="ltr">${scored.length} / ${T.q.length}</bdi>${partial && R.sendAudio ? " · " + incomplete : ""}</p>` +
+      (avg != null ? `<div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:12px"><div class="ivScore">${avg}<small style="font-size:16px">/100</small></div><div><b>${L.overall}</b><br>${partial ? "" : esc(vd)}</div></div>` : `<p>${R.sendAudio ? L.noAI : privacy.local}</p>`) +
       `<div class="ivNoPrint" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button type="button" class="btn gold sm" data-ivgo='${esc(JSON.stringify(["interview", T.id]))}'>${L.again}</button><button type="button" class="btn soft sm" data-ivgo='["interview"]'>${L.other}</button><button type="button" class="btn soft sm" id="ivPrint">${icon("notebook")} ${L.print}</button></div>`;
     document.getElementById("ivPrint").onclick = () => window.print();
+    const practiceBox = document.createElement("div");
+    sum.after(practiceBox);
+    const weakest = answers[res.reduce((low, r, i) => (r?.score ?? Infinity) < (res[low]?.score ?? Infinity) ? i : low, 0)];
+    practice(practiceBox, T, weakest.i, true);
     // competencies: [label, value shown, 0..2 (needs work / fair / good) or null, what it means]
     if (X) {
       const g = (v, ok, good, inv) => v == null ? null : inv ? (v <= good ? 2 : v <= ok ? 1 : 0) : (v >= good ? 2 : v >= ok ? 1 : 0);
@@ -291,10 +422,10 @@ ${f ? "" : `<path d="M150 212 C 160 252 240 252 250 212 C 246 262 154 262 150 21
         [L.m.lat, X.latencySec == null ? null : X.latencySec + " s", g(X.latencySec, 4, 2.5, true), L.m.latX],
         [L.m.talk, mmss(X.talkSec), g(X.answers ? X.talkSec / X.answers : null, 15, 30), L.m.talkX],
         [L.m.wpm, X.wpm, X.wpm == null ? null : X.wpm >= 80 && X.wpm <= 160 ? 2 : X.wpm >= 55 ? 1 : 0, L.m.wpmX],
-        [L.m.links, X.links, g(X.answers ? X.links / X.answers : null, 1, 2), L.m.linksX],
-        [L.m.reasons, `${X.reasons}/${X.answers}`, g(X.answers ? X.reasons / X.answers : null, 0.3, 0.6), L.m.reasonsX],
+        [L.m.links, X.transcribed ? X.links : null, g(X.transcribed ? X.links / X.transcribed : null, 1, 2), L.m.linksX],
+        [L.m.reasons, X.transcribed ? `${X.reasons}/${X.transcribed}` : null, g(X.transcribed ? X.reasons / X.transcribed : null, 0.3, 0.6), L.m.reasonsX],
         [L.m.kw, X.kwShare == null ? null : X.kwShare + "%", g(X.kwShare, 30, 60), L.m.kwX],
-        [L.m.fill, X.fillers, g(X.answers ? X.fillers / X.answers : null, 3, 1, true), L.m.fillX],
+        [L.m.fill, X.transcribed ? X.fillers : null, g(X.transcribed ? X.fillers / X.transcribed : null, 3, 1, true), L.m.fillX],
       ].filter((r) => r[1] != null && r[1] !== "");
       const tag = (k) => k == null ? "" : `<span class="pill ivK${k}">${L.k[k]}</span>`;
       const good = rows.filter((r) => r[2] === 2).slice(0, 3), work = rows.filter((r) => r[2] === 0).concat(rows.filter((r) => r[2] === 1)).slice(0, 3);
@@ -313,7 +444,7 @@ ${R.skipped && R.skipped.length ? `<p class="small muted">${L.adapted.replace("{
       return `<div class="card"><h3 class="mt0 de" dir="ltr">${i + 1}. ${esc(q.de)}</h3><p class="muted mt0">${esc(T3(q.t))} · <b>${L.why}:</b> ${esc(T3(q.why))}</p>
 ${a.url ? `<audio controls preload="none" src="${a.url}" style="width:100%;max-width:420px"></audio>` : ""}
 ${m ? `<p class="small muted" dir="auto">${m.latencyMs != null ? `${L.m.lat}: <span dir="ltr">${(m.latencyMs / 1000).toFixed(1)} s</span> · ` : ""}${L.m.talk}: <span dir="ltr">${m.speechSec} s</span>${m.words ? ` · ${m.words} ${L.m.words}` : ""}${a.live.fu ? ` · ${L.fu1}` : ""}</p>` : ""}
-${r.skipped ? `<p class="muted">${L.skip}</p>` : ""}${r.transcript ? `<p><b>${L.heard}:</b> <span class="de" dir="ltr">${esc(r.transcript)}</span></p>` : ""}
+${r.error ? `<p role="status">${drill[11]}</p>` : ""}${r.skipped ? `<p class="muted">${L.skip}</p>` : ""}${r.transcript ? `<p><b>${L.heard}:</b> <span class="de" dir="ltr">${esc(r.transcript)}</span></p>` : ""}
 ${typeof r.score === "number" ? `<p><b>${r.score}/100</b> ${r.cefr ? `<span class="pill">${esc(r.cefr)}</span>` : ""}</p>${bars(r)}${r.summary ? `<p>${esc(r.summary)}</p>` : ""}` : ""}
 ${(r.corrections || []).length ? `<p class="mt0"><b>${L.corr}</b></p><ul>${r.corrections.slice(0, 4).map((c) => `<li><span class="de" dir="ltr"><s>${esc(c.original)}</s> → <b>${esc(c.corrected)}</b></span><br><small class="muted">${esc(c.explanation || "")}</small></li>`).join("")}</ul>` : ""}
 ${r.better ? `<p><b>${L.better}:</b><br><span class="de" dir="ltr">${esc(r.better)}</span></p>` : ""}
@@ -327,12 +458,15 @@ ${r.better ? `<p><b>${L.better}:</b><br><span class="de" dir="ltr">${esc(r.bette
 <div class="card"><h3 class="mt0">${icon("user-check")} ${esc(T.iv.name)} · <span class="muted">${esc(T3(T.iv.role))}</span></h3><p class="muted">${esc(T3(T.x))}</p><p class="small muted">${L.sim}</p>
 <div style="display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap"><div class="ivPrev" id="ivPrev"></div><div style="flex:1;min-width:180px"><p class="small">${L.camX}</p>
 <button type="button" class="btn soft" id="ivCam">${icon("video")} ${L.cam}</button><p><button type="button" class="btn soft sm" id="ivNoCam" hidden>${L.noCam}</button></p><p class="small" id="ivErr" role="status" aria-live="polite" style="color:#B91C1C"></p></div></div>
-${srOK() ? `<div class="ivCk"><label><input type="checkbox" id="ivLW"${liveWords() ? " checked" : ""}> <span>${L.liveW}<br><small class="muted">${L.liveWX}</small></span></label></div>` : ""}
-<p><button type="button" class="btn gold" id="ivGo" disabled>${L.enter} →</button></p></div></div>`;
+${srOK() ? `<div class="ivCk"><label><input type="checkbox" id="ivLW" autocomplete="off"> <span>${L.liveW}<br><small class="muted">${L.liveWX}</small></span></label></div>` : ""}
+<div class="ivCk"><label><input type="checkbox" id="ivSendAudio" autocomplete="off"> ${privacy.send}</label></div>
+<div class="ivCk"><label><input type="checkbox" id="ivRelax"> ${drill[13]}</label></div><p><button type="button" class="btn gold" id="ivGo" disabled>${L.enter} →</button></p></div></div>`;
     style(); let media = "";
+    const box = document.createElement("div");
+    V.append(box);
+    practice(box, T);
     const ok = () => { document.getElementById("ivGo").disabled = !(document.getElementById("ivDress").checked && media); };
     document.getElementById("ivDress").onchange = ok;
-    const lw = document.getElementById("ivLW"); if (lw) lw.onchange = () => { try { localStorage.setItem(LWK, lw.checked ? "1" : "0"); } catch {} };
     document.getElementById("ivCam").onclick = async (e) => {
       const err = document.getElementById("ivErr"), btn = e.currentTarget; err.textContent = "";
       try { await openMedia(true); if (!stream.getVideoTracks().length) throw new Error("no camera"); media = "cam"; const v = document.createElement("video"); v.autoplay = v.muted = v.playsInline = true; v.srcObject = stream; const p = document.getElementById("ivPrev"); p.innerHTML = ""; p.appendChild(v); btn.textContent = "✓ " + L.camOn; }
@@ -344,7 +478,7 @@ ${srOK() ? `<div class="ivCk"><label><input type="checkbox" id="ivLW"${liveWords
       ok();
     };
     document.getElementById("ivNoCam").onclick = async () => { const err = document.getElementById("ivErr"); try { await openMedia(false); media = "mic"; err.textContent = ""; } catch (e) { media = ""; err.textContent = e && e.name === "NotFoundError" ? L.noMic : L.needMic; } ok(); };
-    document.getElementById("ivGo").onclick = async () => { if (!stream) return; const R = await room(T); if (R.answers.length) report(T, R); else brief(T); };
+    document.getElementById("ivGo").onclick = async () => { if (!stream) return; if (exitRoom) return; const R = await room(T, document.getElementById("ivRelax").checked, document.getElementById("ivSendAudio").checked, !!document.getElementById("ivLW")?.checked); if (!R) return; if (R.answers.length) report(T, R); else brief(T); };
   }
   // career guide (e.g. call centre in Egypt): our summary of public sources, each section with its links
   const link = (u) => `<a href="${esc(u)}" target="_blank" rel="noopener nofollow" class="small">${esc(new URL(u).hostname.replace(/^www\./, ""))} ↗</a>`;
@@ -362,6 +496,7 @@ ${x.src ? `<p class="small muted" style="margin-bottom:0">${x.src.map(link).join
   }
   const views = {
     async interview(id) {
+      release(); style();
       const B = await bank();
       const G = id && String(id).startsWith("g:") && (B.guides || []).find((g) => "g:" + g.id === id);
       if (G) { stopMedia(); return guide(G, B); }
@@ -369,7 +504,7 @@ ${x.src ? `<p class="small muted" style="margin-bottom:0">${x.src.map(link).join
       if (T) return brief(T);
       stopMedia(); const P = prog();
       V.innerHTML = top(`${icon("video")} ${L.name}`) + `<p class="muted">${L.x}</p><p class="small muted">${L.sim}</p>${(B.guides || []).map((g) => `<div class="card" style="border:2px solid var(--gold)"><h3 class="mt0">${icon(g.icon)} ${esc(T3(g.t))}</h3><p class="mt0">${esc(T3(g.x))}</p><button type="button" class="btn gold sm" data-ivgo='${esc(JSON.stringify(["interview", "g:" + g.id]))}'>${L.open} →</button></div>`).join("")}<div class="grid g2">${B.tracks.map((t) => { const p = P[t.id];
-        return `<div class="card"><h3 class="mt0">${icon(t.icon)} ${esc(T3(t.t))}</h3><p class="de muted mt0" dir="ltr">${esc(t.de)}</p><p>${esc(T3(t.x))}</p>
+        return `<div class="card"><img class="ivPortrait" loading="lazy" src="/app/avatar/${esc(t.id)}.webp" alt=""><h3 class="mt0">${icon(t.icon)} ${esc(T3(t.t))}</h3><p class="de muted mt0" dir="ltr">${esc(t.de)}</p><p>${esc(T3(t.x))}</p>
 <p class="small muted"><span class="pill">${esc(t.lv)}</span> ${t.q.length} ${L.q} · ~${Math.round(t.q.reduce((s, q) => s + q.sec, 0) / 60 + t.q.length * 0.4)} ${L.min} · ${esc(t.iv.name)}${p ? ` · ${L.best}: <b>${p.best}</b>/100` : ""}</p>
 <button type="button" class="btn gold sm" data-ivgo='${esc(JSON.stringify(["interview", t.id]))}'>${L.prep} →</button></div>`; }).join("")}</div>`;
     },
@@ -378,6 +513,7 @@ ${x.src ? `<p class="small muted" style="margin-bottom:0">${x.src.map(link).join
     const g = e.target.closest && e.target.closest("[data-ivgo]"); if (g) { e.preventDefault(); const [, id] = JSON.parse(g.dataset.ivgo); history.pushState({ v: "interview", lv: id }, "", "#interview"); views.interview(id).catch((er) => (V.innerHTML = `<div class="card">✗ ${esc(er.message)}</div>`)); return; }
     const s = e.target.closest && e.target.closest("[data-ivsay]"); if (s && window.DSpeak) DSpeak.speak([["N", s.dataset.ivsay]], 1);
   });
-  window.DDIvStop = stopMedia;   // the app calls it on every page change: the camera never stays on behind another page
+  window.addEventListener("pagehide", release);
+  window.DDIvStop = release;   // the app calls it on every page change: the camera never stays on behind another page
   return { views, label: L.name, labelX: L.x };
 };

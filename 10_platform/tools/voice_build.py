@@ -54,6 +54,9 @@ def key(v, t):
 
 def spoken(t):
     """What the voice reads (the key stays the written text): abbreviations and times written out."""
+    # After a sentence split an entire part may consist of parenthesised alternatives.
+    if re.fullmatch(r"\([^()]+\)", t):
+        t = t[1:-1].replace(" / ", " oder ")
     r = [(r",\s*-[a-zäöüß]*(?=\s|$|,)", ""), (r",\s*-(?=\s|$)", ""), (r"\s*\([^)]*\)", ""), (r"\s+/\s+", ", "), (r"\b([A-Za-zÄÖÜäöüß]+)/([A-Za-zÄÖÜäöüß]+)\b", r"\1 oder \2"),   # word lists: "die Mücke, -n", "stechen (sticht, …)", "Teilzeit / Vollzeit"
          (r"\bz\. ?B\.", "zum Beispiel"), (r"\bd\. ?h\.", "das heißt"), (r"\bu\. ?a\.", "unter anderem"), (r"\busw\.", "und so weiter"), (r"\bbzw\.", "beziehungsweise"),
          (r"\bca\.", "circa"), (r"\bNr\.", "Nummer"), (r"\bDr\.", "Doktor"), (r"\bStr\.", "Straße"), (r"\bevtl\.", "eventuell"), (r"\bggf\.", "gegebenenfalls"),

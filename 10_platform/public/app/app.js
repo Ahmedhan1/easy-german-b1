@@ -278,13 +278,25 @@
       };
     },
     async home() {
-      // «today»: the next step of the learning path, under the first row of the page
-      const todayCard = () => DL.todayCard().then((h) => { if ($("#todayC")) return; const a = V.querySelector(".kp") || V.querySelector(".card:last-of-type"); if (a && a.isConnected) a.insertAdjacentHTML("afterend", `<div style="margin-top:14px">${h}</div>`); }).catch(() => {});
+      const todaySlot = '<div id="todaySlot" aria-busy="true" style="margin-block:14px"><span class="skel"></span></div>';
+      const todayCard = async () => {
+        const slot = $("#todaySlot");
+        if (!slot) return;
+        try {
+          const card = await DL.todayCard();
+          if (slot.isConnected) slot.innerHTML = card;
+        } catch {
+          if (slot.isConnected) slot.innerHTML = `<button type="button" class="btn navy" data-go="learn">${DL.labels.learn}</button>`;
+        } finally { slot.removeAttribute("aria-busy"); }
+      };
       if (!active) {
         const num = DD.salesNumber(C);
         V.innerHTML = top(X.hi(esc(ME.user.name.split(" ")[0]))) + graceCard() + emailCard() + certCard() + plCard() + trialCard() + ((ME.ent || {}).expired ? "" : `<div class="card" style="border:2px solid var(--gold)"><h3>${icon("clock")} ${X.pending}</h3><p class="muted">${X.pendingX}</p><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn wa" target="_blank" rel="noopener" href="${wa(num, subMsg())}">${icon("brand-whatsapp")} ${X.buy}</a><a class="btn navy" href="/#packages">${X.seePk}</a><a class="btn soft" href="/test/">${X.test}</a></div></div>`) + `<div class="card" style="margin-top:14px">${pkCards()}</div><div class="card" style="margin-top:14px" id="homeShop"></div>`;
         shopBlock(false).then((h) => { const b = $("#homeShop"); if (b) { if (h) b.innerHTML = h; else b.remove(); } });
-        if (canLearn) todayCard();
+        if (canLearn) {
+          (V.querySelector("#trialC") || V.querySelector(".topline")).insertAdjacentHTML("afterend", todaySlot);
+          todayCard();
+        }
         return;
       }
       const e = ME.enrollment, ex = ME.exam || {}, pr = ex.total ? Math.round(((ex.total - ex.open) / ex.total) * 100) : 0;
@@ -298,6 +310,7 @@
         ${ME.user.lic_key ? `<div class="card" style="margin-top:14px"><h3 class="mt0">${icon("book-2")} ${{ ar: "كتبك التفاعلية", en: "Your interactive books", de: "Deine interaktiven Bücher" }[lang]}</h3><p class="muted mt0" style="font-size:14px">${{ ar: "الكتب مربوطة بحسابك ده بس. على أي جهاز: ادخل بنفس الحساب واضغط «افتح الكتب».", en: "The books are linked to this account only. On any device: sign in with this account and tap «Open books».", de: "Die Bücher sind nur mit diesem Konto verbunden. Auf jedem Gerät: mit diesem Konto anmelden und «Bücher öffnen» tippen." }[lang]}</p><a class="btn navy sm" href="${esc(BOOKS_GO)}">${X.openBooks} →</a></div>` : ""}
         ${ME.certificates.length ? `<div class="card" style="margin-top:14px"><h3 class="mt0">${icon("certificate")} ${X.certs}</h3>${ME.certificates.map((c) => `<a class="pill de" style="margin:4px" href="/cert/?id=${encodeURIComponent(c.id)}" target="_blank">${esc(c.level)} · ${c.score}%</a>`).join("")}</div>` : ""}`;
       if (ME.user.lic_key) contCard(String(ME.level || "").slice(0, 2).toUpperCase());
+      V.querySelector(".kp").insertAdjacentHTML("afterend", todaySlot);
       todayCard(); weekCard(e);
     },
     async hw(fsk) {
@@ -342,6 +355,17 @@
         const SH = { ar: { t: "تسجيلاتك من الكتب (شادوينج)", sub: "اتبعت للمدرّب", rev: "المدرّب رد", redo: "مطلوب تعديل" }, en: { t: "Your recordings from the books (shadowing)", sub: "Sent to the trainer", rev: "Trainer answered", redo: "Please try again" }, de: { t: "Deine Aufnahmen aus den Büchern (Shadowing)", sub: "An den Trainer gesendet", rev: "Trainer hat geantwortet", redo: "Bitte noch einmal" } }[lang];
         V.insertAdjacentHTML("beforeend", `<div class="card" id="shdC" style="margin-top:12px"><h3 class="mt0">${icon("microphone")} ${SH.t}</h3>${sr.items.map((x) => `<div style="border-top:1px solid var(--line,#eee);padding:8px 0"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span class="small de" dir="ltr">${esc(x.text || "")}</span><span class="st ${x.status === "reviewed" ? "reviewed" : x.status === "redo" ? "redo" : "submitted"}">${x.status === "reviewed" ? SH.rev + (x.grade != null ? ` · ${x.grade}/100` : "") : x.status === "redo" ? SH.redo : SH.sub}</span></div><small class="muted">${dt(x.created, { day: "numeric", month: "short" })}</small>${x.feedback ? `<div class="aibox" style="margin-top:6px">${esc(x.feedback)}</div>` : ""}</div>`).join("")}</div>`);
       }).catch(() => {});
+      // Keep text in this tab so a refresh or view change can recover the draft.
+      const draftKey = (id) => "dd_hw_draft:" + ME.user.id + ":" + id;
+      for (const field of V.querySelectorAll("textarea[data-t]")) {
+        try {
+          const draft = sessionStorage.getItem(draftKey(field.dataset.t));
+          if (draft !== null) field.value = draft;
+        } catch {}
+        field.addEventListener("input", () => {
+          try { sessionStorage.setItem(draftKey(field.dataset.t),field.value); } catch {}
+        });
+      }
       const recs = {};
       V.onclick = async (e) => {
         const t = e.target.closest("button"); if (!t) return;
@@ -349,11 +373,43 @@
         if (t.dataset.rec) { const id = t.dataset.rec; recs[id] = recs[id] || DRec((st, s, url) => { $(`[data-rs="${id}"]`).textContent = st === "rec" ? `${s}s…` : "✓"; t.textContent = st === "rec" ? X.stop : X.again; if (url) { const a = $(`[data-pb="${id}"]`); a.src = url; a.classList.remove("hide"); } }); try { await recs[id].toggle(); } catch (err) { recs[id] = null; $(`[data-rs="${id}"]`).textContent = { ar: "المايك مش شغال: اسمح للمتصفح يستخدم المايك (علامة القفل جنب العنوان) وجرّب تاني.", en: "Microphone blocked: allow it in the browser (lock icon next to the address) and try again.", de: "Mikrofon blockiert: im Browser erlauben (Schloss neben der Adresse) und erneut versuchen." }[lang]; } }
         if (t.dataset.send) {
           const id = t.dataset.send, m = $(`[data-m="${id}"]`); t.disabled = true; m.className = "msg"; m.textContent = X.sending;
-          let audio_key = null; try { audio_key = recs[id] ? await recs[id].upload() : null; } catch (err) { m.className = "msg err"; m.textContent = { ar: "التسجيل مترفعش، جرّب تاني.", en: "The recording did not upload, please try again.", de: "Die Aufnahme wurde nicht hochgeladen, bitte erneut versuchen." }[lang]; t.disabled = false; return; }
-          const res = await post("/api/me/submit", { assignment_id: +id, text: ($(`[data-t="${id}"]`) || {}).value || "", audio_key });
+          const field = $(`[data-t="${id}"]`), text = field?.value || "";
+          const pendingKey = draftKey(id) + ":request";
+          let pending;
+          if (r.receipts) {
+            try { pending = JSON.parse(sessionStorage.getItem(pendingKey)); } catch {}
+            if (pending?.text !== text || recs[id]?.blob && recs[id].blob !== recs[id].postedBlob) pending = null;
+          }
+          let audio_key = pending?.audio || null;
+          try {
+            if (!pending && recs[id]) {
+              audio_key = await recs[id].upload();
+              if (recs[id].blob && !audio_key) throw new Error("upload incomplete");
+              recs[id].postedBlob = recs[id].blob;
+            }
+          } catch {
+            m.className = "msg err"; m.textContent = {ar:"التسجيل مترفعش، جرّب تاني.",en:"The recording did not upload. Try again.",de:"Die Aufnahme konnte nicht hochgeladen werden. Versuche es erneut."}[lang];
+            t.disabled = false;
+            return;
+          }
+          if (r.receipts && !pending) {
+            pending = { id:crypto.randomUUID(), text, audio:audio_key };
+            try { sessionStorage.setItem(pendingKey,JSON.stringify(pending)); } catch {}
+          }
+          let res;
+          try {
+            res = await post("/api/me/submit", { assignment_id:+id, text, audio_key, request_id:pending?.id });
+          } catch {
+            res = { error: {ar:"الاتصال اتقطع. مسودة الكتابة لسه موجودة.",en:"Connection lost. Your written draft is still here.",de:"Verbindung unterbrochen. Dein Textentwurf ist noch da."}[lang] };
+          }
           if (!res.ok) { m.className = "msg err"; m.textContent = res.error || "✗"; t.disabled = false; return; }
+          try {
+            sessionStorage.removeItem(pendingKey);
+            if (!field || field.value === text) sessionStorage.removeItem(draftKey(id));
+          } catch {}
+          if (!t.isConnected) return;
           if (res.points) m.textContent = X.gotPts(res.points);
-          setTimeout(() => views.hw(fsk).then(() => $(`#a${id}`)?.scrollIntoView({ behavior: "smooth" })), 600);
+          setTimeout(() => { if (t.isConnected) views.hw(fsk).then(() => $(`#a${id}`)?.scrollIntoView({ behavior: "smooth" })); }, 600);
         }
       };
     },
@@ -445,12 +501,24 @@
         en: { wk: (w) => `Week ${w}`, lock: (w) => `🔒 Opens for booking when week ${w} of the course is complete: every lesson at 80% or more and the required homework marked 80% or more.`, left: "Still needed:", go: "Go to the course", nolink: "The link appears once its week is complete." },
         de: { wk: (w) => `Woche ${w}`, lock: (w) => `🔒 Buchbar, sobald Woche ${w} des Kurses abgeschlossen ist: jede Lektion mit mindestens 80 % und die Pflicht-Hausaufgabe mit mindestens 80 % bewertet.`, left: "Noch offen:", go: "Zum Kurs", nolink: "Der Link erscheint, sobald die Woche abgeschlossen ist." } }[lang];
       const swk = (o) => o.cw ? ` <span class="pill">${SW.wk(o.cw)}</span>` : "";
-      const slock = (o) => o.cw && !o.cw_ok ? `<p class="small sesslock" style="margin:6px 0 0;color:#8A5A00">${esc(SW.lock(o.cw))}${(o.cw_miss || []).length ? `<br>${esc(SW.left)} ${o.cw_miss.slice(0, 4).map((x) => `<bdi lang="de">${esc(x.t)}</bdi>`).join(" · ")}` : ""} <button type="button" class="btn soft sm" data-go="learn">${SW.go}</button></p>` : "";
+      const slock = (o) => !o.cw && o.cw_ok === false ? `<p class="small sesslock">${{ar:"المدرّب لسه ما حدّدش الأسبوع للميعاد ده.",en:"Your trainer still needs to assign this session to a week.",de:"Für diesen Termin fehlt noch die Zuordnung zu einer Kurswoche."}[lang]}</p>` : o.cw && !o.cw_ok ? `<p class="small sesslock" style="margin:6px 0 0;color:#8A5A00">${esc(SW.lock(o.cw))}${(o.cw_miss || []).length ? `<br>${esc(SW.left)} ${o.cw_miss.slice(0, 4).map((x) => `<bdi lang="de">${esc(x.t)}</bdi>`).join(" · ")}` : ""} <button type="button" class="btn soft sm" data-go="learn">${SW.go}</button></p>` : "";
       if (!r.total && !r.mine.length) { V.innerHTML = top(X.sessTitle) + `<div class="card" id="sessNone"><p style="margin-top:0">${SX2.noPk}</p><a class="btn gold" href="#shop" data-go="shop">${SX2.up} →</a> <a class="btn soft" href="#msgs" data-go="msgs">${SX2.msg}</a></div>`; return; }
       V.innerHTML = top(X.sessTitle, `<span class="pill" id="sessCount">${X.sessUsed(used, r.total)}</span>`) + `<div class="card" id="sessInfo"><p class="mt0"><b>${X.sessUsed(used, r.total)}</b> · ${SX2.per(fd(r.start), fd(r.end))}</p><p class="muted" style="margin-bottom:0">${SX2.how}</p></div>` +
-        `<h3>${X.mine}</h3>${r.mine.map((m) => `<div class="slot"><div><b>${dt(m.starts_at)}</b> · ${m.minutes} min<br><span class="muted">${esc(m.title || "")}</span></div><div>${m.attended ? `<span class="st reviewed">${X.attended}</span>` : m.link ? `<a class="btn gold sm" href="${esc(m.link)}" target="_blank" rel="noopener">${X.join}</a>` : Date.parse(m.starts_at) > Date.now() ? `<button class="btn soft sm" data-cancel="${m.id}">${X.cancel}</button>` : ""}${m.cw && !m.cw_ok ? `<br><small class="muted">${esc(SW.nolink)}</small>` : ""}</div></div>`).join("") || `<p class="muted">${SX2.noMine}</p>`}
-        <h3>${X.openS}</h3>${openList.map((o) => `<div class="slot"><div><b>${dt(o.starts_at)}</b> · ${o.minutes} min ${o.level ? `<span class="pill de">${o.level}</span>` : ""}${swk(o)}<br><span class="muted">${esc(o.title || "")} · ${X.seats(o.capacity - o.booked)}</span>${slock(o)}</div><button class="btn navy sm" data-book="${o.id}" ${o.capacity - o.booked <= 0 || (o.cw && !o.cw_ok) ? `disabled aria-disabled="true"` : ""}>${X.book}</button></div>`).join("") || `<div class="card" id="sessEmpty" style="background:var(--gold-soft)"><p class="mt0">📅 ${SX2.noneOpen}</p><a class="btn navy sm" href="#msgs" data-go="msgs">✉ ${SX2.msg}</a></div>`}<div class="msg" id="sm"></div>`;
+        `<h3>${X.mine}</h3>${r.mine.map((m) => `<div class="slot"><div><b>${dt(m.starts_at)}</b> · ${m.minutes} min<br><span class="muted">${esc(m.title || "")}</span></div><div>${m.attended ? `<span class="st reviewed">${X.attended}</span>` : m.join_ready ? `<button type="button" class="btn gold sm" data-join="${m.id}">${X.join}</button>` : m.link ? `<a class="btn gold sm" href="${esc(m.link)}" target="_blank" rel="noopener">${X.join}</a>` : Date.parse(m.starts_at) > Date.now() ? `<button class="btn soft sm" data-cancel="${m.id}">${X.cancel}</button>` : ""}${m.cw && !m.cw_ok ? `<br><small class="muted">${esc(SW.nolink)}</small>` : ""}</div></div>`).join("") || `<p class="muted">${SX2.noMine}</p>`}
+        <h3>${X.openS}</h3>${openList.map((o) => `<div class="slot"><div><b>${dt(o.starts_at)}</b> · ${o.minutes} min ${o.level ? `<span class="pill de">${o.level}</span>` : ""}${swk(o)}<br><span class="muted">${esc(o.title || "")} · ${X.seats(o.capacity - o.booked)}</span>${slock(o)}</div><button class="btn navy sm" data-book="${o.id}" ${o.capacity - o.booked <= 0 || o.cw_ok === false ? `disabled aria-disabled="true"` : ""}>${X.book}</button></div>`).join("") || `<div class="card" id="sessEmpty" style="background:var(--gold-soft)"><p class="mt0">📅 ${SX2.noneOpen}</p><a class="btn navy sm" href="#msgs" data-go="msgs">✉ ${SX2.msg}</a></div>`}<div class="msg" id="sm"></div>`;
       V.onclick = async (e) => { const t = e.target.closest("button"); if (!t) return;
+        if (t.dataset.join) {
+          t.disabled = true;
+          try {
+            const res = await post("/api/me/sessions/join", { slot_id: +t.dataset.join });
+            if (res.ok && res.link) location.assign(res.link);
+            else throw new Error("join unavailable");
+          } catch {
+            const message = $("#sm");
+            if (message) message.textContent = {ar:"الدخول مش متاح دلوقتي.",en:"Joining is unavailable right now.",de:"Der Beitritt ist momentan nicht verfügbar."}[lang];
+          } finally { t.disabled = false; }
+          return;
+        }
         if (t.dataset.book || t.dataset.cancel) { const res = await post("/api/me/sessions", t.dataset.book ? { slot_id: +t.dataset.book } : { slot_id: +t.dataset.cancel, cancel: 1 }); if (!res.ok) { const m = $("#sm"); if (m) { m.className = "msg err"; m.textContent = res.error || "✗"; } } else views.sess(); } };
     },
     async msgs() {

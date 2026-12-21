@@ -36,7 +36,7 @@ grep -q '^GOOGLE_MOCK=' "$PLAT/.dev.vars" || echo 'GOOGLE_MOCK=1' >> "$PLAT/.dev
 grep -q '^COURSE_TEST_EXEMPT=' "$PLAT/.dev.vars" || echo 'COURSE_TEST_EXEMPT=1' >> "$PLAT/.dev.vars"
 [ -f "$SCALE/.dev.vars" ] || printf 'SECRET=local-only-secret-at-least-24-characters-long\nADMIN_PASSWORD=local-test-pass-123\nMAIN_URL=http://127.0.0.1:8788\nCANONICAL_HOST=\n' > "$SCALE/.dev.vars"
 log "database: schema + migrations"
-(cd "$PLAT" && for f in schema.sql migrations/*.sql; do $WR d1 execute dabei --local --file "$f" >>"$REPORT/logs/setup.log" 2>&1 || { echo "FAILED $f" >>"$REPORT/logs/setup.log"; }; done)
+python3 "$PLAT/tools/bootstrap_local.py" >>"$REPORT/logs/setup.log" 2>&1 || { log "Local D1 setup failed"; exit 1; }
 if [ "$BOOKS" = 1 ]; then
   # downloads from the live books are kept for 20 h in a private folder outside the repository (DABEI_KV_CACHE= to switch off)
   export DABEI_KV_CACHE="${DABEI_KV_CACHE-$HOME/.cache/dabei-kv}"

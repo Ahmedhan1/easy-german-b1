@@ -10,11 +10,15 @@
 const fs = require('fs'), path = require('path');
 const { sql } = require('./fixture');
 const L = process.env.BASE || 'http://127.0.0.1:8788', ADMIN_PW = process.env.ADMIN_PW || 'local-test-pass-123';
+const finalGrades = process.env.FINAL_GRADES_TEST === '1';
 let pass = 0, fail = 0; const ok = (name, cond, extra = '') => { cond ? pass++ : fail++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (extra ? ' — ' + extra : '')); };
 const J = (f) => JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'public', 'learn', f + '.json'), 'utf8'));
 const F = { grammar: J('grammar'), reading: J('reading'), listening: J('listening'), fun: J('fun'), exams: J('exams') };
+// Isolate rate limits for this local fixture, like the session tests.
+if (!['localhost','127.0.0.1'].includes(new URL(L).hostname)) throw new Error('Mastery fixture needs localhost');
+const fixtureIP = '192.0.2.' + (1 + Date.now() % 250);
 const cookieOf = (r) => (r.headers.get('set-cookie') || '').split(';')[0];
-const call = async (path_, body, cookie, method) => { const r = await fetch(L + path_, { method: method || (body ? 'POST' : 'GET'), headers: { 'content-type': 'application/json', ...(cookie ? { Cookie: cookie } : {}) }, body: body ? JSON.stringify(body) : undefined, redirect: 'manual' });
+const call = async (path_, body, cookie, method) => { const r = await fetch(L + path_, { method: method || (body ? 'POST' : 'GET'), headers: { 'content-type': 'application/json', 'CF-Connecting-IP':fixtureIP, ...(cookie ? { Cookie: cookie } : {}) }, body: body ? JSON.stringify(body) : undefined, redirect: 'manual' });
   let j = null; try { j = await r.json(); } catch {} return { s: r.status, j, r }; };
 // the questions of a lesson with their answers, read from the content files on disk (the browser never gets them)
 const arr = (q) => (q || []).map((x) => Array.isArray(x) ? { t: 'mc', q: x[0], o: x[1], a: x[2] } : x);
@@ -103,37 +107,126 @@ const QK = ['gram', 'voc', 'read', 'hear', 'fun', 'test'];
     } else ok('attempts: lesson 2 is a quiz lesson', false, it.k); }
 
   // ---- 5. the whole of week 1: every lesson, the homework (AI mark 79 → stays locked, resubmit 80 → open)
-  const passAll = async (w) => { const s = (await call('/api/me/course?lv=A1', null, S1)).j; for (const o of core(s, w)) if (QK.includes(o.k) && o.st !== 'pass') {
+  const passAll = async (w) => { const s = (await call('/api/me/course?lv=A1', null, S1)).j; for (const o of core(s, w)) if (QK.includes(o.k) && o.st !== 'pass' && (!finalGrades || !o.lock)) {
     const Q = o.k === 'voc' ? (await call(`/api/me/course/voc?lv=A1&id=${o.id}&lang=en`, null, S1)).j.items : keyOf('A1', o.k, o.id);
     const ans = o.k === 'voc' ? keyOf('A1', 'voc', o.id).map((q) => q.o[0]) : answers(Q, Q.length); const x = await check(S1, 'A1', o.k, o.id, ans); if (!x.j || !x.j.pass) return o.k + ':' + o.id + ' ' + x.s; } return ''; };
   const hwOf = async (w) => (await call('/api/me/assignments', null, S1)).j.items.filter((a) => a.week === w && a.required);
   // the homework lessons open in their place in the week: hand in each as soon as it is open, then the lessons after it
-  for (let round = 0; round < 6; round++) { const e = await passAll(1); if (e) { ok('week 1: every graded lesson passes', false, e); break; }
-    for (const a of await hwOf(1)) if (!a.lock && !a.submission) await call('/api/me/submit', { assignment_id: a.id, text: 'Ich heiße Mona. Ich komme aus Kairo und lerne Deutsch. [mock-score:79]', lang: 'en' }, S1); }
+  if (finalGrades) {
+    for (let round = 0; round < 6; round++) {
+      const error = await passAll(1);
+      if (error) throw new Error(error);
+      const hw = await hwOf(1);
+      for (const a of hw.filter(a => !a.lock && !a.submission)) {
+        const send = (score) => call('/api/me/submit', { assignment_id: a.id, text: 'Ich lerne Deutsch in Kairo und übe jeden Tag. [mock-score:' + score + ']', lang:'en' }, S1);
+        const submitted = await send(95);
+        ok('required submission recorded', submitted.j.ok);
+        const pending = (await hwOf(1)).find(x => x.id === a.id);
+        const course = (await call('/api/me/course?lv=A1', null, S1)).j;
+        const list = core(course, 1), next = list[list.findIndex(x => x.asg === a.id) + 1];
+        ok('AI 95 stays pending and blocks the next required step and week', pending.mark.st === 'wait' && (!next || next.st === 'pass' || next.lock) && !course.weeks[1].open);
+        if (list.some(x => x.asg === a.id) && process.env.SHOTS) {
+          const { chromium } = require('playwright');
+          const { openTab } = require('./_nav');
+          const b = await chromium.launch();
+          try {
+            const page = await b.newPage({ viewport:{ width:390, height:844 }, isMobile:true, hasTouch:true, locale:'en' });
+            const eq = S1.indexOf('=');
+            await page.context().addCookies([{ name:S1.slice(0,eq), value:S1.slice(eq+1), url:L }]);
+            await page.addInitScript(() => localStorage.setItem('dd_lang','en'));
+            await page.goto(L+'/app/');
+            await openTab(page,'learn');
+            await page.locator("#cw1").evaluate(el => { el.open = true; });
+            const waiting = page.locator('#cw1 .cst').filter({hasText:/waiting|review|مستني|wartet/i}).first();
+            await waiting.waitFor();
+            await waiting.scrollIntoViewIfNeeded();
+            ok('mobile roadmap shows pending review without horizontal scrolling', await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+            await page.screenshot({path:process.env.SHOTS+'/mastery-pending-en.png'});
+          } finally { await b.close(); }
+        }
+        const sub = pending.submission.id;
+        const grade = (await call('/api/admin/queue', { id:sub, grade:79, feedback:'Bitte noch einmal.' }, TR)).j;
+        ok('final grade 79 stays below threshold', grade.ok && (await hwOf(1)).find(x => x.id === a.id).mark.st === 'low');
+        const corrected = (await call('/api/admin/queue', { id:sub, grade:80, feedback:'Gut gemacht.' }, TR)).j;
+        ok('final grade 80 passes the requirement', corrected.ok && (await hwOf(1)).find(x => x.id === a.id).mark.st === 'pass');
+      }
+    }
+    const required = await hwOf(1);
+    const last = required.at(-1);
+    await call('/api/admin/queue', { id:last.submission.id, grade:79, feedback:'Bitte noch einmal.' }, TR);
+  } else {
+    for (let round = 0; round < 6; round++) { const e = await passAll(1); if (e) { ok('week 1: every graded lesson passes', false, e); break; }
+      for (const a of await hwOf(1)) if (!a.lock && !a.submission) await call('/api/me/submit', { assignment_id: a.id, text: 'Ich heiße Mona. Ich komme aus Kairo und lerne Deutsch. [mock-score:79]', lang: 'en' }, S1); }
+  }
   S = (await call('/api/me/course?lv=A1', null, S1)).j;
   ok('week 1: every graded lesson is passed', core(S, 1).filter((o) => QK.includes(o.k)).every((o) => o.st === 'pass'), core(S, 1).filter((o) => o.st !== 'pass').map((o) => o.k + o.st).join(','));
-  ok('homework with AI mark 79 % does not complete the week: week 2 stays locked', !S.weeks[1].open && S.weeks[0].miss.length && S.weeks[0].miss.every((m) => m.st === 'low' && m.g === 79), JSON.stringify(S.weeks[0].miss));
+  ok('homework mark 79 % does not complete the week: week 2 stays locked', !S.weeks[1].open && S.weeks[0].miss.length && S.weeks[0].miss.every((m) => m.st === 'low' && m.g === 79), JSON.stringify(S.weeks[0].miss));
   ok('the student sees why: the course waits / names the homework to improve', !!(S.next && S.next.st === 'low') || !!S.waiting, JSON.stringify(S.next || S.waiting));
   { const sess = (await call('/api/me/sessions', null, S1)).j; ok('sessions: before week 1 is complete the next session (week 1) is not bookable', sess.ok && sess.total === 3, JSON.stringify(sess).slice(0, 80)); }
   // a session for the student's level (no own week: the student's first session = week 1) and one for week 2
   const day = (d) => new Date(Date.now() + d * 864e5).toISOString().slice(0, 10) + 'T17:00:00.000Z';
-  await call('/api/admin/sessions', { starts: [day(3)], level: 'A1', title: 'A1 Sprechen ' + tag, capacity: 4, link: 'https://meet.example.com/a1-' + tag, minutes: 45 }, A);
+  await call('/api/admin/sessions', { starts: [day(3)], level: 'A1', ...(finalGrades ? {week:1} : {}), title: 'A1 Sprechen ' + tag, capacity: 4, link: 'https://meet.example.com/a1-' + tag, minutes: 45 }, A);
   await call('/api/admin/sessions', { starts: [day(4)], level: 'A1', week: 2, title: 'A1 Woche 2 ' + tag, capacity: 4, link: 'https://meet.example.com/a1w2-' + tag, minutes: 45 }, A);
   let sess = (await call('/api/me/sessions', null, S1)).j; const s1 = sess.open.find((o) => o.title === 'A1 Sprechen ' + tag), s2 = sess.open.find((o) => o.title === 'A1 Woche 2 ' + tag);
   ok('sessions: each one shows its course week (1 = next session, 2 = set by the team) and is closed', s1 && s1.cw === 1 && s1.cw_ok === false && s2 && s2.cw === 2 && s2.cw_ok === false, JSON.stringify([s1 && [s1.cw, s1.cw_ok], s2 && [s2.cw, s2.cw_ok]]));
   r = await call('/api/me/sessions', { slot_id: s1.id, lang: 'en' }, S1);
   ok('API: booking the week-1 session before week 1 is complete is refused (403) with the reason', r.s === 403 && /week 1/.test(r.j.error || '') && r.j.need && r.j.need.w === 1, r.s + ' ' + (r.j && r.j.error));
   // resubmission after a low mark: the newest hand-in counts
-  for (const a of await hwOf(1)) await call('/api/me/submit', { assignment_id: a.id, text: 'Ich heiße Mona. Ich komme aus Kairo, ich bin 25 und lerne Deutsch. [mock-score:80]', lang: 'en' }, S1);
-  S = (await call('/api/me/course?lv=A1', null, S1)).j;
-  ok('failed homework handed in again: AI mark exactly 80 % completes week 1 (provisional)', S.weeks[0].done && S.weeks[1].open && core(S, 1).filter((o) => o.asg).every((o) => o.st === 'pass' && o.by === 'ai' && o.g === 80), JSON.stringify(S.weeks[0].miss));
+  if (finalGrades) {
+    const last = (await hwOf(1)).at(-1);
+    await call('/api/admin/queue', { id:last.submission.id, grade:80, feedback:'Gut gemacht.' }, TR);
+    S = (await call('/api/me/course?lv=A1', null, S1)).j;
+    ok('all final grades at 80 unlock week 2', S.weeks[0].done && S.weeks[1].open);
+  } else {
+    for (const a of await hwOf(1)) await call('/api/me/submit', { assignment_id: a.id, text: 'Ich heiße Mona. Ich komme aus Kairo, ich bin 25 und lerne Deutsch. [mock-score:80]', lang: 'en' }, S1);
+    S = (await call('/api/me/course?lv=A1', null, S1)).j;
+    ok('failed homework handed in again: AI mark exactly 80 % completes week 1 (provisional)', S.weeks[0].done && S.weeks[1].open && core(S, 1).filter((o) => o.asg).every((o) => o.st === 'pass' && o.by === 'ai' && o.g === 80), JSON.stringify(S.weeks[0].miss));
+  }
   ok('week 2 opens automatically: its first lesson is open, «continue» points to it', !core(S, 2)[0].lock && S.next && S.next.w === 2);
   sess = (await call('/api/me/sessions', null, S1)).j;
   ok('sessions: the week-1 session is now bookable, the week-2 one still closed', sess.open.find((o) => o.id === s1.id).cw_ok === true && sess.open.find((o) => o.id === s2.id).cw_ok === false);
   r = await call('/api/me/sessions', { slot_id: s2.id, lang: 'en' }, S1);
   ok('API: the week-2 session cannot be booked yet (403)', r.s === 403, r.s + '');
-  r = await call('/api/me/sessions', { slot_id: s1.id, lang: 'en' }, S1);
-  ok('API: the week-1 session is booked', r.j && r.j.ok, JSON.stringify(r.j));
+  if (finalGrades) {
+    const unboundTitle = 'No week ' + tag;
+    await call('/api/admin/sessions', { starts:[day(6)],level:'A1',title:unboundTitle,capacity:4,link:'https://meet.example.com/unbound',minutes:45 }, A);
+    const unbound = (await call('/api/me/sessions',null,S1)).j.open.find(x => x.title === unboundTitle);
+    ok('unassigned week is unavailable after mastery', unbound && !unbound.cw_ok && (await call('/api/me/sessions',{slot_id:unbound.id},S1)).s === 403);
+    const result = await Promise.all([1,2].map(() => call('/api/me/sessions',{slot_id:s1.id},S1)));
+    ok('concurrent duplicate claims reserve exactly one seat', result.filter(x => x.j.ok).length === 1 &&
+      sql(`SELECT booked FROM slots WHERE id = ${s1.id}`)[0].booked === 1);
+    ok('join requires its time window', (await call('/api/me/sessions/join',{slot_id:s1.id},S1)).s === 409);
+    const starts = new Date(Date.now() + 30*60000).toISOString();
+    sql(`UPDATE slots SET starts_at = '${starts}' WHERE id = ${s1.id}`);
+    const listed = (await call('/api/me/sessions',null,S1)).j.mine.find(x => x.id === s1.id);
+    ok('course session omits meeting address from list and home', listed.link === null && listed.join_ready && (await call('/api/me',null,S1)).j.next_session.link === null);
+    const joined = await call('/api/me/sessions/join',{slot_id:s1.id},S1);
+    ok('booked learner can join through a fresh check', joined.j.ok && joined.j.link === 'https://meet.example.com/a1-' + tag && joined.r.headers.get('cache-control') === 'private, no-store');
+    ok('signed-out join is denied', (await call('/api/me/sessions/join',{slot_id:s1.id})).s === 401);
+    if (process.env.SHOTS) {
+      const { chromium } = require('playwright');
+      const { openTab } = require('./_nav');
+      const b = await chromium.launch();
+      try {
+        const page = await b.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
+        const eq = S1.indexOf('=');
+        await page.context().addCookies([{name:S1.slice(0,eq),value:S1.slice(eq+1),url:L}]);
+        await page.route('https://meet.example.com/**', r => r.fulfill({body:'Fixture meeting'}));
+        await page.goto(L+'/app/');
+        await openTab(page,'sess');
+        const joinBtn = page.locator('[data-join="'+s1.id+'"]');
+        await joinBtn.waitFor();
+        await joinBtn.scrollIntoViewIfNeeded();
+        ok('mobile sessions fit viewport and require a Join button', await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+        await page.screenshot({path:process.env.SHOTS+'/session-join-mobile.png'});
+        await Promise.all([page.waitForURL('https://meet.example.com/a1-'+tag),joinBtn.click()]);
+        ok('mobile Join opened the simulated meeting after authorization', await page.locator('body').innerText()==='Fixture meeting');
+      } finally { await b.close(); }
+    }
+  } else {
+    r = await call('/api/me/sessions', { slot_id: s1.id, lang: 'en' }, S1);
+    ok('API: the week-1 session is booked', r.j && r.j.ok, JSON.stringify(r.j));
+  }
   // ---- 6. the trainer's grade replaces the AI mark: 79 locks again, «redo» locks, 80 opens
   const subs = sql(`SELECT s.id, a.week FROM submissions s JOIN assignments a ON a.id = s.assignment_id WHERE s.user_id = ${uid} AND a.week = 1 AND a.required = 1 ORDER BY s.id DESC`);
   const lastSub = subs[0].id;
@@ -143,6 +236,7 @@ const QK = ['gram', 'voc', 'read', 'hear', 'fun', 'test'];
   ok('trainer grade 79 % closes week 2 again; the passed lessons of week 1 stay open', !S.weeks[1].open && core(S, 1).filter((o) => QK.includes(o.k)).every((o) => o.st === 'pass' && !o.lock) && S.weeks[0].miss.some((m) => m.st === 'low' && m.g === 79));
   sess = (await call('/api/me/sessions', null, S1)).j; const mine1 = sess.mine.find((m) => m.id === s1.id);
   ok('the booked week-1 session hides its link while week 1 is not complete', mine1 && mine1.cw === 1 && mine1.cw_ok === false && mine1.link === null);
+  if (finalGrades) ok('a regrade blocks fresh entry for a booked student', (await call('/api/me/sessions/join',{slot_id:s1.id},S1)).s === 403);
   r = await call('/api/admin/queue', { id: lastSub, grade: 80, feedback: 'Gut!' }, TR);
   S = (await call('/api/me/course?lv=A1', null, S1)).j;
   ok('trainer grade exactly 80 % completes week 1 again', S.weeks[0].done && S.weeks[1].open && core(S, 1).filter((o) => o.asg).some((o) => o.by === 'trainer' && o.g === 80));
@@ -152,7 +246,12 @@ const QK = ['gram', 'voc', 'read', 'hear', 'fun', 'test'];
   const redoA = (await hwOf(1)).find((a) => a.mark && a.mark.st === 'redo');
   r = await call('/api/me/submit', { assignment_id: redoA.id, text: 'Ich heiße Mona. Ich komme aus Kairo und lerne jeden Tag Deutsch. [mock-score:88]', lang: 'en' }, S1);
   S = (await call('/api/me/course?lv=A1', null, S1)).j;
-  ok('the corrected version (AI 88 %) opens week 2 again until the trainer grades it', r.j.ok && S.weeks[0].done && S.weeks[1].open);
+  if (finalGrades) {
+    ok('resubmission with AI 88 remains pending', r.j.ok && !S.weeks[0].done && !S.weeks[1].open && S.weeks[0].miss.some(m => m.st === 'wait'));
+    const latest = (await hwOf(1)).find(a => a.id === redoA.id);
+    await call('/api/admin/queue', { id:latest.submission.id, grade:80, feedback:'Gut gemacht.' }, TR);
+    S = (await call('/api/me/course?lv=A1', null, S1)).j;
+  } else ok('the corrected version (AI 88 %) opens week 2 again until the trainer grades it', r.j.ok && S.weeks[0].done && S.weeks[1].open);
 
   // ---- 7. another device: a new login sees exactly the same course
   const S2c = cookieOf((await call('/api/auth/login', { login: email, password: 'secret123' })).r);

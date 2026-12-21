@@ -12,7 +12,7 @@
 
 <link rel="stylesheet" href="/assets/fonts/main.css?v=38d8c3efeb">
 <script src="/assets/i18n.js?v=08712f50e8"></script>
-<link rel="stylesheet" href="/assets/site.css?v=58016d215f">
+<link rel="stylesheet" href="/assets/site.css?v=05ca295ec2">
 <style>
 body{background:#EEF1F7}.side{position:fixed;inset-block:0;inset-inline-start:0;width:240px;background:var(--deep);color:#fff;padding:18px 12px;overflow:auto}.side img{height:38px;margin:0 6px 18px}
 .side button{display:flex;gap:10px;align-items:center;width:100%;text-align:start;font:500 15px var(--f);background:none;border:0;color:#AEB8D0;padding:10px 12px;border-radius:10px;cursor:pointer;margin-bottom:2px}.side button.on,.side button:hover{background:rgba(255,255,255,.08);color:#fff}.side .cnt{margin-inline-start:auto;background:var(--red);color:#fff;border-radius:999px;padding:0 8px;font-size:12px}.side .cnt:empty{display:none}.side .sideLink{display:flex;gap:10px;align-items:center;font:500 15px var(--f);color:#AEB8D0;padding:10px 12px;border-radius:10px;text-decoration:none}.side .sideLink:hover{background:rgba(255,255,255,.08);color:#fff}
@@ -49,8 +49,8 @@ table.t{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;o
     <button data-admin data-v="reading">📰 القراءة اليومية</button><button data-admin data-v="videos">🎬 فيديوهات القواعد</button><button data-admin data-v="settings">⚙️ نصوص وإعدادات الموقع</button><button data-admin data-v="ai">🤖 التصحيح الفوري (إعدادات)</button><button data-admin data-v="signature">✍️ التوقيع على الشهادات</button><button data-admin data-v="account">🔐 الحساب</button><button type="button" id="pvGo">👀 عرض المنصة كطالب</button><a class="sideLink" href="/" target="_blank" rel="noopener">↗ فتح الموقع</a></aside>
   <main class="mainA" id="view"></main>
 </div>
-<script src="/assets/site.js?v=eed8f390d3"></script>
-<script src="reading.js?v=f6879209e6"></script>
+<script src="/assets/site.js?v=fd776f4d01"></script>
+<script src="reading.js?v=909050994e"></script>
 <script>
 (() => {
   const { $, $$, esc, wa } = DD;
@@ -71,13 +71,17 @@ const emailHtml = (e) => esc(e || "").replace(/([@.])/g, "<wbr>$1").replace(/-/g
     const X = (v) => String(v ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, "");
     const col = (i) => { let s = ""; i++; while (i) { const m = (i - 1) % 26; s = String.fromCharCode(65 + m) + s; i = Math.floor((i - 1) / 26); } return s; };
     const data = rows.map((r, y) => `<row r="${y + 1}">${r.map((v, x) => typeof v === "number" ? `<c r="${col(x)}${y + 1}"${y === 0 ? ' s="1"' : ""}><v>${v}</v></c>` : `<c r="${col(x)}${y + 1}" t="inlineStr"${y === 0 ? ' s="1"' : ""}><is><t xml:space="preserve">${X(v)}</t></is></c>`).join("")}</row>`).join("");
+    const widths = rows[0].map((_, x) => {
+      const width = Math.min(40, Math.max(10, ...rows.slice(0,201).map(r => String(r[x] ?? "").length + 3)));
+      return `<col min="${x+1}" max="${x+1}" width="${width}" customWidth="1"/>`;
+    }).join("");
     const files = {
       "[Content_Types].xml": '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>',
       "_rels/.rels": '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>',
       "xl/workbook.xml": `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="${X(sheet)}" sheetId="1" r:id="rId1"/></sheets></workbook>`,
       "xl/_rels/workbook.xml.rels": '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>',
       "xl/styles.xml": '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="2"><xf/><xf fontId="1" applyFont="1"/></cellXfs></styleSheet>',
-      "xl/worksheets/sheet1.xml": `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView rightToLeft="1" workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><sheetData>${data}</sheetData><autoFilter ref="A1:${col(rows[0].length - 1)}${rows.length}"/></worksheet>`,
+      "xl/worksheets/sheet1.xml": `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView rightToLeft="1" workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>${widths}</cols><sheetData>${data}</sheetData><autoFilter ref="A1:${col(rows[0].length - 1)}${rows.length}"/></worksheet>`,
     };
     const enc = new TextEncoder(), crcT = Array.from({ length: 256 }, (_, n) => { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; return c >>> 0; });
     const crc = (b) => { let c = 0xFFFFFFFF; for (const x of b) c = crcT[(c ^ x) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
@@ -141,7 +145,6 @@ const emailHtml = (e) => esc(e || "").replace(/([@.])/g, "<wbr>$1").replace(/-/g
   const langbar = (redraw) => { const el = document.createElement("div"); el.className = "langbar"; el.innerHTML = `<span class="small muted">لغة المحتوى:</span>${[["ar", "العربية"], ["en", "English"], ["de", "Deutsch"]].map(([k, n]) => `<button data-cl="${k}" class="${CL === k ? "on" : ""}">${n}</button>`).join("")}`; el.onclick = (e) => { const b = e.target.closest("[data-cl]"); if (b) { redraw(true); CL = b.dataset.cl; redraw(); } }; return el; };
   const V = $("#view");
   async function exportXlsx(L) {
-    if (!window.XLSX) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"; s.integrity = "sha512-r22gChDnGvBylk90+2e/ycr3RVrDi8DIOkIGNhJlKfuyQM4tIRAI062MaV8sfjQKYVGjOBaZBOA87z+IhZE9DA=="; s.crossOrigin = "anonymous"; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
     const st = { new: "جديد", contacted: "اتكلمنا معاه", won: "اشترك", lost: "مش مهتم" };
     const rows = L.map((l) => { const sc = l.scores || {}, f = l.final || {}, p = f.points || {};
       return { "التاريخ": (l.created || "").slice(0, 16).replace("T", " "), "الاسم الأول": l.first_name || "", "اسم العائلة": l.last_name || "", "الاسم": l.name || "", "واتساب": l.phone || "", "لينك واتساب": l.phone ? "https://wa.me/" + String(l.phone).replace(/\D/g, "").replace(/^0/, "20") : "",
@@ -149,11 +152,15 @@ const emailHtml = (e) => esc(e || "").replace(/([@.])/g, "<wbr>$1").replace(/-/g
         "التقدير الآلي": sc.label || l.level || "", "Grammatik %": sc.Grammatik ?? "", "Lesen %": sc.Lesen ?? "", "Hören %": sc["Hören"] ?? "", "Schreiben (AI)": l.ai?.writing?.score ?? "", "Sprechen (AI)": l.ai?.speaking ? Math.round((l.ai.speaking.fluency + l.ai.speaking.grammar + l.ai.speaking.vocabulary + l.ai.speaking.task) / 4) : "",
         "المستوى المعتمد": f.level || "", "يبدأ من": f.start || sc.start || "", "Hören /25": p["Hören"] ?? "", "Lesen /25": p.Lesen ?? "", "Schreiben /25": p.Schreiben ?? "", "Sprechen /25": p.Sprechen ?? "", "المجموع /100": f.total ?? "",
         "المراجعة": l.review === "released" ? "اتعتمد" : "مستني", "المتابعة": st[l.status] || l.status || "", "الباقة المقترحة": l.package || "", "رقم الشهادة": l.cert_id || "", "ملاحظات": l.note || "" }; });
-    const ws = XLSX.utils.json_to_sheet(rows); const keys = Object.keys(rows[0] || { a: 1 });
-    ws["!cols"] = keys.map((k) => ({ wch: Math.min(40, Math.max(k.length + 2, ...rows.map((r) => String(r[k] ?? "").length).slice(0, 200).concat([8]))) }));
-    ws["!autofilter"] = { ref: XLSX.utils.encode_range({ s: { r: 0, c: 0 }, e: { r: rows.length, c: keys.length - 1 } }) };
-    const wb = XLSX.utils.book_new(); wb.Workbook = { Views: [{ RTL: true }] }; XLSX.utils.book_append_sheet(wb, ws, "اختبار المستوى");
-    XLSX.writeFile(wb, `dabei-deutsch-placement-${new Date().toISOString().slice(0, 10)}.xlsx`);
+    const keys = Object.keys(rows[0] || {});
+    if (!keys.length) return;
+    const blob = xlsxBlob([keys, ...rows.map(r => keys.map(k => r[k]))], "اختبار المستوى");
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `dabei-deutsch-placement-${new Date().toISOString().slice(0, 10)}.xlsx`;
+    document.body.append(a);
+    a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
   }
   const views = {
     async overview() {

@@ -61,6 +61,17 @@
       return `<article class="game"><div class="art" style="background-image:url('${g.art}')"></div><div class="bd"><h3>${esc(L(g.title))}</h3><p>${esc(L(g.x))}</p><div class="act" style="flex-direction:column;align-items:stretch">${chs}${g.id === "last60" && window.LIFE && (A.staff || rel.some((c) => c !== "c1")) ? `<button class="abtn" data-l60${mine ? "" : " disabled"}>${esc(T.more60)} ▸</button>` : ""}</div></div></article>`;
     }).join("");
     M.innerHTML = `<div class="ahero"><h1>${T.hub}</h1><p>${T.hubX}</p></div>${stats}${note}<div class="games">${cards}</div>`;
+    const skills = {
+      ar: ["الاستماع واتخاذ القرار", "تحليل الشهادات", "محادثات الحياة اليومية", "٦ أحياء · ٧٢ كلمة · أدوات التعريف"],
+      en: ["Listening & decisions", "Evaluating testimony", "Everyday conversations", "6 districts · 72 words · German articles"],
+      de: ["Hören und entscheiden", "Aussagen prüfen", "Alltagsgespräche", "6 Viertel · 72 Wörter · Artikel"]
+    }[lang];
+    $$(".game .art").forEach((art, i) => {
+      const skill = document.createElement("b");
+      skill.textContent = skills[i];
+      art.append(skill);
+    });
+    if (A.staff) M.insertAdjacentHTML("beforeend", `<section class="courier"><div><b lang="de">Kiez-Kurier</b>${skills[3]}</div><a class="abtn" href="/arcade/kurier/">${T.play} ▸</a></section>`);
     const tb = $("#trial"); if (tb) tb.onclick = async () => { tb.disabled = true; const r = await api("/api/me/arcade/trial", {}).catch(() => ({})); if (!r.ok) toast(r.error === "used" ? T.trialUsed : T.err, true); hub(); };
     $$("[data-play]").forEach((b) => (b.onclick = () => startRun(b.dataset.play, b.dataset.run, b)));
     const lb = $("[data-lod]"); if (lb) lb.onclick = () => window.LOD.home(M, hub);
@@ -173,10 +184,14 @@
       box.innerHTML = `<div class="who${you ? " you" : ""}"><span class="av"${av} aria-hidden="true"></span><span><b>${esc(nm)}</b> <small>${esc(role)}</small></span>${au ? `<button class="ib rp" type="button" aria-label="${T.replay}">↺</button>` : ""}</div>
         <p class="cap${Ln.who === "pa" ? " pa" : ""}" lang="de">${mark(x.de)}</p><p class="tr" lang="${tl}" ${P.tr ? "" : "hidden"}>${esc(x[tl] || x.en)}</p>${opts.after || (you && opts.auto ? "" : `<div class="next"><button class="abtn sm" id="nx">${T.nextB} →</button></div>`)}`;
       return new Promise((res) => {
-        let done = false; const fin = () => { if (done) return; done = true; advance = null; voice.onended = null; res(); };
+        let done = false; const fin = () => { if (done) return; done = true; advance = null; voice.onended = voice.onerror = null; res(); };
         const rp = $(".rp", box); if (rp) rp.onclick = () => { voice.currentTime = 0; voice.play().catch(() => {}); };
         const nx = $("#nx", box); if (nx) { nx.onclick = () => { voice.pause(); fin(); }; advance = nx.onclick; }
-        if (au) { voice.src = base + au.file; setVol(); voice.play().catch(() => {}); if (opts.auto) voice.onended = () => setTimeout(fin, 350); }
+        if (au) { voice.src = base + au.file; setVol(); if (opts.auto) {
+          voice.onended = () => setTimeout(fin, 350);
+          voice.onerror = () => setTimeout(fin, 2400);
+        }
+        voice.play().catch(() => { if (opts.auto) setTimeout(fin, 2400); }); }
         else if (opts.auto) setTimeout(fin, 1400);
         if (opts.after) fin();
       });
@@ -276,6 +291,7 @@
           <div class="sum"><div class="st"><span>${T.time}</span><b>${mins} ${T.min}</b></div><div class="st"><span>${T.tries}</span><b>${S.tries}</b></div><div class="st"><span>${T.hints}</span><b>${S.hints}</b></div><div class="st"><span>${T.clueN}</span><b>${seen} / ${CL.length}</b></div></div>
           <h3>${T.phrases}</h3><ul>${D.phrases.map((p) => `<li lang="de"><b>${esc(p)}</b></li>`).join("")}</ul><h3>${T.words}</h3><ul>${words}</ul>
           <div class="note"><h2>${T.nextC}: <span lang="de">${esc(D.next.de)}</span></h2><p>${esc(L(D.next))} · ${T.soonC}</p></div>${(C.credits || []).length ? `<details class="cred"><summary>${T.credL}</summary><ul lang="de">${C.credits.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></details>` : ""}</div>`);
+        window.arcadeRecall($(".deb", o), G);
         $("[data-x]", o).textContent = T.toHub; o.addEventListener("closed", close); setTimeout(() => FX("win", $("h2", o)), 300);
       },
     };

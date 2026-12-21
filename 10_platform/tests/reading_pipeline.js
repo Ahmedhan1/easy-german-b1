@@ -46,6 +46,14 @@ const FACTS = (w) => [`In ${w} gibt es seit Montag neue Fahrräder.`, 'Die Stadt
     ok('a trainer logs in, but cannot read, add briefs to or run the reading pipeline', !!TR && trs.every((s) => s === 403), trs.join(','));
     const add = (topic, cat, facts, extra = {}) => call('/api/admin/reading', { action: 'brief', lv: 'A1', topic, cat, facts, src: SRC, ...extra }, A);
     ok('a brief without a source licence is refused', (await add('Ohne Quelle ' + tag, 'Umwelt', FACTS('Ulm'), { src: { name: 'x', url: 'https://x.example' } })).s === 400);
+    for (const [label, fields] of [
+      ['publisher home page', {url:'https://de.wikinews.org/'}],
+      ['unapproved publisher', {url:'https://example.com/wiki/Artikel'}],
+      ['wrong licence', {lic:'CC BY-SA 4.0'}],
+      ['wrong licence URL', {lic_url:'https://creativecommons.org/licenses/by-sa/4.0/'}],
+    ]) {
+      ok('a brief is refused for ' + label, (await add('Quelle ' + tag, 'Umwelt', FACTS('Ulm'), {src:{...SRC,...fields}})).s === 400);
+    }
     ok('a brief with too few facts is refused', (await add('Zu kurz ' + tag, 'Umwelt', 'Ein Satz. Noch ein Satz.')).s === 400);
     const B1 = (await add(`Leihräder für Ulm ${tag}`, 'Umwelt', FACTS('Ulm'))).j.id;
     const B2 = (await add(`Gärten auf Dächern ${tag}`, 'Umwelt', FACTS('Kiel'))).j.id;   // same category as B1: waits for variety
@@ -133,7 +141,7 @@ const FACTS = (w) => [`In ${w} gibt es seit Montag neue Fahrräder.`, 'Die Stadt
       ok(`${tagV}: publish from the editor`, sql(`SELECT status FROM reading_articles WHERE id = ${row && row.id}`)[0].status === 'published');
       await P.click('[data-rt="briefs"]'); await P.waitForSelector('#rbRun');
       await P.click('details.card summary'); await P.fill('#rbT', `Neue Brücke ${tag} ${tagV}`); await P.fill('#rbF', FACTS('Görlitz'));
-      await P.fill('#rsN', 'Wikinews'); await P.fill('#rsU', 'https://de.wikinews.org/'); await P.fill('#rsL', 'CC BY 2.5');
+      await P.fill('#rsN', 'Wikinews'); await P.fill('#rsU', SRC.url); await P.fill('#rsL', 'CC BY 2.5');
       await P.click('#rbAdd'); await P.waitForTimeout(900);
       ok(`${tagV}: a brief is added from the form`, sql(`SELECT COUNT(*) n FROM reading_briefs WHERE topic = 'Neue Brücke ${tag} ${tagV}'`)[0].n === 1);
       await P.click('#rbRun'); await P.waitForFunction(() => /اتعمل \d/.test(document.querySelector('#rbM').textContent), null, { timeout: 15000 }).catch(() => {});

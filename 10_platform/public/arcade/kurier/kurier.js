@@ -26,6 +26,50 @@
   const load = () => { try { return { stars: {}, best: {}, bottles: 0, bikes: ["gelb"], bike: "gelb", sound: true, music: true, trans: true, ...JSON.parse(localStorage.getItem(SK) || "{}") }; } catch { return { stars: {}, best: {}, bottles: 0, bikes: ["gelb"], bike: "gelb", sound: true, music: true, trans: true }; } };
   let P = load(); const save = () => { try { localStorage.setItem(SK, JSON.stringify(P)); } catch {} };
 
+  // A separate practice queue cannot unlock a district or change the leaderboards.
+  const practice = {
+    ar: ["ورشة التصليح", "اختار أداة التعريف. كل كلمة محتاجة إجابتين صح عشان تخرج من المراجعة.", "تمام! خلصت المراجعة.", "التالي", "راجع الكلمات"],
+    de: ["Werkstatt", "Wähle den Artikel. Zwei richtige Antworten pro Wort schließen die Wiederholung ab.", "Alle Wörter geschafft!", "Weiter", "Wörter üben"],
+    en: ["Repair shop", "Pick the article. Get a word right twice to remove it from review.", "All words repaired!", "Next", "Review words"]
+  }[lang];
+  const cardKey = w => w[0] + " " + w[1];
+  P.repair = P.repair || {};
+  const pending = () => D.d.flatMap(d => d.w).filter(w => P.repair[cardKey(w)]);
+  function workshop() {
+    const queue = pending();
+    const draw = () => {
+      const w = queue.shift();
+      if (!w) {
+        show(`<section class="kcard"><h1>${practice[2]}</h1><button type="button" class="kbtn" id="leaveShop">${T.back}</button></section>`);
+        M.onclick = e => { if (e.target.closest("#leaveShop")) map(); };
+        return;
+      }
+      show(`<section class="kcard workshop"><h1>${practice[0]}</h1><p>${practice[1]}</p>
+        <p class="kmut" dir="ltr">${2-P.repair[cardKey(w)]} / 2</p>
+        <h2 lang="de" dir="ltr">___ ${esc(w[1])}</h2><p>${esc(tr(w))}</p>
+        <div class="kact" dir="ltr">${ART.map(a=>`<button class="kbtn" data-article="${a}" style="background:${COLD[a]};color:white">${a}</button>`).join("")}</div>
+        <p id="repairHint" role="status"></p>
+        <div class="kact"><button class="kbtn ghost" id="leaveShop">${T.back}</button><button class="kbtn" id="repairNext" hidden>${practice[3]} →</button></div></section>`);
+      let answered = false;
+      M.onclick = e => {
+        if (e.target.closest("#leaveShop")) return map();
+        if (e.target.closest("#repairNext")) return draw();
+        const b = e.target.closest("[data-article]");
+        if (!b || answered) return;
+        answered = true;
+        const key = cardKey(w), good = b.dataset.article === w[0];
+        if (good && --P.repair[key] === 0) delete P.repair[key];
+        else { if (!good) P.repair[key] = 2; queue.push(w); }
+        save();
+        M.querySelectorAll("[data-article]").forEach(el => el.disabled = true);
+        $("#repairHint").textContent = (good ? "✓ " : "✗ ") + key;
+        AU.sfx(good ? "ok" : "bad"); say(w[0], w[1]);
+        $("#repairNext").hidden = false; $("#repairNext").focus();
+      };
+    };
+    draw();
+  }
+
   // ---------------------------------------------------------------- sound: everything synthesised
   const AU = (() => {
     let ac = null, master = null, mus = null, seq = null, step = 0, tempo = 112;
@@ -74,13 +118,14 @@
     stop(); AU.music(false);
     const nodes = D.d.map((d, i) => { const open = unlocked(i), st = P.stars[d.id] || 0;
       return `<li class="knode${open ? "" : " lk"}${st ? " done" : ""}" style="--a:${d.sky[0]};--b:${d.sky[1]}"><span class="kn">${i + 1}</span><div class="kt"><b dir="ltr">${esc(d.de)}</b><small>${esc(lang === "ar" ? d.ar : d.en)} · ${esc(L3(d.theme))}</small>${st ? starRow(st) : ""}${P.best[d.id] ? `<small dir="ltr">${T.score}: ${P.best[d.id]}</small>` : ""}</div>${open ? `<button type="button" class="kbtn" data-go="${i}">${T.play}</button>` : `<span class="klock" title="${esc(T.locked)}" aria-label="${esc(T.locked)}">🔒</span>`}</li>`; }).join("");
-    show(`<section class="khero"><h1>${T.title}</h1><p>${T.sub}</p><div class="kleg">${ART.map((a) => `<span style="background:${COL[a]}" dir="ltr">${a}</span>`).join("")}</div></section>
+    show(`<section class="khero"><h1>${T.title}</h1><p>${T.sub}</p><div class="kleg" dir="ltr">${ART.map((a) => `<span style="background:${COL[a]}" dir="ltr">${a}</span>`).join("")}</div></section>
+${pending().length ? `<section class="kcard"><h2>${practice[0]}</h2><button type="button" class="kbtn" id="repair">${practice[4]} · ${pending().length}</button></section>` : ""}
 <ol class="kmap">${nodes}</ol>
 <section class="kcard"><h2>🍾 ${T.garage}</h2><p class="kmut">${T.garageX} · ${T.total}: <b id="kbt">${P.bottles}</b></p><div class="kgar">${BIKES.map((b) => { const own = P.bikes.includes(b.id);
       return `<div class="kbike${P.bike === b.id ? " on" : ""}"><canvas width="120" height="80" data-bike="${b.c}" aria-hidden="true"></canvas>${own ? (P.bike === b.id ? `<span class="kmut">✓ ${T.inUse}</span>` : `<button type="button" class="kbtn sm ghost" data-use="${b.id}">${T.use}</button>`) : `<button type="button" class="kbtn sm" data-buy="${b.id}"${P.bottles < b.p ? " disabled" : ""}>${T.buy} · ${b.p} 🍾</button>`}</div>`; }).join("")}</div></section>
 <section class="kcard"><h2>${T.how}</h2><ol>${T.howX.map((x) => `<li>${esc(x)}</li>`).join("")}</ol></section>`);
     M.querySelectorAll("canvas[data-bike]").forEach((c) => { const x = c.getContext("2d"); x.scale(1, 1); drawBike(x, 60, 50, 0.9, c.dataset.bike, 0); });
-    M.onclick = (e) => { const g = e.target.closest("[data-go]"); if (g) return intro(+g.dataset.go);
+    M.onclick = (e) => { if (e.target.closest("#repair")) return workshop(); const g = e.target.closest("[data-go]"); if (g) return intro(+g.dataset.go);
       const b = e.target.closest("[data-buy]"); if (b) { const k = BIKES.find((x) => x.id === b.dataset.buy); if (P.bottles >= k.p) { P.bottles -= k.p; P.bikes.push(k.id); P.bike = k.id; save(); AU.sfx("bottle"); map(); } return; }
       const u = e.target.closest("[data-use]"); if (u) { P.bike = u.dataset.use; save(); map(); } };
   }
@@ -108,10 +153,14 @@
 <div class="kpad" role="group">${ART.map((a, k) => `<button type="button" class="klane" data-lane="${k}" style="--c:${COL[a]}" dir="ltr">${a}</button>`).join("")}</div>
 <div class="kover" id="kover" hidden></div></div>`);
     const cv = $("#kc"), x = cv.getContext("2d"), dpr = Math.min(2, window.devicePixelRatio || 1);
-    const words = d.w.map((w) => w).sort(() => Math.random() - 0.5);
+    const words = d.w.slice();
+    for (let k = words.length - 1; k > 0; k--) {
+      const j = Math.floor(Math.random() * (k + 1));
+      [words[j], words[k]] = [words[k], words[j]];
+    }
     G = { alive: true, i, d, words, k: 0, lane: 1, px: 1, score: 0, combo: 0, best: 0, hearts: 3, bottles: 0, ok: 0, bad: [], objs: [], t: 0, last: 0, speed: 0.27 + i * 0.025, shake: 0, flash: null, paused: false, wait: 0, gateOut: false, W: 0, H: 0, seed: 1, cones: i >= 2, ready: 2.4 };
     const fit = () => { const r = cv.getBoundingClientRect(); G.W = r.width; G.H = r.height; cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr); x.setTransform(dpr, 0, 0, dpr, 0, 0); };
-    G.fit = fit; fit(); window.addEventListener("resize", fit);
+    G.fit = () => { fit(); if (G.paused) draw(); }; fit(); window.addEventListener("resize", G.fit);
     const hud = () => { $("#khearts").innerHTML = [0, 1, 2].map((h) => `<i class="${h < G.hearts ? "on" : ""}">♥</i>`).join(""); $("#kscore").textContent = G.score; $("#kbot").textContent = G.bottles; $("#kleft").textContent = `${Math.max(0, G.words.length - G.k)} ${T.left}`;
       const w = G.words[G.k]; $("#kword").textContent = w ? w[1] : ""; $("#ktr").textContent = w && P.trans ? tr(w) : ""; };
     const move = (to) => { if (G.paused || G.over) return; to = Math.max(0, Math.min(2, to)); if (to !== G.lane) { G.lane = to; AU.sfx("move"); } };
@@ -141,10 +190,10 @@
       if (G.hearts <= 0) return end(false); if (G.k >= G.words.length) return end(true); };
     const parts = []; const burst = (lane, c) => { if (RM.matches) return; const p = lanePos(lane, RZ); for (let n = 0; n < 18; n++) parts.push({ x: p.x, y: p.y - 30, vx: (Math.random() - 0.5) * 260, vy: -Math.random() * 260 - 60, l: 0.8, c }); };
     // perspective: the road narrows toward the horizon
-    const HZ = () => G.H * 0.26, lanePos = (lane, z) => { const e = Math.pow(z, 1.7), y = HZ() + (G.H - HZ()) * (0.04 + e * 0.96), half = (G.W * 0.08) + (G.W * 0.46) * e; return { x: G.W / 2 + (lane - 1) * half * 0.66, y, s: 0.18 + 0.82 * e, half }; };
+    const HZ = () => G.H * 0.31, lanePos = (lane, z) => { const e = Math.pow(z, 1.7), y = HZ() + (G.H - HZ()) * (0.04 + e * 0.96), half = (G.W * 0.08) + (G.W * 0.46) * e; return { x: G.W / 2 + (lane - 1) * half * 0.66, y, s: 0.18 + 0.82 * e, half }; };
     const end = (won) => { if (G.over) return; G.over = true; AU.music(false); setTimeout(() => results(won), won ? 900 : 1200); AU.sfx(won ? "win" : "lose"); };
     hud(); AU.music(true);
-    const frame = (ts) => { if (!G || !G.alive) return; G.raf = requestAnimationFrame(frame); const dt = G.last ? Math.min(0.05, (ts - G.last) / 1000) : 0; G.last = ts; if (G.paused) return draw(0);
+    const frame = (ts) => { if (!G || !G.alive) return; G.raf = requestAnimationFrame(frame); const dt = G.last ? Math.min(0.05, (ts - G.last) / 1000) : 0; G.last = ts; if (G.paused) return;
       G.t += dt; G.px += (G.lane - G.px) * Math.min(1, dt * 14);
       if (G.ready > 0) { const b = Math.ceil(G.ready); G.ready -= dt; if (Math.ceil(G.ready) !== b && G.ready > 0) AU.sfx("count"); if (G.ready <= 0) { AU.sfx("go"); spawnGate(); } }
       else if (!G.over) {
@@ -160,15 +209,56 @@
       for (const p of parts) { p.l -= dt; p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 600 * dt; } for (let n = parts.length - 1; n >= 0; n--) if (parts[n].l <= 0) parts.splice(n, 1);
       if (G.shake > 0) G.shake = Math.max(0, G.shake - dt * 40); if (G.flash) { G.flash.a -= dt * 0.9; if (G.flash.a <= 0) G.flash = null; }
       draw(dt); };
+    // Bake each layer once per viewport. Only two blits per layer on later frames.
+    let backdrop;
     const draw = () => { const W = G.W, H = G.H, h0 = HZ(); x.save(); x.clearRect(0, 0, W, H); if (G.shake) x.translate((Math.random() - 0.5) * G.shake, (Math.random() - 0.5) * G.shake);
       // sky, sun, skyline (two layers of Altbau facades with lit windows), road with lane lines moving toward the rider
       const sky = x.createLinearGradient(0, 0, 0, h0); sky.addColorStop(0, d.sky[1]); sky.addColorStop(1, d.sky[0]); x.fillStyle = sky; x.fillRect(0, 0, W, h0 + 2);
       x.fillStyle = "rgba(255,255,255,.55)"; x.beginPath(); x.arc(W * 0.78, h0 * 0.42, h0 * 0.18, 0, 7); x.fill();
-      skyline(x, W, h0, 0.35, "rgba(30,27,75,.35)", 11, G.t * 4); skyline(x, W, h0, 0.62, "rgba(30,27,75,.75)", 7, G.t * 9, true);
+      const glow = x.createRadialGradient(W*.78,h0*.42,1,W*.78,h0*.42,h0*.45);
+      glow.addColorStop(0,"#fff6b9d9"); glow.addColorStop(1,"#fff4be00");
+      x.fillStyle = glow; x.fillRect(0,0,W,h0);
+      if (!backdrop || backdrop.width !== W || backdrop.height !== h0) {
+        backdrop = { width: W, height: h0, far: skyline(W,h0,dpr,i,false), near: skyline(W,h0,dpr,i,true) };
+      }
+      const layer = (img, speed) => {
+        const offset = RM.matches ? 0 : (G.t * speed) % W;
+        x.drawImage(img,-offset,0,W,h0);
+        if (offset) x.drawImage(img,W-offset,0,W,h0);
+      };
+      layer(backdrop.far,4);
+      // Fernsehturm, behind the roofs, at a different point on each route.
+      x.save(); x.translate(W * (.24 + .085 * i), h0); x.scale(h0/200,h0/200);
+      x.fillStyle = "#353153"; x.beginPath(); x.moveTo(-6,0); x.lineTo(0,-180); x.lineTo(6,0); x.fill();
+      x.fillRect(-1,-188,2,44); x.beginPath(); x.arc(0,-148,13,0,7); x.fill();
+      x.fillStyle = "#ffdb91"; x.fillRect(-13,-149,26,2); x.fillRect(-1,-188,2,3); x.restore();
+      layer(backdrop.near,9);
       const g = x.createLinearGradient(0, h0, 0, H); g.addColorStop(0, "#3B3F58"); g.addColorStop(1, "#23263A"); x.fillStyle = g; x.fillRect(0, h0, W, H - h0);
       const L0 = lanePos(-0.5, 0), R0 = lanePos(2.5, 0), L1 = lanePos(-0.5, 1.12), R1 = lanePos(2.5, 1.12);
-      x.fillStyle = "#4B5068"; x.beginPath(); x.moveTo(L0.x, L0.y); x.lineTo(R0.x, R0.y); x.lineTo(R1.x, R1.y); x.lineTo(L1.x, L1.y); x.fill();
+      const asphalt = x.createLinearGradient(0,h0,0,H);
+      asphalt.addColorStop(0,"#9e7b88"); asphalt.addColorStop(.24,"#55526e"); asphalt.addColorStop(1,"#262d43");
+      x.fillStyle = asphalt; x.beginPath(); x.moveTo(L0.x, L0.y); x.lineTo(R0.x, R0.y); x.lineTo(R1.x, R1.y); x.lineTo(L1.x, L1.y); x.fill();
+      // Coloured edge marks show which article the bicycle will select.
+      for (const edge of [G.px-.44, G.px+.44]) {
+        const a=lanePos(edge,.12), b=lanePos(edge,1.1);
+        x.strokeStyle="#ffe19d82"; x.lineWidth=3;
+        x.beginPath(); x.moveTo(a.x,a.y); x.lineTo(b.x,b.y); x.stroke();
+      }
       x.strokeStyle = "rgba(255,255,255,.55)"; x.lineWidth = 2; for (const ln of [0.5, 1.5]) for (let s = 0; s < 14; s++) { const z0 = ((s / 14) + (G.t * G.speed * 0.9)) % 1, z1 = z0 + 0.03; const a = lanePos(ln, z0), b = lanePos(ln, Math.min(1.1, z1)); x.lineWidth = 1 + a.s * 4; x.beginPath(); x.moveTo(a.x, a.y); x.lineTo(b.x, b.y); x.stroke(); }
+      // Perspective kerbs and lampposts move at the road speed, behind the playable lanes.
+      for (const side of [-.5, 2.5]) {
+        for (let j=0; j<16; j++) {
+          const z = (j/16 + G.t*G.speed*.9)%1, p = lanePos(side,z), b = lanePos(side,z+.0625);
+          x.strokeStyle = j%2 ? "#d7cbbb" : "#303349";
+          x.lineWidth = 9*p.s;
+          x.beginPath(); x.moveTo(p.x,p.y); x.lineTo(b.x,b.y); x.stroke();
+          if (j%4 || z<.12) continue;
+          x.save(); x.translate(p.x,p.y); x.scale((side<0 ? 1 : -1)*p.s,p.s);
+          x.fillStyle="#24263f"; x.fillRect(-12,-125,5,125); x.fillRect(-12,-128,27,5);
+          x.fillStyle="#ffe6a5"; x.fillRect(5,-123,14,5);
+          x.fillStyle="#ffdc8420"; x.beginPath(); x.moveTo(5,-118); x.lineTo(-4,-4); x.lineTo(46,-4); x.lineTo(19,-118); x.fill(); x.restore();
+        }
+      }
       // objects, far first
       [...G.objs].sort((a, b) => a.z - b.z).forEach((o) => { if (o.done && o.t === "gate") return;
         if (o.t === "gate") for (let l = 0; l < 3; l++) door(x, lanePos(l, o.z), ART[l]);
@@ -183,21 +273,55 @@
   }
 
   // ---------------------------------------------------------------- drawing (all original, vector, no files)
-  function skyline(x, W, h0, top, col, n, off, lit) {
-    const bw = W / n; x.fillStyle = col;
-    for (let i = -1; i <= n + 1; i++) { const sx = ((i * bw - off) % (W + bw) + W + bw) % (W + bw) - bw, hh = h0 * (top * 0.6 + 0.4 * top * Math.abs(Math.sin(i * 12.9898) )), y = h0 - hh;
-      x.fillRect(sx, y, bw - 3, hh); x.beginPath(); x.moveTo(sx - 2, y); x.lineTo(sx + bw / 2 - 1, y - bw * 0.35); x.lineTo(sx + bw - 1, y); x.fill();   // gable roof
-      if (lit) { x.save(); x.fillStyle = "rgba(253,230,138,.85)"; for (let r = 0; r < 4; r++) for (let c = 0; c < 2; c++) if ((i * 7 + r * 3 + c) % 4) x.fillRect(sx + 5 + c * (bw / 2 - 2), y + 8 + r * (hh / 4.5), bw / 4 - 2, hh / 9); x.restore(); x.fillStyle = col; } }
+  function skyline(W,H,dpr,route,near) {
+    const layer = document.createElement("canvas");
+    layer.width = Math.max(1, Math.round(W*dpr)); layer.height = Math.max(1, Math.round(H*dpr));
+    const x = layer.getContext("2d");
+    x.scale(dpr,dpr);
+    const n = Math.max(6,Math.round(W / Math.max(32,H*(near ? .51 : .29))));
+    const w=W/n;
+    const walls=["#364364","#464565","#544460","#35344f","#284360"];
+    for (let k=0;k<n;k++) {
+      const j=k+route*7, y=H*(near ? .52 : .34)+Math.sin(j*1.82)*H*.1;
+      x.save(); x.translate(k*w,y);
+      x.fillStyle=near ? walls[j%5] : "#a56279";
+      x.fillRect(0,0,w+1,H-y+2);
+      x.fillRect(w*.65,-w*.17,w*.09,w*.2);
+      x.fillStyle=near ? "#292944" : "#925c74";
+      x.beginPath(); x.moveTo(0,0); x.lineTo(w*.14,-w*.11); x.lineTo(w*.86,-w*.11); x.lineTo(w,0); x.fill();
+      if (near) {
+        x.fillStyle="#de9591"; x.fillRect(0,0,w,1.5);
+        x.fillStyle="#100d2a52"; x.fillRect(0,1,w*.17,H-y);
+        for (let r=0;r<3;r++) for(let c=0;c<4;c++) {
+          const a=w*(.1+c*.22),b=5+(H-y)*(.235*r);
+          x.fillStyle=(j+r*5+c*3)%7>2 ? ((j+c)%3 ? "#ffcf93" : "#ff9286") : "#252544";
+          x.fillRect(a,b,w*.11,(H-y)*.13);
+          x.fillStyle="#28254496"; x.fillRect(a+w*.05,b,1,(H-y)*.13);
+        }
+        x.fillStyle="#191f3b"; x.fillRect(0,(H-y)*.78,w,H-y);
+        x.fillStyle=j%3 ? "#c78178" : "#78bcbb";
+        x.fillRect(w*.14,(H-y)*.8,w*.72,3);
+        x.fillStyle="#ffb779"; x.fillRect(w*.22,(H-y)*.88,w*.32,H-y);
+      }
+      x.restore();
+    }
+    return layer;
   }
-  function door(x, p, art) {
-    const w = 120 * p.s * (window.innerWidth < 500 ? 0.62 : 0.9), h = w * 1.25, X = p.x - w / 2, Y = p.y - h;
-    x.fillStyle = "#F3E8D2"; x.fillRect(X, Y, w, h);   // facade
-    // the article sign over the door: white on the door's dark colour, readable from far away (was white on the facade)
-    x.fillStyle = COLD[art]; x.fillRect(X - w * 0.04, Y - h * 0.06, w * 1.08, h * 0.26); x.fillStyle = "rgba(255,255,255,.35)"; x.fillRect(X - w * 0.04, Y - h * 0.06, w * 1.08, Math.max(1, h * 0.02));
-    x.fillStyle = COLD[art]; x.fillRect(X + w * 0.2, Y + h * 0.28, w * 0.6, h * 0.72);
-    x.fillStyle = COL[art]; x.beginPath(); x.moveTo(X + w * 0.24, Y + h); x.lineTo(X + w * 0.24, Y + h * 0.42); x.arc(X + w / 2, Y + h * 0.42, w * 0.26, Math.PI, 0); x.lineTo(X + w * 0.76, Y + h); x.fill();
-    x.fillStyle = "#FDE68A"; x.beginPath(); x.arc(X + w * 0.68, Y + h * 0.7, Math.max(1.2, w * 0.03), 0, 7); x.fill();
-    x.fillStyle = "#fff"; x.font = `800 ${Math.max(11, Math.round(w * 0.27))}px Inter,system-ui`; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(art, X + w / 2, Y + h * 0.07);
+  function door(x,p,art) {
+    // Keep the three labels distinct in portrait and readable against the road.
+    const w=Math.min(138*p.s, p.half*.54), h=w*1.28;
+    x.save(); x.translate(p.x,p.y); x.scale(w/100,h/128);
+    x.fillStyle="#18182e8c"; x.beginPath(); x.ellipse(0,1,60,9,0,0,7); x.fill();
+    const path=(r)=>{ x.beginPath(); x.moveTo(-r,0); x.lineTo(-r,-73); x.arc(0,-73,r,Math.PI,0); x.lineTo(r,0); x.closePath(); };
+    path(49); x.fillStyle="#fae0b6"; x.fill();
+    path(43); x.fillStyle=COLD[art]; x.fill();
+    path(36); x.fillStyle=COL[art]; x.fill();
+    x.fillStyle="#ffffff32"; x.fillRect(-28,-51,56,41);
+    x.fillStyle="#ffde8b"; x.beginPath(); x.arc(24,-35,4,0,7); x.fill();
+    x.fillStyle=COLD[art]; x.fillRect(-48,-95,96,38);
+    x.fillStyle="#fff"; x.font="800 30px Inter,system-ui";
+    x.textAlign="center"; x.textBaseline="middle"; x.fillText(art,0,-76);
+    x.restore();
   }
   function cone(x, p) { const s = 46 * p.s; x.fillStyle = "#F97316"; x.beginPath(); x.moveTo(p.x, p.y - s); x.lineTo(p.x + s * 0.36, p.y); x.lineTo(p.x - s * 0.36, p.y); x.fill(); x.fillStyle = "#fff"; x.fillRect(p.x - s * 0.2, p.y - s * 0.55, s * 0.4, s * 0.12); x.fillStyle = "#1F2937"; x.fillRect(p.x - s * 0.45, p.y - s * 0.06, s * 0.9, s * 0.1); }
   function bottle(x, p, t) { const s = 40 * p.s, b = Math.sin(t * 6) * 3 * p.s; x.save(); x.translate(p.x, p.y - s * 0.6 + b); x.fillStyle = "rgba(167,243,208,.9)"; x.fillRect(-s * 0.16, -s * 0.3, s * 0.32, s * 0.6); x.fillRect(-s * 0.07, -s * 0.5, s * 0.14, s * 0.22); x.fillStyle = "#065F46"; x.fillRect(-s * 0.08, -s * 0.56, s * 0.16, s * 0.07); x.fillStyle = "rgba(255,255,255,.7)"; x.fillRect(-s * 0.1, -s * 0.2, s * 0.05, s * 0.35); x.restore(); }
@@ -216,7 +340,10 @@
     x.strokeStyle = "#1E3A8A"; x.lineWidth = 7; x.lineCap = "round"; x.beginPath(); x.moveTo(12, -62); x.lineTo(6 + pd * 6, -36); x.lineTo(10 + pd * 8, -22); x.moveTo(12, -62); x.lineTo(14 - pd * 6, -38); x.lineTo(12 - pd * 8, -24); x.stroke();   // legs
     x.fillStyle = "#F59E0B"; x.beginPath(); x.roundRect ? x.roundRect(4, -98, 22, 38, 8) : x.rect(4, -98, 22, 38); x.fill();   // jacket
     x.strokeStyle = "#F59E0B"; x.lineWidth = 6; x.beginPath(); x.moveTo(20, -88); x.lineTo(32, -68); x.stroke();   // arm
+    x.fillStyle = "#fff2be"; x.fillRect(4,-80,22,4);
+    x.fillStyle = "#232641"; x.fillRect(2,-22,16,6); x.fillRect(8,-109,13,8);
     x.fillStyle = "#E0AC7E"; x.beginPath(); x.arc(16, -108, 10, 0, 7); x.fill();
+    x.fillStyle = "#252139"; x.fillRect(7,-111,6,10); x.fillRect(21,-106,2,2);
     x.fillStyle = col; x.beginPath(); x.arc(16, -111, 11, Math.PI, 0); x.fill(); x.fillRect(5, -112, 22, 3);   // helmet
     x.restore();
   }
@@ -226,14 +353,15 @@
     const g = G; if (!g) return; const d = g.d, n = g.words.length, acc = Math.round((100 * g.ok) / Math.max(1, g.ok + g.bad.length)), stars = !won ? 0 : g.bad.length === 0 ? 3 : g.bad.length <= 2 ? 2 : 1;
     const nb = won && g.score > (P.best[d.id] || 0), idx = g.i; stop();
     if (won) { P.stars[d.id] = Math.max(P.stars[d.id] || 0, stars); P.best[d.id] = Math.max(P.best[d.id] || 0, g.score); }
+    g.bad.forEach(w => { P.repair[cardKey(w)] = 2; });
     P.bottles += g.bottles; save();
     const nextOpen = won && idx + 1 < D.d.length;
     show(`<section class="kcard kres ${won ? "win" : "lose"}" style="--a:${d.sky[0]};--b:${d.sky[1]}"><h1>${won ? T.done : T.fail}</h1>${won ? starRow(stars) : `<p>${T.failX}</p>`}${nb ? `<p class="kbest">🏆 ${T.newBest}</p>` : ""}
 <div class="kstats"><div><small>${T.score}</small><b dir="ltr">${g.score}</b></div><div><small>${T.acc}</small><b dir="ltr">${acc}%</b></div><div><small>${T.best}</small><b dir="ltr">×${g.best}</b></div><div><small>🍾 ${T.bottles}</small><b dir="ltr">+${g.bottles}</b></div></div>
 <h2>${g.bad.length ? T.review : T.allOk}</h2>${g.bad.length ? `<ul class="kwords">${g.bad.map((w, k) => `<li><button type="button" class="kw" data-say="${k}"><span class="ka" style="background:${COL[w[0]]}" dir="ltr">${w[0]}</span><b dir="ltr">${esc(w[1])}</b><small>${esc(tr(w))}</small><span aria-hidden="true">🔊</span></button></li>`).join("")}</ul>` : ""}
-<div class="kact">${nextOpen ? `<button type="button" class="kbtn big" id="knext">${T.next} →</button>` : ""}<button type="button" class="kbtn${nextOpen ? " ghost" : " big"}" id="kagain">${T.retry}</button><button type="button" class="kbtn ghost" id="kmap">${T.map}</button></div></section>`);
+<div class="kact">${g.bad.length ? `<button class="kbtn" id="repair">${practice[4]}</button>` : ""}${nextOpen ? `<button type="button" class="kbtn big" id="knext">${T.next} →</button>` : ""}<button type="button" class="kbtn${nextOpen ? " ghost" : " big"}" id="kagain">${T.retry}</button><button type="button" class="kbtn ghost" id="kmap">${T.map}</button></div></section>`);
     M.onclick = (e) => { const s = e.target.closest("[data-say]"); if (s) { const w = g.bad[+s.dataset.say]; say(w[0], w[1]); return; }
-      if (e.target.closest("#knext")) return intro(idx + 1); if (e.target.closest("#kagain")) return run(idx); if (e.target.closest("#kmap")) return map(); };
+      if (e.target.closest("#repair")) return workshop(); if (e.target.closest("#knext")) return intro(idx + 1); if (e.target.closest("#kagain")) return run(idx); if (e.target.closest("#kmap")) return map(); };
   }
 
   // ---------------------------------------------------------------- start: staff preview only (no change to who may play what)

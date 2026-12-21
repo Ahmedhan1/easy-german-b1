@@ -45,9 +45,11 @@ window.DDIvLive = (() => {
     if (o.followUp === false || q.nofu || state.asked.has(q.id) || state.fu >= state.maxFu) return { act: "go" };
     const isWhy = /^\s*(warum|wieso|weshalb)\b/i.test(q.de), words = x.words, hasWords = words > 0;
     const short = hasWords ? words < 14 : x.speechSec < 7;
+    // Short factual answers need no extra filler. Ask for missing evidence before more detail.
+    if (hasWords && words >= 5 && isWhy && !x.reason) return { act: "follow", kind: "why" };
+    if (hasWords && words >= 5 && RE.exampleQ.test(q.de) && !x.example) return { act: "follow", kind: "example" };
+    if (short && hasWords && x.kwShare === 1 && !isWhy && words >= 5) return { act: "go" };
     if (short) return { act: "follow", kind: "elab" };
-    if (hasWords && isWhy && !x.reason) return { act: "follow", kind: "why" };
-    if (hasWords && RE.exampleQ.test(q.de) && !x.example) return { act: "follow", kind: "example" };
     if (quality(x) >= 0.75 && RE.exampleQ.test(q.de)) return { act: "follow", kind: "challenge" };
     return { act: "go" };
   }
@@ -101,14 +103,14 @@ window.DDIvLive = (() => {
 
   // ---------------------------------------------------------------- report numbers over the whole interview
   function summary(turnsDone) {
-    const a = turnsDone.filter((x) => x.m), n = a.length || 1, sum = (f) => a.reduce((s, x) => s + (f(x) || 0), 0);
+    const a = turnsDone.filter((x) => x.m), transcribed = a.filter((x) => x.m.words > 0), n = a.length || 1, sum = (f) => a.reduce((s, x) => s + (f(x) || 0), 0);
     const lat = a.map((x) => x.m.latencyMs).filter((v) => v != null), wpm = a.map((x) => x.m.wpm).filter((v) => v != null);
     return {
-      answers: a.length, talkSec: Math.round(sum((x) => x.m.speechSec)), words: sum((x) => x.m.words),
+      answers: a.length, transcribed: transcribed.length, talkSec: Math.round(sum((x) => x.m.speechSec)), words: sum((x) => x.m.words),
       latencySec: lat.length ? Math.round((lat.reduce((s, v) => s + v, 0) / lat.length) / 100) / 10 : null,
       wpm: wpm.length ? Math.round(wpm.reduce((s, v) => s + v, 0) / wpm.length) : null,
       links: sum((x) => x.m.links), fillers: sum((x) => x.m.fillers), reasons: a.filter((x) => x.m.reason).length,
-      kwShare: (() => { const k = a.map((x) => x.m.kwShare).filter((v) => v != null); return k.length ? Math.round((k.reduce((s, v) => s + v, 0) / k.length) * 100) : null; })(),
+      kwShare: (() => { const k = transcribed.map((x) => x.m.kwShare).filter((v) => v != null); return k.length ? Math.round((k.reduce((s, v) => s + v, 0) / k.length) * 100) : null; })(),
       quality: Math.round((sum((x) => quality(x.m)) / n) * 100),
     };
   }

@@ -15,10 +15,13 @@
 <!--/seo-->
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="/assets/fonts/main.css?v=38d8c3efeb">
-<script src="/assets/i18n.js?v=08712f50e8"></script><link rel="stylesheet" href="/assets/site.css?v=58016d215f">
+<script src="/assets/i18n.js?v=08712f50e8"></script><link rel="stylesheet" href="/assets/site.css?v=05ca295ec2">
 <style>
-.shop-hero{background:linear-gradient(135deg,#0B1222,#1d2a52 60%,#3b2a6b);color:#fff;padding:44px 0 34px}.shop-hero h1{font-size:clamp(26px,4.4vw,42px);margin:0 0 10px;line-height:1.25}
-.shop-hero p{color:#C9D2EA;max-width:720px;margin:0 0 16px;font-size:17px}.shop-hero .pills{display:flex;flex-wrap:wrap;gap:8px}.shop-hero .pills span{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:6px 12px;font-size:14px;display:inline-flex;gap:6px;align-items:center}
+body:not(:has(>header.top)){padding-top:112px}
+.shop-hero{background:linear-gradient(105deg,#0e3139 36%,#154f52e8 65%,#154f5240),url(/assets/berlin.svg) right 45%/48% auto no-repeat,#0e3139;color:#fff;padding:44px 0 34px}.shop-hero h1{font-size:clamp(26px,4.4vw,42px);margin:0 0 10px;line-height:1.25}
+:dir(rtl) .shop-hero{background-position:center,left 45%;background-image:linear-gradient(255deg,#0e3139 36%,#154f52e8 65%,#154f5240),url(/assets/berlin.svg)}
+@media(max-width:940px){.shop-hero,:dir(rtl) .shop-hero{background:#103d45}}
+.shop-hero p{color:#d6e8e9;max-width:720px;margin:0 0 16px;font-size:17px}.shop-hero .pills{display:flex;flex-wrap:wrap;gap:8px}.shop-hero .pills span{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:6px 12px;font-size:14px;display:inline-flex;gap:6px;align-items:center}
 /* space kept for the parts drawn after /api/config, so the FAQ does not jump down while the shop loads (PERF-01/02/03) */
 #bun:empty{min-height:700px}#books:empty{min-height:100vh}#tabs:empty{min-height:52px}#bS:empty,#kS:empty{min-height:29px}
 .shop-hero .price{display:inline-flex;align-items:baseline;gap:8px;background:#F5B700;color:#0B1222;border-radius:14px;padding:8px 16px;font-weight:800;margin-top:16px}.shop-hero .price b{font-size:30px}
@@ -46,6 +49,7 @@
 @media(max-width:640px){.cartbtn{bottom:14px;inset-inline-end:14px;padding:10px 14px}.grid{grid-template-columns:repeat(2,1fr);gap:10px}.bk .tt{font-size:13.5px}}
 </style>
 <link rel="stylesheet" href="/assets/ds.css?v=3cc9cca892">
+<script src="/shop/covers.js?v=b569bf1f88"></script>
 </head>
 <body>
 <section class="shop-hero"><div class="wrap"><h1 id="hT">كتب ألماني PDF كاملة – من A1 لـ B2</h1><p id="hS">نفس كتبنا التفاعلية بصيغة PDF تحمّلها وتذاكر منها في أي مكان: فيديوهات ألمانية حقيقية بالتوقيت، نص كل حوار، مفردات، قواعد، تمارين، والحلول في آخر الكتاب.</p><div class="pills" id="hP"><span><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-check"/></svg> فهرس بيتضغط عليه</span><span><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-check"/></svg> لينك لكل فيديو بالثانية</span><span><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-check"/></svg> تمارين + حلول</span><span><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-check"/></svg> قاموس الكلمات في الآخر</span><span><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-check"/></svg> تتطبع A4</span></div><div class="price" id="hPr"><span style="visibility:hidden">&nbsp;<b>000</b>&nbsp;</span></div></div></section>
@@ -59,10 +63,10 @@
 </main>
 <button class="cartbtn" id="cartBtn" type="button" hidden></button>
 <div class="drawer hide" id="drawer" role="dialog" aria-modal="true"><div id="dBody"></div></div>
-<script src="/assets/site.js?v=eed8f390d3"></script>
+<script src="/assets/site.js?v=fd776f4d01"></script>
 <script>
 (async () => {
-  await DD.mount("/shop/"); const { $, $$, esc, icon, lang, L, copy } = DD;
+  const { $, $$, esc, icon, lang, L, copy } = DD;
   const X = {
     ar: { hT: "كتب ألماني PDF كاملة – من A1 لـ B2", hS: "نفس كتبنا التفاعلية بصيغة PDF تحمّلها وتذاكر منها في أي مكان: فيديوهات ألمانية حقيقية بالتوقيت، نص كل حوار، مفردات، قواعد، تمارين، والحلول في آخر الكتاب.",
       pills: ["فهرس بيتضغط عليه", "لينك لكل فيديو بالثانية", "تمارين + حلول", "قاموس الكلمات في الآخر", "تتطبع A4"], from: "الكتاب بـ", bT: "باقات أوفر", bS: "خد المستوى كله مرة واحدة ووفّر.", kT: "الكتب", kS: "اختار كتاب أو أكتر وحطهم في السلة.",
@@ -104,6 +108,8 @@
       rejWhy: "Grund", reup: "Neuen Beleg hochladen", pdfOnly: "Nur PDF. Die interaktiven Bücher sind Teil der Plattform-Pakete.", fT: "FAQ",
       faq: [["PDF oder interaktiv?", "Das PDF enthält den ganzen Buchinhalt mit Links zu jeder Videoszene. Die interaktive Ausgabe spielt das Video im Buch und korrigiert die Übungen."], ["Wie bezahle ich?", "Per InstaPay oder Wallet, dann den Beleg hier hochladen oder per WhatsApp schicken."], ["Wann kann ich herunterladen?", "Sobald die Zahlung bestätigt ist – meist innerhalb weniger Stunden."], ["Darf ich drucken?", "Ja, A4, für den persönlichen Gebrauch."]] },
   }[lang] || {};
+  $("#hT").textContent = X.hT; $("#hS").textContent = X.hS; $("#hP").innerHTML = X.pills.map((p) => `<span>${icon("check")} ${esc(p)}</span>`).join("");
+  await DD.mount("/shop/");
   const cur = lang === "ar" ? "ج.م" : "EGP", cover = (n) => `https://books.dabeideutsch.com/band${n}/img/cover.jpg`;
   const api = async (p, o = {}) => { const r = await fetch("/api/shop/" + p + (p.includes("?") ? "&" : "?") + "lang=" + lang, { headers: o.body && !(o.body instanceof Blob) ? { "Content-Type": "application/json" } : o.headers || {}, ...o, body: o.body && !(o.body instanceof Blob) ? JSON.stringify(o.body) : o.body });
     const j = await r.json().catch(() => ({ ok: false })); if (r.status === 401) j.login = true; return j; };
@@ -119,7 +125,6 @@
   const lines = () => cart.filter((x) => x.t === "k" || !coveredByBundle(x.id));
   const total = () => lines().reduce((a, x) => a + price(x), 0);
   // hero
-  $("#hT").textContent = X.hT; $("#hS").textContent = X.hS; $("#hP").innerHTML = X.pills.map((p) => `<span>${icon("check")} ${esc(p)}</span>`).join("");
   const minP = Math.min(...C.books.map((b) => b.price)); $("#hPr").innerHTML = `<span>${esc(X.from)}&nbsp;<b>${minP}</b>&nbsp;${cur}</span>`;   // one inline box: the spaces survive the flex row (audit #36)
   if (L(C.note)) $("#note").innerHTML = `<div class="hint" style="margin-top:16px">${esc(L(C.note))}</div>`;
   $("#bT").textContent = X.bT; $("#bS").textContent = X.bS; $("#kT").textContent = X.kT; $("#kS").textContent = X.kS + " " + X.pdfOnly; $("#fT").textContent = X.fT;

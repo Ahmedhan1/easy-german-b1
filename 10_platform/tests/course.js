@@ -99,6 +99,23 @@ const G = JSON.parse(fs.readFileSync(__dirname + '/../public/learn/grammar.json'
     await p.goto(L + '/app/?lang=en#home'); await p.waitForSelector('#todayC', { timeout: 15000 });
     { const tg = await p.$eval('#todayC [data-lgo]', (e) => e.dataset.lgo), tt = await p.$eval('#todayC', (e) => e.textContent.replace(/\s+/g, ' '));
       ok('Home «today» names the same next lesson of the course', tg === nx && /Week 1/.test(tt), tg + ' | ' + tt.slice(0, 90)); }
+    let arrived, release;
+    const requested = new Promise(resolve => { arrived = resolve; });
+    const unblock = new Promise(resolve => { release = resolve; });
+    await p.route(url => url.pathname === '/api/me/course', async route => {
+      arrived();
+      await unblock;
+      await route.continue();
+    });
+    await p.reload();
+    await requested;
+    await openTab(p,'hw');
+    await p.waitForSelector('#hwSum');
+    const late = p.waitForResponse(r => new URL(r.url()).pathname === '/api/me/course');
+    release();
+    await late;
+    await p.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+    ok('a delayed Today response does not render over Homework', !(await p.$('#todayC')) && !!(await p.$('#hwSum')));
     await c.close(); }
   ok('no JS errors', !errs.length, errs.slice(0, 3).join(' | '));
   await b.close(); console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);

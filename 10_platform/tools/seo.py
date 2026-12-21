@@ -16,7 +16,7 @@ AR = json.loads(subprocess.run(["node", "-e", f"const D={m.group(1)};const o={{}
 
 PAGES = {
     "index.html": ("/", "dabei Deutsch | كورسات ألماني أونلاين من A1 لـ B2 مع ترينر",
-                   "كورسات ألماني أونلاين من A1 لـ B2 للعرب: كتب تفاعلية بفيديوهات حقيقية، ترينرز للمشتركين 24 ساعة، تصحيح فوري للواجبات، سيشن كلام أسبوعية ومحاكاة مقابلات، امتحانات بنظام جوته وtelc وشهادة. اختبار تحديد مستوى مجاني.", True),
+                   "اتعلّم الألماني أونلاين من A1 إلى B2 مع مدرّب. جرّب الاستماع واختبار المستوى مجانًا، وتدرّب على المحادثة ومقابلات العمل وامتحانات Goethe وtelc.", True),
     "test/index.html": ("/test/", "اختبار تحديد مستوى الألماني مجانًا (A1–B2) بنظام جوته وtelc | dabei Deutsch",
                         "اختبار ألماني مجاني أونلاين: قواعد، قراءة، استماع، كتابة وكلام. تقرير تفصيلي وشهادة من ترينر معتمد، وتجربة مجانية لأول وحدة A1.1.", True),
     "contact.html": ("/contact", "تواصل معانا – dabei Deutsch | واتساب ومكالمة تعارف مجانية",
@@ -39,14 +39,17 @@ def ld_home():
            "contactPoint": [{"@type": "ContactPoint", "telephone": "+201011876425", "contactType": "sales", "availableLanguage": ["ar", "en", "de"]},
                             {"@type": "ContactPoint", "telephone": "+201228275295", "contactType": "technical support", "availableLanguage": ["ar", "en", "de"]}]}
     site = {"@type": "WebSite", "@id": D + "/#site", "url": D + "/", "name": "dabei Deutsch", "alternateName": ["dabeiDeutsch", "Dabei Deutsch"], "inLanguage": ["ar", "en", "de"], "publisher": {"@id": D + "/#org"}}
-    courses = [{"@type": "Course", "name": f"Deutsch {lv} – dabei Deutsch", "description": desc, "educationalLevel": lv, "inLanguage": "de",
+    courses = [{"@type": "Course", "@id": f"{D}/courses/{lv.lower()}/#course", "url": f"{D}/courses/{lv.lower()}/", "courseCode": lv, "name": f"Deutsch {lv} – dabei Deutsch", "description": desc, "educationalLevel": lv, "inLanguage": "de",
                 "provider": {"@id": D + "/#org"}, "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "Online", "inLanguage": "ar",
-                                                            "courseSchedule": {"@type": "Schedule", "duration": "PT4H", "repeatFrequency": "P1W", "repeatCount": {"A1": 8, "A2": 10, "B1": 13, "B2": 13}[lv]}},
+                                                            "courseSchedule": {"@type": "Schedule", "duration": "PT4H", "repeatFrequency": "P1W", "repeatCount": {"A1": 8, "A2": 12, "B1": 12, "B2": 12}[lv]}},
                 "offers": {"@type": "Offer", "category": "Paid", "priceCurrency": "EGP", "url": D + "/#packages"}}
                for lv, desc in (("A1", "German for beginners with interactive video lessons, homework and A1 exam."), ("A2", "Everyday German with interactive books, instant homework feedback and A2 exam."),
                                 ("B1", "Independent German for work and visa with trainer, speaking sessions and B1 exam."), ("B2", "Professional German for university and work with B2 exam preparation."))]
     faq = {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ]}
-    return {"@context": "https://schema.org", "@graph": [org, site, *courses, faq]}
+    index = {"@type": "ItemList", "name": "كورسات اللغة الألمانية", "itemListElement": [
+        {"@type": "ListItem", "position": i, "url": course["url"], "item": {"@id": course["@id"]}}
+        for i, course in enumerate(courses, 1)]}
+    return {"@context": "https://schema.org", "@graph": [org, site, *courses, index, faq]}
 
 def head(path, title, desc, index):
     url = D + path

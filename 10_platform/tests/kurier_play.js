@@ -93,6 +93,9 @@ const fits = (p) => p.evaluate(() => { const vw = visualViewport.width; const sm
     // ------------------------------------------------ staff, phone (Pixel 7): districts 2-6 with buttons and swipes
     const cp = await b.newContext({ ...devices['Pixel 7'] }); await cp.addInitScript((s) => { localStorage.setItem('dd_lang', 'ar'); if (!localStorage.getItem('dd_kurier_v1')) localStorage.setItem('dd_kurier_v1', s); }, save); await cp.addInitScript(HOOK);
     const pp = await login(cp); await pp.goto(B + '/arcade/kurier/'); await pp.waitForSelector('.kmap');
+    const legend = await pp.$$eval('.kleg span', nodes => nodes.sort((a,b)=>a.getBoundingClientRect().x-b.getBoundingClientRect().x).map(el=>el.textContent));
+    ok('Arabic map matches road lanes from left to right', legend.join(' ') === 'der die das', legend.join(' '));
+
     let f = await fits(pp); ok('phone map (Arabic): nothing sideways, every control ≥ 44 px', f.side && !f.small.length, JSON.stringify(f));
     await shot(pp, 'map_phone'); await axe(pp, 'phone map (Arabic)');
     await pp.click('[data-go="1"]'); await pp.waitForSelector('.kintro'); f = await fits(pp); ok('phone intro: fits, controls ≥ 44 px', f.side && !f.small.length, JSON.stringify(f));

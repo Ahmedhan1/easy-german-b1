@@ -20,7 +20,7 @@ PAGES = [
    "h1": "كورس ألماني A2 – اتكلم عن نفسك وحياتك بثقة", "lead": "في A2 بتبدأ تحكي عن الماضي، وتتعامل مع الدكتور والشغل والسكن، وتكتب رسايل قصيرة. ده المستوى اللي بيخليك تعيش يومك في ألمانيا من غير ما تتوه.",
    "learn": ["الماضي (Perfekt و Präteritum للأفعال المهمة)", "الجمل الجانبية مع weil و dass و wenn", "الدكتور والصحة والمواعيد", "الشغل والسكن والإجازات", "حروف الجر والـ Dativ والأفعال مع حروف جر", "كتابة إيميل وسؤال ورد في المواقف اليومية"],
    "exam": "امتحان نهاية A2 بنفس شكل Goethe-Zertifikat A2 وtelc Deutsch A2: Hören, Lesen, Schreiben, Sprechen، مع تصحيح فوري للكتابة والكلام ومراجعة الترينر، وشهادة برقم تحقق.",
-   "who": ["خلّصت A1 وعايز تكمّل", "عايش في ألمانيا ومحتاج تتعامل في يومك", "محتاج A2 لشغل أو تأشيرة"], "dur": "حوالي 10 أسابيع",
+   "who": ["خلّصت A1 وعايز تكمّل", "عايش في ألمانيا ومحتاج تتعامل في يومك", "محتاج A2 لشغل أو تأشيرة"], "dur": "حوالي 12 أسبوع",
    "faq": [("ينفع أبدأ A2 مباشرة؟", "لو عندك أساس A1، اعمل اختبار تحديد المستوى المجاني وهيقولك تبدأ من أنهي كتاب بالظبط."), ("فيه كلام مع حد؟", "أيوه، في الباقات اللي فيها ترينر في سيشن كلام كل أسبوع، وفي استوديو شادوينج تتمرن فيه لوحدك.")]},
   {"slug": "courses/b1", "level": "B1", "title": "كورس ألماني B1 أونلاين – للسفر والشغل والتأشيرة | dabei Deutsch",
    "desc": "كورس ألماني B1 أونلاين بمستوى احترافي: 7 كتب تفاعلية، ترينر خاص، سيشن كلام أسبوعية، محاكاة مقابلات، تصحيح فوري، وتحضير Goethe B1 وtelc B1 وÖSD B1 للسفر والشغل.",
@@ -89,7 +89,9 @@ def body(p, u):
     return out
 
 
-WEEKS = {"A1": 8, "A2": 10, "B1": 13, "B2": 13}  # typical weeks per level at about 4 hours a week (llms.txt)
+WEEKS = {"A1": 8, "A2": 12, "B1": 12, "B2": 12}  # typical weeks per level at about 4 hours a week (llms.txt)
+
+ART = {"A1": "l-a1-bahnhof", "A2": "a2-fahrrad", "B1": "l-b1-uni-sprechstunde", "B2": "l-b2-mitarbeitergespraech"}
 
 def page(p0, lang="ar"):
     p, u = loc(p0, lang), UI[lang]; other = "en" if lang == "ar" else "ar"
@@ -103,15 +105,19 @@ def page(p0, lang="ar"):
               "offers": {"@type": "Offer", "category": "Paid", "priceCurrency": "EGP", "url": D + "/#packages"}}
     crumbs = {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "dabei Deutsch", "item": D + "/"}, {"@type": "ListItem", "position": 2, "name": p["h1"], "item": url}]}
     org = {"@type": "EducationalOrganization", "@id": D + "/#org", "name": "dabei Deutsch", "url": D + "/", "logo": {"@type": "ImageObject", "url": D + "/assets/icon-512.png", "width": 512, "height": 512}}
+    is_level = p["slug"].startswith("courses/")
+    if is_level:
+        course.update({"@id": url+"#course", "url": url, "courseCode": p["level"], "image": D + "/learn/img/gen/" + ART[p["level"]] + ".webp"})
     if p.get("kind") == "guide":
         main = {"@type": "Article", "headline": p["h1"], "description": p["desc"], "inLanguage": lang, "about": u["about"],
                 "author": {"@id": D + "/#org"}, "publisher": {"@id": D + "/#org"}, "datePublished": p.get("date", "2026-12-02"), "dateModified": p.get("date", "2026-12-02"), "mainEntityOfPage": url, "image": D + "/assets/og.jpg"}
-        graph = [org, main, course, faq_ld, crumbs]
+        graph = [org, main, faq_ld, crumbs]
     else:
         graph = [course, faq_ld, crumbs]
     ld = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False)
     e = html.escape
     others = [loc(x, lang) for x in PAGES if x["slug"] != p["slug"]]
+    photo = f'<img src="/learn/img/gen/{ART[p["level"]]}.webp" width="520" height="360" fetchpriority="high" alt="">' if is_level else ""
     return f"""<!doctype html>
 <html lang="{lang}" dir="{'rtl' if lang == 'ar' else 'ltr'}" data-force-lang="{lang}">
 <head>
@@ -130,11 +136,13 @@ def page(p0, lang="ar"):
 <script type="application/ld+json">{ld}</script>
 <style>.lh{{background:linear-gradient(150deg,{c1},{c2});color:#fff;padding:64px 0 70px}}.lh .crumb{{font-size:14px;opacity:.85}}.lh .crumb a{{color:#fff}}.lh h1{{font-size:clamp(30px,4vw,48px);margin:14px 0 12px}}.lh p{{font-size:19px;opacity:.92;max-width:760px}}.lh .lvb{{display:inline-block;font:900 20px var(--fl);background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);border-radius:10px;padding:4px 12px}}
 .lc ul.ck{{list-style:none;padding:0;margin:0}}.lc ul.ck li{{display:flex;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line)}}.lc ul.ck li .ic{{color:var(--ok);margin-top:3px}}.rel a{{display:block;padding:10px 0;border-bottom:1px solid var(--line);text-decoration:none;font-weight:600}}.rel a:hover{{color:var(--red)}}</style>
+<link rel="stylesheet" href="/assets/landing.css">
+<link rel="stylesheet" href="/assets/ds.css">
 </head>
 <body>
-<section class="lh"><div class="wrap"><div class="crumb"><a href="/">dabei Deutsch</a> › {e(p['h1'].split('–')[0].strip())} · <a href="{PRE[other]}/{p['slug']}/" hreflang="{other}" lang="{other}">{u['other_note']}</a></div>
+<section class="lh"><div class="wrap"><div><div class="crumb"><a href="/">dabei Deutsch</a> › {e(p['h1'].split('–')[0].strip())} · <a href="{PRE[other]}/{p['slug']}/" hreflang="{other}" lang="{other}">{u['other_note']}</a></div>
 <span class="lvb" style="margin-top:14px">{p['level']}</span><h1>{e(p['h1'])}</h1><p>{e(p['lead'])}</p>
-<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px"><a class="btn gold" href="/test/">{e(u['test'])}</a><a class="btn ghost" style="color:#fff" href="/#packages">{e(u['packages'])}</a></div></div></section>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px"><a class="btn gold" href="/test/">{e(u['test'])}</a><a class="btn ghost" style="color:#fff" href="/#packages">{e(u['packages'])}</a></div></div>{photo}</div></section>
 <section class="lc" style="padding-top:56px"><div class="wrap grid g2" style="align-items:start">
 <div class="card"><h2 style="font-size:26px">{e(p.get('learn_h', u['learn_h']))}</h2><ul class="ck">{''.join(f'<li><svg class="ic"><use href="/assets/icons.svg#i-check"/></svg><span>{e(x)}</span></li>' for x in p['learn'])}</ul></div>
 <div><div class="card"><h2 style="font-size:26px">{e(p.get('exam_h', u['exam_h']))}</h2><p class="muted">{e(p['exam'])}</p><p><b>{u['dur']}</b> {e(p['dur'])}</p></div>
@@ -158,5 +166,5 @@ import re
 sm = os.path.join(ROOT, "sitemap.xml"); s = open(sm, encoding="utf-8").read()
 for p in PAGES:
     for pre in PRE.values(): s = re.sub(r"<url><loc>" + re.escape(f"{D}{pre}/{p['slug']}/") + r"</loc>.*?</url>\n?", "", s)
-add = "".join(f'<url><loc>{D}{pre}/{p["slug"]}/</loc><lastmod>{p.get("date", "2026-12-02")}</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>\n' for p in PAGES for pre in PRE.values())
+add = "".join(f'<url><loc>{D}{pre}/{p["slug"]}/</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>\n' for p in PAGES for pre in PRE.values())
 s = s.replace("</urlset>", add + "</urlset>"); open(sm, "w", encoding="utf-8").write(s)

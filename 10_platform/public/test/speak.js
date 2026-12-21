@@ -39,7 +39,7 @@ window.DSpeak = (() => {
     stop(); const my = run;
     const go = () => {
       const parts = []; (Array.isArray(lines) ? lines : [["N", lines]]).forEach(([who, txt]) => split(txt).forEach((t) => parts.push([who, t])));
-      const pr = Math.max(0.7, Math.min(1, rate + 0.1));   // recordings are at natural speed: slow mode = slower playback, same pitch
+      const pr = Math.max(0.7, Math.min(1, rate));   // recordings are at natural speed: slow mode = slower playback, same pitch
       let i = 0;
       const next = () => {
         if (my !== run) return;
@@ -47,8 +47,18 @@ window.DSpeak = (() => {
         const [who, t] = parts[i], k = key(VO[who] || "h", t); o.onPart && o.onPart(i, t); i++;
         if (have && have.has(k)) {
           au.src = base + k + ".mp3"; au.playbackRate = pr; au.preservesPitch = au.webkitPreservesPitch = true;
-          au.onended = () => setTimeout(next, who === (parts[i] || [])[0] ? 180 : 320); au.onerror = () => { if (my === run) sayTTS(who, t, rate, next); };
-          const p = au.play(); if (p && p.catch) p.catch(() => { if (my === run) sayTTS(who, t, rate, next); });
+          // A failed file may fire both an error event and a rejected play() promise.
+          let settled = false;
+          const finishPart = (failed) => {
+            if (settled || my !== run) return;
+            settled = true;
+            au.onended = au.onerror = null;
+            if (failed) sayTTS(who, t, rate, next);
+            else setTimeout(next, who === (parts[i] || [])[0] ? 180 : 320);
+          };
+          au.onended = () => finishPart(false);
+          au.onerror = () => finishPart(true);
+          const p = au.play(); if (p && p.catch) p.catch(au.onerror);
           const n = parts[i]; if (n) { const nk = key(VO[n[0]] || "h", n[1]); if (have.has(nk)) fetch(base + nk + ".mp3").catch(() => {}); }
         } else sayTTS(who, t, rate, next);
       };

@@ -515,6 +515,7 @@ void main(){vec2 u=v+vec2(sin(t*13.)*.0006,cos(t*11.)*.0006)*shake;
       box.innerHTML = `${s.reveal.length ? `<h3>${T.truth}</h3>${s.reveal.map((r) => `<p lang="de">${esc(r.de)}</p>${P.tr ? `<p class="ltr">${esc(TR(r))}</p>` : ""}`).join("")}` : ""}
         <h3>${T.phrases}</h3><ul>${s.phrases.map((p) => `<li><b lang="de">${esc(p.de)}</b> <small>${esc(TR(p))}</small></li>`).join("")}</ul>
         <h3>${T.words}</h3><ul class="lwords">${s.words.map((p) => `<li><b lang="de">${esc(p.de)}</b> <small>${esc(TR(p))}</small></li>`).join("")}</ul><details class="lcredits"><summary>${T.credL}</summary><p lang="de">Stimmen: Piper (kerstin-medium, thorsten-medium; Datensatz hifi_tts speaker 92, CC BY 4.0) · Bilder &amp; Story: Dabei Deutsch</p></details><div class="lbar"><button class="abtn" data-n>${T.next} ▸</button></div>`;
+      window.arcadeRecall(box, s.words);
       $("[data-n]", box).focus(); await new Promise((res) => ($("[data-n]", box).onclick = res)); box.remove();
     }
     async function scoreScreen() {

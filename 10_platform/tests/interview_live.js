@@ -132,6 +132,7 @@ async function student(p, script, log) {
       const lw = await p.$('#ivLW'); ok(`${dev || 'Pixel 7'}: «show my words» offered only where the browser has speech recognition, off by default, says where the voice goes`, withSR ? !!lw && !(await lw.isChecked()) && /Google/.test(await p.$eval('#ivLW', (x) => x.closest('label').textContent)) : !lw);
       if (withSR) await p.check('#ivLW');
       await p.check('#ivDress'); await p.click('#ivCam'); await p.waitForSelector('#ivPrev video');
+      await p.check('#ivSendAudio');
       await p.click('#ivGo'); if (long) return { c, p, errs }; await p.waitForSelector('#ivHear');
       const room = await p.evaluate(() => { const r = document.getElementById('ivRoom').getBoundingClientRect(), h = document.getElementById('ivHear').getBoundingClientRect(), vw = visualViewport.width; return { w: Math.round(r.width), vw: Math.round(vw), btns: [...document.querySelectorAll('#ivRoom button')].every((b) => { const q = b.getBoundingClientRect(); return q.left >= 0 && q.right <= vw + 1; }), hear: h.bottom <= innerHeight }; });
       ok(`${dev || 'Pixel 7'}: the room fills the screen, every button inside it`, room.w === room.vw && room.btns && room.hear, JSON.stringify(room));
@@ -215,6 +216,10 @@ async function student(p, script, log) {
       const wv = await pD.evaluate(() => { const c = document.getElementById('ivWave'), d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let n = 0; for (let i = 3; i < d.length; i += 4) if (d[i] > 0) n++;
         return { shown: !document.getElementById('ivMt').hidden, px: n, all: c.width * c.height }; });
       ok('D: the waveform is visible and drawn while the student speaks', wv.shown && wv.px > wv.all * 0.04, JSON.stringify(wv));
+      ok('D: waveform has its own space between the timer and controls', await pD.evaluate(() => {
+        const box=id=>document.getElementById(id).getBoundingClientRect();
+        return box('ivSt').bottom <= box('ivWave').top && box('ivWave').bottom <= box('ivDone').top;
+      }));
       await shot(pD, 'barge_turn');
       pD.on('dialog', (d) => d.accept()); await pD.click('#ivEnd'); await pD.waitForFunction(() => !document.getElementById('ivRoom'), null, { timeout: 10000 });
       ok('D: interview ended: no audio left playing, camera and microphone off', await pD.evaluate(() => DSpeak.el.paused && window.__S.every((s) => s.getTracks().every((t) => t.readyState === 'ended'))));

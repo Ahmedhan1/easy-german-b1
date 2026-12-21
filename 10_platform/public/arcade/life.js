@@ -506,6 +506,7 @@
         <div class="gctl"><button class="abtn ghost" data-p2="tasks">☑ ${T.list2}</button><button class="abtn ghost" data-p2="map">🗺 ${T.map}</button><span class="sp"></span><button class="abtn" data-fin>${T.finish} ▸</button></div>
         ${E.credits ? `<details class="gcred"><summary>${T.credL}</summary><p lang="de">${esc(E.credits)}</p></details>` : ""}</div>`;
       $$("[data-p2]", P2).forEach((x) => (x.onclick = () => panel(x.dataset.p2)));
+      window.arcadeRecall($(".grecap", P2), S.learned.filter(x => x.ep === eid));
       $("[data-fin]", P2).focus();
       $("[data-fin]", P2).onclick = async () => { if (!already) { const r = await act("finish"); if (!r) return; } close(); };
     }
