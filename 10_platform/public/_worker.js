@@ -1422,6 +1422,26 @@ async function grantTrialBook(env, u, exp) {
   await env.LIC.put("lic:" + key, JSON.stringify(lic));
   return key;
 }
+// A failed books-site licence update is never silent: one row per student (created lazily) until a sync succeeds. The admin
+// sees it in the overview and on the student, and «retry» writes only the licence from the active enrolment, so a retry can
+// never extend or restart a subscription.
+/** @param {Env} env @param {any} u @param {string[]} levels @param {string|null} end @param {number} [maxDevices] */
+async function syncBooks(env, u, levels, end, maxDevices = 3) {
+  try {
+    // local tests only (AI_MOCK is never set in production): a settings row simulates a books-site outage
+    if (env.AI_MOCK === "1" && await env.DB.prepare("SELECT 1 FROM settings WHERE key = 'test_book_sync_fail'").first()) throw new Error("simulated books-site failure");
+    const lic = await grantBooks(env, u, levels, end, maxDevices);
+    await env.DB.prepare("DELETE FROM book_sync_fail WHERE user_id = ?1").bind(u.id).run().catch(() => {});
+    return { ok: true, lic: lic ?? u.lic_key ?? null };
+  } catch (e) {
+    await env.DB.prepare("CREATE TABLE IF NOT EXISTS book_sync_fail (user_id INTEGER PRIMARY KEY, at TEXT NOT NULL, error TEXT)").run();
+    await env.DB.prepare("INSERT INTO book_sync_fail (user_id, at, error) VALUES (?1,?2,?3) ON CONFLICT(user_id) DO UPDATE SET at = excluded.at, error = excluded.error")
+      .bind(u.id, now(), String(/** @type {Error} */ (e)?.message || e).slice(0, 200)).run();
+    return { ok: false, lic: u.lic_key ?? null };
+  }
+}
+/** @param {Env} env @returns {Promise<Array<{user_id:number,at:string}>>} */
+const bookSyncFails = (env) => env.DB.prepare("SELECT user_id, at FROM book_sync_fail").all().then((r) => /** @type {any} */ (r.results || [])).catch(() => []);
 // enrol a student: ends the running enrolment, opens the levels' books on the same key, activates the account
 async function enrollUser(env, u, b) {
   const DB = env.DB, levels = (b.levels || []).filter((l) => LEVELS.includes(l)); if (!levels.length) return { ok: false, error: "اختار مستوى" };
@@ -1431,7 +1451,7 @@ async function enrollUser(env, u, b) {
     DB.prepare("UPDATE enrollments SET status = 'ended' WHERE user_id = ?1 AND status = 'active'").bind(u.id),
     DB.prepare("INSERT INTO enrollments (user_id, created, package, levels, current_level, start, end, sessions_total) VALUES (?1,?2,?3,?4,?5,?6,?7,?8)").bind(u.id, now(), str(b.package, 40), JSON.stringify(levels), levels[0], start, end, int(b.sessions, 12)),
   ]);
-  let lic = u.lic_key; try { lic = await grantBooks(env, u, levels, end); } catch {}
+  const bs = await syncBooks(env, u, levels, end), lic = bs.lic;
   const tr = "trainer_id" in b ? (b.trainer_id ? int(b.trainer_id) : null) : u.trainer_id || null;
   await DB.prepare("UPDATE users SET status = 'active', trainer_id = ?2, lic_key = ?3 WHERE id = ?1").bind(u.id, tr, lic).run();
   // local tests only (AI_MOCK and COURSE_TEST_EXEMPT, never set in production): the older test suites open any lesson, so a
@@ -1439,7 +1459,7 @@ async function enrollUser(env, u, b) {
   // ask for the real course with course_gate: true. The course rules themselves are the same either way.
   if (env.AI_MOCK && env.COURSE_TEST_EXEMPT && !b.course_gate) { await courseTables(env);
     for (const l of levels) if (CWEEKS[l]) await env.DB.prepare("INSERT INTO course_override (user_id, level, upto, by, at, note) VALUES (?1,?2,?3,'test',?4,'local test fixture') ON CONFLICT(user_id, level) DO NOTHING").bind(u.id, l, CWEEKS[l], now()).run(); }
-  return { ok: true, lic_key: lic, levels, end };
+  return { ok: true, lic_key: lic, levels, end, books_ok: bs.ok };
 }
 // what must be in place before selling (shown at the top of the admin overview)
 async function readiness(env) {
@@ -1452,6 +1472,8 @@ async function readiness(env) {
     if (S.active !== false && !S.instapay.handle && !S.instapay.phone && !S.instapay.link) out.push({ level: "warn", text: "متجر كتب الـ PDF: بيانات InstaPay لسه فاضية، فالعميل هيدفع عن طريق واتساب بس. اكتبها من «متجر كتب PDF ← الدفع والتواصل»." });
     const pend = await shopTables(DB).then(() => q("SELECT COUNT(*) n FROM shop_orders WHERE status = 'review'")).catch(() => 0);
     if (pend) out.push({ level: "warn", text: `${pend} طلب كتب PDF مستني مراجعة الإيصال والتفعيل (من «متجر كتب PDF»).` }); }
+  { const bf = await bookSyncFails(env);
+    if (bf.length) out.push({ level: "bad", text: `${bf.length} طالب اشتراكهم اتفعّل بس كتبهم ما اتفتحتش على موقع الكتب. افتح «الطلاب» واضغط «🔁 إعادة فتح الكتب» عند الطالب (الاشتراك مش هيتمد مرة تانية).` }); }
   if (!(s.signature || {}).img) out.push({ level: "bad", text: "مفيش توقيع إلكتروني مرفوع. شهادات اختبار المستوى مش هتطلع لحد ما ترفعه من «التوقيع على الشهادات»." });
   const consult = await q("SELECT COUNT(*) n FROM slots WHERE kind = 'consult' AND starts_at > ?1 AND booked < capacity", nowIso);
   if (!consult) out.push({ level: "warn", text: "مفيش مواعيد فاضية لمكالمة التعارف المجانية. الزوار بيشوفوا «مفيش مواعيد». ضيف مواعيد من «المواعيد والحجوزات»." });
@@ -3009,7 +3031,8 @@ async function staffApi(req, env, p, staff) {
         FROM users u LEFT JOIN enrollments e ON e.id = (SELECT id FROM enrollments WHERE user_id = u.id ORDER BY id DESC LIMIT 1) WHERE u.role = 'student'${mineOnly}${arch} ORDER BY u.id DESC LIMIT 1000`).all()).results;
       const trainers = (await DB.prepare("SELECT id, name, phone, email FROM users WHERE role = 'trainer' AND status = 'active' ORDER BY name").all()).results;
       const P0 = await trainerPerms(env), tr2 = trainers.filter((t) => !(P0[t.id] || []).includes("staff_only"));
-      return json({ students: r.map((x) => { x.looks_test = looksTest(x); delete x.pass; delete x.google_sub; return x; }), trainers: tr2,
+      const bsf = new Set((await bookSyncFails(env)).map((x) => x.user_id));
+      return json({ students: r.map((x) => { x.looks_test = looksTest(x); x.book_sync_fail = bsf.has(x.id) ? 1 : 0; delete x.pass; delete x.google_sub; return x; }), trainers: tr2,
         plans: staff.can("manage_students") ? (await getPackages(env)).filter(p => !p.coming_soon && p.active !== 0)
           .map(({id,name,ent}) => ({id,name,ent})) : [],
         rules: staff.can("manage_students") ? await planAccess(env) : {} });
@@ -3049,6 +3072,14 @@ async function staffApi(req, env, p, staff) {
         const r = await enrollUser(env, u, b);
         if (r.ok) await audit(env, staff, "student_enroll", u.id, {package:b.package,levels:r.levels,end:r.end}).catch(()=>{});
         return json(r, r.ok ? 200 : 400);
+      }
+      if (b.action === "resync_books") {
+        if (!staff.can("manage_students")) return json({ ok: false, error: "العملية دي محتاجة صلاحية من الأدمن." }, 403);
+        const e = await enrollment(env, u.id); if (!e) return json({ ok: false, error: "مفيش اشتراك شغّال للطالب ده." }, 400);
+        const bs = await syncBooks(env, u, JSON.parse(e.levels || "[]"), e.end);
+        if (bs.ok && bs.lic !== u.lic_key) await DB.prepare("UPDATE users SET lic_key = ?2 WHERE id = ?1").bind(u.id, bs.lic).run();
+        await audit(env, staff, "books_resync", u.id, { ok: bs.ok }).catch(() => {});
+        return json(bs.ok ? { ok: true, books_ok: true, end: e.end } : { ok: false, books_ok: false, error: "موقع الكتب لسه مش بيرد. الاشتراك زي ما هو. جرّب تاني بعد شوية." }, bs.ok ? 200 : 502);
       }
       if (b.action === "status") { const st = ["active", "paused", "blocked", "pending"].includes(b.status) ? b.status : "paused"; await DB.prepare("UPDATE users SET status = ?2 WHERE id = ?1").bind(u.id, st).run(); try { await setBooksActive(env, u.lic_key, st === "active"); } catch {} return json({ ok: true }); }
       if (b.action === "trainer") { if (b.trainer_id && !(await DB.prepare("SELECT id FROM users WHERE id = ?1 AND role = 'trainer' AND status = 'active'").bind(int(b.trainer_id)).first())) return json({ ok: false, error: "الترينر ده موقوف أو مش موجود" }, 400);
@@ -3528,7 +3559,7 @@ async function adminShop(req, env, p, staff) {
       const r = await enrollUser(env, su, { levels, package: pit.id, months: int(b.months, pit.months || 3), sessions: int(b.sessions, pit.sessions || 0), ...(b.trainer_id ? { trainer_id: b.trainer_id } : {}) });
       if (!r.ok) { await DB.prepare("UPDATE shop_orders SET status = ?2 WHERE id = ?1").bind(o.id, o.status).run(); return json(r, 400); }
       await DB.prepare("INSERT INTO messages (user_id, created, sender, body) VALUES (?1,?2,'trainer',?3)").bind(o.user_id, now(), `✅ اشتراكك (${pit.title}) اتفعّل – المستويات المفتوحة: ${levels.join(" + ")} لحد ${r.end.slice(0, 10)}. ادخل من ${SITE}/app/`).run();
-      return json({ ok: true, enrolled: levels, wa_customer: o.phone ? `https://wa.me/${String(o.phone).replace(/\D/g, "").replace(/^0/, "20")}?text=${encodeURIComponent(`أهلاً ${o.name || ""} 👋\nاشتراكك في dabei Deutsch (${pit.title}) اتفعّل ✓\nادخل وابدأ من هنا: ${SITE}/app/\nبالتوفيق!`)}` : "" });
+      return json({ ok: true, enrolled: levels, books_ok: r.books_ok, wa_customer: o.phone ? `https://wa.me/${String(o.phone).replace(/\D/g, "").replace(/^0/, "20")}?text=${encodeURIComponent(`أهلاً ${o.name || ""} 👋\nاشتراكك في dabei Deutsch (${pit.title}) اتفعّل ✓\nادخل وابدأ من هنا: ${SITE}/app/\nبالتوفيق!`)}` : "" });
     }
     if (b.action === "info") {
       if (!["review", "awaiting_payment", "rejected"].includes(o.status)) return json({ ok: false, error: "الطلب ده مش مستني مراجعة." }, 400);
