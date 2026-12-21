@@ -261,3 +261,135 @@ V Überzeugung ; auskommen ; Stadium ; Gewebe ; Immunsystem ; verarbeiten ; fest
 E ein anderes Bild zeichnen | يوضح صورة تانية | to paint a different picture
 E von Natur aus | بطبيعته | by nature
 E Die Einsicht setzt sich durch. | الفكرة بدأت تنتشر وتتقبل. | The insight is gaining ground.
+
+@text c1-reparatur
+lv C1
+title Reparieren statt wegwerfen
+ar نصلّح بدل ما نرمي
+en Repair instead of throwing away
+min 8
+gram Funktionsverbgefüge · Passiversatz · Konnektoren
+---
+Der Wasserkocher funktioniert nicht mehr, das Handy-Display hat einen Sprung, die Waschmaschine gibt seltsame Geräusche von sich. Früher hätte man solche Geräte selbstverständlich zur Reparatur gebracht. Heute landen sie häufig auf dem Müll, weil eine Reparatur teurer erscheint als ein Neukauf oder weil Ersatzteile schlicht nicht zu bekommen sind. Die Folge sind wachsende Berge von Elektroschrott, von dem nur ein Teil fachgerecht recycelt wird.
+
+Verbraucherschützer kritisieren seit Jahren, dass manche Hersteller ihre Produkte so konstruieren, dass sie sich kaum öffnen lassen. Akkus werden fest verklebt, Schrauben mit Spezialköpfen versehen, Software-Updates nach wenigen Jahren eingestellt. Ob Unternehmen absichtlich eine kurze Lebensdauer einplanen, ist zwar umstritten und schwer nachzuweisen. Unstrittig ist jedoch, dass die Reparierbarkeit bei der Entwicklung vieler Geräte lange keine Rolle gespielt hat.
+
+Die Europäische Union hat darauf reagiert. Mit dem sogenannten Recht auf Reparatur sollen Hersteller verpflichtet werden, bestimmte Haushaltsgeräte und Elektronik auch nach Ablauf der Garantie zu angemessenen Preisen zu reparieren und Ersatzteile über viele Jahre zur Verfügung zu stellen. Zudem sollen Anleitungen öffentlich zugänglich sein, damit auch unabhängige Werkstätten Reparaturen durchführen können. Einige Länder gehen noch weiter: In Frankreich gibt ein Index beim Kauf Auskunft darüber, wie gut sich ein Gerät reparieren lässt, in Österreich erhielten Verbraucher eine Zeit lang einen staatlichen Zuschuss für Reparaturen.
+
+Parallel dazu wächst eine Bewegung von unten. In sogenannten Repair-Cafés treffen sich Menschen, um gemeinsam kaputte Gegenstände instand zu setzen. Ehrenamtliche Fachleute helfen beim Löten, Nähen oder Austauschen von Teilen, die Besucher lernen dabei, wie ihre Geräte funktionieren. Die Erfolgsquote ist beachtlich: Ein großer Teil der mitgebrachten Gegenstände verlässt das Café wieder in funktionsfähigem Zustand.
+
+Kritiker geben zu bedenken, dass Reparaturen nicht immer die umweltfreundlichste Lösung seien. Bei sehr alten Kühlschränken etwa könne ein sparsames Neugerät über die Jahre mehr Energie einsparen, als seine Herstellung verbraucht. Dennoch sind sich Fachleute weitgehend einig, dass der längere Gebrauch eines Produkts in den meisten Fällen Ressourcen schont. Denn der größte Teil der Umweltbelastung entsteht nicht im Betrieb, sondern bei der Herstellung.
+
+Letztlich geht es auch um eine Frage der Haltung. Wer etwas repariert, statt es zu ersetzen, entwickelt eine andere Beziehung zu den Dingen und nimmt Abstand von der Vorstellung, dass alles jederzeit ersetzbar ist.
+---
+Q mc | Warum landen viele Geräte heute auf dem Müll? | weil sie zu groß sind ; *weil eine Reparatur teurer erscheint oder Ersatzteile fehlen ; weil Reparaturen verboten sind | «… weil eine Reparatur teurer erscheint … oder weil Ersatzteile … nicht zu bekommen sind». | Cost or no spare parts.
+Q mc | Was kritisieren Verbraucherschützer? | zu hohe Preise in Werkstätten ; *Produkte, die sich kaum öffnen lassen ; zu viele Software-Updates | «… dass sie sich kaum öffnen lassen». | Products hard to open.
+Q rf | Es ist bewiesen, dass alle Hersteller eine kurze Lebensdauer einplanen. | f | ده «umstritten und schwer nachzuweisen». | Disputed and hard to prove.
+Q mc | Wozu soll das Recht auf Reparatur Hersteller verpflichten? | Geräte kostenlos zu ersetzen ; *zu reparieren und Ersatzteile lange anzubieten ; nur noch in Europa zu produzieren | «… zu reparieren und Ersatzteile über viele Jahre zur Verfügung zu stellen». | Repair and spare parts.
+Q mc | Was zeigt der Index in Frankreich? | den Energieverbrauch ; *wie gut sich ein Gerät reparieren lässt ; das Herkunftsland | «… wie gut sich ein Gerät reparieren lässt». | Repairability.
+Q rf | In Repair-Cafés reparieren ausschließlich bezahlte Techniker die Geräte. | f | فيه متطوعين وبيساعدوا الزوار. | Volunteers help the visitors.
+Q mc | Welchen Einwand bringen Kritiker vor? | Reparaturen dauern zu lange. ; *Bei sehr alten Geräten kann ein sparsames Neugerät umweltfreundlicher sein. ; Repair-Cafés sind gefährlich. | «Bei sehr alten Kühlschränken etwa könne ein sparsames Neugerät … mehr Energie einsparen». | A new efficient device can be better.
+Q order | Das Problem mit kaputten Geräten ; Kritik an den Herstellern ; Das Recht auf Reparatur ; Repair-Cafés ; Einwände und Bewertung | المشكلة، الشركات، القانون، الكافيهات، التقييم. | Problem, makers, law, cafés, evaluation.
+V Ersatzteil ; Elektroschrott ; fachgerecht ; verkleben ; Lebensdauer ; nachweisen ; Reparierbarkeit ; angemessen ; zugänglich ; Zuschuss ; instand setzen ; beachtlich ; funktionsfähig ; schonen ; Umweltbelastung
+E Auskunft geben über | يدّي معلومات عن | to give information about
+E zu bedenken geben | يلفت النظر إن | to point out (as a concern)
+E Abstand nehmen von | يبعد عن / يتخلى عن | to move away from
+
+@text c1-land
+lv C1
+title Ohne Auto aufgeschmissen?
+ar من غير عربية تبقى متعطل؟
+en Stranded without a car?
+min 8
+gram Konjunktiv II · Präpositionen mit Genitiv · Satzbau
+---
+In der Großstadt ist es für viele selbstverständlich, ohne eigenes Auto zu leben. Busse und Bahnen fahren im Takt von wenigen Minuten, Leihräder stehen an jeder Ecke, und der nächste Supermarkt ist zu Fuß erreichbar. Wenige Kilometer hinter der Stadtgrenze sieht die Lage oft völlig anders aus. In manchen Dörfern hält der Bus nur zweimal am Tag, am Wochenende gar nicht. Wer keinen Führerschein hat oder nicht mehr fahren kann, ist auf die Hilfe anderer angewiesen.
+
+Davon betroffen sind vor allem Jugendliche, ältere Menschen und Haushalte mit geringem Einkommen. Für sie bedeutet die fehlende Anbindung weit mehr als eine Unannehmlichkeit: Sie erschwert den Weg zur Ausbildung, zum Arzt oder zur Behörde und schränkt die Teilhabe am gesellschaftlichen Leben ein. Nicht wenige junge Menschen ziehen deshalb in die Städte, was die Überalterung der Dörfer weiter beschleunigt.
+
+Gleichzeitig steht der Verkehr vor einer großen Aufgabe. Um die Klimaziele zu erreichen, müssten die Emissionen deutlich sinken. Ein Großteil davon stammt aus dem Straßenverkehr, und gerade auf dem Land sind die Wege lang. Würde man den Nahverkehr dort nach städtischem Vorbild ausbauen, wären die Kosten allerdings enorm, während viele Busse halb leer führen.
+
+Fachleute setzen daher auf flexible Lösungen. Rufbusse, die nur auf Bestellung kommen und Fahrgäste per App an der Haustür abholen, werden in zahlreichen Landkreisen erprobt. Bürgerbusse, deren Fahrer ehrenamtlich tätig sind, schließen Lücken im Fahrplan. Mitfahrbänke am Ortsrand signalisieren vorbeifahrenden Autofahrern, dass jemand mitgenommen werden möchte. Hinzu kommen Carsharing-Angebote, die von Gemeinden oder Genossenschaften betrieben werden.
+
+Eine wichtige Rolle spielt auch die Verbindung verschiedener Verkehrsmittel. Wenn Rufbus, Fahrrad und Regionalzug aufeinander abgestimmt sind und sich mit einem einzigen Ticket nutzen lassen, wird der Verzicht auf das Zweitauto für manche Familien realistisch. Das bundesweit gültige Monatsticket hat gezeigt, dass günstige und einfache Tarife viele Menschen zum Umsteigen bewegen können, sofern überhaupt ein Angebot vorhanden ist.
+
+Dass das Auto auf dem Land in absehbarer Zeit überflüssig wird, glaubt allerdings kaum jemand. Ziel sei vielmehr, so ein Verkehrsplaner, dass niemand mehr auf ein eigenes Auto angewiesen sein müsse, um ein selbstbestimmtes Leben zu führen. Angesichts der alternden Bevölkerung dürfte diese Frage in den kommenden Jahren noch an Bedeutung gewinnen.
+---
+Q mc | Wie unterscheidet sich die Lage auf dem Land von der Großstadt? | Auf dem Land gibt es mehr Leihräder. ; *Busse fahren auf dem Land oft sehr selten. ; In der Stadt braucht man immer ein Auto. | «In manchen Dörfern hält der Bus nur zweimal am Tag». | Buses are rare.
+Q mc | Wer ist besonders von der fehlenden Anbindung betroffen? | Pendler mit Firmenwagen ; *Jugendliche, Ältere und Haushalte mit wenig Geld ; Touristen | «… vor allem Jugendliche, ältere Menschen und Haushalte mit geringem Einkommen». | Young, old, low income.
+Q rf | Die fehlende Anbindung kann dazu führen, dass junge Menschen in die Städte ziehen. | r | «Nicht wenige junge Menschen ziehen deshalb in die Städte». | Yes.
+Q mc | Warum baut man den Nahverkehr auf dem Land nicht einfach wie in der Stadt aus? | weil es keine Straßen gibt ; *weil die Kosten enorm wären und Busse halb leer führen ; weil niemand Bus fahren will | «… wären die Kosten allerdings enorm, während viele Busse halb leer führen». | Too expensive, buses half empty.
+Q mc | Wie funktioniert ein Rufbus? | Er fährt jede Stunde. ; *Er kommt nur auf Bestellung, oft bis zur Haustür. ; Er wird von Schülern gefahren. | «… die nur auf Bestellung kommen und Fahrgäste … an der Haustür abholen». | On demand.
+Q rf | Mitfahrbänke zeigen, dass jemand mitgenommen werden möchte. | r | «… signalisieren …, dass jemand mitgenommen werden möchte». | Yes.
+Q mc | Was ist laut Verkehrsplaner das Ziel? | das Auto auf dem Land zu verbieten ; *dass niemand mehr auf ein eigenes Auto angewiesen ist ; mehr Parkplätze in Dörfern | «… dass niemand mehr auf ein eigenes Auto angewiesen sein müsse». | Nobody should depend on a car.
+Q order | Stadt und Land im Vergleich ; Folgen für Betroffene ; Klimaziele und Kosten ; Flexible Lösungen ; Verbindung der Verkehrsmittel ; Ziel und Ausblick | المقارنة، المتأثرين، المناخ، الحلول، الربط، الهدف. | Comparison, those affected, climate, solutions, links, goal.
+V angewiesen ; Anbindung ; Unannehmlichkeit ; Teilhabe ; Überalterung ; beschleunigen ; Emission ; erproben ; Lücke ; Genossenschaft ; abstimmen ; Verzicht ; gültig ; absehbar ; überflüssig ; selbstbestimmt
+E auf etwas angewiesen sein | محتاج حاجة ومش قادر من غيرها | to depend on something
+E in absehbarer Zeit | في وقت قريب | in the foreseeable future
+E an Bedeutung gewinnen | تزيد أهميته | to gain importance
+
+@text c1-antibiotika
+lv C1
+title Wenn Antibiotika nicht mehr wirken
+ar لما المضاد الحيوي ما يبقاش بيشتغل
+en When antibiotics stop working
+min 9
+gram Nominalstil · Redewiedergabe · Partizipialattribut
+---
+Die Entdeckung des Penicillins im Jahr 1928 gilt als einer der größten Fortschritte der Medizin. Infektionen, die zuvor häufig tödlich verliefen, wurden plötzlich behandelbar. Operationen, Chemotherapien und Organtransplantationen wären ohne wirksame Antibiotika heute kaum denkbar. Umso alarmierender ist, was Gesundheitsorganisationen seit Jahren berichten: Immer mehr Bakterien sind gegen gängige Wirkstoffe unempfindlich geworden.
+
+Resistenzen entstehen durch einen natürlichen Prozess. Bakterien vermehren sich rasant, und bei jeder Teilung kann es zu zufälligen Veränderungen im Erbgut kommen. Wird ein Antibiotikum eingesetzt, sterben die empfindlichen Bakterien ab, während einzelne widerstandsfähige überleben und sich weiter ausbreiten. Je häufiger und je unsachgemäßer Antibiotika verwendet werden, desto schneller verläuft diese Auslese.
+
+Genau hier liegt das Problem. Antibiotika werden nach Einschätzung von Fachleuten zu oft und zu sorglos verschrieben, etwa bei Erkältungen, die meist von Viren verursacht werden, gegen die Antibiotika gar nicht wirken. Patienten setzen Medikamente eigenmächtig ab, sobald es ihnen besser geht, oder heben Restbestände für die nächste Erkrankung auf. In vielen Ländern sind Antibiotika ohne Rezept erhältlich. Hinzu kommt der massenhafte Einsatz in der Tierhaltung, wo Antibiotika in manchen Regionen nicht nur kranken Tieren verabreicht werden.
+
+Die Folgen sind bereits spürbar. Nach Schätzungen internationaler Studien sterben weltweit jährlich über eine Million Menschen unmittelbar an Infektionen mit resistenten Erregern. Besonders gefürchtet sind Krankenhauskeime, gegen die selbst Reservemittel kaum noch helfen. Die Weltgesundheitsorganisation warnt, ohne entschlossenes Handeln drohe eine Zeit, in der eine einfache Entzündung wieder lebensgefährlich werden könne.
+
+Gleichzeitig stockt die Entwicklung neuer Wirkstoffe. Für Pharmaunternehmen ist die Forschung wenig lukrativ, da neue Antibiotika möglichst selten eingesetzt werden sollen, um Resistenzen zu vermeiden. Regierungen diskutieren deshalb über neue Anreize, etwa garantierte Abnahmemengen oder Prämien für erfolgreiche Zulassungen.
+
+Doch auch jeder Einzelne kann zur Lösung beitragen. Mediziner empfehlen, Antibiotika nur nach ärztlicher Verordnung einzunehmen, die Packung wie verordnet aufzubrauchen und Reste in der Apotheke abzugeben. Gründliches Händewaschen und Impfungen verringern die Zahl der Infektionen und damit auch den Bedarf an Antibiotika. Denn jede Einnahme, die vermieden wird, trägt dazu bei, dass diese Medikamente auch in Zukunft wirken.
+---
+Q mc | Warum war die Entdeckung des Penicillins so wichtig? | weil es billig war ; *weil viele vorher tödliche Infektionen behandelbar wurden ; weil es gegen Viren wirkt | «Infektionen, die zuvor häufig tödlich verliefen, wurden plötzlich behandelbar». | Deadly infections became treatable.
+Q mc | Wie entstehen Resistenzen? | durch schlechte Ernährung ; *widerstandsfähige Bakterien überleben und breiten sich aus ; Antibiotika verwandeln sich in Viren | «… einzelne widerstandsfähige überleben und sich weiter ausbreiten». | Resistant bacteria survive and spread.
+Q rf | Antibiotika helfen gut gegen Erkältungen, die von Viren verursacht werden. | f | المضاد الحيوي ما بيشتغلش على الفيروسات. | They do not work against viruses.
+Q mc | Welches Verhalten von Patienten kritisiert der Text? | zu viel Sport ; *Medikamente zu früh absetzen oder Reste aufheben ; zu oft zum Arzt gehen | «Patienten setzen Medikamente eigenmächtig ab … oder heben Restbestände … auf». | Stopping early, keeping leftovers.
+Q mc | Wovor warnt die Weltgesundheitsorganisation? | vor zu vielen Impfungen ; *vor einer Zeit, in der einfache Entzündungen wieder lebensgefährlich werden ; vor neuen Viren | «… eine einfache Entzündung wieder lebensgefährlich werden könne». | Simple infections deadly again.
+Q rf | Für Pharmaunternehmen ist die Entwicklung neuer Antibiotika besonders lukrativ. | f | «… wenig lukrativ». | Not very profitable.
+Q mc | Was empfehlen Mediziner jedem Einzelnen? | Antibiotika vorbeugend zu nehmen ; *Antibiotika nur nach Verordnung zu nehmen und die Packung wie verordnet aufzubrauchen ; Reste in den Müll zu werfen | «… nur nach ärztlicher Verordnung einzunehmen, die Packung wie verordnet aufzubrauchen». | Only on prescription, finish as prescribed.
+Q order | Die Bedeutung der Antibiotika ; Wie Resistenzen entstehen ; Ursachen des Problems ; Folgen ; Fehlende neue Wirkstoffe ; Was jeder tun kann | الأهمية، المقاومة، الأسباب، النتايج، الأدوية الجديدة، دورك. | Importance, resistance, causes, effects, new drugs, your part.
+V Fortschritt ; tödlich ; Wirkstoff ; unempfindlich ; Resistenz ; vermehren ; Erbgut ; widerstandsfähig ; unsachgemäß ; verschreiben ; eigenmächtig ; verabreichen ; Erreger ; lukrativ ; Anreiz ; Verordnung
+E Umso alarmierender ist … | الأخطر بقى … | All the more alarming is …
+E zur Lösung beitragen | يساهم في الحل | to contribute to the solution
+E wie verordnet | زي ما الدكتور كتب | as prescribed
+
+@text c1-lernen
+lv C1
+title Nie zu alt zum Lernen
+ar عمرك ما تكبر على التعلم
+en Never too old to learn
+min 8
+gram Konnektoren · Relativsätze · Wortbildung
+---
+Noch vor einigen Jahrzehnten folgte das Berufsleben in Deutschland einem klaren Muster: Schule, Ausbildung oder Studium, danach vierzig Jahre im selben Beruf, nicht selten im selben Betrieb. Dieses Modell gilt heute als Auslaufmodell. Digitalisierung, Klimawandel und demografische Veränderungen verändern Berufe so grundlegend, dass einmal erworbenes Wissen nicht mehr für ein ganzes Arbeitsleben ausreicht. Lebenslanges Lernen ist vom Schlagwort zur Notwendigkeit geworden.
+
+Dabei hält sich hartnäckig das Vorurteil, Erwachsene lernten schlechter als Kinder. Die Lernforschung zeichnet ein differenzierteres Bild. Zwar nimmt die Geschwindigkeit, mit der neue Informationen verarbeitet werden, im Laufe des Lebens etwas ab. Erwachsene verfügen jedoch über einen großen Vorrat an Erfahrungen, an den sie neues Wissen anknüpfen können. Wer weiß, wozu er etwas lernt, und es sofort anwenden kann, lernt häufig effektiver als ein Schüler, dem der Sinn eines Stoffes verborgen bleibt.
+
+Entscheidend sind also weniger das Alter als die Bedingungen. Erwachsene brauchen Lernangebote, die sich mit Beruf und Familie vereinbaren lassen, die an ihr Vorwissen anschließen und deren Nutzen erkennbar ist. Digitale Kurse, die man abends oder unterwegs bearbeiten kann, haben die Möglichkeiten erheblich erweitert. Allerdings zeigen Untersuchungen, dass viele Teilnehmer reine Onlinekurse vorzeitig abbrechen, wohingegen eine Mischung aus selbstständigem Lernen und regelmäßigem Austausch mit Lehrkräften und anderen Lernenden die Erfolgsquote deutlich erhöht.
+
+Auffällig ist, dass ausgerechnet diejenigen, die Weiterbildung am dringendsten bräuchten, sie am seltensten nutzen. Beschäftigte mit geringer Qualifikation, deren Tätigkeiten besonders stark vom Wandel betroffen sind, nehmen deutlich seltener an Kursen teil als Akademiker. Gründe dafür sind fehlende Zeit, hohe Kosten, aber auch schlechte Erfahrungen aus der Schulzeit, die Unsicherheit und Prüfungsangst hinterlassen haben.
+
+Um das zu ändern, wurden verschiedene Förderinstrumente geschaffen. Unter bestimmten Voraussetzungen übernimmt der Staat einen Teil der Kurskosten, in mehreren Bundesländern haben Beschäftigte Anspruch auf bezahlte Bildungstage. Arbeitgeber, die ihre Mitarbeitenden während der Arbeitszeit qualifizieren, können ebenfalls Zuschüsse erhalten.
+
+Letztlich ist lebenslanges Lernen aber nicht nur eine Frage der Beschäftigungsfähigkeit. Wer neugierig bleibt, eine Sprache lernt oder ein Instrument, hält nachweislich auch sein Gehirn fit. Insofern ist jede Lernstunde eine Investition, die sich mehrfach auszahlt.
+---
+Q mc | Wie sah das Berufsleben früher oft aus? | häufige Berufswechsel ; *eine Ausbildung und danach Jahrzehnte im selben Beruf ; Arbeit nur in Teilzeit | «… danach vierzig Jahre im selben Beruf». | One job for decades.
+Q rf | Laut Lernforschung lernen Erwachsene grundsätzlich schlechter als Kinder. | f | البحث بيقول الصورة «differenzierter». | The picture is more nuanced.
+Q mc | Welchen Vorteil haben Erwachsene beim Lernen? | Sie verarbeiten schneller. ; *Sie können neues Wissen an viele Erfahrungen anknüpfen. ; Sie brauchen keine Pausen. | «… über einen großen Vorrat an Erfahrungen, an den sie neues Wissen anknüpfen können». | Experience to link to.
+Q mc | Was erhöht laut Untersuchungen die Erfolgsquote? | reine Onlinekurse ; *eine Mischung aus selbstständigem Lernen und Austausch ; möglichst lange Kurse | «… eine Mischung aus selbstständigem Lernen und regelmäßigem Austausch». | Blended learning.
+Q mc | Wer nimmt laut Text am seltensten an Weiterbildung teil? | Akademiker ; *Beschäftigte mit geringer Qualifikation ; Rentner | «Beschäftigte mit geringer Qualifikation … nehmen deutlich seltener … teil». | Low-qualified workers.
+Q rf | Schlechte Erfahrungen aus der Schulzeit können ein Grund sein, keine Kurse zu besuchen. | r | «… schlechte Erfahrungen aus der Schulzeit, die Unsicherheit und Prüfungsangst hinterlassen haben». | Yes.
+Q mc | Was haben Beschäftigte in mehreren Bundesländern? | kostenlose Studienplätze ; *Anspruch auf bezahlte Bildungstage ; eine kürzere Arbeitswoche | «… Anspruch auf bezahlte Bildungstage». | Paid education days.
+Q order | Das alte Muster des Berufslebens ; Wie Erwachsene lernen ; Gute Bedingungen für das Lernen ; Wer Weiterbildung zu selten nutzt ; Förderinstrumente ; Lernen als Investition | زمان، الكبار، الظروف، اللي بيتعلموا أقل، الدعم، الاستثمار. | Old pattern, adults, conditions, gap, funding, investment.
+V Muster ; Auslaufmodell ; grundlegend ; Notwendigkeit ; hartnäckig ; differenziert ; anknüpfen ; verborgen ; Vorwissen ; erheblich ; vorzeitig ; ausgerechnet ; Voraussetzung ; Beschäftigungsfähigkeit ; sich auszahlen
+E vom Schlagwort zur Notwendigkeit werden | يتحول من شعار لضرورة | to go from buzzword to necessity
+E Das Vorurteil hält sich hartnäckig. | الفكرة الغلط لسه مستمرة. | The prejudice persists.
+E Insofern … | من الناحية دي … | In this respect …
