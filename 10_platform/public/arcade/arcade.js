@@ -71,6 +71,7 @@
       skill.textContent = skills[i];
       art.append(skill);
     });
+    if (A.staff) M.insertAdjacentHTML("afterbegin", `<section class="courier" style="background:linear-gradient(120deg,#102044,#23677b)"><div><b lang="de">Drachenflug</b>${L({ar:"طيران حر ثلاثي الأبعاد · مواجهة تنين العاصفة",en:"3D flight · Challenge the storm dragon",de:"3D-Flug · Besiege den Sturmdrachen"})}</div><a class="abtn" href="/arcade/drache/?lang=${lang}">${T.play} ▸</a></section>`);
     if (A.staff) M.insertAdjacentHTML("beforeend", `<section class="courier" style="background:linear-gradient(90deg,#09243aea,#09243ac9),url(/arcade/sternpost/sky.webp) center/cover"><img width="76" height="60" alt="" src="/arcade/sternpost/ship.svg"><div><b lang="de">Sternpost</b>${L({ar:"بريد النجوم · ٦ رحلات وتحدي يومي",en:"Star mail · 6 flights and a daily challenge",de:"6 Flüge und eine Tagesmission"})}</div><a class="abtn" href="/arcade/sternpost/?lang=${lang}">${T.play} ▸</a></section>`);
     if (A.staff) M.insertAdjacentHTML("beforeend", `<section class="courier"><div><b lang="de">Kiez-Kurier</b>${skills[3]}</div><a class="abtn" href="/arcade/kurier/">${T.play} ▸</a></section>`);
     const tb = $("#trial"); if (tb) tb.onclick = async () => { tb.disabled = true; const r = await api("/api/me/arcade/trial", {}).catch(() => ({})); if (!r.ok) toast(r.error === "used" ? T.trialUsed : T.err, true); hub(); };
