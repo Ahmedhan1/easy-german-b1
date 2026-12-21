@@ -192,11 +192,15 @@ function describePlan(p,rules,games,settings) {
 // the previous EGP/40 quote + 5 USD, Speaking Club 25, Pro + Trainer 80). Books, PDF bundles and the builder's levels and
 // add-ons keep the EGP/40 conversion until the owner approves a change for them. A plan whose EGP price is 0 (coming soon)
 // stays 0. Orders store the price at creation, so existing orders keep their amounts.
-const USD_PLAN_PRICES = Object.freeze({ a1: 30, a2: 35, b1: 45, b2: 50, pro: 80, ziel: 205, komplett: 255, exam: 47, club: 25, private: 93 });
-/** @param {unknown} n EGP amount @param {string} [id] plan id, only for the plan's current (new) price */
+// Outside Egypt everything is sold in whole US dollars at the owner's ratio: 1 USD per 40 EGP (Pro 2999 EGP → 75 USD).
+// Plans round up to the next 5 USD, everything else (books, bundles, add-ons, builder) up to the next dollar,
+// so a price the owner edits in EGP moves its USD price with it.
+const USD_RATE = 40;
+/** @param {unknown} n EGP amount @param {string} [id] plan id, only for a plan's current (new) price */
 function usdPrice(n, id = "") {
   if (!(Number(n) > 0)) return 0;
-  return id && Object.hasOwn(USD_PLAN_PRICES, id) ? USD_PLAN_PRICES[/** @type {keyof typeof USD_PLAN_PRICES} */ (id)] : Math.max(1, Math.round(Number(n) / 40));
+  const d = Math.ceil(Number(n) / USD_RATE - 1e-9);
+  return Math.max(1, id ? Math.ceil(d / 5) * 5 : d);
 }
 // Regional catalogue prices are derived from EGP. Never trust client country, totals or currency.
 /** @param {Request & {cf?: {country?:string}}} req @param {Env} env */
@@ -1101,7 +1105,7 @@ async function api(req, env, ctx, p) {
         const rules=sectionRules(settings.plan_access?.sections || {}),games=gameRules(settings.arcade || {});
         return json(all.map(x=>{
           const display=describePlan({...x,extras:{ar:[],en:[],de:[]}},rules,games,settings);
-          return {...x,usd:usdPrice(x.price_new,x.id),usd_fixed:Object.hasOwn(USD_PLAN_PRICES,x.id),preview:display.features,intro:display.tagline,extras:x.extras || (Object.hasOwn(PLAN_INTRO,x.id)?{}:x.features)};
+          return {...x,usd:usdPrice(x.price_new,x.id),preview:display.features,intro:display.tagline,extras:x.extras || (Object.hasOwn(PLAN_INTRO,x.id)?{}:x.features)};
         }));
       }
       if (Mth === "PUT") {
@@ -3464,9 +3468,10 @@ const pubOrder = (o, S, cfg, L) => {
   const items=JSON.parse(o.items || "[]").map((/** @type {any} */ item)=>item.t==="p" && item.label ?
     {...item,title:[item.label,item.levels.join(" + "),item.months*30+" "+tri("يوم","days","Tage")[L]].filter(Boolean).join(" · ")}:item);
   const text = bank || o.status==="review"
-    ? tri("أرفق إيصال التحويل بالدولار. برجاء مراجعة وصول المبلغ قبل التفعيل.","I am attaching my USD transfer receipt. Please verify the funds before activation.","Anbei mein USD-Überweisungsbeleg. Bitte prüft vor der Freischaltung den Zahlungseingang.")
-    : tri("أحتاج مساعدة في التحويل البنكي بالدولار.","Please help me with my USD bank transfer.","Ich brauche Hilfe bei der USD-Überweisung.");
-  const t = usd ? [text[L],o.id,...items.map((/** @type {{title:string}} */ item)=>item.title),o.total+" USD"].join("\n") : orderText(o,S,L);
+    ? tri("تأكيد دفع بالدولار: تم التحويل البنكي، ومرفق الإيصال للمراجعة والتفعيل.","USD payment confirmation: the bank transfer is done; the receipt is attached for review and activation.","Bestätigung USD-Zahlung: Die Überweisung ist erledigt, der Beleg liegt zur Prüfung und Freischaltung bei.")
+    : tri("طلب بيانات التحويل البنكي بالدولار.","Request for the USD bank transfer details.","Anfrage der Bankdaten für die USD-Überweisung.");
+  const amount = tri("المبلغ","Amount","Betrag")[L], ref = tri("رقم الطلب","Order","Bestellung")[L];
+  const t = usd ? [text[L],`${ref}: ${o.id}`,...items.map((/** @type {{title:string}} */ item)=>item.title),`${amount}: ${o.total} USD`].join("\n") : orderText(o,S,L);
   return { bank, id: o.id, created: o.created, items, bands: JSON.parse(o.bands || "[]"), total: o.total, currency: o.currency, method: o.method,
   status: o.status, paid_at: o.paid_at || null, decided_at: ["approved", "rejected", "info"].includes(o.status) ? o.decided_at || null : null, receipt: !!o.receipt_key, payer_ref: o.payer_ref || "", admin_note: ["rejected", "info"].includes(o.status) ? o.admin_note || "" : "", kind: o.bands === "[]" ? "package" : "books", support: `https://wa.me/${shopWa(S,cfg)}?text=${encodeURIComponent(o.id)}`, wa: `https://wa.me/${shopWa(S, cfg)}?text=${encodeURIComponent(t)}` }; };
 

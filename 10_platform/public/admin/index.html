@@ -226,7 +226,7 @@ const emailHtml = (e) => esc(e || "").replace(/([@.])/g, "<wbr>$1").replace(/-/g
     async packages() {
       let P = await api("packages");
       // the USD price comes from the server (one price table); a changed EGP price shows its USD price after saving
-      const preview=(p,i)=>`<div class="planInfo small"><b dir="ltr" id="usd${i}">${p.usd ?? "–"} USD</b>${p.usd_fixed ? ` <span class="muted">(سعر دولار ثابت للباقة)</span>` : ""}<br>${esc((p.preview?.[CL]||[]).join(" • "))}</div>`;
+      const preview=(p,i)=>`<div class="planInfo small"><b dir="ltr" id="usd${i}">${p.usd ?? "–"} USD</b><span class="muted"> · برة مصر (الجنيه ÷ 40، لأقرب 5 دولار لفوق)</span><br>${esc((p.preview?.[CL]||[]).join(" • "))}</div>`;
       const CATS = [["level", "باقة مستوى"], ["bundle", "باقة شاملة"], ["special", "تدريب خاص"]];
       const read = () => $$("[data-i]").forEach((el) => { const p = P[+el.dataset.i], k = el.dataset.k;
         if (el.type === "checkbox") p[k] = el.checked ? 1 : 0; else if (el.type === "number") p[k] = +el.value;
@@ -243,7 +243,7 @@ const emailHtml = (e) => esc(e || "").replace(/([@.])/g, "<wbr>$1").replace(/-/g
           <button class="btn soft sm" data-up="${i}"${i === 0 ? " disabled" : ""}>↑ لفوق</button><button class="btn soft sm" data-rm="${i}">حذف</button></div></div>`; }).join("") + `<div class="save"><button class="btn soft" id="addP">+ باقة جديدة</button><button class="btn gold" id="saveP">حفظ الباقات</button><span class="msg ok" id="pm"></span></div>`;
         $("#lb").replaceWith(langbar(draw)); };
       draw();
-      V.oninput = e=>{const i=e.target.dataset.i;if(e.target.dataset.k==="price_new" && !P[+i]?.usd_fixed) $("#usd"+i).textContent="يتحدّث بعد الحفظ";};
+      V.oninput = e=>{const i=e.target.dataset.i;if(e.target.dataset.k==="price_new"){const v=+e.target.value;$("#usd"+i).textContent=v>0?Math.max(1,Math.ceil(Math.ceil(v/40-1e-9)/5)*5)+" USD":"–";}};
       V.onclick = async (e) => { const t = e.target;
         if (t.id === "addP") { read(); P.push({ id: "new" + P.length, category: "bundle", name: { ar: "باقة جديدة" }, tagline: {}, price_old: 0, price_new: 0, duration: {}, features: {}, highlight: 0, coming_soon: 0, active: 1 }); draw(); }
         if (t.dataset.rm) { read(); if (await ask("تحذف الباقة دي؟")) P.splice(+t.dataset.rm, 1); draw(); }
