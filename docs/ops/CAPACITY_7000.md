@@ -1,0 +1,90 @@
+# Capacity: 7,000 daily active students on Cloudflare Free
+
+Status: measured locally (wrangler pages dev, local D1, synthetic accounts) on commit 97db35d1.
+No production metrics were read. The Cloudflare dashboard numbers for the account must be checked before any decision.
+
+## Limits used (Cloudflare Free, per account, reset 00:00 UTC)
+
+| Limit | Free | 80 % budget (20 % headroom) |
+|---|---|---|
+| Worker requests (Pages Functions + every Worker on the account, incl. the books Worker `easygerman-a1`) | 100,000 / day | 80,000 |
+| Worker CPU | 10 ms / invocation | — |
+| D1 rows read | 5,000,000 / day | 4,000,000 |
+| D1 rows written | 100,000 / day | 80,000 |
+| KV reads / writes | 100,000 / 1,000 per day | 80,000 / 800 |
+| R2 class A / class B | 1M / 10M per month | — |
+| Workers AI | 10,000 neurons / day | 8,000 |
+
+Static files (pictures, JS, CSS, audio) do not count: they are outside `_routes.json`.
+
+## Measured per session (tools/capacity/journeys.js, meter `D1_METER=1`)
+
+Journeys: guest = 4 public pages; free = register + app + learn + shop; paid A1 = login + home + all 7 learning sections + home again; admin = login + students + shop + overview.
+
+| Journey | Worker calls before | Worker calls after | D1 rows read after | D1 rows written after |
+|---|---|---|---|---|
+| Guest | 10 | 7 | 11 | 2 |
+| Free (incl. one-time registration) | 14 | 12 | 74 | 18 (15 of them the registration) |
+| Paid A1 | 36 | 19 | 109 | 5 |
+| Admin | 7 | 7 | 328 | 2 |
+
+Paid rows read before the fix: 8,819 per session (assignments scanned on every gated file).
+
+Single study actions (measured one by one):
+
+| Action | Worker calls | D1 read | D1 written |
+|---|---|---|---|
+| Progress sync `POST /api/me/learn` | 1 | 1 | 1 |
+| Lesson check `POST /api/me/course/check` (not passed) | 1 | 3 | 0 |
+| Course state `GET /api/me/course` | 1 | 3 | 0 |
+
+Not measured: the books Worker (separate repo/Worker, same account), AI feedback (mocked locally), games, the interview simulator, uploads.
+
+CPU: local workerd shows 25–70 ms per invocation. This includes local overhead and is not comparable to production; production CPU per invocation must be read in the dashboard (Workers → Metrics → CPU time). The 10 ms limit is unverified.
+
+## Forecast (assumptions stated; 1 session = the journey above)
+
+Typical day: 7,000 students, each one session. Study actions assumed: paid +10 calls (syncs/checks), free +3.
+
+| Paid share | Navigation only | With study actions | vs 80,000 budget |
+|---|---|---|---|
+| 20 % | 93,800 | 124,600 | over |
+| 50 % | 108,500 | 154,000 | over |
+| 100 % | 133,000 | 203,000 | over |
+
+Heavy day (exam week, 1.5–2 sessions per student): ×1.5–2 of the above: 190,000–400,000 calls. Over.
+
+Peak concurrency (separate): 10 % of students in one hour, ~20 calls each = 14,000 calls/hour ≈ 4/s, bursts of ×5 ≈ 20/s. Free has no request-rate limit for this; D1 at ~4 rows per call is light. The risks at peak are the 10 ms CPU limit (unverified) and the daily cap being reached early in the day.
+
+D1 rows read: ~100 per student session → ~0.7M/day typical (14 % of 5M), ~1.4M heavy. Fine.
+D1 rows written: ~5 per session + 1 per progress sync; at 20 % paid ≈ 66,000/day typical (66 % of 100k), heavy day over 100k. Tight.
+KV: no KV traffic in these journeys; book licence grants write KV (1 per enrolment/renewal; 1,000/day limit). Books Worker KV reads per book opening are unmeasured.
+
+## Conclusion
+
+The first bottleneck is Worker requests (100,000/day for the whole account). Cloudflare Free cannot carry 7,000 daily students with 20 % headroom, even after the fixes in 97db35d1 (paid session 36 → 19 calls).
+
+Realistic ceiling on Free at an 80,000 budget, 20 % paid, minus nothing for the books Worker and marketing traffic:
+- navigation only: about 6,000 students/day
+- with typical study actions: about 4,500 students/day
+- heavy day: about 2,200–3,000 students/day
+
+The books Worker and public visitors reduce this further; their share must be read from the dashboard.
+
+## Options (owner decision; none applied)
+
+1. Workers Paid plan (USD 5/month, 10M requests/month included, 30 s CPU; D1 25B reads / 50M writes per month included). Removes the bottleneck for this target. Paid upgrade: needs approval, not done.
+2. Pick the market language on the client instead of in the Worker: public HTML pages then stay static. Guest 7 → 3 calls. Trade-off: an international first visit can show Arabic until /api/config answers (needs a design for the first paint).
+3. Throttle progress sync to at most one POST per 15–20 s (local storage keeps every change; flush on page hide). Needs the four tests that expect the server copy within ~2 s (learn, learn2, mockexam, course) to flush explicitly first.
+4. One `/api/me/home` call for me + continue + assignments + course + words: paid 19 → about 15.
+5. Private browser caching of public HTML (now `private, no-store`): fewer calls on back/forward and repeat visits; not measurable with these journeys.
+
+Even with 2–5 together (paid ≈ 12–13, guest 3), 7,000 students/day with study actions stay around 85,000–100,000 calls: still above the 80 % budget on Free.
+
+## How to measure again
+
+```bash
+cd 10_platform && printf 'D1_METER=1\n' >> .dev.vars   # local only, with AI_MOCK=1
+npx wrangler@4 pages dev --port 8824 --ip 127.0.0.1 > /tmp/wr.log 2>&1 &
+WRLOG=/tmp/wr.log node tools/capacity/journeys.js
+```
