@@ -13,7 +13,7 @@ import json, os
 B = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'public', 'learn')
 ld = lambda n: json.load(open(os.path.join(B, n + '.json'), encoding='utf-8'))
 R, H, W, S = ld('reading')['texts'], ld('listening')['items'], ld('writing')['tasks'], ld('speaking')['units']
-WEEKS = {'A1': 8, 'A2': 12, 'B1': 12, 'B2': 12}   # = package length (a1: 2 months, a2/b1/b2: 3 months)
+WEEKS = {'A1': 8, 'A2': 12, 'B1': 12, 'B2': 12, 'C1': 12}   # = package length (a1: 2 months, a2/b1/b2: 3 months)
 out = {}
 for lv, n in WEEKS.items():
     r = [x for x in R if x['lv'] == lv]; h = [x for x in H if x['lv'] == lv]; w = [x for x in W if x['lv'] == lv]; s = [x for x in S if x['lv'] == lv and x.get('t')]
@@ -24,7 +24,7 @@ for lv, n in WEEKS.items():
             t = r[i]
             items.append({'week': wk, 'skill': 'lesen', 'kind': 'text', 'required': 0, 'ref': ['read', lv, t['id']],
                           'title': f"Lesen · {t['title']}",
-                          'task': f"Lesen Sie den Text „{t['title']}“ (App → Lesen → {lv}) und beantworten Sie die Fragen dort. Schreiben Sie danach hier 3 Sätze: Worum geht es im Text? / اقرا النص وجاوب الأسئلة في التطبيق، وبعدين اكتب هنا 3 جمل عن النص."})
+                          'task': f"Lesen Sie den Text „{t['title']}“ (App → Lesen → {lv}) und beantworten Sie die Fragen dort. Schreiben Sie danach hier 3 Sätze: Worum geht es im Text? / اقرأ النص وأجب عن الأسئلة في التطبيق، ثم اكتب هنا 3 جمل عن النص."})
         if i < len(h):
             t = h[i]
             items.append({'week': wk, 'skill': 'hoeren', 'kind': 'text', 'required': 0, 'ref': ['hear', lv, t['id']],
@@ -40,14 +40,14 @@ for lv, n in WEEKS.items():
             t = s[i]
             items.append({'week': wk, 'skill': 'sprechen', 'kind': 'audio', 'required': 1, 'ref': ['speak', lv, t['id']],
                           'title': f"Sprechen · {t['title']}",
-                          'task': t['t']['de'] + ' Nehmen Sie Ihre Antwort auf (1–2 Minuten). / ' + t['t']['ar'] + ' سجّل إجابتك (دقيقة لـ 2).',
+                          'task': t['t']['de'] + ' Nehmen Sie Ihre Antwort auf (1–2 Minuten). / ' + t['t']['ar'] + ' سجّل إجابتك (من دقيقة إلى دقيقتين).',
                           'model': '\n'.join(f"{t['who'].get(a, a)}: {x}" for a, x in t.get('lines', []))})
         if wk == n:
             # An extra reading case, with automatic checking in the exam trainer.
             for case in ld('exams')['tests'][lv]:
                 if not case.get('optional'): continue
                 items.append({'week': wk, 'skill': 'lesen', 'kind': 'text', 'required': 0, 'ref': ['prep', lv, case['id']],
-                              'title': case['t'], 'task': 'Bearbeiten Sie die fünf Fragen. Begründen Sie zwei Antworten mit je einer Textstelle. / جاوب على الخمس أسئلة، واكتب الدليل من النص لإجابتين.'})
+                              'title': case['t'], 'task': 'Bearbeiten Sie die fünf Fragen. Begründen Sie zwei Antworten mit je einer Textstelle. / أجب عن الأسئلة الخمسة، واكتب الدليل من النص لإجابتين.'})
             items.append({'week': wk, 'skill': 'pruefung', 'kind': 'text', 'required': 0, 'ref': ['prep', lv, 'mock'],
                           'title': f"Probeprüfung {lv}",
                           'task': f"Machen Sie die komplette Probeprüfung {lv} (App → Prüfungstraining) und schreiben Sie hier Ihr Ergebnis pro Modul und was Ihnen schwer gefallen ist. / اعمل الامتحان التجريبي الكامل واكتب هنا نتيجتك في كل جزء وإيه اللي كان صعب."})

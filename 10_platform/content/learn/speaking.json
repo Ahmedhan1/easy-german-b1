@@ -3499,6 +3499,394 @@
     "arbeite",
     "interessieren"
    ]
+  },
+  {
+   "id": "s-c1-verhandlung",
+   "lv": "C1",
+   "kind": "rollenspiel",
+   "title": "Verhandeln: Ein Projekt gerät in Verzug",
+   "exam": "Format: C1 im Beruf · Verhandlungsgespräch",
+   "t": {
+    "de": "Ihr Team kann einen Termin nicht einhalten. Sprechen Sie mit der Kundin: Erklären Sie die Ursache, übernehmen Sie Verantwortung und handeln Sie eine Lösung aus.",
+    "ar": "فريقك لن يستطيع تسليم المشروع في موعده. تحدّث مع العميلة: اشرح السبب، وتحمّل المسؤولية، وتفاوض على حل.",
+    "en": "Your team will miss a deadline. Explain why, take responsibility and negotiate a solution."
+   },
+   "prep": [
+    "Ursache sachlich nennen",
+    "Verantwortung übernehmen",
+    "zwei Lösungen anbieten",
+    "Vereinbarung zusammenfassen"
+   ],
+   "phr": [
+    [
+     "Ich möchte offen mit Ihnen sprechen: …",
+     "أودّ أن أكون صريحًا معكِ: …",
+     "I want to be open with you: …"
+    ],
+    [
+     "Das hätten wir früher ansprechen müssen.",
+     "كان علينا أن نذكر ذلك مبكرًا.",
+     "We should have raised this earlier."
+    ],
+    [
+     "Ich kann Ihnen zwei Möglichkeiten anbieten.",
+     "يمكنني أن أعرض عليكِ خيارين.",
+     "I can offer you two options."
+    ],
+    [
+     "Kämen Sie uns entgegen, wenn …?",
+     "هل يمكنكم التساهل معنا إذا …؟",
+     "Would you meet us halfway if …?"
+    ],
+    [
+     "Ich halte also fest: …",
+     "إذن اتفقنا على ما يلي: …",
+     "So, to sum up: …"
+    ]
+   ],
+   "who": {
+    "C": "Kundin",
+    "B": "Sie"
+   },
+   "lines": [
+    [
+     "C",
+     "Sie wollten mich dringend sprechen. Gibt es Schwierigkeiten mit der Lieferung am Fünfzehnten?"
+    ],
+    [
+     "B",
+     "Ja, und ich möchte offen mit Ihnen sprechen. Bei den letzten Tests sind Fehler aufgetreten, die wir erst beheben müssen. Den vereinbarten Termin können wir deshalb nicht vollständig halten."
+    ],
+    [
+     "C",
+     "Das ist sehr ärgerlich. Wir haben unsere Schulungen bereits geplant. Warum erfahre ich das erst jetzt?"
+    ],
+    [
+     "B",
+     "Ihr Ärger ist berechtigt. Wir hatten gehofft, die Probleme noch rechtzeitig zu lösen, aber das hätten wir früher ansprechen müssen. Die Verantwortung dafür liegt bei uns."
+    ],
+    [
+     "C",
+     "Und was schlagen Sie nun vor?"
+    ],
+    [
+     "B",
+     "Ich kann Ihnen zwei Möglichkeiten anbieten. Entweder liefern wir alles zwei Wochen später, oder Sie erhalten die wichtigsten Funktionen pünktlich und den Rest Ende des Monats."
+    ],
+    [
+     "C",
+     "Die zweite Variante klingt besser. Allerdings erwarte ich dann, dass die Schulungsunterlagen ohne Aufpreis angepasst werden."
+    ],
+    [
+     "B",
+     "Damit bin ich einverstanden. Ich halte also fest: Die Grundfunktionen kommen am Fünfzehnten, der Rest bis zum Dreißigsten, und die Unterlagen passen wir kostenlos an. Die Bestätigung erhalten Sie noch heute schriftlich."
+    ]
+   ],
+   "check": [
+    "Ursache erklärt, nicht gerechtfertigt",
+    "Verantwortung übernommen",
+    "zwei Vorschläge gemacht",
+    "Ergebnis zusammengefasst"
+   ],
+   "img": "gen/s-b2-verhandlung.webp",
+   "need": [
+    "anbieten",
+    "verantwortung",
+    "vereinbarung"
+   ]
+  },
+  {
+   "id": "s-c1-visum",
+   "lv": "C1",
+   "kind": "rollenspiel",
+   "title": "Gespräch in der Visastelle: Fachkraft",
+   "exam": "Format: C1 im Alltag · Behördengespräch",
+   "t": {
+    "de": "Sie beantragen ein Visum als Fachkraft. Beantworten Sie die Fragen zu Stelle, Qualifikation, Wohnung und Zukunftsplänen genau und ruhig.",
+    "ar": "تتقدّم للحصول على تأشيرة عمل للكفاءات. أجب بدقة وهدوء عن أسئلة الوظيفة والمؤهل والسكن والخطط المستقبلية.",
+    "en": "You apply for a skilled-worker visa. Answer questions about job, qualification, housing and plans."
+   },
+   "prep": [
+    "Stelle und Arbeitgeber",
+    "Anerkennung des Abschlusses",
+    "Unterkunft für den Anfang",
+    "langfristige Pläne"
+   ],
+   "phr": [
+    [
+     "Ich habe einen unbefristeten Arbeitsvertrag bei …",
+     "لديّ عقد عمل غير محدد المدة لدى …",
+     "I have a permanent contract with …"
+    ],
+    [
+     "Mein Abschluss wurde als gleichwertig anerkannt.",
+     "تم الاعتراف بشهادتي كمعادِلة.",
+     "My degree was recognised as equivalent."
+    ],
+    [
+     "Den Bescheid habe ich im Original dabei.",
+     "القرار الأصلي معي.",
+     "I have the original decision with me."
+    ],
+    [
+     "Für die ersten Monate wohne ich …",
+     "سأسكن في الأشهر الأولى …",
+     "For the first months I will live …"
+    ],
+    [
+     "Falls Unterlagen fehlen, reiche ich sie umgehend nach.",
+     "إذا نقصت أوراق فسأسلّمها فورًا.",
+     "If anything is missing I will hand it in at once."
+    ]
+   ],
+   "who": {
+    "A": "Sachbearbeiterin",
+    "B": "Sie"
+   },
+   "lines": [
+    [
+     "A",
+     "Guten Tag. Bitte schildern Sie mir kurz, zu welchem Zweck Sie nach Deutschland reisen möchten."
+    ],
+    [
+     "B",
+     "Guten Tag. Ich habe einen unbefristeten Arbeitsvertrag als Bauingenieur bei einem Planungsbüro in Leipzig und möchte die Stelle im April antreten."
+    ],
+    [
+     "A",
+     "Wie sind Sie auf diese Stelle aufmerksam geworden?"
+    ],
+    [
+     "B",
+     "Über eine Stellenanzeige im Internet. Danach gab es zwei Gespräche per Video, eines mit der Personalabteilung und eines mit dem Projektleiter."
+    ],
+    [
+     "A",
+     "Ist Ihr Studienabschluss in Deutschland anerkannt?"
+    ],
+    [
+     "B",
+     "Ja, mein Abschluss wurde als gleichwertig eingestuft. Den Bescheid habe ich im Original und als Kopie dabei."
+    ],
+    [
+     "A",
+     "Haben Sie bereits eine Unterkunft?"
+    ],
+    [
+     "B",
+     "Für die ersten drei Monate stellt mir der Arbeitgeber eine möblierte Wohnung zur Verfügung. In dieser Zeit werde ich mir selbst etwas suchen."
+    ],
+    [
+     "A",
+     "Und welche Pläne haben Sie langfristig?"
+    ],
+    [
+     "B",
+     "Zunächst möchte ich mich gut einarbeiten und mein Deutsch weiter verbessern. Sollten noch Unterlagen fehlen, reiche ich sie selbstverständlich umgehend nach."
+    ]
+   ],
+   "check": [
+    "Zweck in zwei Sätzen",
+    "genaue Angaben",
+    "keine widersprüchlichen Aussagen",
+    "ruhig und höflich"
+   ],
+   "img": "gen/l-a1-amt.webp",
+   "need": [
+    "arbeitsvertrag",
+    "abschluss",
+    "unterlagen"
+   ]
+  },
+  {
+   "id": "s-c1-feedback",
+   "lv": "C1",
+   "kind": "rollenspiel",
+   "title": "Kritik konstruktiv äußern",
+   "exam": "Format: C1 im Beruf · Mitarbeitergespräch",
+   "t": {
+    "de": "Eine Kollegin gibt ihre Berichte regelmäßig zu spät ab. Führen Sie ein klärendes Gespräch: Beschreiben Sie das Problem, hören Sie zu und vereinbaren Sie eine Lösung.",
+    "ar": "زميلة تسلّم تقاريرها متأخرة باستمرار. أدِر حوارًا لتوضيح الأمر: صف المشكلة، واستمع إليها، واتفقا على حل.",
+    "en": "A colleague keeps handing in reports late. Describe the problem, listen and agree on a solution."
+   },
+   "prep": [
+    "Beobachtung statt Vorwurf",
+    "Folgen nennen",
+    "nachfragen und zuhören",
+    "konkrete Vereinbarung"
+   ],
+   "phr": [
+    [
+     "Mir ist aufgefallen, dass …",
+     "لاحظتُ أنّ …",
+     "I have noticed that …"
+    ],
+    [
+     "Das führt dazu, dass …",
+     "هذا يؤدي إلى …",
+     "As a result …"
+    ],
+    [
+     "Woran liegt das aus Ihrer Sicht?",
+     "ما السبب من وجهة نظركِ؟",
+     "What is the reason from your point of view?"
+    ],
+    [
+     "Ich kann das gut nachvollziehen.",
+     "أتفهّم ذلك جيدًا.",
+     "I can well understand that."
+    ],
+    [
+     "Was halten Sie davon, wenn wir …?",
+     "ما رأيكِ لو …؟",
+     "What would you think if we …?"
+    ]
+   ],
+   "who": {
+    "C": "Kollegin",
+    "B": "Sie"
+   },
+   "lines": [
+    [
+     "B",
+     "Schön, dass Sie sich Zeit nehmen. Mir ist aufgefallen, dass die letzten drei Monatsberichte erst nach dem Termin angekommen sind."
+    ],
+    [
+     "C",
+     "Ja, das stimmt leider. Es war in letzter Zeit einfach sehr viel."
+    ],
+    [
+     "B",
+     "Das führt dazu, dass die Kollegen in der Buchhaltung ihre Zahlen nicht rechtzeitig abschließen können. Woran liegt das aus Ihrer Sicht?"
+    ],
+    [
+     "C",
+     "Mir fehlen oft Daten aus den anderen Abteilungen. Ich muss mehrmals nachfragen, und dann ist der Termin schon vorbei."
+    ],
+    [
+     "B",
+     "Das kann ich gut nachvollziehen, und es war mir nicht bewusst. Was halten Sie davon, wenn wir für alle Abteilungen einen früheren Stichtag festlegen?"
+    ],
+    [
+     "C",
+     "Das würde mir sehr helfen. Dann hätte ich drei Tage Zeit, alles zusammenzuführen."
+    ],
+    [
+     "B",
+     "Gut. Ich informiere heute noch die Abteilungen, und Sie sagen mir sofort Bescheid, wenn etwas fehlt. In vier Wochen schauen wir gemeinsam, ob es besser läuft."
+    ],
+    [
+     "C",
+     "Einverstanden. Danke, dass Sie mich direkt darauf angesprochen haben."
+    ]
+   ],
+   "check": [
+    "Beobachtung ohne Vorwurf",
+    "Folge genannt",
+    "Ursache erfragt",
+    "Termin für die Überprüfung"
+   ],
+   "img": "gen/s-b2-diskussion.webp",
+   "need": [
+    "aufgefallen",
+    "nachvollziehen",
+    "vereinbaren"
+   ]
+  },
+  {
+   "id": "s-c1-fachgespraech",
+   "lv": "C1",
+   "kind": "praesentieren",
+   "title": "Fachgespräch: Das eigene Berufsfeld erklären",
+   "exam": "Format: telc C1 · Mündlicher Ausdruck (Präsentation und Nachfragen)",
+   "t": {
+    "de": "Erklären Sie einer Fachfremden in 3 Minuten Ihr Berufsfeld: Aufgaben, aktuelle Entwicklung, eine Herausforderung. Beantworten Sie danach zwei Nachfragen.",
+    "ar": "اشرح مجال عملك في 3 دقائق لشخص من خارج التخصص: المهام، والتطور الحالي، وتحدٍّ واحد. ثم أجب عن سؤالين.",
+    "en": "Explain your professional field to a layperson in 3 minutes, then answer two questions."
+   },
+   "prep": [
+    "Fachbegriffe erklären",
+    "anschaulicher Vergleich",
+    "aktuelle Entwicklung",
+    "eine Herausforderung"
+   ],
+   "phr": [
+    [
+     "Darunter versteht man, vereinfacht gesagt, …",
+     "يُقصد بذلك ببساطة …",
+     "Put simply, this means …"
+    ],
+    [
+     "Man kann sich das vorstellen wie …",
+     "يمكن تخيّل ذلك مثل …",
+     "You can picture it like …"
+    ],
+    [
+     "In den letzten Jahren zeichnet sich ab, dass …",
+     "يتضح في السنوات الأخيرة أنّ …",
+     "In recent years it has become clear that …"
+    ],
+    [
+     "Die größte Herausforderung besteht darin, …",
+     "أكبر تحدٍّ يكمن في …",
+     "The biggest challenge is …"
+    ],
+    [
+     "Damit sprechen Sie einen wichtigen Punkt an.",
+     "تطرحين نقطة مهمة.",
+     "You raise an important point."
+    ]
+   ],
+   "who": {
+    "B": "Sie",
+    "A": "Zuhörerin"
+   },
+   "lines": [
+    [
+     "B",
+     "Ich arbeite in der Logistik, genauer gesagt in der Tourenplanung. Darunter versteht man, vereinfacht gesagt, die Kunst, viele Pakete mit möglichst wenigen Kilometern ans Ziel zu bringen."
+    ],
+    [
+     "B",
+     "Man kann sich das vorstellen wie einen großen Einkauf in zwanzig Geschäften: Wer ohne Plan losfährt, ist abends noch unterwegs. Genau solche Wege berechnen wir, nur für Hunderte von Fahrzeugen."
+    ],
+    [
+     "B",
+     "In den letzten Jahren zeichnet sich ab, dass Programme immer mehr dieser Berechnungen übernehmen. Unsere Aufgabe verschiebt sich dadurch: Wir prüfen die Vorschläge und greifen ein, wenn eine Straße gesperrt ist oder ein Fahrer ausfällt."
+    ],
+    [
+     "B",
+     "Die größte Herausforderung besteht darin, schnelle Lieferung und Klimaschutz miteinander zu vereinbaren."
+    ],
+    [
+     "A",
+     "Könnten Programme Ihre Arbeit nicht irgendwann vollständig ersetzen?"
+    ],
+    [
+     "B",
+     "Damit sprechen Sie einen wichtigen Punkt an. Die Berechnung ja, die Verantwortung nein. Wenn etwas Unerwartetes passiert, braucht es jemanden, der mit Fahrern und Kunden spricht."
+    ],
+    [
+     "A",
+     "Und was könnten Kunden selbst zum Klimaschutz beitragen?"
+    ],
+    [
+     "B",
+     "Eine Menge: Bestellungen bündeln, auf Expresslieferungen verzichten und Pakete an eine Abholstation schicken lassen."
+    ]
+   ],
+   "check": [
+    "Fachbegriff erklärt",
+    "Vergleich verwendet",
+    "Entwicklung und Herausforderung",
+    "auf Nachfragen eingegangen"
+   ],
+   "img": "gen/s-b2-vortrag.webp",
+   "need": [
+    "herausforderung",
+    "entwicklung",
+    "vereinfacht"
+   ]
   }
  ]
 }
