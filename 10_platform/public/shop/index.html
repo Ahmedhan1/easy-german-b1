@@ -15,7 +15,7 @@
 <!--/seo-->
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="/assets/fonts/main.css?v=38d8c3efeb">
-<script src="/assets/i18n.js?v=aea8cfb8b5"></script><link rel="stylesheet" href="/assets/site.css?v=05ca295ec2">
+<script src="/assets/i18n.js?v=06e0f4427e"></script><link rel="stylesheet" href="/assets/site.css?v=05ca295ec2">
 <style>
 body:not(:has(>header.top)){padding-top:112px}
 .shop-hero{background:linear-gradient(105deg,#0e3139 36%,#154f52e8 65%,#154f5240),url(/assets/berlin.svg) right 45%/48% auto no-repeat,#0e3139;color:#fff;padding:44px 0 34px}.shop-hero h1{font-size:clamp(26px,4.4vw,42px);margin:0 0 10px;line-height:1.25}
@@ -115,6 +115,10 @@ body:not(:has(>header.top)){padding-top:112px}
     const j = await r.json().catch(() => ({ ok: false })); if (r.status === 401) j.login = true; return j; };
   const toast = (m, ok = true) => { const el = document.createElement("div"); el.className = "card"; el.setAttribute("role", "status"); el.style.cssText = `position:fixed;bottom:80px;left:50%;transform:translateX(-50%);z-index:99;max-width:min(520px,92vw);border-color:${ok ? "#9ED9B8" : "#F5C2C9"};box-shadow:0 12px 30px rgba(0,0,0,.18)`; el.textContent = m; document.body.appendChild(el); setTimeout(() => el.remove(), 5000); };
   let C = await api("catalog"); const cur = unit({ currency: C.currency?.en }); if (!C.ok) { $("#books").innerHTML = `<p class="muted">—</p>`; return; }
+  if (cur==="USD") {
+    const how={ar:"حوّل بالدولار للبيانات الموضحة في الطلب، وأرسل الإيصال على واتساب. التفعيل بعد مراجعة وصول المبلغ.",en:"Use the USD bank details on your order and send the receipt via WhatsApp. We activate access after verifying the funds.",de:"Überweise in USD an die in der Bestellung angegebene Bankverbindung. Sende den Beleg per WhatsApp. Wir prüfen den Zahlungseingang vor der Freischaltung."}[lang];
+    X.faq=X.faq.map(([q,a])=>[q,/InstaPay/i.test(a)?how:a]); X.how=[how];X.m_whatsapp=how;C.instapay={};
+  }
   const LV = ["A1", "A2", "B1", "B2"], byBand = Object.fromEntries(C.books.map((b) => [b.band, b])), owned = new Set(C.owned || []);
   const CART_KEY = C.user && C.user.id ? "dd_cart_u" + C.user.id : "dd_cart";
   try { if (CART_KEY !== "dd_cart" && localStorage.getItem("dd_cart")) { if (!localStorage.getItem(CART_KEY)) localStorage.setItem(CART_KEY, localStorage.getItem("dd_cart")); localStorage.removeItem("dd_cart"); } } catch {}
@@ -163,7 +167,7 @@ body:not(:has(>header.top)){padding-top:112px}
       if (step !== "form") h += `<button class="btn gold" data-go>${X.checkout}</button>`;
       else if (!C.user) h += `<div class="card"><b>${X.login}</b><p class="muted small">${X.loginWhy}</p><a class="btn gold" href="/account/?next=/shop/" data-remember>${X.login.split(" ").slice(0, 2).join(" ")} →</a></div>`;
       else h += `<form id="cf" class="card" style="display:grid;gap:8px"><p class="muted small" id="asWho" style="margin:0">${{ ar: "بتطلب بحساب", en: "Ordering as", de: "Bestellung als" }[lang] || "Ordering as"} <b>${esc(C.user.email || C.user.name)}</b> · <a href="#" id="notMe">${{ ar: "مش أنت؟ اخرج", en: "Not you? Sign out", de: "Nicht du? Abmelden" }[lang] || "Not you? Sign out"}</a></p><label class="f">${X.name}<input class="f" name="name" required value="${esc(C.user.name)}"></label><label class="f">${X.phone}<input class="f ltr" name="phone" required inputmode="tel" value="${esc(C.user.phone)}"></label>
-        <fieldset style="border:0;padding:0;margin:0"><legend class="f">${X.method}</legend><label style="display:block"><input type="radio" name="method" value="instapay" checked> ${X.m_instapay}</label><label style="display:block"><input type="radio" name="method" value="whatsapp"> ${X.m_whatsapp}</label></fieldset>
+        <fieldset style="border:0;padding:0;margin:0"><legend class="f">${X.method}</legend>${cur==="USD"?"":`<label style="display:block"><input type="radio" name="method" value="instapay" checked> ${X.m_instapay}</label>`}<label style="display:block"><input type="radio" name="method" value="whatsapp" ${cur==="USD"?"checked":""}> ${X.m_whatsapp}</label></fieldset>
         <label class="f">${X.noteL}<input class="f" name="note" maxlength="300"></label>
         <div class="small" style="background:#FFFBEA;border:1px solid #F5D77A;border-radius:10px;padding:10px">${(X.how || []).map((x, i) => `<div>${i + 1}. ${x}</div>`).join("")}${(C.instapay || {}).handle || (C.instapay || {}).phone ? `<div style="margin-top:6px"><b>InstaPay:</b> <span class="ltr">${esc(C.instapay.handle || C.instapay.phone)}</span></div>` : ""}</div>
         <button class="btn gold" type="submit">${X.confirm} · ${total()} ${cur}</button><p class="muted small" style="margin:0">${X.pdfOnly}</p></form>`;
@@ -171,12 +175,13 @@ body:not(:has(>header.top)){padding-top:112px}
     d.innerHTML = h; $("#drawer").classList.remove("hide");
     const nm = $("#notMe"); if (nm) nm.onclick = async (e) => { e.preventDefault(); await fetch("/api/auth/logout", { method: "POST", headers: { "content-type": "application/json" }, body: "{}" }).catch(() => {}); location.href = "/account/?next=" + encodeURIComponent("/shop/"); };
     const f = $("#cf"); if (f) f.onsubmit = async (e) => { e.preventDefault(); const fd = new FormData(f), btn = $("button[type=submit]", f); btn.disabled = true;
-      const r = await api("order", { method: "POST", body: { items: ls, name: fd.get("name"), phone: fd.get("phone"), method: fd.get("method"), note: fd.get("note") } }); btn.disabled = false;
+      const r = await api("order", { method: "POST", body: { quote:{currency:cur==="USD"?"USD":"EGP",total:total()},items: ls, name: fd.get("name"), phone: fd.get("phone"), method: fd.get("method"), note: fd.get("note") } }); btn.disabled = false;
       if (!r.ok) return toast("✗ " + (r.error || "Error"), false);
       cart = []; saveCart(); $("#drawer").classList.add("hide"); showPay(r.order); };
   }
   function track(o) { const i = { awaiting_payment: 1, review: 2, info: 1, approved: 4, rejected: 2 }[o.status] ?? 0; return `<div class="track">${X.tr.map((t, j) => `<span class="${j < i ? "done" : j === i ? "on" : ""}">${j < i ? "✓ " : ""}${t}</span>`).join("")}</div>`; }
   function showPay(o) {
+    if (o.currency==="USD") { location.href="/shop/orders/?id="+encodeURIComponent(o.id); return; }
     const ip = C.instapay, hasIP = ip.handle || ip.phone || ip.link, el = $("#pay"); el.hidden = false;
     el.innerHTML = `<div class="card" style="border:2px solid #F5B700"><h2 style="margin-top:0">${X.payT}</h2>${track(o)}
       <div class="row2" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0"><div><div class="muted small">${X.order}</div><div class="copy"><b>${o.id}</b><button class="btn sm soft" data-copy="${o.id}">⧉</button></div></div><div><div class="muted small">${X.amount}</div><div class="copy"><b>${o.total} ${unit(o)}</b><button class="btn sm soft" data-copy="${o.total}">⧉</button></div></div></div>

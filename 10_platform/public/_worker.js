@@ -112,7 +112,7 @@ const DEFAULT_PACKAGES = [
  * The Worker's bindings and settings (wrangler.toml, secrets). AI provider keys are read by name (GROQ_API_KEY, …_2…),
  * hence the index signature.
  * @typedef {{ DB: D1Database, UPLOADS: R2Bucket, LIC: KVNamespace, ASSETS: Fetcher, HOST?: Fetcher,
- *   SECRET: string, ADMIN_PASSWORD?: string, GOOGLE_CLIENT_ID?: string, TURNSTILE_SECRET?: string, TURNSTILE_SITEKEY?: string,
+ *   SECRET: string, ADMIN_PASSWORD?: string, USD_BANK_JSON?: string, GOOGLE_CLIENT_ID?: string, TURNSTILE_SECRET?: string, TURNSTILE_SITEKEY?: string,
  *   RESEND_API_KEY?: string, BREVO_API_KEY?: string, CF_EMAIL_TOKEN?: string, CF_ACCOUNT_ID?: string, MAIL_FROM?: string,
  *   AI_MOCK?: string, GROQ_DEV_RELAY?: string, AI?: { run: (model: string, input: any) => Promise<any> }, MAIL_MOCK?: string, GOOGLE_MOCK?: string, SELF_HOSTED?: string, [name: string]: unknown }} Env
  */
@@ -145,19 +145,63 @@ const PKG_ENT = {
 const pkgEnt = (pk) => { const d = PKG_ENT[pk.id] || { manual: 1, months: 3, sessions: 0 }, o = pk.ent || {};
   const lv = (a) => (Array.isArray(a) ? a.filter((l) => LEVELS.includes(l)) : null);
   return { levels: lv(o.levels) || d.levels || [], pick: lv(o.pick) || d.pick || null, months: Math.max(1, int(o.months, d.months || 3)), sessions: Math.max(0, int(o.sessions, d.sessions || 0)), trainer: o.trainer != null ? !!o.trainer : !!d.trainer, manual: o.manual != null ? !!o.manual : !!d.manual }; };
+/** @type {Record<string,Record<string,string>>} */
+const PLAN_INTRO = {
+  a1: tri("ابدأ من الصفر. عرّف بنفسك واطلب احتياجاتك وافهم المواعيد البسيطة.","Start from scratch. Introduce yourself, ask for what you need and understand appointments.","Starte bei null. Stell dich vor, äußere Wünsche und verstehe Terminabsprachen."),
+  a2: tri("اتعامل مع مواقف السكن والتسوّق والمواصلات واكتب رسائل قصيرة.","Handle housing, shopping and travel situations and write short messages.","Meistere Alltagssituationen beim Wohnen, Einkaufen und Reisen und schreibe kurze Nachrichten."),
+  b1: tri("اشرح رأيك واحكِ تجربة واتدرّب على مراسلات الشغل والحياة اليومية.","Explain your views, describe experiences and practise everyday and workplace correspondence.","Begründe deine Meinung, berichte von Erlebnissen und übe private und berufliche Korrespondenz."),
+  b2: tri("ناقش موضوعات معقّدة، لخّص نصوص واكتب حجج واضحة للشغل والدراسة.","Discuss complex topics, summarise texts and build clear arguments for study and work.","Diskutiere komplexe Themen, fasse Texte zusammen und argumentiere in Studium und Beruf."),
+  pro: tri("ركّز على مستوى واحد بخطة تجمع الدراسة الذاتية والتطبيق مع مدرّب.","Focus on one level with independent study and guided practice.","Konzentriere dich auf eine Stufe mit Selbststudium und betreuter Praxis."),
+  ziel: tri("ابنِ أساسك خطوة بخطوة لحد ما تقدر تتصرف باستقلالية في مواقف الحياة والشغل.","Progress from first conversations to handling everyday and professional situations independently.","Vom ersten Gespräch bis zum selbstständigen Handeln in Alltag und Beruf."),
+  komplett: tri("مسار متصل من أول جملة لحد مناقشات الدراسة والعمل المتقدمة.","One continuous path from first sentences to advanced workplace and academic discussions.","Ein durchgehender Lernweg vom ersten Satz bis zur Fachdiskussion."),
+  exam: tri("اختار B1 أو B2 واشتغل على إدارة الوقت ودقة الإجابات قبل الامتحان. رسوم الامتحان الرسمي غير مشمولة.","Choose B1 or B2 to practise timing and accuracy. Official examination fees are separate.","Übe auf B1 oder B2 mit Fokus auf Zeitmanagement und Genauigkeit. Offizielle Prüfungsgebühren sind nicht enthalten."),
+  club: tri("محادثات جماعية في مواقف حقيقية مع تدريب على الرد السريع وتبادل الأدوار.","Practise responding naturally and taking turns in small-group conversations.","Übe in Gruppengesprächen, spontan zu reagieren und andere zu Wort kommen zu lassen."),
+  private: tri("حصص فردية مبنية على هدفك، من تواصل الشغل لحد الاستعداد لمقابلة.","One-to-one lessons tailored to your goals, from workplace communication to interview preparation.","Einzelunterricht nach deinen Zielen, von der Kommunikation am Arbeitsplatz bis zum Vorstellungsgespräch.")
+};
+/** @type {Record<string,Record<string,string>>} */
+const PLAN_SKILLS = {
+  gram:tri("قواعد تطبيقية","Applied grammar","Grammatikübungen"),read:tri("فهم المقروء","Reading","Leseverstehen"),
+  hear:tri("استماع","Listening","Hörverstehen"),write:tri("كتابة","Writing","Schreiben"),speak:tri("محادثة ونطق","Speaking and pronunciation","Sprechen und Aussprache"),
+  watch:tri("فيديوهات","Video lessons","Videolektionen"),fun:tri("أنشطة تفاعلية","Interactive activities","Interaktive Übungen"),
+  prep:tri("تدريبات امتحانات","Exam practice","Prüfungstraining"),beruf:tri("ألماني للشغل","Workplace German","Deutsch im Beruf"),
+  interview:tri("محاكي المقابلات","Interview simulator","Bewerbungssimulator"),hire:tri("خدمة العملاء","Customer service","Kundenservice")
+};
+/** @param {any} p @param {Record<string,SecRule>} rules @param {any} games @param {any} settings */
+function describePlan(p,rules,games,settings) {
+  if(p.coming_soon) return p;
+  const id=String(p.id).toLowerCase(), e=p.ent, duration=tri(`${e.months*30} يوم`,`${e.months*30} days`,`${e.months*30} Tage`);
+  const open=SECTIONS.filter(k=>rules[k].pkgs==="*" || rules[k].pkgs.includes(id));
+  const tier=games.tiers[games.plan_tier[id] || games.default_tier];
+  const features=Object.fromEntries((/** @type {const} */ (["ar","en","de"])).map(l=>{
+    const levels=e.pick?.length ? tri("مستوى واحد من","Choose one level","Wähle eine Stufe")[l]+" "+e.pick.join(" / ") :
+      e.levels.length ? e.levels.join(" → ") : tri("تحديد المستوى مع الفريق","Level agreed with our team","Niveau nach Absprache")[l];
+    const parts=[levels, e.trainer && tri("مدرّب شخصي للمتابعة والتصحيح","Personal trainer and feedback","Persönliche Betreuung mit Feedback")[l],
+      e.sessions ? e.sessions+" "+tri("جلسة بالحجز","sessions by reservation","Termine nach Buchung")[l] : tri("دراسة ذاتية بدون جلسات مباشرة","Self-study without live sessions","Selbststudium ohne Live-Termine")[l]];
+    if(open.length) parts.push(open.map(k=>PLAN_SKILLS[k][l]).join(" · "));
+    if(open.includes("read") && rdCfg(settings).enabled) parts.push(tri("قراءة يومية مع اختبارات ونقاط XP","Daily reading with quizzes and XP","Tägliches Lesen mit Quiz und XP")[l]);
+    if(games.enabled && !games.staff_only && tier?.daily && tier.games?.length)
+      parts.push(tri("جلسات لعب يوميًا بعد مهمة التعلّم","daily game sessions after the learning mission","Spielrunden täglich nach der Lernaufgabe")[l]+" × "+tier.daily);
+    if (["level","bundle"].includes(p.category)) parts.push(tri("كتب تفاعلية للمستويات المفعّلة، واجبات وامتحان نهاية المستوى بشروط التقدّم","Interactive books for enrolled levels, homework and a progress-gated final exam","Interaktive Bücher für gebuchte Stufen, Hausaufgaben und Abschlussprüfung nach Lernfortschritt")[l]);
+    const extras = p.extras?.[l] ?? (!Object.hasOwn(PLAN_INTRO,id) ? p.features?.[l]:[]);
+    if(Array.isArray(extras)) parts.push(...extras);
+    return [l,parts.filter(Boolean)];
+  }));
+  return {...p,features,duration,tagline:Object.hasOwn(PLAN_INTRO,id)?{...PLAN_INTRO[id],...p.intro}:p.intro || p.tagline};
+}
 // Regional catalogue prices are derived from EGP. Never trust client country, totals or currency.
 /** @param {Request & {cf?: {country?:string}}} req @param {Env} env */
 function market(req, env) {
   const mock = env.AI_MOCK === "1" && ["localhost","127.0.0.1"].includes(new URL(req.url).hostname);
   const cc = String(mock ? req.headers.get("X-Test-Market") || "EG" : req.cf?.country || "").toUpperCase();
   const usd = /^[A-Z]{2}$/.test(cc) && !["EG","XX"].includes(cc);
-  return { code: usd ? "USD" : "EGP", labels: usd ? tri("USD","USD","USD") : null,
-    price: (/** @type {unknown} */ n, id = "") => !usd ? Number(n) : id === "pro" && Number(n) === 2999 ? 75 : Math.round(Number(n) * 2.5) / 100 };
+  const ui = usd ? (["DE","AT","LI"].includes(cc) || /^de(-|,|;|$)/i.test(req.headers.get("Accept-Language") || "") ? "de" : "en") : "";
+  return { ui, code: usd ? "USD" : "EGP", labels: usd ? tri("USD","USD","USD") : null,
+    price: (/** @type {unknown} */ n, id = "") => !usd ? Number(n) : Number(n) > 0 ? Math.max(1,Math.round(Number(n) / 40)) : 0 };
 }
 /** @param {Env} env @returns {Promise<Array<{id:string,name:any,ent:any,active:number,coming_soon?:boolean|number,price_new?:number,price_old?:number,[key:string]:any}>>} */
 async function getPackages(env, all = false) {
   const r = (await env.DB.prepare(`SELECT * FROM packages2 ${all ? "" : "WHERE active = 1"} ORDER BY sort`).all()).results || [];
-  if (!r.length) return DEFAULT_PACKAGES.map((p) => ({ ...p, active: 1, ent: pkgEnt(p) }));
+  if (!r.length && (all || !(await env.DB.prepare("SELECT 1 FROM packages2 LIMIT 1").first()))) return DEFAULT_PACKAGES.map((p) => ({ ...p, active: 1, ent: pkgEnt(p) }));
   return r.map((x) => { const d = { ...JSON.parse(String(x.data)), id: x.id, active: x.active }; return { ...d, ent: pkgEnt(d) }; });
 }
 
@@ -792,9 +836,12 @@ async function api(req, env, ctx, p) {
     const s = await getSettings(env), pub = /** @type {Record<string,any>} */ ({});
     PUBLIC_KEYS.forEach((k) => (pub[k] = s[k]));
     const region = market(req, env);
-    pub.packages = (await getPackages(env)).map(pk => ({ ...pk, price_new: region.price(pk.price_new, pk.id), price_old: region.price(pk.price_old || 0) }));
+    const products=await getPackages(env),rules=sectionRules(s.plan_access?.sections || {}),games=gameRules(s.arcade || {});
+    pub.packages = products.map(pk => ({ ...describePlan(pk,rules,games,s), price_new: region.price(pk.price_new, pk.id), price_old: region.price(pk.price_old || 0) }));
     if (region.labels) {
       pub.currency = region.labels;
+      pub.faqs = (s.faqs||[]).map((/** @type {any} */ f)=>/InstaPay/i.test(JSON.stringify(f.a)) ?
+        {...f,a:tri("اختار الباقة وسجّل الدخول لعرض بيانات التحويل بالدولار. أرسل الإيصال على واتساب وانتظر مراجعة وصول المبلغ.","Choose your plan and sign in for USD transfer details. Send the receipt via WhatsApp. We verify the funds before activation.","Wähle dein Paket und melde dich für die USD-Bankdaten an. Sende den Beleg per WhatsApp. Wir prüfen den Zahlungseingang vor der Freischaltung.")}:f);
       const b = pub.builder || {};
       pub.builder = { ...b, levels: Object.fromEntries(Object.entries(b.levels || {}).map(([k,v]) => [k, region.price(v)])),
         addons: (b.addons || []).map((/** @type {{price:number}} */ a) => ({ ...a, price: region.price(a.price) })) };
@@ -1006,12 +1053,23 @@ async function api(req, env, ctx, p) {
       }
     }
     if (p === "/api/admin/packages") {
-      if (Mth === "GET") return json(await getPackages(env, true));
+      if (Mth === "GET") {
+        const [all,settings]=await Promise.all([getPackages(env,true),getSettings(env)]);
+        const rules=sectionRules(settings.plan_access?.sections || {}),games=gameRules(settings.arcade || {});
+        return json(all.map(x=>{
+          const display=describePlan({...x,extras:{ar:[],en:[],de:[]}},rules,games,settings);
+          return {...x,preview:display.features,intro:display.tagline,extras:x.extras || (Object.hasOwn(PLAN_INTRO,x.id)?{}:x.features)};
+        }));
+      }
       if (Mth === "PUT") {
-        const list = ((await body(req, 400000)).packages || []).slice(0, 30);
+        const list = (await body(req,400000)).packages;
+        if (!Array.isArray(list) || !list.length || list.length>30 || list.some(x=>!x || !/^[a-zA-Z0-9_-]{1,30}$/.test(x.id) ||
+          ![x.price_old || 0,x.price_new].every(v=>Number.isSafeInteger(v) && v>=0) || JSON.stringify(x).length>20000)
+          || new Set(list.map(x=>x.id.toLowerCase())).size!==list.length)
+          return json({ok:false,error:"راجع أكواد الباقات والأسعار. لازم الكود يكون فريد والأسعار أرقام صحيحة غير سالبة."},400);
         const stmts = [DB.prepare("DELETE FROM packages2")];
-        list.forEach((x, i) => { const id = str(x.id, 30).replace(/[^\w-]/g, "") || "p" + i; const d = { ...x }; delete d.id; delete d.active;
-          stmts.push(DB.prepare("INSERT INTO packages2 (id, sort, data, active) VALUES (?1, ?2, ?3, ?4)").bind(id, i, JSON.stringify(d).slice(0, 20000), x.active === 0 || x.active === false ? 0 : 1)); });
+        list.forEach((x, i) => { const id = str(x.id, 30).replace(/[^\w-]/g, "") || "p" + i; const d = { ...x }; delete d.id; delete d.active; delete d.preview;
+          stmts.push(DB.prepare("INSERT INTO packages2 (id, sort, data, active) VALUES (?1, ?2, ?3, ?4)").bind(id, i, JSON.stringify(d), x.active === 0 || x.active === false ? 0 : 1)); });
         await DB.batch(stmts);
         return json({ ok: true });
       }
@@ -1258,8 +1316,12 @@ const FILE_SEC = { grammar: "gram", reading: "read", listening: "hear", writing:
 /** @param {Env} env @returns {Promise<Record<string, SecRule>>} */
 async function planAccess(env) {
   // Read the current policy on each request so revocations also apply across isolates.
-  const d = /** @type {Record<string, any>} */ (DEFAULT_SETTINGS.plan_access.sections), v = /** @type {Record<string, SecRule>} */ ({});
   /** @type {Record<string, any>} */ let st = {}; try { const r = await env.DB.prepare("SELECT value FROM settings WHERE key = 'plan_access'").first(); if (r) st = (JSON.parse(String(r.value)) || {}).sections || {}; } catch { throw new Error("Unable to load plan permissions"); }
+  return sectionRules(st);
+}
+/** @param {Record<string,any>} st @returns {Record<string,SecRule>} */
+function sectionRules(st) {
+  const d = /** @type {Record<string, any>} */ (DEFAULT_SETTINGS.plan_access.sections), v = /** @type {Record<string, SecRule>} */ ({});
   for (const k of SECTIONS) { const o = { ...d[k], ...(st[k] || {}) }; v[k] = { trial: !!o.trial, pkgs: o.pkgs === "*" ? "*" : Array.isArray(o.pkgs) ? o.pkgs.map((/** @type {any} */ x) => String(x).toLowerCase()).slice(0, 40) : [] }; }
   return v;
 }
@@ -3272,8 +3334,28 @@ function orderText(o, S, L = "ar") {
     `${T[7]}: ${o.method === "instapay" ? "InstaPay" : o.method === "wallet" ? "Wallet" : "WhatsApp"}`, o.payer_ref ? `${T[8]}: ${o.payer_ref}` : "", `${T[9]}: ${o.receipt_key ? T[10] : T[11]}`].filter(Boolean).join("\n");   // no admin link: the team opens the order by its number inside the admin
 }
 const shopWa = (S, cfg) => String(S.whatsapp || ((cfg.phones?.sales || []).find((p) => p.whatsapp) || (cfg.phones?.sales || [])[0] || {}).number || "").replace(/\D/g, "").replace(/^0/, "20");
-const pubOrder = (o, S, cfg, L) => { const t = orderText(o, S, L); return { id: o.id, created: o.created, items: JSON.parse(o.items || "[]"), bands: JSON.parse(o.bands || "[]"), total: o.total, currency: o.currency, method: o.method,
-  status: o.status, paid_at: o.paid_at || null, decided_at: ["approved", "rejected", "info"].includes(o.status) ? o.decided_at || null : null, receipt: !!o.receipt_key, payer_ref: o.payer_ref || "", admin_note: ["rejected", "info"].includes(o.status) ? o.admin_note || "" : "", kind: o.bands === "[]" ? "package" : "books", wa: `https://wa.me/${shopWa(S, cfg)}?text=${encodeURIComponent(t)}` }; };
+// Only signed-in buyers receive the transfer details, never the public catalogue.
+/** @param {string | undefined} raw */
+function usdBank(raw) {
+  try {
+    const b = JSON.parse(raw || "{}"), iban = String(b.iban || "").replace(/\s/g,"").toUpperCase();
+    if (!/^EG\d{27}$/.test(iban) || !/^\d{13}$/.test(b.account) || !iban.endsWith(b.account)
+      || !/^[A-Z]{4}EG[A-Z0-9]{2}([A-Z0-9]{3})?$/.test(b.swift) || !b.bank?.trim() || !b.beneficiary?.trim()) return null;
+    let check=0;
+    for(const digit of iban.slice(4)+"1416"+iban.slice(2,4)) check=(10*check+Number(digit))%97;
+    return check===1 ? {bank:b.bank,beneficiary:b.beneficiary,iban,account:b.account,swift:b.swift} : null;
+  } catch {return null;}
+}
+const pubOrder = (o, S, cfg, L) => {
+  const usd = o.currency==="USD", bank = usd && ["awaiting_payment","info","rejected"].includes(o.status) ? cfg.transferBank : null;
+  const items=JSON.parse(o.items || "[]").map((/** @type {any} */ item)=>item.t==="p" && item.label ?
+    {...item,title:[item.label,item.levels.join(" + "),item.months*30+" "+tri("يوم","days","Tage")[L]].filter(Boolean).join(" · ")}:item);
+  const text = bank || o.status==="review"
+    ? tri("أرفق إيصال التحويل بالدولار. برجاء مراجعة وصول المبلغ قبل التفعيل.","I am attaching my USD transfer receipt. Please verify the funds before activation.","Anbei mein USD-Überweisungsbeleg. Bitte prüft vor der Freischaltung den Zahlungseingang.")
+    : tri("أحتاج مساعدة في التحويل البنكي بالدولار.","Please help me with my USD bank transfer.","Ich brauche Hilfe bei der USD-Überweisung.");
+  const t = usd ? [text[L],o.id,...items.map((/** @type {{title:string}} */ item)=>item.title),o.total+" USD"].join("\n") : orderText(o,S,L);
+  return { bank, id: o.id, created: o.created, items, bands: JSON.parse(o.bands || "[]"), total: o.total, currency: o.currency, method: o.method,
+  status: o.status, paid_at: o.paid_at || null, decided_at: ["approved", "rejected", "info"].includes(o.status) ? o.decided_at || null : null, receipt: !!o.receipt_key, payer_ref: o.payer_ref || "", admin_note: ["rejected", "info"].includes(o.status) ? o.admin_note || "" : "", kind: o.bands === "[]" ? "package" : "books", support: `https://wa.me/${shopWa(S,cfg)}?text=${encodeURIComponent(o.id)}`, wa: `https://wa.me/${shopWa(S, cfg)}?text=${encodeURIComponent(t)}` }; };
 
 async function shopApi(req, env, p) {
   const DB = env.DB, Mth = req.method, ip = req.headers.get("CF-Connecting-IP") || "0", q = new URL(req.url).searchParams;
@@ -3285,11 +3367,11 @@ async function shopApi(req, env, p) {
     for (const book of c.books) book.price = region.price(book.price);
     for (const pack of c.bundles) { pack.price = region.price(pack.price); pack.old = region.price(pack.old); }
     return json({ ok: true, active: S.active !== false, ...c, currency: region.labels || cfg.currency, note: S.note, owned, wa: shopWa(S, cfg),
-      instapay: { handle: S.instapay.handle || "", phone: S.instapay.phone || "", link: /^https:\/\//.test(S.instapay.link || "") ? S.instapay.link : "", name: S.instapay.name || "" },
+      instapay: region.labels ? {} : { handle: S.instapay.handle || "", phone: S.instapay.phone || "", link: /^https:\/\//.test(S.instapay.link || "") ? S.instapay.link : "", name: S.instapay.name || "" },
       user: u ? { id: u.id, name: u.name, phone: u.phone || "", email: u.email || "" } : null });
   }
   if (!u) return json({ ok: false, error: "login" }, 401);
-  const cfg = await getSettings(env);
+  const cfg = {...await getSettings(env),transferBank:usdBank(env.USD_BANK_JSON)};
   if (p === "/api/shop/orders" && Mth === "GET") {
     const o = (await DB.prepare("SELECT * FROM shop_orders WHERE user_id = ?1 ORDER BY created DESC LIMIT 50").bind(u.id).all()).results;
     const man = await pdfManifest(env), g = (await DB.prepare("SELECT band, created, downloads FROM pdf_grants WHERE user_id = ?1").bind(u.id).all()).results;
@@ -3303,15 +3385,17 @@ async function shopApi(req, env, p) {
       en: ["This package is not available right now.", "Choose the level you want to start.", "You already have a subscription request with a receipt under review. We'll get back to you soon.", "Please enter a valid mobile / WhatsApp number."],
       de: ["Dieses Paket ist gerade nicht verfügbar.", "Wähle das Niveau, mit dem du starten willst.", "Du hast schon eine Abo-Anfrage mit Beleg in Prüfung. Wir melden uns bald.", "Bitte gib eine gültige Handy-/WhatsApp-Nummer an."] }[L];
     if (!pk || !(int(pk.price_new) > 0)) return json({ ok: false, error: E3[0] }, 400);
+    if (b.quote && (b.quote.currency!==region.code || b.quote.total!==region.price(pk.price_new)))
+      return json({ok:false,error:tri("السعر اتغير. حدّث الصفحة وراجع الإجمالي.","Price changed. Refresh and check the total.","Preis geändert. Bitte neu laden und Betrag prüfen.")[L]},409);
     const en = pk.ent; let levels = en.levels;
     if (en.pick) { if (!en.pick.includes(b.level)) return json({ ok: false, error: E3[1], pick: en.pick }, 400); levels = [b.level]; }
     if (await DB.prepare("SELECT id FROM shop_orders WHERE user_id = ?1 AND bands = '[]' AND status IN ('review','info')").bind(u.id).first()) return json({ ok: false, error: E3[2] }, 409);
     const name = str(b.name, 80) || u.name, phone = str(b.phone, 30).replace(/[^\d+]/g, "") || u.phone || "";
     if (phone.length < 8) return json({ ok: false, error: E3[3] }, 400);
-    const nm = typeof pk.name === "string" ? pk.name : (pk.name || {})[L] || (pk.name || {}).en || (pk.name || {}).ar || pk.id, dur = (pk.duration || {})[L] || (pk.duration || {}).en || "";
-    const item = { t: "p", id: pk.id, title: `${nm}${levels.length ? " · " + levels.join(" + ") : ""}${dur ? " · " + dur : ""}`, price: region.price(pk.price_new, pk.id), levels, months: en.months, sessions: en.sessions, trainer: en.trainer, manual: en.manual };
+    const nm = typeof pk.name === "string" ? pk.name : (pk.name || {})[L] || (pk.name || {}).en || (pk.name || {}).ar || pk.id, dur = en.months*30+" "+tri("يوم","days","Tage")[L];
+    const item = { t: "p", id: pk.id, label:nm, title: `${nm}${levels.length ? " · " + levels.join(" + ") : ""}${dur ? " · " + dur : ""}`, price: region.price(pk.price_new, pk.id), levels, months: en.months, sessions: en.sessions, trainer: en.trainer, manual: en.manual };
     await DB.prepare("UPDATE shop_orders SET status = 'cancelled' WHERE user_id = ?1 AND bands = '[]' AND status = 'awaiting_payment'").bind(u.id).run();
-    const o = { id: orderId(), created: now(), user_id: u.id, name, phone, email: u.email || "", items: JSON.stringify([item]), bands: "[]", total: item.price, currency: region.code, method: b.method === "whatsapp" ? "whatsapp" : "instapay", note: str(b.note, 500) };
+    const o = { id: orderId(), created: now(), user_id: u.id, name, phone, email: u.email || "", items: JSON.stringify([item]), bands: "[]", total: item.price, currency: region.code, method: region.labels ? "whatsapp" : b.method === "whatsapp" ? "whatsapp" : "instapay", note: str(b.note, 500) };
     await DB.prepare("INSERT INTO shop_orders (id, created, user_id, name, phone, email, items, bands, total, currency, method, note) VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,?12)")
       .bind(o.id, o.created, o.user_id, o.name, o.phone, o.email, o.items, o.bands, o.total, o.currency, o.method, o.note).run();
     return json({ ok: true, order: pubOrder({ ...o, status: "awaiting_payment" }, S, cfg, L) });
@@ -3334,13 +3418,23 @@ async function shopApi(req, env, p) {
     const name = str(b.name, 80) || u.name, phone = str(b.phone, 30).replace(/[^\d+]/g, "") || u.phone || "";
     if (phone.length < 8) return json({ ok: false, error: { ar: "اكتب رقم موبايل/واتساب صحيح عشان نتواصل معاك.", en: "Please enter a valid mobile / WhatsApp number.", de: "Bitte gib eine gültige Handy-/WhatsApp-Nummer an." }[L] }, 400);
     for (const item of fin) item.price = region.price(item.price);
-    const total = fin.reduce((a, i) => a + Math.round(i.price * 100), 0) / 100, method = ["instapay", "wallet", "whatsapp"].includes(b.method) ? b.method : "instapay";
+    const total = fin.reduce((a, i) => a + Math.round(i.price * 100), 0) / 100, method = region.labels ? "whatsapp" : ["instapay", "wallet", "whatsapp"].includes(b.method) ? b.method : "instapay";
+    if (b.quote && (b.quote.currency!==region.code || b.quote.total!==total))
+      return json({ok:false,error:tri("السعر اتغير. حدّث الصفحة وراجع الإجمالي.","Price changed. Refresh and check the total.","Preis geändert. Bitte neu laden und Betrag prüfen.")[L]},409);
     // one open order at a time: a new checkout replaces the unpaid one
     await DB.prepare("UPDATE shop_orders SET status = 'cancelled' WHERE user_id = ?1 AND status = 'awaiting_payment' AND bands <> '[]'").bind(u.id).run();
     const o = { id: orderId(), created: now(), user_id: u.id, name, phone, email: u.email || "", items: JSON.stringify(fin), bands: JSON.stringify(newBands.sort((a, c) => a - c)), total, currency: region.code, method, note: str(b.note, 500) };
     await DB.prepare("INSERT INTO shop_orders (id, created, user_id, name, phone, email, items, bands, total, currency, method, note) VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,?12)")
       .bind(o.id, o.created, o.user_id, o.name, o.phone, o.email, o.items, o.bands, o.total, o.currency, o.method, o.note).run();
     return json({ ok: true, order: pubOrder({ ...o, status: "awaiting_payment" }, S, cfg, L) });
+  }
+  if (p === "/api/shop/transfer" && Mth === "POST") {
+    if (!req.headers.get("Content-Type")?.startsWith("application/json")) return json({ok:false},415);
+    const b=await body(req,400);
+    if (!cfg.transferBank || b.confirm!==true) return json({ok:false},400);
+    // A declaration queues manual review. It never grants access or proves receipt.
+    const row=await DB.prepare("UPDATE shop_orders SET status='review',method='whatsapp',payer_ref='USD • WhatsApp',paid_at=?1 WHERE id=?2 AND user_id=?3 AND currency='USD' AND status IN ('awaiting_payment','info','rejected') RETURNING id").bind(now(),str(b.id,20),u.id).first();
+    return json({ok:!!row},row ? 200 : 409);
   }
   if (p === "/api/shop/receipt" && Mth === "POST") {
     if (await limited(env, "sr:" + u.id, 20, 3600)) return json({ ok: false, error: msg(req, "many") }, 429);
@@ -3379,7 +3473,7 @@ async function adminShop(req, env, p, staff) {
   await shopTables(DB);
   const S = await shopSettings(env), cfg = await getSettings(env);
   if (p === "/api/admin/shop/settings") {
-    if (Mth === "GET") { const man = await pdfManifest(env); return json({ ok: true, shop: S, books: SHOP_BOOKS.map((b) => ({ ...b, pdf: man[b.band] || null })), defaults: DEFAULT_SHOP }); }
+    if (Mth === "GET") { const man = await pdfManifest(env); return json({ ok: true, usdReady:!!usdBank(env.USD_BANK_JSON), shop: S, books: SHOP_BOOKS.map((b) => ({ ...b, pdf: man[b.band] || null })), defaults: DEFAULT_SHOP }); }
     if (Mth === "PUT" && staff.role === "admin") {
       const b = (await body(req, 60000)).shop || {}, clean = {
         active: b.active !== false, price_book: Math.max(1, int(b.price_book, 85)), dl_per_day: Math.min(50, Math.max(1, int(b.dl_per_day, 8))),
@@ -3492,6 +3586,10 @@ async function arcadeTables(env) {
 async function arcadeSettings(env) {
   const r = await env.DB.prepare("SELECT value FROM settings WHERE key = 'arcade'").first().catch(() => null);
   let s = {}; try { s = r ? JSON.parse(r.value) || {} : {}; } catch {}
+  return gameRules(s);
+}
+/** @param {Record<string,any>} s */
+function gameRules(s) {
   return { ...ARCADE_DEFAULT, ...s, tiers: Object.fromEntries(Object.keys(ARCADE_DEFAULT.tiers).map((k) => [k, { ...ARCADE_DEFAULT.tiers[k], ...((s.tiers || {})[k] || {}) }])), plan_tier: { ...ARCADE_DEFAULT.plan_tier, ...(s.plan_tier || {}) }, released: { ...ARCADE_DEFAULT.released, ...(s.released || {}) }, demo: { ...ARCADE_DEFAULT.demo, ...(s.demo || {}) } };
 }
 // the student's own calendar day (sent by the app), accepted only within a day of the server's date
@@ -4017,7 +4115,15 @@ export default {
       return new Response(r.body, { status: r.status, headers: h });
     }
     if (p.startsWith("/arcade/media/")) { if (!env.SECRET) return new Response("server not configured", { status: 500 }); try { return await arcadeMedia(req, env, p); } catch { return new Response("error", { status: 500 }); } }
-    if (!p.startsWith("/api/") && p !== "/trial/book-data.js") return env.ASSETS.fetch(req);
+    if (!p.startsWith("/api/") && p !== "/trial/book-data.js") {
+      const asset = await env.ASSETS.fetch(req);
+      if (req.method !== "GET" || !asset.ok || !asset.headers.get("Content-Type")?.includes("text/html") || p.startsWith("/admin/")) return asset;
+      const ui = market(req,env).ui;
+      const page = new HTMLRewriter().on("html",{element(el){ if(ui) el.setAttribute("data-market-lang",ui); }}).transform(asset);
+      page.headers.set("Cache-Control","private, no-store");
+      page.headers.delete("ETag");
+      return page;
+    }
     if (!env.SECRET || env.SECRET.length < 24) return json({ ok: false, error: "server not configured" }, 500);
     const bo = BOOKS_CORS.has(p) ? booksOrigin(req) : null;
     if (req.method === "OPTIONS") return bo ? new Response(null, { status: 204, headers: corsH(bo, { "Access-Control-Allow-Methods": "GET, POST", "Access-Control-Allow-Headers": "Content-Type", "Access-Control-Max-Age": "600" }) }) : new Response(null, { status: 403 });

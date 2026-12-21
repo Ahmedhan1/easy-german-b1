@@ -12,7 +12,7 @@ window.DD_SITE = "https://dabeideutsch.com";
     w2: ["امتحانات بنفس الأجزاء والتوقيت، وتصحيح لكتابتك وكلامك.", "Exams with the same parts and timing, plus feedback on writing and speaking.", "Prüfungen mit denselben Teilen und Zeiten, plus Feedback zu Schreiben und Sprechen."],
     w3t: ["لمّ الشمل وA1 للتأشيرة", "Family reunion & A1 for the visa", "Familiennachzug & A1 fürs Visum"],
     w3: ["ابدأ من الصفر وخد A1 في شهرين بخطة يومية سهلة.", "Start from zero and reach A1 in two months with an easy daily plan.", "Von null auf A1 in zwei Monaten mit einem einfachen Tagesplan."],
-    w4t: ["بتتعلم من البيت في مصر", "Learning from home in Egypt", "Lernen von zu Hause in Ägypten"],
+    w4t: ["بتتعلم من أي مكان", "Study from anywhere", "Ortsunabhängig lernen"],
     w4: ["أونلاين بالكامل، بأسعار حسب بلدك ودفع سهل.", "Fully online, regional pricing and easy payment.", "Komplett online, regionale Preise und einfache Zahlung."],
     more: ["اعرف أكتر", "Learn more", "Mehr erfahren"],
     nav_features: ["المميزات", "Features", "Vorteile"], nav_tour: ["جولة", "Tour", "Rundgang"], nav_levels: ["المستويات", "Levels", "Niveaus"], nav_packages: ["الباقات", "Pricing", "Preise"],
@@ -89,12 +89,13 @@ window.DD_SITE = "https://dabeideutsch.com";
   const q = new URLSearchParams(location.search).get("lang");
   let cur = LANGS.includes(q) ? q : (() => { try { return localStorage.getItem("dd_lang"); } catch { return null; } })();
   const chosen = LANGS.includes(cur);
-  if (!chosen) cur = (navigator.language || "ar").slice(0, 2) === "de" ? "de" : "ar"; // first visit: Arabic (audit #18), German browsers get German
+  const countryLang = document.documentElement.dataset.marketLang;
+  if (!chosen) cur = countryLang || ((navigator.language || "ar").slice(0, 2) === "de" ? "de" : "ar");
   const root = document.documentElement, forced = root.getAttribute("data-force-lang");
   // first visit straight onto a page written in one language (a search result for /en/…): keep the reader on that page in
   // its language instead of sending them to the Arabic twin (it also keeps the English pages indexable as themselves)
-  if (!chosen && LANGS.includes(forced) && cur !== "de") cur = forced;
-  try { localStorage.setItem("dd_lang", cur); } catch {}
+  if (!chosen && !countryLang && LANGS.includes(forced) && cur !== "de") cur = forced;
+  try { if (chosen) localStorage.setItem("dd_lang", cur); } catch {}
   const pref = cur;
   // page written in one language only (SEO pages): it may have a version in another language (<link rel=alternate hreflang>).
   // A visitor who chose another language goes to that version (German readers: the English one until a German one exists).

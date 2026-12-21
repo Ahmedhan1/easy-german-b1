@@ -627,7 +627,7 @@
     return `<div class="pks"><h3 class="mt0">${SX.pk}</h3><div class="pkg">${P.map((p) => `<article class="pk${p.highlight ? " hi" : ""}" data-pk="${esc(p.id)}">${typeof p.badge === "string" ? (p.badge ? `<span class="pkb">${esc(p.badge)}</span>` : "") : tx(p.badge) ? `<span class="pkb">${esc(tx(p.badge))}</span>` : ""}<h4 class="de">${esc(pkName(p.name))}</h4><p class="muted pkt">${esc(tx(p.tagline))}</p>
       <div class="pkp"><b>${(+p.price_new).toLocaleString()} ${esc(cur())}</b>${+p.price_old > +p.price_new ? `<s>${(+p.price_old).toLocaleString("en-US")}</s>` : ""}</div>${tx(p.duration) ? `<p class="small muted mt0">${esc(tx(p.duration))}</p>` : ""}
       <ul class="pkf pkg2">${pkGets(p).map((x) => `<li><b>${esc(x)}</b></li>`).join("")}</ul>
-      <ul class="pkf">${txs(p.features).slice(0, 5).map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+      <ul class="pkf">${txs(p.features).map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
       ${mine === p.id && active ? `<span class="pill" style="background:#E8F7EE">✓ ${PX.own}</span>` : `<button type="button" class="btn ${p.highlight ? "gold" : "navy"} sm pkc" data-pkbuy="${esc(p.id)}">${SX.pick}</button>`}
       <a class="small pkwa" target="_blank" rel="noopener" href="${wa(num, subMsg() + " — " + pkName(p.name))}">${icon("brand-whatsapp")} ${PX.wa}</a></article>`).join("")}</div></div>`; };
   document.addEventListener("click", async (e) => {
@@ -636,12 +636,12 @@
     if (b.dataset.pkbuy !== undefined) {   // step 1: level (if the package lets the student pick) + phone, then send
       const f = card.querySelector(".pkform"); if (f) return f.remove();
       const e2 = pk.ent || {}, cur0 = String(ME.level || (ME.placement && ME.placement.level) || "").slice(0, 2);
-      b.insertAdjacentHTML("afterend", `<div class="pkform" style="display:grid;gap:8px;margin-top:10px">${e2.pick ? `<label class="small">${PX.which}<select class="f" data-pklv>${e2.pick.map((l) => `<option${l === cur0 ? " selected" : ""}>${l}</option>`).join("")}</select></label>` : ""}<label class="small">${PX.phone}<input class="f ltr" data-pkph value="${esc(ME.user.phone || "")}" inputmode="tel"></label><button type="button" class="btn gold sm" data-pkgo>${PX.req}</button><span class="small" data-pkmsg role="status"></span></div>`);
+      b.insertAdjacentHTML("afterend", `<div class="pkform" style="display:grid;gap:8px;margin-top:10px">${e2.pick ? `<label class="small">${PX.which}<select class="f" data-pklv>${e2.pick.map((l) => `<option${l === cur0 ? " selected" : ""}>${l}</option>`).join("")}</select></label>` : ""}<label class="small">${PX.phone}<input class="f ltr" data-pkph value="${esc(ME.user.phone || "")}" inputmode="tel"></label><button type="button" class="btn gold sm" data-pkgo>${cur()==="USD"?({ar:"عرض بيانات التحويل",en:"View bank details",de:"Bankdaten anzeigen"})[lang]:PX.req}</button><span class="small" data-pkmsg role="status"></span></div>`);
       return;
     }
     b.disabled = true; const m = card.querySelector("[data-pkmsg]"); m.textContent = PX.busy;
     const lvSel = card.querySelector("[data-pklv]"), ph = card.querySelector("[data-pkph]");
-    const r = await post("/api/shop/package?lang=" + lang, { id, level: lvSel ? lvSel.value : "", phone: ph ? ph.value : "" });
+    const r = await post("/api/shop/package?lang=" + lang, { id, level: lvSel ? lvSel.value : "", phone: ph ? ph.value : "", quote:{currency:cur()==="USD"?"USD":"EGP",total:pk.price_new} });
     if (!r.ok) { b.disabled = false; m.textContent = "✗ " + (r.error || "…"); return; }
     location.href = "/shop/orders/?id=" + encodeURIComponent(r.order.id) + "&new=1";
   });
@@ -668,7 +668,19 @@
     if (cart.some((x) => x.t === t && x.id === id)) cart = cart.filter((x) => !(x.t === t && x.id === id));
     else { if (t === "k") { const k = SHOPC.bundles.find((y) => y.id === id); cart = cart.filter((x) => !(x.t === "b" && k.bands.includes(x.id))); } cart.push({ t, id }); }
     localStorage.setItem(CART_KEY, JSON.stringify(cart)); const box = b.closest(".shopc"); if (box) box.outerHTML = await shopBlock(!!box.querySelector(".sbl")); });
-  views.shop = async () => { V.innerHTML = top(SX.shop) + `<div class="card">${(await shopBlock(true)) || "…"}</div>` + (active ? "" : `<div class="card" style="margin-top:14px">${pkCards()}</div>`); };
+  views.shop = async () => {
+    const q=new URLSearchParams(location.search), plan=q.get("plan");
+    V.innerHTML=top(SX.shop)+`<div class="card">${pkCards()}</div><div class="card" style="margin-top:14px">${(await shopBlock(true))||"…"}</div>`;
+    if(plan) {
+      const card=Array.from(V.querySelectorAll("[data-pk]")).find(el=>el.dataset.pk===plan);
+      if(card) {
+        card.querySelector("[data-pkbuy]")?.click();
+        const select=card.querySelector("[data-pklv]");
+        if(select && Array.from(select.options).some(o=>o.value===q.get("level"))) select.value=q.get("level");
+        card.scrollIntoView({block:"start"});
+      }
+    }
+  };
   // not subscribed (yet): a learning section shows what it is, the prices and how to start – never its content
   if (!canLearn) for (const k of LOCKED) views[k] = async () => {
     const name = k === "words" ? DL.labels.vocab : k === "speak" ? DL.labels.speakL : k === "watch" ? X.watch : DL.labels[k] || X[k] || k;

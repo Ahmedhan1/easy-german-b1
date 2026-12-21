@@ -37,6 +37,11 @@
   const tm = (s) => { if (!s) return ""; const d = new Date(s); return isNaN(d) ? "" : d.toLocaleString(lang === "ar" ? "ar-EG-u-nu-latn" : lang, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }); };
   const main = $("#main");
   const C = await api("catalog"); const cur = unit({ currency: C.currency?.en }); if (!C.ok) { main.innerHTML = `<div class="card">—</div>`; return; }
+  const U = {
+    ar:["تحويل بنكي بالدولار","بيانات التحويل هتظهر بعد إنشاء الطلب. ابعت الإيصال على واتساب للمراجعة.","البنك","اسم المستفيد","رقم الحساب","راجع رسوم التحويل الدولي مع بنكك قبل التأكيد. بعد التحويل، ابعت الإيصال على واتساب. هنفعّل طلبك بعد التأكد من وصول المبلغ.","حوّلت المبلغ · إرسال الإيصال على واتساب","أكّد إنك حوّلت المبلغ بالفعل. هنفتح واتساب عشان ترفق الإيصال بنفسك.","تم تسجيل إفادتك بالتحويل. أرفق الإيصال في واتساب وانتظر مراجعة وصول المبلغ.","إرسال الإيصال على واتساب","تواصل معنا قبل التحويل للحصول على البيانات البنكية.","تأكيد البيانات ومتابعة الدفع","نسخ","حدّث الصفحة لمراجعة حالة الطلب.","طلب التحويل","تم الإبلاغ عن التحويل"],
+    en:["USD bank transfer","You’ll see bank details after placing the order. Send the receipt via WhatsApp for review.","Bank","Beneficiary","Account number","Check international transfer fees with your bank first. After transferring, attach the receipt in WhatsApp. Access starts once we verify the funds.","I’ve transferred the amount · Send receipt via WhatsApp","Confirm you’ve already made the transfer. Attach your receipt when WhatsApp opens.","Transfer reported. Attach the receipt in WhatsApp and wait for us to verify the funds.","Send receipt via WhatsApp","Contact us for the bank details before transferring.","Continue to bank details","Copy","Refresh to check your order status.","Request transfer details","Transfer reported"],
+    de:["Banküberweisung in USD","Nach der Bestellung siehst du die Bankdaten. Sende den Beleg zur Prüfung per WhatsApp.","Bank","Kontoinhaber","Kontonummer","Prüfe vorab die Gebühren für Auslandsüberweisungen. Sende den Beleg anschließend per WhatsApp. Wir schalten deinen Zugang nach Prüfung des Zahlungseingangs frei.","Betrag überwiesen · Beleg per WhatsApp senden","Bestätige, dass du bereits überwiesen hast. Hänge dann den Beleg in WhatsApp an.","Überweisung gemeldet. Sende den Beleg per WhatsApp. Wir prüfen den Zahlungseingang.","Beleg per WhatsApp senden","Bitte frage uns vor der Überweisung nach den Bankdaten.","Weiter zu den Bankdaten","Kopieren","Aktualisiere die Seite, um den Status zu prüfen.","Bankdaten anfragen","Überweisung gemeldet"]
+  }[lang];
   const byBand = Object.fromEntries(C.books.map((b) => [b.band, b])), owned = new Set(C.owned || []);
   const stepper = (i) => `<ol class="stp" aria-label="${esc(X.co)}">${X.steps.map((t, j) => `<li class="${j < i ? "done" : j === i ? "on" : ""}"${j === i ? ' aria-current="step"' : ""}><span>${j < i ? "✓" : j + 1}</span>${esc(t)}</li>`).join("")}</ol>`;
 
@@ -58,14 +63,14 @@
         <section class="card sc"><h2><span class="sn">1</span>${esc(X.acc)}</h2>${C.user ? `<p class="m0">${esc(X.as)} <b>${esc(C.user.email || C.user.name)}</b> · <a href="#" id="notMe">${esc(X.notMe)}</a></p>` : `<p class="m0"><b>${esc(X.signin)}</b></p><p class="muted small">${esc(X.signinWhy)}</p><a class="btn gold" href="/account/?next=${encodeURIComponent("/shop/checkout/")}">${esc(X.signBtn)} →</a>`}</section>
         <form id="cf" class="cfm"${C.user ? "" : " hidden"}>
         <section class="card sc"><h2><span class="sn">2</span>${esc(X.contact)}</h2><div class="two"><label class="f">${esc(X.name)}<input class="f" name="name" required autocomplete="name" value="${esc((C.user || {}).name || "")}"></label><label class="f">${esc(X.phone)}<input class="f ltr" name="phone" required inputmode="tel" autocomplete="tel" value="${esc((C.user || {}).phone || "")}"></label></div></section>
-        <section class="card sc"><h2><span class="sn">3</span>${esc(X.pay)}</h2><div class="pm"><label class="pmo"><input type="radio" name="method" value="instapay" checked><span><b>${icon("credit-card")} ${esc(X.ip)}</b><small>${esc(X.ipX)}</small></span></label><label class="pmo"><input type="radio" name="method" value="whatsapp"><span><b>${icon("brand-whatsapp")} ${esc(X.wa)}</b><small>${esc(X.waX)}</small></span></label></div>
+        <section class="card sc"><h2><span class="sn">3</span>${esc(X.pay)}</h2>${cur==="USD" ? `<input type="hidden" name="method" value="whatsapp"><b>${U[0]}</b><p>${U[1]}</p>` : `<div class="pm"><label class="pmo"><input type="radio" name="method" value="instapay" checked><span><b>${icon("credit-card")} ${esc(X.ip)}</b><small>${esc(X.ipX)}</small></span></label><label class="pmo"><input type="radio" name="method" value="whatsapp"><span><b>${icon("brand-whatsapp")} ${esc(X.wa)}</b><small>${esc(X.waX)}</small></span></label></div>`}
           <label class="f" style="margin-top:10px">${esc(X.note)}<input class="f" name="note" maxlength="300"></label></section>
         <section class="card sc"><h2><span class="sn">4</span>${esc(X.review)}</h2>${ls.map(itemRow).join("")}<p class="muted small m0">${esc(X.pdfOnly)}</p></section></form>
       </div><aside class="card sum"><h3>${esc(X.sum)}</h3><div class="row"><span>${esc(X.items(ls.length))} · ${esc(X.sub)}</span><span>${sub} ${cur}</span></div>${sub > tot ? `<div class="row sv"><span>${esc(X.saveL)}</span><span>− ${Math.round((sub - tot)*100)/100} ${cur}</span></div>` : ""}<div class="row tt"><span>${esc(X.total)}</span><span>${tot} ${cur}</span></div>
-        <button class="btn gold wide" type="submit" form="cf" id="place"${C.user ? "" : " disabled"}>${esc(X.place)} · ${tot} ${cur}</button><ul class="trust">${X.secure.map((t, i) => `<li>${icon(["lock", "circle-check", "brand-whatsapp"][i])} ${esc(t)}</li>`).join("")}</ul><a class="small" href="/shop/">← ${esc(X.back)}</a></aside></div>`;
+        <button class="btn gold wide" type="submit" form="cf" id="place"${C.user ? "" : " disabled"}>${esc(cur==="USD"?U[11]:X.place)} · ${tot} ${cur}</button><ul class="trust">${X.secure.map((t, i) => `<li>${icon(["lock", "circle-check", "brand-whatsapp"][i])} ${esc(t)}</li>`).join("")}</ul><a class="small" href="/shop/">← ${esc(X.back)}</a></aside></div>`;
       const nm = $("#notMe"); if (nm) nm.onclick = async (e) => { e.preventDefault(); await fetch("/api/auth/logout", { method: "POST", headers: { "content-type": "application/json" }, body: "{}" }).catch(() => {}); location.href = "/account/?next=" + encodeURIComponent("/shop/checkout/"); };
       $("#cf").onsubmit = async (e) => { e.preventDefault(); const fd = new FormData(e.target), b = $("#place"); b.disabled = true;
-        const r = await api("order", { method: "POST", body: { items: lines(), name: fd.get("name"), phone: fd.get("phone"), method: fd.get("method"), note: fd.get("note") } });
+        const r = await api("order", { method: "POST", body: { quote:{currency:cur==="USD"?"USD":"EGP", total:tot}, items: lines(), name: fd.get("name"), phone: fd.get("phone"), method: fd.get("method"), note: fd.get("note") } });
         if (!r.ok) { b.disabled = false; return toast("✗ " + (r.error || "Error"), false); }
         cart = []; save(); location.href = "/shop/orders/?id=" + encodeURIComponent(r.order.id) + "&new=1"; };
     };
@@ -82,10 +87,21 @@
   let R = null, timer = null;
   const load = async () => { const r = await api("orders"); if (r.ok) R = r; return r; };
   const timeline = (o) => { const i = stIdx(o), dates = [o.created, o.paid_at, o.status === "review" ? null : o.decided_at, o.status === "approved" ? o.decided_at : null], pct = Math.min(100, Math.max(0, (Math.min(i, 3)) / 3 * 100));
-    return `<div class="tl${o.status === "cancelled" ? " off" : ""}"><div class="bar"><i style="width:${o.status === "cancelled" ? 0 : pct}%"></i></div><ol>${X.tl.map((t, j) => `<li class="${j < i ? "done" : j === i && o.status !== "cancelled" ? "on" : ""}${j === i && ["info", "rejected"].includes(o.status) ? " warn" : ""}"><span class="dot">${j < i ? "✓" : j + 1}</span><b>${esc(t)}</b><small>${esc(tm(dates[j]) || "")}</small></li>`).join("")}</ol></div>`; };
+    return `<div class="tl${o.status === "cancelled" ? " off" : ""}"><div class="bar"><i style="width:${o.status === "cancelled" ? 0 : pct}%"></i></div><ol>${(o.currency==="USD"?X.tl.map((v,k)=>k===1?U[15]:v):X.tl).map((t, j) => `<li class="${j < i ? "done" : j === i && o.status !== "cancelled" ? "on" : ""}${j === i && ["info", "rejected"].includes(o.status) ? " warn" : ""}"><span class="dot">${j < i ? "✓" : j + 1}</span><b>${esc(t)}</b><small>${esc(tm(dates[j]) || "")}</small></li>`).join("")}</ol></div>`; };
   const downloads = (o) => o.status !== "approved" ? "" : o.kind === "package" ? `<a class="btn gold" href="/app/">${esc(X.openApp)} →</a>`
     : `<div class="dls">${(R.books || []).filter((b) => (o.bands || []).includes(b.band)).map((b) => `<div class="dl"><img src="${cover(b.band)}" alt=""><div><b class="ltr">${esc(b.code)}</b><div class="small muted">${esc(b.title)}</div></div>${b.ready ? `<a class="btn gold sm" href="/api/shop/pdf?band=${b.band}&lang=${lang}" download>${icon("download")} ${esc(X.dl)}</a>` : `<span class="soon">…</span>`}</div>`).join("")}</div>`;
-  const payBox = (o) => !["awaiting_payment", "info", "rejected"].includes(o.status) ? "" : `<section class="card sc paybox"><h2>${icon("credit-card")} ${esc(X.payT)}</h2>
+  const usdBox = o => {
+    const b=o.bank, pending=o.status==="review";
+    if(!pending && !["awaiting_payment","info","rejected"].includes(o.status)) return "";
+    const pair=(label,value,raw=value)=>`<div style="padding:12px 0;border-bottom:1px solid #dce5ed"><small class="muted">${esc(label)}</small><div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><bdi dir="ltr" style="font-weight:700;overflow-wrap:anywhere;letter-spacing:.02em">${esc(value)}</bdi><button type="button" class="btn soft sm" aria-label="${U[12]} ${esc(label)}" data-copy="${esc(raw)}">⧉</button></div></div>`;
+    return `<section class="card sc" id="bankTransfer" style="border-top:4px solid #12856f;min-width:0">
+      <h2>${icon("credit-card")} ${U[0]}</h2>
+      <div style="background:#102f4f;color:white;border-radius:14px;padding:16px;overflow-wrap:anywhere"><bdi>${esc(title(o))}</bdi><br><b dir="ltr" style="font-size:26px;color:#ffda77">${o.total} USD</b></div>
+      ${b ? pair(U[2],b.bank)+pair(U[3],b.beneficiary)+pair("IBAN",b.iban.match(/.{1,4}/g).join(" "),b.iban)+pair(U[4],b.account)+pair("SWIFT / BIC",b.swift) : ""}
+      <p id="transferNote" role="status">${pending?U[8]:b?U[5]:U[10]}</p>
+      <a id="usdReceipt" href="${esc(o.wa)}" class="btn wa wide" style="white-space:normal;text-align:center;line-height:1.5" target="_blank" rel="noopener noreferrer">${icon("brand-whatsapp")} ${pending?U[9]:b?U[6]:U[14]}</a></section>`;
+  };
+  const payBox = (o) => o.currency==="USD" ? usdBox(o) : !["awaiting_payment", "info", "rejected"].includes(o.status) ? "" : `<section class="card sc paybox"><h2>${icon("credit-card")} ${esc(X.payT)}</h2>
     <div class="copy"><span>${esc(X.amt)}</span><b>${o.total} ${unit(o)}</b><button type="button" class="btn sm soft" data-copy="${o.total}">⧉</button></div>
     ${hasIP ? `<div class="ps"><span class="sn">1</span><div><b>${esc(X.s1)}</b>${ip.handle ? `<div class="copy"><span class="ltr">${esc(ip.handle)}</span><button type="button" class="btn sm soft" data-copy="${esc(ip.handle)}">⧉</button></div>` : ""}${ip.phone ? `<div class="copy"><span class="ltr">${esc(ip.phone)}</span><button type="button" class="btn sm soft" data-copy="${esc(ip.phone)}">⧉</button></div>` : ""}${ip.name ? `<p class="small m0">${esc(X.acct)}: <b>${esc(ip.name)}</b></p>` : ""}${ip.link ? `<a class="btn navy sm" style="margin-top:8px" href="${esc(ip.link)}" target="_blank" rel="noopener">${esc(X.openIP)}</a>` : ""}</div></div>` : ""}
     <div class="ps"><span class="sn">${hasIP ? 2 : 1}</span><div style="flex:1"><b>${esc(X.s2)}</b><form id="rf" class="rf"><input class="f" type="file" name="f" accept="image/*,application/pdf" required><input class="f ltr" name="ref" placeholder="${esc(X.ref)}" maxlength="60"><button class="btn gold" type="submit">${icon("upload")} ${esc(X.up)}</button></form></div></div>
@@ -93,13 +109,26 @@
   const detail = (o) => {
     const t = tone(o.status);
     main.innerHTML = `${new URLSearchParams(location.search).get("new") ? stepper(2) : ""}<nav class="crumb"><a href="/shop/orders/">${esc(X.orders)}</a> › <span class="ltr">${esc(o.id)}</span></nav>
-      <div class="hero ${t}"><div><div class="small">${esc(X.no)} <b class="ltr">${esc(o.id)}</b> · ${esc(X.placed)} ${esc(day(o.created))}</div><h1>${esc(X.head[o.status] || o.status)}</h1><p>${esc(X.headX[o.status] || "")}</p></div><div class="amt"><small>${esc(X.total)}</small><b>${o.total} ${unit(o)}</b></div></div>
+      <div class="hero ${t}"><div><div class="small">${esc(X.no)} <b class="ltr">${esc(o.id)}</b> · ${esc(X.placed)} ${esc(day(o.created))}</div><h1>${esc(X.head[o.status] || o.status)}</h1><p>${esc(o.currency==="USD" && ["awaiting_payment","review","rejected","info"].includes(o.status) ? (o.status==="review"?U[15]:U[0]) : X.headX[o.status] || "")}</p></div><div class="amt"><small>${esc(X.total)}</small><b>${o.total} ${unit(o)}</b></div></div>
       ${timeline(o)}
       ${["info", "rejected"].includes(o.status) && o.admin_note ? `<div class="card note"><b>${esc(X.why)}:</b> ${esc(o.admin_note)}</div>` : ""}
       <div class="cg"><div class="cm">${payBox(o)}${downloads(o) ? `<section class="card sc">${downloads(o)}</section>` : ""}
         <section class="card sc"><h2>${esc(X.content)}</h2>${o.items.map((i) => `<div class="li">${i.band ? `<img src="${cover(i.band)}" alt="" loading="lazy">` : (i.bands && i.bands[0]) ? `<img src="${cover(i.bands[0])}" alt="" loading="lazy">` : `<div class="ph">${icon("school")}</div>`}<div class="lt"><b>${esc(i.title || "")}</b><span class="muted small">${o.kind === "package" ? esc(X.pkg) : "PDF"}</span></div><div class="lp"><b>${i.price != null ? i.price + " " + unit(o) : ""}</b></div></div>`).join("")}</section></div>
-      <aside class="card sum"><h3>${esc(X.sum)}</h3><div class="row"><span>${esc(X.no)}</span><span class="ltr">${esc(o.id)} <button type="button" class="btn sm soft" data-copy="${esc(o.id)}">⧉</button></span></div><div class="row"><span>${esc(X.method)}</span><span>${o.method === "whatsapp" ? esc(X.wa) : esc(X.ip)}</span></div><div class="row tt"><span>${esc(X.total)}</span><span>${o.total} ${unit(o)}</span></div>
-        ${o.status === "awaiting_payment" ? `<button type="button" class="btn soft wide" data-cancel="${esc(o.id)}">${esc(X.cancel)}</button>` : ""}<div class="help"><b>${esc(X.help)}</b><p class="small muted m0">${esc(X.helpX)}</p><a class="btn sm wa" href="${o.wa}" target="_blank" rel="noopener">${icon("brand-whatsapp")} WhatsApp</a></div><a class="small" href="/shop/orders/">← ${esc(X.all)}</a></aside></div>`;
+      <aside class="card sum"><h3>${esc(X.sum)}</h3><div class="row"><span>${esc(X.no)}</span><span class="ltr">${esc(o.id)} <button type="button" class="btn sm soft" data-copy="${esc(o.id)}">⧉</button></span></div><div class="row"><span>${esc(X.method)}</span><span>${o.currency==="USD"?U[0]:o.method === "whatsapp" ? esc(X.wa) : esc(X.ip)}</span></div><div class="row tt"><span>${esc(X.total)}</span><span>${o.total} ${unit(o)}</span></div>
+        ${o.status === "awaiting_payment" ? `<button type="button" class="btn soft wide" data-cancel="${esc(o.id)}">${esc(X.cancel)}</button>` : ""}<div class="help"><b>${esc(X.help)}</b><p class="small muted m0">${esc(X.helpX)}</p><a class="btn sm wa" href="${esc(o.support||o.wa)}" target="_blank" rel="noopener">${icon("brand-whatsapp")} WhatsApp</a></div><a class="small" href="/shop/orders/">← ${esc(X.all)}</a></aside></div>`;
+    const send=$("#usdReceipt");
+    if(send && o.bank) send.onclick=async e=>{
+      e.preventDefault();
+      if(send.dataset.busy || !confirm(U[7])) return;
+      send.dataset.busy="1";
+      try {
+        const r=await api("transfer",{method:"POST",body:{id:o.id,confirm:true}});
+        if(!r.ok) return toast(U[13],false);
+        // Same-tab navigation works on mobile without popups. Reloading the order offers the receipt link again.
+        send.onclick=null; $("#transferNote").textContent=U[8]; send.textContent=U[9];
+        location.assign(o.wa);
+      } catch {toast(U[13],false);} finally {delete send.dataset.busy;}
+    };
     const f = $("#rf"); if (f) f.onsubmit = async (e) => { e.preventDefault(); const fd = new FormData(f), file = fd.get("f"); if (!file || !file.size) return; const b = f.querySelector("button"); b.disabled = true;
       const r = await api(`receipt?id=${encodeURIComponent(o.id)}&ref=${encodeURIComponent(fd.get("ref") || "")}`, { method: "POST", headers: { "Content-Type": file.type || "application/octet-stream" }, body: file }); b.disabled = false;
       if (!r.ok) return toast("✗ " + (r.error || "Error"), false); toast(X.upOk); await load(); show(); };
@@ -115,7 +144,7 @@
   };
   const show = () => { const id = new URLSearchParams(location.search).get("id"); if (!id) return list(); const o = R.orders.find((x) => x.id === id); if (!o) { main.innerHTML = `<div class="card emptyc"><h2>${esc(X.nf)}</h2><a class="btn gold" href="/shop/orders/">${esc(X.all)}</a></div>`; return; } detail(o); };
   document.addEventListener("click", async (e) => { const t = e.target.closest("button,a"); if (!t) return;
-    if (t.dataset.copy) { (copy ? copy(t.dataset.copy) : navigator.clipboard.writeText(t.dataset.copy)); t.textContent = "✓"; setTimeout(() => (t.textContent = "⧉"), 1500); }
+    if (t.dataset.copy) { try { await navigator.clipboard.writeText(t.dataset.copy); t.textContent="✓"; setTimeout(()=>t.textContent="⧉",1500); } catch { prompt(U[12],t.dataset.copy); } }
     if (t.dataset.cancel) { if (!confirm(X.cancelQ)) return; t.disabled = true; await api("cancel", { method: "POST", body: { id: t.dataset.cancel } }); await load(); show(); } });
   const r = await load(); if (!r.ok) { main.innerHTML = `<div class="card emptyc"><h2>${esc(X.login)}</h2><a class="btn gold" href="/account/?next=${encodeURIComponent(location.pathname + location.search)}">${esc(X.signBtn)}</a></div>`; return; }
   show();

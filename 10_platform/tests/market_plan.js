@@ -66,7 +66,7 @@ if(!['127.0.0.1','localhost'].includes(new URL(baseURL).hostname)) throw Error('
       await s.context().setExtraHTTPHeaders({'X-Test-Market':country});
       const cfg=await s.evaluate(()=>fetch('/api/config').then(r=>r.json()));assert.equal(cfg.currency.en,'USD');
       assert.equal(cfg.packages.find(x=>x.id==='pro').price_new,75);
-      assert.equal(cfg.builder.levels.A1,Math.round(eg.builder.levels.A1*2.5)/100);
+      assert.equal(cfg.builder.levels.A1,Math.round(eg.builder.levels.A1/40));
     }
     await s.goto('/shop/?lang=en');await s.waitForSelector('#hPr:has-text("USD")');await shot(s,'shop-usd');
     const order=await s.evaluate(()=>fetch('/api/shop/package',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:'pro',level:'B1',currency:'EGP',total:1})}).then(r=>r.json()));
