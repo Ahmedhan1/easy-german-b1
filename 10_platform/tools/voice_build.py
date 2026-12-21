@@ -130,6 +130,13 @@ def items():
                 for x in row: add("N", x)
             for x in t.get("x") or []:
                 if len(x) > 1: add("N", x[1])
+    PH = os.path.join(SRC, "phonetik.json")   # free pronunciation course (phon_build.py): words, minimal pairs, sentences, quiz words
+    if os.path.exists(PH):
+        for l in json.load(open(PH, encoding="utf-8"))["lessons"]:
+            for w in l["w"]: add("N", w[0]) if " " in w[0] else word(w[0])
+            for a in l["mp"]: word(a[0]); word(a[1])
+            for x in l["s"]: add("N", x)
+            for say, _ in l["q"]: add("N", say) if " " in say else word(say)
     X = os.path.join(SRC, "voice_extra.txt")   # single phrases the app reads that are not in the files above (found by the click-every-speaker audit)
     if os.path.exists(X):
         for line in open(X, encoding="utf-8"):

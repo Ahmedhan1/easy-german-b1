@@ -16,7 +16,7 @@ window.DD_SITE = "https://dabeideutsch.com";
     w4: ["أونلاين بالكامل، بأسعار حسب بلدك ودفع سهل.", "Fully online, regional pricing and easy payment.", "Komplett online, regionale Preise und einfache Zahlung."],
     more: ["اعرف أكتر", "Learn more", "Mehr erfahren"],
     nav_features: ["المميزات", "Features", "Vorteile"], nav_tour: ["جولة", "Tour", "Rundgang"], nav_levels: ["المستويات", "Levels", "Niveaus"], nav_packages: ["الباقات", "Pricing", "Preise"],
-    nav_test: ["اختبار المستوى", "Placement test", "Einstufungstest"], nav_contact: ["تواصل", "Contact", "Kontakt"], nav_shop: ["كتب PDF", "PDF books", "PDF-Bücher"], cta_trial: ["جرّب مجانًا", "Try for free", "Gratis testen"],
+    nav_test: ["اختبار المستوى", "Placement test", "Einstufungstest"], nav_contact: ["تواصل", "Contact", "Kontakt"], nav_phon: ["النطق مجانًا", "Free pronunciation", "Aussprache gratis"], nav_shop: ["كتب PDF", "PDF books", "PDF-Bücher"], cta_trial: ["جرّب مجانًا", "Try for free", "Gratis testen"],
     hero_pill: ["A1 → B2 · ترينرز حقيقيين + سيشنز كلام", "A1 → B2 · Real trainers + speaking sessions", "A1 → B2 · Echte Trainer + Sprechstunden"],
     hero_cta1: ["اختبر مستواك مجانًا", "Take the free placement test", "Kostenlos einstufen"], hero_cta2: ["شوف الباقات", "See packages", "Pakete ansehen"], hero_cta3: ["جرّب فصل كامل مجانًا", "Try a full chapter free", "Ein Kapitel gratis testen"],
     hero_note: ["جرّب أول وحدة A1.1 ببلاش بعد ما تعمل حسابك – دروس وكتاب A1.1 التفاعلي وتمارين، من غير دفع", "Try the first unit (A1.1) free once you create an account – lessons, the interactive A1.1 book and exercises, no payment", "Teste die erste Einheit (A1.1) gratis mit deinem Konto – Lektionen, das interaktive Buch A1.1 und Übungen, ohne Zahlung"],
