@@ -37,6 +37,9 @@ outside Egypt → EN/DE with Arabic available; rewrite package texts; real photo
 - Real photos: image hosts (Wikimedia etc.) are not in this environment's network allowlist; needs an environment change or owner-supplied photos. Drawn images from 7d08896b/8efc7bc6 are disliked → replace per image with real CC photos + credits file.
 - Sandbox blocks Google/Turnstile/books host: levellocks, trialui, continue (3), words, homework (1) fail on network, not code.
 
+## Images
+Wikimedia Commons now allowed (env "Dabei Deutsch") but the API answers "too many requests" for this shared egress; no photos fetched, current images unchanged. Options in docs/REPORT_AR.md §5.
+
 ## Next exact step
 1. Real photos for Speaking/Listening scenes (after network access): Wikimedia Commons CC BY/CC0, credits in `docs/IMAGE_CREDITS.md`, WebP 768×512 via tools/scene_art/convert.py.
 2. Final Arabic report `docs/REPORT_AR.md` (rewrite; current draft is outdated) with release SHA.
