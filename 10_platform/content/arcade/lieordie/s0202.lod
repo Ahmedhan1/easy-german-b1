@@ -22,14 +22,14 @@ YUSUF: Vor jeder Fahrt unterschreibt der Fahrer im Dienstbuch. Mit Uhrzeit. || �
 ask: Was zeigt, dass Jonas am Dienstag fit für die Fahrt war? || ما الذي يُظهر أن يوناس كان لائقًا للرحلة يوم الثلاثاء؟ || What shows that Jonas was fit for the trip on Tuesday?
 card a sc02c | Dienstbuch, Dienstag || دفتر الخدمة، الثلاثاء || Duty book, Tuesday
 > 05:48 – J. Hartmann – Bremsprobe: in Ordnung || 05:48 – ي. هارتمان – اختبار الفرامل: سليم || 05:48 – J. Hartmann – brake test: OK
-> Alkoholtest: 0,0 || اختبار الكحول: 0.0 || Alcohol test: 0.0
+> Sehtest: in Ordnung || اختبار النظر: سليم || Eye test: OK
 > Ruhezeit: 11 Stunden || فترة الراحة: 11 ساعة || Rest period: 11 hours
 card b sc01c | Aussage von Jonas || إفادة يوناس || Jonas's statement
 > „Ich habe alles richtig gemacht.“ || "فعلتُ كل شيء بشكل صحيح." || "I did everything right."
 card c sc01b | Notiz von Birgit || ملاحظة بيرغيت || Birgit's note
 > „Hartmann war am Montag müde.“ || "هارتمان كان متعبًا يوم الاثنين." || "Hartmann was tired on Monday."
 answer a
-why: Das Dienstbuch ist ein Beleg mit Uhrzeit: Bremsprobe in Ordnung, Alkohol 0,0, elf Stunden Ruhe. Jonas' eigene Aussage ist kein Beleg. || دفتر الخدمة دليل عليه وقت: الفرامل سليمة، الكحول 0.0، إحدى عشرة ساعة راحة. إفادة يوناس نفسه ليست دليلًا. || The duty book is evidence with a time: brakes OK, alcohol 0.0, eleven hours of rest. Jonas's own statement isn't evidence.
+why: Das Dienstbuch ist ein Beleg mit Uhrzeit: Bremsprobe in Ordnung, Sehtest in Ordnung, elf Stunden Ruhe. Jonas' eigene Aussage ist kein Beleg. || دفتر الخدمة دليل عليه وقت: الفرامل سليمة، النظر سليم، إحدى عشرة ساعة راحة. إفادة يوناس نفسه ليست دليلًا. || The duty book is evidence with a time: brakes OK, alcohol 0.0, eleven hours of rest. Jonas's own statement isn't evidence.
 hint: Eine Person kann viel sagen. Was hat ein Gerät gemessen? || الشخص يمكن أن يقول الكثير. ماذا قاس الجهاز؟ || A person can say a lot. What did a device measure?
 
 @interview JONAS sc03d sc03a
@@ -79,7 +79,7 @@ stmt t2 YUSUF: Der Anruf war, als der Zug gestanden hat. || المكالمة ك�
 stmt t3 BIRGIT: Hartmann hat beim Fahren telefoniert. || هارتمان تكلم في الهاتف وهو يقود. || Hartmann was on the phone while driving.
 stmt t4 JONAS: Am Dienstag habe ich elf Stunden Ruhe gehabt. || يوم الثلاثاء كان عندي إحدى عشرة ساعة راحة. || On Tuesday I had eleven hours of rest.
 stmt t5 JONAS: Das Vorsignal hat Gelb gezeigt. || الإشارة التمهيدية أظهرت الأصفر. || The distant signal showed amber.
-stmt t6 BIRGIT: Der Test auf Alkohol war nicht in Ordnung. || اختبار الكحول لم يكن سليمًا. || The alcohol test wasn't OK.
+stmt t6 BIRGIT: Der Sehtest war nicht in Ordnung. || اختبار النظر لم يكن سليمًا. || The eye test wasn't OK.
 answer t1=LUEGE, t2=WAHR, t3=IRRTUM, t4=WAHR, t5=WAHR, t6=IRRTUM
 why t1: Die Handydaten zeigen einen Anruf um 6:09 Uhr. Jonas wusste das. || بيانات الهاتف تُظهر مكالمة الساعة 6:09. ويوناس كان يعرف ذلك. || The phone data show a call at 6:09. Jonas knew that.
 why t2: 6:09 Uhr liegt im Halt von 6:08 bis 6:10 Uhr. || 6:09 تقع داخل التوقف من 6:08 إلى 6:10. || 6:09 is within the stop from 6:08 to 6:10.

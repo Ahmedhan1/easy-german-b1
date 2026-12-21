@@ -91,7 +91,7 @@ EP = {
               reply=[L("JONAS", "Okay. Zusammen. Du bist viel ruhiger als ich.", "ماشي. سوا. إنت أهدى مني بكتير.", "Okay. Together. You're much calmer than me.")],
               fx={"rel": {"jonas": 2}, "learn": [{"de": "Keine Panik!", "ar": "ما تقلقش! / من غير ذعر!", "en": "Don't panic!"}]}),
             O("where", "Wo spielst du heute?", "Und wo spielst du heute Abend eigentlich?", "هتعزف فين النهارده؟", "Where are you playing tonight?", keep=True,
-              reply=[L("JONAS", "In der kleinen Bar am Fluss. Bitte komm – wenn ich ein Kabel habe.", "في البار الصغير اللي على النهر. تعالى لو سمحت – لو لقيت كابل.", "In the little bar by the river. Please come – if I have a cable.")],
+              reply=[L("JONAS", "Im kleinen Café am Fluss. Bitte komm – wenn ich ein Kabel habe.", "في الكافيه الصغير اللي على النهر. تعالى لو سمحت – لو لقيت كابل.", "In the little café by the river. Please come – if I have a cable.")],
               fx={"learn": [{"de": "am Fluss", "ar": "على النهر", "en": "by the river"}]}),
         ]},
         # ---------------- SC02 interactive exploration ----------------
@@ -186,7 +186,7 @@ EP = {
         ], "fx": {"rel": {"jonas": 2}, "learn": [{"de": "der Held, -en", "ar": "البطل", "en": "hero"}, {"de": "liefern", "ar": "يوصّل", "en": "to deliver"}]}},
         # ---------------- SC05 consequence and hook ----------------
         {"id": "night", "scene": 4, "kind": "shot", "img": A + "ENV_04", "cam": "push", "amb": "hall", "lines": [
-            L("N", "Spät in der Nacht kommst du von der Bar zurück. Im Flur ist es still. Vor deiner Tür steht ein Paket.", "متأخر بالليل بترجع من البار. الطرقة هادية. وقدام بابك فيه طرد.", "Late at night you come back from the bar. The hallway is quiet. In front of your door there's a parcel."),
+            L("N", "Spät am Abend kommst du vom Konzert zurück. Im Flur ist es still. Vor deiner Tür steht ein Paket.", "متأخر بالليل بترجع من الحفلة. الطرقة هادية. وقدام بابك فيه طرد.", "Late in the evening you come back from the concert. The hallway is quiet. In front of your door there's a parcel."),
         ], "fx": {"check": {"mystery": "open"}, "learn": [{"de": "spät in der Nacht", "ar": "متأخر بالليل", "en": "late at night"}, {"de": "still", "ar": "هادي", "en": "quiet"}]}},
         {"id": "parcel", "scene": 4, "kind": "shot", "img": A + "PROP_02", "cam": "push", "amb": "hall", "lines": [
             L("N", "Braun, ohne Adresse. Am Band hängt ein runder Anhänger.", "بني، من غير عنوان. ومتعلقة في الشريط ميدالية مدورة.", "Brown, no address. A round tag hangs from the string."),

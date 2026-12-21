@@ -180,7 +180,7 @@ EP = {
               reply=[L("JONAS", "Warte, welches Gleis hast du jetzt …? Okay, weg ist er.", "استنى، إنت فهمت أنهي رصيف …؟ أوكيه، مشي خلاص.", "Wait, which platform did you … ? Okay, gone.")],
               fx={"flags": {"wrong_platform": True}, "stress": 4, "learn": [{"de": "Ich muss los!", "ar": "لازم أمشي!", "en": "I have to go!"}]}),
             O("gig", "Und wohin fährst du?", "Und du? Wohin fährst du so früh?", "وإنت رايح فين؟", "And where are you going?", keep=True,
-              reply=[L("JONAS", "Zur Probe. Wir spielen am Freitag in einer Bar. Kommst du?", "للبروفة. هنعزف يوم الجمعة في بار. هتيجي؟", "To rehearsal. We're playing in a bar on Friday. Are you coming?")],
+              reply=[L("JONAS", "Zur Probe. Wir spielen am Freitag im Jugendzentrum. Kommst du?", "للبروفة. هنعزف يوم الجمعة في مركز الشباب. هتيجي؟", "To rehearsal. We're playing at the youth centre on Friday. Are you coming?")],
               fx={"rel": {"jonas": 1}, "learn": [{"de": "die Probe, -n", "ar": "البروفة", "en": "rehearsal"}, {"de": "am Freitag", "ar": "يوم الجمعة", "en": "on Friday"}]}),
         ]},
         {"id": "ride", "scene": 3, "kind": "shot", "img": A + "CINE_01", "cam": "right", "amb": "street", "lines": [
