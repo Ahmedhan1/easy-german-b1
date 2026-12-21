@@ -21,7 +21,7 @@
 
 
 <link rel="stylesheet" href="/assets/fonts/main.css?v=38d8c3efeb">
-<script src="/assets/i18n.js?v=f499ed234a"></script>
+<script src="/assets/i18n.js?v=36dad62722"></script>
 <link rel="stylesheet" href="/assets/site.css?v=05ca295ec2">
 <link rel="stylesheet" href="/assets/ds.css?v=3cc9cca892">
 <link rel="stylesheet" href="/assets/home.css?v=3ec2bbec31">
@@ -123,7 +123,7 @@
   $$("#tourTabs button").forEach((b) => b.onclick = () => { $$("#tourTabs button").forEach((x) => x.classList.toggle("on", x === b)); $$(".pane").forEach((p) => p.classList.toggle("on", p.id === b.dataset.p)); });
   // levels
   const LV = [["A1", "a1", "l1", 5], ["A2", "a2", "l2", 6], ["B1", "b1", "l3", 7], ["B2", "b2", "l4", 5], ["C1", "c1", "l5", 0]];
-  $("#path").innerHTML = LV.map(([n, k, cls, b]) => `<${b ? `a href="/courses/${n.toLowerCase()}/"` : "div"} class="lvl ${cls}" style="text-decoration:none"><div class="n">${n}</div><b>${t(k + "n")}</b><p>${t(k + "d")}</p><small>${b ? `${b} ${t("books")} · ${t("more")} →` : `${icon("lock")} ${t("soon")}`}</small></${b ? "a" : "div"}>`).join("");
+  $("#path").innerHTML = LV.map(([n, k, cls, b]) => `<a href="${b ? `/courses/${n.toLowerCase()}/` : "#packages"}" class="lvl ${cls}" style="text-decoration:none"><div class="n">${n}</div><b>${t(k + "n")}</b><p>${t(k + "d")}</p><small>${b ? `${b} ${t("books")} · ${t("more")} →` : `${t("c1on")} →`}</small></a>`).join("");
   // who is it for
   $("#whoG").innerHTML = [["briefcase", "w1", "/german-for-work/"], ["target", "w2", "/goethe-telc/"], ["heart-handshake", "w3", "/courses/a1/"], ["map-pin", "w4", "/german-online-egypt/"]].map(([ic, k, href]) => `<a class="card feat" href="${href}" style="text-decoration:none"><div class="icw">${icon(ic)}</div><h3>${t(k + "t")}</h3><p>${t(k)}</p><span style="color:var(--red);font-weight:700;font-size:14px">${t("more")} ${icon("arrow-right", "ic flipx")}</span></a>`).join("");
   // packages
