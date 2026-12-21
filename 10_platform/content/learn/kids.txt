@@ -1,0 +1,672 @@
+# Kids course (5–15 years, A1/A2). Built by tools/kids_build.py. No alcohol, violence or immodest content.
+# @u id | level | de | ar | en | emoji      W code | de | ar | en | emoji      S de | ar | en
+# D speaker: de | ar | en  (A = Lina, B = Omar, C = grown-up woman, D = grown-up man)
+# G ar | en (rule)      Q question | right | wrong | wrong      M ar | en (mission with the family)
+
+@u k1-hallo | A1 | Hallo! Ich bin … | أهلًا! أنا … | Hello! I am … | 👋
+W hallo | Hallo! | أهلًا | Hello! | 👋
+W tschuess | Tschüss! | مع السلامة | Bye! | 🙋
+W junge | der Junge | الولد | the boy | 👦
+W maedchen | das Mädchen | البنت | the girl | 👧
+W lehrerin | die Lehrerin | المعلّمة | the teacher | 👩‍🏫
+W freund | der Freund | الصديق | the friend | 🧑‍🤝‍🧑
+W name | der Name | الاسم | the name | 🏷️
+W kind | das Kind | الطفل | the child | 🧒
+W morgen | Guten Morgen! | صباح الخير | Good morning! | 🌅
+W danke | Danke! | شكرًا | Thank you! | 🙏
+S Ich heiße Lina. | اسمي لينا. | My name is Lina.
+S Wie heißt du? | ما اسمك؟ | What is your name?
+S Ich bin sieben Jahre alt. | عمري سبع سنوات. | I am seven years old.
+S Ich komme aus Ägypten. | أنا من مصر. | I come from Egypt.
+D A: Hallo! Ich heiße Lina. Und du? | أهلًا! اسمي لينا. وأنت؟ | Hello! My name is Lina. And you?
+D B: Hallo Lina! Ich heiße Omar. | أهلًا لينا! اسمي عمر. | Hello Lina! My name is Omar.
+D A: Wie alt bist du, Omar? | كم عمرك يا عمر؟ | How old are you, Omar?
+D B: Ich bin acht Jahre alt. Und du? | عمري ثماني سنوات. وأنتِ؟ | I am eight years old. And you?
+D A: Ich bin sieben. Bist du neu hier? | أنا سبع سنوات. هل أنت جديد هنا؟ | I am seven. Are you new here?
+D B: Ja! Ich bin neu. Komm, wir spielen! | نعم، أنا جديد. تعالي نلعب! | Yes! I am new. Come on, let's play!
+G «ich bin» تعني «أنا أكون»، و«du bist» تعني «أنت تكون». في الألمانية لا بد من هذا الفعل: Ich bin Omar. | "ich bin" = I am, "du bist" = you are: Ich bin Omar. Du bist Lina.
+Q Wie heißt der Junge? | Omar | Lina | Tim
+Q Wie alt ist Lina? | sieben | acht | neun
+Q Wer ist neu? | Omar | Lina | die Lehrerin
+M قدّم نفسك بالألمانية لكل فرد في البيت: Hallo! Ich heiße … | Introduce yourself in German to everyone at home.
+
+@u k1-familie | A1 | Meine Familie | عائلتي | My family | 👨‍👩‍👧‍👦
+W mutter | die Mutter | الأم | the mother | 👩
+W vater | der Vater | الأب | the father | 👨
+W bruder | der Bruder | الأخ | the brother | 👦
+W schwester | die Schwester | الأخت | the sister | 👧
+W oma | die Oma | الجدة | grandma | 👵
+W opa | der Opa | الجد | grandpa | 👴
+W baby | das Baby | الرضيع | the baby | 👶
+W familie | die Familie | العائلة | the family | 👨‍👩‍👧
+W haus | das Haus | البيت | the house | 🏠
+W herz | das Herz | القلب | the heart | ❤️
+S Das ist meine Mutter. | هذه أمي. | This is my mother.
+S Ich habe einen Bruder. | لديّ أخ. | I have a brother.
+S Meine Oma kocht gern. | جدتي تحب الطبخ. | My grandma likes cooking.
+S Wir sind fünf Personen. | نحن خمسة أفراد. | We are five people.
+D B: Wer ist das auf dem Foto? | من هذا في الصورة؟ | Who is that in the photo?
+D A: Das ist meine Familie. Das ist mein Vater. | هذه عائلتي. هذا أبي. | That is my family. This is my father.
+D B: Und wer ist das Baby? | ومن الرضيع؟ | And who is the baby?
+D A: Das ist mein Bruder Adam. Er ist sehr klein. | هذا أخي آدم. إنه صغير جدًا. | That is my brother Adam. He is very small.
+D B: Hast du auch eine Schwester? | هل لديك أخت أيضًا؟ | Do you have a sister too?
+D A: Nein, aber ich habe eine liebe Oma! | لا، لكن لديّ جدة لطيفة! | No, but I have a lovely grandma!
+G نقول mein مع المذكر والمحايد: mein Vater، mein Baby. ونقول meine مع المؤنث: meine Mutter. | Use "mein" with der/das words and "meine" with die words: mein Vater, meine Mutter.
+Q Wie heißt der Bruder von Lina? | Adam | Omar | Tim
+Q Wie ist das Baby? | klein | alt | groß
+Q Hat Lina eine Schwester? | Nein. | Ja, eine. | Ja, zwei.
+M ارسم عائلتك واكتب تحت كل شخص اسمه بالألمانية: die Mutter، der Vater … | Draw your family and write the German word under each person.
+
+@u k1-zahlen | A1 | Zahlen und Farben | الأرقام والألوان | Numbers and colours | 🎨
+W rot | rot | أحمر | red | 🔴
+W blau | blau | أزرق | blue | 🔵
+W gelb | gelb | أصفر | yellow | 🟡
+W gruen | grün | أخضر | green | 🟢
+W ball | der Ball | الكرة | the ball | ⚽
+W wuerfel | der Würfel | حجر النرد | the dice | 🎲
+W eins | eins | واحد | one | 1️⃣
+W zwei | zwei | اثنان | two | 2️⃣
+W drei | drei | ثلاثة | three | 3️⃣
+W zehn | zehn | عشرة | ten | 🔟
+S Der Ball ist rot. | الكرة حمراء. | The ball is red.
+S Ich habe drei Würfel. | لديّ ثلاثة أحجار نرد. | I have three dice.
+S Meine Lieblingsfarbe ist Blau. | لوني المفضل هو الأزرق. | My favourite colour is blue.
+S Wir zählen bis zehn. | نعدّ حتى عشرة. | We count to ten.
+D A: Was ist deine Lieblingsfarbe? | ما لونك المفضل؟ | What is your favourite colour?
+D B: Grün! Mein Ball ist auch grün. | الأخضر! وكرتي خضراء أيضًا. | Green! My ball is green too.
+D A: Wie viele Bälle hast du? | كم كرة لديك؟ | How many balls do you have?
+D B: Eins, zwei, drei. Ich habe drei Bälle. | واحد، اثنان، ثلاثة. لديّ ثلاث كرات. | One, two, three. I have three balls.
+D A: Toll! Ich habe einen Würfel. Er ist gelb. | رائع! لديّ حجر نرد لونه أصفر. | Great! I have a dice. It is yellow.
+D B: Dann spielen wir zusammen! | إذن نلعب معًا! | Then let's play together!
+G في الجملة العادية لا يتغيّر اللون بعد ist: Der Ball ist rot. Die Tasche ist rot. | After "ist" the colour never changes: Der Ball ist rot. Die Tasche ist rot.
+Q Welche Farbe mag Omar? | Grün | Rot | Blau
+Q Wie viele Bälle hat Omar? | drei | zwei | zehn
+Q Wie ist der Würfel? | gelb | grün | rot
+M ابحث في غرفتك عن خمسة أشياء ملوّنة وقل لونها بالألمانية. | Find five coloured things in your room and say the colour in German.
+
+@u k1-schule | A1 | In der Schule | في المدرسة | At school | 🏫
+W stift | der Stift | القلم | the pen | ✏️
+W heft | das Heft | الكرّاسة | the exercise book | 📓
+W buch | das Buch | الكتاب | the book | 📖
+W schere | die Schere | المقص | the scissors | ✂️
+W tasche | die Schultasche | الحقيبة المدرسية | the school bag | 🎒
+W tafel | die Tafel | السبورة | the board | 🧑‍🏫
+W lineal | das Lineal | المسطرة | the ruler | 📏
+W schule | die Schule | المدرسة | the school | 🏫
+W pause | die Pause | الاستراحة | the break | 🛝
+W mathe | Mathe | الرياضيات | maths | ➕
+S Ich habe einen Stift. | لديّ قلم. | I have a pen.
+S Das Buch ist in der Tasche. | الكتاب في الحقيبة. | The book is in the bag.
+S Mein Lieblingsfach ist Mathe. | مادتي المفضلة هي الرياضيات. | My favourite subject is maths.
+S Die Pause beginnt um zehn Uhr. | تبدأ الاستراحة في الساعة العاشرة. | The break starts at ten o'clock.
+D C: Guten Morgen, Kinder! Öffnet bitte das Buch. | صباح الخير يا أطفال! افتحوا الكتاب من فضلكم. | Good morning, children! Open your books, please.
+D B: Lina, hast du einen Stift für mich? | لينا، هل لديك قلم لي؟ | Lina, do you have a pen for me?
+D A: Ja, hier. Der blaue Stift ist für dich. | نعم، تفضّل. القلم الأزرق لك. | Yes, here. The blue pen is for you.
+D B: Danke! Und wo ist mein Heft? | شكرًا! وأين كرّاستي؟ | Thanks! And where is my exercise book?
+D A: Dein Heft ist in der Schultasche. | كرّاستك في الحقيبة. | Your exercise book is in your school bag.
+D B: Stimmt! Jetzt habe ich alles. | صحيح! الآن معي كل شيء. | Right! Now I have everything.
+G بعد «Ich habe» تتغيّر der إلى einen: Ich habe einen Stift. أما das فتبقى ein وdie تصبح eine. | After "Ich habe": der → einen, das → ein, die → eine. Ich habe einen Stift, ein Buch, eine Tasche.
+Q Was braucht Omar? | einen Stift | eine Schere | einen Ball
+Q Welche Farbe hat der Stift? | Blau | Rot | Grün
+Q Wo ist das Heft? | in der Schultasche | auf der Tafel | zu Hause
+M افتح حقيبتك المدرسية وقل بالألمانية ما فيها: Ich habe … | Open your school bag and say what is in it: Ich habe …
+
+@u k1-koerper | A1 | Mein Körper | جسمي | My body | 🧍
+W kopf | der Kopf | الرأس | the head | 🙂
+W hand | die Hand | اليد | the hand | ✋
+W fuss | der Fuß | القدم | the foot | 🦶
+W auge | das Auge | العين | the eye | 👁️
+W nase | die Nase | الأنف | the nose | 👃
+W ohr | das Ohr | الأذن | the ear | 👂
+W mund | der Mund | الفم | the mouth | 👄
+W arm | der Arm | الذراع | the arm | 💪
+W bein | das Bein | الساق | the leg | 🦵
+W zahn | der Zahn | السنّ | the tooth | 🦷
+S Ich habe zwei Augen. | لديّ عينان. | I have two eyes.
+S Ich höre mit den Ohren. | أسمع بأذنيّ. | I hear with my ears.
+S Mein Fuß tut weh. | قدمي تؤلمني. | My foot hurts.
+S Wasch dir bitte die Hände! | اغسل يديك من فضلك! | Please wash your hands!
+D C: Wir machen Sport! Hände hoch! | هيا إلى الرياضة! ارفعوا أيديكم! | Let's do sport! Hands up!
+D A: Meine Hände sind oben! | يداي مرفوعتان! | My hands are up!
+D C: Sehr gut. Jetzt die Füße. Eins, zwei, drei! | ممتاز. والآن القدمان. واحد، اثنان، ثلاثة! | Very good. Now your feet. One, two, three!
+D B: Aua! Mein Bein tut weh. | آه! ساقي تؤلمني. | Ouch! My leg hurts.
+D C: Dann mach eine Pause, Omar. | إذن خذ استراحة يا عمر. | Then take a break, Omar.
+D B: Danke. Jetzt ist es besser. | شكرًا. الآن أفضل. | Thank you. Now it is better.
+G للجمع كلمة die دائمًا: das Auge ← die Augen، der Fuß ← die Füße، die Hand ← die Hände. | The plural always takes "die": das Auge → die Augen, der Fuß → die Füße.
+Q Was ist oben? | die Hände | die Füße | die Ohren
+Q Was tut Omar weh? | das Bein | der Kopf | die Hand
+Q Was macht Omar? | eine Pause | Mathe | Musik
+M العب «قال القبطان» بالألمانية مع إخوتك: المس رأسك! Kopf! Nase! Ohr! | Play "Simon says" in German: Kopf! Nase! Ohr!
+
+@u k1-tiere | A1 | Tiere | الحيوانات | Animals | 🐾
+W hund | der Hund | الكلب | the dog | 🐶
+W katze | die Katze | القطة | the cat | 🐱
+W pferd | das Pferd | الحصان | the horse | 🐴
+W vogel | der Vogel | العصفور | the bird | 🐦
+W fisch | der Fisch | السمكة | the fish | 🐟
+W kuh | die Kuh | البقرة | the cow | 🐮
+W hase | der Hase | الأرنب | the rabbit | 🐰
+W elefant | der Elefant | الفيل | the elephant | 🐘
+W affe | der Affe | القرد | the monkey | 🐒
+W schaf | das Schaf | الخروف | the sheep | 🐑
+S Die Katze schläft. | القطة نائمة. | The cat is sleeping.
+S Der Vogel kann fliegen. | العصفور يستطيع الطيران. | The bird can fly.
+S Der Elefant ist sehr groß. | الفيل كبير جدًا. | The elephant is very big.
+S Ich mag Pferde. | أحب الخيول. | I like horses.
+D B: Schau mal, ein Elefant! Er ist so groß! | انظري، فيل! إنه كبير جدًا! | Look, an elephant! It is so big!
+D A: Ja! Und dort ist ein Affe. Er isst eine Banane. | نعم! وهناك قرد يأكل موزة. | Yes! And there is a monkey. It is eating a banana.
+D B: Welches Tier magst du am liebsten? | أي حيوان تحبين أكثر؟ | Which animal do you like best?
+D A: Ich mag Katzen. Meine Katze heißt Mimi. | أحب القطط. قطتي اسمها ميمي. | I like cats. My cat is called Mimi.
+D B: Ich mag Pferde. Sie sind schnell! | أنا أحب الخيول. إنها سريعة! | I like horses. They are fast!
+D A: Komm, wir gehen zu den Pferden. | تعال نذهب إلى الخيول. | Come on, let's go to the horses.
+G «kann» تعني «يستطيع»، والفعل الثاني يذهب إلى آخر الجملة: Der Vogel kann fliegen. | "kann" = can. The second verb goes to the end: Der Vogel kann fliegen.
+Q Was isst der Affe? | eine Banane | ein Brot | einen Fisch
+Q Wie heißt die Katze? | Mimi | Lina | Adam
+Q Wie sind Pferde? | schnell | klein | gelb
+M قلّد صوت حيوان، ويخمّن أهلك اسمه بالألمانية. | Make an animal sound and let your family guess the German word.
+
+@u k1-essen | A1 | Essen und Trinken | الأكل والشرب | Food and drink | 🍎
+W apfel | der Apfel | التفاحة | the apple | 🍎
+W brot | das Brot | الخبز | the bread | 🍞
+W milch | die Milch | الحليب | the milk | 🥛
+W wasser | das Wasser | الماء | the water | 💧
+W banane | die Banane | الموزة | the banana | 🍌
+W kaese | der Käse | الجبن | the cheese | 🧀
+W ei | das Ei | البيضة | the egg | 🥚
+W reis | der Reis | الأرز | the rice | 🍚
+W suppe | die Suppe | الشوربة | the soup | 🍲
+W saft | der Orangensaft | عصير البرتقال | the orange juice | 🧃
+S Ich esse gern Äpfel. | أحب أكل التفاح. | I like eating apples.
+S Ich trinke Wasser. | أشرب الماء. | I drink water.
+S Möchtest du ein Ei? | هل تريد بيضة؟ | Would you like an egg?
+S Ich habe Hunger. | أنا جائع. | I am hungry.
+D C: Guten Morgen! Was möchtest du essen? | صباح الخير! ماذا تريدين أن تأكلي؟ | Good morning! What would you like to eat?
+D A: Ich möchte Brot mit Käse, bitte. | أريد خبزًا مع جبن من فضلك. | I would like bread with cheese, please.
+D C: Und was möchtest du trinken? | وماذا تريدين أن تشربي؟ | And what would you like to drink?
+D A: Milch, bitte. Und Omar trinkt Orangensaft. | حليبًا من فضلك. وعمر يشرب عصير البرتقال. | Milk, please. And Omar drinks orange juice.
+D B: Ich habe Hunger! Gibt es auch Eier? | أنا جائع! هل يوجد بيض أيضًا؟ | I am hungry! Are there eggs too?
+D C: Natürlich. Guten Appetit! | بالطبع. بالهناء والشفاء! | Of course. Enjoy your meal!
+G «Ich möchte» أسلوب مهذّب للطلب، ولا تنسَ bitte: Ich möchte Wasser, bitte. | "Ich möchte …, bitte" is the polite way to ask: Ich möchte Wasser, bitte.
+Q Was isst Lina? | Brot mit Käse | Suppe | Reis
+Q Was trinkt Omar? | Orangensaft | Milch | Tee
+Q Was möchte Omar noch? | Eier | Bananen | Äpfel
+M على مائدة الفطار اطلب كل شيء بالألمانية: Ich möchte …, bitte. | At breakfast, ask for everything in German: Ich möchte …, bitte.
+
+@u k1-kleidung | A1 | Meine Kleidung | ملابسي | My clothes | 👕
+W jacke | die Jacke | السترة | the jacket | 🧥
+W hose | die Hose | البنطلون | the trousers | 👖
+W schuhe | die Schuhe | الحذاء | the shoes | 👟
+W muetze | die Mütze | القبعة الصوفية | the woolly hat | 🧢
+W tshirt | das T-Shirt | التيشيرت | the T-shirt | 👕
+W kleid | das Kleid | الفستان | the dress | 👗
+W schal | der Schal | الوشاح | the scarf | 🧣
+W handschuhe | die Handschuhe | القفازات | the gloves | 🧤
+W socken | die Socken | الجوارب | the socks | 🧦
+W stiefel | die Stiefel | الحذاء الطويل | the boots | 🥾
+S Ich ziehe meine Jacke an. | ألبس سترتي. | I put on my jacket.
+S Die Mütze ist warm. | القبعة دافئة. | The hat is warm.
+S Wo sind meine Schuhe? | أين حذائي؟ | Where are my shoes?
+S Das T-Shirt ist zu klein. | التيشيرت صغير جدًا. | The T-shirt is too small.
+D C: Es ist kalt heute. Zieh bitte deine Jacke an! | الجو بارد اليوم. البس سترتك من فضلك! | It is cold today. Please put on your jacket!
+D B: Ja, Mama. Wo ist meine Mütze? | حاضر يا أمي. أين قبعتي؟ | Yes, Mum. Where is my hat?
+D C: Deine Mütze liegt auf dem Stuhl. | قبعتك على الكرسي. | Your hat is on the chair.
+D B: Und meine Handschuhe? | وقفازاتي؟ | And my gloves?
+D C: Die Handschuhe sind in der Jacke. | القفازات في السترة. | The gloves are in the jacket.
+D B: Super, jetzt bin ich fertig! | رائع، الآن أنا جاهز! | Great, now I am ready!
+G الفعل anziehen ينقسم إلى جزأين: Ich ziehe die Jacke an. يذهب an إلى آخر الجملة. | "anziehen" splits in two: Ich ziehe die Jacke an.
+Q Wie ist das Wetter? | kalt | warm | heiß
+Q Wo liegt die Mütze? | auf dem Stuhl | im Bett | in der Schule
+Q Wo sind die Handschuhe? | in der Jacke | im Schrank | in den Schuhen
+M وأنت تلبس صباحًا سمِّ كل قطعة بالألمانية. | Name each piece of clothing in German while you get dressed.
+
+@u k1-wetter | A1 | Wetter und Jahreszeiten | الطقس وفصول السنة | Weather and seasons | ⛅
+W sonne | die Sonne | الشمس | the sun | ☀️
+W regen | der Regen | المطر | the rain | 🌧️
+W schnee | der Schnee | الثلج | the snow | ❄️
+W wind | der Wind | الريح | the wind | 💨
+W wolke | die Wolke | السحابة | the cloud | ☁️
+W regenschirm | der Regenschirm | المظلة | the umbrella | ☂️
+W fruehling | der Frühling | الربيع | spring | 🌷
+W sommer | der Sommer | الصيف | summer | 🏖️
+W herbst | der Herbst | الخريف | autumn | 🍂
+W winter | der Winter | الشتاء | winter | ⛄
+S Heute scheint die Sonne. | الشمس مشرقة اليوم. | The sun is shining today.
+S Es regnet. | إنها تمطر. | It is raining.
+S Im Winter ist es kalt. | الجو بارد في الشتاء. | It is cold in winter.
+S Im Sommer gehen wir schwimmen. | في الصيف نذهب للسباحة. | In summer we go swimming.
+D A: Wie ist das Wetter heute? | كيف الطقس اليوم؟ | What is the weather like today?
+D B: Es regnet, und der Wind ist stark. | إنها تمطر والريح قوية. | It is raining and the wind is strong.
+D A: Oh! Dann nehme ich den Regenschirm. | أوه! إذن آخذ المظلة. | Oh! Then I will take the umbrella.
+D B: Ich mag den Winter. Im Winter gibt es Schnee! | أنا أحب الشتاء. في الشتاء يوجد ثلج! | I like winter. There is snow in winter!
+D A: Ich mag den Sommer. Da scheint die Sonne. | أنا أحب الصيف. فيه تشرق الشمس. | I like summer. The sun shines then.
+D B: Schau, die Sonne kommt! | انظري، الشمس تظهر! | Look, the sun is coming out!
+G مع الفصول نقول im: im Sommer, im Winter. ومع الطقس نبدأ بـ es: Es regnet. Es ist kalt. | Seasons take "im": im Sommer. Weather starts with "es": Es regnet. Es ist kalt.
+Q Wie ist das Wetter zuerst? | Es regnet. | Es schneit. | Die Sonne scheint.
+Q Was nimmt Lina? | den Regenschirm | den Ball | die Mütze
+Q Was mag Omar? | den Winter | den Sommer | den Regen
+M انظر من النافذة كل صباح لمدة أسبوع وقل حالة الطقس بالألمانية. | Look out of the window every morning for a week and say the weather in German.
+
+@u k1-zimmer | A1 | Mein Zimmer | غرفتي | My room | 🛏️
+W bett | das Bett | السرير | the bed | 🛏️
+W tisch | der Tisch | الطاولة | the table | 🪵
+W stuhl | der Stuhl | الكرسي | the chair | 🪑
+W lampe | die Lampe | المصباح | the lamp | 💡
+W fenster | das Fenster | النافذة | the window | 🪟
+W tuer | die Tür | الباب | the door | 🚪
+W bild | das Bild | اللوحة | the picture | 🖼️
+W teddy | der Teddy | الدبدوب | the teddy | 🧸
+W puppe | die Puppe | الدمية | the doll | 🪆
+W regal | das Regal | الرف | the shelf | 📚
+S Der Teddy ist auf dem Bett. | الدبدوب على السرير. | The teddy is on the bed.
+S Mein Zimmer ist groß und hell. | غرفتي كبيرة ومضيئة. | My room is big and bright.
+S Mach bitte die Tür zu! | أغلق الباب من فضلك! | Please close the door!
+S Die Bücher stehen im Regal. | الكتب على الرف. | The books are on the shelf.
+D A: Komm rein! Das ist mein Zimmer. | تفضّل! هذه غرفتي. | Come in! This is my room.
+D B: Schön! Dein Bett ist groß. | جميلة! سريرك كبير. | Nice! Your bed is big.
+D A: Ja. Und mein Teddy ist unter dem Tisch. | نعم. ودبدوبي تحت الطاولة. | Yes. And my teddy is under the table.
+D B: Warum ist er unter dem Tisch? | لماذا هو تحت الطاولة؟ | Why is it under the table?
+D A: Er spielt Verstecken! | إنه يلعب الغميضة! | He is playing hide-and-seek!
+D B: Haha! Ich spiele mit! | هاها! سألعب معه! | Haha! I'm joining in!
+G أين الشيء؟ auf = على، unter = تحت، in = في: auf dem Bett، unter dem Tisch، im Regal. | Where is it? auf = on, unter = under, in = in: auf dem Bett, unter dem Tisch, im Regal.
+Q Wie ist das Bett von Lina? | groß | klein | rot
+Q Wo ist der Teddy? | unter dem Tisch | auf dem Bett | im Regal
+Q Was spielt der Teddy? | Verstecken | Fußball | Musik
+M خبّئ لعبة في الغرفة واجعل أهلك يسألون: ?Ist sie unter dem Bett | Hide a toy and let your family ask: Ist er unter dem Bett?
+
+@u k1-spielen | A1 | Spielen und Hobbys | اللعب والهوايات | Play and hobbies | 🚲
+W fahrrad | das Fahrrad | الدراجة | the bicycle | 🚲
+W malen | malen | يرسم | to paint | 🖍️
+W lesen | lesen | يقرأ | to read | 📖
+W schwimmen | schwimmen | يسبح | to swim | 🏊
+W fussball | Fußball spielen | يلعب كرة القدم | to play football | ⚽
+W singen | singen | يغنّي | to sing | 🎤
+W springen | springen | يقفز | to jump | 🤸
+W bauen | bauen | يبني | to build | 🧱
+W puzzle | das Puzzle | البازل | the puzzle | 🧩
+W drachen | der Drachen | الطائرة الورقية | the kite | 🪁
+S Ich fahre gern Fahrrad. | أحب ركوب الدراجة. | I like cycling.
+S Was spielst du gern? | ماذا تحب أن تلعب؟ | What do you like to play?
+S Am Freitag spiele ich Fußball. | يوم الجمعة ألعب كرة القدم. | On Friday I play football.
+S Meine Schwester malt ein Bild. | أختي ترسم لوحة. | My sister is painting a picture.
+D B: Lina, was machst du gern? | لينا، ماذا تحبين أن تفعلي؟ | Lina, what do you like doing?
+D A: Ich male gern. Und du? | أحب الرسم. وأنت؟ | I like painting. And you?
+D B: Ich spiele gern Fußball und fahre Fahrrad. | أحب لعب الكرة وركوب الدراجة. | I like playing football and cycling.
+D A: Kannst du auch schwimmen? | هل تستطيع السباحة أيضًا؟ | Can you swim too?
+D B: Noch nicht. Ich lerne es im Sommer. | ليس بعد. سأتعلمها في الصيف. | Not yet. I will learn it in summer.
+D A: Super! Dann schwimmen wir zusammen. | رائع! إذن سنسبح معًا. | Great! Then we'll swim together.
+G لتقول إنك تحب فعل شيء أضف gern بعد الفعل: Ich male gern. Ich lese gern. | Add "gern" after the verb to say you like doing it: Ich male gern.
+Q Was macht Lina gern? | malen | schwimmen | singen
+Q Was spielt Omar gern? | Fußball | Puzzle | Verstecken
+Q Wann lernt Omar schwimmen? | im Sommer | im Winter | heute
+M اسأل ثلاثة أشخاص: ?Was machst du gern واكتب إجاباتهم. | Ask three people: Was machst du gern? Write down the answers.
+
+@u k1-geburtstag | A1 | Mein Geburtstag | عيد ميلادي | My birthday | 🎂
+W kuchen | der Kuchen | الكعكة | the cake | 🎂
+W geschenk | das Geschenk | الهدية | the present | 🎁
+W ballon | der Luftballon | البالون | the balloon | 🎈
+W kerze | die Kerze | الشمعة | the candle | 🕯️
+W karte | die Karte | البطاقة | the card | 💌
+W party | die Feier | الحفلة | the party | 🎉
+W torte | die Torte | التورتة | the gateau | 🍰
+W spiel | das Spiel | اللعبة | the game | 🎯
+W lied | das Lied | الأغنية | the song | 🎵
+W gast | der Gast | الضيف | the guest | 🙋‍♂️
+S Alles Gute zum Geburtstag! | عيد ميلاد سعيد! | Happy birthday!
+S Ich habe heute Geburtstag. | عيد ميلادي اليوم. | It is my birthday today.
+S Das Geschenk ist für dich. | هذه الهدية لك. | The present is for you.
+S Wir singen ein Lied. | نغنّي أغنية. | We sing a song.
+D A: Alles Gute zum Geburtstag, Omar! | عيد ميلاد سعيد يا عمر! | Happy birthday, Omar!
+D B: Danke, Lina! Komm rein. | شكرًا يا لينا! تفضّلي. | Thank you, Lina! Come in.
+D A: Hier ist dein Geschenk. | تفضّل هديتك. | Here is your present.
+D B: Ein Puzzle! Das ist toll! | بازل! هذا رائع! | A puzzle! That is great!
+D C: Kinder, der Kuchen ist fertig! | يا أطفال، الكعكة جاهزة! | Children, the cake is ready!
+D B: Neun Kerzen! Jetzt bin ich neun Jahre alt. | تسع شمعات! الآن عمري تسع سنوات. | Nine candles! Now I am nine years old.
+G «für dich» تعني «لك»، و«für mich» تعني «لي»: Das Geschenk ist für dich. | "für dich" = for you, "für mich" = for me: Das Geschenk ist für dich.
+Q Was bekommt Omar? | ein Puzzle | ein Buch | einen Ball
+Q Wie alt ist Omar jetzt? | neun | acht | zehn
+Q Was ist fertig? | der Kuchen | die Suppe | das Bild
+M اصنع بطاقة تهنئة واكتب عليها: Alles Gute zum Geburtstag! | Make a birthday card and write on it: Alles Gute zum Geburtstag!
+
+@u k2-tag | A2 | Mein Tag | يومي | My day | ⏰
+W aufstehen | aufstehen | يستيقظ وينهض | to get up | 🌄
+W zaehne | Zähne putzen | ينظّف أسنانه | to brush your teeth | 🪥
+W fruehstueck | frühstücken | يتناول الفطور | to have breakfast | 🥣
+W schlafen | schlafen | ينام | to sleep | 😴
+W uhr | die Uhr | الساعة | the clock | 🕗
+W hausaufgaben | Hausaufgaben machen | يحلّ الواجب | to do homework | 📝
+W duschen | sich waschen | يغتسل | to wash | 🧼
+W abends | am Abend | في المساء | in the evening | 🌆
+W mittag | am Mittag | عند الظهر | at noon | 🕛
+W nacht | die Nacht | الليل | the night | 🌙
+S Ich stehe um sieben Uhr auf. | أستيقظ في الساعة السابعة. | I get up at seven o'clock.
+S Danach putze ich mir die Zähne. | بعد ذلك أنظّف أسناني. | After that I brush my teeth.
+S Nachmittags mache ich meine Hausaufgaben. | بعد الظهر أحلّ واجباتي. | In the afternoon I do my homework.
+S Um neun Uhr gehe ich ins Bett. | في التاسعة أذهب إلى السرير. | At nine o'clock I go to bed.
+D B: Lina, wann stehst du morgens auf? | لينا، متى تستيقظين صباحًا؟ | Lina, when do you get up in the morning?
+D A: Um halb sieben. Dann frühstücke ich mit meiner Familie. | في السادسة والنصف. ثم أفطر مع عائلتي. | At half past six. Then I have breakfast with my family.
+D B: So früh! Ich stehe erst um sieben auf. | مبكرًا هكذا! أنا أستيقظ في السابعة. | That early! I only get up at seven.
+D A: Mein Schulweg ist lang. Und was machst du nach der Schule? | طريقي إلى المدرسة طويل. وماذا تفعل بعد المدرسة؟ | My way to school is long. And what do you do after school?
+D B: Zuerst mache ich Hausaufgaben, danach spiele ich draußen. | أولًا أحلّ الواجب، وبعد ذلك ألعب في الخارج. | First I do homework, then I play outside.
+D A: Das ist eine gute Idee. Dann ist der Abend frei! | فكرة جيدة. عندها يكون المساء حرًّا! | That is a good idea. Then the evening is free!
+G رتّب يومك بهذه الكلمات: zuerst (أولًا)، dann (ثم)، danach (بعد ذلك). ويأتي الفعل بعدها مباشرة: Danach spiele ich. | Order your day with zuerst, dann, danach. The verb comes right after: Danach spiele ich.
+Q Wann steht Lina auf? | um halb sieben | um sieben | um acht
+Q Warum steht sie früh auf? | Der Schulweg ist lang. | Sie macht Sport. | Sie hat keine Uhr.
+Q Was macht Omar zuerst? | Hausaufgaben | Er spielt draußen. | Er schläft.
+Q Wie ist der Abend? | frei | lang | kalt
+M اكتب جدول يومك بالألمانية: الساعة، ثم ما تفعله. وعلّقه في غرفتك. | Write your daily plan in German and put it on your wall.
+
+@u k2-stadt | A2 | In meiner Stadt | في مدينتي | In my town | 🏙️
+W ampel | die Ampel | إشارة المرور | the traffic light | 🚦
+W bus | der Bus | الحافلة | the bus | 🚌
+W baeckerei | die Bäckerei | المخبز | the bakery | 🥐
+W bibliothek | die Bibliothek | المكتبة العامة | the library | 📚
+W park | der Park | الحديقة | the park | 🌳
+W bahnhof | der Bahnhof | محطة القطار | the station | 🚉
+W strasse | die Straße | الشارع | the street | 🛣️
+W links | links | يسارًا | left | ⬅️
+W rechts | rechts | يمينًا | right | ➡️
+W geradeaus | geradeaus | إلى الأمام مباشرة | straight on | ⬆️
+S Wie komme ich zum Bahnhof? | كيف أصل إلى محطة القطار؟ | How do I get to the station?
+S Geh geradeaus und dann links. | امشِ إلى الأمام ثم يسارًا. | Go straight on and then left.
+S Bei Rot bleiben wir stehen. | عند الضوء الأحمر نتوقف. | We stop when it is red.
+S Die Bibliothek ist neben dem Park. | المكتبة بجانب الحديقة. | The library is next to the park.
+D A: Entschuldigung, wie komme ich zur Bibliothek? | عفوًا، كيف أصل إلى المكتبة؟ | Excuse me, how do I get to the library?
+D D: Geh hier geradeaus bis zur Ampel. | امشي هنا إلى الأمام حتى إشارة المرور. | Go straight on here to the traffic light.
+D A: Und dann? | ثم ماذا؟ | And then?
+D D: Dann gehst du rechts. Die Bibliothek ist neben der Bäckerei. | ثم تتجهين يمينًا. المكتبة بجانب المخبز. | Then you turn right. The library is next to the bakery.
+D A: Ist es weit? | هل هي بعيدة؟ | Is it far?
+D D: Nein, nur fünf Minuten zu Fuß. | لا، خمس دقائق فقط مشيًا. | No, only five minutes on foot.
+D A: Vielen Dank! | شكرًا جزيلًا! | Thank you very much!
+G «إلى المكان»: zum مع der/das، وzur مع die: zum Bahnhof، zur Schule. | "to the …": zum with der/das words, zur with die words: zum Bahnhof, zur Schule.
+Q Wohin möchte Lina? | zur Bibliothek | zum Bahnhof | zum Park
+Q Wohin geht sie an der Ampel? | rechts | links | geradeaus
+Q Was ist neben der Bibliothek? | die Bäckerei | der Bahnhof | die Schule
+Q Wie weit ist es? | fünf Minuten | eine Stunde | zehn Minuten
+M ارسم خريطة من بيتك إلى المدرسة، واشرح الطريق بالألمانية. | Draw a map from home to school and explain the way in German.
+
+@u k2-einkaufen | A2 | Einkaufen | التسوّق | Shopping | 🛒
+W korb | der Einkaufskorb | سلة المشتريات | the shopping basket | 🧺
+W geld | das Geld | النقود | the money | 💶
+W kasse | die Kasse | صندوق الدفع | the checkout | 🧾
+W gemuese | das Gemüse | الخضار | the vegetables | 🥦
+W obst | das Obst | الفاكهة | the fruit | 🍇
+W preis | der Preis | السعر | the price | 🏷️
+W tomate | die Tomate | الطماطم | the tomato | 🍅
+W kartoffel | die Kartoffel | البطاطس | the potato | 🥔
+W tuete | die Tüte | الكيس | the bag | 🛍️
+W liste | die Einkaufsliste | قائمة المشتريات | the shopping list | 📋
+S Wir brauchen Tomaten und Kartoffeln. | نحتاج إلى طماطم وبطاطس. | We need tomatoes and potatoes.
+S Was kostet das? | كم سعر هذا؟ | How much is that?
+S Das kostet zwei Euro fünfzig. | سعره اثنان يورو وخمسون سنتًا. | That costs two euros fifty.
+S Haben Sie auch Bananen? | هل لديكم موز أيضًا؟ | Do you have bananas too?
+D C: Omar, hast du die Einkaufsliste? | عمر، هل معك قائمة المشتريات؟ | Omar, do you have the shopping list?
+D B: Ja, Mama. Wir brauchen Tomaten, Kartoffeln und Obst. | نعم يا أمي. نحتاج إلى طماطم وبطاطس وفاكهة. | Yes, Mum. We need tomatoes, potatoes and fruit.
+D C: Gut. Welches Obst möchtest du? | حسنًا. أي فاكهة تريد؟ | Good. Which fruit would you like?
+D B: Trauben, bitte! Was kosten sie? | العنب من فضلك! كم سعره؟ | Grapes, please! How much are they?
+D C: Drei Euro. Das ist in Ordnung. | ثلاثة يورو. لا بأس. | Three euros. That is fine.
+D B: Darf ich an der Kasse bezahlen? | هل يمكنني أن أدفع عند الصندوق؟ | May I pay at the checkout?
+D C: Natürlich! Hier ist das Geld. | بالطبع! تفضّل النقود. | Of course! Here is the money.
+G «Darf ich …?» تعني «هل تسمح لي أن …؟»، والفعل الثاني في آخر الجملة: Darf ich bezahlen? | "Darf ich …?" = May I …? The second verb goes to the end: Darf ich bezahlen?
+Q Was steht nicht auf der Liste? | Milch | Tomaten | Kartoffeln
+Q Welches Obst möchte Omar? | Trauben | Äpfel | Bananen
+Q Was kosten die Trauben? | drei Euro | zwei Euro | fünf Euro
+Q Wer bezahlt an der Kasse? | Omar | Lina | der Vater
+M اكتب قائمة المشتريات القادمة بالألمانية، وخذها معك إلى المتجر. | Write the next shopping list in German and take it to the shop.
+
+@u k2-arzt | A2 | Beim Kinderarzt | عند طبيب الأطفال | At the children's doctor | 🩺
+W arzt | der Arzt | الطبيب | the doctor | 👨‍⚕️
+W fieber | das Fieber | الحرارة | the fever | 🤒
+W medizin | die Medizin | الدواء | the medicine | 💊
+W pflaster | das Pflaster | اللاصق الطبي | the plaster | 🩹
+W bauchweh | die Bauchschmerzen | ألم البطن | the stomach ache | 🤢
+W thermometer | das Thermometer | ميزان الحرارة | the thermometer | 🌡️
+W husten | der Husten | السعال | the cough | 😷
+W tee | der Tee | الشاي | the tea | 🍵
+W krank | krank | مريض | ill | 🤧
+W gesund | gesund | سليم معافى | healthy | 😀
+S Ich habe Bauchschmerzen. | لديّ ألم في البطن. | I have a stomach ache.
+S Seit wann bist du krank? | منذ متى أنت مريض؟ | Since when have you been ill?
+S Du sollst viel Tee trinken. | عليك أن تشرب شايًا كثيرًا. | You should drink a lot of tea.
+S Gute Besserung! | شفاك الله! | Get well soon!
+D C: Hallo Lina. Was tut dir weh? | أهلًا لينا. ما الذي يؤلمك؟ | Hello Lina. What hurts?
+D A: Mein Hals tut weh, und ich habe Husten. | حلقي يؤلمني ولديّ سعال. | My throat hurts and I have a cough.
+D C: Seit wann hast du das? | منذ متى؟ | Since when have you had that?
+D A: Seit gestern. Ich habe auch Fieber. | منذ أمس. ولديّ حرارة أيضًا. | Since yesterday. I have a fever too.
+D C: Mach bitte den Mund auf. Ah ja, der Hals ist rot. | افتحي فمك من فضلك. نعم، الحلق أحمر. | Please open your mouth. Ah yes, your throat is red.
+D C: Du sollst drei Tage zu Hause bleiben und viel Tee trinken. | عليك أن تبقي في البيت ثلاثة أيام وتشربي شايًا كثيرًا. | You should stay at home for three days and drink a lot of tea.
+D A: Danke. Dann lese ich mein Buch. | شكرًا. إذن سأقرأ كتابي. | Thank you. Then I will read my book.
+G «du sollst» تعني «عليك أن» (نصيحة من شخص آخر)، والفعل الثاني في آخر الجملة: Du sollst Tee trinken. | "du sollst" = you should (someone tells you): Du sollst Tee trinken.
+Q Was tut Lina weh? | der Hals | der Bauch | der Fuß
+Q Seit wann ist sie krank? | seit gestern | seit einer Woche | seit heute
+Q Wie lange soll sie zu Hause bleiben? | drei Tage | einen Tag | fünf Tage
+Q Was macht Lina zu Hause? | Sie liest. | Sie schwimmt. | Sie spielt Fußball.
+M العب دور الطبيب مع دبدوبك أو أخيك: ?Was tut dir weh | Play doctor with your teddy or brother: Was tut dir weh?
+
+@u k2-sport | A2 | Sport und Freizeit | الرياضة ووقت الفراغ | Sport and free time | 🏅
+W tor | das Tor | المرمى / الهدف | the goal | 🥅
+W mannschaft | die Mannschaft | الفريق | the team | 👥
+W schwimmbad | das Schwimmbad | المسبح | the swimming pool | 🏊
+W laufen | laufen | يجري | to run | 🏃
+W tischtennis | das Tischtennis | تنس الطاولة | table tennis | 🏓
+W pokal | der Pokal | الكأس | the trophy | 🏆
+W trainer | der Trainer | المدرّب | the coach | 🧢
+W gewinnen | gewinnen | يفوز | to win | 🥇
+W schnell | schnell | سريع | fast | ⚡
+W training | das Training | التدريب | the training | 🏋️
+S Unsere Mannschaft hat gewonnen. | فاز فريقنا. | Our team has won.
+S Ich laufe schneller als mein Bruder. | أجري أسرع من أخي. | I run faster than my brother.
+S Zweimal pro Woche habe ich Training. | لديّ تدريب مرتين في الأسبوع. | I have training twice a week.
+S Am Samstag gehen wir ins Schwimmbad. | يوم السبت نذهب إلى المسبح. | On Saturday we go to the pool.
+D A: Omar, wie war das Spiel gestern? | عمر، كيف كانت المباراة أمس؟ | Omar, how was the match yesterday?
+D B: Super! Wir haben drei zu zwei gewonnen. | رائعة! فزنا ثلاثة مقابل اثنين. | Great! We won three to two.
+D A: Hast du ein Tor geschossen? | هل سجّلت هدفًا؟ | Did you score a goal?
+D B: Ja, das letzte! Alle haben laut gerufen. | نعم، الهدف الأخير! والجميع هتفوا بصوت عالٍ. | Yes, the last one! Everyone shouted.
+D A: Toll! Ich spiele lieber Tischtennis. | رائع! أنا أفضّل تنس الطاولة. | Great! I prefer table tennis.
+D B: Komm doch am Samstag. Dann spielen wir beides! | تعالي يوم السبت إذن، ونلعب الاثنين! | Come on Saturday. Then we'll play both!
+G للماضي نستخدم haben مع شكل خاص من الفعل في آخر الجملة: Wir haben gewonnen. Ich habe gespielt. | For the past use "haben" + a special verb form at the end: Wir haben gewonnen.
+Q Wie war das Ergebnis? | 3 : 2 | 2 : 2 | 1 : 0
+Q Wer hat das letzte Tor geschossen? | Omar | Lina | der Trainer
+Q Was spielt Lina lieber? | Tischtennis | Fußball | Basketball
+Q Wann treffen sie sich? | am Samstag | am Montag | heute
+M احكِ عن مباراة أو لعبة لعبتها هذا الأسبوع بجملتين في الماضي. | Tell your family about a game you played this week in two past sentences.
+
+@u k2-ferien | A2 | Ferien und Reisen | الإجازة والسفر | Holidays and travel | ✈️
+W koffer | der Koffer | حقيبة السفر | the suitcase | 🧳
+W flugzeug | das Flugzeug | الطائرة | the aeroplane | ✈️
+W zug | der Zug | القطار | the train | 🚆
+W strand | der Strand | الشاطئ | the beach | 🏖️
+W berg | der Berg | الجبل | the mountain | ⛰️
+W zelt | das Zelt | الخيمة | the tent | ⛺
+W meer | das Meer | البحر | the sea | 🌊
+W ticket | das Ticket | التذكرة | the ticket | 🎫
+W sonnencreme | die Sonnencreme | كريم الشمس | the sun cream | 🧴
+W reise | die Reise | الرحلة | the journey | 🗺️
+S Wir sind ans Meer gefahren. | سافرنا إلى البحر. | We went to the sea.
+S Ich habe meinen Koffer gepackt. | جهّزت حقيبتي. | I packed my suitcase.
+S Das Flugzeug fliegt um zehn Uhr ab. | تقلع الطائرة في العاشرة. | The plane leaves at ten o'clock.
+S In den Ferien schlafe ich lange. | في الإجازة أنام طويلًا. | In the holidays I sleep late.
+D B: Wo warst du in den Ferien? | أين كنتِ في الإجازة؟ | Where were you in the holidays?
+D A: Wir sind mit dem Zug in die Berge gefahren. | سافرنا بالقطار إلى الجبال. | We went to the mountains by train.
+D B: Habt ihr im Hotel gewohnt? | هل أقمتم في فندق؟ | Did you stay in a hotel?
+D A: Nein, wir haben im Zelt geschlafen! Nachts war es kalt. | لا، نمنا في خيمة! وكان الجو باردًا ليلًا. | No, we slept in a tent! It was cold at night.
+D B: Wie spannend! Ich war bei meiner Oma am Meer. | يا للإثارة! أنا كنت عند جدتي على البحر. | How exciting! I was with my grandma by the sea.
+D A: Bist du viel geschwommen? | هل سبحت كثيرًا؟ | Did you swim a lot?
+D B: Ja, jeden Tag! | نعم، كل يوم! | Yes, every day!
+G أفعال الحركة تستخدم sein في الماضي: Ich bin gefahren. Ich bin geschwommen. وباقي الأفعال haben. | Movement verbs use "sein" in the past: Ich bin gefahren. Ich bin geschwommen.
+Q Womit ist Lina gefahren? | mit dem Zug | mit dem Bus | mit dem Flugzeug
+Q Wo hat Lina geschlafen? | im Zelt | im Hotel | bei der Oma
+Q Wo war Omar? | am Meer | in den Bergen | in der Stadt
+Q Wie oft ist Omar geschwommen? | jeden Tag | einmal | nie
+M جهّز حقيبة خيالية وقل: Ich packe in meinen Koffer … ويكمل كل شخص بكلمة جديدة. | Play "Ich packe in meinen Koffer …": everyone adds a new word.
+
+@u k2-umwelt | A2 | Natur und Umwelt | الطبيعة والبيئة | Nature and environment | 🌍
+W baum | der Baum | الشجرة | the tree | 🌳
+W blume | die Blume | الزهرة | the flower | 🌸
+W muell | der Müll | القمامة | the rubbish | 🗑️
+W flasche | die Flasche | الزجاجة | the bottle | 🍼
+W biene | die Biene | النحلة | the bee | 🐝
+W erde | die Erde | الأرض | the Earth | 🌍
+W wald | der Wald | الغابة | the forest | 🌲
+W fluss | der Fluss | النهر | the river | 🏞️
+W papier | das Papier | الورق | the paper | 📄
+W recycling | sammeln | يجمع | to collect | ♻️
+S Papier kommt in die blaue Tonne. | الورق يوضع في الصندوق الأزرق. | Paper goes in the blue bin.
+S Wir dürfen keinen Müll in den Fluss werfen. | لا يجوز أن نرمي القمامة في النهر. | We must not throw rubbish into the river.
+S Bienen sind wichtig, weil sie Blumen besuchen. | النحل مهم لأنه يزور الأزهار. | Bees are important because they visit flowers.
+S Mach das Licht aus, wenn du gehst! | أطفئ الضوء عندما تخرج! | Turn off the light when you leave!
+D C: Heute sammeln wir Müll im Park. Wer hilft mit? | اليوم نجمع القمامة في الحديقة. من يساعد؟ | Today we are collecting rubbish in the park. Who will help?
+D A: Ich! Wohin kommt die Flasche? | أنا! أين نضع الزجاجة؟ | Me! Where does the bottle go?
+D C: Glas kommt in den Glascontainer. | الزجاج يوضع في حاوية الزجاج. | Glass goes in the glass container.
+D B: Und das alte Papier? | والورق القديم؟ | And the old paper?
+D C: In die blaue Tonne. Daraus macht man neues Papier. | في الصندوق الأزرق. ويُصنع منه ورق جديد. | In the blue bin. They make new paper from it.
+D A: Cool! Dann muss man weniger Bäume fällen. | رائع! عندها تُقطع أشجار أقل. | Cool! Then fewer trees have to be cut down.
+D C: Genau, Lina. Das hilft der Erde. | بالضبط يا لينا. هذا يساعد الأرض. | Exactly, Lina. That helps the Earth.
+G weil تعني «لأن»، ويذهب الفعل بعدها إلى آخر الجملة: …, weil Bienen wichtig sind. | "weil" = because. The verb goes to the end: …, weil Bienen wichtig sind.
+Q Wo sammeln die Kinder Müll? | im Park | im Wald | am Fluss
+Q Wohin kommt Papier? | in die blaue Tonne | in den Glascontainer | in den Fluss
+Q Was macht man aus altem Papier? | neues Papier | Glas | Blumen
+Q Warum ist das gut? | Man fällt weniger Bäume. | Es ist billig. | Es macht Musik.
+M افرز قمامة البيت اليوم مع أهلك: ورق، زجاج، بقايا طعام. | Sort the rubbish at home with your family today: Papier, Glas, Essensreste.
+
+@u k2-gefuehle | A2 | Freunde und Gefühle | الأصدقاء والمشاعر | Friends and feelings | 😊
+W froh | froh | مسرور | happy | 😊
+W traurig | traurig | حزين | sad | 😢
+W muede | müde | متعب | tired | 🥱
+W wuetend | wütend | غاضب | angry | 😠
+W angst | die Angst | الخوف | the fear | 😨
+W umarmen | trösten | يواسي | to comfort | 🫂
+W lachen | lachen | يضحك | to laugh | 😂
+W weinen | weinen | يبكي | to cry | 😭
+W streit | der Streit | الشجار | the argument | 🙅
+W teilen | teilen | يشارك | to share | 🤝
+S Warum bist du traurig? | لماذا أنت حزين؟ | Why are you sad?
+S Ich freue mich auf die Ferien. | أتطلّع إلى الإجازة. | I am looking forward to the holidays.
+S Es tut mir leid. | أنا آسف. | I am sorry.
+S Gute Freunde helfen einander. | الأصدقاء الجيدون يساعد بعضهم بعضًا. | Good friends help each other.
+D A: Omar, was ist los? Bist du traurig? | عمر، ما الأمر؟ هل أنت حزين؟ | Omar, what is wrong? Are you sad?
+D B: Ja. Ich habe mich mit Ben gestritten. | نعم. تشاجرت مع بن. | Yes. I had an argument with Ben.
+D A: Oh nein! Warum denn? | يا إلهي! لماذا؟ | Oh no! Why?
+D B: Er hat meinen Ball genommen und nicht gefragt. | أخذ كرتي ولم يستأذن. | He took my ball and did not ask.
+D A: Sprich doch mit ihm. Vielleicht tut es ihm leid. | تحدّث معه. ربما هو آسف. | Talk to him. Maybe he is sorry.
+D B: Gute Idee. Kommst du mit? | فكرة جيدة. هل تأتين معي؟ | Good idea. Will you come with me?
+D A: Klar! Dafür sind Freunde da. | طبعًا! لهذا وُجد الأصدقاء. | Sure! That is what friends are for.
+G للاعتذار قل: Es tut mir leid. ولتسأل عن السبب: Warum …? وللإجابة: weil … | To say sorry: Es tut mir leid. To ask why: Warum …? To answer: weil …
+Q Wie fühlt sich Omar? | traurig | froh | müde
+Q Mit wem hat er gestritten? | mit Ben | mit Lina | mit der Lehrerin
+Q Was hat Ben genommen? | den Ball | das Buch | den Stift
+Q Was rät Lina? | mit Ben sprechen | nach Hause gehen | weinen
+M اسأل أهلك مساءً: ?Wie war dein Tag وقل شعورك: Ich bin froh / müde … | Ask your parents in the evening: Wie war dein Tag? Say how you feel.
+
+@u k2-berufe | A2 | Berufe | المهن | Jobs | 👩‍🚒
+W polizist | der Polizist | الشرطي | the police officer | 👮
+W aerztin | die Ärztin | الطبيبة | the doctor (f) | 👩‍⚕️
+W koch | der Koch | الطبّاخ | the cook | 👨‍🍳
+W feuerwehr | die Feuerwehrfrau | سيدة الإطفاء | the firefighter (f) | 👩‍🚒
+W pilot | der Pilot | الطيار | the pilot | 👨‍✈️
+W lehrer | der Lehrer | المعلّم | the teacher | 👨‍🏫
+W ingenieurin | die Ingenieurin | المهندسة | the engineer (f) | 👷‍♀️
+W bauer | der Bauer | المزارع | the farmer | 👨‍🌾
+W kuenstlerin | die Künstlerin | الفنانة | the artist (f) | 👩‍🎨
+W astronaut | der Astronaut | رائد الفضاء | the astronaut | 👨‍🚀
+S Was möchtest du werden? | ماذا تريد أن تصبح؟ | What do you want to become?
+S Ich möchte Ärztin werden. | أريد أن أصبح طبيبة. | I want to become a doctor.
+S Mein Vater arbeitet als Koch. | أبي يعمل طبّاخًا. | My father works as a cook.
+S Ein Pilot fliegt um die ganze Welt. | الطيار يطير حول العالم. | A pilot flies all over the world.
+D C: Kinder, was möchtet ihr später werden? | يا أطفال، ماذا تريدون أن تصبحوا في المستقبل؟ | Children, what do you want to be later?
+D A: Ich möchte Ingenieurin werden und Brücken bauen. | أريد أن أصبح مهندسة وأبني الجسور. | I want to become an engineer and build bridges.
+D C: Das ist ein wichtiger Beruf. Und du, Omar? | هذه مهنة مهمة. وأنت يا عمر؟ | That is an important job. And you, Omar?
+D B: Ich möchte Astronaut werden! Ich will die Erde von oben sehen. | أريد أن أصبح رائد فضاء! أريد أن أرى الأرض من فوق. | I want to become an astronaut! I want to see the Earth from above.
+D C: Dann musst du gut in Mathe sein. | إذن يجب أن تكون جيدًا في الرياضيات. | Then you have to be good at maths.
+D B: Kein Problem, Mathe macht mir Spaß! | لا مشكلة، أنا أستمتع بالرياضيات! | No problem, I enjoy maths!
+G للمؤنث نضيف غالبًا in: der Lehrer ← die Lehrerin، der Arzt ← die Ärztin. ومع المهن لا نضع أداة: Ich werde Pilot. | For women we usually add -in: der Lehrer → die Lehrerin. No article with jobs: Ich werde Pilot.
+Q Was möchte Lina bauen? | Brücken | Häuser | Autos
+Q Was möchte Omar werden? | Astronaut | Pilot | Koch
+Q Was möchte Omar sehen? | die Erde von oben | das Meer | einen Berg
+Q In welchem Fach muss er gut sein? | Mathe | Musik | Sport
+M اسأل شخصين كبيرين عن عملهما، وقل: Mein Onkel ist … | Ask two grown-ups about their job and say: Mein Onkel ist …
+
+@u k2-feste | A2 | Feste im Jahr | المناسبات في السنة | Festivals of the year | 🏮
+W laterne | die Laterne | الفانوس | the lantern | 🏮
+W fest | das Fest | العيد | the festival | 🎊
+W einladung | die Einladung | الدعوة | the invitation | ✉️
+W familie-fest | zusammen feiern | نحتفل معًا | to celebrate together | 🥳
+W feuerwerk | das Feuerwerk | الألعاب النارية | the fireworks | 🎆
+W kalender | der Kalender | التقويم | the calendar | 📅
+W datteln | die Datteln | التمر | the dates | 🌴
+W mond | der Mond | القمر | the moon | 🌙
+W stern | der Stern | النجمة | the star | ⭐
+W kekse | die Kekse | البسكويت والكعك | the biscuits | 🍪
+S Im November gehen die Kinder mit Laternen durch die Stadt. | في نوفمبر يمشي الأطفال بالفوانيس في المدينة. | In November the children walk through town with lanterns.
+S Am Zuckerfest besuchen wir unsere Großeltern. | في عيد الفطر نزور أجدادنا. | At Eid we visit our grandparents.
+S Wir laden unsere Nachbarn ein. | ندعو جيراننا. | We invite our neighbours.
+S Ich wünsche dir ein schönes Fest! | أتمنى لك عيدًا سعيدًا! | I wish you a lovely celebration!
+D B: Lina, was hast du da gebastelt? | لينا، ماذا صنعتِ؟ | Lina, what have you made?
+D A: Eine Laterne! Heute Abend ist der Laternenumzug. | فانوسًا! الليلة موكب الفوانيس. | A lantern! The lantern parade is this evening.
+D B: Bei uns in Ägypten gibt es auch Laternen, und zwar im Ramadan. | عندنا في مصر فوانيس أيضًا، في رمضان. | We have lanterns in Egypt too, in Ramadan.
+D A: Wirklich? Das wusste ich nicht. Was macht ihr dann? | حقًا؟ لم أكن أعرف. وماذا تفعلون؟ | Really? I didn't know that. What do you do then?
+D B: Abends essen wir zusammen, zuerst Datteln und Suppe. | في المساء نأكل معًا، التمر والشوربة أولًا. | In the evening we eat together, dates and soup first.
+D A: Das klingt schön! | يبدو ذلك جميلًا! | That sounds lovely!
+D B: Dann laden wir dich nächstes Mal ein! | إذن ندعوكِ في المرة القادمة! | Then we'll invite you next time!
+G الأشهر والفصول مع im: im November. والأيام والأعياد مع am: am Montag، am Zuckerfest. | Months take "im": im November. Days and festivals take "am": am Montag.
+Q Was hat Lina gebastelt? | eine Laterne | eine Karte | einen Stern
+Q Wann gibt es in Ägypten Laternen? | im Ramadan | im Sommer | im März
+Q Was essen sie zuerst? | Datteln und Suppe | Kuchen | Reis
+Q Wen lädt Omar ein? | Lina | Ben | die Lehrerin
+M اصنع فانوسًا من الورق، واشرح بالألمانية عيدًا تحتفلون به. | Make a paper lantern and explain one of your festivals in German.
+
+@u k2-medien | A2 | Computer und Medien | الكمبيوتر والوسائط | Computers and media | 💻
+W computer | der Computer | الكمبيوتر | the computer | 🖥️
+W tablet | das Tablet | الجهاز اللوحي | the tablet | 📲
+W handy | das Handy | الهاتف المحمول | the mobile phone | 📱
+W maus | die Maus | الفأرة | the mouse | 🖱️
+W kopfhoerer | die Kopfhörer | السماعات | the headphones | 🎧
+W tastatur | die Tastatur | لوحة المفاتيح | the keyboard | ⌨️
+W passwort | das Passwort | كلمة المرور | the password | 🔑
+W bildschirm | der Bildschirm | الشاشة | the screen | 🖥️
+W film | der Film | الفيلم | the film | 🎬
+W internet | das Internet | الإنترنت | the internet | 🌐
+S Ich darf eine Stunde am Tag am Tablet spielen. | يُسمح لي باللعب على الجهاز اللوحي ساعة في اليوم. | I may play on the tablet for one hour a day.
+S Mein Passwort sage ich niemandem. | لا أخبر أحدًا بكلمة المرور. | I tell nobody my password.
+S Der Film dauert neunzig Minuten. | مدة الفيلم تسعون دقيقة. | The film lasts ninety minutes.
+S Kannst du mir am Computer helfen? | هل يمكنك مساعدتي على الكمبيوتر؟ | Can you help me on the computer?
+D B: Papa, darf ich noch ein bisschen spielen? | أبي، هل يمكنني أن ألعب قليلًا بعد؟ | Dad, may I play a bit longer?
+D D: Du spielst schon seit einer Stunde, Omar. | أنت تلعب منذ ساعة يا عمر. | You have been playing for an hour, Omar.
+D B: Nur noch zehn Minuten, bitte! | عشر دقائق فقط من فضلك! | Just ten more minutes, please!
+D D: Gut. Aber danach machst du eine Pause für deine Augen. | حسنًا. لكن بعدها تأخذ استراحة لعينيك. | Fine. But then take a break for your eyes.
+D B: Okay. Jemand fragt hier nach meinem Namen und meiner Adresse. | حسنًا. شخص هنا يسأل عن اسمي وعنواني. | Okay. Someone here is asking for my name and address.
+D D: Das schreibst du nie! Gut, dass du es mir gesagt hast. | لا تكتب ذلك أبدًا! أحسنت لأنك أخبرتني. | Never write that! Good that you told me.
+G seit تعني «منذ»، ويبقى الفعل في المضارع: Ich spiele seit einer Stunde. | "seit" = since/for, and the verb stays in the present: Ich spiele seit einer Stunde.
+Q Wie lange spielt Omar schon? | seit einer Stunde | seit zehn Minuten | seit drei Stunden
+Q Wie lange darf er noch spielen? | zehn Minuten | eine Stunde | gar nicht
+Q Was braucht er danach? | eine Pause | ein neues Tablet | einen Film
+Q Was soll Omar nie schreiben? | seine Adresse | eine Zahl | „Hallo“
+M اتفق مع أهلك على ثلاث قواعد لاستخدام الشاشة، واكتبها بالألمانية: Ich darf … / Ich darf nicht … | Agree three screen rules with your parents and write them: Ich darf … / Ich darf nicht …
+
+@u k2-klassenfahrt | A2 | Die Klassenfahrt | رحلة المدرسة | The school trip | 🏰
+W museum | das Museum | المتحف | the museum | 🏛️
+W burg | die Burg | القلعة | the castle | 🏰
+W rucksack | der Rucksack | حقيبة الظهر | the backpack | 🎒
+W karte-weg | die Landkarte | الخريطة | the map | 🗺️
+W foto | das Foto | الصورة | the photo | 📸
+W jugendherberge | die Jugendherberge | بيت الشباب | the youth hostel | 🏨
+W ausflug | der Ausflug | النزهة | the outing | 🚌
+W picknick | das Picknick | النزهة مع الطعام | the picnic | 🧺
+W gruppe | die Gruppe | المجموعة | the group | 👨‍👩‍👧‍👦
+W taschenlampe | die Taschenlampe | الكشاف | the torch | 🔦
+S Wir fahren mit der Klasse nach Heidelberg. | نسافر مع الفصل إلى هايدلبرغ. | We are going to Heidelberg with our class.
+S Vergiss deinen Rucksack nicht! | لا تنسَ حقيبة ظهرك! | Don't forget your backpack!
+S Die Burg ist mehr als siebenhundert Jahre alt. | عمر القلعة أكثر من سبعمائة سنة. | The castle is more than seven hundred years old.
+S Das war der schönste Tag! | كان ذلك أجمل يوم! | That was the best day!
+D C: Guten Morgen! Sind alle da? Dann fahren wir los. | صباح الخير! هل الجميع هنا؟ إذن ننطلق. | Good morning! Is everyone here? Then off we go.
+D A: Frau Weber, wann sind wir an der Burg? | سيدة فيبر، متى نصل إلى القلعة؟ | Mrs Weber, when do we get to the castle?
+D C: In zwei Stunden. Bleibt bitte immer in eurer Gruppe. | بعد ساعتين. ابقوا دائمًا في مجموعتكم من فضلكم. | In two hours. Please always stay in your group.
+D B: Schau, Lina! Von hier oben sieht man den ganzen Fluss. | انظري يا لينا! من هنا نرى النهر كله. | Look, Lina! From up here you can see the whole river.
+D A: Wunderschön! Ich mache ein Foto für meine Oma. | رائع! سألتقط صورة لجدتي. | Beautiful! I'll take a photo for my grandma.
+D B: Und wo ist dein Rucksack? | وأين حقيبة ظهرك؟ | And where is your backpack?
+D A: Oh nein, er ist noch im Bus! Zum Glück ist der Bus nicht weit. | يا إلهي، ما زالت في الحافلة! لحسن الحظ الحافلة ليست بعيدة. | Oh no, it is still on the bus! Luckily the bus is not far.
+G للمقارنة: schön ← schöner ← am schönsten. ومع der: der schönste Tag (أجمل يوم). | Comparing: schön → schöner → am schönsten; der schönste Tag = the best day.
+Q Wie lange dauert die Fahrt? | zwei Stunden | eine Stunde | fünf Minuten
+Q Was sieht man von oben? | den Fluss | das Meer | die Schule
+Q Für wen macht Lina ein Foto? | für ihre Oma | für Omar | für Frau Weber
+Q Wo ist der Rucksack? | im Bus | in der Burg | zu Hause
+M اكتب بطاقة بريدية بالألمانية من مكان زرته: Liebe Oma, … | Write a postcard in German from a place you visited: Liebe Oma, …
