@@ -71,6 +71,20 @@
     {"t": "telc: kostenlose Übungstests A1–C1", "u": "https://www.telc.net/en/teaching-materials/free-downloads/"}
    ],
    "kb": {"band": 16, "t": "Übungssatz: Goethe-Zertifikat B2"}
+  },
+  "C1": {
+   "exam": "Goethe-Zertifikat C1 · telc Deutsch C1 Hochschule",
+   "x": {"ar": "C1 مطلوب في جامعات ألمانية كتير (زي DSH 2 أو TestDaF 4×4) وفي شغلانات زي الطب والمحاماة والتدريس.", "en": "C1 is required by many German universities (e.g. DSH 2 or TestDaF 4×4) and for professions such as medicine, law and teaching.", "de": "C1 wird an vielen Hochschulen (z. B. DSH 2, TestDaF 4×4) und für Berufe wie Medizin, Recht und Lehramt verlangt."},
+   "parts": [
+    {"m": "Lesen", "min": 65, "teile": ["längere Sach- und Fachtexte – Detailfragen", "Meinungen und Kommentare – Aussagen zuordnen", "Text mit Lücken – Wörter oder Sätze einsetzen"], "tip": {"ar": "اقرا أول جملة في كل فقرة الأول عشان تعرف تركيبة النص، وبعدين دور على التفاصيل. خلي بالك من الكلمات اللي بتنفي أو بتقيّد (kaum, lediglich, nicht unbedingt).", "en": "Read the first sentence of each paragraph to get the structure, then look for details. Watch words that negate or limit (kaum, lediglich, nicht unbedingt).", "de": "Erst die Absatzanfänge lesen, dann Details suchen. Achte auf einschränkende Wörter (kaum, lediglich, nicht unbedingt)."}},
+    {"m": "Hören", "min": 40, "teile": ["Gespräch oder Interview – Antworten wählen", "Vortrag oder Radiobeitrag – Notizen und Antworten"], "tip": {"ar": "اكتب كلمات مفتاحية بس وانت بتسمع، مش جمل. الإجابة الصح غالبًا بتقول نفس المعنى بكلمات تانية.", "en": "Note key words only, not sentences. The right answer usually paraphrases what you hear.", "de": "Nur Stichwörter notieren. Die richtige Lösung formuliert das Gehörte meist mit anderen Worten."}},
+    {"m": "Schreiben", "min": 75, "teile": ["Teil 1: Forumsbeitrag / Stellungnahme, ca. 230 Wörter", "Teil 2: formelle Mitteilung (E-Mail an Vorgesetzte, Behörde), ca. 120 Wörter"], "tip": {"ar": "في C1 بيقيّموا التماسك والدقة: استخدم أدوات ربط متنوعة (zumal, wohingegen, insofern)، وأسلوب اسمي في الرسمي، وراجع النهايات والـ Kasus في الآخر.", "en": "C1 marks coherence and accuracy: vary connectors (zumal, wohingegen, insofern), use nominal style in formal texts and check endings and cases at the end.", "de": "Bewertet werden Kohärenz und Genauigkeit: abwechslungsreiche Konnektoren, Nominalstil im formellen Text, am Ende Endungen und Kasus prüfen."}},
+    {"m": "Sprechen", "min": 15, "teile": ["Teil 1: Vortrag (ca. 4 Min.) zu einem Thema, danach Fragen", "Teil 2: Diskussion mit Partner – Standpunkte vertreten und einen Kompromiss finden"], "tip": {"ar": "في العرض: قول التقسيم في الأول والتزم بيه. في النقاش: اعترض بأدب، اسأل، ولخّص اتفاقكم في الآخر.", "en": "Talk: announce the structure and keep to it. Discussion: disagree politely, ask, and summarise your agreement at the end.", "de": "Vortrag: Gliederung ankündigen und einhalten. Diskussion: höflich widersprechen, nachfragen, am Ende Einigung zusammenfassen."}}
+   ],
+   "official": [
+    {"t": "Goethe-Institut: Prüfungstraining C1", "u": "https://www.goethe.de/de/spr/prf/ueb/pc1.html"},
+    {"t": "telc: kostenlose Übungstests A1–C1", "u": "https://www.telc.net/en/teaching-materials/free-downloads/"}
+   ]
   }
  },
  "tests_note": "the right option is always the first one here; the app shuffles the options",
@@ -214,6 +228,41 @@
     ["Sie hat die Stelle bekommen, ___ sie keine Erfahrung hatte.", ["obwohl", "trotzdem", "dennoch"], 0],
     ["Die Zahl der Bewerber hat ___ verdoppelt.", ["sich", "es", "ihr"], 0],
     ["Ich bin ___ überzeugt, dass wir es schaffen.", ["davon", "darauf", "daran"], 0]]}
+  ],
+  "C1": [
+   {"id": "c1-t1", "t": "Zwischentest C1 · 1", "items": [
+    ["___ der steigenden Kosten wurde das Projekt verschoben.", ["Angesichts", "Trotz dem", "Statt"], 0],
+    ["Der Antrag ist bis zum 31. März ___.", ["einzureichen", "einreichen", "eingereicht zu"], 0],
+    ["Die seit Jahren ___ Mieten belasten viele Familien.", ["steigenden", "gestiegen", "steigende"], 0],
+    ["Der Minister erklärte, die Lage ___ unter Kontrolle.", ["sei", "ist", "wäre gewesen"], 0],
+    ["Das Problem lässt ___ leicht lösen.", ["sich", "es", "man"], 0],
+    ["___ die Studie klein war, liefert sie wichtige Hinweise.", ["Obgleich", "Dennoch", "Folglich"], 0],
+    ["Das Gesetz tritt im Januar in ___.", ["Kraft", "Frage", "Betracht"], 0],
+    ["Sie hätte früher anfangen ___.", ["müssen", "gemusst", "zu müssen"], 0],
+    ["Er hat bestanden, ___ alle überrascht hat.", ["was", "das", "welches"], 0],
+    ["Die Aussage war völlig ___.", ["bedeutungslos", "bedeutungshaft", "unbedeutungs"], 0]]},
+   {"id": "c1-t2", "t": "Zwischentest C1 · 2", "items": [
+    ["Nach ___ des Vertrags beginnt die Arbeit.", ["Unterzeichnung", "Unterzeichnen", "unterzeichnet"], 0],
+    ["Er ___ den Termin vergessen haben. (Ich bin fast sicher.)", ["muss", "soll", "will"], 0],
+    ["Der Zeuge ___ alles gesehen haben. (Das behauptet er selbst.)", ["will", "soll", "dürfte"], 0],
+    ["Die Mieten steigen, ___ die Löhne kaum wachsen.", ["wohingegen", "dennoch", "zumal"], 0],
+    ["Wir verschieben das Treffen, ___ zwei Kollegen krank sind.", ["zumal", "wenngleich", "hingegen"], 0],
+    ["___ aller Warnungen fuhr er weiter.", ["Ungeachtet", "Zugunsten", "Mithilfe"], 0],
+    ["Die bis Freitag ___ Aufgaben liegen auf dem Tisch.", ["zu erledigenden", "erledigten", "erledigende"], 0],
+    ["Bis Juni wird sie ihr Studium ___ haben.", ["abgeschlossen", "abschließen", "abgeschlossen sein"], 0],
+    ["Sie übte deutliche Kritik ___ dem Plan.", ["an", "über", "gegen"], 0],
+    ["Er tut so, als ___ er nichts gehört.", ["hätte", "habe", "hat"], 0]]},
+   {"id": "c1-t3", "t": "Zwischentest C1 · 3", "items": [
+    ["Dem Bericht ___ gab es keine Verletzten.", ["zufolge", "laut", "nach"], 0],
+    ["Die Forscher berichten, sie ___ eine neue Methode entwickelt.", ["hätten", "haben", "habe"], 0],
+    ["Ich habe es ___ gestern gezeigt.", ["ihr", "sie", "ihnen es"], 0],
+    ["Das Ergebnis ist kaum ___.", ["vorhersehbar", "vorhersehlich", "vorherzusehen bar"], 0],
+    ["Die Kollegin, ___ Projekt ausgezeichnet wurde, hält einen Vortrag.", ["deren", "dessen", "der"], 0],
+    ["Sie hat endlich angerufen, ___ ich mich sehr gefreut habe.", ["worüber", "was", "über das"], 0],
+    ["Wir sollten auch andere Lösungen in Betracht ___.", ["ziehen", "nehmen", "stellen"], 0],
+    ["Er hat die Anweisung ___verstanden.", ["miss", "ver", "zer"], 0],
+    ["Es ist schade, dass du nicht hast kommen ___.", ["können", "gekonnt", "zu können"], 0],
+    ["Der Vorschlag ist sinnvoll, ___ er die Kosten senkt.", ["insofern als", "obgleich", "hingegen"], 0]]}
   ]
  }
 }

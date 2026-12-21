@@ -2744,6 +2744,761 @@
     "behandelt",
     "darüber hinaus"
    ]
+  },
+  {
+   "id": "s-c1-vortrag",
+   "lv": "C1",
+   "kind": "praesentieren",
+   "title": "Vortrag: Künstliche Intelligenz im Alltag",
+   "exam": "Format: Goethe C1 · Sprechen Teil 1 (Vortrag, ca. 4 Min.)",
+   "t": {
+    "de": "Halten Sie einen Vortrag zum Thema „Künstliche Intelligenz im Alltag“: Stellen Sie verschiedene Einsatzbereiche vor, beurteilen Sie Chancen und Risiken, nennen Sie Beispiele aus Ihrem Land und schließen Sie mit einer begründeten Einschätzung.",
+    "ar": "قدّم عرض (٤ دقايق) عن «الذكاء الاصطناعي في الحياة اليومية»: مجالات الاستخدام، الفرص والمخاطر، أمثلة من بلدك، وتقييم بأسباب.",
+    "en": "Give a talk on AI in everyday life: uses, opportunities and risks, examples from your country, a reasoned assessment."
+   },
+   "prep": [
+    "Einstieg mit Beispiel",
+    "Gliederung",
+    "Einsatzbereiche",
+    "Chancen",
+    "Risiken",
+    "Beispiel Heimatland",
+    "Einschätzung"
+   ],
+   "phr": [
+    [
+     "Stellen Sie sich vor, …",
+     "تخيلوا إن …",
+     "Imagine …"
+    ],
+    [
+     "Mein Vortrag gliedert sich in drei Teile.",
+     "العرض بتاعي متقسم لتلات أجزاء.",
+     "My talk has three parts."
+    ],
+    [
+     "Ein zentraler Bereich ist …",
+     "من أهم المجالات …",
+     "A key area is …"
+    ],
+    [
+     "Daraus ergeben sich enorme Chancen, etwa …",
+     "ده بيفتح فرص كبيرة، زي …",
+     "This opens great opportunities, such as …"
+    ],
+    [
+     "Man darf jedoch nicht übersehen, dass …",
+     "بس ما ينفعش نتجاهل إن …",
+     "However, we must not overlook that …"
+    ],
+    [
+     "In meinem Herkunftsland zeigt sich das zum Beispiel daran, dass …",
+     "في بلدي ده باين مثلًا في إن …",
+     "In my country this can be seen in …"
+    ],
+    [
+     "Unterm Strich bin ich der Meinung, dass …",
+     "في الآخر أنا شايف إن …",
+     "On balance I believe that …"
+    ]
+   ],
+   "who": {
+    "A": "Referentin"
+   },
+   "lines": [
+    [
+     "A",
+     "Stellen Sie sich vor, Sie wachen morgens auf, und Ihr Telefon hat bereits Ihre Termine sortiert, den Stau auf dem Weg zur Arbeit berechnet und Ihnen eine Nachricht auf Deutsch übersetzt. Für viele von uns ist das längst Alltag. Mein Vortrag gliedert sich in drei Teile: wo künstliche Intelligenz heute eingesetzt wird, welche Chancen und Risiken das mit sich bringt und wie ich die Entwicklung beurteile."
+    ],
+    [
+     "A",
+     "Ein zentraler Bereich ist die Kommunikation. Übersetzungsprogramme und Sprachassistenten helfen Millionen Menschen, sich in fremden Ländern zurechtzufinden. Ein zweiter Bereich ist die Medizin, wo Programme etwa Röntgenbilder auswerten und Ärzte auf mögliche Erkrankungen hinweisen."
+    ],
+    [
+     "A",
+     "Daraus ergeben sich enorme Chancen. Diagnosen können früher gestellt werden, und Menschen mit Behinderungen erhalten neue Möglichkeiten, etwa durch Programme, die Texte vorlesen. Man darf jedoch nicht übersehen, dass diese Systeme Fehler machen und Daten sammeln, deren Verwendung für Nutzer kaum nachvollziehbar ist."
+    ],
+    [
+     "A",
+     "In meinem Herkunftsland Ägypten zeigt sich das zum Beispiel daran, dass viele kleine Händler inzwischen Chatprogramme nutzen, um Kundenanfragen zu beantworten. Gleichzeitig gibt es kaum Regeln zum Datenschutz, was mir Sorgen macht."
+    ],
+    [
+     "A",
+     "Unterm Strich bin ich der Meinung, dass künstliche Intelligenz unser Leben erleichtern kann, vorausgesetzt, wir behalten die Kontrolle und lernen, ihre Ergebnisse kritisch zu prüfen. Vielen Dank für Ihre Aufmerksamkeit. Ich freue mich auf Ihre Fragen."
+    ]
+   ],
+   "check": [
+    "Einstieg weckt Interesse",
+    "Gliederung angekündigt und eingehalten",
+    "Beispiele",
+    "differenzierte Bewertung",
+    "frei gesprochen, ca. 4 Minuten",
+    "auf Fragen reagiert"
+   ],
+   "img": null,
+   "need": [
+    "Stellen Sie sich vor",
+    "gliedert sich",
+    "Unterm Strich"
+   ]
+  },
+  {
+   "id": "s-c1-diskussion",
+   "lv": "C1",
+   "kind": "diskutieren",
+   "title": "Diskussion: Bedingungsloses Grundeinkommen",
+   "exam": "Format: Goethe C1 · Sprechen Teil 2 (Diskussion)",
+   "t": {
+    "de": "Diskutieren Sie mit Ihrer Partnerin: „Sollte jeder Mensch ein bedingungsloses Grundeinkommen erhalten?“ Bringen Sie Argumente vor, gehen Sie auf die Ihrer Partnerin ein, widersprechen Sie höflich und versuchen Sie, sich zu einigen.",
+    "ar": "ناقش مع زميلتك: «لازم كل واحد ياخد دخل أساسي من غير شروط؟» قول حججك، رد على حججها، اعترض بأدب، وحاولوا توصلوا لاتفاق.",
+    "en": "Discuss a universal basic income: give arguments, respond, disagree politely, try to agree."
+   },
+   "prep": [
+    "eigene Position",
+    "2 Argumente",
+    "auf Gegenargument eingehen",
+    "nachfragen",
+    "Kompromiss"
+   ],
+   "phr": [
+    [
+     "Ich sehe das etwas anders, und zwar aus folgendem Grund: …",
+     "أنا شايفها بشكل مختلف شوية، والسبب …",
+     "I see it a bit differently, for this reason: …"
+    ],
+    [
+     "Da muss ich Ihnen widersprechen.",
+     "هنا لازم أختلف معاكي.",
+     "I have to disagree there."
+    ],
+    [
+     "Das ist ein berechtigter Einwand, allerdings …",
+     "اعتراض في محله، بس …",
+     "That is a fair point, but …"
+    ],
+    [
+     "Wie meinen Sie das genau?",
+     "تقصدي إيه بالظبط؟",
+     "What exactly do you mean?"
+    ],
+    [
+     "Könnten wir uns darauf einigen, dass …?",
+     "ممكن نتفق إن …؟",
+     "Could we agree that …?"
+    ],
+    [
+     "Ich gebe zu bedenken, dass …",
+     "عايز ألفت النظر إن …",
+     "I would point out that …"
+    ]
+   ],
+   "who": {
+    "C": "Partnerin",
+    "B": "Sie"
+   },
+   "lines": [
+    [
+     "C",
+     "Ich halte ein Grundeinkommen für eine gute Idee. Niemand müsste mehr Angst haben, in Armut zu fallen, und Menschen könnten sich Tätigkeiten widmen, die heute schlecht bezahlt werden, zum Beispiel der Pflege von Angehörigen."
+    ],
+    [
+     "B",
+     "Das ist ein berechtigter Punkt, allerdings sehe ich das etwas anders, und zwar aus folgendem Grund: Ein Grundeinkommen für alle wäre extrem teuer. Man müsste die Steuern massiv erhöhen, und das würde gerade die Mittelschicht belasten."
+    ],
+    [
+     "C",
+     "Aber man könnte dafür viele andere Sozialleistungen streichen und die Verwaltung verschlanken. Das spart ebenfalls Geld."
+    ],
+    [
+     "B",
+     "Wie meinen Sie das genau? Sollen auch Menschen mit Behinderung oder hohen Krankheitskosten nur den gleichen Betrag bekommen? Ich gebe zu bedenken, dass ein einheitlicher Betrag gerade den Schwächsten schaden könnte."
+    ],
+    [
+     "C",
+     "Da haben Sie recht, für besondere Bedürfnisse bräuchte man zusätzliche Hilfen. Trotzdem glaube ich, dass die Sicherheit Menschen motivieren würde, etwas Neues zu wagen, etwa sich weiterzubilden oder ein Unternehmen zu gründen."
+    ],
+    [
+     "B",
+     "Das mag für manche gelten. Könnten wir uns darauf einigen, dass man die Idee zunächst in Modellprojekten testen sollte, bevor man sie für ein ganzes Land einführt?"
+    ],
+    [
+     "C",
+     "Damit bin ich einverstanden. Dann hätten wir verlässliche Daten statt nur Vermutungen."
+    ]
+   ],
+   "check": [
+    "klare Position",
+    "auf Partnerin eingegangen",
+    "höflicher Widerspruch",
+    "Nachfrage",
+    "Einigung formuliert"
+   ],
+   "img": null,
+   "need": [
+    "widersprechen",
+    "berechtigter",
+    "einigen"
+   ]
+  },
+  {
+   "id": "s-c1-grafik",
+   "lv": "C1",
+   "kind": "bild",
+   "title": "Grafik beschreiben und deuten",
+   "exam": "Format: telc C1 · Mündlicher Ausdruck (Grafik)",
+   "t": {
+    "de": "Beschreiben Sie eine Grafik: „Wie Beschäftigte in Deutschland zur Arbeit kommen“ (Auto 68 %, Bus und Bahn 14 %, Fahrrad 9 %, zu Fuß 7 %, Sonstiges 2 %). Nennen Sie die wichtigsten Aussagen, mögliche Gründe und vergleichen Sie mit Ihrem Land.",
+    "ar": "وصف رسم بياني عن إزاي الموظفين في ألمانيا بيروحوا الشغل: أهم الأرقام، أسباب محتملة، ومقارنة ببلدك.",
+    "en": "Describe a chart on how employees commute: key facts, possible reasons, comparison with your country."
+   },
+   "prep": [
+    "Thema und Quelle",
+    "auffälligster Wert",
+    "Vergleich der Werte",
+    "Gründe (Vermutung)",
+    "Vergleich Heimatland"
+   ],
+   "phr": [
+    [
+     "Die Grafik gibt Auskunft darüber, …",
+     "الرسم البياني بيوضح …",
+     "The chart shows …"
+    ],
+    [
+     "Mit Abstand am häufigsten …",
+     "بفرق كبير الأكتر …",
+     "By far the most …"
+    ],
+    [
+     "An zweiter Stelle folgt …",
+     "في المركز التاني …",
+     "In second place …"
+    ],
+    [
+     "Lediglich … Prozent …",
+     "بس … في المية …",
+     "Only … per cent …"
+    ],
+    [
+     "Das dürfte damit zusammenhängen, dass …",
+     "ده غالبًا ليه علاقة بإن …",
+     "This is probably connected with …"
+    ],
+    [
+     "Im Vergleich dazu …",
+     "بالمقارنة …",
+     "By comparison …"
+    ]
+   ],
+   "who": {
+    "D": "Prüfling"
+   },
+   "lines": [
+    [
+     "D",
+     "Die Grafik gibt Auskunft darüber, wie Beschäftigte in Deutschland zur Arbeit kommen. Mit Abstand am häufigsten wird das Auto genutzt, nämlich von 68 Prozent."
+    ],
+    [
+     "D",
+     "An zweiter Stelle folgen Bus und Bahn mit 14 Prozent, danach das Fahrrad mit 9 Prozent. Lediglich 7 Prozent gehen zu Fuß, 2 Prozent nutzen sonstige Verkehrsmittel."
+    ],
+    [
+     "D",
+     "Dass das Auto so dominiert, dürfte damit zusammenhängen, dass viele Menschen auf dem Land wohnen, wo Busse selten fahren, und dass die Wege zur Arbeit oft lang sind."
+    ],
+    [
+     "D",
+     "Im Vergleich dazu fahren in meiner Heimatstadt Tunis viele mit Sammeltaxis oder Minibussen, weil ein eigenes Auto für viele zu teuer ist. Das Fahrrad spielt dort wegen der Hitze und fehlender Radwege kaum eine Rolle."
+    ],
+    [
+     "D",
+     "Insgesamt zeigt die Grafik, dass Deutschland zwar ein gutes Bahnnetz hat, im Alltag aber stark vom Auto abhängig bleibt."
+    ]
+   ],
+   "check": [
+    "Thema genannt",
+    "Werte korrekt und geordnet",
+    "Vermutungen als solche markiert",
+    "Vergleich",
+    "Fazit"
+   ],
+   "img": null,
+   "need": [
+    "Mit Abstand",
+    "dürfte",
+    "Im Vergleich"
+   ]
+  },
+  {
+   "id": "s-c1-zusammenfassen",
+   "lv": "C1",
+   "kind": "praesentieren",
+   "title": "Einen Hörtext mündlich zusammenfassen",
+   "exam": "Format: telc C1 Hochschule · Mündlicher Ausdruck (Zusammenfassung)",
+   "t": {
+    "de": "Hören Sie den Vortrag „Wie unser Gedächtnis funktioniert“ (Hören C1) und fassen Sie ihn in zwei Minuten mündlich zusammen. Geben Sie die Aussagen der Referentin in indirekter Rede wieder.",
+    "ar": "اسمع محاضرة «الذاكرة» ولخّصها شفهي في دقيقتين، بالكلام المنقول.",
+    "en": "Summarise the memory lecture orally in two minutes using reported speech."
+   },
+   "prep": [
+    "Thema",
+    "Hauptthese",
+    "3–4 Kernpunkte",
+    "Fazit der Referentin"
+   ],
+   "phr": [
+    [
+     "In dem Vortrag geht es um …",
+     "المحاضرة بتتكلم عن …",
+     "The lecture is about …"
+    ],
+    [
+     "Die Referentin erklärt, dass …",
+     "المحاضرة بتشرح إن …",
+     "The speaker explains that …"
+    ],
+    [
+     "Ihr zufolge …",
+     "على حسب كلامها …",
+     "According to her …"
+    ],
+    [
+     "Sie betont, man solle …",
+     "بتأكد إن الواحد لازم …",
+     "She stresses one should …"
+    ],
+    [
+     "Abschließend fasst sie zusammen, dass …",
+     "في الآخر بتلخص إن …",
+     "Finally she sums up that …"
+    ]
+   ],
+   "who": {
+    "B": "Prüfling"
+   },
+   "lines": [
+    [
+     "B",
+     "In dem Vortrag geht es darum, wie das Gedächtnis funktioniert und wie man effektiver lernen kann."
+    ],
+    [
+     "B",
+     "Die Referentin erklärt zunächst, das Arbeitsgedächtnis könne nur wenige Informationen für kurze Zeit halten. Damit Wissen ins Langzeitgedächtnis gelange, müsse es verarbeitet und mit Vorwissen verknüpft werden."
+    ],
+    [
+     "B",
+     "Ihr zufolge ist verteiltes Lernen wirksamer als Lernen am Stück. Außerdem sei es besser, sich selbst abzufragen, als Texte mehrmals zu lesen, weil Wiederlesen nur ein trügerisches Gefühl der Sicherheit erzeuge."
+    ],
+    [
+     "B",
+     "Sie betont, man solle verschiedene Aufgabentypen mischen und vor allem ausreichend schlafen, da im Schlaf das Gelernte gefestigt werde."
+    ],
+    [
+     "B",
+     "Abschließend fasst sie zusammen, die vier Prinzipien seien Verteilen, Abrufen, Abwechseln und Ausschlafen."
+    ]
+   ],
+   "check": [
+    "nur Inhalt, keine Meinung",
+    "Konjunktiv I / zufolge",
+    "Kernpunkte vollständig",
+    "logische Reihenfolge",
+    "ca. 2 Minuten"
+   ],
+   "img": null,
+   "need": [
+    "zufolge",
+    "betont",
+    "fasst"
+   ]
+  },
+  {
+   "id": "s-c1-gehalt",
+   "lv": "C1",
+   "kind": "rollenspiel",
+   "title": "Gehaltsverhandlung",
+   "exam": "Übung · Berufssprache C1",
+   "t": {
+    "de": "Sie arbeiten seit zwei Jahren als Softwareentwicklerin und haben zusätzliche Aufgaben übernommen. Führen Sie ein Gespräch mit Ihrem Vorgesetzten über eine Gehaltserhöhung.",
+    "ar": "بقالك سنتين بتشتغل مبرمجة وخدت مسؤوليات زيادة. اتفاوضي مع مديرك على زيادة المرتب.",
+    "en": "Negotiate a pay rise with your manager after taking on extra tasks."
+   },
+   "prep": [
+    "Anlass nennen",
+    "Leistungen belegen",
+    "Betrag nennen",
+    "auf Einwand reagieren",
+    "Alternative anbieten",
+    "Ergebnis festhalten"
+   ],
+   "phr": [
+    [
+     "Ich möchte gern mit Ihnen über meine berufliche Entwicklung sprechen.",
+     "حابة أتكلم معاك عن تطوري في الشغل.",
+     "I would like to talk about my development."
+    ],
+    [
+     "Seit … habe ich zusätzlich … übernommen.",
+     "من … وأنا ماسكة كمان …",
+     "Since … I have also taken on …"
+    ],
+    [
+     "Vor diesem Hintergrund halte ich eine Anpassung auf … für angemessen.",
+     "بناءً على كده شايفة إن تعديل لـ… مناسب.",
+     "Against this background I think an increase to … is fair."
+    ],
+    [
+     "Ich verstehe Ihre Lage, möchte aber zu bedenken geben, dass …",
+     "فاهمة ظروفك، بس عايزة ألفت النظر إن …",
+     "I understand, but I would point out …"
+    ],
+    [
+     "Wäre es denkbar, …?",
+     "هل ممكن …؟",
+     "Would it be possible to …?"
+    ],
+    [
+     "Können wir festhalten, dass …?",
+     "نقدر نثبت إن …؟",
+     "Can we agree that …?"
+    ]
+   ],
+   "who": {
+    "C": "Sie",
+    "D": "Vorgesetzter"
+   },
+   "lines": [
+    [
+     "C",
+     "Herr Neumann, danke, dass Sie sich Zeit nehmen. Ich möchte gern mit Ihnen über meine berufliche Entwicklung und mein Gehalt sprechen."
+    ],
+    [
+     "D",
+     "Gern. Worum geht es konkret?"
+    ],
+    [
+     "C",
+     "Seit dem Frühjahr betreue ich zusätzlich die Einarbeitung neuer Kolleginnen und habe das Projekt für die Kundendatenbank geleitet, das zwei Wochen vor dem Termin fertig war. Vor diesem Hintergrund halte ich eine Anpassung meines Gehalts um acht Prozent für angemessen."
+    ],
+    [
+     "D",
+     "Ihre Arbeit schätzen wir sehr, das wissen Sie. Allerdings ist das Budget für dieses Jahr bereits festgelegt. Acht Prozent sind im Moment schwierig."
+    ],
+    [
+     "C",
+     "Ich verstehe Ihre Lage, möchte aber zu bedenken geben, dass vergleichbare Stellen in der Region inzwischen deutlich besser bezahlt werden. Wäre es denkbar, das Gehalt jetzt um vier Prozent anzupassen und im Juli, wenn das neue Budget steht, noch einmal zu sprechen?"
+    ],
+    [
+     "D",
+     "Das ließe sich einrichten. Außerdem könnten wir Ihnen die Weiterbildung zur Projektleiterin finanzieren, die Sie im letzten Gespräch erwähnt haben."
+    ],
+    [
+     "C",
+     "Das wäre eine gute Lösung. Können wir festhalten, dass die Erhöhung ab dem nächsten Monat gilt und wir im Juli ein weiteres Gespräch führen?"
+    ],
+    [
+     "D",
+     "Einverstanden. Ich schicke Ihnen eine kurze Zusammenfassung per E-Mail."
+    ]
+   ],
+   "check": [
+    "sachlich, selbstbewusst",
+    "Leistungen konkret",
+    "Zahl genannt",
+    "Kompromiss",
+    "Ergebnis gesichert"
+   ],
+   "img": null,
+   "need": [
+    "Vor diesem Hintergrund",
+    "Wäre es denkbar",
+    "festhalten"
+   ]
+  },
+  {
+   "id": "s-c1-besprechung",
+   "lv": "C1",
+   "kind": "planen",
+   "title": "Eine Besprechung leiten",
+   "exam": "Übung · Berufssprache C1",
+   "t": {
+    "de": "Sie leiten eine kurze Teambesprechung zur Planung eines Tages der offenen Tür. Eröffnen Sie, verteilen Sie das Wort, fassen Sie zusammen und halten Sie Aufgaben fest.",
+    "ar": "إدِر اجتماع قصير لتخطيط يوم مفتوح: افتح الاجتماع، وزّع الكلام، لخّص، وثبّت مين هيعمل إيه.",
+    "en": "Chair a short meeting to plan an open day."
+   },
+   "prep": [
+    "Begrüßung und Ziel",
+    "Tagesordnung",
+    "Wort erteilen",
+    "Abschweifen stoppen",
+    "Zusammenfassen",
+    "Aufgaben und Termin"
+   ],
+   "phr": [
+    [
+     "Ich begrüße Sie und eröffne die Sitzung.",
+     "أهلًا بيكم، نبدأ الاجتماع.",
+     "Welcome, I open the meeting."
+    ],
+    [
+     "Ziel ist es heute, …",
+     "الهدف النهارده …",
+     "Today's goal is …"
+    ],
+    [
+     "Frau …, Sie wollten dazu etwas sagen?",
+     "أستاذة …، كنتي عايزة تقولي حاجة؟",
+     "Ms …, you wanted to add something?"
+    ],
+    [
+     "Darauf kommen wir gleich noch zurück. Bleiben wir zunächst bei …",
+     "هنرجع للنقطة دي، خلينا الأول في …",
+     "We'll come back to that. Let's stay with …"
+    ],
+    [
+     "Ich fasse kurz zusammen: …",
+     "ألخّص بسرعة: …",
+     "Let me sum up: …"
+    ],
+    [
+     "Wer übernimmt …? – Bis wann?",
+     "مين هيمسك …؟ لحد إمتى؟",
+     "Who will take on …? By when?"
+    ]
+   ],
+   "who": {
+    "A": "Sie (Leitung)",
+    "B": "Herr Jansen",
+    "C": "Frau Kaya"
+   },
+   "lines": [
+    [
+     "A",
+     "Guten Morgen zusammen, ich begrüße Sie und eröffne die Sitzung. Ziel ist es heute, das Programm und die Aufgaben für unseren Tag der offenen Tür am 12. Mai festzulegen. Wir haben dreißig Minuten."
+    ],
+    [
+     "B",
+     "Ich fände Führungen durch die Werkstatt gut, die kommen immer gut an. Und übrigens, wir müssten auch dringend über die neuen Arbeitszeiten reden."
+    ],
+    [
+     "A",
+     "Die Führungen nehme ich gern auf. Das Thema Arbeitszeiten ist wichtig, darauf kommen wir in der nächsten Sitzung zurück. Bleiben wir zunächst beim Tag der offenen Tür. Frau Kaya, Sie wollten dazu etwas sagen?"
+    ],
+    [
+     "C",
+     "Ja, ich schlage vor, dass unsere Auszubildenden kleine Mitmachstationen für Schüler betreuen. Das zeigt den Beruf viel lebendiger als jeder Vortrag."
+    ],
+    [
+     "A",
+     "Sehr gut. Ich fasse kurz zusammen: Es gibt stündliche Führungen durch die Werkstatt und drei Mitmachstationen, die von den Auszubildenden betreut werden. Wer übernimmt die Planung der Führungen?"
+    ],
+    [
+     "B",
+     "Das mache ich. Einen Plan schicke ich bis Ende nächster Woche."
+    ],
+    [
+     "A",
+     "Danke. Frau Kaya, Sie koordinieren die Stationen mit den Auszubildenden. Wir treffen uns am 20. April wieder. Vielen Dank, die Sitzung ist geschlossen."
+    ]
+   ],
+   "check": [
+    "Ziel und Zeit genannt",
+    "Wort verteilt",
+    "Abschweifen freundlich gestoppt",
+    "Zusammenfassung",
+    "Aufgaben mit Namen und Frist"
+   ],
+   "img": null,
+   "need": [
+    "eröffne",
+    "zusammen",
+    "übernimmt"
+   ]
+  },
+  {
+   "id": "s-c1-stellungnahme",
+   "lv": "C1",
+   "kind": "diskutieren",
+   "title": "Stellungnahme: Studiengebühren für internationale Studierende",
+   "exam": "Übung · Sprechen C1 (Stellungnahme, ca. 3 Min.)",
+   "t": {
+    "de": "Einige Bundesländer verlangen von Studierenden aus Nicht-EU-Ländern Studiengebühren. Nehmen Sie Stellung: Stellen Sie die Regelung dar, nennen Sie Argumente beider Seiten und begründen Sie Ihre Position.",
+    "ar": "إدّي رأيك (٣ دقايق): بعض الولايات بتاخد مصاريف من الطلبة اللي من بره أوروبا. اشرح القاعدة، حجج الطرفين، ورأيك بأسباب.",
+    "en": "Take a stand on tuition fees for non-EU students."
+   },
+   "prep": [
+    "Sachverhalt",
+    "Pro",
+    "Contra",
+    "eigene Position",
+    "Vorschlag"
+   ],
+   "phr": [
+    [
+     "Zur Frage, ob …, möchte ich wie folgt Stellung nehmen.",
+     "عن سؤال …، رأيي كالتالي.",
+     "On the question of …, my position is as follows."
+    ],
+    [
+     "Zur Begründung wird angeführt, dass …",
+     "السبب اللي بيتقال إن …",
+     "The reason given is that …"
+    ],
+    [
+     "Dem lässt sich entgegenhalten, dass …",
+     "ممكن نرد على ده بإن …",
+     "One can counter that …"
+    ],
+    [
+     "Ich persönlich bin der Auffassung, dass …",
+     "أنا شخصيًا شايف إن …",
+     "Personally I hold that …"
+    ],
+    [
+     "Ein gangbarer Weg wäre …",
+     "حل ممكن يمشي …",
+     "A workable way would be …"
+    ]
+   ],
+   "who": {
+    "D": "Prüfling"
+   },
+   "lines": [
+    [
+     "D",
+     "Zur Frage, ob internationale Studierende aus Nicht-EU-Ländern Studiengebühren zahlen sollten, möchte ich wie folgt Stellung nehmen. In Baden-Württemberg etwa zahlen sie seit einigen Jahren 1.500 Euro pro Semester, während das Studium für alle anderen gebührenfrei bleibt."
+    ],
+    [
+     "D",
+     "Zur Begründung wird angeführt, dass die Hochschulen chronisch unterfinanziert seien und Studierende, die später womöglich in ihr Heimatland zurückkehren, sich an den Kosten beteiligen sollten."
+    ],
+    [
+     "D",
+     "Dem lässt sich entgegenhalten, dass Deutschland dringend Fachkräfte braucht und viele internationale Absolventen nach dem Studium bleiben. Hohe Gebühren schrecken gerade begabte Menschen aus ärmeren Ländern ab, die ohnehin hohe Kosten für Visum und Lebensunterhalt tragen."
+    ],
+    [
+     "D",
+     "Ich persönlich bin der Auffassung, dass pauschale Gebühren langfristig mehr schaden als nützen. Ein gangbarer Weg wäre, Gebühren mit großzügigen Stipendien zu verbinden oder sie erst nach dem Studium zu erheben, wenn jemand Deutschland wieder verlässt."
+    ]
+   ],
+   "check": [
+    "Sachverhalt neutral",
+    "beide Seiten",
+    "klare Position",
+    "Vorschlag",
+    "Register formell"
+   ],
+   "img": null,
+   "need": [
+    "Stellung",
+    "entgegenhalten",
+    "Auffassung"
+   ]
+  },
+  {
+   "id": "s-c1-bewerbung",
+   "lv": "C1",
+   "kind": "rollenspiel",
+   "title": "Vorstellungsgespräch auf C1-Niveau",
+   "exam": "Übung · Berufssprache C1",
+   "t": {
+    "de": "Sie bewerben sich als Projektkoordinatorin bei einer internationalen Hilfsorganisation. Beantworten Sie die Fragen der Personalleiterin ausführlich und stellen Sie selbst eine Frage.",
+    "ar": "مقابلة شغل كمنسقة مشاريع في منظمة دولية: جاوبي بالتفصيل واسألي سؤال في الآخر.",
+    "en": "Job interview as a project coordinator: answer in detail and ask a question."
+   },
+   "prep": [
+    "Werdegang kurz",
+    "Stärke mit Beispiel",
+    "Schwäche ehrlich",
+    "Konfliktsituation",
+    "eigene Frage"
+   ],
+   "phr": [
+    [
+     "Nach meinem Studium der … habe ich …",
+     "بعد ما درست … اشتغلت …",
+     "After studying … I …"
+    ],
+    [
+     "Eine meiner Stärken ist …, was sich zum Beispiel daran zeigte, dass …",
+     "من نقط قوتي …، وده بان مثلًا لما …",
+     "One of my strengths is …, as shown when …"
+    ],
+    [
+     "Woran ich noch arbeite, ist …",
+     "الحاجة اللي لسه بشتغل عليها …",
+     "Something I am still working on is …"
+    ],
+    [
+     "In einer solchen Situation habe ich …",
+     "في موقف زي ده أنا …",
+     "In such a situation I …"
+    ],
+    [
+     "Mich würde noch interessieren, …",
+     "حابة أعرف كمان …",
+     "I would also like to know …"
+    ]
+   ],
+   "who": {
+    "C": "Personalleiterin",
+    "A": "Sie"
+   },
+   "lines": [
+    [
+     "C",
+     "Erzählen Sie uns doch bitte kurz etwas über Ihren Werdegang."
+    ],
+    [
+     "A",
+     "Gern. Nach meinem Studium der Sozialwissenschaften in Beirut habe ich drei Jahre für eine Organisation gearbeitet, die Bildungsprojekte für geflüchtete Kinder durchführt. Zuletzt war ich für die Koordination von fünf Lernzentren verantwortlich."
+    ],
+    [
+     "C",
+     "Was würden Sie als Ihre größte Stärke bezeichnen?"
+    ],
+    [
+     "A",
+     "Eine meiner Stärken ist, dass ich auch unter Zeitdruck den Überblick behalte. Das zeigte sich zum Beispiel, als wir nach einer Überschwemmung innerhalb einer Woche zwei Zentren an einen neuen Ort verlegen mussten. Ich habe die Aufgaben im Team verteilt, täglich kurze Abstimmungen eingeführt, und der Unterricht konnte nach acht Tagen weitergehen."
+    ],
+    [
+     "C",
+     "Und woran arbeiten Sie noch?"
+    ],
+    [
+     "A",
+     "Woran ich noch arbeite, ist das Delegieren. Früher habe ich vieles selbst erledigt, weil es schneller ging. Inzwischen habe ich gelernt, dass das Team motivierter ist, wenn es Verantwortung übernimmt, und ich plane bewusst Zeit für die Einarbeitung ein."
+    ],
+    [
+     "C",
+     "Wie gehen Sie mit Konflikten im Team um?"
+    ],
+    [
+     "A",
+     "Ich spreche Konflikte möglichst früh und unter vier Augen an. In einer solchen Situation habe ich einmal zwei Kollegen gebeten, ihre Sicht jeweils zu schildern, und wir haben gemeinsam klare Zuständigkeiten festgelegt. Danach lief die Zusammenarbeit deutlich besser."
+    ],
+    [
+     "C",
+     "Haben Sie noch Fragen an uns?"
+    ],
+    [
+     "A",
+     "Ja, mich würde noch interessieren, wie die Einarbeitung in den ersten Monaten aussieht und ob es Möglichkeiten gibt, Projekte vor Ort zu besuchen."
+    ]
+   ],
+   "check": [
+    "strukturierte Antworten (STAR)",
+    "konkrete Beispiele",
+    "ehrliche Schwäche mit Entwicklung",
+    "eigene Frage",
+    "formelles Register"
+   ],
+   "img": null,
+   "need": [
+    "Stärken",
+    "arbeite",
+    "interessieren"
+   ]
   }
  ]
 }
