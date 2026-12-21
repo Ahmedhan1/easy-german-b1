@@ -21,7 +21,7 @@
 
 
 <link rel="stylesheet" href="/assets/fonts/main.css?v=38d8c3efeb">
-<script src="/assets/i18n.js?v=08712f50e8"></script>
+<script src="/assets/i18n.js?v=aea8cfb8b5"></script>
 <link rel="stylesheet" href="/assets/site.css?v=05ca295ec2">
 <link rel="stylesheet" href="/assets/ds.css?v=3cc9cca892">
 <link rel="stylesheet" href="/assets/home.css?v=e2cd2b6ef5">
@@ -104,7 +104,7 @@
   <div class="center" style="margin-top:30px"><a class="btn gold" href="/contact" data-i18n="ct_btn">ابعت سؤال أو احجز مكالمة</a></div>
 </div></section>
 
-<script src="/assets/site.js?v=fd776f4d01"></script>
+<script src="/assets/site.js?v=cd92e2ff65"></script>
 <script>
 (async () => {
   const { $, $$, esc, fmt, wa, fill, salesNumber, countdown, icon, t, L, cur } = DD;
@@ -191,7 +191,7 @@
   const calc = () => {
     const lvs = $$("#builder input[name=lv]:checked").map((x) => x.value), ads = $$("#builder input[name=ad]:checked").map((x) => B.addons.find((a) => a.id === x.value));
     const n = lvs.length, base = lvs.reduce((s, l) => s + (+B.levels[l] || 0), 0), extra = ads.reduce((s, a) => s + a.price * (a.per_level ? Math.max(1, n) : 1), 0);
-    const pct = +(B.discounts?.[Math.min(n, 4)] || 0), list = base + extra, total = Math.round(list * (1 - pct / 100));
+    const pct = +(B.discounts?.[Math.min(n, 4)] || 0), list = base + extra, scale = C === "USD" ? 100 : 1, total = Math.round(list * (100 - pct) * scale / 100) / scale;
     const name = `${t("b_name")}: ${lvs.join(" + ") || "—"}${ads.length ? " + " + ads.map((a) => L(a.name)).join(" + ") : ""}`;
     $("#sum").innerHTML = `<h3>${t("b_total")}</h3><div class="row"><span>${t("b_levels")}</span><span class="de">${lvs.join(" · ") || "—"}</span></div>${ads.map((a) => `<div class="row"><span>${esc(L(a.name))}</span><span>${fmt(a.price * (a.per_level ? Math.max(1, n) : 1))}</span></div>`).join("")}
       ${pct ? `<div class="row" style="color:var(--ok)"><span>${t("b_disc")} (${pct}%)</span><span>−${fmt(list - total)}</span></div>` : ""}<div class="row tot"><span>${t("b_total")}</span><span>${fmt(total)} ${esc(C)}</span></div>${pct ? `<div class="muted" style="font-size:14px">${t("b_list")} <s>${fmt(list)}</s></div>` : ""}

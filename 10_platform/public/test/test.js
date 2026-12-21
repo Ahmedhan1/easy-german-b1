@@ -66,7 +66,27 @@
       <label class="f" for="goal">${TX.goal}</label><select class="f" id="goal"><option value="">${TX.pick}</option>${TX.goals.map((g) => `<option>${esc(g)}</option>`).join("")}</select>
       <label class="f" for="self">${TX.self}</label><select class="f" id="self">${TX.selfs.map((s, i) => `<option value="${i}"${i === 1 ? " selected" : ""}>${esc(s)}</option>`).join("")}</select>
       <p class="muted" style="font-size:14px;display:flex;gap:8px">${icon("bolt")} ${TX.tip}</p><button class="btn gold block" id="go">${TX.start} ${icon("arrow-right", "ic flipx")}</button></div>`;
-    $("#go").onclick = () => { if (!$("#goal").value) { $("#goal").focus(); $("#goal").style.borderColor = "var(--red)"; let m = $("#gwarn"); if (!m) { m = Object.assign(document.createElement("div"), { id: "gwarn", className: "msg err" }); $("#goal").insertAdjacentElement("afterend", m); } m.textContent = TX.goalReq; return; } S.goal = $("#goal").value; S.start = Math.max(0, Math.min(+$("#self").value, 2) - 1); /* one level below the own estimate, then adaptive (audit #20) */ grammar(); };
+    const contactText = {
+      ar:["عايز حد يتابع معايا الاختبار (اختياري)","الاسم","رقم واتساب","أوافق إن فريق المنصة يتواصل معايا بخصوص تحديد المستوى حتى لو ماكملتش الاختبار.","إرسال طلب تواصل","طلبك وصل. تقدر تبدأ الاختبار."],
+      en:["Request a callback (optional)","Name","WhatsApp number","I agree to be contacted about placement even if I do not finish.","Request contact","Request sent. You can start the test."],
+      de:["Rückruf anfordern (optional)","Name","WhatsApp-Nummer","Ich bin mit einer Kontaktaufnahme zur Einstufung einverstanden, auch wenn ich den Test nicht beende.","Anfrage senden","Gesendet. Du kannst den Test starten."]
+    }[lang];
+    $("#go").insertAdjacentHTML("beforebegin",`<details id="follow" style="margin-bottom:16px"><summary style="cursor:pointer;padding:12px;background:#edf6f5;border-radius:12px">${contactText[0]}</summary>
+      <form id="callback" method="post"><label class="f">${contactText[1]}<input class="f" name="name" required minlength="2" maxlength="80" autocomplete="name"></label>
+      <label class="f">${contactText[2]}<input class="f" type="tel" dir="ltr" name="phone" required maxlength="24" autocomplete="tel"></label>
+      <label><input type="checkbox" required> ${contactText[3]}</label><div id="cbTs"></div>
+      <button class="btn soft" type="submit">${contactText[4]}</button><p role="status"></p></form></details>`);
+    let token;
+    $("#follow").ontoggle=()=>{ if($("#follow")?.open && !token) token=DD.turnstile($("#cbTs")); };
+    $("#callback").onsubmit=async e=>{
+      e.preventDefault(); const f=e.currentTarget, btn=f.querySelector("button"), status=f.querySelector("p");
+      btn.disabled=true;
+      try {
+        const r=await post("/api/question",{...Object.fromEntries(new FormData(f)),topic:"تحديد المستوى",message:contactText[3],ts:token?(await token)():""});
+        if(r.ok) f.textContent=contactText[5]; else status.textContent=r.error || "✗";
+      } catch {status.textContent="✗";} finally {btn.disabled=false;}
+    };
+    $("#go").onclick = () => { if (!$("#goal").value) { $("#goal").focus(); $("#goal").style.borderColor = "var(--red)"; let m = $("#gwarn"); if (!m) { m = Object.assign(document.createElement("div"), { id: "gwarn", className: "msg err" }); $("#goal").insertAdjacentElement("afterend", m); } m.textContent = TX.goalReq; return; } post("/api/activity",{stage:"start"}).catch(()=>{}); S.goal = $("#goal").value; S.start = Math.max(0, Math.min(+$("#self").value, 2) - 1); /* one level below the own estimate, then adaptive (audit #20) */ grammar(); };
   }
   function grammar() {
     const used = Object.fromEntries(LV.map((l) => [l, shuffle(B.grammar[l].map((x, i) => i))]));
@@ -180,7 +200,7 @@
   const preview = (lv, start) => `<div class="blurwrap"><div class="blurred"><div class="hero2"><div><small class="muted">${TX.now}</small><div class="big de">${esc(lv)}</div></div><div><small class="muted">${TX.from}</small><div class="big de" style="color:var(--red)">${esc(start || lv + ".1")}</div></div></div>
     <div class="mockcert"><img src="/assets/logo.svg" alt="" style="height:30px"><b class="de">Einstufungstest · ${esc(lv)}</b><div class="de">Hören ██,██ / 25 · Lesen ██,██ / 25<br>Schreiben ██,██ / 25 · Sprechen ██,██ / 25</div><div class="de"><b>Gesamt ██ / 100</b></div></div></div><div class="lockb">${icon("lock")} ${RX.prev}</div></div>`;
   async function contact() {
-    clearInterval(timer); S.res = score(); try { localStorage.setItem("dd_level", TX.waLevel(S.res)); localStorage.setItem("dd_test_done", "1"); } catch {}
+    clearInterval(timer); S.res = score(); post("/api/activity",{stage:"finish"}).catch(()=>{}); try { localStorage.setItem("dd_level", TX.waLevel(S.res)); localStorage.setItem("dd_test_done", "1"); } catch {}
     const me = await fetch("/api/me").then((r) => r.json()).catch(() => ({}));
     const formHtml = me.ok ? `<p class="center">${RX.logged(esc(me.user.first_name || me.user.name))}</p><button class="btn gold block" id="sendL">${RX.sendL} ${icon("arrow-right", "ic flipx")}</button>`
       : `<p>${RX.why}</p><form method="post" action="#" id="rf" class="regf"><div class="g2f"><div><label class="f">${RX.first}</label><input class="f" name="first_name" required maxlength="50" autocomplete="given-name"></div><div><label class="f">${RX.last}</label><input class="f" name="last_name" required maxlength="50" autocomplete="family-name"></div>

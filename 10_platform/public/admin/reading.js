@@ -77,17 +77,17 @@ window.DDAdminReading = (X) => {
   }
 
   async function settings() {
-    const S = await api("settings"), R = { enabled: false, who: "enrolled", days: 7, pass: 60, auto: false, daily: false, target: 5, ...(S.reading || {}) };
+    const S = await api("settings"), R = { enabled: true, who: "enrolled", days: 7, pass: 60, auto: false, daily: false, target: 5, ...(S.reading || {}) };
     const chk = (id, v, t) => `<label style="display:flex;gap:8px;align-items:center;min-height:44px"><input type="checkbox" id="${id}" ${v ? "checked" : ""}> ${t}</label>`;
     V.innerHTML = `<h2>📰 إعدادات القراءة اليومية</h2>${bar()}<div class="card" style="padding:14px">
-      ${chk("rsE", R.enabled, "الوحدة شغالة للطلاب")}<label>مين يقرا</label><select id="rsW"><option value="enrolled" ${R.who === "enrolled" ? "selected" : ""}>الطلاب المشتركين في مستوى</option><option value="all" ${R.who === "all" ? "selected" : ""}>كل الطلاب المسجلين</option></select>
+      ${chk("rsE", R.enabled, "الوحدة شغالة للطلاب")}${chk("rsPractice", R.practice !== false, "تمرين يومي بنقاط لو مفيش مقال منشور")}<p class="small">الأخبار محتاجة مصادر وملخصات معتمدة في قسم النشر. التمرين مستقل عن الأخبار ولا يستخدم رصيد الذكاء الاصطناعي.</p><label>مين يقرا</label><select id="rsW"><option value="enrolled" ${R.who === "enrolled" ? "selected" : ""}>الطلاب المشتركين في مستوى</option><option value="all" ${R.who === "all" ? "selected" : ""}>كل الطلاب المسجلين</option></select>
       <div class="row2"><div><label>المقال يفضل منشور (أيام)</label><input id="rsD" type="number" min="1" max="30" value="${+R.days}"></div><div><label>درجة النجاح في الأسئلة %</label><input id="rsP" type="number" min="30" max="100" value="${+R.pass}"></div></div>
       ${chk("rsA", R.auto, "انشر لوحده المقال اللي يعدّي كل الفحوصات (من غير مراجعة)")}${chk("rsY", R.daily, "التشغيل اليومي (أول زيارة في اليوم بتشغّله)")}
       <label>عدد المقالات في اليوم</label><input id="rsG" type="number" min="1" max="10" value="${+R.target}">
       <button type="button" class="btn navy" id="rsSave" style="margin-top:10px">احفظ</button></div>`;
     $("#rsSave").onclick = async () => {
       if ($("#rsA").checked && !R.auto && !(await ask("النشر التلقائي معناه إن مقالات هتوصل للطلاب من غير ما حد يقراها. متأكد؟"))) return;
-      const reading = { ...R, enabled: $("#rsE").checked, who: $("#rsW").value, days: Math.max(1, Math.min(30, +$("#rsD").value || 7)), pass: Math.max(30, Math.min(100, +$("#rsP").value || 60)), auto: $("#rsA").checked, daily: $("#rsY").checked, target: Math.max(1, Math.min(10, +$("#rsG").value || 5)) };
+      const reading = { ...R, enabled: $("#rsE").checked, practice: $("#rsPractice").checked, who: $("#rsW").value, days: Math.max(1, Math.min(30, +$("#rsD").value || 7)), pass: Math.max(30, Math.min(100, +$("#rsP").value || 60)), auto: $("#rsA").checked, daily: $("#rsY").checked, target: Math.max(1, Math.min(10, +$("#rsG").value || 5)) };
       const r = await api("settings", { method: "PUT", body: { reading } }); notify(r && r.ok !== false ? "اتحفظ ✓" : "✗ مااتحفظش", r && r.ok !== false); };
   }
 

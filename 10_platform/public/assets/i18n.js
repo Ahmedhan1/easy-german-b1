@@ -13,7 +13,7 @@ window.DD_SITE = "https://dabeideutsch.com";
     w3t: ["لمّ الشمل وA1 للتأشيرة", "Family reunion & A1 for the visa", "Familiennachzug & A1 fürs Visum"],
     w3: ["ابدأ من الصفر وخد A1 في شهرين بخطة يومية سهلة.", "Start from zero and reach A1 in two months with an easy daily plan.", "Von null auf A1 in zwei Monaten mit einem einfachen Tagesplan."],
     w4t: ["بتتعلم من البيت في مصر", "Learning from home in Egypt", "Lernen von zu Hause in Ägypten"],
-    w4: ["أونلاين بالكامل، بأسعار بالجنيه ودفع سهل.", "Fully online, prices in EGP and easy payment.", "Komplett online, Preise in EGP und einfache Zahlung."],
+    w4: ["أونلاين بالكامل، بأسعار حسب بلدك ودفع سهل.", "Fully online, regional pricing and easy payment.", "Komplett online, regionale Preise und einfache Zahlung."],
     more: ["اعرف أكتر", "Learn more", "Mehr erfahren"],
     nav_features: ["المميزات", "Features", "Vorteile"], nav_tour: ["جولة", "Tour", "Rundgang"], nav_levels: ["المستويات", "Levels", "Niveaus"], nav_packages: ["الباقات", "Pricing", "Preise"],
     nav_test: ["اختبار المستوى", "Placement test", "Einstufungstest"], nav_contact: ["تواصل", "Contact", "Kontakt"], nav_shop: ["كتب PDF", "PDF books", "PDF-Bücher"], cta_trial: ["جرّب مجانًا", "Try for free", "Gratis testen"],

@@ -11,7 +11,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 
 <link rel="stylesheet" href="/assets/fonts/main.css?v=38d8c3efeb">
-<script src="/assets/i18n.js?v=08712f50e8"></script>
+<script src="/assets/i18n.js?v=aea8cfb8b5"></script>
 <link rel="stylesheet" href="/assets/site.css?v=05ca295ec2">
 <style>
 body{background:#EEF1F7}.side{position:fixed;inset-block:0;inset-inline-start:0;width:240px;background:var(--deep);color:#fff;padding:18px 12px;overflow:auto}.side img{height:38px;margin:0 6px 18px}
@@ -37,6 +37,8 @@ table.t{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;o
 .t td:has(>details[open]){display:block}.t td:has(>details[open])::before{display:block;margin-bottom:6px}}
 /* grading queue: one line per overdue homework; the remind button wraps under the list on phones (PQ-26) */
 .odrow{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:8px;padding:8px 0;border-bottom:1px dashed var(--line)}.odrow>span{flex:1 1 100%;min-width:0}.odl{margin:4px 0 0;padding:0;list-style-position:inside;font-size:13px}.odl li{margin:2px 0}
+#paCard{margin-bottom:24px;border-top:5px solid #097366}#paCard header{display:flex;justify-content:space-between;gap:12px;align-items:baseline}#paCard header b{font-size:21px}#paCount{direction:ltr;background:#102d4e;color:white;border-radius:20px;white-space:nowrap;padding:5px 14px}#paInfo,.planInfo{background:#eef5fa;padding:12px;border-radius:12px;white-space:normal}#paGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(225px,100%),1fr));gap:10px}#paGrid label{display:flex;gap:10px;padding:14px;border-radius:14px;border:1px solid #d3dce7;cursor:pointer}#paGrid label:has(:checked){background:#ecfaf6;border-color:#66b9a5;color:#07574c}#paGrid small{display:block;line-height:1.6;color:#45556c}#paGrid input{flex:none;width:20px;height:20px;accent-color:#087568}#stT details[open]{min-width:min(310px,76vw)}#stT .planInfo{max-width:340px}.save{z-index:5}
+@media(max-width:640px){.mainA:has(#paCard) .row2,.mainA:has(#paCard) .row3{grid-template-columns:minmax(0,1fr)!important}.mainA:has(#paCard) .card{padding:14px;overflow-wrap:anywhere}.mainA:has(#paCard) input{min-width:0}}
 </style>
 <link rel="stylesheet" href="/assets/ds.css?v=3cc9cca892">
 </head>
@@ -46,11 +48,11 @@ table.t{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;o
   <aside class="side"><button type="button" id="mMenu" aria-expanded="false">☰ <span>القائمة</span></button><img src="/assets/logo-dark.svg">
     <button data-v="overview" class="on" data-admin>📊 نظرة عامة</button><button data-v="students">🎓 الطلاب <span class="cnt" id="cSt"></span></button><button data-v="queue">📝 طابور التصحيح <span class="cnt" id="cQu"></span></button><button data-v="inbox">💬 رسايل الطلاب <span class="cnt" id="cIn"></span></button><button data-v="groups">🗣️ سيشن الكلام</button><button data-v="assign" data-admin>📚 الواجبات</button><button data-v="files" data-admin>📄 ملفات المستويات للطلاب</button><button data-v="trainers" data-admin>🧑‍🏫 الترينرز</button><button data-v="keys">🔑 مفاتيح التصحيح</button><button data-v="placements">🎯 مراجعة اختبار المستوى <span class="cnt" id="cLeads"></span></button><button data-admin data-v="questions">✉️ الأسئلة <span class="cnt" id="cQ"></span></button>
     <button data-admin data-v="slots">📅 المواعيد والحجوزات</button><button data-admin data-v="shop">🛒 طلبات متجر الكتب <span class="cnt" id="cShop"></span></button><button data-admin data-v="packages">💳 الباقات والأسعار</button><button data-admin data-v="builder">🧩 صمّم باقتك (الأسعار)</button>
-    <button data-admin data-v="reading">📰 القراءة اليومية</button><button data-admin data-v="videos">🎬 فيديوهات القواعد</button><button data-admin data-v="settings">⚙️ نصوص وإعدادات الموقع</button><button data-admin data-v="ai">🤖 التصحيح الفوري (إعدادات)</button><button data-admin data-v="signature">✍️ التوقيع على الشهادات</button><button data-admin data-v="account">🔐 الحساب</button><button type="button" id="pvGo">👀 عرض المنصة كطالب</button><a class="sideLink" href="/" target="_blank" rel="noopener">↗ فتح الموقع</a></aside>
+    <button data-admin data-v="reading">📰 القراءة اليومية</button><button data-admin data-v="videos">🎬 فيديوهات القواعد</button><button data-admin data-v="settings">⚙️ الإعدادات والباقات</button><button data-admin data-v="ai">🤖 التصحيح الفوري (إعدادات)</button><button data-admin data-v="signature">✍️ التوقيع على الشهادات</button><button data-admin data-v="account">🔐 الحساب</button><button type="button" id="pvGo">👀 عرض المنصة كطالب</button><a class="sideLink" href="/" target="_blank" rel="noopener">↗ فتح الموقع</a></aside>
   <main class="mainA" id="view"></main>
 </div>
-<script src="/assets/site.js?v=fd776f4d01"></script>
-<script src="reading.js?v=909050994e"></script>
+<script src="/assets/site.js?v=cd92e2ff65"></script>
+<script src="reading.js?v=f3f604df8a"></script>
 <script>
 (() => {
   const { $, $$, esc, wa } = DD;
@@ -144,6 +146,11 @@ const emailHtml = (e) => esc(e || "").replace(/([@.])/g, "<wbr>$1").replace(/-/g
   const sL = (v, val) => { const o = v && typeof v === "object" && !Array.isArray(v) ? { ...v } : { ar: v ?? "" }; if (val === "" || (Array.isArray(val) && !val.length)) delete o[CL]; else o[CL] = val; return o; };
   const langbar = (redraw) => { const el = document.createElement("div"); el.className = "langbar"; el.innerHTML = `<span class="small muted">لغة المحتوى:</span>${[["ar", "العربية"], ["en", "English"], ["de", "Deutsch"]].map(([k, n]) => `<button data-cl="${k}" class="${CL === k ? "on" : ""}">${n}</button>`).join("")}`; el.onclick = (e) => { const b = e.target.closest("[data-cl]"); if (b) { redraw(true); CL = b.dataset.cl; redraw(); } }; return el; };
   const V = $("#view");
+      const SECN = { gram: "القواعد", read: "القراءة", hear: "الاستماع", write: "الكتابة", speak: "الكلام", watch: "الفيديوهات", fun: "الترفيه", prep: "تدريب الامتحانات", beruf: "Ausbildung والشغل", interview: "محاكي الإنترفيو", hire: "Train to Hire (كورس الكول سنتر B1→C1)" };
+  const planName = p => (typeof p.name === "string" ? p.name : p.name?.ar || p.name?.en) || p.id;
+  const notes = {gram:"شرح القواعد وتطبيقاتها",read:"نصوص المستوى وأسئلة الفهم",hear:"تسجيلات وتمارين فهم المسموع",write:"موضوعات وتدريبات الكتابة",speak:"تدريب النطق والمحادثة",watch:"فيديوهات المستوى",fun:"أنشطة الترفيه التعليمية، غير ألعاب Arcade",prep:"نماذج تدريبية، غير الامتحان النهائي",beruf:"اللغة المهنية والتقديم للعمل",interview:"تدريب المقابلات، الصوت الذكي حسب توافر الخدمة",hire:"مسار خدمة العملاء المتخصص"};
+  const planMeta = e => [e.pick ? "مستوى واحد من " + e.pick.join(" / ") : e.levels.join(" + ") || "المستويات باختيار الإدارة", e.months+" شهر", e.sessions+" جلسة", e.trainer ? "يشمل متابعة مدرّب" : "بدون متابعة مدرّب تلقائية"].join(" · ");
+
   async function exportXlsx(L) {
     const st = { new: "جديد", contacted: "اتكلمنا معاه", won: "اشترك", lost: "مش مهتم" };
     const rows = L.map((l) => { const sc = l.scores || {}, f = l.final || {}, p = f.points || {};
@@ -168,7 +175,7 @@ const emailHtml = (e) => esc(e || "").replace(/([@.])/g, "<wbr>$1").replace(/-/g
       const k = (n, t) => `<div class="kpi"><b>${n}</b>${t}</div>`;
       const RC = { bad: ["#FFF5F6", "#F5C2C9", "⛔"], warn: ["#FFF9E6", "#F2D98A", "⚠️"], info: ["#F3F5FB", "#DCE1EE", "ℹ️"], ok: ["#F1FBF5", "#9ED9B8", "✅"] };
       const ready = (o.ready || []).map((r) => { const c = RC[r.level] || RC.info; return `<div style="background:${c[0]};border:1px solid ${c[1]};border-radius:12px;padding:10px 14px;margin-bottom:8px">${c[2]} ${esc(r.text)}</div>`; }).join("");
-      V.innerHTML = `<h2>نظرة عامة</h2><div id="capBox"><h3 style="margin:6px 0 10px">سعة المنصة النهارده</h3><p class="small muted">بيتحمّل…</p></div><div id="ceBox"></div>${ready ? `<h3 style="margin:16px 0 10px">جاهزية البيع</h3>${ready}` : ""}<div class="kpis">${k(o.leads_total, "عملوا الاختبار")}${k(o.leads_24h, "آخر 24 ساعة")}${k(o.leads_7d, "آخر 7 أيام")}${k(o.leads_new, "لسه ما اتكلمناش معاهم")}${k(o.won, "اشتركوا ✓")}${k(o.trials_active, "فصل مجاني شغال دلوقتي")}${k(o.questions_new, "أسئلة جديدة")}${k(o.bookings_next, "مكالمات جاية")}${k(o.ai_today, "طلبات AI النهارده")}${k(o.students_active, "طلاب شغالين")}${k(o.students_pending, "حسابات مستنية تفعيل")}${k(o.queue, "واجبات مستنية تصحيح")}${k(o.unread, "رسايل طلاب جديدة")}${k(o.certs, "شهادات اتصدرت")}</div>
+      V.innerHTML = `<h2>نظرة عامة</h2><section class="card" id="activityToday"><b>مسار تحديد المستوى اليوم · UTC</b><div class="kpis">${k(o.activity.visits,"زيارات المنصة")}${k(o.activity.started,"بدأوا الاختبار")}${k(o.activity.finished,"وصلوا للنهاية")}${k(o.activity.sent,"أرسلوا النتيجة")}</div><p class="small muted">الزيارات تقديرية لكل تبويب والأرقام تعدّ المحاولات، وقد يكرّر الشخص الاختبار. بيانات من أرسلوا النتيجة في «اختبار المستوى». طلبات التواصل الاختيارية في «الأسئلة».</p></section><div id="capBox"><h3 style="margin:6px 0 10px">سعة المنصة النهارده</h3><p class="small muted">بيتحمّل…</p></div><div id="ceBox"></div>${ready ? `<h3 style="margin:16px 0 10px">جاهزية البيع</h3>${ready}` : ""}<div class="kpis">${k(o.leads_total, "عملوا الاختبار")}${k(o.leads_24h, "آخر 24 ساعة")}${k(o.leads_7d, "آخر 7 أيام")}${k(o.leads_new, "لسه ما اتكلمناش معاهم")}${k(o.won, "اشتركوا ✓")}${k(o.trials_active, "فصل مجاني شغال دلوقتي")}${k(o.questions_new, "أسئلة جديدة")}${k(o.bookings_next, "مكالمات جاية")}${k(o.ai_today, "طلبات AI النهارده")}${k(o.students_active, "طلاب شغالين")}${k(o.students_pending, "حسابات مستنية تفعيل")}${k(o.queue, "واجبات مستنية تصحيح")}${k(o.unread, "رسايل طلاب جديدة")}${k(o.certs, "شهادات اتصدرت")}</div>
         <h3 style="margin-top:24px">المستويات</h3><div class="kpis">${(o.levels || []).map((l) => k(`<span class="de">${esc(l.level || "؟")}</span>`, l.n + " شخص")).join("") || "<p class='muted'>لسه مفيش.</p>"}</div>
         <h3 style="margin-top:24px">الأهداف</h3><div class="kpis">${(o.goals || []).map((g) => k(g.n, esc(g.goal || "—"))).join("")}</div>
         <p class="muted" style="margin-top:24px">المدرّب الذكي: <span class="ok-dot ${o.ai_ready.groq ? "on" : ""}"></span>Groq (${o.ai_ready.groq}) · <span class="ok-dot ${o.ai_ready.openrouter ? "on" : ""}"></span>OpenRouter (${o.ai_ready.openrouter}) · <span class="ok-dot ${o.ai_ready.gemini ? "on" : ""}"></span>Gemini (${o.ai_ready.gemini}) ${o.ai_ready.mock ? "· (وضع تجربة)" : ""}</p>`;
@@ -255,12 +262,51 @@ const emailHtml = (e) => esc(e || "").replace(/([@.])/g, "<wbr>$1").replace(/-/g
         if (t.id === "saveB") { read(); await api("settings", { method: "PUT", body: { builder: Bd } }); $("#bm").textContent = "اتحفظ ✓"; } };
     },
     async settings() {
-      const [S, PKS] = await Promise.all([api("settings"), api("packages").catch(() => [])]);
+      const [S, PKS] = await Promise.all([api("settings"), api("packages")]);
       // sections × (free taster + every package): which part of the student app each account opens (server: plan_access)
-      const SECN = { gram: "القواعد", read: "القراءة", hear: "الاستماع", write: "الكتابة", speak: "الكلام", watch: "الفيديوهات", fun: "الترفيه", prep: "تدريب الامتحانات", beruf: "Ausbildung والشغل", interview: "محاكي الإنترفيو", hire: "Train to Hire (كورس الكول سنتر B1→C1)" };
-      const pkgList = (Array.isArray(PKS) ? PKS : PKS.packages || []).map((p) => ({ id: String(p.id).toLowerCase(), n: (p.name && (p.name.ar || p.name.en || p.name)) || p.id }));
-      const PA = () => ((S.plan_access || {}).sections) || {};
+
+      const pkgList = (Array.isArray(PKS) ? PKS : PKS.packages || []).map((p) => ({ id: String(p.id).toLowerCase(), ent:p.ent, n: (p.name && (p.name.ar || p.name.en || p.name)) || p.id }));
+
       const DEFPA = { gram: { trial: true, pkgs: "*" }, read: { trial: true, pkgs: "*" }, hear: { trial: true, pkgs: "*" }, write: { trial: true, pkgs: "*" }, speak: { trial: true, pkgs: "*" }, watch: { trial: true, pkgs: "*" }, fun: { trial: true, pkgs: "*" }, prep: { trial: true, pkgs: "*" }, beruf: { trial: false, pkgs: "*" }, interview: { trial: false, pkgs: ["pro", "ziel", "komplett", "private"] }, hire: { trial: false, pkgs: ["hire"] } };
+      if (!pkgList.length) return notify("تعذّر تحميل الباقات. أعد فتح الإعدادات.");
+      const rules = Object.fromEntries(Object.keys(SECN).map(k => [k,{...DEFPA[k], ...S.plan_access?.sections?.[k]}]));
+      S.plan_access = {sections:rules};
+      let chosen = pkgList.find(p=>p.id==="pro")?.id || pkgList[0].id;
+      const renderAccess = () => {
+        const trial = chosen === "@trial", plan = pkgList.find(p=>p.id===chosen);
+        const has = k => trial ? rules[k].trial : rules[k].pkgs === "*" || rules[k].pkgs.includes(chosen);
+        $("#paInfo").textContent = trial ? "عينة A1.1 فقط" : planMeta(plan.ent);
+        $("#paExtra").hidden=trial;
+        if (!trial) {
+          const tier=$("#paTier"), ar=S.arcade || {};
+          tier.value=ar.plan_tier?.[chosen] || ar.default_tier || "entry";
+          const describe=()=>{
+            const idx=["entry","middle","top"].indexOf(tier.value);
+            const games=ar.tiers?.[tier.value]?.games || [];
+            const names={last60:"Last 60",lieordie:"Lie or Die",germanlife:"German Life"};
+            const open=$("#arE").checked && $("#arAll").checked;
+            $("#paGames").textContent=(open ? "بعد إكمال مهمة اليوم" : "مقفولة للطلاب حاليًا")+" · "+games.map(g=>names[g]||g).join(" + ")+" · "+$("#arT"+(idx+1)).value+" جلسة يوميًا";
+            $("#paRead").textContent="القراءة اليومية: "+(S.reading?.enabled===false?"معطّلة من إعدادات النشر":has("read")?"متاحة مع النقاط":"مغلقة لهذه الباقة");
+          };
+          tier.onchange=()=>{S.arcade={...ar,plan_tier:{...ar.plan_tier,[chosen]:tier.value}};describe();$("#sm").textContent="تعديلات لم تُحفظ";};
+          for(const id of ["arE","arAll","arT1","arT2","arT3"]) $("#"+id).oninput=describe;
+          describe();
+        }
+        $("#paCount").textContent = Object.keys(SECN).filter(has).length + " / " + Object.keys(SECN).length;
+        $("#paGrid").innerHTML = Object.entries(SECN).map(([k,n])=>`<label><input type="checkbox" data-sec="${k}" ${has(k)?"checked":""}><span><b>${n}</b><small>${notes[k]}</small></span></label>`).join("");
+        $("#paGrid").onchange = e => {
+          const k=e.target.dataset.sec, r=rules[k], yes=e.target.checked;
+          if(trial) r.trial=yes;
+          else {
+            const ids = new Set(r.pkgs==="*" ? [...pkgList.map(p=>p.id),"hire"] : r.pkgs);
+            if(yes) ids.add(chosen); else ids.delete(chosen);
+            r.pkgs=Array.from(ids);
+          }
+          if(k==="read") renderAccess();
+          $("#paCount").textContent=Object.keys(SECN).filter(has).length+" / "+Object.keys(SECN).length;
+          $("#sm").textContent="تعديلات لم تُحفظ";
+        };
+      };
       const phRow = (p = {}) => `<div class="row2 phr" style="grid-template-columns:1fr 2fr auto auto;align-items:center"><input class="f" placeholder="الوصف" value="${esc(p.label || "")}"><input class="f de" placeholder="01xxxxxxxxx" value="${esc(p.number || "")}"><label class="small"><input type="checkbox"${p.whatsapp ? " checked" : ""}> واتساب</label><button class="btn soft sm" data-rmph>×</button></div>`;
       const ph = (k, t) => `<div class="card" style="margin-bottom:12px"><b>${t}</b><div id="ph_${k}">${(S.phones[k] || []).map(phRow).join("")}</div><button class="btn soft sm" data-addph="${k}">+ رقم</button></div>`;
       const toLocal = (iso) => iso ? new Date(new Date(iso).getTime() + 2 * 3600e3).toISOString().slice(0, 16) : "";
@@ -280,14 +326,17 @@ const emailHtml = (e) => esc(e || "").replace(/([@.])/g, "<wbr>$1").replace(/-/g
         const te = $("#te").value.split("\n").map((l) => l.split("|").map((x) => x.trim())).filter((x) => x[2]); S.testimonials = te.map(([name, meta, text], i) => ({ name, meta: sL((S.testimonials[i] || {}).meta, meta), text: sL((S.testimonials[i] || {}).text, text) }));
         S.trial = { ...(S.trial || {}), hours: +$("#trH").value || 24 };
         S.access = { enforce_end: $("#acE").checked, grace_days: Math.max(0, +$("#acG").value || 0) };
-        const ar = S.arcade || {}, n = (id, d, lo, hi) => Math.min(hi, Math.max(lo, Math.round(+$(id).value || d)));
-        { const sec = {}; for (const k of Object.keys(SECN)) { const all = $(`#pa_${k}_all`); const pk = pkgList.filter((p) => ($(`#pa_${k}_${p.id}`) || {}).checked).map((p) => p.id);
-            sec[k] = { trial: !!($(`#pa_${k}_trial`) || {}).checked, pkgs: all && all.checked ? "*" : pk }; } S.plan_access = { sections: sec }; }
+        const ar = S.arcade || {}, n = (id, d, lo, hi) => Math.min(hi, Math.max(lo, Math.round($(id).value === "" ? d : +$(id).value)));
         S.arcade = { ...ar, enabled: $("#arE").checked, staff_only: !$("#arAll").checked, mission_goal: n("#arM", 3, 1, 20), demo: { ...(ar.demo || {}), hours: n("#arH", 24, 1, 72) },
           tiers: { entry: { ...((ar.tiers || {}).entry || {}), daily: n("#arT1", 2, 0, 20) }, middle: { ...((ar.tiers || {}).middle || {}), daily: n("#arT2", 2, 0, 20) }, top: { ...((ar.tiers || {}).top || {}), daily: n("#arT3", 3, 0, 20) } } };
       };
       const draw = (justRead) => { if (justRead) return read(); const f = S.flash || {};
-        V.innerHTML = `<h2>نصوص وإعدادات الموقع</h2><div id="lb"></div>
+        V.innerHTML = `<h2>إعدادات المنصة</h2>
+        <div class="card" id="paCard"><header><div><b>صلاحيات الباقات</b><p class="small">اختار الباقة وحدد الأقسام المتاحة لكل المشتركين فيها. لتفعيل طالب بعينه افتح «الطلاب» ثم «تفعيل».</p></div><strong id="paCount"></strong></header>
+        <label class="f" for="paPlan">الباقة أو التجربة</label><select class="f" id="paPlan">${pkgList.map(p=>`<option value="${esc(p.id)}">${esc(p.n)}</option>`).join("")}<option value="@trial">التجربة المجانية</option></select>
+        <p id="paInfo"></p><div id="paGrid"></div><div id="paExtra"><p id="paRead"></p>
+        <label class="f" for="paTier">ألعاب الباقة</label><select id="paTier" class="f"><option value="entry">أساسي</option><option value="middle">متوسط</option><option value="top">متقدم</option></select><p id="paGames" class="small"></p></div><p class="muted small">إلغاء قسم مشترك يحصره في باقي الباقات الحالية. الألعاب لها حدود منفصلة بالأسفل، والقراءة اليومية لها إعدادات نشر مستقلة. تغيير الأقسام لا يغيّر مدة الاشتراكات الحالية أو رصيد الجلسات.</p></div>
+        <h3>المحتوى وبيانات التواصل</h3><div id="lb"></div>
         <div class="card" style="margin-bottom:12px"><b>🔥 العرض / الفلاش سيل</b><div class="row2"><label><input type="checkbox" id="fA"${f.active ? " checked" : ""}> العرض شغال (شريط فوق + عدّاد)</label><div></div><div><label class="f">اسم العرض</label><input class="f" id="fL" value="${esc(gL(f.label))}"></div><div><label class="f">جملة تحت العرض</label><input class="f" id="fN" value="${esc(gL(f.note))}"></div><div><label class="f">ينتهي (توقيت القاهرة) – فاضي = من غير عدّاد</label><input class="f" type="datetime-local" id="fE" value="${toLocal(f.ends_at)}"></div><div><label class="f">العملة</label><input class="f" id="cur" value="${esc(gL(S.currency))}"></div></div></div>
         <div class="card" style="margin-bottom:12px"><b>🚨 إيميل التنبيهات</b><p class="small muted mt0">لما أي حد من حدود المنصة يوصل 80% بيوصلك إيميل هنا (مرة في اليوم لكل بند).</p><input class="f de" id="alE" type="email" value="${esc((S.alerts || {}).email || "")}" placeholder="you@example.com"></div><div class="card" style="margin-bottom:12px"><b>📚 رابط تطبيق الكتب</b><p class="small muted mt0">اللي بيفتح لما الطالب يدوس «افتح كتبي». لو ربطت books.dabeideutsch.com حطه هنا.</p><input class="f de" id="lkB" value="${esc((S.links || {}).books || "")}" placeholder="https://books.dabeideutsch.com/"></div><div class="card" style="margin-bottom:12px"><b>📣 صفحات السوشيال ميديا</b><p class="small muted mt0">اللينكات دي بتظهر في آخر كل صفحة في الموقع («تابعنا»). سيب الخانة فاضية لو مفيش صفحة.</p>${[["facebook","فيسبوك","https://www.facebook.com/dabeideutsch"],["instagram","إنستجرام","https://www.instagram.com/dabeideutsch"],["tiktok","تيك توك","https://www.tiktok.com/@dabeideutsch"],["youtube","يوتيوب","https://www.youtube.com/@dabeideutsch"]].map(([k, n, ph]) => `<label class="small">${n}<input class="f de" id="sc_${k}" value="${esc((S.links || {})[k] || "")}" placeholder="${ph}"></label>`).join("")}</div>${ph("sales", "💳 أرقام المبيعات (زرار الاشتراك بيفتح أول رقم عليه واتساب)")}${ph("support", "🛠️ الدعم الفني")}${ph("trainer", "🧑‍🏫 الترينر")}
         <div class="card" style="margin-bottom:12px"><b>💬 رسايل الواتساب</b><label class="f">رسالة الاشتراك ({package} {price} {name} {level})</label><textarea class="f" rows="3" id="waB">${esc(gL(S.wa_buy))}</textarea><label class="f">رسالة السؤال العام</label><input class="f" id="waA" value="${esc(gL(S.wa_ask))}"></div>
@@ -298,26 +347,38 @@ const emailHtml = (e) => esc(e || "").replace(/([@.])/g, "<wbr>$1").replace(/-/g
         <div class="card" style="margin-bottom:12px"><b id="teL">⭐ آراء الطلاب</b><p class="muted small mt0" id="teH">كل رأي في سطر: الاسم | الوصف | الرأي (آراء حقيقية بس)</p><textarea class="f" rows="5" id="te" aria-labelledby="teL" aria-describedby="teH">${esc((S.testimonials || []).map((x) => `${x.name} | ${gL(x.meta)} | ${gL(x.text)}`).join("\n"))}</textarea></div>
         <div class="card" style="margin-bottom:12px"><b>🎁 الفصل المجاني</b><label class="f">مدته (ساعات) بعد اختبار المستوى</label><input class="f" type="number" id="trH" value="${(S.trial || {}).hours || 24}" style="max-width:140px"><p class="muted small">التجربة المجانية: عينة A1.1 بس (الكتاب الأول + دروسه في التطبيق). رقم الموبايل ياخدها مرة واحدة بس.</p></div>
         <div class="card" style="margin-bottom:12px"><b>⏳ انتهاء الاشتراك</b><label class="f" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="acE" ${(S.access || {}).enforce_end === false ? "" : "checked"}> اقفل المحتوى المدفوع لما مدة الاشتراك تخلص</label><label class="f">أيام سماح بعد تاريخ النهاية</label><input class="f" type="number" min="0" id="acG" value="${(S.access || {}).grace_days ?? 7}" style="max-width:140px"><p class="muted small">مفيش حاجة بتتمسح: الطالب بيفضل حسابه وتقدمه وواجباته، وبيشوف رسالة «اشتراكك خلص – جدّد». لما تفعّل له باقة جديدة كل حاجة بترجع.</p></div>
-        ${(() => { const P = PA(), on = (k, f) => (P[k] ? f(P[k]) : DEFPA[k] ? f(DEFPA[k]) : false);
-          return `<div class="card" style="margin-bottom:12px" id="paCard"><b>🔐 الأقسام حسب الباقة</b>
-          <p class="small muted mt0">علّم اللي يتفتح في كل قسم. «التجربة المجانية» = العينة البسيطة من A1.1 بس، والباقي بيظهر بقفل 🔒 عشان الطالب يشوف إنه موجود. «كل الباقات المدفوعة» بيشمل أي باقة. القسم المقفول بيظهر بقفل وبيعرض الباقات، والسيرفر نفسه بيرفض المحتوى (مش بس الشكل). التغيير بيطبّق خلال دقيقة.</p>
-          <div style="overflow-x:auto"><table class="tb" style="min-width:560px"><thead><tr><th>القسم</th><th>التجربة المجانية</th><th>كل الباقات المدفوعة</th>${pkgList.map((p) => `<th class="small">${esc(String(p.n))}</th>`).join("")}</tr></thead><tbody>
-          ${Object.entries(SECN).map(([k, n]) => `<tr><td>${n}</td><td><input type="checkbox" id="pa_${k}_trial" aria-label="${n} – التجربة المجانية" ${on(k, (o) => o.trial) ? "checked" : ""}></td><td><input type="checkbox" id="pa_${k}_all" aria-label="${n} – كل الباقات" ${on(k, (o) => o.pkgs === "*") ? "checked" : ""}></td>${pkgList.map((p) => `<td><input type="checkbox" id="pa_${k}_${p.id}" aria-label="${n} – ${esc(String(p.n))}" ${on(k, (o) => o.pkgs === "*" || (o.pkgs || []).includes(p.id)) ? "checked" : ""}></td>`).join("")}</tr>`).join("")}
-          </tbody></table></div><p class="small muted">لو «كل الباقات المدفوعة» متعلّم، الباقات لوحدها مش بتفرق. شيله عشان تختار باقات معيّنة.</p></div>`; })()}
         ${(() => { const a = S.arcade || {}, t = a.tiers || {}; return `<div class="card" style="margin-bottom:12px"><b>🎮 الألعاب (Dabei Arcade)</b>
           <p class="small muted mt0">مقفولة للطلاب لحد ما تفتحها. أول ما تتفتح بتبقى للفريق بس (حساب المعاينة) لحد ما تختار «لكل الطلاب». الطالب لازم يخلّص مهمة التعلّم اليومية الأول، وبعدها ياخد عدد الجلسات بتاعة باقته في اليوم. غير المشتركين ليهم تجربة واحدة 24 ساعة للفصل الأول.</p>
           <label class="f" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="arE" ${a.enabled ? "checked" : ""}> الألعاب شغالة</label>
           <label class="f" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="arAll" ${a.enabled && a.staff_only === false ? "checked" : ""}> لكل الطلاب (مش للفريق بس)</label>
           <div class="row2"><div><label class="f">مهمة اليوم: عدد الأنشطة قبل اللعب</label><input class="f" type="number" min="1" max="20" id="arM" value="${a.mission_goal || 3}" style="max-width:140px"></div><div><label class="f">مدة التجربة المجانية (ساعات)</label><input class="f" type="number" min="1" max="72" id="arH" value="${(a.demo || {}).hours || 24}" style="max-width:140px"></div></div>
-          <div class="row2"><div><label class="f">جلسات في اليوم – باقات المستويات وتحضير الامتحان</label><input class="f" type="number" min="0" max="20" id="arT1" value="${(t.entry || {}).daily ?? 2}" style="max-width:140px"></div><div><label class="f">جلسات في اليوم – Pro</label><input class="f" type="number" min="0" max="20" id="arT2" value="${(t.middle || {}).daily ?? 2}" style="max-width:140px"></div></div>
-          <label class="f">جلسات في اليوم – Ziel / Komplett</label><input class="f" type="number" min="0" max="20" id="arT3" value="${(t.top || {}).daily ?? 3}" style="max-width:140px">
+          <div class="row2"><div><label class="f">جلسات في اليوم – أساسي</label><input class="f" type="number" min="0" max="20" id="arT1" value="${(t.entry || {}).daily ?? 2}" style="max-width:140px"></div><div><label class="f">جلسات في اليوم – متوسط</label><input class="f" type="number" min="0" max="20" id="arT2" value="${(t.middle || {}).daily ?? 2}" style="max-width:140px"></div></div>
+          <label class="f">جلسات في اليوم – متقدم</label><input class="f" type="number" min="0" max="20" id="arT3" value="${(t.top || {}).daily ?? 3}" style="max-width:140px">
           <p class="small muted">جرّبها الأول من «عرض المنصة» ← <a href="/arcade/" target="_blank" rel="noopener">/arcade/</a></p></div>`; })()}
-        <div class="save"><button class="btn gold" id="saveS">حفظ الإعدادات</button><span class="msg ok" id="sm"></span></div>`; $("#lb").replaceWith(langbar(draw)); };
+        <div class="save"><button class="btn gold" id="saveS">حفظ الإعدادات</button><span class="msg ok" role="status" id="sm"></span></div>`; $("#lb").replaceWith(langbar(draw));
+        $("#paPlan").value=chosen; $("#paPlan").onchange=e=>{chosen=e.target.value;renderAccess();}; renderAccess(); };
+      // Compare the form to its own initial rendering. A plan edit must not rewrite
+      // translations, sales numbers, or settings edited elsewhere.
+      const snapshot = () => {
+        read();
+        const keys = ["phones","currency","wa_buy","wa_ask","flash","hero","stats","jobs","travel","faqs","testimonials","trial","links","alerts","access","arcade","plan_access"];
+        return Object.fromEntries(keys.map(k=>[k,JSON.stringify(S[k])]));
+      };
       draw();
+      let baseline=snapshot();
       V.onclick = async (e) => { const t = e.target;
         if (t.dataset.addph) $("#ph_" + t.dataset.addph).insertAdjacentHTML("beforeend", phRow());
         if (t.hasAttribute("data-rmph")) t.closest(".phr").remove();
-        if (t.id === "saveS") { read(); const { phones, currency, wa_buy, wa_ask, flash, hero, stats, jobs, travel, faqs, testimonials, trial, links, alerts, access, arcade, plan_access } = S; await api("settings", { method: "PUT", body: { phones, currency, wa_buy, wa_ask, flash, hero, stats, jobs, travel, faqs, testimonials, trial, links, alerts, access, arcade, plan_access } }); $("#sm").textContent = "اتحفظ ✓ (بيظهر خلال دقيقة)"; } };
+        if (t.id === "saveS") {
+          t.disabled=true;
+          try {
+            const current=snapshot(), changed=Object.keys(current).filter(k=>current[k]!==baseline[k]);
+            const saved = !changed.length ? {ok:true} : await api("settings", { method:"PUT", body:Object.fromEntries(changed.map(k=>[k,S[k]])) });
+            if (saved.ok) baseline=current;
+            if ($("#sm")) $("#sm").textContent=saved.ok ? "تم حفظ الإعدادات ✓" : saved.error || "تعذّر الحفظ";
+          } finally { t.disabled=false; }
+        }
+      };
     },
     async ai() {
       const [S, o] = await Promise.all([api("settings"), api("overview")]); const A = S.ai;
@@ -433,12 +494,12 @@ const emailHtml = (e) => esc(e || "").replace(/([@.])/g, "<wbr>$1").replace(/-/g
       window.exportStudents = async (from, to) => {
         const r = await api(`students/export?from=${encodeURIComponent(from || "")}&to=${encodeURIComponent(to || "")}`); if (!r.ok) return notify("✗ " + (r.error || "فشل"), false);
         const L = (u) => { try { return u.learn ? JSON.parse(u.learn) : {}; } catch { return {}; } }, d10 = (x) => (x ? String(x).slice(0, 10) : "");
-        const H = ["الاسم", "الإيميل", "الموبايل", "البلد / المدينة", "تاريخ التسجيل", "آخر دخول", "حالة الحساب", "حساب تجربة؟", "نتيجة اختبار المستوى", "التجربة المجانية", "استخدم المنصة؟", "أيام نشاط (آخر يوم)", "نصوص قراءة", "اختبارات (متوسط)", "كتابة", "استماع", "كلام", "قواعد", "كلمات محفوظة", "كتب اتفتحت", "واجبات (اتصححت)", "امتحانات (أعلى درجة)", "الباقة", "المستويات", "الاشتراك من", "الاشتراك لحد", "آخر طلب دفع", "إجمالي المدفوع المؤكد", "ملاحظات"];
+        const H = ["الاسم", "الإيميل", "الموبايل", "البلد / المدينة", "تاريخ التسجيل", "آخر دخول", "حالة الحساب", "حساب تجربة؟", "نتيجة اختبار المستوى", "التجربة المجانية", "استخدم المنصة؟", "أيام نشاط (آخر يوم)", "نصوص قراءة", "اختبارات (متوسط)", "كتابة", "استماع", "كلام", "قواعد", "كلمات محفوظة", "كتب اتفتحت", "واجبات (اتصححت)", "امتحانات (أعلى درجة)", "الباقة", "المستويات", "الاشتراك من", "الاشتراك لحد", "آخر طلب دفع", "المدفوع EGP", "المدفوع USD", "ملاحظات"];
         const rows = r.rows.map((u) => { const l = L(u), lo = (u.last_order || "").split("|"), used = (l.read || 0) + (l.tests || 0) + (l.write || 0) + (l.hear || 0) + (l.speak || 0) + (l.gram || 0) + (u.hw || 0) + (u.books_used || 0) > 0;
           const trial = u.trial_until ? (Date.parse(u.trial_until) > Date.now() ? "شغالة لحد " : "خلصت ") + d10(u.trial_until) : "ماستخدمهاش";
           return [[u.first_name, u.last_name].filter(Boolean).join(" ") || u.name, u.email || "", u.phone || "", [u.country, u.city].filter(Boolean).join(" / "), d10(u.created), d10(u.last_seen), u.status, u.is_test ? "نعم" : u.looks_test ? "غالبًا" : "", u.placement || "", trial, used ? "نعم" : "لأ",
             l.last ? `${l.streak || 0} متتالي (${l.last})` : "", l.read || 0, l.tests ? `${l.tests} (${l.avg}%)` : 0, l.write || 0, l.hear || 0, l.speak || 0, l.gram || 0, l.words || 0, u.books_used || 0, `${u.hw || 0} (${u.hw_done || 0})`, u.exams ? `${u.exams} (${u.exam_best ?? ""})` : 0,
-            u.package || "", u.levels ? JSON.parse(u.levels).join(" + ") : "", d10(u.start), d10(u.end), lo[0] ? `${lo[0]} · ${lo[1]} ج.م · ${d10(lo[2])}` : "", u.paid_total || 0, u.note || ""]; });
+            u.package || "", u.levels ? JSON.parse(u.levels).join(" + ") : "", d10(u.start), d10(u.end), lo[0] ? `${lo[0]} · ${lo[1]} ${lo[3] || "EGP"} · ${d10(lo[2])}` : "", u.paid_total || 0, u.paid_usd || 0, u.note || ""]; });
         const blob = xlsxBlob([H, ...rows], "Students");
         const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `dabei-students-${from || "all"}_${to || "all"}.xlsx`; document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
         notify(`✓ اتصدّر ${rows.length} طالب`, true);
@@ -465,13 +526,29 @@ const emailHtml = (e) => esc(e || "").replace(/([@.])/g, "<wbr>$1").replace(/-/g
           <td>${u.levels ? `<b class="de">${JSON.parse(u.levels).join(" → ")}</b><br>الحالي: <b class="de">${esc(u.current_level || "")}</b><br><small>${dt(u.start)} → ${dt(u.end)}</small><br><small>${esc(u.package || "")} · ${u.sessions_total} سيشن</small>` : "—"}</td>
           <td class="small">⭐ ${u.pts} نقطة<br>📝 ${u.subs} واجب<br>${u.levels && u.status === "active" ? `<button type="button" class="btn soft sm" data-course="${u.id}" style="margin:4px 0">📈 تقدّم الكورس</button><div id="crs${u.id}"></div>` : ""}${(() => { let l = null; try { l = u.learn ? JSON.parse(u.learn) : null; } catch {} return l ? `<span title="منطقة التعلّم: قراءة / اختبارات (متوسط) / كتابة / فيديوهات / كلمات">📚 ${l.read} نص · ✅ ${l.tests} اختبار${l.avg != null ? ` (${l.avg}%)` : ""} · ✍️ ${l.write} · 🎬 ${l.fun} · 🔤 ${l.words}${l.hear ? ` · 👂 ${l.hear}` : ""}${l.speak ? ` · 🎙 ${l.speak}` : ""}${l.beruf ? ` · 💼 ${l.beruf}` : ""}${l.dict ? ` · 🎧 ${l.dict}` : ""}${l.streak ? ` · 🔥 ${l.streak} يوم` : ""}</span><br>` : ""; })()}${u.unread ? `💬 ${u.unread} رسالة جديدة<br>` : ""}آخر دخول: ${u.last_seen ? dt(u.last_seen) : "—"}</td>
           <td>${isA ? `<details><summary class="btn soft sm">${u.status === "active" ? "تعديل" : "تفعيل"}</summary><div style="margin-top:8px;min-width:min(260px,100%)">
-            <div class="small">المستويات:</div>${["A1", "A2", "B1", "B2"].map((l) => `<label class="small" style="margin-inline-end:8px"><input type="checkbox" data-lv="${u.id}" value="${l}"${u.levels && JSON.parse(u.levels).includes(l) ? " checked" : ""}> ${l}</label>`).join("")}
-            <div class="row2"><input class="f small" data-pk="${u.id}" placeholder="الباقة" value="${esc(u.package || "")}"><input class="f small" type="number" data-mo="${u.id}" placeholder="شهور" value="3"></div>
-            <div class="row2"><input class="f small" type="number" data-se="${u.id}" placeholder="سيشنز" value="${u.sessions_total || 12}">${tsel(u.trainer_id, u.id)}</div>
+            <label class="f">تفعيل باقة كاملة<select class="f" data-plan="${u.id}"><option value="">اشتراك يدوي / قديم</option>${d.plans.map(p=>`<option value="${esc(p.id)}">${esc(planName(p))}</option>`).join("")}</select></label>
+            <div hidden class="planInfo small" data-info="${u.id}"></div>
+                        <div class="small">المستويات:</div>${["A1", "A2", "B1", "B2"].map((l) => `<label class="small" style="margin-inline-end:8px"><input type="checkbox" data-lv="${u.id}" value="${l}"${u.levels && JSON.parse(u.levels).includes(l) ? " checked" : ""}> ${l}</label>`).join("")}
+            <div class="row2"><label class="small">كود الباقة<input class="f small" data-pk="${u.id}" aria-label="كود الباقة" placeholder="كود الباقة اليدوية" value="${esc(u.package || "")}"></label><label class="small">المدة بالشهور<input class="f small" min="1" type="number" data-mo="${u.id}" aria-label="المدة بالشهور" placeholder="شهور" value="3"></label></div>
+            <div class="row2"><label class="small">عدد الجلسات<input min="0" class="f small" type="number" data-se="${u.id}" aria-label="عدد الجلسات" placeholder="سيشنز" value="${u.sessions_total ?? 12}"></label><label class="small">المدرّب${tsel(u.trainer_id, u.id)}</label></div>
             <button class="btn gold sm" data-enroll="${u.id}">حفظ وتفعيل</button>
             <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap">${u.status === "active" ? `<button class="btn soft sm" data-st="${u.id}" data-v2="paused">إيقاف</button>` : u.status === "paused" ? `<button class="btn soft sm" data-st="${u.id}" data-v2="active">رجوع</button>` : ""}<button class="btn soft sm" data-pw="${u.id}">باسورد جديد</button>${u.current_level ? `<select class="f small" data-cl="${u.id}" style="width:auto">${["A1", "A2", "B1", "B2"].map((l) => `<option${u.current_level === l ? " selected" : ""}>${l}</option>`).join("")}</select>` : ""}</div>
             <textarea class="f small" rows="2" data-note="${u.id}" placeholder="ملاحظة">${esc(u.note || "")}</textarea><button class="btn soft sm" data-savenote="${u.id}">حفظ الملاحظة</button>
             <div style="margin-top:10px;padding-top:8px;border-top:1px dashed var(--line);display:flex;gap:6px;flex-wrap:wrap"><button class="btn soft sm" data-tst="${u.id}" data-v3="${u.is_test ? 0 : 1}">${u.is_test ? "مش حساب تجربة" : "🧪 علّم حساب تجربة"}</button>${u.status === "archived" ? `<button class="btn soft sm" data-rst="${u.id}">↩ استرجاع من الأرشيف</button>` : `<button class="btn soft sm" data-arc="${u.id}">📦 أرشفة</button>`}${ROLE === "admin" ? `<button class="btn sm" style="color:var(--red)" data-del="${u.id}">🗑 حذف نهائي</button>` : ""}</div></div></details>` : canAssign ? tsel(u.trainer_id, u.id) : ""}</td></tr>`).join("") || "<tr><td colspan=5 class='muted'>لسه مفيش طلاب.</td></tr>"}</table>`;
+      for (const sel of $$("[data-plan]")) {
+        const id=sel.dataset.plan, fields=["pk","mo","se"].map(k=>$('[data-'+k+'="'+id+'"]')), levels=$$(`[data-lv="${id}"]`), info=$(`[data-info="${id}"]`);
+        const apply = () => {
+          const p=d.plans.find(x=>x.id===sel.value), ent=p?.ent;
+          fields.forEach((el,i)=>{el.readOnly=!!p; el.value=p?[p.id,ent.months,ent.sessions][i]:el.defaultValue;});
+          levels.forEach(l=>{l.type=ent?.pick?"radio":"checkbox";l.name="lv"+id;
+            l.disabled=!!ent && (ent.pick ? !ent.pick.includes(l.value) : !!ent.levels.length);
+            l.checked=!ent ? l.defaultChecked : ent.pick ? !l.disabled && l.defaultChecked : ent.levels.includes(l.value);});
+          info.hidden=!p;
+          if(p) info.textContent=planMeta(ent)+" • الأقسام المفتوحة: "+Object.entries(d.rules).filter(([k,r])=>r.pkgs==="*"||r.pkgs.includes(p.id.toLowerCase())).map(([k])=>SECN[k]).join("، ")+" • الحفظ يبدأ اشتراكًا جديدًا من اليوم.";
+        };
+        sel.onchange=apply;
+        if(d.plans.some(p=>p.id===fields[0].value)){sel.value=fields[0].value; apply();}
+      }
       let kind = "all"; const filt = () => { const q = $("#flt").value.toLowerCase(); $$("#stT tr[data-q]").forEach((r) => r.classList.toggle("hide", !r.dataset.q.includes(q) || (kind !== "all" && !r.dataset.k.split(" ").includes(kind)))); };
       $("#flt").oninput = filt;
       const act = (id, body) => api("students", { method: "POST", body: { id, ...body } });
@@ -505,7 +582,7 @@ const emailHtml = (e) => esc(e || "").replace(/([@.])/g, "<wbr>$1").replace(/-/g
         if (t.id === "exX") { t.disabled = true; try { await exportStudents($("#exF").value, $("#exT").value); } finally { t.disabled = false; } return; }
         if (t.id === "audB") { const r = await api("audit"); const A = { archive: "أرشفة", restore: "استرجاع", delete: "حذف نهائي", export: "تصدير Excel", perms: "تغيير صلاحيات", mark_test: "علامة تجربة", unmark_test: "شيل علامة التجربة" };
           $("#audBox").innerHTML = `<div class="card" style="margin-bottom:10px"><h3 class="mt0">🧾 سجل العمليات الحساسة</h3><table class="t"><tr><th>الوقت</th><th>مين</th><th>العملية</th><th>على</th><th>تفاصيل</th></tr>${r.rows.map((x) => `<tr><td class="small">${dt(x.created)}</td><td class="small de">${esc(x.actor)}</td><td>${A[x.action] || esc(x.action)}</td><td class="small de">${esc(x.target)}</td><td class="small de" style="max-width:360px;overflow-wrap:anywhere">${esc(x.detail)}</td></tr>`).join("") || "<tr><td colspan=5 class=muted>لسه مفيش.</td></tr>"}</table></div>`; return; }
-        if (t.dataset.enroll) { const r = await act(id, { action: "enroll", levels: $$(`[data-lv="${id}"]:checked`).map((x) => x.value), package: $(`[data-pk="${id}"]`).value, months: +$(`[data-mo="${id}"]`).value, sessions: +$(`[data-se="${id}"]`).value, trainer_id: $(`[data-tr="${id}"]`).value }); if (!r.ok) return notify(r.error || "✗"); notify("اتفعّل ✓" + (r.lic_key ? "\nكود الكتب: " + r.lic_key : ""), true); if (!$(`[data-tr="${id}"]`).value) notify("⚠️ الطالب ده اتفعّل من غير ترينر. لو باقته فيها ترينر أو سيشنز، اختار له ترينر.", false); views.students(); }
+        if (t.dataset.enroll) { const catalog=!!$(`[data-plan="${id}"]`).value; t.disabled=true; const r = await act(id, { action: "enroll", catalog, levels: $$(`[data-lv="${id}"]:checked`).map((x) => x.value), package: $(`[data-pk="${id}"]`).value, months: +$(`[data-mo="${id}"]`).value, sessions: +$(`[data-se="${id}"]`).value, trainer_id: $(`[data-tr="${id}"]`).value }).finally(()=>t.disabled=false); if (!r.ok) return notify(r.error || "✗"); notify("اتفعّل ✓" + (r.lic_key ? "\nكود الكتب: " + r.lic_key : ""), true); if (!$(`[data-tr="${id}"]`).value) notify("⚠️ الطالب ده اتفعّل من غير ترينر. لو باقته فيها ترينر أو سيشنز، اختار له ترينر.", false); views.students(); }
         if (t.dataset.st) { await act(id, { action: "status", status: t.dataset.v2 }); views.students(); }
         if (t.dataset.pw) { const pw = await askText("الباسورد الجديد (8 حروف على الأقل):", "password"); if (pw) { const r = await act(id, { action: "password", password: pw }); notify(r.ok ? "اتغير ✓ ابعته للطالب على واتساب." : r.error); } }
         if (t.dataset.savenote) { await act(id, { action: "note", note: $(`[data-note="${id}"]`).value }); t.textContent = "اتحفظ ✓"; } };
@@ -601,9 +678,9 @@ const emailHtml = (e) => esc(e || "").replace(/([@.])/g, "<wbr>$1").replace(/-/g
       const pkgOf = (o) => (o.items || []).find((i) => i.t === "p");
       const row = (o) => { const st = ST[o.status] || [o.status, "#fff", "#ddd"];
         return `<div class="card" style="margin-bottom:10px;border-color:${st[2]};background:${st[1]}" id="o_${o.id}">
-          <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;align-items:center"><div><b class="de">${o.id}</b> · ${st[0]} · <span class="muted small">${dt(o.created)}</span></div><b style="font-size:20px">${o.total} ج.م</b></div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;align-items:center"><div><b class="de">${o.id}</b> · ${st[0]} · <span class="muted small">${dt(o.created)}</span></div><b style="font-size:20px">${o.total} ${o.currency === "USD" ? "USD" : "ج.م"}</b></div>
           <div class="row2 small" style="margin-top:8px"><div>👤 <b>${esc(o.name || o.uname || "")}</b><br>📱 <span class="de">${esc(o.phone || o.uphone || "")}</span>${o.email || o.uemail ? `<br>✉️ <span class="de">${esc(o.email || o.uemail)}</span>` : ""}<br>💳 ${o.method === "instapay" ? "InstaPay" : o.method === "wallet" ? "محفظة" : "واتساب"}${o.payer_ref ? ` · مرجع: <b class="de">${esc(o.payer_ref)}</b>` : ""}${o.paid_at ? `<br>🧾 الإيصال اترفع ${dt(o.paid_at)}` : ""}</div>
-            <div>${o.items.map((i) => `• ${esc(i.title)} – ${i.price} ج.م`).join("<br>")}<br>${pkgOf(o) ? `<span class="muted">🎓 اشتراك: ${pkgOf(o).manual ? "المستوى بتحدده إنت" : "المستويات: " + (pkgOf(o).levels || []).join(" + ")} · ${pkgOf(o).months} شهر · ${pkgOf(o).sessions} سيشن${pkgOf(o).trainer ? " · ترينر" : ""}</span>` : `<span class="muted">الكتب اللي هتتفتح: ${bandsTxt(o.bands)}</span>`}${o.note ? `<br>📝 ${esc(o.note)}` : ""}${o.admin_note ? `<br><span class="muted">ملاحظة الإدارة: ${esc(o.admin_note)}</span>` : ""}</div></div>
+            <div>${o.items.map((i) => `• ${esc(i.title)} – ${i.price} ${o.currency === "USD" ? "USD" : "ج.م"}`).join("<br>")}<br>${pkgOf(o) ? `<span class="muted">🎓 اشتراك: ${pkgOf(o).manual ? "المستوى بتحدده إنت" : "المستويات: " + (pkgOf(o).levels || []).join(" + ")} · ${pkgOf(o).months} شهر · ${pkgOf(o).sessions} سيشن${pkgOf(o).trainer ? " · ترينر" : ""}</span>` : `<span class="muted">الكتب اللي هتتفتح: ${bandsTxt(o.bands)}</span>`}${o.note ? `<br>📝 ${esc(o.note)}` : ""}${o.admin_note ? `<br><span class="muted">ملاحظة الإدارة: ${esc(o.admin_note)}</span>` : ""}</div></div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">${o.receipt_key ? `<a class="btn sm navy" href="/api/admin/shop/receipt?id=${o.id}" target="_blank" rel="noopener">🧾 عرض الإيصال</a>` : '<span class="muted small" style="align-self:center">مفيش إيصال مرفوع (ممكن يكون بعته على واتساب)</span>'}
             ${["review", "awaiting_payment", "rejected", "info"].includes(o.status) ? (pkgOf(o) ? `<span style="display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap">${["A1", "A2", "B1", "B2"].map((l) => `<label class="small"><input type="checkbox" data-plv="${o.id}" value="${l}" ${(pkgOf(o).levels || []).includes(l) ? "checked" : ""}> ${l}</label>`).join("")}<input class="f" style="width:70px" type="number" min="1" max="24" data-pmo="${o.id}" value="${pkgOf(o).months}" title="شهور"><input class="f" style="width:70px" type="number" min="0" max="200" data-pss="${o.id}" value="${pkgOf(o).sessions}" title="سيشنز"></span><button class="btn sm gold" data-sa="approve" data-id="${o.id}">✓ تأكيد الدفع وتفعيل الاشتراك</button>` : `<button class="btn sm gold" data-sa="approve" data-id="${o.id}">✓ تأكيد الدفع وتفعيل الكتب</button>`) : ""}
             ${["review", "awaiting_payment", "rejected"].includes(o.status) ? `<button class="btn sm" data-sa="info" data-id="${o.id}">🧾 اطلب إيصال/بيانات تانية</button>` : ""}
@@ -620,7 +697,7 @@ const emailHtml = (e) => esc(e || "").replace(/([@.])/g, "<wbr>$1").replace(/-/g
       V.innerHTML = `<h2>🛒 المدفوعات: الاشتراكات وكتب الـ PDF</h2>
         <p class="muted">العميل بيختار كتب أو باقات ← يسجّل دخول ← يعمل الطلب ← يدفع InstaPay ويرفع الإيصال (أو يبعته واتساب ومعاه لينك الطلب) ← إنت تراجع هنا وتدوس «تأكيد الدفع وتفعيل الكتب» ← الكتب تظهر له في <a href="/shop/#mine" target="_blank">/shop</a> للتحميل. الـ PDF بس، مش الكتاب التفاعلي.</p>
         ${warn.map((w) => `<div style="background:#FFF9E6;border:1px solid #F2D98A;border-radius:12px;padding:10px 14px;margin-bottom:8px">${w}</div>`).join("")}
-        <div class="kpis">${k(sum.review?.n || 0, "مستني المراجعة")}${k(sum.awaiting_payment?.n || 0, "مستني الدفع")}${k(sum.approved?.n || 0, "متفعّل")}${k((sum.approved?.t || 0).toLocaleString("ar-EG-u-nu-latn") + " ج.م", "إجمالي المبيعات المؤكدة")}</div>
+        <div class="kpis">${k(sum.review?.n || 0, "مستني المراجعة")}${k(sum.awaiting_payment?.n || 0, "مستني الدفع")}${k(sum.approved?.n || 0, "متفعّل")}${k((sum.approved?.t || 0).toLocaleString("ar-EG-u-nu-latn") + " ج.م • " + (sum.approved?.usd || 0) + " USD", "إجمالي المبيعات المؤكدة")}</div>
         <div class="langbar" style="margin-top:16px">${[["orders", "الطلبات"], ["prices", "الأسعار والباقات"], ["pay", "الدفع والتواصل"]].map(([k2, n]) => `<button data-stab="${k2}" class="${k2 === "orders" ? "on" : ""}">${n}</button>`).join("")}</div>
         <div id="st_orders"><div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">${[["", "الكل"], ["review", "مستني المراجعة"], ["info", "مستني إيصال تاني"], ["awaiting_payment", "مستني الدفع"], ["approved", "متفعّل"], ["rejected", "مرفوض"]].map(([v, n]) => `<button class="btn sm ${v === "" ? "navy" : ""}" data-sf="${v}">${n}</button>`).join("")}${focus ? `<button class="btn sm" data-sf="" >عرض كل الطلبات</button>` : ""}</div>
           <div id="olist">${O.orders.length ? O.orders.map(row).join("") : '<p class="muted">مفيش طلبات لسه.</p>'}</div></div>

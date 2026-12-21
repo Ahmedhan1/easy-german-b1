@@ -36,6 +36,14 @@ window.DD = (() => {
     return [L(c.wa_ask), "", `${lab[0]}: ${String(page).replace(/\s+/g, " ").trim().slice(0, 90)}`, location.origin + location.pathname, lv ? `${lab[1]}: ${lv}` : ""].filter((x, i) => x || i === 1).join("\n").trim();
   };
   const icon = (n, cls = "ic") => `<svg class="${cls}" aria-hidden="true"><use href="/assets/icons.svg#i-${n}"/></svg>`;
+  // One aggregate visit per tab and UTC day. No persistent visitor ID.
+  try {
+    const day = new Date().toISOString().slice(0,10);
+    if (!location.pathname.startsWith("/admin/") && sessionStorage.getItem("dd_visit_day") !== day) {
+      sessionStorage.setItem("dd_visit_day",day);
+      fetch("/api/activity",{method:"POST",headers:{"Content-Type":"application/json"},body:'{"stage":"visit"}',keepalive:true}).catch(()=>{});
+    }
+  } catch {}
   let CFG = null;
   async function config() {
     if (CFG) return CFG;

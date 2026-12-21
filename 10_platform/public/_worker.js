@@ -145,10 +145,20 @@ const PKG_ENT = {
 const pkgEnt = (pk) => { const d = PKG_ENT[pk.id] || { manual: 1, months: 3, sessions: 0 }, o = pk.ent || {};
   const lv = (a) => (Array.isArray(a) ? a.filter((l) => LEVELS.includes(l)) : null);
   return { levels: lv(o.levels) || d.levels || [], pick: lv(o.pick) || d.pick || null, months: Math.max(1, int(o.months, d.months || 3)), sessions: Math.max(0, int(o.sessions, d.sessions || 0)), trainer: o.trainer != null ? !!o.trainer : !!d.trainer, manual: o.manual != null ? !!o.manual : !!d.manual }; };
+// Regional catalogue prices are derived from EGP. Never trust client country, totals or currency.
+/** @param {Request & {cf?: {country?:string}}} req @param {Env} env */
+function market(req, env) {
+  const mock = env.AI_MOCK === "1" && ["localhost","127.0.0.1"].includes(new URL(req.url).hostname);
+  const cc = String(mock ? req.headers.get("X-Test-Market") || "EG" : req.cf?.country || "").toUpperCase();
+  const usd = /^[A-Z]{2}$/.test(cc) && !["EG","XX"].includes(cc);
+  return { code: usd ? "USD" : "EGP", labels: usd ? tri("USD","USD","USD") : null,
+    price: (/** @type {unknown} */ n, id = "") => !usd ? Number(n) : id === "pro" && Number(n) === 2999 ? 75 : Math.round(Number(n) * 2.5) / 100 };
+}
+/** @param {Env} env @returns {Promise<Array<{id:string,name:any,ent:any,active:number,coming_soon?:boolean|number,price_new?:number,price_old?:number,[key:string]:any}>>} */
 async function getPackages(env, all = false) {
   const r = (await env.DB.prepare(`SELECT * FROM packages2 ${all ? "" : "WHERE active = 1"} ORDER BY sort`).all()).results || [];
   if (!r.length) return DEFAULT_PACKAGES.map((p) => ({ ...p, active: 1, ent: pkgEnt(p) }));
-  return r.map((x) => { const d = { ...JSON.parse(x.data), id: x.id, active: x.active }; return { ...d, ent: pkgEnt(d) }; });
+  return r.map((x) => { const d = { ...JSON.parse(String(x.data)), id: x.id, active: x.active }; return { ...d, ent: pkgEnt(d) }; });
 }
 
 // ---------- helpers ----------
@@ -758,6 +768,14 @@ async function api(req, env, ctx, p) {
   if (p.startsWith("/api/shop/")) return shopApi(req, env, p);
   if (p.startsWith("/api/auth/") || p === "/api/me" || p.startsWith("/api/me/") || p === "/api/cert" || p === "/api/placement") return studentApi(req, env, p, ctx);
 
+  // Operational totals only. No event identifiers, test answers, visitor profiles or contact details.
+  if (p === "/api/activity" && Mth === "POST") {
+    const b = await body(req,256);
+    if (!["visit","start","finish"].includes(b?.stage)) return json({ok:false},400);
+    if (await limited(env,"activity:"+ip,120,3600)) return json({ok:false},429);
+    await meter(env,"activity_"+b.stage);
+    return json({ok:true});
+  }
   // errors seen in visitors' browsers (site.js reports them); kept: the last 100
   if (p === "/api/client-error" && Mth === "POST") {
     if (await limited(env, "ce:" + ip, 20, 3600)) return new Response(null, { status: 204 });
@@ -771,14 +789,21 @@ async function api(req, env, ctx, p) {
     return new Response(null, { status: 204 });
   }
   if (p === "/api/config" && Mth === "GET") {
-    const s = await getSettings(env), pub = {};
+    const s = await getSettings(env), pub = /** @type {Record<string,any>} */ ({});
     PUBLIC_KEYS.forEach((k) => (pub[k] = s[k]));
-    pub.packages = await getPackages(env);
+    const region = market(req, env);
+    pub.packages = (await getPackages(env)).map(pk => ({ ...pk, price_new: region.price(pk.price_new, pk.id), price_old: region.price(pk.price_old || 0) }));
+    if (region.labels) {
+      pub.currency = region.labels;
+      const b = pub.builder || {};
+      pub.builder = { ...b, levels: Object.fromEntries(Object.entries(b.levels || {}).map(([k,v]) => [k, region.price(v)])),
+        addons: (b.addons || []).map((/** @type {{price:number}} */ a) => ({ ...a, price: region.price(a.price) })) };
+    }
     pub.turnstile = env.TURNSTILE_SITEKEY || "";
     pub.google = env.GOOGLE_CLIENT_ID || "";
     pub.mail = !!mailProvider(env);
     pub.ai = !!(s.ai.enabled && (await aiReady(env)));
-    return json(pub, 200, { "Cache-Control": "public, max-age=60" });
+    return json(pub, 200, { "Cache-Control": "private, no-store" });
   }
 
   if (p === "/api/trial/status") { const t = await trialPass(env, req); return json({ active: !!t, until: t ? t.exp : null }); }
@@ -926,6 +951,8 @@ async function api(req, env, ctx, p) {
       const q = (sql, ...a) => DB.prepare(sql).bind(...a).first();
       const day = new Date(Date.now() - 864e5).toISOString(), week = new Date(Date.now() - 7 * 864e5).toISOString(), today = new Date().toISOString().slice(0, 10);
       return json({
+        activity: { visits: await meterGet(env,"activity_visit"), started: await meterGet(env,"activity_start"), finished: await meterGet(env,"activity_finish"),
+          sent: (await q("SELECT COUNT(*) n FROM leads WHERE created >= ?1 AND review IN ('pending','released')",today)).n },
         leads_total: (await q("SELECT COUNT(*) n FROM leads")).n, leads_24h: (await q("SELECT COUNT(*) n FROM leads WHERE created > ?1", day)).n,
         leads_7d: (await q("SELECT COUNT(*) n FROM leads WHERE created > ?1", week)).n, leads_new: (await q("SELECT COUNT(*) n FROM leads WHERE status = 'new'")).n,
         won: (await q("SELECT COUNT(DISTINCT e.user_id) n FROM enrollments e JOIN users u ON u.id = e.user_id WHERE e.status = 'active' AND u.role = 'student'")).n, trials_active: (await q("SELECT COUNT(*) n FROM leads WHERE trial_until > ?1", now())).n,
@@ -970,11 +997,11 @@ async function api(req, env, ctx, p) {
       return json({ ok: true, v: cleanVid({ id: m[1], c: j.author_name, t: j.title }) });
     }
     if (p === "/api/admin/settings") {
-      if (Mth === "GET") { const s = await getSettings(env); delete s.admin_hash; return json(s); }
+      if (Mth === "GET") { const s = await getSettings(env); delete s.admin_hash; s.arcade = await arcadeSettings(env); return json(s); }
       if (Mth === "PUT") {
         const b = await body(req, 400000);
-        for (const k of ADMIN_KEYS) if (k in b) await DB.prepare("INSERT INTO settings (key, value) VALUES (?1, ?2) ON CONFLICT(key) DO UPDATE SET value = excluded.value").bind(k, JSON.stringify(b[k])).run();
-        planCache = null;   // the section plan applies at once on this instance (others within a minute)
+        const changes = ADMIN_KEYS.filter(k=>k in b).map(k=>DB.prepare("INSERT INTO settings (key, value) VALUES (?1, ?2) ON CONFLICT(key) DO UPDATE SET value = excluded.value").bind(k, JSON.stringify(b[k])));
+        if (changes.length) await DB.batch(changes);
         return json({ ok: true });
       }
     }
@@ -1224,17 +1251,17 @@ async function graceEnd(env, e) {
 const SECTIONS = ["gram", "read", "hear", "write", "speak", "watch", "fun", "prep", "beruf", "interview", "hire"];
 /** @type {Record<string, string>} */
 const FILE_SEC = { grammar: "gram", reading: "read", listening: "hear", writing: "write", speaking: "speak", videos: "watch", fun: "fun", exams: "prep", beruf: "beruf", interview: "interview", hire: "hire" };
-// the section plan (settings «plan_access» over the default), read at most once a minute per worker instance
+// the section plan (settings «plan_access» over the default), evaluated on the server
 /** @typedef {{ trial: boolean, pkgs: "*" | string[] }} SecRule */
-/** @type {{ t: number, v: Record<string, SecRule> } | null} */
-let planCache = null;
+
+
 /** @param {Env} env @returns {Promise<Record<string, SecRule>>} */
 async function planAccess(env) {
-  if (planCache && planCache.t > Date.now() - 60e3) return planCache.v;
+  // Read the current policy on each request so revocations also apply across isolates.
   const d = /** @type {Record<string, any>} */ (DEFAULT_SETTINGS.plan_access.sections), v = /** @type {Record<string, SecRule>} */ ({});
-  /** @type {Record<string, any>} */ let st = {}; try { const r = await env.DB.prepare("SELECT value FROM settings WHERE key = 'plan_access'").first(); if (r) st = (JSON.parse(String(r.value)) || {}).sections || {}; } catch {}
+  /** @type {Record<string, any>} */ let st = {}; try { const r = await env.DB.prepare("SELECT value FROM settings WHERE key = 'plan_access'").first(); if (r) st = (JSON.parse(String(r.value)) || {}).sections || {}; } catch { throw new Error("Unable to load plan permissions"); }
   for (const k of SECTIONS) { const o = { ...d[k], ...(st[k] || {}) }; v[k] = { trial: !!o.trial, pkgs: o.pkgs === "*" ? "*" : Array.isArray(o.pkgs) ? o.pkgs.map((/** @type {any} */ x) => String(x).toLowerCase()).slice(0, 40) : [] }; }
-  planCache = { t: Date.now(), v }; return v;
+  return v;
 }
 // the sections an account opens: staff/preview all, the trial the taster sections, a paid enrolment those of its package
 /** @param {Env} env @param {"all"|"trial"|"paid"} kind @param {string | null} [pkg] */
@@ -1328,8 +1355,10 @@ async function enrollUser(env, u, b) {
   const DB = env.DB, levels = (b.levels || []).filter((l) => LEVELS.includes(l)); if (!levels.length) return { ok: false, error: "اختار مستوى" };
   if (b.trainer_id && !(await DB.prepare("SELECT id FROM users WHERE id = ?1 AND role = 'trainer' AND status = 'active'").bind(int(b.trainer_id)).first())) return { ok: false, error: "الترينر اللي اخترته موقوف. اختار ترينر شغال." };
   const start = b.start ? new Date(b.start).toISOString() : now(), end = new Date(Date.parse(start) + Math.max(1, int(b.months, 3)) * 30 * 864e5).toISOString();
-  await DB.prepare("UPDATE enrollments SET status = 'ended' WHERE user_id = ?1 AND status = 'active'").bind(u.id).run();
-  await DB.prepare("INSERT INTO enrollments (user_id, created, package, levels, current_level, start, end, sessions_total) VALUES (?1,?2,?3,?4,?5,?6,?7,?8)").bind(u.id, now(), str(b.package, 40), JSON.stringify(levels), levels[0], start, end, int(b.sessions, 12)).run();
+  await DB.batch([
+    DB.prepare("UPDATE enrollments SET status = 'ended' WHERE user_id = ?1 AND status = 'active'").bind(u.id),
+    DB.prepare("INSERT INTO enrollments (user_id, created, package, levels, current_level, start, end, sessions_total) VALUES (?1,?2,?3,?4,?5,?6,?7,?8)").bind(u.id, now(), str(b.package, 40), JSON.stringify(levels), levels[0], start, end, int(b.sessions, 12)),
+  ]);
   let lic = u.lic_key; try { lic = await grantBooks(env, u, levels, end); } catch {}
   const tr = "trainer_id" in b ? (b.trainer_id ? int(b.trainer_id) : null) : u.trainer_id || null;
   await DB.prepare("UPDATE users SET status = 'active', trainer_id = ?2, lic_key = ?3 WHERE id = ?1").bind(u.id, tr, lic).run();
@@ -1657,18 +1686,42 @@ async function readTables(env) {
   RDT = true;
 }
 /** @param {any} s */
-const rdCfg = (s) => ({ enabled: false, who: "enrolled", days: 7, pass: 60, auto: false, daily: false, target: 5, xp: { read: 15, quiz: 20, perfect: 10, day: 10 }, ...((s && s.reading) || {}) });
+const rdCfg = (s) => ({ enabled: true, who: "enrolled", days: 7, pass: 60, auto: false, daily: false, target: 5, ...s?.reading, xp: { read: 15, quiz: 20, perfect: 10, day: 10, ...s?.reading?.xp } });
 /** @param {number} days */
 const rdSince = (days) => new Date(Date.now() - days * 864e5).toISOString();
 // who may read: staff and preview always; students when the module is on and (who = all, or they have an open level)
 /** @param {any} cfg @param {any} E */
-const rdMay = (cfg, E) => !!(E.all || (cfg.enabled && (cfg.who === "all" || (Array.isArray(E.levels) && E.levels.length))));
+const rdMay = (cfg, E) => !!(E.all || (cfg.enabled && (!E.paid || E.sec?.includes("read")) && (cfg.who === "all" || (Array.isArray(E.levels) && E.levels.length))));
 
 // ---- the platform lexicon as a form table: lemma, plural and 3rd-person verb forms → [lemma, article, plural, inf, sep, ar, en]
 /** @type {any} */ let RDLEX = null;
 /** @type {Record<string, string>} */ const UML = { a: "ä", o: "ö", u: "ü", au: "äu", A: "Ä", O: "Ö", U: "Ü", Au: "Äu" };
 /** @param {string} w */
 const umlaut = (w) => w.replace(/(au|a|o|u)(?=[^aouäöü]*$)/i, (m) => UML[m] || m);
+// Original free micro-practice. One row per UTC day across all isolates. It is never represented as reporting.
+/** @param {Env["DB"]} db */
+async function practiceOfDay(db) {
+  const day = Math.floor(Date.now()/864e5), at = today()+"T00:00:00.000Z";
+  const [place, ar, en, service, cost, reason] = [
+    ["Bibliothek","مكتبة","library","Bücher tauschen","ein Buch","einen Tauschtag"],
+    ["Schule","مدرسة","school","Deutsch üben","einen Stift","einen Sprachkurs"],
+    ["Werkstatt","ورشة","workshop","Fahrräder reparieren","ein Fahrrad","einen Reparaturkurs"],
+    ["Musikschule","مدرسة موسيقى","music school","zusammen singen","Wasser","eine Chorprobe"],
+    ["Sporthalle","صالة رياضية","sports hall","Tischtennis spielen","Sportschuhe","ein Turnier"],
+    ["Galerie","معرض فني","gallery","Bilder malen","Papier","einen Malkurs"],
+    ["Küche","مطبخ","kitchen","Suppe kochen","Gemüse","einen Kochkurs"]
+  ][day%7];
+  const hour = 9 + Math.floor(day/7)%9;
+  const paras = [`Die ${place} öffnet heute um ${hour} Uhr. Das Team organisiert ${reason}. Dort kann man ${service}.`,
+    `Der Eintritt ist frei. Bitte bringen Sie ${cost} mit. Um ${hour+2} Uhr ist Schluss.`];
+  const quiz = [[ "Wann geht es los?", hour+" Uhr", (hour+2)+" Uhr", (hour+1)+" Uhr" ],
+    ["Was soll man mitbringen?",cost,"Geld","einen Ausweis"],["Wie lange dauert die Veranstaltung?","Zwei Stunden","Eine Stunde","Drei Stunden"]]
+    .map(([q,correct,x,y],i)=>{const a=(day+i)%3,o=[x,y];o.splice(a,0,correct);return {q,o,a};});
+  const words = [{l:place,g:"die",ar,en},{l:"Eintritt",g:"der",ar:"دخول",en:"admission"},{l:"frei",ar:"مجاني",en:"free"},{l:"heute",ar:"اليوم",en:"today"},{l:"Schluss",g:"der",ar:"النهاية",en:"end"}];
+  const rows=paras.map(t=>rdSplit(t).map(x=>{const i=words.findIndex(w=>w.l===x);return i<0?x:[x,i];}));
+  await db.prepare("INSERT OR IGNORE INTO reading_articles (id,lv,cat,title,summary,paras,words,quiz,src,img,minutes,status,published_at,created,by) VALUES (?1,'A1','Übung',?2,?3,?4,?5,?6,?7,'/assets/study.svg',1,'published',?8,?8,'practice')")
+    .bind(-day,"Heute in der "+place,paras[0],JSON.stringify(rows),JSON.stringify(words),JSON.stringify(quiz),JSON.stringify({name:"Dabei Deutsch · Übung"}),at).run();
+}
 /** @param {Env} env */
 async function rdLexicon(env) {
   if (RDLEX) return RDLEX;
@@ -2047,15 +2100,22 @@ async function studentApi(req, env, p, ctx) {
     /** the article if this student may open it: active, or in their history (opened before); staff also see drafts @param {number} id */
     const rdGet = async (id) => { const a = /** @type {any} */ (await DB.prepare("SELECT * FROM reading_articles WHERE id = ?1").bind(id).first());
       const pr = a ? /** @type {any} */ (await DB.prepare("SELECT * FROM reading_progress WHERE user_id = ?1 AND article_id = ?2").bind(u.id, a.id).first()) : null;
-      const live = !!a && rdActive(a, cfg.days), may = !!a && (E.all || live || (!!pr && ["published", "archived"].includes(a.status)));
+      const live = !!a && rdActive(a, cfg.days) && (a.by !== "practice" || (cfg.practice !== false && a.published_at >= today())), may = !!a && (E.all || live || (!!pr && ["published", "archived"].includes(a.status)));
       return may ? { a, pr, live } : null; };
     if (p === "/api/me/reading" && Mth === "GET") {
       // no cron in Pages: the first visit of the day starts the daily run (one read per visit; the run row is the lock)
+      if (cfg.daily) await rdPipeTables(env);
       if (cfg.daily && ctx && ctx.waitUntil && !(await DB.prepare("SELECT 1 FROM reading_runs WHERE day = ?1").bind(now().slice(0, 10)).first().catch(() => null))) ctx.waitUntil(rdRun(env, false).catch(() => {}));
-      const live = (await DB.prepare("SELECT id, lv, cat, title, summary, img, alt, minutes, published_at, src, status FROM reading_articles WHERE status = 'published' AND published_at > ?1 ORDER BY published_at DESC LIMIT 60").bind(rdSince(cfg.days)).all()).results || [];
+      const loadLive = async () => (await DB.prepare("SELECT id, lv, cat, title, summary, img, alt, minutes, published_at, src, status FROM reading_articles WHERE status = 'published' AND published_at > ?1 AND (COALESCE(by,'') <> 'practice' OR published_at >= ?2) ORDER BY published_at DESC LIMIT 60").bind(rdSince(cfg.days),today()).all()).results || [];
+      let live = await loadLive();
+      // Editorial articles take precedence if a draft was published later in the day.
+      const editorial = live.filter((/** @type {{id:number}} */ a) => a.id > 0);
+      if (editorial.length || cfg.practice === false) live = editorial;
+      if (!live.length && cfg.practice !== false) { await practiceOfDay(DB); live = await loadLive(); }
+      const earned = await DB.prepare("SELECT COALESCE(SUM(pts),0) n FROM xp_events WHERE user_id=?1").bind(u.id).first();
       const mine = (await DB.prepare("SELECT p.article_id, p.opened, p.done, p.best, a.id, a.lv, a.cat, a.title, a.summary, a.img, a.alt, a.minutes, a.published_at, a.src, a.status FROM reading_progress p JOIN reading_articles a ON a.id = p.article_id WHERE p.user_id = ?1 ORDER BY p.opened DESC LIMIT 100").bind(u.id).all()).results || [];
       const PR = new Map(mine.map((/** @type {any} */ r) => [r.article_id, r]));
-      return json({ ok: true, days: cfg.days, xp: cfg.xp, items: live.map((/** @type {any} */ a) => rdCard(a, PR.get(a.id))), history: mine.map((/** @type {any} */ a) => ({ ...rdCard(a, a), expired: !rdActive(a, cfg.days) })), streak: await xpStreak(env, u.id) });
+      return json({ ok: true, days: cfg.days, xp: cfg.xp, earned: earned.n, need: cfg.pass, items: live.map((/** @type {any} */ a) => rdCard(a, PR.get(a.id))), history: mine.map((/** @type {any} */ a) => ({ ...rdCard(a, a), expired: !rdActive(a, cfg.days) })), streak: await xpStreak(env, u.id) });
     }
     if (p === "/api/me/reading/a" && Mth === "GET") {
       const G = await rdGet(int(sp.get("id"))); if (!G) return json({ ok: false, error: "gone" }, 404);
@@ -2069,7 +2129,7 @@ async function studentApi(req, env, p, ctx) {
       const G = await rdGet(int(b.id)); if (!G) return json({ ok: false, error: "gone" }, 404);
       const { a, pr, live } = G, Q = /** @type {any[]} */ (JSON.parse(a.quiz || "[]")), ans = Array.isArray(b.ans) ? b.ans : [];
       if (await limited(env, "rdq:" + u.id + ":" + a.id, 8, 6 * 3600)) return json({ ok: false, error: "tries" }, 429);
-      const right = Q.map((q, i) => String(ans[i] ?? "") === String(q.o[q.a])), n = Q.length, ok = right.filter(Boolean).length;
+      const right = Q.map((q, i) => typeof ans[i] === "string" && ans[i] === q.o[q.a]), n = Q.length, ok = right.filter(Boolean).length;
       const score = n ? Math.floor((ok * 100) / n) : 100, pass = ok * 100 >= cfg.pass * n;
       await DB.prepare("INSERT INTO reading_progress (user_id, article_id, opened, done, best, tries) VALUES (?1,?2,?3,?4,?5,1) ON CONFLICT(user_id, article_id) DO UPDATE SET tries = tries + 1, best = MAX(COALESCE(best, 0), excluded.best), done = COALESCE(done, excluded.done)")
         .bind(u.id, a.id, now(), pass ? now() : null, score).run();
@@ -2877,7 +2937,10 @@ async function staffApi(req, env, p, staff) {
         FROM users u LEFT JOIN enrollments e ON e.id = (SELECT id FROM enrollments WHERE user_id = u.id ORDER BY id DESC LIMIT 1) WHERE u.role = 'student'${mineOnly}${arch} ORDER BY u.id DESC LIMIT 1000`).all()).results;
       const trainers = (await DB.prepare("SELECT id, name, phone, email FROM users WHERE role = 'trainer' AND status = 'active' ORDER BY name").all()).results;
       const P0 = await trainerPerms(env), tr2 = trainers.filter((t) => !(P0[t.id] || []).includes("staff_only"));
-      return json({ students: r.map((x) => { x.looks_test = looksTest(x); delete x.pass; delete x.google_sub; return x; }), trainers: tr2 });
+      return json({ students: r.map((x) => { x.looks_test = looksTest(x); delete x.pass; delete x.google_sub; return x; }), trainers: tr2,
+        plans: staff.can("manage_students") ? (await getPackages(env)).filter(p => !p.coming_soon && p.active !== 0)
+          .map(({id,name,ent}) => ({id,name,ent})) : [],
+        rules: staff.can("manage_students") ? await planAccess(env) : {} });
     }
     if (Mth === "POST") {
       const b = await body(req, 8000);
@@ -2901,7 +2964,19 @@ async function staffApi(req, env, p, staff) {
       if (!staff.can(b.action === "trainer" ? "assign_students" : "manage_students")) return json({ ok: false, error: "العملية دي محتاجة صلاحية من الأدمن." }, 403);
       if (b.action === "enroll" && !staff.can("assign_students") && String(b.trainer_id || "") !== String(u.trainer_id || "")) return json({ ok: false, error: "تغيير الترينر محتاج صلاحية «توزيع الطلاب»." }, 403);
       if (b.action === "enroll") {
-        const r = await enrollUser(env, u, b); return json(r, r.ok ? 200 : 400);
+        if (b.catalog) {
+          const pk = (await getPackages(env)).find(p => p.id === b.package && p.active !== 0 && !p.coming_soon);
+          if (!pk) return json({ok:false,error:"الباقة لم تعد متاحة. حدّث الصفحة."},400);
+          const e = pk.ent;
+          if (e.pick && (!Array.isArray(b.levels) || b.levels.length !== 1 || !e.pick.includes(b.levels[0])))
+            return json({ok:false,error:"اختار مستوى واحد من مستويات الباقة"},400);
+          if (!e.pick && e.levels.length) b.levels = e.levels;
+          b.months = e.months; b.sessions = e.sessions;
+        }
+        if (!Array.isArray(b.levels) || b.levels.some((/** @type {string} */ l) => !LEVELS.includes(l))) return json({ok:false,error:"راجع المستويات"},400);
+        const r = await enrollUser(env, u, b);
+        if (r.ok) await audit(env, staff, "student_enroll", u.id, {package:b.package,levels:r.levels,end:r.end}).catch(()=>{});
+        return json(r, r.ok ? 200 : 400);
       }
       if (b.action === "status") { const st = ["active", "paused", "blocked", "pending"].includes(b.status) ? b.status : "paused"; await DB.prepare("UPDATE users SET status = ?2 WHERE id = ?1").bind(u.id, st).run(); try { await setBooksActive(env, u.lic_key, st === "active"); } catch {} return json({ ok: true }); }
       if (b.action === "trainer") { if (b.trainer_id && !(await DB.prepare("SELECT id FROM users WHERE id = ?1 AND role = 'trainer' AND status = 'active'").bind(int(b.trainer_id)).first())) return json({ ok: false, error: "الترينر ده موقوف أو مش موجود" }, 400);
@@ -2962,8 +3037,9 @@ async function staffApi(req, env, p, staff) {
         (SELECT COUNT(*) FROM submissions WHERE user_id = u.id) hw, (SELECT COUNT(*) FROM submissions WHERE user_id = u.id AND status = 'reviewed') hw_done,
         (SELECT COUNT(*) FROM exams WHERE user_id = u.id) exams, (SELECT MAX(score) FROM exams WHERE user_id = u.id) exam_best,
         (SELECT COUNT(*) FROM book_progress WHERE lic_key = u.lic_key) books_used,
-        (SELECT status || '|' || total || '|' || created FROM shop_orders WHERE user_id = u.id AND status <> 'cancelled' ORDER BY created DESC LIMIT 1) last_order,
-        (SELECT COALESCE(SUM(total),0) FROM shop_orders WHERE user_id = u.id AND status = 'approved') paid_total
+        (SELECT status || '|' || total || '|' || created || '|' || currency FROM shop_orders WHERE user_id = u.id AND status <> 'cancelled' ORDER BY created DESC LIMIT 1) last_order,
+        (SELECT COALESCE(SUM(total),0) FROM shop_orders WHERE user_id = u.id AND status = 'approved' AND currency = 'EGP') paid_total,
+        (SELECT ROUND(COALESCE(SUM(total),0),2) FROM shop_orders WHERE user_id = u.id AND status = 'approved' AND currency = 'USD') paid_usd
       FROM users u LEFT JOIN enrollments e ON e.id = (SELECT id FROM enrollments WHERE user_id = u.id ORDER BY id DESC LIMIT 1)
       WHERE u.role = 'student' AND u.created >= ?1 AND u.created <= ?2 ORDER BY u.created DESC LIMIT 5000`).bind(from, to).all()).results;
     await audit(env, staff, "export", "students", { n: rows.length, from: sp.get("from") || "", to: sp.get("to") || "" });
@@ -3187,7 +3263,7 @@ function shopCatalog(S, man) {
 const orderId = () => "DD" + [...crypto.getRandomValues(new Uint8Array(6))].map((x) => "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[x % 32]).join("");
 const SHOP_ST = { awaiting_payment: "مستني الدفع", review: "الإيصال وصل – مستني المراجعة", info: "محتاجين بيانات أو إيصال تاني", approved: "اتفعّل ✓", rejected: "اترفض", cancelled: "اتلغى" };
 function orderText(o, S, L = "ar") {
-  const it = JSON.parse(o.items || "[]"), cur = L === "ar" ? "ج.م" : "EGP";
+  const it = JSON.parse(o.items || "[]"), cur = o.currency === "USD" ? "USD" : L === "ar" ? "ج.م" : "EGP";
   const lines = it.map((x) => `• ${x.title} – ${x.price} ${cur}`).join("\n");
   const T = { ar: ["طلب جديد – متجر كتب PDF من dabei Deutsch", "رقم الطلب", "الاسم", "الموبايل", "الإيميل", "الطلب", "الإجمالي", "طريقة الدفع", "مرجع التحويل", "الإيصال", "اترفع على الموقع ✓", "هبعته هنا في الشات", "لينك المراجعة والتفعيل (للإدارة)"],
     en: ["New order – dabei Deutsch PDF book shop", "Order", "Name", "Phone", "Email", "Items", "Total", "Payment", "Transfer reference", "Receipt", "uploaded on the website ✓", "I will send it here", "Review and activation link (staff)"],
@@ -3202,11 +3278,13 @@ const pubOrder = (o, S, cfg, L) => { const t = orderText(o, S, L); return { id: 
 async function shopApi(req, env, p) {
   const DB = env.DB, Mth = req.method, ip = req.headers.get("CF-Connecting-IP") || "0", q = new URL(req.url).searchParams;
   await shopTables(DB);
-  const S = await shopSettings(env), u = await userSession(env, req), L = lang(q.get("lang"));
+  const region = market(req, env), S = await shopSettings(env), u = await userSession(env, req), L = lang(q.get("lang"));
   if (p === "/api/shop/catalog" && Mth === "GET") {
     const cfg = await getSettings(env), c = shopCatalog(S, await pdfManifest(env));
     const owned = u ? (await DB.prepare("SELECT band FROM pdf_grants WHERE user_id = ?1").bind(u.id).all()).results.map((r) => r.band) : [];
-    return json({ ok: true, active: S.active !== false, ...c, currency: cfg.currency, note: S.note, owned, wa: shopWa(S, cfg),
+    for (const book of c.books) book.price = region.price(book.price);
+    for (const pack of c.bundles) { pack.price = region.price(pack.price); pack.old = region.price(pack.old); }
+    return json({ ok: true, active: S.active !== false, ...c, currency: region.labels || cfg.currency, note: S.note, owned, wa: shopWa(S, cfg),
       instapay: { handle: S.instapay.handle || "", phone: S.instapay.phone || "", link: /^https:\/\//.test(S.instapay.link || "") ? S.instapay.link : "", name: S.instapay.name || "" },
       user: u ? { id: u.id, name: u.name, phone: u.phone || "", email: u.email || "" } : null });
   }
@@ -3231,9 +3309,9 @@ async function shopApi(req, env, p) {
     const name = str(b.name, 80) || u.name, phone = str(b.phone, 30).replace(/[^\d+]/g, "") || u.phone || "";
     if (phone.length < 8) return json({ ok: false, error: E3[3] }, 400);
     const nm = typeof pk.name === "string" ? pk.name : (pk.name || {})[L] || (pk.name || {}).en || (pk.name || {}).ar || pk.id, dur = (pk.duration || {})[L] || (pk.duration || {}).en || "";
-    const item = { t: "p", id: pk.id, title: `${nm}${levels.length ? " · " + levels.join(" + ") : ""}${dur ? " · " + dur : ""}`, price: int(pk.price_new), levels, months: en.months, sessions: en.sessions, trainer: en.trainer, manual: en.manual };
+    const item = { t: "p", id: pk.id, title: `${nm}${levels.length ? " · " + levels.join(" + ") : ""}${dur ? " · " + dur : ""}`, price: region.price(pk.price_new, pk.id), levels, months: en.months, sessions: en.sessions, trainer: en.trainer, manual: en.manual };
     await DB.prepare("UPDATE shop_orders SET status = 'cancelled' WHERE user_id = ?1 AND bands = '[]' AND status = 'awaiting_payment'").bind(u.id).run();
-    const o = { id: orderId(), created: now(), user_id: u.id, name, phone, email: u.email || "", items: JSON.stringify([item]), bands: "[]", total: item.price, currency: "EGP", method: b.method === "whatsapp" ? "whatsapp" : "instapay", note: str(b.note, 500) };
+    const o = { id: orderId(), created: now(), user_id: u.id, name, phone, email: u.email || "", items: JSON.stringify([item]), bands: "[]", total: item.price, currency: region.code, method: b.method === "whatsapp" ? "whatsapp" : "instapay", note: str(b.note, 500) };
     await DB.prepare("INSERT INTO shop_orders (id, created, user_id, name, phone, email, items, bands, total, currency, method, note) VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,?12)")
       .bind(o.id, o.created, o.user_id, o.name, o.phone, o.email, o.items, o.bands, o.total, o.currency, o.method, o.note).run();
     return json({ ok: true, order: pubOrder({ ...o, status: "awaiting_payment" }, S, cfg, L) });
@@ -3255,10 +3333,11 @@ async function shopApi(req, env, p) {
     if (!fin.length || !newBands.length) return json({ ok: false, error: { ar: "السلة فاضية أو الكتب دي عندك بالفعل.", en: "Your cart is empty or you already own these books.", de: "Der Warenkorb ist leer oder du hast diese Bücher schon." }[L] }, 400);
     const name = str(b.name, 80) || u.name, phone = str(b.phone, 30).replace(/[^\d+]/g, "") || u.phone || "";
     if (phone.length < 8) return json({ ok: false, error: { ar: "اكتب رقم موبايل/واتساب صحيح عشان نتواصل معاك.", en: "Please enter a valid mobile / WhatsApp number.", de: "Bitte gib eine gültige Handy-/WhatsApp-Nummer an." }[L] }, 400);
-    const total = fin.reduce((a, i) => a + i.price, 0), method = ["instapay", "wallet", "whatsapp"].includes(b.method) ? b.method : "instapay";
+    for (const item of fin) item.price = region.price(item.price);
+    const total = fin.reduce((a, i) => a + Math.round(i.price * 100), 0) / 100, method = ["instapay", "wallet", "whatsapp"].includes(b.method) ? b.method : "instapay";
     // one open order at a time: a new checkout replaces the unpaid one
     await DB.prepare("UPDATE shop_orders SET status = 'cancelled' WHERE user_id = ?1 AND status = 'awaiting_payment' AND bands <> '[]'").bind(u.id).run();
-    const o = { id: orderId(), created: now(), user_id: u.id, name, phone, email: u.email || "", items: JSON.stringify(fin), bands: JSON.stringify(newBands.sort((a, c) => a - c)), total, currency: "EGP", method, note: str(b.note, 500) };
+    const o = { id: orderId(), created: now(), user_id: u.id, name, phone, email: u.email || "", items: JSON.stringify(fin), bands: JSON.stringify(newBands.sort((a, c) => a - c)), total, currency: region.code, method, note: str(b.note, 500) };
     await DB.prepare("INSERT INTO shop_orders (id, created, user_id, name, phone, email, items, bands, total, currency, method, note) VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,?12)")
       .bind(o.id, o.created, o.user_id, o.name, o.phone, o.email, o.items, o.bands, o.total, o.currency, o.method, o.note).run();
     return json({ ok: true, order: pubOrder({ ...o, status: "awaiting_payment" }, S, cfg, L) });
@@ -3318,7 +3397,7 @@ async function adminShop(req, env, p, staff) {
     const st = q.get("status") || "", id = str(q.get("id"), 20);
     const rows = (await DB.prepare(`SELECT o.*, u.name uname, u.phone uphone, u.email uemail FROM shop_orders o LEFT JOIN users u ON u.id = o.user_id
       WHERE (?1 = '' OR o.status = ?1) AND (?2 = '' OR o.id = ?2) ORDER BY CASE o.status WHEN 'review' THEN 0 WHEN 'awaiting_payment' THEN 1 ELSE 2 END, o.created DESC LIMIT 300`).bind(st, id).all()).results;
-    const sum = (await DB.prepare("SELECT status, COUNT(*) n, SUM(total) t FROM shop_orders GROUP BY status").all()).results;
+    const sum = (await DB.prepare("SELECT status, COUNT(*) n, SUM(CASE WHEN currency = 'USD' THEN 0 ELSE total END) t, ROUND(SUM(CASE WHEN currency = 'USD' THEN total ELSE 0 END),2) usd FROM shop_orders GROUP BY status").all()).results;
     return json({ ok: true, orders: rows.map((o) => ({ ...o, items: JSON.parse(o.items || "[]"), bands: JSON.parse(o.bands || "[]"), wa_customer: o.phone ? `https://wa.me/${String(o.phone).replace(/\D/g, "").replace(/^0/, "20")}` : "" })), summary: sum });
   }
   if (p === "/api/admin/shop/receipt" && Mth === "GET") {

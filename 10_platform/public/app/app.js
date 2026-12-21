@@ -302,8 +302,8 @@
       const e = ME.enrollment, ex = ME.exam || {}, pr = ex.total ? Math.round(((ex.total - ex.open) / ex.total) * 100) : 0;
       const ns = ME.next_session;
       V.innerHTML = top(X.hi(esc(ME.user.name.split(" ")[0])), `<a class="btn gold" href="${esc(BOOKS_GO)}">${icon("book-2")} ${X.books}</a>`) +
-        graceCard() + emailCard() + certCard() + plCard() + `<div class="kp"><div class="card"><small>${X.level}</small><b class="de">${esc(ME.level)}</b><small class="de">${e.levels.join(" → ")}</small></div><div class="card"><small>${X.pts}</small><b>${fmt(ME.points)}</b></div><div class="card"><small>${X.streak}</small><b>🔥 ${ME.streak}</b></div><div class="card"><small>${X.rankM}</small><b>${ME.points > 0 ? "#" + ME.rank : "—"}</b></div></div>
-        <div id="onbC"></div><div id="weekC"></div>${planCard()}
+        badge() + graceCard() + emailCard() + certCard() + plCard() + `<div class="kp"><div class="card"><small>${X.level}</small><b class="de">${esc(ME.level)}</b><small class="de">${e.levels.join(" → ")}</small></div><div class="card"><small>${X.pts}</small><b>${fmt(ME.points)}</b></div><div class="card"><small>${X.streak}</small><b>🔥 ${ME.streak}</b></div><div class="card"><small>${X.rankM}</small><b>${ME.points > 0 ? "#" + ME.rank : "—"}</b></div></div>
+        ${DR ? `<button class="btn soft" data-go="mag" style="margin:12px 0">${icon("sparkles")} ${esc(lab("mag"))} · XP</button>` : ""}<div id="onbC"></div><div id="weekC"></div>${planCard()}
         <div class="grid g2" style="margin-top:14px"><div class="card" style="display:flex;flex-wrap:wrap;gap:18px;align-items:center"><div class="lvl-ring" style="--p:${pr}"><div>${ex.total - ex.open}/${ex.total}<small>${X.progress}</small></div></div><div><h3 class="mt0">${X.progress} <span class="de">${esc(ME.level)}</span></h3><p class="muted mt0">${X.hwDone(ex.total - ex.open, ex.total)}</p>
           <button class="btn navy sm" data-go="${ex.open ? "hw" : "exam"}">${ex.open ? X.hw : X.exam}</button></div></div>
           <div class="card"><h3 class="mt0">${icon("calendar")} ${X.next}</h3>${ns ? `<p><b>${dt(ns.starts_at)}</b><br><span class="muted">${esc(ns.title || "")}</span></p>` : `<p class="muted">${X.none}</p>`}<p class="muted mt0">${X.sessUsed(e.sessions_used, e.sessions_total)}</p><button class="btn soft sm" data-go="sess">${X.sess}</button></div></div>
@@ -593,6 +593,11 @@
     en: { t: "Your plan includes", pkg: "Your plan", lv: "Levels", until: "Access until", grace: (d) => `grace period until ${d}`, learn: "All lessons of these levels: reading, listening, writing, speaking, grammar and words", books: "The interactive course books of these levels, with audio", mock: "4 full timed mock exams + 3 short interim tests per level", exam: "The level exam and a dabei certificate when you pass", hw: "Weekly homework, reviewed by the trainers", ai: "Instant automatic feedback on writing and speaking", beruf: "German for your job", sess: (u, t) => `Speaking sessions: ${u} of ${t} used`, tr: (n) => `Your trainer: ${n}`, trSoon: "The team will assign your personal trainer soon", open: "Open" },
     de: { t: "Dein Paket enthält", pkg: "Dein Paket", lv: "Niveaus", until: "Zugang bis", grace: (d) => `Kulanz bis ${d}`, learn: "Alle Lektionen dieser Niveaus: Lesen, Hören, Schreiben, Sprechen, Grammatik und Wörter", books: "Die interaktiven Kursbücher dieser Niveaus mit Audio", mock: "4 komplette Probeprüfungen mit Zeit + 3 kurze Zwischentests pro Niveau", exam: "Die Niveauprüfung und ein dabei-Zertifikat, wenn du bestehst", hw: "Wöchentliche Hausaufgaben, von den Trainern korrigiert", ai: "Sofortiges automatisches Feedback zu Schreiben und Sprechen", beruf: "Deutsch für deinen Beruf", sess: (u, t) => `Sprechstunden: ${u} von ${t} genutzt`, tr: (n) => `Dein Trainer: ${n}`, trSoon: "Das Team teilt dir bald deinen persönlichen Trainer zu", open: "Öffnen" },
   }[lang];
+  const badge = () => {
+    if (!ENT.paid || ENT.all || !ENT.pkg) return "";
+    const pkg = (C.packages||[]).find(p=>p.id===ENT.pkg);
+    return `<span id="activePlan" style="display:inline-flex;align-items:center;gap:8px;border-radius:24px;padding:8px 16px;background:#102c4c;color:white;font-weight:800;margin:6px 0 14px;max-width:100%;overflow-wrap:anywhere"><span style="color:#ffcd52">✦</span> ${PLX.pkg} · <bdi>${esc(pkg ? pkName(pkg.name) : ENT.pkg)}</bdi></span>`;
+  };
   const planCard = () => {
     const e = ME.enrollment, E = ME.ent || {}; if (!e || !E.paid || E.all) return "";
     const pk = (C.packages || []).find((p) => p.id === e.package), lv = (E.levels && E.levels.length ? E.levels : e.levels || []);
@@ -602,16 +607,19 @@
     const items = [
       li("school", PLX.learn, lg("learn")),
       ME.user.lic_key ? li("book-2", PLX.books, { href: BOOKS_GO }) : "",
-      li("target", PLX.mock, lg("prep")),
+      secOff("prep") ? "" : li("target", PLX.mock, lg("prep")),
       li("certificate", PLX.exam, `data-go="exam"`),
       li("checklist", PLX.hw, `data-go="hw"`),
-      li("sparkles", PLX.ai, ""),
-      li("briefcase", PLX.beruf, `data-go="beruf"`),
+      C.ai ? li("sparkles", PLX.ai, "") : "",
+      secOff("interview") ? "" : li("microphone", lab("interview"), `data-go="interview"`),
+      DR ? li("sparkles", lab("mag"), `data-go="mag"`) : "",
+      secOff("beruf") ? "" : li("briefcase", PLX.beruf, `data-go="beruf"`),
       e.sessions_total > 0 ? li("calendar", PLX.sess(e.sessions_used || 0, e.sessions_total), `data-go="sess"`) : "",
       ME.trainer ? li("user-check", PLX.tr(esc(ME.trainer.name)), "") : pk && pk.ent && pk.ent.trainer ? li("user-check", PLX.trSoon, "") : "",
     ].join("");
     return `<div class="card" id="planC" style="margin-top:14px"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline"><h3 class="mt0" style="margin-bottom:4px">${icon("gift")} ${PLX.t}</h3>${pk ? `<small class="muted">${PLX.pkg}: <b>${esc(pkName(pk.name))}</b></small>` : ""}</div>
       <p class="small mt0" style="margin-bottom:6px"><b>${PLX.lv}:</b> <span class="de">${esc(lv.join(" · "))}</span>${E.until ? ` · <b>${PLX.until}</b> ${day(E.until)}` : ""}${E.grace ? ` <span class="muted">(${PLX.grace(day(E.grace))})</span>` : ""}</p>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;margin:12px 0">${(E.sec||[]).map(k=>`<span class="pill" data-included="${esc(k)}" style="color:#105848;background:#e3f6ef">✓ ${esc(lab(k)||k)}</span>`).join("")}</div>
       <ul style="list-style:none;margin:0;padding:0">${items}</ul></div>`;
   };
   const pkCards = () => { const num = DD.salesNumber(C), P = (C.packages || []).filter((p) => p.active !== 0 && !p.coming_soon), mine = ME.enrollment && ME.enrollment.package;

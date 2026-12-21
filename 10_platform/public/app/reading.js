@@ -30,7 +30,7 @@ window.DDReading = (ctx) => {
   const fmtD = (s) => { try { return new Date(s).toLocaleDateString(lang === "ar" ? "ar-EG-u-nu-latn" : lang === "de" ? "de-DE" : "en-GB", { day: "numeric", month: "short" }); } catch (e) { return ""; } };
   const card = (a) => `<button type="button" class="rdc card" data-lgo='${JSON.stringify(["maga", null, a.id])}' data-rid="${a.id}">
     ${a.img ? `<img class="rdi" src="${esc(a.img)}" alt="${esc(a.alt || "")}" loading="lazy" width="640" height="360">` : `<div class="rdi" role="presentation"></div>`}
-    <div class="rdb"><div class="rdm"><span>${esc(a.cat || "")}</span><span>${esc(a.lv)}</span><span>${esc(T.min(a.minutes || 1))}</span>${a.published_at ? `<span>${esc(fmtD(a.published_at))}</span>` : ""}<span class="${a.st === "done" ? "ok" : ""}">${esc(T.st[a.st] || "")}</span></div>
+    <div class="rdb"><div class="rdm"><span>${esc(a.cat || "")}</span><span>${esc(a.lv)}</span><span>${esc(T.min(a.minutes || 1))}</span>${a.published_at ? `<span>${esc(fmtD(a.published_at))}</span>` : ""}<span class="${a.st === "done" ? "ok" : ""}">${esc(T.st[a.st] || "")}</span>${a.best!=null?`<b dir="ltr">${a.best}%</b>`:""}</div>
     <h3 class="de" lang="de" dir="ltr">${esc(a.title)}</h3>${a.summary ? `<p class="small muted de" lang="de" dir="ltr" style="margin:0">${esc(a.summary)}</p>` : ""}
     ${a.src && a.src.name ? `<p class="small muted" style="margin:0">${esc(T.src)} <bdi>${esc(a.src.name)}</bdi></p>` : ""}</div></button>`;
   const off = () => { V.innerHTML = top(T.mag) + `<div class="card">${esc(T.off)}</div>`; };
@@ -41,7 +41,8 @@ window.DDReading = (ctx) => {
     let tab = "now";
     const draw = () => { const list = tab === "now" ? R.items : R.history;
       V.innerHTML = top(T.mag, `<button class="btn soft sm" type="button" data-lgo='["vocab"]'>${icon("star")} ${esc(T.words)}</button>`)
-        + `<p class="muted" style="margin-top:-4px">${esc(T.sub)}${R.streak ? ` · <b>${esc(T.streak(R.streak))}</b>` : ""}</p>`
+        + `<div id="rdRewards" style="background:linear-gradient(115deg,#112946,#095953);color:white;padding:18px;border-radius:18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:0 0 16px"><strong style="font-size:24px;color:#ffdb72" dir="ltr">★ ${R.earned || 0} XP</strong><span>${esc(({ar:"حد النجاح",en:"Pass mark",de:"Bestehensgrenze"})[lang])} ${R.need}%</span><span>${esc(({ar:"أول نجاح اليوم",en:"First pass today",de:"Heute erstmals bestanden"})[lang])} <bdi>+${R.xp.day} XP</bdi></span><span>100% <bdi>+${R.xp.perfect} XP</bdi></span></div>`
+        + `<p class="muted">${esc(({ar:"افتح المقال واضغط على الكلمات المميزة لمعرفة معناها. التمرين المسمى Übung للتدريب فقط.",en:"Tap highlighted words for meanings. Übung is practice material.",de:"Tippe auf markierte Wörter. Übung ist ein Lerntext."})[lang])}${R.streak ? ` · <b>${esc(T.streak(R.streak))}</b>` : ""}</p>`
         + `<div class="rdtabs" role="group"><button type="button" class="btn soft sm" data-tab="now" aria-pressed="${tab === "now"}">${esc(T.now)} (${R.items.length})</button><button type="button" class="btn soft sm" data-tab="hist" aria-pressed="${tab === "hist"}">${esc(T.hist)} (${R.history.length})</button></div>`
         + (list.length ? `<div class="rdg" id="rdList">${list.map(card).join("")}</div>` : `<div class="card muted" id="rdEmpty">${esc(tab === "now" ? T.empty : T.emptyH)}</div>`);
       V.onclick = (e) => { const b = e.target.closest("[data-tab]"); if (b) { tab = b.dataset.tab; draw(); } }; };
