@@ -29,6 +29,9 @@ outside Egypt → EN/DE with Arabic available; rewrite package texts; real photo
 | 8aaa8583 | Subscribed badge contrast 3:1 → 5.6:1 | a11y 14/14 (axe from scratch dir via AXE=) |
 | 022f5a23 | Tests: examui ignores bidi marks; reading checks category photo | examui 25/25 |
 | 0ab66c1b | **Content moderation (owner: no alcohol, profanity, violence, LGBT)**: Oktoberfest/Glühwein → Sankt Martin/Kakao, Dorfkneipe → Dorfmarkt, hotel bar → Festsaal, Paar/Bar → packen/backen; 17 playlists + Jojo removed (12 vetted left: A1 5, A2 2, B1 4, B2 1); Easy German Podcast/Jojo links → DW/Deutschlandfunk; 6 photos with wine/beer replaced by clean ones of the same scene type (gen/a1-w2, b1-w5, l-a2-restaurant, s-a2-beschwerde, read/a1-geburtstag, read/b2-vegan) | learn 174/175 (5 new sentences not yet recorded), learn2 101, reading 74, hire 63, seo 59, learn_images 16, fast_check 15/15 |
+| 8d50225c | **Videos vetted** (`tools/yt_vet.py`, YouTube Data API, key only in env `YT_API_KEY`): every playlist plays only clean ids (`vids`, 50 per part); 839/1040 kept; 13 new DW playlists (24 total: A1 6, A2 3, B1 10, B2 5); 7 single videos removed; report `docs/qa/VIDEO_VETTING.md` | learn 181/181 |
+| 1625bf41 | 23 recordings for the edited sentences (Piper models from huggingface, hosts added to the env) | learn natural voices PASS |
+| a7f56ab6 | Arcade: bar → youth centre/café/concert (germanlife s02e01, s02e04), alcohol test → eye test (lieordie s0202), re-recorded | life_s02e01 68, life_s02e04 113, lod_play 96, lod_content 3521 |
 | earlier | 2729e697…bb9f9e39: book sync retry, checkout ownership, capacity work (calls/session guest 10→7, free 14→12, paid 36→19), CAPACITY_7000.md, duplicate approval checks | see git log |
 
 ## Owner actions after deploy (not done by me)
@@ -43,9 +46,10 @@ outside Egypt → EN/DE with Arabic available; rewrite package texts; real photo
 - **Exposed if public:** level-exam questions + answer keys (`EXAM` in _worker.js and in history), paid lesson content, books, 16,564 audio files (911 MB). Cannot be undone (clones/forks/archives). Recommended: keep private and deploy from a session with a Cloudflare API token (secure form), or private repo + Actions billing.
 
 ## Blockers
-- Voice recording needs Piper/Supertonic models from huggingface.co (not allowed here): 23 recordings (5 edited sentences + new words) missing; device voice reads them meanwhile. Run `python3 tools/voice_build.py` where the models exist.
-- Not changed (audio): arcade germanlife s02e01/s02e04 (band plays „in einer Bar“), lieordie s0202 (driver's Alkoholtest). Books (separate Worker, production KV, built from Easy German episodes): flagged ep032, ep058, ep079 (pub), ep082, ep146 (alcohol), ep070, ep071, ep129 (swearing), ep161 (LGBT): owner decision, needs KV change.
-- Replacement videos: no YouTube access here; need a YouTube Data API key (secure form, host www.googleapis.com) or owner-supplied playlist links to vet. Never invent IDs.
+- Voices: `/opt/tts` venv + `/opt/voices` (Piper kerstin/thorsten medium) must be reinstalled in a fresh container (hosts are allowed now).
+- Books (production KV, 641 chapters from Easy German videos, read-only scan via Cloudflare MCP): tier A 103 chapters centred on alcohol/LGBT/swearing/sexual (remove), tier B 168 with 1–4 passing words in the video, tier C 49 only in our own exercises (rewrite). Waiting for the owner: remove A only, or A+B. Production KV write needs a pack rewrite (new `__v`) per band.
+- Arcade R2 in production still holds the old 3 lines until the next arcade sync.
+- Coverage gaps (planned, not built): free pronunciation starter course; grammar topics vs Goethe lists (A1 10, A2 8, B1 8, B2 6 now; ~30 missing); no C1 in the learning area (only 8 hire units); no kids course; exam-prep packs Goethe/telc B1/B2.
 - Sandbox blocks ssl.gstatic.com, challenges.cloudflare.com, books host, i.ytimg.com: «gis is not defined» (inside Google's button frame) fails JS-error checks in audit97, mobile, mockexam, plancard, subscribe, mailtest, trial, coach, shop, clickall; levellocks times out on Turnstile. Not code.
 - Full suite exceeds the 2 h background limit here (setup 50 min); the rest ran via a scratch runner on the same state. Result: every non-books test passes except checks failing only on «gis is not defined» (Google frame) / blocked hosts / clickall time-outs. axe-core: AXE=<path> (not installed in repo).
 - Fixed from the review: 8aaa8583 badge contrast, 7d7f6e63 appnav hidden elements, 5118e4a1 ds_sweep (12 px pin, Latin digits, 24 px checkboxes), 8254b92c sitemap hero image; fast_check 15/15 on 8254b92c.
