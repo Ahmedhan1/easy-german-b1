@@ -60,12 +60,12 @@ sit.ar: ضيف بيشتكي من الدوشة والتكييف، والموظف�
 sit.en: A guest complains about noise and the air conditioning; the receptionist apologises and finds a solution.
 B: Entschuldigung, ich muss mich leider beschweren.
 A: Das tut mir leid. Was ist passiert, Herr Novak?
-B: Mein Zimmer liegt direkt über der Bar. Bis zwei Uhr nachts war es so laut, dass ich nicht schlafen konnte.
+B: Mein Zimmer liegt direkt über dem Festsaal. Bis zwei Uhr nachts war es so laut, dass ich nicht schlafen konnte.
 A: Das verstehe ich, das ist wirklich ärgerlich. Gab es noch etwas?
 B: Ja, die Klimaanlage funktioniert nicht, es war sehr warm im Zimmer.
 A: Dafür entschuldige ich mich ganz herzlich. Ich kann Ihnen sofort ein ruhiges Zimmer zum Innenhof anbieten, ohne Aufpreis.
 B: Das wäre sehr nett.
-A: Außerdem schicke ich den Haustechniker in Ihr altes Zimmer. Und als kleine Entschuldigung lade ich Sie heute Abend zu einem Getränk an der Bar ein.
+A: Außerdem schicke ich den Haustechniker in Ihr altes Zimmer. Und als kleine Entschuldigung lade ich Sie heute Abend zu Kaffee und Kuchen in unserem Café ein.
 B: Danke, das ist ein guter Service.
 A: Gern. Wenn noch etwas ist, rufen Sie einfach die Neun an.
 w: sich beschweren | يشتكي | to complain
@@ -75,9 +75,9 @@ w: der Innenhof | الحوش الداخلي | courtyard
 w: ohne Aufpreis | من غير فلوس زيادة | at no extra charge
 w: der Haustechniker | فنّي الصيانة | maintenance technician
 w: einladen | يعزم | to invite
-q: Warum konnte Herr Novak nicht schlafen? | Es war laut wegen der Bar. | Das Bett war unbequem. | Er war krank. | «Mein Zimmer liegt direkt über der Bar.» | The bar below was loud.
+q: Warum konnte Herr Novak nicht schlafen? | Es war laut wegen einer Feier im Festsaal. | Das Bett war unbequem. | Er war krank. | «Mein Zimmer liegt direkt über dem Festsaal.» | The party in the function room below was loud.
 q: Was bietet die Rezeptionistin an? | ein ruhiges Zimmer ohne Aufpreis | Geld zurück | ein Frühstück im Zimmer | «ein ruhiges Zimmer zum Innenhof … ohne Aufpreis» | A quiet room at no extra cost.
-q: Was macht der Haustechniker? | Er repariert die Klimaanlage. | Er macht die Bar leiser. | Er trägt das Gepäck. | الفنّي رايح الأوضة القديمة بسبب التكييف. | He goes to the old room because of the air conditioning.
+q: Was macht der Haustechniker? | Er repariert die Klimaanlage. | Er macht die Musik leiser. | Er trägt das Gepäck. | الفنّي رايح الأوضة القديمة بسبب التكييف. | He goes to the old room because of the air conditioning.
 
 @unit b-ho-fruehstueck | A2 | Am Frühstücksbuffet
 who: A=Frau Lindqvist (Gast); B=Jonas (Azubi)

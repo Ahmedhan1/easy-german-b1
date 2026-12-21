@@ -37,7 +37,7 @@ lv A1
 title Was essen wir heute?
 ar هناكل إيه النهارده؟
 en What are we eating today?
-img de/markt.webp
+img read/a1-kochen.webp
 min 4
 gram Akkusativ: einen, eine, ein · möchten
 ---
@@ -66,7 +66,7 @@ lv A1
 title Mit Bus und U-Bahn
 ar بالأتوبيس والمترو
 en By bus and underground
-img de/tram.webp
+img read/a1-bus.webp
 min 4
 gram Präpositionen mit Dativ: mit, zu, von · Uhrzeit
 ---
@@ -95,7 +95,7 @@ lv A1
 title Mein Deutschkurs
 ar كورس الألماني بتاعي
 en My German course
-img de/schule.webp
+img read/a1-kurs.webp
 min 4
 gram Modalverben: können, müssen · Satzklammer
 ---
@@ -124,7 +124,7 @@ lv A1
 title Beim Arzt
 ar عند الدكتور
 en At the doctor's
-img de/klinik.webp
+img read/a1-arzt.webp
 min 4
 gram Imperativ (Sie-Form) · Körperteile
 ---
@@ -219,19 +219,19 @@ In Deutschland gibt es viele Feste. Das erste Fest im Jahr ist Silvester, am 31.
 
 Im Frühling feiern viele Familien Ostern. Die Kinder suchen bunte Eier im Garten. Es gibt auch Osterhasen aus Schokolade. Am Ostermontag haben die meisten Leute frei.
 
-Im Herbst feiern viele Menschen in München das Oktoberfest. Das Fest beginnt aber schon im September! Die Leute tragen oft Dirndl oder Lederhose.
+Im Herbst feiern die Kinder Sankt Martin. Das Fest ist am 11. November. Am Abend laufen die Kinder mit bunten Laternen durch die Straßen und singen Lieder.
 
-Im Dezember gibt es in fast jeder Stadt einen Weihnachtsmarkt. Dort trinkt man Glühwein oder Kinderpunsch und isst Lebkuchen. Am 24. Dezember ist Heiligabend. Die Familien essen zusammen und schenken sich etwas.
+Im Dezember gibt es in fast jeder Stadt einen Weihnachtsmarkt. Dort trinkt man heißen Kakao oder Kinderpunsch und isst Lebkuchen. Am 24. Dezember ist Heiligabend. Die Familien essen zusammen und schenken sich etwas.
 
 In Deutschland leben auch viele Muslime. Sie feiern das Zuckerfest am Ende von Ramadan. Yasmin aus Berlin erzählt: „Wir besuchen unsere Verwandten und essen viele Süßigkeiten. Meine deutschen Nachbarn bekommen auch Kekse von uns. Sie sagen dann: Schönes Fest!“
 ---
 Q mc | Wann ist Silvester? | am 24. Dezember ; *am 31. Dezember ; am 1. Januar | «Silvester, am 31. Dezember». | «… am 31. Dezember».
 Q mc | Was suchen die Kinder an Ostern? | Geschenke ; *bunte Eier ; Kekse | «Die Kinder suchen bunte Eier im Garten». | «… bunte Eier …».
-Q rf | Das Oktoberfest beginnt im September. | r | «Das Fest beginnt aber schon im September!» | «… schon im September!»
-Q mc | Was trinkt man auf dem Weihnachtsmarkt? | Bier ; *Glühwein oder Kinderpunsch ; Kaffee | «Dort trinkt man Glühwein oder Kinderpunsch». | «… Glühwein oder Kinderpunsch».
+Q rf | Sankt Martin ist im November. | r | «Das Fest ist am 11. November.» | «… am 11. November.»
+Q mc | Was trinkt man auf dem Weihnachtsmarkt? | Limonade ; *heißen Kakao oder Kinderpunsch ; Eistee | «Dort trinkt man heißen Kakao oder Kinderpunsch». | «… heißen Kakao oder Kinderpunsch».
 Q rf | Heiligabend ist am 25. Dezember. | f | Heiligabend يوم ٢٤ ديسمبر. | It is on 24 December.
 Q mc | Was bekommen Yasmins Nachbarn? | Geld ; Blumen ; *Kekse | «Meine deutschen Nachbarn bekommen auch Kekse von uns». | «… Kekse von uns».
-Q order | Silvester ; Ostern ; das Oktoberfest ; Weihnachten | النص ماشي مع السنة: رأس السنة، شم النسيم/عيد الفصح، أكتوبر، الكريسماس. | The text follows the year.
+Q order | Silvester ; Ostern ; Sankt Martin ; Weihnachten | النص ماشي مع السنة: رأس السنة، شم النسيم/عيد الفصح، سانت مارتن في نوفمبر، الكريسماس. | The text follows the year.
 V Fest ; feiern ; Feuerwerk ; Ostern ; Weihnachtsmarkt ; schenken ; Verwandte ; Nachbar ; Süßigkeit
 E Frohes neues Jahr! | سنة جديدة سعيدة! | Happy New Year!
 E Schönes Fest! | كل سنة وانت طيب! | Happy holiday!
@@ -242,7 +242,7 @@ lv A1
 title Neu in Berlin
 ar جديد في برلين
 en New in Berlin
-img de/berlin.webp
+img read/a1-neu.webp
 min 4
 gram Perfekt (erste Formen): ich habe … gemacht, ich bin … gefahren
 ---

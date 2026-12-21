@@ -218,7 +218,7 @@ EN = {
    "h1": "The Best Free Resources for Learning German", "lead": "YouTube is full of material, and the problem is getting lost. This is a short list of official and trustworthy resources, sorted by level, and how to use them alongside your course.",
    "learn_h": "Official courses and websites",
    "learn": ["vhs-Lernportal (German adult education centres): courses from A1 to C1, plus German for work and nursing; you register with just an email",
-             "DW Deutsch lernen: complete courses and learning series (Nicos Weg from A1 to B1, Jojo sucht das Glück for B1)",
+             "DW Deutsch lernen: complete courses and learning series (Nicos Weg from A1 to B1)",
              "Mission Berlin (DW): an audio adventure game for A1–A2",
              "nachrichtenleicht (Deutschlandfunk): the week's news in easy language, with audio",
              "Langsam gesprochene Nachrichten (DW): daily news read slowly, for B1–B2",
@@ -229,7 +229,7 @@ EN = {
    "who": ["You want to hear more German every day", "You are looking for free, trustworthy material", "You are tired of books and want variety"], "dur": "15 minutes a day makes a big difference",
    "sections": [
      ("YouTube channels by German teachers", ["DW Deutsch lernen: the official channel, lessons and series", "Deutsch mit Benjamin: calm grammar explanations with many examples (A1–B2)", "Deutsch für Euch: detailed grammar explanations for review (A2–C1)", "Easy German: street interviews with subtitles (A2–C1)"]),
-     ("Podcasts", ["Slow German: slow episodes about culture and life, with transcripts (A2–B2)", "Easy German Podcast: everyday talk about life in Germany (B1–C1)"]),
+     ("Podcasts", ["Slow German: slow episodes about culture and life, with transcripts (A2–B2)", "Deutsch – warum nicht? (DW): a classic audio course in 104 short episodes (A1–B1)"]),
      ("Free reading", ["nachrichtenleicht: short, easy news", "Grimms Märchen on Projekt Gutenberg: the original fairy tales (B1 and above)", "logo! (ZDF children's news): simple language and real topics"]),
      ("A weekly plan alongside your course", ["Daily: one lesson from the course + 10 minutes of nachrichtenleicht", "Twice a week: an episode of a DW series", "Once a week: an online exercise for the chapter you finished", "Once a week: a speaking session with your trainer"]),
    ],
