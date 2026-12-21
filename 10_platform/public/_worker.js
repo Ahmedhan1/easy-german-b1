@@ -147,16 +147,16 @@ const pkgEnt = (pk) => { const d = PKG_ENT[pk.id] || { manual: 1, months: 3, ses
   return { levels: lv(o.levels) || d.levels || [], pick: lv(o.pick) || d.pick || null, months: Math.max(1, int(o.months, d.months || 3)), sessions: Math.max(0, int(o.sessions, d.sessions || 0)), trainer: o.trainer != null ? !!o.trainer : !!d.trainer, manual: o.manual != null ? !!o.manual : !!d.manual }; };
 /** @type {Record<string,Record<string,string>>} */
 const PLAN_INTRO = {
-  a1: tri("ابدأ من الصفر. عرّف بنفسك واطلب احتياجاتك وافهم المواعيد البسيطة.","Start from scratch. Introduce yourself, ask for what you need and understand appointments.","Starte bei null. Stell dich vor, äußere Wünsche und verstehe Terminabsprachen."),
-  a2: tri("اتعامل مع مواقف السكن والتسوّق والمواصلات واكتب رسائل قصيرة.","Handle housing, shopping and travel situations and write short messages.","Meistere Alltagssituationen beim Wohnen, Einkaufen und Reisen und schreibe kurze Nachrichten."),
-  b1: tri("اشرح رأيك واحكِ تجربة واتدرّب على مراسلات الشغل والحياة اليومية.","Explain your views, describe experiences and practise everyday and workplace correspondence.","Begründe deine Meinung, berichte von Erlebnissen und übe private und berufliche Korrespondenz."),
-  b2: tri("ناقش موضوعات معقّدة، لخّص نصوص واكتب حجج واضحة للشغل والدراسة.","Discuss complex topics, summarise texts and build clear arguments for study and work.","Diskutiere komplexe Themen, fasse Texte zusammen und argumentiere in Studium und Beruf."),
-  pro: tri("ركّز على مستوى واحد بخطة تجمع الدراسة الذاتية والتطبيق مع مدرّب.","Focus on one level with independent study and guided practice.","Konzentriere dich auf eine Stufe mit Selbststudium und betreuter Praxis."),
-  ziel: tri("ابنِ أساسك خطوة بخطوة لحد ما تقدر تتصرف باستقلالية في مواقف الحياة والشغل.","Progress from first conversations to handling everyday and professional situations independently.","Vom ersten Gespräch bis zum selbstständigen Handeln in Alltag und Beruf."),
-  komplett: tri("مسار متصل من أول جملة لحد مناقشات الدراسة والعمل المتقدمة.","One continuous path from first sentences to advanced workplace and academic discussions.","Ein durchgehender Lernweg vom ersten Satz bis zur Fachdiskussion."),
-  exam: tri("اختار B1 أو B2 واشتغل على إدارة الوقت ودقة الإجابات قبل الامتحان. رسوم الامتحان الرسمي غير مشمولة.","Choose B1 or B2 to practise timing and accuracy. Official examination fees are separate.","Übe auf B1 oder B2 mit Fokus auf Zeitmanagement und Genauigkeit. Offizielle Prüfungsgebühren sind nicht enthalten."),
-  club: tri("محادثات جماعية في مواقف حقيقية مع تدريب على الرد السريع وتبادل الأدوار.","Practise responding naturally and taking turns in small-group conversations.","Übe in Gruppengesprächen, spontan zu reagieren und andere zu Wort kommen zu lassen."),
-  private: tri("حصص فردية مبنية على هدفك، من تواصل الشغل لحد الاستعداد لمقابلة.","One-to-one lessons tailored to your goals, from workplace communication to interview preparation.","Einzelunterricht nach deinen Zielen, von der Kommunikation am Arbeitsplatz bis zum Vorstellungsgespräch.")
+  a1: tri("من الصفر لأول محادثات: التعريف بالنفس، طلب الاحتياجات، الأرقام والمواعيد، ورسايل قصيرة سهلة.","From zero to first conversations: introducing yourself, asking for what you need, numbers, times and short simple messages.","Von null zu den ersten Gesprächen: sich vorstellen, nach Dingen fragen, Zahlen, Uhrzeiten und kurze einfache Nachrichten."),
+  a2: tri("الحياة اليومية بثقة: السكن، التسوّق، المواصلات، الدكتور والشغل، مع رسايل وإيميلات قصيرة.","Everyday life with confidence: housing, shopping, transport, the doctor and work, plus short messages and emails.","Sicher im Alltag: Wohnen, Einkaufen, Verkehr, Arztbesuch und Arbeit, dazu kurze Nachrichten und E-Mails."),
+  b1: tri("الاستقلالية في الكلام والكتابة: التعبير عن الرأي، حكاية التجارب، ومراسلات الشغل والحياة. المستوى المطلوب غالبًا للسفر والشغل.","Independent speaking and writing: giving opinions, telling experiences, handling private and work correspondence. Often the level required for visas and jobs.","Selbstständig sprechen und schreiben: Meinungen begründen, Erlebnisse erzählen, private und berufliche Korrespondenz. Oft das Niveau für Visum und Job."),
+  b2: tri("ألماني للدراسة والشغل الاحترافي: نقاش موضوعات معقّدة، تلخيص نصوص، وكتابة رسمية بحجج واضحة.","German for study and professional work: discussing complex topics, summarising texts and formal writing with clear arguments.","Deutsch für Studium und Beruf: komplexe Themen diskutieren, Texte zusammenfassen und formell mit klaren Argumenten schreiben."),
+  pro: tri("مستوى كامل يتم اختياره من A1 لـ B2، مع مدرّب شخصي يتابع ويصحّح، وجلسات كلام مباشرة.","One full level of your choice (A1–B2) with a personal trainer who follows up and corrects, plus live speaking sessions.","Eine Stufe deiner Wahl (A1–B2) mit persönlicher Betreuung, Korrekturen und Live-Sprechterminen."),
+  ziel: tri("مسار ألمانيا من الصفر لـ B1 (A1 + A2 + B1) مع مدرّب شخصي وجلسات كلام طول المدة، وتحضير للامتحان والمقابلات.","The Germany path from zero to B1 (A1 + A2 + B1) with a personal trainer, speaking sessions throughout, and exam and interview preparation.","Der Weg nach Deutschland von null bis B1 (A1 + A2 + B1) mit persönlicher Betreuung, Sprechterminen über die ganze Zeit sowie Prüfungs- und Bewerbungsvorbereitung."),
+  komplett: tri("الرحلة كاملة A1 → B2 في مسار واحد متصل، مع مدرّب شخصي وجلسات كلام، وامتحان وشهادة لكل مستوى.","The whole journey A1 → B2 in one continuous path, with a personal trainer, speaking sessions, and an exam and certificate for every level.","Die ganze Reise A1 → B2 in einem durchgehenden Lernweg, mit persönlicher Betreuung, Sprechterminen sowie Prüfung und Zertifikat pro Stufe."),
+  exam: tri("تحضير مركّز لامتحان B1 أو B2 الرسمي: نماذج امتحانات بوقت، تصحيح الكتابة والكلام، وجلسات مع المدرّب. رسوم الامتحان الرسمي مش مشمولة.","Focused preparation for the official B1 or B2 exam: timed model tests, writing and speaking corrections, and trainer sessions. Official exam fees are not included.","Gezielte Vorbereitung auf die offizielle B1- oder B2-Prüfung: Modelltests auf Zeit, Korrekturen beim Schreiben und Sprechen, Termine mit der Betreuung. Prüfungsgebühren nicht enthalten."),
+  club: tri("محادثة جماعية كل أسبوع في مواقف حقيقية، مع نصايح وتصحيح بعد كل جلسة. المستوى بيتحدد مع الفريق.","Weekly group conversation in real situations, with tips and corrections after every session. Your level is agreed with our team.","Wöchentliche Gesprächsrunden in echten Situationen, mit Tipps und Korrekturen nach jedem Termin. Das Niveau wird mit unserem Team abgestimmt."),
+  private: tri("حصص فردية مع مدرّب حسب الهدف: الشغل، الدراسة، الامتحان أو المقابلة، بمواعيد مرنة.","One-to-one lessons with a trainer, built around your goal: work, study, an exam or an interview, at flexible times.","Einzelunterricht mit Betreuung nach deinem Ziel: Beruf, Studium, Prüfung oder Vorstellungsgespräch, zu flexiblen Zeiten.")
 };
 /** @type {Record<string,Record<string,string>>} */
 const PLAN_SKILLS = {
@@ -173,25 +173,26 @@ function describePlan(p,rules,games,settings) {
   const open=SECTIONS.filter(k=>rules[k].pkgs==="*" || rules[k].pkgs.includes(id));
   const tier=games.tiers[games.plan_tier[id] || games.default_tier];
   const features=Object.fromEntries((/** @type {const} */ (["ar","en","de"])).map(l=>{
-    const levels=e.pick?.length ? tri("مستوى واحد من","Choose one level","Wähle eine Stufe")[l]+" "+e.pick.join(" / ") :
+    const levels=e.pick?.length ? tri("مستوى واحد يتم اختياره:","One level of your choice:","Eine Stufe nach Wahl:")[l]+" "+e.pick.join(" / ") :
       e.levels.length ? e.levels.join(" → ") : tri("تحديد المستوى مع الفريق","Level agreed with our team","Niveau nach Absprache")[l];
-    const parts=[levels, e.trainer && tri("مدرّب شخصي للمتابعة والتصحيح","Personal trainer and feedback","Persönliche Betreuung mit Feedback")[l],
-      e.sessions ? e.sessions+" "+tri("جلسة بالحجز","sessions by reservation","Termine nach Buchung")[l] : tri("دراسة ذاتية بدون جلسات مباشرة","Self-study without live sessions","Selbststudium ohne Live-Termine")[l]];
-    if(open.length) parts.push(open.map(k=>PLAN_SKILLS[k][l]).join(" · "));
+    const lvLine=(e.pick?.length ? "" : e.levels.length ? tri(e.levels.length > 1 ? "المستويات: " : "المستوى: ",e.levels.length > 1 ? "Levels: " : "Level: ",e.levels.length > 1 ? "Stufen: " : "Stufe: ")[l] : "")+levels;
+    const parts=[lvLine, tri(`مدة الوصول ${e.months*30} يوم من التفعيل`,`Access for ${e.months*30} days from activation`,`Zugang ${e.months*30} Tage ab Freischaltung`)[l]];
+    if (["level","bundle"].includes(p.category)) parts.push(tri("كتب تفاعلية للمستويات المفعّلة: فيديو وصوت مع النص وتمارين","Interactive books for your levels: video, audio with transcript and exercises","Interaktive Bücher für deine Stufen: Video, Audio mit Text und Übungen")[l]);
+    if(open.length) parts.push(tri("أقسام المنصة: ","Platform sections: ","Bereiche: ")[l]+open.filter(k=>k!=="interview").map(k=>PLAN_SKILLS[k][l]).join(" · "));
+    if (["level","bundle"].includes(p.category)) parts.push(tri("واجبات بتصحيح فوري مع شرح الغلطة، وامتحان نهاية المستوى بشهادة برقم تحقق","Homework with instant correction that explains each mistake, and an end-of-level exam with a verifiable certificate","Hausaufgaben mit sofortiger Korrektur und Erklärung jedes Fehlers, Abschlussprüfung pro Stufe mit überprüfbarem Zertifikat")[l]);
+    if (e.trainer || p.category === "level") parts.push(e.trainer ? tri("مدرّب شخصي يتابع التقدّم ويصحّح الكتابة والكلام ويرد على الرسايل","A personal trainer who tracks your progress, corrects writing and speaking and answers your messages","Persönliche Betreuung: verfolgt deinen Fortschritt, korrigiert Schreiben und Sprechen, beantwortet Nachrichten")[l]
+      : tri("دراسة ذاتية بدون مدرّب شخصي","Self-study without a personal trainer","Selbststudium ohne persönliche Betreuung")[l]);
+    parts.push(e.sessions ? tri(`${e.sessions} ${e.sessions >= 3 && e.sessions <= 10 ? "جلسات" : "جلسة"} مباشرة بالحجز`,`${e.sessions} live sessions by reservation`,`${e.sessions} Live-Termine nach Buchung`)[l] : tri("بدون جلسات مباشرة","No live sessions","Keine Live-Termine")[l]);
+    if(open.includes("interview")) parts.push(tri("محاكي مقابلات الشغل بالصوت مع تقييم","Voice job-interview simulator with feedback","Bewerbungssimulator mit Sprache und Feedback")[l]);
     if(open.includes("read") && rdCfg(settings).enabled) parts.push(tri("قراءة يومية مع اختبارات ونقاط XP","Daily reading with quizzes and XP","Tägliches Lesen mit Quiz und XP")[l]);
     if(games.enabled && !games.staff_only && tier?.daily && tier.games?.length)
       parts.push(tri("جلسات لعب يوميًا بعد مهمة التعلّم","daily game sessions after the learning mission","Spielrunden täglich nach der Lernaufgabe")[l]+" × "+tier.daily);
-    if (["level","bundle"].includes(p.category)) parts.push(tri("كتب تفاعلية للمستويات المفعّلة، واجبات وامتحان نهاية المستوى بشروط التقدّم","Interactive books for enrolled levels, homework and a progress-gated final exam","Interaktive Bücher für gebuchte Stufen, Hausaufgaben und Abschlussprüfung nach Lernfortschritt")[l]);
     const extras = p.extras?.[l] ?? (!Object.hasOwn(PLAN_INTRO,id) ? p.features?.[l]:[]);
     if(Array.isArray(extras)) parts.push(...extras);
     return [l,parts.filter(Boolean)];
   }));
   return {...p,features,duration,tagline:Object.hasOwn(PLAN_INTRO,id)?{...PLAN_INTRO[id],...p.intro}:p.intro || p.tagline};
 }
-// The one source of international (USD) prices. Subscription plans have fixed public USD prices (owner, 2026-12:
-// the previous EGP/40 quote + 5 USD, Speaking Club 25, Pro + Trainer 80). Books, PDF bundles and the builder's levels and
-// add-ons keep the EGP/40 conversion until the owner approves a change for them. A plan whose EGP price is 0 (coming soon)
-// stays 0. Orders store the price at creation, so existing orders keep their amounts.
 // Outside Egypt everything is sold in whole US dollars at the owner's ratio: 1 USD per 40 EGP (Pro 2999 EGP → 75 USD).
 // Plans round up to the next 5 USD, everything else (books, bundles, add-ons, builder) up to the next dollar,
 // so a price the owner edits in EGP moves its USD price with it.
