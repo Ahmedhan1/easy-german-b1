@@ -32,9 +32,9 @@ window.DDInterview = (ctx) => {
     de: { phIv: "Die Interviewerin spricht", phYou: "Du bist dran: sprich jetzt", phWait: "Gleich kommt die nächste Frage", interrupt: "Unterbrechen", skipX: "Interviewer stoppen" },
   }[lang] || {});
   const privacy = {
-    ar: {send:"أوافق على رفع تسجيلاتي لتفريغ الصوت والتقييم الآلي. عرض الكلمات باستخدام خدمة المتصفح اختيار منفصل.", local:"تدريب بدون تقييم آلي. تقدر تسمع إجابتك هنا، ومفيش درجة هتتحفظ."},
-    en: {send:"Upload my recordings for transcription and AI feedback. Live captions use a separate browser speech service.", local:"Practice without AI feedback. Replay your answers here. No score will be saved."},
-    de: {send:"Meine Aufnahmen für Transkription und KI-Feedback hochladen. Live-Untertitel verwenden einen separaten Sprachdienst des Browsers.", local:"Übung ohne KI-Feedback. Du kannst deine Antworten hier anhören. Es wird keine Note gespeichert."}
+    ar: {send:"أوافق على رفع تسجيلاتي إلى حسابي لتحويلها إلى نص وتقييمها آليًا عبر خدمات خارجية (Groq وGoogle Gemini). عرض الكلمات أثناء الكلام خيار منفصل يستخدم خدمة المتصفح.", local:"تدريب بدون تقييم آلي. تقدر تسمع إجابتك هنا، ومفيش درجة هتتحفظ."},
+    en: {send:"Upload my recordings to my account for transcription and automatic feedback by external services (Groq and Google Gemini). Live captions are a separate option that uses the browser's speech service.", local:"Practice without AI feedback. Replay your answers here. No score will be saved."},
+    de: {send:"Meine Aufnahmen in mein Konto hochladen, verschriftlichen und von externen Diensten (Groq und Google Gemini) automatisch bewerten lassen. Live-Untertitel sind eine eigene Option mit dem Sprachdienst des Browsers.", local:"Übung ohne KI-Feedback. Du kannst deine Antworten hier anhören. Es wird keine Note gespeichert."}
   }[lang];
   const drill = {
     ar: ["تدريب على سؤال واحد", "اختار سؤال واكتب إجابتك بالألماني. الكلام بيفضل على الجهاز ومش بيتحسب في النتيجة.", "راجع إجابتي", "جرّب تبدأ بالسؤال ده", "اسمع السؤال ببطء", "كلمات مقترحة، وممكن تستخدم مرادفاتها", "مثال للمقارنة", "ابدأ الإجابة بجملة كاملة.", "ضيف سبب باستخدام weil أو denn.", "ادّي مثال محدد من تجربتك.", "راجع ترتيب الفعل واقرأ إجابتك بصوت عالي.", "التقييم مش متاح للإجابة دي. راجع تسجيلك والمثال.", "تم تقييم", "تدريب هادي · وقت أطول للتفكير", "السؤال اللي بعده"],

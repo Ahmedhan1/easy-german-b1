@@ -7,7 +7,7 @@ const L = process.env.BASE || 'http://127.0.0.1:8788';
 const ADMIN_PW = process.env.ADMIN_PW || 'local-test-pass-123';
 const { STUDENT, ensureStudent } = require('./fixture');
 // never click these (they delete, block, log out or open external apps)
-const SKIP = /مسح|امسح|احذف|حذف|إلغاء الحجز|ألغي|Block|حظر|إيقاف|اقفل الحساب|خروج|Log ?out|Sign ?out|Abmelden|logout|WhatsApp|واتساب|Excel|تنزيل|download|نزّل|PDF|طباعة|Print|Drucken|ارفع|Upload|Hochladen|سجّل صوت|Aufnahme|Record|ابدأ الامتحان|Start exam|Prüfung starten|ابعت للتصحيح|Submit|Abgeben|إلغاء|Cancel/i;
+const SKIP = /مسح|امسح|احذف|حذف|إلغاء الحجز|ألغي|Block|حظر|إيقاف|اقفل الحساب|خروج|Log ?out|Sign ?out|Abmelden|logout|WhatsApp|واتساب|Excel|تنزيل|download|نزّل|PDF|طباعة|Print|Drucken|ارفع|Upload|Hochladen|سجّل صوت|Aufnahme|Record|ابدأ الامتحان|Start exam|Prüfung starten|أرسل للتصحيح|Submit|Abgeben|إلغاء|Cancel/i;
 let fails = [], notes = [], clicks = 0, dead = [], log = []; const T0 = Date.now();
 // PART=i/N runs every N-th of the 10 units (desk|mob × admin, trainer, student ar/en/de) from the i-th, so that
 // parallel CI jobs share the work; all parts together = the whole run. Without PART: everything.
