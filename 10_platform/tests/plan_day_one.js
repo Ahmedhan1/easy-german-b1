@@ -37,6 +37,12 @@ const PICK = { pro: 'B1', exam: 'B2' }, MANUAL = { club: 'A2', private: 'B1' };
     ok(`${p.id}: levels open on day one = sold (${want.join('+')})`, JSON.stringify(ent.levels) === JSON.stringify(want), JSON.stringify(ent.levels));
     const uid = sql(`SELECT id FROM users WHERE email = '${email}'`)[0].id, en = sql(`SELECT * FROM enrollments WHERE user_id = ${uid} AND status = 'active'`)[0] || {};
     const days = Math.round((Date.parse(en.end) - Date.now()) / 864e5);
+    // a double click / second admin on the same order: no second enrolment, the end date does not move
+    const again = await call('/api/admin/shop/order', { id, action: 'approve', ...(MANUAL[p.id] ? { levels: [MANUAL[p.id]] } : {}) }, A);
+    const rows = sql(`SELECT COUNT(*) n, MAX(end) e FROM enrollments WHERE user_id = ${uid}`)[0];
+    ok(`${p.id}: approving the same order again changes nothing`, again.j && again.j.already && rows.n === 1 && rows.e === en.end, JSON.stringify({ again: again.j, rows }));
+    const dup = await call('/api/shop/package', { id: p.id, level: PICK[p.id], phone: '0107' + ts, method: 'instapay' }, U);
+    ok(`${p.id}: a second order while the first is open/approved does not touch the active plan`, sql(`SELECT COUNT(*) n FROM enrollments WHERE user_id = ${uid} AND status = 'active'`)[0].n === 1, JSON.stringify(dup.j).slice(0, 80));
     ok(`${p.id}: access length = ${e.months * 30} days sold`, Math.abs(days - e.months * 30) <= 1, days + ' days');
     ok(`${p.id}: sessions = ${e.sessions} sold`, +(en.sessions_total ?? en.sessions ?? 0) === e.sessions, JSON.stringify({ total: en.sessions_total, s: en.sessions }));
     if (e.trainer) { const tid = sql(`SELECT trainer_id FROM users WHERE id = ${uid}`)[0].trainer_id;
