@@ -10,7 +10,7 @@ const L = process.env.BASE || 'http://127.0.0.1:8788';
   await ap.goto(L + '/admin/'); await ap.fill('#pw', 'local-test-pass-123'); await ap.click('#lf button'); await ap.waitForSelector('.kpi');
   const ts = String(Date.now()).slice(-7), mail = 'lock' + ts + '@example.com';
   const c = await b.newContext({ viewport: { width: 1366, height: 900 } }), p = await c.newPage();
-  await p.goto(L + '/account/?lang=en', { waitUntil: 'networkidle' });   // its own sign-in check must finish first: answered after the register below, it moves the page to /app/ and cut the next goto (CI)
+  await p.goto(L + '/account/?lang=en', { waitUntil: 'load' }); await p.waitForTimeout(2500);   // its own sign-in check must finish first: answered after the register below, it moves the page to /app/ and cut the next goto (CI)
   await p.evaluate(([mail, ts]) => fetch('/api/auth/register', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ first_name: 'Lock', last_name: 'Scan', phone: '0105' + ts, email: mail, password: 'secret12345', country: 'Egypt', birth_date: '1990-01-01' }) }), [mail, ts]);
   const uid = await ap.evaluate((m) => fetch('/api/admin/students').then((r) => r.json()).then((j) => (j.students.find((s) => s.email === m) || {}).id), mail);
   await ap.evaluate((id) => fetch('/api/admin/students', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id, action: 'enroll', levels: ['A1'], package: 'a1', months: 2, sessions: 0, trainer_id: '' }) }).then((r) => r.json()), uid);
