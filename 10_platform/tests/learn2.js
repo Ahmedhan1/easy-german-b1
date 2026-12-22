@@ -96,7 +96,7 @@ const LV = ['A1', 'A2', 'B1', 'B2'];
     if (lg === 'ar') ok(lg + ': opening a vocabulary set does not count as done', !(await p.evaluate((id) => { const k = Object.keys(localStorage).find((x) => x.startsWith('dd_learn')); const P = k ? JSON.parse(localStorage.getItem(k)) : {}; return P.voc && P.voc[id] != null; }, vt.id)));
     for (let i = 0; i < 80 && !(await p.$('.fc .done-ic')); i++) { await p.keyboard.press(' '); await p.waitForTimeout(60); await p.keyboard.press('1'); await p.waitForTimeout(90); }
     ok(lg + ': the set ends with a result', !!(await p.$('.fc .done-ic')));
-    await p.waitForTimeout(2500);
+    await p.evaluate(() => dispatchEvent(new Event('pagehide'))); await p.waitForTimeout(900);   // progress is sent every 20 s and on leaving
     const sv = await p.evaluate(() => fetch('/api/me/learn').then((x) => x.json()));
     ok(lg + ': grammar and vocabulary progress saved on the server', JSON.stringify(sv).includes(vt.id) && JSON.stringify(sv).includes('"gram"'), JSON.stringify(sv).slice(0, 120));
     await c.close();

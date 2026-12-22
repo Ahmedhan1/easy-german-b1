@@ -72,8 +72,18 @@
   const api = (p) => { if (!MEMO_P.has(p)) return api0(p); const m = MEMO.get(p); if (m && Date.now() - m.at < 30e3) return m.q;
     const q = api0(p); MEMO.set(p, { at: Date.now(), q }); q.catch(() => MEMO.delete(p)); return q; };
   api.drop = () => MEMO.clear(); addEventListener("dd:write", api.drop);
-  let ME = await api("/api/me").catch(() => ({}));
-  if (!ME.ok) return location.replace("/account/");
+  // The server does not answer (daily request limit reached, outage): the page then works with the last known account data
+  // of this browser (kept at most 7 days, without phone, e-mail and birth data), so the lessons still open; progress stays
+  // here and is sent later. The content files keep their own check on the server.
+  const MEK = "dd_me", forget = () => { try { localStorage.removeItem(MEK); } catch {} };
+  let ME = await api("/api/me?pre=1").catch(() => ({ down: true }));
+  const PRE = ME.pre || {}; delete ME.pre; for (const k of MEMO_P) if (PRE[k]) MEMO.set(k, { at: Date.now(), q: Promise.resolve(PRE[k]) });   // came along with the account
+  if (ME.ok) try { const { phone, email, birth_date, birth_place, city, lic_key, ...user } = ME.user; localStorage.setItem(MEK, JSON.stringify({ at: Date.now(), me: { ...ME, user, next_session: null } })); } catch {}
+  else if (ME.down) { let K = null; try { K = JSON.parse(localStorage.getItem(MEK) || "null"); } catch {}
+    if (K && Date.now() - K.at < 7 * 864e5) ME = { ...K.me, down: true };
+    else { const m = { ar: ["الخدمة مشغولة الآن", "حسابك وتقدّمك محفوظان. جرّب مرة أخرى بعد قليل.", "جرّب مرة أخرى"], en: ["The service is busy right now", "Your account and progress are safe. Please try again in a little while.", "Try again"], de: ["Der Dienst ist gerade ausgelastet", "Dein Konto und dein Fortschritt sind sicher. Bitte versuche es gleich noch einmal.", "Erneut versuchen"] }[lang];
+      document.body.innerHTML = `<main class="wrap" id="downP" style="max-width:520px;margin:12vh auto;padding:0 16px"><div class="card"><h2 class="mt0">${m[0]}</h2><p>${m[1]}</p><button type="button" class="btn gold" onclick="location.reload()">${m[2]}</button></div></main>`; return; } }
+  if (!ME.ok) { forget(); return location.replace("/account/"); }
   const C = await DD.config();
   // the free trial = the A1.1 sample (content/learn/trial.json) + book A1.1, for the hours set in the admin (settings «trial»)
   const TH = +((C.trial || {}).hours || 24), THT = TH % 24 ? TH + " h" : (TH / 24) + (lang === "ar" ? (TH === 24 ? " يوم" : " أيام") : lang === "de" ? (TH === 24 ? " Tag" : " Tage") : (TH === 24 ? " day" : " days"));
@@ -115,11 +125,11 @@
       <span>👀 <b>وضع المعاينة</b>: أنت ترى المنصة مثل طالب مشترك في كل المستويات والكتب. ما تنجزه هنا لا يظهر للترينرز ولا في الإحصائيات، ولا يوجد شهادات ولا حجز حقيقي.</span>
       <span style="display:flex;gap:8px;align-items:center"><label class="small">المستوى</label><select class="f small" id="pvLv" style="width:auto">${["A1", "A2", "B1", "B2", "C1"].map((l) => `<option${l === cur ? " selected" : ""}>${l}</option>`).join("")}</select><a class="btn navy sm" href="/admin/">↩ لوحة التحكم</a><button type="button" class="btn soft sm" id="pvExit">✕ خروج من المعاينة</button></span></div>`);
     // leave the preview: the student session of the preview account ends, the admin session stays (audit #23)
-    $("#pvExit").onclick = async () => { leaving = true; await post("/api/auth/logout", {}); location.replace("/admin/"); };
+    $("#pvExit").onclick = async () => { leaving = true; forget(); await post("/api/auth/logout", {}); location.replace("/admin/"); };
     $("#pvLv").onchange = async (e) => { e.target.disabled = true; const r = await post("/api/me/preview-level", { level: e.target.value }); if (r.ok) location.reload(); else { e.target.disabled = false; alert("لم يتغيّر المستوى، جرّب مرة أخرى."); } };
   }
   // the learning area (learn.js): path, reading, writing, exam training, videos – static content, open to every student
-  const DL = window.DDLearn({ V, lang, esc, icon, api, top: (t, x = "") => `<div class="topline"><h2>${t}</h2>${x}</div>`, booksTo: (to) => "/api/me/books?to=" + encodeURIComponent(to), C, ent: ME.ent, uid: ME.user.id, level: ME.level || (ME.placement && ME.placement.level) || "" });
+  const DL = window.DDLearn({ V, lang, esc, icon, api, top: (t, x = "") => `<div class="topline"><h2>${t}</h2>${x}</div>`, booksTo: (to) => "/api/me/books?to=" + encodeURIComponent(to), C, ent: ME.ent, pre: PRE, uid: ME.user.id, level: ME.level || (ME.placement && ME.placement.level) || "" });
   // daily reading (reading.js): only when the server says this account may read (settings.reading)
   const DR = ME.reading && window.DDReading ? window.DDReading({ V, lang, esc, icon, api, post, top: (t, x = "") => `<div class="topline"><h2>${t}</h2>${x}</div>` }) : null;
   const DI = window.DDInterview({ V, lang, esc, icon, top: (t, x = "") => `<div class="topline"><h2>${t}</h2>${x}</div>`, uid: ME.user.id });
@@ -157,14 +167,15 @@
     <div class="foot"><span class="un">${esc(ME.user.name)}</span><br><a href="#" id="logout" style="color:#AEB8D0">${X.out}</a></div>
     <div class="nscrim" data-mclose></div><nav class="bnav" id="bnav" aria-label="${MN.main}">${BK.map((k) => `<button type="button" data-bv="${k}">${icon(tabs.find((t) => t[0] === k)[1])}<span>${lab(k)}</span>${k === "msgs" ? `<span class="b" id="unreadB">${ME.unread || ""}</span>` : ""}</button>`).join("")}<button type="button" data-menu aria-controls="navSheet" aria-expanded="false">${icon("menu-2")}<span>${MN.menu}</span></button></nav>`;
   document.documentElement.classList.add("has-bnav");
-  $("#logout").onclick = async (e) => { e.preventDefault(); leaving = true; await post("/api/auth/logout", {}); location.replace("/"); };
+  $("#logout").onclick = async (e) => { e.preventDefault(); leaving = true; forget(); await post("/api/auth/logout", {}); location.replace("/"); };
   // Dabei Arcade: the link appears only when the server opens it for this account (switched off = nothing shown)
-  fetch("/api/me/arcade", { cache: "no-store" }).then((r) => (r.ok ? r.json() : {})).then((j) => {
-    if (!j.arcade || !j.arcade.open || $("#arcLink")) return;
+  if (ME.arcade_open && !$("#arcLink")) {   // comes with /api/me (no request of its own)
     const a = document.createElement("a"); a.id = "arcLink"; a.href = "/arcade/"; a.className = "arcl";
     a.innerHTML = `<span aria-hidden="true">🎮</span> ${esc({ ar: "ألعاب بالألماني", en: "Games in German", de: "Spiele auf Deutsch" }[lang])}`;
     const nt = $("#nav .navtabs"); (nt || $("#nav")).append(a);
-  }).catch(() => {});
+  }
+  if (ME.down) { const m = document.createElement("div"); m.id = "downB"; m.setAttribute("role", "status"); m.style.cssText = "background:#FFF7DB;border-bottom:1px solid #E7C65A;padding:10px 16px;text-align:center;font-weight:600";
+    m.textContent = { ar: "الدروس والكتب تعمل. الرسائل والحجز والتصحيح تعود بعد قليل، وتقدّمك محفوظ على هذا الجهاز ويُرسل تلقائيًا.", en: "Lessons and books work. Messages, booking and corrections will be back shortly; your progress is saved on this device and sent automatically.", de: "Lektionen und Bücher funktionieren. Nachrichten, Buchung und Korrektur sind bald zurück; dein Fortschritt ist auf diesem Gerät gespeichert und wird automatisch gesendet." }[lang]; document.body.prepend(m); }
   // the assistant knows the sections this account may open and can start the next lesson (its answers carry buttons)
   if (C.ai && active) { DD.coach({ guide: DL.guide, sec: Object.fromEntries(tabs.filter((t) => t[0] !== "-" && !t[2]).map(([k]) => [k, String(lab(k)).replace(/<[^>]*>/g, "")])) }); const cb = $("#coachBtn"), f = $("#nav .foot"); if (cb && f) $("#nav").insertBefore(cb, f); }   // part of the menu, never over the page (PQ-02)
   const top = (title, extra = "") => `<div class="topline"><h2>${title}</h2>${extra}</div>`;
@@ -581,7 +592,7 @@
         <hr style="border:0;border-top:1px solid #eee;margin:18px 0"><p style="display:flex;gap:8px;flex-wrap:wrap;margin:0"><a class="btn soft sm" href="#profile" data-go="profile" style="white-space:normal;max-width:100%">${icon("user-check")} ${ST.prof}</a><button type="button" class="btn soft sm" id="tourAgain">🧭 ${{ ar: "الجولة التعريفية وهدفي", en: "Tour and my goal", de: "Rundgang und mein Ziel" }[lang]}</button><button type="button" class="btn soft sm" id="acctOut" style="color:var(--red)">⎋ ${X.out}</button><button type="button" class="btn soft sm" id="acctOutAll" style="color:var(--red)">⎋ ${{ ar: "خروج من كل الأجهزة", en: "Sign out on all devices", de: "Auf allen Geräten abmelden" }[lang]}</button></p></div>`;
       if (active) V.insertAdjacentHTML("beforeend", DK.parentCard());
       $("#tourAgain").onclick = () => { if (window.__ddWel) window.__ddWel.show(); };
-      $("#acctOut").onclick = async () => { leaving = true; await post("/api/auth/logout", {}); location.replace("/"); };
+      $("#acctOut").onclick = async () => { leaving = true; forget(); await post("/api/auth/logout", {}); location.replace("/"); };
       // SEC-08: ends this account's sessions on every phone and computer, this one included
       $("#acctOutAll").onclick = async () => { leaving = true; await post("/api/auth/logout-all", {}); location.replace("/"); };
       $("#pf").onsubmit = async (e) => { e.preventDefault(); const d = Object.fromEntries(new FormData(e.target));
@@ -673,8 +684,11 @@
   // the cart belongs to the account (same key as /shop/ uses for a signed-in user), never shared between accounts
   const CART_KEY = "dd_cart_u" + ME.user.id;
   const cartGet = () => { try { return JSON.parse(localStorage.getItem(CART_KEY) || "[]"); } catch { return []; } };
+  // the PDF shop of this account: kept 10 minutes in this tab (display only, the checkout checks prices on the server)
+  const catalog = async () => { const K = "dd_cat_" + (ME.user || {}).id + lang; try { const x = JSON.parse(sessionStorage.getItem(K) || "null"); if (x && Date.now() - x.at < 600e3) return x.c; } catch {}
+    const c = await fetch("/api/shop/catalog").then((r) => r.json()).catch(() => null); if (c && c.ok) try { sessionStorage.setItem(K, JSON.stringify({ at: Date.now(), c })); } catch {} return c; };
   const shopBlock = async (full) => {
-    const c = SHOPC || (SHOPC = await fetch("/api/shop/catalog").then((r) => r.json()).catch(() => null));
+    const c = SHOPC || (SHOPC = await catalog());
     if (!c || !c.ok || c.active === false) return "";
     const cart = cartGet(), has = (t, id) => cart.some((x) => x.t === t && String(x.id) === String(id)), own = new Set(c.owned || []), m = esc(tx(c.currency) || cur());
     const minP = Math.min(...c.books.map((b) => b.price)), cnt = cart.length;

@@ -879,6 +879,17 @@ async function api(req, env, ctx, p) {
   }
 
   if (p.startsWith("/api/shop/")) return shopApi(req, env, p);
+  // the dashboard asks /api/me?pre=1: the answers its first screen needs come along («pre»: path → answer), one Worker
+  // request instead of six. Each part runs through its normal handler with this request's cookie.
+  if (p === "/api/me" && req.method === "GET" && new URL(req.url).searchParams.get("pre") === "1") {
+    const r = await studentApi(req, env, p, ctx); if (!r || r.status !== 200) return r;
+    const me = await r.json(), lv = me.level ? String(me.level).slice(0, 2).toUpperCase() : "";
+    if (!me.ok) return json(me);
+    const get = async (/** @type {string} */ path) => { try { const u = new URL(path, req.url), x = await studentApi(new Request(u, { headers: req.headers }), env, u.pathname, ctx); return x && x.status === 200 ? [path, await x.json()] : null; } catch { return null; } };
+    const paths = ["/api/me/learn", ...(me.enrollment ? ["/api/me/continue", "/api/me/assignments", "/api/me/words", ...(CWEEKS[lv] ? ["/api/me/course?lv=" + lv] : [])] : [])];
+    me.pre = Object.fromEntries((await Promise.all(paths.map(get))).filter(Boolean));
+    return json(me, 200, { "Cache-Control": "no-store" });
+  }
   if (p.startsWith("/api/auth/") || p === "/api/me" || p.startsWith("/api/me/") || p === "/api/cert" || p === "/api/placement") return studentApi(req, env, p, ctx);
 
   // Operational totals only. No event identifiers, test answers, visitor profiles or contact details.
@@ -2699,7 +2710,8 @@ async function studentApi(req, env, p, ctx) {
     if (next && next.link && next.level !== "HIRE" && level && CWEEKS[level] && enr) { await courseTables(env);
       const w = next.week ? int(next.week) : ((await sessWeeks(env, u.id, level, enr.start)).find((x) => x.id === next.id) || { w: 0 }).w;
       if (w && !sessionWeekOk(await courseState(env, u, level, ent), w).ok) next.link = null; }
-    return json({ ok: true, ent, reading: rdMay(rdCfg(await getSettings(env)), ent), trial: tr ? Date.parse(tr.trial_until) : null, placement: pl ? { ...pl, final: pl.review === "released" && pl.final ? JSON.parse(pl.final) : null, level: pl.review === "released" ? pl.level : null } : null, user: pub(u), enrollment: enr ? { ...enr, levels: JSON.parse(enr.levels), sessions_used: used } : null, level, points: pts, rank, certificates: certs, trainer, unread, next_session: next, exam: ex, streak: st });
+    const aset = await arcadeSettings(env), arcade_open = u.role === "preview" || (aset.enabled && !aset.staff_only) || !!(await adminSession(env, req).catch(() => null));   // the games link of the app
+    return json({ ok: true, ent, arcade_open, reading: rdMay(rdCfg(await getSettings(env)), ent), trial: tr ? Date.parse(tr.trial_until) : null, placement: pl ? { ...pl, final: pl.review === "released" && pl.final ? JSON.parse(pl.final) : null, level: pl.review === "released" ? pl.level : null } : null, user: pub(u), enrollment: enr ? { ...enr, levels: JSON.parse(enr.levels), sessions_used: used } : null, level, points: pts, rank, certificates: certs, trainer, unread, next_session: next, exam: ex, streak: st });
   }
   if (p === "/api/placement" && Mth === "POST") {
     if (u.role === "preview") return json({ ok: false, error: "هذا وضع معاينة: الاختبار لا يُسجَّل ولا يذهب للمراجعة. جرّبه بحساب طالب لو تريد أن ترى النتيجة." }, 400);

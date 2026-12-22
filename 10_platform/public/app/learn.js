@@ -28,9 +28,9 @@ window.DDLearn = (ctx) => {
   const P = (() => { try { return JSON.parse(localStorage.getItem(LKEY) || "{}"); } catch { return {}; } })();
   const iso = (d) => new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10), today = () => iso(new Date());
   let pushT = null, dirty = false;
-  const flush = () => { if (!dirty) return; dirty = false; clearTimeout(pushT); api.drop && api.drop(); fetch("/api/me/learn", { method: "POST", keepalive: true, headers: { "Content-Type": "application/json" }, body: JSON.stringify({ data: P }) }).then((r) => { if (!r.ok) dirty = true; }).catch(() => { dirty = true; }); };
-  const push = () => { dirty = true; clearTimeout(pushT); pushT = setTimeout(flush, 1200); };
-  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") flush(); });
+  const flush = () => { if (!dirty) return; dirty = false; clearTimeout(pushT); pushT = null; api.drop && api.drop(); fetch("/api/me/learn", { method: "POST", keepalive: true, headers: { "Content-Type": "application/json" }, body: JSON.stringify({ data: P }) }).then((r) => { if (!r.ok) dirty = true; }).catch(() => { dirty = true; }); };
+  const push = () => { dirty = true; if (!pushT) pushT = setTimeout(flush, 20000); };   // one request for everything done in 20 s; leaving the page sends at once
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") flush(); }); addEventListener("pagehide", flush);
   const save = (sync = true) => { try { localStorage.setItem(LKEY, JSON.stringify(P)); } catch {} if (sync) push(); };
   const tick = () => { const D = (P.days = P.days || {}); D[today()] = (D[today()] || 0) + 1; };
   const mark = (k, id, v = 1) => { (P[k] = P[k] || {})[id] = v; tick(); save(); if (ENT0.trial && !ENT0.paid && !ENT0.all) setTimeout(() => tasterCheck().catch(() => {}), 400); };
@@ -52,7 +52,7 @@ window.DDLearn = (ctx) => {
       h.st = mx(h.st, v.st); if (v.done && !h.done) h.done = v.done; if (v.heard) h.heard = 1; h.sh = mx(h.sh, v.sh);
       if (v.ty) { h.ty = h.ty || {}; for (const [k, t] of Object.entries(v.ty)) h.ty[k] = mx(h.ty[k], t); } }
   };
-  const synced = fetch("/api/me/learn").then((r) => (r.ok ? r.json() : null)).then((r) => { if (!r || !r.ok) return; const before = JSON.stringify(r.data || {}); merge(r.data); save(false); if (JSON.stringify(P) !== before) push(); }).catch(() => {});
+  const synced = (ctx.pre && ctx.pre["/api/me/learn"] ? Promise.resolve(ctx.pre["/api/me/learn"]) : fetch("/api/me/learn").then((r) => (r.ok ? r.json() : null))).then((r) => { if (!r || !r.ok) return; const before = JSON.stringify(r.data || {}); merge(r.data); save(false); if (JSON.stringify(P) !== before) push(); }).catch(() => {});
   const ready = Promise.race([synced, new Promise((r) => setTimeout(r, 2500))]);
   const streak = () => { const D = P.days || {}; let n = 0, t = new Date(); if (!D[iso(t)]) t = new Date(t - 864e5); while (D[iso(t)] && n < 999) { n++; t = new Date(t - 864e5); } return n; };
   // vocabulary trainer: saved words with Leitner boxes (0 → 6), next review after 0, 1, 2, 4, 8, 16, 32 days
@@ -87,9 +87,12 @@ window.DDLearn = (ctx) => {
       else if (v && typeof v === "object" && o[k] && typeof o[k] === "object" && !Array.isArray(o[k])) { for (const [kk, vv] of Object.entries(v)) o[k][kk] = Array.isArray(vv) && Array.isArray(o[k][kk]) ? mergeJ([{ x: o[k][kk] }, { x: vv }]).x : vv; }
       else if (!(k in o)) o[k] = v;
     } return o; };
+  // the server cannot build the pack (daily request limit): the same parts one by one as plain files
+  const pack = (n, bs) => fetch("/learn/pack/" + n + ".json?b=" + bs.join(",")).then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+    .catch((e) => (e === 403 ? [] : Promise.all(bs.map((b) => fetchJ("/learn/lv/" + b + "/" + n + ".json").catch(() => ({}))))));
   const data = (n) => cache[n] || (cache[n] = ENT.all ? fetchJ("/learn/" + n + ".json")
     : n === "beruf" ? fetchJ("/learn/lv/paid/beruf.json")
-    : fetchJ("/learn/pack/" + n + ".json?b=" + ["common", ...(ENT.levels || []), ...((ENT.trial || ENT.paid) && !(ENT.levels || []).includes("A1") ? ["trial"] : [])].join(","))
+    : pack(n, ["common", ...(ENT.levels || []), ...((ENT.trial || ENT.paid) && !(ENT.levels || []).includes("A1") ? ["trial"] : [])])
       .then((a) => Array.isArray(a) ? a : [], () => []).then(mergeJ));   // one request per section: the worker sends every part the account may read
   // a level outside the plan is never rendered: asking for it (old link, typed hash) shows your own level instead
   const canSee = (l) => isOpen(l) || (ENT.trial && l === "A1");
@@ -101,6 +104,7 @@ window.DDLearn = (ctx) => {
     if (r.ok) location.reload(); else { b.disabled = false; alert(r.error || "…"); } });
   const shuffle = (a, seed) => { const r = a.map((x, i) => [x, i]); let s = seed; for (let i = r.length - 1; i > 0; i--) { s = (s * 9301 + 49297) % 233280; const j = Math.floor((s / 233280) * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; } return r; };
   const hash = (s) => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 100000, 7);
+  const cast = (d, lv) => ((lv || d.lv) === "C1" ? d.lines.map(([w, t]) => [{ A: "W", B: "M" }[w] || w, t]) : d.lines);   // C1 has its own two voices (tools/voice_build.py)
   const speak = (t, rate = 0.9, o) => { if (window.DSpeak) DSpeak.speak(Array.isArray(t) ? t : [["N", t]], rate, o); };
   const hush = () => { if (window.DSpeak) DSpeak.stop(); };
   const split = (t) => (window.DSpeak ? DSpeak.split(t) : String(t).match(/[^.!?]+[.!?]*/g) || []);
@@ -305,8 +309,8 @@ const KIND = { gespraech: "", telefon: "", durchsage: "", interview: "", monolog
   const cSig = (S) => S ? JSON.stringify(S.weeks.map((w) => [w.open, w.items.map((i) => i.st + (i.lock ? "L" : ""))])) : "";
   const cState = (lv, fresh) => {
     if (CQ[lv] && (!fresh || Date.now() - (CT[lv] || 0) < 30e3)) return CQ[lv];
-    const request = fetch("/api/me/course?lv=" + encodeURIComponent(lv), { cache:"no-store" })
-      .then(r => r.ok ? r.json() : null).catch(() => null).then(S => {
+    const cu = "/api/me/course?lv=" + encodeURIComponent(lv), p0 = ctx.pre && ctx.pre[cu]; if (p0) delete ctx.pre[cu];   // the first answer comes with /api/me
+    const request = (p0 ? Promise.resolve(p0) : fetch(cu, { cache:"no-store" }).then(r => r.ok ? r.json() : null)).catch(() => null).then(S => {
         if (CQ[lv] !== request) return CQ[lv] || null;
         if (!S?.ok) { delete CQ[lv]; return null; }
         if (CS[lv] && cSig(CS[lv]) !== cSig(S)) for (const k of Object.keys(cache)) delete cache[k];
@@ -465,7 +469,7 @@ const KIND = { gespraech: "", telefon: "", durchsage: "", interview: "", monolog
       <div class="card" style="margin-top:12px"><h3 class="mt0">${L.spCheck}</h3>${u.check.map((c) => `<label style="display:flex;gap:8px;align-items:center;direction:ltr;text-align:left;font-family:var(--fl);margin:4px 0"><input type="checkbox" class="spCk"> ${esc(c)}</label>`).join("")}
       <button type="button" class="btn navy" id="spDn" style="margin-top:10px">${got("speak", u.id) ? "✓ " + L.done : L.spMark}</button></div></div></div>`;
     if (u.img) (CRED ? Promise.resolve() : fetch("/learn/img/de/credits.json").then((r) => r.json()).then((c) => { CRED = c; }).catch(() => {})).then(() => { const c = cred(u.img); if (c && $("#spCr")) $("#spCr").innerHTML = c; });
-    $("#spMp").onclick = () => { speak(u.lines, 1); $("#spMl").style.display = "block"; }; $("#spMs").onclick = () => speak(u.lines, 0.75); $("#spMx").onclick = () => hush();
+    $("#spMp").onclick = () => { speak(cast(u, lv), 1); $("#spMl").style.display = "block"; }; $("#spMs").onclick = () => speak(cast(u, lv), 0.75); $("#spMx").onclick = () => hush();
     $("#spMt").onclick = () => { const m = $("#spMl"); m.style.display = m.style.display === "none" ? "block" : "none"; };
     V.onclick = (e) => { const b = e.target.closest("[data-ph]"); if (b) speak(u.phr[+b.dataset.ph][0], 0.9); };
     if (canRec) {
@@ -592,7 +596,7 @@ const KIND = { gespraech: "", telefon: "", durchsage: "", interview: "", monolog
         const o = e.target.closest("[data-mo]"); if (o && !o.disabled) { st.ans[o.dataset.mo] = +o.dataset.i; keep(); o.parentElement.querySelectorAll(".o").forEach((b) => b.classList.toggle("sel", b === o)); return; }
         const pb = e.target.closest("[data-mplay]"); if (pb && !pb.disabled) { const t = HT.find((x) => x.id === pb.dataset.mplay); st.plays[t.id] = +(st.plays[t.id] || 0) + 1; keep(); const pl = st.plays[t.id];
           V.querySelectorAll("[data-mplay]").forEach((b) => (b.disabled = true)); $(`[data-mpl="${t.id}"]`).textContent = MX.playing;
-          speak(t.lines, lv === "A1" ? 0.85 : lv === "A2" ? 0.92 : 1, { onEnd: () => { const sp = $(`[data-mpl="${t.id}"]`); if (sp) sp.textContent = MX.plays(pl); V.querySelectorAll("[data-mplay]").forEach((b) => { b.disabled = +(st.plays[b.dataset.mplay] || 0) >= 2 || Date.now() >= st.end[m]; }); } }); return; }
+          speak(cast(t, lv), lv === "A1" ? 0.85 : lv === "A2" ? 0.92 : 1, { onEnd: () => { const sp = $(`[data-mpl="${t.id}"]`); if (sp) sp.textContent = MX.plays(pl); V.querySelectorAll("[data-mplay]").forEach((b) => { b.disabled = +(st.plays[b.dataset.mplay] || 0) >= 2 || Date.now() >= st.end[m]; }); } }); return; }
         const mb = e.target.closest("[data-mmod]"); if (mb) { st.mod = mb.dataset.mmod; keep(); render(); window.scrollTo(0, 0); return; }
         if (e.target.closest("#mkDone")) { const left = QS.filter((q) => st.ans[q.k] == null).length, c = $("#mkConf"); $("#mkConfT").textContent = MX.sure(left); c.hidden = false; c.scrollIntoView({ block: "center", behavior: "smooth" }); $("#mkYes").focus(); return; }
         if (e.target.closest("#mkYes")) return handIn();
@@ -917,7 +921,7 @@ const KIND = { gespraech: "", telefon: "", durchsage: "", interview: "", monolog
       if (!heard) { $("#hT").disabled = true; $("#hT").title = L.trLock; $("#hTx").insertAdjacentHTML("beforebegin", `<p class="small muted" id="hLk">🔒 ${L.trLock}</p>`); }
       const LN = [...V.querySelectorAll("#hTx .sn")], cur = (i) => LN.forEach((x, j) => x.classList.toggle("cur", j === i));
       let started = false; const lk = () => { const e = $("#hLk"); if (e) e.remove(); unlock(); };
-      const play = (r) => { started = true; speak(d.lines, r, { onPart: (i) => cur(lineOf[i]), onEnd: () => { cur(-1); lk(); } }); };
+      const play = (r) => { started = true; speak(cast(d), r, { onPart: (i) => cur(lineOf[i]), onEnd: () => { cur(-1); lk(); } }); };
       $("#hP").onclick = () => play(+$("#hR").value || 1); $("#hS").onclick = () => play(0.75); $("#hX").onclick = () => { hush(); cur(-1); if (started) lk(); };
       $("#hT").onclick = (e) => { const x = $("#hTx"), on = x.style.display === "none"; x.style.display = on ? "block" : "none"; e.target.textContent = on ? L.hideT : L.trans; };
       V.onclick = (e) => { const b = e.target.closest("[data-say]"); if (b) return speak(b.dataset.say, 0.9); if (e.target.closest("[data-saveall]")) $("#saR").textContent = L.savedAll(saveAll(d.words)); };

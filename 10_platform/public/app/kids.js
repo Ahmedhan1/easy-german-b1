@@ -33,7 +33,7 @@ window.DDKids = (ctx) => {
   const spic = (s) => (s[3] ? `<img class="kd-s" src="${esc(s[3])}" alt="" width="800" height="640" loading="lazy">` : ""), fc = (e) => `<img class="kd-f" src="/learn/img/kids/e/${[...e].map((x) => x.codePointAt(0).toString(16)).filter((x) => x !== "fe0f").join("-")}.webp" alt="" width="64" height="64" loading="lazy">`;
   const pic = (w, c = "") => (w[4] ? `<img class="kd-p ${c}" src="${esc(w[4])}" alt="" loading="lazy">` : `<span class="kd-e ${c}" aria-hidden="true">${esc(w[3])}</span>`);
   const wm = (w) => (lang === "ar" ? w[1] : lang === "en" ? w[2] : "");
-  const say = (de, r = 0.9) => speak(de, r);
+  const say = (de, r = 0.9, who = "G") => speak([[who, de]], r), KID = { A: "G", B: "O", C: "W", D: "D" };   // a girl and a boy read aloud (tools/voice_build.py)
   const lgo = (...a) => `data-lgo='${esc(JSON.stringify(["kids", ...a]))}'`;
   const party = () => { if (matchMedia("(prefers-reduced-motion: reduce)").matches) return; const d = document.createElement("div"); d.className = "kd-cf"; d.setAttribute("aria-hidden", "true"); d.innerHTML = Array.from({ length: 26 }, (_, i) => `<i style="left:${(i * 37) % 100}%;animation-delay:${(i % 9) * 60}ms">${["⭐", "🎉", "🟡", "🔵", "🟢"][i % 5]}</i>`).join(""); document.body.append(d); setTimeout(() => d.remove(), 2600); };
 
@@ -129,7 +129,7 @@ window.DDKids = (ctx) => {
         ${u.rh ? `<div class="card" style="text-align:center"><b>🎵 ${L.rh}</b><p class="de" lang="de" dir="ltr" style="font-size:19px;line-height:1.8;margin:6px 0">${u.rh.map(esc).join("<br>")}</p><button type="button" class="btn soft sm" id="kdR">🔊 ${L.hear}</button></div>` : ""}${u.fx ? `<div class="card"><b>🇩🇪 ${L.fx}</b><p class="de" lang="de" dir="ltr" style="margin:6px 0">${esc(u.fx.de)}</p>${lang === "de" ? "" : `<p style="margin:0">${esc(u.fx[lang] || "")}</p>`}</div>` : ""}`;
       const rb = S.querySelector("#kdR"); if (rb) rb.onclick = () => say(u.rh.join(" "), 0.85);
       const DL = [...S.querySelectorAll(".kd-l")], of = u.d.flatMap(([, de], i) => kit.split(de).map(() => i));
-      const play = (r) => speak(u.d.map(([w, de]) => [w, de]), r, { onPart: (i) => { DL.forEach((d, k) => d.classList.toggle("on", k === of[i])); }, onEnd: () => { DL.forEach((d) => d.classList.remove("on")); if (S.isConnected) setSc(u, "story", 100); } });
+      const play = (r) => speak(u.d.map(([w, de]) => [KID[w] || w, de]), r, { onPart: (i) => { DL.forEach((d, k) => d.classList.toggle("on", k === of[i])); }, onEnd: () => { DL.forEach((d) => d.classList.remove("on")); if (S.isConnected) setSc(u, "story", 100); } });
       S.querySelector("#kdP").onclick = () => play(0.95); S.querySelector("#kdSl").onclick = () => play(0.75); S.querySelector("#kdX").onclick = () => { hush(); DL.forEach((d) => d.classList.remove("on")); };
       const t = S.querySelector("#kdT"); if (t) t.onclick = () => t.setAttribute("aria-pressed", String(!S.querySelector("#kdD").classList.toggle("kd-not")));
     },
