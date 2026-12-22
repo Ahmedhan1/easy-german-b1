@@ -34,6 +34,8 @@ for l in open("../docs/photos/C1_PHOTOS_NEEDED.md", encoding="utf-8"):
     if m: EN[m[1]] = m[2]
 for r in old.iter_rows(min_row=2, values_only=True):
     if r[0]: rows["c1"].append([r[0], "c1", "C1", r[2], r[3], r[4], PH + EN[r[0]].replace('"', "'"), "3:2 (1536×1024)"])
+for x in json.load(open(P + "lv/C1/listening.json"))["items"]:
+    if x["id"] in set(json.load(open("../docs/photos/temporary_pictures.json"))): rows["c1"].append([x["id"], "c1", "C1", "استماع", x["t"], x["sit"]["ar"], PH + x["sit"]["en"], "3:2 (1536×1024)"])
 L = [("c1-ki-arbeit", "Mitbestimmung im Betrieb", "مجلس العاملين يناقش الإدارة", "works council members and a manager around a meeting table discussing a new software, laptop open", "hand of an engineer adjusting a robot arm in a clean factory"),
  ("c1-anerkennung", "Reglementierte Berufe", "طبيب أجنبي مع زملائه في المستشفى", "foreign doctor in a white coat with two German colleagues in a hospital corridor", "certificates in a folder with stamps, passport and pen on a wooden desk, unreadable"),
  ("c1-schwammstadt", "Kleingärten", "حدائق صغيرة خاصة في المدينة", "German allotment garden colony with small huts, vegetable beds, an older couple watering plants", "green roof with plants on a modern apartment building"),
@@ -52,9 +54,11 @@ for i, de, ar, a, b in L:
 for v, a in ((1, "group of four adult learners of different backgrounds, one woman with hijab, working together at a table in a modern library in Berlin"), (2, "confident young professional woman with hijab presenting to colleagues in a bright office, city view of Frankfurt")):
     rows["c1book"].append([f"b-c1-cover{v}", "c1-book", "C1", f"غلاف كتاب C1.{v}", f"dabei Deutsch C1.{v}", "صورة الغلاف", PH.replace("horizontal 3:2", "vertical 3:4, calm area at the bottom") + a, "3:4 (1536×2048)"])
 FC = {"azubi": "young apprentices of different backgrounds with their trainer in a modern training workshop", "visum": "young man with a document folder and passport in front of a bright official building", "bewerbung": "job interview in a bright office, candidate and two interviewers", "callcenter": "smiling customer service agent with a headset in a modern office", "pflege": "nurse with hijab in blue scrubs talking kindly to an older patient", "mfa": "medical assistant at the reception of a doctor's practice", "it": "IT trainee at two monitors in an office, colleague beside him", "hotel": "hotel receptionist handing over a key card in a bright lobby", "koch": "cook trainee in white jacket cutting vegetables in a professional kitchen", "handel": "shop assistant advising a customer in a clothing shop", "logistik": "warehouse worker with safety vest scanning a parcel", "kfz": "car mechanic trainee working on an engine with the bonnet open", "elektro": "electrician trainee with helmet and safety glasses measuring at a fuse box", "erzieher": "nursery teacher sitting on the carpet with small children and wooden blocks"}
+T0 = set(json.load(open("../docs/photos/temporary_pictures.json")))   # copies of other photos, shown until the owner's arrive
 for f in json.load(open(P + "beruf.json"))["fields"]:
-    rows["beruf"].append(["f-" + f["id"], "beruf", f["lv"], "غلاف القسم", f["de"], f["t"]["ar"], PH + FC[f["id"]], "3:2 (1536×1024)"])
-    for u in f["units"]: rows["beruf"].append([u["id"], "beruf", u["lv"], "صورة محادثة", u["t"], u["sit"]["ar"], PH + u["sit"]["en"].rstrip(".") + f". Two people: {u['who']['A']} and {u['who']['B']}", "3:2 (1536×1024)"])
+    if "bf-" + f["id"] in T0: rows["beruf"].append(["bf-" + f["id"], "beruf", f["lv"], "غلاف القسم", f["de"], f["t"]["ar"], PH + FC[f["id"]], "3:2 (1536×1024)"])
+    for u in f["units"]:
+        if u["id"] in T0: rows["beruf"].append([u["id"], "beruf", u["lv"], "صورة محادثة", u["t"], u["sit"]["ar"], PH + u["sit"]["en"].rstrip(".") + f". Two people: {u['who']['A']} and {u['who']['B']}", "3:2 (1536×1024)"])
 SH = [("1- C1 المستوى", "c1"), ("2- كتاب C1", "c1book"), ("3- أطفال - صور", "kids"), ("4- أطفال - قصص", "comic"), ("5- أوسبيلدونج وفيزا", "beruf")]
 ids = [r[0] for v in rows.values() for r in v]; assert len(ids) == len(set(ids))
 wb = openpyxl.Workbook(); s = wb.active; s.title = "اقرأني أولًا"; s.sheet_view.rightToLeft = True
