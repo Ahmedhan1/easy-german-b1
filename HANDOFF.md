@@ -1,18 +1,21 @@
 # HANDOFF (single agent, keep short)
 
-Branch `claude/modest-newton-xiq6q4` (from `improve/platform-qa` @ 0876ce8d). Head: see `git log -1`. main untouched.
+Branch `claude/modest-newton-xiq6q4` (from `improve/platform-qa` @ 0876ce8d). Head: see `git log -1`. main: only dr.yml changed.
 The original Codex workspace was not available; all work was rebuilt from 0876ce8d.
 
-## State 2026-12-22 evening (read this first)
-- **Live:** website Pages `4ea5eb4e` = commit 29d3b1da (rollback: `3baf217a` = 03b61fa1, before that `0fb41f0c` = 14338e70); books: Pages project `easydeutsch` `b9d1f6db` (this one serves books.dabeideutsch.com) and Worker `easygerman-a1` version e60e2aff, both commit a008166b (rollback af6c6bef / 869ccdd1).
-- **New live:** kids' course redesigned with the video inside every unit (194 videos), videos inside 271 lessons (341 different), no channel/owner notes, new child and C1 voices, 65 Ausbildung photos, prices per country (`FX` in _worker.js; admin > shop), far fewer requests per student, clear Arabic on the public pages, header fits EN/DE.
-- **Tests:** learn 182, learn2 101, course 48, hire 63, interview 37, kids 36, lesson_videos 32, plan_day_one 88, seo 65, appnav 196, reading 74, access 37, roles 58, perms 46, mastery 54, levellocks 11 all pass. shop, subscribe, mockexam, bookvideos, trialui, words, continue, homework, plancard, public_pq: one FAIL each, "gis is not defined" (Google's sign-in script is blocked in the sandbox).
-- **Not tested:** video with sound, microphone, real parent mail, real quota exhaustion, live site signed in. `market_plan` stops at the callback form (Turnstile is blocked in the sandbox); `homework_receipts` needs the flag HOMEWORK_RECEIPTS=1.
-- **Books after the chapter removal:** `i18n/ar|de/bandN.txt` now follow the live numbering (`i18n/sync_from_live.py`); never upload older copies.
+## State 2026-12-22 night (read this first)
+- **Live:** website Pages `216ea4cc` = commit 591b1ba7 (rollback: `b2eeb1cd` = aee84a86, before that `4ea5eb4e` = 29d3b1da); books: Pages project `easydeutsch` `b9d1f6db` (serves books.dabeideutsch.com) and Worker `easygerman-a1` e60e2aff, both commit a008166b.
+- **Prices (owner, 2026-12-22):** A1 / Pro / Komplett = SAR 99/260/830, AED 99/260/800, KWD 20/30/100, USD 45/75/240; the other plans and the levels of the plan builder lie between them (`FX_PLAN`, `planLine` in _worker.js; admin > shop). Egypt, books, add-ons and other Arab currencies unchanged (rate + 15 %; Arab countries shown in USD too).
+- **Daily limits:** learning actions raised far above any real use (interview, shadowing, homework, messages, downloads, quizzes 10 tries an hour); login, registration, password and admin limits unchanged.
+- **Pictures:** all 88 of list 5 imported and live; no temporary picture left.
+- **Books, Arabic:** goals and titles of all 23 books in clear Arabic (KV `dabei:/bandN`, only `ar.o` and `ar.t` changed; backup R2 `build/i18n_live_20261222.tgz`). Grammar explanations stay in light Egyptian: owner said to fix only what is unclear. The live KV has newer vocabulary than `i18n/ar/vocab_*.tsv`: never upload the whole keys from the repo.
+- **DR:** schedule on `main` now uses this branch (693f4f87).
+- **Tests:** learn 182, learn2 101, course 48, kids 36, lesson_videos 32, mastery 54, plan_access 15, outage 12, adminmobile 17, global_checkout, market_plan and homework_receipts (both on a clean local DB, the second with HOMEWORK_RECEIPTS=1), offline_ui, fast_check pass. shop and subscribe: one FAIL each, "gis is not defined" (Google's script is blocked in the sandbox).
+- **Not tested:** video with sound, microphone, real parent mail, real quota exhaustion, live site signed in as a student.
+- **Repository is PUBLIC on GitHub** (`visibility: public`); going private costs Actions minutes, see docs/ops/REPO_PRIVACY_REPORT.md. Owner decides.
 - **Deploying from the sandbox:** the proxy replaces upload tokens: upload assets through the Cloudflare connector, then deploy without assets. From GitHub: `deploy.yml`.
-- **Backup account:** Sunday's schedule on `main` still checks out the old tool and fails; permanent fix = `dr.yml` on `main` (owner OK needed). By hand: run `dr.yml` on this branch.
 - **Do not touch trainer Mostafa Nasser's account** until the owner says so.
-- **Next:** pictures of `docs/photos/IMAGES_NEEDED_5.xlsx`; Egyptian wording inside the books (goals and grammar explanations, `i18n/ar`).
+- **Next:** Taptap Send receiver name and number from the owner -> admin shop settings only, never Git.
 
 ## Local setup (repeat in a fresh container)
 ```

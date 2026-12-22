@@ -53,4 +53,4 @@ The standby books Worker needs a workers.dev name on the backup account; the wor
 
 - **Production is only read.** The workflow writes only to the backup account. DNS and production settings are not touched.
 - **Personal data stays out of the logs.** The repository is public, so the logs show counts and names only, never values or tokens. Dumps live only in the private bucket of the backup account.
-- **The schedule needs the file on the default branch.** Until `dr.yml` is on `main`, the workflow runs only by hand (Run workflow on the branch).
+- **The schedule runs from `main`.** `main` carries only `dr.yml`; its checkout line names the working branch that holds the tool. When the working branch changes, change that line on `main`.
