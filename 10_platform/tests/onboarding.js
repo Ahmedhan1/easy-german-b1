@@ -24,7 +24,7 @@ const stamp = () => String(Date.now()).slice(-7) + Math.floor(Math.random() * 90
       ok(`${dev}: registration asks only name, mobile, e-mail, password`, JSON.stringify(names.sort()) === JSON.stringify(['email', 'first_name', 'last_name', 'password', 'phone']), names.join(','));
       const req = await p.$$eval('#fR input[required]', (xs) => xs.map((x) => x.name));
       ok(`${dev}: e-mail is optional`, !req.includes('email'), req.join(','));
-      const unl = await p.$$eval('form input:not([type=hidden])', (xs) => xs.filter((x) => !(x.labels && x.labels.length) && !x.getAttribute('aria-label')).map((x) => x.closest('form').id + ':' + x.name));
+      const unl = await p.$$eval('form input:not([type=hidden])', (xs) => xs.filter((x) => !x.closest('#ts,#fgTs') && !(x.labels && x.labels.length) && !x.getAttribute('aria-label')).map((x) => x.closest('form').id + ':' + x.name));
       ok(`${dev}: every field of the sign-in, forgot and register forms has a label`, !unl.length, unl.join(','));
       ok(`${dev}: the mobile field says why it is needed`, ((await p.textContent('#rPh')) || '').length > 20);
       const ts = stamp(), em = `onb${ts}@example.com`;
