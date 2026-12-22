@@ -6,7 +6,7 @@
    "de": "Lies die Aufgabe und markiere die Inhaltspunkte."
   },
   {
-   "ar": "اختار تعبيرات من «Redemittel» واكتب مسودة.",
+   "ar": "اختر تعبيرات من «Redemittel» واكتب مسودة.",
    "en": "Pick phrases from the Redemittel and write a draft.",
    "de": "Wähle Redemittel aus und schreib einen Entwurf."
   },
@@ -52,7 +52,8 @@
     "Verb auf Position 2",
     "Gruß und Name am Ende"
    ],
-   "model": "Liebe Frau Wagner,\nes tut mir leid, aber ich kann morgen leider nicht zum Kurs kommen. Ich bin krank und habe Fieber. Ich muss zu Hause bleiben. Was sind die Hausaufgaben? Können Sie mir bitte eine E-Mail schreiben?\nViele Grüße\nLina"
+   "model": "Liebe Frau Wagner,\nes tut mir leid, aber ich kann morgen leider nicht zum Kurs kommen. Ich bin krank und habe Fieber. Ich muss zu Hause bleiben. Was sind die Hausaufgaben? Können Sie mir bitte eine E-Mail schreiben?\nViele Grüße\nLina",
+   "img": "gen/a1-w1.webp"
   },
   {
    "id": "a1-w2",
@@ -84,7 +85,8 @@
     "alle 3 Punkte",
     "Fragezeichen bei Fragen"
    ],
-   "model": "Lieber Tom,\nvielen Dank für die Einladung! Ich komme gern zu deiner Party. Um wie viel Uhr beginnt sie? Was kann ich mitbringen? Ich kann einen Kuchen oder Getränke kaufen.\nBis Samstag!\nKarim"
+   "model": "Lieber Tom,\nvielen Dank für die Einladung! Ich komme gern zu deiner Party. Um wie viel Uhr beginnt sie? Was kann ich mitbringen? Ich kann einen Kuchen oder Getränke kaufen.\nBis Samstag!\nKarim",
+   "img": "gen/a1-w2.webp"
   },
   {
    "id": "a1-w3",
@@ -115,7 +117,8 @@
     "alle 3 Punkte",
     "Mit freundlichen Grüßen"
    ],
-   "model": "Sehr geehrte Damen und Herren,\nich möchte gern einen Deutschkurs am Abend machen. Ich arbeite am Tag. Wie viel kostet der Kurs? Und wann beginnt der nächste Kurs?\nMit freundlichen Grüßen\nOmar Saleh"
+   "model": "Sehr geehrte Damen und Herren,\nich möchte gern einen Deutschkurs am Abend machen. Ich arbeite am Tag. Wie viel kostet der Kurs? Und wann beginnt der nächste Kurs?\nMit freundlichen Grüßen\nOmar Saleh",
+   "img": "gen/a1-w3.webp"
   },
   {
    "id": "a1-w4",
@@ -147,7 +150,8 @@
     "Verb auf Position 2",
     "Viele Grüße + Name"
    ],
-   "model": "Liebe Anna,\nich habe eine neue Wohnung! Sie ist in Nasr City, nicht weit von der Metro. Die Wohnung hat zwei Zimmer, eine kleine Küche und einen Balkon. Das Wohnzimmer ist groß und hell. Möchtest du mich am Samstag um vier Uhr besuchen? Ich mache Kaffee und Kuchen.\nViele Grüße\nLina"
+   "model": "Liebe Anna,\nich habe eine neue Wohnung! Sie ist in Nasr City, nicht weit von der Metro. Die Wohnung hat zwei Zimmer, eine kleine Küche und einen Balkon. Das Wohnzimmer ist groß und hell. Möchtest du mich am Samstag um vier Uhr besuchen? Ich mache Kaffee und Kuchen.\nViele Grüße\nLina",
+   "img": "gen/a1-w4.webp"
   },
   {
    "id": "a1-w5",
@@ -201,7 +205,8 @@
      "بكام؟",
      "How much is it?"
     ]
-   ]
+   ],
+   "img": "gen/a1-w5.webp"
   },
   {
    "id": "a1-w6",
@@ -256,7 +261,8 @@
      "قريب",
      "soon"
     ]
-   ]
+   ],
+   "img": "gen/a1-w6.webp"
   },
   {
    "id": "a1-w7",
@@ -310,7 +316,8 @@
      "يفرح",
      "to be happy"
     ]
-   ]
+   ],
+   "img": "gen/a1-w7.webp"
   },
   {
    "id": "a1-w8",
@@ -364,7 +371,8 @@
      "الميناء",
      "port"
     ]
-   ]
+   ],
+   "img": "gen/a1-w8.webp"
   },
   {
    "id": "a1-w9",
@@ -417,7 +425,8 @@
      "العيادة",
      "surgery"
     ]
-   ]
+   ],
+   "img": "gen/a1-w9.webp"
   },
   {
    "id": "a1-w10",
@@ -471,7 +480,8 @@
      "يرجع",
      "to be back"
     ]
-   ]
+   ],
+   "img": "gen/a1-w10.webp"
   },
   {
    "id": "a2-w1",
@@ -503,7 +513,8 @@
     "Perfekt/Präsens richtig",
     "Gruß am Ende"
    ],
-   "model": "Hallo Julia,\ntut mir leid, mein Bus hat 20 Minuten Verspätung. Ich bin ungefähr um halb fünf im Café. Bestell doch schon einen Tee oder lies ein bisschen. Ich beeile mich!\nBis gleich\nHana"
+   "model": "Hallo Julia,\ntut mir leid, mein Bus hat 20 Minuten Verspätung. Ich bin ungefähr um halb fünf im Café. Bestell doch schon einen Tee oder lies ein bisschen. Ich beeile mich!\nBis gleich\nHana",
+   "img": "gen/a2-w1.webp"
   },
   {
    "id": "a2-w2",
@@ -535,7 +546,8 @@
     "alle 3 Punkte",
     "höfliche Bitte (Könnten Sie …?)"
    ],
-   "model": "Sehr geehrter Herr Schulz,\nseit gestern funktioniert die Heizung in meiner Wohnung nicht mehr. Es ist sehr kalt, besonders am Abend. Könnten Sie bitte einen Handwerker schicken? Ich bin jeden Tag ab 16 Uhr zu Hause, am Samstag den ganzen Tag.\nMit freundlichen Grüßen\nYoussef Hassan"
+   "model": "Sehr geehrter Herr Schulz,\nseit gestern funktioniert die Heizung in meiner Wohnung nicht mehr. Es ist sehr kalt, besonders am Abend. Könnten Sie bitte einen Handwerker schicken? Ich bin jeden Tag ab 16 Uhr zu Hause, am Samstag den ganzen Tag.\nMit freundlichen Grüßen\nYoussef Hassan",
+   "img": "gen/a2-w2.webp"
   },
   {
    "id": "a2-w3",
@@ -568,7 +580,8 @@
     "Konnektoren: und, aber, dann",
     "Gruß"
    ],
-   "model": "Lieber Paul,\nam Wochenende war ich mit meiner Freundin Sara in Hamburg. Wir sind mit dem Zug gefahren. Am Samstag haben wir den Hafen und die Elbphilharmonie besucht. Die alten Häuser in der Speicherstadt haben mir sehr gut gefallen. Nicht so schön war das Wetter: Es hat den ganzen Tag geregnet.\nLiebe Grüße\nHana"
+   "model": "Lieber Paul,\nam Wochenende war ich mit meiner Freundin Sara in Hamburg. Wir sind mit dem Zug gefahren. Am Samstag haben wir den Hafen und die Elbphilharmonie besucht. Die alten Häuser in der Speicherstadt haben mir sehr gut gefallen. Nicht so schön war das Wetter: Es hat den ganzen Tag geregnet.\nLiebe Grüße\nHana",
+   "img": "gen/a2-w3.webp"
   },
   {
    "id": "a2-w4",
@@ -600,7 +613,8 @@
     "alle 3 Punkte",
     "Vorschlag mit Können wir …?"
    ],
-   "model": "Lieber Herr Braun,\nvielen Dank für die Einladung zu Ihrer Abschiedsfeier. Leider kann ich am Freitag nicht kommen, weil meine Schwester aus Ägypten zu Besuch kommt und ich sie vom Flughafen abholen muss. Das tut mir sehr leid. Können wir vielleicht nächste Woche zusammen Mittag essen? Ich lade Sie ein!\nViele Grüße\nOmar Saleh"
+   "model": "Lieber Herr Braun,\nvielen Dank für die Einladung zu Ihrer Abschiedsfeier. Leider kann ich am Freitag nicht kommen, weil meine Schwester aus Ägypten zu Besuch kommt und ich sie vom Flughafen abholen muss. Das tut mir sehr leid. Können wir vielleicht nächste Woche zusammen Mittag essen? Ich lade Sie ein!\nViele Grüße\nOmar Saleh",
+   "img": "gen/a2-w4.webp"
   },
   {
    "id": "a2-w5",
@@ -654,7 +668,8 @@
      "الأوراق",
      "documents"
     ]
-   ]
+   ],
+   "img": "gen/a2-w5.webp"
   },
   {
    "id": "a2-w6",
@@ -707,7 +722,8 @@
      "لأن",
      "because"
     ]
-   ]
+   ],
+   "img": "gen/a2-w6.webp"
   },
   {
    "id": "a2-w7",
@@ -761,7 +777,8 @@
      "ملصق الإرجاع",
      "return label"
     ]
-   ]
+   ],
+   "img": "gen/a2-w7.webp"
   },
   {
    "id": "a2-w8",
@@ -815,7 +832,8 @@
      "يقترح",
      "to suggest"
     ]
-   ]
+   ],
+   "img": "gen/a2-w8.webp"
   },
   {
    "id": "a2-w9",
@@ -869,7 +887,8 @@
      "حيوان أليف",
      "pet"
     ]
-   ]
+   ],
+   "img": "gen/a2-w9.webp"
   },
   {
    "id": "a2-w10",
@@ -922,7 +941,8 @@
      "مدرّسة الفصل",
      "class teacher"
     ]
-   ]
+   ],
+   "img": "gen/a2-w10.webp"
   },
   {
    "id": "b1-w1",
@@ -956,7 +976,8 @@
     "Konnektoren (außerdem, deshalb)",
     "ca. 80 Wörter"
    ],
-   "model": "Lieber Max,\nwie geht es dir? Entschuldige, dass ich so lange nicht geschrieben habe, aber der Umzug war viel Arbeit. Meine neue Wohnung ist zwar klein, aber sehr hell und hat einen Balkon. Sie liegt nur zehn Minuten vom Bahnhof entfernt.\nBesonders gut gefällt mir in Leipzig, dass es so viele Parks gibt. Am Wochenende gehe ich oft am See spazieren. Außerdem sind die Leute hier sehr freundlich.\nHast du Lust, mich bald zu besuchen? Wie wäre es mit dem ersten Wochenende im Mai? Dann zeige ich dir die Stadt.\nIch freue mich auf deine Antwort!\nViele Grüße\nKarim"
+   "model": "Lieber Max,\nwie geht es dir? Entschuldige, dass ich so lange nicht geschrieben habe, aber der Umzug war viel Arbeit. Meine neue Wohnung ist zwar klein, aber sehr hell und hat einen Balkon. Sie liegt nur zehn Minuten vom Bahnhof entfernt.\nBesonders gut gefällt mir in Leipzig, dass es so viele Parks gibt. Am Wochenende gehe ich oft am See spazieren. Außerdem sind die Leute hier sehr freundlich.\nHast du Lust, mich bald zu besuchen? Wie wäre es mit dem ersten Wochenende im Mai? Dann zeige ich dir die Stadt.\nIch freue mich auf deine Antwort!\nViele Grüße\nKarim",
+   "img": "gen/b1-w1.webp"
   },
   {
    "id": "b1-w2",
@@ -989,7 +1010,8 @@
     "Schlusssatz",
     "ca. 80 Wörter"
    ],
-   "model": "Meiner Meinung nach sollten Handys im Unterricht verboten sein, aber in den Pausen erlaubt. Einerseits kann man mit dem Handy schnell Informationen suchen oder Wörter nachschlagen. Andererseits lenkt es viele Schüler ab, weil sie ständig Nachrichten lesen. Ein wichtiger Grund ist auch, dass Kinder in der Pause lieber miteinander sprechen sollten. Bei meinem kleinen Bruder habe ich gesehen, dass er sich ohne Handy viel besser konzentriert. Deshalb finde ich klare Regeln sinnvoll."
+   "model": "Meiner Meinung nach sollten Handys im Unterricht verboten sein, aber in den Pausen erlaubt. Einerseits kann man mit dem Handy schnell Informationen suchen oder Wörter nachschlagen. Andererseits lenkt es viele Schüler ab, weil sie ständig Nachrichten lesen. Ein wichtiger Grund ist auch, dass Kinder in der Pause lieber miteinander sprechen sollten. Bei meinem kleinen Bruder habe ich gesehen, dass er sich ohne Handy viel besser konzentriert. Deshalb finde ich klare Regeln sinnvoll.",
+   "img": "gen/b1-w2.webp"
   },
   {
    "id": "b1-w3",
@@ -1021,7 +1043,8 @@
     "alle 3 Punkte",
     "Konjunktiv II für Bitten (Wäre es möglich …?)"
    ],
-   "model": "Sehr geehrte Frau Becker,\nleider kann ich am Freitag nicht zu unserem Termin kommen, weil ich an diesem Tag zur Ausländerbehörde muss. Wäre es möglich, den Termin auf Montag oder Dienstag nach dem Kurs zu verschieben?\nVielen Dank für Ihr Verständnis.\nMit freundlichen Grüßen\nMona Saleh"
+   "model": "Sehr geehrte Frau Becker,\nleider kann ich am Freitag nicht zu unserem Termin kommen, weil ich an diesem Tag zur Ausländerbehörde muss. Wäre es möglich, den Termin auf Montag oder Dienstag nach dem Kurs zu verschieben?\nVielen Dank für Ihr Verständnis.\nMit freundlichen Grüßen\nMona Saleh",
+   "img": "gen/b1-w3.webp"
   },
   {
    "id": "b1-w4",
@@ -1055,7 +1078,8 @@
     "alle 4 Punkte",
     "Mit freundlichen Grüßen"
    ],
-   "model": "Sehr geehrte Damen und Herren,\nmit großem Interesse habe ich Ihre Anzeige in der Zeitung gelesen. Ich heiße Karim Mansour, bin 24 Jahre alt und mache zurzeit eine Ausbildung als Pflegefachmann in Köln. Ich habe vor drei Monaten die B1-Prüfung bestanden und möchte jetzt B2 lernen.\nKönnten Sie mir bitte mitteilen, wie viel der Intensivkurs kostet und an welchen Tagen er stattfindet? Da ich tagsüber arbeite, kann ich nur nach 17 Uhr kommen. Außerdem möchte ich wissen, ob es vor dem Kurs einen Einstufungstest gibt. Zum Schluss noch eine Frage: Gibt es eine Ermäßigung für Auszubildende?\nIch freue mich auf Ihre Antwort.\nMit freundlichen Grüßen\nKarim Mansour"
+   "model": "Sehr geehrte Damen und Herren,\nmit großem Interesse habe ich Ihre Anzeige in der Zeitung gelesen. Ich heiße Karim Mansour, bin 24 Jahre alt und mache zurzeit eine Ausbildung als Pflegefachmann in Köln. Ich habe vor drei Monaten die B1-Prüfung bestanden und möchte jetzt B2 lernen.\nKönnten Sie mir bitte mitteilen, wie viel der Intensivkurs kostet und an welchen Tagen er stattfindet? Da ich tagsüber arbeite, kann ich nur nach 17 Uhr kommen. Außerdem möchte ich wissen, ob es vor dem Kurs einen Einstufungstest gibt. Zum Schluss noch eine Frage: Gibt es eine Ermäßigung für Auszubildende?\nIch freue mich auf Ihre Antwort.\nMit freundlichen Grüßen\nKarim Mansour",
+   "img": "gen/b1-w4.webp"
   },
   {
    "id": "b1-w5",
@@ -1110,7 +1134,8 @@
      "نفسك …؟",
      "Would you like to …?"
     ]
-   ]
+   ],
+   "img": "gen/b1-w5.webp"
   },
   {
    "id": "b1-w6",
@@ -1164,7 +1189,8 @@
      "يتضرر من",
      "to suffer from"
     ]
-   ]
+   ],
+   "img": "gen/b1-w6.webp"
   },
   {
    "id": "b1-w7",
@@ -1219,7 +1245,8 @@
      "يرفق",
      "to enclose"
     ]
-   ]
+   ],
+   "img": "gen/b1-w7.webp"
   },
   {
    "id": "b1-w8",
@@ -1273,7 +1300,8 @@
      "الاحتفال",
      "party"
     ]
-   ]
+   ],
+   "img": "gen/b1-w8.webp"
   },
   {
    "id": "b1-w9",
@@ -1328,7 +1356,8 @@
      "فيش وتشبيه",
      "police certificate"
     ]
-   ]
+   ],
+   "img": "gen/b1-w9.webp"
   },
   {
    "id": "b1-w10",
@@ -1382,7 +1411,8 @@
      "الخلطة / المزيج",
      "mix"
     ]
-   ]
+   ],
+   "img": "gen/b1-w10.webp"
   },
   {
    "id": "b2-w1",
@@ -1419,7 +1449,8 @@
     "Fazit",
     "ca. 150 Wörter"
    ],
-   "model": "Zu der Frage, ob man ganz im Homeoffice arbeiten sollte, habe ich eine klare Meinung: Ein vollständiges Homeoffice halte ich nicht für sinnvoll.\nZwar spricht vieles dafür, von zu Hause zu arbeiten. Man spart den Weg zur Arbeit und kann sich seine Zeit freier einteilen. Dagegen spricht jedoch, dass der persönliche Kontakt zu den Kollegen fehlt und man sich schnell isoliert fühlt.\nIch habe selbst während meines ersten Jobs in Kairo ein halbes Jahr nur zu Hause gearbeitet. Anfangs fand ich das bequem, später fehlten mir aber die spontanen Gespräche, und ich habe viel langsamer gelernt als meine Kollegen im Büro. In Ägypten ist das Homeoffice außerdem noch nicht so verbreitet wie in Deutschland.\nEine mögliche Lösung wäre ein hybrides Modell mit festen Bürotagen für das ganze Team. Zusammenfassend lässt sich sagen, dass Flexibilität gut ist, solange der Austausch nicht verloren geht."
+   "model": "Zu der Frage, ob man ganz im Homeoffice arbeiten sollte, habe ich eine klare Meinung: Ein vollständiges Homeoffice halte ich nicht für sinnvoll.\nZwar spricht vieles dafür, von zu Hause zu arbeiten. Man spart den Weg zur Arbeit und kann sich seine Zeit freier einteilen. Dagegen spricht jedoch, dass der persönliche Kontakt zu den Kollegen fehlt und man sich schnell isoliert fühlt.\nIch habe selbst während meines ersten Jobs in Kairo ein halbes Jahr nur zu Hause gearbeitet. Anfangs fand ich das bequem, später fehlten mir aber die spontanen Gespräche, und ich habe viel langsamer gelernt als meine Kollegen im Büro. In Ägypten ist das Homeoffice außerdem noch nicht so verbreitet wie in Deutschland.\nEine mögliche Lösung wäre ein hybrides Modell mit festen Bürotagen für das ganze Team. Zusammenfassend lässt sich sagen, dass Flexibilität gut ist, solange der Austausch nicht verloren geht.",
+   "img": "gen/b2-w1.webp"
   },
   {
    "id": "b2-w2",
@@ -1452,7 +1483,8 @@
     "höfliche Vorschläge (Konjunktiv II)",
     "ca. 100 Wörter"
    ],
-   "model": "Sehr geehrte Frau Dr. Roth,\nleider muss ich Ihnen mitteilen, dass ich bis Ende nächster Woche krankgeschrieben bin. Deshalb kann ich die Präsentation für die Firma Lehmann am Mittwoch nicht halten, was ich sehr bedaure.\nIch würde vorschlagen, dass Herr Yilmaz die Präsentation übernimmt, da er an dem Projekt von Anfang an mitgearbeitet hat und die Zahlen gut kennt.\nGerne schicke ich ihm bis morgen Abend die Folien und meine Notizen. Falls es Fragen gibt, bin ich am Nachmittag telefonisch erreichbar.\nVielen Dank für Ihr Verständnis.\nMit freundlichen Grüßen\nAhmed Nasser"
+   "model": "Sehr geehrte Frau Dr. Roth,\nleider muss ich Ihnen mitteilen, dass ich bis Ende nächster Woche krankgeschrieben bin. Deshalb kann ich die Präsentation für die Firma Lehmann am Mittwoch nicht halten, was ich sehr bedaure.\nIch würde vorschlagen, dass Herr Yilmaz die Präsentation übernimmt, da er an dem Projekt von Anfang an mitgearbeitet hat und die Zahlen gut kennt.\nGerne schicke ich ihm bis morgen Abend die Folien und meine Notizen. Falls es Fragen gibt, bin ich am Nachmittag telefonisch erreichbar.\nVielen Dank für Ihr Verständnis.\nMit freundlichen Grüßen\nAhmed Nasser",
+   "img": "gen/b2-w2.webp"
   },
   {
    "id": "b2-w3",
@@ -1488,7 +1520,8 @@
     "klare Forderung mit Frist",
     "ca. 150 Wörter"
    ],
-   "model": "Sehr geehrte Damen und Herren,\nam 3. März habe ich bei Ihnen die Waschmaschine „Clean 700“ bestellt (Bestellnummer 48213). Laut Ihrer Website sollte sie innerhalb von drei Tagen geliefert werden. Tatsächlich kam sie erst nach zwei Wochen an – und zu meiner Enttäuschung ist die Tür beschädigt, sodass man das Gerät nicht benutzen kann.\nDadurch musste ich meine Wäsche wochenlang in einen Waschsalon bringen, was mich viel Zeit und Geld gekostet hat.\nIch erwarte daher, dass Sie mir innerhalb einer Woche ein neues, unbeschädigtes Gerät liefern und die beschädigte Maschine kostenlos abholen. Für die Verspätung bitte ich außerdem um einen angemessenen Preisnachlass.\nBitte teilen Sie mir bis zum 25. März mit, wann die Lieferung erfolgt. Andernfalls trete ich vom Kaufvertrag zurück und verlange den vollen Kaufpreis zurück.\nMit freundlichen Grüßen\nSalma Omar"
+   "model": "Sehr geehrte Damen und Herren,\nam 3. März habe ich bei Ihnen die Waschmaschine „Clean 700“ bestellt (Bestellnummer 48213). Laut Ihrer Website sollte sie innerhalb von drei Tagen geliefert werden. Tatsächlich kam sie erst nach zwei Wochen an – und zu meiner Enttäuschung ist die Tür beschädigt, sodass man das Gerät nicht benutzen kann.\nDadurch musste ich meine Wäsche wochenlang in einen Waschsalon bringen, was mich viel Zeit und Geld gekostet hat.\nIch erwarte daher, dass Sie mir innerhalb einer Woche ein neues, unbeschädigtes Gerät liefern und die beschädigte Maschine kostenlos abholen. Für die Verspätung bitte ich außerdem um einen angemessenen Preisnachlass.\nBitte teilen Sie mir bis zum 25. März mit, wann die Lieferung erfolgt. Andernfalls trete ich vom Kaufvertrag zurück und verlange den vollen Kaufpreis zurück.\nMit freundlichen Grüßen\nSalma Omar",
+   "img": "gen/b2-w3.webp"
   },
   {
    "id": "b2-w4",
@@ -1523,7 +1556,8 @@
     "Vorschlag + Schluss",
     "150–200 Wörter"
    ],
-   "model": "Meiner Meinung nach sind gute Deutschkenntnisse sehr wichtig, aber man sollte sie nicht in jedem Fall schon vor der Einreise verlangen.\nEinerseits hat es große Vorteile, wenn man die Sprache schon beherrscht. Man findet sich im Alltag schneller zurecht, kann mit Behörden sprechen und versteht die Kollegen von Anfang an. Gerade in Berufen wie der Pflege, in denen man mit Patienten kommuniziert, ist die Sprache sogar eine Frage der Sicherheit.\nAndererseits dauert es lange, eine Sprache bis zu einem hohen Niveau zu lernen. Viele Fachkräfte arbeiten in ihrem Heimatland Vollzeit und haben kaum Zeit für Kurse, die außerdem oft teuer sind. Dagegen lernt man eine Sprache am schnellsten dort, wo sie gesprochen wird. Wenn man zu hohe Anforderungen stellt, verliert Deutschland möglicherweise gute Leute an andere Länder.\nIch schlage deshalb vor, dass ein mittleres Niveau vor der Einreise genügt und die Arbeitgeber danach kostenlose Kurse während der Arbeitszeit anbieten.\nZusammenfassend lässt sich sagen: Deutsch ist der Schlüssel zur Integration, aber das Lernen sollte nicht an der Grenze enden."
+   "model": "Meiner Meinung nach sind gute Deutschkenntnisse sehr wichtig, aber man sollte sie nicht in jedem Fall schon vor der Einreise verlangen.\nEinerseits hat es große Vorteile, wenn man die Sprache schon beherrscht. Man findet sich im Alltag schneller zurecht, kann mit Behörden sprechen und versteht die Kollegen von Anfang an. Gerade in Berufen wie der Pflege, in denen man mit Patienten kommuniziert, ist die Sprache sogar eine Frage der Sicherheit.\nAndererseits dauert es lange, eine Sprache bis zu einem hohen Niveau zu lernen. Viele Fachkräfte arbeiten in ihrem Heimatland Vollzeit und haben kaum Zeit für Kurse, die außerdem oft teuer sind. Dagegen lernt man eine Sprache am schnellsten dort, wo sie gesprochen wird. Wenn man zu hohe Anforderungen stellt, verliert Deutschland möglicherweise gute Leute an andere Länder.\nIch schlage deshalb vor, dass ein mittleres Niveau vor der Einreise genügt und die Arbeitgeber danach kostenlose Kurse während der Arbeitszeit anbieten.\nZusammenfassend lässt sich sagen: Deutsch ist der Schlüssel zur Integration, aber das Lernen sollte nicht an der Grenze enden.",
+   "img": "gen/b2-w4.webp"
   },
   {
    "id": "b2-w5",
@@ -1578,7 +1612,8 @@
      "يُترك في الخلف",
      "to be left behind"
     ]
-   ]
+   ],
+   "img": "gen/b2-w5.webp"
   },
   {
    "id": "b2-w6",
@@ -1634,7 +1669,8 @@
      "المرتب المتوقع",
      "salary expectation"
     ]
-   ]
+   ],
+   "img": "gen/b2-w6.webp"
   },
   {
    "id": "b2-w7",
@@ -1688,7 +1724,8 @@
      "مقدمًا",
      "in advance"
     ]
-   ]
+   ],
+   "img": "gen/b2-w7.webp"
   },
   {
    "id": "b2-w8",
@@ -1743,7 +1780,8 @@
      "يناشد",
      "to appeal to"
     ]
-   ]
+   ],
+   "img": "gen/b2-w8.webp"
   },
   {
    "id": "b2-w9",
@@ -1797,7 +1835,8 @@
      "يدرّب (زميل جديد)",
      "to train in"
     ]
-   ]
+   ],
+   "img": "gen/b2-w9.webp"
   },
   {
    "id": "b2-w10",
@@ -1852,7 +1891,8 @@
      "يخفّض الإيجار",
      "to reduce the rent"
     ]
-   ]
+   ],
+   "img": "gen/b2-w10.webp"
   },
   {
    "id": "c1-w1",
@@ -1889,7 +1929,8 @@
     "ca. 230 Wörter, Absätze"
    ],
    "model": "Die Frage, ob Unternehmen künstliche Intelligenz bei der Personalauswahl einsetzen dürfen, wird derzeit kontrovers diskutiert. Meiner Ansicht nach ist das nur unter strengen Bedingungen vertretbar.\nDass Firmen auf solche Programme setzen, lässt sich vor allem mit der Menge an Bewerbungen erklären. Große Unternehmen erhalten für eine einzige Stelle oft Hunderte von Unterlagen, deren Sichtung viel Zeit kostet. Ein Programm kann Lebensläufe in Sekunden nach Qualifikationen sortieren und so die Personalabteilung entlasten.\nDiesen Vorteilen stehen jedoch erhebliche Risiken gegenüber. Algorithmen lernen aus früheren Entscheidungen. Wurden in der Vergangenheit etwa bestimmte Gruppen benachteiligt, übernimmt das Programm diese Muster, ohne dass es jemand bemerkt. Hinzu kommt, dass Bewerber kaum nachvollziehen können, warum sie abgelehnt wurden.\nNicht zu unterschätzen ist außerdem die Frage der Verantwortung. Eine Absage darf nicht damit begründet werden, dass „der Computer“ entschieden habe. Verantwortlich bleibt stets das Unternehmen, und zwar ein Mensch, der die Entscheidung erklären kann.\nUnter der Voraussetzung, dass Programme nur zur Vorsortierung dienen, regelmäßig auf Benachteiligungen überprüft werden und Bewerber darüber informiert werden, halte ich ihren Einsatz für vertretbar. Die endgültige Entscheidung sollte jedoch immer bei Menschen liegen, zumal es bei einer Stelle nicht nur um Daten geht, sondern auch um Persönlichkeit.\nAbschließend möchte ich betonen, dass Technik die Auswahl fairer machen kann, aber nur, wenn wir sie bewusst kontrollieren.",
-   "lv": "C1"
+   "lv": "C1",
+   "img": "gen/c1-w1.webp"
   },
   {
    "id": "c1-w2",
@@ -1924,7 +1965,8 @@
     "ca. 120 Wörter"
    ],
    "model": "Sehr geehrte Frau Dr. Brandt,\nvielen Dank für die Gelegenheit, an der Fortbildung „Projektmanagement“ teilzunehmen. Gern komme ich Ihrer Bitte um eine Rückmeldung nach.\nInhaltlich war die Schulung durchaus hilfreich, organisatorisch gab es jedoch zwei Probleme. Zum einen erhielten wir die Unterlagen erst am zweiten Tag, sodass eine Vorbereitung nicht möglich war. Zum anderen war der Raum für zwanzig Personen zu klein, und der Beamer fiel mehrmals aus.\nFür künftige Veranstaltungen würde ich vorschlagen, die Materialien eine Woche vorher per E-Mail zu verschicken und die Technik am Vortag zu prüfen. Bei der Planung der nächsten Fortbildung unterstütze ich Sie gern.\nMit freundlichen Grüßen\nAmira Saleh",
-   "lv": "C1"
+   "lv": "C1",
+   "img": "gen/c1-w2.webp"
   },
   {
    "id": "c1-w3",
@@ -1960,7 +2002,8 @@
     "ca. 270 Wörter"
    ],
    "model": "In vielen europäischen Städten wird derzeit darüber diskutiert, ob private Autos aus den Innenstädten weitgehend verbannt werden sollten. Anlass sind Lärm, Luftverschmutzung und der Mangel an Platz für Fußgänger und Radfahrer.\nBefürworter verweisen darauf, dass autofreie Zonen die Lebensqualität deutlich erhöhen. Wo früher Parkplätze waren, entstehen Grünflächen, Spielplätze und Cafés. Beispiele aus Städten wie Pontevedra in Spanien zeigen, dass die Zahl der Unfälle stark gesunken ist und mehr Menschen zu Fuß einkaufen.\nKritiker wenden ein, dass Händler Kundschaft verlieren könnten, wenn diese nicht mehr direkt vor dem Geschäft parken kann. Besonders betroffen wären zudem ältere Menschen und Menschen mit Behinderung, für die weite Wege eine echte Hürde darstellen. Auch Familien, die mit kleinen Kindern Großeinkäufe erledigen, sehen ein Verbot skeptisch.\nEs ist allerdings zu bedenken, dass viele dieser Probleme lösbar sind. Ausnahmen für Lieferverkehr, Taxis und Menschen mit Behinderung, gute Busverbindungen und Parkhäuser am Rand der Innenstadt können die Nachteile weitgehend ausgleichen. Studien zeigen außerdem, dass Fußgänger häufiger in Geschäfte gehen als Autofahrer, sodass der Handel langfristig sogar profitieren kann.\nWägt man die Argumente gegeneinander ab, so überwiegen meines Erachtens die Vorteile, sofern die Umstellung schrittweise erfolgt und die Bedürfnisse aller Gruppen berücksichtigt werden. Ein abruptes Verbot ohne Alternativen würde dagegen vor allem jene treffen, die ohnehin wenig Möglichkeiten haben.",
-   "lv": "C1"
+   "lv": "C1",
+   "img": "gen/c1-w3.webp"
   },
   {
    "id": "c1-w4",
@@ -1995,7 +2038,8 @@
     "ca. 140 Wörter"
    ],
    "model": "Der Text befasst sich mit der Frage, wie Städte sich an Hitze und Starkregen anpassen können. Da Asphalt und Beton Wärme speichern und Regenwasser nicht versickern lassen, heizen sich Innenstädte stark auf, und bei Unwettern wird die Kanalisation überlastet.\nDas Konzept der „Schwammstadt“ sieht vor, Regenwasser nicht abzuleiten, sondern vor Ort zu speichern, etwa in begrünten Dächern oder unterirdischen Speichern. In trockenen Phasen verdunstet es und kühlt die Umgebung. Als Beispiel wird Kopenhagen genannt, wo Straßen im Notfall zu Kanälen werden.\nProblematisch sei allerdings der aufwendige Umbau bestehender Straßen; zudem gehörten viele Flächen Privatleuten. Fachleuten zufolge ist die Schwammstadt kein Allheilmittel, gilt aber als besonders wirksam, weil sie mehrere Probleme zugleich angeht.",
-   "lv": "C1"
+   "lv": "C1",
+   "img": "gen/c1-w4.webp"
   },
   {
    "id": "c1-w5",
@@ -2031,7 +2075,8 @@
     "ca. 170 Wörter"
    ],
    "model": "Betreff: Defekte Heizung in der Wohnung Lindenstraße 12, 3. OG – erneute Aufforderung zur Reparatur\nSehr geehrter Herr Kessler,\nwie bereits am 2. November telefonisch und am 9. November schriftlich mitgeteilt, funktioniert die Heizung in meiner Wohnung nicht. Die Heizkörper im Wohn- und Schlafzimmer bleiben vollständig kalt. Trotz meiner Meldungen ist bislang weder ein Handwerker erschienen noch habe ich eine Antwort erhalten.\nInfolgedessen liegt die Temperatur in der Wohnung inzwischen bei etwa 15 Grad. Ich arbeite teilweise von zu Hause aus und muss mit einem elektrischen Heizlüfter heizen, was erhebliche Stromkosten verursacht. Zudem befürchte ich bei den niedrigen Temperaturen Schimmel an den Außenwänden.\nIch fordere Sie hiermit auf, den Mangel bis spätestens 30. November zu beheben. Sollte die Reparatur nicht fristgerecht erfolgen, sehe ich mich gezwungen, den Mieterverein einzuschalten. Außerdem behalte ich mir vor, die Miete für die Dauer des Mangels angemessen zu mindern.\nFür einen Termin bin ich werktags ab 16 Uhr erreichbar.\nMit freundlichen Grüßen\nKarim Mansour",
-   "lv": "C1"
+   "lv": "C1",
+   "img": "gen/c1-w5.webp"
   },
   {
    "id": "c1-w6",
@@ -2067,7 +2112,8 @@
     "ca. 230 Wörter"
    ],
    "model": "Aus der Umfrage geht hervor, dass inzwischen 62 Prozent der Befragten Nachrichten vor allem in sozialen Netzwerken lesen. 2015 waren es lediglich 25 Prozent; der Anteil hat sich also mehr als verdoppelt.\nDies dürfte unter anderem darauf zurückzuführen sein, dass fast jeder ein Smartphone besitzt und Nachrichten dort kostenlos und jederzeit verfügbar sind. Hinzu kommt, dass viele Menschen keine Zeitung mehr abonnieren und Informationen lieber kurz und mit Bildern aufnehmen.\nDaraus ergibt sich die Gefahr, dass wir vor allem sehen, was Algorithmen für uns auswählen. Wer immer nur Beiträge erhält, die seine Meinung bestätigen, nimmt andere Sichtweisen kaum noch wahr. Zudem verbreiten sich falsche Informationen in Netzwerken oft schneller als ihre Richtigstellung.\nIn meinem Herkunftsland Marokko zeigt sich ein ähnliches Bild. Besonders junge Menschen informieren sich fast ausschließlich über Video-Plattformen, während Ältere noch Fernsehnachrichten schauen. Seriöse Quellen sind dort allerdings häufig nur auf Französisch oder Arabisch verfügbar, was die Auswahl zusätzlich einschränkt.\nUm Medienkompetenz zu fördern, wäre es sinnvoll, das Thema fest im Unterricht zu verankern, etwa durch Übungen, in denen Jugendliche Quellen überprüfen. Auch öffentlich-rechtliche Sender könnten ihre Inhalte stärker dort anbieten, wo junge Menschen sich aufhalten.\nLetztlich liegt es aber auch an jedem Einzelnen, vor dem Teilen kurz innezuhalten und zu fragen, woher eine Nachricht stammt.",
-   "lv": "C1"
+   "lv": "C1",
+   "img": "gen/c1-w6.webp"
   },
   {
    "id": "c1-w7",
@@ -2102,7 +2148,8 @@
     "ca. 220 Wörter"
    ],
    "model": "Sehr geehrte Damen und Herren,\nmit großem Interesse bewerbe ich mich um ein Stipendium für den Masterstudiengang „Erneuerbare Energien“ an der Technischen Hochschule Köln.\nMein Interesse an diesem Fach wurde geweckt, als in meinem Heimatdorf in Oberägypten eine Solaranlage gebaut wurde. Zum ersten Mal hatte die Schule zuverlässig Strom, und ich verstand, wie sehr Energie über Bildungschancen entscheidet. Daraufhin habe ich Elektrotechnik an der Universität Assiut studiert und meinen Bachelor mit der Note „sehr gut“ abgeschlossen.\nWährend meines Praktikums bei einem Unternehmen für Photovoltaik in Kairo konnte ich an der Planung von Anlagen für Krankenhäuser mitarbeiten. Dabei wurde mir bewusst, dass mir Kenntnisse in der Speichertechnik und im Netzmanagement fehlen.\nBesonders reizt mich an Ihrem Programm, dass es Theorie mit Projekten in Partnerländern verbindet und ein Praxissemester in einem Forschungsinstitut vorsieht. Die Kombination aus technischer Tiefe und internationaler Ausrichtung finde ich an keiner anderen Hochschule in dieser Form.\nNach Abschluss des Studiums möchte ich nach Ägypten zurückkehren und dazu beitragen, ländliche Regionen mit dezentraler Energie zu versorgen. Ich bin überzeugt, dass das Stipendium mir ermöglichen würde, mich ganz auf dieses Ziel zu konzentrieren.\nÜber die Gelegenheit zu einem persönlichen Gespräch würde ich mich sehr freuen.\nMit freundlichen Grüßen\nOmar Fathy",
-   "lv": "C1"
+   "lv": "C1",
+   "img": "gen/c1-w7.webp"
   },
   {
    "id": "c1-w8",
@@ -2138,7 +2185,8 @@
     "ca. 170 Wörter"
    ],
    "model": "Ergebnisprotokoll der Teambesprechung vom 30. Januar\nTeilnehmende: Frau Roth, Herr Ali, Frau Nowak, Herr Schulz, Frau Haddad\nZiel der Besprechung war die Planung der Einführung des neuen Kundenverwaltungsprogramms.\n1. Start: Es wurde beschlossen, das Programm ab dem 1. März zu nutzen. Ab diesem Tag werden keine Daten mehr im alten System erfasst.\n2. Schulung: Für alle Mitarbeitenden werden zwei Schulungstermine angeboten. Die Teilnahme an mindestens einem Termin ist verpflichtend. Zuständig für die Organisation: Frau Roth.\n3. Offene Punkte: Offen bleibt die Frage, wie die Daten aus dem alten System übernommen werden können. Insbesondere die alte Kundenliste enthält doppelte Einträge, die vorher bereinigt werden müssen. Zuständig: Herr Ali (IT). Bis zum nächsten Treffen wird ein Vorschlag zur Datenübernahme erarbeitet.\n4. Nächster Termin: Das nächste Treffen findet am 15. Februar um 10 Uhr im Besprechungsraum 2 statt.\nProtokoll: Lina Haddad",
-   "lv": "C1"
+   "lv": "C1",
+   "img": "gen/c1-w8.webp"
   },
   {
    "id": "c1-w9",
@@ -2174,7 +2222,8 @@
     "ca. 230 Wörter, Absätze"
    ],
    "model": "In den vergangenen Jahren hat sich das Studium grundlegend gewandelt. Aufgezeichnete Vorlesungen, digitale Sprechstunden und gemeinsame Dokumente gehören inzwischen an vielen Hochschulen zum Alltag. Ob man deshalb ganz auf Vorlesungen im Hörsaal verzichten sollte, halte ich jedoch für fraglich.\nVon Online-Angeboten profitieren insbesondere diejenigen, die neben dem Studium arbeiten, Kinder betreuen oder weit entfernt wohnen. Auch für internationale Studierende ist es hilfreich, eine Aufzeichnung anhalten und schwierige Stellen wiederholen zu können. Hinzu kommt, dass überfüllte Hörsäle entlastet werden.\nSo überzeugend diese Argumente klingen mögen, sie zeigen nur eine Seite. Was dabei häufig übersehen wird, ist die soziale Bedeutung der Hochschule. Wer allein vor dem Bildschirm sitzt, stellt seltener Fragen und findet schwerer Anschluss. Gerade im ersten Semester entscheiden Lerngruppen oft darüber, ob jemand durchhält. Außerdem verlangt das Lernen zu Hause ein hohes Maß an Selbstdisziplin, das nicht alle von Anfang an mitbringen.\nStatt beide Formen gegeneinander auszuspielen, sollte man ihre Stärken verbinden. Denkbar wäre beispielsweise ein Modell, bei dem die Grundlagen als Video bereitstehen, während die Zeit vor Ort für Diskussionen, Übungen und Projekte genutzt wird. Voraussetzung dafür ist allerdings, dass Lehrende entsprechend geschult werden und alle Studierenden über die nötige Technik verfügen.\nMein Fazit lautet daher: Digitale Vorlesungen sind eine wertvolle Ergänzung, sie können die Begegnung auf dem Campus aber nicht ersetzen.",
-   "lv": "C1"
+   "lv": "C1",
+   "img": "gen/c1-w9.webp"
   },
   {
    "id": "c1-w10",
@@ -2208,7 +2257,8 @@
     "Grußformel"
    ],
    "model": "Betreff: Antrag auf befristete Reduzierung meiner Arbeitszeit\n\nSehr geehrte Frau Dr. Lindner,\n\nhiermit möchte ich Sie bitten, meine wöchentliche Arbeitszeit von März bis August von 40 auf 30 Stunden zu reduzieren. Ich beabsichtige, in diesem Zeitraum eine berufsbegleitende Weiterbildung im Projektmanagement zu absolvieren.\n\nDie dort erworbenen Kenntnisse kämen unmittelbar unserer Abteilung zugute, da im Herbst die Umstellung auf das neue Bestellsystem ansteht und dafür eine Projektleitung benötigt wird.\n\nUm einen reibungslosen Ablauf zu gewährleisten, schlage ich vor, die Betreuung der Bestandskunden vorübergehend mit Herrn Aydin zu teilen. Er hat sich dazu bereits bereit erklärt. Dringende Anfragen würde ich weiterhin selbst übernehmen.\n\nÜber die Möglichkeit, die Einzelheiten in einem persönlichen Gespräch zu klären, würde ich mich freuen.\n\nMit freundlichen Grüßen\nSamir Haddad",
-   "lv": "C1"
+   "lv": "C1",
+   "img": "gen/c1-w10.webp"
   },
   {
    "id": "c1-w11",
@@ -2244,7 +2294,8 @@
     "Genitivpräpositionen (angesichts, infolge, aufgrund)"
    ],
    "model": "Angesichts des Mangels an Pflegekräften, Ärztinnen und Handwerkern werben viele europäische Länder gezielt um Fachkräfte aus dem Ausland. Was für die einen eine Lösung ist, empfinden die anderen als Verlust. Doch lässt sich das so einfach gegenüberstellen?\nAuf den ersten Blick scheint das Zielland eindeutig zu profitieren. Offene Stellen werden besetzt, ohne dass der Staat die gesamte Ausbildung bezahlen musste. Darüber hinaus zahlen die Zugewanderten Steuern und Sozialabgaben und bringen neue Perspektiven in die Betriebe ein.\nDem steht gegenüber, dass im Herkunftsland genau diese Menschen fehlen. Besonders spürbar ist das in ländlichen Regionen, in denen eine einzige Ärztin für Tausende von Patienten zuständig sein kann. Hinzu kommen die Kosten einer Ausbildung, deren Ertrag nun einem anderen Land zugutekommt.\nAllerdings greift diese Sichtweise zu kurz, denn sie übersieht die Menschen selbst. Aus Sicht der Betroffenen geht es um bessere Arbeitsbedingungen, um Sicherheit und um die Zukunft ihrer Kinder. Viele unterstützen ihre Familien finanziell, und manche kehren nach einigen Jahren mit Erfahrung und Kontakten zurück. Ihnen den Weg zu versperren, wäre weder gerecht noch sinnvoll.\nDaraus lässt sich schließen, dass nicht die Migration als solche das Problem ist, sondern ihre Gestaltung. Es käme darauf an, faire Vereinbarungen zu treffen, bei denen das Zielland beispielsweise Ausbildungsplätze im Herkunftsland mitfinanziert. Werden zugleich Abschlüsse zügig anerkannt und Rückkehrende unterstützt, können tatsächlich alle Seiten gewinnen.",
-   "lv": "C1"
+   "lv": "C1",
+   "img": "gen/c1-w11.webp"
   },
   {
    "id": "c1-w12",
@@ -2280,7 +2331,8 @@
     "Anrede und Schluss"
    ],
    "model": "Sehr geehrte Mitglieder des Stadtrats,\n\ndas kürzlich vorgestellte Gutachten empfiehlt, die sechs Stadtteilbibliotheken zu schließen. Die Verfasser argumentieren, die Zahl der Ausleihen gehe zurück, während die Nachfrage nach digitalen Angeboten steige. Eine moderne Zentralbibliothek sei daher wirtschaftlicher.\n\nZu begrüßen ist zweifellos, dass die Stadt in digitale Medien investieren möchte. Längere Öffnungszeiten und ein größeres Angebot an E-Books kämen vielen Berufstätigen entgegen.\n\nUnberücksichtigt bleibt jedoch, dass Bibliotheken längst mehr sind als Orte der Ausleihe. In unserem Stadtteil machen Kinder dort ihre Hausaufgaben, Neuzugewanderte üben Deutsch, und ältere Menschen lassen sich bei Online-Formularen helfen. Insbesondere für diejenigen, die zu Hause weder Ruhe noch einen Computer haben, hätte eine Schließung zur Folge, dass sie den Zugang zu Bildung teilweise verlören. Eine Fahrt ins Zentrum ist für Grundschulkinder allein kaum zumutbar.\n\nIch rege daher an, eine abgestufte Lösung zu prüfen: Drei gut besuchte Standorte könnten erhalten und mit digitalen Arbeitsplätzen ausgestattet werden, während die übrigen durch einen Bücherbus ersetzt würden. Zusätzlich sollten die Nutzerinnen und Nutzer befragt werden, bevor eine endgültige Entscheidung fällt.\n\nVor diesem Hintergrund bitte ich Sie, dem Vorschlag in seiner jetzigen Form nicht zuzustimmen.\n\nMit freundlichen Grüßen\nLeila Mansour",
-   "lv": "C1"
+   "lv": "C1",
+   "img": "gen/c1-w12.webp"
   }
  ]
 }
