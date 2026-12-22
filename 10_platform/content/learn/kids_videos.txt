@@ -1,150 +1,196 @@
-# Kids course: videos per unit (official YouTube player only). Title, description and tags checked with tools/yt_vet.py rules; the
-# videos themselves have not been watched. unit ¦ id ¦ channel ¦ title ¦ length
-k1-hallo ¦ lmv-jNLy-lQ ¦ Kleiner Vogel 3 ¦ Lektion 1 -  Sich vorstellen ¦ 1:02
-k1-hallo ¦ WxI6xsASqeA ¦ Kleiner Vogel 2 ¦ Lektion 1 (A) - Die Begrüßung & Die Verabschiedung ¦ 1:08
-k1-familie ¦ XQvC76kI2UA ¦ Heike Bustamante ¦ Die Familie ¦ 4:23
-k1-familie ¦ tgBBYp0C88M ¦ Grundschulatelier ¦ Deutsch lernen: Familie (Lernvideo, Deutsch als Fremdsprache) ¦ 4:50
-k1-zahlen ¦ LkwMcKm-uuc ¦ LernWerk ¦ Rot, Gelb, Blau! 🌈 | Deutsch lernen für Kinder | Farben und Zahlen mit Musik 🎵 ¦ 2:10
-k1-zahlen ¦ KyOoC3YAPwg ¦ Flunkeblunk Kinderkanal ¦ Zahlen lernen mit Flunkeblunk für Kinder ¦ 9:07
-k1-schule ¦ BRgDiyzGXKg ¦ deutsch.info ¦ Dandelin - Deutsch für Kinder! Video: Die Schulsachen ¦ 1:50
-k1-schule ¦ AlaMr_adtQA ¦ KidsGerman ¦ Schulsachen | School Supplies | KidsGerman ¦ 5:50
-k1-koerper ¦ 6k1Q140_oOY ¦ LERNINO ¦ 30 Körperteile lernen – einfach für Kinder ¦ 3:13
-k1-koerper ¦ Rf_TKjQh4rw ¦ Heike Bustamante ¦ Der Körper ¦ 2:27
-k1-tiere ¦ UTVavZKHKU8 ¦ Aklıma Takılanlar ¦ Die Tiere / Wir gehen in den Zoo / Deutsch lernen / German wild animals / Almanca Hayvanlar ¦ 4:20
-k1-tiere ¦ Ma2Ttxxx8cY ¦ Andrea Thionville ¦ Deutsch lernen: TIERE - ein Spiel (game - jeu de Kim) ¦ 2:36
-k1-essen ¦ TjI-J_JgJa4 ¦ KidVocab: Lernen Macht Spaß ¦ Hat Ihr Kind schon Gemüse gemeistert? 🥦 🥕Lassen Sie es uns überprüfen! ¦ 5:41
-k1-essen ¦ ZvzUKG-j2S0 ¦ Andrea Thionville ¦ Deutsch lernen: Essen (Spiel - game - jeu de Kim) ¦ 2:42
-k1-kleidung ¦ YUZZOZPG3O8 ¦ LERNINO ¦ 🌈 30 Kleider lernen für Kinder 👕👖 Deutsch lernen mit Spaß ¦ 3:14
-k1-kleidung ¦ SjRkzRR4Yc8 ¦ Andrea Thionville ¦ Deutsch lernen: Kleidung (game - jeu de Kim) ¦ 3:39
-k1-wetter ¦ X-Da1zw-aGk ¦ Andrea Thionville ¦ Deutsch lernen: WETTER - ein Spiel (game - jeu de Kim) ¦ 1:53
-k1-wetter ¦ RaRdOd-O4is ¦ KidsGerman ¦ Die 4 Jahreszeiten | Learn the 4 seasons in German | KidsGerman | Learn German ¦ 5:00
-k1-zimmer ¦ dfzRsarkLAg ¦ KsanaDeng - Deutsch - English  ¦ Wortschatz Möbel für Kinder | German Vocabulary |  Furniture | A1 ¦ 0:40
-k1-zimmer ¦ AEInwZ4_rdE ¦ Interactive Learning ¦ German lesson: My room ! Mein Zimmer + TEST !! Deutsch lernen !! Learn german !! Übungen für Kinder ¦ 5:29
-k1-spielen ¦ nztPPxpkEfQ ¦ Andrea Thionville ¦ Deutsch lernen: Hobbys und Freizeit / German for children and beginners: hobbies ¦ 2:45
-k1-spielen ¦ 6PpEgL_O8ts ¦ Liedermonster - Kinderlieder ¦ Hobbys Deutsch lernen mit Musik Wortschatz   Learn German with music words ¦ 2:13
-k1-geburtstag ¦ IHio-v9AGlk ¦ Der Elefant ¦ Wie wird im Kindergarten Geburtstag gefeiert? | Der Elefant | WDR ¦ 3:39
-k2-tag ¦ pG30smZ4s1k ¦ Maikel_HH ¦ Mein Tagesablauf - Das Thema Zeit in der Grundschule ¦ 6:11
+# Kids course: videos per unit, played in the YouTube player inside the lesson. Title, description and tags checked with the tools/yt_vet.py rules and three
+# still pictures of every video looked at; the videos themselves have not been watched from start to end. The titles are our own. unit ¦ id ¦ channel ¦ title ¦ length [¦ order: its three pictures differ clearly, so the picture-order game is shown]
+k1-hallo ¦ 80i9KwH2mRc ¦ Andrea Thionville ¦ Wie heißt du? – das Lied ¦ 1:05
+k1-hallo ¦ 5YeVQWvI_M4 ¦ Fidibus - Deutsch für Kinder | Neo Books ¦ Hallo! Wer bist du? ¦ 2:02 ¦ order
+k1-hallo ¦ 9022m5Dr78I ¦ KsanaDeng - Deutsch - English ¦ Guten Tag! Wie geht’s? ¦ 1:20 ¦ order
+k1-hallo ¦ lmv-jNLy-lQ ¦ Kleiner Vogel 3 ¦ Ich heiße … ¦ 1:02 ¦ order
+k1-hallo ¦ WxI6xsASqeA ¦ Kleiner Vogel 2 ¦ Guten Morgen und Tschüss ¦ 1:08 ¦ order
+k1-hallo ¦ KvQzttgy2zs ¦ CoComelon Deutsch - Kinderlieder ¦ Das Namenslied ¦ 4:05 ¦ order
+k1-hallo ¦ U_bsAKAbYD8 ¦ Kinderlieder von JOJOS - Kinderentertainment ¦ Guten Morgen! ¦ 2:39 ¦ order
+k1-hallo ¦ VgfBPDxFdm4 ¦ Kinderlieder zum Mitsingen und Bewegen ¦ Hallo, schön, dass du da bist ¦ 0:58 ¦ order
+k1-familie ¦ XQvC76kI2UA ¦ Heike Bustamante ¦ Die Familie: neue Wörter ¦ 4:23
+k1-familie ¦ jLqeW48yJIo ¦ HeyKids - Kinderlieder TV ¦ Großer Bruder, große Schwester ¦ 4:00 ¦ order
+k1-familie ¦ _4zQIfcJf0Y ¦ Hopsi Wopsi Kinder ¦ Die Finger-Familie ¦ 2:32 ¦ order
+k1-familie ¦ Wz9PdFGpAGc ¦ Aklıma Takılanlar ¦ Das ist meine Familie ¦ 2:58 ¦ order
+k1-familie ¦ TBpGcGi2nn0 ¦ Hurra Kinderlieder ¦ Jeden Morgen, jeden Abend ¦ 1:33 ¦ order
+k1-familie ¦ rAyuQMGide4 ¦ Hurra Kinderlieder ¦ Die ganze Familie sucht Ameisen ¦ 2:26 ¦ order
+k1-familie ¦ tgBBYp0C88M ¦ Grundschulatelier ¦ Wer ist wer in der Familie? ¦ 4:50
+k1-familie ¦ 2yZkGI-8yCY ¦ Hallo Deutschschule ¦ Eine Familie stellt sich vor ¦ 1:26
+k1-familie ¦ 6CQ32OWDyq4 ¦ Deutsch lernen mit der DW ¦ Nico und seine Familie ¦ 1:17 ¦ order
+k1-zahlen ¦ muV2nBCp-ho ¦ Little Baby Bum Deutsch ¦ Der Zahlenzug: 1 bis 20 ¦ 2:28 ¦ order
+k1-zahlen ¦ vvjAPS7TfUY ¦ Learn German Through Music ¦ Das Farbenlied ¦ 2:15 ¦ order
+k1-zahlen ¦ WkoAVqJv9tI ¦ Little Angel Deutsch - Kinderlieder ¦ Der Farbenzug ¦ 3:23 ¦ order
+k1-zahlen ¦ KO9DAnw39do ¦ KidsTV123 ¦ Zählen von 1 bis 10 ¦ 1:16
+k1-zahlen ¦ Xwjvd7hcS4k ¦ Lichterkinder ¦ Farben überall ¦ 3:07 ¦ order
+k1-zahlen ¦ 9bzrwxXvZYU ¦ Kinder der Nachtigall ¦ Zählen mit Tieren ¦ 3:29
+k1-zahlen ¦ pKYI7sgFHQE ¦ Sing mit mir - Kinderlieder ¦ Das Zahlenlied ¦ 2:40 ¦ order
+k1-zahlen ¦ KyOoC3YAPwg ¦ Flunkeblunk Kinderkanal ¦ Zahlen lernen mit Flunkeblunk ¦ 9:07
+k1-zahlen ¦ fQxdmHjzUWk ¦ Learn German Through Music ¦ Die Zahlen singen ¦ 1:20
+k1-schule ¦ UL50k1tSIgQ ¦ Andrea Thionville ¦ Schulsachen: Was fehlt? ¦ 3:11 ¦ order
+k1-schule ¦ BRgDiyzGXKg ¦ deutsch.info ¦ Dandelin packt die Schultasche ¦ 1:50
+k1-schule ¦ kv0_q-QJ2GA ¦ Super Deutsch ¦ Was hast du in der Schultasche? ¦ 4:45 ¦ order
+k1-schule ¦ _BEXyjJbUzk ¦ Aklıma Takılanlar ¦ Das sind meine Schulsachen ¦ 2:13 ¦ order
+k1-schule ¦ AdpQz_V5Kro ¦ Aklıma Takılanlar ¦ Das Schulsachen-Lied ¦ 2:26 ¦ order
+k1-schule ¦ uXSUNHGcIlQ ¦ Fidibus - Deutsch für Kinder | Neo Books ¦ Hokuspokus! Was ist das? ¦ 1:56
+k1-schule ¦ Z1EZjuwjANw ¦ Andrea Thionville ¦ Der erste Schultag ¦ 4:38 ¦ order
+k1-schule ¦ HJVGaHQQZ1M ¦ Der Elefant ¦ Unsere Klasse in Deutschland ¦ 4:12 ¦ order
+k1-schule ¦ WV-XeMg9Zik ¦ STEVE AND MAGGIE DEUTSCH ¦ Das große Federmäppchen ¦ 6:01 ¦ order
+k1-koerper ¦ A2gb8sk-Br0 ¦ Little Angel Deutsch - Kinderlieder ¦ Kopf, Schultern, Knie und Fuß ¦ 2:25
+k1-koerper ¦ YtZXZ161OzA ¦ STEVE AND MAGGIE DEUTSCH ¦ Körperteile mit dem Ball ¦ 4:38 ¦ order
+k1-koerper ¦ bI-2gX-aXBk ¦ Little Baby Bum Deutsch ¦ Kopf und Schulter: tanz mit! ¦ 2:21 ¦ order
+k1-koerper ¦ L97WFNGt9ao ¦ Aklıma Takılanlar ¦ Auge, Mund und Fuß ¦ 2:49 ¦ order
+k1-koerper ¦ nemw8Z10uXo ¦ STEVE AND MAGGIE DEUTSCH ¦ Zeig mir deine Nase! ¦ 4:12
+k1-koerper ¦ PUpi9XoOvq8 ¦ Kinderlieder zum Mitsingen und Bewegen ¦ Kopf, Schultern – mit Kindern ¦ 1:31
+k1-koerper ¦ lxvHK4Uyp2c ¦ KidVocab: Lernen Macht Spaß ¦ Kennst du die Körperteile? ¦ 5:25 ¦ order
+k1-koerper ¦ U9m5zJ-P6Xs ¦ Kinderlieder zum Lernen ¦ Was dein Körper alles kann ¦ 2:23 ¦ order
+k1-tiere ¦ EzxgCdoQDwI ¦ Baby Walrus Deutsch ¦ Tiere auf dem Bauernhof ¦ 3:59 ¦ order
+k1-tiere ¦ Ma2Ttxxx8cY ¦ Andrea Thionville ¦ Welches Tier fehlt? ¦ 2:36
+k1-tiere ¦ 7zbVN461zG8 ¦ Hurra Kinderlieder ¦ Sei nett zu den Tieren ¦ 2:39 ¦ order
+k1-tiere ¦ UTVavZKHKU8 ¦ Aklıma Takılanlar ¦ Wir gehen in den Zoo ¦ 4:20
+k1-tiere ¦ IhcHcUBmtVo ¦ Mutonia Kinderlieder ¦ Ein Tag im Zoo ¦ 5:25 ¦ order
+k1-tiere ¦ kRePQuYUoi8 ¦ Sing mit mir - Kinderlieder ¦ Der Reisebus der Tiere ¦ 3:08 ¦ order
+k1-tiere ¦ A0u9b7Z8e30 ¦ ABC Deutsch ¦ Katze, Hund und Hamster ¦ 2:29
+k1-tiere ¦ UdUgTY-fDoQ ¦ KidVocab: Lernen Macht Spaß ¦ Wilde Tiere ¦ 8:24 ¦ order
+k1-tiere ¦ o3ZnIkt91bc ¦ Kinder der Nachtigall ¦ Das Tier-ABC ¦ 3:18
+k1-essen ¦ Id-iy3yDvFw ¦ Kinderlieder zum Lernen ¦ Das Obstlied ¦ 2:25 ¦ order
+k1-essen ¦ ylwe9eq7g1w ¦ Kinderlieder zum Lernen ¦ Das Gemüselied ¦ 2:24 ¦ order
+k1-essen ¦ ZvzUKG-j2S0 ¦ Andrea Thionville ¦ Essen: Was fehlt? ¦ 2:42 ¦ order
+k1-essen ¦ wKqGPXs75H8 ¦ Flunkeblunk Kinderkanal ¦ Im Obstgarten ¦ 4:43 ¦ order
+k1-essen ¦ 1pMdpoDT8Tg ¦ STEVE AND MAGGIE DEUTSCH ¦ Früchte und Magie ¦ 3:07
+k1-essen ¦ qnDDrlvpuQM ¦ TiRiLi Kinderlieder ¦ Ich mache mir ein Brot ¦ 2:49
+k1-essen ¦ IdOja4U7jIQ ¦ Lichterkinder ¦ Mein Teller ist bunt ¦ 2:19
+k1-essen ¦ YgO2A13zd3Q ¦ Heike Bustamante ¦ Viele Obstsorten ¦ 4:24
+k1-essen ¦ coIxcRefVp4 ¦ Aklıma Takılanlar ¦ Essen und Trinken ¦ 3:51
+k1-kleidung ¦ SjRkzRR4Yc8 ¦ Andrea Thionville ¦ Kleidung: Was fehlt? ¦ 3:39 ¦ order
+k1-kleidung ¦ -8HEPab65vQ ¦ Little Angel Deutsch - Kinderlieder ¦ Was ziehen wir heute an? ¦ 4:16 ¦ order
+k1-kleidung ¦ AGrsasgsFuQ ¦ Sing mit mir - Kinderlieder ¦ Grün sind alle meine Kleider ¦ 2:24 ¦ order
+k1-kleidung ¦ jwzPFrFWvsg ¦ Little Baby Bum Deutsch ¦ Das Anzieh-Lied ¦ 1:51 ¦ order
+k1-kleidung ¦ Vv_gyeNv3s0 ¦ Fidibus - Deutsch für Kinder | Neo Books ¦ Was ziehst du an? ¦ 2:17
+k1-kleidung ¦ CsMp_D2huK0 ¦ STEVE AND MAGGIE DEUTSCH ¦ Der Schnee und die Mütze ¦ 5:13 ¦ order
+k1-kleidung ¦ YUZZOZPG3O8 ¦ LERNINO ¦ 30 Wörter: Kleidung ¦ 3:14 ¦ order
+k1-kleidung ¦ JqRRNUguv6k ¦ Hurra Kinderlieder ¦ Schnell anziehen! ¦ 2:09 ¦ order
+k1-wetter ¦ 2u2u-VfH78c ¦ Andrea Thionville ¦ Wie ist das Wetter heute? ¦ 1:42
+k1-wetter ¦ PWmdNpKkBvM ¦ Andrea Thionville ¦ Das Wetterlied ¦ 1:48
+k1-wetter ¦ luEWVAzK6ag ¦ Flunkeblunk Kinderkanal ¦ Die vier Jahreszeiten ¦ 5:29 ¦ order
+k1-wetter ¦ lPN1DlS1-Pk ¦ Sing mit mir - Kinderlieder ¦ Vier Kinder: Frühling bis Winter ¦ 1:35 ¦ order
+k1-wetter ¦ sDY17-5BFAk ¦ STEVE AND MAGGIE DEUTSCH ¦ Magisches Wetter ¦ 5:41 ¦ order
+k1-wetter ¦ 7IuiVfrKkIg ¦ Hurra Kinderlieder ¦ Die lustigen Monate ¦ 2:38 ¦ order
+k1-wetter ¦ WJ0uJo5kJ04 ¦ Rolf Zuckowski - Musik für Dich ¦ Die Jahresuhr ¦ 3:58 ¦ order
+k1-wetter ¦ RaRdOd-O4is ¦ KidsGerman ¦ Frühling, Sommer, Herbst, Winter ¦ 5:00 ¦ order
+k1-zimmer ¦ D9uxfijResA ¦ Sing and Learn ¦ In meinem Zimmer ¦ 0:45
+k1-zimmer ¦ Rm5v_L3oTeM ¦ Andrea Thionville ¦ Möbel: Was fehlt? ¦ 2:58
+k1-zimmer ¦ c0AW7AFetwg ¦ Clever Kids Club ¦ Wo ist die Katze? ¦ 1:22
+k1-zimmer ¦ 8SoO8rbyUgw ¦ Hurra Kinderlieder ¦ Der Aufräumblitz ¦ 2:16 ¦ order
+k1-zimmer ¦ eGIWe8strTI ¦ Little Baby Bum Deutsch ¦ Wir räumen auf ¦ 2:01 ¦ order
+k1-zimmer ¦ fH56xH2mA5c ¦ 4Kids Kinder Lernvideos - 4Kids Learning Videos ¦ Sachen im Haus ¦ 2:40 ¦ order
+k1-zimmer ¦ dbc9-oMWKbw ¦ Super Deutsch ¦ Die Katze ist unter dem Tisch ¦ 1:29 ¦ order
+k1-zimmer ¦ AEInwZ4_rdE ¦ Interactive Learning ¦ Mein Zimmer mit Test ¦ 5:29
+k1-zimmer ¦ Jw6wih95otw ¦ Bebefinn Deutsch - Kinderlieder ¦ Aufräumen macht Spaß ¦ 3:26 ¦ order
+k1-spielen ¦ nztPPxpkEfQ ¦ Andrea Thionville ¦ Was machst du gern? ¦ 2:45 ¦ order
+k1-spielen ¦ 9XRdO5nZ1mo ¦ HeyKids - Kinderlieder TV ¦ Auf dem Spielplatz ¦ 2:26 ¦ order
+k1-spielen ¦ aKNT85ffjdc ¦ Bebefinn Deutsch - Kinderlieder ¦ Sicher auf dem Spielplatz ¦ 3:24 ¦ order
+k1-spielen ¦ NZ1eI_cRPAk ¦ Andrea Thionville ¦ 17 Verben zum Mitmachen ¦ 3:07 ¦ order
+k1-spielen ¦ aP6yvf583-8 ¦ Aklıma Takılanlar ¦ Das Hobby-Lied ¦ 1:52 ¦ order
+k1-spielen ¦ T_hc5-ZuA9Y ¦ Andrea Thionville ¦ Noch mehr Hobbys ¦ 3:12 ¦ order
+k1-spielen ¦ 6PpEgL_O8ts ¦ Liedermonster - Kinderlieder ¦ Ein Song über Hobbys ¦ 2:13
+k1-spielen ¦ LpBOFmWzUCY ¦ Kinderlieder zum Lernen ¦ Das Verben-Lied ¦ 3:48 ¦ order
+k1-spielen ¦ S4aIIR7lX3Q ¦ STEVE AND MAGGIE DEUTSCH ¦ Fußball und Zahlen ¦ 4:04 ¦ order
+k1-geburtstag ¦ fNUAqFRIMaE ¦ Kinderlieder zum Mitsingen und Bewegen ¦ Zum Geburtstag viel Glück ¦ 1:11
+k1-geburtstag ¦ zqkNrj1sgcU ¦ Hurra Kinderlieder ¦ Wer hat hier Geburtstag? ¦ 2:42 ¦ order
+k1-geburtstag ¦ IHio-v9AGlk ¦ Der Elefant ¦ Geburtstag im Kindergarten ¦ 3:39 ¦ order
+k1-geburtstag ¦ eiXLLWOL5C8 ¦ Little Baby Bum Deutsch ¦ Alles Gute zum Geburtstag! ¦ 1:27 ¦ order
+k1-geburtstag ¦ A7JPo9baLnQ ¦ Kinderlieder zum Lernen ¦ Das Wochentage-Lied ¦ 3:00 ¦ order
+k1-geburtstag ¦ iuXA25vTVfU ¦ 4Kids Kinder Lernvideos - 4Kids Learning Videos ¦ Die zwölf Monate ¦ 2:58 ¦ order
+k1-geburtstag ¦ durCM1DgJqc ¦ LERNINO ¦ Januar bis Dezember ¦ 3:49 ¦ order
 k2-tag ¦ GcGUrv7gRac ¦ Frau Locke Grundschultante ¦ Ein Tag mit Maja ¦ 1:50
-k2-stadt ¦ AM8jJtY3QB8 ¦ ECE Deutsch Online ¦ Goethe Zertifikat A1 / Wortschatz: Orientierung in der Stadt ¦ 3:19
-k2-stadt ¦ Fz_AuTNFa8k ¦ Deutsch lernen mit der DW ¦ Deutsch lernen (A1) | Nicos Weg | Folge 41: Wo ist der Bahnhof? ¦ 2:11
-k2-einkaufen ¦ efhs7EhKAFw ¦ Kinder der Nachtigall ¦ Obst oder Gemüse? | Deutsch lernen für Kinder ¦ 6:11
-k2-einkaufen ¦ -R0Y-LlK32o ¦ Toto & Pusti – Deutsch lernen ¦ Toto und Pusti – Der Einkauf | Deutsch lernen: Obst, Gemüse, Frühstück ¦ 3:16
-k2-arzt ¦ 55o3OERbj8M ¦ Lerne Deutsch  Kleine Tierwelt ¦ Deutsch lernen A2 | Beim Arzt 🏥 | German for Kids | Krank auf Deutsch | Kleine Tierwelt ¦ 8:52
-k2-arzt ¦ ny8YBBu3AGw ¦ Hallo Deutschschule ¦ Deutsch lernen / Michael ist krank. / Hast du Fieber? ¦ 2:18
-k2-sport ¦ 8ujbL8n70OI ¦ Cam et Théa ¦ 1. Spielend Deutsch lernen für Kinder ( Sportarten ) ¦ 6:10
-k2-ferien ¦ RWS_ffEw1gk ¦ Aklıma Takılanlar ¦ Wo warst du in den Ferien? Schöne Ferien! "Waren" Deutsch lernen / German holiday places ¦ 2:57
-k2-ferien ¦ scz1MeNuM0I ¦ Super Deutsch ¦ Deutsch lernen| Was machst du in den Ferien? ¦ 4:58
-k2-umwelt ¦ nrtgdsW54nw ¦ Der Elefant ¦ Wie wird Müll getrennt? | Der Elefant | WDR ¦ 3:19
-k2-umwelt ¦ ugIqk9zJ_M0 ¦ SRF Kids ¦ So machst du weniger Abfall – einfach erklärt | Kindervideos | SRF Kids ¦ 2:03
-k2-gefuehle ¦ TtVF7saqcps ¦ Interactive Learning ¦ Gefühle Deutsch Lernen | The Feelings | Learn Deutsch | Deutsch Lernen fur Kinder | ¦ 3:38
-k2-gefuehle ¦ PHl2J-zPepM ¦ Frau Göksu ¦ Die Gefühle lernen für Kinder ¦ 3:10
-k2-berufe ¦ 6Y5Jd-QUn48 ¦ 4Kids Kinder Lernvideos - 4Kids Learning Videos ¦ Berufe und Jobs Bezeichnungen lernen für Kinder und Kleinkinder (deutsch) ¦ 2:04
-k2-berufe ¦ hhwNJQPwrgE ¦ Andrea Thionville ¦ Deutsch lernen: 20 Berufe (m/f) apprendre l'allemand: les professions ¦ 4:41
-k2-feste ¦ -NX8RDeUtXk ¦ Der Elefant ¦ Olivia geht mit ihrer Laterne zum St. Martins-Umzug | Der Elefant | WDR ¦ 2:55
-k2-medien ¦ lK5Cy7p39ng ¦ Professor Alessio ¦ Was ist privat? Internet-Sicherheit für Kinder | Professor Alessio (Folge 16) ¦ 5:15
-k2-klassenfahrt ¦ rsisEYG8790 ¦ Woozle Goozle ¦ Warum gibt es Schlösser und Burgen? l GANZE FOLGE ¦ 13:14
-# second round (2026-12): two to six more per unit, ages 5 to 13; channels marked in docs/content/KIDS_VIDEO_CHANNELS.md are not on the owner's permission list yet
-k1-hallo ¦ 80i9KwH2mRc ¦ Andrea Thionville ¦ Deutsch lernen: Wie heißt du? - einfaches Kinderlied - "What's your name?" German song for kids ¦ 1:05
-k1-hallo ¦ z77WaSDAjfE ¦ Andrea Thionville ¦ FRAGEN: Wie heißt du? Wie alt bist du? Wo wohnst du? ¦ 2:29
-k1-hallo ¦ Zkp0rCJuGLA ¦ Interactive Learning ¦ Die Grussformeln ! Deutsch Lernen fur Kinder ! Learn Greetings in German! ¦ 2:00
-k1-hallo ¦ VgfBPDxFdm4 ¦ Kinderlieder zum Mitsingen und Bewegen ¦ 👩🏼 Hallo, hallo schön, dass du da bist - Singen, Tanzen und Bewegen || Kinderlieder ¦ 0:58
-k1-familie ¦ 2yZkGI-8yCY ¦ Hallo Deutschschule ¦ Deutsch lernen / Das ist meine Familie. / vorstellen / Lektion 3 ¦ 1:26
-k1-familie ¦ Wz9PdFGpAGc ¦ Aklıma Takılanlar ¦ Meine Familie / Die Familie / Deutsch lernen / German Family / Almanca Aile ¦ 2:58
-k1-familie ¦ 6CQ32OWDyq4 ¦ Deutsch lernen mit der DW ¦ Deutsch lernen (A1) | Nicos Weg | Folge 61: Meine Familie ¦ 1:17
-k1-familie ¦ _UcFZSsQrf4 ¦ TiRiLi Kinderlieder ¦ Wo ist mein Papa ? | TiRiLi - Kinderlieder (Das Original) | Kinderlied Küken - Teil 2 🐣 ¦ 2:12
-k1-zahlen ¦ AGrsasgsFuQ ¦ Sing mit mir - Kinderlieder ¦ Grün, grün, grün sind alle meine Kleider - Kinderlieder zum Mitsingen | Sing Kinderlieder ¦ 2:24
-k1-zahlen ¦ fQxdmHjzUWk ¦ Learn German Through Music ¦ ♫ German Numbers Song ♫ Zahlenlied ♫ Zahlen Lernen ♫ Zählen von 1 bis 10 ♫ ¦ 1:20
-k1-zahlen ¦ vvjAPS7TfUY ¦ Learn German Through Music ¦ ♫ Das Farbenlied ♫ German Colors Song ♫ Die Farben auf Deutsch ♫ Learn German Basics ♫ Wortschatz ♫ ¦ 2:15
-k1-zahlen ¦ 6x0Lzvsk2LM ¦ Learn German Through Music ¦ ♫ GERMAN Numbers Song 1-20 ♫ Zählen von 1 bis 20 ♫ Zahlenlied ♫ Zahlen Lernen ¦ 2:24
-k1-zahlen ¦ -uhqA1vpjo4 ¦ Hurra Kinderlieder ¦ ♪ ♪ Kinderlied Zählen eins, zwei, drei | Alle guten Dinge sind drei - Hurra Kinderlieder ¦ 1:45
-k1-schule ¦ UL50k1tSIgQ ¦ Andrea Thionville ¦ Deutsch lernen: Schulsachen - ein Spiel / apprendre l'allemand: jeu de Kim ¦ 3:11
-k1-schule ¦ AdpQz_V5Kro ¦ Aklıma Takılanlar ¦ „Deutsch macht Spaß! 🥳 Fröhliches Lied über Schulsachen für Kinder 🎒✏️ “Deutsch lernen ¦ 2:26
-k1-schule ¦ hDMgmzJeCHg ¦ Interactive Learning ¦ Die Schulsachen Lernen + Test + PDF ! Deutsch lernen ! Learn School Items in German !! ¦ 6:38
-k1-schule ¦ uXSUNHGcIlQ ¦ Fidibus - Deutsch für Kinder | Neo Books ¦ Fidibus 1 - Was ist das? | Lektion 4 (Lied) ¦ 1:56
-k1-koerper ¦ bI-2gX-aXBk ¦ Little Baby Bum Deutsch ¦ Kopf und Schulter Knie und Fuß | Kinderlieder | LittleBabyBum ¦ 2:21
-k1-koerper ¦ lxvHK4Uyp2c ¦ KidVocab: Lernen Macht Spaß ¦ Kann dein Kind die Körperteile benennen? 💪🦵👀 ¦ 5:25
-k1-koerper ¦ YtZXZ161OzA ¦ STEVE AND MAGGIE DEUTSCH ¦ Körperteile für Kinder | Spielen mit dem Ball | Deutsch macht Spaß mit Steve and Maggie Deutsch ¦ 4:38
-k1-koerper ¦ L97WFNGt9ao ¦ Aklıma Takılanlar ¦ Die Körperteile / Deutsch lernen / German Body parts / Almanca Vücudumuz ¦ 2:49
-k1-tiere ¦ Ns1uj6EZrlo ¦ KidVocab: Lernen Macht Spaß ¦ Schaut euch das mit euren Kindern an! Lernt die Haustiere kennen!🐾🔊 ¦ 8:02
-k1-tiere ¦ UdUgTY-fDoQ ¦ KidVocab: Lernen Macht Spaß ¦ Kennenlernen der Wildtiere: Ein Muss für Kinder! (Teil 1) ¦ 8:24
-k1-tiere ¦ 7zbVN461zG8 ¦ Hurra Kinderlieder ¦ ♪ ♪ Kinderlied Tiere - Sei nett zu den Tieren | Tierlied - Hurra Kinderlieder - Tierliebe Kinder ¦ 2:39
-k1-tiere ¦ TBT6edKlNj4 ¦ Sing mit mir - Kinderlieder ¦ Alle meine Entchen - Kinderlieder zum Mitsingen | Sing Kinderlieder ¦ 1:29
-k1-essen ¦ YgO2A13zd3Q ¦ Heike Bustamante ¦ Obst ¦ 4:24
-k1-essen ¦ Id-iy3yDvFw ¦ Kinderlieder zum Lernen ¦ Das Obstlied || Kinderlieder zum Lernen ¦ 2:25
-k1-essen ¦ ylwe9eq7g1w ¦ Kinderlieder zum Lernen ¦ 💡 Das Gemüselied || Kinderlieder zum Lernen ¦ 2:24
-k1-essen ¦ qnDDrlvpuQM ¦ TiRiLi Kinderlieder ¦ Ich mache mir ein Brot | TiRiLi - Kinderlieder 🥪 Immer wenn ich Hunger hab ! 🥪🥪🥪 ¦ 2:49
-k1-essen ¦ coIxcRefVp4 ¦ Aklıma Takılanlar ¦ Das Lebensmittel / Essen und Trinken / Deutsch lernen / German food / Almanca yiyecekler ¦ 3:51
-k1-kleidung ¦ Dqz74UQ3Bzo ¦ Kinder der Nachtigall ¦ Puppe zieht Kleidung an | Deutsch lernen für Kinder | Learn German ¦ 2:16
-k1-kleidung ¦ CsMp_D2huK0 ¦ STEVE AND MAGGIE DEUTSCH ¦ Kleidung für Kinder | Eine Kinderserie von Steve and Maggie Deutsch | Wow TV für Kinder lernen ¦ 5:13
-k1-kleidung ¦ gKpbfhO2adU ¦ Interactive Learning ¦ Die Kleidung Deutsch lernen | German | Clothing Items | Vocabulary for Beginners! ¦ 4:46
-k1-kleidung ¦ Vv_gyeNv3s0 ¦ Fidibus - Deutsch für Kinder | Neo Books ¦ Fidibus 2 - Was ziehst du an? | Lektion 8 (Lied) ¦ 2:17
-k1-wetter ¦ 2u2u-VfH78c ¦ Andrea Thionville ¦ Kinderlied: Wie ist das Wetter heute? (Sonne, Schnee, Regen) German weather song ¦ 1:42
-k1-wetter ¦ PWmdNpKkBvM ¦ Andrea Thionville ¦ Wetterlied (neue Version) ¦ 1:48
-k1-wetter ¦ iiv0rdBGFnI ¦ Andrea Thionville ¦ Deutsch lernen: das Wetter - mit Tieren ¦ 3:28
-k1-wetter ¦ Sq6YEl_ZuQw ¦ KidVocab: Lernen Macht Spaß ¦ Kennt dein Kind das Wetter und die Jahreszeiten? 🌦️❄️ Wetter für Kinder ¦ 4:23
-k1-wetter ¦ 7IuiVfrKkIg ¦ Hurra Kinderlieder ¦ ♪ ♪ Die lustigen Monate | Kinderlied zum Monate lernen - Hurra Kinderlieder ¦ 2:38
-k1-zimmer ¦ Rm5v_L3oTeM ¦ Andrea Thionville ¦ Deutsch lernen: Möbel (Spiel - game - jeu) ¦ 2:58
-k1-zimmer ¦ eVKQMfLUEnk ¦ Interactive Learning ¦ Präpositionen lernen + TEST ! Learn German prepositions !! Lernvideo für Kinder !! Deutsch lernen ! ¦ 3:13
-k1-zimmer ¦ D9uxfijResA ¦ Sing and Learn ¦ Deutsch lernen: Mein Zimmer Lied | In meinem Zimmer gibt's Lied | In my room German song ¦ 0:45
-k1-zimmer ¦ c0AW7AFetwg ¦ Clever Kids Club ¦ Wo ist die Katze? Präpositionen/Verhältniswörter lernen | Learn German prepositions ¦ 1:22
-k1-zimmer ¦ dbc9-oMWKbw ¦ Super Deutsch ¦ Wo ist die Katze? Lokale Präpositionen + Dativ. | Learn German | Deutsch lernen| Super Deutsch ¦ 1:29
-k1-spielen ¦ NZ1eI_cRPAk ¦ Andrea Thionville ¦ Deutsch lernen: 17 einfache Verben im Kontext (für Kinder & für Große) +traduction / перевод ¦ 3:07
-k1-spielen ¦ aP6yvf583-8 ¦ Aklıma Takılanlar ¦ Was machst du gern? 🎨⚽🎵 | Lustiges deutsches Kinderlied über Hobbys, German kids song about Hobbies ¦ 1:52
-k1-spielen ¦ T_hc5-ZuA9Y ¦ Andrea Thionville ¦ Deutsch lernen: Hobbys und Freizeit - Teil 2 / German for kids and beginners: free time ¦ 3:12
-k1-spielen ¦ LpBOFmWzUCY ¦ Kinderlieder zum Lernen ¦ 🔠 Verben-Lied || Kinderlieder zum Lernen ¦ 3:48
-k1-geburtstag ¦ fNUAqFRIMaE ¦ Kinderlieder zum Mitsingen und Bewegen ¦ Zum Geburtstag viel Glück - Traditionelle Kinderlieder || Kinderlieder ¦ 1:11
-k1-geburtstag ¦ iuXA25vTVfU ¦ 4Kids Kinder Lernvideos - 4Kids Learning Videos ¦ Monate lernen für Kinder durch vorsprechen auf Deutsch. Alle 12 Monate des Jahres ¦ 2:58
-k1-geburtstag ¦ durCM1DgJqc ¦ LERNINO ¦ Monate lernen für Kinder | Januar bis Dezember | Lernlied zum Mitsingen ¦ 3:49
-k1-geburtstag ¦ BiJo94N7kTI ¦ RolfZuckowskiVEVO ¦ Rolf Zuckowski und seine Freunde - Wie schön, dass du geboren bist (Lyric Video) ¦ 2:35
-k1-geburtstag ¦ A7JPo9baLnQ ¦ Kinderlieder zum Lernen ¦ 💡 Das Wochentagelied || Kinderlieder zum Lernen ¦ 3:00
-k2-tag ¦ dinw9BEUtr4 ¦ Andrea Thionville ¦ Deutsch lernen: Mein Tag / Tagesablauf - German for beginners: daily routine ¦ 7:02
-k2-tag ¦ nADw2bXzLWc ¦ Hurra Kinderlieder ¦ ♪ ♪ Kinderlied Uhrzeit - Uhr lesen - Ticktack ticktack ich schau auf die Uhr - Hurra Kinderlieder ¦ 2:26
-k2-tag ¦ DS1Q3GxsAjs ¦ Kinderlieder zum Lernen ¦ Tik tak, tik tak (Die Uhr) || Kinderlieder zum Lernen ¦ 2:11
-k2-tag ¦ x0FMcuo19xQ ¦ Mama Papa Tim ¦ Uhr lesen für Kinder - Volle Stunden - Uhrzeit ablesen lernen - deutsch lernen 1. Klasse Kinderfilm ¦ 4:48
-k2-tag ¦ DW9nWGZoOTw ¦ Jannika Deutsch ¦ Deutsch A1/A2 Hören & Sprechen: Tagesablauf ¦ 1:49
-k2-stadt ¦ yfwGZO6CYZY ¦ Der Elefant ¦ Wie geht man richtig über eine Kreuzung mit einer Ampel ?| Der Elefant | WDR ¦ 1:42
-k2-stadt ¦ Cu9dEd9hzOg ¦ Hurra Kinderlieder ¦ ♪ ♪ Dein Freund die Ampel – Kinderlied über Verkehrsregeln | Hurra Kinderlieder ¦ 2:27
-k2-stadt ¦ avNYUJ1duik ¦ Die Maus ¦ Wie funktioniert eine Ampelschaltung? | Die Maus | WDR ¦ 8:02
-k2-stadt ¦ B9drRIZjJ0c ¦ Andrea Thionville ¦ Deutsch lernen: Einkaufen in der Stadt - learn German: shopping - apprendre l'allemand: les magasins ¦ 6:20
-k2-stadt ¦ Titjo_X7n5w ¦ Aklıma Takılanlar ¦ Wohin gehen wir? / Orte in der Stadt / Deutsch lernen / German public places ¦ 2:56
-k2-einkaufen ¦ SRAk_KZlrwY ¦ Deutsch lernen mit der DW ¦ Deutsch lernen (A1) | Nicos Weg | Folge 51: Sonst noch etwas? ¦ 1:45
-k2-einkaufen ¦ SgF0CJFOVfE ¦ SRF Kids ¦ Geld: Wie ist es entstanden? | SRF Kids – Clip und klar! | Für Kinder erklärt ¦ 5:32
-k2-einkaufen ¦ nBuSmbcp1AE ¦ Die Maus ¦ Wie wird ein Euro hergestellt? | Die Maus | WDR ¦ 8:49
-k2-einkaufen ¦ h027f6iNKTM ¦ Deutsch lernen mit Max ¦ Einkaufen im Supermarkt | Deutsch lernen mit Max ¦ 3:17
-k2-einkaufen ¦ MY0L4XFKwfk ¦ Woozle Goozle ¦ Woher kommt unser Geld? l GANZE FOLGE ¦ 11:24
-k2-arzt ¦ ZzcuvZPzIfU ¦ Der Elefant ¦ Julia beim Arzt - Was macht der Arzt mit Stethoskop, Spritze & Reflexhammer? | Der Elefant | WDR ¦ 4:33
-k2-arzt ¦ f1QyzhqyvmA ¦ SRF Kids ¦ Fieber: Darum erhöht sich unsere Temperatur – einfach erklärt | Kindervideos | SRF Kids ¦ 2:29
-k2-arzt ¦ XwI2tvp1qn8 ¦ Der Elefant ¦ Was passiert beim Kinderarzt bei einer U-Untersuchung? | Der Elefant | WDR ¦ 3:34
-k2-arzt ¦ Nt80L0xTi5w ¦ ZDFchen ¦ Meine Freundin Conni - Conni geht zum Zahnarzt | ZDFchen ¦ 2:39
-k2-sport ¦ HU355OgZ_Do ¦ SRF Kids ¦ Die Grundlagen des Fussballs – einfach erklärt | Kindervideos | SRF Kids ¦ 2:37
-k2-sport ¦ 9Z2p1XYThBk ¦ HeyKids - Kinderlieder TV ¦ Das Fußball-Lied ⚽️🥅 Das war ein Tor! | HeyKids - Kinderlieder TV ¦ 3:53
-k2-sport ¦ koayRtVztl8 ¦ Die Maus ¦ Wie verteidigt ein Torwart sein Tor? | Die Maus | WDR ¦ 5:45
-k2-ferien ¦ y8es4t7lFZI ¦ SRF Kids ¦ Wie fliegt ein Flugzeug? – einfach erklärt | Kindervideos | SRF Kids ¦ 2:07
-k2-ferien ¦ Tkr3ZJ0ZnNk ¦ Die Maus ¦ Wie kommt das Flugzeug auf die Startbahn? | DieMaus | WDR ¦ 8:03
-k2-ferien ¦ NZRe6whvKDs ¦ ZDFtivi ¦ Wie fliegt ein Flugzeug? - Löwenzahn - ZDFtivi ¦ 1:45
-k2-ferien ¦ zM5j2cAVEqw ¦ Woozle Goozle ¦ Wie fliegt ein Flugzeug? l WOOZLE GOOZLE ¦ 13:39
-k2-umwelt ¦ UMVyEvymYdI ¦ Der Elefant ¦ Müll richtig trennen - warum heißt es Wertstoffhof? | Der Elefant | WDR ¦ 7:29
-k2-umwelt ¦ ibiR74_IAwk ¦ Der Elefant ¦ Wie wird Honig geerntet? | Der Elefant | WDR ¦ 3:12
-k2-umwelt ¦ _3Yw2ReFLvg ¦ Die Maus ¦ Wie machen Bienen Honig? | Die Maus | WDR ¦ 3:00
-k2-umwelt ¦ okK7yj2Bk1I ¦ Sing mit mir - Kinderlieder ¦ Ich kann das ganz allein (Das Mülltrennungslied) | Milo, das Müllautokind | Sing Kinderlieder ¦ 2:59
-k2-umwelt ¦ 685wn0xm4dw ¦ Der Elefant ¦ Blumen, Schmetterlinge & Bienen - Was wächst & lebt in einer Sommerwiese? | Der Elefant | WDR ¦ 3:36
-k2-umwelt ¦ cfMPaPCJ9nA ¦ Woozle Goozle ¦ Warum ist Müll ein Problem? l GANZE FOLGE ¦ 11:26
-k2-gefuehle ¦ dgV7JUcQMgs ¦ Lubambi Deutsch ¦ Gefühle Lied! 🎵😊 | Deutsch lernen für Kinder | Mila und Leo — Gefühle Song ¦ 2:21
-k2-gefuehle ¦ u2WkOqUxQDY ¦ HeyKids - Kinderlieder TV ¦ Fröhliches Gesicht, trauriges Gesicht | Lied über Emotionen für Kinder | HeyKids Kinderlieder TV ¦ 3:59
-k2-gefuehle ¦ _fKvzHLKkjQ ¦ Woozle Goozle ¦ Wie entstehen Gefühle? l WOOZLE GOOZLE ¦ 13:33
-k2-gefuehle ¦ vcBMjp63oJc ¦ Bebefinn Deutsch - Kinderlieder ¦ Ich Teile Meine Gefühle | EP108 | Sing mit Bebefinn | Bebefinn Deutsch - Kinderlieder ¦ 3:43
-k2-berufe ¦ TqCWM0GK_rE ¦ Andrea Thionville ¦ Deutsch lernen: 20 Berufe II - German for children + beginners: professions ¦ 5:43
-k2-berufe ¦ 7KyZ1EONolg ¦ 4Kids Kinder Lernvideos - 4Kids Learning Videos ¦ Viele Berufe lernen für Kinder und Kleinkinder zum mitsprechen (deutsch) ¦ 8:16
-k2-berufe ¦ fC5Gz9uNLA8 ¦ Der Elefant ¦ Wie löscht die Flughafenfeuerwehr das Feuer, wenn ein Flugzeug brennt? | Der Elefant | WDR ¦ 4:55
-k2-berufe ¦ 5wfz7Ve0kP8 ¦ Die Maus ¦ Was für Fahrzeuge gibt es bei der Feuerwehr? | Die Maus | WDR ¦ 7:01
-k2-berufe ¦ VJWnjeQjZkU ¦ Interactive Learning ¦ Learn Professions in German | Berufe lernen + TEST + PDF !! Lernvideo für Kinder !! Deutsch lernen ! ¦ 4:36
-k2-feste ¦ 7QOHAVYlaEA ¦ Der Elefant ¦ Zuckerfest: Wie wird das gefeiert? | Der Elefant | WDR ¦ 3:32
-k2-feste ¦ kU7CIR3CjGw ¦ SRF Kids ¦ Ramadan: Der islamische Fastenmonat – einfach erklärt | Kindervideos | SRF Kids ¦ 2:30
-k2-feste ¦ e1KjTBndxZo ¦ Liederkiste - Kinderlieder ¦ Laterne, Laterne, Sonne, Mond und Sterne - Kinderlied | Liederkiste ¦ 1:59
-k2-medien ¦ e9FJPnFQWi8 ¦ SRF Kids ¦ Frag Fred: Wie funktioniert das Internet? | Kindervideos | SRF Kids ¦ 5:42
-k2-medien ¦ Rr-uWTO_HAw ¦ SRF Kids ¦ Frag Fred: Wie funktioniert eine Suchmaschine wie z. B. Google? | Kindervideos | SRF Kids ¦ 5:16
-k2-medien ¦ DcscbNVdLmI ¦ SRF Kids ¦ Persönliche Daten im Internet? | SRF Kids – Clip und klar! | Für Kinder erklärt ¦ 2:56
-k2-medien ¦ yROuHLT7LfA ¦ Die Maus ¦ Wie arbeitet eine Suchmaschine? | DieMaus | WDR ¦ 8:32
-k2-klassenfahrt ¦ KdommGmdu9c ¦ Woozle Goozle ¦ Warum zeigt ein Kompass immer nach Norden? l WOOZLE GOOZLE ¦ 3:27
-k2-klassenfahrt ¦ Bqx_xPhFdkQ ¦ Woozle Goozle ¦ Die spannendsten Fakten über Ritter, Piraten und Wikinger l WOOZLE GOOZLE ¦ 11:15
-k2-klassenfahrt ¦ FDKu-5o48Wo ¦ Beste Kinder Apps - Die besten Apps für Kinder ¦ Kompass lesen & Himmelsrichtungen lernen ↗️ Kinder App Tick Tack Zeit ¦ 5:31
+k2-tag ¦ nADw2bXzLWc ¦ Hurra Kinderlieder ¦ Ticktack: Wie spät ist es? ¦ 2:26 ¦ order
+k2-tag ¦ x0FMcuo19xQ ¦ Mama Papa Tim ¦ Die Uhr lesen ¦ 4:48
+k2-tag ¦ DS1Q3GxsAjs ¦ Kinderlieder zum Lernen ¦ Tik tak, die Uhr ¦ 2:11
+k2-tag ¦ M0asto2ZOaY ¦ Flunkeblunk Kinderkanal ¦ Zähne putzen: Muss das sein? ¦ 4:46 ¦ order
+k2-tag ¦ 5c0KOJQfMnA ¦ Kluxi ¦ Zähne putzen! ¦ 4:22
+k2-tag ¦ pG30smZ4s1k ¦ Maikel_HH ¦ Mein Tagesablauf ¦ 6:11
+k2-stadt ¦ Cu9dEd9hzOg ¦ Hurra Kinderlieder ¦ Dein Freund, die Ampel ¦ 2:27 ¦ order
+k2-stadt ¦ yfwGZO6CYZY ¦ Der Elefant ¦ Sicher über die Straße ¦ 1:42 ¦ order
+k2-stadt ¦ AM8jJtY3QB8 ¦ ECE Deutsch Online ¦ Orte in der Stadt ¦ 3:19 ¦ order
+k2-stadt ¦ Titjo_X7n5w ¦ Aklıma Takılanlar ¦ Wohin gehen wir? ¦ 2:56
+k2-stadt ¦ B9drRIZjJ0c ¦ Andrea Thionville ¦ Geschäfte in der Stadt ¦ 6:20
+k2-stadt ¦ Fz_AuTNFa8k ¦ Deutsch lernen mit der DW ¦ Wo ist der Bahnhof? ¦ 2:11 ¦ order
+k2-stadt ¦ HTxMlC7hzSU ¦ Die Maus ¦ Der Bahnübergang ¦ 5:06 ¦ order
+k2-stadt ¦ _GZUCJuyJeU ¦ Die Maus ¦ Die Kehrmaschine ¦ 5:59 ¦ order
+k2-stadt ¦ avNYUJ1duik ¦ Die Maus ¦ Wie arbeitet eine Ampel? ¦ 8:02
+k2-einkaufen ¦ m3GvsFjY2nk ¦ Lubambi Deutsch ¦ Im Supermarkt ¦ 4:12 ¦ order
+k2-einkaufen ¦ efhs7EhKAFw ¦ Kinder der Nachtigall ¦ Obst oder Gemüse? ¦ 6:11
+k2-einkaufen ¦ -R0Y-LlK32o ¦ Toto & Pusti – Deutsch lernen ¦ Der Einkauf auf dem Markt ¦ 3:16
+k2-einkaufen ¦ h027f6iNKTM ¦ Deutsch lernen mit Max ¦ Einkaufen in Deutschland ¦ 3:17 ¦ order
+k2-einkaufen ¦ 1COwqh7KBcs ¦ Andrea Thionville ¦ Dialoge auf dem Markt ¦ 9:27 ¦ order
+k2-einkaufen ¦ SRAk_KZlrwY ¦ Deutsch lernen mit der DW ¦ Sonst noch etwas? ¦ 1:45 ¦ order
+k2-einkaufen ¦ SgF0CJFOVfE ¦ SRF Kids ¦ Woher kommt das Geld? ¦ 5:32
+k2-einkaufen ¦ nBuSmbcp1AE ¦ Die Maus ¦ So entsteht ein Euro ¦ 8:49 ¦ order
+k2-arzt ¦ ny8YBBu3AGw ¦ Hallo Deutschschule ¦ Michael ist krank ¦ 2:18
+k2-arzt ¦ ZzcuvZPzIfU ¦ Der Elefant ¦ Was macht der Arzt? ¦ 4:33 ¦ order
+k2-arzt ¦ 55o3OERbj8M ¦ Lerne Deutsch  Kleine Tierwelt ¦ Der kleine Hase ist krank ¦ 8:52 ¦ order
+k2-arzt ¦ 56pGzL6vAec ¦ Playmobil Deutsch ¦ Beim Kinderarzt ¦ 5:05 ¦ order
+k2-arzt ¦ f1QyzhqyvmA ¦ SRF Kids ¦ Warum haben wir Fieber? ¦ 2:29
+k2-arzt ¦ Nt80L0xTi5w ¦ ZDFchen ¦ Conni geht zum Zahnarzt ¦ 2:39 ¦ order
+k2-arzt ¦ xBYngnMVRxY ¦ BABY born Deutsch ¦ Emma ist Ärztin ¦ 5:13 ¦ order
+k2-arzt ¦ hl5kHJQM4nk ¦ Die Maus ¦ Wie entsteht ein Loch im Zahn? ¦ 7:15 ¦ order
+k2-sport ¦ 8ujbL8n70OI ¦ Cam et Théa ¦ Sportarten ¦ 6:10 ¦ order
+k2-sport ¦ C0P-Se15CJg ¦ Hurra Kinderlieder ¦ Wir bewegen uns ¦ 1:58 ¦ order
+k2-sport ¦ HU355OgZ_Do ¦ SRF Kids ¦ So geht Fußball ¦ 2:37
+k2-sport ¦ koayRtVztl8 ¦ Die Maus ¦ Der Torwart ¦ 5:45 ¦ order
+k2-sport ¦ i4ddIGERBLA ¦ Der Elefant ¦ So geht Tischtennis ¦ 4:46 ¦ order
+k2-sport ¦ SFMGMP7ALL4 ¦ Der Elefant ¦ So geht Judo ¦ 4:03 ¦ order
+k2-sport ¦ EHsbEaAXLxQ ¦ Playmobil Deutsch ¦ Was ist American Football? ¦ 6:49 ¦ order
+k2-ferien ¦ C7Xz9zz1Uh8 ¦ Hurra Kinderlieder ¦ Bahn, Bus, Boot ¦ 2:14 ¦ order
+k2-ferien ¦ scz1MeNuM0I ¦ Super Deutsch ¦ Was machst du in den Ferien? ¦ 4:58 ¦ order
+k2-ferien ¦ W5Fj5c27Yes ¦ Der Elefant ¦ Elefant und Hase reisen ¦ 5:30 ¦ order
+k2-ferien ¦ y8es4t7lFZI ¦ SRF Kids ¦ Wie fliegt ein Flugzeug? ¦ 2:07
+k2-ferien ¦ NZRe6whvKDs ¦ ZDFtivi ¦ Das Flugzeug ¦ 1:45 ¦ order
+k2-ferien ¦ Tkr3ZJ0ZnNk ¦ Die Maus ¦ Das Flugzeug startet ¦ 8:03 ¦ order
+k2-ferien ¦ A2k4DhznQuU ¦ Die Maus ¦ Wer wäscht den Zug? ¦ 9:42 ¦ order
+k2-umwelt ¦ okK7yj2Bk1I ¦ Sing mit mir - Kinderlieder ¦ Das Mülltrennungs-Lied ¦ 2:59 ¦ order
+k2-umwelt ¦ nrtgdsW54nw ¦ Der Elefant ¦ Kinder trennen Müll ¦ 3:19 ¦ order
+k2-umwelt ¦ ugIqk9zJ_M0 ¦ SRF Kids ¦ So machst du weniger Abfall ¦ 2:03 ¦ order
+k2-umwelt ¦ lD6O2l95Qas ¦ Woozle Goozle ¦ Welcher Müll in welche Tonne? ¦ 4:32 ¦ order
+k2-umwelt ¦ 685wn0xm4dw ¦ Der Elefant ¦ In der Sommerwiese ¦ 3:36 ¦ order
+k2-umwelt ¦ ibiR74_IAwk ¦ Der Elefant ¦ Wir ernten Honig ¦ 3:12 ¦ order
+k2-umwelt ¦ _3Yw2ReFLvg ¦ Die Maus ¦ Wie machen Bienen Honig? ¦ 3:00
+k2-umwelt ¦ PCBiXjsRqHQ ¦ SRF Kids ¦ Plastik im Meer ¦ 4:17 ¦ order
+k2-umwelt ¦ UMVyEvymYdI ¦ Der Elefant ¦ Auf dem Wertstoffhof ¦ 7:29 ¦ order
+k2-gefuehle ¦ PHl2J-zPepM ¦ Frau Göksu ¦ Gefühle: neue Wörter ¦ 3:10
+k2-gefuehle ¦ dgV7JUcQMgs ¦ Lubambi Deutsch ¦ Das Gefühle-Lied ¦ 2:21
+k2-gefuehle ¦ vcBMjp63oJc ¦ Bebefinn Deutsch - Kinderlieder ¦ Ich teile meine Gefühle ¦ 3:43 ¦ order
+k2-gefuehle ¦ u2WkOqUxQDY ¦ HeyKids - Kinderlieder TV ¦ Fröhlich oder traurig? ¦ 3:59 ¦ order
+k2-gefuehle ¦ SaRrL-OjEFU ¦ Hurra Kinderlieder ¦ Komm, wir teilen! ¦ 2:06 ¦ order
+k2-gefuehle ¦ 0MjhMYOg02A ¦ Hurra Kinderlieder ¦ Wütend wie ein Gewitter ¦ 3:04 ¦ order
+k2-gefuehle ¦ Yb6idXS0asY ¦ Doktor Herzlich ¦ Hast du ein Aua? ¦ 2:41 ¦ order
+k2-gefuehle ¦ TtVF7saqcps ¦ Interactive Learning ¦ Gefühle mit Übung ¦ 3:38
+k2-gefuehle ¦ h1fp7n1ZQkA ¦ Simone Ludwig | Floh im Ohr TV | Musikvermittlung ¦ Tanz der Gefühle ¦ 7:06
+k2-berufe ¦ 6Y5Jd-QUn48 ¦ 4Kids Kinder Lernvideos - 4Kids Learning Videos ¦ Berufe: neue Wörter ¦ 2:04
+k2-berufe ¦ rGc5aS9Lhrw ¦ Apples and Bananas Deutschland Reime für Kinder ¦ Das Berufe-Lied ¦ 4:34 ¦ order
+k2-berufe ¦ hhwNJQPwrgE ¦ Andrea Thionville ¦ Ich bin Koch, ich bin Köchin ¦ 4:41
+k2-berufe ¦ SXi0dyOYHgw ¦ Kinderlieder mit Bobby ¦ Fleißige Handwerker ¦ 4:01 ¦ order
+k2-berufe ¦ 5wfz7Ve0kP8 ¦ Die Maus ¦ Autos der Feuerwehr ¦ 7:01 ¦ order
+k2-berufe ¦ fC5Gz9uNLA8 ¦ Der Elefant ¦ Feuerwehr am Flughafen ¦ 4:55 ¦ order
+k2-berufe ¦ VJWnjeQjZkU ¦ Interactive Learning ¦ Berufe mit Test ¦ 4:36
+k2-feste ¦ 7QOHAVYlaEA ¦ Der Elefant ¦ Wir feiern das Zuckerfest ¦ 3:32 ¦ order
+k2-feste ¦ kU7CIR3CjGw ¦ SRF Kids ¦ Was ist Ramadan? ¦ 2:30 ¦ order
+k2-feste ¦ -NX8RDeUtXk ¦ Der Elefant ¦ Olivia und ihre Laterne ¦ 2:55 ¦ order
+k2-feste ¦ e1KjTBndxZo ¦ Liederkiste - Kinderlieder ¦ Laterne, Sonne, Mond und Sterne ¦ 1:59 ¦ order
+k2-feste ¦ FHIhsWMqBIE ¦ HeyKids - Kinderlieder TV ¦ Ich geh mit meiner Laterne ¦ 5:23
+k2-feste ¦ jiCduBHOLiM ¦ Die Maus ¦ Der Baum mit 10.000 Eiern ¦ 9:16 ¦ order
+k2-medien ¦ e9FJPnFQWi8 ¦ SRF Kids ¦ Wie funktioniert das Internet? ¦ 5:42 ¦ order
+k2-medien ¦ DcscbNVdLmI ¦ SRF Kids ¦ Meine Daten im Internet ¦ 2:56 ¦ order
+k2-medien ¦ Rr-uWTO_HAw ¦ SRF Kids ¦ Wie findet die Suchmaschine alles? ¦ 5:16 ¦ order
+k2-medien ¦ eEvASN_sbT8 ¦ SRF Kids ¦ Was können Roboter? ¦ 6:11 ¦ order
+k2-medien ¦ _80pKGuyKWc ¦ Die Maus ¦ Was ist Künstliche Intelligenz? ¦ 5:51 ¦ order
+k2-medien ¦ dNKLPO-XQ34 ¦ Die Maus ¦ Der Muffin-Code ¦ 5:56 ¦ order
+k2-medien ¦ yROuHLT7LfA ¦ Die Maus ¦ So arbeitet eine Suchmaschine ¦ 8:32 ¦ order
+k2-medien ¦ toyUngRBJV0 ¦ Woozle Goozle ¦ Wie funktioniert ein Computer? ¦ 12:32 ¦ order
+k2-klassenfahrt ¦ FDKu-5o48Wo ¦ Beste Kinder Apps - Die besten Apps für Kinder ¦ Den Kompass lesen ¦ 5:31 ¦ order
+k2-klassenfahrt ¦ ZBQySyROzR8 ¦ Familie Hauser ¦ Ausflug auf den Bauernhof ¦ 5:56 ¦ order
+k2-klassenfahrt ¦ KdommGmdu9c ¦ Woozle Goozle ¦ Der Kompass zeigt nach Norden ¦ 3:27 ¦ order
+k2-klassenfahrt ¦ pUtqedO_lNA ¦ Familie Hauser ¦ Eine Reise in die Berge ¦ 6:51 ¦ order
+k2-klassenfahrt ¦ uA4S8zSF0Dw ¦ Familie Hauser ¦ Auf dem Bauernhof ¦ 8:13 ¦ order
+k2-klassenfahrt ¦ 5uoahMaIgrk ¦ Woozle Goozle ¦ Wie wird man Ritter? ¦ 11:53 ¦ order
+k2-klassenfahrt ¦ rsisEYG8790 ¦ Woozle Goozle ¦ Warum gibt es Burgen? ¦ 13:14 ¦ order

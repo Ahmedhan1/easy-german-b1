@@ -45,7 +45,7 @@ def parse():
         u["r"] = r; u["g"]["de"] = x["G"]; u["m"]["de"] = x["M"]; u["rh"] = [y.strip() for y in x["R"].split(" / ")]; u["fx"] = {"de": f[0], "ar": f[1], "en": f[2]}
     for line in open(os.path.join(ROOT, "content", "learn", "kids_videos.txt"), encoding="utf-8"):   # shown with YouTube's own player only
         if line.strip() and line[0] != "#":
-            i, v, ch, t, d = line.rstrip("\n").split(" ¦ "); next(u for u in U if u["id"] == i).setdefault("v", []).append([v, ch, t, d])
+            i, v, _ch, t, d, *o = line.rstrip("\n").split(" ¦ "); next(u for u in U if u["id"] == i).setdefault("v", []).append([v, "", t, d, *([1] if o else [])])   # the channel stays in our own list
     if err: sys.exit("\n".join(err))
     return U
 
