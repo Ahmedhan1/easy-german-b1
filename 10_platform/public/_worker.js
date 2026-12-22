@@ -216,15 +216,16 @@ function describePlan(p,rules,games,settings) {
 // the Arab countries below pay in their own currency, everybody else in US dollars. Rate and margin are edited in the
 // admin (shop settings → fx), so a price edited in EGP moves all the others with it. Never trust client country or totals.
 // units per 1 USD; Gulf currencies and the Jordanian dinar are pegged, the others change (checked 2026-12, editable)
-const FX = { egp: 54.3, pct: 15, rates: /** @type {Record<string,number>} */ ({ USD: 1, SAR: 3.75, AED: 3.6725, QAR: 3.64, KWD: 0.307, BHD: 0.376, OMR: 0.3845, JOD: 0.709, IQD: 1310, LYD: 6.53, TND: 3.06, DZD: 135, MAD: 9.2 }) };
+const FX = { egp: 54.3, pct: 15, rates: /** @type {Record<string,number>} */ ({ USD: 1, SAR: 3.75, AED: 3.6725, QAR: 3.64, BHD: 0.376, OMR: 0.3845, JOD: 0.709, IQD: 1310, LYD: 6.53, TND: 3.06, DZD: 135, MAD: 9.2 }) };
 /** rounded up to a multiple of [single book / add-on, plan]
  * @type {Record<string,[number,number]>} */
-const FX_STEP = { USD: [1, 5], SAR: [1, 5], AED: [1, 5], QAR: [1, 5], KWD: [0.25, 1], BHD: [0.25, 1], OMR: [0.25, 1], JOD: [0.25, 1], IQD: [250, 1000], LYD: [1, 5], TND: [1, 5], DZD: [10, 100], MAD: [1, 5] };
+const FX_STEP = { USD: [1, 5], SAR: [1, 5], AED: [1, 5], QAR: [1, 5], BHD: [0.25, 1], OMR: [0.25, 1], JOD: [0.25, 1], IQD: [250, 1000], LYD: [1, 5], TND: [1, 5], DZD: [10, 100], MAD: [1, 5] };
 // The owner's own plan prices (2026-12-22) at the three Egyptian prices A1 999, Pro 2999 and Komplett 9999. The other plans
 // lie on the line between them; the other currencies, books and add-ons keep rate + margin. Editable in the admin (fx.plan).
 const FX_AT = [999, 2999, 9999];
+// The Emirates pay the very same numbers as Saudi Arabia (owner, 2026-12-22): fxPrice reads the SAR prices for AED.
 /** @type {Record<string,number[]>} */
-const FX_PLAN = { SAR: [99, 260, 830], AED: [99, 260, 800], KWD: [20, 30, 100], USD: [45, 75, 240] };
+const FX_PLAN = { SAR: [99, 260, 830], USD: [45, 75, 240] };
 /** a plan's price on that line: the three given prices exactly, everything else rounded up to the plan step
  * @param {number} n EGP @param {number[]} P @param {number} step */
 function planLine(n, P, step) {
@@ -234,11 +235,11 @@ function planLine(n, P, step) {
   return Math.max(step, Math.ceil(at / step - 1e-9) * step);
 }
 /** @type {Record<string,string>} */
-const FX_CC = { SA: "SAR", AE: "AED", QA: "QAR", KW: "KWD", BH: "BHD", OM: "OMR", JO: "JOD", IQ: "IQD", LY: "LYD", TN: "TND", DZ: "DZD", MA: "MAD" };
+const FX_CC = { SA: "SAR", AE: "AED", QA: "QAR", BH: "BHD", OM: "OMR", JO: "JOD", IQ: "IQD", LY: "LYD", TN: "TND", DZ: "DZD", MA: "MAD" };
 /** @type {Record<string,string>} */
-const FX_AR = { EGP: "ج.م", USD: "دولار", SAR: "ر.س", AED: "د.إ", QAR: "ر.ق", KWD: "د.ك", BHD: "د.ب", OMR: "ر.ع", JOD: "د.أ", IQD: "د.ع", LYD: "د.ل", TND: "د.ت", DZD: "د.ج", MAD: "د.م" };
+const FX_AR = { EGP: "ج.م", USD: "دولار", SAR: "ر.س", AED: "د.إ", QAR: "ر.ق", BHD: "د.ب", OMR: "ر.ع", JOD: "د.أ", IQD: "د.ع", LYD: "د.ل", TND: "د.ت", DZD: "د.ج", MAD: "د.م" };
 // Arab countries whose currency is not used here (it moves too much): Arabic page, prices in USD
-const ARAB = new Set([...Object.keys(FX_CC), "SY", "LB", "PS", "YE", "SD", "MR", "SO", "DJ", "KM"]);
+const ARAB = new Set([...Object.keys(FX_CC), "KW", "SY", "LB", "PS", "YE", "SD", "MR", "SO", "DJ", "KM"]);
 const curLabel = (/** @type {string} */ code) => tri(FX_AR[code] || code, code, code);
 /** the owner's rate and margin, each only when it is a sane number @param {any} f */
 function fxOf(f) {
@@ -248,10 +249,11 @@ function fxOf(f) {
     plan: Object.fromEntries(Object.entries(FX_PLAN).map(([k, P]) => { const x = P.map((v, i) => num(f?.plan?.[k]?.[i], v / 5, v * 5, v)); return [k, x[0] < x[1] && x[1] < x[2] ? x : P]; })) };
 }
 /** @param {unknown} n EGP amount @param {string} code @param {ReturnType<typeof fxOf>} fx @param {string} [id] plan id, only for a plan's price
- * @param {boolean} [line] false: rate + margin also for plans (Arab countries that see USD) */
+ * @param {boolean} [line] false: rate + margin also for plans (Arab countries that see USD, except Kuwait) */
 function fxPrice(n, code, fx, id = "", line = true) {
   if (!(Number(n) > 0)) return 0;
   if (code === "EGP") return Number(n);
+  if (code === "AED") code = "SAR";
   const step = FX_STEP[code][id ? 1 : 0];
   if (id && line && fx.plan[code]) return planLine(Number(n), fx.plan[code], step);
   return Math.max(step, Math.round(Math.ceil(Number(n) / fx.egp * (1 + fx.pct / 100) * fx.rates[code] / step - 1e-9) * step * 100) / 100);
@@ -262,7 +264,7 @@ function market(req, env, set) {
   const cc = String(mock ? req.headers.get("X-Test-Market") || "EG" : req.cf?.country || "").toUpperCase();
   const abroad = /^[A-Z]{2}$/.test(cc) && !["EG","XX"].includes(cc), code = !abroad ? "EGP" : FX_CC[cc] || "USD", fx = fxOf(set);
   const ui = !abroad ? "" : ARAB.has(cc) ? "ar" : ["DE","AT","LI"].includes(cc) || /^de(-|,|;|$)/i.test(req.headers.get("Accept-Language") || "") ? "de" : "en";
-  return { cc, ui, code, labels: abroad ? curLabel(code) : null, price: (/** @type {unknown} */ n, id = "") => fxPrice(n, code, fx, id, !(code === "USD" && ARAB.has(cc))) };
+  return { cc, ui, code, labels: abroad ? curLabel(code) : null, price: (/** @type {unknown} */ n, id = "") => fxPrice(n, code, fx, id, !(code === "USD" && ARAB.has(cc) && cc !== "KW")) };
 }
 /** @param {Env} env @returns {Promise<Array<{id:string,name:any,ent:any,active:number,coming_soon?:boolean|number,price_new?:number,price_old?:number,[key:string]:any}>>} */
 async function getPackages(env, all = false) {
@@ -1187,7 +1189,7 @@ async function api(req, env, ctx, p) {
         const rules=sectionRules(settings.plan_access?.sections || {}),games=gameRules(settings.arcade || {}),fx=fxOf(/** @type {any} */ (settings).shop?.fx);
         return json(all.map(x=>{
           const display=describePlan({...x,extras:{ar:[],en:[],de:[]}},rules,games,settings);
-          return {...x,usd:fxPrice(x.price_new,"USD",fx,x.id),sar:fxPrice(x.price_new,"SAR",fx,x.id),kwd:fxPrice(x.price_new,"KWD",fx,x.id),preview:display.features,intro:display.tagline,extras:x.extras || (Object.hasOwn(PLAN_INTRO,x.id)?{}:x.features)};
+          return {...x,usd:fxPrice(x.price_new,"USD",fx,x.id),sar:fxPrice(x.price_new,"SAR",fx,x.id),preview:display.features,intro:display.tagline,extras:x.extras || (Object.hasOwn(PLAN_INTRO,x.id)?{}:x.features)};
         }));
       }
       if (Mth === "PUT") {

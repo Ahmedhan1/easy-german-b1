@@ -25,7 +25,7 @@ if (!['localhost','127.0.0.1'].includes(new URL(baseURL).hostname)) throw Error(
     const conv=(n,rate,step)=>n>0?Math.max(step,Math.round(Math.ceil(n/54.3*1.15*rate/step-1e-9)*step*100)/100):0, price=n=>conv(n,1,1);
     // plans: the owner's three prices per currency (2026-12-22) at A1 999, Pro 2999, Komplett 9999 EGP; the others between them
     const PLAN_USD={a1:45,a2:50,b1:55,b2:60,pro:75,ziel:195,komplett:240,exam:60,club:30,private:90,kids:55,kids_pro:90,c1:60};
-    const OWN={SA:{a1:99,pro:260,komplett:830},AE:{a1:99,pro:260,komplett:800},KW:{a1:20,pro:30,komplett:100},US:{a1:45,pro:75,komplett:240}};
+    const OWN={SA:{a1:99,pro:260,komplett:830},AE:{a1:99,pro:260,komplett:830},KW:{a1:45,pro:75,komplett:240},US:{a1:45,pro:75,komplett:240}};
     const EGP={a1:999,a2:1199,b1:1599,b2:1799,pro:2999,ziel:7999,komplett:9999,exam:1699,club:599,private:3500};
     for(const product of foreign.packages){
       const eg=local.packages.find(x=>x.id===product.id);
@@ -41,13 +41,16 @@ if (!['localhost','127.0.0.1'].includes(new URL(baseURL).hostname)) throw Error(
     for(const a of foreign.builder.addons)assert.equal(a.price,price(local.builder.addons.find(x=>x.id===a.id).price));
     console.log('PASS all products, builder, bundles and books use whole USD, public catalogue excludes bank fields');
     // Arab countries: own currency, Arabic page; no local currency we can keep up with → USD, still Arabic
-    for(const [cc,code,rate,step,ar] of [['SA','SAR',3.75,5,'ر.س'],['KW','KWD',.307,1,'د.ك'],['AE','AED',3.6725,5,'د.إ'],['IQ','IQD',1310,1000,'د.ع'],['MA','MAD',9.2,5,'د.م'],['SY','USD',1,5,'دولار'],['US','USD',1,5,'دولار']]){
+    for(const [cc,code,rate,step,ar] of [['SA','SAR',3.75,5,'ر.س'],['KW','USD',1,5,'دولار'],['AE','AED',3.6725,5,'د.إ'],['IQ','IQD',1310,1000,'د.ع'],['MA','MAD',9.2,5,'د.م'],['SY','USD',1,5,'دولار'],['US','USD',1,5,'دولار']]){
       const x=await make(cc),c=await api(x,'config'),kat=await api(x,'shop/catalog');
       assert.equal(c.currency.en,code);assert.equal(c.currency.ar,ar);assert.equal(kat.currency.en,code);
       for(const pk of c.packages){const eg=local.packages.find(y=>y.id===pk.id);if(OWN[cc]){if(pk.id in OWN[cc])assert.equal(pk.price_new,OWN[cc][pk.id],cc+' '+pk.id);}else assert.equal(pk.price_new,conv(eg.price_new,rate,step),cc+' '+pk.id);
         if(pk.price_new)assert(pk.price_new/rate*54.3>eg.price_new*1.149,cc+' is at least 15 % above Egypt: '+pk.id);}
       assert.equal(await readLang(x),cc==='US'?'en':'ar');if(cc!=='US')assert((await x.innerText('#pkGrid')).includes(ar));await fit(x);await shot(x,'home-'+cc);await x.close();
     }
+    {const S=await make('SA'),A=await make('AE'),nums=async x=>{const c=await api(x,'config'),k=await api(x,'shop/catalog');return JSON.stringify([c.packages.map(y=>[y.id,y.price_new,y.price_old]),c.builder.levels,c.builder.addons.map(y=>[y.id,y.price]),k.books.map(y=>y.price),k.bundles.map(y=>y.price)])};
+      assert.equal(await nums(A),await nums(S),'Emirates = Saudi Arabia in every price');assert(!/KWD|د\.ك/.test(JSON.stringify([await api(S,'config'),await api(S,'shop/catalog')])));await S.close();await A.close();}
+    console.log('PASS Emirates and Saudi Arabia show the same numbers for plans, builder, add-ons and books');
     console.log('PASS each Arab country sees its own currency and Arabic, 15 % above Egypt');
     await g.click('#langsw > button');await g.click('#langsw a[data-l=ar]');await g.waitForSelector('html[lang=ar]');await g.goto('/shop/');await g.waitForSelector('#hPr:has-text("دولار")');assert.equal(await readLang(g),'ar');
     console.log('PASS Egypt Arabic, Germany German, Canada English, Arabic choice persists with USD');
