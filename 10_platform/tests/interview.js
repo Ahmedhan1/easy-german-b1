@@ -76,8 +76,8 @@ const cookies = (c) => c.split('; ').filter(Boolean).map((p) => { const [k, ...v
     await p2.click('#view [data-ivgo=\'["interview"]\']'); await p2.waitForSelector(`[data-ivgo='["interview","${TR}"]']`);
     await p2.click(`[data-ivgo='["interview","${TR}"]']`); await p2.waitForSelector('#ivGo');
     ok('briefing: enter disabled at first', await p2.$eval('#ivGo', (x) => x.disabled));
-    ok('briefing: automatic feedback is opt-in (unchecked)', !(await p2.$eval('#ivAI', (x) => x.checked)));
-    await p2.check('#ivAI'); await p2.check('#ivDress');
+    ok('briefing: automatic feedback is opt-in (unchecked)', !(await p2.$eval('#ivSendAudio', (x) => x.checked)));
+    await p2.check('#ivDress');
     ok('briefing: still disabled without camera', await p2.$eval('#ivGo', (x) => x.disabled));
     await p2.click('#ivCam'); await p2.waitForSelector('#ivPrev video');
     await shot(p2, 'brief'); ok('briefing: camera preview on the device, enter enabled', !(await p2.$eval('#ivGo', (x) => x.disabled)));
