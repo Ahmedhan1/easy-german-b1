@@ -36,4 +36,4 @@ node tests/learn_images.mjs
 
 - **صور الكلمات** (`learn/img/kids/e/`): Fluent Emoji 3D من Microsoft، رخصة MIT (حزمة npm ‏`@lobehub/fluent-emoji-3d`).
 - **أغلفة الوحدات والجمل والقصص المصوّرة** (`learn/img/kids/k*.webp`) وصور C1 (`read/c1-*`، `gen/l-c1-*`، `gen/s-c1-*`، و`content/pics/c1-book`): 269 صورة بعتها المالك يوم 22 ديسمبر 2026، معمولة بـ OpenAI ImageGen حسب ملفات المصادر اللي معاها. التركيب: `tools/scene_art/import_owner_photos_3.py`. الجزء اللي فيه علم الأمم المتحدة في `s-c1-bewerbung` اتقص.
-- الصور المؤقتة (`temporary_pictures.json`) نسخ من صور المالك، ظاهرة لحد ما توصل الصور الأصلية المطلوبة في `IMAGES_NEEDED_3.xlsx`.
+- الصور المؤقتة (`temporary_pictures.json`) نسخ من صور المالك، ظاهرة لحد ما توصل الصور الأصلية المطلوبة في `IMAGES_NEEDED_4.xlsx`.

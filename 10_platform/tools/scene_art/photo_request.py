@@ -59,10 +59,13 @@ for f in json.load(open(P + "beruf.json"))["fields"]:
     if "bf-" + f["id"] in T0: rows["beruf"].append(["bf-" + f["id"], "beruf", f["lv"], "غلاف القسم", f["de"], f["t"]["ar"], PH + FC[f["id"]], "3:2 (1536×1024)"])
     for u in f["units"]:
         if u["id"] in T0: rows["beruf"].append([u["id"], "beruf", u["lv"], "صورة محادثة", u["t"], u["sit"]["ar"], PH + u["sit"]["en"].rstrip(".") + f". Two people: {u['who']['A']} and {u['who']['B']}", "3:2 (1536×1024)"])
+for i, de, ar, a in (("c1-pflege", "Pflege mit Zukunft", "مستقبل التمريض والرعاية", "a caring nurse talking with an elderly woman in a bright living room"), ("c1-ankommen", "Zwischen zwei Heimaten", "بين وطنين", "an Egyptian engineer playing chess with German friends in a club room"), ("c1-verkehr", "Die Straße neu verteilen", "إعادة توزيع الشارع", "a German city street with a wide bicycle lane, trees, a tram and people on a café terrace")):
+    rows["c1"].append([i, "c1", "C1", "نص قراءة", de, ar, PH + a, "3:2 (1536×1024)"])
+rows = {k: [r for r in v if r[0] in T0] for k, v in rows.items()}   # only what is still missing
 SH = [("1- C1 المستوى", "c1"), ("2- كتاب C1", "c1book"), ("3- أطفال - صور", "kids"), ("4- أطفال - قصص", "comic"), ("5- أوسبيلدونج وفيزا", "beruf")]
 ids = [r[0] for v in rows.values() for r in v]; assert len(ids) == len(set(ids))
 wb = openpyxl.Workbook(); s = wb.active; s.title = "اقرأني أولًا"; s.sheet_view.rightToLeft = True
-T = ["الصور المطلوبة لمنصة dabei Deutsch", "", f"العدد الكلي: {len(ids)} صورة", *[f"• {n}: {len(rows[k])} صورة، داخل مجلد باسم {rows[k][0][1]}" for n, k in SH], "",
+T = ["الصور المطلوبة لمنصة dabei Deutsch", "", f"العدد الكلي: {len(ids)} صورة", *[f"• {n}: {len(rows[k])} صورة، داخل مجلد باسم {rows[k][0][1]}" for n, k in SH if rows[k]], "",
  "طريقة العمل:", "1) كل صف صورة واحدة. انسخ خانة «البرومبت» كما هي في أداة الصور.", "2) احفظ الصورة بالاسم الموجود في أول خانة حرفيًا، مثل k1-hallo.png (والامتداد jpg أو png أو webp).",
  "3) ضع الصور في مجلدات Google Drive بالأسماء المكتوبة، ثم أرسل الرابط بعد ضبطه على «أي شخص لديه الرابط».", "4) الأولوية بترتيب الصفحات من 1 إلى 5. يمكنك إرسال كل مجلد فور انتهائه.", "",
  "قواعد مهمة:", "• لا كحول، ولا عنف، ولا ملابس غير محتشمة، ولا رموز، ولا كتابة أو علامة مائية داخل الصورة.", "• لينا وعمر يجب أن يظهرا بالشكل نفسه في كل الصور. ولّد أولًا صورة مرجعية لكل منهما واستخدمها مرجعًا (Character reference).",
@@ -72,6 +75,7 @@ s.column_dimensions["A"].width = 120
 for r in s["A"]: r.alignment = Alignment(wrap_text=True, horizontal="right", readingOrder=2); r.font = Font(name="Arial", size=12, bold=r.row == 1 or str(r.value or "").endswith(":"))
 s["A1"].font = Font(name="Arial", size=16, bold=True, color="1F4E79"); th = Side(style="thin", color="D9D9D9")
 for n, k in SH:
+    if not rows[k]: continue
     w = wb.create_sheet(n); w.sheet_view.rightToLeft = True; w.append(["اسم الملف", "المجلد", "المستوى", "النوع", "النص بالألماني", "المعنى / الوصف", "البرومبت (انسخه كما هو)", "المقاس", "الأداة", "تم ✓"])
     for r in rows[k]: w.append(r)
     for c, x in zip("ABCDEFGHIJ", (28, 10, 9, 20, 34, 38, 95, 18, 14, 7)): w.column_dimensions[c].width = x
@@ -80,4 +84,4 @@ for n, k in SH:
         if row[0].row == 1:
             for c in row: c.fill = PatternFill("solid", fgColor="1F4E79")
     w.freeze_panes = "B2"; w.auto_filter.ref = w.dimensions
-wb.save("../docs/photos/IMAGES_NEEDED_3.xlsx"); print(len(ids), {k: len(v) for k, v in rows.items()})
+wb.save("../docs/photos/IMAGES_NEEDED_4.xlsx"); print(len(ids), {k: len(v) for k, v in rows.items()})
