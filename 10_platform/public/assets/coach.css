@@ -68,3 +68,13 @@ html[dir=rtl] #nav .coach-btn{padding:6px 6px 6px 14px}
   #nav .coach-btn,html[dir=rtl] #nav .coach-btn{order:1;flex:none;margin:0;padding:4px;min-height:44px}#nav .coach-btn .lbl{display:none}#nav .coach-btn .av{width:36px;height:36px}
   .has-bnav .coach{z-index:1003}
 }
+
+.coach .chips.quick{flex:none;flex-wrap:nowrap;overflow-x:auto;padding:10px 12px;background:#fff;border-top:1px solid #E6E9F0;scrollbar-width:none}
+.coach .chips.quick::-webkit-scrollbar{display:none}
+.coach .chips.quick button{white-space:nowrap;background:#F1EEFF;min-height:40px}
+.coach .chips.quick+form{border-top:0;padding-top:0}
+.coach .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;white-space:normal}
+.coach .acts button{font:600 14px/1.35 inherit;min-height:40px;padding:8px 14px;border-radius:12px;border:1.5px solid #D9D3FB;background:#fff;color:#3D2FA8;cursor:pointer;text-align:start}
+.coach .acts button.p{background:#4B3FB5;border-color:#4B3FB5;color:#fff}
+.coach .acts button:hover{filter:brightness(.96)}
+.coach button,.coach textarea{font-family:"IBM Plex Sans Arabic","Inter",system-ui,sans-serif!important}

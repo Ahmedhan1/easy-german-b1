@@ -165,7 +165,8 @@
     a.innerHTML = `<span aria-hidden="true">🎮</span> ${esc({ ar: "ألعاب بالألماني", en: "Games in German", de: "Spiele auf Deutsch" }[lang])}`;
     const nt = $("#nav .navtabs"); (nt || $("#nav")).append(a);
   }).catch(() => {});
-  if (C.ai && active) { DD.coach(); const cb = $("#coachBtn"), f = $("#nav .foot"); if (cb && f) $("#nav").insertBefore(cb, f); }   // part of the menu, never over the page (PQ-02)
+  // the assistant knows the sections this account may open and can start the next lesson (its answers carry buttons)
+  if (C.ai && active) { DD.coach({ guide: DL.guide, sec: Object.fromEntries(tabs.filter((t) => t[0] !== "-" && !t[2]).map(([k]) => [k, String(lab(k)).replace(/<[^>]*>/g, "")])) }); const cb = $("#coachBtn"), f = $("#nav .foot"); if (cb && f) $("#nav").insertBefore(cb, f); }   // part of the menu, never over the page (PQ-02)
   const top = (title, extra = "") => `<div class="topline"><h2>${title}</h2>${extra}</div>`;
   const plCard = () => {
     const p = ME.placement; if (ME.user.role === "preview") return "";

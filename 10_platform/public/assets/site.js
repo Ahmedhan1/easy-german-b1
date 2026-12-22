@@ -212,7 +212,9 @@ window.DD = (() => {
       <div class="meters">${meter(AIL.fl, a.fluency)}${meter(AIL.g, a.grammar)}${meter(AIL.v, a.vocabulary)}${meter(AIL.tf, a.task)}</div>${(a.tips || []).length ? `<b>${AIL.tips}:</b><ul>${a.tips.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}${corrs(a.corrections)}</div>`;
   }
   // AI coach chat widget (styles in /assets/coach.css, loaded on demand)
-  function coach() {
+  // kit (student area only): guide() = next lesson / weak point / due words from the device, sec = {section: label} that open.
+  // «What now?», «My weak points» and «Where is …?» are answered here at once, without a request to the server.
+  function coach(kit) {
     if ($("#coachBtn")) return;
     document.documentElement.classList.add("has-coach");
     if (!document.querySelector('link[href="/assets/coach.css"]')) document.head.insertAdjacentHTML("beforeend", '<link rel="stylesheet" href="/assets/coach.css">');
@@ -237,12 +239,36 @@ window.DD = (() => {
       return esc(t).replace(/\*\*([^*\n]+)\*\*/g, "<b>$1</b>").replace(/(^|[^*])\*([^*\n]+)\*(?!\*)/g, "$1<i>$2</i>").replace(/`([^`\n]+)`/g, "<code>$1</code>");
     };
     const row = (who, html, cls = "") => who === "a" ? `<div class="row a"><span class="mini">${icon("robot")}</span><div class="m a ${cls}" dir="auto">${html}</div></div>` : `<div class="row u"><div class="m u" dir="auto">${html}</div></div>`;
+    const GX = {
+      ar: { q: { now: "ماذا أتعلّم الآن؟", weak: "ما نقاط ضعفي؟", due: "راجع معي كلماتي", map: "أين أجد كل شيء؟" }, now: (g) => `أنت في مستوى **${g.lv}** وأنجزت **${g.pct}%**.\nخطوتك التالية: **${g.next.st}**\n${g.next.t}`, all: "أنهيت كل الدروس المفتوحة. ممتاز! جرّب امتحانًا تدريبيًا.", start: "ابدأ الآن", weak: "هذه أهم الأشياء التي تستحق وقتك اليوم:", noweak: "لا توجد نقطة ضعف واضحة حتى الآن. أكمل دروسك وسأخبرك.", due: (n) => n ? `عندك **${n}** كلمة تحتاج مراجعة اليوم. خمس دقائق تكفي.` : "لا توجد كلمات مستحقة اليوم. أضف كلمات من القراءة بالضغط عليها.", dueB: "راجع الكلمات", map: "اختر القسم الذي تريده:", here: "تفضّل، اضغط لفتح القسم:", place: "اسألني أو قل: أين أجد القواعد؟", more: "وبعدها:" },
+      en: { q: { now: "What should I do now?", weak: "My weak points", due: "Review my words", map: "Where is everything?" }, now: (g) => `You are at **${g.lv}**, **${g.pct}%** done.\nYour next step: **${g.next.st}**\n${g.next.t}`, all: "You have finished every open lesson. Well done! Try a mock exam.", start: "Start now", weak: "These are worth your time today:", noweak: "No clear weak point yet. Keep going and I will tell you.", due: (n) => n ? `**${n}** words are due today. Five minutes are enough.` : "No words are due today. Tap words in the reading texts to add them.", dueB: "Review words", map: "Pick a section:", here: "Here you are, tap to open:", place: "Ask me, or say: where is the grammar?", more: "Then:" },
+      de: { q: { now: "Was soll ich jetzt lernen?", weak: "Meine Schwächen", due: "Wörter wiederholen", map: "Wo finde ich was?" }, now: (g) => `Du bist auf **${g.lv}** und hast **${g.pct} %** geschafft.\nDein nächster Schritt: **${g.next.st}**\n${g.next.t}`, all: "Du hast alle offenen Lektionen geschafft. Super! Probier eine Probeprüfung.", start: "Jetzt starten", weak: "Das lohnt sich heute besonders:", noweak: "Noch keine klare Schwäche. Lern weiter, dann sage ich dir Bescheid.", due: (n) => n ? `Heute sind **${n}** Wörter dran. Fünf Minuten reichen.` : "Heute sind keine Wörter fällig. Tippe in den Lesetexten auf Wörter, um sie zu sammeln.", dueB: "Wörter üben", map: "Wähle einen Bereich:", here: "Bitte schön, tippe zum Öffnen:", place: "Frag mich oder sag: Wo ist die Grammatik?", more: "Danach:" },
+    }[lang] || null;
+    const SEC = kit && kit.sec || {};
+    // «where is …» in three languages -> the section; anything else goes to the tutor
+    const FIND = [["gram", /قواعد|جرامر|grammar|grammatik/i], ["read", /قراءة|قراية|نصوص|reading|lesen/i], ["hear", /استماع|سماع|listening|hören/i], ["words", /كلمات|مفردات|vocab|words|wörter|wortschatz/i], ["write", /كتابة|writing|schreib/i], ["speak", /محادثة|كلام|تحدث|شادو|speaking|shadow|sprechen/i], ["hw", /واجب|homework|hausaufgabe/i], ["exam", /امتحان المستوى|level exam|niveauprüfung/i], ["prep", /امتحان|اختبار|جوته|تيلك|exam|test|goethe|telc|prüfung/i], ["interview", /مقابل|انترفيو|إنترفيو|interview|vorstellungs/i], ["beruf", /مهن|اوسبيلدونج|أوسبيلدونج|ausbildung|beruf|job/i], ["hire", /كول ?سنتر|train to hire|call ?cent/i], ["sess", /جلس|حصة|موعد|session|termin|sitzung/i], ["msgs", /رسائل|رسالة|مدر[ّ]?ب|ترينر|trainer|message|nachricht/i], ["certs", /شهاد|certificate|zertifikat/i], ["files", /ملفات|مذكرات|files|dateien/i], ["watch", /فيديو|يوتيوب|video/i], ["fun", /مسلسل|ترفيه|fun|serien/i], ["germany", /فيزا|سفر|ألمانيا|المانيا|visa|visum|germany|deutschland/i], ["kids", /أطفال|اطفال|kids|kinder/i], ["shop", /باق|اشتراك|سعر|دفع|package|price|paket|preis/i], ["acct", /حسابي|كلمة السر|باسورد|account|password|konto|passwort/i], ["placement", /تحديد المستوى|placement|einstufung/i]];
+    const WHERE = /(^|\s)(أين|اين|فين|وين|افتح|وديني|خذني|أريد فتح|عايز افتح)(\s|$)|\b(where|open|take me|go to|wo ist|wo sind|wo finde|öffne|zeig mir)\b/i;
+    const acts = (L) => L.length ? `<div class="acts">${L.map(([g, n], i) => `<button type="button" class="${i ? "" : "p"}" data-act="${esc(JSON.stringify(g))}" dir="auto">${esc(n)}</button>`).join("")}</div>` : "";
+    const local = async (k) => {
+      if (k === "map") return [GX.map, Object.entries(SEC).filter(([x]) => x !== "home").map(([x, n]) => [[x], n])];
+      if (k.startsWith("sec:")) return [GX.here, k.slice(4).split(",").map((x) => [[x], SEC[x]])];
+      const g = await kit.guide();
+      if (k === "due") return [GX.due(g.due), g.due ? [[["words"], GX.dueB]] : SEC.read ? [[["read"], SEC.read]] : []];
+      if (k === "weak") return g.rec.length ? [GX.weak + "\n" + g.rec.map((x) => "• " + x.t).join("\n"), g.rec.map((x) => [x.go, x.l])] : [GX.noweak, g.next ? [[g.next.go, GX.start]] : []];
+      return g.next ? [GX.now(g) + (g.due ? `\n\n${GX.more} ${GX.due(g.due)}` : ""), [[g.next.go, GX.start], ...(g.due ? [[["words"], GX.dueB]] : [])]] : [g.wait || GX.all, [...(g.wait && SEC.hw ? [[["hw"], SEC.hw]] : []), ...(SEC.prep ? [[["prep"], SEC.prep]] : [])]];
+    };
+    const intent = (v) => { if (!kit || !GX) return ""; const q = Object.entries(GX.q).find(([, x]) => x === v); if (q) return q[0];
+      if (v.length > 70 || !WHERE.test(v)) return ""; const f = FIND.filter(([k, r]) => SEC[k] && r.test(v)).map((x) => x[0]).slice(0, 3); return f.length ? "sec:" + f.join(",") : ""; };
+    // the tutor may end an answer with [[go:section]]: shown as buttons, only for sections this account can open
+    const split = (t) => { const a = []; const x = String(t || "").replace(/\[\[\s*go:\s*([a-z]+)\s*\]\]/gi, (_, k) => { k = k.toLowerCase(); if (SEC[k] && !a.some((y) => y[0][0] === k)) a.push([[k], SEC[k]]); return ""; }); return [x.trim(), a.slice(0, 3)]; };
+    const bub = (t, a) => { const [x, b] = split(t); return row("a", fmtMsg(x) + acts(a || b)); };
+    const quick = kit && GX ? `<div class="chips quick" id="coachQ">${Object.values(GX.q).map((c) => `<button type="button" dir="auto">${esc(c)}</button>`).join("")}</div>` : "";
     let hist = []; try { hist = JSON.parse(sessionStorage.getItem("dd_coach") || "[]"); } catch {}
     document.body.insertAdjacentHTML("beforeend", `<button class="coach-btn" id="coachBtn" type="button" aria-label="${esc(t("tr_coach"))}"><span class="av">${icon("robot")}</span><span class="lbl">${t("tr_coach")}</span></button>
       <div class="coach${lang === "ar" ? " rtl" : ""}" id="coach" role="dialog" aria-label="${esc(t("coach_title"))}"><header><span class="av">${icon("robot")}</span><div class="tt"><b>${t("coach_title")}</b><small><i></i>${esc(CX.sub || "")}</small></div><button id="coachX" type="button" aria-label="Close">${icon("x")}</button></header>
       <div class="msgs" id="coachMsgs" aria-live="polite">${row("a", fmtMsg(t("coach_hello")))}<div class="chips" id="coachChips">${(CX.chips || []).map((c) => `<button type="button" dir="auto">${esc(c)}</button>`).join("")}</div>
-      ${hist.map((m) => row(m.role === "user" ? "u" : "a", fmtMsg(m.content))).join("")}</div>
-      <form id="coachF"><textarea id="coachIn" rows="1" dir="auto" placeholder="${esc(t("coach_ph"))}" maxlength="1200" aria-label="${esc(t("coach_ph"))}"></textarea><button type="submit" aria-label="${esc(t("coach_send"))}">${SEND}</button></form><div class="foot">${esc(CX.foot || "")}</div></div>`);
+      ${hist.map((m) => m.role === "user" ? row("u", fmtMsg(m.content)) : bub(m.content, m.a)).join("")}</div>${quick}
+      <form id="coachF"><textarea id="coachIn" rows="1" dir="auto" placeholder="${esc(kit && GX ? GX.place : t("coach_ph"))}" maxlength="1200" aria-label="${esc(t("coach_ph"))}"></textarea><button type="submit" aria-label="${esc(t("coach_send"))}">${SEND}</button></form><div class="foot">${esc(CX.foot || "")}</div></div>`);
     const box = $("#coachMsgs"), inp = $("#coachIn"), btn = $("#coachF button"), panel = $("#coach"), fab = $("#coachBtn");
     if (hist.length) $("#coachChips").remove();
     const open = (o) => { panel.classList.toggle("open", o); fab.classList.toggle("hide", o); if (o) { box.scrollTop = 1e6; setTimeout(() => inp.focus(), 50); } };
@@ -255,14 +281,21 @@ window.DD = (() => {
       $("#coachChips")?.remove();
       box.insertAdjacentHTML("beforeend", row("u", fmtMsg(v)) + `<div class="row a" id="typing"><span class="mini">${icon("robot")}</span><div class="m a typing"><i></i><i></i><i></i></div></div>`); box.scrollTop = 1e6;
       hist.push({ role: "user", content: v }); btn.disabled = true;
-      const r = await post("/api/ai/chat", { messages: hist.slice(-12) }).catch(() => ({}));
+      const k = intent(v), own = k ? await local(k).catch(() => null) : null;
+      const r = own ? {} : await (async () => { const g = kit ? await kit.guide().catch(() => null) : null;
+        return post("/api/ai/chat", { messages: hist.slice(-12).map((m) => ({ role: m.role, content: m.content })), ctx: kit ? { sec: Object.keys(SEC), lv: g ? g.lv : "", next: g && g.next ? g.next.st + " – " + g.next.t : "", weak: g ? g.rec.map((x) => x.t).join("; ") : "" } : undefined }); })().catch(() => ({}));
       $("#typing")?.remove(); btn.disabled = false;
-      if (r.ok) { hist.push({ role: "assistant", content: r.reply }); box.insertAdjacentHTML("beforeend", row("a", fmtMsg(r.reply))); }
+      if (own) { hist.push({ role: "assistant", content: own[0], a: own[1] }); box.insertAdjacentHTML("beforeend", bub(own[0], own[1])); }
+      else if (r.ok) { hist.push({ role: "assistant", content: r.reply }); box.insertAdjacentHTML("beforeend", bub(r.reply)); }
       else { hist.pop(); box.insertAdjacentHTML("beforeend", row("a", esc(r.error || CX.err || t("coach_off")), "err")); }
       try { sessionStorage.setItem("dd_coach", JSON.stringify(hist.slice(-20))); } catch {}
       box.scrollTop = 1e6;
     };
     box.addEventListener("click", (e) => { const b = e.target.closest(".chips button"); if (b && !btn.disabled) send(b.textContent.trim()); });
+    if ($("#coachQ")) $("#coachQ").onclick = (e) => { const b = e.target.closest("button"); if (b && !btn.disabled) send(b.textContent.trim()); };
+    // an action button leaves the chat and opens the section or lesson through the page's own links
+    box.addEventListener("click", (e) => { const b = e.target.closest("[data-act]"); if (!b) return; const g = JSON.parse(b.dataset.act), a = document.createElement("button"); a.type = "button"; a.hidden = true;
+      if (g.length > 1) a.dataset.lgo = JSON.stringify(g); else a.dataset.go = g[0]; document.body.append(a); open(false); a.click(); a.remove(); });
     $("#coachF").onsubmit = (e) => { e.preventDefault(); const v = inp.value.trim(); if (!v || btn.disabled) return; inp.value = ""; grow(); send(v); };
   }
   // copy that always works: Clipboard API, then the old way, then select the text so the user can copy it
