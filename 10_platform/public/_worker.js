@@ -44,7 +44,7 @@ const DEFAULT_SETTINGS = {
     { q: tri("من يصحح الواجبات؟", "Who corrects my homework?", "Wer korrigiert meine Hausaufgaben?"), a: tri("الواجب يُصحَّح فورًا مع شرح كل خطأ، والترينر الخاص بك يراجع ويتابع معك.", "Homework is corrected instantly with every mistake explained, and your trainer reviews it and follows up.", "Hausaufgaben werden sofort korrigiert, jeder Fehler wird erklärt, und dein Trainer prüft nach und begleitet dich.") },
     { q: tri("كيف أدفع؟", "How do I pay?", "Wie bezahle ich?"), a: tri("اختر الباقة من حسابك واضغط «اشترك»، وحوّل المبلغ بـ InstaPay وارفع صورة الإيصال. فريقنا يراجع التحويل ويفعّل اشتراكك، ويمكنك أن تتابع حالة الطلب من حسابك. لو عندك سؤال تواصل معنا على واتساب.", "Choose a package in your account and press subscribe, pay by InstaPay and upload the receipt. Our team checks the transfer and activates your subscription – you can follow the status in your account. Questions? Message us on WhatsApp.", "Paket in deinem Konto wählen, auf Buchen tippen, per InstaPay bezahlen und den Beleg hochladen. Unser Team prüft die Überweisung und schaltet dein Abo frei – den Status siehst du in deinem Konto. Fragen? Schreib uns auf WhatsApp.") },
     { q: tri("هل يوجد C1؟", "Is there C1?", "Gibt es C1?"), a: tri("نعم. مستوى C1 متاح كاملًا: كتاب من 12 وحدة مع الحلول، ونصوص وتدريبات استماع وكتابة ومحادثة، وتحضير لامتحان C1 بشكل جوته وtelc. تجده في باقة C1 وفي الباقة الكاملة.", "Yes. C1 is available in full: a 12-unit book with answers, reading, listening, writing and speaking practice, and preparation for the C1 exam in Goethe and telc format. You find it in the C1 package and in the complete package.", "Ja. C1 ist komplett verfügbar: ein Buch mit 12 Kapiteln und Lösungen, Aufgaben zum Lesen, Hören, Schreiben und Sprechen sowie Prüfungstraining im Format Goethe und telc C1. Du findest es im C1-Paket und im Komplettpaket.") },
-    { q: tri("هل يوجد كورس للأطفال؟", "Is there a course for children?", "Gibt es einen Kurs für Kinder?"), a: tri("نعم، من 5 إلى 15 سنة: 24 وحدة لمستويي A1 وA2 بكلمات مصوّرة وألعاب وقصص بصوت ألماني، وكتابان للتمارين. ويفتح ولي الأمر تقرير التقدّم من رابط خاص على هاتفه.", "Yes, for ages 5 to 15: 24 units at A1 and A2 with picture words, games and stories with German voices, plus two activity books. Parents open a progress report through a private link.", "Ja, von 5 bis 15 Jahren: 24 Einheiten auf A1 und A2 mit Bildwörtern, Spielen und Geschichten, dazu zwei Übungshefte. Eltern öffnen den Lernbericht über einen privaten Link.") },
+    { q: tri("هل يوجد كورس للأطفال؟", "Is there a course for children?", "Gibt es einen Kurs für Kinder?"), a: tri("نعم، من 5 إلى 15 سنة: 24 وحدة لمستويي A1 وA2 بكلمات مصوّرة وألعاب وقصص بصوت ألماني، وكتب تمارين بثلاث نسخ: ألماني–عربي، وألماني–إنجليزي، وألماني–ألماني. ويفتح ولي الأمر تقرير التقدّم من رابط خاص، ويمكن أن يصله تقرير أسبوعي بالبريد الإلكتروني.", "Yes, for ages 5 to 15: 24 units at A1 and A2 with picture words, games and stories with German voices, plus activity books in three editions: German–Arabic, German–English and German only. Parents open a progress report through a private link and can get a weekly report by e-mail.", "Ja, von 5 bis 15 Jahren: 24 Einheiten auf A1 und A2 mit Bildwörtern, Spielen und Geschichten, dazu Übungshefte in drei Ausgaben: Deutsch–Arabisch, Deutsch–Englisch und nur Deutsch. Eltern öffnen den Lernbericht über einen privaten Link und bekommen auf Wunsch einen Wochenbericht per E-Mail.") },
   ],
   testimonials: [],
   jobs: { title: tri("فرص عمل", "Job opportunities", "Jobchancen"), text: tri("نساعدك أن تجهّز السيرة الذاتية وخطاب الدافع بالألماني، وتتدرب على مقابلات العمل، ونرسل لك فرص من شركائنا عندما تصل للمستوى المطلوب.", "We help you prepare your German CV and cover letter, train job interviews, and share openings from our partners once you reach the required level.", "Wir helfen bei Lebenslauf und Anschreiben auf Deutsch, trainieren Vorstellungsgespräche und teilen Stellen unserer Partner, sobald du das Niveau erreichst.") },
@@ -105,11 +105,11 @@ const DEFAULT_PACKAGES = [
   P("private", "special", "1:1 Privat", tri("10 حصص خاصة مع ترينر", "10 private lessons", "10 Einzelstunden"), 5000, 3500, tri("على راحتك", "flexible", "flexibel"),
     tri(["10 حصص فردية (45 دقيقة)", "خطة خاصة بك", "مواعيد مرنة"], ["10 one-to-one lessons (45 min)", "A plan made for you", "Flexible times"], ["10 Einzelstunden (45 Min.)", "Individueller Plan", "Flexible Termine"])),
   P("kids", "kids", "Kinder A1 + A2", tri("كورس الأطفال من 5 إلى 15 سنة", "The kids' course for ages 5 to 15", "Der Kinderkurs von 5 bis 15 Jahren"), 2200, 1499, tri("6 شهور", "6 months", "6 Monate"),
-    tri(["24 وحدة للأطفال (A1 وA2) بكلمات مصوّرة وصوت ألماني", "ألعاب: استمع واختر، الذاكرة، تكوين الجمل، وكتابة الكلمات", "24 قصة قصيرة بشخصيات لينا وعمر مع الترجمة", "تدريب نطق بالميكروفون ونجوم مع كل خطوة", "كتابان PDF للتلوين والتمارين (A1 وA2)", "تقرير متابعة لولي الأمر برابط خاص على الهاتف", "محتوى آمن للأطفال فقط، بدون إعلانات"], ["24 units for children (A1 and A2) with picture words and German voices", "Games: listen and choose, memory, sentence building and spelling", "24 short stories with Lina and Omar, with translation", "Pronunciation practice with the microphone and stars for every step", "Two PDF activity books (A1 and A2)", "A progress report for parents through a private link", "Child-safe content only, no advertising"], ["24 Einheiten für Kinder (A1 und A2) mit Bildwörtern und deutschen Stimmen", "Spiele: Hören und wählen, Memory, Sätze bauen, Wörter schreiben", "24 kurze Geschichten mit Lina und Omar", "Aussprachetraining mit Mikrofon und Sterne für jeden Schritt", "Zwei Übungshefte als PDF (A1 und A2)", "Lernbericht für Eltern über einen privaten Link", "Nur kindgerechte Inhalte, ohne Werbung"])),
+    tri(["24 وحدة للأطفال (A1 وA2) بكلمات مصوّرة وصوت ألماني", "ألعاب: استمع واختر، الذاكرة، تكوين الجمل، وكتابة الكلمات", "24 قصة قصيرة بشخصيات لينا وعمر مع الترجمة", "تدريب نطق بالميكروفون ونجوم مع كل خطوة", "6 كتب PDF للتلوين والتمارين: A1 وA2 بثلاث نسخ (ألماني–عربي، ألماني–إنجليزي، ألماني–ألماني)", "240 لغزًا مصوّرًا وقافية ومعلومة عن ألمانيا في كل وحدة", "صفحة متابعة لولي الأمر وتقرير أسبوعي على البريد الإلكتروني", "محتوى آمن للأطفال فقط، بدون إعلانات"], ["24 units for children (A1 and A2) with picture words and German voices", "Games: listen and choose, memory, sentence building and spelling", "24 short stories with Lina and Omar, with translation", "Pronunciation practice with the microphone and stars for every step", "6 PDF activity books: A1 and A2 in three editions (German–Arabic, German–English, German only)", "240 picture riddles, plus a rhyme and a fact about Germany in every unit", "A page for parents and a weekly report by e-mail", "Child-safe content only, no advertising"], ["24 Einheiten für Kinder (A1 und A2) mit Bildwörtern und deutschen Stimmen", "Spiele: Hören und wählen, Memory, Sätze bauen, Wörter schreiben", "24 kurze Geschichten mit Lina und Omar", "Aussprachetraining mit Mikrofon und Sterne für jeden Schritt", "6 Übungshefte als PDF: A1 und A2 in drei Ausgaben (Deutsch–Arabisch, Deutsch–Englisch, nur Deutsch)", "240 Bilderrätsel, dazu ein Reim und ein Fakt über Deutschland in jeder Einheit", "Elternseite und Wochenbericht per E-Mail", "Nur kindgerechte Inhalte, ohne Werbung"])),
   P("kids_pro", "kids", "Kinder + Trainer", tri("كورس الأطفال مع مدرّب خاص وجلسات مباشرة", "The kids' course with a personal trainer and live sessions", "Der Kinderkurs mit Trainer und Live-Terminen"), 5200, 3499, tri("6 شهور", "6 months", "6 Monate"),
-    tri(["كلما في باقة الأطفال", "مدرّب خاص يتابع الطفل ويتواصل مع ولي الأمر", "12 جلسة مباشرة مناسبة لعمر الطفل", "رسائل مباشرة مع المدرّب داخل المنصة", "تقرير متابعة لولي الأمر برابط خاص"], ["Everything in the kids' package", "A personal trainer who follows your child and stays in touch with you", "12 live sessions suited to your child's age", "Direct messages with the trainer on the platform", "A progress report for parents through a private link"], ["Alles aus dem Kinderpaket", "Persönliche Betreuung mit Kontakt zu den Eltern", "12 Live-Termine passend zum Alter", "Direkte Nachrichten an die Betreuung", "Lernbericht für Eltern über einen privaten Link"]), { badge: tri("مع مدرّب", "With a trainer", "Mit Trainer") }),
+    tri(["كل ما في باقة الأطفال", "مدرّب خاص يتابع الطفل ويتواصل مع ولي الأمر", "12 جلسة مباشرة مناسبة لعمر الطفل", "رسائل مباشرة مع المدرّب داخل المنصة", "رسالة من المدرّب لولي الأمر داخل التقرير الأسبوعي"], ["Everything in the kids' package", "A personal trainer who follows your child and stays in touch with you", "12 live sessions suited to your child's age", "Direct messages with the trainer on the platform", "A note from the trainer to parents in the weekly report"], ["Alles aus dem Kinderpaket", "Persönliche Betreuung mit Kontakt zu den Eltern", "12 Live-Termine passend zum Alter", "Direkte Nachrichten an die Betreuung", "Nachricht der Betreuung an die Eltern im Wochenbericht"]), { badge: tri("مع مدرّب", "With a trainer", "Mit Trainer") }),
   P("c1", "level", "C1 · Fachsprache", tri("للدراسة الجامعية والعمل باحتراف", "For university and professional work", "Für Studium und Beruf"), 2999, 1999, tri("3 شهور", "3 months", "3 Monate"),
-    tri(["12 موضوعًا في القواعد المتقدمة مع تمارين مصحَّحة", "12 نصًا للقراءة و12 تدريب استماع بصوت ألماني طبيعي", "كتاب C1 (PDF) من 12 وحدة، و12 مهمة كتابة و12 موقف محادثة بنماذج إجابة", "تحضير امتحان C1 (جوته وtelc) مع 3 اختبارات تجريبية", "امتحان المستوى + شهادة إتمام برقم تحقق"], ["12 advanced grammar topics with marked exercises", "12 reading texts and 12 listening tasks with natural German voices", "A 12-unit C1 book (PDF), 12 writing tasks and 12 speaking situations with model answers", "C1 exam prep (Goethe and telc) with 3 practice tests", "Level exam + certificate with a verification number"], ["12 Grammatikthemen mit korrigierten Übungen", "12 Lesetexte und 12 Hörübungen mit natürlichen Stimmen", "C1-Buch (PDF) mit 12 Kapiteln, 12 Schreibaufgaben und 12 Sprechsituationen mit Musterlösungen", "C1-Prüfungstraining (Goethe und telc) mit 3 Übungstests", "Abschlusstest + Zertifikat mit Prüfnummer"])),
+    tri(["12 موضوعًا في القواعد المتقدمة مع تمارين مصحَّحة", "12 نصًا للقراءة و12 تدريب استماع بصوت ألماني طبيعي", "كتابا C1.1 وC1.2 (PDF): 12 وحدة مصوّرة مع الحلول، و12 مهمة كتابة و12 موقف محادثة بنماذج إجابة", "تحضير امتحان C1 (جوته وtelc) مع 3 اختبارات تجريبية", "امتحان المستوى + شهادة إتمام برقم تحقق"], ["12 advanced grammar topics with marked exercises", "12 reading texts and 12 listening tasks with natural German voices", "Two illustrated C1 books (PDF) with 12 units and answers, 12 writing tasks and 12 speaking situations with model answers", "C1 exam prep (Goethe and telc) with 3 practice tests", "Level exam + certificate with a verification number"], ["12 Grammatikthemen mit korrigierten Übungen", "12 Lesetexte und 12 Hörübungen mit natürlichen Stimmen", "Zwei bebilderte C1-Bücher (PDF) mit 12 Kapiteln und Lösungen, 12 Schreibaufgaben und 12 Sprechsituationen mit Musterlösungen", "C1-Prüfungstraining (Goethe und telc) mit 3 Übungstests", "Abschlusstest + Zertifikat mit Prüfnummer"])),
 ];
 
 // native-speaker videos per grammar topic: default list /app/videos.json (built with the books' Grammar Compass),
@@ -195,7 +195,7 @@ function describePlan(p,rules,games,settings) {
     if (["level","bundle"].includes(p.category) && e.levels.length && !e.pick?.length) {
       const N = e.levels.reduce((/** @type {number[]} */ a,/** @type {string} */ x)=>a.map((n,i)=>n+(LV_COUNT[x]||[0,0,0,0,0])[i]),[0,0,0,0,0]);
       parts.push(tri(`${N[0]} درس قواعد، ${N[1]} نص قراءة، ${N[2]} تدريب استماع، ${N[3]} مهمة كتابة، ${N[4]} موقف محادثة`,`${N[0]} grammar lessons, ${N[1]} reading texts, ${N[2]} listening tasks, ${N[3]} writing tasks, ${N[4]} speaking situations`,`${N[0]} Grammatikthemen, ${N[1]} Lesetexte, ${N[2]} Hörübungen, ${N[3]} Schreibaufgaben, ${N[4]} Sprechsituationen`)[l]);
-      if (e.levels.includes("C1")) parts.push(tri("كتاب C1 كامل (PDF): 12 وحدة مع الحلول ونصوص الاستماع","The complete C1 book (PDF): 12 units with answers and transcripts","Das komplette C1-Buch (PDF): 12 Kapitel mit Lösungen und Hörtexten")[l]);
+      if (e.levels.includes("C1")) parts.push(tri("كتابا C1.1 وC1.2 (PDF): 12 وحدة مصوّرة مع الحلول ونصوص الاستماع","Two C1 books (PDF): 12 illustrated units with answers and transcripts","Zwei C1-Bücher (PDF): 12 bebilderte Kapitel mit Lösungen und Hörtexten")[l]);
     }
     if(open.length) parts.push(tri("أقسام المنصة: ","Platform sections: ","Bereiche: ")[l]+open.filter(k=>k!=="interview").map(k=>PLAN_SKILLS[k][l]).join(" · "));
     if (["level","bundle"].includes(p.category)) parts.push(tri("واجبات بتصحيح فوري مع شرح الخطأ، وامتحان نهاية المستوى بشهادة برقم تحقق","Homework with instant correction that explains each mistake, and an end-of-level exam with a verifiable certificate","Hausaufgaben mit sofortiger Korrektur und Erklärung jedes Fehlers, Abschlussprüfung pro Stufe mit überprüfbarem Zertifikat")[l]);
@@ -898,7 +898,15 @@ async function api(req, env, ctx, p) {
   }
   if (p === "/api/parent" && Mth === "POST") {
     if (await limited(env, "parentv:" + (req.headers.get("CF-Connecting-IP") || "x"), 60, 900)) return json({ ok: false, error: "many" }, 429);
-    const t = str((await body(req, 500)).token, 60); if (!/^[0-9a-f]{48}$/.test(t)) return json({ ok: false }, 404);
+    const b = await body(req, 500), t = str(b.token, 60); if (!/^[0-9a-f]{48}$/.test(t)) return json({ ok: false }, 404);
+    if (b.mail) {   // links from the weekly e-mail: confirm, stop or open the report
+      await parentTable(env.DB); const id = int(b.mail), m = /** @type {any} */ (await env.DB.prepare("SELECT mail, ok FROM parent_mail WHERE user_id = ?1").bind(id).first());
+      if (!m || t !== await parentMailKey(env, id, m.mail)) return json({ ok: false }, 404);
+      if (b.act === "ok") { await env.DB.prepare("UPDATE parent_mail SET ok = 1 WHERE user_id = ?1").bind(id).run(); return json({ ok: true, act: "ok" }); }
+      if (b.act === "stop") { await env.DB.prepare("DELETE FROM parent_mail WHERE user_id = ?1").bind(id).run(); return json({ ok: true, act: "stop" }); }
+      const x = m.ok ? await parentReport(env, "", id) : null;
+      return x ? json({ ok: true, ...x }, 200, { "Cache-Control": "private, no-store" }) : json({ ok: false }, 404);
+    }
     const r = await parentReport(env, await hmac(env.SECRET, "parent:" + t));
     return r ? json({ ok: true, ...r }, 200, { "Cache-Control": "private, no-store" }) : json({ ok: false }, 404);
   }
@@ -1392,7 +1400,7 @@ async function graceEnd(env, e) {
 // sections of the app and the content file each one reads (public/learn/lv/<bucket>/<file>.json)
 const SECTIONS = ["gram", "read", "hear", "write", "speak", "watch", "fun", "prep", "beruf", "interview", "hire", "kids"];
 /** @type {Record<string, string>} */
-const FILE_SEC = { grammar: "gram", reading: "read", listening: "hear", writing: "write", speaking: "speak", videos: "watch", fun: "fun", exams: "prep", beruf: "beruf", interview: "interview", hire: "hire", kids: "kids", "kids-a1": "kids", "kids-a2": "kids" };
+const FILE_SEC = { grammar: "gram", reading: "read", listening: "hear", writing: "write", speaking: "speak", videos: "watch", fun: "fun", exams: "prep", beruf: "beruf", interview: "interview", hire: "hire", kids: "kids", "kids-a1": "kids", "kids-a2": "kids", "kids-a1-en": "kids", "kids-a2-en": "kids", "kids-a1-de": "kids", "kids-a2-de": "kids" };
 // the section plan (settings «plan_access» over the default), evaluated on the server
 /** @typedef {{ trial: boolean, pkgs: "*" | string[] }} SecRule */
 
@@ -1543,24 +1551,65 @@ async function trainerFor(env, su, pkgId, chosen) {
   return { plan: true, id: t ? t.id : null, auto: !!t };
 }
 /** @param {Env["DB"]} DB */
-const parentTable = (DB) => DB.prepare("CREATE TABLE IF NOT EXISTS parent_links (user_id INTEGER PRIMARY KEY, hash TEXT NOT NULL UNIQUE, created TEXT NOT NULL)").run();
+const parentTable = (DB) => DB.batch([DB.prepare("CREATE TABLE IF NOT EXISTS parent_links (user_id INTEGER PRIMARY KEY, hash TEXT NOT NULL UNIQUE, created TEXT NOT NULL)"),
+  DB.prepare("CREATE TABLE IF NOT EXISTS parent_mail (user_id INTEGER PRIMARY KEY, mail TEXT NOT NULL, lang TEXT NOT NULL, ok INTEGER NOT NULL DEFAULT 0, sent TEXT, created TEXT NOT NULL)"),
+  DB.prepare("CREATE TABLE IF NOT EXISTS parent_notes (user_id INTEGER PRIMARY KEY, note TEXT NOT NULL, at TEXT NOT NULL)")]);
+/** key of the links in the weekly e-mail (confirm, stop, report) @param {Env} env @param {number} id @param {string} mail */
+const parentMailKey = async (env, id, mail) => (await sha256hex(await hmac(env.SECRET, `pmail:${id}:${mail}`))).slice(0, 48);
+const KUNIT = /** @type {Record<string, string>} */ ({ "k1-hallo": "Hallo! Ich bin …", "k1-familie": "Meine Familie", "k1-zahlen": "Zahlen und Farben", "k1-schule": "In der Schule", "k1-koerper": "Mein Körper", "k1-tiere": "Tiere", "k1-essen": "Essen und Trinken", "k1-kleidung": "Meine Kleidung", "k1-wetter": "Wetter und Jahreszeiten", "k1-zimmer": "Mein Zimmer", "k1-spielen": "Spielen und Hobbys", "k1-geburtstag": "Mein Geburtstag", "k2-tag": "Mein Tag", "k2-stadt": "In meiner Stadt", "k2-einkaufen": "Einkaufen", "k2-arzt": "Beim Kinderarzt", "k2-sport": "Sport und Freizeit", "k2-ferien": "Ferien und Reisen", "k2-umwelt": "Natur und Umwelt", "k2-gefuehle": "Freunde und Gefühle", "k2-berufe": "Berufe", "k2-feste": "Feste im Jahr", "k2-medien": "Computer und Medien", "k2-klassenfahrt": "Die Klassenfahrt" });
+const PMAIL = /** @type {Record<string, any>} */ ({
+  ar: { cS: "تأكيد التقرير الأسبوعي | dabei Deutsch", c: (/** @type {string} */ n) => `طُلب إرسال تقرير أسبوعي عن تقدّم ${n} في تعلّم الألمانية إلى هذا البريد. اضغط الزر لتأكيد الاشتراك. إذا لم تطلب ذلك فتجاهل الرسالة ولن يصلك شيء.`, cB: "أكّد التقرير الأسبوعي", s: (/** @type {string} */ n) => `تقرير ${n} الأسبوعي | dabei Deutsch`, h: (/** @type {string} */ n) => `أسبوع ${n} في تعلّم الألمانية`,
+    d: "أيام المذاكرة هذا الأسبوع", p: "الأسبوع السابق", r: "أيام متتالية", u: "وحدات أنهاها هذا الأسبوع", t: "إجمالي الوحدات المكتملة", hw: "واجبات هذا الأسبوع", nx: "الوحدة القادمة", note: "رسالة من المدرّب", se: "الجلسة القادمة", good: "أسبوع ممتاز! شجّعه على الاستمرار بكلمة لطيفة.", mid: "بداية جيدة. عشر دقائق كل يوم تصنع فرقًا كبيرًا.", low: "لم يذاكر هذا الأسبوع. اختاروا معًا وقتًا ثابتًا، عشر دقائق بعد العصر تكفي.", b: "افتح التقرير الكامل", off: "إيقاف التقرير الأسبوعي" },
+  en: { cS: "Confirm the weekly report | dabei Deutsch", c: (/** @type {string} */ n) => `A weekly report about ${n}'s German progress was requested for this address. Press the button to confirm. If this wasn't you, ignore this message and nothing will be sent.`, cB: "Confirm weekly report", s: (/** @type {string} */ n) => `${n}'s weekly report | dabei Deutsch`, h: (/** @type {string} */ n) => `${n}'s week of German`,
+    d: "Study days this week", p: "Week before", r: "Days in a row", u: "Units finished this week", t: "Units finished in total", hw: "Homework this week", nx: "Next unit", note: "Message from the trainer", se: "Next session", good: "A great week! A kind word helps to keep it going.", mid: "A good start. Ten minutes a day make a big difference.", low: "No studying this week. Pick a fixed time together: ten minutes in the afternoon are enough.", b: "Open the full report", off: "Stop the weekly report" },
+  de: { cS: "Wochenbericht bestätigen | dabei Deutsch", c: (/** @type {string} */ n) => `Für diese Adresse wurde ein Wochenbericht über die Fortschritte von ${n} angefordert. Bitte bestätigen Sie mit dem Button. Wenn Sie das nicht waren, ignorieren Sie diese Nachricht.`, cB: "Wochenbericht bestätigen", s: (/** @type {string} */ n) => `Wochenbericht: ${n} | dabei Deutsch`, h: (/** @type {string} */ n) => `Die Deutsch-Woche von ${n}`,
+    d: "Lerntage diese Woche", p: "Woche davor", r: "Tage in Folge", u: "Einheiten diese Woche geschafft", t: "Einheiten insgesamt", hw: "Hausaufgaben diese Woche", nx: "Nächste Einheit", note: "Nachricht vom Trainer", se: "Nächster Termin", good: "Eine tolle Woche! Ein nettes Wort hilft beim Weitermachen.", mid: "Ein guter Anfang. Zehn Minuten am Tag machen viel aus.", low: "Diese Woche wurde nicht gelernt. Suchen Sie zusammen eine feste Zeit: zehn Minuten am Nachmittag reichen.", b: "Ganzen Bericht öffnen", off: "Wochenbericht abbestellen" } });
+/** the confirmation (R = null) or the weekly e-mail @param {string} L @param {string} name @param {string} base @param {any} R */
+function parentMail(L, name, base, R) {
+  const T = PMAIL[L] || PMAIL.ar, dir = L === "ar" ? "rtl" : "ltr", e = (/** @type {any} */ x) => String(x).replace(/[&<>"]/g, (c) => /** @type {any} */ ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const W = R && R.week, rows = R ? [[T.d, `${W.days} / 7`], [T.p, `${W.prev} / 7`], [T.r, R.streak], ...(R.kids || R.units.length ? [[T.u, W.units.length ? W.units.map((/** @type {string} */ x) => KUNIT[x] || x).join(" · ") : "0"], [T.t, `${R.units.filter((/** @type {any} */ x) => x.done).length} / 24`]] : [[T.hw, W.hw]]), ...(W.next ? [[T.nx, KUNIT[W.next]]] : []), ...(R.sessions[0] ? [[T.se, new Date(R.sessions[0].starts_at).toLocaleString(L === "ar" ? "ar-EG-u-nu-latn" : L, { dateStyle: "medium", timeStyle: "short", timeZone: "Africa/Cairo" })]] : [])] : [];
+  const lead = R ? (W.days >= 4 ? T.good : W.days ? T.mid : T.low) : T.c(name), link = base + (R ? "" : ".ok"), cta = R ? T.b : T.cB, head = R ? T.h(name) : T.cS;
+  const html = `<!doctype html><html dir="${dir}"><body style="margin:0;background:#F3F5FA;font-family:Tahoma,Arial,sans-serif;color:#141B2D"><div style="max-width:560px;margin:0 auto;padding:28px 16px"><div style="background:#0B1F3A;border-radius:14px 14px 0 0;padding:18px 22px;color:#fff;font:700 18px Arial">dabei <span style="color:#F2B705">Deutsch</span></div><div dir="${dir}" style="background:#fff;border-radius:0 0 14px 14px;padding:24px 22px;line-height:1.8;font-size:15px"><h2 style="margin:0 0 10px;font-size:20px">${e(head)}</h2><p style="margin:0 0 16px">${e(lead)}</p>`
+    + (rows.length ? `<table style="width:100%;border-collapse:collapse;margin:0 0 18px">${rows.map(([a, b]) => `<tr><td style="padding:9px 0;border-top:1px solid #E6EBF3;color:#4b5568">${e(a)}</td><td style="padding:9px 0;border-top:1px solid #E6EBF3;font-weight:700;text-align:${dir === "rtl" ? "left" : "right"}"><span dir="auto">${e(b)}</span></td></tr>`).join("")}</table>` : "") + (R && R.note ? `<div style="background:#FFF8E1;border-radius:10px;padding:12px 16px;margin:0 0 18px"><b>${e(T.note)}</b><br>${e(R.note)}</div>` : "")
+    + `<p style="margin:0 0 18px"><a href="${e(link)}" style="display:inline-block;background:#F2B705;color:#0B1222;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:10px">${e(cta)}</a></p>${R ? `<p style="margin:0;font-size:13px"><a href="${e(base + ".stop")}" style="color:#4b5568">${e(T.off)}</a></p>` : ""}</div></div></body></html>`;
+  return { subject: R ? T.s(name) : T.cS, html, text: [head, "", lead, "", ...rows.map(([a, b]) => `${a}: ${b}`), ...(R && R.note ? ["", `${T.note}: ${R.note}`] : []), "", `${cta}: ${link}`, ...(R ? [`${T.off}: ${base}.stop`] : [])].join("\n") };
+}
+let parentCheck = 0;   // per isolate: look for due reports at most every ten minutes (Pages has no cron)
+/** weekly reports that are due, at most three per run and never more than 60 mails a day in total (sign-in mails go first) @param {Env} env @param {boolean} [force] */
+async function parentWeekly(env, force) {
+  if (!force && Date.now() - parentCheck < 6e5) return 0; parentCheck = Date.now();
+  if (!mailProvider(env)) return 0;
+  const DB = env.DB; await parentTable(DB);
+  const week = new Date(Date.now() - 7 * 864e5 + 36e5).toISOString(), due = /** @type {any[]} */ ((await DB.prepare("SELECT m.user_id, m.mail, m.lang, m.sent FROM parent_mail m JOIN users u ON u.id = m.user_id WHERE m.ok = 1 AND u.status = 'active' AND (m.sent IS NULL OR m.sent < ?1) AND EXISTS (SELECT 1 FROM enrollments e WHERE e.user_id = u.id AND e.status = 'active' AND e.end > ?2) ORDER BY m.sent LIMIT 3").bind(week, now()).all()).results || []);
+  if (!due.length || /** @type {any} */ (await DB.prepare("SELECT COUNT(*) n FROM mail_log WHERE created >= ?1").bind(today()).first()).n > 60) return 0;
+  let n = 0;
+  for (const m of due) {   // the stamp first: two visits at the same time never send twice
+    const c = await DB.prepare("UPDATE parent_mail SET sent = ?2 WHERE user_id = ?1 AND (sent IS NULL OR sent < ?3)").bind(m.user_id, now(), week).run(); if (!c.meta.changes) continue;
+    const R = await parentReport(env, "", m.user_id); if (!R) continue;
+    if (await sendMail(env, m.mail, "parent", parentMail(m.lang, R.name, `${SITE}/parent/#m.${m.user_id}.${await parentMailKey(env, m.user_id, m.mail)}`, R))) n++;
+  }
+  return n;
+}
 // what a parent sees through the private link: progress only – no phone, e-mail, messages or payment data
-/** @param {Env} env @param {string} hash */
-async function parentReport(env, hash) {
+/** @param {Env} env @param {string} hash @param {number} [id] report by student (weekly e-mail) instead of by link */
+async function parentReport(env, hash, id) {
   const DB = env.DB; await parentTable(DB); await learnTable(DB);
-  const u = /** @type {any} */ (await DB.prepare("SELECT u.id, u.name, u.trainer_id, l.data FROM parent_links p JOIN users u ON u.id = p.user_id LEFT JOIN learn_progress l ON l.user_id = u.id WHERE p.hash = ?1 AND u.status = 'active'").bind(hash).first());
+  const u = /** @type {any} */ (await (id ? DB.prepare("SELECT u.id, u.name, u.trainer_id, l.data FROM users u LEFT JOIN learn_progress l ON l.user_id = u.id WHERE u.id = ?1 AND u.status = 'active'").bind(id)
+    : DB.prepare("SELECT u.id, u.name, u.trainer_id, l.data FROM parent_links p JOIN users u ON u.id = p.user_id LEFT JOIN learn_progress l ON l.user_id = u.id WHERE p.hash = ?1 AND u.status = 'active'").bind(hash)).first());
   if (!u) return null;
   let d = /** @type {any} */ ({}); try { d = JSON.parse(u.data || "{}"); } catch {}
   const e = /** @type {any} */ (await enrollment(env, u.id)), from = new Date(Date.now() - 30 * 864e5).toISOString();
-  const [hw, ses, tr, ex] = await Promise.all([
-    DB.prepare("SELECT COUNT(*) n FROM submissions WHERE user_id = ?1 AND created > ?2").bind(u.id, from).first(),
+  const [hw, ses, tr, ex, nt] = await Promise.all([
+    DB.prepare("SELECT COUNT(*) n, SUM(created > ?3) w FROM submissions WHERE user_id = ?1 AND created > ?2").bind(u.id, from, new Date(Date.now() - 7 * 864e5).toISOString()).first(),
     DB.prepare("SELECT s.starts_at, s.minutes, s.title FROM bookings b JOIN slots s ON s.id = b.slot_id WHERE b.user_id = ?1 AND b.status = 'booked' AND s.starts_at > ?2 ORDER BY s.starts_at LIMIT 3").bind(u.id, now()).all(),
     u.trainer_id ? DB.prepare("SELECT name FROM users WHERE id = ?1 AND role = 'trainer' AND status = 'active'").bind(u.trainer_id).first() : null,
-    DB.prepare("SELECT level, score FROM exams WHERE user_id = ?1 AND passed = 1 ORDER BY id DESC LIMIT 5").bind(u.id).all()]);
+    DB.prepare("SELECT level, score FROM exams WHERE user_id = ?1 AND passed = 1 ORDER BY id DESC LIMIT 5").bind(u.id).all(), DB.prepare("SELECT note, at FROM parent_notes WHERE user_id = ?1").bind(u.id).first()]);
   const S = learnSummary(d), kids = /** @type {Record<string, any>} */ (d.kids && typeof d.kids === "object" ? d.kids : {}), pk = e ? (await getPackages(env)).find((x) => x.id === e.package) : null;
   const kidsPlan = !!e && isKids(e.package), units = Object.entries(kids).filter(([k, v]) => /^k[12]-[a-z]+$/.test(k) && v && v.st).map(([id, v]) => { const x = Object.values(v.st).filter((n) => typeof n === "number"); return { id, done: !!v.done, steps: x.length, avg: x.length ? Math.round(x.reduce((/** @type {number} */ a, /** @type {number} */ b) => a + b, 0) / x.length) : 0 }; });
   const days = Array.from({ length: 28 }, (_, i) => { const k = new Date(Date.now() - (27 - i) * 864e5).toISOString().slice(0, 10); return [k, Number((d.days || {})[k]) || 0]; });
-  return { name: String(u.name || "").split(" ")[0], plan: pk ? pk.name : "", kids: kidsPlan, level: e ? e.current_level : "", until: e ? e.end : null, trainer: tr ? tr.name : "", days, streak: S.streak, last: S.last,
+  const on = (/** @type {any[]} */ x) => x.filter((y) => y[1]).length, wk = Object.entries(kids).filter(([k, v]) => KUNIT[k] && v && Number(v.done) > Date.now() - 7 * 864e5).map(([k]) => k);
+  return { week: { days: on(days.slice(-7)), prev: on(days.slice(-14, -7)), units: wk, hw: Number(/** @type {any} */ (hw)?.w || 0), next: kidsPlan || units.length ? Object.keys(KUNIT).find((k) => !(kids[k] && kids[k].done)) || "" : "" }, note: nt ? String(/** @type {any} */ (nt).note) : "",
+    name: String(u.name || "").split(" ")[0], plan: pk ? pk.name : "", kids: kidsPlan, level: e ? e.current_level : "", until: e ? e.end : null, trainer: tr ? tr.name : "", days, streak: S.streak, last: S.last,
     units, learn: { read: S.read, hear: S.hear, write: S.write, speak: S.speak, gram: S.gram, words: S.words }, homework: Number(/** @type {any} */ (hw)?.n || 0), sessions: ses.results || [], exams: ex.results || [] };
 }
 async function enrollUser(env, u, b) {
@@ -2567,12 +2616,23 @@ async function studentApi(req, env, p, ctx) {
     if (await limited(env, "parent:" + u.id, 20, 3600)) return json({ ok: false, error: msg(req, "many") }, 429);
     const b = await body(req, 500); await parentTable(DB);
     if (b.off) { await DB.prepare("DELETE FROM parent_links WHERE user_id = ?1").bind(u.id).run(); return json({ ok: true }); }
+    if (b.state) { const m = /** @type {any} */ (await DB.prepare("SELECT mail, ok, sent FROM parent_mail WHERE user_id = ?1").bind(u.id).first()); return json({ ok: true, can: !!mailProvider(env), mail: m ? m.mail : "", on: !!(m && m.ok), sent: m ? m.sent : null }, 200, { "Cache-Control": "no-store" }); }
+    if ("mail" in b) {   // weekly report by e-mail: only after the parent confirms the address
+      const mail = str(b.mail, 160).trim().toLowerCase(), L = ["ar", "en", "de"].includes(b.lang) ? b.lang : "ar";
+      if (!mail) { await DB.prepare("DELETE FROM parent_mail WHERE user_id = ?1").bind(u.id).run(); return json({ ok: true }); }
+      if (!/^[^\s@<>"]+@[^\s@<>"]+\.[a-z]{2,}$/.test(mail)) return json({ ok: false, error: { ar: "اكتب بريدًا إلكترونيًا صحيحًا.", en: "Please enter a valid e-mail address.", de: "Bitte eine gültige E-Mail-Adresse eingeben." }[L] }, 400);
+      if (!mailProvider(env)) return json({ ok: false, code: "nomail" }, 503);
+      if (await limited(env, "pmail:" + u.id, 3, 86400) || await limited(env, "pmailto:" + mail, 3, 86400)) return json({ ok: false, error: msg(req, "many") }, 429);
+      await DB.prepare("INSERT INTO parent_mail (user_id, mail, lang, created) VALUES (?1,?2,?3,?4) ON CONFLICT(user_id) DO UPDATE SET mail = excluded.mail, lang = excluded.lang, ok = 0, sent = NULL, created = excluded.created").bind(u.id, mail, L, now()).run();
+      const sent = await sendMail(env, mail, "parent", parentMail(L, String(u.name || "").split(" ")[0], `${SITE}/parent/#m.${u.id}.${await parentMailKey(env, u.id, mail)}`, null));
+      return json({ ok: sent, mail });
+    }
     const token = [...crypto.getRandomValues(new Uint8Array(24))].map((x) => x.toString(16).padStart(2, "0")).join("");
     await DB.prepare("INSERT INTO parent_links (user_id, hash, created) VALUES (?1,?2,?3) ON CONFLICT(user_id) DO UPDATE SET hash = excluded.hash, created = excluded.created").bind(u.id, await hmac(env.SECRET, "parent:" + token), now()).run();
     return json({ ok: true, token }, 200, { "Cache-Control": "no-store" });
   }
   if (p === "/api/me/learn" && Mth === "GET") {
-    await learnTable(DB);
+    await learnTable(DB); if (ctx && ctx.waitUntil) ctx.waitUntil(parentWeekly(env).catch(() => 0));
     const r = await DB.prepare("SELECT data, updated FROM learn_progress WHERE user_id = ?1").bind(u.id).first();
     let d = {}; try { d = r ? JSON.parse(r.data) : {}; } catch {}
     return json({ ok: true, data: d, updated: r ? r.updated : 0 }, 200, { "Cache-Control": "no-store" });
@@ -3284,6 +3344,7 @@ async function staffApi(req, env, p, staff) {
         await audit(env, staff, "student_create", r.id, { phone: maskPhone(phone), email: maskMail(email) }).catch(() => {});
         return json({ ok: true, id: r.id, login: email || phone, password: pw });
       }
+      if (b.action === "parent_weekly") return staff.role === "admin" ? json({ ok: true, sent: await parentWeekly(env, true) }) : json({ ok: false }, 403);   // the owner can start the weekly parents' mails by hand
       const u = await DB.prepare("SELECT * FROM users WHERE id = ?1 AND role = 'student'").bind(int(b.id)).first();
       if (!u) return json({ ok: false }, 404);
       if (!staff.can(b.action === "trainer" ? "assign_students" : "manage_students")) return json({ ok: false, error: "هذه العملية تحتاج صلاحية من الأدمن." }, 403);
@@ -3319,6 +3380,9 @@ async function staffApi(req, env, p, staff) {
         await DB.prepare("UPDATE users SET trainer_id = ?2 WHERE id = ?1").bind(u.id, b.trainer_id ? int(b.trainer_id) : null).run(); return json({ ok: true }); }
       if (b.action === "level") { const e = await enrollment(env, u.id); if (e && LEVELS.includes(b.level)) await DB.prepare("UPDATE enrollments SET current_level = ?2 WHERE id = ?1").bind(e.id, b.level).run(); return json({ ok: true }); }
       if (b.action === "password") { const pw = String(b.password || ""); if (pw.length < 8) return json({ ok: false, error: "8 حروف على الأقل" }, 400); await DB.prepare("UPDATE users SET pass = ?2, pw_changed = ?3 WHERE id = ?1").bind(u.id, await hashPw(pw), now()).run(); return json({ ok: true }); }
+      if (b.action === "parent_note") { await parentTable(DB); const t = str(b.note, 600).trim();   // shown in the parents' report and weekly e-mail
+        if (t) await DB.prepare("INSERT INTO parent_notes (user_id, note, at) VALUES (?1,?2,?3) ON CONFLICT(user_id) DO UPDATE SET note = excluded.note, at = excluded.at").bind(u.id, t, now()).run(); else await DB.prepare("DELETE FROM parent_notes WHERE user_id = ?1").bind(u.id).run();
+        return json({ ok: true }); }
       if (b.action === "note") { await DB.prepare("UPDATE users SET note = ?2 WHERE id = ?1").bind(u.id, str(b.note, 2000)).run(); return json({ ok: true }); }
       if (b.action === "test") { await adminTables(DB); await DB.prepare("UPDATE users SET is_test = ?2 WHERE id = ?1").bind(u.id, b.value ? 1 : 0).run(); await audit(env, staff, b.value ? "mark_test" : "unmark_test", "user:" + u.id, { name: u.name }); return json({ ok: true }); }
       if (b.action === "archive") {
@@ -3336,7 +3400,7 @@ async function staffApi(req, env, p, staff) {
       }
       if (b.action === "delete") {
         // owner only; typed confirmation; never when money or certificates are attached (those stay for the records: archive instead)
-        if (staff.role !== "admin") return json({ ok: false, error: "الحذف النهائي للأدمن (صاحب المنصة) بس. استخدم «أرشفة»." }, 403);
+        if (staff.role !== "admin") return json({ ok: false, error: "الحذف النهائي للأدمن (صاحب المنصة) فقط. استخدم «أرشفة»." }, 403);
         await adminTables(DB); await shopTables(DB);
         const want = String(b.confirm || "").trim(), keys = [u.phone, u.email, u.name].filter(Boolean).map(String);
         if (!want || !keys.includes(want)) return json({ ok: false, error: "اكتب رقم الهاتف أو البريد الإلكتروني الخاص بالطالب بالضبط لتأكيد الحذف." }, 400);
