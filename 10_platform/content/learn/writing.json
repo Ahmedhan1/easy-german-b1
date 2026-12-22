@@ -1,7 +1,7 @@
 {
  "steps": [
   {
-   "ar": "اقرا المطلوب وعلّم النقاط اللي لازم تكتب عنها.",
+   "ar": "اقرأ المطلوب وعلّم النقاط التي يجب أن تكتب عنها.",
    "en": "Read the task and mark the points you must write about.",
    "de": "Lies die Aufgabe und markiere die Inhaltspunkte."
   },
@@ -16,7 +16,7 @@
    "de": "Prüfe mit der Checkliste und der Wortzahl."
   },
   {
-   "ar": "ابعته للتصحيح، وبعدين قارنه بنموذج الإجابة.",
+   "ar": "أرسله للتصحيح، ثم قارنه بنموذج الإجابة.",
    "en": "Send it for correction, then compare with the model answer.",
    "de": "Lass es korrigieren und vergleiche mit der Musterlösung."
   }
@@ -37,7 +37,7 @@
     "Sagen Sie, warum Sie nicht kommen.",
     "Fragen Sie nach den Hausaufgaben."
    ],
-   "ar": "انت عيان ومش هتقدر تروح الكورس بكرة. اكتب إيميل للمدرّسة: اعتذر، قول السبب، واسأل على الواجب.",
+   "ar": "أنت مريض ولن تستطيع أن تذهب إلى الكورس غدًا. اكتب إيميلًا للمدرّسة: اعتذر، قل السبب، واسأل عن الواجب.",
    "red": [
     "Liebe Frau Wagner,",
     "es tut mir leid, aber …",
@@ -69,7 +69,7 @@
     "Sie kommen gern – fragen Sie nach der Uhrzeit.",
     "Fragen Sie: Was können Sie mitbringen?"
    ],
-   "ar": "صاحبك عامل حفلة عيد ميلاد يوم السبت. اشكره على العزومة، قول إنك جاي واسأل الساعة كام، واسأل تجيب معاك إيه.",
+   "ar": "صديقك يقيم حفلة عيد ميلاد يوم السبت. اشكره على الدعوة، قل إنك ستأتي واسأل متى تبدأ، واسأل ماذا تحضر معك.",
    "red": [
     "Lieber Tom,",
     "vielen Dank für die Einladung!",
@@ -101,7 +101,7 @@
     "Fragen Sie nach dem Preis.",
     "Fragen Sie, wann der Kurs beginnt."
    ],
-   "ar": "عايز تاخد كورس ألماني بالليل. اكتب للمدرسة: قول عايز إيه، واسأل على السعر وميعاد البداية.",
+   "ar": "تريد أن تأخذ كورس ألماني مسائيًا. اكتب للمدرسة: قل ماذا تريد، واسأل عن السعر وموعد البداية.",
    "red": [
     "Sehr geehrte Damen und Herren,",
     "ich möchte einen Deutschkurs am Abend machen.",
@@ -132,7 +132,7 @@
     "Wie ist die Wohnung (Zimmer, groß, klein …)?",
     "Laden Sie Anna ein: wann?"
    ],
-   "ar": "عندك شقة جديدة. اكتب إيميل لصاحبتك آنا: الشقة فين؟ شكلها إيه؟ واعزمها – إمتى؟",
+   "ar": "عندك شقة جديدة. اكتب إيميلًا لصديقتك آنا: أين الشقة؟ كيف شكلها؟ وادعُها – متى؟",
    "red": [
     "Liebe Anna,",
     "ich habe eine neue Wohnung!",
@@ -164,7 +164,7 @@
     "Welchen Sport möchten Sie machen?",
     "Wann haben Sie Zeit?"
    ],
-   "ar": "عايز تشترك في نادي رياضي. اكتب رسالة قصيرة: عرّف بنفسك، الرياضة اللي عايزها، وإمتى فاضي.",
+   "ar": "تريد أن تشترك في نادٍ رياضي. اكتب رسالة قصيرة: عرّف بنفسك، الرياضة التي تريدها، ومتى يكون عندك وقت.",
    "red": [
     "Sehr geehrte Damen und Herren,",
     "ich heiße … und bin … Jahre alt.",
@@ -218,7 +218,7 @@
     "Wo treffen Sie sich?",
     "Bitten Sie um eine Antwort."
    ],
-   "ar": "عايز تروح السينما مع زميلتك ماريا. اكتب لها: أنهي فيلم وإمتى، هتتقابلوا فين، واطلب منها ترد.",
+   "ar": "تريد أن تذهب إلى السينما مع زميلتك ماريا. اكتب لها: أي فيلم ومتى، أين تتقابلان، واطلب منها أن ترد.",
    "red": [
     "Liebe Maria,",
     "hast du am … Zeit?",
@@ -273,7 +273,7 @@
     "Wann ist das Treffen?",
     "Was gibt es?"
    ],
-   "ar": "انت جديد في العمارة. اكتب ورقة للجيران وادعيهم على قهوة: انت مين وأنهي شقة، إمتى، وفيه إيه.",
+   "ar": "أنت جديد في العمارة. اكتب ورقة للجيران وادعُهم إلى قهوة: من أنت وأي شقة، متى، وماذا ستقدّم.",
    "red": [
     "Liebe Nachbarn,",
     "ich bin neu hier.",
@@ -327,7 +327,7 @@
     "Wie ist das Wetter?",
     "Was machen Sie jeden Tag?"
    ],
-   "ar": "انت في أجازة في هامبورج. اكتب كارت بوستال لصاحبك باول: فين ومع مين، الجو، وبتعمل إيه كل يوم.",
+   "ar": "أنت في إجازة في هامبورج. اكتب بطاقة بريدية لصديقك باول: أين أنت ومع من، الجو، وماذا تفعل كل يوم.",
    "red": [
     "Lieber Paul,",
     "ich bin in … mit …",
@@ -381,7 +381,7 @@
     "Warum können Sie nicht kommen?",
     "Fragen Sie nach einem neuen Termin."
    ],
-   "ar": "عايز تغيّر ميعادك عند الدكتور. اكتب إيميل للعيادة: عندك ميعاد الأربع، ليه مش هتقدر تيجي، واسأل على ميعاد جديد.",
+   "ar": "تريد أن تغيّر موعدك عند الطبيب. اكتب إيميلًا للعيادة: عندك موعد يوم الأربعاء، لماذا لا تستطيع أن تأتي، واسأل عن موعد جديد.",
    "red": [
     "Sehr geehrte Damen und Herren,",
     "ich habe am … einen Termin.",
@@ -434,7 +434,7 @@
     "Welche Tage möchten Sie frei haben?",
     "Fragen Sie: Ist das möglich?"
    ],
-   "ar": "عيلتك جاية تزورك الأسبوع الجاي. اكتب لمديرك: مين جاي وإمتى، عايز أجازة أنهي يومين، واسأل ينفع ولا لأ.",
+   "ar": "عائلتك ستزورك الأسبوع القادم. اكتب لمديرك: من سيأتي ومتى، أي يومين تريدهما إجازة، واسأل إن كان ذلك ممكنًا.",
    "red": [
     "Sehr geehrter Herr Lang,",
     "nächste Woche kommt meine …",
@@ -488,7 +488,7 @@
     "Schreiben Sie, wann Sie da sind.",
     "Machen Sie einen Vorschlag: Was soll Julia schon machen?"
    ],
-   "ar": "عندك ميعاد مع صاحبتك في الكافيه والأتوبيس اتأخر. ابعتلها رسالة: اعتذر وقول السبب، إمتى هتوصل، واقترح عليها تعمل إيه لحد ما توصل.",
+   "ar": "عندك موعد مع صديقتك في الكافيه والباص تأخر. أرسل لها رسالة: اعتذر وقل السبب، متى ستصل، واقترح عليها ماذا تفعل حتى تصل.",
    "red": [
     "Hallo Julia,",
     "tut mir leid, …",
@@ -520,7 +520,7 @@
     "Bitten Sie um einen Termin mit dem Handwerker.",
     "Sagen Sie, wann Sie zu Hause sind."
    ],
-   "ar": "التدفئة في شقتك عطلانة من امبارح. اكتب إيميل لصاحب الشقة: اوصف المشكلة، اطلب ميعاد للفني، وقول إمتى بتكون في البيت.",
+   "ar": "التدفئة في شقتك لا تعمل منذ أمس. اكتب إيميلًا لصاحب الشقة: صف المشكلة، اطلب موعدًا للفني، وقل متى تكون في البيت.",
    "red": [
     "Sehr geehrter Herr Schulz,",
     "seit gestern funktioniert die Heizung in meiner Wohnung nicht.",
@@ -552,7 +552,7 @@
     "Was haben Sie gemacht?",
     "Was hat Ihnen (nicht) gefallen?"
    ],
-   "ar": "كنت في مدينة تانية في الويك إند. اكتب لصاحبك: كنت فين ومع مين، عملت إيه، وإيه اللي عجبك أو معجبكش.",
+   "ar": "كنت في مدينة أخرى في عطلة نهاية الأسبوع. اكتب لصديقك: أين كنت ومع من، ماذا فعلت، وما الذي أعجبك أو لم يعجبك.",
    "red": [
     "Lieber Paul,",
     "am Wochenende war ich in …",
@@ -585,7 +585,7 @@
     "Sagen Sie, warum Sie nicht kommen können.",
     "Machen Sie einen Vorschlag für ein Treffen."
    ],
-   "ar": "زميلك هير براون عزمك على حفلة وداعه يوم الجمعة ومش هتقدر تروح. اكتب له: اشكره، قول ليه مش هتيجي، واقترح تتقابلوا وقت تاني.",
+   "ar": "زميلك السيد براون دعاك إلى حفلة وداعه يوم الجمعة ولن تستطيع أن تذهب. اكتب له: اشكره، قل لماذا لن تأتي، واقترح أن تتقابلا في وقت آخر.",
    "red": [
     "Lieber Herr Braun,",
     "vielen Dank für die Einladung.",
@@ -617,7 +617,7 @@
     "Was haben Sie?",
     "Petra soll eine Aufgabe für Sie übernehmen."
    ],
-   "ar": "انت عيان ومش هتروح الشغل. اكتب رسالة لزميلتك: اعتذر، قول عندك إيه، واطلب منها تعمل حاجة مكانك.",
+   "ar": "أنت مريض ولن تذهب إلى العمل. اكتب رسالة لزميلتك: اعتذر، قل ماذا عندك، واطلب منها أن تفعل شيئًا مكانك.",
    "red": [
     "Hallo Petra,",
     "leider bin ich heute krank.",
@@ -641,12 +641,12 @@
     ],
     [
      "deshalb",
-     "علشان كده",
+     "لذلك",
      "therefore"
     ],
     [
      "übernehmen",
-     "يعمل مكان حد",
+     "يعمل مكان شخص",
      "to take over"
     ],
     [
@@ -671,7 +671,7 @@
     "Sie können nicht mitkommen: Grund.",
     "Fragen Sie nach dem nächsten Ausflug."
    ],
-   "ar": "مدرسة اللغة عاملة رحلة. اكتب للمدرّسة: اشكرها على الدعوة، مش هتقدر تيجي وليه، واسأل على الرحلة الجاية.",
+   "ar": "مدرسة اللغة تنظم رحلة. اكتب للمدرّسة: اشكرها على الدعوة، قل إنك لن تستطيع أن تأتي ولماذا، واسأل عن الرحلة القادمة.",
    "red": [
     "Liebe Frau Möller,",
     "vielen Dank für die Einladung zum Ausflug.",
@@ -704,7 +704,7 @@
     ],
     [
      "weil",
-     "علشان",
+     "لأن",
      "because"
     ]
    ]
@@ -724,7 +724,7 @@
     "Was ist das Problem?",
     "Was möchten Sie: Umtausch oder Geld zurück?"
    ],
-   "ar": "طلبت جاكيت أونلاين وطلع صغير. اكتب لخدمة العملاء: طلبت إيه وإمتى، المشكلة، وعايز تبديل ولا فلوسك.",
+   "ar": "طلبت جاكيت أونلاين وكان صغيرًا. اكتب لخدمة العملاء: ماذا طلبت ومتى، المشكلة، وهل تريد التبديل أم استرداد المبلغ.",
    "red": [
     "Sehr geehrte Damen und Herren,",
     "am … habe ich bei Ihnen … bestellt.",
@@ -778,7 +778,7 @@
     "Was gefällt Ihnen, was nicht?",
     "Schlagen Sie ein Treffen vor."
    ],
-   "ar": "صاحبتك سارة بتسأل على شغلك الجديد. رد عليها: بتشتغل فين، إيه اللي عاجبك وإيه لأ، واقترح تتقابلوا.",
+   "ar": "صديقتك سارة تسأل عن عملك الجديد. رد عليها: أين تعمل، ما الذي يعجبك وما الذي لا يعجبك، واقترح أن تتقابلا.",
    "red": [
     "Liebe Sara,",
     "danke für deine Nachricht!",
@@ -832,7 +832,7 @@
     "Fragen Sie nach der Miete und den Nebenkosten.",
     "Sie möchten die Wohnung ansehen: Wann?"
    ],
-   "ar": "بتدوّر على شقة وشفت إعلان. اكتب لصاحبة الشقة: عرّف بنفسك، اسأل على الإيجار والمصاريف، وعايز تتفرج عليها إمتى.",
+   "ar": "تبحث عن شقة ورأيت إعلانًا. اكتب لصاحبة الشقة: عرّف بنفسك، اسأل عن الإيجار والمصاريف، وقل متى تريد أن ترى الشقة.",
    "red": [
     "Sehr geehrte Frau Krause,",
     "ich habe Ihre Anzeige gelesen.",
@@ -886,7 +886,7 @@
     "Wie lange?",
     "Bitten Sie um die Hausaufgaben."
    ],
-   "ar": "ابنك عيان ومش هيروح المدرسة يومين. اكتب للمدرّسة: ليه غايب، قد إيه، واطلب الواجب.",
+   "ar": "ابنك مريض ولن يذهب إلى المدرسة يومين. اكتب للمدرّسة: لماذا هو غائب، كم المدة، واطلب الواجب.",
    "red": [
     "Sehr geehrte Frau Arslan,",
     "mein Sohn / meine Tochter … ist krank.",
@@ -939,7 +939,7 @@
     "Begründen Sie: Was gefällt Ihnen in der neuen Stadt besonders?",
     "Machen Sie einen Vorschlag für ein Treffen."
    ],
-   "ar": "نقلت مدينة جديدة من شهر. اكتب لصاحبك: اوصف الشقة، قول إيه اللي عاجبك في المدينة وليه، واقترح ميعاد تتقابلوا.",
+   "ar": "انتقلت إلى مدينة جديدة منذ شهر. اكتب لصديقك: صف الشقة، قل ما الذي يعجبك في المدينة ولماذا، واقترح موعدًا للقاء.",
    "red": [
     "Lieber Max,",
     "wie geht es dir? Ich habe lange nichts von mir hören lassen, weil …",
@@ -1006,7 +1006,7 @@
     "Nennen Sie den Grund.",
     "Schlagen Sie einen neuen Termin vor."
    ],
-   "ar": "مش هتقدر تروح ميعاد يوم الجمعة مع المدرّسة. اكتبلها رسالة رسمية: اعتذر، قول السبب، واقترح ميعاد تاني.",
+   "ar": "لن تستطيع أن تذهب إلى موعد يوم الجمعة مع المدرّسة. اكتب لها رسالة رسمية: اعتذر، قل السبب، واقترح موعدًا آخر.",
    "red": [
     "Sehr geehrte Frau Becker,",
     "leider kann ich am Freitag nicht zu unserem Termin kommen.",
@@ -1039,7 +1039,7 @@
     "Fragen Sie, ob es einen Einstufungstest gibt.",
     "Fragen Sie nach Ermäßigung für Studierende oder Azubis."
    ],
-   "ar": "قريت إعلان: مدرسة لغة بتدوّر على طلبة لكورس B2 مكثّف بالليل. اكتب لهم: عرّف نفسك، واسأل عن السعر والمواعيد، وهل فيه اختبار تحديد مستوى، وهل فيه خصم للطلبة أو المتدربين.",
+   "ar": "قرأت إعلانًا: مدرسة لغة تبحث عن طلاب لكورس B2 مكثّف مسائي. اكتب لهم: عرّف بنفسك، واسأل عن السعر والمواعيد، وهل يوجد اختبار تحديد مستوى، وهل يوجد خصم للطلاب أو المتدربين.",
    "red": [
     "Sehr geehrte Damen und Herren,",
     "mit großem Interesse habe ich Ihre Anzeige gelesen.",
@@ -1072,7 +1072,7 @@
     "Begründen Sie: Was hat Ihnen besonders gefallen?",
     "Machen Sie einen Vorschlag für ein gemeinsames Konzert."
    ],
-   "ar": "حضرت حفلة الويك إند اللي فات. اكتب لصاحبك لوكاس: وصف الحفلة، إيه اللي عجبك وليه، واقترح تروحوا حفلة سوا.",
+   "ar": "حضرت حفلة في عطلة نهاية الأسبوع الماضية. اكتب لصديقك لوكاس: صف الحفلة، ما الذي أعجبك ولماذا، واقترح أن تذهبا إلى حفلة معًا.",
    "red": [
     "Lieber Lukas,",
     "stell dir vor, letzten Samstag war ich …",
@@ -1102,7 +1102,7 @@
     ],
     [
      "obwohl",
-     "بالرغم إن",
+     "بالرغم من أن",
      "although"
     ],
     [
@@ -1127,7 +1127,7 @@
     "Begründung mit einem Beispiel",
     "Was ist für Kinder in welchem Alter möglich?"
    ],
-   "ar": "نقاش في منتدى: «لازم الأطفال يساعدوا في البيت؟» اكتب رأيك بسبب ومثال، وإيه المناسب لكل سن.",
+   "ar": "نقاش في منتدى: «هل يجب أن يساعد الأطفال في البيت؟» اكتب رأيك بسبب ومثال، وما المناسب لكل عمر.",
    "red": [
     "Meiner Meinung nach …",
     "Ich finde es wichtig, dass …",
@@ -1181,7 +1181,7 @@
     "Was ist passiert und welche Folgen hatte das?",
     "Was erwarten Sie jetzt?"
    ],
-   "ar": "حجزت قطر واتأخر ٣ ساعات وضاع عليك ميعاد مهم. اكتب شكوى: سافرت إمتى وفين، حصل إيه ونتيجته، وعايز إيه.",
+   "ar": "حجزت قطارًا وتأخر ٣ ساعات وضاع عليك موعد مهم. اكتب شكوى: متى سافرت وإلى أين، ماذا حدث وما النتيجة، وماذا تريد.",
    "red": [
     "Sehr geehrte Damen und Herren,",
     "hiermit möchte ich mich über … beschweren.",
@@ -1211,7 +1211,7 @@
     ],
     [
      "erstatten",
-     "يرجّع (فلوس)",
+     "يعيد (المال)",
      "to refund"
     ],
     [
@@ -1236,7 +1236,7 @@
     "Sagen Sie höflich ab und begründen Sie.",
     "Schlagen Sie etwas anderes vor."
    ],
-   "ar": "جارك عزمك على عيد ميلاده الستين ومش هتقدر تروح. اكتب له اعتذار مهذب: اشكره، اعتذر بسبب، واقترح حاجة تانية.",
+   "ar": "جارك دعاك إلى عيد ميلاده الستين ولن تستطيع أن تذهب. اكتب له اعتذارًا مهذبًا: اشكره، اعتذر بسبب، واقترح شيئًا آخر.",
    "red": [
     "Sehr geehrter Herr Vogel,",
     "vielen Dank für Ihre freundliche Einladung.",
@@ -1265,7 +1265,7 @@
     ],
     [
      "stattdessen",
-     "بدل كده",
+     "بدلًا من ذلك",
      "instead"
     ],
     [
@@ -1290,7 +1290,7 @@
     "Warum möchten Sie helfen? Welche Erfahrung haben Sie?",
     "Wann haben Sie Zeit und was möchten Sie wissen?"
    ],
-   "ar": "عايز تتطوع في دار مسنين. اكتب للمديرة: عرّف بنفسك، ليه عايز تساعد وخبرتك، وإمتى فاضي وعايز تعرف إيه.",
+   "ar": "تريد أن تتطوع في دار مسنين. اكتب للمديرة: عرّف بنفسك، لماذا تريد أن تساعد وما خبرتك، ومتى يكون عندك وقت وماذا تريد أن تعرف.",
    "red": [
     "Sehr geehrte Frau Brandt,",
     "ich habe gelesen, dass …",
@@ -1320,7 +1320,7 @@
     ],
     [
      "vorlesen",
-     "يقرأ بصوت لحد",
+     "يقرأ بصوت عالٍ لشخص",
      "to read aloud"
     ],
     [
@@ -1345,7 +1345,7 @@
     "Vor- und Nachteile",
     "eigene Erfahrung"
    ],
-   "ar": "برنامج راديو بيسأل: «الأونلاين ولا الكورس في الفصل أحسن؟» اكتب رأيك، المميزات والعيوب، وتجربتك.",
+   "ar": "برنامج راديو يسأل: «هل التعلم أونلاين أفضل أم الكورس في الفصل؟» اكتب رأيك، المميزات والعيوب، وتجربتك.",
    "red": [
     "Ich persönlich finde …",
     "Ein großer Vorteil ist, dass …",
@@ -1400,7 +1400,7 @@
     "Beschreiben Sie eine eigene Erfahrung oder eine Situation in Ihrem Heimatland.",
     "Machen Sie einen Vorschlag, wie man das Problem lösen kann."
    ],
-   "ar": "اكتب مشاركة في منتدى عن «الشغل من البيت بالكامل»: رأيك، المميزات والعيوب، تجربة أو وضع في بلدك، واقتراح حل.",
+   "ar": "اكتب مشاركة في منتدى عن «العمل من البيت بالكامل»: رأيك، المميزات والعيوب، تجربة أو وضع في بلدك، واقتراح حل.",
    "red": [
     "Zu der Frage, ob …, möchte ich Folgendes sagen:",
     "Meiner Ansicht nach …",
@@ -1436,7 +1436,7 @@
     "Schlagen Sie vor, wer die Präsentation halten könnte.",
     "Bieten Sie an, wie Sie trotzdem helfen können."
    ],
-   "ar": "انت عيان والمفروض تعمل عرض مهم لعميل الأسبوع الجاي. اكتب لمديرتك: اعتذر واشرح، اقترح مين يقدّم بدالك، وقول هتساعد إزاي.",
+   "ar": "أنت مريض وكان يجب أن تقدّم عرضًا مهمًا لعميل الأسبوع القادم. اكتب لمديرتك: اعتذر واشرح، اقترح من يقدّم بدلًا منك، وقل كيف ستساعد.",
    "red": [
     "Sehr geehrte Frau Dr. Roth,",
     "leider muss ich Ihnen mitteilen, dass …",
@@ -1470,7 +1470,7 @@
     "Formulieren Sie Ihre Forderung (Ersatz, Rabatt oder Geld zurück).",
     "Setzen Sie eine Frist."
    ],
-   "ar": "طلبت غسالة أونلاين ووصلت متأخرة أسبوعين ومكسورة. اكتب شكوى: اللي حصل، اتضرّيت إزاي، طلبك (بديل/خصم/فلوسك)، وحدد مهلة.",
+   "ar": "طلبت غسالة أونلاين ووصلت متأخرة أسبوعين ومكسورة. اكتب شكوى: ماذا حدث، كيف تضررت، طلبك (بديل/خصم/استرداد المبلغ)، وحدد مهلة.",
    "red": [
     "Sehr geehrte Damen und Herren,",
     "am … habe ich bei Ihnen … bestellt (Bestellnummer …).",
@@ -1506,7 +1506,7 @@
     "Nennen Sie Nachteile oder Probleme dieser Forderung.",
     "Machen Sie einen Vorschlag, wie man Fachkräfte beim Deutschlernen unterstützen kann."
    ],
-   "ar": "في منتدى بيتناقشوا: لازم العمالة الماهرة من بره تتكلم ألماني كويس قبل ما تيجي ألمانيا؟ اكتب رأيك، ومميزات وعيوب الشرط ده، واقتراح لدعمهم في تعلم اللغة.",
+   "ar": "في منتدى يتناقشون: هل يجب أن تتكلم العمالة الماهرة من الخارج الألمانية جيدًا قبل أن تأتي إلى ألمانيا؟ اكتب رأيك، ومميزات وعيوب هذا الشرط، واقتراحًا لدعمهم في تعلم اللغة.",
    "red": [
     "Meiner Meinung nach …",
     "Einerseits …, andererseits …",
@@ -1541,7 +1541,7 @@
     "Folgen für Geschäfte und Bewohner",
     "Alternativen zum Verbot"
    ],
-   "ar": "نقاش: «لازم نمنع العربيات في وسط المدن؟» اكتب مساهمة: رأيك، الأسباب، التأثير على المحلات والسكان، وبدائل للمنع.",
+   "ar": "نقاش: «هل يجب منع السيارات في وسط المدن؟» اكتب مساهمة: رأيك، الأسباب، التأثير على المحلات والسكان، وبدائل للمنع.",
    "red": [
     "Die Frage, ob …, wird zurzeit heftig diskutiert.",
     "Ich vertrete die Ansicht, dass …",
@@ -1575,7 +1575,7 @@
     ],
     [
      "auf der Strecke bleiben",
-     "يتساب ورا",
+     "يُترك في الخلف",
      "to be left behind"
     ]
    ]
@@ -1596,7 +1596,7 @@
     "Warum Sie für die Stelle geeignet sind",
     "Eintrittstermin und Gehaltsvorstellung"
    ],
-   "ar": "شفت إعلان وظيفة «قائد فريق في مخزن». اكتب خطاب تقديم: سبب الخطاب، مؤهلاتك وخبرتك، ليه مناسب، وإمتى تبدأ والمرتب المتوقع.",
+   "ar": "رأيت إعلان وظيفة «قائد فريق في مخزن». اكتب خطاب تقديم: سبب الخطاب، مؤهلاتك وخبرتك، لماذا أنت مناسب، ومتى تبدأ والراتب المتوقع.",
    "red": [
     "mit großem Interesse habe ich Ihre Anzeige … gelesen",
     "Derzeit bin ich als … tätig.",
@@ -1651,7 +1651,7 @@
     "Welche Folgen hatte das für Sie?",
     "Konkrete Verbesserungsvorschläge"
    ],
-   "ar": "حضرت تدريب في الشركة وكان منظم وحش. اكتب لشؤون الموظفين: إيه اللي ماكانش كويس، أثّر عليك إزاي، واقتراحات للتحسين.",
+   "ar": "حضرت تدريبًا في الشركة وكان تنظيمه سيئًا. اكتب لشؤون الموظفين: ما الذي لم يكن جيدًا، كيف أثّر عليك، واقتراحات للتحسين.",
    "red": [
     "Sehr geehrte Damen und Herren,",
     "ich wende mich an Sie, weil …",
@@ -1706,7 +1706,7 @@
     "Ihre Position mit Argumenten",
     "Vorschläge, wie man anders sparen könnte"
    ],
-   "ar": "المدينة عايزة تقلل مواعيد المكتبة العامة توفيرًا للفلوس. اكتب رسالة للجريدة: إشارة للمقال، أهمية المكتبة لفئات مختلفة، موقفك وحججك، واقتراحات توفير تانية.",
+   "ar": "المدينة تريد أن تقلل ساعات عمل المكتبة العامة لتوفير المال. اكتب رسالة إلى الجريدة: إشارة إلى المقال، أهمية المكتبة لفئات مختلفة، موقفك وحججك، واقتراحات توفير أخرى.",
    "red": [
     "Mit Bestürzung habe ich Ihren Artikel vom … gelesen.",
     "Für viele Menschen ist die Bibliothek …",
@@ -1730,7 +1730,7 @@
     ],
     [
      "unverzichtbar",
-     "مايتستغناش عنه",
+     "لا يُستغنى عنه",
      "indispensable"
     ],
     [
@@ -1760,7 +1760,7 @@
     "Gründe und Nutzen für die Firma",
     "Vorschlag zur Organisation Ihrer Aufgaben"
    ],
-   "ar": "عايز تقلل ساعات شغلك سنة عشان تاخد تدريب. اكتب لمديرتك: طلبك، الأسباب وفايدته للشركة، واقتراح لتنظيم شغلك.",
+   "ar": "تريد أن تقلل ساعات عملك لمدة سنة لتأخذ تدريبًا. اكتب لمديرتك: طلبك، والأسباب، وفائدته للشركة، واقتراحًا لتنظيم عملك.",
    "red": [
     "Sehr geehrte Frau Dr. Roth,",
     "ich möchte Sie um … bitten.",
@@ -1784,7 +1784,7 @@
     ],
     [
      "berufsbegleitend",
-     "جنب الشغل",
+     "بجانب العمل",
      "part-time alongside work"
     ],
     [
@@ -1815,7 +1815,7 @@
     "Ihre rechtliche Position / Ihre Forderungen",
     "Frist und nächste Schritte"
    ],
-   "ar": "صاحب البيت زوّد الإيجار ٢٠٪ والأسانسير عطلان والحمام فيه عفن. اكتب له: إشارة لخطاب الزيادة، العيوب، موقفك ومطالبك، والمهلة والخطوات الجاية.",
+   "ar": "صاحب البيت زاد الإيجار ٢٠٪ والمصعد لا يعمل وفي الحمام عفن. اكتب له: إشارة إلى خطاب الزيادة، العيوب، موقفك ومطالبك، والمهلة والخطوات القادمة.",
    "red": [
     "Bezug nehmend auf Ihr Schreiben vom …",
     "Ich widerspreche hiermit …",

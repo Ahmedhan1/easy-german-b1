@@ -1,9 +1,9 @@
 @field bewerbung | briefcase | B1 | Bewerbung und Vorstellungsgespräch | التقديم والإنترفيو | Applying and the interview
-x.ar: اللي بيحتاجه كل اللي بيقدّم على Ausbildung: إزاي تتصل تسأل على مكان فاضي، والإنترفيو، وأسئلة العقد. فيها الجمل اللي بتتقال فعلًا في الإنترفيوهات الألمانية، ومعاها نموذج لخطاب التحفيز (Anschreiben).
+x.ar: ما يحتاجه كل من يقدّم على Ausbildung: كيف تتصل وتسأل عن مكان شاغر، والمقابلة، وأسئلة العقد. فيها الجمل التي تُقال فعلًا في المقابلات الألمانية، ومعها نموذج لخطاب التحفيز (Anschreiben).
 x.en: What every Ausbildung applicant needs: phoning about a free place, the job interview and questions about the contract, with the sentences really used in German interviews and a model cover letter (Anschreiben).
 fact: Unterlagen | Anschreiben, Lebenslauf (tabellarisch, mit Foto üblich), Zeugnisse übersetzt, Sprachzertifikat | خطاب التحفيز، والـ CV (جدول وعليه صورة غالبًا)، والشهادات مترجمة، وشهادة اللغة | cover letter, CV (table format, photo is common), translated certificates, language certificate
 fact: Wann bewerben? | 9–12 Monate vor dem Start (meist 1. August / 1. September) | قبل البداية بـ 9–12 شهر (البداية غالبًا 1 أغسطس أو 1 سبتمبر) | 9–12 months before the start (usually 1 August / 1 September)
-fact: Ausbildungsvertrag | Dauer, Probezeit (1–4 Monate), Vergütung, Urlaub, Arbeitszeit | المدة، وفترة الاختبار (1–4 شهور)، والمرتب، والإجازة، وساعات الشغل | duration, probation (1–4 months), pay, leave, working hours
+fact: Ausbildungsvertrag | Dauer, Probezeit (1–4 Monate), Vergütung, Urlaub, Arbeitszeit | المدة، وفترة الاختبار (1–4 شهور)، والراتب، والإجازة، وساعات العمل | duration, probation (1–4 months), pay, leave, working hours
 link: Jobbörse der Bundesagentur für Arbeit (Ausbildungsplätze) | https://www.arbeitsagentur.de/jobsuche/
 link: Make it in Germany – Berufsausbildung | https://www.make-it-in-germany.com/de/visum-aufenthalt/arten/ausbildung
 link: anerkennung-in-deutschland.de | https://www.anerkennung-in-deutschland.de/
@@ -24,14 +24,14 @@ w: zuverlässig | يُعتمد عليه | reliable
 w: teamfähig | بيعرف يشتغل في فريق | a team player
 w: die Zusage / die Absage | القبول / الرفض | acceptance / rejection
 p: Ich interessiere mich für einen Ausbildungsplatz als Pflegefachfrau ab September. | مهتمة بمكان Ausbildung تمريض من سبتمبر. | I'm interested in a nursing training place from September.
-p: Ich habe Deutsch bis B1 gelernt und mache gerade B2. | اتعلّمت ألماني لحد B1 وبعمل B2 دلوقتي. | I've learned German up to B1 and am now doing B2.
+p: Ich habe Deutsch bis B1 gelernt und mache gerade B2. | تعلّمت الألمانية حتى B1 وأدرس الآن B2. | I've learned German up to B1 and am now doing B2.
 p: Meine Stärke ist, dass ich ruhig bleibe, auch wenn es stressig wird. | نقطة قوّتي إني بفضل هادي حتى لما الدنيا تبقى ضغط. | My strength is that I stay calm, even under stress.
-p: Gibt es Unterstützung bei der Wohnungssuche? | فيه مساعدة في التدوير على سكن؟ | Is there support with finding a flat?
+p: Gibt es Unterstützung bei der Wohnungssuche? | هل توجد مساعدة في البحث عن سكن؟ | Is there support with finding a flat?
 p: Wann kann ich mit einer Antwort rechnen? | أتوقّع الرد إمتى؟ | When can I expect an answer?
 
 @unit b-bw-anruf | A2 | Anruf: Gibt es noch freie Plätze?
 who: A=Frau Hoffmann (Personalabteilung); B=Mohamed Saleh
-sit.ar: شاب مصري بيتصل بمستشفى يسأل لو فيه أماكن Ausbildung تمريض فاضية.
+sit.ar: شاب مصري يتصل بمستشفى ليسأل إن كانت هناك أماكن Ausbildung تمريض شاغرة.
 sit.en: A young Egyptian calls a hospital to ask whether there are free nursing training places.
 A: Klinikum Nord, Personalabteilung, Hoffmann, guten Tag.
 B: Guten Tag, mein Name ist Mohamed Saleh. Ich rufe aus Kairo an. Haben Sie für September noch freie Ausbildungsplätze in der Pflege?
@@ -56,7 +56,7 @@ q: Wie finden die Gespräche statt? | online per Video | im Klinikum in Deutschl
 
 @unit b-bw-gespraech | B1 | Das Vorstellungsgespräch
 who: A=Frau Hoffmann (Personalabteilung); B=Mohamed Saleh
-sit.ar: إنترفيو أونلاين لـ Ausbildung تمريض: ليه التمريض، ونقط القوة، والسكن.
+sit.ar: مقابلة أونلاين لـ Ausbildung تمريض: لماذا التمريض، ونقاط القوة، والسكن.
 sit.en: An online interview for a nursing Ausbildung: why nursing, strengths, and housing.
 A: Herr Saleh, schön, dass es geklappt hat. Erzählen Sie doch kurz etwas über sich.
 B: Gern. Ich bin dreiundzwanzig Jahre alt und komme aus Kairo. Ich habe Abitur und ein halbes Jahr in einem Krankenhaus gearbeitet.
@@ -74,8 +74,8 @@ A: Spätestens in zwei Wochen bekommen Sie Bescheid.
 w: Erzählen Sie etwas über sich. | احكي عن نفسك. | Tell us about yourself.
 w: das Abitur | الثانوية العامة | high-school diploma
 w: liegen (mir liegt das) | يناسبني | to suit (me)
-w: ungeduldig | مش صبور | impatient
-w: die Einarbeitung | فترة التعليم في الأول | induction
+w: ungeduldig | غير صبور | impatient
+w: die Einarbeitung | فترة التعلّم في البداية | induction
 w: das Wohnheim | سكن الطلبة / المتدربين | hall of residence
 w: die Praxisanleitung | المشرف/ة العملي/ة | practical instructor
 w: Bescheid bekommen | يوصله رد | to get an answer
@@ -84,7 +84,7 @@ q: Wie viel kostet ein Zimmer im Wohnheim? | etwa 300 € im Monat | etwa 500 �
 q: Wann bekommt Mohamed eine Antwort? | spätestens in zwei Wochen | morgen | in zwei Monaten | «Spätestens in zwei Wochen bekommen Sie Bescheid.» | Within two weeks at the latest.
 
 @task b-bw-anschreiben | B1 | Anschreiben für eine Ausbildung
-t.ar: اكتب خطاب تحفيز قصير (Anschreiben) من 8 لـ 10 جمل لمستشفى في ألمانيا علشان مكان Ausbildung تمريض: إنت مين، وبتقدّم على إيه، وإمتى، وليه التمريض، وخبرتك، ومستوى الألماني بتاعك، وجملة في الآخر تطلب فيها مقابلة.
+t.ar: اكتب خطاب تحفيز قصيرًا (Anschreiben) من 8 إلى 10 جمل لمستشفى في ألمانيا من أجل مكان Ausbildung تمريض: من أنت، وعلى ماذا تقدّم، ومتى، ولماذا التمريض، وخبرتك، ومستواك في الألمانية، وجملة في النهاية تطلب فيها مقابلة.
 t.en: Write a short cover letter (8–10 sentences) to a German hospital for a nursing Ausbildung place: who you are, what and when you apply for, why nursing, your experience, your German level, and a closing sentence asking for an interview.
 need: Sehr geehrte; bewerbe; Ausbildung; Pflege; Erfahrung; Zertifikat; Vorstellungsgespräch; Mit freundlichen Grüßen
 model: Sehr geehrte Frau Hoffmann, hiermit bewerbe ich mich um einen Ausbildungsplatz als Pflegefachmann ab dem 1. September 2027. Ich bin 23 Jahre alt und habe in Kairo das Abitur gemacht. Danach habe ich sechs Monate als Helfer in einem Krankenhaus gearbeitet. Dort habe ich erste Erfahrung in der Pflege gesammelt: Ich habe Patienten beim Essen und bei der Körperpflege unterstützt und gemerkt, wie gern ich mit Menschen arbeite. Ich habe das Goethe-Zertifikat B1 und bereite mich zurzeit auf B2 vor. Ich bin zuverlässig, teamfähig und bleibe auch in stressigen Situationen ruhig. Über eine Einladung zu einem Vorstellungsgespräch freue ich mich sehr. Mit freundlichen Grüßen, Mohamed Saleh

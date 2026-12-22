@@ -2,8 +2,8 @@
 
 @h l-a2-reklamation | A2 | gespraech | Eine Reklamation im Geschäft
 who A=Verkäuferin ; D=Kunde
-sit راجل بيرجّع مكنة قهوة بايظة. | A man returns a broken coffee machine. | Ein Kunde bringt eine kaputte Kaffeemaschine zurück.
-pre اسمع: المشكلة إيه؟ وهياخد إيه بدلها؟ | Listen: what is the problem and what does he get instead?
+sit رجل يعيد ماكينة قهوة معطلة. | A man returns a broken coffee machine. | Ein Kunde bringt eine kaputte Kaffeemaschine zurück.
+pre اسمع: ما المشكلة؟ وماذا سيأخذ بدلًا منها؟ | Listen: what is the problem and what does he get instead?
 D: Guten Tag. Ich habe letzte Woche diese Kaffeemaschine hier gekauft. Leider funktioniert sie nicht.
 A: Oh, das tut mir leid. Was ist denn das Problem?
 D: Sie wird nicht heiß. Der Kaffee ist immer kalt.
@@ -26,8 +26,8 @@ Q Wie lange ist die Garantie? | zwei Jahre ; ein Jahr ; sechs Monate | «Sie hab
 
 @h l-a2-jobcenter | A2 | gespraech | Termin bei der Arbeitsagentur
 who C=Beraterin ; B=Herr Haddad
-sit راجل بيتكلم مع مستشارة شغل عن خبرته. | A man talks to a job adviser about his experience. | Ein Mann spricht mit einer Beraterin über Arbeit.
-pre اسمع: كان بيشتغل إيه؟ ومحتاج يعمل إيه؟ | Listen: what was his job and what does he need to do?
+sit رجل يتكلم مع مستشارة عمل عن خبرته. | A man talks to a job adviser about his experience. | Ein Mann spricht mit einer Beraterin über Arbeit.
+pre اسمع: ماذا كان يعمل؟ وماذا يحتاج أن يفعل؟ | Listen: what was his job and what does he need to do?
 C: Herr Haddad, erzählen Sie mal. Was haben Sie in Syrien gemacht?
 B: Ich war acht Jahre Lagerist in einer großen Firma. Ich habe auch Gabelstapler gefahren.
 C: Haben Sie einen Gabelstaplerschein?
@@ -39,7 +39,7 @@ B: Ja, und im Herbst mache ich den B1-Kurs.
 C: Sehr gut. Bringen Sie mir bitte nächstes Mal Ihren Lebenslauf mit.
 W der Lagerist | أمين مخزن | warehouse worker
 W der Gabelstapler | الكلارك / الرافعة الشوكية | forklift
-W gelten | يبقى ساري | to be valid
+W gelten | يظل ساريًا | to be valid
 W die Stelle | وظيفة | job opening
 W der Lebenslauf | السيرة الذاتية | CV
 Q Was war Herr Haddad von Beruf? | Lagerist ; Fahrer ; Verkäufer | «Ich war acht Jahre Lagerist …». | «… Lagerist …».
@@ -50,7 +50,7 @@ Q Was soll er beim nächsten Mal mitbringen? | seinen Lebenslauf ; seinen Pass ;
 @h l-a2-flughafen | A2 | durchsage | Am Flughafen
 who N=Durchsage
 sit إعلانات في المطار. | Announcements at the airport. | Durchsagen am Flughafen.
-pre اسمع: البوابة اتغيرت لإيه؟ والرحلة اتأخرت ليه؟ | Listen: which gate is new and why is a flight late?
+pre اسمع: إلى أي بوابة تغيّرت الرحلة؟ ولماذا تأخرت؟ | Listen: which gate is new and why is a flight late?
 N: Achtung, eine Information für Passagiere des Fluges LH vierhundert nach New York: Ihr Flug startet heute nicht von Gate A zwölf, sondern von Gate B sechs.
 N: Das Boarding beginnt um vierzehn Uhr dreißig.
 N: Passagiere des Fluges nach Istanbul: Wegen eines technischen Problems hat Ihr Flug etwa eine Stunde Verspätung. Wir bitten um Ihr Verständnis.
@@ -69,7 +69,7 @@ Q Was soll Frau Petrović machen? | sofort zum Gate C3 kommen ; zur Information 
 @h l-a2-elternabend | A2 | gespraech | Gespräch mit der Lehrerin
 who C=Frau Weber ; D=Herr Rahimi
 sit أب بيكلّم مدرّسة ابنه. | A father talks to his son's teacher. | Ein Vater spricht mit der Lehrerin seines Sohnes.
-pre اسمع: الولد كويس في إيه؟ ومشكلته إيه؟ | Listen: what is the boy good at, and what is his problem?
+pre اسمع: في ماذا الولد جيد؟ وما مشكلته؟ | Listen: what is the boy good at, and what is his problem?
 C: Herr Rahimi, schön, dass Sie da sind. Ich möchte mit Ihnen über Karim sprechen.
 D: Gibt es ein Problem?
 C: Nein, kein großes Problem. Karim ist sehr gut in Mathe und im Sport. Er hilft auch gern anderen Kindern.
@@ -79,7 +79,7 @@ D: Zu Hause sprechen wir meistens Dari. Was kann ich machen?
 C: Lesen Sie jeden Abend zehn Minuten mit ihm. Und die Stadtbibliothek hat tolle Kinderbücher, auch zweisprachig.
 D: Gute Idee. Kann er auch nach der Schule Hilfe bekommen?
 C: Ja, es gibt eine Hausaufgabenhilfe am Dienstag und Donnerstag. Ich gebe Ihnen das Formular.
-W Das freut mich! | ده يفرّحني! | I'm glad!
+W Das freut mich! | هذا يفرحني! | I'm glad!
 W die Hausaufgaben | الواجب | homework
 W vergessen | ينسى | to forget
 W zweisprachig | بلغتين | bilingual
@@ -91,8 +91,8 @@ Q Wann gibt es Hausaufgabenhilfe? | dienstags und donnerstags ; jeden Tag ; mont
 
 @h l-a2-apotheke | A2 | gespraech | In der Apotheke
 who A=Apothekerin ; B=Kunde
-sit راجل بيشتري دوا للبرد. | A man buys medicine for a cold. | Ein Mann kauft Medikamente gegen eine Erkältung.
-pre اسمع: ياخد الدوا إزاي؟ وكام مرة في اليوم؟ | Listen: how and how often should he take the medicine?
+sit رجل يشتري دواءً للبرد. | A man buys medicine for a cold. | Ein Mann kauft Medikamente gegen eine Erkältung.
+pre اسمع: كيف يأخذ الدواء؟ وكم مرة في اليوم؟ | Listen: how and how often should he take the medicine?
 B: Guten Tag. Ich habe eine starke Erkältung. Ich huste viel und meine Nase läuft.
 A: Haben Sie auch Fieber?
 B: Nein, kein Fieber. Aber ich schlafe schlecht wegen des Hustens.
@@ -116,14 +116,14 @@ Q Braucht er ein Rezept? | Nein, beides ist rezeptfrei. ; Ja, für den Hustensaf
 @h l-a2-radio-wetter | A2 | nachrichten | Wetterbericht im Radio
 who N=Sprecher
 sit النشرة الجوية في الراديو. | The weather forecast on the radio. | Der Wetterbericht im Radio.
-pre اسمع: الجو في الشمال والجنوب، وإمتى هيبقى أدفى. | Listen: weather in the north and south, and when it gets warmer.
+pre اسمع: الجو في الشمال والجنوب، ومتى يصبح أدفأ. | Listen: weather in the north and south, and when it gets warmer.
 N: Und jetzt das Wetter für Donnerstag.
 N: Im Norden ist es heute bewölkt und windig. Am Nachmittag regnet es an der Küste. Die Temperaturen liegen bei zwölf Grad.
 N: Im Süden scheint meistens die Sonne. In München wird es bis zu achtzehn Grad warm.
 N: In der Nacht wird es kalt: In den Bergen kann es Frost geben.
 N: Am Wochenende wird es überall wärmer. Am Sonntag erwarten wir bis zu zweiundzwanzig Grad und viel Sonne.
 W bewölkt | مغيّم | cloudy
-W windig | فيه رياح | windy
+W windig | توجد رياح | windy
 W die Küste | الساحل | coast
 W der Frost | صقيع | frost
 W erwarten | يتوقع | to expect
@@ -134,8 +134,8 @@ Q Wann wird es wärmer? | am Wochenende ; morgen ; nächste Woche | «Am Wochene
 
 @h l-a2-umzug | A2 | telefon | Hilfe beim Umzug
 who A=Lena ; D=Murat
-sit لينا بتطلب من صاحبها يساعدها في النقل. | Lena asks a friend to help her move. | Lena bittet einen Freund um Hilfe beim Umzug.
-pre اسمع: النقل إمتى؟ ومورات هيجيب إيه؟ | Listen: when is the move and what will Murat bring?
+sit لينا تطلب من صديقها أن يساعدها في الانتقال. | Lena asks a friend to help her move. | Lena bittet einen Freund um Hilfe beim Umzug.
+pre اسمع: متى الانتقال؟ وماذا سيحضر مورات؟ | Listen: when is the move and what will Murat bring?
 A: Hi Murat, hier ist Lena. Hast du kurz Zeit?
 D: Klar, was gibt's?
 A: Ich ziehe nächsten Samstag um, in die neue Wohnung in der Gartenstraße. Kannst du mir helfen?
@@ -146,7 +146,7 @@ A: Mit dir sind wir vier. Die Waschmaschine ist sehr schwer, und die neue Wohnun
 D: Oh je! Soll ich Werkzeug mitbringen? Ich habe einen guten Akkuschrauber.
 A: Ja, bitte! Wir müssen den Schrank und das Bett abbauen. Und danach lade ich euch zum Essen ein.
 W umziehen | ينقل (سكن) | to move house
-W der Transporter | عربية نقل صغيرة | van
+W der Transporter | سيارة نقل صغيرة | van
 W mieten | يأجّر | to rent
 W das Werkzeug | العدّة | tools
 W abbauen | يفكّ | to dismantle
@@ -157,8 +157,8 @@ Q Was bringt Murat mit? | einen Akkuschrauber ; einen Transporter ; Essen | «Ic
 
 @h l-a2-restaurant | A2 | gespraech | Im Restaurant reklamieren
 who C=Gast ; B=Kellner
-sit ست بتطلب أكل وبتشتكي من حاجة. | A woman orders and makes a complaint. | Eine Frau bestellt und beschwert sich.
-pre اسمع: طلبت إيه؟ وإيه اللي كان غلط؟ | Listen: what did she order and what was wrong?
+sit سيدة تطلب طعامًا وتشتكي من شيء. | A woman orders and makes a complaint. | Eine Frau bestellt und beschwert sich.
+pre اسمع: ماذا طلبت؟ وما الذي كان خطأً؟ | Listen: what did she order and what was wrong?
 B: Guten Abend. Haben Sie schon gewählt?
 C: Ja. Ich nehme die Gemüsesuppe und danach das Hähnchen mit Reis.
 B: Und zu trinken?
@@ -181,8 +181,8 @@ Q Was bekommt sie gratis? | einen Nachtisch ; ein Getränk ; die Suppe | «… b
 
 @h l-a2-fitness | A2 | gespraech | Anmeldung im Fitnessstudio
 who A=Mitarbeiterin ; D=Herr Demir
-sit راجل بيسأل عن الاشتراك في الجيم. | A man asks about a gym membership. | Ein Mann informiert sich im Fitnessstudio.
-pre اسمع: الاشتراك بكام؟ ومدته قد إيه؟ | Listen: how much and for how long?
+sit رجل يسأل عن الاشتراك في الجيم. | A man asks about a gym membership. | Ein Mann informiert sich im Fitnessstudio.
+pre اسمع: كم سعر الاشتراك؟ وما مدته؟ | Listen: how much and for how long?
 D: Hallo, ich interessiere mich für eine Mitgliedschaft. Was kostet das?
 A: Wir haben zwei Angebote. Das Basis-Paket kostet neunundzwanzig Euro im Monat. Damit können Sie alle Geräte benutzen.
 D: Und das zweite?
@@ -205,8 +205,8 @@ Q Was macht Herr Demir zuerst? | ein Probetraining ; einen Vertrag ; einen Kurs 
 
 @h l-a2-reise | A2 | monolog | Mein Urlaub in Österreich
 who C=Julia
-sit يوليا بتحكي عن أجازتها. | Julia talks about her holiday. | Julia erzählt von ihrem Urlaub.
-pre اسمع: راحت فين؟ وإيه اللي ماعجبهاش؟ | Listen: where did she go and what didn't she like?
+sit يوليا تحكي عن إجازتها. | Julia talks about her holiday. | Julia erzählt von ihrem Urlaub.
+pre اسمع: أين ذهبت؟ وما الذي لم يعجبها؟ | Listen: where did she go and what didn't she like?
 C: Letzten Sommer war ich mit meiner Schwester zehn Tage in Österreich.
 C: Zuerst waren wir drei Tage in Wien. Wir haben das Schloss Schönbrunn besichtigt und in einem alten Kaffeehaus Sachertorte gegessen. Die war wirklich lecker!
 C: Dann sind wir mit dem Zug nach Salzburg gefahren. Dort haben wir eine Stadtführung gemacht.
@@ -226,8 +226,8 @@ Q Wann möchte sie wieder hinfahren? | im Winter zum Skifahren ; im Sommer ; nie
 
 @h l-a2-handyvertrag | A2 | gespraech | Einen Handyvertrag abschließen
 who C=Verkäuferin ; B=Kunde
-sit راجل بيعمل خط موبايل جديد. | A man signs up for a mobile phone plan. | Ein Mann schließt einen Handyvertrag ab.
-pre اسمع: كام جيجا؟ وبكام في الشهر؟ | Listen: how many GB and how much per month?
+sit رجل يشترك في خط هاتف جديد. | A man signs up for a mobile phone plan. | Ein Mann schließt einen Handyvertrag ab.
+pre اسمع: كم جيجا؟ وكم السعر في الشهر؟ | Listen: how many GB and how much per month?
 B: Guten Tag. Ich brauche einen neuen Handyvertrag.
 C: Gern. Wie viel Internet brauchen Sie im Monat?
 B: Ich schaue viele Videos. Vielleicht zwanzig Gigabyte?
@@ -250,8 +250,8 @@ Q Was braucht die Verkäuferin noch? | Ausweis und Bankverbindung ; ein Foto ; s
 
 @h l-a2-erstehilfe | A2 | gespraech | Unfall auf dem Spielplatz
 who A=Mutter ; D=Notruf
-sit أم بتتصل بالإسعاف عشان ابنها وقع. | A mother calls the emergency number after her son falls. | Eine Mutter ruft den Notruf an.
-pre اسمع: إيه اللي حصل؟ والعنوان فين؟ | Listen: what happened and where?
+sit أم تتصل بالإسعاف لأن ابنها وقع. | A mother calls the emergency number after her son falls. | Eine Mutter ruft den Notruf an.
+pre اسمع: ماذا حدث؟ وما العنوان؟ | Listen: what happened and where?
 D: Notruf, Feuerwehr und Rettungsdienst. Wo ist der Notfallort?
 A: Auf dem Spielplatz im Stadtpark, an der Lindenallee. Mein Sohn ist vom Klettergerüst gefallen!
 D: Wie alt ist Ihr Sohn?
@@ -274,8 +274,8 @@ Q Wann kommt der Rettungswagen? | in etwa acht Minuten ; in zwanzig Minuten ; so
 
 @h l-a2-praktikum | A2 | interview | Ein Praktikum im Kindergarten
 who A=Reporterin ; D=Ahmad
-sit حوار مع شاب بيعمل تدريب في حضانة. | An interview with a young man doing an internship at a nursery. | Ein Interview mit einem Praktikanten im Kindergarten.
-pre اسمع: ليه اختار الشغلانة دي؟ وإيه الصعب فيها؟ | Listen: why did he choose this and what is hard?
+sit حوار مع شاب يتدرّب في حضانة. | An interview with a young man doing an internship at a nursery. | Ein Interview mit einem Praktikanten im Kindergarten.
+pre اسمع: لماذا اختار هذه المهنة؟ وما الصعب فيها؟ | Listen: why did he choose this and what is hard?
 A: Ahmad, du machst ein Praktikum im Kindergarten. Wie lange schon?
 D: Seit sechs Wochen. Das Praktikum dauert drei Monate.
 A: Warum möchtest du Erzieher werden?
@@ -298,7 +298,7 @@ Q Was macht er im September? | Er beginnt die Ausbildung. ; Er macht Urlaub. ; E
 
 @h l-a2-kurswahl | A2 | gespraech | Welcher Kurs passt?
 who C=Beraterin ; B=Herr Tran
-sit راجل بيختار كورس في المدرسة الشعبية. | A man chooses a course at the adult education centre. | Ein Mann wählt einen Kurs an der Volkshochschule.
+sit رجل يختار كورسًا في المدرسة الشعبية. | A man chooses a course at the adult education centre. | Ein Mann wählt einen Kurs an der Volkshochschule.
 pre اسمع: اختار أنهي كورس؟ وليه؟ | Listen: which course does he choose and why?
 B: Guten Tag. Ich möchte einen Computerkurs machen. Was haben Sie?
 C: Wir haben einen Abendkurs, dienstags und donnerstags von achtzehn bis zwanzig Uhr. Und einen Kurs am Samstagvormittag.
@@ -310,8 +310,8 @@ B: Was kostet der Kurs?
 C: Hundertzwanzig Euro. Mit dem Bildungsgutschein ist er aber kostenlos.
 B: Ich habe einen Gutschein vom Jobcenter. Super!
 W der Abendkurs | كورس مسائي | evening class
-W der Schichtdienst | شغل بالورديات | shift work
-W der Termin | جلسة / ميعاد | session
+W der Schichtdienst | عمل بالورديات | shift work
+W der Termin | جلسة / موعد | session
 W die Bewerbung | طلب التقديم | application
 W der Bildungsgutschein | كوبون تعليم | education voucher
 Q Warum passt der Abendkurs nicht? | Er hat manchmal abends Schicht. ; Er ist zu teuer. ; Er ist zu kurz. | «Manchmal habe ich abends Schicht». | Evening shifts.
@@ -321,8 +321,8 @@ Q Was muss Herr Tran bezahlen? | nichts ; 120 Euro ; 12 Euro | «Mit dem Bildung
 
 @h l-a2-paket | A2 | telefon | Ein Paket ist nicht angekommen
 who A=Kundenservice ; D=Herr Yilmaz
-sit راجل بيشتكي إن الطرد ماوصلش. | A man complains that his parcel hasn't arrived. | Ein Kunde hat sein Paket nicht bekommen.
-pre اسمع: الطرد فين؟ ويقدر ياخده إمتى؟ | Listen: where is the parcel and when can he collect it?
+sit رجل يشتكي أن الطرد لم يصل. | A man complains that his parcel hasn't arrived. | Ein Kunde hat sein Paket nicht bekommen.
+pre اسمع: أين الطرد؟ ومتى يستطيع أن يأخذه؟ | Listen: where is the parcel and when can he collect it?
 A: Kundenservice, mein Name ist Berger. Wie kann ich Ihnen helfen?
 D: Guten Tag, Yilmaz. Ich warte auf ein Paket. Laut App ist es zugestellt, aber ich habe nichts bekommen.
 A: Können Sie mir die Sendungsnummer sagen?
@@ -334,7 +334,7 @@ D: Was muss ich mitbringen?
 A: Ihren Ausweis. Die Filiale hat bis achtzehn Uhr geöffnet.
 W zustellen | يوصّل (بريد) | to deliver
 W die Sendungsnummer | رقم الشحنة | tracking number
-W antreffen | يلاقي حد موجود | to find someone in
+W antreffen | يجد شخصًا موجودًا | to find someone in
 W die Filiale | الفرع | branch
 W weitergeben | يبلّغ | to pass on
 Q Was ist das Problem? | Er hat das Paket nicht bekommen. ; Das Paket ist kaputt. ; Er hat das falsche Paket. | «… ich habe nichts bekommen». | Not received.
@@ -344,8 +344,8 @@ Q Was braucht er zum Abholen? | seinen Ausweis ; die App ; eine Rechnung | «Ihr
 
 @h l-a2-nachbarschaft | A2 | gespraech | Lärm im Haus
 who C=Frau Schulz ; B=Herr Bakr
-sit جارة بتشتكي من الدوشة. | A neighbour complains about noise. | Eine Nachbarin beschwert sich über Lärm.
-pre اسمع: الدوشة إمتى؟ واتفقوا على إيه؟ | Listen: when is the noise and what do they agree?
+sit جارة تشتكي من الضوضاء. | A neighbour complains about noise. | Eine Nachbarin beschwert sich über Lärm.
+pre اسمع: متى الضوضاء؟ وعلى ماذا اتفقا؟ | Listen: when is the noise and what do they agree?
 C: Guten Abend, Herr Bakr. Entschuldigen Sie, ich wohne unter Ihnen. Darf ich kurz etwas sagen?
 B: Natürlich, Frau Schulz. Was ist los?
 C: Gestern Abend war es sehr laut bei Ihnen, bis Mitternacht. Ich muss um fünf Uhr aufstehen.
@@ -354,10 +354,10 @@ C: Ich verstehe. Aber die Kinder laufen auch oft spät abends durch die Wohnung.
 B: Ja, das stimmt. Wir legen einen Teppich ins Kinderzimmer. Und um einundzwanzig Uhr ist Schluss mit Spielen.
 C: Das ist sehr nett. Danke für Ihr Verständnis.
 B: Und wenn wir wieder feiern, sage ich Ihnen vorher Bescheid.
-W Was ist los? | فيه إيه؟ | What's the matter?
+W Was ist los? | ما الأمر؟ | What's the matter?
 W laut | عالي / دوشة | loud
 W der Teppich | السجادة | carpet
-W Schluss mit … | خلاص كفاية … | an end to …
+W Schluss mit … | هذا يكفي … | an end to …
 W Bescheid sagen | يبلّغ / يقول | to let someone know
 Q Warum war es gestern laut? | Der Sohn hatte Geburtstag. ; Herr Bakr ist umgezogen. ; Die Kinder hatten Ferien. | «Gestern war der Geburtstag von meinem Sohn». | Son's birthday.
 Q Wann muss Frau Schulz aufstehen? | um fünf Uhr ; um sechs Uhr ; um Mitternacht | «Ich muss um fünf Uhr aufstehen». | 5 am.
@@ -366,8 +366,8 @@ Q Was macht Herr Bakr vor der nächsten Feier? | Er sagt vorher Bescheid. ; Er l
 
 @h l-a2-podcast-essen | A2 | monolog | Essen in meiner Familie
 who D=Marco
-sit ماركو بيحكي عن الأكل في عيلته. | Marco talks about food in his family. | Marco erzählt über das Essen in seiner Familie.
-pre اسمع: مين بيطبخ؟ وبيعملوا إيه يوم الأحد؟ | Listen: who cooks and what happens on Sundays?
+sit ماركو يحكي عن الأكل في عائلته. | Marco talks about food in his family. | Marco erzählt über das Essen in seiner Familie.
+pre اسمع: من يطبخ؟ وماذا يفعلون يوم الأحد؟ | Listen: who cooks and what happens on Sundays?
 D: Bei uns zu Hause ist Essen sehr wichtig. Meine Mutter ist Italienerin, mein Vater ist Deutscher.
 D: Unter der Woche kocht meistens mein Vater, weil er früher nach Hause kommt. Er kocht einfach: Nudeln, Kartoffeln, Gemüse.
 D: Aber am Sonntag kocht meine Mutter, und dann kommt die ganze Familie: meine Großeltern, meine Tante und meine Cousins.
@@ -377,7 +377,7 @@ D: Was ich nicht mag? Sauerkraut. Das isst nur mein Vater gern.
 W unter der Woche | خلال أيام الأسبوع | during the week
 W meistens | غالبًا | mostly
 W die Großeltern | الجد والجدة | grandparents
-W die Spezialität | الأكلة اللي بيتقنها | speciality
+W die Spezialität | الأكلة التي يتقنها | speciality
 W das Sauerkraut | كرنب مخلل | sauerkraut
 Q Wer kocht unter der Woche? | der Vater ; die Mutter ; Marco | «Unter der Woche kocht meistens mein Vater». | The father.
 Q Warum kocht der Vater unter der Woche? | Er kommt früher nach Hause. ; Er kocht besser. ; Die Mutter mag nicht kochen. | «… weil er früher nach Hause kommt». | He gets home earlier.

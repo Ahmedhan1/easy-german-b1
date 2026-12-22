@@ -2,8 +2,8 @@
 
 @h l-a1-friseur | A1 | telefon | Ein Termin beim Friseur
 who A=Friseurin ; B=Herr Nowak
-sit راجل بيتصل بالكوافير عشان ياخد ميعاد. | A man phones the hairdresser for an appointment. | Ein Mann ruft beim Friseur an und möchte einen Termin.
-pre اسمع: إمتى الميعاد؟ واليوم إيه؟ | Listen for: which day and what time?
+sit رجل يتصل بالكوافير ليأخذ موعدًا. | A man phones the hairdresser for an appointment. | Ein Mann ruft beim Friseur an und möchte einen Termin.
+pre اسمع: متى الموعد؟ وفي أي يوم؟ | Listen for: which day and what time?
 A: Salon Schick, guten Tag. Was kann ich für Sie tun?
 B: Guten Tag, hier ist Nowak. Ich möchte einen Termin zum Haareschneiden.
 A: Gern. Wann möchten Sie kommen?
@@ -14,10 +14,10 @@ A: Wie ist Ihr Name, bitte?
 B: Nowak. N, O, W, A, K.
 A: Danke, Herr Nowak. Also Freitag, zehn Uhr. Bis dann!
 B: Danke, auf Wiederhören!
-W einen Termin machen | ياخد ميعاد | to make an appointment
+W einen Termin machen | يأخذ موعدًا | to make an appointment
 W Haare schneiden | يقص الشعر | to cut hair
-W Geht es am …? | ينفع يوم …؟ | Is … possible?
-W noch frei | لسه فاضي | still free
+W Geht es am …? | هل يناسب يوم …؟ | Is … possible?
+W noch frei | ما زال متاحًا | still free
 W Auf Wiederhören! | مع السلامة (في التليفون) | Goodbye (on the phone)
 Q Wann hat Herr Nowak den Termin? | am Freitag um zehn Uhr ; am Donnerstag um zehn Uhr ; am Freitag um zwei Uhr | «am Freitag um zehn Uhr ist noch frei». | «am Freitag um zehn Uhr ist noch frei».
 Q Warum geht es nicht am Donnerstag? | Am Donnerstag ist alles voll. ; Der Salon ist zu. ; Herr Nowak arbeitet. | «Am Donnerstag ist alles voll». | «Am Donnerstag ist alles voll».
@@ -27,7 +27,7 @@ Q Wie schreibt man den Namen? | N-O-W-A-K ; N-O-V-A-K ; N-O-W-A-C | قال ال�
 @h l-a1-supermarkt | A1 | durchsage | Durchsage im Supermarkt
 who N=Durchsage
 sit إعلان في سوبر ماركت عن العروض. | An announcement in a supermarket about special offers. | Eine Durchsage im Supermarkt über Angebote.
-pre اسمع: الحاجات اللي عليها عرض وأسعارها. | Listen for the products on offer and their prices.
+pre اسمع: الأشياء التي عليها عرض وأسعارها. | Listen for the products on offer and their prices.
 N: Liebe Kundinnen und Kunden, herzlich willkommen bei Frischmarkt!
 N: Heute haben wir tolle Angebote für Sie.
 N: Ein Kilo Äpfel kostet heute nur ein Euro neunundneunzig.
@@ -47,8 +47,8 @@ Q Wo gibt es Gouda? | an der Käsetheke ; an der Kasse ; beim Obst | «… an de
 
 @h l-a1-markt | A1 | gespraech | Auf dem Wochenmarkt
 who C=Verkäuferin ; D=Kunde
-sit راجل بيشتري خضار وفاكهة من السوق. | A man buys fruit and vegetables at the market. | Ein Mann kauft Obst und Gemüse auf dem Markt.
-pre اسمع: اشترى إيه؟ ودفع كام؟ | Listen: what does he buy and how much does he pay?
+sit رجل يشتري خضارًا وفاكهة من السوق. | A man buys fruit and vegetables at the market. | Ein Mann kauft Obst und Gemüse auf dem Markt.
+pre اسمع: ماذا اشترى؟ وكم دفع؟ | Listen: what does he buy and how much does he pay?
 C: Guten Morgen! Was darf es sein?
 D: Guten Morgen. Ich hätte gern ein Kilo Tomaten.
 C: Ein Kilo Tomaten, bitte schön. Noch etwas?
@@ -60,9 +60,9 @@ D: Schade. Was macht das zusammen?
 C: Die Tomaten kosten zwei fünfzig, die Erdbeeren drei Euro. Das macht fünf Euro fünfzig.
 D: Hier sind zehn Euro.
 C: Und vier Euro fünfzig zurück. Schönen Tag noch!
-W Was darf es sein? | تحت أمرك، عايز إيه؟ | What can I get you?
-W Ich hätte gern … | لو سمحت عايز … | I would like …
-W Noch etwas? | حاجة تانية؟ | Anything else?
+W Was darf es sein? | تفضل، ماذا تريد؟ | What can I get you?
+W Ich hätte gern … | من فضلك أريد … | I would like …
+W Noch etwas? | هل تريد شيئًا آخر؟ | Anything else?
 W die Schale | علبة / سبت صغير | punnet, tray
 W … ist aus | … خلص | … is sold out
 Q Wie viele Tomaten kauft der Mann? | ein Kilo ; zwei Kilo ; ein halbes Kilo | «Ich hätte gern ein Kilo Tomaten». | «… ein Kilo Tomaten».
@@ -72,8 +72,8 @@ Q Wie viel Geld bekommt er zurück? | 4,50 Euro ; 5,50 Euro ; 5,00 Euro | «Und 
 
 @h l-a1-kennenlernen | A1 | gespraech | Neu im Kurs
 who C=Sofia ; D=Amir
-sit اتنين بيتعرفوا على بعض في أول يوم في الكورس. | Two people meet on the first day of the course. | Zwei Personen lernen sich am ersten Kurstag kennen.
-pre اسمع: هما منين؟ وبيشتغلوا إيه؟ | Listen: where are they from and what do they do?
+sit اثنان يتعرفان على بعضهما في أول يوم في الكورس. | Two people meet on the first day of the course. | Zwei Personen lernen sich am ersten Kurstag kennen.
+pre اسمع: من أين هما؟ وماذا يعملان؟ | Listen: where are they from and what do they do?
 D: Hallo! Ist der Platz hier noch frei?
 C: Ja, klar. Setz dich! Ich bin Sofia.
 D: Freut mich. Ich heiße Amir. Woher kommst du, Sofia?
@@ -84,10 +84,10 @@ D: Ich bin Elektriker. Und du?
 C: Ich bin Köchin. Ich arbeite in einem Restaurant am Bahnhof.
 D: Oh, super! Ich esse gern italienisch.
 C: Dann komm doch mal vorbei! Die Pizza ist sehr gut.
-W Ist der Platz frei? | الكرسي ده فاضي؟ | Is this seat free?
-W Freut mich. | اتشرفت. | Nice to meet you.
-W Woher kommst du? | انت منين؟ | Where are you from?
-W Was machst du beruflich? | بتشتغل إيه؟ | What do you do for a living?
+W Ist der Platz frei? | هل هذا المقعد خالٍ؟ | Is this seat free?
+W Freut mich. | تشرفت بمعرفتك. | Nice to meet you.
+W Woher kommst du? | من أين أنت؟ | Where are you from?
+W Was machst du beruflich? | ماذا تعمل؟ | What do you do for a living?
 W vorbeikommen | يعدّي / ييجي زيارة | to drop by
 Q Woher kommt Sofia? | aus Italien ; aus dem Irak ; aus Spanien | «Ich komme aus Italien, aus Neapel». | «… aus Italien …».
 Q Wie lange wohnt Amir schon in Mannheim? | ein Jahr ; drei Monate ; drei Jahre | «… ich wohne schon ein Jahr hier in Mannheim». | «… schon ein Jahr …».
@@ -96,8 +96,8 @@ Q Wo arbeitet Sofia? | in einem Restaurant am Bahnhof ; in einer Schule ; in ein
 
 @h l-a1-praxis | A1 | telefon | Anruf in der Arztpraxis
 who A=Arzthelferin ; D=Herr Ali
-sit راجل عيان بيتصل بالعيادة. | A sick man calls the doctor's surgery. | Ein kranker Mann ruft in der Arztpraxis an.
-pre اسمع: عنده إيه؟ وإمتى يروح؟ | Listen: what's wrong with him and when should he come?
+sit رجل مريض يتصل بالعيادة. | A sick man calls the doctor's surgery. | Ein kranker Mann ruft in der Arztpraxis an.
+pre اسمع: ماذا عنده؟ ومتى يذهب؟ | Listen: what's wrong with him and when should he come?
 A: Praxis Doktor Meier, Schmidt am Apparat. Guten Morgen.
 D: Guten Morgen. Mein Name ist Ali. Ich bin krank und brauche einen Termin.
 A: Was haben Sie denn?
@@ -110,8 +110,8 @@ A: Bringen Sie bitte Ihre Versichertenkarte mit. Sind Sie schon Patient bei uns?
 D: Nein, ich bin zum ersten Mal da.
 A: Dann kommen Sie bitte zehn Minuten früher. Sie müssen ein Formular ausfüllen.
 D: Gut, mache ich. Vielen Dank!
-W am Apparat | معاك (في التليفون) | speaking (on the phone)
-W Mir ist schlecht. | حاسس إني هرجّع / تعبان. | I feel sick.
+W am Apparat | معك (بالهاتف) | speaking (on the phone)
+W Mir ist schlecht. | أشعر بالغثيان / لست بخير. | I feel sick.
 W Was haben Sie denn? | مالك؟ | What's the matter?
 W zum ersten Mal | أول مرة | for the first time
 W ein Formular ausfüllen | يملا استمارة | to fill in a form
@@ -122,16 +122,16 @@ Q Wie viel Fieber hat er? | 38 Grad ; 39 Grad ; kein Fieber | «Achtunddreißig 
 
 @h l-a1-bahnhof | A1 | durchsage | Am Bahnhof
 who N=Durchsage
-sit إعلانات في محطة القطر. | Announcements at the railway station. | Durchsagen am Bahnhof.
-pre اسمع: رصيف كام؟ والقطر متأخر قد إيه؟ | Listen: which platform and how late is the train?
+sit إعلانات في محطة القطار. | Announcements at the railway station. | Durchsagen am Bahnhof.
+pre اسمع: أي رصيف؟ وكم تأخر القطار؟ | Listen: which platform and how late is the train?
 N: Gleis vier, bitte Vorsicht bei der Einfahrt. Der Regionalexpress nach Köln fährt ein.
 N: Information zu Gleis zwei: Der Zug nach Frankfurt hat heute zwanzig Minuten Verspätung.
 N: Der Intercity nach Hamburg fährt heute nicht von Gleis sieben, sondern von Gleis acht.
 N: Bitte nicht rauchen auf dem Bahnsteig. Vielen Dank.
 W das Gleis | الرصيف | platform, track
-W die Einfahrt | دخول القطر | arrival (of a train)
+W die Einfahrt | وصول القطار | arrival (of a train)
 W die Verspätung | تأخير | delay
-W nicht …, sondern … | مش …، لكن … | not … but …
+W nicht …, sondern … | ليس …، بل … | not … but …
 W der Bahnsteig | رصيف المحطة | platform
 Q Von welchem Gleis fährt der Zug nach Köln? | Gleis 4 ; Gleis 2 ; Gleis 8 | «Gleis vier … nach Köln». | «Gleis vier …».
 Q Wie viel Verspätung hat der Zug nach Frankfurt? | 20 Minuten ; 10 Minuten ; 2 Minuten | «… zwanzig Minuten Verspätung». | «… zwanzig Minuten …».
@@ -140,8 +140,8 @@ Q Was darf man auf dem Bahnsteig nicht? | rauchen ; essen ; telefonieren | «Bit
 
 @h l-a1-hotel | A1 | gespraech | Im Hotel
 who C=Rezeptionistin ; B=Gast
-sit راجل بيعمل تشيك إن في فندق. | A man checks in at a hotel. | Ein Gast kommt im Hotel an.
-pre اسمع: رقم الأوضة كام؟ والفطار إمتى؟ | Listen: room number and breakfast time.
+sit رجل يعمل تشيك إن في فندق. | A man checks in at a hotel. | Ein Gast kommt im Hotel an.
+pre اسمع: ما رقم الغرفة؟ ومتى الفطور؟ | Listen: room number and breakfast time.
 C: Guten Abend! Willkommen im Hotel Lindenhof.
 B: Guten Abend. Ich habe ein Zimmer reserviert. Mein Name ist Hassan.
 C: Einen Moment, bitte … Ja, Herr Hassan, ein Einzelzimmer für zwei Nächte.
@@ -152,10 +152,10 @@ C: Ja, der Aufzug ist dort links.
 B: Und wann gibt es Frühstück?
 C: Von sieben bis zehn Uhr im Restaurant im Erdgeschoss.
 B: Super, danke schön!
-W ein Zimmer reservieren | يحجز أوضة | to book a room
-W das Einzelzimmer | أوضة فردي | single room
+W ein Zimmer reservieren | يحجز غرفة | to book a room
+W das Einzelzimmer | غرفة فردية | single room
 W der Schlüssel | المفتاح | key
-W der Aufzug | الأسانسير | lift
+W der Aufzug | المصعد | lift
 W das Erdgeschoss | الدور الأرضي | ground floor
 Q Wie lange bleibt Herr Hassan? | zwei Nächte ; eine Nacht ; eine Woche | «… ein Einzelzimmer für zwei Nächte». | «… für zwei Nächte».
 Q Welche Zimmernummer hat er? | 312 ; 213 ; 302 | «… Zimmer dreihundertzwölf …». | «… dreihundertzwölf …».
@@ -164,8 +164,8 @@ Q Wann gibt es Frühstück? | von 7 bis 10 Uhr ; von 6 bis 9 Uhr ; von 8 bis 11 
 
 @h l-a1-besichtigung | A1 | gespraech | Eine Wohnung ansehen
 who A=Vermieterin ; D=Herr Barzani
-sit راجل بيتفرّج على شقة للإيجار. | A man looks at a flat to rent. | Ein Mann sieht eine Wohnung an.
-pre اسمع: الشقة فيها كام أوضة؟ والإيجار كام؟ | Listen: how many rooms and how much is the rent?
+sit رجل يرى شقة للإيجار. | A man looks at a flat to rent. | Ein Mann sieht eine Wohnung an.
+pre اسمع: كم غرفة في الشقة؟ وكم الإيجار؟ | Listen: how many rooms and how much is the rent?
 A: Hallo, Herr Barzani! Kommen Sie herein. Das ist die Wohnung.
 D: Oh, sie ist schön hell. Wie groß ist sie?
 A: Fünfzig Quadratmeter. Hier ist das Wohnzimmer, und dort ist das Schlafzimmer.
@@ -177,7 +177,7 @@ D: Und wie hoch ist die Miete?
 A: Die Miete ist sechshundert Euro warm, also mit Heizung und Wasser.
 D: Das ist gut. Wann ist die Wohnung frei?
 A: Ab ersten März.
-W Kommen Sie herein. | اتفضل ادخل. | Come in.
+W Kommen Sie herein. | تفضل بالدخول. | Come in.
 W hell | منوّر | bright
 W der Herd | البوتاجاز | cooker
 W die Miete warm | الإيجار شامل التدفئة | rent incl. heating
@@ -189,8 +189,8 @@ Q Ab wann ist die Wohnung frei? | ab 1. März ; ab 1. Mai ; ab sofort | «Ab ers
 
 @h l-a1-meintag | A1 | monolog | Mein Tag
 who C=Anna
-sit أنّا بتحكي عن يومها. | Anna talks about her day. | Anna erzählt von ihrem Tag.
-pre اسمع: بتصحى إمتى؟ وبتعمل إيه بليل؟ | Listen: when does she get up and what does she do in the evening?
+sit أنّا تحكي عن يومها. | Anna talks about her day. | Anna erzählt von ihrem Tag.
+pre اسمع: متى تستيقظ؟ وماذا تفعل مساءً؟ | Listen: when does she get up and what does she do in the evening?
 C: Hallo, ich bin Anna. Ich bin Studentin in Hamburg.
 C: Ich stehe jeden Tag um halb sieben auf. Dann dusche ich und frühstücke. Ich esse Müsli und trinke einen Kaffee.
 C: Um acht Uhr fahre ich mit dem Fahrrad zur Uni. Meine Vorlesungen sind von neun bis eins.
@@ -210,8 +210,8 @@ Q Wo arbeitet Anna am Nachmittag? | in einer Buchhandlung ; in einem Café ; in 
 
 @h l-a1-kleidung | A1 | gespraech | Im Kleidungsgeschäft
 who A=Verkäuferin ; C=Kundin
-sit ست بتشتري بنطلون. | A woman buys a pair of trousers. | Eine Frau kauft eine Hose.
-pre اسمع: مقاسها كام؟ واللون إيه؟ | Listen: what size and which colour?
+sit سيدة تشتري بنطلونًا. | A woman buys a pair of trousers. | Eine Frau kauft eine Hose.
+pre اسمع: ما المقاس؟ وما اللون؟ | Listen: what size and which colour?
 A: Kann ich Ihnen helfen?
 C: Ja, bitte. Ich suche eine Hose für die Arbeit.
 A: Welche Größe haben Sie?
@@ -235,8 +235,8 @@ Q Welche Hose kauft sie? | die blaue in Kurzgröße ; die schwarze in Kurzgröß
 
 @h l-a1-pizza | A1 | telefon | Pizza bestellen
 who D=Pizzeria ; A=Frau Klein
-sit ست بتطلب أكل في التليفون. | A woman orders food by phone. | Eine Frau bestellt Essen am Telefon.
-pre اسمع: طلبت إيه؟ والأوردر هيوصل إمتى؟ | Listen: what does she order and when will it arrive?
+sit سيدة تطلب طعامًا بالهاتف. | A woman orders food by phone. | Eine Frau bestellt Essen am Telefon.
+pre اسمع: ماذا طلبت؟ ومتى يصل الطلب؟ | Listen: what does she order and when will it arrive?
 D: Pizzeria Roma, guten Abend!
 A: Guten Abend. Ich möchte etwas bestellen.
 D: Gern. Was möchten Sie?
@@ -249,7 +249,7 @@ D: Danke. Das macht zusammen dreiundzwanzig Euro. Die Pizza kommt in vierzig Min
 A: Kann ich mit Karte zahlen?
 D: Ja, der Fahrer hat ein Kartengerät.
 A: Prima, danke!
-W etwas bestellen | يطلب حاجة | to order something
+W etwas bestellen | يطلب شيئًا | to order something
 W der Thunfisch | تونة | tuna
 W die Adresse | العنوان | address
 W der Fahrer | السوّاق / الدليفري | driver
@@ -261,8 +261,8 @@ Q Wie bezahlt sie? | mit Karte ; bar ; online | «Kann ich mit Karte zahlen? –
 
 @h l-a1-bus | A1 | gespraech | An der Bushaltestelle
 who C=Frau ; B=Mann
-sit ست بتسأل راجل على الأتوبيس. | A woman asks a man about the bus. | Eine Frau fragt einen Mann nach dem Bus.
-pre اسمع: الأتوبيس الجاي إمتى؟ ورقمه كام؟ | Listen: when is the next bus and which number?
+sit سيدة تسأل رجلًا عن الباص. | A woman asks a man about the bus. | Eine Frau fragt einen Mann nach dem Bus.
+pre اسمع: متى الحافلة القادمة؟ وما رقمها؟ | Listen: when is the next bus and which number?
 C: Entschuldigung, fährt der Bus hier zum Krankenhaus?
 B: Ja, die Linie zwölf fährt zum Krankenhaus.
 C: Wann kommt der nächste Bus?
@@ -285,7 +285,7 @@ Q Wo kann sie eine Fahrkarte kaufen? | beim Fahrer oder mit der App ; am Kiosk ;
 
 @h l-a1-amt | A1 | gespraech | Beim Bürgeramt
 who A=Beamtin ; D=Herr Okafor
-sit راجل بيسجّل عنوانه في البلدية. | A man registers his address at the citizens' office. | Ein Mann meldet sich beim Bürgeramt an.
+sit رجل يسجّل عنوانه في البلدية. | A man registers his address at the citizens' office. | Ein Mann meldet sich beim Bürgeramt an.
 pre اسمع: الأوراق المطلوبة، وتاريخ ميلاده. | Listen for the documents and his date of birth.
 A: Guten Tag. Sie möchten sich anmelden?
 D: Ja, ich habe eine neue Wohnung.
@@ -302,7 +302,7 @@ D: Nein, ledig.
 A: Gut. Hier ist Ihre Meldebestätigung. Bitte gut aufheben!
 W sich anmelden | يسجّل عنوانه | to register
 W die Wohnungsgeberbestätigung | ورقة من صاحب الشقة | landlord's confirmation
-W der Familienname / der Vorname | اسم العيلة / الاسم الأول | surname / first name
+W der Familienname / der Vorname | اسم العائلة / الاسم الأول | surname / first name
 W das Geburtsdatum | تاريخ الميلاد | date of birth
 W ledig | أعزب | single
 Q Warum ist Herr Okafor beim Amt? | Er hat eine neue Wohnung. ; Er braucht einen Pass. ; Er heiratet. | «Ja, ich habe eine neue Wohnung». | He has a new flat.
@@ -312,8 +312,8 @@ Q Was bekommt er am Ende? | eine Meldebestätigung ; einen Pass ; einen Schlüss
 
 @h l-a1-hobbys | A1 | gespraech | Was machst du gern?
 who A=Lisa ; B=Jonas
-sit اتنين أصحاب بيتكلموا عن هواياتهم. | Two friends talk about their hobbies. | Zwei Freunde sprechen über ihre Hobbys.
-pre اسمع: إيه هوايات كل واحد؟ | Listen: what are their hobbies?
+sit صديقان يتكلمان عن هواياتهما. | Two friends talk about their hobbies. | Zwei Freunde sprechen über ihre Hobbys.
+pre اسمع: ما هوايات كل واحد؟ | Listen: what are their hobbies?
 A: Jonas, was machst du gern in deiner Freizeit?
 B: Ich spiele gern Basketball. Zweimal pro Woche trainiere ich im Verein.
 A: Cool! Ich spiele kein Basketball. Ich lese gern und ich male.
@@ -325,7 +325,7 @@ B: Am liebsten Curry. Mein Vater kommt aus Indien.
 A: Lecker! Kochst du mal für mich?
 B: Klar! Komm am Samstag. Dann kochen wir zusammen.
 W in der Freizeit | في وقت الفراغ | in one's free time
-W gern / am liebsten | بحب / أكتر حاجة بحبها | like / like most
+W gern / am liebsten | أحب / أكثر شيء أحبه | like / like most
 W malen | يرسم | to paint
 W meistens | غالبًا | mostly
 W Klar! | أكيد! | Sure!
@@ -337,7 +337,7 @@ Q Was kocht Jonas am liebsten? | Curry ; Pizza ; Suppe | «Am liebsten Curry». 
 @h l-a1-mailbox | A1 | monolog | Eine Nachricht auf der Mailbox
 who B=Tim
 sit رسالة صوتية على الموبايل. | A voicemail message. | Eine Nachricht auf der Mailbox.
-pre اسمع: تيم عايز إيه؟ وهيتقابلوا فين؟ | Listen: what does Tim want and where will they meet?
+pre اسمع: ماذا يريد تيم؟ وأين يتقابلان؟ | Listen: what does Tim want and where will they meet?
 B: Hallo Mia, hier ist Tim. Es ist Freitag, halb fünf.
 B: Hast du morgen Zeit? Ich möchte ins Kino gehen. Der neue Film mit Tom Hanks läuft um acht Uhr.
 B: Wir können vorher etwas essen. Treffen wir uns um sieben am Marktplatz, vor dem Café Zentral?
@@ -355,8 +355,8 @@ Q Was soll Mia machen? | zurückrufen oder eine Nachricht schreiben ; Tickets ka
 
 @h l-a1-baeckerei | A1 | gespraech | In der Bäckerei
 who C=Verkäuferin ; B=Kunde
-sit راجل بيشتري عيش وكيك من المخبز. | A man buys bread and cake at the bakery. | Ein Mann kauft in der Bäckerei ein.
-pre اسمع: اشترى كام بريتشن؟ | Listen: how many rolls does he buy?
+sit رجل يشتري خبزًا وكعكًا من المخبز. | A man buys bread and cake at the bakery. | Ein Mann kauft in der Bäckerei ein.
+pre اسمع: كم قطعة Brötchen اشترى؟ | Listen: how many rolls does he buy?
 C: Guten Morgen! Was bekommen Sie?
 B: Guten Morgen. Sechs Brötchen, bitte.
 C: Normale Brötchen oder Vollkornbrötchen?
@@ -368,9 +368,9 @@ B: Ja, bitte. Und zwei Stück Käsekuchen.
 C: Zum Mitnehmen?
 B: Ja, zum Mitnehmen.
 C: Das macht elf Euro zehn, bitte.
-W Was bekommen Sie? | تحب تاخد إيه؟ | What would you like?
+W Was bekommen Sie? | ماذا تحب أن تأخذ؟ | What would you like?
 W das Vollkornbrötchen | عيش فينو قمح كامل | wholemeal roll
-W Sonst noch etwas? | حاجة تانية؟ | Anything else?
+W Sonst noch etwas? | هل تريد شيئًا آخر؟ | Anything else?
 W geschnitten | متقطّع | sliced
 W zum Mitnehmen | تيك أواي | to take away
 Q Wie viele Brötchen kauft der Mann? | sechs ; drei ; zwei | «Sechs Brötchen, bitte». | «Sechs Brötchen …».
@@ -380,8 +380,8 @@ Q Wie viel bezahlt er? | 11,10 Euro ; 10,11 Euro ; 11,00 Euro | «Das macht elf 
 
 @h l-a1-wochenende | A1 | gespraech | Pläne für das Wochenende
 who A=Sara ; D=Yusuf
-sit اتنين بيخططوا للويك إند حسب الجو. | Two friends plan the weekend around the weather. | Zwei Freunde planen das Wochenende.
-pre اسمع: الجو هيبقى عامل إزاي؟ وهيعملوا إيه؟ | Listen: what's the weather going to be and what will they do?
+sit اثنان يخططان لعطلة نهاية الأسبوع حسب الجو. | Two friends plan the weekend around the weather. | Zwei Freunde planen das Wochenende.
+pre اسمع: كيف سيكون الجو؟ وماذا سيفعلان؟ | Listen: what's the weather going to be and what will they do?
 A: Yusuf, was machst du am Wochenende?
 D: Ich weiß noch nicht. Wie wird das Wetter?
 A: Am Samstag regnet es, aber am Sonntag scheint die Sonne. Es wird warm, fünfundzwanzig Grad.
@@ -392,11 +392,11 @@ A: Okay. Ich bringe am Sonntag Salat und Brot mit.
 D: Und ich kaufe Würstchen und Gemüse für den Grill.
 A: Super. Wann fahren wir los?
 D: Um elf Uhr. Ich hole dich ab.
-W Wie wird das Wetter? | الجو هيبقى عامل إزاي؟ | What will the weather be like?
+W Wie wird das Wetter? | كيف سيكون الجو؟ | What will the weather be like?
 W der See | البحيرة | lake
 W grillen | يشوي | to barbecue
 W losfahren | يتحرك (بالعربية) | to set off
-W abholen | يعدّي ياخد حد | to pick up
+W abholen | يمر ليأخذ شخصًا | to pick up
 Q Wie ist das Wetter am Samstag? | Es regnet. ; Die Sonne scheint. ; Es schneit. | «Am Samstag regnet es». | «Am Samstag regnet es».
 Q Was machen sie am Sonntag? | Sie gehen an den See. ; Sie gehen ins Museum. ; Sie bleiben zu Hause. | «… gehen wir am Sonntag an den See». | Lake on Sunday.
 Q Was bringt Sara mit? | Salat und Brot ; Würstchen ; Getränke | «Ich bringe am Sonntag Salat und Brot mit». | «… Salat und Brot …».

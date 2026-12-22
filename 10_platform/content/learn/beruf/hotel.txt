@@ -1,5 +1,5 @@
 @field hotel | building | A2–B1 | Hotelfachmann / Hotelfachfrau | الفندقة (Hotelfachmann / Hotelfachfrau) | Hotel management (Hotelfachmann / -frau)
-x.ar: Ausbildung مزدوجة 3 سنين بتلف فيها على كل أقسام الفندق: الاستقبال، والمطعم، والهاوس كيبينج، والحسابات. ألمانيا محتاجة ناس كتير في الفنادق، والبداية ممكنة بمستوى B1. كلام الضيوف مؤدب ورسمي: Sie، وجمل جاهزة للشكاوى والحجوزات.
+x.ar: Ausbildung مزدوجة 3 سنوات تمر فيها على كل أقسام الفندق: الاستقبال، والمطعم، والهاوس كيبينج، والحسابات. ألمانيا تحتاج أشخاصًا كثيرين في الفنادق، والبداية ممكنة بمستوى B1. الكلام مع الضيوف مؤدب ورسمي: Sie، وجمل جاهزة للشكاوى والحجوزات.
 x.en: A 3-year dual Ausbildung that rotates through every hotel department: reception, restaurant, housekeeping and accounts. Hotels in Germany need many people, and you can often start with B1. Talking to guests is polite and formal: Sie, and fixed phrases for complaints and bookings.
 fact: Dauer | 3 Jahre, dual | 3 سنين مزدوجة | 3 years, dual
 fact: Deutsch | B1 (Englisch ist ein Plus) | B1، والإنجليزي ميزة | B1, English is a plus
@@ -22,15 +22,15 @@ w: die Rechnung, -en | الفاتورة | bill
 w: die Minibar | الميني بار | minibar
 w: sich entschuldigen | يعتذر | to apologise
 w: ein Upgrade anbieten | يعرض أوضة أحسن | to offer an upgrade
-p: Herzlich willkommen im Hotel am Park! Haben Sie reserviert? | أهلًا بيك في فندق أم بارك! حضرتك حاجز؟ | Welcome to the Hotel am Park! Do you have a reservation?
+p: Herzlich willkommen im Hotel am Park! Haben Sie reserviert? | أهلًا بحضرتك في فندق أم بارك! هل عندك حجز؟ | Welcome to the Hotel am Park! Do you have a reservation?
 p: Darf ich bitte Ihren Ausweis sehen? | ممكن أشوف البطاقة لو سمحت؟ | May I see your ID, please?
-p: Das Frühstück gibt es von 6:30 bis 10:30 Uhr im ersten Stock. | الفطار من 6:30 لـ 10:30 في الدور الأول. | Breakfast is served from 6:30 to 10:30 on the first floor.
+p: Das Frühstück gibt es von 6:30 bis 10:30 Uhr im ersten Stock. | الإفطار من 6:30 إلى 10:30 في الطابق الأول. | Breakfast is served from 6:30 to 10:30 on the first floor.
 p: Das tut mir sehr leid. Ich kümmere mich sofort darum. | آسف جدًا. هتصرّف حالًا. | I'm very sorry. I'll take care of it right away.
-p: Darf ich Ihnen als Entschuldigung ein anderes Zimmer anbieten? | ممكن أعرض عليك أوضة تانية كاعتذار؟ | May I offer you another room as an apology?
+p: Darf ich Ihnen als Entschuldigung ein anderes Zimmer anbieten? | هل يمكن أن أعرض عليك غرفة أخرى كاعتذار؟ | May I offer you another room as an apology?
 
 @unit b-ho-checkin | A2 | Der Check-in
 who: A=Frau Al-Masri (Rezeption); B=Herr Novak
-sit.ar: موظفة الاستقبال بتعمل check-in لضيف وبتشرح له مواعيد الفطار والواي فاي.
+sit.ar: موظفة الاستقبال تعمل check-in لضيف وتشرح له مواعيد الإفطار والواي فاي.
 sit.en: The receptionist checks in a guest and explains breakfast times and Wi-Fi.
 A: Guten Abend und herzlich willkommen im Hotel am Park! Haben Sie reserviert?
 B: Guten Abend. Ja, auf den Namen Novak, für drei Nächte.
@@ -56,7 +56,7 @@ q: Wo steht das WLAN-Passwort? | auf der Zimmerkarte | auf dem Meldeschein | an 
 
 @unit b-ho-beschwerde | B1 | Eine Beschwerde an der Rezeption
 who: A=Frau Al-Masri (Rezeption); B=Herr Novak
-sit.ar: ضيف بيشتكي من الدوشة والتكييف، والموظفة بتعتذر وبتلاقي حل.
+sit.ar: ضيف يشتكي من الضوضاء والتكييف، والموظفة تعتذر وتجد حلًا.
 sit.en: A guest complains about noise and the air conditioning; the receptionist apologises and finds a solution.
 B: Entschuldigung, ich muss mich leider beschweren.
 A: Das tut mir leid. Was ist passiert, Herr Novak?
@@ -72,7 +72,7 @@ w: sich beschweren | يشتكي | to complain
 w: ärgerlich | يضايق | annoying
 w: die Klimaanlage | التكييف | air conditioning
 w: der Innenhof | الحوش الداخلي | courtyard
-w: ohne Aufpreis | من غير فلوس زيادة | at no extra charge
+w: ohne Aufpreis | بدون تكلفة إضافية | at no extra charge
 w: der Haustechniker | فنّي الصيانة | maintenance technician
 w: einladen | يعزم | to invite
 q: Warum konnte Herr Novak nicht schlafen? | Es war laut wegen einer Feier im Festsaal. | Das Bett war unbequem. | Er war krank. | «Mein Zimmer liegt direkt über dem Festsaal.» | The party in the function room below was loud.
@@ -81,7 +81,7 @@ q: Was macht der Haustechniker? | Er repariert die Klimaanlage. | Er macht die M
 
 @unit b-ho-fruehstueck | A2 | Am Frühstücksbuffet
 who: A=Frau Lindqvist (Gast); B=Jonas (Azubi)
-sit.ar: ضيفة في الفندق بتسأل عن الفطار، والمتدرّب بيساعدها.
+sit.ar: ضيفة في الفندق تسأل عن الإفطار، والمتدرّب يساعدها.
 sit.en: A hotel guest asks about breakfast and the trainee helps her.
 B: Guten Morgen! Welche Zimmernummer haben Sie, bitte?
 A: Zweihundertvierzehn.

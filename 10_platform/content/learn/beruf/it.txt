@@ -1,5 +1,5 @@
 @field it | device-laptop | B1–B2 | Fachinformatiker/in | متخصص/ة معلوماتية (Fachinformatiker) | IT specialist (Fachinformatiker)
-x.ar: من أكتر الوظايف المطلوبة في ألمانيا. Ausbildung مزدوجة 3 سنين وفيها 4 تخصصات: تطوير التطبيقات (Anwendungsentwicklung)، وأنظمة الشبكات (Systemintegration)، وتحليل البيانات والعمليات، والشبكات الرقمية. الألماني لازم يكون كويس علشان الاجتماعات والدعم الفني والتوثيق، حتى لو الكود بالإنجليزي.
+x.ar: من أكثر الوظائف المطلوبة في ألمانيا. Ausbildung مزدوجة 3 سنوات وفيها 4 تخصصات: تطوير التطبيقات (Anwendungsentwicklung)، وأنظمة الشبكات (Systemintegration)، وتحليل البيانات والعمليات، والشبكات الرقمية. يجب أن تكون الألمانية جيدة من أجل الاجتماعات والدعم الفني والتوثيق، حتى لو كان الكود بالإنجليزية.
 x.en: One of the most wanted jobs in Germany. A 3-year dual Ausbildung with four specialisations: application development, system integration, data and process analysis, digital networks. You need good German for meetings, support and documentation, even if the code is in English.
 fact: Dauer | 3 Jahre, dual | 3 سنين مزدوجة | 3 years, dual
 fact: Fachrichtungen | Anwendungsentwicklung, Systemintegration, Daten- und Prozessanalyse, Digitale Vernetzung | تطوير التطبيقات، أنظمة الشبكات، تحليل البيانات والعمليات، الشبكات الرقمية | application development, system integration, data & process analysis, digital networking
@@ -10,7 +10,7 @@ link: BERUFENET – Fachinformatiker/in (Bundesagentur für Arbeit) | https://we
 link: Make it in Germany – IT-Fachkräfte | https://www.make-it-in-germany.com/de/arbeiten-in-deutschland/gefragte-berufe/it-fachkraefte
 vid: PHA_agT87rI | Fachinformatiker*in Systemintegration | Bundesagentur für Arbeit
 vid: ieW5Q58upZo | Ausbildung Fachinformatiker/in | Bundesagentur für Arbeit
-w: der Ausbildungsbetrieb, -e | الشركة اللي بتتدرّب فيها | training company
+w: der Ausbildungsbetrieb, -e | الشركة التي تتدرّب فيها | training company
 w: die Berufsschule, -n | المدرسة المهنية | vocational school
 w: die Anwendung, -en | التطبيق / البرنامج | application
 w: die Datenbank, -en | قاعدة البيانات | database
@@ -29,14 +29,14 @@ w: einrichten | يجهّز / يظبط | to set up
 w: die Besprechung, -en | الاجتماع | meeting
 w: die Frist, -en | الميعاد النهائي | deadline
 p: Haben Sie den Rechner schon einmal neu gestartet? | جرّبت تعمل ريستارت للجهاز؟ | Have you tried restarting the computer?
-p: Ich lege dafür ein Ticket an. | هفتح تذكرة دعم للموضوع ده. | I'll create a ticket for that.
+p: Ich lege dafür ein Ticket an. | سأفتح تذكرة دعم لهذا الموضوع. | I'll create a ticket for that.
 p: Können Sie mir die Fehlermeldung vorlesen? | ممكن تقرالي رسالة الخطأ؟ | Can you read me the error message?
-p: Gestern habe ich an der Schnittstelle gearbeitet, heute teste ich sie. | امبارح اشتغلت على الواجهة، والنهارده هختبرها. | Yesterday I worked on the interface, today I'm testing it.
+p: Gestern habe ich an der Schnittstelle gearbeitet, heute teste ich sie. | أمس عملت على الواجهة، واليوم سأختبرها. | Yesterday I worked on the interface, today I'm testing it.
 p: Bis wann brauchen Sie das? | محتاجها لإمتى؟ | By when do you need it?
 
 @unit b-it-support | B1 | Ein Anruf beim IT-Support
 who: A=Frau Berger (Buchhaltung); B=Karim (Azubi IT)
-sit.ar: موظفة في الحسابات بتتصل بالدعم الفني علشان الطابعة والإيميل مش شغالين.
+sit.ar: موظفة في الحسابات تتصل بالدعم الفني لأن الطابعة والإيميل لا يعملان.
 sit.en: An accounts clerk calls IT support because her printer and email are not working.
 B: IT-Support, Karim am Apparat. Wie kann ich helfen?
 A: Hallo, hier ist Berger aus der Buchhaltung. Mein Drucker druckt nicht, und Outlook ist auch ganz langsam.
@@ -63,7 +63,7 @@ q: Wie löst Karim das Druckerproblem? | Er installiert den Treiber per Fernwart
 
 @unit b-it-standup | B2 | Das Daily Stand-up im Team
 who: A=Lena (Teamleitung); B=Karim (Azubi IT)
-sit.ar: اجتماع الصبح القصير في فريق البرمجة: كل واحد بيقول عمل إيه، وهيعمل إيه، وإيه اللي موقّفه.
+sit.ar: اجتماع الصباح القصير في فريق البرمجة: كل واحد يقول ماذا فعل، وماذا سيفعل، وما الذي يوقفه.
 sit.en: The short morning meeting of a software team: what each person did, will do, and what is blocking them.
 A: Guten Morgen zusammen. Karim, fängst du heute an?
 B: Gern. Gestern habe ich die Schnittstelle zum Lagersystem fertig programmiert.
@@ -80,7 +80,7 @@ w: das Stand-up | اجتماع الوقوف القصير | stand-up meeting
 w: programmieren | يبرمج | to program
 w: beheben | يصلّح | to fix
 w: melden | يبلّغ | to report
-w: blockieren | يوقّف الشغل | to block
+w: blockieren | يوقف العمل | to block
 w: der Zugang | صلاحية الدخول | access
 w: klären | يحل / يوضّح | to sort out
 w: vorsichtshalber | احتياطي | to be on the safe side

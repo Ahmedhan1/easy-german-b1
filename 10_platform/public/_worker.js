@@ -887,7 +887,7 @@ async function api(req, env, ctx, p) {
     if (!me.ok) return json(me);
     const get = async (/** @type {string} */ path) => { try { const u = new URL(path, req.url), x = await studentApi(new Request(u, { headers: req.headers }), env, u.pathname, ctx); return x && x.status === 200 ? [path, await x.json()] : null; } catch { return null; } };
     const paths = ["/api/me/learn", ...(me.enrollment ? ["/api/me/continue", "/api/me/assignments", "/api/me/words", ...(CWEEKS[lv] ? ["/api/me/course?lv=" + lv] : [])] : [])];
-    me.pre = Object.fromEntries((await Promise.all(paths.map(get))).filter(Boolean));
+    me.pre = Object.fromEntries((await Promise.all(paths.map(get))).flatMap((x) => (x ? [x] : [])));
     return json(me, 200, { "Cache-Control": "no-store" });
   }
   if (p.startsWith("/api/auth/") || p === "/api/me" || p.startsWith("/api/me/") || p === "/api/cert" || p === "/api/placement") return studentApi(req, env, p, ctx);
@@ -3698,7 +3698,7 @@ function shopCatalog(S, man) {
 const orderId = () => "DD" + [...crypto.getRandomValues(new Uint8Array(6))].map((x) => "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[x % 32]).join("");
 const SHOP_ST = { awaiting_payment: "ينتظر الدفع", review: "الإيصال وصل – ينتظر المراجعة", info: "نحتاج بيانات أو إيصال آخر", approved: "فُعّل ✓", rejected: "رُفض", cancelled: "أُلغي" };
 function orderText(o, S, L = "ar") {
-  const it = JSON.parse(o.items || "[]"), cur = curLabel(o.currency || "EGP")[L];
+  const it = JSON.parse(o.items || "[]"), cur = /** @type {any} */ (curLabel(o.currency || "EGP"))[L];
   const lines = it.map((x) => `• ${x.title} – ${x.price} ${cur}`).join("\n");
   const T = { ar: ["طلب جديد – متجر كتب PDF من dabei Deutsch", "رقم الطلب", "الاسم", "الهاتف", "البريد الإلكتروني", "الطلب", "الإجمالي", "طريقة الدفع", "مرجع التحويل", "الإيصال", "اترفع على الموقع ✓", "هبعته هنا في الشات", "رابط المراجعة والتفعيل (للإدارة)"],
     en: ["New order – dabei Deutsch PDF book shop", "Order", "Name", "Phone", "Email", "Items", "Total", "Payment", "Transfer reference", "Receipt", "uploaded on the website ✓", "I will send it here", "Review and activation link (staff)"],

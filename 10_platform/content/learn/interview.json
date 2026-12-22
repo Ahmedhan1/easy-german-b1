@@ -224,6 +224,98 @@
           "nofu": true
         },
         {
+          "id": "cc9",
+          "sec": 75,
+          "de": "Der Kunde möchte mit Ihrem Chef sprechen. Was tun Sie?",
+          "t": {
+            "ar": "العميل يريد أن يتحدث مع مديرك. ماذا تفعل؟",
+            "en": "The customer wants to speak to your boss. What do you do?"
+          },
+          "why": {
+            "ar": "يختبرون هدوءك: هل تحاول أولًا أن تساعد، أم تحوّل كل مكالمة صعبة؟",
+            "en": "They test your calm: do you try to help first, or pass on every difficult call?"
+          },
+          "tip": {
+            "ar": "أظهر تفهّمك، واعرض الحل بنفسك، ثم التزم بالقواعد: تحويل أو اتصال لاحق.",
+            "en": "Show understanding, offer to solve it yourself, then follow the rules: transfer or call back."
+          },
+          "model": "Zuerst bleibe ich ruhig und sage: Ich verstehe, dass Sie verärgert sind. Darf ich zuerst versuchen, Ihnen zu helfen? Oft reicht das schon. Wenn der Kunde trotzdem mit meiner Teamleitung sprechen möchte, notiere ich das Problem genau und verbinde ihn oder vereinbare einen Rückruf.",
+          "kw": [
+            "verstehe",
+            "helfen",
+            "Rückruf"
+          ]
+        },
+        {
+          "id": "cc10",
+          "sec": 75,
+          "de": "Was machen Sie, wenn Sie einen Kunden am Telefon nicht verstehen?",
+          "t": {
+            "ar": "ماذا تفعل إذا لم تفهم العميل على الهاتف؟",
+            "en": "What do you do if you do not understand a customer on the phone?"
+          },
+          "why": {
+            "ar": "سؤال مهم لكل من لغته الأم ليست الألمانية: يريدون شخصًا يسأل ولا يخمّن.",
+            "en": "A key question for non-native speakers: they want someone who asks and does not guess."
+          },
+          "tip": {
+            "ar": "اذكر جملتين جاهزتين تستخدمهما، ثم قل إنك تلخّص ما فهمته.",
+            "en": "Give two ready phrases you use, then say you summarise what you understood."
+          },
+          "model": "Ich frage höflich nach. Ich sage zum Beispiel: Entschuldigung, könnten Sie das bitte wiederholen? Oder: Könnten Sie bitte etwas langsamer sprechen? Danach fasse ich kurz zusammen, was ich verstanden habe. So kann der Kunde mich korrigieren, und es gibt keine Fehler.",
+          "kw": [
+            "wiederholen",
+            "langsamer",
+            "zusammen"
+          ]
+        },
+        {
+          "id": "cc11",
+          "sec": 75,
+          "de": "Welche Erfahrung haben Sie mit Computerprogrammen?",
+          "t": {
+            "ar": "ما خبرتك في برامج الكمبيوتر؟",
+            "en": "What experience do you have with computer programs?"
+          },
+          "why": {
+            "ar": "ستكتب وتبحث وتتحدث في الوقت نفسه، فيريدون التأكد أنك مرتاح مع الكمبيوتر.",
+            "en": "You will type, search and talk at the same time, so they check you are at ease with a computer."
+          },
+          "tip": {
+            "ar": "اذكر البرامج التي تعرفها فعلًا، وقل إنك تتعلم الجديد بسرعة مع مثال.",
+            "en": "Name the programs you really know and say you learn new ones fast, with an example."
+          },
+          "model": "Ich arbeite jeden Tag am Computer und kenne Word, Excel und verschiedene E-Mail-Programme gut. Ich kann schnell tippen und dabei zuhören. Mit einem Kundensystem habe ich noch nicht gearbeitet, aber neue Programme lerne ich normalerweise in wenigen Tagen.",
+          "kw": [
+            "Computer",
+            "tippen",
+            "lerne"
+          ]
+        },
+        {
+          "id": "cc12",
+          "sec": 60,
+          "de": "Wie hoch ist Ihre Gehaltsvorstellung, und wann können Sie anfangen?",
+          "t": {
+            "ar": "ما الراتب الذي تتوقعه، ومتى يمكنك أن تبدأ؟",
+            "en": "What salary do you expect, and when can you start?"
+          },
+          "why": {
+            "ar": "يريدون رقمًا واقعيًا وتاريخًا واضحًا، بلا تردد.",
+            "en": "They want a realistic figure and a clear date, without hesitation."
+          },
+          "tip": {
+            "ar": "ابحث قبل المقابلة عن الراتب المعتاد، وقل مدى (من … إلى …)، ثم تاريخ البدء.",
+            "en": "Look up the usual salary before the interview, give a range, then your start date."
+          },
+          "model": "Ich habe mich über die üblichen Gehälter informiert und denke, dass mein Gehalt zu meinen Deutschkenntnissen passen sollte. Über die genaue Summe können wir gern sprechen. Meine Kündigungsfrist ist ein Monat, das heißt, ich kann am ersten des übernächsten Monats anfangen.",
+          "kw": [
+            "Gehalt",
+            "Kündigungsfrist",
+            "anfangen"
+          ]
+        },
+        {
           "id": "cc8",
           "sec": 60,
           "de": "Haben Sie noch Fragen an uns?",
@@ -448,6 +540,98 @@
             "Ausbildung",
             "abgeschlossen",
             "weiterbilden"
+          ]
+        },
+        {
+          "id": "au9",
+          "sec": 75,
+          "de": "Was wissen Sie über den Ablauf der Ausbildung?",
+          "t": {
+            "ar": "ماذا تعرف عن نظام التدريب المهني؟",
+            "en": "What do you know about how the apprenticeship works?"
+          },
+          "why": {
+            "ar": "يريدون التأكد أنك تعرف ما ينتظرك: مدرسة وعمل معًا.",
+            "en": "They check that you know what awaits you: school and work together."
+          },
+          "tip": {
+            "ar": "قل: المدة، المدرسة المهنية والشركة، والامتحانات.",
+            "en": "Mention the length, vocational school and company, and the exams."
+          },
+          "model": "Die Ausbildung ist dual. Das heißt, ich lerne die Theorie in der Berufsschule und die Praxis im Betrieb. Sie dauert meistens drei Jahre. In der Mitte gibt es eine Zwischenprüfung und am Ende die Abschlussprüfung. Ich finde es gut, dass ich das Gelernte sofort anwenden kann.",
+          "kw": [
+            "Berufsschule",
+            "Betrieb",
+            "Prüfung"
+          ]
+        },
+        {
+          "id": "au10",
+          "sec": 75,
+          "de": "Was machen Sie, wenn Sie bei der Arbeit einen Fehler gemacht haben?",
+          "t": {
+            "ar": "ماذا تفعل إذا أخطأت في العمل؟",
+            "en": "What do you do when you have made a mistake at work?"
+          },
+          "why": {
+            "ar": "الصدق والمسؤولية أهم من الكمال، خصوصًا في التمريض والحِرف.",
+            "en": "Honesty and responsibility matter more than perfection, especially in care and trades."
+          },
+          "tip": {
+            "ar": "قل: أخبر المسؤول فورًا، أصلح الخطأ، وأتعلم منه. لا تقل إنك لا تخطئ.",
+            "en": "Say you report it at once, fix it and learn from it. Never say you make no mistakes."
+          },
+          "model": "Fehler können passieren, besonders am Anfang. Wichtig ist, dass ich ehrlich bin. Ich sage meiner Ausbilderin sofort Bescheid, und wir suchen zusammen eine Lösung. Danach schreibe ich mir auf, was ich beim nächsten Mal besser machen kann.",
+          "kw": [
+            "ehrlich",
+            "Bescheid",
+            "besser"
+          ]
+        },
+        {
+          "id": "au11",
+          "sec": 75,
+          "de": "Welche Schulfächer mochten Sie besonders gern, und warum?",
+          "t": {
+            "ar": "ما المواد الدراسية التي كنت تحبها ولماذا؟",
+            "en": "Which school subjects did you like most, and why?"
+          },
+          "why": {
+            "ar": "يبحثون عن علاقة بين اهتماماتك والمهنة.",
+            "en": "They look for a link between your interests and the job."
+          },
+          "tip": {
+            "ar": "اختر مادة لها علاقة بالمهنة، واذكر مثالًا واحدًا.",
+            "en": "Pick a subject linked to the job and give one example."
+          },
+          "model": "Am liebsten mochte ich Biologie, weil mich der menschliche Körper interessiert. Auch in Mathematik war ich gut. Beides hilft mir in diesem Beruf, zum Beispiel wenn ich Mengen genau berechnen muss. In der Schule habe ich gern in Gruppen gelernt.",
+          "kw": [
+            "Biologie",
+            "interessiert",
+            "Beruf"
+          ]
+        },
+        {
+          "id": "au12",
+          "sec": 75,
+          "de": "Wie gehen Sie damit um, wenn Sie Heimweh haben?",
+          "t": {
+            "ar": "كيف تتعامل مع الحنين إلى أهلك ووطنك؟",
+            "en": "How do you deal with homesickness?"
+          },
+          "why": {
+            "ar": "كثيرون يتركون التدريب بسبب الوحدة، فيريدون أن يروا أن لديك خطة.",
+            "en": "Many leave because they feel lonely, so they want to see that you have a plan."
+          },
+          "tip": {
+            "ar": "كن صادقًا، ثم اذكر خطة: تواصل مع الأهل، نادٍ رياضي، أصدقاء جدد.",
+            "en": "Be honest, then give a plan: contact with family, a sports club, new friends."
+          },
+          "model": "Natürlich werde ich meine Familie vermissen. Wir telefonieren regelmäßig, das hilft mir. Außerdem möchte ich schnell neue Leute kennenlernen, zum Beispiel in einem Sportverein oder in der Berufsschule. Ich habe mich lange auf diesen Schritt vorbereitet und freue mich darauf.",
+          "kw": [
+            "Familie",
+            "kennenlernen",
+            "freue"
           ]
         },
         {
@@ -946,6 +1130,144 @@
           "nofu": true
         },
         {
+          "id": "lf7",
+          "sec": 75,
+          "de": "Welche Sprachen sprechen Sie, und wie gut?",
+          "t": {
+            "ar": "ما اللغات التي تتحدثها وما مستواك فيها؟",
+            "en": "Which languages do you speak, and how well?"
+          },
+          "why": {
+            "ar": "اللغات جزء أساسي من العمل على الطائرة، وقد ينتقلون فجأة إلى الإنجليزية.",
+            "en": "Languages are a core part of the job, and they may suddenly switch to English."
+          },
+          "tip": {
+            "ar": "اذكر كل لغة مع مستواها، واستعد لجملة بالإنجليزية.",
+            "en": "Name each language with its level and be ready for a sentence in English."
+          },
+          "model": "Arabisch ist meine Muttersprache. Englisch spreche ich fließend, das habe ich täglich bei der Arbeit benutzt. Deutsch lerne ich seit zwei Jahren und habe das Niveau B2. Ich kann mit Fluggästen sprechen, Fragen beantworten und Ansagen verständlich vorlesen.",
+          "kw": [
+            "Muttersprache",
+            "Englisch",
+            "Deutsch"
+          ]
+        },
+        {
+          "id": "lf8",
+          "sec": 75,
+          "de": "Ein Fluggast möchte sich beim Start nicht anschnallen. Was tun Sie?",
+          "t": {
+            "ar": "راكب لا يريد ربط الحزام عند الإقلاع. ماذا تفعل؟",
+            "en": "A passenger refuses to fasten the seat belt for take-off. What do you do?"
+          },
+          "why": {
+            "ar": "السلامة قبل اللطف: يريدون شخصًا مهذبًا وحازمًا في الوقت نفسه.",
+            "en": "Safety comes before kindness: they want someone polite and firm at once."
+          },
+          "tip": {
+            "ar": "ابدأ بطلب مهذب، ثم اشرح السبب، ثم أبلغ رئيس الطاقم.",
+            "en": "Ask politely, explain why, then inform the purser."
+          },
+          "model": "Ich spreche den Fluggast freundlich, aber klar an: Bitte schnallen Sie sich an, das ist zu Ihrer eigenen Sicherheit. Ich erkläre, dass wir sonst nicht starten dürfen. Wenn er sich weiter weigert, informiere ich sofort die Kabinenchefin. Bei der Sicherheit gibt es keine Ausnahme.",
+          "kw": [
+            "Sicherheit",
+            "schnallen",
+            "informiere"
+          ]
+        },
+        {
+          "id": "lf9",
+          "sec": 75,
+          "de": "Was ist für Sie guter Service?",
+          "t": {
+            "ar": "ما الخدمة الجيدة في رأيك؟",
+            "en": "What does good service mean to you?"
+          },
+          "why": {
+            "ar": "يريدون أمثلة ملموسة لا كلامًا عامًا.",
+            "en": "They want concrete examples, not general talk."
+          },
+          "tip": {
+            "ar": "عرّف الخدمة الجيدة بجملة، ثم مثال حقيقي من خبرتك.",
+            "en": "Define it in one sentence, then a real example from your experience."
+          },
+          "model": "Guter Service bedeutet für mich, dass ich sehe, was ein Gast braucht, bevor er fragt. In meinem letzten Job im Restaurant kam eine Familie mit einem müden Kind. Ich habe sofort etwas zum Malen gebracht und das Essen für das Kind zuerst serviert. Die Eltern waren sehr dankbar.",
+          "kw": [
+            "Gast",
+            "sofort",
+            "dankbar"
+          ]
+        },
+        {
+          "id": "lf10",
+          "sec": 75,
+          "de": "Wie arbeiten Sie mit Kollegen zusammen, die Sie noch nie gesehen haben?",
+          "t": {
+            "ar": "كيف تعمل مع زملاء لم تقابلهم من قبل؟",
+            "en": "How do you work with colleagues you have never met?"
+          },
+          "why": {
+            "ar": "الطاقم يتغير في كل رحلة تقريبًا، والتواصل السريع ضروري.",
+            "en": "The crew changes on almost every flight, so quick communication is vital."
+          },
+          "tip": {
+            "ar": "تحدث عن التعارف السريع، وتوزيع المهام، والسؤال عند عدم الفهم.",
+            "en": "Talk about introducing yourself, sharing tasks and asking when unsure."
+          },
+          "model": "Ich stelle mich freundlich vor und höre bei der Besprechung vor dem Flug genau zu. Jeder muss wissen, wer welche Aufgabe hat. Wenn mir etwas nicht klar ist, frage ich sofort nach. Und wenn ich sehe, dass jemand viel zu tun hat, helfe ich, ohne dass man mich bitten muss.",
+          "kw": [
+            "Besprechung",
+            "Aufgabe",
+            "helfe"
+          ]
+        },
+        {
+          "id": "lf11",
+          "sec": 75,
+          "de": "Einem Fluggast wird während des Fluges schlecht. Was machen Sie?",
+          "t": {
+            "ar": "راكب شعر بالتعب أثناء الرحلة. ماذا تفعل؟",
+            "en": "A passenger feels unwell during the flight. What do you do?"
+          },
+          "why": {
+            "ar": "يختبرون ترتيب خطواتك وهدوءك في موقف صحي.",
+            "en": "They test the order of your steps and your calm in a medical situation."
+          },
+          "tip": {
+            "ar": "اسأل عن الأعراض، قدّم الماء، أبلغ الطاقم، واسأل عن طبيب عند الحاجة.",
+            "en": "Ask about symptoms, offer water, inform the crew, and call for a doctor if needed."
+          },
+          "model": "Ich bleibe ruhig und frage, was genau los ist und ob die Person Medikamente nimmt. Ich bringe Wasser und informiere eine Kollegin, damit niemand allein bleibt. Wenn es ernst ist, melden wir es dem Kapitän und fragen, ob ein Arzt an Bord ist.",
+          "kw": [
+            "ruhig",
+            "Wasser",
+            "Arzt"
+          ]
+        },
+        {
+          "id": "lf12",
+          "sec": 60,
+          "de": "Warum sollten wir gerade Sie einstellen?",
+          "t": {
+            "ar": "لماذا نختارك أنت بالذات؟",
+            "en": "Why should we hire you in particular?"
+          },
+          "why": {
+            "ar": "فرصتك لتلخيص أقوى ثلاث نقاط لديك.",
+            "en": "Your chance to sum up your three strongest points."
+          },
+          "tip": {
+            "ar": "ثلاث نقاط فقط: اللغات، الخبرة مع الناس، والهدوء تحت الضغط.",
+            "en": "Three points only: languages, experience with people, calm under pressure."
+          },
+          "model": "Ich bringe drei Dinge mit: Ich spreche drei Sprachen, ich habe Erfahrung mit Gästen, und ich bleibe auch in stressigen Situationen freundlich. Außerdem bin ich flexibel und lerne schnell. Ich bin sicher, dass ich gut in Ihr Team passe.",
+          "kw": [
+            "Sprachen",
+            "Erfahrung",
+            "Team"
+          ]
+        },
+        {
           "id": "lf6",
           "sec": 60,
           "de": "Haben Sie noch Fragen zu der Stelle?",
@@ -1121,6 +1443,144 @@
             "arbeiten",
             "Erfahrung",
             "Krankenhäusern"
+          ]
+        },
+        {
+          "id": "st7",
+          "sec": 75,
+          "de": "Beschreiben Sie bitte Ihre bisherige Ausbildung.",
+          "t": {
+            "ar": "صف لنا دراستك حتى الآن.",
+            "en": "Please describe your education so far."
+          },
+          "why": {
+            "ar": "يريدون أن يروا أن دراستك السابقة تؤهلك لهذا التخصص.",
+            "en": "They want to see that your previous studies prepare you for this programme."
+          },
+          "tip": {
+            "ar": "رتّب كلامك زمنيًا: الثانوية، ثم الجامعة أو السنة التحضيرية، ثم المواد المهمة.",
+            "en": "Go in order: school, then university or foundation year, then the relevant subjects."
+          },
+          "model": "Ich habe 2022 mein Abitur mit dem Schwerpunkt Mathematik und Physik gemacht. Danach habe ich zwei Semester Informatik an der Universität Kairo studiert. Besonders interessant fand ich das Fach Algorithmen. Parallel dazu habe ich Deutschkurse besucht und die Prüfung auf dem Niveau C1 bestanden.",
+          "kw": [
+            "Abitur",
+            "studiert",
+            "Prüfung"
+          ]
+        },
+        {
+          "id": "st8",
+          "sec": 75,
+          "de": "Wie finanzieren Sie Ihr Studium?",
+          "t": {
+            "ar": "كيف ستموّل دراستك؟",
+            "en": "How will you finance your studies?"
+          },
+          "why": {
+            "ar": "يريدون التأكد أن المال لن يوقف دراستك.",
+            "en": "They want to be sure money will not stop your studies."
+          },
+          "tip": {
+            "ar": "اذكر مصدرًا واضحًا: حساب مغلق، منحة، أو دعم الأهل، ثم عملًا جزئيًا كإضافة.",
+            "en": "Name a clear source: blocked account, scholarship or parents; a part-time job only as an extra."
+          },
+          "model": "Für das erste Jahr habe ich ein Sperrkonto eröffnet. Meine Eltern unterstützen mich außerdem jeden Monat. Später möchte ich als studentische Hilfskraft arbeiten, aber nur so viele Stunden, dass mein Studium nicht darunter leidet. Ich bewerbe mich auch um ein Stipendium.",
+          "kw": [
+            "Sperrkonto",
+            "unterstützen",
+            "Stipendium"
+          ]
+        },
+        {
+          "id": "st9",
+          "sec": 90,
+          "de": "Welches Thema aus Ihrem Fach interessiert Sie im Moment am meisten?",
+          "t": {
+            "ar": "ما الموضوع الذي يهمك الآن أكثر من غيره في تخصصك؟",
+            "en": "Which topic in your field interests you most at the moment?"
+          },
+          "why": {
+            "ar": "يظهر هنا الفرق بين من يحب التخصص ومن يريد التأشيرة فقط.",
+            "en": "This shows who loves the subject and who only wants the visa."
+          },
+          "tip": {
+            "ar": "اختر موضوعًا واحدًا، واشرح لماذا يهمك، واذكر كتابًا أو مشروعًا قرأت عنه.",
+            "en": "Choose one topic, say why it matters to you, and name a book or project."
+          },
+          "model": "Im Moment beschäftige ich mich mit erneuerbaren Energien, vor allem mit der Speicherung von Solarstrom. In meinem Heimatland scheint fast immer die Sonne, trotzdem wird diese Energie noch wenig genutzt. Ich habe dazu mehrere Artikel gelesen und möchte später genau in diesem Bereich forschen.",
+          "kw": [
+            "Energien",
+            "gelesen",
+            "forschen"
+          ]
+        },
+        {
+          "id": "st10",
+          "sec": 75,
+          "de": "Wie organisieren Sie Ihre Zeit, wenn mehrere Prüfungen kurz hintereinander stattfinden?",
+          "t": {
+            "ar": "كيف تنظم وقتك إذا جاءت عدة امتحانات متقاربة؟",
+            "en": "How do you organise your time when several exams are close together?"
+          },
+          "why": {
+            "ar": "الدراسة في ألمانيا تعتمد على نفسك، ولا أحد يذكّرك بالمواعيد.",
+            "en": "Studying in Germany means organising yourself; nobody reminds you."
+          },
+          "tip": {
+            "ar": "اذكر خطة واقعية: جدول، أولويات، مجموعة دراسة، وراحة.",
+            "en": "Give a realistic plan: timetable, priorities, study group, breaks."
+          },
+          "model": "Ich fange früh an und mache einen Wochenplan. Zuerst lerne ich die Themen, die mir schwerfallen. Einmal pro Woche treffe ich mich mit einer Lerngruppe, denn wenn ich etwas erklären kann, habe ich es wirklich verstanden. Pausen und genug Schlaf plane ich auch fest ein.",
+          "kw": [
+            "Wochenplan",
+            "Lerngruppe",
+            "Pausen"
+          ]
+        },
+        {
+          "id": "st11",
+          "sec": 75,
+          "de": "Was machen Sie, wenn Sie eine wichtige Prüfung nicht bestehen?",
+          "t": {
+            "ar": "ماذا تفعل إذا لم تنجح في امتحان مهم؟",
+            "en": "What do you do if you fail an important exam?"
+          },
+          "why": {
+            "ar": "الرسوب في امتحان أمر عادي في الجامعات الألمانية، والمهم رد فعلك.",
+            "en": "Failing an exam is normal at German universities; your reaction matters."
+          },
+          "tip": {
+            "ar": "لا تقل: لن يحدث. قل كيف تحلل السبب، ومن تسأل، وكيف تعيد.",
+            "en": "Don't say it won't happen. Say how you find the cause, whom you ask and how you retake it."
+          },
+          "model": "Das wäre schade, aber kein Grund aufzugeben. Ich würde zur Einsicht gehen und genau ansehen, wo meine Fehler lagen. Dann würde ich mit der Dozentin oder der Studienberatung sprechen und mich gezielt auf die Wiederholung vorbereiten. Aus einer schlechten Note kann man viel lernen.",
+          "kw": [
+            "Einsicht",
+            "Fehler",
+            "Wiederholung"
+          ]
+        },
+        {
+          "id": "st12",
+          "sec": 75,
+          "de": "Wie möchten Sie sich neben dem Studium engagieren?",
+          "t": {
+            "ar": "كيف تحب أن تشارك خارج الدراسة؟",
+            "en": "How would you like to get involved outside your studies?"
+          },
+          "why": {
+            "ar": "الجامعات تحب الطلاب الذين يشاركون في الحياة الجامعية.",
+            "en": "Universities like students who take part in campus life."
+          },
+          "tip": {
+            "ar": "اذكر شيئًا فعلته من قبل، ثم شيئًا موجودًا في هذه الجامعة بالفعل.",
+            "en": "Mention something you already did, then something this university really offers."
+          },
+          "model": "In Kairo habe ich Schülern kostenlos Nachhilfe in Mathematik gegeben. Das möchte ich auch hier machen. Auf Ihrer Webseite habe ich gelesen, dass es ein Programm für internationale Studierende gibt. Dort würde ich gern neuen Studierenden beim Start helfen.",
+          "kw": [
+            "Nachhilfe",
+            "Studierende",
+            "helfen"
           ]
         },
         {

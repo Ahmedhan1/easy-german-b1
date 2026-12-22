@@ -21,12 +21,12 @@
 +anmelden	angemeldet
 +sehen	gesehen
 +warm	wärmer
-bitten	bittet,bat,gebeten	Verb: er bittet, hat gebeten (um + Akk.)	يطلب (من حد)	to ask (for)
+bitten	bittet,bat,gebeten	Verb: er bittet, hat gebeten (um + Akk.)	يطلب (من شخص)	to ask (for)
 bitte	Bitte	Partikel	من فضلك	please
-Doktor	Doktors	der Doktor, -en (Dr.)	دكتور	doctor
+Doktor	Doktors	der Doktor, -en (Dr.)	طبيب	doctor
 messen	misst,mess,maß,gemessen	Verb: er misst, hat gemessen	يقيس	to measure
 untersuchen	untersucht,untersuche,untersuchte	Verb: er untersucht, hat untersucht	يكشف على / يفحص	to examine
-eigen	eigene,eigenen,eigener,eigenes	Adjektiv	خاص بيه	own
+eigen	eigene,eigenen,eigener,eigenes	Adjektiv	خاص به	own
 Dank	Danke	der Dank; vielen Dank	شكر	thanks
 fliegen	fliege,fliegt,flog,geflogen	Verb: er fliegt, ist geflogen	يطير / يسافر بالطيارة	to fly
 bunt	bunte,bunten,bunter	Adjektiv	ملوّن	colourful
@@ -35,11 +35,11 @@ klingeln	klingelt,klingle,geklingelt	Verb: es klingelt, hat geklingelt	يرن / 
 schneiden	schneidet,schneide,geschnitten	Verb: er schneidet, hat geschnitten	يقطّع	to cut
 Ei	Eier	das Ei, -er	بيضة	egg
 Dialog	Dialoge	der Dialog, -e	حوار	dialogue
-unser	unsere,unseren,unserer,unserem,unseres,Unsere	Possessivartikel	بتاعنا	our
+unser	unsere,unseren,unserer,unserem,unseres,Unsere	Possessivartikel	لنا (ضمير ملكية)	our
 hoffen	hoffe,hofft,gehofft	Verb: er hofft, hat gehofft	يتمنى / يأمل	to hope
-laden	lade,lädt	Verb: einladen – ich lade ein	يعزم (einladen)	to invite (einladen)
-einladen	lädt ein	Verb: er lädt ein, hat eingeladen	يعزم	to invite
-ansehen	angesehen,sieht an	Verb: er sieht an, hat angesehen	يتفرّج على	to look at
+laden	lade,lädt	Verb: einladen – ich lade ein	يدعو (einladen)	to invite (einladen)
+einladen	lädt ein	Verb: er lädt ein, hat eingeladen	يدعو	to invite
+ansehen	angesehen,sieht an	Verb: er sieht an, hat angesehen	يشاهد	to look at
 arabisch	arabischen,arabische,arabischer	Adjektiv	عربي	Arabic
 türkisch	türkischen,türkische,türkischer	Adjektiv	تركي	Turkish
 vietnamesisch	vietnamesisches,vietnamesische	Adjektiv	فيتنامي	Vietnamese
@@ -48,26 +48,26 @@ Baum	Bäume	der Baum, Bäume	شجرة	tree
 dick	dicke,dicken,dicker	Adjektiv	تقيل / تخين	thick
 Person	Personen	die Person, -en	شخص	person
 Getränk	Getränke	das Getränk, -e	مشروب	drink
-Tablette	Tabletten	die Tablette, -n	قرص دوا	tablet, pill
+Tablette	Tabletten	die Tablette, -n	قرص دواء	tablet, pill
 Süßigkeit	Süßigkeiten	die Süßigkeit, -en	حلويات	sweet
-Verwandte	Verwandten	der/die Verwandte, -n	قريب (من العيلة)	relative
+Verwandte	Verwandten	der/die Verwandte, -n	قريب (من العائلة)	relative
 Fest	Feste	das Fest, -e	عيد / احتفال	festival, celebration
-Bauchschmerzen		die Bauchschmerzen (Pl.)	مغص / وجع بطن	stomach ache
+Bauchschmerzen		die Bauchschmerzen (Pl.)	ألم في البطن	stomach ache
 Fieber		das Fieber	سخونية / حمّى	fever
-gestern		Adverb	امبارح	yesterday
+gestern		Adverb	أمس	yesterday
 Grad		das Grad, -e	درجة	degree
 Grippe		die Grippe	إنفلونزا	flu
 Haddad		Name	حدّاد (اسم)	Haddad (name)
-Hals		der Hals, Hälse	زور / رقبة	throat, neck
-Halsschmerzen		die Halsschmerzen (Pl.)	وجع زور	sore throat
+Hals		der Hals, Hälse	رقبة / حلق	throat, neck
+Halsschmerzen		die Halsschmerzen (Pl.)	ألم في الحلق	sore throat
 Kopfschmerzen		die Kopfschmerzen (Pl.)	صداع	headache
 Krankmeldung		die Krankmeldung, -en	إجازة مرضية (ورقة)	sick note
 Mund		der Mund, Münder	بُق	mouth
-niemand		Pronomen	ولا حد	nobody
+niemand		Pronomen	لا أحد	nobody
 Praxis		die Praxis, Praxen	عيادة	(doctor's) practice
 Schulz		Name	شولتس (اسم)	Schulz (name)
-Wartezimmer		das Wartezimmer, -	أوضة الانتظار	waiting room
-weh		weh tun: Es tut weh.	بيوجع	sore (weh tun = to hurt)
+Wartezimmer		das Wartezimmer, -	غرفة الانتظار	waiting room
+weh		weh tun: Es tut weh.	يؤلم	sore (weh tun = to hurt)
 Elektroniker		der Elektroniker, -	فنّي إلكترونيات	electronics technician
 Elena		Name	إيلينا (اسم)	Elena (name)
 Frankfurt		Stadt in Deutschland	فرانكفورت	Frankfurt
@@ -103,19 +103,19 @@ Yassin		Name	ياسين (اسم)	Yassin (name)
 Dirndl		das Dirndl, -	فستان بافاري تقليدي	dirndl
 Feuerwerk		das Feuerwerk, -e	صواريخ / ألعاب نارية	fireworks
 Frohes	Frohe,frohe,frohes	froh (Adjektiv)	سعيد	happy
-Garten		der Garten, Gärten	جنينة	garden
+Garten		der Garten, Gärten	حديقة	garden
 Heiligabend		der Heiligabend	ليلة الكريسماس	Christmas Eve
 Januar		der Januar	يناير	January
 Kekse	Keks	der Keks, -e	بسكوت	biscuits
 Kinderpunsch		der Kinderpunsch	مشروب سخن للأطفال	children's punch
 Lebkuchen		der Lebkuchen, -	كيك الجنزبيل	gingerbread
-Lederhose		die Lederhose, -n	بنطلون جلد بافاري	lederhosen
+Lederhose		die Lederhose, -n	سروال جلدي بافاري	lederhosen
 Muslime	Muslim,Muslimin	der Muslim, -e	مسلمين	Muslims
 Osterhasen	Osterhase	der Osterhase, -n	أرنب عيد الفصح	Easter bunny
-Ostermontag		der Ostermontag	اتنين الفصح	Easter Monday
+Ostermontag		der Ostermontag	اثنين الفصح	Easter Monday
 Ostern		Ostern (ohne Artikel)	عيد الفصح	Easter
 Ramadan		der Ramadan	رمضان	Ramadan
-Schönes	Schöne	schön (Adjektiv)	حلو	nice
+Schönes	Schöne	schön (Adjektiv)	جميل	nice
 Silvester		Silvester (ohne Artikel)	ليلة رأس السنة	New Year's Eve
 Weihnachten		Weihnachten (ohne Artikel)	الكريسماس	Christmas
 Weihnachtsmarkt		der Weihnachtsmarkt, -märkte	سوق الكريسماس	Christmas market
@@ -133,16 +133,16 @@ Fahrkarte		die Fahrkarte, -n	تذكرة	ticket
 Lukas		Name	لوكاس (اسم)	Lukas (name)
 Musik		die Musik	مزيكا	music
 praktisch		Adjektiv	عملي	practical, handy
-Smartphone		das Smartphone, -s	موبايل سمارت	smartphone
+Smartphone		das Smartphone, -s	هاتف ذكي	smartphone
 Test		der Test, -s	تجربة / اختبار	test
 Wecker		der Wecker, -	منبّه	alarm clock
 Einkaufsliste		die Einkaufsliste, -n	قايمة المشتريات	shopping list
 gesund	Gesundes,gesunde,gesunden	Adjektiv	صحي	healthy
 Hunger		der Hunger	جوع	hunger
 Kasse		die Kasse, -n	الكاشير	till, checkout
-Kühlschrank		der Kühlschrank, -schränke	تلاجة	fridge
+Kühlschrank		der Kühlschrank, -schränke	ثلاجة	fridge
 Milch		die Milch	لبن	milk
-Nachtisch		der Nachtisch, -e	حلو بعد الأكل	dessert
+Nachtisch		der Nachtisch, -e	الحلوى بعد الطعام	dessert
 Nudeln	Nudel	die Nudel, -n	مكرونة	pasta, noodles
 Paprika		die Paprika, -s	فلفل رومي	pepper
 Pizza		die Pizza, Pizzen	بيتزا	pizza
@@ -165,14 +165,14 @@ Olena		Name	أولينا (اسم)	Olena (name)
 Türkei		die Türkei	تركيا	Turkey
 Ukraine		die Ukraine	أوكرانيا	Ukraine
 vierzehn		Zahl	أربعتاشر	fourteen
-zweit		zu zweit	اتنين اتنين	in pairs
+zweit		zu zweit	اثنين اثنين	in pairs
 Donnerstag		der Donnerstag	الخميس	Thursday
 Gartenstraße		Straßenname	شارع جارتن	Garden Street
 Kühlbox		die Kühlbox, -en	ديب فريزر صغير / كولمان	cool box
 Lisa		Name	ليزا (اسم)	Lisa (name)
 Nummer		die Nummer, -n	رقم	number
 Tom		Name	توم (اسم)	Tom (name)
-Balkon		der Balkon, -e	بلكونة	balcony
+Balkon		der Balkon, -e	شرفة	balcony
 Brandenburger		Brandenburger Tor	بوابة براندنبورج	Brandenburg (Gate)
 Bäcker		der Bäcker, -	فرن / خبّاز	baker('s)
 Erzieherin		die Erzieherin, -nen	مربّية في حضانة	nursery teacher (f)
@@ -185,16 +185,16 @@ Tor		das Tor, -e	بوابة	gate
 Verkäuferin		die Verkäuferin, -nen	بيّاعة	shop assistant (f)
 Assuan		Stadt in Ägypten	أسوان	Aswan
 Dezember		der Dezember	ديسمبر	December
-draußen		Adverb	برّه	outside
+draußen		Adverb	في الخارج	outside
 Frühling		der Frühling	الربيع	spring
 grün		Adjektiv	أخضر	green
 heiß		Adjektiv	حر جدًا	hot
 Herbst		der Herbst	الخريف	autumn
 Jahreszeit		die Jahreszeit, -en	فصل من فصول السنة	season
-kühl		Adjektiv	ساقع شوية	cool
+kühl		Adjektiv	بارد قليلًا	cool
 Lieblingsjahreszeit		die Lieblingsjahreszeit	الفصل المفضّل	favourite season
 null		Zahl	صفر	zero
-Omars		Name (Genitiv)	بتاع عمر	Omar's
+Omars		Name (Genitiv)	لعمر (ملكية)	Omar's
 Regenschirm		der Regenschirm, -e	شمسية (للمطر)	umbrella
 regnerisch		Adjektiv	ممطر	rainy
 Schal		der Schal, -s	كوفية / شال	scarf
@@ -202,4 +202,4 @@ Schnee		der Schnee	تلج	snow
 Sonnenbrille		die Sonnenbrille, -n	نضارة شمس	sunglasses
 sonnig		Adjektiv	مشمس	sunny
 Temperatur		die Temperatur, -en	درجة الحرارة	temperature
-windig		Adjektiv	فيه هوا	windy
+windig		Adjektiv	جوّ عاصف	windy

@@ -10,11 +10,11 @@
 #                                  w: words of the dialogue, q: question | right | wrong | wrong | why (ar) | why (en)
 #   @task id | level | title       a writing task: t.ar:, t.en:, need: words that must appear (; separated), model: German model text
 @field pflege | heart-rate-monitor | B1–B2 | Pflegefachmann / Pflegefachfrau | التمريض (Pflegefachmann / Pflegefachfrau) | Nursing (Pflegefachmann / Pflegefachfrau)
-x.ar: أكتر Ausbildung مطلوبة للمصريين. 3 سنين بين مدرسة التمريض والمستشفى ودار المسنين والرعاية المنزلية، وبعدها شهادة معترف بيها في كل أوروبا. هنا هتتعلّم الكلام اللي بتحتاجه كل يوم مع المريض والزمايل والدكتور: الاستقبال، والعلامات الحيوية، والألم، والنظافة الشخصية، والتسليم بين الورديات، والأدوية، والطوارئ، والتقرير المكتوب.
+x.ar: أكثر Ausbildung مطلوبة للمصريين. 3 سنوات بين مدرسة التمريض والمستشفى ودار المسنين والرعاية المنزلية، وبعدها شهادة معترف بها في كل أوروبا. هنا تتعلّم الكلام الذي تحتاجه كل يوم مع المريض والزملاء والطبيب: الاستقبال، والعلامات الحيوية، والألم، والنظافة الشخصية، والتسليم بين الورديات، والأدوية، والطوارئ، والتقرير المكتوب.
 x.en: The Ausbildung most in demand for Egyptians. Three years between nursing school, hospital, care home and home care, then a qualification recognised all over Europe. Here you learn the language you need every day with patients, colleagues and doctors: admission, vital signs, pain, personal care, shift handover, medication, emergencies and the written report.
 x.de: Die gefragteste Ausbildung. Drei Jahre im Wechsel zwischen Pflegeschule, Krankenhaus, Pflegeheim und ambulanter Pflege, danach ein Abschluss, der in ganz Europa anerkannt ist.
 fact: Dauer | 3 Jahre (Vollzeit), 2.100 Std. Theorie + 2.500 Std. Praxis | 3 سنين: 2100 ساعة نظري و2500 ساعة عملي | 3 years: 2,100 hours theory, 2,500 hours practice
-fact: Deutsch | meist B1, viele Schulen wünschen B2 | غالبًا B1، ومدارس كتير بتطلب B2 | usually B1, many schools ask for B2
+fact: Deutsch | meist B1, viele Schulen wünschen B2 | غالبًا B1، ومدارس كثيرة تطلب B2 | usually B1, many schools ask for B2
 fact: Schulabschluss | mittlerer Schulabschluss (≈ 10 Jahre Schule) | شهادة تعادل 10 سنين دراسة (إعدادية + سنة) على الأقل | school leaving certificate after about 10 years
 fact: Vergütung | TVAöD-Pflege ab 1.5.2026: 1.490 € / 1.552 € / 1.653 € brutto (1./2./3. Jahr) | في المستشفيات الحكومية من مايو 2026: حوالي 1490 / 1552 / 1653 يورو قبل الضرايب | public hospitals from May 2026: about €1,490 / €1,552 / €1,653 gross
 fact: Abschluss | staatliche Prüfung: schriftlich, mündlich, praktisch | امتحان حكومي: تحريري وشفهي وعملي | state exam: written, oral, practical
@@ -67,22 +67,22 @@ w: die Allergie, -n | الحساسية | allergy
 w: nüchtern | صايم (من غير أكل ولا شرب) | fasting, nil by mouth
 w: die Desinfektion | التطهير | disinfection
 w: die Handschuhe (Pl.) | الجوانتي | gloves
-p: Guten Morgen, ich bin Ihre Pflegekraft für heute. | صباح الخير، أنا الممرض/ة بتاعك النهارده. | Good morning, I'm your nurse for today.
-p: Haben Sie Schmerzen? Wo genau? | عندك ألم؟ فين بالظبط؟ | Are you in pain? Where exactly?
+p: Guten Morgen, ich bin Ihre Pflegekraft für heute. | صباح الخير، أنا الممرض/ة المسؤول/ة عنك اليوم. | Good morning, I'm your nurse for today.
+p: Haben Sie Schmerzen? Wo genau? | هل عندك ألم؟ أين بالضبط؟ | Are you in pain? Where exactly?
 p: Auf einer Skala von 0 bis 10: Wie stark sind die Schmerzen? | من 0 لـ 10: الألم قد إيه؟ | On a scale from 0 to 10, how bad is the pain?
-p: Ich messe jetzt Ihren Blutdruck. | هقيس ضغطك دلوقتي. | I'm going to take your blood pressure now.
+p: Ich messe jetzt Ihren Blutdruck. | سأقيس ضغطك الآن. | I'm going to take your blood pressure now.
 p: Bitte machen Sie den Arm frei. | لو سمحت شمّر دراعك. | Please uncover your arm.
 p: Brauchen Sie Hilfe beim Waschen? | محتاج مساعدة في الغسيل؟ | Do you need help with washing?
-p: Bitte klingeln Sie, wenn Sie etwas brauchen. | اضغط الجرس لو احتجت حاجة. | Please ring if you need anything.
+p: Bitte klingeln Sie, wenn Sie etwas brauchen. | اضغط الجرس إذا احتجت شيئًا. | Please ring if you need anything.
 p: Sie dürfen ab Mitternacht nichts mehr essen und trinken. | ممنوع تاكل أو تشرب من نص الليل. | You mustn't eat or drink anything after midnight.
 p: Ich sage der Ärztin Bescheid. | هبلّغ الدكتورة. | I'll let the doctor know.
-p: Leider darf ich am Telefon keine Auskunft geben. | للأسف مسموحليش أدّي معلومات في التليفون. | Unfortunately I can't give information on the phone.
-p: Der Patient ist kreislaufstabil. | المريض حالته مستقرة (الضغط والنبض كويسين). | The patient is haemodynamically stable.
-p: Ich habe das in der Dokumentation eingetragen. | كتبت ده في التوثيق. | I've entered that in the documentation.
+p: Leider darf ich am Telefon keine Auskunft geben. | للأسف غير مسموح لي أن أعطي معلومات بالهاتف. | Unfortunately I can't give information on the phone.
+p: Der Patient ist kreislaufstabil. | حالة المريض مستقرة (الضغط والنبض جيدان). | The patient is haemodynamically stable.
+p: Ich habe das in der Dokumentation eingetragen. | كتبت ذلك في التوثيق. | I've entered that in the documentation.
 
 @unit b-pf-aufnahme | B1 | Die Aufnahme auf Station
 who: A=Pflegerin Sara; B=Herr Becker
-sit.ar: ممرضة بتستقبل مريض جديد في القسم وبتسأله أسئلة الاستقبال (الأنامنيز).
+sit.ar: ممرضة تستقبل مريضًا جديدًا في القسم وتسأله أسئلة الاستقبال (التاريخ المرضي).
 sit.en: A nurse admits a new patient to the ward and asks the admission questions.
 A: Guten Tag, Herr Becker. Ich bin Sara, Ihre Pflegekraft für heute. Ich habe ein paar Fragen zur Aufnahme.
 B: Guten Tag. Ja, natürlich, fragen Sie ruhig.
@@ -110,7 +110,7 @@ q: Warum darf er nichts trinken? | Er muss vielleicht operiert werden. | Er hat 
 
 @unit b-pf-vital | A2 | Vitalzeichen am Morgen
 who: A=Frau Schulz; B=Pfleger Omar
-sit.ar: ممرض بيقيس الضغط والنبض والحرارة لمريضة الصبح.
+sit.ar: ممرض يقيس الضغط والنبض والحرارة لمريضة في الصباح.
 sit.en: A nurse measures a patient's blood pressure, pulse and temperature in the morning.
 B: Guten Morgen, Frau Schulz. Wie haben Sie geschlafen?
 A: Ach, nicht so gut. Mir war in der Nacht ein bisschen schwindelig.
@@ -134,7 +134,7 @@ q: Was soll Frau Schulz tun? | langsam aufstehen und genug trinken | im Bett ble
 
 @unit b-pf-schmerz | B1 | Schmerzen nach der Operation
 who: A=Pflegerin Lina; B=Herr Kaya
-sit.ar: مريض بعد عملية في الركبة عنده ألم، والممرضة بتسأله عن قوّته ونوعه.
+sit.ar: مريض بعد عملية في الركبة عنده ألم، والممرضة تسأله عن قوّته ونوعه.
 sit.en: After knee surgery a patient is in pain; the nurse asks about how strong it is and what it is like.
 B: Schwester, entschuldigen Sie, mein Knie tut sehr weh.
 A: Das schaue ich mir gleich an, Herr Kaya. Auf einer Skala von null bis zehn: Wie stark sind die Schmerzen?
@@ -147,19 +147,19 @@ A: Dann dürfen Sie jetzt wieder etwas bekommen. Ich hole die Tablette und lege 
 B: Danke, das wäre gut.
 A: Ich komme in einer halben Stunde wieder und frage noch einmal nach. Wenn die Schmerzen stärker werden, sage ich der Ärztin Bescheid.
 w: wehtun | يوجع | to hurt
-w: stechend | زي الشكّة | stabbing
+w: stechend | مثل الوخز | stabbing
 w: brennend | حرقان | burning
 w: dumpf | ألم تقيل مكتوم | dull
 w: das Schmerzmittel | مسكّن | painkiller
 w: das Kühlpack | كمّادة تلج | cold pack
-w: nachfragen | يسأل تاني ويتابع | to check back
+w: nachfragen | يعاود السؤال ويتابع | to check back
 q: Wie stark sind die Schmerzen jetzt? | sieben | vier | zehn | «Ich würde sagen, sieben.» | “Ich würde sagen, sieben.”
 q: Wann tut es besonders weh? | wenn er das Bein bewegt | wenn er schläft | nach dem Essen | «besonders wenn ich das Bein bewege» | “besonders wenn ich das Bein bewege”
 q: Was macht die Pflegerin? | Sie bringt eine Tablette und ein Kühlpack. | Sie ruft sofort die Ärztin. | Sie gibt ihm eine Spritze. | «Ich hole die Tablette und lege Ihnen ein Kühlpack auf das Knie.» | She brings a tablet and a cold pack.
 
 @unit b-pf-pflege | B1 | Hilfe bei der Körperpflege
 who: A=Pflegerin Mariam; B=Frau Wolf
-sit.ar: ممرضة بتساعد ست كبيرة في الغسيل الصبح وبتحترم خصوصيتها.
+sit.ar: ممرضة تساعد سيدة كبيرة في الاغتسال صباحًا وتحترم خصوصيتها.
 sit.en: A nurse helps an elderly woman wash in the morning and respects her privacy.
 A: Guten Morgen, Frau Wolf. Möchten Sie sich jetzt waschen, oder lieber nach dem Frühstück?
 B: Lieber jetzt, dann bin ich fertig, wenn mein Sohn kommt.
@@ -200,12 +200,12 @@ A: Nein, das möchte sie nicht. Wir haben das Bett ganz tief gestellt und eine S
 B: Mache ich. Danke, Julia, schönen Feierabend!
 w: der Verdacht auf | اشتباه في | suspected
 w: die Blinddarmentzündung | التهاب الزايدة | appendicitis
-w: gut verlaufen | عدّت كويس | to go well
+w: gut verlaufen | مرّت بسلام | to go well
 w: die Kurve | ملف المريض (الشارت) | patient chart
-w: verwirrt | مش مركّز / تايه | confused
+w: verwirrt | غير مركّز / مشوّش | confused
 w: die Sturzgefahr | خطر الوقوع | risk of falling
 w: das Bettgitter | سور السرير | bed rail
-w: der Feierabend | خلاص الشغل | end of the working day
+w: der Feierabend | نهاية العمل | end of the working day
 q: Was muss Ahmed um vier Uhr machen? | nach den Schmerzen fragen | die Wunde verbinden | Herrn Becker etwas zu essen geben | «Bitte um vier noch einmal nachfragen.» | “Bitte um vier noch einmal nachfragen.”
 q: Was darf Herr Becker ab achtzehn Uhr? | Tee und Wasser trinken | normal essen | aufstehen und spazieren gehen | «Ab achtzehn Uhr Tee und Wasser, aber noch nichts essen.» | “Ab achtzehn Uhr Tee und Wasser.”
 q: Was hat das Team gegen den Sturz von Frau Wolf gemacht? | Bett tief gestellt und eine Sensormatte gelegt | das Bettgitter hochgemacht | ihr ein Schlafmittel gegeben | «Wir haben das Bett ganz tief gestellt und eine Sensormatte gelegt.» | Bed lowered and a sensor mat.
@@ -237,7 +237,7 @@ q: Was bedeutet „nüchtern abnehmen“? | Blut abnehmen, bevor die Patientin i
 
 @unit b-pf-sturz | B1 | Ein Sturz im Zimmer
 who: A=Pflegerin Lina; B=Herr Schmidt
-sit.ar: ممرضة بتلاقي مريض واقع على الأرض، بتطمّنه وبتتصرف خطوة بخطوة.
+sit.ar: ممرضة تجد مريضًا واقعًا على الأرض، تطمئنه وتتصرف خطوة بخطوة.
 sit.en: A nurse finds a patient on the floor, calms him and acts step by step.
 A: Herr Schmidt! Bleiben Sie bitte liegen, ich bin bei Ihnen. Was ist passiert?
 B: Ich wollte zur Toilette und bin einfach umgefallen.
@@ -253,7 +253,7 @@ A: Ich messe gleich Blutdruck und Puls, und dann sieht sich die Ärztin Ihre Hü
 w: umfallen | يقع | to fall over
 w: sich den Kopf stoßen | يخبط راسه | to hit one's head
 w: die Hüfte | الورك | hip
-w: zu zweit | اتنين مع بعض | the two of us
+w: zu zweit | اثنان معًا | the two of us
 w: stören | يزعج | to disturb
 w: das Sturzprotokoll | محضر الوقوع | fall report
 q: Warum ist Herr Schmidt aufgestanden? | Er wollte zur Toilette. | Er wollte telefonieren. | Er hatte Durst. | «Ich wollte zur Toilette» | “Ich wollte zur Toilette”
@@ -262,7 +262,7 @@ q: Was macht die Pflegerin zuerst? | Sie sagt ihm, er soll liegen bleiben. | Sie
 
 @unit b-pf-telefon | B2 | Angehörige am Telefon
 who: A=Pflegerin Sara; B=Herr Becker junior
-sit.ar: ابن المريض بيتصل يسأل عن حالة أبوه، والممرضة لازم تحافظ على سرّية المهنة.
+sit.ar: ابن المريض يتصل ليسأل عن حالة أبيه، والممرضة يجب أن تحافظ على سرّية المهنة.
 sit.en: A patient's son calls to ask how his father is; the nurse has to respect confidentiality.
 A: Station drei, Schwester Sara, guten Tag.
 B: Guten Tag, hier ist Thomas Becker. Mein Vater liegt bei Ihnen. Wie ist die Operation gelaufen?
@@ -278,14 +278,14 @@ w: die Auskunft | معلومة | information
 w: am Apparat | على التليفون | on the line
 w: der Datenschutz | حماية البيانات | data protection
 w: sich Sorgen machen | يقلق | to worry
-w: die Besuchszeit | ميعاد الزيارة | visiting hours
+w: die Besuchszeit | موعد الزيارة | visiting hours
 w: die Schweigepflichtentbindung | تصريح بالإفصاح عن المعلومات | release from confidentiality
 q: Warum gibt die Pflegerin keine Auskunft? | wegen des Datenschutzes | weil sie keine Zeit hat | weil die Operation noch läuft | «Es geht um den Datenschutz Ihres Vaters.» | “Es geht um den Datenschutz Ihres Vaters.”
 q: Was schlägt die Pflegerin vor? | Sie bringt dem Vater das Telefon. | Der Sohn soll morgen wieder anrufen. | Die Ärztin ruft zurück. | «Ich kann ihm aber gern das Telefon ans Bett bringen» | She brings the phone to the father.
 q: Wann darf die Pflegerin in Zukunft Auskunft geben? | wenn der Vater eine Entbindung von der Schweigepflicht unterschreibt | wenn der Sohn ins Krankenhaus kommt | nie | «Wenn Ihr Vater eine Schweigepflichtentbindung unterschreibt…» | After the father signs a release.
 
 @task b-pf-bericht | B1 | Pflegebericht schreiben
-t.ar: اكتب تقرير تمريض قصير (5–7 جمل) عن Herr Schmidt بعد الوقعة: الساعة، حصل إيه، مكان الألم، العلامات الحيوية، عملت إيه، ومين بلّغت. التقرير في ألمانيا بيتكتب بجمل قصيرة وموضوعية، من غير رأيك الشخصي.
+t.ar: اكتب تقرير تمريض قصيرًا (5–7 جمل) عن Herr Schmidt بعد السقوط: الساعة، ماذا حدث، مكان الألم، العلامات الحيوية، ماذا فعلت، ومن أبلغت. يُكتب التقرير في ألمانيا بجمل قصيرة وموضوعية، بدون رأيك الشخصي.
 t.en: Write a short care report (5–7 sentences) about Herr Schmidt after his fall: time, what happened, where the pain is, vital signs, what you did and whom you informed. German care reports use short, objective sentences without personal opinions.
 need: Uhr; Sturz; Hüfte; Blutdruck; Puls; Ärztin; informiert
 model: 02:15 Uhr: Patient vor dem Bett auf dem Boden liegend aufgefunden. Laut Patient wollte er allein zur Toilette gehen. Kein Kopfanprall laut Patient. Schmerzen an der linken Hüfte, Schmerzskala 5. Beine beweglich. Blutdruck (RR) 135/85 mmHg, Puls 92/min. Patient mit zwei Pflegekräften ins Bett mobilisiert. Diensthabende Ärztin informiert, Sturzprotokoll ausgefüllt. Patient erneut auf Klingel hingewiesen.

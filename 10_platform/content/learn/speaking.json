@@ -43,7 +43,7 @@
     ],
     [
      "Ich spreche …",
-     "بتكلم …",
+     "أتكلم …",
      "I speak …"
     ],
     [
@@ -111,7 +111,7 @@
    "exam": "Format: Goethe A1 · Sprechen Teil 2",
    "t": {
     "de": "Thema „Einkaufen“. Stellen Sie mit den Wörtern Fragen und antworten Sie: Brot – Preis – Öffnungszeiten – Karte.",
-    "ar": "موضوع «التسوّق». اسأل بالكلمات دي وجاوب: عيش – سعر – مواعيد – كارت.",
+    "ar": "موضوع «التسوّق». اسأل بهذه الكلمات وأجب: خبز – سعر – مواعيد – بطاقة.",
     "en": "Topic “Shopping”. Ask and answer questions with: bread – price – opening hours – card."
    },
    "prep": [
@@ -126,17 +126,17 @@
     ],
     [
      "Wann öffnet …?",
-     "… بيفتح إمتى؟",
+     "متى يفتح …؟",
      "When does … open?"
     ],
     [
      "Kann ich mit Karte zahlen?",
-     "أقدر أدفع بالكارت؟",
+     "هل يمكنني الدفع بالبطاقة؟",
      "Can I pay by card?"
     ],
     [
      "Wo gibt es …?",
-     "فين ألاقي …؟",
+     "أين أجد …؟",
      "Where is there …?"
     ]
    ],
@@ -198,7 +198,7 @@
    "exam": "Format: Goethe A1 · Sprechen Teil 3",
    "t": {
     "de": "Bitten Sie höflich um etwas: Fenster öffnen, Stift, Wasser, langsamer sprechen. Reagieren Sie auf die Bitte.",
-    "ar": "اطلب حاجات بأدب: تفتح الشباك، قلم، مية، تتكلم أبطأ. ورد على الطلب.",
+    "ar": "اطلب أشياء بأدب: فتح الشباك، قلم، ماء، الكلام ببطء. ورد على الطلب.",
     "en": "Ask politely: open the window, a pen, water, speak more slowly. React to the request."
    },
    "prep": [
@@ -208,17 +208,17 @@
    "phr": [
     [
      "Können Sie bitte …?",
-     "ممكن حضرتك …؟",
+     "هل يمكن لحضرتك أن …؟",
      "Could you please …?"
     ],
     [
      "Haben Sie …?",
-     "عندك …؟",
+     "هل عندك …؟",
      "Do you have …?"
     ],
     [
      "Ich möchte bitte …",
-     "لو سمحت عايز …",
+     "من فضلك أريد …",
      "I would like …"
     ],
     [
@@ -285,7 +285,7 @@
    "exam": "Bildbeschreibung (A1)",
    "t": {
     "de": "Sehen Sie das Foto an. Was sehen Sie? Wer ist da? Was machen die Leute? Was kann man kaufen?",
-    "ar": "بص على الصورة: شايف إيه؟ مين موجود؟ الناس بتعمل إيه؟ ممكن نشتري إيه؟",
+    "ar": "انظر إلى الصورة: ماذا ترى؟ من موجود؟ ماذا يفعل الناس؟ ماذا يمكن أن نشتري؟",
     "en": "Look at the photo. What do you see? Who is there? What are people doing? What can you buy?"
    },
    "prep": [
@@ -307,12 +307,12 @@
     ],
     [
      "Es gibt …",
-     "فيه …",
+     "يوجد …",
      "There is/are …"
     ],
     [
      "Die Leute kaufen …",
-     "الناس بتشتري …",
+     "الناس يشترون …",
      "People are buying …"
     ],
     [
@@ -369,7 +369,7 @@
    "exam": "Rollenspiel (A1)",
    "t": {
     "de": "Sie rufen in der Arztpraxis an. Sagen Sie Ihren Namen und Ihr Problem und machen Sie einen Termin.",
-    "ar": "بتتصل بالعيادة. قول اسمك ومشكلتك وخد ميعاد.",
+    "ar": "تتصل بالعيادة. قل اسمك ومشكلتك واحجز موعدًا.",
     "en": "Call the doctor's surgery. Give your name and problem and make an appointment."
    },
    "prep": [
@@ -391,12 +391,12 @@
     ],
     [
      "Ich brauche einen Termin.",
-     "محتاج ميعاد.",
+     "أحتاج موعدًا.",
      "I need an appointment."
     ],
     [
      "Geht es am … um …?",
-     "ينفع يوم … الساعة …؟",
+     "هل يناسب يوم … الساعة …؟",
      "Is … at … possible?"
     ],
     [
@@ -462,7 +462,7 @@
    "exam": "Kurzvortrag (A1)",
    "t": {
     "de": "Erzählen Sie etwa eine Minute von Ihrer Familie: Wer? Wie alt? Wo wohnen sie? Was machen sie?",
-    "ar": "احكي دقيقة عن عيلتك: مين، كام سنة، ساكنين فين، بيعملوا إيه.",
+    "ar": "تكلم دقيقة عن عائلتك: من هم، كم عمرهم، أين يسكنون، ماذا يعملون.",
     "en": "Talk for about a minute about your family: who, age, where they live, what they do."
    },
    "prep": [
@@ -494,7 +494,7 @@
     ],
     [
      "Er/Sie arbeitet als …",
-     "بيشتغل …",
+     "هو يعمل …",
      "He/She works as …"
     ]
    ],
@@ -546,7 +546,7 @@
    "exam": "Bildbeschreibung (A1)",
    "t": {
     "de": "Beschreiben Sie das Foto: Welches Zimmer ist das? Was steht da? Wie finden Sie das Zimmer?",
-    "ar": "وصف الصورة: دي أنهي أوضة؟ فيها إيه؟ رأيك فيها إيه؟",
+    "ar": "صف الصورة: أي غرفة هذه؟ ماذا يوجد فيها؟ ما رأيك فيها؟",
     "en": "Describe the photo: which room is it, what is in it, what do you think of it?"
    },
    "prep": [
@@ -558,17 +558,17 @@
    "phr": [
     [
      "Das ist ein/eine …",
-     "ده/دي …",
+     "هذا/هذه …",
      "This is a …"
     ],
     [
      "Da steht ein Tisch / ein Sofa.",
-     "فيه ترابيزة / كنبة.",
+     "توجد طاولة / أريكة.",
      "There is a table / sofa."
     ],
     [
      "Das Zimmer ist hell / gemütlich.",
-     "الأوضة منوّرة / مريحة.",
+     "الغرفة مضيئة / مريحة.",
      "The room is bright / cosy."
     ],
     [
@@ -621,7 +621,7 @@
    "exam": "Format: telc A1 · Sprechen (Gespräch)",
    "t": {
     "de": "Planen Sie mit einem Freund den Samstag: Wohin? Wann? Was bringen Sie mit?",
-    "ar": "خطّط مع صاحبك ليوم السبت: هتروحوا فين، إمتى، وهتجيبوا إيه.",
+    "ar": "خطّط مع صديقك ليوم السبت: أين تذهبان، متى، وماذا تحضران.",
     "en": "Plan Saturday with a friend: where, when, what to bring."
    },
    "prep": [
@@ -643,7 +643,7 @@
     ],
     [
      "Gute Idee!",
-     "فكرة حلوة!",
+     "فكرة جميلة!",
      "Good idea!"
     ],
     [
@@ -653,7 +653,7 @@
     ],
     [
      "Ich bringe … mit.",
-     "هجيب معايا …",
+     "سأحضر معي …",
      "I'll bring …"
     ]
    ],
@@ -706,7 +706,7 @@
    "exam": "Format: Goethe A2 · Sprechen Teil 2",
    "t": {
     "de": "Erzählen Sie von Ihrem letzten Wochenende: Was haben Sie gemacht? Mit wem? Wie war es?",
-    "ar": "احكي عن الويك إند اللي فات: عملت إيه، مع مين، وكان عامل إزاي.",
+    "ar": "احكِ عن عطلة نهاية الأسبوع الماضية: ماذا فعلت، مع من، وكيف كانت.",
     "en": "Talk about last weekend: what you did, with whom, how it was."
    },
    "prep": [
@@ -722,7 +722,7 @@
     ],
     [
      "Zuerst …, dann …, danach …",
-     "الأول …، وبعدين …، وبعد كده …",
+     "أولًا …، ثم …، وبعد ذلك …",
      "First …, then …, after that …"
     ],
     [
@@ -732,12 +732,12 @@
     ],
     [
      "Es war sehr schön / langweilig.",
-     "كان حلو جدًا / ممل.",
+     "كان جميلًا جدًا / مملًا.",
      "It was lovely / boring."
     ],
     [
      "Am besten hat mir … gefallen.",
-     "أكتر حاجة عجبتني …",
+     "أكثر شيء أعجبني …",
      "I liked … best."
     ]
    ],
@@ -790,7 +790,7 @@
    "exam": "Format: Goethe A2 · Sprechen Teil 3",
    "t": {
     "de": "Sie und Ihr Partner wollen einer Kollegin ein Abschiedsgeschenk kaufen. Finden Sie einen Termin und einigen Sie sich auf ein Geschenk.",
-    "ar": "انت وزميلك عايزين تشتروا هدية وداع لزميلة. اتفقوا على ميعاد وعلى الهدية.",
+    "ar": "أنت وزميلك تريدان شراء هدية وداع لزميلة. اتفقا على موعد وعلى الهدية.",
     "en": "You and a partner want to buy a leaving present for a colleague. Find a time and agree on a present."
    },
    "prep": [
@@ -807,17 +807,17 @@
     ],
     [
      "Da kann ich leider nicht, weil …",
-     "للأسف مش هينفع علشان …",
+     "للأسف لا يناسبني لأن …",
      "I can't then, because …"
     ],
     [
      "Wie wäre es mit …?",
-     "إيه رأيك في …؟",
+     "ما رأيك في …؟",
      "How about …?"
     ],
     [
      "Das ist eine gute Idee, aber …",
-     "فكرة حلوة بس …",
+     "فكرة جميلة لكن …",
      "That's a good idea, but …"
     ],
     [
@@ -875,7 +875,7 @@
    "exam": "Bildbeschreibung (A2)",
    "t": {
     "de": "Beschreiben Sie das Foto und erzählen Sie: Waren Sie schon einmal im Krankenhaus? Wie war es?",
-    "ar": "وصف الصورة واحكي: دخلت مستشفى قبل كده؟ كانت التجربة عاملة إزاي؟",
+    "ar": "صف الصورة واحكِ: هل دخلت مستشفى من قبل؟ كيف كانت التجربة؟",
     "en": "Describe the photo and say whether you have been in hospital and how it was."
    },
    "prep": [
@@ -886,7 +886,7 @@
    "phr": [
     [
      "Auf dem Foto sieht man …",
-     "في الصورة بنشوف …",
+     "في الصورة نرى …",
      "In the photo you can see …"
     ],
     [
@@ -901,7 +901,7 @@
     ],
     [
      "Ich war schon einmal …",
-     "كنت قبل كده …",
+     "كنت من قبل …",
      "I have been … before"
     ]
    ],
@@ -949,7 +949,7 @@
    "exam": "Rollenspiel (A2)",
    "t": {
     "de": "Ihre Waschmaschine im Keller ist kaputt. Rufen Sie den Hausmeister an: Problem beschreiben, Termin vereinbaren.",
-    "ar": "الغسالة في البدروم بايظة. اتصل بالبواب/الحارس: وصف المشكلة واتفق على ميعاد.",
+    "ar": "الغسالة في القبو معطلة. اتصل بحارس العمارة: صف المشكلة واتفق على موعد.",
     "en": "The washing machine in the basement is broken. Call the caretaker: describe the problem and arrange a time."
    },
    "prep": [
@@ -961,17 +961,17 @@
    "phr": [
     [
      "Ich rufe an, weil …",
-     "بتصل علشان …",
+     "أتصل بسبب …",
      "I'm calling because …"
     ],
     [
      "Seit gestern funktioniert … nicht.",
-     "من امبارح … مش شغالة.",
+     "منذ أمس … لا تعمل.",
      "… hasn't worked since yesterday."
     ],
     [
      "Könnten Sie bitte … ?",
-     "ممكن حضرتك …؟",
+     "هل يمكن لحضرتك أن …؟",
      "Could you please …?"
     ],
     [
@@ -1044,7 +1044,7 @@
    "phr": [
     [
      "Ich finde … besser, weil …",
-     "شايف … أحسن علشان …",
+     "أرى أن … أفضل لأن …",
      "I think … is better because …"
     ],
     [
@@ -1054,12 +1054,12 @@
     ],
     [
      "Und was meinst du?",
-     "وانت رأيك إيه؟",
+     "وما رأيك أنت؟",
      "And what do you think?"
     ],
     [
      "Da hast du recht.",
-     "عندك حق.",
+     "معك حق.",
      "You're right."
     ]
    ],
@@ -1112,7 +1112,7 @@
    "exam": "Rollenspiel (A2)",
    "t": {
     "de": "Eine Touristin fragt Sie nach dem Weg zum Bahnhof. Erklären Sie den Weg.",
-    "ar": "سايحة بتسألك على طريق محطة القطر. اشرح لها الطريق.",
+    "ar": "سائحة تسألك عن طريق محطة القطار. اشرح لها الطريق.",
     "en": "A tourist asks you the way to the station. Explain the way."
    },
    "prep": [
@@ -1128,7 +1128,7 @@
     ],
     [
      "Biegen Sie an der Ampel links ab.",
-     "لفّي شمال عند الإشارة.",
+     "اتجهي يسارًا عند الإشارة.",
      "Turn left at the lights."
     ],
     [
@@ -1138,7 +1138,7 @@
     ],
     [
      "Das dauert ungefähr … Minuten.",
-     "ده ياخد حوالي … دقيقة.",
+     "هذا يستغرق حوالي … دقيقة.",
      "It takes about … minutes."
     ]
    ],
@@ -1195,7 +1195,7 @@
    "exam": "Bildbeschreibung (A2)",
    "t": {
     "de": "Beschreiben Sie das Foto und vergleichen Sie mit der Schule in Ihrem Land.",
-    "ar": "وصف الصورة وقارن بالمدرسة في بلدك.",
+    "ar": "صف الصورة وقارنها بالمدرسة في بلدك.",
     "en": "Describe the photo and compare it with school in your country."
    },
    "prep": [
@@ -1216,12 +1216,12 @@
     ],
     [
      "Bei uns gibt es mehr/weniger …",
-     "عندنا فيه أكتر/أقل …",
+     "عندنا يوجد أكثر/أقل …",
      "We have more/fewer …"
     ],
     [
      "Als ich Kind war, …",
-     "لما كنت صغير …",
+     "عندما كنت صغيرًا …",
      "When I was a child …"
     ]
    ],
@@ -1269,7 +1269,7 @@
    "exam": "Rollenspiel (A2)",
    "t": {
     "de": "Im Restaurant ist Ihr Essen kalt und Sie warten schon lange. Sprechen Sie höflich mit dem Kellner.",
-    "ar": "في المطعم الأكل بارد ومستني بقالك كتير. اتكلم مع الجرسون بأدب.",
+    "ar": "في المطعم الأكل بارد وتنتظر منذ وقت طويل. تكلم مع الجرسون بأدب.",
     "en": "Your food is cold and you have waited long. Speak politely to the waiter."
    },
    "prep": [
@@ -1280,7 +1280,7 @@
    "phr": [
     [
      "Entschuldigung, aber …",
-     "لا مؤاخذة، بس …",
+     "عفوًا، لكن …",
      "Excuse me, but …"
     ],
     [
@@ -1290,12 +1290,12 @@
     ],
     [
      "Könnten Sie es bitte … ?",
-     "ممكن تـ… ؟",
+     "هل يمكنك أن …؟",
      "Could you please …?"
     ],
     [
      "Das ist nett, danke.",
-     "ده لطف منك، شكرًا.",
+     "هذا لطف منك، شكرًا.",
      "That's kind, thanks."
     ]
    ],
@@ -1366,12 +1366,12 @@
    "phr": [
     [
      "Mein Thema heute ist …",
-     "موضوعي النهارده …",
+     "موضوعي اليوم …",
      "My topic today is …"
     ],
     [
      "Ich möchte über … sprechen.",
-     "عايز أتكلم عن …",
+     "أريد أن أتكلم عن …",
      "I'd like to talk about …"
     ],
     [
@@ -1391,7 +1391,7 @@
     ],
     [
      "Damit bin ich am Ende. Danke fürs Zuhören!",
-     "كده خلصت. شكرًا على الاستماع!",
+     "وبهذا انتهيت. شكرًا على الاستماع!",
      "That's the end. Thanks for listening!"
     ]
    ],
@@ -1445,7 +1445,7 @@
    "exam": "Format: Goethe B1 · Sprechen Teil 1",
    "t": {
     "de": "Ein Kollege hat bald 50. Geburtstag. Planen Sie zusammen eine Überraschung: Wo? Wann? Essen? Geschenk? Wer organisiert was?",
-    "ar": "زميل هيتم ٥٠ سنة قريب. خطّطوا مفاجأة: فين، إمتى، الأكل، الهدية، ومين هيعمل إيه.",
+    "ar": "زميل سيكمل ٥٠ سنة قريبًا. خطّطا مفاجأة: أين، متى، الأكل، الهدية، ومن يفعل ماذا.",
     "en": "A colleague turns 50 soon. Plan a surprise together: where, when, food, present, who does what."
    },
    "prep": [
@@ -1456,7 +1456,7 @@
    "phr": [
     [
      "Was hältst du davon, wenn … ?",
-     "إيه رأيك لو …؟",
+     "ما رأيك لو …؟",
      "What do you think if …?"
     ],
     [
@@ -1466,22 +1466,22 @@
     ],
     [
      "Das finde ich gut, aber …",
-     "ده كويس بس …",
+     "هذا جيد لكن …",
      "I think that's good, but …"
     ],
     [
      "Lieber … , denn …",
-     "أحسن … علشان …",
+     "الأفضل … لأن …",
      "Better …, because …"
     ],
     [
      "Wer kümmert sich um … ?",
-     "مين هيتولّى …؟",
+     "من سيتولّى …؟",
      "Who takes care of …?"
     ],
     [
      "Dann machen wir es so.",
-     "خلاص نعمل كده.",
+     "حسنًا، نفعل ذلك.",
      "Let's do it like that."
     ]
    ],
@@ -1538,7 +1538,7 @@
    "exam": "Format: Goethe B1 · Sprechen Teil 3 (Rückfragen)",
    "t": {
     "de": "Diskutieren Sie: „Sollten Kinder ein eigenes Smartphone haben?“ Nennen Sie Argumente, reagieren Sie auf Ihren Partner und stellen Sie Rückfragen.",
-    "ar": "ناقش: «لازم الأطفال يكون عندهم موبايل؟» قول حجج، رد على زميلك، واسأل أسئلة.",
+    "ar": "ناقش: «هل يجب أن يكون عند الأطفال موبايل؟» قل حججًا، رد على زميلك، واسأل أسئلة.",
     "en": "Discuss whether children should have their own smartphone. Give arguments, react and ask follow-up questions."
    },
    "prep": [
@@ -1565,12 +1565,12 @@
     ],
     [
      "Das sehe ich auch so.",
-     "أنا شايف كده برضه.",
+     "أرى ذلك أيضًا.",
      "I see it that way too."
     ],
     [
      "Wie meinst du das genau?",
-     "قصدك إيه بالظبط؟",
+     "ماذا تقصد بالضبط؟",
      "What exactly do you mean?"
     ]
    ],
@@ -1628,7 +1628,7 @@
    "exam": "Bildbeschreibung (B1)",
    "t": {
     "de": "Beschreiben Sie das Foto, äußern Sie Vermutungen über die Situation und sprechen Sie über den Beruf.",
-    "ar": "وصف الصورة، خمّن الموقف، واتكلم عن المهنة.",
+    "ar": "صف الصورة، خمّن الموقف، وتكلم عن المهنة.",
     "en": "Describe the photo, speculate about the situation and talk about the job."
    },
    "prep": [
@@ -1650,7 +1650,7 @@
     ],
     [
      "Es könnte sein, dass …",
-     "ممكن يكون إن …",
+     "من الممكن أن …",
      "It could be that …"
     ],
     [
@@ -1660,7 +1660,7 @@
     ],
     [
      "Diesen Beruf finde ich …, weil …",
-     "المهنة دي شايفها … علشان …",
+     "أرى هذه المهنة … لأن …",
      "I find this job … because …"
     ]
    ],
@@ -1713,7 +1713,7 @@
    "exam": "Rollenspiel (B1)",
    "t": {
     "de": "In Ihrem Haus ist seit Wochen der Aufzug kaputt. Rufen Sie die Hausverwaltung an, beschreiben Sie die Folgen und fordern Sie eine Lösung.",
-    "ar": "الأسانسير عطلان بقاله أسابيع. اتصل بالإدارة، وصف تأثير ده عليك، واطلب حل.",
+    "ar": "المصعد لا يعمل منذ أسابيع. اتصل بالإدارة، صف تأثير ذلك عليك، واطلب حلًا.",
     "en": "The lift has been broken for weeks. Call the management, describe the consequences and demand a solution."
    },
    "prep": [
@@ -1725,12 +1725,12 @@
    "phr": [
     [
      "Ich möchte mich über … beschweren.",
-     "عايز أشتكي من …",
+     "أريد أن أشتكي من …",
      "I'd like to complain about …"
     ],
     [
      "Das ist für uns ein großes Problem, weil …",
-     "ده مشكلة كبيرة لنا علشان …",
+     "هذه مشكلة كبيرة لنا لأن …",
      "It's a big problem for us because …"
     ],
     [
@@ -1740,12 +1740,12 @@
     ],
     [
      "Bis wann können Sie … ?",
-     "لحد إمتى تقدر …؟",
+     "حتى متى تستطيع …؟",
      "By when can you …?"
     ],
     [
      "Bitte bestätigen Sie mir das schriftlich.",
-     "ياريت تأكد لي ده كتابة.",
+     "أرجو أن تؤكد لي ذلك كتابةً.",
      "Please confirm in writing."
     ]
    ],
@@ -1803,7 +1803,7 @@
    "exam": "Monolog (B1)",
    "t": {
     "de": "Erzählen Sie etwa zwei Minuten: Wie waren Ihre ersten Wochen in Deutschland oder in einer neuen Stadt? Was war schwierig, was hat geholfen?",
-    "ar": "احكي دقيقتين: أول أسابيعك في ألمانيا أو مدينة جديدة كانت عاملة إزاي؟ إيه الصعب وإيه اللي ساعدك؟",
+    "ar": "احكِ دقيقتين: كيف كانت أسابيعك الأولى في ألمانيا أو في مدينة جديدة؟ ما الصعب وما الذي ساعدك؟",
     "en": "Talk for about two minutes: your first weeks in Germany or a new city – what was hard, what helped?"
    },
    "prep": [
@@ -1815,22 +1815,22 @@
    "phr": [
     [
      "Als ich nach … kam, …",
-     "لما جيت …",
+     "عندما جئت …",
      "When I came to …"
     ],
     [
      "Am Anfang war es schwer, … zu …",
-     "في الأول كان صعب إني …",
+     "في البداية كان صعبًا أن …",
      "At first it was hard to …"
     ],
     [
      "Geholfen hat mir vor allem …",
-     "أكتر حاجة ساعدتني …",
+     "أكثر شيء ساعدني …",
      "What helped me most …"
     ],
     [
      "Inzwischen …",
-     "دلوقتي / مع الوقت …",
+     "الآن / مع الوقت …",
      "Meanwhile / by now …"
     ],
     [
@@ -1899,17 +1899,17 @@
    "phr": [
     [
      "Ich hätte gern Informationen über …",
-     "عايز معلومات عن …",
+     "أريد معلومات عن …",
      "I'd like information about …"
     ],
     [
      "Können Sie mir sagen, wann … ?",
-     "ممكن تقولي إمتى …؟",
+     "هل يمكن أن تقول لي متى …؟",
      "Can you tell me when …?"
     ],
     [
      "Ich würde gern wissen, ob …",
-     "عايز أعرف هل …",
+     "أود أن أعرف هل …",
      "I'd like to know whether …"
     ],
     [
@@ -1975,7 +1975,7 @@
    "exam": "Bildbeschreibung (B1)",
    "t": {
     "de": "Beschreiben Sie das Foto und vergleichen Sie: Wie kommen Sie zur Arbeit oder zum Kurs? Was ist besser: Auto, Bahn oder Fahrrad?",
-    "ar": "وصف الصورة وقارن: بتروح الشغل أو الكورس إزاي؟ إيه الأحسن: عربية، قطر ولا عجلة؟",
+    "ar": "صف الصورة وقارن: كيف تذهب إلى العمل أو الكورس؟ ما الأفضل: سيارة، قطار أم دراجة؟",
     "en": "Describe the photo and compare: how do you get to work? Car, train or bike – which is better?"
    },
    "prep": [
@@ -1997,7 +1997,7 @@
     ],
     [
      "Am liebsten fahre ich …, weil …",
-     "أكتر حاجة بحبها … علشان …",
+     "أكثر شيء أحبه … لأن …",
      "I prefer …, because …"
     ],
     [
@@ -2055,7 +2055,7 @@
    "exam": "Format: Goethe B2 · Sprechen Teil 1 (Vortrag)",
    "t": {
     "de": "Halten Sie einen Vortrag (ca. 4 Min.) zum Thema „Vier-Tage-Woche“: Beschreiben Sie die Idee, nennen Sie Vor- und Nachteile, vergleichen Sie mit Ihrem Land und begründen Sie Ihre Meinung.",
-    "ar": "قدّم عرض (٤ دقايق تقريبًا) عن «أسبوع الشغل ٤ أيام»: الفكرة، المميزات والعيوب، المقارنة ببلدك، ورأيك بأسباب.",
+    "ar": "قدّم عرضًا (٤ دقائق تقريبًا) عن «أسبوع العمل ٤ أيام»: الفكرة، المميزات والعيوب، المقارنة ببلدك، ورأيك بأسباب.",
     "en": "Give a 4-minute talk on the four-day week: the idea, pros and cons, comparison with your country, your reasoned opinion."
    },
    "prep": [
@@ -2069,7 +2069,7 @@
    "phr": [
     [
      "Ich werde zunächst …, anschließend … und abschließend …",
-     "هبدأ بـ… وبعدين … وفي الآخر …",
+     "سأبدأ بـ… ثم … وفي النهاية …",
      "First I will …, then … and finally …"
     ],
     [
@@ -2079,7 +2079,7 @@
     ],
     [
      "Befürworter argumentieren, dass …",
-     "المؤيدين بيقولوا إن …",
+     "المؤيدون يقولون إن …",
      "Supporters argue that …"
     ],
     [
@@ -2149,7 +2149,7 @@
    "exam": "Format: Goethe B2 · Sprechen Teil 2 (Diskussion)",
    "t": {
     "de": "Diskutieren Sie: „Sollte ein Pflichtjahr für junge Menschen eingeführt werden (z. B. im sozialen Bereich)?“ Vertreten Sie Ihre Position, gehen Sie auf Argumente ein und versuchen Sie, einen Kompromiss zu finden.",
-    "ar": "ناقش: «لازم سنة خدمة إلزامية للشباب (مثلًا في المجال الاجتماعي)؟» دافع عن رأيك، رد على الحجج، وحاول توصل لحل وسط.",
+    "ar": "ناقش: «هل يجب أن تكون هناك سنة خدمة إلزامية للشباب (مثلًا في المجال الاجتماعي)؟» دافع عن رأيك، رد على الحجج، وحاول أن تصل إلى حل وسط.",
     "en": "Discuss a compulsory social year for young people. Defend your view, respond to arguments, look for a compromise."
    },
    "prep": [
@@ -2166,12 +2166,12 @@
     ],
     [
      "Da muss ich widersprechen: …",
-     "هنا لازم أعترض: …",
+     "هنا يجب أن أعترض: …",
      "I have to disagree there: …"
     ],
     [
      "Das mag sein, aber …",
-     "ممكن، بس …",
+     "ممكن، لكن …",
      "That may be, but …"
     ],
     [
@@ -2181,7 +2181,7 @@
     ],
     [
      "Könnten wir uns darauf einigen, dass … ?",
-     "ممكن نتفق إن …؟",
+     "هل يمكن أن نتفق على أن …؟",
      "Could we agree that …?"
     ]
    ],
@@ -2240,7 +2240,7 @@
    "exam": "Bildbeschreibung (B2)",
    "t": {
     "de": "Beschreiben Sie das Foto, interpretieren Sie die Stimmung und sprechen Sie über die Frage: Ist ein Studium heute noch der beste Weg in den Beruf?",
-    "ar": "وصف الصورة، فسّر الجو العام، واتكلم: هل الجامعة لسه أحسن طريق للشغل؟",
+    "ar": "صف الصورة، فسّر الجو العام، وتكلم: هل ما زالت الجامعة أفضل طريق إلى العمل؟",
     "en": "Describe and interpret the photo, then discuss whether a degree is still the best way into work."
    },
    "prep": [
@@ -2263,17 +2263,17 @@
     ],
     [
      "Daraus lässt sich schließen, dass …",
-     "من ده نستنتج إن …",
+     "من ذلك نستنتج أن …",
      "From this one can conclude that …"
     ],
     [
      "Nicht zu unterschätzen ist …",
-     "ماينفعش نستهين بـ…",
+     "لا يجوز أن نستهين بـ…",
      "… should not be underestimated"
     ],
     [
      "Letztlich hängt es davon ab, …",
-     "في الآخر ده بيعتمد على …",
+     "في النهاية يعتمد ذلك على …",
      "Ultimately it depends on …"
     ]
    ],
@@ -2326,7 +2326,7 @@
    "exam": "Rollenspiel (B2)",
    "t": {
     "de": "Sie arbeiten seit zwei Jahren in einer Firma und möchten mehr Gehalt. Führen Sie das Gespräch mit Ihrer Vorgesetzten: Argumente, Zahlen, Alternativen.",
-    "ar": "بقالك سنتين في الشركة وعايز زيادة. اتكلم مع مديرتك: حججك، الأرقام، والبدائل.",
+    "ar": "أنت في الشركة منذ سنتين وتريد زيادة. تكلم مع مديرتك: حججك، الأرقام، والبدائل.",
     "en": "You've worked at a company for two years and want a raise. Talk to your manager: arguments, figures, alternatives."
    },
    "prep": [
@@ -2339,12 +2339,12 @@
    "phr": [
     [
      "Ich möchte mit Ihnen über meine Vergütung sprechen.",
-     "عايز أتكلم مع حضرتك عن مرتبي.",
+     "أود أن أتكلم معك عن راتبي.",
      "I'd like to talk to you about my pay."
     ],
     [
      "In den letzten … Monaten habe ich …",
-     "في الـ… شهور اللي فاتت …",
+     "في الشهور الـ… الماضية …",
      "In the last … months I have …"
     ],
     [
@@ -2354,7 +2354,7 @@
     ],
     [
      "Alternativ wäre für mich auch … denkbar.",
-     "كبديل ممكن برضه …",
+     "كبديل يمكن أيضًا …",
      "Alternatively, … would be conceivable."
     ],
     [
@@ -2422,7 +2422,7 @@
    "exam": "Stellungnahme (B2)",
    "t": {
     "de": "Nehmen Sie Stellung: „Computerprogramme werden in Zukunft viele Büroberufe ersetzen.“ Stimmen Sie zu? Begründen Sie mit Beispielen und nennen Sie mögliche Folgen.",
-    "ar": "خد موقف: «البرامج هتحل محل وظايف مكتبية كتير.» موافق؟ برّر بأمثلة واذكر النتايج المحتملة.",
+    "ar": "خذ موقفًا: «البرامج ستحل محل وظائف مكتبية كثيرة.» هل توافق؟ برّر بأمثلة واذكر النتائج المحتملة.",
     "en": "Take a position: software will replace many office jobs. Do you agree? Give reasons, examples and consequences."
    },
    "prep": [
@@ -2435,27 +2435,27 @@
    "phr": [
     [
      "Ich stimme der Aussage nur bedingt zu.",
-     "موافق على الجملة دي بشرط / جزئيًا.",
+     "أوافق على هذه الجملة بشرط / جزئيًا.",
      "I only partly agree."
     ],
     [
      "Einerseits …, andererseits …",
-     "من ناحية …، ومن ناحية تانية …",
+     "من ناحية …، ومن ناحية أخرى …",
      "On the one hand …, on the other …"
     ],
     [
      "Dies zeigt sich beispielsweise an …",
-     "ده بيبان مثلًا في …",
+     "يظهر ذلك مثلًا في …",
      "This can be seen, for example, in …"
     ],
     [
      "Das hätte zur Folge, dass …",
-     "ده هيترتب عليه إن …",
+     "سيترتب على ذلك أن …",
      "This would mean that …"
     ],
     [
      "Entscheidend wird sein, ob …",
-     "المهم هيكون هل …",
+     "المهم سيكون هل …",
      "What will be crucial is whether …"
     ]
    ],
@@ -2508,7 +2508,7 @@
    "exam": "Bildbeschreibung (B2)",
    "t": {
     "de": "Beschreiben Sie das Foto und sprechen Sie darüber, welche Gefühle mit Flughäfen verbunden sind. Erzählen Sie von einer eigenen Erfahrung.",
-    "ar": "وصف الصورة واتكلم عن المشاعر المرتبطة بالمطارات. احكي عن تجربة شخصية.",
+    "ar": "صف الصورة وتكلم عن المشاعر المرتبطة بالمطارات. احكِ عن تجربة شخصية.",
     "en": "Describe the photo, talk about the feelings airports evoke and tell a personal story."
    },
    "prep": [
@@ -2525,17 +2525,17 @@
     ],
     [
      "Flughäfen sind für viele Menschen mit … verbunden.",
-     "المطارات مرتبطة عند ناس كتير بـ…",
+     "ترتبط المطارات عند كثيرين بـ…",
      "For many people airports are linked with …"
     ],
     [
      "Ich erinnere mich noch genau an …",
-     "لسه فاكر كويس …",
+     "ما زلت أتذكر جيدًا …",
      "I still remember … clearly"
     ],
     [
      "Rückblickend würde ich sagen, …",
-     "لما ببص لورا أقدر أقول …",
+     "عندما أنظر إلى الماضي أستطيع أن أقول …",
      "Looking back I'd say …"
     ]
    ],
@@ -2584,7 +2584,7 @@
    "exam": "Rollenspiel (B2)",
    "t": {
     "de": "Ein Kollege gibt seine Teile eines gemeinsamen Projekts immer zu spät ab. Sprechen Sie ihn direkt, aber konstruktiv an und vereinbaren Sie eine Lösung.",
-    "ar": "زميل بيسلّم جزءه في المشروع متأخر دايمًا. كلّمه بصراحة وبشكل بنّاء واتفقوا على حل.",
+    "ar": "زميل يسلّم جزءه في المشروع متأخرًا دائمًا. كلّمه بصراحة وبشكل بنّاء واتفقا على حل.",
     "en": "A colleague always delivers his part late. Address it directly but constructively and agree a solution."
    },
    "prep": [
@@ -2601,17 +2601,17 @@
     ],
     [
      "Für mich bedeutet das, dass …",
-     "ده بالنسبة لي معناه إن …",
+     "هذا يعني بالنسبة لي أن …",
      "For me this means …"
     ],
     [
      "Woran liegt das deiner Meinung nach?",
-     "السبب إيه في رأيك؟",
+     "ما السبب في رأيك؟",
      "What's the reason, in your view?"
     ],
     [
      "Was hältst du davon, wenn wir … ?",
-     "إيه رأيك لو …؟",
+     "ما رأيك لو …؟",
      "What do you think if we …?"
     ],
     [
@@ -2674,7 +2674,7 @@
    "exam": "Mündliche Zusammenfassung (B2)",
    "t": {
     "de": "Lesen Sie einen B2-Text aus dem Bereich Lesen (z. B. „Fachkräfte“ oder „Energiewende“) und fassen Sie ihn in etwa zwei Minuten mündlich zusammen: Thema, wichtigste Aussagen, Ihre Bewertung.",
-    "ar": "اقرا نص B2 من قسم القراءة (زي «العمالة الماهرة» أو «تحول الطاقة») ولخّصه شفهيًا في دقيقتين: الموضوع، أهم النقاط، وتقييمك.",
+    "ar": "اقرأ نص B2 من قسم القراءة (مثل «العمالة الماهرة» أو «تحول الطاقة») ولخّصه شفهيًا في دقيقتين: الموضوع، أهم النقاط، وتقييمك.",
     "en": "Read a B2 text from Reading and summarise it orally in two minutes: topic, main points, your evaluation."
    },
    "prep": [
@@ -2685,12 +2685,12 @@
    "phr": [
     [
      "Der Text behandelt das Thema …",
-     "النص بيتكلم عن …",
+     "يتكلم النص عن …",
      "The text deals with …"
     ],
     [
      "Der Autor / Die Autorin stellt fest, dass …",
-     "الكاتب بيقرر إن …",
+     "يقرر الكاتب أن …",
      "The author states that …"
     ],
     [
@@ -2700,12 +2700,12 @@
     ],
     [
      "Darüber hinaus wird erwähnt, dass …",
-     "وكمان اتذكر إن …",
+     "وذُكر أيضًا أن …",
      "It is also mentioned that …"
     ],
     [
      "Ich halte den Text für … , weil …",
-     "شايف النص … علشان …",
+     "أرى أن النص … لأن …",
      "I consider the text … because …"
     ]
    ],

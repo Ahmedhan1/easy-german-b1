@@ -22,7 +22,7 @@ Am Wochenende hat Lina frei. Am Freitag besucht sie ihre Oma. Am Samstag geht si
 ---
 Q mc | Wo wohnt Lina? | in Alexandria ; *in Kairo ; in Deutschland | في أول فقرة: «wohnt in Kairo». | First paragraph: «wohnt in Kairo».
 Q mc | Wie fährt Lina zur Arbeit? | mit dem Bus ; mit dem Auto ; *mit der Metro | «fährt sie mit der Metro zur Arbeit». | «fährt sie mit der Metro zur Arbeit».
-Q rf | Der Deutschkurs ist jeden Tag. | f | الكورس تلات مرات في الأسبوع (dreimal pro Woche). | The course is three times a week (dreimal pro Woche).
+Q rf | Der Deutschkurs ist jeden Tag. | f | الكورس ثلاث مرات في الأسبوع (dreimal pro Woche). | The course is three times a week (dreimal pro Woche).
 Q mc | Wie lange dauert der Kurs? | eine Stunde ; *zwei Stunden ; drei Stunden | «dauert zwei Stunden». | «dauert zwei Stunden».
 Q rf | Am Freitag besucht Lina ihre Oma. | r | «Am Freitag besucht sie ihre Oma». | «Am Freitag besucht sie ihre Oma».
 Q mc | Was möchte Lina im Sommer machen? | einen Kurs beginnen ; *nach Deutschland fahren ; eine Wohnung suchen | «Sie möchte im Sommer nach Deutschland fahren». | «Sie möchte im Sommer nach Deutschland fahren».
@@ -30,7 +30,7 @@ Q mc | Was möchte Lina im Sommer machen? | einen Kurs beginnen ; *nach Deutschl
 @text a1-wohnung
 lv A1
 title Karims Zimmer in Leipzig
-ar أوضة كريم في لايبزيج
+ar غرفة كريم في لايبزيج
 en Karim's room in Leipzig
 img read/a1-wohnung.webp
 min 4
@@ -44,11 +44,11 @@ Die Küche ist groß. Dort kochen und essen die drei oft zusammen. Karim kocht g
 Die Miete kostet 380 Euro im Monat. Das ist nicht billig, aber auch nicht teuer für Leipzig. Die Wohnung ist nah am Bahnhof. Karim braucht nur zehn Minuten zur Arbeit. Er sagt: „Ich bin froh. Meine Mitbewohner sind sehr nett, und ich spreche jeden Tag Deutsch."
 ---
 Q mc | Woher kommt Karim? | aus Kairo ; *aus Mansura ; aus Dresden | «Karim kommt aus Mansura in Ägypten». | «Karim kommt aus Mansura in Ägypten».
-Q mc | Was ist eine Wohngemeinschaft? | eine Schule ; *Leute wohnen zusammen in einer Wohnung ; ein Hotel | النص بيشرحها: «das heißt, er wohnt mit zwei Leuten zusammen». | The text explains it: «das heißt, er wohnt mit zwei Leuten zusammen».
-Q rf | Karims Zimmer ist groß und dunkel. | f | الأوضة صغيرة بس منورة (klein, aber hell). | The room is small but bright (klein, aber hell).
+Q mc | Was ist eine Wohngemeinschaft? | eine Schule ; *Leute wohnen zusammen in einer Wohnung ; ein Hotel | النص يشرحها: «das heißt, er wohnt mit zwei Leuten zusammen». | The text explains it: «das heißt, er wohnt mit zwei Leuten zusammen».
+Q rf | Karims Zimmer ist groß und dunkel. | f | الغرفة صغيرة لكنها مضيئة (klein, aber hell). | The room is small but bright (klein, aber hell).
 Q mc | Was kocht Karim gern? | Pasta ; Salat ; *Koshari | «Karim kocht gern ägyptisch, zum Beispiel Koshari». | «Karim kocht gern ägyptisch, zum Beispiel Koshari».
 Q mc | Wie viel kostet die Miete? | 280 Euro ; *380 Euro ; 830 Euro | «Die Miete kostet 380 Euro im Monat». | «Die Miete kostet 380 Euro im Monat».
-Q rf | Karim braucht eine Stunde zur Arbeit. | f | بياخد عشر دقايق بس (nur zehn Minuten). | He needs only ten minutes (nur zehn Minuten).
+Q rf | Karim braucht eine Stunde zur Arbeit. | f | يستغرق عشر دقائق فقط (nur zehn Minuten). | He needs only ten minutes (nur zehn Minuten).
 
 @text a2-ausbildung
 lv A2
@@ -69,12 +69,12 @@ Um zwölf Uhr gehen alle zusammen in die Kantine. Youssef fragt, ob es Gerichte 
 Am Nachmittag darf Youssef schon mitarbeiten. Zusammen mit Ben wechselt er die Reifen an einem Auto. Manche Wörter versteht er nicht, zum Beispiel „Drehmomentschlüssel". Er schreibt sie in sein Heft. Am Abend ist er müde, aber glücklich. Er ruft seine Mutter an und sagt: „Mama, der erste Tag war super!"
 ---
 Q mc | Was lernt Youssef in der Ausbildung? | Koch ; *Kfz-Mechatroniker ; Pflegefachmann | «beginnt heute seine Ausbildung als Kfz-Mechatroniker». | «beginnt heute seine Ausbildung als Kfz-Mechatroniker».
-Q rf | Youssef ist vor zwei Jahren nach Deutschland gekommen. | f | جه من شهرين (vor zwei Monaten)، مش سنتين. | He came two months ago (vor zwei Monaten), not two years.
+Q rf | Youssef ist vor zwei Jahren nach Deutschland gekommen. | f | جاء قبل شهرين (vor zwei Monaten)، وليس سنتين. | He came two months ago (vor zwei Monaten), not two years.
 Q mc | Wer ist Frau Keller? | eine Kollegin aus der Kantine ; *seine Ausbilderin ; seine Lehrerin in der Berufsschule | «Ich bin Frau Keller, Ihre Ausbilderin». | «Ich bin Frau Keller, Ihre Ausbilderin».
 Q mc | Was muss Youssef in der Werkstatt immer tragen? | eine Mütze ; *Sicherheitsschuhe ; eine Brille | «Die Schuhe müssen Sie in der Werkstatt immer tragen». | «Die Schuhe müssen Sie in der Werkstatt immer tragen».
 Q mc | Wie viele Tage pro Woche sind die Azubis in der Berufsschule? | einen Tag ; *zwei Tage ; drei Tage | «Zwei Tage pro Woche sind die Azubis in der Schule, drei Tage im Betrieb». | «Zwei Tage pro Woche … in der Schule, drei Tage im Betrieb».
 Q rf | Youssef schreibt neue Wörter in sein Heft. | r | «Er schreibt sie in sein Heft». | «Er schreibt sie in sein Heft».
-Q mc | Wie war der erste Tag für Youssef? | langweilig ; schwer und schlecht ; *anstrengend, aber schön | كان تعبان بس مبسوط: «müde, aber glücklich … super». | Tired but happy: «müde, aber glücklich … super».
+Q mc | Wie war der erste Tag für Youssef? | langweilig ; schwer und schlecht ; *anstrengend, aber schön | كان متعبًا لكن سعيدًا: «müde, aber glücklich … super». | Tired but happy: «müde, aber glücklich … super».
 
 @text a2-hamburg
 lv A2
@@ -100,7 +100,7 @@ Liebe Grüße
 deine Hana
 ---
 Q mc | Wie sind Hana und Sara nach Hamburg gefahren? | mit dem Auto ; *mit dem Zug ; mit dem Bus | «Wir sind mit dem Zug von Berlin gekommen». | «Wir sind mit dem Zug von Berlin gekommen».
-Q rf | Das Fischbrötchen hat Hana gar nicht geschmeckt. | f | كان لذيذ بس حمضان شوية (lecker, aber … zu sauer). | It was tasty but a bit too sour (lecker, aber … zu sauer).
+Q rf | Das Fischbrötchen hat Hana gar nicht geschmeckt. | f | كان لذيذًا لكنه حامض قليلًا (lecker, aber … zu sauer). | It was tasty but a bit too sour (lecker, aber … zu sauer).
 Q mc | Wie war das Wetter am Samstag? | *Es hat viel geregnet. ; Die Sonne hat geschienen. ; Es hat geschneit. | «Am Samstag hat es leider viel geregnet». | «Am Samstag hat es leider viel geregnet».
 Q mc | Was ist die Elbphilharmonie? | ein altes Haus aus rotem Stein ; *ein modernes Konzerthaus ; ein Schiff | «Das ist ein modernes Konzerthaus direkt am Wasser». | «Das ist ein modernes Konzerthaus direkt am Wasser».
 Q rf | Am Sonntag machen die beiden eine Hafenrundfahrt. | r | «Wir machen gleich noch eine Hafenrundfahrt mit dem Boot». | «Wir machen gleich noch eine Hafenrundfahrt mit dem Boot».
@@ -109,7 +109,7 @@ Q mc | Was bedeutet: „Es gibt kein schlechtes Wetter, nur falsche Kleidung"? |
 @text b1-pflege
 lv B1
 title „Ich wollte immer Menschen helfen" – Mona arbeitet in der Pflege
-ar «كنت دايمًا عايزة أساعد الناس» – منى بتشتغل في التمريض
+ar «كنت أريد دائمًا أن أساعد الناس» – منى تعمل في التمريض
 en "I always wanted to help people" – Mona works in nursing
 img read/b1-pflege.webp
 min 8
@@ -136,14 +136,14 @@ Q mc | Warum wollte Mona in Deutschland arbeiten? | Sie wollte Deutsch studieren
 Q rf | Mona hatte nach etwa zehn Monaten das B1-Zertifikat. | r | «nach etwa zehn Monaten hatte ich das B1-Zertifikat». | «nach etwa zehn Monaten hatte ich das B1-Zertifikat».
 Q mc | Was war für Mona beim Deutschlernen am schwierigsten? | das Schreiben ; die Grammatik ; *das Hören | «Das Schwierigste war für mich das Hören». | «Das Schwierigste war für mich das Hören».
 Q mc | Warum hat Mona zuerst als Pflegehelferin gearbeitet? | Sie wollte zuerst die Stadt kennenlernen. ; *Ihr Abschluss war noch nicht anerkannt. ; Es gab keine Stelle als Pflegefachfrau. | «Mein Abschluss musste erst anerkannt werden. Deshalb …». | «Mein Abschluss musste erst anerkannt werden. Deshalb …».
-Q rf | In deutschen Krankenhäusern helfen die Familien mehr bei der Pflege als in Ägypten. | f | العكس: العيلة بتساعد أقل (weniger). | The opposite: families help less (weniger).
+Q rf | In deutschen Krankenhäusern helfen die Familien mehr bei der Pflege als in Ägypten. | f | العكس: العائلة تساعد أقل (weniger). | The opposite: families help less (weniger).
 Q mc | Was rät Mona am Ende? | Man soll schnell ein Visum kaufen. ; *Man soll sich nur bei offiziellen Stellen informieren. ; Man soll nur für die Prüfung lernen. | «informiert euch nur bei offiziellen Stellen». | «informiert euch nur bei offiziellen Stellen».
 Q mc | Was bedeutet „Heimweh"? | Schmerzen im Kopf ; *Man vermisst die Heimat und die Familie. ; Man hat keine Wohnung. | Heimweh = الحنين للبلد والأهل. | Heimweh = missing home and family.
 
 @text b1-muell
 lv B1
 title Gelb, blau, braun, schwarz – wie man in Deutschland Müll trennt
-ar أصفر، أزرق، بني، أسود – إزاي الألمان بيفصلوا الزبالة
+ar أصفر، أزرق، بني، أسود: كيف يفصل الألمان القمامة
 en Yellow, blue, brown, black – how waste is sorted in Germany
 img read/b1-muell.webp
 min 7
@@ -160,16 +160,16 @@ Warum machen die Deutschen das alles? Durch das Trennen kann man Rohstoffe wiede
 ---
 Q mc | Was kommt in die blaue Tonne? | Glas ; *Papier ; Bioabfall | «In die blaue Tonne kommt Papier». | «In die blaue Tonne kommt Papier».
 Q mc | Wohin gehört ein leerer Joghurtbecher? | in die braune Tonne ; *in die gelbe Tonne ; zum Glascontainer | «gelbe Tonne … Verpackungen aus Plastik … Joghurtbecher». | «gelbe Tonne … Verpackungen aus Plastik … Joghurtbecher».
-Q rf | Teebeutel kommen in den Restmüll. | f | أكياس الشاي بتروح الصندوق البني (Bioabfall). | Tea bags go in the brown bin (Bioabfall).
+Q rf | Teebeutel kommen in den Restmüll. | f | أكياس الشاي تذهب إلى الصندوق البني (Bioabfall). | Tea bags go in the brown bin (Bioabfall).
 Q mc | Warum darf man Glas nicht am Abend spät einwerfen? | Die Container sind dann voll. ; *Das Einwerfen ist laut. ; Dann kommt die Müllabfuhr. | «Weil das Einwerfen laut ist …». | «Weil das Einwerfen laut ist …».
-Q mc | Was ist Pfand? | ein Rabatt im Supermarkt ; *Geld, das man für leere Flaschen zurückbekommt ; eine Strafe für falschen Müll | بتدفعه وانت بتشتري وبترجّعه لما ترجّع الزجاجة. | You pay it when buying and get it back when returning the bottle.
+Q mc | Was ist Pfand? | ein Rabatt im Supermarkt ; *Geld, das man für leere Flaschen zurückbekommt ; eine Strafe für falschen Müll | تدفعه عند الشراء ويعود إليك عندما تعيد الزجاجة. | You pay it when buying and get it back when returning the bottle.
 Q rf | Restmüll ist teurer als Papier oder Verpackungen. | r | «Außerdem kostet Restmüll mehr Geld …». | «Außerdem kostet Restmüll mehr Geld …».
 Q mc | Wo findet man, wann welche Tonne geleert wird? | im Supermarkt ; *im Abfallkalender der Stadt ; auf der Flasche | «… den Abfallkalender der Stadt lesen. Dort steht genau …». | «… den Abfallkalender der Stadt lesen. Dort steht genau …».
 
 @text b2-homeoffice
 lv B2
 title Homeoffice – Freiheit oder Falle?
-ar الشغل من البيت – حرية ولا فخ؟
+ar العمل من البيت: حرية أم فخ؟
 en Working from home – freedom or trap?
 img read/b2-homeoffice.webp
 min 9
@@ -186,11 +186,11 @@ Die meisten Fachleute plädieren deshalb für ein hybrides Modell: Zwei oder dre
 ---
 Q mc | Welchen Vorteil des Homeoffice nennt der Text? | Man verdient mehr Geld. ; *Man spart die Zeit für den Weg zur Arbeit. ; Man hat mehr Kontakt zu Kollegen. | «Wer nicht pendeln muss, spart Zeit, Geld und Nerven». | «Wer nicht pendeln muss, spart Zeit, Geld und Nerven».
 Q mc | Was sagen Psychologen über die Gespräche in der Kaffeeküche? | Sie sind reine Zeitverschwendung. ; *Sie sind wichtig für Kreativität und Zusammenhalt. ; Sie stören die Konzentration. | «… nicht nur Zeitverschwendung …, sondern für Kreativität und Zusammenhalt eine wichtige Rolle». | «… not just a waste of time but important for creativity and cohesion».
-Q rf | Laut Text können viele Beschäftigte im Homeoffice abends besser abschalten. | f | العكس: كتير بيردّوا على الإيميلات بالليل ومبيفصلوش (nie richtig abschalten). | The opposite: many answer emails in the evening and never really switch off.
+Q rf | Laut Text können viele Beschäftigte im Homeoffice abends besser abschalten. | f | العكس: كثيرون يردّون على الإيميلات ليلًا ولا ينفصلون عن العمل (nie richtig abschalten). | The opposite: many answer emails in the evening and never really switch off.
 Q mc | Warum ist das Homeoffice für Berufseinsteiger besonders schwierig? | Sie haben keinen Computer. ; *Sie lernen viel durch direkten Kontakt mit erfahrenen Kollegen. ; Sie dürfen nicht von zu Hause arbeiten. | «Sie lernen viel, indem sie erfahrene Kolleginnen und Kollegen beobachten …». | «They learn a lot by watching experienced colleagues …».
 Q mc | Was empfehlen die meisten Fachleute? | nur Homeoffice ; nur Büro ; *ein hybrides Modell mit klaren Absprachen | «… plädieren deshalb für ein hybrides Modell … klare Absprachen». | «… recommend a hybrid model … clear agreements».
-Q mc | Was bedeutet „Die Medaille hat eine Kehrseite"? | Etwas ist sehr wertvoll. ; *Eine Sache hat auch Nachteile. ; Man hat einen Preis gewonnen. | تعبير: لكل حاجة وش تاني (عيوب). | Idiom: everything has a downside.
-Q rf | Der Autor meint, der Ort allein entscheidet, ob Homeoffice gut oder schlecht ist. | f | آخر جملة: الأهم إزاي بننظّمه، مش المكان (weniger vom Ort …). | Last sentence: it depends less on the place than on how it is organised.
+Q mc | Was bedeutet „Die Medaille hat eine Kehrseite"? | Etwas ist sehr wertvoll. ; *Eine Sache hat auch Nachteile. ; Man hat einen Preis gewonnen. | تعبير: لكل شيء وجه آخر (عيوب). | Idiom: everything has a downside.
+Q rf | Der Autor meint, der Ort allein entscheidet, ob Homeoffice gut oder schlecht ist. | f | آخر جملة: الأهم كيف ننظّمه، وليس المكان (weniger vom Ort …). | Last sentence: it depends less on the place than on how it is organised.
 
 @text b2-anerkennung
 lv B2
@@ -211,7 +211,7 @@ Das Verfahren erfordert Geduld. Man muss Zeugnisse, Fächerübersichten und Nach
 Erfahrene Beraterinnen raten, sich frühzeitig zu informieren. Das offizielle Portal „Anerkennung in Deutschland" bietet einen sogenannten Anerkennungs-Finder, der zeigt, welche Stelle für welchen Beruf und welchen Ort zuständig ist. Außerdem gibt es kostenlose Beratungsangebote, auch telefonisch. Vorsicht ist dagegen bei privaten Vermittlern geboten, die eine schnelle Anerkennung gegen hohe Gebühren versprechen: Über die Anerkennung entscheidet allein die zuständige deutsche Behörde.
 ---
 Q mc | Was ist ein reglementierter Beruf? | ein Beruf ohne Ausbildung ; *ein Beruf, für den man eine staatliche Erlaubnis braucht ; ein Beruf, den nur Deutsche ausüben dürfen | «Berufe, die man nur mit einer staatlichen Erlaubnis ausüben darf». | «jobs you may only do with state permission».
-Q rf | Für nicht reglementierte Berufe ist die Anerkennung immer Pflicht. | f | مش إجبارية (nicht vorgeschrieben)، بس ممكن تكون مفيدة. | Not compulsory (nicht vorgeschrieben), but can be useful.
+Q rf | Für nicht reglementierte Berufe ist die Anerkennung immer Pflicht. | f | ليست إجبارية (nicht vorgeschrieben)، لكنها قد تكون مفيدة. | Not compulsory (nicht vorgeschrieben), but can be useful.
 Q mc | Was passiert, wenn die Stelle wesentliche Unterschiede feststellt? | Der Abschluss wird abgelehnt. ; *Ein Bescheid beschreibt, was fehlt. ; Man muss die ganze Ausbildung wiederholen. | «… nicht abgelehnt, sondern es wird ein Bescheid erstellt, der die fehlenden Teile beschreibt». | «… not rejected; a notice describes the missing parts».
 Q mc | Wie kann man fehlende Teile ausgleichen? | nur durch ein neues Studium ; *durch Berufserfahrung, eine Prüfung oder eine Anpassungsmaßnahme ; durch eine höhere Gebühr | «… durch Berufserfahrung, eine Kenntnisprüfung oder eine Anpassungsmaßnahme ausgleichen». | «… through work experience, an exam or an adaptation measure».
 Q rf | Man kann den Antrag oft schon aus dem Ausland stellen. | r | «… kann den Antrag in vielen Fällen bereits von dort aus stellen». | «… can often apply from abroad».
@@ -237,10 +237,10 @@ Zum Schluss kaufen sie Brot und Käse. Das Brot ist noch warm. Alles zusammen ko
 Q mc | Wann gehen Frau Hassan und Adam auf den Markt? | am Freitag ; *am Samstag ; am Sonntag | «Heute ist Samstag». | «Heute ist Samstag».
 Q mc | Wie kommen sie zum Markt? | mit dem Bus ; *zu Fuß ; mit dem Fahrrad | «nur zehn Minuten zu Fuß». | «nur zehn Minuten zu Fuß».
 Q mc | Was kostet ein Kilo Äpfel? | ein Euro fünfzig ; *zwei Euro fünfzig ; fünf Euro | «Ein Kilo kostet zwei Euro fünfzig». | «Ein Kilo kostet zwei Euro fünfzig».
-Q rf | Adam mag Zwiebeln. | f | «er mag keine Zwiebeln» – keine = مش بيحب. | «er mag keine Zwiebeln» – he does not like onions.
+Q rf | Adam mag Zwiebeln. | f | «er mag keine Zwiebeln» – keine = لا يحب. | «er mag keine Zwiebeln» – he does not like onions.
 Q mc | Warum kauft Frau Hassan Zwiebeln? | Adam mag Zwiebeln. ; *Am Sonntag kommt Oma zum Essen. ; Sie sind billig. | «Für das Essen am Sonntag. Oma kommt!» | «Für das Essen am Sonntag. Oma kommt!»
-Q rf | Frau Hassan bezahlt bar. | f | دفعت بالكارت (mit Karte)، مش كاش (bar). | She pays by card (mit Karte), not cash (bar).
-Q mc | Was möchte Adam nächste Woche machen? | nicht mitkommen ; *mit dem Fahrrad fahren ; mehr Obst kaufen | الشنطة تقيلة، فعايز ياخدوا العجلة. | The bag is heavy, so he wants to take the bike.
+Q rf | Frau Hassan bezahlt bar. | f | دفعت بالبطاقة (mit Karte)، وليس نقدًا (bar). | She pays by card (mit Karte), not cash (bar).
+Q mc | Was möchte Adam nächste Woche machen? | nicht mitkommen ; *mit dem Fahrrad fahren ; mehr Obst kaufen | الحقيبة ثقيلة، فيريد أن يأخذوا الدراجة. | The bag is heavy, so he wants to take the bike.
 
 @text a2-anmeldung
 lv A2
@@ -262,7 +262,7 @@ Nour sagt: „Am Anfang hatte ich Angst vor den vielen Papieren. Aber man muss n
 ---
 Q mc | Was macht Nour in Leipzig? | Sie studiert Medizin. ; *Sie macht eine Ausbildung als Pflegefachfrau. ; Sie arbeitet im Bürgeramt. | «Sie macht hier eine Ausbildung als Pflegefachfrau». | «Sie macht hier eine Ausbildung als Pflegefachfrau».
 Q mc | Bis wann muss man sich nach dem Umzug anmelden? | innerhalb von zwei Tagen ; *innerhalb von zwei Wochen ; innerhalb von zwei Monaten | «innerhalb von zwei Wochen zum Bürgeramt gehen». | «innerhalb von zwei Wochen zum Bürgeramt gehen».
-Q rf | Nour hat beim Bürgeramt lange gewartet. | f | بعد عشر دقايق بس خدت الشهادة. | After only ten minutes she had her certificate.
+Q rf | Nour hat beim Bürgeramt lange gewartet. | f | بعد عشر دقائق فقط أخذت الشهادة. | After only ten minutes she had her certificate.
 Q mc | Warum braucht Nour ein Konto? | für die Wohnung ; *für ihr Gehalt ; für das Handy | «denn ihr Gehalt kommt jeden Monat auf das Konto». | «denn ihr Gehalt kommt jeden Monat auf das Konto».
 Q mc | Was war für Nour am schwierigsten? | die Anmeldung ; das Konto ; *die Krankenversicherung | «Am schwierigsten war die Krankenversicherung». | «Am schwierigsten war die Krankenversicherung».
 Q rf | Jana hat Nour bei der Versicherung geholfen. | r | «Ihre Kollegin Jana hat ihr geholfen». | «Ihre Kollegin Jana hat ihr geholfen».
@@ -289,7 +289,7 @@ Drei Wochen später kam das Ergebnis: bestanden! Ahmed sagt heute: „Das Wichti
 Q mc | Wie fühlte sich Ahmed am Morgen der Prüfung? | ruhig und entspannt ; *sehr nervös ; müde und krank | «war er so nervös, dass er kaum frühstücken konnte». | «war er so nervös, dass er kaum frühstücken konnte».
 Q mc | Welchen Rat hatte die Lehrerin gegeben? | die ganze Nacht lernen ; *genug schlafen, essen und früh kommen ; das Handy mitnehmen | «Schlaf genug, iss etwas und komm eine halbe Stunde früher». | «Schlaf genug, iss etwas und komm eine halbe Stunde früher».
 Q mc | Wie arbeitete Ahmed beim Lesen? | Er las den Text zweimal. ; *Er las zuerst die Aufgaben. ; Er übersetzte jedes Wort. | «las er zuerst die Aufgaben und suchte dann die Informationen im Text». | «las er zuerst die Aufgaben und suchte dann die Informationen».
-Q rf | Beim Hören verstand Ahmed fast nichts. | f | المتكلمين كانوا واضحين وفهم تقريبًا كل حاجة. | The speakers were clear and he understood almost everything.
+Q rf | Beim Hören verstand Ahmed fast nichts. | f | كان المتحدثون واضحين، وفهم كل شيء تقريبًا. | The speakers were clear and he understood almost everything.
 Q mc | Was machte Ahmed vor dem Schreiben? | Er fragte die Prüferin. ; *Er machte einen kurzen Plan. ; Er schrieb zwei E-Mails. | «machte zuerst einen kurzen Plan mit allen Punkten». | «machte zuerst einen kurzen Plan mit allen Punkten».
 Q mc | Welche Fehler fand Ahmed in seinem Text? | Rechtschreibfehler ; *ein falsches Verb und einen falschen Artikel ; keine Fehler | «einmal ein falsches Verb am Satzende und einmal einen falschen Artikel». | «ein falsches Verb am Satzende … einen falschen Artikel».
 Q rf | In der mündlichen Prüfung sollten Ahmed und seine Partnerin eine Feier planen. | r | «sollten gemeinsam eine Feier planen». | «sollten gemeinsam eine Feier planen».
@@ -298,7 +298,7 @@ Q mc | Was ist für Ahmed das Wichtigste? | viel Glück ; *regelmäßig üben ; 
 @text b2-wohnungsmarkt
 lv B2
 title Wohnen in der Großstadt – ein Luxus?
-ar السكن في المدن الكبيرة – بقى رفاهية؟
+ar السكن في المدن الكبيرة: هل أصبح رفاهية؟
 en Living in a big city – a luxury?
 img read/b2-wohnungsmarkt.webp
 min 9
@@ -318,9 +318,9 @@ Q mc | Warum ist die Suche für Neuankömmlinge besonders schwierig? | Sie sprec
 Q rf | Ein Grund für den Mangel ist, dass zu wenig gebaut wird. | r | «Andererseits wird nicht genug gebaut». | «Andererseits wird nicht genug gebaut».
 Q mc | Warum braucht man heute mehr Wohnungen als früher? | Weil die Wohnungen größer sind. ; *Weil viele Menschen allein leben. ; Weil weniger gebaut wird. | «dass viele Menschen allein leben und daher mehr Wohnungen benötigt werden». | «viele Menschen allein leben und daher mehr Wohnungen benötigt werden».
 Q mc | Was machen viele Familien mit Kindern? | Sie ziehen in die Innenstadt. ; *Sie ziehen an den Stadtrand oder ins Umland. ; Sie wohnen in Wohngemeinschaften. | «ziehen deshalb häufig an den Stadtrand oder ins Umland». | «ziehen … an den Stadtrand oder ins Umland».
-Q rf | Alle sind sich einig, dass der Staat mehr Sozialwohnungen bauen soll. | f | فيه آراء مختلفة: ناس عايزة الدولة تبني، وناس شايفة إن قواعد أقل أحسن. | Opinions differ: some want more state building, others want fewer rules.
+Q rf | Alle sind sich einig, dass der Staat mehr Sozialwohnungen bauen soll. | f | توجد آراء مختلفة: البعض يريد أن تبني الدولة، والبعض يرى أن قواعد أقل أفضل. | Opinions differ: some want more state building, others want fewer rules.
 Q mc | Was empfiehlt der Text Neuankömmlingen? | nur in Großstädten suchen ; *mit einer Wohngemeinschaft anfangen und auch in kleineren Städten suchen ; ein Haus kaufen | «Eine Wohngemeinschaft ist … die einfachste Lösung … auch in kleineren Städten zu suchen». | «Eine Wohngemeinschaft … auch in kleineren Städten zu suchen».
-Q mc | Was bedeutet „etwas in Kauf nehmen“ im Text? | etwas kaufen ; *einen Nachteil akzeptieren ; etwas verkaufen | «lange Arbeitswege in Kauf nehmen» = يقبل بعيب عشان مصلحة أكبر. | «lange Arbeitswege in Kauf nehmen» = accept a disadvantage.
+Q mc | Was bedeutet „etwas in Kauf nehmen“ im Text? | etwas kaufen ; *einen Nachteil akzeptieren ; etwas verkaufen | «lange Arbeitswege in Kauf nehmen» = يقبل بعيب من أجل مصلحة أكبر. | «lange Arbeitswege in Kauf nehmen» = accept a disadvantage.
 
 @text a1-geburtstag
 lv A1
@@ -342,7 +342,7 @@ Um elf Uhr gehen die Gäste nach Hause. Yasmin ist müde, aber glücklich. Sie d
 ---
 Q mc | Wie alt ist Yasmin heute? | 23 Jahre ; *30 Jahre ; 33 Jahre | «Sie ist jetzt dreißig Jahre alt». | «Sie ist jetzt dreißig Jahre alt».
 Q mc | Wo arbeitet Yasmin? | in einem Büro ; *in einer Bäckerei ; in einem Café | «Sie arbeitet in einer Bäckerei». | «Sie arbeitet in einer Bäckerei».
-Q rf | Yasmin backt den Kuchen. | f | الجارة Frau Schmidt هي اللي عملت الكيكة. | The neighbour, Frau Schmidt, bakes the cake.
+Q rf | Yasmin backt den Kuchen. | f | الجارة Frau Schmidt هي التي عملت الكعكة. | The neighbour, Frau Schmidt, bakes the cake.
 Q mc | Was bringt Tarek mit? | Blumen ; Kuchen ; *ein Buch | «Tarek bringt ein Buch auf Deutsch». | «Tarek bringt ein Buch auf Deutsch».
 Q rf | Anna möchte das Rezept für die Falafel. | r | «Kannst du mir das Rezept geben?» | «Kannst du mir das Rezept geben?»
 Q mc | Wann gehen die Gäste nach Hause? | um sieben Uhr ; um zehn Uhr ; *um elf Uhr | «Um elf Uhr gehen die Gäste nach Hause». | «Um elf Uhr gehen die Gäste nach Hause».
@@ -365,10 +365,10 @@ Die Fahrt ist schön. Mahmoud sieht Felder, Wälder und kleine Dörfer. Neben ih
 
 In Nürnberg muss Mahmoud nicht umsteigen, der Zug fährt direkt nach München. Um zwölf Uhr kommt er an. Ali wartet schon am Gleis. „Herzlich willkommen in München!", ruft er. Zusammen fahren sie mit der U-Bahn zu Alis Wohnung. Am Abend kocht Ali ein ägyptisches Essen, und die beiden erzählen bis Mitternacht.
 ---
-Q mc | Warum fährt Mahmoud nach München? | Er hat dort einen Deutschkurs. ; *Er besucht seinen Cousin. ; Er sucht dort Arbeit. | عايز يزور ابن عمه Ali. | He wants to visit his cousin Ali.
+Q mc | Warum fährt Mahmoud nach München? | Er hat dort einen Deutschkurs. ; *Er besucht seinen Cousin. ; Er sucht dort Arbeit. | يريد أن يزور ابن عمه Ali. | He wants to visit his cousin Ali.
 Q mc | Warum kostet das Ticket nur vierzig Euro? | Mahmoud ist Student. ; *Er bucht drei Wochen vorher. ; Er fährt nicht mit dem ICE. | «bucht schon drei Wochen vorher. Deshalb bezahlt er nur vierzig Euro». | Booking early makes it cheaper.
 Q rf | Der Zug fährt pünktlich ab. | f | Auf der Anzeige steht: «Zehn Minuten Verspätung». | The display says ten minutes' delay.
-Q mc | Was macht Mahmoud im Zug? | Er schläft. ; Er liest ein Buch. ; *Er spricht mit einer Frau aus Stuttgart. | بيتكلم مع ست كبيرة من Stuttgart ويتمرّن على الألماني. | He talks to an older woman from Stuttgart and practises his German.
+Q mc | Was macht Mahmoud im Zug? | Er schläft. ; Er liest ein Buch. ; *Er spricht mit einer Frau aus Stuttgart. | يتكلم مع سيدة كبيرة من Stuttgart ويتمرّن على الألمانية. | He talks to an older woman from Stuttgart and practises his German.
 Q rf | Mahmoud muss in Nürnberg umsteigen. | f | «muss Mahmoud nicht umsteigen, der Zug fährt direkt». | He does not have to change trains.
 Q mc | Wo wartet Ali? | in seiner Wohnung ; *am Gleis ; im Restaurant | «Ali wartet schon am Gleis». | «Ali wartet schon am Gleis».
 Q mc | Was ist Alis Beruf? | Lehrer ; Zugbegleiter ; *Koch | «arbeitet als Koch in einem Restaurant». | «arbeitet als Koch in einem Restaurant».
@@ -376,7 +376,7 @@ Q mc | Was ist Alis Beruf? | Lehrer ; Zugbegleiter ; *Koch | «arbeitet als Koch
 @text b1-erstewoche
 lv B1
 title Die erste Woche im neuen Job
-ar أول أسبوع في الشغل الجديد
+ar أول أسبوع في العمل الجديد
 en The first week in a new job
 img read/b1-erstewoche.webp
 min 6
@@ -395,7 +395,7 @@ Q mc | Welchen Beruf hat Rania? | Sie ist Solartechnikerin. ; *Sie ist Bürokauf
 Q rf | Rania hat vorher noch nie in einem Büro gearbeitet. | f | اشتغلت 6 سنين في مكتب في الأردن. | She worked in an office in Jordan for six years.
 Q mc | Wer ist Thomas? | Ranias Chef ; *ein Kollege, der ihr hilft ; ein Kunde aus Freiburg | Pate = زميل مسؤول يساعدها. | A colleague who helps her as a mentor (Pate).
 Q mc | Was ist in der Firma anders als in Ranias altem Job? | Die Pausen sind länger. ; *Fast alle duzen sich, auch die Chefin. ; Besprechungen dauern sehr lange. | «Fast alle duzen sich, auch die Chefin». | «Fast alle duzen sich, auch die Chefin».
-Q rf | Bei Fragen gehen die Kollegen meistens direkt ins Büro des anderen. | f | بيكتبوا رسالة قصيرة في Team-Chat بدل ما يروحوا المكتب. | They usually write a short message in the team chat.
+Q rf | Bei Fragen gehen die Kollegen meistens direkt ins Büro des anderen. | f | يكتبون رسالة قصيرة في Team-Chat بدل أن يذهبوا إلى المكتب. | They usually write a short message in the team chat.
 Q mc | Warum ist das Telefonieren schwer für Rania? | Das Telefon funktioniert nicht gut. ; *Die Kunden sprechen schnell und manchmal Dialekt. ; Sie darf kein Deutsch sprechen. | «Die Kunden sprechen schnell, manchmal mit badischem Dialekt». | Customers speak fast and sometimes in dialect.
 Q mc | Was rät Thomas ihr? | Sie soll nur E-Mails schreiben. ; *Sie soll nachfragen und am Ende alles wiederholen. ; Sie soll einen Telefonkurs machen. | «nicht schämen nachzufragen … die wichtigsten Informationen noch einmal wiederholen». | Ask again and repeat the key information at the end.
 Q rf | Frau Becker ist mit Ranias erster Woche zufrieden. | r | «Die Chefin war sehr zufrieden». | «Die Chefin war sehr zufrieden».
@@ -421,7 +421,7 @@ Pünktlichkeit ist also weniger eine deutsche Charaktereigenschaft als eine gese
 Q mc | Was gilt in Deutschland als Zeichen von Respekt? | lange Gespräche ; *Pünktlichkeit ; kleine Geschenke | «gilt Pünktlichkeit hierzulande als Zeichen von Respekt». | «gilt Pünktlichkeit hierzulande als Zeichen von Respekt».
 Q rf | Bei privaten Einladungen ist es unhöflich, zehn Minuten später zu kommen. | f | 10 دقايق تأخير في عزومة خاصة يعتبر ذوق، ساعة لأ. | Ten minutes late is polite at private invitations; an hour is not.
 Q mc | Was sagt der Text über die Deutsche Bahn? | Sie ist das pünktlichste Verkehrsmittel. ; *Sie hat seit Jahren Probleme mit Verspätungen. ; Sie fährt nur noch nach Fahrplan. | «kämpft seit Jahren mit Verspätungen». | «kämpft seit Jahren mit Verspätungen».
-Q mc | Wovon hängt der Umgang mit Zeit laut Kulturwissenschaftlern vor allem ab? | von der Nationalität ; vom Alter ; *davon, wie eine Gesellschaft Zeit betrachtet | Ressource begrenzte ولا حاجة مرنة – مش الجنسية. | Whether a society sees time as limited or flexible – not nationality.
+Q mc | Wovon hängt der Umgang mit Zeit laut Kulturwissenschaftlern vor allem ab? | von der Nationalität ; vom Alter ; *davon, wie eine Gesellschaft Zeit betrachtet | هل يرى المجتمع الوقت موردًا محدودًا أم شيئًا مرنًا، وليس الجنسية. | Whether a society sees time as limited or flexible – not nationality.
 Q rf | In vielen Ländern des Nahen Ostens ist es unhöflich, ein Gespräch wegen eines Termins zu beenden. | r | «ist es unhöflich, ein Gespräch abzubrechen, nur weil der nächste Termin wartet». | It is impolite there to end a conversation because of the next appointment.
 Q mc | Was soll man tun, wenn man zu spät kommt? | Nichts sagen. ; *Vorher anrufen und sich entschuldigen. ; Den Termin absagen. | «ruft man vorher an und entschuldigt sich». | Call ahead and apologise.
 Q mc | Was ist die Hauptaussage des Textes? | Deutsche sind von Natur aus pünktlich. ; *Pünktlichkeit ist eine gesellschaftliche Regel, die man lernen kann. ; Pünktlichkeit ist heute in Deutschland unwichtig. | الخلاصة: Vereinbarung تقدر تتعلّمها. | The conclusion: it is a social agreement that can be learned.

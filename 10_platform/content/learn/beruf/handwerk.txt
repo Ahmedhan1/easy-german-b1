@@ -21,7 +21,7 @@ w: die Hygiene | النظافة | hygiene
 w: das Haltbarkeitsdatum | تاريخ الصلاحية | best-before date
 w: der Kühlschrank | التلاجة | fridge
 p: Zweimal Schnitzel, einmal ohne Pommes! | 2 شنيتزل، واحد من غير بطاطس! | Two schnitzels, one without fries!
-p: Ist da Nüsse drin? Der Gast hat eine Allergie. | فيه مكسرات؟ الضيف عنده حساسية. | Are there nuts in it? The guest has an allergy.
+p: Ist da Nüsse drin? Der Gast hat eine Allergie. | هل فيه مكسرات؟ الضيف عنده حساسية. | Are there nuts in it? The guest has an allergy.
 p: Achtung, heiß! | خلي بالك، سخن! | Careful, hot!
 
 @unit b-ko-allergie | B1 | Eine Allergie in der Küche
@@ -50,7 +50,7 @@ q: Wozu ist der rote Zettel? | damit niemand die Teller verwechselt | damit der 
 
 @unit b-ko-misenplace | A2 | Mise en place am Morgen
 who: A=Frau Berger (Küchenchefin); B=Amir (Azubi)
-sit.ar: الشيف بتوزّع شغل التحضير الصبح على المتدرّب قبل ما المطعم يفتح.
+sit.ar: الشيف توزّع عمل التحضير صباحًا على المتدرّب قبل أن يفتح المطعم.
 sit.en: The head chef gives the trainee his preparation tasks in the morning before the restaurant opens.
 A: Guten Morgen, Amir. Heute haben wir achtzig Reservierungen. Wir müssen schnell sein.
 B: Guten Morgen! Was soll ich zuerst machen?
@@ -94,12 +94,12 @@ w: bestellen | يطلب | to order
 w: bar / mit Karte zahlen | يدفع كاش / بالكارت | to pay cash / by card
 p: Kann ich Ihnen helfen? | أقدر أساعدك؟ | Can I help you?
 p: Welche Größe brauchen Sie? | محتاج مقاس كام؟ | What size do you need?
-p: Ich schaue gern im Lager nach. | هشوفلك في المخزن. | I'll be happy to check the stockroom.
-p: Möchten Sie bar oder mit Karte zahlen? | هتدفع كاش ولا بالكارت؟ | Would you like to pay cash or by card?
+p: Ich schaue gern im Lager nach. | سأبحث لحضرتك في المخزن. | I'll be happy to check the stockroom.
+p: Möchten Sie bar oder mit Karte zahlen? | هل ستدفع نقدًا أم بالبطاقة؟ | Would you like to pay cash or by card?
 
 @unit b-ha-beratung | A2 | Kundenberatung im Schuhgeschäft
 who: A=Frau Klein (Kundin); B=Yusuf (Azubi)
-sit.ar: متدرّب في محل جزم بيساعد زبونة تلاقي جزمة مريحة للشغل.
+sit.ar: متدرّب في محل أحذية يساعد زبونة على إيجاد حذاء مريح للعمل.
 sit.en: A trainee in a shoe shop helps a customer find comfortable work shoes.
 B: Guten Tag! Kann ich Ihnen helfen?
 A: Ja, gern. Ich suche bequeme Schuhe für die Arbeit. Ich stehe den ganzen Tag.
@@ -125,7 +125,7 @@ q: Wie viel kosten die Schuhe diese Woche? | 20 % weniger als 79 € | 79 € | 
 
 @unit b-ha-umtausch | B1 | Umtausch an der Kasse
 who: A=Frau Wolf (Kundin); B=Lukas (Azubi)
-sit.ar: زبونة راجعة المحل عايزة تبدّل جاكيت اشترته، والمتدرّب بيشرح لها القواعد.
+sit.ar: زبونة تعود إلى المحل لتبدّل جاكيت اشترته، والمتدرّب يشرح لها القواعد.
 sit.en: A customer comes back to exchange a jacket she bought, and the trainee explains the rules to her.
 A: Guten Tag. Ich habe letzte Woche diese Jacke gekauft. Sie ist mir leider zu klein.
 B: Das tut mir leid. Haben Sie den Kassenbon dabei?
@@ -150,7 +150,7 @@ q: Wie lange kann man in diesem Geschäft umtauschen? | 14 Tage | 9 Tage | 3 Wer
 q: Was bekommt man bei Umtausch ohne Mangel? | einen Gutschein oder neue Ware | das Geld zurück | nichts | «nur einen Gutschein oder eine neue Ware» | A voucher or new goods.
 
 @field logistik | truck | A2–B1 | Fachkraft für Lagerlogistik | المخازن واللوجستيات (Fachkraft für Lagerlogistik) | Warehouse logistics
-x.ar: Ausbildung مزدوجة 3 سنين (أو سنتين لـ Fachlagerist). استلام البضاعة، وفحصها، وتخزينها، وتجهيز الطلبات، والشحن، والسواقة على الـ Gabelstapler بعد التدريب. الشغل عملي، والأمان فيه أهم حاجة.
+x.ar: Ausbildung مزدوجة 3 سنوات (أو سنتان لـ Fachlagerist). استلام البضاعة، وفحصها، وتخزينها، وتجهيز الطلبات، والشحن، وقيادة الـ Gabelstapler بعد التدريب. العمل عملي، والأمان فيه أهم شيء.
 x.en: A 3-year dual Ausbildung (or 2 years as Fachlagerist): receiving, checking and storing goods, picking orders, shipping, and driving a forklift after training. Practical work where safety comes first.
 fact: Dauer | 3 Jahre (Fachlagerist: 2 Jahre), dual | 3 سنين (Fachlagerist: سنتين) مزدوجة | 3 years (Fachlagerist: 2), dual
 fact: Deutsch | A2–B1 | A2–B1 | A2–B1
@@ -169,12 +169,12 @@ w: das Regal, -e | الرف | rack, shelf
 w: die Sicherheitsschuhe (Pl.) | جزمة السيفتي | safety shoes
 w: die Warnweste, -n | الصديري العاكس | hi-vis vest
 p: Die Lieferung ist unvollständig. | الشحنة ناقصة. | The delivery is incomplete.
-p: Zwei Kartons sind beschädigt, das notiere ich auf dem Lieferschein. | كرتونتين متكسّرين، هكتبها على إذن التسليم. | Two boxes are damaged; I'll note it on the delivery note.
+p: Zwei Kartons sind beschädigt, das notiere ich auf dem Lieferschein. | كرتونتان متضررتان، سأكتب ذلك على إذن التسليم. | Two boxes are damaged; I'll note it on the delivery note.
 p: Ohne Sicherheitsschuhe darfst du nicht ins Lager. | ممنوع تدخل المخزن من غير جزمة سيفتي. | You can't enter the warehouse without safety shoes.
 
 @unit b-lo-eingang | B1 | Wareneingang: Die Lieferung stimmt nicht
 who: A=Frau Demir (Lagerleitung); B=Tobias (Azubi)
-sit.ar: متدرّب بيستلم شحنة ويلاقي فيها مشاكل، ومديرة المخزن بتقوله يعمل إيه.
+sit.ar: متدرّب يستلم شحنة ويجد فيها مشاكل، ومديرة المخزن تقول له ماذا يفعل.
 sit.en: A trainee receives a delivery with problems, and the warehouse manager tells him what to do.
 B: Frau Demir, die Lieferung von Firma Kraus ist da. Aber da stimmt etwas nicht.
 A: Was ist los, Tobias?
@@ -201,7 +201,7 @@ q: Was soll Tobias anziehen? | die Warnweste | Handschuhe | einen Helm | «denk 
 
 @unit b-lo-kommission | A2 | Kommissionieren mit dem Scanner
 who: A=Frau Krause (Schichtleiterin); B=Daniel (Azubi)
-sit.ar: مسؤولة الوردية بتشرح للمتدرّب إزاي يجهّز طلب بالسكانر في المخزن.
+sit.ar: مسؤولة الوردية تشرح للمتدرّب كيف يجهّز طلبًا بالسكانر في المخزن.
 sit.en: The shift leader shows the trainee how to pick an order with the scanner in the warehouse.
 A: Daniel, heute kommissionierst du zum ersten Mal allein. Hast du den Scanner?
 B: Ja, hier. Was muss ich machen?
@@ -243,12 +243,12 @@ w: der Kostenvoranschlag | تقدير التكلفة | cost estimate
 w: die Hebebühne, -n | الرافعة | lift
 w: der TÜV | الفحص الفني | MOT, roadworthiness test
 p: Was für ein Problem haben Sie mit dem Auto? | العربية فيها مشكلة إيه؟ | What's the problem with the car?
-p: Ich mache Ihnen einen Kostenvoranschlag. | هعملك تقدير للتكلفة. | I'll give you a cost estimate.
-p: Das Auto ist morgen ab 16 Uhr fertig. | العربية هتخلص بكرة من الساعة 4. | The car will be ready tomorrow from 4 pm.
+p: Ich mache Ihnen einen Kostenvoranschlag. | سأعمل لحضرتك تقديرًا للتكلفة. | I'll give you a cost estimate.
+p: Das Auto ist morgen ab 16 Uhr fertig. | السيارة جاهزة غدًا من الساعة 4. | The car will be ready tomorrow from 4 pm.
 
 @unit b-kfz-annahme | B1 | Die Fahrzeugannahme
 who: A=Frau Roth (Kundin); B=Daniel (Kfz-Mechatroniker)
-sit.ar: ست جايبة عربيتها الورشة علشان صوت في الفرامل، والميكانيكي بيسأل وبيدّيها تقدير للتكلفة.
+sit.ar: سيدة أحضرت سيارتها إلى الورشة بسبب صوت في الفرامل، والميكانيكي يسأل ويعطيها تقديرًا للتكلفة.
 sit.en: A woman brings her car to the workshop because of a brake noise; the mechanic asks questions and gives her an estimate.
 B: Guten Morgen, was kann ich für Sie tun?
 A: Guten Morgen. Mein Auto macht beim Bremsen so ein komisches Quietschen.
@@ -267,7 +267,7 @@ w: leuchten | ينوّر | to light up
 w: der Bremsbelag, -beläge | تيل الفرامل | brake pad
 w: den Fehlerspeicher auslesen | يقرا الأعطال بالكمبيوتر | to read the fault memory
 w: die Bremsscheibe, -n | طنبورة / ديسك الفرامل | brake disc
-w: der Auftrag | أمر الشغل | work order
+w: der Auftrag | أمر العمل | work order
 w: voraussichtlich | غالبًا / متوقع | probably
 q: Was ist das Problem? | Die Bremsen quietschen. | Der Motor startet nicht. | Ein Reifen ist kaputt. | «Mein Auto macht beim Bremsen so ein komisches Quietschen.» | The brakes squeak.
 q: Wie viel kostet es, wenn auch die Scheiben kaputt sind? | ungefähr 400 € | ungefähr 200 € | 16 € | «eher vierhundert» | About €400.
@@ -275,7 +275,7 @@ q: Was möchte die Kundin? | einen Anruf vor der Reparatur | ein Ersatzauto | so
 
 @unit b-kfz-anruf | A2 | Das Auto ist fertig
 who: A=Frau Schulz (Kundin); B=Kerem (Azubi)
-sit.ar: المتدرّب بيتصل بزبونة يقولها إن عربيتها خلصت، وبيشرح لها اتعمل فيها إيه والتكلفة.
+sit.ar: المتدرّب يتصل بزبونة ليقول لها إن سيارتها جاهزة، ويشرح لها ما تم إصلاحه والتكلفة.
 sit.en: The trainee calls a customer to say her car is ready and explains the work and the cost.
 B: Guten Tag, Frau Schulz. Hier ist Kerem von der Autowerkstatt Neumann.
 A: Ah, hallo! Ist mein Auto schon fertig?

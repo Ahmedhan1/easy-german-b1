@@ -1,9 +1,9 @@
 @field mfa | stethoscope | B1 | Medizinische/r Fachangestellte/r (MFA) | مساعد/ة طبيب (MFA) | Medical assistant (MFA)
-x.ar: الـ MFA هو الشخص اللي بيستقبلك في عيادة الدكتور: بيدّي المواعيد، وبياخد كارت التأمين، وبيسحب الدم، وبيعمل رسم القلب، وبيساعد الدكتور، وبيكتب الفواتير. Ausbildung مزدوجة 3 سنين بين العيادة ومدرسة مهنية. مناسبة للي بيحب الشغل الطبي ومعاه تنظيم وشغل مكتب.
+x.ar: الـ MFA هو الشخص الذي يستقبلك في عيادة الطبيب: يعطي المواعيد، ويأخذ بطاقة التأمين، ويسحب الدم، ويعمل رسم القلب، ويساعد الطبيب، ويكتب الفواتير. Ausbildung مزدوجة 3 سنوات بين العيادة ومدرسة مهنية. مناسبة لمن يحب العمل الطبي ومعه التنظيم وعمل المكتب.
 x.en: The MFA is the person who welcomes you at the doctor's practice: appointments, insurance card, blood samples, ECGs, assisting the doctor and billing. A 3-year dual Ausbildung in a practice and a vocational school, for people who like medical work combined with organisation and office tasks.
 fact: Dauer | 3 Jahre, dual (Praxis + Berufsschule) | 3 سنين مزدوجة (عيادة + مدرسة مهنية) | 3 years, dual (practice + school)
-fact: Deutsch | B1–B2, viel Telefon und Kontakt mit Patienten | B1–B2، لأن فيه تليفونات وكلام كتير مع المرضى | B1–B2: lots of phone calls and patient contact
-fact: Vergütung | ca. 1.000–1.200 € brutto (Tarif MFA, steigt pro Jahr) | حوالي 1000–1200 يورو قبل الضرايب وبتزيد كل سنة | about €1,000–1,200 gross, rising each year
+fact: Deutsch | B1–B2, viel Telefon und Kontakt mit Patienten | B1–B2، لأن فيها مكالمات وكلامًا كثيرًا مع المرضى | B1–B2: lots of phone calls and patient contact
+fact: Vergütung | ca. 1.000–1.200 € brutto (Tarif MFA, steigt pro Jahr) | حوالي 1000–1200 يورو قبل الضرائب وتزيد كل سنة | about €1,000–1,200 gross, rising each year
 fact: Prüfung | Abschlussprüfung bei der Ärztekammer | الامتحان النهائي في نقابة الأطباء | final exam at the medical association
 link: BERUFENET – MFA (Bundesagentur für Arbeit) | https://web.arbeitsagentur.de/berufenet/beruf/33212
 link: Bundesärztekammer – MFA | https://www.bundesaerztekammer.de/themen/mfa
@@ -14,7 +14,7 @@ w: der Termin, -e | الميعاد | appointment
 w: die Versichertenkarte, -n | كارت التأمين الصحي | health insurance card
 w: die Krankenkasse, -n | شركة التأمين الصحي | health insurance fund
 w: das Wartezimmer | أوضة الانتظار | waiting room
-w: die Überweisung, -en | تحويل لدكتور تاني | referral
+w: die Überweisung, -en | تحويل إلى طبيب آخر | referral
 w: das Rezept, -e | الروشتة | prescription
 w: die Krankmeldung / die AU | الإجازة المرضية | sick note
 w: die Blutabnahme | سحب الدم | blood test
@@ -26,15 +26,15 @@ w: dringend | مستعجل | urgent
 w: die Vorsorgeuntersuchung | كشف دوري للوقاية | check-up
 w: die Abrechnung | الحسابات والفواتير | billing
 w: steril | معقّم | sterile
-p: Praxis Dr. Yilmaz, Sie sprechen mit Frau Nassar. Was kann ich für Sie tun? | عيادة دكتور يلماز، معاك نصّار. أقدر أساعدك إزاي؟ | Dr Yilmaz's practice, Ms Nassar speaking. How can I help?
-p: Haben Sie Ihre Versichertenkarte dabei? | معاك كارت التأمين؟ | Do you have your insurance card with you?
-p: Bitte nehmen Sie noch kurz im Wartezimmer Platz. | اتفضل استنى شوية في أوضة الانتظار. | Please take a seat in the waiting room.
-p: Kommen Sie bitte nüchtern zur Blutabnahme. | تعالى صايم علشان سحب الدم. | Please come fasting for the blood test.
-p: Der nächste freie Termin ist am Dienstag um 9:30 Uhr. | أقرب ميعاد فاضي يوم التلات الساعة 9:30. | The next free appointment is Tuesday at 9:30.
+p: Praxis Dr. Yilmaz, Sie sprechen mit Frau Nassar. Was kann ich für Sie tun? | عيادة الدكتور يلماز، معك نصّار. كيف أستطيع أن أساعدك؟ | Dr Yilmaz's practice, Ms Nassar speaking. How can I help?
+p: Haben Sie Ihre Versichertenkarte dabei? | هل معك بطاقة التأمين؟ | Do you have your insurance card with you?
+p: Bitte nehmen Sie noch kurz im Wartezimmer Platz. | تفضل، انتظر قليلًا في غرفة الانتظار. | Please take a seat in the waiting room.
+p: Kommen Sie bitte nüchtern zur Blutabnahme. | تعالَ صائمًا من أجل سحب الدم. | Please come fasting for the blood test.
+p: Der nächste freie Termin ist am Dienstag um 9:30 Uhr. | أقرب موعد متاح يوم الثلاثاء الساعة 9:30. | The next free appointment is Tuesday at 9:30.
 
 @unit b-mfa-termin | A2 | Einen Termin am Telefon vergeben
 who: A=Frau Nassar (MFA); B=Herr Lehmann
-sit.ar: مساعدة طبيب بتدّي ميعاد في التليفون لراجل عنده كحة.
+sit.ar: مساعدة طبيب تعطي موعدًا بالهاتف لرجل عنده سعال.
 sit.en: A medical assistant gives an appointment on the phone to a man with a cough.
 A: Praxis Dr. Yilmaz, Sie sprechen mit Frau Nassar. Was kann ich für Sie tun?
 B: Guten Morgen. Ich hätte gern einen Termin. Ich habe seit einer Woche Husten und Fieber.
@@ -49,7 +49,7 @@ B: Mache ich. Vielen Dank!
 A: Gern geschehen. Gute Besserung, Herr Lehmann.
 w: der Husten | الكحة | cough
 w: das Fieber | السخونية | fever
-w: einen Termin vergeben | يدّي ميعاد | to give an appointment
+w: einen Termin vergeben | يعطي موعدًا | to give an appointment
 w: die Maske | الكمامة | mask
 w: Gute Besserung! | سلامتك! | Get well soon!
 q: Warum ruft Herr Lehmann an? | Er hat Husten und Fieber. | Er braucht ein Rezept. | Er möchte einen Termin absagen. | «Ich habe seit einer Woche Husten und Fieber.» | Cough and fever for a week.
@@ -58,7 +58,7 @@ q: Was soll er im Wartezimmer tragen? | eine Maske | Handschuhe | eine Jacke | �
 
 @unit b-mfa-blut | B1 | Vor der Blutabnahme
 who: A=Frau Nassar (MFA); B=Herr Okafor
-sit.ar: المساعدة بتجهّز مريض لسحب الدم وبتشرح له الخطوات وبتطمّنه.
+sit.ar: المساعدة تجهّز مريضًا لسحب الدم وتشرح له الخطوات وتطمئنه.
 sit.en: The assistant prepares a patient for a blood test, explains the steps and reassures him.
 A: Herr Okafor, kommen Sie bitte mit ins Labor. Haben Sie heute schon etwas gegessen?
 B: Nein, nur ein Glas Wasser, wie Sie gesagt haben.
@@ -78,14 +78,14 @@ w: den Arm abbinden | يربط الدراع | to put on a tourniquet
 w: eine Faust machen | يقفل إيده | to make a fist
 w: pieksen | يشكّ | to prick
 w: das Röhrchen | أنبوبة التحليل | tube
-w: auffällig | فيه حاجة مش طبيعية | abnormal
+w: auffällig | شيء غير طبيعي | abnormal
 q: Was hat Herr Okafor heute getrunken? | ein Glas Wasser | einen Kaffee | nichts | «nur ein Glas Wasser» | Only a glass of water.
 q: Warum soll er sich hinlegen? | Ihm wird bei Blut manchmal schlecht. | Er ist sehr müde. | Er hat Rückenschmerzen. | «Mir wird bei Blut manchmal schlecht.» | He sometimes feels faint at the sight of blood.
 q: Wann ruft die Ärztin an? | wenn der Befund auffällig ist | immer nach drei Tagen | morgen früh | «Die Ärztin ruft Sie an, wenn etwas auffällig ist.» | Only if something is abnormal.
 
 @unit b-mfa-rezept | B1 | Rezept und Überweisung am Empfang
 who: A=Frau Vogel (MFA); B=Herr Öztürk (Patient)
-sit.ar: مريض جاي ياخد روشتة وتحويل لطبيب متخصص، والمساعدة بتشرح له الخطوات.
+sit.ar: مريض جاء ليأخذ وصفة وتحويلًا إلى طبيب متخصص، والمساعدة تشرح له الخطوات.
 sit.en: A patient picks up a prescription and a referral; the assistant explains the next steps.
 B: Guten Tag, ich möchte mein Rezept abholen. Ich habe gestern angerufen.
 A: Guten Tag. Ihre Versichertenkarte, bitte.
@@ -102,7 +102,7 @@ A: Gern. Gute Besserung, Herr Öztürk!
 w: das Rezept, -e | الروشتة | prescription
 w: die Versichertenkarte | كارت التأمين الصحي | health insurance card
 w: einlösen | يصرف | to redeem
-w: die Überweisung, -en | التحويل لطبيب تاني | referral
+w: die Überweisung, -en | التحويل إلى طبيب آخر | referral
 w: gültig | ساري | valid
 w: das Quartal | ربع السنة | quarter
 q: Wo löst Herr Öztürk das E-Rezept ein? | in der Apotheke mit seiner Karte | am Empfang | beim Orthopäden | «Sie können es mit der Karte direkt in der Apotheke einlösen.» | At the pharmacy with his card.
