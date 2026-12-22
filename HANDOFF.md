@@ -4,7 +4,7 @@ Branch `claude/modest-newton-xiq6q4` (from `improve/platform-qa` @ 0876ce8d). He
 The original Codex workspace was not available; all work was rebuilt from 0876ce8d.
 
 ## State 2026-12-22 night (read this first)
-- **Live:** website Pages `216ea4cc` = commit 591b1ba7 (rollback: `b2eeb1cd` = aee84a86, before that `4ea5eb4e` = 29d3b1da); books: Pages project `easydeutsch` `b9d1f6db` (serves books.dabeideutsch.com) and Worker `easygerman-a1` e60e2aff, both commit a008166b.
+- **Live:** website = commit 2b31d62a (rollback: `216ea4cc` = 591b1ba7, `b2eeb1cd` = aee84a86, before that `4ea5eb4e` = 29d3b1da); books: Pages project `easydeutsch` `b9d1f6db` (serves books.dabeideutsch.com) and Worker `easygerman-a1` e60e2aff, both commit a008166b.
 - **Prices (owner, 2026-12-22):** A1 / Pro / Komplett = SAR 99/260/830, USD 45/75/240; the other plans and the builder levels lie between them (`FX_PLAN`, `planLine` in _worker.js; admin > shop). The Emirates take exactly the Saudi numbers for everything (AED reads the SAR prices). No Kuwaiti dinar any more: Kuwait sees the USD prices, page in Arabic. Egypt and the other Arab currencies unchanged (rate + 15 %).
 - **Daily limits:** learning actions raised far above any real use (interview, shadowing, homework, messages, downloads, quizzes 10 tries an hour); login, registration, password and admin limits unchanged.
 - **Pictures:** all 88 of list 5 imported and live; no temporary picture left.
