@@ -369,7 +369,7 @@ var PUBS = [
   { id: "cornelsen", name: "Cornelsen", books: [{ c: "PT-A2", n: 106 }] }
 ];
 var PT = {
-  ar: { pubs: "الكتب حسب دار النشر", pubsX: "كل كتاب في مكانه الصح عند الناشر بتاعه، بغلافه الحقيقي.", books: (n) => `${n} كتاب`, units: "الوحدات", openU: "افتح", kap: "الفصل", front: "مقدمة وملاحق", lvl: "المستوى", inLib: "متاح لو عندك أي كتاب من نفس المستوى", eg: "كتب dabei Deutsch × Easy German موجودة في صفحة كل مستوى" },
+  ar: { pubs: "الكتب حسب دار النشر", pubsX: "كل كتاب مرتّب عند ناشره وبغلافه الحقيقي.", books: (n) => `${n} كتاب`, units: "الوحدات", openU: "افتح", kap: "الفصل", front: "مقدمة وملاحق", lvl: "المستوى", inLib: "متاح إذا كان لديك أي كتاب من نفس المستوى", eg: "كتب dabei Deutsch × Easy German موجودة في صفحة كل مستوى" },
   en: { pubs: "Books by publisher", pubsX: "Every book under its own publisher, with its real cover.", books: (n) => `${n} books`, units: "Units", openU: "Open", kap: "Chapter", front: "Front and back matter", lvl: "Level", inLib: "Open with any book of the same level", eg: "The dabei Deutsch × Easy German books are on each level page" },
   de: { pubs: "Bücher nach Verlag", pubsX: "Jedes Buch bei seinem Verlag, mit echtem Cover.", books: (n) => `${n} Bücher`, units: "Einheiten", openU: "Öffnen", kap: "Kapitel", front: "Vorspann und Anhang", lvl: "Niveau", inLib: "Offen mit jedem Buch derselben Stufe", eg: "Die Bücher dabei Deutsch × Easy German stehen auf der Seite jeder Stufe" }
 };

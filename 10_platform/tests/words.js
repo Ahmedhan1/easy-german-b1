@@ -64,7 +64,7 @@ let pass = 0, fail = 0; const ok = (name, cond, extra = '') => { cond ? pass++ :
       if (!(await bp.$('.rv-show'))) break;
       await bp.click('.rv-show'); await bp.click('.rv-grade [data-g="1"]'); await bp.waitForTimeout(60);
     }
-    ok('all due words reviewed', /برافو|خلّصت/.test(await bp.$eval('.rv-body', (e) => e.innerText)), await bp.$eval('.rv-body', (e) => e.innerText));
+    ok('all due words reviewed', /أحسنت|خلّصت/.test(await bp.$eval('.rv-body', (e) => e.innerText)), await bp.$eval('.rv-body', (e) => e.innerText));
     // export for Anki
     const [dl] = await Promise.all([bp.waitForEvent('download'), bp.click('.rv-anki')]);
     const txt = require('fs').readFileSync(await dl.path(), 'utf8'), lines = txt.trim().split('\n').filter((x) => !x.startsWith('#'));

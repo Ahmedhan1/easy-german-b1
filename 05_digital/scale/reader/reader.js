@@ -25,7 +25,7 @@
   // a way out of every book page: back to the library and back to the learning platform (always visible)
   (function homeBar() {
     var h = location.hostname, main = /^books\./.test(h) ? "https://" + h.slice(6) + "/app/" : "https://dabeideutsch.com/app/";
-    var L = { en: ["Library", "My course"], ar: ["المكتبة", "رجوع للمنصة"], de: ["Bibliothek", "Mein Kurs"] }[lang] || ["Library", "My course"];
+    var L = { en: ["Library", "My course"], ar: ["المكتبة", "العودة إلى المنصة"], de: ["Bibliothek", "Mein Kurs"] }[lang] || ["Library", "My course"];
     var n = document.createElement("nav"); n.className = "dabei-home"; n.setAttribute("aria-label", "dabei Deutsch");
     n.innerHTML = '<a href="/">📚 ' + L[0] + '</a><a href="' + main + '">← ' + L[1] + "</a>";
     var css = document.createElement("style");
@@ -37,7 +37,7 @@
   })();
   // free trial: the server sends only the open chapters (BOOK.trial = {open, total, locked}); a reminder bar on every visit
   var SUB = (/^books\./.test(location.hostname) ? "https://" + location.hostname.slice(6) : "https://dabeideutsch.com") + "/app/#shop";
-  var TT = { ar: ["تجربة مجانية: أول %o فصول من %t مفتوحين", "اشترك عشان تكمّل", "الفصول الباقية مقفولة في التجربة المجانية. اشترك وكمّل الكتاب كله وكل المستويات."],
+  var TT = { ar: ["تجربة مجانية: أول %o فصول من %t مفتوحة", "اشترك لتكمل", "باقي الفصول مغلقة في التجربة المجانية. اشترك وأكمل الكتاب كله وكل المستويات."],
     en: ["Free trial: first %o of %t chapters open", "Subscribe to continue", "The other chapters are locked in the free trial. Subscribe to read the whole book and every level."],
     de: ["Kostenloser Test: die ersten %o von %t Kapiteln", "Abonnieren und weiterlernen", "Die anderen Kapitel sind im Test gesperrt. Mit einem Abo liest du das ganze Buch und alle Niveaus."] }[lang] || [];
   (function trialBar() {
@@ -66,8 +66,8 @@
   var T = {
     en: { next: "Next", back: "Back", nextCh: "Next chapter", prevCh: "Previous chapter", nextBook: "Next book", lib: "Library", done: "Book finished – well done!", yg: "Hear it in real videos (YouGlish)", kompass: "Grammar Compass: this topic step by step", expl: "Explanations",
       fb: "Short explanation of the topic (Grammar Compass)", vids: "Native speakers explain it", vidSame: "Video for this topic: see above", speed: "Speed", back5: "5 s back", a: "Set start of the sentence (A)", b: "Set end of the sentence (B)", loop: "Repeat A–B", rec: "Record yourself", stop: "Stop", me: "My voice", cmp: "Compare", noMic: "Microphone not available", recNote: "Mark a sentence with A and B, then record: the sentence plays and you speak along. Compare plays the original and then you.", cc: "German subtitles are switched on.", recOn: "Recording …", send: "Send to my trainer", sending: "Sending …", sent: "Sent ✓ Your trainer listens to it and answers in your messages on the platform.", sendLogin: "Please sign in on the platform in this browser first, then tap «Send» again.", sendPlan: "Sending recordings to your trainer is part of a subscription.", sendFail: "Not sent. Check your connection and tap «Send» again.", sendDup: "This recording was already sent.", sendMany: "You sent many recordings today. Please try again tomorrow.", sendBig: "This recording is too long to send. Record a shorter part (up to 2½ minutes).", recMax: "Stopped after 2½ minutes, the longest a recording can be." },
-    ar: { next: "التالي", back: "السابق", nextCh: "الفصل اللي بعده", prevCh: "الفصل اللي قبله", nextBook: "الكتاب اللي بعده", lib: "المكتبة", done: "خلّصت الكتاب – برافو!", yg: "اسمعها في فيديوهات حقيقية (YouGlish)", kompass: "بوصلة القواعد: الموضوع ده خطوة بخطوة", expl: "لغة الشرح",
-      fb: "شرح مختصر للموضوع (من بوصلة القواعد)", vids: "مدرسين ألمان بيشرحوها", vidSame: "فيديو الموضوع ده موجود فوق", speed: "السرعة", back5: "ارجع ٥ ثواني", a: "بداية الجملة (A)", b: "نهاية الجملة (B)", loop: "كرّر من A لـ B", rec: "سجّل صوتك", stop: "وقّف", me: "صوتي", cmp: "قارن", noMic: "الميكروفون مش متاح", recNote: "علّم جملة بـ A و B وبعدين سجّل: الجملة هتشتغل وانت تتكلم معاها. «قارن» بيشغّل الأصل وبعده صوتك.", cc: "الترجمة الألمانية تعمل.", recOn: "بيسجّل …", send: "ابعت للمدرّب", sending: "بيتبعت …", sent: "اتبعت ✓ المدرّب هيسمعه ويرد عليك في رسايلك على المنصة.", sendLogin: "سجّل دخول على المنصة في نفس المتصفح الأول، وبعدين اضغط «ابعت» تاني.", sendPlan: "إرسال التسجيلات للمدرّب جزء من الاشتراك.", sendFail: "متبعتش. اتأكد من النت واضغط «ابعت» تاني.", sendDup: "التسجيل ده اتبعت قبل كده.", sendMany: "بعت تسجيلات كتير النهارده. جرّب بكرة.", sendBig: "التسجيل ده أطول من إنه يتبعت. سجّل جزء أقصر (لحد دقيقتين ونص).", recMax: "التسجيل وقف بعد دقيقتين ونص، وده أقصى طول." },
+    ar: { next: "التالي", back: "السابق", nextCh: "الفصل التالي", prevCh: "الفصل السابق", nextBook: "الكتاب التالي", lib: "المكتبة", done: "أنهيت الكتاب – أحسنت!", yg: "اسمعها في فيديوهات حقيقية (YouGlish)", kompass: "بوصلة القواعد: هذا الموضوع خطوة بخطوة", expl: "لغة الشرح",
+      fb: "شرح مختصر للموضوع (من بوصلة القواعد)", vids: "مدرّسون ألمان يشرحونها", vidSame: "فيديو هذا الموضوع موجود في الأعلى", speed: "السرعة", back5: "ارجع 5 ثوانٍ", a: "بداية الجملة (A)", b: "نهاية الجملة (B)", loop: "كرّر من A إلى B", rec: "سجّل صوتك", stop: "إيقاف", me: "صوتي", cmp: "قارن", noMic: "الميكروفون غير متاح", recNote: "حدّد جملة بـ A و B ثم سجّل: تعمل الجملة وأنت تتكلم معها. «قارن» يشغّل الأصل ثم صوتك.", cc: "الترجمة الألمانية تعمل.", recOn: "جارٍ التسجيل …", send: "أرسل للمدرّب", sending: "جارٍ الإرسال …", sent: "تم الإرسال ✓ سيسمعه المدرّب ويرد عليك في رسائلك على المنصة.", sendLogin: "سجّل الدخول على المنصة في نفس المتصفح أولًا، ثم اضغط «أرسل» مرة أخرى.", sendPlan: "إرسال التسجيلات للمدرّب جزء من الاشتراك.", sendFail: "لم يتم الإرسال. تحقق من الإنترنت واضغط «أرسل» مرة أخرى.", sendDup: "أُرسل هذا التسجيل من قبل.", sendMany: "أرسلت تسجيلات كثيرة اليوم. حاول غدًا.", sendBig: "هذا التسجيل طويل. سجّل جزءًا أقصر (حتى دقيقتين ونصف).", recMax: "توقّف التسجيل بعد دقيقتين ونصف، وهذا أقصى طول." },
     de: { next: "Weiter", back: "Zurück", nextCh: "Nächstes Kapitel", prevCh: "Voriges Kapitel", nextBook: "Nächstes Buch", lib: "Bibliothek", done: "Buch geschafft – super!", yg: "In echten Videos hören (YouGlish)", kompass: "Grammatik-Kompass: dieses Thema Schritt für Schritt", expl: "Erklärungen",
       fb: "Kurze Erklärung des Themas (Grammatik-Kompass)", vids: "Muttersprachler erklären es", vidSame: "Video zu diesem Thema: siehe oben", speed: "Tempo", back5: "5 s zurück", a: "Satzanfang setzen (A)", b: "Satzende setzen (B)", loop: "A–B wiederholen", rec: "Dich aufnehmen", stop: "Stopp", me: "Meine Stimme", cmp: "Vergleichen", noMic: "Mikrofon nicht verfügbar", recNote: "Markiere einen Satz mit A und B und nimm dich auf: Der Satz läuft und du sprichst mit. „Vergleichen“ spielt erst das Original, dann dich.", cc: "Deutsche Untertitel sind an.", recOn: "Aufnahme läuft …", send: "An meinen Trainer senden", sending: "Wird gesendet …", sent: "Gesendet ✓ Dein Trainer hört es an und antwortet dir in deinen Nachrichten auf der Plattform.", sendLogin: "Bitte melde dich zuerst in diesem Browser auf der Plattform an und tippe dann noch einmal auf «Senden».", sendPlan: "Aufnahmen an den Trainer senden ist Teil eines Abos.", sendFail: "Nicht gesendet. Prüfe deine Verbindung und tippe noch einmal auf «Senden».", sendDup: "Diese Aufnahme wurde schon gesendet.", sendMany: "Du hast heute schon viele Aufnahmen gesendet. Bitte morgen wieder.", sendBig: "Diese Aufnahme ist zu lang zum Senden. Nimm einen kürzeren Teil auf (bis 2½ Minuten).", recMax: "Nach 2½ Minuten gestoppt – länger kann eine Aufnahme nicht sein." }
   };
@@ -247,7 +247,7 @@
   // audit #37 / #66: the fixed headings of the book pages follow the chosen language (German stays next to it,
   // because it is the language being learned); the English-only "Editorial introduction" / "Format" labels too
   var UIL = {
-    "Editorial introduction": { en: "About this video", ar: "عن الفيديو ده", de: "Über dieses Video" },
+    "Editorial introduction": { en: "About this video", ar: "عن هذا الفيديو", de: "Über dieses Video" },
     "Format:": { en: "Format:", ar: "الشكل:", de: "Format:" },
     "Original video dialogue": { en: "Original video dialogue", ar: "حوار الفيديو الأصلي", de: "Originaldialog aus dem Video" },
     "Sprech-Mission": { en: "Sprech-Mission · Speaking mission", ar: "Sprech-Mission · مهمة الكلام", de: "Sprech-Mission" },
@@ -256,7 +256,7 @@
     "Checkliste": { en: "Checkliste · Checklist", ar: "Checkliste · قائمة المراجعة", de: "Checkliste" },
     "Aus dem Video": { en: "Aus dem Video · From the video", ar: "Aus dem Video · من الفيديو", de: "Aus dem Video" },
     "Neu geschrieben": { en: "Neu geschrieben · New examples", ar: "Neu geschrieben · أمثلة جديدة", de: "Neu geschrieben" },
-    "Weitere Beispiele": { en: "Weitere Beispiele · More examples", ar: "Weitere Beispiele · أمثلة أكتر", de: "Weitere Beispiele" },
+    "Weitere Beispiele": { en: "Weitere Beispiele · More examples", ar: "Weitere Beispiele · أمثلة إضافية", de: "Weitere Beispiele" },
     "Im Video:": { en: "Im Video · In the video:", ar: "Im Video · في الفيديو:", de: "Im Video:" },
     "Hören & nachsprechen:": { en: "Hören & nachsprechen · Listen and repeat:", ar: "Hören & nachsprechen · اسمع وكرّر:", de: "Hören & nachsprechen:" }
   };
@@ -309,7 +309,7 @@
         '<a class="btn" href="' + nxt.href + '">' + esc(nxt.txt) + "</a>";
       // audit #16: a question about this chapter goes straight to the trainer chat on the platform, chapter already named
       if (!$(".dabei-ask", body)) {
-        var AQ = { en: ["Stuck on something in this chapter?", "Ask your trainer", "Your trainer answers in the chat on the platform."], ar: ["في حاجة مش واضحة في الفصل ده؟", "اسأل الترينر", "الترينر بيرد عليك في الشات على المنصة."], de: ["Etwas in diesem Kapitel unklar?", "Frag deinen Trainer", "Dein Trainer antwortet im Chat auf der Plattform."] }[lang] || [];
+        var AQ = { en: ["Stuck on something in this chapter?", "Ask your trainer", "Your trainer answers in the chat on the platform."], ar: ["هل هناك شيء غير واضح في هذا الفصل؟", "اسأل الترينر", "الترينر يرد عليك في رسائل المنصة."], de: ["Etwas in diesem Kapitel unklar?", "Frag deinen Trainer", "Dein Trainer antwortet im Chat auf der Plattform."] }[lang] || [];
         var hs = location.hostname, mainA = /^books\./.test(hs) ? "https://" + hs.slice(6) + "/app/" : "https://dabeideutsch.com/app/";
         var ref = (B.book.code || ("Band " + NO)) + " · Kapitel " + ch.kap + " (" + (ch.title_de || "") + ") · " + (TABN[TABS[ti]] || "") + ": ";
         var ask = document.createElement("aside"); ask.className = "dabei-ask";
@@ -326,7 +326,7 @@
   // meaning, example, book and chapter, Leitner box and next review date. Export for Anki as a tab-separated file.
   var WT = {
     en: { save: "Save word", saved: "Saved", saveAll: "Save all words of this chapter", review: "Review", due: "due", none: "No words due. Save words in the Words tab (☆) – they come back here at the right time.", show: "Show meaning", again: "Again", good: "Good", easy: "Easy", say: "Say it", heard: "Heard", ok: "Correct!", notQuite: "Not quite – listen and try again.", total: "words", learned: "learned", anki: "Export for Anki", remove: "Remove", close: "Close", title: "My words", allDone: "All done for now – great!", keys: "Keys: Space = show, 1 = again, 2 = good, 3 = easy", dict: "Dictionary (DWDS)", from: "from" },
-    ar: { save: "احفظ الكلمة", saved: "محفوظة", saveAll: "احفظ كل كلمات الفصل ده", review: "راجع", due: "عليك", none: "مفيش كلمات عليك دلوقتي. احفظ كلمات من تبويب الكلمات (☆) – وهترجعلك هنا في الوقت المناسب.", show: "وريني المعنى", again: "تاني", good: "كويس", easy: "سهلة", say: "قولها", heard: "سمعت", ok: "صح!", notQuite: "لسه – اسمع وجرب تاني.", total: "كلمة", learned: "اتحفظت", anki: "صدّر لـ Anki", remove: "شيلها", close: "اقفل", title: "كلماتي", allDone: "خلّصت المراجعة – برافو!", keys: "الكيبورد: مسافة = المعنى، 1 = تاني، 2 = كويس، 3 = سهلة", dict: "القاموس (DWDS)", from: "من" },
+    ar: { save: "احفظ الكلمة", saved: "محفوظة", saveAll: "احفظ كل كلمات هذا الفصل", review: "راجع", due: "عليك", none: "لا توجد كلمات للمراجعة الآن. احفظ كلمات من تبويب الكلمات (☆) وستعود إليك هنا في الوقت المناسب.", show: "أظهر المعنى", again: "مرة أخرى", good: "جيد", easy: "سهل", say: "انطقها", heard: "سمعت", ok: "صح!", notQuite: "ليس بعد – استمع وحاول مرة أخرى.", total: "كلمة", learned: "تم الحفظ", anki: "صدّر لـ Anki", remove: "احذفها", close: "إغلاق", title: "كلماتي", allDone: "أنهيت المراجعة – أحسنت!", keys: "الكيبورد: مسافة = المعنى، 1 = مرة أخرى، 2 = جيد، 3 = سهل", dict: "القاموس (DWDS)", from: "من" },
     de: { save: "Wort merken", saved: "Gemerkt", saveAll: "Alle Wörter dieses Kapitels merken", review: "Wiederholen", due: "fällig", none: "Keine Wörter fällig. Merke dir Wörter im Tab Wortschatz (☆) – sie kommen hier zur richtigen Zeit wieder.", show: "Bedeutung zeigen", again: "Nochmal", good: "Gut", easy: "Leicht", say: "Sprich es", heard: "Gehört", ok: "Richtig!", notQuite: "Noch nicht – hör zu und versuch es nochmal.", total: "Wörter", learned: "gelernt", anki: "Für Anki exportieren", remove: "Entfernen", close: "Schließen", title: "Meine Wörter", allDone: "Alles wiederholt – super!", keys: "Tasten: Leertaste = zeigen, 1 = nochmal, 2 = gut, 3 = leicht", dict: "Wörterbuch (DWDS)", from: "aus" }
   };
   var wt = function (k) { return (WT[lang] || WT.en)[k]; };
@@ -522,7 +522,7 @@
   // 1) up to 1100 px the chapter list becomes the ☰ drawer, so the video and the transcript keep a readable width;
   // 2) up to 900 px the transcript moves directly under the video (its own scroll box, can be folded) instead of
   //    below all the exercises; 3) a fixed bottom bar keeps "Next" in reach on every screen.
-  var MT = { en: ["Transcript", "Show", "Hide", "Next"], ar: ["الترانسكريبت", "اعرض", "اخفي", "التالي"], de: ["Transkript", "zeigen", "ausblenden", "Weiter"] }[lang] || ["Transcript", "Show", "Hide", "Next"];
+  var MT = { en: ["Transcript", "Show", "Hide", "Next"], ar: ["الترانسكريبت", "عرض", "إخفاء", "التالي"], de: ["Transkript", "zeigen", "ausblenden", "Weiter"] }[lang] || ["Transcript", "Show", "Hide", "Next"];
   (function () {
     var css = document.createElement("style");
     css.textContent = "@media (max-width:1100px) and (min-width:901px){.layout{grid-template-columns:1fr!important}.sidebar{position:fixed!important;left:0;top:52px;width:86vw;max-width:330px;z-index:30;transform:translateX(-105%);transition:transform .2s;box-shadow:0 0 30px rgba(0,0,0,.3);max-height:calc(100vh - 60px);overflow:auto}.sidebar.open{transform:none}.menu-btn{display:inline-block!important}}" +

@@ -33,7 +33,7 @@ clearRl();
       ok(`gate ${lg}: fits the screen`, (await over(p)) <= 1);
       await p.click('#f button'); ok(`gate ${lg}: empty key is not sent`, (await p.textContent('#m')) === '' && await p.evaluate(() => document.activeElement.id === 'k'));
       await p.fill('#k', 'XXXX-XXXX-XXXX-XXXX'); await p.click('#f button'); await p.waitForFunction(() => /err/.test(document.getElementById('m').className), null, { timeout: 8000 }).catch(() => {});
-      const m = await p.textContent('#m'); ok(`gate ${lg}: wrong key → message in ${lg}`, lg === 'ar' ? /مش صحيح/.test(m) : lg === 'de' ? /ungültig/.test(m) : /not valid/.test(m), m);
+      const m = await p.textContent('#m'); ok(`gate ${lg}: wrong key → message in ${lg}`, lg === 'ar' ? /غير صحيح/.test(m) : lg === 'de' ? /ungültig/.test(m) : /not valid/.test(m), m);
       ok(`gate ${lg}: button usable again after the error`, !(await p.$eval('#f button', (x) => x.disabled)));
       await c.close();
     }
