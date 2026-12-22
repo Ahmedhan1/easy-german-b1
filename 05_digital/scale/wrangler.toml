@@ -11,10 +11,6 @@ routes = [
 
 rules = [ { type = "Text", globs = ["**/*.html"], fallthrough = false } ]
 
-# the daily articles of the main site (see scheduled() in src/worker.js)
-[triggers]
-crons = [ "*/10 * * * *" ]
-
 # progress sync of the books (table book_progress in the dabei database)
 d1_databases = [
   { binding = "PDB", database_name = "dabei", database_id = "efae6fd4-0a6c-4c20-abb7-06e98e42455d" },
@@ -42,3 +38,8 @@ MAIN_URL = "https://dabeideutsch.com"
 directory = "./dist"
 html_handling = "none"
 not_found_handling = "none"
+
+# the daily articles of the main site (see scheduled() in src/worker.js). Keep [tables] last: a key written after
+# a table header belongs to that table, and the Worker would lose its databases (tests/books_config.py)
+[triggers]
+crons = [ "*/10 * * * *" ]

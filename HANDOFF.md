@@ -3,12 +3,13 @@
 Branch `claude/modest-newton-xiq6q4` (from `improve/platform-qa` @ 0876ce8d). Head: see `git log -1`. main: only dr.yml changed.
 The original Codex workspace was not available; all work was rebuilt from 0876ce8d.
 
-## State 2026-12-22 late (read this first)
-- **Live:** website Pages `abb9b917` = commit 4853b13f (rollback `2d39d581` = c49a5f24); D1 migration 0017 applied (additive). Books: Pages project `easydeutsch` `010495ed` (serves books.dabeideutsch.com), Worker `easygerman-a1` 8ce59c44 (rollback `b9d1f6db` / e60e2aff).
-- **New:** back button to the same place (platform `#ddBack`, books reader `backSpot`); arcade has three games (drache, krone, kurier), recorded voices, courier rides forward; the old games are hidden, staff only at `/arcade/?archive=1`; parent and child accounts (`family_*` tables, `/parent/`, `public/parent/family.js`); C1 beside the other levels, C1 and children's shelves on the books site; children's section on the home page.
-- **Tests:** backspot 24, bookback 17, family 30, arcade_play 58, kurier_play 34, learn 182, course 48, appnav 196, kids 36, roles 58, perms 46, booksui 72, booksso 18, plan_access 15, onboarding 29, mobile_app 42, fast_check pass. shop, subscribe: one FAIL each, "gis is not defined" (Google's script is blocked in the sandbox).
-- **Not tested:** live site signed in, sound by ear, microphone, real parent mail. learn2 101, seo 65, a11y 14, adminmobile 17, langsw also pass.
-- **Guides:** screenshots of the student and admin guides still show the old games and no parent page.
+## State 2026-12-22 night (read this first)
+- **Live:** website Pages `4de9ca71` = commit b7981e11 (rollback `abb9b917`); D1 migrations up to 0018. Books: Pages `easydeutsch` `010495ed`, Worker `easygerman-a1` `f6d33132` (rollback f6416ad5) with a cron every 10 min that calls `/api/cron/tick` of the site.
+- **Incident:** the Worker version d0ee6e02 was live about 3 minutes (20:22-20:25 UTC) without its databases, because `[triggers]` stood above the binding keys in wrangler.toml; books sign-in failed in that time. Fixed; `tests/books_config.py` is part of fast_check.
+- **New:** live lessons on Google Meet/Teams/Zoom inside the platform (`app/live.js`, `admin/live.js`; each trainer saves one permanent room), daily magazine (`content/magazine/bank.json`, 10 recorded topics x 5 levels, audio in R2 `mag/`, `tools/mag_load.py`), public `/magazin/`, `/llms-full.txt`, comparison guide page, publishers' books in «My books», subscribers with an old trial note fixed. Intro-call booking is atomic again (lost in merge 26e8ad0f).
+- **Tests:** magazine 30, live 32, seo 67, appnav 196, mybooks_follow 37, booksso 18, booking_atomic 2, family 30, perms 46, roles 58, mastery 54, reading 74, mobile_app 42, e2e3, fast_check pass. plancard: only "gis is not defined" (sandbox). market_plan needs a clean local DB, not run to the end. a11y not run (axe path missing in the queue).
+- **Guides:** student and admin guide (Arabic) rebuilt: `tools/handbook/seed_more.mjs` after `seed.mjs`, then shots.js and guides.py. English/German guides not rebuilt.
+- **Not tested:** a real Meet call, IndexNow answer, live site signed in, sound by ear, microphone, real parent mail. learn2 101, seo 65, a11y 14, adminmobile 17, langsw also pass.
 - **Deploying from the sandbox:** upload assets through the Cloudflare connector, then deploy with PAGES_SKIP_ASSETS=1. From GitHub: `deploy.yml`.
 - **Books data:** the live KV has newer vocabulary and Arabic goals than `i18n/`: never upload whole keys from the repo.
 - **Repository is PUBLIC on GitHub**: owner asked, no answer yet (docs/ops/REPO_PRIVACY_REPORT.md).

@@ -32,7 +32,9 @@ step "sitemap lists page images (Google Images)" smimg
 for t in assetstamp.mjs aikeys_unit.mjs cf_unit.mjs publicsync.mjs audio_refs.mjs books_clean.mjs books_unit.mjs typecheck.mjs query_plans.mjs learn_images.mjs; do step "unit: ${t%.*}" unit "$t"; done
 # the Arcade upload to the private bucket, against a local stand-in of the R2 API (resume, batches, failures, no overwrite, no delete)
 arcsync() { (cd "$PLAT" && python3 tests/arcade_r2_sync_test.py > /tmp/fast_arcsync.log 2>&1) || { tail -20 /tmp/fast_arcsync.log; return 1; }; }
+booksconf() { python3 "$PLAT/tests/books_config.py"; }
 step "unit: arcade_r2_sync" arcsync
+step "books Worker keeps its databases" booksconf
 drtest() { node --no-warnings "$ROOT/12_ops/dr/dr_test.mjs" > /tmp/fast_dr.log 2>&1 && grep -Eq '^[0-9]+ passed, 0 failed' /tmp/fast_dr.log || { tail -20 /tmp/fast_dr.log; return 1; }; }
 step "unit: disaster recovery tool (offline)" drtest
 
