@@ -142,6 +142,8 @@ def items():
         for u in json.load(open(K, encoding="utf-8"))["units"]:
             for w in u["w"]: add("N", w[0]) if " " in w[0] else word(w[0])
             for s in u["s"]: add("N", s[0])
+            for x in u.get("r") or []: add("N", x)   # riddles
+            if u.get("rh"): add("N", " ".join(u["rh"]))
             for who, txt, *_ in u["d"]: add(who, txt)
     X = os.path.join(SRC, "voice_extra.txt")   # single phrases the app reads that are not in the files above (found by the click-every-speaker audit)
     if os.path.exists(X):
