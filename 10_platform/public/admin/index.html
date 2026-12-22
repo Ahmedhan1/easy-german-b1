@@ -110,7 +110,7 @@ const emailHtml = (e) => esc(e || "").replace(/([@.])/g, "<wbr>$1").replace(/-/g
       <div class="row2"><div><label class="f">المزوّد</label><select class="f" id="kPv"><option value="auto">اعرفه لوحدك (مستحسن)</option>${Object.entries(KPV).map(([k, v]) => `<option value="${k}">${v.n}</option>`).join("")}</select></div>
         <div><label class="f">اسم للتذكير (اختياري)</label><input class="f" id="kLb" placeholder="مثلًا: حسابات أحمد"></div></div>
       <button class="btn gold sm" id="kAdd" style="margin-top:8px">أضف المفاتيح</button> <span class="msg" id="kMsg"></span><div id="kRes" class="small"></div>`;
-    const load = async () => { let r; try { r = await api("ai-keys"); } catch { return; } if (!r.ok) return ($("#kList").textContent = "—");
+    const load = async () => { let r; try { r = await api("ai-keys"); } catch { return; } if (!$("#kList")) return; if (!r.ok) return ($("#kList").textContent = "—");
       $("#kList").innerHTML = `<div>المفاتيح الشغالة دلوقتي على المنصة كلها: ${Object.entries(KPV).map(([pv, v]) => `<span class="ok-dot ${r.total[pv] ? "on" : ""}"></span><b>${v.n}</b> ${r.total[pv]}`).join(" · ")}</div>` +
         Object.entries(KPV).map(([pv, v]) => { const ks = r.keys[pv] || []; if (!ks.length) return "";
           return `<div style="margin-top:8px"><b>${v.n}</b> – ${r.admin ? "كل المفاتيح المتضافة من هنا" : "المفاتيح اللي إنت ضفتها"}${r.admin && r.env[pv] ? ` <span class="muted">(+ ${r.env[pv]} من Cloudflare)</span>` : ""}

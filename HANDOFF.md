@@ -1,7 +1,18 @@
 # HANDOFF (single agent, keep short)
 
-Branch `claude/modest-newton-xiq6q4` (from `improve/platform-qa` @ 0876ce8d). Head: see `git log -1`. main untouched, nothing deployed.
+Branch `claude/modest-newton-xiq6q4` (from `improve/platform-qa` @ 0876ce8d). Head: see `git log -1`. main untouched.
 The original Codex workspace was not available; all work was rebuilt from 0876ce8d.
+
+## State 2026-12-22 (read this first)
+- **Live:** Pages deployment 0fb41f0c = commit 14338e70. Rollback: 16330333 (5526caf2). Not live yet: later commits (admin fix, photo list 4).
+- **New live:** C1 as a 12-week course (15 reading, 20 listening, 12 speaking/writing, two books with new covers); assistant that guides with buttons (no AI requests for guidance); Ausbildung + visa dialogues, visa interview 12 questions; kids: owner's 269 pictures, comic stories, 6 books of 102 pages, weekly parent mail.
+- D1 texts (faqs, hero, stats, wa_buy, wa_ask, jobs, travel) replaced; old values in settings `backup:<key>:20261222`.
+- **Tests:** fast_check passed locally and on GitHub; kids 28, c1 7, seo 65, course 48, roles 58, perms 46, learn2 101, onboarding 29, hire 63, interview 37, interview_perm 15, coach_guide 11, mobile_app 42, parent_weekly ok. `shop` 45/46, `subscribe` 17/18 and `coach`: only "gis is not defined", from Google's own button because the sandbox blocks ssl.gstatic.com.
+- **Not tested:** weekly mail with the real provider, microphone, daily reading: first automatic run since 2026-12-22T01:34Z still open (`reading_runs`).
+- **Backup account:** DR run 50995285435 ok (46 tables, 8247 files, standby 200). The Sunday schedule on `main` uses the old tool of `claude/peaceful-hopper-z1wh4p` and will fail with HTTP 413 until that branch gets `bulkChunks` (owner OK needed).
+- **Do not touch trainer Mostafa Nasser's account** until the owner says so.
+- Limits: Pages allows 20,000 files, the release has 18,500 (17,247 recordings).
+- **Next:** 41 pictures (`docs/photos/IMAGES_NEEDED_4.xlsx`), then `python3 -I tools/scene_art/import_owner_photos_3.py <folder>`, `learn_build`, `learn_split`, `kids_build`, `pdf_books`, `c1_book`, stamps, deploy. C1/B2 fun videos (0/1). Arabic style in fun.json, admin, shop, games.
 
 ## Local setup (repeat in a fresh container)
 ```
