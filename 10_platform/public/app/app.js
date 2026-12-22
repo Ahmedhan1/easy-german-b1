@@ -133,7 +133,7 @@
   // the learning area (learn.js): path, reading, writing, exam training, videos – static content, open to every student
   const DL = window.DDLearn({ V, lang, esc, icon, api, top: (t, x = "") => `<div class="topline"><h2>${t}</h2>${x}</div>`, booksTo: (to) => "/api/me/books?to=" + encodeURIComponent(to), C, ent: ME.ent, pre: PRE, uid: ME.user.id, level: ME.level || (ME.placement && ME.placement.level) || "" });
   // daily reading (reading.js): only when the server says this account may read (settings.reading)
-  const DR = ME.reading && window.DDReading ? window.DDReading({ V, lang, esc, icon, api, post, top: (t, x = "") => `<div class="topline"><h2>${t}</h2>${x}</div>` }) : null;
+  const DR = ME.reading && window.DDReading ? window.DDReading({ V, lang, esc, icon, api, post, level: String(ME.level || (ME.placement && ME.placement.level) || "").slice(0, 2), top: (t, x = "") => `<div class="topline"><h2>${t}</h2>${x}</div>` }) : null;
   const DI = window.DDInterview({ V, lang, esc, icon, top: (t, x = "") => `<div class="topline"><h2>${t}</h2>${x}</div>`, uid: ME.user.id });
   DL.labels.interview = DI.label; DL.labels.interviewX = DI.labelX;
   const DH = window.DDHire({ V, lang, esc, icon, top: (t, x = "") => `<div class="topline"><h2>${t}</h2>${x}</div>`, kit: DL.kit, ent: ME.ent });

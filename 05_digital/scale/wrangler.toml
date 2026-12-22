@@ -11,6 +11,10 @@ routes = [
 
 rules = [ { type = "Text", globs = ["**/*.html"], fallthrough = false } ]
 
+# the daily articles of the main site (see scheduled() in src/worker.js)
+[triggers]
+crons = [ "*/10 * * * *" ]
+
 # progress sync of the books (table book_progress in the dabei database)
 d1_databases = [
   { binding = "PDB", database_name = "dabei", database_id = "efae6fd4-0a6c-4c20-abb7-06e98e42455d" },

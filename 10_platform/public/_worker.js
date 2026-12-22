@@ -1017,6 +1017,13 @@ async function api(req, env, ctx, p) {
   }
 
   // ----- AI -----
+  if (p === "/api/cron/tick" && Mth === "POST") {   // the books Worker's cron; the key lives only in the database both read
+    const k = /** @type {any} */ (await env.DB.prepare("SELECT v FROM service_state WHERE k = 'tick_key'").first().catch(() => null));
+    if (!k || !k.v || !safeEq(String(req.headers.get("X-Tick") || ""), String(k.v))) return json({ ok: false }, 403);
+    return json({ ok: true, ...(await cronTick(env)) });
+  }
+  const mv = /^\/api\/mag\/([a-z0-9-]+-[ABC][12]-\d{1,2}-[0-9a-f]{8}\.mp3)$/.exec(p);
+  if (mv && Mth === "GET") return (await userSession(env, req)) || (await adminSession(env, req)) ? r2Media(req, env, "mag/" + mv[1], "audio/mpeg", "private, max-age=604800") : json({ ok: false }, 401);
   if (p.startsWith("/api/ai/") && Mth === "POST") {
     const s = await getSettings(env), cfg = s.ai || DEFAULT_SETTINGS.ai, b = await body(req, 60000), L = lang(b.lang);
     if (!cfg.enabled || !(await aiReady(env))) return json({ ok: false, error: msg(req, "ai") }, 503);
@@ -1557,7 +1564,7 @@ async function grantBooks(env, u, levels, end, maxDevices = 3) {
   if (u.lic_key) {
     const v = await env.LIC.get("lic:" + u.lic_key); const lic = v ? JSON.parse(v) : null;
     // the key opens exactly the books of the levels the student has now (never a union of past grants)
-    if (lic && String(lic.note || "").startsWith("dabei:")) { lic.books = books; lic.maxDevices = Math.max(lic.maxDevices || 3, maxDevices); lic.expires = end || lic.expires; lic.active = true; await env.LIC.put("lic:" + lic.key, JSON.stringify(lic)); return lic.key; }
+    if (lic && String(lic.note || "").startsWith("dabei:")) { lic.books = books; lic.note = `dabei:user:${u.id}`; lic.maxDevices = Math.max(lic.maxDevices || 3, maxDevices); lic.expires = end || lic.expires; lic.active = true; await env.LIC.put("lic:" + lic.key, JSON.stringify(lic)); return lic.key; }
   }
   let key; for (let i = 0; i < 5; i++) { key = newLicKey(); if (!(await env.LIC.get("lic:" + key))) break; }
   const lic = { key, name: u.name.slice(0, 80), email: (u.email || "").slice(0, 120), note: `dabei:user:${u.id}`, books, maxDevices, expires: end || null, active: true, created: now(), devices: [] };
@@ -2270,7 +2277,8 @@ const rdImg = (a) => {
 };
 /** the card of an article in a list @param {any} a @param {any} pr */
 const rdCard = (a, pr) => { let src = /** @type {any} */ ({}); try { src = JSON.parse(a.src || "{}"); } catch {}
-  return { id: a.id, lv: a.lv, cat: a.cat, title: a.title, summary: a.summary, img: rdImg(a), alt: a.alt, minutes: a.minutes, published_at: a.published_at, src: { name: src.name || "", url: src.url || "" }, st: pr ? (pr.done ? "done" : "open") : "new", best: pr ? pr.best : null }; };
+  const k = /^mag:(.+)$/.exec(a.topic || "");
+  return { id: a.id, lv: a.lv, cat: a.cat, title: a.title, summary: a.summary, img: rdImg(a), alt: a.alt, minutes: a.minutes, published_at: a.published_at, src: { name: src.name || "", url: src.url || "" }, st: pr ? (pr.done ? "done" : "open") : "new", best: pr ? pr.best : null, ...(k ? { k: k[1], ar: a.ar || "", au: a.au ? 1 : 0 } : {}) }; };
 /** @param {any} a @param {number} days */
 const rdActive = (a, days) => a.status === "published" && !!a.published_at && a.published_at > rdSince(days);
 
@@ -2474,11 +2482,127 @@ async function rdRun(env, force) {
   return { ok: true, ...out };
 }
 
+// ---------- Daily magazine: one topic a day, written at five levels (A1–C1). A bank of finished packs (text, Arabic gist,
+// key words, one grammar point, questions, a speaking prompt, recordings) feeds the page: written by hand
+// (content/magazine) or by the automation below, which always keeps MAG_AHEAD unread topics in stock. The cron of the
+// books Worker calls /api/cron/tick every 10 minutes; one call does one small step (Pages has no cron, a request is short).
+// Everything the model writes has to pass every check or it is thrown away; an old topic returns before the page is empty.
+const MAG_AHEAD = 5;
+/** topics for the automation: Wikipedia page, category, own picture, Arabic title @type {[string,string,string,string][]} */
+const MAG_TOPICS = [
+  ["Fahrrad", "Reisen", "gen/a2-fahrrad", "الدراجة: وسيلة المواصلات المفضلة"], ["Volkshochschule", "Bildung", "read/a1-kurs", "المدرسة الشعبية: كورسات للجميع"], ["Deutschlandticket", "Reisen", "read/b1-deutschlandticket", "تذكرة واحدة لكل ألمانيا"],
+  ["Kleingarten", "Gesellschaft", "gen/l-a2-nachbarschaft", "الحديقة الصغيرة: عشق ألماني"], ["Honigbiene", "Natur", "gen/l-c1-stadtbaeume", "النحلة: أصغر عاملة وأهمها"], ["Photovoltaik", "Technologie", "gen/b2-energiewende", "كهرباء من الشمس"],
+  ["Duales Studium", "Karriere", "read/b2-dual", "دراسة وشغل معًا"], ["Wochenmarkt", "Ernährung", "gen/l-a1-markt", "سوق الأسبوع"], ["Bibliothek", "Kultur", "gen/s-a1-termin", "المكتبة: أكثر من كتب"], ["Wattenmeer", "Natur", "gen/a2-urlaub", "البحر الذي يختفي مرتين في اليوم"],
+  ["Schwarzwald", "Reisen", "gen/l-a2-reise", "الغابة السوداء"], ["Hamburger Hafen", "Wirtschaft", "read/a2-hamburg", "ميناء هامبورج"], ["Wohngemeinschaft", "Gesellschaft", "read/b1-wg", "السكن المشترك"], ["Mülltrennung", "Umwelt", "read/b1-muell", "فصل القمامة خطوة بخطوة"],
+  ["Elektroauto", "Technologie", "gen/bf-kfz", "السيارة الكهربائية"], ["Kindergarten", "Bildung", "gen/bf-erzieher", "كلمة ألمانية يعرفها العالم كله"], ["Buchdruck", "Geschichte", "gen/s-b2-zusammenfassen", "الاختراع الذي غيّر القراءة"], ["Wetter", "Natur", "gen/a1-wetter", "الطقس: أول موضوع في أي حديث"],
+  ["Kartoffel", "Ernährung", "read/a1-kochen", "البطاطس: من الغرابة إلى كل طبق"], ["Handwerk", "Karriere", "gen/bf-elektro", "الحِرَف في ألمانيا"], ["Gleitzeit", "Karriere", "gen/l-b2-homeoffice", "مواعيد عمل مرنة"], ["Erste Hilfe", "Gesundheit", "gen/l-a2-erstehilfe", "الإسعافات الأولية"],
+  ["Repair-Café", "Umwelt", "read/c1-reparatur", "أصلِح بدل أن ترمي"], ["Mehrsprachigkeit", "Psychologie", "read/c1-mehrsprachig", "عقل بلغتين"], ["Spaziergang", "Lifestyle", "gen/h-a2-wochenende", "المشي: رياضة لا تكلّف شيئًا"], ["Flohmarkt", "Lifestyle", "gen/a2-kleidung", "سوق الأشياء المستعملة"],
+  ["Smartphone", "Technologie", "gen/a1-handy", "الهاتف في يدنا كل يوم"], ["Schwimmen", "Sport", "gen/a2-sport", "السباحة"], ["Trinkwasser", "Gesundheit", "gen/l-c1-wasser-feature", "ماء الصنبور في ألمانيا"], ["Pflegeberuf", "Karriere", "gen/bf-pflege", "مهنة التمريض"],
+  ["Hochdeutsch", "Bildung", "gen/b2-dialekte", "الألمانية الفصحى واللهجات"], ["Nachhaltigkeit", "Umwelt", "gen/b1-klima", "الاستدامة"], ["Baum des Jahres", "Natur", "gen/l-c1-stadtbaeume", "شجرة العام"], ["Jugendherberge", "Reisen", "gen/l-a1-hotel", "بيوت الشباب: فكرة ألمانية"],
+  ["Hausarzt", "Gesundheit", "gen/l-a1-praxis", "طبيب الأسرة"], ["Probezeit", "Karriere", "gen/b-az-ersttag", "فترة الاختبار في العمل"], ["Lesen", "Persönliche Entwicklung", "read/a1-neu", "كيف تصير قارئًا سريعًا"], ["Gewohnheit", "Persönliche Entwicklung", "read/c1-lernen", "كيف تُبنى العادة"],
+];
+/** @param {string} t */
+const magKey = (t) => t.toLowerCase().replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss").replace(/é/g, "e").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40);
+/** a pack as an article row: the tokens of the text with their word records (own gloss first, then the lexicon)
+ * @param {Env} env @param {any} D @param {string} by @param {string} at */
+async function magRow(env, D, by, at) {
+  const own = new Map(); for (const g of D.gloss || []) for (const s of g.s) own.set(String(s), { l: g.l, p: g.g ? "Nomen" : "", g: g.g || "", pl: "", inf: "", sep: "", ar: g.ar, en: g.en, src: by === "ai" ? "ai" : "lex", k: 1, ...(g.au ? { au: g.au } : {}) });
+  const A = await rdAnalyze(/** @type {any} */ ({ ...env, AI_MOCK: "1" }), {}, D.paras, D.lv), at0 = new Map();   // no model call here
+  for (const row of A.paras) for (const x of row) { if (!Array.isArray(x)) continue; const g = own.get(x[0]) || own.get(x[0][0].toLowerCase() + x[0].slice(1)); if (!g) continue;
+    if (!at0.has(g)) { const lx = A.words[x[1]]; if (lx && lx.l === g.l) { g.pl = lx.pl || ""; g.inf = lx.inf || ""; g.sep = lx.sep || ""; g.p = lx.p || g.p; } at0.set(g, A.words.length); A.words.push(g); } x[1] = at0.get(g); }
+  const pack = { k: D.key, ar: D.ar || "", sum_ar: D.sum_ar || "", gram: D.gram || null, talk: D.talk || "", audio: D.audio || [], key: (D.gloss || []).map((/** @type {any} */ g) => ({ l: g.l, g: g.g || "", ar: g.ar, en: g.en, au: g.au || "" })), ai: by === "ai" ? 1 : 0 };
+  const n = D.paras.join(" ").split(/\s+/).length;
+  return env.DB.prepare("INSERT INTO reading_articles (lv, cat, title, summary, paras, words, quiz, src, img, alt, minutes, created, checks, status, published_at, by, topic, pack) VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,'',?10,?11,?12,'published',?11,?13,?14,?15)")
+    .bind(D.lv, D.cat, D.title, D.summary || "", JSON.stringify(A.paras), JSON.stringify(A.words), JSON.stringify(D.quiz), JSON.stringify(D.src || {}), D.img || "", Math.max(1, Math.round(n / 110)), at, JSON.stringify(A.stats), "mag-" + by, "mag:" + D.key, JSON.stringify(pack));
+}
+/** the topic of today: once per UTC day, all five levels or nothing (one transaction) @param {Env} env @param {string} [force] a topic key chosen by the admin */
+async function magPublish(env, force) {
+  const day = today(), DB = env.DB;
+  if (!force && await DB.prepare("SELECT 1 FROM magazine_days WHERE day = ?1").bind(day).first()) return { day, done: true };
+  const next = /** @type {any} */ (await DB.prepare(`SELECT key, MAX(used) used FROM magazine_bank WHERE status = 'ready' ${force ? "AND key = ?1" : "AND ?1 = ?1"} GROUP BY key HAVING COUNT(*) = 5 ORDER BY COALESCE(MAX(used), '') , MIN(id) LIMIT 1`).bind(force || "").first());
+  if (!next) return { day, error: "the bank has no complete topic" };
+  const at = now(), mark = DB.prepare(`INSERT ${force ? "OR REPLACE " : ""}INTO magazine_days (day, key, created) VALUES (?1,?2,?3)`).bind(day, next.key, at), used = DB.prepare("UPDATE magazine_bank SET used = ?2 WHERE key = ?1").bind(next.key, at);
+  try {
+    const old = /** @type {any} */ (await DB.prepare("SELECT COUNT(*) n FROM reading_articles WHERE topic = ?1").bind("mag:" + next.key).first()) || { n: 0 };
+    if (old.n >= 5) await DB.batch([mark, used, DB.prepare("UPDATE reading_articles SET status = 'published', published_at = ?2 WHERE topic = ?1").bind("mag:" + next.key, at)]);
+    else {
+      const B = /** @type {any[]} */ ((await DB.prepare("SELECT lv, data, by FROM magazine_bank WHERE key = ?1 AND status = 'ready'").bind(next.key).all()).results || []);
+      const rows = []; for (const b of B) rows.push(await magRow(env, JSON.parse(b.data), b.by, at));
+      await DB.batch([mark, used, ...rows]);
+    }
+  } catch (e) { if (await DB.prepare("SELECT 1 FROM magazine_days WHERE day = ?1").bind(day).first()) return { day, done: true }; throw e; }   // another visitor was faster
+  return { day, key: next.key, published: true };
+}
+const MAG_AR = /^[\u0600-\u06FF\s\d.,:;!?؟،؛«»"'()\-–/A-Za-zÄÖÜäöüß%&+’…“”]+$/;
+/** the checks of the study part (the text itself is checked by rdChecks) @param {any} P @param {string} text */
+function magChecks(P, text) {
+  const out = [], tw = new Set(rdWordsOf(text));
+  P.gloss = (Array.isArray(P.gloss) ? P.gloss : []).map((/** @type {any} */ g) => Array.isArray(g) ? { s: [str(g[0], 60)], l: str(g[1], 60), g: /^(der|die|das)$/.test(g[2]) ? g[2] : "", ar: str(g[3], 80), en: str(g[4], 80) } : null)
+    .filter((/** @type {any} */ g) => g && g.l && g.ar && tw.has(g.s[0].toLowerCase()) && MAG_AR.test(g.ar) && /[\u0600-\u06FF]/.test(g.ar)).slice(0, 12);
+  if (P.gloss.length < 5) out.push("words: fewer than 5 usable key words");
+  if (!str(P.sum_ar, 500) || !MAG_AR.test(P.sum_ar) || !/[\u0600-\u06FF]{3}/.test(P.sum_ar)) out.push("arabic: the summary is missing or has foreign letters");
+  const g = P.gram || {}; if (!str(g.t, 90) || !str(g.ar, 400) || !str(g.ex, 200) || !MAG_AR.test(g.ar)) out.push("grammar: name, explanation and example are needed");
+  if (!str(P.talk, 300)) out.push("prompt: missing");
+  return out;
+}
+/** one step of the automation: collect the facts of a new topic, or write one level of the topic in work @param {Env} env */
+async function magStep(env) {
+  const DB = env.DB, S = await getSettings(env), cfg = S.ai || DEFAULT_SETTINGS.ai;
+  if (rdCfg(S).mag_ai === false) return { off: true };
+  const left = /** @type {any} */ (await DB.prepare("SELECT COUNT(*) n FROM (SELECT key FROM magazine_bank WHERE status = 'ready' AND used IS NULL GROUP BY key HAVING COUNT(*) = 5)").first()).n;
+  let T = /** @type {any} */ (await DB.prepare("SELECT * FROM magazine_topics WHERE status = 'writing' ORDER BY created LIMIT 1").first());
+  if (!T && left >= MAG_AHEAD) return { stock: left };
+  if (!cfg.enabled || !(await aiReady(env)) || (await tokenPct(env, cfg)) >= 0.6) return { wait: "the AI allowance is kept for the students" };
+  if (!T) {
+    const known = new Set(((await DB.prepare("SELECT key FROM magazine_topics UNION SELECT key FROM magazine_bank").all()).results || []).map((/** @type {any} */ r) => r.key));
+    const N = MAG_TOPICS.find((t) => !known.has(magKey(t[0]))); if (!N) return { stock: left, note: "the topic list is used up" };
+    return magTopic(env, N[0], N[1], "/learn/img/" + N[2] + ".webp", N[3]);
+  }
+  const have = new Set(((await DB.prepare("SELECT lv FROM magazine_bank WHERE key = ?1").bind(T.key).all()).results || []).map((/** @type {any} */ r) => r.lv)), lv = RD_LV.find((l) => !have.has(l));
+  if (!lv) { await DB.prepare("UPDATE magazine_topics SET status = 'done', updated = ?2 WHERE key = ?1").bind(T.key, now()).run(); return { key: T.key, done: true }; }
+  let issues = /** @type {string[]} */ ([]);
+  try {
+    const br = { lv, topic: T.title, cat: T.cat, facts: T.facts }, G = await rdWrite(env, S, br), text = (Array.isArray(G.paras) ? G.paras : []).map((/** @type {any} */ x) => String(x).replace(/\s+/g, " ").trim()).filter(Boolean);
+    const recent = ((await DB.prepare("SELECT json_extract(data,'$.title') t FROM magazine_bank WHERE key <> ?1").bind(T.key).all()).results || []).map((/** @type {any} */ r) => String(r.t));
+    issues = rdChecks(G, br, recent); if (rdBlocked(G.title + " " + text.join(" "))) issues.push("content: a topic we do not publish");
+    if (!issues.length) {
+      const r = env.AI_MOCK ? { text: JSON.stringify({ sum_ar: "ملخص قصير للنص بالعربية.", gloss: [...new Set(rdWordsOf(text.join(" ")).filter((w) => w.length > 4))].slice(0, 8).map((w) => [w, w, "", "معنى", "meaning"]), gram: { t: "Hauptsatz", ar: "الفعل في المكان الثاني.", en: "The verb is second.", ex: text[0].slice(0, 90) }, talk: "Was denkst du darüber?" }) }
+        : await llm(env, cfg, `You make the study notes for a German reading text (CEFR ${lv}) for Arabic-speaking learners. Arabic = clear, simple Modern Standard Arabic, correct, no other script mixed in. Reply JSON only: {"sum_ar":"2 short Arabic sentences: what the text is about","gloss":[["the word exactly as in the text","dictionary form without article","der|die|das or empty","short Arabic meaning IN THIS TEXT","English meaning"], … 10 important words of the text],"gram":{"t":"name of ONE grammar point used in the text (German)","ar":"one-sentence rule in Arabic","en":"same in English","ex":"example sentence copied from the text"},"talk":"one German question at level ${lv} that invites the learner to give their own opinion or experience"}`, [{ role: "user", content: text.join("\n\n") }], true);
+      const P = parseJson(r.text) || {}; issues = magChecks(P, text.join(" "));
+      if (!issues.length) {
+        const quiz = G.quiz.slice(0, 5).map((/** @type {any} */ q, /** @type {number} */ i) => { const o = q.o.map((/** @type {any} */ x) => str(x, 160)), right = o.splice(q.a, 1)[0], a = (i * 2 + RD_LV.indexOf(lv)) % 3; o.splice(a, 0, right); return { q: str(q.q, 300), o, a, x: str(q.x, 400) }; });
+        await DB.prepare("INSERT OR IGNORE INTO magazine_bank (key, lv, cat, data, by, created) VALUES (?1,?2,?3,?4,'ai',?5)").bind(T.key, lv, T.cat, JSON.stringify({ key: T.key, lv, cat: T.cat, img: T.img, ar: T.ar, title: str(G.title, 160), summary: str(G.summary, 400), paras: text, quiz, sum_ar: str(P.sum_ar, 500), gloss: P.gloss, gram: { t: str(P.gram.t, 90), ar: str(P.gram.ar, 400), en: str(P.gram.en, 400), ex: str(P.gram.ex, 200) }, talk: str(P.talk, 300), src: JSON.parse(T.src || "{}") }), now()).run();
+        return { key: T.key, lv, written: true };
+      }
+    }
+  } catch (e) { issues = [String(/** @type {any} */ (e).message || e).slice(0, 200)]; }
+  await DB.prepare("UPDATE magazine_topics SET tries = tries + 1, reason = ?2, updated = ?3, status = CASE WHEN tries >= 11 THEN 'failed' ELSE status END WHERE key = ?1").bind(T.key, (lv + ": " + issues.join(" | ")).slice(0, 500), now()).run();
+  return { key: T.key, lv, issues };
+}
+/** a new topic with the facts of its Wikipedia page @param {Env} env @param {string} page @param {string} cat @param {string} img @param {string} ar */
+async function magTopic(env, page, cat, img, ar) {
+  const text = env.AI_MOCK ? "Das Thema " + page + " ist in Deutschland sehr bekannt. ".repeat(12) : (await rdExtract("de.wikipedia.org", page).catch(() => "")).slice(0, 5000), ok = text.length >= 400 && !rdBlocked(text);
+  const src = { name: "Wikipedia – " + page, url: "https://de.wikipedia.org/wiki/" + encodeURIComponent(page.replace(/ /g, "_")), lic: "CC BY-SA 4.0", lic_url: "https://creativecommons.org/licenses/by-sa/4.0/" };
+  await env.DB.prepare("INSERT OR IGNORE INTO magazine_topics (key, title, ar, cat, img, facts, src, status, reason, created) VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10)").bind(magKey(page), page, ar, cat, img, text, JSON.stringify(src), ok ? "writing" : "failed", ok ? null : "no usable page", now()).run();
+  return { key: magKey(page), topic: ok };
+}
+/** @param {Env} env the cron's call: today's topic first, then one step of writing (at most one step every 5 minutes) */
+async function cronTick(env) {
+  const out = /** @type {any} */ ({ mag: null, step: null });
+  if (rdCfg(await getSettings(env)).mag !== false) {
+    out.mag = await magPublish(env).catch((e) => ({ error: String(e.message || e).slice(0, 200) }));
+    if (await env.DB.prepare("INSERT INTO service_state (k, v, at) VALUES ('mag_step', '', ?1) ON CONFLICT(k) DO UPDATE SET at = excluded.at WHERE service_state.at < ?2 RETURNING k").bind(now(), new Date(Date.now() - 3e5).toISOString()).first()) out.step = await magStep(env).catch((e) => ({ error: String(e.message || e).slice(0, 200) }));
+  }
+  await env.DB.prepare("INSERT INTO service_state (k, v, at) VALUES ('tick', ?1, ?2) ON CONFLICT(k) DO UPDATE SET v = excluded.v, at = excluded.at").bind(JSON.stringify(out).slice(0, 2000), now()).run();
+  return out;
+}
+
+/** @param {Env} env @param {number} uid @param {string} level */
 async function examStatus(env, uid, level) {
-  const as = (await assignmentsFor(env, level)).filter((a) => a.required);
+  const as = (await assignmentsFor(env, level)).filter((/** @type {any} */ a) => a.required);
   const done = (await env.DB.prepare("SELECT DISTINCT assignment_id FROM submissions WHERE user_id = ?1 AND status <> 'redo'").bind(uid).all()).results.map((x) => x.assignment_id);
   const open = as.filter((a) => !done.includes(a.id)).length;
-  const last = await env.DB.prepare("SELECT * FROM exams WHERE user_id = ?1 AND level = ?2 ORDER BY id DESC LIMIT 1").bind(uid, level).first();
+  const last = /** @type {any} */ (await env.DB.prepare("SELECT * FROM exams WHERE user_id = ?1 AND level = ?2 ORDER BY id DESC LIMIT 1").bind(uid, level).first());
   const pending = !!(last && last.passed === 2), passed = !!(last && last.passed === 1);
   const wait = last && last.passed === 0 ? Math.max(0, Date.parse(last.created) + 3 * 864e5 - Date.now()) : 0;
   return { open, total: as.length, eligible: open === 0 && !wait && !pending && !passed, passed, pending, wait_ms: wait, last_score: last && !pending ? last.score : null };
@@ -2489,12 +2613,14 @@ const examPassed = (detail) => { const v = Object.values(detail); return Math.ro
 // Additive table (migrations/0011_exam_attempts.sql), created on first use like the other newer tables.
 const EXAM_MIN = 60, EXAM_GRACE_MS = 10 * 60e3;
 let attemptsReady = false;
+/** @param {D1Database} DB */
 async function attemptTable(DB) {
   if (attemptsReady) return;
   await DB.prepare("CREATE TABLE IF NOT EXISTS exam_attempts (id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER NOT NULL, level TEXT NOT NULL, started TEXT NOT NULL, deadline TEXT NOT NULL, submitted TEXT, exam_id INTEGER)").run();
   await DB.prepare("CREATE INDEX IF NOT EXISTS exam_attempts_open ON exam_attempts(user_id, level, submitted)").run();
   attemptsReady = true;
 }
+/** @param {D1Database} DB @param {number} uid @param {string} lv */
 const openAttempt = (DB, uid, lv) => DB.prepare("SELECT * FROM exam_attempts WHERE user_id = ?1 AND level = ?2 AND submitted IS NULL ORDER BY id DESC LIMIT 1").bind(uid, lv).first();
 const attemptPub = (a) => (a ? { id: a.id, started: Date.parse(a.started), deadline: Date.parse(a.deadline), now: Date.now(), grace_ms: EXAM_GRACE_MS } : null);
 async function passExam(env, u, enr, lv, score, detail) {
@@ -2643,14 +2769,16 @@ async function studentApi(req, env, p, ctx) {
       // no cron in Pages: the first visit of the day starts the daily run (one read per visit; the run row is the lock)
       if (cfg.daily) await rdPipeTables(env);
       if (cfg.daily && ctx && ctx.waitUntil && !(await DB.prepare("SELECT 1 FROM reading_runs WHERE day = ?1 AND (finished IS NOT NULL OR started > ?2)").bind(now().slice(0, 10), new Date(Date.now() - 120e3).toISOString()).first().catch(() => null))) ctx.waitUntil(rdRun(env, false).catch(() => {}));
-      const loadLive = async () => (await DB.prepare("SELECT id, lv, cat, title, summary, img, alt, minutes, published_at, src, status FROM reading_articles WHERE status = 'published' AND published_at > ?1 AND (COALESCE(by,'') <> 'practice' OR published_at >= ?2) ORDER BY published_at DESC LIMIT 60").bind(rdSince(cfg.days),today()).all()).results || [];
+      const loadLive = async () => (await DB.prepare("SELECT id, lv, cat, title, summary, img, alt, minutes, published_at, src, status, topic, json_extract(pack,'$.ar') ar, json_array_length(pack,'$.audio') au FROM reading_articles WHERE status = 'published' AND published_at > ?1 AND (COALESCE(by,'') <> 'practice' OR published_at >= ?2) ORDER BY published_at DESC, lv LIMIT 90").bind(rdSince(cfg.days),today()).all()).results || [];
+      // the magazine is published by the cron; a visit before it (or a cron that is down) does it here
+      if (cfg.mag !== false && !(await DB.prepare("SELECT 1 FROM magazine_days WHERE day = ?1").bind(today()).first().catch(() => 1))) await magPublish(env).catch(() => {});
       let live = await loadLive();
       // Editorial articles take precedence if a draft was published later in the day.
       const editorial = live.filter((/** @type {{id:number}} */ a) => a.id > 0);
       if (editorial.length || cfg.practice === false) live = editorial;
       if (!live.length && cfg.practice !== false) { await practiceOfDay(DB); live = await loadLive(); }
       const earned = await DB.prepare("SELECT COALESCE(SUM(pts),0) n FROM xp_events WHERE user_id=?1").bind(u.id).first();
-      const mine = (await DB.prepare("SELECT p.article_id, p.opened, p.done, p.best, a.id, a.lv, a.cat, a.title, a.summary, a.img, a.alt, a.minutes, a.published_at, a.src, a.status FROM reading_progress p JOIN reading_articles a ON a.id = p.article_id WHERE p.user_id = ?1 ORDER BY p.opened DESC LIMIT 100").bind(u.id).all()).results || [];
+      const mine = (await DB.prepare("SELECT p.article_id, p.opened, p.done, p.best, a.id, a.lv, a.cat, a.title, a.summary, a.img, a.alt, a.minutes, a.published_at, a.src, a.status, a.topic, json_extract(a.pack,'$.ar') ar, json_array_length(a.pack,'$.audio') au FROM reading_progress p JOIN reading_articles a ON a.id = p.article_id WHERE p.user_id = ?1 ORDER BY p.opened DESC LIMIT 100").bind(u.id).all()).results || [];
       const PR = new Map(mine.map((/** @type {any} */ r) => [r.article_id, r]));
       return json({ ok: true, days: cfg.days, xp: cfg.xp, earned: earned.n, need: cfg.pass, items: live.map((/** @type {any} */ a) => rdCard(a, PR.get(a.id))), history: mine.map((/** @type {any} */ a) => ({ ...rdCard(a, a), expired: !rdActive(a, cfg.days) })), streak: await xpStreak(env, u.id) });
     }
@@ -2659,7 +2787,8 @@ async function studentApi(req, env, p, ctx) {
       const { a, pr, live } = G, done = !!(pr && pr.done);
       if (!pr && a.status === "published") await DB.prepare("INSERT OR IGNORE INTO reading_progress (user_id, article_id, opened) VALUES (?1,?2,?3)").bind(u.id, a.id, now()).run();
       const Q = /** @type {any[]} */ (JSON.parse(a.quiz || "[]"));
-      return json({ ok: true, a: { ...rdCard(a, pr), status: a.status, expired: !live, paras: JSON.parse(a.paras), words: JSON.parse(a.words || "[]"), src: JSON.parse(a.src || "{}"),
+      const pack = JSON.parse(a.pack || "null"), sib = a.topic && /^mag:/.test(a.topic) ? (await DB.prepare("SELECT id, lv FROM reading_articles WHERE topic = ?1 AND status = 'published' ORDER BY lv").bind(a.topic).all()).results : [];
+      return json({ ok: true, a: { ...rdCard(a, pr), pack, sib, status: a.status, expired: !live, paras: JSON.parse(a.paras), words: JSON.parse(a.words || "[]"), src: JSON.parse(a.src || "{}"),
         quiz: Q.map((q) => (done ? { q: q.q, o: q.o, a: q.o[q.a], x: q.x || "" } : { q: q.q, o: q.o })), xp: cfg.xp } });
     }
     if (p === "/api/me/reading/done" && Mth === "POST") {
@@ -2680,11 +2809,26 @@ async function studentApi(req, env, p, ctx) {
       }
       return json({ ok: true, score, pass, need: cfg.pass, right, keys: pass || (pr && pr.done) ? Q.map((q) => ({ a: q.o[q.a], x: q.x || "" })) : null, xp, expired: !live, streak: await xpStreak(env, u.id) });
     }
+    // the learner's own answer to the question of the text, corrected at the level of the text
+    if (p === "/api/me/reading/talk" && Mth === "POST") {
+      const G = await rdGet(int(b.id)), text = str(b.text, 1500).trim(), cfgA = (await getSettings(env)).ai || DEFAULT_SETTINGS.ai; if (!G || !G.a.pack) return json({ ok: false, error: "gone" }, 404);
+      if (text.length < 15) return json({ ok: false, error: "short" }, 400);
+      if (await limited(env, "rdtalk:" + u.id, 12, 86400) || !(await aiBudget(env, cfgA))) return json({ ok: false, error: "many" }, 429);
+      if (!cfgA.enabled || !(await aiReady(env))) return json({ ok: false, error: "ai" }, 503);
+      try { return json({ ok: true, ai: await assessWriting(env, cfgA, lang(b.lang), str(JSON.parse(G.a.pack).talk, 400), G.a.lv, text) }); } catch { return json({ ok: false, error: "ai" }, 502); }
+    }
     if (p === "/api/me/reading/report" && Mth === "POST") {
       const G = await rdGet(int(b.a)); if (!G) return json({ ok: false, error: "gone" }, 404);
       if (await limited(env, "rdrep:" + u.id, 20, 86400)) return json({ ok: false, error: "many" }, 429);
       await DB.prepare("INSERT INTO reports (user_id, kind, ref, note, created) VALUES (?1,'word',?2,?3,?4)").bind(u.id, `${G.a.id}:${int(b.pi)}:${int(b.ti)}`, str(b.note, 300), now()).run();
       return json({ ok: true });
+    }
+    if (p === "/api/me/vocab" && Mth === "POST" && b.all) {   // all key words of a magazine text at once
+      const G = await rdGet(int(b.a)), K = G && JSON.parse(G.a.pack || "{}").key; if (!Array.isArray(K)) return json({ ok: false, error: "gone" }, 404);
+      const paras = JSON.parse(G.a.paras).map((/** @type {any[]} */ r) => r.map((x) => (Array.isArray(x) ? x[0] : x)).join("")), W = JSON.parse(G.a.words || "[]"), sents = paras.join(" ").split(/(?<=[.!?])\s+/), rows = JSON.parse(G.a.paras).flat();
+      await DB.batch(K.slice(0, 15).map((/** @type {any} */ w) => { const tk = rows.find((/** @type {any} */ x) => Array.isArray(x) && W[x[1]] && W[x[1]].l === w.l && W[x[1]].k), s = tk ? tk[0] : w.l;
+        return DB.prepare("INSERT INTO user_vocab (user_id, lemma, info, sentence, article_id, created, box, due) SELECT ?1,?2,?3,?4,?5,?6,0,?6 WHERE (SELECT COUNT(*) FROM user_vocab WHERE user_id = ?1) < 5000 ON CONFLICT(user_id, lemma) DO NOTHING").bind(u.id, str(w.l, 60), JSON.stringify({ ...(tk ? W[tk[1]] : w), s, lv: G.a.lv }), (sents.find((/** @type {string} */ x) => x.includes(s)) || "").slice(0, 400), G.a.id, now()); }));
+      return json({ ok: true, n: K.length });
     }
     if (p === "/api/me/vocab" && Mth === "POST") {
       // the word record comes from the stored article, not from the browser
@@ -3319,6 +3463,11 @@ async function staffApi(req, env, p, staff) {
       if (q.get("briefs")) { await rdPipeTables(env);
         return json({ ok: true, auto: !!cfg.auto, daily: !!cfg.daily, target: cfg.target, briefs: (await DB.prepare("SELECT id, created, topic, cat, lv, status, reason, article_id, length(facts) chars FROM reading_briefs ORDER BY id DESC LIMIT 100").all()).results,
           runs: ((await DB.prepare("SELECT day, started, finished, state FROM reading_runs ORDER BY day DESC LIMIT 14").all()).results || []).map((/** @type {any} */ r) => ({ ...r, state: JSON.parse(String(r.state || "{}")) })) }); }
+      if (q.get("mag")) { const rows = /** @type {any[]} */ ((await DB.prepare("SELECT key, MAX(by) by, MAX(used) used, COUNT(*) n, MIN(CASE WHEN status = 'ready' THEN 1 ELSE 0 END) ok, MAX(CASE WHEN lv = 'B1' THEN json_extract(data,'$.title') END) title, MAX(json_extract(data,'$.ar')) ar, MAX(cat) cat, SUM(CASE WHEN json_array_length(data,'$.audio') > 0 THEN 1 ELSE 0 END) au, MIN(id) id FROM magazine_bank GROUP BY key ORDER BY MIN(id)").all()).results || []);
+        const st = /** @type {any[]} */ ((await DB.prepare("SELECT k, v, at FROM service_state WHERE k = 'tick'").all()).results || []);
+        return json({ ok: true, on: cfg.mag !== false, ai: cfg.mag_ai !== false, rows, days: (await DB.prepare("SELECT day, key FROM magazine_days ORDER BY day DESC LIMIT 14").all()).results, topics: (await DB.prepare("SELECT key, title, status, tries, reason, updated FROM magazine_topics WHERE status <> 'done' ORDER BY created DESC LIMIT 20").all()).results, tick: st[0] || null,
+          reads: (await DB.prepare("SELECT substr(opened,1,10) day, COUNT(DISTINCT user_id) readers, COUNT(*) opened, SUM(CASE WHEN done IS NOT NULL THEN 1 ELSE 0 END) done FROM reading_progress WHERE opened >= ?1 GROUP BY 1 ORDER BY 1 DESC").bind(rdSince(14)).all()).results }); }
+      if (q.get("magtext")) return json({ ok: true, items: ((await DB.prepare("SELECT lv, data FROM magazine_bank WHERE key = ?1 ORDER BY lv").bind(str(q.get("magtext"), 60)).all()).results || []).map((/** @type {any} */ r) => JSON.parse(r.data)) });
       if (q.get("reports")) return json({ ok: true, reports: (await DB.prepare("SELECT r.id, r.ref, r.note, r.created, r.status, u.name FROM reports r JOIN users u ON u.id = r.user_id WHERE r.status = 'open' ORDER BY r.id DESC LIMIT 100").all()).results });
       const st = str(q.get("status"), 12), since = rdSince(cfg.days);
       const cond = st === "active" ? "status = 'published' AND published_at > ?1" : st === "expired" ? "status = 'published' AND published_at <= ?1" : ["draft", "archived"].includes(st) ? `status = '${st}' AND ?1 = ?1` : "?1 = ?1";
@@ -3336,11 +3485,18 @@ async function staffApi(req, env, p, staff) {
       const A = await rdAnalyze(env, S, paras, lv), words = paras.join(" ").split(/\s+/).length;
       const vals = [lv, RD_CATS.includes(b.cat) ? b.cat : "Gesellschaft", title, str(b.summary, 400), JSON.stringify(A.paras), JSON.stringify(A.words), JSON.stringify(quiz), JSON.stringify(src), /^(\/|https:\/\/)/.test(String(b.img || "")) ? str(b.img, 300) : "", str(b.alt, 300), Math.max(1, Math.round(words / 120)), now(), JSON.stringify(A.stats)];
       let id = int(b.id);
-      if (id) await DB.prepare("UPDATE reading_articles SET lv=?2, cat=?3, title=?4, summary=?5, paras=?6, words=?7, quiz=?8, src=?9, img=?10, alt=?11, minutes=?12, updated=?13, checks=?14 WHERE id = ?1").bind(id, ...vals).run();
+      if (id) await DB.prepare("UPDATE reading_articles SET lv=?2, cat=?3, title=?4, summary=?5, paras=?6, words=?7, quiz=?8, src=?9, img=?10, alt=?11, minutes=?12, updated=?13, checks=?14, pack = CASE WHEN pack IS NOT NULL AND paras <> ?6 THEN json_set(pack,'$.audio',json('[]')) ELSE pack END WHERE id = ?1").bind(id, ...vals).run();
       else id = /** @type {any} */ (await DB.prepare("INSERT INTO reading_articles (lv, cat, title, summary, paras, words, quiz, src, img, alt, minutes, created, checks, status, by) VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,?12,?13,'draft',?14) RETURNING id").bind(...vals, "admin").first()).id;
       await audit(env, staff, "reading.save", id, { title, lv, words: A.stats });
       return json({ ok: true, id, stats: A.stats });
     }
+    // the magazine: publish a topic today, hold a topic back, ask for a topic of one's own, one writing step now
+    if (act === "mag") { const k = str(b.key, 60), op = str(b.op, 10); let r = /** @type {any} */ ({});
+      if (op === "today") r = await magPublish(env, k); else if (op === "hold" || op === "ready") await DB.prepare("UPDATE magazine_bank SET status = ?2 WHERE key = ?1").bind(k, op).run();
+      else if (op === "topic") { const T = str(b.title, 80).trim(); if (T.length < 3 || !str(b.ar, 90).trim()) return json({ ok: false, error: "اكتب اسم صفحة ويكيبيديا بالألماني وعنوان عربي" }, 400); if (rdBlocked(T)) return json({ ok: false, error: "الموضوع ده مش من المواضيع اللي بننشرها" }, 400);
+        r = await magTopic(env, T, RD_CATS.includes(b.cat) ? b.cat : "Gesellschaft", "", str(b.ar, 90).trim()); if (!r.topic) return json({ ok: false, error: "ملقيناش صفحة مناسبة بالاسم ده في ويكيبيديا الألمانية" }, 400); }
+      else if (op === "step") r = await magStep(env); else if (op === "drop") await DB.prepare("UPDATE magazine_topics SET status = 'failed', reason = 'stopped' WHERE key = ?1").bind(k).run(); else return json({ ok: false }, 400);
+      await audit(env, staff, "reading.mag." + op, k || str(b.title, 80), {}); return r.error ? json({ ok: false, error: r.error }, 400) : json({ ok: true, ...r }); }
     if (act === "report") { await DB.prepare("UPDATE reports SET status = 'done' WHERE id = ?1 AND kind = 'word'").bind(int(b.id)).run(); await audit(env, staff, "reading.report", int(b.id), {}); return json({ ok: true }); }
     // briefs: the facts and the source an editor took from an allowed source; the pipeline writes the article from them
     if (act === "brief") { await rdPipeTables(env);
@@ -4674,7 +4830,11 @@ async function arcadeMedia(req, env, p) {
   // the files live in the private bucket (arcade/<game>/<chapter>/<file>), never in the public site files
   const key = "arcade/" + p.slice("/arcade/media/".length), ext = key.split(".").pop();
   const type = { mp3: "audio/mpeg", webp: "image/webp", json: "application/json; charset=utf-8", png: "image/png" }[ext] || "application/octet-stream";
-  const H = { "Content-Type": type, "Cache-Control": ext === "json" ? "private, no-store" : "private, max-age=86400", "Accept-Ranges": "bytes", "X-Content-Type-Options": "nosniff" };
+  return r2Media(req, env, key, type, ext === "json" ? "private, no-store" : "private, max-age=86400");
+}
+/** a file of the private bucket, whole or as a byte range @param {Request} req @param {Env} env @param {string} key @param {string} type @param {string} cache */
+async function r2Media(req, env, key, type, cache) {
+  const H = { "Content-Type": type, "Cache-Control": cache, "Accept-Ranges": "bytes", "X-Content-Type-Options": "nosniff" };
   const rg = /^bytes=(\d*)-(\d*)$/.exec(req.headers.get("Range") || "");
   if (rg && (rg[1] || rg[2])) {
     // audio on Safari/iOS is only played from partial responses
