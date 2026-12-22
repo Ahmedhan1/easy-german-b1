@@ -451,12 +451,45 @@ const KIND = { gespraech: "", telefon: "", durchsage: "", interview: "", monolog
   const goBtn = (g, label, cls = "gold") => `<button type="button" class="btn ${cls} sm" data-lgo='${esc(JSON.stringify(g))}'>${label}</button>`;
   const onLv = (e) => { const b = e.target.closest("[data-lv]"); if (!b) return false; views[b.dataset.view](b.dataset.lv); return true; };
 
+  // ---------- the video inside a lesson: three stills to guess from, the embedded player, three stops with a question ----------
+  const VX = { ar: { h: "شاهد الموضوع في فيديو", b: "قبل المشاهدة: انظر إلى اللقطات الثلاث. ماذا يحدث؟ خمّن ثم شغّل.", w: "يتوقف الفيديو ثلاث مرات ويسألك.", now: "اسألني الآن", q: "ما معنى", say: "قل جملة واحدة بصوت عالٍ عمّا رأيته الآن. هذه البداية تساعدك:", said: "قلتها، أكمل", ok: "صحيح!", no: "ليست هذه. حاول مرة أخرى.", end: "أحسنت! الآن أكمل الدرس.", more: "فيديو آخر", fail: "إذا لم يعمل الفيديو، حدّث الصفحة." },
+    en: { h: "Watch the topic", b: "Before you watch: look at the three pictures. What happens? Guess, then press play.", w: "The video stops three times and asks you something.", now: "Ask me now", q: "What does this mean:", say: "Say one sentence out loud about what you just saw. This beginning helps you:", said: "I said it, go on", ok: "Correct!", no: "Not this one. Try again.", end: "Well done! Now go on with the lesson.", more: "Another video", fail: "If the video does not start, reload the page." },
+    de: { h: "Das Thema im Video", b: "Vor dem Sehen: Sieh dir die drei Bilder an. Was passiert? Rate und starte dann.", w: "Das Video stoppt dreimal und fragt dich etwas.", now: "Frag mich jetzt", q: "Was bedeutet", say: "Sag laut einen Satz über das, was du gerade gesehen hast. Dieser Anfang hilft dir:", said: "Gesagt, weiter", ok: "Richtig!", no: "Das passt nicht. Versuch es noch einmal.", end: "Gut gemacht! Mach jetzt mit der Lektion weiter.", more: "Noch ein Video", fail: "Wenn das Video nicht startet, lade die Seite neu." } }[lang] || {};
+  const STARTS = ["Ich sehe …", "Die Person sagt, dass …", "Am Anfang …, dann …"];
+  let LVQ = null;   // the open lesson: { v: videos, t: title, w: [[word, ar, en]], p: [[phrase, ar, en]] }
+  const lvid = (x, w, p) => { if (!(x.vid || []).length) return ""; LVQ = { v: x.vid, t: x.t && typeof x.t === "string" && x.t.length < 60 ? x.t : x.title || "", w: (w || []).filter((y) => y && y[1] && y[2]), p: p || [] };
+    return `<section class="card lvid" id="lvid" aria-label="${esc(VX.h)}"></section>`; };
+  const lvidOpen = (n, auto) => {
+    const box = document.getElementById("lvid"), Q = LVQ; if (!box || !Q) return; const [id, t, sec] = Q.v[n], YT = "https://www.youtube-nocookie.com", shots = [1, 2, 3].map((k) => `https://i.ytimg.com/vi/${encodeURIComponent(id)}/hq${k}.jpg`);
+    const rnd = (a) => a.map((x) => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map((x) => x[1]), W = rnd(Q.w), me = (x) => (lang === "ar" ? x[1] : x[2]), quiz = W.length >= 3;
+    box.innerHTML = `<div class="lv-h"><h3>${icon("video")} ${esc(VX.h)}</h3>${Q.v.length > 1 ? `<div class="lv-n">${Q.v.map((y, i) => `<button type="button" class="btn ${i === n ? "gold" : "soft"} sm" data-lvn="${i}" aria-pressed="${i === n}">${i + 1}</button>`).join("")}</div>` : ""}</div>
+      <p class="muted lv-b">${esc(VX.b)}</p><div class="lv-s" aria-hidden="true">${shots.map((u) => `<img src="${u}" alt="" width="480" height="270" loading="lazy" referrerpolicy="no-referrer">`).join("")}</div>
+      <div class="lv-f"><iframe title="${esc(t || Q.t || VX.h)}" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" src="${YT}/embed/${encodeURIComponent(id)}?${auto ? "autoplay=1&" : ""}rel=0&playsinline=1&iv_load_policy=3&cc_load_policy=1&cc_lang_pref=de&hl=de&enablejsapi=1&origin=${encodeURIComponent(location.origin)}"></iframe><div class="lv-q" role="status"></div></div>
+      <div class="lv-t"><b class="de" lang="de" dir="auto">${esc(t || Q.t)}</b><span class="muted small">${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, "0")} · ${esc(VX.w)}</span><button type="button" class="btn navy sm" data-now>${esc(VX.now)}</button></div>`;
+    const F = box.querySelector("iframe"), A = box.querySelector(".lv-q"), stops = [0.3, 0.6, 0.92].map((x) => x * sec); let at = 0, open = 0, tm = 0;
+    const cmd = (f) => { try { F.contentWindow.postMessage(JSON.stringify({ event: "command", func: f, args: [] }), YT); } catch {} };
+    const next = () => { open = 0; at++; A.innerHTML = at >= 3 ? `<p class="lv-ok">✓ ${esc(VX.end)}</p>` : ""; if (at >= 3) box.querySelector("[data-now]").hidden = true; cmd("playVideo"); };
+    const ask = () => { if (open || at >= 3) return; open = 1; A.dataset.n = at; cmd("pauseVideo");
+      if (quiz) { const w = W[at % W.length], O = rnd([w, ...rnd(W.filter((x) => me(x) !== me(w))).slice(0, 2)]);
+        A.innerHTML = `<div class="lv-a"><p>${esc(VX.q)} <button type="button" class="btn soft sm" data-say="${esc(w[0])}">🔊</button> <b class="de" lang="de" dir="ltr">${esc(w[0])}</b></p><div class="lv-o">${O.map((o) => `<button type="button" class="btn soft" data-lva="${o === w ? 1 : 0}">${esc(me(o))}</button>`).join("")}</div><p class="small" data-m></p></div>`; }
+      else { const ph = Q.p.length ? Q.p[at % Q.p.length] : [STARTS[at]];
+        A.innerHTML = `<div class="lv-a"><p>${esc(VX.say)}</p><p class="de lv-p" lang="de" dir="ltr"><button type="button" class="btn soft sm" data-say="${esc(ph[0].replace(/…/g, ""))}">🔊</button> ${esc(ph[0])}</p><button type="button" class="btn gold" data-lva="1">${esc(VX.said)}</button></div>`; }
+      A.scrollIntoView({ block: "nearest", behavior: "smooth" }); };
+    box.onclick = (e) => { const n2 = e.target.closest("[data-lvn]"), a = e.target.closest("[data-lva]"); if (n2) { off(); return lvidOpen(+n2.dataset.lvn, 1); } if (e.target.closest("[data-now]")) return ask(); if (!a || !open) return;
+      const m = A.querySelector("[data-m]"); if (a.dataset.lva !== "1") { a.classList.add("bad"); a.disabled = true; m.textContent = VX.no; return; }
+      if (!m) return next(); a.classList.add("good"); m.textContent = "✓ " + VX.ok; A.querySelectorAll("[data-lva]").forEach((b) => (b.disabled = true)); setTimeout(() => box.isConnected && next(), 900); };
+    const onMsg = (e) => { if (!F.isConnected) return off(); if (e.source !== F.contentWindow || e.origin !== YT) return; let m; try { m = JSON.parse(e.data); } catch { return; } const i = (m && m.info) || {}; if (i.playerState === 1 && window.hush) window.hush(); if (at < 3 && !open && (i.currentTime >= stops[at] || i.playerState === 0)) ask(); };
+    const off = () => { removeEventListener("message", onMsg); clearInterval(tm); }; addEventListener("message", onMsg);
+    tm = setInterval(() => { if (!F.isConnected) return off(); try { F.contentWindow.postMessage(JSON.stringify({ event: "listening", id: 1, channel: "widget" }), YT); } catch {} }, 1000);
+  };
+  new MutationObserver(() => { const b = document.getElementById("lvid"); if (b && !b.firstChild) lvidOpen(0); }).observe(V, { childList: true, subtree: true });
+
   const spUnit = (lv, u) => {   // one speaking unit: task, photo, preparation, phrases with audio, recorded model, own recording, speech check, checklist
     if (!u) return views.speak(lv);
     const back = `<button type="button" class="btn soft sm" data-lgo='${esc(JSON.stringify(["speak", lv]))}'>${icon("arrow-left")} ${L.back}</button>`;
     const SR = window.SpeechRecognition || window.webkitSpeechRecognition, canRec = !!(navigator.mediaDevices && window.MediaRecorder && window.DRec);
     const tr = lang === "de" ? "" : `<p class="muted mt0">${esc(u.t[lang] || u.t.en)}</p>`;
-    V.innerHTML = top(`<span class="de">${esc(u.title)}</span>`, back) + `<div class="grid g2 wt"><div>
+    V.innerHTML = top(`<span class="de">${esc(u.title)}</span>`, back) + lvid(u, [], u.phr) + `<div class="grid g2 wt"><div>
       <div class="card"><span class="pill">${esc(L.spKinds[u.kind] || u.kind)}</span> <span class="pill de">${esc(u.exam)}</span><h3>${L.task}</h3><div class="task de" dir="ltr" style="text-align:left">${esc(u.t.de)}</div>${tr}
       ${u.img ? `<img class="spimg" src="/learn/img/${esc(u.img)}" alt="${esc(u.title)}" width="768" height="512" decoding="async"><div class="rdcred small muted" id="spCr"></div>` : ""}</div>
       <div class="card" style="margin-top:12px"><h3 class="mt0">${L.spPrep}</h3>${u.prep.map((x) => `<span class="chip de">${esc(x)}</span>`).join("")}</div>
@@ -636,7 +669,7 @@ const KIND = { gespraech: "", telefon: "", durchsage: "", interview: "", monolog
       const W = /[A-Za-zÄÖÜäöüßé]+(?:-[A-Za-zÄÖÜäöüßé0-9]+)*/g, sv = P.words || {};
       const wrapW = (p) => esc(p).replace(W, (w) => { const k = R.forms[w] ?? R.forms[w.toLowerCase()]; return k == null ? w : `<w data-k="${k}"${sv[R.lex[k][0]] ? ' class="sv"' : ""}>${w}</w>`; });
       const wrap = (p) => split(p).map((x) => `<span class="sn">${wrapW(x)}</span>`).join(" ");
-      V.innerHTML = top(`<span class="de">${esc(t.title)}</span>`, `<button type="button" class="btn soft sm" data-lgo='${esc(JSON.stringify(["read", lv]))}'>${icon("arrow-left")} ${L.back}</button>`) +
+      V.innerHTML = top(`<span class="de">${esc(t.title)}</span>`, `<button type="button" class="btn soft sm" data-lgo='${esc(JSON.stringify(["read", lv]))}'>${icon("arrow-left")} ${L.back}</button>`) + lvid(t, t.vw) +
         `<div class="card" style="max-width:860px">${t.img ? `<img class="rdimg" src="/learn/img/${esc(t.img)}" alt="${esc(t.title)}">${cred(t.img)}` : ""}<p class="muted mt0">${esc(lang === "de" ? "" : t[lang] || t.en)} · <span class="pill de">${t.lv}</span> <span class="pill">${t.words} ${L.words}</span></p>
         <p class="small" style="background:#FFF8E1;border-radius:10px;padding:8px 12px">👆 ${L.tap}</p>
         <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px"><button type="button" class="btn navy sm" id="rdPlay">🔊 ${L.listen}</button><button type="button" class="btn soft sm" id="rdSlow">${L.slow}</button><button type="button" class="btn soft sm" id="rdStop">■ ${L.stop}</button>${goBtn(["dict", lv, t.id], "" + L.dict, "soft")}${goBtn(["speak", lv, t.id], "" + L.speakL, "soft")}</div>
@@ -662,7 +695,7 @@ const KIND = { gespraech: "", telefon: "", durchsage: "", interview: "", monolog
       }
       const t = Wd.tasks.find((x) => x.id === id); if (!t) return views.write(lv);
       const key = "dd_wr_" + t.id; let txt = ""; try { txt = localStorage.getItem(key) || ""; } catch {}
-      V.innerHTML = top(`<span class="de">${esc(t.exam)}</span>`, `<button type="button" class="btn soft sm" data-lgo='${esc(JSON.stringify(["write", lv]))}'>${icon("arrow-left")} ${L.back}</button>`) +
+      V.innerHTML = top(`<span class="de">${esc(t.exam)}</span>`, `<button type="button" class="btn soft sm" data-lgo='${esc(JSON.stringify(["write", lv]))}'>${icon("arrow-left")} ${L.back}</button>`) + lvid(t, t.voc, t.red.map((x) => [x])) +
         `<div class="grid g2 wt"><div><div class="card"><h3 class="mt0">${L.task}</h3><div class="task">${esc(t.t)}</div>${lang === "ar" ? `<p class="muted">${esc(t.ar)}</p>` : ""}<b>${L.points}:</b><ul class="de" style="direction:ltr;text-align:left">${t.points.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>
         ${(t.voc || []).length ? `<div class="card" style="margin-top:12px"><h3 class="mt0">${L.wVoc}</h3><table class="vtab">${t.voc.map(([d, a, e]) => `<tr><td class="de" dir="ltr">${esc(d)}</td><td>${esc(lang === "ar" ? a : e)}</td></tr>`).join("")}</table></div>` : ""}<div class="card" style="margin-top:12px"><h3 class="mt0">${L.red}</h3>${t.red.map((r) => `<span class="chip" data-red="${esc(r)}">${esc(r)}</span>`).join("")}</div>
         <div class="card" style="margin-top:12px"><h3 class="mt0">${L.checklist}</h3>${t.check.map((c, i) => `<label style="display:flex;gap:8px;align-items:center;direction:ltr;text-align:left;font-family:var(--fl);margin:4px 0"><input type="checkbox"> ${esc(c)}</label>`).join("")}</div></div>
@@ -731,25 +764,27 @@ const KIND = { gespraech: "", telefon: "", durchsage: "", interview: "", monolog
       V.onclick = (e) => onLv(e);
     },
     async fun(lv, id) {
+      const plFor = (F, l) => { const c = (x) => { const [a, b] = (x.range || x.lv).split("–").map((q) => LV.indexOf(q)); return LV.slice(a, (b === undefined ? a : b) + 1); };   // a playlist marked "B2–C1" belongs to both levels
+        return (F.playlists || []).filter((x) => l ? c(x).includes(l) : c(x).some(canSee)); };
       css(); const F = await data("fun"), S = Object.fromEntries(F.series.map((s) => [s.id, s]));
       if (!id) {
         lv = LV.includes(lv) && canSee(lv) ? lv : "";
         const T = F.items.filter((t) => (!lv || t.lv === lv) && canSee(t.lv));
         V.innerHTML = top(L.fun) + `<p class="muted">${L.funX}</p>` +
           `<div class="card" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px">${["", ...LV].map((l) => !l || canSee(l) ? `<button type="button" class="btn sm ${l === lv ? "gold" : "soft"}" data-lv="${l}" data-view="fun">${l || L.all}</button>` : `<button type="button" class="btn sm soft lvlock" disabled aria-disabled="true" title="${KX.lock}">🔒 ${l}</button>`).join("")}${LV.some((l) => !canSee(l)) ? `<a class="small" style="margin-inline-start:auto;align-self:center" href="#shop" data-go="shop">🔒 ${KX.go}</a>` : ""}</div>` +
-          `<div class="card" style="margin-bottom:14px"><b>${L.how}:</b> ${esc(tx(F.how))}${(F.playlists || []).length ? `<p style="margin:10px 0 0"><button type="button" class="btn navy sm" id="plJump">▶ ${L.plT} (${F.playlists.filter((x) => (!lv || x.lv === lv) && canSee(x.lv)).length})</button></p>` : ""}</div>` +
+          `<div class="card" style="margin-bottom:14px"><b>${L.how}:</b> ${esc(tx(F.how))}${(F.playlists || []).length ? `<p style="margin:10px 0 0"><button type="button" class="btn navy sm" id="plJump">▶ ${L.plT} (${plFor(F, lv).length})</button></p>` : ""}</div>` +
           F.series.map((s) => { const its = T.filter((t) => t.s === s.id); if (!its.length) return "";
-            return `<h3>${icon("movie")} <span class="de">${esc(s.name)}</span> <span class="muted" style="font-weight:400">· ${esc(tx(s.kind))} · ${esc(s.by)}</span></h3><p class="muted mt0">${esc(tx(s.x))}</p><div class="grid g2" style="grid-template-columns:repeat(auto-fill,minmax(220px,1fr))">` +
+            return `<h3>${icon("movie")} <span class="de">${esc(s.name)}</span> <span class="muted" style="font-weight:400">· ${esc(tx(s.kind))}</span></h3><p class="muted mt0">${esc(tx(s.x))}</p><div class="grid g2" style="grid-template-columns:repeat(auto-fill,minmax(220px,1fr))">` +
               its.map((t) => `<div class="card tcard" role="button" tabindex="0" data-lgo='${esc(JSON.stringify(["fun", lv, t.id]))}'><img src="https://i.ytimg.com/vi/${esc(t.yt)}/mqdefault.jpg" alt="" loading="lazy"><div class="b"><b class="de">${esc(t.t)}</b><br><span class="pill de">${t.lv}</span> <span class="pill">${esc(t.len)}</span>${got("fun", t.id) ? ' <span class="pill" style="background:#E8F7EE">✓</span>' : ""}</div></div>`).join("") + `</div>`; }).join("") +
-          ((F.playlists || []).some((x) => !lv || x.lv === lv) ? `<h3 id="plH">${icon("player-play")} ${L.plT}</h3><p class="muted mt0">${L.plX}</p><div class="grid g2" style="grid-template-columns:repeat(auto-fill,minmax(220px,1fr))">` +
-            F.playlists.filter((x) => (!lv || x.lv === lv) && canSee(x.lv)).map((x) => `<div class="card tcard pl" role="button" tabindex="0" data-lgo='${esc(JSON.stringify(["fun", lv, x.id]))}'><img src="https://i.ytimg.com/vi/${esc(x.img)}/mqdefault.jpg" alt="" loading="lazy"><div class="b"><b class="de">${esc(x.t)}</b><br><span class="pill de">${x.range || x.lv}</span> <span class="pill">▶ ${x.vids ? x.vids.length + " " + L.plV : x.pl ? L.plN : "1h"}</span> <span class="pill">${esc(x.by)}</span>${got("fun", x.id) ? ' <span class="pill" style="background:#E8F7EE">✓</span>' : ""}<p class="small muted" style="margin:6px 0 0">${esc(tx(x.x))}</p></div></div>`).join("") + `</div>` : "");
+          (plFor(F, lv).length ? `<h3 id="plH">${icon("player-play")} ${L.plT}</h3><p class="muted mt0">${L.plX}</p><div class="grid g2" style="grid-template-columns:repeat(auto-fill,minmax(220px,1fr))">` +
+            plFor(F, lv).map((x) => `<div class="card tcard pl" role="button" tabindex="0" data-lgo='${esc(JSON.stringify(["fun", lv, x.id]))}'><img src="https://i.ytimg.com/vi/${esc(x.img)}/mqdefault.jpg" alt="" loading="lazy"><div class="b"><b class="de">${esc(x.t)}</b><br><span class="pill de">${x.range || x.lv}</span> <span class="pill">▶ ${x.vids ? x.vids.length + " " + L.plV : x.pl ? L.plN : "1h"}</span>${got("fun", x.id) ? ' <span class="pill" style="background:#E8F7EE">✓</span>' : ""}<p class="small muted" style="margin:6px 0 0">${esc(tx(x.x))}</p></div></div>`).join("") + `</div>` : "");
         V.onclick = (e) => onLv(e); if ($("#plJump")) $("#plJump").onclick = () => $("#plH").scrollIntoView({ behavior: "smooth" }); return;
       }
       const pl = (F.playlists || []).find((x) => x.id === id);
       if (pl) {
         V.innerHTML = top(`<span class="de">${esc(pl.t)}</span>`, `<button type="button" class="btn soft sm" data-lgo='${esc(JSON.stringify(["fun", lv]))}'>${icon("arrow-left")} ${L.back}</button>`) +
           `<div style="max-width:960px">${ytBox(plSrc(pl, 0), pl.t)}${plParts(pl)}
-          <p class="muted small">${esc(pl.by)} · <span class="pill de">${pl.range || pl.lv}</span></p>
+          <p class="muted small"><span class="pill de">${pl.range || pl.lv}</span></p>
           <div class="card"><p class="mt0">${esc(tx(pl.x))}</p><p class="mt0">${L.plTip}</p><button type="button" class="btn ${got("fun", pl.id) ? "soft" : "gold"}" id="plOk">${L.plDone}</button> ${goBtn(["words", lv], "⭐ " + L.vocab, "soft")}</div></div>`;
         $("#plOk").onclick = (e) => { mark("fun", pl.id); tick(); e.target.className = "btn soft"; }; wireCC();
         document.querySelectorAll("[data-plpart]").forEach((b) => (b.onclick = () => { const f = $("#ytF"), n = +b.dataset.plpart; if (f) f.src = plSrc(pl, n) + "&rel=0&playsinline=1&cc_load_policy=1&cc_lang_pref=de&hl=de&enablejsapi=1&origin=" + encodeURIComponent(location.origin); document.querySelectorAll("[data-plpart]").forEach((x) => (x.className = "btn sm " + (x === b ? "gold" : "soft"))); }));
@@ -758,7 +793,6 @@ const KIND = { gespraech: "", telefon: "", durchsage: "", interview: "", monolog
       const t = F.items.find((x) => x.id === id); if (!t) return views.fun(lv); const s = S[t.s];
       V.innerHTML = top(`<span class="de">${esc(s.name)} · ${esc(t.t)}</span>`, `<button type="button" class="btn soft sm" data-lgo='${esc(JSON.stringify(["fun", lv]))}'>${icon("arrow-left")} ${L.back}</button>`) +
         `<div class="grid g2"><div>${ytBox("https://www.youtube-nocookie.com/embed/" + t.yt, t.t)}
-        <p class="muted small">${esc(s.by)}</p>
         <div class="card"><h3 class="mt0">👀 ${L.watchT}</h3><p class="mt0">${esc(tx(t.task))}</p></div></div>
         <div><div class="card"><h3 class="mt0">${L.wordsT}</h3><p class="mt0"><button type="button" class="btn gold sm" data-saveall="1">${L.saveAll}</button> <span class="small muted" id="saR"></span></p><table class="tb" style="width:100%">${t.words.map(([de, ar, en]) => `<tr><td class="de" style="direction:ltr;text-align:left"><b>${esc(de)}</b> <button type="button" class="btn soft sm" data-say="${esc(de)}" aria-label="${L.say}" style="padding:2px 8px">🔊</button> <button type="button" class="btn soft sm" data-svw='${esc(JSON.stringify([de, ar, en]))}' style="padding:2px 8px">${(P.words || {})[de] ? "★" : "☆"} ${L.saveW}</button></td><td>${esc(lang === "ar" ? ar : en)}</td></tr>`).join("")}</table></div>
         <h3>${L.qT}</h3>${quiz(t.id, t.q.map(([q, o, a]) => ({ t: "mc", q, o, a })), t.kx)}</div></div>`;
@@ -903,14 +937,14 @@ const KIND = { gespraech: "", telefon: "", durchsage: "", interview: "", monolog
       css(); await ready; lv = myLv(lv); const H = await data("listening");
       if (!id) {
         const T = H.items.filter((t) => t.lv === lv);
-        V.innerHTML = top(L.hear) + `<p class="muted">${L.hearX}</p><details class="vcred small"><summary>${L.credL}</summary><p dir="ltr">${L.voicesCr.replace(/^[^:]*:\s*/, "").replace(/،/g, ",").replace(/؛/g, ";")}</p></details>` + lvBar(lv, "hear") + `<div class="card" style="margin-bottom:14px"><b>${L.how}:</b> ${esc(tx(H.how))}</div><div class="grid g2">` +
+        V.innerHTML = top(L.hear) + `<p class="muted">${L.hearX}</p>` + lvBar(lv, "hear") + `<div class="card" style="margin-bottom:14px"><b>${L.how}:</b> ${esc(tx(H.how))}</div><div class="grid g2">` +
           T.map((t) => `<div class="card pc">${pic(t.id)}<h3 class="mt0 de">${KIND[t.kind] || ""} ${esc(t.t)}</h3>${t.kind ? `<span class="pill">${esc(L.kinds[t.kind] || t.kind)}</span> ` : ""}<p class="muted mt0">${esc(tx(t.sit))}</p><p class="small muted">${NN(t, "lines")} ${L.linesN} · ${NN(t, "q")} ${L.qs}${got("hear", t.id) ? ` · ✓ ${P.hear[t.id]}%` : ""}</p>${goBtn(["hear", lv, t.id], L.go + " →")}</div>`).join("") + `</div>`;
         V.onclick = (e) => onLv(e); return;
       }
       const d = H.items.find((x) => x.id === id); if (!d) return views.hear(lv);
       const back = `<button type="button" class="btn soft sm" data-lgo='${esc(JSON.stringify(["hear", lv]))}'>${icon("arrow-left")} ${L.back}</button>`;
       const lineOf = d.lines.flatMap(([, t], i) => split(t).map(() => i));
-      V.innerHTML = top(`<span class="de">${esc(d.t)}</span>`, back) + `<div class="grid g2"><div>
+      V.innerHTML = top(`<span class="de">${esc(d.t)}</span>`, back) + lvid(d, d.words) + `<div class="grid g2"><div>
         <div class="card"><p class="mt0">${d.kind ? `<span class="pill">${KIND[d.kind] || ""} ${esc(L.kinds[d.kind] || d.kind)}</span> ` : ""}<b>${L.sitT}:</b> ${esc(tx(d.sit))}</p>${d.pre ? `<div style="background:#FFF8E1;border-radius:10px;padding:8px 12px;margin-bottom:8px"><b>${L.preT}:</b> ${esc(txa(d.pre))}</div>` : ""}<p class="small muted mt0">${L.hearTip}</p>
           <div style="display:flex;gap:6px;flex-wrap:wrap"><button type="button" class="btn navy" id="hP">🔊 ${L.play}</button><button type="button" class="btn soft" id="hS">${L.slow}</button><button type="button" class="btn soft" id="hX">■ ${L.stop}</button><label class="small" style="display:inline-flex;gap:4px;align-items:center">${L.speedT} <select id="hR" class="inp" style="width:auto;padding:4px 6px">${[0.7, 0.85, 1, 1.15].map((r) => `<option value="${r}"${r === 1 ? " selected" : ""}>${r}×</option>`).join("")}</select></label><button type="button" class="btn soft sm" id="hT">${L.trans}</button></div>
           <div id="hTx" class="rd" lang="de" style="display:none;margin-top:12px;font-size:17px">${d.lines.map(([w, t], i) => `<p class="sn" data-l="${i}" style="margin:0 0 8px;padding:2px 6px"><b style="color:${SPC[w] || "var(--navy2)"}">${esc(d.who[w])}:</b> ${esc(t)}</p>`).join("")}</div></div>

@@ -778,7 +778,7 @@
   views.profile = async () => profileForm(false);
   if (!ME.user.basics) { profileForm(true); return; }
   if (new URLSearchParams(location.search).get("verified")) { history.replaceState(null, "", "/app/" + location.hash); setTimeout(() => { const n = document.createElement("div"); n.className = "card"; n.style.cssText = "position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:999;background:#F1FBF5;border-color:#9ED9B8;font-weight:600"; n.textContent = VX[4]; document.body.appendChild(n); setTimeout(() => n.remove(), 5000); }, 300); }
-  const start = location.hash.slice(1); go(views[start] && tabs.some((t) => t[0] === start) ? start : "home", false);
+  const [start, dl, di] = location.hash.slice(1).split("/"); if (dl && start === "kids" && tabs.some((t) => t[0] === start)) lgo(start, decodeURIComponent(dl), di || null, false); else go(views[start] && tabs.some((t) => t[0] === start) ? start : "home", false);
   // first visit of this account: goal → level → short tour of the menu (welcome.js). Automated test browsers skip it
   // unless the address asks for it (?welcome=1), so the other tests are not covered by the dialog.
   const WEL = window.DDWelcome ? window.DDWelcome({ ME, lang, go, esc }) : null; window.__ddWel = WEL;

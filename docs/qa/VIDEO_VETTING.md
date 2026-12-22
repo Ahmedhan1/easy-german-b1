@@ -314,6 +314,34 @@ all videos pass
 | E2fNuNfbhCI | Deutsch lernen (B2/C1) |Mangos auf Weltreise | not embeddable |
 | nR5gv5mdrHo | Deutsch lernen (B2/C1) | Die sparsamen Deutschen | not embeddable |
 
-## Single videos (episodes and grammar videos): 164 of 164 pass
+## pl-c1-1 – Gesundheit – Gespräche mit Ärzten (55 of 55 kept)
+
+all videos pass
+
+## pl-c1-2 – Umwelt und Klima – Reportagen (45 of 45 kept)
+
+all videos pass
+
+## pl-c1-3 – Digitales Leben und KI (20 of 20 kept)
+
+all videos pass
+
+## pl-c1-4 – Wissenschaft – kurz erklärt (23 of 23 kept)
+
+all videos pass
+
+## pl-c1-5 – Wirtschaft im Wandel (7 of 7 kept)
+
+all videos pass
+
+## pl-c1-6 – Easy German – für Fortgeschrittene (15 of 15 kept)
+
+all videos pass
+
+## pl-b2-13 – Easy German – Arbeit und Alltag (27 of 27 kept)
+
+all videos pass
+
+## Single videos (episodes and grammar videos): 188 of 188 pass
 
 

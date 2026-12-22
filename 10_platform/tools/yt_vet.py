@@ -8,7 +8,7 @@ no alcohol, no LGBT topics, no swearing, no violence, nothing sexual, no pork.
 
 What is checked: title, description and tags of every video (YouTube Data API v3), and that it is public and embeddable.
 What is NOT checked: what is said or shown inside a video. A keyword check cannot see that, so news and open-topic playlists
-are not used at all; only learner series, job series and cartoons. A video that a viewer reports goes into BLOCK below.
+are only used when the videos were chosen by hand by their titles ("pick"); otherwise learner series, job series and cartoons. A video that a viewer reports goes into BLOCK below.
 The key is read from the environment only and never written to a file.
 """
 import json, os, re, sys, urllib.parse, urllib.request
@@ -79,7 +79,7 @@ def main():
     total = kept = 0
     for p in F["playlists"]:
         src = p.get("src") or p.get("pl")
-        ids = playlist_ids(src) if src else [p["yt"]]
+        ids = p["pick"] if p.get("pick") else playlist_ids(src) if src else [p["yt"]]   # "pick": chosen by hand from longer playlists
         D = details(ids); ok = []
         out = []
         for vid in ids:
@@ -89,7 +89,10 @@ def main():
         total += len(ids); kept += len(ok)
         rep += [f"## {p['id']} – {p['t']} ({len(ok)} of {len(ids)} kept)", ""]
         rep += (["| video | title | reason |", "|---|---|---|"] + out + [""]) if out else ["all videos pass", ""]
-        if src:
+        if p.get("pick"):
+            p["vids"] = ok
+            if ok and p.get("img") not in ok: p["img"] = ok[0]
+        elif src:
             p["src"] = src; p.pop("pl", None); p["vids"] = ok
             if ok and p.get("img") not in ok: p["img"] = ok[0]
         elif not ok: print("SINGLE VIDEO FAILS:", p["id"], out)

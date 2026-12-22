@@ -26,6 +26,11 @@ def lv_of(x):
     return v[:2] if v[:2] in LEVELS else None
 
 
+def span(x):   # "B1–B2" covers both levels
+    a, _, b = str(x.get("range") or x.get("lv")).partition("–")
+    return LEVELS[LEVELS.index(a):LEVELS.index(b or a) + 1]
+
+
 def split(name, d):
     out = {b: {} for b in ["common", "trial", "teaser"] + LEVELS}
     short = lambda x, ids: {k: x[k] for k in ("id", "lv", "level", "title", "t", "de", "exam") if isinstance(x.get(k), str) and len(x[k]) <= 140} if x.get("id") not in ids else None
@@ -33,7 +38,7 @@ def split(name, d):
     for k, v in d.items():
         if isinstance(v, list) and v and all(isinstance(x, dict) and lv_of(x) for x in v):
             for L in LEVELS:
-                out[L][k] = [x for x in v if lv_of(x) == L or (L == "C1" and k == "playlists" and str(x.get("range", "")).endswith("C1"))]
+                out[L][k] = [x for x in v if lv_of(x) == L or (k == "playlists" and L in span(x))]
             ids = want.get(k, [])
             out["trial"][k] = [x for x in v if x.get("id") in ids]
             out["teaser"][k] = [y for y in (short(x, ids) for x in v if lv_of(x) == "A1") if y]   # titles only: what the trial does not open

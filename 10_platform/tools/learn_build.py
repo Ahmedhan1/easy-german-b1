@@ -117,6 +117,23 @@ def main():
         f = os.path.join(SRC, name + ".json")
         if os.path.exists(f):
             d = L if name == "listening" else json.load(open(f, encoding="utf-8")); json.dump(d, open(os.path.join(OUT, name + ".json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":")); print(name + ".json ok")
+    LV = json.load(open(os.path.join(SRC, "lesson_videos.json"), encoding="utf-8")); seen = set()   # lesson id -> [[YouTube id, title ("" = the lesson's own title), seconds]]: the video inside the lesson
+    for name, key in (("reading", "texts"), ("listening", "items"), ("speaking", "units"), ("writing", "tasks")):
+        f = os.path.join(OUT, name + ".json"); d = json.load(open(f, encoding="utf-8"))
+        for x in d[key]:
+            if x["id"] in LV: x["vid"] = LV[x["id"]]; seen.add(x["id"])
+        if name == "reading":   # vw: six nouns of the text that few other texts use, asked while the video runs
+            tok = {x["id"]: set(re.findall(r"[A-ZÄÖÜ][a-zäöüß]{3,}", " ".join(map(str, x["paras"])))) for x in d["texts"]}; df = {}
+            for w in tok.values():
+                for y in w: df[y] = df.get(y, 0) + 1
+            noun = {e[0]: e[1:4] for e in d["lex"] if re.match(r"(der|die|das) [A-ZÄÖÜ]", e[1]) and e[2] and e[3]}
+            for x in d["texts"]:
+                vw = {}
+                for y in sorted(tok[x["id"]] & set(noun), key=lambda y: (df[y], y)): vw.setdefault(noun[y][1], [noun[y][0].split(",")[0], noun[y][1], noun[y][2]])
+                x["vw"] = list(vw.values())[:6]; assert len(x["vw"]) >= 3, x["id"]
+        none = [x["id"] for x in d[key] if "vid" not in x]; assert not none, f"{name}: no video for {none}"
+        json.dump(d, open(f, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    assert seen == set(LV), f"lesson_videos.json: unknown lessons {set(LV) - seen}"; print("videos inside the lessons:", len(seen))
     for t in texts: assert not t.get("img") or os.path.exists(os.path.join(OUT, "img", t["img"])), t["id"] + ": image missing " + t["img"]
     G = read_grammar(texts); json.dump({"topics": G}, open(os.path.join(OUT, "grammar.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     print("grammar.json ok:", len(G), "topics,", sum(len(g["q"]) for g in G), "exercises,", sum(len(g["v"]) for g in G), "videos,", sum(1 for g in G if not g["v"]), "without video")
