@@ -597,7 +597,7 @@
   views.kids = (id, step) => DK.view(id, step);
   if (KID) views.home = () => DK.view();
   // packages with their prices (same list as the home page), each with its own WhatsApp button
-  const cur = () => tx(C.currency) || "EGP";
+  const cur = () => tx(C.currency) || "EGP", curCode = () => (C.currency && C.currency.en) || "EGP";
   // packages: what each one opens (levels, months, speaking sessions, trainer) from its entitlement (server PKG_ENT),
   // and «Subscribe» = a request paid with InstaPay: the receipt is uploaded on /shop/, the team approves, the levels open
   const PX = { ar: { lv: "المستويات", pick: "تختار مستوى", mo: (n) => `${n} ${n === 1 ? "شهر" : n === 2 ? "شهرين" : "شهور"} وصول`, ss: (n) => `${n} جلسة محادثة`, tr: "ترينر خاص", man: "المستوى يُحدَّد معك", which: "ستبدأ بأي مستوى؟", req: "اطلب وادفع InstaPay", wa: "أو اسأل على واتساب", phone: "رقم هاتف/واتساب", busy: "لحظة…", own: "باقتك الحالية" },
@@ -659,12 +659,12 @@
     if (b.dataset.pkbuy !== undefined) {   // step 1: level (if the package lets the student pick) + phone, then send
       const f = card.querySelector(".pkform"); if (f) return f.remove();
       const e2 = pk.ent || {}, cur0 = String(ME.level || (ME.placement && ME.placement.level) || "").slice(0, 2);
-      b.insertAdjacentHTML("afterend", `<div class="pkform" style="display:grid;gap:8px;margin-top:10px">${e2.pick ? `<label class="small">${PX.which}<select class="f" data-pklv>${e2.pick.map((l) => `<option${l === cur0 ? " selected" : ""}>${l}</option>`).join("")}</select></label>` : ""}<label class="small">${PX.phone}<input class="f ltr" data-pkph value="${esc(ME.user.phone || "")}" inputmode="tel"></label><button type="button" class="btn gold sm" data-pkgo>${cur()==="USD"?({ar:"عرض بيانات التحويل",en:"View bank details",de:"Bankdaten anzeigen"})[lang]:PX.req}</button><span class="small" data-pkmsg role="status"></span></div>`);
+      b.insertAdjacentHTML("afterend", `<div class="pkform" style="display:grid;gap:8px;margin-top:10px">${e2.pick ? `<label class="small">${PX.which}<select class="f" data-pklv>${e2.pick.map((l) => `<option${l === cur0 ? " selected" : ""}>${l}</option>`).join("")}</select></label>` : ""}<label class="small">${PX.phone}<input class="f ltr" data-pkph value="${esc(ME.user.phone || "")}" inputmode="tel"></label><button type="button" class="btn gold sm" data-pkgo>${curCode()!=="EGP"?({ar:"عرض طرق الدفع",en:"See how to pay",de:"Zahlungswege anzeigen"})[lang]:PX.req}</button><span class="small" data-pkmsg role="status"></span></div>`);
       return;
     }
     b.disabled = true; const m = card.querySelector("[data-pkmsg]"); m.textContent = PX.busy;
     const lvSel = card.querySelector("[data-pklv]"), ph = card.querySelector("[data-pkph]");
-    const r = await post("/api/shop/package?lang=" + lang, { id, level: lvSel ? lvSel.value : "", phone: ph ? ph.value : "", quote:{currency:cur()==="USD"?"USD":"EGP",total:pk.price_new} });
+    const r = await post("/api/shop/package?lang=" + lang, { id, level: lvSel ? lvSel.value : "", phone: ph ? ph.value : "", quote:{currency:curCode(),total:pk.price_new} });
     if (!r.ok) { b.disabled = false; m.textContent = "✗ " + (r.error || "…"); return; }
     location.href = "/shop/orders/?id=" + encodeURIComponent(r.order.id) + "&new=1";
   });

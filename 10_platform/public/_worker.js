@@ -212,25 +212,41 @@ function describePlan(p,rules,games,settings) {
   }));
   return {...p,features,duration,tagline:Object.hasOwn(PLAN_INTRO,id)?{...PLAN_INTRO[id],...p.intro}:p.intro || p.tagline};
 }
-// Outside Egypt everything is sold in whole US dollars at the owner's ratio: 1 USD per 40 EGP (Pro 2999 EGP → 75 USD).
-// Plans round up to the next 5 USD, everything else (books, bundles, add-ons, builder) up to the next dollar,
-// so a price the owner edits in EGP moves its USD price with it.
-const USD_RATE = 40;
-/** @param {unknown} n EGP amount @param {string} [id] plan id, only for a plan's current (new) price */
-function usdPrice(n, id = "") {
-  if (!(Number(n) > 0)) return 0;
-  const d = Math.ceil(Number(n) / USD_RATE - 1e-9);
-  return Math.max(1, id ? Math.ceil(d / 5) * 5 : d);
+// Outside Egypt every price is the Egyptian one plus the owner's margin (2026-12: 15 %), at the real exchange rate:
+// the Arab countries below pay in their own currency, everybody else in US dollars. Rate and margin are edited in the
+// admin (shop settings → fx), so a price edited in EGP moves all the others with it. Never trust client country or totals.
+// units per 1 USD; Gulf currencies and the Jordanian dinar are pegged, the others change (checked 2026-12, editable)
+const FX = { egp: 54.3, pct: 15, rates: /** @type {Record<string,number>} */ ({ USD: 1, SAR: 3.75, AED: 3.6725, QAR: 3.64, KWD: 0.307, BHD: 0.376, OMR: 0.3845, JOD: 0.709, IQD: 1310, LYD: 6.53, TND: 3.06, DZD: 135, MAD: 9.2 }) };
+/** rounded up to a multiple of [single book / add-on, plan]
+ * @type {Record<string,[number,number]>} */
+const FX_STEP = { USD: [1, 5], SAR: [1, 5], AED: [1, 5], QAR: [1, 5], KWD: [0.25, 1], BHD: [0.25, 1], OMR: [0.25, 1], JOD: [0.25, 1], IQD: [250, 1000], LYD: [1, 5], TND: [1, 5], DZD: [10, 100], MAD: [1, 5] };
+/** @type {Record<string,string>} */
+const FX_CC = { SA: "SAR", AE: "AED", QA: "QAR", KW: "KWD", BH: "BHD", OM: "OMR", JO: "JOD", IQ: "IQD", LY: "LYD", TN: "TND", DZ: "DZD", MA: "MAD" };
+/** @type {Record<string,string>} */
+const FX_AR = { EGP: "ج.م", USD: "دولار", SAR: "ر.س", AED: "د.إ", QAR: "ر.ق", KWD: "د.ك", BHD: "د.ب", OMR: "ر.ع", JOD: "د.أ", IQD: "د.ع", LYD: "د.ل", TND: "د.ت", DZD: "د.ج", MAD: "د.م" };
+// Arab countries whose currency is not used here (it moves too much): Arabic page, prices in USD
+const ARAB = new Set([...Object.keys(FX_CC), "SY", "LB", "PS", "YE", "SD", "MR", "SO", "DJ", "KM"]);
+const curLabel = (/** @type {string} */ code) => tri(FX_AR[code] || code, code, code);
+/** the owner's rate and margin, each only when it is a sane number @param {any} f */
+function fxOf(f) {
+  const num = (/** @type {any} */ v, /** @type {number} */ lo, /** @type {number} */ hi, /** @type {number} */ d) => (Number(v) >= lo && Number(v) <= hi ? Number(v) : d);
+  return { egp: num(f?.egp, 10, 1000, FX.egp), pct: num(f?.pct, 0, 100, FX.pct),
+    rates: Object.fromEntries(Object.entries(FX.rates).map(([k, v]) => [k, k === "USD" ? 1 : num(f?.rates?.[k], v / 5, v * 5, v)])) };
 }
-// Regional catalogue prices are derived from EGP. Never trust client country, totals or currency.
-/** @param {Request & {cf?: {country?:string}}} req @param {Env} env */
-function market(req, env) {
+/** @param {unknown} n EGP amount @param {string} code @param {ReturnType<typeof fxOf>} fx @param {string} [id] plan id, only for a plan's current (new) price */
+function fxPrice(n, code, fx, id = "") {
+  if (!(Number(n) > 0)) return 0;
+  if (code === "EGP") return Number(n);
+  const step = FX_STEP[code][id ? 1 : 0];
+  return Math.max(step, Math.round(Math.ceil(Number(n) / fx.egp * (1 + fx.pct / 100) * fx.rates[code] / step - 1e-9) * step * 100) / 100);
+}
+/** @param {Request & {cf?: {country?:string}}} req @param {Env} env @param {any} [set] the shop's fx settings */
+function market(req, env, set) {
   const mock = env.AI_MOCK === "1" && ["localhost","127.0.0.1"].includes(new URL(req.url).hostname);
   const cc = String(mock ? req.headers.get("X-Test-Market") || "EG" : req.cf?.country || "").toUpperCase();
-  const usd = /^[A-Z]{2}$/.test(cc) && !["EG","XX"].includes(cc);
-  const ui = usd ? (["DE","AT","LI"].includes(cc) || /^de(-|,|;|$)/i.test(req.headers.get("Accept-Language") || "") ? "de" : "en") : "";
-  return { cc, ui, code: usd ? "USD" : "EGP", labels: usd ? tri("USD","USD","USD") : null,
-    price: (/** @type {unknown} */ n, id = "") => !usd ? Number(n) : usdPrice(n, id) };
+  const abroad = /^[A-Z]{2}$/.test(cc) && !["EG","XX"].includes(cc), code = !abroad ? "EGP" : FX_CC[cc] || "USD", fx = fxOf(set);
+  const ui = !abroad ? "" : ARAB.has(cc) ? "ar" : ["DE","AT","LI"].includes(cc) || /^de(-|,|;|$)/i.test(req.headers.get("Accept-Language") || "") ? "de" : "en";
+  return { cc, ui, code, labels: abroad ? curLabel(code) : null, price: (/** @type {unknown} */ n, id = "") => fxPrice(n, code, fx, id) };
 }
 /** @param {Env} env @returns {Promise<Array<{id:string,name:any,ent:any,active:number,coming_soon?:boolean|number,price_new?:number,price_old?:number,[key:string]:any}>>} */
 async function getPackages(env, all = false) {
@@ -916,13 +932,13 @@ async function api(req, env, ctx, p) {
   if (p === "/api/config" && Mth === "GET") {
     const s = await getSettings(env), pub = /** @type {Record<string,any>} */ ({});
     PUBLIC_KEYS.forEach((k) => (pub[k] = s[k]));
-    const region = market(req, env);
+    const region = market(req, env, /** @type {any} */ (s).shop?.fx);
     const products=await getPackages(env),rules=sectionRules(s.plan_access?.sections || {}),games=gameRules(s.arcade || {});
     pub.packages = products.map(pk => ({ ...describePlan(pk,rules,games,s), price_new: region.price(pk.price_new, pk.id), price_old: region.price(pk.price_old || 0) }));
     if (region.labels) {
       pub.currency = region.labels;
       pub.faqs = (s.faqs||[]).map((/** @type {any} */ f)=>/InstaPay/i.test(JSON.stringify(f.a)) ?
-        {...f,a:tri("اختر الباقة وسجّل الدخول لعرض بيانات التحويل بالدولار. أرسل الإيصال على واتساب وانتظر مراجعة وصول المبلغ.","Choose your plan and sign in for USD transfer details. Send the receipt via WhatsApp. We verify the funds before activation.","Wähle dein Paket und melde dich für die USD-Bankdaten an. Sende den Beleg per WhatsApp. Wir prüfen den Zahlungseingang vor der Freischaltung.")}:f);
+        {...f,a:tri("اختر الباقة وسجّل الدخول، وستظهر لك طرق الدفع: تحويل بنكي أو تطبيق تحويل أموال مثل Taptap Send. ارفع الإيصال أو أرسله على واتساب، ونفعّل حسابك بعد وصول المبلغ.","Choose your plan and sign in to see how to pay: bank transfer or a money transfer app such as Taptap Send. Upload the receipt or send it on WhatsApp. We activate your account once the funds arrive.","Wähle dein Paket und melde dich an, dann siehst du die Zahlungswege: Banküberweisung oder eine Geldtransfer-App wie Taptap Send. Lade den Beleg hoch oder sende ihn per WhatsApp. Nach Zahlungseingang schalten wir dein Konto frei.")}:f);
       const b = pub.builder || {};
       pub.builder = { ...b, levels: Object.fromEntries(Object.entries(b.levels || {}).map(([k,v]) => [k, region.price(v)])),
         addons: (b.addons || []).map((/** @type {{price:number}} */ a) => ({ ...a, price: region.price(a.price) })) };
@@ -1141,10 +1157,10 @@ async function api(req, env, ctx, p) {
     if (p === "/api/admin/packages") {
       if (Mth === "GET") {
         const [all,settings]=await Promise.all([getPackages(env,true),getSettings(env)]);
-        const rules=sectionRules(settings.plan_access?.sections || {}),games=gameRules(settings.arcade || {});
+        const rules=sectionRules(settings.plan_access?.sections || {}),games=gameRules(settings.arcade || {}),fx=fxOf(/** @type {any} */ (settings).shop?.fx);
         return json(all.map(x=>{
           const display=describePlan({...x,extras:{ar:[],en:[],de:[]}},rules,games,settings);
-          return {...x,usd:usdPrice(x.price_new,x.id),preview:display.features,intro:display.tagline,extras:x.extras || (Object.hasOwn(PLAN_INTRO,x.id)?{}:x.features)};
+          return {...x,usd:fxPrice(x.price_new,"USD",fx,x.id),sar:fxPrice(x.price_new,"SAR",fx,x.id),kwd:fxPrice(x.price_new,"KWD",fx,x.id),preview:display.features,intro:display.tagline,extras:x.extras || (Object.hasOwn(PLAN_INTRO,x.id)?{}:x.features)};
         }));
       }
       if (Mth === "PUT") {
@@ -3444,7 +3460,8 @@ async function staffApi(req, env, p, staff) {
         (SELECT COUNT(*) FROM book_progress WHERE lic_key = u.lic_key) books_used,
         (SELECT status || '|' || total || '|' || created || '|' || currency FROM shop_orders WHERE user_id = u.id AND status <> 'cancelled' ORDER BY created DESC LIMIT 1) last_order,
         (SELECT COALESCE(SUM(total),0) FROM shop_orders WHERE user_id = u.id AND status = 'approved' AND currency = 'EGP') paid_total,
-        (SELECT ROUND(COALESCE(SUM(total),0),2) FROM shop_orders WHERE user_id = u.id AND status = 'approved' AND currency = 'USD') paid_usd
+        (SELECT ROUND(COALESCE(SUM(total),0),2) FROM shop_orders WHERE user_id = u.id AND status = 'approved' AND currency = 'USD') paid_usd,
+        (SELECT GROUP_CONCAT(t || ' ' || currency, ' + ') FROM (SELECT ROUND(SUM(total),2) t, currency FROM shop_orders WHERE user_id = u.id AND status = 'approved' AND currency NOT IN ('EGP','USD') GROUP BY currency)) paid_other
       FROM users u LEFT JOIN enrollments e ON e.id = (SELECT id FROM enrollments WHERE user_id = u.id ORDER BY id DESC LIMIT 1)
       WHERE u.role = 'student' AND u.created >= ?1 AND u.created <= ?2 ORDER BY u.created DESC LIMIT 5000`).bind(from, to).all()).results;
     await audit(env, staff, "export", "students", { n: rows.length, from: sp.get("from") || "", to: sp.get("to") || "" });
@@ -3630,7 +3647,7 @@ const DEFAULT_SHOP = {
     { id: "ALL", bands: SHOP_BOOKS.map((b) => b.band), price: 999, old: 1955, active: true, best: true, name: tri("المكتبة كاملة: 23 كتاب من A1 إلى B2", "The whole library: 23 books, A1 to B2", "Die ganze Bibliothek: 23 Bücher, A1 bis B2") },
   ],
   instapay: { handle: "", phone: "", link: "", name: "" },   // shown to the buyer after the order
-  whatsapp: "",            // number that gets the order messages (empty = first sales number with WhatsApp)
+  apps: { name: "", phone: "", how: "" }, fx: { egp: FX.egp, pct: FX.pct, rates: {} }, whatsapp: "",            // number that gets the order messages (empty = first sales number with WhatsApp)
   dl_per_day: 8,           // downloads per book and buyer per day
   note: tri("", "", ""),
 };
@@ -3669,7 +3686,7 @@ function shopCatalog(S, man) {
 const orderId = () => "DD" + [...crypto.getRandomValues(new Uint8Array(6))].map((x) => "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[x % 32]).join("");
 const SHOP_ST = { awaiting_payment: "ينتظر الدفع", review: "الإيصال وصل – ينتظر المراجعة", info: "نحتاج بيانات أو إيصال آخر", approved: "فُعّل ✓", rejected: "رُفض", cancelled: "أُلغي" };
 function orderText(o, S, L = "ar") {
-  const it = JSON.parse(o.items || "[]"), cur = o.currency === "USD" ? "USD" : L === "ar" ? "ج.م" : "EGP";
+  const it = JSON.parse(o.items || "[]"), cur = curLabel(o.currency || "EGP")[L];
   const lines = it.map((x) => `• ${x.title} – ${x.price} ${cur}`).join("\n");
   const T = { ar: ["طلب جديد – متجر كتب PDF من dabei Deutsch", "رقم الطلب", "الاسم", "الهاتف", "البريد الإلكتروني", "الطلب", "الإجمالي", "طريقة الدفع", "مرجع التحويل", "الإيصال", "اترفع على الموقع ✓", "هبعته هنا في الشات", "رابط المراجعة والتفعيل (للإدارة)"],
     en: ["New order – dabei Deutsch PDF book shop", "Order", "Name", "Phone", "Email", "Items", "Total", "Payment", "Transfer reference", "Receipt", "uploaded on the website ✓", "I will send it here", "Review and activation link (staff)"],
@@ -3692,21 +3709,22 @@ function usdBank(raw) {
 }
 /** @param {any} o @param {any} S @param {any} cfg @param {"ar"|"en"|"de"} L */
 const pubOrder = (o, S, cfg, L) => {
-  const usd = o.currency==="USD", bank = usd && ["awaiting_payment","info","rejected"].includes(o.status) ? cfg.transferBank : null;
+  const usd = !!o.currency && o.currency!=="EGP", open = ["awaiting_payment","info","rejected"].includes(o.status), fx = fxOf(S.fx), unit = curLabel(o.currency || "EGP")[L], bank = usd && ["awaiting_payment","info","rejected"].includes(o.status) ? cfg.transferBank : null;
   const items=JSON.parse(o.items || "[]").map((/** @type {any} */ item)=>item.t==="p" && item.label ?
     {...item,title:[item.label,item.levels.join(" + "),item.months*30+" "+tri("يوم","days","Tage")[L]].filter(Boolean).join(" · ")}:item);
   const text = bank || o.status==="review"
-    ? tri("تأكيد دفع بالدولار: تم التحويل البنكي، ومرفق الإيصال للمراجعة والتفعيل.","USD payment confirmation: the bank transfer is done; the receipt is attached for review and activation.","Bestätigung USD-Zahlung: Die Überweisung ist erledigt, der Beleg liegt zur Prüfung und Freischaltung bei.")
-    : tri("طلب بيانات التحويل البنكي بالدولار.","Request for the USD bank transfer details.","Anfrage der Bankdaten für die USD-Überweisung.");
+    ? tri("تأكيد دفع من خارج مصر: تم التحويل، ومرفق الإيصال للمراجعة والتفعيل.","Payment confirmation from abroad: the transfer is done; the receipt is attached for review and activation.","Zahlungsbestätigung aus dem Ausland: Die Überweisung ist erledigt, der Beleg liegt zur Prüfung und Freischaltung bei.")
+    : tri("طلب بيانات التحويل من خارج مصر.","Request for the transfer details from abroad.","Anfrage der Zahlungsdaten für eine Überweisung aus dem Ausland.");
   const amount = tri("المبلغ","Amount","Betrag")[L], ref = tri("رقم الطلب","Order","Bestellung")[L];
-  const t = usd ? [text[L],`${ref}: ${o.id}`,...items.map((/** @type {{title:string}} */ item)=>item.title),`${amount}: ${o.total} USD`].join("\n") : orderText(o,S,L);
-  return { bank, id: o.id, created: o.created, items, bands: JSON.parse(o.bands || "[]"), total: o.total, currency: o.currency, method: o.method,
+  const t = usd ? [text[L],`${ref}: ${o.id}`,...items.map((/** @type {{title:string}} */ item)=>item.title),`${amount}: ${o.total} ${unit}`].join("\n") : orderText(o,S,L);
+  const app = S.apps?.phone ? { name: S.apps.name || "", phone: S.apps.phone, how: S.apps.how || "" } : null;   // receiver for transfer apps, typed in by the owner in the admin
+  return { bank, abroad: usd, unit, usd: usd ? (o.currency === "USD" ? o.total : Math.ceil(o.total / fx.rates[o.currency])) : null, apps: usd && open ? app : null, wa_ask: usd ? `https://wa.me/${shopWa(S,cfg)}?text=${encodeURIComponent([tri("أريد الدفع بتطبيق تحويل أموال (مثل Taptap Send). أرجو إرسال بيانات المستلم.","I would like to pay with a money transfer app (such as Taptap Send). Please send me the receiver's details.","Ich möchte mit einer Geldtransfer-App (z. B. Taptap Send) bezahlen. Bitte schickt mir die Empfängerdaten.")[L], `${ref}: ${o.id}`, `${amount}: ${o.total} ${unit}`].join("\n"))}` : "", id: o.id, created: o.created, items, bands: JSON.parse(o.bands || "[]"), total: o.total, currency: o.currency, method: o.method,
   status: o.status, paid_at: o.paid_at || null, decided_at: ["approved", "rejected", "info"].includes(o.status) ? o.decided_at || null : null, receipt: !!o.receipt_key, payer_ref: o.payer_ref || "", admin_note: ["rejected", "info"].includes(o.status) ? o.admin_note || "" : "", kind: o.bands === "[]" ? "package" : "books", support: `https://wa.me/${shopWa(S,cfg)}?text=${encodeURIComponent(o.id)}`, wa: `https://wa.me/${shopWa(S, cfg)}?text=${encodeURIComponent(t)}` }; };
 
 async function shopApi(req, env, p) {
   const DB = env.DB, Mth = req.method, ip = req.headers.get("CF-Connecting-IP") || "0", q = new URL(req.url).searchParams;
   await shopTables(DB);
-  const region = market(req, env), S = await shopSettings(env), u = await userSession(env, req), L = lang(q.get("lang"));
+  const S = await shopSettings(env), region = market(req, env, S.fx), u = await userSession(env, req), L = lang(q.get("lang"));
   if (p === "/api/shop/catalog" && Mth === "GET") {
     const cfg = await getSettings(env), c = shopCatalog(S, await pdfManifest(env));
     const owned = u ? (await DB.prepare("SELECT band FROM pdf_grants WHERE user_id = ?1").bind(u.id).all()).results.map((r) => r.band) : [];
@@ -3779,7 +3797,7 @@ async function shopApi(req, env, p) {
     const b=await body(req,400);
     if (!cfg.transferBank || b.confirm!==true) return json({ok:false},400);
     // A declaration queues manual review. It never grants access or proves receipt.
-    const row=await DB.prepare("UPDATE shop_orders SET status='review',method='whatsapp',payer_ref='USD • WhatsApp',paid_at=?1 WHERE id=?2 AND user_id=?3 AND currency='USD' AND status IN ('awaiting_payment','info','rejected') RETURNING id").bind(now(),str(b.id,20),u.id).first();
+    const row=await DB.prepare("UPDATE shop_orders SET status='review',method='whatsapp',payer_ref=currency || ' • WhatsApp',paid_at=?1 WHERE id=?2 AND user_id=?3 AND currency<>'EGP' AND status IN ('awaiting_payment','info','rejected') RETURNING id").bind(now(),str(b.id,20),u.id).first();
     return json({ok:!!row},row ? 200 : 409);
   }
   if (p === "/api/shop/receipt" && Mth === "POST") {
@@ -3819,7 +3837,7 @@ async function adminShop(req, env, p, staff) {
   await shopTables(DB);
   const S = await shopSettings(env), cfg = await getSettings(env);
   if (p === "/api/admin/shop/settings") {
-    if (Mth === "GET") { const man = await pdfManifest(env); return json({ ok: true, usdReady:!!usdBank(env.USD_BANK_JSON), shop: S, books: SHOP_BOOKS.map((b) => ({ ...b, pdf: man[b.band] || null })), defaults: DEFAULT_SHOP }); }
+    if (Mth === "GET") { const man = await pdfManifest(env); return json({ ok: true, usdReady:!!usdBank(env.USD_BANK_JSON), shop: S, books: SHOP_BOOKS.map((b) => ({ ...b, pdf: man[b.band] || null })), defaults: DEFAULT_SHOP, fx: fxOf(S.fx) }); }
     if (Mth === "PUT" && staff.role === "admin") {
       const b = (await body(req, 60000)).shop || {}, clean = {
         active: b.active !== false, price_book: Math.max(1, int(b.price_book, 85)), dl_per_day: Math.min(50, Math.max(1, int(b.dl_per_day, 8))),
@@ -3827,6 +3845,7 @@ async function adminShop(req, env, p, staff) {
         bundles: (b.bundles || []).slice(0, 20).map((x, i) => ({ id: str(x.id, 20).replace(/[^\w-]/g, "") || "K" + i, bands: [...new Set((x.bands || []).map(Number).filter((n) => SHOP_BAND[n]))], price: Math.max(1, int(x.price, 1)), old: int(x.old, 0) || null,
           active: x.active !== false, best: !!x.best, name: { ar: str(x.name?.ar, 120), en: str(x.name?.en, 120), de: str(x.name?.de, 120) } })).filter((x) => x.bands.length),
         instapay: { handle: str(b.instapay?.handle, 80), phone: str(b.instapay?.phone, 30), link: /^https:\/\//.test(b.instapay?.link || "") ? str(b.instapay.link, 300) : "", name: str(b.instapay?.name, 80) },
+        apps: { name: str(b.apps?.name, 80), phone: str(b.apps?.phone, 40), how: str(b.apps?.how, 200) }, fx: fxOf(b.fx),
         whatsapp: str(b.whatsapp, 30).replace(/[^\d+]/g, ""), note: { ar: str(b.note?.ar, 400), en: str(b.note?.en, 400), de: str(b.note?.de, 400) },
       };
       await DB.prepare("INSERT INTO settings (key, value) VALUES ('shop', ?1) ON CONFLICT(key) DO UPDATE SET value = excluded.value").bind(JSON.stringify(clean)).run();
@@ -3837,8 +3856,9 @@ async function adminShop(req, env, p, staff) {
     const st = q.get("status") || "", id = str(q.get("id"), 20);
     const rows = (await DB.prepare(`SELECT o.*, u.name uname, u.phone uphone, u.email uemail FROM shop_orders o LEFT JOIN users u ON u.id = o.user_id
       WHERE (?1 = '' OR o.status = ?1) AND (?2 = '' OR o.id = ?2) ORDER BY CASE o.status WHEN 'review' THEN 0 WHEN 'awaiting_payment' THEN 1 ELSE 2 END, o.created DESC LIMIT 300`).bind(st, id).all()).results;
-    const sum = (await DB.prepare("SELECT status, COUNT(*) n, SUM(CASE WHEN currency = 'USD' THEN 0 ELSE total END) t, ROUND(SUM(CASE WHEN currency = 'USD' THEN total ELSE 0 END),2) usd FROM shop_orders GROUP BY status").all()).results;
-    return json({ ok: true, orders: rows.map((o) => ({ ...o, items: JSON.parse(o.items || "[]"), bands: JSON.parse(o.bands || "[]"), wa_customer: o.phone ? `https://wa.me/${String(o.phone).replace(/\D/g, "").replace(/^0/, "20")}` : "" })), summary: sum });
+    const sum = (await DB.prepare("SELECT status, COUNT(*) n, SUM(CASE WHEN currency IS NULL OR currency = 'EGP' THEN total ELSE 0 END) t, ROUND(SUM(CASE WHEN currency = 'USD' THEN total ELSE 0 END),2) usd FROM shop_orders GROUP BY status").all()).results;
+    const other = (await DB.prepare("SELECT currency, ROUND(SUM(total),2) t FROM shop_orders WHERE status = 'approved' AND currency NOT IN ('EGP','USD') GROUP BY currency").all()).results;
+    return json({ ok: true, orders: rows.map((o) => ({ ...o, items: JSON.parse(o.items || "[]"), bands: JSON.parse(o.bands || "[]"), wa_customer: o.phone ? `https://wa.me/${String(o.phone).replace(/\D/g, "").replace(/^0/, "20")}` : "" })), summary: sum, other });
   }
   if (p === "/api/admin/shop/receipt" && Mth === "GET") {
     const o = await DB.prepare("SELECT receipt_key FROM shop_orders WHERE id = ?1").bind(str(q.get("id"), 20)).first();
