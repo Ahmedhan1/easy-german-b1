@@ -101,12 +101,12 @@ def body(p, u):
         parts = []
         for h, t in p["sections"]:
             inner = (f'<ul class="ck">' + "".join(f'<li><svg class="ic"><use href="/assets/icons.svg#i-check"/></svg><span>{e(x)}</span></li>' for x in t) + "</ul>") if isinstance(t, list) else f"<p>{e(t)}</p>"
-            parts.append(f'<h2 style="font-size:24px">{e(h)}</h2>{inner}')
+            parts.append(f'<h2 style="font-size:24px;margin:26px 0 6px">{e(h)}</h2>{inner}')
         out += f'<section class="lc" style="padding-top:0"><div class="wrap"><article class="card" style="max-width:860px;margin:0 auto;line-height:1.9">{"".join(parts)}</article></div></section>\n'
     if p.get("links"):
-        out += ('<section style="padding-top:0"><div class="wrap"><div class="card rel" style="max-width:860px;margin:0 auto"><h3>{e(u["src_h"])}</h3>'
-                + "".join(f'<a href="{e(u)}" target="_blank" rel="noopener">{e(l)} ↗</a>' for l, u in p["links"])
-                + '<p class="muted" style="margin-top:12px">{e(u["src_note"])}</p></div></div></section>\n')
+        out += ('<section style="padding-top:0"><div class="wrap"><div class="card rel" style="max-width:860px;margin:0 auto"><h3>' + e(u["src_h"]) + '</h3>'
+                + "".join(f'<a href="{e(h)}" target="_blank" rel="noopener">{e(l)} ↗</a>' for l, h in p["links"])
+                + '<p class="muted" style="margin-top:12px">' + e(u["src_note"]) + '</p></div></div></section>\n')
     return out
 
 
@@ -171,7 +171,7 @@ def page(p0, lang="ar"):
 </div></section>
 {body(p, u)}{kids_books(lang) if p["slug"] == "german-for-kids" else ""}<section style="padding-top:0"><div class="wrap"><div class="card" style="text-align:center;background:linear-gradient(135deg,#FFF4CC,#fff)"><h2 style="font-size:26px">{e(u['how_h'])}</h2><p class="muted" style="max-width:760px;margin:0 auto 16px">{e(u['how'])}</p><a class="btn navy" href="/#tour">{e(u['tour'])}</a> <a class="btn gold" href="/test/">{e(u['start'])}</a></div></div></section>
 <section style="padding-top:0"><div class="wrap grid g2" style="align-items:start"><div><h2 style="font-size:26px">{e(u['faq_h'])}</h2>{''.join(f'<details class="q"><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in p['faq'])}</div>
-<div class="card rel"><h3>{e(u['rel_h'])}</h3>{''.join(f'<a href="{PRE[lang]}/{o["slug"]}/">{e(o["h1"].split("–")[0].strip())}</a>' for o in others)}<a href="/test/">{e(u['rel_test'])}</a></div></div></section>
+<div class="card rel"><h3>{e(u['rel_h'])}</h3>{''.join(f'<a href="{PRE[lang]}/{o["slug"]}/">{e(o["h1"].split("–")[0].strip())}</a>' for o in others)}<a href="/magazin/">{'Free German reading texts: a new topic every day' if lang == "en" else 'نصوص ألماني مجانية للقراءة: موضوع جديد كل يوم'}</a><a href="/test/">{e(u['rel_test'])}</a></div></div></section>
 <script src="/assets/site.js"></script><script>DD.mount();</script>
 </body>
 </html>
@@ -182,6 +182,19 @@ for p in PAGES:
         d = os.path.join(ROOT, PRE[lang].strip("/"), p["slug"]); os.makedirs(d, exist_ok=True)
         open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(page(p, lang))
     print("landing:", p["slug"], "(ar, en)")
+# the public magazine: this shell is filled by the Worker (magPublic in public/_worker.js) with the published topics
+import re
+h = page(next(x for x in PAGES if x["slug"] == "guide/free-german-resources"), "ar")
+i, j, k = h.index("<title>"), h.index('<meta name="viewport"'), h.index("<body>")
+head = h[:i] + "<!--mag:head--><title>مجلة ألماني يومية | dabei Deutsch</title><!--/mag:head-->\n" + h[j:k]
+head = re.sub(r'<script type="application/ld\+json">.*?</script>\n?', "", head, flags=re.S)
+os.makedirs(os.path.join(ROOT, "magazin"), exist_ok=True)
+open(os.path.join(ROOT, "magazin", "index.html"), "w", encoding="utf-8").write(head + """<body>
+<!--mag:body--><section class="lh"><div class="wrap"><h1>مجلة ألماني يومية</h1><p>موضوع جديد كل يوم بخمس مستويات.</p><a class="btn gold" href="/account/">افتح المنصة</a></div></section><!--/mag:body-->
+<script src="/assets/site.js"></script><script>DD.mount();</script>
+</body>
+</html>
+""")
 # sitemap
 import re
 sm = os.path.join(ROOT, "sitemap.xml"); s = open(sm, encoding="utf-8").read()

@@ -37,6 +37,12 @@ const call = async (p, body, cookie, method, h = {}) => { const o = { method: me
     // tomorrow with an empty stock: the oldest topic returns
     sql(`DELETE FROM magazine_days`); const old = (await call('/api/cron/tick', {}, null, 'POST', { 'X-Tick': key })).j.mag; ok('stock empty: the page still gets a topic', old.published === true, JSON.stringify(old));
     ok('admin: magazine overview', (await call('/api/admin/reading?mag=1', null, A)).j.rows.length >= 10);
+    // the public side: the B1 text of today's topic, valid structured data, nothing written by the automation, plain facts file
+    { const k0 = sql('SELECT key FROM magazine_days ORDER BY day DESC LIMIT 1')[0].key, r = await fetch(L + `/magazin/${k0}/`), h = await r.text(), ld = JSON.parse(h.match(/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'], art = ld.find((q) => q.articleBody);
+      ok('public page: text, words and Article data', r.status === 200 && !!art && h.includes('<table>') && /canonical" href="https:\/\/dabeideutsch\.com\/magazin\//.test(h) && !h.includes('<!--mag:'));
+      ok('public list, sitemap and facts file name it', (await (await fetch(L + '/magazin/')).text()).includes(`/magazin/${k0}/`) && (await (await fetch(L + '/sitemap-magazin.xml')).text()).includes(`/magazin/${k0}/`) && /EGP/.test(await (await fetch(L + '/llms-full.txt')).text()));
+      ok('unknown topic: 404', (await fetch(L + '/magazin/gibt-es-nicht/')).status === 404);
+      sql(`UPDATE magazine_bank SET by = 'ai' WHERE key = '${k0}'`); ok('a text of the automation is not public', (await fetch(L + `/magazin/${k0}/`)).status === 404); sql(`UPDATE magazine_bank SET by = 'editor' WHERE key = '${k0}'`); }
     // ---- in the browser
     const br = await chromium.launch(), errs = [];
     for (const [n, lg, opt] of [['phone', 'ar', { ...devices['Pixel 7'] }], ['desk', 'en', { viewport: { width: 1280, height: 900 } }]]) {

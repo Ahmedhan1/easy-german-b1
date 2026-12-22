@@ -3,7 +3,7 @@
 "key": "pfand",
 "cat": "Umwelt",
 "img": "/learn/img/read/b1-muell.webp",
-"ar": "زجاجات ترجع لك فلوسها",
+"ar": "زجاجات تعيد إليك نقودك",
 "lv": "A1",
 "title": "25 Cent für eine Flasche",
 "paras": [
@@ -61,7 +61,8 @@
 "l": "Flasche",
 "g": "die",
 "ar": "زجاجة",
-"en": "bottle"
+"en": "bottle",
+"au": "pfand-A1-50-76ba9546.mp3"
 },
 {
 "s": [
@@ -70,7 +71,8 @@
 "l": "Pfand",
 "g": "das",
 "ar": "تأمين يُسترد",
-"en": "deposit"
+"en": "deposit",
+"au": "pfand-A1-51-949c0a32.mp3"
 },
 {
 "s": [
@@ -79,7 +81,8 @@
 "l": "leer",
 "g": "",
 "ar": "فارغ",
-"en": "empty"
+"en": "empty",
+"au": "pfand-A1-52-2bdde9db.mp3"
 },
 {
 "s": [
@@ -89,7 +92,8 @@
 "l": "bekommen",
 "g": "",
 "ar": "يحصل على",
-"en": "to get"
+"en": "to get",
+"au": "pfand-A1-53-842e3bfe.mp3"
 },
 {
 "s": [
@@ -98,7 +102,8 @@
 "l": "bezahlen",
 "g": "",
 "ar": "يدفع",
-"en": "to pay"
+"en": "to pay",
+"au": "pfand-A1-54-535c55c5.mp3"
 },
 {
 "s": [
@@ -107,7 +112,8 @@
 "l": "Zettel",
 "g": "der",
 "ar": "ورقة صغيرة / إيصال",
-"en": "slip"
+"en": "slip",
+"au": "pfand-A1-55-e536327f.mp3"
 },
 {
 "s": [
@@ -116,7 +122,8 @@
 "l": "Kasse",
 "g": "die",
 "ar": "الكاشير",
-"en": "checkout"
+"en": "checkout",
+"au": "pfand-A1-56-82120aa5.mp3"
 },
 {
 "s": [
@@ -125,7 +132,8 @@
 "l": "zurück",
 "g": "",
 "ar": "رجوعًا، مرة أخرى",
-"en": "back"
+"en": "back",
+"au": "pfand-A1-57-6dfcbd3b.mp3"
 }
 ],
 "summary": "Leas erste Pfandflasche: Im Supermarkt bekommt sie Geld zurück.",
@@ -137,13 +145,19 @@
 "ex": "Sie kauft eine Flasche, einen Saft und ein Brot."
 },
 "talk": "Was kaufst du oft im Supermarkt? Was kostet es?",
-"words": 82
+"words": 82,
+"audio": [
+"pfand-A1-0-8ce7f0c9.mp3",
+"pfand-A1-1-f3f45dca.mp3",
+"pfand-A1-2-aacd0fb0.mp3",
+"pfand-A1-3-5cdf940a.mp3"
+]
 },
 {
 "key": "pfand",
 "cat": "Umwelt",
 "img": "/learn/img/read/b1-muell.webp",
-"ar": "زجاجات ترجع لك فلوسها",
+"ar": "زجاجات تعيد إليك نقودك",
 "lv": "A2",
 "title": "Pfand: So bekommst du dein Geld zurück",
 "paras": [
@@ -202,7 +216,8 @@
 "l": "Getränk",
 "g": "das",
 "ar": "مشروب",
-"en": "drink"
+"en": "drink",
+"au": "pfand-A2-50-9f4b3057.mp3"
 },
 {
 "s": [
@@ -211,7 +226,8 @@
 "l": "Schild",
 "g": "das",
 "ar": "لافتة",
-"en": "sign"
+"en": "sign",
+"au": "pfand-A2-51-f1d6bfb1.mp3"
 },
 {
 "s": [
@@ -220,7 +236,8 @@
 "l": "Grund",
 "g": "der",
 "ar": "سبب",
-"en": "reason"
+"en": "reason",
+"au": "pfand-A2-52-71f0b29b.mp3"
 },
 {
 "s": [
@@ -230,7 +247,8 @@
 "l": "Dose",
 "g": "die",
 "ar": "علبة معدنية",
-"en": "can"
+"en": "can",
+"au": "pfand-A2-53-1d40dff6.mp3"
 },
 {
 "s": [
@@ -239,7 +257,8 @@
 "l": "Zeichen",
 "g": "das",
 "ar": "علامة",
-"en": "symbol"
+"en": "symbol",
+"au": "pfand-A2-54-6b4b22e4.mp3"
 },
 {
 "s": [
@@ -248,7 +267,8 @@
 "l": "Pfeil",
 "g": "der",
 "ar": "سهم",
-"en": "arrow"
+"en": "arrow",
+"au": "pfand-A2-55-015774f7.mp3"
 },
 {
 "s": [
@@ -257,7 +277,8 @@
 "l": "Knopf",
 "g": "der",
 "ar": "زر",
-"en": "button"
+"en": "button",
+"au": "pfand-A2-56-f041f298.mp3"
 },
 {
 "s": [
@@ -266,7 +287,8 @@
 "l": "Bon",
 "g": "der",
 "ar": "إيصال",
-"en": "receipt"
+"en": "receipt",
+"au": "pfand-A2-57-76038bc2.mp3"
 },
 {
 "s": [
@@ -275,7 +297,8 @@
 "l": "sammeln",
 "g": "",
 "ar": "يجمع",
-"en": "to collect"
+"en": "to collect",
+"au": "pfand-A2-58-a8021ba9.mp3"
 },
 {
 "s": [
@@ -284,7 +307,8 @@
 "l": "Mülleimer",
 "g": "der",
 "ar": "سلة مهملات",
-"en": "bin"
+"en": "bin",
+"au": "pfand-A2-59-c579b487.mp3"
 }
 ],
 "summary": "Drei Dinge, die du über Flaschen in Deutschland wissen musst.",
@@ -296,13 +320,20 @@
 "ex": "Du bekommst es zurück, wenn du die Flasche in den Laden bringst."
 },
 "talk": "Gibt es in deinem Land auch Pfand? Was macht ihr mit leeren Flaschen?",
-"words": 145
+"words": 145,
+"audio": [
+"pfand-A2-0-5c6d76f8.mp3",
+"pfand-A2-1-fb38d3dc.mp3",
+"pfand-A2-2-221ebd5b.mp3",
+"pfand-A2-3-899f9f23.mp3",
+"pfand-A2-4-d333e39b.mp3"
+]
 },
 {
 "key": "pfand",
 "cat": "Umwelt",
 "img": "/learn/img/read/b1-muell.webp",
-"ar": "زجاجات ترجع لك فلوسها",
+"ar": "زجاجات تعيد إليك نقودك",
 "lv": "B1",
 "title": "Warum fast jede Flasche zurückkommt",
 "paras": [
@@ -362,7 +393,8 @@
 "l": "Einwegflasche",
 "g": "die",
 "ar": "زجاجة للاستعمال مرة واحدة",
-"en": "single-use bottle"
+"en": "single-use bottle",
+"au": "pfand-B1-50-93b6426b.mp3"
 },
 {
 "s": [
@@ -372,7 +404,8 @@
 "l": "Mehrwegflasche",
 "g": "die",
 "ar": "زجاجة يُعاد ملؤها",
-"en": "refillable bottle"
+"en": "refillable bottle",
+"au": "pfand-B1-51-56f2fa0a.mp3"
 },
 {
 "s": [
@@ -381,7 +414,8 @@
 "l": "umstritten",
 "g": "",
 "ar": "محل خلاف",
-"en": "controversial"
+"en": "controversial",
+"au": "pfand-B1-52-d376bbeb.mp3"
 },
 {
 "s": [
@@ -390,7 +424,8 @@
 "l": "einführen",
 "g": "",
 "ar": "أُدخل، بدأ العمل به",
-"en": "introduced"
+"en": "introduced",
+"au": "pfand-B1-53-73ac27db.mp3"
 },
 {
 "s": [
@@ -399,7 +434,8 @@
 "l": "Händler",
 "g": "der",
 "ar": "تاجر",
-"en": "retailer"
+"en": "retailer",
+"au": "pfand-B1-54-5f8b899c.mp3"
 },
 {
 "s": [
@@ -408,7 +444,8 @@
 "l": "fürchten",
 "g": "",
 "ar": "خافوا من",
-"en": "feared"
+"en": "feared",
+"au": "pfand-B1-55-ba923c52.mp3"
 },
 {
 "s": [
@@ -417,7 +454,8 @@
 "l": "landen",
 "g": "",
 "ar": "ينتهي به الأمر في",
-"en": "to end up"
+"en": "to end up",
+"au": "pfand-B1-56-4900cbad.mp3"
 },
 {
 "s": [
@@ -426,7 +464,8 @@
 "l": "Umweltverband",
 "g": "der",
 "ar": "جمعية بيئية",
-"en": "environmental organisation"
+"en": "environmental organisation",
+"au": "pfand-B1-57-b7c95a9c.mp3"
 },
 {
 "s": [
@@ -435,7 +474,8 @@
 "l": "schmelzen",
 "g": "",
 "ar": "مُذاب",
-"en": "melted"
+"en": "melted",
+"au": "pfand-B1-58-49526e13.mp3"
 },
 {
 "s": [
@@ -444,7 +484,8 @@
 "l": "achten auf",
 "g": "",
 "ar": "ينتبه إلى",
-"en": "to pay attention to"
+"en": "to pay attention to",
+"au": "pfand-B1-59-dd3c3b48.mp3"
 }
 ],
 "summary": "Das deutsche Pfandsystem funktioniert – und hat trotzdem eine Schwäche.",
@@ -456,13 +497,20 @@
 "ex": "Eine Einwegflasche wird geschmolzen und neu hergestellt."
 },
 "talk": "Sollte es in deinem Land ein Pfand geben? Nenne zwei Gründe.",
-"words": 167
+"words": 167,
+"audio": [
+"pfand-B1-0-44b26513.mp3",
+"pfand-B1-1-6ba90361.mp3",
+"pfand-B1-2-88c83c73.mp3",
+"pfand-B1-3-1f23bb54.mp3",
+"pfand-B1-4-743ea172.mp3"
+]
 },
 {
 "key": "pfand",
 "cat": "Umwelt",
 "img": "/learn/img/read/b1-muell.webp",
-"ar": "زجاجات ترجع لك فلوسها",
+"ar": "زجاجات تعيد إليك نقودك",
 "lv": "B2",
 "title": "Das Pfand und seine unsichtbaren Helfer",
 "paras": [
@@ -521,7 +569,8 @@
 "l": "Runde",
 "g": "die",
 "ar": "جولة",
-"en": "round"
+"en": "round",
+"au": "pfand-B2-50-4a2f1a92.mp3"
 },
 {
 "s": [
@@ -530,7 +579,8 @@
 "l": "Passant",
 "g": "der",
 "ar": "مارّ في الشارع",
-"en": "passer-by"
+"en": "passer-by",
+"au": "pfand-B2-51-15728a9f.mp3"
 },
 {
 "s": [
@@ -539,7 +589,8 @@
 "l": "Zuverdienst",
 "g": "der",
 "ar": "دخل إضافي",
-"en": "extra income"
+"en": "extra income",
+"au": "pfand-B2-52-2fa61511.mp3"
 },
 {
 "s": [
@@ -548,7 +599,8 @@
 "l": "Rente",
 "g": "die",
 "ar": "معاش",
-"en": "pension"
+"en": "pension",
+"au": "pfand-B2-53-83d853ff.mp3"
 },
 {
 "s": [
@@ -557,7 +609,8 @@
 "l": "vorhersehen",
 "g": "",
 "ar": "توقَّع مسبقًا",
-"en": "foreseen"
+"en": "foreseen",
+"au": "pfand-B2-54-3f7a04c5.mp3"
 },
 {
 "s": [
@@ -566,7 +619,8 @@
 "l": "einseitig",
 "g": "",
 "ar": "أحادي الجانب",
-"en": "one-sided"
+"en": "one-sided",
+"au": "pfand-B2-55-b25d905f.mp3"
 },
 {
 "s": [
@@ -575,7 +629,8 @@
 "l": "Halterung",
 "g": "die",
 "ar": "حامل",
-"en": "holder"
+"en": "holder",
+"au": "pfand-B2-56-526622ec.mp3"
 },
 {
 "s": [
@@ -584,7 +639,8 @@
 "l": "sich durchsetzen",
 "g": "",
 "ar": "انتشر ونجح",
-"en": "to catch on"
+"en": "to catch on",
+"au": "pfand-B2-57-09a25262.mp3"
 },
 {
 "s": [
@@ -593,7 +649,8 @@
 "l": "zweckentfremden",
 "g": "",
 "ar": "استُخدم لغير غرضه",
-"en": "misused"
+"en": "misused",
+"au": "pfand-B2-58-6d7d9d0e.mp3"
 },
 {
 "s": [
@@ -602,7 +659,8 @@
 "l": "Kreislauf",
 "g": "der",
 "ar": "دورة (إعادة تدوير)",
-"en": "cycle"
+"en": "cycle",
+"au": "pfand-B2-59-ec37003e.mp3"
 }
 ],
 "summary": "Für die einen sind es 25 Cent, für die anderen ein Teil des Einkommens: Wer in deutschen Städten Flaschen sammelt – und warum.",
@@ -614,13 +672,20 @@
 "ex": "Geld spiele zwar eine wichtige Rolle, sagen sie."
 },
 "talk": "„Pfandringe lösen das eigentliche Problem nicht.“ Was meinst du dazu?",
-"words": 198
+"words": 198,
+"audio": [
+"pfand-B2-0-db88aa22.mp3",
+"pfand-B2-1-3c94c900.mp3",
+"pfand-B2-2-d94b7d15.mp3",
+"pfand-B2-3-fd17ccad.mp3",
+"pfand-B2-4-3a0c5330.mp3"
+]
 },
 {
 "key": "pfand",
 "cat": "Umwelt",
 "img": "/learn/img/read/b1-muell.webp",
-"ar": "زجاجات ترجع لك فلوسها",
+"ar": "زجاجات تعيد إليك نقودك",
 "lv": "C1",
 "title": "25 Cent Verantwortung: Was das Pfand über Anreize verrät",
 "paras": [
@@ -679,7 +744,8 @@
 "l": "Maßnahme",
 "g": "die",
 "ar": "إجراء",
-"en": "measure"
+"en": "measure",
+"au": "pfand-C1-50-172afbab.mp3"
 },
 {
 "s": [
@@ -688,7 +754,8 @@
 "l": "sortenrein",
 "g": "",
 "ar": "مفروز حسب النوع",
-"en": "sorted by type"
+"en": "sorted by type",
+"au": "pfand-C1-51-a6d743dd.mp3"
 },
 {
 "s": [
@@ -697,7 +764,8 @@
 "l": "entrichten",
 "g": "",
 "ar": "يُدفع",
-"en": "paid"
+"en": "paid",
+"au": "pfand-C1-52-b7d3b537.mp3"
 },
 {
 "s": [
@@ -706,7 +774,8 @@
 "l": "erstatten",
 "g": "",
 "ar": "يُردّ (المبلغ)",
-"en": "refunded"
+"en": "refunded",
+"au": "pfand-C1-53-07c013fd.mp3"
 },
 {
 "s": [
@@ -715,7 +784,8 @@
 "l": "mithin",
 "g": "",
 "ar": "وبالتالي",
-"en": "consequently"
+"en": "consequently",
+"au": "pfand-C1-54-7e09cd6a.mp3"
 },
 {
 "s": [
@@ -725,7 +795,8 @@
 "l": "Anreiz",
 "g": "der",
 "ar": "حافز",
-"en": "incentive"
+"en": "incentive",
+"au": "pfand-C1-55-84cc1b14.mp3"
 },
 {
 "s": [
@@ -734,7 +805,8 @@
 "l": "bergen",
 "g": "",
 "ar": "ينطوي على",
-"en": "to hold, to involve"
+"en": "to hold, to involve",
+"au": "pfand-C1-56-0d90f7f2.mp3"
 },
 {
 "s": [
@@ -743,7 +815,8 @@
 "l": "indes",
 "g": "",
 "ar": "غير أنّ",
-"en": "however"
+"en": "however",
+"au": "pfand-C1-57-4de7edde.mp3"
 },
 {
 "s": [
@@ -752,7 +825,8 @@
 "l": "Verzicht",
 "g": "der",
 "ar": "الاستغناء",
-"en": "doing without"
+"en": "doing without",
+"au": "pfand-C1-58-7d3620de.mp3"
 },
 {
 "s": [
@@ -761,7 +835,8 @@
 "l": "Zielkonflikt",
 "g": "der",
 "ar": "تعارض أهداف",
-"en": "conflict of goals"
+"en": "conflict of goals",
+"au": "pfand-C1-59-d0cd52da.mp3"
 },
 {
 "s": [
@@ -770,7 +845,8 @@
 "l": "Ausgestaltung",
 "g": "die",
 "ar": "طريقة التصميم والتنفيذ",
-"en": "design"
+"en": "design",
+"au": "pfand-C1-60-a3d165f1.mp3"
 }
 ],
 "summary": "Ein kleiner Betrag verändert das Verhalten von Millionen. Warum gelingt beim Leergut, woran Appelle oft scheitern?",
@@ -782,13 +858,20 @@
 "ex": "Daraus zu schließen, Anreize taugten nichts, wäre voreilig."
 },
 "talk": "Für welches Produkt würdest du ein Pfand einführen? Begründe deine Meinung und nenne einen Einwand.",
-"words": 251
+"words": 251,
+"audio": [
+"pfand-C1-0-ba9840ed.mp3",
+"pfand-C1-1-8afb40d9.mp3",
+"pfand-C1-2-5127e9f1.mp3",
+"pfand-C1-3-fdb92c10.mp3",
+"pfand-C1-4-3b3a3786.mp3"
+]
 },
 {
 "key": "ausbildung",
 "cat": "Karriere",
 "img": "/learn/img/read/a2-ausbildung.webp",
-"ar": "شغل وتعليم ومرتب في نفس الوقت",
+"ar": "عمل وتعليم وراتب في الوقت نفسه",
 "lv": "A1",
 "title": "Omars erster Tag",
 "paras": [
@@ -846,7 +929,8 @@
 "l": "Ausbildung",
 "g": "die",
 "ar": "تدريب مهني بأجر",
-"en": "vocational training"
+"en": "vocational training",
+"au": "ausbildung-A1-50-5de7a80b.mp3"
 },
 {
 "s": [
@@ -855,7 +939,8 @@
 "l": "Beruf",
 "g": "der",
 "ar": "مهنة",
-"en": "profession"
+"en": "profession",
+"au": "ausbildung-A1-51-92c0736f.mp3"
 },
 {
 "s": [
@@ -864,7 +949,8 @@
 "l": "nervös",
 "g": "",
 "ar": "متوتر",
-"en": "nervous"
+"en": "nervous",
+"au": "ausbildung-A1-52-3c977d5e.mp3"
 },
 {
 "s": [
@@ -873,7 +959,8 @@
 "l": "Chefin",
 "g": "die",
 "ar": "مديرة",
-"en": "boss (f.)"
+"en": "boss (f.)",
+"au": "ausbildung-A1-53-2f09bf8d.mp3"
 },
 {
 "s": [
@@ -882,7 +969,8 @@
 "l": "zeigen",
 "g": "",
 "ar": "يُري",
-"en": "to show"
+"en": "to show",
+"au": "ausbildung-A1-54-9d14abae.mp3"
 },
 {
 "s": [
@@ -891,7 +979,8 @@
 "l": "Rezeption",
 "g": "die",
 "ar": "الاستقبال",
-"en": "reception"
+"en": "reception",
+"au": "ausbildung-A1-55-aea717e5.mp3"
 },
 {
 "s": [
@@ -900,7 +989,8 @@
 "l": "müde",
 "g": "",
 "ar": "متعب",
-"en": "tired"
+"en": "tired",
+"au": "ausbildung-A1-56-25a7e1f8.mp3"
 },
 {
 "s": [
@@ -909,7 +999,8 @@
 "l": "glücklich",
 "g": "",
 "ar": "سعيد",
-"en": "happy"
+"en": "happy",
+"au": "ausbildung-A1-57-6fc18c2f.mp3"
 },
 {
 "s": [
@@ -918,7 +1009,8 @@
 "l": "anrufen",
 "g": "",
 "ar": "يتصل بـ",
-"en": "to call"
+"en": "to call",
+"au": "ausbildung-A1-58-e6358205.mp3"
 }
 ],
 "summary": "Omar lernt einen Beruf. Er arbeitet und geht auch in die Schule.",
@@ -930,13 +1022,19 @@
 "ex": "Am Montag geht er in die Schule. Um sieben Uhr steht er vor der Tür."
 },
 "talk": "Was ist dein Traumberuf? Wo arbeitet man in diesem Beruf?",
-"words": 101
+"words": 101,
+"audio": [
+"ausbildung-A1-0-cac79076.mp3",
+"ausbildung-A1-1-996c8fe0.mp3",
+"ausbildung-A1-2-768081ed.mp3",
+"ausbildung-A1-3-0875dc91.mp3"
+]
 },
 {
 "key": "ausbildung",
 "cat": "Karriere",
 "img": "/learn/img/read/a2-ausbildung.webp",
-"ar": "شغل وتعليم ومرتب في نفس الوقت",
+"ar": "عمل وتعليم وراتب في الوقت نفسه",
 "lv": "A2",
 "title": "Ausbildung: lernen und Geld verdienen",
 "paras": [
@@ -995,7 +1093,8 @@
 "l": "Azubi",
 "g": "der",
 "ar": "متدرب مهني",
-"en": "apprentice"
+"en": "apprentice",
+"au": "ausbildung-A2-50-d754a471.mp3"
 },
 {
 "s": [
@@ -1004,7 +1103,8 @@
 "l": "dauern",
 "g": "",
 "ar": "يستغرق",
-"en": "to last"
+"en": "to last",
+"au": "ausbildung-A2-51-06684e7f.mp3"
 },
 {
 "s": [
@@ -1014,7 +1114,8 @@
 "l": "Firma",
 "g": "die",
 "ar": "شركة",
-"en": "company"
+"en": "company",
+"au": "ausbildung-A2-52-8a69a49e.mp3"
 },
 {
 "s": [
@@ -1023,7 +1124,8 @@
 "l": "Erfahrung",
 "g": "die",
 "ar": "خبرة",
-"en": "experience"
+"en": "experience",
+"au": "ausbildung-A2-53-532088d4.mp3"
 },
 {
 "s": [
@@ -1032,7 +1134,8 @@
 "l": "Berufsschule",
 "g": "die",
 "ar": "مدرسة مهنية",
-"en": "vocational school"
+"en": "vocational school",
+"au": "ausbildung-A2-54-bc44a32d.mp3"
 },
 {
 "s": [
@@ -1041,7 +1144,8 @@
 "l": "Prüfung",
 "g": "die",
 "ar": "امتحان",
-"en": "exam"
+"en": "exam",
+"au": "ausbildung-A2-55-c2911784.mp3"
 },
 {
 "s": [
@@ -1050,7 +1154,8 @@
 "l": "Ausland",
 "g": "das",
 "ar": "الخارج",
-"en": "abroad"
+"en": "abroad",
+"au": "ausbildung-A2-56-42b1473c.mp3"
 },
 {
 "s": [
@@ -1059,7 +1164,8 @@
 "l": "Vertrag",
 "g": "der",
 "ar": "عقد",
-"en": "contract"
+"en": "contract",
+"au": "ausbildung-A2-57-0f2f2589.mp3"
 },
 {
 "s": [
@@ -1068,7 +1174,8 @@
 "l": "reich",
 "g": "",
 "ar": "غني",
-"en": "rich"
+"en": "rich",
+"au": "ausbildung-A2-58-b222d0a1.mp3"
 },
 {
 "s": [
@@ -1077,7 +1184,8 @@
 "l": "vorher",
 "g": "",
 "ar": "قبل ذلك",
-"en": "beforehand"
+"en": "beforehand",
+"au": "ausbildung-A2-59-9cfc0582.mp3"
 }
 ],
 "summary": "Was macht man in einer Ausbildung, und wer kann sie machen?",
@@ -1089,13 +1197,20 @@
 "ex": "Man kann Koch oder Elektrikerin werden."
 },
 "talk": "Möchtest du lieber studieren oder eine Ausbildung machen? Warum?",
-"words": 125
+"words": 125,
+"audio": [
+"ausbildung-A2-0-ea8245b8.mp3",
+"ausbildung-A2-1-ebcd519d.mp3",
+"ausbildung-A2-2-31e78b43.mp3",
+"ausbildung-A2-3-e796d202.mp3",
+"ausbildung-A2-4-abcba2a5.mp3"
+]
 },
 {
 "key": "ausbildung",
 "cat": "Karriere",
 "img": "/learn/img/read/a2-ausbildung.webp",
-"ar": "شغل وتعليم ومرتب في نفس الوقت",
+"ar": "عمل وتعليم وراتب في الوقت نفسه",
 "lv": "B1",
 "title": "„Ich wollte nicht länger nur Theorie“",
 "paras": [
@@ -1154,7 +1269,8 @@
 "l": "abbrechen",
 "g": "",
 "ar": "أوقف قبل الانتهاء",
-"en": "dropped out of"
+"en": "dropped out of",
+"au": "ausbildung-B1-50-c30b4ef7.mp3"
 },
 {
 "s": [
@@ -1163,7 +1279,8 @@
 "l": "Entscheidung",
 "g": "die",
 "ar": "قرار",
-"en": "decision"
+"en": "decision",
+"au": "ausbildung-B1-51-298d6111.mp3"
 },
 {
 "s": [
@@ -1172,7 +1289,8 @@
 "l": "enttäuscht",
 "g": "",
 "ar": "محبط",
-"en": "disappointed"
+"en": "disappointed",
+"au": "ausbildung-B1-52-25f3411e.mp3"
 },
 {
 "s": [
@@ -1181,7 +1299,8 @@
 "l": "Anlage",
 "g": "die",
 "ar": "منشأة / آلة كبيرة",
-"en": "plant, system"
+"en": "plant, system",
+"au": "ausbildung-B1-53-2ff270b7.mp3"
 },
 {
 "s": [
@@ -1190,7 +1309,8 @@
 "l": "Werkstatt",
 "g": "die",
 "ar": "ورشة",
-"en": "workshop"
+"en": "workshop",
+"au": "ausbildung-B1-54-09f1c91e.mp3"
 },
 {
 "s": [
@@ -1199,7 +1319,8 @@
 "l": "Schraubenschlüssel",
 "g": "der",
 "ar": "مفتاح ربط",
-"en": "spanner"
+"en": "spanner",
+"au": "ausbildung-B1-55-a243eca3.mp3"
 },
 {
 "s": [
@@ -1208,7 +1329,8 @@
 "l": "Heft",
 "g": "das",
 "ar": "كراسة",
-"en": "notebook"
+"en": "notebook",
+"au": "ausbildung-B1-56-46e987fe.mp3"
 },
 {
 "s": [
@@ -1217,7 +1339,8 @@
 "l": "Betrieb",
 "g": "der",
 "ar": "المنشأة / الشركة",
-"en": "company"
+"en": "company",
+"au": "ausbildung-B1-57-dc238294.mp3"
 },
 {
 "s": [
@@ -1226,7 +1349,8 @@
 "l": "Meister",
 "g": "der",
 "ar": "شهادة «أسطى» معتمدة",
-"en": "master craftsman"
+"en": "master craftsman",
+"au": "ausbildung-B1-58-3575c953.mp3"
 },
 {
 "s": [
@@ -1235,7 +1359,8 @@
 "l": "Zukunft",
 "g": "die",
 "ar": "المستقبل",
-"en": "future"
+"en": "future",
+"au": "ausbildung-B1-59-0d04b1b5.mp3"
 }
 ],
 "summary": "Nour hat ihr Studium abgebrochen und macht jetzt eine Ausbildung zur Mechatronikerin. Ein Gespräch über Mut und schmutzige Hände.",
@@ -1247,13 +1372,20 @@
 "ex": "Ihre Eltern hatten sich ein Studium gewünscht und waren enttäuscht."
 },
 "talk": "Hast du schon einmal eine Entscheidung geändert? Erzähl, was passiert ist.",
-"words": 181
+"words": 181,
+"audio": [
+"ausbildung-B1-0-4e1050c9.mp3",
+"ausbildung-B1-1-2da111e1.mp3",
+"ausbildung-B1-2-831011c5.mp3",
+"ausbildung-B1-3-59707b16.mp3",
+"ausbildung-B1-4-b35b871a.mp3"
+]
 },
 {
 "key": "ausbildung",
 "cat": "Karriere",
 "img": "/learn/img/read/a2-ausbildung.webp",
-"ar": "شغل وتعليم ومرتب في نفس الوقت",
+"ar": "عمل وتعليم وراتب في الوقت نفسه",
 "lv": "B2",
 "title": "Der duale Weg: Erfolgsmodell unter Druck",
 "paras": [
@@ -1312,7 +1444,8 @@
 "l": "absolvieren",
 "g": "",
 "ar": "يُتمّ (دراسة أو تدريبًا)",
-"en": "to complete"
+"en": "to complete",
+"au": "ausbildung-B2-50-e14853cc.mp3"
 },
 {
 "s": [
@@ -1321,7 +1454,8 @@
 "l": "vermitteln",
 "g": "",
 "ar": "ينقل (معرفة)",
-"en": "to teach, convey"
+"en": "to teach, convey",
+"au": "ausbildung-B2-51-bbe317e9.mp3"
 },
 {
 "s": [
@@ -1330,7 +1464,8 @@
 "l": "anerkannt",
 "g": "",
 "ar": "معترف به",
-"en": "recognised"
+"en": "recognised",
+"au": "ausbildung-B2-52-9e58b729.mp3"
 },
 {
 "s": [
@@ -1339,7 +1474,8 @@
 "l": "unbesetzt",
 "g": "",
 "ar": "شاغر",
-"en": "vacant"
+"en": "vacant",
+"au": "ausbildung-B2-53-79ea2016.mp3"
 },
 {
 "s": [
@@ -1348,7 +1484,8 @@
 "l": "widersprüchlich",
 "g": "",
 "ar": "متناقض",
-"en": "contradictory"
+"en": "contradictory",
+"au": "ausbildung-B2-54-1d661141.mp3"
 },
 {
 "s": [
@@ -1357,7 +1494,8 @@
 "l": "Nachwuchs",
 "g": "der",
 "ar": "جيل جديد من العاملين",
-"en": "new recruits"
+"en": "new recruits",
+"au": "ausbildung-B2-55-6597c18a.mp3"
 },
 {
 "s": [
@@ -1366,7 +1504,8 @@
 "l": "locken",
 "g": "",
 "ar": "يجذب",
-"en": "to attract"
+"en": "to attract",
+"au": "ausbildung-B2-56-d3e31b31.mp3"
 },
 {
 "s": [
@@ -1375,7 +1514,8 @@
 "l": "Zuschuss",
 "g": "der",
 "ar": "مساهمة مالية",
-"en": "subsidy"
+"en": "subsidy",
+"au": "ausbildung-B2-57-51a43e58.mp3"
 },
 {
 "s": [
@@ -1384,7 +1524,8 @@
 "l": "Anforderung",
 "g": "die",
 "ar": "متطلَّب",
-"en": "requirement"
+"en": "requirement",
+"au": "ausbildung-B2-58-c1a6c41b.mp3"
 },
 {
 "s": [
@@ -1393,7 +1534,8 @@
 "l": "Ansprechpartner",
 "g": "der",
 "ar": "شخص تتواصل معه",
-"en": "contact person"
+"en": "contact person",
+"au": "ausbildung-B2-59-f64c35e5.mp3"
 }
 ],
 "summary": "Viele Länder beneiden Deutschland um die duale Ausbildung. Im Land selbst bleiben Tausende Plätze leer.",
@@ -1405,13 +1547,20 @@
 "ex": "Es hängt von der Betreuung ab."
 },
 "talk": "Welche Hilfe wäre für dich im ersten Monat in Deutschland am wichtigsten?",
-"words": 193
+"words": 193,
+"audio": [
+"ausbildung-B2-0-9fd9f946.mp3",
+"ausbildung-B2-1-d87f8be1.mp3",
+"ausbildung-B2-2-f5bc0286.mp3",
+"ausbildung-B2-3-4c58274c.mp3",
+"ausbildung-B2-4-febca2b1.mp3"
+]
 },
 {
 "key": "ausbildung",
 "cat": "Karriere",
 "img": "/learn/img/read/a2-ausbildung.webp",
-"ar": "شغل وتعليم ومرتب في نفس الوقت",
+"ar": "عمل وتعليم وراتب في الوقت نفسه",
 "lv": "C1",
 "title": "Meister statt Master? Über den Rang praktischer Arbeit",
 "paras": [
@@ -1470,7 +1619,8 @@
 "l": "Exportschlager",
 "g": "der",
 "ar": "منتج ناجح في التصدير",
-"en": "export hit"
+"en": "export hit",
+"au": "ausbildung-C1-50-f5a55aee.mp3"
 },
 {
 "s": [
@@ -1479,7 +1629,8 @@
 "l": "einschlagen",
 "g": "",
 "ar": "سلك (طريقًا)",
-"en": "taken (a path)"
+"en": "taken (a path)",
+"au": "ausbildung-C1-51-1522481b.mp3"
 },
 {
 "s": [
@@ -1488,7 +1639,8 @@
 "l": "vorwerfen",
 "g": "",
 "ar": "يلوم على",
-"en": "to blame for"
+"en": "to blame for",
+"au": "ausbildung-C1-52-2405794a.mp3"
 },
 {
 "s": [
@@ -1497,7 +1649,8 @@
 "l": "verlässlich",
 "g": "",
 "ar": "موثوق",
-"en": "reliable"
+"en": "reliable",
+"au": "ausbildung-C1-53-52c9d1b4.mp3"
 },
 {
 "s": [
@@ -1506,7 +1659,8 @@
 "l": "Meisterbrief",
 "g": "der",
 "ar": "شهادة «أسطى»",
-"en": "master craftsman's certificate"
+"en": "master craftsman's certificate",
+"au": "ausbildung-C1-54-20557020.mp3"
 },
 {
 "s": [
@@ -1515,7 +1669,8 @@
 "l": "befristet",
 "g": "",
 "ar": "محدد المدة",
-"en": "fixed-term"
+"en": "fixed-term",
+"au": "ausbildung-C1-55-a884529b.mp3"
 },
 {
 "s": [
@@ -1524,7 +1679,8 @@
 "l": "Ansehen",
 "g": "das",
 "ar": "المكانة والاحترام",
-"en": "standing, prestige"
+"en": "standing, prestige",
+"au": "ausbildung-C1-56-9498b185.mp3"
 },
 {
 "s": [
@@ -1533,7 +1689,8 @@
 "l": "aufschlussreich",
 "g": "",
 "ar": "كاشف",
-"en": "revealing"
+"en": "revealing",
+"au": "ausbildung-C1-57-b4de6d68.mp3"
 },
 {
 "s": [
@@ -1542,7 +1699,8 @@
 "l": "Scheitern",
 "g": "das",
 "ar": "فشل",
-"en": "failure"
+"en": "failure",
+"au": "ausbildung-C1-58-a29bfcbf.mp3"
 },
 {
 "s": [
@@ -1551,7 +1709,8 @@
 "l": "Durchlässigkeit",
 "g": "die",
 "ar": "سهولة الانتقال بين المسارات",
-"en": "permeability"
+"en": "permeability",
+"au": "ausbildung-C1-59-879f410d.mp3"
 },
 {
 "s": [
@@ -1560,7 +1719,8 @@
 "l": "bedauern",
 "g": "",
 "ar": "يأسف لـ",
-"en": "to regret"
+"en": "to regret",
+"au": "ausbildung-C1-60-a85192fb.mp3"
 }
 ],
 "summary": "Alle loben die Ausbildung – für die Kinder der anderen. Anmerkungen zu einer deutschen Doppelmoral.",
@@ -1572,7 +1732,14 @@
 "ex": "… als sei die Praxis ein Scheitern und keine Entscheidung."
 },
 "talk": "Wie werden handwerkliche Berufe in deinem Land gesehen? Hat sich das in den letzten Jahren verändert?",
-"words": 232
+"words": 232,
+"audio": [
+"ausbildung-C1-0-9200ca12.mp3",
+"ausbildung-C1-1-46bc2a23.mp3",
+"ausbildung-C1-2-4457ec05.mp3",
+"ausbildung-C1-3-9dacdbc3.mp3",
+"ausbildung-C1-4-4334c9b9.mp3"
+]
 },
 {
 "key": "brot",
@@ -1636,7 +1803,8 @@
 "l": "Bäckerei",
 "g": "die",
 "ar": "مخبز",
-"en": "bakery"
+"en": "bakery",
+"au": "brot-A1-50-cfe08e51.mp3"
 },
 {
 "s": [
@@ -1645,7 +1813,8 @@
 "l": "warten",
 "g": "",
 "ar": "ينتظر",
-"en": "to wait"
+"en": "to wait",
+"au": "brot-A1-51-4e7d41d3.mp3"
 },
 {
 "s": [
@@ -1654,7 +1823,8 @@
 "l": "riechen",
 "g": "",
 "ar": "يفوح، له رائحة",
-"en": "to smell"
+"en": "to smell",
+"au": "brot-A1-52-93a1aa3b.mp3"
 },
 {
 "s": [
@@ -1663,7 +1833,8 @@
 "l": "dran sein",
 "g": "",
 "ar": "جاء دوره",
-"en": "to be next"
+"en": "to be next",
+"au": "brot-A1-53-cafa244b.mp3"
 },
 {
 "s": [
@@ -1672,7 +1843,8 @@
 "l": "Verkäuferin",
 "g": "die",
 "ar": "بائعة",
-"en": "shop assistant (f.)"
+"en": "shop assistant (f.)",
+"au": "brot-A1-54-2a0ad997.mp3"
 },
 {
 "s": [
@@ -1681,7 +1853,8 @@
 "l": "probieren",
 "g": "",
 "ar": "يجرّب (طعامًا)",
-"en": "to try"
+"en": "to try",
+"au": "brot-A1-55-fb8a4939.mp3"
 },
 {
 "s": [
@@ -1690,7 +1863,8 @@
 "l": "Stück",
 "g": "das",
 "ar": "قطعة",
-"en": "piece"
+"en": "piece",
+"au": "brot-A1-56-d6022bd6.mp3"
 },
 {
 "s": [
@@ -1700,7 +1874,8 @@
 "l": "dunkel",
 "g": "",
 "ar": "داكن",
-"en": "dark"
+"en": "dark",
+"au": "brot-A1-57-84a7189f.mp3"
 },
 {
 "s": [
@@ -1709,7 +1884,8 @@
 "l": "hell",
 "g": "",
 "ar": "فاتح",
-"en": "light"
+"en": "light",
+"au": "brot-A1-58-f51629bc.mp3"
 },
 {
 "s": [
@@ -1718,7 +1894,8 @@
 "l": "Brötchen",
 "g": "das",
 "ar": "خبز صغير",
-"en": "bread roll"
+"en": "bread roll",
+"au": "brot-A1-59-05f67e6a.mp3"
 }
 ],
 "summary": "Mina kauft Brot. Aber welches? Es gibt so viele!",
@@ -1730,7 +1907,13 @@
 "ex": "Möchten Sie das Brot probieren?"
 },
 "talk": "Was isst du zum Frühstück?",
-"words": 95
+"words": 95,
+"audio": [
+"brot-A1-0-dad290d2.mp3",
+"brot-A1-1-da29b305.mp3",
+"brot-A1-2-3128eb45.mp3",
+"brot-A1-3-2f581285.mp3"
+]
 },
 {
 "key": "brot",
@@ -1795,7 +1978,8 @@
 "l": "einladen",
 "g": "",
 "ar": "مدعو",
-"en": "invited"
+"en": "invited",
+"au": "brot-A2-50-5ba89516.mp3"
 },
 {
 "s": [
@@ -1804,7 +1988,8 @@
 "l": "überrascht",
 "g": "",
 "ar": "متفاجئ",
-"en": "surprised"
+"en": "surprised",
+"au": "brot-A2-51-adef1778.mp3"
 },
 {
 "s": [
@@ -1813,7 +1998,8 @@
 "l": "Abendbrot",
 "g": "das",
 "ar": "عشاء بارد من الخبز",
-"en": "cold evening meal"
+"en": "cold evening meal",
+"au": "brot-A2-52-229f7db2.mp3"
 },
 {
 "s": [
@@ -1822,7 +2008,8 @@
 "l": "Pausenbrot",
 "g": "das",
 "ar": "ساندويتش المدرسة أو العمل",
-"en": "packed sandwich"
+"en": "packed sandwich",
+"au": "brot-A2-53-fa4e5db1.mp3"
 },
 {
 "s": [
@@ -1831,7 +2018,8 @@
 "l": "Gurke",
 "g": "die",
 "ar": "خيار",
-"en": "cucumber"
+"en": "cucumber",
+"au": "brot-A2-54-f1b63896.mp3"
 },
 {
 "s": [
@@ -1840,7 +2028,8 @@
 "l": "mittags",
 "g": "",
 "ar": "وقت الظهر",
-"en": "at noon"
+"en": "at noon",
+"au": "brot-A2-55-718fcb39.mp3"
 },
 {
 "s": [
@@ -1849,7 +2038,8 @@
 "l": "abends",
 "g": "",
 "ar": "مساءً",
-"en": "in the evening"
+"en": "in the evening",
+"au": "brot-A2-56-5597ed41.mp3"
 },
 {
 "s": [
@@ -1858,7 +2048,8 @@
 "l": "zwischendurch",
 "g": "",
 "ar": "بين الوجبات",
-"en": "in between"
+"en": "in between",
+"au": "brot-A2-57-a003327f.mp3"
 },
 {
 "s": [
@@ -1867,7 +2058,8 @@
 "l": "bunt",
 "g": "",
 "ar": "ملوّن",
-"en": "colourful"
+"en": "colourful",
+"au": "brot-A2-58-cdf56c71.mp3"
 },
 {
 "s": [
@@ -1876,7 +2068,8 @@
 "l": "Teller",
 "g": "der",
 "ar": "طبق",
-"en": "plate"
+"en": "plate",
+"au": "brot-A2-59-ac361143.mp3"
 }
 ],
 "summary": "In Deutschland heißt eine ganze Mahlzeit „Brot“. Was steckt dahinter?",
@@ -1888,7 +2081,14 @@
 "ex": "Als Samira eingeladen war, wartete sie auf warmes Essen."
 },
 "talk": "Was isst man bei dir abends? Beschreib euren Tisch.",
-"words": 128
+"words": 128,
+"audio": [
+"brot-A2-0-671a6f83.mp3",
+"brot-A2-1-b83b173f.mp3",
+"brot-A2-2-3b9a5f11.mp3",
+"brot-A2-3-fc1a2c21.mp3",
+"brot-A2-4-68df5c0c.mp3"
+]
 },
 {
 "key": "brot",
@@ -1953,7 +2153,8 @@
 "l": "Backstube",
 "g": "die",
 "ar": "غرفة الخَبز",
-"en": "bakehouse"
+"en": "bakehouse",
+"au": "brot-B1-50-84890dd2.mp3"
 },
 {
 "s": [
@@ -1962,7 +2163,8 @@
 "l": "übernehmen",
 "g": "",
 "ar": "تولّى إدارة",
-"en": "taken over"
+"en": "taken over",
+"au": "brot-B1-51-a95052ad.mp3"
 },
 {
 "s": [
@@ -1971,7 +2173,8 @@
 "l": "abraten von",
 "g": "",
 "ar": "نصحوه بألّا يفعل",
-"en": "advised against"
+"en": "advised against",
+"au": "brot-B1-52-df72def8.mp3"
 },
 {
 "s": [
@@ -1980,7 +2183,8 @@
 "l": "Sauerteig",
 "g": "der",
 "ar": "خميرة طبيعية",
-"en": "sourdough"
+"en": "sourdough",
+"au": "brot-B1-53-7a10f001.mp3"
 },
 {
 "s": [
@@ -1989,7 +2193,8 @@
 "l": "bestehen aus",
 "g": "",
 "ar": "يتكوّن من",
-"en": "to consist of"
+"en": "to consist of",
+"au": "brot-B1-54-314473e9.mp3"
 },
 {
 "s": [
@@ -1998,7 +2203,8 @@
 "l": "regelmäßig",
 "g": "",
 "ar": "بانتظام",
-"en": "regularly"
+"en": "regularly",
+"au": "brot-B1-55-dc3a8fca.mp3"
 },
 {
 "s": [
@@ -2007,7 +2213,8 @@
 "l": "Geschmack",
 "g": "der",
 "ar": "طعم",
-"en": "taste"
+"en": "taste",
+"au": "brot-B1-56-0444de59.mp3"
 },
 {
 "s": [
@@ -2016,7 +2223,8 @@
 "l": "vertragen",
 "g": "",
 "ar": "يتحمّله الجسم",
-"en": "to tolerate (food)"
+"en": "to tolerate (food)",
+"au": "brot-B1-57-110d6b9d.mp3"
 },
 {
 "s": [
@@ -2025,7 +2233,8 @@
 "l": "Zusatzstoff",
 "g": "der",
 "ar": "مادة مضافة",
-"en": "additive"
+"en": "additive",
+"au": "brot-B1-58-3a741d8f.mp3"
 },
 {
 "s": [
@@ -2034,7 +2243,8 @@
 "l": "wegwerfen",
 "g": "",
 "ar": "رُمي",
-"en": "thrown away"
+"en": "thrown away",
+"au": "brot-B1-59-09ebd663.mp3"
 }
 ],
 "summary": "Bäcker Jonas steht um zwei Uhr auf und hat trotzdem keinen Stress. Sein Geheimnis ist ein Glas im Kühlschrank.",
@@ -2046,7 +2256,14 @@
 "ex": "Der Teig besteht nur aus Mehl und Wasser."
 },
 "talk": "Bezahlst du für gutes Essen gern mehr? Erkläre deine Meinung.",
-"words": 178
+"words": 178,
+"audio": [
+"brot-B1-0-8ebb359a.mp3",
+"brot-B1-1-39ccb333.mp3",
+"brot-B1-2-74ef9374.mp3",
+"brot-B1-3-34249520.mp3",
+"brot-B1-4-4405ed5b.mp3"
+]
 },
 {
 "key": "brot",
@@ -2111,7 +2328,8 @@
 "l": "verzeichnen",
 "g": "",
 "ar": "مسجَّل",
-"en": "listed"
+"en": "listed",
+"au": "brot-B2-50-6d3837f3.mp3"
 },
 {
 "s": [
@@ -2120,7 +2338,8 @@
 "l": "Vielfalt",
 "g": "die",
 "ar": "تنوّع",
-"en": "variety"
+"en": "variety",
+"au": "brot-B2-51-deca5c28.mp3"
 },
 {
 "s": [
@@ -2130,7 +2349,8 @@
 "l": "Getreide",
 "g": "das",
 "ar": "حبوب",
-"en": "grain"
+"en": "grain",
+"au": "brot-B2-52-04e77aaa.mp3"
 },
 {
 "s": [
@@ -2139,7 +2359,8 @@
 "l": "aufnehmen",
 "g": "",
 "ar": "أُدرج",
-"en": "included"
+"en": "included",
+"au": "brot-B2-53-7729a78d.mp3"
 },
 {
 "s": [
@@ -2149,7 +2370,8 @@
 "l": "Kulturerbe",
 "g": "das",
 "ar": "تراث ثقافي",
-"en": "cultural heritage"
+"en": "cultural heritage",
+"au": "brot-B2-54-42c0d3c3.mp3"
 },
 {
 "s": [
@@ -2158,7 +2380,8 @@
 "l": "verstärken",
 "g": "",
 "ar": "يقوّي",
-"en": "to reinforce"
+"en": "to reinforce",
+"au": "brot-B2-55-55951092.mp3"
 },
 {
 "s": [
@@ -2167,7 +2390,8 @@
 "l": "Nachfolger",
 "g": "der",
 "ar": "خليفة في العمل",
-"en": "successor"
+"en": "successor",
+"au": "brot-B2-56-865e0a54.mp3"
 },
 {
 "s": [
@@ -2176,7 +2400,8 @@
 "l": "Anlass",
 "g": "der",
 "ar": "مناسبة، سبب",
-"en": "occasion"
+"en": "occasion",
+"au": "brot-B2-57-ce7cfb2c.mp3"
 },
 {
 "s": [
@@ -2185,7 +2410,8 @@
 "l": "nachvollziehbar",
 "g": "",
 "ar": "يمكن تتبّعه",
-"en": "traceable"
+"en": "traceable",
+"au": "brot-B2-58-d1efcc60.mp3"
 },
 {
 "s": [
@@ -2194,7 +2420,8 @@
 "l": "Ladentheke",
 "g": "die",
 "ar": "طاولة البيع",
-"en": "shop counter"
+"en": "shop counter",
+"au": "brot-B2-59-c4b472c3.mp3"
 }
 ],
 "summary": "Die deutsche Brotkultur gehört zum immateriellen Kulturerbe. Gleichzeitig verschwindet eine Bäckerei nach der anderen.",
@@ -2206,7 +2433,14 @@
 "ex": "im Register des Deutschen Brotinstituts, die Zahl der Bäckereien"
 },
 "talk": "Welches Lebensmittel gehört zur Kultur deines Landes? Ist es in Gefahr?",
-"words": 195
+"words": 195,
+"audio": [
+"brot-B2-0-f25022fc.mp3",
+"brot-B2-1-8d8708e4.mp3",
+"brot-B2-2-a7bc8093.mp3",
+"brot-B2-3-92963c3d.mp3",
+"brot-B2-4-738c75e1.mp3"
+]
 },
 {
 "key": "brot",
@@ -2271,7 +2505,8 @@
 "l": "Achselzucken",
 "g": "das",
 "ar": "هزّ الكتفين (لامبالاة)",
-"en": "shrug"
+"en": "shrug",
+"au": "brot-C1-50-48d5332a.mp3"
 },
 {
 "s": [
@@ -2280,7 +2515,8 @@
 "l": "Zögern",
 "g": "das",
 "ar": "تردّد",
-"en": "hesitation"
+"en": "hesitation",
+"au": "brot-C1-51-8b96e84b.mp3"
 },
 {
 "s": [
@@ -2289,7 +2525,8 @@
 "l": "Kruste",
 "g": "die",
 "ar": "قشرة الخبز",
-"en": "crust"
+"en": "crust",
+"au": "brot-C1-52-8b00870b.mp3"
 },
 {
 "s": [
@@ -2298,7 +2535,8 @@
 "l": "Fladen",
 "g": "der",
 "ar": "رغيف مسطّح",
-"en": "flatbread"
+"en": "flatbread",
+"au": "brot-C1-53-c79181e5.mp3"
 },
 {
 "s": [
@@ -2307,7 +2545,8 @@
 "l": "Sehnsucht",
 "g": "die",
 "ar": "شوق",
-"en": "longing"
+"en": "longing",
+"au": "brot-C1-54-79ebe34f.mp3"
 },
 {
 "s": [
@@ -2316,7 +2555,8 @@
 "l": "Unmittelbarkeit",
 "g": "die",
 "ar": "مباشرة وفورية",
-"en": "immediacy"
+"en": "immediacy",
+"au": "brot-C1-55-413abc9a.mp3"
 },
 {
 "s": [
@@ -2325,7 +2565,8 @@
 "l": "Halt",
 "g": "der",
 "ar": "سند وثبات",
-"en": "support"
+"en": "support",
+"au": "brot-C1-56-dc7f9656.mp3"
 },
 {
 "s": [
@@ -2334,7 +2575,8 @@
 "l": "trügen",
 "g": "",
 "ar": "يخدع",
-"en": "to deceive"
+"en": "to deceive",
+"au": "brot-C1-57-2c2e4732.mp3"
 },
 {
 "s": [
@@ -2343,7 +2585,8 @@
 "l": "vermeintlich",
 "g": "",
 "ar": "المزعوم",
-"en": "supposed"
+"en": "supposed",
+"au": "brot-C1-58-d2201040.mp3"
 },
 {
 "s": [
@@ -2352,7 +2595,8 @@
 "l": "tröstlich",
 "g": "",
 "ar": "مواسٍ",
-"en": "comforting"
+"en": "comforting",
+"au": "brot-C1-59-98407c99.mp3"
 },
 {
 "s": [
@@ -2361,7 +2605,8 @@
 "l": "einträchtig",
 "g": "",
 "ar": "في وئام",
-"en": "in harmony"
+"en": "in harmony",
+"au": "brot-C1-60-3486bdb3.mp3"
 }
 ],
 "summary": "Wer auswandert, vermisst selten Denkmäler. Meistens ist es das Brot.",
@@ -2373,7 +2618,14 @@
 "ex": "Das Gewöhnliche ist es, was zuerst wegbricht."
 },
 "talk": "Welcher Geschmack bedeutet für dich Zuhause? Beschreibe ihn so genau wie möglich.",
-"words": 235
+"words": 235,
+"audio": [
+"brot-C1-0-23620c22.mp3",
+"brot-C1-1-298f3249.mp3",
+"brot-C1-2-d1c0bcfd.mp3",
+"brot-C1-3-c03c66e1.mp3",
+"brot-C1-4-875274b9.mp3"
+]
 },
 {
 "key": "sonntag",
@@ -2437,7 +2689,8 @@
 "l": "Kühlschrank",
 "g": "der",
 "ar": "ثلاجة",
-"en": "fridge"
+"en": "fridge",
+"au": "sonntag-A1-50-5ff9edd1.mp3"
 },
 {
 "s": [
@@ -2446,7 +2699,8 @@
 "l": "leer",
 "g": "",
 "ar": "فارغ",
-"en": "empty"
+"en": "empty",
+"au": "sonntag-A1-51-2bdde9db.mp3"
 },
 {
 "s": [
@@ -2455,7 +2709,8 @@
 "l": "Geschäft",
 "g": "das",
 "ar": "محل",
-"en": "shop"
+"en": "shop",
+"au": "sonntag-A1-52-2cb0fb78.mp3"
 },
 {
 "s": [
@@ -2464,7 +2719,8 @@
 "l": "geschlossen",
 "g": "",
 "ar": "مغلق",
-"en": "closed"
+"en": "closed",
+"au": "sonntag-A1-53-456b58fc.mp3"
 },
 {
 "s": [
@@ -2473,7 +2729,8 @@
 "l": "offen",
 "g": "",
 "ar": "مفتوح",
-"en": "open"
+"en": "open",
+"au": "sonntag-A1-54-b1c260d8.mp3"
 },
 {
 "s": [
@@ -2482,7 +2739,8 @@
 "l": "Laden",
 "g": "der",
 "ar": "دكان",
-"en": "shop"
+"en": "shop",
+"au": "sonntag-A1-55-ac159e82.mp3"
 },
 {
 "s": [
@@ -2491,7 +2749,8 @@
 "l": "Nachbar",
 "g": "der",
 "ar": "جار",
-"en": "neighbour"
+"en": "neighbour",
+"au": "sonntag-A1-56-3b7efa8b.mp3"
 },
 {
 "s": [
@@ -2500,7 +2759,8 @@
 "l": "sich freuen",
 "g": "",
 "ar": "يفرح",
-"en": "to be happy"
+"en": "to be happy",
+"au": "sonntag-A1-57-7e201453.mp3"
 }
 ],
 "summary": "Karim möchte am Sonntag einkaufen. Das ist ein Problem.",
@@ -2512,7 +2772,13 @@
 "ex": "Es gibt Nudeln. Es gibt einen Laden am Bahnhof."
 },
 "talk": "Was machst du am Wochenende?",
-"words": 95
+"words": 95,
+"audio": [
+"sonntag-A1-0-b8a22fbb.mp3",
+"sonntag-A1-1-c873992e.mp3",
+"sonntag-A1-2-3d6b5130.mp3",
+"sonntag-A1-3-2c7636e5.mp3"
+]
 },
 {
 "key": "sonntag",
@@ -2577,7 +2843,8 @@
 "l": "Regal",
 "g": "das",
 "ar": "رف",
-"en": "shelf"
+"en": "shelf",
+"au": "sonntag-A2-50-537de107.mp3"
 },
 {
 "s": [
@@ -2586,7 +2853,8 @@
 "l": "bohren",
 "g": "",
 "ar": "يثقب بالدريل",
-"en": "to drill"
+"en": "to drill",
+"au": "sonntag-A2-51-eeb87dda.mp3"
 },
 {
 "s": [
@@ -2595,7 +2863,8 @@
 "l": "klingeln",
 "g": "",
 "ar": "رنّ (الجرس)",
-"en": "to ring"
+"en": "to ring",
+"au": "sonntag-A2-52-9cad4b39.mp3"
 },
 {
 "s": [
@@ -2604,7 +2873,8 @@
 "l": "Ruhetag",
 "g": "der",
 "ar": "يوم راحة",
-"en": "day of rest"
+"en": "day of rest",
+"au": "sonntag-A2-53-cdef6a54.mp3"
 },
 {
 "s": [
@@ -2613,7 +2883,8 @@
 "l": "Gesetz",
 "g": "das",
 "ar": "قانون",
-"en": "law"
+"en": "law",
+"au": "sonntag-A2-54-34ef8229.mp3"
 },
 {
 "s": [
@@ -2622,7 +2893,8 @@
 "l": "erlaubt",
 "g": "",
 "ar": "مسموح",
-"en": "allowed"
+"en": "allowed",
+"au": "sonntag-A2-55-b3e56682.mp3"
 },
 {
 "s": [
@@ -2631,7 +2903,8 @@
 "l": "Rasen",
 "g": "der",
 "ar": "عشب الحديقة",
-"en": "lawn"
+"en": "lawn",
+"au": "sonntag-A2-56-ddb42fbd.mp3"
 },
 {
 "s": [
@@ -2640,7 +2913,8 @@
 "l": "mähen",
 "g": "",
 "ar": "يقصّ العشب",
-"en": "to mow"
+"en": "to mow",
+"au": "sonntag-A2-57-273a8819.mp3"
 },
 {
 "s": [
@@ -2649,7 +2923,8 @@
 "l": "Notdienst",
 "g": "der",
 "ar": "خدمة طوارئ",
-"en": "emergency service"
+"en": "emergency service",
+"au": "sonntag-A2-58-4152559a.mp3"
 },
 {
 "s": [
@@ -2658,7 +2933,8 @@
 "l": "langweilig",
 "g": "",
 "ar": "ممل",
-"en": "boring"
+"en": "boring",
+"au": "sonntag-A2-59-a1a1a723.mp3"
 }
 ],
 "summary": "Keine Bohrmaschine, kein Einkauf: Was am Sonntag nicht geht – und was besonders gut geht.",
@@ -2670,7 +2946,14 @@
 "ex": "Man darf am Sonntag nicht bohren."
 },
 "talk": "Welcher Tag ist in deinem Land ein Ruhetag? Was macht ihr dann?",
-"words": 138
+"words": 138,
+"audio": [
+"sonntag-A2-0-9a69bbca.mp3",
+"sonntag-A2-1-17429a89.mp3",
+"sonntag-A2-2-fd07bd3f.mp3",
+"sonntag-A2-3-04306262.mp3",
+"sonntag-A2-4-d5b3850f.mp3"
+]
 },
 {
 "key": "sonntag",
@@ -2735,7 +3018,8 @@
 "l": "Ausnahme",
 "g": "die",
 "ar": "استثناء",
-"en": "exception"
+"en": "exception",
+"au": "sonntag-B1-50-ff548017.mp3"
 },
 {
 "s": [
@@ -2744,7 +3028,8 @@
 "l": "zeitgemäß",
 "g": "",
 "ar": "مناسب للعصر",
-"en": "up to date"
+"en": "up to date",
+"au": "sonntag-B1-51-6c09f24e.mp3"
 },
 {
 "s": [
@@ -2753,7 +3038,8 @@
 "l": "einzig",
 "g": "",
 "ar": "الوحيد",
-"en": "only"
+"en": "only",
+"au": "sonntag-B1-52-8b1cd682.mp3"
 },
 {
 "s": [
@@ -2762,7 +3048,8 @@
 "l": "nützen",
 "g": "",
 "ar": "يفيد",
-"en": "to be of use"
+"en": "to be of use",
+"au": "sonntag-B1-53-b5892107.mp3"
 },
 {
 "s": [
@@ -2771,7 +3058,8 @@
 "l": "Schichtdienst",
 "g": "der",
 "ar": "عمل بنظام الورديات",
-"en": "shift work"
+"en": "shift work",
+"au": "sonntag-B1-54-a879bbbf.mp3"
 },
 {
 "s": [
@@ -2780,7 +3068,8 @@
 "l": "überfüllt",
 "g": "",
 "ar": "مزدحم جدًا",
-"en": "overcrowded"
+"en": "overcrowded",
+"au": "sonntag-B1-55-a3b5649f.mp3"
 },
 {
 "s": [
@@ -2789,7 +3078,8 @@
 "l": "entscheiden",
 "g": "",
 "ar": "يقرّر",
-"en": "to decide"
+"en": "to decide",
+"au": "sonntag-B1-56-727386b3.mp3"
 },
 {
 "s": [
@@ -2798,7 +3088,8 @@
 "l": "Kompromiss",
 "g": "der",
 "ar": "حل وسط",
-"en": "compromise"
+"en": "compromise",
+"au": "sonntag-B1-57-1be2a108.mp3"
 },
 {
 "s": [
@@ -2807,7 +3098,8 @@
 "l": "Personal",
 "g": "das",
 "ar": "موظفون",
-"en": "staff"
+"en": "staff",
+"au": "sonntag-B1-58-5c1694fc.mp3"
 },
 {
 "s": [
@@ -2816,7 +3108,8 @@
 "l": "streiten",
 "g": "",
 "ar": "يتجادلون",
-"en": "to argue"
+"en": "to argue",
+"au": "sonntag-B1-59-2e86863a.mp3"
 }
 ],
 "summary": "Zwei Menschen, zwei Meinungen: eine Verkäuferin und ein Vater von drei Kindern.",
@@ -2828,7 +3121,14 @@
 "ex": "der einzige Tag, an dem meine ganze Familie frei hat"
 },
 "talk": "Wer hat recht, Petra oder Tarek? Schreib deine Meinung mit zwei Argumenten.",
-"words": 186
+"words": 186,
+"audio": [
+"sonntag-B1-0-38cbc3d1.mp3",
+"sonntag-B1-1-62b66457.mp3",
+"sonntag-B1-2-4c7de5b8.mp3",
+"sonntag-B1-3-e3a6ca0e.mp3",
+"sonntag-B1-4-03d4e318.mp3"
+]
 },
 {
 "key": "sonntag",
@@ -2893,7 +3193,8 @@
 "l": "Verfassung",
 "g": "die",
 "ar": "دستور",
-"en": "constitution"
+"en": "constitution",
+"au": "sonntag-B2-50-1a1c3b5f.mp3"
 },
 {
 "s": [
@@ -2902,7 +3203,8 @@
 "l": "Grundgesetz",
 "g": "das",
 "ar": "الدستور الألماني",
-"en": "Basic Law"
+"en": "Basic Law",
+"au": "sonntag-B2-51-b01f82c3.mp3"
 },
 {
 "s": [
@@ -2911,7 +3213,8 @@
 "l": "spürbar",
 "g": "",
 "ar": "محسوس",
-"en": "noticeable"
+"en": "noticeable",
+"au": "sonntag-B2-52-fb6337be.mp3"
 },
 {
 "s": [
@@ -2920,7 +3223,8 @@
 "l": "überholt",
 "g": "",
 "ar": "قديم، تجاوزه الزمن",
-"en": "outdated"
+"en": "outdated",
+"au": "sonntag-B2-53-b2d753d3.mp3"
 },
 {
 "s": [
@@ -2929,7 +3233,8 @@
 "l": "Einzelhandel",
 "g": "der",
 "ar": "تجارة التجزئة",
-"en": "retail"
+"en": "retail",
+"au": "sonntag-B2-54-faccffc7.mp3"
 },
 {
 "s": [
@@ -2938,7 +3243,8 @@
 "l": "Befürworter",
 "g": "der",
 "ar": "مؤيّد",
-"en": "supporter"
+"en": "supporter",
+"au": "sonntag-B2-55-c189ecf1.mp3"
 },
 {
 "s": [
@@ -2947,7 +3253,8 @@
 "l": "Gleichzeitigkeit",
 "g": "die",
 "ar": "حدوث في الوقت نفسه",
-"en": "simultaneity"
+"en": "simultaneity",
+"au": "sonntag-B2-56-b45b6003.mp3"
 },
 {
 "s": [
@@ -2956,7 +3263,8 @@
 "l": "Gemeingut",
 "g": "das",
 "ar": "ملك مشترك للجميع",
-"en": "common good"
+"en": "common good",
+"au": "sonntag-B2-57-88b70613.mp3"
 },
 {
 "s": [
@@ -2965,7 +3273,8 @@
 "l": "Zumutung",
 "g": "die",
 "ar": "أمر لا يُحتمل",
-"en": "imposition"
+"en": "imposition",
+"au": "sonntag-B2-58-217ebbb0.mp3"
 },
 {
 "s": [
@@ -2974,7 +3283,8 @@
 "l": "hergeben",
 "g": "",
 "ar": "يتخلّى عن",
-"en": "to give up"
+"en": "to give up",
+"au": "sonntag-B2-59-7ca1b3a0.mp3"
 }
 ],
 "summary": "Freie Tage gibt es viele. Gemeinsam freie Tage sind etwas anderes.",
@@ -2986,7 +3296,14 @@
 "ex": "Man kann weder mit der Mannschaft spielen noch die Großeltern besuchen."
 },
 "talk": "Wie wichtig ist dir ein Tag, an dem alle frei haben? Begründe.",
-"words": 187
+"words": 187,
+"audio": [
+"sonntag-B2-0-16b45b98.mp3",
+"sonntag-B2-1-03f65609.mp3",
+"sonntag-B2-2-d034d9c1.mp3",
+"sonntag-B2-3-079b1af1.mp3",
+"sonntag-B2-4-077f7847.mp3"
+]
 },
 {
 "key": "sonntag",
@@ -3051,7 +3368,8 @@
 "l": "unerträglich",
 "g": "",
 "ar": "لا يُحتمل",
-"en": "unbearable"
+"en": "unbearable",
+"au": "sonntag-C1-50-a6f86c6b.mp3"
 },
 {
 "s": [
@@ -3060,7 +3378,8 @@
 "l": "klagen",
 "g": "",
 "ar": "اشتكوا",
-"en": "to complain"
+"en": "to complain",
+"au": "sonntag-C1-51-70002832.mp3"
 },
 {
 "s": [
@@ -3069,7 +3388,8 @@
 "l": "nahelegen",
 "g": "",
 "ar": "يشير إلى",
-"en": "to suggest"
+"en": "to suggest",
+"au": "sonntag-C1-52-1bed12bd.mp3"
 },
 {
 "s": [
@@ -3078,7 +3398,8 @@
 "l": "reizarm",
 "g": "",
 "ar": "قليل المثيرات",
-"en": "low in stimuli"
+"en": "low in stimuli",
+"au": "sonntag-C1-53-16bf64cb.mp3"
 },
 {
 "s": [
@@ -3087,7 +3408,8 @@
 "l": "verknüpfen",
 "g": "",
 "ar": "يربط",
-"en": "to link"
+"en": "to link",
+"au": "sonntag-C1-54-b53522d3.mp3"
 },
 {
 "s": [
@@ -3096,7 +3418,8 @@
 "l": "entlegen",
 "g": "",
 "ar": "بعيد",
-"en": "remote"
+"en": "remote",
+"au": "sonntag-C1-55-631dd926.mp3"
 },
 {
 "s": [
@@ -3105,7 +3428,8 @@
 "l": "unablässig",
 "g": "",
 "ar": "بلا انقطاع",
-"en": "incessantly"
+"en": "incessantly",
+"au": "sonntag-C1-56-9d0fc01c.mp3"
 },
 {
 "s": [
@@ -3114,7 +3438,8 @@
 "l": "berauben",
 "g": "",
 "ar": "يحرم من",
-"en": "to rob of"
+"en": "to rob of",
+"au": "sonntag-C1-57-07cd011a.mp3"
 },
 {
 "s": [
@@ -3123,7 +3448,8 @@
 "l": "Unbehagen",
 "g": "das",
 "ar": "شعور بعدم الراحة",
-"en": "unease"
+"en": "unease",
+"au": "sonntag-C1-58-720a55dc.mp3"
 },
 {
 "s": [
@@ -3132,7 +3458,8 @@
 "l": "verklären",
 "g": "",
 "ar": "يُجمّل الواقع",
-"en": "to romanticise"
+"en": "to romanticise",
+"au": "sonntag-C1-59-59ed1697.mp3"
 },
 {
 "s": [
@@ -3141,7 +3468,8 @@
 "l": "Hohn",
 "g": "der",
 "ar": "سخرية",
-"en": "mockery"
+"en": "mockery",
+"au": "sonntag-C1-60-8a7821a5.mp3"
 },
 {
 "s": [
@@ -3150,7 +3478,8 @@
 "l": "verteidigen",
 "g": "",
 "ar": "يدافع عن",
-"en": "to defend"
+"en": "to defend",
+"au": "sonntag-C1-61-2eb8112b.mp3"
 }
 ],
 "summary": "Ein Nachmittag ohne Programm gilt als verlorene Zeit. Was, wenn das Gegenteil zutrifft?",
@@ -3162,7 +3491,14 @@
 "ex": "Man hüte sich davor, die Leere zu verklären."
 },
 "talk": "Wann hattest du zuletzt eine Stunde ohne Plan und ohne Telefon? Was ist passiert?",
-"words": 245
+"words": 245,
+"audio": [
+"sonntag-C1-0-5ab6775f.mp3",
+"sonntag-C1-1-4e1c77d2.mp3",
+"sonntag-C1-2-a7994afb.mp3",
+"sonntag-C1-3-4310bf49.mp3",
+"sonntag-C1-4-d3ef6136.mp3"
+]
 },
 {
 "key": "schlaf",
@@ -3226,7 +3562,8 @@
 "l": "Mitternacht",
 "g": "die",
 "ar": "منتصف الليل",
-"en": "midnight"
+"en": "midnight",
+"au": "schlaf-A1-50-eede8705.mp3"
 },
 {
 "s": [
@@ -3235,7 +3572,8 @@
 "l": "weg",
 "g": "",
 "ar": "ذهب، اختفى",
-"en": "gone"
+"en": "gone",
+"au": "schlaf-A1-51-7d3aec0f.mp3"
 },
 {
 "s": [
@@ -3244,7 +3582,8 @@
 "l": "traurig",
 "g": "",
 "ar": "حزين",
-"en": "sad"
+"en": "sad",
+"au": "schlaf-A1-52-f745355a.mp3"
 },
 {
 "s": [
@@ -3253,7 +3592,8 @@
 "l": "wenig",
 "g": "",
 "ar": "قليل",
-"en": "little"
+"en": "little",
+"au": "schlaf-A1-53-308ee54b.mp3"
 },
 {
 "s": [
@@ -3262,7 +3602,8 @@
 "l": "Schlaf",
 "g": "der",
 "ar": "النوم",
-"en": "sleep"
+"en": "sleep",
+"au": "schlaf-A1-54-a773c0fd.mp3"
 },
 {
 "s": [
@@ -3271,7 +3612,8 @@
 "l": "Kopf",
 "g": "der",
 "ar": "رأس",
-"en": "head"
+"en": "head",
+"au": "schlaf-A1-55-980a0c60.mp3"
 },
 {
 "s": [
@@ -3281,7 +3623,8 @@
 "l": "ausmachen",
 "g": "",
 "ar": "أطفئ",
-"en": "to switch off"
+"en": "to switch off",
+"au": "schlaf-A1-56-9cc9519e.mp3"
 },
 {
 "s": [
@@ -3290,7 +3633,8 @@
 "l": "Heft",
 "g": "das",
 "ar": "كراسة",
-"en": "notebook"
+"en": "notebook",
+"au": "schlaf-A1-57-d92e98ec.mp3"
 },
 {
 "s": [
@@ -3300,7 +3644,8 @@
 "l": "schlafen",
 "g": "",
 "ar": "ينام",
-"en": "to sleep"
+"en": "to sleep",
+"au": "schlaf-A1-58-7864431d.mp3"
 }
 ],
 "summary": "Sara lernt am Abend zehn Wörter. Am Morgen kennt sie alle.",
@@ -3312,7 +3657,13 @@
 "ex": "Lern zehn Wörter! Geh ins Bett! Mach das Handy aus!"
 },
 "talk": "Wann gehst du ins Bett? Wann stehst du auf?",
-"words": 94
+"words": 94,
+"audio": [
+"schlaf-A1-0-4ba2d844.mp3",
+"schlaf-A1-1-647b3371.mp3",
+"schlaf-A1-2-ea01a63c.mp3",
+"schlaf-A1-3-866eed85.mp3"
+]
 },
 {
 "key": "schlaf",
@@ -3377,7 +3728,8 @@
 "l": "Gehirn",
 "g": "das",
 "ar": "الدماغ",
-"en": "brain"
+"en": "brain",
+"au": "schlaf-A2-50-cf7a3fb6.mp3"
 },
 {
 "s": [
@@ -3386,7 +3738,8 @@
 "l": "sortieren",
 "g": "",
 "ar": "يرتّب",
-"en": "to sort"
+"en": "to sort",
+"au": "schlaf-A2-51-19ef34d3.mp3"
 },
 {
 "s": [
@@ -3395,7 +3748,8 @@
 "l": "sich konzentrieren",
 "g": "",
 "ar": "يركّز",
-"en": "to concentrate"
+"en": "to concentrate",
+"au": "schlaf-A2-52-b990c7e5.mp3"
 },
 {
 "s": [
@@ -3404,7 +3758,8 @@
 "l": "vergessen",
 "g": "",
 "ar": "ينسى",
-"en": "to forget"
+"en": "to forget",
+"au": "schlaf-A2-53-fe85e402.mp3"
 },
 {
 "s": [
@@ -3413,7 +3768,8 @@
 "l": "ungefähr",
 "g": "",
 "ar": "تقريبًا",
-"en": "approximately"
+"en": "approximately",
+"au": "schlaf-A2-54-054fbd9b.mp3"
 },
 {
 "s": [
@@ -3422,7 +3778,8 @@
 "l": "stark",
 "g": "",
 "ar": "قوي",
-"en": "strong"
+"en": "strong",
+"au": "schlaf-A2-55-c4afcf4e.mp3"
 },
 {
 "s": [
@@ -3431,7 +3788,8 @@
 "l": "wiederholen",
 "g": "",
 "ar": "راجِع",
-"en": "to revise"
+"en": "to revise",
+"au": "schlaf-A2-56-3e8a6874.mp3"
 },
 {
 "s": [
@@ -3440,7 +3798,8 @@
 "l": "schwierig",
 "g": "",
 "ar": "صعب",
-"en": "difficult"
+"en": "difficult",
+"au": "schlaf-A2-57-31367c96.mp3"
 },
 {
 "s": [
@@ -3449,7 +3808,8 @@
 "l": "Wecker",
 "g": "der",
 "ar": "منبّه",
-"en": "alarm clock"
+"en": "alarm clock",
+"au": "schlaf-A2-58-8f59cb57.mp3"
 },
 {
 "s": [
@@ -3458,7 +3818,8 @@
 "l": "genug",
 "g": "",
 "ar": "كافٍ",
-"en": "enough"
+"en": "enough",
+"au": "schlaf-A2-59-ded15477.mp3"
 }
 ],
 "summary": "Dein Gehirn lernt auch nachts. So hilfst du ihm.",
@@ -3470,7 +3831,14 @@
 "ex": "nicht länger als zwanzig Minuten"
 },
 "talk": "Welchen Tipp machst du schon? Welchen willst du ausprobieren?",
-"words": 129
+"words": 129,
+"audio": [
+"schlaf-A2-0-67eb299d.mp3",
+"schlaf-A2-1-c600798d.mp3",
+"schlaf-A2-2-177793f1.mp3",
+"schlaf-A2-3-f79cbc16.mp3",
+"schlaf-A2-4-540d5e21.mp3"
+]
 },
 {
 "key": "schlaf",
@@ -3535,7 +3903,8 @@
 "l": "Kissen",
 "g": "das",
 "ar": "وسادة",
-"en": "pillow"
+"en": "pillow",
+"au": "schlaf-B1-50-b4c38fcc.mp3"
 },
 {
 "s": [
@@ -3544,7 +3913,8 @@
 "l": "Aufnahme",
 "g": "die",
 "ar": "تسجيل",
-"en": "recording"
+"en": "recording",
+"au": "schlaf-B1-51-10545fbf.mp3"
 },
 {
 "s": [
@@ -3553,7 +3923,8 @@
 "l": "versprechen",
 "g": "",
 "ar": "يَعِد",
-"en": "to promise"
+"en": "to promise",
+"au": "schlaf-B1-52-f991ce28.mp3"
 },
 {
 "s": [
@@ -3562,7 +3933,8 @@
 "l": "Versuchsperson",
 "g": "die",
 "ar": "مشارك في تجربة",
-"en": "test subject"
+"en": "test subject",
+"au": "schlaf-B1-53-10564412.mp3"
 },
 {
 "s": [
@@ -3571,7 +3943,8 @@
 "l": "wach",
 "g": "",
 "ar": "مستيقظ",
-"en": "awake"
+"en": "awake",
+"au": "schlaf-B1-54-5f0aee9b.mp3"
 },
 {
 "s": [
@@ -3580,7 +3953,8 @@
 "l": "deutlich",
 "g": "",
 "ar": "بشكل واضح",
-"en": "clearly"
+"en": "clearly",
+"au": "schlaf-B1-55-84710729.mp3"
 },
 {
 "s": [
@@ -3589,7 +3963,8 @@
 "l": "speichern",
 "g": "",
 "ar": "يخزّن",
-"en": "to store"
+"en": "to store",
+"au": "schlaf-B1-56-bb03caac.mp3"
 },
 {
 "s": [
@@ -3598,7 +3973,8 @@
 "l": "sich lohnen",
 "g": "",
 "ar": "يستحق العناء",
-"en": "to be worth it"
+"en": "to be worth it",
+"au": "schlaf-B1-57-ceb39434.mp3"
 },
 {
 "s": [
@@ -3607,7 +3983,8 @@
 "l": "verteilen",
 "g": "",
 "ar": "يوزّع",
-"en": "to spread"
+"en": "to spread",
+"au": "schlaf-B1-58-fcbb4ba0.mp3"
 },
 {
 "s": [
@@ -3616,7 +3993,8 @@
 "l": "Wunder",
 "g": "das",
 "ar": "معجزة",
-"en": "miracle"
+"en": "miracle",
+"au": "schlaf-B1-59-46313abb.mp3"
 }
 ],
 "summary": "Ein Hörbuch unter dem Kissen macht niemanden zum Muttersprachler. Trotzdem passiert nachts Erstaunliches.",
@@ -3628,7 +4006,14 @@
 "ex": "Es ist ein Fehler, vor einer Prüfung durchzulernen."
 },
 "talk": "Wie lernst du vor einer Prüfung? Was würdest du nach diesem Text ändern?",
-"words": 181
+"words": 181,
+"audio": [
+"schlaf-B1-0-d31b310a.mp3",
+"schlaf-B1-1-5797d87d.mp3",
+"schlaf-B1-2-e0802f60.mp3",
+"schlaf-B1-3-22cd1a79.mp3",
+"schlaf-B1-4-33871ad1.mp3"
+]
 },
 {
 "key": "schlaf",
@@ -3693,7 +4078,8 @@
 "l": "strahlend",
 "g": "",
 "ar": "مشرق",
-"en": "beaming"
+"en": "beaming",
+"au": "schlaf-B2-50-05a309ab.mp3"
 },
 {
 "s": [
@@ -3703,7 +4089,8 @@
 "l": "verschieben",
 "g": "",
 "ar": "يؤجّل، يزيح",
-"en": "to shift"
+"en": "to shift",
+"au": "schlaf-B2-51-7d7059f1.mp3"
 },
 {
 "s": [
@@ -3712,7 +4099,8 @@
 "l": "ausschütten",
 "g": "",
 "ar": "يُفرَز",
-"en": "released"
+"en": "released",
+"au": "schlaf-B2-52-9f3eb3ae.mp3"
 },
 {
 "s": [
@@ -3721,7 +4109,8 @@
 "l": "Schlafmangel",
 "g": "der",
 "ar": "نقص النوم",
-"en": "lack of sleep"
+"en": "lack of sleep",
+"au": "schlaf-B2-53-52d38c64.mp3"
 },
 {
 "s": [
@@ -3730,7 +4119,8 @@
 "l": "ausgleichen",
 "g": "",
 "ar": "يعوّض",
-"en": "to compensate"
+"en": "to compensate",
+"au": "schlaf-B2-54-bacd6e77.mp3"
 },
 {
 "s": [
@@ -3739,7 +4129,8 @@
 "l": "eindeutig",
 "g": "",
 "ar": "واضح بلا لبس",
-"en": "clear"
+"en": "clear",
+"au": "schlaf-B2-55-c408d81f.mp3"
 },
 {
 "s": [
@@ -3748,7 +4139,8 @@
 "l": "sich verlagern",
 "g": "",
 "ar": "ينتقل",
-"en": "to move"
+"en": "to move",
+"au": "schlaf-B2-56-27195f0f.mp3"
 },
 {
 "s": [
@@ -3757,7 +4149,8 @@
 "l": "Gleitzeit",
 "g": "die",
 "ar": "دوام مرن",
-"en": "flexible hours"
+"en": "flexible hours",
+"au": "schlaf-B2-57-f548f571.mp3"
 },
 {
 "s": [
@@ -3766,7 +4159,8 @@
 "l": "freiwillig",
 "g": "",
 "ar": "اختياري",
-"en": "voluntary"
+"en": "voluntary",
+"au": "schlaf-B2-58-9b663426.mp3"
 },
 {
 "s": [
@@ -3775,7 +4169,8 @@
 "l": "beeinflussen",
 "g": "",
 "ar": "يؤثّر في",
-"en": "to influence"
+"en": "to influence",
+"au": "schlaf-B2-59-be185b45.mp3"
 }
 ],
 "summary": "Acht Uhr ist für viele Jugendliche biologisch mitten in der Nacht. Sollte der Unterricht später beginnen?",
@@ -3787,7 +4182,14 @@
 "ex": "Klingelt der Wecker um sechs, entsteht ein Schlafmangel."
 },
 "talk": "Wann sollte die Schule beginnen? Nenne ein Argument und widerlege ein Gegenargument.",
-"words": 198
+"words": 198,
+"audio": [
+"schlaf-B2-0-b2728213.mp3",
+"schlaf-B2-1-2e0b3fcb.mp3",
+"schlaf-B2-2-d724df9a.mp3",
+"schlaf-B2-3-6fbf0d44.mp3",
+"schlaf-B2-4-bc7a9eeb.mp3"
+]
 },
 {
 "key": "schlaf",
@@ -3852,7 +4254,8 @@
 "l": "Bewunderung",
 "g": "die",
 "ar": "إعجاب",
-"en": "admiration"
+"en": "admiration",
+"au": "schlaf-C1-50-e3630826.mp3"
 },
 {
 "s": [
@@ -3861,7 +4264,8 @@
 "l": "Neigung",
 "g": "die",
 "ar": "ميل",
-"en": "tendency"
+"en": "tendency",
+"au": "schlaf-C1-51-a84fb6f2.mp3"
 },
 {
 "s": [
@@ -3870,7 +4274,8 @@
 "l": "beträchtlich",
 "g": "",
 "ar": "كبير",
-"en": "considerable"
+"en": "considerable",
+"au": "schlaf-C1-52-0924c698.mp3"
 },
 {
 "s": [
@@ -3879,7 +4284,8 @@
 "l": "auslegen",
 "g": "",
 "ar": "يفسّر",
-"en": "to interpret"
+"en": "to interpret",
+"au": "schlaf-C1-53-d4a19799.mp3"
 },
 {
 "s": [
@@ -3888,7 +4294,8 @@
 "l": "hartnäckig",
 "g": "",
 "ar": "بعناد",
-"en": "stubbornly"
+"en": "stubbornly",
+"au": "schlaf-C1-54-e5370bbf.mp3"
 },
 {
 "s": [
@@ -3897,7 +4304,8 @@
 "l": "bäuerlich",
 "g": "",
 "ar": "ريفي زراعي",
-"en": "agrarian"
+"en": "agrarian",
+"au": "schlaf-C1-55-61ac0050.mp3"
 },
 {
 "s": [
@@ -3906,7 +4314,8 @@
 "l": "entfallen",
 "g": "",
 "ar": "يسقط، لا ينطبق",
-"en": "to no longer apply"
+"en": "to no longer apply",
+"au": "schlaf-C1-56-457c2c9f.mp3"
 },
 {
 "s": [
@@ -3915,7 +4324,8 @@
 "l": "Anwesenheit",
 "g": "die",
 "ar": "حضور",
-"en": "presence"
+"en": "presence",
+"au": "schlaf-C1-57-e0d792d5.mp3"
 },
 {
 "s": [
@@ -3924,7 +4334,8 @@
 "l": "verfehlt",
 "g": "",
 "ar": "خاطئ",
-"en": "misguided"
+"en": "misguided",
+"au": "schlaf-C1-58-c01ec21a.mp3"
 },
 {
 "s": [
@@ -3933,7 +4344,8 @@
 "l": "verkannt",
 "g": "",
 "ar": "غير مقدَّر",
-"en": "unrecognised"
+"en": "unrecognised",
+"au": "schlaf-C1-59-63418b34.mp3"
 },
 {
 "s": [
@@ -3942,7 +4354,8 @@
 "l": "Spielraum",
 "g": "der",
 "ar": "هامش حرية",
-"en": "leeway"
+"en": "leeway",
+"au": "schlaf-C1-60-9c7d49db.mp3"
 },
 {
 "s": [
@@ -3951,7 +4364,8 @@
 "l": "gleichgültig",
 "g": "",
 "ar": "غير مبالٍ",
-"en": "indifferent"
+"en": "indifferent",
+"au": "schlaf-C1-61-7eeb1710.mp3"
 }
 ],
 "summary": "Frühaufsteher gelten als fleißig, Langschläfer als bequem. Dahinter steckt weniger Moral, als wir glauben.",
@@ -3963,7 +4377,14 @@
 "ex": "Das dürfte historisch zu erklären sein."
 },
 "talk": "Bist du ein Morgen- oder ein Nachtmensch? Wie sollte dein Arbeitstag aussehen?",
-"words": 235
+"words": 235,
+"audio": [
+"schlaf-C1-0-f407f1d3.mp3",
+"schlaf-C1-1-0ebb6bb0.mp3",
+"schlaf-C1-2-44e32e97.mp3",
+"schlaf-C1-3-dfb64bf9.mp3",
+"schlaf-C1-4-2ba66e33.mp3"
+]
 },
 {
 "key": "handy",
@@ -4027,7 +4448,8 @@
 "l": "Box",
 "g": "die",
 "ar": "صندوق",
-"en": "box"
+"en": "box",
+"au": "handy-A1-50-52cb2443.mp3"
 },
 {
 "s": [
@@ -4036,7 +4458,8 @@
 "l": "legen",
 "g": "",
 "ar": "يضع",
-"en": "to put"
+"en": "to put",
+"au": "handy-A1-51-306575c8.mp3"
 },
 {
 "s": [
@@ -4045,7 +4468,8 @@
 "l": "Pause",
 "g": "die",
 "ar": "فسحة",
-"en": "break"
+"en": "break",
+"au": "handy-A1-52-e8644f0b.mp3"
 },
 {
 "s": [
@@ -4054,7 +4478,8 @@
 "l": "allein",
 "g": "",
 "ar": "وحيد",
-"en": "alone"
+"en": "alone",
+"au": "handy-A1-53-c8ce0118.mp3"
 },
 {
 "s": [
@@ -4063,7 +4488,8 @@
 "l": "Bank",
 "g": "die",
 "ar": "مقعد (في الحديقة)",
-"en": "bench"
+"en": "bench",
+"au": "handy-A1-54-7520677b.mp3"
 },
 {
 "s": [
@@ -4072,7 +4498,8 @@
 "l": "Mädchen",
 "g": "das",
 "ar": "بنت",
-"en": "girl"
+"en": "girl",
+"au": "handy-A1-55-e13a1cee.mp3"
 },
 {
 "s": [
@@ -4081,7 +4508,8 @@
 "l": "Tischtennis",
 "g": "das",
 "ar": "تنس طاولة",
-"en": "table tennis"
+"en": "table tennis",
+"au": "handy-A1-56-9213178f.mp3"
 },
 {
 "s": [
@@ -4090,7 +4518,8 @@
 "l": "rufen",
 "g": "",
 "ar": "ينادي",
-"en": "to call"
+"en": "to call",
+"au": "handy-A1-57-19d4c596.mp3"
 }
 ],
 "summary": "In Yaras Schule kommt das Handy am Morgen in eine Box.",
@@ -4102,7 +4531,13 @@
 "ex": "Yara nimmt ihr Handy. Sie schreibt ihrer Freundin."
 },
 "talk": "Was machst du in der Pause?",
-"words": 97
+"words": 97,
+"audio": [
+"handy-A1-0-afb4393e.mp3",
+"handy-A1-1-34d236ac.mp3",
+"handy-A1-2-b9969d3a.mp3",
+"handy-A1-3-d21b7fbd.mp3"
+]
 },
 {
 "key": "handy",
@@ -4167,7 +4602,8 @@
 "l": "Schrank",
 "g": "der",
 "ar": "خزانة",
-"en": "cupboard"
+"en": "cupboard",
+"au": "handy-A2-50-67eafafb.mp3"
 },
 {
 "s": [
@@ -4176,7 +4612,8 @@
 "l": "mitmachen",
 "g": "",
 "ar": "شارك",
-"en": "to take part"
+"en": "to take part",
+"au": "handy-A2-51-cf6043fa.mp3"
 },
 {
 "s": [
@@ -4185,7 +4622,8 @@
 "l": "greifen",
 "g": "",
 "ar": "مدّ يده إلى",
-"en": "to reach"
+"en": "to reach",
+"au": "handy-A2-52-1e9dbd82.mp3"
 },
 {
 "s": [
@@ -4194,7 +4632,8 @@
 "l": "Nachricht",
 "g": "die",
 "ar": "رسالة",
-"en": "message"
+"en": "message",
+"au": "handy-A2-53-cd341493.mp3"
 },
 {
 "s": [
@@ -4203,7 +4642,8 @@
 "l": "erreichen",
 "g": "",
 "ar": "يصل إلى (بالهاتف)",
-"en": "to reach"
+"en": "to reach",
+"au": "handy-A2-54-13d5661c.mp3"
 },
 {
 "s": [
@@ -4212,7 +4652,8 @@
 "l": "Sekretariat",
 "g": "das",
 "ar": "مكتب شؤون المدرسة",
-"en": "school office"
+"en": "school office",
+"au": "handy-A2-55-dbcbdd77.mp3"
 },
 {
 "s": [
@@ -4221,7 +4662,8 @@
 "l": "reden",
 "g": "",
 "ar": "تحدّث",
-"en": "to talk"
+"en": "to talk",
+"au": "handy-A2-56-ce79793b.mp3"
 },
 {
 "s": [
@@ -4230,7 +4672,8 @@
 "l": "abstimmen",
 "g": "",
 "ar": "صوّت",
-"en": "to vote"
+"en": "to vote",
+"au": "handy-A2-57-eb92edb0.mp3"
 },
 {
 "s": [
@@ -4239,7 +4682,8 @@
 "l": "Regel",
 "g": "die",
 "ar": "قاعدة",
-"en": "rule"
+"en": "rule",
+"au": "handy-A2-58-3607379d.mp3"
 },
 {
 "s": [
@@ -4248,7 +4692,8 @@
 "l": "fair",
 "g": "",
 "ar": "عادل",
-"en": "fair"
+"en": "fair",
+"au": "handy-A2-59-74a03a5a.mp3"
 }
 ],
 "summary": "Eine Woche ohne Handy in der Schule. Was haben die Schüler erlebt?",
@@ -4260,7 +4705,14 @@
 "ex": "Sie waren nervös, weil sie keine Nachrichten lesen konnten."
 },
 "talk": "Kannst du einen Tag ohne Handy leben? Was ist schwer?",
-"words": 135
+"words": 135,
+"audio": [
+"handy-A2-0-17c2510b.mp3",
+"handy-A2-1-36c61a7b.mp3",
+"handy-A2-2-d4fc63fa.mp3",
+"handy-A2-3-93ce37b0.mp3",
+"handy-A2-4-bceb5847.mp3"
+]
 },
 {
 "key": "handy",
@@ -4325,7 +4777,8 @@
 "l": "Verbot",
 "g": "das",
 "ar": "منع",
-"en": "ban"
+"en": "ban",
+"au": "handy-B1-50-b7c01fb3.mp3"
 },
 {
 "s": [
@@ -4334,7 +4787,8 @@
 "l": "unterbrechen",
 "g": "",
 "ar": "يقاطع",
-"en": "to interrupt"
+"en": "to interrupt",
+"au": "handy-B1-51-13b13ed7.mp3"
 },
 {
 "s": [
@@ -4343,7 +4797,8 @@
 "l": "heimlich",
 "g": "",
 "ar": "سرًّا",
-"en": "secretly"
+"en": "secretly",
+"au": "handy-B1-52-fe8b61b7.mp3"
 },
 {
 "s": [
@@ -4352,7 +4807,8 @@
 "l": "peinlich",
 "g": "",
 "ar": "محرج",
-"en": "embarrassing"
+"en": "embarrassing",
+"au": "handy-B1-53-60788ae4.mp3"
 },
 {
 "s": [
@@ -4361,7 +4817,8 @@
 "l": "verschicken",
 "g": "",
 "ar": "يُرسَل",
-"en": "to send"
+"en": "to send",
+"au": "handy-B1-54-b5328258.mp3"
 },
 {
 "s": [
@@ -4370,7 +4827,8 @@
 "l": "leiden unter",
 "g": "",
 "ar": "عانى من",
-"en": "to suffer from"
+"en": "to suffer from",
+"au": "handy-B1-55-f5824e81.mp3"
 },
 {
 "s": [
@@ -4379,7 +4837,8 @@
 "l": "umgehen mit",
 "g": "",
 "ar": "يتعامل مع",
-"en": "to deal with"
+"en": "to deal with",
+"au": "handy-B1-56-294765c5.mp3"
 },
 {
 "s": [
@@ -4388,7 +4847,8 @@
 "l": "Notfall",
 "g": "der",
 "ar": "حالة طارئة",
-"en": "emergency"
+"en": "emergency",
+"au": "handy-B1-57-a878c6b7.mp3"
 },
 {
 "s": [
@@ -4397,7 +4857,8 @@
 "l": "einerseits",
 "g": "",
 "ar": "من ناحية",
-"en": "on the one hand"
+"en": "on the one hand",
+"au": "handy-B1-58-238e9661.mp3"
 },
 {
 "s": [
@@ -4406,7 +4867,8 @@
 "l": "andererseits",
 "g": "",
 "ar": "ومن ناحية أخرى",
-"en": "on the other hand"
+"en": "on the other hand",
+"au": "handy-B1-59-e6630ab4.mp3"
 }
 ],
 "summary": "Immer mehr Schulen verbannen das Smartphone. Drei Stimmen aus einer Schule in Hessen.",
@@ -4418,7 +4880,14 @@
 "ex": "Einerseits ist sie froh, andererseits möchte sie sie erreichen."
 },
 "talk": "Bist du für oder gegen ein Handyverbot? Schreib ungefähr 80 Wörter.",
-"words": 182
+"words": 182,
+"audio": [
+"handy-B1-0-e982ae7e.mp3",
+"handy-B1-1-b3bea0e8.mp3",
+"handy-B1-2-3a609891.mp3",
+"handy-B1-3-b55eb628.mp3",
+"handy-B1-4-4e6236be.mp3"
+]
 },
 {
 "key": "handy",
@@ -4483,7 +4952,8 @@
 "l": "Vorreiter",
 "g": "der",
 "ar": "رائد",
-"en": "pioneer"
+"en": "pioneer",
+"au": "handy-B2-50-b88effdb.mp3"
 },
 {
 "s": [
@@ -4492,7 +4962,8 @@
 "l": "ankündigen",
 "g": "",
 "ar": "أعلن",
-"en": "to announce"
+"en": "to announce",
+"au": "handy-B2-51-0faa55f5.mp3"
 },
 {
 "s": [
@@ -4501,7 +4972,8 @@
 "l": "gedruckt",
 "g": "",
 "ar": "مطبوع",
-"en": "printed"
+"en": "printed",
+"au": "handy-B2-52-7c1e5d2b.mp3"
 },
 {
 "s": [
@@ -4511,7 +4983,8 @@
 "l": "ablenken",
 "g": "",
 "ar": "يشتّت",
-"en": "to distract"
+"en": "to distract",
+"au": "handy-B2-53-4985efbe.mp3"
 },
 {
 "s": [
@@ -4520,7 +4993,8 @@
 "l": "erzielen",
 "g": "",
 "ar": "يحقّق",
-"en": "to achieve"
+"en": "to achieve",
+"au": "handy-B2-54-ed6818e2.mp3"
 },
 {
 "s": [
@@ -4529,7 +5003,8 @@
 "l": "Ursache",
 "g": "die",
 "ar": "سبب",
-"en": "cause"
+"en": "cause",
+"au": "handy-B2-55-6490266f.mp3"
 },
 {
 "s": [
@@ -4538,7 +5013,8 @@
 "l": "plädieren für",
 "g": "",
 "ar": "يدعو إلى",
-"en": "to argue for"
+"en": "to argue for",
+"au": "handy-B2-56-e513e2d4.mp3"
 },
 {
 "s": [
@@ -4547,7 +5023,8 @@
 "l": "fördern",
 "g": "",
 "ar": "يدعم",
-"en": "to support"
+"en": "to support",
+"au": "handy-B2-57-fea33623.mp3"
 },
 {
 "s": [
@@ -4556,7 +5033,8 @@
 "l": "oberflächlich",
 "g": "",
 "ar": "سطحي",
-"en": "superficial"
+"en": "superficial",
+"au": "handy-B2-58-bdcebdaa.mp3"
 },
 {
 "s": [
@@ -4565,7 +5043,8 @@
 "l": "folglich",
 "g": "",
 "ar": "وبالتالي",
-"en": "therefore"
+"en": "therefore",
+"au": "handy-B2-59-ae1922b8.mp3"
 }
 ],
 "summary": "Skandinavische Länder galten als Vorreiter der digitalen Schule. Nun rudern einige zurück.",
@@ -4577,7 +5056,14 @@
 "ex": "Je mehr Geräte es gibt, desto wichtiger sind klare Regeln."
 },
 "talk": "Liest du lieber auf Papier oder am Bildschirm? Hängt es vom Text ab?",
-"words": 177
+"words": 177,
+"audio": [
+"handy-B2-0-d0291506.mp3",
+"handy-B2-1-2ea5c1be.mp3",
+"handy-B2-2-c8dc75ce.mp3",
+"handy-B2-3-ab79a1ae.mp3",
+"handy-B2-4-e68e271d.mp3"
+]
 },
 {
 "key": "handy",
@@ -4642,7 +5128,8 @@
 "l": "Einmütigkeit",
 "g": "die",
 "ar": "إجماع",
-"en": "unanimity"
+"en": "unanimity",
+"au": "handy-C1-50-ebf22d39.mp3"
 },
 {
 "s": [
@@ -4651,7 +5138,8 @@
 "l": "befürworten",
 "g": "",
 "ar": "يؤيّد",
-"en": "to support"
+"en": "to support",
+"au": "handy-C1-51-f7b61c36.mp3"
 },
 {
 "s": [
@@ -4660,7 +5148,8 @@
 "l": "erheblich",
 "g": "",
 "ar": "كبير",
-"en": "considerable"
+"en": "considerable",
+"au": "handy-C1-52-b5aa38a6.mp3"
 },
 {
 "s": [
@@ -4669,7 +5158,8 @@
 "l": "auslegen auf",
 "g": "",
 "ar": "مصمَّم من أجل",
-"en": "designed to"
+"en": "designed to",
+"au": "handy-C1-53-3a80fc11.mp3"
 },
 {
 "s": [
@@ -4678,7 +5168,8 @@
 "l": "widerstehen",
 "g": "",
 "ar": "يقاوم",
-"en": "to resist"
+"en": "to resist",
+"au": "handy-C1-54-0d35f1a6.mp3"
 },
 {
 "s": [
@@ -4687,7 +5178,8 @@
 "l": "entlasten",
 "g": "",
 "ar": "يخفّف العبء عن",
-"en": "to relieve"
+"en": "to relieve",
+"au": "handy-C1-55-fdc1bcef.mp3"
 },
 {
 "s": [
@@ -4696,7 +5188,8 @@
 "l": "bedenklich",
 "g": "",
 "ar": "مثير للقلق",
-"en": "worrying"
+"en": "worrying",
+"au": "handy-C1-56-ee682720.mp3"
 },
 {
 "s": [
@@ -4705,7 +5198,8 @@
 "l": "Voraussetzung",
 "g": "die",
 "ar": "شرط مسبق",
-"en": "precondition"
+"en": "precondition",
+"au": "handy-C1-57-1bfddf56.mp3"
 },
 {
 "s": [
@@ -4714,7 +5208,8 @@
 "l": "Anziehungskraft",
 "g": "die",
 "ar": "جاذبية",
-"en": "pull, attraction"
+"en": "pull, attraction",
+"au": "handy-C1-58-600a7b4a.mp3"
 },
 {
 "s": [
@@ -4723,7 +5218,8 @@
 "l": "gestuft",
 "g": "",
 "ar": "متدرّج",
-"en": "graduated"
+"en": "graduated",
+"au": "handy-C1-59-878dbc04.mp3"
 },
 {
 "s": [
@@ -4732,7 +5228,8 @@
 "l": "unbequem",
 "g": "",
 "ar": "غير مريح",
-"en": "uncomfortable"
+"en": "uncomfortable",
+"au": "handy-C1-60-6129e2e2.mp3"
 }
 ],
 "summary": "Das Handyverbot verspricht Ruhe. Löst es das Problem, oder verschiebt es nur den Ort, an dem es auftritt?",
@@ -4744,7 +5241,14 @@
 "ex": "Ein Verbot entlastet sie, indem es ihr die Entscheidung abnimmt."
 },
 "talk": "Welche Regel für Handys würdest du in deiner Familie einführen? Begründe sie.",
-"words": 214
+"words": 214,
+"audio": [
+"handy-C1-0-620c5f84.mp3",
+"handy-C1-1-71786603.mp3",
+"handy-C1-2-bb032c4a.mp3",
+"handy-C1-3-6ea4556e.mp3",
+"handy-C1-4-4943863b.mp3"
+]
 },
 {
 "key": "bahn",
@@ -4808,7 +5312,8 @@
 "l": "Bahnhof",
 "g": "der",
 "ar": "محطة قطار",
-"en": "station"
+"en": "station",
+"au": "bahn-A1-50-0d10dcef.mp3"
 },
 {
 "s": [
@@ -4817,7 +5322,8 @@
 "l": "Zug",
 "g": "der",
 "ar": "قطار",
-"en": "train"
+"en": "train",
+"au": "bahn-A1-51-35eebbaa.mp3"
 },
 {
 "s": [
@@ -4826,7 +5332,8 @@
 "l": "Verspätung",
 "g": "die",
 "ar": "تأخير",
-"en": "delay"
+"en": "delay",
+"au": "bahn-A1-52-2c24023a.mp3"
 },
 {
 "s": [
@@ -4835,7 +5342,8 @@
 "l": "Gleis",
 "g": "das",
 "ar": "رصيف / سكة",
-"en": "platform"
+"en": "platform",
+"au": "bahn-A1-53-7e000e32.mp3"
 },
 {
 "s": [
@@ -4844,7 +5352,8 @@
 "l": "Achtung",
 "g": "",
 "ar": "انتباه",
-"en": "attention"
+"en": "attention",
+"au": "bahn-A1-54-ce78e334.mp3"
 },
 {
 "s": [
@@ -4853,7 +5362,8 @@
 "l": "spät",
 "g": "",
 "ar": "متأخر أكثر",
-"en": "later"
+"en": "later",
+"au": "bahn-A1-55-61408300.mp3"
 },
 {
 "s": [
@@ -4862,7 +5372,8 @@
 "l": "Keks",
 "g": "der",
 "ar": "بسكويت",
-"en": "biscuit"
+"en": "biscuit",
+"au": "bahn-A1-56-f252f37a.mp3"
 },
 {
 "s": [
@@ -4871,7 +5382,8 @@
 "l": "Enkel",
 "g": "der",
 "ar": "حفيد",
-"en": "grandchild"
+"en": "grandchild",
+"au": "bahn-A1-57-ef5e5035.mp3"
 },
 {
 "s": [
@@ -4880,7 +5392,8 @@
 "l": "schnell",
 "g": "",
 "ar": "سريع",
-"en": "fast"
+"en": "fast",
+"au": "bahn-A1-58-fb03213a.mp3"
 }
 ],
 "summary": "Malak fährt nach Hamburg. Der Zug hat Verspätung.",
@@ -4892,7 +5405,13 @@
 "ex": "Sie ist in Hannover und fährt nach Hamburg."
 },
 "talk": "Womit fährst du gern: mit dem Zug, mit dem Bus oder mit dem Auto?",
-"words": 90
+"words": 90,
+"audio": [
+"bahn-A1-0-505cd225.mp3",
+"bahn-A1-1-a53c0411.mp3",
+"bahn-A1-2-867b135c.mp3",
+"bahn-A1-3-35e966d9.mp3"
+]
 },
 {
 "key": "bahn",
@@ -4957,7 +5476,8 @@
 "l": "Verbindung",
 "g": "die",
 "ar": "خط الرحلة",
-"en": "connection"
+"en": "connection",
+"au": "bahn-A2-50-5a558b0e.mp3"
 },
 {
 "s": [
@@ -4966,7 +5486,8 @@
 "l": "Umstieg",
 "g": "der",
 "ar": "تبديل القطار",
-"en": "change of trains"
+"en": "change of trains",
+"au": "bahn-A2-51-30ba9760.mp3"
 },
 {
 "s": [
@@ -4975,7 +5496,8 @@
 "l": "wechseln",
 "g": "",
 "ar": "يبدّل",
-"en": "to change"
+"en": "to change",
+"au": "bahn-A2-52-cc2a4ee5.mp3"
 },
 {
 "s": [
@@ -4984,7 +5506,8 @@
 "l": "mindestens",
 "g": "",
 "ar": "على الأقل",
-"en": "at least"
+"en": "at least",
+"au": "bahn-A2-53-0bad1a05.mp3"
 },
 {
 "s": [
@@ -4993,7 +5516,8 @@
 "l": "Tafel",
 "g": "die",
 "ar": "لوحة",
-"en": "board"
+"en": "board",
+"au": "bahn-A2-54-89d3b1fb.mp3"
 },
 {
 "s": [
@@ -5002,7 +5526,8 @@
 "l": "Abfahrt",
 "g": "die",
 "ar": "المغادرة",
-"en": "departure"
+"en": "departure",
+"au": "bahn-A2-55-0e65b101.mp3"
 },
 {
 "s": [
@@ -5011,7 +5536,8 @@
 "l": "Fahrkarte",
 "g": "die",
 "ar": "تذكرة",
-"en": "ticket"
+"en": "ticket",
+"au": "bahn-A2-56-a8abded5.mp3"
 },
 {
 "s": [
@@ -5020,7 +5546,8 @@
 "l": "Reservierung",
 "g": "die",
 "ar": "حجز مقعد",
-"en": "reservation"
+"en": "reservation",
+"au": "bahn-A2-57-e685b78d.mp3"
 },
 {
 "s": [
@@ -5029,7 +5556,8 @@
 "l": "Formular",
 "g": "das",
 "ar": "استمارة",
-"en": "form"
+"en": "form",
+"au": "bahn-A2-58-6295a2ec.mp3"
 },
 {
 "s": [
@@ -5038,7 +5566,8 @@
 "l": "aufheben",
 "g": "",
 "ar": "احتفظ بـ",
-"en": "to keep"
+"en": "to keep",
+"au": "bahn-A2-59-5a401702.mp3"
 }
 ],
 "summary": "Gleis, Umstieg, Reservierung: Damit kommst du ans Ziel.",
@@ -5050,7 +5579,14 @@
 "ex": "Heb deine Fahrkarte auf!"
 },
 "talk": "Erzähl von einer Reise, bei der etwas nicht geklappt hat.",
-"words": 136
+"words": 136,
+"audio": [
+"bahn-A2-0-e9e7096e.mp3",
+"bahn-A2-1-2b869597.mp3",
+"bahn-A2-2-72838a3e.mp3",
+"bahn-A2-3-103befcb.mp3",
+"bahn-A2-4-86db3ebc.mp3"
+]
 },
 {
 "key": "bahn",
@@ -5115,7 +5651,8 @@
 "l": "Pünktlichkeit",
 "g": "die",
 "ar": "الالتزام بالمواعيد",
-"en": "punctuality"
+"en": "punctuality",
+"au": "bahn-B1-50-1600341b.mp3"
 },
 {
 "s": [
@@ -5124,7 +5661,8 @@
 "l": "Geduld",
 "g": "die",
 "ar": "صبر",
-"en": "patience"
+"en": "patience",
+"au": "bahn-B1-51-720771bd.mp3"
 },
 {
 "s": [
@@ -5133,7 +5671,8 @@
 "l": "Strecke",
 "g": "die",
 "ar": "خط، مسافة",
-"en": "route"
+"en": "route",
+"au": "bahn-B1-52-5a5bd3cc.mp3"
 },
 {
 "s": [
@@ -5142,7 +5681,8 @@
 "l": "Schiene",
 "g": "die",
 "ar": "قضبان",
-"en": "rail"
+"en": "rail",
+"au": "bahn-B1-53-4c04a336.mp3"
 },
 {
 "s": [
@@ -5151,7 +5691,8 @@
 "l": "investieren",
 "g": "",
 "ar": "استثمر",
-"en": "to invest"
+"en": "to invest",
+"au": "bahn-B1-54-b99b167f.mp3"
 },
 {
 "s": [
@@ -5160,7 +5701,8 @@
 "l": "ausfallen",
 "g": "",
 "ar": "يتعطّل",
-"en": "to fail"
+"en": "to fail",
+"au": "bahn-B1-55-46751b0a.mp3"
 },
 {
 "s": [
@@ -5169,7 +5711,8 @@
 "l": "erneuern",
 "g": "",
 "ar": "يُجدَّد",
-"en": "to renew"
+"en": "to renew",
+"au": "bahn-B1-56-8861e515.mp3"
 },
 {
 "s": [
@@ -5178,7 +5721,8 @@
 "l": "Umleitung",
 "g": "die",
 "ar": "تحويلة",
-"en": "diversion"
+"en": "diversion",
+"au": "bahn-B1-57-48ee024c.mp3"
 },
 {
 "s": [
@@ -5187,7 +5731,8 @@
 "l": "wütend",
 "g": "",
 "ar": "غاضب",
-"en": "angry"
+"en": "angry",
+"au": "bahn-B1-58-4859049b.mp3"
 },
 {
 "s": [
@@ -5196,7 +5741,8 @@
 "l": "ehrlich",
 "g": "",
 "ar": "بصدق",
-"en": "honestly"
+"en": "honestly",
+"au": "bahn-B1-59-f028391c.mp3"
 },
 {
 "s": [
@@ -5205,7 +5751,8 @@
 "l": "Stau",
 "g": "der",
 "ar": "زحام مروري",
-"en": "traffic jam"
+"en": "traffic jam",
+"au": "bahn-B1-60-b7ed18ac.mp3"
 }
 ],
 "summary": "Früher ein Symbol für Pünktlichkeit, heute Stoff für Witze: Was ist mit der Bahn los?",
@@ -5217,7 +5764,14 @@
 "ex": "Trotz allem fährt sie mit der Bahn. Obwohl sie warten muss, bleibt sie ruhig."
 },
 "talk": "Schreib eine kurze Beschwerde: Dein Zug war zwei Stunden zu spät.",
-"words": 173
+"words": 173,
+"audio": [
+"bahn-B1-0-39a24530.mp3",
+"bahn-B1-1-ff37596b.mp3",
+"bahn-B1-2-9c803695.mp3",
+"bahn-B1-3-a0d8de0b.mp3",
+"bahn-B1-4-54e08e4c.mp3"
+]
 },
 {
 "key": "bahn",
@@ -5282,7 +5836,8 @@
 "l": "Schienennetz",
 "g": "das",
 "ar": "شبكة السكك الحديدية",
-"en": "rail network"
+"en": "rail network",
+"au": "bahn-B2-50-be1d70f4.mp3"
 },
 {
 "s": [
@@ -5291,7 +5846,8 @@
 "l": "Weiche",
 "g": "die",
 "ar": "محوّل السكة",
-"en": "points, switch"
+"en": "points, switch",
+"au": "bahn-B2-51-0db63491.mp3"
 },
 {
 "s": [
@@ -5300,7 +5856,8 @@
 "l": "schonen",
 "g": "",
 "ar": "حافظ على",
-"en": "to spare"
+"en": "to spare",
+"au": "bahn-B2-52-825b0ebc.mp3"
 },
 {
 "s": [
@@ -5309,7 +5866,8 @@
 "l": "Baustelle",
 "g": "die",
 "ar": "موقع أعمال",
-"en": "construction site"
+"en": "construction site",
+"au": "bahn-B2-53-2b5aff8d.mp3"
 },
 {
 "s": [
@@ -5318,7 +5876,8 @@
 "l": "sperren",
 "g": "",
 "ar": "مغلق",
-"en": "to close"
+"en": "to close",
+"au": "bahn-B2-54-79d0b7b7.mp3"
 },
 {
 "s": [
@@ -5327,7 +5886,8 @@
 "l": "weitgehend",
 "g": "",
 "ar": "إلى حد كبير",
-"en": "largely"
+"en": "largely",
+"au": "bahn-B2-55-240cacc4.mp3"
 },
 {
 "s": [
@@ -5336,7 +5896,8 @@
 "l": "Pendler",
 "g": "der",
 "ar": "من يتنقل يوميًا للعمل",
-"en": "commuter"
+"en": "commuter",
+"au": "bahn-B2-56-941d4378.mp3"
 },
 {
 "s": [
@@ -5345,7 +5906,8 @@
 "l": "Umweg",
 "g": "der",
 "ar": "طريق أطول",
-"en": "detour"
+"en": "detour",
+"au": "bahn-B2-57-1bbdb091.mp3"
 },
 {
 "s": [
@@ -5354,7 +5916,8 @@
 "l": "zuverlässig",
 "g": "",
 "ar": "موثوق",
-"en": "reliable"
+"en": "reliable",
+"au": "bahn-B2-58-07e4b931.mp3"
 },
 {
 "s": [
@@ -5363,7 +5926,8 @@
 "l": "einwenden",
 "g": "",
 "ar": "يعترض",
-"en": "to object"
+"en": "to object",
+"au": "bahn-B2-59-39165996.mp3"
 },
 {
 "s": [
@@ -5372,7 +5936,8 @@
 "l": "Vertrauen",
 "g": "das",
 "ar": "ثقة",
-"en": "trust"
+"en": "trust",
+"au": "bahn-B2-60-11259f30.mp3"
 }
 ],
 "summary": "Eine Generalsanierung soll das Schienennetz retten. Kurzfristig macht sie alles schlimmer.",
@@ -5384,7 +5949,14 @@
 "ex": "Vertrauen lässt sich nicht schnell zurückgewinnen."
 },
 "talk": "Sollte der Staat mehr Geld in Straßen oder in Schienen stecken? Begründe.",
-"words": 185
+"words": 185,
+"audio": [
+"bahn-B2-0-6f9caa8f.mp3",
+"bahn-B2-1-cc84604f.mp3",
+"bahn-B2-2-63fc7717.mp3",
+"bahn-B2-3-bdb7aacc.mp3",
+"bahn-B2-4-2ce54705.mp3"
+]
 },
 {
 "key": "bahn",
@@ -5449,7 +6021,8 @@
 "l": "zäh",
 "g": "",
 "ar": "عنيد، صعب الزوال",
-"en": "tenacious"
+"en": "tenacious",
+"au": "bahn-C1-50-0a79a747.mp3"
 },
 {
 "s": [
@@ -5458,7 +6031,8 @@
 "l": "eigentümlich",
 "g": "",
 "ar": "غريب، مميّز",
-"en": "peculiar"
+"en": "peculiar",
+"au": "bahn-C1-51-c9c30b07.mp3"
 },
 {
 "s": [
@@ -5467,7 +6041,8 @@
 "l": "seufzen",
 "g": "",
 "ar": "يتنهّد",
-"en": "to sigh"
+"en": "to sigh",
+"au": "bahn-C1-52-bec4e6c5.mp3"
 },
 {
 "s": [
@@ -5476,7 +6051,8 @@
 "l": "einheitlich",
 "g": "",
 "ar": "موحّد",
-"en": "uniform"
+"en": "uniform",
+"au": "bahn-C1-53-9976ed41.mp3"
 },
 {
 "s": [
@@ -5485,7 +6061,8 @@
 "l": "Notwendigkeit",
 "g": "die",
 "ar": "ضرورة",
-"en": "necessity"
+"en": "necessity",
+"au": "bahn-C1-54-9315172d.mp3"
 },
 {
 "s": [
@@ -5494,7 +6071,8 @@
 "l": "Tugend",
 "g": "die",
 "ar": "فضيلة",
-"en": "virtue"
+"en": "virtue",
+"au": "bahn-C1-55-f9bf33d4.mp3"
 },
 {
 "s": [
@@ -5503,7 +6081,8 @@
 "l": "sich etwas einbilden auf",
 "g": "",
 "ar": "تباهى بـ",
-"en": "to pride oneself on"
+"en": "to pride oneself on",
+"au": "bahn-C1-56-f6eef215.mp3"
 },
 {
 "s": [
@@ -5512,7 +6091,8 @@
 "l": "verhohlen",
 "g": "",
 "ar": "مُخفى",
-"en": "concealed"
+"en": "concealed",
+"au": "bahn-C1-57-9d83a26b.mp3"
 },
 {
 "s": [
@@ -5521,7 +6101,8 @@
 "l": "Schadenfreude",
 "g": "die",
 "ar": "شماتة",
-"en": "malicious joy"
+"en": "malicious joy",
+"au": "bahn-C1-58-fd77382d.mp3"
 },
 {
 "s": [
@@ -5530,7 +6111,8 @@
 "l": "Kränkung",
 "g": "die",
 "ar": "جرح للكرامة",
-"en": "slight, hurt"
+"en": "slight, hurt",
+"au": "bahn-C1-59-e01a73fd.mp3"
 },
 {
 "s": [
@@ -5539,7 +6121,8 @@
 "l": "überlegen",
 "g": "",
 "ar": "متفوّق",
-"en": "superior"
+"en": "superior",
+"au": "bahn-C1-60-d01259b7.mp3"
 }
 ],
 "summary": "Kein Klischee hält sich so zäh wie das vom pünktlichen Deutschen. Es sagt mehr über die Beobachter aus als über die Uhr.",
@@ -5551,7 +6134,14 @@
 "ex": "Acht heißt acht, es sei denn, man kommt mit dem Zug."
 },
 "talk": "Wie wichtig ist Pünktlichkeit in deiner Kultur? Gab es deswegen schon einmal ein Missverständnis?",
-"words": 225
+"words": 225,
+"audio": [
+"bahn-C1-0-1c4f9ee4.mp3",
+"bahn-C1-1-7e174718.mp3",
+"bahn-C1-2-cc94cb79.mp3",
+"bahn-C1-3-2c146b53.mp3",
+"bahn-C1-4-f4c28edc.mp3"
+]
 },
 {
 "key": "ki",
@@ -5615,7 +6205,8 @@
 "l": "Programm",
 "g": "das",
 "ar": "برنامج",
-"en": "program"
+"en": "program",
+"au": "ki-A1-50-e9bb4606.mp3"
 },
 {
 "s": [
@@ -5624,7 +6215,8 @@
 "l": "niemand",
 "g": "",
 "ar": "لا أحد",
-"en": "nobody"
+"en": "nobody",
+"au": "ki-A1-51-c997176a.mp3"
 },
 {
 "s": [
@@ -5633,7 +6225,8 @@
 "l": "öffnen",
 "g": "",
 "ar": "يفتح",
-"en": "to open"
+"en": "to open",
+"au": "ki-A1-52-7930516f.mp3"
 },
 {
 "s": [
@@ -5642,7 +6235,8 @@
 "l": "antworten",
 "g": "",
 "ar": "يجيب",
-"en": "to answer"
+"en": "to answer",
+"au": "ki-A1-53-81a7dbec.mp3"
 },
 {
 "s": [
@@ -5651,7 +6245,8 @@
 "l": "fast",
 "g": "",
 "ar": "تقريبًا",
-"en": "almost"
+"en": "almost",
+"au": "ki-A1-54-b077549f.mp3"
 },
 {
 "s": [
@@ -5660,7 +6255,8 @@
 "l": "richtig",
 "g": "",
 "ar": "صحيح",
-"en": "correct"
+"en": "correct",
+"au": "ki-A1-55-9dfac5a4.mp3"
 },
 {
 "s": [
@@ -5669,7 +6265,8 @@
 "l": "Satz",
 "g": "der",
 "ar": "جملة",
-"en": "sentence"
+"en": "sentence",
+"au": "ki-A1-56-d1c6ad2d.mp3"
 },
 {
 "s": [
@@ -5678,7 +6275,8 @@
 "l": "Kuchen",
 "g": "der",
 "ar": "كعكة",
-"en": "cake"
+"en": "cake",
+"au": "ki-A1-57-a3980166.mp3"
 },
 {
 "s": [
@@ -5687,7 +6285,8 @@
 "l": "lächeln",
 "g": "",
 "ar": "يبتسم",
-"en": "to smile"
+"en": "to smile",
+"au": "ki-A1-58-7ba41988.mp3"
 }
 ],
 "summary": "Hassan spricht am Abend Deutsch mit einem Programm.",
@@ -5699,7 +6298,13 @@
 "ex": "Ich möchte einen Kuchen und ein Brötchen."
 },
 "talk": "Mit wem sprichst du Deutsch?",
-"words": 96
+"words": 96,
+"audio": [
+"ki-A1-0-d67fc4f2.mp3",
+"ki-A1-1-e65f1e94.mp3",
+"ki-A1-2-e7ef107d.mp3",
+"ki-A1-3-9beb84a6.mp3"
+]
 },
 {
 "key": "ki",
@@ -5764,7 +6369,8 @@
 "l": "künstlich",
 "g": "",
 "ar": "اصطناعي",
-"en": "artificial"
+"en": "artificial",
+"au": "ki-A2-50-0f09e450.mp3"
 },
 {
 "s": [
@@ -5773,7 +6379,8 @@
 "l": "erklären",
 "g": "",
 "ar": "يشرح",
-"en": "to explain"
+"en": "to explain",
+"au": "ki-A2-51-43c7454d.mp3"
 },
 {
 "s": [
@@ -5782,7 +6389,8 @@
 "l": "gemütlich",
 "g": "",
 "ar": "مريح ودافئ (جوّ)",
-"en": "cosy"
+"en": "cosy",
+"au": "ki-A2-52-bf469a87.mp3"
 },
 {
 "s": [
@@ -5791,7 +6399,8 @@
 "l": "Kunde",
 "g": "der",
 "ar": "زبون",
-"en": "customer"
+"en": "customer",
+"au": "ki-A2-53-923d0be8.mp3"
 },
 {
 "s": [
@@ -5800,7 +6409,8 @@
 "l": "Fehler",
 "g": "der",
 "ar": "خطأ",
-"en": "mistake"
+"en": "mistake",
+"au": "ki-A2-54-7d8d3e40.mp3"
 },
 {
 "s": [
@@ -5809,7 +6419,8 @@
 "l": "Hausaufgabe",
 "g": "die",
 "ar": "واجب منزلي",
-"en": "homework"
+"en": "homework",
+"au": "ki-A2-55-fef668ff.mp3"
 },
 {
 "s": [
@@ -5818,7 +6429,8 @@
 "l": "sicher",
 "g": "",
 "ar": "واثق",
-"en": "sure"
+"en": "sure",
+"au": "ki-A2-56-88d23978.mp3"
 },
 {
 "s": [
@@ -5827,7 +6439,8 @@
 "l": "komisch",
 "g": "",
 "ar": "غريب",
-"en": "strange"
+"en": "strange",
+"au": "ki-A2-57-aa2e180a.mp3"
 },
 {
 "s": [
@@ -5836,7 +6449,8 @@
 "l": "Wörterbuch",
 "g": "das",
 "ar": "قاموس",
-"en": "dictionary"
+"en": "dictionary",
+"au": "ki-A2-58-809bd977.mp3"
 },
 {
 "s": [
@@ -5845,7 +6459,8 @@
 "l": "niemals",
 "g": "",
 "ar": "أبدًا",
-"en": "never"
+"en": "never",
+"au": "ki-A2-59-d9e7215d.mp3"
 }
 ],
 "summary": "Vier gute Ideen und eine Sache, die du besser nicht machst.",
@@ -5857,7 +6472,14 @@
 "ex": "Lass dir das Wort erklären."
 },
 "talk": "Benutzt du KI? Wofür?",
-"words": 133
+"words": 133,
+"audio": [
+"ki-A2-0-34c99a4f.mp3",
+"ki-A2-1-f918b872.mp3",
+"ki-A2-2-87c8a066.mp3",
+"ki-A2-3-5bbb5a4c.mp3",
+"ki-A2-4-7a4d6a1c.mp3"
+]
 },
 {
 "key": "ki",
@@ -5922,7 +6544,8 @@
 "l": "Vermieter",
 "g": "der",
 "ar": "صاحب البيت",
-"en": "landlord"
+"en": "landlord",
+"au": "ki-B1-50-b98da797.mp3"
 },
 {
 "s": [
@@ -5931,7 +6554,8 @@
 "l": "Heizung",
 "g": "die",
 "ar": "تدفئة",
-"en": "heating"
+"en": "heating",
+"au": "ki-B1-51-3402bfd6.mp3"
 },
 {
 "s": [
@@ -5940,7 +6564,8 @@
 "l": "Lösung",
 "g": "die",
 "ar": "حل",
-"en": "solution"
+"en": "solution",
+"au": "ki-B1-52-9a9b6721.mp3"
 },
 {
 "s": [
@@ -5949,7 +6574,8 @@
 "l": "Hinweis",
 "g": "der",
 "ar": "تلميح",
-"en": "hint"
+"en": "hint",
+"au": "ki-B1-53-dc293aaa.mp3"
 },
 {
 "s": [
@@ -5958,7 +6584,8 @@
 "l": "Wortstellung",
 "g": "die",
 "ar": "ترتيب الكلمات",
-"en": "word order"
+"en": "word order",
+"au": "ki-B1-54-845e7d0e.mp3"
 },
 {
 "s": [
@@ -5967,7 +6594,8 @@
 "l": "ähnlich",
 "g": "",
 "ar": "مشابه",
-"en": "similar"
+"en": "similar",
+"au": "ki-B1-55-90102de4.mp3"
 },
 {
 "s": [
@@ -5976,7 +6604,8 @@
 "l": "Aufzug",
 "g": "der",
 "ar": "مصعد",
-"en": "lift"
+"en": "lift",
+"au": "ki-B1-56-db5de53e.mp3"
 },
 {
 "s": [
@@ -5985,7 +6614,8 @@
 "l": "Blatt",
 "g": "das",
 "ar": "ورقة",
-"en": "sheet"
+"en": "sheet",
+"au": "ki-B1-57-eee01a96.mp3"
 },
 {
 "s": [
@@ -5994,7 +6624,8 @@
 "l": "Gewicht",
 "g": "das",
 "ar": "وزن",
-"en": "weight"
+"en": "weight",
+"au": "ki-B1-58-212d0ac9.mp3"
 },
 {
 "s": [
@@ -6003,7 +6634,8 @@
 "l": "Vergleich",
 "g": "der",
 "ar": "مقارنة، تشبيه",
-"en": "comparison"
+"en": "comparison",
+"au": "ki-B1-59-1da33908.mp3"
 }
 ],
 "summary": "Dina und Yusuf haben dieselbe Hausaufgabe und dasselbe Programm. Am Ende kann nur eine von beiden es allein.",
@@ -6015,7 +6647,14 @@
 "ex": "Sie fragt nicht nach der Lösung, sondern nach Hinweisen."
 },
 "talk": "Schreib selbst die E-Mail an den Vermieter. Bitte erst danach um Korrektur.",
-"words": 181
+"words": 181,
+"audio": [
+"ki-B1-0-f6c3ccaf.mp3",
+"ki-B1-1-55530a1d.mp3",
+"ki-B1-2-203e8308.mp3",
+"ki-B1-3-7371c6bc.mp3",
+"ki-B1-4-eedd6ded.mp3"
+]
 },
 {
 "key": "ki",
@@ -6080,7 +6719,8 @@
 "l": "Urteil",
 "g": "das",
 "ar": "حكم قضائي",
-"en": "judgment"
+"en": "judgment",
+"au": "ki-B2-50-59aaa7c4.mp3"
 },
 {
 "s": [
@@ -6089,7 +6729,8 @@
 "l": "erfinden",
 "g": "",
 "ar": "اختلق",
-"en": "to invent"
+"en": "to invent",
+"au": "ki-B2-51-72dfd61f.mp3"
 },
 {
 "s": [
@@ -6098,7 +6739,8 @@
 "l": "Aktenzeichen",
 "g": "das",
 "ar": "رقم القضية",
-"en": "file number"
+"en": "file number",
+"au": "ki-B2-52-eff87081.mp3"
 },
 {
 "s": [
@@ -6107,7 +6749,8 @@
 "l": "Funktionsweise",
 "g": "die",
 "ar": "طريقة العمل",
-"en": "way of working"
+"en": "way of working",
+"au": "ki-B2-53-4acc1c33.mp3"
 },
 {
 "s": [
@@ -6116,7 +6759,8 @@
 "l": "Wahrscheinlichkeit",
 "g": "die",
 "ar": "احتمال",
-"en": "probability"
+"en": "probability",
+"au": "ki-B2-54-762336a5.mp3"
 },
 {
 "s": [
@@ -6125,7 +6769,8 @@
 "l": "flüssig",
 "g": "",
 "ar": "بسلاسة",
-"en": "fluent"
+"en": "fluent",
+"au": "ki-B2-55-e6562333.mp3"
 },
 {
 "s": [
@@ -6134,7 +6779,8 @@
 "l": "erkennbar",
 "g": "",
 "ar": "يمكن ملاحظته",
-"en": "recognisable"
+"en": "recognisable",
+"au": "ki-B2-56-aa5ac0fe.mp3"
 },
 {
 "s": [
@@ -6143,7 +6789,8 @@
 "l": "Auskunft",
 "g": "die",
 "ar": "معلومة رسمية",
-"en": "information"
+"en": "information",
+"au": "ki-B2-57-aa346bfd.mp3"
 },
 {
 "s": [
@@ -6152,7 +6799,8 @@
 "l": "unabhängig",
 "g": "",
 "ar": "مستقل",
-"en": "independent"
+"en": "independent",
+"au": "ki-B2-58-0d87c6db.mp3"
 },
 {
 "s": [
@@ -6161,7 +6809,8 @@
 "l": "gründlich",
 "g": "",
 "ar": "بعناية ودقة",
-"en": "thorough"
+"en": "thorough",
+"au": "ki-B2-59-2f653ae7.mp3"
 }
 ],
 "summary": "Sprachmodelle formulieren überzeugend. Ob der Inhalt stimmt, steht auf einem anderen Blatt.",
@@ -6173,7 +6822,14 @@
 "ex": "Vereinfacht gesagt berechnet es das nächste Wort."
 },
 "talk": "Hat dir ein Programm schon einmal etwas Falsches gesagt? Wie hast du es gemerkt?",
-"words": 196
+"words": 196,
+"audio": [
+"ki-B2-0-3e499999.mp3",
+"ki-B2-1-ee921b12.mp3",
+"ki-B2-2-7838818c.mp3",
+"ki-B2-3-a9e9cd0e.mp3",
+"ki-B2-4-42165096.mp3"
+]
 },
 {
 "key": "ki",
@@ -6238,7 +6894,8 @@
 "l": "scherzhaft",
 "g": "",
 "ar": "على سبيل المزاح",
-"en": "jokingly"
+"en": "jokingly",
+"au": "ki-C1-50-18aca0f8.mp3"
 },
 {
 "s": [
@@ -6247,7 +6904,8 @@
 "l": "Empörung",
 "g": "die",
 "ar": "استنكار",
-"en": "outrage"
+"en": "outrage",
+"au": "ki-C1-51-aae0b758.mp3"
 },
 {
 "s": [
@@ -6256,7 +6914,8 @@
 "l": "Segen",
 "g": "der",
 "ar": "نعمة",
-"en": "blessing"
+"en": "blessing",
+"au": "ki-C1-52-0ec78506.mp3"
 },
 {
 "s": [
@@ -6265,7 +6924,8 @@
 "l": "rechtfertigen",
 "g": "",
 "ar": "يبرّر",
-"en": "to justify"
+"en": "to justify",
+"au": "ki-C1-53-40716677.mp3"
 },
 {
 "s": [
@@ -6274,7 +6934,8 @@
 "l": "holprig",
 "g": "",
 "ar": "غير سلس",
-"en": "clumsy"
+"en": "clumsy",
+"au": "ki-C1-54-77c95d2b.mp3"
 },
 {
 "s": [
@@ -6283,7 +6944,8 @@
 "l": "Auslagerung",
 "g": "die",
 "ar": "إسناد العمل إلى غيرك",
-"en": "outsourcing"
+"en": "outsourcing",
+"au": "ki-C1-55-363cb5eb.mp3"
 },
 {
 "s": [
@@ -6292,7 +6954,8 @@
 "l": "delegieren",
 "g": "",
 "ar": "يفوّض",
-"en": "to delegate"
+"en": "to delegate",
+"au": "ki-C1-56-d53a146c.mp3"
 },
 {
 "s": [
@@ -6301,7 +6964,8 @@
 "l": "Verständigung",
 "g": "die",
 "ar": "تفاهم",
-"en": "communication"
+"en": "communication",
+"au": "ki-C1-57-7525571d.mp3"
 },
 {
 "s": [
@@ -6310,7 +6974,8 @@
 "l": "Plädoyer",
 "g": "das",
 "ar": "مرافعة، دعوة",
-"en": "plea"
+"en": "plea",
+"au": "ki-C1-58-3bb18d63.mp3"
 },
 {
 "s": [
@@ -6319,7 +6984,8 @@
 "l": "Gegenüber",
 "g": "das",
 "ar": "الطرف المقابل",
-"en": "counterpart"
+"en": "counterpart",
+"au": "ki-C1-59-7385290e.mp3"
 },
 {
 "s": [
@@ -6328,7 +6994,8 @@
 "l": "Stellvertreter",
 "g": "der",
 "ar": "نائب، بديل",
-"en": "substitute"
+"en": "substitute",
+"au": "ki-C1-60-a3ac6b1d.mp3"
 },
 {
 "s": [
@@ -6337,7 +7004,8 @@
 "l": "verlockend",
 "g": "",
 "ar": "مغرٍ",
-"en": "tempting"
+"en": "tempting",
+"au": "ki-C1-61-d064d4c0.mp3"
 }
 ],
 "summary": "Warum mühsam lernen, was eine Maschine besser kann? Über den Unterschied zwischen einem Ergebnis und einer Fähigkeit.",
@@ -6349,7 +7017,14 @@
 "ex": "Lasse ich schreiben, habe ich ein Ergebnis. Schreibe ich selbst, habe ich eine Fähigkeit."
 },
 "talk": "Welche Fähigkeit würdest du auch dann lernen, wenn eine Maschine sie besser beherrscht? Warum?",
-"words": 237
+"words": 237,
+"audio": [
+"ki-C1-0-44ecc3b3.mp3",
+"ki-C1-1-e2cb321d.mp3",
+"ki-C1-2-bbe7807f.mp3",
+"ki-C1-3-2f11546a.mp3",
+"ki-C1-4-d96bc995.mp3"
+]
 },
 {
 "key": "ehrenamt",
@@ -6413,7 +7088,8 @@
 "l": "Tafel",
 "g": "die",
 "ar": "جمعية توزّع الطعام",
-"en": "food bank"
+"en": "food bank",
+"au": "ehrenamt-A1-50-14f84b9f.mp3"
 },
 {
 "s": [
@@ -6422,7 +7098,8 @@
 "l": "Hilfe",
 "g": "die",
 "ar": "مساعدة",
-"en": "help"
+"en": "help",
+"au": "ehrenamt-A1-51-1bc21182.mp3"
 },
 {
 "s": [
@@ -6431,7 +7108,8 @@
 "l": "arm",
 "g": "",
 "ar": "فقير",
-"en": "poor"
+"en": "poor",
+"au": "ehrenamt-A1-52-6e5c37b3.mp3"
 },
 {
 "s": [
@@ -6440,7 +7118,8 @@
 "l": "tragen",
 "g": "",
 "ar": "يحمل",
-"en": "to carry"
+"en": "to carry",
+"au": "ehrenamt-A1-53-c3f519a1.mp3"
 },
 {
 "s": [
@@ -6449,7 +7128,8 @@
 "l": "Kiste",
 "g": "die",
 "ar": "صندوق",
-"en": "box, crate"
+"en": "box, crate",
+"au": "ehrenamt-A1-54-e1540530.mp3"
 },
 {
 "s": [
@@ -6458,7 +7138,8 @@
 "l": "Obst",
 "g": "das",
 "ar": "فاكهة",
-"en": "fruit"
+"en": "fruit",
+"au": "ehrenamt-A1-55-50510d36.mp3"
 },
 {
 "s": [
@@ -6467,7 +7148,8 @@
 "l": "Gemüse",
 "g": "das",
 "ar": "خضار",
-"en": "vegetables"
+"en": "vegetables",
+"au": "ehrenamt-A1-56-c4af356b.mp3"
 },
 {
 "s": [
@@ -6476,7 +7158,8 @@
 "l": "langsam",
 "g": "",
 "ar": "ببطء",
-"en": "slowly"
+"en": "slowly",
+"au": "ehrenamt-A1-57-95b53490.mp3"
 },
 {
 "s": [
@@ -6485,7 +7168,8 @@
 "l": "neben",
 "g": "",
 "ar": "بجانب",
-"en": "next to"
+"en": "next to",
+"au": "ehrenamt-A1-58-108de1e3.mp3"
 },
 {
 "s": [
@@ -6494,7 +7178,8 @@
 "l": "wenig",
 "g": "",
 "ar": "قليل",
-"en": "few"
+"en": "few",
+"au": "ehrenamt-A1-59-308ee54b.mp3"
 }
 ],
 "summary": "Rami arbeitet bei der Tafel. Er bekommt kein Geld, aber er lernt viel.",
@@ -6506,7 +7191,13 @@
 "ex": "Er bekommt kein Geld."
 },
 "talk": "Wem hilfst du gern? Was machst du?",
-"words": 90
+"words": 90,
+"audio": [
+"ehrenamt-A1-0-cf24fcc3.mp3",
+"ehrenamt-A1-1-51196058.mp3",
+"ehrenamt-A1-2-e7dd905f.mp3",
+"ehrenamt-A1-3-49173616.mp3"
+]
 },
 {
 "key": "ehrenamt",
@@ -6571,7 +7262,8 @@
 "l": "Ehrenamt",
 "g": "das",
 "ar": "عمل تطوّعي",
-"en": "voluntary work"
+"en": "voluntary work",
+"au": "ehrenamt-A2-50-6449ed3f.mp3"
 },
 {
 "s": [
@@ -6580,7 +7272,8 @@
 "l": "vorlesen",
 "g": "",
 "ar": "يقرأ بصوت لغيره",
-"en": "to read aloud"
+"en": "to read aloud",
+"au": "ehrenamt-A2-51-b60d727a.mp3"
 },
 {
 "s": [
@@ -6589,7 +7282,8 @@
 "l": "freiwillig",
 "g": "",
 "ar": "متطوّع",
-"en": "voluntary"
+"en": "voluntary",
+"au": "ehrenamt-A2-52-709a836d.mp3"
 },
 {
 "s": [
@@ -6598,7 +7292,8 @@
 "l": "Feuerwehr",
 "g": "die",
 "ar": "الإطفاء",
-"en": "fire brigade"
+"en": "fire brigade",
+"au": "ehrenamt-A2-53-5d3d63f4.mp3"
 },
 {
 "s": [
@@ -6607,7 +7302,8 @@
 "l": "Freizeit",
 "g": "die",
 "ar": "وقت الفراغ",
-"en": "free time"
+"en": "free time",
+"au": "ehrenamt-A2-54-c62994e3.mp3"
 },
 {
 "s": [
@@ -6616,7 +7312,8 @@
 "l": "Lohn",
 "g": "der",
 "ar": "أجر",
-"en": "wage"
+"en": "wage",
+"au": "ehrenamt-A2-55-76a64c2c.mp3"
 },
 {
 "s": [
@@ -6625,7 +7322,8 @@
 "l": "üben",
 "g": "",
 "ar": "تدرّب",
-"en": "to practise"
+"en": "to practise",
+"au": "ehrenamt-A2-56-a3d39ad0.mp3"
 },
 {
 "s": [
@@ -6634,7 +7332,8 @@
 "l": "reparieren",
 "g": "",
 "ar": "يُصلح",
-"en": "to repair"
+"en": "to repair",
+"au": "ehrenamt-A2-57-f62b4e3f.mp3"
 },
 {
 "s": [
@@ -6643,7 +7342,8 @@
 "l": "versichern",
 "g": "",
 "ar": "مؤمَّن عليه",
-"en": "insured"
+"en": "insured",
+"au": "ehrenamt-A2-58-c73e860a.mp3"
 },
 {
 "s": [
@@ -6652,7 +7352,8 @@
 "l": "Freiwilligenagentur",
 "g": "die",
 "ar": "مكتب التطوّع",
-"en": "volunteer centre"
+"en": "volunteer centre",
+"au": "ehrenamt-A2-59-c49f05e9.mp3"
 }
 ],
 "summary": "Millionen Menschen in Deutschland arbeiten ohne Geld. Warum machen sie das?",
@@ -6664,7 +7365,14 @@
 "ex": "eine Frau, die älteren Menschen vorliest"
 },
 "talk": "Welches Ehrenamt passt zu dir? Was kannst du gut?",
-"words": 143
+"words": 143,
+"audio": [
+"ehrenamt-A2-0-49d754cf.mp3",
+"ehrenamt-A2-1-1de06b02.mp3",
+"ehrenamt-A2-2-79000a69.mp3",
+"ehrenamt-A2-3-305e2c38.mp3",
+"ehrenamt-A2-4-b12897e8.mp3"
+]
 },
 {
 "key": "ehrenamt",
@@ -6729,7 +7437,8 @@
 "l": "Gerät",
 "g": "das",
 "ar": "جهاز",
-"en": "device"
+"en": "device",
+"au": "ehrenamt-B1-50-71e01e60.mp3"
 },
 {
 "s": [
@@ -6738,7 +7447,8 @@
 "l": "brennen",
 "g": "",
 "ar": "يحترق",
-"en": "to burn"
+"en": "to burn",
+"au": "ehrenamt-B1-51-05402d4c.mp3"
 },
 {
 "s": [
@@ -6747,7 +7457,8 @@
 "l": "Übung",
 "g": "die",
 "ar": "تدريب",
-"en": "exercise"
+"en": "exercise",
+"au": "ehrenamt-B1-52-2c787a03.mp3"
 },
 {
 "s": [
@@ -6756,7 +7467,8 @@
 "l": "Schlauch",
 "g": "der",
 "ar": "خرطوم",
-"en": "hose"
+"en": "hose",
+"au": "ehrenamt-B1-53-ee3cc1ca.mp3"
 },
 {
 "s": [
@@ -6766,7 +7478,8 @@
 "l": "Einsatz",
 "g": "der",
 "ar": "مهمة طوارئ",
-"en": "call-out"
+"en": "call-out",
+"au": "ehrenamt-B1-54-475b9709.mp3"
 },
 {
 "s": [
@@ -6775,7 +7488,8 @@
 "l": "Keller",
 "g": "der",
 "ar": "قبو",
-"en": "cellar"
+"en": "cellar",
+"au": "ehrenamt-B1-55-f718c27c.mp3"
 },
 {
 "s": [
@@ -6784,7 +7498,8 @@
 "l": "Dach",
 "g": "das",
 "ar": "سطح",
-"en": "roof"
+"en": "roof",
+"au": "ehrenamt-B1-56-340cba7f.mp3"
 },
 {
 "s": [
@@ -6793,7 +7508,8 @@
 "l": "Arbeitgeber",
 "g": "der",
 "ar": "صاحب العمل",
-"en": "employer"
+"en": "employer",
+"au": "ehrenamt-B1-57-88d2eeda.mp3"
 },
 {
 "s": [
@@ -6802,7 +7518,8 @@
 "l": "freistellen",
 "g": "",
 "ar": "يعفي من العمل",
-"en": "to release from work"
+"en": "to release from work",
+"au": "ehrenamt-B1-58-892dac9f.mp3"
 },
 {
 "s": [
@@ -6811,7 +7528,8 @@
 "l": "grinsen",
 "g": "",
 "ar": "يبتسم بمكر",
-"en": "to grin"
+"en": "to grin",
+"au": "ehrenamt-B1-59-99e05f47.mp3"
 }
 ],
 "summary": "Tagsüber Softwareentwickler, nachts Feuerwehrmann: Bilal, 29, über sein zweites Leben.",
@@ -6823,7 +7541,14 @@
 "ex": "Ein Nachbar nahm ihn mit. Er hielt einen Schlauch in der Hand."
 },
 "talk": "Erzähl von einer Situation, in der dir jemand geholfen hat.",
-"words": 183
+"words": 183,
+"audio": [
+"ehrenamt-B1-0-c887bf11.mp3",
+"ehrenamt-B1-1-0b00ee9f.mp3",
+"ehrenamt-B1-2-0fac7d46.mp3",
+"ehrenamt-B1-3-a4d400d0.mp3",
+"ehrenamt-B1-4-c0ad96a9.mp3"
+]
 },
 {
 "key": "ehrenamt",
@@ -6888,7 +7613,8 @@
 "l": "händeringend",
 "g": "",
 "ar": "بإلحاح شديد",
-"en": "desperately"
+"en": "desperately",
+"au": "ehrenamt-B2-50-5fde647f.mp3"
 },
 {
 "s": [
@@ -6897,7 +7623,8 @@
 "l": "Bereitschaft",
 "g": "die",
 "ar": "استعداد",
-"en": "willingness"
+"en": "willingness",
+"au": "ehrenamt-B2-51-fc6e0fd3.mp3"
 },
 {
 "s": [
@@ -6906,7 +7633,8 @@
 "l": "Kassenwart",
 "g": "der",
 "ar": "أمين الصندوق",
-"en": "treasurer"
+"en": "treasurer",
+"au": "ehrenamt-B2-52-78e18069.mp3"
 },
 {
 "s": [
@@ -6915,7 +7643,8 @@
 "l": "Vorstandsamt",
 "g": "das",
 "ar": "منصب في مجلس الإدارة",
-"en": "board position"
+"en": "board position",
+"au": "ehrenamt-B2-53-cdf0c53d.mp3"
 },
 {
 "s": [
@@ -6924,7 +7653,8 @@
 "l": "sich auflösen",
 "g": "",
 "ar": "يُحَلّ (جمعية)",
-"en": "to disband"
+"en": "to disband",
+"au": "ehrenamt-B2-54-917ae352.mp3"
 },
 {
 "s": [
@@ -6933,7 +7663,8 @@
 "l": "Erhebung",
 "g": "die",
 "ar": "دراسة إحصائية",
-"en": "survey"
+"en": "survey",
+"au": "ehrenamt-B2-55-e0090cf7.mp3"
 },
 {
 "s": [
@@ -6942,7 +7673,8 @@
 "l": "scheuen",
 "g": "",
 "ar": "يتجنّب",
-"en": "to shy away from"
+"en": "to shy away from",
+"au": "ehrenamt-B2-56-eda6f929.mp3"
 },
 {
 "s": [
@@ -6951,7 +7683,8 @@
 "l": "Verpflichtung",
 "g": "die",
 "ar": "التزام",
-"en": "commitment"
+"en": "commitment",
+"au": "ehrenamt-B2-57-89a4e6ad.mp3"
 },
 {
 "s": [
@@ -6960,7 +7693,8 @@
 "l": "abschrecken",
 "g": "",
 "ar": "ينفّر",
-"en": "to put off"
+"en": "to put off",
+"au": "ehrenamt-B2-58-678b0dfb.mp3"
 },
 {
 "s": [
@@ -6969,7 +7703,8 @@
 "l": "anpacken",
 "g": "",
 "ar": "يشمّر ويعمل",
-"en": "to pitch in"
+"en": "to pitch in",
+"au": "ehrenamt-B2-59-b2687953.mp3"
 },
 {
 "s": [
@@ -6978,7 +7713,8 @@
 "l": "Lückenfüller",
 "g": "der",
 "ar": "سدّ فراغ",
-"en": "stopgap"
+"en": "stopgap",
+"au": "ehrenamt-B2-60-94bca093.mp3"
 }
 ],
 "summary": "Vereine suchen händeringend Nachwuchs. Dabei ist die Bereitschaft zu helfen gar nicht gesunken – sie hat sich verändert.",
@@ -6990,7 +7726,14 @@
 "ex": "Beliebt sind stattdessen Aufgaben mit klarem Ende."
 },
 "talk": "Sollte ein soziales Jahr für junge Menschen Pflicht sein? Nimm Stellung.",
-"words": 183
+"words": 183,
+"audio": [
+"ehrenamt-B2-0-aaaf6733.mp3",
+"ehrenamt-B2-1-27d7e59a.mp3",
+"ehrenamt-B2-2-07d4452c.mp3",
+"ehrenamt-B2-3-4d058171.mp3",
+"ehrenamt-B2-4-cb37c341.mp3"
+]
 },
 {
 "key": "ehrenamt",
@@ -7055,7 +7798,8 @@
 "l": "auswendig",
 "g": "",
 "ar": "عن ظهر قلب",
-"en": "by heart"
+"en": "by heart",
+"au": "ehrenamt-C1-50-34f524ed.mp3"
 },
 {
 "s": [
@@ -7064,7 +7808,8 @@
 "l": "nachgeben",
 "g": "",
 "ar": "استسلم",
-"en": "to give in"
+"en": "to give in",
+"au": "ehrenamt-C1-51-a5d92136.mp3"
 },
 {
 "s": [
@@ -7073,7 +7818,8 @@
 "l": "verderben",
 "g": "",
 "ar": "أفسد",
-"en": "to spoil"
+"en": "to spoil",
+"au": "ehrenamt-C1-52-2123e0f5.mp3"
 },
 {
 "s": [
@@ -7082,7 +7828,8 @@
 "l": "Einbahnstraße",
 "g": "die",
 "ar": "طريق باتجاه واحد",
-"en": "one-way street"
+"en": "one-way street",
+"au": "ehrenamt-C1-53-f2a0e79e.mp3"
 },
 {
 "s": [
@@ -7091,7 +7838,8 @@
 "l": "großzügig",
 "g": "",
 "ar": "كريم",
-"en": "generous"
+"en": "generous",
+"au": "ehrenamt-C1-54-065cec04.mp3"
 },
 {
 "s": [
@@ -7100,7 +7848,8 @@
 "l": "bedürftig",
 "g": "",
 "ar": "محتاج",
-"en": "needy"
+"en": "needy",
+"au": "ehrenamt-C1-55-60825dcc.mp3"
 },
 {
 "s": [
@@ -7109,7 +7858,8 @@
 "l": "Überwindung",
 "g": "die",
 "ar": "مغالبة النفس",
-"en": "effort of will"
+"en": "effort of will",
+"au": "ehrenamt-C1-56-10686080.mp3"
 },
 {
 "s": [
@@ -7118,7 +7868,8 @@
 "l": "demütigen",
 "g": "",
 "ar": "يُهين",
-"en": "to humiliate"
+"en": "to humiliate",
+"au": "ehrenamt-C1-57-451d8bd9.mp3"
 },
 {
 "s": [
@@ -7127,7 +7878,8 @@
 "l": "lindern",
 "g": "",
 "ar": "يخفّف",
-"en": "to relieve"
+"en": "to relieve",
+"au": "ehrenamt-C1-58-6fbb9ae9.mp3"
 },
 {
 "s": [
@@ -7136,7 +7888,8 @@
 "l": "festlegen auf",
 "g": "",
 "ar": "يحصر في",
-"en": "to pin down to"
+"en": "to pin down to",
+"au": "ehrenamt-C1-59-37b4371e.mp3"
 },
 {
 "s": [
@@ -7145,7 +7898,8 @@
 "l": "tauschbar",
 "g": "",
 "ar": "قابل للتبادل",
-"en": "interchangeable"
+"en": "interchangeable",
+"au": "ehrenamt-C1-60-ef86b831.mp3"
 }
 ],
 "summary": "Über das Geben wird viel geschrieben. Das Nehmen ist die schwierigere Disziplin.",
@@ -7157,7 +7911,14 @@
 "ex": "So notwendig das ist, so sehr legt es sie auf eine Rolle fest."
 },
 "talk": "Fällt es dir leichter, zu helfen oder Hilfe anzunehmen? Woran liegt das?",
-"words": 265
+"words": 265,
+"audio": [
+"ehrenamt-C1-0-487dbe07.mp3",
+"ehrenamt-C1-1-d3e71067.mp3",
+"ehrenamt-C1-2-7b236ac6.mp3",
+"ehrenamt-C1-3-00d57890.mp3",
+"ehrenamt-C1-4-d269341e.mp3"
+]
 },
 {
 "key": "krank",
@@ -7221,7 +7982,8 @@
 "l": "krank",
 "g": "",
 "ar": "مريض",
-"en": "ill"
+"en": "ill",
+"au": "krank-A1-50-9f74c904.mp3"
 },
 {
 "s": [
@@ -7230,7 +7992,8 @@
 "l": "Fieber",
 "g": "das",
 "ar": "حرارة",
-"en": "fever"
+"en": "fever",
+"au": "krank-A1-51-e2824eb3.mp3"
 },
 {
 "s": [
@@ -7239,7 +8002,8 @@
 "l": "wehtun",
 "g": "",
 "ar": "يؤلم",
-"en": "to hurt"
+"en": "to hurt",
+"au": "krank-A1-52-619112da.mp3"
 },
 {
 "s": [
@@ -7248,7 +8012,8 @@
 "l": "Praxis",
 "g": "die",
 "ar": "عيادة",
-"en": "doctor's surgery"
+"en": "doctor's surgery",
+"au": "krank-A1-53-b673f7ef.mp3"
 },
 {
 "s": [
@@ -7257,7 +8022,8 @@
 "l": "untersuchen",
 "g": "",
 "ar": "يفحص",
-"en": "to examine"
+"en": "to examine",
+"au": "krank-A1-54-b6b628c6.mp3"
 },
 {
 "s": [
@@ -7266,7 +8032,8 @@
 "l": "Grippe",
 "g": "die",
 "ar": "إنفلونزا",
-"en": "flu"
+"en": "flu",
+"au": "krank-A1-55-a5b0d98d.mp3"
 },
 {
 "s": [
@@ -7275,7 +8042,8 @@
 "l": "Besserung",
 "g": "die",
 "ar": "شفاء",
-"en": "recovery"
+"en": "recovery",
+"au": "krank-A1-56-a7453ff9.mp3"
 },
 {
 "s": [
@@ -7284,7 +8052,8 @@
 "l": "Apotheke",
 "g": "die",
 "ar": "صيدلية",
-"en": "pharmacy"
+"en": "pharmacy",
+"au": "krank-A1-57-072f7718.mp3"
 },
 {
 "s": [
@@ -7293,7 +8062,8 @@
 "l": "Tablette",
 "g": "die",
 "ar": "قرص دواء",
-"en": "pill"
+"en": "pill",
+"au": "krank-A1-58-fb5f7a25.mp3"
 },
 {
 "s": [
@@ -7302,7 +8072,8 @@
 "l": "Suppe",
 "g": "die",
 "ar": "شوربة",
-"en": "soup"
+"en": "soup",
+"au": "krank-A1-59-ac9abd1e.mp3"
 }
 ],
 "summary": "Nadia hat Fieber. Sie ruft in der Firma und beim Arzt an.",
@@ -7314,7 +8085,13 @@
 "ex": "Bleiben Sie im Bett! Trinken Sie viel Tee!"
 },
 "talk": "Was machst du, wenn du krank bist?",
-"words": 104
+"words": 104,
+"audio": [
+"krank-A1-0-e7fb0fc7.mp3",
+"krank-A1-1-3f46c9b4.mp3",
+"krank-A1-2-206f1225.mp3",
+"krank-A1-3-09ea9cf9.mp3"
+]
 },
 {
 "key": "krank",
@@ -7380,7 +8157,8 @@
 "l": "Schritt",
 "g": "der",
 "ar": "خطوة",
-"en": "step"
+"en": "step",
+"au": "krank-A2-50-883848b7.mp3"
 },
 {
 "s": [
@@ -7389,7 +8167,8 @@
 "l": "Krankheit",
 "g": "die",
 "ar": "مرض",
-"en": "illness"
+"en": "illness",
+"au": "krank-A2-51-20beacc8.mp3"
 },
 {
 "s": [
@@ -7398,7 +8177,8 @@
 "l": "fehlen",
 "g": "",
 "ar": "تغيب",
-"en": "to be absent"
+"en": "to be absent",
+"au": "krank-A2-52-b80d8e66.mp3"
 },
 {
 "s": [
@@ -7407,7 +8187,8 @@
 "l": "Hausarzt",
 "g": "der",
 "ar": "طبيب الأسرة",
-"en": "family doctor"
+"en": "family doctor",
+"au": "krank-A2-53-7458bc0c.mp3"
 },
 {
 "s": [
@@ -7416,7 +8197,8 @@
 "l": "Krankmeldung",
 "g": "die",
 "ar": "شهادة مرضية",
-"en": "sick note"
+"en": "sick note",
+"au": "krank-A2-54-3da9ba8a.mp3"
 },
 {
 "s": [
@@ -7425,7 +8207,8 @@
 "l": "Krankenkasse",
 "g": "die",
 "ar": "التأمين الصحي",
-"en": "health insurance"
+"en": "health insurance",
+"au": "krank-A2-55-339ed68e.mp3"
 },
 {
 "s": [
@@ -7434,7 +8217,8 @@
 "l": "Bereitschaftsdienst",
 "g": "der",
 "ar": "الطبيب المناوب",
-"en": "on-call service"
+"en": "on-call service",
+"au": "krank-A2-56-371db718.mp3"
 },
 {
 "s": [
@@ -7443,7 +8227,8 @@
 "l": "Gefahr",
 "g": "die",
 "ar": "خطر",
-"en": "danger"
+"en": "danger",
+"au": "krank-A2-57-a1d85990.mp3"
 },
 {
 "s": [
@@ -7452,7 +8237,8 @@
 "l": "Brust",
 "g": "die",
 "ar": "الصدر",
-"en": "chest"
+"en": "chest",
+"au": "krank-A2-58-c417d767.mp3"
 },
 {
 "s": [
@@ -7461,7 +8247,8 @@
 "l": "Schmerz",
 "g": "der",
 "ar": "ألم",
-"en": "pain"
+"en": "pain",
+"au": "krank-A2-59-3da2e7b3.mp3"
 }
 ],
 "summary": "In vier Schritten von „Mir geht es schlecht“ bis „Gute Besserung“.",
@@ -7473,7 +8260,14 @@
 "ex": "Du musst kein Papier mehr zur Post bringen."
 },
 "talk": "Übe am Telefon: Melde dich in der Firma krank.",
-"words": 141
+"words": 141,
+"audio": [
+"krank-A2-0-f57f1587.mp3",
+"krank-A2-1-3ab12f0e.mp3",
+"krank-A2-2-60b64363.mp3",
+"krank-A2-3-8872d060.mp3",
+"krank-A2-4-60ea9246.mp3"
+]
 },
 {
 "key": "krank",
@@ -7538,7 +8332,8 @@
 "l": "Schnupfen",
 "g": "der",
 "ar": "زكام",
-"en": "runny nose"
+"en": "runny nose",
+"au": "krank-B1-50-fc3db19d.mp3"
 },
 {
 "s": [
@@ -7547,7 +8342,8 @@
 "l": "Erkältung",
 "g": "die",
 "ar": "نزلة برد",
-"en": "cold"
+"en": "cold",
+"au": "krank-B1-51-b3b297f1.mp3"
 },
 {
 "s": [
@@ -7556,7 +8352,8 @@
 "l": "Rat",
 "g": "der",
 "ar": "نصيحة",
-"en": "advice"
+"en": "advice",
+"au": "krank-B1-52-f034d24a.mp3"
 },
 {
 "s": [
@@ -7565,7 +8362,8 @@
 "l": "beleidigt",
 "g": "",
 "ar": "مستاء، شعر بالإهانة",
-"en": "offended"
+"en": "offended",
+"au": "krank-B1-53-1466fa4e.mp3"
 },
 {
 "s": [
@@ -7574,7 +8372,8 @@
 "l": "verursachen",
 "g": "",
 "ar": "يسبّب",
-"en": "to cause"
+"en": "to cause",
+"au": "krank-B1-54-e1288b9d.mp3"
 },
 {
 "s": [
@@ -7583,7 +8382,8 @@
 "l": "Nebenwirkung",
 "g": "die",
 "ar": "أثر جانبي",
-"en": "side effect"
+"en": "side effect",
+"au": "krank-B1-55-c52745e1.mp3"
 },
 {
 "s": [
@@ -7592,7 +8392,8 @@
 "l": "vorsichtig",
 "g": "",
 "ar": "حذر",
-"en": "careful"
+"en": "careful",
+"au": "krank-B1-56-3b43a5df.mp3"
 },
 {
 "s": [
@@ -7601,7 +8402,8 @@
 "l": "fleißig",
 "g": "",
 "ar": "مجتهد",
-"en": "hard-working"
+"en": "hard-working",
+"au": "krank-B1-57-d0a43e83.mp3"
 },
 {
 "s": [
@@ -7610,7 +8412,8 @@
 "l": "gesund",
 "g": "",
 "ar": "سليم",
-"en": "healthy"
+"en": "healthy",
+"au": "krank-B1-58-20e7b412.mp3"
 },
 {
 "s": [
@@ -7619,7 +8422,8 @@
 "l": "Körper",
 "g": "der",
 "ar": "جسم",
-"en": "body"
+"en": "body",
+"au": "krank-B1-59-8e52199b.mp3"
 }
 ],
 "summary": "Tee statt Tabletten, Bett statt Büro: Was Zugewanderte an der deutschen Krankheitskultur überrascht.",
@@ -7631,7 +8435,14 @@
 "ex": "Wer sie trotzdem nimmt, riskiert Nebenwirkungen."
 },
 "talk": "Geht man in deinem Land krank zur Arbeit? Vergleiche.",
-"words": 182
+"words": 182,
+"audio": [
+"krank-B1-0-94a441a8.mp3",
+"krank-B1-1-23f763d4.mp3",
+"krank-B1-2-5df44cc1.mp3",
+"krank-B1-3-48c10ae2.mp3",
+"krank-B1-4-7388cef9.mp3"
+]
 },
 {
 "key": "krank",
@@ -7696,7 +8507,8 @@
 "l": "Tapferkeit",
 "g": "die",
 "ar": "شجاعة",
-"en": "bravery"
+"en": "bravery",
+"au": "krank-B2-50-6b694c99.mp3"
 },
 {
 "s": [
@@ -7706,7 +8518,8 @@
 "l": "Fehltag",
 "g": "der",
 "ar": "يوم غياب",
-"en": "day of absence"
+"en": "day of absence",
+"au": "krank-B2-51-2628224e.mp3"
 },
 {
 "s": [
@@ -7715,7 +8528,8 @@
 "l": "Beschäftigter",
 "g": "der",
 "ar": "موظّف",
-"en": "employee"
+"en": "employee",
+"au": "krank-B2-52-6c9b767f.mp3"
 },
 {
 "s": [
@@ -7724,7 +8538,8 @@
 "l": "einspringen",
 "g": "",
 "ar": "يحلّ محل زميل",
-"en": "to stand in"
+"en": "to stand in",
+"au": "krank-B2-53-92a083f5.mp3"
 },
 {
 "s": [
@@ -7733,7 +8548,8 @@
 "l": "Hemmschwelle",
 "g": "die",
 "ar": "حاجز التردّد",
-"en": "inhibition threshold"
+"en": "inhibition threshold",
+"au": "krank-B2-54-e8f08d1e.mp3"
 },
 {
 "s": [
@@ -7742,7 +8558,8 @@
 "l": "anstecken",
 "g": "",
 "ar": "يُعدي",
-"en": "to infect"
+"en": "to infect",
+"au": "krank-B2-55-f86d90fd.mp3"
 },
 {
 "s": [
@@ -7751,7 +8568,8 @@
 "l": "übersteigen",
 "g": "",
 "ar": "يتجاوز",
-"en": "to exceed"
+"en": "to exceed",
+"au": "krank-B2-56-907bb474.mp3"
 },
 {
 "s": [
@@ -7760,7 +8578,8 @@
 "l": "ausschlaggebend",
 "g": "",
 "ar": "حاسم",
-"en": "decisive"
+"en": "decisive",
+"au": "krank-B2-57-b07dbfe2.mp3"
 },
 {
 "s": [
@@ -7769,7 +8588,8 @@
 "l": "Vorgesetzter",
 "g": "der",
 "ar": "رئيس في العمل",
-"en": "superior"
+"en": "superior",
+"au": "krank-B2-58-5056ad31.mp3"
 },
 {
 "s": [
@@ -7778,7 +8598,8 @@
 "l": "Maßstab",
 "g": "der",
 "ar": "معيار",
-"en": "standard"
+"en": "standard",
+"au": "krank-B2-59-556442e1.mp3"
 }
 ],
 "summary": "Wer krank arbeitet, meint es gut. Für den Betrieb wird es oft teurer als ein Fehltag.",
@@ -7790,7 +8611,14 @@
 "ex": "die dadurch entstehenden Kosten = die Kosten, die dadurch entstehen"
 },
 "talk": "Hast du schon einmal krank gearbeitet oder gelernt? War das richtig?",
-"words": 184
+"words": 184,
+"audio": [
+"krank-B2-0-9d30972f.mp3",
+"krank-B2-1-61380f40.mp3",
+"krank-B2-2-89eee9b1.mp3",
+"krank-B2-3-93c1b60b.mp3",
+"krank-B2-4-24b2706c.mp3"
+]
 },
 {
 "key": "krank",
@@ -7855,7 +8683,8 @@
 "l": "vorweisen",
 "g": "",
 "ar": "يُبرز، يقدّم دليلًا",
-"en": "to show"
+"en": "to show",
+"au": "krank-C1-50-08301197.mp3"
 },
 {
 "s": [
@@ -7864,7 +8693,8 @@
 "l": "vorwurfsvoll",
 "g": "",
 "ar": "بنبرة لوم",
-"en": "reproachfully"
+"en": "reproachfully",
+"au": "krank-C1-51-82378a7f.mp3"
 },
 {
 "s": [
@@ -7873,7 +8703,8 @@
 "l": "auffassen als",
 "g": "",
 "ar": "يفهمه على أنه",
-"en": "to take as"
+"en": "to take as",
+"au": "krank-C1-52-6fd470df.mp3"
 },
 {
 "s": [
@@ -7882,7 +8713,8 @@
 "l": "Vorsorge",
 "g": "die",
 "ar": "وقاية",
-"en": "prevention"
+"en": "prevention",
+"au": "krank-C1-53-c2da71a2.mp3"
 },
 {
 "s": [
@@ -7891,7 +8723,8 @@
 "l": "nachweislich",
 "g": "",
 "ar": "بشكل مثبت",
-"en": "demonstrably"
+"en": "demonstrably",
+"au": "krank-C1-54-1bbd37c2.mp3"
 },
 {
 "s": [
@@ -7900,7 +8733,8 @@
 "l": "zwangsläufig",
 "g": "",
 "ar": "حتمًا",
-"en": "inevitably"
+"en": "inevitably",
+"au": "krank-C1-55-c2cbe103.mp3"
 },
 {
 "s": [
@@ -7909,7 +8743,8 @@
 "l": "Versagen",
 "g": "das",
 "ar": "إخفاق",
-"en": "failure"
+"en": "failure",
+"au": "krank-C1-56-2607ac4d.mp3"
 },
 {
 "s": [
@@ -7918,7 +8753,8 @@
 "l": "Umstand",
 "g": "der",
 "ar": "ظرف",
-"en": "circumstance"
+"en": "circumstance",
+"au": "krank-C1-57-f5c3741d.mp3"
 },
 {
 "s": [
@@ -7927,7 +8763,8 @@
 "l": "erfassen",
 "g": "",
 "ar": "يسجّل",
-"en": "to capture"
+"en": "to capture",
+"au": "krank-C1-58-121fc113.mp3"
 },
 {
 "s": [
@@ -7936,7 +8773,8 @@
 "l": "abladen",
 "g": "",
 "ar": "يُلقي (العبء) على",
-"en": "to dump on"
+"en": "to dump on",
+"au": "krank-C1-59-a22c7ee0.mp3"
 },
 {
 "s": [
@@ -7945,7 +8783,8 @@
 "l": "Gewissen",
 "g": "das",
 "ar": "ضمير",
-"en": "conscience"
+"en": "conscience",
+"au": "krank-C1-60-67862fdf.mp3"
 },
 {
 "s": [
@@ -7954,7 +8793,8 @@
 "l": "verzichten auf",
 "g": "",
 "ar": "يستغني عن",
-"en": "to do without"
+"en": "to do without",
+"au": "krank-C1-61-348376db.mp3"
 }
 ],
 "summary": "Schrittzähler, Schlafprotokoll, Ernährungs-App: Aus der Sorge um den Körper ist eine Pflicht geworden.",
@@ -7966,6 +8806,13 @@
 "ex": "Früher war gesund, wem nichts wehtat."
 },
 "talk": "Benutzt du Geräte, die deinen Körper messen? Helfen sie dir, oder setzen sie dich unter Druck?",
-"words": 213
+"words": 213,
+"audio": [
+"krank-C1-0-f7270a34.mp3",
+"krank-C1-1-6c5bd023.mp3",
+"krank-C1-2-d6b7c42c.mp3",
+"krank-C1-3-5e157333.mp3",
+"krank-C1-4-99a9704b.mp3"
+]
 }
 ]

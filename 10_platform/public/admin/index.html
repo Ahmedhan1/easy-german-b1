@@ -47,15 +47,16 @@ table.t{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;o
 <div id="login" class="hide" style="max-width:420px;margin:12vh auto"><div class="card"><img src="/assets/logo.svg" alt="dabei Deutsch" style="height:46px"><h3>لوحة التحكم</h3><form method="post" action="#" id="lf"><label class="f" for="em">إيميل الترينر <small class="muted">(سيبه فاضي لو إنت الأدمن)</small></label><input class="f de" type="email" id="em" autocomplete="username"><label class="f" for="pw">الباسورد</label><input class="f" type="password" id="pw" autocomplete="current-password"><div id="lts" style="margin-top:12px"></div><button class="btn navy block" style="margin-top:12px">دخول</button><div class="msg err" id="lm"></div></form></div></div>
 <div id="ui" class="hide">
   <aside class="side"><button type="button" id="mMenu" aria-expanded="false">☰ <span>القائمة</span></button><img src="/assets/logo-dark.svg">
-    <button data-v="overview" class="on" data-admin>📊 نظرة عامة</button><button data-v="follow">📈 متابعة الطلاب اليوم</button><button data-v="students">🎓 الطلاب <span class="cnt" id="cSt"></span></button><button data-v="queue">📝 طابور التصحيح <span class="cnt" id="cQu"></span></button><button data-v="inbox">💬 رسايل الطلاب <span class="cnt" id="cIn"></span></button><button data-v="books">📚 الكتب وملفات المدرّب</button><button data-v="groups">🗣️ سيشن الكلام</button><button data-v="assign" data-admin>📚 الواجبات</button><button data-v="files" data-admin>📄 ملفات المستويات للطلاب</button><button data-v="trainers" data-admin>🧑‍🏫 الترينرز</button><button data-v="keys">🔑 مفاتيح التصحيح</button><button data-v="placements">🎯 مراجعة اختبار المستوى <span class="cnt" id="cLeads"></span></button><button data-admin data-v="questions">✉️ الأسئلة <span class="cnt" id="cQ"></span></button>
+    <button data-v="overview" class="on" data-admin>📊 نظرة عامة</button><button data-v="follow">📈 متابعة الطلاب اليوم</button><button data-v="students">🎓 الطلاب <span class="cnt" id="cSt"></span></button><button data-v="queue">📝 طابور التصحيح <span class="cnt" id="cQu"></span></button><button data-v="inbox">💬 رسايل الطلاب <span class="cnt" id="cIn"></span></button><button data-v="books">📚 الكتب وملفات المدرّب</button><button data-v="groups">🎥 الحصص اللايف</button><button data-v="assign" data-admin>📚 الواجبات</button><button data-v="files" data-admin>📄 ملفات المستويات للطلاب</button><button data-v="trainers" data-admin>🧑‍🏫 الترينرز</button><button data-v="keys">🔑 مفاتيح التصحيح</button><button data-v="placements">🎯 مراجعة اختبار المستوى <span class="cnt" id="cLeads"></span></button><button data-admin data-v="questions">✉️ الأسئلة <span class="cnt" id="cQ"></span></button>
     <button data-admin data-v="slots">📅 المواعيد والحجوزات</button><button data-admin data-v="shop">🛒 طلبات متجر الكتب <span class="cnt" id="cShop"></span></button><button data-admin data-v="packages">💳 الباقات والأسعار</button><button data-admin data-v="builder">🧩 صمّم باقتك (الأسعار)</button>
     <button data-admin data-v="reading">📰 القراءة اليومية</button><button data-admin data-v="videos">🎬 فيديوهات القواعد</button><button data-admin data-v="settings">⚙️ الإعدادات والباقات</button><button data-admin data-v="ai">🤖 التصحيح الفوري (إعدادات)</button><button data-admin data-v="signature">✍️ التوقيع على الشهادات</button><button data-admin data-v="account">🔐 الحساب</button><button type="button" id="pvGo">👀 عرض المنصة كطالب</button><a class="sideLink" href="/" target="_blank" rel="noopener">↗ فتح الموقع</a></aside>
   <main class="mainA" id="view"></main>
 </div>
 <script src="/assets/site.js?v=9edb6ad8e2"></script>
-<script src="reading.js?v=8c66d52e04"></script>
+<script src="live.js?v=237e37df6a"></script>
+<script src="reading.js?v=b32523c07f"></script>
 <script src="follow.js?v=9ef2686bda"></script>
-<script src="/app/mybooks.js?v=b3931df58c"></script>
+<script src="/app/mybooks.js?v=7e239c855b"></script>
 <script>
 (() => {
   const { $, $$, esc, wa } = DD;
@@ -674,21 +675,7 @@ const emailHtml = (e) => esc(e || "").replace(/([@.])/g, "<wbr>$1").replace(/-/g
       V.onclick = (e) => { const b = e.target.closest("[data-u]"); if (b) open(+b.dataset.u); };
       if (uid) open(uid);
     },
-    async groups() {
-      const d = await api("sessions"), isA = CAN("sessions");
-      V.innerHTML = `<h2>سيشن الكلام</h2>${isA ? `<div class="card"><b>إضافة سيشنز</b><div class="row3"><div><label class="f">اليوم</label><input class="f" type="date" id="gd"></div><div><label class="f">الأوقات (بتوقيت القاهرة)</label><input class="f de" id="gt" placeholder="19:00, 21:00"></div><div><label class="f">المستوى</label><select class="f" id="gl"><option value="">كل المستويات</option>${["A1", "A2", "B1", "B2"].map((l) => `<option>${l}</option>`).join("")}<option value="HIRE">Train to Hire (لازم الواجب قبل كل سيشن)</option></select></div><div><label class="f">أسبوع الكورس (اختياري)</label><select class="f" id="gwk"><option value="">السيشن الجاية للطالب = الأسبوع اللي بعده</option>${Array.from({ length: 12 }, (_, i) => `<option value="${i + 1}">الأسبوع ${i + 1}</option>`).join("")}</select><small class="muted">الطالب يقدر يحجز بس لما يخلّص الأسبوع ده كله (80%).</small></div>
-        <div><label class="f">العنوان / الموضوع</label><input class="f" id="gti" placeholder="Speaking Club: Arbeit"></div><div><label class="f">عدد الأماكن</label><input class="f" type="number" id="gc" value="6"></div><div><label class="f">لينك (Meet/Zoom)</label><input class="f de" id="gk" placeholder="https://meet.google.com/..."></div></div>
-        <label class="f">تكرار أسبوعي (عدد الأسابيع)</label><input class="f" type="number" id="gw" value="1" style="max-width:120px"><button class="btn navy" id="ga" style="margin-top:10px">أضف</button> <span class="msg" id="gm"></span></div>` : ""}
-        <h3 style="margin-top:18px">السيشنز</h3>${d.slots.map((s) => { const bs = d.bookings.filter((b) => b.slot_id === s.id); return `<div class="pkE"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>${dt(s.starts_at)} · ${esc(s.title || "")}${s.week ? ` <span class="pill">أسبوع ${s.week}</span>` : ""} ${s.level ? `<span class="pill de">${s.level}</span>` : ""}</b><span class="small">${s.booked}/${s.capacity} ${isA && !s.booked ? `<button class="btn soft sm" data-gdel="${s.id}">حذف</button>` : ""}</span></div>
-          <div style="display:flex;gap:6px;margin:6px 0"><input class="f small de" data-lk="${s.id}" value="${esc(s.link || "")}" placeholder="لينك السيشن"><button class="btn soft sm" data-lks="${s.id}">حفظ اللينك</button></div>${bs.map((b) => `<div class="small" style="display:flex;justify-content:space-between;padding:4px 0"><span>${esc(b.name)} <span class="de">${esc(b.phone || "")}</span></span>${b.attended ? "✅ حضر" : `<button class="btn soft sm" data-att="${b.id}">حضر ✓</button>`}</div>`).join("")}</div>`; }).join("") || "<p class='muted'>مفيش سيشنز.</p>"}`;
-      $("#ga") && ($("#ga").onclick = async () => { const day = $("#gd").value, times = $("#gt").value.split(/[,،\s]+/).filter(Boolean), weeks = Math.max(1, +$("#gw").value || 1), starts = [];
-        for (let w = 0; w < weeks; w++) times.forEach((t) => { const [h, m] = t.split(":"); const d0 = new Date(`${day}T${String(h).padStart(2, "0")}:${(m || "00").padStart(2, "0")}:00+02:00`); starts.push(new Date(d0.getTime() + w * 7 * 864e5).toISOString()); });
-        const r = await api("sessions", { method: "POST", body: { starts, level: $("#gl").value, week: $("#gwk") ? +$("#gwk").value || null : null, title: $("#gti").value, capacity: +$("#gc").value, link: $("#gk").value, minutes: 45 } }); $("#gm").textContent = `اتضاف ${r.added} ✓`; setTimeout(() => views.groups(), 600); });
-      V.onclick = async (e) => { const t = e.target;
-        if (t.dataset.att) { await api("sessions", { method: "POST", body: { attend: t.dataset.att } }); t.outerHTML = "✅ حضر"; }
-        if (t.dataset.gdel) { await api("sessions", { method: "POST", body: { delete: t.dataset.gdel } }); views.groups(); }
-        if (t.dataset.lks) { await api("sessions", { method: "POST", body: { update: t.dataset.lks, link: $(`[data-lk="${t.dataset.lks}"]`).value } }); t.textContent = "اتحفظ ✓"; } };
-    },
+    async groups() { await DDLiveAdmin(V, { api, esc, dt, CAN, again: () => views.groups() }); },
     async assign(lv = "A1") {
       const A = await api("assignments?level=" + lv);
       const SKA = { lesen: "📖 قراءة", hoeren: "🎧 استماع", schreiben: "✍️ كتابة", sprechen: "🎙️ كلام", pruefung: "📝 امتحان تجريبي" };

@@ -81,9 +81,16 @@ main .btn.gold, .card .btn.gold, .wrap .btn.gold >> nth=0 :: ابدأ الاخت
 #view .card >> nth=0 :: كم كلمة عليك اليوم. :: Words due today. :: Heute fällige Wörter.
 #view .btn >> nth=0 :: ابدأ المراجعة أو أضف كلمات المستوى. :: Review or add the words of a level. :: Wiederholen oder Wörter eines Niveaus hinzufügen.
 = mag | stu | mag |
-> القراءة اليومية | Daily reading | Tägliches Lesen
-~ مقال قصير جديد في مستواك، مع أسئلة ونقاط XP. | A short new article at your level with questions and XP. | Ein kurzer neuer Artikel auf deinem Niveau mit Fragen und XP.
-.rdc >> nth=0 :: افتح المقال واضغط على الكلمات الصعبة. :: Open the article and tap hard words. :: Artikel öffnen, schwere Wörter antippen.
+> القراءة اليومية: موضوع كل يوم | Daily reading: one topic a day | Tägliches Lesen: jeden Tag ein Thema
+~ موضوع جديد كل يوم مكتوب بخمسة مستويات. اختر مستواك واقرأ خمس دقائق. | A new topic every day, written at five levels. Choose yours and read for five minutes. | Jeden Tag ein neues Thema in fünf Niveaus. Wähle deins und lies fünf Minuten.
+[data-mlv] >> nth=1 :: اختر مستواك، ويمكنك أن تغيّره في أي وقت. :: Choose your level; change it any time. :: Niveau wählen, jederzeit änderbar.
+#mgHero .btn, #mgHero button, #mgHero :: موضوع اليوم: اضغط «اقرأ الآن». :: Today's topic: press “Read now”. :: Thema des Tages: „Jetzt lesen“.
+#mgWeek, .mgg >> nth=0 :: مواضيع الأيام السابقة. :: Topics of the last days. :: Themen der letzten Tage.
+= magart | stu | mag | click:#mgHero .btn, #mgHero button, #mgHero; scroll:.mgp, #mgPlay
+> داخل الموضوع: اقرأ واسمع وأجب | Inside the topic: read, listen, answer | Im Thema: lesen, hören, antworten
+~ النص بصوت ألماني مسجَّل، والكلمات المهمة تحتها خط. بعد النص: قاعدة واحدة وأسئلة وسؤال تكتب إجابته فتُصحَّح. | The text with a recorded German voice; key words are underlined. Then one grammar point, questions, and an answer you write that is corrected. | Der Text mit aufgenommener Stimme, wichtige Wörter unterstrichen. Danach eine Regel, Fragen und eine Antwort, die korrigiert wird.
+#mgPlay :: شغّل الصوت، والفقرة التي تُقرأ تتلوّن. :: Play the voice; the paragraph being read is marked. :: Ton starten; der gelesene Absatz wird markiert.
+#rdText .k, #rdText [data-k], #rdText b >> nth=0, .mgk >> nth=0 :: اضغط على أي كلمة لمعناها. :: Tap a word for its meaning. :: Wort antippen für die Bedeutung.
 = fun | stu | fun |
 > فيديوهات ومسلسلات | Videos and series | Videos und Serien
 ~ حلقات قصيرة في مستواك، ومعها كلمات وأسئلة. | Short episodes at your level with words and questions. | Kurze Folgen auf deinem Niveau mit Wörtern und Fragen.
@@ -98,12 +105,19 @@ main .btn.gold, .card .btn.gold, .wrap .btn.gold >> nth=0 :: ابدأ الاخت
 ~ اكتب أو سجّل صوتك وأرسل. يصلك تصحيح، ويراه مدرّبك. | Write or record and send. You get a correction and your trainer sees it. | Schreiben oder aufnehmen und abschicken. Du bekommst eine Korrektur, die Lehrkraft sieht sie.
 #view .card >> nth=0 :: اختر النوع: قراءة أو استماع أو كتابة أو كلام. :: Filter by skill. :: Nach Fertigkeit filtern.
 #view .card >> nth=1 :: واجبات الأسبوع وموعد التسليم. :: This week's tasks with the due date. :: Aufgaben der Woche mit Termin.
-= sess | stu | sess | scroll:#view .topline
-> جلسات المحادثة | Speaking sessions | Live-Termine
-~ احجز موعدك، ورابط الجلسة يظهر هنا قبلها بساعة. | Book a time; the link appears here one hour before. | Termin buchen; der Link erscheint eine Stunde vorher.
-#view .btn.navy >> nth=0 :: «احجز» في الموعد المناسب. :: Book the time that suits you. :: Passenden Termin buchen.
-#view .btn.soft >> nth=0 :: «إلغاء» حتى 12 ساعة قبل الموعد. :: Cancel up to 12 hours before. :: Absagen bis 12 Stunden vorher.
-#view .topline .chip, #view .topline span :: كم جلسة استخدمت. :: Sessions used. :: Genutzte Termine.
+= sess | stu | sess |
+> الحصص المباشرة | Live lessons | Live-Unterricht
+~ كل ما يخص حصصك مع المدرّب في مكان واحد: الموعد القادم، الدخول، الحجز، وملاحظات المدرّب بعد الحصة. | Everything about your lessons in one place: the next one, joining, booking, and the trainer's notes afterwards. | Alles zum Unterricht an einem Ort: nächster Termin, Beitritt, Buchung und Notizen danach.
+#lvNext [data-join] :: «ادخل الحصة»: يعمل قبل الموعد بساعة، ويفتح غرفة Google Meet. :: “Join the lesson”: works from one hour before and opens Google Meet. :: „Zum Unterricht“: ab einer Stunde vorher, öffnet Google Meet.
+#lvNext [data-lvc] :: الوقت الباقي على الحصة. :: Time left. :: Zeit bis zum Beginn.
+#lvNext .q >> nth=0 :: أضف الموعد إلى تقويم موبايلك. :: Add it to your calendar. :: In den Kalender eintragen.
+[data-book] >> nth=0 :: «احجز» في الموعد المناسب. :: Book the time that suits you. :: Passenden Termin buchen.
+#sessCount :: كم حصة استخدمت من باقتك. :: Lessons used from your package. :: Genutzte Stunden deines Pakets.
+= sess2 | stu | sess | scroll:.lvP
+> بعد الحصة: ملاحظات المدرّب | After the lesson: trainer's notes | Nach dem Unterricht: Notizen
+~ الكلمات الجديدة والمطلوب للمرة القادمة يظهران هنا. | New words and what to practise appear here. | Neue Wörter und Aufgaben stehen hier.
+.lvN >> nth=0 :: ملاحظات المدرّب عن الحصة. :: The trainer's notes. :: Notizen zur Stunde.
+.lvP .st >> nth=0 :: حضورك مسجَّل. :: Your attendance. :: Deine Teilnahme.
 = msgs | stu | msgs |
 > الرسائل مع المدرّب | Messages with your trainer | Nachrichten an deine Lehrkraft
 ~ اسأل في أي وقت، ويرد عليك مدرّبك. | Ask any time, your trainer answers. | Jederzeit fragen, deine Lehrkraft antwortet.
@@ -132,6 +146,15 @@ main .btn.gold, .card .btn.gold, .wrap .btn.gold >> nth=0 :: ابدأ الاخت
 > وحدة أطفال من الداخل | Inside a kids' unit | Eine Kindereinheit
 ~ خطوات قصيرة: كلمات بصور، جمل، حوار، ألعاب، ثم نجوم. | Short steps: picture words, sentences, dialogue, games, stars. | Kurze Schritte: Bildwörter, Sätze, Dialog, Spiele, Sterne.
 #view button >> nth=2 :: اضغط على الصورة لتسمع الكلمة. :: Tap a picture to hear the word. :: Bild antippen und Wort hören.
+= back | stu | mag | click:#mgHero .btn, #mgHero button, #mgHero
+> زر الرجوع | The back button | Der Zurück-Knopf
+~ في كل صفحة زر «رجوع» يعيدك إلى المكان نفسه الذي كنت فيه. وزر الرجوع في الموبايل يعمل بالطريقة نفسها. | Every page has a “Back” button that returns you to exactly where you were. The phone's own back key does the same. | Jede Seite hat „Zurück“ und bringt dich genau an die alte Stelle. Die Zurück-Taste des Handys auch.
+#ddBack :: ارجع إلى الصفحة السابقة وإلى مكانك فيها. :: Back to the previous page and your place in it. :: Zur vorigen Seite und Stelle zurück.
+= parent | par | /parent/ |
+> صفحة ولي الأمر | The parent page | Die Elternseite
+~ حساب مجاني لولي الأمر: ينشئ حسابًا لكل طفل، ويرى تقدّمه، ويصله تقرير أسبوعي. | A free parent account: create an account for each child, see the progress, get a weekly report. | Kostenloses Elternkonto: Kinderkonten anlegen, Fortschritt sehen, Wochenbericht.
+.tabs :: اختر الطفل. :: Choose the child. :: Kind wählen.
+#v .card >> nth=0 :: وحدة اليوم وما أنجزه الطفل. :: Today's unit and progress. :: Heutige Einheit und Fortschritt.
 = arcade | stu | /arcade/ |
 > الألعاب التعليمية | Learning games | Lernspiele
 ~ ألعاب تستخدم كلمات مستواك. تُفتح بعد مهمة التعلّم اليومية. | Games with the words of your level. They open after the daily learning task. | Spiele mit Wörtern deines Niveaus. Sie öffnen nach der täglichen Lernaufgabe.
@@ -194,20 +217,30 @@ a[href*="wa.me"] >> nth=0 :: أرسل التقرير على واتساب. :: Sen
 ~ الرد هنا يظهر للطالب في صفحة «المدرّب». | Your answer appears on the student's trainer page. | Die Antwort erscheint bei der Person unter „Trainer“.
 #view textarea, #thread input >> nth=0 :: اكتب الرد. :: Write the answer. :: Antwort schreiben.
 [data-u] >> nth=0 :: من عنده رسائل جديدة. :: Who has new messages. :: Wer neue Nachrichten hat.
-= a_groups | adm | groups |
-> سيشن الكلام: إضافة موعد وحجز | Speaking sessions: add a time | Live-Termine anlegen
-~ الموعد يُضاف هنا، فيحجزه الطالب من صفحته. إضافة المواعيد تحتاج صلاحية «إضافة وحذف جلسات المحادثة» من الأدمن. | Add the time here; students book it. Adding times needs the “sessions” permission from the admin. | Termin hier anlegen, Lernende buchen ihn. Dafür braucht es das Recht „Termine“ vom Admin.
-#gd :: اليوم. :: The day. :: Der Tag.
+= a_groups | adm | groups | click:#addC summary
+> الحصص اللايف: أضف مواعيد | Live lessons: add times | Live-Termine anlegen
+~ الموعد يُضاف هنا، فيحجزه الطالب من صفحته. المدرّب يحتاج صلاحية «إضافة وحذف جلسات المحادثة» ليضيف بنفسه. | Add the time here; students book it. Trainers need the “sessions” permission. | Termin hier anlegen, Lernende buchen ihn. Trainer brauchen das Recht „Termine“.
+#gd :: أول يوم. :: First day. :: Erster Tag.
 #gt :: الساعة بتوقيت القاهرة. اكتب أكثر من ساعة بفاصلة. :: Time (Cairo). Several times with commas. :: Uhrzeit (Kairo), mehrere mit Komma.
+#gw :: كم أسبوعًا يتكرر الموعد. :: How many weeks it repeats. :: Anzahl der Wochen.
 #gl :: المستوى. :: Level. :: Niveau.
+#gh :: المدرّب: حصصه تستخدم غرفته الثابتة. :: The trainer, whose room is used. :: Lehrkraft; ihr Raum wird benutzt.
 #gc :: عدد الأماكن. :: Number of places. :: Anzahl der Plätze.
-#gk :: رابط Meet أو Zoom. :: Meet or Zoom link. :: Link zu Meet oder Zoom.
-#ga :: أضف الموعد. :: Add. :: Anlegen.
+#ga :: أضف المواعيد. :: Add. :: Anlegen.
 = a_groups2 | tr | groups |
-> من حجز؟ وتسجيل الحضور | Who booked? Attendance | Wer hat gebucht? Anwesenheit
-~ تحت كل موعد أسماء من حجزوا وأزرار الحضور. | Under each time: who booked, with attendance buttons. | Unter jedem Termin: gebuchte Personen mit Anwesenheit.
-[data-att] >> nth=0 :: سجّل الحضور أو الغياب. :: Mark present or absent. :: Anwesend oder nicht.
-[data-lks] >> nth=0 :: غيّر رابط الجلسة. :: Change the session link. :: Link ändern.
+> الحصص اللايف: ابدأ الحصة | Live lessons: start | Live-Unterricht: starten
+~ المدرّب يحفظ غرفة Google Meet مرة واحدة، وبعدها كل حصة تبدأ بزر واحد. | The trainer saves the Google Meet room once; then every lesson starts with one button. | Der Meet-Raum wird einmal gespeichert, danach startet jede Stunde mit einem Klick.
+#room :: رابط غرفتك الثابتة من Google Meet (أو Teams أو Zoom). :: Your permanent Meet (or Teams, Zoom) link. :: Dein fester Meet-Link (oder Teams, Zoom).
+[data-open] >> nth=0 :: «ابدأ الحصة»: يفتح الغرفة، ويظهر للطالب أن المدرّب دخل. :: “Start”: opens the room and tells students you are in. :: „Starten“: öffnet den Raum und zeigt es den Lernenden.
+[data-att] >> nth=0 :: سجّل الحضور. ووقت دخول الطالب مكتوب بجانب اسمه. :: Mark attendance; the join time is next to the name. :: Anwesenheit; die Beitrittszeit steht daneben.
+[data-can] >> nth=0 :: إلغاء الحصة: ترجع لرصيد الطلاب وتصلهم رسالة. :: Cancel: the booking is given back and students get a message. :: Absagen: Buchung zurück und Nachricht an alle.
+= a_mag | adm | reading |
+> القراءة اليومية: تعمل وحدها | Daily reading: runs by itself | Tägliches Lesen: läuft allein
+~ كل يوم يُنشر موضوع بخمسة مستويات تلقائيًا. هنا ترى موضوع اليوم والأيام القادمة وكم طالبًا قرأ. | A topic at five levels is published automatically every day. | Jeden Tag erscheint automatisch ein Thema in fünf Niveaus.
+#mgNow :: موضوع اليوم، وعدد المواضيع الجاهزة، وحالة التشغيل الآلي. :: Today's topic, stock and automation status. :: Thema, Vorrat und Status.
+[data-mv] >> nth=0 :: اقرأ الموضوع قبل أن ينزل. :: Read it before it goes out. :: Vorher lesen.
+[data-mo="today"] >> nth=0 :: اجعله موضوع اليوم. :: Make it today's topic. :: Zum Thema des Tages machen.
+[data-mo="hold"] >> nth=0 :: أوقف موضوعًا لا يعجبك. :: Hold a topic. :: Thema anhalten.
 = a_books | tr | books |
 > الكتب وملفات المدرّب | Books and trainer files | Bücher und Dateien
 ~ كل الكتب تفاعلية وPDF، ومعها خطط الحصص لكل باقة. | All books, interactive and PDF, plus the session plans of every package. | Alle Bücher interaktiv und als PDF, dazu die Pläne für jedes Paket.

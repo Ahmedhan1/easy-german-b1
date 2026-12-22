@@ -17,7 +17,7 @@ const B = (process.env.BASE || 'http://127.0.0.1:8788'), out = (m) => console.lo
   await a.click('button[data-v=students]'); await a.waitForSelector('#stT'); await a.click('#stT tr:nth-child(2) details summary'); await a.check('[data-lv] >> nth=0'); await a.check('[data-lv] >> nth=1');
   await a.selectOption('select[data-tr] >> nth=0', { label: 'Coach Ahmed ' + globalThis.CN }); a.once('dialog', (d) => { out('ENROLL dialog: ' + d.message().replace(/\n/g, ' ')); d.accept(); }); await a.click('[data-enroll]'); await a.waitForTimeout(1500);
   // sessions + file
-  await a.click('button[data-v=groups]'); await a.waitForSelector('#ga'); await a.fill('#gd', new Date(Date.now() + 2 * 864e5).toISOString().slice(0, 10)); await a.fill('#gt', '19:00'); await a.selectOption('#gl', 'A1'); await a.fill('#gti', 'Speaking Club A1'); await a.fill('#gw', '2'); await a.click('#ga'); await a.waitForTimeout(1200);
+  await a.click('button[data-v=groups]'); await a.waitForSelector('#roomC'); await a.evaluate(() => { document.querySelector('#addC').open = true; }); await a.fill('#gd', new Date(Date.now() + 2 * 864e5).toISOString().slice(0, 10)); await a.fill('#gt', '19:00'); await a.selectOption('#gl', 'A1'); await a.fill('#gti', 'Speaking Club A1'); await a.fill('#gw', '2'); await a.click('#ga'); await a.waitForTimeout(1200);
   out('GROUP sessions: ' + (await a.$$eval('.pkE', (e) => e.length)));
   await a.click('button[data-v=files]'); await a.waitForSelector('#fu'); await a.selectOption('#fl', 'A1'); await a.fill('#ft', 'A1.1 Kursbuch'); await a.setInputFiles('#ff', __P.join(__FX, 'test.pdf')); await a.click('#fu'); await a.waitForTimeout(1200); out('FILES: ' + (await a.$$eval('table.t tr', (r) => r.length - 1)));
   // 3 student active

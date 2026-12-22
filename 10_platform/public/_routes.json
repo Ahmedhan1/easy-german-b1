@@ -58,7 +58,12 @@
     "/trial/homework",
     "/trial/",
     "/trial/shadowing",
-    "/verify/"
+    "/verify/",
+    "/magazin/*",
+    "/sitemap-magazin.xml",
+    "/llms-full.txt",
+    "/guide/choose-german-course/",
+    "/en/guide/choose-german-course/"
   ],
   "exclude": [
     "/learn/img/*",

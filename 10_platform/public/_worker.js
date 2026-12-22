@@ -2490,9 +2490,9 @@ async function rdRun(env, force) {
 const MAG_AHEAD = 5;
 /** topics for the automation: Wikipedia page, category, own picture, Arabic title @type {[string,string,string,string][]} */
 const MAG_TOPICS = [
-  ["Fahrrad", "Reisen", "gen/a2-fahrrad", "الدراجة: وسيلة المواصلات المفضلة"], ["Volkshochschule", "Bildung", "read/a1-kurs", "المدرسة الشعبية: كورسات للجميع"], ["Deutschlandticket", "Reisen", "read/b1-deutschlandticket", "تذكرة واحدة لكل ألمانيا"],
+  ["Fahrrad", "Reisen", "gen/a2-fahrrad", "الدراجة: وسيلة المواصلات المفضلة"], ["Volkshochschule", "Bildung", "read/a1-kurs", "المدرسة الشعبية: دورات للجميع"], ["Deutschlandticket", "Reisen", "read/b1-deutschlandticket", "تذكرة واحدة لكل ألمانيا"],
   ["Kleingarten", "Gesellschaft", "gen/l-a2-nachbarschaft", "الحديقة الصغيرة: عشق ألماني"], ["Honigbiene", "Natur", "gen/l-c1-stadtbaeume", "النحلة: أصغر عاملة وأهمها"], ["Photovoltaik", "Technologie", "gen/b2-energiewende", "كهرباء من الشمس"],
-  ["Duales Studium", "Karriere", "read/b2-dual", "دراسة وشغل معًا"], ["Wochenmarkt", "Ernährung", "gen/l-a1-markt", "سوق الأسبوع"], ["Bibliothek", "Kultur", "gen/s-a1-termin", "المكتبة: أكثر من كتب"], ["Wattenmeer", "Natur", "gen/a2-urlaub", "البحر الذي يختفي مرتين في اليوم"],
+  ["Duales Studium", "Karriere", "read/b2-dual", "دراسة وعمل معًا"], ["Wochenmarkt", "Ernährung", "gen/l-a1-markt", "سوق الأسبوع"], ["Bibliothek", "Kultur", "gen/s-a1-termin", "المكتبة: أكثر من كتب"], ["Wattenmeer", "Natur", "gen/a2-urlaub", "البحر الذي يختفي مرتين في اليوم"],
   ["Schwarzwald", "Reisen", "gen/l-a2-reise", "الغابة السوداء"], ["Hamburger Hafen", "Wirtschaft", "read/a2-hamburg", "ميناء هامبورج"], ["Wohngemeinschaft", "Gesellschaft", "read/b1-wg", "السكن المشترك"], ["Mülltrennung", "Umwelt", "read/b1-muell", "فصل القمامة خطوة بخطوة"],
   ["Elektroauto", "Technologie", "gen/bf-kfz", "السيارة الكهربائية"], ["Kindergarten", "Bildung", "gen/bf-erzieher", "كلمة ألمانية يعرفها العالم كله"], ["Buchdruck", "Geschichte", "gen/s-b2-zusammenfassen", "الاختراع الذي غيّر القراءة"], ["Wetter", "Natur", "gen/a1-wetter", "الطقس: أول موضوع في أي حديث"],
   ["Kartoffel", "Ernährung", "read/a1-kochen", "البطاطس: من الغرابة إلى كل طبق"], ["Handwerk", "Karriere", "gen/bf-elektro", "الحِرَف في ألمانيا"], ["Gleitzeit", "Karriere", "gen/l-b2-homeoffice", "مواعيد عمل مرنة"], ["Erste Hilfe", "Gesundheit", "gen/l-a2-erstehilfe", "الإسعافات الأولية"],
@@ -2586,13 +2586,85 @@ async function magTopic(env, page, cat, img, ar) {
   await env.DB.prepare("INSERT OR IGNORE INTO magazine_topics (key, title, ar, cat, img, facts, src, status, reason, created) VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10)").bind(magKey(page), page, ar, cat, img, text, JSON.stringify(src), ok ? "writing" : "failed", ok ? null : "no usable page", now()).run();
   return { key: magKey(page), topic: ok };
 }
+// ---------- The public magazine (/magazin/): every published topic of ours as an open page – the B1 text with its key words,
+// grammar point and an Arabic summary – so that search engines and AI assistants find something new under our name every
+// day. Texts written by the automation stay inside the platform. /llms-full.txt: the facts and current prices as plain text.
+/** @param {any} t */
+const hx = (t) => String(t == null ? "" : t).replace(/[&<>"']/g, (c) => "&#" + c.charCodeAt(0) + ";");
+/** @param {Request} req @param {Env} env @param {string} p @returns {Promise<Response>} */
+async function magPublic(req, env, p) {
+  const DB = env.DB, H = { "Cache-Control": "public, max-age=600", "X-Content-Type-Options": "nosniff" };
+  const list = async (/** @type {number} */ n) => /** @type {any[]} */ ((await DB.prepare("SELECT d.day, d.key, b.data FROM magazine_days d JOIN magazine_bank b ON b.key = d.key AND b.lv = 'B1' AND b.by <> 'ai' WHERE d.day <= ?1 AND NOT EXISTS (SELECT 1 FROM magazine_days e WHERE e.key = d.key AND e.day > d.day) ORDER BY d.day DESC LIMIT ?2").bind(today(), n).all()).results || []).map((r) => ({ day: r.day, key: r.key, ...JSON.parse(r.data) }));
+  if (p === "/llms-full.txt") {
+    const base = await (await env.ASSETS.fetch(new Request(new URL("/llms.txt", req.url)))).text(), P = await getPackages(env), M = await list(14).catch(() => []);
+    const en = (/** @type {any} */ v) => v && typeof v === "object" && !Array.isArray(v) ? v.en : v;
+    return new Response(`${base.trim()}\n\n## Current packages and prices (Egypt, in Egyptian pounds; updated ${today()})\n\n${P.map((x) => `- ${en(x.name) || String(x.id).toUpperCase()}: ${x.price_new} EGP${x.price_old > x.price_new ? ` (regular price ${x.price_old} EGP)` : ""}${en(x.period || x.dur || x.duration) ? `, ${en(x.period || x.dur || x.duration)}` : ""}${en(x.tag || x.tagline || x.desc) ? ` – ${en(x.tag || x.tagline || x.desc)}` : ""}`).join("\n")}\n\nVisitors in other countries see prices in their own currency on ${SITE}/#packages\n\n## Latest free reading texts (German B1 with Arabic word list)\n\n${M.map((x) => `- [${x.title}](${SITE}/magazin/${x.key}/): ${x.summary}`).join("\n") || "- " + SITE + "/magazin/"}\n`, { headers: { ...H, "Content-Type": "text/plain; charset=utf-8" } });
+  }
+  if (p === "/sitemap-magazin.xml") { const M = await list(1000); return new Response(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n<url><loc>${SITE}/magazin/</loc><lastmod>${M[0] ? M[0].day : today()}</lastmod><changefreq>daily</changefreq></url>\n${M.map((x) => `<url><loc>${SITE}/magazin/${hx(x.key)}/</loc><lastmod>${x.day}</lastmod></url>`).join("\n")}\n</urlset>\n`, { headers: { ...H, "Content-Type": "application/xml; charset=utf-8" } }); }
+  const m = p.match(/^\/magazin\/(?:([a-z0-9-]{1,40})\/?)?$/); if (!m) return env.ASSETS.fetch(req);
+  if (m[1] && !p.endsWith("/")) return new Response(null, { status: 301, headers: { Location: p + "/" } });
+  const shell = await (await env.ASSETS.fetch(new Request(new URL("/magazin/", req.url)))).text(), M = await list(m[1] ? 7 : 60);
+  const put = (/** @type {any} */ o) => new Response(shell.replace(/<!--mag:head-->[\s\S]*?<!--\/mag:head-->/, () => `<title>${hx(o.t)}</title>\n<meta name="description" content="${hx(o.d)}">\n<meta name="robots" content="index, follow, max-image-preview:large">\n<link rel="canonical" href="${o.u}">\n<meta property="og:type" content="article"><meta property="og:site_name" content="dabei Deutsch"><meta property="og:url" content="${o.u}"><meta property="og:title" content="${hx(o.t)}"><meta property="og:description" content="${hx(o.d)}"><meta property="og:image" content="${o.img}">\n<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${o.img}">\n<link rel="alternate" type="text/plain" href="/llms-full.txt" title="llms-full.txt">\n<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": o.ld }).replace(/</g, "\\u003c")}</script>
+<style>.mgx{max-width:860px}.mgx p.de{font-size:19px;line-height:1.85}.mgx img.top{width:100%;height:auto;border-radius:16px}.mgx table{width:100%;border-collapse:collapse}.mgx td,.mgx th{padding:9px 8px;border-bottom:1px solid var(--line);text-align:start}.mgL{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}.mgL a{color:inherit;text-decoration:none}.mgL img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:12px}</style>`).replace(/<!--mag:body-->[\s\S]*?<!--\/mag:body-->/, () => o.b), { headers: { ...H, "Content-Type": "text/html; charset=utf-8" } });
+  const org = { "@type": "EducationalOrganization", "@id": SITE + "/#org", name: "dabei Deutsch", url: SITE + "/", logo: SITE + "/icon-512.png" }, pic = (/** @type {any} */ x) => x.img ? (String(x.img).startsWith("/") ? x.img : `/learn/img/${x.img}.webp`) : "/assets/og.jpg";
+  const cards = (/** @type {any[]} */ L) => `<div class="mgL">${L.map((x) => `<a class="card" href="/magazin/${hx(x.key)}/"><img src="${hx(pic(x))}" alt="" loading="lazy" width="300" height="200"><p class="small muted" style="margin:8px 0 0">${x.day} · A1–C1</p><h3 lang="de" dir="ltr" style="margin:4px 0;text-align:start">${hx(x.title)}</h3><p style="margin:0">${hx(x.ar)}</p></a>`).join("")}</div>`;
+  if (!m[1]) return put({ t: "نصوص ألماني للقراءة مع الترجمة والكلمات – موضوع جديد كل يوم | dabei Deutsch", d: "نصوص ألماني قصيرة عن الحياة في ألمانيا، كل يوم موضوع جديد: نص B1 مجاني مع ملخص عربي وجدول كلمات وقاعدة، ونفس الموضوع بمستويات A1 وA2 وB2 وC1 داخل المنصة.", u: SITE + "/magazin/", img: SITE + "/assets/og.jpg",
+    ld: [org, { "@type": "CollectionPage", name: "Deutsch lesen: jeden Tag ein Thema", url: SITE + "/magazin/", inLanguage: ["de", "ar"], isPartOf: { "@id": SITE + "/#org" } }, { "@type": "ItemList", itemListElement: M.slice(0, 30).map((x, i) => ({ "@type": "ListItem", position: i + 1, url: `${SITE}/magazin/${x.key}/`, name: x.title })) }],
+    b: `<section class="lh"><div class="wrap"><div class="crumb"><a href="/">dabei Deutsch</a> › المجلة اليومية</div><h1>نصوص ألماني للقراءة: موضوع جديد كل يوم</h1><p>نص قصير عن الحياة في ألمانيا مع ملخص بالعربي وجدول كلمات وقاعدة واحدة. نص B1 مجاني هنا، ونفس الموضوع بخمسة مستويات مع الصوت والأسئلة داخل المنصة.</p><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px"><a class="btn gold" href="/test/">اختبر مستواك مجانًا</a><a class="btn ghost" style="color:#fff" href="/#packages">شاهد الباقات</a></div></div></section><section style="padding-top:40px"><div class="wrap">${cards(M) || ""}</div></section>` });
+  const row = /** @type {any} */ (await DB.prepare("SELECT MIN(d.day) first, MAX(d.day) day, b.data FROM magazine_days d JOIN magazine_bank b ON b.key = d.key AND b.lv = 'B1' AND b.by <> 'ai' WHERE d.key = ?1 AND d.day <= ?2").bind(m[1], today()).first());
+  if (!row || !row.data) return env.ASSETS.fetch(new Request(new URL("/404", req.url))).then((r) => new Response(r.body, { status: 404, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" } }));
+  const x = JSON.parse(row.data), u = `${SITE}/magazin/${m[1]}/`, img = SITE + pic(x);
+  return put({ t: `${x.title} – نص ألماني B1 مع الترجمة والكلمات | dabei Deutsch`, d: `${x.ar}: نص ألماني مستوى B1 مع ملخص عربي و${(x.gloss || []).length} كلمة مشروحة وقاعدة. ${x.summary}`.slice(0, 300), u, img,
+    ld: [org, { "@type": ["Article", "LearningResource"], headline: x.title, description: x.summary, abstract: x.sum_ar, inLanguage: "de", educationalLevel: "B1", learningResourceType: "reading text", teaches: x.gram ? x.gram.t : undefined, about: x.cat, image: img, datePublished: row.first, dateModified: row.day, mainEntityOfPage: u, isAccessibleForFree: true, author: { "@id": SITE + "/#org" }, publisher: { "@id": SITE + "/#org" }, articleBody: x.paras.join("\n\n") },
+      { "@type": "DefinedTermSet", name: "Wortschatz: " + x.title, hasDefinedTerm: (x.gloss || []).map((/** @type {any} */ g) => ({ "@type": "DefinedTerm", name: (g.g ? g.g + " " : "") + g.l, description: `${g.ar} / ${g.en}` })) },
+      { "@type": "BreadcrumbList", itemListElement: [["dabei Deutsch", SITE + "/"], ["المجلة اليومية", SITE + "/magazin/"], [x.title, u]].map(([name, item], i) => ({ "@type": "ListItem", position: i + 1, name, item })) }],
+    b: `<section class="lh"><div class="wrap"><div class="crumb"><a href="/">dabei Deutsch</a> › <a href="/magazin/">المجلة اليومية</a></div><span class="lvb" style="margin-top:14px">B1</span><h1 lang="de" dir="ltr" style="text-align:start">${hx(x.title)}</h1><p>${hx(x.ar)}</p></div></section>
+<section style="padding-top:36px"><div class="wrap mgx" style="margin:0 auto"><img class="top" src="${hx(pic(x))}" alt="${hx(x.title)}" width="860" height="574" fetchpriority="high"><div class="card" style="margin:18px 0"><h2 style="font-size:22px;margin-top:0">عن ماذا يتحدث النص؟</h2><p>${hx(x.sum_ar)}</p></div>
+<article lang="de" dir="ltr">${x.paras.map((/** @type {string} */ q) => `<p class="de">${hx(q)}</p>`).join("")}</article>
+<div class="card" style="margin:18px 0"><h2 style="font-size:22px;margin-top:0">كلمات النص</h2><table><thead><tr><th>Deutsch</th><th>العربية</th><th>English</th></tr></thead><tbody>${(x.gloss || []).map((/** @type {any} */ g) => `<tr><td lang="de"><bdi>${hx((g.g ? g.g + " " : "") + g.l)}</bdi></td><td>${hx(g.ar)}</td><td lang="en"><bdi>${hx(g.en)}</bdi></td></tr>`).join("")}</tbody></table></div>
+${x.gram ? `<div class="card"><h2 style="font-size:22px;margin-top:0">القاعدة: <bdi lang="de">${hx(x.gram.t)}</bdi></h2><p>${hx(x.gram.ar)}</p><p class="de" lang="de" dir="ltr">${hx(x.gram.ex)}</p></div>` : ""}
+<div class="card" style="margin:18px 0;text-align:center;background:linear-gradient(135deg,#FFF4CC,#fff)"><h2 style="font-size:22px;margin-top:0">نفس الموضوع بمستوى A1 وA2 وB2 وC1</h2><p>داخل المنصة تسمع النص بصوت ألماني، وتضغط على أي كلمة لمعناها، وتجيب عن الأسئلة، وتكتب رأيك فيُصحَّح.</p><a class="btn gold" href="/account/#register">أنشئ حسابًا مجانيًا</a> <a class="btn navy" href="/test/">اختبر مستواك</a></div>
+${M.some((q) => q.key !== m[1]) ? `<h2 style="font-size:24px">مواضيع أخرى</h2>${cards(M.filter((q) => q.key !== m[1]).slice(0, 6))}` : ""}</div></section>` });
+}
+/** tells the search engines behind Bing, Copilot, ChatGPT search and others about a new page (IndexNow) @param {Env} env @param {string} key */
+async function indexNow(env, key) {
+  if (env.AI_MOCK || env.STANDBY) return; const k = "cbb0fa6fa5b40929499e36242c689b28";
+  await fetch("https://api.indexnow.org/indexnow", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ host: "dabeideutsch.com", key: k, keyLocation: `${SITE}/${k}.txt`, urlList: [`${SITE}/magazin/${key}/`, SITE + "/magazin/"] }), signal: AbortSignal.timeout(8000) });
+}
+// ---------- Live lessons: Google Meet (or Teams / Zoom), run from the platform. Every trainer saves one permanent room; a
+// session uses its own link when it has one, otherwise the room of its trainer. Students never see a link before the
+// window opens: they press «enter», the server checks the booking, notes the time and answers with the link.
+const LIVE_BEFORE = 3600e3, LIVE_AFTER = 30 * 60e3;
+/** a meeting link of a known service, or "" @param {any} v */
+function liveLink(v) {
+  try { const l = new URL(String(v || "").trim()); return l.protocol === "https:" && !l.username && !l.password && /^(meet\.google\.com|teams\.microsoft\.com|teams\.live\.com|([\w-]+\.)?zoom\.us)$/.test(l.hostname) && l.pathname.length > 3 && l.href.length < 600 ? l.href : ""; } catch { return ""; }
+}
+/** @param {Env} env @param {any} slot @returns {Promise<string>} */
+async function liveRoom(env, slot) {
+  if (String(slot.link || "").trim()) { try { const l = new URL(String(slot.link)); return l.protocol === "https:" && !l.username && !l.password ? l.href : ""; } catch { return ""; } }
+  const r = /** @type {any} */ (await env.DB.prepare("SELECT v FROM service_state WHERE k = ?1").bind("room:" + int(slot.host)).first());
+  return r ? liveLink(r.v) : "";
+}
+/** @param {string} t */
+const cairo = (t) => new Date(t).toLocaleString("ar-EG-u-nu-latn", { timeZone: "Africa/Cairo", weekday: "long", day: "numeric", month: "long", hour: "numeric", minute: "2-digit" });
+/** the reminder of a session, once, as a message in the student's inbox (3 hours before) @param {Env} env */
+async function liveRemind(env) {
+  const t = Date.now(), L = /** @type {any[]} */ ((await env.DB.prepare("SELECT s.id, s.starts_at, s.title FROM slots s LEFT JOIN live_rooms r ON r.slot_id = s.id WHERE s.kind = 'session' AND s.booked > 0 AND s.starts_at > ?1 AND s.starts_at <= ?2 AND r.reminded IS NULL LIMIT 10").bind(new Date(t).toISOString(), new Date(t + 3 * 3600e3).toISOString()).all()).results || []);
+  for (const s of L) {
+    if (!await env.DB.prepare("INSERT INTO live_rooms (slot_id, reminded) VALUES (?1,?2) ON CONFLICT(slot_id) DO UPDATE SET reminded = excluded.reminded WHERE live_rooms.reminded IS NULL RETURNING slot_id").bind(s.id, now()).first()) continue;
+    await env.DB.prepare("INSERT INTO messages (user_id, created, sender, body) SELECT b.user_id, ?2, 'admin', ?3 FROM bookings b WHERE b.slot_id = ?1 AND b.status = 'booked' AND b.user_id IS NOT NULL").bind(s.id, now(), `⏰ تذكير: حصتك المباشرة ${s.title ? "«" + s.title + "» " : ""}موعدها ${cairo(s.starts_at)} (بتوقيت القاهرة). ادخلها من قسم «الحصص المباشرة»، وباب الدخول يُفتح قبلها بساعة.`).run();
+  }
+  return L.length;
+}
 /** @param {Env} env the cron's call: today's topic first, then one step of writing (at most one step every 5 minutes) */
 async function cronTick(env) {
   const out = /** @type {any} */ ({ mag: null, step: null });
   if (rdCfg(await getSettings(env)).mag !== false) {
     out.mag = await magPublish(env).catch((e) => ({ error: String(e.message || e).slice(0, 200) }));
+    if (out.mag && out.mag.published) await indexNow(env, out.mag.key).catch(() => {});
     if (await env.DB.prepare("INSERT INTO service_state (k, v, at) VALUES ('mag_step', '', ?1) ON CONFLICT(k) DO UPDATE SET at = excluded.at WHERE service_state.at < ?2 RETURNING k").bind(now(), new Date(Date.now() - 3e5).toISOString()).first()) out.step = await magStep(env).catch((e) => ({ error: String(e.message || e).slice(0, 200) }));
   }
+  out.remind = await liveRemind(env).catch((e) => String(e.message || e).slice(0, 100));
   await env.DB.prepare("INSERT INTO service_state (k, v, at) VALUES ('tick', ?1, ?2) ON CONFLICT(k) DO UPDATE SET v = excluded.v, at = excluded.at").bind(JSON.stringify(out).slice(0, 2000), now()).run();
   return out;
 }
@@ -2923,7 +2995,7 @@ async function studentApi(req, env, p, ctx) {
   }
   if (p === "/api/me/books" && Mth === "GET") {
     const base = String(((await getSettings(env)).links || {}).books || "https://books.dabeideutsch.com/").replace(/\/?$/, "/");
-    const to = /^\/(a1|a2|b1|b2|kompass\/(a1|a2|b1|b2)|band\d{1,3}\/(#k\d{1,3}|\?review=1)?)?$/.test(new URL(req.url).searchParams.get("to") || "") ? new URL(req.url).searchParams.get("to") : "/";
+    const to = /^\/(a1|a2|b1|b2|kompass\/(a1|a2|b1|b2)|band\d{1,3}\/(#k\d{1,3}|\?review=1)?|buch\/(beg-a1|beg-a2|beg-b1|erk-b2))?$/.test(new URL(req.url).searchParams.get("to") || "") ? new URL(req.url).searchParams.get("to") : "/";
     const go = (loc) => new Response(null, { status: 302, headers: { Location: loc, "Cache-Control": "no-store", "Referrer-Policy": "no-referrer" } });
     // the site language (i18n.js adds ?lang= to every link to the books) goes to the books site, which keeps it in its own cookie
     const lg = ["ar", "en", "de"].includes(new URL(req.url).searchParams.get("lang") || "") ? new URL(req.url).searchParams.get("lang") : "";
@@ -3009,7 +3081,7 @@ async function studentApi(req, env, p, ctx) {
     const trainer = u.trainer_id ? await q("SELECT name, phone FROM users WHERE id = ?1 AND role = 'trainer' AND status = 'active'", u.trainer_id) : null;
     const unread = (await q("SELECT COUNT(*) n FROM messages WHERE user_id = ?1 AND sender <> 'student' AND seen = 0", u.id)).n;
     const used = enr ? (await q("SELECT COUNT(*) n FROM bookings b JOIN slots s ON s.id = b.slot_id WHERE b.user_id = ?1 AND s.kind = 'session' AND b.status = 'booked' AND s.starts_at >= ?2", u.id, enr.start)).n : 0;
-    const next = (await q("SELECT s.* FROM bookings b JOIN slots s ON s.id = b.slot_id WHERE b.user_id = ?1 AND b.status = 'booked' AND s.starts_at > ?2 ORDER BY s.starts_at LIMIT 1", u.id, now()));
+    const next = (await q("SELECT s.*, (SELECT name FROM users t WHERE t.id = s.host) host_name, (SELECT started FROM live_rooms r WHERE r.slot_id = s.id) started FROM bookings b JOIN slots s ON s.id = b.slot_id WHERE b.user_id = ?1 AND b.status = 'booked' AND b.attended = 0 AND strftime('%s', s.starts_at) + COALESCE(s.minutes, 45) * 60 > ?2 ORDER BY s.starts_at LIMIT 1", u.id, Math.floor(Date.now() / 1000)));
     const ex = level ? await exStatus(level) : null;
     const streak = (await DB.prepare("SELECT DISTINCT substr(created,1,10) d FROM points WHERE user_id = ?1 ORDER BY d DESC LIMIT 60").bind(u.id).all()).results.map((x) => x.d);
     let st = 0; for (let i = 0; i < streak.length; i++) { const d = new Date(Date.now() - i * 864e5).toISOString().slice(0, 10); if (streak.includes(d)) st++; else if (i > 0) break; }
@@ -3017,7 +3089,7 @@ async function studentApi(req, env, p, ctx) {
     const tr = await DB.prepare("SELECT trial_until FROM leads WHERE (user_id = ?1 OR phone = ?2) AND trial_until IS NOT NULL ORDER BY id LIMIT 1").bind(u.id, u.phone || "-").first();
     const ent = await entitlements(env, req, u);
     // the link of a course session only once its week of the course is complete (mastery course)
-    if (next && next.kind === "session" && next.level !== "HIRE" && env.COURSE_FINAL_GRADES === "1") next.link = null;
+    if (next && next.kind === "session") { const st = Date.parse(next.starts_at); next.link = null; next.join_ready = Date.now() >= st - LIVE_BEFORE; }   // the address comes from /api/me/sessions/join
     if (next && next.link && next.level !== "HIRE" && level && CWEEKS[level] && enr) { await courseTables(env);
       const w = next.week ? int(next.week) : ((await sessWeeks(env, u.id, level, enr.start)).find((x) => x.id === next.id) || { w: 0 }).w;
       if (w && !sessionWeekOk(await courseState(env, u, level, ent), w).ok) next.link = null; }
@@ -3338,21 +3410,22 @@ async function studentApi(req, env, p, ctx) {
     return json({ ok: true, score, detail, passed: passed === 1, ai, cert, ...(late ? { late: true } : {}) });
   }
   const explicitWeek = env.COURSE_FINAL_GRADES === "1";
-  if (p === "/api/me/sessions/join" && Mth === "POST" && explicitWeek) {
+  if (p === "/api/me/sessions/join" && Mth === "POST") {
     const b = await body(req, 2000);
     await courseTables(env);
-    const slot = await DB.prepare(`SELECT s.* FROM slots s JOIN bookings b ON b.slot_id = s.id
-      WHERE s.id = ?1 AND s.kind = 'session' AND b.user_id = ?2 AND b.status = 'booked'`).bind(int(b.slot_id),u.id).first();
-    if (!slot || slot.level === "HIRE") return json({ok:false,error:"booking"},403);
-    const gate = await fixedSessionWeek(env,req,u,String(slot.level || level),slot.week);
-    if (!gate.ok) return json({ok:false,error:"week",need:gate},403);
+    const slot = /** @type {any} */ (await DB.prepare(`SELECT s.* FROM slots s JOIN bookings b ON b.slot_id = s.id
+      WHERE s.id = ?1 AND s.kind = 'session' AND b.user_id = ?2 AND b.status = 'booked'`).bind(int(b.slot_id),u.id).first());
+    if (!slot) return json({ok:false,error:"booking"},403);
+    if (slot.level !== "HIRE") {   // the same course-week rule as in the list below
+      let gate = /** @type {any} */ ({ ok: true });
+      if (explicitWeek) gate = await fixedSessionWeek(env,req,u,String(slot.level || level),slot.week);
+      else if (level && CWEEKS[level]) { const w = slot.week ? int(slot.week) : ((await sessWeeks(env, u.id, level, enr.start)).find((x) => x.id === slot.id) || { w: 0 }).w; if (w) gate = sessionWeekOk(await courseState(env, u, level, await entitlements(env, req, u)), w); }
+      if (!gate.ok) return json({ok:false,error:"week",need:gate},403); }
     const start = Date.parse(slot.starts_at), end = start + Number(slot.minutes || 45) * 60000;
-    if (!(Date.now() >= start - 3600e3 && Date.now() <= end)) return json({ok:false,error:"time"},409);
-    try {
-      const link = new URL(String(slot.link || ""));
-      if (link.protocol !== "https:" || link.username || link.password) throw new Error("link");
-      return json({ok:true,link:link.href},200,{"Cache-Control":"private, no-store"});
-    } catch { return json({ok:false,error:"link"},503); }
+    if (!(Date.now() >= start - LIVE_BEFORE && Date.now() <= end + LIVE_AFTER)) return json({ok:false,error:"time"},409);
+    const link = await liveRoom(env, slot); if (!link) return json({ok:false,error:"link"},503);
+    await DB.prepare("INSERT OR IGNORE INTO live_visits (slot_id, user_id, joined) VALUES (?1,?2,?3)").bind(slot.id, u.id, now()).run();
+    return json({ok:true,link},200,{"Cache-Control":"private, no-store"});
   }
   if (p === "/api/me/sessions") {
     if (Mth === "POST") {
@@ -3401,8 +3474,8 @@ async function studentApi(req, env, p, ctx) {
     }
     const Es = await entitlements(env, req, u), hireOn = (/** @type {string[]} */ (Es.sec || [])).includes("hire") ? 1 : 0;
     await courseTables(env);
-    const open0 = (await DB.prepare("SELECT id, starts_at, minutes, title, capacity, booked, level, week FROM slots WHERE kind = 'session' AND starts_at > ?1 AND (level IS NULL OR level = '' OR level = ?2 OR (level = 'HIRE' AND ?3 = 1)) ORDER BY starts_at LIMIT 40").bind(now(), level, hireOn).all()).results;
-    const mine0 = (await DB.prepare("SELECT s.id, s.starts_at, s.minutes, s.title, s.link, s.kind, s.level, s.week, b.attended FROM bookings b JOIN slots s ON s.id = b.slot_id WHERE b.user_id = ?1 AND b.status = 'booked' ORDER BY s.starts_at DESC").bind(u.id).all()).results;
+    const open0 = (await DB.prepare("SELECT id, starts_at, minutes, title, capacity, booked, level, week, (SELECT name FROM users t WHERE t.id = slots.host) host_name FROM slots WHERE kind = 'session' AND starts_at > ?1 AND (level IS NULL OR level = '' OR level = ?2 OR (level = 'HIRE' AND ?3 = 1)) ORDER BY starts_at LIMIT 40").bind(now(), level, hireOn).all()).results;
+    const mine0 = (await DB.prepare("SELECT s.id, s.starts_at, s.minutes, s.title, s.link, s.kind, s.level, s.week, b.attended, r.started, r.note, r.rec_url, t.name host_name FROM bookings b JOIN slots s ON s.id = b.slot_id LEFT JOIN live_rooms r ON r.slot_id = s.id LEFT JOIN users t ON t.id = s.host WHERE b.user_id = ?1 AND b.status = 'booked' ORDER BY s.starts_at DESC").bind(u.id).all()).results;
     // every session shows the course week it belongs to and whether that week is complete (to book it and to join it)
     const CSs = level && CWEEKS[level] ? await courseState(env, u, level, Es) : null, booked = CSs ? await sessWeeks(env, u.id, level, enr.start) : [];
     const wkOf = (/** @type {any} */ s, /** @type {boolean} */ isMine) => explicitWeek ? (s.week || null) : s.level === "HIRE" || !CSs ? null : s.week ? int(s.week) : isMine ? (booked.find((x) => x.id === s.id) || { w: null }).w : booked.length + 1;
@@ -3416,9 +3489,9 @@ async function studentApi(req, env, p, ctx) {
     const mine = await Promise.all(mine0.map(async (/** @type {any} */ s) => {
       const {w,g} = explicitWeek && s.kind === "session" && s.level && s.level !== level && s.level !== "HIRE"
         ? { w:s.week, g:await fixedSessionWeek(env,req,u,s.level,s.week) } : slotGate(s,true);
-      const check = explicitWeek && s.kind === "session" && s.level !== "HIRE";
+      const check = s.kind === "session";
       const start = Date.parse(s.starts_at), end = start + Number(s.minutes || 45)*60000;
-      return { ...s, cw:w, cw_ok:g.ok, join_ready:check && g.ok && Date.now() >= start - 3600e3 && Date.now() <= end, link:!check && g.ok ? s.link : null };
+      return { ...s, cw:w, cw_ok:g.ok, join_ready:check && g.ok && Date.now() >= start - LIVE_BEFORE && Date.now() <= end + LIVE_AFTER, link:!check && g.ok ? s.link : null };
     }));
     // used = the same count the booking rule uses (booked since the start of this subscription), with the period it covers (audit #93)
     const used = (await DB.prepare("SELECT COUNT(*) n FROM bookings b JOIN slots s ON s.id = b.slot_id WHERE b.user_id = ?1 AND s.kind = 'session' AND b.status = 'booked' AND s.starts_at >= ?2").bind(u.id, enr.start).first()).n;
@@ -3959,17 +4032,38 @@ async function staffApi(req, env, p, staff) {
     return json({ ok: true });
   }
   if (p === "/api/admin/sessions") {
-    if (Mth === "GET") return json({ slots: (await DB.prepare("SELECT * FROM slots WHERE kind = 'session' AND starts_at > ?1 ORDER BY starts_at").bind(new Date(Date.now() - 14 * 864e5).toISOString()).all()).results,
-      bookings: (await DB.prepare("SELECT b.id, b.slot_id, b.user_id, b.attended, u.name, u.phone FROM bookings b JOIN users u ON u.id = b.user_id JOIN slots s ON s.id = b.slot_id WHERE s.kind = 'session' AND b.status = 'booked' AND s.starts_at > ?1").bind(new Date(Date.now() - 14 * 864e5).toISOString()).all()).results });
+    if (Mth === "GET") return json({ me: int(staff.uid), room: (/** @type {any} */ (await DB.prepare("SELECT v FROM service_state WHERE k = ?1").bind("room:" + int(staff.uid)).first()) || {}).v || "",
+      hosts: (await DB.prepare("SELECT u.id, u.name, s.v room FROM users u LEFT JOIN service_state s ON s.k = 'room:' || u.id WHERE u.role = 'trainer' AND u.status = 'active' ORDER BY u.name").all()).results.map((/** @type {any} */ h) => ({ id: h.id, name: h.name, room: !!h.room })),
+      slots: (await DB.prepare("SELECT s.*, r.started, r.note, r.rec_url, t.name host_name FROM slots s LEFT JOIN live_rooms r ON r.slot_id = s.id LEFT JOIN users t ON t.id = s.host WHERE s.kind = 'session' AND s.starts_at > ?1 ORDER BY s.starts_at").bind(new Date(Date.now() - 14 * 864e5).toISOString()).all()).results,
+      bookings: (await DB.prepare("SELECT b.id, b.slot_id, b.user_id, b.attended, u.name, u.phone, v.joined FROM bookings b JOIN users u ON u.id = b.user_id LEFT JOIN live_visits v ON v.slot_id = b.slot_id AND v.user_id = b.user_id JOIN slots s ON s.id = b.slot_id WHERE s.kind = 'session' AND b.status = 'booked' AND s.starts_at > ?1").bind(new Date(Date.now() - 14 * 864e5).toISOString()).all()).results });
     const b = await body(req, 10000);
     if (b.attend) { const bk = await DB.prepare("SELECT * FROM bookings WHERE id = ?1").bind(int(b.attend)).first(); if (bk && !bk.attended) { await DB.prepare("UPDATE bookings SET attended = 1 WHERE id = ?1").bind(bk.id).run(); await addPoints(env, bk.user_id, PTS.session, "session"); } return json({ ok: true }); }
+    // the trainer's permanent room (saved once), opening a session, the note and the recording link after it
+    if (b.room !== undefined) { const l = liveLink(b.room); if (!l && String(b.room).trim()) return json({ ok: false, error: "اللينك لازم يكون من Google Meet أو Teams أو Zoom" }, 400);
+      await DB.prepare("INSERT INTO service_state (k, v, at) VALUES (?1,?2,?3) ON CONFLICT(k) DO UPDATE SET v = excluded.v, at = excluded.at").bind("room:" + int(staff.uid), l, now()).run(); return json({ ok: true, room: l }); }
+    if (b.open) { const s = /** @type {any} */ (await DB.prepare("SELECT * FROM slots WHERE id = ?1 AND kind = 'session'").bind(int(b.open)).first()); if (!s) return json({ ok: false }, 404);
+      let link = await liveRoom(env, s);
+      if (!link) { link = await liveRoom(env, { host: int(staff.uid) }); if (!link) return json({ ok: false, error: "احفظ لينك غرفتك الأول (فوق في الصفحة)" }, 400);
+        await DB.prepare("UPDATE slots SET link = ?2 WHERE id = ?1").bind(s.id, link).run(); }   // someone stands in: the students go to this room
+      if (Date.now() > Date.parse(s.starts_at) - LIVE_BEFORE) await DB.prepare("INSERT INTO live_rooms (slot_id, started) VALUES (?1,?2) ON CONFLICT(slot_id) DO UPDATE SET started = COALESCE(live_rooms.started, excluded.started)").bind(s.id, now()).run();
+      return json({ ok: true, link }); }
+    if (b.after) { const rec = str(b.rec_url, 500).trim(); if (rec && !/^https:\/\/[^\s"'<>]+$/.test(rec)) return json({ ok: false, error: "لينك التسجيل لازم يبدأ بـ https" }, 400);
+      if (!await DB.prepare("SELECT 1 FROM slots WHERE id = ?1 AND kind = 'session'").bind(int(b.after)).first()) return json({ ok: false }, 404);
+      await DB.prepare("INSERT INTO live_rooms (slot_id, note, rec_url) VALUES (?1,?2,?3) ON CONFLICT(slot_id) DO UPDATE SET note = excluded.note, rec_url = excluded.rec_url").bind(int(b.after), str(b.note, 2000).trim() || null, rec || null).run(); return json({ ok: true }); }
+    // a booked session that cannot take place: the bookings are given back and every student gets a message
+    if (b.cancel) { if (!staff.can("sessions")) return json({ ok: false, error: "إلغاء الحصص يحتاج صلاحية من الأدمن." }, 403);
+      const s = /** @type {any} */ (await DB.prepare("SELECT * FROM slots WHERE id = ?1 AND kind = 'session'").bind(int(b.cancel)).first()); if (!s) return json({ ok: false }, 404);
+      if (Date.parse(s.starts_at) < Date.now()) return json({ ok: false, error: "الحصة دي بدأت خلاص" }, 400);
+      const R = await DB.batch([DB.prepare("INSERT INTO messages (user_id, created, sender, body) SELECT b.user_id, ?2, 'admin', ?3 FROM bookings b WHERE b.slot_id = ?1 AND b.status = 'booked' AND b.user_id IS NOT NULL").bind(s.id, now(), `نعتذر: الحصة المباشرة يوم ${cairo(s.starts_at)} أُلغيت. رجعت الحصة إلى رصيدك، ويمكنك حجز موعد آخر من «الحصص المباشرة».`),
+        DB.prepare("UPDATE bookings SET status = 'cancelled' WHERE slot_id = ?1 AND status = 'booked'").bind(s.id), DB.prepare("DELETE FROM slots WHERE id = ?1").bind(s.id)]);
+      await audit(env, staff, "session.cancel", s.id, { starts_at: s.starts_at, students: R[1].meta.changes }); return json({ ok: true, students: R[1].meta.changes }); }
     if ((b.delete || (b.starts || []).length) && !staff.can("sessions")) return json({ ok: false, error: "إضافة وحذف الجلسات يحتاج صلاحية من الأدمن." }, 403);
     if (b.delete) { await DB.prepare("DELETE FROM slots WHERE id = ?1 AND kind = 'session' AND booked = 0").bind(int(b.delete)).run(); return json({ ok: true }); }
     if (b.update) { await DB.prepare("UPDATE slots SET link = ?2 WHERE id = ?1 AND kind = 'session'").bind(int(b.update), str(b.link, 300)).run(); return json({ ok: true }); }
     const list = (b.starts || []).filter((x) => !isNaN(Date.parse(x))).slice(0, 60);
     // the course week the session belongs to (1–12; empty = the student's next session follows the next completed week)
     await courseTables(env); const wk = int(b.week) >= 1 && int(b.week) <= 12 ? int(b.week) : null;
-    if (list.length) await DB.batch(list.map((x) => DB.prepare("INSERT INTO slots (starts_at, minutes, kind, capacity, level, title, link, week) VALUES (?1,?2,'session',?3,?4,?5,?6,?7)").bind(new Date(x).toISOString(), int(b.minutes, 45), Math.max(1, int(b.capacity, 6)), LEVELS.includes(b.level) || b.level === "HIRE" ? b.level : null, str(b.title, 120), str(b.link, 300), b.level === "HIRE" ? null : wk)));
+    if (list.length) await DB.batch(list.map((x) => DB.prepare("INSERT INTO slots (starts_at, minutes, kind, capacity, level, title, link, week, host) VALUES (?1,?2,'session',?3,?4,?5,?6,?7,?8)").bind(new Date(x).toISOString(), int(b.minutes, 45), Math.max(1, int(b.capacity, 6)), LEVELS.includes(b.level) || b.level === "HIRE" ? b.level : null, str(b.title, 120), str(b.link, 300), b.level === "HIRE" ? null : wk, (staff.role === "admin" ? int(b.host) : int(staff.uid)) || null)));
     return json({ ok: true, added: list.length });
   }
   if (p === "/api/admin/assignments") {
@@ -4022,12 +4116,18 @@ async function bookPdf(env, band, L) {
   const fn = `dabei-Deutsch_${b.code}_${b.title.replace(/[^\w]+/g, "-")}.pdf`.replace(/-+/g, "-");
   return new Response(f.body, { headers: { "Content-Type": "application/pdf", "Content-Length": String(f.size), "Content-Disposition": `inline; filename="${fn}"`, "Cache-Control": "private, no-store", ...H } });
 }
+// the publishers' books of the books site: they open with any book of the same level (see LIB and PUBS in 05_digital/scale/src/worker.js)
+const PUB_BOOKS = [["NW-A1", 101, "A1", "Netzwerk neu A1 · Kursbuch", "Klett"], ["NWU-A1", 102, "A1", "Netzwerk neu A1 · Übungsbuch", "Klett"], ["FIT-A1", 103, "A1", "Fit fürs Goethe-Zertifikat A1", "Hueber"], ["BEG-A1", 0, "A1", "Begegnungen A1+", "Schubert"],
+  ["NW-A2", 104, "A2", "Netzwerk neu A2 · Kursbuch", "Klett"], ["NWU-A2", 105, "A2", "Netzwerk neu A2 · Übungsbuch", "Klett"], ["PT-A2", 106, "A2", "Prüfungstraining Goethe-Zertifikat A2", "Cornelsen"], ["BEG-A2", 0, "A2", "Begegnungen A2+", "Schubert"],
+  ["SP-B1", 107, "B1", "Spektrum Deutsch B1+", "Schubert"], ["ZB1", 108, "B1", "Zertifikat B1 neu · 15 Übungsprüfungen", "Hueber"], ["MIB-P", 109, "B1", "Menschen im Beruf · Pflege B1", "Hueber"], ["BEG-B1", 0, "B1", "Begegnungen B1+", "Schubert"],
+  ["SP-B2", 110, "B2", "Spektrum Deutsch B2", "Schubert"], ["ERK-B2", 0, "B2", "Erkundungen B2", "Schubert"]].map(([code, n, level, title, pub]) => ({ code, level, title, pub, to: n ? `/band${n}/` : `/buch/${String(code).toLowerCase()}` }));
 /** @param {Env} env @param {any} E @param {string | null} lic @param {string} pkg */
 async function library(env, E, lic, pkg) {
   const man = await pdfManifest(env), kid = isKids(pkg), lvs = kid ? [] : E.all ? LEVELS : E.levels || [], P = /** @type {Record<number, any>} */ ({});
   if (lic) { const k = String(lic).toUpperCase().replace(/[^A-Z0-9]/g, "").replace(/(.{4})(?=.)/g, "$1-");
     for (const r of /** @type {any[]} */ ((await env.DB.prepare("SELECT band, data FROM book_progress WHERE lic_key = ?1 AND band > 0").bind(k).all().catch(() => ({ results: [] }))).results || [])) { let d = /** @type {any} */ ({}); try { d = JSON.parse(r.data) || {}; } catch {} P[r.band] = Object.values(d.done || {}).filter(Boolean).length; } }
   return { trial: !!E.trial, levels: lvs, kids: !!(E.all || kid || (E.paid && (E.sec || []).includes("kids"))),
+    pubs: E.trial ? [] : PUB_BOOKS.filter((b) => lvs.includes(b.level)),
     books: SHOP_BOOKS.filter((b) => (E.trial ? b.band === 1 : lvs.includes(b.level))).map((b) => ({ ...b, done: Math.min(b.ch, P[b.band] || 0), pdf: !E.trial && !!man[b.band], pages: man[b.band] ? man[b.band].pages : null, mb: man[b.band] ? Math.round(man[b.band].bytes / 1e5) / 10 : null })) };
 }
 const DEFAULT_SHOP = {
@@ -4935,6 +5035,7 @@ export default {
       return new Response(r.body, { status: r.status, headers: h });
     }
     if (p.startsWith("/arcade/media/")) { if (!env.SECRET) return new Response("server not configured", { status: 500 }); try { return await arcadeMedia(req, env, p); } catch { return new Response("error", { status: 500 }); } }
+    if (req.method === "GET" && (p.startsWith("/magazin/") || p === "/sitemap-magazin.xml" || p === "/llms-full.txt")) { try { return await magPublic(req, env, p); } catch { return env.ASSETS.fetch(new Request(new URL(p === "/llms-full.txt" ? "/llms.txt" : p.startsWith("/magazin/") ? "/magazin/" : "/404", req.url))); } }
     if (!p.startsWith("/api/") && p !== "/trial/book-data.js") {
       const asset = await env.ASSETS.fetch(req);
       if (req.method !== "GET" || !asset.ok || !asset.headers.get("Content-Type")?.includes("text/html") || p.startsWith("/admin/")) return asset;
