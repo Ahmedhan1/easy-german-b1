@@ -82,7 +82,7 @@ const LV = ['A1', 'A2', 'B1', 'B2'];
     await p.evaluate((id) => { const b = document.createElement('button'); b.dataset.lgo = JSON.stringify(['read', 'B1', id]); document.body.appendChild(b); b.click(); }, t.id); await p.waitForSelector('.ordP');
     const ordQ = t.q.find((q) => q.t === 'order'); for (let k = 0; k < ordQ.o.length; k++) await p.click(`.ordP .o[data-k="${k}"]`);
     await p.click('[data-qcheck]'); ok(lg + ': reading order question checks the order', (await p.$$('.ordA .o.ok')).length === ordQ.o.length);
-    ok(lg + ': no broken images on the reading list', await p.evaluate(async () => { const b = document.createElement('button'); b.dataset.lgo = JSON.stringify(['read', 'A2']); document.body.appendChild(b); b.click(); await new Promise((r) => setTimeout(r, 1500)); return [...document.querySelectorAll('img')].every((i) => i.complete && i.naturalWidth > 0); }));
+    ok(lg + ': no broken images on the reading list', await p.evaluate(async () => { const b = document.createElement('button'); b.dataset.lgo = JSON.stringify(['read', 'A2']); document.body.appendChild(b); b.click(); await new Promise((r) => setTimeout(r, 1500)); for (const i of document.querySelectorAll('img[loading=lazy]')) { i.scrollIntoView({ block: 'center', behavior: 'instant' }); for (let k = 0; k < 40 && !i.complete; k++) await new Promise((r) => setTimeout(r, 50)); } return [...document.querySelectorAll('img')].every((i) => i.complete && i.naturalWidth > 0); }));
     // learning path: grammar step and recommendations after a weak result
     await openTab(p, 'learn'); await p.waitForSelector('.lw');
     ok(lg + ': learning path starts with grammar', /gram/.test(await p.$eval('.lw [data-lgo]', (e) => e.dataset.lgo)));
