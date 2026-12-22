@@ -29,7 +29,7 @@ for lv, n in WEEKS.items():
             t = h[i]
             items.append({'week': wk, 'skill': 'hoeren', 'kind': 'text', 'required': 0, 'ref': ['hear', lv, t['id']],
                           'title': f"Hören · {t['t']}",
-                          'task': f"Hören Sie „{t['t']}“ (App → Hören → {lv}) zuerst ohne Text und beantworten Sie die Fragen. Notieren Sie hier 3 Informationen, die Sie verstanden haben. / اسمع من غير ما تقرا النص، جاوب الأسئلة، واكتب هنا 3 معلومات فهمتها."})
+                          'task': f"Hören Sie „{t['t']}“ (App → Hören → {lv}) zuerst ohne Text und beantworten Sie die Fragen. Notieren Sie hier 3 Informationen, die Sie verstanden haben. / استمع دون قراءة النص، وأجب عن الأسئلة، ثم اكتب هنا 3 معلومات فهمتها."})
         if i < len(w):
             t = w[i]
             items.append({'week': wk, 'skill': 'schreiben', 'kind': 'text', 'required': 0 if t.get('optional') else 1, 'ref': ['write', lv, t['id']],
@@ -50,7 +50,7 @@ for lv, n in WEEKS.items():
                               'title': case['t'], 'task': 'Bearbeiten Sie die fünf Fragen. Begründen Sie zwei Antworten mit je einer Textstelle. / أجب عن الأسئلة الخمسة، واكتب الدليل من النص لإجابتين.'})
             items.append({'week': wk, 'skill': 'pruefung', 'kind': 'text', 'required': 0, 'ref': ['prep', lv, 'mock'],
                           'title': f"Probeprüfung {lv}",
-                          'task': f"Machen Sie die komplette Probeprüfung {lv} (App → Prüfungstraining) und schreiben Sie hier Ihr Ergebnis pro Modul und was Ihnen schwer gefallen ist. / اعمل الامتحان التجريبي الكامل واكتب هنا نتيجتك في كل جزء وإيه اللي كان صعب."})
+                          'task': f"Machen Sie die komplette Probeprüfung {lv} (App → Prüfungstraining) und schreiben Sie hier Ihr Ergebnis pro Modul und was Ihnen schwer gefallen ist. / حلّ الامتحان التجريبي الكامل، ثم اكتب هنا نتيجتك في كل جزء وما الذي كان صعبًا."})
     out[lv] = items
 json.dump(out, open(os.path.join(B, 'hwplan.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
 print({lv: len(v) for lv, v in out.items()})
