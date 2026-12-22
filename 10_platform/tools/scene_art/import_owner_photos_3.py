@@ -12,7 +12,7 @@ P = Path(__file__).resolve().parents[2]; I = P / "public" / "learn" / "img"
 CUT = {"s-c1-bewerbung": (.2, .06, 1, .86)}   # left part shows the emblem of the United Nations, which may not be used
 n, kb, seen = 0, 0, set()
 for f in sorted(Path(sys.argv[1]).rglob("*.webp")) + sorted(Path(sys.argv[1]).rglob("*.png")) + sorted(Path(sys.argv[1]).rglob("*.jp*g")):
-    s = f.stem
+    s = re.sub(r"^f-", "bf-", f.stem)
     if s.startswith("b-c1-"): d, w, h, lim = P / "content" / "pics" / "c1-book", 1200, 1600 if "cover" in s else 800, 260
     elif s.startswith("c1-"): d, w, h, lim = I / "read", 768, 512, 70
     elif re.match(r"[ls]-c1-|b-|bf-", s): d, w, h, lim = I / "gen", 768, 512, 70
