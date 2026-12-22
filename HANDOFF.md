@@ -13,7 +13,7 @@ The original Codex workspace was not available; all work was rebuilt from 0876ce
 - **Tests:** learn 182, learn2 101, course 48, kids 36, lesson_videos 32, mastery 54, plan_access 15, outage 12, adminmobile 17, global_checkout, market_plan and homework_receipts (both on a clean local DB, the second with HOMEWORK_RECEIPTS=1), offline_ui, fast_check pass. shop and subscribe: one FAIL each, "gis is not defined" (Google's script is blocked in the sandbox).
 - **Not tested:** video with sound, microphone, real parent mail, real quota exhaustion, live site signed in as a student.
 - **Repository is PUBLIC on GitHub** (`visibility: public`); going private costs Actions minutes, see docs/ops/REPO_PRIVACY_REPORT.md. Owner decides.
-- **Deploying from the sandbox:** the proxy replaces upload tokens: upload assets through the Cloudflare connector, then deploy without assets. From GitHub: `deploy.yml`.
+- **Deploying from the sandbox:** pass the full 40-character sha to `--commit-hash` (dr.yml reads it for the standby); the proxy replaces upload tokens: upload assets through the Cloudflare connector, then deploy without assets. From GitHub: `deploy.yml`.
 - **Do not touch trainer Mostafa Nasser's account** until the owner says so.
 - **Next:** Taptap Send receiver name and number from the owner -> admin shop settings only, never Git.
 
