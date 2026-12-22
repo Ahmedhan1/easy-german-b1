@@ -3,19 +3,19 @@ goal: Ich kann Namen, E-Mail-Adressen und Straßen mit der Buchstabiertafel buch
 goal: Ich kann Kunden-, Telefon- und Bestellnummern sicher verstehen und wiederholen. | أقدر أفهم وأعيد أرقام العملاء والتليفونات والطلبات من غير غلط.
 goal: Ich kann Datum und Uhrzeit richtig sagen (am ersten März, um halb drei). | أقدر أقول التاريخ والساعة صح (am ersten März, um halb drei).
 goal: Ich kann Daten zur Kontrolle wiederholen und Fehler höflich korrigieren. | أقدر أعيد البيانات للتأكيد وأصحّح الغلط بأدب.
-warm: Wie viele Missverständnisse am Telefon kommen von falschen Zahlen oder Namen? Erzählen Sie ein Beispiel. | قد إيه سوء الفهم في التليفون بييجي من أرقام أو أسامي غلط؟ احكي مثال.
-warm: Wie buchstabiert man auf Arabisch am Telefon? Gibt es auch eine Tafel? | بنتهجّى بالعربي في التليفون إزاي؟ فيه جدول؟
+warm: Wie viele Missverständnisse am Telefon kommen von falschen Zahlen oder Namen? Erzählen Sie ein Beispiel. | كم مرة يأتي سوء الفهم على الهاتف من أرقام أو أسماء خاطئة؟ احكِ مثالًا.
+warm: Wie buchstabiert man auf Arabisch am Telefon? Gibt es auch eine Tafel? | كيف نتهجّى بالعربية على الهاتف؟ هل يوجد جدول؟
 warm: Welche Zahlen sind auf Deutsch schwer für Sie? Warum? | أنهي أرقام صعبة عليك بالألماني؟ وليه؟
 
 video: Z8m-FKUnN_s | 0 | 200 | Deutschweb | Die deutsche Buchstabiertafel – Buchstabieren am Telefon
-vpre: Hören Sie die Buchstabiertafel und sprechen Sie jedes Wort laut nach. Welche Wörter kennen Sie nicht? | اسمع جدول التهجئة وقول كل كلمة بصوت عالي. أنهي كلمات مش معروفة لك؟
+vpre: Hören Sie die Buchstabiertafel und sprechen Sie jedes Wort laut nach. Welche Wörter kennen Sie nicht? | اسمع جدول التهجئة وقل كل كلمة بصوت عالٍ. أي كلمات لا تعرفها؟
 vq: Warum braucht man eine Buchstabiertafel? | Viele Buchstaben klingen ähnlich. ; Deutsche Namen sind immer lang. ; Telefone sind laut. | حروف كتير شبه بعض في الصوت (B/P, D/T, M/N).
 vq: Wie sagt man das D? | D wie Dora ; D wie Daniel ; D wie Doktor | D wie Dora.
 vq: Welches Wort steht für das N? | Nordpol ; Norbert ; Nudel | N wie Nordpol.
 vq: Wie buchstabiert man das Z? | Z wie Zeppelin ; Z wie Zebra ; Z wie Zucker | Z wie Zeppelin.
 vq: Welches Wort steht für das Ü? | Übermut ; Übung ; Überweisung | Ü wie Übermut (في الجدول القديم).
-more: 27BJ_-VHmvU | einfach Deutsch mit Flora | B1–B2: So telefonierst du sicher auf Deutsch | فيه أمثلة كتير لأرقام ومواعيد في مكالمات حقيقية.
-listen: DW – Langsam gesprochene Nachrichten | https://learngerman.dw.com/de/langsam-gesprochene-nachrichten/s-60040332 | كل يوم اكتب كل الأرقام اللي بتسمعها في الأخبار.
+more: 27BJ_-VHmvU | einfach Deutsch mit Flora | B1–B2: So telefonierst du sicher auf Deutsch | توجد أمثلة كثيرة لأرقام ومواعيد في مكالمات حقيقية.
+listen: DW – Langsam gesprochene Nachrichten | https://learngerman.dw.com/de/langsam-gesprochene-nachrichten/s-60040332 | اكتب كل يوم كل الأرقام التي تسمعها في الأخبار.
 
 w: buchstabieren (hat buchstabiert) | يتهجّى | to spell | Können Sie Ihren Namen bitte buchstabieren?
 w: die Buchstabiertafel, -n | جدول التهجئة | spelling alphabet | Ich benutze immer die Buchstabiertafel.
@@ -25,7 +25,7 @@ w: der Nachname, -n | اسم العيلة | surname | Mein Nachname ist Abdelrah
 w: die E-Mail-Adresse, -n | الإيميل | email address | Wie lautet Ihre E-Mail-Adresse?
 w: der Punkt, -e | نقطة | dot | ahmed Punkt hany …
 w: der Bindestrich, -e | الشَرطة (-) | hyphen | Mit Bindestrich geschrieben.
-w: der Unterstrich, -e | الشَرطة اللي تحت (_) | underscore | mona Unterstrich fathy
+w: der Unterstrich, -e | الشَرطة السفلية (_) | underscore | mona Unterstrich fathy
 w: das At-Zeichen | علامة @ | at sign | Nach dem At-Zeichen kommt gmail.
 w: die Postleitzahl, -en | الرقم البريدي | postcode | Die Postleitzahl ist 10115.
 w: die Hausnummer, -n | رقم البيت | house number | Hausnummer 14 b.
@@ -40,39 +40,39 @@ w: korrigieren (hat korrigiert) | يصحّح | to correct | Darf ich kurz korrig
 
 r: Bitten | Könnten Sie das bitte buchstabieren? | ممكن تتهجّاها من فضلك؟
 r: Bitten | Können Sie die Nummer bitte langsam wiederholen? | ممكن تعيد الرقم ببطء؟
-r: Buchstabieren | H wie Heinrich, A wie Anton, N wie Nordpol, Y wie Ypsilon. | H زي Heinrich، A زي Anton …
-r: Kontrolle | Ich wiederhole: 0 1 7 0 – 3 2 2 – 4 5 6 7. Ist das richtig? | بعيد: … كده صح؟
+r: Buchstabieren | H wie Heinrich, A wie Anton, N wie Nordpol, Y wie Ypsilon. | H مثل Heinrich، A مثل Anton …
+r: Kontrolle | Ich wiederhole: 0 1 7 0 – 3 2 2 – 4 5 6 7. Ist das richtig? | أعيد: … هل هذا صحيح؟
 r: Kontrolle | Habe ich das richtig notiert: …? | كتبتها صح: …؟
-r: Korrigieren | Nicht ganz: Nicht B wie Berta, sondern P wie Paula. | مش بالظبط: مش B، P.
+r: Korrigieren | Nicht ganz: Nicht B wie Berta, sondern P wie Paula. | ليس بالضبط: ليس B، بل P.
 r: Korrigieren | Entschuldigung, ich habe mich vertan. Richtig ist … | آسف، غلطت. الصح …
 r: Datum | Am ersten März / am 1. 3. | يوم 1 مارس
 r: Uhrzeit | Um halb drei / um 14:30 Uhr | الساعة 2 ونص
 
 who: A | Karim Saad, Kundenservice ReiseWelt | كريم سعد، خدمة عملاء ReiseWelt
 who: B | Frau Pfeiffer, Kundin | فراو فايفر، عميلة
-sit: Eine Kundin möchte ihre E-Mail-Adresse und ihren Termin ändern. Karim nimmt die Daten genau auf. | عميلة عايزة تغيّر إيميلها وميعادها. كريم بياخد البيانات بالظبط.
-A: ReiseWelt Kundenservice, Karim Saad, guten Morgen. | خدمة عملاء ReiseWelt، معاك كريم سعد، صباح الخير.
-B: Guten Morgen. Pfeiffer hier. Ich möchte meine E-Mail-Adresse ändern. | صباح النور. أنا فايفر. عايزة أغيّر الإيميل بتاعي.
+sit: Eine Kundin möchte ihre E-Mail-Adresse und ihren Termin ändern. Karim nimmt die Daten genau auf. | عميلة تريد تغيير إيميلها وموعدها. كريم يسجّل البيانات بدقة.
+A: ReiseWelt Kundenservice, Karim Saad, guten Morgen. | خدمة عملاء ReiseWelt، معك كريم سعد، صباح الخير.
+B: Guten Morgen. Pfeiffer hier. Ich möchte meine E-Mail-Adresse ändern. | صباح النور. أنا فايفر. أريد أن أغيّر إيميلي.
 A: Gern. Wie ist Ihr Nachname? Könnten Sie ihn bitte buchstabieren? | تحت أمرك. اسم العيلة إيه؟ ممكن تتهجّيه؟
-B: P wie Paula, F wie Friedrich, E wie Emil, I wie Ida, F wie Friedrich, F wie Friedrich, E wie Emil, R wie Richard. | P زي Paula، F زي Friedrich …
+B: P wie Paula, F wie Friedrich, E wie Emil, I wie Ida, F wie Friedrich, F wie Friedrich, E wie Emil, R wie Richard. | P مثل Paula، F مثل Friedrich …
 A: Danke, also Pfeiffer mit Doppel-F. Und Ihr Geburtsdatum, bitte? | شكرًا، يعني فايفر بـ FF. وتاريخ ميلادك من فضلك؟
 B: Der 14. März 1987. | 14 مارس 1987.
 A: Vielen Dank. Wie lautet die neue E-Mail-Adresse? | شكرًا. الإيميل الجديد إيه؟
 B: anna Punkt pfeiffer at web Punkt de. Alles klein geschrieben. | anna نقطة pfeiffer آت web نقطة de. كله حروف صغيرة.
-A: Ich wiederhole: anna Punkt pfeiffer, mit Doppel-F, at web Punkt de. Ist das richtig? | بعيد: anna نقطة pfeiffer بـ FF آت web نقطة de. كده صح؟
-B: Ja, genau. Und ich möchte meinen Beratungstermin verschieben. Er ist am 3. Juni. | أيوه بالظبط. وعايزة أأجّل ميعاد الاستشارة. هو يوم 3 يونيو.
-A: Ich sehe den Termin: am dritten Juni um halb elf. Wann passt es Ihnen besser? | شايف الميعاد: يوم 3 يونيو الساعة 10 ونص. إمتى يناسبك أكتر؟
-B: Geht der 13. Juni am Nachmittag? | ينفع 13 يونيو بعد الضهر؟
-A: Am dreizehnten Juni habe ich um 15 Uhr oder um Viertel nach vier einen Termin frei. | يوم 13 يونيو عندي ميعاد فاضي الساعة 3 أو 4 وربع.
+A: Ich wiederhole: anna Punkt pfeiffer, mit Doppel-F, at web Punkt de. Ist das richtig? | أعيد: anna نقطة pfeiffer بـ FF آت web نقطة de. هل هذا صحيح؟
+B: Ja, genau. Und ich möchte meinen Beratungstermin verschieben. Er ist am 3. Juni. | نعم بالضبط. وأريد أن أؤجّل موعد الاستشارة. هو يوم 3 يونيو.
+A: Ich sehe den Termin: am dritten Juni um halb elf. Wann passt es Ihnen besser? | أرى الموعد: يوم 3 يونيو الساعة العاشرة والنصف. متى يناسبكِ أكثر؟
+B: Geht der 13. Juni am Nachmittag? | هل يمكن 13 يونيو بعد الظهر؟
+A: Am dreizehnten Juni habe ich um 15 Uhr oder um Viertel nach vier einen Termin frei. | يوم 13 يونيو عندي موعد متاح الساعة 3 أو الرابعة والربع.
 B: Um Viertel nach vier, bitte. | الساعة 4 وربع من فضلك.
-A: Gern. Also: Freitag, 13. Juni, 16:15 Uhr. Sie bekommen die Bestätigung an Ihre neue E-Mail-Adresse. | تمام. يعني: الجمعة 13 يونيو الساعة 4:15. هيوصلك التأكيد على الإيميل الجديد.
+A: Gern. Also: Freitag, 13. Juni, 16:15 Uhr. Sie bekommen die Bestätigung an Ihre neue E-Mail-Adresse. | تمام. إذن: الجمعة 13 يونيو الساعة 4:15. سيصلكِ التأكيد على الإيميل الجديد.
 B: Wunderbar, vielen Dank! | ممتاز، شكرًا جدًا!
 
 g: Ordinalzahlen, Datum und Uhrzeit | الأعداد الترتيبية والتاريخ والساعة | Ordinal numbers, dates and times
 gr: التاريخ بالألماني بالعدد الترتيبي: 1. = erste، 2. = zweite، 3. = dritte، 7. = siebte. من 4 لـ 19 بنزوّد ‎-te، ومن 20 ‎-ste. | Dates use ordinal numbers: erste, zweite, dritte, siebte; 4–19 add -te, from 20 add -ste.
 gr: „Heute ist der erste Mai“ (Nominativ: der …te). لكن مع am: „am ersten Mai“ (Dativ: am …ten). | «Heute ist der erste Mai» but «am ersten Mai».
 gr: الساعة الرسمية: 14:30 = vierzehn Uhr dreißig. في الكلام: halb drei (يعني 2:30!)، Viertel nach vier (4:15)، Viertel vor fünf (4:45). | Official: vierzehn Uhr dreißig; spoken: halb drei = 2:30, Viertel nach / vor.
-gr: الأرقام الكبيرة: بنقرا الآحاد قبل العشرات: 47 = siebenundvierzig. أرقام التليفون بتتقال رقم رقم أو اتنين اتنين. | Units before tens: 47 = siebenundvierzig. Phone numbers digit by digit or in pairs.
+gr: الأرقام الكبيرة: نقرأ الآحاد قبل العشرات: 47 = siebenundvierzig. أرقام الهاتف تُقال رقمًا رقمًا أو اثنين اثنين. | Units before tens: 47 = siebenundvierzig. Phone numbers digit by digit or in pairs.
 gt: Zahl | der … (Nominativ) | am … (Dativ)
 gt: 1. | der erste | am ersten
 gt: 3. | der dritte | am dritten
@@ -81,40 +81,40 @@ gt: 13. | der dreizehnte | am dreizehnten
 gt: 20. | der zwanzigste | am zwanzigsten
 gt: 31. | der einunddreißigste | am einunddreißigsten
 gx: Der Termin ist am vierzehnten März. | الميعاد يوم 14 مارس.
-gx: Heute ist der dritte Juni. | النهارده 3 يونيو.
-gx: Wir treffen uns um halb drei. | هنتقابل الساعة 2 ونص.
+gx: Heute ist der dritte Juni. | اليوم 3 يونيو.
+gx: Wir treffen uns um halb drei. | سنلتقي الساعة الثانية والنصف.
 gq: Der Termin ist am ___ Juni. (3.) | dritten ; dritte ; dreiten | am + Dativ → dritten.
 gq: Heute ist der ___ Mai. (1.) | erste ; ersten ; einste | der + Nominativ → erste.
 gq: „Halb drei“ bedeutet ___ Uhr. | 2:30 ; 3:30 ; 3:00 | halb drei = نص ساعة قبل التلاتة.
 gq: 16:15 Uhr = ___ vier. | Viertel nach ; Viertel vor ; halb | 4 وربع.
 gq: Mein Geburtstag ist am ___ Juli. (7.) | siebten ; siebenten ; sieben | 7. → siebte / am siebten.
-gq: 47 = ___ | siebenundvierzig ; vierzigsieben ; vierundsiebzig | الآحاد الأول: sieben-und-vierzig.
+gq: 47 = ___ | siebenundvierzig ; vierzigsieben ; vierundsiebzig | الآحاد أولًا: sieben-und-vierzig.
 gq: Die Rechnung kommt am ___ jedes Monats. (20.) | zwanzigsten ; zwanzigten ; zwanzig | من 20 ‎-ste → am zwanzigsten.
 gq: 15:45 Uhr = ___ vier. | Viertel vor ; Viertel nach ; halb | ربع ساعة قبل 4.
 mist: Der Termin ist am drei Juni. | Der Termin ist am dritten Juni. | التاريخ بالعدد الترتيبي.
 mist: halb drei = 3:30 | halb drei = 2:30 | halb = نص ساعة قبل الرقم.
 mist: vierzigsieben | siebenundvierzig | الآحاد قبل العشرات.
 
-q: Was möchte Frau Pfeiffer zuerst ändern? | ihre E-Mail-Adresse ; ihre Telefonnummer ; ihre Adresse | الإيميل الأول.
+q: Was möchte Frau Pfeiffer zuerst ändern? | ihre E-Mail-Adresse ; ihre Telefonnummer ; ihre Adresse | الإيميل أولًا.
 q: Wie schreibt man ihren Namen? | mit Doppel-F ; mit V ; mit PH | Pfeiffer: P-F-E-I-F-F-E-R.
 q: Wann ist ihr Geburtsdatum? | 14. März 1987 ; 4. März 1987 ; 14. Mai 1978 | 14 مارس 1987.
 q: Wann war der alte Termin? | am 3. Juni um halb elf ; am 13. Juni um 15 Uhr ; am 3. Juli um elf | 3 يونيو الساعة 10:30.
 q: Wann ist der neue Termin? | 13. Juni, 16:15 Uhr ; 13. Juni, 15 Uhr ; 3. Juni, 16:15 Uhr | اختارت 4 وربع.
 rf: Die E-Mail-Adresse ist ganz klein geschrieben. | r | قالت: كله حروف صغيرة.
-rf: Karim wiederholt die E-Mail-Adresse zur Kontrolle. | r | ده المهم: نعيد ونتأكد.
-rf: Die Bestätigung kommt per Post. | f | التأكيد هيوصل على الإيميل الجديد.
+rf: Karim wiederholt die E-Mail-Adresse zur Kontrolle. | r | هذا هو المهم: نعيد ونتأكد.
+rf: Die Bestätigung kommt per Post. | f | سيصل التأكيد على الإيميل الجديد.
 
 tr: ممكن تتهجّى اسم العيلة من فضلك؟ | Könnten Sie bitte Ihren Nachnamen buchstabieren?
 tr: بعيد الرقم للتأكيد. | Ich wiederhole die Nummer zur Kontrolle.
 tr: الميعاد يوم 3 يونيو الساعة 2 ونص. | Der Termin ist am dritten Juni um halb drei.
 tr: الإيميل كله حروف صغيرة. | Die E-Mail-Adresse ist ganz klein geschrieben.
-tr: آسف، غلطت. الصح P مش B. | Entschuldigung, ich habe mich vertan. Richtig ist P, nicht B.
+tr: آسف، أخطأت. الصحيح P وليس B. | Entschuldigung, ich habe mich vertan. Richtig ist P, nicht B.
 tr: تاريخ ميلادي 20 أغسطس 1999. | Mein Geburtsdatum ist der zwanzigste August 1999.
 shadow: 3, 5, 9, 11, 13, 15
 dict: 6, 8, 11, 13, 15
 
 role: A | Agent/in | Nehmen Sie die Daten eines neuen Kunden auf: Vor- und Nachname (buchstabieren lassen), Geburtsdatum, E-Mail, Telefonnummer, Wunschtermin. Wiederholen Sie alles zur Kontrolle. | خُد بيانات عميل جديد: الاسم (خلّيه يتهجّى)، تاريخ الميلاد، الإيميل، التليفون، والميعاد. أعد كل حاجة للتأكيد.
-role: B | Kunde/Kundin | Geben Sie Ihre echten Daten oder diese: Hossam Abd-Elmoneim, 02.09.1996, hossam_am96@gmx.de, 0152 8810 3344, Termin: Dienstag nach 17 Uhr. Korrigieren Sie einen Fehler des Agenten höflich. | استخدم بياناتك أو دي … وصحّح غلطة واحدة للـ Agent بأدب.
+role: B | Kunde/Kundin | Geben Sie Ihre echten Daten oder diese: Hossam Abd-Elmoneim, 02.09.1996, hossam_am96@gmx.de, 0152 8810 3344, Termin: Dienstag nach 17 Uhr. Korrigieren Sie einen Fehler des Agenten höflich. | استخدم بياناتك أو هذه … وصحّح للـ Agent خطأً واحدًا بأدب.
 
 write: Ein Kunde hat am Telefon seine Daten geändert. Schreiben Sie eine kurze Bestätigungs-E-Mail: neue E-Mail-Adresse, neuer Termin (Datum und Uhrzeit in Worten und Zahlen), Bitte um Kontrolle. | عميل غيّر بياناته في التليفون. اكتب إيميل تأكيد قصير: الإيميل الجديد، الميعاد الجديد (بالحروف والأرقام)، واطلب منه يراجع. | 60 | 90
 model: Sehr geehrte Frau Pfeiffer,
@@ -123,8 +123,8 @@ model: Ihr Beratungstermin wurde verschoben. Der neue Termin ist am Freitag, dem
 model: Bitte prüfen Sie Ihre Daten. Wenn etwas nicht stimmt, rufen Sie uns gern an. Wir sind von Montag bis Freitag erreichbar.
 model: Mit freundlichen Grüßen
 model: Karim Saad, ReiseWelt Kundenservice
-speak: Buchstabieren Sie Ihren vollen Namen und Ihre E-Mail-Adresse mit der Buchstabiertafel. Sagen Sie dann Ihr Geburtsdatum und Ihre Telefonnummer (in Zweiergruppen). | اتهجّى اسمك كامل وإيميلك بجدول التهجئة. وبعدين قول تاريخ ميلادك ورقم تليفونك (اتنين اتنين). | 60
-hw: Lernen Sie die Buchstabiertafel auswendig. Test in Session 2: Die Trainerin buchstabiert 10 Namen, Sie schreiben mit. | احفظ جدول التهجئة. في السيشن التانية هيبقى فيه اختبار: الترينر هيتهجّى 10 أسامي وإنت تكتب.
+speak: Buchstabieren Sie Ihren vollen Namen und Ihre E-Mail-Adresse mit der Buchstabiertafel. Sagen Sie dann Ihr Geburtsdatum und Ihre Telefonnummer (in Zweiergruppen). | تهجَّ اسمك الكامل وإيميلك بجدول التهجئة. ثم قل تاريخ ميلادك ورقم هاتفك (اثنين اثنين). | 60
+hw: Lernen Sie die Buchstabiertafel auswendig. Test in Session 2: Die Trainerin buchstabiert 10 Namen, Sie schreiben mit. | احفظ جدول التهجئة. في الجلسة الثانية يوجد اختبار: المدرّب يتهجّى 10 أسماء وأنت تكتب.
 
 plan: S1 | 10 | Ankommen | Jede Person buchstabiert ihren Vornamen mit der Tafel (Spickzettel erlaubt).
 plan: S1 | 15 | Warm-up | Geschichten zu Missverständnissen bei Zahlen und Namen sammeln. Problemlaute B/P, D/T, M/N, F/V.

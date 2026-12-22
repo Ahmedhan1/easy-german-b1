@@ -1,20 +1,20 @@
 @unit b2-01 | B2 | alert-triangle | Reklamationen professionell bearbeiten | التعامل الاحترافي مع الشكاوى | Handling complaints professionally
 goal: Ich kann eine Reklamation strukturiert aufnehmen: zuhören, entschuldigen, Fakten klären, Lösung anbieten, Schritte bestätigen. | أقدر أستقبل شكوى بطريقة منظمة: أسمع، أعتذر، أوضّح الحقايق، أعرض حل، وأأكد الخطوات.
-goal: Ich kann mit dem Passiv erklären, was im System passiert ist (wurde verschickt, wird geprüft). | أقدر أشرح بالمبني للمجهول اللي حصل في السيستم (wurde verschickt, wird geprüft).
+goal: Ich kann mit dem Passiv erklären, was im System passiert ist (wurde verschickt, wird geprüft). | أستطيع أن أشرح بالمبني للمجهول ما حدث في النظام (wurde verschickt, wird geprüft).
 goal: Ich kann Verantwortung übernehmen, ohne Kollegen oder die Firma schlecht zu machen. | أقدر أتحمّل المسؤولية من غير ما أهاجم زمايلي أو الشركة.
 goal: Ich kann eine Entschädigung im Rahmen meiner Befugnisse anbieten. | أقدر أعرض تعويض في حدود صلاحياتي.
-warm: Was war Ihre letzte Beschwerde bei einer Firma? Wurde das Problem gelöst? | آخر شكوى عملتها لشركة كانت إيه؟ المشكلة اتحلّت؟
-warm: Welche Sätze machen einen verärgerten Kunden noch wütender? | إيه الجمل اللي بتعصّب العميل المتضايق أكتر؟
+warm: Was war Ihre letzte Beschwerde bei einer Firma? Wurde das Problem gelöst? | ما آخر شكوى قدّمتها لشركة؟ وهل حُلّت المشكلة؟
+warm: Welche Sätze machen einen verärgerten Kunden noch wütender? | ما الجمل التي تُغضب العميل المتضايق أكثر؟
 warm: „Der Kunde ist König“ – stimmt das immer? Diskutieren Sie. | „العميل دايمًا على حق“ – الكلام ده صح دايمًا؟ ناقش.
 
 video: ydPqXQOwVSY | 0 | 110 | Deutsch Szenen | Deutsch im Kundenservice: Ein Kunde hat ein Problem
-vpre: Ein Paket ist nicht angekommen. Hören Sie, wie Anna reagiert. Notieren Sie jeden Satz, mit dem sie Verständnis zeigt oder Zeit gewinnt. | طرد ماوصلش. اسمع آنا بترد إزاي. اكتب كل جملة بتبيّن فيها تفهّم أو بتكسب بيها وقت.
-vq: Was ist das Problem des Kunden? | Das Paket ist noch nicht angekommen. ; Das Paket ist beschädigt. ; Die Rechnung ist falsch. | الطرد لسه ماوصلش.
+vpre: Ein Paket ist nicht angekommen. Hören Sie, wie Anna reagiert. Notieren Sie jeden Satz, mit dem sie Verständnis zeigt oder Zeit gewinnt. | طرد لم يصل. اسمع كيف ترد آنا. اكتب كل جملة تُظهر فيها تفهّمًا أو تكسب بها وقتًا.
+vq: Was ist das Problem des Kunden? | Das Paket ist noch nicht angekommen. ; Das Paket ist beschädigt. ; Die Rechnung ist falsch. | الطرد لم يصل بعد.
 vq: Welche Information braucht Anna zuerst? | die Kundennummer ; die Adresse ; das Geburtsdatum | Kundennummer 45821.
 vq: Was sagt das System über das Paket? | Es wurde gestern verschickt. ; Es wurde storniert. ; Es wurde zurückgeschickt. | wurde verschickt – Passiv!
 vq: Wann kommt das Paket voraussichtlich? | morgen ; heute Abend ; nächste Woche | voraussichtlich morgen.
 vq: Was bietet Anna zusätzlich an? | eine E-Mail mit aktuellen Informationen ; einen Gutschein ; einen Rückruf | E-Mail بآخر المعلومات.
-more: xFjAGKGXuoQ | DeutschLernSchritte | Deutsch lernen: Kundenservice | مكالمة خدمة عملاء تانية – قارن الردود.
+more: xFjAGKGXuoQ | DeutschLernSchritte | Deutsch lernen: Kundenservice | مكالمة خدمة عملاء أخرى – قارن الردود.
 listen: Deutschlandfunk – Nachrichten | https://www.deutschlandfunk.de/nachrichten-100.html | اسمع النشرة ولقّط 5 جمل مبني للمجهول (wurde …).
 
 w: die Reklamation, -en | الشكوى (على منتج/خدمة) | complaint | Ich möchte eine Reklamation aufgeben.
@@ -31,7 +31,7 @@ w: die Sendungsverfolgung | تتبّع الشحنة | tracking | Den Link zur Se
 w: zuständig sein für + Akk. | مسؤول عن | to be responsible for | Für Transportschäden ist die Logistikabteilung zuständig.
 w: weiterleiten (hat weitergeleitet) | يحوّل | to forward | Ihr Fall wird an die Fachabteilung weitergeleitet.
 w: die Fachabteilung, -en | القسم المختص | specialist department | Die Fachabteilung meldet sich innerhalb von 48 Stunden.
-w: berechtigt | ليه حق / مبرّر | justified | Ihre Beschwerde ist absolut berechtigt.
+w: berechtigt | له حق / مبرّر | justified | Ihre Beschwerde ist absolut berechtigt.
 w: der Vorfall, Vorfälle | الواقعة | incident | Ich dokumentiere den Vorfall.
 w: bedauern (hat bedauert) | يأسف | to regret | Wir bedauern die Unannehmlichkeiten sehr.
 w: die Unannehmlichkeit, -en | الإزعاج / المضايقة | inconvenience | Entschuldigen Sie die Unannehmlichkeiten.
@@ -39,84 +39,84 @@ w: kulant | متساهل لصالح العميل | accommodating | Wir lösen da
 w: die Befugnis, -se | الصلاحية | authority | Das liegt leider nicht in meiner Befugnis.
 w: eskalieren (hat eskaliert) | يصعّد | to escalate | Ich eskaliere den Fall an meine Teamleitung.
 
-r: Zuhören | Ich verstehe, dass Sie verärgert sind. Erzählen Sie mir bitte genau, was passiert ist. | فاهم إنك متضايق. احكيلي بالظبط إيه اللي حصل.
-r: Bedauern | Das bedaure ich sehr. Ihre Beschwerde ist absolut berechtigt. | أنا آسف جدًا على ده. شكوتك في محلها تمامًا.
-r: Fakten | Laut unserem System wurde die Bestellung am Montag verschickt. | حسب السيستم بتاعنا الطلب اتبعت يوم الاتنين.
-r: Fakten | Darf ich kurz zusammenfassen, damit ich nichts falsch verstehe? | تسمحلي ألخّص بسرعة عشان مافهمش حاجة غلط؟
-r: Verantwortung | Da ist bei uns ein Fehler passiert. Ich kümmere mich jetzt persönlich darum. | حصل غلط عندنا. أنا هتابع الموضوع بنفسي دلوقتي.
+r: Zuhören | Ich verstehe, dass Sie verärgert sind. Erzählen Sie mir bitte genau, was passiert ist. | أفهم أنك متضايق. احكِ لي بالضبط ما الذي حدث.
+r: Bedauern | Das bedaure ich sehr. Ihre Beschwerde ist absolut berechtigt. | أنا آسف جدًا لذلك. شكواك في محلها تمامًا.
+r: Fakten | Laut unserem System wurde die Bestellung am Montag verschickt. | حسب نظامنا أُرسل الطلب يوم الاثنين.
+r: Fakten | Darf ich kurz zusammenfassen, damit ich nichts falsch verstehe? | هل تسمح أن ألخّص بسرعة حتى لا أفهم شيئًا خطأً؟
+r: Verantwortung | Da ist bei uns ein Fehler passiert. Ich kümmere mich jetzt persönlich darum. | حدث خطأ عندنا. سأتابع الموضوع بنفسي الآن.
 r: Lösung | Ich kann Ihnen zwei Möglichkeiten anbieten: … oder … Was ist Ihnen lieber? | أقدر أعرض عليك اختيارين: … أو … تفضّل إيه؟
-r: Entschädigung | Als Entschädigung schreibe ich Ihnen 15 Euro gut. | كتعويض هضيفلك 15 يورو رصيد.
-r: Grenze | Das liegt leider nicht in meiner Befugnis, aber ich leite es sofort an die Fachabteilung weiter. | ده للأسف مش في صلاحياتي، بس هحوّله حالًا للقسم المختص.
-r: Bestätigen | Ich fasse zusammen: Die Ersatzlieferung wird heute verschickt, und Sie bekommen den Link per E-Mail. | ألخّص: الشحنة البديلة هتتبعت النهارده، والرابط هيوصلك على الإيميل.
+r: Entschädigung | Als Entschädigung schreibe ich Ihnen 15 Euro gut. | كتعويض سأضيف لك 15 يورو رصيدًا.
+r: Grenze | Das liegt leider nicht in meiner Befugnis, aber ich leite es sofort an die Fachabteilung weiter. | هذا للأسف ليس من صلاحياتي، لكن سأحوّله حالًا إلى القسم المختص.
+r: Bestätigen | Ich fasse zusammen: Die Ersatzlieferung wird heute verschickt, und Sie bekommen den Link per E-Mail. | ألخّص: ستُرسل الشحنة البديلة اليوم، وسيصلك الرابط على الإيميل.
 
 who: A | Mariam Tarek, Kundenservice WohnStil | مريم طارق، خدمة عملاء WohnStil
 who: B | Herr Hoffmann, Kunde | هير هوفمان، عميل
-sit: Herr Hoffmann hat einen Esstisch für 489 Euro bestellt. Die Lieferung kam fünf Tage zu spät, und eine Tischplatte ist zerkratzt. Er hat schon zweimal angerufen. | هير هوفمان طلب ترابيزة سفرة بـ 489 يورو. التوصيل اتأخر 5 أيام، وسطح الترابيزة مخدوش. اتصل مرتين قبل كده.
-B: Hoffmann. Ich rufe jetzt zum dritten Mal an! Mein Tisch ist endlich gekommen, und er ist zerkratzt. Das ist eine Frechheit! | معاك هوفمان. دي تالت مرة أتصل! الترابيزة وصلت أخيرًا وطلعت مخدوشة. ده قلة احترام!
-A: Guten Tag, Herr Hoffmann. Mein Name ist Mariam Tarek. Ich verstehe, dass Sie sehr verärgert sind – das wäre ich an Ihrer Stelle auch. | أهلًا يا هير هوفمان. اسمي مريم طارق. فاهمة إنك متضايق جدًا – ولو مكانك كنت هتضايق برضه.
+sit: Herr Hoffmann hat einen Esstisch für 489 Euro bestellt. Die Lieferung kam fünf Tage zu spät, und eine Tischplatte ist zerkratzt. Er hat schon zweimal angerufen. | طلب السيد هوفمان طاولة سفرة بـ 489 يورو. تأخر التوصيل 5 أيام، وسطح الطاولة مخدوش. اتصل مرتين من قبل.
+B: Hoffmann. Ich rufe jetzt zum dritten Mal an! Mein Tisch ist endlich gekommen, und er ist zerkratzt. Das ist eine Frechheit! | معك هوفمان. هذه ثالث مرة أتصل! وصلت الطاولة أخيرًا وهي مخدوشة. هذه قلة احترام!
+A: Guten Tag, Herr Hoffmann. Mein Name ist Mariam Tarek. Ich verstehe, dass Sie sehr verärgert sind – das wäre ich an Ihrer Stelle auch. | أهلًا يا سيد هوفمان. اسمي مريم طارق. أفهم أنك متضايق جدًا، ولو كنت مكانك لتضايقت أيضًا.
 B: Zweimal wurde mir gesagt, der Tisch kommt am Freitag. Ich habe extra Urlaub genommen! | مرتين اتقالّي الترابيزة جاية يوم الجمعة. وأنا أخدت إجازة مخصوص!
-A: Das bedaure ich sehr. Damit ich Ihnen schnell helfen kann: Könnten Sie mir bitte die Auftragsnummer nennen? | أنا آسفة جدًا على ده. عشان أقدر أساعدك بسرعة: ممكن رقم الطلب؟
+A: Das bedaure ich sehr. Damit ich Ihnen schnell helfen kann: Könnten Sie mir bitte die Auftragsnummer nennen? | أنا آسفة جدًا لذلك. حتى أستطيع مساعدتك بسرعة: هل يمكن رقم الطلب؟
 B: W S 2 0 4 4 7 1. | WS204471.
-A: Danke. Ich sehe es jetzt. Laut System wurde der Tisch erst am Mittwoch im Lager verpackt, und die Lieferung wurde dann vom Spediteur zweimal verschoben. Ihre Beschwerde ist absolut berechtigt. | شكرًا. شايفاه دلوقتي. حسب السيستم الترابيزة اتغلّفت في المخزن يوم الأربع بس، وبعدين شركة الشحن أجّلت التوصيل مرتين. شكوتك في محلها تمامًا.
-B: Und was ist jetzt mit dem Kratzer? Ich will keinen kaputten Tisch für fast 500 Euro. | وإيه نظام الخدش؟ أنا مش عايز ترابيزة بايظة بحوالي 500 يورو.
-A: Natürlich nicht. Darf ich kurz fragen: Wie lang ist der Kratzer ungefähr, und war der Karton beschädigt? | طبعًا لأ. تسمحلي أسأل: الخدش طوله قد إيه تقريبًا، والكرتونة كانت متضررة؟
+A: Danke. Ich sehe es jetzt. Laut System wurde der Tisch erst am Mittwoch im Lager verpackt, und die Lieferung wurde dann vom Spediteur zweimal verschoben. Ihre Beschwerde ist absolut berechtigt. | شكرًا. أراه الآن. حسب النظام غُلّفت الطاولة في المخزن يوم الأربعاء فقط، ثم أجّلت شركة الشحن التوصيل مرتين. شكواك في محلها تمامًا.
+B: Und was ist jetzt mit dem Kratzer? Ich will keinen kaputten Tisch für fast 500 Euro. | وماذا عن الخدش؟ أنا لا أريد طاولة تالفة بحوالي 500 يورو.
+A: Natürlich nicht. Darf ich kurz fragen: Wie lang ist der Kratzer ungefähr, und war der Karton beschädigt? | طبعًا لا. هل تسمح أن أسأل: كم طول الخدش تقريبًا، وهل كانت الكرتونة متضررة؟
 B: Etwa zehn Zentimeter, mitten auf der Platte. Der Karton hatte ein Loch an der Ecke. | حوالي 10 سنتي، في نص السطح. والكرتونة كان فيها خرم في الركن.
-A: Danke, das ist wichtig. Dann handelt es sich um einen Transportschaden. Ich kann Ihnen zwei Möglichkeiten anbieten: Wir schicken eine neue Tischplatte, oder Sie behalten den Tisch und bekommen 25 Prozent des Preises zurück. | شكرًا، ده مهم. يبقى ده ضرر حصل أثناء الشحن. أقدر أعرض عليك اختيارين: نبعتلك سطح جديد، أو تحتفظ بالترابيزة وترجعلك 25% من التمن.
-B: Eine neue Platte. Aber ich nehme nicht noch einmal Urlaub. | سطح جديد. بس أنا مش هاخد إجازة تاني.
-A: Das verstehe ich. Die Platte wird morgen verschickt, und Sie können den Liefertermin selbst online wählen – auch samstags oder abends bis 20 Uhr. | فاهمة. السطح هيتبعت بكرة، وتقدر تختار ميعاد التوصيل بنفسك أونلاين – حتى السبت أو بالليل لحد الساعة 8.
+A: Danke, das ist wichtig. Dann handelt es sich um einen Transportschaden. Ich kann Ihnen zwei Möglichkeiten anbieten: Wir schicken eine neue Tischplatte, oder Sie behalten den Tisch und bekommen 25 Prozent des Preises zurück. | شكرًا، هذا مهم. إذن هذا ضرر حدث أثناء الشحن. أستطيع أن أعرض عليك اختيارين: نرسل لك سطحًا جديدًا، أو تحتفظ بالطاولة ونعيد لك 25% من الثمن.
+B: Eine neue Platte. Aber ich nehme nicht noch einmal Urlaub. | سطح جديد. لكني لن آخذ إجازة مرة أخرى.
+A: Das verstehe ich. Die Platte wird morgen verschickt, und Sie können den Liefertermin selbst online wählen – auch samstags oder abends bis 20 Uhr. | أفهم ذلك. سيُرسل السطح غدًا، ويمكنك أن تختار موعد التوصيل بنفسك أونلاين، حتى يوم السبت أو مساءً إلى الساعة 8.
 B: Gut. Und für den ganzen Ärger? | تمام. وكل البهدلة دي؟
-A: Als Entschädigung für die Verspätung schreibe ich Ihnen 40 Euro gut. Mehr liegt leider nicht in meiner Befugnis, aber den Fall habe ich als Beschwerde dokumentiert. | كتعويض عن التأخير هضيفلك 40 يورو رصيد. أكتر من كده للأسف مش في صلاحياتي، بس سجّلت الحالة كشكوى رسمية.
+A: Als Entschädigung für die Verspätung schreibe ich Ihnen 40 Euro gut. Mehr liegt leider nicht in meiner Befugnis, aber den Fall habe ich als Beschwerde dokumentiert. | كتعويض عن التأخير سأضيف لك 40 يورو رصيدًا. أكثر من ذلك للأسف ليس من صلاحياتي، لكني سجّلت الحالة كشكوى رسمية.
 B: Na gut. Das ist wenigstens ein Angebot. | ماشي. على الأقل ده عرض.
-A: Ich fasse zusammen: Die neue Platte wird morgen verschickt, den Link zur Terminwahl bekommen Sie heute per E-Mail, und die 40 Euro werden direkt auf Ihr Konto überwiesen. Die alte Platte wird bei der Lieferung mitgenommen. | ألخّص: السطح الجديد هيتبعت بكرة، ولينك اختيار الميعاد هيوصلك النهارده على الإيميل، والـ 40 يورو هيتحوّلوا على حسابك على طول. والسطح القديم هياخدوه وقت التوصيل.
-B: Okay. Danke, Frau Tarek. Sie waren die Erste, die mir wirklich geholfen hat. | تمام. شكرًا يا فراو طارق. إنتي أول واحدة تساعديني بجد.
-A: Das freut mich. Und noch einmal: Entschuldigen Sie bitte die Unannehmlichkeiten. Auf Wiederhören, Herr Hoffmann. | ده يسعدني. ومرة كمان: آسفين جدًا على الإزعاج. مع السلامة يا هير هوفمان.
+A: Ich fasse zusammen: Die neue Platte wird morgen verschickt, den Link zur Terminwahl bekommen Sie heute per E-Mail, und die 40 Euro werden direkt auf Ihr Konto überwiesen. Die alte Platte wird bei der Lieferung mitgenommen. | ألخّص: سيُرسل السطح الجديد غدًا، وسيصلك رابط اختيار الموعد اليوم على الإيميل، وتُحوَّل الـ 40 يورو إلى حسابك فورًا. وسيأخذون السطح القديم وقت التوصيل.
+B: Okay. Danke, Frau Tarek. Sie waren die Erste, die mir wirklich geholfen hat. | تمام. شكرًا يا سيدة طارق. أنتِ أول من يساعدني فعلًا.
+A: Das freut mich. Und noch einmal: Entschuldigen Sie bitte die Unannehmlichkeiten. Auf Wiederhören, Herr Hoffmann. | يسعدني ذلك. ومرة أخرى: نأسف جدًا للإزعاج. مع السلامة يا سيد هوفمان.
 
 g: Das Passiv (Präsens, Präteritum, Perfekt, mit Modalverb) | المبني للمجهول (المضارع، الماضي، البيرفكت، مع فعل مساعد) | The passive
-gr: بنستخدم الـ Passiv لما المهم هو اللي حصل، مش مين عمله – وده كتير في خدمة العملاء: Das Paket wurde verschickt. | Use the passive when the action matters more than who did it – very common in customer service.
+gr: نستخدم الـ Passiv عندما يكون المهم ما حدث، لا من فعله، وهذا كثير في خدمة العملاء: Das Paket wurde verschickt. | Use the passive when the action matters more than who did it – very common in customer service.
 gr: التركيبة: werden + Partizip II. المضارع: wird verschickt. الماضي: wurde verschickt. البيرفكت: ist verschickt worden. مع فعل مساعد: muss geprüft werden. | werden + past participle; Perfekt: ist … worden; with modal: muss … werden.
-gr: الفاعل الأصلي (لو مهم) بييجي بعد von + Dativ: Die Lieferung wurde vom Spediteur verschoben. | The agent follows von + Dativ.
+gr: الفاعل الأصلي (إذا كان مهمًا) يأتي بعد von + Dativ: Die Lieferung wurde vom Spediteur verschoben. | The agent follows von + Dativ.
 gt: Zeit | Form | Beispiel
 gt: Präsens | wird + Partizip II | Die Platte wird morgen verschickt.
 gt: Präteritum | wurde + Partizip II | Der Tisch wurde am Mittwoch verpackt.
 gt: Perfekt | ist + Partizip II + worden | Der Fall ist dokumentiert worden.
 gt: mit Modalverb | muss/kann + Partizip II + werden | Der Schaden muss gemeldet werden.
 gx: Laut System wurde der Tisch am Mittwoch verpackt. | حسب السيستم الترابيزة اتغلّفت يوم الأربع.
-gx: Die neue Platte wird morgen verschickt. | السطح الجديد هيتبعت بكرة.
+gx: Die neue Platte wird morgen verschickt. | سيُرسل السطح الجديد غدًا.
 gx: Die Lieferung wurde vom Spediteur zweimal verschoben. | التوصيل اتأجّل مرتين من شركة الشحن.
 gq: Das Paket ___ gestern verschickt. | wurde ; wird ; ist | امبارح → Präteritum: wurde.
-gq: Ihre Bestellung ___ gerade bearbeitet. | wird ; wurde ; worden | دلوقتي → Präsens: wird.
+gq: Ihre Bestellung ___ gerade bearbeitet. | wird ; wurde ; worden | الآن → Präsens: wird.
 gq: Der Fall ist an die Fachabteilung weitergeleitet ___. | worden ; geworden ; werden | Perfekt Passiv → worden.
 gq: Der Schaden muss sofort gemeldet ___. | werden ; worden ; wird | مع فعل مساعد → werden في الآخر.
 gq: Die Lieferung wurde ___ Spediteur verschoben. | vom ; durch den ; mit dem | الفاعل → von + Dativ.
 gq: Die Gutschrift ___ mit der nächsten Rechnung verrechnet. | wird ; werden ; wurden | Gutschrift مفرد → wird.
 gq: Die Tische ___ im Lager falsch verpackt. | wurden ; wurde ; wird | جمع + ماضي → wurden.
 gq: Ihr Geld kann leider erst nach der Prüfung ___ werden. | erstattet ; erstatten ; erstattete | Partizip II: erstattet.
-mist: Das Paket wurde gestern geschickt worden. | Das Paket wurde gestern geschickt. | worden بس مع البيرفكت (ist … worden).
+mist: Das Paket wurde gestern geschickt worden. | Das Paket wurde gestern geschickt. | worden فقط مع الـ Perfekt (ist … worden).
 mist: Der Tisch hat verpackt geworden. | Der Tisch ist verpackt worden. | Perfekt Passiv: ist + Partizip + worden.
-mist: Das ist nicht meine Schuld, das war das Lager. | Da ist leider ein Fehler passiert. Ich kümmere mich darum. | ماترميش اللوم على زمايلك قدام العميل.
+mist: Das ist nicht meine Schuld, das war das Lager. | Da ist leider ein Fehler passiert. Ich kümmere mich darum. | لا تلقِ اللوم على زملائك أمام العميل.
 
 q: Warum ist Herr Hoffmann so verärgert? | Er ruft zum dritten Mal an, der Tisch kam zu spät und ist zerkratzt. ; Der Tisch ist zu teuer. ; Er hat den falschen Tisch bekommen. | تأخير + خدش + تالت مكالمة.
 q: Was war die Ursache der Verspätung? | Der Spediteur hat die Lieferung zweimal verschoben. ; Der Tisch war ausverkauft. ; Die Adresse war falsch. | شركة الشحن أجّلت مرتين.
 q: Welche zwei Möglichkeiten bietet Mariam an? | neue Tischplatte oder 25 % zurück ; neuer Tisch oder Gutschein ; Reparatur oder Rückgabe | سطح جديد أو 25%.
 q: Wie hoch ist die Entschädigung für die Verspätung? | 40 Euro ; 25 Euro ; 489 Euro | 40 يورو.
-q: Was passiert mit der alten Platte? | Sie wird bei der Lieferung mitgenommen. ; Er muss sie zurückschicken. ; Er darf sie behalten. | هياخدوها وقت التوصيل.
-rf: Mariam gibt dem Spediteur die Schuld und sagt, sie kann nichts machen. | f | بتعترف بالغلط وبتتولى الموضوع.
+q: Was passiert mit der alten Platte? | Sie wird bei der Lieferung mitgenommen. ; Er muss sie zurückschicken. ; Er darf sie behalten. | سيأخذونها وقت التوصيل.
+rf: Mariam gibt dem Spediteur die Schuld und sagt, sie kann nichts machen. | f | تعترف بالخطأ وتتولى الموضوع.
 rf: Herr Hoffmann kann den neuen Liefertermin selbst wählen. | r | أونلاين، حتى السبت.
 rf: Der Kratzer ist etwa zehn Zentimeter lang. | r | حوالي 10 سنتي.
 
 tr: فاهم إنك متضايق جدًا. | Ich verstehe, dass Sie sehr verärgert sind.
 tr: شكوتك في محلها تمامًا. | Ihre Beschwerde ist absolut berechtigt.
-tr: حسب السيستم الطلب اتبعت يوم الاتنين. | Laut System wurde die Bestellung am Montag verschickt.
-tr: الشحنة البديلة هتتبعت بكرة. | Die Ersatzlieferung wird morgen verschickt.
-tr: ده للأسف مش في صلاحياتي. | Das liegt leider nicht in meiner Befugnis.
+tr: حسب النظام أُرسل الطلب يوم الاثنين. | Laut System wurde die Bestellung am Montag verschickt.
+tr: ستُرسل الشحنة البديلة غدًا. | Die Ersatzlieferung wird morgen verschickt.
+tr: هذا للأسف ليس من صلاحياتي. | Das liegt leider nicht in meiner Befugnis.
 tr: حالتك اتحوّلت للقسم المختص. | Ihr Fall ist an die Fachabteilung weitergeleitet worden.
-tr: كتعويض هضيفلك 40 يورو رصيد. | Als Entschädigung schreibe ich Ihnen 40 Euro gut.
+tr: كتعويض سأضيف لك 40 يورو رصيدًا. | Als Entschädigung schreibe ich Ihnen 40 Euro gut.
 tr: آسفين جدًا على الإزعاج. | Entschuldigen Sie bitte die Unannehmlichkeiten.
 shadow: 2, 4, 6, 10, 12, 14, 16
 dict: 6, 10, 12, 14, 16
 
-role: A | Agent/in | Eine Kundin hat eine Waschmaschine bekommen, die Wasser verliert. Der Techniker kann erst in 10 Tagen kommen. Benutzen Sie die 5-Schritte-Methode (zuhören – bedauern – Fakten – Lösung – bestätigen). Ihre Befugnis: maximal 50 Euro Gutschrift. | عميلة وصلتها غسالة بتسرّب مية. الفني مش هييجي قبل 10 أيام. استخدم طريقة الـ 5 خطوات (اسمع – اعتذر – حقايق – حل – تأكيد). صلاحيتك: أقصى حاجة 50 يورو رصيد.
-role: B | Kundin | Sie haben zwei kleine Kinder und brauchen die Maschine jeden Tag. Sie verlangen eine neue Maschine morgen. Akzeptieren Sie nur, wenn der Agent eine echte Zwischenlösung anbietet. | عندك طفلين صغيرين ومحتاجة الغسالة كل يوم. عايزة غسالة جديدة بكرة. ماتقبليش إلا لو الموظف عرض حل مؤقت حقيقي.
+role: A | Agent/in | Eine Kundin hat eine Waschmaschine bekommen, die Wasser verliert. Der Techniker kann erst in 10 Tagen kommen. Benutzen Sie die 5-Schritte-Methode (zuhören – bedauern – Fakten – Lösung – bestätigen). Ihre Befugnis: maximal 50 Euro Gutschrift. | وصلت عميلة غسالة تسرّب الماء. الفني لا يأتي قبل 10 أيام. استخدم طريقة الـ 5 خطوات (اسمع – اعتذر – حقائق – حل – تأكيد). صلاحيتك: 50 يورو رصيدًا على الأكثر.
+role: B | Kundin | Sie haben zwei kleine Kinder und brauchen die Maschine jeden Tag. Sie verlangen eine neue Maschine morgen. Akzeptieren Sie nur, wenn der Agent eine echte Zwischenlösung anbietet. | عندكِ طفلان صغيران وتحتاجين الغسالة كل يوم. تريدين غسالة جديدة غدًا. لا تقبلي إلا إذا عرض الموظف حلًا مؤقتًا حقيقيًا.
 
 write: Schreiben Sie Herrn Hoffmann eine Bestätigungs-E-Mail nach dem Anruf: Entschuldigung, was passiert ist (Passiv), die vereinbarte Lösung, die nächsten Schritte mit Terminen, Kontakt für Rückfragen. | اكتب لهير هوفمان إيميل تأكيد بعد المكالمة: اعتذار، إيه اللي حصل (Passiv)، الحل المتفق عليه، الخطوات الجاية بالمواعيد، وطريقة التواصل للاستفسار. | 100 | 150
 model: Sehr geehrter Herr Hoffmann,
@@ -127,8 +127,8 @@ model: Als Entschädigung werden Ihnen 40 Euro innerhalb von fünf Werktagen auf
 model: Bei Fragen erreichen Sie mich direkt unter der Durchwahl 030 4477 215.
 model: Mit freundlichen Grüßen
 model: Mariam Tarek, WohnStil Kundenservice
-speak: Ein Kunde ruft wütend an: Seine Bestellung ist seit zehn Tagen nicht angekommen. Führen Sie das Gespräch als Agent allein (Monolog) durch alle fünf Schritte und benutzen Sie mindestens drei Passivsätze. | عميل بيتصل متعصب: طلبه ماوصلش من 10 أيام. اتكلم كموظف لوحدك (مونولوج) في الخمس خطوات واستخدم 3 جمل Passiv على الأقل. | 90
-hw: Lesen Sie zehn echte Kundenbewertungen mit einem Stern (z. B. auf Trustpilot) und schreiben Sie zu zwei Bewertungen eine professionelle Antwort. | اقرا 10 تقييمات حقيقية بنجمة واحدة (مثلًا على Trustpilot) واكتب رد احترافي على اتنين منهم.
+speak: Ein Kunde ruft wütend an: Seine Bestellung ist seit zehn Tagen nicht angekommen. Führen Sie das Gespräch als Agent allein (Monolog) durch alle fünf Schritte und benutzen Sie mindestens drei Passivsätze. | يتصل عميل غاضب: طلبه لم يصل منذ 10 أيام. تكلم كموظف وحدك (مونولوج) في الخطوات الخمس واستخدم 3 جمل Passiv على الأقل. | 90
+hw: Lesen Sie zehn echte Kundenbewertungen mit einem Stern (z. B. auf Trustpilot) und schreiben Sie zu zwei Bewertungen eine professionelle Antwort. | اقرأ 10 تقييمات حقيقية بنجمة واحدة (مثلًا على Trustpilot) واكتب ردًا احترافيًا على اثنين منها.
 
 plan: S1 | 10 | Ankommen | Willkommen in Phase B2: Ziele, Regeln, Ergebnis des Phasentests besprechen.
 plan: S1 | 15 | Warm-up | „Sätze, die Kunden wütend machen“ sammeln und positiv umformulieren.
