@@ -103,6 +103,8 @@ const G = JSON.parse(fs.readFileSync(__dirname + '/../public/learn/grammar.json'
     let arrived, release;
     const requested = new Promise(resolve => { arrived = resolve; });
     const unblock = new Promise(resolve => { release = resolve; });
+    // the first course answer normally comes with /api/me?pre=1: taken out here, so the page asks for it and the answer can be held back
+    await p.route(url => url.pathname === '/api/me', async route => { const r = await route.fetch(), j = await r.json(); for (const k of Object.keys(j.pre || {})) if (k.startsWith('/api/me/course')) delete j.pre[k]; await route.fulfill({ response: r, json: j }); });
     await p.route(url => url.pathname === '/api/me/course', async route => {
       arrived();
       await unblock;

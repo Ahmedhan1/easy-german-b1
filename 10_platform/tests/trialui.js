@@ -13,7 +13,7 @@ let pass = 0, fail = 0; const ok = (n, c, x = '') => { c ? pass++ : fail++; cons
   try {
     const c = await b.newContext({ viewport: { width: 390, height: 844 } }), p = await c.newPage(); p.on('pageerror', (e) => errs.push(e.message));
     const ts = String(Date.now()).slice(-7), email = `trialui${ts}@example.com`;
-    await p.goto(L + '/account/', { waitUntil: 'networkidle' });   // the account page's sign-in check must finish before the register signs in
+    await p.goto(L + '/account/', { waitUntil: 'load' }); await p.waitForTimeout(2500);   // the account page's sign-in check must finish before the register signs in
     await p.evaluate(([ts, email]) => fetch('/api/auth/register', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ first_name: 'Trial', last_name: 'UI', phone: '0107' + ts, email, password: 'secret123', country: 'Egypt', city: 'Cairo', birth_date: '1995-01-01', birth_place: 'Cairo', lang: 'en' }) }), [ts, email]);
     await p.goto(L + '/app/?lang=en#home'); await p.waitForSelector('#trialC [data-trialstart]', { timeout: 15000 });
     ok('dashboard offers the free A1.1 trial', /A1\.1/.test(await p.textContent('#trialC')));

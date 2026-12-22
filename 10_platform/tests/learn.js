@@ -55,10 +55,9 @@ const DS = (() => { const w = {}; new Function('window', 'document', 'Audio', 'f
     await openTab(p, 'learn'); await p.waitForSelector('.lw');
     ok(lg + ': learning path has 13 steps (grammar first, then vocabulary)', (await p.$$('.lw')).length === 13 && /gram/.test(await p.$eval('.lw [data-lgo]', (e) => e.dataset.lgo)));
     ok(lg + ': streak and daily goal shown', !!(await p.$('.dots')));
-    // listening page: the voice credits are folded behind a plain label, the Latin names read left to right (PQ-22/PQ-04)
-    await openTab(p, 'hear'); await p.waitForSelector('#view details.vcred');
-    ok(lg + ': listening: voice credits folded, no model names in the visible text', await p.evaluate(() => { const d = document.querySelector('#view details.vcred'), q = d.querySelector('p');
-      return !d.open && !/Piper|AILABS|CC0/.test(document.getElementById('view').innerText) && q.dir === 'ltr' && /^Piper \(/.test(q.textContent) && !/[،؛]/.test(q.textContent) && d.querySelector('summary').getBoundingClientRect().height >= 44; }));
+    // listening page: no voice, channel or owner notes on student pages (the owner's rule, 2026-12-22); the licences are named on /privacy.html
+    await openTab(p, 'hear'); await p.waitForSelector('#view .tcard, #view .card');
+    ok(lg + ': listening: no credits shown, licences on the privacy page', !/Piper|AILABS|CC0/.test(await p.innerText('#view')) && /M-AILABS/.test(await p.evaluate(() => fetch('/privacy').then((r) => r.text()))));
     // reading
     await openTab(p, 'read'); await p.waitForSelector('.tcard');
     await p.click('.tcard'); await p.waitForSelector('.rd w');
