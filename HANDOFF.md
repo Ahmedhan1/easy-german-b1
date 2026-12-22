@@ -3,22 +3,17 @@
 Branch `claude/modest-newton-xiq6q4` (from `improve/platform-qa` @ 0876ce8d). Head: see `git log -1`. main: only dr.yml changed.
 The original Codex workspace was not available; all work was rebuilt from 0876ce8d.
 
-## State 2026-12-22 night (read this first)
-- **Live:** website = commit c49a5f24 (rollback: `b1f83524` = 5727c750, `957e968d` = 2b31d62a); books: Pages project `easydeutsch` `b9d1f6db` (serves books.dabeideutsch.com) and Worker `easygerman-a1` e60e2aff.
-- **Book PDFs:** all 23 rebuilt without the removed chapters, live in R2 `pdf/`; the old ones are in `backup/pdf-2026-12-07/`.
-- **Files for people:** `tools/milestones/plans.py` (packages), `trainers.py` (sessions), `bookplans.py` (books alone), `tools/handbook/` (catalogue, student, trainer, admin guides: demo site on :8790 with `seed.mjs`, then `books.js`, `shots.js`, `guides.py`). Trainers find them in R2 `staff/` through admin > books; the admin guide is not there on purpose.
-- **Open wording:** Train to Hire glossary fields in hire.json still have Egyptian dialect.
-- **Prices (owner, 2026-12-22):** A1 / Pro / Komplett = SAR 99/260/830, USD 45/75/240; the other plans and the builder levels lie between them (`FX_PLAN`, `planLine` in _worker.js; admin > shop). The Emirates take exactly the Saudi numbers for everything (AED reads the SAR prices). No Kuwaiti dinar any more: Kuwait sees the USD prices, page in Arabic. Egypt and the other Arab currencies unchanged (rate + 15 %).
-- **Daily limits:** learning actions raised far above any real use (interview, shadowing, homework, messages, downloads, quizzes 10 tries an hour); login, registration, password and admin limits unchanged.
-- **Pictures:** all 88 of list 5 imported and live; no temporary picture left.
-- **Books, Arabic:** goals and titles of all 23 books in clear Arabic (KV `dabei:/bandN`, only `ar.o` and `ar.t` changed; backup R2 `build/i18n_live_20261222.tgz`). Grammar explanations stay in light Egyptian: owner said to fix only what is unclear. The live KV has newer vocabulary than `i18n/ar/vocab_*.tsv`: never upload the whole keys from the repo.
-- **DR:** schedule on `main` now uses this branch (693f4f87).
-- **Tests:** learn 182, learn2 101, course 48, kids 36, lesson_videos 32, mastery 54, plan_access 15, outage 12, adminmobile 17, global_checkout, market_plan and homework_receipts (both on a clean local DB, the second with HOMEWORK_RECEIPTS=1), offline_ui, fast_check pass. shop and subscribe: one FAIL each, "gis is not defined" (Google's script is blocked in the sandbox).
-- **Not tested:** video with sound, microphone, real parent mail, real quota exhaustion, live site signed in as a student.
-- **Repository is PUBLIC on GitHub** (`visibility: public`); going private costs Actions minutes, see docs/ops/REPO_PRIVACY_REPORT.md. Owner decides.
-- **Deploying from the sandbox:** pass the full 40-character sha to `--commit-hash` (dr.yml reads it for the standby); the proxy replaces upload tokens: upload assets through the Cloudflare connector, then deploy without assets. From GitHub: `deploy.yml`.
+## State 2026-12-22 late (read this first)
+- **Live:** website Pages `abb9b917` = commit 4853b13f (rollback `2d39d581` = c49a5f24); D1 migration 0017 applied (additive). Books: Pages project `easydeutsch` `010495ed` (serves books.dabeideutsch.com), Worker `easygerman-a1` 8ce59c44 (rollback `b9d1f6db` / e60e2aff).
+- **New:** back button to the same place (platform `#ddBack`, books reader `backSpot`); arcade has three games (drache, krone, kurier), recorded voices, courier rides forward; the old games are hidden, staff only at `/arcade/?archive=1`; parent and child accounts (`family_*` tables, `/parent/`, `public/parent/family.js`); C1 beside the other levels, C1 and children's shelves on the books site; children's section on the home page.
+- **Tests:** backspot 24, bookback 17, family 30, arcade_play 58, kurier_play 34, learn 182, course 48, appnav 196, kids 36, roles 58, perms 46, booksui 72, booksso 18, plan_access 15, onboarding 29, mobile_app 42, fast_check pass. shop, subscribe: one FAIL each, "gis is not defined" (Google's script is blocked in the sandbox).
+- **Not tested:** live site signed in, sound by ear, microphone, real parent mail. Not run this time: learn2, a11y, adminmobile, seo, tour, langsw.
+- **Guides:** screenshots of the student and admin guides still show the old games and no parent page.
+- **Deploying from the sandbox:** upload assets through the Cloudflare connector, then deploy with PAGES_SKIP_ASSETS=1. From GitHub: `deploy.yml`.
+- **Books data:** the live KV has newer vocabulary and Arabic goals than `i18n/`: never upload whole keys from the repo.
+- **Repository is PUBLIC on GitHub**: owner asked, no answer yet (docs/ops/REPO_PRIVACY_REPORT.md).
 - **Do not touch trainer Mostafa Nasser's account** until the owner says so.
-- **Next:** Taptap Send receiver name and number from the owner -> admin shop settings only, never Git.
+- **Waiting for owner:** Taptap Send receiver name and number (admin > shop, never in Git).
 
 ## Local setup (repeat in a fresh container)
 ```
