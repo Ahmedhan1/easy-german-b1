@@ -91,6 +91,7 @@ def img_of(day, c=[0]):
             if x.get("img"): return "learn/img/" + x["img"]
     return "assets/photo/home.webp"
 
+SLOG = []   # which session belongs to which course week (session, level, course week, 2nd in the week, plan week, tests); read by trainers.py
 def weeks(T, days, k, sessions=0, hire=False, stot=0, total=None):
     """calendar weeks of k study days; sessions: number of live sessions, spread over the weeks (extra ones fall on test weeks)"""
     N = math.ceil(len(days) / k); total = total or N; out = []; sno = 0
@@ -117,7 +118,7 @@ def weeks(T, days, k, sessions=0, hire=False, stot=0, total=None):
                 else: ms.append(T(f"📈 اجتزت محطة تقييم في {d['lv']}: قارن درجتك بالمرة السابقة.", f"📈 Checkpoint in {d['lv']} passed: compare your score with last time.", f"📈 Meilenstein in {d['lv']} geschafft: Vergleiche dein Ergebnis mit dem letzten Mal."))
         lvn, wn = keys[0]
         for q in range(per[n]):
-            sno += 1; g = GOAL[keys[min(q, len(keys) - 1)]]
+            sno += 1; g = GOAL[keys[min(q, len(keys) - 1)]]; SLOG.append((sno, *keys[min(q, len(keys) - 1)], q, n + 1, [i for d in ds for i in d.get("ck", [])]))
             tx = T(f"نتدرّب مباشرة على هدف الأسبوع: «{g[0].rstrip('.')}»، ثم يصحّح المدرّب أخطاء الأسبوع." if not q else "جلسة مراجعة: محاكاة شفهية للاختبار، ثم العمل على نقاط الضعف.",
                 f"Live practice of the week's goal “{g[1].rstrip('.')}”, then the trainer corrects this week's mistakes." if not q else "Review session: a spoken test simulation, then work on weak points.",
                 f"Wir üben das Wochenziel live: „{g[2].rstrip('.')}“. Danach korrigiert die Betreuung die Fehler der Woche." if not q else "Wiederholung: mündliche Prüfungssimulation, danach Arbeit an Schwächen.")
