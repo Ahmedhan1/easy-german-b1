@@ -34,7 +34,7 @@ const idem = () => 'k' + Math.random().toString(36).slice(2) + Date.now().toStri
     await setArc({ enabled: true });
     ok('on + staff_only: still closed to students', (await call('/api/me/arcade?day=' + day, null, S.c)).j.arcade.open === false);
     // 3 open for everyone
-    await setArc({ enabled: true, staff_only: false, tiers: { entry: { daily: 2 }, middle: { daily: 2 }, top: { daily: 3 } } });   // as the admin card saves it: numbers only
+    await setArc({ enabled: true, staff_only: false, mission_goal: 3, tiers: { entry: { daily: 2, games: ['last60'] }, middle: { daily: 2 }, top: { daily: 3 } } });   // as the admin card saves it: numbers only
     // 3a no plan: the one-time demo
     let a = (await call('/api/me/arcade?day=' + day, null, S.c)).j.arcade;
     ok('no plan: demo offered, nothing playable yet', a.open && !a.paid && a.trial && a.trial.available && a.reason === 'trial', JSON.stringify(a.trial));
@@ -51,6 +51,13 @@ const idem = () => 'k' + Math.random().toString(36).slice(2) + Date.now().toStri
     ok('demo over: not offered again, subscribe instead', !a.trial.active && !a.trial.available && a.reason === 'subscribe', JSON.stringify(a.trial));
     ok('demo over: start refused', (await start(S.c)).r.status === 403);
     ok('demo over: files closed', (await media(S.c)).r.status === 403);
+    // 3a2 the default: a paid plan plays every story at once, without a task before it and without a daily limit
+    { await setArc({ enabled: true, staff_only: false }); const D = await reg('d'); await enrol(D.email, ['A1'], 'a1'); const d = (await call('/api/me/arcade?day=' + day, null, D.c)).j.arcade;
+      ok('default: entry plan has all three stories, no task first, no daily limit', d.paid && d.games.length === 3 && d.mission.done && d.daily === 99, JSON.stringify({ g: d.games, m: d.mission, d: d.daily }));
+      ok('default: every chapter released', d.released.last60.length === 35 && d.released.lieordie.length === 35 && d.released.germanlife.length === 35);
+      const go = await Promise.all([['last60', 'c1'], ['last60', 'c02'], ['germanlife', 's01e01'], ['lieordie', 's0101']].map(([game, chapter]) => call('/api/me/arcade/start', { game, chapter, idem: idem(), day }, D.c)));
+      ok('default: a paying student starts all of them on the same day', go.every((x) => x.j && x.j.ok), JSON.stringify(go.map((x) => [x.r.status, x.j && x.j.error])));
+      await setArc({ enabled: true, staff_only: false, mission_goal: 3, tiers: { entry: { daily: 2, games: ['last60'] }, middle: { daily: 2 }, top: { daily: 3 } } }); }
     // 3b paid, entry plan (2 sessions a day, last60 only), mission first
     const P = await reg('p'); await enrol(P.email, ['A1'], 'a1');
     a = (await call('/api/me/arcade?day=' + day, null, P.c)).j.arcade;

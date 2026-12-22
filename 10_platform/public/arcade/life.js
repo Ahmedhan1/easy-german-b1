@@ -9,15 +9,15 @@
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const RMQ = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const T = {
-    ar: { credL: "حقوق الصور والأصوات", title: "ابني حياتك في ألمانيا", sub: "إنت لسه واصل راينشتات. كل قرار بيغيّر وقتك وفلوسك وطاقتك وعلاقاتك – وكل جملة ألماني بتفتح لك باب جديد.", back: "الألعاب", season: "الموسم", ep: "حلقة", play: "ابدأ", cont: "كمّل", done: "خلصت", locked: "مقفولة – خلّص اللي قبلها", soon: "قريبًا", theEnd: "دي آخر حلقة في القصة دلوقتي – حياتك في راينشتات محفوظة.",
-      day: "اليوم", blocks: ["الصبح", "الضهر", "بعد الضهر", "بالليل"], days: ["الأحد", "الاتنين", "التلات", "الأربع", "الخميس", "الجمعة", "السبت"], money: "فلوس اللعبة", energy: "الطاقة", stress: "التوتر", conf: "الثقة", fict: "كل المبالغ وهمية – فلوس لعبة بس",
-      next: "كمّل", skip: "تخطّي", replay: "اسمع تاني", speed: "السرعة", showText: "اعرض النص", tr: "الترجمة", model: "اسمع الجملة", list: "قائمة الحاجات", found: (a, b) => `اكتشفت ${a} من ${b}`, need: (n) => `اكتشف ${n} حاجات على الأقل علشان تكمّل`,
-      confirm: "تأكيد القرار", cancel: "رجوع", notEnough: "الفلوس مش كفاية", journal: "اليوميات", people: "الناس", map: "الخريطة", list2: "المهام", wallet: "المحفظة", settings: "الإعدادات", exit: "حفظ وخروج",
-      saved: "اتحفظ", saving: "بيتحفظ…", offline: "مفيش نت – هنحاول تاني", clues: "خيوط", learned: "عبارات اتعلمتها", deadlines: "مواعيد", rel: "العلاقة", notMet: "لسه ما اتقابلتوش", here: "إنت هنا",
-      level: "مستواك في الألماني", textSize: "حجم الكلام", motion: "حركة الصورة", sound: "الأصوات", on: "شغّال", off: "مقفول", recapT: "خلصت الحلقة", choices: "قراراتك", changes: "إيه اللي اتغيّر", finish: "احفظ وارجع للحلقات", nextEp: "الحلقة الجاية",
-      rent: "مصاريف ثابتة", every: { month: "كل شهر" }, mission: "خلّص مهمة التعلم بتاعة النهارده الأول", limit: "خلصت جلسات النهارده – ارجع بكرة", uses: (l, d) => `دي هتستخدم جلسة من جلساتك (${l} من ${d} فاضلين النهارده). نبدأ؟`, yes: "يلا", no: "لأ",
-      err: "حصلت مشكلة، جرّب تاني", net: "مفيش اتصال", staff: "وضع الفريق", reset: "ابدأ الحياة من الأول (حساب المعاينة بس)", items: "حاجتك", housing: { temporary: "مؤقت", shared_room: "أوضة في شقة مشتركة", stable: "سكن ثابت", alternative: "حل بديل" }, home: "السكن",
-      tradeoff: "قبل ما تختار: ده اللي هيتغير", time1: "وقت", choose: "اختار", note: "دي لعبة تعليمية. الورق والفلوس والقرارات هنا وهمية ومش نصيحة لحياتك الحقيقية.", start: "يلا نبدأ", tap: "دوس على أي حاجة في الصورة" },
+    ar: { credL: "حقوق الصور والأصوات", title: "ابنِ حياتك في ألمانيا", sub: "وصلتَ للتو إلى راينشتات. كل قرار يغيّر وقتك ومالك وطاقتك وعلاقاتك، وكل جملة ألمانية تفتح لك بابًا جديدًا.", back: "الألعاب", season: "الموسم", ep: "حلقة", play: "ابدأ", cont: "أكمل", done: "انتهت", locked: "مغلقة – أنهِ ما قبلها", soon: "قريبًا", theEnd: "هذه آخر حلقة في القصة حاليًا، وحياتك في راينشتات محفوظة.",
+      day: "اليوم", blocks: ["الصباح", "الظهر", "بعد الظهر", "المساء"], days: ["الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"], money: "مال اللعبة", energy: "الطاقة", stress: "التوتر", conf: "الثقة", fict: "كل المبالغ خيالية – مال لعبة فقط",
+      next: "التالي", skip: "تخطّي", replay: "اسمع مرة أخرى", speed: "السرعة", showText: "اعرض النص", tr: "الترجمة", model: "اسمع الجملة", list: "قائمة الأشياء", found: (a, b) => `اكتشفت ${a} من ${b}`, need: (n) => `اكتشف ${n} أشياء على الأقل للمتابعة`,
+      confirm: "تأكيد القرار", cancel: "رجوع", notEnough: "المال لا يكفي", journal: "اليوميات", people: "الناس", map: "الخريطة", list2: "المهام", wallet: "المحفظة", settings: "الإعدادات", exit: "حفظ وخروج",
+      saved: "تم الحفظ", saving: "جارٍ الحفظ…", offline: "لا يوجد اتصال – سنحاول مرة أخرى", clues: "خيوط", learned: "عبارات تعلّمتها", deadlines: "مواعيد", rel: "العلاقة", notMet: "لم تلتقيا بعد", here: "أنت هنا",
+      level: "مستواك في الألمانية", textSize: "حجم النص", motion: "حركة الصورة", sound: "الأصوات", on: "مفعّل", off: "متوقف", recapT: "انتهت الحلقة", choices: "قراراتك", changes: "ما الذي تغيّر", finish: "احفظ وعد إلى الحلقات", nextEp: "الحلقة التالية",
+      rent: "مصاريف ثابتة", every: { month: "كل شهر" }, mission: "أنهِ مهمة التعلّم اليومية أولًا", limit: "انتهت جلسات اليوم – عد غدًا", uses: (l, d) => `ستستخدم جلسة واحدة (بقي ${l} من ${d} اليوم). هل نبدأ؟`, yes: "ابدأ", no: "لا",
+      err: "حدثت مشكلة، حاول مرة أخرى", net: "لا يوجد اتصال", staff: "وضع الفريق", reset: "ابدأ الحياة من البداية (حساب المعاينة فقط)", items: "أغراضك", housing: { temporary: "مؤقت", shared_room: "غرفة في شقة مشتركة", stable: "سكن ثابت", alternative: "حل بديل" }, home: "السكن",
+      tradeoff: "قبل أن تختار: هذا ما سيتغيّر", time1: "وقت", choose: "اختر", note: "هذه لعبة تعليمية. الأوراق والمال والقرارات هنا خيالية وليست نصيحة لحياتك الحقيقية.", start: "لنبدأ", tap: "اضغط على أي شيء في الصورة" },
     en: { credL: "Image and voice credits", title: "Build Your German Life", sub: "You've just arrived in Rheinstadt. Every decision changes your time, money, energy and relationships – and every German sentence opens a new door.", back: "Games", season: "Season", ep: "Episode", play: "Start", cont: "Continue", done: "Done", locked: "Locked – finish the one before", soon: "Coming soon", theEnd: "This is the last episode of the story for now – your life in Rheinstadt is saved.",
       day: "Day", blocks: ["Morning", "Midday", "Afternoon", "Evening"], days: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], money: "Game money", energy: "Energy", stress: "Stress", conf: "Confidence", fict: "All amounts are fictional – game money only",
       next: "Continue", skip: "Skip", replay: "Replay", speed: "Speed", showText: "Show text", tr: "Translation", model: "Hear the sentence", list: "List of things", found: (a, b) => `${a} of ${b} found`, need: (n) => `Find at least ${n} things to continue`,
@@ -40,7 +40,7 @@
   // THE LAST 60 SECONDS (chapters 2–35) runs on this engine too: its own title, case file instead of a life, and the
   // language tasks (choose / put in order / type, checked by the server) and the 60-second decision
   const T6 = {
-    ar: { title: "آخر 60 ثانية", sub: "ليندنهافن، محطة بالليل، وقضية بتكبر من فصل للتاني. اسمع، اقرا، اختار – قبل ما الوقت يخلص.", ep: "الفصل", note: "لعبة تعليمية. المدينة والمحطة والناس كلهم من الخيال، ومفيش هنا تعليمات أمان حقيقية.", pts: "النقط", nerves: "التوتر", sure: "الثقة", check: "اتأكد", hint: "تلميح", right: "صح!", wrong: "مش ده", reveal: "وريني الإجابة", answerIs: "الإجابة", orderX: "دوس على الأجزاء بالترتيب الصح", reset2: "ابدأ تاني", typeX: "اكتب الكلمة الناقصة", left: (n) => `فاضل ${n} ثانية`, timer: "عداد الوقت في القرار", relax: "من غير وقت", score: "نتيجتك", review: "راجع الحاجات دي", caseF: "ملف القضية", reset: "ابدأ القضية من الأول (حساب المعاينة بس)", theEnd: "دي آخر حلقة في القصة دلوقتي – ملف القضية محفوظ.", city: "ليندنهافن (مدينة خيالية)" },
+    ar: { title: "آخر 60 ثانية", sub: "ليندنهافن، محطة في الليل، وقضية تكبر من فصل إلى فصل. اسمع واقرأ واختر قبل أن ينتهي الوقت.", ep: "الفصل", note: "لعبة تعليمية. المدينة والمحطة والأشخاص من الخيال، ولا توجد هنا تعليمات أمان حقيقية.", pts: "النقاط", nerves: "التوتر", sure: "الثقة", check: "تحقّق", hint: "تلميح", right: "صحيح!", wrong: "ليست هذه", reveal: "أظهر الإجابة", answerIs: "الإجابة", orderX: "اضغط على الأجزاء بالترتيب الصحيح", reset2: "ابدأ من جديد", typeX: "اكتب الكلمة الناقصة", left: (n) => `بقي ${n} ثانية`, timer: "عداد الوقت في القرار", relax: "بلا وقت محدد", score: "نتيجتك", review: "راجع هذه الجمل", caseF: "ملف القضية", reset: "ابدأ القضية من البداية (حساب المعاينة فقط)", theEnd: "هذا آخر فصل في القصة حاليًا، وملف القضية محفوظ.", city: "ليندنهافن (مدينة خيالية)" },
     en: { title: "The Last 60 Seconds", sub: "Lindenhafen, a station at night, and a case that grows from chapter to chapter. Listen, read, choose – before time runs out.", ep: "Chapter", note: "A learning game. The city, the station and all people are fictional; nothing here is real safety advice.", pts: "Points", nerves: "Nerves", sure: "Confidence", check: "Check", hint: "Hint", right: "Correct!", wrong: "Not that one", reveal: "Show the answer", answerIs: "Answer", orderX: "Tap the parts in the right order", reset2: "Start again", typeX: "Type the missing word", left: (n) => `${n} seconds left`, timer: "Timer for the decision", relax: "No time limit", score: "Your score", review: "Review these", caseF: "Case file", reset: "Start the case again (preview account only)", theEnd: "This is the last episode of the story for now – your case file is saved.", city: "Lindenhafen (fictional city)" },
     de: { title: "Die letzten 60 Sekunden", sub: "Lindenhafen, ein Bahnhof bei Nacht und ein Fall, der von Kapitel zu Kapitel wächst. Hören, lesen, wählen – bevor die Zeit abläuft.", ep: "Kapitel", note: "Ein Lernspiel. Stadt, Bahnhof und alle Personen sind erfunden; hier gibt es keine echten Sicherheitsanweisungen.", pts: "Punkte", nerves: "Nerven", sure: "Sicherheit", check: "Prüfen", hint: "Tipp", right: "Richtig!", wrong: "Das nicht", reveal: "Lösung zeigen", answerIs: "Lösung", orderX: "Tippe die Teile in der richtigen Reihenfolge an", reset2: "Neu anfangen", typeX: "Schreib das fehlende Wort", left: (n) => `noch ${n} Sekunden`, timer: "Zeitlimit bei der Entscheidung", relax: "Ohne Zeitlimit", score: "Dein Ergebnis", review: "Wiederhole das", caseF: "Fallakte", reset: "Fall neu starten (nur Vorschau-Konto)", theEnd: "Das ist vorerst die letzte Folge der Geschichte – deine Fallakte ist gespeichert.", city: "Lindenhafen (erfundene Stadt)" },
   }[lang];
@@ -106,7 +106,7 @@
   let M = null, onExit = () => {}, HOME = null;
   // ================= episode list =================
   async function home(main, exitCb, game) {
-    M = main; onExit = exitCb || onExit; if (game) G = game === "last60" ? "last60" : "germanlife";
+    M = main; onExit = exitCb || onExit; if (exitCb) scrollTo(0, 0); if (game) G = game === "last60" ? "last60" : "germanlife";
     Object.assign(T, TG, G === "last60" ? T6 : {});
     M.innerHTML = `<div class="loading" role="status">…</div>`;
     const j = await api(`/api/me/arcade/life?game=${G}&day=` + day()).catch((e) => ({ error: e.message }));
@@ -156,7 +156,7 @@
   async function begin(eid, btn) {
     SND.init(); SND.fx("click");
     const j = HOME, r = (j.runs || []).find((x) => x.chapter === eid);
-    if (!r && !j.staff) { if (j.mission && !j.mission.done) return toast(T.mission, true); if (j.left <= 0) return toast(T.limit, true); if (!(await confirmBox(T.uses(j.left, j.daily)))) return; }
+    if (!r && !j.staff) { if (j.mission && !j.mission.done) return toast(T.mission, true); if (j.left <= 0) return toast(T.limit, true); if (j.daily < 50 && !(await confirmBox(T.uses(j.left, j.daily)))) return; }
     btn.disabled = true;
     const s = await api("/api/me/arcade/start", { game: G, chapter: eid, idem: uid(), day: day() }).catch((e) => ({ error: e.message }));
     btn.disabled = false;
@@ -174,7 +174,7 @@
       <div class="gview" id="gview"><div class="gpic" id="gpic"></div><div class="gspots" id="gspots"></div><div class="gdelta" id="gdelta" aria-live="polite"></div></div>
       <div class="gpanel" id="gpanel"></div><div class="gload" id="gload" role="status"><div class="lspin"></div></div>`;
     document.body.append(host); document.body.style.overflow = "hidden"; M.inert = true; M.setAttribute("aria-hidden", "true");
-    let E = null, S = null, busy = false;
+    let E = null, S = null, busy = false, gapN = 0;
     try {
       const [e, h] = await Promise.all([fetch(base + "episode.json", { cache: "no-store" }).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }), api(`/api/me/arcade/life?game=${G}&day=` + day())]);
       E = e; S = h.state;
@@ -259,9 +259,13 @@
     }
     // shows the lines one by one; resolves when the player moves on after the last one
     async function lines(arr, extra) {
-      const P2 = $("#gpanel", host), list = (arr || []).filter((l) => when(l.when));
+      const P2 = $("#gpanel", host), list = (arr || []).filter((l) => when(l.when)), A2 = window.ACT;
+      // every second film scene asks for one missing word of a spoken line (the last-60 chapters have their own tasks: every fourth)
+      const pool = (E._pool = E._pool || E.beats.flatMap((b) => (b.lines || []).map((l) => l.de))), film = host.dataset.kind === "shot" && !extra;
+      const hot = film && (gapN = (gapN + 1) % (G === "last60" ? 4 : 2)) === 0 ? list.filter((l) => l.who !== "DU" && A2.canGap(l, pool)).sort((a, b) => b.de.length - a.de.length)[0] : null;
       for (let i = 0; i < list.length; i++) {
         const l = list[i], last = i === list.length - 1;
+        if (l === hot) { P2.innerHTML = ""; play(l.audio); await A2.gap(P2, l, { pool, play: () => play(l.audio), fx: (g) => SND.fx(g ? "ok" : "bad") }); voice.pause(); continue; }
         P2.innerHTML = `${lineHtml(l, i)}<div class="gctl"><button class="ib" data-rep aria-label="${T.replay}">🔊</button><span class="sp"></span>${last && extra ? "" : `<button class="abtn" data-go>${T.next} ▸</button>`}</div>`;
         $$("[data-show]", P2).forEach((b) => (b.onclick = () => { $(".gde", P2).classList.remove("hid"); b.remove(); }));
         $$("[data-tr]", P2).forEach((b) => (b.onclick = () => { b.nextElementSibling.hidden = false; b.remove(); }));

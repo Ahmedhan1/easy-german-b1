@@ -166,7 +166,7 @@ const beatAt = (st) => EP.beats[st.ep.s01e01.i];
     ok('switched off: a student cannot act', (await S.C('/api/me/arcade/life/act', { ep: 's01e01', act: 'next', idem: idem() })).r.status === 403);
     ok('switched off: media closed to a student', (await S.C('/arcade/media/germanlife/s01e01/episode.json')).r.status === 403);
     ok('a student cannot reset a life', (await S.C('/api/me/arcade/life/reset', {})).r.status === 403);
-    await setArc({ enabled: true, staff_only: false, released: { germanlife: ['s01e01'] } });
+    await setArc({ enabled: true, staff_only: false, mission_goal: 3, released: { germanlife: ['s01e01'] }, tiers: { entry: { games: ['last60'], daily: 2 } } });
     await enrol(S.email, 'a1');
     const e1 = (await S.C('/api/me/arcade/life?day=' + day)).j;
     ok('switched on, entry package: listed but not playable', e1.open && e1.may === false, JSON.stringify(e1).slice(0, 160));

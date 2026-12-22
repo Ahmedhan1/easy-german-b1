@@ -12,7 +12,8 @@ let fails = 0, passes = 0; const ok = (c, m) => { if (c) { passes++; console.log
 (async () => {
   const b = await chromium.launch();
   for (const [name, opt] of [['desktop', { viewport: { width: 1366, height: 800 }, locale: 'en-US' }], ['mobile', { ...devices['Pixel 7'], locale: 'ar-EG' }]]) {
-    const c = await b.newContext(opt), p = await c.newPage(), errs = []; const TW = await require('./_toastwatch')(p);
+    const c = await b.newContext(opt), p = await c.newPage(), errs = []; await c.addInitScript(() => localStorage.setItem('arc_asks', '0')); // the quick tasks have their own test: arcade_active.js
+    const TW = await require('./_toastwatch')(p);
     p.on('pageerror', (e) => errs.push(e.message)); p.on('console', (m) => { if (m.type() === 'error' && !/^https:\/\/challenges\.cloudflare\.com\//.test((m.location() || {}).url || '') && !/Failed to load resource|play\(\)|NotAllowedError|NotSupportedError/.test(m.text())) errs.push(m.text() + ' @' + JSON.stringify(m.location())); });
     // every screen is also checked with axe-core (WCAG 2.0/2.1 A + AA); serious and critical findings fail the test
     const axe = async (n) => { if (!AXE) return; if (!(await p.evaluate(() => !!window.axe))) await p.addScriptTag({ content: AXE });
@@ -28,7 +29,7 @@ let fails = 0, passes = 0; const ok = (c, m) => { if (c) { passes++; console.log
     await p.waitForTimeout(1500);
     const pv = await p.evaluate(() => fetch('/api/admin/preview', { method: 'POST' }).then((r) => r.status)); ok(pv === 200, `${name}: preview account opened (${pv})`);
     if (name === 'mobile') await p.evaluate(() => localStorage.setItem('dd_lang', 'ar'));
-    await p.goto(B + '/arcade/?archive=1'); await p.waitForSelector('.games', { timeout: 15000 }); await shot('01_hub');
+    await p.goto(B + '/arcade/'); await p.waitForSelector('.games', { timeout: 15000 }); await shot('01_hub');
     ok(await p.isVisible('[data-play="last60/c1"]'), `${name}: chapter 1 playable for staff`);
     ok((await p.$$('.game.soon')).length === 0 && await p.isVisible('[data-lod]') && await p.isVisible('[data-life]'), `${name}: LIE OR DIE and BUILD YOUR GERMAN LIFE open for staff, none marked coming soon`);
     { const tx = await p.innerText('body'); ok(!/\b(enabled|staff_only)\s*:|\b(true|false|undefined|null|NaN)\b/.test(tx), `${name}: no raw settings or code values on the hub (PQ-17)`); }

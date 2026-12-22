@@ -2,7 +2,7 @@
 window.arcadeRecall = (host, words) => {
   const lang = window.I18N?.lang || "ar";
   const [title, next, again, result] = {
-    ar: ["تحدّي الذاكرة", "التالي", "جرّب تاني", "صح من أول مرة"],
+    ar: ["تحدّي الذاكرة", "التالي", "حاول مرة أخرى", "صحيح من أول مرة"],
     en: ["Recall challenge", "Next", "Play again", "right on the first try"],
     de: ["Wortschatzrunde", "Weiter", "Noch einmal", "direkt richtig"]
   }[lang];

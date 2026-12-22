@@ -4425,11 +4425,12 @@ async function adminShop(req, env, p, staff) {
 const ARCADE_GAMES = ["last60", "lieordie", "germanlife"];
 const ARCADE_DEFAULT = {
   enabled: false, staff_only: true,                       // off for everyone until the team switches it on; then staff only until staff_only = false
-  released: { last60: ["c1"], lieordie: Array.from({ length: 35 }, (_, i) => `s0${1 + Math.floor(i / 5)}0${1 + (i % 5)}`), germanlife: [] },
+  released: { last60: ["c1", ...Array.from({ length: 34 }, (_, i) => "c" + String(i + 2).padStart(2, "0"))], lieordie: Array.from({ length: 35 }, (_, i) => `s0${1 + Math.floor(i / 5)}0${1 + (i % 5)}`), germanlife: Array.from({ length: 35 }, (_, i) => `s0${1 + Math.floor(i / 5)}e0${1 + (i % 5)}`) },
   demo: { game: "last60", chapter: "c1", hours: 24 },
-  tiers: { entry: { games: ["last60"], daily: 2 }, middle: { games: ["last60", "lieordie"], daily: 2 }, top: { games: ARCADE_GAMES, daily: 3 } },
+  // every plan with the games plays every story; daily 99 = no daily limit, mission_goal 0 = no task to finish first (both can be set in the admin area)
+  tiers: { entry: { games: ARCADE_GAMES, daily: 99 }, middle: { games: ARCADE_GAMES, daily: 99 }, top: { games: ARCADE_GAMES, daily: 99 } },
   plan_tier: { a1: "entry", a2: "entry", b1: "entry", b2: "entry", exam: "entry", pro: "middle", ziel: "top", komplett: "top" },
-  default_tier: "entry", mission_goal: 3,
+  default_tier: "entry", mission_goal: 0,
 };
 let arcadeReady = false;
 /** @param {Env} env */
@@ -4482,7 +4483,7 @@ async function arcadeAccess(env, req, u, day) {
       const r = await env.DB.prepare("SELECT data FROM learn_progress WHERE user_id = ?1").bind(u.id).first();
       let d = {}; try { d = r ? JSON.parse(r.data) : {}; } catch {}
       const goal = Math.max(1, int(d.goal, S.mission_goal)), n = int((d.days || {})[day], 0);
-      A.mission = { done: n >= goal, n, goal };
+      A.mission = { done: !int(S.mission_goal, 0) || n >= goal, n, goal };
     } else if (E.expired) A.reason = "expired";
     const t = await env.DB.prepare("SELECT * FROM arcade_trial WHERE user_id = ?1").bind(u.id).first();
     if (t) A.trial = { game: t.game, chapter: t.chapter, expires: t.expires, active: Date.parse(t.expires) > Date.now() };
