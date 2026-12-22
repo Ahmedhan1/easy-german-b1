@@ -1,114 +1,79 @@
 T 1 ¦ مقارنة الحاجات
+T 2 ¦ بريك الغدا
+T 3 ¦ الفطار
+T 4 ¦ أعمال البيت
+T 5 ¦ الطلبات والأوامر
+T 6 ¦ تمشية في الحي
+T 7 ¦ الجسم
+T 8 ¦ الهدوم
+T 9 ¦ الأدوات وحالة الفاعل
 O 1:0 ¦ أقدر أقارن بين ناس وحاجات.
 O 1:1 ¦ أقدر أقول بحب أشرب إيه، وبفضّل إيه، وإيه أكتر حاجة بحبها.
 O 1:2 ¦ أقدر أكوّن صيغة المقارنة والتفضيل للصفات المنتظمة.
 O 1:3 ¦ أقدر أستخدم صيغ خاصة مهمة زي höher و lieber و mehr.
 O 1:4 ¦ أقدر أتكلم باختصار عن الجو.
+O 2:0 ¦ أقدر أطلب أكل ومشروبات في مطعم.
+O 2:1 ¦ أقدر أقول أنا جعان ولا عطشان.
+O 2:2 ¦ أقدر أتكلم عن الأسعار: سعره كويس، رخيص، غالي.
+O 2:3 ¦ أقدر أقترح: „Wie wäre es mit …?“
+O 2:4 ¦ أقدر أقول عادةً باكل وبشرب إيه على الغدا.
+O 2:5 ¦ أقدر أصرّف الفعلين essen و nehmen صح.
+O 3:0 ¦ أقدر أسمّي أكلات الفطار المعروفة.
+O 3:1 ¦ أقدر أقول بفطر بإيه وبشرب إيه.
+O 3:2 ¦ أقدر أعزم بحاجة وأقبل أو أرفض.
+O 3:3 ¦ أقدر أقول بحب إيه وإيه اللي طعمه عاجبني.
+O 3:4 ¦ أقدر أستخدم „man“ علشان أوصف الناس في ألمانيا بتاكل إيه.
+O 4:0 ¦ أقدر أسمّي أعمال البيت (زي الغسيل، الكنس بالمكنسة، تطليع الزبالة).
+O 4:1 ¦ أقدر أقول أنا بعمل إيه في البيت دلوقتي.
+O 4:2 ¦ أقدر أسأل وأقول حد بيعمل حاجة كل قد إيه.
+O 4:3 ¦ أقدر أستخدم الأفعال المنفصلة زي aufräumen و einräumen صح في الجملة.
+O 4:4 ¦ أقدر أقول الحاجة بتروح فين: في الدولاب، في غسّالة الأطباق.
+O 4:5 ¦ أقدر أقول أنهي أعمال بحبها وأنهي لأ.
+O 5:0 ¦ أقدر أطلب وأدّي تعليمات بـ du و ihr و Sie.
+O 5:1 ¦ أقدر أكوّن صيغة الأمر للأفعال المنتظمة.
+O 5:2 ¦ أقدر أستخدم صيغ خاصة زي „Iss!“ و„Gib!“ و„Arbeite!“ و„Sei!“.
+O 5:3 ¦ أقدر أخلّي الطلب ألطف بـ mal و doch و bitte.
+O 5:4 ¦ أقدر أعزم أصحابي عندي: „Kommt morgen vorbei!“
+O 6:0 ¦ أقدر أسمّي حاجات في المدينة: „Das ist ein Briefkasten.“
+O 6:1 ¦ أقدر أقول فيه إيه في الحي بتاعي.
+O 6:2 ¦ أقدر أسأل عن الأسعار وأفهمها.
+O 6:3 ¦ أقدر أوصف حد بيعمل إيه.
+O 6:4 ¦ أقدر أفهم قواعد بسيطة على اليافطات (verboten / erlaubt).
+O 7:0 ¦ أقدر أسمّي أجزاء الجسم المهمة بأداتها وجمعها.
+O 7:1 ¦ أقدر أشاور على حاجات وأقول „Das ist …“ / „Das sind …“.
+O 7:2 ¦ أقدر أقول إيه اللي بيوجعني.
+O 7:3 ¦ أقدر أوصف حركات بسيطة (زي التلويح أو هزّ الراس).
+O 7:4 ¦ أقدر أتمنّى لحد الحظ بـ „Ich drücke dir die Daumen.“
+O 8:0 ¦ أقدر أسمّي الهدوم بأداتها وجمعها.
+O 8:1 ¦ أقدر أقول حد لابس إيه.
+O 8:2 ¦ أقدر أقول إن الهدوم واسعة أو ضيقة أو قصيرة أوي.
+O 8:3 ¦ أقدر أمدح هدوم حد: „Das steht dir gut.“
+O 8:4 ¦ أقدر أقول الهدوم إحساسها إيه (ناعمة، مش مريحة، بتشوّك).
+O 9:0 ¦ أقدر أسأل „Was ist das?“ وأرد بـ „Das ist ein/eine …“.
+O 9:1 ¦ أقدر أستخدم أدوات التعريف der و die و das وأدوات التنكير ein و eine صح.
+O 9:2 ¦ أقدر أقول الحاجة لونها إيه.
+O 9:3 ¦ أقدر أحفظ الأسماء مع أدواتها.
+O 9:4 ¦ أقدر أتعرّف على السؤال „Wer oder was?“ لحالة الفاعل.
 G 1:g1 ¦ المقارنة بالصفات (الصيغ المنتظمة) ¦ علشان تقارن، زوّد ‎-er‎ على الصفة (صيغة المقارنة): schnell ← schneller. ولـ "الأكتر …" استخدم am + الصفة + ‎-sten‎ (صيغة التفضيل): am schnellsten. لو الصفة آخرها ‎-t‎ أو ‎-d‎ أو ‎-s‎ أو ‎-ß‎ أو ‎-z‎، عادةً بتزوّد e: am weitesten، am schlechtesten، am interessantesten (بس groß ← am größten). واستخدم noch قبل المقارنة بمعنى "أكتر كمان": noch weiter، noch schlechter. وعلشان تقارن حاجتين مباشرة الألماني بيستخدم als: Jessica ist größer als ich (الصيغة دي مش في الفيديو). ¦ الألماني ما بيستخدمش „mehr“ علشان يعمل مقارنة الصفة: قول „interessanter“ (مش ‎*mehr interessant*‎)، حتى مع الصفات الطويلة.
 G 1:g2 ¦ المقارنة بالـ Umlaut والصيغ الشاذة ¦ الفيديو بيسمّي الصفات دي 'unregelmäßig'. في الحقيقة هما مجموعتين. (1) صفات قصيرة كتير فيها a أو o أو u بتاخد Umlaut بس بتحتفظ بالنهايات العادية: alt ← älter ← am ältesten، groß ← größer ← am größten. و hoch كمان بتشيل الـ c: höher، am höchsten. (2) كلمات قليلة ليها صيغ مختلفة تمامًا لازم تحفظها: gern ← lieber ← am liebsten، viel ← mehr ← am meisten، و (مش في الفيديو) gut ← besser ← am besten. ¦ ‏‎*gerner*‎ و ‎*vieler*‎ مش موجودين: قول lieber و mehr. وكمان ‎*am höchesten*‎ غلط – قول am höchsten.
-T 2 ¦ طلب المشروبات
-O 2:0 ¦ أقدر أطلب مشروبات في كافيه أو مطعم.
-O 2:1 ¦ أقدر أقول عايز إيه بأدب.
-O 2:2 ¦ أقدر أقول عايز مية فوّارة ولا عادية.
-O 2:3 ¦ أقدر أستخدم einen و eine و ein صح في الـ Akkusativ.
-O 2:4 ¦ أقدر أسمّي مشروبات ألمانية معروفة.
-G 2:g1 ¦ طرق مؤدبة للطلب ¦ الناس في الفيديو بيستخدموا كذا قالب ثابت للطلب. في A1 احفظهم كقطع جاهزة: Ich hätte gern(e) …، Ich möchte …، Ich nehme …، Kann ich … bekommen?، Ich würde gerne … haben. والطلبات القصيرة جدًا طبيعية ومؤدبة لو زوّدت bitte: Eine Cola, bitte. / Einmal Leitungswasser, bitte. ‏hätte و würde صيغ "كان هـ…" المؤدبة (Konjunktiv II)؛ مش محتاج تتعلم القاعدة اللي وراهم دلوقتي. ¦ ‏„Ich will eine Cola“ بتبان قليلة الذوق في الطلب. قول „Ich möchte …“ أو „Ich hätte gern …“. وكمان: bekommen معناها "ياخد" مش "يبقى".
-G 2:g2 ¦ الـ Akkusativ بعد أفعال الطلب ¦ اللي بتطلبه هو مفعول الفعل (hätte gern، möchte، nehme، bekommen)، فبيبقى في الـ Akkusativ. المذكّر بس هو اللي بيتغيّر: der Kaffee ← einen Kaffee، der Orangensaft ← einen Orangensaft. المؤنّث (eine Cola) والمحايد (ein Bier، ein Wasser) بيفضلوا زي ما هما. في الكلام السريع نهاية einen كتير صعب تتسمع – في الفيديو حد بيقول „Ein Kaffee, bitte“ – بس في الكتابة والكلام المظبوط استخدم einen. ¦ ‏‎*Ich möchte ein Orangensaft*‎ – غلط في الألماني المظبوط: der Orangensaft ← einen Orangensaft. و Radler حالة خاصة: der و das Radler الاتنين موجودين، فهتسمع „einen Radler“ و„ein Radler“.
-T 3 ¦ بريك الغدا
-O 3:0 ¦ أقدر أطلب أكل ومشروبات في مطعم.
-O 3:1 ¦ أقدر أقول أنا جعان ولا عطشان.
-O 3:2 ¦ أقدر أتكلم عن الأسعار: سعره كويس، رخيص، غالي.
-O 3:3 ¦ أقدر أقترح: „Wie wäre es mit …?“
-O 3:4 ¦ أقدر أقول عادةً باكل وبشرب إيه على الغدا.
-O 3:5 ¦ أقدر أصرّف الفعلين essen و nehmen صح.
-G 3:g1 ¦ أفعال بيتغيّر فيها حرف العلّة: essen و nehmen ¦ فيه أفعال شائعة بيتغيّر حرف العلّة في جذرها مع du و er/sie/es. في essen الـ e بتبقى i: du isst، er isst. وفي nehmen التغيير أكبر: du nimmst، er nimmt (والـ h بتختفي والـ m بتتكرّر). صيغ ich و wir و ihr و sie/Sie منتظمة. لاحظ إن du isst و er isst شكلهم واحد. ¦ ‏‎*Du esst*‎ و ‎*er nehmt*‎ غلط. الصح: du isst، er nimmt. خلّي بالك: ist (من sein) و isst (من essen) نطقهم واحد.
-G 3:g2 ¦ الطلب بأداة الـ Akkusativ ¦ لما تطلب، الحاجة اللي عايزها هي مفعول الفعل (nehmen، möchten، hätte gerne)، وبتاخد حالة الـ Akkusativ. المذكّر بس هو اللي بيتغيّر: der Kaffee ← einen Kaffee. المؤنّث والمحايد بيفضلوا بأداتهم: eine Apfelschorle، ein Sprudelwasser. والجمع ما لوش أداة تنكير. ¦ ‏‎*Ich möchte ein Kaffee*‎ غلطة مشهورة. Kaffee مذكّر، يبقى: Ich möchte einen Kaffee.
-G 3:g3 ¦ ‏deshalb – علشان كده (والفعل بعدها على طول) ¦ ‏deshalb معناها "علشان كده". بتربط سبب بنتيجة. لما الجملة تبدأ بـ deshalb، الفعل المصرّف بييجي بعدها على طول (المكان التاني) والفاعل بعد الفعل. ومع فعل مساعد زي müssen، المصدر بيروح الآخر. ¦ مش ‎*Deshalb wir müssen …*‎ – بعد deshalb الفعل الأول وبعدين الفاعل: Deshalb müssen wir …
-T 4 ¦ الفطار
-O 4:0 ¦ أقدر أسمّي أكلات الفطار المعروفة.
-O 4:1 ¦ أقدر أقول بفطر بإيه وبشرب إيه.
-O 4:2 ¦ أقدر أعزم بحاجة وأقبل أو أرفض.
-O 4:3 ¦ أقدر أقول بحب إيه وإيه اللي طعمه عاجبني.
-O 4:4 ¦ أقدر أستخدم „man“ علشان أوصف الناس في ألمانيا بتاكل إيه.
-G 4:g1 ¦ ‏möchten (عايز دلوقتي) و mögen (بحب عمومًا) ¦ ‏möchten بتعبّر عن رغبة دلوقتي: Möchtest du einen Kaffee? مؤدبة جدًا وشائعة في العزومة والطلب. و mögen بتعبّر عن حب عام: Ich mag Käse. الاتنين شاذين: ich و er/sie/es ليهم نفس الصيغة ومن غير نهاية ‎-t‎ (ich möchte، er möchte؛ ich mag، er mag). ‏möchten ممكن تيجي مع اسم (Ich möchte ein Brötchen) أو مع مصدر في الآخر (Was möchtest du essen?). ¦ ‏‎*Er möchtet*‎ و ‎*er magt*‎ غلط. الصح: er möchte، er mag. و: Ich mag Kaffee (بشكل عام) ≠ Ich möchte einen Kaffee (دلوقتي).
-G 4:g2 ¦ ‏man – الناس بشكل عام ¦ ‏man معناها "الواحد / الناس" بشكل عام. بتستخدم علشان توصف الناس عادةً بتعمل إيه: In Deutschland isst man gerne Brot. ‏man دايمًا بتاخد صيغة الفعل اللي مع er/sie/es (man isst، man nennt، man schmiert). ومش زي der Mann (الراجل)! ¦ ما تستخدمش الجمع مع man: ‎*man essen*‎ غلط ← man isst.
-G 4:g3 ¦ فيه / يوجد: es gibt ¦ ‏es gibt معناها "فيه / يوجد". الحاجة الموجودة بتبقى في الـ Akkusativ، فالمذكّر بيتغيّر: der Aufschnitt ← Es gibt herzhaften Aufschnitt؛ der Kaffee ← Es gibt einen Kaffee. المؤنّث والمحايد والجمع شكلهم زي الفاعل. والفعل بيفضل gibt في المفرد والجمع. ¦ مش ‎*Es gibt ein Orangensaft*‎ ← Es gibt einen Orangensaft (der Saft، Akkusativ). ومش ‎*Es geben Eier*‎ ← Es gibt Eier.
-T 5 ¦ عشا ألماني نموذجي
-O 5:0 ¦ أقدر أقول فيه إيه على العشا.
-O 5:1 ¦ أقدر أقول طعم الحاجة وريحتها عاملين إزاي.
-O 5:2 ¦ أقدر أسأل „Hat es dir geschmeckt?“ وأرد.
-O 5:3 ¦ أقدر أسمّي الأكل في الجمع: Gurken، Tomaten، Eier …
-O 5:4 ¦ أقدر أفهم الأسماء المركّبة: Schwarzbrot، Käseplatte …
-O 5:5 ¦ أقدر أتكلم عن عادات الأكل في عيلتي.
-G 5:g1 ¦ تقول طعم الأكل عامل إزاي بـ schmecken ¦ ‏schmecken معناها "طعمه …". مع صفة بتوصف الطعم: Es schmeckt körnig. Es schmeckt lecker. وعلشان تقول إن الطعم عاجبك، زوّد الشخص في الـ Dativ: Es schmeckt mir (gut) – عاجبني. Es schmeckt dir – عاجبك. بعد الأكل الناس كتير بتسأل: Hat es dir geschmeckt? – Ja, es hat mir sehr gut geschmeckt. و riechen بتمشي بنفس الطريقة مع الريحة: Es riecht lecker. ¦ مش ‎*Ich schmecke das Brot gut.*‎ الأكل هو الفاعل: Das Brot schmeckt mir gut.
-G 5:g2 ¦ جمع كلمات الأكل ¦ الألماني فيه كذا نهاية للجمع، فأحسن حاجة تحفظ كل اسم مع جمعه. أنماط معتادة: ‎-n/-en‎ (die Gurke ← die Gurken، die Tomate ← die Tomaten)، ‎-e‎ (das Brot ← die Brote)، ‎-er‎ (das Ei ← die Eier)، Umlaut + ‎-e‎ (die Wurst ← die Würste)، ومن غير نهاية (der Teller ← die Teller). أداة الجمع دايمًا die. ¦ مش ‎*die Eis*‎ ولا ‎*die Eien*‎ – جمع das Ei هو die Eier. و die Wurst ← die Würste (بـ Umlaut).
-G 5:g3 ¦ الأسماء المركّبة: Schwarzbrot و Käseplatte ¦ الألماني كتير بيلزق كلمات في اسم واحد. الجزء الأخير هو الكلمة الأساسية وهو اللي بيحدّد الأداة والجمع: das Brot ← das Schwarzbrot، die Platte ← die Käseplatte. والجزء الأول بيقولك نوعها إيه: Käseplatte = طبق عليه جبن. أحيانًا بيظهر حرف ربط (Eiersalat، Zwiebelringe). والمركّبات بتتكتب كلمة واحدة. ¦ الأداة بتيجي من الكلمة الأخيرة: der Käse + die Platte = die Käseplatte (مش ‎*der Käseplatte*‎).
-T 6 ¦ في السوبر ماركت
-O 6:0 ¦ أقدر أسأل حد اشترى إيه النهارده.
-O 6:1 ¦ أقدر أقول اشتريت إيه.
-O 6:2 ¦ أقدر أسمّي أكل ومشروبات من السوبر ماركت.
-O 6:3 ¦ أقدر أقول الكميات: إزازة مية، لتر …
-O 6:4 ¦ أقدر أفهم الأسعار والعروض الخاصة.
-G 6:g1 ¦ الكلام عن اللي اشتريته (الـ Perfekt) ¦ علشان تتكلم عن حاجة حصلت خلاص، الألماني في الكلام غالبًا بيستخدم الـ Perfekt: صيغة من haben في المكان التاني + اسم المفعول في الآخر. الأفعال المنتظمة بتعمل اسم المفعول بـ ge-…-t: kaufen ← gekauft، sparen ← gespart. والأفعال المنفصلة بتحط ‎-ge-‎ بين البادئة والفعل: einkaufen ← eingekauft. والأفعال اللي آخرها ‎-ieren‎ واللي بادئتها be- ما فيهاش ge-: bestellen ← bestellt، recherchieren ← recherchiert. ¦ اسم المفعول بيروح آخر الجملة: ‎*Ich habe gekauft Wein.*‎ ← Ich habe Wein gekauft. و ‎*geeinkauft*‎ ← eingekauft.
-G 6:g2 ¦ الكميات والتغليف ¦ علشان تقول بتشتري قد إيه من حاجة، حط كلمة الكمية قبل المنتج على طول – من غير "من": eine Flasche Wasser، ein Liter Milch، ein bisschen Gemüse. الأداة بتاعة كلمة الكمية (die Flasche ← eine Flasche). وبعد الأرقام، وحدات القياس والفلوس عادةً بتفضل مفرد: zwei Euro، 20 Prozent، zwei Liter؛ لكن العبوات بتاخد الجمع: zwei Flaschen. ¦ مفيش 'von' في الكميات البسيطة: ‎*eine Flasche von Wasser*‎ ← eine Flasche Wasser.
-T 7 ¦ أعمال البيت
-O 7:0 ¦ أقدر أسمّي أعمال البيت (زي الغسيل، الكنس بالمكنسة، تطليع الزبالة).
-O 7:1 ¦ أقدر أقول أنا بعمل إيه في البيت دلوقتي.
-O 7:2 ¦ أقدر أسأل وأقول حد بيعمل حاجة كل قد إيه.
-O 7:3 ¦ أقدر أستخدم الأفعال المنفصلة زي aufräumen و einräumen صح في الجملة.
-O 7:4 ¦ أقدر أقول الحاجة بتروح فين: في الدولاب، في غسّالة الأطباق.
-O 7:5 ¦ أقدر أقول أنهي أعمال بحبها وأنهي لأ.
-G 7:g1 ¦ الأفعال المنفصلة ¦ أفعال بيت كتير ليها بادئة بتنفصل عن الفعل في الجملة الرئيسية: auf|räumen، ein|räumen، raus|bringen، an|machen، ein|stellen. الفعل المصرّف بيقف في المكان التاني والبادئة بتروح آخر الجملة. في المصدر (بعد müssen، wollen، zu …) الفعل بيفضل متجمّع: Ich muss aufräumen. والبادئات زي auf- و ein- و aus- و an- و raus- عليها النبرة. ¦ ما تسيبش البادئة جنب الفعل: ‎*Ich aufräume mein Zimmer.*‎ ← Ich räume mein Zimmer auf.
-G 7:g2 ¦ تقول الحاجة بتروح فين ¦ لما حاجة بتتحرّك لمكان (السؤال: Wohin?)، بعد in بييجي الـ Akkusativ: der Schrank ← in den Schrank، die Spülmaschine ← in die Spülmaschine، das Regal ← ins Regal (in + das). المذكّر بس هو اللي بيغيّر أداته (der ← den). في الفيديو Cari بتستخدم القالب ده تاني وتالت وهي بتروّق. ¦ مع الاسم المذكّر استخدم den، مش der: ‎*in der Schrank*‎ ← in den Schrank.
-G 7:g3 ¦ تقول إيه اللي لازم يتعمل ¦ بـ müssen بتقول إيه الضروري. ‏müssen في المكان التاني والفعل التاني بيروح الآخر في المصدر. ‏ich و er/sie/es ليهم نفس الصيغة من غير نهاية: ich muss، er muss. و„Müssen wir nicht“ معناها "مش لازم". ¦ مفيش ‎-t‎ مع ich و er/sie: ‎*er musst*‎ ← er muss. والمصدر بيروح الآخر: Ich muss heute staubsaugen.
-T 8 ¦ الطلبات والأوامر
-O 8:0 ¦ أقدر أطلب وأدّي تعليمات بـ du و ihr و Sie.
-O 8:1 ¦ أقدر أكوّن صيغة الأمر للأفعال المنتظمة.
-O 8:2 ¦ أقدر أستخدم صيغ خاصة زي „Iss!“ و„Gib!“ و„Arbeite!“ و„Sei!“.
-O 8:3 ¦ أقدر أخلّي الطلب ألطف بـ mal و doch و bitte.
-O 8:4 ¦ أقدر أعزم أصحابي عندي: „Kommt morgen vorbei!“
-G 8:g1 ¦ تكوين صيغة الأمر ¦ استخدم صيغة الأمر علشان تطلب من حد أو تقوله يعمل حاجة. فيه 3 طرق للمخاطبة. صيغة du: خد صيغة du من الفعل وشيل ‎-st‎ (du kommst ← Komm!)؛ من غير ضمير. صيغة ihr: هي نفس صيغة ihr العادية من غير ihr (ihr kommt ← Kommt!). صيغة Sie: خد صيغة Sie العادية وبدّل الفعل والفاعل (Sie kommen ← Kommen Sie!)؛ وهي واحدة لشخص واحد أو لمجموعة. ومع الأفعال المنفصلة البادئة بتروح الآخر: Geh weg! Kommt morgen vorbei! Schicken Sie mir den Staubsauger zu! وعلامة التعجب معتادة في الكتابة. ¦ ما تستخدمش du في أمر du: قول „Komm!“ مش ‎*Du komm!*‎. وفي صيغة Sie الضمير Sie لازم: „Kommen Sie!“ مش ‎*Kommen!*‎. في الكتابة القديمة أو الرسمية أكتر أحيانًا بتشوف ‎-e‎ (Gehe! Komme!)، بس في الكلام الصيغة القصيرة هي العادية.
-G 8:g2 ¦ الأمر الشاذ: e ← i، و ‎-e‎ زيادة، و sein / haben / werden ¦ فيه أفعال بيتغيّر فيها e لـ i أو ie مع du (essen ← du isst، geben ← du gibst، lesen ← du liest، sehen ← du siehst). وحرف العلّة ده بيفضل في أمر du: Iss! Gib! Lies! Sieh! صيغ ihr و Sie منتظمة (esst، essen Sie). ولو الجذر آخره ‎-t‎ أو ‎-d‎ (وفي أفعال زي atmen أو öffnen) زوّد ‎-e‎ علشان الكلمة تتنطق بسهولة: arbeiten ← Arbeite! لاحظ: الأفعال اللي بيتغيّر فيها a ← ä (fahren ← du fährst، laufen ← du läufst) ما بتحتفظش بالـ Umlaut: Fahr! Lauf! والفعل sein شاذ تمامًا: Sei! – Seid! – Seien Sie! ¦ ‏Seid (أمر/فعل: Seid ruhig!) و seit (من/منذ: seit 2020) نطقهم واحد – اكتبهم صح. وهي „Fahr!“ مش ‎*Fähr!*‎.
-G 8:g3 ¦ تليين الطلب ¦ الأمر لوحده ممكن يبان قليل الذوق شوية، زي ما الراوي بيشرح. كلمات صغيرة بتخلّيه ألطف: bitte (لو سمحت)، و mal (≈ بس / كده بسرعة)، و doch (≈ ما تـ … ليه). عادةً بتيجي بعد الفعل على طول أو بعد ضمير: Komm mal! Guck doch mal! Sei bitte ruhig! الكلمات دي (Modalpartikeln) مميّزة للألماني المنطوق وصعب تترجم كلمة بكلمة – احفظها في جمل كاملة. ¦ نبرة الصوت مهمة كمان: حتى مع bitte، النبرة الحادة بتبان أمر. ومع الغُرب استخدم صيغة Sie + bitte.
-T 9 ¦ دردشة في التليفون
-O 9:0 ¦ أقدر أسلّم على حد بشكل غير رسمي وأسأله عامل إيه.
-O 9:1 ¦ أقدر أقول أنا عامل إيه – وبصراحة كمان لو مش أحسن حاجة.
-O 9:2 ¦ أقدر أسأل وأقول في التليفون أنا فين وبعمل إيه دلوقتي.
-O 9:3 ¦ أقدر أتكلم عن الجو.
-O 9:4 ¦ أقدر أكمّل الكلام بـ „Und sonst?“ وأنهيه بأدب.
-G 9:g1 ¦ أسئلة W: الفعل تاني ¦ الدردشة مليانة أسئلة W. كلمة الاستفهام (was، wo، wie، wen …) الأول، والفعل المصرّف في المكان التاني، وبعدين الفاعل. استخدم صيغة du لصاحب واحد وصيغة ihr لاتنين أو أكتر: Wie ist das Wetter bei euch? ومع حد بتقوله Sie استخدم صيغة Sie: Wie geht es Ihnen? ¦ ما تحطش الفاعل قبل الفعل: مش ‎*Was du machst?*‎ لكن „Was machst du?“.
-G 9:g2 ¦ الأفعال المنفصلة: Ich rufe Klaus an. ¦ فيه أفعال ليها بادئة بتنفصل في الجملة الرئيسية: anrufen ← Ich rufe Klaus an. الجزء المصرّف (rufe) في المكان التاني، والبادئة (an) بتروح آخر الجملة خالص. في الفيديو هتسمع كذا فعل من دول: anrufen، sich ausruhen، abhängen، aufstehen، einblenden. وفي المصدر (بعد können، wollen، müssen) الفعل بيفضل متجمّع: Kann ich sie bei Slack anrufen? ¦ ما تنساش البادئة في الآخر: مش ‎*Ich rufe Klaus.*‎ لكن „Ich rufe Klaus an.“
-G 9:g3 ¦ تسأل حد عامل إيه: dir / euch / Ihnen ¦ ‏„Wie geht's?“ اختصار لـ „Wie geht es?“. الشخص بيتعبّر عنه بـ mir (أنا)، dir (إنت، صاحب واحد)، euch (إنتو، كذا صاحب) أو Ihnen (حضرتك). وفي الرد بتقول „Mir geht's …“ – مش ‎*Ich gehe gut*‎. في الفيديو الألمان كتير بيردّوا بصراحة، زي „Es geht so“ أو „nicht so gut“. ¦ مش ‎*Ich bin gut.*‎ (معناها "أنا شاطر في حاجة") – قول „Mir geht's gut.“
-T 10 ¦ تمشية في الحي
-O 10:0 ¦ أقدر أسمّي حاجات في المدينة: „Das ist ein Briefkasten.“
-O 10:1 ¦ أقدر أقول فيه إيه في الحي بتاعي.
-O 10:2 ¦ أقدر أسأل عن الأسعار وأفهمها.
-O 10:3 ¦ أقدر أوصف حد بيعمل إيه.
-O 10:4 ¦ أقدر أفهم قواعد بسيطة على اليافطات (verboten / erlaubt).
-G 10:g1 ¦ تسمّي الحاجات وتقول فيه إيه ¦ علشان تشاور على حاجة وتسمّيها، استخدم „Das ist ein / eine …“ (فاعل). وعلشان تقول إن حاجة موجودة في مكان، استخدم „es gibt“ (فيه). بعد „Es gibt“ دايمًا Akkusativ: أداة المذكّر بس اللي بتتغيّر (ein ← einen؛ der ← den). ومع الجمع مفيش أداة: Es gibt Getränke. وفي الأسئلة وبعد مكان، ترتيب الكلام بيتغيّر: Hier gibt es Kaffee. Was gibt es in der Baustelle? ¦ بعد es gibt المذكّر محتاج einen: „Es gibt einen Park“ (مش ‎*ein Park*‎). وهي „es gibt“ – عمرها ما تبقى ‎*es gebt*‎ ولا ‎*es geben*‎، حتى مع الجمع.
-G 10:g2 ¦ المضارع مع الشخص التالت المفرد ¦ ‏Cari بتوصف كل حاجة تقريبًا بالشخص التالت: Janusch trinkt، Pau friert. الأفعال المنتظمة بتاخد النهاية ‎-t‎ (kaufen ← er kauft). والأفعال اللي جذرها آخره ‎-t‎ أو ‎-d‎ بتزوّد ‎-et‎ (warten ← er wartet، finden ← er findet). فيه أفعال بيتغيّر حرف العلّة فيها مع du و er/sie/es: fahren ← sie fährt، essen ← er isst. و haben شاذ: er hat. ¦ ما تنساش ‎-t‎: „Janusch kauft“ (مش ‎*Janusch kaufe*‎). ومع أفعال زي finden و warten محتاج e زيادة: „er findet“، „sie wartet“.
-G 10:g3 ¦ الأفعال المنفصلة ¦ أفعال ألماني كتير ليها بادئة بتنفصل في الجملة الرئيسية: الفعل المصرّف في المكان التاني والبادئة في الآخر. في الفيديو: aufheben (Er hebt den Müll auf)، einsteigen (Pau steigt in die U-Bahn ein)، ankommen (Die U-Bahn kommt an)، aussehen (So sieht ein typischer Späti aus). وفي القاموس بتلاقي الفعل بصيغته الكاملة (aufheben). ¦ ما تسيبش البادئة لازقة في الفعل في الجملة الرئيسية: „Pau steigt ein“، مش ‎*Pau einsteigt*‎.
-T 11 ¦ الجسم
-O 11:0 ¦ أقدر أسمّي أجزاء الجسم المهمة بأداتها وجمعها.
-O 11:1 ¦ أقدر أشاور على حاجات وأقول „Das ist …“ / „Das sind …“.
-O 11:2 ¦ أقدر أقول إيه اللي بيوجعني.
-O 11:3 ¦ أقدر أوصف حركات بسيطة (زي التلويح أو هزّ الراس).
-O 11:4 ¦ أقدر أتمنّى لحد الحظ بـ „Ich drücke dir die Daumen.“
-G 11:g1 ¦ تسمية الحاجات: مفرد وجمع ¦ علشان تسمّي حاجة واحدة قول „Das ist“ + أداة + اسم: „Das ist der Arm.“ ولأكتر من واحدة قول „Das sind“ + die + الجمع: „Das sind die Arme.“ في الجمع أداة التعريف دايمًا „die“ – لكلمات der و die و das. الجمع الألماني ليه كذا نهاية (‎-e، -er، -n، -en، -s‎ أو من غير نهاية)، وبعضها بيزوّد Umlaut (Fuß ← Füße). مفيش قاعدة بسيطة، فاحفظ كل اسم بأداته وجمعه. ¦ ما تستخدمش أداة المفرد في الجمع: مش „der Arme“ ولا „das Beine“، لكن „die Arme“، „die Beine“.
-G 11:g2 ¦ تقول إيه اللي بيوجعك ¦ فيه طريقتين سهلين تقول بيهم إن حاجة بتوجعك. 1) جزء الجسم + „wehtun“: جزء الجسم هو الفاعل، فالفعل „tut“ لحاجة واحدة و„tun“ لأكتر: „Mir tut der Rücken weh.“ – „Mir tun die Füße weh.“ والشخص اللي حاسس بالوجع بيبقى في الـ Dativ: mir (أنا)، dir (إنت)، ihm (هو)، ihr (هي) – أو اسم زي الفيديو: „Maria tut der Rücken weh.“ 2) اسم مركّب بـ „-schmerzen“ + haben: „Maria hat Halsschmerzen.“ المركّبات الشائعة: Kopfschmerzen، Halsschmerzen، Bauchschmerzen، Rückenschmerzen، Ohrenschmerzen. ¦ مش „Ich tue der Kopf weh“. جزء الجسم هو الفاعل: „Mir tut der Kopf weh.“ واستخدم „tun“ مع الجمع: „Mir tun die Augen weh.“
-T 12 ¦ الهدوم
-O 12:0 ¦ أقدر أسمّي الهدوم بأداتها وجمعها.
-O 12:1 ¦ أقدر أقول حد لابس إيه.
-O 12:2 ¦ أقدر أقول إن الهدوم واسعة أو ضيقة أو قصيرة أوي.
-O 12:3 ¦ أقدر أمدح هدوم حد: „Das steht dir gut.“
-O 12:4 ¦ أقدر أقول الهدوم إحساسها إيه (ناعمة، مش مريحة، بتشوّك).
-G 12:g1 ¦ جمع الأسماء ¦ زي ما الفيديو بيقول، مش دايمًا سهل تعرف الجمع الألماني بيتعمل إزاي. أداة الجمع دايمًا „die“. والاسم نفسه ممكن يزوّد ‎-n/-en‎ أو ‎-e‎ أو ‎-er‎ أو ‎-s‎، أو يفضل زي ما هو، أو ياخد Umlaut. فيه أنماط بتساعد: أغلب الأسماء المؤنثة اللي آخرها ‎-e‎ بتزوّد ‎-n‎ (die Jacke – die Jacken)؛ والمذكّر اللي آخره ‎-el‎ أو ‎-er‎ غالبًا بيفضل زي ما هو (der Stiefel – die Stiefel، der Pullover – die Pullover)؛ وكلمات كتير من الإنجليزي بتزوّد ‎-s‎ (das T-Shirt – die T-Shirts). بس فيه استثناءات (der Mantel – die Mäntel)، فاحفظ كل اسم بجمعه. ¦ مع الأسماء اللي ما بتتغيّرش في الجمع، الأداة بس هي اللي بتوضّح العدد: der Stiefel (بوت واحد) – die Stiefel (بوتات)، der Pullover – die Pullover. وما تزوّدش ‎-s‎ إنجليزي: مش „die Pullovers“.
-G 12:g2 ¦ تقول إن الهدوم "أوي …" ولايقة عليك ولا لأ ¦ ‏„zu“ قبل الصفة معناها "أوي (أكتر من اللازم)": „Die Hose ist zu kurz.“ – „Die Jacke ist für den Frühling viel zu warm.“ („viel zu“ = أوي أوي). وعلشان تقول لمين، زوّد mir/dir أو اسم: „Das ist dir zu groß.“ – „Die Schuhe sind Mitch zu klein.“ و„Stehen“ عن شكل الحاجة عليك: „Das steht dir gut.“ و„Passen“ عن المقاس: „Die Hose passt Mitch nicht.“ و„Passen zu“ معناها "يليق مع": „Die Farbe passt gut zu Mitchs Augenfarbe.“ ¦ ما تخلطش „zu“ (أوي – مشكلة) بـ „sehr“ (جدًا). „Der Pullover ist sehr warm“ حاجة كويسة؛ „Der Pullover ist zu warm“ مشكلة.
-T 13 ¦ الأدوات وحالة الفاعل
-O 13:0 ¦ أقدر أسأل „Was ist das?“ وأرد بـ „Das ist ein/eine …“.
-O 13:1 ¦ أقدر أستخدم أدوات التعريف der و die و das وأدوات التنكير ein و eine صح.
-O 13:2 ¦ أقدر أقول الحاجة لونها إيه.
-O 13:3 ¦ أقدر أحفظ الأسماء مع أدواتها.
-O 13:4 ¦ أقدر أتعرّف على السؤال „Wer oder was?“ لحالة الفاعل.
-G 13:g1 ¦ أدوات التعريف والتنكير (حالة الفاعل) ¦ كل اسم ألماني ليه جنس نحوي: مذكّر أو مؤنّث أو محايد. الجنس غالبًا مش منطقي، فاحفظ كل اسم بأداته: der Baum، die Blume، das Auto. أداة التنكير (واحد / أي) هي ein للمذكّر والمحايد و eine للمؤنّث. عادةً بنستخدم ein/eine لما نذكر حاجة لأول مرة أو لما تكون مش محدّدة، و der/die/das لما يكون واضح إحنا قاصدين أنهي حاجة – وده بالظبط النمط اللي في الفيديو: „Das ist ein Baum. Der Baum ist grün.“ في الجمع أداة التعريف die لكل الأجناس؛ و ein ما لهاش جمع. ¦ الأسماء المحايدة بتاخد „ein“ مش „eine“: مش „eine Auto“ لكن „ein Auto“. وجنس الكلمة الألمانية كتير بيختلف عن لغتك – احفظه مع الاسم.
-G 13:g2 ¦ حالة الفاعل (Nominativ) ¦ الأسماء والأدوات الألمانية بتغيّر شكلها حسب دورها في الجملة. الأشكال دي اسمها الحالات (Kasus). الـ Nominativ هو الشكل الأساسي – اللي في القاموس. بيستخدم للفاعل (الشخص أو الحاجة اللي بتعمل حاجة أو اللي بنوصفها) وبعد „Das ist …“. سؤال الـ Nominativ هو „Wer?“ (للناس) أو „Was?“ (للحاجات): „Was ist das?“ – „Das ist der Baum.“ في الحالة اللي بعدها، الـ Akkusativ، أداة المذكّر بتتغيّر (der ← den، ein ← einen)؛ والسؤال ساعتها „Wen oder was?“، زي ما الفيديو بيقول. ¦ ‏„wer“ معناها "مين"، مش "فين" (دي „wo“).
+G 2:g1 ¦ أفعال بيتغيّر فيها حرف العلّة: essen و nehmen ¦ فيه أفعال شائعة بيتغيّر حرف العلّة في جذرها مع du و er/sie/es. في essen الـ e بتبقى i: du isst، er isst. وفي nehmen التغيير أكبر: du nimmst، er nimmt (والـ h بتختفي والـ m بتتكرّر). صيغ ich و wir و ihr و sie/Sie منتظمة. لاحظ إن du isst و er isst شكلهم واحد. ¦ ‏‎*Du esst*‎ و ‎*er nehmt*‎ غلط. الصح: du isst، er nimmt. خلّي بالك: ist (من sein) و isst (من essen) نطقهم واحد.
+G 2:g2 ¦ الطلب بأداة الـ Akkusativ ¦ لما تطلب، الحاجة اللي عايزها هي مفعول الفعل (nehmen، möchten، hätte gerne)، وبتاخد حالة الـ Akkusativ. المذكّر بس هو اللي بيتغيّر: der Kaffee ← einen Kaffee. المؤنّث والمحايد بيفضلوا بأداتهم: eine Apfelschorle، ein Sprudelwasser. والجمع ما لوش أداة تنكير. ¦ ‏‎*Ich möchte ein Kaffee*‎ غلطة مشهورة. Kaffee مذكّر، يبقى: Ich möchte einen Kaffee.
+G 2:g3 ¦ ‏deshalb – علشان كده (والفعل بعدها على طول) ¦ ‏deshalb معناها "علشان كده". بتربط سبب بنتيجة. لما الجملة تبدأ بـ deshalb، الفعل المصرّف بييجي بعدها على طول (المكان التاني) والفاعل بعد الفعل. ومع فعل مساعد زي müssen، المصدر بيروح الآخر. ¦ مش ‎*Deshalb wir müssen …*‎ – بعد deshalb الفعل الأول وبعدين الفاعل: Deshalb müssen wir …
+G 3:g1 ¦ ‏möchten (عايز دلوقتي) و mögen (بحب عمومًا) ¦ ‏möchten بتعبّر عن رغبة دلوقتي: Möchtest du einen Kaffee? مؤدبة جدًا وشائعة في العزومة والطلب. و mögen بتعبّر عن حب عام: Ich mag Käse. الاتنين شاذين: ich و er/sie/es ليهم نفس الصيغة ومن غير نهاية ‎-t‎ (ich möchte، er möchte؛ ich mag، er mag). ‏möchten ممكن تيجي مع اسم (Ich möchte ein Brötchen) أو مع مصدر في الآخر (Was möchtest du essen?). ¦ ‏‎*Er möchtet*‎ و ‎*er magt*‎ غلط. الصح: er möchte، er mag. و: Ich mag Kaffee (بشكل عام) ≠ Ich möchte einen Kaffee (دلوقتي).
+G 3:g2 ¦ ‏man – الناس بشكل عام ¦ ‏man معناها "الواحد / الناس" بشكل عام. بتستخدم علشان توصف الناس عادةً بتعمل إيه: In Deutschland isst man gerne Brot. ‏man دايمًا بتاخد صيغة الفعل اللي مع er/sie/es (man isst، man nennt، man schmiert). ومش زي der Mann (الراجل)! ¦ ما تستخدمش الجمع مع man: ‎*man essen*‎ غلط ← man isst.
+G 3:g3 ¦ فيه / يوجد: es gibt ¦ ‏es gibt معناها "فيه / يوجد". الحاجة الموجودة بتبقى في الـ Akkusativ، فالمذكّر بيتغيّر: der Aufschnitt ← Es gibt herzhaften Aufschnitt؛ der Kaffee ← Es gibt einen Kaffee. المؤنّث والمحايد والجمع شكلهم زي الفاعل. والفعل بيفضل gibt في المفرد والجمع. ¦ مش ‎*Es gibt ein Orangensaft*‎ ← Es gibt einen Orangensaft (der Saft، Akkusativ). ومش ‎*Es geben Eier*‎ ← Es gibt Eier.
+G 4:g1 ¦ الأفعال المنفصلة ¦ أفعال بيت كتير ليها بادئة بتنفصل عن الفعل في الجملة الرئيسية: auf|räumen، ein|räumen، raus|bringen، an|machen، ein|stellen. الفعل المصرّف بيقف في المكان التاني والبادئة بتروح آخر الجملة. في المصدر (بعد müssen، wollen، zu …) الفعل بيفضل متجمّع: Ich muss aufräumen. والبادئات زي auf- و ein- و aus- و an- و raus- عليها النبرة. ¦ ما تسيبش البادئة جنب الفعل: ‎*Ich aufräume mein Zimmer.*‎ ← Ich räume mein Zimmer auf.
+G 4:g2 ¦ تقول الحاجة بتروح فين ¦ لما حاجة بتتحرّك لمكان (السؤال: Wohin?)، بعد in بييجي الـ Akkusativ: der Schrank ← in den Schrank، die Spülmaschine ← in die Spülmaschine، das Regal ← ins Regal (in + das). المذكّر بس هو اللي بيغيّر أداته (der ← den). في الفيديو Cari بتستخدم القالب ده تاني وتالت وهي بتروّق. ¦ مع الاسم المذكّر استخدم den، مش der: ‎*in der Schrank*‎ ← in den Schrank.
+G 4:g3 ¦ تقول إيه اللي لازم يتعمل ¦ بـ müssen بتقول إيه الضروري. ‏müssen في المكان التاني والفعل التاني بيروح الآخر في المصدر. ‏ich و er/sie/es ليهم نفس الصيغة من غير نهاية: ich muss، er muss. و„Müssen wir nicht“ معناها "مش لازم". ¦ مفيش ‎-t‎ مع ich و er/sie: ‎*er musst*‎ ← er muss. والمصدر بيروح الآخر: Ich muss heute staubsaugen.
+G 5:g1 ¦ تكوين صيغة الأمر ¦ استخدم صيغة الأمر علشان تطلب من حد أو تقوله يعمل حاجة. فيه 3 طرق للمخاطبة. صيغة du: خد صيغة du من الفعل وشيل ‎-st‎ (du kommst ← Komm!)؛ من غير ضمير. صيغة ihr: هي نفس صيغة ihr العادية من غير ihr (ihr kommt ← Kommt!). صيغة Sie: خد صيغة Sie العادية وبدّل الفعل والفاعل (Sie kommen ← Kommen Sie!)؛ وهي واحدة لشخص واحد أو لمجموعة. ومع الأفعال المنفصلة البادئة بتروح الآخر: Geh weg! Kommt morgen vorbei! Schicken Sie mir den Staubsauger zu! وعلامة التعجب معتادة في الكتابة. ¦ ما تستخدمش du في أمر du: قول „Komm!“ مش ‎*Du komm!*‎. وفي صيغة Sie الضمير Sie لازم: „Kommen Sie!“ مش ‎*Kommen!*‎. في الكتابة القديمة أو الرسمية أكتر أحيانًا بتشوف ‎-e‎ (Gehe! Komme!)، بس في الكلام الصيغة القصيرة هي العادية.
+G 5:g2 ¦ الأمر الشاذ: e ← i، و ‎-e‎ زيادة، و sein / haben / werden ¦ فيه أفعال بيتغيّر فيها e لـ i أو ie مع du (essen ← du isst، geben ← du gibst، lesen ← du liest، sehen ← du siehst). وحرف العلّة ده بيفضل في أمر du: Iss! Gib! Lies! Sieh! صيغ ihr و Sie منتظمة (esst، essen Sie). ولو الجذر آخره ‎-t‎ أو ‎-d‎ (وفي أفعال زي atmen أو öffnen) زوّد ‎-e‎ علشان الكلمة تتنطق بسهولة: arbeiten ← Arbeite! لاحظ: الأفعال اللي بيتغيّر فيها a ← ä (fahren ← du fährst، laufen ← du läufst) ما بتحتفظش بالـ Umlaut: Fahr! Lauf! والفعل sein شاذ تمامًا: Sei! – Seid! – Seien Sie! ¦ ‏Seid (أمر/فعل: Seid ruhig!) و seit (من/منذ: seit 2020) نطقهم واحد – اكتبهم صح. وهي „Fahr!“ مش ‎*Fähr!*‎.
+G 5:g3 ¦ تليين الطلب ¦ الأمر لوحده ممكن يبان قليل الذوق شوية، زي ما الراوي بيشرح. كلمات صغيرة بتخلّيه ألطف: bitte (لو سمحت)، و mal (≈ بس / كده بسرعة)، و doch (≈ ما تـ … ليه). عادةً بتيجي بعد الفعل على طول أو بعد ضمير: Komm mal! Guck doch mal! Sei bitte ruhig! الكلمات دي (Modalpartikeln) مميّزة للألماني المنطوق وصعب تترجم كلمة بكلمة – احفظها في جمل كاملة. ¦ نبرة الصوت مهمة كمان: حتى مع bitte، النبرة الحادة بتبان أمر. ومع الغُرب استخدم صيغة Sie + bitte.
+G 6:g1 ¦ تسمّي الحاجات وتقول فيه إيه ¦ علشان تشاور على حاجة وتسمّيها، استخدم „Das ist ein / eine …“ (فاعل). وعلشان تقول إن حاجة موجودة في مكان، استخدم „es gibt“ (فيه). بعد „Es gibt“ دايمًا Akkusativ: أداة المذكّر بس اللي بتتغيّر (ein ← einen؛ der ← den). ومع الجمع مفيش أداة: Es gibt Getränke. وفي الأسئلة وبعد مكان، ترتيب الكلام بيتغيّر: Hier gibt es Kaffee. Was gibt es in der Baustelle? ¦ بعد es gibt المذكّر محتاج einen: „Es gibt einen Park“ (مش ‎*ein Park*‎). وهي „es gibt“ – عمرها ما تبقى ‎*es gebt*‎ ولا ‎*es geben*‎، حتى مع الجمع.
+G 6:g2 ¦ المضارع مع الشخص التالت المفرد ¦ ‏Cari بتوصف كل حاجة تقريبًا بالشخص التالت: Janusch trinkt، Pau friert. الأفعال المنتظمة بتاخد النهاية ‎-t‎ (kaufen ← er kauft). والأفعال اللي جذرها آخره ‎-t‎ أو ‎-d‎ بتزوّد ‎-et‎ (warten ← er wartet، finden ← er findet). فيه أفعال بيتغيّر حرف العلّة فيها مع du و er/sie/es: fahren ← sie fährt، essen ← er isst. و haben شاذ: er hat. ¦ ما تنساش ‎-t‎: „Janusch kauft“ (مش ‎*Janusch kaufe*‎). ومع أفعال زي finden و warten محتاج e زيادة: „er findet“، „sie wartet“.
+G 6:g3 ¦ الأفعال المنفصلة ¦ أفعال ألماني كتير ليها بادئة بتنفصل في الجملة الرئيسية: الفعل المصرّف في المكان التاني والبادئة في الآخر. في الفيديو: aufheben (Er hebt den Müll auf)، einsteigen (Pau steigt in die U-Bahn ein)، ankommen (Die U-Bahn kommt an)، aussehen (So sieht ein typischer Späti aus). وفي القاموس بتلاقي الفعل بصيغته الكاملة (aufheben). ¦ ما تسيبش البادئة لازقة في الفعل في الجملة الرئيسية: „Pau steigt ein“، مش ‎*Pau einsteigt*‎.
+G 7:g1 ¦ تسمية الحاجات: مفرد وجمع ¦ علشان تسمّي حاجة واحدة قول „Das ist“ + أداة + اسم: „Das ist der Arm.“ ولأكتر من واحدة قول „Das sind“ + die + الجمع: „Das sind die Arme.“ في الجمع أداة التعريف دايمًا „die“ – لكلمات der و die و das. الجمع الألماني ليه كذا نهاية (‎-e، -er، -n، -en، -s‎ أو من غير نهاية)، وبعضها بيزوّد Umlaut (Fuß ← Füße). مفيش قاعدة بسيطة، فاحفظ كل اسم بأداته وجمعه. ¦ ما تستخدمش أداة المفرد في الجمع: مش „der Arme“ ولا „das Beine“، لكن „die Arme“، „die Beine“.
+G 7:g2 ¦ تقول إيه اللي بيوجعك ¦ فيه طريقتين سهلين تقول بيهم إن حاجة بتوجعك. 1) جزء الجسم + „wehtun“: جزء الجسم هو الفاعل، فالفعل „tut“ لحاجة واحدة و„tun“ لأكتر: „Mir tut der Rücken weh.“ – „Mir tun die Füße weh.“ والشخص اللي حاسس بالوجع بيبقى في الـ Dativ: mir (أنا)، dir (إنت)، ihm (هو)، ihr (هي) – أو اسم زي الفيديو: „Maria tut der Rücken weh.“ 2) اسم مركّب بـ „-schmerzen“ + haben: „Maria hat Halsschmerzen.“ المركّبات الشائعة: Kopfschmerzen، Halsschmerzen، Bauchschmerzen، Rückenschmerzen، Ohrenschmerzen. ¦ مش „Ich tue der Kopf weh“. جزء الجسم هو الفاعل: „Mir tut der Kopf weh.“ واستخدم „tun“ مع الجمع: „Mir tun die Augen weh.“
+G 8:g1 ¦ جمع الأسماء ¦ زي ما الفيديو بيقول، مش دايمًا سهل تعرف الجمع الألماني بيتعمل إزاي. أداة الجمع دايمًا „die“. والاسم نفسه ممكن يزوّد ‎-n/-en‎ أو ‎-e‎ أو ‎-er‎ أو ‎-s‎، أو يفضل زي ما هو، أو ياخد Umlaut. فيه أنماط بتساعد: أغلب الأسماء المؤنثة اللي آخرها ‎-e‎ بتزوّد ‎-n‎ (die Jacke – die Jacken)؛ والمذكّر اللي آخره ‎-el‎ أو ‎-er‎ غالبًا بيفضل زي ما هو (der Stiefel – die Stiefel، der Pullover – die Pullover)؛ وكلمات كتير من الإنجليزي بتزوّد ‎-s‎ (das T-Shirt – die T-Shirts). بس فيه استثناءات (der Mantel – die Mäntel)، فاحفظ كل اسم بجمعه. ¦ مع الأسماء اللي ما بتتغيّرش في الجمع، الأداة بس هي اللي بتوضّح العدد: der Stiefel (بوت واحد) – die Stiefel (بوتات)، der Pullover – die Pullover. وما تزوّدش ‎-s‎ إنجليزي: مش „die Pullovers“.
+G 8:g2 ¦ تقول إن الهدوم "أوي …" ولايقة عليك ولا لأ ¦ ‏„zu“ قبل الصفة معناها "أوي (أكتر من اللازم)": „Die Hose ist zu kurz.“ – „Die Jacke ist für den Frühling viel zu warm.“ („viel zu“ = أوي أوي). وعلشان تقول لمين، زوّد mir/dir أو اسم: „Das ist dir zu groß.“ – „Die Schuhe sind Mitch zu klein.“ و„Stehen“ عن شكل الحاجة عليك: „Das steht dir gut.“ و„Passen“ عن المقاس: „Die Hose passt Mitch nicht.“ و„Passen zu“ معناها "يليق مع": „Die Farbe passt gut zu Mitchs Augenfarbe.“ ¦ ما تخلطش „zu“ (أوي – مشكلة) بـ „sehr“ (جدًا). „Der Pullover ist sehr warm“ حاجة كويسة؛ „Der Pullover ist zu warm“ مشكلة.
+G 9:g1 ¦ أدوات التعريف والتنكير (حالة الفاعل) ¦ كل اسم ألماني ليه جنس نحوي: مذكّر أو مؤنّث أو محايد. الجنس غالبًا مش منطقي، فاحفظ كل اسم بأداته: der Baum، die Blume، das Auto. أداة التنكير (واحد / أي) هي ein للمذكّر والمحايد و eine للمؤنّث. عادةً بنستخدم ein/eine لما نذكر حاجة لأول مرة أو لما تكون مش محدّدة، و der/die/das لما يكون واضح إحنا قاصدين أنهي حاجة – وده بالظبط النمط اللي في الفيديو: „Das ist ein Baum. Der Baum ist grün.“ في الجمع أداة التعريف die لكل الأجناس؛ و ein ما لهاش جمع. ¦ الأسماء المحايدة بتاخد „ein“ مش „eine“: مش „eine Auto“ لكن „ein Auto“. وجنس الكلمة الألمانية كتير بيختلف عن لغتك – احفظه مع الاسم.
+G 9:g2 ¦ حالة الفاعل (Nominativ) ¦ الأسماء والأدوات الألمانية بتغيّر شكلها حسب دورها في الجملة. الأشكال دي اسمها الحالات (Kasus). الـ Nominativ هو الشكل الأساسي – اللي في القاموس. بيستخدم للفاعل (الشخص أو الحاجة اللي بتعمل حاجة أو اللي بنوصفها) وبعد „Das ist …“. سؤال الـ Nominativ هو „Wer?“ (للناس) أو „Was?“ (للحاجات): „Was ist das?“ – „Das ist der Baum.“ في الحالة اللي بعدها، الـ Akkusativ، أداة المذكّر بتتغيّر (der ← den، ein ← einen)؛ والسؤال ساعتها „Wen oder was?“، زي ما الفيديو بيقول. ¦ ‏„wer“ معناها "مين"، مش "فين" (دي „wo“).

@@ -33,7 +33,7 @@ let pass = 0, fail = 0; const ok = (n, c, x = '') => { c ? pass++ : fail++; cons
       const clk1 = await p.textContent('#clk'); await p.waitForTimeout(2200);
       // reload: everything is back, the clock goes on (EX-01, EX-02)
       await p.reload(); await openExam();
-      ok(`${dev}: the start screen offers to continue`, /Continue|كمّل|fortsetzen/.test(await p.textContent('#exGo')), await p.textContent('#exGo'));
+      ok(`${dev}: the start screen offers to continue`, /Continue|أكمل|كمّل|fortsetzen/.test(await p.textContent('#exGo')), await p.textContent('#exGo'));
       await p.click('#exGo'); await p.waitForSelector('#exAsk');
       ok(`${dev}: answers kept after a reload`, (await p.isChecked('input[name="g0"][value="2"]')) && (await p.isChecked('input[name="r1"][value="1"]')));
       ok(`${dev}: written text kept after a reload`, /Montag wieder/.test(await p.inputValue('#exW')));
