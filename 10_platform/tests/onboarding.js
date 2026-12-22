@@ -21,7 +21,7 @@ const stamp = () => String(Date.now()).slice(-7) + Math.floor(Math.random() * 90
       // ---- registration form
       await p.goto(`${L}/account/?lang=${lg}#register`); await p.waitForSelector('#fR:not(.hide)');
       const names = await p.$$eval('#fR input:not([type=hidden])', (xs) => xs.map((x) => x.name).filter((n) => n && !/^cf-/.test(n)));   // Turnstile adds its own hidden field
-      ok(`${dev}: registration asks only name, mobile, e-mail, password`, JSON.stringify(names.sort()) === JSON.stringify(['email', 'first_name', 'last_name', 'password', 'phone']), names.join(','));
+      ok(`${dev}: registration asks only student or parent, name, mobile, e-mail, password`, JSON.stringify([...new Set(names)].sort()) === JSON.stringify(['email', 'first_name', 'kind', 'last_name', 'password', 'phone']), names.join(','));
       const req = await p.$$eval('#fR input[required]', (xs) => xs.map((x) => x.name));
       ok(`${dev}: e-mail is optional`, !req.includes('email'), req.join(','));
       const unl = await p.$$eval('form input:not([type=hidden])', (xs) => xs.filter((x) => !x.closest('#ts,#fgTs') && !(x.labels && x.labels.length) && !x.getAttribute('aria-label')).map((x) => x.closest('form').id + ':' + x.name));

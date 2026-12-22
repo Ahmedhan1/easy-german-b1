@@ -44,8 +44,8 @@ clearRl();
     // 2. signed in, all books: level choice, library, compass, account – three screen sizes
     for (const [n, vp, lg] of [['phone', { width: 360, height: 780 }, 'ar'], ['tablet', { width: 820, height: 1180 }, 'de'], ['desktop', { width: 1366, height: 900 }, 'en']]) {
       const { c, p } = await ctx(vp, lg); await login(p, KEYALL);
-      ok(`${n}: signed in → four levels`, (await p.$$('.lvgrid a.lv')).length === 4);
-      ok(`${n}: header shows levels, language and account`, (await p.$$('.lvnav a')).length === 4 && (await p.$$('.seg a')).length === 3 && !!(await p.$('a.ac[href="/account"]')));
+      ok(`${n}: signed in → four levels, C1 and the children's shelf`, (await p.$$('.lvgrid a.lv')).length === 6);
+      ok(`${n}: header shows levels, language and account`, (await p.$$('.lvnav a')).length === 6 && (await p.$$('.seg a')).length === 3 && !!(await p.$('a.ac[href="/account"]')));
       ok(`${n}: level page fits`, (await over(p)) <= 1);
       await p.click('.lvgrid a.lv[href="/a1"]'); await p.waitForSelector('.grid .bk');
       ok(`${n}: A1 library: books with cover, breadcrumb, compass card`, (await p.$$('.grid .bk .cvw')).length >= 5 && (await p.$$('.crumbs a[href="/"]')).length === 1 && !!(await p.$('a.kcard[href="/kompass/a1"]')));

@@ -2,7 +2,7 @@
 // run: BASE=http://127.0.0.1:8788 node tests/parent_weekly.js   (local dev server with MAIL_MOCK)
 const F = require('./fixture'), L = process.env.BASE || 'http://127.0.0.1:8788';
 let bad = 0, n = 0; const ok = (t, v, x) => { n++; if (!v) bad++; console.log(v ? '✓' : '✗', t, v ? '' : x || ''); };
-const call = async (p, b, c, m) => { const r = await fetch(L + p, { method: m || 'POST', headers: { 'content-type': 'application/json', origin: L, ...(c ? { cookie: c } : {}) }, ...(m === 'GET' ? {} : { body: JSON.stringify(b || {}) }) }); return { r, s: r.status, j: await r.json().catch(() => ({})) }; };
+const call = async (p, b, c, m) => { const r = await fetch(L + p, { method: m || 'POST', headers: { connection: 'close', 'content-type': 'application/json', origin: L, ...(c ? { cookie: c } : {}) }, ...(m === 'GET' ? {} : { body: JSON.stringify(b || {}) }) }); return { r, s: r.status, j: await r.json().catch(() => ({})) }; };
 (async () => {
   const T = Date.now(), email = `pw${T}@test.local`, mail = `parent${T}@test.local`;
   const reg = await call('/api/auth/register', { first_name: 'Salma', last_name: 'Weekly', phone: '010' + String(T).slice(-8), email, password: 'Test-pass-123', country: 'Egypt', city: 'Cairo', birth_date: '2017-01-01', birth_place: 'Cairo', lang: 'ar' });
