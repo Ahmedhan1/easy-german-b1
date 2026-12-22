@@ -86,3 +86,8 @@ CREATE INDEX IF NOT EXISTS shop_orders_status ON shop_orders(status);
 CREATE TABLE IF NOT EXISTS pdf_grants (user_id INTEGER NOT NULL, band INTEGER NOT NULL, order_id TEXT, created TEXT NOT NULL, downloads INTEGER DEFAULT 0, last_dl TEXT, PRIMARY KEY (user_id, band));
 CREATE TABLE IF NOT EXISTS activity (id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER NOT NULL, at TEXT NOT NULL, items TEXT NOT NULL);
 CREATE INDEX IF NOT EXISTS activity_user ON activity(user_id, at);
+CREATE TABLE IF NOT EXISTS family_accounts (user_id INTEGER PRIMARY KEY, kind TEXT NOT NULL, login TEXT UNIQUE, age INTEGER, made_by INTEGER, created TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS family_links (parent_id INTEGER NOT NULL, child_id INTEGER NOT NULL, created TEXT NOT NULL, PRIMARY KEY (parent_id, child_id));
+CREATE INDEX IF NOT EXISTS family_links_child ON family_links(child_id);
+CREATE TABLE IF NOT EXISTS family_codes (hash TEXT PRIMARY KEY, user_id INTEGER NOT NULL UNIQUE, exp INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS family_orders (order_id TEXT PRIMARY KEY, parent_id INTEGER NOT NULL);

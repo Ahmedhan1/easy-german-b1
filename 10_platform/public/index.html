@@ -76,6 +76,10 @@
   <div class="grid g4 steps"><div class="step"><h3 data-i18n="s1t">اختبر مستواك</h3><p class="muted" data-i18n="s1">مجانًا، ومعه تجربة لأول وحدة A1.1.</p></div><div class="step"><h3 data-i18n="s2t">اختر أو صمّم باقتك</h3><p class="muted" data-i18n="s2">ونفعّل حسابك في نفس اليوم.</p></div><div class="step"><h3 data-i18n="s3t">تعلّم مع ترينرز وجلسات كلام</h3><p class="muted" data-i18n="s3">دروس، واجبات، شادوينج، وجلسة كلام.</p></div><div class="step"><h3 data-i18n="s4t">امتحن وخذ شهادتك</h3><p class="muted" data-i18n="s4">وأكمل للمستوى التالي.</p></div></div>
 </div></section>
 
+<section id="kids" style="padding-top:0"><div class="wrap"><div class="card" id="kidsBox" style="display:flex;gap:26px;flex-wrap:wrap;align-items:center;background:linear-gradient(135deg,#E8F4FF,#FFF8E1)">
+  <div style="flex:1;min-width:260px"><h2 style="margin-top:0">الألمانية للأطفال من 5 إلى 15 سنة</h2><p class="lead">24 وحدة بالصور والقصص والألعاب، وكتابا تمارين PDF بثلاث نسخ. لكل طفل حسابه، ولك حساب ولي أمر تتابع منه دروسه كل يوم.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn gold" href="/account/?as=parent#register">أنشئ حساب ولي أمر</a><a class="btn soft" href="/german-for-kids/">شاهد كورس الأطفال</a></div></div>
+  <div style="display:flex;gap:14px;direction:ltr"><img src="/learn/img/books/kids-a1.webp" alt="Deutsch für Kinder 1" width="150" height="212" loading="lazy" style="border-radius:10px;box-shadow:var(--sh2)"><img src="/learn/img/books/kids-a2.webp" alt="Deutsch für Kinder 2" width="150" height="212" loading="lazy" style="border-radius:10px;box-shadow:var(--sh2)"></div></div></div></section>
+
 <section id="who" class="alt"><div class="wrap">
   <div class="center head"><div class="eyebrow" data-i18n="who_l">لمن؟</div><h2 data-i18n="who_t">هذا الكورس مصمَّم لمن؟</h2></div>
   <div class="grid g4" id="whoG" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))"></div>
@@ -125,6 +129,7 @@
   // levels
   const LV = [["A1", "a1", "l1", 5], ["A2", "a2", "l2", 6], ["B1", "b1", "l3", 7], ["B2", "b2", "l4", 5], ["C1", "c1", "l5", 0]];
   $("#path").innerHTML = LV.map(([n, k, cls, b]) => `<a href="/courses/${n.toLowerCase()}/" class="lvl ${cls}" style="text-decoration:none"><div class="n">${n}</div><b>${t(k + "n")}</b><p>${t(k + "d")}</p><small>${b ? `${b} ${t("books")} · ${t("more")} →` : `${t("c1on")} →`}</small></a>`).join("");
+  if (DD.lang !== "ar") { const K = { en: ["German for children from 5 to 15", "24 units with pictures, stories and games, plus two PDF activity books in three editions. Every child has an account, and you follow the lessons each day in your parent account.", "Create a parent account", "See the kids' course", "/en/german-for-kids/"], de: ["Deutsch für Kinder von 5 bis 15", "24 Einheiten mit Bildern, Geschichten und Spielen, dazu zwei PDF-Übungsbücher in drei Ausgaben. Jedes Kind hat ein eigenes Konto, und Sie verfolgen die Lektionen täglich im Elternkonto.", "Elternkonto erstellen", "Zum Kinderkurs", "/en/german-for-kids/"] }[DD.lang], b = $("#kidsBox"); if (K && b) { b.querySelector("h2").textContent = K[0]; b.querySelector("p").textContent = K[1]; const a = b.querySelectorAll("a"); a[0].textContent = K[2]; a[1].textContent = K[3]; a[1].href = K[4]; } }
   // who is it for
   $("#whoG").innerHTML = [["briefcase", "w1", "/german-for-work/"], ["target", "w2", "/goethe-telc/"], ["heart-handshake", "w3", "/courses/a1/"], ["map-pin", "w4", "/german-online-egypt/"], ["star", "w5", "/german-for-kids/"]].map(([ic, k, href]) => `<a class="card feat" href="${href}" style="text-decoration:none"><div class="icw">${icon(ic)}</div><h3>${t(k + "t")}</h3><p>${t(k)}</p><span style="color:var(--red);font-weight:700;font-size:14px">${t("more")} ${icon("arrow-right", "ic flipx")}</span></a>`).join("");
   // packages
@@ -151,7 +156,7 @@
   }[DD.lang];
   const plans = (c.packages || []).filter(p => p.ent && !p.coming_soon && !p.ent.manual && p.active !== false);
   const planLevels = e => e.pick?.length ? e.pick : e.levels || [];
-  const levels = ["A1","A2","B1","B2"].filter(l => plans.some(p => planLevels(p.ent).includes(l)));
+  const levels = ["A1","A2","B1","B2","C1"].filter(l => plans.some(p => planLevels(p.ent).includes(l)));
   if (levels.length) {
     $("#choosePlan").innerHTML = `<details class="planFinder"><summary>${icon("adjustments")} ${picker[0]}</summary>
       <form><label>${picker[1]}<select id="goalLevel">${levels.map(l=>`<option${level === l ? " selected" : ""}>${l}</option>`).join("")}</select></label>
@@ -184,9 +189,10 @@
   $("#cats").onclick = (e) => { const b = e.target.closest("button"); if (b) showCat(b.dataset.c); };
   showCat($("#cats button.on")?.dataset.c || "level");
   // builder
-  const B = c.builder || { levels: {}, addons: [], discounts: {} };
+  const B = c.builder || { levels: {}, addons: [], discounts: {} }, c1p = (c.packages || []).find((p) => p.id === "c1" && !p.coming_soon && +p.price_new > 0);
+  if (c1p && B.levels && !B.levels.C1) B.levels = { ...B.levels, C1: +c1p.price_new };
   $("#builder").innerHTML = `<div class="builder"><div class="card"><h3>${t("b_title")}</h3><p class="muted mt0">${t("b_lead")}</p><h4>${t("b_levels")}</h4>
-      <div class="chips">${Object.entries(B.levels).map(([lv, pr]) => `<label class="chip"><input type="checkbox" name="lv" value="${lv}"><span><b>${lv}</b><small>${fmt(pr)} ${esc(C)}</small></span></label>`).join("")}<label class="chip"><input type="checkbox" disabled><span style="opacity:.55"><b>C1</b><small>${t("soon")}</small></span></label></div>
+      <div class="chips">${Object.entries(B.levels).map(([lv, pr]) => `<label class="chip"><input type="checkbox" name="lv" value="${lv}"><span><b>${lv}</b><small>${fmt(pr)} ${esc(C)}</small></span></label>`).join("")}${B.levels.C1 ? "" : `<label class="chip"><input type="checkbox" disabled><span style="opacity:.55"><b>C1</b><small>${t("soon")}</small></span></label>`}</div>
       <h4 style="margin-top:22px">${t("b_addons")}</h4>${(B.addons || []).map((a) => `<label class="addon"><input type="checkbox" name="ad" value="${esc(a.id)}"><span>${esc(L(a.name))}</span><span class="pr">${fmt(a.price)} ${esc(C)}${a.per_level ? ` <small class="muted">/ ${t("b_per_level")}</small>` : ""}</span></label>`).join("")}</div>
     <div class="card sum" id="sum"></div></div>`;
   const calc = () => {

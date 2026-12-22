@@ -125,7 +125,7 @@
     const W = document.createElement("div"); V.before(W); W.append(V);   // keep the page in its grid column
     W.insertAdjacentHTML("afterbegin", `<div class="card" id="pvBar" style="margin:16px clamp(14px,2vw,26px) 0;max-width:1098px;border:2px dashed var(--gold);background:#FFFBEA;display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between">
       <span>👀 <b>وضع المعاينة</b>: أنت ترى المنصة مثل طالب مشترك في كل المستويات والكتب. ما تنجزه هنا لا يظهر للترينرز ولا في الإحصائيات، ولا يوجد شهادات ولا حجز حقيقي.</span>
-      <span style="display:flex;gap:8px;align-items:center"><label class="small">المستوى</label><select class="f small" id="pvLv" style="width:auto">${["A1", "A2", "B1", "B2", "C1"].map((l) => `<option${l === cur ? " selected" : ""}>${l}</option>`).join("")}</select><a class="btn navy sm" href="/admin/">↩ لوحة التحكم</a><button type="button" class="btn soft sm" id="pvExit">✕ خروج من المعاينة</button></span></div>`);
+      <span style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><label class="small">المستوى</label><select class="f small" id="pvLv" style="width:auto">${["A1", "A2", "B1", "B2", "C1"].map((l) => `<option${l === cur ? " selected" : ""}>${l}</option>`).join("")}</select><a class="btn navy sm" href="/admin/">↩ لوحة التحكم</a><button type="button" class="btn soft sm" id="pvExit">✕ خروج من المعاينة</button></span></div>`);
     // leave the preview: the student session of the preview account ends, the admin session stays (audit #23)
     $("#pvExit").onclick = async () => { leaving = true; forget(); await post("/api/auth/logout", {}); location.replace("/admin/"); };
     $("#pvLv").onchange = async (e) => { e.target.disabled = true; const r = await post("/api/me/preview-level", { level: e.target.value }); if (r.ok) location.reload(); else { e.target.disabled = false; alert("لم يتغيّر المستوى، جرّب مرة أخرى."); } };
@@ -140,7 +140,8 @@
   DL.labels.hire = DH.label; DL.labels.hireX = DH.labelX;
   const DK = window.DDKids({ V, lang, esc, icon, post, name: ME.user.name, top: (t, x = "") => `<div class="topline"><h2>${t}</h2>${x}</div>`, kit: DL.kit, ent: ME.ent });
   DL.labels.kids = DK.label; DL.labels.kidsX = DK.labelX;
-  const KID = !!active && !ENT.all && /^kids(_|$)/i.test(ENT.pkg || "");   // a child's account: the kids course, the trainer and the account only
+  const FAMILY = ME.family || {}, CHILD = FAMILY.kind === "child", KIDS_OF = FAMILY.children || [];   // an account a parent made for a child; the children of a parent
+  const KID = !ENT.all && (active ? /^kids(_|$)/i.test(ENT.pkg || "") : CHILD);   // a child's account: the kids course, the trainer and the account only
   const GL = { ar: ["تعلّم", "الكورس", "أكثر"], en: ["Learn", "Course", "More"], de: ["Lernen", "Kurs", "Mehr"] }[lang];
   // tabs in three groups (a "-" entry starts a group): learning first, then the course with the trainer, then the rest
   const tabs = onTrial && !active ? [["-", GL[0]], ["home", "chart-line"], ["shop", "shopping-cart"], ["learn", "rocket"], ["gram", "language"], ["read", "cards"], ["hear", "headset"], ["words", "star"], ["write", "notebook"], ["speak", "microphone"], ["watch", "player-play"], ["fun", "movie"], ["prep", "shield-check"], ["-", GL[2]], ["placement", "school"], ["msgs", "message-circle"], ["germany", "plane"], ["acct", "user-check"], ["-", SX.after], ["beruf", "briefcase", 1], ["interview", "video", 1]]
@@ -156,7 +157,8 @@
   // Train to Hire is a separate course (its own package): a subscriber or a free-trial student without it gets no locked
   // tab in the menu (the trial lists it nowhere); the shop and the «after subscribing» group of a new account show it
   if (KID) tabs.splice(0, tabs.length, ["-", GL[0]], ["kids", "star"], ["mybooks", "book-2"], ["sess", "users"], ["msgs", "message-circle"], ["shop", "shopping-cart"], ["acct", "user-check"]);
-  else { const i = tabs.findIndex((t) => t[0] === "germany"); tabs.splice(i >= 0 ? i : tabs.length, 0, ["kids", "star"]); }
+  if (CHILD) { const drop = active ? ["shop"] : ["shop", "sess", "mybooks", "msgs"]; for (const k of drop) { const i = tabs.findIndex((t) => t[0] === k); if (i >= 0) tabs.splice(i, 1); } }   // a child never sees prices: the parent subscribes
+  if (!KID) { const i = tabs.findIndex((t) => t[0] === "germany"); tabs.splice(i >= 0 ? i : tabs.length, 0, ["kids", "star"]); }
   if (active && !KID && secOff("hire")) tabs.splice(tabs.findIndex((t) => t[0] === "hire"), 1);
   // phones (<= 900 px): at most five destinations in a bottom bar, everything else in one grouped menu sheet (PQ-01);
   // the side menu on wider screens is unchanged. Bottom bar per account: active course, free trial, no plan yet.
@@ -165,7 +167,7 @@
   const BK = (KID ? ["kids", "sess", "msgs", "acct"] : active ? ["home", "learn", "hw", "msgs"] : onTrial ? ["home", "learn", "shop", "msgs"] : ["home", "shop", "placement", "msgs"]).filter((k) => tabs.some((t) => t[0] === k));
   const plChip = (() => { const pkN = (v) => (typeof v === "string" ? v : (v && (v[lang] || v.en || v.ar || v.de)) || ""), pk = active && ME.enrollment ? (C.packages || []).find((p) => p.id === ME.enrollment.package) : null;
     const top = pk && (pk.id === "komplett" || pk.id === "ziel"), t = pk ? (top ? "👑 " : "⭐ ") + pkN(pk.name) : active ? "⭐ " + ({ ar: "مشترك", en: "Subscribed", de: "Abonniert" }[lang]) : onTrial ? ({ ar: "تجربة مجانية", en: "Free trial", de: "Gratis-Test" }[lang]) : ({ ar: "الخطة المجانية", en: "Free plan", de: "Gratis" }[lang]);
-    return `<button type="button" id="plChip" data-bv="${active ? "home" : "shop"}" title="${esc(t)}" dir="auto" style="min-height:32px;border:0;cursor:pointer;border-radius:20px;padding:5px 12px;font:700 13px var(--fl);white-space:nowrap;max-width:46vw;overflow:hidden;text-overflow:ellipsis;${active ? (top ? "background:linear-gradient(135deg,#f6c453,#e09b16);color:#1d1400" : "background:#1B7353;color:#fff") : "background:#EEF1F6;color:#33405c"}">${esc(t)}</button>`; })();
+    return `<button type="button" id="plChip" data-bv="${active || KID ? "home" : "shop"}" title="${esc(t)}" dir="auto" style="min-height:32px;border:0;cursor:pointer;border-radius:20px;padding:5px 12px;font:700 13px var(--fl);white-space:nowrap;max-width:46vw;overflow:hidden;text-overflow:ellipsis;${active ? (top ? "background:linear-gradient(135deg,#f6c453,#e09b16);color:#1d1400" : "background:#1B7353;color:#fff") : "background:#EEF1F6;color:#33405c"}">${esc(t)}</button>`; })();
   $("#nav").innerHTML = `<a href="/" aria-label="dabei Deutsch"><img src="/assets/logo-dark.svg" alt="dabei Deutsch"></a>${plChip}<div class="lsw" role="group" aria-label="Language">${[["ar", "ع"], ["en", "EN"], ["de", "DE"]].map(([k, n]) => `<button type="button" data-l="${k}" class="${lang === k ? "on" : ""}" aria-pressed="${lang === k}" lang="${k}">${n}</button>`).join("")}</div><div class="navtabs" id="navSheet" aria-label="${MN.menu}"><div class="mhead"><b>${MN.menu}</b><button type="button" class="mx" data-mclose aria-label="${MN.close}">${icon("x")}</button></div>${tabs.map(([k, ic, lk]) => k === "-" ? `<div class="ng">${ic}</div>` : `<button data-v="${k}"${lk ? ' class="lk"' : ""}>${icon(ic)} ${lab(k)}${k === "msgs" ? ` <span class="b" id="unread">${ME.unread || ""}</span>` : ""}${lk ? `<svg class="ic lki" aria-hidden="true"><use href="/assets/icons.svg#i-lock"/></svg>` : ""}</button>`).join("")}<button type="button" class="mout" data-logout>${icon("logout")} ${X.out}</button></div>
     <div class="foot"><span class="un">${esc(ME.user.name)}</span><br><a href="#" id="logout" style="color:#AEB8D0">${X.out}</a></div>
     <div class="nscrim" data-mclose></div><nav class="bnav" id="bnav" aria-label="${MN.main}">${BK.map((k) => `<button type="button" data-bv="${k}">${icon(tabs.find((t) => t[0] === k)[1])}<span>${lab(k)}</span>${k === "msgs" ? `<span class="b" id="unreadB">${ME.unread || ""}</span>` : ""}</button>`).join("")}<button type="button" data-menu aria-controls="navSheet" aria-expanded="false">${icon("menu-2")}<span>${MN.menu}</span></button></nav>`;
@@ -611,6 +613,18 @@
   views.kids = (id, step) => DK.view(id, step);
   views.mybooks = () => DDMyBooks.view(V, { api, esc, icon, lang, top });
   if (KID) views.home = () => DK.view();
+  if (FAMILY.kind === "parent" || KIDS_OF.length) { const a = document.createElement("a"); a.className = "arcl"; a.href = "/parent/"; a.textContent = { ar: "👪 متابعة أطفالي", en: "👪 My children", de: "👪 Meine Kinder" }[lang]; ($("#nav .navtabs") || $("#nav")).append(a); }
+  const FX = { ar: { par: "👪 متابعة أطفالي", parX: "دروس كل طفل اليوم وهذا الأسبوع، وتقدّمه، واشتراكه.", open: "افتح لوحة ولي الأمر", who: "الاشتراك لمن؟", me: "لي أنا", ask: "اطلب من ولي أمرك", askX: "هذا الجزء يفتح بالاشتراك. ولي أمرك يشترك لك من حسابه، ثم تجده مفتوحًا هنا.", back: "ارجع إلى دروسي", t: "ولي الأمر يتابعني", x: "أعطِ هذا الرمز لولي أمرك. يكتبه في حسابه فيرى تقدّمك في الدروس فقط، ولا يرى رسائلك ولا مشترياتك. الرمز صالح ليوم واحد.", b: "أنشئ رمز متابعة", see: "يتابعك الآن:", rm: "إيقاف", add: "هل أنت ولي أمر؟ أنشئ حسابًا لطفلك وتابعه.", login: "اسم الدخول", chg: "لتغيير كلمة المرور اطلب من ولي أمرك." },
+    en: { par: "👪 My children", parX: "What each child studied today and this week, progress and subscription.", open: "Open the parent page", who: "Who is the subscription for?", me: "For me", ask: "Ask your parent", askX: "This part opens with a subscription. Your parent subscribes from their account and then it is open here.", back: "Back to my lessons", t: "My parent follows my progress", x: "Give this code to your parent. They enter it in their account and see your learning progress only, not your messages or purchases. The code is valid for one day.", b: "Create a code", see: "Following you now:", rm: "Stop", add: "Are you a parent? Create an account for your child and follow it.", login: "User name", chg: "Ask your parent to change the password." },
+    de: { par: "👪 Meine Kinder", parX: "Was jedes Kind heute und diese Woche gelernt hat, Fortschritt und Abo.", open: "Elternseite öffnen", who: "Für wen ist das Abo?", me: "Für mich", ask: "Frag deine Eltern", askX: "Dieser Teil öffnet sich mit einem Abo. Deine Eltern abonnieren in ihrem Konto, dann ist er hier offen.", back: "Zurück zu meinen Lektionen", t: "Meine Eltern verfolgen meinen Fortschritt", x: "Gib diesen Code deinen Eltern. Sie sehen damit nur deinen Lernfortschritt, keine Nachrichten und keine Käufe. Der Code gilt einen Tag.", b: "Code erstellen", see: "Sieht deinen Fortschritt:", rm: "Beenden", add: "Sind Sie Mutter oder Vater? Legen Sie ein Konto für Ihr Kind an.", login: "Benutzername", chg: "Das Passwort ändern deine Eltern für dich." } }[lang];
+  const parentHome = () => (FAMILY.kind === "parent" || KIDS_OF.length ? `<div class="card" id="famC" style="margin-bottom:14px;border:2px solid var(--gold);display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:space-between"><div><b>${FX.par}</b><p class="muted" style="margin:2px 0 0">${KIDS_OF.length ? KIDS_OF.map((k) => esc(k.name)).join(" · ") : FX.parX}</p></div><a class="btn gold sm" href="/parent/">${FX.open}</a></div>` : "");
+  if (parentHome()) { const h0 = views.home; views.home = async (...a) => { await h0(...a); if (!$("#famC")) V.insertAdjacentHTML("afterbegin", parentHome()); }; }
+  { const a0 = views.acct; views.acct = async () => { await a0();
+    if (CHILD) { const f = $("#pf"); [...f.children].forEach((e) => { if (!e.matches('label[for="pfL"],#pfL,button,#pm')) e.remove(); }); f.insertAdjacentHTML("afterbegin", `<p>${FX.login}: <b dir="ltr">${esc(FAMILY.login || "")}</b></p><p class="muted small">${FX.chg}</p>`); f.onsubmit = (e) => { e.preventDefault(); I18N.set($("#pfL").value); }; V.querySelectorAll('[data-go="profile"],[data-parent]').forEach((e) => e.remove()); return; }
+    if (ME.user.role !== "student") return;
+    V.insertAdjacentHTML("beforeend", `<div class="card" id="famA" style="margin-top:14px;max-width:560px"><h3 class="mt0">${FX.t}</h3><p class="muted">${FX.x}</p><p data-fp></p><p data-fo style="margin:0 0 10px"></p><button type="button" class="btn navy sm" data-fc>${FX.b}</button><p style="margin:14px 0 0"><a href="/parent/">${FX.add}</a></p></div>`);
+    const box = $("#famA"), list = async () => { const x = await fetch("/api/me/family?lang=" + lang).then((q) => q.json()).catch(() => ({})); if (!box.isConnected) return; box.querySelector("[data-fp]").innerHTML = (x.parents || []).length ? `${FX.see} ` + x.parents.map((q) => `<b>${esc(q.name)}</b> <button type="button" class="btn soft sm" data-fl="${q.id}">${FX.rm}</button>`).join(" ") : ""; }; list();
+    box.onclick = async (e) => { if (e.target.closest("[data-fc]")) { const q = await post("/api/me/family?lang=" + lang, { act: "code" }); box.querySelector("[data-fo]").innerHTML = q.ok ? `<b dir="ltr" style="font-size:26px;letter-spacing:3px" data-code>${esc(q.code)}</b>` : esc(q.error || "✗"); } const l = e.target.closest("[data-fl]"); if (l) { await post("/api/me/family?lang=" + lang, { act: "leave", parent: +l.dataset.fl }); list(); } }; }; }
   // packages with their prices (same list as the home page), each with its own WhatsApp button
   const cur = () => tx(C.currency) || "EGP", curCode = () => (C.currency && C.currency.en) || "EGP";
   // packages: what each one opens (levels, months, speaking sessions, trainer) from its entitlement (server PKG_ENT),
@@ -674,12 +688,12 @@
     if (b.dataset.pkbuy !== undefined) {   // step 1: level (if the package lets the student pick) + phone, then send
       const f = card.querySelector(".pkform"); if (f) return f.remove();
       const e2 = pk.ent || {}, cur0 = String(ME.level || (ME.placement && ME.placement.level) || "").slice(0, 2);
-      b.insertAdjacentHTML("afterend", `<div class="pkform" style="display:grid;gap:8px;margin-top:10px">${e2.pick ? `<label class="small">${PX.which}<select class="f" data-pklv>${e2.pick.map((l) => `<option${l === cur0 ? " selected" : ""}>${l}</option>`).join("")}</select></label>` : ""}<label class="small">${PX.phone}<input class="f ltr" data-pkph value="${esc(ME.user.phone || "")}" inputmode="tel"></label><button type="button" class="btn gold sm" data-pkgo>${curCode()!=="EGP"?({ar:"عرض طرق الدفع",en:"See how to pay",de:"Zahlungswege anzeigen"})[lang]:PX.req}</button><span class="small" data-pkmsg role="status"></span></div>`);
+      b.insertAdjacentHTML("afterend", `<div class="pkform" style="display:grid;gap:8px;margin-top:10px">${e2.pick ? `<label class="small">${PX.which}<select class="f" data-pklv>${e2.pick.map((l) => `<option${l === cur0 ? " selected" : ""}>${l}</option>`).join("")}</select></label>` : ""}<label class="small">${PX.phone}<input class="f ltr" data-pkph value="${esc(ME.user.phone || "")}" inputmode="tel"></label>${KIDS_OF.length ? `<label class="small">${FX.who}<select class="f" data-pkch>${(/^kids/.test(id) ? "" : `<option value="">${FX.me}</option>`) + KIDS_OF.map((k) => `<option value="${k.id}"${String(k.id) === new URLSearchParams(location.search).get("child") ? " selected" : ""}>${esc(k.name)}</option>`).join("")}</select></label>` : ""}<button type="button" class="btn gold sm" data-pkgo>${curCode()!=="EGP"?({ar:"عرض طرق الدفع",en:"See how to pay",de:"Zahlungswege anzeigen"})[lang]:PX.req}</button><span class="small" data-pkmsg role="status"></span></div>`);
       return;
     }
     b.disabled = true; const m = card.querySelector("[data-pkmsg]"); m.textContent = PX.busy;
     const lvSel = card.querySelector("[data-pklv]"), ph = card.querySelector("[data-pkph]");
-    const r = await post("/api/shop/package?lang=" + lang, { id, level: lvSel ? lvSel.value : "", phone: ph ? ph.value : "", quote:{currency:curCode(),total:pk.price_new} });
+    const r = await post("/api/shop/package?lang=" + lang, { id, level: lvSel ? lvSel.value : "", phone: ph ? ph.value : "", child: (card.querySelector("[data-pkch]") || {}).value || undefined, quote:{currency:curCode(),total:pk.price_new} });
     if (!r.ok) { b.disabled = false; m.textContent = "✗ " + (r.error || "…"); return; }
     location.href = "/shop/orders/?id=" + encodeURIComponent(r.order.id) + "&new=1";
   });
@@ -718,10 +732,12 @@
         card.querySelector("[data-pkbuy]")?.click();
         const select=card.querySelector("[data-pklv]");
         if(select && Array.from(select.options).some(o=>o.value===q.get("level"))) select.value=q.get("level");
-        card.scrollIntoView({block:"start"});
+        const form=q.get("child") && card.querySelector(".pkform");   // a parent chose the child and the plan already: straight to the last step
+        (form||card).scrollIntoView({block:form?"center":"start"});
       }
     }
   };
+  if (CHILD) views.shop = async () => { V.innerHTML = top(FX.ask) + `<div class="card" style="text-align:center;padding:34px 20px"><p style="font-size:52px;margin:0" aria-hidden="true">🔒</p><p style="font-size:18px">${FX.askX}</p><button type="button" class="btn gold" data-go="home">${FX.back}</button></div>`; };
   // not subscribed (yet): a learning section shows what it is, the prices and how to start – never its content
   if (!canLearn) for (const k of LOCKED) views[k] = async () => {
     const name = k === "words" ? DL.labels.vocab : k === "speak" ? DL.labels.speakL : k === "watch" ? X.watch : DL.labels[k] || X[k] || k;
@@ -741,7 +757,31 @@
   { let q = Promise.resolve(), last = 0;
     for (const k of Object.keys(views)) { const f = views[k]; views[k] = (...a) => { const id = ++last; const run = q.then(() => (id === last ? f.apply(views, a) : undefined)); q = run.catch(() => {}); return run; }; } }
   const LOADING = () => `<div class="card muted" aria-busy="true" style="display:flex;gap:10px;align-items:center"><span class="spin" aria-hidden="true" style="width:18px;height:18px;border:3px solid #E5E7EB;border-top-color:var(--gold);border-radius:50%;display:inline-block;animation:ddspin .8s linear infinite"></span>${{ ar: "يحمّل…", en: "Loading…", de: "Lädt…" }[lang] || "…"}</div><style>@keyframes ddspin{to{transform:rotate(360deg)}}</style>`;
-  const go = (v, push = true) => { if (!ME.user.basics && v !== "profile") return profileForm(true); if (window.DSpeak) DSpeak.stop(); if (window.DDIvStop) DDIvStop(); document.onkeydown = null; const ws = document.getElementById("wsheet"); if (ws) ws.parentNode.removeChild(ws); navOn(v); { const ob = $("#nav .navtabs button.on"), row = ob && ob.parentElement; if (row && row.scrollWidth > row.clientWidth) row.scrollLeft += ob.getBoundingClientRect().left - row.getBoundingClientRect().left - (row.clientWidth - ob.offsetWidth) / 2; } V.onclick = null; V.onchange = null; history[push ? "pushState" : "replaceState"]({ v }, "", "#" + v); V.innerHTML = LOADING(); views[v]().catch((e) => (V.innerHTML = `<div class="card">✗ ${esc(e.message)}</div>`)); window.scrollTo(0, 0); };
+  // ---- back to exactly where you were: every page of the app remembers its lesson, its scroll position and its open boxes
+  // (in the browser's own history entry), so this button, the phone's Back key and a reload all return to the same spot
+  try { history.scrollRestoration = "manual"; } catch {}
+  const BKL = { ar: "رجوع", en: "Back", de: "Zurück" }[lang], pkey = (v, lv, id) => [v, lv ?? "", id ?? ""].join("|"), same = () => { const s = history.state || {}; return pkey(s.v, s.lv, s.id); };
+  let holding = 0;   // a position is being restored: do not record the page's own movement
+  const spot = () => { const d = $$("#view details"); return { y: Math.round(scrollY), o: d.map((x, i) => (x.open ? i : -1)).filter((i) => i >= 0), n: d.length }; };
+  const keep = () => { if (holding || !history.state || !history.state.v || !$("#view") || $("#view > [aria-busy]")) return; try { const p = spot(); history.replaceState({ ...history.state, p }, ""); localStorage.setItem("dd_last", JSON.stringify({ v: history.state.v, lv: history.state.lv, id: history.state.id, p, at: Date.now() })); } catch {} };
+  { let t = 0; addEventListener("scroll", () => { clearTimeout(t); t = setTimeout(keep, 250); }, { passive: true }); addEventListener("pagehide", keep); document.addEventListener("toggle", () => { clearTimeout(t); t = setTimeout(keep, 250); }, true); }
+  const hold = (p) => { const my = ++holding, t0 = Date.now(); let done = false, ok = 0; const end = () => { if (done) return; done = true; ["wheel", "touchstart", "pointerdown", "keydown"].forEach((k) => removeEventListener(k, end, true)); if (holding === my) { holding = 0; document.documentElement.style.overflowAnchor = ""; } keep(); };
+    document.documentElement.style.overflowAnchor = "none";
+    if (!p) { holding = 0; document.documentElement.style.overflowAnchor = ""; return; }
+    ["wheel", "touchstart", "pointerdown", "keydown"].forEach((k) => addEventListener(k, end, true));   // the reader moves: stop at once
+    const step = () => { if (done) return; if (holding !== my || Date.now() - t0 > 6000) return end(); const busy = $("#view > [aria-busy]"), d = $$("#view details");
+      if (!busy) { if (p.n === d.length && !step.o) { step.o = 1; p.o.forEach((i) => { if (!d[i].open) d[i].open = true; }); } const max = document.documentElement.scrollHeight - innerHeight, y = Math.min(p.y, Math.max(0, max)); if (Math.abs(scrollY - y) > 2) { window.scrollTo({ top: y, behavior: "instant" }); ok = 0; } else if (max >= p.y - 2 && ++ok > 22) return end(); }
+      setTimeout(step, 60); }; step(); };
+  const pageName = () => { const h = $("#view .topline h2, #view h1, #view h2"); return h ? h.textContent.trim().replace(/\s+/g, " ").slice(0, 60) : ""; };
+  const backBar = () => { let b = $("#ddBack"); const s = history.state || {}; if (!s.n || !s.pk) { if (b) b.remove(); document.body.classList.remove("hasback"); return; }
+    if (!b) { b = document.createElement("button"); b.type = "button"; b.id = "ddBack"; b.onclick = () => history.back(); $("#view").before(b); }
+    document.body.classList.add("hasback"); b.innerHTML = `<span aria-hidden="true">${lang === "ar" ? "→" : "←"}</span> <b>${BKL}</b>${s.from ? `<small dir="auto">${esc(s.from)}</small>` : ""}`; b.setAttribute("aria-label", BKL + (s.from ? ": " + s.from : "")); };
+  // where a tap leads: the page you just came from → the browser goes back to it (same spot); anything else → a new entry
+  const enter = (st, push) => { holding = 0; if (!push) { history.replaceState({ ...(same() === pkey(st.v, st.lv, st.id) ? history.state : {}), ...st }, "", "#" + st.v); return backBar(); }
+    keep(); const s = history.state || {}, k = same(); if (s.v && k === pkey(st.v, st.lv, st.id)) history.replaceState({ ...s, ...st, p: null }, "", "#" + st.v);
+    else history.pushState({ ...st, n: (s.n || 0) + (s.v ? 1 : 0), pk: s.v ? k : "", from: s.v ? pageName() : "" }, "", "#" + st.v); backBar(); };
+  const returns = (v, lv, id) => { const s = history.state || {}; return s.n > 0 && s.pk === pkey(v, lv, id) && same() !== s.pk; };
+  const go = (v, push = true) => { if (!ME.user.basics && v !== "profile") return profileForm(true); if (window.DSpeak) DSpeak.stop(); if (window.DDIvStop) DDIvStop(); document.onkeydown = null; const ws = document.getElementById("wsheet"); if (ws) ws.parentNode.removeChild(ws); navOn(v); { const ob = $("#nav .navtabs button.on"), row = ob && ob.parentElement; if (row && row.scrollWidth > row.clientWidth) row.scrollLeft += ob.getBoundingClientRect().left - row.getBoundingClientRect().left - (row.clientWidth - ob.offsetWidth) / 2; } V.onclick = null; V.onchange = null; enter({ v }, push); V.innerHTML = LOADING(); views[v]().catch((e) => (V.innerHTML = `<div class="card">✗ ${esc(e.message)}</div>`)); window.scrollTo({ top: 0, behavior: "instant" }); };
   const menu = (o) => { $("#nav").classList.toggle("mopen", o); const m = $("#bnav [data-menu]"); if (m) m.setAttribute("aria-expanded", String(o)); if (o) { const f = $("#navSheet .mx"); if (f) f.focus(); } };
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && $("#nav").classList.contains("mopen")) { menu(false); const m = $("#bnav [data-menu]"); if (m) m.focus(); } });
   // the highlighted destination: side menu / sheet item, and the bottom bar (Menu is lit for anything inside the sheet)
@@ -752,9 +792,9 @@
   document.addEventListener("click", (e) => { const b = e.target.closest("[data-go]"); if (b) go(b.dataset.go); });
   // pages of the learning area (level / item): the phone's Back button goes back step by step inside the app
   const lgo = (v, lv, id, push = true) => { if (!ME.user.basics) return profileForm(true); if (window.DSpeak) DSpeak.stop(); if (window.DDIvStop) DDIvStop(); document.onkeydown = null; const ws = document.getElementById("wsheet"); if (ws) ws.parentNode.removeChild(ws);
-    navOn(v); V.onclick = null; history[push ? "pushState" : "replaceState"]({ v, lv, id }, "", "#" + v); V.innerHTML = LOADING(); views[v](lv, id).catch((er) => (V.innerHTML = `<div class="card">✗ ${esc(er.message)}</div>`)); window.scrollTo(0, 0); };
-  document.addEventListener("click", (e) => { const b = e.target.closest("[data-lgo]"); if (!b) return; e.preventDefault(); const [v, lv, id] = JSON.parse(b.dataset.lgo); lgo(v, lv, id); });
-  window.addEventListener("popstate", (e) => { const st = e.state || { v: location.hash.slice(1) }; if (!views[st.v]) return; if (st.lv != null || st.id != null) lgo(st.v, st.lv, st.id, false); else go(st.v, false); });
+    navOn(v); V.onclick = null; enter({ v, lv, id }, push); V.innerHTML = LOADING(); views[v](lv, id).catch((er) => (V.innerHTML = `<div class="card">✗ ${esc(er.message)}</div>`)); window.scrollTo({ top: 0, behavior: "instant" }); };
+  document.addEventListener("click", (e) => { const b = e.target.closest("[data-lgo]"); if (!b) return; e.preventDefault(); const [v, lv, id] = JSON.parse(b.dataset.lgo); if (returns(v, lv, id)) return history.back(); lgo(v, lv, id); });
+  window.addEventListener("popstate", (e) => { const st = e.state || { v: location.hash.slice(1) }; if (!views[st.v]) return; if (st.lv != null || st.id != null) lgo(st.v, st.lv, st.id, false); else go(st.v, false); hold(st.p); });
   // the profile form blocks the app only when we cannot reach the student (name or phone missing); the certificate data
   // (birth date, country …) is asked once on Home and again when a certificate is issued – never on every page load
   const profileForm = (block) => {
@@ -784,20 +824,25 @@
   if (new URLSearchParams(location.search).get("verified")) { history.replaceState(null, "", "/app/" + location.hash); setTimeout(() => { const n = document.createElement("div"); n.className = "card"; n.style.cssText = "position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:999;background:#F1FBF5;border-color:#9ED9B8;font-weight:600"; n.textContent = VX[4]; document.body.appendChild(n); setTimeout(() => n.remove(), 5000); }, 300); }
   // a deep link #section/level/lesson opens the list first and then the lesson the same way a tap on it does, so the
   // rules of the course (80 %, one lesson after the other) and of the package apply to it as well
-  const openHash = async () => { let [start, dl, di] = location.hash.slice(1).split("/").map((x) => { try { return decodeURIComponent(x); } catch { return x; } });
+  const openHash = async (first) => {
+    // a reload, or Back from another page (a book, a game, the shop): the same lesson at the same place
+    let was = first === true ? history.state : null;
+    if (location.hash === "#back") { try { const x = JSON.parse(localStorage.getItem("dd_last") || "null"); was = x && Date.now() - x.at < 432e5 && x.v !== "profile" ? x : null; } catch { was = null; } history.replaceState(was ? { v: was.v, lv: was.lv, id: was.id, p: was.p } : null, "", "#" + (was ? was.v : "home")); }
+    if (was && was.v && was.p && location.hash === "#" + was.v && views[was.v] && tabs.some((t) => t[0] === was.v && !t[2])) { if (was.lv != null || was.id != null) lgo(was.v, was.lv, was.id, false); else go(was.v, false); return hold(was.p); }
+    let [start, dl, di] = location.hash.slice(1).split("/").map((x) => { try { return decodeURIComponent(x); } catch { return x; } });
     const has = tabs.some((t) => t[0] === start && !t[2]) || (start === "dict" && canLearn && !KID), one = ["kids", "hire", "interview", "beruf"].includes(start);
     if (!views[start] || !has) return go(views[start] && tabs.some((t) => t[0] === start) ? start : "home", false);
     if (!dl || !/^[\w:.-]+$/.test(dl) || (di && !/^[\w:.-]+$/.test(di))) return go(start, false);
     if (one) return lgo(start, dl, di || null, false);
     if (!LEVELS_RX.test(dl)) return go(start, false);
-    navOn(start); history.replaceState({ v: start, lv: dl }, "", "#" + start); V.innerHTML = LOADING();
+    navOn(start); enter({ v: start, lv: dl }, false); V.innerHTML = LOADING();
     await Promise.resolve(views[start](dl)).catch((e) => (V.innerHTML = `<div class="card">✗ ${esc(e.message)}</div>`));
     if (di) { const b = document.createElement("button"); b.hidden = true; b.dataset.lgo = JSON.stringify([start, dl, di]); document.body.appendChild(b); b.click(); setTimeout(() => b.remove(), 6e3); } };
   const LEVELS_RX = /^(A1|A2|B1|B2|C1)$/;
   addEventListener("hashchange", () => { if (/^#[a-z]+\/./.test(location.hash)) openHash(); });
-  openHash();
+  openHash(true);
   // first visit of this account: goal → level → short tour of the menu (welcome.js). Automated test browsers skip it
   // unless the address asks for it (?welcome=1), so the other tests are not covered by the dialog.
-  const WEL = window.DDWelcome ? window.DDWelcome({ ME, lang, go, esc }) : null; window.__ddWel = WEL;
+  const WEL = !CHILD && FAMILY.kind !== "parent" && window.DDWelcome ? window.DDWelcome({ ME, lang, go, esc }) : null; window.__ddWel = WEL;
   if (WEL && ME.user.role !== "preview" && !WEL.seen() && (!navigator.webdriver || /[?&]welcome=1/.test(location.search))) setTimeout(() => WEL.show(), 300);
 })();

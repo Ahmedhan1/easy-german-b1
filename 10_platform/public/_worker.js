@@ -270,7 +270,10 @@ function market(req, env, set) {
 async function getPackages(env, all = false) {
   const r = (await env.DB.prepare(`SELECT * FROM packages2 ${all ? "" : "WHERE active = 1"} ORDER BY sort`).all()).results || [];
   if (!r.length && (all || !(await env.DB.prepare("SELECT 1 FROM packages2 LIMIT 1").first()))) return DEFAULT_PACKAGES.map((p) => ({ ...p, active: 1, ent: pkgEnt(p) }));
-  return r.map((x) => { const d = { ...JSON.parse(String(x.data)), id: x.id, active: x.active }; return { ...d, ent: pkgEnt(d) }; });
+  const out = r.map((x) => { const d = { ...JSON.parse(String(x.data)), id: x.id, active: x.active }; return { ...d, ent: pkgEnt(d) }; });
+  // C1 was added after the first plans were saved, so its row comes last: show it with the other levels, right after B2
+  const c1 = out.findIndex((x) => x.id === "c1"), b2 = out.findIndex((x) => x.id === "b2"); if (!all && b2 >= 0 && c1 > b2 + 1) out.splice(b2 + 1, 0, out.splice(c1, 1)[0]);
+  return out;
 }
 
 // ---------- helpers ----------
@@ -1604,6 +1607,87 @@ async function trainerFor(env, su, pkgId, chosen) {
 const parentTable = (DB) => DB.batch([DB.prepare("CREATE TABLE IF NOT EXISTS parent_links (user_id INTEGER PRIMARY KEY, hash TEXT NOT NULL UNIQUE, created TEXT NOT NULL)"),
   DB.prepare("CREATE TABLE IF NOT EXISTS parent_mail (user_id INTEGER PRIMARY KEY, mail TEXT NOT NULL, lang TEXT NOT NULL, ok INTEGER NOT NULL DEFAULT 0, sent TEXT, created TEXT NOT NULL)"),
   DB.prepare("CREATE TABLE IF NOT EXISTS parent_notes (user_id INTEGER PRIMARY KEY, note TEXT NOT NULL, at TEXT NOT NULL)")]);
+// ---------- parent accounts and child accounts ----------
+// Both are ordinary student rows; family_accounts says which kind, family_links who may follow whom. A parent creates the
+// child's account (user name + password, no phone or e-mail) or links an existing one with a code the student makes.
+let famReady = false;
+/** @param {Env["DB"]} DB */
+const familyTables = async (DB) => { if (famReady) return; await DB.batch([
+  DB.prepare("CREATE TABLE IF NOT EXISTS family_accounts (user_id INTEGER PRIMARY KEY, kind TEXT NOT NULL, login TEXT UNIQUE, age INTEGER, made_by INTEGER, created TEXT NOT NULL)"),
+  DB.prepare("CREATE TABLE IF NOT EXISTS family_links (parent_id INTEGER NOT NULL, child_id INTEGER NOT NULL, created TEXT NOT NULL, PRIMARY KEY (parent_id, child_id))"),
+  DB.prepare("CREATE INDEX IF NOT EXISTS family_links_child ON family_links(child_id)"),
+  DB.prepare("CREATE TABLE IF NOT EXISTS family_codes (hash TEXT PRIMARY KEY, user_id INTEGER NOT NULL UNIQUE, exp INTEGER NOT NULL)"),
+  DB.prepare("CREATE TABLE IF NOT EXISTS family_orders (order_id TEXT PRIMARY KEY, parent_id INTEGER NOT NULL)")]); famReady = true; };
+const CHILD_LOGIN = /^(?=.*[a-z])[a-z0-9._-]{4,24}$/;
+/** kind, user name and children of an account; null for everyone else, also if the tables cannot be read (sign-in and the app never depend on them) @param {Env} env @param {number} id */
+const familyOf = async (env, id) => { try { await familyTables(env.DB);
+  const [a, c] = await Promise.all([env.DB.prepare("SELECT kind, login, age FROM family_accounts WHERE user_id = ?1").bind(id).first(),
+    env.DB.prepare("SELECT u.id, u.name FROM family_links l JOIN users u ON u.id = l.child_id WHERE l.parent_id = ?1 AND u.status NOT IN ('blocked','archived') ORDER BY l.created").bind(id).all()]);
+  const x = /** @type {any} */ (a), kids = c.results || []; return x || kids.length ? { kind: x ? x.kind : "", login: x ? x.login : null, age: x ? x.age : null, children: kids } : null; } catch { return null; } };
+/** a new account registered as a parent @param {Env} env @param {number} id */
+const newParent = async (env, id) => { try { await familyTables(env.DB); await env.DB.prepare("INSERT INTO family_accounts (user_id, kind, created) VALUES (?1,'parent',?2) ON CONFLICT DO NOTHING").bind(id, now()).run(); } catch {} };
+/** a child signs in with its user name; asked only when no phone or e-mail matched @param {Env} env @param {string} login @param {string} pw */
+const childLogin = async (env, login, pw) => { const n = login.trim().toLowerCase(); if (!CHILD_LOGIN.test(n)) return null;
+  try { await familyTables(env.DB); if (await limited(env, "fl:" + n, 20, 900)) return null; const c = /** @type {any} */ (await env.DB.prepare("SELECT u.* FROM family_accounts a JOIN users u ON u.id = a.user_id WHERE a.login = ?1 AND a.kind = 'child' AND u.role = 'student'").bind(n).first()); return c && (await checkPw(pw, c.pass)) ? c : null; } catch { return null; } };
+/** @param {Env} env @param {Request} req @param {any} u @param {"ar"|"en"|"de"} L */
+async function familyApi(env, req, u, L) {
+  const DB = env.DB, no = { "Cache-Control": "no-store" }; await familyTables(DB);
+  const F = { ar: { name: "اكتب اسم الطفل.", age: "العمر من 4 إلى 17 سنة.", login: "اسم الدخول من 4 إلى 24 حرفًا إنجليزيًا أو رقمًا، وفيه حرف واحد على الأقل. مثال: adam2016", taken: "اسم الدخول مستخدم. جرّب اسمًا آخر.", pw: "كلمة المرور 6 أحرف على الأقل.", max: "وصلت إلى الحد الأقصى: 6 حسابات أطفال.", child: "حساب الطفل لا يمكنه أن يتابع حسابات أخرى.", code: "الرمز غير صحيح أو انتهت صلاحيته. اطلب رمزًا جديدًا.", own: "هذا رمز حسابك أنت." },
+    en: { name: "Please enter the child's name.", age: "The age must be between 4 and 17.", login: "The user name needs 4–24 English letters or digits with at least one letter, for example adam2016.", taken: "This user name is taken. Please try another one.", pw: "The password needs at least 6 characters.", max: "You have reached the limit of 6 child accounts.", child: "A child's account cannot follow other accounts.", code: "This code is wrong or has expired. Please ask for a new one.", own: "This is the code of your own account." },
+    de: { name: "Bitte den Namen des Kindes eingeben.", age: "Das Alter muss zwischen 4 und 17 liegen.", login: "Der Benutzername braucht 4–24 Buchstaben oder Ziffern, davon mindestens einen Buchstaben, z. B. adam2016.", taken: "Dieser Benutzername ist vergeben. Bitte einen anderen wählen.", pw: "Das Passwort braucht mindestens 6 Zeichen.", max: "Es sind höchstens 6 Kinderkonten möglich.", child: "Ein Kinderkonto kann keinen anderen Konten folgen.", code: "Der Code ist falsch oder abgelaufen. Bitte einen neuen anfordern.", own: "Das ist der Code deines eigenen Kontos." } }[L];
+  const me = /** @type {any} */ (await DB.prepare("SELECT kind, login FROM family_accounts WHERE user_id = ?1").bind(u.id).first()), isChild = !!me && me.kind === "child";
+  if (req.method === "GET") {
+    const rows = /** @type {any[]} */ ((await DB.prepare("SELECT u.*, l.created linked, a.login, a.age, a.made_by FROM family_links l JOIN users u ON u.id = l.child_id LEFT JOIN family_accounts a ON a.user_id = u.id WHERE l.parent_id = ?1 AND u.status NOT IN ('blocked','archived') ORDER BY l.created").bind(u.id).all()).results || []);
+    const day = new Date(Date.now() - 864e5).toISOString(), children = [];
+    for (const c of rows) { const e = await entitlements(env, req, c); let lt = 0; try { lt = Date.parse(c.last_seen) || 0; } catch {}
+      children.push({ id: c.id, name: c.name, login: c.login || "", age: c.age || null, mine: c.made_by === u.id, active: !!e.paid, trial: !!e.trial, seen: lt || null, report: await parentReport(env, "", c.id),
+        today: (await studentEvents(DB, c, day)).filter((x) => x.k !== "msg").slice(0, 40).map(({ at, k, id, score, st, band, lv }) => ({ at, k, id, score, st, band, lv })) }); }
+    const par = /** @type {any[]} */ ((await DB.prepare("SELECT u.id, u.name FROM family_links l JOIN users u ON u.id = l.parent_id WHERE l.child_id = ?1").bind(u.id).all()).results || []);
+    return json({ ok: true, name: u.name, kind: me ? me.kind : "", login: me ? me.login : null, children, parents: par }, 200, no);
+  }
+  if (req.method !== "POST" || u.role !== "student") return json({ ok: false, error: "student" }, 403);
+  if (await limited(env, "fam:" + u.id, 40, 3600)) return json({ ok: false, error: msg(req, "many") }, 429);
+  const b = await body(req, 1000), bad = (/** @type {string} */ e, s = 400) => json({ ok: false, error: e }, s);
+  const isMine = async (/** @type {any} */ id) => /** @type {any} */ (await DB.prepare("SELECT a.user_id, a.made_by FROM family_links l LEFT JOIN family_accounts a ON a.user_id = l.child_id WHERE l.parent_id = ?1 AND l.child_id = ?2").bind(u.id, int(id)).first());
+  if (b.act === "code") {   // the student's side: a code for the parent, valid for 24 hours, one use
+    const A = "ABCDEFGHJKMNPQRSTUVWXYZ23456789", code = [...crypto.getRandomValues(new Uint8Array(8))].map((x) => A[x % A.length]).join("");
+    await DB.prepare("INSERT INTO family_codes (hash, user_id, exp) VALUES (?1,?2,?3) ON CONFLICT(user_id) DO UPDATE SET hash = excluded.hash, exp = excluded.exp").bind(await hmac(env.SECRET, "family:" + code), u.id, Date.now() + 864e5).run();
+    return json({ ok: true, code: code.slice(0, 4) + "-" + code.slice(4) }, 200, no);
+  }
+  if (b.act === "leave") {   // the student ends a parent's access; an account a parent made for a child stays with the parent
+    if (isChild) return bad(F.child, 403);
+    await DB.prepare("DELETE FROM family_links WHERE child_id = ?1 AND parent_id = ?2").bind(u.id, int(b.parent)).run(); return json({ ok: true });
+  }
+  if (isChild) return bad(F.child, 403);
+  const count = async () => /** @type {any} */ (await DB.prepare("SELECT COUNT(*) n FROM family_links WHERE parent_id = ?1").bind(u.id).first()).n;
+  const asParent = async () => { if (!me && !(await enrollment(env, u.id))) await DB.prepare("INSERT INTO family_accounts (user_id, kind, created) VALUES (?1,'parent',?2) ON CONFLICT DO NOTHING").bind(u.id, now()).run(); };
+  if (b.act === "child") {
+    const name = str(b.name, 50).trim(), login = str(b.login, 40).trim().toLowerCase(), pw = String(b.password || ""), age = int(b.age);
+    if (name.length < 2) return bad(F.name); if (age < 4 || age > 17) return bad(F.age); if (!CHILD_LOGIN.test(login)) return bad(F.login); if (pw.length < 6 || pw.length > 100) return bad(F.pw);
+    if ((await count()) >= 6) return bad(F.max, 409);
+    if (await DB.prepare("SELECT 1 x FROM family_accounts WHERE login = ?1").bind(login).first()) return bad(F.taken, 409);
+    const c = /** @type {any} */ (await DB.prepare("INSERT INTO users (created, name, pass, lang, first_name, last_name) VALUES (?1,?2,?3,?4,?5,?6) RETURNING id").bind(now(), name, await hashPw(pw), L, name.split(" ")[0], name.split(" ").slice(1).join(" ") || u.last_name || "").first());
+    try { await DB.batch([DB.prepare("INSERT INTO family_accounts (user_id, kind, login, age, made_by, created) VALUES (?1,'child',?2,?3,?4,?5)").bind(c.id, login, age, u.id, now()), DB.prepare("INSERT INTO family_links (parent_id, child_id, created) VALUES (?1,?2,?3)").bind(u.id, c.id, now())]); }
+    catch { await DB.prepare("DELETE FROM users WHERE id = ?1").bind(c.id).run(); return bad(F.taken, 409); }   // two parents asked for the same name in the same second
+    await asParent(); return json({ ok: true, id: c.id, login }, 200, no);
+  }
+  if (b.act === "pass") {
+    const x = await isMine(b.child), pw = String(b.password || ""); if (!x || x.made_by !== u.id) return json({ ok: false }, 403); if (pw.length < 6 || pw.length > 100) return bad(F.pw);
+    await DB.prepare("UPDATE users SET pass = ?2, pw_changed = ?3 WHERE id = ?1").bind(x.user_id, await hashPw(pw), now()).run(); return json({ ok: true });
+  }
+  if (b.act === "link") {
+    if (await limited(env, "famc:" + u.id, 10, 3600)) return bad(msg(req, "many"), 429);
+    const k = await hmac(env.SECRET, "family:" + str(b.code, 20).toUpperCase().replace(/[^A-Z0-9]/g, "")), c = /** @type {any} */ (await DB.prepare("SELECT user_id FROM family_codes WHERE hash = ?1 AND exp > ?2").bind(k, Date.now()).first());
+    if (!c) return bad(F.code, 404); if (c.user_id === u.id) return bad(F.own); if ((await count()) >= 6) return bad(F.max, 409);
+    await DB.batch([DB.prepare("INSERT INTO family_links (parent_id, child_id, created) VALUES (?1,?2,?3) ON CONFLICT DO NOTHING").bind(u.id, c.user_id, now()), DB.prepare("DELETE FROM family_codes WHERE hash = ?1").bind(k)]);
+    await asParent(); return json({ ok: true });
+  }
+  if (b.act === "unlink") {   // only links made with a code: a child without a phone or e-mail would lose its only adult
+    const x = await isMine(b.child); if (!x || x.made_by === u.id) return json({ ok: false }, 403);
+    await DB.prepare("DELETE FROM family_links WHERE parent_id = ?1 AND child_id = ?2").bind(u.id, int(b.child)).run(); return json({ ok: true });
+  }
+  return json({ ok: false }, 400);
+}
 /** key of the links in the weekly e-mail (confirm, stop, report) @param {Env} env @param {number} id @param {string} mail */
 const parentMailKey = async (env, id, mail) => (await sha256hex(await hmac(env.SECRET, `pmail:${id}:${mail}`))).slice(0, 48);
 const KUNIT = /** @type {Record<string, string>} */ ({ "k1-hallo": "Hallo! Ich bin …", "k1-familie": "Meine Familie", "k1-zahlen": "Zahlen und Farben", "k1-schule": "In der Schule", "k1-koerper": "Mein Körper", "k1-tiere": "Tiere", "k1-essen": "Essen und Trinken", "k1-kleidung": "Meine Kleidung", "k1-wetter": "Wetter und Jahreszeiten", "k1-zimmer": "Mein Zimmer", "k1-spielen": "Spielen und Hobbys", "k1-geburtstag": "Mein Geburtstag", "k2-tag": "Mein Tag", "k2-stadt": "In meiner Stadt", "k2-einkaufen": "Einkaufen", "k2-arzt": "Beim Kinderarzt", "k2-sport": "Sport und Freizeit", "k2-ferien": "Ferien und Reisen", "k2-umwelt": "Natur und Umwelt", "k2-gefuehle": "Freunde und Gefühle", "k2-berufe": "Berufe", "k2-feste": "Feste im Jahr", "k2-medien": "Computer und Medien", "k2-klassenfahrt": "Die Klassenfahrt" });
@@ -1690,7 +1774,7 @@ async function parentWeekly(env, force) {
 /** @param {Env} env @param {string} hash @param {number} [id] report by student (weekly e-mail) instead of by link */
 async function parentReport(env, hash, id) {
   const DB = env.DB; await parentTable(DB); await learnTable(DB);
-  const u = /** @type {any} */ (await (id ? DB.prepare("SELECT u.id, u.name, u.trainer_id, l.data FROM users u LEFT JOIN learn_progress l ON l.user_id = u.id WHERE u.id = ?1 AND u.status = 'active'").bind(id)
+  const u = /** @type {any} */ (await (id ? DB.prepare("SELECT u.id, u.name, u.trainer_id, l.data FROM users u LEFT JOIN learn_progress l ON l.user_id = u.id WHERE u.id = ?1 AND u.status NOT IN ('blocked','archived')").bind(id)
     : DB.prepare("SELECT u.id, u.name, u.trainer_id, l.data FROM parent_links p JOIN users u ON u.id = p.user_id LEFT JOIN learn_progress l ON l.user_id = u.id WHERE p.hash = ?1 AND u.status = 'active'").bind(hash)).first());
   if (!u) return null;
   let d = /** @type {any} */ ({}); try { d = JSON.parse(u.data || "{}"); } catch {}
@@ -2451,7 +2535,8 @@ async function studentApi(req, env, p, ctx) {
     if (exists) return json({ ok: false, error: Mfor(req, b).exists }, 409);
     const r = await DB.prepare("INSERT INTO users (created, name, phone, email, pass, lang, first_name, last_name, birth_date, birth_place, country, city) VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,?12) RETURNING id").bind(now(), name, phone, email || null, await hashPw(pw), lang(b.lang), pv.first_name || name.split(" ")[0], pv.last_name || name.split(" ").slice(1).join(" "), pv.birth_date || null, pv.birth_place || null, pv.country || null, pv.city || null).first();
     if (email) ctx.waitUntil(sendVerify(env, { id: r.id, email, email_verified: 0, first_name: pv.first_name, name, lang: lang(b.lang) }, lang(b.lang)).catch(() => {}));
-    return json({ ok: true }, 200, { "Set-Cookie": await userCookie(env, r.id) });
+    if (b.kind === "parent") await newParent(env, r.id);
+    return json({ ok: true, ...(b.kind === "parent" ? { family: "parent" } : {}) }, 200, { "Set-Cookie": await userCookie(env, r.id) });
   }
   // ----- email: confirm address, forgot / reset password -----
   if (p === "/api/auth/verify" && Mth === "GET") {
@@ -2488,9 +2573,11 @@ async function studentApi(req, env, p, ctx) {
   if (p === "/api/auth/login" && Mth === "POST") {
     if (await limited(env, "login:" + ip, 40, 900)) return json({ ok: false, error: msg(req, "many") }, 429);
     const b = await body(req, 3000), id = str(b.login, 120);
-    const u = await DB.prepare("SELECT * FROM users WHERE role = 'student' AND (phone = ?1 OR email = ?2)").bind(normPhone(id), normEmail(id)).first();
-    if (!u || !(await checkPw(String(b.password || ""), u.pass))) return json({ ok: false, error: b.lang ? Mfor(req, b).badlogin : msg(req, "badlogin") }, 403);
-    return json({ ok: true }, 200, { "Set-Cookie": await userCookie(env, u.id) });
+    let u = await DB.prepare("SELECT * FROM users WHERE role = 'student' AND (phone = ?1 OR email = ?2)").bind(normPhone(id), normEmail(id)).first();
+    if (!u || !(await checkPw(String(b.password || ""), u.pass))) u = await childLogin(env, id, String(b.password || ""));
+    if (!u) return json({ ok: false, error: b.lang ? Mfor(req, b).badlogin : msg(req, "badlogin") }, 403);
+    const fam = await familyOf(env, u.id);
+    return json({ ok: true, ...(fam && fam.kind ? { family: fam.kind } : {}) }, 200, { "Set-Cookie": await userCookie(env, u.id) });
   }
   if (p === "/api/auth/google" && Mth === "POST") {
     if (!env.GOOGLE_CLIENT_ID) return json({ ok: false }, 503);
@@ -2501,10 +2588,10 @@ async function studentApi(req, env, p, ctx) {
     const t = mockG ? (() => { try { return JSON.parse(String(b.credential).slice(5)); } catch { return {}; } })()
       : await fetch("https://oauth2.googleapis.com/tokeninfo?id_token=" + encodeURIComponent(String(b.credential || ""))).then((r) => r.json()).catch(() => ({}));
     if (t.aud !== env.GOOGLE_CLIENT_ID || !t.sub || String(t.email_verified) !== "true") return json({ ok: false, error: b.lang ? Mfor(req, b).badlogin : msg(req, "badlogin") }, 403);
-    let u = await DB.prepare("SELECT * FROM users WHERE google_sub = ?1 OR (email <> '' AND email = ?2) ORDER BY (google_sub = ?1) DESC LIMIT 1").bind(t.sub, normEmail(t.email)).first();
+    let fresh = false, u = await DB.prepare("SELECT * FROM users WHERE google_sub = ?1 OR (email <> '' AND email = ?2) ORDER BY (google_sub = ?1) DESC LIMIT 1").bind(t.sub, normEmail(t.email)).first();
     // staff accounts never sign in here (their e-mail would otherwise be linked to a student session)
     if (u && u.role !== "student" && u.role !== "preview") return json({ ok: false, error: b.lang ? Mfor(req, b).badlogin : msg(req, "badlogin") }, 403);
-    if (!u) u = await DB.prepare("INSERT INTO users (created, name, email, google_sub, lang, first_name, last_name) VALUES (?1,?2,?3,?4,?5,?6,?7) RETURNING *").bind(now(), str(t.name || t.email, 80), normEmail(t.email), t.sub, lang(b.lang), str(t.given_name, 50) || null, str(t.family_name, 50) || null).first();
+    if (!u && (fresh = true)) u = await DB.prepare("INSERT INTO users (created, name, email, google_sub, lang, first_name, last_name) VALUES (?1,?2,?3,?4,?5,?6,?7) RETURNING *").bind(now(), str(t.name || t.email, 80), normEmail(t.email), t.sub, lang(b.lang), str(t.given_name, 50) || null, str(t.family_name, 50) || null).first();
     else if (!u.google_sub) {
       // linked by e-mail to an account whose address was never confirmed: whoever typed that address may not own it.
       // Google has just proved the owner, so the old password and every session started with it end (SEC-01, pre-account takeover)
@@ -2512,7 +2599,9 @@ async function studentApi(req, env, p, ctx) {
       else await DB.prepare("UPDATE users SET google_sub = ?2 WHERE id = ?1").bind(u.id, t.sub).run();
     }
     await DB.prepare("UPDATE users SET email_verified = 1 WHERE id = ?1 AND email = ?2").bind(u.id, normEmail(t.email)).run();  // Google already verified it
-    return json({ ok: true, needPhone: !u.phone }, 200, { "Set-Cookie": await userCookie(env, u.id) });
+    if (fresh && b.kind === "parent") await newParent(env, u.id);
+    const fam = await familyOf(env, u.id);
+    return json({ ok: true, needPhone: !u.phone, ...(fam && fam.kind ? { family: fam.kind } : {}) }, 200, { "Set-Cookie": await userCookie(env, u.id) });
   }
   if (p === "/api/auth/logout") return json({ ok: true }, 200, { "Set-Cookie": "dds=; Path=/; Max-Age=0" });
   // SEC-08: end the sessions of this account on every device (a copied cookie stops working too)
@@ -2718,6 +2807,7 @@ async function studentApi(req, env, p, ctx) {
   }
   // learning area: progress follows the student to every device; the trainer sees a summary
   // the parents' report link: a random token (only its hash is stored); a new link replaces the old one, «off» ends it
+  if (p === "/api/me/family") return familyApi(env, req, u, lang(new URL(req.url).searchParams.get("lang") || u.lang));
   if (p === "/api/me/parent" && Mth === "POST") {
     if (u.role !== "student") return json({ ok: false, error: "student" }, 403);
     if (await limited(env, "parent:" + u.id, 20, 3600)) return json({ ok: false, error: msg(req, "many") }, 429);
@@ -2788,7 +2878,8 @@ async function studentApi(req, env, p, ctx) {
       const w = next.week ? int(next.week) : ((await sessWeeks(env, u.id, level, enr.start)).find((x) => x.id === next.id) || { w: 0 }).w;
       if (w && !sessionWeekOk(await courseState(env, u, level, ent), w).ok) next.link = null; }
     const aset = await arcadeSettings(env), arcade_open = u.role === "preview" || (aset.enabled && !aset.staff_only) || !!(await adminSession(env, req).catch(() => null));   // the games link of the app
-    return json({ ok: true, ent, arcade_open, reading: rdMay(rdCfg(await getSettings(env)), ent), trial: tr ? Date.parse(tr.trial_until) : null, placement: pl ? { ...pl, final: pl.review === "released" && pl.final ? JSON.parse(pl.final) : null, level: pl.review === "released" ? pl.level : null } : null, user: pub(u), enrollment: enr ? { ...enr, levels: JSON.parse(enr.levels), sessions_used: used } : null, level, points: pts, rank, certificates: certs, trainer, unread, next_session: next, exam: ex, streak: st });
+    const fam = await familyOf(env, u.id), pu = /** @type {any} */ (pub(u)); if (fam && fam.kind === "child") { pu.basics = true; pu.login = fam.login; }   // a child has no phone or e-mail: never ask for them
+    return json({ ok: true, ent, family: fam, arcade_open, reading: rdMay(rdCfg(await getSettings(env)), ent), trial: tr ? Date.parse(tr.trial_until) : null, placement: pl ? { ...pl, final: pl.review === "released" && pl.final ? JSON.parse(pl.final) : null, level: pl.review === "released" ? pl.level : null } : null, user: pu, enrollment: enr ? { ...enr, levels: JSON.parse(enr.levels), sessions_used: used } : null, level, points: pts, rank, certificates: certs, trainer, unread, next_session: next, exam: ex, streak: st });
   }
   if (p === "/api/placement" && Mth === "POST") {
     if (u.role === "preview") return json({ ok: false, error: "هذا وضع معاينة: الاختبار لا يُسجَّل ولا يذهب للمراجعة. جرّبه بحساب طالب لو تريد أن ترى النتيجة." }, 400);
@@ -3460,14 +3551,16 @@ async function staffApi(req, env, p, staff) {
   }
   if (p === "/api/admin/students") {
     if (Mth === "GET") {
-      await learnTable(DB); await adminTables(DB);
+      await learnTable(DB); await adminTables(DB); await familyTables(DB);
       const arch = new URL(req.url).searchParams.get("archived") === "1" ? " AND u.status = 'archived'" : " AND u.status <> 'archived'";
       const r = (await DB.prepare(`SELECT u.*, e.id eid, e.levels, e.current_level, e.start, e.end, e.package, e.sessions_total,
         (SELECT COALESCE(SUM(pts),0) FROM points WHERE user_id = u.id) pts, (SELECT COUNT(*) FROM submissions WHERE user_id = u.id) subs,
         (SELECT COUNT(*) FROM messages WHERE user_id = u.id AND sender = 'student' AND seen = 0) unread,
-        (SELECT summary FROM learn_progress WHERE user_id = u.id) learn,
+        (SELECT summary FROM learn_progress WHERE user_id = u.id) learn, fa.kind fam_kind, fa.login fam_login, fa.age fam_age,
+        (SELECT GROUP_CONCAT(p.name${staff.can("manage_students") ? " || ' ' || COALESCE(p.phone, p.email, '')" : ""}, ' · ') FROM family_links l JOIN users p ON p.id = l.parent_id WHERE l.child_id = u.id) fam_parents,
+        (SELECT GROUP_CONCAT(k.name, ' · ') FROM family_links l JOIN users k ON k.id = l.child_id WHERE l.parent_id = u.id) fam_children,
         (SELECT name FROM users t WHERE t.id = u.trainer_id AND t.role = 'trainer' AND t.status = 'active') trainer_name
-        FROM users u LEFT JOIN enrollments e ON e.id = (SELECT id FROM enrollments WHERE user_id = u.id ORDER BY id DESC LIMIT 1) WHERE u.role = 'student'${mineOnly}${arch} ORDER BY u.id DESC LIMIT 1000`).all()).results;
+        FROM users u LEFT JOIN enrollments e ON e.id = (SELECT id FROM enrollments WHERE user_id = u.id ORDER BY id DESC LIMIT 1) LEFT JOIN family_accounts fa ON fa.user_id = u.id WHERE u.role = 'student'${mineOnly}${arch} ORDER BY u.id DESC LIMIT 1000`).all()).results;
       const trainers = (await DB.prepare("SELECT id, name, phone, email FROM users WHERE role = 'trainer' AND status = 'active' ORDER BY name").all()).results;
       const P0 = await trainerPerms(env), tr2 = trainers.filter((t) => !(P0[t.id] || []).includes("staff_only"));
       const bsf = new Set((await bookSyncFails(env)).map((x) => x.user_id));
@@ -3565,6 +3658,7 @@ async function staffApi(req, env, p, staff) {
         const opt = ["course_progress", "course_tries", "course_override", "reading_progress", "user_vocab", "xp_events", "reports", "activity"];
         const have = new Set(((await DB.prepare(`SELECT name FROM sqlite_master WHERE type = 'table' AND name IN (${opt.map((t) => `'${t}'`).join(",")})`).all()).results || []).map((/** @type {any} */ r) => r.name));
         for (const t of opt) if (have.has(t)) del.push(DB.prepare(`DELETE FROM ${t} WHERE user_id = ?1`).bind(u.id));
+        await familyTables(DB); for (const c of ["family_accounts WHERE user_id", "family_codes WHERE user_id", "family_links WHERE parent_id", "family_links WHERE child_id"]) del.push(DB.prepare(`DELETE FROM ${c} = ?1`).bind(u.id));
         del.push(DB.prepare("DELETE FROM users WHERE id = ?1 AND role = 'student'").bind(u.id));
         await DB.batch(del);
         for (const k of receipts) { try { await env.UPLOADS.delete(k); } catch {} }
@@ -3861,13 +3955,14 @@ const pubOrder = (o, S, cfg, L) => {
   const amount = tri("المبلغ","Amount","Betrag")[L], ref = tri("رقم الطلب","Order","Bestellung")[L];
   const t = usd ? [text[L],`${ref}: ${o.id}`,...items.map((/** @type {{title:string}} */ item)=>item.title),`${amount}: ${o.total} ${unit}`].join("\n") : orderText(o,S,L);
   const app = S.apps?.phone ? { name: S.apps.name || "", phone: S.apps.phone, how: S.apps.how || "" } : null;   // receiver for transfer apps, typed in by the owner in the admin
-  return { bank, abroad: usd, unit, usd: usd ? (o.currency === "USD" ? o.total : Math.ceil(o.total / fx.rates[o.currency])) : null, apps: usd && open ? app : null, wa_ask: usd ? `https://wa.me/${shopWa(S,cfg)}?text=${encodeURIComponent([tri("أريد الدفع بتطبيق تحويل أموال (مثل Taptap Send). أرجو إرسال بيانات المستلم.","I would like to pay with a money transfer app (such as Taptap Send). Please send me the receiver's details.","Ich möchte mit einer Geldtransfer-App (z. B. Taptap Send) bezahlen. Bitte schickt mir die Empfängerdaten.")[L], `${ref}: ${o.id}`, `${amount}: ${o.total} ${unit}`].join("\n"))}` : "", id: o.id, created: o.created, items, bands: JSON.parse(o.bands || "[]"), total: o.total, currency: o.currency, method: o.method,
+  return { ...(o.child_name ? { child: o.child_name } : {}), bank, abroad: usd, unit, usd: usd ? (o.currency === "USD" ? o.total : Math.ceil(o.total / fx.rates[o.currency])) : null, apps: usd && open ? app : null, wa_ask: usd ? `https://wa.me/${shopWa(S,cfg)}?text=${encodeURIComponent([tri("أريد الدفع بتطبيق تحويل أموال (مثل Taptap Send). أرجو إرسال بيانات المستلم.","I would like to pay with a money transfer app (such as Taptap Send). Please send me the receiver's details.","Ich möchte mit einer Geldtransfer-App (z. B. Taptap Send) bezahlen. Bitte schickt mir die Empfängerdaten.")[L], `${ref}: ${o.id}`, `${amount}: ${o.total} ${unit}`].join("\n"))}` : "", id: o.id, created: o.created, items, bands: JSON.parse(o.bands || "[]"), total: o.total, currency: o.currency, method: o.method,
   status: o.status, paid_at: o.paid_at || null, decided_at: ["approved", "rejected", "info"].includes(o.status) ? o.decided_at || null : null, receipt: !!o.receipt_key, payer_ref: o.payer_ref || "", admin_note: ["rejected", "info"].includes(o.status) ? o.admin_note || "" : "", kind: o.bands === "[]" ? "package" : "books", support: `https://wa.me/${shopWa(S,cfg)}?text=${encodeURIComponent(o.id)}`, wa: `https://wa.me/${shopWa(S, cfg)}?text=${encodeURIComponent(t)}` }; };
 
 async function shopApi(req, env, p) {
   const DB = env.DB, Mth = req.method, ip = req.headers.get("CF-Connecting-IP") || "0", q = new URL(req.url).searchParams;
   await shopTables(DB);
   const S = await shopSettings(env), region = market(req, env, S.fx), u = await userSession(env, req), L = lang(q.get("lang"));
+  await familyTables(DB); const FAM = "(user_id = ?2 OR id IN (SELECT order_id FROM family_orders WHERE parent_id = ?2))";   // the orders a parent placed for a child belong to the parent too
   if (p === "/api/shop/catalog" && Mth === "GET") {
     const cfg = await getSettings(env), c = shopCatalog(S, await pdfManifest(env));
     const owned = u ? (await DB.prepare("SELECT band FROM pdf_grants WHERE user_id = ?1").bind(u.id).all()).results.map((r) => r.band) : [];
@@ -3880,7 +3975,7 @@ async function shopApi(req, env, p) {
   if (!u) return json({ ok: false, error: "login" }, 401);
   const cfg = {...await getSettings(env),transferBank:usdBank(env.USD_BANK_JSON)};
   if (p === "/api/shop/orders" && Mth === "GET") {
-    const o = (await DB.prepare("SELECT * FROM shop_orders WHERE user_id = ?1 ORDER BY created DESC LIMIT 50").bind(u.id).all()).results;
+    const o = (await DB.prepare(`SELECT o.*, CASE WHEN o.user_id <> ?1 THEN u.name END child_name FROM shop_orders o JOIN users u ON u.id = o.user_id WHERE o.user_id = ?1 OR o.id IN (SELECT order_id FROM family_orders WHERE parent_id = ?1) ORDER BY o.created DESC LIMIT 50`).bind(u.id).all()).results;
     const man = await pdfManifest(env), g = (await DB.prepare("SELECT band, created, downloads FROM pdf_grants WHERE user_id = ?1").bind(u.id).all()).results;
     return json({ ok: true, orders: o.map((x) => pubOrder(x, S, cfg, L)), books: g.map((x) => ({ ...SHOP_BAND[x.band], band: x.band, since: x.created, downloads: x.downloads, ready: !!man[x.band], pages: man[x.band]?.pages || null })).filter((x) => x.code) });
   }
@@ -3896,16 +3991,20 @@ async function shopApi(req, env, p) {
       return json({ok:false,error:tri("السعر تغيّر. حدّث الصفحة وراجع الإجمالي.","Price changed. Refresh and check the total.","Preis geändert. Bitte neu laden und Betrag prüfen.")[L]},409);
     const en = pk.ent; let levels = en.levels;
     if (en.pick) { if (!en.pick.includes(b.level)) return json({ ok: false, error: E3[1], pick: en.pick }, 400); levels = [b.level]; }
-    if (await DB.prepare("SELECT id FROM shop_orders WHERE user_id = ?1 AND bands = '[]' AND status IN ('review','info')").bind(u.id).first()) return json({ ok: false, error: E3[2] }, 409);
-    const name = str(b.name, 80) || u.name, phone = str(b.phone, 30).replace(/[^\d+]/g, "") || u.phone || "";
+    // a parent buys for a child: the order (and the subscription) belongs to the child's account, the contact is the parent
+    const kid = b.child ? /** @type {any} */ (await DB.prepare("SELECT u.id, u.name FROM family_links l JOIN users u ON u.id = l.child_id WHERE l.parent_id = ?1 AND l.child_id = ?2 AND u.status NOT IN ('blocked','archived')").bind(u.id, int(b.child)).first()) : null, forId = kid ? kid.id : u.id;
+    if (b.child && !kid) return json({ ok: false, error: "child" }, 403);
+    if (await DB.prepare("SELECT id FROM shop_orders WHERE user_id = ?1 AND bands = '[]' AND status IN ('review','info')").bind(forId).first()) return json({ ok: false, error: E3[2] }, 409);
+    const name = kid ? `${kid.name} · ${tri("ولي الأمر","parent","Eltern").ar}: ${u.name}`.slice(0, 80) : str(b.name, 80) || u.name, phone = str(b.phone, 30).replace(/[^\d+]/g, "") || u.phone || "";
     if (phone.length < 8) return json({ ok: false, error: E3[3] }, 400);
     const nm = typeof pk.name === "string" ? pk.name : (pk.name || {})[L] || (pk.name || {}).en || (pk.name || {}).ar || pk.id, dur = en.months*30+" "+tri("يوم","days","Tage")[L];
     const item = { t: "p", id: pk.id, label:nm, title: `${nm}${levels.length ? " · " + levels.join(" + ") : ""}${dur ? " · " + dur : ""}`, price: region.price(pk.price_new, pk.id), levels, months: en.months, sessions: en.sessions, trainer: en.trainer, manual: en.manual };
-    await DB.prepare("UPDATE shop_orders SET status = 'cancelled' WHERE user_id = ?1 AND bands = '[]' AND status = 'awaiting_payment'").bind(u.id).run();
-    const o = { id: orderId(), created: now(), user_id: u.id, name, phone, email: u.email || "", items: JSON.stringify([item]), bands: "[]", total: item.price, currency: region.code, method: region.labels ? "whatsapp" : b.method === "whatsapp" ? "whatsapp" : "instapay", note: str(b.note, 500) };
+    await DB.prepare("UPDATE shop_orders SET status = 'cancelled' WHERE user_id = ?1 AND bands = '[]' AND status = 'awaiting_payment'").bind(forId).run();
+    const o = { id: orderId(), created: now(), user_id: forId, name, phone, email: u.email || "", items: JSON.stringify([item]), bands: "[]", total: item.price, currency: region.code, method: region.labels ? "whatsapp" : b.method === "whatsapp" ? "whatsapp" : "instapay", note: str(b.note, 500) };
     await DB.prepare("INSERT INTO shop_orders (id, created, user_id, name, phone, email, items, bands, total, currency, method, note) VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,?12)")
       .bind(o.id, o.created, o.user_id, o.name, o.phone, o.email, o.items, o.bands, o.total, o.currency, o.method, o.note).run();
-    return json({ ok: true, order: pubOrder({ ...o, status: "awaiting_payment" }, S, cfg, L) });
+    if (kid) await DB.prepare("INSERT INTO family_orders (order_id, parent_id) VALUES (?1,?2)").bind(o.id, u.id).run();
+    return json({ ok: true, order: pubOrder({ ...o, status: "awaiting_payment", child_name: kid ? kid.name : null }, S, cfg, L) });
   }
   if (p === "/api/shop/order" && Mth === "POST") {
     if (S.active === false) return json({ ok: false, error: { ar: "المتجر متوقف مؤقتًا.", en: "The shop is paused.", de: "Der Shop ist pausiert." }[L] }, 403);
@@ -3940,12 +4039,12 @@ async function shopApi(req, env, p) {
     const b=await body(req,400);
     if (!cfg.transferBank || b.confirm!==true) return json({ok:false},400);
     // A declaration queues manual review. It never grants access or proves receipt.
-    const row=await DB.prepare("UPDATE shop_orders SET status='review',method='whatsapp',payer_ref=currency || ' • WhatsApp',paid_at=?1 WHERE id=?2 AND user_id=?3 AND currency<>'EGP' AND status IN ('awaiting_payment','info','rejected') RETURNING id").bind(now(),str(b.id,20),u.id).first();
+    const row=await DB.prepare(`UPDATE shop_orders SET status='review',method='whatsapp',payer_ref=currency || ' • WhatsApp',paid_at=?1 WHERE id=?3 AND ${FAM} AND currency<>'EGP' AND status IN ('awaiting_payment','info','rejected') RETURNING id`).bind(now(),u.id,str(b.id,20)).first();
     return json({ok:!!row},row ? 200 : 409);
   }
   if (p === "/api/shop/receipt" && Mth === "POST") {
     if (await limited(env, "sr:" + u.id, 20, 3600)) return json({ ok: false, error: msg(req, "many") }, 429);
-    const o = await DB.prepare("SELECT * FROM shop_orders WHERE id = ?1 AND user_id = ?2").bind(str(q.get("id"), 20), u.id).first();
+    const o = await DB.prepare(`SELECT * FROM shop_orders WHERE id = ?1 AND ${FAM}`).bind(str(q.get("id"), 20), u.id).first();
     if (!o || !["awaiting_payment", "review", "rejected", "info"].includes(o.status)) return json({ ok: false, error: "order" }, 404);
     const type = (req.headers.get("Content-Type") || "").split(";")[0], ext = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp", "image/heic": "heic", "application/pdf": "pdf" }[type];
     if (!ext) return json({ ok: false, error: { ar: "ارفع صورة (JPG / PNG) أو PDF.", en: "Upload a picture (JPG / PNG) or a PDF.", de: "Lade ein Bild (JPG / PNG) oder ein PDF hoch." }[L] }, 415);
@@ -3959,7 +4058,7 @@ async function shopApi(req, env, p) {
   }
   if (p === "/api/shop/cancel" && Mth === "POST") {
     const b = await body(req, 500);
-    await DB.prepare("UPDATE shop_orders SET status = 'cancelled' WHERE id = ?1 AND user_id = ?2 AND status = 'awaiting_payment'").bind(str(b.id, 20), u.id).run();
+    await DB.prepare(`UPDATE shop_orders SET status = 'cancelled' WHERE id = ?1 AND ${FAM} AND status = 'awaiting_payment'`).bind(str(b.id, 20), u.id).run();
     return json({ ok: true });
   }
   if (p === "/api/shop/pdf" && Mth === "GET") {
@@ -4659,6 +4758,8 @@ export default {
     const lvm = p.match(/^\/learn\/lv\/(common|trial|teaser|paid|A1|A2|B1|B2|C1)\/([\w-]+)\.(?:json|pdf)$/);
     if (lvm || (/^\/learn\/[\w-]+\.json$/.test(p) && p !== "/learn/voice.json") || p === "/app/videos.json" || p.startsWith("/learn/lv/")) {
       const E = env.SECRET ? await entitlements(env, req).catch(() => null) : null;
+      // a book opened from a link (books site, message): a page instead of an error text – sign in first, or the packages
+      if (lvm && !mayRead(E, lvm[1], lvm[2]) && p.endsWith(".pdf") && req.headers.get("Sec-Fetch-Mode") === "navigate") return new Response(null, { status: 302, headers: { Location: (await userSession(env, req).catch(() => null)) ? "/app/#shop" : "/account/?next=" + encodeURIComponent("/app/"), "Cache-Control": "private, no-store" } });
       if (!lvm ? !(E && E.all) : !mayRead(E, lvm[1], lvm[2])) return new Response(JSON.stringify({ ok: false, error: "subscribers only" }), { status: 403, headers: { "Content-Type": "application/json", "Cache-Control": "private, no-store" } });
       const r = await env.ASSETS.fetch(req), h = new Headers(r.headers); h.set("Cache-Control", "private, no-store");
       // mastery course: a student gets locked lessons as title cards and open ones without the answer key (courseFilter)

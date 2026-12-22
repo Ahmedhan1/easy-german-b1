@@ -98,7 +98,7 @@
   const load = async () => { const r = await api("orders"); if (r.ok) R = r; return r; };
   const timeline = (o) => { const i = stIdx(o), dates = [o.created, o.paid_at, o.status === "review" ? null : o.decided_at, o.status === "approved" ? o.decided_at : null], pct = Math.min(100, Math.max(0, (Math.min(i, 3)) / 3 * 100));
     return `<div class="tl${o.status === "cancelled" ? " off" : ""}"><div class="bar"><i style="width:${o.status === "cancelled" ? 0 : pct}%"></i></div><ol>${(o.abroad && o.status==="review"?X.tl.map((v,k)=>k===1?U.tl:v):X.tl).map((t, j) => `<li class="${j < i ? "done" : j === i && o.status !== "cancelled" ? "on" : ""}${j === i && ["info", "rejected"].includes(o.status) ? " warn" : ""}"><span class="dot">${j < i ? "✓" : j + 1}</span><b>${esc(t)}</b><small>${esc(tm(dates[j]) || "")}</small></li>`).join("")}</ol></div>`; };
-  const downloads = (o) => o.status !== "approved" ? "" : o.kind === "package" ? `<a class="btn gold" href="/app/">${esc(X.openApp)} →</a>`
+  const downloads = (o) => o.status !== "approved" ? "" : o.kind === "package" ? `<a class="btn gold" href="${o.child ? "/parent/" : "/app/"}">${esc(X.openApp)} →</a>`
     : `<div class="dls">${(R.books || []).filter((b) => (o.bands || []).includes(b.band)).map((b) => `<div class="dl"><img src="${cover(b.band)}" alt=""><div><b class="ltr">${esc(b.code)}</b><div class="small muted">${esc(b.title)}</div></div>${b.ready ? `<a class="btn gold sm" href="/api/shop/pdf?band=${b.band}&lang=${lang}" download>${icon("download")} ${esc(X.dl)}</a>` : `<span class="soon">…</span>`}</div>`).join("")}</div>`;
   const abroadBox = o => {
     const b = o.bank, pending = o.status === "review", a = o.apps;
