@@ -2,7 +2,7 @@
 (() => {
   const lang = document.documentElement.lang;
   const labels = {
-    ar: ["اسمع الجملة", "وقف الصوت", "الجملة التالية", "الصوت مش متاح دلوقتي"],
+    ar: ["اسمع الجملة", "وقف الصوت", "الجملة التالية", "الصوت غير متاح الآن"],
     de: ["Satz anhören", "Audio stoppen", "Nächster Satz", "Audio nicht verfügbar"],
     en: ["Listen to the sentence", "Stop audio", "Next sentence", "Audio unavailable"]
   }[lang] || [];

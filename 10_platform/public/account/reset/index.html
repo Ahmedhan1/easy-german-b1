@@ -9,7 +9,7 @@
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-96x96.png" type="image/png" sizes="96x96">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="/assets/fonts/main.css?v=38d8c3efeb">
-<script src="/assets/i18n.js?v=1bb314ee07"></script><link rel="stylesheet" href="/assets/site.css?v=05ca295ec2">
+<script src="/assets/i18n.js?v=0e6d4ace43"></script><link rel="stylesheet" href="/assets/site.css?v=85d2dbccb1">
 <style>.rs{max-width:440px;margin:0 auto;padding:60px 18px 90px}.rs .card{display:grid;gap:4px}</style>
 <link rel="stylesheet" href="/assets/ds.css?v=3cc9cca892">
 </head>
@@ -32,7 +32,7 @@
 (async () => {
   const { $, post, lang } = DD;
   const X = {
-    ar: { h: "اختار باسورد جديد", p: "8 حروف على الأقل. بعد ما تحفظه هتدخل حسابك على طول، وأي جهاز تاني كان داخل بيه هيطلع.", l1: "الباسورد الجديد", l2: "اكتبه تاني", b: "احفظ الباسورد", back: "رجوع لتسجيل الدخول", diff: "الباسوردين مش زي بعض.", short: "الباسورد لازم يبقى 8 حروف على الأقل.", exp: "اللينك ده انتهى أو استُخدم قبل كده. اطلب لينك جديد من «نسيت الباسورد؟».", ok: "اتغيّر الباسورد ✓ بندخّلك حسابك…", none: "اللينك ناقص. افتحه من الإيميل تاني أو اطلب لينك جديد." },
+    ar: { h: "اختار باسورد جديد", p: "8 حروف على الأقل. بعد ما تحفظه هتدخل حسابك على طول، وأي جهاز تاني كان داخل بيه هيطلع.", l1: "الباسورد الجديد", l2: "اكتبه تاني", b: "احفظ الباسورد", back: "رجوع لتسجيل الدخول", diff: "كلمتا المرور غير متطابقتين.", short: "الباسورد لازم يبقى 8 حروف على الأقل.", exp: "انتهت صلاحية هذا الرابط أو استُخدم من قبل. اطلب رابطًا جديدًا من «نسيت الباسورد؟».", ok: "اتغيّر الباسورد ✓ بندخّلك حسابك…", none: "اللينك ناقص. افتحه من الإيميل تاني أو اطلب لينك جديد." },
     en: { h: "Choose a new password", p: "At least 8 characters. After saving you are logged in, and any other device using your account is logged out.", l1: "New password", l2: "Repeat it", b: "Save password", back: "Back to log in", diff: "The passwords don't match.", short: "The password needs at least 8 characters.", exp: "This link has expired or was already used. Ask for a new one under “Forgot your password?”.", ok: "Password changed ✓ Logging you in…", none: "The link is incomplete. Open it from the email again or ask for a new one." },
     de: { h: "Neues Passwort wählen", p: "Mindestens 8 Zeichen. Danach bist du eingeloggt, und andere Geräte mit deinem Konto werden abgemeldet.", l1: "Neues Passwort", l2: "Wiederholen", b: "Passwort speichern", back: "Zurück zum Login", diff: "Die Passwörter stimmen nicht überein.", short: "Das Passwort braucht mindestens 8 Zeichen.", exp: "Dieser Link ist abgelaufen oder wurde schon benutzt. Fordere unter „Passwort vergessen?“ einen neuen an.", ok: "Passwort geändert ✓ Du wirst eingeloggt…", none: "Der Link ist unvollständig. Öffne ihn erneut aus der E-Mail oder fordere einen neuen an." },
   }[lang];

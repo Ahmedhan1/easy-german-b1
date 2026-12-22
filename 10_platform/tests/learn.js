@@ -76,7 +76,7 @@ const DS = (() => { const w = {}; new Function('window', 'document', 'Audio', 'f
     ok(lg + ': reading questions are checked', /\d/.test(await p.$eval('.qres', (e) => e.textContent)) && (await p.$$('.qz .o.ok')).length === qs.length);
     ok(lg + ': reading page fits the screen', (await over()) <= 1);
     // progress is on the server (another device sees it)
-    await p.waitForTimeout(1800);
+    await p.evaluate(() => dispatchEvent(new Event('pagehide'))); await p.waitForTimeout(1800);
     const srv = await p.evaluate(() => fetch('/api/me/learn').then((r) => r.json()));
     ok(lg + ': progress saved on the server', srv.ok && Object.keys(srv.data.read || {}).length >= 1 && Object.values(srv.data.words || {}).some(Boolean), JSON.stringify(srv).slice(0, 90));
     // dictation of this text
@@ -201,7 +201,7 @@ const DS = (() => { const w = {}; new Function('window', 'document', 'Audio', 'f
     ok('beruf: no overflow at 360 px', await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
     await p.click('[data-lgo*="b-pf-aufnahme"]'); await p.waitForSelector('.qz');
     for (const q of await p.$$('.qz')) { const a = await q.getAttribute('data-a'); await (await q.$(`.o[data-k="${a}"]`)).click(); }
-    await p.click('[data-qcheck]'); await p.waitForTimeout(1800);
+    await p.click('[data-qcheck]'); await p.evaluate(() => dispatchEvent(new Event('pagehide'))); await p.waitForTimeout(1800);
     const srv = await p.evaluate(() => fetch('/api/me/learn').then((r) => r.json()));
     ok('beruf: dialogue score saved on the server', JSON.stringify(srv).includes('b-pf-aufnahme'), JSON.stringify(srv).slice(0, 160));
     await p.goBack(); await p.waitForSelector('[data-lgo*="b-pf-bericht"]'); await p.click('[data-lgo*="b-pf-bericht"]'); await p.waitForSelector('#btA');
