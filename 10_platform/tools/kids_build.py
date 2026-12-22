@@ -29,6 +29,8 @@ def parse():
         code = lambda x: "e/" + "-".join(f"{ord(ch):x}" for ch in x if ch != "\ufe0f")   # 3D pictures: Fluent Emoji by Microsoft (MIT)
         have = lambda f: os.path.exists(os.path.join(IMG, f + ".webp"))
         if have(u["id"]): u["img"] = f"/learn/img/kids/{u['id']}.webp"
+        c3 = [f"/learn/img/kids/{u['id']}-c{i}.webp" for i in (1, 2, 3) if have(f"{u['id']}-c{i}")]
+        if len(c3) == 3: u["c"] = c3   # the story as three panels: lines 1-2, 3-4, the rest
         for i, s in enumerate(u["s"], 1): s.append(f"/learn/img/kids/{u['id']}-s{i}.webp" if have(f"{u['id']}-s{i}") else "")   # -> [de, ar, en, img]
         for w in u["w"]:
             c = w.pop(0); w.append(f"/learn/img/kids/{u['id']}-{c}.webp" if have(f"{u['id']}-{c}") else f"/learn/img/kids/{code(w[3])}.webp" if have(code(w[3])) else "")   # -> [de, ar, en, emoji, img]

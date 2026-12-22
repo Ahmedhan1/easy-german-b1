@@ -17,9 +17,10 @@ AB = "abcdefg"
 ff = lambda n, w, f, s="normal": f"@font-face{{font-family:'{n}';font-weight:{w};font-style:{s};src:url('{(FT / f).as_uri()}')}}"
 ic = lambda n: f'<img class="ic" src="{(IC / (n + ".svg")).as_uri()}">'
 TMP = Path(tempfile.mkdtemp())
+PIC = Path(__file__).resolve().parents[1] / "content" / "pics" / "c1-book"   # the owner's pictures, only in the books
 def img(p):   # JPEG copies: Chromium stores WebP pictures uncompressed in a PDF
     o = TMP / (p.replace("/", "_") + ".jpg")
-    if not o.exists(): i = Image.open(PUB / "learn" / "img" / p).convert("RGB"); i.thumbnail((1200, 1200)); i.save(o, quality=82)
+    if not o.exists(): i = Image.open(PIC / p[2:] if p.startswith("b/") else PUB / "learn" / "img" / p).convert("RGB"); i.thumbnail((1200, 1200)); i.save(o, quality=82)
     return o.as_uri()
 AR = {"der": "der", "die": "die", "das": "das"}
 CSS = ff("Bowl", 400, "BowlbyOneSC-Regular.ttf") + ff("Osw", 500, "Oswald-Medium.ttf") + ff("Osw", 700, "Oswald-Bold.ttf") + "".join(ff("Src", w, f"SourceSans3-{n}.ttf") for w, n in ((400, "Regular"), (600, "SemiBold"), (700, "Bold"))) + ff("Src", 400, "SourceSans3-Italic.ttf", "italic") + """
@@ -55,7 +56,7 @@ table{border-collapse:collapse;width:100%;font-size:9.8pt;margin:1mm 0 3mm}th{ba
 .ms{background:var(--d);color:#fff;border-radius:3mm;padding:5mm 6mm;break-inside:avoid}.ms h3{font:400 15pt Bowl;color:#fff;margin:0 0 2mm}.ms h4{font:700 8pt Osw;color:var(--a);letter-spacing:.4mm;margin:3mm 0 1mm}.ms .c2{display:grid;grid-template-columns:1fr 1fr;gap:6mm}.ms .ch span{background:#ffffff1c;border-color:#ffffff55}
 .c2{display:grid;grid-template-columns:1fr 1fr;gap:9mm}.memo{border:.6mm dashed var(--p);border-radius:3mm;padding:3mm 4mm;break-inside:avoid}
 .cv{break-after:page;height:297mm;background:#fff;position:relative;overflow:hidden}.cv .tp{padding:15mm 16mm 0}.cv h1{font:400 47pt/1 Bowl;color:var(--p);margin:0}.cv h1 em{font-style:normal;color:var(--d)}.cv .st{font:700 11pt Osw;letter-spacing:1.4mm;border:solid var(--d);border-width:.5mm 0;padding:2mm 0;margin:5mm 0;text-align:center}
-.cv .gd{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm}.cv .gd div{height:43mm;background-size:cover;background-position:center;border:1.2mm solid var(--p);border-radius:3mm;position:relative}.cv .gd span{position:absolute;left:0;right:0;bottom:0;background:#0B2E3AE8;color:#fff;font:500 8pt/1.25 Osw;padding:1.4mm 2mm;border-radius:0 0 1.6mm 1.6mm}
+.cv .cp{height:122mm;background-size:cover;background-position:center 40%;border-radius:3mm}.cv .gd{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm}.cv .gd div{height:43mm;background-size:cover;background-position:center;border:1.2mm solid var(--p);border-radius:3mm;position:relative}.cv .gd span{position:absolute;left:0;right:0;bottom:0;background:#0B2E3AE8;color:#fff;font:500 8pt/1.25 Osw;padding:1.4mm 2mm;border-radius:0 0 1.6mm 1.6mm}
 .cv .bt{position:absolute;bottom:0;left:0;right:0;height:112mm;background:var(--d);color:#fff;padding:13mm 16mm}.cv .bt b{background:#fff;color:var(--d);border-radius:1.5mm;padding:1.4mm 4mm;font:700 13pt Osw}.cv .bt h2{border:0;color:#fff;font-size:26pt;margin:7mm 0 2mm;padding:0}.cv .bt img{position:absolute;right:16mm;bottom:11mm;height:12mm}
 .tc{break-inside:avoid;margin-bottom:3.6mm;border-bottom:.3mm solid var(--l);display:grid;grid-template-columns:1fr 24mm;gap:0 5mm;padding-bottom:2mm}.tc>a{grid-column:1/3;background:var(--p);color:#fff;font:700 11pt Osw;padding:1.2mm 3mm;display:flex;gap:4mm}.tc>a span:last-child{margin-left:auto}.tc dl{margin:1.4mm 0 0;display:grid;grid-template-columns:25mm 1fr;font-size:9pt;line-height:1.35}.tc dt{font-weight:700}.tc dd{margin:0}.tc i{width:22mm;height:22mm;border-radius:50%;background-size:cover;background-position:center;margin-top:1.6mm;border:.6mm solid var(--p)}
 .big{font:400 26pt Bowl;color:var(--d);border-bottom:1mm solid var(--p);margin:0 0 6mm;padding-bottom:2mm;break-before:page}.wl{columns:3;column-gap:6mm;font-size:8.6pt;line-height:1.35}.wl div{break-inside:avoid;margin-bottom:1.2mm}.wl h4{font:400 13pt Bowl;color:var(--p);margin:2mm 0 1mm;break-after:avoid}.sm{font-size:9.3pt}.sm p{margin:0 0 1mm}
@@ -94,6 +95,7 @@ POS = r"(Adjektiv|Adverb|Verb|Partizip|Präposition|Konjunktion|Pronomen|Partike
 def book(vol):
     T, G, H, W, S = J("reading")["texts"], J("grammar")["topics"], J("listening")["items"], J("writing")["tasks"], J("speaking")["units"]
     LEX = json.loads((LV / "common" / "reading.json").read_text(encoding="utf-8"))["lex"]; X = extra()
+    T, H = T[:12], H[:12]   # later texts and recordings are extra practice in the app
     assert len(T) == len(G) == len(H) == len(W) == len(S) == 12 and all(t["id"] in X for t in T)
     test = J("exams")["tests"]["C1"][vol - 1]; ch = range(1, 7) if vol == 1 else range(7, 13)
     B, KEY, words, pages, toc = [], [], {}, [], []
@@ -107,7 +109,7 @@ def book(vol):
             return f'<div class="ue"><h3 class="k"><u>{num[0]}</u>{title}<span class="tag">{kind}</span></h3><p style="margin-left:10mm;break-after:avoid"><b>{de}</b> <i style="color:#6b6b6b">{en}</i></p>{inner}</div>'
         def mc(i, q, o): inline = sum(map(len, o)) < 95; return f'<div class="q">{i}. {e(q)}<div class="{"op3" if inline else "op3 v"}"{"" if inline else " style=display:block"}>' + "".join(f"<span{'' if inline else ' style=display:block'}><b>{AB[j]}</b> {e(y)}</span>" for j, y in enumerate(o)) + "</div></div>"
         pages.append(f'@page c{n}{{@top-left{{content:"KAPITEL {n} · {t["title"].upper()}";font:500 7.5pt Osw;letter-spacing:.3mm;color:#0F5C6E}}@top-right{{content:"C1.{vol}";font:700 9pt Osw;color:#0F5C6E}}@bottom-center{{content:"DABEI DEUTSCH · C1.{vol}";font:500 6.6pt Osw;color:#6b6b6b;letter-spacing:.3mm}}@bottom-right{{content:counter(page);font:700 10pt Osw;color:#0F5C6E}}@right-middle{{content:"{n}";background:#0B2E3A;color:#fff;font:700 11pt/12mm Osw;height:12mm;width:9mm;text-align:center;margin-left:8mm}}}}')
-        im = img(t["img"]) if t.get("img") else ""; lim, sim, wim = (img(p) for p in PICS[n])
+        im = img(t["img"]) if t.get("img") else ""; lim, sim, wim = img(f"gen/{h['id']}.webp"), img(f"b/b-{t['id']}-1.webp"), img(f"b/b-{t['id']}-2.webp")
         voc = []
         for k in t["voc"]:
             v = LEX[k]; a, f = v[0], v[1]
@@ -184,7 +186,7 @@ def book(vol):
     app += f'<h1 class="big" id="wort">Wortliste</h1><p>{len(words)} Wörter · die Zahl nennt das Kapitel.</p><div class="wl">{ab}</div>'
     app += '<h1 class="big" id="hinw">Hinweise</h1><p><b>So arbeiten Sie mit dem Buch.</b> Planen Sie pro Kapitel eine bis zwei Wochen: Tag 1 Lesen, Tag 2 Wortschatz, Tag 3 Grammatik, Tag 4 Hören, Tag 5 Sprechen, Tag 6 Schreiben, Tag 7 „Auf einen Blick“ und Wiederholung. Den Text aus Teil F geben Sie in der App ab und erhalten eine Korrektur.</p><p>Die Aufgaben orientieren sich am Aufbau der Prüfungen Goethe-Zertifikat C1 und telc C1. Es sind eigene Übungen, keine Originalprüfungen; dabei Deutsch ist unabhängig von den Prüfungsanbietern.</p><p>Texte, Dialoge und Aufgaben: dabei Deutsch. Illustrationen: dabei Deutsch.</p><p class="ar">خصّص لكل وحدة أسبوعًا أو أسبوعين، وسلّم نص الكتابة داخل المنصة لتحصل على التصحيح. التمارين من إعداد dabei Deutsch على غرار بنية امتحانات C1، وليست امتحانات أصلية.</p>'
     extra_toc = "".join(f'<div class="tc" style="margin-bottom:1.5mm;padding:0;border:0"><a style="background:var(--t);color:var(--d)" href="#{a}"><span>{b}</span><span>§{a}§</span></a></div>' for a, b in (("test", "Übungstest"), ("loes", "Lösungen"), ("hoer", "Hörtexte"), ("must", "Mustertexte zum Schreiben"), ("mudi", "Musterdialoge zum Sprechen"), ("wort", "Alphabetische Wortliste"), ("hinw", "Hinweise")))
-    cov = f'<section class="cv"><div class="tp"><h1><em>dabei</em> Deutsch C1</h1><div class="st">KURS- &amp; ÜBUNGSBUCH</div><div class="gd">' + "".join(f'<div style="background-image:url({img(T[i - 1]["img"])})"><span>{e(T[i - 1]["title"])}</span></div>' for i in ch) + f'</div></div><div class="bt"><b>C1 · C1.{vol}</b><h2>{TIT[vol]}</h2><p style="font-size:12pt">Band {vol} · Kapitel {ch[0]}–{ch[-1]}<br>Lesen, Wortschatz, Grammatik, Hören, Sprechen, Schreiben<br>Mit Lösungen, Hörtexten, Mustertexten, Übungstest und Wortliste</p><p class="ar" style="text-align:left;font-size:12pt">كتاب المستوى C1، الجزء {"الأول" if vol == 1 else "الثاني"}: شرح بالعربية والإنجليزية مع كل الحلول</p><img src="{(PUB / "assets" / "logo-dark.svg").as_uri()}"></div></section>'
+    cov = f'<section class="cv"><div class="tp"><h1><em>dabei</em> Deutsch C1</h1><div class="st">KURS- &amp; ÜBUNGSBUCH</div><div class="cp" style="background-image:url({img(f'b/b-c1-cover{vol}.webp')})"></div></div><div class="bt"><b>C1 · C1.{vol}</b><h2>{TIT[vol]}</h2><p style="font-size:12pt">Band {vol} · Kapitel {ch[0]}–{ch[-1]}<br>Lesen, Wortschatz, Grammatik, Hören, Sprechen, Schreiben<br>Mit Lösungen, Hörtexten, Mustertexten, Übungstest und Wortliste</p><p class="ar" style="text-align:left;font-size:12pt">كتاب المستوى C1، الجزء {"الأول" if vol == 1 else "الثاني"}: شرح بالعربية والإنجليزية مع كل الحلول</p><img src="{(PUB / "assets" / "logo-dark.svg").as_uri()}"></div></section>'
     body = cov + '<h1 class="big" style="break-before:auto">Inhalt</h1>' + "".join(toc) + extra_toc + "".join(B) + app
     css = CSS + "@page:first{margin:0}.op{page:op}@page op{margin:0;@top-left{content:none}@bottom-right{content:none}}@page{@bottom-right{content:counter(page);font:700 10pt Osw;color:#0F5C6E}}" + "".join(pages)
     out = LV / "C1" / f"book-c1-{vol}.pdf"; nums = {}
@@ -201,12 +203,5 @@ def TQ(q):   # one item of the practice test: {q,o,a} or [q,o,a]
 
 
 TIT = {1: "Arbeit, Stadt &amp; Gesellschaft", 2: "Umwelt, Gesundheit &amp; Bildung"}
-PICS = {  # listening, speaking and writing picture of each chapter
-    1: ("gen/l-c1-gedaechtnis.webp", "gen/s-b2-vortrag.webp", "gen/b-it-standup.webp"), 2: ("gen/l-c1-viertagewoche.webp", "gen/s-b2-diskussion.webp", "gen/b2-feedback.webp"),
-    3: ("gen/l-c1-stadtbaeume.webp", "gen/b2-energiewende.webp", "gen/l-b2-diskussion-auto.webp"), 4: ("gen/l-c1-nachrichten.webp", "gen/s-b2-zusammenfassen.webp", "gen/b2-dialekte.webp"),
-    5: ("gen/l-c1-gruenderin.webp", "gen/s-b2-verhandlung.webp", "gen/s-b2-beschwerde.webp"), 6: ("gen/l-c1-studienberatung.webp", "gen/l-b2-mitarbeitergespraech.webp", "gen/h-b2-ehrenamt.webp"),
-    7: ("gen/l-c1-mikroplastik.webp", "gen/s-b2-stellungnahme.webp", "gen/b1-bewerbung.webp"), 8: ("gen/l-c1-reklamation.webp", "gen/b-bw-gespraech.webp", "gen/l-b2-betriebsrat.webp"),
-    9: ("gen/l-c1-pflegekraft.webp", "gen/l-b2-verhandlung.webp", "gen/l-b1-werkstatt.webp"), 10: ("gen/l-c1-handyverbot.webp", "gen/l-a1-amt.webp", "gen/l-a1-bus.webp"),
-    11: ("gen/l-c1-sprachwandel.webp", "gen/b1-konflikt.webp", "gen/l-b2-arztgespraech.webp"), 12: ("gen/l-c1-umfrage-wohnen.webp", "gen/bf-it.webp", "gen/l-b2-vorlesung.webp")}
 if __name__ == "__main__":
     for v in map(int, sys.argv[1:] or ["1", "2"]): book(v)

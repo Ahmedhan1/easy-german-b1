@@ -43,7 +43,7 @@ h1{font-size:27pt;line-height:1.2}h2{font-size:16pt;margin:0 0 2mm;color:var(--c
 .w{display:grid;grid-template-columns:repeat(4,1fr);gap:4mm;margin-bottom:6mm}.w div{border:.6mm solid var(--c);border-radius:5mm;text-align:center;padding:3mm 2mm;line-height:1.35}.w i{font-style:normal;font-size:33pt;display:block;line-height:1.25}.w b{font-size:12pt;display:block}.w small{font-size:10pt}
 .box{border:.5mm solid #D5DDE9;border-radius:5mm;padding:4mm 5mm;margin-bottom:5mm}.box.f{background:#FFF8EA;border-color:#F2D9A8}
 .s{display:flex;justify-content:space-between;gap:6mm;border-bottom:.3mm dashed #CBD5E3;padding:1.6mm 0}.s:last-child{border:0}
-.dl{display:flex;gap:4mm;margin:2.2mm 0;align-items:flex-start}.dl em{flex:none;width:10mm;height:10mm;border-radius:50%;background:var(--c);font-style:normal;font-weight:600;text-align:center;line-height:10mm}.dl.B{flex-direction:row-reverse;text-align:right}.dl p{background:#F1F5FB;border-radius:4mm;padding:2mm 4mm}.dl small{display:block;color:#44506a;font-size:10pt}
+.cm{display:grid;grid-template-columns:88mm 1fr;gap:5mm;align-items:center;margin:0 0 5mm;break-inside:avoid}.cm i{height:66mm;border-radius:4mm;background-size:cover;background-position:center;border:1mm solid var(--c)}.cm .dl{margin:2mm 0}.rt{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;margin-bottom:5mm}.rt i{display:block;height:43mm;border-radius:3mm;background-size:cover;background-position:center}.rt u{display:block;width:12mm;height:12mm;margin:-6mm auto 0;background:#fff;border:.8mm solid var(--c);border-radius:50%;position:relative}.dl{display:flex;gap:4mm;margin:2.2mm 0;align-items:flex-start}.dl em{flex:none;width:10mm;height:10mm;border-radius:50%;background:var(--c);font-style:normal;font-weight:600;text-align:center;line-height:10mm}.dl.B{flex-direction:row-reverse;text-align:right}.dl p{background:#F1F5FB;border-radius:4mm;padding:2mm 4mm}.dl small{display:block;color:#44506a;font-size:10pt}
 .m{display:grid;grid-template-columns:1fr 1fr;gap:3mm 40mm}.m div{display:flex;align-items:center;gap:4mm;border:.4mm solid #CBD5E3;border-radius:4mm;padding:1mm 4mm;min-height:13.5mm}.m div:nth-child(odd){justify-content:space-between;font-size:23pt;line-height:1.2}.m u{width:3mm;height:3mm;border-radius:50%;background:var(--c);display:inline-block}
 .tr{display:grid;grid-template-columns:1fr 1fr;gap:3mm 8mm}.tr div{border-bottom:.4mm solid #9AA8BC;font-size:20pt;color:#B3BECD;letter-spacing:.5mm;padding-bottom:0;line-height:1.4;white-space:nowrap}.tr .bl{color:transparent}
 .ws{border-collapse:collapse;margin:0 auto}.ws td{width:12mm;height:10.4mm;text-align:center;border:.3mm solid #CBD5E3;font-size:14pt;font-weight:500}
@@ -99,7 +99,7 @@ def de_texts():   # content/learn/kids_de.txt: riddles, German rule and mission,
 def kids(lv, ed="ar"):
     """ed: ar = German with Arabic, en = German with English, de = German only"""
     N = {"ar": 1, "en": 2, "de": 0}[ed]; X = de_texts()
-    css = KCSS + (".dl{margin:1.2mm 0;font-size:11.4pt;line-height:1.4}.dl p{padding:1.3mm 4mm}.box{padding:3mm 5mm;margin-bottom:3.5mm}.q{margin:1mm 0 2.4mm}.q span{margin-top:.6mm}.draw{height:62mm}" if lv == "A2" else "")
+    css = KCSS + (".dl{margin:1.2mm 0;font-size:11.4pt;line-height:1.4}.dl p{padding:1.3mm 4mm}.box{padding:3mm 5mm;margin-bottom:3.5mm}.q{margin:1mm 0 2.4mm}.q span{margin-top:.6mm}.draw{height:62mm}.big{height:74mm}.pp i{height:58mm}.cm i{height:62mm}" if lv == "A2" else "")
     def tr(ar, en, de="", tag="span", st=""):   # one helper text in the language of the edition
         t = {"ar": ar, "en": en, "de": de}[ed]
         return f'<{tag}{" class=ar" if ed == "ar" else ""}{f" style={chr(34)}{st}{chr(34)}" if st else ""}>{t}</{tag}>' if t else ""
@@ -115,7 +115,16 @@ def kids(lv, ed="ar"):
         hs = all(len(s) > 3 and s[3] for s in u["s"])   # a drawn scene for every sentence, otherwise the child draws the four pictures
         page(c, (f'<h2>Sätze mit Bildern {tr("انظر واقرأ ثم اكتب الجملة", "Look, read, then write the sentence", "Schau, lies und schreib den Satz")}</h2>' if hs else f'<h2>Sätze: Mal ein Bild dazu! {tr("اقرأ الجملة وارسم صورتها ثم اكتبها", "Read, draw a picture, write it", "Lies, male und schreib")}</h2>') + '<div class="pp">' + "".join(f'<div>{f"<i style={chr(34)}{bg(s[3])}{chr(34)}></i>" if hs else "<i class=my></i>"}<p>{e(s[0])}{of(s, "small")}</p><div class="ln"></div></div>' for s in u["s"]) + "</div>"
             + f'<h2>Sprich! {tr("غطِّ الجمل وقلها من الذاكرة", "Cover the sentences and say them", "Deck die Sätze zu und erzähl")}</h2><div class="box f">{" · ".join("<b>" + e(w[0]) + "</b>" for w in W)}</div>')
-        page(c, f'<h2>Geschichte {tr("القصة: اسمعها ثم مثّلها مع شخص من العائلة", "Listen, then act it out with your family", "Hör zu und spielt die Geschichte zu Hause")}</h2><div class="box">' + "".join(f'<div class="dl {"B" if d[0] == "B" else ""}"><em>{e(d[0])}</em><p>{e(d[1])}{tr(e(d[2]), e(d[3]), "", "small", "text-align:inherit")}</p></div>' for d in u["d"]) + "</div>"
+        dl = lambda ds: "".join(f'<div class="dl {"B" if d[0] == "B" else ""}"><em>{e(d[0])}</em><p>{e(d[1])}{tr(e(d[2]), e(d[3]), "", "small", "text-align:inherit")}</p></div>' for d in ds)
+        gh = f'<h2>Geschichte {tr("القصة: اسمعها ثم مثّلها مع شخص من العائلة", "Listen, then act it out with your family", "Hör zu und spielt die Geschichte zu Hause")}</h2>'
+        if u.get("c"):   # the story as a comic page; the next page retells it
+            page(c, gh + "".join(f'<div class="cm"><i style="{bg(x)}"></i><div>{dl(u["d"][2 * j:2 * j + 2 if j < 2 else None])}</div></div>' for j, x in enumerate(u["c"])))
+            sh = rnd.sample(range(3), 3)
+            while sh == [0, 1, 2]: sh = rnd.sample(range(3), 3)
+            gh = f'<h2>Erzähl die Geschichte! {tr("رتّب الصور 1–2–3 واحكِ القصة", "Number the pictures 1–2–3 and tell the story", "Welches Bild ist 1, 2, 3?")}</h2><div class="rt">' + "".join(f'<div><i style="{bg(u["c"][j])}"></i><u></u></div>' for j in sh) + "</div>"
+            k.append("Bilder: " + " – ".join(str(j + 1) for j in sh))
+        else: gh += f'<div class="box">{dl(u["d"])}</div>'
+        page(c, gh
             + f'<h2>Die leichte Regel {tr("القاعدة السهلة", "The easy rule", "Merk dir das")}</h2>{tr(e(u["g"]["ar"]), e(u["g"]["en"]), e(D["G"]), "div").replace("class=ar", "class=" + chr(34) + "box f ar" + chr(34)) if ed == "ar" else "<div class=" + chr(34) + "box f" + chr(34) + ">" + e(u["g"]["en"] if ed == "en" else D["G"]) + "</div>"}'
             + f'<h2>Was ist richtig? {tr("اختر الإجابة الصحيحة", "Choose the right answer", "Kreuze an")}</h2>' + "".join((lambda o: f'<div class="q"><b>{n + 1}. {e(q[0])}</b><br>' + "".join(f"<span>{e(x)}</span>" for x in o) + "</div>")(rnd.sample(q[1:], len(q) - 1)) for n, q in enumerate(u["q"])))
         k.append("Was ist richtig? " + " · ".join(f"{n + 1} {e(q[1])}" for n, q in enumerate(u["q"])))
