@@ -32,12 +32,13 @@ body{margin:0;font:400 10.4pt/1.55 Plex,'Noto Color Emoji',sans-serif;color:#223
 .cv .lg{position:absolute;top:13mm;inset-inline-start:14mm;background:#fff;border-radius:5mm;padding:3mm 5mm;height:20mm}.cv .lg img{height:14mm;display:block}.cv .tx{position:absolute;bottom:20mm;left:16mm;right:16mm}
 .cv .bd{display:inline-block;background:#F2B705;color:#1E2A44;font-weight:700;border-radius:99px;padding:1mm 5mm;font-size:11pt}.cv h1{font-size:33pt;line-height:1.22;margin:5mm 0 2mm;font-weight:700}.cv .s{font-size:13.5pt;opacity:.94}.cv .l2{color:#C9D3E6}
 .fa{display:grid;grid-template-columns:repeat(4,1fr);gap:4mm;margin-top:7mm}.fa div{border:.4mm solid #4B5B7E;border-radius:4mm;padding:2.5mm 3mm}.fa b{display:block;font-size:17pt;color:#F2B705;line-height:1.25}.fa .l2{text-align:start}.cv .ft{position:absolute;bottom:9mm;left:16mm;right:16mm;font-size:9.5pt;color:#B9C4DA}
-[dir=rtl] b::after,[dir=rtl] bdi::after,[dir=rtl] a::after{content:"\\200f"}table{break-inside:avoid}h2,h3{break-inside:avoid;break-after:avoid}h2{font-size:19pt;line-height:1.3;margin:9mm 0 4mm;color:#1E2A44;break-after:avoid;border-inline-start:2mm solid #F2B705;padding-inline-start:4mm}h2.br{break-before:page;margin-top:0}h3{font-size:13pt;margin:6mm 0 2mm;color:#1E2A44;break-after:avoid}p{margin:0 0 3mm}
+[dir=rtl] b::after,[dir=rtl] bdi::after,[dir=rtl] a::after{content:"\\200f"}table{break-inside:avoid}table.lg{break-inside:auto}tr{break-inside:avoid}h2,h3{break-inside:avoid;break-after:avoid}h2{font-size:19pt;line-height:1.3;margin:9mm 0 4mm;color:#1E2A44;break-after:avoid;border-inline-start:2mm solid #F2B705;padding-inline-start:4mm}h2.br{break-before:page;margin-top:0}h3{font-size:13pt;margin:6mm 0 2mm;color:#1E2A44;break-after:avoid}p{margin:0 0 3mm}
 ul{margin:0 0 4mm;padding-inline-start:6mm}li{margin:1mm 0}li::marker{color:#D9A300}
 table{border-collapse:separate;border-spacing:0;width:100%;margin:0 0 5mm;font-size:9.6pt;line-height:1.45}th{background:#1E2A44;color:#fff;text-align:start;padding:2mm 2.6mm;font-weight:600}th .l2{color:#C9D3E6}td{padding:1.8mm 2.6mm;border-bottom:.25mm solid #D9E0EB;vertical-align:top}tr{break-inside:avoid}tr:nth-child(even) td{background:#F7F9FC}
 .nt{background:#FFF8E1;border:.4mm solid #F2D67A;border-radius:3mm;padding:3mm 4mm;margin:0 0 5mm;break-inside:avoid}
 .st{display:flex;gap:4mm;margin:0 0 3mm;break-inside:avoid}.st>i{font-style:normal;flex:0 0 9mm;height:9mm;border-radius:50%;background:#1E2A44;color:#F2B705;font-weight:700;display:grid;place-items:center}.st b{display:block}
 .im{margin:0 0 5mm;text-align:center;break-inside:avoid}.im img{max-width:100%;max-height:205mm;border-radius:2.5mm;border:.3mm solid #D5DDE9}.im figcaption{font-size:9pt;color:#5A667C;margin-top:1.5mm}
+.sh{break-inside:avoid;margin:0 0 7mm}.sh p{margin:0 0 2.5mm}.sh>img{display:block;margin:0 auto 2.5mm;max-width:100%;max-height:88mm;border-radius:2.5mm;border:.3mm solid #B9C5D8}.nn{display:grid;grid-template-columns:1fr 1fr;gap:1.2mm 6mm;font-size:9.6pt;line-height:1.4}.nn>div{display:flex;gap:2mm}.nn i{font-style:normal;flex:0 0 5.4mm;height:5.4mm;border-radius:50%;background:#D7263D;color:#fff;font-weight:700;font-size:8.6pt;display:grid;place-items:center}
 .ph3{display:grid;gap:3mm;margin:0 0 5mm;break-inside:avoid}.ph3 i{display:block;height:42mm;border-radius:3mm;background-size:cover;background-position:center}
 .wk{break-before:page;margin-bottom:5mm}.wk .hd{display:grid;grid-template-columns:1fr 46mm;border-radius:4mm;overflow:hidden;background:#1E2A44;color:#fff;margin-bottom:3mm;break-inside:avoid;break-after:avoid}.wk .hd>div{padding:4mm 5mm}.wk .hd i{background-size:cover;background-position:center;min-height:36mm}.wk .no{color:#F2B705;font-weight:700;font-size:16pt;line-height:1.3}.wk .hd .l2{color:#C9D3E6}.wk .lv{font-size:9.5pt;color:#C9D3E6}.wk .go{font-size:11pt;margin-top:1mm}
 .d{display:grid;grid-template-columns:27mm 1fr;border:.3mm solid #D9E0EB;border-radius:3mm;margin-bottom:2.2mm;break-inside:avoid;overflow:hidden}.d>div:first-child{background:#F1F4F9;padding:2.2mm 3mm;font-weight:600;color:#1E2A44}.d small{display:block;font-weight:400;color:#5A667C;font-size:8.6pt}.d>div:last-child{padding:1.6mm 3mm}
@@ -48,7 +49,7 @@ JS = """const {chromium}=require('playwright'),fs=require('fs');(async()=>{const
 const one=async j=>{const p=await b.newPage();await p.goto(j.src);await p.evaluate(()=>document.fonts.ready);await p.evaluate(()=>{const mm=document.createElement('div');mm.style.cssText='position:absolute;height:265mm';document.body.append(mm);const H=mm.offsetHeight;mm.remove();document.body.style.width='182mm';for(const w of document.querySelectorAll('.wk')){let h=w.offsetHeight,z=1;while(h>H&&z>.8){z-=.02;w.style.zoom=z;h=w.getBoundingClientRect().height}if(h>H)w.style.zoom=h>H*1.12?1:z}document.body.style.width=''});const bad=await p.evaluate(()=>[...document.images].filter(i=>!i.naturalWidth).length);if(bad)console.log('MISSING IMG',bad,j.out);
 await p.pdf({path:j.out,preferCSSPageSize:true,printBackground:true,outline:true,tagged:true,displayHeaderFooter:true,headerTemplate:'<i></i>',footerTemplate:j.foot});await p.close()};
 let i=0;await Promise.all([0,1,2].map(async()=>{while(i<J.length)await one(J[i++])}));await b.close()})().catch(e=>{console.error(e);process.exit(1)})"""
-IM = lambda p: Path(p) if str(p).startswith("/tmp") or str(p).startswith(str(R)) else PUB / str(p).lstrip("/")
+IM = lambda p: Path(p) if Path(p).is_absolute() and Path(p).exists() else PUB / str(p).lstrip("/")
 
 U = lambda p, w: Path(jpg(p, w)).as_uri()
 def to_html(doc, lang, title):
@@ -65,8 +66,10 @@ def to_html(doc, lang, title):
         elif k == "steps": o.append("".join(f'<div class="st"><i>{n}</i><div><b>{H(x)}</b>{H(y)}</div></div>' for n, (x, y) in enumerate(b[1], 1)))
         elif k == "table":
             w = b[3] if len(b) > 3 else None
-            o.append("<table>" + (f"<colgroup>{''.join(f'<col style=width:{x}%>' for x in w)}</colgroup>" if w else "") + "<thead><tr>" + "".join(f"<th>{H(x)}</th>" for x in b[1]) + "</tr></thead><tbody>" + "".join("<tr>" + "".join(f"<td>{H(x)}</td>" for x in r) + "</tr>" for r in b[2]) + "</tbody></table>")
+            o.append(f'<table{" class=lg" if len(b[2]) > 9 else ""}>' + (f"<colgroup>{''.join(f'<col style=width:{x}%>' for x in w)}</colgroup>" if w else "") + "<thead><tr>" + "".join(f"<th>{H(x)}</th>" for x in b[1]) + "</tr></thead><tbody>" + "".join("<tr>" + "".join(f"<td>{H(x)}</td>" for x in r) + "</tr>" for r in b[2]) + "</tbody></table>")
         elif k == "img": o.append(f'<figure class="im"><img src="{U(b[1], 1500)}"{f" style=max-height:{b[3]}mm" if len(b) > 3 else ""}>' + (f"<figcaption>{H(b[2])}</figcaption>" if len(b) > 2 and b[2] else "") + "</figure>")
+        elif k == "shot":   # one screen: title, purpose, numbered picture, what each number is
+            x = b[1]; o.append(f'<section class="sh"><h3>{H(x["t"])}</h3><p>{H(x["p"])}</p><img src="{U(x["img"], 1500)}">' + (f'<div class="nn">' + "".join(f"<div><i>{n}</i><span>{H(y)}</span></div>" for n, y in enumerate(x["n"], 1)) + "</div>" if x["n"] else "") + "</section>")
         elif k == "photos": o.append(f'<div class="ph3" style="grid-template-columns:repeat({len(b[1])},1fr)">' + "".join(f'<i style="background-image:url({U(x, 700)})"></i>' for x in b[1]) + "</div>")
         elif k == "pb": o.append('<div class="gd"></div>')
         elif k == "week":
@@ -214,6 +217,13 @@ def docx(doc, lang, title, out):
         elif k == "img":
             f = jpg(b[1], 1500); im = Image.open(f); mh = min(b[3], 190) if len(b) > 3 else 190; wd = min(178, mh * im.width / im.height); d.add_picture(f, width=Mm(wd)); d.paragraphs[-1].alignment = WD_ALIGN_PARAGRAPH.CENTER
             if len(b) > 2 and b[2]: p = w.rich(d.add_paragraph(), b[2], 9, "5A667C"); p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        elif k == "shot":
+            x = b[1]; q = [w.rich(d.add_paragraph(style="Heading 3"), x["t"], 12.5), w.rich(d.add_paragraph(), x["p"])]; d.add_picture(jpg(x["img"], 1500), width=Mm(132)); d.paragraphs[-1].alignment = WD_ALIGN_PARAGRAPH.CENTER; q.append(d.paragraphs[-1])
+            for z in q: z.paragraph_format.keep_with_next = bool(x["n"]) or z is not q[-1]
+            if x["n"]:
+                t = w.table(2, [1, 17], "FFFFFF")
+                for n, y in enumerate(x["n"], 1): c = w.row(t); w.rich(c[0].paragraphs[0], str(n), 11, "D7263D", True); w.rich(c[1].paragraphs[0], y, 9.8)
+            w.gap()
         elif k == "photos":
             t = w.table(len(b[1]), [1] * len(b[1]), "FFFFFF")
             for c, x in zip(w.row(t), b[1]): c.paragraphs[0].add_run().add_picture(jpg(x, 700, 1.4), width=Mm(178 / len(b[1]) - 5))

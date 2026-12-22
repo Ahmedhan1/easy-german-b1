@@ -778,7 +778,7 @@ const emailHtml = (e) => esc(e || "").replace(/([@.])/g, "<wbr>$1").replace(/-/g
     },
     async files() {
       const F = await api("files");
-      V.innerHTML = `<h2>ملفات PDF للطلاب</h2><p class="muted">الطالب بيشوف ملفات مستوياته بس، وينزّل كل ملف 5 مرات بالكتير، والملف بيتسمّى باسمه. (الحد الأقصى للملف الواحد 95 MB)</p>
+      V.innerHTML = `<h2>ملفات PDF للطلاب</h2><p class="muted">الطالب بيشوف ملفات مستوياته بس، وينزّل كل ملف 50 مرة بالكتير، والملف بيتسمّى باسمه. (الحد الأقصى للملف الواحد 95 MB)</p>
         <div class="card"><div class="row3"><div><label class="f">المستوى</label><select class="f" id="fl">${["A1", "A2", "B1", "B2"].map((l) => `<option>${l}</option>`).join("")}</select></div><div><label class="f">العنوان</label><input class="f" id="ft" placeholder="B1.1 – Kursbuch (PDF)"></div><div><label class="f">الملف</label><input class="f" type="file" id="ff" accept="application/pdf"></div></div><button class="btn navy" id="fu" style="margin-top:10px">ارفع</button> <span class="msg" id="fm"></span></div>
         <table class="t" style="margin-top:14px"><tr><th>المستوى</th><th>الملف</th><th>الحجم</th><th>تحميلات</th><th></th></tr>${F.map((f) => `<tr><td class="de">${f.level}</td><td>${esc(f.title)}</td><td>${(f.size / 1048576).toFixed(1)} MB</td><td>${f.dl}</td><td><button class="btn soft sm" data-fdel="${f.id}">حذف</button></td></tr>`).join("") || "<tr><td colspan=5 class='muted'>مفيش ملفات.</td></tr>"}</table>`;
       $("#fu").onclick = async () => { const file = $("#ff").files[0]; if (!file || !$("#ft").value) return ($("#fm").textContent = "اختار ملف واكتب عنوان"); $("#fm").textContent = "بيترفع…";

@@ -1,0 +1,309 @@
+# One block per screenshot, read by shots.js (selectors) and guides.py (texts).
+# = id | who (pub, stu, adm, tr) | address | actions (click:sel; scroll:sel; type:sel=text)
+# > title ar | en | de        ~ what it is for: ar | en | de
+# selector :: ar :: en :: de      (one numbered arrow per line)
+= land | pub | / |
+> الصفحة الرئيسية | Home page | Startseite
+~ من هنا يبدأ كل زائر: يتعرف على المنصة، ويختبر مستواه، ويجرّب درسًا مجانًا. | Every visitor starts here: get to know the platform, test your level, try a lesson for free. | Hier beginnt jeder Besuch: Plattform kennenlernen, Niveau testen, eine Lektion gratis ausprobieren.
+header nav, header .nav :: القائمة: الباقات والمستويات والكتب والتواصل. :: Menu: packages, levels, books and contact. :: Menü: Pakete, Niveaus, Bücher und Kontakt.
+header a[href*="/account"], header a[href*="/app"], header button.btn.soft >> nth=-1 :: دخول الطلاب المشتركين. :: Student login. :: Login für Lernende.
+.hero a[href*="/test"] :: اختبار المستوى المجاني. :: Free placement test. :: Kostenloser Einstufungstest.
+#samplePlay :: اسمع جملة ألمانية بصوت حقيقي. :: Listen to a German sentence. :: Einen deutschen Satz anhören.
+body > a[href*="wa.me"], #waF, .fab, .wafab, a.wa-f :: واتساب المبيعات والدعم. :: WhatsApp for sales and support. :: WhatsApp für Verkauf und Hilfe.
+= pk | pub | /#packages | scroll:#packages
+> الباقات والأسعار | Packages and prices | Pakete und Preise
+~ كل باقة وسعرها ومدتها وما بداخلها. السعر يظهر بعملة بلدك. | Every package with price, duration and content, shown in your country's currency. | Jedes Paket mit Preis, Dauer und Inhalt – in der Währung deines Landes.
+#cats :: أنواع الباقات: مستوى، شاملة، أطفال، خاص، أو صمّم باقتك. :: Types: level, complete, kids, private, or build your own. :: Arten: Niveau, komplett, Kinder, privat oder selbst zusammenstellen.
+#pkGrid > *:nth-child(1) :: بطاقة الباقة: السعر والمدة والمزايا. :: Package card: price, duration, features. :: Paketkarte: Preis, Dauer, Leistungen.
+#choosePlan :: اختيار الباقة حسب هدفك. :: Find the right package for your goal. :: Paket nach Ziel finden.
+= test | pub | /test/ | scroll:select >> nth=0
+> اختبار تحديد المستوى | Placement test | Einstufungstest
+~ حوالي 45 دقيقة: قواعد وقراءة واستماع وكتابة وكلام. تظهر النتيجة التقديرية، ثم يعتمدها المدرّب. | About 45 minutes: grammar, reading, listening, writing, speaking. You see an estimate, then a trainer confirms it. | Rund 45 Minuten: Grammatik, Lesen, Hören, Schreiben, Sprechen. Erst eine Schätzung, dann bestätigt eine Lehrkraft.
+select >> nth=0 :: لماذا تتعلم الألمانية؟ :: Why are you learning German? :: Warum lernst du Deutsch?
+select >> nth=1 :: كيف ترى مستواك الآن؟ :: How do you rate your level? :: Wie schätzt du dich ein?
+main .btn.gold, .card .btn.gold, .wrap .btn.gold >> nth=0 :: ابدأ الاختبار. :: Start the test. :: Test starten.
+= acc | pub | /account/ |
+> تسجيل الدخول والحساب الجديد | Log in or sign up | Anmelden oder registrieren
+~ حساب واحد يفتح المنصة والكتب والألعاب. | One account opens the platform, the books and the games. | Ein Konto für Plattform, Bücher und Spiele.
+#tR :: حساب جديد لأول مرة. :: New account. :: Neues Konto.
+#lLoginI :: رقم الهاتف أو البريد. :: Phone number or e-mail. :: Telefonnummer oder E-Mail.
+#fgLink :: نسيت كلمة المرور؟ يصلك رابط بالبريد. :: Forgot your password? You get a link by e-mail. :: Passwort vergessen? Link per E-Mail.
+#gbox, #gbtn :: الدخول بحساب Google. :: Sign in with Google. :: Mit Google anmelden.
+= home | stu | home |
+> الرئيسية: يومك في نظرة واحدة | Home: your day at a glance | Start: dein Tag auf einen Blick
+~ افتحها كل يوم. تخبرك بالخطوة التالية بالضبط. | Open it every day. It tells you exactly what comes next. | Jeden Tag öffnen: Hier steht genau, was als Nächstes kommt.
+#nav :: كل أقسام المنصة. :: All sections. :: Alle Bereiche.
+#todayC .btn.gold :: «ابدأ» يفتح درس اليوم مباشرة. :: “Start” opens today's lesson. :: „Start“ öffnet die Lektion des Tages.
+#view .kp :: مستواك ونقاطك وأيامك المتتالية. :: Level, points and streak. :: Niveau, Punkte und Serie.
+#view .topline .btn :: افتح كتبك. :: Open your books. :: Deine Bücher öffnen.
+.lsw, #lsw, .lang :: لغة الواجهة: عربي أو إنجليزي أو ألماني. :: Interface language: Arabic, English, German. :: Sprache: Arabisch, Englisch, Deutsch.
+= learn | stu | learn | scroll:#cPro
+> مسار التعلّم | Learning path | Lernweg
+~ الكورس مرتّب أسبوعًا بأسبوع. الدرس التالي يُفتح عند 80%. | The course week by week. The next lesson opens at 80 %. | Der Kurs Woche für Woche. Die nächste Lektion öffnet sich ab 80 %.
+#cPro :: نسبة تقدّمك في المستوى. :: Your progress in the level. :: Dein Fortschritt im Niveau.
+#cw1 [data-lgo] >> nth=1 :: دروس الأسبوع بالترتيب: اضغط على الدرس لتفتحه. :: Lessons in order: tap one to open it. :: Lektionen der Reihe nach: antippen zum Öffnen.
+= mybooks | stu | mybooks |
+> كتبي | My books | Meine Bücher
+~ كل كتبك في مكان واحد: تفاعلي بالصوت والفيديو، وPDF للطباعة. | All your books in one place: interactive with audio and video, and as PDF. | Alle Bücher an einem Ort: interaktiv mit Ton und Video und als PDF.
+[data-mbf] >> nth=1 :: اختر المستوى. :: Choose the level. :: Niveau wählen.
+.mb .btn.gold, .mb .btn.navy >> nth=0 :: الكتاب التفاعلي. :: Interactive book. :: Interaktives Buch.
+.mb a.btn.soft >> nth=0 :: حمّل نسخة PDF. :: Download the PDF. :: PDF herunterladen.
+= gram | stu | gram/A1/a1-artikel |
+> درس قواعد | A grammar lesson | Eine Grammatiklektion
+~ قاعدة قصيرة، أمثلة بصوت، أخطاء شائعة، فيديو، ثم تمرين. | A short rule, examples with audio, typical mistakes, a video and an exercise. | Kurze Regel, Beispiele mit Ton, typische Fehler, Video und Übung.
+#view .topline h2, #view h2 :: عنوان الدرس. :: Lesson title. :: Titel der Lektion.
+[data-say] >> nth=0 :: اضغط لتسمع الجملة. :: Tap to hear the sentence. :: Tippen und Satz hören.
+#view .card >> nth=1 :: الجملة مثبتة ومنفية وسؤالًا. :: Statement, negative, question. :: Aussage, Verneinung, Frage.
+.crs .btn.navy, #view .btn.navy >> nth=0 :: التالي: الدرس الذي بعده. :: Next lesson. :: Nächste Lektion.
+= read | stu | read/A1/a1-kairo | scroll:.rdimg ~ p.muted
+> درس قراءة | A reading lesson | Eine Leselektion
+~ اضغط على أي كلمة لترى معناها، ثم أجب عن الأسئلة. | Tap any word for its meaning, then answer the questions. | Jedes Wort antippen für die Bedeutung, dann Fragen beantworten.
+#view w >> nth=9 :: كلمة: اضغط لترى المعنى وتسمعها وتحفظها. :: A word: tap to see, hear and save it. :: Ein Wort: antippen, hören, speichern.
+.rdimg ~ div >> nth=0 :: أدوات الدرس: صوت وسرعة وترجمة. :: Lesson tools: audio, speed, translation. :: Werkzeuge: Ton, Tempo, Übersetzung.
+= hear | stu | hear/A1/h-a1-cafe |
+> درس استماع | A listening lesson | Eine Hörlektion
+~ لقطات من الفيديو أولًا، ثم الاستماع، ثم الأسئلة والنص. | Pictures first, then listen, then questions and the script. | Erst Bilder, dann hören, dann Fragen und Text.
+#view iframe, #view .vid, #view .yt >> nth=0 :: الفيديو داخل المنصة. :: The video plays inside the platform. :: Das Video läuft auf der Plattform.
+#view h3 >> nth=0 :: خمّن الموضوع من الصور قبل المشاهدة. :: Guess the topic from the pictures. :: Thema anhand der Bilder erraten.
+= speak | stu | speak/A1/s-a1-vorstellen | scroll:#view .wt
+> درس محادثة ونطق | A speaking lesson | Eine Sprechlektion
+~ اسمع الحوار، تعلّم الجمل المفيدة، ثم سجّل صوتك ويصلك تصحيح. | Hear the dialogue, learn useful phrases, then record yourself and get feedback. | Dialog hören, Redemittel lernen, dich aufnehmen und Feedback bekommen.
+#view .wt > * >> nth=0 :: المهمة والجمل الجاهزة لها. :: The task and useful phrases. :: Aufgabe und nützliche Sätze.
+#view .wt > * >> nth=1 :: اسمع النموذج ثم سجّل صوتك. :: Hear the model, then record yourself. :: Muster hören, dann aufnehmen.
+= write | stu | write |
+> الكتابة | Writing | Schreiben
+~ مهمات مثل الامتحان، مع نموذج وتصحيح يشرح الخطأ. | Exam-style tasks with a model text and corrections that explain mistakes. | Aufgaben wie in der Prüfung, mit Mustertext und erklärter Korrektur.
+#view .pc >> nth=0 :: اختر المهمة. :: Choose a task. :: Aufgabe wählen.
+#view .lvs, #view .tabs, #view .card >> nth=0 :: المستوى. :: Level. :: Niveau.
+= words | stu | words |
+> كلماتي | My words | Meine Wörter
+~ كل كلمة تحفظها تعود إليك في الوقت المناسب حتى لا تنساها. | Every word you save comes back at the right time so you don't forget it. | Gespeicherte Wörter kommen zur richtigen Zeit wieder.
+#view .card >> nth=0 :: كم كلمة عليك اليوم. :: Words due today. :: Heute fällige Wörter.
+#view .btn >> nth=0 :: ابدأ المراجعة أو أضف كلمات المستوى. :: Review or add the words of a level. :: Wiederholen oder Wörter eines Niveaus hinzufügen.
+= mag | stu | mag |
+> القراءة اليومية | Daily reading | Tägliches Lesen
+~ مقال قصير جديد في مستواك، مع أسئلة ونقاط XP. | A short new article at your level with questions and XP. | Ein kurzer neuer Artikel auf deinem Niveau mit Fragen und XP.
+.rdc >> nth=0 :: افتح المقال واضغط على الكلمات الصعبة. :: Open the article and tap hard words. :: Artikel öffnen, schwere Wörter antippen.
+= fun | stu | fun |
+> فيديوهات ومسلسلات | Videos and series | Videos und Serien
+~ حلقات قصيرة في مستواك، ومعها كلمات وأسئلة. | Short episodes at your level with words and questions. | Kurze Folgen auf deinem Niveau mit Wörtern und Fragen.
+#view .lvs, #view .card >> nth=0 :: اختر المستوى. :: Choose the level. :: Niveau wählen.
+= prep | stu | prep/A1 |
+> تدريب الامتحان | Exam practice | Prüfungstraining
+~ شكل امتحانات Goethe وtelc، ونصيحة لكل جزء، وامتحانات تجريبية بالوقت. | The Goethe and telc format, a tip for each part and timed mock exams. | Format von Goethe und telc, Tipps zu jedem Teil und Probeprüfungen auf Zeit.
+#view .btn.navy, #view [data-lgo*="mock"] >> nth=0 :: امتحان تجريبي كامل. :: Full mock exam. :: Komplette Probeprüfung.
+#view h3 >> nth=1 :: معلومات عن الامتحان الرسمي. :: About the official exam. :: Infos zur offiziellen Prüfung.
+= hw | stu | hw |
+> الواجبات | Homework | Hausaufgaben
+~ اكتب أو سجّل صوتك وأرسل. يصلك تصحيح، ويراه مدرّبك. | Write or record and send. You get a correction and your trainer sees it. | Schreiben oder aufnehmen und abschicken. Du bekommst eine Korrektur, die Lehrkraft sieht sie.
+#view .card >> nth=0 :: اختر النوع: قراءة أو استماع أو كتابة أو كلام. :: Filter by skill. :: Nach Fertigkeit filtern.
+#view .card >> nth=1 :: واجبات الأسبوع وموعد التسليم. :: This week's tasks with the due date. :: Aufgaben der Woche mit Termin.
+= sess | stu | sess | scroll:#view .topline
+> جلسات المحادثة | Speaking sessions | Live-Termine
+~ احجز موعدك، ورابط الجلسة يظهر هنا قبلها بساعة. | Book a time; the link appears here one hour before. | Termin buchen; der Link erscheint eine Stunde vorher.
+#view .btn.navy >> nth=0 :: «احجز» في الموعد المناسب. :: Book the time that suits you. :: Passenden Termin buchen.
+#view .btn.soft >> nth=0 :: «إلغاء» حتى 12 ساعة قبل الموعد. :: Cancel up to 12 hours before. :: Absagen bis 12 Stunden vorher.
+#view .topline .chip, #view .topline span :: كم جلسة استخدمت. :: Sessions used. :: Genutzte Termine.
+= msgs | stu | msgs |
+> الرسائل مع المدرّب | Messages with your trainer | Nachrichten an deine Lehrkraft
+~ اسأل في أي وقت، ويرد عليك مدرّبك. | Ask any time, your trainer answers. | Jederzeit fragen, deine Lehrkraft antwortet.
+#view textarea, #view input >> nth=0 :: اكتب سؤالك هنا. :: Type your question. :: Frage hier schreiben.
+#view a[href*="wa.me"] :: أو تواصل عبر واتساب. :: Or use WhatsApp. :: Oder per WhatsApp.
+= certs | stu | certs |
+> شهاداتي | Certificates | Zertifikate
+~ بعد امتحان كل مستوى تنزّل شهادتك برقم تحقق ورمز QR. | After each level exam you download a certificate with a check number and QR code. | Nach jeder Niveauprüfung: Zertifikat mit Prüfnummer und QR-Code.
+#view .btn.gold >> nth=0 :: شهادة الامتحان. :: Exam certificate. :: Prüfungszertifikat.
+#view .btn.navy >> nth=0 :: شهادة إتمام الكورس. :: Course certificate. :: Kurszertifikat.
+#view .btn.soft >> nth=0 :: رابط يتحقق منه أي شخص. :: A link anyone can check. :: Link zur Überprüfung.
+= beruf | stu | beruf |
+> ألماني للعمل | German for work | Deutsch im Beruf
+~ كلمات وحوارات لمهنتك: التمريض والتقنية والفنادق والمطاعم وخدمة العملاء وغيرها. | Words and dialogues for your job: nursing, technology, hotels, restaurants, service and more. | Wörter und Dialoge für deinen Beruf: Pflege, Technik, Hotel, Gastronomie, Service und mehr.
+#view .btn.gold >> nth=0 :: ابدأ المجال. :: Start the field. :: Berufsfeld starten.
+= interview | stu | interview | scroll:.grid.g2
+> محاكي المقابلات | Interview simulator | Bewerbungssimulator
+~ مقابلة عمل أو أوسبيلدونج أو سفارة بصوتك، ثم تقييم لكل إجابة. | A job, apprenticeship or embassy interview out loud, with feedback on each answer. | Job-, Ausbildungs- oder Botschaftsgespräch mit Stimme und Feedback zu jeder Antwort.
+#view .grid.g2 .card >> nth=0 :: اختر نوع المقابلة. :: Choose the interview. :: Gespräch wählen.
+= kids | stu | kids |
+> كورس الأطفال | Kids' course | Kinderkurs
+~ 24 وحدة مع لينا وعمر: صور وأغانٍ وقصص وألعاب، من 5 إلى 15 سنة. | 24 units with Lina and Omar: pictures, songs, stories and games, ages 5 to 15. | 24 Einheiten mit Lina und Omar: Bilder, Lieder, Geschichten und Spiele, 5 bis 15 Jahre.
+.kq-btn :: ابدأ من حيث توقفت. :: Continue where you stopped. :: Weitermachen.
+.kq-u >> nth=1 :: كل وحدة لها نجوم تجمعها. :: Every unit has stars to collect. :: In jeder Einheit Sterne sammeln.
+= kids1 | stu | kids/k1-hallo |
+> وحدة أطفال من الداخل | Inside a kids' unit | Eine Kindereinheit
+~ خطوات قصيرة: كلمات بصور، جمل، حوار، ألعاب، ثم نجوم. | Short steps: picture words, sentences, dialogue, games, stars. | Kurze Schritte: Bildwörter, Sätze, Dialog, Spiele, Sterne.
+#view button >> nth=2 :: اضغط على الصورة لتسمع الكلمة. :: Tap a picture to hear the word. :: Bild antippen und Wort hören.
+= arcade | stu | /arcade/ |
+> الألعاب التعليمية | Learning games | Lernspiele
+~ ألعاب تستخدم كلمات مستواك. تُفتح بعد مهمة التعلّم اليومية. | Games with the words of your level. They open after the daily learning task. | Spiele mit Wörtern deines Niveaus. Sie öffnen nach der täglichen Lernaufgabe.
+.abtn >> nth=0 :: اختر اللعبة. :: Choose a game. :: Spiel wählen.
+= germany | stu | germany |
+> ألمانيا خطوة بخطوة | Germany step by step | Deutschland Schritt für Schritt
+~ قبل السفر وبعد الوصول والمستقبل: أوراق وكلمات وروابط رسمية. | Before you travel, after arrival and later: papers, words and official links. | Vor der Reise, nach der Ankunft und später: Unterlagen, Wörter, offizielle Links.
+#view .grid > *, #view .g3 > * >> nth=0 :: اختر المرحلة. :: Choose the phase. :: Phase wählen.
+#view details, #view .acc >> nth=0 :: افتح الموضوع وضع علامة على ما أنجزته. :: Open a topic and tick what is done. :: Thema öffnen, Erledigtes abhaken.
+= rank | stu | rank |
+> ترتيب الشهر | Leaderboard | Rangliste
+~ نقاط على الواجبات والحضور والامتحانات. | Points for homework, attendance and exams. | Punkte für Hausaufgaben, Teilnahme und Prüfungen.
+#view .card >> nth=0 :: مكانك بين الطلاب. :: Your place. :: Dein Platz.
+= acct | stu | acct |
+> حسابي | Account | Konto
+~ بياناتك وكلمة المرور ولغة الموقع وتقرير ولي الأمر. | Your details, password, site language and the parents' report. | Deine Daten, Passwort, Sprache und Elternbericht.
+#view input >> nth=0 :: البريد ورقم الهاتف. :: E-mail and phone. :: E-Mail und Telefon.
+#view input[type=password] >> nth=0 :: كلمة مرور جديدة. :: New password. :: Neues Passwort.
+#view select >> nth=0 :: لغة الموقع. :: Site language. :: Sprache der Website.
+= cert | pub | /cert/?id=DD-A1-MUSTR-12345 |
+> الشهادة | The certificate | Das Zertifikat
+~ شهادة dabei Deutsch باسمك ودرجتك. وهي شهادة المنصة، وليست بديلًا عن امتحان Goethe أو telc الرسمي. | Your dabei Deutsch certificate with name and score. It is a certificate of the platform and does not replace the official Goethe or telc exam. | Dein dabei-Deutsch-Zertifikat mit Name und Punkten. Es ist ein Zertifikat der Plattform und ersetzt keine offizielle Goethe- oder telc-Prüfung.
+= shop | pub | /shop/ |
+> متجر الكتب | Book shop | Buchshop
+~ لمن يريد كتب PDF فقط بدون اشتراك. المشترك يجد كتب مستواه في «كتبي». | For those who only want the PDF books. Subscribers find the books of their level under “My books”. | Für alle, die nur PDF-Bücher möchten. Im Abo stehen die Bücher unter „Meine Bücher“.
+main .card, .bun, #bun > * >> nth=0 :: حزمة المستوى كامل بسعر أقل. :: The whole level at a lower price. :: Ganzes Niveau zum kleineren Preis.
+= verify | pub | /verify/?id=DD-A1-MUSTR-12345 |
+> التحقق من الشهادة | Certificate check | Zertifikat prüfen
+~ أي جهة تكتب رقم الشهادة أو تمسح رمز QR فتتأكد منها. | Anyone can type the number or scan the QR code to check it. | Nummer eingeben oder QR-Code scannen und prüfen.
+input >> nth=0 :: رقم الشهادة. :: Certificate number. :: Zertifikatsnummer.
+= a_side | adm | overview |
+> لوحة التحكم | The admin panel | Der Adminbereich
+~ العنوان: dabeideutsch.com/admin. المدير يرى كل شيء، والمدرّب يرى طلابه فقط. | Address: dabeideutsch.com/admin. The admin sees everything, a trainer only their own students. | Adresse: dabeideutsch.com/admin. Admin sieht alles, Lehrkräfte nur die eigenen Lernenden.
+.side [data-v=follow] :: متابعة الطلاب: ابدأ يومك من هنا. :: Follow-up: start your day here. :: Betreuung: hier beginnt der Tag.
+.side [data-v=queue] :: الرقم الأحمر = واجبات تنتظر. :: Red number = homework waiting. :: Rote Zahl = offene Hausaufgaben.
+#view .card >> nth=0 :: زوار اليوم واختبارات المستوى. :: Today's visitors and tests. :: Besuche und Tests heute.
+= a_follow | tr | follow |
+> متابعة الطلاب اليوم | Today's follow-up | Betreuung heute
+~ من ذاكر اليوم، ومن لم يذاكر، ومن غائب. | Who studied today, who didn't, who is missing. | Wer heute gelernt hat, wer nicht, wer fehlt.
+.fwK button >> nth=1 :: اضغط على اللون لتعرض هذه المجموعة فقط. :: Tap a colour to show only that group. :: Farbe antippen, um zu filtern.
+.fwD >> nth=0 :: آخر 7 أيام: الرقم = عدد المهام. :: Last 7 days: number of tasks. :: Letzte 7 Tage: Zahl der Aufgaben.
+[data-fu] >> nth=0 :: افتح متابعة الطالب. :: Open the student. :: Person öffnen.
+= a_one | tr | follow | click:tr:has-text("Omar Khaled") [data-fu]
+> متابعة طالب: اليوم والخط الزمني | One student: today and timeline | Eine Person: heute und Zeitverlauf
+~ ماذا فعل وفي أي ساعة، وما الباقي، وتقرير الأسبوع أو الشهر. | What was done and when, what is open, and a weekly or monthly report. | Was wann gemacht wurde, was offen ist, und ein Wochen- oder Monatsbericht.
+[data-fd] >> nth=1 :: أسبوع أو شهر أو 3 شهور. :: Week, month or 3 months. :: Woche, Monat oder 3 Monate.
+#fwP :: اطبع التقرير أو احفظه PDF. :: Print or save as PDF. :: Drucken oder als PDF speichern.
+a[href*="wa.me"] >> nth=0 :: أرسل التقرير على واتساب. :: Send the report by WhatsApp. :: Bericht per WhatsApp senden.
+.fw2 .card >> nth=0 :: ما فعله اليوم بالساعة. :: What was done today, with times. :: Was heute gemacht wurde, mit Uhrzeit.
+#fwOpen :: ما زال عليه هذا الأسبوع. :: Still open this week. :: Diese Woche noch offen.
+= a_queue | tr | queue |
+> طابور التصحيح | Marking queue | Korrekturliste
+~ كل الواجبات التي تنتظر. الهدف: رد خلال 24 ساعة. | All homework waiting. Aim: answer within 24 hours. | Alle offenen Hausaufgaben. Ziel: Antwort in 24 Stunden.
+#view input[type=number], #view input >> nth=0 :: الدرجة من 100. :: Mark out of 100. :: Note von 100.
+#view textarea, #view input >> nth=1 :: تعليق يصل إلى الطالب. :: A comment for the student. :: Kommentar für die Person.
+#view .btn.navy >> nth=0 :: «تم التصحيح» يرسل النتيجة. :: Done: sends the result. :: Fertig: Ergebnis senden.
+#view .btn.soft >> nth=0 :: اطلب إعادة الواجب. :: Ask for a new version. :: Neue Fassung anfordern.
+= a_inbox | tr | inbox | click:[data-u] >> nth=1
+> رسائل الطلاب | Students' messages | Nachrichten der Lernenden
+~ الرد هنا يظهر للطالب في صفحة «المدرّب». | Your answer appears on the student's trainer page. | Die Antwort erscheint bei der Person unter „Trainer“.
+#view textarea, #thread input >> nth=0 :: اكتب الرد. :: Write the answer. :: Antwort schreiben.
+[data-u] >> nth=0 :: من عنده رسائل جديدة. :: Who has new messages. :: Wer neue Nachrichten hat.
+= a_groups | adm | groups |
+> سيشن الكلام: إضافة موعد وحجز | Speaking sessions: add a time | Live-Termine anlegen
+~ الموعد يُضاف هنا، فيحجزه الطالب من صفحته. إضافة المواعيد تحتاج صلاحية «إضافة وحذف جلسات المحادثة» من الأدمن. | Add the time here; students book it. Adding times needs the “sessions” permission from the admin. | Termin hier anlegen, Lernende buchen ihn. Dafür braucht es das Recht „Termine“ vom Admin.
+#gd :: اليوم. :: The day. :: Der Tag.
+#gt :: الساعة بتوقيت القاهرة. اكتب أكثر من ساعة بفاصلة. :: Time (Cairo). Several times with commas. :: Uhrzeit (Kairo), mehrere mit Komma.
+#gl :: المستوى. :: Level. :: Niveau.
+#gc :: عدد الأماكن. :: Number of places. :: Anzahl der Plätze.
+#gk :: رابط Meet أو Zoom. :: Meet or Zoom link. :: Link zu Meet oder Zoom.
+#ga :: أضف الموعد. :: Add. :: Anlegen.
+= a_groups2 | tr | groups |
+> من حجز؟ وتسجيل الحضور | Who booked? Attendance | Wer hat gebucht? Anwesenheit
+~ تحت كل موعد أسماء من حجزوا وأزرار الحضور. | Under each time: who booked, with attendance buttons. | Unter jedem Termin: gebuchte Personen mit Anwesenheit.
+[data-att] >> nth=0 :: سجّل الحضور أو الغياب. :: Mark present or absent. :: Anwesend oder nicht.
+[data-lks] >> nth=0 :: غيّر رابط الجلسة. :: Change the session link. :: Link ändern.
+= a_books | tr | books |
+> الكتب وملفات المدرّب | Books and trainer files | Bücher und Dateien
+~ كل الكتب تفاعلية وPDF، ومعها خطط الحصص لكل باقة. | All books, interactive and PDF, plus the session plans of every package. | Alle Bücher interaktiv und als PDF, dazu die Pläne für jedes Paket.
+.mb .btn.navy >> nth=0 :: افتح الكتاب التفاعلي واشرح منه. :: Open the interactive book and teach with it. :: Interaktives Buch öffnen und damit unterrichten.
+[data-mbf] >> nth=1 :: اختر المستوى. :: Choose the level. :: Niveau wählen.
+= a_place | tr | placements | scroll:#plList .pkE >> nth=0
+> مراجعة اختبار المستوى | Placement reviews | Einstufungstests prüfen
+~ راجع الكتابة والتسجيل، وعدّل الدرجات، ثم اعتمد. | Check writing and recording, adjust the marks, then release. | Text und Aufnahme prüfen, Punkte anpassen, freigeben.
+#plList select >> nth=0 :: المستوى المعتمد. :: Final level. :: Endgültiges Niveau.
+#plList .btn.gold >> nth=0 :: اعتماد وإرسال للطالب. :: Release and send. :: Freigeben und senden.
+= a_students | adm | students |
+> الطلاب والاشتراكات | Students and subscriptions | Lernende und Abos
+~ ابحث وعدّل، وفعّل باقة، وغيّر المدرّب. | Search, edit, activate a package, change the trainer. | Suchen, bearbeiten, Paket freischalten, Lehrkraft ändern.
+#newStu, #view details >> nth=0 :: إنشاء حساب طالب بيدك. :: Create a student account. :: Konto anlegen.
+#view input[type=search], #fq, #view .card input >> nth=0 :: ابحث بالاسم أو الرقم. :: Search by name or number. :: Nach Name oder Nummer suchen.
+#view td .btn:has-text("تعديل") >> nth=0 :: «تعديل»: الباقة والمستوى والمدرّب والمدة. :: Edit: package, level, trainer, period. :: Bearbeiten: Paket, Niveau, Lehrkraft, Dauer.
+#xls, #view .btn.gold >> nth=0 :: تنزيل Excel. :: Export to Excel. :: Export nach Excel.
+= a_stu1 | adm | students | click:#view td .btn:has-text("تعديل") >> nth=0; scroll:#view tr select >> nth=0
+> تعديل طالب وتفعيل باقة | Edit a student, activate a package | Person bearbeiten, Paket freischalten
+~ بعد الدفع: اختر الباقة والمستويات والمدرّب، ثم فعّل. | After payment: choose package, levels and trainer, then activate. | Nach der Zahlung: Paket, Niveaus und Lehrkraft wählen, dann freischalten.
+#view tr select, .modal select, #view .ed select >> nth=0 :: الباقة. :: Package. :: Paket.
+#view tr .btn.gold, #view .ed .btn.gold, .modal .btn.gold >> nth=0 :: تفعيل أو تجديد. :: Activate or renew. :: Freischalten oder verlängern.
+= a_trainers | adm | trainers |
+> المدرّبون وفريق الإدارة | Trainers and team | Team
+~ أضف مدرّبًا، وحدّد ما يراه. | Add a trainer and choose what they can see. | Lehrkraft hinzufügen und Rechte festlegen.
+#tn, #view .card input >> nth=0 :: اسم المدرّب الجديد وبياناته. :: Name and details of the new trainer. :: Name und Daten.
+#view .btn:has-text("الصلاحيات") >> nth=0 :: الصلاحيات: مدفوعات أو محتوى أو دعم. :: Permissions: payments, content, support. :: Rechte: Zahlungen, Inhalte, Support.
+#view .btn:has-text("إيقاف") >> nth=0 :: إيقاف الحساب فورًا. :: Stop the account at once. :: Konto sofort sperren.
+= a_slots | adm | slots |
+> مواعيد مكالمات التعارف | Intro call times | Kennenlern-Termine
+~ مواعيد المكالمة المجانية قبل الاشتراك. | Times for the free call before subscribing. | Termine für das kostenlose Gespräch.
+#view input[type=date] >> nth=0 :: اليوم. :: Day. :: Tag.
+#view .btn.navy >> nth=0 :: أضف المواعيد. :: Add. :: Anlegen.
+= a_shop | adm | shop |
+> المدفوعات | Payments | Zahlungen
+~ راجع إيصال العميل، ثم «تأكيد الدفع»، فتُفتح الباقة أو الكتب وحدها. | Check the receipt, then confirm; the package or books open by themselves. | Beleg prüfen, bestätigen – Paket oder Bücher öffnen sich automatisch.
+#view .btn:has-text("الأسعار والباقات"), #view button:has-text("الأسعار والباقات") >> nth=0 :: أسعار الكتب والعملات. :: Book prices and currencies. :: Buchpreise und Währungen.
+#view button:has-text("الدفع والتواصل") >> nth=0 :: بيانات الدفع التي يراها العميل. :: Payment details shown to customers. :: Zahlungsdaten für Kunden.
+#view button:has-text("مستني المراجعة") >> nth=0 :: طلبات تنتظر مراجعتك. :: Orders waiting for you. :: Offene Bestellungen.
+= a_pack | adm | packages |
+> الباقات والأسعار | Packages and prices | Pakete und Preise
+~ عدّل الاسم والسعر والمزايا بثلاث لغات، واحفظ. التغيير يظهر فورًا. | Edit name, price and features in three languages and save. It shows at once. | Name, Preis und Leistungen in drei Sprachen ändern und speichern.
+#view input.f >> nth=0 :: اسم الباقة. :: Package name. :: Name.
+#view .btn.gold, .savebar .btn.gold >> nth=-1 :: احفظ دائمًا بعد التعديل. :: Always save. :: Immer speichern.
+= a_set | adm | settings |
+> الإعدادات والصلاحيات | Settings and access | Einstellungen
+~ ما يفتح في كل باقة، والعروض، والأرقام، وصفحات التواصل. | What each package opens, offers, phone numbers and social pages. | Was jedes Paket öffnet, Aktionen, Nummern und Kanäle.
+#paPlan, #view select >> nth=0 :: اختر الباقة. :: Choose the package. :: Paket wählen.
+.pa label, #paGrid label, #paGrid > * >> nth=0 :: ضع علامة على الأقسام المفتوحة. :: Tick the sections it opens. :: Freigeschaltete Bereiche ankreuzen.
+#saveS, .savebar .btn.gold >> nth=0 :: حفظ الإعدادات. :: Save. :: Speichern.
+= a_assign | adm | assign |
+> الواجبات | Homework tasks | Hausaufgaben verwalten
+~ أضف واجبًا أو عدّله، وحدّد المستوى والأسبوع والموعد. | Add or edit a task with level, week and due date. | Aufgabe mit Niveau, Woche und Frist anlegen.
+[data-at] >> nth=0 :: عنوان الواجب. :: Title. :: Titel.
+[data-ak] >> nth=0 :: المطلوب بالألمانية. :: The task in German. :: Aufgabe auf Deutsch.
+= a_files | adm | files |
+> ملفات إضافية للطلاب | Extra files for students | Zusatzdateien
+~ ارفع PDF لأي مستوى، فيظهر لطلابه. | Upload a PDF for a level; its students see it. | PDF für ein Niveau hochladen.
+#view input[type=file] >> nth=0 :: اختر الملف. :: Choose the file. :: Datei wählen.
+#view .btn.navy, #view .btn.gold >> nth=0 :: ارفع. :: Upload. :: Hochladen.
+= a_video | adm | videos |
+> فيديوهات القواعد | Grammar videos | Grammatikvideos
+~ أضف رابط يوتيوب لأي قاعدة، أو احذف، أو غيّر الترتيب. | Add a YouTube link to a topic, remove or reorder. | YouTube-Link hinzufügen, entfernen oder sortieren.
+#view input >> nth=0 :: الصق رابط الفيديو. :: Paste the link. :: Link einfügen.
+= a_sign | adm | signature |
+> التوقيع على الشهادات | Certificate signature | Unterschrift
+~ ارفع صورة توقيعك، فتظهر على كل الشهادات. | Upload your signature; it appears on all certificates. | Unterschrift hochladen; sie erscheint auf allen Zertifikaten.
+#view input[type=file] >> nth=0 :: صورة PNG بخلفية شفافة. :: PNG with a transparent background. :: PNG mit transparentem Hintergrund.
+#view .btn.gold >> nth=0 :: حفظ. :: Save. :: Speichern.
+= a_ques | adm | questions |
+> أسئلة الزوار | Visitors' questions | Fragen von Besuchern
+~ من يسأل من الموقع يظهر هنا، وترد عليه على واتساب. | Questions from the website; answer by WhatsApp. | Fragen von der Website; Antwort per WhatsApp.
+#view textarea >> nth=0 :: اكتب الرد. :: Write the answer. :: Antwort schreiben.
+#view .btn:has-text("واتساب") >> nth=0 :: أرسله على واتساب. :: Send by WhatsApp. :: Per WhatsApp senden.
+= bk1 | bk | /a1 |
+> موقع الكتب: مكتبة المستوى | The books site: level library | Buchseite: Bibliothek
+~ العنوان: books.dabeideutsch.com. تدخل بنفس حسابك من زر «افتح كتبي». | Address: books.dabeideutsch.com. Open it with your account from “Open my books”. | Adresse: books.dabeideutsch.com. Öffnen über „Meine Bücher“ mit deinem Konto.
+a[href="/a2"] >> nth=0 :: بدّل المستوى. :: Switch level. :: Niveau wechseln.
+a[href="/kompass/a1"] >> nth=0 :: بوصلة القواعد: كل قواعد المستوى مرتبة. :: Grammar compass: all the grammar in order. :: Grammatik-Kompass: alles der Reihe nach.
+a[href="/band1/"] >> nth=0 :: افتح الكتاب. :: Open a book. :: Buch öffnen.
+= bk2 | bk | /band1/ |
+> داخل الكتاب | Inside a book | Im Buch
+~ كل فصل فيديو حقيقي من الشارع الألماني، ومعه نص وكلمات وقواعد وتمارين. | Every chapter is a real street video with text, words, grammar and exercises. | Jedes Kapitel: ein echtes Straßenvideo mit Text, Wörtern, Grammatik und Übungen.
+button:has-text("Karteikarten"), a:has-text("Karteikarten") >> nth=0 :: بطاقات الكلمات. :: Flashcards. :: Karteikarten.
+text=/: Kapitel 1/ >> nth=0 :: ابدأ الفصل الأول. :: Start chapter 1. :: Kapitel 1 starten.
+text=Was ist das? >> nth=0 :: قائمة الفصول. :: List of chapters. :: Liste der Kapitel.
+= bk3 | bk | /band1/ | click:text=/: Kapitel 1/ >> nth=0
+> داخل الفصل | Inside a chapter | Im Kapitel
+~ شاهد الفيديو مع النص، واضغط على الكلمات، ثم انتقل إلى القواعد والتمارين والكلام. | Watch with the text, tap the words, then do grammar, exercises and speaking. | Mit Text ansehen, Wörter antippen, dann Grammatik, Übungen und Sprechen.
+text=/^video & trans/i >> nth=0 :: الفيديو مع النص المكتوب. :: The video with its text. :: Das Video mit Text.
+text=/^wortschatz/i >> nth=0 :: كلمات الفصل. :: Words of the chapter. :: Wörter des Kapitels.
+text=/^grammatik/i >> nth=0 :: القواعد. :: Grammar. :: Grammatik.
+text=/^übungen/i >> nth=0 :: التمارين والحلول. :: Exercises and answers. :: Übungen und Lösungen.
+text=/^sprechen/i >> nth=0 :: الكلام. :: Speaking. :: Sprechen.
+= bk4 | bk | /kompass/a1 |
+> بوصلة القواعد | Grammar compass | Grammatik-Kompass
+~ كل قاعدة مع جدول وأمثلة وفيديوهات وفصول الكتاب التي تظهر فيها. | Each topic with a table, examples, videos and the chapters where it appears. | Jedes Thema mit Tabelle, Beispielen, Videos und passenden Kapiteln.
+text=sein und haben >> nth=0 :: القواعد بالترتيب. :: Topics in order. :: Themen der Reihe nach.
+table >> nth=0 :: جدول القاعدة. :: The table. :: Die Tabelle.
