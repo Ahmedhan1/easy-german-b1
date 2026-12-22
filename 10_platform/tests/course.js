@@ -74,6 +74,7 @@ const G = JSON.parse(fs.readFileSync(__dirname + '/../public/learn/grammar.json'
     await p.click('#cNav [data-lgo*="learn"]'); await p.waitForSelector('#cPro');
     ok(lg + ': «course outline» leads back to the course', !!(await p.$('.cw')));
     if (lg === 'en') ok('en: the saved lesson is listed on the course page', (await p.$$('#cBms [data-lgo]')).length === 1);
+    await p.evaluate(() => dispatchEvent(new Event('pagehide'))); await p.waitForTimeout(800);   // leaving the page sends the progress (it is sent every 20 s otherwise)
     await c.close();
   }
   // another device: lesson 1 (passed on the phone) is ticked, the course moves on, Home names the same step; writing a

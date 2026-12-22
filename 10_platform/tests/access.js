@@ -26,7 +26,7 @@ const FILES = ['reading', 'listening', 'writing', 'grammar', 'speaking', 'exams'
     const p = await c.newPage(); p.on('pageerror', (e) => errs.push(tag + ': ' + e.message));
     const learnReq = []; p.on('request', (q) => { if (/\/learn\/(?!img\/|voice\.json)[\w-]+\.json|\/app\/videos\.json/.test(q.url())) learnReq.push(q.url()); });
     await p.goto(L + '/app/#home'); await appReady(p, { timeout: 15000 });
-    ok(tag + ': learning sections marked as locked in the menu', (await p.$$('#nav button.lk')).length === 11);
+    ok(tag + ': learning sections marked as locked in the menu', (await p.$$('#nav button.lk')).length >= 11);
     ok(tag + ': home shows the packages with prices', /\d/.test(await p.textContent('.pkg .pkp b').catch(() => '')));
     await p.waitForSelector('#homeShop .sb', { timeout: 8000 }).catch(() => {});
     ok(tag + ': home shows the PDF book bundles with prices', (await p.$$('#homeShop .sb')).length >= 1);
@@ -50,7 +50,7 @@ const FILES = ['reading', 'listening', 'writing', 'grammar', 'speaking', 'exams'
   await enrolEmail(L, email, ['A1']);
   const c = await b.newContext({ viewport: { width: 1366, height: 800 } }); await c.addCookies(cookies); const p = await c.newPage(); p.on('pageerror', (e) => errs.push('enrolled: ' + e.message));
   await p.goto(L + '/app/#read'); await p.waitForTimeout(2000);
-  ok('after enrolment: no locked sections', (await p.$$('#nav button.lk')).length === 0 && !(await p.$('.lockc')));
+  ok('after enrolment: only the interview simulator (not part of the A1 plan) stays locked', (await p.$$eval('#nav button.lk', (x) => x.map((y) => y.dataset.v).join())) === 'interview' && !(await p.$('.lockc')));
   // enrolled in A1: the A1 files open, other levels and the whole files (staff only) stay closed (see tests/entitlements.js)
   ok('after enrolment: A1 content open, A2 and the whole files closed', JSON.stringify(await p.evaluate(() => Promise.all(['/learn/lv/A1/reading.json', '/learn/lv/A2/reading.json', '/learn/reading.json'].map((u) => fetch(u).then((r) => r.status))))) === '[200,403,403]');
   ok('after enrolment: books & prices still in the menu', !!(await p.$('#nav button[data-v=shop]')));

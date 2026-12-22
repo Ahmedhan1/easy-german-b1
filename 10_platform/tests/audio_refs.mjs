@@ -13,7 +13,7 @@ const J = (p) => JSON.parse(fs.readFileSync(path.join(PUB, p), 'utf8'));
 // the player, loaded with a stub window (no fetch: we only need split/key/VO)
 const sb = { window: {}, document: { currentScript: null }, fetch: () => new Promise(() => {}), Audio: function () { return { pause() {}, removeAttribute() {}, load() {} }; }, URL, console };
 vm.createContext(sb); vm.runInContext(fs.readFileSync(path.join(PUB, 'test/speak.js'), 'utf8'), sb);
-const { split, key } = sb.window.DSpeak, VO = { A: 'f', B: 'h', N: 'h', C: 's', D: 'n' };
+const { split, key } = sb.window.DSpeak, VO = { A: 'f', B: 'h', N: 'h', C: 's', D: 'n', W: 'w', M: 'm' };
 const have = new Set(J('learn/voice.json')), files = new Set(fs.readdirSync(path.join(PUB, 'voice')).filter((f) => f.endsWith('.mp3')).map((f) => f.slice(0, -4)));
 
 ok('voice.json lists only files that exist', [...have].every((k) => files.has(k)), [...have].filter((k) => !files.has(k)).slice(0, 5).join(' '));
@@ -25,6 +25,7 @@ const addLines = (src, lines) => (lines || []).forEach(([who, t]) => split(t).fo
 
 // 1. listening tasks (learning area, mock exam "Hören"), per level file and the whole file
 const LIS = J('learn/listening.json');
+for (const t of LIS.items) if (t.lv === 'C1') t.lines = t.lines.map(([w, x]) => [{ A: 'W', B: 'M' }[w] || w, x]);   // C1 has its own two voices, as in learn.js cast()
 const ids = LIS.items.map((t) => t.id), dup = ids.filter((x, i) => ids.indexOf(x) !== i);
 ok('listening: task ids are unique', !dup.length, dup.join(' '));
 for (const t of LIS.items) {
