@@ -220,6 +220,19 @@ const FX = { egp: 54.3, pct: 15, rates: /** @type {Record<string,number>} */ ({ 
 /** rounded up to a multiple of [single book / add-on, plan]
  * @type {Record<string,[number,number]>} */
 const FX_STEP = { USD: [1, 5], SAR: [1, 5], AED: [1, 5], QAR: [1, 5], KWD: [0.25, 1], BHD: [0.25, 1], OMR: [0.25, 1], JOD: [0.25, 1], IQD: [250, 1000], LYD: [1, 5], TND: [1, 5], DZD: [10, 100], MAD: [1, 5] };
+// The owner's own plan prices (2026-12-22) at the three Egyptian prices A1 999, Pro 2999 and Komplett 9999. The other plans
+// lie on the line between them; the other currencies, books and add-ons keep rate + margin. Editable in the admin (fx.plan).
+const FX_AT = [999, 2999, 9999];
+/** @type {Record<string,number[]>} */
+const FX_PLAN = { SAR: [99, 260, 830], AED: [99, 260, 800], KWD: [20, 30, 100], USD: [45, 75, 240] };
+/** a plan's price on that line: the three given prices exactly, everything else rounded up to the plan step
+ * @param {number} n EGP @param {number[]} P @param {number} step */
+function planLine(n, P, step) {
+  const i = FX_AT.indexOf(n); if (i >= 0) return P[i];
+  const at = n < FX_AT[0] ? n / FX_AT[0] * P[0] : n < FX_AT[1] ? P[0] + (n - FX_AT[0]) / (FX_AT[1] - FX_AT[0]) * (P[1] - P[0])
+    : P[1] + (n - FX_AT[1]) / (FX_AT[2] - FX_AT[1]) * (P[2] - P[1]);
+  return Math.max(step, Math.ceil(at / step - 1e-9) * step);
+}
 /** @type {Record<string,string>} */
 const FX_CC = { SA: "SAR", AE: "AED", QA: "QAR", KW: "KWD", BH: "BHD", OM: "OMR", JO: "JOD", IQ: "IQD", LY: "LYD", TN: "TND", DZ: "DZD", MA: "MAD" };
 /** @type {Record<string,string>} */
@@ -231,13 +244,16 @@ const curLabel = (/** @type {string} */ code) => tri(FX_AR[code] || code, code, 
 function fxOf(f) {
   const num = (/** @type {any} */ v, /** @type {number} */ lo, /** @type {number} */ hi, /** @type {number} */ d) => (Number(v) >= lo && Number(v) <= hi ? Number(v) : d);
   return { egp: num(f?.egp, 10, 1000, FX.egp), pct: num(f?.pct, 0, 100, FX.pct),
-    rates: Object.fromEntries(Object.entries(FX.rates).map(([k, v]) => [k, k === "USD" ? 1 : num(f?.rates?.[k], v / 5, v * 5, v)])) };
+    rates: Object.fromEntries(Object.entries(FX.rates).map(([k, v]) => [k, k === "USD" ? 1 : num(f?.rates?.[k], v / 5, v * 5, v)])),
+    plan: Object.fromEntries(Object.entries(FX_PLAN).map(([k, P]) => { const x = P.map((v, i) => num(f?.plan?.[k]?.[i], v / 5, v * 5, v)); return [k, x[0] < x[1] && x[1] < x[2] ? x : P]; })) };
 }
-/** @param {unknown} n EGP amount @param {string} code @param {ReturnType<typeof fxOf>} fx @param {string} [id] plan id, only for a plan's current (new) price */
-function fxPrice(n, code, fx, id = "") {
+/** @param {unknown} n EGP amount @param {string} code @param {ReturnType<typeof fxOf>} fx @param {string} [id] plan id, only for a plan's price
+ * @param {boolean} [line] false: rate + margin also for plans (Arab countries that see USD) */
+function fxPrice(n, code, fx, id = "", line = true) {
   if (!(Number(n) > 0)) return 0;
   if (code === "EGP") return Number(n);
   const step = FX_STEP[code][id ? 1 : 0];
+  if (id && line && fx.plan[code]) return planLine(Number(n), fx.plan[code], step);
   return Math.max(step, Math.round(Math.ceil(Number(n) / fx.egp * (1 + fx.pct / 100) * fx.rates[code] / step - 1e-9) * step * 100) / 100);
 }
 /** @param {Request & {cf?: {country?:string}}} req @param {Env} env @param {any} [set] the shop's fx settings */
@@ -246,7 +262,7 @@ function market(req, env, set) {
   const cc = String(mock ? req.headers.get("X-Test-Market") || "EG" : req.cf?.country || "").toUpperCase();
   const abroad = /^[A-Z]{2}$/.test(cc) && !["EG","XX"].includes(cc), code = !abroad ? "EGP" : FX_CC[cc] || "USD", fx = fxOf(set);
   const ui = !abroad ? "" : ARAB.has(cc) ? "ar" : ["DE","AT","LI"].includes(cc) || /^de(-|,|;|$)/i.test(req.headers.get("Accept-Language") || "") ? "de" : "en";
-  return { cc, ui, code, labels: abroad ? curLabel(code) : null, price: (/** @type {unknown} */ n, id = "") => fxPrice(n, code, fx, id) };
+  return { cc, ui, code, labels: abroad ? curLabel(code) : null, price: (/** @type {unknown} */ n, id = "") => fxPrice(n, code, fx, id, !(code === "USD" && ARAB.has(cc))) };
 }
 /** @param {Env} env @returns {Promise<Array<{id:string,name:any,ent:any,active:number,coming_soon?:boolean|number,price_new?:number,price_old?:number,[key:string]:any}>>} */
 async function getPackages(env, all = false) {
@@ -718,7 +734,7 @@ async function ivchatApi(req, env, p, Mth, u, ctx) {
     return json({ ok: !!r, models: ids, errors: errors.map((e) => e.replace(/…\w{4}/, "…")), configured: { live: ivcModels(cfg), assess: cfg.groq_model, whisper: cfg.whisper_model } });
   }
   if (!cfg.enabled || !(await aiReady(env))) return json({ ok: false, error: "ai" }, 503);
-  if (await limited(env, "ivc:" + u.id, 400, 86400) || !(await aiBudget(env, cfg))) return json({ ok: false, error: msg(req, "many") }, 429);
+  if (await limited(env, "ivc:" + u.id, 1500, 86400) || !(await aiBudget(env, cfg))) return json({ ok: false, error: msg(req, "many") }, 429);
   // the student's utterance: raw audio in the body (a few seconds of 16 kHz WAV or webm), transcribed and dropped – nothing is stored
   if (p === "/api/me/ivchat/stt" && Mth === "POST") {
     const type = (req.headers.get("Content-Type") || "").split(";")[0].trim();
@@ -945,13 +961,13 @@ async function api(req, env, ctx, p) {
     PUBLIC_KEYS.forEach((k) => (pub[k] = s[k]));
     const region = market(req, env, /** @type {any} */ (s).shop?.fx);
     const products=await getPackages(env),rules=sectionRules(s.plan_access?.sections || {}),games=gameRules(s.arcade || {});
-    pub.packages = products.map(pk => ({ ...describePlan(pk,rules,games,s), price_new: region.price(pk.price_new, pk.id), price_old: region.price(pk.price_old || 0) }));
+    pub.packages = products.map(pk => ({ ...describePlan(pk,rules,games,s), price_new: region.price(pk.price_new, pk.id), price_old: region.price(pk.price_old || 0, pk.id) }));
     if (region.labels) {
       pub.currency = region.labels;
       pub.faqs = (s.faqs||[]).map((/** @type {any} */ f)=>/InstaPay/i.test(JSON.stringify(f.a)) ?
         {...f,a:tri("اختر الباقة وسجّل الدخول، وستظهر لك طرق الدفع: تحويل بنكي أو تطبيق تحويل أموال مثل Taptap Send. ارفع الإيصال أو أرسله على واتساب، ونفعّل حسابك بعد وصول المبلغ.","Choose your plan and sign in to see how to pay: bank transfer or a money transfer app such as Taptap Send. Upload the receipt or send it on WhatsApp. We activate your account once the funds arrive.","Wähle dein Paket und melde dich an, dann siehst du die Zahlungswege: Banküberweisung oder eine Geldtransfer-App wie Taptap Send. Lade den Beleg hoch oder sende ihn per WhatsApp. Nach Zahlungseingang schalten wir dein Konto frei.")}:f);
       const b = pub.builder || {};
-      pub.builder = { ...b, levels: Object.fromEntries(Object.entries(b.levels || {}).map(([k,v]) => [k, region.price(v)])),
+      pub.builder = { ...b, levels: Object.fromEntries(Object.entries(b.levels || {}).map(([k,v]) => [k, region.price(v, k)])),
         addons: (b.addons || []).map((/** @type {{price:number}} */ a) => ({ ...a, price: region.price(a.price) })) };
     }
     pub.turnstile = env.TURNSTILE_SITEKEY || "";
@@ -1719,7 +1735,7 @@ async function setBooksActive(env, key, active) {
 // they are passed. Staff and the preview account see everything. Additive tables: migrations/0013_course_mastery.sql.
 const CWEEKS = /** @type {Record<string, number>} */ ({ A1: 8, A2: 12, B1: 12, B2: 12, C1: 12 });
 const CRANK = /** @type {Record<string, number>} */ ({ gram: 1, voc: 2, read: 3, hear: 4, fun: 5, dict: 6, speak: 7, write: 8, test: 12, mock: 13, exam: 14 });
-const CPASS = 80, CQUIZ = ["gram", "voc", "read", "hear", "fun", "test"], CHW = ["speak", "write"], CTRY = { n: 5, ms: 6 * 3600e3 };
+const CPASS = 80, CQUIZ = ["gram", "voc", "read", "hear", "fun", "test"], CHW = ["speak", "write"], CTRY = { n: 10, ms: 3600e3 };
 // a pass is exact: ok / n ≥ 80 % (4 of 5 passes, 79.2 % does not); the score shown is rounded down so it never says 80 for less
 const coursePass = (/** @type {number} */ ok, /** @type {number} */ n) => n > 0 && ok * 100 >= CPASS * n;
 const courseScore = (/** @type {number} */ ok, /** @type {number} */ n) => (n > 0 ? Math.floor((ok * 100) / n) : 0);
@@ -2512,7 +2528,7 @@ async function studentApi(req, env, p, ctx) {
     if (p === "/api/me/reading/done" && Mth === "POST") {
       const G = await rdGet(int(b.id)); if (!G) return json({ ok: false, error: "gone" }, 404);
       const { a, pr, live } = G, Q = /** @type {any[]} */ (JSON.parse(a.quiz || "[]")), ans = Array.isArray(b.ans) ? b.ans : [];
-      if (await limited(env, "rdq:" + u.id + ":" + a.id, 8, 6 * 3600)) return json({ ok: false, error: "tries" }, 429);
+      if (await limited(env, "rdq:" + u.id + ":" + a.id, 60, 6 * 3600)) return json({ ok: false, error: "tries" }, 429);
       const right = Q.map((q, i) => typeof ans[i] === "string" && ans[i] === q.o[q.a]), n = Q.length, ok = right.filter(Boolean).length;
       const score = n ? Math.floor((ok * 100) / n) : 100, pass = ok * 100 >= cfg.pass * n;
       await DB.prepare("INSERT INTO reading_progress (user_id, article_id, opened, done, best, tries) VALUES (?1,?2,?3,?4,?5,1) ON CONFLICT(user_id, article_id) DO UPDATE SET tries = tries + 1, best = MAX(COALESCE(best, 0), excluded.best), done = COALESCE(done, excluded.done)")
@@ -2590,7 +2606,7 @@ async function studentApi(req, env, p, ctx) {
     if (Mth !== "POST") return json({ ok: false }, 405);
     if (b.version != null && b.version !== await quizVersion(seed, Q)) return json({ ok: false, error: "quiz_version" }, 409);
     const was = x.it.st === "pass", DBc = env.DB;
-    if (S.gate && !was) {   // a few attempts per lesson and 6 hours, so guessing through the options does not pay
+    if (S.gate && !was) {   // ten attempts per lesson and hour, so guessing through the options does not pay
       const t = await DBc.prepare("SELECT COUNT(*) n, MIN(created) f FROM course_tries WHERE user_id = ?1 AND level = ?2 AND k = ?3 AND item = ?4 AND created > ?5").bind(u.id, lv, k, id, new Date(Date.now() - CTRY.ms).toISOString()).first();
       if (t && t.n >= CTRY.n) return json({ ok: false, error: "tries", wait_ms: Math.max(0, Date.parse(String(t.f)) + CTRY.ms - Date.now()) }, 429); }
     const ans = Array.isArray(b.ans) ? b.ans.slice(0, Q.length) : [], res = Q.map((q, i) => cRight(q, ans[i]));
@@ -2715,7 +2731,7 @@ async function studentApi(req, env, p, ctx) {
   }
   if (p === "/api/placement" && Mth === "POST") {
     if (u.role === "preview") return json({ ok: false, error: "هذا وضع معاينة: الاختبار لا يُسجَّل ولا يذهب للمراجعة. جرّبه بحساب طالب لو تريد أن ترى النتيجة." }, 400);
-    if (await limited(env, "pl:" + u.id, 4, 86400)) return json({ ok: false, error: msg(req, "many") }, 429);
+    if (await limited(env, "pl:" + u.id, 12, 86400)) return json({ ok: false, error: msg(req, "many") }, 429);
     // one result at a time: while the trainer reviews a result, a new test is not sent in on top of it (audit #87)
     if (await DB.prepare("SELECT id FROM leads WHERE user_id = ?1 AND review = 'pending' LIMIT 1").bind(u.id).first())
       return json({ ok: false, code: "pending", error: { ar: "نتيجتك السابقة ما زالت عند الترينر للمراجعة. ستجد التقرير والشهادة في حسابك فور أن تُراجَع، وبعدها يمكنك أن تعيد الاختبار.", en: "Your last result is still with the trainer for review. The report and certificate appear in your account once it is reviewed; after that you can take the test again.", de: "Dein letztes Ergebnis wird gerade von der Trainerin geprüft. Bericht und Zertifikat erscheinen danach in deinem Konto; dann kannst du den Test wiederholen." }[lang(u.lang)] || "pending" }, 409);
@@ -2781,7 +2797,7 @@ async function studentApi(req, env, p, ctx) {
   }
   if (p === "/api/me/messages") {
     if (Mth === "POST") {
-      if (await limited(env, "msg:" + u.id, 40, 86400)) return json({ ok: false, error: msg(req, "many") }, 429);
+      if (await limited(env, "msg:" + u.id, 300, 86400)) return json({ ok: false, error: msg(req, "many") }, 429);
       const b2 = str((await body(req, 5000)).body, 2000); if (b2.length < 1) return json({ ok: false }, 400);
       await DB.prepare("INSERT INTO messages (user_id, created, sender, body) VALUES (?1,?2,'student',?3)").bind(u.id, now(), b2).run(); return json({ ok: true });
     }
@@ -2806,7 +2822,7 @@ async function studentApi(req, env, p, ctx) {
     }
     if (Mth !== "POST") return json({ ok: false }, 405);
     if (isPreview) return json({ ok: false, error: "preview" }, 403);
-    if (await limited(env, "hire:" + u.id, 40, 86400)) return json({ ok: false, error: msg(req, "many") }, 429);
+    if (await limited(env, "hire:" + u.id, 400, 86400)) return json({ ok: false, error: msg(req, "many") }, 429);
     const b = await body(req, 12000), unit = String(b.unit || ""), part = b.part === "s" ? "s" : b.part === "w" ? "w" : "";
     if (!HIRE_RE.test(unit) || !part) return json({ ok: false }, 400);
     const text = str(b.text, 5000), key = /^hw\/[\w.-]+$/.test(b.audio_key || "") ? b.audio_key : "";
@@ -2864,7 +2880,7 @@ async function studentApi(req, env, p, ctx) {
       json({ok:true,id:row.id,points:row.award,ai:row.ai ? JSON.parse(row.ai) : null,model:a.model || null},200,{"Cache-Control":"private, no-store"});
     const previous = await previousReceipt();
     if (previous) return receiptResponse(previous);
-    if (await limited(env, "sub:" + u.id, 40, 86400)) return json({ok:false,error:msg(req,"many")},429);
+    if (await limited(env, "sub:" + u.id, 300, 86400)) return json({ok:false,error:msg(req,"many")},429);
     if (CWEEKS[level]) { const S = /** @type {any} */ (await courseState(env, u, level, await entitlements(env, req, u)));
       const wk = S && S.gate ? S.weeks.find((/** @type {any} */ w) => [...w.items, ...w.extra].some((/** @type {any} */ o) => o.asg === a.id)) : null, it = wk ? [...wk.items, ...wk.extra].find((/** @type {any} */ o) => o.asg === a.id) : null;
       if (wk && (!wk.open || (it && it.lock))) return json({ ok: false, error: "locked", lock: (it && it.lock) || { r: "week", w: wk.w - 1 } }, 403); }
@@ -2921,7 +2937,7 @@ async function studentApi(req, env, p, ctx) {
     }
     if (Mth !== "POST") return json({ ok: false }, 405);
     if (isPreview) return json({ ok: false, error: "preview" }, 403);
-    if (await limited(env, "shd:" + u.id, 20, 86400)) return json({ ok: false, error: msg(req, "many") }, 429);
+    if (await limited(env, "shd:" + u.id, 200, 86400)) return json({ ok: false, error: msg(req, "many") }, 429);
     const b = await body(req, 4000), key = /^hw\/[\w.-]+$/.test(b.audio_key || "") ? b.audio_key : "";
     if (!key) return json({ ok: false, error: "audio" }, 400);
     // only the student's own, fresh upload (the upload stores who sent it)
@@ -2943,7 +2959,7 @@ async function studentApi(req, env, p, ctx) {
     if (!E.all && !(/** @type {string[]} */ (E.sec || [])).includes("interview")) return json({ ok: false, error: "plan" }, 403);
     const s = await getSettings(env), cfg = s.ai || DEFAULT_SETTINGS.ai, b = await body(req, 4000), L = lang(b.lang);
     if (!cfg.enabled || !(await aiReady(env))) return json({ ok: false, error: "ai" }, 503);
-    if (await limited(env, "iv:" + u.id, 60, 86400) || !(await aiBudget(env, cfg))) return json({ ok: false, error: msg(req, "many") }, 429);
+    if (await limited(env, "iv:" + u.id, 300, 86400) || !(await aiBudget(env, cfg))) return json({ ok: false, error: msg(req, "many") }, 429);
     const key = /^hw\/[\w.-]+$/.test(b.audio_key || "") ? b.audio_key : "";
     const o = key ? await env.UPLOADS.get(key) : null;
     if (!o || (o.customMetadata || {}).user !== String(u.id)) return json({ ok: false, error: "audio" }, 403);
@@ -3115,13 +3131,13 @@ async function studentApi(req, env, p, ctx) {
   if (p === "/api/me/files") {
     const lvls = JSON.parse(enr.levels);
     const r = (await DB.prepare(`SELECT f.id, f.level, f.title, f.size, COALESCE(d.n,0) used FROM files f LEFT JOIN downloads d ON d.file_id = f.id AND d.user_id = ?1 WHERE f.level IN (${lvls.map(() => "?").join(",")}) ORDER BY f.level, f.id`).bind(u.id, ...lvls).all()).results;
-    return json({ ok: true, files: r, max: 5 });
+    return json({ ok: true, files: r, max: 50 });
   }
   if (p === "/api/me/file") {
     const id = int(new URL(req.url).searchParams.get("id")), f = await DB.prepare("SELECT * FROM files WHERE id = ?1").bind(id).first();
     if (!f || !JSON.parse(enr.levels).includes(f.level)) return json({ ok: false }, 404);
     const d = await DB.prepare("SELECT n FROM downloads WHERE user_id = ?1 AND file_id = ?2").bind(u.id, id).first();
-    if (d && d.n >= 5) return json({ ok: false, error: M[u.lang || "ar"].dl_limit }, 429);
+    if (d && d.n >= 50) return json({ ok: false, error: M[u.lang || "ar"].dl_limit }, 429);
     const o = await env.UPLOADS.get(f.r2_key); if (!o) return json({ ok: false }, 404);
     await DB.prepare("INSERT INTO downloads (user_id, file_id, n, last) VALUES (?1,?2,1,?3) ON CONFLICT(user_id, file_id) DO UPDATE SET n = n + 1, last = excluded.last").bind(u.id, id, now()).run();
     const safe = f.title.replace(/[^\w\-. ]+/g, "_").slice(0, 60) || "file";

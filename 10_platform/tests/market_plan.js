@@ -28,7 +28,7 @@ if(!['127.0.0.1','localhost'].includes(new URL(baseURL).hostname)) throw Error('
     console.log('PASS mobile settings, named plan split, persistence');
     await set({reading:{enabled:true,who:'enrolled',daily:false,practice:true}});
     await s.goto('/test/?lang=ar');await s.click('#follow summary');await s.fill('#callback [name=name]','Demo QA');await s.fill('#callback [name=phone]','0107'+ts);
-    await s.check('#callback input[type=checkbox]');await s.click('#callback button');await s.waitForSelector('#callback:has-text("طلبك وصل")');
+    await s.check('#callback input[type=checkbox]');await s.click('#callback button');await s.waitForSelector('#callback:has-text("وصل طلبك")');
     await s.selectOption('#goal',{index:1});await Promise.all([s.waitForResponse(r=>r.url().includes('/api/activity')&&r.request().postData().includes('start')),s.click('#go')]);
     assert((await api(a,'admin/overview')).activity.started>0);
     assert((await api(a,'admin/questions')).some(q=>q.phone==='0107'+ts && q.topic==='تحديد المستوى'));
@@ -62,11 +62,11 @@ if(!['127.0.0.1','localhost'].includes(new URL(baseURL).hostname)) throw Error('
     await set({reading:{enabled:false}});assert.equal(await s.evaluate(()=>fetch('/api/me/reading').then(r=>r.status)),403);
     console.log('PASS practice, answers hidden, 55 XP, replay 0, score retained, explicit off');
     const eg=await api(s,'config');assert.equal(eg.currency.en,'EGP');
-    for(const country of ['DE','SA','US']){
+    for(const [country,code,pro] of [['SA','SAR',260],['DE','USD',75],['US','USD',75]]){
       await s.context().setExtraHTTPHeaders({'X-Test-Market':country});
-      const cfg=await s.evaluate(()=>fetch('/api/config').then(r=>r.json()));assert.equal(cfg.currency.en,'USD');
-      assert.equal(cfg.packages.find(x=>x.id==='pro').price_new,75);
-      assert.equal(cfg.builder.levels.A1,Math.round(eg.builder.levels.A1/40));
+      const cfg=await s.evaluate(()=>fetch('/api/config').then(r=>r.json()));assert.equal(cfg.currency.en,code);
+      assert.equal(cfg.packages.find(x=>x.id==='pro').price_new,pro);
+      assert(cfg.builder.levels.A1>=cfg.packages.find(x=>x.id==='a1').price_new,'a level in the builder is not cheaper than its plan: '+country);
     }
     await s.goto('/shop/?lang=en');await s.waitForSelector('#hPr:has-text("USD")');await shot(s,'shop-usd');
     const order=await s.evaluate(()=>fetch('/api/shop/package',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:'pro',level:'B1',currency:'EGP',total:1})}).then(r=>r.json()));

@@ -98,11 +98,11 @@ const QK = ['gram', 'voc', 'read', 'hear', 'fun', 'test'];
     for (let k = 1; k <= 100; k++) for (let g = 0; g <= k; g++) { const pct = (g * 100) / k; if (cp(g, k) !== (pct >= 80)) bad.push(g + '/' + k); }
     ok('the pass rule is exact for every quiz length 1–100 (79.x % never passes, 80 % always does)', m && !bad.length && cp(4, 5) && !cp(19, 24), bad.slice(0, 5).join(' ')); }
 
-  // ---- 4. attempts: a few per lesson and 6 hours
+  // ---- 4. attempts: ten per lesson and hour
   { const it = core(S, 1)[1]; let last = null;
-    if (QK.includes(it.k)) { const Q = keyOf('A1', it.k, it.id); for (let i = 0; i < 5; i++) last = await check(S1, 'A1', it.k, it.id, answers(Q, 0));
+    if (QK.includes(it.k)) { const Q = keyOf('A1', it.k, it.id); for (let i = 0; i < 10; i++) last = await check(S1, 'A1', it.k, it.id, answers(Q, 0));
       const sixth = await check(S1, 'A1', it.k, it.id, answers(Q, Q.length));
-      ok('attempts: after 5 failed tries in 6 hours the 6th is refused (429) with the waiting time', last.j.ok && sixth.s === 429 && sixth.j.error === 'tries' && sixth.j.wait_ms > 0, sixth.s + '');
+      ok('attempts: after 10 failed tries in one hour the 11th is refused (429) with the waiting time', last.j.ok && sixth.s === 429 && sixth.j.error === 'tries' && sixth.j.wait_ms > 0, sixth.s + '');
       sql(`DELETE FROM course_tries WHERE user_id = ${uid}`);   // the test goes on (the limit is counted from this log)
     } else ok('attempts: lesson 2 is a quiz lesson', false, it.k); }
 
