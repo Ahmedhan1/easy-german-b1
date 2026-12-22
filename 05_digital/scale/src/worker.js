@@ -382,7 +382,8 @@ var pubBook = /* @__PURE__ */ __name((b) => b.n ? { ...b, t: LIB[b.n].t, lv: LIB
 var pubOf = /* @__PURE__ */ __name((c) => PUBS.find((p) => (p.books || []).some((b) => b.c === c)), "pubOf");
 var realCover = /* @__PURE__ */ __name((b, pub, open, lockTxt) => `<a class="bk${open ? "" : " lock"}"${b.n ? ` data-lib="${b.n}"` : ` data-book="${b.c}"`} href="${open ? b.href : "#"}"${open ? "" : ' aria-disabled="true" tabindex="-1"'}>${open ? "" : `<span class="lk">\u{1F512} ${esc(lockTxt)}</span>`}<span class="cvw real"><img src="/_dabei/covers/${b.c}.webp" alt="${esc(b.t)}" loading="lazy" decoding="async"></span><span class="meta"><b><bdi lang="de" dir="ltr">${esc(b.t)}</bdi></b><span>${esc(pub)} \xB7 ${b.lv}</span></span></a>`, "realCover");
 // the free trial (licence written by the platform with note …:trial) opens book A1.1 only: no extra books, no Compass
-var isTrialLic = (lic) => /:trial$/.test(String(lic && lic.note || ""));
+// a paid plan always holds several books: a student who subscribed after the trial keeps the same key, so the note alone never decides
+var isTrialLic = (lic) => /:trial$/.test(String(lic && lic.note || "")) && (lic.books || []).length < 2;
 // the free trial reads only the first TRIAL_CHAPTERS chapters: the other chapters are not sent at all,
 // the book knows how many there are (BOOK.trial) so the reader can show the locked ones and the subscribe step
 var TRIAL_CHAPTERS = 2;
@@ -524,6 +525,12 @@ function withCsp(res) {
   const r = new Response(res.body, res); r.headers.set("Content-Security-Policy", csp()); return r;
 }
 var worker_default = {
+  // every 10 minutes: the main site publishes the topic of the day and writes ahead (Pages has no cron of its own).
+  // The key is read from the shared database; the call does nothing twice (idempotent on the other side).
+  async scheduled(ev, env, ctx) {
+    const k = await env.PDB.prepare("SELECT v FROM service_state WHERE k = 'tick_key'").first();
+    if (k && k.v) await fetch((env.MAIN_URL || "https://dabeideutsch.com") + "/api/cron/tick", { method: "POST", headers: { "X-Tick": k.v } }).then((r) => r.text());
+  },
   async fetch(req, env, ctx) {
     // capacity meter for the platform admin (sampled: 10% of requests count 10)
     if (env.PDB && ctx && Math.random() < 0.1) ctx.waitUntil(env.PDB.prepare("INSERT INTO hits (k, n, exp) VALUES (?1, 10, ?2) ON CONFLICT(k) DO UPDATE SET n = n + 10").bind("m:req_books:" + (/* @__PURE__ */ new Date()).toISOString().slice(0, 10), Math.floor(Date.now() / 1e3) + 40 * 86400).run().catch(() => {}));
