@@ -140,11 +140,12 @@ async function bkPutBig(key, buf, ct) {
   const w = await (await s3c()).put(DR, key, buf, { contentType: ct });
   if (!w.ok) throw new Error(`put ${key}: HTTP ${w.status}`);
 }
+// «backup:» keys (old copies of book files kept before an edit) stay in production: the standby does not need them
 async function kvDump(name, prefixes) {
   const id = IDS.kv[name], keys = []; let cursor = null;
   do {
     const j = await P.get(`/accounts/${PA}/storage/kv/namespaces/${id}/keys?limit=1000${cursor ? "&cursor=" + encodeURIComponent(cursor) : ""}`);
-    keys.push(...j.result); cursor = j.result_info && j.result_info.cursor;
+    keys.push(...j.result.filter((k) => !k.name.startsWith("backup:"))); cursor = j.result_info && j.result_info.cursor;
   } while (cursor);
   const parts = []; let lines = [], size = 0, n = 0;
   const flush = async () => {
@@ -160,8 +161,10 @@ async function kvDump(name, prefixes) {
       if (r.status === 404) return; if (!r.ok) throw new Error(`KV ${name}: HTTP ${r.status}`);
       out[j] = { n: k.name, v: Buffer.from(await r.arrayBuffer()).toString("base64"), ...(k.expiration ? { exp: k.expiration } : {}), ...(k.metadata ? { meta: k.metadata } : {}) };
     }), 4);
-    for (const e of out) if (e) { const l = JSON.stringify(e); lines.push(l); size += l.length; n++; }
-    if (size >= PART) await flush();
+    for (const e of out) if (e) {   // flushed inside the batch: 200 large book files together are over the JS string limit
+      const l = JSON.stringify(e); if (size && size + l.length > PART) await flush();
+      lines.push(l); size += l.length; n++;
+    }
   }
   await flush();
   const idx = Buffer.from(JSON.stringify({ name, keys: n, parts }));

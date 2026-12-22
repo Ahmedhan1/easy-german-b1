@@ -59,7 +59,7 @@ let pass = 0, fail = 0; const ok = (name, c, extra = '') => { c ? pass++ : fail+
     ok('selected word saved to My words', !!(W && W.w && W.w['kb:' + word.toLowerCase()]), word);
     // languages
     await p.click('.kb-lg button:nth-child(2)'); await p.waitForTimeout(400);
-    ok('Arabic interface', (await p.$eval('.kb-back', (e) => e.textContent)).includes('رجوع'));
+    ok('Arabic interface', (await p.$eval('.kb-back', (e) => e.textContent)).includes('العودة'));
     await p.click('.kb-lg button:nth-child(3)'); await p.waitForTimeout(400);
     ok('German interface', (await p.$eval('.kb-back', (e) => e.textContent)).includes('Zurück'));
     // licence

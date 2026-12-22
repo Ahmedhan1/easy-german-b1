@@ -4,7 +4,7 @@ Branch `claude/modest-newton-xiq6q4` (from `improve/platform-qa` @ 0876ce8d). He
 The original Codex workspace was not available; all work was rebuilt from 0876ce8d.
 
 ## State 2026-12-22 evening (read this first)
-- **Live:** website Pages `4ea5eb4e` = commit 29d3b1da (rollback: `3baf217a` = 03b61fa1, before that `0fb41f0c` = 14338e70); books: Pages project `easydeutsch` `af6c6bef` (this one serves books.dabeideutsch.com) and Worker `easygerman-a1` version 869ccdd1 (rollback 94ebd96b).
+- **Live:** website Pages `4ea5eb4e` = commit 29d3b1da (rollback: `3baf217a` = 03b61fa1, before that `0fb41f0c` = 14338e70); books: Pages project `easydeutsch` `b9d1f6db` (this one serves books.dabeideutsch.com) and Worker `easygerman-a1` version e60e2aff, both commit a008166b (rollback af6c6bef / 869ccdd1).
 - **New live:** kids' course redesigned with the video inside every unit (194 videos), videos inside 271 lessons (341 different), no channel/owner notes, new child and C1 voices, 65 Ausbildung photos, prices per country (`FX` in _worker.js; admin > shop), far fewer requests per student, clear Arabic on the public pages, header fits EN/DE.
 - **Tests:** learn 182, learn2 101, course 48, hire 63, interview 37, kids 36, lesson_videos 32, plan_day_one 88, seo 65, appnav 196, reading 74, access 37, roles 58, perms 46, mastery 54, levellocks 11 all pass. shop, subscribe, mockexam, bookvideos, trialui, words, continue, homework, plancard, public_pq: one FAIL each, "gis is not defined" (Google's sign-in script is blocked in the sandbox).
 - **Not tested:** video with sound, microphone, real parent mail, real quota exhaustion, live site signed in. `market_plan` stops at the callback form (Turnstile is blocked in the sandbox); `homework_receipts` needs the flag HOMEWORK_RECEIPTS=1.
@@ -12,7 +12,7 @@ The original Codex workspace was not available; all work was rebuilt from 0876ce
 - **Deploying from the sandbox:** the proxy replaces upload tokens: upload assets through the Cloudflare connector, then deploy without assets. From GitHub: `deploy.yml`.
 - **Backup account:** Sunday's schedule on `main` still checks out the old tool and fails; permanent fix = `dr.yml` on `main` (owner OK needed). By hand: run `dr.yml` on this branch.
 - **Do not touch trainer Mostafa Nasser's account** until the owner says so.
-- **Next:** pictures of `docs/photos/IMAGES_NEEDED_5.xlsx`; Egyptian wording inside the books (goals, buttons in `reader.js`, `src/shell.js`).
+- **Next:** pictures of `docs/photos/IMAGES_NEEDED_5.xlsx`; Egyptian wording inside the books (goals and grammar explanations, `i18n/ar`).
 
 ## Local setup (repeat in a fresh container)
 ```
