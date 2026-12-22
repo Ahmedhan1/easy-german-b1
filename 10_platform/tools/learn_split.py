@@ -16,7 +16,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PUB = os.path.join(ROOT, "public")
 OUT = os.path.join(PUB, "learn", "lv")
 LEVELS = ["A1", "A2", "B1", "B2", "C1"]
-OTHER = ["paid/hire.json", "teaser/hire.json", "paid/kids.json", "teaser/kids.json", "paid/kids-a1.pdf", "paid/kids-a2.pdf", "C1/book-c1.pdf"]   # written by tools/hire_build.py
+OTHER = ["paid/hire.json", "teaser/hire.json", "paid/kids.json", "teaser/kids.json", *(f"paid/kids-{a}{b}.pdf" for a in ("a1", "a2") for b in ("", "-en", "-de")), "C1/book-c1-1.pdf", "C1/book-c1-2.pdf"]   # written by tools/hire_build.py
 NAMES = ["grammar", "reading", "listening", "writing", "speaking", "fun", "exams"]
 TRIAL = json.load(open(os.path.join(ROOT, "content", "learn", "trial.json"), encoding="utf-8"))
 
@@ -33,7 +33,7 @@ def split(name, d):
     for k, v in d.items():
         if isinstance(v, list) and v and all(isinstance(x, dict) and lv_of(x) for x in v):
             for L in LEVELS:
-                out[L][k] = [x for x in v if lv_of(x) == L]
+                out[L][k] = [x for x in v if lv_of(x) == L or (L == "C1" and k == "playlists" and str(x.get("range", "")).endswith("C1"))]
             ids = want.get(k, [])
             out["trial"][k] = [x for x in v if x.get("id") in ids]
             out["teaser"][k] = [y for y in (short(x, ids) for x in v if lv_of(x) == "A1") if y]   # titles only: what the trial does not open
