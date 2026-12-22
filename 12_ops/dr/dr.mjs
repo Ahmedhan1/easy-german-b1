@@ -227,6 +227,11 @@ export function kvPlan(dump, state, now = Date.now() / 1000) {
   for (const k of Object.keys(state)) if (!want.has(k)) del.push(k);
   return { put, del };
 }
+export function bulkChunks(put, keys = 100, bytes = 40e6) {
+  const out = []; let cur = [], size = 0;
+  for (const e of put) { const n = (e.v || "").length + 1000; if (cur.length && (cur.length >= keys || size + n > bytes)) { out.push(cur); cur = []; size = 0; } cur.push(e); size += n; }
+  if (cur.length) out.push(cur); return out;
+}
 async function mirrorKv() {
   need(); const I = await ids(); const rep = [], now = Date.now() / 1000;
   // the free write limit is per account per UTC day, so count the writes of every run of the day
@@ -242,8 +247,8 @@ async function mirrorKv() {
       const entries = gunz(raw).toString("utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l));
       for (const e of entries) if (!(e.exp && e.exp < now + 120)) want.add(e.n);
       const { put } = kvPlan(entries, st, now); todo += put.length;
-      for (let i = 0; i < put.length && cap > 0; i += 100) {
-        const chunk = put.slice(i, i + Math.min(100, cap));
+      for (const group of bulkChunks(put)) {   // a bulk request holds 100 keys and stays well below the 100 MB body limit (HTTP 413)
+        if (cap <= 0) break; const chunk = group.slice(0, cap);
         await B.put(`/accounts/${BA}/storage/kv/namespaces/${I.kv[n]}/bulk`, { json: chunk.map((e) => ({ key: e.n, value: e.v, base64: true, ...(e.exp ? { expiration: e.exp } : {}), ...(e.meta ? { metadata: e.meta } : {}) })) });
         for (const e of chunk) st[e.n] = e.h; cap -= chunk.length; w += chunk.length;
         await save();

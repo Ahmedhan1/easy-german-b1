@@ -3,7 +3,7 @@
 import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'; import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { sign } from './s3.mjs';
-import { kvPlan, tableCounts } from './dr.mjs';
+import { bulkChunks, kvPlan, tableCounts } from './dr.mjs';
 const HERE = path.dirname(fileURLToPath(import.meta.url)), ROOT = path.join(HERE, '..', '..');
 let pass = 0, fail = 0; const ok = (n, c, x = '') => { c ? pass++ : fail++; console.log((c ? 'PASS ' : 'FAIL ') + n + (x ? ' — ' + x : '')); };
 const s = sign({ method: 'GET', host: 'examplebucket.s3.amazonaws.com', path: '/test.txt', headers: { range: 'bytes=0-9' }, body: '', region: 'us-east-1',
@@ -19,6 +19,8 @@ try {
   ok('standby books: no custom domains, backup D1 + both KV, no redirect to the real books host', !/custom_domain|routes/.test(books) && books.includes('aaaaaaaa-1111') && books.includes('bks0000') && books.includes('lic0000') && /CANONICAL_HOST = ""/.test(books) && /MAIN_URL = "https:\/\/dabei-standby\.pages\.dev"/.test(books) && /name = "dabei-books-standby"/.test(books));
 } finally { if (had) fs.writeFileSync(stb, had); else fs.rmSync(stb, { force: true }); fs.rmSync(out, { recursive: true, force: true }); }
 const dump = [{ n: 'a', v: 'AA==' }, { n: 'b', v: 'Ag==' }, { n: 'old', v: 'Aw==', exp: 1000 }];
+const bc = bulkChunks([...Array(250)].map((_, i) => ({ n: 'k' + i, v: 'x'.repeat(i < 5 ? 15e6 : 10) })));
+ok('bulk writes: at most 100 keys and 40 MB per request, nothing lost', bc.flat().length === 250 && bc.every((g) => g.length <= 100 && g.reduce((a, e) => a + e.v.length, 0) <= 40e6));
 const p1 = kvPlan(dump, {}, 5000);
 ok('KV plan: new keys written, expired keys skipped', p1.put.map((e) => e.n).join() === 'a,b' && !p1.del.length);
 const st = Object.fromEntries(p1.put.map((e) => [e.n, e.h])); st.gone = 'x';
