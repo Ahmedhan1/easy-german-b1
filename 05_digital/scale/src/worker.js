@@ -3,7 +3,7 @@ var __name = (target, value) => __defProp(target, "name", { value, configurable:
 
 // src/worker.js
 import ADMIN_HTML from "./admin.html";
-import { page as shellPage, shellLang, T as ST, cover, LV_COL } from "./shell.js";
+import { page as shellPage, shellLang, T as ST, cover, LV_COL, EXTRA, extraTiles, extraShelf } from "./shell.js";
 import AV from "./assetv.js";
 const dv = (f) => `/_dabei/${f}?v=${AV[f] || "0"}`;   // versioned reader files (DEP-02)
 var SESSION_DAYS = 365, REFRESH_DAYS = 30, IDLE_DAYS = 60, SELF_REMOVALS = 2;
@@ -305,11 +305,11 @@ async function ssoMake(env, key, name) {
   return b64u(iv) + "." + b64u(await crypto.subtle.encrypt({ name: "AES-GCM", iv }, k, enc.encode(JSON.stringify({ k: key, n: String(name || "").slice(0, 40), e: Date.now() + 12e4 }))));
 }
 __name(ssoMake, "ssoMake");
-var SSO_TO = /^\/(a1|a2|b1|b2|kompass\/(a1|a2|b1|b2)|band\d{1,3}\/(#k\d{1,3}|\?review=1)?)?$/;
+var SSO_TO = /^\/(a1|a2|b1|b2|c1|kids|kompass\/(a1|a2|b1|b2)|band\d{1,3}\/(#k\d{1,3}|\?review=1)?)?$/;
 var LOGIN_BOX = /* @__PURE__ */ __name((max, lang = "en", note = "") => {
   const t = ST[lang] || ST.en;
   return `<div class="gate"><section><span class="kick">${t.gateK}</span><h1>${t.gateH}</h1><p class="lead">${t.gateP}</p><ul class="feats">${t.feats.map((f) => `<li>${f}</li>`).join("")}</ul>
-<div class="pills">${Object.entries(LV_COL).map(([k, c]) => `<span class="pill" style="--c:${c[0]}">${k}</span>`).join("")}</div></section>
+<div class="pills">${Object.entries(LV_COL).map(([k, c]) => `<span class="pill" style="--c:${c[0]}">${k}</span>`).join("")}<span class="pill" style="--c:${EXTRA.C1.col[0]}">C1</span><span class="pill" style="--c:${EXTRA.KIDS.col[0]}">${EXTRA.KIDS.nm[lang] || EXTRA.KIDS.nm.en}</span></div></section>
 <section class="card" aria-labelledby="gh">${note}<h2 id="gh" style="font-size:20px;margin-bottom:4px">${t.ssoH}</h2><p class="muted">${t.ssoX}</p>
 <a class="btn full" href="${MAIN}/api/me/books">${t.sso}</a><div class="or">${t.or}</div>
 <form id="f" novalidate><label for="k" style="font-weight:700;display:block;margin-bottom:6px">${t.keyL}</label><input id="k" class="in" placeholder="XXXX-XXXX-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" required dir="ltr" aria-describedby="kx m"><p id="kx" class="muted" style="margin:6px 0 12px">${t.keyX(max)}</p><button class="btn ghost full" type="submit">${t.act}</button></form><p id="m" class="muted" role="status" aria-live="polite" style="margin-top:10px"></p></section></div>`;
@@ -739,7 +739,7 @@ async function handle(req, env) {
       }).join("");
       return P({ title: "dabei Deutsch – " + t.choose, body: `<div class="hello"><div><h1>${t.hi(esc(s.lic.name))}</h1><p class="muted" style="margin:6px 0 0;font-size:15px">${t.hiX}</p></div>
         <div class="acc"><span>${t.licFor} <b>${esc(s.lic.name)}</b></span><span>${t.devN(s.lic.devices.length, mx)}</span><a class="btn ghost sm" href="/account">${t.manage}</a></div></div>
-        <h2 class="sr" style="font-size:20px;margin:0 0 12px">${t.choose}</h2><div class="lvgrid">${tiles}</div>${await pubTiles(env, req, s.lic, lang)}` });
+        <h2 class="sr" style="font-size:20px;margin:0 0 12px">${t.choose}</h2><div class="lvgrid">${tiles}${extraTiles(lang, MAIN)}</div>${await pubTiles(env, req, s.lic, lang)}` });
     }
     if (p === "/account" || p === "/account/") {
       if (!s) return new Response(null, { status: 302, headers: { Location: "/" } });
@@ -752,6 +752,12 @@ async function handle(req, env) {
         <p style="margin-top:22px"><a class="btn ghost" href="/logout">${t.out}</a></p>
         <script>if(document.getElementById('cp'))document.getElementById('cp').onclick=function(){var b=this,k=document.getElementById('lk'),done=function(){b.textContent=${JSON.stringify(t.copied)}},old=function(){var r=document.createRange();r.selectNodeContents(k);var g=getSelection();g.removeAllRanges();g.addRange(r);try{document.execCommand('copy')}catch(x){}done()};navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(k.textContent.trim()).then(done,old):old()};
         document.addEventListener('click',async function(e){var b=e.target.closest('[data-rm]');if(!b||!confirm(${JSON.stringify(t.rmQ)}))return;b.disabled=true;try{var r=await fetch('/api/device/remove',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:b.dataset.rm})});var j=await r.json();if(j.ok)b.closest('li').remove();else{alert(j.error||'Error');b.disabled=false}}catch(x){alert(${JSON.stringify(t.noConn)});b.disabled=false}});<\/script>` });
+    }
+    const xs = p.match(/^\/(c1|kids)\/?$/);
+    if (xs) {
+      if (!s) return new Response(null, { status: 302, headers: { Location: "/" } });
+      const k = xs[1].toUpperCase(), X = EXTRA[k];
+      return P({ title: `dabei Deutsch ${X.big} – ${t.lib}`, lv: k, crumbs: [["/", t.lib], [null, X.nm[lang] || X.nm.en]], body: extraShelf(k, lang, MAIN) });
     }
     const lv = p.match(/^\/(a1|a2|b1|b2)\/?$/);
     if (lv) {

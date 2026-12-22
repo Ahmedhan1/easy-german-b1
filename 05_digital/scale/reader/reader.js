@@ -24,7 +24,7 @@
   var $ = function (s, r) { return (r || document).querySelector(s); }, $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   // a way out of every book page: back to the library and back to the learning platform (always visible)
   (function homeBar() {
-    var h = location.hostname, main = /^books\./.test(h) ? "https://" + h.slice(6) + "/app/" : "https://dabeideutsch.com/app/";
+    var h = location.hostname, main = /^books\./.test(h) ? "https://" + h.slice(6) + "/app/#back" : "https://dabeideutsch.com/app/#back";   // back to the lesson and the place the reader came from
     var L = { en: ["Library", "My course"], ar: ["المكتبة", "العودة إلى المنصة"], de: ["Bibliothek", "Mein Kurs"] }[lang] || ["Library", "My course"];
     var n = document.createElement("nav"); n.className = "dabei-home"; n.setAttribute("aria-label", "dabei Deutsch");
     n.innerHTML = '<a href="/">📚 ' + L[0] + '</a><a href="' + main + '">← ' + L[1] + "</a>";
@@ -34,6 +34,26 @@
       ".dabei-home a:focus-visible{outline:3px solid #F5B700;outline-offset:2px}@media print{.dabei-home{display:none}}";
     document.head.appendChild(css);
     (document.body ? Promise.resolve() : new Promise(function (r) { document.addEventListener("DOMContentLoaded", r); })).then(function () { document.body.appendChild(n); });
+  })();
+  // back to exactly where you were: every page of the book keeps its scroll position in its own history entry; the ↩ button,
+  // the phone's Back key and the browser's Back button return to the same page at the same place
+  (function backSpot() {
+    var hold = 0, t = 0, W = { en: "Back to where you were", ar: "رجوع إلى المكان السابق", de: "Zurück zur letzten Stelle" }[lang] || "Back";
+    try { history.scrollRestoration = "manual"; } catch (e) {}
+    var st = function () { return (history.state && history.state.dd) || null; };
+    var put = function (o) { try { var s = {}; for (var k in history.state || {}) s[k] = history.state[k]; s.dd = o; history.replaceState(s, ""); } catch (e) {} };
+    var save = function () { if (hold) return; var s = st() || { n: 0 }; put({ n: s.n, y: Math.round(window.scrollY) }); };
+    var last = (st() || {}).n || 0;
+    var btn = function () { var h = $(".dabei-home"); if (!h) return; var b = $(".dabei-back", h), n = (st() || {}).n || 0; if (!n) { if (b) b.remove(); return; } if (b) return;
+      b = document.createElement("button"); b.type = "button"; b.className = "dabei-back"; b.title = W; b.setAttribute("aria-label", W); b.textContent = document.documentElement.dir === "rtl" || lang === "ar" ? "↪" : "↩";
+      b.style.cssText = "background:#F5B700;color:#14213D;border:0;border-radius:999px;min-width:48px;min-height:44px;font:700 20px/1 system-ui,sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25);flex:none"; b.onclick = function () { history.back(); }; h.insertBefore(b, h.firstChild); };
+    var go = function (y) { var me = ++hold, t0 = Date.now(), ok = 0, ev = ["wheel", "touchstart", "pointerdown", "keydown"], end = function () { ev.forEach(function (k) { window.removeEventListener(k, end, true); }); if (hold === me) hold = 0; me = -1; save(); };
+      ev.forEach(function (k) { window.addEventListener(k, end, true); });
+      (function step() { if (me < 0 || hold !== me) return; if (Date.now() - t0 > 4000) return end(); var m = document.documentElement.scrollHeight - innerHeight, to = Math.min(y, Math.max(0, m)); if (Math.abs(window.scrollY - to) > 2) { window.scrollTo({ top: to, behavior: "instant" }); ok = 0; } else if (m >= y - 2 && ++ok > 15) return end(); setTimeout(step, 60); })(); };
+    window.addEventListener("scroll", function () { clearTimeout(t); t = setTimeout(save, 200); }, { passive: true }); window.addEventListener("pagehide", save);
+    document.addEventListener("click", function (e) { if (e.target.closest && e.target.closest("a[href]")) { clearTimeout(t); save(); } }, true);
+    window.addEventListener("popstate", function () { clearTimeout(t); hold = 0; var s = st(); if (s) { last = s.n; if (s.y != null) go(s.y); } else { last++; put({ n: last }); } setTimeout(btn, 0); });
+    window.addEventListener("load", function () { btn(); var s = st(); if (s && s.y) go(s.y); });
   })();
   // free trial: the server sends only the open chapters (BOOK.trial = {open, total, locked}); a reminder bar on every visit
   var SUB = (/^books\./.test(location.hostname) ? "https://" + location.hostname.slice(6) : "https://dabeideutsch.com") + "/app/#shop";
