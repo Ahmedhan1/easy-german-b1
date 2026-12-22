@@ -73,22 +73,5 @@ export function step(f,dt){
  next(f);return "warn";
 }
 
-// Short synthetic effects, activated from the user's click only.
-let context;
-export function sound(event,on){
- if(!on||!window.AudioContext)return;
- try{
-   context??=new AudioContext();
-   if(context.state==="suspended")context.resume().catch(()=>{});
-   const [a,b,length,volume]=({hit:[120,22,.65,.18],fire:[170,36,.5,.1],burst:[260,25,.9,.15],
-     move:[480,640,.09,.045],dodge:[320,870,.33,.06],heal:[330,660,.63,.08],
-     win:[392,1046,1,.08],loss:[152,38,1,.1],warn:[94,56,.4,.05]})[event]||[];
-   if(!a)return;
-   const osc=context.createOscillator(),amp=context.createGain(),start=context.currentTime;
-   osc.type=b<70?"triangle":"sine";osc.frequency.value=a;
-   osc.frequency.exponentialRampToValueAtTime(b,start+length);
-   amp.gain.setValueAtTime(.001,start);amp.gain.linearRampToValueAtTime(volume,start+.018);
-   amp.gain.exponentialRampToValueAtTime(.001,start+length);
-   osc.connect(amp).connect(context.destination);osc.start();osc.stop(start+length);
- }catch{/* Silent mode for browsers without audio output. */}
-}
+// Effects are made in the browser (../sfx.js).
+export function sound(event,on){if(on)window.ASFX?.play(event)}

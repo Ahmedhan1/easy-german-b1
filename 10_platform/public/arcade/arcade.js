@@ -38,6 +38,16 @@
     if (!j.ok) { M.innerHTML = `<div class="note"><p>${esc(j.error || T.err)}</p><button class="abtn" id="rt">↻</button></div>`; $("#rt").onclick = hub; return; }
     A = j.arcade;
     if (!A.open) { M.innerHTML = `<div class="ahero"><h1>${T.hub}</h1></div><div class="note"><h2>${T.closed}</h2><p>${T.closedX}</p><a class="abtn ghost" href="/app/">← ${T.back}</a></div>`; return; }
+    // the three games of the hub. The older story games (GAMES below) are retired: only the team can still open them, /arcade/?archive=1
+    if (!(A.staff && new URLSearchParams(location.search).has("archive"))) {
+      const card = (href, art, name, x, tag) => `<article class="game"><div class="art" style="background-image:url('${art}')"><b>${esc(L(tag))}</b></div><div class="bd"><h3 lang="de" dir="ltr">${name}</h3><p>${esc(L(x))}</p><div class="act"><a class="abtn" href="${href}?lang=${lang}">${T.play} ▸</a></div></div></article>`;
+      M.innerHTML = `<div class="ahero"><h1>${T.hub}</h1><p>${esc(L({ ar: "ثلاث ألعاب تتعلم فيها الألمانية وأنت تلعب: اسمع الجملة، افهمها، ثم تصرّف.", en: "Three games that teach German while you play: hear the sentence, understand it, act.", de: "Drei Spiele, mit denen du Deutsch lernst: Satz hören, verstehen, handeln." }))}</p></div>
+        ${A.staff && !A.flag.enabled ? `<div class="note"><h2>🛠 ${T.staff}</h2><p>${T.stOff}</p></div>` : ""}<div class="games">${[
+        card("/arcade/krone/", "/arcade/art/krone.webp", "Drachenreich", { ar: "عالم مفتوح: ابنِ مملكتك، وحلّق على تنينك، ونفّذ المهام بالألمانية.", en: "An open world: build your realm, fly your dragon and follow orders in German.", de: "Offene Welt: Baue dein Reich, flieg auf deinem Drachen und erfülle Aufträge auf Deutsch." }, { ar: "70 جملة مسموعة", en: "70 spoken lines", de: "70 gesprochene Sätze" }),
+        card("/arcade/drache/", "/arcade/art/drache.webp", "Drachenflug", { ar: "18 مهمة طيران: اسمع النداء واختر البوابة الصحيحة قبل العاصفة.", en: "18 flight missions: hear the call and pick the right gate before the storm.", de: "18 Flugmissionen: Hör den Ruf und wähle das richtige Tor vor dem Sturm." }, { ar: "الاستماع والقواعد", en: "Listening and grammar", de: "Hören und Grammatik" }),
+        card("/arcade/kurier/", "/arcade/art/kurier.webp", "Kiez-Kurier", { ar: "قُد الدراجة في شوارع برلين ووصّل كل طرد إلى باب der أو die أو das.", en: "Ride through Berlin and deliver every parcel to the der, die or das door.", de: "Fahr durch Berlin und bring jedes Paket zur Tür der, die oder das." }, { ar: "6 أحياء · 72 كلمة", en: "6 districts · 72 words", de: "6 Viertel · 72 Wörter" })].join("")}</div>`;
+      return;
+    }
     const runs = A.runs || [], hrs = (iso) => { const h = Math.max(0, Math.round((Date.parse(iso) - Date.now()) / 36e5)); return h + " h"; };
     let note = "";
     if (A.staff) note = `<div class="note"><h2>🛠 ${T.staff}</h2><p>${!A.flag.enabled ? T.stOff : A.flag.staff_only ? T.stStaff : T.stAll}</p></div>`;
@@ -71,10 +81,7 @@
       skill.textContent = skills[i];
       art.append(skill);
     });
-    M.insertAdjacentHTML("afterbegin", `<section class="courier" style="background:linear-gradient(120deg,#102044,#23677b)"><div><b lang="de">Drachenflug</b>${L({ar:"طيران حر ثلاثي الأبعاد · مواجهة تنين العاصفة",en:"3D flight · Challenge the storm dragon",de:"3D-Flug · Besiege den Sturmdrachen"})}</div><a class="abtn" href="/arcade/drache/?lang=${lang}">${T.play} ▸</a></section>`);
     M.insertAdjacentHTML("beforeend", `<section class="courier" style="background:linear-gradient(90deg,#09243aea,#09243ac9),url(/arcade/sternpost/sky.webp) center/cover"><img width="76" height="60" alt="" src="/arcade/sternpost/ship.svg"><div><b lang="de">Sternpost</b>${L({ar:"بريد النجوم · ٦ رحلات وتحدي يومي",en:"Star mail · 6 flights and a daily challenge",de:"6 Flüge und eine Tagesmission"})}</div><a class="abtn" href="/arcade/sternpost/?lang=${lang}">${T.play} ▸</a></section>`);
-    if (A.staff) M.insertAdjacentHTML("beforeend", `<section class="courier"><div><b lang="de">Kiez-Kurier</b>${skills[3]}</div><a class="abtn" href="/arcade/kurier/">${T.play} ▸</a></section>`);
-    M.insertAdjacentHTML("afterbegin",`<section class="courier" style="background:linear-gradient(100deg,#091827ed,#0b24368c),url('/arcade/drache/fjord.webp') center/cover"><div><b lang="de">Drachenreich</b>${L({ar:"عالم مفتوح · ابنِ مملكتك وحلّق بحرية",en:"Open world · Build your realm and fly freely",de:"Offene Welt · Baue dein Reich und fliege frei"})}</div><a class="abtn" href="/arcade/krone/?lang=${lang}">${T.play} ▸</a></section>`);
     const tb = $("#trial"); if (tb) tb.onclick = async () => { tb.disabled = true; const r = await api("/api/me/arcade/trial", {}).catch(() => ({})); if (!r.ok) toast(r.error === "used" ? T.trialUsed : T.err, true); hub(); };
     $$("[data-play]").forEach((b) => (b.onclick = () => startRun(b.dataset.play, b.dataset.run, b)));
     const lb = $("[data-lod]"); if (lb) lb.onclick = () => window.LOD.home(M, hub);

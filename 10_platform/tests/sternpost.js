@@ -20,7 +20,7 @@ const path='/arcade/sternpost/?lang=';
  await p.goto('/admin/');await p.fill('#pw',process.env.ADMIN_PW||'local-test-pass-123');await p.keyboard.press('Enter');
  await p.waitForSelector('.kpi');
  assert.equal(await p.evaluate(()=>fetch('/api/admin/preview',{method:'POST'}).then(r=>r.status)),200);
- await p.goto('/arcade/');await p.click('a[href^="/arcade/sternpost/"]');await p.waitForSelector('.poster');
+ await p.goto('/arcade/?archive=1');await p.click('a[href^="/arcade/sternpost/"]');await p.waitForSelector('.poster');
  await p.goto(path+'en');await p.waitForSelector('.poster');await shot('map');
  let requests=0;
  p.on('request',r=>{if(r.url().includes('/api/'))requests++;});

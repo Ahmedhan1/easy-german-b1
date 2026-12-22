@@ -271,25 +271,16 @@ function scan(){
  data.lots.forEach((b,i)=>{if(b)check(...positions[i],8+b[0],-1)});
  word=nearest?.index??(air()?17:s.mounted?7:6);
 }
-// Original example sentences, fallback narration synthesized locally with SVOX Pico.
-const audioPath=i=>"./speech/"+i+".mp3";
-let clip=null,soundId=0;
-function silence(){
- soundId++;window.speechSynthesis?.cancel();
- if(clip){clip.pause();clip=null;}
-}
+// Every sentence is recorded (tools/arcade_voices.py): words, orders, calls, cries, journeys, in this order.
+const audioPath=i=>"./speech/"+i+".mp3?v=2";
+const clip=new Audio();
+let soundId=0;
+function silence(){soundId++;clip.pause()}
 function speak(i){
  if(!voice)return;
  silence();
  const id=soundId;
- const fallback=()=>{
-   if(id!==soundId||!voice)return;
-   clip=new Audio(audioPath(i));clip.play().catch(()=>{if(id===soundId)toast(t("اضغط Deutsch لإعادة الصوت","Tap Deutsch to replay","Zum Anhören Deutsch drücken"))});
- };
- const local=window.speechSynthesis?.getVoices().find(v=>v.localService&&v.lang.startsWith("de"));
- if(!local)return fallback();
- const u=new SpeechSynthesisUtterance(words[i]?words[i][0]+". "+words[i][3]:[...orders,...calls,...cries,...journeys][i-words.length][0]);
- u.voice=local;u.lang="de-DE";u.rate=.84;u.onerror=fallback;speechSynthesis.speak(u);
+ clip.src=audioPath(i);clip.play().catch(()=>{if(id===soundId&&voice)toast(t("اضغط Deutsch لإعادة الصوت","Tap Deutsch to replay","Zum Anhören Deutsch drücken"))});
 }
 function lesson(i,collect=false){
  const [name,,,line,a,e]=words[i],j=nearest?.site??-1;

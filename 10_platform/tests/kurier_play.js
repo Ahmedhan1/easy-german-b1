@@ -1,6 +1,6 @@
 // Run from 10_platform: node tests/kurier_play.js   (site on :8788; SHOTS=dir for screenshots)
-// Kiez-Kurier (arcade, staff preview): the whole game played in a real browser, every district to its end.
-//  - who may open it: a guest is sent to the login, a student sees «staff preview», staff get the map
+// Kiez-Kurier (arcade): the whole game played in a real browser, every district to its end.
+//  - who may open it: a guest is sent to the login, a student gets the map when the arcade is open
 //  - map: six districts, only the first open; garage with five bikes, one owned; how-to-play
 //  - district intro: twelve words with article colours, each one spoken
 //  - district 1 (desktop, keyboard): every parcel to the right door, bottles collected → 3 stars, district 2 opens,
@@ -21,7 +21,7 @@ const axe = async (p, n) => { if (!AXE) return ok(`${n}: axe-core available`, fa
   const r = await p.evaluate(() => axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] } }).then((x) => x.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical').map((v) => v.id + '×' + v.nodes.length + ' ' + v.nodes[0].target.join(' '))));
   ok(`${n}: axe WCAG 2.1 AA, no serious/critical findings`, !r.length, r.join(' | ')); };
 const HOOK = () => { window.__osc = 0; window.__said = []; const C = window.AudioContext; if (C) { const o = C.prototype.createOscillator; C.prototype.createOscillator = function () { window.__osc++; return o.call(this); }; }
-  const w = setInterval(() => { if (window.DSpeak) { clearInterval(w); const s = DSpeak.speak; DSpeak.speak = (l, r, o) => { window.__said.push(l[0][1]); return s(l, r, o); }; } }, 5); };
+const pl = HTMLMediaElement.prototype.play; HTMLMediaElement.prototype.play = function () { if (/kurier\/speech\//.test(this.src)) window.__said.push(decodeURIComponent(this.src.split('/').pop().replace('.mp3', '')).replace('-', ' ')); return pl.call(this); }; };
 
 // the player: drives the bike from the game's state. plan(k, word) → lane to choose for parcel k (null = the right one)
 async function ride(p, plan, how) {
@@ -63,7 +63,8 @@ const fits = (p) => p.evaluate(() => { const vw = visualViewport.width; const sm
     const ts = String(Date.now()).slice(-7), st = await fetch(B + '/api/auth/register', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ first_name: 'Kur', last_name: 'St', phone: '0106' + ts, email: `kur${ts}@example.com`, password: 'secret123', country: 'Egypt', city: 'Cairo', birth_date: '1995-01-01', birth_place: 'Cairo', lang: 'en' }) });
     const ck = (st.headers.getSetCookie() || []).map((h) => h.split(';')[0]).filter(Boolean).map((kv) => { const [k, ...v] = kv.split('='); return { name: k, value: v.join('='), url: B }; });
     const sc = await b.newContext(); await sc.addCookies(ck); await sc.addInitScript(() => localStorage.setItem('dd_lang', 'en')); const ps = await sc.newPage(); await ps.goto(B + '/arcade/kurier/'); await ps.waitForSelector('.kcard h2', { timeout: 15000 });
-    ok('a student sees «staff preview», no game (no change to who may play what)', /staff preview/.test(await ps.innerText('#kmain')) && !(await ps.$('.kmap')), (await ps.innerText('#kmain')).slice(0, 80)); await sc.close();
+    const op = await ps.evaluate(() => fetch('/api/me/arcade').then((r) => r.json()).then((j) => j.arcade.open));
+    ok(`a student plays exactly when the arcade is open (now: ${op})`, !!(await ps.$('.kmap')) === op, (await ps.innerText('#kmain')).slice(0, 80)); await sc.close();
 
     // ------------------------------------------------ staff, desktop: map, intro, district 1 perfect
     const login = async (c) => { const p = await c.newPage(); p.on('pageerror', (e) => errs.push(e.message)); await p.goto(B + '/admin/'); await p.waitForSelector('#pw', { state: 'visible' }); await p.fill('#pw', 'local-test-pass-123'); await p.keyboard.press('Enter'); await p.waitForTimeout(1500);

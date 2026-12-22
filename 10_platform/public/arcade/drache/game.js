@@ -5,8 +5,7 @@ let lang=new URLSearchParams(location.search).get("lang");
 try{lang ||= localStorage.dd_lang;}catch{}
 const t=(a,e,d)=>lang==="en"?e:lang==="de"?d:a;
 document.documentElement.dir=t("rtl","ltr","ltr");document.documentElement.lang=t("ar","en","de");
-const home=t("البداية","Home","Start"),play=t("ابدأ المغامرة","Take flight","Losfliegen"),training=t("تدريب هادي","Calm practice","Ruhig üben");
-const practice=`<a href="/arcade/sternpost/?lang=${document.documentElement.lang}">${training}</a>`;
+const home=t("البداية","Home","Start"),play=t("ابدأ المغامرة","Take flight","Losfliegen");
 const btn=(id,text,css="")=>`<button id="${id}" class="${css}">${text}</button>`;
 const zones=[t("وادي الشمس","Sun Valley","Sonnental"),t("جزر الجمر","Ember Isles","Glutinseln"),t("عرش العاصفة","Storm Throne","Sturmthron")];
 const missions=[
@@ -34,26 +33,20 @@ const missions=[
 let scene,mode="loading",last=0,clock=0,step=0,round,level,deck,hearts,energy,combo,total,marks,needed,score,perks,mistakes,slow=false,muted=false,high=0,seed=1,daily=false;
 const state={menu:true,fight:false,bank:0,pitch:0,distance:0,x:0,y:3,guard:0,beam:0,objects:[]};
 const held=new Set(),aim={x:0,y:3};
-let timer,ctx,charge=0,attack=false,rings=0;
+let timer,charge=0,attack=false,rings=0;
 function notify(msg,duration=1550){
  clearTimeout(timer);$("#toast").dir="auto";$("#toast").textContent=msg;
  timer=setTimeout(()=>$("#toast").textContent="",duration);
 }
-function note(f){
- if(muted||!window.AudioContext)return;
- try{
- ctx ||= new AudioContext();
- const o=ctx.createOscillator(),g=ctx.createGain();o.type="triangle";
- o.frequency.setValueAtTime(f,ctx.currentTime);o.frequency.exponentialRampToValueAtTime(f*1.45,ctx.currentTime+.2);
- g.gain.setValueAtTime(.13,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+.36);
- o.connect(g).connect(ctx.destination);o.start();o.stop(ctx.currentTime+.37);
- }catch{}
-}
+const say=new Audio();
+const note=k=>{if(!muted)window.ASFX?.play(k);};
+// every sentence of the missions is recorded (tools/arcade_voices.py): file number = place in missions
+const lines=missions.flat().map(r=>r[0].replace("…",r[1]).replace(" .","."));
+const hush=()=>{say.pause();};
 function speak(line){
- if(muted||!window.speechSynthesis)return;
- speechSynthesis.cancel();
- const u=new SpeechSynthesisUtterance(line);u.lang="de-DE";u.rate=.9;
- speechSynthesis.speak(u);
+ const n=lines.indexOf(line);
+ if(muted||n<0)return;
+ say.src="./speech/"+n+".mp3";say.play().catch(()=>{});
 }
 const rng=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296);
 function mix(a){
@@ -164,7 +157,7 @@ function finishStage(win){
    if(kind===5)decisions[chapter]=choice;
    try{localStorage.setItem(progressKey,JSON.stringify(stars));localStorage.setItem(progressKey+".story",JSON.stringify(decisions));}catch{storage=false;}
  }
- mode="chapterEnd";note(win?810:130);
+ mode="chapterEnd";note(win?"win":"loss");
  const ending=stage===17&&win;
  panel(`<section class="card"><small>${stage+1}　/　18 · ${names[stage]}</small>
  <h1>${ending?t("رجعت أخت لينا!","Lina’s sister is home!","Linas Schwester ist zurück!"):win?"★".repeat(rank)+"☆".repeat(3-rank):t("جرّب مسارًا آخر","Try another route","Anderer Kurs")}</h1>
@@ -203,17 +196,17 @@ function campaignAction(a){
  if(a==="repeat")return briefingStage(stage);
  if(a==="nextStage")return briefingStage(stage+1);
  if(a==="focus"&&mode==="fly"&&cool<=0){
-   focus=chosen===2?5:3;cool=earned()>=24?7:11;note(395);refresh();
+   focus=chosen===2?5:3;cool=earned()>=24?7:11;note("shield");refresh();
  }
  if(mode!=="puzzle")return;
  const order=clues[chapter][0];
  if(a.startsWith("pipe")){
-   moves++;grid.tiles[id]=grid.tiles[id].map(x=>(x+1)%4);note(300+id*12);
+   moves++;grid.tiles[id]=grid.tiles[id].map(x=>(x+1)%4);note("tap");
    if(beam(grid.tiles,grid.n).win)return finishStage(true);
  }
  if(a==="clue")helpUsed=true;
  if(a==="undo")attempt.pop();
- if(a.startsWith("glyph")){moves++;attempt.push(order[(id+chapter+1)%order.length]);note(340+id*40);}
+ if(a.startsWith("glyph")){moves++;attempt.push(order[(id+chapter+1)%order.length]);note("tap");}
  if(a==="verify"){
    if(order.join("")===attempt.join(""))return finishStage(true);
    retries++;attempt=[];puzzle();return notify(t("راجع الترتيب","Check the order","Prüfe die Reihenfolge"));
@@ -229,7 +222,7 @@ function menu(){
  <p>${t("تلات ممالك، تنين واحد. اتبع النداءات الألمانية واكسر سيطرة تنين العاصفة.","Three realms. One dragon. Follow the German calls and break the storm dragon’s hold.","Drei Reiche. Ein Drache. Folge den Rufen und besiege den Sturmdrachen.")}</p>
  <small>★ ${high}　·　${t("أفضل رحلة","Best flight","Bester Flug")}</small>
  <div class="row">${btn("map",mapLabel+" · 18","gold")}${btn("play",t("طيران سريع","Quick flight","Schnellflug"))}${btn("daily",t("تحدي اليوم","Daily run","Tagesflug"))}</div>
- <div class="row">${practice}<a href="/arcade/">‹ Arcade</a></div></section>`);
+ <div class="row"><a href="/arcade/">‹ Arcade</a></div></section>`);
 }
 function briefing(isDaily){
  daily=isDaily;mode="brief";
@@ -242,7 +235,7 @@ function start(easy){
  slow=easy;seed=daily?Number(new Date().toISOString().slice(0,10).replaceAll("-","")):Date.now()>>>0;
  level=score=combo=total=0;perks=[];mistakes=[];charge=0;rings=0;energy=2;hearts=easy?6:4;
  state.fall=0;state.menu=false;state.distance=0;state.bank=state.pitch=0;
- newZone();note(400);
+ newZone();note("start");
 }
 function newZone(){
  marks=0;needed=3;state.fight=stage>=0?kind===5:level===2;scene.zone(level);
@@ -324,13 +317,13 @@ function fire(){
    if(o.kind!=="mine"||o.z< (stage>=0&&state.guard>0?-55:-30))return true;
    broken++;scene.burst(o.x,o.y,true);return false;
  });
- score+=broken*35;if(kind===3)marks+=broken;note(175);
+ score+=broken*35;if(kind===3)marks+=broken;note("fire");
  if(broken)notify("✦ +"+broken*35,850);
  refresh();
 }
 function guard(){
  if(energy<=0||state.guard>0||mode!=="fly")return;
- energy--;state.guard=perks.includes(1)?4:2.2;note(553);refresh();
+ energy--;state.guard=perks.includes(1)?4:2.2;note("shield");refresh();
 }
 function result(win){
  if(stage>=0)return finishStage(win);
@@ -361,8 +354,8 @@ function resolve(){
  if(correct){
    marks++;combo++;score+=50*combo;energy=Math.min(3,energy+1);
    if(state.fight)state.beam=.48;
-   note(740);
- }else{hearts--;combo=0;mistakes.push(line);note(114);}
+   note("good");
+ }else{hearts--;combo=0;mistakes.push(line);note("hit");}
  scene.burst(state.x,state.y,!correct);
  if(level===2)speak(line);
  if(hearts<=0)return result(false);
@@ -394,7 +387,7 @@ function update(dt){
    attack=true;
    spawn("mine",0,9,-28).target={x:s.x,y:s.y};
    notify(t("⚠ غيّر مكانك أو اضرب بالنار","⚠ Dodge or use fire","⚠ Ausweichen oder feuern"),1350);
-   note(95);
+   note("roar");
  }
  for(const o of s.objects){
    o.z+=speed*dt;
@@ -412,8 +405,8 @@ function update(dt){
      o.done=true;
      const bad=o.kind==="mine";
      if(dist<(bad?1.08:perks.includes(2)?2.55:1.55)){
-       if(bad&&!s.guard){hearts--;s.guard=1;combo=0;notify("−1 ♥",700);note(96);}
-       else{if(!bad)rings++;if(kind===0&&o.kind==="ring"||kind===2&&o.kind==="crystal")marks++;score+=bad?25:10*(1+combo);if(o.kind==="crystal")energy=Math.min(3,energy+1);note(560);}
+       if(bad&&!s.guard){hearts--;s.guard=1;combo=0;notify("−1 ♥",700);note("hit");}
+       else{if(!bad)rings++;if(kind===0&&o.kind==="ring"||kind===2&&o.kind==="crystal")marks++;score+=bad?25:10*(1+combo);if(o.kind==="crystal")energy=Math.min(3,energy+1);note(o.kind==="crystal"?"crystal":"ring");}
        scene.burst(o.x,o.y,bad);refresh();
        if(hearts<=0)return result(false);
      }
@@ -427,7 +420,7 @@ function update(dt){
 }
 function pause(){
  if(mode!=="fly")return;
- mode="pause";window.speechSynthesis?.cancel();
+ mode="pause";hush();
  panel(`<section class="card"><h1>${zones[level]}</h1><p>${help}</p>${btn("resume",t("كمّل","Resume","Weiter"),"gold")}${btn("home",home)}</section>`);
 }
 document.addEventListener("visibilitychange",()=>{if(document.hidden)pause();});
@@ -463,7 +456,7 @@ document.onclick=e=>{
  if(a==="home")menu();
  if(a==="shield")guard();
  if(a==="flare")fire();
- if(a==="voice"){muted=!muted;b.textContent=muted?"♪ ×":"♪";if(muted)window.speechSynthesis?.cancel();}
+ if(a==="voice"){muted=!muted;b.textContent=muted?"♪ ×":"♪";if(muted){hush();window.ASFX?.wind(false);}}
  if(a.startsWith("perk")&&mode==="upgrade"){
    const id=Number(a.slice(-1));perks.push(id);if(id===0)hearts+=2;if(id===1)energy=3;
    level++;newZone();
@@ -481,7 +474,7 @@ function animate(now){
    if(mode==="menu")state.distance+=dt*2;
    scene.draw(state,dt);
  }
- requestAnimationFrame(animate);
+ requestAnimationFrame(animate);window.ASFX?.wind(mode==="fly"&&!muted);
 }
 async function boot(){
  try{
@@ -491,7 +484,7 @@ async function boot(){
    if(!ok||!arcade?.open){panel('<section class="card">Arcade · <a href="/arcade/">Arcade</a></section>');return;}
  }catch{panel('<section class="card"><a href="">↻ Retry</a></section>');return;}
  try{high=Number(localStorage.getItem("dd.drache.high"))||0;}catch{}
- try{scene=world(canvas);}catch{panel(`<section class="card">WebGL 2 · ${practice}</section>`);return;}
+ try{scene=world(canvas);}catch{panel(`<section class="card">WebGL 2 · <a href="/arcade/">Arcade</a></section>`);return;}
  menu();requestAnimationFrame(animate);
 }
 boot();

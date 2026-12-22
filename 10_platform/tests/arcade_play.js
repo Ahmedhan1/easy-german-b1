@@ -28,7 +28,7 @@ let fails = 0, passes = 0; const ok = (c, m) => { if (c) { passes++; console.log
     await p.waitForTimeout(1500);
     const pv = await p.evaluate(() => fetch('/api/admin/preview', { method: 'POST' }).then((r) => r.status)); ok(pv === 200, `${name}: preview account opened (${pv})`);
     if (name === 'mobile') await p.evaluate(() => localStorage.setItem('dd_lang', 'ar'));
-    await p.goto(B + '/arcade/'); await p.waitForSelector('.games', { timeout: 15000 }); await shot('01_hub');
+    await p.goto(B + '/arcade/?archive=1'); await p.waitForSelector('.games', { timeout: 15000 }); await shot('01_hub');
     ok(await p.isVisible('[data-play="last60/c1"]'), `${name}: chapter 1 playable for staff`);
     ok((await p.$$('.game.soon')).length === 0 && await p.isVisible('[data-lod]') && await p.isVisible('[data-life]'), `${name}: LIE OR DIE and BUILD YOUR GERMAN LIFE open for staff, none marked coming soon`);
     { const tx = await p.innerText('body'); ok(!/\b(enabled|staff_only)\s*:|\b(true|false|undefined|null|NaN)\b/.test(tx), `${name}: no raw settings or code values on the hub (PQ-17)`); }

@@ -1,20 +1,20 @@
-/* KIEZ-KURIER – an arcade game of der / die / das (recovery phase 3, staff preview).
+/* KIEZ-KURIER – an arcade game of der / die / das (open to every account with the arcade).
    You ride a cargo bike through six districts. Every parcel carries a noun; three doors come up the street, a blue one
    for «der», a red one for «die», a green one for «das»: ride to the right door before you reach them. Deposit bottles
    on the road are coins, traffic cones cost a heart. Twelve words per district, stars for clean deliveries, the next
    district opens when this one is delivered. Bottles buy colours for the bike in the garage.
    Everything is drawn here (canvas) and every sound is made here (Web Audio): no picture or sound files, no service.
    Progress is kept on this device (localStorage). The words are general A1 vocabulary (words.json), the voice of each
-   word is our own recording (/voice/, tools/voice_build.py) through DSpeak. */
+   word is recorded in speech/ (tools/arcade_voices.py). */
 (() => {
   const lang = (window.I18N && I18N.lang) || "ar";
   const $ = (s, el = document) => el.querySelector(s);
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   const RM = matchMedia("(prefers-reduced-motion: reduce)");
   const T = {
-    ar: { title: "كيتس كورير", sub: "وصّل الطرد للباب الصح: der أزرق، die أحمر، das أخضر.", back: "الألعاب", play: "العب", locked: "مقفولة: وصّل الحي اللي قبلها", learn: "كلمات الحي", listen: "اسمع", start: "يلا نبدأ", how: "إزاي تلعب", howX: ["اسحب أو دوس يمين وشمال، أو دوس der / die / das تحت.", "وصّل الطرد للباب اللي لونه صح قبل ما توصله.", "لمّ إزايز البانت (Pfand) وابعد عن الأقماع."], score: "النقط", hearts: "القلوب", combo: "كومبو", pause: "إيقاف", resume: "كمّل", quit: "خروج للخريطة", sound: "الصوت", music: "الموسيقى", trans: "الترجمة", right: "صح!", wrong: "الصح:", done: "الحي اتوصّل!", fail: "الطرود باظت", failX: "القلوب خلصت. جرّب تاني – الكلمات هتفضل معاك.", retry: "جرّب تاني", map: "الخريطة", next: "الحي اللي بعده", acc: "الدقة", best: "أحسن كومبو", bottles: "إزايز", review: "راجع الكلمات دي", allOk: "ولا غلطة! برافو.", garage: "الجراج", garageX: "اشتري لون جديد للعجلة بالإزايز.", buy: "اشتري", use: "استخدم", inUse: "مستخدمة", total: "إزايزك", staffOnly: "اللعبة دي لسه نسخة تجريبية للفريق.", staffOnlyX: "هتتفتح للطلاب بعد موافقة الإدارة.", newBest: "رقم قياسي جديد!", left: "باقي", words: "كلمة", stars: "نجوم", ready: "استعد…" },
-    en: { title: "Kiez Courier", sub: "Deliver each parcel to the right door: der blue, die red, das green.", back: "Games", play: "Play", locked: "Locked: deliver the district before", learn: "Words of the district", listen: "Listen", start: "Let's go", how: "How to play", howX: ["Swipe or tap left and right, or tap der / die / das below.", "Ride to the door with the right colour before you reach it.", "Collect deposit bottles (Pfand) and avoid the cones."], score: "Score", hearts: "Hearts", combo: "Combo", pause: "Pause", resume: "Resume", quit: "Back to the map", sound: "Sound", music: "Music", trans: "Translation", right: "Right!", wrong: "Correct:", done: "District delivered!", fail: "Parcels damaged", failX: "No hearts left. Try again – the words stay with you.", retry: "Try again", map: "Map", next: "Next district", acc: "Accuracy", best: "Best combo", bottles: "Bottles", review: "Review these words", allOk: "Not a single mistake. Well done!", garage: "Garage", garageX: "Buy a new colour for your bike with bottles.", buy: "Buy", use: "Use", inUse: "In use", total: "Your bottles", staffOnly: "This game is still a staff preview.", staffOnlyX: "It opens for students once the admin approves it.", newBest: "New best score!", left: "left", words: "words", stars: "stars", ready: "Get ready…" },
-    de: { title: "Kiez-Kurier", sub: "Bring jedes Paket zur richtigen Tür: der blau, die rot, das grün.", back: "Spiele", play: "Spielen", locked: "Gesperrt: liefere erst den Kiez davor", learn: "Wörter im Kiez", listen: "Anhören", start: "Los geht's", how: "So geht's", howX: ["Wische oder tippe links und rechts, oder tippe unten auf der / die / das.", "Fahr zur Tür mit der richtigen Farbe, bevor du sie erreichst.", "Sammle Pfandflaschen und weiche den Hütchen aus."], score: "Punkte", hearts: "Herzen", combo: "Combo", pause: "Pause", resume: "Weiter", quit: "Zur Karte", sound: "Ton", music: "Musik", trans: "Übersetzung", right: "Richtig!", wrong: "Richtig wäre:", done: "Kiez beliefert!", fail: "Pakete kaputt", failX: "Keine Herzen mehr. Nochmal – die Wörter bleiben dir.", retry: "Nochmal", map: "Karte", next: "Nächster Kiez", acc: "Treffer", best: "Beste Combo", bottles: "Flaschen", review: "Diese Wörter wiederholen", allOk: "Kein einziger Fehler. Super!", garage: "Garage", garageX: "Kauf eine neue Farbe für dein Rad – mit Pfandflaschen.", buy: "Kaufen", use: "Nehmen", inUse: "Aktiv", total: "Deine Flaschen", staffOnly: "Dieses Spiel ist noch eine Team-Vorschau.", staffOnlyX: "Es öffnet für Lernende, sobald die Verwaltung zustimmt.", newBest: "Neuer Rekord!", left: "übrig", words: "Wörter", stars: "Sterne", ready: "Achtung…" },
+    ar: { title: "كيتس كورير", sub: "وصّل الطرد للباب الصح: der أزرق، die أحمر، das أخضر.", back: "الألعاب", play: "العب", locked: "مقفولة: وصّل الحي اللي قبلها", learn: "كلمات الحي", listen: "اسمع", start: "يلا نبدأ", how: "إزاي تلعب", howX: ["اسحب أو دوس يمين وشمال، أو دوس der / die / das تحت.", "وصّل الطرد للباب اللي لونه صح قبل ما توصله.", "لمّ إزايز البانت (Pfand) وابعد عن الأقماع."], score: "النقط", hearts: "القلوب", combo: "كومبو", pause: "إيقاف", resume: "كمّل", quit: "خروج للخريطة", sound: "الصوت", music: "الموسيقى", trans: "الترجمة", right: "صح!", wrong: "الصح:", done: "الحي اتوصّل!", fail: "الطرود باظت", failX: "القلوب خلصت. جرّب تاني – الكلمات هتفضل معاك.", retry: "جرّب تاني", map: "الخريطة", next: "الحي اللي بعده", acc: "الدقة", best: "أحسن كومبو", bottles: "إزايز", review: "راجع الكلمات دي", allOk: "ولا غلطة! برافو.", garage: "الجراج", garageX: "اشتري لون جديد للعجلة بالإزايز.", buy: "اشتري", use: "استخدم", inUse: "مستخدمة", total: "إزايزك", staffOnly: "الألعاب متاحة للمشتركين.", staffOnlyX: "اشترك في باقة فيها الألعاب وابدأ اللعب فورًا.", newBest: "رقم قياسي جديد!", left: "باقي", words: "كلمة", stars: "نجوم", ready: "استعد…" },
+    en: { title: "Kiez Courier", sub: "Deliver each parcel to the right door: der blue, die red, das green.", back: "Games", play: "Play", locked: "Locked: deliver the district before", learn: "Words of the district", listen: "Listen", start: "Let's go", how: "How to play", howX: ["Swipe or tap left and right, or tap der / die / das below.", "Ride to the door with the right colour before you reach it.", "Collect deposit bottles (Pfand) and avoid the cones."], score: "Score", hearts: "Hearts", combo: "Combo", pause: "Pause", resume: "Resume", quit: "Back to the map", sound: "Sound", music: "Music", trans: "Translation", right: "Right!", wrong: "Correct:", done: "District delivered!", fail: "Parcels damaged", failX: "No hearts left. Try again – the words stay with you.", retry: "Try again", map: "Map", next: "Next district", acc: "Accuracy", best: "Best combo", bottles: "Bottles", review: "Review these words", allOk: "Not a single mistake. Well done!", garage: "Garage", garageX: "Buy a new colour for your bike with bottles.", buy: "Buy", use: "Use", inUse: "In use", total: "Your bottles", staffOnly: "The games are for subscribers.", staffOnlyX: "Choose a package with games and start playing at once.", newBest: "New best score!", left: "left", words: "words", stars: "stars", ready: "Get ready…" },
+    de: { title: "Kiez-Kurier", sub: "Bring jedes Paket zur richtigen Tür: der blau, die rot, das grün.", back: "Spiele", play: "Spielen", locked: "Gesperrt: liefere erst den Kiez davor", learn: "Wörter im Kiez", listen: "Anhören", start: "Los geht's", how: "So geht's", howX: ["Wische oder tippe links und rechts, oder tippe unten auf der / die / das.", "Fahr zur Tür mit der richtigen Farbe, bevor du sie erreichst.", "Sammle Pfandflaschen und weiche den Hütchen aus."], score: "Punkte", hearts: "Herzen", combo: "Combo", pause: "Pause", resume: "Weiter", quit: "Zur Karte", sound: "Ton", music: "Musik", trans: "Übersetzung", right: "Richtig!", wrong: "Richtig wäre:", done: "Kiez beliefert!", fail: "Pakete kaputt", failX: "Keine Herzen mehr. Nochmal – die Wörter bleiben dir.", retry: "Nochmal", map: "Karte", next: "Nächster Kiez", acc: "Treffer", best: "Beste Combo", bottles: "Flaschen", review: "Diese Wörter wiederholen", allOk: "Kein einziger Fehler. Super!", garage: "Garage", garageX: "Kauf eine neue Farbe für dein Rad – mit Pfandflaschen.", buy: "Kaufen", use: "Nehmen", inUse: "Aktiv", total: "Deine Flaschen", staffOnly: "Die Spiele sind für alle mit Abo.", staffOnlyX: "Wähl ein Paket mit Spielen und spiel sofort los.", newBest: "Neuer Rekord!", left: "übrig", words: "Wörter", stars: "Sterne", ready: "Achtung…" },
   }[lang] || {};
   const tr = (d) => (lang === "ar" ? d[2] : d[3]);   // meaning of a word row [art, noun, ar, en]
   const L3 = (o) => (o && (o[lang] || o.en)) || "";
@@ -106,7 +106,9 @@
         if (k === "go") tone(990, t, 0.25, "square", 0.12); },
     };
   })();
-  const say = (art, noun) => { if (P.sound && window.DSpeak) DSpeak.speak([["N", `${art} ${noun}`]], 1); };
+  // each word is recorded with its article (tools/arcade_voices.py)
+  const vo = new Audio(), file = (s) => s.toLowerCase().replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss").replace(/[^a-z0-9-]/g, "");
+  const say = (art, noun) => { if (!P.sound) return; vo.src = `/arcade/kurier/speech/${file(art + "-" + noun)}.mp3`; vo.play().catch(() => {}); };
 
   // ---------------------------------------------------------------- screens
   const M = $("#kmain"); let D = null;   // words.json
@@ -263,7 +265,7 @@ ${pending().length ? `<section class="kcard"><h2>${practice[0]}</h2><button type
       [...G.objs].sort((a, b) => a.z - b.z).forEach((o) => { if (o.done && o.t === "gate") return;
         if (o.t === "gate") for (let l = 0; l < 3; l++) door(x, lanePos(l, o.z), ART[l]);
         else if (o.t === "cone") cone(x, lanePos(o.lane, o.z)); else bottle(x, lanePos(o.lane, o.z), G.t); });
-      const rp = lanePos(G.px, RZ); drawBike(x, rp.x, rp.y, Math.max(0.55, Math.min(1.05, G.W / 520)) * 1.15, (BIKES.find((b) => b.id === P.bike) || BIKES[0]).c, G.t, G.words[G.k]);
+      const rp = lanePos(G.px, RZ); drawBack(x, rp.x, rp.y, Math.max(0.62, Math.min(1.05, G.W / 520)) * 1.15, (BIKES.find((b) => b.id === P.bike) || BIKES[0]).c, G.t, G.lane - G.px);
       for (const p of parts) { x.globalAlpha = Math.max(0, p.l); x.fillStyle = p.c; x.fillRect(p.x, p.y, 5, 5); } x.globalAlpha = 1;
       if (G.flash) { x.fillStyle = G.flash.c; x.globalAlpha = Math.max(0, G.flash.a) * 0.5; x.fillRect(0, 0, W, H); x.globalAlpha = 1; }
       if (G.ready > 0) { x.fillStyle = "rgba(11,18,34,.45)"; x.fillRect(0, 0, W, H); x.fillStyle = "#fff"; x.font = `800 ${Math.round(Math.min(W, H) * 0.22)}px Inter,system-ui`; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(String(Math.ceil(G.ready - 0.4) || "Los!"), W / 2, H * 0.45); x.font = `600 18px Inter,system-ui`; x.fillText(T.ready, W / 2, H * 0.45 + Math.min(W, H) * 0.16); }
@@ -325,7 +327,43 @@ ${pending().length ? `<section class="kcard"><h2>${practice[0]}</h2><button type
   }
   function cone(x, p) { const s = 46 * p.s; x.fillStyle = "#F97316"; x.beginPath(); x.moveTo(p.x, p.y - s); x.lineTo(p.x + s * 0.36, p.y); x.lineTo(p.x - s * 0.36, p.y); x.fill(); x.fillStyle = "#fff"; x.fillRect(p.x - s * 0.2, p.y - s * 0.55, s * 0.4, s * 0.12); x.fillStyle = "#1F2937"; x.fillRect(p.x - s * 0.45, p.y - s * 0.06, s * 0.9, s * 0.1); }
   function bottle(x, p, t) { const s = 40 * p.s, b = Math.sin(t * 6) * 3 * p.s; x.save(); x.translate(p.x, p.y - s * 0.6 + b); x.fillStyle = "rgba(167,243,208,.9)"; x.fillRect(-s * 0.16, -s * 0.3, s * 0.32, s * 0.6); x.fillRect(-s * 0.07, -s * 0.5, s * 0.14, s * 0.22); x.fillStyle = "#065F46"; x.fillRect(-s * 0.08, -s * 0.56, s * 0.16, s * 0.07); x.fillStyle = "rgba(255,255,255,.7)"; x.fillRect(-s * 0.1, -s * 0.2, s * 0.05, s * 0.35); x.restore(); }
-  // the courier: cargo bike with a parcel box (the current word on its side), rider with helmet, pedalling
+  // the ride: the courier from behind, riding away from the player into the street; leans into the curve when changing lanes
+  function drawBack(x, cx, cy, sc, col, t, turn) {
+    const a = t * 9, bob = Math.sin(a * 2) * 1.2, ln = Math.max(-1, Math.min(1, turn));
+    const rr = (l, y, w, h, r) => { x.beginPath(); x.roundRect ? x.roundRect(l, y, w, h, r) : x.rect(l, y, w, h); };
+    x.save(); x.translate(cx, cy); x.scale(sc, sc);
+    x.fillStyle = "rgba(0,0,0,.3)"; x.beginPath(); x.ellipse(0, 2, 34, 7, 0, 0, 7); x.fill();
+    x.rotate(ln * 0.22);
+    // front wheel (further up the road), handlebar
+    x.fillStyle = "#0B1020"; rr(-3 + ln * 7, -52, 6, 34, 3); x.fill();
+    // back wheel: narrow from behind, the tread runs downward
+    x.fillStyle = "#111827"; rr(-6, -46, 12, 47, 6); x.fill();
+    x.strokeStyle = "#4B5563"; x.lineWidth = 1.6; for (let k = 0; k < 6; k++) { const y = -44 + ((k / 6 + t * 1.7) % 1) * 43; x.beginPath(); x.moveTo(-5, y - 2); x.lineTo(0, y + 1); x.lineTo(5, y - 2); x.stroke(); }
+    x.fillStyle = col; rr(-8, -52, 16, 18, 6); x.fill();   // mudguard
+    x.fillStyle = "#EF4444"; rr(-5, -42, 10, 6, 2); x.fill(); x.fillStyle = "rgba(239,68,68,.28)"; x.beginPath(); x.arc(0, -39, 11, 0, 7); x.fill();
+    // legs: one foot up, the other down
+    for (const s of [-1, 1]) { const f = -20 + Math.sin(a) * 9 * s, kx = s * 15, ky = -45 + Math.sin(a) * 5 * s;
+      x.strokeStyle = "#1E3A8A"; x.lineCap = "round"; x.lineJoin = "round"; x.lineWidth = 10; x.beginPath(); x.moveTo(s * 7, -62); x.lineTo(kx, ky); x.lineTo(s * 12, f); x.stroke();
+      x.fillStyle = "#F9FAFB"; rr(s * 12 - 6, f - 1, 12, 7, 3); x.fill(); x.fillStyle = "#6B7280"; x.fillRect(s * 12 - 7, f + 6, 14, 3); }
+    x.fillStyle = "#0F172A"; x.beginPath(); x.ellipse(0, -62, 13, 6, 0, 0, 7); x.fill();   // saddle
+    x.translate(0, bob);
+    // arms to the handlebar
+    x.strokeStyle = "#1F2937"; x.lineWidth = 5; x.beginPath(); x.moveTo(-31, -80); x.lineTo(31, -80); x.stroke();
+    x.strokeStyle = "#D97706"; x.lineWidth = 9; for (const s of [-1, 1]) { x.beginPath(); x.moveTo(s * 14, -104); x.lineTo(s * 26, -93); x.lineTo(s * 28, -82); x.stroke(); }
+    x.fillStyle = "#F59E0B"; rr(-18, -112, 36, 52, 12); x.fill();   // jacket
+    // head and helmet from behind
+    x.fillStyle = "#E0AC7E"; x.fillRect(-5, -120, 10, 10); x.beginPath(); x.arc(0, -125, 11, 0, 7); x.fill();
+    x.fillStyle = "#252139"; x.beginPath(); x.arc(0, -123, 10.5, 0, Math.PI); x.fill();
+    x.fillStyle = col; x.beginPath(); x.ellipse(0, -130, 14, 13, 0, Math.PI, 0); x.fill(); x.fillRect(-14, -131, 28, 5);
+    x.strokeStyle = "rgba(0,0,0,.35)"; x.lineWidth = 2; for (const d of [-5, 0, 5]) { x.beginPath(); x.moveTo(d, -141); x.lineTo(d * 1.3, -129); x.stroke(); }
+    // the delivery bag on the back; its sticker never gives the article away
+    x.fillStyle = "rgba(0,0,0,.25)"; rr(-23, -109, 48, 46, 7); x.fill();
+    x.fillStyle = col; rr(-24, -111, 48, 45, 7); x.fill(); x.strokeStyle = "rgba(0,0,0,.35)"; x.lineWidth = 2; x.stroke();
+    x.fillStyle = "rgba(255,255,255,.22)"; rr(-24, -111, 48, 10, 6); x.fill(); x.fillStyle = "rgba(255,255,255,.85)"; x.fillRect(-20, -72, 40, 2.5);
+    x.fillStyle = "#fff"; x.beginPath(); x.arc(0, -87, 11, 0, 7); x.fill(); x.font = "800 15px Inter,system-ui"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillStyle = "#111827"; x.fillText("?", 0, -86);
+    x.restore();
+  }
+  // the garage picture: cargo bike from the side with a parcel box (the current word on its side), rider with helmet, pedalling
   function drawBike(x, cx, cy, sc, col, t, w) {
     x.save(); x.translate(cx, cy); x.scale(sc, sc); const pd = Math.sin(t * 9);
     x.fillStyle = "rgba(0,0,0,.28)"; x.beginPath(); x.ellipse(0, 0, 58, 9, 0, 0, 7); x.fill();
@@ -364,13 +402,13 @@ ${pending().length ? `<section class="kcard"><h2>${practice[0]}</h2><button type
       if (e.target.closest("#repair")) return workshop(); if (e.target.closest("#knext")) return intro(idx + 1); if (e.target.closest("#kagain")) return run(idx); if (e.target.closest("#kmap")) return map(); };
   }
 
-  // ---------------------------------------------------------------- start: staff preview only (no change to who may play what)
+  // ---------------------------------------------------------------- start: open to every account that may open the arcade
   (async () => {
     $("#kback").textContent = (lang === "ar" ? "→ " : "← ") + T.back;
     $("#klsw").innerHTML = ["ar", "en", "de"].map((l) => `<button type="button" data-l="${l}" class="${l === lang ? "on" : ""}" aria-pressed="${l === lang}">${l.toUpperCase()}</button>`).join("");
     $("#klsw").addEventListener("click", (e) => { const b = e.target.closest("[data-l]"); if (b && window.I18N) I18N.set(b.dataset.l); });
     const a = await fetch("/api/me/arcade", { cache: "no-store" }).then((r) => { if (r.status === 401) { location.replace("/account/?next=/arcade/kurier/"); throw new Error("401"); } return r.json(); }).catch(() => null);
-    if (!a || !a.ok || !a.arcade || !a.arcade.staff) { show(`<section class="kcard"><h1>${T.title}</h1><h2>${T.staffOnly}</h2><p>${T.staffOnlyX}</p><a class="kbtn" href="/arcade/">← ${T.back}</a></section>`); return; }
+    if (!a || !a.ok || !a.arcade || !a.arcade.open) { show(`<section class="kcard"><h1>${T.title}</h1><h2>${T.staffOnly}</h2><p>${T.staffOnlyX}</p><a class="kbtn" href="/arcade/">← ${T.back}</a></section>`); return; }
     D = await fetch("/arcade/kurier/words.json").then((r) => r.json());
     map();
   })();
