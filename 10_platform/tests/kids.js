@@ -19,7 +19,7 @@ const call = async (path, body, cookie) => { const r = await fetch(L + path, { m
   };
   const K = await mk('1', 'kids', ['A1', 'A2']), p = K.p;
   ok('kids account: all units open', (await K.st('/learn/lv/paid/kids.json')) === 200);
-  ok('kids account: both books open', (await K.st('/learn/lv/paid/kids-a1.pdf')) === 200 && (await K.st('/learn/lv/paid/kids-a2.pdf')) === 200);
+  ok('kids account: both books open', (await K.st('/learn/lv/paid/kids-a1.pdf')) === 200 && (await K.st('/learn/lv/paid/kids-a2.pdf')) === 200 && (await K.st('/learn/lv/paid/kids-a1-en.pdf')) === 200 && (await K.st('/learn/lv/paid/kids-a2-de.pdf')) === 200);
   ok('kids account: adult content closed', (await K.st('/learn/lv/A1/reading.json')) === 403 && (await K.st('/learn/lv/paid/hire.json')) === 403);
   await p.goto(L + '/app/'); await p.waitForSelector('.kd-hero', { timeout: 15000 }).catch(() => {});
   ok('kids account starts on the kids map', await p.locator('.kd-hero').count() === 1, (await p.evaluate(() => document.getElementById('view')?.innerText || '')).slice(0, 200));
@@ -39,6 +39,7 @@ const call = async (path, body, cookie) => { const r = await fetch(L + path, { m
   await step('spell'); for (let i = 0; i < 6; i++) { const mean = await p.locator('#kdBody form p').first().innerText(); await p.fill('#kdI', D.w.find((w) => w[1] === mean.trim())[0]); await p.press('#kdI', 'Enter'); await p.waitForTimeout(1900); } await done('spell');
   await step('quiz'); await p.screenshot({ path: SHOT + '/kids_quiz.png' }); const order = await p.evaluate(() => [...document.querySelectorAll('#kdBody [data-a],#kdBody input,#kdBody .opt,#kdBody button')].map((x) => x.outerHTML.slice(0, 110)).slice(0, 5)); console.log(order.join('\n'));
   await step('story'); await p.screenshot({ path: SHOT + '/kids_story.png', fullPage: true });
+  await step('riddle'); await p.screenshot({ path: SHOT + '/kids_riddle.png' }); for (let i = 0; i < 8; i++) { await p.locator('#kdBody [data-k="1"]').click({ timeout: 6000 }).catch(() => {}); await p.waitForTimeout(1600); } await done('riddle');
   await step('mission'); await p.click('#kdOk'); await done('mission');
   await p.waitForTimeout(3500); await p.evaluate(() => dispatchEvent(new Event('pagehide'))); await p.waitForTimeout(800);
   const srv = await p.evaluate(() => fetch('/api/me/learn').then((r) => r.json())); ok('progress on the server', srv.data && srv.data.kids && srv.data.kids['k1-hallo'] && srv.data.kids['k1-hallo'].st.words === 100, JSON.stringify(srv).slice(0, 200));
@@ -51,8 +52,8 @@ const call = async (path, body, cookie) => { const r = await fetch(L + path, { m
   await p.evaluate(() => fetch('/api/me/parent', { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{"off":1}' })); ok('link switched off', (await call('/api/parent', { token: t.token })).r.status === 404);
   ok('no page errors', !p.errs.length, p.errs.join(' | '));
   // others
-  const A = await mk('2', 'a1', ['A1']); ok('A1 student: kids units closed', (await A.st('/learn/lv/paid/kids.json')) === 403 && (await A.st('/learn/lv/paid/kids-a1.pdf')) === 403); ok('A1 student: taster open', (await A.st('/learn/lv/teaser/kids.json')) === 200); ok('A1 student: C1 book closed', (await A.st('/learn/lv/C1/book-c1.pdf')) === 403);
-  const Z = await mk('3', 'komplett', ['A1', 'A2', 'B1', 'B2', 'C1'], 'en'); ok('complete package: kids + C1 book open', (await Z.st('/learn/lv/paid/kids.json')) === 200 && (await Z.st('/learn/lv/C1/book-c1.pdf')) === 200, [await Z.st('/learn/lv/paid/kids.json'), await Z.st('/learn/lv/C1/book-c1.pdf')]);
+  const A = await mk('2', 'a1', ['A1']); ok('A1 student: kids units closed', (await A.st('/learn/lv/paid/kids.json')) === 403 && (await A.st('/learn/lv/paid/kids-a1.pdf')) === 403); ok('A1 student: taster open', (await A.st('/learn/lv/teaser/kids.json')) === 200); ok('A1 student: C1 book closed', (await A.st('/learn/lv/C1/book-c1-1.pdf')) === 403);
+  const Z = await mk('3', 'komplett', ['A1', 'A2', 'B1', 'B2', 'C1'], 'en'); ok('complete package: kids + C1 book open', (await Z.st('/learn/lv/paid/kids.json')) === 200 && (await Z.st('/learn/lv/C1/book-c1-1.pdf')) === 200, [await Z.st('/learn/lv/paid/kids.json'), await Z.st('/learn/lv/C1/book-c1-1.pdf')]);
   await Z.p.goto(L + '/app/#kids'); await Z.p.waitForSelector('.kd-hero', { timeout: 15000 }).catch(() => {}); ok('complete package: kids map in English', /Kids|German/.test(await Z.p.innerText('#view'))); await Z.p.screenshot({ path: SHOT + '/kids_en.png' });
   await b.close(); console.log(pass + ' passed, ' + fail + ' failed'); process.exit(fail ? 1 : 0);
 })().catch((e) => { console.error(e); process.exit(1); });

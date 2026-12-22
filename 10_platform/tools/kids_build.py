@@ -26,10 +26,24 @@ def parse():
         u["n"] = i + 1
         for name, ok in (("10 words", len(u["w"]) == 10), ("4 sentences", len(u["s"]) == 4), ("6+ lines", len(u["d"]) >= 6), ("3+ questions", len(u["q"]) >= 3), ("rule", u["g"]), ("mission", u["m"]), ("unique words", len({w[1] for w in u["w"]}) == 10)):
             if not ok: err.append(f"{u['id']}: {name}")
+        code = lambda x: "e/" + "-".join(f"{ord(ch):x}" for ch in x if ch != "\ufe0f")   # 3D pictures: Fluent Emoji by Microsoft (MIT)
         have = lambda f: os.path.exists(os.path.join(IMG, f + ".webp"))
         if have(u["id"]): u["img"] = f"/learn/img/kids/{u['id']}.webp"
+        for i, s in enumerate(u["s"], 1): s.append(f"/learn/img/kids/{u['id']}-s{i}.webp" if have(f"{u['id']}-s{i}") else "")   # -> [de, ar, en, img]
         for w in u["w"]:
-            c = w.pop(0); w.append(f"/learn/img/kids/{u['id']}-{c}.webp" if have(f"{u['id']}-{c}") else "")   # -> [de, ar, en, emoji, img]
+            c = w.pop(0); w.append(f"/learn/img/kids/{u['id']}-{c}.webp" if have(f"{u['id']}-{c}") else f"/learn/img/kids/{code(w[3])}.webp" if have(code(w[3])) else "")   # -> [de, ar, en, emoji, img]
+    X, c = {}, None   # German-only texts and riddles (also used by the books, tools/pdf_books.py)
+    for line in open(os.path.join(ROOT, "content", "learn", "kids_de.txt"), encoding="utf-8"):
+        line = line.strip()
+        if line.startswith("@ "): c = X[line[2:]] = {}
+        elif line and line[0] != "#": c[line[0]] = line[2:]
+    for u in U:
+        x = X.get(u["id"], {}); r = [y.strip() for y in x.get("C", "").split("|")]; f = [y.strip() for y in x.get("L", "").split("|")]
+        if len(r) != 10 or len(f) != 3 or not all(k in x for k in "GMR"): err.append(f"{u['id']}: kids_de.txt incomplete"); continue
+        u["r"] = r; u["g"]["de"] = x["G"]; u["m"]["de"] = x["M"]; u["rh"] = [y.strip() for y in x["R"].split(" / ")]; u["fx"] = {"de": f[0], "ar": f[1], "en": f[2]}
+    for line in open(os.path.join(ROOT, "content", "learn", "kids_videos.txt"), encoding="utf-8"):   # shown with YouTube's own player only
+        if line.strip() and line[0] != "#":
+            i, v, ch, t, d = line.rstrip("\n").split(" ¦ "); next(u for u in U if u["id"] == i).setdefault("v", []).append([v, ch, t, d])
     if err: sys.exit("\n".join(err))
     return U
 

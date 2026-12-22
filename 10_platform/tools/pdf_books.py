@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""PDF books made from the platform's own content: the kids' activity books (A1, A2) and the C1 course book.
+"""The kids' activity books (A1, A2), each in three editions: German–Arabic, German–English and German only.
+The C1 books are made by tools/c1_book.py.
 
-  python3 tools/pdf_books.py            all three
-  python3 tools/pdf_books.py kids-a1    one book
+  python3 tools/pdf_books.py               all six
+  python3 tools/pdf_books.py kids-a1-de    one book
 
-Sources: public/learn/lv/paid/kids.json (tools/kids_build.py) and public/learn/lv/C1/*.json (tools/learn_split.py).
-Results: public/learn/lv/paid/kids-a1.pdf, kids-a2.pdf and public/learn/lv/C1/book-c1.pdf. The /learn/lv/ folder is served
+Sources: public/learn/lv/paid/kids.json (tools/kids_build.py) and content/learn/kids_de.txt (riddles, German texts).
+Results: public/learn/lv/paid/kids-a1.pdf (Arabic), kids-a1-en.pdf, kids-a1-de.pdf and the same for a2. The /learn/lv/ folder is served
 only after the entitlement check in _worker.js. Printing needs Chromium with Playwright for Node."""
 import html, json, os, random, re, subprocess, sys, tempfile
 from pathlib import Path
@@ -50,10 +51,21 @@ h1{font-size:27pt;line-height:1.2}h2{font-size:16pt;margin:0 0 2mm;color:var(--c
 .ln{border-bottom:.4mm solid #7C8AA0;height:9.5mm}.q{margin:2mm 0 4mm}.q span{display:inline-block;margin:1.4mm 9mm 0 0}.q span:before{content:"";display:inline-block;width:4mm;height:4mm;border:.5mm solid #0B1F3A;border-radius:50%;margin-right:2mm;vertical-align:-.5mm}
 .draw{border:.6mm dashed var(--c);border-radius:6mm;height:72mm}.st{font-size:30pt;letter-spacing:4mm;color:#C3CCD9;text-align:center;line-height:1.3}
 .cv{padding:20mm;background:linear-gradient(160deg,#FFF3D8,#DDF1FF);border:0;text-align:center}.cv h1{font-size:42pt;margin:8mm 0 3mm}.cv .e{font-size:54pt;line-height:1.5;margin:12mm 0}
-.toc{display:grid;gap:2.6mm}.toc div{display:flex;gap:5mm;align-items:center;border-bottom:.3mm dashed #CBD5E3;padding-bottom:2mm}.toc i{font-style:normal;font-size:20pt;line-height:1.2}.toc span{margin-inline-start:auto}
+.toc{display:grid;gap:2.6mm}.toc div{display:flex;gap:5mm;align-items:center;border-bottom:.3mm dashed #CBD5E3;padding-bottom:2mm}.toc i{font-style:normal;font-size:20pt;line-height:1.2}.toc span{margin-left:auto}
+.big{width:100%;height:84mm;border-radius:7mm;background-size:cover;background-position:center 22%;margin-bottom:5mm;border:1mm solid var(--c)}
+.pp{display:grid;grid-template-columns:1fr 1fr;gap:6mm 7mm;margin-bottom:6mm}.pp>div{border:.6mm solid var(--c);border-radius:6mm;overflow:hidden;background:#fff}.pp i{display:block;height:66mm;background-size:cover;background-position:center}.pp i.my{background:#FBFCFE;border-bottom:.6mm dashed var(--c);font-style:normal;color:#8492A8;font-size:11pt;padding:3mm;text-align:center}.pp p{padding:2.5mm 4mm 0;margin:0;font-size:14pt;font-weight:600;line-height:1.35}.pp small{display:block;font-size:11pt;font-weight:400;padding:0 0 1mm}.pp .ln{margin:0 4mm 4mm;height:9mm}
+.mos{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm;margin:9mm 0}.mos div{height:30mm;border-radius:4mm;background-size:cover;background-position:center;border:.8mm solid #fff}
+.toc em{width:15mm;height:11mm;border-radius:2mm;background-size:cover;background-position:center}
 .an{columns:2;column-gap:9mm;font-size:9.6pt;line-height:1.5}.an div{break-inside:avoid;margin-bottom:3.2mm}"""
 core = lambda w: re.sub(r"^(der|die|das|ein|eine|einen) ", "", w).strip(" !?.…")
-def ph(w, big=1): return f'<img src="{(PUB / w[4].lstrip("/")).as_uri()}" style="height:{17 * big}mm">' if w[4] else f"<i>{w[3]}</i>"
+def pic(src, px=0):   # PDF copies: WebP would be stored uncompressed, so photos become JPEG and cut-outs small PNG files
+    from PIL import Image
+    f = PUB / src.lstrip("/"); d = Path(tempfile.gettempdir()) / "kidspics"; d.mkdir(exist_ok=True); im = Image.open(f); cut = im.mode == "RGBA"; o = d / f"{f.stem}-{int(f.stat().st_mtime)}.{'png' if cut else 'jpg'}"
+    if not o.exists():
+        t = o.with_suffix(f".{os.getpid()}.tmp"); im = im.resize((200, 200)).quantize(128, method=Image.Quantize.FASTOCTREE) if cut else im.convert("RGB"); im.save(t, "PNG" if cut else "JPEG", **({"optimize": True} if cut else {"quality": 80})); t.rename(o)
+    return o.as_uri()
+bg = lambda src: f'background-image:url({pic(src)})'
+def ph(w, big=1): return f'<img src="{pic(w[4])}" style="height:{17 * big}mm;border-radius:2mm">' if w[4] else f"<i>{w[3]}</i>"
 
 
 def search(words, rnd):
@@ -76,32 +88,53 @@ def gap(w, rnd):
     return "".join("_" if i in hide else ch for i, ch in enumerate(w))
 
 
-def kids(lv):
-    global KCSS
-    if lv == "A2": KCSS += ".dl{margin:1.2mm 0;font-size:11.4pt;line-height:1.4}.dl p{padding:1.3mm 4mm}.box{padding:3mm 5mm;margin-bottom:3.5mm}.q{margin:1mm 0 2.4mm}.q span{margin-top:.6mm}.draw{height:62mm}"
+def de_texts():   # content/learn/kids_de.txt: riddles, German rule and mission, rhyme, fact about Germany
+    out = {}
+    for l in (R / "content" / "learn" / "kids_de.txt").read_text(encoding="utf-8").splitlines():
+        if l.startswith("@ "): c = out[l[2:].strip()] = {}
+        elif l and l[0] != "#": c[l[0]] = l[2:].split(" | ") if l[0] in "CL" else l[2:]
+    return out
+
+
+def kids(lv, ed="ar"):
+    """ed: ar = German with Arabic, en = German with English, de = German only"""
+    N = {"ar": 1, "en": 2, "de": 0}[ed]; X = de_texts()
+    css = KCSS + (".dl{margin:1.2mm 0;font-size:11.4pt;line-height:1.4}.dl p{padding:1.3mm 4mm}.box{padding:3mm 5mm;margin-bottom:3.5mm}.q{margin:1mm 0 2.4mm}.q span{margin-top:.6mm}.draw{height:62mm}" if lv == "A2" else "")
+    def tr(ar, en, de="", tag="span", st=""):   # one helper text in the language of the edition
+        t = {"ar": ar, "en": en, "de": de}[ed]
+        return f'<{tag}{" class=ar" if ed == "ar" else ""}{f" style={chr(34)}{st}{chr(34)}" if st else ""}>{t}</{tag}>' if t else ""
+    of = lambda row, tag="span", st="": tr(e(row[1]), e(row[2]), "", tag, st)
     U = [u for u in json.loads((LV / "paid" / "kids.json").read_text())["units"] if u["lv"] == lv]; no = 3; P, key = [], []
     def page(c, inner, cls=""):
         nonlocal no; no += 1; P.append(f'<section class="pg {cls}" style="--c:{c}">{inner}<div class="no">dabeideutsch.com · {no}</div></section>')
     for i, u in enumerate(U):
-        rnd = random.Random(u["id"]); c = COL[i % len(COL)]; W = u["w"]; k = [f"<b>{i + 1}. {e(u['t']['de'])}</b>"]
-        page(c, f'<div class="hd"><span class="e">{u["e"]}</span><div><span class="tag">Einheit {i + 1}</span><h1>{e(u["t"]["de"])}</h1><div class="ar" style="text-align:left;font-size:15pt">{e(u["t"]["ar"])}</div></div></div>'
-            + '<h2>Wörter <span class="ar">الكلمات: انظر واسمعها في التطبيق وكرّرها</span></h2><div class="w">' + "".join(f'<div>{ph(w)}<b>{e(w[0])}</b><small class="ar">{e(w[1])}</small></div>' for w in W) + "</div>"
-            + '<h2>Sätze <span class="ar">جمل مهمة</span></h2><div class="box">' + "".join(f'<div class="s"><b>{e(s[0])}</b><span class="ar">{e(s[1])}</span></div>' for s in u["s"]) + "</div>")
-        page(c, f'<h2>Geschichte <span class="ar">القصة: اسمعها ثم مثّلها مع شخص من العائلة</span></h2><div class="box">' + "".join(f'<div class="dl {"B" if d[0] == "B" else ""}"><em>{e(d[0])}</em><p>{e(d[1])}<small class="ar" style="text-align:inherit">{e(d[2])}</small></p></div>' for d in u["d"]) + "</div>"
-            + f'<h2>Die leichte Regel <span class="ar">القاعدة السهلة</span></h2><div class="box f ar">{e(u["g"]["ar"])}</div>'
-            + '<h2>Was ist richtig? <span class="ar">اختر الإجابة الصحيحة</span></h2>' + "".join((lambda o: f'<div class="q"><b>{n + 1}. {e(q[0])}</b><br>' + "".join(f"<span>{e(x)}</span>" for x in o) + "</div>")(rnd.sample(q[1:], len(q) - 1)) for n, q in enumerate(u["q"])))
+        rnd = random.Random(u["id"]); c = COL[i % len(COL)]; W = u["w"]; D = X[u["id"]]; k = [f"<b>{i + 1}. {e(u['t']['de'])}</b>"]
+        im = u.get("img"); face = ph(W[0], 1.1)
+        page(c, f'<div class="hd">{"" if im else face}<div><span class="tag">Einheit {i + 1}</span><h1>{e(u["t"]["de"])}</h1>{tr(e(u["t"]["ar"]), e(u["t"]["en"]), "", "div", "text-align:left;font-size:15pt")}</div></div>' + (f'<div class="big" style="{bg(im)}"></div>' if im else "")
+            + f'<h2>Wörter {tr("الكلمات: انظر واسمعها في التطبيق وكرّرها", "Look, listen in the app, repeat", "Schau, hör in der App und sprich nach")}</h2><div class="w">' + "".join(f'<div>{ph(w)}<b>{e(w[0])}</b>{of(w, "small")}</div>' for w in W) + "</div>")
+        hs = all(len(s) > 3 and s[3] for s in u["s"])   # a drawn scene for every sentence, otherwise the child draws the four pictures
+        page(c, (f'<h2>Sätze mit Bildern {tr("انظر واقرأ ثم اكتب الجملة", "Look, read, then write the sentence", "Schau, lies und schreib den Satz")}</h2>' if hs else f'<h2>Sätze: Mal ein Bild dazu! {tr("اقرأ الجملة وارسم صورتها ثم اكتبها", "Read, draw a picture, write it", "Lies, male und schreib")}</h2>') + '<div class="pp">' + "".join(f'<div>{f"<i style={chr(34)}{bg(s[3])}{chr(34)}></i>" if hs else "<i class=my></i>"}<p>{e(s[0])}{of(s, "small")}</p><div class="ln"></div></div>' for s in u["s"]) + "</div>"
+            + f'<h2>Sprich! {tr("غطِّ الجمل وقلها من الذاكرة", "Cover the sentences and say them", "Deck die Sätze zu und erzähl")}</h2><div class="box f">{" · ".join("<b>" + e(w[0]) + "</b>" for w in W)}</div>')
+        page(c, f'<h2>Geschichte {tr("القصة: اسمعها ثم مثّلها مع شخص من العائلة", "Listen, then act it out with your family", "Hör zu und spielt die Geschichte zu Hause")}</h2><div class="box">' + "".join(f'<div class="dl {"B" if d[0] == "B" else ""}"><em>{e(d[0])}</em><p>{e(d[1])}{tr(e(d[2]), e(d[3]), "", "small", "text-align:inherit")}</p></div>' for d in u["d"]) + "</div>"
+            + f'<h2>Die leichte Regel {tr("القاعدة السهلة", "The easy rule", "Merk dir das")}</h2>{tr(e(u["g"]["ar"]), e(u["g"]["en"]), e(D["G"]), "div").replace("class=ar", "class=" + chr(34) + "box f ar" + chr(34)) if ed == "ar" else "<div class=" + chr(34) + "box f" + chr(34) + ">" + e(u["g"]["en"] if ed == "en" else D["G"]) + "</div>"}'
+            + f'<h2>Was ist richtig? {tr("اختر الإجابة الصحيحة", "Choose the right answer", "Kreuze an")}</h2>' + "".join((lambda o: f'<div class="q"><b>{n + 1}. {e(q[0])}</b><br>' + "".join(f"<span>{e(x)}</span>" for x in o) + "</div>")(rnd.sample(q[1:], len(q) - 1)) for n, q in enumerate(u["q"])))
         k.append("Was ist richtig? " + " · ".join(f"{n + 1} {e(q[1])}" for n, q in enumerate(u["q"])))
         A = rnd.sample(W, 6); B = A[:]
         while any(a is b for a, b in zip(A, B)): rnd.shuffle(B)
         T = sorted(W, key=lambda w: len(w[0]))[:6]
-        page(c, '<h2>Verbinde! <span class="ar">صِل كل صورة بكلمتها</span></h2><div class="m">' + "".join(f"<div><span>{ph(a, .6)}</span><u></u></div><div><u></u><b>{e(b[0])}</b></div>" for a, b in zip(A, B)) + '</div><div style="height:6mm"></div>'
-            + '<h2>Schreib nach! <span class="ar">اكتب فوق الكلمة ثم اكتبها وحدك</span></h2><div class="tr">' + "".join(f'<div>{e(w[0])}</div><div class="bl">x</div>' for w in T) + "</div>")
+        page(c, f'<h2>Verbinde! {tr("صِل كل صورة بكلمتها", "Match the pictures and the words", "Bild und Wort")}</h2><div class="m">' + "".join(f"<div><span>{ph(a, .6)}</span><u></u></div><div><u></u><b>{e(b[0])}</b></div>" for a, b in zip(A, B)) + '</div><div style="height:6mm"></div>'
+            + f'<h2>Schreib nach! {tr("اكتب فوق الكلمة ثم اكتبها وحدك", "Trace the word, then write it alone", "Erst nachspuren, dann allein schreiben")}</h2><div class="tr">' + "".join(f'<div>{e(w[0])}</div><div class="bl">x</div>' for w in T) + "</div>")
         one = [core(w[0]) for w in W if re.fullmatch(r"[A-Za-zÄÖÜäöüß]{3,11}", core(w[0]))][:7]; one = list(dict.fromkeys(one))
         g, fw = search(one, rnd)
         gw = [w for w in W if len(core(w[0])) > 3][:6]
-        page(c, f'<h2>Finde {len(fw)} Wörter! <span class="ar">ابحث عن الكلمات ← و ↓</span></h2><table class="ws">' + "".join("<tr>" + "".join(f"<td>{x}</td>" for x in r) + "</tr>" for r in g) + f'</table><p style="text-align:center;margin:3mm 0 6mm"><b>{" · ".join(fw)}</b></p>'
-            + '<h2>Welche Buchstaben fehlen? <span class="ar">أكمل الحروف الناقصة</span></h2><div class="gl">' + "".join(f"<div>{ph(w, .6)}{e(gap(w[0], rnd))}</div>" for w in gw) + "</div>")
+        page(c, f'<h2>Finde {len(fw)} Wörter! {tr("ابحث عن الكلمات ← و ↓", "Search across and down", "Such nach rechts und nach unten")}</h2><table class="ws">' + "".join("<tr>" + "".join(f"<td>{x}</td>" for x in r) + "</tr>" for r in g) + f'</table><p style="text-align:center;margin:3mm 0 6mm"><b>{" · ".join(fw)}</b></p>'
+            + f'<h2>Welche Buchstaben fehlen? {tr("أكمل الحروف الناقصة", "Fill in the missing letters", "Schreib sie auf")}</h2><div class="gl">' + "".join(f"<div>{ph(w, .6)}{e(gap(w[0], rnd))}</div>" for w in gw) + "</div>")
         k.append("Buchstaben: " + " · ".join(e(w[0]) for w in gw))
+        pick = rnd.sample(range(10), 7)
+        page(c, f'<h2>Rätsel: Was ist das? {tr("ألغاز: ما هذا؟ اكتب الكلمة", "Riddles: write the word", "Schreib das Wort")}</h2><div class="box">' + "".join(f'<div class="s" style="align-items:flex-end;padding:2.4mm 0"><span><b>{n + 1}.</b> {e(D["C"][j])}</span><span style="flex:none;width:50mm;border-bottom:.4mm solid #7C8AA0">&nbsp;</span></div>' for n, j in enumerate(pick)) + "</div>"
+            + f'<h2>Reim {tr("قافية: قلها بسرعة", "Rhyme: say it aloud", "Sprich laut und klatsch mit")}</h2><div class="box f" style="text-align:center;font-size:15pt;line-height:1.7">{"<br>".join(e(x) for x in D["R"].split(" / "))}</div>'
+            + f'<h2>So ist es in Deutschland {tr("هكذا في ألمانيا", "What it is like in Germany", "Weißt du das?")}</h2><div class="box"><b>{e(D["L"][0])}</b>{tr(e(D["L"][1]), e(D["L"][2]), "", "p", "margin-top:2mm")}</div>')
+        k.append("Rätsel: " + " · ".join(f"{n + 1} {e(W[j][0])}" for n, j in enumerate(pick)))
         S = []
         for s in u["s"]:
             t = s[0].rstrip(".!?").split(); m = t[:]
@@ -110,74 +143,24 @@ def kids(lv):
                 if m != t: break
             S.append(f'<b>{" / ".join(e(x) for x in m)} {s[0][-1]}</b><div class="ln"></div>')
         k.append("Sätze: " + " ".join(e(s[0]) for s in u["s"]))
-        page(c, '<h2>Bau die Sätze! <span class="ar">رتّب الكلمات واكتب الجملة</span></h2><div class="box">' + '<div style="height:3mm"></div>'.join(S) + "</div>"
-            + f'<h2>Male und schreib! <span class="ar">ارسم موضوع الوحدة واكتب عنه جملة</span></h2><div class="draw"></div><div class="ln" style="margin:3mm 0 5mm"></div>'
-            + f'<h2>Familienaufgabe <span class="ar">مهمة البيت</span></h2><div class="box f ar">{e(u["m"]["ar"])}</div><div class="st">☆☆☆☆☆</div><p class="ar" style="font-size:10.5pt">لوّن نجمة لكل نشاط أنجزته. توقيع ولي الأمر: ……………………………</p>')
+        page(c, f'<h2>Bau die Sätze! {tr("رتّب الكلمات واكتب الجملة", "Put the words in order", "Schreib die Sätze richtig")}</h2><div class="box">' + '<div style="height:3mm"></div>'.join(S) + "</div>"
+            + f'<h2>Male und schreib! {tr("ارسم موضوع الوحدة واكتب عنه جملة", "Draw and write a sentence", "Ein Bild und ein Satz")}</h2><div class="draw"></div><div class="ln" style="margin:3mm 0 5mm"></div>'
+            + f'<h2>Familienaufgabe {tr("مهمة البيت", "Family mission", "Für zu Hause")}</h2><div class="box f{" ar" if ed == "ar" else ""}">{e({"ar": u["m"]["ar"], "en": u["m"]["en"], "de": D["M"]}[ed])}</div><div class="st">☆☆☆☆☆</div>{tr("لوّن نجمة لكل نشاط أنجزته. توقيع ولي الأمر: ……………………………", "Colour a star for every activity. Parent’s signature: ……………………………", "Male für jede Übung einen Stern aus. Unterschrift der Eltern: ……………………………", "p", "font-size:10.5pt")}')
         key.append("<div>" + "<br>".join(k) + "</div>")
-    logo = (PUB / "assets" / "logo.svg").as_uri(); part = 1 if lv == "A1" else 2
-    cover = f'<section class="pg cv" style="--c:#F2A33A"><img class="logo" style="height:16mm" src="{logo}"><h1>Deutsch für Kinder {part}</h1><p class="ar" style="text-align:center;font-size:21pt;font-weight:600">الألمانية للأطفال · الجزء {"الأول" if part == 1 else "الثاني"}</p><div class="e">{"".join(u["e"] for u in U[:6])}<br>{"".join(u["e"] for u in U[6:])}</div><p style="font-size:17pt">Kurs- und Übungsbuch · {lv}</p><p class="ar" style="text-align:center;font-size:14pt">كلمات مصوّرة · قصص · ألعاب · تمارين مع الحلول<br>من 5 إلى 15 سنة</p><div class="box" style="margin:16mm 12mm 0;background:#fff;text-align:left;font-size:15pt">Mein Name: ……………………………………<br>Ich bin ………… Jahre alt.</div></section>'
-    how = f'<section class="pg" style="--c:#2E9E6B"><h1 class="ar">كيف تستخدمون هذا الكتاب؟</h1><div class="box ar" style="margin-top:6mm;font-size:14pt;line-height:2">١. افتحوا الوحدة نفسها في التطبيق واسمعوا الكلمات والقصة بصوت ألماني.<br>٢. يكرّر الطفل كل كلمة بصوت عالٍ مع أداتها (der أو die أو das).<br>٣. يحلّ صفحات الألعاب والتمارين بالقلم الرصاص.<br>٤. ينجز مهمة البيت مع العائلة، ثم يلوّن النجوم ويوقّع ولي الأمر.<br>٥. وحدة واحدة في الأسبوع تكفي: عشر دقائق كل يوم أفضل من ساعة في نهاية الأسبوع.</div><div class="box f ar" style="font-size:13pt"><b>من 5 إلى 8 سنوات:</b> الكلمات والقصة والتوصيل والرسم، ويقرأ الكبير التعليمات.<br><b>من 9 إلى 15 سنة:</b> كل الصفحات، مع كتابة الجمل من الذاكرة.</div><p class="ar">الحلول في آخر الكتاب. الأصوات والألعاب والنطق في: <b>dabeideutsch.com/app</b></p><div class="no">dabeideutsch.com · 2</div></section>'
-    toc = '<section class="pg" style="--c:#3B82C4"><h1 style="margin-bottom:6mm">Inhalt</h1><div class="toc">' + "".join(f'<div><i>{u["e"]}</i><b>{i + 1}. {e(u["t"]["de"])}</b><span class="ar">{e(u["t"]["ar"])}</span><b>{4 + 5 * i}</b></div>' for i, u in enumerate(U)) + f'<div><i>🔑</i><b>Lösungen</b><span class="ar">الحلول</span><b>{4 + 5 * len(U)}</b></div></div><div class="no">dabeideutsch.com · 3</div></section>'
+    logo = (PUB / "assets" / "logo.svg").as_uri(); part = 1 if lv == "A1" else 2; big = "text-align:center;"
+    edn = {"ar": "Deutsch – Arabisch", "en": "Deutsch – Englisch", "de": "Deutsch – Deutsch"}[ed]
+    pics = [u["img"] for u in U if u.get("img")]; pics = pics[:len(pics) // 4 * 4]; mos = '<div class="mos">' + "".join(f'<div style="{bg(x)}"></div>' for x in pics) + "</div>" if len(pics) > 7 else '<div class="e">' + " ".join(ph(u["w"][2]) for u in U) + "</div>"
+    cover = f'<section class="pg cv" style="--c:#F2A33A"><img class="logo" style="height:16mm" src="{logo}"><h1>Deutsch für Kinder {part}</h1>{tr("الألمانية للأطفال · الجزء " + ("الأول" if part == 1 else "الثاني"), f"German for Kids · Book {part}", f"Band {part}", "p", big + "font-size:21pt;font-weight:600")}{mos}<p style="font-size:17pt">Kurs- und Übungsbuch · {lv} · {edn}</p>{tr("كلمات مصوّرة · قصص · ألعاب · ألغاز · تمارين مع الحلول<br>من 5 إلى 15 سنة", "Picture words · stories · games · riddles · answers<br>Ages 5 to 15", "Bilder · Geschichten · Spiele · Rätsel · Lösungen<br>Für Kinder von 5 bis 15 Jahren", "p", big + "font-size:14pt")}<div class="box" style="margin:14mm 12mm 0;background:#fff;text-align:left;font-size:15pt">Mein Name: ……………………………………<br>Ich bin ………… Jahre alt.</div></section>'
+    steps = {"ar": ("كيف تستخدمون هذا الكتاب؟", "١. افتحوا الوحدة نفسها في التطبيق واسمعوا الكلمات والقصة بصوت ألماني.<br>٢. يكرّر الطفل كل كلمة بصوت عالٍ مع أداتها (der أو die أو das).<br>٣. يحلّ صفحات الألعاب والألغاز والتمارين بالقلم الرصاص.<br>٤. ينجز مهمة البيت مع العائلة، ثم يلوّن النجوم ويوقّع ولي الأمر.<br>٥. وحدة واحدة في الأسبوع تكفي: عشر دقائق كل يوم أفضل من ساعة في نهاية الأسبوع.", "<b>من 5 إلى 8 سنوات:</b> الكلمات والقصة والتوصيل والرسم، ويقرأ الكبير التعليمات.<br><b>من 9 إلى 15 سنة:</b> كل الصفحات، مع كتابة الجمل من الذاكرة.", "الحلول في آخر الكتاب. الأصوات والألعاب والنطق في: <b>dabeideutsch.com/app</b>"),
+        "en": ("How to use this book", "1. Open the same unit in the app and listen to the words and the story in German.<br>2. Your child repeats every word aloud with its article (der, die or das).<br>3. Do the games, riddles and exercises with a pencil.<br>4. Do the family mission together, colour the stars and sign the page.<br>5. One unit a week is enough: ten minutes a day beat one hour at the weekend.", "<b>Ages 5 to 8:</b> words, story, matching and drawing; an adult reads the instructions.<br><b>Ages 9 to 15:</b> every page, and write the sentences from memory.", "Answers are at the back. Audio, games and pronunciation: <b>dabeideutsch.com/app</b>"),
+        "de": ("So geht es", "1. Öffne die Einheit in der App. Hör die Wörter und die Geschichte.<br>2. Sprich jedes Wort laut nach, immer mit der, die oder das.<br>3. Löse die Spiele, Rätsel und Übungen mit dem Bleistift.<br>4. Mach die Familienaufgabe. Male die Sterne aus.<br>5. Eine Einheit pro Woche ist genug: jeden Tag zehn Minuten.", "<b>5 bis 8 Jahre:</b> Wörter, Geschichte, Verbinden und Malen. Ein Erwachsener liest vor.<br><b>9 bis 15 Jahre:</b> alle Seiten. Schreib die Sätze auch aus dem Kopf.", "Die Lösungen stehen hinten. Ton und Spiele: <b>dabeideutsch.com/app</b>")}[ed]; ca = " ar" if ed == "ar" else ""
+    how = f'<section class="pg" style="--c:#2E9E6B"><h1 class="{ca}">{steps[0]}</h1><div class="box{ca}" style="margin-top:6mm;font-size:14pt;line-height:2">{steps[1]}</div><div class="box f{ca}" style="font-size:13pt">{steps[2]}</div><p class="{ca}">{steps[3]}</p><div class="no">dabeideutsch.com · 2</div></section>'
+    toc = '<section class="pg" style="--c:#3B82C4"><h1 style="margin-bottom:6mm">Inhalt</h1><div class="toc">' + "".join(f'<div>{f"<em style={chr(34)}{bg(u['img'])}{chr(34)}></em>" if u.get("img") else ph(u["w"][0], .6)}<b>{i + 1}. {e(u["t"]["de"])}</b>{tr(e(u["t"]["ar"]), e(u["t"]["en"]), " ")}<b>{4 + 7 * i}</b></div>' for i, u in enumerate(U)) + f'<div><b>Lösungen</b>{tr("الحلول", "Answers", " ")}<b>{4 + 7 * len(U)}</b></div></div><div class="no">dabeideutsch.com · 3</div></section>'
     page("#7A5CC2", '<h1 style="margin-bottom:5mm">Lösungen</h1><div class="an">' + "".join(key[:6]) + "</div>"); page("#7A5CC2", '<h1 style="margin-bottom:5mm">Lösungen</h1><div class="an">' + "".join(key[6:]) + "</div>")
-    P.append(f'<section class="pg cv" style="--c:#F2A33A;padding-top:45mm"><div class="e" style="margin:0">🏆</div><h1>Super gemacht!</h1><p style="font-size:17pt;line-height:2.3">……………………………………………<br>hat das Buch „Deutsch für Kinder {part}“ ({lv}) geschafft.</p><p class="ar" style="text-align:center;font-size:17pt;margin-top:6mm">أحسنت! أنهيت كتاب المستوى {lv} كاملًا.</p><p style="margin-top:24mm;font-size:13pt">Datum: ………………… &nbsp;&nbsp; Unterschrift: …………………………</p><img class="logo" style="margin-top:20mm" src="{logo}"></section>')
-    pdf(f"kids-{lv.lower()}", f"Deutsch für Kinder {part} ({lv}) · dabei Deutsch", KCSS, cover + how + toc + "".join(P), LV / "paid" / f"kids-{lv.lower()}.pdf")
+    P.append(f'<section class="pg cv" style="--c:#F2A33A;padding-top:45mm"><img src="{pic("/learn/img/kids/e/1f3c6.webp")}" style="height:60mm"><h1>Super gemacht!</h1><p style="font-size:17pt;line-height:2.3">……………………………………………<br>hat das Buch „Deutsch für Kinder {part}“ ({lv}) geschafft.</p>{tr(f"أحسنت! أنهيت كتاب المستوى {lv} كاملًا.", f"Well done! You finished the whole {lv} book.", "", "p", big + "font-size:17pt;margin-top:6mm")}<p style="margin-top:24mm;font-size:13pt">Datum: ………………… &nbsp;&nbsp; Unterschrift: …………………………</p><img class="logo" style="margin-top:20mm" src="{logo}"></section>')
+    name = f"kids-{lv.lower()}" + ("" if ed == "ar" else "-" + ed)
+    pdf(name, f"Deutsch für Kinder {part} ({lv}) · {edn} · dabei Deutsch", css, cover + how + toc + "".join(P), LV / "paid" / f"{name}.pdf")
 
 
-# ---------------------------------------------------------------- C1 course book
-CCSS = """@page{size:A4;margin:17mm 17mm 18mm}@page c{margin:0}body{font-size:10.6pt;line-height:1.62}
-.cover{page:c;width:210mm;height:297mm;background:linear-gradient(160deg,#0B1F3A,#173d68);color:#fff;padding:34mm 24mm;break-after:page}.cover h1{font-size:64pt;line-height:1;margin:44mm 0 6mm;color:#F2C879}.cover h2{color:#fff;font-size:25pt;margin:0 0 8mm}.cover p{font-size:14pt;line-height:1.9}
-h2{font-size:16pt;margin:9mm 0 3mm;color:#0B1F3A;break-after:avoid;border-bottom:.5mm solid #E0A94A;padding-bottom:1mm}h3{font-size:12pt;margin:5mm 0 2mm;break-after:avoid}
-.op{break-before:page;background:#0B1F3A;color:#fff;border-radius:5mm;padding:8mm;margin-bottom:5mm}.op h1{font-size:23pt;line-height:1.25;color:#fff}.op small{color:#F2C879;font-size:11pt;font-weight:600}.op ul{margin:4mm 0 0;padding-left:5mm}
-p{margin:0 0 2.6mm}.tx p{text-align:justify;hyphens:auto}.tx p span{color:#8a5a00;font-weight:600;margin-right:2mm}table{width:100%;border-collapse:collapse;margin:2mm 0 4mm}td,th{border-bottom:.25mm solid #CBD5E3;padding:1.5mm 2mm;vertical-align:top;text-align:left}td.ar{text-align:right}tr{break-inside:avoid}
-.bx{background:#F4F7FC;border-radius:3mm;padding:3.5mm 4.5mm;margin:2mm 0 4mm;break-inside:avoid}.bx.y{background:#FFF7E6}.q{break-inside:avoid;margin:0 0 3.2mm}.q div{margin-left:6mm}.no{color:#B42318;text-decoration:line-through}.ok{color:#11663b;font-weight:600}
-.ln{border-bottom:.25mm solid #9AA8BC;height:8.2mm}.toc td{font-size:11pt;padding:1.7mm 2mm}.ck{list-style:none;padding:0}ul{margin:0 0 3mm;padding-left:5mm}a{color:inherit}"""
-
-
-def c1():
-    J = lambda f: json.loads((LV / "C1" / f"{f}.json").read_text())
-    rd = J("reading"); lex = json.loads((LV / "common" / "reading.json").read_text())["lex"]; T, G, H, W, S = rd["texts"], J("grammar")["topics"], J("listening")["items"], J("writing")["tasks"], J("speaking")["units"]
-    assert len(T) == len(G) == len(H) == len(W) == len(S) == 12, "the C1 book needs 12 of each"
-    ab = "abcdefg"; B, sol = [], []; mc = lambda n, q, o: f'<div class="q"><b>{n}.</b> {e(q)}<div>' + "<br>".join(f"☐ {ab[i]}) {e(x)}" for i, x in enumerate(o)) + "</div></div>"
-    def shuf(o, a, rnd):   # the platform mixes the options on screen, print has to do it here
-        ix = list(range(len(o))); rnd.shuffle(ix); return [o[i] for i in ix], ix.index(a)
-    for n, (t, g, h, w, s) in enumerate(zip(T, G, H, W, S), 1):
-        rnd = random.Random(t["id"]); K = [f'<h3 id="s{n}">Kapitel {n}</h3>']; ls = lambda name, L: K.append(f"<p><b>{name}:</b> " + " · ".join(L) + "</p>")
-        o = f'<div class="op" id="k{n}"><small>KAPITEL {n}</small><h1>{e(t["title"])}</h1><div class="ar" style="font-size:13pt;text-align:left">{e(t["ar"])}</div><ul><li>Grammatik: {e(g["de"])}</li><li>Hören: {e(h["t"])}</li><li>Sprechen: {e(s["title"])}</li><li>Schreiben: {e(w["exam"].split("·")[-1].strip())}</li></ul></div>'
-        o += f'<h2>Lesen</h2><div class="tx">' + "".join(f"<p><span>{i}</span>{e(p)}</p>" for i, p in enumerate(t["paras"], 1)) + "</div>"
-        voc = [[x[0] if re.match("(Adjektiv|Adverb|Verb|Partizip|Präposition|Konjunktion|Pronomen|Partikel|Ausdruck|Phrase)", x[1]) else x[1], *x[2:4]] for x in (lex[k] for k in t.get("voc") or [])]
-        rows = [(x[0], x[1], x[2]) for x in t.get("ex") or []]
-        o += "<h3>Wichtige Wendungen aus dem Text</h3><table>" + "".join(f'<tr><td><b>{e(a)}</b></td><td>{e(c)}</td><td class="ar">{e(b)}</td></tr>' for a, b, c in rows) + "</table>" + (vocab(voc) if voc else "")
-        o += "<h3>Fragen zum Text</h3>"; A = []
-        for i, q in enumerate(t["q"], 1):
-            if q["t"] == "mc": op, a = shuf(q["o"], q["a"], rnd); o += mc(i, q["q"], op); A.append(f"{i} {ab[a]}")
-            elif q["t"] == "rf": o += mc(i, q["q"], ["richtig", "falsch"]); A.append(f"{i} {'richtig' if q['a'] == 0 else 'falsch'}")
-            else:
-                op = q["o"][:]; rnd.shuffle(op); o += mc(i, "Ordnen Sie die Überschriften in der Reihenfolge des Textes.", op); A.append(f"{i} " + "–".join(ab[op.index(x)] for x in q["o"]))
-        ls("Lesen", A)
-        o += f'<h2>Grammatik: {e(g["de"])}</h2><div class="bx y ar">{e(g["r"]["ar"])}</div><p>{e(g["r"]["en"])}</p><table>' + "".join("<tr>" + "".join(f"<td>{e(x)}</td>" for x in f) + "</tr>" for f in g["f"]) + "</table><h3>Häufige Fehler</h3><table>" + "".join(f'<tr><td><span class="no">{e(x[0])}</span><br><span class="ok">{e(x[1])}</span></td><td class="ar">{e(x[2])}</td></tr>' for x in g["x"]) + "</table><h3>Übungen</h3>"
-        A = []
-        for i, q in enumerate(g["q"], 1): op, a = shuf(q["o"], q["a"], rnd); o += mc(i, q["q"], op); A.append(f"{i} {ab[a]}")
-        ls("Grammatik", A)
-        o += f'<h2>Hören: {e(h["t"])}</h2><div class="bx"><p>{e(h["sit"]["de"])}</p><div class="ar">{e(h["pre"]["ar"])}</div><p style="margin:2mm 0 0">🎧 Den Ton hören Sie in der App: Lernen › C1 › Hören. Der Text steht im Anhang.</p></div><table>' + "".join(f'<tr><td><b>{e(x[0])}</b></td><td>{e(x[2])}</td><td class="ar">{e(x[1])}</td></tr>' for x in h["words"]) + "</table>"
-        A = []
-        for i, q in enumerate(h["q"], 1): op, a = shuf(q[1], q[2], rnd); o += mc(i, q[0], op); A.append(f"{i} {ab[a]}")
-        ls("Hören", A)
-        o += f'<h2>Sprechen: {e(s["title"])}</h2><p><b>{e(s["exam"])}</b></p><p>{e(s["t"]["de"])}</p><div class="bx ar">{e(s["t"]["ar"])}</div><p><b>So bereiten Sie sich vor:</b> {" → ".join(e(x) for x in s["prep"])}</p><table>' + "".join(f'<tr><td><b>{e(x[0])}</b></td><td>{e(x[2])}</td><td class="ar">{e(x[1])}</td></tr>' for x in s["phr"]) + "</table><ul class=ck>" + "".join(f"<li>☐ {e(x)}</li>" for x in s["check"]) + "</ul>"
-        o += f'<h2>Schreiben</h2><p><b>{e(w["exam"])}</b> · {w["min"]} Minuten · {w["words"][0]}–{w["words"][1]} Wörter</p><p>{e(w["t"])}</p><ul>' + "".join(f"<li>{e(x)}</li>" for x in w["points"]) + f'</ul><div class="bx ar">{e(w["ar"])}</div><h3>Redemittel</h3><ul>' + "".join(f"<li>{e(x)}</li>" for x in w["red"]) + "</ul>" + '<div class="ln"></div>' * 14 + "<h3>Kontrollieren Sie Ihren Text</h3><ul class=ck>" + "".join(f"<li>☐ {e(x)}</li>" for x in w["check"]) + "</ul>"
-        B.append(o); sol.append("".join(K))
-    app = '<div class="op" id="loes"><small>ANHANG 1</small><h1>Lösungen</h1></div>' + "".join(sol)
-    app += '<div class="op" id="hoer"><small>ANHANG 2</small><h1>Hörtexte</h1></div>' + "".join(f"<h3>{i}. {e(h['t'])}</h3>" + "".join(f"<p><b>{e(h['who'].get(l[0], l[0]))}:</b> {e(l[1])}</p>" for l in h["lines"]) for i, h in enumerate(H, 1))
-    app += '<div class="op" id="mst"><small>ANHANG 3</small><h1>Mustertexte zum Schreiben</h1></div>' + "".join(f"<h3>{i}. {e(w['exam'].split('·')[-1].strip())}</h3>" + "".join(f"<p>{e(x)}</p>" for x in w["model"].split("\n") if x) for i, w in enumerate(W, 1))
-    app += '<div class="op" id="mus"><small>ANHANG 4</small><h1>Musterdialoge zum Sprechen</h1></div>' + "".join(f"<h3>{i}. {e(s['title'])}</h3>" + "".join(f"<p><b>{e(s['who'].get(l[0], l[0]))}:</b> {e(l[1])}</p>" for l in s["lines"]) for i, s in enumerate(S, 1))
-    toc = '<h1 style="font-size:24pt">Inhalt</h1><table class="toc">' + "".join(f'<tr><td><a href="#k{i}"><b>{i}</b></a></td><td><a href="#k{i}"><b>{e(t["title"])}</b><br>{e(g["de"])}</a></td><td class="ar">{e(t["ar"])}</td></tr>' for i, (t, g) in enumerate(zip(T, G), 1)) + "".join(f'<tr><td></td><td><a href="#{a}"><b>{b}</b></a></td><td class="ar">{c}</td></tr>' for a, b, c in (("loes", "Lösungen", "الحلول"), ("hoer", "Hörtexte", "نصوص الاستماع"), ("mst", "Mustertexte", "نماذج الكتابة"), ("mus", "Musterdialoge", "نماذج المحادثة"))) + "</table>"
-    cover = f'<div class="cover"><img src="{(PUB / "assets" / "logo-dark.svg").as_uri()}" style="height:15mm"><h1>C1</h1><h2>Kurs- und Übungsbuch</h2><p>12 Kapitel · Lesen, Hören, Schreiben, Sprechen, Grammatik<br>Aufgaben im Format Goethe und telc C1<br>Mit Lösungen, Hörtexten und Mustertexten</p><p class="ar" style="text-align:left">كتاب المستوى C1 كاملًا: 12 وحدة مع الشرح بالعربية والحلول</p></div>'
-    pdf("book-c1", "C1 Kurs- und Übungsbuch · dabei Deutsch", CCSS, cover + toc + "".join(B) + app, LV / "C1" / "book-c1.pdf", '<div style="width:100%;text-align:center;font-size:8px;color:#4b5568">dabeideutsch.com · <span class="pageNumber"></span></div>')
-
-
-def vocab(voc):
-    r = lambda v: (v if isinstance(v, (list, tuple)) else [v.get("de") or v.get("w"), v.get("ar"), v.get("en")])
-    return "<h3>Wortschatz</h3><table>" + "".join(f'<tr><td><b>{e(x[0])}</b></td><td>{e(x[2])}</td><td class="ar">{e(x[1])}</td></tr>' for x in map(r, voc)) + "</table>"
-
-
-for n in sys.argv[1:] or ["kids-a1", "kids-a2", "c1"]:
-    {"kids-a1": lambda: kids("A1"), "kids-a2": lambda: kids("A2"), "c1": c1}[n]()
+if __name__ == "__main__":
+    for n in sys.argv[1:] or [f"kids-{a}{b}" for a in ("a1", "a2") for b in ("", "-en", "-de")]: f = n.split("-"); kids(f[1].upper(), f[2] if len(f) > 2 else "ar")
