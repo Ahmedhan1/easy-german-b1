@@ -83,7 +83,9 @@
     if (K && Date.now() - K.at < 7 * 864e5) ME = { ...K.me, down: true };
     else { const m = { ar: ["الخدمة مشغولة الآن", "حسابك وتقدّمك محفوظان. جرّب مرة أخرى بعد قليل.", "جرّب مرة أخرى"], en: ["The service is busy right now", "Your account and progress are safe. Please try again in a little while.", "Try again"], de: ["Der Dienst ist gerade ausgelastet", "Dein Konto und dein Fortschritt sind sicher. Bitte versuche es gleich noch einmal.", "Erneut versuchen"] }[lang];
       document.body.innerHTML = `<main class="wrap" id="downP" style="max-width:520px;margin:12vh auto;padding:0 16px"><div class="card"><h2 class="mt0">${m[0]}</h2><p>${m[1]}</p><button type="button" class="btn gold" onclick="location.reload()">${m[2]}</button></div></main>`; return; } }
-  if (!ME.ok) { forget(); return location.replace("/account/"); }
+  // links from the milestone files, e.g. /app/#read/A1/a1-tag: the target is kept while the student signs in
+  if (!ME.ok) { forget(); try { if (/^#[a-z]+(\/|$)/.test(location.hash) && location.hash !== "#home") sessionStorage.setItem("dd_go", location.hash); } catch {} return location.replace("/account/"); }
+  try { const h = sessionStorage.getItem("dd_go"); sessionStorage.removeItem("dd_go"); if (h && !location.hash && !location.search) history.replaceState(null, "", "/app/" + h); } catch {}
   const C = await DD.config();
   // the free trial = the A1.1 sample (content/learn/trial.json) + book A1.1, for the hours set in the admin (settings «trial»)
   const TH = +((C.trial || {}).hours || 24), THT = TH % 24 ? TH + " h" : (TH / 24) + (lang === "ar" ? (TH === 24 ? " يوم" : " أيام") : lang === "de" ? (TH === 24 ? " Tag" : " Tage") : (TH === 24 ? " day" : " days"));
@@ -145,6 +147,7 @@
     : active ? [["-", GL[0]], ["home", "chart-line"], ["learn", "rocket"], ["gram", "language"], ["read", "cards"], ["hear", "headset"], ["words", "star"], ["write", "notebook"], ["speak", "microphone"], ["watch", "player-play"], ["fun", "movie"], ["prep", "shield-check"], ["beruf", "briefcase"], ["interview", "video"], ["hire", "phone"], ["-", GL[1]], ["hw", "checklist"], ["exam", "target"], ["sess", "users"], ["msgs", "message-circle"], ["files", "notebook"], ["-", GL[2]], ["certs", "certificate"], ["rank", "award"], ["germany", "plane"], ["placement", "school"], ["acct", "user-check"]]
     : [["-", GL[0]], ["home", "chart-line"], ["shop", "shopping-cart"], ["placement", "school"], ["msgs", "message-circle"], ["germany", "plane"], ["acct", "user-check"], ["-", SX.after], ...[["learn", "rocket"], ["gram", "language"], ["read", "cards"], ["hear", "headset"], ["words", "star"], ["write", "notebook"], ["speak", "microphone"], ["watch", "player-play"], ["fun", "movie"], ["prep", "shield-check"], ["beruf", "briefcase"], ["interview", "video"], ["hire", "phone"]].map(([k, ic]) => [k, ic, 1])];
   if (active) tabs.splice(tabs.findIndex((t) => t[0] === "certs"), 0, ["shop", "shopping-cart"]);
+  if (canLearn) tabs.splice(tabs.findIndex((t) => t[0] === "learn") + 1, 0, ["mybooks", "book-2"]);
   // sections outside this account's plan (server: plan_access): the tab stays visible with a lock and opens the packages
   const SECK = ["gram", "read", "hear", "write", "speak", "watch", "fun", "prep", "beruf", "interview", "hire"];
   const secOff = (k) => canLearn && !ENT.all && SECK.includes(k) && Array.isArray(ENT.sec) && !ENT.sec.includes(k);
@@ -152,12 +155,12 @@
   tabs.forEach((t) => { if (secOff(t[0])) t[2] = 1; });
   // Train to Hire is a separate course (its own package): a subscriber or a free-trial student without it gets no locked
   // tab in the menu (the trial lists it nowhere); the shop and the «after subscribing» group of a new account show it
-  if (KID) tabs.splice(0, tabs.length, ["-", GL[0]], ["kids", "star"], ["sess", "users"], ["msgs", "message-circle"], ["shop", "shopping-cart"], ["acct", "user-check"]);
+  if (KID) tabs.splice(0, tabs.length, ["-", GL[0]], ["kids", "star"], ["mybooks", "book-2"], ["sess", "users"], ["msgs", "message-circle"], ["shop", "shopping-cart"], ["acct", "user-check"]);
   else { const i = tabs.findIndex((t) => t[0] === "germany"); tabs.splice(i >= 0 ? i : tabs.length, 0, ["kids", "star"]); }
   if (active && !KID && secOff("hire")) tabs.splice(tabs.findIndex((t) => t[0] === "hire"), 1);
   // phones (<= 900 px): at most five destinations in a bottom bar, everything else in one grouped menu sheet (PQ-01);
   // the side menu on wider screens is unchanged. Bottom bar per account: active course, free trial, no plan yet.
-  const lab = (k) => (k === "mag" && DR ? DR.labels.mag : k === "shop" ? SX.shop : k === "placement" ? X.pl : k === "words" ? DL.labels.vocab : ["learn", "read", "write", "prep", "fun", "hear", "beruf", "gram", "interview", "hire", "kids"].includes(k) ? DL.labels[k] : k === "speak" ? DL.labels.speakL : ["x"].includes(k) ? DL.labels[k] : X[k]);
+  const lab = (k) => (k === "mybooks" ? DDMyBooks.T[lang].t : k === "mag" && DR ? DR.labels.mag : k === "shop" ? SX.shop : k === "placement" ? X.pl : k === "words" ? DL.labels.vocab : ["learn", "read", "write", "prep", "fun", "hear", "beruf", "gram", "interview", "hire", "kids"].includes(k) ? DL.labels[k] : k === "speak" ? DL.labels.speakL : ["x"].includes(k) ? DL.labels[k] : X[k]);
   const MN = { ar: { menu: "القائمة", close: "إغلاق", main: "التنقل الرئيسي" }, en: { menu: "Menu", close: "Close", main: "Main navigation" }, de: { menu: "Menü", close: "Schließen", main: "Hauptnavigation" } }[lang];
   const BK = (KID ? ["kids", "sess", "msgs", "acct"] : active ? ["home", "learn", "hw", "msgs"] : onTrial ? ["home", "learn", "shop", "msgs"] : ["home", "shop", "placement", "msgs"]).filter((k) => tabs.some((t) => t[0] === k));
   const plChip = (() => { const pkN = (v) => (typeof v === "string" ? v : (v && (v[lang] || v.en || v.ar || v.de)) || ""), pk = active && ME.enrollment ? (C.packages || []).find((p) => p.id === ME.enrollment.package) : null;
@@ -606,6 +609,7 @@
   views.interview = (id) => DI.views.interview(id);
   views.hire = (id, step) => DH.view(id, step);
   views.kids = (id, step) => DK.view(id, step);
+  views.mybooks = () => DDMyBooks.view(V, { api, esc, icon, lang, top });
   if (KID) views.home = () => DK.view();
   // packages with their prices (same list as the home page), each with its own WhatsApp button
   const cur = () => tx(C.currency) || "EGP", curCode = () => (C.currency && C.currency.en) || "EGP";
@@ -778,7 +782,20 @@
   views.profile = async () => profileForm(false);
   if (!ME.user.basics) { profileForm(true); return; }
   if (new URLSearchParams(location.search).get("verified")) { history.replaceState(null, "", "/app/" + location.hash); setTimeout(() => { const n = document.createElement("div"); n.className = "card"; n.style.cssText = "position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:999;background:#F1FBF5;border-color:#9ED9B8;font-weight:600"; n.textContent = VX[4]; document.body.appendChild(n); setTimeout(() => n.remove(), 5000); }, 300); }
-  const [start, dl, di] = location.hash.slice(1).split("/"); if (dl && start === "kids" && tabs.some((t) => t[0] === start)) lgo(start, decodeURIComponent(dl), di || null, false); else go(views[start] && tabs.some((t) => t[0] === start) ? start : "home", false);
+  // a deep link #section/level/lesson opens the list first and then the lesson the same way a tap on it does, so the
+  // rules of the course (80 %, one lesson after the other) and of the package apply to it as well
+  const openHash = async () => { let [start, dl, di] = location.hash.slice(1).split("/").map((x) => { try { return decodeURIComponent(x); } catch { return x; } });
+    const has = tabs.some((t) => t[0] === start && !t[2]) || (start === "dict" && canLearn && !KID), one = ["kids", "hire", "interview", "beruf"].includes(start);
+    if (!views[start] || !has) return go(views[start] && tabs.some((t) => t[0] === start) ? start : "home", false);
+    if (!dl || !/^[\w:.-]+$/.test(dl) || (di && !/^[\w:.-]+$/.test(di))) return go(start, false);
+    if (one) return lgo(start, dl, di || null, false);
+    if (!LEVELS_RX.test(dl)) return go(start, false);
+    navOn(start); history.replaceState({ v: start, lv: dl }, "", "#" + start); V.innerHTML = LOADING();
+    await Promise.resolve(views[start](dl)).catch((e) => (V.innerHTML = `<div class="card">✗ ${esc(e.message)}</div>`));
+    if (di) { const b = document.createElement("button"); b.hidden = true; b.dataset.lgo = JSON.stringify([start, dl, di]); document.body.appendChild(b); b.click(); setTimeout(() => b.remove(), 6e3); } };
+  const LEVELS_RX = /^(A1|A2|B1|B2|C1)$/;
+  addEventListener("hashchange", () => { if (/^#[a-z]+\/./.test(location.hash)) openHash(); });
+  openHash();
   // first visit of this account: goal → level → short tour of the menu (welcome.js). Automated test browsers skip it
   // unless the address asks for it (?welcome=1), so the other tests are not covered by the dialog.
   const WEL = window.DDWelcome ? window.DDWelcome({ ME, lang, go, esc }) : null; window.__ddWel = WEL;

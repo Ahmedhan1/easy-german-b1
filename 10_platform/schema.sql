@@ -84,3 +84,5 @@ CREATE TABLE IF NOT EXISTS shop_orders (id TEXT PRIMARY KEY, created TEXT NOT NU
 CREATE INDEX IF NOT EXISTS shop_orders_user ON shop_orders(user_id);
 CREATE INDEX IF NOT EXISTS shop_orders_status ON shop_orders(status);
 CREATE TABLE IF NOT EXISTS pdf_grants (user_id INTEGER NOT NULL, band INTEGER NOT NULL, order_id TEXT, created TEXT NOT NULL, downloads INTEGER DEFAULT 0, last_dl TEXT, PRIMARY KEY (user_id, band));
+CREATE TABLE IF NOT EXISTS activity (id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER NOT NULL, at TEXT NOT NULL, items TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS activity_user ON activity(user_id, at);

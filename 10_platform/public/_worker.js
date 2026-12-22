@@ -1625,6 +1625,52 @@ function parentMail(L, name, base, R) {
   return { subject: R ? T.s(name) : T.cS, html, text: [head, "", lead, "", ...rows.map(([a, b]) => `${a}: ${b}`), ...(R && R.note ? ["", `${T.note}: ${R.note}`] : []), "", `${cta}: ${link}`, ...(R ? [`${T.off}: ${base}.stop`] : [])].join("\n") };
 }
 let parentCheck = 0;   // per isolate: look for due reports at most every ten minutes (Pages has no cron)
+// what a student did and when, for the trainer's follow-up page: one row per saved change of the learning progress,
+// items = [[section, lesson, score], …]. Kept for 400 days.
+let actReady = false;
+/** @param {D1Database} DB */
+async function activityTable(DB) { if (actReady) return;
+  await DB.batch([DB.prepare("CREATE TABLE IF NOT EXISTS activity (id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER NOT NULL, at TEXT NOT NULL, items TEXT NOT NULL)"), DB.prepare("CREATE INDEX IF NOT EXISTS activity_user ON activity(user_id, at)")]); actReady = true; }
+/** @param {string} before @param {Record<string, any>} after @returns {any[][]} */
+function learnDiff(before, after) {
+  let o = /** @type {Record<string, any>} */ ({}); try { o = JSON.parse(before) || {}; } catch {}
+  const out = /** @type {any[][]} */ ([]);
+  for (const k of ["gram", "voc", "read", "dict", "hear", "speak", "write", "fun", "test", "mock", "beruf", "hire", "kids"]) {
+    const a = after[k], b = o[k] && typeof o[k] === "object" ? o[k] : {}; if (!a || typeof a !== "object") continue;
+    for (const id of Object.keys(a)) { if (out.length >= 25) return out; if (JSON.stringify(a[id]) === JSON.stringify(b[id])) continue;
+      out.push([k, String(id).slice(0, 60), typeof a[id] === "number" && a[id] > 1 ? Math.min(100, Math.round(a[id])) : null]); }
+  }
+  return out;
+}
+// one student's days: every try, saved change, homework, session, exam and message, newest first
+/** @param {D1Database} DB @param {any} u @param {string} from */
+async function studentEvents(DB, u, from) {
+  const q = (/** @type {string} */ sql) => DB.prepare(sql).bind(u.id, from).all().then((r) => /** @type {any[]} */ (r.results || [])).catch(() => []);
+  const lic = String(u.lic_key || "").toUpperCase().replace(/[^A-Z0-9]/g, "").replace(/(.{4})(?=.)/g, "$1-");
+  const [tr, ac, sb, bk, ex, ms, ce, bo] = await Promise.all([
+    q("SELECT level, k, item, created, score FROM course_tries WHERE user_id = ?1 AND created >= ?2 ORDER BY id DESC LIMIT 1500"),
+    q("SELECT at, items FROM activity WHERE user_id = ?1 AND at >= ?2 ORDER BY id DESC LIMIT 1500"),
+    q("SELECT s.created, s.status, s.grade, s.late, a.title FROM submissions s LEFT JOIN assignments a ON a.id = s.assignment_id WHERE s.user_id = ?1 AND s.created >= ?2 ORDER BY s.id DESC LIMIT 300"),
+    q("SELECT l.starts_at, l.title, l.minutes, b.attended, b.status FROM bookings b JOIN slots l ON l.id = b.slot_id WHERE b.user_id = ?1 AND l.starts_at >= ?2 ORDER BY l.starts_at DESC LIMIT 100"),
+    q("SELECT created, level, score, passed FROM exams WHERE user_id = ?1 AND created >= ?2 ORDER BY id DESC LIMIT 50"),
+    q("SELECT created FROM messages WHERE user_id = ?1 AND created >= ?2 AND sender = 'student' ORDER BY id DESC LIMIT 200"),
+    q("SELECT issued, level, type FROM certificates WHERE user_id = ?1 AND issued >= ?2 ORDER BY issued DESC LIMIT 20"),
+    lic ? DB.prepare("SELECT band, data FROM book_progress WHERE lic_key = ?1 AND band > 0").bind(lic).all().then((r) => /** @type {any[]} */ (r.results || [])).catch(() => []) : []]);
+  const E = /** @type {any[]} */ ([]);
+  for (const t of tr) E.push({ at: t.created, k: t.k, lv: t.level, id: t.item, score: t.score });
+  const seen = new Map(); for (const t of tr) { const x = t.k + "|" + t.item; seen.set(x, [...(seen.get(x) || []), Date.parse(t.created)]); }
+  for (const a of ac) { let it = /** @type {any[]} */ ([]); try { it = JSON.parse(a.items); } catch {} const at = Date.parse(a.at);
+    for (const [k, id, score] of it) if (!(seen.get(k + "|" + id) || []).some((/** @type {number} */ x) => Math.abs(x - at) < 36e5)) E.push({ at: a.at, k, id, score }); }
+  for (const x of sb) E.push({ at: x.created, k: "hw", id: x.title || "", score: x.grade, late: x.late, st: x.status });
+  for (const x of bk) E.push({ at: x.starts_at, k: "sess", id: x.title || "", min: x.minutes, st: x.status === "booked" ? (x.attended ? "attended" : Date.parse(x.starts_at) < Date.now() ? "missed" : "booked") : x.status });
+  for (const x of ex) E.push({ at: x.created, k: "exam", lv: x.level, id: "Prüfung " + x.level, score: x.score, st: x.passed ? "passed" : "failed" });
+  for (const x of ms) E.push({ at: x.created, k: "msg", id: "" });
+  for (const x of ce) E.push({ at: x.issued, k: "cert", id: x.level || "", st: x.type });
+  for (const b of bo) { let d = /** @type {any} */ ({}); try { d = JSON.parse(b.data) || {}; } catch {}   // the books keep the time a chapter was opened and finished
+    for (const st of ["opened", "done"]) for (const [kap, v] of Object.entries(d[st] || {})) { const n = +(/** @type {any} */ (v)); if (n > 1e12 && n >= Date.parse(from)) E.push({ at: new Date(n).toISOString(), k: "book", band: b.band, id: kap, st }); } }
+  return E.sort((a, b) => (a.at < b.at ? 1 : -1));
+}
+
 /** weekly reports that are due, at most three per run and never more than 60 mails a day in total (sign-in mails go first) @param {Env} env @param {boolean} [force] */
 async function parentWeekly(env, force) {
   if (!force && Date.now() - parentCheck < 6e5) return 0; parentCheck = Date.now();
@@ -2631,6 +2677,17 @@ async function studentApi(req, env, p, ctx) {
     return json({ ok: true, ent: r.ent }, 200, r.cookie ? { "Set-Cookie": r.cookie } : {});
   }
   // one click from the student area into the books: a signed 2-minute link, the books site registers the device itself
+  // «my books»: every book of this account's levels in one place, interactive and as PDF
+  if (p === "/api/me/library" && Mth === "GET") {
+    const E = await entitlements(env, req, u);
+    return json({ ok: true, ...(await library(env, E, u.lic_key, enr ? enr.package : "")) }, 200, { "Cache-Control": "no-store" });
+  }
+  if (p === "/api/me/book-pdf" && Mth === "GET") {
+    const band = int(new URL(req.url).searchParams.get("band")), E = await entitlements(env, req, u), B = SHOP_BAND[band], L = lang(new URL(req.url).searchParams.get("lang") || (req.headers.get("Accept-Language") || "").slice(0, 2));
+    if (!B || !(E.all || (E.paid && !isKids(enr && enr.package) && E.levels.includes(B.level)))) return json({ ok: false, error: "not yours" }, 403);
+    if (await limited(env, `pdl:${u.id}:${band}`, 8, 86400)) return json({ ok: false, error: /** @type {Record<string, string>} */ ({ ar: "وصلت إلى حد التحميل اليومي لهذا الكتاب. جرّب غدًا.", en: "Daily download limit for this book reached. Try again tomorrow.", de: "Tageslimit für dieses Buch erreicht. Versuch es morgen wieder." })[L] }, 429);
+    return bookPdf(env, band, L);
+  }
   if (p === "/api/me/books" && Mth === "GET") {
     const base = String(((await getSettings(env)).links || {}).books || "https://books.dabeideutsch.com/").replace(/\/?$/, "/");
     const to = /^\/(a1|a2|b1|b2|kompass\/(a1|a2|b1|b2)|band\d{1,3}\/(#k\d{1,3}|\?review=1)?)?$/.test(new URL(req.url).searchParams.get("to") || "") ? new URL(req.url).searchParams.get("to") : "/";
@@ -2692,8 +2749,10 @@ async function studentApi(req, env, p, ctx) {
     if (!d || typeof d !== "object" || Array.isArray(d)) return json({ ok: false }, 400);
     const keep = {}; for (const k of ["read", "test", "write", "fun", "words", "days", "srs", "dict", "speak", "hear", "beruf", "goal", "gram", "voc", "mock", "hire", "kids", "bm"]) if (d[k] != null) keep[k] = d[k];
     const txt = JSON.stringify(keep); if (txt.length > 100000) return json({ ok: false, error: "too large" }, 413);
-    await learnTable(DB);
-    const t = Date.now();
+    await learnTable(DB); await activityTable(DB);
+    const t = Date.now(), old = /** @type {any} */ (await DB.prepare("SELECT data FROM learn_progress WHERE user_id = ?1").bind(u.id).first()), ch = old && u.role === "student" ? learnDiff(old.data, keep) : [];
+    if (ch.length) await DB.prepare("INSERT INTO activity (user_id, at, items) VALUES (?1,?2,?3)").bind(u.id, new Date(t).toISOString(), JSON.stringify(ch)).run();
+    if (ch.length && Math.random() < 0.01) await DB.prepare("DELETE FROM activity WHERE at < ?1").bind(new Date(t - 400 * 864e5).toISOString()).run();   // kept for 400 days
     await DB.prepare("INSERT INTO learn_progress (user_id, data, summary, updated) VALUES (?1, ?2, ?3, ?4) ON CONFLICT(user_id) DO UPDATE SET data = excluded.data, summary = excluded.summary, updated = excluded.updated").bind(u.id, txt, JSON.stringify(learnSummary(keep)), t).run();
     return json({ ok: true, updated: t });
   }
@@ -3246,6 +3305,45 @@ async function staffApi(req, env, p, staff) {
     return new Response(o.body, { headers: { "Content-Type": o.httpMetadata?.contentType || "audio/webm", "Cache-Control": "private, max-age=3600", ...H } });
   }
   // «عرض المنصة»: a hidden student account per staff member, subscribed to every level + all books, for looking around
+  if (p === "/api/admin/library" && Mth === "GET") {   // every book, and the trainers' files (session plans, guides) kept in the private bucket under staff/
+    const fl = await env.UPLOADS.list({ prefix: "staff/", limit: 1000 }).catch(() => null);
+    return json({ ok: true, ...(await library(env, { all: true, paid: true, levels: LEVELS, sec: SECTIONS }, null, "")), files: fl ? fl.objects.map((/** @type {any} */ o) => ({ key: o.key.slice(6), size: o.size })) : [] });
+  }
+  if (p === "/api/admin/staff-file" && Mth === "GET") {
+    const f = String(new URL(req.url).searchParams.get("f") || ""), o = /^[\w \-.+\u0600-\u06ff]+(\/[\w \-.+\u0600-\u06ff]+)*\.(pdf|docx)$/.test(f) && !f.includes("..") ? await env.UPLOADS.get("staff/" + f) : null;
+    return o ? new Response(o.body, { headers: { "Content-Type": f.endsWith(".pdf") ? "application/pdf" : "application/vnd.openxmlformats-officedocument.wordprocessingml.document", "Content-Disposition": `${f.endsWith(".pdf") ? "inline" : "attachment"}; filename*=UTF-8''${encodeURIComponent(f.split("/").pop() || "file")}`, "Cache-Control": "private, no-store", ...H } }) : json({ ok: false }, 404);
+  }
+  if (p === "/api/admin/book-pdf" && Mth === "GET") { const band = int(new URL(req.url).searchParams.get("band")); return SHOP_BAND[band] ? bookPdf(env, band, "ar") : json({ ok: false }, 404); }
+  // the trainer's follow-up: today and the last days of every own student; ?user= one student with the timeline and what is left
+  if (p === "/api/admin/follow" && Mth === "GET") {
+    const q = new URL(req.url).searchParams, days = [1, 7, 14, 30, 90].includes(int(q.get("days"))) ? int(q.get("days")) : 30, OFF = 3 * 36e5;   // the school's day: Riyadh / Cairo summer time (UTC+3)
+    const day0 = new Date(Math.floor((Date.now() + OFF) / 864e5) * 864e5 - OFF), from = new Date(day0.getTime() - (days - 1) * 864e5).toISOString();
+    await courseTables(env); await activityTable(DB); await learnTable(DB);
+    if (q.get("user")) {
+      const uid = int(q.get("user")); if (!(await canSee(uid))) return json({ ok: false, error: "forbidden" }, 403);
+      const su = /** @type {any} */ (await DB.prepare("SELECT * FROM users WHERE id = ?1").bind(uid).first()), E = await entitlements(env, req, su), en = /** @type {any} */ (await enrollment(env, uid));
+      const lv = en && CWEEKS[en.current_level] ? en.current_level : (E.levels || []).find((/** @type {string} */ l) => CWEEKS[l]) || null;
+      const C = lv && !isKids(en && en.package) ? await courseState(env, su, lv, { ...E, all: false }).catch(() => null) : null, ev = await studentEvents(DB, su, from);
+      let kids = null; if (isKids(en && en.package)) { const r = /** @type {any} */ (await DB.prepare("SELECT data FROM learn_progress WHERE user_id = ?1").bind(uid).first()); try { kids = (JSON.parse(r.data) || {}).kids || {}; } catch { kids = {}; } }
+      const done = new Set((/** @type {any[]} */ ((await DB.prepare("SELECT DISTINCT assignment_id a FROM submissions WHERE user_id = ?1").bind(uid).all()).results || [])).map((x) => x.a));
+      const hw = lv && en && !isKids(en.package) ? (await assignmentsFor(env, lv)).filter((/** @type {any} */ a) => a.required && !done.has(a.id) && Date.parse(en.start) + a.due_days * 864e5 < Date.now()).map((/** @type {any} */ a) => a.title) : [];
+      return json({ ok: true, user: { id: uid, name: su.name, phone: su.phone, last_seen: su.last_seen, note: su.note }, pkg: en ? en.package : null, start: en ? en.start : null, end: en ? en.end : null, sessions_total: en ? en.sessions_total : 0, level: lv, course: C, kids, hw, days, from, day0: day0.toISOString(), events: ev.slice(0, 1200) }, 200, { "Cache-Control": "no-store" });
+    }
+    const st = /** @type {any[]} */ ((await DB.prepare(`SELECT u.id, u.name, u.phone, u.last_seen, u.trainer_id, e.package, e.current_level, e.levels, e.start, e.end, e.sessions_total, (SELECT name FROM users t WHERE t.id = u.trainer_id) trainer,
+        (SELECT COUNT(*) FROM submissions WHERE user_id = u.id AND status = 'submitted') to_grade, (SELECT COUNT(*) FROM messages WHERE user_id = u.id AND sender = 'student' AND seen = 0) unread,
+        (SELECT MIN(l.starts_at) FROM bookings b JOIN slots l ON l.id = b.slot_id WHERE b.user_id = u.id AND b.status = 'booked' AND l.starts_at > ?1) next_session
+        FROM users u JOIN enrollments e ON e.id = (SELECT id FROM enrollments WHERE user_id = u.id AND status = 'active' ORDER BY id DESC LIMIT 1) WHERE u.status = 'active' AND e.end > ?1${mineOnly} ORDER BY u.name LIMIT 500`).bind(now()).all()).results || []);
+    const by = new Map(st.map((x) => [x.id, { ...x, days: {}, last: null }]));
+    const add = (/** @type {any[]} */ rows) => { for (const r of rows) { const x = by.get(r.user_id); if (!x) continue; const d = x.days[r.d] || (x.days[r.d] = { n: 0, s: 0, c: 0, hw: 0 }); d.n += r.n; if (r.sc != null) { d.s += r.sc * r.n; d.c += r.n; } if (r.hw) d.hw += r.n; if (!x.last || r.t > x.last) x.last = r.t; } };
+    const run = (/** @type {string} */ sql) => DB.prepare(sql).bind(from).all().then((/** @type {any} */ r) => /** @type {any[]} */ (r.results || [])).catch(() => /** @type {any[]} */ ([]));
+    const [a, b, c] = await Promise.all([
+      run("SELECT user_id, substr(datetime(created, '+3 hours'), 1, 10) d, COUNT(*) n, AVG(score) sc, MAX(created) t FROM course_tries WHERE created >= ?1 GROUP BY user_id, d"),
+      run("SELECT user_id, substr(datetime(at, '+3 hours'), 1, 10) d, SUM(json_array_length(items)) n, MAX(at) t FROM activity WHERE at >= ?1 GROUP BY user_id, d"),
+      run("SELECT user_id, substr(datetime(created, '+3 hours'), 1, 10) d, COUNT(*) n, MAX(created) t, 1 hw FROM submissions WHERE created >= ?1 GROUP BY user_id, d")]);
+    // a finished lesson is written in both tables (try + saved progress): the larger number of the day counts, not the sum
+    const T = new Map(a.map((/** @type {any} */ r) => [r.user_id + r.d, r])); add(a); add(b.map((/** @type {any} */ r) => { const t = T.get(r.user_id + r.d); return { ...r, n: Math.max(0, r.n - (t ? t.n : 0)) }; })); add(c);
+    return json({ ok: true, days, from, today: new Date(day0.getTime() + OFF).toISOString().slice(0, 10), students: [...by.values()] }, 200, { "Cache-Control": "no-store" });
+  }
   if (p === "/api/admin/preview" && Mth === "POST") {
     const tag = `preview:${staff.role}:${staff.uid}`;
     const who = isAdmin ? "الأدمن" : ((await DB.prepare("SELECT name FROM users WHERE id = ?1").bind(staff.uid).first()) || {}).name || "ترينر";
@@ -3464,7 +3562,7 @@ async function staffApi(req, env, p, staff) {
         const del = ["enrollments", "submissions", "messages", "points", "learn_progress", "bookings", "downloads", "exams", "shop_orders", "pdf_grants", "leads"].map((t) => DB.prepare(`DELETE FROM ${t} WHERE user_id = ?1`).bind(u.id));
         if (u.lic_key) del.push(DB.prepare("DELETE FROM book_progress WHERE lic_key = ?1").bind(u.lic_key));
         // the course and reading data (their tables exist only once the module was used: a missing table would fail the whole batch)
-        const opt = ["course_progress", "course_tries", "course_override", "reading_progress", "user_vocab", "xp_events", "reports"];
+        const opt = ["course_progress", "course_tries", "course_override", "reading_progress", "user_vocab", "xp_events", "reports", "activity"];
         const have = new Set(((await DB.prepare(`SELECT name FROM sqlite_master WHERE type = 'table' AND name IN (${opt.map((t) => `'${t}'`).join(",")})`).all()).results || []).map((/** @type {any} */ r) => r.name));
         for (const t of opt) if (have.has(t)) del.push(DB.prepare(`DELETE FROM ${t} WHERE user_id = ?1`).bind(u.id));
         del.push(DB.prepare("DELETE FROM users WHERE id = ?1 AND role = 'student'").bind(u.id));
@@ -3661,12 +3759,27 @@ async function staffApi(req, env, p, staff) {
 // Prices, bundles and payment details are editable in the admin (settings key "shop"); the server always computes the total itself.
 // The PDFs live in the private R2 bucket (pdf/band<N>.pdf, built by the check-and-deploy workflow) and are only streamed to buyers.
 /** @type {Array<{ band: number, code: string, title: string, ch: number, level: string }>} */
-const SHOP_BOOKS = [[1, "A1.1", "Erste Schritte", 13], [2, "A1.2", "Alltag & Verben", 13], [3, "A1.3", "Essen, Haus & Leute", 13], [4, "A1.4", "Unterwegs", 13], [5, "A1.5", "Fälle & Präpositionen", 12],
-  [6, "A2.1", "Menschen & Alltag", 32], [7, "A2.2", "Verben, Orte & Gesundheit", 32], [8, "A2.3", "Zuhause, Freizeit & Gesundheit", 32], [9, "A2.4", "Unterwegs & im Alltag", 32], [10, "A2.5", "Leben in Deutschland", 33], [11, "A2.6", "Grammatik, Aussprache & Kultur", 42],
-  [21, "B1.1", "Leben, Lernen und Alltag", 25], [22, "B1.2", "Stadt, Land, Leute", 36], [23, "B1.3", "Meinungen & Gewohnheiten", 43], [24, "B1.4", "Sprache im Alltag", 41], [25, "B1.5", "Beziehungen & Werte", 28], [26, "B1.6", "Unterwegs in Deutschland", 20], [27, "B1.7", "Deutsch wie es wirklich ist", 24],
-  [12, "B2.1", "Arbeit, Geld & Glück", 23], [13, "B2.2", "Gesellschaft & Meinungen", 23], [14, "B2.3", "Freiheit, Gefühle & Partikeln", 21], [15, "B2.4", "Kultur, Österreich & Schweiz", 23], [16, "B2.5", "Leben, Liebe & Aussprache", 23]]
+const SHOP_BOOKS = [[1, "A1.1", "Erste Schritte", 12], [2, "A1.2", "Alltag & Verben", 12], [3, "A1.3", "Essen, Haus & Leute", 9], [4, "A1.4", "Unterwegs", 10], [5, "A1.5", "Fälle & Präpositionen", 10],
+  [6, "A2.1", "Menschen & Alltag", 26], [7, "A2.2", "Verben, Orte & Gesundheit", 26], [8, "A2.3", "Zuhause, Freizeit & Gesundheit", 23], [9, "A2.4", "Unterwegs & im Alltag", 28], [10, "A2.5", "Leben in Deutschland", 28], [11, "A2.6", "Grammatik, Aussprache & Kultur", 35],
+  [21, "B1.1", "Leben, Lernen und Alltag", 20], [22, "B1.2", "Stadt, Land, Leute", 26], [23, "B1.3", "Meinungen & Gewohnheiten", 37], [24, "B1.4", "Sprache im Alltag", 39], [25, "B1.5", "Beziehungen & Werte", 25], [26, "B1.6", "Unterwegs in Deutschland", 19], [27, "B1.7", "Deutsch wie es wirklich ist", 24],
+  [12, "B2.1", "Arbeit, Geld & Glück", 19], [13, "B2.2", "Gesellschaft & Meinungen", 18], [14, "B2.3", "Freiheit, Gefühle & Partikeln", 16], [15, "B2.4", "Kultur, Österreich & Schweiz", 18], [16, "B2.5", "Leben, Liebe & Aussprache", 17]]
   .map(/** @param {[number, string, string, number]} r  band, code, title, chapters */ ([band, code, title, ch]) => ({ band, code, title, ch, level: code.slice(0, 2) }));
 const SHOP_BAND = Object.fromEntries(SHOP_BOOKS.map((b) => [b.band, b]));
+/** @param {Env} env @param {number} band @param {string} L */
+async function bookPdf(env, band, L) {
+  const f = await env.UPLOADS.get(`pdf/band${band}.pdf`), b = SHOP_BAND[band];
+  if (!f) return json({ ok: false, error: /** @type {Record<string, string>} */ ({ ar: "الملف يُجهَّز، جرّب بعد قليل.", en: "The file is being prepared, please try again later.", de: "Die Datei wird vorbereitet, bitte später erneut versuchen." })[L] }, 404);
+  const fn = `dabei-Deutsch_${b.code}_${b.title.replace(/[^\w]+/g, "-")}.pdf`.replace(/-+/g, "-");
+  return new Response(f.body, { headers: { "Content-Type": "application/pdf", "Content-Length": String(f.size), "Content-Disposition": `inline; filename="${fn}"`, "Cache-Control": "private, no-store", ...H } });
+}
+/** @param {Env} env @param {any} E @param {string | null} lic @param {string} pkg */
+async function library(env, E, lic, pkg) {
+  const man = await pdfManifest(env), kid = isKids(pkg), lvs = kid ? [] : E.all ? LEVELS : E.levels || [], P = /** @type {Record<number, any>} */ ({});
+  if (lic) { const k = String(lic).toUpperCase().replace(/[^A-Z0-9]/g, "").replace(/(.{4})(?=.)/g, "$1-");
+    for (const r of /** @type {any[]} */ ((await env.DB.prepare("SELECT band, data FROM book_progress WHERE lic_key = ?1 AND band > 0").bind(k).all().catch(() => ({ results: [] }))).results || [])) { let d = /** @type {any} */ ({}); try { d = JSON.parse(r.data) || {}; } catch {} P[r.band] = Object.values(d.done || {}).filter(Boolean).length; } }
+  return { trial: !!E.trial, levels: lvs, kids: !!(E.all || kid || (E.paid && (E.sec || []).includes("kids"))),
+    books: SHOP_BOOKS.filter((b) => (E.trial ? b.band === 1 : lvs.includes(b.level))).map((b) => ({ ...b, done: Math.min(b.ch, P[b.band] || 0), pdf: !E.trial && !!man[b.band], pages: man[b.band] ? man[b.band].pages : null, mb: man[b.band] ? Math.round(man[b.band].bytes / 1e5) / 10 : null })) };
+}
 const DEFAULT_SHOP = {
   active: true, price_book: 85, books: {},   // books: { "<band>": { price, active } } overrides
   bundles: [
