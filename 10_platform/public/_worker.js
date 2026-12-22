@@ -1085,9 +1085,10 @@ async function api(req, env, ctx, p) {
     if (!(await turnstileOk(env, b.ts, ip))) return json({ ok: false, error: msg(req, "ts") }, 403);
     const phone = str(b.phone, 30).replace(/[^\d+]/g, "");
     if (str(b.name, 80).length < 2 || phone.length < 8) return json({ ok: false, error: msg(req, "contact") }, 400);
-    const upd = await env.DB.prepare("UPDATE slots SET booked = booked + 1 WHERE id = ?1 AND booked < capacity AND starts_at > ?2").bind(int(b.slot_id), now()).run();
+    // seat and booking in one transaction: no seat is taken when storing the booking fails (tests/booking_atomic.js)
+    const [upd] = await env.DB.batch([env.DB.prepare("UPDATE slots SET booked = booked + 1 WHERE id = ?1 AND booked < capacity AND starts_at > ?2").bind(int(b.slot_id), now()),
+      env.DB.prepare("INSERT INTO bookings (slot_id, created, name, phone, note) SELECT ?1,?2,?3,?4,?5 WHERE changes() = 1").bind(int(b.slot_id), now(), str(b.name, 80), phone, str(b.note, 500))]);
     if (!upd.meta.changes) return json({ ok: false, error: msg(req, "taken") }, 409);
-    await env.DB.prepare("INSERT INTO bookings (slot_id, created, name, phone, note) VALUES (?1,?2,?3,?4,?5)").bind(int(b.slot_id), now(), str(b.name, 80), phone, str(b.note, 500)).run();
     return json({ ok: true });
   }
 

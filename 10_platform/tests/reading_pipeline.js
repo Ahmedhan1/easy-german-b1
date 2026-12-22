@@ -123,7 +123,7 @@ const FACTS = (w) => [`In ${w} gibt es seit Montag neue Fahrräder.`, 'Die Stadt
       await P.goto(L + '/admin/'); await P.fill('#pw', ADMIN_PW); await P.click('#lf button'); await P.waitForSelector('.kpi');
       const side = async (v) => { if (vw < 500) await P.click('#mMenu'); await P.click(`.side button[data-v="${v}"]`); };
       const fits = () => P.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1);
-      await side('reading'); await P.waitForSelector('[data-rt="list"]');
+      await side('reading'); await P.waitForSelector('[data-rt="list"]'); await P.click('[data-rt="list"]'); await P.waitForSelector('#rdT tr[data-id]', { timeout: 8000 }).catch(() => {});
       ok(`${tagV}: the reading page lists the articles with their state`, await P.evaluate(() => !!document.querySelector('#rdT tr[data-id]')) && (await P.textContent('#view')).includes('منشورة'));
       ok(`${tagV}: the list fits the screen`, await fits());
       await P.click('[data-rt="edit"]'); await P.waitForSelector('#reT');
