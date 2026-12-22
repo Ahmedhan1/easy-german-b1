@@ -31,3 +31,9 @@ node tests/learn_images.mjs
 ```
 
 الصور الحقيقية اللي جاية من Wikimedia في `learn/img/de/` ليها مصادرها في `credits.json`، والسكربت ده مش بيلمسها.
+
+## صور كورس الأطفال
+
+- **صور الكلمات** (`learn/img/kids/e/`): Fluent Emoji 3D من Microsoft، رخصة MIT (حزمة npm ‏`@lobehub/fluent-emoji-3d`).
+- **المشاهد** (`learn/img/kids/k*.webp`): مرسومة عندنا أوفلاين بـ `tools/kids_draw.py` بموديل DreamShaper XL Lightning (نسخة SFW، رخصة CreativeML OpenRAIL++-M، الاستخدام التجاري مسموح). كل صورة بتتراجع بالعين قبل النشر.
+- الصور المؤقتة (`temporary_pictures.json`) نسخ من صور المالك، ظاهرة لحد ما توصل الصور الأصلية المطلوبة في `IMAGES_NEEDED_3.xlsx`.

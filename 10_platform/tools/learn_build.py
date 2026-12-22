@@ -196,7 +196,7 @@ def read_listen():
 def read_beruf():
     """content/learn/beruf/*.txt -> {"fields": [...]}; stops on a malformed line (the format is described in pflege.txt)."""
     d, fields, cur, obj = os.path.join(SRC, "beruf"), [], None, None
-    order = ["bewerbung", "callcenter", "pflege", "mfa", "it", "hotel", "koch", "handel", "logistik", "kfz"]
+    order = ["azubi", "visum", "bewerbung", "callcenter", "pflege", "mfa", "it", "hotel", "koch", "handel", "logistik", "kfz", "elektro", "erzieher"]
     tri = lambda *x: {"ar": x[0], "en": x[1]}
     for fn in sorted(os.listdir(d)):
         if not fn.endswith(".txt"): continue
@@ -212,6 +212,7 @@ def read_beruf():
                 id_, ic, lv, de, ar, en = [x.strip() for x in ln[7:].split(" | ")]
                 cur = {"id": id_, "icon": ic, "lv": lv, "de": de, "t": tri(ar, en), "x": {}, "facts": [], "links": [], "vids": [], "w": [], "p": [], "units": [], "tasks": []}
                 fields.append(cur); obj = cur; continue
+            if ln.startswith("@more "): cur = obj = next(f for f in fields if f["id"] == ln[6:].strip()); continue
             if ln.startswith("@unit ") or ln.startswith("@task "):
                 id_, lv, title = [x.strip() for x in ln[6:].split(" | ")]
                 obj = {"id": id_, "lv": lv, "t": title}

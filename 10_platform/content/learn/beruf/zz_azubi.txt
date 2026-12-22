@@ -1,0 +1,643 @@
+# The complete Ausbildung course (from the contract to the final exam), the visa and authority appointments, two more jobs and more
+# dialogues for the existing jobs. Format: see pflege.txt. «@more id» adds units to a field of another file.
+@field azubi | certificate | A2–B2 | Mein Weg durch die Ausbildung | رحلة الأوسبيلدونج كاملة | My Ausbildung from start to finish
+x.ar: كورس مستقل يمشي معك من يوم توقيع العقد حتى الامتحان النهائي: العقد، وأول يوم عمل، والمدرسة المهنية، ودفتر التقارير، والمرض والإجازات، وكشف الراتب، وحل المشاكل، ثم التثبيت في الشركة. يصلح لكل المهن.
+x.en: A course of its own that goes with you from signing the contract to the final exam: contract, first day, vocational school, training record, sick leave and holidays, pay slip, solving problems and being taken on. For every trade.
+fact: Dauer | meist 3 bis 3,5 Jahre | غالبًا من 3 إلى 3.5 سنة | usually 3 to 3.5 years
+fact: Probezeit | 1 bis 4 Monate | من شهر إلى 4 أشهر | 1 to 4 months
+fact: Lernorte | Betrieb und Berufsschule | الشركة والمدرسة المهنية | company and vocational school
+fact: Prüfungen | Zwischenprüfung und Abschlussprüfung | امتحان نصفي وامتحان نهائي | interim and final exam
+link: Make it in Germany – Ausbildung | https://www.make-it-in-germany.com/de/studium-ausbildung/ausbildung-in-deutschland
+link: BERUFENET (Bundesagentur für Arbeit) | https://web.arbeitsagentur.de/berufenet/
+w: der Ausbildungsvertrag, ⸚e | عقد التدريب المهني | training contract
+w: der Ausbilder, - / die Ausbilderin, -nen | المدرّب المسؤول في الشركة | trainer in the company
+w: die Probezeit | فترة الاختبار | probation period
+w: die Berufsschule, -n | المدرسة المهنية | vocational school
+w: das Berichtsheft, -e | دفتر تقارير المتدرّب | training record book
+w: die Vergütung | الراتب أثناء التدريب | training pay
+w: brutto / netto | قبل الخصم / بعد الخصم | gross / net
+w: die Krankmeldung, -en | الإبلاغ عن المرض | sick note
+w: der Urlaubsantrag, ⸚e | طلب الإجازة | leave request
+w: die Schicht, -en | الوردية | shift
+w: die Zwischenprüfung, -en | الامتحان النصفي | interim exam
+w: die Abschlussprüfung, -en | الامتحان النهائي | final exam
+w: übernehmen | يثبّت في الوظيفة | to take on (as an employee)
+w: die Kammer, -n (IHK / HWK) | الغرفة المهنية المسؤولة عن الامتحانات | chamber (IHK / HWK)
+p: Können Sie mir das bitte noch einmal zeigen? | هل يمكنك أن تريني ذلك مرة أخرى؟ | Could you show me that again, please?
+p: Ich bin fertig. Was kann ich als Nächstes machen? | انتهيت. ماذا أفعل بعد ذلك؟ | I'm done. What can I do next?
+p: Das habe ich leider nicht verstanden. | للأسف لم أفهم هذا. | I'm afraid I didn't understand that.
+p: Mir ist ein Fehler passiert. Es tut mir leid. | وقع مني خطأ. أنا آسف. | I made a mistake. I'm sorry.
+p: Ich möchte mich für heute krankmelden. | أريد أن أبلغكم أنني مريض اليوم. | I'd like to call in sick for today.
+
+@unit b-az-vertrag | B1 | Der Ausbildungsvertrag
+who: A=Frau Lorenz (Personalabteilung); B=Yusuf (Azubi)
+sit.ar: يوسف في مكتب شؤون الموظفين، وقبل أن يوقّع يسأل عن أهم بنود العقد.
+sit.en: Yusuf is in the HR office and asks about the most important points before he signs.
+A: Herr Amin, hier ist Ihr Ausbildungsvertrag. Lesen Sie ihn bitte in Ruhe durch.
+B: Danke. Wie lange dauert die Probezeit?
+A: Vier Monate. In dieser Zeit können beide Seiten ohne lange Frist kündigen.
+B: Und wie viele Stunden arbeite ich pro Woche?
+A: Neununddreißig Stunden. Die Zeit in der Berufsschule zählt als Arbeitszeit.
+B: Das ist gut. Wie hoch ist die Vergütung im ersten Jahr?
+A: Elfhundert Euro brutto. Im zweiten und dritten Jahr wird es mehr, das steht in Paragraf fünf.
+B: Und wie viele Urlaubstage habe ich?
+A: Achtundzwanzig Arbeitstage im Jahr. Haben Sie sonst noch Fragen?
+B: Ja, darf ich den Vertrag mit nach Hause nehmen und morgen unterschreiben?
+A: Selbstverständlich. Sie bekommen auch eine Kopie für Ihr Visum.
+w: in Ruhe durchlesen | يقرأ بهدوء حتى النهاية | to read through calmly
+w: die Frist, -en | المهلة | notice period, deadline
+w: kündigen | ينهي العقد | to give notice
+w: der Paragraf, -en | البند | clause
+w: unterschreiben | يوقّع | to sign
+w: die Kopie, -n | النسخة | copy
+q: Wie lange dauert die Probezeit? | vier Monate | vier Wochen | ein Jahr | «Vier Monate.» | Four months.
+q: Was gilt für die Berufsschule? | Sie zählt als Arbeitszeit. | Sie ist freiwillig. | Sie findet am Samstag statt. | «Die Zeit in der Berufsschule zählt als Arbeitszeit.» | School time counts as working time.
+q: Was möchte Yusuf morgen machen? | den Vertrag unterschreiben | Urlaub nehmen | kündigen | «morgen unterschreiben» | Sign the contract.
+
+@unit b-az-ersttag | A2 | Der erste Arbeitstag
+who: A=Herr Krause (Ausbilder); B=Mariam (Azubi)
+sit.ar: أول يوم لمريم في الشركة، والمدرّب يعرّفها على المكان والقواعد.
+sit.en: It is Mariam's first day. Her trainer shows her around and explains the rules.
+A: Guten Morgen, Mariam! Herzlich willkommen im Team. Ich bin Thomas Krause, dein Ausbilder.
+B: Guten Morgen, Herr Krause. Ich freue mich sehr.
+A: Wir duzen uns hier alle. Sag einfach Thomas.
+B: Gern, Thomas. Wo kann ich meine Tasche lassen?
+A: Hier ist dein Schrank, und das ist der Schlüssel. Die Arbeitskleidung hängt schon drin.
+B: Vielen Dank. Wann haben wir Pause?
+A: Um halb zehn eine Viertelstunde und um zwölf Uhr eine halbe Stunde. Bitte sei morgens immer zehn Minuten früher da.
+B: Das mache ich. Wen frage ich, wenn ich etwas nicht verstehe?
+A: Mich oder Sophie, sie ist im dritten Lehrjahr. Lieber einmal zu viel fragen als einen Fehler machen!
+B: Alles klar. Womit fangen wir an?
+w: der Schrank, ⸚e | الخزانة | locker
+w: die Arbeitskleidung | ملابس العمل | work clothes
+w: sich duzen | يتخاطبان بـ du | to use the informal «du»
+w: das Lehrjahr, -e | سنة التدريب | year of training
+w: pünktlich | في الموعد | on time
+q: Wie soll Mariam den Ausbilder nennen? | Thomas | Herr Krause | Chef | «Sag einfach Thomas.» | Thomas.
+q: Wie lange ist die Pause um zwölf? | eine halbe Stunde | eine Viertelstunde | eine Stunde | «um zwölf Uhr eine halbe Stunde» | Half an hour.
+q: Wer ist Sophie? | eine Auszubildende im dritten Lehrjahr | die Chefin | eine Kundin | «sie ist im dritten Lehrjahr» | A third-year trainee.
+
+@unit b-az-berufsschule | B1 | In der Berufsschule
+who: A=Lena (Mitschülerin); B=Karim (Azubi)
+sit.ar: كريم يجد صعوبة في فهم الدروس في المدرسة المهنية، وزميلته تقترح حلولًا.
+sit.en: Karim finds the lessons at vocational school hard. A classmate suggests what can help.
+A: Na, Karim, wie war die Stunde für dich?
+B: Ehrlich gesagt ziemlich schwer. Der Lehrer spricht schnell, und die Fachwörter kenne ich noch nicht.
+A: Das ging mir am Anfang genauso. Schreibst du dir die Wörter auf?
+B: Ja, aber in der Prüfung fehlt mir oft die Zeit, die Aufgaben zu verstehen.
+A: Hast du schon nach Nachhilfe gefragt? Es gibt Unterstützung für Azubis, und sie kostet nichts.
+B: Wirklich? An wen muss ich mich wenden?
+A: An Frau Vogel, die Beratungslehrerin. Sie hilft dir auch beim Antrag.
+B: Super, ich gehe gleich nach der Pause zu ihr.
+A: Und wenn du willst, lernen wir donnerstags zusammen. Ich erkläre dir die Theorie, und du hilfst mir in Mathe.
+B: Abgemacht! In Mathe bin ich wirklich gut.
+w: das Fachwort, ⸚er | المصطلح المهني | technical term
+w: die Nachhilfe | دروس التقوية | tutoring
+w: die Unterstützung | الدعم | support
+w: sich wenden an + Akk. | يتوجّه إلى | to turn to
+w: der Antrag, ⸚e | الطلب الرسمي | application
+w: abgemacht! | اتفقنا! | it's a deal!
+q: Was ist für Karim schwer? | die Fachwörter und das Tempo | Mathe | der Weg zur Schule | «Der Lehrer spricht schnell, und die Fachwörter kenne ich noch nicht.» | The technical terms and the speed.
+q: Was kostet die Nachhilfe? | nichts | zehn Euro pro Stunde | die Hälfte | «sie kostet nichts» | Nothing.
+q: Was machen die beiden donnerstags? | zusammen lernen | arbeiten | Sport | «lernen wir donnerstags zusammen» | Study together.
+
+@unit b-az-berichtsheft | B1 | Das Berichtsheft
+who: A=Frau Scholz (Ausbilderin); B=Omar (Azubi)
+sit.ar: المدرّبة تراجع دفتر التقارير وتشرح لعمر كيف يكتبه بشكل صحيح.
+sit.en: The trainer checks the training record and explains how to write it properly.
+A: Omar, ich habe dein Berichtsheft gelesen. Die letzte Woche fehlt noch.
+B: Entschuldigung, das habe ich vergessen. Bis wann brauchen Sie sie?
+A: Bis Freitag. Ohne vollständiges Berichtsheft wirst du nicht zur Abschlussprüfung zugelassen.
+B: Oh, das wusste ich nicht. Ist der Rest in Ordnung?
+A: Inhaltlich ja. Aber schreib bitte genauer. «Im Lager gearbeitet» reicht nicht.
+B: Was soll ich stattdessen schreiben?
+A: Zum Beispiel: «Wareneingang kontrolliert, Lieferscheine verglichen und Schäden dokumentiert.»
+B: Also kurze Stichpunkte mit Verb.
+A: Genau. Und schreib am besten jeden Tag fünf Minuten, dann ist es am Freitag schnell fertig.
+B: Gute Idee. Ich stelle mir einen Alarm.
+w: vollständig | كامل | complete
+w: zulassen (zur Prüfung) | يسمح بدخول الامتحان | to admit (to an exam)
+w: der Stichpunkt, -e | نقطة مختصرة | bullet point
+w: vergleichen | يقارن | to compare
+w: dokumentieren | يوثّق | to document
+q: Was fehlt im Berichtsheft? | die letzte Woche | die Unterschrift | der Name | «Die letzte Woche fehlt noch.» | The last week.
+q: Warum ist das Berichtsheft wichtig? | Man braucht es für die Zulassung zur Prüfung. | Man bekommt mehr Geld. | Die Schule verkauft es. | «Ohne vollständiges Berichtsheft wirst du nicht zur Abschlussprüfung zugelassen.» | You need it to be admitted to the exam.
+q: Wie soll Omar schreiben? | in genauen Stichpunkten | in langen Texten | auf Arabisch | «kurze Stichpunkte mit Verb» | In precise bullet points.
+
+@unit b-az-krank | A2 | Sich krankmelden
+who: A=Herr Baumann (Betrieb); B=Nour (Azubi)
+sit.ar: نور مريضة وتتصل بالشركة قبل بداية الوردية.
+sit.en: Nour is ill and phones the company before her shift starts.
+A: Firma Baumann, guten Morgen.
+B: Guten Morgen, Herr Baumann, hier ist Nour. Ich bin leider krank und kann heute nicht kommen.
+A: Oh, das tut mir leid. Was haben Sie denn?
+B: Ich habe Fieber und starke Halsschmerzen. Ich gehe um zehn Uhr zum Arzt.
+A: Gut. Sagen Sie mir danach bitte Bescheid, wie lange Sie krankgeschrieben sind.
+B: Das mache ich. Muss ich Ihnen eine Bescheinigung schicken?
+A: Wenn Sie gesetzlich versichert sind, nein. Wir rufen die Krankmeldung elektronisch ab.
+B: In Ordnung. Heute wäre auch Berufsschule. Soll ich dort selbst anrufen?
+A: Ja, bitte melden Sie sich dort auch ab. Gute Besserung!
+B: Vielen Dank. Auf Wiederhören.
+w: krankgeschrieben sein | لديه إجازة مرضية من الطبيب | to be signed off sick
+w: Bescheid sagen | يُبلغ | to let someone know
+w: die Bescheinigung, -en | الإفادة | certificate
+w: gesetzlich versichert | مؤمَّن عليه حكوميًا | with statutory insurance
+w: sich abmelden | يعتذر عن الحضور | to report one's absence
+q: Warum ruft Nour an? | Sie ist krank. | Sie hat Urlaub. | Sie kommt später. | «Ich bin leider krank» | She is ill.
+q: Wie bekommt der Betrieb die Krankmeldung? | elektronisch | per Post | gar nicht | «Wir rufen die Krankmeldung elektronisch ab.» | Electronically.
+q: Wo muss Nour auch anrufen? | in der Berufsschule | bei der Polizei | in der Apotheke | «bitte melden Sie sich dort auch ab» | At the vocational school.
+
+@unit b-az-abrechnung | B1 | Die Gehaltsabrechnung verstehen
+who: A=Sophie (Kollegin); B=Bilal (Azubi)
+sit.ar: بلال استلم أول كشف راتب، والمبلغ أقل مما توقّع.
+sit.en: Bilal has his first pay slip and there is less money on it than he expected.
+A: Du guckst so ernst, Bilal. Ist etwas passiert?
+B: Ich habe meine erste Abrechnung bekommen. Im Vertrag stehen elfhundert Euro, aber auf dem Konto sind nur achthundertachtzig.
+A: Das ist normal. Elfhundert ist brutto, und netto kommt weniger an.
+B: Und wohin geht der Rest?
+A: In die Sozialversicherung: Krankenversicherung, Pflegeversicherung, Rentenversicherung und Arbeitslosenversicherung.
+B: Und die Lohnsteuer?
+A: Bei deinem Gehalt zahlst du als Azubi meist keine oder nur sehr wenig.
+B: Verstehe. Hier steht noch «Steuer-ID». Muss ich die abgeben?
+A: Ja, sonst wirst du in der falschen Steuerklasse abgerechnet. Die Nummer kommt per Post, wenn du dich angemeldet hast.
+B: Danke, Sophie. Jetzt verstehe ich endlich, was da steht.
+w: die Abrechnung, -en | كشف الحساب / الراتب | statement, pay slip
+w: die Sozialversicherung | التأمينات الاجتماعية | social insurance
+w: die Rentenversicherung | تأمين المعاش | pension insurance
+w: die Lohnsteuer | ضريبة الدخل على الراتب | income tax on wages
+w: die Steuerklasse, -n | الفئة الضريبية | tax class
+w: abgeben | يسلّم | to hand in
+q: Warum bekommt Bilal weniger als elfhundert Euro? | Elfhundert ist brutto. | Er war krank. | Die Firma hat einen Fehler gemacht. | «Elfhundert ist brutto, und netto kommt weniger an.» | 1,100 is the gross figure.
+q: Wohin geht das meiste abgezogene Geld? | in die Sozialversicherung | an die Schule | an die Bank | «In die Sozialversicherung» | Into social insurance.
+q: Wie kommt die Steuer-ID? | per Post | per Telefon | von der Schule | «Die Nummer kommt per Post» | By post.
+
+@unit b-az-konflikt | B2 | Ein Problem ansprechen
+who: A=Frau Seidel (Ausbilderin); B=Hanna (Azubi)
+sit.ar: هناء تشعر أنها تقوم بأعمال لا علاقة لها بالتدريب، فتتحدث مع المدرّبة بهدوء.
+sit.en: Hanna feels she is given tasks that have nothing to do with her training and raises it calmly.
+A: Hanna, du wolltest mit mir sprechen. Worum geht es?
+B: Danke, dass Sie sich Zeit nehmen. Ich habe den Eindruck, dass ich in den letzten Wochen fast nur aufgeräumt und Pakete getragen habe.
+A: Das stimmt, wir hatten viel zu tun. Hat dich das gestört?
+B: Ich helfe wirklich gern. Aber laut Ausbildungsplan sollte ich gerade die Kundenberatung lernen, und die Zwischenprüfung ist schon im März.
+A: Da hast du recht. Ich hätte früher daran denken müssen.
+B: Wäre es möglich, dass ich zweimal pro Woche bei der Beratung dabei bin?
+A: Das lässt sich machen. Dienstags und donnerstags begleitest du Herrn Wolf.
+B: Das würde mir sehr helfen. Könnten wir in vier Wochen noch einmal darüber sprechen?
+A: Gern, ich trage gleich einen Termin ein. Es ist gut, dass du das offen angesprochen hast.
+w: der Eindruck, ⸚e | الانطباع | impression
+w: der Ausbildungsplan, ⸚e | خطة التدريب | training plan
+w: laut + Dat. | وفقًا لـ | according to
+w: begleiten | يرافق | to accompany
+w: etwas ansprechen | يفتح موضوعًا | to raise an issue
+w: das lässt sich machen | يمكن ترتيب ذلك | that can be arranged
+q: Was stört Hanna? | Sie lernt zu wenig für ihre Ausbildung. | Sie verdient zu wenig. | Sie mag die Kollegen nicht. | «laut Ausbildungsplan sollte ich gerade die Kundenberatung lernen» | She is learning too little for her training.
+q: Was schlägt Hanna vor? | zweimal pro Woche bei der Beratung dabei zu sein | die Abteilung zu verlassen | weniger zu arbeiten | «zweimal pro Woche bei der Beratung» | Joining customer advice twice a week.
+q: Wie reagiert die Ausbilderin? | verständnisvoll | verärgert | gleichgültig | «Es ist gut, dass du das offen angesprochen hast.» | With understanding.
+
+@unit b-az-uebernahme | B2 | Nach der Prüfung: die Übernahme
+who: A=Herr Fischer (Abteilungsleiter); B=Salma (Azubi)
+sit.ar: سلمى نجحت في الامتحان النهائي، والمدير يعرض عليها وظيفة ثابتة.
+sit.en: Salma has passed the final exam and her manager offers her a permanent job.
+A: Salma, herzlichen Glückwunsch zur bestandenen Prüfung! Eine Eins in der Praxis, das haben wir lange nicht gehabt.
+B: Vielen Dank! Ohne das Team hätte ich das nicht geschafft.
+A: Wir würden Sie gern übernehmen, und zwar unbefristet.
+B: Das freut mich sehr. Darf ich fragen, wie das Gehalt aussieht?
+A: Wir zahlen nach Tarif, das sind zum Einstieg etwa dreitausend Euro brutto.
+B: Das klingt fair. Ich interessiere mich langfristig auch für eine Weiterbildung zur Fachwirtin. Unterstützt die Firma das?
+A: Ja, nach einem Jahr übernehmen wir einen Teil der Kosten, wenn Sie danach mindestens zwei Jahre bleiben.
+B: Dann habe ich noch eine Bitte. Für die Ausländerbehörde brauche ich den neuen Vertrag möglichst bald, damit mein Aufenthaltstitel rechtzeitig geändert wird.
+A: Kein Problem, Sie bekommen ihn noch diese Woche.
+w: unbefristet | غير محدد المدة | permanent (contract)
+w: der Tarif, -e | جدول الأجور المتفق عليه | collective pay scale
+w: der Einstieg | بداية العمل | start, entry
+w: die Weiterbildung, -en | التدريب المتقدم | further training
+w: der Aufenthaltstitel, - | تصريح الإقامة | residence permit
+w: rechtzeitig | في الوقت المناسب | in good time
+q: Was bietet Herr Fischer an? | einen unbefristeten Vertrag | ein Praktikum | eine zweite Ausbildung | «übernehmen, und zwar unbefristet» | A permanent contract.
+q: Wann unterstützt die Firma die Weiterbildung? | nach einem Jahr | sofort | nie | «nach einem Jahr übernehmen wir einen Teil der Kosten» | After one year.
+q: Wofür braucht Salma den Vertrag bald? | für die Ausländerbehörde | für die Bank | für die Schule | «Für die Ausländerbehörde brauche ich den neuen Vertrag» | For the immigration office.
+
+@task b-az-t-urlaub | A2 | E-Mail: Urlaub beantragen
+t.ar: تريد إجازة أسبوعين في أغسطس لزيارة عائلتك. اكتب رسالة إلى المدرّبة السيدة شولتس: متى الإجازة، ولماذا، واسأل هل الموعد مناسب.
+t.en: You want two weeks off in August to visit your family. Write to your trainer Frau Scholz: when, why, and ask whether the dates suit.
+need: Urlaub; vom; weil; passt
+model: Sehr geehrte Frau Scholz, ich möchte gern vom 3. bis zum 14. August Urlaub nehmen, weil ich meine Familie in Ägypten besuchen möchte. In dieser Zeit ist keine Berufsschule. Ich hoffe, dass der Termin für das Team passt. Wenn nicht, kann ich auch eine Woche später fahren. Vielen Dank im Voraus. Mit freundlichen Grüßen Mariam Adel
+
+@task b-az-t-bericht | B1 | Berichtsheft: Meine Woche
+t.ar: اكتب تقرير أسبوع في دفتر التقارير: ثلاث مهام في الشركة، وموضوعان في المدرسة، وشيء جديد تعلّمته.
+t.en: Write one week of your training record: three tasks at work, two school topics and one new thing you learned.
+need: kontrolliert; Berufsschule; gelernt
+model: Betrieb: Wareneingang kontrolliert und Lieferscheine verglichen. Beschädigte Ware fotografiert und gemeldet. Unter Anleitung zwei Kunden beraten. Berufsschule: Wirtschaft: Aufbau eines Kaufvertrags. Deutsch: eine Reklamation schriftlich beantworten. Neu gelernt: Bei einer Lieferung mit Schäden darf ich den Lieferschein nur mit einem Vermerk unterschreiben.
+
+@field visum | plane | A2–B1 | Visum, Botschaft und Ausländerbehörde | الفيزا والسفارة ومكتب الأجانب | Visa, embassy and immigration office
+x.ar: كل المحادثات التي تحتاجها قبل السفر وبعد الوصول: حجز موعد الفيزا، ويوم السفارة، وسؤال عن ورق ناقص، وتسجيل السكن، وتصريح الإقامة. تدرّب عليها هنا، ثم جرّب محاكاة مقابلة السفارة في قسم «المقابلات».
+x.en: The conversations you need before you travel and after you arrive: booking the visa appointment, embassy day, a missing document, registering your address and the residence permit. Practise here, then try the embassy interview in the interview simulator.
+fact: Unterlagen | Originale und Kopien, übersetzt | أصول ونسخ مع ترجمة | originals and copies, translated
+fact: Wichtig | Angaben müssen zu den Unterlagen passen | كلامك يجب أن يطابق أوراقك | what you say must match your papers
+fact: Regeln | ändern sich: vor dem Termin auf der Seite der Botschaft prüfen | تتغيّر: راجع موقع السفارة قبل الموعد | change: check the embassy website first
+link: Auswärtiges Amt – Visa | https://www.auswaertiges-amt.de/de/service/visa-und-aufenthalt
+link: Make it in Germany – Visum | https://www.make-it-in-germany.com/de/visum-aufenthalt
+w: das Visum, Visa | التأشيرة | visa
+w: die Botschaft, -en | السفارة | embassy
+w: der Termin, -e | الموعد | appointment
+w: die Unterlagen (Pl.) | الأوراق والمستندات | documents
+w: der Antrag, ⸚e | الطلب | application
+w: die beglaubigte Kopie | النسخة الموثّقة | certified copy
+w: das Sperrkonto, -konten | الحساب البنكي المغلق | blocked account
+w: der Reisepass, ⸚e | جواز السفر | passport
+w: die Meldebescheinigung, -en | شهادة تسجيل السكن | registration certificate
+w: die Ausländerbehörde, -n | مكتب الأجانب | immigration office
+w: verlängern | يمدّد | to extend
+w: gültig | ساري | valid
+p: Ich habe einen Termin um neun Uhr. | عندي موعد الساعة التاسعة. | I have an appointment at nine.
+p: Welche Unterlagen fehlen noch? | ما الأوراق الناقصة؟ | Which documents are still missing?
+p: Kann ich das Dokument nachreichen? | هل يمكنني تقديم المستند لاحقًا؟ | Can I hand the document in later?
+p: Könnten Sie die Frage bitte wiederholen? | هل يمكنك إعادة السؤال؟ | Could you repeat the question, please?
+
+@unit b-vi-termin | A2 | Einen Visumstermin vereinbaren
+who: A=Frau Neumann (Servicestelle); B=Hassan
+sit.ar: حسن يتصل بمركز الخدمة ليسأل عن موعد لفيزا الأوسبيلدونج.
+sit.en: Hassan phones the service centre about an appointment for an Ausbildung visa.
+A: Servicestelle für Visa, Neumann, guten Tag.
+B: Guten Tag, mein Name ist Hassan Ali. Ich brauche einen Termin für ein Visum.
+A: Für welchen Zweck? Studium, Arbeit oder Ausbildung?
+B: Für eine Ausbildung. Ich habe schon einen Vertrag. Sie beginnt am ersten September.
+A: Dann sollten Sie den Antrag so früh wie möglich stellen. Haben Sie ein Sprachzertifikat?
+B: Ja, ich habe das Zertifikat B1.
+A: Sehr gut. Der nächste freie Termin ist am zwölften Mai um neun Uhr dreißig.
+B: Das passt. Was muss ich mitbringen?
+A: Sie bekommen eine Liste per E-Mail. Bitte bringen Sie alle Unterlagen im Original und mit zwei Kopien mit.
+B: Vielen Dank für Ihre Hilfe!
+w: der Zweck, -e | الغرض | purpose
+w: einen Antrag stellen | يقدّم طلبًا | to submit an application
+w: so früh wie möglich | في أقرب وقت ممكن | as early as possible
+w: das Original, -e | الأصل | original
+w: mitbringen | يحضر معه | to bring along
+q: Was für ein Visum braucht Hassan? | für eine Ausbildung | für ein Studium | für einen Besuch | «Für eine Ausbildung.» | For an Ausbildung.
+q: Wann ist der Termin? | am zwölften Mai | am ersten September | morgen | «am zwölften Mai um neun Uhr dreißig» | On 12 May.
+q: Wie viele Kopien braucht er? | zwei | eine | drei | «mit zwei Kopien» | Two.
+
+@unit b-vi-schalter | B1 | Am Schalter der Botschaft
+who: A=Frau Schulz (Botschaft); B=Aya
+sit.ar: آية تقدّم أوراقها في السفارة، والموظفة تسألها عن خطتها.
+sit.en: Aya hands in her papers at the embassy and the officer asks about her plans.
+A: Guten Morgen. Ihren Reisepass und den Antrag, bitte.
+B: Guten Morgen. Hier, bitte. Die Unterlagen sind nach Ihrer Liste sortiert.
+A: Danke. Was möchten Sie in Deutschland machen?
+B: Ich mache eine Ausbildung zur Pflegefachfrau in einem Krankenhaus in Köln.
+A: Warum haben Sie sich für diesen Beruf entschieden?
+B: Ich habe zwei Jahre in einer Klinik in Alexandria geholfen, und die Arbeit mit Patienten macht mir Freude.
+A: Wo werden Sie wohnen?
+B: Das Krankenhaus stellt mir ein Zimmer im Wohnheim zur Verfügung. Der Mietvertrag liegt bei.
+A: Und wer bezahlt Ihren Lebensunterhalt?
+B: Ich bekomme eine Ausbildungsvergütung. Der Betrag steht im Vertrag auf Seite drei.
+A: Gut. Es fehlt nur noch der Nachweis der Krankenversicherung für die ersten Tage.
+B: Den habe ich dabei. Einen Moment, bitte, hier ist er.
+w: sortiert | مرتّب | sorted
+w: sich entscheiden für + Akk. | يقرّر اختيار | to decide on
+w: zur Verfügung stellen | يوفّر | to provide
+w: der Lebensunterhalt | نفقات المعيشة | living costs
+w: der Nachweis, -e | الإثبات | proof
+w: beiliegen | مرفق | to be enclosed
+q: Welche Ausbildung macht Aya? | Pflegefachfrau | Köchin | Erzieherin | «eine Ausbildung zur Pflegefachfrau» | Nursing.
+q: Wo wohnt sie am Anfang? | im Wohnheim | bei Freunden | im Hotel | «ein Zimmer im Wohnheim» | In a hall of residence.
+q: Was fehlt zuerst noch? | der Nachweis der Krankenversicherung | der Reisepass | der Vertrag | «Es fehlt nur noch der Nachweis der Krankenversicherung» | Proof of health insurance.
+
+@unit b-vi-nachreichen | B1 | Ein Dokument fehlt
+who: A=Herr Winkler (Botschaft); B=Tarek
+sit.ar: السفارة اتصلت بطارق لأن ترجمة إحدى الشهادات ناقصة.
+sit.en: The embassy phones Tarek because the translation of a certificate is missing.
+A: Guten Tag, Herr Mahmoud. Ich rufe wegen Ihres Antrags an. Die Übersetzung Ihres Schulzeugnisses fehlt.
+B: Oh, das tut mir leid. Ich dachte, die englische Fassung reicht.
+A: Leider nicht. Wir brauchen eine deutsche Übersetzung von einem vereidigten Übersetzer.
+B: Verstehe. Bis wann muss ich sie nachreichen?
+A: Innerhalb von zwei Wochen. Danach entscheiden wir nach Aktenlage.
+B: Darf ich sie Ihnen per E-Mail schicken?
+A: Einen Scan zuerst, ja. Das Original geben Sie bitte am Empfang ab.
+B: In Ordnung. Können Sie mir Ihre Durchwahl geben, falls ich noch Fragen habe?
+A: Schreiben Sie lieber eine E-Mail mit Ihrer Antragsnummer, dann finden wir alles schneller.
+B: Das mache ich. Vielen Dank, dass Sie angerufen haben.
+w: nachreichen | يقدّم لاحقًا | to submit later
+w: der vereidigte Übersetzer | المترجم المحلّف | sworn translator
+w: innerhalb von + Dat. | خلال | within
+w: die Durchwahl, -en | الرقم الداخلي المباشر | direct extension
+w: die Antragsnummer, -n | رقم الطلب | application number
+q: Was fehlt? | die deutsche Übersetzung des Zeugnisses | der Reisepass | ein Foto | «Die Übersetzung Ihres Schulzeugnisses fehlt.» | The German translation of the certificate.
+q: Wie viel Zeit hat Tarek? | zwei Wochen | zwei Tage | zwei Monate | «Innerhalb von zwei Wochen.» | Two weeks.
+q: Was soll in der E-Mail stehen? | die Antragsnummer | das Geburtsdatum | die Adresse | «eine E-Mail mit Ihrer Antragsnummer» | The application number.
+
+@unit b-vi-anmeldung | A2 | Die Anmeldung im Bürgeramt
+who: A=Frau Peters (Bürgeramt); B=Dina
+sit.ar: دينا وصلت إلى ألمانيا قبل أسبوع وتسجّل عنوانها.
+sit.en: Dina arrived in Germany a week ago and registers her address.
+A: Guten Tag, was kann ich für Sie tun?
+B: Guten Tag. Ich bin letzte Woche nach Bonn gezogen und möchte mich anmelden.
+A: Haben Sie das Formular schon ausgefüllt?
+B: Ja, hier ist es. Und das ist die Bestätigung von meinem Vermieter.
+A: Sehr gut. Ihren Reisepass bitte noch.
+B: Bitte schön. Bekomme ich heute schon die Bescheinigung?
+A: Ja, die drucke ich gleich aus. Die brauchen Sie für die Bank und für die Krankenkasse.
+B: Und die Steuer-ID?
+A: Die kommt in zwei bis drei Wochen automatisch per Post. Schreiben Sie bitte Ihren Namen an den Briefkasten.
+B: Das mache ich heute noch. Vielen Dank!
+w: umziehen / ziehen nach | ينتقل إلى | to move to
+w: das Formular, -e | الاستمارة | form
+w: ausfüllen | يملأ | to fill in
+w: der Vermieter, - | صاحب السكن | landlord
+w: der Briefkasten, ⸚ | صندوق البريد | letter box
+q: Was möchte Dina? | sich anmelden | ein Konto eröffnen | umziehen | «möchte mich anmelden» | Register her address.
+q: Wofür braucht sie die Bescheinigung? | für die Bank und die Krankenkasse | für die Reise | für die Post | «für die Bank und für die Krankenkasse» | For the bank and the health insurer.
+q: Was soll sie an den Briefkasten schreiben? | ihren Namen | ihre Nummer | die Steuer-ID | «Schreiben Sie bitte Ihren Namen an den Briefkasten.» | Her name.
+
+@unit b-vi-aufenthalt | B1 | Der Aufenthaltstitel
+who: A=Herr Albrecht (Ausländerbehörde); B=Ziad
+sit.ar: فيزا زياد تنتهي قريبًا، فيذهب إلى مكتب الأجانب للحصول على تصريح الإقامة.
+sit.en: Ziad's visa expires soon and he applies for the residence permit.
+A: Nehmen Sie bitte Platz. Ihr Visum ist noch bis zum dreißigsten November gültig, richtig?
+B: Ja, genau. Deshalb möchte ich jetzt den Aufenthaltstitel für die Ausbildung beantragen.
+A: Haben Sie die Meldebescheinigung, den Vertrag und ein biometrisches Foto dabei?
+B: Ja. Außerdem habe ich eine Bescheinigung von der Berufsschule mitgebracht.
+A: Ausgezeichnet. Ich brauche jetzt noch Ihre Fingerabdrücke, zuerst den rechten Zeigefinger.
+B: So? Wie lange dauert es, bis die Karte fertig ist?
+A: Ungefähr sechs Wochen. Sie bekommen einen Brief, wenn Sie sie abholen können.
+B: Und was mache ich, wenn mein Visum vorher abläuft?
+A: Dann gilt diese Bescheinigung hier. Damit dürfen Sie bleiben und weiterarbeiten.
+B: Gut zu wissen. Darf ich neben der Ausbildung noch arbeiten?
+A: In begrenztem Umfang ja. Die genaue Stundenzahl steht später auf dem Zusatzblatt.
+w: beantragen | يطلب رسميًا | to apply for
+w: der Fingerabdruck, ⸚e | بصمة الإصبع | fingerprint
+w: ablaufen | ينتهي | to expire
+w: abholen | يستلم | to collect
+w: das Zusatzblatt, ⸚er | الورقة الملحقة | supplementary sheet
+w: der Umfang | الحجم، المقدار | extent
+q: Bis wann ist das Visum gültig? | bis zum 30. November | bis zum 1. September | bis morgen | «bis zum dreißigsten November» | Until 30 November.
+q: Wie lange dauert die Karte? | ungefähr sechs Wochen | sechs Tage | ein Jahr | «Ungefähr sechs Wochen.» | About six weeks.
+q: Wo steht die erlaubte Stundenzahl? | auf dem Zusatzblatt | im Reisepass | im Vertrag | «steht später auf dem Zusatzblatt» | On the supplementary sheet.
+
+@field elektro | bolt | B1 | Elektroniker/in | الكهرباء (Elektroniker/in) | Electronics technician
+x.ar: تدريب مزدوج 3.5 سنة في تركيب الكهرباء وصيانتها وأنظمة الطاقة الشمسية والمباني الذكية. الطلب كبير على هذه المهنة، والأمان فيها أهم شيء: خمس قواعد أمان تُسأل عنها في كل امتحان.
+x.en: A 3.5-year dual Ausbildung in installing and repairing electrical systems, solar power and smart buildings. Demand is high. Safety comes first: five safety rules are asked in every exam.
+fact: Dauer | 3,5 Jahre, dual | 3.5 سنة مزدوجة | 3.5 years, dual
+fact: Deutsch | B1 | B1 | B1
+fact: Wichtig | die fünf Sicherheitsregeln | قواعد الأمان الخمس | the five safety rules
+link: BERUFENET (Bundesagentur für Arbeit) | https://web.arbeitsagentur.de/berufenet/
+w: der Strom | الكهرباء | electricity
+w: die Spannung, -en | الجهد الكهربائي | voltage
+w: die Leitung, -en | السلك، الخط | cable, line
+w: die Steckdose, -n | المقبس | socket
+w: der Schalter, - | مفتاح الإضاءة | switch
+w: die Sicherung, -en | الفيوز، القاطع | fuse, breaker
+w: der Sicherungskasten, ⸚ | لوحة القواطع | fuse box
+w: der Schraubendreher, - | المفك | screwdriver
+w: das Messgerät, -e | جهاز القياس | measuring device
+w: abschalten / einschalten | يفصل / يشغّل | to switch off / on
+w: die Solaranlage, -n | نظام الطاقة الشمسية | solar system
+w: der Kurzschluss, ⸚e | التماس الكهربائي | short circuit
+p: Ist die Leitung spannungsfrei? | هل السلك مفصول عن الكهرباء؟ | Is the line dead?
+p: Bitte nicht einschalten, hier wird gearbeitet! | ممنوع التشغيل، يوجد عمل هنا! | Do not switch on, work in progress!
+p: Ich messe zur Sicherheit noch einmal nach. | سأقيس مرة أخرى للأمان. | I'll measure again to be safe.
+
+@unit b-el-sicherheit | B1 | Die fünf Sicherheitsregeln
+who: A=Herr Brandt (Meister); B=Ali (Azubi)
+sit.ar: قبل العمل على لوحة القواطع يراجع المعلم مع علي قواعد الأمان.
+sit.en: Before working on the fuse box the master goes over the safety rules with Ali.
+A: Ali, bevor du etwas anfasst: Wie heißt die erste Sicherheitsregel?
+B: Freischalten. Ich schalte den Strom ab.
+A: Richtig. Und die zweite?
+B: Gegen Wiedereinschalten sichern. Ich hänge ein Schild an den Kasten, damit niemand den Strom wieder einschaltet.
+A: Sehr gut. Was kommt dann?
+B: Die Spannungsfreiheit feststellen. Dafür brauche ich das Messgerät.
+A: Genau. Und verlass dich nie darauf, dass ein anderer schon gemessen hat.
+B: Verstanden. Danach erden und kurzschließen, und zum Schluss benachbarte Teile abdecken.
+A: Perfekt. Diese fünf Regeln musst du im Schlaf können. Jetzt darfst du anfangen.
+B: Dann schalte ich zuerst ab und messe.
+w: anfassen | يلمس | to touch
+w: freischalten | يفصل التيار | to disconnect
+w: sichern | يؤمّن | to secure
+w: feststellen | يتحقق، يتأكد | to establish
+w: erden | يؤرّض | to earth
+w: abdecken | يغطي | to cover
+q: Was ist die erste Regel? | den Strom abschalten | messen | abdecken | «Freischalten. Ich schalte den Strom ab.» | Switch off the power.
+q: Wozu ist das Schild? | damit niemand den Strom wieder einschaltet | damit Kunden bezahlen | damit es schöner aussieht | «damit niemand den Strom wieder einschaltet» | So nobody switches the power back on.
+q: Womit prüft Ali die Spannung? | mit dem Messgerät | mit der Hand | mit dem Schraubendreher | «Dafür brauche ich das Messgerät.» | With the measuring device.
+
+@unit b-el-kunde | A2 | Beim Kunden: Das Licht geht nicht
+who: A=Frau Otto (Kundin); B=Karim (Elektroniker)
+sit.ar: زبونة اتصلت لأن الإضاءة في المطبخ لا تعمل، وكريم يفحص المشكلة.
+sit.en: A customer called because the kitchen light does not work, and Karim checks it.
+A: Guten Tag, kommen Sie bitte rein. Das Licht in der Küche geht nicht mehr.
+B: Guten Tag. Seit wann ist das so?
+A: Seit gestern Abend. Es hat kurz geknallt, und dann war es dunkel.
+B: Funktionieren die Steckdosen noch?
+A: Nein, auch nicht. Der Kühlschrank ist aus.
+B: Dann ist wahrscheinlich die Sicherung raus. Wo ist der Sicherungskasten?
+A: Hier im Flur, hinter der Tür.
+B: Danke. Ja, sehen Sie: Diese Sicherung hat ausgelöst. Ich prüfe zuerst die Lampe, bevor ich sie wieder einschalte.
+A: Ist das gefährlich?
+B: Jetzt nicht mehr, ich habe den Strom abgeschaltet. Die Lampe ist kaputt, sie hatte einen Kurzschluss. Ich baue Ihnen eine neue ein.
+A: Wunderbar, vielen Dank!
+w: knallen | يصدر فرقعة | to bang
+w: der Flur, -e | الممر | hallway
+w: auslösen | يفصل (القاطع) | to trip
+w: gefährlich | خطير | dangerous
+w: einbauen | يركّب | to install
+q: Seit wann ist das Problem da? | seit gestern Abend | seit heute Morgen | seit einer Woche | «Seit gestern Abend.» | Since last night.
+q: Wo ist der Sicherungskasten? | im Flur | in der Küche | im Keller | «Hier im Flur, hinter der Tür.» | In the hallway.
+q: Was ist kaputt? | die Lampe | der Kühlschrank | die Steckdose | «Die Lampe ist kaputt» | The lamp.
+
+@field erzieher | school | B2 | Erzieher/in | التربية ورياض الأطفال (Erzieher/in) | Early years educator (Erzieher/in)
+x.ar: العمل في الحضانة ومراكز رعاية الأطفال. التدريب مدرسي غالبًا وله شروط تختلف حسب الولاية، ويحتاج لغة قوية لأنك تتحدث مع الأطفال والأهل كل يوم. النقص في هذه المهنة كبير في كل ألمانيا.
+x.en: Work in nurseries and childcare centres. The training is mostly school-based, with entry rules that differ by federal state, and needs strong German because you talk to children and parents every day. There is a shortage all over Germany.
+fact: Dauer | meist 3 Jahre, oft schulisch oder praxisintegriert | غالبًا 3 سنوات، مدرسي أو مدمج مع العمل | usually 3 years, school-based or work-integrated
+fact: Deutsch | meist B2 oder C1 | غالبًا B2 أو C1 | usually B2 or C1
+fact: Regeln | je nach Bundesland verschieden | تختلف حسب الولاية | differ by federal state
+link: BERUFENET (Bundesagentur für Arbeit) | https://web.arbeitsagentur.de/berufenet/
+w: die Kita, -s | الحضانة | nursery
+w: betreuen | يرعى | to look after
+w: die Eingewöhnung | فترة تعوّد الطفل على الحضانة | settling-in period
+w: das Elterngespräch, -e | لقاء مع الأهل | parents' meeting
+w: der Morgenkreis | حلقة الصباح | morning circle
+w: wickeln | يغيّر الحفاض | to change a nappy
+w: basteln | يعمل أشغالًا يدوية | to do crafts
+w: trösten | يواسي | to comfort
+w: die Aufsichtspflicht | واجب الإشراف | duty of supervision
+w: beobachten | يلاحظ | to observe
+w: die Regel, -n | القاعدة | rule
+w: abholen | يأخذ (الطفل) | to pick up
+p: Was ist denn passiert? Komm mal her. | ماذا حدث؟ تعال هنا. | What happened? Come here.
+p: Wir warten, bis alle fertig sind. | ننتظر حتى ينتهي الجميع. | We wait until everyone has finished.
+p: Ihr Kind hat heute gut gegessen und geschlafen. | طفلكم أكل ونام جيدًا اليوم. | Your child ate and slept well today.
+
+@unit b-er-streit | B1 | Zwei Kinder streiten
+who: A=Frau Lehmann (Erzieherin); B=Reem (Azubi)
+sit.ar: طفلان تشاجرا على سيارة لعبة، والمربية تشرح لريم كيف تتصرف.
+sit.en: Two children argued over a toy car, and the educator explains to Reem how to react.
+A: Reem, wie hast du den Streit eben erlebt?
+B: Paul hat Emil das Auto weggenommen, und Emil hat geweint. Ich habe Paul gesagt, dass er es zurückgeben soll.
+A: Das war schnell reagiert. Was hast du danach gemacht?
+B: Ich habe Emil getröstet. Aber Paul war dann auch traurig.
+A: Versuch beim nächsten Mal, beide Kinder erzählen zu lassen. Setz dich auf ihre Höhe und frag: Was ist passiert?
+B: Und wenn beide gleichzeitig reden?
+A: Dann darf erst der eine sprechen und danach der andere. So lernen sie zuzuhören.
+B: Und wer bekommt am Ende das Auto?
+A: Frag die Kinder selbst nach einer Lösung. Oft schlagen sie vor, sich abzuwechseln.
+B: Das probiere ich aus. Danke für den Tipp!
+w: der Streit | الشجار | quarrel
+w: wegnehmen | يأخذ من شخص | to take away
+w: reagieren | يتصرف، يردّ | to react
+w: auf ihrer Höhe | في مستوى نظرهم | at their eye level
+w: sich abwechseln | يتناوب | to take turns
+w: die Lösung, -en | الحل | solution
+q: Was hat Paul gemacht? | Emil das Auto weggenommen | geschlafen | ein Bild gemalt | «Paul hat Emil das Auto weggenommen» | He took the car from Emil.
+q: Was rät Frau Lehmann? | beide Kinder erzählen zu lassen | Paul nach Hause zu schicken | das Auto wegzuwerfen | «beide Kinder erzählen zu lassen» | To let both children speak.
+q: Was schlagen Kinder oft selbst vor? | sich abzuwechseln | ein neues Auto zu kaufen | allein zu spielen | «sich abzuwechseln» | Taking turns.
+
+@unit b-er-eltern | B2 | Gespräch mit einer Mutter
+who: A=Frau Demir (Mutter); B=Lina (Erzieherin)
+sit.ar: أم قلقة لأن ابنها لا يتكلم كثيرًا في الحضانة، ولينا تطمئنها.
+sit.en: A mother is worried because her son hardly speaks at nursery. Lina reassures her.
+A: Haben Sie kurz Zeit? Ich mache mir ein bisschen Sorgen um Can.
+B: Natürlich, setzen wir uns. Was beschäftigt Sie?
+A: Zu Hause redet er ununterbrochen, aber er sagt, dass er hier kaum spricht.
+B: Das ist mir auch aufgefallen. Er beobachtet viel und versteht alles, was wir auf Deutsch sagen.
+A: Sollten wir zu Hause vielleicht nur noch Deutsch sprechen?
+B: Nein, auf keinen Fall. Sprechen Sie bitte weiter die Sprache, die Sie am besten können. Eine starke Muttersprache hilft ihm auch beim Deutschlernen.
+A: Das beruhigt mich. Was können wir sonst tun?
+B: Laden Sie doch mal ein Kind aus der Gruppe ein. Beim Spielen kommen die Worte oft von allein.
+A: Das ist eine schöne Idee.
+B: Und wir sprechen in sechs Wochen noch einmal. Falls sich dann nichts verändert hat, überlegen wir gemeinsam, ob eine Sprachförderung sinnvoll ist.
+w: sich Sorgen machen um + Akk. | يقلق على | to worry about
+w: ununterbrochen | بلا توقف | non-stop
+w: auffallen (es fällt mir auf) | يلفت النظر | to be noticeable
+w: beruhigen | يطمئن | to reassure
+w: die Muttersprache, -n | اللغة الأم | mother tongue
+w: die Sprachförderung | دعم لغوي | language support
+q: Warum macht sich die Mutter Sorgen? | Can spricht in der Kita kaum. | Can isst nichts. | Can ist krank. | «dass er hier kaum spricht» | Can hardly speaks at nursery.
+q: Welche Sprache soll die Familie zu Hause sprechen? | die Sprache, die sie am besten kann | nur Deutsch | nur Englisch | «die Sprache, die Sie am besten können» | The one they speak best.
+q: Wann sprechen sie wieder? | in sechs Wochen | morgen | in einem Jahr | «in sechs Wochen noch einmal» | In six weeks.
+
+@more koch
+@unit b-ko-service | A2 | Mitten im Service
+who: A=Herr Vogt (Küchenchef); B=Salim (Azubi)
+sit.ar: المطعم ممتلئ والطلبات كثيرة، والشيف ينظّم العمل بجمل قصيرة وسريعة.
+sit.en: The restaurant is full and the chef organises the work in short, quick sentences.
+A: Salim, Tisch vier: zweimal Fisch, einmal Gemüsepfanne!
+B: Zweimal Fisch, einmal Gemüse, verstanden!
+A: Wie lange noch für Tisch zwei?
+B: Drei Minuten, die Kartoffeln sind gleich fertig.
+A: Gut. Vorsicht, hinter dir, heißer Topf!
+B: Danke! Soll ich den Salat schon anrichten?
+A: Ja, aber das Dressing erst zum Schluss, sonst wird er weich.
+B: Alles klar. Der Fisch ist fertig. Können Sie kurz probieren?
+A: Perfekt, nur noch etwas Zitrone. Teller abwischen und raus damit!
+B: Service, bitte! Tisch vier ist fertig!
+w: die Gemüsepfanne, -n | طبق خضار مقلي | vegetable stir-fry
+w: anrichten | يرتّب في الطبق | to plate up
+w: weich | طري | soft
+w: probieren | يتذوّق | to taste
+w: abwischen | يمسح | to wipe
+q: Was bekommt Tisch vier? | zweimal Fisch, einmal Gemüse | nur Salat | dreimal Fisch | «zweimal Fisch, einmal Gemüsepfanne» | Two fish, one vegetable dish.
+q: Wann kommt das Dressing auf den Salat? | zum Schluss | sofort | gar nicht | «das Dressing erst zum Schluss» | At the end.
+q: Was fehlt noch am Fisch? | etwas Zitrone | Salz | Soße | «nur noch etwas Zitrone» | A little lemon.
+
+@more handel
+@unit b-ha-inventur | B1 | Regale auffüllen und bestellen
+who: A=Frau Kurz (Filialleiterin); B=Mona (Azubi)
+sit.ar: منى تراجع البضاعة في المتجر وتبلغ المديرة بما ينقص.
+sit.en: Mona checks the stock in the shop and reports what is running out.
+A: Mona, hast du die Regale in Gang drei schon kontrolliert?
+B: Ja. Vom Reis sind nur noch sechs Packungen da, und die Milch läuft morgen ab.
+A: Dann stell die Milch bitte nach vorn und reduziere sie um dreißig Prozent.
+B: Mache ich. Soll ich den Reis gleich nachbestellen?
+A: Ja, vier Kartons. Schau vorher im Lager nach, ob dort noch etwas steht.
+B: Da war ich schon, das Fach ist leer.
+A: Gut mitgedacht! Trag die Bestellung bitte ins System ein, bis vierzehn Uhr, sonst kommt die Ware erst übermorgen.
+B: In Ordnung. Eine Kundin hat außerdem nach glutenfreiem Brot gefragt.
+A: Das ist schon das dritte Mal diese Woche. Dann nehmen wir es ins Sortiment auf.
+B: Ich sage ihr Bescheid, wenn sie wiederkommt.
+w: der Gang, ⸚e | الممر | aisle
+w: ablaufen | تنتهي صلاحيته | to expire
+w: reduzieren | يخفّض السعر | to reduce
+w: nachbestellen | يعيد الطلب | to reorder
+w: eintragen | يسجّل | to enter
+w: das Sortiment, -e | تشكيلة البضائع | product range
+q: Was passiert mit der Milch? | Sie wird billiger. | Sie wird weggeworfen. | Sie kommt ins Lager. | «reduziere sie um dreißig Prozent» | It is reduced.
+q: Bis wann muss die Bestellung im System sein? | bis 14 Uhr | bis 18 Uhr | bis morgen | «bis vierzehn Uhr» | By 2 pm.
+q: Was kommt neu ins Sortiment? | glutenfreies Brot | Reis | Milch | «Dann nehmen wir es ins Sortiment auf.» | Gluten-free bread.
+
+@more logistik
+@unit b-lo-stapler | B1 | Sicherheit im Lager
+who: A=Herr Jansen (Lagerleiter); B=Mahmoud (Azubi)
+sit.ar: المدير يشرح لمحمود قواعد الأمان بعد موقف خطير مع الرافعة الشوكية.
+sit.en: The warehouse manager explains safety rules to Mahmoud after a near miss with a forklift.
+A: Mahmoud, stopp bitte kurz. Du bist gerade über die gelbe Linie gelaufen.
+B: Oh, Entschuldigung. Ich wollte nur schnell zum Regal.
+A: Genau so passieren Unfälle. Hinter der gelben Linie fahren die Stapler, und der Fahrer sieht dich dort nicht.
+B: Verstanden. Welchen Weg soll ich nehmen?
+A: Immer den Fußweg mit der grünen Markierung. Und trag bitte deine Warnweste.
+B: Die liegt noch im Schrank. Ich hole sie sofort.
+A: Danke. Hast du auch die Sicherheitsschuhe an?
+B: Ja, die trage ich jeden Tag.
+A: Sehr gut. Und wenn du etwas Gefährliches siehst, zum Beispiel eine kaputte Palette, melde es bitte gleich.
+B: Dann melde ich gleich etwas: In Gang fünf steht eine Palette schief.
+A: Gut aufgepasst! Wir sperren den Gang und stapeln sie neu.
+w: der Stapler, - | الرافعة الشوكية | forklift
+w: die Warnweste, -n | سترة الأمان | high-visibility vest
+w: der Sicherheitsschuh, -e | حذاء الأمان | safety shoe
+w: melden | يبلّغ عن | to report
+w: schief | مائل | crooked
+w: sperren | يغلق | to close off
+q: Was hat Mahmoud falsch gemacht? | Er ist über die gelbe Linie gelaufen. | Er kam zu spät. | Er hat eine Palette zerstört. | «Du bist gerade über die gelbe Linie gelaufen.» | He crossed the yellow line.
+q: Was fehlt ihm? | die Warnweste | die Schuhe | der Schlüssel | «trag bitte deine Warnweste» | The high-visibility vest.
+q: Was meldet er? | eine schiefe Palette | einen kaputten Stapler | ein Feuer | «In Gang fünf steht eine Palette schief.» | A crooked pallet.
+
+@more kfz
+@unit b-kfz-diagnose | B1 | Fehler suchen in der Werkstatt
+who: A=Frau Reuter (Meisterin); B=Yassin (Azubi)
+sit.ar: مصباح المحرك مضيء في سيارة زبون، وياسين يبحث عن السبب مع المعلمة.
+sit.en: The engine light of a customer's car is on, and Yassin looks for the cause with the master.
+A: Yassin, was sagt der Kunde?
+B: Die Motorleuchte ist an, und das Auto zieht nicht richtig.
+A: Was machst du zuerst?
+B: Ich lese den Fehlerspeicher mit dem Diagnosegerät aus.
+A: Gut. Und was zeigt er an?
+B: Einen Fehler an der Zündung, Zylinder drei.
+A: Tauschst du jetzt sofort das Teil aus?
+B: Nein, erst prüfe ich die Zündkerze und das Kabel. Vielleicht ist nur ein Stecker locker.
+A: Genau richtig. Nie einfach Teile wechseln, das wird für den Kunden teuer.
+B: Tatsächlich, die Zündkerze ist verschlissen. Ich rufe den Kunden an, bevor ich sie ersetze.
+A: Sehr gut. Erst die Freigabe, dann die Reparatur.
+w: die Motorleuchte | لمبة المحرك | engine light
+w: der Fehlerspeicher | ذاكرة الأعطال | fault memory
+w: die Zündkerze, -n | شمعة الاحتراق (البوجيه) | spark plug
+w: locker | غير مثبّت | loose
+w: verschlissen | مستهلك | worn out
+w: die Freigabe | موافقة الزبون | approval
+q: Was macht Yassin zuerst? | den Fehlerspeicher auslesen | die Zündkerze wechseln | den Kunden nach Hause schicken | «Ich lese den Fehlerspeicher mit dem Diagnosegerät aus.» | Read the fault memory.
+q: Was ist kaputt? | die Zündkerze | das Kabel | der Motor | «die Zündkerze ist verschlissen» | The spark plug.
+q: Was braucht er vor der Reparatur? | die Freigabe vom Kunden | ein neues Auto | Geld | «Erst die Freigabe, dann die Reparatur.» | The customer's approval.
+
+@more it
+@unit b-it-passwort | B1 | Eine verdächtige E-Mail
+who: A=Frau Hartwig (Buchhaltung); B=Adam (IT-Azubi)
+sit.ar: موظفة استلمت رسالة غريبة تطلب كلمة المرور، وآدم يساعدها.
+sit.en: An employee received a strange e-mail asking for her password, and Adam helps her.
+A: Hallo Adam, ich habe eine E-Mail von der Bank bekommen. Ich soll mein Passwort bestätigen.
+B: Klicken Sie bitte noch nichts an. Haben Sie den Link schon geöffnet?
+A: Nein, das kam mir komisch vor.
+B: Sehr gut. Schauen Sie mal auf die Adresse des Absenders. Steht da wirklich der Name der Bank?
+A: Da steht «sicherheit@bank-service-24.example». Das kenne ich nicht.
+B: Das ist typisch für Phishing. Außerdem fragt keine Bank per E-Mail nach dem Passwort.
+A: Was soll ich jetzt machen?
+B: Leiten Sie die Nachricht bitte an uns weiter und löschen Sie sie danach.
+A: Und wenn ich doch geklickt hätte?
+B: Dann müssten wir sofort Ihr Passwort ändern und den Rechner prüfen. Rufen Sie in so einem Fall immer gleich an, niemand ist Ihnen böse.
+w: verdächtig | مشبوه | suspicious
+w: der Absender, - | المرسل | sender
+w: bestätigen | يؤكد | to confirm
+w: weiterleiten | يعيد التوجيه | to forward
+w: löschen | يحذف | to delete
+w: komisch vorkommen | يبدو غريبًا | to seem odd
+q: Was will die E-Mail? | das Passwort | eine Rechnung | einen Termin | «Ich soll mein Passwort bestätigen.» | The password.
+q: Woran erkennt man das Problem? | an der Adresse des Absenders | an der Uhrzeit | an der Farbe | «Schauen Sie mal auf die Adresse des Absenders.» | From the sender's address.
+q: Was soll Frau Hartwig tun? | die E-Mail weiterleiten und löschen | antworten | den Link öffnen | «Leiten Sie die Nachricht bitte an uns weiter und löschen Sie sie danach.» | Forward and delete the e-mail.
