@@ -25,9 +25,11 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PUB, OUT = os.path.join(ROOT, "public"), os.path.join(ROOT, "public", "voice")
 SRC = os.path.join(ROOT, "content", "learn")
 VOICES = os.environ.get("VOICES", "/opt/voices")
-MODEL = {"f": "de_DE-kerstin-medium", "h": "de_DE-thorsten-medium", "s": "supertonic:F2", "n": "supertonic:M3"}
+MODEL = {"f": "de_DE-kerstin-medium", "h": "de_DE-thorsten-medium", "s": "supertonic:F2", "n": "supertonic:M3",
+         "w": "supertonic:F1", "m": "supertonic:M1",   # C1: woman, man
+         "g": "supertonic:F2|1.12|280", "b": "supertonic:F5|1.08|245"}   # kids' course: a girl and a boy – formants × factor, median pitch in Hz (Praat «Change gender»)
 SPK = {}          # one speaker per voice (the multi-speaker MLS voice was dropped: Whisper understood under half of its sentences)
-VO = {"A": "f", "B": "h", "N": "h", "C": "s", "D": "n"}   # a new voice gets a new letter: file names change, so no browser keeps an old cached recording
+VO = {"A": "f", "B": "h", "N": "h", "C": "s", "D": "n", "W": "w", "M": "m", "G": "g", "O": "b"}   # the same table is in public/test/speak.js; a new voice gets a new letter: file names change, so no browser keeps an old cached recording
 
 AB = re.compile(r"^(?:[A-Za-zÄÖÜäöü]|\d+|usw|bzw|ca|Dr|Nr|Str|Hr|Fr|Prof|etc|ggf|evtl|inkl|vgl|Tel|Mio|Mrd|St|Std|Min|Jh|Abs|bspw|zzgl|Mo|Di|Mi|Do|Sa)$")
 END = re.compile(r"[.!?…]+[\"“”»«)']*(?= |$)")
@@ -88,12 +90,12 @@ def items():
     L = os.path.join(PUB, "learn", "listening.json")   # built by learn_build.py (listening.json + listening_*.txt)
     if os.path.exists(L):
         for d in json.load(open(L, encoding="utf-8"))["items"]:
-            for who, txt in d["lines"]: add(who, txt)
+            for who, txt in d["lines"]: add(C1.get(who, who) if d.get("lv") == "C1" else who, txt)
             for de, *_ in d.get("words", []): word(de)
     S = os.path.join(PUB, "learn", "speaking.json")   # speaking curriculum: model answers and phrases
     if os.path.exists(S):
         for u in json.load(open(S, encoding="utf-8"))["units"]:
-            for who, txt in u["lines"]: add(who, txt)
+            for who, txt in u["lines"]: add(C1.get(who, who) if u.get("lv") == "C1" else who, txt)
             for de, *_ in u["phr"]: add("N", de)
     B = os.path.join(PUB, "learn", "beruf.json")   # Ausbildung centre: work dialogues, key words, phrases
     if os.path.exists(B):
@@ -140,11 +142,11 @@ def items():
     K = os.path.join(PUB, "learn", "lv", "paid", "kids.json")   # kids course (kids_build.py): words, sentences, stories
     if os.path.exists(K):
         for u in json.load(open(K, encoding="utf-8"))["units"]:
-            for w in u["w"]: add("N", w[0]) if " " in w[0] else word(w[0])
-            for s in u["s"]: add("N", s[0])
-            for x in u.get("r") or []: add("N", x)   # riddles
-            if u.get("rh"): add("N", " ".join(u["rh"]))
-            for who, txt, *_ in u["d"]: add(who, txt)
+            for w in u["w"]: add("G", w[0])
+            for x in u["s"]: add("G", x[0])
+            for x in u.get("r") or []: add("W", x)   # riddles
+            if u.get("rh"): add("G", " ".join(u["rh"]))
+            for who, txt, *_ in u["d"]: add(KID[who], txt)
     X = os.path.join(SRC, "voice_extra.txt")   # single phrases the app reads that are not in the files above (found by the click-every-speaker audit)
     if os.path.exists(X):
         for line in open(X, encoding="utf-8"):
@@ -158,14 +160,22 @@ def items():
 
 # ---------------------------------------------------------------- the two engines
 _ST = {}
+C1 = {"A": "W", "B": "M"}                              # the same swaps are made by learn.js (cast)
+KID = {"A": "G", "B": "O", "C": "W", "D": "D"}        # and kids.js
 def synth(v, text, wav, slow=1.0):
     """Writes `text` spoken by voice v to the WAV file `wav`. slow > 1 speaks more slowly (used by --fix)."""
     if MODEL[v].startswith("supertonic:"):
         import numpy as np, supertonic
-        if "tts" not in _ST: _ST["tts"] = supertonic.TTS(model="supertonic-3")
-        tts = _ST["tts"]; st = _ST.setdefault(v, tts.get_voice_style(MODEL[v].split(":")[1]))
+        if "tts" not in _ST: _ST["tts"] = supertonic.TTS(model="supertonic-3", intra_op_num_threads=int(os.environ.get("TTS_THREADS", "0")) or None)
+        name, *child = MODEL[v].split(":")[1].split("|")
+        tts = _ST["tts"]; st = _ST.setdefault(v, tts.get_voice_style(name))
         a, _ = tts.synthesize(text, st, lang="de", speed=1.0 / slow, total_steps=8)
-        tts.save_audio(np.asarray(a).squeeze(), wav); return
+        tts.save_audio(np.asarray(a).squeeze(), wav)
+        if child:   # pip install praat-parselmouth
+            import parselmouth
+            x = parselmouth.praat.call(parselmouth.Sound(wav), "Change gender", 75, 600, float(child[0]), float(child[1]), 1.1, 1.0)
+            x.scale_peak(0.9); x.save(wav, "WAV")
+        return
     from piper import PiperVoice, SynthesisConfig
     if MODEL[v] not in _ST: _ST[MODEL[v]] = PiperVoice.load(os.path.join(VOICES, MODEL[v] + ".onnx"))
     base = 1.05 if v == "f" else 1.0
@@ -185,6 +195,28 @@ def record(todo):
         wav = os.path.join(tmp, k + ".wav")
         synth(v, spoken(t), wav); to_mp3(wav, os.path.join(OUT, k + ".mp3")); os.remove(wav)
         if n % 100 == 0: print(f"  {n}/{len(todo)}", flush=True)
+
+
+def checked(todo):
+    """Records like record(), but Whisper listens at once: up to 4 takes, the clearest one is kept. SHARD=0/4 … 3/4 share the work.
+    The unclear ones are written to QA_OUT."""
+    import difflib, numpy as np
+    from faster_whisper import WhisperModel
+    M = WhisperModel(os.environ.get("QA_MODEL", "small"), device="cpu", compute_type="int8", cpu_threads=1); a, b = map(int, os.environ.get("SHARD", "0/1").split("/"))
+    norm = lambda s: re.sub(r"[^a-zäöü]", "", spoken(s).lower().replace("ß", "ss")); os.makedirs(OUT, exist_ok=True); tmp = tempfile.mkdtemp()
+    for n, (k, (v, t)) in enumerate(sorted(todo.items())[a::b], 1):
+        best = (-1, "", "")
+        for i in range(4):
+            wav, cand = os.path.join(tmp, f"{k}{i}.wav"), os.path.join(tmp, f"{k}{i}.mp3")
+            synth(v, spoken(t), wav, slow=[1.05, 1.1, 1.15, 1.2][i]); to_mp3(wav, cand)
+            x = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", cand, "-f", "s16le", "-ac", "1", "-ar", "16000", "-"], capture_output=True, check=True).stdout
+            seg, _ = M.transcribe(np.frombuffer(x, np.int16).astype(np.float32) / 32768, language="de", beam_size=1); h = " ".join(y.text for y in seg).strip()
+            r = difflib.SequenceMatcher(None, norm(t), norm(h)).ratio()
+            if r > best[0]: best = (r, h, cand)
+            if r >= 0.93: break
+        shutil.copy(best[2], os.path.join(OUT, k + ".mp3"))
+        if best[0] < 0.85: open(os.environ.get("QA_OUT", os.path.join(ROOT, "voice_qa.jsonl")), "a", encoding="utf-8").write(json.dumps({"k": k, "v": v, "t": t, "h": best[1], "r": round(best[0], 3)}, ensure_ascii=False) + "\n")
+        if n % 25 == 0: print(f"  {n}", flush=True)
 
 
 def qa(want):
@@ -260,6 +292,7 @@ def main():
     todo = {k: v for k, v in want.items() if k not in have}
     print(f"{len(want)} recordings (" + ", ".join(f"{sum(1 for x, _ in want.values() if x == v)} {MODEL[v]}" for v in MODEL) + f"), {len(todo)} to record, {len(have - set(want))} unused")
     if "--list" in sys.argv: return
+    if "--checked" in sys.argv: return checked(todo)   # several at once with SHARD; then run once more without it
     if todo: record(todo)
     for k in have - set(want): os.remove(os.path.join(OUT, k + ".mp3"))
     json.dump(sorted(want), open(os.path.join(PUB, "learn", "voice.json"), "w"), separators=(",", ":"))
