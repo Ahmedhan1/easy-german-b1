@@ -51,4 +51,4 @@ body.kur{margin:0;background:#0B1222;color:#F8FAFC;font-family:Inter,"IBM Plex S
 .workshop [hidden]{display:none}.workshop [data-article]{min-width:70px;font-size:20px}
 .workshop [role=status]{font-weight:700;font-size:24px}
 
-.lsw{display:flex;gap:4px}.lsw button{font-family:inherit;font-size:13px;font-weight:600;background:none;border:1px solid rgba(255,255,255,.16);color:#C6CEE0;border-radius:9px;padding:6px 10px;cursor:pointer;min-height:36px}.lsw button.on{background:#F2B705;color:#0F1626;border-color:#F2B705}
+.lsw{display:flex;gap:4px}.lsw button{font-family:inherit;font-size:13px;font-weight:600;background:none;border:1px solid rgba(255,255,255,.16);color:#C6CEE0;border-radius:9px;padding:6px 10px;cursor:pointer;min-height:44px;min-width:44px}.lsw button.on{background:#F2B705;color:#0F1626;border-color:#F2B705}

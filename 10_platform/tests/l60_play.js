@@ -15,7 +15,7 @@ let fails = 0, passes = 0; const ok = (c, m) => { if (c) { passes++; console.log
 (async () => {
   const b = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] });
   for (const [name, opt] of [['desktop', { viewport: { width: 1366, height: 820 }, locale: 'en-US' }], ['mobile', { ...devices['Pixel 7'], locale: 'ar-EG', reducedMotion: 'reduce' }]]) {
-    const c = await b.newContext(opt), p = await c.newPage(), errs = [];
+    const c = await b.newContext(opt), p = await c.newPage(), errs = []; await c.addInitScript(() => localStorage.setItem('arc_asks', '0'));   // the quick tasks have their own test: arcade_active.js
     p.on('pageerror', (e) => errs.push(e.message));
     p.on('console', (m) => { if (m.type() === 'error' && !/^https:\/\/challenges\.cloudflare\.com\//.test((m.location() || {}).url || '') && !/Failed to load resource|play\(\)|NotAllowedError|NotSupportedError|AbortError/.test(m.text())) errs.push(m.text()); });
     const axe = async (n) => { if (!(await p.evaluate(() => !!window.axe))) await p.addScriptTag({ content: AXE });
