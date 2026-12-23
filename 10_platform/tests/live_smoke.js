@@ -20,8 +20,10 @@ const PAGES = ['/', '/app/', '/account/', '/test/', '/shop/', '/trial/', '/verif
   const V = JSON.parse(fs.readFileSync(path.join(PUB, 'learn', 'voice.json'), 'utf8'));
   const kinds = [...new Set(V.map((k) => k[0]))], picks = kinds.map((c) => V.find((k) => k[0] === c));
   ok('voice.json: a list of recording keys of several kinds', Array.isArray(V) && V.length > 1000 && picks.length >= 2 && picks.every(Boolean), kinds.join(''));
-  for (const f of ['app/learn.js', 'learn/voice.json', 'test/score.js', ...picks.map((k) => 'voice/' + k + '.mp3')]) {
-    const a = sha(fs.readFileSync(path.join(PUB, f))), b = sha(await live(MAIN + '/' + f));
+  //    the voices w, m, g, b (kids, C1) are served by the books host
+  const far = (k) => 'wmgb'.includes(k[0]);
+  for (const [f, disk, url] of [...['app/learn.js', 'learn/voice.json', 'test/score.js', ...picks.filter((k) => !far(k)).map((k) => 'voice/' + k + '.mp3')].map((f) => [f, path.join(PUB, f), MAIN + '/' + f]), ...picks.filter(far).map((k) => [k + '.mp3', path.join(__dirname, '../../05_digital/scale/voice', k + '.mp3'), BK + '/_dabei/voice/' + k + '.mp3'])]) {
+    const a = sha(fs.readFileSync(disk)), b = sha(await live(url));
     ok(`deployed = this checkout: ${f}`, a === b, a + ' / live ' + b);
   }
   // … and the learning content stays for subscribers: a visitor gets exactly 403 «subscribers only», never the file, never
@@ -87,11 +89,11 @@ const PAGES = ['/', '/app/', '/account/', '/test/', '/shop/', '/trial/', '/verif
     const st = await Promise.all(im.map((i) => fetch(MAIN + '/learn/img/' + i, { method: 'HEAD' }).then((r) => r.status)));
     ok(`platform: every reading picture is served (${im.length}, ${im.filter((i) => /^gen\//.test(i)).length} drawn)`, im.length >= 40 && st.every((s) => s === 200), im.filter((_, i) => st[i] !== 200).slice(0, 4).join(',')); }
   { const pick = kinds.flatMap((v) => { const ks = V.filter((k) => k[0] === v); return [0, 1, 2, 3, 4].map((i) => ks[Math.floor(i * (ks.length - 1) / 4)]); });
-    const st = await Promise.all(pick.map((k) => fetch(MAIN + '/voice/' + k + '.mp3', { method: 'HEAD' }).then((r) => r.status + ' ' + r.headers.get('content-type'))));
+    const st = await Promise.all(pick.map((k) => fetch((far(k) ? BK + '/_dabei/voice/' : MAIN + '/voice/') + k + '.mp3', { method: 'HEAD' }).then((r) => r.status + ' ' + r.headers.get('content-type'))));
     ok(`platform: recordings served as audio (${pick.length} of ${V.length}, every kind: ${kinds.join('')})`, st.every((s) => /^200 audio\/mpeg/.test(s)), st.filter((s) => !/^200 audio/.test(s)).slice(0, 3).join(','));
     const c = await b.newContext(), p = await c.newPage(); await p.goto(MAIN + '/');
     const d = await p.evaluate(async (ks) => { const ac = new OfflineAudioContext(1, 1, 22050); const out = [];
-      for (const k of ks) { try { const a = await ac.decodeAudioData(await (await fetch('/voice/' + k + '.mp3')).arrayBuffer()); out.push(Math.round(a.duration * 10) / 10); } catch { out.push(0); } } return out; }, picks);
+      for (const k of ks) { try { const a = await ac.decodeAudioData(await (await fetch(k)).arrayBuffer()); out.push(Math.round(a.duration * 10) / 10); } catch { out.push(0); } } return out; }, picks.map((k) => (far(k) ? BK + '/_dabei/voice/' : '/voice/') + k + '.mp3'));
     ok(`platform: recordings decode in the browser (${d.join(' s, ')} s)`, d.length === picks.length && d.every((x) => x > 0.3)); await c.close(); }
   ok('no JS errors', errs.length === 0, errs.slice(0, 3).join(' | '));
   await b.close(); console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);

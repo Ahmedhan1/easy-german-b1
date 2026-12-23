@@ -3,7 +3,21 @@
 Branch `claude/modest-newton-xiq6q4` (from `improve/platform-qa` @ 0876ce8d). Head: see `git log -1`. main: only dr.yml changed.
 The original Codex workspace was not available; all work was rebuilt from 0876ce8d.
 
-## State 2026-12-23 evening (read this first)
+## State 2026-12-23 night (read this first)
+- **Live:** website Pages `f2164a44` = commit 029e509b (rollback `865c540c`). Books Worker `easygerman-a1` 2f4b5fdf (rollback 357dc4fd), Pages `easydeutsch` `9af16038` (rollback `5c58e7c9`). Deploy the books before the website: the app loads covers, voices and word pictures from there.
+- **20,000 files:** Cloudflare Pages (free) takes at most 20,000 files per site. The voices w, m, g, b (kids, C1) moved to `05_digital/scale/voice/` and are served as `books.dabeideutsch.com/_dabei/voice/`; `speak.js` `file(k)` knows the place, `tools/voice_build.py` writes to it. The website now has about 18,650 files.
+- **Books first:** Home, menu, course weeks and grammar lessons lead to the chapter and back (`app/mybooks.js`, `app/bookmap.json` from `tools/build_bookmap.js`, reader `.dabei-after`). Test `books_first`.
+- **Student file:** trainer (own students only) and admin open everything a student did: books with written answers, exercises question by question, homework, exams (`admin/follow.js` `file(id)`, `/api/admin/follow?file=1`, table `student_work`, migration 0019, also created on first use). Single exercise answers are kept from 23 December 2026 on. Practice recordings are not stored, homework recordings are. Test `student_file`.
+- **C1 book in the app:** 16 chapters, six pages each (`app/c1book.js`, `#book/<n>/<page>`, content `c1_book.txt` + `c1_ebook.txt`, `tools/c1_ebook.py` after `learn_split.py`). Test `c1book`.
+- **Kids:** a second story with three questions in each of the 30 units (`content/learn/kids_more.txt`). Finished units stay finished.
+- **Pictures:** 368 of the owner: every lesson its own, second kids' stories, picture dictionary of 285 words (`05_digital/scale/words`, flash cards, word sheet, 450 word cards in the books). Import more with `tools/art_import.py`. Test `pictures`.
+- **Tests on this version:** see the end of this section; fast_check 18/18, contrast light and dark: 245 pages each, 0 findings; live_smoke 98 (the one failure is the analytics host blocked in the sandbox).
+- **Local tests:** `DELETE FROM hits` between long runs (admin login limit) and `DELETE FROM mail_log` before `parent_weekly` (60 mails a day).
+- **Passed locally:** pictures 8, learn 182, kids 40, c1book 38, c1 7, books_first 63, student_file 31, booksui 72, books_lang 25, appnav 196, mobile_app 42, homework 27, hw_in_lesson 23, exams (examui 25, examattempt 33, levelexam 33, mockexam 63), mastery 54, perms 46, roles 58, live 32, shop 46, leave_fast en/de/ar 153 each, parent_weekly (after clearing mail_log).
+- **Not tested:** a signed-in student on the live site (Turnstile, not worked around), a real microphone, a real Meet call, sound by ear.
+- **Open:** grammar explanations of the own books are in Egyptian Arabic (`i18n/ar/band*.txt`, about 900 lines; owner to decide), game subtitles too; NWU-A2 2.36 not recorded; rotate the cron `tick_key`; owner: Taptap Send name/number, repo public or private.
+
+## State 2026-12-23 evening
 - **Live:** website Pages `865c540c` = commit e590f4d7 (rollback `cfe50517`). Books Worker `easygerman-a1` 20c0b9e9 (rollback e16f0607), Pages `easydeutsch` `77da3cc2` (rollback `051f2414`). KV: every course book (Schubert 1-16, 21-27; 101-110) has text in step with the sound on every track: crawl_books 475 units, 1066 sounds, 1066 with text, 0 errors (backups `20261223a…n`).
 - **Recording:** a page left while the recorder runs no longer throws an error (red note, seen by a trainer in a preview on 23 December): microphone off, a note, a homework recording waits on the homework page (`DRec.leave`, test `rec_leave` 15). A phone set to «desktop site» gets a tip.
 - **Page fence:** `DD.on(answer)` / `DD.leave()` / `DD.here()` in `app.js`: a page that was left ends at its next wait and never draws over the new one; every page wait uses it (write new views the same way). `tapAgain` in `learn.js` keeps the first tap on a lesson while the course state loads. Test `leave_fast` (ar/en/de), 153 pages.
