@@ -4,11 +4,11 @@ Branch `claude/modest-newton-xiq6q4` (from `improve/platform-qa` @ 0876ce8d). He
 The original Codex workspace was not available; all work was rebuilt from 0876ce8d.
 
 ## State 2026-12-23 (read this first)
-- **Live:** website Pages `9db8a700` = commit 11e18489 (rollback `4de9ca71`). Books unchanged.
+- **Live:** website Pages `b1eaaabd` = commit 87fc0f22 (rollback `4de9ca71`). Books unchanged.
 - **Games:** Lie or Die, Build Your German Life and The Last 60 Seconds are back for every plan, more interactive (`public/arcade/active.js`: missing word, "what did you hear?", torch search, swipe verdicts; off switch in the game settings, `arc_asks`). No task first and no daily limit: production `settings.arcade` = mission_goal 0, daily 99 (before: 3 and 2/2/3; editable in the admin area). Sternpost is in the hub.
 - **Arabic of the games:** screens, titles and summaries in clear Arabic (`content/arcade/titles_ar.txt` + `tools/arcade_titles.py`, 71 JSON files uploaded to R2). The dialogue subtitles of germanlife (~1,800 lines) and last60 (~1,260) are still Egyptian.
-- **Fixed:** Workers AI replies in the chat-completion form are read (`llm()`), home page width on phones under 390 px, a dead `/en/` link, labels in the interview simulator, password-reset texts.
-- **Tests:** arcade_active 30, arcade_api 48, life_play 141, lod_all 424, interview 37, interview_live 56, plus the wide run (see git log). "gis is not defined" is Google's own button script, blocked in the sandbox. `library.js` needs a KV build that is not here: not run.
+- **Fixed:** Workers AI replies in the chat-completion form are read (`llm()`), home page width on phones under 390 px, a dead `/en/` link, labels in the interview simulator, password-reset texts, floating back button covering exam buttons (shrinks to its arrow).
+- **Tests:** arcade_active 30, arcade_api 48, life_play 141, lod_all 424, interview 37, interview_live 56, plus the wide run (mockexam 62, appnav 196, mobile_app 42, booksui 72, booksso 18, l60_play 72). clickall was cut at 547 clicks by a container restart, tour and lang_crawl hit the time limit. "gis is not defined" is Google's own button script, blocked in the sandbox. `library.js` needs a KV build that is not here: not run.
 
 ## State 2026-12-22 night
 - **Live:** website Pages `4de9ca71` = commit b7981e11 (rollback `abb9b917`); D1 migrations up to 0018. Books: Pages `easydeutsch` `010495ed`, Worker `easygerman-a1` `f6d33132` (rollback f6416ad5) with a cron every 10 min that calls `/api/cron/tick` of the site.
