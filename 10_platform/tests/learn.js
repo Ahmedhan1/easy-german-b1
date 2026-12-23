@@ -26,7 +26,7 @@ const DS = (() => { const w = {}; new Function('window', 'document', 'Audio', 'f
   // 2026-12-21: only vetted videos (tools/yt_vet.py: no alcohol, LGBT topics, swearing, violence, sexual content, pork); each playlist plays its clean ids only
   ok('playlists: at least 3 per level and 20 in all, each a vetted list of videos or one video', ['A1', 'A2', 'B1', 'B2'].every((l) => F.playlists.filter((x) => x.lv === l).length >= 3) && F.playlists.length >= 20 && F.playlists.every((x) => (Array.isArray(x.vids) && x.vids.length && x.vids.every((v) => /^[\w-]{11}$/.test(v)) && !x.pl) || /^[\w-]{11}$/.test(x.yt || '')));
   { const want = [...R.texts.flatMap((t) => t.paras.flatMap((x) => DS.split(x).map((y) => DS.key('h', y)))), ...H.items.flatMap((d) => d.lines.flatMap(([w, x]) => DS.split(x).map((y) => DS.key((d.lv === 'C1' ? { A: 'w', B: 'm', N: 'h', C: 's', D: 'n' } : { A: 'f', B: 'h', N: 'h', C: 's', D: 'n' })[w], y))))];
-    const miss = want.filter((k) => !VOICE.has(k) || !fs.existsSync(__dirname + '/../public/voice/' + k + '.mp3'));
+    const miss = want.filter((k) => !VOICE.has(k) || !fs.existsSync(__dirname + ('wmgb'.includes(k[0]) ? '/../../05_digital/scale/voice/' : '/../public/voice/') + k + '.mp3'));
     ok('natural voices: every reading sentence and dialogue line is recorded', !miss.length, miss.length + ' of ' + want.length + ' missing'); }
   ok('reading questions: one right answer each', R.texts.every((t) => t.q.length >= 6 && t.q.every((q) => q.t === 'rf' ? [0, 1].includes(q.a) : q.t === 'order' ? q.o.length >= 3 : q.a >= 0 && q.a < q.o.length)));
   ok('reading pictures exist', R.texts.every((t) => fs.existsSync(__dirname + '/../public/learn/img/' + t.img)));

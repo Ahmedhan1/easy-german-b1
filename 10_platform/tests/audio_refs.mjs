@@ -11,10 +11,10 @@ let pass = 0, fail = 0; const ok = (n, c, x = '') => { c ? pass++ : fail++; cons
 const J = (p) => JSON.parse(fs.readFileSync(path.join(PUB, p), 'utf8'));
 
 // the player, loaded with a stub window (no fetch: we only need split/key/VO)
-const sb = { window: {}, document: { currentScript: null }, fetch: () => new Promise(() => {}), Audio: function () { return { pause() {}, removeAttribute() {}, load() {} }; }, URL, console };
+const sb = { window: {}, document: { currentScript: null }, fetch: () => new Promise(() => {}), Audio: function () { return { pause() {}, removeAttribute() {}, load() {} }; }, URL, console, location: { hostname: 'dabeideutsch.com' } };
 vm.createContext(sb); vm.runInContext(fs.readFileSync(path.join(PUB, 'test/speak.js'), 'utf8'), sb);
 const { split, key } = sb.window.DSpeak, VO = { A: 'f', B: 'h', N: 'h', C: 's', D: 'n', W: 'w', M: 'm' };
-const have = new Set(J('learn/voice.json')), files = new Set(fs.readdirSync(path.join(PUB, 'voice')).filter((f) => f.endsWith('.mp3')).map((f) => f.slice(0, -4)));
+const have = new Set(J('learn/voice.json')), files = new Set([path.join(PUB, 'voice'), path.join(ROOT, '../05_digital/scale/voice')].flatMap((d) => fs.readdirSync(d)).filter((f) => f.endsWith('.mp3')).map((f) => f.slice(0, -4)));
 
 ok('voice.json lists only files that exist', [...have].every((k) => files.has(k)), [...have].filter((k) => !files.has(k)).slice(0, 5).join(' '));
 ok('every recording on disk is listed in voice.json', [...files].every((k) => have.has(k)), [...files].filter((k) => !have.has(k)).slice(0, 5).join(' '));

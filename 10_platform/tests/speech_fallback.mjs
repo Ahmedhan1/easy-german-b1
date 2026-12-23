@@ -21,7 +21,7 @@ class Audio {
 }
 const win = {speechSynthesis};
 runInNewContext(readFileSync(new URL('../public/test/speak.js', import.meta.url), 'utf8'), {
-  window:win, document:{}, Audio, SpeechSynthesisUtterance:class {}, speechSynthesis, fetch:() => index, setTimeout
+  window:win, document:{}, location:{hostname:'dabeideutsch.com'}, Audio, SpeechSynthesisUtterance:class {}, speechSynthesis, fetch:() => index, setTimeout
 });
 const {DSpeak} = win;
 manifest({ok:true,json:()=>[DSpeak.key('h',text)]});

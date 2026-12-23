@@ -23,6 +23,8 @@ import json, os, re, shutil, subprocess, sys, tempfile, wave
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PUB, OUT = os.path.join(ROOT, "public"), os.path.join(ROOT, "public", "voice")
+FAR = os.path.join(ROOT, "..", "05_digital", "scale", "voice")   # w, m, g, b (kids, C1): served by the books host, one site may only have 20,000 files
+mp3_of = lambda k: os.path.join(FAR if k[0] in "wmgb" else OUT, k + ".mp3")
 SRC = os.path.join(ROOT, "content", "learn")
 VOICES = os.environ.get("VOICES", "/opt/voices")
 MODEL = {"f": "de_DE-kerstin-medium", "h": "de_DE-thorsten-medium", "s": "supertonic:F2", "n": "supertonic:M3",
@@ -197,7 +199,7 @@ def record(todo):
     tmp = tempfile.mkdtemp()
     for n, (k, (v, t)) in enumerate(sorted(todo.items()), 1):
         wav = os.path.join(tmp, k + ".wav")
-        synth(v, spoken(t), wav); to_mp3(wav, os.path.join(OUT, k + ".mp3")); os.remove(wav)
+        synth(v, spoken(t), wav); to_mp3(wav, mp3_of(k)); os.remove(wav)
         if n % 100 == 0: print(f"  {n}/{len(todo)}", flush=True)
 
 
@@ -218,7 +220,7 @@ def checked(todo):
             r = difflib.SequenceMatcher(None, norm(t), norm(h)).ratio()
             if r > best[0]: best = (r, h, cand)
             if r >= 0.93: break
-        shutil.copy(best[2], os.path.join(OUT, k + ".mp3"))
+        shutil.copy(best[2], mp3_of(k))
         if best[0] < 0.85: open(os.environ.get("QA_OUT", os.path.join(ROOT, "voice_qa.jsonl")), "a", encoding="utf-8").write(json.dumps({"k": k, "v": v, "t": t, "h": best[1], "r": round(best[0], 3)}, ensure_ascii=False) + "\n")
         if n % 25 == 0: print(f"  {n}", flush=True)
 
@@ -240,7 +242,7 @@ def qa(want):
     sents = [(k, v, t) for k, (v, t) in sorted(want.items()) if len(t.split()) >= 3 and k not in done]
     with open(out, "a", encoding="utf-8") as f:
         for k, v, t in sents:
-            a = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", os.path.join(OUT, k + ".mp3"), "-f", "s16le", "-ac", "1", "-ar", "16000", "-"], capture_output=True, check=True).stdout
+            a = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", mp3_of(k), "-f", "s16le", "-ac", "1", "-ar", "16000", "-"], capture_output=True, check=True).stdout
             seg, _ = M.transcribe(np.frombuffer(a, np.int16).astype(np.float32) / 32768, language="de", beam_size=1)
             heard = " ".join(s.text for s in seg).strip()
             r = difflib.SequenceMatcher(None, norm(t), norm(heard)).ratio()
@@ -273,7 +275,7 @@ def fix(want):
     tmp = tempfile.mkdtemp(); fixed = kept = 0
     with open(log, "a", encoding="utf-8") as f:
         for x in bad:
-            k = x["k"]; v, t = want[k]; mp3 = os.path.join(OUT, k + ".mp3")
+            k = x["k"]; v, t = want[k]; mp3 = mp3_of(k)
             r0, h0 = score(mp3, t); best = (r0, h0, None)
             if r0 < 0.85:
                 for i, ls in enumerate([1.1, 1.15, 1.2]):
@@ -292,16 +294,16 @@ def fix(want):
 
 
 def main():
-    want = items(); have = {f[:-4] for f in os.listdir(OUT) if f.endswith(".mp3")} if os.path.isdir(OUT) else set()
+    want = items(); have = {f[:-4] for d in (OUT, FAR) if os.path.isdir(d) for f in os.listdir(d) if f.endswith(".mp3")}
     todo = {k: v for k, v in want.items() if k not in have}
     print(f"{len(want)} recordings (" + ", ".join(f"{sum(1 for x, _ in want.values() if x == v)} {MODEL[v]}" for v in MODEL) + f"), {len(todo)} to record, {len(have - set(want))} unused")
     if "--list" in sys.argv: return
     if "--checked" in sys.argv: return checked(todo)   # several at once with SHARD; then run once more without it
     if todo: record(todo)
-    for k in have - set(want): os.remove(os.path.join(OUT, k + ".mp3"))
+    for k in have - set(want): os.remove(mp3_of(k))
     json.dump(sorted(want), open(os.path.join(PUB, "learn", "voice.json"), "w"), separators=(",", ":"))
-    size = sum(os.path.getsize(os.path.join(OUT, f)) for f in os.listdir(OUT))
-    print(f"public/voice: {len(want)} files, {size / 1e6:.1f} MB")
+    size = sum(os.path.getsize(mp3_of(k)) for k in want)
+    print(f"voices: {len(want)} files, {size / 1e6:.1f} MB")
     if "--qa" in sys.argv: qa(want)
     if "--fix" in sys.argv: fix(want)
 

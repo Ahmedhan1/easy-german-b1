@@ -1,10 +1,13 @@
 // Shared German audio for the whole platform (app, placement test, level exams, trial, books).
 // Every sentence and word of our content is recorded once with natural German voices (tools/voice_build.py,
 // files in /voice/). A sentence without a recording falls back to the browser voice.
+// The voices of the kids' course and of C1 (w, m, g, b) live on the books host: one site may only have 20,000 files.
 //   DSpeak.speak([[who, text], ...], rate, {onPart(i, text), onEnd()})   who: "A" woman, "B" man, "N" narrator
 //   DSpeak.stop()   DSpeak.split(text) -> sentences   DSpeak.has(text, who)
 window.DSpeak = (() => {
   const base = (document.currentScript && /^https?:/.test(document.currentScript.src) ? new URL("/voice/", document.currentScript.src).href : "/voice/");
+  const far = /^(127\.0\.0\.1|localhost)$/.test(location.hostname) ? `http://${location.hostname}:8797/_dabei/voice/` : "https://books.dabeideutsch.com/_dabei/voice/";
+  const file = (k) => ("wmgb".includes(k[0]) ? far : base) + k + ".mp3";
   const VO = { A: "f", B: "h", N: "h", C: "s", D: "n", W: "w", M: "m", G: "g", O: "b" };   // W, M: C1 woman and man; G, O: girl and boy (kids' course)
   // sentence split — the same rules as tools/voice_build.py (keep both in step)
   const AB = /^(?:[A-Za-zÄÖÜäöü]|\d+|usw|bzw|ca|Dr|Nr|Str|Hr|Fr|Prof|etc|ggf|evtl|inkl|vgl|Tel|Mio|Mrd|St|Std|Min|Jh|Abs|bspw|zzgl|Mo|Di|Mi|Do|Sa)$/;
@@ -46,7 +49,7 @@ window.DSpeak = (() => {
         if (i >= parts.length) { o.onEnd && o.onEnd(); return; }
         const [who, t] = parts[i], k = key(VO[who] || "h", t); o.onPart && o.onPart(i, t); i++;
         if (have && have.has(k)) {
-          au.src = base + k + ".mp3"; au.playbackRate = pr; au.preservesPitch = au.webkitPreservesPitch = true;
+          au.src = file(k); au.playbackRate = pr; au.preservesPitch = au.webkitPreservesPitch = true;
           // A failed file may fire both an error event and a rejected play() promise.
           let settled = false;
           const finishPart = (failed) => {
@@ -59,14 +62,14 @@ window.DSpeak = (() => {
           au.onended = () => finishPart(false);
           au.onerror = () => finishPart(true);
           const p = au.play(); if (p && p.catch) p.catch(au.onerror);
-          const n = parts[i]; if (n) { const nk = key(VO[n[0]] || "h", n[1]); if (have.has(nk)) fetch(base + nk + ".mp3").catch(() => {}); }
+          const n = parts[i]; if (n) { const nk = key(VO[n[0]] || "h", n[1]); if (have.has(nk)) fetch(file(nk)).catch(() => {}); }
         } else sayTTS(who, t, rate, next);
       };
       next();
     };
     if (have) go(); else ready.then(() => my === run && go());
   }
-  return { speak, stop, split, has, key, ready, el: au, VO, ok: true };   // el: the playing recording (the interview simulator moves the interviewer's lips with it)
+  return { speak, stop, split, has, key, file, ready, el: au, VO, ok: true };   // el: the playing recording (the interview simulator moves the interviewer's lips with it)
 })();
 // Small recorder helper: returns {toggle(), upload(), blob}. One recorder runs at a time. When the page inside the app changes,
 // DRec.leave() ends it: the microphone goes off, the recording stays in R.blob, and the page that is gone is not written to.

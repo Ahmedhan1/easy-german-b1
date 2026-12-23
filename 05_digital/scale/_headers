@@ -16,3 +16,7 @@
 /_dabei/*
   Cache-Control: no-cache
   X-Content-Type-Options: nosniff
+/_dabei/voice/*
+  ! Cache-Control
+  Cache-Control: public, max-age=604800
+  Access-Control-Allow-Origin: *
