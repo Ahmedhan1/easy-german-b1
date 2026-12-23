@@ -17,7 +17,7 @@ def fit(src, dst, w, h):
     x, y = (im.width - w) // 2, (im.height - h) // 2; os.makedirs(os.path.dirname(dst), exist_ok=True); im = im.crop((x, y, x + w, y + h))
     for q in (80, 74, 68, 60, 52):   # 80 KB is the budget of a photo (tests/learn_images.mjs)
         im.save(dst, "WEBP", quality=q, method=6)
-        if os.path.getsize(dst) <= 80 * 1024: break
+        if os.path.getsize(dst) <= 80000: break
 def one(p, rx, new):
     s = rd(p); t, n = re.subn(rx, lambda m: new, s, count=1); assert n == 1, (p, rx); wr(p, t)
 
