@@ -3,7 +3,7 @@
 when every sentence is spoken (exact: every sentence is recorded on its own and placed on the time line).
 
   /opt/tts/bin/python voice_tracks.py SCRIPTS.json OUT_DIR [--only BOOK__TRACK,…] [--part k/n]
-SCRIPTS.json   {"<BOOK>": {"<track>": [[voice, text], …]}}     voice F1–F5 / M1–M5 (Supertonic 3), text "~5" = 5 s silence
+SCRIPTS.json   {"<BOOK>": {"<track>": [[voice, text], …]}}     voice F1–F5 / M1–M5 (Supertonic 3), text "~5" = 5 s silence; voice "#" = shown, not spoken; "en:F1" = another language
 OUT_DIR        <BOOK>__<track>.mp3 and <BOOK>__<track>.json {"c": [[start, end, sentence], …], "p": 1, "o": 1}
 The texts belong to the publishers: scripts and recordings never go into git (like all of kursbuch/).
 Needs: supertonic, num2words, ffmpeg.
@@ -23,6 +23,16 @@ def ordinal(n, before):
     b = before.lower().split()
     nom = b and (b[-1] in ("das", "die", "heute", "ist") or b[-1] == "der" and not (len(b) > 1 and b[-2] in ("in", "an", "auf", "aus", "von", "mit", "nach", "zu", "seit", "bei")))
     return re.sub(r"e[rsn]?$", "", w) + ("e" if nom else "en")
+
+
+ART = "am im vom zum zur beim den dem der die das des ab jeden jeder jedes seinen ihren meinen unser mein ihr heute".split()
+ORDN = "|".join(MON) + "|Stock|Etage|Platz|Klasse|Obergeschoss|OG|Mal|Lektion|Jahrhundert|Jahrestag|Geburtstag"
+
+
+def is_ord(before, after):
+    """'der 2. Stock', 'am 5. Mai' are ordinals; 'Nummer 2. Was …', 'Gleis 4. Bitte …' end a sentence"""
+    b = re.findall(r"\w+", before.lower())
+    return bool(re.match(r"(?:%s)\b" % ORDN, after) or b and b[-1] in ART and re.match(r"\w", after) or re.match(r"(?:bis|und|oder) (?:zum )?\d{1,2}\. ", after))
 
 
 def say(t):
@@ -45,9 +55,11 @@ def say(t):
     t = re.sub(r"\b(\d{1,2}) Uhr\b", lambda m: ("ein" if m[1].lstrip("0") == "1" else n2(m[1])) + " Uhr", t)
     # dates
     t = re.sub(r"\b(\d{1,2})\.(\d{1,2})\.(?:(\d{4})\b)?", lambda m: ordinal(m[1], t[:m.start()]) + " " + (MON[int(m[2]) - 1] if 0 < int(m[2]) < 13 else n2(m[2])) + (" " + year(m[3]) if m[3] else "") if 0 < int(m[2]) < 13 else m[0], t)
-    t = re.sub(r"\b(\d{1,3})\. (?=[A-ZÄÖÜ]|bis\b|und\b|oder\b|bayer|deutsch|groß)", lambda m: ordinal(m[1], t[:m.start()]) + " ", t)
+    t = re.sub(r"\b(\d{1,3})\. (?=\w)", lambda m: ordinal(m[1], t[:m.start()]) + " " if is_ord(t[:m.start()], t[m.end():]) else m[0], t)
+    t = re.sub(r"\b([A-Z])(\d{1,3})\b", r"\1 \2", t); t = re.sub(r"\b1 (?=Meter|Kilo)", "ein ", t); t = re.sub(r"\bCDs\b", "Ze-Dehs", t)
     # phone numbers (blocks with a leading zero, slashes, or long groups)
     t = re.sub(r"(?<![\d,.])0\d[\d /\-–]{3,}\d", lambda m: digits(m[0]), t)
+    t = re.sub(r"\b\d{2}(?: \d{2}){1,3} \d{2,3}\b", lambda m: " ".join(n2(x) if len(x) == 2 else digits(x) for x in m[0].split()), t)
     t = re.sub(r"(?<=nummer )\d[\d ]{3,}\d|(?<=unter )\d[\d /\-]{4,}\d|\b\d{3} \d{2,4}\b(?! (?:Franken|Euro|Menschen|Besucher|Personen|Meter|Kilometer|Einwohner|000))(?<!\d 000)", lambda m: digits(m[0]) if not re.search(r" 000", m[0]) else m[0], t)
     # money and decimals
     t = re.sub(r"\b(\d+),(\d{2}) ?Euro", lambda m: ("ein" if m[1] == "1" else n2(m[1])) + " Euro" + (" " + n2(m[2]) if int(m[2]) else ""), t)
@@ -74,15 +86,17 @@ def year(y):
     return n2(y // 100) + "hundert" + (n2(y % 100) if y % 100 else "") if 1100 <= y < 2000 else n2(y)
 
 
-NOEND = re.compile(r"(?:\b\d{1,2}|\b[A-Za-z]|\b(?:Dr|Nr|Str|str|St|usw|bzw|ca|Tel|inkl|zzgl|Mio|www))\.$")
+NOEND = re.compile(r"(?:\b[A-Za-z]|\b(?:Dr|Nr|Str|str|St|usw|bzw|ca|Tel|inkl|zzgl|Mio|www))\.$")
 
 
 def sentences(t):
     """sentences as the learner sees them; very short ones stay with their neighbour"""
     out, cur = [], ""
-    for w in t.split():
+    W = t.split()
+    for i, w in enumerate(W):
+        num = re.fullmatch(r"\d{1,2}\.", w) and (not cur or is_ord(cur, " ".join(W[i + 1:i + 4])))
         cur += (" " if cur else "") + w
-        if re.search(r"[.!?…:]+[\"“”»)]*$", w) and not (NOEND.search(cur) and not re.search(r"[!?…]$", cur)): out.append(cur); cur = ""
+        if re.search(r"[.!?…:]+[\"“”»)]*$", w) and not num and not (NOEND.search(cur) and not re.search(r"[!?…]$", cur)): out.append(cur); cur = ""
     if cur: out.append(cur)
     r = []
     for s in out:
@@ -99,7 +113,7 @@ def sentences(t):
 
 
 def build(tts, styles, turns, mp3):
-    A, C, t = [], [], 0.0
+    A, C, t, memo = [], [], 0.0, {}
     def quiet(s):
         nonlocal t
         A.append(np.zeros(int(s * SR), np.float32)); t += int(s * SR) / SR
@@ -107,12 +121,16 @@ def build(tts, styles, turns, mp3):
     for v, text in turns:
         m = re.fullmatch(r"~([\d.]+)", text.strip())
         if m: quiet(float(m[1])); continue
+        if v == "#": C.append([round(t, 2), round(t + 1.2, 2), text]); quiet(1.2); continue      # a line to read, not spoken
         if last is not None: quiet(0.55 if v != last else 0.4)
         for i, s in enumerate(sentences(text)):
             sp = say(s)
             if not re.search(r"\w", sp): quiet(1.2); continue
             if not re.search(r"[.!?,]$", sp): sp += "."
-            w, _ = tts.synthesize(sp, styles[v], lang="de", speed=1.0, total_steps=STEPS)
+            lang, vo = v.split(":") if ":" in v else ("de", v)
+            if lang != "de": sp = s
+            if (v, sp) not in memo: memo[v, sp] = tts.synthesize(sp, styles[vo], lang=lang, speed=1.0, total_steps=STEPS)[0]
+            w = memo[v, sp]                              # a text heard twice (as in the exam) is the same recording
             w = np.asarray(w, np.float32).squeeze(); e = np.abs(w); k = np.where(e > max(0.012, e.max() * 0.02))[0]
             if len(k): w = w[max(0, k[0] - int(.03 * SR)):k[-1] + int(.09 * SR)]
             w = w * (0.12 / max(1e-4, float(np.sqrt((w ** 2).mean())))); p = np.abs(w).max(); w = w * min(1, .92 / p)
@@ -131,6 +149,7 @@ if __name__ == "__main__":
     only = set(sys.argv[sys.argv.index("--only") + 1].split(",")) if "--only" in sys.argv else None
     k, n = map(int, sys.argv[sys.argv.index("--part") + 1].split("/")) if "--part" in sys.argv else (0, 1)
     todo = [(b, tr) for b in S for tr in S[b]][k::n]
+    if "--rev" in sys.argv: todo.reverse()                # a second worker comes from the other end
     tts = supertonic.TTS(model="supertonic-3", intra_op_num_threads=int(os.environ.get("TTS_THREADS", "2")))
     styles = {v: tts.get_voice_style(v) for v in tts.voice_style_names}
     for b, tr in todo:
