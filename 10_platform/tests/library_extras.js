@@ -51,7 +51,9 @@ let pass = 0, fail = 0; const ok = (n, c, x = '') => { c ? pass++ : fail++; cons
     await p.waitForFunction(() => document.querySelector('.kb-lib .kb-pw img').complete);
     const tok = 'w' + Date.now().toString(36), vh = (p.viewportSize() || {}).height || 800;
     const top = Math.max(box.y, 0) + 40, bot = Math.min(box.y + box.h, vh) - 40;
-    await p.mouse.click(box.x + box.w * 0.4, top + Math.random() * Math.max(10, bot - top));
+    // fields of earlier runs (same licence) and the page's play buttons are in the way: take a free height
+    const y = await p.evaluate(([x, a, b]) => { for (let i = 0; i < 60; i++) { const y = a + Math.random() * Math.max(10, b - a), e = document.elementFromPoint(x, y); if (e && e.closest('.kb-pw') && !e.closest('input,textarea,button,.kb-wf')) return y; } return a; }, [box.x + box.w * 0.4, top, bot]);
+    await p.mouse.click(box.x + box.w * 0.4, y);
     await p.keyboard.type(tok);
     const pos1 = await p.$$eval('.kb-lib .kb-wf', (F, tk) => { const f = F.find((x) => x.value === tk); return f ? [f.style.left, f.style.top] : []; }, tok);
     ok(tag + ': write mode puts a field where the page was tapped', !!pos1[0] && Math.abs(parseFloat(pos1[0]) - 40) < 2, pos1.join(' '));
