@@ -40,7 +40,7 @@ main { max-width: 1400px; margin: 0 auto; padding: 14px; }
 .kb-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px; overflow-wrap: anywhere; }
 .kb-line span { min-width: 0; }
 .kb-say { border: 0; background: none; cursor: pointer; opacity: .35; padding: 0 2px; font-size: .85rem; }
-.kb-line:hover .kb-say, .kb-say:focus { opacity: 1; }
+.kb-line:hover .kb-say, .kb-say:focus { opacity: 1; } @media (hover: none), (max-width: 600px) { .kb-say { opacity: .85; font-size: 1.05rem; min-width: 40px; min-height: 36px; padding: 0; } }
 .kb-in { font: inherit; border: 0; border-bottom: 2px solid var(--kb-acc); background: #f1faf9; padding: 0 4px; min-width: 6ch; max-width: 100%; border-radius: 3px 3px 0 0; }
 .kb-in:focus { outline: 2px solid var(--kb-acc); outline-offset: 1px; }
 .kb-notes { margin-top: 8px; }
