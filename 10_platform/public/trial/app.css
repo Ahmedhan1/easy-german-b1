@@ -1,3 +1,4 @@
+:root{color-scheme:only light}
 @font-face { font-family: "Bowlby One SC"; src: url("fonts/BowlbyOneSC-Regular.ttf"); font-display: swap; }
 @font-face { font-family: "Oswald"; font-weight: 700; src: url("fonts/Oswald-Bold.ttf"); font-display: swap; }
 @font-face { font-family: "Source Sans 3"; font-weight: 400; src: url("fonts/SourceSans3-Regular.ttf"); font-display: swap; }
@@ -9,7 +10,7 @@
   --der: #1D5FA8; --die: #B3261E; --das: #2E7D32; --ok: #2E7D32; --bad: #B3261E; --warn: #8A5A00;
   --f-display: "Bowlby One SC", Impact, sans-serif; --f-head: "Oswald", "Arial Narrow", sans-serif; --f-body: "Source Sans 3", system-ui, sans-serif;
 }
-@media (prefers-color-scheme: dark) {
+@media not all {
   :root { --ink: #EDEDED; --soft: #CFCFCF; --grey: #A6A6A6; --rule: #2E3A2C; --bg: #0F140E; --panel: #161D15; --off: #1B231A; --tint: #1E2B1C; --tint2: #182217; --green: #7DBA6F; --green-mid: #8FC283; --green-light: #3F5C3A; }
 }
 * { box-sizing: border-box; }
@@ -77,7 +78,7 @@ main { padding: 0 0 60px; min-width: 0; }
 .seg.on { background: var(--tint); box-shadow: inset 4px 0 0 var(--green); }
 .seg .ts { font: 700 12px var(--f-head); color: var(--green); background: var(--tint); border-radius: 4px; padding: 2px 4px; height: fit-content; text-align: center; border: 0; cursor: pointer; }
 .seg .sp { font: 700 12px var(--f-body); text-transform: uppercase; color: var(--green-dark); letter-spacing: .05em; display: block; }
-@media (prefers-color-scheme: dark) { .seg .sp { color: var(--green); } }
+@media not all { .seg .sp { color: var(--green); } }
 .seg.kw { background: var(--tint); font: 700 18px var(--f-head); color: var(--green); }
 .seg mark { background: linear-gradient(transparent 55%, rgba(125,186,111,.45) 55%); color: inherit; font-weight: 600; }
 .flag { font-size: 11px; background: #FFF1D6; color: #7A4F00; padding: 1px 5px; border-radius: 3px; margin-left: 4px; }

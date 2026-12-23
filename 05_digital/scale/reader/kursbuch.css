@@ -1,5 +1,5 @@
 /* dabei Deutsch – Kursbuch (course book pages: original image + electronic layer) */
-:root { --kb-ink: #1d2433; --kb-mut: #5b6475; --kb-line: #e3e7ef; --kb-acc: #0f8f8a; --kb-bg: #f6f8fb; --kb-ok: #1f9d55; }
+:root { color-scheme: only light; --kb-ink: #1d2433; --kb-mut: #5b6475; --kb-line: #e3e7ef; --kb-acc: #0f8f8a; --kb-bg: #f6f8fb; --kb-ok: #1f9d55; }
 * { box-sizing: border-box; }
 body { margin: 0; font: 16px/1.55 "Source Sans 3", "Segoe UI", system-ui, sans-serif; color: var(--kb-ink); background: var(--kb-bg); }
 .kb-load { padding: 40px 20px; text-align: center; color: var(--kb-mut); }
