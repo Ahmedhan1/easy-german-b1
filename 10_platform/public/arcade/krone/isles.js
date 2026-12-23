@@ -28,25 +28,25 @@ export const journeys=[
  ["Lege einen Garten neben einem Haus an.","ازرع بستانًا ملاصقًا لمنزل.","Plant a garden beside a house.",2,1,true],
  ["Flieg zuerst nach Westen, dann nach Norden und zuletzt nach Osten.","حلّق للغرب ثم الشمال ثم الشرق.","Fly west, north, then east."],
  ["Baue eine Mühle neben dem Garten.","ابنِ طاحونة بجوار البستان.","Put a mill beside the garden.",3,2,true],
- ["Verbinde die Mühle und den Markt mit einer Straße.","وصّل الطاحونة بالسوق بطريق.","Connect the mill to a market by road.",3,5],
+ ["Verbinde die Mühle und den Markt mit einer Straße.","صِل الطاحونة بالسوق بطريق.","Connect the mill to a market by road.",3,5],
  ["Lande an der Küste aus Asche.","اهبط على ساحل الرماد.","Land on Ash Coast."],
  ["Errichte zwei Türme.","شيّد برجين.","Raise two towers.",4,2],
  ["Baue einen Leuchtturm neben einem Turm.","ابنِ منارة بجوار برج.","Place a beacon beside a tower.",8,4,true],
  ["Flieg nach Osten, dann nach Westen und schließlich nach Norden.","حلّق للشرق ثم الغرب ثم الشمال.","Fly east, west, then north."],
  ["Baue einen Markt neben einem Haus.","ابنِ سوقًا بجوار منزل.","Build a market beside a house.",5,1,true],
- ["Verbinde den Turm und den Markt mit einer Straße.","وصّل البرج بالسوق بطريق.","Link a tower and the market by road.",4,5],
+ ["Verbinde den Turm und den Markt mit einer Straße.","صِل البرج بالسوق بطريق.","Link a tower and the market by road.",4,5],
  ["Lande auf der Kristallinsel.","اهبط على جزيرة البلّور.","Land on Crystal Island."],
  ["Baue drei Brunnen.","ابنِ ثلاث نوافير.","Build three fountains.",6,3],
  ["Baue einen Turm neben einem Brunnen.","ابنِ برجًا بجانب نافورة.","Build a tower next to a fountain.",4,6,true],
  ["Flieg nach Norden, nach Osten und dann nach Westen.","حلّق للشمال ثم الشرق ثم الغرب.","Fly north, east, then west."],
  ["Baue ein Haus neben dem Leuchtturm.","ابنِ منزلًا ملاصقًا للمنارة.","Place a house beside a beacon.",1,8,true],
- ["Verbinde den Brunnen und das Haus mit einer Straße.","وصّل النافورة بالمنزل بطريق.","Connect a fountain and a house by road.",6,1],
+ ["Verbinde den Brunnen und das Haus mit einer Straße.","صِل النافورة بالمنزل بطريق.","Connect a fountain and a house by road.",6,1],
  ["Lande auf der Insel der Händler.","اهبط على جزيرة التجّار.","Land on the traders’ island."],
  ["Baue zwei Märkte.","ابنِ سوقين.","Build two markets.",5,2],
  ["Baue einen Brunnen neben einem Markt.","ابنِ نافورة بجانب سوق.","Build a fountain beside a market.",6,5,true],
  ["Flieg nach Westen, nach Osten und zuletzt nach Norden.","حلّق للغرب ثم الشرق ثم الشمال.","Fly west, east, then north."],
  ["Lege einen Garten neben dem Leuchtturm an.","ازرع بستانًا بجوار منارة.","Plant a garden by the beacon.",2,8,true],
- ["Verbinde den Markt und den Leuchtturm mit einer Straße.","وصّل السوق بالمنارة بطريق.","Connect a market to the beacon by road.",5,8]
+ ["Verbinde den Markt und den Leuchtturm mit einer Straße.","صِل السوق بالمنارة بطريق.","Connect a market to the beacon by road.",5,8]
 ];
 function neighbours(i){
  return [i-7,i+7,...(i%7?[i-1]:[]),...(i%7<6?[i+1]:[])].filter(j=>j>=0&&j<49);

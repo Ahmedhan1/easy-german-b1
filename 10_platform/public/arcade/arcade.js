@@ -18,7 +18,7 @@
   const day = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
   // game feel (fx.js): bursts, pops, shake and glow on the moments that matter (visual only)
   const FX = (t, el, o) => { if (window.AFX) AFX.feedback(t, el, o); };
-  const toast = (m, err) => { const t = document.createElement("div"); t.className = "toast" + (err ? " err" : ""); t.setAttribute("role", "status"); t.textContent = m; document.body.append(t); if (window.DDToastPlace) window.DDToastPlace(t); setTimeout(() => t.remove(), 2400); };
+  const toast = (m, err) => { const t = document.createElement("div"); t.className = "toast" + (err ? " err" : ""); t.setAttribute("role", "status"); t.textContent = m; document.body.append(t); const put = () => { if (window.DDToastPlace) window.DDToastPlace(t); }; put(); const again = setInterval(() => (t.isConnected ? put() : clearInterval(again)), 200); setTimeout(() => t.remove(), 2400); };
   async function api(p, b) {
     let r; try { r = await fetch(p, b ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(b) } : { cache: "no-store" }); } catch { throw new Error(T.net); }
     if (r.status === 401) { location.replace("/account/?next=/arcade/"); throw new Error("401"); }
@@ -43,7 +43,8 @@
     const action = [
         card("/arcade/krone/", "/arcade/art/krone.webp", "Drachenreich", { ar: "عالم مفتوح: ابنِ مملكتك، وحلّق على تنينك، ونفّذ المهام بالألمانية.", en: "An open world: build your realm, fly your dragon and follow orders in German.", de: "Offene Welt: Baue dein Reich, flieg auf deinem Drachen und erfülle Aufträge auf Deutsch." }, { ar: "70 جملة مسموعة", en: "70 spoken lines", de: "70 gesprochene Sätze" }),
         card("/arcade/drache/", "/arcade/art/drache.webp", "Drachenflug", { ar: "18 مهمة طيران: اسمع النداء واختر البوابة الصحيحة قبل العاصفة.", en: "18 flight missions: hear the call and pick the right gate before the storm.", de: "18 Flugmissionen: Hör den Ruf und wähle das richtige Tor vor dem Sturm." }, { ar: "الاستماع والقواعد", en: "Listening and grammar", de: "Hören und Grammatik" }),
-        card("/arcade/kurier/", "/arcade/art/kurier.webp", "Kiez-Kurier", { ar: "قُد الدراجة في شوارع برلين ووصّل كل طرد إلى باب der أو die أو das.", en: "Ride through Berlin and deliver every parcel to the der, die or das door.", de: "Fahr durch Berlin und bring jedes Paket zur Tür der, die oder das." }, { ar: "6 أحياء · 72 كلمة", en: "6 districts · 72 words", de: "6 Viertel · 72 Wörter" })].join("");
+        card("/arcade/kurier/", "/arcade/art/kurier.webp", "Kiez-Kurier", { ar: "قُد الدراجة في شوارع برلين وأوصل كل طرد إلى باب der أو die أو das.", en: "Ride through Berlin and deliver every parcel to the der, die or das door.", de: "Fahr durch Berlin und bring jedes Paket zur Tür der, die oder das." }, { ar: "6 أحياء · 72 كلمة", en: "6 districts · 72 words", de: "6 Viertel · 72 Wörter" }),
+        card("/arcade/sternpost/", "/arcade/sternpost/sky.webp", "Sternpost", { ar: "قُد المنطاد بين النجوم، واختر الكلمة التي تكمل الجملة الألمانية.", en: "Steer the airship through the stars and pick the word that completes the German sentence.", de: "Steuere das Luftschiff durch die Sterne und wähle das Wort, das den Satz ergänzt." }, { ar: "قواعد A1 إلى B2", en: "Grammar A1 to B2", de: "Grammatik A1 bis B2" })].join("");
     const runs = A.runs || [], hrs = (iso) => { const h = Math.max(0, Math.round((Date.parse(iso) - Date.now()) / 36e5)); return h + " h"; };
     let note = "";
     if (A.staff) note = `<div class="note"><h2>🛠 ${T.staff}</h2><p>${!A.flag.enabled ? T.stOff : A.flag.staff_only ? T.stStaff : T.stAll}</p></div>`;
@@ -181,7 +182,7 @@
     let advance = null;
     const keys = (e) => { if ((e.key === "Enter" || e.key === " ") && advance && !e.target.closest("button,input")) { e.preventDefault(); advance(); } };
     document.addEventListener("keydown", keys);
-    const NAMES = { you: { ar: "إنت", en: "You", de: "Du" } };
+    const NAMES = { you: { ar: "أنت", en: "You", de: "Du" } };
     // one line: caption + voice; resolves when the voice ends (or the player taps on)
     function say(id, opts = {}) {
       const Ln = C.lines[id], v = S.lv || "a", x = Ln[v], cast = C.cast[Ln.who], au = C.audio[`${id}:${v}`];

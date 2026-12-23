@@ -67,7 +67,7 @@ let fails = 0, passes = 0; const ok = (c, m) => { if (c) { passes++; console.log
     ok(/2/.test(await p.textContent('.gcount')), `${name}: 2 found`);
     // save & exit in the middle, reload, continue: same place, found things kept
     await p.click('#gexit'); await p.waitForSelector('.gep[data-e="s01e01"]', { timeout: 15000 });
-    ok(/Continue|كمّل|Weiter/.test(await p.textContent('.gep[data-e="s01e01"]')), `${name}: list offers Continue`);
+    ok(/Continue|أكمل|كمّل|Weiter/.test(await p.textContent('.gep[data-e="s01e01"]')), `${name}: list offers Continue`);
     await p.reload(); await p.click('[data-life]'); await p.click('.gep[data-e="s01e01"]');
     ok(await p.waitForSelector('.gspot[data-s="mail"].seen', { timeout: 20000 }).then(() => true).catch(() => false), `${name}: after reload: back in the hallway, mailbox still found`);
     await p.click('.gspot[data-s="door"]'); await p.waitForSelector('.ov.gins');
@@ -120,7 +120,7 @@ let fails = 0, passes = 0; const ok = (c, m) => { if (c) { passes++; console.log
     ok(meter === '4px', `${name}: HUD meter keeps its own 4 px component (${meter})`);
     for (const k of ['tasks', 'map']) { await p.click(`[data-p2="${k}"]`); await p.waitForSelector('.ov .gpanelbox'); await shot('12_' + k); await okBtn(k); await p.click('.ov [data-x]'); }
     for (const k of ['people', 'journal', 'wallet', 'settings']) { await p.click(`.ghud [data-p="${k}"]`); await p.waitForSelector('.ov .gpanelbox'); await shot('13_' + k); await okBtn(k); await p.click('.ov [data-x]'); }
-    ok(/fiktiv|fictional|وهمية/.test(await p.evaluate(() => document.body.innerText + document.querySelector('.ghud').innerHTML)), `${name}: money labelled fictional`);
+    ok(/fiktiv|fictional|وهمية|خيالية/.test(await p.evaluate(() => document.body.innerText + document.querySelector('.ghud').innerHTML)), `${name}: money labelled fictional`);
     await p.click('[data-fin]');
     ok(await p.waitForSelector('.gep.won[data-e="s01e01"]', { timeout: 20000 }).then(() => true).catch(() => false), `${name}: episode marked done`);
     await shot('14_done');

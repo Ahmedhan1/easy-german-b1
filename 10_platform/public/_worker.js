@@ -562,7 +562,9 @@ async function llm(env, cfg, system, turns, wantJson) {
         const cm = cfModel(cfg), max = 1800, cost = cfLlmCost(cm, system, turns, max);
         if (!(await cfReserve(env, cfg, cost))) { errors.push("cf: free neurons used up today"); continue; }
         const j = await env.AI.run(cm, { messages: [{ role: "system", content: system }, ...turns], max_tokens: max, temperature: 0.3, ...(wantJson ? { response_format: { type: "json_object" } } : {}) });
-        const txt = typeof j.response === "string" ? j.response : j.response ? JSON.stringify(j.response) : "";
+        // some models answer in the chat-completion form (choices), some with response, some with both
+        const alt = j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content;
+        const txt = typeof j.response === "string" ? j.response : j.response ? JSON.stringify(j.response) : typeof alt === "string" ? alt : "";
         const inTok = (j.usage && j.usage.prompt_tokens) || (system.length + turns.reduce((/** @type {number} */ n, /** @type {any} */ t) => n + String(t.content).length, 0)) / 3;
         await cfSettle(env, Math.ceil(cost), cm, inTok, (j.usage && j.usage.completion_tokens) || txt.length / 3 + 1);
         if (!txt) { errors.push("cf empty"); continue; }

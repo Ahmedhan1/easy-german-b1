@@ -53,7 +53,7 @@
   const day = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
   const uid = () => (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2) + Date.now()).replace(/[^\w-]/g, "");
   const money = (c) => (c / 100).toLocaleString(lang === "ar" ? "ar-EG-u-nu-latn" : lang === "de" ? "de-DE" : "en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " T";
-  const toast = (m, err) => { const t = document.createElement("div"); t.className = "toast" + (err ? " err" : ""); t.setAttribute("role", "status"); t.textContent = m; document.body.append(t); if (window.DDToastPlace) window.DDToastPlace(t); setTimeout(() => t.remove(), 2600); };
+  const toast = (m, err) => { const t = document.createElement("div"); t.className = "toast" + (err ? " err" : ""); t.setAttribute("role", "status"); t.textContent = m; document.body.append(t); const put = () => { if (window.DDToastPlace) window.DDToastPlace(t); }; put(); const again = setInterval(() => (t.isConnected ? put() : clearInterval(again)), 200); setTimeout(() => t.remove(), 2600); };
   async function api(p, b) {
     let r; try { r = await fetch(p, b ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(b) } : { cache: "no-store" }); } catch { const e = new Error(T.net); e.net = true; throw e; }
     if (r.status === 401) { location.replace("/account/?next=/arcade/"); throw new Error("401"); }

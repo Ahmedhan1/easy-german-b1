@@ -11,7 +11,7 @@ let pass = 0, fail = 0; const ok = (n, c, x = '') => { c ? pass++ : fail++; cons
     const shot = async (n) => { if (SH) { await p.waitForTimeout(350); await p.screenshot({ path: `${SH}/${name}_${n}.png` }); } }, seen = (s) => p.isVisible(s).catch(() => false), side = () => p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1);
     await p.goto(B + '/admin/'); await p.waitForSelector('#pw', { state: 'visible' }); await p.fill('#pw', 'local-test-pass-123'); await p.keyboard.press('Enter'); await p.waitForTimeout(1500);
     await p.evaluate(() => fetch('/api/admin/preview', { method: 'POST' })); await p.goto(B + '/arcade/'); await p.waitForSelector('[data-lod]');
-    ok(`${name}: hub: three stories and three action games`, (await p.$$('#gS .game')).length === 3 && (await p.$$('#gA .game')).length === 3 && (await p.isVisible('[data-life]')) && (await p.isVisible('[data-l60]'))); await shot('hub'); ok(`${name}: hub fits`, await side());
+    ok(`${name}: hub: three stories and four action games`, (await p.$$('#gS .game')).length === 3 && (await p.$$('#gA .game')).length === 4 && (await p.isVisible('[data-life]')) && (await p.isVisible('[data-l60]'))); await shot('hub'); ok(`${name}: hub fits`, await side());
     const ar = await p.innerText('#main'); ok(`${name}: hub in clear Arabic`, !/دلوقتي|عشان|بتاع|مفيش|النهارده/.test(ar));
     await p.click('[data-lod]'); await p.waitForSelector('.ltile'); await shot('map'); await p.click(`.ltile[data-s="${STAGE}"]`); await p.waitForSelector('.lstage');
     const did = { gap: 0, hear: 0, torch: 0, swipe: 0, die: 0 }, t0 = Date.now(); let asked = 0;

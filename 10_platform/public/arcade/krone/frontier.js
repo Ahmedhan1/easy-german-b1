@@ -2,11 +2,11 @@ export const ports=[[-158,0],[158,0],[0,-174],[-89,0]];
 export const channel=z=>89+11*Math.sin(z*.04);
 export const orders=[
  ["Hol Holz im Westen.","اجمع الخشب من بوابة الغرب.","Gather timber at the western gate.",1,d=>d.visits.includes(1)],
- ["Baue einen Bauernhof.","ابنِ مزرعة عشان نأكل النازحين.","Build a farm to feed the refugees.",-1,d=>d.lots.some(b=>b?.[0]===0)],
- ["Verkaufe drei Säcke Getreide.","بيع ٣ شكاير حبوب عشان نجهّز القافلة.","Sell three sacks of grain to fund our caravan.",-2,d=>d.sold],
+ ["Baue einen Bauernhof.","ابنِ مزرعة لإطعام النازحين.","Build a farm to feed the refugees.",-1,d=>d.lots.some(b=>b?.[0]===0)],
+ ["Verkaufe drei Säcke Getreide.","بِع ٣ أكياس حبوب لتجهيز القافلة.","Sell three sacks of grain to fund our caravan.",-2,d=>d.sold],
  ["Baue einen Hafen am Fluss.","ابنِ مرفأ عند الجسر الغربي.","Build a harbour on the western bridge.",11,d=>d.levels[3]],
  ["Befreie den Wald von den Räubern.","حرر الغابة من قطّاع الطريق.","Free the forest from bandits.",8,d=>d.free[0]],
- ["Baue das Dorf wieder auf.","أعد بناء القرية عشان تلاقي بيضة تنين الغابة.","Rebuild the village to find the forest egg.",8,d=>d.levels[0]],
+ ["Baue das Dorf wieder auf.","أعد بناء القرية لتجد بيضة تنين الغابة.","Rebuild the village to find the forest egg.",8,d=>d.levels[0]],
  ["Reite auf dem grünen Drachen.","اركب التنين الأخضر.","Ride the green dragon.",-2,d=>d.breed===1],
  ["Verteidige deine Burg.","احمِ قلعتك من الغزاة. ابنِ أبراجًا قبل الغارة.","Defend your keep. Build towers before calling a raid.",-3,d=>d.wave],
  ["Erobere die Festung im Osten.","استردّ حصن الشرق من حراس الرماد.","Take the eastern fort from the Ash Guard.",9,d=>d.free[1]],

@@ -53,7 +53,7 @@ let fails = 0, passes = 0; const ok = (c, m) => { if (c) { passes++; console.log
     await p.click('[data-k="board"]'); await p.waitForSelector('.board'); await shot('07_board'); await p.click('.ov [data-x]');
     // save & exit, then continue from the checkpoint
     await p.click('#exitB'); await p.waitForSelector('.stage', { state: 'detached', timeout: 15000 }); await p.waitForSelector('.games', { timeout: 15000 });
-    const resumeBtn = await p.textContent('[data-play="last60/c1"]'); ok(/Continue|كمّل/.test(resumeBtn), `${name}: hub offers Continue (${resumeBtn.trim()})`);
+    const resumeBtn = await p.textContent('[data-play="last60/c1"]'); ok(/Continue|أكمل|كمّل/.test(resumeBtn), `${name}: hub offers Continue (${resumeBtn.trim()})`);
     await p.click('[data-play="last60/c1"]'); await p.waitForSelector('#slv', { timeout: 15000 });
     ok(await p.isVisible('.clue.seen[data-k="notice"]'), `${name}: resumed with the clues already read`);
     await p.click('[data-k="vm"]'); await nx(); await nx(); await nx();   // m_voicemail, e_voicemail, m_first_listen

@@ -1,16 +1,16 @@
 // All progress here is local practice. It never changes account points.
 export function chronicle(t){
  const heroes=[
- ["Lina",t("رسولة القمم","Sky courier","Himmelsbotin"),t("فقدت أختي في عاصفة. لقيت علامتها على أول منارة. لو شغّلناها، ممكن تلاقي طريق البيت.","I lost my sister in a storm. Her mark is on the first beacon. Light it and she might find her way home.","Meine Schwester verschwand im Sturm. Ihr Zeichen ist am ersten Leuchtturm. Zeig ihr den Heimweg."),t("جذب الحلقات والبلورات من بعيد","Extended pickup range","Größere Reichweite")],
- ["Bruno",t("حدّاد الرماد","Ash smith","Ascheschmied"),t("صنعتُ الأقفال اللي حبست الرياح. ظننتها تحمي الميناء. الآن لازم أكسرها قبل ما تتجمد السفن.","I forged the locks that bound the wind to protect the port. Now I must break them before the ships freeze.","Ich schmiedete die Windsperren zum Schutz des Hafens. Nun muss ich sie brechen, bevor die Schiffe einfrieren."),t("نار أسرع وقلب إضافي","Fast fire and an extra heart","Schnellfeuer und ein Herz mehr")],
- ["Astra",t("حارسة المرصد","Star keeper","Sternwächterin"),t("التنين بيحرس آخر نجمة. الرسالة اللي سمعناها مش تهديد، دي أخت لينا بتطلب النجدة من داخل المرصد.","The dragon guards the last star. That call was no threat. Lina’s sister is trapped in the observatory.","Der Drache bewacht den letzten Stern. Das war keine Drohung. Linas Schwester ist in der Sternwarte gefangen."),t("درع أطول وإبطاء الزمن","Long shield and time dilation","Langer Schild und Zeitlupe")]
+ ["Lina",t("رسولة القمم","Sky courier","Himmelsbotin"),t("فقدتُ أختي في عاصفة. وجدتُ علامتها على أول منارة. إن أضأناها فقد تجد طريق البيت.","I lost my sister in a storm. Her mark is on the first beacon. Light it and she might find her way home.","Meine Schwester verschwand im Sturm. Ihr Zeichen ist am ersten Leuchtturm. Zeig ihr den Heimweg."),t("جذب الحلقات والبلورات من بعيد","Extended pickup range","Größere Reichweite")],
+ ["Bruno",t("حدّاد الرماد","Ash smith","Ascheschmied"),t("صنعتُ الأقفال التي حبست الرياح. ظننتها تحمي الميناء. الآن يجب أن أكسرها قبل أن تتجمد السفن.","I forged the locks that bound the wind to protect the port. Now I must break them before the ships freeze.","Ich schmiedete die Windsperren zum Schutz des Hafens. Nun muss ich sie brechen, bevor die Schiffe einfrieren."),t("نار أسرع وقلب إضافي","Fast fire and an extra heart","Schnellfeuer und ein Herz mehr")],
+ ["Astra",t("حارسة المرصد","Star keeper","Sternwächterin"),t("التنين يحرس آخر نجمة. الرسالة التي سمعناها ليست تهديدًا؛ إنها أخت لينا تطلب النجدة من داخل المرصد.","The dragon guards the last star. That call was no threat. Lina’s sister is trapped in the observatory.","Der Drache bewacht den letzten Stern. Das war keine Drohung. Linas Schwester ist in der Sternwarte gefangen."),t("درع أطول وإبطاء الزمن","Long shield and time dilation","Langer Schild und Zeitlupe")]
  ];
  const names=[
  ["ممر الصقور","Falkenpass","Falcon Pass"],["شفرة المرسى","Hafencode","Harbour code"],["فوانيس الضباب","Nebellaternen","Fog lanterns"],["سياج الشوك","Dornenwall","Thorn wall"],["منارة الريح","Windfeuer","Wind beacon"],["حرّاس القمم","Gipfelwache","Summit guard"],
  ["سباق الرماد","Ascherennen","Ash race"],["وعد الحدّاد","Schmiedeeid","Smith’s oath"],["سفن مفقودة","Verlorene Schiffe","Lost ships"],["قلب الأتون","Ofenherz","Furnace heart"],["قفل النحاس","Kupferschloss","Copper lock"],["آكل الجمر","Glutfresser","Ember eater"],
  ["مدار القمر","Mondbahn","Moon orbit"],["وصية النجوم","Sternenbrief","Star letter"],["نداء بعيد","Fernruf","Distant call"],["وابل الشهب","Meteorregen","Meteor rain"],["عين المرصد","Sternenauge","Observatory lens"],["آخر نجمة","Letzter Stern","The last star"]
  ].map(([a,d,e])=>t(a,e,d));
- const types=[t("سباق الحلقات","Ring race","Ringrennen"),t("فكّ الرموز","Decode","Entschlüsseln"),t("إنقاذ البلورات","Crystal rescue","Kristallrettung"),t("تدمير الألغام","Siege","Belagerung"),t("وصّل الشعاع","Beam puzzle","Lichtweg"),t("مواجهة الزعيم","Boss duel","Drachenkampf")];
+ const types=[t("سباق الحلقات","Ring race","Ringrennen"),t("فكّ الرموز","Decode","Entschlüsseln"),t("إنقاذ البلورات","Crystal rescue","Kristallrettung"),t("تدمير الألغام","Siege","Belagerung"),t("صِل الشعاع","Beam puzzle","Lichtweg"),t("مواجهة الزعيم","Boss duel","Drachenkampf")];
  const clues=[
  [["☀","☾","★"],"Der Mond kommt nach der Sonne. Der Stern ist der letzte.","القمر بعد الشمس والنجمة في الآخر.","The moon follows the sun. The star is last."],
  [["☾","✿","★","☀"],"Der Mond ist zuerst. Die Sonne kommt zuletzt. Vor dem Stern steht die Blume.","القمر أولًا والشمس أخيرًا. الزهرة قبل النجمة.","Moon first, sun last. Flower before star."],
@@ -18,17 +18,17 @@ export function chronicle(t){
  ];
  const relics=[t("درع الجبل · قلب إضافي","Mountain armour · +1 HP","Bergpanzer · +1 Herz"),t("نبض الطاقة · شحنة بعد كل موجة","Recharge each wave","Energie je Welle"),t("جناح الزمن · تجدد أسرع","Faster focus recovery","Schnellerer Fokus")];
  const vows=[
-  [t("لينا: المنارة مطفأة وفيه سفينة بتغرق. نستخدم آخر شعلة في إيه؟","Lina: A ship is sinking below the dark beacon. Where should our last flare go?","Lina: Unter dem dunklen Turm sinkt ein Schiff. Wohin mit der letzten Leuchtrakete?"),
+  [t("لينا: المنارة مطفأة وهناك سفينة تغرق. فيمَ نستخدم آخر شعلة؟","Lina: A ship is sinking below the dark beacon. Where should our last flare go?","Lina: Unter dem dunklen Turm sinkt ein Schiff. Wohin mit der letzten Leuchtrakete?"),
    t("أنقذ الطاقم · قلبان إضافيان","Rescue crew · two hearts","Crew retten · zwei Herzen"),
    t("نوّر المنارة · وقت أطول عند البوابات","Light beacon · more gate time","Turm beleuchten · mehr Zeit am Tor"),
    t("الطاقم الناجي بيدوّر على أخت لينا.","The rescued crew is searching for Lina’s sister.","Die Crew sucht Linas Schwester."),
    t("ضوء المنارة كشف طريقًا سريًا.","The beacon revealed a hidden passage.","Das Licht zeigte einen Geheimgang.")],
-  [t("برونو: فاضل عندي سبيكة واحدة. أصنع درع للقرية ولا أقوّي لهب التنين؟","Bruno: One ingot left. Protect the village or strengthen the dragon’s flame?","Bruno: Noch ein Barren. Das Dorf schützen oder das Drachenfeuer verstärken?"),
+  [t("برونو: بقيت عندي سبيكة واحدة. أأصنع درعًا للقرية أم أقوّي لهب التنين؟","Bruno: One ingot left. Protect the village or strengthen the dragon’s flame?","Bruno: Noch ein Barren. Das Dorf schützen oder das Drachenfeuer verstärken?"),
    t("احمِ القرية · درع تلقائي لكل موجة","Guard village · automatic wave shield","Dorf schützen · Schild je Welle"),
    t("قوّي اللهب · النار بلا تكلفة طاقة","Forge embers · fire costs no energy","Glut schmieden · Feuer ohne Energie") ,
    t("أهل القرية بنوا جسرًا للمرصد.","The villagers built a bridge to the observatory.","Das Dorf baute eine Brücke zur Sternwarte."),
    t("برونو صهر أقفال المرصد.","Bruno melted the observatory locks.","Bruno schmolz die Schlösser der Sternwarte.")],
-  [t("أسترا: لو فكّينا اللعنة ننقذ الحارس. لو كسرنا البلورة نحرّر أخت لينا أسرع. قرّر.","Astra: We can lift the curse to save the guardian, or break the crystal to reach Lina’s sister sooner.","Astra: Brechen wir den Fluch und retten den Wächter oder zerschlagen wir den Kristall, um schneller zu Lina zurückzukehren?"),
+  [t("أسترا: إن فككنا اللعنة أنقذنا الحارس، وإن كسرنا البلورة حررنا أخت لينا أسرع. قرّر.","Astra: We can lift the curse to save the guardian, or break the crystal to reach Lina’s sister sooner.","Astra: Brechen wir den Fluch und retten den Wächter oder zerschlagen wir den Kristall, um schneller zu Lina zurückzukehren?"),
    t("فك اللعنة · أربع بوابات وقلب إضافي","Lift curse · four gates, one extra heart","Fluch lösen · vier Tore, ein Herz mehr"),
    t("اكسر البلورة · ثلاث بوابات أسرع","Break crystal · three faster gates","Kristall brechen · drei schnellere Tore"),
    t("رجعت أخت لينا على ظهر الحارس بعد ما تحرر من اللعنة.","Lina’s sister rode home on the freed guardian.","Linas Schwester flog auf dem befreiten Wächter heim."),

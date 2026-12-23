@@ -57,7 +57,7 @@ function mix(a){
 function panel(html){
  held.clear();ui.className="front";labels.hidden=true;notify("");ui.innerHTML=html;ui.scrollTop=0;
 }
-const help=t("اسحب للتوجيه أو استخدم الأسهم. مرّ بالحلقات الذهبية واشحن الدرع من البلورات. اختار البوابة اللي بتنقل معنى النداء الألماني.","Drag or steer with the arrows. Fly through rings and collect crystals to charge your shield. Choose the gate that matches the German call.","Ziehe oder nutze die Pfeile. Fliege durch Ringe und lade deinen Schild mit Kristallen. Wähle das passende Tor.");
+const help=t("اسحب للتوجيه أو استخدم الأسهم. مرّ بالحلقات الذهبية واشحن الدرع من البلورات. اختر البوابة التي تحمل معنى النداء الألماني.","Drag or steer with the arrows. Fly through rings and collect crystals to charge your shield. Choose the gate that matches the German call.","Ziehe oder nutze die Pfeile. Fliege durch Ringe und lade deinen Schild mit Kristallen. Wähle das passende Tor.");
 const {heroes,names,types,clues,relics,vows}=chronicle(t);
 const progressKey="dd.drache.chronicle.v1";
 let stars=Array(18).fill(0),chosen=0,stage=-1,chapter=0,kind=-1,focus=0,cool=0,waves=0,goal=0,bonus=0;
@@ -219,7 +219,7 @@ function menu(){
  mode="menu";state.menu=true;state.objects=[];state.guard=state.beam=0;scene.zone(0);labels.replaceChildren();
  panel(`<section class="hero"><small>✦ DABEI ARCADE　 /　 3D</small>
  <h1 dir="ltr">Drachen<span>flug</span></h1>
- <p>${t("تلات ممالك، تنين واحد. اتبع النداءات الألمانية واكسر سيطرة تنين العاصفة.","Three realms. One dragon. Follow the German calls and break the storm dragon’s hold.","Drei Reiche. Ein Drache. Folge den Rufen und besiege den Sturmdrachen.")}</p>
+ <p>${t("ثلاث ممالك، تنين واحد. اتبع النداءات الألمانية واكسر سيطرة تنين العاصفة.","Three realms. One dragon. Follow the German calls and break the storm dragon’s hold.","Drei Reiche. Ein Drache. Folge den Rufen und besiege den Sturmdrachen.")}</p>
  <small>★ ${high}　·　${t("أفضل رحلة","Best flight","Bester Flug")}</small>
  <div class="row">${btn("map",mapLabel+" · 18","gold")}${btn("play",t("طيران سريع","Quick flight","Schnellflug"))}${btn("daily",t("تحدي اليوم","Daily run","Tagesflug"))}</div>
  <div class="row"><a href="/arcade/">‹ Arcade</a></div></section>`);
@@ -227,7 +227,7 @@ function menu(){
 function briefing(isDaily){
  daily=isDaily;mode="brief";
  panel(`<section class="card"><small>01　/　03</small><h1>${zones[0]}</h1><p>${help}</p>
- <p>${t("اختار المسار باللمس أو 1، 2، 3. اختراق ٣ بوابات صح يفتح المنطقة التالية. احمِ نفسك بالدرع أو فجّر الألغام بالنار F.","Tap a gate or press 1, 2, 3. Clear three calls per realm. Shield with Space or destroy mines with F.","Tippe auf ein Tor oder drücke 1, 2, 3. Löse drei Aufgaben pro Reich. Schild: Leertaste. Feuer: F.")}</p>
+ <p>${t("اختر المسار باللمس أو 1، 2، 3. اختراق ٣ بوابات صحيحة يفتح المنطقة التالية. احمِ نفسك بالدرع أو فجّر الألغام بالنار F.","Tap a gate or press 1, 2, 3. Clear three calls per realm. Shield with Space or destroy mines with F.","Tippe auf ein Tor oder drücke 1, 2, 3. Löse drei Aufgaben pro Reich. Schild: Leertaste. Feuer: F.")}</p>
  ${btn("go",play,"gold")}${isDaily?"":btn("easy",t("سرعة هادئة","Easy pace","Langsam"))}
  ${btn("home",home)}</section>`);
 }
@@ -343,7 +343,7 @@ const upgrades=[
 function upgrade(){
  mode="upgrade";
  panel(`<section class="card"><small>✦ ${score}　 /　${zones[level+1]}</small>
- <h1>${t("اختار قوة","Choose your power","Wähle eine Kraft")}</h1>
+ <h1>${t("اختر قوة","Choose your power","Wähle eine Kraft")}</h1>
  ${upgrades.map(([a,b],i)=>perks.includes(i)?"":btn("perk"+i,`<b>${a}</b>${b}`,"pick")).join("")}</section>`);
 }
 function resolve(){
@@ -421,7 +421,7 @@ function update(dt){
 function pause(){
  if(mode!=="fly")return;
  mode="pause";hush();
- panel(`<section class="card"><h1>${zones[level]}</h1><p>${help}</p>${btn("resume",t("كمّل","Resume","Weiter"),"gold")}${btn("home",home)}</section>`);
+ panel(`<section class="card"><h1>${zones[level]}</h1><p>${help}</p>${btn("resume",t("أكمل","Resume","Weiter"),"gold")}${btn("home",home)}</section>`);
 }
 document.addEventListener("visibilitychange",()=>{if(document.hidden)pause();});
 window.onblur=()=>{held.clear();pause();};

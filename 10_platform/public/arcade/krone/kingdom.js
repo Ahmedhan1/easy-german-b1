@@ -42,7 +42,7 @@ const meaning=i=>t(words[i][1],words[i][2],words[i][0]);
 const stories=[
  ["Bring mir Holz und Stein.",t("هات خشب وحجر من بوابتي الغرب والشرق. هعلّم تنينك يطير أسرع.","Bring wood and stone from the west and east gates. I’ll teach your dragon to fly faster.","Sammle Holz und Stein im Westen und Osten. Dein Drache fliegt dann schneller.")],
  ["Wir brauchen Feuer und Wasser.",t("اجمع موارد بوابتي الشمال والجنوب. هضيف حارسًا للقلعة.","Gather supplies at the north and south gates. I’ll guard the castle.","Sammle Vorräte im Norden und Süden. Ich verteidige die Burg.")],
- ["Finde alle vier Tore.",t("اجمع موارد البوابات الأربعة. هفتح لك سفر سريع بينها.","Claim supplies at all four gates to unlock fast travel.","Hol an allen vier Toren Vorräte, um die Schnellreise freizuschalten.")]
+ ["Finde alle vier Tore.",t("اجمع موارد البوابات الأربع لتفتح السفر السريع بينها.","Claim supplies at all four gates to unlock fast travel.","Hol an allen vier Toren Vorräte, um die Schnellreise freizuschalten.")]
 ];
 const jobs=[[1,2],[3,4],[1,2,3,4]];
 const sites=[[0,-7,0],[-55,0,1],[55,0,2],[0,-66,3],[0,67,4],[-6,5,14],[7,11,15],[-4,27,16]];
@@ -117,14 +117,14 @@ const voyageIndex=words.length+orders.length+calls.length+cries.length;
 function atlas(){
  if(raid)return;
  show("atlas",`<div class="row">${back()}<strong>${isleTitle} · ${data.towns.reduce((a,b)=>a+b.stage,0)}/24</strong></div>
- <p>${t("اختار جزيرة. حلّق بنفسك أو استخدم الطيران المساعد. بعد أول هبوط هيفتح السفر الفوري والبناء الحر.","Fly yourself or use assisted flight. First landing unlocks instant travel and free building.","Fliege selbst oder mit Flugassistent. Nach der Landung kannst du frei bauen und schnellreisen.")}</p>
+ <p>${t("اختر جزيرة. حلّق بنفسك أو استخدم الطيران المساعد. بعد أول هبوط يُفتح السفر الفوري والبناء الحر.","Fly yourself or use assisted flight. First landing unlocks instant travel and free building.","Fliege selbst oder mit Flugassistent. Nach der Landung kannst du frei bauen und schnellreisen.")}</p>
  <div class="atlas">${data.towns.map((v,i)=>btn("island"+i,`<i style="background-position:${i%2*100}% ${i>1?100:0}%"></i>${islandNames[i]} · ${v.stage}/6`)).join("")}</div>
- <details><summary>${t("طرق التجارة","Trade routes","Handelswege")}</summary><p>${t("وصّل السوق والمنارة بنفس الطريق. كل ٣٠ ثانية هتكسب ذهب واحد، أو ٣ لكل جزيرة لو فتحت طريقين. وصل البستان للخشب والبرج للحجر والطاحونة للطعام.","Link a market and beacon to one road. Earn one gold per 30 seconds, or three per island with two or more routes. Add gardens for wood, towers for stone and mills for food.","Verbinde Markt und Leuchtturm mit einem Weg. Alle 30 Sekunden gibt es ein Gold, ab zwei Inseln je drei. Gärten liefern Holz, Türme Stein, Mühlen Nahrung.")}</p></details>
+ <details><summary>${t("طرق التجارة","Trade routes","Handelswege")}</summary><p>${t("صِل السوق بالمنارة بطريق. كل ٣٠ ثانية تكسب قطعة ذهب واحدة، أو ٣ لكل جزيرة إذا فتحت طريقين. صِل البستان للخشب والبرج للحجر والطاحونة للطعام.","Link a market and beacon to one road. Earn one gold per 30 seconds, or three per island with two or more routes. Add gardens for wood, towers for stone and mills for food.","Verbinde Markt und Leuchtturm mit einem Weg. Alle 30 Sekunden gibt es ein Gold, ab zwei Inseln je drei. Gärten liefern Holz, Türme Stein, Mühlen Nahrung.")}</p></details>
  <div class="row">${btn("home",t("القلعة","Keep","Burg"))}</div>`);
 }
 function shipping(i){
  const v=exportsOf(data.towns[i].tiles),count=data.towns.filter(d=>exportsOf(d.tiles).active).length;
- return v.active?`⚓ +${count>1?3:1} 🪙 · ${bag(v.goods)} / 30 s`:t("وصّل السوق بالمنارة بطريق لتصدير المنتجات.","Connect market and beacon by road for exports.","Verbinde Markt und Leuchtturm mit einem Weg für den Export.");
+ return v.active?`⚓ +${count>1?3:1} 🪙 · ${bag(v.goods)} / 30 s`:t("صِل السوق بالمنارة بطريق لتصدير المنتجات.","Connect market and beacon by road for exports.","Verbinde Markt und Leuchtturm mit einem Weg für den Export.");
 }
 function card(i){
  const v=data.towns[i],n=6*i+v.stage,line=journeys[n];
@@ -211,7 +211,7 @@ function checkRune(){
  const k=spires.findIndex(([dx,dz])=>Math.hypot(s.x-x-dx,s.z-z-dz)<7.5);
  if(k===r.last)return;
  if(!air()){r.last=-1;return}r.last=k;if(k<0)return;
- if(k===r.next)r.count++;else{r.count=0;toast(t("جرّب الترتيب تاني","Try the order again","Reihenfolge wiederholen"))}
+ if(k===r.next)r.count++;else{r.count=0;toast(t("حاول الترتيب مرة أخرى","Try the order again","Reihenfolge wiederholen"))}
  if(r.count===3){s.rune=null;finish(r.island);return}
  r.next=routes[r.island][r.count];
  if(r.hint)orientRune();
@@ -226,9 +226,9 @@ function show(mode,html,cls=""){
 }
 function intro(){
  show("intro",`<small dir="ltr">DABEI　/　DRACHENREICH　✦</small><h1>${t("مملكة التنانين","Dragon Realm","Drachenreich")}</h1>
- <p>${t("حراس الرماد قطعوا طريق النهر. افتح «العهد» واسمع نداء التنين بالألماني عشان توحّد الممالك.","The Ash Guard cut the river route. Open Saga and follow your dragon’s German calls to reunite the realms.","Die Aschewache blockiert den Fluss. Öffne die Saga und folge den Rufen deines Drachen, um die Reiche zu vereinen.")}</p>
+ <p>${t("قطع حراس الرماد طريق النهر. افتح «العهد» واسمع نداء التنين بالألمانية لتوحّد الممالك.","The Ash Guard cut the river route. Open Saga and follow your dragon’s German calls to reunite the realms.","Die Aschewache blockiert den Fluss. Öffne die Saga und folge den Rufen deines Drachen, um die Reiche zu vereinen.")}</p>
  <label>${t("اسم المملكة","Realm name","Name des Reichs")}<input maxlength="24" id="name" dir="auto" value="${esc(data.name||"Falkenstein")}"></label>
- <div class="row">${btn("enter",data.name?t("كمّل","Continue","Weiter"):t("ادخل العالم","Enter","Betreten"),true)}
+ <div class="row">${btn("enter",data.name?t("أكمل","Continue","Weiter"):t("ادخل العالم","Enter","Betreten"),true)}
  ${btn("help",t("التحكم","Controls","Steuerung"))}</div>
  <div class="row"><a href="/arcade/">Arcade</a><a href="/arcade/drache/?lang=${document.documentElement.lang}">Legends</a></div>`,"intro");
 }
@@ -236,7 +236,7 @@ function enter(){
  panel.hidden=true;hud.hidden=false;s.mode="play";s.orbit=0;s.pitch=0;keys.clear();s.bank=0;
  silence();scan();refresh();
 }
-const instructions=t("حرّك العصا أو استخدم W و S للتقدم والرجوع و A و D للّف. اسحب المشهد للنظر حولك. ↑ و ↓ أو Q و E للارتفاع والانخفاض. L هبوط، R نزول أو استدعاء أو ركوب، F هجوم. اضغط اسم المكان لاختيار وجهة. اضغط كلمة ألماني عشان تسمعها وتشوف مثال وتجمع موارد بعد الهبوط.","Drag the stick or use W/S to move and reverse. A/D to turn. Drag the view to look around. Q/E climb and descend, L land, R dismount, call or mount. F attacks. Choose a waypoint above. Open a German word to hear it, then collect supplies on landing.","Stick oder W/S zum Fliegen und Zurücksetzen, A/D zum Drehen. Ziehe die Ansicht, um dich umzusehen. Q/E Höhe, L landen, R absteigen, rufen oder aufsteigen. F Angriff. Wähle oben ein Ziel. Öffne ein Wort und sammle nach der Landung Vorräte.");
+const instructions=t("حرّك العصا أو استخدم W و S للتقدم والرجوع و A و D للّف. اسحب المشهد للنظر حولك. ↑ و ↓ أو Q و E للارتفاع والانخفاض. L هبوط، R نزول أو استدعاء أو ركوب، F هجوم. اضغط اسم المكان لاختيار وجهة. اضغط كلمة ألمانية لتسمعها وترى مثالًا وتجمع الموارد بعد الهبوط.","Drag the stick or use W/S to move and reverse. A/D to turn. Drag the view to look around. Q/E climb and descend, L land, R dismount, call or mount. F attacks. Choose a waypoint above. Open a German word to hear it, then collect supplies on landing.","Stick oder W/S zum Fliegen und Zurücksetzen, A/D zum Drehen. Ziehe die Ansicht, um dich umzusehen. Q/E Höhe, L landen, R absteigen, rufen oder aufsteigen. F Angriff. Wähle oben ein Ziel. Öffne ein Wort und sammle nach der Landung Vorräte.");
 function help(){
  show("pause",`<h2>${esc(data.name||"Drachenreich")}</h2><p>${instructions}</p><p>${t("الموارد بالترتيب: خشب، حجر، طعام. الإنتاج كل ٣٠ ثانية لعب.","Resources: wood, stone, food. Production every 30 seconds of play.","Holz, Stein, Nahrung. Produktion alle 30 Spielsekunden.")}</p>
  <div class="row">${btn(data.name?"back":"intro",t("رجوع","Back","Zurück"),true)}${btn("voice",voice?"♪ ON":"♪ OFF")}</div>
@@ -358,7 +358,7 @@ function skirmish(){
  if(retreat||!s.enemies.length){
    if(!retreat){data.free[siege]=true;data.gold+=12;earn([6,5,3])}
    signal=-1;boost=0;siege=-1;raid=false;s.enemies=[];
-   toast(retreat?t("انسحاب · تقدر تحاول تاني","Retreat · try again","Rückzug · versuch es erneut"):t("تحررت! افتح الكلمة للبناء","Free! Open the word to rebuild","Befreit! Wort zum Aufbau öffnen"));return;
+   toast(retreat?t("انسحاب · يمكنك المحاولة مرة أخرى","Retreat · try again","Rückzug · versuch es erneut"):t("تحررت! افتح الكلمة للبناء","Free! Open the word to rebuild","Befreit! Wort zum Aufbau öffnen"));return;
  }
  if(signal===1&&s.y>7){heed(1);sendCall(2)}
  if(signal===2&&!air())heed(2);
@@ -404,14 +404,14 @@ function action(a){
    }else{
      const spots=[0,2,-1,1].map(i=>({x:s.x+5.95*cos(s.heading+i*pi/2),z:s.z+5.95*sin(s.heading+i*pi/2)}));
      const spot=spots.find(u=>!s.blocks.some(b=>distance(u,b)<b.r)&&ground(u.x,u.z)>.5);
-     if(!spot)return toast(t("جرّب مكان أوسع","Find open ground","Mehr Platz nötig"));
+     if(!spot)return toast(t("جرّب مكانًا أوسع","Find open ground","Mehr Platz nötig"));
      s.dragon={x:s.x,y,z:s.z,heading:s.heading};s.mounted=false;
      Object.assign(s,spot,{y:ground(spot.x,spot.z)});
    }
    s.speed=0;
  }
  if(a==="land"&&s.mounted){
-   if(air()&&(y<.5||s.blocks.some(b=>distance(b,s)<b.r)))return toast(t("اختار أرض فاضية","Find open ground","Freie Fläche suchen"));
+   if(air()&&(y<.5||s.blocks.some(b=>distance(b,s)<b.r)))return toast(t("اختر أرضًا خالية","Find open ground","Freie Fläche suchen"));
    s.y=air()?y:y+8;s.speed=0;
  }
  if(a==="attack"&&cool<=0){
@@ -579,15 +579,15 @@ function relics(){
  const choices=[t("الريح · سرعة الطيران +٢٥٪","Wind · +25% flight","Wind · +25% Flugtempo"),
  t("الجمر · نار كل ٠٫٤٥ ثانية","Ember · fire every 0.45 s","Glut · Feuer alle 0,45 s"),
  t("التاج · ٣ ذهب كل ٣٠ ثانية","Crown · 3 gold per 30 s","Krone · 3 Gold je 30 s")];
- return `<h3>${t("اختار أثر واحد للمملكة","Equip one realm relic","Ein Reichsrelikt wählen")}</h3>
+ return `<h3>${t("اختر أثرًا واحدًا للمملكة","Equip one realm relic","Ein Reichsrelikt wählen")}</h3>
  <div class="grid">${choices.map((label,i)=>btn("relic"+(i+1),(data.relic===i+1?"✓ ":"")+label,data.relic===i+1)).join("")}</div>`;
 }
 function briefing(){
  if(raid)return;
  const kit=loadout(data);
  show("brief",`<small>DRACHENREICH　✦　VOLTAR</small><h1>${skyTitle}</h1>
- <p>${t("فولتار بيحاصر قوافل النهر. نفّذ اتجاهات الألماني بالترتيب قبل البرق. اضغط الجملة للترجمة. تقدر تعيد الحركة قبل انتهاء الوقت.","Voltar hunts the river caravans. Enter each German direction in order before lightning strikes. Tap the sentence for a hint. Re-enter to correct.","Voltar jagt die Flusskarawanen. Gib die Richtungen vor dem Blitz der Reihe nach ein. Tippe für Hilfe. Erneute Eingabe korrigiert.")}</p>
- <p>${t("بعد التفادي اختار نار أو علاج. ٣ مراوغات بتشحن ضربة ثلاثية. الحدّاد والأبراج بيزوّدوا الضرر والأسوار بتقوّي درعك.","After dodging, fire or heal. Three dodges charge triple damage. Forges and towers add damage. Walls add armour.","Nach dem Ausweichen feuern oder heilen. Dreimal ausweichen lädt den Dreifachschlag. Schmieden und Türme stärken Angriffe, Mauern den Schutz.")}</p>
+ <p>${t("فولتار يحاصر قوافل النهر. نفّذ الاتجاهات الألمانية بالترتيب قبل البرق. اضغط الجملة للترجمة. يمكنك إعادة الحركة قبل انتهاء الوقت.","Voltar hunts the river caravans. Enter each German direction in order before lightning strikes. Tap the sentence for a hint. Re-enter to correct.","Voltar jagt die Flusskarawanen. Gib die Richtungen vor dem Blitz der Reihe nach ein. Tippe für Hilfe. Erneute Eingabe korrigiert.")}</p>
+ <p>${t("بعد التفادي اختر النار أو العلاج. ٣ مراوغات تشحن ضربة ثلاثية. الحدّاد والأبراج يزيدان الضرر، والأسوار تقوّي درعك.","After dodging, fire or heal. Three dodges charge triple damage. Forges and towers add damage. Walls add armour.","Nach dem Ausweichen feuern oder heilen. Dreimal ausweichen lädt den Dreifachschlag. Schmieden und Türme stärken Angriffe, Mauern den Schutz.")}</p>
  <b dir="ltr">${dragons[data.breed][0]}　🛡 ${kit.armor}　⚔ ${kit.power}+${kit.support}　✚ ${kit.repair}</b>
  <div class="row">${btn("normal",t("ابدأ المواجهة","Challenge","Kampf"),true)}${btn("elite",t("النخبة","Elite","Elite")+(data.wins?"":" 🔒"),false,!data.wins)}</div>
  ${relics()}<div class="row">${back()}<span>♛ ${data.wins}　★ ${data.best}</span></div>`,"intro tempest");
@@ -613,14 +613,14 @@ function duelEvent(event){
    show("verdict",`<small>VOLTAR　/　${skyTitle}</small>
     <h2>${won?t("الطريق آمن!","The route is safe!","Der Weg ist frei!"):t("انسحبت القافلة","The caravan withdrew","Die Karawane floh")}</h2>
     <p>${t("مراوغات ناجحة","Dodges","Ausgewichen")}　${f.perfect}/${f.turn}　${won?"🪙 +"+value:""}</p>
-    <div class="row">${btn("storm",won?t("اختار أثر","Choose relic","Relikt wählen"):t("جولة جديدة","New run","Neue Runde"),true)}${back()}</div>`);
+    <div class="row">${btn("storm",won?t("اختر أثرًا","Choose relic","Relikt wählen"):t("جولة جديدة","New run","Neue Runde"),true)}${back()}</div>`);
    fight=null;return;
  }
  renderDuel();
 }
 function duelPause(){
  silence();skyHUD.hidden=true;
- show("break",`<h2>${skyTitle}</h2><div class="row">${btn("resume",t("كمّل","Resume","Weiter"),true)}${btn("retreat",t("انسحاب","Withdraw","Rückzug"))}</div>`);
+ show("break",`<h2>${skyTitle}</h2><div class="row">${btn("resume",t("أكمل","Resume","Weiter"),true)}${btn("retreat",t("انسحاب","Withdraw","Rückzug"))}</div>`);
 }
 function duelAction(a){
  if(a==="storm"){briefing();return}
@@ -659,7 +659,7 @@ function animate(ms){
 }
 function raidMenu(){
  show("defend",`<h2>${t("دافع عن مملكتك","Defend the realm","Burg verteidigen")}</h2>
- <p>${t("الغزاة بيتحركوا نحو القلعة. واجههم بالنار أو بالسيف. الأبراج تضرب تلقائيًا، والأسوار تبطّئ الغزاة وتؤذيهم.","Raiders advance on the castle. Use fire or sword. Towers fire automatically and walls slow and damage raiders.","Angreifer ziehen zur Burg. Türme schießen automatisch. Mauern bremsen und verletzen sie.")}</p>
+ <p>${t("الغزاة يتحركون نحو القلعة. واجههم بالنار أو بالسيف. الأبراج تضرب تلقائيًا، والأسوار تبطّئ الغزاة وتؤذيهم.","Raiders advance on the castle. Use fire or sword. Towers fire automatically and walls slow and damage raiders.","Angreifer ziehen zur Burg. Türme schießen automatisch. Mauern bremsen und verletzen sie.")}</p>
  <p>♥ ${data.health} / ${hp()}　 ⚔ ${Math.min(14,data.wave+4)}　 ${["↓ S","→ E","↑ N","← W"][data.wave%4]}</p>
  <div class="row">${btn("invade",t("ابدأ الدفاع","Call wave","Angriff starten"),true)}${back()}</div>`);
 }

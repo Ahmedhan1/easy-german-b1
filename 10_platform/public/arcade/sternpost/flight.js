@@ -44,7 +44,7 @@ const ship=`<img class="ship" src="ship.svg" alt="">`;
 const routeName=i=>atlas[i][ar?2:de?1:3];
 const daily=t("رحلة اليوم","Daily flight","Tagesflug");
 const review=t("راجع أخطاءك","Retry mistakes","Fehlertraining");
-const guide=t("غيّر ارتفاعك لجمع النجوم وتفادي البرق. عند التوقف، اختر ما يكمل الجملة. مفيش مؤقّت للإجابة.","Switch lanes to collect stars and dodge lightning. At each stop, complete the message. Take your time.","Wechsle die Spur, sammle Sterne und weiche Blitzen aus. Ergänze an jedem Halt den Satz. Kein Zeitdruck.");
+const guide=t("غيّر ارتفاعك لجمع النجوم وتفادي البرق. عند التوقف، اختر ما يكمل الجملة. لا يوجد وقت محدد للإجابة.","Switch lanes to collect stars and dodge lightning. At each stop, complete the message. Take your time.","Wechsle die Spur, sammle Sterne und weiche Blitzen aus. Ergänze an jedem Halt den Satz. Kein Zeitdruck.");
 const best=k=>Number(save.best[k])||0;
 function stamps(i){
  const n=Number(save.medals[i])||0;
@@ -174,7 +174,7 @@ function answer(i){
  save.errors=save.errors.filter(id=>id!==current.id);
  if(!yes||helped)save.errors.push(current.id);
  persist();tone(yes?680:165);phase="feedback";
- render(`${hud()}<section class="gate dock">${ship}<b>${yes?"✓ +"+points:"↻ "+t("هنراجعها","Saved for review","Zum Üben gespeichert")}</b></section>
+ render(`${hud()}<section class="gate dock">${ship}<b>${yes?"✓ +"+points:"↻ "+t("للمراجعة","Saved for review","Zum Üben gespeichert")}</b></section>
  <section class="panel"><h1 dir="ltr" lang="de">${current.gap.replace("…","<mark>"+current.answer+"</mark>").replace(" .",".")}</h1>
  <p>${current.meaning}</p><p dir="ltr" lang="de">${current.rule}</p>
  ${window.speechSynthesis?button("hear","▷ "+t("اسمع","Listen","Anhören")):""}
@@ -216,7 +216,7 @@ function puzzleAction(a){
      tone(920);return finish();
    }
    q.chosen=[];q.assist=true;tone(180);
-   q.message=t("الترتيب مختلف. جرّب تاني.","Different order. Try again.","Andere Reihenfolge. Versuch es noch einmal.");
+   q.message=t("الترتيب مختلف. حاول مرة أخرى.","Different order. Try again.","Andere Reihenfolge. Versuch es noch einmal.");
  }
  if(a==="undo")q.chosen.pop();
  if(a==="show")q.assist=true;

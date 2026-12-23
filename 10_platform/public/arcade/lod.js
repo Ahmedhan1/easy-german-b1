@@ -26,7 +26,7 @@
   const L = (o) => (o && (o[lang] ?? o.en ?? o.de)) || "";
   const TR = (o) => (o && (o[TL] || o.en)) || "";
   const day = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
-  const toast = (m, err) => { const t = document.createElement("div"); t.className = "toast" + (err ? " err" : ""); t.setAttribute("role", "status"); t.textContent = m; document.body.append(t); if (window.DDToastPlace) window.DDToastPlace(t); setTimeout(() => t.remove(), 2600); };
+  const toast = (m, err) => { const t = document.createElement("div"); t.className = "toast" + (err ? " err" : ""); t.setAttribute("role", "status"); t.textContent = m; document.body.append(t); const put = () => { if (window.DDToastPlace) window.DDToastPlace(t); }; put(); const again = setInterval(() => (t.isConnected ? put() : clearInterval(again)), 200); setTimeout(() => t.remove(), 2600); };
   async function api(p, b) {
     let r; try { r = await fetch(p, b ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(b) } : { cache: "no-store" }); } catch { throw new Error(T.net); }
     if (r.status === 401) { location.replace("/account/?next=/arcade/"); throw new Error("401"); }

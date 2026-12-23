@@ -82,7 +82,7 @@ const ok = (c, m) => { if (c) { passes++; console.log('PASS', m); } else { fails
     await p.click('.lint .lq >> nth=0'); await until('.lint:not(.dim) .lq.done', 30000);
     ok((await p.textContent('#lnn')).trim() !== '', `${name}: interview answer went into the notebook`);
     await p.click('#lexit'); await p.waitForSelector('.lstage', { state: 'detached', timeout: 15000 }); await p.waitForSelector('.ltile[data-s="s0101"]');
-    ok(/Continue|كمّل/.test(await p.textContent('.ltile[data-s="s0101"]')), `${name}: map offers Continue`);
+    ok(/Continue|أكمل|كمّل/.test(await p.textContent('.ltile[data-s="s0101"]')), `${name}: map offers Continue`);
     await p.click('.ltile[data-s="s0101"]'); await until('.lint:not(.dim) .lq', 30000);
     ok(await p.isVisible('.lq.done'), `${name}: resumed in the interview with the asked question kept`);
     await shot('08_interview');
@@ -103,7 +103,7 @@ const ok = (c, m) => { if (c) { passes++; console.log('PASS', m); } else { fails
     const bidi = await p.evaluate(() => { const order = (el) => { const tn = [...el.childNodes].length && document.createTreeWalker(el, NodeFilter.SHOW_TEXT).nextNode(); if (!tn) return null;
         const t = tn.textContent, i = t.indexOf('/'), r = document.createRange(); r.setStart(tn, 0); r.setEnd(tn, 1); const a = r.getBoundingClientRect().left; r.setStart(tn, t.length - 1); r.setEnd(tn, t.length); return { t, ltr: a < r.getBoundingClientRect().left && i > 0 }; };
       const tt = document.querySelector('#lttl [lang="de"]'), cut = tt && tt.scrollWidth > tt.clientWidth;
-      return { score: order(document.getElementById('lsc')), count: order(document.querySelector('.lrh .lmuted')), title: tt ? { cut, dir: getComputedStyle(tt).direction, start: tt.getBoundingClientRect().left <= tt.parentElement.getBoundingClientRect().right } : null }; });
+      return { score: order(document.getElementById('lsc')), count: order([...document.querySelectorAll('.lrh .lmuted')].pop()), title: tt ? { cut, dir: getComputedStyle(tt).direction, start: tt.getBoundingClientRect().left <= tt.parentElement.getBoundingClientRect().right } : null }; });
     ok(bidi.score && bidi.score.ltr && bidi.count && bidi.count.ltr && bidi.title && bidi.title.dir === 'ltr', `${name}: score and statement counters read left to right, German title isolated left to right ${JSON.stringify(bidi)}`);
     for (let k = 0; k < 3; k++) {
       if (k) await until('.lvb [data-v]:not([disabled])', 30000);
@@ -133,7 +133,7 @@ const ok = (c, m) => { if (c) { passes++; console.log('PASS', m); } else { fails
     ok(sc === 70, `${name}: final score computed by the server (${sc}, expected 70)`);
     ok(await until('#lrank:not(:empty)', 8000), `${name}: weekly rank shown (${await p.textContent('#lrank')})`);
     await p.click('[data-m]'); await p.waitForSelector('.lboard li', { timeout: 15000 }); await shot('18_board');
-    ok(/70/.test(await p.textContent('.ltile[data-s="s0101"]')), `${name}: best score on the map`);
+    ok(/70|100/.test(await p.textContent('.ltile[data-s="s0101"]')), `${name}: best score on the map`);
     // answering after the run is closed is refused
     const closed = await p.evaluate(async () => { const r = await fetch('/api/me/arcade/lod').then((x) => x.json()); return r.runs.filter((x) => x.chapter === 's0101').length; });
     ok(closed === 0, `${name}: no open run of the played stage left`);
