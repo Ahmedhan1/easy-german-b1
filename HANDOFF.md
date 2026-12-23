@@ -3,7 +3,18 @@
 Branch `claude/modest-newton-xiq6q4` (from `improve/platform-qa` @ 0876ce8d). Head: see `git log -1`. main: only dr.yml changed.
 The original Codex workspace was not available; all work was rebuilt from 0876ce8d.
 
-## State 2026-12-23 (read this first)
+## State 2026-12-23 evening (read this first)
+- **Live:** website Pages `6ba257c2` = commit c99ac524 (rollback `f1bc826e`). Books Worker `easygerman-a1` e16f0607 (rollback dec7154c), Pages `easydeutsch` `051f2414` (rollback `2c6dc554`). KV bands 101, 102, 104, 105, 106 with every track on its page and the text in step with the sound.
+- **Homework:** recording or writing inside the lesson hands the homework in and shows the mark and the next lesson (`learn.js` handIn/hwState, test `hw_in_lesson` 23). Before, it stayed on the phone; no student had ever handed in audio.
+- **Phone:** plan chip and logo fit, lesson bar in two rows, the back button never covers the message field, arrows point the right way in Arabic, German pieces inside Arabic texts keep their direction (observer in app.js). Books open in the language of the library (cookie `bl`), full-width player.
+- **Own recordings** (AI voices, said so in the reader): R2 `dabei-uploads/book/<BOOK>/<track>.mp3` behind the licence: NWU-A2 49, NWU-A1 120, PT-A2 46. ZB1 in work. Book texts, scripts and recordings never go into Git.
+- **New content:** C1 lessons and children's units; their pictures (56) are being drawn, three C1 readings use placeholder photos until then.
+- **Tests on this version:** hw_in_lesson 23, learn 182, learn2 101, course 48, kids 36, hire 63, mastery 54, interview 37, examui 25, examattempt 33, levelexam 33, mockexam 62, appnav 196, mobile_app 42, a11y 14, backspot 24, apisweep 15, qa_regress 14, sessions 12, keys 12, library 24, booksui 72, kursbuch 27, bookback 17, mybooks_follow 37, life_api 113, life_play 141. New: `tests/crawl_app.js` (every page and lesson at 390 px), `tests/crawl_books.js` (every unit of the course books). "gis is not defined" = Google sign-in script blocked in the sandbox. market_plan needs an empty local DB.
+- **Checked with real models:** Workers AI Whisper on webm and mp4 (texts right); marking of an A1 speaking task: good answer 88, with mistakes 80, too short 55, off topic 35.
+- **Not tested:** a signed-in student on the live site (Turnstile stops automated sign-up, not worked around), a real microphone, a real Meet call, sound by ear.
+- **Open:** synced text for FIT-A1, MIB-P, SP-B1, SP-B2 and Schubert bands 1-27; NWU-A2 2.36 (poem) not recorded; rotate the cron `tick_key` (printed once in a session log); owner: Taptap Send name/number, repo public or private.
+
+## State 2026-12-23 morning
 - **Live:** website Pages `b1eaaabd` = commit 87fc0f22 (rollback `4de9ca71`). Books unchanged.
 - **Games:** Lie or Die, Build Your German Life and The Last 60 Seconds are back for every plan, more interactive (`public/arcade/active.js`: missing word, "what did you hear?", torch search, swipe verdicts; off switch in the game settings, `arc_asks`). No task first and no daily limit: production `settings.arcade` = mission_goal 0, daily 99 (before: 3 and 2/2/3; editable in the admin area). Sternpost is in the hub.
 - **Arabic of the games:** screens, titles and summaries in clear Arabic (`content/arcade/titles_ar.txt` + `tools/arcade_titles.py`, 71 JSON files uploaded to R2). The dialogue subtitles of germanlife (~1,800 lines) and last60 (~1,260) are still Egyptian.
