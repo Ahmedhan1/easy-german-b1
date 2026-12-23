@@ -89,7 +89,8 @@ body{background:#F2F4F8}.shell{display:grid;grid-template-columns:250px minmax(0
 #ddBack.mini{padding:8px;min-width:48px;justify-content:center;opacity:.92}#ddBack.mini>:not(span:first-child){display:none}@media(max-width:900px){#ddBack{bottom:calc(76px + env(safe-area-inset-bottom));inset-inline-end:12px;max-width:70vw}.hasback #view{padding-bottom:150px}}@media print{#ddBack{display:none}}
 /* phones: the logo keeps its size, the plan chip shows its first word; the lock sits on the picture; the back button never covers the message field */
 @media(max-width:900px){.nav>a,.nav>a img{flex:none}#plChip{flex:0 1 auto;min-width:0}}
-@media(max-width:480px){#plChip .plr{display:none}#plChip{padding:5px 9px!important;font-size:12px!important}.nav{gap:6px;padding:6px 8px}.nav img{height:24px}.nav .lsw{gap:3px}.nav .lsw button{min-width:36px;padding:0 5px;font-size:13px}.pkg{align-items:flex-start}}
+@media(max-width:480px){#plChip .plr{display:none}#plChip{padding:5px 9px!important;font-size:12px!important}.nav{gap:6px;padding:6px 8px}.nav img{height:22px}.nav .lsw{gap:3px}.nav .lsw button{padding:0 5px;font-size:13px}.pkg{align-items:flex-start}}
+@media(max-width:370px){#plChip{display:none}}
 .seqlock,.tcard.clk{position:relative}.seqlock>.sqi:has(+img),.clk>.cli:has(+img){position:absolute;z-index:1;top:10px;inset-inline-start:10px;background:#fff;border-radius:999px;padding:5px 9px;line-height:1.2;box-shadow:0 2px 8px rgba(11,18,34,.25)}
 .pc>.pill{align-self:flex-start}
 :where(#view) section{padding-block:0}

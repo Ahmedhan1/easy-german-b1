@@ -4,8 +4,9 @@
 // recording, a too short one is not sent, the locked card keeps its title readable, another level of the plan works too.
 const { chromium } = require('playwright'); const { sql } = require('./fixture');
 const L = process.env.BASE || 'http://127.0.0.1:8788', ADMIN_PW = process.env.ADMIN_PW || 'local-test-pass-123';
+const fetchR = (...a) => fetch(...a).catch(() => fetch(...a));   // the dev server closes an idle connection: ask once more
 let pass = 0, fail = 0; const ok = (name, cond, extra = '') => { cond ? pass++ : fail++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (extra ? ' — ' + extra : '')); };
-const ip = '192.0.2.' + (1 + Date.now() % 250), call = async (p, body, cookie) => { const r = await fetch(L + p, { method: body ? 'POST' : 'GET', headers: { 'content-type': 'application/json', 'CF-Connecting-IP': ip, ...(cookie ? { Cookie: cookie } : {}) }, body: body ? JSON.stringify(body) : undefined }); return { s: r.status, j: await r.json().catch(() => null), c: (r.headers.get('set-cookie') || '').split(';')[0] }; };
+const ip = '192.0.2.' + (1 + Date.now() % 250), call = async (p, body, cookie) => { const r = await fetchR(L + p, { method: body ? 'POST' : 'GET', headers: { 'content-type': 'application/json', 'CF-Connecting-IP': ip, ...(cookie ? { Cookie: cookie } : {}) }, body: body ? JSON.stringify(body) : undefined }); return { s: r.status, j: await r.json().catch(() => null), c: (r.headers.get('set-cookie') || '').split(';')[0] }; };
 (async () => {
   const T = String(Date.now()).slice(-7), A = (await call('/api/admin/login', { password: ADMIN_PW })).c, email = `hwl${T}@example.com`;
   const S = (await call('/api/auth/register', { first_name: 'Hala', last_name: 'Test', phone: '0109' + T, email, password: 'secret123', country: 'Egypt', city: 'Cairo', birth_date: '1999-01-02', birth_place: 'Cairo', lang: 'ar' })).c;

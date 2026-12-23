@@ -52,7 +52,7 @@ let pass = 0, fail = 0; const ok = (name, cond, extra = '') => { cond ? pass++ :
   await p.click('.side button[data-v="students"]'); await p.waitForSelector('#stT'); await p.click(`#stT tr[data-q*="reg${ts}"] details summary`).catch(() => p.click('#stT tr:nth-child(2) details summary'));
   const net = []; p.on('response', (r) => { if (r.url().includes('/api/admin/students') && r.request().method() === 'POST') net.push(r.status()); });
   const vis = await p.isVisible(`[data-enroll="${uid}"]`).catch(() => 'err');
-  await p.click(`[data-enroll="${uid}"]`); await p.waitForTimeout(1500);
+  await p.click(`[data-enroll="${uid}"]`); await p.waitForFunction(() => /اتفعّل/.test((document.querySelector('#dlgToast') || {}).innerText || ''), null, { timeout: 15000 }).catch(() => {});
   perr.push(`enroll button visible ${vis}, POST statuses ${JSON.stringify(net)}`);
   const toast = await p.$eval('#dlgToast', (e) => e.innerText).catch(() => '');
   ok('activation shows an in-page notice (no native dialog), page still works', dialogs.length === 0 && /اتفعّل/.test(toast), `notice "${toast.slice(0, 80)}", dialogs ${JSON.stringify(dialogs)}, page errors ${JSON.stringify(perr)}`);
