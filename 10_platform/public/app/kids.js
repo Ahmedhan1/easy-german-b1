@@ -144,7 +144,7 @@ window.DDKids = (ctx) => {
       const mark = (i, p) => { got[i] = Math.max(got[i] || 0, p); if (Object.keys(got).length === u.s.length) setSc(u, "speak", Math.max(50, Object.values(got).reduce((a, b) => a + b, 0) / u.s.length)); };
       S.onclick = (e) => { const h = e.target.closest("[data-h]"), m = e.target.closest("[data-m]"); if (h) return say(u.s[h.dataset.h][0], 0.8); if (!m) return; const i = +m.dataset.m, R = S.querySelector(`[data-r="${i}"]`);
         if (!SR) { R.innerHTML = `<span class="ok">✓</span>`; return mark(i, 80); } hush(); if (rec) try { rec.abort(); } catch {}
-        rec = new SR(); rec.lang = "de-DE"; rec.maxAlternatives = 3; R.textContent = L.wait;
+        rec = new SR(); if (window.DRec) DRec.sr = rec; rec.lang = "de-DE"; rec.maxAlternatives = 3; R.textContent = L.wait;
         rec.onresult = (ev) => { const alts = [...ev.results[0]].map((a) => cmpWords(u.s[i][0], a.transcript, true)).sort((a, b) => b.p - a.p), r = alts[0]; R.innerHTML = `${r.html} ${r.p >= 60 ? "⭐" : ""}`; mark(i, Math.max(40, r.p)); };
         rec.onerror = () => { R.textContent = L.noSR; m.textContent = L.said; m.onclick = (x) => { x.stopPropagation(); R.innerHTML = `<span class="ok">✓</span>`; mark(i, 80); }; }; rec.onend = () => { if (R.textContent === L.wait) R.textContent = L.again; }; try { rec.start(); } catch {} };
     },

@@ -561,9 +561,9 @@ const KIND = { gespraech: "", telefon: "", durchsage: "", interview: "", monolog
     }
     if ($("#spSr")) $("#spSr").onclick = (e) => {
       const btn = e.target; if (btn.dataset.on) { btn.dataset.on = ""; try { btn._r.stop(); } catch {} return; }
-      hush(); const rec = new SR(); rec.lang = "de-DE"; rec.continuous = true; rec.interimResults = false; let said = ""; btn._r = rec; btn.dataset.on = "1"; btn.textContent = L.listening + " ⏹";
+      hush(); const rec = new SR(); if (window.DRec) DRec.sr = rec; rec.lang = "de-DE"; rec.continuous = true; rec.interimResults = false; let said = ""; btn._r = rec; btn.dataset.on = "1"; btn.textContent = L.listening + " ⏹";
       rec.onresult = (ev) => { for (let i = ev.resultIndex || 0; i < ev.results.length; i++) if (ev.results[i].isFinal !== false) said += " " + ev.results[i][0].transcript; };
-      rec.onend = () => { btn.dataset.on = ""; btn.textContent = L.spSR; const low = said.toLowerCase(), n = (said.match(/[A-Za-zÄÖÜäöüß]+/g) || []).length;
+      rec.onend = () => { if (!btn.isConnected) return; btn.dataset.on = ""; btn.textContent = L.spSR; const low = said.toLowerCase(), n = (said.match(/[A-Za-zÄÖÜäöüß]+/g) || []).length;
         $("#spSo").innerHTML = `<small class="muted">${L.heard}:</small> <bdi dir="ltr" lang="de">„${esc(said.trim())}“</bdi><p class="mt0"><b>${L.spWords}:</b> ${n}</p>` + (u.need.length ? `<p class="mt0"><b>${L.spUsed}:</b> ${u.need.map((w) => `<span class="chip">${low.includes(w) ? "✓" : "○"} <span class="de">${esc(w)}</span></span>`).join("")}</p>` : "");
         if (n > 5 && !HW && !got("speak", u.id)) mark("speak", u.id); };
       rec.onerror = () => {}; try { rec.start(); } catch { btn.dataset.on = ""; btn.textContent = L.spSR; }
@@ -981,8 +981,8 @@ const KIND = { gespraech: "", telefon: "", durchsage: "", interview: "", monolog
         $("#spP").onclick = () => speak(s, 0.85); $("#spSl").onclick = () => speak(s, 0.6); $("#spN").onclick = () => { i++; step(); };
         if (SR) $("#spT").onclick = (e) => {
           hush();
-          rec = new SR(); rec.lang = "de-DE"; rec.interimResults = false; rec.maxAlternatives = 1; e.target.disabled = true; e.target.textContent = L.listening;
-          rec.onresult = (ev) => { const said = ((ev.results[0] || [])[0] || {}).transcript || ""; const r = cmpWords(s, said, true); done(r.p, `<small class="muted">${L.heard}: <bdi dir="ltr" lang="de">„${esc(said)}“</bdi></small><br>` + r.html); };
+          rec = new SR(); if (window.DRec) DRec.sr = rec; rec.lang = "de-DE"; rec.interimResults = false; rec.maxAlternatives = 1; e.target.disabled = true; e.target.textContent = L.listening;
+          rec.onresult = (ev) => { if (!e.target.isConnected) return; const said = ((ev.results[0] || [])[0] || {}).transcript || ""; const r = cmpWords(s, said, true); done(r.p, `<small class="muted">${L.heard}: <bdi dir="ltr" lang="de">„${esc(said)}“</bdi></small><br>` + r.html); };
           rec.onerror = () => {}; rec.onend = () => { e.target.disabled = false; e.target.textContent = L.talk; };
           try { rec.start(); } catch { e.target.disabled = false; e.target.textContent = L.talk; }
         };

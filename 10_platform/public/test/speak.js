@@ -68,17 +68,22 @@ window.DSpeak = (() => {
   }
   return { speak, stop, split, has, key, ready, el: au, VO, ok: true };   // el: the playing recording (the interview simulator moves the interviewer's lips with it)
 })();
-// Small recorder helper: returns {start(), stop(), blob}
+// Small recorder helper: returns {toggle(), upload(), blob}. One recorder runs at a time. When the page inside the app changes,
+// DRec.leave() ends it: the microphone goes off, the recording stays in R.blob, and the page that is gone is not written to.
 window.DRec = (onState) => {
-  let rec = null, chunks = [], t = 0, iv = null; const R = { blob: null };
+  let rec = null, chunks = [], t = 0, iv = null; const R = { blob: null, gone: false }, D = window.DRec, tell = (...a) => { if (!R.gone) onState(...a); };
+  R.stop = () => { if (rec && rec.state === "recording") rec.stop(); };
   R.toggle = async () => {
     if (rec && rec.state === "recording") return rec.stop();
-    const st = await navigator.mediaDevices.getUserMedia({ audio: true });
+    if (D.cur && D.cur !== R) D.cur.stop();
+    const page = D.page || 0, st = await navigator.mediaDevices.getUserMedia({ audio: true });
+    if (page !== (D.page || 0)) { st.getTracks().forEach((x) => x.stop()); return; }   // left while the browser was asking for the microphone
     rec = new MediaRecorder(st, MediaRecorder.isTypeSupported("audio/webm;codecs=opus") ? { mimeType: "audio/webm;codecs=opus", audioBitsPerSecond: 32000 } : {}); chunks = [];
     rec.ondataavailable = (e) => chunks.push(e.data);
-    rec.onstop = () => { clearInterval(iv); st.getTracks().forEach((x) => x.stop()); R.blob = new Blob(chunks, { type: (rec.mimeType || "audio/webm").split(";")[0] }); onState("done", t, URL.createObjectURL(R.blob)); };
-    rec.start(); t = 0; onState("rec", 0); iv = setInterval(() => { t++; onState("rec", t); if (t >= 150) rec.stop(); }, 1000);
+    rec.onstop = () => { clearInterval(iv); if (D.cur === R) D.cur = null; st.getTracks().forEach((x) => x.stop()); R.sec = t; R.blob = new Blob(chunks, { type: (rec.mimeType || "audio/webm").split(";")[0] }); R.url = URL.createObjectURL(R.blob); tell("done", t, R.url); };
+    R.gone = false; D.cur = R; rec.start(); t = 0; tell("rec", 0); iv = setInterval(() => { t++; tell("rec", t); if (t >= 150) R.stop(); }, 1000);
   };
   R.upload = async () => { if (!R.blob || R.blob.size < 1000) return null; const u = await fetch("/api/upload?kind=hw", { method: "POST", headers: { "Content-Type": R.blob.type || "audio/webm" }, body: R.blob }).then((r) => r.json()).catch(() => ({})); if (!u.key) throw new Error(u.error || "upload failed"); return u.key; };
   return R;
 };
+window.DRec.leave = () => { const D = window.DRec, r = D.cur; D.page = (D.page || 0) + 1; if (D.sr) { try { D.sr.abort(); } catch (e) {} D.sr = null; } if (!r) return null; r.gone = true; r.stop(); D.cur = null; return r; };

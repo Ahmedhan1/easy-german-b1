@@ -222,7 +222,7 @@ window.DDHire = (ctx) => {
       S.addEventListener("click", (e) => {
         const p = e.target.closest("[data-sp]"); if (p) { const [w, de] = items[+p.dataset.sp]; speak([[w, de]], 1); return; }
         const s = e.target.closest("[data-self]"); if (s) { got[+s.dataset.self] = got[+s.dataset.self] || 0; document.getElementById("hzSr" + s.dataset.self).textContent = "✓"; doneCheck(); return; }
-        const r = e.target.closest("[data-sr]"); if (!r || !SR) return; const i = +r.dataset.sr, out = document.getElementById("hzSr" + i), rec = new SR(); rec.lang = "de-DE"; rec.interimResults = false; rec.maxAlternatives = 1;
+        const r = e.target.closest("[data-sr]"); if (!r || !SR) return; const i = +r.dataset.sr, out = document.getElementById("hzSr" + i), rec = new SR(); if (window.DRec) DRec.sr = rec; rec.lang = "de-DE"; rec.interimResults = false; rec.maxAlternatives = 1;
         r.textContent = "… " + L.recStop; rec.onresult = (ev) => { const said = ((ev.results[0] || [])[0] || {}).transcript || "", c = cmpWords(items[i][1], said, true); out.innerHTML = `${c.html} <b>${c.p}%</b><br><small class="muted">${L.said}: <bdi dir="ltr" lang="de">„${esc(said)}“</bdi></small>`; got[i] = Math.max(got[i] || 0, c.p); doneCheck(); };
         rec.onend = () => { r.textContent = "🎙 " + L.rec; }; rec.onerror = () => { r.textContent = "🎙 " + L.rec; out.textContent = L.micNo; }; try { rec.start(); } catch {} });
     },
