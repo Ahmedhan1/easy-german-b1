@@ -71,7 +71,7 @@ window.DDHire = (ctx) => {
 
   // ---- course map
   async function home() {
-    style(); await ready; const d = await load(); await srv(true).catch(() => {});
+    style(); await DD.on(ready); const d = await DD.on(load()); await DD.on(srv(true).catch(() => {}));
     const c = d.course, n = d.units.length, ok = d.units.filter((u) => U(u.id).done).length, cur = d.units.find((u) => !U(u.id).done) || d.units[n - 1];
     const nx = SRV && SRV.next, sess = nx ? (nx.miss.length ? `<div class="hz-warn">${esc(L.sessNo(nx.miss.map((x) => x.toUpperCase()).join(", ")))}</div>` : `<div class="hz-ok">${esc(L.sessOk(nx.unit.toUpperCase()))} <a class="btn gold sm" href="#sess" data-hzsess="1">${L.toSess} ${lang === "ar" ? "←" : "→"}</a></div>`) : "";
     const tile = (u) => { const done = !!U(u.id).done, op = unitOpen(d, u), st = STEPS.filter(([k, , nn]) => k !== "start" && stepOk(u, k, nn)).length;
@@ -93,7 +93,7 @@ window.DDHire = (ctx) => {
   const paintNav = (u) => { if (curU !== u) return; document.querySelectorAll(".hz-steps [data-hst]").forEach((b) => { const s = STEPS.find((x) => x[0] === b.dataset.hst); b.classList.toggle("ok", !!s && s[0] !== "start" && stepOk(u, s[0], s[2])); });
     const pr = document.getElementById("hzPr"); if (pr) { const n = STEPS.length - 1, d = n - open(u).length; pr.style.width = Math.round((d / n) * 100) + "%"; } };
   async function unit(id, step) {
-    style(); await ready; const d = await load(); await srv().catch(() => {});
+    style(); await DD.on(ready); const d = await DD.on(load()); await DD.on(srv().catch(() => {}));
     const u = d.units.find((x) => x.id === id); if (!u) return home();
     if (!unitOpen(d, u)) return home();
     curU = u; step = STEPS.some((s) => s[0] === step) ? step : "start";
@@ -104,7 +104,7 @@ window.DDHire = (ctx) => {
       <div id="hzS" class="hz-unit"></div>
       <div class="hz-foot">${prev ? `<button type="button" class="btn soft" data-lgo='${esc(JSON.stringify(["hire", u.id, prev[0]]))}'>${lang === "ar" ? "→" : "←"} ${L.st[prev[0]]}</button>` : "<span></span>"}${next ? `<button type="button" class="btn gold" data-lgo='${esc(JSON.stringify(["hire", u.id, next[0]]))}'>${L.st[next[0]]} ${lang === "ar" ? "←" : "→"}</button>` : nextUnitBtn(d, u)}</div>`;
     paintNav(u); { const nv = document.querySelector(".hz-steps"), on = nv && nv.querySelector(".on"); if (on) nv.scrollLeft += on.getBoundingClientRect().left - nv.getBoundingClientRect().left - (nv.clientWidth - on.offsetWidth) / 2; }   // only the step bar scrolls, never the page
-    V.onclick = null; await R[step](u, document.getElementById("hzS"), d);
+    V.onclick = null; await DD.on(R[step](u, document.getElementById("hzS"), d));
   }
   const nextUnitBtn = (d, u) => { const n = d.units[u.n]; return n && U(u.id).done ? `<button type="button" class="btn gold" data-lgo='${esc(JSON.stringify(["hire", n.id]))}'>${L.nextU}: ${esc(n.t.de)} ${lang === "ar" ? "←" : "→"}</button>` : "<span></span>"; };
   const fmt = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, "0")}`;
@@ -251,7 +251,7 @@ window.DDHire = (ctx) => {
       const sb = document.getElementById("hzWs"); if (sb) sb.onclick = async () => { const m = document.getElementById("hzWm"); if (cnt(ta.value) < Math.max(20, Math.round(w.min * 0.8))) { m.className = "msg err"; m.textContent = L.tooShort(Math.max(20, Math.round(w.min * 0.8))); return; }
         sb.disabled = true; const r = await fetch("/api/me/hire", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ unit: u.id, part: "w", text: ta.value, lang }) }).then((x) => x.json()).catch(() => ({}));
         if (!r.ok) { sb.disabled = false; m.className = "msg err"; m.textContent = r.error || L.err; return; }
-        try { localStorage.removeItem(dk); } catch {} await srv(true); setSc(u, "write", 1); unit(u.id, "write"); };
+        try { localStorage.removeItem(dk); } catch {} await srv(true); setSc(u, "write", 1); if (sb.isConnected) unit(u.id, "write"); };
     },
     async speak(u, S) {
       const sp = u.speak, h = handed(u.id, "s"), can = !!(window.DRec && navigator.mediaDevices && window.MediaRecorder);
@@ -264,7 +264,7 @@ window.DDHire = (ctx) => {
         let key = null; try { key = await R0.upload(); } catch {} if (!key) { e.target.disabled = false; m.className = "msg err"; m.textContent = L.err; return; }
         const r = await fetch("/api/me/hire", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ unit: u.id, part: "s", audio_key: key, text: sp.de.slice(0, 200), lang }) }).then((x) => x.json()).catch(() => ({}));
         if (!r.ok) { e.target.disabled = false; m.className = "msg err"; m.textContent = r.error || L.err; return; }
-        await srv(true); setSc(u, "speak", 1); unit(u.id, "speak"); };
+        await srv(true); setSc(u, "speak", 1); if (e.target.isConnected) unit(u.id, "speak"); };
     },
     async test(u, S) {
       const seed = hash(u.id + "t" + new Date().toDateString()), mn = (w) => (lang === "ar" ? w[1] : w[2]);
@@ -297,7 +297,7 @@ window.DDHire = (ctx) => {
 
   const view = async (id, step) => {
     if (!ENT.all && !(ENT.sec || []).includes("hire")) {
-      style(); const T = await fetch("/learn/lv/teaser/hire.json").then((r) => (r.ok ? r.json() : null)).catch(() => null);
+      style(); const T = await DD.on(fetch("/learn/lv/teaser/hire.json").then((r) => (r.ok ? r.json() : null)).catch(() => null));
       V.innerHTML = top(`${icon("headset")} ${L.name}`) + `<div class="card lockc" style="border:2px solid var(--gold);background:#FFFBEA"><h3 class="mt0">🔒 ${L.lockT}</h3><p class="muted">${L.lockX}</p><p>${L.x}</p></div>` +
         (T ? `<h3>${L.map}</h3><div class="hz-grid">${T.units.map((u) => `<button type="button" class="hz-u" disabled><span class="n">${u.n}</span><span><b class="de" dir="ltr">${esc(u.t.de)}</b><small>${esc(lang === "de" ? u.t.en : T3(u.t))}</small><small class="de">${esc(u.lv)}</small></span></button>`).join("")}</div>` : "");
       return;

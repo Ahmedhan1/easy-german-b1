@@ -15,7 +15,7 @@
     if (sent++ >= 5) return;
     try { navigator.sendBeacon("/api/client-error", new Blob([JSON.stringify({ path: location.pathname + location.hash, msg: String(msg).slice(0, 600), ua: navigator.userAgent.slice(0, 200) })], { type: "application/json" })); } catch (e) {}
   };
-  const ignore = (m) => !m || /ResizeObserver|^Script error|AbortError|^login$|turnstile|challenges\.cloudflare|googleusercontent|accounts\.google|extension:\/\/|Load failed|NetworkError|Failed to fetch/i.test(m);
+  const ignore = (m) => !m || /ResizeObserver|^Script error|AbortError|^login$|^page left|turnstile|challenges\.cloudflare|googleusercontent|accounts\.google|extension:\/\/|Load failed|NetworkError|Failed to fetch/i.test(m);
   window.DDERR = (m, quiet) => { m = String(m && (m.message || m) || ""); if (ignore(m)) return; report(m); if (!quiet) show(); };
   addEventListener("error", (e) => { if (!e.filename || e.filename.startsWith(location.origin)) window.DDERR((e.message || "") + " @" + String(e.filename || "").split("/").pop() + ":" + e.lineno + (e.error && e.error.stack ? " | " + String(e.error.stack).split("\n").slice(1, 3).join(" ") : "")); });
   addEventListener("unhandledrejection", (e) => { const r = e.reason; window.DDERR(r && r.stack ? r.message + " | " + String(r.stack).split("\n").slice(1, 3).join(" ") : r); });

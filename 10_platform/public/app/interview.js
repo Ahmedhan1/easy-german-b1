@@ -497,7 +497,7 @@ ${x.src ? `<p class="small muted" style="margin-bottom:0">${x.src.map(link).join
   const views = {
     async interview(id) {
       release(); style();
-      const B = await bank();
+      const B = await DD.on(bank());
       const G = id && String(id).startsWith("g:") && (B.guides || []).find((g) => "g:" + g.id === id);
       if (G) { stopMedia(); return guide(G, B); }
       const T = id && B.tracks.find((t) => t.id === id);

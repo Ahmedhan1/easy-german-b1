@@ -65,6 +65,13 @@
   const dt = (s, o = { weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }) => new Date(s).toLocaleString(loc, { timeZone: "Africa/Cairo", ...o });
   // set while signing out: a request still in flight then gets 401 and must not send the page to /account/ instead
   let leaving = false;
+  // a page that was left never writes over the next one. DD.on(answer): waits for an answer the page needs; when the student
+  // opens another page meanwhile, the old page ends there at once (LEFT, reported nowhere) and the new one does not have to
+  // wait for it. DD.here(): «is this page still the open one?»
+  const LEFT = new Error("page left"), WAITS = new Set(); DD.page = 0;
+  DD.leave = () => { DD.page++; const w = [...WAITS]; WAITS.clear(); w.forEach((f) => f()); }; DD.here = () => { const n = DD.page; return () => n === DD.page; };
+  DD.on = (q) => new Promise((ok, no) => { const out = () => no(LEFT); WAITS.add(out); Promise.resolve(q).then((r) => WAITS.delete(out) && ok(r), (e) => WAITS.delete(out) && no(e)); });
+  addEventListener("unhandledrejection", (e) => { if (e.reason === LEFT) e.preventDefault(); });
   // a few student reads are asked by several parts of one screen (continue, weekly plan, words): one answer is shared
   // for 30 s, and dropped at once after any write (DD.post fires «dd:write»; learn.js calls api.drop()).
   const MEMO = new Map(), MEMO_P = new Set(["/api/me/continue", "/api/me/assignments", "/api/me/words"]);
@@ -249,7 +256,7 @@
   };
   const views = {
     async placement() {
-      const r = await api("/api/me/placement"), p = r.placement;
+      const r = await DD.on(api("/api/me/placement")), p = r.placement;
       if (!p) { V.innerHTML = top(X.pl) + `<div class="card"><p>${X.plNone}</p><a class="btn gold" href="/test/">${X.plStart}</a></div>`; return; }
       if (p.review !== "released") { V.innerHTML = top(X.pl) + `<div class="card">${X.plPending}</div><div style="filter:blur(6px);pointer-events:none;user-select:none;margin-top:14px" class="card"><h3 class="de">Einstufungstest · ██</h3><p class="de">Hören ██ / 25 · Lesen ██ / 25 · Schreiben ██ / 25 · Sprechen ██ / 25</p></div>`; return; }
       const f = p.final || {}, pts = f.points || {};
@@ -259,7 +266,7 @@
         ${f.note ? `<div class="aibox" style="border-color:#BFE6D0;background:#F3FBF6"><div class="h" style="color:var(--ok)">${icon("school")} ${X.plNote}</div>${esc(f.note)}</div>` : ""}${p.ai ? DD.aiWriting(p.ai.writing) + DD.aiSpeaking(p.ai.speaking) : ""}</div>`;
     },
     async germany() {
-      const [G, CR] = await Promise.all([gdata(), fetch("/learn/img/de/credits.json").then((r) => r.json()).catch(() => ({}))]);
+      const [G, CR] = await DD.on(Promise.all([gdata(), fetch("/learn/img/de/credits.json").then((r) => r.json()).catch(() => ({}))]));
       let ck = {}; try { ck = JSON.parse(localStorage.getItem("dd_de_ck") || "{}"); } catch {}
       const phases = G.phases || [{ id: "before", t: { ar: "", en: "", de: "" } }];
       let ph = sessionStorage.getItem("dd_de_ph") || phases[0].id; if (!phases.some((p) => p.id === ph)) ph = phases[0].id;
@@ -292,7 +299,7 @@
         const d = e.target.closest("details"), st = G.steps.find((x) => "de-" + x.id === d.id); d.querySelector("summary .pill").textContent = cnt(st); };
     },
     async watch(lv) {
-      const [G, VD] = await Promise.all([gdata(), api("/api/me/videos").catch(() => ({ topics: [] }))]);
+      const [G, VD] = await DD.on(Promise.all([gdata(), api("/api/me/videos").catch(() => ({ topics: [] }))]));
       const LV = ["A1", "A2", "B1", "B2", "C1"], mine = String(ME.level || "A1").slice(0, 2).toUpperCase();
       const E0 = ME.ent || {}, seeLv = (l) => E0.all || (E0.levels || []).includes(l) || (E0.trial && l === "A1");
       lv = LV.includes(lv) && seeLv(lv) ? lv : seeLv(mine) ? mine : LV.find(seeLv) || "A1";
@@ -314,7 +321,7 @@
         const slot = $("#todaySlot");
         if (!slot) return;
         try {
-          const card = await DL.todayCard();
+          const card = await DD.on(DL.todayCard());
           if (slot.isConnected) slot.innerHTML = card;
         } catch {
           if (slot.isConnected) slot.innerHTML = `<button type="button" class="btn navy" data-go="learn">${DL.labels.learn}</button>`;
@@ -346,7 +353,7 @@
       todayCard(); weekCard(e);
     },
     async hw(fsk) {
-      const r = await api("/api/me/assignments"); const late = r.items.filter((x) => x.status === "late" && x.required).length;
+      const r = await DD.on(api("/api/me/assignments")); const late = r.items.filter((x) => x.status === "late" && x.required).length;
       const HWT = { ar: ["تريد أن تتمرّن أكثر على الكتابة؟", "مواضيع بنفس شكل امتحان جوته و telc، بتعبيرات جاهزة ونموذج إجابة.", "تمرين الكتابة"], en: ["Want more writing practice?", "Tasks in the Goethe/telc exam format, with ready phrases and a model answer.", "Writing practice"], de: ["Mehr Schreibtraining?", "Aufgaben im Format von Goethe und telc, mit Redemitteln und Musterlösung.", "Schreibtraining"] }[lang];
       const HX = {
         ar: { wk: "الأسبوع", now: "هذا الأسبوع", all: "الكل", sk: { lesen: "📖 قراءة", hoeren: "🎧 استماع", schreiben: "✍️ كتابة", sprechen: "🎙️ كلام", pruefung: "📝 امتحان تجريبي" }, st: { redo: "مطلوب تعديل", done: "أنهيت ✓" }, req: "مطلوب للامتحان", prac: "تمرين", open: "افتح التمرين", model: "نموذج الإجابة", modelAfter: "نموذج الإجابة يظهر بعد أن تسلّم.", hist: (n) => `تسليماتك التي من قبل (${n})`, redoT: "الترينر طالب تعديل", week: (d, n) => `${d} من ${n} مكتملة`, plan: "واجبات المستوى أسبوع بأسبوع: كل أسبوع قراءة واستماع (تمرين) وكتابة وكلام (الترينر يصحّحهما وهما مطلوبان لامتحان المستوى).", none: "لا يوجد واجبات هنا." },
@@ -450,7 +457,7 @@
       };
     },
     async exam() {
-      const r = await api("/api/me/exam"), s = r.status;
+      const r = await DD.on(api("/api/me/exam")), s = r.status;
       if (!r.exam && !r.startable) { V.innerHTML = top(`${X.exam} · <span class="de">${esc(ME.level)}</span>`) + `<div class="card"><p class="exst">${s.passed ? X.exPassed : s.pending ? X.exPending : s.wait_ms ? X.exWait(Math.ceil(s.wait_ms / 36e5)) : X.exLocked(s.open)}</p>${s.last_score != null ? `<p class="muted">${X.score}: ${s.last_score}%</p>` : ""}${!s.passed && !s.pending && s.open ? `<button class="btn navy sm" data-go="hw">${X.hw}</button>` : ""}</div>`; return; }
       // the questions come only with a running attempt; the clock is the server's deadline (QA EX-05): the time left is
       // deadline − server time, counted on this device, so changing the device clock does not add time
@@ -463,7 +470,7 @@
       const resumeT = { ar: "أكمل الامتحان (إجاباتك محفوظة والوقت مستمر)", en: "Continue the exam (your answers are saved, the clock is running)", de: "Prüfung fortsetzen (Antworten gespeichert, die Zeit läuft)" }[lang];
       V.innerHTML = top(`${X.exam} · <span class="de">${esc(ME.level)}</span>`) + `<div class="card"><p>${xsLive ? resumeT : X.exReady}</p>${!ME.user.complete && ME.user.role !== "preview" ? `<p class="msg" style="background:#FFFBEA;border:1px solid #F2D98A;padding:10px 12px;border-radius:10px">${{ ar: "شهادتك ستُطبع بتاريخ ومكان ميلادك وبلدك، وهي ما زالت ناقصة.", en: "Your certificate is printed with your birth date, birth place and country – these are still missing.", de: "Dein Zertifikat enthält Geburtsdatum, Geburtsort und Land – diese Angaben fehlen noch." }[lang]} <a href="#profile" data-go="profile">${{ ar: "كمّلهم الأول", en: "Add them first", de: "Zuerst ergänzen" }[lang]}</a></p>` : ""}<button class="btn gold" id="exGo">${xsLive ? "▶ " + resumeT.split(" (")[0] : X.exStart}</button><div class="msg" id="exGoM"></div></div>`;
       $("#exGo").onclick = async () => {
-        if (!E) { $("#exGo").disabled = true; const st = await post("/api/me/exam", { action: "start" }).catch((e) => ({ ok: false, error: e.message }));
+        if (!E) { $("#exGo").disabled = true; const st = await DD.on(post("/api/me/exam", { action: "start" }).catch((e) => ({ ok: false, error: e.message })));
           if (!st.ok) { $("#exGoM").className = "msg err"; $("#exGoM").textContent = st.error || "✗"; $("#exGo").disabled = false; return; }
           E = st.exam; att = st.attempt; }
         const mc = (it, name) => `<div class="mc">${it.o.map((o, i) => `<label class="opt"><input type="radio" name="${name}" value="${i}"><span class="de">${esc(o)}</span></label>`).join("")}</div>`;
@@ -507,17 +514,18 @@
             $("#exConf").hidden = false; $("#exConf").scrollIntoView({ block: "center" }); $("#exSend").focus(); return; }
           if (t.id === "exBack") { $("#exConf").hidden = true; $("#exAsk").focus(); return; }
           if (t.id === "exSend") {
-            clearInterval(iv); t.disabled = true; $("#exM").textContent = X.exGrading;
+            const here = DD.here(); clearInterval(iv); t.disabled = true; $("#exM").textContent = X.exGrading;
             const answers = {}; $$("input[type=radio]:checked").forEach((x) => (answers[x.name] = +x.value));
             let audio_key = null; try { audio_key = rec ? await rec.upload() : null; } catch { $("#exM").className = "msg err"; $("#exM").textContent = X.recFail; t.disabled = false; return; }
             const res = await post("/api/me/exam", { answers, writing: $("#exW").value, audio_key }).catch((e) => ({ ok: false, error: e.message }));
             // already handed in (second tab, double tap) or the attempt is gone: show the current state instead of sending again
-            if (!res.ok && (res.error === "duplicate" || res.error === "no_attempt" || res.error === "not eligible")) { try { localStorage.removeItem(XK); } catch {} V.onchange = null; ME = await api("/api/me"); return views.exam(); }
+            if (!res.ok && (res.error === "duplicate" || res.error === "no_attempt" || res.error === "not eligible")) { try { localStorage.removeItem(XK); } catch {} ME = await api("/api/me"); if (!here()) return; V.onchange = null; return views.exam(); }
+            if (!here() && !res.ok) return;
             if (!res.ok) { $("#exM").className = "msg err"; $("#exM").textContent = res.error || "✗"; t.disabled = false; return; }
-            try { localStorage.removeItem(XK); } catch {} V.onchange = null;
+            try { localStorage.removeItem(XK); } catch {} if (!here()) { ME = await api("/api/me"); return; } V.onchange = null;
             if (res.pending && res.preview) { V.innerHTML = top(`${X.exam} · <span class="de">${esc(E.level)}</span>`) + `<div class="card center"><h2>👀 وضع المعاينة</h2><p class="muted">الطالب الحقيقي هنا يرى «امتحانك سُلّم، الترينر يصحح الكتابة والكلام». في المعاينة لا شيء يُسجَّل ولا يُرسل للترينر.</p></div>`; return; }
-            if (res.pending) { ME = await api("/api/me"); V.innerHTML = top(`${X.exam} · <span class="de">${esc(E.level)}</span>`) + `<div class="card center"><h2>${X.exPending}</h2></div>`; return; }
-            ME = await api("/api/me");
+            if (res.pending) { ME = await DD.on(api("/api/me")); V.innerHTML = top(`${X.exam} · <span class="de">${esc(E.level)}</span>`) + `<div class="card center"><h2>${X.exPending}</h2></div>`; return; }
+            ME = await DD.on(api("/api/me"));
             V.innerHTML = top(`${X.exam} · <span class="de">${esc(E.level)}</span>`) + `<div class="card center">${res.late ? `<p class="msg err">${{ ar: "الوقت انتهى قبل التسليم، فلم تُحسب المحاولة ناجحة.", en: "The time was over before the hand-in, so this attempt counts as not passed.", de: "Die Zeit war vor der Abgabe abgelaufen, daher gilt der Versuch als nicht bestanden." }[lang]}</p>` : ""}<h2>${res.passed ? X.passed : X.failed}</h2><div style="font:900 64px var(--fl);color:${res.passed ? "var(--ok)" : "var(--red)"}">${res.score}%</div>
               <div class="grid g3" style="text-align:start;margin-top:14px">${Object.entries(res.detail).map(([k, v]) => `<div class="card"><small class="de">${k}</small><b style="font:800 24px var(--fl);display:block">${v}%</b></div>`).join("")}</div>
               ${res.cert ? `<a class="btn gold" style="margin-top:14px" href="/cert/?id=${encodeURIComponent(res.cert)}" target="_blank">${icon("certificate")} ${X.viewCert}</a>` : ""}</div>${DD.aiWriting(res.ai?.writing)}${DD.aiSpeaking(res.ai?.speaking)}`;
@@ -527,7 +535,7 @@
     },
     async sess() { await DDLive.view(V, { api, post, esc, icon, lang, top, dt }); },
     async msgs() {
-      const r = await api("/api/me/messages"); $("#unread") && ($("#unread").textContent = ""); $("#unreadB") && ($("#unreadB").textContent = "");
+      const r = await DD.on(api("/api/me/messages")); $("#unread") && ($("#unread").textContent = ""); $("#unreadB") && ($("#unreadB").textContent = "");
       const tr = ME.trainer;
       // audit #94: say who answers – the assigned trainer by name, or the dabei Deutsch team until one is assigned
       const TM = { ar: ["الترينر الخاص بك", "فريق dabei Deutsch", "لم يُحدَّد بعد ترينر لحسابك – ويرد عليك فريقنا هنا حتى يُحدَّد."], en: ["Your trainer", "dabei Deutsch team", "No trainer is assigned to your account yet – our team answers you here until then."], de: ["Dein Trainer", "dabei Deutsch Team", "Dir ist noch kein Trainer zugeteilt – bis dahin antwortet dir hier unser Team."] }[lang];
@@ -538,22 +546,22 @@
         <form method="post" action="#" id="mf" style="display:flex;gap:8px;margin-top:10px"><input class="f" id="mi" maxlength="2000" placeholder="${esc(X.msgPh)}" autocomplete="off"><button class="btn navy">${X.sendM}</button></form>`;
       $("#chat").scrollTop = 1e6;
       { const ask = new URLSearchParams(location.search).get("ask"); if (ask && $("#mi")) { $("#mi").value = ask.slice(0, 300); $("#mi").focus(); history.replaceState(null, "", location.pathname + "#msgs"); } }
-      $("#mf").onsubmit = async (e) => { e.preventDefault(); const v = $("#mi").value.trim(); if (!v) return; const res = await post("/api/me/messages", { body: v }); if (res.ok) views.msgs(); };
+      $("#mf").onsubmit = async (e) => { e.preventDefault(); const v = $("#mi").value.trim(); if (!v) return; const res = await DD.on(post("/api/me/messages", { body: v })); if (res.ok) views.msgs(); };
     },
     async files() {
       // one place for every file: the level files of the course and the PDF books bought in the shop (pdf_grants)
-      const [r, so] = await Promise.all([api("/api/me/files"), api("/api/shop/orders").catch(() => ({ books: [], orders: [] }))]);
+      const [r, so] = await DD.on(Promise.all([api("/api/me/files"), api("/api/shop/orders").catch(() => ({ books: [], orders: [] }))]));
       const bk = (so.books || []).map((b) => `<div class="slot"><div>${icon("book")} <b class="de">${esc(b.title || b.code)}</b> <span class="pill de">${esc(b.level || "")}</span><br><small class="muted">PDF${b.pages ? " · " + b.pages + " S." : ""}</small></div>${b.ready ? `<a class="btn navy sm" href="/api/shop/pdf?band=${b.band}">${X.dl}</a>` : `<span class="small muted">…</span>`}</div>`).join("");
       const pend = (so.orders || []).filter((o) => ["awaiting_payment", "review", "info"].includes(o.status)).length;
       if (r.files.length || bk) { V.innerHTML = top(X.files, `<a class="btn soft sm" href="/shop/orders/">${icon("receipt")} ${X.myOrders}${pend ? ` (${pend})` : ""}</a>`) + bk + r.files.map((f) => `<div class="slot"><div>${icon("notebook")} <b>${esc(f.title)}</b> <span class="pill de">${f.level}</span><br><small class="muted"><bdi dir="ltr">${(f.size / 1048576).toFixed(1)} MB</bdi> · ${X.dlLeft(Math.max(0, r.max - f.used))}</small></div><a class="btn navy sm" href="/api/me/file?id=${f.id}">${X.dl}</a></div>`).join(""); return; }
-      V.innerHTML = top(X.files, `<a class="btn soft sm" href="/shop/orders/">${icon("receipt")} ${X.myOrders}${pend ? ` (${pend})` : ""}</a>`) + (r.files.map((f) => `<div class="slot"><div>${icon("notebook")} <b>${esc(f.title)}</b> <span class="pill de">${f.level}</span><br><small class="muted"><bdi dir="ltr">${(f.size / 1048576).toFixed(1)} MB</bdi> · ${X.dlLeft(Math.max(0, r.max - f.used))}</small></div><a class="btn navy sm" href="/api/me/file?id=${f.id}">${X.dl}</a></div>`).join("") || `<div class="card"><p class="muted mt0">${X.noFiles}</p>${await shopBlock(true)}</div>`);
+      V.innerHTML = top(X.files, `<a class="btn soft sm" href="/shop/orders/">${icon("receipt")} ${X.myOrders}${pend ? ` (${pend})` : ""}</a>`) + (r.files.map((f) => `<div class="slot"><div>${icon("notebook")} <b>${esc(f.title)}</b> <span class="pill de">${f.level}</span><br><small class="muted"><bdi dir="ltr">${(f.size / 1048576).toFixed(1)} MB</bdi> · ${X.dlLeft(Math.max(0, r.max - f.used))}</small></div><a class="btn navy sm" href="/api/me/file?id=${f.id}">${X.dl}</a></div>`).join("") || `<div class="card"><p class="muted mt0">${X.noFiles}</p>${await DD.on(shopBlock(true))}</div>`);
     },
     async certs() {
       V.innerHTML = top(X.certs) + (ME.certificates.map((c) => `<div class="slot"><div>${icon("certificate")} <b class="de">${c.type === "placement" ? "Einstufung" : "Zertifikat"} ${esc(c.level)}</b> · ${c.type === "placement" ? c.score + "/100" : c.score + "%"}<br><small class="muted de">${esc(c.id)} · ${dt(c.issued, { day: "numeric", month: "long", year: "numeric" })}</small></div><div style="display:flex;gap:6px;flex-wrap:wrap"><a class="btn gold sm" href="/cert/?id=${encodeURIComponent(c.id)}" target="_blank">${c.type === "placement" ? X.printC : "📄 " + { ar: "شهادة الامتحان", en: "Exam certificate", de: "Prüfungszertifikat" }[lang]}</a>${c.type === "placement" ? "" : `<a class="btn navy sm" href="/cert/?id=${encodeURIComponent(c.id)}&d=course" target="_blank">🎓 ${{ ar: "شهادة إتمام الكورس", en: "Course certificate", de: "Kursabschluss" }[lang]}</a>`}<button class="btn soft sm" data-copy="${window.DD_SITE || "https://dabeideutsch.com"}/verify/?id=${encodeURIComponent(c.id)}">${X.verify}</button></div></div>`).join("") || `<div class="card empty">${X.noCerts}</div>`);
       V.onclick = (e) => { const b = e.target.closest("[data-copy]"); if (b) DD.copy(b.dataset.copy, b); };
     },
     async rank() {
-      const r = await api("/api/me/leaderboard");
+      const r = await DD.on(api("/api/me/leaderboard"));
       V.innerHTML = top(X.lbTitle) + `<div class="card"><ol class="lb" style="list-style:none;padding:0;margin:0">${r.top.map((x, i) => `<li class="${x.me ? "me" : ""}"><b>${i + 1}. ${esc(x.name)}</b><span>${fmt(x.pts)}</span></li>`).join("") || `<li class="muted" style="display:block">${{ ar: "لا توجد نقاط بعد هذا الشهر. سلّم أول واجب وتظهر هنا أول القائمة.", en: "No points yet this month. Hand in your first homework and you will be the first on this list.", de: "Diesen Monat gibt es noch keine Punkte. Gib deine erste Hausaufgabe ab und du stehst hier ganz oben." }[lang]}</li>`}</ol><p class="muted" style="font-size:14px">${X.lbX}</p></div>`;
     },
     async acct() {
@@ -699,7 +707,7 @@
     localStorage.setItem(CART_KEY, JSON.stringify(cart)); const box = b.closest(".shopc"); if (box) box.outerHTML = await shopBlock(!!box.querySelector(".sbl")); });
   views.shop = async () => {
     const q=new URLSearchParams(location.search), plan=q.get("plan");
-    V.innerHTML=top(SX.shop)+`<div class="card">${pkCards()}</div><div class="card" style="margin-top:14px">${(await shopBlock(true))||"…"}</div>`;
+    V.innerHTML=top(SX.shop)+`<div class="card">${pkCards()}</div><div class="card" style="margin-top:14px">${(await DD.on(shopBlock(true)))||"…"}</div>`;
     if(plan) {
       const card=Array.from(V.querySelectorAll("[data-pk]")).find(el=>el.dataset.pk===plan);
       if(card) {
@@ -731,7 +739,7 @@
   { let q = Promise.resolve(), last = 0;
     for (const k of Object.keys(views)) { const f = views[k]; views[k] = (...a) => { const id = ++last; const run = q.then(() => (id === last ? f.apply(views, a) : undefined)); q = run.catch(() => {}); return run; }; } }
   // a page that could not be drawn: one clear sentence and a button that loads it again, never a technical message
-  const crash = (er) => { try { console.error(er); } catch {}
+  const crash = (er) => { if (er === LEFT) return; try { console.error(er); } catch {}
     const T = { ar: ["لم تُفتح هذه الصفحة", "غالبًا بسبب انقطاع قصير في الاتصال. تقدّمك محفوظ.", "افتحها مرة أخرى", "الرئيسية"], en: ["This page did not open", "Usually a short break in the connection. Your progress is saved.", "Open it again", "Home"], de: ["Diese Seite ließ sich nicht öffnen", "Meist war die Verbindung kurz weg. Dein Fortschritt ist gespeichert.", "Noch einmal öffnen", "Start"] }[lang];
     if (!active && ME.user.role !== "preview" && !(er && er.offline)) { V.innerHTML = `<div class="card" role="status"><h3 class="mt0">🔒 ${SX.lockT}</h3><p>${SX.lockX}</p><button type="button" class="btn gold" data-go="shop">${SX.shop}</button></div>`; return; }
     V.innerHTML = `<div class="card" data-crash="${esc(String((er && er.message) || er).slice(0, 200))}" role="alert"><h3 class="mt0">${T[0]}</h3><p>${T[1]}</p><p style="display:flex;gap:8px;flex-wrap:wrap;margin:0"><button type="button" class="btn gold" onclick="location.reload()">${T[2]}</button><button type="button" class="btn soft" data-go="home">${T[3]}</button></p></div>`; };
@@ -772,7 +780,7 @@
   // leaving a page ends a running recording (microphone off); the student is told, and a homework recording is kept
   const HWREC = {}, leaveRec = () => { const r = window.DRec && DRec.leave ? DRec.leave() : null; if (r) note({ ar: "أوقفنا التسجيل لأنك انتقلت إلى صفحة أخرى." + (r.keep ? " تسجيلك محفوظ في صفحة الواجبات." : ""), en: "Recording stopped because you opened another page." + (r.keep ? " It is kept under Homework." : ""), de: "Die Aufnahme wurde beendet, weil du die Seite gewechselt hast." + (r.keep ? " Sie liegt noch unter Hausaufgaben." : "") }[lang]); };
   const note = (txt, ms = 7000) => { const n = document.createElement("div"); n.className = "card"; n.setAttribute("role", "status"); n.style.cssText = "position:fixed;top:66px;left:50%;transform:translateX(-50%);z-index:1200;margin:0;padding:12px 16px;width:max-content;max-width:min(92vw,460px);box-shadow:0 10px 30px rgba(11,18,34,.3)"; n.textContent = txt; document.body.appendChild(n); setTimeout(() => n.remove(), ms); return n; };
-  const go = (v, push = true) => { if (typeof views[v] !== "function") v = "home"; if (!ME.user.basics && v !== "profile") return profileForm(true); if (window.DSpeak) DSpeak.stop(); if (window.DDIvStop) DDIvStop(); leaveRec(); document.onkeydown = null; const ws = document.getElementById("wsheet"); if (ws) ws.parentNode.removeChild(ws); navOn(v); { const ob = $("#nav .navtabs button.on"), row = ob && ob.parentElement; if (row && row.scrollWidth > row.clientWidth) row.scrollLeft += ob.getBoundingClientRect().left - row.getBoundingClientRect().left - (row.clientWidth - ob.offsetWidth) / 2; } V.onclick = null; V.onchange = null; enter({ v }, push); V.innerHTML = LOADING(); views[v]().catch((e) => crash(e)); window.scrollTo({ top: 0, behavior: "instant" }); };
+  const go = (v, push = true) => { if (typeof views[v] !== "function") v = "home"; if (!ME.user.basics && v !== "profile") return profileForm(true); if (window.DSpeak) DSpeak.stop(); if (window.DDIvStop) DDIvStop(); leaveRec(); DD.leave(); document.onkeydown = null; const ws = document.getElementById("wsheet"); if (ws) ws.parentNode.removeChild(ws); navOn(v); { const ob = $("#nav .navtabs button.on"), row = ob && ob.parentElement; if (row && row.scrollWidth > row.clientWidth) row.scrollLeft += ob.getBoundingClientRect().left - row.getBoundingClientRect().left - (row.clientWidth - ob.offsetWidth) / 2; } V.onclick = null; V.onchange = null; enter({ v }, push); V.innerHTML = LOADING(); views[v]().catch((e) => crash(e)); window.scrollTo({ top: 0, behavior: "instant" }); };
   const menu = (o) => { $("#nav").classList.toggle("mopen", o); const m = $("#bnav [data-menu]"); if (m) m.setAttribute("aria-expanded", String(o)); if (o) { const f = $("#navSheet .mx"); if (f) f.focus(); } };
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && $("#nav").classList.contains("mopen")) { menu(false); const m = $("#bnav [data-menu]"); if (m) m.focus(); } });
   // the highlighted destination: side menu / sheet item, and the bottom bar (Menu is lit for anything inside the sheet)
@@ -782,7 +790,7 @@
   $("#nav").onclick = (e) => { if (e.target.closest("[data-mclose]")) return menu(false); if (e.target.closest("[data-menu]")) return menu(!$("#nav").classList.contains("mopen")); if (e.target.closest("[data-logout]")) { const lo = $("#logout"); if (lo) lo.click(); return; } const bv = e.target.closest("button[data-bv]"); if (bv) return go(bv.dataset.bv); const l = e.target.closest("button[data-l]"); if (l) { if (l.dataset.l !== lang) { fetch("/api/me/profile", { method: "POST", keepalive: true, headers: { "Content-Type": "application/json" }, body: JSON.stringify({ lang: l.dataset.l }) }).catch(() => {}); I18N.set(l.dataset.l); } return; } const b = e.target.closest("button[data-v]"); if (b) go(b.dataset.v); };
   document.addEventListener("click", (e) => { const b = e.target.closest("[data-go]"); if (b) go(b.dataset.go); });
   // pages of the learning area (level / item): the phone's Back button goes back step by step inside the app
-  const lgo = (v, lv, id, push = true) => { if (!ME.user.basics) return profileForm(true); if (window.DSpeak) DSpeak.stop(); if (window.DDIvStop) DDIvStop(); leaveRec(); document.onkeydown = null; const ws = document.getElementById("wsheet"); if (ws) ws.parentNode.removeChild(ws);
+  const lgo = (v, lv, id, push = true) => { if (!ME.user.basics) return profileForm(true); if (window.DSpeak) DSpeak.stop(); if (window.DDIvStop) DDIvStop(); leaveRec(); DD.leave(); document.onkeydown = null; const ws = document.getElementById("wsheet"); if (ws) ws.parentNode.removeChild(ws);
     navOn(v); V.onclick = null; enter({ v, lv, id }, push); V.innerHTML = LOADING(); views[v](lv, id).catch((er) => crash(er)); window.scrollTo({ top: 0, behavior: "instant" }); };
   document.addEventListener("click", (e) => { const b = e.target.closest("[data-lgo]"); if (!b) return; e.preventDefault(); const [v, lv, id] = JSON.parse(b.dataset.lgo); if (returns(v, lv, id)) return history.back(); lgo(v, lv, id); });
   window.addEventListener("popstate", (e) => { const st = e.state || { v: location.hash.slice(1) }; if (!views[st.v]) return; if (st.lv != null || st.id != null) lgo(st.v, st.lv, st.id, false); else go(st.v, false); hold(st.p); });
@@ -829,7 +837,7 @@
     if (!dl || !/^[\w:.-]+$/.test(dl) || (di && !/^[\w:.-]+$/.test(di))) return go(start, false);
     if (one) return lgo(start, dl, di || null, false);
     if (!LEVELS_RX.test(dl)) return go(start, false);
-    navOn(start); enter({ v: start, lv: dl }, false); V.innerHTML = LOADING();
+    DD.leave(); navOn(start); enter({ v: start, lv: dl }, false); V.innerHTML = LOADING();
     await Promise.resolve(views[start](dl)).catch((e) => crash(e));
     if (di) { const b = document.createElement("button"); b.hidden = true; b.dataset.lgo = JSON.stringify([start, dl, di]); document.body.appendChild(b); b.click(); setTimeout(() => b.remove(), 6e3); } };
   const LEVELS_RX = /^(A1|A2|B1|B2|C1)$/;

@@ -428,6 +428,12 @@ const KIND = { gespraech: "", telefon: "", durchsage: "", interview: "", monolog
     const bl = seqBlock(g[0], g[1], g[2]); b.classList.toggle("seqlock", !!bl); if (bl) { b.title = SQ[0]; if (!b.querySelector(".sqi")) b.insertAdjacentHTML("afterbegin", `<span class="sqi" role="img" aria-label="${esc(SQ[0].replace(/^🔒\s*/, ""))}">🔒 </span>`); }
     else { const q = b.querySelector(".sqi"); if (q) q.remove(); } });
   // No aria-disabled on a locked lesson: it stays a working button (it opens the «finish the one before» dialog); the lock is announced by the icon's label.
+  // the first lesson of a level waits for the course state: a moving line at the top shows that the tap was heard, and the tap
+  // still counts when its button was drawn anew meanwhile (not when the student has gone somewhere else)
+  const tapAgain = (b, q) => { const here = DD.here(), to = b.dataset.lgo; let w = document.getElementById("ddWait");
+    if (!w) { w = document.createElement("div"); w.id = "ddWait"; w.setAttribute("role", "status"); w.innerHTML = `<style>#ddWait{position:fixed;inset:0 0 auto 0;height:4px;z-index:1300;overflow:hidden;background:rgba(242,183,5,.25)}#ddWait i{position:absolute;top:0;height:100%;width:35%;background:var(--gold);animation:ddw 1s linear infinite}@keyframes ddw{from{left:-35%}to{left:100%}}</style><i></i>`; document.body.append(w); }
+    q.catch(() => false).then((ok) => { if (w.isConnected) w.remove(); if (!ok || !here()) return; if (b.isConnected) return b.click();
+      const x = document.createElement("button"); x.hidden = true; x.dataset.lgo = to; document.body.append(x); x.click(); x.remove(); }); };
   const seqAsk = (to) => { const old = document.getElementById("seqDlg"); if (old) old.remove();
     document.body.insertAdjacentHTML("beforeend", `<div id="seqDlg" role="dialog" aria-modal="true" style="position:fixed;inset:0;z-index:300;background:rgba(11,18,34,.55);display:grid;place-items:center;padding:16px"><div class="card" style="max-width:420px;text-align:center"><h3 style="margin-top:0">${SQ[0]}</h3><p>${esc(SQ[1](to.t))}</p><p style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:0"><button type="button" class="btn gold" id="seqGo" data-lgo='${esc(JSON.stringify(to.go))}'>${SQ[2]} ${lang === "ar" ? "←" : "→"}</button><button type="button" class="btn soft" id="seqNo">${SQ[3]}</button></p></div></div>`);
     const d = document.getElementById("seqDlg"), close = () => d.remove(); document.getElementById("seqNo").onclick = close; d.onclick = (e) => { if (e.target === d || e.target.id === "seqGo") setTimeout(close, 0); }; document.getElementById("seqGo").focus(); };
@@ -435,7 +441,7 @@ const KIND = { gespraech: "", telefon: "", durchsage: "", interview: "", monolog
   document.addEventListener("keydown", (e) => { const c = e.target.closest && e.target.closest(".tcard[data-lgo]"); if (!c || e.target !== c || !(e.key === "Enter" || e.key === " ")) return; e.preventDefault(); c.click(); });
   document.addEventListener("click", (e) => { const b = e.target.closest && e.target.closest("[data-lgo]"); if (!b || b.id === "seqGo") return; let g; try { g = JSON.parse(b.dataset.lgo); } catch { return; }
     if (!SEQ_ON || !seqKey(g[0], g[2]) || !g[1]) return;
-    if (!SEQ[g[1]]) { e.preventDefault(); e.stopImmediatePropagation(); plan(g[1]).then(() => b.click()).catch(() => {}); return; }
+    if (!SEQ[g[1]]) { e.preventDefault(); e.stopImmediatePropagation(); tapAgain(b, plan(g[1]).then(() => true)); return; }
     const bl = seqBlock(g[0], g[1], g[2]); if (bl) { e.preventDefault(); e.stopImmediatePropagation(); seqAsk(bl); } }, true);
   new MutationObserver(() => { clearTimeout(seqMark.t); seqMark.t = setTimeout(seqMark, 60); }).observe(V, { childList: true, subtree: true });
   // the mastery course: a locked lesson does not open (any link to it, on any page); its button says why. The server sends no
@@ -443,7 +449,7 @@ const KIND = { gespraech: "", telefon: "", durchsage: "", interview: "", monolog
   const cTried = {}, cOn = (lv) => !ENT.all && canCourse(lv);
   document.addEventListener("click", (e) => { const b = e.target.closest && e.target.closest("[data-lgo]"); if (!b || b.closest("#seqDlg")) return; let g; try { g = JSON.parse(b.dataset.lgo); } catch { return; }
     if (!g[1] || !cOn(g[1]) || g[2] == null) return;
-    if (!CS[g[1]] && !cTried[g[1]]) { cTried[g[1]] = 1; e.preventDefault(); e.stopImmediatePropagation(); cState(g[1]).then(() => b.click()); return; }
+    if (!CS[g[1]] && !cTried[g[1]]) { cTried[g[1]] = 1; e.preventDefault(); e.stopImmediatePropagation(); tapAgain(b, cState(g[1]).then(() => true)); return; }
     const x = cLock(g); if (x) { e.preventDefault(); e.stopImmediatePropagation(); cAsk(x); } }, true);
   const cMark = () => document.querySelectorAll("#view [data-lgo]").forEach((b) => { let g; try { g = JSON.parse(b.dataset.lgo); } catch { return; } if (!g[1] || !cOn(g[1]) || g[2] == null) return;
     if (!CS[g[1]]) { if (!cTried[g[1]]) { cTried[g[1]] = 1; cState(g[1]).then(cMark); } return; }
@@ -527,7 +533,7 @@ const KIND = { gespraech: "", telefon: "", durchsage: "", interview: "", monolog
   }
   const spUnit = async (lv, u) => {   // one speaking unit: task, photo, preparation, phrases with audio, recorded model, own recording, speech check, checklist
     if (!u) return views.speak(lv);
-    await cState(lv).catch(() => null);
+    await DD.on(cState(lv).catch(() => null));
     let HW = hwOf(lv, "speak", u.id); const open0 = HW && HW.st !== "pass";   // open0: a recording is handed in
     const back = `<button type="button" class="btn soft sm" data-lgo='${esc(JSON.stringify(["speak", lv]))}'>${icon(lang === "ar" ? "arrow-right" : "arrow-left")} ${L.back}</button>`;
     const SR = window.SpeechRecognition || window.webkitSpeechRecognition, canRec = !!(navigator.mediaDevices && window.MediaRecorder && window.DRec);
@@ -590,7 +596,7 @@ const KIND = { gespraech: "", telefon: "", durchsage: "", interview: "", monolog
   async function mockExam(lv, fresh, no) {
     no = Math.min(MOCKS, Math.max(1, +no || 1));
     const KEY = mockKey(lv, no), Lget = () => { try { return JSON.parse(localStorage.getItem(KEY) || "null"); } catch { return null; } };
-    const [R, H, W, S, E] = await Promise.all([data("reading"), data("listening"), data("writing"), data("speaking").catch(() => ({ units: [] })), data("exams")]);
+    const [R, H, W, S, E] = await DD.on(Promise.all([data("reading"), data("listening"), data("writing"), data("speaking").catch(() => ({ units: [] })), data("exams")]));
     const pick = (arr, n, k) => { const a = arr.slice().sort((x, y) => (x.id < y.id ? -1 : 1)); return a.length ? Array.from({ length: Math.min(n, a.length) }, (_, i) => a[(k * n + i) % a.length]) : []; };
     // (mastery course: only texts whose answers the browser has, i.e. passed lessons; never a locked title card)
     const rT = R.texts.filter((t) => t.lv === lv && !t.lock && !t.kx && (t.q || []).some((q) => q.t === "mc" || q.t === "rf")), hT = H.items.filter((t) => t.lv === lv && !t.lock && !t.kx && (t.q || []).length);
@@ -694,7 +700,7 @@ const KIND = { gespraech: "", telefon: "", durchsage: "", interview: "", monolog
     async learn(lv) {
       css(); lv = myLv(lv);
       // a level of the student's plan opens as a course (weeks → lessons); the skill sections follow as the library
-      const c = canCourse(lv) ? await course(lv, true).catch(() => null) : null, p = await plan(lv), hwr = c ? await api("/api/me/assignments").catch(() => null) : null; if (c) courseCss();
+      const c = canCourse(lv) ? await DD.on(course(lv, true).catch(() => null)) : null, p = await DD.on(plan(lv)), hwr = c ? await DD.on(api("/api/me/assignments").catch(() => null)) : null; if (c) courseCss();
       V.innerHTML = top(L.learn + ` <span class="de">${lv}</span>`) + `<p class="muted">${L.learnX}</p>` + lvBar(lv, "learn") + daily() +
         (lv === "A1" ? `<a class="card" href="${lang === "ar" ? "" : "/en"}/aussprache/" target="_blank" rel="noopener" style="display:flex;gap:12px;align-items:center;margin-bottom:14px;text-decoration:none;color:inherit;border-inline-start:4px solid #2F7A27">${icon("microphone")}<span><b>${L.phonT}</b><br><small class="muted">${L.phonX}</small></span><span aria-hidden="true" style="margin-inline-start:auto">↗</span></a>` : "") +
         (lv === "C1" ? [1, 2].map((v) => `<a class="card" href="/learn/lv/C1/book-c1-${v}.pdf" target="_blank" rel="noopener" style="display:flex;gap:12px;align-items:center;margin-bottom:14px;text-decoration:none;color:inherit;border-inline-start:4px solid var(--gold)">${icon("book-2")}<span><b>${{ ar: "كتاب", en: "Book", de: "Buch" }[lang]} C1.${v} (PDF)</b> <span class="muted de" lang="de" dir="ltr">${v === 1 ? "Arbeit, Stadt &amp; Gesellschaft" : "Umwelt, Gesundheit &amp; Bildung"}</span><br><small class="muted">${{ ar: `الوحدات ${v === 1 ? "1–6" : "7–12"}: نصوص مصوّرة ومفردات وقواعد واستماع ومحادثة وكتابة واختبار، مع كل الحلول`, en: `Units ${v === 1 ? "1–6" : "7–12"}: illustrated texts, vocabulary, grammar, listening, speaking, writing and a test, with all answers`, de: `Kapitel ${v === 1 ? "1–6" : "7–12"}: Texte, Wortschatz, Grammatik, Hören, Sprechen, Schreiben und Übungstest mit Lösungen` }[lang]}</small></span><span aria-hidden="true" style="margin-inline-start:auto">↗</span></a>`).join("") : "") +
@@ -709,8 +715,8 @@ const KIND = { gespraech: "", telefon: "", durchsage: "", interview: "", monolog
       V.onclick = (e) => onLv(e);
     },
     async read(lv, id) {
-      css(); await ready; lv = myLv(lv); const R = await data("reading");
-      if (!CRED && R.texts.some((t) => /^de\//.test(t.img))) CRED = await fetch("/learn/img/de/credits.json").then((r) => r.json()).catch(() => ({}));
+      css(); await DD.on(ready); lv = myLv(lv); const R = await DD.on(data("reading"));
+      if (!CRED && R.texts.some((t) => /^de\//.test(t.img))) CRED = await DD.on(fetch("/learn/img/de/credits.json").then((r) => r.json()).catch(() => ({})));
       if (!id) {
         const T = R.texts.filter((t) => t.lv === lv);
         V.innerHTML = top(L.read) + `<p class="muted">${L.readX}</p>` + lvBar(lv, "read") + `<div class="grid g2">` + T.map((t) => `<div class="card tcard" role="button" tabindex="0" data-lgo='${esc(JSON.stringify(["read", lv, t.id]))}'>${t.img ? `<img src="/learn/img/${esc(t.img)}" alt="" loading="lazy" style="background:#EEF2F8">` : `<div style="height:8px"></div>`}<div class="b"><h3 class="mt0 de">${esc(t.title)}</h3><p class="muted mt0">${esc(lang === "de" ? "" : t[lang] || t.en)}</p><span class="pill">${t.words} ${L.words}</span> <span class="pill">${t.min} ${L.min}</span> <span class="pill">${NN(t, "q")} ${L.qs}</span>${got("read", t.id) ? ` <span class="pill" style="background:#E8F7EE">✓ ${P.read[t.id]}%</span>` : ""}</div></div>`).join("") + `</div>` + myWords(R);
@@ -736,7 +742,7 @@ const KIND = { gespraech: "", telefon: "", durchsage: "", interview: "", monolog
       V.onclick = (e) => { const w = e.target.closest("w"); if (w) sheet(R, +w.dataset.k, w); };
     },
     async write(lv, id) {
-      css(); lv = myLv(lv); const Wd = await data("writing"); await cState(lv).catch(() => null);
+      css(); lv = myLv(lv); const Wd = await DD.on(data("writing")); await DD.on(cState(lv).catch(() => null));
       if (!id) {
         const T = Wd.tasks.filter((t) => t.lv === lv);
         V.innerHTML = top(L.write) + `<p class="muted">${L.writeX}</p><p class="muted" style="font-size:.85em">ⓘ ${L.wNote}</p>` + lvBar(lv, "write") +
@@ -794,7 +800,7 @@ const KIND = { gespraech: "", telefon: "", durchsage: "", interview: "", monolog
       V.onclick = (e) => { const c = e.target.closest("[data-red]"); if (!c) return; const s = ta.selectionStart ?? ta.value.length; ta.value = ta.value.slice(0, s) + (s && !/\s$/.test(ta.value.slice(0, s)) ? " " : "") + c.dataset.red + " " + ta.value.slice(s); wc(); ta.focus(); };
     },
     async prep(lv, testId) {
-      css(); lv = myLv(lv); const E = await data("exams"), X = (E.levels || {})[lv];
+      css(); lv = myLv(lv); const E = await DD.on(data("exams")), X = (E.levels || {})[lv];
       // a level outside the plan: only the level bar with its lock card (the exam data of that level is not sent)
       if (!X) { V.innerHTML = top(L.prep + ` <span class="de">${lv}</span>`) + `<p class="muted">${L.prepX}</p>` + lvBar(lv, "prep"); V.onclick = (e) => onLv(e); return; }
       // «mock» (older links, the homework plan) opens the exam in progress, else the first one not done yet
@@ -823,7 +829,7 @@ const KIND = { gespraech: "", telefon: "", durchsage: "", interview: "", monolog
     async fun(lv, id) {
       const plFor = (F, l) => { const c = (x) => { const [a, b] = (x.range || x.lv).split("–").map((q) => LV.indexOf(q)); return LV.slice(a, (b === undefined ? a : b) + 1); };   // a playlist marked "B2–C1" belongs to both levels
         return (F.playlists || []).filter((x) => l ? c(x).includes(l) : c(x).some(canSee)); };
-      css(); const F = await data("fun"), S = Object.fromEntries(F.series.map((s) => [s.id, s]));
+      css(); const F = await DD.on(data("fun")), S = Object.fromEntries(F.series.map((s) => [s.id, s]));
       if (!id) {
         lv = LV.includes(lv) && canSee(lv) ? lv : "";
         const T = F.items.filter((t) => (!lv || t.lv === lv) && canSee(t.lv));
@@ -859,12 +865,12 @@ const KIND = { gespraech: "", telefon: "", durchsage: "", interview: "", monolog
         const v = e.target.closest("[data-svw]"); if (!v) return; const [de, ar, en] = JSON.parse(v.dataset.svw); P.words = P.words || {}; P.words[de] = P.words[de] ? 0 : ["", ar, en]; save(); v.textContent = (P.words[de] ? "★ " : "☆ ") + L.saveW; };
     },
     async words(lv, mode) {
-      css(); await ready; lv = myLv(lv); const D = deck(), du = D.filter(isDue), learned = D.filter((w) => w.s.b >= 5).length;
+      css(); await DD.on(ready); lv = myLv(lv); const D = deck(), du = D.filter(isDue), learned = D.filter((w) => w.s.b >= 5).length;
       const back = `<button type="button" class="btn soft sm" data-lgo='${esc(JSON.stringify(["words", lv]))}'>${icon(lang === "ar" ? "arrow-right" : "arrow-left")} ${L.back}</button>`;
       const mean = (w) => (lang === "ar" ? w.ar || w.en : w.en || w.ar);
       if (!mode) {
         // «add words» buttons only for levels whose word lists this student can load (the data follows the plan): UI-15
-        const F0 = await data("fun").catch(() => ({})), SL = LV.filter((l) => ((F0 && F0.items) || []).some((x) => x.lv === l && (x.words || []).length));
+        const F0 = await DD.on(data("fun").catch(() => ({}))), SL = LV.filter((l) => ((F0 && F0.items) || []).some((x) => x.lv === l && (x.words || []).length));
         V.innerHTML = top(L.vocab) + `<p class="muted">${L.wordsX}</p>` +
           `<div class="card" style="margin-bottom:14px;display:flex;justify-content:space-around;text-align:center;gap:8px">${[[du.length, L.due], [D.length, L.total], [learned, L.learned]].map(([n, t]) => `<div><b style="font-size:28px;display:block">${n}</b><span class="muted small">${t}</span></div>`).join("")}</div>` +
           (D.length ? `<div class="card" style="margin-bottom:14px;display:flex;gap:8px;flex-wrap:wrap;align-items:center">${du.length ? goBtn(["words", lv, "cards"], `${L.review} (${du.length})`) + goBtn(["words", lv, "type"], `${L.typeIt}`, "navy") : `<span>${L.noneDue}</span> ` + goBtn(["words", lv, "all"], L.practiceAll, "navy")}</div>` : `<div class="card" style="margin-bottom:14px"><p class="mt0">${L.emptyW}</p></div>`) +
@@ -881,12 +887,12 @@ const KIND = { gespraech: "", telefon: "", durchsage: "", interview: "", monolog
           for (const it of F.items.filter((x) => x.lv === b.dataset.starter)) for (const [de, ar, en] of it.words) if (!P.words[de] && n < 15) { P.words[de] = ["", ar, en]; n++; }
           if (n) save();
           // say what happened: n words added, or none because they are all in the list already (UI-15)
-          await views.words(lv); const c = V.querySelector("[data-starter]"); if (c) c.parentElement.insertAdjacentHTML("afterend", `<p class="small muted" role="status" style="margin:-6px 0 14px">${n ? "＋ " + L.vocAdd(n) : L.starterNone}</p>`); };
+          await DD.on(views.words(lv)); const c = V.querySelector("[data-starter]"); if (c) c.parentElement.insertAdjacentHTML("afterend", `<p class="small muted" role="status" style="margin:-6px 0 14px">${n ? "＋ " + L.vocAdd(n) : L.starterNone}</p>`); };
         return;
       }
       let Q, vocSet = null;
       if (/^t:/.test(mode)) {   // vocabulary set of one reading text: add its key words to the deck, then flash cards with exactly these words
-        const R = await data("reading"), t = R.texts.find((x) => x.id === mode.slice(2)); if (!t) return views.words(lv);
+        const R = await DD.on(data("reading")), t = R.texts.find((x) => x.id === mode.slice(2)); if (!t) return views.words(lv);
         P.words = P.words || {}; let n = 0; const set = new Set();
         for (const k of t.voc || []) { const e = R.lex[k]; if (!e) continue; set.add(e[0]); if (!P.words[e[0]]) { P.words[e[0]] = [e[1], e[2], e[3]]; n++; } }
         save(); vocSet = t.id; mode = "cards";   // the set counts as done only after going through all its cards (audit #79)
@@ -929,7 +935,7 @@ const KIND = { gespraech: "", telefon: "", durchsage: "", interview: "", monolog
       card();
     },
     async gram(lv, id) {
-      css(); lv = myLv(lv); const G = await data("grammar"), R = await data("reading"), PG = P.gram || {};
+      css(); lv = myLv(lv); const G = await DD.on(data("grammar")), R = await DD.on(data("reading")), PG = P.gram || {};
       const ttl = (g) => lang === "de" ? g.de : `<span class="de">${esc(g.de)}</span> <span class="muted small">· ${esc(g[lang] || g.en)}</span>`;
       if (!id) {
         const T = G.topics.filter((g) => g.lv === lv), weak = T.filter((g) => PG[g.id] > 1 && PG[g.id] < 70);
@@ -957,7 +963,7 @@ const KIND = { gespraech: "", telefon: "", durchsage: "", interview: "", monolog
       };
     },
     async speak(lv, id) {
-      css(); await ready; lv = myLv(lv); const R = await data("reading"), SP = await data("speaking").catch(() => ({ units: [] })); await cState(lv).catch(() => null);
+      css(); await DD.on(ready); lv = myLv(lv); const R = await DD.on(data("reading")), SP = await DD.on(data("speaking").catch(() => ({ units: [] }))); await DD.on(cState(lv).catch(() => null));
       if (id && id.startsWith("s-")) return spUnit(lv, SP.units.find((u) => u.id === id));
       if (!id) {
         const T = R.texts.filter((t) => t.lv === lv), U = SP.units.filter((u) => u.lv === lv);
@@ -991,7 +997,7 @@ const KIND = { gespraech: "", telefon: "", durchsage: "", interview: "", monolog
       step();
     },
     async hear(lv, id) {
-      css(); await ready; lv = myLv(lv); const H = await data("listening");
+      css(); await DD.on(ready); lv = myLv(lv); const H = await DD.on(data("listening"));
       if (!id) {
         const T = H.items.filter((t) => t.lv === lv);
         V.innerHTML = top(L.hear) + `<p class="muted">${L.hearX}</p>` + lvBar(lv, "hear") + `<div class="card" style="margin-bottom:14px"><b>${L.how}:</b> ${esc(tx(H.how))}</div><div class="grid g2">` +
@@ -1018,9 +1024,9 @@ const KIND = { gespraech: "", telefon: "", durchsage: "", interview: "", monolog
       V.onclick = (e) => { const b = e.target.closest("[data-say]"); if (b) return speak(b.dataset.say, 0.9); if (e.target.closest("[data-saveall]")) $("#saR").textContent = L.savedAll(saveAll(d.words)); };
     },
     async beruf(f, sub) {
-      css(); await ready;
+      css(); await DD.on(ready);
       if (!ENT.all && !ENT.paid && !(ENT.sec || []).includes("beruf")) { V.innerHTML = top(L.beruf || "Beruf") + lockCard({ t: KX.lock, x: KX.paidOnly, start: !ENT.trial }); return; }
-      const B = await data("beruf"), PB = P.beruf || {};
+      const B = await DD.on(data("beruf")), PB = P.beruf || {};
       const nm = (x) => lang === "de" ? x.de : x.t[lang] || x.t.en, mean = (w) => lang === "ar" ? w[1] : w[2];
       const back = (g) => `<button type="button" class="btn soft sm" data-lgo='${esc(JSON.stringify(g))}'>${icon(lang === "ar" ? "arrow-right" : "arrow-left")} ${L.back}</button>`;
       const doneOf = (F) => [...F.units, ...F.tasks, { id: F.id + ":w" }].filter((u) => PB[u.id]).length, allOf = (F) => F.units.length + F.tasks.length + 1;
@@ -1094,7 +1100,7 @@ const KIND = { gespraech: "", telefon: "", durchsage: "", interview: "", monolog
       };
     },
     async dict(lv, id) {
-      css(); await ready; lv = myLv(lv); const R = await data("reading");
+      css(); await DD.on(ready); lv = myLv(lv); const R = await DD.on(data("reading"));
       if (!id) {
         const T = R.texts.filter((t) => t.lv === lv);
         V.innerHTML = top(L.dict) + `<p class="muted">${L.dictX}</p>` + lvBar(lv, "dict") + `<div class="grid g2">` + T.map((t) => t.lock ? lockT(lv, t) : `<div class="card"><h3 class="mt0 de">${esc(t.title)}</h3><p class="muted mt0">${sents(t).length} ${L.sents}${got("dict", t.id) ? ` · ✓ ${P.dict[t.id]}%` : ""}</p>${goBtn(["dict", lv, t.id], "" + L.go + (lang === "ar" ? " ←" : " →"))}</div>`).join("") + `</div>`;
@@ -1165,8 +1171,8 @@ const KIND = { gespraech: "", telefon: "", durchsage: "", interview: "", monolog
     lv = myLv(lv);
     // a course level: today's step is the next lesson of the course (week, kind, title) and the course progress
     const gated = canCourse(lv);
-    const c = gated ? await course(lv, true) : null;
-    const p = c ? {} : await plan(lv);
+    const c = gated ? await DD.on(course(lv, true)) : null;
+    const p = c ? {} : await DD.on(plan(lv));
     if (c) { p.pct = c.pct; p.next = c.next ? { st: CX.wk(c.next.w) + " · " + (CX.k[c.next.k] || CL.hwK), t: c.next.t, go: c.next.k === "hw" ? ["learn", lv] : c.next.go }
       : c.waiting ? { st: CX.wk(c.waiting.w), t: CL.waiting(c.waiting.w), go: ["learn", lv] } : null; }
     return `<div class="card" id="todayC" style="border:2px solid var(--gold);background:linear-gradient(135deg,#FFF9E6,#fff)"><h3 class="mt0">${icon("rocket")} ${L.today}: ${L.todayX}</h3>${p.next ? `<p class="mt0"><b>${esc(p.next.st)}</b> – <span class="de">${esc(p.next.t)}</span></p>` : ""}<div style="margin:8px 0 10px">${bar(p.pct)}<small class="muted">${L.progress} ${lv}: ${p.pct}%</small></div><p class="small" style="margin:0 0 10px">🔥 <b>${streak()}</b> ${streak() === 1 ? L.streak1 : L.streak} · ${L.goal}: <span class="dots">${Array.from({ length: P.goal || 3 }, (_, i) => `<i class="${i < Math.min(P.goal || 3, (P.days || {})[today()] || 0) ? "on" : ""}" style="width:10px;height:10px"></i>`).join("")}</span>${deck().filter(isDue).length ? ` · <button type="button" class="btn soft sm" data-lgo='["words"]'>${deck().filter(isDue).length} ${L.due}</button>` : ""}</p>${p.next ? goBtn(p.next.go, L.go + (lang === "ar" ? " ←" : " →")) + " " : ""}<button type="button" class="btn soft sm" data-go="learn">${L.learn}</button></div>`;
@@ -1175,7 +1181,7 @@ const KIND = { gespraech: "", telefon: "", durchsage: "", interview: "", monolog
   for (const v of ["gram", "words", "read", "hear", "dict", "fun", "speak", "write", "prep"]) {
     const f = views[v]; if (!f) continue; views[v] = async function (lv, id) {
       const l = myLv(lv);
-      if (id != null && cOn(l)) { const S = await cState(l, true).catch(() => null), x = S && cLock([v, l, id]);
+      if (id != null && cOn(l)) { const S = await DD.on(cState(l, true).catch(() => null)), x = S && cLock([v, l, id]);
         if (x) { courseCss(); V.innerHTML = top(CL.lockT, goBtn(["learn", l], icon(lang === "ar" ? "arrow-right" : "arrow-left") + " " + CX.outline, "soft")) + `<div class="card lockc" id="cLockV" style="border:2px solid var(--gold);background:#FFFBEA"><h3 class="mt0">🔒 <span class="de">${esc(x.it.t)}</span></h3><p>${esc(lockText(x.it.lock))}</p>${x.it.lock.r === "week" ? missHtml(S, x.it.lock.w) : ""}${S.waiting ? `<p class="small muted">${esc(CL.waiting(S.waiting.w))}</p>` : ""}<p style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:0">${nextBtn(S)}${goBtn(["learn", l], CX.outline, "soft")}</p></div>`; V.onclick = null; return; } }
       const r = await f.apply(this, arguments); await courseNav(v, l, id).catch(() => {}); return r; };
   }

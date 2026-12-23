@@ -33,7 +33,7 @@ window.DDLive = (() => {
   // the countdown; when the door opens or the lesson starts the page asks the server again (only while it is on screen)
   const clock = (root, L, again) => { clearInterval(tick); const el = root.querySelector("#lvNext"); if (!el) return; const at = +el.dataset.at, b = el.querySelector("[data-join]");
     tick = setInterval(() => { if (!el.isConnected) return clearInterval(tick); const c = el.querySelector("[data-lvc]"), n = Date.now(); if (c) c.textContent = `${L.at} ${left(at, L)}`; if ((b.disabled && n >= at - 36e5 && n < at - 36e5 + 3e4) || (c && n >= at)) { clearInterval(tick); again(); } }, 2e4); };
-  const view = async (V, o) => { css(); const { api, post, esc, icon, lang, top, dt } = o, L = T[lang] || T.ar, r = await api("/api/me/sessions"), used = r.used != null ? r.used : r.mine.length;
+  const view = async (V, o) => { css(); const { api, post, esc, icon, lang, top, dt } = o, L = T[lang] || T.ar, r = await DD.on(api("/api/me/sessions")), used = r.used != null ? r.used : r.mine.length;
     const again = () => view(V, o), fd = (d) => d ? new Date(d).toLocaleDateString(lang === "ar" ? "ar-EG-u-nu-latn" : lang, { day: "numeric", month: "short", year: "numeric" }) : "";
     if (!r.total && !r.mine.length) { V.innerHTML = top(L.t) + `<div class="card" id="sessNone"><p style="margin-top:0">${L.noPk}</p><a class="btn gold" href="#shop" data-go="shop">${L.up} ${lang === "ar" ? "←" : "→"}</a> <a class="btn soft" href="#msgs" data-go="msgs">${L.msg}</a></div>`; return; }
     const coming = r.mine.filter((m) => !over(m) && !m.attended).sort((a, b) => a.starts_at < b.starts_at ? -1 : 1), past = r.mine.filter((m) => over(m) || m.attended).sort((a, b) => a.starts_at < b.starts_at ? 1 : -1), first = coming[0];
@@ -49,7 +49,7 @@ window.DDLive = (() => {
     V.onclick = async (e) => { const t = e.target.closest("button"); if (!t) return; const say = (x) => { const m = V.querySelector("#sm"); if (m) { m.className = "msg err"; m.textContent = x; } };
       if (t.dataset.join) { t.disabled = true; await join(t.dataset.join, post, L, say); t.disabled = false; return; }
       if (t.dataset.cancel && !confirm(L.cancelQ)) return;
-      if (t.dataset.book || t.dataset.cancel) { t.disabled = true; const res = await post("/api/me/sessions", t.dataset.book ? { slot_id: +t.dataset.book, lang } : { slot_id: +t.dataset.cancel, cancel: 1, lang }); if (res.ok) { await again(); V.scrollIntoView({ block: "start" }); } else { t.disabled = false; say(res.error || L.err.x); } } }; };
+      if (t.dataset.book || t.dataset.cancel) { t.disabled = true; const res = await DD.on(post("/api/me/sessions", t.dataset.book ? { slot_id: +t.dataset.book, lang } : { slot_id: +t.dataset.cancel, cancel: 1, lang })); if (res.ok) { await again(); V.scrollIntoView({ block: "start" }); } else { t.disabled = false; say(res.error || L.err.x); } } }; };
   // the card on the home page, only when a lesson is less than a day away
   const home = (el, m, o) => { if (!el || !m || m.kind !== "session" || over(m) || Date.parse(m.starts_at) - Date.now() > 864e5) return; css(); const L = T[o.lang] || T.ar; el.innerHTML = hero(m, { ...o, home: 1 }, L);
     el.onclick = async (e) => { const t = e.target.closest("[data-join]"); if (!t) return; e.stopPropagation(); t.disabled = true; await join(t.dataset.join, o.post, L, (x) => { el.querySelector("#lvM").textContent = x; }); t.disabled = false; }; };

@@ -49,7 +49,7 @@ window.DDKids = (ctx) => {
   const page = (h) => { V.innerHTML = `<div class="kq">${h}</div>`; };
 
   const home = async () => {
-    const d = await load(); await ready; const all = d.units, S = all.map((u) => stars(u.id)), cur = all.find((u) => !(P.kids && P.kids[u.id] && P.kids[u.id].done)) || all[0];
+    const d = await DD.on(load()); await DD.on(ready); const all = d.units, S = all.map((u) => stars(u.id)), cur = all.find((u) => !(P.kids && P.kids[u.id] && P.kids[u.id].done)) || all[0];
     const days = P.days || {}; let run = 0; for (let t = new Date(); run < 999; t = new Date(t - 864e5)) { const k = t.toISOString().slice(0, 10); if (days[k]) run++; else if (run || t.toDateString() !== new Date().toDateString()) break; }
     const card = (u) => { const n = S[u.n - 1], off = !OPEN && u.n > 1; return `<button type="button" class="kq-u${u === cur ? " cur" : ""}${off ? " off" : ""}" ${lgo(u.id)}>${u.img ? `<img src="${esc(u.img)}" alt="" width="400" height="300" loading="lazy">` : `<span class="kd-e kd-ce" aria-hidden="true">${esc(u.e || "📘")}</span>`}<i>${off ? "🔒" : u.n}</i><b class="de" lang="de" dir="ltr">${esc(u.t.de)}</b><small>${esc(lang === "de" ? L.unit + " " + u.n : T3(u.t))}</small><span class="st" role="img" aria-label="${n} / 3 ${L.stars}">${[1, 2, 3].map((k) => (k <= n ? "⭐" : "<em>⭐</em>")).join("")}</span></button>`; };
     page(`<section class="kd-hero kq-hero">${cur.img ? `<img src="${esc(cur.img)}" alt="" width="800" height="600">` : `<span class="kd-e kd-ce" aria-hidden="true">${esc(cur.e || "📘")}</span>`}<div><h2>${esc(L.hi(String(ctx.name || "").split(" ")[0]))}</h2><div class="kq-chips"><span class="y">⭐ ${S.reduce((a, b) => a + b, 0)} ${L.stars}</span><span>🏁 ${all.filter((u) => P.kids && P.kids[u.id] && P.kids[u.id].done).length} / ${all.length}</span>${run ? `<span>🔥 ${run} ${L.days}</span>` : ""}</div>
@@ -162,7 +162,7 @@ window.DDKids = (ctx) => {
     mission(u, S) { S.innerHTML = `<div class="kd-two">${u.img ? `<img class="kd-s" src="${esc(u.img)}" alt="" width="800" height="600" loading="lazy">` : "<i></i>"}<div><p style="font-size:21px;font-weight:600;margin:0 0 16px">${esc(u.m[lang] || u.m.en)}</p><button type="button" class="kq-btn" id="kdOk">${L.did}</button></div></div>`; S.querySelector("#kdOk").onclick = () => setSc(u, "mission", 100); },
   };
   const unit = async (id, step, k0) => {
-    const d = await load(); await ready; const u = d.units.find((x) => x.id === id); if (!u) return home(); hush();
+    const d = await DD.on(load()); await DD.on(ready); const u = d.units.find((x) => x.id === id); if (!u) return home(); hush();
     const top = `<div class="kq-top"><button type="button" class="kq-x" aria-label="${L.map}" ${lgo()}>${lang === "ar" ? "→" : "←"}</button><div><h2 class="de" lang="de" dir="ltr">${esc(u.t.de)}</h2><small>${L.unit} ${u.n}${lang === "de" ? "" : " · " + esc(T3(u.t))}</small></div></div>`;
     if (!u.w) { page(`${top}<section class="kq-b" style="text-align:center">${u.img ? `<img class="kd-cov" src="${esc(u.img)}" alt="" width="800" height="600">` : `<span class="kd-e kd-ce" aria-hidden="true">${esc(u.e || "📘")}</span>`}<h3>🔒 ${L.lock}</h3><p>${L.lockX}</p><button type="button" class="kq-btn" data-go="shop">${L.see}</button></section>`); return; }
     const S = steps(), st = seen(u.id), has = (k) => (k === "video" ? !!u.v : S.includes(k)), full = (p) => p[1].filter(has).every((k) => st[k] > 0), PS = PG.filter((p) => p[1].some(has));

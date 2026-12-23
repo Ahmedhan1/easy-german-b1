@@ -52,12 +52,12 @@ table.t{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;o
     <button data-admin data-v="reading">📰 القراءة اليومية</button><button data-admin data-v="videos">🎬 فيديوهات القواعد</button><button data-admin data-v="settings">⚙️ الإعدادات والباقات</button><button data-admin data-v="ai">🤖 التصحيح الفوري (إعدادات)</button><button data-admin data-v="signature">✍️ التوقيع على الشهادات</button><button data-admin data-v="account">🔐 الحساب</button><button type="button" id="pvGo">👀 عرض المنصة كطالب</button><a class="sideLink" href="/" target="_blank" rel="noopener">↗ فتح الموقع</a></aside>
   <main class="mainA" id="view"></main>
 </div>
-<script src="/assets/site.js?v=9edb6ad8e2"></script>
+<script src="/assets/site.js?v=4675b79522"></script>
 <script src="liverec.js?v=04646d046f"></script>
 <script src="live.js?v=0253bb9af4"></script>
 <script src="reading.js?v=b32523c07f"></script>
 <script src="follow.js?v=9ef2686bda"></script>
-<script src="/app/mybooks.js?v=7e239c855b"></script>
+<script src="/app/mybooks.js?v=18803cce27"></script>
 <script>
 (() => {
   const { $, $$, esc, wa } = DD;
@@ -824,17 +824,20 @@ const emailHtml = (e) => esc(e || "").replace(/([@.])/g, "<wbr>$1").replace(/-/g
   let ROLE = "admin", PERMS = [];
   const CAN = (k) => ROLE === "admin" || PERMS.includes(k);
   const VIEW_PERM = { overview: "overview", assign: "assign", files: "files", questions: "questions", slots: "slots", packages: "packages", placements: "placements", shop: "shop" };
+  let picked = false;   // a page opened from the side menu while the panel is still starting stays open
   async function start() {
-    $("#ui").classList.remove("hide");
+    picked = false; $("#ui").classList.remove("hide");
     const w = await api("whoami").catch(() => ({ role: "admin" })); ROLE = w.role || "admin"; PERMS = w.perms || [];
     if (ROLE !== "admin") {
       // a trainer sees their own pages plus the admin pages the admin allowed
       $$(".side button[data-v]").forEach((b) => { const v = b.dataset.v; if (b.hasAttribute("data-admin") ? !(VIEW_PERM[v] && CAN(VIEW_PERM[v])) : (VIEW_PERM[v] && !CAN(VIEW_PERM[v]))) b.remove(); });
       const ord = (location.hash.match(/order=([A-Z0-9]{4,20})/) || [])[1];
       if (ord && CAN("shop")) { $$(".side button").forEach((b) => b.classList.toggle("on", b.dataset.v === "shop")); return views.shop(ord).catch(() => {}); }
+      if (picked && $(".side button.on")) return;
       $$(".side button").forEach((b) => b.classList.remove("on")); $(".side button[data-v=queue]").classList.add("on"); return views.queue().catch(() => {}); }
     const ord = (location.hash.match(/order=([A-Z0-9]{4,20})/) || [])[1];
     if (ord && CAN("shop")) { $$(".side button").forEach((b) => b.classList.toggle("on", b.dataset.v === "shop")); return views.shop(ord).catch(() => {}); }
+    if (picked) return;
     views.overview().catch(() => {});
   }
   // one page at a time: views load in order and only the last one asked for is shown, so a slow page can
@@ -851,7 +854,7 @@ const emailHtml = (e) => esc(e || "").replace(/([@.])/g, "<wbr>$1").replace(/-/g
   const side = $(".side"), mm = $("#mMenu");
   mm.onclick = () => { const o = side.classList.toggle("open"); mm.setAttribute("aria-expanded", String(o)); };
   side.addEventListener("click", (e) => { const b = e.target.closest("button[data-v], #pvGo, .sideLink"); if (!b) return; side.classList.remove("open"); mm.setAttribute("aria-expanded", "false"); if (b.dataset.v) { mm.querySelector("span").textContent = b.childNodes[0].textContent.trim(); scrollTo(0, 0); } });
-  $$(".side button[data-v]").forEach((b) => b.onclick = () => { $$(".side button").forEach((x) => x.classList.toggle("on", x === b)); V.onclick = null; V.innerHTML = '<p class="muted">بيحمّل…</p>'; views[b.dataset.v]().catch((e) => { if (!/^(login|offline|refused|bad response)$/.test(e.message)) { notify("✗ الصفحة دي محمّلتش: " + e.message, false); window.DDERR && DDERR("admin view " + b.dataset.v + ": " + e.message, true); } }); });
+  $$(".side button[data-v]").forEach((b) => b.onclick = () => { picked = true; $$(".side button").forEach((x) => x.classList.toggle("on", x === b)); V.onclick = null; V.innerHTML = '<p class="muted">بيحمّل…</p>'; views[b.dataset.v]().catch((e) => { if (!/^(login|offline|refused|bad response)$/.test(e.message)) { notify("✗ الصفحة دي محمّلتش: " + e.message, false); window.DDERR && DDERR("admin view " + b.dataset.v + ": " + e.message, true); } }); });
   // open the student platform as a student subscribed to every level and all books (hidden preview account)
   $("#pvGo").onclick = async () => { const w = window.open("about:blank", "_blank");
     try { const r = await api("preview", { method: "POST" }); if (!r.ok) throw new Error(r.error || "x"); if (w) w.location = r.url; else location.href = r.url; }

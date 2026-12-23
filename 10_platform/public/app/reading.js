@@ -60,7 +60,7 @@ window.DDReading = (ctx) => {
   let AU = null; const hush = () => { if (AU) { AU.pause(); AU = null; } }; addEventListener("hashchange", hush); addEventListener("popstate", hush);
 
   views.mag = async () => {
-    css(); css2(); hush(); const R = await api("/api/me/reading"); if (!R.ok) return off();
+    css(); css2(); hush(); const R = await DD.on(api("/api/me/reading")); if (!R.ok) return off();
     let tab = "now", lv = myLv();
     // the articles of one topic (five levels) belong together; other articles stay single
     const topics = [], by = new Map(), rest = [];
@@ -82,7 +82,7 @@ window.DDReading = (ctx) => {
   };
 
   views.maga = async (lv0, id) => {
-    css(); css2(); hush(); const R = await api("/api/me/reading/a?id=" + encodeURIComponent(id)); if (!R.ok) { V.innerHTML = top(T.mag) + `<div class="card">${esc(T.empty)}</div><p><button class="btn soft" data-lgo='["mag"]'>${esc(T.back)}</button></p>`; return; }
+    css(); css2(); hush(); const R = await DD.on(api("/api/me/reading/a?id=" + encodeURIComponent(id))); if (!R.ok) { V.innerHTML = top(T.mag) + `<div class="card">${esc(T.empty)}</div><p><button class="btn soft" data-lgo='["mag"]'>${esc(T.back)}</button></p>`; return; }
     const a = R.a, W = a.words || [], src = a.src || {}, P = a.pack, au = (P && P.audio) || [];
     // only recorded voices (no browser voice): the key words of the magazine have their own, other words those of the platform
     const canSay = (t, f) => !!f || !!(window.DSpeak && DSpeak.has && DSpeak.has(t));
@@ -169,7 +169,7 @@ window.DDReading = (ctx) => {
   views.vocab = async () => {
     css(); let q = "", lv = "", st = "";
     const draw = async () => {
-      const R = await api(`/api/me/vocab?q=${encodeURIComponent(q)}&lv=${lv}&st=${st}`); if (!R.ok) return off();
+      const R = await DD.on(api(`/api/me/vocab?q=${encodeURIComponent(q)}&lv=${lv}&st=${st}`)); if (!R.ok) return off();
       V.innerHTML = top(T.words, `<button class="btn soft sm" type="button" data-lgo='["mag"]'>${esc(T.mag)}</button>`)
         + `<p class="muted" id="vcTot">${esc(T.total(R.total, R.due, R.learned))}</p>`
         + `<div class="card" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><input class="f" id="vcQ" type="search" placeholder="${esc(T.search)}" aria-label="${esc(T.search)}" value="${esc(q)}" style="flex:1;min-width:160px">
@@ -185,18 +185,18 @@ window.DDReading = (ctx) => {
       V.querySelector("#vcSt").onchange = (e) => { st = e.target.value; draw(); };
       V.onclick = async (e) => {
         const s = e.target.closest("[data-vsay]"); if (s) { hush(); if (s.dataset.au) { AU = new Audio("/api/mag/" + s.dataset.au); AU.play().catch(() => {}); } else DSpeak.speak([["N", s.dataset.vsay]], 0.9); return; }
-        const d = e.target.closest("[data-vdel]"); if (d) { await post("/api/me/vocab/del", { id: +d.dataset.vdel }); return draw(); }
+        const d = e.target.closest("[data-vdel]"); if (d) { await DD.on(post("/api/me/vocab/del", { id: +d.dataset.vdel })); return draw(); }
         if (e.target.closest("#vcRev")) return review();
       };
     };
     // review: the due words one by one, meaning hidden until asked; «knew it» moves the word up a box (1, 2, 4, 8 … days)
     const review = async () => {
-      const R = await api("/api/me/vocab?st=due"); let i = 0; const list = R.items || [];
+      const R = await DD.on(api("/api/me/vocab?st=due")); let i = 0; const list = R.items || [];
       const show = () => { if (i >= list.length) { V.innerHTML = top(T.words) + `<div class="card" id="vcFin">${esc(T.fin)}</div><p><button class="btn soft" type="button" id="vcBack">${esc(T.words)}</button></p>`; V.onclick = (e) => { if (e.target.closest("#vcBack")) draw(); }; return; }
         const v = list[i]; V.innerHTML = top(T.words) + `<div class="card" id="vcCard" style="text-align:center"><p class="small muted">${i + 1} / ${list.length}</p><h3 class="de" lang="de" dir="ltr" style="font-size:1.6rem">${lemmaHtml({ g: v.info.g, l: v.lemma })}</h3>${v.sentence ? `<p class="vcs de" lang="de" dir="ltr">${esc(v.sentence)}</p>` : ""}
           <p id="vcM" hidden><b>${esc(meaning(v.info))}</b></p><p><button class="btn soft" type="button" id="vcShow">${esc(T.show)}</button></p><p style="display:flex;gap:8px;justify-content:center"><button class="btn navy" type="button" data-k="1">${esc(T.know)}</button><button class="btn soft" type="button" data-k="0">${esc(T.dont)}</button></p></div>`;
         V.onclick = async (e) => { if (e.target.closest("#vcShow")) { V.querySelector("#vcM").hidden = false; return; } const k = e.target.closest("[data-k]"); if (!k) return;
-          await post("/api/me/vocab/review", { id: v.id, ok: k.dataset.k === "1" }); i++; show(); }; };
+          await DD.on(post("/api/me/vocab/review", { id: v.id, ok: k.dataset.k === "1" })); i++; show(); }; };
       show();
     };
     await draw();
