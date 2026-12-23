@@ -4,7 +4,8 @@ Branch `claude/modest-newton-xiq6q4` (from `improve/platform-qa` @ 0876ce8d). He
 The original Codex workspace was not available; all work was rebuilt from 0876ce8d.
 
 ## State 2026-12-23 evening (read this first)
-- **Live:** website Pages `1d198ed4` = commit f011a825 (rollback `6ba257c2`). Books Worker `easygerman-a1` 20c0b9e9 (rollback e16f0607), Pages `easydeutsch` `77da3cc2` (rollback `051f2414`). KV bands 101-106 and 109 with every track on its page and the text in step with the sound.
+- **Live:** website Pages `cfe50517` = commit bef7f538 (rollback `1d198ed4`). Books Worker `easygerman-a1` 20c0b9e9 (rollback e16f0607), Pages `easydeutsch` `77da3cc2` (rollback `051f2414`). KV bands 1-5 (Schubert A1), 101-106, 108 (ZB1) and 109 with the text in step with the sound on every track.
+- **Recording:** a page left while the recorder runs no longer throws an error (red note, seen by a trainer in a preview on 23 December): microphone off, a note, a homework recording waits on the homework page (`DRec.leave`, test `rec_leave` 15). A phone set to «desktop site» gets a tip.
 - **Homework:** recording or writing inside the lesson hands the homework in and shows the mark and the next lesson (`learn.js` handIn/hwState, test `hw_in_lesson` 23). Before, it stayed on the phone; no student had ever handed in audio.
 - **Phone:** plan chip and logo fit, lesson bar in two rows, the back button never covers the message field, arrows point the right way in Arabic, German pieces inside Arabic texts keep their direction (observer in app.js). Books open in the language of the library (cookie `bl`), full-width player.
 - **Own recordings** (AI voices, said so in the reader): R2 `dabei-uploads/book/<BOOK>/<track>.mp3` behind the licence: NWU-A2 49, NWU-A1 120, PT-A2 46. ZB1 in work. Book texts, scripts and recordings never go into Git.
