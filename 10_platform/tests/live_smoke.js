@@ -68,9 +68,9 @@ const PAGES = ['/', '/app/', '/account/', '/test/', '/shop/', '/trial/', '/verif
     p.on('response', (r) => { const u = r.url(); if (r.status() >= 400 && u.startsWith(MAIN) && !/\/api\/(me|trial|auth)/.test(u)) bad.push(cur + ' → ' + r.status() + ' ' + u.slice(MAIN.length)); });
     for (const u of PAGES) {
       cur = u + ' @' + vp.width; const t0 = Date.now(), r = await p.goto(MAIN + u, { waitUntil: 'load' }), ms = Date.now() - t0; await p.waitForTimeout(400);
-      const st = await p.evaluate(() => ({ over: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      const look = () => p.evaluate(() => ({ over: document.documentElement.scrollWidth - document.documentElement.clientWidth,
         img: [...document.images].filter((i) => i.complete && i.src && !i.naturalWidth && i.loading !== 'lazy').map((i) => i.src.slice(-40)),
-        a: [...document.querySelectorAll('a[href]')].map((a) => a.href) }));
+        a: [...document.querySelectorAll('a[href]')].map((a) => a.href) })), st = await look().catch(async () => { await p.waitForTimeout(2500); return look(); });   // a visitor of /app/ is sent on to the sign-in page
       ok(`platform ${u} @${vp.width}px (${r.status()}, ${ms} ms, fits, pictures load)`, r.status() === 200 && st.over <= 1 && !st.img.length, `over ${st.over} ${st.img.join(',')}`);
       st.a.forEach((h) => { try { const x = new URL(h); if (x.origin === MAIN || x.origin === BK) links.add(x.origin + x.pathname); } catch {} });
       if (SHOT && /^\/(app|account|test)?\/?$/.test(u)) await p.screenshot({ path: path.join(SHOT, `main${u.replace(/\W/g, '_')}-${vp.width}.png`), fullPage: true });
