@@ -734,6 +734,8 @@
   let holding = 0;   // a position is being restored: do not record the page's own movement
   const spot = () => { const d = $$("#view details"); return { y: Math.round(scrollY), o: d.map((x, i) => (x.open ? i : -1)).filter((i) => i >= 0), n: d.length }; };
   const keep = () => { if (holding || !history.state || !history.state.v || !$("#view") || $("#view > [aria-busy]")) return; try { const p = spot(); history.replaceState({ ...history.state, p }, ""); localStorage.setItem("dd_last", JSON.stringify({ v: history.state.v, lv: history.state.lv, id: history.state.id, p, at: Date.now() })); } catch {} };
+  // reading on: only the arrow of the back button stays, so it never covers the buttons of the page; scrolling up shows its name again
+  { let y0 = 0; addEventListener("scroll", () => { const e = $("#ddBack"), y = scrollY; if (Math.abs(y - y0) < 6) return; if (e) e.classList.toggle("mini", y > y0 && y > 60); y0 = y; }, { passive: true }); }
   { let t = 0; addEventListener("scroll", () => { clearTimeout(t); t = setTimeout(keep, 250); }, { passive: true }); addEventListener("pagehide", keep); document.addEventListener("toggle", () => { clearTimeout(t); t = setTimeout(keep, 250); }, true); }
   const hold = (p) => { const my = ++holding, t0 = Date.now(); let done = false, ok = 0; const end = () => { if (done) return; done = true; ["wheel", "touchstart", "pointerdown", "keydown"].forEach((k) => removeEventListener(k, end, true)); if (holding === my) { holding = 0; document.documentElement.style.overflowAnchor = ""; } keep(); };
     document.documentElement.style.overflowAnchor = "none";
