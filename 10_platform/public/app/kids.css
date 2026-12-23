@@ -59,3 +59,4 @@
 .kq .kd-spell{max-width:640px;margin:auto;grid-template-columns:minmax(0,220px) minmax(0,1fr)}
 @media(max-width:760px){.kq .kq-hero>img{height:auto}.kq .kd-spell{grid-template-columns:1fr;text-align:center}.kq .kd-spell .kd-c{max-width:220px;margin:auto}}
 .kq section.kq-hero{padding:0}.kq section{max-width:none}
+.kd-ce{display:grid;place-items:center;width:100%;aspect-ratio:4/3;font-size:84px;line-height:1;border-radius:22px;background:var(--s)}

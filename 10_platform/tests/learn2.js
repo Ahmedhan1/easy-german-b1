@@ -69,8 +69,9 @@ const LV = ['A1', 'A2', 'B1', 'B2'];
     ok(lg + ': speaking model answer plays a recorded voice', voices.some((v) => /200$/.test(v)), voices.join(','));
     await p.click('#spMx'); ok(lg + ': model text shown', await p.$eval('#spMl', (e) => e.style.display === 'block'));
     if (await p.$('#spSr')) { await p.click('#spSr'); await p.waitForTimeout(300); ok(lg + ': speech check lists the key words used', (await p.$$eval('#spSo .chip', (x) => x.filter((c) => /✓/.test(c.textContent)).length)) >= 3); }
-    await p.$$eval('.spCk', (x) => x.forEach((c) => (c.checked = true))); await p.click('#spDn');
-    ok(lg + ': speaking unit can be marked as done', /✓/.test(await p.$eval('#spDn', (e) => e.textContent)));
+    await p.$$eval('.spCk', (x) => x.forEach((c) => (c.checked = true))); const dn = await p.$('#spDn'); if (dn) await dn.click();
+    // a homework unit is handed in by recording (tests/hw_in_lesson.js): no button that only marks it on the device
+    ok(lg + ': speaking unit: done button, or the homework box', dn ? /✓/.test(await p.$eval('#spDn', (e) => e.textContent)) : !!(await p.$('#spHw.hwin')));
     ok(lg + ': speaking page fits the screen', (await over()) <= 1);
     await p.evaluate(() => { const b = document.createElement('button'); b.dataset.lgo = JSON.stringify(['speak', 'B1', 's-b1-bild-pflege']); document.body.appendChild(b); b.click(); }); await p.waitForSelector('#spMp');
     ok(lg + ': picture description shows the licensed photo', await p.waitForFunction(() => { const e = document.querySelector('.wt img'); return e && e.complete && e.naturalWidth > 0; }, null, { timeout: 8000 }).then(() => true, () => false));

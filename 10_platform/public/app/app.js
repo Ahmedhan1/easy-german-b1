@@ -68,7 +68,7 @@
   // a few student reads are asked by several parts of one screen (continue, weekly plan, words): one answer is shared
   // for 30 s, and dropped at once after any write (DD.post fires «dd:write»; learn.js calls api.drop()).
   const MEMO = new Map(), MEMO_P = new Set(["/api/me/continue", "/api/me/assignments", "/api/me/words"]);
-  const api0 = (p) => fetch(p).then((r) => (r.status === 401 ? (leaving || location.replace("/account/"), {}) : r.json())).catch((e) => { throw new Error(lang === "ar" ? "لا يوجد اتصال، جرّب مرة أخرى." : lang === "de" ? "Keine Verbindung, bitte erneut versuchen." : "No connection, please try again."); });
+  const api0 = (p) => fetch(p).then((r) => (r.status === 401 ? (leaving || location.replace("/account/"), {}) : r.json())).catch((e) => { throw Object.assign(new Error(lang === "ar" ? "لا يوجد اتصال، جرّب مرة أخرى." : lang === "de" ? "Keine Verbindung, bitte erneut versuchen." : "No connection, please try again."), { offline: true }); });
   const api = (p) => { if (!MEMO_P.has(p)) return api0(p); const m = MEMO.get(p); if (m && Date.now() - m.at < 30e3) return m.q;
     const q = api0(p); MEMO.set(p, { at: Date.now(), q }); q.catch(() => MEMO.delete(p)); return q; };
   api.drop = () => MEMO.clear(); addEventListener("dd:write", api.drop);
@@ -402,7 +402,9 @@
       V.onclick = async (e) => {
         const t = e.target.closest("button"); if (!t) return;
         if (t.dataset.hsk !== undefined) return views.hw(t.dataset.hsk || "");
-        if (t.dataset.rec) { const id = t.dataset.rec; recs[id] = recs[id] || DRec((st, s, url) => { $(`[data-rs="${id}"]`).textContent = st === "rec" ? `${s}s…` : "✓"; t.textContent = st === "rec" ? X.stop : X.again; if (url) { const a = $(`[data-pb="${id}"]`); a.src = url; a.classList.remove("hide"); } }); try { await recs[id].toggle(); } catch (err) { recs[id] = null; $(`[data-rs="${id}"]`).textContent = { ar: "الميكروفون لا يعمل: اسمح للمتصفح باستخدام الميكروفون (علامة القفل بجانب العنوان) وجرّب مرة أخرى.", en: "Microphone blocked: allow it in the browser (lock icon next to the address) and try again.", de: "Mikrofon blockiert: im Browser erlauben (Schloss neben der Adresse) und erneut versuchen." }[lang]; } }
+        if (t.dataset.rec) { const id = t.dataset.rec; recs[id] = recs[id] || DRec((st, s, url) => { $(`[data-rs="${id}"]`).textContent = st === "rec" ? `${s}s…` : "✓"; t.textContent = st === "rec" ? X.stop : X.again; if (url) { const a = $(`[data-pb="${id}"]`); a.src = url; a.classList.remove("hide"); }
+          // a spoken homework is handed in as soon as the recording stops: no second button to look for (a counted one only by hand)
+          const it = r.items.find((x) => String(x.id) === id), b = $(`[data-send="${id}"]`); if (url && s >= 4 && it && it.kind === "audio" && !(it.mark && it.mark.st === "pass") && b && !b.disabled) b.click(); }); try { await recs[id].toggle(); } catch (err) { recs[id] = null; $(`[data-rs="${id}"]`).textContent = { ar: "الميكروفون لا يعمل: اسمح للمتصفح باستخدام الميكروفون (علامة القفل بجانب العنوان) وجرّب مرة أخرى.", en: "Microphone blocked: allow it in the browser (lock icon next to the address) and try again.", de: "Mikrofon blockiert: im Browser erlauben (Schloss neben der Adresse) und erneut versuchen." }[lang]; } }
         if (t.dataset.send) {
           const id = t.dataset.send, m = $(`[data-m="${id}"]`); t.disabled = true; m.className = "msg"; m.textContent = X.sending;
           const field = $(`[data-t="${id}"]`), text = field?.value || "";
@@ -726,6 +728,11 @@
   // never paint over the page you opened after it (that used to leave buttons without a click handler)
   { let q = Promise.resolve(), last = 0;
     for (const k of Object.keys(views)) { const f = views[k]; views[k] = (...a) => { const id = ++last; const run = q.then(() => (id === last ? f.apply(views, a) : undefined)); q = run.catch(() => {}); return run; }; } }
+  // a page that could not be drawn: one clear sentence and a button that loads it again, never a technical message
+  const crash = (er) => { try { console.error(er); } catch {}
+    const T = { ar: ["لم تُفتح هذه الصفحة", "غالبًا بسبب انقطاع قصير في الاتصال. تقدّمك محفوظ.", "افتحها مرة أخرى", "الرئيسية"], en: ["This page did not open", "Usually a short break in the connection. Your progress is saved.", "Open it again", "Home"], de: ["Diese Seite ließ sich nicht öffnen", "Meist war die Verbindung kurz weg. Dein Fortschritt ist gespeichert.", "Noch einmal öffnen", "Start"] }[lang];
+    if (!active && ME.user.role !== "preview" && !(er && er.offline)) { V.innerHTML = `<div class="card" role="status"><h3 class="mt0">🔒 ${SX.lockT}</h3><p>${SX.lockX}</p><button type="button" class="btn gold" data-go="shop">${SX.shop}</button></div>`; return; }
+    V.innerHTML = `<div class="card" data-crash="${esc(String((er && er.message) || er).slice(0, 200))}" role="alert"><h3 class="mt0">${T[0]}</h3><p>${T[1]}</p><p style="display:flex;gap:8px;flex-wrap:wrap;margin:0"><button type="button" class="btn gold" onclick="location.reload()">${T[2]}</button><button type="button" class="btn soft" data-go="home">${T[3]}</button></p></div>`; };
   const LOADING = () => `<div class="card muted" aria-busy="true" style="display:flex;gap:10px;align-items:center"><span class="spin" aria-hidden="true" style="width:18px;height:18px;border:3px solid #E5E7EB;border-top-color:var(--gold);border-radius:50%;display:inline-block;animation:ddspin .8s linear infinite"></span>${{ ar: "يحمّل…", en: "Loading…", de: "Lädt…" }[lang] || "…"}</div><style>@keyframes ddspin{to{transform:rotate(360deg)}}</style>`;
   // ---- back to exactly where you were: every page of the app remembers its lesson, its scroll position and its open boxes
   // (in the browser's own history entry), so this button, the phone's Back key and a reload all return to the same spot
@@ -753,7 +760,7 @@
     keep(); const s = history.state || {}, k = same(); if (s.v && k === pkey(st.v, st.lv, st.id)) history.replaceState({ ...s, ...st, p: null }, "", "#" + st.v);
     else history.pushState({ ...st, n: (s.n || 0) + (s.v ? 1 : 0), pk: s.v ? k : "", from: s.v ? pageName() : "" }, "", "#" + st.v); backBar(); };
   const returns = (v, lv, id) => { const s = history.state || {}; return s.n > 0 && s.pk === pkey(v, lv, id) && same() !== s.pk; };
-  const go = (v, push = true) => { if (!ME.user.basics && v !== "profile") return profileForm(true); if (window.DSpeak) DSpeak.stop(); if (window.DDIvStop) DDIvStop(); document.onkeydown = null; const ws = document.getElementById("wsheet"); if (ws) ws.parentNode.removeChild(ws); navOn(v); { const ob = $("#nav .navtabs button.on"), row = ob && ob.parentElement; if (row && row.scrollWidth > row.clientWidth) row.scrollLeft += ob.getBoundingClientRect().left - row.getBoundingClientRect().left - (row.clientWidth - ob.offsetWidth) / 2; } V.onclick = null; V.onchange = null; enter({ v }, push); V.innerHTML = LOADING(); views[v]().catch((e) => (V.innerHTML = `<div class="card">✗ ${esc(e.message)}</div>`)); window.scrollTo({ top: 0, behavior: "instant" }); };
+  const go = (v, push = true) => { if (!ME.user.basics && v !== "profile") return profileForm(true); if (window.DSpeak) DSpeak.stop(); if (window.DDIvStop) DDIvStop(); document.onkeydown = null; const ws = document.getElementById("wsheet"); if (ws) ws.parentNode.removeChild(ws); navOn(v); { const ob = $("#nav .navtabs button.on"), row = ob && ob.parentElement; if (row && row.scrollWidth > row.clientWidth) row.scrollLeft += ob.getBoundingClientRect().left - row.getBoundingClientRect().left - (row.clientWidth - ob.offsetWidth) / 2; } V.onclick = null; V.onchange = null; enter({ v }, push); V.innerHTML = LOADING(); views[v]().catch((e) => crash(e)); window.scrollTo({ top: 0, behavior: "instant" }); };
   const menu = (o) => { $("#nav").classList.toggle("mopen", o); const m = $("#bnav [data-menu]"); if (m) m.setAttribute("aria-expanded", String(o)); if (o) { const f = $("#navSheet .mx"); if (f) f.focus(); } };
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && $("#nav").classList.contains("mopen")) { menu(false); const m = $("#bnav [data-menu]"); if (m) m.focus(); } });
   // the highlighted destination: side menu / sheet item, and the bottom bar (Menu is lit for anything inside the sheet)
@@ -764,7 +771,7 @@
   document.addEventListener("click", (e) => { const b = e.target.closest("[data-go]"); if (b) go(b.dataset.go); });
   // pages of the learning area (level / item): the phone's Back button goes back step by step inside the app
   const lgo = (v, lv, id, push = true) => { if (!ME.user.basics) return profileForm(true); if (window.DSpeak) DSpeak.stop(); if (window.DDIvStop) DDIvStop(); document.onkeydown = null; const ws = document.getElementById("wsheet"); if (ws) ws.parentNode.removeChild(ws);
-    navOn(v); V.onclick = null; enter({ v, lv, id }, push); V.innerHTML = LOADING(); views[v](lv, id).catch((er) => (V.innerHTML = `<div class="card">✗ ${esc(er.message)}</div>`)); window.scrollTo({ top: 0, behavior: "instant" }); };
+    navOn(v); V.onclick = null; enter({ v, lv, id }, push); V.innerHTML = LOADING(); views[v](lv, id).catch((er) => crash(er)); window.scrollTo({ top: 0, behavior: "instant" }); };
   document.addEventListener("click", (e) => { const b = e.target.closest("[data-lgo]"); if (!b) return; e.preventDefault(); const [v, lv, id] = JSON.parse(b.dataset.lgo); if (returns(v, lv, id)) return history.back(); lgo(v, lv, id); });
   window.addEventListener("popstate", (e) => { const st = e.state || { v: location.hash.slice(1) }; if (!views[st.v]) return; if (st.lv != null || st.id != null) lgo(st.v, st.lv, st.id, false); else go(st.v, false); hold(st.p); });
   // the profile form blocks the app only when we cannot reach the student (name or phone missing); the certificate data
@@ -808,7 +815,7 @@
     if (one) return lgo(start, dl, di || null, false);
     if (!LEVELS_RX.test(dl)) return go(start, false);
     navOn(start); enter({ v: start, lv: dl }, false); V.innerHTML = LOADING();
-    await Promise.resolve(views[start](dl)).catch((e) => (V.innerHTML = `<div class="card">✗ ${esc(e.message)}</div>`));
+    await Promise.resolve(views[start](dl)).catch((e) => crash(e));
     if (di) { const b = document.createElement("button"); b.hidden = true; b.dataset.lgo = JSON.stringify([start, dl, di]); document.body.appendChild(b); b.click(); setTimeout(() => b.remove(), 6e3); } };
   const LEVELS_RX = /^(A1|A2|B1|B2|C1)$/;
   addEventListener("hashchange", () => { if (/^#[a-z]+\/./.test(location.hash)) openHash(); });

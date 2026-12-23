@@ -211,7 +211,9 @@ const KIND = { gespraech: "", telefon: "", durchsage: "", interview: "", monolog
   }));
   // save every word of a video / dialogue at once
   const saveAll = (W) => { P.words = P.words || {}; let n = 0; for (const [de, ar, en] of W) if (!P.words[de]) { P.words[de] = ["", ar, en]; n++; } save(); return n; };
-  const sents = (t) => { const S = split(t.paras.join(" ")).filter((x) => { const n = x.split(/\s+/).length; return n >= 4 && n <= 14; }); const k = Math.max(1, Math.floor(S.length / 8)); return S.filter((_, i) => i % k === 0).slice(0, 8); };
+  const lockT = (lv, t) => `<div class="card"><h3 class="mt0 de">${esc(t.title)}</h3><p class="muted mt0">🔒 ${esc(CL.lockT)}</p>${goBtn(["read", lv, t.id], "🔒 " + esc(L.open), "soft")}</div>`;
+  const lockGo = async (v, lv, id) => { await views[v](lv); const x = cLock(["read", lv, id]); if (x) cAsk(x); };
+  const sents = (t) => { const S = split((t.paras || []).join(" ")).filter((x) => { const n = x.split(/\s+/).length; return n >= 4 && n <= 14; }); const k = Math.max(1, Math.floor(S.length / 8)); return S.filter((_, i) => i % k === 0).slice(0, 8); };
   const BAND_LV = Object.fromEntries([[1, 5, "A1"], [6, 11, "A2"], [21, 27, "B1"], [12, 16, "B2"]].flatMap(([a, z, l]) => Array.from({ length: z - a + 1 }, (_, i) => [a + i, l])));
   async function plan(lv) {
     await ready;
@@ -227,8 +229,8 @@ const KIND = { gespraech: "", telefon: "", durchsage: "", interview: "", monolog
       { k: "voc", ic: "cards", t: L.vocSet, x: L.vocSetX, items: rd.filter((t) => (t.voc || []).length).map((t) => ({ id: t.id, t: t.title, done: got("voc", t.id), go: ["words", lv, "t:" + t.id] })) },
       { k: "read", ic: "cards", t: L.read, x: L.readX, items: rd.map((t) => ({ id: t.id, t: t.title, done: got("read", t.id), go: ["read", lv, t.id] })) },
       { k: "hear", ic: "headset", t: L.hear, x: L.hearX, items: H.items.filter((t) => t.lv === lv).map((t) => ({ id: t.id, t: t.t, done: got("hear", t.id), go: ["hear", lv, t.id] })) },
-      { k: "write", ic: "notebook", t: L.write, x: L.writeX, items: wr.map((t) => ({ id: t.id, t: t.exam, done: got("write", t.id), go: ["write", lv, t.id] })) },
-      { k: "speak", ic: "microphone", t: L.speakL, x: L.speakX, items: SP.units.filter((u) => u.lv === lv).map((u) => ({ id: u.id, t: u.title, done: got("speak", u.id), go: ["speak", lv, u.id] })) },
+      { k: "write", ic: "notebook", t: L.write, x: L.writeX, items: wr.map((t) => ({ id: t.id, t: t.exam, done: doneU(lv, "write", t.id), go: ["write", lv, t.id] })) },
+      { k: "speak", ic: "microphone", t: L.speakL, x: L.speakX, items: SP.units.filter((u) => u.lv === lv).map((u) => ({ id: u.id, t: u.title, done: doneU(lv, "speak", u.id), go: ["speak", lv, u.id] })) },
       { k: "dict", ic: "headset", t: L.dict, x: L.dictX, items: rd.map((t) => ({ id: t.id, t: t.title, done: got("dict", t.id), go: ["dict", lv, t.id] })) },
       { k: "fun", ic: "movie", t: L.fun, x: L.funX, items: fn.map((t) => ({ id: t.id, t: t.t, done: got("fun", t.id), go: ["fun", lv, t.id] })) },
       { k: "words", ic: "star", t: L.revT, x: L.revX, items: [], go: ["words", lv], n: deck().filter(isDue).length },
@@ -381,7 +383,7 @@ const KIND = { gespraech: "", telefon: "", durchsage: "", interview: "", monolog
     .crow:hover{border-color:var(--navy2,#1E2A44)}.crow:focus-visible{outline:3px solid var(--gold,#F5B800);outline-offset:2px}.crow.ok{background:#F1FAF4}.crow .ci{flex:none;width:30px;height:30px;border-radius:50%;background:#fff;display:grid;place-items:center;border:1px solid var(--line,#E4E7EE)}.crow.ok .ci{background:#E3F4EA;color:#1F7A4D;font-weight:800;border-color:#BFE3CD}
     .crow .cb{flex:1;min-width:0;display:flex;flex-direction:column}.crow .cb small{color:var(--muted,#6B7385);font-size:13px}.crow .ct{font-weight:600;overflow-wrap:anywhere;direction:ltr;text-align:${lang === "ar" ? "right" : "left"}}.cw .b small.de,.cpro b.de{direction:ltr;text-align:${lang === "ar" ? "right" : "left"};display:block}.cx{margin-top:10px}.cx>summary{cursor:pointer;color:var(--muted,#6B7385);font-weight:600;min-height:44px;display:flex;align-items:center}.chw{color:#B45309}.copt{color:#6B7385}
     .cnav{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin:0 0 12px;padding:8px 10px;border:1px solid var(--line,#E4E7EE);border-radius:12px;background:#fff}.cnav .cpos{flex:1 1 180px;min-width:0;font-size:14px;color:var(--muted,#6B7385)}.cnav .cpos b{color:var(--ink,#0B1222)}
-    .lpH{margin:26px 0 4px}.crow.clk{background:#F3F4F7;color:#4B5263}.crow.clk .ct{color:#4B5263}.cw.wlk>summary .n{background:#E9EBF0}.cwl{color:#8A5A00!important;font-weight:600}
+    .sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}.crow{position:relative}.hwin{border:2px solid var(--gold,#F5B800)}.hwres{margin-top:12px;padding:12px 14px;border-radius:12px;border:1px solid #BFE3CD;background:#F1FAF4}.hwres b{color:#1F7A4D;font-size:1.1em}.hwres p{margin:6px 0 0}.hwres.low{border-color:#F3D08A;background:#FFFBEA}.hwres.bad{border-color:#F5C2C9;background:#FFF5F6}.hwres:focus{outline:none}.hwn .btn{white-space:normal;max-width:100%}.aibox .h .de{white-space:nowrap}#spHw{scroll-margin-top:80px}.hwbusy{margin:12px 0 0;font-weight:600}.btn[hidden]{display:none!important}.lpH{margin:26px 0 4px}.crow.clk{background:#F3F4F7;color:#4B5263}.crow.clk .ct{color:#4B5263}.cw.wlk>summary .n{background:#E9EBF0}.cwl{color:#8A5A00!important;font-weight:600}
     .cst{display:block;margin-top:2px;font-size:13px;color:#8A5A00}.cst.ok{color:#1F7A4D}.cst.no{color:#B42318}.cmiss{margin:0 0 8px;padding-inline-start:20px;line-height:1.8;font-size:14px}`; document.head.appendChild(s); };
   // on a lesson of the course: where am I (week, lesson i of n), previous / next lesson and the way back to the outline
   // the vocabulary lesson of the course: after the cards, a short check marked on the server (the meanings of the text's words)
@@ -484,41 +486,89 @@ const KIND = { gespraech: "", telefon: "", durchsage: "", interview: "", monolog
   };
   new MutationObserver(() => { const b = document.getElementById("lvid"); if (b && !b.firstChild) lvidOpen(0); }).observe(V, { childList: true, subtree: true });
 
-  const spUnit = (lv, u) => {   // one speaking unit: task, photo, preparation, phrases with audio, recorded model, own recording, speech check, checklist
+  // ---- homework is handed in inside the lesson itself: record (or write) → it goes to the server → result → next lesson.
+  // hwOf = the lesson as the server sees it when it is a homework of this student (null for staff, the trial and extra units)
+  const HI = {
+    ar: { tag: "واجب", jump: "🎙 سجّل واجبك", recX: "اضغط «سجّل» وتحدّث، ثم اضغط «أوقف التسجيل». يُسلَّم الواجب ويُصحَّح هنا تلقائيًا، ولا تحتاج إلى أي خطوة أخرى.", wrX: "اكتب إجابتك ثم اضغط «سلّم الواجب». التصحيح يظهر هنا، ولا تحتاج إلى أي خطوة أخرى.", wrB: "سلّم الواجب", again: "سلّم نسخة جديدة", up: "جارٍ رفع التسجيل…", chk: "جارٍ التسليم والتصحيح… لا تغلق الصفحة.", short: "التسجيل قصير جدًا ولم يُسلَّم. سجّل مرة أخرى وتحدّث بضع جُمل.", less: "اكتب جملتين على الأقل، ثم سلّم.", mic: "الميكروفون لا يعمل. اسمح للموقع باستخدام الميكروفون (العلامة بجانب العنوان) ثم جرّب مرة أخرى، أو أرسل ملفًا صوتيًا من هاتفك.", file: "🎙 أرسل تسجيلًا من الهاتف", type: "نوع الملف غير مدعوم. أرسل ملف MP3 أو M4A أو WAV أصغر من 3 ميجابايت.", fail: "لم يكتمل التسليم بسبب الاتصال. إجابتك ما زالت هنا.", retry: "أعد الإرسال",
+      done: "✓ تم تسليم الواجب", pass: (g) => (g != null ? `درجتك ${g}%. أحسنت، الواجب محسوب.` : "الواجب محسوب."), wait: "سيصحّحه الترينر وتصلك الدرجة هنا. يمكنك أن تكمل الدرس التالي الآن.", low: (g) => `درجتك ${g}%. يمكنك أن تكمل الدرس التالي الآن. وحتى يُفتح الأسبوع القادم تحتاج 80%: اقرأ الملاحظات بالأسفل وسلّم نسخة جديدة متى شئت.`, redo: "الترينر طلب تعديلًا. سلّم نسخة جديدة من هنا.", next: "الدرس التالي", path: "ارجع إلى مسار التعلّم", prac: "الواجب محسوب. ما تسجّله الآن للتدريب فقط ويبقى على جهازك." },
+    en: { tag: "Homework", jump: "🎙 Record your homework", recX: "Press “Record” and speak, then press “Stop recording”. Your homework is handed in and marked right here, automatically. Nothing else to do.", wrX: "Write your answer, then press “Hand in”. The marking appears right here. Nothing else to do.", wrB: "Hand in", again: "Hand in a new version", up: "Uploading your recording…", chk: "Handing in and marking… please keep this page open.", short: "The recording is too short and was not handed in. Record again and say a few sentences.", less: "Write at least two sentences, then hand in.", mic: "The microphone does not work. Allow it for this site (the sign next to the address) and try again, or send an audio file from your phone.", file: "🎙 Send a recording from your phone", type: "This file type does not work. Send an MP3, M4A or WAV file under 3 MB.", fail: "The connection failed before it was handed in. Your answer is still here.", retry: "Send again",
+      done: "✓ Homework handed in", pass: (g) => (g != null ? `Your grade: ${g}%. Well done, it counts.` : "It counts."), wait: "Your trainer will mark it and the grade appears here. You can go on with the next lesson now.", low: (g) => `Your grade: ${g}%. You can go on with the next lesson now. The next week needs 80%: read the notes below and hand in a new version whenever you like.`, redo: "Your trainer asked for corrections. Hand in a new version here.", next: "Next lesson", path: "Back to the learning path", prac: "This homework counts already. What you record now is only practice and stays on your device." },
+    de: { tag: "Hausaufgabe", jump: "🎙 Hausaufgabe aufnehmen", recX: "Tippe auf „Aufnehmen“ und sprich, dann auf „Aufnahme beenden“. Deine Hausaufgabe wird hier automatisch abgegeben und bewertet. Mehr musst du nicht tun.", wrX: "Schreib deine Antwort und tippe auf „Abgeben“. Die Bewertung erscheint gleich hier. Mehr musst du nicht tun.", wrB: "Abgeben", again: "Neue Version abgeben", up: "Aufnahme wird hochgeladen…", chk: "Wird abgegeben und bewertet… bitte die Seite offen lassen.", short: "Die Aufnahme ist zu kurz und wurde nicht abgegeben. Nimm noch einmal auf und sprich ein paar Sätze.", less: "Schreib mindestens zwei Sätze und gib dann ab.", mic: "Das Mikrofon funktioniert nicht. Erlaube es für diese Seite (Zeichen neben der Adresse) und versuch es noch einmal, oder schick eine Audiodatei vom Handy.", file: "🎙 Aufnahme vom Handy schicken", type: "Dieser Dateityp geht nicht. Schick eine MP3-, M4A- oder WAV-Datei unter 3 MB.", fail: "Die Verbindung ist abgebrochen, bevor abgegeben wurde. Deine Antwort ist noch da.", retry: "Noch einmal senden",
+      done: "✓ Hausaufgabe abgegeben", pass: (g) => (g != null ? `Deine Note: ${g} %. Gut gemacht, sie zählt.` : "Sie zählt."), wait: "Dein Trainer bewertet sie, die Note erscheint hier. Du kannst jetzt mit der nächsten Lektion weitermachen.", low: (g) => `Deine Note: ${g} %. Du kannst jetzt mit der nächsten Lektion weitermachen. Für die nächste Woche brauchst du 80 %: Lies die Hinweise unten und gib eine neue Version ab, wann du willst.`, redo: "Dein Trainer möchte eine Korrektur. Gib hier eine neue Version ab.", next: "Nächste Lektion", path: "Zurück zum Lernpfad", prac: "Diese Hausaufgabe zählt schon. Was du jetzt aufnimmst, ist nur Übung und bleibt auf deinem Gerät." },
+  }[lang] || {};
+  const hwOf = (lv, k, id) => { const S = CS[lv]; if (!S || !S.gate) return null; for (const w of S.weeks) { const it = w.items.find((o) => o.k === k && o.id === String(id)); if (it) return it.asg && !it.lock ? it : null; } return null; };
+  // done for the lists: a homework is done when the server has it, not when the page was only practised on this device
+  const doneU = (lv, k, id) => { const it = hwOf(lv, k, id); return it ? ["pass", "wait"].includes(it.st) : got(k, id); };
+  // the lesson to go to after a hand-in: the next open one of the path that is not this homework itself
+  const hwNext = (lv, it) => { const S = CS[lv]; if (!S) return null; if (S.next && !(S.next.k === it.k && S.next.id === it.id)) return S.next;
+    for (const w of S.weeks) { if (!w.open) break; const n = w.items.find((o) => !o.opt && o.k !== "exam" && !o.lock && !["pass", "wait"].includes(o.st) && !(o.k === it.k && o.id === it.id)); if (n) return n; } return null; };
+  const hwState = (lv, it, ai, fresh) => { if (it.st === "todo") return ""; const n = it.st === "redo" ? null : hwNext(lv, it), bad = it.st === "redo";
+    return `<div class="hwres${bad ? " bad" : it.st === "low" ? " low" : ""}" role="status"${fresh ? ' tabindex="-1" id="hwNew"' : ""}>${bad ? "" : `<b>${esc(HI.done)}</b>`}<p>${esc(it.st === "pass" ? HI.pass(it.g) : it.st === "low" ? HI.low(it.g) : bad ? HI.redo : HI.wait)}</p>${bad ? "" : `<p class="hwn">${n ? (n.k === "hw" ? `<button type="button" class="btn gold" data-go="hw">${esc(HI.next)} →</button>` : `<button type="button" class="btn gold" data-lgo='${esc(JSON.stringify(n.go))}'>${esc(HI.next)} →</button>`) : `<button type="button" class="btn gold" data-go="learn">${esc(HI.path)}</button>`}</p>`}</div>${ai ? DD.aiWriting(ai.writing) + DD.aiSpeaking(ai.speaking) : ""}`; };
+  const uuid = () => (crypto.randomUUID ? crypto.randomUUID() : "10000000-1000-4000-8000-100000000000".replace(/[018]/g, (c) => (+c ^ (crypto.getRandomValues(new Uint8Array(1))[0] & (15 >> (+c / 4)))).toString(16)));
+  // send one hand-in and show the result in «box»; job = { text, blob, key, rid }: a retry sends the same job, never a second one
+  async function handIn(lv, k, it, job, box, onDone) {
+    const say = (h) => { if (box.isConnected) box.innerHTML = h; };
+    const fail = (m) => { say(`<div class="hwres bad" role="alert"><p>${esc(m)}</p><p class="hwn"><button type="button" class="btn gold" id="hwRe">${esc(HI.retry)}</button></p></div>`); const b = box.isConnected && box.querySelector("#hwRe"); if (b) b.onclick = () => handIn(lv, k, it, job, box, onDone); };
+    job.rid = job.rid || uuid();
+    if (job.blob && !job.key) {
+      say(`<p class="hwbusy" role="status">⏳ ${esc(HI.up)}</p>`);
+      const u = await fetch("/api/upload?kind=hw", { method: "POST", headers: { "Content-Type": job.type || job.blob.type || "audio/webm" }, body: job.blob }).then((x) => x.json()).catch(() => ({}));
+      if (!u.key) { if (["unsupported", "size"].includes(u.error)) { say(`<div class="hwres bad" role="alert"><p>${esc(HI.type)}</p></div>`); return onDone(false); } fail(HI.fail); return onDone(false); }
+      job.key = u.key;
+    }
+    say(`<p class="hwbusy" role="status">⏳ ${esc(HI.chk)}</p>`);
+    const res = await DD.post("/api/me/submit", { assignment_id: it.asg, text: job.text || "", audio_key: job.key || null, request_id: job.rid }).catch(() => ({}));
+    if (!res.ok) { fail(/\s/.test(res.error || "") ? res.error : HI.fail); return onDone(false); }
+    const S = await cRefresh(lv).catch(() => null), now = (S && hwOf(lv, k, it.id)) || { ...it, st: "wait" };
+    mark(k, it.id, now.g || 1); say(hwState(lv, now, res.ai, true));
+    const el = box.isConnected && box.querySelector("#hwNew"); if (el) { el.focus({ preventScroll: true }); el.scrollIntoView({ block: "center", behavior: "smooth" }); }
+    onDone(true, now, res);
+  }
+  const spUnit = async (lv, u) => {   // one speaking unit: task, photo, preparation, phrases with audio, recorded model, own recording, speech check, checklist
     if (!u) return views.speak(lv);
+    await cState(lv).catch(() => null);
+    let HW = hwOf(lv, "speak", u.id); const open0 = HW && HW.st !== "pass";   // open0: a recording is handed in
     const back = `<button type="button" class="btn soft sm" data-lgo='${esc(JSON.stringify(["speak", lv]))}'>${icon("arrow-left")} ${L.back}</button>`;
     const SR = window.SpeechRecognition || window.webkitSpeechRecognition, canRec = !!(navigator.mediaDevices && window.MediaRecorder && window.DRec);
     const tr = lang === "de" ? "" : `<p class="muted mt0">${esc(u.t[lang] || u.t.en)}</p>`;
     V.innerHTML = top(`<span class="de">${esc(u.title)}</span>`, back) + lvid(u, [], u.phr) + `<div class="grid g2 wt"><div>
       <div class="card"><span class="pill">${esc(L.spKinds[u.kind] || u.kind)}</span> <span class="pill de">${esc(u.exam)}</span><h3>${L.task}</h3><div class="task de" dir="ltr" style="text-align:left">${esc(u.t.de)}</div>${tr}
-      ${u.img ? `<img class="spimg" src="/learn/img/${esc(u.img)}" alt="${esc(u.title)}" width="768" height="512" decoding="async"><div class="rdcred small muted" id="spCr"></div>` : ""}</div>
+      ${u.img ? `<img class="spimg" src="/learn/img/${esc(u.img)}" alt="${esc(u.title)}" width="768" height="512" decoding="async"><div class="rdcred small muted" id="spCr"></div>` : ""}${open0 ? `<p style="margin:12px 0 0"><button type="button" class="btn gold" id="spJ">${esc(HI.jump)} ↓</button></p>` : ""}</div>
       <div class="card" style="margin-top:12px"><h3 class="mt0">${L.spPrep}</h3>${u.prep.map((x) => `<span class="chip de">${esc(x)}</span>`).join("")}</div>
       <div class="card" style="margin-top:12px"><h3 class="mt0">${L.spPhr}</h3><table class="vtab">${u.phr.map(([d, a, e], i) => `<tr><td><button type="button" class="btn soft sm" data-ph="${i}" aria-label="${L.play}">🔊</button></td><td class="de" dir="ltr">${esc(d)}</td><td>${esc(lang === "ar" ? a : e)}</td></tr>`).join("")}</table></div></div>
       <div><div class="card"><h3 class="mt0">${L.spModel}</h3><div style="display:flex;gap:6px;flex-wrap:wrap"><button type="button" class="btn gold" id="spMp">🔊 ${L.play}</button><button type="button" class="btn soft" id="spMs">${L.slow}</button><button type="button" class="btn soft" id="spMx">⏹ ${L.stop}</button><button type="button" class="btn soft" id="spMt">${L.spModelT}</button></div>
       <div id="spMl" style="display:none;margin-top:10px">${u.lines.map(([w, t]) => `<p class="df" dir="ltr" style="text-align:left;margin:6px 0"><b style="color:${SPC[w] || "#123"}">${esc(u.who[w] || w)}:</b> ${esc(t)}</p>`).join("")}</div></div>
-      <div class="card" style="margin-top:12px"><h3 class="mt0">${L.spTurn}</h3><p class="small muted">${canRec ? L.spRecHint : L.spNoRec}</p>
-      <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">${canRec ? `<button type="button" class="btn gold" id="spRc">${L.spRec}</button><span id="spRt" class="muted"></span>` : ""}${SR ? `<button type="button" class="btn navy" id="spSr">${L.spSR}</button>` : ""}</div>
-      <audio id="spAu" controls style="display:none;width:100%;margin-top:10px"></audio><div id="spSo" class="df" style="margin-top:10px"></div></div>
+      <div class="card${HW ? " hwin" : ""}" id="spHw" style="margin-top:12px"><h3 class="mt0">${L.spTurn}${HW ? ` <span class="pill chw">${esc(HI.tag)}</span>` : ""}</h3><p class="${open0 ? "" : "small muted"}" id="spHint">${esc(open0 ? HI.recX : HW ? HI.prac : canRec ? L.spRecHint : L.spNoRec)}</p>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">${canRec ? `<button type="button" class="btn gold" id="spRc">${L.spRec}</button><span id="spRt" class="muted"></span>` : ""}${SR && !open0 ? `<button type="button" class="btn navy" id="spSr">${L.spSR}</button>` : ""}${open0 ? `<label class="btn soft" id="spFl"${canRec ? " hidden" : ""}>${esc(HI.file)}<input type="file" id="spFi" accept="audio/*" capture hidden></label>` : ""}</div>
+      <audio id="spAu" controls style="display:none;width:100%;margin-top:10px"></audio><div id="spSo" class="df" style="margin-top:10px"></div><div id="spRs">${HW ? hwState(lv, HW) : ""}</div></div>
       <div class="card" style="margin-top:12px"><h3 class="mt0">${L.spCheck}</h3>${u.check.map((c) => `<label style="display:flex;gap:8px;align-items:center;direction:ltr;text-align:left;font-family:var(--fl);margin:4px 0"><input type="checkbox" class="spCk"> ${esc(c)}</label>`).join("")}
-      <button type="button" class="btn navy" id="spDn" style="margin-top:10px">${got("speak", u.id) ? "✓ " + L.done : L.spMark}</button></div></div></div>`;
+      ${HW ? "" : `<button type="button" class="btn navy" id="spDn" style="margin-top:10px">${got("speak", u.id) ? "✓ " + L.done : L.spMark}</button>`}</div></div></div>`;
     if (u.img) (CRED ? Promise.resolve() : fetch("/learn/img/de/credits.json").then((r) => r.json()).then((c) => { CRED = c; }).catch(() => {})).then(() => { const c = cred(u.img); if (c && $("#spCr")) $("#spCr").innerHTML = c; });
     $("#spMp").onclick = () => { speak(cast(u, lv), 1); $("#spMl").style.display = "block"; }; $("#spMs").onclick = () => speak(cast(u, lv), 0.75); $("#spMx").onclick = () => hush();
     $("#spMt").onclick = () => { const m = $("#spMl"); m.style.display = m.style.display === "none" ? "block" : "none"; };
     V.onclick = (e) => { const b = e.target.closest("[data-ph]"); if (b) speak(u.phr[+b.dataset.ph][0], 0.9); };
+    let busy = false;
+    const send = (blob, type) => { if (busy) return; busy = true; const b = $("#spRc"); if (b) b.disabled = true;
+      handIn(lv, "speak", HW, { blob, type }, $("#spRs"), (ok, it) => { busy = false; const c = $("#spRc"); if (c) c.disabled = false; if (ok) { HW = it; if (it.st === "pass" && $("#spHint")) $("#spHint").textContent = HI.prac; } }); };
+    const phoneFile = () => { const f = $("#spFl"); if (f) f.hidden = false; };
+    if (open0) $("#spFi").onchange = (e) => { const f = e.target.files[0]; e.target.value = ""; if (f) send(f, /mp4a|m4a/.test(f.type) || /\.m4a$/i.test(f.name) ? "audio/mp4" : f.type); };
     if (canRec) {
-      const R = DRec((st, t, url) => { const b = $("#spRc"); if (!b) return; if (st === "rec") { b.textContent = L.spRecStop; $("#spRt").textContent = `${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")}`; } else { b.textContent = L.spRec; const a = $("#spAu"); a.src = url; a.style.display = "block"; if (!got("speak", u.id)) mark("speak", u.id); } });
-      $("#spRc").onclick = () => { hush(); R.toggle().catch(() => { $("#spRt").textContent = L.spNoRec; }); };
+      const R = DRec((st, t, url) => { const b = $("#spRc"); if (!b) return; if (st === "rec") { b.textContent = L.spRecStop; $("#spRt").textContent = `${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")}`; } else { b.textContent = L.spRec; const a = $("#spAu"); a.src = url; a.style.display = "block";
+        if (HW && HW.st !== "pass") { if (t < 4 || R.blob.size < 1000) $("#spRs").innerHTML = `<div class="hwres bad" role="alert"><p>${esc(HI.short)}</p></div>`; else send(R.blob); }
+        else if (!HW && !got("speak", u.id)) mark("speak", u.id); } });
+      $("#spRc").onclick = () => { hush(); R.toggle().catch(() => { $("#spRt").textContent = open0 ? HI.mic : L.spNoRec; phoneFile(); }); };
     }
-    if (SR) $("#spSr").onclick = (e) => {
+    if ($("#spSr")) $("#spSr").onclick = (e) => {
       const btn = e.target; if (btn.dataset.on) { btn.dataset.on = ""; try { btn._r.stop(); } catch {} return; }
       hush(); const rec = new SR(); rec.lang = "de-DE"; rec.continuous = true; rec.interimResults = false; let said = ""; btn._r = rec; btn.dataset.on = "1"; btn.textContent = L.listening + " ⏹";
       rec.onresult = (ev) => { for (let i = ev.resultIndex || 0; i < ev.results.length; i++) if (ev.results[i].isFinal !== false) said += " " + ev.results[i][0].transcript; };
       rec.onend = () => { btn.dataset.on = ""; btn.textContent = L.spSR; const low = said.toLowerCase(), n = (said.match(/[A-Za-zÄÖÜäöüß]+/g) || []).length;
         $("#spSo").innerHTML = `<small class="muted">${L.heard}:</small> <bdi dir="ltr" lang="de">„${esc(said.trim())}“</bdi><p class="mt0"><b>${L.spWords}:</b> ${n}</p>` + (u.need.length ? `<p class="mt0"><b>${L.spUsed}:</b> ${u.need.map((w) => `<span class="chip">${low.includes(w) ? "✓" : "○"} <span class="de">${esc(w)}</span></span>`).join("")}</p>` : "");
-        if (n > 5 && !got("speak", u.id)) mark("speak", u.id); };
+        if (n > 5 && !HW && !got("speak", u.id)) mark("speak", u.id); };
       rec.onerror = () => {}; try { rec.start(); } catch { btn.dataset.on = ""; btn.textContent = L.spSR; }
     };
-    $("#spDn").onclick = (e) => { mark("speak", u.id, Math.max(1, Math.round(100 * [...document.querySelectorAll(".spCk")].filter((x) => x.checked).length / u.check.length))); e.target.textContent = "✓ " + L.done; };
+    if ($("#spJ")) $("#spJ").onclick = () => $("#spHw").scrollIntoView({ behavior: "smooth", block: "start" });
+    if ($("#spDn")) $("#spDn").onclick = (e) => { mark("speak", u.id, Math.max(1, Math.round(100 * [...document.querySelectorAll(".spCk")].filter((x) => x.checked).length / u.check.length))); e.target.textContent = "✓ " + L.done; };
   };
   // ---- Probeprüfung: a short mock exam in the Goethe format, built only from this level's own content ----
   // Lesen + Hören are marked automatically; Schreiben + Sprechen are rated with the official-style checklist by the student
@@ -685,23 +735,24 @@ const KIND = { gespraech: "", telefon: "", durchsage: "", interview: "", monolog
       V.onclick = (e) => { const w = e.target.closest("w"); if (w) sheet(R, +w.dataset.k, w); };
     },
     async write(lv, id) {
-      css(); lv = myLv(lv); const Wd = await data("writing");
+      css(); lv = myLv(lv); const Wd = await data("writing"); await cState(lv).catch(() => null);
       if (!id) {
         const T = Wd.tasks.filter((t) => t.lv === lv);
         V.innerHTML = top(L.write) + `<p class="muted">${L.writeX}</p><p class="muted" style="font-size:.85em">ⓘ ${L.wNote}</p>` + lvBar(lv, "write") +
           `<div class="card" style="margin-bottom:14px"><b>${L.steps}</b><ol style="margin:8px 0 0">${Wd.steps.map((s) => `<li>${esc(tx(s))}</li>`).join("")}</ol></div>` +
-          `<div class="grid g2">` + T.map((t) => `<div class="card pc">${t.img ? `<img class="cpic" src="/learn/img/${esc(t.img)}" alt="" width="768" height="512" loading="lazy" decoding="async">` : pic(t.id)}<span class="pill de">${esc(t.exam)}</span> <span class="pill">${t.words[0]}–${t.words[1]} ${L.wc}</span> <span class="pill">${t.min} ${L.min}</span>${got("write", t.id) ? ` <span class="pill" style="background:#E8F7EE">✓${P.write[t.id] > 1 ? ` ${L.best}: ${P.write[t.id]}` : ""}</span>` : ""}<p class="de" style="margin:10px 0 6px;direction:ltr;text-align:left">${esc(t.t)}</p>${lang === "de" ? "" : `<p class="muted mt0">${esc(t.ar && lang === "ar" ? t.ar : "")}</p>`}${goBtn(["write", lv, t.id], L.open + " →")}</div>`).join("") + `</div>`;
+          `<div class="grid g2">` + T.map((t) => `<div class="card pc">${t.img ? `<img class="cpic" src="/learn/img/${esc(t.img)}" alt="" width="768" height="512" loading="lazy" decoding="async">` : pic(t.id)}<span class="pill de">${esc(t.exam)}</span> <span class="pill">${t.words[0]}–${t.words[1]} ${L.wc}</span> <span class="pill">${t.min} ${L.min}</span>${doneU(lv, "write", t.id) ? ` <span class="pill" style="background:#E8F7EE">✓${(P.write || {})[t.id] > 1 ? ` ${L.best}: ${P.write[t.id]}` : ""}</span>` : ""}<p class="de" style="margin:10px 0 6px;direction:ltr;text-align:left">${esc(t.t)}</p>${lang === "de" ? "" : `<p class="muted mt0">${esc(t.ar && lang === "ar" ? t.ar : "")}</p>`}${goBtn(["write", lv, t.id], L.open + " →")}</div>`).join("") + `</div>`;
         V.onclick = (e) => onLv(e); return;
       }
       const t = Wd.tasks.find((x) => x.id === id); if (!t) return views.write(lv);
+      let HW = hwOf(lv, "write", t.id); const open0 = HW && HW.st !== "pass";
       const key = "dd_wr_" + t.id; let txt = ""; try { txt = localStorage.getItem(key) || ""; } catch {}
       V.innerHTML = top(`<span class="de">${esc(t.exam)}</span>`, `<button type="button" class="btn soft sm" data-lgo='${esc(JSON.stringify(["write", lv]))}'>${icon("arrow-left")} ${L.back}</button>`) + lvid(t, t.voc, t.red.map((x) => [x])) +
         `<div class="grid g2 wt"><div><div class="card">${t.img ? `<img src="/learn/img/${esc(t.img)}" alt="" width="768" height="512" decoding="async" style="display:block;width:100%;height:auto;border-radius:12px;margin:0 0 12px">` : ""}<h3 class="mt0">${L.task}</h3><div class="task">${esc(t.t)}</div>${lang === "ar" ? `<p class="muted">${esc(t.ar)}</p>` : ""}<b>${L.points}:</b><ul class="de" style="direction:ltr;text-align:left">${t.points.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>
         ${(t.voc || []).length ? `<div class="card" style="margin-top:12px"><h3 class="mt0">${L.wVoc}</h3><table class="vtab">${t.voc.map(([d, a, e]) => `<tr><td class="de" dir="ltr">${esc(d)}</td><td>${esc(lang === "ar" ? a : e)}</td></tr>`).join("")}</table></div>` : ""}<div class="card" style="margin-top:12px"><h3 class="mt0">${L.red}</h3>${t.red.map((r) => `<span class="chip" data-red="${esc(r)}">${esc(r)}</span>`).join("")}</div>
         <div class="card" style="margin-top:12px"><h3 class="mt0">${L.checklist}</h3>${t.check.map((c, i) => `<label style="display:flex;gap:8px;align-items:center;direction:ltr;text-align:left;font-family:var(--fl);margin:4px 0"><input type="checkbox"> ${esc(c)}</label>`).join("")}</div></div>
-        <div><div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px"><b><span id="wc">0</span> ${L.wc} <span class="muted">(${L.target}: ${t.words[0]}–${t.words[1]})</span></b><button type="button" class="btn soft sm" id="wtT">⏱ ${L.timer} ${t.min}:00</button></div>
+        <div><div class="card${HW ? " hwin" : ""}">${HW ? `<p class="mt0"><span class="pill chw">${esc(HI.tag)}</span>${open0 ? " " + esc(HI.wrX) : ""}</p>` : ""}<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px"><b><span id="wc">0</span> ${L.wc} <span class="muted">(${L.target}: ${t.words[0]}–${t.words[1]})</span></b><button type="button" class="btn soft sm" id="wtT">⏱ ${L.timer} ${t.min}:00</button></div>
         <textarea id="wtx" lang="de" spellcheck="false" placeholder="${L.ownText}">${esc(txt)}</textarea>
-        <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn gold" id="wtS">${L.send}</button><button type="button" class="btn soft" id="wtM">${L.showModel}</button><button type="button" class="btn navy" id="wtTr">${icon("message-circle")} ${L.toTrainer}</button></div><div id="wtR"></div>
+        <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn gold" id="wtS">${esc(open0 ? (["todo", "redo"].includes(HW.st) ? HI.wrB : HI.again) : L.send)}</button><button type="button" class="btn soft" id="wtM"${open0 && ["todo", "redo"].includes(HW.st) ? " hidden" : ""}>${L.showModel}</button>${open0 ? "" : `<button type="button" class="btn navy" id="wtTr">${icon("message-circle")} ${L.toTrainer}</button>`}</div><div id="wtR" aria-live="polite">${HW ? hwState(lv, HW) : ""}</div>
         <div class="card" style="margin-top:12px;background:#F8FAFD"><b>${L.selfT}</b><ul id="wtSelf" style="list-style:none;padding:0;margin:8px 0 0"></ul></div>
         <div id="wtMod" style="display:none" class="card"><h3 class="mt0">${L.model}</h3><div class="text" style="white-space:pre-wrap">${esc(t.model)}</div></div></div></div></div>`;
       const mail = /^(Liebe|Lieber|Hallo|Sehr geehrte|Hi)\b/.test(t.model.trim());
@@ -718,21 +769,26 @@ const KIND = { gespraech: "", telefon: "", durchsage: "", interview: "", monolog
       const ta = $("#wtx"), wc = () => { $("#wc").textContent = (ta.value.match(/[A-Za-zÄÖÜäöüß0-9-]+/g) || []).length; self(); try { localStorage.setItem(key, ta.value); } catch {} };
       ta.oninput = wc; wc();
       let tm = null; $("#wtT").onclick = (e) => { if (tm) { clearInterval(tm); tm = null; e.target.textContent = `⏱ ${L.timer} ${t.min}:00`; return; } let s = t.min * 60; tm = setInterval(() => { s--; e.target.textContent = `⏱ ${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; if (s <= 0) { clearInterval(tm); tm = null; e.target.textContent = "⏱ 0:00 ✓"; } }, 1000); };
-      $("#wtM").onclick = () => { $("#wtMod").style.display = "block"; if (!got("write", t.id)) mark("write", t.id); };
-      $("#wtTr").onclick = async (e) => {
+      $("#wtM").onclick = () => { $("#wtMod").style.display = "block"; if (!HW && !got("write", t.id)) mark("write", t.id); };
+      if ($("#wtTr")) $("#wtTr").onclick = async (e) => {
         if (ta.value.trim().length < 20) { ta.focus(); return; }
         e.target.disabled = true;
         const head = `${L.write}: ${t.exam} (${t.lv})\n${t.t.slice(0, 300)}\n\n`, r = await DD.post("/api/me/messages", { body: (head + ta.value.trim()).slice(0, 2000) }).catch(() => ({}));
         e.target.disabled = false; $("#wtR").innerHTML = r.ok ? `<p class="msg ok">${L.sentT}</p>` : `<p class="msg err">${esc(r.error || "✗")}</p>`; if (r.ok && !got("write", t.id)) mark("write", t.id);
       };
+      let job = null;
       $("#wtS").onclick = async (e) => {
-        if (ta.value.trim().length < 20) { ta.focus(); return; }
+        if (ta.value.trim().length < 20) { if (open0) $("#wtR").innerHTML = `<div class="hwres bad" role="alert"><p>${esc(HI.less)}</p></div>`; ta.focus(); return; }
+        if (HW && HW.st !== "pass") {   // the homework itself: handed in and marked here
+          const b = $("#wtS"), text = ta.value.trim(); if (!job || job.text !== text) job = { text }; b.disabled = true;
+          return handIn(lv, "write", HW, job, $("#wtR"), (ok, it) => { if (!b.isConnected) return; b.disabled = false; if (!ok) return; job = null; HW = it; b.textContent = it.st === "pass" ? L.send : HI.again; $("#wtM").hidden = false; });
+        }
         if (!C.ai) { $("#wtR").innerHTML = `<p class="muted">${L.noAi}</p>`; return; }
         e.target.disabled = true; e.target.textContent = L.sending;
         const r = await DD.post("/api/ai/homework", { task: t.t + " " + t.points.join(" "), level: t.lv, text: ta.value }).catch(() => ({}));
         e.target.disabled = false; e.target.textContent = L.send;
         $("#wtR").innerHTML = r.ok && r.ai && r.ai.writing ? DD.aiWriting(r.ai.writing) : `<p class="msg err">${esc(r.error || L.noAi)}</p>`;
-        const sc = r.ok && r.ai && r.ai.writing && +r.ai.writing.score; mark("write", t.id, sc ? Math.max(sc, +(P.write || {})[t.id] || 0) : (P.write || {})[t.id] || 1);
+        const sc = r.ok && r.ai && r.ai.writing && +r.ai.writing.score; if (!HW) mark("write", t.id, sc ? Math.max(sc, +(P.write || {})[t.id] || 0) : (P.write || {})[t.id] || 1);
       };
       V.onclick = (e) => { const c = e.target.closest("[data-red]"); if (!c) return; const s = ta.selectionStart ?? ta.value.length; ta.value = ta.value.slice(0, s) + (s && !/\s$/.test(ta.value.slice(0, s)) ? " " : "") + c.dataset.red + " " + ta.value.slice(s); wc(); ta.focus(); };
     },
@@ -900,14 +956,14 @@ const KIND = { gespraech: "", telefon: "", durchsage: "", interview: "", monolog
       };
     },
     async speak(lv, id) {
-      css(); await ready; lv = myLv(lv); const R = await data("reading"), SP = await data("speaking").catch(() => ({ units: [] }));
+      css(); await ready; lv = myLv(lv); const R = await data("reading"), SP = await data("speaking").catch(() => ({ units: [] })); await cState(lv).catch(() => null);
       if (id && id.startsWith("s-")) return spUnit(lv, SP.units.find((u) => u.id === id));
       if (!id) {
         const T = R.texts.filter((t) => t.lv === lv), U = SP.units.filter((u) => u.lv === lv);
-        V.innerHTML = top(L.speakL) + `<p class="muted">${L.spCurX}</p>` + lvBar(lv, "speak") + `<h3>${L.spCur}</h3><div class="grid g2" style="margin-bottom:18px">` + U.map((u) => `<div class="card pc">${u.img ? `<img class="cpic" src="/learn/img/${esc(u.img)}" alt="" width="768" height="512" loading="lazy" decoding="async">` : pic(u.id)}<span class="pill">${esc(L.spKinds[u.kind] || u.kind)}</span>${got("speak", u.id) ? ' <span class="pill" style="background:#E8F7EE">✓</span>' : ""}<h3 class="de" style="margin:8px 0 4px">${esc(u.title)}</h3><p class="muted mt0 small de">${esc(u.exam)}</p>${goBtn(["speak", lv, u.id], "" + L.open + " →")}</div>`).join("") + `</div><h3>${L.spRep}</h3><p class="muted">${L.speakX}</p><div class="grid g2">` + T.map((t) => `<div class="card"><h3 class="mt0 de">${esc(t.title)}</h3><p class="muted mt0">${sents(t).length} ${L.sents}${got("speak", t.id) ? ` · ✓ ${P.speak[t.id]}%` : ""}</p>${goBtn(["speak", lv, t.id], "" + L.go + " →")}</div>`).join("") + `</div>`;
+        V.innerHTML = top(L.speakL) + `<p class="muted">${L.spCurX}</p>` + lvBar(lv, "speak") + `<h3>${L.spCur}</h3><div class="grid g2" style="margin-bottom:18px">` + U.map((u) => `<div class="card pc">${u.img ? `<img class="cpic" src="/learn/img/${esc(u.img)}" alt="" width="768" height="512" loading="lazy" decoding="async">` : pic(u.id)}<span class="pill">${esc(L.spKinds[u.kind] || u.kind)}</span>${doneU(lv, "speak", u.id) ? ' <span class="pill" style="background:#E8F7EE">✓</span>' : ""}<h3 class="de" style="margin:8px 0 4px">${esc(u.title)}</h3><p class="muted mt0 small de">${esc(u.exam)}</p>${goBtn(["speak", lv, u.id], "" + L.open + " →")}</div>`).join("") + `</div><h3>${L.spRep}</h3><p class="muted">${L.speakX}</p><div class="grid g2">` + T.map((t) => t.lock ? lockT(lv, t) : `<div class="card"><h3 class="mt0 de">${esc(t.title)}</h3><p class="muted mt0">${sents(t).length} ${L.sents}${got("speak", t.id) ? ` · ✓ ${P.speak[t.id]}%` : ""}</p>${goBtn(["speak", lv, t.id], "" + L.go + " →")}</div>`).join("") + `</div>`;
         V.onclick = (e) => onLv(e); return;
       }
-      const t = R.texts.find((x) => x.id === id); if (!t) return views.speak(lv);
+      const t = R.texts.find((x) => x.id === id); if (!t) return views.speak(lv); if (t.lock) return lockGo("speak", lv, id);
       const S = sents(t), sc = [], SR = window.SpeechRecognition || window.webkitSpeechRecognition; let i = 0, rec = null;
       const back = `<button type="button" class="btn soft sm" data-lgo='${esc(JSON.stringify(["speak", lv]))}'>${icon("arrow-left")} ${L.back}</button>`;
       const step = () => {
@@ -1040,10 +1096,10 @@ const KIND = { gespraech: "", telefon: "", durchsage: "", interview: "", monolog
       css(); await ready; lv = myLv(lv); const R = await data("reading");
       if (!id) {
         const T = R.texts.filter((t) => t.lv === lv);
-        V.innerHTML = top(L.dict) + `<p class="muted">${L.dictX}</p>` + lvBar(lv, "dict") + `<div class="grid g2">` + T.map((t) => `<div class="card"><h3 class="mt0 de">${esc(t.title)}</h3><p class="muted mt0">${sents(t).length} ${L.sents}${got("dict", t.id) ? ` · ✓ ${P.dict[t.id]}%` : ""}</p>${goBtn(["dict", lv, t.id], "" + L.go + " →")}</div>`).join("") + `</div>`;
+        V.innerHTML = top(L.dict) + `<p class="muted">${L.dictX}</p>` + lvBar(lv, "dict") + `<div class="grid g2">` + T.map((t) => t.lock ? lockT(lv, t) : `<div class="card"><h3 class="mt0 de">${esc(t.title)}</h3><p class="muted mt0">${sents(t).length} ${L.sents}${got("dict", t.id) ? ` · ✓ ${P.dict[t.id]}%` : ""}</p>${goBtn(["dict", lv, t.id], "" + L.go + " →")}</div>`).join("") + `</div>`;
         V.onclick = (e) => onLv(e); return;
       }
-      const t = R.texts.find((x) => x.id === id); if (!t) return views.dict(lv);
+      const t = R.texts.find((x) => x.id === id); if (!t) return views.dict(lv); if (t.lock) return lockGo("dict", lv, id);
       const S = sents(t), sc = []; let i = 0;
       const diff = (want, got) => cmpWords(want, got);
       const back = `<button type="button" class="btn soft sm" data-lgo='${esc(JSON.stringify(["dict", lv]))}'>${icon("arrow-left")} ${L.back}</button>`;

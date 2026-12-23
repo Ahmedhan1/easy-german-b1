@@ -636,6 +636,7 @@ Return ONLY JSON: {"cefr":"A1|A2|B1|B2|C1","score":0-100,"task_fulfilment":0-100
 "summary":"2 sentences","strengths":["..."],"improve":["..."],"corrections":[{"original":"exact wrong part","corrected":"fixed","explanation":"short rule"}],"improved_text":"the learner's text corrected and slightly improved, same level"}
 Write summary, strengths, improve and explanation in ${LANG_NAME[L]}. Max 8 corrections, most important first. Be encouraging but honest. If the text is empty or not German, score 0.`;
 const SPEAKING_SYS = (L) => `You are a Goethe/telc oral examiner. You get an automatic transcript of a learner's spoken German answer (pronunciation cannot be heard, judge from the transcript).
+All scores are relative to the target level, not to a native speaker: 80-100 = the task is done well for a learner of that level, small mistakes included; 60-79 = understandable, but parts of the task are missing or mistakes disturb; below 60 = little of the task is done. Never lower a score for things only the speech recognition can cause (spelling of names and places, punctuation, capital letters).
 Return ONLY JSON: {"cefr":"A1|A2|B1|B2|C1","fluency":0-100,"grammar":0-100,"vocabulary":0-100,"task":0-100,"summary":"2 sentences","tips":["3 concrete tips"],"corrections":[{"original":"...","corrected":"...","explanation":"..."}]}
 Write summary, tips and explanation in ${LANG_NAME[L]}. Max 5 corrections.`;
 /** @param {"ar" | "en" | "de"} L */
@@ -2007,7 +2008,8 @@ async function courseState(env, u, lv, E) {
   // the one next step: the first lesson to do (open, not passed, not just waiting for a grade); else what the course waits for
   let next = null, waiting = null;
   for (const wk of weeks) { if (!wk.open) break;
-    const it = [...wk.items.filter((/** @type {any} */ o) => !o.opt && o.k !== "exam"), ...wk.extra].find((/** @type {any} */ o) => o.st !== "pass" && !o.lock && o.st !== "wait");
+    const it = [...wk.items.filter((/** @type {any} */ o) => !o.opt && o.k !== "exam"), ...wk.extra].filter((/** @type {any} */ o) => o.st !== "pass" && !o.lock && o.st !== "wait")
+      .sort((/** @type {any} */ a, /** @type {any} */ b) => +(a.st === "low") - +(b.st === "low"))[0];   // a low mark never sends the student in a circle: new lessons first
     if (it) { next = { k: it.k, id: it.id, t: it.t, go: it.go || ["hw"], w: wk.w, st: it.st }; break; }
     if (!wk.done) { waiting = { w: wk.w, items: wk.miss }; break; } }
   const cur = next ? next.w : waiting ? waiting.w : (weeks.find((x) => !x.done) || { w: map.n }).w;
@@ -3238,7 +3240,9 @@ async function studentApi(req, env, p, ctx) {
   if (p === "/api/me/submit" && Mth === "POST") {
     await hwTables(env);
     const b = await body(req, 20000), a = await DB.prepare("SELECT * FROM assignments WHERE id = ?1").bind(int(b.assignment_id)).first();
-    if (!a || a.level !== level || !a.active) return json({ ok: false }, 400);
+    // the student's current level, or another level of the same plan whose course is open in the learning path
+    const EH = await entitlements(env, req, u), openLv = a && CWEEKS[a.level] && (/** @type {string[]} */ (EH.levels || [])).includes(a.level);
+    if (!a || (a.level !== level && !openLv) || !a.active) return json({ ok: false }, 400);
     const text = str(b.text, 5000), key = new RegExp(`^hw/[\\w.-]+$`).test(b.audio_key || "") ? b.audio_key : null;
     if (text.length < 10 && !key) return json({ ok: false, error: Mfor(req, b).empty }, 400);
     const receiptOn = env.HOMEWORK_RECEIPTS === "1";
@@ -3251,20 +3255,24 @@ async function studentApi(req, env, p, ctx) {
       json({ok:true,id:row.id,points:row.award,ai:row.ai ? JSON.parse(row.ai) : null,model:a.model || null},200,{"Cache-Control":"private, no-store"});
     const previous = await previousReceipt();
     if (previous) return receiptResponse(previous);
+    if (!token && key) {   // the same recording sent again (the answer got lost on the way): the first hand-in is the answer
+      const same = await DB.prepare("SELECT id, ai FROM submissions WHERE user_id = ?1 AND assignment_id = ?2 AND audio_key = ?3").bind(u.id, a.id, key).first();
+      if (same) return json({ ok: true, id: same.id, ai: same.ai ? JSON.parse(String(same.ai)) : null, points: 0, model: a.model || null }, 200, { "Cache-Control": "private, no-store" });
+    }
     if (await limited(env, "sub:" + u.id, 300, 86400)) return json({ok:false,error:msg(req,"many")},429);
-    if (CWEEKS[level]) { const S = /** @type {any} */ (await courseState(env, u, level, await entitlements(env, req, u)));
+    if (CWEEKS[a.level]) { const S = /** @type {any} */ (await courseState(env, u, a.level, EH));
       const wk = S && S.gate ? S.weeks.find((/** @type {any} */ w) => [...w.items, ...w.extra].some((/** @type {any} */ o) => o.asg === a.id)) : null, it = wk ? [...wk.items, ...wk.extra].find((/** @type {any} */ o) => o.asg === a.id) : null;
       if (wk && (!wk.open || (it && it.lock))) return json({ ok: false, error: "locked", lock: (it && it.lock) || { r: "week", w: wk.w - 1 } }, 403); }
     const recording = key ? await env.UPLOADS.get(key) : null;
     if (key && (!recording || recording.customMetadata?.user !== String(u.id))) {
       return json({ ok: false, error: "audio" }, 403);
     }
-    const due = Date.parse(enr.start) + a.due_days * 864e5, late = Date.now() > due ? 1 : 0;
+    const due = Date.parse(enr.start) + a.due_days * 864e5, late = a.level === level && Date.now() > due ? 1 : 0;
     let ai = null; const s = await getSettings(env), cfg = s.ai;
     if (cfg.enabled && (await aiReady(env)) && (await aiBudget(env, cfg))) {
       ai = /** @type {Record<string, any>} */ ({});
-      try { if (text.length >= 10) ai.writing = await assessWriting(env, cfg, lang(b.lang), a.task, level, text); } catch {}
-      try { if (recording) ai.speaking = await assessSpeaking(env, cfg, lang(b.lang), a.task, level, await stt(env, cfg, await recording.blob(), recording.httpMetadata?.contentType || "audio/webm")); } catch {}
+      try { if (text.length >= 10) ai.writing = await assessWriting(env, cfg, lang(b.lang), a.task, a.level, text); } catch {}
+      try { if (recording) ai.speaking = await assessSpeaking(env, cfg, lang(b.lang), a.task, a.level, await stt(env, cfg, await recording.blob(), recording.httpMetadata?.contentType || "audio/webm")); } catch {}
     }
     if (token) {
       const madeAt = now();
