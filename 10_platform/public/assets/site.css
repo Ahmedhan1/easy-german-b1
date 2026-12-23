@@ -118,3 +118,4 @@ body>main{min-height:100vh}
 .ct h2{font-size:19px;font-weight:700}
 /* the English and German menus are longer: tighter links, so the logo keeps its size */
 @media(min-width:1180px) and (max-width:1500px){html:not([dir=rtl]) .top .wrap{gap:8px}html:not([dir=rtl]) .top nav{gap:0;margin-inline-start:4px}html:not([dir=rtl]) .top nav a{font-size:14px;padding:8px 6px}}
+@media(max-width:350px){.top .wrap{gap:8px;padding-inline:12px}.top .logo{min-width:104px}.top .logo img{height:auto;width:104px}.top .end{gap:6px}.top .langsw>button{padding-inline:7px}}

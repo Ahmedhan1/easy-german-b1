@@ -17,6 +17,7 @@ const L = process.env.BASE || 'http://127.0.0.1:8788';
   await p.goto(L + '/app/?lang=en#home'); await p.waitForSelector('#nav button');
   const views = await p.$$eval('#nav button[data-v]', (bs) => bs.map((x) => x.dataset.v));
   for (const v of views) {
+    if (v === 'mag') continue;   // the daily topic is free at all five levels, on the public site too
     await p.evaluate((v) => document.querySelector(`#nav button[data-v="${v}"]`).click(), v); await p.waitForTimeout(1500);
     // every control that names another level
     const ctl = await p.$$eval('#view button, #view a, #view [role=tab]', (els) => els.filter((e) => /^(🔒\s*)?(A2|B1|B2)\b/.test(e.textContent.trim())).map((e) => ({ t: e.textContent.trim().slice(0, 12), dis: e.disabled || e.getAttribute('aria-disabled') === 'true', cls: e.className.slice(0, 30) })));

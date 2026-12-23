@@ -14,8 +14,8 @@ let pass = 0, fail = 0; const ok = (n, c, x = '') => { c ? pass++ : fail++; cons
     const A = await b.newContext(), ap = await A.newPage(); await ap.goto(L + '/admin/'); await ap.fill('#pw', 'local-test-pass-123'); await ap.click('#lf button'); await ap.waitForSelector('.kpi');
     for (const [vp, lang] of [[{ width: 390, height: 844 }, 'en'], [{ width: 1366, height: 900 }, 'ar']]) {
       const tag = vp.width < 500 ? 'phone' : 'desktop';
-      // after a reload the app opens «exam training»; the mock exam card offers «continue»
-      const resume = async () => { await p.reload(); await p.waitForSelector('#mockCard [data-lgo]', { timeout: 20000 }); await p.click('#mockCard [data-lgo]'); await p.waitForSelector('#view .card [data-mmod]'); };
+      // after a reload the app stays in the exam (the address names it), or «exam training» offers «continue»
+      const resume = async () => { await p.reload(); await p.waitForSelector('#mockCard [data-lgo], #view .card [data-mmod]', { timeout: 20000 }); if (!(await p.$('#view .card [data-mmod]'))) await p.click('#mockCard [data-lgo]'); await p.waitForSelector('#view .card [data-mmod]'); };
       const c = await b.newContext({ viewport: vp }), p = await c.newPage(); p.on('pageerror', (e) => errs.push(tag + ': ' + e.message)); p.on('dialog', (d) => { errs.push(tag + ': unexpected browser dialog ' + d.message()); d.dismiss(); });   // hand-in must not depend on window.confirm (audit #84)
       const ts = String(Date.now()).slice(-7), email = `mock${ts}@example.com`;
       await p.goto(L + '/account/');
