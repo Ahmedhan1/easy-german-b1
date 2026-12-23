@@ -26,8 +26,8 @@ const list = [...routes.keys()].sort((a, b) => (LAST.test(a) - LAST.test(b)) || 
 // placements is a default trainer permission (DEFAULT_PERMS in _worker.js), so it is not in this list
 // what every trainer may open without extra permissions: who am I, own password, own students' work (filtered by mineOnly)
 // (students/queue/messages/sessions/assignments/exams are filtered to the trainer's own students and those without an active
-// trainer – mineOnly in staffApi; ai-keys shows only the trainer's own masked keys and counts)
-const TRAINER_BASE = ['/api/admin/whoami', '/api/admin/ai-keys', '/api/admin/assignments', '/api/admin/exams', '/api/admin/messages', '/api/admin/queue', '/api/admin/sessions', '/api/admin/students'];
+// trainer – mineOnly in staffApi; follow does the same; library is the list of books every trainer teaches from; ai-keys shows only the trainer's own masked keys and counts)
+const TRAINER_BASE = ['/api/admin/whoami', '/api/admin/ai-keys', '/api/admin/assignments', '/api/admin/exams', '/api/admin/follow', '/api/admin/library', '/api/admin/messages', '/api/admin/queue', '/api/admin/sessions', '/api/admin/students'];
 const ADMIN_ONLY = ['/api/admin/settings', '/api/admin/ai-keys', '/api/admin/ai-test', '/api/admin/packages', '/api/admin/trainers', '/api/admin/audit'];
 
 (async () => {

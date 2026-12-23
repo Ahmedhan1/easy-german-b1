@@ -51,7 +51,7 @@ let pass = 0, fail = 0; const ok = (name, c, extra = '') => { c ? pass++ : fail+
     const src = await p.$eval('.kb-lib .kb-aud audio', (a) => a.getAttribute('src'));
     const as = await p.evaluate(async (s) => { const r = await fetch(s, { headers: { Range: 'bytes=0-99' } }); return [r.status, r.headers.get('content-type')]; }, src);
     ok('track on its page plays (range request)', as[0] === 206 && as[1] === 'audio/mpeg', src + ' ' + as.join(' '));
-    await p.click('.kb-lib .kb-aud-s'); ok('speed button', /0\.8×/.test(await p.$eval('.kb-lib .kb-aud-s', (b) => b.textContent)));
+    { const sp = p.locator('.kb-lib .kb-aud-s', { hasText: '×' }).first(); await sp.click(); ok('speed button', /0\.8×/.test(await sp.textContent())); }
     const bad = await p.evaluate(async () => (await fetch('/band101/kba/NW-A1/9.99.mp3')).status);
     ok('tracks outside this book are refused', bad === 404);
     // done + notes
@@ -64,9 +64,9 @@ let pass = 0, fail = 0; const ok = (name, c, extra = '') => { c ? pass++ : fail+
     const srv = await p.evaluate(async () => (await (await fetch('/api/progress?band=101')).json()));
     ok('progress synced with the licence', JSON.stringify(srv).includes('Seite gelesen'));
     ok('no horizontal overflow on a phone', await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
-    // list book (Fit A1): the Hörtexte unit
-    await p.goto(BK + '/band103/kursbuch#u=FIT-A1-audio'); await p.waitForSelector('.kb-more');
-    ok('book without printed track numbers lists its tracks', (await p.$$('.kb-more .kb-aud')).length === 73);
+    // Fit A1 prints no track numbers: its 73 tracks stand on the pages of their exercises
+    const D3 = await p.evaluate(() => fetch('/band103/kursbuch.json').then((r) => (r.ok ? r.json() : null)));
+    ok('book without printed track numbers has its tracks on the pages', !!D3 && D3.units.reduce((n, x) => n + x.pages.reduce((m, pg) => m + (pg.aud || []).length, 0), 0) === 73);
     await c.close();
   } catch (e) { ok('run', false, e.message); }
   ok('no JS errors', !errs.length, errs.slice(0, 3).join(' | '));

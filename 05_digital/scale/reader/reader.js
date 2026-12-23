@@ -19,7 +19,7 @@
   // reading order of the whole course (A1 → A2 → B1 → B2)
   var ORDER = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 21, 22, 23, 24, 25, 26, 27, 12, 13, 14, 15, 16];
   var LANGS = ["en", "ar", "de"], LKEY = "dabei-explain", X = null, lang = "en";
-  try { var st = localStorage.getItem(LKEY); if (LANGS.indexOf(st) >= 0) lang = st; } catch (e) {}
+  try { var st = localStorage.getItem(LKEY); if (LANGS.indexOf(st) >= 0) lang = st; else { var bl = (document.cookie.match(/(?:^|; )bl=(\w\w)/) || [])[1]; if (LANGS.indexOf(bl) >= 0) lang = bl; } } catch (e) {}   // nothing chosen here yet: the language of the library
   var qs = new URLSearchParams(location.search); if (LANGS.indexOf(qs.get("lang")) >= 0) { lang = qs.get("lang"); try { localStorage.setItem(LKEY, lang); } catch (e) {} }
   var $ = function (s, r) { return (r || document).querySelector(s); }, $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   // a way out of every book page: back to the library and back to the learning platform (always visible)

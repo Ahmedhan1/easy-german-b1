@@ -47,14 +47,14 @@ window.DDWelcome = ({ ME, lang, go, esc, done }) => {
   const step1 = () => {
     frame(1, `<h2 style="margin:10px 0 4px">${T.hi(esc((ME.user.first_name || ME.user.name || "").split(" ")[0]))}</h2><h3 style="margin:6px 0">${T.q1}</h3><p class="muted" style="margin:0">${T.q1x}</p>
       <div class="wg">${Object.entries(T.goals).map(([k, [ic, n, x]]) => `<button type="button" class="wo" data-wg="${k}" aria-pressed="${st.goal === k}"><b>${ic} ${n}</b><small>${x}</small></button>`).join("")}</div>`,
-      `<span></span><button type="button" class="btn gold" data-wn ${st.goal ? "" : "disabled"}>${T.next} →</button>`);
+      `<span></span><button type="button" class="btn gold" data-wn ${st.goal ? "" : "disabled"}>${T.next} ${lang === "ar" ? "←" : "→"}</button>`);
     box.querySelectorAll("[data-wg]").forEach((b) => (b.onclick = () => { st.goal = b.dataset.wg; box.querySelectorAll("[data-wg]").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); box.querySelector("[data-wn]").disabled = false; }));
     box.querySelector("[data-wn]").onclick = step2;
   };
   const step2 = () => {
     frame(2, `<h3 style="margin:12px 0 4px">${T.q2}</h3><div class="wg">${T.lv.map(([k, n, x]) => `<button type="button" class="wo" data-wl="${k}" aria-pressed="${st.lv === k}"><b>${n}</b><small>${x}</small></button>`).join("")}</div>
       <div class="card" style="margin:0;background:#F8FAFC"><b>${T.plan}</b><ol style="margin:6px 0 0;padding-inline-start:20px">${(T.planX[st.goal] || T.planX.fun).map((x) => `<li>${esc(x)}</li>`).join("")}</ol></div>`,
-      `<button type="button" class="btn soft" data-wb>← ${T.back}</button><button type="button" class="btn gold" data-wn ${st.lv ? "" : "disabled"}>${T.next} →</button>`);
+      `<button type="button" class="btn soft" data-wb>${lang === "ar" ? "→" : "←"} ${T.back}</button><button type="button" class="btn gold" data-wn ${st.lv ? "" : "disabled"}>${T.next} ${lang === "ar" ? "←" : "→"}</button>`);
     box.querySelectorAll("[data-wl]").forEach((b) => (b.onclick = () => { st.lv = b.dataset.wl; box.querySelectorAll("[data-wl]").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); box.querySelector("[data-wn]").disabled = false; }));
     box.querySelector("[data-wb]").onclick = step1;
     box.querySelector("[data-wn]").onclick = () => { if (st.lv === "test") { close(); location.href = "/test/"; return; } tour(0); };
@@ -71,7 +71,7 @@ window.DDWelcome = ({ ME, lang, go, esc, done }) => {
     let sp = document.getElementById("wspot"); if (!sp) { sp = document.createElement("div"); sp.id = "wspot"; document.body.appendChild(sp); }   // own element: the tab bar would clip a shadow on the tab
     { const q = el.getBoundingClientRect(); Object.assign(sp.style, { left: q.left - 2 + "px", top: q.top - 2 + "px", width: q.width + 4 + "px", height: q.height + 4 + "px" }); }
     if (!tip) { tip = document.createElement("div"); tip.id = "wtip"; tip.setAttribute("role", "dialog"); document.body.appendChild(tip); }
-    tip.innerHTML = `<style>${css}</style><div class="small muted">${T.tourT} · ${T.step(i + 1, stops.length)}</div><h3 style="margin:6px 0">${esc(n)}</h3><p style="margin:0 0 10px">${esc(x)}</p><div style="display:flex;gap:8px;justify-content:space-between">${i ? `<button type="button" class="btn soft sm" data-tb>← ${T.back}</button>` : `<button type="button" class="btn soft sm" data-ts>${T.skip}</button>`}<button type="button" class="btn gold sm" data-tn>${i === stops.length - 1 ? T.finish : T.next} →</button></div>`;
+    tip.innerHTML = `<style>${css}</style><div class="small muted">${T.tourT} · ${T.step(i + 1, stops.length)}</div><h3 style="margin:6px 0">${esc(n)}</h3><p style="margin:0 0 10px">${esc(x)}</p><div style="display:flex;gap:8px;justify-content:space-between">${i ? `<button type="button" class="btn soft sm" data-tb>${lang === "ar" ? "→" : "←"} ${T.back}</button>` : `<button type="button" class="btn soft sm" data-ts>${T.skip}</button>`}<button type="button" class="btn gold sm" data-tn>${i === stops.length - 1 ? T.finish : T.next} ${lang === "ar" ? "←" : "→"}</button></div>`;
     const r = el.getBoundingClientRect(), W = Math.min(320, innerWidth - 24), below = r.bottom + 12 + 170 < innerHeight;
     tip.style.width = W + "px"; tip.style.left = Math.max(12, Math.min(innerWidth - W - 12, innerWidth > 900 ? r.right + 14 : r.left)) + "px"; const th = tip.offsetHeight || 190;   // the tip's real height: above a bottom-bar button it must end above the button
     tip.style.top = (innerWidth > 900 ? Math.max(12, Math.min(innerHeight - th - 12, r.top)) : below ? r.bottom + 12 : Math.max(12, r.top - th - 12)) + "px";

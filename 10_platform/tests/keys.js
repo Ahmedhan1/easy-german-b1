@@ -15,7 +15,7 @@ const rnd = (n) => Array.from({ length: n }, () => 'abcdefghijklmnopqrstuvwxyz01
   const ten = Array.from({ length: 10 }, () => 'gsk_' + rnd(48));
   const r = await A.call('/api/admin/ai-keys', 'POST', { keys: ten.join('\n') + '\n' + ten[0] + '\nsk-or-v1-' + rnd(40) + '\nAIza' + rnd(35) + '\nnot-a-key', provider: 'auto', label: 'batch ' + T });
   ok(r.j?.added === 12, 'admin pastes 10 Groq + 1 OpenRouter + 1 Gemini at once → 12 added (duplicate line ignored), got ' + r.j?.added);
-  ok(r.j.results.some((x) => !x.ok && /أنهي مزوّد/.test(x.why)), 'an unknown key is reported, not saved');
+  ok(r.j.results.some((x) => !x.ok && /أي مزوّد/.test(x.why)), 'an unknown key is reported, not saved');
   const g = (await A.call('/api/admin/ai-keys', 'GET')).j;
   ok(g.total.groq === before + 10, 'the 10 Groq keys work right away (total ' + g.total.groq + ')');
   ok(!JSON.stringify(g).includes(ten[3]), 'keys are never sent back in full');

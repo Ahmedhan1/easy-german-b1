@@ -102,7 +102,7 @@ window.DDInterview = (ctx) => {
   const bank = () => BANK || fetch("/learn/lv/paid/interview.json", { credentials: "same-origin" }).then((r) => { if (!r.ok) throw new Error(L.lock); return r.json(); }).then((b) => (BANK = b));
   const PK = "dd_iv_u" + uid, prog = () => { try { return JSON.parse(localStorage.getItem(PK) || "{}"); } catch { return {}; } };
   const save = (id, sc) => { const p = prog(), o = p[id] || { n: 0, best: 0 }; o.n++; o.last = sc; o.best = Math.max(o.best || 0, sc || 0); p[id] = o; try { localStorage.setItem(PK, JSON.stringify(p)); } catch {} };
-  const back = (to) => `<button type="button" class="btn soft sm" data-ivgo='${esc(JSON.stringify(to))}'>${icon("arrow-left")} ${lang === "ar" ? "رجوع" : lang === "de" ? "Zurück" : "Back"}</button>`;
+  const back = (to) => `<button type="button" class="btn soft sm" data-ivgo='${esc(JSON.stringify(to))}'>${icon(lang === "ar" ? "arrow-right" : "arrow-left")} ${lang === "ar" ? "رجوع" : lang === "de" ? "Zurück" : "Back"}</button>`;
 
   // ------------------------------------------------------------------ the interviewer (drawn here; replaceable)
   const CSS = `#ivRoom{position:fixed;inset:0;z-index:3000;background:#0B1222;color:#fff;display:flex;flex-direction:column;font-family:inherit}
@@ -460,7 +460,7 @@ ${r.better ? `<p><b>${L.better}:</b><br><span class="de" dir="ltr">${esc(r.bette
 <button type="button" class="btn soft" id="ivCam">${icon("video")} ${L.cam}</button><p><button type="button" class="btn soft sm" id="ivNoCam" hidden>${L.noCam}</button></p><p class="small" id="ivErr" role="status" aria-live="polite" style="color:#B91C1C"></p></div></div>
 ${srOK() ? `<div class="ivCk"><label><input type="checkbox" id="ivLW" autocomplete="off"> <span>${L.liveW}<br><small class="muted">${L.liveWX}</small></span></label></div>` : ""}
 <div class="ivCk"><label><input type="checkbox" id="ivSendAudio" autocomplete="off"> ${privacy.send}</label></div>
-<div class="ivCk"><label><input type="checkbox" id="ivRelax"> ${drill[13]}</label></div><p><button type="button" class="btn gold" id="ivGo" disabled>${L.enter} →</button></p></div></div>`;
+<div class="ivCk"><label><input type="checkbox" id="ivRelax"> ${drill[13]}</label></div><p><button type="button" class="btn gold" id="ivGo" disabled>${L.enter} ${lang === "ar" ? "←" : "→"}</button></p></div></div>`;
     style(); let media = "";
     const box = document.createElement("div");
     V.append(box);
@@ -491,7 +491,7 @@ ${x.co ? `<div class="grid g2">${x.co.map((c) => `<div style="border:1px solid #
 ${x.rp ? `<ul class="ivRp">${x.rp.map((r) => `<li style="margin-bottom:8px"><span class="de" dir="ltr">${esc(r.de)}</span> <button type="button" class="btn soft sm" data-ivsay="${esc(r.de)}" aria-label="${L.listen}">${icon("volume")}</button><br><small class="muted">${esc(T3(r.t))}</small></li>`).join("")}</ul>` : ""}
 ${x.ck ? `<div class="ivCk">${x.ck.map((c, i) => `<label><input type="checkbox" data-ivck="${G.id}:${i}"${prog()["ck:" + G.id + ":" + i] ? " checked" : ""}> <span>${esc(T3(c))}</span></label>`).join("")}</div>` : ""}
 ${x.src ? `<p class="small muted" style="margin-bottom:0">${x.src.map(link).join(" · ")}</p>` : ""}</div>`).join("") +
-      (T ? `<p><button type="button" class="btn gold" data-ivgo='${esc(JSON.stringify(["interview", T.id]))}'>${icon("video")} ${esc(T3(T.t))} →</button></p>` : "");
+      (T ? `<p><button type="button" class="btn gold" data-ivgo='${esc(JSON.stringify(["interview", T.id]))}'>${icon("video")} ${esc(T3(T.t))} ${lang === "ar" ? "←" : "→"}</button></p>` : "");
     V.querySelectorAll("[data-ivck]").forEach((c) => (c.onchange = () => { const p = prog(); p["ck:" + c.dataset.ivck] = c.checked ? 1 : 0; try { localStorage.setItem(PK, JSON.stringify(p)); } catch {} }));
   }
   const views = {
@@ -503,10 +503,10 @@ ${x.src ? `<p class="small muted" style="margin-bottom:0">${x.src.map(link).join
       const T = id && B.tracks.find((t) => t.id === id);
       if (T) return brief(T);
       stopMedia(); const P = prog();
-      V.innerHTML = top(`${icon("video")} ${L.name}`) + `<p class="muted">${L.x}</p><p class="small muted">${L.sim}</p>${(B.guides || []).map((g) => `<div class="card" style="border:2px solid var(--gold)"><h3 class="mt0">${icon(g.icon)} ${esc(T3(g.t))}</h3><p class="mt0">${esc(T3(g.x))}</p><button type="button" class="btn gold sm" data-ivgo='${esc(JSON.stringify(["interview", "g:" + g.id]))}'>${L.open} →</button></div>`).join("")}<div class="grid g2">${B.tracks.map((t) => { const p = P[t.id];
+      V.innerHTML = top(`${icon("video")} ${L.name}`) + `<p class="muted">${L.x}</p><p class="small muted">${L.sim}</p>${(B.guides || []).map((g) => `<div class="card" style="border:2px solid var(--gold)"><h3 class="mt0">${icon(g.icon)} ${esc(T3(g.t))}</h3><p class="mt0">${esc(T3(g.x))}</p><button type="button" class="btn gold sm" data-ivgo='${esc(JSON.stringify(["interview", "g:" + g.id]))}'>${L.open} ${lang === "ar" ? "←" : "→"}</button></div>`).join("")}<div class="grid g2">${B.tracks.map((t) => { const p = P[t.id];
         return `<div class="card"><img class="ivPortrait" loading="lazy" src="/app/avatar/${esc(t.id)}.webp" alt=""><h3 class="mt0">${icon(t.icon)} ${esc(T3(t.t))}</h3><p class="de muted mt0" dir="ltr">${esc(t.de)}</p><p>${esc(T3(t.x))}</p>
 <p class="small muted"><span class="pill">${esc(t.lv)}</span> ${t.q.length} ${L.q} · ~${Math.round(t.q.reduce((s, q) => s + q.sec, 0) / 60 + t.q.length * 0.4)} ${L.min} · ${esc(t.iv.name)}${p ? ` · ${L.best}: <b>${p.best}</b>/100` : ""}</p>
-<button type="button" class="btn gold sm" data-ivgo='${esc(JSON.stringify(["interview", t.id]))}'>${L.prep} →</button></div>`; }).join("")}</div>`;
+<button type="button" class="btn gold sm" data-ivgo='${esc(JSON.stringify(["interview", t.id]))}'>${L.prep} ${lang === "ar" ? "←" : "→"}</button></div>`; }).join("")}</div>`;
     },
   };
   document.addEventListener("click", (e) => {

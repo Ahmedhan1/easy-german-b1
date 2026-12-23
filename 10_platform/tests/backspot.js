@@ -14,7 +14,7 @@ let pass = 0, fail = 0; const ok = (n, c, x = '') => { c ? pass++ : fail++; cons
     ok(`${name}: no back button on the first page`, !(await p.$('#ddBack')));
     const pick = async (sel) => { const h = await p.$$(sel); for (const x of h) { const bx = await x.boundingBox(); if (bx && bx.y > 700) { await x.evaluate((e) => e.scrollIntoView({ block: 'center', behavior: 'instant' })); await p.waitForTimeout(500); return x; } } return h[h.length - 1]; };
     const card = await pick('#view [data-lgo^=\'["gram","A2","\']'); const y1 = await Y(), s1 = await S(); await card.click(); await p.waitForFunction((s) => (history.state || {}).id != null, null, { timeout: 8000 }); await p.waitForTimeout(1500);
-    ok(`${name}: lesson opened from the middle of the list`, y1 > 100, `y ${y1}`); ok(`${name}: back button with the page's name`, (await p.innerText('#ddBack')).length > 6, await p.innerText('#ddBack'));
+    ok(`${name}: lesson opened from the middle of the list`, y1 > 100, `y ${y1}`); ok(`${name}: back button with the page's name`, (await p.getAttribute('#ddBack', 'aria-label')).length > 6, await p.innerText('#ddBack'));
     if (SH) await p.screenshot({ path: `${SH}/back_${name}.png` });
     // deeper: a link inside the lesson to another page
     await p.evaluate(() => scrollTo({ top: 600, behavior: 'instant' })); await p.waitForTimeout(500); const y2 = await Y(), s2 = await S();

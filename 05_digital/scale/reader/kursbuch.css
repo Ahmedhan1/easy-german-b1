@@ -52,7 +52,7 @@ main { max-width: 1400px; margin: 0 auto; padding: 14px; }
 .kb-pop { position: absolute; z-index: 30; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; max-width: 250px; background: #fff; border: 1px solid var(--kb-line); border-radius: 10px; box-shadow: 0 6px 20px rgba(0, 0, 0, .15); padding: 8px 10px; font-size: .9rem; }
 .kb-pop[hidden] { display: none; }
 .kb-pop button, .kb-pop a { border: 1px solid var(--kb-line); background: #fff; border-radius: 6px; padding: 3px 8px; font: inherit; cursor: pointer; color: var(--kb-acc); text-decoration: none; }
-@media (max-width: 600px) { .kb-top { padding: 8px; gap: 6px; } .kb-back { font-size: .9rem; } #kbSel { order: 3; flex-basis: 100%; } .kb-lg button { padding: 3px 7px; } .kb-row { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)) !important; } main { padding: 8px; } .kb-dig { padding: 8px 10px 14px; } }
+@media (max-width: 600px) { .kb-top { padding: 8px; gap: 6px; } .kb-back { font-size: .9rem; } #kbSel { order: 3; flex-basis: 100%; } .kb-lg button { padding: 3px 7px; min-width: 40px; min-height: 40px; } .kb-row { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)) !important; } main { padding: 8px; } .kb-dig { padding: 8px 10px 14px; } }
 
 /* publisher audio */
 .kb-aud { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 4px 0 10px; padding: 6px 10px; background: var(--kb-soft, #f3f7f7); border-radius: 10px; }
@@ -132,3 +132,6 @@ main { max-width: 1400px; margin: 0 auto; padding: 14px; }
 .kb-now[hidden] { display: none; } .kb-now button { min-height: 40px; min-width: 40px; padding: 0 10px; border: 0; border-radius: 999px; background: rgba(255, 255, 255, .12); color: #fff; font: inherit; font-size: .9rem; cursor: pointer; white-space: nowrap; }
 .kb-now .kb-now-l { background: none; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
 @media print { .kb-pin, .kb-now { display: none; } }
+.kb-lib summary, .kb-more > summary, .kb-tx > summary, .kb-key > summary, .kb-notes > summary { min-height: 44px; display: flex; align-items: center; gap: 6px; } .kb-lib summary::before, .kb-more > summary::before { content: "▸"; flex: none; } .kb-lib details[open] > summary::before, .kb-more[open] > summary::before { content: "▾"; }
+@media (max-width: 600px) { .kb-aud audio { flex: 1 1 100%; order: 3; height: 44px; } .kb-aud-l { flex: 1; } .kb-aud .kb-tx { order: 4; } .kb-aud-s { min-height: 40px; min-width: 44px; } }
+#kbStat[dir=rtl] { width: fit-content; }

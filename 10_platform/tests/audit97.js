@@ -37,7 +37,7 @@ const J = { 'content-type': 'application/json' };
       // #60/#90 locked levels cannot be opened, #62 learning path links work in the same tab
       await p.goto(L + '/app/?lang=en#learn'); await p.waitForSelector('#view [data-lv]', { timeout: 15000 });
       const lv = await p.$$eval('#view .lvlock', (x) => x.map((e) => e.textContent.trim() + (e.disabled ? ':off' : ':on')));
-      ok(`${tag} #60/#90 levels outside the plan are disabled locks`, lv.length === 3 && lv.every((x) => x.endsWith(':off')) && !lv.some((x) => /A2/.test(x)), lv.join(' '));
+      ok(`${tag} #60/#90 levels outside the plan are disabled locks`, lv.length === 4 && lv.every((x) => x.endsWith(':off')) && !lv.some((x) => /A2/.test(x)), lv.join(' '));
       ok(`${tag} #62 path «Open» links stay in the tab`, (await p.$$eval('#view .lw a[href]', (as) => as.filter((a) => a.target === '_blank').length)) === 0);
       await p.evaluate(() => { history.pushState({ v: 'learn', lv: 'B2' }, '', '#learn'); dispatchEvent(new PopStateEvent('popstate', { state: { v: 'learn', lv: 'B2' } })); }); await p.waitForTimeout(1200);
       ok(`${tag} #60 a locked level cannot be forced open (shows A2)`, await p.$eval('#view [data-lv][aria-pressed="true"]', (e) => e.textContent.trim()).catch(() => '') === 'A2');

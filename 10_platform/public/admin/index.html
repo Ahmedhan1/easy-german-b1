@@ -106,6 +106,7 @@ const emailHtml = (e) => esc(e || "").replace(/([@.])/g, "<wbr>$1").replace(/-/g
   // paste many correction keys at once (admin and trainers). Each one is checked with its provider and works right away.
   const KPV = { groq: { n: "Groq", url: "https://console.groq.com/keys" }, openrouter: { n: "OpenRouter", url: "https://openrouter.ai/settings/keys" }, gemini: { n: "Google Gemini", url: "https://aistudio.google.com/apikey" } };
   const mountKeys = async (box, onOpenRouter) => {
+    if (!box) return;   // the panel was closed while it loaded
     box.innerHTML = `<b>🔑 مفاتيح التصحيح الفوري</b> <span class="muted small">(بتتحفظ على السيرفر بس، ومش بتظهر كاملة تاني)</span>
       <p class="muted small">كل مفتاح من حساب مختلف بيزوّد الحصة اليومية، فالتصحيح مبيقفش على الطلاب. الصق مفتاح أو أكتر (كل مفتاح في سطر، لحد 25 مرة واحدة). بنعرف المزوّد لوحده من أول المفتاح، وبنجرّب كل مفتاح قبل ما نحفظه، والمفاتيح السليمة بتشتغل على طول من غير Cloudflare.
       هات مفاتيح مجانية من: ${Object.values(KPV).map((v) => `<a href="${v.url}" target="_blank" rel="noopener">${v.n}</a>`).join(" · ")}</p>

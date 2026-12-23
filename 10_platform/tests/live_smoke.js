@@ -36,8 +36,9 @@ const PAGES = ['/', '/app/', '/account/', '/test/', '/shop/', '/trial/', '/verif
   const BAD = new Set(['q', 'o', 'a', 'ans', 'answer', 'answers', 'key', 'lines', 'paras', 'text', 'body', 'words', 'quiz', 'items_full', 'url', 'src', 'yt', 'video', 'audio', 'mp3', 'sol', 'solution']);
   const badKeys = (x, out = []) => { if (Array.isArray(x)) x.forEach((v) => badKeys(v, out)); else if (x && typeof x === 'object') for (const [k, v] of Object.entries(x)) { if (BAD.has(k)) out.push(k); badKeys(v, out); } return out; };
   for (const f of fs.readdirSync(path.join(PUB, 'learn', 'lv', 'teaser'))) {
-    const r = await fetch(MAIN + '/learn/lv/teaser/' + f, { cache: 'no-store' }); const j = r.ok ? await r.json() : null, bk = j ? badKeys(j) : ['(no json)'];
-    ok(`teaser ${f}: titles only for a visitor (no content fields), not cached`, r.status === 200 && !bk.length && /no-store/.test(r.headers.get('cache-control') || ''), r.status + ' ' + [...new Set(bk)].join(','));
+    const r = await fetch(MAIN + '/learn/lv/teaser/' + f, { cache: 'no-store' }); const j = r.ok ? await r.json() : null; if (f === 'kids.json' && j) (Array.isArray(j) ? j : j.units || []).forEach((u, i, l) => { if (u.id === 'k1-hallo') l[i] = { id: u.id }; });   // the first children's unit is free for everyone
+    const bk = j ? badKeys(j) : ['(no json)'];
+    ok(`teaser ${f}: titles only for a visitor (no content fields), never in a shared cache`, r.status === 200 && !bk.length && /no-store|private/.test(r.headers.get('cache-control') || ''), r.status + ' ' + [...new Set(bk)].join(','));
   }
   const b = await chromium.launch(), errs = [];
   // 2. books site

@@ -4,10 +4,13 @@
 (function () {
   "use strict";
   var N = +document.body.dataset.band, KEY = "dabei-kb-" + N, root = document.getElementById("kb");
-  var LG = (function () { try { var l = localStorage.getItem("dabei-explain"); return ["en", "ar", "de"].indexOf(l) >= 0 ? l : "en"; } catch (e) { return "en"; } })();
+  // language: ?lang= (from the platform), then what was chosen in the reader, then the language of the library (cookie "bl")
+  var LG = (function () { var L = ["en", "ar", "de"], q = new URLSearchParams(location.search).get("lang"), s = null, c = (document.cookie.match(/(?:^|; )bl=(\w\w)/) || [])[1];
+    try { if (L.indexOf(q) >= 0) localStorage.setItem("dabei-explain", q); s = localStorage.getItem("dabei-explain"); } catch (e) {}
+    return [q, s, c, "en"].filter(function (l) { return L.indexOf(l) >= 0; })[0]; })();
   var T = {
     en: { lib: "Back to the library", book: "Back to the book", unit: "Unit", page: "Page", orig: "Original page", hide: "Hide original", ex: "Exercise", listen: "Listen", answers: "My answers", done: "Done", prev: "Previous", next: "Next", cd: "Audio", nocd: "audio coming soon", kap: "Chapter", teil: "Part", front: "Extras", save: "Save to My words", saved: "Saved", look: "Dictionary", of: "of", empty: "No course book pages for this band yet.", sync: "Your answers are saved and synced to your licence.", lang: "Language", more: "More listening for this unit", trk: "Track", key: "Solution", keyhint: "Try it yourself first, then compare.", web: "Extra practice online for Chapter", ws: "worksheet (PDF)", progress: "done" },
-    ar: { lib: "العودة إلى المكتبة", book: "العودة إلى الكتاب", unit: "الوحدة", page: "صفحة", orig: "الصفحة الأصلية", hide: "إخفاء الأصل", ex: "تمرين", listen: "اسمع", answers: "إجاباتي", done: "أنهيته", prev: "السابق", next: "التالي", cd: "الصوت", nocd: "الصوت قريبًا", kap: "الفصل", teil: "الجزء", front: "إضافات", save: "احفظ في كلماتي", saved: "تم الحفظ", look: "القاموس", of: "من", empty: "لا توجد صفحات كتاب لهذا المستوى بعد.", sync: "إجاباتك تُحفظ وتتزامن مع حسابك.", lang: "اللغة", more: "صوتيات أخرى لهذه الوحدة", trk: "تراك", key: "الحل", keyhint: "حلّ بنفسك أولًا، ثم قارن.", web: "تمارين إضافية أونلاين للفصل", ws: "ورقة عمل (PDF)", progress: "انتهيت" },
+    ar: { lib: "العودة إلى المكتبة", book: "العودة إلى الكتاب", unit: "الوحدة", page: "صفحة", orig: "الصفحة الأصلية", hide: "إخفاء الأصل", ex: "تمرين", listen: "اسمع", answers: "إجاباتي", done: "أنهيته", prev: "السابق", next: "التالي", cd: "الصوت", nocd: "الصوت قريبًا", kap: "الفصل", teil: "الجزء", front: "إضافات", save: "احفظ في كلماتي", saved: "تم الحفظ", look: "القاموس", of: "من", empty: "لا توجد صفحات كتاب لهذا المستوى بعد.", sync: "إجاباتك تُحفظ وتتزامن مع حسابك.", lang: "اللغة", more: "صوتيات أخرى لهذه الوحدة", trk: "تسجيل", key: "الحل", keyhint: "حلّ بنفسك أولًا، ثم قارن.", web: "تمارين إضافية أونلاين للفصل", ws: "ورقة عمل (PDF)", progress: "انتهيت" },
     de: { lib: "Zurück zur Bibliothek", book: "Zurück zum Buch", unit: "Einheit", page: "Seite", orig: "Originalseite", hide: "Original ausblenden", ex: "Übung", listen: "Anhören", answers: "Meine Antworten", done: "Erledigt", prev: "Zurück", next: "Weiter", cd: "Audio", nocd: "Audio folgt", kap: "Kapitel", teil: "Teil", front: "Extras", save: "In Meine Wörter", saved: "Gespeichert", look: "Wörterbuch", of: "von", empty: "Für diesen Band gibt es noch keine Kursbuchseiten.", sync: "Deine Antworten werden gespeichert und mit deiner Lizenz synchronisiert.", lang: "Sprache", more: "Weitere Hörtexte dieser Einheit", trk: "Track", key: "Lösung", keyhint: "Erst selbst lösen, dann vergleichen.", web: "Online-Übungen zu Kapitel", ws: "Arbeitsblatt (PDF)", progress: "erledigt" }
   };
   // companion material of library books (word list, Redemittel, transcripts, solutions)
@@ -404,6 +407,7 @@
   function exIds(u) { var a = []; if (D.lib) return u.pages.map(function (pg) { return u.id + ":" + pg.n + ":page"; }); u.pages.forEach(function (pg) { (pg.els || []).forEach(function (e) { if (e.t === "ex") a.push(u.id + ":" + pg.n + ":" + e.no); }); }); return a; }
   function stats() {
     if (!UNIT) return; var ids = exIds(UNIT), d = ids.filter(function (i) { return S.d[i]; }).length, s = document.getElementById("kbStat");
+    if (s) s.dir = LG === "ar" ? "rtl" : "ltr";
     if (s) s.textContent = ids.length ? d + " " + t("of") + " " + ids.length + " " + t("progress") : "";
     var o = document.querySelector("#kbSel option[value='" + UNIT.id + "']"); if (o) o.textContent = (ids.length && d === ids.length ? "✓ " : "") + unitLabel(UNIT);
   }

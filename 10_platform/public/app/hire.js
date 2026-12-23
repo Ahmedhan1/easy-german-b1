@@ -73,12 +73,12 @@ window.DDHire = (ctx) => {
   async function home() {
     style(); await ready; const d = await load(); await srv(true).catch(() => {});
     const c = d.course, n = d.units.length, ok = d.units.filter((u) => U(u.id).done).length, cur = d.units.find((u) => !U(u.id).done) || d.units[n - 1];
-    const nx = SRV && SRV.next, sess = nx ? (nx.miss.length ? `<div class="hz-warn">${esc(L.sessNo(nx.miss.map((x) => x.toUpperCase()).join(", ")))}</div>` : `<div class="hz-ok">${esc(L.sessOk(nx.unit.toUpperCase()))} <a class="btn gold sm" href="#sess" data-hzsess="1">${L.toSess} →</a></div>`) : "";
+    const nx = SRV && SRV.next, sess = nx ? (nx.miss.length ? `<div class="hz-warn">${esc(L.sessNo(nx.miss.map((x) => x.toUpperCase()).join(", ")))}</div>` : `<div class="hz-ok">${esc(L.sessOk(nx.unit.toUpperCase()))} <a class="btn gold sm" href="#sess" data-hzsess="1">${L.toSess} ${lang === "ar" ? "←" : "→"}</a></div>`) : "";
     const tile = (u) => { const done = !!U(u.id).done, op = unitOpen(d, u), st = STEPS.filter(([k, , nn]) => k !== "start" && stepOk(u, k, nn)).length;
       return `<button type="button" class="hz-u${done ? " ok" : u === cur ? " cur" : ""}" ${op ? `data-lgo='${esc(JSON.stringify(["hire", u.id]))}'` : `disabled title="${esc(L.lockU)}"`}><span class="n">${done ? "✓" : u.n}</span><span><b class="de" dir="ltr">${esc(u.t.de)}</b><small>${esc(lang === "de" ? u.t.en : T3(u.t))}</small><small>${op ? `${st}/${STEPS.length - 1}` : "🔒 " + esc(L.lockU)}</small></span></button>`; };
     V.innerHTML = top(`${icon("headset")} ${L.name}`) + `<div class="hz-home"><div class="hz-hero"><div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><div class="hz-ring" style="--p:${Math.round((ok / n) * 100)}"><b>${ok}/${n}</b></div><div style="flex:1;min-width:220px"><h2>${esc(T3(c.title))}</h2><p>${esc(T3(c.sub))}</p></div></div>
         <div>${c.facts.map(([k, de, ar]) => `<span class="hz-chip"><b>${esc(k)}</b> ${esc(lang === "ar" ? ar : de)}</span>`).join("")}</div>
-        <div style="margin-top:10px"><button type="button" class="btn gold" data-lgo='${esc(JSON.stringify(["hire", cur.id]))}'>${ok ? L.cont : L.start}: ${L.unit} ${cur.n} – <span class="de" dir="ltr">${esc(cur.t.de)}</span> →</button></div></div>
+        <div style="margin-top:10px"><button type="button" class="btn gold" data-lgo='${esc(JSON.stringify(["hire", cur.id]))}'>${ok ? L.cont : L.start}: ${L.unit} ${cur.n} – <span class="de" dir="ltr">${esc(cur.t.de)}</span> ${lang === "ar" ? "←" : "→"}</button></div></div>
       ${sess ? `<div class="card" style="margin-bottom:14px"><h3 class="mt0">${icon("calendar")} ${L.sess}</h3>${sess}</div>` : ""}
       <div class="card" style="margin-bottom:14px;border-inline-start:4px solid var(--gold,#F2B705)"><b>${icon("lock")} ${L.gate}</b></div>
       ${c.phases.map((ph) => { const us = d.units.filter((u) => u.id.slice(0, 2).toUpperCase() === ph.units.slice(0, 2).toUpperCase());
@@ -98,15 +98,15 @@ window.DDHire = (ctx) => {
     if (!unitOpen(d, u)) return home();
     curU = u; step = STEPS.some((s) => s[0] === step) ? step : "start";
     const i = STEPS.findIndex((s) => s[0] === step), prev = STEPS[i - 1], next = STEPS[i + 1];
-    V.innerHTML = `<div class="hz-top"><div class="topline"><h2 style="font-size:clamp(20px,2.4vw,28px)"><span class="pill de">${esc(u.lv)}</span> <bdi>${L.unit} ${u.n}</bdi> · <bdi class="de" dir="ltr">${esc(u.t.de)}</bdi></h2><button type="button" class="btn soft sm" data-lgo='["hire"]'>${icon("arrow-left")} ${L.back}</button></div>
+    V.innerHTML = `<div class="hz-top"><div class="topline"><h2 style="font-size:clamp(20px,2.4vw,28px)"><span class="pill de">${esc(u.lv)}</span> <bdi>${L.unit} ${u.n}</bdi> · <bdi class="de" dir="ltr">${esc(u.t.de)}</bdi></h2><button type="button" class="btn soft sm" data-lgo='["hire"]'>${icon(lang === "ar" ? "arrow-right" : "arrow-left")} ${L.back}</button></div>
       <div style="height:6px;background:#E9ECF4;border-radius:6px;overflow:hidden"><i id="hzPr" style="display:block;height:100%;width:0;background:var(--gold,#F2B705);transition:width .3s"></i></div>
       <nav class="hz-steps" aria-label="${esc(L.map)}">${STEPS.map(([k, ic]) => `<button type="button" data-hst="${k}" class="${k === step ? "on" : ""}" ${k === step ? 'aria-current="step"' : ""} data-lgo='${esc(JSON.stringify(["hire", u.id, k]))}'>${icon(ic)} ${L.st[k]}</button>`).join("")}</nav></div>
       <div id="hzS" class="hz-unit"></div>
-      <div class="hz-foot">${prev ? `<button type="button" class="btn soft" data-lgo='${esc(JSON.stringify(["hire", u.id, prev[0]]))}'>← ${L.st[prev[0]]}</button>` : "<span></span>"}${next ? `<button type="button" class="btn gold" data-lgo='${esc(JSON.stringify(["hire", u.id, next[0]]))}'>${L.st[next[0]]} →</button>` : nextUnitBtn(d, u)}</div>`;
+      <div class="hz-foot">${prev ? `<button type="button" class="btn soft" data-lgo='${esc(JSON.stringify(["hire", u.id, prev[0]]))}'>${lang === "ar" ? "→" : "←"} ${L.st[prev[0]]}</button>` : "<span></span>"}${next ? `<button type="button" class="btn gold" data-lgo='${esc(JSON.stringify(["hire", u.id, next[0]]))}'>${L.st[next[0]]} ${lang === "ar" ? "←" : "→"}</button>` : nextUnitBtn(d, u)}</div>`;
     paintNav(u); { const nv = document.querySelector(".hz-steps"), on = nv && nv.querySelector(".on"); if (on) nv.scrollLeft += on.getBoundingClientRect().left - nv.getBoundingClientRect().left - (nv.clientWidth - on.offsetWidth) / 2; }   // only the step bar scrolls, never the page
     V.onclick = null; await R[step](u, document.getElementById("hzS"), d);
   }
-  const nextUnitBtn = (d, u) => { const n = d.units[u.n]; return n && U(u.id).done ? `<button type="button" class="btn gold" data-lgo='${esc(JSON.stringify(["hire", n.id]))}'>${L.nextU}: ${esc(n.t.de)} →</button>` : "<span></span>"; };
+  const nextUnitBtn = (d, u) => { const n = d.units[u.n]; return n && U(u.id).done ? `<button type="button" class="btn gold" data-lgo='${esc(JSON.stringify(["hire", n.id]))}'>${L.nextU}: ${esc(n.t.de)} ${lang === "ar" ? "←" : "→"}</button>` : "<span></span>"; };
   const fmt = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, "0")}`;
   const sayBtn = (t, who = "N") => `<button type="button" class="say" data-hsay="${esc(t)}" data-who="${who}" aria-label="${esc(L.play)}">🔊</button>`;
   const wireSay = (box) => box.addEventListener("click", (e) => { const b = e.target.closest("[data-hsay]"); if (b) speak([[b.dataset.who || "N", b.dataset.hsay]], 0.95); });
@@ -233,10 +233,10 @@ window.DDHire = (ctx) => {
       const sb = document.getElementById("hzSb"), go = document.getElementById("hzSg");
       const step = () => { i++; if (i >= lines.length) { sb.insertAdjacentHTML("beforeend", `<div class="bub">✅ ${L.simEnd}</div>`); go.style.display = "none"; setSc(u, "role", 1); return; }
         const [w, de, ar] = lines[i];
-        if (w !== me) { sb.insertAdjacentHTML("beforeend", `<div class="bub" dir="ltr" lang="de"><b>${esc((u.who[w] || {}).de.split(",")[0])}:</b> ${esc(de)}</div>`); go.textContent = "…"; speak([[w, de]], 1, { onEnd: () => { go.textContent = L.simNext + " →"; step(); } }); }
-        else { sb.insertAdjacentHTML("beforeend", `<div class="bub me"><b>${L.simYour}</b><br><small class="muted">${L.simHint}: ${esc(lang === "ar" ? ar : "")}</small> <button type="button" class="btn soft sm" data-show="${i}">${L.simShow}</button><div class="hide de" dir="ltr" id="hzSo${i}">${esc(de)}</div></div>`); go.textContent = L.simNext + " →"; }
+        if (w !== me) { sb.insertAdjacentHTML("beforeend", `<div class="bub" dir="ltr" lang="de"><b>${esc((u.who[w] || {}).de.split(",")[0])}:</b> ${esc(de)}</div>`); go.textContent = "…"; speak([[w, de]], 1, { onEnd: () => { go.textContent = L.simNext + (lang === "ar" ? " ←" : " →"); step(); } }); }
+        else { sb.insertAdjacentHTML("beforeend", `<div class="bub me"><b>${L.simYour}</b><br><small class="muted">${L.simHint}: ${esc(lang === "ar" ? ar : "")}</small> <button type="button" class="btn soft sm" data-show="${i}">${L.simShow}</button><div class="hide de" dir="ltr" id="hzSo${i}">${esc(de)}</div></div>`); go.textContent = L.simNext + (lang === "ar" ? " ←" : " →"); }
         sb.lastElementChild.scrollIntoView({ block: "nearest" }); };
-      go.onclick = () => { go.textContent = L.simNext + " →"; step(); };
+      go.onclick = () => { go.textContent = L.simNext + (lang === "ar" ? " ←" : " →"); step(); };
       sb.addEventListener("click", (e) => { const b = e.target.closest("[data-show]"); if (b) { document.getElementById("hzSo" + b.dataset.show).classList.remove("hide"); b.remove(); } });
     },
     async write(u, S) {
