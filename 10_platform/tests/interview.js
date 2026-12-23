@@ -68,7 +68,7 @@ const cookies = (c) => c.split('; ').filter(Boolean).map((p) => { const [k, ...v
     await openTab(p2, 'interview'); await p2.waitForSelector('[data-ivgo]');
     ok('5 interviews and 3 career guides listed', (await p2.$$('#view [data-ivgo]')).length === 8);
     await p2.click('[data-ivgo=\'["interview","g:callcenter"]\']'); await p2.waitForSelector('.ivRp');
-    const gd = await p2.evaluate(() => ({ co: document.querySelectorAll('#view .grid b[dir=ltr]').length, ext: [...document.querySelectorAll('#view a[target=_blank]')].every((a) => /^https:/.test(a.href) && /noopener/.test(a.rel)), rp: document.querySelectorAll('.ivRp [data-ivsay]').length, ck: document.querySelectorAll('[data-ivck]').length, sx: document.documentElement.scrollWidth <= innerWidth }));
+    const gd = await p2.evaluate(() => ({ co: document.querySelectorAll('#view .grid b[dir=ltr]').length, ext: [...document.querySelectorAll('#view a[target=_blank]')].every((a) => /^https:/.test(a.href) && /noopener/.test(a.rel)), rp: document.querySelectorAll('.ivRp [data-ivsay]').length, ck: document.querySelectorAll('[data-ivck]').length, sx: document.documentElement.scrollWidth <= document.documentElement.clientWidth }));
     ok('guide: companies with sources, mock calls to listen to, ready-to-apply checklist, fits the phone', gd.co >= 5 && gd.ext && gd.rp === 5 && gd.ck >= 5 && gd.sx, JSON.stringify(gd));
     await p2.click('[data-ivck="callcenter:0"]'); await p2.reload(); await p2.waitForSelector('[data-ivgo=\'["interview","g:callcenter"]\']'); await p2.click('[data-ivgo=\'["interview","g:callcenter"]\']'); await p2.waitForSelector('[data-ivck="callcenter:0"]');
     ok('guide: checklist ticks are kept', await p2.$eval('[data-ivck="callcenter:0"]', (x) => x.checked));

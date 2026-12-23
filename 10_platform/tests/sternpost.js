@@ -11,7 +11,7 @@ const path='/arcade/sternpost/?lang=';
  p.setDefaultTimeout(7500);
  p.on('pageerror',e=>errors.push(e.message));
  await p.route('**/*',r=>new URL(r.request().url()).origin===baseURL?r.continue():r.abort());
- const fit=async()=>assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+ const fit=async()=>assert(await p.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1));
  const click=a=>p.locator('[data-act="'+a+'"]').click();
  const shot=async name=>{
    await fit();

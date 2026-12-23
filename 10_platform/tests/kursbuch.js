@@ -102,7 +102,7 @@ let pass = 0, fail = 0; const ok = (name, c, extra = '') => { c ? pass++ : fail+
     // phone
     const m = await login({ width: 360, height: 780 });
     await m.p.goto(BK + '/band2/kursbuch#u=' + target); await m.p.waitForSelector('.kb-ex');
-    ok('phone: no sideways scrolling', (await m.p.evaluate(() => document.documentElement.scrollWidth - innerWidth)) <= 1);
+    ok('phone: no sideways scrolling', (await m.p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)) <= 1);
     ok('phone: original page hidden until asked', await m.p.$eval('.kb-img', (f) => f.hidden));
     await m.p.click('.kb-tg'); ok('phone: original page opens', await m.p.$eval('.kb-img', (f) => !f.hidden));
   } catch (e) { ok('no crash', false, e.message.slice(0, 200)); }

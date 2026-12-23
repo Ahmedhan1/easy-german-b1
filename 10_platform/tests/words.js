@@ -37,7 +37,7 @@ let pass = 0, fail = 0; const ok = (name, cond, extra = '') => { cond ? pass++ :
     await bp.click('.dabei-wbar [data-a=all]'); await bp.waitForTimeout(300);
     ok('«save all words of this chapter» marks every card', (await bp.$$('.dabei-save[aria-pressed=true]')).length === nCards);
     ok('header shows the number due', new RegExp('\\b' + nCards + '\\b').test(await bp.$eval('#dabeiRev', (e) => e.innerText)), await bp.$eval('#dabeiRev', (e) => e.innerText));
-    ok('no horizontal overflow at 390 px (words tab)', await bp.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+    ok('no horizontal overflow at 390 px (words tab)', await bp.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1));
     // review: Arabic meaning, keyboard, again goes back into the queue
     await bp.click('#dabeiRev');
     if (!(await bp.waitForSelector('#dabeiReview .rv-de', { timeout: 10000 }).catch(() => null))) {
@@ -57,7 +57,7 @@ let pass = 0, fail = 0; const ok = (name, cond, extra = '') => { cond ? pass++ :
     await bp.keyboard.press(' ');
     const m = await bp.$eval('.rv-m', (e) => e.innerText);
     ok('space shows the meaning, in Arabic', /[؀-ۿ]/.test(m), m);
-    ok('no overflow inside the review at 390 px', await bp.evaluate(() => { const x = document.querySelector('.rv-box'); return x.scrollWidth <= x.clientWidth + 1 && document.documentElement.scrollWidth <= innerWidth + 1; }));
+    ok('no overflow inside the review at 390 px', await bp.evaluate(() => { const x = document.querySelector('.rv-box'); return x.scrollWidth <= x.clientWidth + 1 && document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1; }));
     await bp.keyboard.press('1'); await bp.waitForTimeout(150);
     ok('«again» shows the next word', (await bp.$eval('.rv-de', (e) => e.innerText)) !== w1 || nCards === 1);
     for (let i = 0; i < nCards + 2; i++) {

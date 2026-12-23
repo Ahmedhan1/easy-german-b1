@@ -19,7 +19,7 @@ const ip = '192.0.2.' + (1 + Date.now() % 250), call = async (p, body, cookie) =
   try {
     const c = await b.newContext({ viewport: { width: 360, height: 780 }, isMobile: true, hasTouch: true, permissions: ['microphone'], serviceWorkers: 'block' }), i = S.indexOf('=');
     await c.addCookies([{ name: S.slice(0, i), value: S.slice(i + 1), url: L }]); await c.addInitScript(() => { try { localStorage.setItem('dd_lang', 'ar'); } catch {} });
-    const p = await c.newPage(); p.setDefaultTimeout(12000); p.on('pageerror', (e) => errs.push(e.message)); const wide = () => p.evaluate(() => document.documentElement.scrollWidth - innerWidth), shot = (x) => process.env.SHOTS && p.screenshot({ path: `${process.env.SHOTS}/hwl_${x}.png`, fullPage: false });
+    const p = await c.newPage(); p.setDefaultTimeout(12000); p.on('pageerror', (e) => errs.push(e.message)); const wide = () => p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), shot = (x) => process.env.SHOTS && p.screenshot({ path: `${process.env.SHOTS}/hwl_${x}.png`, fullPage: false });
     await p.goto(L + '/app/#learn'); await p.waitForSelector('.crow.clk', { state: 'attached' }); await p.evaluate(() => { document.querySelectorAll('details').forEach((d) => { d.open = true; }); });
     const g = await p.$$eval('.crow.clk', (r) => r.filter((x) => x.offsetWidth).map((x) => x.querySelector('.cb').offsetWidth / x.offsetWidth)); ok('locked cards: the title has the width of the card, not a narrow column', g.length > 3 && Math.min(...g) > 0.7, String(Math.min(...g)));
     await p.$eval(`.crow[data-lgo*="${sp.id}"]`, (e) => e.scrollIntoView({ block: 'center' })); await shot('path');

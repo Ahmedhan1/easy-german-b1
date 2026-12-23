@@ -59,7 +59,7 @@ async function account(b) {
       errs.length = 0;   // only errors of the lab itself (the admin page above answers 401 before the login)
       await p.selectOption('#ltrack', 'callcenter'); await p.selectOption('#llevel', 'B1');
       if (dev === 'Pixel 7') {
-        const lay = await p.evaluate(() => ({ over: document.documentElement.scrollWidth - innerWidth, small: [...document.querySelectorAll('button,select,a')].filter((e) => e.offsetParent && e.getBoundingClientRect().height < 44).map((e) => e.id || e.textContent.trim().slice(0, 20)) }));
+        const lay = await p.evaluate(() => ({ over: document.documentElement.scrollWidth - document.documentElement.clientWidth, small: [...document.querySelectorAll('button,select,a')].filter((e) => e.offsetParent && e.getBoundingClientRect().height < 44).map((e) => e.id || e.textContent.trim().slice(0, 20)) }));
         ok(`${dev}: setup fits the screen, controls ≥ 44 px`, lay.over <= 0 && !lay.small.length, JSON.stringify(lay));
         if (SH) await p.screenshot({ path: `${SH}/lab_setup_phone.png` });
       }
@@ -110,7 +110,7 @@ async function account(b) {
       ok(`${dev}: every turn measured (VAD end, STT, first text, first voice, mouth→ear)`, m.length >= 3 && m.slice(0, 3).every((t) => t.vad > 0 && t.stt >= 0 && t.llm > 0 && t.tts > 0 && t.m2e > 0), JSON.stringify(m));
       await p.click('#lend');
       await p.waitForFunction(() => window.__lab.report, null, { timeout: 30000 });
-      const rep = await p.evaluate(() => ({ ok: window.__lab.report.ok, html: document.getElementById('lreport').innerText, over: document.documentElement.scrollWidth - innerWidth }));
+      const rep = await p.evaluate(() => ({ ok: window.__lab.report.ok, html: document.getElementById('lreport').innerText, over: document.documentElement.scrollWidth - document.documentElement.clientWidth }));
       ok(`${dev}: report with scores and the measured times, nothing sideways`, rep.ok && /interaction/.test(rep.html) && /mouth→ear \d+ ms/.test(rep.html) && rep.over <= 0, rep.html.slice(0, 160).replace(/\n/g, ' '));
       if (SH) await p.screenshot({ path: `${SH}/lab_report_${dev === 'Desktop' ? 'desktop' : 'phone'}.png`, fullPage: true });
       // her voice, saved for listening (WAV=dir)

@@ -38,7 +38,7 @@ let pass = 0, fail = 0; const ok = (name, cond, extra = '') => { cond ? pass++ :
     const href = await sp.$eval('#contC .btn.gold', (a) => a.getAttribute('href')), txt = await sp.$eval('#contC', (e) => e.innerText);
     ok('continue card shows the last opened, unfinished chapter', href === '/api/me/books?to=%2Fband2%2F%23k3' && /A1\.2/.test(txt), href + ' | ' + txt.replace(/\n/g, ' '));
     ok('older book listed as a second link', (await sp.$$('#contC a.pill')).length === 1);
-    ok('no horizontal overflow at 360 px (home)', await sp.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+    ok('no horizontal overflow at 360 px (home)', await sp.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1));
     // one click into that chapter of the book
     // the book opens in the same tab (audit #70: a new tab from the sign-in redirect was blocked in some browsers)
     await sp.click('#contC .btn.gold'); const bp = sp;
@@ -52,7 +52,7 @@ let pass = 0, fail = 0; const ok = (name, cond, extra = '') => { cond ? pass++ :
       await sp.click(`#nav button[data-l=${lg}]`); await sp.waitForTimeout(600); await openTab(sp, 'germany'); await sp.click('[data-ph=arrive]'); await sp.waitForSelector('#de-week1');
       await sp.click('#de-week1 summary'); const tl = await sp.$eval('#de-week1 summary b', (e) => e.innerText);
       ok(`[${lg}] Germany: step title in the right language`, lg === 'ar' ? /[؀-ۿ]/.test(tl) : lg === 'de' ? /Anmeldung/.test(tl) : /registration/.test(tl), tl);
-      ok(`[${lg}] Germany: no overflow at 360 px`, await sp.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+      ok(`[${lg}] Germany: no overflow at 360 px`, await sp.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1));
     }
     await sp.check('#de-week1 input[data-ck=week10]'); await sp.reload(); await sp.waitForSelector('[data-ph]'); await sp.click('[data-ph=arrive]'); await sp.waitForSelector('#de-week1');
     ok('checklist tick is remembered', await sp.$eval('#de-week1 input[data-ck=week10]', (e) => e.checked));

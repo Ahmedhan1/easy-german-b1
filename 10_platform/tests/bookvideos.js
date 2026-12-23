@@ -70,7 +70,7 @@ const FAKE_YT = `window.__ytCalls = []; window.YT = { Player: function (id, o) {
     ok('record stops by itself after B', !/■/.test(await p.$eval('[data-act=rec]', (e) => e.textContent)) && !(await p.$eval('[data-act=cmp]', (e) => e.disabled)));
     await p.click('[data-act=cmp]'); await p.waitForTimeout(300);
     ok('compare plays the sentence from A first', (await p.evaluate(() => __ytCalls.slice(-3).join(','))).includes('seek:10'));
-    ok('no horizontal overflow with the player at 390 px', await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+    ok('no horizontal overflow with the player at 390 px', await p.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1));
     // 5. Grammar Compass in three languages with videos
     for (const [lg, re] of [['en', /\b(the|is|and)\b/], ['ar', /[؀-ۿ]/], ['de', /\b(der|die|das|ist|und)\b/]]) {
       await p.goto(BK + '/kompass/a1?lang=' + lg); await p.waitForSelector('.tp');
@@ -109,7 +109,7 @@ const FAKE_YT = `window.__ytCalls = []; window.YT = { Player: function (id, o) {
     ok('app: level switch to B2', (await sp.$$('details.gvt')).length === 17);
     await sp.click('#gv-b2-passiv summary'); await sp.click('#gv-b2-passiv .gvp'); await sp.waitForSelector('#gv-b2-passiv iframe');
     ok('app: video plays inside the page', /youtube-nocookie\.com\/embed\//.test(await sp.$eval('#gv-b2-passiv iframe', (f) => f.src)));
-    ok('app: no overflow at 360 px', await sp.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+    ok('app: no overflow at 360 px', await sp.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1));
     ok('no AI wording on the new pages', !/\b(AI|KI)\b|ذكاء اصطناعي/.test(await sp.$eval('#view', (e) => e.innerText)));
     await sc.close();
     ok('no JS errors', errs.length === 0, errs.join(' | '));

@@ -17,7 +17,7 @@ assert.equal(new URL(base).hostname,'127.0.0.1');
     await r.fulfill({response,json:{...await response.json(),turnstile:'qa-only',google:'qa-only'}});
    });
    const check=async name=>{
-    assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    assert(await p.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth));
     if(process.env.SHOTS)await p.screenshot({path:process.env.SHOTS+'/'+name+'-'+lang+'.png'});
    };
    await p.goto(base+'/shop/');

@@ -140,7 +140,7 @@ const QK = ['gram', 'voc', 'read', 'hear', 'fun', 'test'];
             const waiting = page.locator('#cw1 .cst').filter({hasText:/waiting|review|مستني|wartet/i}).first();
             await waiting.waitFor();
             await waiting.scrollIntoViewIfNeeded();
-            ok('mobile roadmap shows pending review without horizontal scrolling', await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+            ok('mobile roadmap shows pending review without horizontal scrolling', await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth));
             await page.screenshot({path:process.env.SHOTS+'/mastery-pending-en.png'});
           } finally { await b.close(); }
         }
@@ -217,7 +217,7 @@ const QK = ['gram', 'voc', 'read', 'hear', 'fun', 'test'];
         const joinBtn = page.locator('[data-join="'+s1.id+'"]');
         await joinBtn.waitFor();
         await joinBtn.scrollIntoViewIfNeeded();
-        ok('mobile sessions fit viewport and require a Join button', await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+        ok('mobile sessions fit viewport and require a Join button', await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth));
         await page.screenshot({path:process.env.SHOTS+'/session-join-mobile.png'});
         await Promise.all([page.waitForURL('https://meet.example.com/a1-'+tag),joinBtn.click()]);
         ok('mobile Join opened the simulated meeting after authorization', await page.locator('body').innerText()==='Fixture meeting');

@@ -152,7 +152,7 @@ const findTok = (a, s) => { for (const [pi, row] of a.paras.entries()) for (cons
       const p = await c.newPage(); p.on('pageerror', (e) => errs.push(lg + ': ' + e.message));
       await p.goto(L + '/app/#home'); await openTab(p, 'mag'); await p.waitForSelector('#rdList');
       ok(lg + ': the reading tab lists the article as a card', !!(await p.$(`.rdc[data-rid="${id}"]`)));
-      ok(lg + ': list fits the screen', await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+      ok(lg + ': list fits the screen', await p.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1));
       await p.click(`.rdc[data-rid="${id}"]`); await p.waitForSelector('#rdText .w');
       ok(lg + ': article shows the source with its licence link', /CC BY-SA 4\.0/.test(await p.textContent('#rdSrc')) && !!(await p.$('#rdSrc a[href^="https://creativecommons.org"]')));
       const w = p.locator('#rdText .w', { hasText: /^Abläufe$/ }).first(); await w.focus(); await p.keyboard.press('Enter'); await p.waitForSelector('#rdPop');
@@ -170,7 +170,7 @@ const findTok = (a, s) => { for (const [pi, row] of a.paras.entries()) for (cons
       ok(lg + ': «save» puts the word into my words', true);
       await p.click('#rdPop [data-x]');
       ok(lg + ': passed article shows the answers and its done state', (await p.$$('.rdq .o.ok')).length === 3 && await p.$eval('#rdCheck', (e) => e.disabled));
-      ok(lg + ': article page fits the screen', await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+      ok(lg + ': article page fits the screen', await p.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1));
       await p.goto(L + '/app/#home'); await openTab(p, 'mag'); await p.waitForSelector('.rdtabs'); await p.click('.rdtabs [data-lgo], .topline [data-lgo]');
       await p.waitForSelector('#vcList');
       ok(lg + ': my words lists Ablauf and Sprache', /Ablauf/.test(await p.textContent('#vcList')) && /Sprache/.test(await p.textContent('#vcList')));

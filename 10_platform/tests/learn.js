@@ -198,7 +198,7 @@ const DS = (() => { const w = {}; new Function('window', 'document', 'Audio', 'f
     await p.click('[data-lgo=\'["beruf","pflege"]\']'); await p.waitForSelector('[data-lgo*="b-pf-aufnahme"]');
     ok('beruf: Pflege page has facts, words, phrases and links', (await p.$$('table.tb tr')).length >= 4 && (await p.$$('[data-say]')).length >= 10 && /BERUFENET/.test(await p.$eval('#view', (e) => e.innerText)));
     ok('beruf: daily word test (10 questions)', (await p.$$('.qz')).length === 10);
-    ok('beruf: no overflow at 360 px', await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+    ok('beruf: no overflow at 360 px', await p.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1));
     await p.click('[data-lgo*="b-pf-aufnahme"]'); await p.waitForSelector('.qz');
     for (const q of await p.$$('.qz')) { const a = await q.getAttribute('data-a'); await (await q.$(`.o[data-k="${a}"]`)).click(); }
     await p.click('[data-qcheck]'); await p.evaluate(() => dispatchEvent(new Event('pagehide'))); await p.waitForTimeout(1800);

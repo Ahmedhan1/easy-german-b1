@@ -55,7 +55,7 @@ const register = async (p, tag) => { const ts = String(Date.now()).slice(-7) + M
     ok('«go to that step» opens the step the student is on', !(await p1.$('#seqDlg')) && !!hs && !!hs.id && !(await p1.$('#view .clk[aria-current]')) && (!step || !step.id || String(hs.id) === String(step.id)), JSON.stringify(hs) + ' next=' + JSON.stringify(step));
     await p1.goto(L + '/app/?lang=en#read'); await p1.waitForSelector('#view .clk'); await (await p1.$$('#view .clk'))[0].click(); await p1.waitForSelector('#seqDlg');
     await p1.click('#seqNo'); ok('«not now» closes the dialog', !(await p1.$('#seqDlg')));
-    ok('no sideways scrolling on the phone', await p1.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+    ok('no sideways scrolling on the phone', await p1.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1));
 
     // ---------------- 2. the free trial: small taste + blurred locked rest ----------------
     const c2 = await b.newContext({ viewport: { width: 390, height: 844 }, locale: 'en' }), p2 = await c2.newPage(); watch(p2, 'trial');
@@ -83,7 +83,7 @@ const register = async (p, tag) => { const ts = String(Date.now()).slice(-7) + M
     await p2.goto(L + '/app/?lang=en#learn'); await p2.waitForSelector('#view .paylock', { timeout: 20000 });
     ok('learning path: locked lessons shown with a lock', (await p2.$$('#view details .paylock')).length >= 10);
     ok('trial note tells what is open', /2 grammar rules/.test(await p2.textContent('#view')));
-    ok('trial pages: no sideways scrolling', await p2.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+    ok('trial pages: no sideways scrolling', await p2.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1));
 
     // ---------------- 3. checkout page + order tracking ----------------
     for (const [vw, tag] of [[{ width: 390, height: 844 }, 'phone'], [{ width: 1366, height: 860 }, 'desktop']]) {
@@ -97,7 +97,7 @@ const register = async (p, tag) => { const ts = String(Date.now()).slice(-7) + M
       await p3.waitForSelector('#cf');
       ok(tag + ': checkout shows steps, account, contact, payment, review and summary', (await p3.$$('.stp li')).length === 4 && (await p3.$$('.sc')).length === 4 && !!(await p3.$('.sum #place')));
       ok(tag + ': payment method cards', (await p3.$$('.pmo input[name=method]')).length === 2);
-      ok(tag + ': no sideways scrolling (checkout)', await p3.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+      ok(tag + ': no sideways scrolling (checkout)', await p3.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1));
       await p3.fill('#cf input[name=phone]', '01091234567'); await p3.click('#place');
       await p3.waitForURL(/\/shop\/orders\/\?id=/, { timeout: 15000 }); await p3.waitForSelector('.tl');
       const oid = new URL(p3.url()).searchParams.get('id');
@@ -112,7 +112,7 @@ const register = async (p, tag) => { const ts = String(Date.now()).slice(-7) + M
       ok(tag + ': approved → green, all four steps done, download offered', /Unlocked/.test(await p3.textContent('.hero')) && (await p3.$$('.tl li.done')).length === 4 && !!(await p3.$('.dls')));
       await p3.goto(L + '/shop/orders/'); await p3.waitForSelector('.oc');
       ok(tag + ': «Your orders» lists the order with its status', (await p3.textContent('.oc')).includes(oid) && !!(await p3.$('.oc .chip.g')));
-      ok(tag + ': no sideways scrolling (orders)', await p3.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+      ok(tag + ': no sideways scrolling (orders)', await p3.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1));
       await p3.goto(L + '/shop/orders/?id=NOTMINE1'); await p3.waitForSelector('.emptyc');
       ok(tag + ': someone else\'s / unknown order is not shown', /not on your account/.test(await p3.textContent('.emptyc')));
       await c3.close();

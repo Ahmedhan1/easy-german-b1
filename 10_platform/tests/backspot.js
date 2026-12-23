@@ -26,5 +26,5 @@ let pass = 0, fail = 0; const ok = (n, c, x = '') => { c ? pass++ : fail++; cons
     const own = await p.$(`#view [data-lgo='["gram","A2"]']`); if (own) { const n = await p.evaluate(() => history.state.n); await own.evaluate((e) => e.click()); y = await settle(y1); ok(`${name}: the lesson's own «list» button → same place in the list`, near(y, y1) && (await p.evaluate(() => history.state.n || 0)) === n - 1, `y ${y}/${y1}`); }
     await p.evaluate(() => scrollTo({ top: 500, behavior: 'instant' })); await p.waitForTimeout(500); const y3 = await Y(), s3 = await S();
     await p.goto(B + '/arcade/'); await p.waitForSelector('#back'); await p.click('#back'); await p.waitForURL(/\/app\//); y = await settle(y3); ok(`${name}: back from the games → same place`, (await S()) === s3 && near(y, y3), `${await S()} y ${y}/${y3}`);
-    ok(`${name}: nothing sideways`, await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)); await c.close(); }
+    ok(`${name}: nothing sideways`, await p.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1)); await c.close(); }
   ok('no script errors', !errs.length, errs.join(' | ')); await b.close(); console.log(`${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0); })();

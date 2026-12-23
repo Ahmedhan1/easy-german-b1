@@ -50,7 +50,7 @@ const call = async (p, body, cookie, method, h = {}) => { const o = { method: me
       const p = await c.newPage(); p.on('pageerror', (e) => { if (!/gis is not/.test(e.message)) errs.push(e.message); }); await p.goto(L + '/app/#mag'); await p.waitForSelector('#mgHero', { timeout: 20000 });
       await p.click('[data-mlv="B1"]'); const t1 = await p.$eval('#mgHero h3', (e) => e.textContent); if (OUT) await p.screenshot({ path: OUT + `/mag_${n}_list.png`, fullPage: true });
       await p.click('#mgHero'); await p.waitForSelector('#rdText .w'); ok(n + ': the hero opens the chosen level', (await p.$eval('.mga h1', (e) => e.textContent)) === t1 && (await p.$eval('.mglv [aria-pressed=true]', (e) => e.textContent)) === 'B1');
-      ok(n + ': no sideways scrolling', await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)); if (OUT) await p.screenshot({ path: OUT + `/mag_${n}_read.png`, fullPage: true });
+      ok(n + ': no sideways scrolling', await p.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1)); if (OUT) await p.screenshot({ path: OUT + `/mag_${n}_read.png`, fullPage: true });
       await p.click('#rdText .w.k'); await p.waitForSelector('#rdPop'); ok(n + ': key word shows its meaning', /[\u0600-\u06FFa-z]{3}/.test(await p.$eval('#rdPop dd b', (e) => e.textContent))); await p.keyboard.press('Escape');
       await p.click('.mglv [data-slv="A2"]'); await p.waitForFunction((x) => { const h = document.querySelector('.mga h1'); return h && h.textContent !== x; }, t1); ok(n + ': level switch in the article', true); await c.close();
     }

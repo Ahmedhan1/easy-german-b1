@@ -21,7 +21,7 @@ if(!['127.0.0.1','localhost'].includes(new URL(baseURL).hostname)) throw Error('
     await a.selectOption('#paPlan','pro'); assert.equal(await a.isChecked('[data-sec=interview]'),true);
     await a.uncheck('[data-sec=write]');await a.selectOption('#paTier','top');await a.selectOption('#paPlan','a1');assert.equal(await a.isChecked('[data-sec=write]'),true);
     await a.selectOption('#paPlan','pro');await shot(a,'settings');await a.setViewportSize({width:375,height:820});
-    assert(await a.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));await shot(a,'settings-mobile');
+    assert(await a.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1));await shot(a,'settings-mobile');
     await a.click('#saveS');await a.waitForSelector('#sm:has-text("✓")');
     assert(!(await api(a,'admin/settings')).plan_access.sections.write.pkgs.includes('pro'));
     assert.equal((await api(a,'admin/settings')).arcade.plan_tier.pro,'top');

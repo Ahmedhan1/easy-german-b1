@@ -12,7 +12,7 @@ const id = String(Date.now()).slice(-8), J = (p, u, b) => p.evaluate(async ([u, 
   // ---- creates a child account
   const login = 'adam' + id; await P.fill('#fa [name=name]', 'Adam'); await P.fill('#fa [name=age]', '9'); await P.fill('#fa [name=login]', 'أدم'); await P.evaluate(() => (document.querySelector('#fa').noValidate = true)); await P.fill('#fa [name=password]', 'adam-12'); await P.click('#fa button'); await P.waitForSelector('#fa .er:not([hidden])'); ok('a wrong user name is explained', /إنجليزي/.test(await P.innerText('#fa .er')));
   await P.fill('#fa [name=login]', login); await P.click('#fa button'); await P.waitForSelector('.ok'); ok('child account created, sign-in explained', (await P.innerText('.ok')).includes(login)); if (SH) await P.screenshot({ path: SH + '/fam_parent.png', fullPage: true });
-  ok('nothing sideways on the phone', await P.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+  ok('nothing sideways on the phone', await P.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1));
   let F = await J(P, '/api/me/family'); const kid = F.children[0].id; ok('the family list has the child', F.kind === 'parent' && F.children.length === 1 && F.children[0].mine && !F.children[0].active);
   ok('same user name twice is refused', (await J(P, '/api/me/family', { act: 'child', name: 'X Y', age: 8, login, password: 'abcdef' })).s === 409); ok('age and password are checked', (await J(P, '/api/me/family', { act: 'child', name: 'Xy', age: 40, login: 'x' + login, password: 'abcdef' })).s === 400 && (await J(P, '/api/me/family', { act: 'child', name: 'Xy', age: 8, login: 'x' + login, password: 'abc' })).s === 400);
   // ---- the child signs in

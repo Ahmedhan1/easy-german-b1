@@ -24,7 +24,7 @@ assert(['localhost','127.0.0.1'].includes(new URL(base).hostname));
       }
       assert.equal(seen.size, 3);
       assert.equal(new Set(voices).size, 3);
-      assert(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+      assert(await p.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth));
       if (process.env.SHOTS) await p.screenshot({path:process.env.SHOTS+'/home-'+lang+'-'+width+'.png'});
       await p.close();
       console.log('PASS', lang, 'three recordings, deferred loads, playback, stop and screen width');

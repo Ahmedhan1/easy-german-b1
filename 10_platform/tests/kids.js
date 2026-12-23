@@ -26,7 +26,7 @@ const call = async (path, body, cookie) => { const r = await fetch(L + path, { m
   ok('30 units on the map', await p.locator('.kq-u').count() === 30);
   const tabs = await p.evaluate(() => [...new Set([...document.querySelectorAll('nav [data-tab],aside [data-tab],[data-tab]')].map((x) => x.dataset.tab))]);
   ok('no adult tabs', !tabs.some((t) => /learn|hw|books|games|prep|germany|hire/.test(t)), tabs.join());
-  ok('no sideways scroll', (await p.evaluate(() => document.documentElement.scrollWidth - innerWidth)) <= 0);
+  ok('no sideways scroll', (await p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)) <= 0);
   await p.screenshot({ path: SHOT + '/kids_map.png' });
   const step = async (s) => { await p.evaluate((x) => { const e = document.createElement('button'); e.dataset.lgo = JSON.stringify(['kids', 'k1-hallo', x]); document.body.append(e); e.click(); e.remove(); }, s); await p.waitForSelector(`[data-kst="${s}"] [data-body] *`, { timeout: 8000 }); };
   const D = (await p.evaluate(() => fetch('/learn/lv/paid/kids.json').then((r) => r.json()))).units[0], done = async (s) => ok('step ' + s + ' finished', await p.waitForFunction((x) => document.querySelector(`[data-kst="${x}"].ok`), s, { timeout: 20000 }).then(() => 1).catch(() => 0));
@@ -47,7 +47,7 @@ const call = async (path, body, cookie) => { const r = await fetch(L + path, { m
     await step('video'); ok('videos page: list and picture order', await p.locator('[data-vn]').count() >= 6); await p.screenshot({ path: SHOT + '/kids_video.png', fullPage: true });
     for (let i = 1; i <= 3; i++) { await p.waitForSelector('.kq-ask', { timeout: 15000 }); ok('video stops for question ' + i, (await p.frames().find((f) => /nocookie/.test(f.url())).title()) === '0' && await p.locator('.kq-ask [data-a]').count() === 3); await p.click('.kq-ask [data-a="1"]'); await p.waitForSelector('.kq-ask', { state: 'detached' }); }
     await done('video'); const txt = await p.innerText('.kq'); ok('no owner or YouTube notes', !/youtube|يوتيوب|قناة|يملك|Kanal/i.test(txt), txt.slice(0, 200));
-    ok('video page: no sideways scroll', (await p.evaluate(() => document.documentElement.scrollWidth - innerWidth)) <= 0); }
+    ok('video page: no sideways scroll', (await p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)) <= 0); }
   await step('mission'); await p.click('#kdOk'); await done('mission');
   await p.waitForTimeout(3500); await p.evaluate(() => dispatchEvent(new Event('pagehide'))); await p.waitForTimeout(800);
   const srv = await p.evaluate(() => fetch('/api/me/learn').then((r) => r.json())); ok('progress on the server', srv.data && srv.data.kids && srv.data.kids['k1-hallo'] && srv.data.kids['k1-hallo'].st.words === 100, JSON.stringify(srv).slice(0, 200));

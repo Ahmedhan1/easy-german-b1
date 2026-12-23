@@ -12,7 +12,7 @@ let pass = 0, fail = 0; const ok = (name, cond, extra = '') => { cond ? pass++ :
       await p.goto(L + '/admin/'); await p.waitForSelector('#pw', { state: 'visible' }); await p.fill('#pw', PW); await p.click('#lf button'); await p.waitForSelector('.kpi');
       const labels = await p.$$eval('.side button[data-v]', (bs) => bs.map((x) => x.childNodes[0].textContent.trim()));
       ok(`${tag} #30 no two menu entries with the same name, PDF entries say what they are`, new Set(labels).size === labels.length && labels.some((l) => /ملفات المستويات/.test(l)) && labels.some((l) => /طلبات متجر الكتب/.test(l)), labels.join(' | '));
-      const fits = () => p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1);
+      const fits = () => p.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1);
       if (tag === 'phone') {
         ok('phone #45 one menu button, the sections are folded away', await p.isVisible('#mMenu') && !(await p.isVisible('.side button[data-v=students]')));
         await p.click('#mMenu');

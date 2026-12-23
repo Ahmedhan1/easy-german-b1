@@ -95,7 +95,7 @@ POS = r"(Adjektiv|Adverb|Verb|Partizip|Präposition|Konjunktion|Pronomen|Partike
 def book(vol):
     T, G, H, W, S = J("reading")["texts"], J("grammar")["topics"], J("listening")["items"], J("writing")["tasks"], J("speaking")["units"]
     LEX = json.loads((LV / "common" / "reading.json").read_text(encoding="utf-8"))["lex"]; X = extra()
-    T, H = T[:12], H[:12]   # later texts and recordings are extra practice in the app
+    T, G, H = T[:12], G[:12], H[:12]   # later texts and recordings are extra practice in the app
     assert len(T) == len(G) == len(H) == len(W) == len(S) == 12 and all(t["id"] in X for t in T)
     test = J("exams")["tests"]["C1"][vol - 1]; ch = range(1, 7) if vol == 1 else range(7, 13)
     B, KEY, words, pages, toc = [], [], {}, [], []

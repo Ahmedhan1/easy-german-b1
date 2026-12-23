@@ -66,7 +66,7 @@ let pass = 0, fail = 0; const ok = (n, c, x = '') => { c ? pass++ : fail++; cons
       ok(`${tag}: Sprechen: task and record button`, /Sprechen/.test(await p.textContent('#view')) && !!(await p.$('#mkRec, .muted')));
       ok(`${tag}: Sprechen: self-check list inside the exam (audit #84)`, (await p.$$('#view [data-chk^="s"]')).length > 0);
       ok(`${tag}: Sprechen: prep points are a list, not glued text (audit #84)`, !(await p.$('#view .chip')));
-      ok(`${tag}: no horizontal overflow`, await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+      ok(`${tag}: no horizontal overflow`, await p.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1));
       // hand in
       await p.click('#mkDone'); await p.waitForSelector('#mkConf:not([hidden])'); await p.click('#mkYes'); await p.waitForSelector('#mkNew', { timeout: 10000 });
       const res = await p.textContent('#view');

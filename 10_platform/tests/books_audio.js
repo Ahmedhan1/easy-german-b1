@@ -59,7 +59,7 @@ ok(`${tag}: a printed range is one button`, (await p.$$eval('.kb-pin', (x) => x.
     await p.locator('.kb-pin').nth(1).click(); await p.waitForTimeout(400);
     ok(`${tag}: a button on the page plays its track and stops the other one`, (await cur(0))[1] === true && (await cur(1))[1] === false);
     await p.click('.kb-now-p'); await p.waitForTimeout(150); ok(`${tag}: pause in the bar`, (await cur(1))[1] === true);
-    ok(`${tag}: no sideways scrolling`, await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+    ok(`${tag}: no sideways scrolling`, await p.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1));
     const rg = p.locator('.kb-pin[title*="1.04–1.05"]'); await rg.click(); await p.waitForTimeout(300);
     await p.$$eval('.kb-aud audio', (a) => { a[2].currentTime = 11.7; }); await p.waitForTimeout(1200);
     ok(`${tag}: a range plays one track after the other`, (await cur(2))[1] === true && (await cur(3))[1] === false, [await cur(2), await cur(3)]);

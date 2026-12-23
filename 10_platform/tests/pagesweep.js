@@ -22,7 +22,7 @@ const probe = () => {
   const kinds = { button: 'button, [role=button], input[type=button], input[type=submit]', link: 'a[href]', field: 'input:not([type=hidden]):not([type=button]):not([type=submit]), textarea, select', form: 'form' };
   const out = {}; const unnamed = [];
   for (const [k, sel] of Object.entries(kinds)) { const els = [...document.querySelectorAll(sel)].filter(vis); out[k] = els.length; if (k !== 'form') els.forEach((e) => { if (!name(e)) unnamed.push(k + ':' + (e.id ? '#' + e.id : e.className ? '.' + String(e.className).split(' ')[0] : e.tagName)); }); }
-  const over = document.documentElement.scrollWidth - window.innerWidth;
+  const over = document.documentElement.scrollWidth - document.documentElement.clientWidth;
   // the widest element sticking out (to name the cause in the report)
   let wide = ''; if (over > 1) { let m = 0; for (const e of document.querySelectorAll('body *')) { const r = e.getBoundingClientRect(); if (r.right - window.innerWidth > m && vis(e)) { m = r.right - window.innerWidth; wide = e.tagName.toLowerCase() + (e.id ? '#' + e.id : e.className ? '.' + String(e.className).split(' ')[0] : ''); } } }
   const links = [...document.querySelectorAll('a[href]')].map((a) => a.href).filter((h) => h.startsWith(location.origin) && !h.includes('#'));

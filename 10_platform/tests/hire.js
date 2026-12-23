@@ -99,7 +99,7 @@ async function browser(H) {
     await p.goto(L + '/app/#hire'); await p.waitForSelector('.hz-hero', { timeout: 20000 });
     ok(`${name}: course map shows 24 units`, (await p.$$('.hz-u')).length === 24);
     ok(`${name}: unit 2 locked until unit 1 is done locally`, await p.$eval('.hz-u:nth-of-type(2)', (e) => e.disabled).catch(() => null) !== null);
-    const ov = async () => p.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    const ov = async () => p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     ok(`${name}: map has no horizontal overflow`, (await ov()) <= 1, String(await ov()));
     // unit 1 is already complete on the server (API part above), so «continue» opens unit 2: open unit 1 from the map
     await p.click('.hz-u >> nth=0'); await p.waitForSelector('.hz-steps');

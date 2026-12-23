@@ -34,7 +34,7 @@ let pass = 0, fail = 0; const ok = (n, c, x = '') => { c ? pass++ : fail++; cons
     ok('dashboard: «This week · Week 1 of 8», the week\'s homework with deadlines and the next step', /Week 1 of 8/.test(wc) && (await p.$$('#weekCard li')).length >= 4 && /Next step/.test(wc) && /Due/.test(wc), wc.slice(0, 120));
     ok('dashboard: first-week guide', !!(await p.$('#onbCard')));
     await p.click('#onbOk'); await p.reload(); await p.waitForSelector('#weekCard'); ok('guide stays closed after a reload', !(await p.$('#onbCard')));
-    ok('dashboard on the phone: no horizontal overflow', await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+    ok('dashboard on the phone: no horizontal overflow', await p.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1));
     // the page
     await p.goto(L + '/app/?lang=en#hw'); await p.reload(); await p.waitForSelector('#wk1', { timeout: 20000 });
     ok('page: weeks with «This week» open and a progress bar', await p.$eval('#wk1', (d) => d.open && /This week/.test(d.querySelector('summary').innerText)) && !(await p.$eval('#wk5', (d) => d.open)));
@@ -44,7 +44,7 @@ let pass = 0, fail = 0; const ok = (n, c, x = '') => { c ? pass++ : fail++; cons
     await p.click('[data-hsk=""]'); await p.waitForTimeout(600);
     await p.click(`#a${l1.id} [data-lgo]`); await p.waitForTimeout(1500);
     ok('«Open the exercise» opens the reading text in the app', /Lina|Kairo/.test(await p.textContent('#view')));
-    ok('phone: no horizontal overflow', await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+    ok('phone: no horizontal overflow', await p.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1));
     // hand in: practice is done at once
     const sub = (id, text) => p.evaluate(([id, text]) => fetch('/api/me/submit', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ assignment_id: id, text }) }).then((r) => r.json()), [id, text]);
     await sub(l1.id, 'Lina wohnt in Kairo. Sie arbeitet in einem Büro. Sie lernt Deutsch.');

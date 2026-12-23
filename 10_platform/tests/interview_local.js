@@ -59,7 +59,7 @@ assert(['localhost','127.0.0.1'].includes(new URL(base).hostname));
     assert.equal(await page.locator('.ivScore').count(),0);
     if(process.env.SHOTS) await page.screenshot({path:process.env.SHOTS+'/local-replay.png'});
     assert.deepEqual(audioRequests,[]);
-    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth));
     console.log('PASS mobile typed rehearsal, manual audio interruption, and no upload without consent');
   } finally { await browser.close(); }
 })().catch(e=>{console.error(e);process.exitCode=1;});

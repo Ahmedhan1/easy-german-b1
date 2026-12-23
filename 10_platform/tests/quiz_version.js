@@ -47,7 +47,7 @@ assert(['127.0.0.1', 'localhost'].includes(new URL(base).hostname));
     assert.equal(marked.right, 0);
     assert.equal(marked.keys, null);
     assert.equal(counts(), 1);
-    assert(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    assert(await p.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth));
     await p.reload();
     const state = await p.evaluate(() => fetch('/api/me/course?lv=A1').then(r => r.json()));
     assert.equal(state.weeks[0].items[0].tries, 1);

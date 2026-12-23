@@ -62,7 +62,7 @@ assert(['localhost','127.0.0.1'].includes(new URL(url).hostname));
     assert.deepEqual(left,right);
     assert.equal(getRows().length,2);
     assert.equal(getRows().filter(r=>r.award>0).length,1);
-    assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    assert(await p.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth));
     console.log('PASS draft survives reload and lost response, safe retry, changed body conflict, unauthorized audio denied and concurrent replay stored once');
   }finally{await b.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

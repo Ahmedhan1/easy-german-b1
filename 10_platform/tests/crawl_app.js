@@ -28,7 +28,7 @@ const J = (f) => JSON.parse(fs.readFileSync(__dirname + '/../public/learn/' + f 
         const V = document.querySelector('main') || document.body, t0 = Date.now(); let last = '', same = 0; while (Date.now() - t0 < 9000) { await new Promise((r) => setTimeout(r, 60)); const busy = V.querySelector('[aria-busy="true"]'), n = V.innerHTML.length + ''; same = !busy && n === last ? same + 1 : 0; last = n; if (same >= 4) break; }
         const o = [], x = V.querySelector('[data-crash]'), t = V.innerText; if (x) o.push('CRASH ' + x.dataset.crash); if (V.querySelector('[aria-busy="true"]')) o.push('still loading after 9 s'); if (t.trim().length < 25 && !document.getElementById('seqDlg')) o.push('empty page');
         const m = t.match(/.{0,25}(\bundefined\b|\bNaN\b|\[object ).{0,25}/); if (m) o.push('text: ' + m[0]);
-        const w = document.documentElement.scrollWidth - innerWidth; if (w > 1) o.push('wider than the screen by ' + w);
+        const w = document.documentElement.scrollWidth - document.documentElement.clientWidth; if (w > 1) o.push('wider than the screen by ' + w);
         for (const im of V.querySelectorAll('img')) if (im.complete && !im.naturalWidth && im.src.startsWith(location.origin)) o.push('broken picture ' + new URL(im.src).pathname);
         // a text column squeezed to one word a line
         for (const e of V.querySelectorAll('button,a,h2,h3,p,.ct')) if (e.offsetWidth && e.offsetWidth < 90 && e.offsetHeight > 150 && e.innerText.length > 25) o.push('squeezed text: ' + e.innerText.slice(0, 40).replace(/\s+/g, ' '));

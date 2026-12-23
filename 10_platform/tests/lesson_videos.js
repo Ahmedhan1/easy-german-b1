@@ -24,11 +24,11 @@ const J = (n) => require('../public/learn/' + n + '.json');
       let kinds = []; for (let i = 0; i < 3; i++) { await p.waitForSelector(`.lv-q[data-n="${i}"] .lv-a`, { timeout: 15000 }); kinds.push(await p.locator('.lv-o').count() ? 'word' : 'say'); if (!i) ok('  the video stands still while it asks', (await p.frames().find((f) => /nocookie/.test(f.url())).title()) === '0'); await p.locator('[data-lva="1"]').click(); }
       await p.waitForSelector('.lv-ok', { timeout: 8000 });
       ok('  three stops, then the end', /أحسنت/.test(await p.innerText('.lv-ok')), kinds.join()); ok('  the question fits the lesson', kinds.every((k) => k === (/hear|read/.test(a[0]) ? 'word' : 'say')) || a[0] === 'write', kinds.join());
-      ok('  no sideways scroll', (await p.evaluate(() => document.documentElement.scrollWidth - innerWidth)) <= 0);
+      ok('  no sideways scroll', (await p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)) <= 0);
       const T = await p.innerText('#lvid'); ok('  no owner, channel or YouTube notes', !/youtube|يوتيوب|قناة|يملك|easy german|\bDW\b/i.test(T), T.slice(0, 160).replace(/\n/g, ' '));
     }
     await open('hear', 'A1', hid.hear); const s1 = await p.getAttribute('#lvid iframe', 'src'); await p.click('[data-lvn="1"]'); ok('second video', (await p.getAttribute('#lvid iframe', 'src')) !== s1); await p.click('[data-now]'); await p.waitForSelector('.lv-o'); await p.locator('[data-lva="0"]').first().click(); ok('wrong answer: try again', /حاول/.test(await p.innerText('[data-m]')));
-    await p.setViewportSize({ width: 1280, height: 850 }); ok('desktop: no sideways scroll', (await p.evaluate(() => document.documentElement.scrollWidth - innerWidth)) <= 0); if (process.env.SHOT) await p.screenshot({ path: process.env.SHOT + '/lv_desk.png' });
+    await p.setViewportSize({ width: 1280, height: 850 }); ok('desktop: no sideways scroll', (await p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)) <= 0); if (process.env.SHOT) await p.screenshot({ path: process.env.SHOT + '/lv_desk.png' });
     ok('no page errors', !errs.length, errs.join(' | '));
   } finally { await b.close(); }
   console.log(`${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);

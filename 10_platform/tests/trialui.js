@@ -35,7 +35,7 @@ let pass = 0, fail = 0; const ok = (n, c, x = '') => { c ? pass++ : fail++; cons
     ok('grammar: 4 sample topics', (await p.$$eval('#view [data-lgo], #view .card .btn', (x) => x.length)) > 0);
     await p.goto(L + '/app/?lang=en#beruf'); await p.waitForSelector('.lockc', { timeout: 15000 });
     ok('job German: locked with packages', !!(await p.$('.lockc[data-seclock=beruf]')) && /package/i.test(await p.textContent('.lockc')) && !!(await p.$('.lockc a[href*="wa.me"], .lockc a[href*="whatsapp"]')) && !!(await p.$('#view .lockc ~ .card')));
-    ok('horizontal overflow: none on 390 px', await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+    ok('horizontal overflow: none on 390 px', await p.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1));
     // book A1.1 on the books site
     await p.goto(L + '/app/?lang=en#home'); await p.waitForSelector('#trialC a[href*="band1"]');
     // audit #70: the book opens in the same tab (a new tab from the sign-in redirect was blocked in some browsers)

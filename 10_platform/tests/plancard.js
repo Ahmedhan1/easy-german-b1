@@ -35,7 +35,7 @@ let pass = 0, fail = 0; const ok = (n, c, x = '') => { c ? pass++ : fail++; cons
       ok('B1: lessons, mock exams, level exam, homework, instant feedback', ['All lessons', '4 full timed mock exams', 'level exam', 'homework', 'Instant automatic feedback'].every((w) => t.includes(w)));
       ok('B1: no speaking sessions line (the package has none)', !/Speaking sessions/.test(t));
       ok('B1: no trainer line (no personal trainer in this package)', !/trainer:|assign your personal trainer/.test(t));
-      ok('B1: no horizontal overflow on a phone', await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+      ok('B1: no horizontal overflow on a phone', await p.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1));
       const lis = await p.$$eval('#planC li', (x) => x.map((e) => e.getBoundingClientRect().height));
       ok('B1: every line is at least 40 px tall (touch target)', lis.length >= 6 && lis.every((h) => h >= 40), lis.map(Math.round).join(','));
       await p.click('#planC li:has-text("mock exams") button'); await p.waitForSelector('#mockCard', { timeout: 20000 }).catch(() => {});

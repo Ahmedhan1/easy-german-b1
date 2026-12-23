@@ -26,7 +26,7 @@ const shot = (p, name) => process.env.SHOTS && p.screenshot({ path: process.env.
       }
       assert.equal(seen.size, 3);
       assert.equal(new Set(voices).size, 3);
-      assert(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+      assert(await p.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth));
       await p.close();
       console.log('PASS', lang, 'three recordings, deferred loads, playback, stop and screen width');
     }
@@ -65,7 +65,7 @@ const shot = (p, name) => process.env.SHOTS && p.screenshot({ path: process.env.
     await select.selectOption('0');
     assert.equal(await draft.inputValue(),draftText);
     assert.deepEqual(uploads,[]);
-    assert(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    assert(await p.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth));
     console.log('PASS private rehearsal advice, separate drafts and phone width');
     await p.goto(base+'/arcade/');
     await p.waitForFunction(()=>typeof window.arcadeRecall === 'function');

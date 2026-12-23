@@ -26,7 +26,7 @@ let pass = 0, fail = 0; const ok = (n, c, x = '') => { c ? pass++ : fail++; cons
   await p.goto('about:blank'); await p.goto('/app/#mybooks'); await p.waitForSelector('.mb'); ok('shelf: 5 A1 + 2 C1 books', (await p.locator('.mb').count()) >= 7, String(await p.locator('.mb').count()));
   await p.click('[data-mbf="C1"]'); ok('level filter', (await p.locator('.mb:visible').count()) === 2); await p.click('[data-mbf=""]');
   if (SHOT) await p.screenshot({ path: SHOT + '/mb_app.png' });
-  for (const w of [390, 320]) { await p.setViewportSize({ width: w, height: 800 }); await p.waitForTimeout(200); const o = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth); ok('no sideways scroll at ' + w, o <= 0, String(o)); if (SHOT && w === 390) await p.screenshot({ path: SHOT + '/mb_app_m.png' }); }
+  for (const w of [390, 320]) { await p.setViewportSize({ width: w, height: 800 }); await p.waitForTimeout(200); const o = await p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth); ok('no sideways scroll at ' + w, o <= 0, String(o)); if (SHOT && w === 390) await p.screenshot({ path: SHOT + '/mb_app_m.png' }); }
   // activity: saving progress writes the day
   await api('/api/me/learn', { data: { gram: { 'a1-artikel': 70 } } }); await api('/api/me/learn', { data: { gram: { 'a1-artikel': 90 }, read: { 'a1-tag': 85 } } });
   // trainer side (the real course with its 80 % rule, so there are open lessons)
@@ -38,7 +38,7 @@ let pass = 0, fail = 0; const ok = (n, c, x = '') => { c ? pass++ : fail++; cons
   await a.click(`[data-fu="${uid}"]`); await a.waitForSelector('#fwOpen'); const tx = await a.locator('#view').innerText(); ok('student: today, open tasks, timeline, report', /عمل إيه النهارده/.test(tx) && /90%/.test(tx) && /الخط الزمني/.test(tx) && /تقرير الشهر/.test(tx)); ok('open lessons listed', (await a.locator('#fwOpen li').count()) > 3);
   if (SHOT) await a.screenshot({ path: SHOT + '/fw_one.png', fullPage: true });
   await a.click('[data-fd="7"]'); await a.waitForFunction(() => /تقرير الأسبوع/.test(document.querySelector('#view').innerText)); ok('week report', true);
-  await a.setViewportSize({ width: 390, height: 844 }); await a.waitForTimeout(300); ok('follow-up fits a phone', (await a.evaluate(() => document.documentElement.scrollWidth - innerWidth)) <= 0); if (SHOT) await a.screenshot({ path: SHOT + '/fw_m.png' });
+  await a.setViewportSize({ width: 390, height: 844 }); await a.waitForTimeout(300); ok('follow-up fits a phone', (await a.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)) <= 0); if (SHOT) await a.screenshot({ path: SHOT + '/fw_m.png' });
   await a.setViewportSize({ width: 1200, height: 900 }); await a.click('.side [data-v=books]'); await a.waitForSelector('.mb'); ok('admin shelf: 23 + C1 + kids', (await a.locator('.mb').count()) === 27, String(await a.locator('.mb').count())); if (SHOT) await a.screenshot({ path: SHOT + '/ad_books.png' });
   // a trainer sees only their own students
   const tm = 'tr' + ts + '@example.com'; const adm = (u, body) => a.evaluate(async ([u, body]) => (await fetch(u, body ? { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) } : {})).json(), [u, body]);

@@ -13,7 +13,7 @@ if (!['localhost','127.0.0.1'].includes(new URL(baseURL).hostname)) throw Error(
     await p.goto('/');await p.waitForSelector('#pkGrid .pk');return p;
   };
   const api=(p,url,d)=>p.evaluate(([url,d])=>fetch('/api/'+url,d?{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(d)}:{}).then(async r=>({status:r.status,...await r.json()})),[url,d]);
-  const fit=async p=>assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'horizontal overflow on '+p.url());
+  const fit=async p=>assert(await p.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1),'horizontal overflow on '+p.url());
   const shot=async(p,key)=>{if(process.env.OUT)await p.screenshot({path:process.env.OUT+'/'+key+'.png',mask:[p.locator('#bankTransfer bdi:not(:first-child),#bankTransfer [data-copy],#bankTransfer div div bdi')],maskColor:'#718597'});};
   try {
     const e=await make('EG'),g=await make('DE'),p=await make('CA',1280);

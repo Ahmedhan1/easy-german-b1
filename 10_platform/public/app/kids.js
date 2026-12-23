@@ -37,7 +37,9 @@ window.DDKids = (ctx) => {
   const stars = (id) => { const s = seen(id), S = steps(), d = S.filter((k) => s[k] > 0); if (!d.length) return 0; const avg = d.reduce((a, k) => a + s[k], 0) / d.length; return d.length < S.length ? (d.length >= S.length / 2 ? 1 : 0) : avg >= 85 ? 3 : 2; };
   const T3 = (t) => t[lang] || t.en, mean = (r) => (lang === "ar" ? r[1] : lang === "en" ? r[2] : "");
   const spic = (s) => (s[3] ? `<img class="kd-s" src="${esc(s[3])}" alt="" width="800" height="640" loading="lazy">` : "");
-  const face = (k) => `<img class="kd-f" src="/learn/img/kids/${{ A: "k1-hallo-maedchen", B: "k1-hallo-junge", C: "k1-familie-mutter", D: "k1-familie-vater" }[k]}.webp" alt="" width="44" height="44" loading="lazy">`;
+  // the grown-up in a story is not always the mother: teacher, farmer, grandmother, doctor
+  const ADULT = { "k1-schule": "lehrerin", "k1-koerper": "lehrerin", "k2-umwelt": "lehrerin", "k2-berufe": "lehrerin", "k2-klassenfahrt": "ausflug", "k1-bauernhof": "baeuerin", "k1-garten": "oma", "k2-arzt": "aerztin" };
+  const face = (k, id) => `<img class="kd-f" src="/learn/img/kids/${k === "C" && ADULT[id] ? "face-" + ADULT[id] : { A: "k1-hallo-maedchen", B: "k1-hallo-junge", C: "k1-familie-mutter", D: "k1-familie-vater" }[k]}.webp" alt="" width="44" height="44" loading="lazy">`;
   const pic = (w) => (w[4] ? `<img class="kd-p${/\/e\//.test(w[4]) ? " em" : ""}" src="${esc(w[4])}" alt="" width="320" height="320" loading="lazy">` : `<span class="kd-e" aria-hidden="true">${esc(w[3])}</span>`);
   const wm = (w) => (lang === "ar" ? w[1] : lang === "en" ? w[2] : "");
   const say = (de, r = 0.9, who = "G") => speak([[who, de]], r), KID = { A: "G", B: "O", C: "W", D: "D" };   // a girl and a boy read aloud (tools/voice_build.py)
@@ -123,7 +125,7 @@ window.DDKids = (ctx) => {
       S.busy = 0; draw();
     },
     story(u, S) {
-      const g = u.g[lang] || u.g.en, line = ([w, de, ar, en]) => `<div class="kd-l${w === "B" || w === "D" ? " r" : ""}">${face(w)}<div class="b"><span class="de" lang="de">${esc(de)}</span>${lang === "de" ? "" : `<small lang="${lang}">${esc(lang === "ar" ? ar : en)}</small>`}</div></div>`;
+      const g = u.g[lang] || u.g.en, line = ([w, de, ar, en]) => `<div class="kd-l${w === "B" || w === "D" ? " r" : ""}">${face(w, u.id)}<div class="b"><span class="de" lang="de">${esc(de)}</span>${lang === "de" ? "" : `<small lang="${lang}">${esc(lang === "ar" ? ar : en)}</small>`}</div></div>`;
       const pan = u.c ? [u.d.slice(0, 2), u.d.slice(2, 4), u.d.slice(4)] : [u.d];
       S.innerHTML = `<div class="kd-ct"><button type="button" class="kq-btn" id="kdP">▶ ${L.play}</button><button type="button" class="kq-btn lt sm" id="kdSl">🐢 ${L.slow}</button><button type="button" class="kq-btn lt sm" id="kdX">⏹ ${L.stop}</button>${lang === "de" ? "" : `<button type="button" class="kq-btn lt sm" id="kdT" aria-pressed="true">${L.tr}</button>`}</div>
         <div id="kdD" class="kd-pan" dir="ltr">${pan.map((p, i) => `<div>${u.c ? `<img class="kd-s" src="${esc(u.c[i])}" alt="" width="800" height="600" loading="lazy">` : ""}${p.map(line).join("")}</div>`).join("")}</div>
