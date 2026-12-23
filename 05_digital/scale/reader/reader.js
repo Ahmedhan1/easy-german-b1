@@ -336,7 +336,7 @@
       if (X && ti === TABS.length - 1 && !$(".dabei-after", body)) {
         var LA = LES[lang] || LES.en, tps = []; (ch.grammar || []).forEach(function (g) { var tp = topicOf(ch, g); if (tp && lessonHref(tp) && !tps.some(function (y) { return y[0] === tp; })) tps.push([tp, g.title_de]); });
         var af = document.createElement("aside"); af.className = "dabei-after"; af.style.cssText = "margin:22px 0 8px;padding:14px 16px;border:2px solid #F5B700;border-radius:12px;background:#FFF9E6;color:#14213D";
-        af.innerHTML = "<b>" + esc(LA[1]) + "</b><br><small>" + esc(LA[2]) + '</small><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">' + tps.slice(0, 4).map(function (y) { return '<a class="btn sec" style="white-space:normal" href="' + lessonHref(y[0]) + '">✍️ <bdi lang="de">' + esc(y[1]) + "</bdi></a>"; }).join("") + '<a class="btn" href="' + MAINO + '/app/#learn">' + esc({ en: "Back to my course", ar: "العودة إلى مسار التعلّم", de: "Zurück zu meinem Kurs" }[lang] || "Back to my course") + " →</a></div>";
+        af.innerHTML = "<b>" + esc(LA[1]) + "</b><br><small>" + esc(LA[2]) + '</small><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">' + tps.slice(0, 4).map(function (y) { return '<a class="btn sec" style="white-space:normal" href="' + lessonHref(y[0]) + '">✍️ <bdi lang="de">' + esc(y[1]) + "</bdi></a>"; }).join("") + '<a class="btn" href="' + MAINO + '/app/#learn">' + esc({ en: "Back to my course", ar: "العودة إلى مسار التعلّم", de: "Zurück zu meinem Kurs" }[lang] || "Back to my course") + (lang === "ar" ? " ←" : " →") + "</a></div>";
         body.appendChild(af);
       }
       // audit #16: a question about this chapter goes straight to the trainer chat on the platform, chapter already named

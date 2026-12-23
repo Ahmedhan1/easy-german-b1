@@ -16,7 +16,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PUB = os.path.join(ROOT, "public")
 OUT = os.path.join(PUB, "learn", "lv")
 LEVELS = ["A1", "A2", "B1", "B2", "C1"]
-OTHER = ["paid/hire.json", "teaser/hire.json", "paid/kids.json", "teaser/kids.json", *(f"paid/kids-{a}{b}.pdf" for a in ("a1", "a2") for b in ("", "-en", "-de")), "C1/book-c1-1.pdf", "C1/book-c1-2.pdf"]   # written by tools/hire_build.py
+OTHER = ["paid/hire.json", "teaser/hire.json", "paid/kids.json", "teaser/kids.json", *(f"paid/kids-{a}{b}.pdf" for a in ("a1", "a2") for b in ("", "-en", "-de")), "C1/book.json", "C1/book-c1-1.pdf", "C1/book-c1-2.pdf"]   # written by tools/hire_build.py
 NAMES = ["grammar", "reading", "listening", "writing", "speaking", "fun", "exams"]
 TRIAL = json.load(open(os.path.join(ROOT, "content", "learn", "trial.json"), encoding="utf-8"))
 

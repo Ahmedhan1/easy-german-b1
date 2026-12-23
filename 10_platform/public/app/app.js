@@ -146,6 +146,8 @@
   const DH = window.DDHire({ V, lang, esc, icon, top: (t, x = "") => `<div class="topline"><h2>${t}</h2>${x}</div>`, kit: DL.kit, ent: ME.ent });
   DL.labels.hire = DH.label; DL.labels.hireX = DH.labelX;
   const DK = window.DDKids({ V, lang, esc, icon, post, name: ME.user.name, top: (t, x = "") => `<div class="topline"><h2>${t}</h2>${x}</div>`, kit: DL.kit, ent: ME.ent });
+  const DC = window.DDC1Book({ V, lang, esc, icon, uid: ME.user.id, top: (t, x = "") => `<div class="topline"><h2>${t}</h2>${x}</div>`, kit: DL.kit, ent: ME.ent });
+  DDMyBooks.extra = () => { const it = DC.item(); return it ? [it] : []; };
   DL.labels.kids = DK.label; DL.labels.kidsX = DK.labelX;
   const FAMILY = ME.family || {}, CHILD = FAMILY.kind === "child", KIDS_OF = FAMILY.children || [];   // an account a parent made for a child; the children of a parent
   const KID = !ENT.all && (active ? /^kids(_|$)/i.test(ENT.pkg || "") : CHILD);   // a child's account: the kids course, the trainer and the account only
@@ -203,7 +205,7 @@
   const booksTo = (to) => "/api/me/books?to=" + encodeURIComponent(to);
   const lvNow = () => String(ME.level || (ENT.levels || [])[0] || "A1").slice(0, 2).toUpperCase();
   // the student's interactive book, first on Home (mybooks.js hero)
-  const bookHero = async () => { const box = $("#bookHero"); if (!box) return; const r = active ? await api("/api/me/continue").catch(() => ({})) : {};
+  const bookHero = async () => { const box = $("#bookHero"); if (!box) return; const r = active ? (await Promise.all([api("/api/me/continue").catch(() => ({})), DL.kit.ready]))[0] : {};
     const h = await DDMyBooks.hero({ esc, icon, lang, lv: active ? lvNow() : "A1", items: (r && r.items) || [], trial: !active, strip: active }).catch(() => ""); if (box.isConnected) { box.innerHTML = h; box.removeAttribute("aria-busy"); box.style.minHeight = ""; } return r; };
   const contCard = async (lv, r0) => {
     const box = document.createElement("div"); box.className = "grid g2"; box.style.marginTop = "14px"; box.id = "contBox";
@@ -590,6 +592,7 @@
   views.interview = (id) => DI.views.interview(id);
   views.hire = (id, step) => DH.view(id, step);
   views.kids = (id, step) => DK.view(id, step);
+  views.book = (n, pg) => DC.view(n, pg);
   views.mybooks = () => DDMyBooks.view(V, { api, esc, icon, lang, top, level: lvNow() });
   if (KID) views.home = () => DK.view();
   if (FAMILY.kind === "parent" || KIDS_OF.length) { const a = document.createElement("a"); a.className = "arcl"; a.href = "/parent/"; a.textContent = { ar: "👪 متابعة أطفالي", en: "👪 My children", de: "👪 Meine Kinder" }[lang]; ($("#nav .navtabs") || $("#nav")).append(a); }
@@ -781,7 +784,7 @@
   const menu = (o) => { $("#nav").classList.toggle("mopen", o); const m = $("#bnav [data-menu]"); if (m) m.setAttribute("aria-expanded", String(o)); if (o) { const f = $("#navSheet .mx"); if (f) f.focus(); } };
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && $("#nav").classList.contains("mopen")) { menu(false); const m = $("#bnav [data-menu]"); if (m) m.focus(); } });
   // the highlighted destination: side menu / sheet item, and the bottom bar (Menu is lit for anything inside the sheet)
-  const navOn = (v) => { $$("#nav button[data-v]").forEach((b) => b.classList.toggle("on", b.dataset.v === v)); const inBar = BK.includes(v);
+  const navOn = (v) => { if (v === "book") v = "mybooks"; $$("#nav button[data-v]").forEach((b) => b.classList.toggle("on", b.dataset.v === v)); const inBar = BK.includes(v);
     $$("#bnav [data-bv]").forEach((b) => { b.classList.toggle("on", b.dataset.bv === v); if (b.dataset.bv === v) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
     const m = $("#bnav [data-menu]"); if (m) m.classList.toggle("on", !inBar); menu(false); };
   $("#nav").onclick = (e) => { if (e.target.closest("[data-mclose]")) return menu(false); if (e.target.closest("[data-menu]")) return menu(!$("#nav").classList.contains("mopen")); if (e.target.closest("[data-logout]")) { const lo = $("#logout"); if (lo) lo.click(); return; } const bv = e.target.closest("button[data-bv]"); if (bv) return go(bv.dataset.bv); const l = e.target.closest("button[data-l]"); if (l) { if (l.dataset.l !== lang) { fetch("/api/me/profile", { method: "POST", keepalive: true, headers: { "Content-Type": "application/json" }, body: JSON.stringify({ lang: l.dataset.l }) }).catch(() => {}); I18N.set(l.dataset.l); } return; } const b = e.target.closest("button[data-v]"); if (b) go(b.dataset.v); };
@@ -829,7 +832,7 @@
     if (location.hash === "#back") { try { const x = JSON.parse(localStorage.getItem("dd_last") || "null"); was = x && Date.now() - x.at < 432e5 && x.v !== "profile" ? x : null; } catch { was = null; } history.replaceState(was ? { v: was.v, lv: was.lv, id: was.id, p: was.p } : null, "", "#" + (was ? was.v : "home")); }
     if (was && was.v && was.p && location.hash === "#" + was.v && views[was.v] && tabs.some((t) => t[0] === was.v && !t[2])) { if (was.lv != null || was.id != null) lgo(was.v, was.lv, was.id, false); else go(was.v, false); return hold(was.p); }
     let [start, dl, di] = location.hash.slice(1).split("/").map((x) => { try { return decodeURIComponent(x); } catch { return x; } });
-    const has = tabs.some((t) => t[0] === start && !t[2]) || (start === "dict" && canLearn && !KID), one = ["kids", "hire", "interview", "beruf"].includes(start);
+    const has = tabs.some((t) => t[0] === start && !t[2]) || (["dict", "book"].includes(start) && canLearn && !KID), one = ["kids", "hire", "interview", "beruf", "book"].includes(start);
     if (!views[start] || !has) return go(views[start] && tabs.some((t) => t[0] === start) ? start : "home", false);
     if (!dl || !/^[\w:.-]+$/.test(dl) || (di && !/^[\w:.-]+$/.test(di))) return go(start, false);
     if (one) return lgo(start, dl, di || null, false);

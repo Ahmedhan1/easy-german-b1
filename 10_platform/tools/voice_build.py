@@ -146,7 +146,11 @@ def items():
             for x in u["s"]: add("G", x[0])
             for x in u.get("r") or []: add("W", x)   # riddles
             if u.get("rh"): add("G", " ".join(u["rh"]))
+            for x in (u.get("more") or {}).get("e") or []: add("W", x[0])   # the second story
             for who, txt, *_ in u["d"]: add(KID[who], txt)
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import c1_ebook   # the interactive C1 book
+    for x in c1_ebook.spoken(): add("N", x)
     X = os.path.join(SRC, "voice_extra.txt")   # single phrases the app reads that are not in the files above (found by the click-every-speaker audit)
     if os.path.exists(X):
         for line in open(X, encoding="utf-8"):

@@ -13,5 +13,8 @@ for (const [lv, bands] of Object.entries(LV)) {
     out.b[n] = [w.BOOK.book.code, w.BOOK.book.subtitle];
     out.ch[n] = w.BOOK.chapters.map((c) => { const g = [...new Set((c.grammar || []).map((x) => (rules.find((r) => r.rx.test(x.title_de)) || {}).id).filter((x) => T.includes(x)))]; for (const x of g) (out.gram[x] = out.gram[x] || []).push([n, c.kap]); return g.length ? [c.title_de, g] : [c.title_de]; }); }
 }
+// the interactive C1 book lives in the app (tools/c1_ebook.py): one book, 16 chapters, one grammar lesson each
+const C1 = JSON.parse(fs.readFileSync(path.join(__dirname, '../public/learn/lv/C1/book.json'))).ch;
+out.lv.C1 = ['C1']; out.b.C1 = ['C1', 'Interaktives C1-Buch']; out.ch.C1 = C1.map((c, i) => { (out.gram[c.g.id] = out.gram[c.g.id] || []).push(['C1', i + 1]); return [c.t, [c.g.id]]; });
 fs.writeFileSync(path.join(__dirname, '../public/app/bookmap.json'), JSON.stringify(out));
-const tot = Object.values(out.ch).flat(); console.log(tot.length, 'chapters,', tot.filter((c) => c[1]).length, 'with a lesson; lessons without a chapter:', T.filter((t) => !out.gram[t] && !t.startsWith('c1')).join(' '));
+const tot = Object.values(out.ch).flat(); console.log(tot.length, 'chapters,', tot.filter((c) => c[1]).length, 'with a lesson; lessons without a chapter:', T.filter((t) => !out.gram[t]).join(' '));

@@ -1733,7 +1733,7 @@ let workReady = false;
 /** @param {D1Database} DB */
 async function workTable(DB) { if (workReady) return;
   await DB.batch([DB.prepare("CREATE TABLE IF NOT EXISTS student_work (id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER NOT NULL, at TEXT NOT NULL, k TEXT NOT NULL, lv TEXT, item TEXT, score INTEGER, data TEXT NOT NULL)"), DB.prepare("CREATE INDEX IF NOT EXISTS student_work_user ON student_work(user_id, at)")]); workReady = true; }
-const WORK_K = ["gram", "voc", "read", "hear", "fun", "test", "mock", "write", "speak", "dict", "beruf", "interview", "kids", "hire"];
+const WORK_K = ["gram", "voc", "read", "hear", "fun", "test", "mock", "write", "speak", "dict", "beruf", "interview", "kids", "hire", "book"];
 /** @param {D1Database} DB @param {any} u @param {string} k @param {string} lv @param {string} item @param {number|null} score @param {any} data */
 async function saveWork(DB, u, k, lv, item, score, data) {
   if (!u || u.role !== "student" || !WORK_K.includes(k)) return;
@@ -1749,7 +1749,7 @@ const workRows = (v) => (Array.isArray(v) ? v : []).slice(0, 80).map((/** @type 
 function learnDiff(before, after) {
   let o = /** @type {Record<string, any>} */ ({}); try { o = JSON.parse(before) || {}; } catch {}
   const out = /** @type {any[][]} */ ([]);
-  for (const k of ["gram", "voc", "read", "dict", "hear", "speak", "write", "fun", "test", "mock", "beruf", "hire", "kids"]) {
+  for (const k of ["gram", "voc", "read", "dict", "hear", "speak", "write", "fun", "test", "mock", "beruf", "hire", "kids", "book"]) {
     const a = after[k], b = o[k] && typeof o[k] === "object" ? o[k] : {}; if (!a || typeof a !== "object") continue;
     for (const id of Object.keys(a)) { if (out.length >= 25) return out; if (JSON.stringify(a[id]) === JSON.stringify(b[id])) continue;
       out.push([k, String(id).slice(0, 60), typeof a[id] === "number" && a[id] > 1 ? Math.min(100, Math.round(a[id])) : null]); }
@@ -1781,7 +1781,10 @@ async function studentFile(env, u) {
       ex: Object.entries(d.ex || {}).map(([k, v]) => [k, (/** @type {any} */ (v)).got, (/** @type {any} */ (v)).max, (/** @type {any} */ (v)).at]).slice(0, 600), kbDone: Object.keys(kb.d || {}).filter((k) => kb.d[k]).length, ans: ans.slice(0, 400) }); }
   const F = await courseFiles(env), T = /** @type {Record<string, string>} */ ({});   // the names of the lessons instead of their ids
   for (const l of [(F.grammar || {}).topics, (F.reading || {}).texts, (F.listening || {}).items, (F.fun || {}).items, (F.speaking || {}).units, (F.writing || {}).tasks, ...Object.values((F.exams || {}).tests || {})]) for (const x of l || []) T[x.id] = str(x.title || (typeof x.t === "string" ? x.t : "") || x.de, 90);
-  for (const w of work) { const m = /^([ABC][12])#(\d)$/.exec(w.item || ""); w.t = m ? `Probeprüfung ${m[1]} · ${m[2]}` : T[w.item] || w.item; }
+  const CB = Object.entries(L.book && typeof L.book === "object" ? L.book : {}).filter(([k, v]) => /^\d+$/.test(k) && v && v.st), PG1 = /** @type {Record<string, string>} */ ({ start: "Start", text: "Lesen und Hören", words: "Wörter", gram: "Grammatik", ex: "Übungen", speak: "Sprechen und Schreiben", memo: "Meine Meinung", write: "Schreibaufgabe" });
+  if (CB.length) books.unshift({ band: "C1", code: "C1", title: "Interaktives C1-Buch", level: "C1", ch: 16, updated: Math.max(...CB.map(([, v]) => Number(v.at) || 0)) || Date.now(), opened: Object.fromEntries(CB.map(([k]) => [k, 1])), done: Object.fromEntries(CB.filter(([, v]) => v.done).map(([k, v]) => [k, v.done])), ex: CB.flatMap(([k, v]) => Object.entries(v.st).map(([p, n]) => [k + ":" + (PG1[p] || p), n, 100, 0])), kbDone: 0, ans: [] });
+  for (const w of work) { const c = w.k === "book" ? /^(\d+)-(\w+)$/.exec(w.item || "") : null, kd = w.k === "kids" ? String(w.item || "").replace(/-read$/, "") : ""; if (c) { w.t = `C1 · Kapitel ${c[1]} · ${PG1[c[2]] || c[2]}`; continue; } if (KUNIT[kd]) { w.t = KUNIT[kd] + (kd === w.item ? "" : " · 2"); continue; }
+    const m = /^([ABC][12])#(\d)$/.exec(w.item || ""); w.t = m ? `Probeprüfung ${m[1]} · ${m[2]}` : T[w.item] || w.item; }
   return { user: { id: u.id, name: u.name }, books, work, subs: subs.map((x) => ({ ...x, ai: x.ai ? J(x.ai) : null })), exams: ex.map((x) => ({ ...x, detail: J(x.detail) })), reading: rd, words: { bank, saved: (vc[0] || {}).n || 0, known: (vc[0] || {}).k || 0, course: Object.keys(L.words || {}).length } };
 }
 // one student's days: every try, saved change, homework, session, exam and message, newest first
@@ -3117,7 +3120,7 @@ async function studentApi(req, env, p, ctx) {
   if (p === "/api/me/learn" && Mth === "POST") {
     let d; try { d = (await body(req, 120000)).data; } catch { return json({ ok: false, error: "too large" }, 413); }
     if (!d || typeof d !== "object" || Array.isArray(d)) return json({ ok: false }, 400);
-    const keep = {}; for (const k of ["read", "test", "write", "fun", "words", "days", "srs", "dict", "speak", "hear", "beruf", "goal", "gram", "voc", "mock", "hire", "kids", "bm"]) if (d[k] != null) keep[k] = d[k];
+    const keep = {}; for (const k of ["read", "test", "write", "fun", "words", "days", "srs", "dict", "speak", "hear", "beruf", "goal", "gram", "voc", "mock", "hire", "kids", "bm", "book"]) if (d[k] != null) keep[k] = d[k];
     const txt = JSON.stringify(keep); if (txt.length > 100000) return json({ ok: false, error: "too large" }, 413);
     await learnTable(DB); await activityTable(DB);
     const t = Date.now(), old = /** @type {any} */ (await DB.prepare("SELECT data FROM learn_progress WHERE user_id = ?1").bind(u.id).first()), ch = old && u.role === "student" ? learnDiff(old.data, keep) : [];

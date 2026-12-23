@@ -24,7 +24,7 @@ let pass = 0, fail = 0; const ok = (n, c, x = '') => { c ? pass++ : fail++; cons
     ok('link #' + h, g.h === '#' + h.split('/')[0] && g.n > 60 && (!deep || g.back || /mock/.test(h)) && (!rx || rx.test(g.t)), g.h + ' ' + g.t.slice(0, 50) + (process.env.DBG ? ' ' + (await p.locator('#view').innerText()).slice(0, 300).replace(/\s+/g, ' ') : '')); }
   await p.goto('about:blank'); await p.goto('/app/#nope/x/<img>'); await p.waitForSelector('#view h2'); ok('unknown link goes home', (await p.evaluate(() => location.hash)) === '#home');
   await p.goto('about:blank'); await p.goto('/app/#mybooks'); await p.waitForSelector('.mb'); ok('shelf: 5 A1 + 2 C1 books', (await p.locator('.mb').count()) >= 7, String(await p.locator('.mb').count()));
-  await p.click('[data-mbf="C1"]'); ok('level filter', (await p.locator('.mb:visible').count()) === 2); await p.click('[data-mbf=""]');
+  await p.click('[data-mbf="C1"]'); ok('level filter', (await p.locator('.mb:visible').count()) === 3); await p.click('[data-mbf=""]');
   if (SHOT) await p.screenshot({ path: SHOT + '/mb_app.png' });
   for (const w of [390, 320]) { await p.setViewportSize({ width: w, height: 800 }); await p.waitForTimeout(200); const o = await p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth); ok('no sideways scroll at ' + w, o <= 0, String(o)); if (SHOT && w === 390) await p.screenshot({ path: SHOT + '/mb_app_m.png' }); }
   // activity: saving progress writes the day
@@ -39,7 +39,7 @@ let pass = 0, fail = 0; const ok = (n, c, x = '') => { c ? pass++ : fail++; cons
   if (SHOT) await a.screenshot({ path: SHOT + '/fw_one.png', fullPage: true });
   await a.click('[data-fd="7"]'); await a.waitForFunction(() => /تقرير الأسبوع/.test(document.querySelector('#view').innerText)); ok('week report', true);
   await a.setViewportSize({ width: 390, height: 844 }); await a.waitForTimeout(300); ok('follow-up fits a phone', (await a.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)) <= 0); if (SHOT) await a.screenshot({ path: SHOT + '/fw_m.png' });
-  await a.setViewportSize({ width: 1200, height: 900 }); await a.click('.side [data-v=books]'); await a.waitForSelector('.mb'); ok('admin shelf: 23 + C1 + kids', (await a.locator('.mb').count()) === 27, String(await a.locator('.mb').count())); if (SHOT) await a.screenshot({ path: SHOT + '/ad_books.png' });
+  await a.setViewportSize({ width: 1200, height: 900 }); await a.click('.side [data-v=books]'); await a.waitForSelector('.mb'); ok('admin shelf: 23 + C1 and kids, interactive and PDF', (await a.locator('.mb').count()) === 29, String(await a.locator('.mb').count())); if (SHOT) await a.screenshot({ path: SHOT + '/ad_books.png' });
   // a trainer sees only their own students
   const tm = 'tr' + ts + '@example.com'; const adm = (u, body) => a.evaluate(async ([u, body]) => (await fetch(u, body ? { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) } : {})).json(), [u, body]);
   await adm('/api/admin/trainers', { name: 'Trainer Eins', email: tm, password: 'trainer-pass-1', phone: '01084' + ts.slice(1) }); await adm('/api/admin/trainers', { name: 'Trainer Zwei', email: 'x' + tm, password: 'trainer-pass-2', phone: '01085' + ts.slice(1) });

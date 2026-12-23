@@ -43,6 +43,18 @@ def parse():
         x = X.get(u["id"], {}); r = [y.strip() for y in x.get("C", "").split("|")]; f = [y.strip() for y in x.get("L", "").split("|")]
         if len(r) != 10 or len(f) != 3 or not all(k in x for k in "GMR"): err.append(f"{u['id']}: kids_de.txt incomplete"); continue
         u["r"] = r; u["g"]["de"] = x["G"]; u["m"]["de"] = x["M"]; u["rh"] = [y.strip() for y in x["R"].split(" / ")]; u["fx"] = {"de": f[0], "ar": f[1], "en": f[2]}
+    c = None   # the second story of every unit with its three questions
+    for n, line in enumerate(open(os.path.join(ROOT, "content", "learn", "kids_more.txt"), encoding="utf-8"), 1):
+        line = line.strip()
+        if not line or line[0] == "#": continue
+        if line.startswith("@ "): c = next(u for u in U if u["id"] == line[2:])["more"] = {"t": [], "e": [], "q": []}; continue
+        f = [x.strip() for x in line[2:].split("|")]
+        if len(f) != {"T": 3, "E": 3, "X": 4}.get(line[0]) or not all(f): err.append(f"kids_more.txt line {n}"); continue
+        if line[0] == "T": c["t"] = f
+        else: c["e" if line[0] == "E" else "q"].append(f)
+    for u in U:
+        m = u.get("more") or {}
+        if not m.get("t") or len(m["e"]) != 6 or len(m["q"]) != 3: err.append(f"{u['id']}: second story incomplete")
     for line in open(os.path.join(ROOT, "content", "learn", "kids_videos.txt"), encoding="utf-8"):   # shown with YouTube's own player only
         if line.strip() and line[0] != "#":
             i, v, _ch, t, d, *o = line.rstrip("\n").split(" ¦ "); next(u for u in U if u["id"] == i).setdefault("v", []).append([v, "", t, d, *([1] if o else [])])   # the channel stays in our own list
