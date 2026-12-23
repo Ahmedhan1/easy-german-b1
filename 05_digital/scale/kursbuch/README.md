@@ -59,3 +59,11 @@ The publisher allows these files for owners of the book and not for commercial u
 publisher's permission for the platform (keep it in writing). The MP3s, keys and PDFs never go into git.
 
 The reader is `../reader/kursbuch.js` (`/band<N>/kursbuch`, served by `../src/worker.js`); test: `10_platform/tests/kursbuch.js`.
+
+## Recordings of our own (tracks a book prints but that we have no recording of)
+
+- `voice_tracks.py scripts.json OUT [--only BOOK__track,…] [--part i/n] [--rev]` speaks them with the Supertonic 3 voices (F1–F5, M1–M5; needs `/opt/tts`). `scripts.json` is `{BOOK: {track: [[voice, text], …]}}`; voice `#` is a line to read only, text `~1` a pause of one second. The scripts hold the books' texts or our own ones: paid content, never in git.
+- Result per track: an mp3 and `BOOK__track.json` with the sentences and their seconds (`"p": 1` exact text, `"o": 1` recorded by us). The times come from the recording itself, not from speech recognition.
+- The mp3 goes to R2 `dabei-uploads/book/<BOOK>/<track>.mp3` (binding `AUDIO` of the books Worker, same licence check as the KV recordings; the KV one wins when both exist). The sentences go into `dabei:kb:/band<N>` with `kb_sync.py patch KBIN KBOUT CUES`; the reader names such a track as recorded by dabei Deutsch.
+- Where a track is printed (`audio/lib/<BOOK>.at.tsv`) decides where its play button stands on the page image.
+- Before uploading: let Whisper write the recording down and compare it with the script (under 0.95: listen, then record it again).

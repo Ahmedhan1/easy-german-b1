@@ -1,4 +1,4 @@
-// Kids' course (5–15 years) in the student app, made like the interactive books for adults: a map of 24 units, and every unit is a
+// Kids' course (5–15 years) in the student app, made like the interactive books for adults: a map of 30 units, and every unit is a
 // book with six pages. On every page a video plays inside the lesson (YouTube's player), next to the activities about the same
 // words: picture words and listening, comic story and questions, games, writing, speaking, and all videos of the unit.
 // Look: kids.css. Confetti: vendor/confetti.js (canvas-confetti, ISC licence), loaded at the first success.

@@ -112,6 +112,18 @@ def sentences(t):
     return f
 
 
+LETTER = dict(zip("A B C D E F G H I J K L M N O P Q R S T U V W X Y Z Ä Ö Ü ß".split(),
+                  "Ah Beh Zeh Deh Eeh Eff Geh Hah Ih Jott Kah Ell Emm Enn Oh Peh Kuh Err Ess Teh Uh Vau Weh Ix Ypsilon Zett Äh Öh Üh Eszett".split()))
+SPELL = re.compile(r"\b[A-ZÄÖÜß](?:, [A-ZÄÖÜß]){2,}\b")
+
+
+def speak(tts, text, style, lang, speed):
+    for x in (0, .01, -.01, .02):                        # the model's own rounding can miss by one frame: then a hair faster or slower
+        try: return tts.synthesize(text, style, lang=lang, speed=speed + x, total_steps=STEPS)[0]
+        except ValueError: pass
+    raise SystemExit("cannot speak: " + text)
+
+
 def build(tts, styles, turns, mp3):
     A, C, t, memo = [], [], 0.0, {}
     def quiet(s):
@@ -124,12 +136,12 @@ def build(tts, styles, turns, mp3):
         if v == "#": C.append([round(t, 2), round(t + 1.2, 2), text]); quiet(1.2); continue      # a line to read, not spoken
         if last is not None: quiet(0.55 if v != last else 0.4)
         for i, s in enumerate(sentences(text)):
-            sp = say(s)
+            sp = say(SPELL.sub(lambda m: ", ".join(LETTER[c] for c in m[0].split(", ")), s)); slow = .8 if SPELL.search(s) else 1.0   # spelling: letter by letter
             if not re.search(r"\w", sp): quiet(1.2); continue
             if not re.search(r"[.!?,]$", sp): sp += "."
             lang, vo = v.split(":") if ":" in v else ("de", v)
             if lang != "de": sp = s
-            if (v, sp) not in memo: memo[v, sp] = tts.synthesize(sp, styles[vo], lang=lang, speed=1.0, total_steps=STEPS)[0]
+            if (v, sp) not in memo: memo[v, sp] = speak(tts, sp, styles[vo], lang, slow)
             w = memo[v, sp]                              # a text heard twice (as in the exam) is the same recording
             w = np.asarray(w, np.float32).squeeze(); e = np.abs(w); k = np.where(e > max(0.012, e.max() * 0.02))[0]
             if len(k): w = w[max(0, k[0] - int(.03 * SR)):k[-1] + int(.09 * SR)]

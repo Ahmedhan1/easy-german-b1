@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Kids course: content/learn/kids.txt -> public/learn/lv/paid/kids.json (24 units) and public/learn/lv/teaser/kids.json
+"""Kids course: content/learn/kids.txt -> public/learn/lv/paid/kids.json (30 units) and public/learn/lv/teaser/kids.json
 (titles of all units + the complete first unit as a taster). Pictures: public/learn/img/kids/<unit>.webp (cover) and
 <unit>-<word>.webp are used when they exist; until then every word shows its emoji, so no picture is ever broken.
 Run: python3 tools/kids_build.py   (then tools/voice_build.py for new sentences, tools/stamp_assets.py)"""

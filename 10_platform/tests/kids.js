@@ -1,4 +1,4 @@
-// Kids' course: package kids opens only the kids section (24 units, books), a child account shows only the kids tabs,
+// Kids' course: package kids opens only the kids section (30 units, books), a child account shows only the kids tabs,
 // every step can be played, progress is kept on the server, the parents' link shows the report and can be switched off,
 // and other students get the first unit as a taster. BASE=http://127.0.0.1:8788 node tests/kids.js
 const { chromium } = require('playwright'); const F = require('./fixture');
@@ -23,7 +23,7 @@ const call = async (path, body, cookie) => { const r = await fetch(L + path, { m
   ok('kids account: adult content closed', (await K.st('/learn/lv/A1/reading.json')) === 403 && (await K.st('/learn/lv/paid/hire.json')) === 403);
   await p.goto(L + '/app/'); await p.waitForSelector('.kd-hero', { timeout: 15000 }).catch(() => {});
   ok('kids account starts on the kids map', await p.locator('.kd-hero').count() === 1, (await p.evaluate(() => document.getElementById('view')?.innerText || '')).slice(0, 200));
-  ok('24 units on the map', await p.locator('.kq-u').count() === 24);
+  ok('30 units on the map', await p.locator('.kq-u').count() === 30);
   const tabs = await p.evaluate(() => [...new Set([...document.querySelectorAll('nav [data-tab],aside [data-tab],[data-tab]')].map((x) => x.dataset.tab))]);
   ok('no adult tabs', !tabs.some((t) => /learn|hw|books|games|prep|germany|hire/.test(t)), tabs.join());
   ok('no sideways scroll', (await p.evaluate(() => document.documentElement.scrollWidth - innerWidth)) <= 0);

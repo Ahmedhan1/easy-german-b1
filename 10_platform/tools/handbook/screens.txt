@@ -139,7 +139,7 @@ main .btn.gold, .card .btn.gold, .wrap .btn.gold >> nth=0 :: ابدأ الاخت
 #view .grid.g2 .card >> nth=0 :: اختر نوع المقابلة. :: Choose the interview. :: Gespräch wählen.
 = kids | stu | kids |
 > كورس الأطفال | Kids' course | Kinderkurs
-~ 24 وحدة مع لينا وعمر: صور وأغانٍ وقصص وألعاب، من 5 إلى 15 سنة. | 24 units with Lina and Omar: pictures, songs, stories and games, ages 5 to 15. | 24 Einheiten mit Lina und Omar: Bilder, Lieder, Geschichten und Spiele, 5 bis 15 Jahre.
+~ 30 وحدة مع لينا وعمر: صور وأغانٍ وقصص وألعاب، من 5 إلى 15 سنة. | 30 units with Lina and Omar: pictures, songs, stories and games, ages 5 to 15. | 30 Einheiten mit Lina und Omar: Bilder, Lieder, Geschichten und Spiele, 5 bis 15 Jahre.
 .kq-btn :: ابدأ من حيث توقفت. :: Continue where you stopped. :: Weitermachen.
 .kq-u >> nth=1 :: كل وحدة لها نجوم تجمعها. :: Every unit has stars to collect. :: In jeder Einheit Sterne sammeln.
 = kids1 | stu | kids/k1-hallo |
