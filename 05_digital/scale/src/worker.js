@@ -841,7 +841,9 @@ async function handle(req, env) {
         // course book audio (publisher MP3s): only tracks of this band's Kursbuch, behind the licence
         const kb = await kbBand(env, n);
         if (!kb || !kb.tracks.has(kba[1] + ":" + kba[2])) return new Response("Not found", { status: 404 });
-        const buf = await env.BOOKS.get(`dabei:kbaud:${kba[1]}:${kba[2]}`, { type: "arrayBuffer", cacheTtl: 86400 });
+        // publisher recordings are in the KV; the ones recorded by dabei Deutsch (tracks a book prints without a recording) in R2 (bucket dabei-uploads, book/)
+        let buf = await env.BOOKS.get(`dabei:kbaud:${kba[1]}:${kba[2]}`, { type: "arrayBuffer", cacheTtl: 86400 });
+        if (!buf && env.AUDIO) { const o = await env.AUDIO.get(`book/${kba[1]}/${kba[2]}.mp3`); if (o) buf = await o.arrayBuffer(); }
         if (!buf) return new Response("Not found", { status: 404 });
         const len = buf.byteLength, rg = (req.headers.get("Range") || "").match(/bytes=(\d*)-(\d*)/);
         // KB-02: a replaced recording keeps its track number, so the browser revalidates (no-cache + ETag, 304 when unchanged)

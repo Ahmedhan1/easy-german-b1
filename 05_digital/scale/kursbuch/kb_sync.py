@@ -7,8 +7,8 @@ sentences of the recording with their start and end in seconds.
 
 audio/lib/<BOOK>.at.tsv  (in git, no book content): track, PDF page, x %, y %, place in a printed range ("1.4-6": 0, 1, 2), size of
                          the range. A second line of a track: the book prints it again there. x/y "-" = the page is known, the printed number was not found on it.
-CUES_DIR/<BOOK>__<track>.json  {"c": [[start, end, sentence], …], "p": 1 if the text is the publisher's}  – transcripts of paid
-                         recordings, never in git; they live only in dabei:kb:/band<N> (unit field "cu", "cup")."""
+CUES_DIR/<BOOK>__<track>.json  {"c": [[start, end, sentence], …], "p": 1 if the text is exact (the publisher's, or the script of our recording), "o": 1 = recorded by us with voice_tracks.py}  – transcripts of paid
+                         recordings, never in git; they live only in dabei:kb:/band<N> (unit field "cu", "cup", "own")."""
 import json, os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -44,14 +44,15 @@ def attach_cues(units, book, cues):
     n = 0
     for u in units:
         tr = [t for pg in u["pages"] for t in pg.get("aud", [])] + [e["aud"] for pg in u["pages"] for e in pg.get("els", []) if e.get("aud")] + [a["tr"] for a in u.get("aud", [])]
-        cu, pub = {}, []
+        cu, pub, own = {}, [], []
         for t in dict.fromkeys(tr):
             f = os.path.join(cues, f"{book}__{t}.json")
             if not os.path.exists(f): continue
             j = json.load(open(f, encoding="utf-8"))
             if j["c"]: cu[t] = j["c"]; n += 1
             if j.get("p"): pub.append(t)
-        for k, v in (("cu", cu), ("cup", pub)):
+            if j.get("o"): own.append(t)
+        for k, v in (("cu", cu), ("cup", pub), ("own", own)):
             if v: u[k] = v
             else: u.pop(k, None)
     return n

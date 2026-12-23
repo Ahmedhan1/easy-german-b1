@@ -115,5 +115,17 @@ ok("paid licence: the whole book (13 chapters, no trial mark)", js.includes("GEH
   r = await put({ notes: { 1: "n3" }, kb: { a: { x: "newest" }, d: {}, t: t0 + 4000 } }, t0 + 4000);
   d = await get(); ok("SYNC-03: newer course-book answers replace the stored ones", d && d.kb && d.kb.a.x === "newest");
   delete env.PDB; }
+// recordings of our own (R2, bucket dabei-uploads, book/) behind the same licence check as the publisher's (KV)
+{ store.set("dabei:kb:/band101", JSON.stringify({ units: [{ id: "NWU-A1-001", book: "NWU-A1", pages: [{ n: 1, p: 1, els: [], aud: ["1.02", "1.03", "1.04"] }] }] }));
+  store.set("dabei:kbaud:NWU-A1:1.03", new TextEncoder().encode("publisher").buffer); const asked = [];
+  env.AUDIO = { get: async (k) => { asked.push(k); return k === "book/NWU-A1/1.02.mp3" || k === "book/NWU-A1/1.09.mp3" ? { arrayBuffer: async () => new TextEncoder().encode("own recording").buffer } : null; } };
+  store.set("lic:AUDI-EFGH-JKLM-NPQR", JSON.stringify({ key: "AUDI-EFGH-JKLM-NPQR", name: "Unit", note: "manual", books: [1, 101], maxDevices: 3, active: true, devices: [] }));
+  const lg = await go("http://127.0.0.1:8797/api/activate", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ key: "AUDI-EFGH-JKLM-NPQR", id: "dev9", hw: "h9" }) }), ck = (lg.headers.get("Set-Cookie") || "").split(";")[0];
+  const a = (t, c = ck, x = {}) => go(`http://127.0.0.1:8797/band101/kba/NWU-A1/${t}.mp3`, { headers: { ...(c ? { Cookie: c } : {}), ...x } });
+  let r = await a("1.02"); ok("own recording: from R2 when the KV has none", r.status === 200 && (await r.text()) === "own recording" && /private/.test(r.headers.get("Cache-Control")), String(r.status));
+  r = await a("1.02", ck, { Range: "bytes=4-6" }); ok("own recording: a part of it (seeking)", r.status === 206 && (await r.text()) === "rec", String(r.status));
+  r = await a("1.03"); ok("publisher's recording comes first, R2 not asked", (await r.text()) === "publisher" && !asked.includes("book/NWU-A1/1.03.mp3"));
+  r = await a("1.04"); ok("no recording anywhere: 404", r.status === 404); r = await a("1.09"); ok("a track that is not printed in the book: 404", r.status === 404);
+  const n = asked.length; r = await a("1.02", ""); ok("own recording: closed without a licence", r.status !== 200 || !(await r.text()).includes("own recording"), String(r.status)); ok("own recording: R2 not asked without a licence", asked.length === n); delete env.AUDIO; }
 fs.rmSync(tmp, { recursive: true, force: true });
 console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);

@@ -14,7 +14,7 @@ function tone(sec) {   // mono 8 kHz 16-bit WAV
   const buf = tone(12), svg = '<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="1550"><rect width="1100" height="1550" fill="#eee"/></svg>';
   const cu = [[0.5, 2, 'Guten Tag.'], [2.4, 4, 'Wie heißen Sie?'], [4.5, 7, 'Ich heiße Maria.'], [8, 11, 'Auf Wiedersehen.']];
   const D = { lib: 'a1', units: [
-    { id: 'X-001', book: 'X', bt: 'Testbuch', k: 1, teil: '-', title: 'Start', cu: { '1.01': cu, '1.02': cu }, cup: ['1.02'], pages: [
+    { id: 'X-001', book: 'X', bt: 'Testbuch', k: 1, teil: '-', title: 'Start', cu: { '1.01': cu, '1.02': cu }, cup: ['1.02'], own: ['1.02'], pages: [
       { n: 1, p: 1, els: [], aud: ['1.01', '1.02'], at: { '1.01': [10, 30], '1.02': [10, 31] } }, { n: 2, p: 2, els: [], aud: ['1.04', '1.05'], at: { '1.01': [50, 50], '1.04': [60, 60], '1.05': [60, 60] } }] },
     { id: 'X-002', book: 'X', bt: 'Testbuch', k: 2, teil: '-', title: 'Weiter', pages: [{ n: 3, p: 3, els: [], aud: ['1.03'] }] }] };
   const b = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required', '--mute-audio'] });
@@ -41,7 +41,8 @@ function tone(sec) {   // mono 8 kHz 16-bit WAV
 ok(`${tag}: a printed range is one button`, (await p.$$eval('.kb-pin', (x) => x.filter((e) => /1\.04–1\.05/.test(e.title)).length)) === 1);
     ok(`${tag}: neighbouring buttons do not cover each other`, await p.evaluate(() => { const r = [...document.querySelectorAll('.kb-pin')].slice(0, 2).map((e) => e.getBoundingClientRect()).sort((a, b) => a.top - b.top); return r[1].top >= r[0].bottom - 0.5; }));
     await p.click('.kb-tx summary');
-    ok(`${tag}: recognised text is marked, the publisher's is not`, await p.$$eval('.kb-cue-h', (x) => x[0].textContent.length > x[1].textContent.length + 20));
+    ok(`${tag}: recognised text is marked, the publisher's is not`, await p.$$eval('.kb-cue-h', (x) => /erkannt|آليًا/.test(x[0].textContent) && !/erkannt|آليًا/.test(x[1].textContent)));
+    ok(`${tag}: our own recording is named as such, the publisher's is not`, await p.$$eval('.kb-cue-h', (x) => !/dabei Deutsch/.test(x[0].textContent) && /dabei Deutsch/.test(x[1].textContent)));
     await p.click('.kb-cue >> nth=2'); await p.waitForTimeout(500); let [t, z] = await cur();
     ok(`${tag}: tap a sentence and it plays from its second`, !z && t > 4.4 && t < 6 && (await line()) === 'Ich heiße Maria.', [t, z, await line()]);
     const seen = await p.evaluate(async () => {

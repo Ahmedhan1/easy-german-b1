@@ -15,9 +15,9 @@
    ["ar", { voc: "قائمة الكلمات", art: "تدريب أدوات التعريف", red: "عبارات مهمة", sol: "الحلول", tx: "نص التسجيل", score: "أفضل نتيجة", again: "من جديد", mean: "المعنى الذي كتبته", artq: "der أم die أم das؟", fin: "انتهيت", wr: "اكتب على الصفحة", wrOn: "اضغط على المكان الذي تريد الكتابة فيه في الصفحة", wrDone: "انتهيت من الكتابة", wrN: "إجابة على هذه الصفحة" }],
    ["de", { voc: "Wortliste", art: "Artikeltrainer", red: "Redemittel", sol: "Lösungen", tx: "Transkript", score: "Bestwert", again: "Nochmal", mean: "meine Bedeutung", artq: "der, die oder das?", fin: "Fertig", wr: "Auf die Seite schreiben", wrOn: "Tippen Sie auf die Stelle, an der Sie schreiben möchten", wrDone: "Fertig mit Schreiben", wrN: "Antworten auf dieser Seite" }]
   ].forEach(function (x) { Object.keys(x[1]).forEach(function (k) { if (T[x[0]]) T[x[0]][k] = x[1][k]; }); });
-  [["en", { b5: "Back 5 seconds", rep: "Repeat sentence", play: "Play", pause: "Pause", close: "Close", speed: "Speed", cueh: "Listen first, then read along. Tap a sentence to hear it.", cueauto: "Text written by speech recognition: small mistakes are possible." }],
-   ["ar", { b5: "رجوع 5 ثوانٍ", rep: "تكرار الجملة", play: "تشغيل", pause: "إيقاف", close: "إغلاق", speed: "السرعة", cueh: "استمع أولًا، ثم تابع النص. اضغط على أي جملة لتسمعها.", cueauto: "النص مكتوب آليًا من التسجيل، وقد تجد فيه أخطاء صغيرة." }],
-   ["de", { b5: "5 Sekunden zurück", rep: "Satz wiederholen", play: "Abspielen", pause: "Pause", close: "Schließen", speed: "Tempo", cueh: "Hören Sie zuerst, lesen Sie dann mit. Tippen Sie auf einen Satz, um ihn zu hören.", cueauto: "Text automatisch erkannt: kleine Fehler sind möglich." }]
+  [["en", { b5: "Back 5 seconds", rep: "Repeat sentence", play: "Play", pause: "Pause", close: "Close", speed: "Speed", cueh: "Listen first, then read along. Tap a sentence to hear it.", cueauto: "Text written by speech recognition: small mistakes are possible.", own: "Recorded by dabei Deutsch with AI voices." }],
+   ["ar", { b5: "رجوع 5 ثوانٍ", rep: "تكرار الجملة", play: "تشغيل", pause: "إيقاف", close: "إغلاق", speed: "السرعة", cueh: "استمع أولًا، ثم تابع النص. اضغط على أي جملة لتسمعها.", cueauto: "النص مكتوب آليًا من التسجيل، وقد تجد فيه أخطاء صغيرة.", own: "تسجيل من dabei Deutsch بأصوات الذكاء الاصطناعي." }],
+   ["de", { b5: "5 Sekunden zurück", rep: "Satz wiederholen", play: "Abspielen", pause: "Pause", close: "Schließen", speed: "Tempo", cueh: "Hören Sie zuerst, lesen Sie dann mit. Tippen Sie auf einen Satz, um ihn zu hören.", cueauto: "Text automatisch erkannt: kleine Fehler sind möglich.", own: "Aufnahme von dabei Deutsch mit KI-Stimmen." }]
   ].forEach(function (x) { Object.keys(x[1]).forEach(function (k) { T[x[0]][k] = x[1][k]; }); });
   var t = function (k) { return (T[LG] || T.en)[k] || T.en[k]; };
   var D = null, S = load(), UNIT = null;
@@ -185,7 +185,7 @@
         var r = el("button", "kb-cue"); r.type = "button"; r.appendChild(el("small", "", clock(c[0]))); r.appendChild(el("span", "", c[2]));
         r.onclick = function () { if (String(getSelection() || "").trim()) return; seek(i); }; rows.push(r); body.appendChild(r);
       });
-      var hint = el("p", "kb-cue-h", t("cueh") + (UNIT.cup && UNIT.cup.indexOf(tr) >= 0 ? "" : " " + t("cueauto"))); hint.setAttribute("lang", LG); hint.dir = LG === "ar" ? "rtl" : "ltr";
+      var hint = el("p", "kb-cue-h", t("cueh") + (UNIT.cup && UNIT.cup.indexOf(tr) >= 0 ? "" : " " + t("cueauto")) + (UNIT.own && UNIT.own.indexOf(tr) >= 0 ? " " + t("own") : "")); hint.setAttribute("lang", LG); hint.dir = LG === "ar" ? "rtl" : "ltr";
       d.appendChild(sm); d.appendChild(hint); d.appendChild(rp); d.appendChild(body); w.appendChild(d);
       var seek = function (i) { var go = function () { a.currentTime = Math.max(0, cu[i][0] - 0.05); mark(i); a.play(); }; if (a.readyState >= 1) go(); else { a.addEventListener("loadedmetadata", go, { once: true }); a.load(); } };
       var mark = function (i) {
