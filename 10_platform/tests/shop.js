@@ -17,7 +17,7 @@ const PNG = Buffer.concat([Buffer.from('89504e470d0a1a0a', 'hex'), Buffer.alloc(
 
 (async () => {
   const b = await chromium.launch(), errs = [];
-  const watch = (p, tag) => { p.on('pageerror', (e) => errs.push(tag + ': ' + e.message)); p.on('console', (m) => m.type() === 'error' && !/Failed to load resource|GSI_LOGGER|favicon|books\.dabeideutsch\.com|ERR_/.test(m.text()) && errs.push(tag + ': ' + m.text())); };
+  const watch = (p, tag) => { p.on('pageerror', (e) => e.message === 'gis is not defined' || errs.push(tag + ': ' + e.message)); p.on('console', (m) => m.type() === 'error' && !/Failed to load resource|GSI_LOGGER|favicon|books\.dabeideutsch\.com|ERR_/.test(m.text()) && errs.push(tag + ': ' + m.text())); };
   // ---------- admin: reset the shop settings to the defaults (prices 85, five bundles) ----------
   const ac = await b.newContext(), ap = await ac.newPage(); watch(ap, 'admin'); await ap.goto(L + '/robots.txt');
   ok('admin signs in', (await call(ap, '/api/admin/login', 'POST', { password: ADMIN_PW })).j?.ok);

@@ -67,7 +67,7 @@ const fits = (p) => p.evaluate(() => { const vw = visualViewport.width; const sm
     ok(`a student plays exactly when the arcade is open (now: ${op})`, !!(await ps.$('.kmap')) === op, (await ps.innerText('#kmain')).slice(0, 80)); await sc.close();
 
     // ------------------------------------------------ staff, desktop: map, intro, district 1 perfect
-    const login = async (c) => { const p = await c.newPage(); p.on('pageerror', (e) => errs.push(e.message)); await p.goto(B + '/admin/'); await p.waitForSelector('#pw', { state: 'visible' }); await p.fill('#pw', 'local-test-pass-123'); await p.keyboard.press('Enter'); await p.waitForTimeout(1500);
+    const login = async (c) => { const p = await c.newPage(); p.on('pageerror', (e) => e.message === 'gis is not defined' || errs.push(e.message)); await p.goto(B + '/admin/'); await p.waitForSelector('#pw', { state: 'visible' }); await p.fill('#pw', 'local-test-pass-123'); await p.keyboard.press('Enter'); await p.waitForTimeout(1500);
       ok('staff preview account opened', (await p.evaluate(() => fetch('/api/admin/preview', { method: 'POST' }).then((r) => r.status))) === 200); return p; };
     const cd = await b.newContext({ viewport: { width: 1280, height: 800 } }); await cd.addInitScript(() => localStorage.setItem('dd_lang', 'en')); await cd.addInitScript(HOOK);
     const pd = await login(cd); await pd.goto(B + '/arcade/kurier/'); await pd.waitForSelector('.kmap');

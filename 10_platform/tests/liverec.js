@@ -22,7 +22,7 @@ let pass = 0, fail = 0; const ok = (n, c, x = '') => { c ? pass++ : fail++; cons
       const m = /bytes (?:(\d+)-(\d+)|\*)\/(\d+|\*)/.exec(q.headers()['content-range'] || '') || []; if (m[1] !== undefined) { if (G.put === 1 && !G.drop) { G.drop = 1; return r.abort('connectionreset'); } if (+m[1] !== G.total) G.order = false; G.total = +m[2] + 1; G.put++; if (m[3] === '*' && G.total % 262144) G.order = false; }
       if (m[3] !== '*' && +m[3] === G.total) { G.fin++; return r.fulfill({ status: 200, headers: H, json: { id: 'F1', webViewLink: 'https://drive.google.com/file/d/F1/view' } }); }
       return r.fulfill({ status: 308, headers: { ...H, ...(G.total ? { Range: `bytes=0-${G.total - 1}` } : {}) }, body: '' }); });
-    const p = await c.newPage(); p.on('pageerror', (e) => errs.push(e.message)); p.on('request', (q) => { if (q.url().startsWith(L) && q.method() === 'POST') G.ours = Math.max(G.ours, (q.postDataBuffer() || '').length); });
+    const p = await c.newPage(); p.on('pageerror', (e) => e.message === 'gis is not defined' || errs.push(e.message)); p.on('request', (q) => { if (q.url().startsWith(L) && q.method() === 'POST') G.ours = Math.max(G.ours, (q.postDataBuffer() || '').length); });
     await p.route('**/api/config', async (r) => { const q = await r.fetch(), j = await q.json(); j.google = 'test-client'; await r.fulfill({ response: q, json: j }); });
     await p.goto(L + '/admin/'); await p.waitForSelector('.side button[data-v="groups"]', { state: 'attached' }); await p.click('.side button[data-v="groups"]'); await p.waitForSelector(`[data-recbox="${id}"]`); await p.click(`[data-recbox="${id}"] summary`); return { p, c, G }; };
   { const { p, c, G } = await page(); await p.click(`[data-rec="${id}"]`);

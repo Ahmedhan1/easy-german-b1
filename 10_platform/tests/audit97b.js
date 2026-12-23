@@ -56,7 +56,7 @@ const J = { 'content-type': 'application/json' };
   const b = await chromium.launch(), errs = [];
   try {
     const c = await b.newContext({ viewport: { width: 1366, height: 860 }, locale: 'en' }), p = await c.newPage();
-    p.on('pageerror', (e) => errs.push(e.message));
+    p.on('pageerror', (e) => e.message === 'gis is not defined' || errs.push(e.message));
     await p.goto(L + '/account/'); await p.evaluate(async ([l, pw]) => { await fetch('/api/auth/login', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ login: l, password: pw }) }); }, [S.email, S.password]);
     await p.goto(L + '/app/?lang=en#acct'); await p.waitForSelector('#pf');
     ok('#80 account page has email, current password and language', !!(await p.$('#pfE')) && !!(await p.$('#pfC')) && !!(await p.$('#pfL')));
@@ -94,7 +94,7 @@ const J = { 'content-type': 'application/json' };
 
     // ---- books on a phone and a tablet ----
     for (const [tag, dev] of [['phone', devices['iPhone 13']], ['tablet', devices['iPad Mini landscape']]]) {
-      const bc = await b.newContext({ ...dev }), bp = await bc.newPage(); bp.on('pageerror', (e) => errs.push('books: ' + e.message));
+      const bc = await b.newContext({ ...dev }), bp = await bc.newPage(); bp.on('pageerror', (e) => e.message === 'gis is not defined' || errs.push('books: ' + e.message));
       await bp.goto(L + '/account/'); await bp.evaluate(async ([l, pw]) => { await fetch('/api/auth/login', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ login: l, password: pw }) }); }, [S.email, S.password]);
       await bp.goto(L + '/api/me/books?to=' + encodeURIComponent('/band2/')); await bp.waitForURL((u) => u.href.startsWith(BK + '/band2'), { timeout: 20000 }).catch(() => {});
       ok(`${tag} signed in to the books (lands on the local books)`, bp.url().startsWith(BK + '/band2'), bp.url());

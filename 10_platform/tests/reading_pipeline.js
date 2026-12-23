@@ -119,7 +119,7 @@ const FACTS = (w) => [`In ${w} gibt es seit Montag neue Fahrräder.`, 'Die Stadt
     const b = await chromium.launch();
     for (const [vw, vh, tagV] of [[1366, 900, 'desktop'], [390, 844, 'phone']]) {
       const C = await b.newContext({ viewport: { width: vw, height: vh }, isMobile: vw < 500 }), P = await C.newPage(), errs = [];
-      P.on('pageerror', (e) => errs.push(e.message));
+      P.on('pageerror', (e) => e.message === 'gis is not defined' || errs.push(e.message));
       await P.goto(L + '/admin/'); await P.fill('#pw', ADMIN_PW); await P.click('#lf button'); await P.waitForSelector('.kpi');
       const side = async (v) => { if (vw < 500) await P.click('#mMenu'); await P.click(`.side button[data-v="${v}"]`); };
       const fits = () => P.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1);

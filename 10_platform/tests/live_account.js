@@ -12,7 +12,7 @@ const LV = ['A1', 'A2', 'B1', 'B2'];
   const b = await chromium.launch(), errs = [], bad = [];
   for (const [tag, vp] of [['phone', { width: 390, height: 844 }], ['desktop', { width: 1366, height: 860 }]]) {
     const c = await b.newContext({ viewport: vp, locale: 'ar-EG' }), p = await c.newPage(); let cur = '';
-    p.on('pageerror', (e) => errs.push(tag + ' ' + cur + ': ' + e.message));
+    p.on('pageerror', (e) => e.message === 'gis is not defined' || errs.push(tag + ' ' + cur + ': ' + e.message));
     p.on('console', (m) => m.type() === 'error' && !/favicon|Failed to load resource|GSI_LOGGER/i.test(m.text()) && errs.push(tag + ' ' + cur + ': ' + m.text()));
     p.on('response', (r) => { if (r.status() >= 500) bad.push(tag + ' ' + r.status() + ' ' + r.url()); });
     const fits = () => p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth <= 1);

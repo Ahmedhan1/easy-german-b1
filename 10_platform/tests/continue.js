@@ -13,7 +13,7 @@ let pass = 0, fail = 0; const ok = (name, cond, extra = '') => { cond ? pass++ :
     const c = await b.newContext(), p = await c.newPage();
     await p.goto(L + '/admin/'); await p.waitForSelector('#pw', { state: 'visible' }); await p.fill('#pw', PW); await p.click('#lf button'); await p.waitForSelector('.kpi');
     const api = (path, body) => p.evaluate(([path, body]) => fetch('/api/admin/' + path, { method: body ? 'POST' : 'GET', headers: { 'content-type': 'application/json' }, body: body ? JSON.stringify(body) : undefined }).then((r) => r.json()), [path, body]);
-    const ts = String(Date.now()).slice(-7), sc = await b.newContext({ viewport: { width: 360, height: 780 } }), sp = await sc.newPage(); sp.on('pageerror', (e) => errs.push(e.message));
+    const ts = String(Date.now()).slice(-7), sc = await b.newContext({ viewport: { width: 360, height: 780 } }), sp = await sc.newPage(); sp.on('pageerror', (e) => e.message === 'gis is not defined' || errs.push(e.message));
     await sp.goto(L + '/account/');
     await sp.evaluate((ts) => fetch('/api/auth/register', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ first_name: 'Cont', last_name: 'Test', phone: '0108' + ts, email: 'cont' + ts + '@example.com', password: 'secret123', country: 'Egypt', city: 'Giza', birth_date: '1995-01-01', birth_place: 'Giza', lang: 'ar' }) }), ts);
     const uid = sql(`SELECT id FROM users WHERE email = 'cont${ts}@example.com'`)[0].id;

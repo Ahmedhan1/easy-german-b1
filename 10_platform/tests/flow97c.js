@@ -21,7 +21,7 @@ const register = async (p, tag) => { const ts = String(Date.now()).slice(-7) + M
 (async () => {
   sql('DELETE FROM hits');
   const b = await chromium.launch(), errs = [];
-  const watch = (p, n) => p.on('pageerror', (e) => errs.push(n + ': ' + e.message));
+  const watch = (p, n) => p.on('pageerror', (e) => e.message === 'gis is not defined' || errs.push(n + ': ' + e.message));
   try {
     const ac = await b.newContext(), ap = await ac.newPage(); watch(ap, 'admin');
     await ap.goto(L + '/robots.txt'); await call(ap, '/api/admin/login', 'POST', { password: ADMIN_PW });

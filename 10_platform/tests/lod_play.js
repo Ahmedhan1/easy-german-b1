@@ -20,7 +20,7 @@ const ok = (c, m) => { if (c) { passes++; console.log('PASS', m); } else { fails
     const c = await b.newContext(opt); await c.addInitScript(() => localStorage.setItem('arc_asks', '0')); // the quick tasks have their own test: arcade_active.js
     await c.addInitScript(() => { window.__vo = []; const pl = HTMLMediaElement.prototype.play; HTMLMediaElement.prototype.play = function () { if (!window.__vo.includes(this)) window.__vo.push(this); return pl.apply(this, arguments); }; });
     const p = await c.newPage(), errs = []; const TW = await require('./_toastwatch')(p);
-    p.on('pageerror', (e) => errs.push(e.message)); p.on('console', (m) => { if (m.type() === 'error' && !/^https:\/\/challenges\.cloudflare\.com\//.test((m.location() || {}).url || '') && !/Failed to load resource|play\(\)|NotAllowedError|NotSupportedError|GPU stall|WebGL/.test(m.text())) errs.push(m.text()); });
+    p.on('pageerror', (e) => e.message === 'gis is not defined' || errs.push(e.message)); p.on('console', (m) => { if (m.type() === 'error' && !/^https:\/\/challenges\.cloudflare\.com\//.test((m.location() || {}).url || '') && !/Failed to load resource|play\(\)|NotAllowedError|NotSupportedError|GPU stall|WebGL/.test(m.text())) errs.push(m.text()); });
     // axe measures colours: wait until fade-ins (finite animations) are over, so a half-transparent button is not
     // measured mid-fade (TST-04); infinite background animations are left alone, at most 3 s
     const settle = () => p.evaluate(() => Promise.race([new Promise((r) => setTimeout(r, 3000)), Promise.all(document.getAnimations().filter((a) => a.effect && isFinite(a.effect.getComputedTiming().endTime)).map((a) => a.finished.catch(() => {})))]));

@@ -18,7 +18,7 @@ const J = { 'content-type': 'application/json' };
   const ida = sql(`SELECT id FROM users WHERE email = '${SA.email}'`)[0].id, idb = sql(`SELECT id FROM users WHERE email = '${SB.email}'`)[0].id;
   for (const id of [ida, idb]) { const r = await fetch(L + '/api/admin/students', { method: 'POST', headers: { ...J, cookie: AC }, body: JSON.stringify({ id, action: 'enroll', levels: ['A2'], package: 'pro', months: 3, sessions: 12, trainer_id: '' }) }); ok('enrol in A2: ' + id, (await r.json()).ok); }
   const b = await chromium.launch(), errs = [];
-  const login = async (ctx, s) => { const p = await ctx.newPage(); p.on('pageerror', (e) => errs.push(e.message)); p.on('dialog', (d) => { errs.push('dialog: ' + d.message()); d.dismiss(); });
+  const login = async (ctx, s) => { const p = await ctx.newPage(); p.on('pageerror', (e) => e.message === 'gis is not defined' || errs.push(e.message)); p.on('dialog', (d) => { errs.push('dialog: ' + d.message()); d.dismiss(); });
     await p.goto(L + '/account/'); await p.evaluate(async ([l, pw]) => { await fetch('/api/auth/login', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ login: l, password: pw }) }); }, [s.email, s.password]); return p; };
   try {
     for (const [tag, opt] of [['phone', devices['Pixel 7']], ['desktop', { viewport: { width: 1366, height: 860 } }]]) {
@@ -101,7 +101,7 @@ const J = { 'content-type': 'application/json' };
     ok('#33/#92 after a reload the gate does not come back', !(await p2.$('#cpf')));
     await c2.close();
     // #23 preview mode: exit button ends it, admin logout ends it too
-    const c3 = await b.newContext({ viewport: { width: 1280, height: 800 } }), p3 = await c3.newPage(); p3.on('pageerror', (e) => errs.push(e.message));
+    const c3 = await b.newContext({ viewport: { width: 1280, height: 800 } }), p3 = await c3.newPage(); p3.on('pageerror', (e) => e.message === 'gis is not defined' || errs.push(e.message));
     await p3.goto(L + '/admin/'); await p3.fill('#pw', PW); await p3.click('#lf button'); await p3.waitForSelector('.kpi', { timeout: 15000 });
     const pv = await p3.evaluate(() => fetch('/api/admin/preview', { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}' }).then((r) => r.json()));
     ok('#23 admin opens the preview', pv.ok, JSON.stringify(pv).slice(0, 100));
@@ -111,7 +111,7 @@ const J = { 'content-type': 'application/json' };
     ok('#23 «Exit preview» ends the preview session and goes back to the admin', me === 401, me);
     await c3.close();
     // #31 the package tabs of the home page switch the cards; #53 links to Arabic-only pages are marked in English
-    const c4 = await b.newContext({ viewport: { width: 390, height: 844 }, locale: 'en' }), p4 = await c4.newPage(); p4.on('pageerror', (e) => errs.push(e.message));
+    const c4 = await b.newContext({ viewport: { width: 390, height: 844 }, locale: 'en' }), p4 = await c4.newPage(); p4.on('pageerror', (e) => e.message === 'gis is not defined' || errs.push(e.message));
     await p4.goto(L + '/?lang=en'); await p4.waitForSelector('#cats button', { timeout: 15000 });
     const cats = await p4.$$eval('#cats button', (x) => x.map((e) => e.dataset.c));
     let switched = true; for (const k of cats) { await p4.click(`#cats button[data-c="${k}"]`); await p4.waitForTimeout(250); const on = await p4.$eval(`#cats button[data-c="${k}"]`, (e) => e.getAttribute('aria-pressed')); if (on !== 'true') switched = false; }

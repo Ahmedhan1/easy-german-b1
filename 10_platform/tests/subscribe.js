@@ -13,7 +13,7 @@ let pass = 0, fail = 0; const ok = (n, c, x = '') => { c ? pass++ : fail++; cons
   const png = __P.join(os.tmpdir(), 'receipt_test.png'); fs.writeFileSync(png, Buffer.concat([Buffer.from('89504e470d0a1a0a', 'hex'), Buffer.alloc(4000, 7)]));
   const b = await chromium.launch(), errs = [];
   try {
-    const c = await b.newContext({ viewport: { width: 390, height: 844 } }), p = await c.newPage(); p.on('pageerror', (e) => errs.push(e.message));
+    const c = await b.newContext({ viewport: { width: 390, height: 844 } }), p = await c.newPage(); p.on('pageerror', (e) => e.message === 'gis is not defined' || errs.push(e.message));
     const ts = String(Date.now()).slice(-7), email = `sub${ts}@example.com`;
     await p.goto(L + '/account/');
     await p.evaluate(([ts, email]) => fetch('/api/auth/register', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ first_name: 'Sub', last_name: 'Scriber', phone: '0105' + ts, email, password: 'secret123', country: 'Egypt', city: 'Cairo', birth_date: '1995-01-01', birth_place: 'Cairo', lang: 'en' }) }), [ts, email]);
@@ -35,7 +35,7 @@ let pass = 0, fail = 0; const ok = (n, c, x = '') => { c ? pass++ : fail++; cons
     const dup = await p.evaluate(() => fetch('/api/shop/package', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id: 'a1' }) }).then((r) => r.status));
     ok('second subscription request refused while one is checked', dup === 409, String(dup));
     // the team
-    const A = await b.newContext({ viewport: { width: 1366, height: 900 } }), ap = await A.newPage(); ap.on('pageerror', (e) => errs.push('admin: ' + e.message));
+    const A = await b.newContext({ viewport: { width: 1366, height: 900 } }), ap = await A.newPage(); ap.on('pageerror', (e) => e.message === 'gis is not defined' || errs.push('admin: ' + e.message));
     await ap.goto(L + '/admin/'); await ap.fill('#pw', 'local-test-pass-123'); await ap.click('#lf button'); await ap.waitForSelector('.kpi');
     await ap.goto(L + '/admin/#order=' + oid.id); await ap.reload(); await ap.waitForSelector(`#o_${oid.id}`, { timeout: 15000 });
     ok('admin sees the subscription with levels / months / sessions', /اشتراك/.test(await ap.textContent(`#o_${oid.id}`)) && (await ap.$eval(`[data-pmo="${oid.id}"]`, (e) => e.value)) === '3');

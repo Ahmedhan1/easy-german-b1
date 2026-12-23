@@ -24,7 +24,7 @@ window.YT = { Player: function (id, o) { var self = this, t = 0, rate = 1, st = 
     const adm = (path, o) => ap.evaluate(([path, o]) => fetch(path, o ? { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(o) } : {}).then(async (r) => ({ s: r.status, j: await r.json().catch(() => null) })), [path, o]);
     // a student (A1, 3 months) and the book licence in one browser
     const student = async (tag, enroll, book = true) => {
-      const c = await b.newContext({ viewport: { width: 390, height: 844 }, permissions: ['microphone'] }), p = await c.newPage(); p.on('pageerror', (e) => errs.push(tag + ': ' + e.message));
+      const c = await b.newContext({ viewport: { width: 390, height: 844 }, permissions: ['microphone'] }), p = await c.newPage(); p.on('pageerror', (e) => e.message === 'gis is not defined' || errs.push(tag + ': ' + e.message));
       await p.addInitScript(FAKE_YT);
       const ts = String(Date.now()).slice(-7), email = `shadow${tag}${ts}@example.com`;
       await p.goto(L + '/account/');

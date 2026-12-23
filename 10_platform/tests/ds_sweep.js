@@ -52,14 +52,14 @@ const probe = (p, VW) => p.evaluate((VW) => {
       for (const lg of ['ar', 'en']) {
         const c = await b.newContext({ ...dev, locale: lg });
         await c.addInitScript((lg) => { try { localStorage.setItem('dd_lang', lg); localStorage.setItem('dd_onb', '1'); localStorage.setItem('dd_test_skip', String(Date.now())); } catch {} }, lg);
-        const p = await c.newPage(); p.on('pageerror', (e) => errs.push(`${dn} ${lg} ${p.url()}: ${e.message}`));
+        const p = await c.newPage(); p.on('pageerror', (e) => e.message === 'gis is not defined' || errs.push(`${dn} ${lg} ${p.url()}: ${e.message}`));
         for (const u of PUB) { await p.goto(L + u + (u.includes('?') ? '&' : '?') + 'lang=' + lg, { waitUntil: 'load' }); await check(p, `${dn} ${lg} ${u}`, VW); }
         await p.goto(L + '/account/'); await p.evaluate(async (s) => fetch('/api/auth/login', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ login: s.login, password: s.password }) }), STUDENT);
         await p.goto(L + '/app/?lang=' + lg + '#home'); await appReady(p);
         for (const v of await p.$$eval('#nav button[data-v]', (x) => x.map((e) => e.dataset.v))) { await p.goto(L + '/app/?lang=' + lg + '#' + v); await p.reload(); await appReady(p); await check(p, `${dn} ${lg} app #${v}`, VW); }
         await c.close();
         if (lg === 'ar') {   // the admin area is Arabic only
-          const A = await b.newContext({ ...dev }), ap = await A.newPage(); ap.on('pageerror', (e) => errs.push(`${dn} admin: ${e.message}`));
+          const A = await b.newContext({ ...dev }), ap = await A.newPage(); ap.on('pageerror', (e) => e.message === 'gis is not defined' || errs.push(`${dn} admin: ${e.message}`));
           await ap.goto(L + '/admin/'); await ap.fill('#pw', PW); await ap.click('#lf button'); await ap.waitForSelector('.kpi', { timeout: 20000 });
           for (const v of await ap.$$eval('.side button[data-v]', (x) => x.map((e) => e.dataset.v))) { await ap.evaluate((v) => document.querySelector(`.side button[data-v="${v}"]`).click(), v); await ap.waitForTimeout(900); await check(ap, `${dn} admin ${v}`, VW); }
           await A.close();

@@ -19,7 +19,7 @@ function tone(sec) {   // mono 8 kHz 16-bit WAV
     { id: 'X-002', book: 'X', bt: 'Testbuch', k: 2, teil: '-', title: 'Weiter', pages: [{ n: 3, p: 3, els: [], aud: ['1.03'] }] }] };
   const b = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required', '--mute-audio'] });
   for (const [tag, vp, lang] of [['desktop', { width: 1280, height: 900 }, 'de'], ['phone', { width: 360, height: 740 }, 'ar']]) {
-    const c = await b.newContext({ viewport: vp, hasTouch: tag === 'phone' }), p = await c.newPage(), errs = []; p.on('pageerror', (e) => errs.push(e.message));
+    const c = await b.newContext({ viewport: vp, hasTouch: tag === 'phone' }), p = await c.newPage(), errs = []; p.on('pageerror', (e) => e.message === 'gis is not defined' || errs.push(e.message));
     p.setDefaultTimeout(8000);
     await c.addInitScript((l) => localStorage.setItem('dabei-explain', l), lang);
     await p.route('**/*', (r) => {

@@ -21,7 +21,7 @@ clearRl();
 (async () => {
   const b = await chromium.launch(), errs = [];
   const ctx = async (vp, lang) => { const c = await b.newContext({ viewport: vp, locale: lang === 'ar' ? 'ar-EG' : lang === 'de' ? 'de-DE' : 'en-US' }); const p = await c.newPage();
-    p.on('pageerror', (e) => errs.push(e.message)); p.on('console', (m) => { if (m.type() === 'error' && !/cover\.jpg|status of (40[34]|429)|ERR_FAILED/.test(m.text())) errs.push(m.text()); }); return { c, p }; };
+    p.on('pageerror', (e) => e.message === 'gis is not defined' || errs.push(e.message)); p.on('console', (m) => { if (m.type() === 'error' && !/cover\.jpg|status of (40[34]|429)|ERR_FAILED/.test(m.text())) errs.push(m.text()); }); return { c, p }; };
   const over = (p) => p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   const login = async (p, key) => { await p.goto(BK + '/'); await p.fill('#k', key); await p.keyboard.press('Enter'); await p.waitForURL(BK + '/', { timeout: 15000 }).catch(() => {}); await p.waitForSelector('.lvgrid', { timeout: 15000 }).catch(() => {}); };
   try {

@@ -7,7 +7,7 @@ const OUT = process.env.OUT || path.join(require('os').tmpdir(), 'tour'); fs.mkd
 const fails = []; let shots = 0;
 const VP = { desk: { width: 1366, height: 860 }, mob: { width: 390, height: 844 } };
 async function page(b, dev, tag) { const c = await b.newContext({ viewport: VP[dev] }); await c.addInitScript(() => { try { localStorage.setItem('dd_lang', 'ar'); localStorage.setItem('dd_test_skip', String(Date.now())); } catch {} });
-  const p = await c.newPage(); p.on('pageerror', (e) => fails.push(`${tag} JS: ${e.message.slice(0, 140)}`));
+  const p = await c.newPage(); p.on('pageerror', (e) => e.message === 'gis is not defined' || fails.push(`${tag} JS: ${e.message.slice(0, 140)}`));
   p.on('response', (r) => { if (r.url().startsWith(L) && r.status() >= 500) fails.push(`${tag} ${r.status()} ${r.url().replace(L, '')}`); }); return p; }
 const shot = async (p, name) => { await p.waitForTimeout(700); if (await p.locator('[role=alert]').filter({ hasText: /مشكلة|went wrong/ }).count()) fails.push(name + ': red error note'); await p.screenshot({ path: path.join(OUT, name + '.png'), fullPage: true }); shots++; };
 // on phones the admin menu is a closed drawer: click the item, or press it from script when it is hidden

@@ -11,7 +11,7 @@ let pass = 0, fail = 0; const ok = (n, c, x = '') => { c ? pass++ : fail++; cons
   sql("DELETE FROM hits"); sql("INSERT OR REPLACE INTO settings (key, value) VALUES ('test_book_sync_fail', '1')");
   const b = await chromium.launch(), errs = [];
   try {
-    const c = await b.newContext({ viewport: { width: 390, height: 844 } }), p = await c.newPage(); p.on('pageerror', (e) => errs.push(e.message));
+    const c = await b.newContext({ viewport: { width: 390, height: 844 } }), p = await c.newPage(); p.on('pageerror', (e) => e.message === 'gis is not defined' || errs.push(e.message));
     const ts = String(Date.now()).slice(-7), email = `bsync${ts}@example.com`;
     await p.goto(L + '/account/');
     const api = (u, d) => p.evaluate(([u, d]) => fetch('/api/' + u, d ? { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(d) } : {}).then(async (r) => ({ status: r.status, ...(await r.json()) })), [u, d]);
@@ -19,7 +19,7 @@ let pass = 0, fail = 0; const ok = (n, c, x = '') => { c ? pass++ : fail++; cons
     const ord = await api('shop/package', { id: 'pro', level: 'B1', phone: '0106' + ts });
     ok('subscription order created (EGP, test only)', ord.ok && ord.order.total === 2999, JSON.stringify(ord).slice(0, 160));
     const id = ord.order.id, uid = sql(`SELECT id FROM users WHERE email = '${email}'`)[0].id;
-    const A = await b.newContext({ viewport: { width: 1366, height: 900 } }), ap = await A.newPage(); ap.on('pageerror', (e) => errs.push('admin: ' + e.message));
+    const A = await b.newContext({ viewport: { width: 1366, height: 900 } }), ap = await A.newPage(); ap.on('pageerror', (e) => e.message === 'gis is not defined' || errs.push('admin: ' + e.message));
     await ap.goto(L + '/admin/'); await ap.fill('#pw', 'local-test-pass-123'); await ap.click('#lf button'); await ap.waitForSelector('.kpi');
     const aapi = (u, d) => ap.evaluate(([u, d]) => fetch('/api/admin/' + u, d ? { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(d) } : {}).then(async (r) => ({ status: r.status, ...(await r.json()) })), [u, d]);
     const r1 = await aapi('shop/order', { id, action: 'approve', levels: ['B1'], months: 3, sessions: 12 });

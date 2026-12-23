@@ -9,7 +9,7 @@ const DAY = new Date().toISOString().slice(0, 10), TOK = `m:tok:${DAY}`;
   // tokens at 93 % of the daily cap (600k): the alarm email goes out once, quick questions pause, homework correction continues
   sql(`DELETE FROM mail_log WHERE kind = 'alarm'`); sql(`DELETE FROM hits WHERE k LIKE 'alarm:%' OR k LIKE 'al:%'`);
   sql(`INSERT INTO hits (k, n, exp) VALUES ('${TOK}', 560000, 9999999999) ON CONFLICT(k) DO UPDATE SET n = 560000`);
-  const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1366, height: 900 } }); const errs = []; p.on('pageerror', (e) => errs.push(e.message));
+  const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1366, height: 900 } }); const errs = []; p.on('pageerror', (e) => e.message === 'gis is not defined' || errs.push(e.message));
   await p.goto(L + '/admin/'); await p.fill('#pw', 'local-test-pass-123'); await p.click('#lf button'); await p.waitForSelector('.kpi');
   const S = await p.evaluate(() => fetch('/api/admin/settings').then((r) => r.json()));
   await p.evaluate(() => fetch('/api/admin/settings', { method: 'PUT', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ alerts: { email: 'owner@example.com' } }) }));

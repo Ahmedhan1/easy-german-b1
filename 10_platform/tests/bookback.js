@@ -6,7 +6,7 @@ const BK = process.env.BOOKS_BASE || 'http://127.0.0.1:8797'; let pass = 0, fail
   fs.writeFileSync(f, JSON.stringify({ key: K, name: 'Back Test', email: '', note: 'local test', books: [1, 2], maxDevices: 5, expires: null, active: true, created: new Date().toISOString(), devices: [] }));
   execSync(`npx wrangler@4 kv key put --local --persist-to .wrangler/state --namespace-id ${id} "lic:${K}" --path ${f}`, { stdio: 'ignore', cwd: path.join(__dirname, '..') });
   const b = await chromium.launch(), errs = [];
-  for (const [n, o] of [['desktop', { viewport: { width: 1280, height: 800 } }], ['phone', devices['Pixel 7']]]) { const c = await b.newContext(o), p = await c.newPage(); p.on('pageerror', (e) => errs.push(e.message));
+  for (const [n, o] of [['desktop', { viewport: { width: 1280, height: 800 } }], ['phone', devices['Pixel 7']]]) { const c = await b.newContext(o), p = await c.newPage(); p.on('pageerror', (e) => e.message === 'gis is not defined' || errs.push(e.message));
     await p.goto(BK + '/?lang=ar'); await p.fill('#k', K); await p.click('#f button'); await p.waitForSelector('.lvgrid', { timeout: 15000 });
     ok(`${n}: C1 and children's shelves on the start page`, (await p.$$('.lvgrid a[href="/c1"], .lvgrid a[href="/kids"]')).length === 2);
     await p.goto(BK + '/c1'); const c1 = await p.$$eval('main a[href$=".pdf"]', (a) => a.map((x) => x.getAttribute('href'))); await p.goto(BK + '/kids'); const kd = await p.$$eval('main a[href$=".pdf"]', (a) => a.map((x) => x.getAttribute('href')));

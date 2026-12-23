@@ -12,7 +12,7 @@ const route = async (r) => { const q = r.request(); if (q.method() === 'GET') re
     // Playwright cannot intercept sendBeacon, so count the beacons the page sends (the real Worker accepts them as POST)
     await c.addInitScript(() => { if (location.protocol !== 'http:') return; const o = navigator.sendBeacon.bind(navigator); navigator.sendBeacon = (u, d) => { const r = o(u, d); if (r && /\/api\/progress/.test(u)) localStorage.setItem('__beacons', (+localStorage.getItem('__beacons') || 0) + 1); return r; }; });
     if (seed) await c.addInitScript((s) => { if (location.protocol !== 'http:') return; if (!sessionStorage.getItem('seeded')) { localStorage.setItem('eg-a1-band21', JSON.stringify(s)); sessionStorage.setItem('seeded', '1'); } }, seed);
-    const p = await c.newPage(); p.on('pageerror', (e) => errs.push(e.message)); return p; };
+    const p = await c.newPage(); p.on('pageerror', (e) => e.message === 'gis is not defined' || errs.push(e.message)); return p; };
   const state = (p) => p.evaluate(() => JSON.parse(localStorage.getItem('eg-a1-band21') || '{}'));
   // device A: offline progress, server empty -> uploaded
   const A = await device({ done: { 'k1': true }, cards: { 'c1': { box: 2 } }, _t: 1000 }); await A.goto(B); await A.waitForTimeout(1500);

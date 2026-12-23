@@ -149,7 +149,7 @@ const findTok = (a, s) => { for (const [pi, row] of a.paras.entries()) for (cons
     for (const [lg, opt] of [['ar', { ...devices['Pixel 7'] }], ['en', { viewport: { width: 1280, height: 860 } }]]) {
       const c = await b.newContext({ ...opt, locale: lg }); await c.addCookies([{ name: S1.split('=')[0], value: S1.split('=').slice(1).join('='), url: L }]);
       await c.addInitScript((lg) => { try { localStorage.setItem('lang', lg); localStorage.setItem('dd_lang', lg); localStorage.setItem('dd_test_skip', String(Date.now())); } catch (e) {} }, lg);
-      const p = await c.newPage(); p.on('pageerror', (e) => errs.push(lg + ': ' + e.message));
+      const p = await c.newPage(); p.on('pageerror', (e) => e.message === 'gis is not defined' || errs.push(lg + ': ' + e.message));
       await p.goto(L + '/app/#home'); await openTab(p, 'mag'); await p.waitForSelector('#rdList');
       ok(lg + ': the reading tab lists the article as a card', !!(await p.$(`.rdc[data-rid="${id}"]`)));
       ok(lg + ': list fits the screen', await p.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1));

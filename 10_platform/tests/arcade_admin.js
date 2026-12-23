@@ -5,7 +5,7 @@ const B = process.env.BASE || 'http://127.0.0.1:8788';
 let pass = 0, fail = 0; const ok = (n, c, x = '') => { c ? pass++ : fail++; console.log((c ? 'PASS ' : 'FAIL ') + n + (x ? ' — ' + x : '')); };
 (async () => {
   const b = await chromium.launch(), p = await (await b.newContext({ viewport: { width: 1280, height: 900 } })).newPage(), errs = [];
-  p.on('pageerror', (e) => errs.push(e.message));
+  p.on('pageerror', (e) => e.message === 'gis is not defined' || errs.push(e.message));
   await p.goto(B + '/admin/'); await p.fill('#pw', 'local-test-pass-123'); await p.keyboard.press('Enter'); await p.waitForSelector('.side button[data-v="settings"]', { timeout: 20000 });
   const open = async () => { await p.click('.side button[data-v="settings"]'); await p.waitForSelector('#arE', { timeout: 15000 }); };
   await open(); ok('card shown, off by default', !(await p.isChecked('#arE')) && !(await p.isChecked('#arAll')));

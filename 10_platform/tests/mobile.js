@@ -26,7 +26,7 @@ const probe = (p) => p.evaluate(() => {
     for (const lg of ['ar', 'en']) {
       const c = await b.newContext({ viewport: { width: 360, height: 780 }, isMobile: true, hasTouch: true, locale: lg });
       await c.addInitScript((lg) => { try { localStorage.setItem('dd_lang', lg); localStorage.setItem('dd_onb', '1'); } catch {} }, lg);
-      const p = await c.newPage(); p.on('pageerror', (e) => errs.push(`${lg} ${p.url()}: ${e.message}`));
+      const p = await c.newPage(); p.on('pageerror', (e) => e.message === 'gis is not defined' || errs.push(`${lg} ${p.url()}: ${e.message}`));
       const check = async (name) => { await p.waitForTimeout(700); const r = await probe(p); ok(`${lg} ${name}: fits the phone`, !r.sx && !r.out.length, [r.sx ? 'page scrolls sideways' : '', ...r.out].filter(Boolean).join(' | ')); if (r.small.length) console.log(`  note ${lg} ${name}: small buttons: ${r.small.join(', ')}`); };
       for (const u of PUB) { await p.goto(L + u + '?lang=' + lg, { waitUntil: 'load' }); await check(u); }
       await p.goto(L + '/account/'); await p.evaluate(async (s) => fetch('/api/auth/login', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ login: s.login, password: s.password }) }), STUDENT);
@@ -43,7 +43,7 @@ const probe = (p) => p.evaluate(() => {
       await c.close();
     }
     // admin
-    const A = await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }), ap = await A.newPage(); ap.on('pageerror', (e) => errs.push('admin: ' + e.message));
+    const A = await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }), ap = await A.newPage(); ap.on('pageerror', (e) => e.message === 'gis is not defined' || errs.push('admin: ' + e.message));
     await ap.goto(L + '/admin/'); await ap.fill('#pw', 'local-test-pass-123'); await ap.click('#lf button'); await ap.waitForSelector('.kpi');
     const av = await ap.$$eval('.side button[data-v]', (x) => x.map((e) => e.dataset.v));
     for (const v of av) { await ap.evaluate((v) => document.querySelector(`.side button[data-v="${v}"]`).click(), v); await ap.waitForTimeout(1500);

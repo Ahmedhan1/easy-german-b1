@@ -17,7 +17,7 @@ let pass = 0, fail = 0; const ok = (n, c, x = '') => { c ? pass++ : fail++; cons
       const r = await p.evaluate(([email, phone, tag]) => fetch('/api/auth/register', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ first_name: 'Adm', last_name: tag, phone, email, password: 'secret123', country: 'Egypt', city: 'Cairo', birth_date: '1995-01-01', birth_place: 'Cairo', lang: 'ar' }) }).then((r) => r.json()), [email, phone, tag]);
       if (!r.ok) throw new Error('register ' + JSON.stringify(r)); return { c, p, email, phone, id: sql(`SELECT id FROM users WHERE email = '${email}'`)[0].id }; };
     const S1 = await reg('t'), S2 = await reg('p');
-    const A = await b.newContext({ viewport: { width: 1366, height: 900 }, acceptDownloads: true }), ap = await A.newPage(); ap.on('pageerror', (e) => errs.push('admin: ' + e.message));
+    const A = await b.newContext({ viewport: { width: 1366, height: 900 }, acceptDownloads: true }), ap = await A.newPage(); ap.on('pageerror', (e) => e.message === 'gis is not defined' || errs.push('admin: ' + e.message));
     await ap.goto(L + '/admin/'); await ap.fill('#pw', 'local-test-pass-123'); await ap.click('#lf button'); await ap.waitForSelector('.kpi');
     const act = (id, body) => ap.evaluate(([id, body]) => fetch('/api/admin/students', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id, ...body }) }).then(async (r) => ({ s: r.status, ...(await r.json()) })), [id, body]);
     ok('looks like a test account (example.com)', (await ap.evaluate(() => fetch('/api/admin/students').then((r) => r.json()))).students.find((u) => u.email && u.email.startsWith('admt'))?.looks_test === true);

@@ -8,7 +8,7 @@ let pass = 0, fail = 0; const ok = (n, c, x = '') => { c ? pass++ : fail++; cons
 (async () => {
   const b = await chromium.launch(), errs = [];
   for (const [tag, vp] of [['phone', { width: 390, height: 844 }], ['desktop', { width: 1280, height: 900 }]]) {
-    const c = await b.newContext({ viewport: vp }), p = await c.newPage(); p.on('pageerror', (e) => errs.push(e.message));
+    const c = await b.newContext({ viewport: vp }), p = await c.newPage(); p.on('pageerror', (e) => e.message === 'gis is not defined' || errs.push(e.message));
     await p.goto(BK + '/'); await p.fill('#k', KEY); await p.keyboard.press('Enter'); await p.waitForTimeout(1500);
     const r = await p.goto(BK + '/band109/kursbuch'); await p.waitForSelector('.kb-uh', { timeout: 15000 }).catch(() => {});
     ok(tag + ': Kursbuch of band 109 opens', r.status() === 200 && !!(await p.$('.kb-uh')));

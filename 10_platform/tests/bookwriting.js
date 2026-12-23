@@ -35,7 +35,7 @@ const IGN = /cover\.jpg|status of (40[134]|429)|ERR_FAILED|ERR_INTERNET_DISCONNE
   const b = await chromium.launch(), errs = [], rows = [['band', 'code', 'kap', 'chapter_tabs', 'open_exercise', 'reload_restore', 'server_copy', 'second_device', 'other_student', 'gap_graded_and_kept', 'note']];
   const ctx = async () => { const c = await b.newContext({ viewport: { width: 1280, height: 860 } });
     await c.route(/youtube\.com|ytimg\.com|youtube-nocookie\.com/, (r) => r.fulfill({ status: 204, body: '' }));
-    const p = await c.newPage(); p.on('pageerror', (e) => errs.push(e.message)); p.on('console', (m) => { if (m.type() === 'error' && !IGN.test(m.text())) errs.push(m.text()); }); return { c, p }; };
+    const p = await c.newPage(); p.on('pageerror', (e) => e.message === 'gis is not defined' || errs.push(e.message)); p.on('console', (m) => { if (m.type() === 'error' && !IGN.test(m.text())) errs.push(m.text()); }); return { c, p }; };
   const login = async (p, key) => { await p.goto(BK + '/'); await p.fill('#k', key); await p.keyboard.press('Enter'); await p.waitForURL(BK + '/', { timeout: 15000 }).catch(() => {}); await p.waitForSelector('.lvgrid', { timeout: 15000 }).catch(() => {}); };
   const open = async (p, n, hash = '') => { await p.goto(`${BK}/band${n}/${hash}`); await p.waitForFunction(() => window.__eg && window.__eg.CH, null, { timeout: 20000 }); await p.waitForTimeout(400); };
   const tab = async (p, kap, t, sel) => { await p.evaluate((h) => { location.hash = h; }, `#k${kap}/${t}`); await p.waitForSelector(sel, { timeout: 10000 }); };

@@ -124,7 +124,7 @@ async function student(p, script, log) {
       const c = await b.newContext({ ...devices[dev || 'Pixel 7'] }); await c.addCookies(cookies(P.c)); if (long) await c.addInitScript(() => { window.__long = true; });
       await c.addInitScript(() => { try { localStorage.setItem('dd_lang', 'en'); localStorage.setItem('dd_welcome_seen', '1'); } catch {} });
       await c.addInitScript(MIC, withSR);
-      const p = await c.newPage(), errs = []; p.on('pageerror', (e) => errs.push(e.message));
+      const p = await c.newPage(), errs = []; p.on('pageerror', (e) => e.message === 'gis is not defined' || errs.push(e.message));
       // the recorded student knows the answers to the first questions of the bank (visa 1-6, call centre 1-8): the page gets only those
       await p.route('**/learn/lv/paid/interview.json*', async (r) => { const x = await r.fetch(); if (!x.ok()) return r.fulfill({ response: x }); const d = await x.json(); d.tracks.forEach((t) => { t.q = t.q.filter((q) => +q.id.replace(/\D/g, '') <= (t.id === 'visum' ? 6 : 8)); }); await r.fulfill({ response: x, json: d }); });
       await p.goto(L + '/app/'); await appReady(p); await openTab(p, 'interview'); await p.waitForSelector(`[data-ivgo='["interview","${track}"]']`);

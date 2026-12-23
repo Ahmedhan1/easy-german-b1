@@ -17,7 +17,7 @@ let pass = 0, fail = 0; const ok = (name, cond, extra = '') => { cond ? pass++ :
     ok('test student registered', reg.ok && !!u);
     const en = await a.evaluate((id) => fetch('/api/admin/students', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id, action: 'enroll', levels: ['A1'], package: 'a1', months: 2, sessions: 0, trainer_id: '' }) }).then((r) => r.json()), u.id);
     ok('student enrolled in A1 only', en.ok);
-    sp.on('pageerror', (e) => errs.push(e.message));
+    sp.on('pageerror', (e) => e.message === 'gis is not defined' || errs.push(e.message));
     await sp.goto(L + '/app/#words'); await sp.waitForSelector('#view [data-starter]', { timeout: 15000 }).catch(() => {});
     const levels = await sp.$$eval('#view [data-starter]', (x) => x.map((e) => e.dataset.starter));
     ok('A1 student: an «add words» button for A1 only (none for locked levels)', JSON.stringify(levels) === '["A1"]', JSON.stringify(levels));

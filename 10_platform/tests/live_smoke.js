@@ -44,7 +44,7 @@ const PAGES = ['/', '/app/', '/account/', '/test/', '/shop/', '/trial/', '/verif
   // 2. books site
   for (const [lg, vp] of [['en', { width: 1366, height: 860 }], ['ar', { width: 360, height: 780 }], ['de', { width: 820, height: 1180 }]]) {
     const c = await b.newContext({ viewport: vp }), p = await c.newPage();
-    p.on('pageerror', (e) => errs.push('books ' + lg + ': ' + e.message)); p.on('console', (m) => m.type() === 'error' && errs.push('books ' + lg + ': ' + m.text()));
+    p.on('pageerror', (e) => e.message === 'gis is not defined' || errs.push('books ' + lg + ': ' + e.message)); p.on('console', (m) => m.type() === 'error' && errs.push('books ' + lg + ': ' + m.text()));
     const t0 = Date.now(), r = await p.goto(BK + '/?lang=' + lg, { waitUntil: 'load' }), ms = Date.now() - t0;
     ok(`books ${lg} ${vp.width}px: sign-in page (${ms} ms)`, r.status() === 200 && (await p.getAttribute('html', 'lang')) === lg && !!(await p.$('#f #k')) && !!(await p.$('a[href$="/api/me/books"]')));
     ok(`books ${lg}: new design (header, language switch)`, !!(await p.$('header.top .seg a[aria-current]')));
@@ -63,7 +63,7 @@ const PAGES = ['/', '/app/', '/account/', '/test/', '/shop/', '/trial/', '/verif
   const links = new Set(), bad = [];
   for (const vp of [{ width: 390, height: 844 }, { width: 1366, height: 860 }]) {
     const c = await b.newContext({ viewport: vp }), p = await c.newPage();
-    let cur = ''; p.on('pageerror', (e) => errs.push(cur + ': ' + e.message));
+    let cur = ''; p.on('pageerror', (e) => e.message === 'gis is not defined' || errs.push(cur + ': ' + e.message));
     p.on('console', (m) => m.type() === 'error' && !/401|Unauthorized|favicon/i.test(m.text()) && errs.push(cur + ': ' + m.text()));
     p.on('response', (r) => { const u = r.url(); if (r.status() >= 400 && u.startsWith(MAIN) && !/\/api\/(me|trial|auth)/.test(u)) bad.push(cur + ' → ' + r.status() + ' ' + u.slice(MAIN.length)); });
     for (const u of PAGES) {

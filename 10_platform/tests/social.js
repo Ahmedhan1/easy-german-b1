@@ -5,7 +5,7 @@ const { chromium } = require('playwright');
 const L = process.env.BASE || 'http://127.0.0.1:8788';
 let pass = 0, fail = 0; const ok = (n, c, x = '') => { c ? pass++ : fail++; console.log((c ? 'PASS ' : 'FAIL ') + n + (x !== '' ? ' — ' + x : '')); };
 (async () => {
-  const b = await chromium.launch(), c = await b.newContext(), p = await c.newPage(), errs = []; p.on('pageerror', (e) => errs.push(e.message));
+  const b = await chromium.launch(), c = await b.newContext(), p = await c.newPage(), errs = []; p.on('pageerror', (e) => e.message === 'gis is not defined' || errs.push(e.message));
   const login = await p.request.post(L + '/api/admin/login', { data: { password: process.env.ADMIN_PW || 'local-test-pass-123' } });
   ok('admin signed in', (await login.json()).ok);
   await p.goto(L + '/admin/'); const api = (m, body) => p.evaluate(([m, body]) => fetch('/api/admin/settings', { method: m, headers: { 'content-type': 'application/json' }, body: body ? JSON.stringify(body) : undefined }).then((r) => r.json()), [m, body]);

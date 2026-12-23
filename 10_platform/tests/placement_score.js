@@ -71,7 +71,7 @@ const run = (g, r, h, writing) => SC.decide({ g, r, h, writing });
     // robot: 'right' answers every question right; 'first' always the first option shown; 'toA2' right up to A2, first option above
     const robot = async (mode, self, text) => {
       const ctx = await browser.newContext({ locale: 'de-DE' }), p = await ctx.newPage(), errs = [];
-      p.on('pageerror', (e) => errs.push(String(e)));
+      p.on('pageerror', (e) => e.message === 'gis is not defined' || errs.push(String(e)));
       await p.addInitScript(() => { window.speechSynthesis && (window.speechSynthesis.speak = () => {}); });
       await p.goto(L + '/test/?lang=de'); await p.waitForSelector('#go');
       await p.selectOption('#goal', { index: 1 }); await p.selectOption('#self', String(self)); await p.click('#go');

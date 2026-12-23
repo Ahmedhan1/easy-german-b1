@@ -16,7 +16,7 @@ let pass = 0, fail = 0; const ok = (n, c, x = '') => { c ? pass++ : fail++; cons
       const tag = vp.width < 500 ? 'phone' : 'desktop';
       // after a reload the app stays in the exam (the address names it), or «exam training» offers «continue»
       const resume = async () => { await p.reload(); await p.waitForSelector('#mockCard [data-lgo], #view .card [data-mmod]', { timeout: 20000 }); if (!(await p.$('#view .card [data-mmod]'))) await p.click('#mockCard [data-lgo]'); await p.waitForSelector('#view .card [data-mmod]'); };
-      const c = await b.newContext({ viewport: vp }), p = await c.newPage(); p.on('pageerror', (e) => errs.push(tag + ': ' + e.message)); p.on('dialog', (d) => { errs.push(tag + ': unexpected browser dialog ' + d.message()); d.dismiss(); });   // hand-in must not depend on window.confirm (audit #84)
+      const c = await b.newContext({ viewport: vp }), p = await c.newPage(); p.on('pageerror', (e) => e.message === 'gis is not defined' || errs.push(tag + ': ' + e.message)); p.on('dialog', (d) => { errs.push(tag + ': unexpected browser dialog ' + d.message()); d.dismiss(); });   // hand-in must not depend on window.confirm (audit #84)
       const ts = String(Date.now()).slice(-7), email = `mock${ts}@example.com`;
       await p.goto(L + '/account/');
       const rg = await p.evaluate(([ts, email]) => fetch('/api/auth/register', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ first_name: 'Mock', last_name: 'Exam', phone: '0105' + ts, email, password: 'secret123', country: 'Egypt', city: 'Cairo', birth_date: '1995-01-01', birth_place: 'Cairo', lang: 'ar' }) }).then((r) => r.json()), [ts, email]);

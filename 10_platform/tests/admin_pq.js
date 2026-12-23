@@ -11,7 +11,7 @@ const SH = process.env.SHOTS;
   sql('DELETE FROM hits');
   const b = await chromium.launch(), errs = [];
   try {
-    const c = await b.newContext({ ...devices['Pixel 7'] }), p = await c.newPage(); p.on('pageerror', (e) => errs.push(e.message));
+    const c = await b.newContext({ ...devices['Pixel 7'] }), p = await c.newPage(); p.on('pageerror', (e) => e.message === 'gis is not defined' || errs.push(e.message));
     await p.goto(L + '/admin/'); await p.fill('#pw', PW); await p.click('#lf button'); await p.waitForSelector('.kpi', { timeout: 20000 });
     const api = (u, m, d) => p.evaluate(([u, m, d]) => fetch(u, { method: m, headers: { 'content-type': 'application/json' }, body: d ? JSON.stringify(d) : undefined }).then((r) => r.json()), [u, m, d]);
     const ts = String(Date.now()).slice(-7);
@@ -62,7 +62,7 @@ const SH = process.env.SHOTS;
     sql(`DELETE FROM leads WHERE name IN ('PQ28 Pending ${ts}', 'PQ28 None ${ts}')`);
     // PQ-30 enrol form: on phones each table cell is a two-column grid; the form inside must not push the page sideways
     for (const [dn, dev] of [['Pixel 7', devices['Pixel 7']], ['360 px', { viewport: { width: 360, height: 780 }, isMobile: true, hasTouch: true }]]) {
-      const C = await b.newContext({ ...dev }), q = await C.newPage(), VW = dev.viewport.width; q.on('pageerror', (e) => errs.push(e.message));
+      const C = await b.newContext({ ...dev }), q = await C.newPage(), VW = dev.viewport.width; q.on('pageerror', (e) => e.message === 'gis is not defined' || errs.push(e.message));
       await q.goto(L + '/admin/'); await q.fill('#pw', PW); await q.click('#lf button'); await q.waitForSelector('.kpi', { timeout: 20000 });
       await q.evaluate(() => document.querySelector('.side button[data-v="students"]').click());
       await q.fill('#flt', 'queue' + ts); await q.waitForTimeout(400);

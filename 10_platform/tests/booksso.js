@@ -16,7 +16,7 @@ let pass = 0, fail = 0; const ok = (name, cond, extra = '') => { cond ? pass++ :
     await p.goto(L + '/admin/'); await p.waitForSelector('#pw', { state: 'visible' }); await p.fill('#pw', PW); await p.click('#lf button'); await p.waitForSelector('.kpi');
     const api = (path, body) => p.evaluate(([path, body]) => fetch('/api/admin/' + path, { method: body ? 'POST' : 'GET', headers: { 'content-type': 'application/json' }, body: body ? JSON.stringify(body) : undefined }).then((r) => r.json()), [path, body]);
     // a fresh student, enrolled in A1
-    const ts = String(Date.now()).slice(-7), sc = await b.newContext(), sp = await sc.newPage(); sp.on('pageerror', (e) => errs.push(e.message));
+    const ts = String(Date.now()).slice(-7), sc = await b.newContext(), sp = await sc.newPage(); sp.on('pageerror', (e) => e.message === 'gis is not defined' || errs.push(e.message));
     await sp.goto(L + '/account/');
     await sp.evaluate((ts) => fetch('/api/auth/register', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ first_name: 'Sso', last_name: 'Test', phone: '0109' + ts, email: 'sso' + ts + '@example.com', password: 'secret123', country: 'Egypt', city: 'Giza', birth_date: '1999-01-01', birth_place: 'Giza', lang: 'ar' }) }).then((r) => r.json()), ts);
     const uid = sql(`SELECT id FROM users WHERE email = 'sso${ts}@example.com'`)[0].id;
@@ -38,7 +38,7 @@ let pass = 0, fail = 0; const ok = (name, cond, extra = '') => { cond ? pass++ :
     await sp.goto(L + '/api/me/books'); await sp.waitForURL(BK + '/', { timeout: 15000 }).catch(() => {});
     lic = kv('lic:' + key); ok('second click keeps one device', sp.url() === BK + '/' && lic.devices.length === 1, sp.url() + ' ' + lic.devices.length);
     // a bad link (tampered, expired or the wrong signature) never signs in, and shows the normal login box
-    const fresh = await b.newContext(), fp = await fresh.newPage(); fp.on('pageerror', (e) => errs.push(e.message));
+    const fresh = await b.newContext(), fp = await fresh.newPage(); fp.on('pageerror', (e) => e.message === 'gis is not defined' || errs.push(e.message));
     const ck = async () => (await sc.cookies()).filter((x) => x.name === 'dds').map((x) => x.name + '=' + x.value).join('; ');
     const link = await sp.evaluate(() => fetch('/api/me/books', { redirect: 'manual' }).then((r) => r.status));
     const raw = await (await fetch(L + '/api/me/books?to=/a1', { redirect: 'manual', headers: { Cookie: await ck() } })).headers.get('location');

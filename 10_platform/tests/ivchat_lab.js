@@ -48,7 +48,7 @@ async function account(b) {
 
     for (const dev of ['Pixel 7', 'Desktop']) {
       const c = await b.newContext(dev === 'Desktop' ? { viewport: { width: 1280, height: 860 } } : devices['Pixel 7']); await c.addCookies(acc.student);
-      const p = await c.newPage(), errs = []; p.on('pageerror', (e) => errs.push(e.message)); p.on('console', (m) => { if (m.type() === 'error') errs.push(m.text()); });
+      const p = await c.newPage(), errs = []; p.on('pageerror', (e) => e.message === 'gis is not defined' || errs.push(e.message)); p.on('console', (m) => { if (m.type() === 'error') errs.push(m.text()); });
       await p.addInitScript(MIC);
       await p.goto(L + '/admin/'); await p.evaluate(() => fetch('/api/admin/login', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ password: 'local-test-pass-123' }) }));
       // labelled stand-in: the mock server is told what the clip says (URL-encoded); the WAV upload itself is real

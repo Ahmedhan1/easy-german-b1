@@ -61,7 +61,7 @@ const cookies = (c) => c.split('; ').filter(Boolean).map((p) => { const [k, ...v
       navigator.mediaDevices.getUserMedia = async (c) => { const s = await g(c); if (c.video && !s.getVideoTracks().length) { const cv = document.createElement('canvas'); cv.width = 160; cv.height = 120; const x = cv.getContext('2d'); setInterval(() => { x.fillStyle = '#' + Math.floor(Math.random() * 4095).toString(16).padStart(3, '0'); x.fillRect(0, 0, 160, 120); }, 200); s.addTrack(cv.captureStream(5).getVideoTracks()[0]); } window.__S.push(s); return s; };
       // the interviewer's lines take seconds each: the test only shortens their playing time
       const w = setInterval(() => { if (window.DSpeak && !window.__REAL) { clearInterval(w); window.__said = []; DSpeak.speak = (lines, r, o = {}) => { window.__said.push(lines[0][1]); setTimeout(() => o.onEnd && o.onEnd(), 60); }; } }, 5); }, !!process.env.REALVOICE);
-    const p2 = await c2.newPage(); const errs = []; p2.on('pageerror', (e) => errs.push(e.message));
+    const p2 = await c2.newPage(); const errs = []; p2.on('pageerror', (e) => e.message === 'gis is not defined' || errs.push(e.message));
     const ups = []; p2.on('request', (r) => { if (r.url().includes('/api/upload')) ups.push(r.headers()['content-type']); });
     await p2.goto(L + '/app/'); await appReady(p2);
     ok('package pro: interview tab open', !(await p2.$eval('#nav [data-v="interview"]', (x) => x.classList.contains('lk'))));

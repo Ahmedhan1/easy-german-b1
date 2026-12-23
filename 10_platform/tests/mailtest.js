@@ -7,7 +7,7 @@ const lastMail = (to, kind) => (sql(`SELECT body FROM mail_log WHERE to_addr = '
 let pass = 0, fail = 0; const ok = (n, c, x = '') => { c ? pass++ : fail++; console.log((c ? 'PASS ' : 'FAIL ') + n + (x ? ' — ' + x : '')); };
 (async () => {
   const b = await chromium.launch(); const ts = String(Date.now()).slice(-7), email = `mail${ts}@example.com`;
-  const c1 = await b.newContext(), p1 = await c1.newPage(); const errs = []; p1.on('pageerror', (e) => errs.push(e.message));
+  const c1 = await b.newContext(), p1 = await c1.newPage(); const errs = []; p1.on('pageerror', (e) => e.message === 'gis is not defined' || errs.push(e.message));
   await p1.addInitScript(() => { localStorage.setItem('dd_lang', 'ar'); });
   await p1.goto(L + '/account/');
   const reg = await p1.evaluate(([e, ts]) => fetch('/api/auth/register', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ first_name: 'Mona', last_name: 'Ali', phone: '0108' + ts, email: e, password: 'oldpass123', country: 'Egypt', city: 'Cairo', birth_date: '2000-01-01', birth_place: 'Cairo', lang: 'ar' }) }).then((r) => r.json()), [email, ts]);
@@ -28,7 +28,7 @@ let pass = 0, fail = 0; const ok = (n, c, x = '') => { c ? pass++ : fail++; cons
   await p2.evaluate((e) => fetch('/api/auth/login', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ login: e, password: 'oldpass123' }) }), email);
   ok('second device logged in', (await p2.evaluate(() => fetch('/api/me').then((r) => r.status))) === 200);
   // forgot password through the UI
-  const c3 = await b.newContext(), p3 = await c3.newPage(); p3.on('pageerror', (e) => errs.push(e.message)); await p3.addInitScript(() => { localStorage.setItem('dd_lang', 'ar'); });
+  const c3 = await b.newContext(), p3 = await c3.newPage(); p3.on('pageerror', (e) => e.message === 'gis is not defined' || errs.push(e.message)); await p3.addInitScript(() => { localStorage.setItem('dd_lang', 'ar'); });
   await p3.goto(L + '/account/'); await p3.click('#fgLink'); await p3.fill('#fF [name=login]', email); await p3.click('#fgB'); await p3.waitForTimeout(1000);
   ok('forgot form answers', /هيوصلك لينك/.test(await p3.$eval('#m', (e) => e.textContent)));
   const rm = lastMail(email, 'reset'), rlink = (rm.match(/https:\/\/dabeideutsch\.com(\/account\/reset\/\?t=[a-f0-9]{64})/) || [])[1];

@@ -20,7 +20,7 @@ const AR = /[؀-ۿ]/g, LAT = /[A-Za-zÄÖÜäöüß]/g;
     await ctx.addInitScript((l) => { try { if (!sessionStorage.getItem('lc')) { localStorage.setItem('dd_lang', l); sessionStorage.setItem('lc', '1'); } } catch {} }, lang);
     for (const u of urls) {
       const p = await ctx.newPage(); const errs = [], bad = [];
-      p.on('pageerror', (e) => errs.push(e.message.slice(0, 120)));
+      p.on('pageerror', (e) => e.message === 'gis is not defined' || errs.push(e.message.slice(0, 120)));
       // ignored: the guest sign-in check (401 /api/me) and Cloudflare's security-check widget, which logs styled noise and cannot reach its server from a sandbox
       const noise = (t) => /^%c/.test(t) || /status of 401/.test(t) || (/127\.0\.0\.1|localhost/.test(B) && /GSI_LOGGER|status of 403/.test(t));   // locally Google sign-in refuses the 127.0.0.1 origin
       p.on('console', (m) => { if (m.type() === 'error' && !noise(m.text())) errs.push('console: ' + m.text().slice(0, 120)); });

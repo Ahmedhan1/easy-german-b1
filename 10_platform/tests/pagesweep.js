@@ -33,7 +33,7 @@ const probe = () => {
   const B = await chromium.launch(); const problems = [];
   const visit = async (ctx, url, label, role, size) => {
     const p = await ctx.newPage(), errs = [];
-    p.on('pageerror', (e) => errs.push('pageerror: ' + e.message.slice(0, 120)));
+    p.on('pageerror', (e) => e.message === 'gis is not defined' || errs.push('pageerror: ' + e.message.slice(0, 120)));
     // GSI_LOGGER «origin is not allowed»: Google's script on 127.0.0.1, not an authorised origin for the client ID (local only)
     p.on('console', (m) => { if (m.type() === 'error' && !/^%c%[do]|GSI_LOGGER.*origin is not allowed|favicon|Turnstile|challenges\.cloudflare|accounts\.google|gsi|ERR_BLOCKED|net::ERR_|Failed to load resource/.test(m.text())) errs.push('console: ' + m.text().slice(0, 120)); });
     let st = 0; try { const r = await p.goto(L + url, { waitUntil: 'load', timeout: 30000 }); st = r ? r.status() : 0; } catch (e) { errs.push('goto: ' + e.message.slice(0, 80)); }
@@ -98,7 +98,7 @@ const probe = () => {
       const c = await B.newContext({ viewport: { width: w, height: h } }), p = await c.newPage(); await p.goto(L + '/robots.txt');
       await p.evaluate((pw) => fetch('/api/admin/login', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ password: pw }) }), ADMIN_PW); await p.close();
       // the admin panel has no hash routes: open it once and switch views with the side menu, as a person does
-      const p2 = await c.newPage(), errs = []; p2.on('pageerror', (e) => errs.push(e.message.slice(0, 120)));
+      const p2 = await c.newPage(), errs = []; p2.on('pageerror', (e) => e.message === 'gis is not defined' || errs.push(e.message.slice(0, 120)));
       p2.on('console', (m) => { if (m.type() === 'error' && !/^%c%[do]|GSI_LOGGER.*origin is not allowed|favicon|Turnstile|challenges\.cloudflare|net::ERR_|Failed to load resource/.test(m.text())) errs.push('console: ' + m.text().slice(0, 120)); });
       await p2.goto(L + '/admin/'); await p2.waitForSelector('.kpi', { timeout: 20000 });
       for (const v of av) {

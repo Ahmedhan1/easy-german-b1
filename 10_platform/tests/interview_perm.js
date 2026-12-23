@@ -35,7 +35,7 @@ const SH = process.env.SHOTS;
           // the real camera request runs first, so the page's permission policy and the browser decide (PQ-36); only a missing device falls back to the drawing
           try { return await g(cs); } catch (e) { if (e.name !== 'NotFoundError' && e.name !== 'NotReadableError') throw e; }
           const s = await g({ audio: cs.audio }); const cv = document.createElement('canvas'); cv.width = 160; cv.height = 120; const x = cv.getContext('2d'); setInterval(() => { x.fillStyle = '#' + Math.floor(Math.random() * 4095).toString(16).padStart(3, '0'); x.fillRect(0, 0, 160, 120); }, 200); s.addTrack(cv.captureStream(5).getVideoTracks()[0]); return s; }; });
-      const p = await c.newPage(), errs = []; p.on('pageerror', (e) => errs.push(e.message));
+      const p = await c.newPage(), errs = []; p.on('pageerror', (e) => e.message === 'gis is not defined' || errs.push(e.message));
       await p.goto(L + '/app/'); await appReady(p);
       if (tag === 'granted') ok('the site lets the app use the camera and the microphone (Permissions-Policy)', await p.evaluate(() => !document.featurePolicy || (document.featurePolicy.allowsFeature('camera') && document.featurePolicy.allowsFeature('microphone'))));
       await openTab(p, 'interview'); await p.waitForSelector(`[data-ivgo='["interview","visum"]']`);

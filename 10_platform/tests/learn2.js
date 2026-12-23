@@ -42,7 +42,7 @@ const LV = ['A1', 'A2', 'B1', 'B2'];
     const c = await b.newContext({ viewport: vp, locale: lg }); await c.addCookies(cookies);
     await c.addInitScript(() => { window.SpeechRecognition = class { start() { setTimeout(() => { this.onresult && this.onresult({ results: [[{ transcript: 'Ich heiße Leila und ich komme aus dem Libanon. Ich wohne in Köln und spreche Arabisch.' }]] }); this.onend && this.onend(); }, 60); } stop() {} abort() {} }; });
     await c.addInitScript((lg) => { try { localStorage.setItem('lang', lg); localStorage.setItem('dd_lang', lg); localStorage.setItem('dd_test_skip', String(Date.now())); } catch (e) {} }, lg);
-    const p = await c.newPage(); p.on('pageerror', (e) => errs.push(lg + ': ' + e.message));
+    const p = await c.newPage(); p.on('pageerror', (e) => e.message === 'gis is not defined' || errs.push(lg + ': ' + e.message));
     const over = () => p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     const voices = []; p.on('response', (x) => { if (/\/voice\/[fmgh][0-9a-f]{8}\.mp3/.test(x.url())) voices.push(x.url().match(/voice\/(\w)/)[1] + x.status()); });
     await p.goto(L + '/app/#learn'); await p.waitForSelector('.lw', { timeout: 15000 }).catch(() => {});

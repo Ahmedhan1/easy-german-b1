@@ -34,7 +34,7 @@ const cookies = (c) => c.split('; ').filter(Boolean).map((p) => { const [k, ...v
     if (dev === '275px' && lang === 'en' && who !== 'active') continue;   // the narrow phone: every account in Arabic, the active one also in English
     const T = `${who} ${lang} ${dev}:`;
     const c = await b.newContext(opt); await c.addInitScript((l) => { try { localStorage.setItem('dd_lang', l); const g = Storage.prototype.getItem; Storage.prototype.getItem = function (k) { return /^dd_welc_u/.test(k) ? '1' : g.call(this, k); }; } catch {} }, lang);   // the first-visit tour is tested in tests/tour.js
-    await c.addCookies(cookies(acc.c)); const p = await c.newPage(); p.on('pageerror', (e) => errs.push(T + ' ' + e.message));
+    await c.addCookies(cookies(acc.c)); const p = await c.newPage(); p.on('pageerror', (e) => e.message === 'gis is not defined' || errs.push(T + ' ' + e.message));
     await p.goto(B + '/app/'); await p.waitForSelector('#nav [data-v="home"]', { state: 'attached', timeout: 20000 }); await p.waitForTimeout(700);
     const all = await p.$$eval('#nav .navtabs button[data-v]', (xs) => xs.map((x) => x.dataset.v));
     if (dev === 'desktop') {

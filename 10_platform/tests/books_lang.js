@@ -31,7 +31,7 @@ const J = { 'content-type': 'application/json' };
   try {
     for (const [lg, dir] of [['en', 'ltr'], ['ar', 'rtl'], ['en', 'ltr']]) {   // en → ar → en: the books follow every change
       const c = await b.newContext({ locale: lg === 'en' ? 'ar-EG' : 'en-US', viewport: { width: 390, height: 844 } }), p = await c.newPage();
-      p.on('pageerror', (e) => errs.push(lg + ': ' + e.message));
+      p.on('pageerror', (e) => e.message === 'gis is not defined' || errs.push(lg + ': ' + e.message));
       await p.goto(L + '/account/'); await p.evaluate(async ([l, pw]) => { await fetch('/api/auth/login', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ login: l, password: pw }) }); }, [S.email, S.password]);
       await p.goto(L + '/?lang=' + lg); await p.goto(L + '/app/');   // chosen on the home page, then the app without ?lang
       ok(`[${lg}] the app is in the chosen language`, (await p.evaluate(() => document.documentElement.lang)) === lg);

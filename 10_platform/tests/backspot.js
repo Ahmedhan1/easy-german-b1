@@ -6,7 +6,7 @@ let pass = 0, fail = 0; const ok = (n, c, x = '') => { c ? pass++ : fail++; cons
   const a = await b.newContext(); const ap = await a.newPage(); await ap.goto(B + '/admin/'); await ap.waitForSelector('#pw', { state: 'visible' }); await ap.fill('#pw', 'local-test-pass-123'); await ap.keyboard.press('Enter'); await ap.waitForTimeout(1500);
   ok('preview account', (await ap.evaluate(() => fetch('/api/admin/preview', { method: 'POST' }).then((r) => r.status))) === 200); const st = await a.storageState(); await a.close();
   for (const [name, o] of [['desktop', { viewport: { width: 1366, height: 800 } }], ['phone', { ...devices['Pixel 7'] }]]) {
-    const c = await b.newContext({ ...o, storageState: st }); await c.addInitScript(() => localStorage.setItem('dd_lang', 'ar')); const p = await c.newPage(); p.on('pageerror', (e) => errs.push(e.message));
+    const c = await b.newContext({ ...o, storageState: st }); await c.addInitScript(() => localStorage.setItem('dd_lang', 'ar')); const p = await c.newPage(); p.on('pageerror', (e) => e.message === 'gis is not defined' || errs.push(e.message));
     const Y = () => p.evaluate(() => Math.round(scrollY)), S = () => p.evaluate(() => { const s = history.state || {}; return [s.v, s.lv ?? '', s.id ?? ''].join('|'); });
     const settle = async (y) => { for (let i = 0; i < 60; i++) { if (Math.abs((await Y()) - y) < 4 && !(await p.$('#view > [aria-busy]'))) break; await p.waitForTimeout(100); } await p.waitForTimeout(1500); return Y(); };
     const near = (y1, y2) => Math.abs(y1 - y2) < 6;

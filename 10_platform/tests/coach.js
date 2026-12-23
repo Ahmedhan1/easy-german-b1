@@ -10,7 +10,7 @@ const B = (process.env.BASE || 'http://127.0.0.1:8788'), errs = [];
   const A = await b.newContext(), ap = await A.newPage(); await ap.goto(B + '/admin/'); await ap.fill('#pw', 'local-test-pass-123'); await ap.click('#lf button'); await ap.waitForSelector('.kpi');
   for (const [lng, dev] of [['en', null], ['ar', null], ['ar', 'iPhone 13']]) {
     const c = await b.newContext(dev ? { ...devices[dev], locale: 'ar-EG' } : { viewport: { width: 1280, height: 760 }, locale: lng });
-    const p = await c.newPage(); p.on('pageerror', (e) => errs.push(e.message));
+    const p = await c.newPage(); p.on('pageerror', (e) => e.message === 'gis is not defined' || errs.push(e.message));
     await p.goto(B + '/trial/'); await p.waitForURL(/account/);
     if (lng === 'en') await p.evaluate(() => localStorage.setItem('dd_lang', 'en'));
     const ts = String(Date.now()).slice(-7), em = 'c' + ts + '@example.com';

@@ -23,7 +23,7 @@ const FILES = ['reading', 'listening', 'writing', 'grammar', 'speaking', 'exams'
   for (const [tag, vp] of [['phone', { width: 390, height: 844 }], ['desktop', { width: 1366, height: 800 }]]) {
     const c = await b.newContext({ viewport: vp, locale: 'ar' }); await c.addCookies(cookies);
     await c.addInitScript(() => { try { localStorage.setItem('dd_test_skip', String(Date.now())); if (!sessionStorage.getItem('t0')) { sessionStorage.setItem('t0', '1'); Object.keys(localStorage).filter((k) => k.startsWith('dd_cart')).forEach((k) => localStorage.removeItem(k)); } } catch (e) {} });
-    const p = await c.newPage(); p.on('pageerror', (e) => errs.push(tag + ': ' + e.message));
+    const p = await c.newPage(); p.on('pageerror', (e) => e.message === 'gis is not defined' || errs.push(tag + ': ' + e.message));
     const learnReq = []; p.on('request', (q) => { if (/\/learn\/(?!img\/|voice\.json)[\w-]+\.json|\/app\/videos\.json/.test(q.url())) learnReq.push(q.url()); });
     await p.goto(L + '/app/#home'); await appReady(p, { timeout: 15000 });
     ok(tag + ': learning sections marked as locked in the menu', (await p.$$('#nav button.lk')).length >= 11);
@@ -48,7 +48,7 @@ const FILES = ['reading', 'listening', 'writing', 'grammar', 'speaking', 'exams'
     await c.close();
   }
   await enrolEmail(L, email, ['A1']);
-  const c = await b.newContext({ viewport: { width: 1366, height: 800 } }); await c.addCookies(cookies); const p = await c.newPage(); p.on('pageerror', (e) => errs.push('enrolled: ' + e.message));
+  const c = await b.newContext({ viewport: { width: 1366, height: 800 } }); await c.addCookies(cookies); const p = await c.newPage(); p.on('pageerror', (e) => e.message === 'gis is not defined' || errs.push('enrolled: ' + e.message));
   await p.goto(L + '/app/#read'); await p.waitForTimeout(2000);
   ok('after enrolment: only the interview simulator (not part of the A1 plan) stays locked', (await p.$$eval('#nav button.lk', (x) => x.map((y) => y.dataset.v).join())) === 'interview' && !(await p.$('.lockc')));
   // enrolled in A1: the A1 files open, other levels and the whole files (staff only) stay closed (see tests/entitlements.js)

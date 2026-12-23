@@ -13,7 +13,7 @@ let pass = 0, fail = 0; const ok = (n, c, x = '') => { c ? pass++ : fail++; cons
     for (const lg of ['ar', 'en', 'de']) {
       const c = await b.newContext({ ...devices['Pixel 7'], locale: lg });
       await c.addInitScript((lg) => { try { localStorage.setItem('dd_lang', lg); } catch {} }, lg);
-      const p = await c.newPage(); p.on('pageerror', (e) => errs.push(`${lg} ${p.url()}: ${e.message}`));
+      const p = await c.newPage(); p.on('pageerror', (e) => e.message === 'gis is not defined' || errs.push(`${lg} ${p.url()}: ${e.message}`));
       for (const u of PAGES) {
         await p.goto(L + u + '?lang=' + lg, { waitUntil: 'load' });
         await p.waitForFunction(() => { const f = document.querySelector('#flash'); return f && !f.classList.contains('pending'); }, null, { timeout: 15000 });

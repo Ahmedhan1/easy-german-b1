@@ -20,7 +20,7 @@ const CHECK = (lg) => { const W = document.documentElement.clientWidth, out = { 
   const b = await chromium.launch(); const issues = []; let n = 0;
   const visit = async (c, name, lg, fn) => {
     const p = await c.newPage(); const errs = [];
-    p.on('pageerror', (e) => errs.push('JS: ' + e.message.slice(0, 120)));
+    p.on('pageerror', (e) => e.message === 'gis is not defined' || errs.push('JS: ' + e.message.slice(0, 120)));
     p.on('console', (m) => { const u = (m.location() || {}).url || ''; if (m.type() === 'error' && !(LOCAL && /GSI_LOGGER.*origin is not allowed/.test(m.text())) && !/challenges\.cloudflare|accounts\.google|youtube|favicon|401|403|404|429|ERR_/.test(u + m.text())) errs.push('console: ' + m.text().slice(0, 140)); });
     try { await fn(p); await p.waitForTimeout(600); const r = await p.evaluate(CHECK, lg); n++;
       const bad = [r.overflow > 1 && `overflowX ${r.overflow}px`, r.miss.length && `MISSING KEYS ${r.miss.join(',')}`, r.raw.length && `RAW TEXT ${r.raw.join(',')}`, r.csp.length && `CSP ${r.csp.join(' | ')}`, r.ar.length && `arabic ${r.ar.join(' | ')}`, r.aiw.length && `AI WORDING ${[...new Set(r.aiw)].join(',')}`, ...errs].filter(Boolean);

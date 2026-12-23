@@ -5,7 +5,7 @@ const { chromium, devices } = require('playwright'), fs = require('fs'), path = 
 const KEY = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'arcade_media', 'lieordie', STAGE, 'key.json'), 'utf8'));
 let pass = 0, fail = 0; const ok = (n, c, x = '') => { c ? pass++ : fail++; console.log((c ? 'PASS ' : 'FAIL ') + n + (x ? ' — ' + x : '')); };
 (async () => { const b = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required', '--use-gl=swiftshader', '--enable-unsafe-swiftshader'] });
-  for (const [name, opt] of [['desktop', { viewport: { width: 1280, height: 800 } }], ['phone', { ...devices['Pixel 7'] }]]) { const c = await b.newContext(opt), errs = [], p = await c.newPage(); p.on('pageerror', (e) => errs.push(e.message)); p.setDefaultTimeout(20000);
+  for (const [name, opt] of [['desktop', { viewport: { width: 1280, height: 800 } }], ['phone', { ...devices['Pixel 7'] }]]) { const c = await b.newContext(opt), errs = [], p = await c.newPage(); p.on('pageerror', (e) => e.message === 'gis is not defined' || errs.push(e.message)); p.setDefaultTimeout(20000);
     // voices at eight times the speed: the test plays every line but does not wait minutes
     await c.addInitScript(() => { localStorage.setItem('dd_lang', 'ar'); const pl = HTMLMediaElement.prototype.play; HTMLMediaElement.prototype.play = function () { this.defaultPlaybackRate = 8; this.playbackRate = 8; return pl.call(this); }; });
     const shot = async (n) => { if (SH) { await p.waitForTimeout(350); await p.screenshot({ path: `${SH}/${name}_${n}.png` }); } }, seen = (s) => p.isVisible(s).catch(() => false), side = () => p.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1);

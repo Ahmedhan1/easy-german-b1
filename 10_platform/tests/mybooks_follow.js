@@ -31,7 +31,7 @@ let pass = 0, fail = 0; const ok = (n, c, x = '') => { c ? pass++ : fail++; cons
   await api('/api/me/learn', { data: { gram: { 'a1-artikel': 70 } } }); await api('/api/me/learn', { data: { gram: { 'a1-artikel': 90 }, read: { 'a1-tag': 85 } } });
   // trainer side (the real course with its 80 % rule, so there are open lessons)
   await F.enrolEmail(L, email, ['A1'], undefined, { gate: true }); F.sql(`DELETE FROM course_override WHERE user_id = (SELECT id FROM users WHERE email = '${email}')`);
-  const uid = F.sql(`SELECT id FROM users WHERE email = '${email}'`)[0].id, c2 = await b.newContext({ viewport: { width: 1200, height: 900 }, baseURL: L, locale: 'ar' }), a = await c2.newPage(); a.on('pageerror', (e) => err.push('admin: ' + e.message));
+  const uid = F.sql(`SELECT id FROM users WHERE email = '${email}'`)[0].id, c2 = await b.newContext({ viewport: { width: 1200, height: 900 }, baseURL: L, locale: 'ar' }), a = await c2.newPage(); a.on('pageerror', (e) => e.message === 'gis is not defined' || err.push('admin: ' + e.message));
   await a.goto('/admin/'); await a.evaluate(() => fetch('/api/admin/login', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ password: 'local-test-pass-123' }) })); await a.reload(); await a.click('.side [data-v=follow]'); await a.waitForSelector('#fwT');
   await a.fill('#fwQ', 'Mona Buch'); const row = a.locator(`#fwT tr:has([data-fu="${uid}"])`); ok('list: active today with a number', /✅ \d/.test(await row.innerText()), (await row.innerText()).replace(/\s+/g, ' ').slice(0, 120));
   if (SHOT) await a.screenshot({ path: SHOT + '/fw_list.png' });

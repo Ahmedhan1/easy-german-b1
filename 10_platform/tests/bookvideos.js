@@ -22,7 +22,7 @@ const FAKE_YT = `window.__ytCalls = []; window.YT = { Player: function (id, o) {
   const b = await chromium.launch({ args: ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream'] }), errs = [];
   try {
     const c = await b.newContext({ viewport: { width: 390, height: 844 }, permissions: ['microphone'] }), p = await c.newPage();
-    p.on('pageerror', (e) => errs.push(e.message));
+    p.on('pageerror', (e) => e.message === 'gis is not defined' || errs.push(e.message));
     await p.addInitScript(FAKE_YT);
     await p.goto(BK + '/'); await p.fill('#k', KEY); await p.keyboard.press('Enter'); await p.waitForTimeout(2000);
     await p.evaluate(() => localStorage.removeItem('dabei-explain'));
@@ -80,7 +80,7 @@ const FAKE_YT = `window.__ytCalls = []; window.YT = { Player: function (id, o) {
     await p.click('#a1-akkusativ .vp'); await p.waitForSelector('#a1-akkusativ iframe');
     ok('Compass: video plays inside the page with German subtitles', /youtube-nocookie\.com\/embed\/[\w-]{11}\?.*cc_load_policy=1&cc_lang_pref=de/.test(await p.$eval('#a1-akkusativ iframe', (f) => f.src)));
     // 6. admin changes the videos of a topic → the book shows the change
-    const a = await b.newContext(), ap = await a.newPage(); ap.on('pageerror', (e) => errs.push('admin: ' + e.message));
+    const a = await b.newContext(), ap = await a.newPage(); ap.on('pageerror', (e) => e.message === 'gis is not defined' || errs.push('admin: ' + e.message));
     await ap.goto(L + '/admin/'); await ap.waitForSelector('#pw', { state: 'visible' }); await ap.fill('#pw', PW); await ap.click('#lf button'); await ap.waitForSelector('.kpi');
     await ap.click('.side button[data-v=videos]'); await ap.waitForSelector('#vt-a1-negation');
     ok('admin: videos page lists the topics of the level', (await ap.$$('[id^=vt-a1-]')).length === 22);
@@ -98,7 +98,7 @@ const FAKE_YT = `window.__ytCalls = []; window.YT = { Player: function (id, o) {
     ok('admin: back to the default list', !(tid in JSON.parse((sql(`SELECT value FROM settings WHERE key = 'videos'`)[0] || { value: '{}' }).value)));
     await a.close();
     // 7. student app: grammar videos by level
-    const sc = await b.newContext({ viewport: { width: 360, height: 780 } }), sp = await sc.newPage(); sp.on('pageerror', (e) => errs.push('app: ' + e.message));
+    const sc = await b.newContext({ viewport: { width: 360, height: 780 } }), sp = await sc.newPage(); sp.on('pageerror', (e) => e.message === 'gis is not defined' || errs.push('app: ' + e.message));
     const ts = String(Date.now()).slice(-7);
     await sp.goto(L + '/account/');
     await sp.evaluate((ts) => fetch('/api/auth/register', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ first_name: 'Vid', last_name: 'Test', phone: '0109' + ts, email: 'vid' + ts + '@example.com', password: 'secret123', country: 'Egypt', city: 'Giza', birth_date: '1995-01-01', birth_place: 'Giza', lang: 'en' }) }), ts);

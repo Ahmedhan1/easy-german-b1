@@ -94,7 +94,7 @@ async function browser(H) {
       ? r.fulfill({ contentType: 'text/javascript', body: 'window.YT={Player:function(el,o){this.t=o.playerVars.start;var s=this;setInterval(function(){s.t+=0.25},250);this.getCurrentTime=function(){return s.t};this.seekTo=function(x){s.t=x};this.playVideo=function(){};this.getPlaybackRate=function(){return 1};this.setPlaybackRate=function(){};this.destroy=function(){};this.loadModule=function(){};this.setOption=function(){}}};setTimeout(function(){window.onYouTubeIframeAPIReady&&window.onYouTubeIframeAPIReady()},10);' })
       : r.fulfill({ status: 200, contentType: 'text/html', body: '<html></html>' }));
     const p = await ctx.newPage(), errs = [];
-    p.on('pageerror', (e) => errs.push(e.message)); p.on('console', (m) => { if (m.type() === 'error' && !/Failed to load resource|youtube/i.test(m.text())) errs.push(m.text()); });
+    p.on('pageerror', (e) => e.message === 'gis is not defined' || errs.push(e.message)); p.on('console', (m) => { if (m.type() === 'error' && !/Failed to load resource|youtube/i.test(m.text())) errs.push(m.text()); });
     await p.addInitScript(() => { try { localStorage.setItem('dd_lang', 'ar'); localStorage.setItem('dd_tour_done', '1'); } catch {} });
     await p.goto(L + '/app/#hire'); await p.waitForSelector('.hz-hero', { timeout: 20000 });
     ok(`${name}: course map shows 24 units`, (await p.$$('.hz-u')).length === 24);

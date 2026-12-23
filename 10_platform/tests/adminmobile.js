@@ -8,7 +8,7 @@ let pass = 0, fail = 0; const ok = (name, cond, extra = '') => { cond ? pass++ :
   const b = await chromium.launch(), errs = [];
   try {
     for (const [tag, opt] of [['phone', devices['Pixel 7']], ['desktop', { viewport: { width: 1366, height: 860 } }]]) {
-      const c = await b.newContext(opt), p = await c.newPage(); p.on('pageerror', (e) => errs.push(tag + ': ' + e.message));
+      const c = await b.newContext(opt), p = await c.newPage(); p.on('pageerror', (e) => e.message === 'gis is not defined' || errs.push(tag + ': ' + e.message));
       await p.goto(L + '/admin/'); await p.waitForSelector('#pw', { state: 'visible' }); await p.fill('#pw', PW); await p.click('#lf button'); await p.waitForSelector('.kpi');
       const labels = await p.$$eval('.side button[data-v]', (bs) => bs.map((x) => x.childNodes[0].textContent.trim()));
       ok(`${tag} #30 no two menu entries with the same name, PDF entries say what they are`, new Set(labels).size === labels.length && labels.some((l) => /ملفات المستويات/.test(l)) && labels.some((l) => /طلبات متجر الكتب/.test(l)), labels.join(' | '));

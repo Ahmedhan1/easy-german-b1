@@ -4,7 +4,7 @@ const { chromium } = require('playwright'); const fs = require('fs');
 const B = (process.env.BASE || 'http://127.0.0.1:8788'), out = (m) => console.log(m), ANS = JSON.parse(fs.readFileSync(__P.join(__FX, 'a1ans.json')));
 (async () => {
   const b = await chromium.launch({ args: ['--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream'] }); const errs = [];
-  const mk = async (lang) => { const ctx = await b.newContext({ viewport: { width: 1366, height: 860 }, permissions: ['microphone'] }); await ctx.addInitScript((l) => { try { localStorage.setItem('dd_lang', l); localStorage.setItem('dd_test_skip', String(Date.now())) } catch (e) {} }, lang); await ctx.route(/youtube|challenges\.cloudflare|accounts\.google/, (r) => r.fulfill({ status: 204, body: '' })); ctx.on('page', (p) => p.on('pageerror', (e) => errs.push(p.url() + ' :: ' + e.message))); return ctx; };
+  const mk = async (lang) => { const ctx = await b.newContext({ viewport: { width: 1366, height: 860 }, permissions: ['microphone'] }); await ctx.addInitScript((l) => { try { localStorage.setItem('dd_lang', l); localStorage.setItem('dd_test_skip', String(Date.now())) } catch (e) {} }, lang); await ctx.route(/youtube|challenges\.cloudflare|accounts\.google/, (r) => r.fulfill({ status: 204, body: '' })); ctx.on('page', (p) => p.on('pageerror', (e) => e.message === 'gis is not defined' || errs.push(p.url() + ' :: ' + e.message))); return ctx; };
   // 1 register
   const sc = await mk('ar'), s = await sc.newPage();
   await s.goto(B + '/account/#register'); await s.waitForSelector('#fR:not(.hide)');

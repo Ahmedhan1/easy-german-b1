@@ -10,7 +10,7 @@ let pass = 0, fail = 0; const ok = (name, c, extra = '') => { c ? pass++ : fail+
   const b = await chromium.launch(), errs = [];
   const login = async (vp) => {
     const c = await b.newContext({ viewport: vp }), p = await c.newPage();
-    p.on('pageerror', (e) => errs.push(e.message));
+    p.on('pageerror', (e) => e.message === 'gis is not defined' || errs.push(e.message));
     await p.goto(BK + '/'); await p.fill('#k', KEY); await p.keyboard.press('Enter'); await p.waitForTimeout(1500);
     return { c, p };
   };

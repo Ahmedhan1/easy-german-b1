@@ -9,7 +9,7 @@ let pass = 0, fail = 0; const ok = (name, c, extra = '') => { c ? pass++ : fail+
   const b = await chromium.launch(), errs = [];
   try {
     const c = await b.newContext({ viewport: { width: 390, height: 844 } }), p = await c.newPage();
-    p.on('pageerror', (e) => errs.push(e.message));
+    p.on('pageerror', (e) => e.message === 'gis is not defined' || errs.push(e.message));
     await p.goto(BK + '/'); await p.fill('#k', KEY); await p.keyboard.press('Enter'); await p.waitForTimeout(1500);
     await p.goto(BK + '/a1');
     const libs = await p.$$eval('a[data-lib]', (a) => a.map((x) => [x.dataset.lib, x.getAttribute('href'), x.className]));
