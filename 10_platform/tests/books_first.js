@@ -1,0 +1,31 @@
+// Run from 10_platform: node tests/books_first.js   (site on :8788, books Worker on :8797)
+// The interactive books come first and everything is linked: Home and the course open the book, each week names its
+// chapters, a grammar lesson leads to its chapter, a chapter leads back to the lesson – for every level, language and phone.
+const { chromium } = require('playwright'); const F = require('./fixture'); const L = process.env.BASE || 'http://127.0.0.1:8788', SHOT = process.env.SHOT;
+const M = require('../public/app/bookmap.json'), G = require('../public/learn/grammar.json').topics; let pass = 0, fail = 0; const ok = (n, c, x = '') => { c ? pass++ : fail++; console.log((c ? 'PASS ' : 'FAIL ') + n + (x ? ' — ' + x : '')); };
+(async () => {
+  // the map itself: every lesson and chapter exists
+  ok('map: lessons exist', Object.keys(M.gram).every((g) => G.some((t) => t.id === g))); ok('map: chapters exist', Object.values(M.gram).flat().every(([b, k]) => M.ch[b] && M.ch[b][k - 1])); ok('map: 23 books, 497 chapters', Object.keys(M.ch).length === 23 && Object.values(M.ch).flat().length === 497);
+  const ts = String(Date.now()).slice(-7), email = `bf${ts}@example.com`, h = { 'content-type': 'application/json', connection: 'close' };
+  const r = await fetch(L + '/api/auth/register', { method: 'POST', headers: h, body: JSON.stringify({ first_name: 'Buch', last_name: 'Zuerst', phone: '0106' + ts, email, password: 'secret123', country: 'Egypt', city: 'Cairo', birth_date: '1997-01-01', birth_place: 'Cairo', lang: 'ar' }) }), ck = r.headers.get('set-cookie').split(';')[0], i = ck.indexOf('=');
+  const b = await chromium.launch(), err = [];
+  for (const [lv, lang, w] of [['A1', 'ar', 360], ['A2', 'en', 390], ['B1', 'de', 390], ['B2', 'ar', 1280], ['C1', 'ar', 390]]) {
+    await F.enrolEmail(L, email, [lv], undefined, { gate: true }); const U = F.sql(`SELECT lic_key FROM users WHERE email = '${email}'`)[0], lic = String(U.lic_key).toUpperCase().replace(/[^A-Z0-9]/g, '').replace(/(.{4})(?=.)/g, '$1-'), first = (M.lv[lv] || [])[0], n = Date.now();
+    if (first) F.sql(`INSERT OR REPLACE INTO book_progress (lic_key, band, data, updated) VALUES ('${lic}', ${first}, '{"opened":{"1":${n - 9},"2":${n}},"done":{"1":true}}', ${n})`);
+    const c = await b.newContext({ viewport: { width: w, height: 844 }, baseURL: L, isMobile: w < 500, hasTouch: w < 500 }); await c.addCookies([{ name: ck.slice(0, i), value: ck.slice(i + 1), url: L }]); const p = await c.newPage(); p.on('pageerror', (e) => e.message === 'gis is not defined' || err.push(lv + ': ' + e.message)); await p.addInitScript((l) => { try { localStorage.setItem('dd_lang', l); } catch {} }, lang);
+    const T = `${lv} ${lang}: `, wide = async (n) => ok(T + n + ' fits', (await p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)) <= 0);
+    await p.goto('/app/'); await p.waitForSelector('#contC'); const y = await p.evaluate(() => ({ b: document.querySelector('#contC').getBoundingClientRect().top, o: [...document.querySelectorAll('#view .card:not(#contC)')].filter((x) => !x.closest('#liveC')).map((x) => x.getBoundingClientRect().top) }));
+    ok(T + 'Home: the book is the first card', y.o.every((x) => x > y.b)); await wide('Home'); if (SHOT) await p.screenshot({ path: `${SHOT}/bf_${lv}.png` });
+    const nav = await p.evaluate(() => [...document.querySelectorAll('.navtabs [data-v]')].slice(0, 3).map((x) => x.dataset.v).join()); ok(T + 'menu: home, books, course', nav === 'home,mybooks,learn', nav);
+    if (first) ok(T + 'Home continues chapter 2', (await p.getAttribute('#contC .btn.gold', 'href')) === `/api/me/books?to=${encodeURIComponent(`/band${first}/#k2`)}`);
+    const strip = await p.locator('.bkS a').count(); if (first) ok(T + 'the other books of the level', strip === M.lv[lv].length - 1 + M.pub[lv].length, String(strip));
+    await p.goto('about:blank'); await p.goto('/app/#learn'); await p.waitForSelector('#contC'); await wide('course');
+    if (first) { const wk = await p.$$eval('.cw', (x) => x.map((d) => { const a = d.querySelector('.bkw'); return a && [a.getAttribute('href'), a.textContent.replace(/\s+/g, ' ')]; })); ok(T + 'every week has its chapters', wk.length >= 8 && wk.every((x) => x && /band\d+%2F%23k\d+/.test(x[0])), wk[0] && wk[0][1]); ok(T + 'week 1 goes on with chapter 2', wk[0][0].endsWith(`band${first}%2F%23k2`)); }
+    const g = G.find((t) => t.lv === lv && M.gram[t.id]) || G.find((t) => t.lv === lv); F.sql(`DELETE FROM course_override WHERE user_id = (SELECT id FROM users WHERE email = '${email}')`);
+    if (first) { const g1 = (await p.evaluate(async (lv) => (await (await fetch('/api/me/course?lv=' + lv)).json()).weeks[0].items.find((x) => x.k === 'gram').id, lv)); await p.goto('about:blank'); await p.goto(`/app/#gram/${lv}/${g1}`); await p.waitForSelector('#g-' + g1 + ', .qz, #gBook', { timeout: 15000 }); await p.waitForTimeout(800); const n = await p.locator('#gBook a').count(); ok(T + 'grammar lesson leads to its chapters', n >= 1 === !!M.gram[g1], g1 + ' ' + n); await wide('lesson');
+      // into the book and back into the lesson
+      if (n) { await p.locator('#gBook a').first().click(); await p.waitForURL(/\/band\d+\//, { timeout: 25000 }).catch(() => {}); ok(T + 'the chapter opens', /\/band\d+\/(\?lang=\w\w)?#k\d+/.test(p.url()), p.url().slice(0, 60));
+        const k = p.url().match(/#k(\d+)/)[1]; await p.goto(p.url().split('#')[0] + `#k${k}/speak`); await p.waitForSelector('.dabei-after', { timeout: 20000 }).catch(() => {}); const hr = await p.$$eval('.dabei-after a', (x) => x.map((a) => a.getAttribute('href'))); ok(T + 'the end of the chapter leads to its lessons and the course', hr.length >= 2 && hr.slice(0, -1).every((x) => G.some((t) => x.endsWith(`/app/#gram/${t.lv}/${t.id}`))) && hr[hr.length - 1].endsWith('/app/#learn'), hr.join(' ')); await wide('book'); if (SHOT) await p.locator('.dabei-after').screenshot({ path: `${SHOT}/bf_after_${lv}.png` }).catch(() => {}); } }
+    await c.close(); }
+  ok('no script errors', !err.length, [...new Set(err)].join(' | ')); await b.close(); console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);
+})().catch((e) => { console.log('FAIL', e); process.exit(1); });

@@ -155,7 +155,7 @@
     : active ? [["-", GL[0]], ["home", "chart-line"], ["learn", "rocket"], ["gram", "language"], ["read", "cards"], ["hear", "headset"], ["words", "star"], ["write", "notebook"], ["speak", "microphone"], ["watch", "player-play"], ["fun", "movie"], ["prep", "shield-check"], ["beruf", "briefcase"], ["interview", "video"], ["hire", "phone"], ["-", GL[1]], ["sess", "video"], ["hw", "checklist"], ["exam", "target"], ["msgs", "message-circle"], ["files", "notebook"], ["-", GL[2]], ["certs", "certificate"], ["rank", "award"], ["germany", "plane"], ["placement", "school"], ["acct", "user-check"]]
     : [["-", GL[0]], ["home", "chart-line"], ["shop", "shopping-cart"], ["placement", "school"], ["msgs", "message-circle"], ["germany", "plane"], ["acct", "user-check"], ["-", SX.after], ...[["learn", "rocket"], ["gram", "language"], ["read", "cards"], ["hear", "headset"], ["words", "star"], ["write", "notebook"], ["speak", "microphone"], ["watch", "player-play"], ["fun", "movie"], ["prep", "shield-check"], ["beruf", "briefcase"], ["interview", "video"], ["hire", "phone"]].map(([k, ic]) => [k, ic, 1])];
   if (active) tabs.splice(tabs.findIndex((t) => t[0] === "certs"), 0, ["shop", "shopping-cart"]);
-  if (canLearn) tabs.splice(tabs.findIndex((t) => t[0] === "learn") + 1, 0, ["mybooks", "book-2"]);
+  if (canLearn) tabs.splice(tabs.findIndex((t) => t[0] === "home") + 1, 0, ["mybooks", "book-2"]);   // the interactive books come first
   // sections outside this account's plan (server: plan_access): the tab stays visible with a lock and opens the packages
   const SECK = ["gram", "read", "hear", "write", "speak", "watch", "fun", "prep", "beruf", "interview", "hire"];
   const secOff = (k) => canLearn && !ENT.all && SECK.includes(k) && Array.isArray(ENT.sec) && !ENT.sec.includes(k);
@@ -171,13 +171,13 @@
   // the side menu on wider screens is unchanged. Bottom bar per account: active course, free trial, no plan yet.
   const lab = (k) => (k === "mybooks" ? DDMyBooks.T[lang].t : k === "mag" && DR ? DR.labels.mag : k === "shop" ? SX.shop : k === "placement" ? X.pl : k === "words" ? DL.labels.vocab : ["learn", "read", "write", "prep", "fun", "hear", "beruf", "gram", "interview", "hire", "kids"].includes(k) ? DL.labels[k] : k === "speak" ? DL.labels.speakL : ["x"].includes(k) ? DL.labels[k] : X[k]);
   const MN = { ar: { menu: "القائمة", close: "إغلاق", main: "التنقل الرئيسي" }, en: { menu: "Menu", close: "Close", main: "Main navigation" }, de: { menu: "Menü", close: "Schließen", main: "Hauptnavigation" } }[lang];
-  const BK = (KID ? ["kids", "sess", "msgs", "acct"] : active ? ["home", "learn", "hw", "msgs"] : onTrial ? ["home", "learn", "shop", "msgs"] : ["home", "shop", "placement", "msgs"]).filter((k) => tabs.some((t) => t[0] === k));
+  const BK = (KID ? ["kids", "mybooks", "sess", "msgs"] : active ? ["home", "mybooks", "learn", "hw"] : onTrial ? ["home", "mybooks", "learn", "shop"] : ["home", "shop", "placement", "msgs"]).filter((k) => tabs.some((t) => t[0] === k));
   const plChip = (() => { const pkN = (v) => (typeof v === "string" ? v : (v && (v[lang] || v.en || v.ar || v.de)) || ""), pk = active && ME.enrollment ? (C.packages || []).find((p) => p.id === ME.enrollment.package) : null;
     const top = pk && (pk.id === "komplett" || pk.id === "ziel"), t = pk ? (top ? "👑 " : "⭐ ") + pkN(pk.name) : active ? "⭐ " + ({ ar: "مشترك", en: "Subscribed", de: "Abonniert" }[lang]) : onTrial ? ({ ar: "تجربة مجانية", en: "Free trial", de: "Gratis-Test" }[lang]) : ({ ar: "الخطة المجانية", en: "Free plan", de: "Gratis" }[lang]);
     return `<button type="button" id="plChip" data-bv="${active || KID ? "home" : "shop"}" title="${esc(t)}" dir="auto" style="min-height:32px;border:0;cursor:pointer;border-radius:20px;padding:5px 12px;font:700 13px var(--fl);white-space:nowrap;max-width:46vw;overflow:hidden;text-overflow:ellipsis;${active ? (top ? "background:linear-gradient(135deg,#f6c453,#e09b16);color:#1d1400" : "background:#1B7353;color:#fff") : "background:#EEF1F6;color:#33405c"}">${(() => { const m = String(t).match(/^(\S+\s+\S+)(\s.*)$/); return m && pk ? `${esc(m[1])}<span class="plr">${esc(m[2])}</span>` : esc(t); })()}</button>`; })();
   $("#nav").innerHTML = `<a href="/" aria-label="dabei Deutsch"><img src="/assets/logo-dark.svg" alt="dabei Deutsch"></a>${plChip}<div class="lsw" role="group" aria-label="Language">${[["ar", "ع"], ["en", "EN"], ["de", "DE"]].map(([k, n]) => `<button type="button" data-l="${k}" class="${lang === k ? "on" : ""}" aria-pressed="${lang === k}" lang="${k}">${n}</button>`).join("")}</div><div class="navtabs" id="navSheet" aria-label="${MN.menu}"><div class="mhead"><b>${MN.menu}</b><button type="button" class="mx" data-mclose aria-label="${MN.close}">${icon("x")}</button></div>${tabs.map(([k, ic, lk]) => k === "-" ? `<div class="ng">${ic}</div>` : `<button data-v="${k}"${lk ? ' class="lk"' : ""}>${icon(ic)} ${lab(k)}${k === "msgs" ? ` <span class="b" id="unread">${ME.unread || ""}</span>` : ""}${lk ? `<svg class="ic lki" aria-hidden="true"><use href="/assets/icons.svg#i-lock"/></svg>` : ""}</button>`).join("")}<button type="button" class="mout" data-logout>${icon("logout")} ${X.out}</button></div>
     <div class="foot"><span class="un">${esc(ME.user.name)}</span><br><a href="#" id="logout" style="color:#AEB8D0">${X.out}</a></div>
-    <div class="nscrim" data-mclose></div><nav class="bnav" id="bnav" aria-label="${MN.main}">${BK.map((k) => `<button type="button" data-bv="${k}">${icon(tabs.find((t) => t[0] === k)[1])}<span>${lab(k)}</span>${k === "msgs" ? `<span class="b" id="unreadB">${ME.unread || ""}</span>` : ""}</button>`).join("")}<button type="button" data-menu aria-controls="navSheet" aria-expanded="false">${icon("menu-2")}<span>${MN.menu}</span></button></nav>`;
+    <div class="nscrim" data-mclose></div><nav class="bnav" id="bnav" aria-label="${MN.main}">${BK.map((k) => `<button type="button" data-bv="${k}">${icon(tabs.find((t) => t[0] === k)[1])}<span>${lab(k)}</span>${k === "msgs" ? `<span class="b" id="unreadB">${ME.unread || ""}</span>` : ""}</button>`).join("")}<button type="button" data-menu aria-controls="navSheet" aria-expanded="false">${icon("menu-2")}<span>${MN.menu}</span>${BK.includes("msgs") ? "" : `<span class="b" id="unreadB">${ME.unread || ""}</span>`}</button></nav>`;
   document.documentElement.classList.add("has-bnav");
   $("#logout").onclick = async (e) => { e.preventDefault(); leaving = true; forget(); await post("/api/auth/logout", {}); location.replace("/"); };
   // Dabei Arcade: the link appears only when the server opens it for this account (switched off = nothing shown)
@@ -200,25 +200,22 @@
   };
   document.addEventListener("click", (e) => { if (e.target.id === "plSkip") { try { localStorage.setItem("dd_test_skip", String(Date.now())); } catch {} e.target.closest(".card").remove(); } });
   // «continue where you left off» + Grammar Compass (progress comes from the books, saved per licence key)
-  const BANDS = { 1: "A1.1", 2: "A1.2", 3: "A1.3", 4: "A1.4", 5: "A1.5", 6: "A2.1", 7: "A2.2", 8: "A2.3", 9: "A2.4", 10: "A2.5", 11: "A2.6", 21: "B1.1", 22: "B1.2", 23: "B1.3", 24: "B1.4", 25: "B1.5", 26: "B1.6", 27: "B1.7", 12: "B2.1", 13: "B2.2", 14: "B2.3", 15: "B2.4", 16: "B2.5" };
   const booksTo = (to) => "/api/me/books?to=" + encodeURIComponent(to);
-  const contCard = async (lv) => {
+  const lvNow = () => String(ME.level || (ENT.levels || [])[0] || "A1").slice(0, 2).toUpperCase();
+  // the student's interactive book, first on Home (mybooks.js hero)
+  const bookHero = async () => { const box = $("#bookHero"); if (!box) return; const r = active ? await api("/api/me/continue").catch(() => ({})) : {};
+    const h = await DDMyBooks.hero({ esc, icon, lang, lv: active ? lvNow() : "A1", items: (r && r.items) || [], trial: !active, strip: active }).catch(() => ""); if (box.isConnected) { box.innerHTML = h; box.removeAttribute("aria-busy"); box.style.minHeight = ""; } return r; };
+  const contCard = async (lv, r0) => {
     const box = document.createElement("div"); box.className = "grid g2"; box.style.marginTop = "14px"; box.id = "contBox";
-    const kp = /^(A1|A2|B1|B2)$/.test(lv) ? `<div class="card"><h3 class="mt0">${X.kompass} <span class="de">${lv}</span></h3><p class="muted mt0">${X.kompassX}</p><a class="btn navy sm" href="${booksTo("/kompass/" + lv.toLowerCase())}">${X.open}</a></div>` : "";
-    box.innerHTML = `<div class="card" id="contC"><h3 class="mt0">${icon("book-2")} ${X.cont}</h3><p class="muted mt0" aria-busy="true">${{ ar: "يحمّل…", en: "Loading…", de: "Lädt…" }[lang]}</p></div>${kp}`;
+    box.innerHTML = /^(A1|A2|B1|B2)$/.test(lv) ? `<div class="card"><h3 class="mt0">${X.kompass} <span class="de">${lv}</span></h3><p class="muted mt0">${X.kompassX}</p><a class="btn navy sm" href="${booksTo("/kompass/" + lv.toLowerCase())}">${X.open}</a></div>` : "";
     const anchor = V.querySelector(".grid.g2"); if (anchor) anchor.after(box); else V.append(box);
-    let r = {}; try { r = await api("/api/me/continue"); } catch {}
+    const r = (await r0) || {};
     api("/api/me/words").then((w) => {
       if (!w || !$("#contBox")) return; const c = document.createElement("div"); c.className = "card"; c.id = "wordsC";
-      const b = w.band || ((r.items || [])[0] || {}).band || 1;
+      const b = w.band || ((r.items || []).find((x) => x.band < 100) || {}).band || 1;
       c.innerHTML = `<h3 class="mt0">${X.wordsT}</h3><p class="muted mt0">${w.total ? X.wordsX(w.total, w.due, w.learned) : X.wordsNone}</p>` + (w.total ? `<a class="btn ${w.due ? "gold" : "navy"} sm" href="${booksTo("/band" + b + "/?review=1")}">${X.wordsGo}${w.due ? " (" + w.due + ")" : ""} ${lang === "ar" ? "←" : "→"}</a>` : "");
       $("#contBox").append(c);
     }).catch(() => {});
-    const inLv = (o) => String(BANDS[o.band] || "").startsWith(lv), mine = (r.items || []).filter(inLv);
-    const first = +Object.keys(BANDS).find((n) => BANDS[n] === lv + ".1");
-    const it = mine[0] || (first ? { band: first, kap: 1, done: 0, fresh: true } : null), c = $("#contC"); if (!c) return; r.items = mine.length ? mine : it ? [it] : [];
-    c.innerHTML = it ? `<h3 class="mt0">${icon("book-2")} ${X.cont}</h3><p style="margin:0 0 4px"><b class="de">${esc(BANDS[it.band] || "Band " + it.band)} · ${X.chap} ${it.kap}</b></p><p class="muted mt0">${it.fresh ? { ar: "ابدأ من أول فصل في كتاب مستواك.", en: "Start with the first chapter of your level's book.", de: "Starte mit dem ersten Kapitel deines Niveau-Buchs." }[lang] : X.doneCh(it.done)}</p><a class="btn gold sm" href="${booksTo("/band" + it.band + "/#k" + it.kap)}">${X.contGo} ${lang === "ar" ? "←" : "→"}</a>${(r.items || []).slice(1, 3).map((o) => ` <a class="pill de" style="margin:4px" href="${booksTo("/band" + o.band + "/#k" + o.kap)}">${esc(BANDS[o.band] || o.band)} · ${o.kap}</a>`).join("")}`
-      : `<h3 class="mt0">${icon("book-2")} ${X.cont}</h3><p class="muted mt0">${X.contNone}</p><a class="btn gold sm" href="${esc(BOOKS_GO)}">${X.openBooks}</a>`;
   };
   let GDATA = null;
   const gdata = async () => GDATA || (GDATA = await fetch("/app/germany.json").then((r) => r.json()));
@@ -229,9 +226,9 @@
   // «this week» on the dashboard: course, week N of M, this week's homework as a checklist with deadlines, the next step;
   // in the first week also a short «how it works» guide (can be closed). Data: /api/me/assignments (the weekly plan).
   const WX = {
-    ar: { t: "هذا الأسبوع", of: (w, n) => `الأسبوع ${w} من ${n}`, course: "كورسك", ends: "اشتراكك حتى", todo: "واجبات الأسبوع", next: "الخطوة القادمة", all: "كل الواجبات", none: "أنهيت واجبات الأسبوع ✓ أكمل في مسار التعلّم أو ابدأ امتحانًا تجريبيًا.", late: (n) => `عندك ${n} واجب متأخر`, due: "آخر موعد", mock: "امتحان تجريبي", mockGo: "أنجزه", onT: "كيف تذاكر معنا", onX: ["كل يوم: افتح «اليوم» وأنهِ الدرس الذي حان دوره (15–30 دقيقة).", "كل أسبوع: سلّم واجبات الأسبوع – القراءة والاستماع تمرين، والكتابة والكلام يصحّحهما الترينر.", "احجز جلسة المحادثة مع الترينر من «جلسات المحادثة».", "قبل آخر المستوى: خذ الامتحان التجريبي، وبعدها امتحان المستوى والشهادة."], ok: "فهمت" },
-    en: { t: "This week", of: (w, n) => `Week ${w} of ${n}`, course: "Your course", ends: "Subscription until", todo: "This week's homework", next: "Next step", all: "All homework", none: "This week's homework is done ✓ Go on with the learning path or try a mock exam.", late: (n) => `${n} homework late`, due: "Due", mock: "Mock exam", mockGo: "Start", onT: "How learning works here", onX: ["Every day: open «Today» and finish the next lesson (15–30 min).", "Every week: hand in the week's homework – reading and listening are practice, writing and speaking are marked by your trainer.", "Book your speaking session with your trainer under «Speaking sessions».", "Before the end of the level: take the mock exam, then the level exam and your certificate."], ok: "Got it" },
-    de: { t: "Diese Woche", of: (w, n) => `Woche ${w} von ${n}`, course: "Dein Kurs", ends: "Abo bis", todo: "Hausaufgaben der Woche", next: "Nächster Schritt", all: "Alle Hausaufgaben", none: "Die Hausaufgaben dieser Woche sind erledigt ✓ Weiter im Lernpfad oder mach eine Probeprüfung.", late: (n) => `${n} Hausaufgaben verspätet`, due: "Fällig", mock: "Probeprüfung", mockGo: "Starten", onT: "So lernst du hier", onX: ["Jeden Tag: «Heute» öffnen und die nächste Lektion machen (15–30 Min.).", "Jede Woche: die Hausaufgaben der Woche abgeben – Lesen und Hören sind Übung, Schreiben und Sprechen korrigiert dein Trainer.", "Buche deine Sprechstunde mit dem Trainer unter «Sprechstunden».", "Vor dem Ende des Niveaus: Probeprüfung, dann Niveauprüfung und Zertifikat."], ok: "Verstanden" },
+    ar: { t: "هذا الأسبوع", of: (w, n) => `الأسبوع ${w} من ${n}`, course: "كورسك", ends: "اشتراكك حتى", todo: "واجبات الأسبوع", next: "الخطوة القادمة", all: "كل الواجبات", none: "أنهيت واجبات الأسبوع ✓ أكمل في مسار التعلّم أو ابدأ امتحانًا تجريبيًا.", late: (n) => `عندك ${n} واجب متأخر`, due: "آخر موعد", mock: "امتحان تجريبي", mockGo: "أنجزه", onT: "كيف تذاكر معنا", onX: ["ابدأ بكتابك التفاعلي: كل يوم فصل أو جزء منه (شاهد، اقرأ، حلّ التمارين).", "بعد الكتاب: افتح «اليوم» وأنهِ الدرس الذي حان دوره (15–30 دقيقة). درس القواعد يفتح لك فصله في الكتاب.", "كل أسبوع: سلّم واجبات الأسبوع – القراءة والاستماع تمرين، والكتابة والكلام يصحّحهما الترينر.", "احجز جلسة المحادثة مع الترينر من «جلسات المحادثة».", "قبل آخر المستوى: خذ الامتحان التجريبي، وبعدها امتحان المستوى والشهادة."], ok: "فهمت" },
+    en: { t: "This week", of: (w, n) => `Week ${w} of ${n}`, course: "Your course", ends: "Subscription until", todo: "This week's homework", next: "Next step", all: "All homework", none: "This week's homework is done ✓ Go on with the learning path or try a mock exam.", late: (n) => `${n} homework late`, due: "Due", mock: "Mock exam", mockGo: "Start", onT: "How learning works here", onX: ["Start with your interactive book: a chapter or part of one every day (watch, read, do the exercises).", "After the book: open «Today» and finish the next lesson (15–30 min). A grammar lesson links to its chapter in the book.", "Every week: hand in the week's homework – reading and listening are practice, writing and speaking are marked by your trainer.", "Book your speaking session with your trainer under «Speaking sessions».", "Before the end of the level: take the mock exam, then the level exam and your certificate."], ok: "Got it" },
+    de: { t: "Diese Woche", of: (w, n) => `Woche ${w} von ${n}`, course: "Dein Kurs", ends: "Abo bis", todo: "Hausaufgaben der Woche", next: "Nächster Schritt", all: "Alle Hausaufgaben", none: "Die Hausaufgaben dieser Woche sind erledigt ✓ Weiter im Lernpfad oder mach eine Probeprüfung.", late: (n) => `${n} Hausaufgaben verspätet`, due: "Fällig", mock: "Probeprüfung", mockGo: "Starten", onT: "So lernst du hier", onX: ["Beginne mit deinem interaktiven Buch: jeden Tag ein Kapitel oder ein Teil davon (ansehen, lesen, üben).", "Nach dem Buch: «Heute» öffnen und die nächste Lektion machen (15–30 Min.). Jede Grammatiklektion führt zu ihrem Kapitel im Buch.", "Jede Woche: die Hausaufgaben der Woche abgeben – Lesen und Hören sind Übung, Schreiben und Sprechen korrigiert dein Trainer.", "Buche deine Sprechstunde mit dem Trainer unter «Sprechstunden».", "Vor dem Ende des Niveaus: Probeprüfung, dann Niveauprüfung und Zertifikat."], ok: "Verstanden" },
   }[lang];
   const weekCard = async (e) => {
     const box = $("#weekC"); if (!box) return;
@@ -316,6 +313,7 @@
       };
     },
     async home() {
+      const BOOKSLOT = '<div id="bookHero" aria-busy="true" style="min-height:300px"><span class="skel"></span></div>';
       const todaySlot = '<div id="todaySlot" aria-busy="true" style="margin-block:14px"><span class="skel"></span></div>';
       const todayCard = async () => {
         const slot = $("#todaySlot");
@@ -332,23 +330,22 @@
         V.innerHTML = top(X.hi(esc(ME.user.name.split(" ")[0]))) + graceCard() + emailCard() + certCard() + plCard() + trialCard() + ((ME.ent || {}).expired ? "" : `<div class="card" style="border:2px solid var(--gold)"><h3>${icon("clock")} ${X.pending}</h3><p class="muted">${X.pendingX}</p><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn wa" target="_blank" rel="noopener" href="${wa(num, subMsg())}">${icon("brand-whatsapp")} ${X.buy}</a><a class="btn navy" href="/#packages">${X.seePk}</a><a class="btn soft" href="/test/">${X.test}</a></div></div>`) + `<div class="card" style="margin-top:14px">${pkCards()}</div><div class="card" style="margin-top:14px" id="homeShop"></div>`;
         shopBlock(false).then((h) => { const b = $("#homeShop"); if (b) { if (h) b.innerHTML = h; else b.remove(); } });
         if (canLearn) {
-          (V.querySelector("#trialC") || V.querySelector(".topline")).insertAdjacentHTML("afterend", todaySlot);
+          (V.querySelector("#trialC") || V.querySelector(".topline")).insertAdjacentHTML("afterend", (ME.ent && ME.ent.trial ? BOOKSLOT : "") + todaySlot); bookHero();
           todayCard();
         }
         return;
       }
       const e = ME.enrollment, ex = ME.exam || {}, pr = ex.total ? Math.round(((ex.total - ex.open) / ex.total) * 100) : 0;
       const ns = ME.next_session;
-      V.innerHTML = top(X.hi(esc(ME.user.name.split(" ")[0])), `<a class="btn gold" href="${esc(BOOKS_GO)}">${icon("book-2")} ${X.books}</a>`) +
-        `<div id="liveC"></div>` + badge() + graceCard() + emailCard() + certCard() + plCard() + `<div class="kp"><div class="card"><small>${X.level}</small><b class="de">${esc(ME.level)}</b><small class="de">${e.levels.join(" → ")}</small></div><div class="card"><small>${X.pts}</small><b>${fmt(ME.points)}</b></div><div class="card"><small>${X.streak}</small><b>🔥 ${ME.streak}</b></div><div class="card"><small>${X.rankM}</small><b>${ME.points > 0 ? "#" + ME.rank : "—"}</b></div></div>
+      V.innerHTML = top(X.hi(esc(ME.user.name.split(" ")[0]))) +
+        `<div id="liveC"></div>${BOOKSLOT}` + badge() + graceCard() + emailCard() + certCard() + plCard() + `<div class="kp"><div class="card"><small>${X.level}</small><b class="de">${esc(ME.level)}</b><small class="de">${e.levels.join(" → ")}</small></div><div class="card"><small>${X.pts}</small><b>${fmt(ME.points)}</b></div><div class="card"><small>${X.streak}</small><b>🔥 ${ME.streak}</b></div><div class="card"><small>${X.rankM}</small><b>${ME.points > 0 ? "#" + ME.rank : "—"}</b></div></div>
         ${DR ? `<button class="btn soft" data-go="mag" style="margin:12px 0">${icon("sparkles")} ${esc(lab("mag"))} · XP</button>` : ""}<div id="onbC"></div><div id="weekC"></div>${planCard()}
         <div class="grid g2" style="margin-top:14px"><div class="card" style="display:flex;flex-wrap:wrap;gap:18px;align-items:center"><div class="lvl-ring" style="--p:${pr}"><div>${ex.total - ex.open}/${ex.total}<small>${X.progress}</small></div></div><div><h3 class="mt0">${X.progress} <span class="de">${esc(ME.level)}</span></h3><p class="muted mt0">${X.hwDone(ex.total - ex.open, ex.total)}</p>
           <button class="btn navy sm" data-go="${ex.open ? "hw" : "exam"}">${ex.open ? X.hw : X.exam}</button></div></div>
           <div class="card"><h3 class="mt0">${icon("calendar")} ${X.next}</h3>${ns ? `<p><b>${dt(ns.starts_at)}</b><br><span class="muted">${esc(ns.title || "")}</span></p>` : `<p class="muted">${X.none}</p>`}<p class="muted mt0">${X.sessUsed(e.sessions_used, e.sessions_total)}</p><button class="btn soft sm" data-go="sess">${X.sess}</button></div></div>
-        ${ME.user.lic_key ? `<div class="card" style="margin-top:14px"><h3 class="mt0">${icon("book-2")} ${{ ar: "كتبك التفاعلية", en: "Your interactive books", de: "Deine interaktiven Bücher" }[lang]}</h3><p class="muted mt0" style="font-size:14px">${{ ar: "الكتب مربوطة بحسابك هذا فقط. على أي جهاز: ادخل بنفس الحساب واضغط «افتح الكتب».", en: "The books are linked to this account only. On any device: sign in with this account and tap «Open books».", de: "Die Bücher sind nur mit diesem Konto verbunden. Auf jedem Gerät: mit diesem Konto anmelden und «Bücher öffnen» tippen." }[lang]}</p><a class="btn navy sm" href="${esc(BOOKS_GO)}">${X.openBooks} ${lang === "ar" ? "←" : "→"}</a></div>` : ""}
         ${ME.certificates.length ? `<div class="card" style="margin-top:14px"><h3 class="mt0">${icon("certificate")} ${X.certs}</h3>${ME.certificates.map((c) => `<a class="pill de" style="margin:4px" href="/cert/?id=${encodeURIComponent(c.id)}" target="_blank">${esc(c.level)} · ${c.score}%</a>`).join("")}</div>` : ""}`;
       DDLive.home($("#liveC"), ns, { post, esc, icon, lang, dt });
-      if (ME.user.lic_key) contCard(String(ME.level || "").slice(0, 2).toUpperCase());
+      const r0 = bookHero(); if (ME.user.lic_key) contCard(lvNow(), r0);
       V.querySelector(".kp").insertAdjacentHTML("afterend", todaySlot);
       todayCard(); weekCard(e);
     },
@@ -593,7 +590,7 @@
   views.interview = (id) => DI.views.interview(id);
   views.hire = (id, step) => DH.view(id, step);
   views.kids = (id, step) => DK.view(id, step);
-  views.mybooks = () => DDMyBooks.view(V, { api, esc, icon, lang, top });
+  views.mybooks = () => DDMyBooks.view(V, { api, esc, icon, lang, top, level: lvNow() });
   if (KID) views.home = () => DK.view();
   if (FAMILY.kind === "parent" || KIDS_OF.length) { const a = document.createElement("a"); a.className = "arcl"; a.href = "/parent/"; a.textContent = { ar: "👪 متابعة أطفالي", en: "👪 My children", de: "👪 Meine Kinder" }[lang]; ($("#nav .navtabs") || $("#nav")).append(a); }
   const FX = { ar: { par: "👪 متابعة أطفالي", parX: "دروس كل طفل اليوم وهذا الأسبوع، وتقدّمه، واشتراكه.", open: "افتح لوحة ولي الأمر", who: "الاشتراك لمن؟", me: "لي أنا", ask: "اطلب من ولي أمرك", askX: "هذا الجزء يفتح بالاشتراك. ولي أمرك يشترك لك من حسابه، ثم تجده مفتوحًا هنا.", back: "ارجع إلى دروسي", t: "ولي الأمر يتابعني", x: "أعطِ هذا الرمز لولي أمرك. يكتبه في حسابه فيرى تقدّمك في الدروس فقط، ولا يرى رسائلك ولا مشترياتك. الرمز صالح ليوم واحد.", b: "أنشئ رمز متابعة", see: "يتابعك الآن:", rm: "إيقاف", add: "هل أنت ولي أمر؟ أنشئ حسابًا لطفلك وتابعه.", login: "اسم الدخول", chg: "لتغيير كلمة المرور اطلب من ولي أمرك." },

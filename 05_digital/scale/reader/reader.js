@@ -92,6 +92,10 @@
       fb: "Kurze Erklärung des Themas (Grammatik-Kompass)", vids: "Muttersprachler erklären es", vidSame: "Video zu diesem Thema: siehe oben", speed: "Tempo", back5: "5 s zurück", a: "Satzanfang setzen (A)", b: "Satzende setzen (B)", loop: "A–B wiederholen", rec: "Dich aufnehmen", stop: "Stopp", me: "Meine Stimme", cmp: "Vergleichen", noMic: "Mikrofon nicht verfügbar", recNote: "Markiere einen Satz mit A und B und nimm dich auf: Der Satz läuft und du sprichst mit. „Vergleichen“ spielt erst das Original, dann dich.", cc: "Deutsche Untertitel sind an.", recOn: "Aufnahme läuft …", send: "An meinen Trainer senden", sending: "Wird gesendet …", sent: "Gesendet ✓ Dein Trainer hört es an und antwortet dir in deinen Nachrichten auf der Plattform.", sendLogin: "Bitte melde dich zuerst in diesem Browser auf der Plattform an und tippe dann noch einmal auf «Senden».", sendPlan: "Aufnahmen an den Trainer senden ist Teil eines Abos.", sendFail: "Nicht gesendet. Prüfe deine Verbindung und tippe noch einmal auf «Senden».", sendDup: "Diese Aufnahme wurde schon gesendet.", sendMany: "Du hast heute schon viele Aufnahmen gesendet. Bitte morgen wieder.", sendBig: "Diese Aufnahme ist zu lang zum Senden. Nimm einen kürzeren Teil auf (bis 2½ Minuten).", recMax: "Nach 2½ Minuten gestoppt – länger kann eine Aufnahme nicht sein." }
   };
   var t = function (k) { return (T[lang] || T.en)[k]; };
+  // the grammar lesson of the platform for a compass topic (public/learn/grammar.json); these topics have no lesson of their own
+  var NOLES = "a1-praepositionen a1-praeteritum a1-es-gibt-man a1-vergleich a1-reflexiv a2-basis a2-modalverben a2-indirekte-fragen a2-relativsaetze a2-passiv a2-trennbar-lassen a2-wortbildung b1-kausal-konzessiv b1-als-ob b1-indirekte-rede b1-futur b1-wortbildung b1-satzstellung b1-redemittel b1-praep b2-konjunktiv2 b2-relativsaetze b2-verben-praep b2-temporal b2-wortbildung b2-reflexiv-lassen".split(" ");
+  var LES = { en: ["Practise this rule on the platform", "After this chapter", "Do the same grammar as a lesson with a check, then go on with your course."], ar: ["تمرّن على هذه القاعدة في المنصة", "بعد هذا الفصل", "حلّ درس نفس القاعدة مع التصحيح، ثم أكمل مسار التعلّم."], de: ["Diese Regel auf der Plattform üben", "Nach diesem Kapitel", "Mach dieselbe Grammatik als Lektion mit Korrektur und geh dann im Kurs weiter."] };
+  function lessonHref(topic) { return NOLES.indexOf(topic) < 0 ? MAINO + "/app/#gram/" + LEVEL + "/" + topic : ""; }
   var TABS = ["start", "video", "words", "grammar", "practice", "speak"], TABN = { start: "Start", video: "Video & Transkript", words: "Wortschatz", grammar: "Grammatik", practice: "Übungen", speak: "Sprechen" };
 
   // ---------- explanation language (data swap, then the page is drawn again) ----------
@@ -306,6 +310,7 @@
         if (!$(".dabei-kp", box)) {
           var a = document.createElement("a"); a.className = "dabei-kp"; a.href = "/kompass/" + LEVEL.toLowerCase() + "?lang=" + lang + "#" + topic; a.target = "_blank"; a.rel = "noopener";
           a.textContent = "" + t("kompass"); inner.appendChild(a);
+          if (lessonHref(topic)) { var le = document.createElement("a"); le.className = "dabei-kp dabei-les"; le.href = lessonHref(topic); le.textContent = "✍️ " + (LES[lang] || LES.en)[0]; inner.appendChild(document.createTextNode(" ")); inner.appendChild(le); }
         }
         var list = X.vids && X.vids[topic];
         if (!list || !list.length) return;
@@ -327,6 +332,13 @@
       bar.innerHTML = (prev ? '<a class="btn sec" href="' + prev.href + '">' + esc(prev.txt) + "</a>" : "<span></span>") +
         '<span class="dabei-dots" aria-hidden="true">' + TABS.map(function (x, k) { return '<i class="' + (k === ti ? "on" : k < ti ? "past" : "") + '"></i>'; }).join("") + "</span>" +
         '<a class="btn" href="' + nxt.href + '">' + esc(nxt.txt) + "</a>";
+      // the chapter is finished: its grammar as lessons of the platform, and the way back into the course
+      if (X && ti === TABS.length - 1 && !$(".dabei-after", body)) {
+        var LA = LES[lang] || LES.en, tps = []; (ch.grammar || []).forEach(function (g) { var tp = topicOf(ch, g); if (tp && lessonHref(tp) && !tps.some(function (y) { return y[0] === tp; })) tps.push([tp, g.title_de]); });
+        var af = document.createElement("aside"); af.className = "dabei-after"; af.style.cssText = "margin:22px 0 8px;padding:14px 16px;border:2px solid #F5B700;border-radius:12px;background:#FFF9E6;color:#14213D";
+        af.innerHTML = "<b>" + esc(LA[1]) + "</b><br><small>" + esc(LA[2]) + '</small><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">' + tps.slice(0, 4).map(function (y) { return '<a class="btn sec" style="white-space:normal" href="' + lessonHref(y[0]) + '">✍️ <bdi lang="de">' + esc(y[1]) + "</bdi></a>"; }).join("") + '<a class="btn" href="' + MAINO + '/app/#learn">' + esc({ en: "Back to my course", ar: "العودة إلى مسار التعلّم", de: "Zurück zu meinem Kurs" }[lang] || "Back to my course") + " →</a></div>";
+        body.appendChild(af);
+      }
       // audit #16: a question about this chapter goes straight to the trainer chat on the platform, chapter already named
       if (!$(".dabei-ask", body)) {
         var AQ = { en: ["Stuck on something in this chapter?", "Ask your trainer", "Your trainer answers in the chat on the platform."], ar: ["هل هناك شيء غير واضح في هذا الفصل؟", "اسأل الترينر", "الترينر يرد عليك في رسائل المنصة."], de: ["Etwas in diesem Kapitel unklar?", "Frag deinen Trainer", "Dein Trainer antwortet im Chat auf der Plattform."] }[lang] || [];

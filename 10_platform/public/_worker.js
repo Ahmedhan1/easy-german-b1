@@ -1051,6 +1051,7 @@ async function api(req, env, ctx, p) {
         const out = {}, lv = str(b.level, 4) || "A1";
         if (str(b.text, 4000).length > 10) out.writing = await assessWriting(env, cfg, L, str(b.task, 600), lv, str(b.text, 4000));
         if (/^hw\/[\w.-]+$/.test(b.audio_key || "")) { const o = await env.UPLOADS.get(b.audio_key); if (o) out.speaking = await assessSpeaking(env, cfg, L, str(b.task, 600), lv, await stt(env, cfg, await o.blob(), o.httpMetadata?.contentType || "audio/webm")); }
+        if (out.writing && str(b.ref, 80)) await saveWork(env.DB, await userSession(env, req), "write", lv, str(b.ref, 80), Number.isFinite(+out.writing.score) ? Math.round(+out.writing.score) : null, { task: str(b.task, 600), text: str(b.text, 4000), ai: out.writing });
         return json({ ok: true, ai: out });
       }
       if (p === "/api/ai/chat") {
@@ -1726,6 +1727,24 @@ let actReady = false;
 /** @param {D1Database} DB */
 async function activityTable(DB) { if (actReady) return;
   await DB.batch([DB.prepare("CREATE TABLE IF NOT EXISTS activity (id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER NOT NULL, at TEXT NOT NULL, items TEXT NOT NULL)"), DB.prepare("CREATE INDEX IF NOT EXISTS activity_user ON activity(user_id, at)")]); actReady = true; }
+// what a student answered or wrote in an exercise (questions with the given answer, texts with the correction), so that the
+// trainer can open the work itself and not only the score. Best effort: it never stands in the way of the exercise.
+let workReady = false;
+/** @param {D1Database} DB */
+async function workTable(DB) { if (workReady) return;
+  await DB.batch([DB.prepare("CREATE TABLE IF NOT EXISTS student_work (id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER NOT NULL, at TEXT NOT NULL, k TEXT NOT NULL, lv TEXT, item TEXT, score INTEGER, data TEXT NOT NULL)"), DB.prepare("CREATE INDEX IF NOT EXISTS student_work_user ON student_work(user_id, at)")]); workReady = true; }
+const WORK_K = ["gram", "voc", "read", "hear", "fun", "test", "mock", "write", "speak", "dict", "beruf", "interview", "kids", "hire"];
+/** @param {D1Database} DB @param {any} u @param {string} k @param {string} lv @param {string} item @param {number|null} score @param {any} data */
+async function saveWork(DB, u, k, lv, item, score, data) {
+  if (!u || u.role !== "student" || !WORK_K.includes(k)) return;
+  const txt = JSON.stringify(data); if (txt.length > 24000) return;
+  try { await workTable(DB); const t = Date.now();   // at most 300 a day and student
+    await DB.prepare("INSERT INTO student_work (user_id, at, k, lv, item, score, data) SELECT ?1,?2,?3,?4,?5,?6,?7 WHERE (SELECT COUNT(*) FROM student_work WHERE user_id = ?1 AND at > ?8) < 300").bind(u.id, new Date(t).toISOString(), k, lv, item, score, txt, new Date(t - 864e5).toISOString()).run();
+    if (Math.random() < 0.01) await DB.prepare("DELETE FROM student_work WHERE at < ?1").bind(new Date(t - 400 * 864e5).toISOString()).run();
+  } catch {}
+}
+/** the questions of a quiz as short rows: question, given answer, right?, right answer @param {any} v @returns {any[][]} */
+const workRows = (v) => (Array.isArray(v) ? v : []).slice(0, 80).map((/** @type {any} */ r) => Array.isArray(r) ? [str(r[0], 300), str(r[1], 300), r[2] ? 1 : 0, str(r[3], 300)] : ["", "", 0, ""]);
 /** @param {string} before @param {Record<string, any>} after @returns {any[][]} */
 function learnDiff(before, after) {
   let o = /** @type {Record<string, any>} */ ({}); try { o = JSON.parse(before) || {}; } catch {}
@@ -1736,6 +1755,34 @@ function learnDiff(before, after) {
       out.push([k, String(id).slice(0, 60), typeof a[id] === "number" && a[id] > 1 ? Math.min(100, Math.round(a[id])) : null]); }
   }
   return out;
+}
+// the student's whole file for the trainer: the books with the answers written in them, homework with text and recording,
+// every exercise that can be opened, exams, articles and the word bank
+/** @param {Env} env @param {any} u */
+async function studentFile(env, u) {
+  const DB = env.DB; await workTable(DB);
+  const q = (/** @type {string} */ sql, /** @type {any} */ v = u.id) => DB.prepare(sql).bind(v).all().then((r) => /** @type {any[]} */ (r.results || [])).catch(() => /** @type {any[]} */ ([]));
+  const J = (/** @type {any} */ x) => { try { return JSON.parse(x) || {}; } catch { return {}; } };
+  const lic = String(u.lic_key || "").toUpperCase().replace(/[^A-Z0-9]/g, "").replace(/(.{4})(?=.)/g, "$1-");
+  const [bk, work, subs, ex, rd, vc, lp] = await Promise.all([
+    lic ? q("SELECT band, data, updated FROM book_progress WHERE lic_key = ?1 ORDER BY updated DESC", lic) : [],
+    q("SELECT id, at, k, lv, item, score FROM student_work WHERE user_id = ?1 ORDER BY id DESC LIMIT 400"),
+    q("SELECT s.id, s.created, s.text, s.audio_key, s.ai, s.grade, s.feedback, s.status, s.late, a.title, a.level, a.task FROM submissions s LEFT JOIN assignments a ON a.id = s.assignment_id WHERE s.user_id = ?1 ORDER BY s.id DESC LIMIT 200"),
+    q("SELECT id, created, level, score, passed, detail FROM exams WHERE user_id = ?1 ORDER BY id DESC LIMIT 30"),
+    q("SELECT a.title, a.lv, r.opened, r.done, r.best FROM reading_progress r JOIN reading_articles a ON a.id = r.article_id WHERE r.user_id = ?1 ORDER BY r.opened DESC LIMIT 100"),
+    q("SELECT COUNT(*) n, SUM(box >= 4) k FROM user_vocab WHERE user_id = ?1"), q("SELECT data FROM learn_progress WHERE user_id = ?1")]);
+  const PUB = Object.fromEntries(PUB_BOOKS.map((b) => [(b.to.match(/^\/band(\d+)/) || [])[1], b])), L = J((lp[0] || {}).data);
+  let bank = 0; const books = [];
+  for (const r of bk) { const d = J(r.data); if (!r.band) { bank = Object.values(d.w || {}).filter((/** @type {any} */ x) => x && !x.x).length; continue; }
+    const B = /** @type {any} */ (SHOP_BAND[r.band] || PUB[r.band] || {}), kb = d.kb || {}, ans = /** @type {any[]} */ ([]);
+    for (const [k, v] of Object.entries(kb.a || {})) { if (!v) continue; let t = String(v); if (k.endsWith(":w")) try { t = JSON.parse(t).map((/** @type {any} */ x) => x[2]).filter(Boolean).join(" · "); } catch {} if (t.trim()) ans.push([k, t.slice(0, 1500)]); }
+    for (const [k, v] of Object.entries(d.notes || {})) if (String(v || "").trim()) ans.push([k, String(v).slice(0, 1500)]);
+    books.push({ band: r.band, code: B.code || "", title: B.title || "Band " + r.band, level: B.level || "", ch: B.ch || 0, updated: r.updated, opened: d.opened || {}, done: d.done || {},
+      ex: Object.entries(d.ex || {}).map(([k, v]) => [k, (/** @type {any} */ (v)).got, (/** @type {any} */ (v)).max, (/** @type {any} */ (v)).at]).slice(0, 600), kbDone: Object.keys(kb.d || {}).filter((k) => kb.d[k]).length, ans: ans.slice(0, 400) }); }
+  const F = await courseFiles(env), T = /** @type {Record<string, string>} */ ({});   // the names of the lessons instead of their ids
+  for (const l of [(F.grammar || {}).topics, (F.reading || {}).texts, (F.listening || {}).items, (F.fun || {}).items, (F.speaking || {}).units, (F.writing || {}).tasks, ...Object.values((F.exams || {}).tests || {})]) for (const x of l || []) T[x.id] = str(x.title || (typeof x.t === "string" ? x.t : "") || x.de, 90);
+  for (const w of work) { const m = /^([ABC][12])#(\d)$/.exec(w.item || ""); w.t = m ? `Probeprüfung ${m[1]} · ${m[2]}` : T[w.item] || w.item; }
+  return { user: { id: u.id, name: u.name }, books, work, subs: subs.map((x) => ({ ...x, ai: x.ai ? J(x.ai) : null })), exams: ex.map((x) => ({ ...x, detail: J(x.detail) })), reading: rd, words: { bank, saved: (vc[0] || {}).n || 0, known: (vc[0] || {}).k || 0, course: Object.keys(L.words || {}).length } };
 }
 // one student's days: every try, saved change, homework, session, exam and message, newest first
 /** @param {D1Database} DB @param {any} u @param {string} from */
@@ -2975,8 +3022,19 @@ async function studentApi(req, env, p, ctx) {
           .bind(u.id, lv, k, id, score, pass ? now() : null, now())]); }
     // the right answers and the explanations come only with a pass (and stay there for revision)
     const keys = pass || was ? Q.map((q) => ({ a: q.t === "order" ? q.o : q.t === "rf" ? q.a : q.o[q.a], x: q.x || null })) : null;
+    const rfT = (/** @type {any} */ v) => v === 0 ? "Richtig" : v === 1 ? "Falsch" : "", say = (/** @type {any} */ q, /** @type {any} */ v) => q.t === "rf" ? rfT(v) : Array.isArray(v) ? v.join(" / ") : v == null ? "" : String(v);
+    const work = saveWork(DBc, u, k, lv, id, score, { q: workRows(Q.map((q, i) => [q.t === "order" ? "Reihenfolge" : q.q, say(q, ans[i]), res[i], q.t === "order" ? q.o.join(" / ") : q.t === "rf" ? rfT(q.a) : q.o[q.a]])) });
+    if (ctx && ctx.waitUntil) ctx.waitUntil(work); else await work;
     const S2 = S.gate ? /** @type {any} */ (await courseState(env, u, lv, E)) : S;
     return json({ ok: true, score, pass, need: CPASS, n: Q.length, right, res, keys, next: S2.next, pct: S2.pct, waiting: S2.waiting });
+  }
+  // exercises marked in the browser (dictation, speaking, mock exam, work German …) hand in what the student wrote or said
+  if (p === "/api/me/work" && Mth === "POST") {
+    const b = await body(req, 30000), k = str(b.k, 12), sc = Number.isFinite(+b.score) && b.score != null ? Math.max(0, Math.min(100, Math.round(+b.score))) : null;
+    if (!WORK_K.includes(k) || !str(b.id, 80)) return json({ ok: false }, 400);
+    const d = /** @type {Record<string, any>} */ ({}); if (b.q) d.q = workRows(b.q); if (b.text) d.text = str(b.text, 5000); if (b.task) d.task = str(b.task, 600);
+    if (d.q || d.text) await saveWork(DB, u, k, str(b.lv, 4), str(b.id, 80), sc, d);
+    return json({ ok: true });
   }
   if (p.startsWith("/api/me/arcade")) { const r = await arcadeApi(req, env, p, Mth, u); if (r) return r; }
   if (p.startsWith("/api/me/ivchat")) { const r = await ivchatApi(req, env, p, Mth, u, ctx); if (r) return r; }
@@ -3018,12 +3076,13 @@ async function studentApi(req, env, p, ctx) {
   if (p === "/api/me/continue" && Mth === "GET") {
     if (!u.lic_key || u.status !== "active") return json({ ok: true, items: [] });
     const k = String(u.lic_key).toUpperCase().replace(/[^A-Z0-9]/g, "").replace(/(.{4})(?=.)/g, "$1-");
-    const rows = (await DB.prepare("SELECT band, data, updated FROM book_progress WHERE lic_key = ?1 AND band > 0 ORDER BY updated DESC LIMIT 4").bind(k).all().catch(() => ({ results: [] }))).results || [];
+    const rows = (await DB.prepare("SELECT band, data, updated FROM book_progress WHERE lic_key = ?1 AND band > 0 ORDER BY updated DESC LIMIT 40").bind(k).all().catch(() => ({ results: [] }))).results || [];
     const items = rows.map((r) => { let d = {}; try { d = JSON.parse(r.data) || {}; } catch {}
+      if (r.band > 100) { const n = Object.values((d.kb || {}).d || {}).filter(Boolean).length; return { band: r.band, kap: Object.keys((d.kb || {}).a || {}).length || n ? 0 : null, done: n, updated: r.updated }; }
       const op = d.opened || {}, done = d.done || {}, kaps = Object.keys(op).sort((a, b) => op[b] - op[a]);
       const kap = kaps.find((x) => !done[x]) || kaps[0] || null;
-      return { band: r.band, kap: kap ? +kap : null, done: Object.keys(done).filter((x) => done[x]).length, opened: kaps.length, updated: r.updated };
-    }).filter((x) => x.kap);
+      return { band: r.band, kap: kap ? +kap : null, done: Object.keys(done).filter((x) => done[x]).length, dk: Object.keys(done).filter((x) => done[x]).map(Number), opened: kaps.length, updated: r.updated };
+    }).filter((x) => x.kap != null);
     return json({ ok: true, items }, 200, { "Cache-Control": "no-store" });
   }
   // learning area: progress follows the student to every device; the trainer sees a summary
@@ -3358,6 +3417,7 @@ async function studentApi(req, env, p, ctx) {
       const corrections = Array.isArray(evaluation.corrections) ? evaluation.corrections.filter((/** @type {any} */ c) =>
         c && typeof c.original === "string" && c.original.trim() && typeof c.corrected === "string" &&
         tr.toLowerCase().includes(c.original.trim().toLowerCase())).slice(0,4) : [];
+      await saveWork(DB, u, "interview", str(T.lv, 4), Q.id, points(evaluation.score), { task: str(Q.de, 300), text: str(tr, 4000), better: str(evaluation.better, 2000), sum: str(evaluation.summary, 1200) });
       return json({ ok: true, ai: { score: points(evaluation.score), content: points(evaluation.content), german: points(evaluation.german),
         politeness: points(evaluation.politeness), summary: str(evaluation.summary,1200), better: str(evaluation.better,2000),
         cefr: str(evaluation.cefr,3), verdict: str(evaluation.verdict,12), tips, corrections, transcript: tr } }, 200, { "Cache-Control": "private, no-store" });
@@ -3652,6 +3712,9 @@ async function staffApi(req, env, p, staff) {
     await courseTables(env); await activityTable(DB); await learnTable(DB);
     if (q.get("user")) {
       const uid = int(q.get("user")); if (!(await canSee(uid))) return json({ ok: false, error: "forbidden" }, 403);
+      if (q.get("work")) { await workTable(DB); const w = /** @type {any} */ (await DB.prepare("SELECT * FROM student_work WHERE id = ?1 AND user_id = ?2").bind(int(q.get("work")), uid).first()); if (!w) return json({ ok: false }, 404);
+        let d = {}; try { d = JSON.parse(w.data); } catch {} return json({ ok: true, ...w, data: d }, 200, { "Cache-Control": "no-store" }); }
+      if (q.get("file")) return json({ ok: true, ...(await studentFile(env, /** @type {any} */ (await DB.prepare("SELECT * FROM users WHERE id = ?1").bind(uid).first()))) }, 200, { "Cache-Control": "no-store" });
       const su = /** @type {any} */ (await DB.prepare("SELECT * FROM users WHERE id = ?1").bind(uid).first()), E = await entitlements(env, req, su), en = /** @type {any} */ (await enrollment(env, uid));
       const lv = en && CWEEKS[en.current_level] ? en.current_level : (E.levels || []).find((/** @type {string} */ l) => CWEEKS[l]) || null;
       const C = lv && !isKids(en && en.package) ? await courseState(env, su, lv, { ...E, all: false }).catch(() => null) : null, ev = await studentEvents(DB, su, from);
@@ -3895,7 +3958,7 @@ async function staffApi(req, env, p, staff) {
         const del = ["enrollments", "submissions", "messages", "points", "learn_progress", "bookings", "downloads", "exams", "shop_orders", "pdf_grants", "leads"].map((t) => DB.prepare(`DELETE FROM ${t} WHERE user_id = ?1`).bind(u.id));
         if (u.lic_key) del.push(DB.prepare("DELETE FROM book_progress WHERE lic_key = ?1").bind(u.lic_key));
         // the course and reading data (their tables exist only once the module was used: a missing table would fail the whole batch)
-        const opt = ["course_progress", "course_tries", "course_override", "reading_progress", "user_vocab", "xp_events", "reports", "activity"];
+        const opt = ["course_progress", "course_tries", "course_override", "reading_progress", "user_vocab", "xp_events", "reports", "activity", "student_work"];
         const have = new Set(((await DB.prepare(`SELECT name FROM sqlite_master WHERE type = 'table' AND name IN (${opt.map((t) => `'${t}'`).join(",")})`).all()).results || []).map((/** @type {any} */ r) => r.name));
         for (const t of opt) if (have.has(t)) del.push(DB.prepare(`DELETE FROM ${t} WHERE user_id = ?1`).bind(u.id));
         await familyTables(DB); for (const c of ["family_accounts WHERE user_id", "family_codes WHERE user_id", "family_links WHERE parent_id", "family_links WHERE child_id"]) del.push(DB.prepare(`DELETE FROM ${c} = ?1`).bind(u.id));

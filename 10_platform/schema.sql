@@ -91,3 +91,6 @@ CREATE TABLE IF NOT EXISTS family_links (parent_id INTEGER NOT NULL, child_id IN
 CREATE INDEX IF NOT EXISTS family_links_child ON family_links(child_id);
 CREATE TABLE IF NOT EXISTS family_codes (hash TEXT PRIMARY KEY, user_id INTEGER NOT NULL UNIQUE, exp INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS family_orders (order_id TEXT PRIMARY KEY, parent_id INTEGER NOT NULL);
+-- what a student answered or wrote in an exercise (opened by the trainer, kept 400 days)
+CREATE TABLE IF NOT EXISTS student_work (id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER NOT NULL, at TEXT NOT NULL, k TEXT NOT NULL, lv TEXT, item TEXT, score INTEGER, data TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS student_work_user ON student_work(user_id, at);
