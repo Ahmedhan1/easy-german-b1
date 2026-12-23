@@ -15,6 +15,10 @@
    ["ar", { voc: "قائمة الكلمات", art: "تدريب أدوات التعريف", red: "عبارات مهمة", sol: "الحلول", tx: "نص التسجيل", score: "أفضل نتيجة", again: "من جديد", mean: "المعنى الذي كتبته", artq: "der أم die أم das؟", fin: "انتهيت", wr: "اكتب على الصفحة", wrOn: "اضغط على المكان الذي تريد الكتابة فيه في الصفحة", wrDone: "انتهيت من الكتابة", wrN: "إجابة على هذه الصفحة" }],
    ["de", { voc: "Wortliste", art: "Artikeltrainer", red: "Redemittel", sol: "Lösungen", tx: "Transkript", score: "Bestwert", again: "Nochmal", mean: "meine Bedeutung", artq: "der, die oder das?", fin: "Fertig", wr: "Auf die Seite schreiben", wrOn: "Tippen Sie auf die Stelle, an der Sie schreiben möchten", wrDone: "Fertig mit Schreiben", wrN: "Antworten auf dieser Seite" }]
   ].forEach(function (x) { Object.keys(x[1]).forEach(function (k) { if (T[x[0]]) T[x[0]][k] = x[1][k]; }); });
+  [["en", { b5: "Back 5 seconds", rep: "Repeat sentence", play: "Play", pause: "Pause", close: "Close", speed: "Speed", cueh: "Listen first, then read along. Tap a sentence to hear it.", cueauto: "Text written by speech recognition: small mistakes are possible." }],
+   ["ar", { b5: "رجوع 5 ثوانٍ", rep: "تكرار الجملة", play: "تشغيل", pause: "إيقاف", close: "إغلاق", speed: "السرعة", cueh: "استمع أولًا، ثم تابع النص. اضغط على أي جملة لتسمعها.", cueauto: "النص مكتوب آليًا من التسجيل، وقد تجد فيه أخطاء صغيرة." }],
+   ["de", { b5: "5 Sekunden zurück", rep: "Satz wiederholen", play: "Abspielen", pause: "Pause", close: "Schließen", speed: "Tempo", cueh: "Hören Sie zuerst, lesen Sie dann mit. Tippen Sie auf einen Satz, um ihn zu hören.", cueauto: "Text automatisch erkannt: kleine Fehler sind möglich." }]
+  ].forEach(function (x) { Object.keys(x[1]).forEach(function (k) { T[x[0]][k] = x[1][k]; }); });
   var t = function (k) { return (T[LG] || T.en)[k] || T.en[k]; };
   var D = null, S = load(), UNIT = null;
 
@@ -145,20 +149,89 @@
     box.classList.toggle("ok", !!S.d[id]);
     return box;
   }
+  // ---------- recordings: transcript in step with the voice, tap a sentence to hear it, repeat one sentence, play from the page ----------
+  var PLAYERS = {}, NOW = null, bar = null;
+  function clock(x) { x = Math.max(0, Math.floor(x || 0)); return Math.floor(x / 60) + ":" + ("0" + x % 60).slice(-2); }
+  function nowBar() {   // small bar at the bottom while a recording plays, so pause and "back 5 s" are always in reach
+    if (!bar) {
+      bar = el("div", "kb-now"); bar.setAttribute("role", "region"); bar.setAttribute("aria-label", t("cd"));
+      var pl = el("button", "kb-now-p", "❚❚"), bk = el("button", "", "−5 s"), lb = el("button", "kb-now-l"), x = el("button", "", "✕");
+      pl.type = bk.type = lb.type = x.type = "button"; bk.title = t("b5"); x.title = t("close"); x.setAttribute("aria-label", t("close"));
+      pl.onclick = function () { if (NOW) NOW.a.paused ? NOW.a.play() : NOW.a.pause(); };
+      bk.onclick = function () { if (NOW) NOW.a.currentTime = Math.max(0, NOW.a.currentTime - 5); };
+      lb.onclick = function () { if (!NOW) return; var dd = NOW.w.closest("details.kb-more"); if (dd) dd.open = true; NOW.w.scrollIntoView({ block: "center", behavior: "smooth" }); };
+      x.onclick = function () { if (NOW) NOW.a.pause(); bar.hidden = true; };
+      [pl, bk, lb, x].forEach(function (b) { bar.appendChild(b); }); bar._p = pl; bar._l = lb; document.body.appendChild(bar);
+    }
+    if (!NOW) { bar.hidden = true; return; }
+    bar._p.textContent = NOW.a.paused ? "▶" : "❚❚"; bar._p.setAttribute("aria-label", t(NOW.a.paused ? "play" : "pause"));
+    bar._l.textContent = NOW.label + " · " + clock(NOW.a.currentTime);
+  }
   function player(tr, label) {
     // the publisher's recording of this exercise (served only to this band's licence); speed for slow listening
     var w = el("div", "kb-aud"), lb = el("span", "kb-aud-l", label), a = el("audio"); a.controls = true; a.preload = "none";
-    a.src = "/band" + N + "/kba/" + (UNIT ? UNIT.book : "") + "/" + tr + ".mp3";
-    var sp = el("button", "kb-aud-s", "1×"); sp.type = "button"; sp.title = "Speed";
+    a.src = "/band" + N + "/kba/" + (UNIT ? UNIT.book : "") + "/" + tr + ".mp3"; a.setAttribute("aria-label", label);
+    var sp = el("button", "kb-aud-s", "1×"); sp.type = "button"; sp.title = t("speed"); sp.setAttribute("aria-label", t("speed"));
     sp.onclick = function () { var r = a.playbackRate === 1 ? 0.8 : a.playbackRate === 0.8 ? 0.65 : 1; a.playbackRate = r; sp.textContent = (r === 1 ? "1" : String(r)) + "×"; };
-    w.appendChild(lb); w.appendChild(a); w.appendChild(sp);
-    var x = UNIT && UNIT.tx && UNIT.tx[tr];
-    if (x && x.l && x.l.length) {   // the publisher's transcript, hidden until the learner wants it (listen first)
-      var d = el("details", "kb-tx"), sm = el("summary", "", "" + t("tx") + (x.a ? " · " + x.a : "")), body = el("div", "kb-tx-t"); body.setAttribute("lang", "de");
-      x.l.forEach(function (l) { body.appendChild(el("p", "", l)); });
-      d.appendChild(sm); d.appendChild(body); w.appendChild(d);
+    var b5 = el("button", "kb-aud-s", "−5 s"); b5.type = "button"; b5.title = t("b5"); b5.onclick = function () { a.currentTime = Math.max(0, a.currentTime - 5); };
+    w.appendChild(lb); w.appendChild(a); w.appendChild(b5); w.appendChild(sp);
+    var cu = UNIT && UNIT.cu && UNIT.cu[tr], x = UNIT && UNIT.tx && UNIT.tx[tr], me = { a: a, w: w, label: label, pins: [] }, tick = null;
+    if (!PLAYERS[tr]) PLAYERS[tr] = me;
+    if (cu && cu.length) {   // [[start, end, sentence], …] in seconds
+      var d = el("details", "kb-tx"), sm = el("summary", "", t("tx") + (x && x.a ? " · " + x.a : "")), body = el("div", "kb-tx-t kb-cues"), rp = el("button", "kb-aud-s kb-rep", "🔁 " + t("rep")), rows = [], cur = -1, rep = false;
+      body.setAttribute("lang", "de"); body.dir = "ltr"; rp.type = "button"; rp.setAttribute("aria-pressed", "false");
+      rp.onclick = function () { rep = !rep; rp.setAttribute("aria-pressed", String(rep)); rp.classList.toggle("on", rep); };
+      cu.forEach(function (c, i) {
+        var r = el("button", "kb-cue"); r.type = "button"; r.appendChild(el("small", "", clock(c[0]))); r.appendChild(el("span", "", c[2]));
+        r.onclick = function () { if (String(getSelection() || "").trim()) return; seek(i); }; rows.push(r); body.appendChild(r);
+      });
+      var hint = el("p", "kb-cue-h", t("cueh") + (UNIT.cup && UNIT.cup.indexOf(tr) >= 0 ? "" : " " + t("cueauto"))); hint.setAttribute("lang", LG); hint.dir = LG === "ar" ? "rtl" : "ltr";
+      d.appendChild(sm); d.appendChild(hint); d.appendChild(rp); d.appendChild(body); w.appendChild(d);
+      var seek = function (i) { var go = function () { a.currentTime = Math.max(0, cu[i][0] - 0.05); mark(i); a.play(); }; if (a.readyState >= 1) go(); else { a.addEventListener("loadedmetadata", go, { once: true }); a.load(); } };
+      var mark = function (i) {
+        if (i === cur) return; if (rows[cur]) { rows[cur].classList.remove("on"); rows[cur].removeAttribute("aria-current"); }
+        cur = i; var r = rows[i]; if (!r) return; r.classList.add("on"); r.setAttribute("aria-current", "true");
+        if (d.open && body.scrollHeight > body.clientHeight) body.scrollTop = r.offsetTop - body.offsetTop - body.clientHeight / 3;
+      };
+      tick = function () {
+        var s = a.currentTime, i;
+        if (rep && !a.paused && cu[cur] && s >= cu[cur][1] + 0.12 && s < cu[cur][1] + 1.5) { a.currentTime = Math.max(0, cu[cur][0] - 0.05); return; }
+        for (i = cu.length - 1; i > 0 && cu[i][0] - 0.05 > s; i--);
+        mark(s < cu[0][0] - 0.05 ? -1 : i);
+      };
+    } else if (x && x.l && x.l.length) {   // the publisher's transcript, hidden until the learner wants it (listen first)
+      var d2 = el("details", "kb-tx"), sm2 = el("summary", "", "" + t("tx") + (x.a ? " · " + x.a : "")), b2 = el("div", "kb-tx-t"); b2.setAttribute("lang", "de");
+      x.l.forEach(function (l) { b2.appendChild(el("p", "", l)); });
+      d2.appendChild(sm2); d2.appendChild(b2); w.appendChild(d2);
     }
+    var raf = 0, loop = function () { if (tick) tick(); if (!a.paused) raf = requestAnimationFrame(loop); };
+    var pins = function () { me.pins.forEach(function (f) { f(); }); };
+    a.addEventListener("play", function () { if (NOW && NOW !== me) NOW.a.pause(); NOW = me; if (bar) bar.hidden = false; nowBar(); pins(); cancelAnimationFrame(raf); loop(); });
+    a.addEventListener("pause", function () { pins(); if (NOW === me) nowBar(); });
+    a.addEventListener("ended", function () { if (NOW === me && bar) bar.hidden = true; });
+    a.addEventListener("seeked", function () { if (tick) tick(); });
+    a.addEventListener("timeupdate", function () { if (NOW === me) nowBar(); if (tick && document.hidden) tick(); });
     return w;
+  }
+  function pinTracks(pw, pg, im) {   // a play button on the page, at the place where the book prints the track number ("1.60–66" = one button, one after the other)
+    var at = pg.at || {}, spots = {}, pins = [];
+    Object.keys(at).sort().forEach(function (tr) { if (!PLAYERS[tr]) return; var k = at[tr].slice(0, 2).join(); (spots[k] = spots[k] || []).push(tr); });
+    Object.keys(spots).forEach(function (k) {
+      var L = spots[k], G = L.map(function (tr) { return PLAYERS[tr]; }), c = k.split(","), b = el("button", "kb-pin", "▶"), last = 0, run = false; b.type = "button"; b.style.left = c[0] + "%"; b.style.top = c[1] + "%";
+      var nm = t("trk") + " " + L[0] + (L.length > 1 ? "–" + L[L.length - 1] : ""); b.title = nm; b.setAttribute("aria-label", t("play") + ": " + nm);
+      G.forEach(function (P, i) {
+        P.pins.push(function () { var on = G.some(function (q) { return !q.a.paused; }); b.classList.toggle("on", on); b.textContent = on ? "❚❚" : "▶"; if (!P.a.paused) last = i; });
+        P.a.addEventListener("ended", function () { if (run && last === i) { if (G[i + 1]) G[i + 1].a.play(); else { run = false; last = 0; } } });
+      });
+      b.onclick = function (e) { e.stopPropagation(); var on = G.filter(function (q) { return !q.a.paused; })[0]; if (on) { run = false; on.a.pause(); } else { run = true; G[last].a.play(); } };
+      b._x = +c[0]; b._y = +c[1]; pins.push(b); pw.appendChild(b);
+    });
+    // neighbours never cover each other, also on a small phone
+    function space() {
+      var h = pw.clientHeight, s = pins[0] ? pins[0].offsetHeight : 0, done = []; if (h < 100 || !s) return;
+      pins.sort(function (a, b) { return a._y - b._y; }).forEach(function (b) { var y = b._y; done.forEach(function (q) { if (Math.abs(q[0] - b._x) * pw.clientWidth / 100 < s && y < q[1] + 100 * (s + 1) / h) y = q[1] + 100 * (s + 1) / h; }); b.style.top = y + "%"; done.push([b._x, y]); });
+    }
+    if (pins.length > 1) { im.addEventListener("load", space); addEventListener("resize", space); }
   }
   function notes(id) {
     var d = el("details", "kb-notes"), s = el("summary", "", "" + t("answers")), ta = el("textarea");
@@ -214,6 +287,7 @@
     var bar = el("div", "kb-wbar"), wb = el("button", "kb-wb"), wn = el("span", "kb-wn"); wb.type = "button";
     bar.appendChild(wb); bar.appendChild(wn); sec.appendChild(bar);
     writeLayer(pw, fig, id, wb, wn);
+    pinTracks(pw, pg, im);
     sec.appendChild(fig); sec.appendChild(notes(id));
     return sec;
   }
@@ -336,6 +410,7 @@
   function show(id, page) {
     var us = D.units, i = Math.max(0, us.findIndex(function (u) { return u.id === id; })), u = us[i]; UNIT = u;
     try { localStorage.setItem(KEY + ":last", u.id); } catch (e) {}
+    if (NOW) { NOW.a.pause(); NOW = null; } PLAYERS = {}; if (bar) bar.hidden = true;
     var main = document.getElementById("kbMain"); main.innerHTML = "";
     var h = el("header", "kb-uh"); h.appendChild(el("small", "", u.bt)); h.appendChild(el("h1", "", unitLabel(u))); var st = el("div", "kb-stat"); st.id = "kbStat"; h.appendChild(st);
     main.appendChild(h);

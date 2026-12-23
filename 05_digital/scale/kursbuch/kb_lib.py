@@ -35,7 +35,7 @@ def tracks(book, drive=None):
     folder, pat, tid, _ = SETS[book]; out = []
     for f in sorted(glob.glob(os.path.join(drive, folder, "**", "*"), recursive=True)):
         m = re.search(pat, f.replace(os.sep, "/"))
-        if not m: continue
+        if not m or os.path.basename(f).startswith("backup_"): continue
         les = re.search(r"_L(\d{2})_", f)
         out.append((tid(m), str(int(les[1])) if les else None, os.path.relpath(f, drive)))
     out.sort(key=lambda r: [int(x) for x in r[0].split(".")])
@@ -83,6 +83,8 @@ def attach(units, work):
         rows = tracks(book)
         if not rows: report.append(f"{book}: no track list (run kb_lib.py upload DRIVE once)"); continue
         mode = SETS[book][3]; ids = [r[0] for r in rows]
+        import kb_sync
+        if kb_sync.attach_places(us, book): report.append(f"{book}: tracks at their printed place (audio/lib/{book}.at.tsv)"); continue
         for u in us:
             u.pop("aud", None)
             for pg in u["pages"]: pg.pop("aud", None)
