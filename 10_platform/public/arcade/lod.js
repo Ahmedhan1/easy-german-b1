@@ -275,6 +275,8 @@ void main(){vec2 u=v+vec2(sin(t*13.)*.0006,cos(t*11.)*.0006)*shake;
     const ACTX = window.ACT, LINES = S.steps.flatMap((x) => [...(x.shots || []).flatMap((y) => y.lines), ...(x.intro || []), ...(x.qs || []).flatMap((q) => q.lines)]), POOL = LINES.map((l) => l.de);
     const focus = (good) => { SND.fx(good ? "ok" : "bad"); if (good) st.focus = Math.min(10, (st.focus || 0) + 1); const e = $("#lfoc", host); e.textContent = st.focus ? `⏱ +${st.focus}` : ""; e.title = T.focus; };
     if (st.focus) { $("#lfoc", host).textContent = `⏱ +${st.focus}`; $("#lfoc", host).title = T.focus; }
+    // short notice under the top bar, next to the notebook button (never over the questions below)
+    const chip = (m) => { const e = document.createElement("div"); e.className = "lchip"; e.setAttribute("role", "status"); e.textContent = m; $$(".lchip", host).forEach((x) => x.remove()); host.append(e); setTimeout(() => e.remove(), 2200); };
     const pauseLine = () => { voice.pause(); if (vStop) vStop(); };
     const quick = async (kind, ln) => { sub.classList.remove("on"); say(ln.audio); await ACTX[kind](ui, ln, { gloss, pool: kind === "gap" ? POOL : LINES, play: () => { pauseLine(); say(ln.audio); }, fx: focus }); pauseLine(); };
     // ---- checkpoint (same rules as the other Arcade games: newest state wins, retried when lost) ----
@@ -420,7 +422,7 @@ void main(){vec2 u=v+vec2(sin(t*13.)*.0006,cos(t*11.)*.0006)*shake;
             sub.innerHTML = lineHtml({ who: "ME", ...q.q }); sub.classList.add("on"); await waitTap(1400);
             const lastL = q.lines[q.lines.length - 1], ear = !asked.has(q.id) && ACTX.canHear(lastL, LINES);
             await playLines(ear ? q.lines.slice(0, -1) : q.lines); if (!alive) return; if (ear) { box.hidden = true; await quick("hear", lastL); box.hidden = false; }
-            if (!asked.has(q.id)) { asked.add(q.id); st.asked = st.asked || {}; st.asked[i] = [...asked]; for (const n of s.notes.filter((n) => n.after === q.id)) { st.notes.push(n); SND.fx("note"); toast("📓 " + T.noted); } notesN(); save(); }
+            if (!asked.has(q.id)) { asked.add(q.id); st.asked = st.asked || {}; st.asked[i] = [...asked]; for (const n of s.notes.filter((n) => n.after === q.id)) { st.notes.push(n); SND.fx("note"); chip("📓 " + T.noted); } notesN(); save(); }
             box.classList.remove("dim"); draw();
           }));
           $("[data-end]", box).onclick = async () => { const r = await answer(i, { answer: [...asked].join(",") }).catch(() => null); if (!r || !r.ok) return toast(T.err, true); SND.fx("ok"); box.remove(); res(); };
