@@ -20,3 +20,6 @@
   ! Cache-Control
   Cache-Control: public, max-age=604800
   Access-Control-Allow-Origin: *
+/_dabei/words/*
+  ! Cache-Control
+  Cache-Control: public, max-age=604800

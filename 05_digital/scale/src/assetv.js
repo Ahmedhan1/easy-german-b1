@@ -2,7 +2,7 @@
 export default {
  "kursbuch.css": "9a1e2a0263",
  "kursbuch.js": "8ef518f4a1",
- "reader.css": "d4e0a3740e",
- "reader.js": "51b158ab19",
+ "reader.css": "aab7a56fa9",
+ "reader.js": "7a67bd475a",
  "patch_app.py": "7ced0e8016"
 };

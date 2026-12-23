@@ -70,3 +70,4 @@
 /* licence watermark of the book app: smaller, out of the way of the content */
 .licensee{font-size:11px!important;opacity:.55!important;bottom:6px!important;max-width:min(60vw,320px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (max-width:640px){.licensee{bottom:4px!important;right:6px!important;padding:2px 6px!important}}
+.dabei-wp{aspect-ratio:4/3}

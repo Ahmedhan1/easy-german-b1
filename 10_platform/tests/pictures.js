@@ -1,0 +1,26 @@
+// Run from 10_platform: node tests/pictures.js   (site on :8788, books Worker on :8797)
+// Pictures: every lesson has one, the second kids' story, the picture dictionary on the flash cards, in the word sheet and in the books.
+const { chromium } = require('playwright'); const fs = require('fs'), path = require('path'), F = require('./fixture'); const L = process.env.BASE || 'http://127.0.0.1:8788', BK = 'http://127.0.0.1:8797', SHOT = process.env.SHOT;
+let pass = 0, fail = 0; const ok = (n, c, x = '') => { c ? pass++ : fail++; console.log((c ? 'PASS ' : 'FAIL ') + n + (x ? ' — ' + x : '')); };
+const R = path.join(__dirname, '..'), PUB = path.join(R, 'public'), WD = path.join(R, '../05_digital/scale/words'), J = (f) => JSON.parse(fs.readFileSync(path.join(PUB, f), 'utf8')), js = fs.readFileSync(PUB + '/app/learn.js', 'utf8'), rj = fs.readFileSync(R + '/../05_digital/scale/reader/reader.js', 'utf8');
+(async () => {
+  const art = new Function('return ' + js.match(/practiceArt = (\{[\s\S]*?\});/)[1])(), ids = ['grammar', 'listening', 'writing', 'speaking'].flatMap((f) => { const d = J(`learn/${f}.json`); return (d.topics || d.items || d.tasks || d.units).filter((x) => !(x.img && fs.existsSync(`${PUB}/learn/img/${x.img}`))).map((x) => x.id); }), no = ids.filter((i) => !fs.existsSync(`${PUB}/learn/img/gen/${art[i] || i}.webp`));
+  ok('every lesson has a picture', !no.length, `${ids.length} ${no.join(' ')}`); ok('no lesson borrows although it has its own', !Object.keys(art).some((i) => fs.existsSync(`${PUB}/learn/img/gen/${i}.webp`)));
+  const wp = js.match(/WP = "([^"]*)"/)[1], files = fs.readdirSync(WD).map((f) => f.slice(0, -5)).sort().join(' '); ok('picture dictionary: app, books and files agree', wp === files && rj.match(/WP = "([^"]*)"/)[1] === wp, String(wp.split(' ').length));
+  const ts = String(Date.now()).slice(-7), email = `pic${ts}@example.com`, h = { 'content-type': 'application/json', connection: 'close' };
+  const r = await fetch(L + '/api/auth/register', { method: 'POST', headers: h, body: JSON.stringify({ first_name: 'Bild', last_name: 'Wort', phone: '0109' + ts, email, password: 'secret123', country: 'Egypt', city: 'Cairo', birth_date: '1997-01-01', birth_place: 'Cairo', lang: 'ar' }) }), ck = r.headers.get('set-cookie').split(';')[0], i = ck.indexOf('=');
+  await F.enrolEmail(L, email, ['A1', 'KIDS']).catch(() => F.enrolEmail(L, email, ['A1'])); const b = await chromium.launch(), c = await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, baseURL: L }), err = [];
+  await c.addCookies([{ name: ck.slice(0, i), value: ck.slice(i + 1), url: L }]); await c.route(/books\.dabeideutsch\.com\/_dabei\/words\//, (q) => q.fulfill({ path: WD + '/' + q.request().url().split('/').pop() }));
+  const p = await c.newPage(); p.on('pageerror', (e) => e.message === 'gis is not defined' || err.push(e.message)); p.on('console', (m) => /Content Security/.test(m.text()) && err.push(m.text().slice(0, 160)));
+  const seen = (s) => p.waitForFunction((s) => { const x = document.querySelector(s); if (x) x.scrollIntoView(); return x && x.complete && x.naturalWidth > 100; }, s, { timeout: 15000 }).then(() => true, () => false), shot = async (n) => SHOT && p.screenshot({ path: `${SHOT}/pic_${n}.png` });
+  await p.goto('/app/'); await p.waitForSelector('#contC'); await p.evaluate(async () => { await fetch('/api/me/learn', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ data: { words: { Tomate: ['die Tomate, -n', 'طماطم', 'tomato'] } } }) }); });
+  const own = await p.evaluate(() => fetch('/api/me/learn').then((x) => x.json())); if (!((own.data || {}).words || {}).Tomate) await p.evaluate(() => { for (const k of Object.keys(localStorage)) if (/learn/.test(k)) console.log(k); });
+  await p.goto('about:blank'); await p.goto('/app/#words/A1/all'); ok('flash card with a picture', await seen('.fc .wpic')); await shot('card');
+  await p.goto('about:blank'); await p.goto('/app/#gram/A1/a1-vokalwechsel'); ok('grammar lesson with its own picture', await seen('.cpic[src*="a1-vokalwechsel"]')); await shot('gram');
+  // the books
+  const q = await c.newPage(); await q.goto(BK + '/'); await q.fill('#k', process.env.LIB_KEY || 'TEST-ALLB-OOKS-QAQA'); await q.keyboard.press('Enter'); await q.waitForTimeout(2500);
+  await q.goto(BK + '/band3/#k3/words').catch(() => {}); await q.waitForSelector('.vcard', { timeout: 20000 }); await q.waitForTimeout(1500);
+  let n = 0; for (let k = 1; k < 25 && !n; k++) { await q.goto(BK + '/band3/#k' + k + '/words'); await q.waitForTimeout(900); n = await q.locator('.dabei-wp').count(); } ok('words in the book have pictures', n > 0, String(n));
+  if (n) { await q.locator('.dabei-wp').first().scrollIntoViewIfNeeded(); ok('picture in the book loads', await q.waitForFunction(() => { const x = document.querySelector('.dabei-wp'); return x && x.complete && x.naturalWidth === 480; }, null, { timeout: 15000 }).then(() => true, () => false)); if (SHOT) await q.screenshot({ path: SHOT + '/pic_book.png' }); }
+  ok('no script errors', !err.length, [...new Set(err)].join(' | ')); await b.close(); console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);
+})().catch((e) => { console.log('FAIL', e); process.exit(1); });

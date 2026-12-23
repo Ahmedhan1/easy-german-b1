@@ -87,6 +87,7 @@ CV = os.path.join(os.path.dirname(os.path.abspath(__file__)), "kursbuch", "cover
 if os.path.isdir(CV): shutil.copytree(CV, os.path.join(OUT, "_dabei", "covers"), dirs_exist_ok=True)
 # the voices of the kids' course and of C1 for the platform (10_platform/public/test/speak.js)
 shutil.copytree(os.path.join(os.path.dirname(os.path.abspath(__file__)), "voice"), os.path.join(OUT, "_dabei", "voice"), dirs_exist_ok=True)
+shutil.copytree(os.path.join(os.path.dirname(os.path.abspath(__file__)), "words"), os.path.join(OUT, "_dabei", "words"), dirs_exist_ok=True)   # picture dictionary
 leaks = [r for r, _, fs in os.walk(OUT) for f in fs if f in SECRET]
 assert not leaks, leaks
 print("files", n_files, "bands", nos)

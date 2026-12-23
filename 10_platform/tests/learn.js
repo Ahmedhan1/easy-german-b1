@@ -14,7 +14,7 @@ const W = JSON.parse(fs.readFileSync(__dirname + '/../public/learn/writing.json'
 const H = JSON.parse(fs.readFileSync(__dirname + '/../public/learn/listening.json', 'utf8'));
 const VOICE = new Set(JSON.parse(fs.readFileSync(__dirname + '/../public/learn/voice.json', 'utf8')));
 // the player's own sentence split and file names (public/test/speak.js), run here without a browser
-const DS = (() => { const w = {}; new Function('window', 'document', 'Audio', 'fetch', 'speechSynthesis', fs.readFileSync(__dirname + '/../public/test/speak.js', 'utf8'))(w, {}, function () { return {}; }, () => Promise.reject(0)); return w.DSpeak; })();
+const DS = (() => { const w = {}; new Function('window', 'document', 'Audio', 'fetch', 'speechSynthesis', 'location', fs.readFileSync(__dirname + '/../public/test/speak.js', 'utf8'))(w, {}, function () { return {}; }, () => Promise.reject(0), undefined, { hostname: 'dabeideutsch.com' }); return w.DSpeak; })();
 (async () => {
   // content checks (no browser)
   const WORD = /[A-Za-zÄÖÜäöüßé]+(?:-[A-Za-zÄÖÜäöüßé0-9]+)*/g;

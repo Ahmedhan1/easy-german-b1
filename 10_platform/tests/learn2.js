@@ -25,7 +25,7 @@ const LV = ['A1', 'A2', 'B1', 'B2'];
   ok('writing: tasks are marked as practice, not official exams', W.tasks.every((t) => /^Übung im Format/.test(t.exam)));
   ok('grammar: every topic has rule, forms, mistakes, 6 exercises and 2 videos', G.topics.every((g) => g.r.ar && g.r.en && g.f.length >= 3 && g.x.length >= 3 && g.q.length >= 6 && g.v.length === 2));
   ok('grammar: every exercise has 3 different options and an explanation', G.topics.every((g) => g.q.every((q) => new Set(q.o).size === 3 && q.x.ar && q.x.en)));
-  { const DS = (() => { const w = {}; new Function('window', 'document', 'Audio', 'fetch', 'speechSynthesis', fs.readFileSync(__dirname + '/../public/test/speak.js', 'utf8'))(w, {}, function () { return {}; }, () => Promise.resolve({ json: () => [] }), undefined); return w.DSpeak; })();
+  { const DS = (() => { const w = {}; new Function('window', 'document', 'Audio', 'fetch', 'speechSynthesis', 'location', fs.readFileSync(__dirname + '/../public/test/speak.js', 'utf8'))(w, {}, function () { return {}; }, () => Promise.resolve({ json: () => [] }), undefined, { hostname: 'dabeideutsch.com' }); return w.DSpeak; })();
     const V1 = { A: 'f', B: 'h', N: 'h', C: 's', D: 'n' }, VC = { ...V1, A: 'w', B: 'm' }, miss = [];
     for (const u of S.units) for (const [w, t] of u.lines) for (const x of DS.split(t)) if (!VOICE.has(DS.key((u.lv === 'C1' ? VC : V1)[w], x))) miss.push(x);
     for (const d of H.items) for (const [w, t] of d.lines) for (const x of DS.split(t)) if (!VOICE.has(DS.key((d.lv === 'C1' ? VC : V1)[w], x))) miss.push(x);
