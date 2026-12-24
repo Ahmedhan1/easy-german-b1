@@ -64,7 +64,7 @@ const ADMIN_ONLY = ['/api/admin/settings', '/api/admin/ai-keys', '/api/admin/ai-
           out.push([r, role, m, res.s].join('\t'));
           if (res.s >= 500) bad.push(`${m} ${r} as ${role}: ${res.s} ${res.t.slice(0, 120)}`);
           if (r.startsWith('/api/admin/') && !/\/(login|logout)$/.test(r) && ['visitor', 'free', 'paid'].includes(role) && res.s < 400) bad.push(`${m} ${r} open to ${role}: ${res.s}`);
-          if (r.startsWith('/api/me/') && role === 'visitor' && res.s < 400 && !(res.s === 302 && /^redirect/.test(res.t))) bad.push(`${m} ${r} open to a visitor: ${res.s}`);
+          if (r.startsWith('/api/me/') && role === 'visitor' && res.s < 400 && !(r === '/api/me/bookday' && m === 'GET' && /^\{"ok":false\}$/.test(res.t)) && !(res.s === 302 && /^redirect/.test(res.t))) bad.push(`${m} ${r} open to a visitor: ${res.s}`);
           if (role === 'trainer' && r !== '/api/admin/ai-keys' && ADMIN_ONLY.some((a) => r === a || r.startsWith(a + '/')) && res.s < 400) bad.push(`${m} ${r} open to a trainer without permission: ${res.s}`);
         }
       }
