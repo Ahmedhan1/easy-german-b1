@@ -91,7 +91,7 @@ async function clickAll(page, tag, container, reopen) {
       await s.goto(L + '/account/'); await s.evaluate((lg) => localStorage.setItem('dd_lang', lg), lg);
       const r = await s.evaluate((c) => fetch('/api/auth/login', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(c) }).then((x) => x.json()), STUDENT);
       if (!r.ok) { fails.push('student login failed: ' + JSON.stringify(r)); break; }
-      await s.goto(L + '/app/'); await s.waitForSelector('#nav button', { timeout: 20000 });
+      await s.goto(L + '/app/'); await s.waitForSelector('#nav button[data-v]', { state: 'attached', timeout: 20000 });
       const tabs = await s.$$eval('#nav button[data-v]', (bs) => bs.map((x) => [x.dataset.v, x.textContent.trim()]));
       for (const [v, name] of tabs) {
         console.log(`progress app/${dev}/${lg}/${v} · ${clicks} clicks · ${Math.round((Date.now() - T0) / 1000)}s`);
