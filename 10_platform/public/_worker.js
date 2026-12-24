@@ -155,7 +155,8 @@ const PKG_ENT = {
 const isKids = (/** @type {any} */ id) => /^kids(_|$)/i.test(String(id || ""));
 const pkgEnt = (pk) => { const d = PKG_ENT[pk.id] || { manual: 1, months: 3, sessions: 0 }, o = pk.ent || {};
   const lv = (a) => (Array.isArray(a) ? a.filter((l) => LEVELS.includes(l)) : null);
-  return { levels: lv(o.levels) || d.levels || [], pick: lv(o.pick) || d.pick || null, months: Math.max(1, int(o.months, d.months || 3)), sessions: Math.max(0, int(o.sessions, d.sessions || 0)), trainer: o.trainer != null ? !!o.trainer : !!d.trainer, manual: o.manual != null ? !!o.manual : !!d.manual }; };
+  const own = lv(o.levels); if (own && pk.id === "komplett") own.splice(0, own.length, ...LEVELS.filter((l) => own.includes(l) || d.levels.includes(l)));   // sold as A1 → C1: a row saved before C1 existed never closes it
+  return { levels: own || d.levels || [], pick: lv(o.pick) || d.pick || null, months: Math.max(1, int(o.months, d.months || 3)), sessions: Math.max(0, int(o.sessions, d.sessions || 0)), trainer: o.trainer != null ? !!o.trainer : !!d.trainer, manual: o.manual != null ? !!o.manual : !!d.manual }; };
 /** @type {Record<string,Record<string,string>>} */
 const PLAN_INTRO = {
   a1: tri("من الصفر لأول محادثات: التعريف بالنفس، طلب الاحتياجات، الأرقام والمواعيد، ورسائل قصيرة سهلة.","From zero to first conversations: introducing yourself, asking for what you need, numbers, times and short simple messages.","Von null zu den ersten Gesprächen: sich vorstellen, nach Dingen fragen, Zahlen, Uhrzeiten und kurze einfache Nachrichten."),
@@ -369,7 +370,7 @@ function learnSummary(d) {
 }
 async function body(req, max = 200000) { const t = await req.text(); if (t.length > max) throw new Error("too large"); return JSON.parse(t || "{}"); }
 const M = {
-  ar: { busy: "الأسئلة السريعة مغلقة اليوم بسبب الضغط. أرسل سؤالك للترينر من «الترينر» في لوحتك وسيرد عليك.", many: "محاولات كثيرة، جرّب بعد قليل.", ts: "تحقق الأمان فشل، حدّث الصفحة وجرّب مرة أخرى.", contact: "اكتب الاسم ورقم هاتف صحيح.", q: "اكتب سؤالك ورقم هاتف صحيح.", taken: "هذا الموعد حُجز، اختر موعد آخر.", trialUsed: "هذا الرقم خذ الفصل المجاني من قبل.", trial: "يجب أن تأخذ اختبار المستوى الأول حتى تفتح الفصل المجاني.", ai: "التصحيح الفوري غير متاح الآن، جرّب بعد قليل، والترينر سيراجع معك.", reg: "اكتب الاسم، ورقم هاتف صحيح، وكلمة مرور 8 حروف على الأقل.", exists: "الرقم أو هذا البريد الإلكتروني عليه حساب من قبل. سجّل دخول.", badlogin: "البيانات خطأ. جرّب مرة أخرى.", empty: "اكتب أو سجّل شيء الأول.", late_cancel: "لا يمكن تلغي قبل الموعد بأقل من 12 ساعة.", no_sessions: "أنهيت كل الجلسات الذي في باقتك.", dl_limit: "وصلت للحد الأقصى لتحميل هذا الملف." },
+  ar: { busy: "الأسئلة السريعة مغلقة اليوم بسبب الضغط. أرسل سؤالك للترينر من «الترينر» في لوحتك وسيرد عليك.", many: "محاولات كثيرة، جرّب بعد قليل.", ts: "تحقق الأمان فشل، حدّث الصفحة وجرّب مرة أخرى.", contact: "اكتب الاسم ورقم هاتف صحيح.", q: "اكتب سؤالك ورقم هاتف صحيح.", taken: "هذا الموعد حُجز، اختر موعد آخر.", trialUsed: "هذا الرقم خذ الفصل المجاني من قبل.", trial: "يجب أن تأخذ اختبار المستوى الأول حتى تفتح الفصل المجاني.", ai: "التصحيح الفوري غير متاح الآن، جرّب بعد قليل، والترينر سيراجع معك.", reg: "اكتب الاسم، ورقم هاتف صحيح، وكلمة مرور 8 حروف على الأقل.", exists: "الرقم أو هذا البريد الإلكتروني عليه حساب من قبل. سجّل دخول.", badlogin: "البيانات خطأ. جرّب مرة أخرى.", empty: "اكتب أو سجّل شيء الأول.", late_cancel: "لا يمكن تلغي قبل الموعد بأقل من 12 ساعة.", no_sessions: "استخدمت كل الحصص التي في باقتك.", dl_limit: "وصلت للحد الأقصى لتحميل هذا الملف." },
   en: { busy: "Quick questions are paused for today because of high demand. Send your question to your trainer from “Trainer” in your dashboard.", many: "Too many attempts, please try again later.", ts: "Security check failed – reload and try again.", contact: "Please enter your name and a valid mobile number.", q: "Please enter your question and a valid mobile number.", taken: "That slot was just booked – pick another one.", trialUsed: "This number already used the free chapter.", trial: "Take the placement test first to unlock the free chapter.", ai: "Instant feedback isn't available right now – try again shortly; your trainer will review it.", reg: "Enter your name, a valid mobile number and a password of at least 8 characters.", exists: "This number or email already has an account – please log in.", badlogin: "Wrong login details – try again.", empty: "Write or record something first.", late_cancel: "You can't cancel less than 12 hours before the session.", no_sessions: "You have used all sessions in your package.", dl_limit: "Download limit reached for this file." },
   de: { busy: "Schnelle Fragen sind heute wegen hoher Nachfrage pausiert. Schick deine Frage über „Trainer“ in deinem Bereich an deinen Trainer.", many: "Zu viele Versuche – bitte später erneut.", ts: "Sicherheitsprüfung fehlgeschlagen – Seite neu laden.", contact: "Bitte Name und gültige Handynummer eingeben.", q: "Bitte Frage und gültige Handynummer eingeben.", taken: "Der Termin ist schon vergeben – bitte einen anderen wählen.", trialUsed: "Diese Nummer hat das Gratis-Kapitel schon genutzt.", trial: "Mach zuerst den Einstufungstest, um das Gratis-Kapitel freizuschalten.", ai: "Die Sofortkorrektur ist gerade nicht verfügbar – bitte gleich nochmal; dein Trainer prüft nach.", reg: "Bitte Name, gültige Handynummer und ein Passwort mit mindestens 8 Zeichen eingeben.", exists: "Für diese Nummer oder E-Mail gibt es schon ein Konto – bitte einloggen.", badlogin: "Falsche Zugangsdaten – bitte erneut.", empty: "Bitte zuerst etwas schreiben oder aufnehmen.", late_cancel: "Absagen ist nur bis 12 Stunden vorher möglich.", no_sessions: "Alle Sitzungen deines Pakets sind verbraucht.", dl_limit: "Download-Limit für diese Datei erreicht." },
 };
@@ -1426,15 +1427,15 @@ async function userCookie(env, uid) {
 }
 const PROFILE = ["first_name", "last_name", "birth_date", "birth_place", "country", "city"];
 const pub = (u) => ({ id: u.id, name: u.name, email: u.email, email_verified: !!u.email_verified, phone: u.phone, status: u.status, role: u.role, lang: u.lang, lic_key: u.status === "active" ? u.lic_key : null, ...Object.fromEntries(PROFILE.map((k) => [k, u[k] || ""])), complete: u.role === "preview" || !!(u.phone && u.first_name && u.last_name && u.birth_date && u.country), basics: u.role === "preview" || !!(u.phone && u.first_name && u.last_name) });
-const cleanDate = (v) => (/^\d{4}-\d{2}-\d{2}$/.test(String(v || "")) ? String(v) : "");
-const profileVals = (b) => ({ first_name: str(b.first_name, 50), last_name: str(b.last_name, 50), birth_date: cleanDate(b.birth_date), birth_place: str(b.birth_place, 60), country: str(b.country, 60), city: str(b.city, 60) });
+const cleanDate = (/** @type {any} */ v) => (/^\d{4}-\d{2}-\d{2}$/.test(String(v || "")) ? String(v) : "");
+const profileVals = (/** @type {any} */ b) => ({ first_name: str(b.first_name, 50), last_name: str(b.last_name, 50), birth_date: cleanDate(b.birth_date), birth_place: str(b.birth_place, 60), country: str(b.country, 60), city: str(b.city, 60) });
 async function hashPw(pw) { const salt = crypto.randomUUID(); return salt + ":" + (await pbkdf2(pw, salt)); }
 async function checkPw(pw, stored) { if (!stored) return false; const [salt, h] = stored.split(":"); return safeEq(await pbkdf2(pw, salt), h); }
-const normPhone = (v) => str(v, 30).replace(/[\u0660-\u0669\u06F0-\u06F9]/g, (c) => String(c.charCodeAt(0) & 15)).replace(/[^\d+]/g, "").replace(/^00/, "+");   // Arabic digits count as digits
-/** the same mobile number the way people write it: 010…, +2010…, 002010…, 2010… @param {any} v @returns {string[]} */
-const phoneForms = (v) => { const p = normPhone(v), d = p.replace(/\D/g, ""); if (d.length < 8) return [p]; const CC = ["20", "966", "971", "965", "974", "973", "968", "962", "970", "964", "49"];
-  const c = d[0] === "0" ? null : CC.find((x) => d.startsWith(x) && d.length >= x.length + 8), n = (c ? d.slice(c.length) : d).replace(/^0/, "");
-  return [...new Set([p, d, "0" + n, ...(c ? [c] : CC).flatMap((x) => ["+" + x + n, "00" + x + n, x + n])])]; };
+// Arabic keyboards type ٠١٢ (or ۰۱۲): the same number
+const normPhone = (/** @type {any} */ v) => str(v, 30).replace(/[\u0660-\u0669\u06F0-\u06F9]/g, (x) => String(x.charCodeAt(0) & 15)).replace(/[^\d+]/g, "");
+/** the ways one number is written: 010…, +2010…, 002010…, 2010… (other countries: +966…, 00966…, 966…). Always five entries, for «phone IN (…)» @param {any} v @returns {string[]} */
+const phoneForms = (v) => { const n = normPhone(v) || "-", x = n.replace(/^(\+|00)/, ""), eg = (/^(?:20|0)?(1[0125]\d{8})$/.exec(x) || [])[1], intl = /^(\+|00)/.test(n) || x.length > 11;
+  const F = eg ? [n, "0" + eg, "+20" + eg, "0020" + eg, "20" + eg] : intl ? [n, "+" + x, "00" + x, x] : [n]; return [...new Set(F), n, n, n, n].slice(0, 5); };
 const normEmail = (v) => str(v, 120).toLowerCase();
 /** from when the homework weeks of a level count: the first level from the start of the plan, a later one from the student's first exercise in it @param {D1Database} DB @param {number} uid @param {any} enr @param {string} lv */
 async function levelStart(DB, uid, enr, lv) {
@@ -1521,7 +1522,7 @@ function dailyVols(e) {
   if (/^private/.test(id)) return f((l) => l + "-90-10p");
   if (/^ziel/.test(id)) return [...f((l) => l + (l === "a1" ? "-60-8" : "-90-12")), "career"];
   if (/^komplett/.test(id) || (L.length > 3 && n >= 24)) return f((l) => l + (l === "a1" ? "-60-8" : "-75-10"));
-  if (/^pro/.test(id) || (L.length < 4 && n >= 8)) return f((l) => l + "-90-12");
+  if (/^pro/.test(id) || (L.length < 4 && n >= 8)) return f((l) => l + (l === "c1" ? "-90-0" : "-90-12"));   // no C1 volume with 12 sessions: the full C1 plan, the sessions stand on the page of the day
   return f((l) => l + (l === "a1" ? "-60-0" : "-90-0"));
 }
 // ---------- the student's day: one calculation for the student (/api/me/day) and for the team (/api/admin/desk, /api/admin/student),
@@ -1555,7 +1556,7 @@ async function dayData(env, us) {
   const [lp, cp, ov, sb, bp, tk, ex] = await Promise.all([
     q(`SELECT user_id, data FROM learn_progress WHERE user_id IN ${IN}`), q(`SELECT user_id, level, k, item FROM course_progress WHERE passed IS NOT NULL AND user_id IN ${IN}`), q(`SELECT user_id, level, upto FROM course_override WHERE user_id IN ${IN}`),
     q(`SELECT s.user_id, s.id, s.status, s.grade, s.ai, s.created, a.id asg, a.ref, a.level, a.title, a.required, a.src FROM submissions s JOIN assignments a ON a.id = s.assignment_id WHERE s.id IN (SELECT MAX(id) FROM submissions WHERE user_id IN ${IN} GROUP BY user_id, assignment_id)`),
-    LQ ? q(`SELECT lic_key, band, json_extract(data, '$.done') done, json_extract(data, '$.kb.d') kd FROM book_progress WHERE band > 0 AND lic_key IN (${LQ})`) : [],
+    LQ ? q(`SELECT lic_key, band, json_extract(data, '$.done') done, json_extract(data, '$.kb.d') kd, json_extract(data, '$.kb.a') ka, json_extract(data, '$.ex') ex, json_extract(data, '$.kb.at.p') at, updated FROM book_progress WHERE band > 0 AND lic_key IN (${LQ})`) : [],
     q(`SELECT * FROM student_tasks WHERE user_id IN ${IN} ORDER BY id`), q(`SELECT DISTINCT user_id, level FROM exams WHERE passed = 1 AND user_id IN ${IN}`)]);
   const J = (/** @type {any} */ x) => { try { return JSON.parse(x) || {}; } catch { return {}; } }, M = new Map(), F = await courseFiles(env), maps = /** @type {Record<string, any>} */ ({});
   for (const u of us) M.set(int(u.id), { learn: {}, cp: new Set(), up: {}, hw: new Map(), subs: [], book: {}, tasks: [], pkg: u.package || "", soft: new Set(), wk: new Map() });
@@ -1563,7 +1564,7 @@ async function dayData(env, us) {
   for (const r of cp) M.get(r.user_id).cp.add(`${r.level}/${r.k}/${r.item}`);
   for (const r of ov) M.get(r.user_id).up[r.level] = r.upto;
   for (const r of sb) { const x = M.get(r.user_id), ref = J(r.ref); x.subs.push(r); if (Array.isArray(ref) && ref.length > 2) x.hw.set(`${ref[1]}/${ref[0]}/${ref[2]}`, r); }
-  for (const r of bp) M.get(lic.get(r.lic_key)).book[r.band] = { done: J(r.done), kd: J(r.kd) };
+  for (const r of bp) M.get(lic.get(r.lic_key)).book[r.band] = { done: J(r.done), kd: J(r.kd), ka: J(r.ka), ex: J(r.ex), at: r.at || null, t: r.updated };
   for (const r of tk) M.get(r.user_id).tasks.push(r);
   for (const r of ex) M.get(r.user_id).cp.add(`${r.level}/exam/${r.level}`);
   // what is optional in the course of this package never holds a day back; the week of a lesson is needed for «opened by the school»
@@ -1574,7 +1575,7 @@ async function dayData(env, us) {
 }
 /** lessons that come a second time later in the plan ("85_1" = day_step): repetition the student ticks. They never count as «already at day 85»,
  * otherwise the first lesson of the plan closed every day in between @param {any} D @returns {Set<string>} */
-function repeats(D) { if (D.rp) return D.rp; const seen = new Set(), R = new Set(); for (const d of D.d) d.tasks.forEach((/** @type {any} */ t, /** @type {number} */ i) => { if (!t.p || t.o) return; const k = t.p.join("/"); if (seen.has(k)) R.add(`${d.n}_${i}`); seen.add(k); }); D.rp = R; return R; }
+function repeats(D) { if (D.rp) return D.rp; const seen = new Set(), R = /** @type {Set<string>} */ (new Set()); for (const d of D.d) d.tasks.forEach((/** @type {any} */ t, /** @type {number} */ i) => { if (!t.p || t.o) return; const k = t.p.join("/"); if (seen.has(k)) R.add(`${d.n}_${i}`); seen.add(k); }); D.rp = R; return R; }
 /** one student's day in one volume; n = 0: the day they are at. tasks[].ok = done, tasks[].must = the next day waits for it
  * @param {string} v @param {any} D @param {any} X @param {number} [n0] */
 function dayCalc(v, D, X, n0 = 0) {
@@ -1596,8 +1597,21 @@ function dayCalc(v, D, X, n0 = 0) {
     return L.every(step) && (d.tasks.every((/** @type {any} */ t, /** @type {number} */ i) => t.o || ok[j][i]) || (L.length > 0 && lastL > d.n)); });
   let last = lastL - 1; done.forEach((/** @type {boolean} */ x, /** @type {number} */ i) => { if (x) last = Math.max(last, i + 1); });
   const at = D.d.find((/** @type {any} */ d, /** @type {number} */ i) => !done[i] && (d.n > last || d.tasks.some(les))), pos = at ? at.n : 0, N = D.d.length, n = Math.min(N, Math.max(0, n0)) || pos || N;
-  const d = D.d[n - 1];
-  return { v, lv: volLv(v), n, N, pos, done: done.filter(Boolean).length, fin: done[n - 1], map: D.d.map((/** @type {any} */ x, /** @type {number} */ i) => ({ n: x.n, w: x.w, k: x.live ? "live" : x.kind, d: done[i] ? 1 : 0 })), day: { ...d, tasks: d.tasks.map((/** @type {any} */ t, /** @type {number} */ i) => ({ ...t, ...(again.has(t) ? { p: undefined } : {}), i, ok: ok[n - 1][i], auto: !again.has(t) && did(t), must: les(t) || (t.k === "book" && !t.o) })) } };
+  const d = D.d[n - 1], sofar = [0, 0];   // steps so far: only what the platform can see (a card game nobody ticked is not «missing»)
+  const school = (/** @type {any} */ t) => { if (!t.p) return false; const k = t.p.join("/"); return !!X.up[t.p[0]] && wk.has(k) && wk.get(k) <= X.up[t.p[0]] && !X.cp.has(k) && !X.hw.has(k) && (X.learn[t.p[1]] || {})[t.p[2]] == null; };   // weeks the school counted as complete are not the student's own work
+  D.d.forEach((/** @type {any} */ x, /** @type {number} */ j) => { if (pos && x.n > pos) return; x.tasks.forEach((/** @type {any} */ t, /** @type {number} */ i) => { if (t.o || school(t) || (!ok[j][i] && (x.n === pos || !(les(t) || t.k === "book" || t.k === "kb")))) return; sofar[1]++; if (ok[j][i]) sofar[0]++; }); });
+  const part = (/** @type {any} */ t) => { const m = /band(\d+)\/#k(\d+)/.exec(t.u || ""), B = t.kb ? X.book[t.kb[0]] : m ? X.book[m[1]] : null; if (!B) return null; if (t.kb) return B.at ? { at: B.at } : null; const E = Object.entries(B.ex || {}).filter(([k, e]) => m && k.startsWith(m[2] + ":") && e && e.max).map(([, e]) => e), mx = E.reduce((a, e) => a + e.max, 0); return E.length ? { n: E.length, pc: Math.round(E.reduce((a, e) => a + (e.got || 0), 0) / mx * 100) } : null; };   // a chapter that is begun, not finished
+  return { v, sofar, lv: volLv(v), n, N, pos, done: done.filter(Boolean).length, fin: done[n - 1], map: D.d.map((/** @type {any} */ x, /** @type {number} */ i) => ({ n: x.n, w: x.w, k: x.live ? "live" : x.kind, d: done[i] ? 1 : 0 })), day: { ...d, tasks: d.tasks.map((/** @type {any} */ t, /** @type {number} */ i) => ({ ...t, ...(again.has(t) ? { p: undefined } : {}), i, ...(!t.o && (t.k === "book" || t.k === "kb") ? { pr: part(t) } : {}), ok: ok[n - 1][i], auto: !again.has(t) && did(t), must: les(t) || (t.k === "book" && !t.o) })) } };
+}
+// what a student has finished since the start, counted once for every page of the team (work page, student page, follow-up, report):
+// steps of the plan so far (days before today, and what is ticked today), lessons, homework, exercises in the books
+const SKILLK = ["read", "hear", "gram", "voc", "dict", "speak", "write", "fun", "beruf", "test", "mock"];
+/** @param {any} X from dayData @param {any} R from dayOf */
+function doneSum(X, R) {
+  const les = new Set([...X.cp].map((k) => k.split("/")).filter((k) => k[1] !== "exam").map((k) => k.slice(1).join("/"))); for (const k of SKILLK) for (const i of Object.keys((X.learn[k] && typeof X.learn[k] === "object" && X.learn[k]) || {})) les.add(k + "/" + i);
+  const kids = Object.values((X.learn.kids && typeof X.learn.kids === "object" && X.learn.kids) || {}).filter((x) => x && x.st).length; let ex = 0, got = 0, max = 0, kb = 0;
+  for (const B of Object.values(X.book)) { for (const e of Object.values(B.ex || {})) if (e && e.max) { ex++; got += e.got || 0; max += e.max; } kb += Object.values(B.kd || {}).filter(Boolean).length + Object.values(B.ka || {}).filter((v) => String(v || "").trim()).length; }
+  return { steps: R ? R.sofar : null, les: les.size + kids, hw: X.subs.length, ex, pc: max ? Math.round(got / max * 100) : null, kb, books: Object.keys(X.book).length };
 }
 /** where a student is in the plan of the package: the volume and the day; want = { v, n } for one certain day
  * @param {Env} env @param {any} en @param {any} X @param {string} l @param {{ v?: string, n?: number }} [want] */
@@ -1759,14 +1773,14 @@ function newLicKey() { const b = crypto.getRandomValues(new Uint8Array(16)); let
 /** @param {Env} env */
 async function grantBooks(env, u, levels, end, maxDevices = 3) {
   if (!env.LIC) return null;
-  const books = [...new Set(levels.flatMap((l) => BANDS[l] || []))];
+  const books = [...new Set(levels.flatMap((l) => BANDS[l] || []))], till = end ? await graceEnd(env, { end }) : null;   // the books stay open exactly as long as the app: end date + grace days
   if (u.lic_key) {
     const v = await env.LIC.get("lic:" + u.lic_key); const lic = v ? JSON.parse(v) : null;
     // the key opens exactly the books of the levels the student has now (never a union of past grants)
-    if (lic && String(lic.note || "").startsWith("dabei:")) { lic.books = books; lic.note = `dabei:user:${u.id}`; lic.maxDevices = Math.max(lic.maxDevices || 3, maxDevices); lic.expires = end || lic.expires; lic.active = true; await env.LIC.put("lic:" + lic.key, JSON.stringify(lic)); return lic.key; }
+    if (lic && String(lic.note || "").startsWith("dabei:")) { lic.books = books; lic.note = `dabei:user:${u.id}`; lic.maxDevices = Math.max(lic.maxDevices || 3, maxDevices); lic.expires = end ? till : lic.expires; lic.active = true; await env.LIC.put("lic:" + lic.key, JSON.stringify(lic)); return lic.key; }
   }
   let key; for (let i = 0; i < 5; i++) { key = newLicKey(); if (!(await env.LIC.get("lic:" + key))) break; }
-  const lic = { key, name: u.name.slice(0, 80), email: (u.email || "").slice(0, 120), note: `dabei:user:${u.id}`, books, maxDevices, expires: end || null, active: true, created: now(), devices: [] };
+  const lic = { key, name: u.name.slice(0, 80), email: (u.email || "").slice(0, 120), note: `dabei:user:${u.id}`, books, maxDevices, expires: till, active: true, created: now(), devices: [] };
   await env.LIC.put("lic:" + key, JSON.stringify(lic));
   return key;
 }
@@ -1907,7 +1921,7 @@ const PMAIL = /** @type {Record<string, any>} */ ({
 /** the confirmation (R = null) or the weekly e-mail @param {string} L @param {string} name @param {string} base @param {any} R */
 function parentMail(L, name, base, R) {
   const T = PMAIL[L] || PMAIL.ar, dir = L === "ar" ? "rtl" : "ltr", e = (/** @type {any} */ x) => String(x).replace(/[&<>"]/g, (c) => /** @type {any} */ ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
-  const W = R && R.week, rows = R ? [[T.d, `${W.days} / 7`], [T.p, `${W.prev} / 7`], [T.r, R.streak], ...(R.kids || R.units.length ? [[T.u, W.units.length ? W.units.map((/** @type {string} */ x) => KUNIT[x] || x).join(" · ") : "0"], [T.t, `${R.units.filter((/** @type {any} */ x) => x.done).length} / 24`]] : [[T.hw, W.hw]]), ...(W.next ? [[T.nx, KUNIT[W.next]]] : []), ...(R.sessions[0] ? [[T.se, new Date(R.sessions[0].starts_at).toLocaleString(L === "ar" ? "ar-EG-u-nu-latn" : L, { dateStyle: "medium", timeStyle: "short", timeZone: "Africa/Cairo" })]] : [])] : [];
+  const W = R && R.week, rows = R ? [[T.d, `${W.days} / 7`], [T.p, `${W.prev} / 7`], [T.r, R.streak], ...(R.kids || R.units.length ? [[T.u, W.units.length ? W.units.map((/** @type {string} */ x) => KUNIT[x] || x).join(" · ") : "0"], [T.t, `${R.units.filter((/** @type {any} */ x) => x.done).length} / ${Object.keys(KUNIT).length}`]] : [[T.hw, W.hw]]), ...(W.next ? [[T.nx, KUNIT[W.next]]] : []), ...(R.sessions[0] ? [[T.se, new Date(R.sessions[0].starts_at).toLocaleString(L === "ar" ? "ar-EG-u-nu-latn" : L, { dateStyle: "medium", timeStyle: "short", timeZone: "Africa/Cairo" }) + (/** @type {any} */ ({ ar: " (بتوقيت القاهرة)", en: " (Cairo time)", de: " (Kairoer Zeit)" })[L] || "")]] : [])] : [];
   const lead = R ? (W.days >= 4 ? T.good : W.days ? T.mid : T.low) : T.c(name), link = base + (R ? "" : ".ok"), cta = R ? T.b : T.cB, head = R ? T.h(name) : T.cS;
   const html = `<!doctype html><html dir="${dir}"><body style="margin:0;background:#F3F5FA;font-family:Tahoma,Arial,sans-serif;color:#141B2D"><div style="max-width:560px;margin:0 auto;padding:28px 16px"><div style="background:#0B1F3A;border-radius:14px 14px 0 0;padding:18px 22px;color:#fff;font:700 18px Arial">dabei <span style="color:#F2B705">Deutsch</span></div><div dir="${dir}" style="background:#fff;border-radius:0 0 14px 14px;padding:24px 22px;line-height:1.8;font-size:15px"><h2 style="margin:0 0 10px;font-size:20px">${e(head)}</h2><p style="margin:0 0 16px">${e(lead)}</p>`
     + (rows.length ? `<table style="width:100%;border-collapse:collapse;margin:0 0 18px">${rows.map(([a, b]) => `<tr><td style="padding:9px 0;border-top:1px solid #E6EBF3;color:#4b5568">${e(a)}</td><td style="padding:9px 0;border-top:1px solid #E6EBF3;font-weight:700;text-align:${dir === "rtl" ? "left" : "right"}"><span dir="auto">${e(b)}</span></td></tr>`).join("")}</table>` : "") + (R && R.note ? `<div style="background:#FFF8E1;border-radius:10px;padding:12px 16px;margin:0 0 18px"><b>${e(T.note)}</b><br>${e(R.note)}</div>` : "")
@@ -2024,7 +2038,7 @@ async function saveWork(DB, u, k, lv, item, score, data) {
 }
 /** the questions of a quiz as short rows: question, given answer, right?, right answer @param {any} v @returns {any[][]} */
 const workRows = (v) => (Array.isArray(v) ? v : []).slice(0, 80).map((/** @type {any} */ r) => Array.isArray(r) ? [str(r[0], 300), str(r[1], 300), r[2] ? 1 : 0, str(r[3], 300)] : ["", "", 0, ""]);
-/** @param {string} before @param {Record<string, any>} after @returns {any[][]} */
+/** @param {string} before @param {Record<string, any>} sent @returns {Record<string, any>} */
 function learnMerge(before, sent) {
   let o = /** @type {Record<string, any>} */ ({}); try { o = JSON.parse(before) || {}; } catch {}
   const isO = (/** @type {any} */ x) => !!x && typeof x === "object" && !Array.isArray(x);
@@ -2057,7 +2071,8 @@ async function studentFile(env, u) {
   const q = (/** @type {string} */ sql, /** @type {any} */ v = u.id) => DB.prepare(sql).bind(v).all().then((r) => /** @type {any[]} */ (r.results || [])).catch(() => /** @type {any[]} */ ([]));
   const J = (/** @type {any} */ x) => { try { return JSON.parse(x) || {}; } catch { return {}; } };
   const lic = String(u.lic_key || "").toUpperCase().replace(/[^A-Z0-9]/g, "").replace(/(.{4})(?=.)/g, "$1-");
-  const [bk, work, subs, ex, rd, vc, lp] = await Promise.all([
+  const [cp, ac, bk, work, subs, ex, rd, vc, lp] = await Promise.all([
+    q("SELECT level, k, item, best, last FROM course_progress WHERE user_id = ?1 AND k <> 'exam' ORDER BY last DESC LIMIT 400"), q("SELECT at, items FROM activity WHERE user_id = ?1 ORDER BY id DESC LIMIT 1500"),
     lic ? q("SELECT band, data, updated FROM book_progress WHERE lic_key = ?1 ORDER BY updated DESC", lic) : [],
     q("SELECT id, at, k, lv, item, score FROM student_work WHERE user_id = ?1 ORDER BY id DESC LIMIT 400"),
     q("SELECT s.id, s.created, s.text, s.audio_key, s.ai, s.grade, s.feedback, s.status, s.late, a.title, a.level, a.task FROM submissions s LEFT JOIN assignments a ON a.id = s.assignment_id WHERE s.user_id = ?1 ORDER BY s.id DESC LIMIT 200"),
@@ -2070,10 +2085,16 @@ async function studentFile(env, u) {
     const B = /** @type {any} */ (SHOP_BAND[r.band] || PUB[r.band] || {}), kb = d.kb || {}, ans = /** @type {any[]} */ ([]);
     for (const [k, v] of Object.entries(kb.a || {})) { if (!v) continue; let t = String(v); if (k.endsWith(":w")) try { t = JSON.parse(t).map((/** @type {any} */ x) => x[2]).filter(Boolean).join(" · "); } catch {} if (t.trim()) ans.push([k, t.slice(0, 1500)]); }
     for (const [k, v] of Object.entries(d.notes || {})) if (String(v || "").trim()) ans.push([k, String(v).slice(0, 1500)]);
-    books.push({ band: r.band, code: B.code || "", title: B.title || "Band " + r.band, level: B.level || "", ch: B.ch || 0, updated: r.updated, opened: d.opened || {}, done: d.done || {},
+    books.push({ at: (kb.at || {}).p || null, band: r.band, code: B.code || "", title: B.title || "Band " + r.band, level: B.level || "", ch: B.ch || 0, updated: r.updated, opened: d.opened || {}, done: d.done || {},
       ex: Object.entries(d.ex || {}).map(([k, v]) => [k, (/** @type {any} */ (v)).got, (/** @type {any} */ (v)).max, (/** @type {any} */ (v)).at]).slice(0, 600), kbDone: Object.keys(kb.d || {}).filter((k) => kb.d[k]).length, ans: ans.slice(0, 400) }); }
   const F = await courseFiles(env), T = /** @type {Record<string, string>} */ ({});   // the names of the lessons instead of their ids
   for (const l of [(F.grammar || {}).topics, (F.reading || {}).texts, (F.listening || {}).items, (F.fun || {}).items, (F.speaking || {}).units, (F.writing || {}).tasks, ...Object.values((F.exams || {}).tests || {})]) for (const x of l || []) T[x.id] = str(x.title || (typeof x.t === "string" ? x.t : "") || x.de, 90);
+  // work from before the answers were kept question by question (student_work): shown from the saved progress with its result
+  const seenW = new Set(work.map((w) => w.k + "/" + w.item)), atW = /** @type {Record<string, string>} */ ({}); for (const a of ac) { let it = /** @type {any[]} */ ([]); try { it = JSON.parse(a.items); } catch {} for (const [k, id] of it) if (!atW[k + "/" + id]) atW[k + "/" + id] = a.at; }
+  const oldW = (/** @type {string} */ k, /** @type {string} */ item, /** @type {any} */ score, /** @type {any} */ at, /** @type {string} */ lv) => { if (seenW.has(k + "/" + item)) return; seenW.add(k + "/" + item); work.push({ id: "o" + work.length, old: 1, at, k, lv, item, score }); };
+  for (const r of cp) oldW(r.k, r.item, r.best, r.last, r.level);
+  for (const k of SKILLK) for (const [i, v] of Object.entries((L[k] && typeof L[k] === "object" && L[k]) || {})) oldW(k, i, typeof v === "number" && v > 1 ? v : null, atW[k + "/" + i] || null, (/(?:^|-)([abc][12])(?:-|#|$)/i.exec(i) || [])[1]?.toUpperCase() || "");
+  work.sort((a, b) => String(b.at || "").localeCompare(String(a.at || "")));
   const CB = Object.entries(L.book && typeof L.book === "object" ? L.book : {}).filter(([k, v]) => /^\d+$/.test(k) && v && v.st), PG1 = /** @type {Record<string, string>} */ ({ start: "Start", text: "Lesen und Hören", words: "Wörter", gram: "Grammatik", ex: "Übungen", speak: "Sprechen und Schreiben", memo: "Meine Meinung", write: "Schreibaufgabe" });
   if (CB.length) books.unshift({ band: "C1", code: "C1", title: "Interaktives C1-Buch", level: "C1", ch: 16, updated: Math.max(...CB.map(([, v]) => Number(v.at) || 0)) || Date.now(), opened: Object.fromEntries(CB.map(([k]) => [k, 1])), done: Object.fromEntries(CB.filter(([, v]) => v.done).map(([k, v]) => [k, v.done])), ex: CB.flatMap(([k, v]) => Object.entries(v.st).map(([p, n]) => [k + ":" + (PG1[p] || p), n, 100, 0])), kbDone: 0, ans: [] });
   for (const w of work) { const c = w.k === "book" ? /^(\d+)-(\w+)$/.exec(w.item || "") : null, kd = w.k === "kids" ? String(w.item || "").replace(/-read$/, "") : ""; if (c) { w.t = `C1 · Kapitel ${c[1]} · ${PG1[c[2]] || c[2]}`; continue; } if (KUNIT[kd]) { w.t = KUNIT[kd] + (kd === w.item ? "" : " · 2"); continue; }
@@ -2094,7 +2115,7 @@ async function studentEvents(DB, u, from) {
     q("SELECT created, level, score, passed FROM exams WHERE user_id = ?1 AND created >= ?2 ORDER BY id DESC LIMIT 50"),
     q("SELECT created FROM messages WHERE user_id = ?1 AND created >= ?2 AND sender = 'student' ORDER BY id DESC LIMIT 200"),
     q("SELECT issued, level, type FROM certificates WHERE user_id = ?1 AND issued >= ?2 ORDER BY issued DESC LIMIT 20"),
-    lic ? DB.prepare("SELECT band, data FROM book_progress WHERE lic_key = ?1 AND band > 0").bind(lic).all().then((r) => /** @type {any[]} */ (r.results || [])).catch(() => []) : []]);
+    lic ? DB.prepare("SELECT band, data, updated FROM book_progress WHERE lic_key = ?1 AND band > 0").bind(lic).all().then((r) => /** @type {any[]} */ (r.results || [])).catch(() => []) : []]);
   const E = /** @type {any[]} */ ([]);
   for (const t of tr) E.push({ at: t.created, k: t.k, lv: t.level, id: t.item, score: t.score });
   const seen = new Map(); for (const t of tr) { const x = t.k + "|" + t.item; seen.set(x, [...(seen.get(x) || []), Date.parse(t.created)]); }
@@ -2106,7 +2127,11 @@ async function studentEvents(DB, u, from) {
   for (const x of ms) E.push({ at: x.created, k: "msg", id: "" });
   for (const x of ce) E.push({ at: x.issued, k: "cert", id: x.level || "", st: x.type });
   for (const b of bo) { let d = /** @type {any} */ ({}); try { d = JSON.parse(b.data) || {}; } catch {}   // the books keep the time a chapter was opened and finished
-    for (const st of ["opened", "done"]) for (const [kap, v] of Object.entries(d[st] || {})) { const n = +(/** @type {any} */ (v)); if (n > 1e12 && n >= Date.parse(from)) E.push({ at: new Date(n).toISOString(), k: "book", band: b.band, id: kap, st }); } }
+    for (const st of ["opened", "done"]) for (const [kap, v] of Object.entries(d[st] || {})) { const n = +(/** @type {any} */ (v)); if (n > 1e12 && n >= Date.parse(from)) E.push({ at: new Date(n).toISOString(), k: "book", band: b.band, nm: (bandInfo(b.band) || {}).name, id: kap, st }); }
+    // exercises count as soon as they are solved, not only when the whole chapter is finished: one line per chapter and day
+    const G = /** @type {Record<string, any>} */ ({}); for (const [k, e] of Object.entries(d.ex || {})) { const x = /** @type {any} */ (e), n = +x?.at; if (!(n > 1e12) || n < Date.parse(from) || !x.max) continue; const c = k.split(":")[0], g = G[c + new Date(n + 3 * 36e5).toISOString().slice(0, 10)] = G[c + new Date(n + 3 * 36e5).toISOString().slice(0, 10)] || { c, at: 0, n: 0, got: 0, max: 0 }; g.at = Math.max(g.at, n); g.n++; g.got += x.got || 0; g.max += x.max; }
+    for (const g of Object.values(G)) E.push({ at: new Date(g.at).toISOString(), k: "book", band: b.band, nm: (bandInfo(b.band) || {}).name, id: g.c, st: "ex", n: g.n, score: Math.round(g.got / g.max * 100) });
+    const kb = d.kb || {}, up = +b.updated; if (b.band > 100 && up >= Date.parse(from) && (kb.at || Object.keys(kb.a || {}).length || Object.keys(kb.d || {}).length)) E.push({ at: new Date(up).toISOString(), k: "book", band: b.band, nm: (bandInfo(b.band) || {}).name, id: String((kb.at || {}).p || ""), st: "page", n: Object.values(kb.a || {}).filter((v) => String(v || "").trim()).length }); }
   return E.sort((a, b) => (a.at < b.at ? 1 : -1));
 }
 
@@ -2129,13 +2154,15 @@ async function parentWeekly(env, force) {
 /** @param {Env} env @param {string} hash @param {number} [id] report by student (weekly e-mail) instead of by link */
 async function parentReport(env, hash, id) {
   const DB = env.DB; await parentTable(DB); await learnTable(DB);
-  const u = /** @type {any} */ (await (id ? DB.prepare("SELECT u.id, u.name, u.trainer_id, l.data FROM users u LEFT JOIN learn_progress l ON l.user_id = u.id WHERE u.id = ?1 AND u.status NOT IN ('blocked','archived')").bind(id)
-    : DB.prepare("SELECT u.id, u.name, u.trainer_id, l.data FROM parent_links p JOIN users u ON u.id = p.user_id LEFT JOIN learn_progress l ON l.user_id = u.id WHERE p.hash = ?1 AND u.status = 'active'").bind(hash)).first());
+  const u = /** @type {any} */ (await (id ? DB.prepare("SELECT u.id, u.name, u.trainer_id, u.lic_key, l.data FROM users u LEFT JOIN learn_progress l ON l.user_id = u.id WHERE u.id = ?1 AND u.status NOT IN ('blocked','archived')").bind(id)
+    : DB.prepare("SELECT u.id, u.name, u.trainer_id, u.lic_key, l.data FROM parent_links p JOIN users u ON u.id = p.user_id LEFT JOIN learn_progress l ON l.user_id = u.id WHERE p.hash = ?1 AND u.status = 'active'").bind(hash)).first());
   if (!u) return null;
   let d = /** @type {any} */ ({}); try { d = JSON.parse(u.data || "{}"); } catch {}
   const e = /** @type {any} */ (await enrollment(env, u.id)), from = new Date(Date.now() - 30 * 864e5).toISOString();
+  // days with work in the books or a homework are study days too; the exercises in the books count one by one
+  let bookEx = 0; d.days = d.days && typeof d.days === "object" ? d.days : {}; for (const x of await studentEvents(DB, u, new Date(Date.now() - 400 * 864e5).toISOString())) { if (x.k !== "book" && x.k !== "hw") continue; if (x.st === "ex") bookEx += x.n; const k = x.at.slice(0, 10); d.days[k] = (d.days[k] || 0) + (x.st === "ex" ? x.n : 1); }
   const [hw, ses, tr, ex, nt] = await Promise.all([
-    DB.prepare("SELECT COUNT(*) n, SUM(created > ?3) w FROM submissions WHERE user_id = ?1 AND created > ?2").bind(u.id, from, new Date(Date.now() - 7 * 864e5).toISOString()).first(),
+    DB.prepare("SELECT COUNT(DISTINCT assignment_id) n, COUNT(DISTINCT CASE WHEN created > ?3 THEN assignment_id END) w FROM submissions WHERE user_id = ?1 AND created > ?2").bind(u.id, from, new Date(Date.now() - 7 * 864e5).toISOString()).first(),
     DB.prepare("SELECT s.starts_at, s.minutes, s.title FROM bookings b JOIN slots s ON s.id = b.slot_id WHERE b.user_id = ?1 AND b.status = 'booked' AND s.starts_at > ?2 ORDER BY s.starts_at LIMIT 3").bind(u.id, now()).all(),
     u.trainer_id ? DB.prepare("SELECT name FROM users WHERE id = ?1 AND role = 'trainer' AND status = 'active'").bind(u.trainer_id).first() : null,
     DB.prepare("SELECT level, score FROM exams WHERE user_id = ?1 AND passed = 1 ORDER BY id DESC LIMIT 5").bind(u.id).all(), DB.prepare("SELECT note, at FROM parent_notes WHERE user_id = ?1").bind(u.id).first()]);
@@ -2145,13 +2172,42 @@ async function parentReport(env, hash, id) {
   const on = (/** @type {any[]} */ x) => x.filter((y) => y[1]).length, wk = Object.entries(kids).filter(([k, v]) => KUNIT[k] && v && Number(v.done) > Date.now() - 7 * 864e5).map(([k]) => k);
   return { week: { days: on(days.slice(-7)), prev: on(days.slice(-14, -7)), units: wk, hw: Number(/** @type {any} */ (hw)?.w || 0), next: kidsPlan || units.length ? Object.keys(KUNIT).find((k) => !(kids[k] && kids[k].done)) || "" : "" }, note: nt ? String(/** @type {any} */ (nt).note) : "",
     name: String(u.name || "").split(" ")[0], plan: pk ? pk.name : "", kids: kidsPlan, level: e ? e.current_level : "", until: e ? e.end : null, trainer: tr ? tr.name : "", days, streak: S.streak, last: S.last,
-    units, learn: { read: S.read, hear: S.hear, write: S.write, speak: S.speak, gram: S.gram, words: S.words }, homework: Number(/** @type {any} */ (hw)?.n || 0), sessions: ses.results || [], exams: ex.results || [] };
+    units, learn: { read: S.read, hear: S.hear, write: S.write, speak: S.speak, gram: S.gram, dict: S.dict, fun: S.fun, book: bookEx, words: S.words }, homework: Number(/** @type {any} */ (hw)?.n || 0), sessions: ses.results || [], exams: ex.results || [] };
 }
+// A paid order never takes away what is already paid. The running plan (end date not reached) and the new one are joined:
+// the same package again = more time and sessions on the same subscription (if the team had already switched this very purchase
+// on by hand in the last 7 days: no second period); a smaller package next to a bigger one (club, exam, private, one level) = its
+// sessions are added and the bigger plan goes on; a bigger or another package = it starts today, the levels that were open stay
+// open, sessions not used yet move along. null = nothing is running, a normal new subscription.
+const PKG_RANK = /** @type {Record<string, number>} */ ({ club: 0, exam: 2, private: 2, hire: 2, pro: 3, ziel: 4, komplett: 5 }), rankOf = (/** @type {any} */ id) => PKG_RANK[String(id || "").toLowerCase()] ?? 1;
+/** @param {Env} env @param {any} u */
+const runningPlan = async (env, u) => { const e = /** @type {any} */ (await enrollment(env, u.id)); return e && e.end && Date.parse(e.end) > Date.now() ? e : null; };
+/** a kids' plan opens only the kids' course, so it cannot share an account with a plan for adults (either way) @param {any} old @param {any} pkg */
+const kidsClash = (old, pkg) => !!old && isKids(old.package) !== isKids(pkg);
+/** @param {Env} env @param {any} u @param {any} b @param {string[]} levels */
+async function joinPlan(env, u, b, levels) {
+  const DB = env.DB, old = await runningPlan(env, u); if (!old || kidsClash(old, b.package)) return null;
+  let had = /** @type {string[]} */ ([]); try { had = JSON.parse(old.levels); } catch {}
+  const all = LEVELS.filter((l) => had.includes(l) || levels.includes(l)), t = Date.now(), span = Math.max(1, int(b.months, 3)) * 30 * 864e5, oldEnd = Date.parse(old.end), n = int(b.sessions, 12), iso = (/** @type {number} */ x) => new Date(x).toISOString(), later = iso(Math.max(oldEnd, t + span));
+  const upd = async (/** @type {string} */ end, /** @type {number} */ sess) => { await DB.prepare("UPDATE enrollments SET levels = ?2, end = ?3, sessions_total = ?4 WHERE id = ?1").bind(old.id, JSON.stringify(all), end, sess).run(); return { levels: all, end }; };
+  if (String(old.package) === String(b.package) && levels.every((l) => had.includes(l) || !["pro", "exam", "private", "club"].includes(String(b.package)))) {
+    const since = Date.parse(old.created || old.start), other = await DB.prepare("SELECT id FROM shop_orders WHERE user_id = ?1 AND id <> ?2 AND bands = '[]' AND status = 'approved' AND decided_at >= ?3 LIMIT 1").bind(u.id, String(b.order || ""), iso(since - 6e4)).first();
+    return t - since < 7 * 864e5 && !other ? upd(later, Math.max(int(old.sessions_total), n)) : upd(iso(oldEnd + span), int(old.sessions_total) + n);
+  }
+  if (rankOf(old.package) > rankOf(b.package)) return upd(later, int(old.sessions_total) + n);
+  const start = iso(t), left = Math.max(0, int(old.sessions_total) - ((await sessUsed(DB, u.id, old.start)) - (await sessUsed(DB, u.id, start))));   // sessions booked for later count in the new period
+  const cur = String(old.current_level || all[0]), nx = all[all.indexOf(cur) + 1], ex = nx && levels.includes(nx) ? await DB.prepare("SELECT id FROM certificates WHERE user_id = ?1 AND level = ?2 AND type = 'exam' LIMIT 1").bind(u.id, cur).first() : null;
+  await DB.batch([DB.prepare("UPDATE enrollments SET status = 'ended' WHERE user_id = ?1 AND status = 'active'").bind(u.id),
+    DB.prepare("INSERT INTO enrollments (user_id, created, package, levels, current_level, start, end, sessions_total) VALUES (?1,?2,?3,?4,?5,?2,?6,?7)").bind(u.id, start, str(b.package, 40), JSON.stringify(all), ex ? nx : cur, later, n + left)]);
+  return { levels: all, end: later };
+}
+/** @param {Env} env @param {any} u @param {any} b @returns {Promise<any>} */
 async function enrollUser(env, u, b) {
-  const DB = env.DB, levels = (b.levels || []).filter((l) => LEVELS.includes(l)); if (!levels.length) return { ok: false, error: "اختر مستوى" };
+  const DB = env.DB; let levels = /** @type {string[]} */ (b.levels || []).filter((l) => LEVELS.includes(l)); if (!levels.length) return { ok: false, error: "اختر مستوى" };
   if (b.trainer_id && !(await DB.prepare("SELECT id FROM users WHERE id = ?1 AND role = 'trainer' AND status = 'active'").bind(int(b.trainer_id)).first())) return { ok: false, error: "الترينر الذي اخترته موقوف. اختر ترينر متاح." };
-  const start = b.start ? new Date(b.start).toISOString() : now(), end = new Date(Date.parse(start) + Math.max(1, int(b.months, 3)) * 30 * 864e5).toISOString();
-  await DB.batch([
+  const start = b.start ? new Date(b.start).toISOString() : now(); let end = new Date(Date.parse(start) + Math.max(1, int(b.months, 3)) * 30 * 864e5).toISOString();
+  const J = b.order ? await joinPlan(env, u, b, levels) : null; if (J) { levels = J.levels; end = J.end; }   // a paid order on top of a running plan
+  else await DB.batch([
     DB.prepare("UPDATE enrollments SET status = 'ended' WHERE user_id = ?1 AND status = 'active'").bind(u.id),
     DB.prepare("INSERT INTO enrollments (user_id, created, package, levels, current_level, start, end, sessions_total) VALUES (?1,?2,?3,?4,?5,?6,?7,?8)").bind(u.id, now(), str(b.package, 40), JSON.stringify(levels), levels[0], start, end, int(b.sessions, 12)),
   ]);
@@ -2461,12 +2517,24 @@ async function sessWeeks(env, uid, lv, start) {
   const r = (await env.DB.prepare("SELECT s.id, s.week FROM bookings b JOIN slots s ON s.id = b.slot_id WHERE b.user_id = ?1 AND b.status = 'booked' AND s.kind = 'session' AND (s.level IS NULL OR s.level = '' OR s.level = ?2) AND s.starts_at >= ?3 ORDER BY s.starts_at, s.id").bind(uid, lv, start || "").all()).results || [];
   return r.map((x, i) => ({ id: x.id, w: x.week ? int(x.week) : i + 1 }));
 }
-const sessMsg = (/** @type {Request} */ req, /** @type {any} */ b, /** @type {number} */ w) => (/** @type {Record<string, string>} */ ({ ar: `هذه الجلسة الخاصة بالأسبوع ${w}. تُفتح للحجز عندما تنهي الأسبوع ${w} كله: كل الدروس بـ 80% أو أكثر، والواجب المطلوب مسلَّم ومصحَّح بـ 80% أو أكثر.`,
-  en: `This session belongs to week ${w}. You can book it once week ${w} is complete: every lesson at 80% or more and the required homework handed in and marked 80% or more.`,
-  de: `Diese Sitzung gehört zu Woche ${w}. Du kannst sie buchen, sobald Woche ${w} abgeschlossen ist: jede Lektion mit mindestens 80 % und die Pflicht-Hausaufgabe abgegeben und mit mindestens 80 % bewertet.` }))[lang((b && b.lang) || new URL(req.url).searchParams.get("lang") || "")];
+const sessMsg = (/** @type {Request} */ req, /** @type {any} */ b, /** @type {number} */ w) => (/** @type {Record<string, string>} */ ({ ar: `هذه الجلسة الخاصة بالأسبوع ${w}. تُفتح للحجز عندما تنهي الأسبوع ${w} كله: كل الدروس بـ 80% أو أكثر، والواجب المطلوب مسلَّم.`,
+  en: `This session belongs to week ${w}. You can book it once week ${w} is complete: every lesson at 80% or more and the required homework handed in.`,
+  de: `Diese Sitzung gehört zu Woche ${w}. Du kannst sie buchen, sobald Woche ${w} abgeschlossen ist: jede Lektion mit mindestens 80 % und die Pflicht-Hausaufgabe abgegeben.` }))[lang((b && b.lang) || new URL(req.url).searchParams.get("lang") || "")];
 // may this student book (or join) a session of a level? the session of week w opens when week w of the course is complete
 /** @param {any} S @param {number | null} w */
 const sessionWeekOk = (S, w) => { if (!S || !S.gate || S.free) return { ok: true }; const wk = S.weeks[Math.max(1, Math.min(S.n, w || 1)) - 1]; return wk && wk.done ? { ok: true, w: wk.w } : { ok: false, w: wk ? wk.w : w, miss: wk ? wk.miss : [] }; };
+// the daily plan leads here too. Its live sessions are spread over more days than the course has weeks (Pro A1: 12 sessions, 8 weeks), and
+// with the week alone the plan asked for a session the student was not allowed to book. The n-th session of the subscription opens
+// for booking five days before its day in the plan, so there is time to find a date. null = this package has no plan with sessions
+/** @param {Env} env @param {any} u @param {any} en @returns {Promise<{ ok: boolean, d: number, at: number } | null>} */
+async function sessPlan(env, u, en) {
+  const vols = dailyVols(en), L = /** @type {{ v: string, all: number, d: number }[]} */ ([]); let all = 0;
+  for (const v of vols) { if (/-\d+-0$|^career$|^kids$/.test(v)) { all += volLen(v); continue; } const D = await planFile(env, v, "ar"); for (const d of (D && D.d) || []) if (d.live) L.push({ v, all: all + d.n, d: d.n }); all += volLen(v); }
+  if (!L.length) return null;
+  const X = (await dayData(env, [{ id: u.id, lic_key: u.lic_key, package: en.package }])).get(u.id), R = await dayOf(env, en, X, "ar"); if (!R) return null;
+  const n = int((await env.DB.prepare("SELECT (SELECT COUNT(*) FROM bookings b JOIN slots s ON s.id = b.slot_id WHERE b.user_id = ?1 AND b.status = 'booked' AND s.kind = 'session' AND COALESCE(s.level, '') <> 'HIRE' AND s.starts_at >= ?2) + (SELECT COUNT(*) FROM session_log WHERE user_id = ?1 AND slot_id IS NULL AND at >= ?2) n").bind(u.id, en.start || "").first()).n) + 1;
+  const x = L[Math.min(n, L.length) - 1], open = x.all - 5; return { ok: !R.pos || R.all >= open, d: Math.max(1, x.d - 5), at: R.pos };
+}
 /** @param {Env} env @param {Request} req @param {any} user @param {string} level @param {unknown} week */
 async function fixedSessionWeek(env, req, user, level, week) {
   const n = typeof week === "number" && Number.isInteger(week) ? week : 0;
@@ -3130,7 +3198,7 @@ async function studentApi(req, env, p, ctx) {
     if (!(await turnstileOk(env, b.ts, ip))) return json({ ok: false, error: msg(req, "ts") }, 403);
     const pv = profileVals(b), name = str(b.name, 80) || `${pv.first_name} ${pv.last_name}`.trim(), phone = normPhone(b.phone), email = normEmail(b.email), pw = String(b.password || "");
     if (name.length < 2 || phone.length < 8 || pw.length < 8 || (email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))) return json({ ok: false, error: Mfor(req, b).reg }, 400);
-    const exists = await DB.prepare("SELECT id FROM users WHERE phone = ?1 OR (email <> '' AND email = ?2)").bind(phone, email || "-").first();
+    const exists = await DB.prepare("SELECT id FROM users WHERE phone IN (?1,?2,?3,?4,?5) OR (email <> '' AND email = ?6)").bind(...phoneForms(phone), email || "-").first();
     if (exists) return json({ ok: false, error: Mfor(req, b).exists }, 409);
     const r = await DB.prepare("INSERT INTO users (created, name, phone, email, pass, lang, first_name, last_name, birth_date, birth_place, country, city) VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,?12) RETURNING id").bind(now(), name, phone, email || null, await hashPw(pw), lang(b.lang), pv.first_name || name.split(" ")[0], pv.last_name || name.split(" ").slice(1).join(" "), pv.birth_date || null, pv.birth_place || null, pv.country || null, pv.city || null).first();
     if (email) ctx.waitUntil(sendVerify(env, { id: r.id, email, email_verified: 0, first_name: pv.first_name, name, lang: lang(b.lang) }, lang(b.lang)).catch(() => {}));
@@ -3150,7 +3218,7 @@ async function studentApi(req, env, p, ctx) {
     const b = await body(req, 2000), id = str(b.login, 120);
     if (!(await turnstileOk(env, b.ts, ip))) return json({ ok: false, error: msg(req, "ts") }, 403);
     if (!mailProvider(env)) return json({ ok: false, code: "nomail" }, 503);
-    const u = id ? await DB.prepare("SELECT * FROM users WHERE role = 'student' AND (phone = ?1 OR email = ?2)").bind(normPhone(id), normEmail(id)).first() : null;
+    const u = id ? await DB.prepare("SELECT * FROM users WHERE role = 'student' AND (phone IN (?1,?2,?3,?4,?5) OR email = ?6) ORDER BY (email = ?6) DESC, (phone = ?1) DESC, id LIMIT 1").bind(...phoneForms(id), normEmail(id)).first() : null;
     // same answer whether or not the account exists (nobody can probe for accounts)
     if (u && u.email && !(await limited(env, "fgu:" + u.id, 3, 3600))) {
       const raw = await newToken(env, u.id, "reset", u.email, 36e5);
@@ -3172,8 +3240,8 @@ async function studentApi(req, env, p, ctx) {
   if (p === "/api/auth/login" && Mth === "POST") {
     if (await limited(env, "login:" + ip, 40, 900)) return json({ ok: false, error: msg(req, "many") }, 429);
     const b = await body(req, 3000), id = str(b.login, 120);
-    const F = id.includes("@") ? [] : phoneForms(id), us = (await DB.prepare(`SELECT * FROM users WHERE role = 'student' AND (email = ?1${F.length ? ` OR phone IN (${F.map((_, i) => "?" + (i + 2)).join(",")})` : ""}) LIMIT 5`).bind(normEmail(id), ...F).all()).results || [];
-    let u = null; for (const x of us) if (!u && (await checkPw(String(b.password || ""), x.pass))) u = x;   // the number may be written in another way than at registration
+    // the number may be typed with or without the country code: the account whose password fits is meant
+    let u = null; for (const x of (await DB.prepare("SELECT * FROM users WHERE role = 'student' AND (phone IN (?1,?2,?3,?4,?5) OR email = ?6) ORDER BY (email = ?6) DESC, (phone = ?1) DESC, id LIMIT 3").bind(...phoneForms(id), normEmail(id)).all()).results || []) if (await checkPw(String(b.password || ""), /** @type {any} */ (x).pass)) { u = /** @type {any} */ (x); break; }
     if (!u) u = await childLogin(env, id, String(b.password || ""));
     if (!u) return json({ ok: false, error: b.lang ? Mfor(req, b).badlogin : msg(req, "badlogin") }, 403);
     const fam = await familyOf(env, u.id);
@@ -3417,6 +3485,7 @@ async function studentApi(req, env, p, ctx) {
     if (u._view) { const st = await adminSession(env, req), pv = st && await previewUser({ ...env, DB: DB0 }, st); if (pv && pv.lic_key) return go(base + "sso?t=" + encodeURIComponent(await ssoToken(env, pv.lic_key, pv.name)) + "&to=" + encodeURIComponent(String(to)) + (lg ? "&lang=" + lg : "")); }   // never on the student's own licence: it counts devices
     const E = await entitlements(env, req, u);
     if (!u.lic_key || !(E.paid || E.trial) || !env.LIC) return go(base.replace(/\/$/, "") + (lg ? (([pth, hs]) => pth + (pth.includes("?") ? "&" : "?") + "lang=" + lg + (hs != null ? "#" + hs : ""))(to.split(/#(.*)/s)) : to));   // lang before any #anchor
+    if (/** @type {any} */ (E).grace) await syncBooks(env, u, isKids(enr.package) ? [] : E.levels, enr.end);   // grace days: keys made before the books followed the grace days get the right date
     return go(base + "sso?t=" + encodeURIComponent(await ssoToken(env, u.lic_key, u.name)) + "&to=" + encodeURIComponent(to) + (lg ? "&lang=" + lg : ""));
   }
   // «continue where you left off»: the books save their progress per licence key (table book_progress, written by the books site)
@@ -3501,8 +3570,9 @@ async function studentApi(req, env, p, ctx) {
     const used = enr ? await sessUsed(DB, u.id, enr.start) : 0;
     const next = (await q("SELECT s.*, (SELECT name FROM users t WHERE t.id = s.host) host_name, (SELECT started FROM live_rooms r WHERE r.slot_id = s.id) started FROM bookings b JOIN slots s ON s.id = b.slot_id WHERE b.user_id = ?1 AND b.status = 'booked' AND b.attended = 0 AND strftime('%s', s.starts_at) + COALESCE(s.minutes, 45) * 60 > ?2 ORDER BY s.starts_at LIMIT 1", u.id, Math.floor(Date.now() / 1000)));
     const ex = level ? await exStatus(level) : null;
-    const streak = (await DB.prepare("SELECT DISTINCT substr(created,1,10) d FROM points WHERE user_id = ?1 ORDER BY d DESC LIMIT 60").bind(u.id).all()).results.map((x) => x.d);
-    let st = 0; for (let i = 0; i < streak.length; i++) { const d = new Date(Date.now() - i * 864e5).toISOString().slice(0, 10); if (streak.includes(d)) st++; else if (i > 0) break; }
+    const streak = (await DB.prepare("SELECT DISTINCT substr(created,1,10) d FROM points WHERE user_id = ?1 ORDER BY d DESC LIMIT 400").bind(u.id).all()).results.map((x) => x.d); await learnTable(DB);
+    { const r = /** @type {any} */ (await DB.prepare("SELECT json_extract(data, '$.days') d FROM learn_progress WHERE user_id = ?1").bind(u.id).first().catch(() => null)); try { for (const [k, v] of Object.entries(JSON.parse((r && r.d) || "{}"))) if (v && !streak.includes(k)) streak.push(k); } catch {} }   // a day of study counts, with or without points: the same run as in the reports
+    let st = 0; for (let i = 0; i <= streak.length; i++) { const d = new Date(Date.now() - i * 864e5).toISOString().slice(0, 10); if (streak.includes(d)) st++; else if (i > 0) break; }
     const pl = await q("SELECT id, created, level, review, final, cert_id FROM leads WHERE user_id = ?1 AND COALESCE(review, '') <> 'trial' ORDER BY id DESC LIMIT 1", u.id);
     const tr = await DB.prepare("SELECT trial_until FROM leads WHERE (user_id = ?1 OR phone = ?2) AND trial_until IS NOT NULL ORDER BY id LIMIT 1").bind(u.id, u.phone || "-").first();
     const ent = await entitlements(env, req, u);
@@ -3511,7 +3581,7 @@ async function studentApi(req, env, p, ctx) {
     if (next && next.link && next.level !== "HIRE" && level && CWEEKS[level] && enr) { await courseTables(env);
       const w = next.week ? int(next.week) : ((await sessWeeks(env, u.id, level, enr.start)).find((x) => x.id === next.id) || { w: 0 }).w;
       if (w && !sessionWeekOk(await courseState(env, u, level, ent), w).ok) next.link = null; }
-    const aset = await arcadeSettings(env), arcade_open = u.role === "preview" || (aset.enabled && !aset.staff_only) || !!(await adminSession(env, req).catch(() => null));   // the games link of the app
+    const aset = await arcadeSettings(env), arcade_open = u.role === "preview" || (aset.enabled && !aset.staff_only && !isKids(/** @type {any} */ (ent).pkg)) || !!(await adminSession(env, req).catch(() => null));   // the games link of the app
     // the daily plan of the package: told once to a new subscriber and to everybody who subscribed before
     if (enr && u.role === "student" && u.status === "active" && dailyVols(enr).length) { await noteTables(DB); if (!await DB.prepare("SELECT id FROM notices WHERE user_id = ?1 AND k = 'plan' AND ref = ?2 LIMIT 1").bind(u.id, "plan/" + enr.id).first()) await notice(DB, u.id, "plan", "plan/" + enr.id, {}, "#plan"); }
     const notices = u.role === "student" ? await noticesOf(DB, u.id) : [];
@@ -3573,7 +3643,7 @@ async function studentApi(req, env, p, ctx) {
   }
   if (p === "/api/me/profile" && Mth === "POST") {
     const b = await body(req, 3000), phone = normPhone(b.phone), L0 = u.lang || "ar";
-    const CUR = { ar: "اكتب كلمة المرور الحالية صحيح حتى تغيّر كلمة المرور أو البريد الإلكتروني.", en: "Enter your current password correctly to change your password or email.", de: "Gib dein aktuelles Passwort richtig ein, um Passwort oder E-Mail zu ändern." }[L0] || "";
+    const CUR = { ar: "اكتب كلمة المرور الحالية بشكل صحيح لتغيير كلمة المرور أو البريد الإلكتروني.", en: "Enter your current password correctly to change your password or email.", de: "Gib dein aktuelles Passwort richtig ein, um Passwort oder E-Mail zu ändern." }[L0] || "";
     const BADMAIL = { ar: "هذا البريد الإلكتروني غير صحيح.", en: "This email address is not valid.", de: "Diese E-Mail-Adresse ist ungültig." }[L0] || "";
     let newCookie = null;
     const email = b.email !== undefined ? normEmail(b.email) : u.email || "", emailChanged = !!email && email !== (u.email || "");
@@ -3589,7 +3659,7 @@ async function studentApi(req, env, p, ctx) {
     }
     if (b.password) { if (String(b.password).length < 8) return json({ ok: false, error: M[L0].reg }, 400); await DB.prepare("UPDATE users SET pass = ?2, pw_changed = ?3 WHERE id = ?1").bind(u.id, await hashPw(String(b.password)), now()).run(); newCookie = await userCookie(env, u.id); }
     if (emailChanged) { await DB.prepare("UPDATE users SET email = ?2, email_verified = 0 WHERE id = ?1").bind(u.id, email).run(); ctx.waitUntil(sendVerify(env, { ...u, email, email_verified: 0 }, L0).catch(() => {})); }
-    if (phone && phone.length >= 8 && phone !== u.phone) { const ex = await DB.prepare("SELECT id FROM users WHERE phone = ?1 AND id <> ?2").bind(phone, u.id).first(); if (ex) return json({ ok: false, error: M[u.lang || "ar"].exists }, 409); await DB.prepare("UPDATE users SET phone = ?2 WHERE id = ?1").bind(u.id, phone).run(); }
+    if (phone && phone.length >= 8 && phone !== u.phone) { const ex = await DB.prepare("SELECT id FROM users WHERE phone IN (?1,?2,?3,?4,?5) AND id <> ?6").bind(...phoneForms(phone), u.id).first(); if (ex) return json({ ok: false, error: M[u.lang || "ar"].exists }, 409); await DB.prepare("UPDATE users SET phone = ?2 WHERE id = ?1").bind(u.id, phone).run(); }
     if (b.lang) await DB.prepare("UPDATE users SET lang = ?2 WHERE id = ?1").bind(u.id, lang(b.lang)).run();
     if (b.profile) { const pv = profileVals(b); if (!pv.first_name || !pv.last_name) return json({ ok: false, error: M[u.lang || "ar"].reg }, 400);
       // a field the form did not send keeps its value (the short first-visit form sends only the names and the phone)
@@ -3625,7 +3695,11 @@ async function studentApi(req, env, p, ctx) {
   if (!enr || u.status !== "active") return json({ ok: false, error: "inactive" }, 403);
   // a subscription past its end date (+ grace days) opens no paid feature: homework, level exam and certificate, speaking
   // sessions, level files. The enrolment row stays 'active' until the team changes it, so the date decides (ENT-01).
-  if (!isPreview && (await subEnded(env, enr))) return json({ ok: false, error: "inactive", expired: enr.end }, 403);
+  if (!isPreview && (await subEnded(env, enr))) {   // an exam that is running when the last day ends may still be handed in
+    if (!(p === "/api/me/exam" && Mth === "POST" && level)) return json({ ok: false, error: "inactive", expired: enr.end }, 403);
+    await attemptTable(DB); const run = await openAttempt(DB, u.id, level);
+    if (!run || Date.now() > Date.parse(String(run.deadline)) + EXAM_GRACE_MS) return json({ ok: false, error: "inactive", expired: enr.end }, 403);
+  }
 
   // Train to Hire: the writing task and the voice memo of a unit go to the trainers' review queue (hidden assignment
   // per unit and part, level 'HIRE', src 'hire'); GET = my hand-ins + whether I may book the next live session
@@ -3671,6 +3745,8 @@ async function studentApi(req, env, p, ctx) {
     const CS = CWEEKS[level] ? /** @type {any} */ (await courseState(env, u, level, await entitlements(env, req, u))) : null, lockOf = (/** @type {number} */ id) => {
       if (!CS || !CS.gate) return null; for (const w of CS.weeks) { const it = [...w.items, ...w.extra].find((/** @type {any} */ o) => o.asg === id); if (it) return !w.open ? { r: "week", w: w.w - 1 } : it.lock || null; } return null; };
     const markOf = (/** @type {number} */ id) => { if (!CS) return null; for (const w of CS.weeks) { const it = [...w.items, ...w.extra].find((/** @type {any} */ o) => o.asg === id); if (it) return { st: it.st, g: it.g ?? null, by: it.by || null }; } return null; };
+    // reading and listening homework is the exercise of its lesson: passed there = done here, with nothing to send a second time
+    const solved = (/** @type {any} */ a) => { const f = CS ? ref(a.ref) : null; if (!f || CHW.includes(f[0]) || f[1] !== level) return false; const x = courseItem(CS, f[0], String(f[2])); return !!(x && x.it.st === "pass"); };
     const studentSubmission = (/** @type {any} */ row) => {
       if (!row) return null;
       const { request_id, request_hash, award, ...own } = row;
@@ -3678,7 +3754,7 @@ async function studentApi(req, env, p, ctx) {
     };
     const BKS = (await DB.prepare("SELECT s.id, s.created, s.text, s.status, s.grade, s.feedback, a.title, a.ref FROM submissions s JOIN assignments a ON a.id = s.assignment_id WHERE a.src = 'book' AND s.id IN (SELECT MAX(id) FROM submissions WHERE user_id = ?1 GROUP BY assignment_id) ORDER BY s.id DESC LIMIT 60").bind(u.id).all()).results || [];
     return json({ ok: true, books: BKS.map((/** @type {any} */ x) => ({ id: x.id, created: x.created, title: x.title, text: x.text, status: x.status, grade: x.grade, feedback: x.feedback, notes: NC.get(String(x.id)) || 0, to: bookTo(x.ref) })), receipts: env.HOMEWORK_RECEIPTS === "1", level, week, start: enr.start, pass: CPASS, course: CS ? { cur: CS.cur, gate: CS.gate } : null, items: as.map((a) => { const mine = subs.filter((x) => x.assignment_id === a.id), s = mine[mine.length - 1]; const due = new Date(start + a.due_days * 864e5).toISOString();
-      const status = s ? (s.status === "redo" && Date.parse(due) < Date.now() ? "redo" : s.status) : Date.parse(due) < Date.now() ? "late" : "open";
+      const status = s ? (s.status === "redo" && Date.parse(due) < Date.now() ? "redo" : s.status) : solved(a) ? "done" : Date.parse(due) < Date.now() ? "late" : "open";
       return { id: a.id, title: a.title, task: a.task, kind: a.kind, week: a.week, skill: a.skill || (a.kind === "audio" ? "sprechen" : "schreiben"), required: a.required, ref: ref(a.ref), due, status, lock: lockOf(a.id), mark: markOf(a.id),
         model: s && s.status !== "redo" ? a.model || null : null, has_model: !!a.model,
         submission: studentSubmission(s),
@@ -3890,10 +3966,10 @@ async function studentApi(req, env, p, ctx) {
     const slot = /** @type {any} */ (await DB.prepare(`SELECT s.* FROM slots s JOIN bookings b ON b.slot_id = s.id
       WHERE s.id = ?1 AND s.kind = 'session' AND b.user_id = ?2 AND b.status = 'booked'`).bind(int(b.slot_id),u.id).first());
     if (!slot) return json({ok:false,error:"booking"},403);
-    if (slot.level !== "HIRE") {   // the same course-week rule as in the list below
+    if (slot.level !== "HIRE") {   // fixed weeks (final grades): the same course-week rule as in the list below
       let gate = /** @type {any} */ ({ ok: true });
       if (explicitWeek) gate = await fixedSessionWeek(env,req,u,String(slot.level || level),slot.week);
-      else if (level && CWEEKS[level]) { const w = slot.week ? int(slot.week) : ((await sessWeeks(env, u.id, level, enr.start)).find((x) => x.id === slot.id) || { w: 0 }).w; if (w) gate = sessionWeekOk(await courseState(env, u, level, await entitlements(env, req, u)), w); }
+      // without fixed weeks a booked session is always open to its student: a homework sent back must not close the door to the trainer
       if (!gate.ok) return json({ok:false,error:"week",need:gate},403); }
     const start = Date.parse(slot.starts_at), end = start + Number(slot.minutes || 45) * 60000;
     if (!(Date.now() >= start - LIVE_BEFORE && Date.now() <= end + LIVE_AFTER)) return json({ok:false,error:"time"},409);
@@ -3907,6 +3983,8 @@ async function studentApi(req, env, p, ctx) {
     return dailyPdf(env, v, String(q.get("l") || u.lang || "ar"));
   }
   if (p === "/api/me/sessions") {
+    // a place on a day after the last day of access could never be used: such sessions are not offered and cannot be booked
+    const lastDay = async () => (enr.end ? await graceEnd(env, enr) : null) || "9999";
     if (Mth === "POST") {
       const b = await body(req, 2000), sid = int(b.slot_id);
       if (b.cancel) { const bk = await DB.prepare("SELECT b.id, s.starts_at FROM bookings b JOIN slots s ON s.id = b.slot_id WHERE b.slot_id = ?1 AND b.user_id = ?2 AND b.status = 'booked'").bind(sid, u.id).first();
@@ -3921,6 +3999,7 @@ async function studentApi(req, env, p, ctx) {
       if (used >= enr.sessions_total) return json({ ok: false, error: Mfor(req, b).no_sessions }, 400);
       if (await DB.prepare("SELECT b.id FROM bookings b WHERE b.slot_id = ?1 AND b.user_id = ?2 AND b.status = 'booked'").bind(sid, u.id).first()) return json({ ok: false }, 409);
       await courseTables(env);
+      if (await DB.prepare("SELECT 1 FROM slots WHERE id = ?1 AND starts_at > ?2").bind(sid, await lastDay()).first()) return json({ ok: false, error: tri("هذا الموعد بعد نهاية اشتراكك. اختر موعدًا أقرب أو جدّد اشتراكك أولًا.", "This date is after the end of your subscription. Pick an earlier one or renew first.", "Dieser Termin liegt nach dem Ende deines Abos. Wähle einen früheren oder verlängere zuerst.")[lang(b.lang || u.lang)], code: "after_end" }, 400);
       const hs = await DB.prepare("SELECT level, week FROM slots WHERE id = ?1").bind(sid).first(), isHire = !!hs && hs.level === "HIRE";
       // the mastery course: the session of week w can be booked once week w is complete (its own week, or the next one)
       if (explicitWeek && hs && !isHire) {
@@ -3928,7 +4007,7 @@ async function studentApi(req, env, p, ctx) {
         if (!g.ok) return json({ok:false,error:g.w ? sessMsg(req,b,g.w) : "session_week_unassigned", need:g},403);
       } else if (hs && !isHire) { const lv = hs.level && CWEEKS[String(hs.level)] ? String(hs.level) : level;
         if (lv && CWEEKS[lv]) { const S = await courseState(env, u, lv, await entitlements(env, req, u)), need = hs.week ? int(hs.week) : (await sessWeeks(env, u.id, lv, enr.start)).length + 1, g = sessionWeekOk(S, need);
-          if (!g.ok) return json({ ok: false, error: sessMsg(req, b, g.w || need), need: g }, 403); } }
+          if (!g.ok && !(!hs.week && ((await sessPlan(env, u, enr)) || {}).ok)) return json({ ok: false, error: sessMsg(req, b, g.w || need), need: g }, 403); } }
       if (isHire) {   // Train to Hire: no homework, no next session (the unit before must be ready)
         const E = await entitlements(env, req, u); if (!E.all && !(/** @type {string[]} */ (E.sec || [])).includes("hire")) return json({ ok: false, error: "plan" }, 403);
         const need = hireNeed(await hireBooked(env, u.id), await hireReady(env, u.id));
@@ -3953,7 +4032,7 @@ async function studentApi(req, env, p, ctx) {
     }
     const Es = await entitlements(env, req, u), hireOn = (/** @type {string[]} */ (Es.sec || [])).includes("hire") ? 1 : 0;
     await courseTables(env);
-    const open0 = (await DB.prepare("SELECT id, starts_at, minutes, title, capacity, booked, level, week, (SELECT name FROM users t WHERE t.id = slots.host) host_name FROM slots WHERE kind = 'session' AND starts_at > ?1 AND (level IS NULL OR level = '' OR level = ?2 OR (level = 'HIRE' AND ?3 = 1)) ORDER BY starts_at LIMIT 40").bind(now(), level, hireOn).all()).results;
+    const open0 = (await DB.prepare("SELECT id, starts_at, minutes, title, capacity, booked, level, week, (SELECT name FROM users t WHERE t.id = slots.host) host_name FROM slots WHERE kind = 'session' AND starts_at > ?1 AND starts_at <= ?4 AND (level IS NULL OR level = '' OR level = ?2 OR (level = 'HIRE' AND ?3 = 1)) ORDER BY starts_at LIMIT 40").bind(now(), level, hireOn, isPreview ? "9999" : await lastDay()).all()).results;
     const mine0 = (await DB.prepare("SELECT s.id, s.starts_at, s.minutes, s.title, s.link, s.kind, s.level, s.week, b.attended, r.started, r.note, r.rec_url, t.name host_name FROM bookings b JOIN slots s ON s.id = b.slot_id LEFT JOIN live_rooms r ON r.slot_id = s.id LEFT JOIN users t ON t.id = s.host WHERE b.user_id = ?1 AND b.status = 'booked' ORDER BY s.starts_at DESC").bind(u.id).all()).results;
     // every session shows the course week it belongs to and whether that week is complete (to book it and to join it)
     const CSs = level && CWEEKS[level] ? await courseState(env, u, level, Es) : null, booked = CSs ? await sessWeeks(env, u.id, level, enr.start) : [];
@@ -3964,13 +4043,14 @@ async function studentApi(req, env, p, ctx) {
       const assigned = !!CSs && (!s.level || s.level === level) && Number.isInteger(w) && w >= 1 && w <= CSs.n;
       return {w:assigned ? w : null, g:assigned ? sessionWeekOk(CSs,w) : {ok:false}};
     };
-    const open = open0.map((/** @type {any} */ s) => { const {w,g} = slotGate(s,false); return { ...s, cw:w, cw_ok:g.ok, cw_miss:g.ok ? undefined : /** @type {any} */ (g).miss }; });
+    const PG = !explicitWeek && open0.some((/** @type {any} */ s) => s.level !== "HIRE" && !s.week && !slotGate(s,false).g.ok) ? await sessPlan(env, u, enr) : null;
+    const open = open0.map((/** @type {any} */ s) => { let {w,g} = slotGate(s,false); const pg = PG && !s.week && s.level !== "HIRE" && !g.ok ? PG : null; if (pg && pg.ok) g = { ok: true }; return { ...s, cw:pg ? null : w, ...(pg && !pg.ok ? { cd: pg.d, cat: pg.at } : {}), cw_ok:g.ok, cw_miss:g.ok ? undefined : /** @type {any} */ (g).miss }; });
     const mine = await Promise.all(mine0.map(async (/** @type {any} */ s) => {
       const {w,g} = explicitWeek && s.kind === "session" && s.level && s.level !== level && s.level !== "HIRE"
         ? { w:s.week, g:await fixedSessionWeek(env,req,u,s.level,s.week) } : slotGate(s,true);
       const check = s.kind === "session";
       const start = Date.parse(s.starts_at), end = start + Number(s.minutes || 45)*60000;
-      return { ...s, cw:w, cw_ok:g.ok, join_ready:check && g.ok && Date.now() >= start - LIVE_BEFORE && Date.now() <= end + LIVE_AFTER, link:!check && g.ok ? s.link : null };
+      return { ...s, cw:w, cw_ok:g.ok, ...(explicitWeek && !g.ok ? { shut: 1 } : {}), join_ready:check && (g.ok || !explicitWeek) && Date.now() >= start - LIVE_BEFORE && Date.now() <= end + LIVE_AFTER, link:!check && g.ok ? s.link : null };
     }));
     // used = the same count the booking rule uses (booked since the start of this subscription), with the period it covers (audit #93)
     const used = await sessUsed(DB, u.id, enr.start);
@@ -4131,13 +4211,13 @@ async function staffApi(req, env, p, staff) {
       let kids = null; if (isKids(en && en.package)) { const r = /** @type {any} */ (await DB.prepare("SELECT data FROM learn_progress WHERE user_id = ?1").bind(uid).first()); try { kids = (JSON.parse(r.data) || {}).kids || {}; } catch { kids = {}; } }
       const done = new Set((/** @type {any[]} */ ((await DB.prepare("SELECT DISTINCT assignment_id a FROM submissions WHERE user_id = ?1").bind(uid).all()).results || [])).map((x) => x.a));
       const hw = lv && en && !isKids(en.package) ? (await assignmentsFor(env, lv)).filter((/** @type {any} */ a) => a.required && !done.has(a.id) && Date.parse(en.start) + a.due_days * 864e5 < Date.now()).map((/** @type {any} */ a) => a.title) : [];
-      return json({ ok: true, user: { id: uid, name: su.name, phone: su.phone, last_seen: su.last_seen, note: su.note }, pkg: en ? en.package : null, start: en ? en.start : null, end: en ? en.end : null, sessions_total: en ? en.sessions_total : 0, sessions_used: en ? int(/** @type {any} */ (await DB.prepare("SELECT COUNT(*) n FROM bookings b JOIN slots l ON l.id = b.slot_id WHERE b.user_id = ?1 AND l.kind = 'session' AND b.status IN ('booked', 'attended') AND l.starts_at >= ?2 AND l.starts_at < ?3").bind(uid, en.start, now()).first()).n) : 0, vols: dailyVols(en), level: lv, course: C, kids, hw, days, from, day0: day0.toISOString(), events: ev.slice(0, 1200) }, 200, { "Cache-Control": "no-store" });
+      return json({ ok: true, user: { id: uid, name: su.name, phone: su.phone, last_seen: su.last_seen, note: su.note }, pkg: en ? en.package : null, start: en ? en.start : null, end: en ? en.end : null, sessions_total: en ? en.sessions_total : 0, sessions_used: en ? int(/** @type {any} */ (await DB.prepare("SELECT (SELECT COUNT(*) FROM bookings b JOIN slots l ON l.id = b.slot_id WHERE b.user_id = ?1 AND l.kind = 'session' AND b.status = 'booked' AND l.starts_at >= ?2 AND l.starts_at < ?3) + (SELECT COUNT(*) FROM session_log WHERE user_id = ?1 AND slot_id IS NULL AND at >= ?2) n").bind(uid, en.start, now()).first()).n) : 0, vols: dailyVols(en), ...(await (async () => { const X = (await dayData(env, [{ id: uid, lic_key: su.lic_key, package: en ? en.package : "" }])).get(uid), R = en ? await dayOf(env, en, X, "ar").catch(() => null) : null; return { sum: doneSum(X, R), plan: R ? { n: R.pos || R.N, N: R.N, lv: R.lv, all: R.all, due: R.due, total: R.total, end: !R.pos } : null }; })()), level: lv, course: C, kids, hw, days, from, day0: day0.toISOString(), events: ev.slice(0, 1200) }, 200, { "Cache-Control": "no-store" });
     }
-    const st = /** @type {any[]} */ ((await DB.prepare(`SELECT u.id, u.name, u.phone, u.last_seen, u.trainer_id, e.package, e.current_level, e.levels, e.start, e.end, e.sessions_total, (SELECT name FROM users t WHERE t.id = u.trainer_id) trainer,
+    const st = /** @type {any[]} */ ((await DB.prepare(`SELECT u.id, u.name, u.phone, u.lic_key, u.last_seen, u.trainer_id, e.package, e.current_level, e.levels, e.start, e.end, e.sessions_total, (SELECT name FROM users t WHERE t.id = u.trainer_id) trainer,
         (SELECT COUNT(*) FROM submissions s JOIN assignments a ON a.id = s.assignment_id WHERE s.user_id = u.id AND s.status = 'submitted' AND ${LATEST}) to_grade, (SELECT COUNT(*) FROM messages WHERE user_id = u.id AND sender = 'student' AND seen = 0) unread,
         (SELECT MIN(l.starts_at) FROM bookings b JOIN slots l ON l.id = b.slot_id WHERE b.user_id = u.id AND b.status = 'booked' AND l.starts_at > ?1) next_session
-        FROM users u JOIN enrollments e ON e.id = (SELECT id FROM enrollments WHERE user_id = u.id AND status = 'active' ORDER BY id DESC LIMIT 1) WHERE u.status = 'active' AND e.end > ?1${mineOnly} ORDER BY u.name LIMIT 500`).bind(now()).all()).results || []);
-    const by = new Map(st.map((x) => [x.id, { ...x, days: {}, last: null }]));
+        FROM users u JOIN enrollments e ON e.id = (SELECT id FROM enrollments WHERE user_id = u.id AND status = 'active' ORDER BY id DESC LIMIT 1) WHERE u.status = 'active' AND e.end > ?1${mineOnly} ORDER BY (u.trainer_id = ${int(staff.uid)}) DESC, e.id DESC LIMIT 500`).bind(now()).all()).results || []);
+    const by = new Map(st.map(({ lic_key, ...x }) => [x.id, { ...x, days: {}, last: null, tot: { les: 0, hw: 0, ex: 0, kb: 0 } }])), LK = new Map(st.filter((x) => x.lic_key).map((x) => [licKey(x.lic_key), x.id]));
     const add = (/** @type {any[]} */ rows) => { for (const r of rows) { const x = by.get(r.user_id); if (!x) continue; const d = x.days[r.d] || (x.days[r.d] = { n: 0, s: 0, c: 0, hw: 0 }); d.n += r.n; if (r.sc != null) { d.s += r.sc * r.n; d.c += r.n; } if (r.hw) d.hw += r.n; if (!x.last || r.t > x.last) x.last = r.t; } };
     const run = (/** @type {string} */ sql) => DB.prepare(sql).bind(from).all().then((/** @type {any} */ r) => /** @type {any[]} */ (r.results || [])).catch(() => /** @type {any[]} */ ([]));
     const [a, b, c] = await Promise.all([
@@ -4146,6 +4226,16 @@ async function staffApi(req, env, p, staff) {
       run("SELECT user_id, substr(datetime(created, '+3 hours'), 1, 10) d, COUNT(*) n, MAX(created) t, 1 hw FROM submissions WHERE created >= ?1 GROUP BY user_id, d")]);
     // a finished lesson is written in both tables (try + saved progress): the larger number of the day counts, not the sum
     const T = new Map(a.map((/** @type {any} */ r) => [r.user_id + r.d, r])); add(a); add(b.map((/** @type {any} */ r) => { const t = T.get(r.user_id + r.d); return { ...r, n: Math.max(0, r.n - (t ? t.n : 0)) }; })); add(c);
+    // the books: exercises solved per day; a course book (Netzwerk) keeps only the last time. And the totals since the start, counted as on the student's page
+    const LQ = [...LK.keys()].map((k) => `'${k}'`).join(","), IDS = [...by.keys()].join(",") || "0", q2 = (/** @type {string} */ sql) => DB.prepare(sql).all().then((/** @type {any} */ r) => /** @type {any[]} */ (r.results || [])).catch(() => /** @type {any[]} */ ([])), iso = (/** @type {any} */ n) => new Date(+n || 0).toISOString();
+    const [bx, bb, tl, th] = await Promise.all([
+      LQ ? q2(`SELECT b.lic_key k, substr(datetime(json_extract(e.value, '$.at') / 1000, 'unixepoch', '+3 hours'), 1, 10) d, COUNT(*) n, MAX(json_extract(e.value, '$.at')) t, AVG(100.0 * json_extract(e.value, '$.got') / json_extract(e.value, '$.max')) sc FROM book_progress b, json_each(b.data, '$.ex') e WHERE b.band > 0 AND b.lic_key IN (${LQ}) AND json_extract(e.value, '$.max') > 0 GROUP BY k, d`) : [],
+      LQ ? q2(`SELECT lic_key k, band, updated t, (SELECT COUNT(*) FROM json_each(data, '$.kb.a')) a, (SELECT COUNT(*) FROM json_each(data, '$.kb.d')) d, json_extract(data, '$.kb.at.p') p FROM book_progress WHERE band > 0 AND lic_key IN (${LQ})`) : [],
+      q2(`SELECT user_id, COUNT(*) n FROM (SELECT user_id, k || '/' || item x FROM course_progress WHERE passed IS NOT NULL AND k <> 'exam' AND user_id IN (${IDS}) UNION SELECT l.user_id, j.key || '/' || i.key FROM learn_progress l, json_each(l.data) j, json_each(CASE WHEN j.type = 'object' THEN j.value ELSE '{}' END) i WHERE l.user_id IN (${IDS}) AND j.key IN (${[...SKILLK, "kids"].map((k) => `'${k}'`).join(",")})) GROUP BY user_id`),
+      q2(`SELECT user_id, COUNT(DISTINCT assignment_id) n FROM submissions WHERE user_id IN (${IDS}) GROUP BY user_id`)]);
+    for (const r of bx) { const x = by.get(LK.get(r.k)); if (!x) continue; x.tot.ex += r.n; if (r.t && iso(r.t) >= from) add([{ user_id: x.id, d: r.d, n: r.n, sc: r.sc, t: iso(r.t) }]); }
+    for (const r of bb) { const x = by.get(LK.get(r.k)); if (!x) continue; x.tot.kb += r.a + r.d; if (r.band > 100 && (r.a || r.d || r.p) && iso(r.t) >= from) add([{ user_id: x.id, d: new Date(+r.t + OFF).toISOString().slice(0, 10), n: 1, sc: null, t: iso(r.t) }]); }
+    for (const r of tl) by.get(r.user_id).tot.les = r.n; for (const r of th) by.get(r.user_id).tot.hw = r.n;
     return json({ ok: true, days, from, today: new Date(day0.getTime() + OFF).toISOString().slice(0, 10), students: [...by.values()] }, 200, { "Cache-Control": "no-store" });
   }
   // the trainer's work page: every own student as one line – where they are in the plan, today's steps, what waits for the trainer
@@ -4155,10 +4245,10 @@ async function staffApi(req, env, p, staff) {
         (SELECT COUNT(*) FROM submissions s JOIN assignments a ON a.id = s.assignment_id WHERE s.user_id = u.id AND s.status = 'submitted' AND ${LATEST}) to_grade, (SELECT COUNT(*) FROM messages WHERE user_id = u.id AND sender = 'student' AND seen = 0) unread,
         (SELECT COUNT(*) FROM exams WHERE user_id = u.id AND passed = 2) exams, (SELECT MIN(l.starts_at) FROM bookings b JOIN slots l ON l.id = b.slot_id WHERE b.user_id = u.id AND b.status = 'booked' AND l.kind = 'session' AND l.starts_at > ?2) next_session,
         (SELECT COUNT(*) FROM session_log WHERE user_id = u.id AND slot_id IS NULL AND at >= e.start) + (SELECT COUNT(*) FROM bookings b JOIN slots l ON l.id = b.slot_id WHERE b.user_id = u.id AND l.kind = 'session' AND b.status = 'booked' AND l.starts_at >= e.start) closed, (SELECT MAX(created) FROM course_tries WHERE user_id = u.id) t1, (SELECT MAX(at) FROM activity WHERE user_id = u.id) t2, (SELECT MAX(created) FROM submissions WHERE user_id = u.id) t3
-        FROM users u JOIN enrollments e ON e.id = (SELECT id FROM enrollments WHERE user_id = u.id AND status = 'active' ORDER BY id DESC LIMIT 1) WHERE u.status = 'active' AND e.end > ?1${mineOnly} ORDER BY u.name LIMIT 31 OFFSET ?3`).bind(T, new Date(Date.now() - 36e5).toISOString(), o).all()).results || []);
+        FROM users u JOIN enrollments e ON e.id = (SELECT id FROM enrollments WHERE user_id = u.id AND status = 'active' ORDER BY id DESC LIMIT 1) WHERE u.status = 'active' AND e.end > ?1${mineOnly} ORDER BY (u.trainer_id = ${int(staff.uid)}) DESC, e.id DESC LIMIT 31 OFFSET ?3`).bind(T, new Date(Date.now() - 36e5).toISOString(), o).all()).results || []);
     const page = st.slice(0, 30), M = page.length ? await dayData(env, page) : new Map(), out = [];
     for (const u of page) { const X = M.get(u.id), R = await dayOf(env, u, X, "ar").catch(() => null), h = hwCounts(X);
-      out.push({ id: u.id, name: u.name, phone: u.phone, trainer: u.trainer, pkg: u.package, level: u.current_level, start: u.start, end: u.end, last: [u.t1, u.t2, u.t3].filter(Boolean).sort().pop() || null, seen: u.last_seen, to_grade: u.to_grade, unread: u.unread, exams: u.exams, next_session: u.next_session, sessions: [u.closed, u.sessions_total], redo: h.redo.length,
+      out.push({ id: u.id, name: u.name, phone: u.phone, trainer: u.trainer, pkg: u.package, level: u.current_level, start: u.start, end: u.end, sum: doneSum(X, R), last: [u.t1, u.t2, u.t3, ...Object.values(X.book).map((/** @type {any} */ b) => (b.t ? new Date(+b.t).toISOString() : null))].filter(Boolean).sort().pop() || null, seen: u.last_seen, to_grade: u.to_grade, unread: u.unread, exams: u.exams, next_session: u.next_session, sessions: [u.closed, u.sessions_total], redo: h.redo.length,
         tasks: X.tasks.filter((/** @type {any} */ t) => !t.ok).map(taskRow), day: R ? { v: R.v, lv: R.lv, n: R.n, N: R.N, all: R.all, total: R.total, due: R.due, end: !R.pos, title: R.day.title, live: R.day.live || null, steps: R.day.tasks.filter((/** @type {any} */ t) => !t.o).map((/** @type {any} */ t) => ({ k: t.k, t: t.t, ok: t.ok })) } : null }); }
     return json({ ok: true, students: out, more: st.length > 30 ? o + 30 : null }, 200, { "Cache-Control": "no-store" });
   }
@@ -4175,7 +4265,7 @@ async function staffApi(req, env, p, staff) {
     const nb = /** @type {Record<string, any[]>} */ ({}); for (const n of nt) (nb[n.src_id] = nb[n.src_id] || []).push(noteRow(n));
     const by = /** @type {Map<any, any>} */ (new Map()); for (const s of subs) { const k = s.src === "shadow" ? "s" + s.id : s.asg; if (!by.has(k)) by.set(k, { asg: s.asg, title: s.title, task: s.task, level: s.level, week: s.week, skill: s.skill, required: s.required, src: s.src, model: s.model, ref: s.ref, v: [] }); by.get(k).v.push({ id: s.id, at: s.created, text: s.text, audio: !!s.audio_key, audio_key: s.audio_key, ai: s.ai ? JSON.parse(s.ai) : null, grade: s.grade, feedback: s.feedback, status: s.status, late: s.late, reviewed: s.reviewed, notes: nb[s.id] || [] }); }
     const wk = R ? R.day.w : 0, todo = R && CWEEKS[R.lv] && en ? (await assignmentsFor(env, R.lv)).filter((/** @type {any} */ a) => a.required && a.src !== "hire" && !by.has(a.id)).map((/** @type {any} */ a) => ({ asg: a.id, title: a.title, task: a.task, week: a.week, skill: a.skill, now: a.week <= wk })) : [];
-    return json({ ok: true, user: { id: uid, name: u.name, phone: u.phone, last_seen: u.last_seen, note: u.note, trainer: u.trainer, lang: u.lang }, pkg: en ? en.package : null, level: en ? en.current_level : null, start: en ? en.start : null, end: en ? en.end : null, day: R, tasks: X.tasks.slice(-60).map(taskRow), hw: [...by.values()], todo, unread: um[0].n,
+    return json({ ok: true, user: { id: uid, name: u.name, phone: u.phone, last_seen: u.last_seen, note: u.note, trainer: u.trainer, lang: u.lang }, pkg: en ? en.package : null, level: en ? en.current_level : null, start: en ? en.start : null, end: en ? en.end : null, day: R, sum: doneSum(X, R), tasks: X.tasks.slice(-60).map(taskRow), hw: [...by.values()], todo, unread: um[0].n,
       sessions: { used: en ? await sessUsed(DB, uid, en.start) : 0, total: en ? en.sessions_total : 0, log: sl, booked: bk, n: 1 + (R ? sl.filter((/** @type {any} */ x) => x.vol === R.v) : sl).reduce((/** @type {number} */ m, /** @type {any} */ x) => Math.max(m, int(x.n)), 0) } }, 200, { "Cache-Control": "no-store" });
   }
   // a task for one student: it stands in their day and in their homework until they tick it; ok = the trainer has seen it
@@ -4197,7 +4287,9 @@ async function staffApi(req, env, p, staff) {
     const uid = int(b.user), en = /** @type {any} */ (await enrollment(env, uid)); if (!(await canSee(uid)) || !en) return json({ ok: false, error: "هذا الطالب ليس من طلابك" }, 403);
     const n = Math.max(1, Math.min(99, int(b.n, 1))), vol = DAILY.includes(b.vol) ? b.vol : null, note = str(b.note, 2000), t = Date.now();
     if (await DB.prepare("SELECT 1 FROM session_log WHERE user_id = ?1 AND at > ?2").bind(uid, new Date(t - 10 * 6e4).toISOString()).first()) return json({ ok: false, error: "قفلت حصة للطالب ده من أقل من 10 دقايق. لو غلطت، احذفها من السجل الأول." }, 409);
-    const bk = /** @type {any} */ (await DB.prepare("SELECT b.id, b.attended, l.id slot FROM bookings b JOIN slots l ON l.id = b.slot_id WHERE b.user_id = ?1 AND l.kind = 'session' AND b.status = 'booked' AND l.starts_at BETWEEN ?2 AND ?3 AND l.id NOT IN (SELECT slot_id FROM session_log WHERE user_id = ?1 AND slot_id IS NOT NULL) ORDER BY l.starts_at DESC LIMIT 1").bind(uid, new Date(t - 36 * 36e5).toISOString(), new Date(t + 36e5).toISOString()).first());
+    // b.slot: the booked session the trainer chose (0 = one outside the platform); without it the last booked one of the week. Closing it late never counts it twice
+    const own = b.slot !== undefined && b.slot !== null, bk = own && !int(b.slot) ? null : /** @type {any} */ (await DB.prepare("SELECT b.id, b.attended, l.id slot FROM bookings b JOIN slots l ON l.id = b.slot_id WHERE b.user_id = ?1 AND l.kind = 'session' AND b.status = 'booked' AND l.starts_at BETWEEN ?2 AND ?3 AND (?4 = 0 OR l.id = ?4) AND l.id NOT IN (SELECT slot_id FROM session_log WHERE user_id = ?1 AND slot_id IS NOT NULL) ORDER BY l.starts_at DESC LIMIT 1").bind(uid, new Date(t - (own ? 60 : 7) * 864e5).toISOString(), new Date(t + 36e5).toISOString(), int(b.slot)).first());
+    if (own && int(b.slot) && !bk) return json({ ok: false, error: "الحصة دي اتقفلت قبل كده أو مش محجوزة للطالب ده. حدّث الصفحة." }, 409);
     if (bk && !bk.attended) { await DB.prepare("UPDATE bookings SET attended = 1 WHERE id = ?1").bind(bk.id).run(); await addPoints(env, uid, PTS.session, "session"); }
     const by = isAdmin ? "الإدارة" : (/** @type {any} */ (await DB.prepare("SELECT name FROM users WHERE id = ?1").bind(staff.uid).first()) || {}).name || "";
     await DB.prepare("INSERT INTO session_log (user_id, at, by_id, by_name, vol, n, slot_id, note) VALUES (?1,?2,?3,?4,?5,?6,?7,?8)").bind(uid, now(), int(staff.uid), by, vol, n, bk ? bk.slot : null, note || null).run();
@@ -4325,6 +4417,7 @@ async function staffApi(req, env, p, staff) {
       const r = (await DB.prepare(`SELECT u.*, e.id eid, e.levels, e.current_level, e.start, e.end, e.package, e.sessions_total,
         (SELECT COALESCE(SUM(pts),0) FROM points WHERE user_id = u.id) pts, (SELECT COUNT(*) FROM submissions WHERE user_id = u.id) subs,
         (SELECT COUNT(*) FROM messages WHERE user_id = u.id AND sender = 'student' AND seen = 0) unread,
+        (SELECT COUNT(*) FROM book_progress b, json_each(b.data, '$.ex') WHERE b.lic_key = u.lic_key AND b.band > 0) book_ex,
         (SELECT summary FROM learn_progress WHERE user_id = u.id) learn, fa.kind fam_kind, fa.login fam_login, fa.age fam_age,
         (SELECT GROUP_CONCAT(p.name${staff.can("manage_students") ? " || ' ' || COALESCE(p.phone, p.email, '')" : ""}, ' · ') FROM family_links l JOIN users p ON p.id = l.parent_id WHERE l.child_id = u.id) fam_parents,
         (SELECT GROUP_CONCAT(k.name, ' · ') FROM family_links l JOIN users k ON k.id = l.child_id WHERE l.parent_id = u.id) fam_children,
@@ -4347,7 +4440,7 @@ async function staffApi(req, env, p, staff) {
         const pv = profileVals(b), phone = normPhone(b.phone), email = normEmail(b.email);
         const first = pv.first_name || str(b.name, 80).split(" ")[0] || "", last = pv.last_name || str(b.name, 80).split(" ").slice(1).join(" ");
         if (!first || phone.length < 8 || (email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))) return json({ ok: false, error: "اكتب الاسم الأول ورقم هاتف صحيح (والبريد الإلكتروني لو موجود يكون صحيح)." }, 400);
-        if (await DB.prepare("SELECT id FROM users WHERE phone = ?1 OR (email <> '' AND email = ?2)").bind(phone, email || "-").first()) return json({ ok: false, error: "الرقم أو هذا البريد الإلكتروني عليه حساب من قبل – ابحث عليه في القائمة." }, 409);
+        if (await DB.prepare("SELECT id FROM users WHERE phone IN (?1,?2,?3,?4,?5) OR (email <> '' AND email = ?6)").bind(...phoneForms(phone), email || "-").first()) return json({ ok: false, error: "الرقم أو هذا البريد الإلكتروني عليه حساب من قبل – ابحث عليه في القائمة." }, 409);
         let pw = String(b.password || ""); if (pw && pw.length < 8) return json({ ok: false, error: "كلمة المرور 8 حروف على الأقل (أو اتركه فارغ ويتعمل تلقائي)." }, 400);
         if (!pw) { const A = "abcdefghjkmnpqrstuvwxyz23456789", R = crypto.getRandomValues(new Uint8Array(10)); pw = [...R].map((x) => A[x % A.length]).join(""); }
         const name = `${first} ${last}`.trim();
@@ -4801,6 +4894,8 @@ async function shopApi(req, env, p) {
     // a parent buys for a child: the order (and the subscription) belongs to the child's account, the contact is the parent
     const kid = b.child ? /** @type {any} */ (await DB.prepare("SELECT u.id, u.name FROM family_links l JOIN users u ON u.id = l.child_id WHERE l.parent_id = ?1 AND l.child_id = ?2 AND u.status NOT IN ('blocked','archived')").bind(u.id, int(b.child)).first()) : null, forId = kid ? kid.id : u.id;
     if (b.child && !kid) return json({ ok: false, error: "child" }, 403);
+    if (kidsClash(await runningPlan(env, { id: forId }), pk.id)) return json({ ok: false, error: (isKids(pk.id) ? tri("هذا الحساب عليه اشتراك للكبار، وباقة الأطفال تحتاج حسابًا خاصًا بالطفل. أنشئ حساب الطفل أولًا ثم اطلب الباقة له.", "This account has a plan for adults; the kids' package needs the child's own account. Create the child's account first, then order the package for it.", "Dieses Konto hat ein Paket für Erwachsene; das Kinderpaket braucht ein eigenes Konto für das Kind. Leg zuerst das Kinderkonto an und bestell das Paket dafür.")
+      : tri("هذا الحساب عليه باقة أطفال. اطلب باقة الكبار من حساب آخر.", "This account has a kids' package. Please order the package for adults from another account.", "Dieses Konto hat ein Kinderpaket. Bestell das Paket für Erwachsene bitte mit einem anderen Konto."))[L] }, 409);
     if (await DB.prepare("SELECT id FROM shop_orders WHERE user_id = ?1 AND bands = '[]' AND status IN ('review','info')").bind(forId).first()) return json({ ok: false, error: E3[2] }, 409);
     const name = kid ? `${kid.name} · ${tri("ولي الأمر","parent","Eltern").ar}: ${u.name}`.slice(0, 80) : str(b.name, 80) || u.name, phone = str(b.phone, 30).replace(/[^\d+]/g, "") || u.phone || "";
     if (phone.length < 8) return json({ ok: false, error: E3[3] }, 400);
@@ -4871,7 +4966,7 @@ async function shopApi(req, env, p) {
   if (p === "/api/shop/pdf" && Mth === "GET") {
     const band = int(q.get("band")), g = await DB.prepare("SELECT * FROM pdf_grants WHERE user_id = ?1 AND band = ?2").bind(u.id, band).first();
     if (!g || !SHOP_BAND[band]) return json({ ok: false, error: "not yours" }, 403);
-    if (await limited(env, `pdl:${u.id}:${band}`, Math.max(1, int(S.dl_per_day, 8)), 86400)) return json({ ok: false, error: { ar: "وصلت حتى التحميل اليوم لهذا الكتاب. جرّب غدًا.", en: "Daily download limit for this book reached. Try again tomorrow.", de: "Tageslimit für dieses Buch erreicht. Versuch es morgen wieder." }[L] }, 429);
+    if (await limited(env, `pdl:${u.id}:${band}`, Math.max(1, int(S.dl_per_day, 8)), 86400)) return json({ ok: false, error: { ar: "وصلت إلى حد التحميل اليومي لهذا الكتاب. جرّب غدًا.", en: "Daily download limit for this book reached. Try again tomorrow.", de: "Tageslimit für dieses Buch erreicht. Versuch es morgen wieder." }[L] }, 429);
     const f = await env.UPLOADS.get(`pdf/band${band}.pdf`);
     if (!f) return json({ ok: false, error: { ar: "الملف يُجهَّز، جرّب بعد قليل.", en: "The file is being prepared, please try again later.", de: "Die Datei wird vorbereitet, bitte später erneut versuchen." }[L] }, 404);
     await DB.prepare("UPDATE pdf_grants SET downloads = downloads + 1, last_dl = ?3 WHERE user_id = ?1 AND band = ?2").bind(u.id, band, now()).run();
@@ -4925,17 +5020,21 @@ async function adminShop(req, env, p, staff) {
       if (o.status === "cancelled") return json({ ok: false, error: "هذا الطلب أُلغي من العميل. اجعله يعمل طلب جديد." }, 400);
       if (!staff.can("manage_students")) return json({ ok: false, error: "تفعيل الاشتراك يحتاج صلاحية «تفعيل وإيقاف الطلاب»." }, 403);
       const su = await DB.prepare("SELECT * FROM users WHERE id = ?1 AND role = 'student'").bind(o.user_id).first(); if (!su) return json({ ok: false, error: "الطالب غير موجود." }, 404);
-      const levels = (Array.isArray(b.levels) && b.levels.length ? b.levels : pit.levels || []).filter((l) => LEVELS.includes(l));
+      // a package with fixed levels (one level, Ziel, Komplett, kids) always opens every level it is sold with, whatever the form
+      // sent or an older order says; the team chooses only where the package leaves the level open (Pro, exam, club, 1:1)
+      const cat = ((await getPackages(env, true)).find((x) => x.id === pit.id) || {}).ent, fixed = cat && !cat.pick && !cat.manual ? cat.levels : [];
+      const levels = fixed.length ? LEVELS.filter((l) => fixed.includes(l) || (pit.levels || []).includes(l)) : (Array.isArray(b.levels) && b.levels.length ? b.levels : pit.levels || []).filter((l) => LEVELS.includes(l));
       if (!levels.length) return json({ ok: false, error: "اختر المستوى الذي سيُفتح للطالب." }, 400);
+      if (kidsClash(await runningPlan(env, su), pit.id)) return json({ ok: false, error: "على هذا الحساب اشتراك آخر يعمل الآن (كبار أو أطفال)، وتفعيل هذه الباقة عليه سيغلقه. أنشئ حسابًا للطفل من حساب ولي الأمر واجعل الطلب باسمه." }, 409);
       const tf = await trainerFor(env, su, pit.id, b.trainer_id), trainerId = tf.id, trainerAuto = tf.auto, pkE = { trainer: tf.plan };
       // the same order can never enrol twice: the status flips first, only if it is still open
       const lock = await DB.prepare("UPDATE shop_orders SET status = 'approved', decided_at = ?2, decided_by = ?3, admin_note = ?4 WHERE id = ?1 AND status IN ('review','awaiting_payment','rejected','info')").bind(o.id, now(), by, str(b.note, 500)).run();
       if (!lock.meta || !lock.meta.changes) return json({ ok: true, already: true });
-      const r = await enrollUser(env, su, { levels, package: pit.id, months: int(b.months, pit.months || 3), sessions: int(b.sessions, pit.sessions || 0), ...(trainerId ? { trainer_id: trainerId } : {}) });
+      const r = await enrollUser(env, su, { levels, package: pit.id, months: int(b.months, pit.months || 3), sessions: int(b.sessions, pit.sessions || 0), order: o.id, ...(trainerId ? { trainer_id: trainerId } : {}) }).catch(() => ({ ok: false, error: "لم يكتمل التفعيل بسبب خطأ مؤقت، والطلب ما زال مفتوحًا. اضغط «تفعيل» مرة أخرى." }));
       if (!r.ok) { await DB.prepare("UPDATE shop_orders SET status = ?2 WHERE id = ?1").bind(o.id, o.status).run(); return json(r, 400); }
-      await DB.prepare("INSERT INTO messages (user_id, created, sender, body) VALUES (?1,?2,'trainer',?3)").bind(o.user_id, now(), `✅ اشتراكك (${pit.title}) فُعّل – المستويات المفتوحة: ${levels.join(" + ")} حتى ${r.end.slice(0, 10)}. ادخل من ${SITE}/app/`).run();
+      await DB.prepare("INSERT INTO messages (user_id, created, sender, body) VALUES (?1,?2,'trainer',?3)").bind(o.user_id, now(), `✅ اشتراكك (${pit.title}) فُعّل – المستويات المفتوحة: ${r.levels.join(" + ")} حتى ${r.end.slice(0, 10)}. ادخل من ${SITE}/app/`).run();
       const trainer = pkE.trainer ? await DB.prepare("SELECT t.id, t.name FROM users u JOIN users t ON t.id = u.trainer_id WHERE u.id = ?1").bind(su.id).first() : null;
-      return json({ ok: true, enrolled: levels, books_ok: r.books_ok, ...(pkE.trainer ? { trainer: trainer ? { id: trainer.id, name: trainer.name, auto: trainerAuto } : null } : {}), wa_customer: o.phone ? `https://wa.me/${String(o.phone).replace(/\D/g, "").replace(/^0/, "20")}?text=${encodeURIComponent(`أهلاً ${o.name || ""} 👋\nاشتراكك في dabei Deutsch (${pit.title}) فُعّل ✓\nادخل وابدأ من هنا: ${SITE}/app/\nبالتوفيق!`)}` : "" });
+      return json({ ok: true, enrolled: r.levels, end: r.end, books_ok: r.books_ok, ...(pkE.trainer ? { trainer: trainer ? { id: trainer.id, name: trainer.name, auto: trainerAuto } : null } : {}), wa_customer: o.phone ? `https://wa.me/${String(o.phone).replace(/\D/g, "").replace(/^0/, "20")}?text=${encodeURIComponent(`أهلاً ${o.name || ""} 👋\nاشتراكك في dabei Deutsch (${pit.title}) فُعّل ✓\nادخل وابدأ من هنا: ${SITE}/app/\nبالتوفيق!`)}` : "" });
     }
     if (b.action === "info") {
       if (!["review", "awaiting_payment", "rejected"].includes(o.status)) return json({ ok: false, error: "هذا الطلب ليس ينتظر مراجعة." }, 400);
@@ -5029,7 +5128,7 @@ async function arcadeAccess(env, req, u, day) {
     const E = await entitlements(env, req, u);
     if (E.paid) {
       const e = await enrollment(env, u.id), tier = S.plan_tier[String((e && e.package) || "").toLowerCase()] || S.default_tier, T = S.tiers[tier] || S.tiers.entry;
-      A.paid = true; A.tier = tier; A.games = (T.games || []).filter((g) => ARCADE_GAMES.includes(g)); A.daily = Math.max(0, int(T.daily, 2));
+      A.paid = true; A.tier = tier; A.games = isKids(e && e.package) ? [] : (T.games || []).filter((g) => ARCADE_GAMES.includes(g)); A.daily = Math.max(0, int(T.daily, 2));   // the story games are for adults, a kids' plan never opens them
       // the daily learning mission: the platform's own daily goal (activities finished today, synced from the app)
       await learnTable(env.DB);
       const r = await env.DB.prepare("SELECT data FROM learn_progress WHERE user_id = ?1").bind(u.id).first();
