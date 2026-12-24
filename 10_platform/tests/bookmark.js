@@ -1,0 +1,22 @@
+// The books mark sentences fairly: a question mark that is a chip of its own does not make a right answer wrong, every solution of the
+// open chapter is accepted, other correct orders count, wrong orders stay wrong; the floating buttons cover no exercise and no chapter.
+// Local only:  node tests/bookmark.js      (dev servers on :8788 and :8797)
+const { chromium } = require('playwright'), fs = require('fs'), F = require('./fixture'), L = 'http://127.0.0.1:8788', BK = 'http://127.0.0.1:8797';
+let ok = 0, bad = 0; const t = (n, c, x = '') => { c ? ok++ : bad++; console.log((c ? 'ok   ' : 'FAIL ') + n + (c ? '' : ' ' + JSON.stringify(x).slice(0, 500))); };
+(async () => {
+  F.sql('DELETE FROM hits'); F.sql(`INSERT INTO settings (key, value) VALUES ('links', '{"books":"${BK}/"}') ON CONFLICT(key) DO UPDATE SET value = excluded.value`);
+  const post = async (u, b, ck = '') => { const r = await fetch(L + u, { method: 'POST', headers: { 'content-type': 'application/json', cookie: ck }, body: JSON.stringify(b) }); return r.headers.getSetCookie().map((x) => x.split(';')[0]); };
+  const A = (await post('/api/admin/login', { password: process.env.ADMIN_PW || 'local-test-pass-123' }))[0], P = await post('/api/admin/preview', {}, A);
+  const b = await chromium.launch(), c = await b.newContext({ viewport: { width: 1280, height: 720 } }); await c.addCookies([A, ...P].map((x) => { const i = x.indexOf('='); return { name: x.slice(0, i), value: x.slice(i + 1), url: L }; }));
+  const p = await c.newPage(), errs = []; p.on('pageerror', (e) => errs.push(e.message)); await p.goto(L + '/api/me/books?to=' + encodeURIComponent('/band1/#k1/practice') + '&lang=ar'); await p.waitForSelector('.ex[data-type="order"] .item', { timeout: 30000 }); await p.waitForTimeout(800);
+  const run = (mode) => p.evaluate((mode) => { const N = (s) => String(s).toLowerCase().replace(/[.!?,;:„“"'’–-]/g, ' ').replace(/\s+/g, ' ').trim(), ch = window.BOOK.chapters.find((x) => x.kap === 1), sec = document.querySelector('.ex[data-type="order"]'), ex = ch.exercises.find((e) => '1:e' + e.id === sec.dataset.ex), res = [];
+    sec.querySelector('.retry').click(); sec.querySelectorAll('.item').forEach((it, i) => { while (it.querySelector('.built').children.length) it.querySelector('.undo').click(); const W = ex.items[i].words; let want = mode[i] || ex.items[i].answer; const t0 = N(want); let hit = null; const rec = (s, q) => { if (hit) return; if (q.length === W.length) { if (N(s) === t0) hit = q; return; } W.forEach((w, j) => { if (!q.includes(j) && (N(w) ? (t0 + ' ').startsWith(N(s + ' ' + w) + ' ') : q.length === W.length - 1)) rec(s + ' ' + w, [...q, j]); }); }; rec('', []); (hit || []).forEach((j) => it.querySelector(`.chips .chip[data-j="${j}"]`).click()); });
+    sec.querySelector('.check').click(); sec.querySelectorAll('.item').forEach((it) => res.push([it.querySelector('.built').innerText.replace(/\s+/g, ' '), it.querySelector('.fb').classList.contains('ok')])); return res; }, mode);
+  const a = await run({}); t('chapter 1: every solution is accepted, also with «?» as a chip of its own at the end', a.length === 5 && a.every((x) => x[1]) && a.some((x) => /\?$/.test(x[0])), a);
+  const w = await run({ 1: 'Du hast Geschwister', 3: 'Deine Familie wohnt wo' }); t('a wrong order stays wrong', !w[1][1] && !w[3][1] && w[0][1], w);
+  const alt = await run({ 4: 'Pizza ist mein Lieblingsessen' }); t('the other correct order counts', alt[4][1], alt);
+  const cover = await p.evaluate(() => { scrollTo(0, document.documentElement.scrollHeight); const d = document.querySelector('.dabei-home').getBoundingClientRect(), s = document.querySelector('.sidebar').getBoundingClientRect(), last = [...document.querySelectorAll('#main .ex-actions .btn, #tabBody .ex-actions .btn')].pop().getBoundingClientRect(); return { dock: d.top, side: s.bottom, last: last.bottom }; }); t('the buttons at the bottom cover neither the chapters nor the last exercise', cover.side <= cover.dock + 1 && cover.last <= cover.dock, cover);
+  if (process.env.OUT) { await p.locator('.ex[data-type="order"]').scrollIntoViewIfNeeded(); await p.waitForTimeout(300); await p.screenshot({ path: process.env.OUT }); }
+  for (const n of [2, 7, 11, 14]) { const r = await p.goto(BK + `/band${n}/app.js`); const s = await r.text(); t(`book ${n}: the same marking`, s.includes('DabeiOrd') && s.includes('.trim();') && s.includes('[–-]+(?='), s.length); }
+  t('no page error', !errs.length, errs); await b.close(); console.log(`\n${ok} passed, ${bad} failed`); process.exit(bad ? 1 : 0);
+})();

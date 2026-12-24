@@ -113,6 +113,20 @@ START_FIX = [
     ('<ol>${m.before_watch.map(p => `<li>${esc(p)}</li>`).join("")}</ol>', '<ol>${(m.before_watch || []).map(p => `<li>${esc(p)}</li>`).join("")}</ol>'),
 ]
 
+# marking (24 Dec): a question mark that is a chip of its own left a space at the end, so «hast du Geschwister ?» was marked wrong;
+# a dash between the parts of an answer is no word either. More than one order can be right (reader.js DabeiOrd: numbers of the chips).
+MARK_FIX = [
+    ('.replace(/[.!?,;:„“"\'’]/g, "").replace(/\\s+/g, " ");', '.replace(/[.!?,;:„“"\'’]/g, "").replace(/(^|\\s)[–-]+(?=\\s|$)/g, " ").replace(/\\s+/g, " ").trim();'),
+    ('=== nums)); why = ok ? "" : "Lösung: "', '=== nums)) || !!(window.DabeiOrd && window.DabeiOrd(id, i, $$(".built .chip", item).map(c => c.dataset.src).join("-"))); why = ok ? "" : "Lösung: "'),
+]
+
+def patch_marks(js: str) -> str:
+    for a, b in MARK_FIX:
+        if b in js: continue
+        if js.count(a) != 1: raise SystemExit(f"app.js marking patch: expected 1 match, got {js.count(a)}: {a[:60]}")
+        js = js.replace(a, b)
+    return js
+
 def patch(js: str) -> str:
     n = len(PATTERN.findall(js))
     if n != 1:
@@ -153,6 +167,7 @@ def patch(js: str) -> str:
     # numbers of the chips the student placed; before, even the right order was marked wrong (band 1, Kapitel 2, Übung 7)
     js = js.replace(ORDER_OLD, ORDER_NEW)
     for a, b in START_FIX: js = js.replace(a, b)
+    js = patch_marks(js)
     return js.replace("setInterval(chk, 5 * 60e3); chk();", "setInterval(chk, 30 * 60e3);")
 
 
