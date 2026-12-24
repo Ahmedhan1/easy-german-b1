@@ -3,7 +3,16 @@
 Branch `claude/modest-newton-xiq6q4` (from `improve/platform-qa` @ 0876ce8d). Head: see `git log -1`. main: only dr.yml changed.
 The original Codex workspace was not available; all work was rebuilt from 0876ce8d.
 
-## State 2026-12-23 night (read this first)
+## State 2026-12-24 (read this first): search engines and assistants
+- **Live:** website Pages `37c1c02d` = commit 088cc971 (rollback `667f21c8`, before this work `f2164a44`). Books unchanged (see below).
+- **Open pages** (`tools/public_pages.py`, texts in `content/seo/`): `/grammar/` + 71 topics, `/exam/` + Goethe A1 to C1, questions, honest course comparison, Gulf (Saudi Arabia and UAE treated alike), placement test, about; all in Arabic and `/en/`; static home pages `/en/` and `/de/`; plain text for bots in `/bots/*.md`, listed in `llms.txt`. After a change: `public_pages.py`, `stamp_assets.py`, `sitemap_images.py`.
+- **Quota:** 38 landing pages left `_routes.json`; open pages cost no Worker request for crawlers and none for a returning reader (config copy 6 h, only on static pages; `data-live-config` on Train to Hire keeps the live one for its form). Magazine pages are cached 10 minutes per data centre.
+- **Language:** a page written in one language stays as it is on a first visit; crawlers get the home page in Arabic (before, Googlebot from the USA was sent from every Arabic page to the English one).
+- **IndexNow:** the cron announces the whole sitemap once per change, 100 pages an hour (`service_state` `indexnow`), Bing and Yandex when the common address answers 429.
+- **Tests:** `bots` 186 and `seo` 235 (local and live), `indexnow_unit` 8 (in fast_check), `lang_crawl` ar 877, en 773, de 773 (LANGS=, TABS=), mobile 126, cls 20, hire 63, langmix 30, public_pq 94, contrast pub 28 pages. `market_plan` needs an empty database: its first four parts pass here, the article part was not run.
+- **Owner:** Search Console, Bing, social links, reviews, outreach (PDF sent). When social links exist: add them as `sameAs` in the organisation data of `index.html` and `tools/public_pages.py`.
+
+## State 2026-12-23 night
 - **Live:** website Pages `f2164a44` = commit 029e509b (rollback `865c540c`). Books Worker `easygerman-a1` 2f4b5fdf (rollback 357dc4fd), Pages `easydeutsch` `9af16038` (rollback `5c58e7c9`). Deploy the books before the website: the app loads covers, voices and word pictures from there.
 - **20,000 files:** Cloudflare Pages (free) takes at most 20,000 files per site. The voices w, m, g, b (kids, C1) moved to `05_digital/scale/voice/` and are served as `books.dabeideutsch.com/_dabei/voice/`; `speak.js` `file(k)` knows the place, `tools/voice_build.py` writes to it. The website now has about 18,650 files.
 - **Books first:** Home, menu, course weeks and grammar lessons lead to the chapter and back (`app/mybooks.js`, `app/bookmap.json` from `tools/build_bookmap.js`, reader `.dabei-after`). Test `books_first`.
