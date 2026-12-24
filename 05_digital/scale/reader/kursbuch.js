@@ -40,8 +40,9 @@
     clearTimeout(timer); timer = setTimeout(push, 2500); stats();
   }
   function mergeKb(a, b) {
-    var o = { a: {}, d: {}, t: Math.max(a.t || 0, b.t || 0) }, newer = (b.t || 0) >= (a.t || 0) ? b : a, older = newer === a ? b : a;
+    var o = { a: {}, d: {}, t: Math.max(a.t || 0, b.t || 0) }, at = !a.at ? b.at : !b.at ? a.at : (a.at.ts || 0) > (b.at.ts || 0) ? a.at : b.at, newer = (b.t || 0) >= (a.t || 0) ? b : a, older = newer === a ? b : a;
     ["a", "d"].forEach(function (k) { Object.assign(o[k], older[k] || {}, newer[k] || {}); });
+    if (at) o.at = at;   // where the student stopped (day.js)
     return o;
   }
   var SRV = null;   // last copy of the band progress seen on the server
@@ -447,7 +448,13 @@
     document.getElementById("kbSel").value = u.id; stats();
     if (page) { var tgt = document.getElementById("p" + page); if (tgt) tgt.scrollIntoView(); } else scrollTo(0, 0);
   }
-  function route() { var m = location.hash.match(/u=([A-Za-z0-9-]+)(?:&p=(\d+))?/); var last = null; try { last = localStorage.getItem(KEY + ":last"); } catch (e) {} show(m ? m[1] : (last || D.units[0].id), m && m[2]); }
+  function route() { var m = location.hash.match(/u=([A-Za-z0-9-]+)(?:&p=(\d+))?/); var last = null; try { last = localStorage.getItem(KEY + ":last"); } catch (e) {} var at = !m && S.at && D.units.some(function (u) { return u.id === S.at.u; }) ? S.at : null; show(m ? m[1] : at ? at.u : (last || D.units[0].id), m ? m[2] : at && at.p); }
+  // for day.js: the open unit, the answers, and the answers of some pages as text for the trainer
+  window.DabeiKB = { get S() { return S; }, get UNIT() { return UNIT; }, get D() { return D; }, save: save, push: function () { clearTimeout(timer); push(); }, label: function (u) { return unitLabel(u); },
+    text: function (a, z) { var u = UNIT, out = []; u.pages.forEach(function (pg) { if (pg.n < a || pg.n > z) return; var pre = u.id + ":" + pg.n + ":", G = {}, O = [];
+      Object.keys(S.a).filter(function (k) { return k.indexOf(pre) === 0 && String(S.a[k]).trim(); }).sort(function (x, y) { return x.localeCompare(y, "de", { numeric: true }); }).forEach(function (k) { var r = k.slice(pre.length).split(":"), ex = r[0], v = S.a[k]; if (r[r.length - 1] === "w") { try { v = JSON.parse(v).map(function (n) { return n[2]; }).filter(Boolean).join(" · "); } catch (e) {} } if (!v) return; if (!G[ex]) { G[ex] = []; O.push(ex); } G[ex].push(String(v).trim()); });
+      var done = Object.keys(S.d).filter(function (k) { return k.indexOf(pre) === 0; }).length;
+      if (O.length || done) out.push("Seite " + (pg.p > 0 ? pg.p : pg.n) + (done ? " ✓" : "")); O.forEach(function (ex) { out.push((/^(page|_)$/.test(ex) ? "" : "Übung " + ex + ": ") + G[ex].join(" · ")); }); }); return out.join("\n"); } };
   function frame() {
     root.innerHTML = "";
     if (LG === "ar") document.documentElement.dir = "ltr";

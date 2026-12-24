@@ -140,7 +140,7 @@ async function kbImage(env, book, page) {
 }
 __name(kbImage, "kbImage");
 var kursbuchShell = /* @__PURE__ */ __name((n) => `<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><title>Kursbuch \xB7 dabei Deutsch</title><link rel="stylesheet" href="${dv("kursbuch.css")}"></head><body data-band="${n}"><div id="kb"><p class="kb-load">\u2026</p></div><script src="${dv("kursbuch.js")}"></script></body></html>`, "kursbuchShell");
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><title>Kursbuch \xB7 dabei Deutsch</title><link rel="stylesheet" href="${dv("kursbuch.css")}"></head><body data-band="${n}"><div id="kb"><p class="kb-load">\u2026</p></div><script src="${dv("kursbuch.js")}"></script><script src="${dv("day.js")}" data-main="${MAIN.replace(/[^\w:/.-]/g, "")}"></script></body></html>`, "kursbuchShell");
 var hex = /* @__PURE__ */ __name((b) => [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, "0")).join(""), "hex");
 async function hmacRaw(key, msg) {
   const k = await crypto.subtle.importKey("raw", typeof key === "string" ? enc.encode(key) : key, { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
@@ -305,7 +305,7 @@ async function ssoMake(env, key, name) {
   return b64u(iv) + "." + b64u(await crypto.subtle.encrypt({ name: "AES-GCM", iv }, k, enc.encode(JSON.stringify({ k: key, n: String(name || "").slice(0, 40), e: Date.now() + 12e4 }))));
 }
 __name(ssoMake, "ssoMake");
-var SSO_TO = /^\/(a1|a2|b1|b2|c1|kids|kompass\/(a1|a2|b1|b2)|band\d{1,3}\/(#k\d{1,3}|#u=[A-Z0-9-]{3,20}(&p=\d{1,3})?|\?review=1)?)?$/;
+var SSO_TO = /^\/(a1|a2|b1|b2|c1|kids|kompass\/(a1|a2|b1|b2)|band\d{1,3}\/(#k\d{1,3}(\/[a-z]{4,8})?|#u=[A-Z0-9-]{3,20}(&p=\d{1,3})?|\?review=1)?)?$/;
 var LOGIN_BOX = /* @__PURE__ */ __name((max, lang = "en", note = "") => {
   const t = ST[lang] || ST.en;
   return `<div class="gate"><section><span class="kick">${t.gateK}</span><h1>${t.gateH}</h1><p class="lead">${t.gateP}</p><ul class="feats">${t.feats.map((f) => `<li>${f}</li>`).join("")}</ul>
@@ -451,7 +451,7 @@ function bookPage(h) {
     .replace(/<title>Easy German /, '<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><title>dabei Deutsch \xB7 Easy German ')
     .replace(/Your progress, notes and recordings are stored only in this browser on this device\. Nothing is uploaded\./, "Your progress and notes are saved with your licence and appear on all your devices. Recordings stay on this device unless you tap «Send to my trainer».")
     .replace('<link rel="stylesheet" href="app.css">', `<link rel="stylesheet" href="app.css?v=${AV["patch_app.py"] || "0"}"><link rel="stylesheet" href="${dv("reader.css")}">`)
-    .replace('<script src="app.js"></script>', `<script src="${dv("reader.js")}" data-main="${MAIN.replace(/[^\w:/.-]/g, "")}"></script><script src="app.js?v=${AV["patch_app.py"] || "0"}"></script>`);
+    .replace('<script src="app.js"></script>', `<script src="${dv("reader.js")}" data-main="${MAIN.replace(/[^\w:/.-]/g, "")}"></script><script src="app.js?v=${AV["patch_app.py"] || "0"}"></script><script src="${dv("day.js")}" data-main="${MAIN.replace(/[^\w:/.-]/g, "")}"></script>`);
 }
 // videos per grammar topic: defaults from KV (dabei:videos, built from i18n/videos.txt), changed by the admin in the
 // platform (D1 settings "videos": {topic: [{id, c, t, d}]} – a topic listed there replaces the default list, [] = no video)
@@ -704,7 +704,7 @@ async function handle(req, env) {
     const s = await readSession(env, req);
     if (s) SESS.set(req, s);
     const SL = shellLang(req, u), lang = SL.lang, t = ST[lang];
-    const P = (o, status = 200, extra = {}) => html(shellPage({ lang, s: o.anon ? null : s, path: u.pathname, main: MAIN, ...o }).replace("<html ", `<html data-wait="${t.wait}" data-noconn="${t.noConn}" `), status, { ...(SL.set ? { "Set-Cookie": SL.set } : {}), ...extra });
+    const P = (o, status = 200, extra = {}) => html(shellPage({ lang, s: o.anon ? null : s, path: u.pathname, main: MAIN, day: dv("day.js"), ...o }).replace("<html ", `<html data-wait="${t.wait}" data-noconn="${t.noConn}" `), status, { ...(SL.set ? { "Set-Cookie": SL.set } : {}), ...extra });
     const lvName = (L) => L[lang] || L.en;
     // one books address: pages on an old host (easydeutsch.pages.dev, workers.dev, easygerman.eu.org) move to CANONICAL_HOST, signed in when they were
     const canon = env.CANONICAL_HOST;

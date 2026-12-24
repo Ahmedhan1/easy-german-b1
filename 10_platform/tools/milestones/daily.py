@@ -197,9 +197,10 @@ def pages(vol, lang):
     m = re.match(r"([abc][12])-(\d+)-(\d+)(p?)$", vol)
     if m:
         lv, D, S, priv = m[1].upper(), int(m[2]), int(m[3]), bool(m[4]); W = COURSE[lv]; N = len(W); fin = {60: 4, 75: 3, 90: 6 if N == 12 else 2}[D]; q = (D - fin) // N
-        toc = [c for c in TOC.get(lv, []) if f"{c[0]}/{c[2]}" not in OFF]; slots = N * 3; picks = [toc[int(j * len(toc) / slots)] for j in range(slots)] if toc and not priv else []
+        toc = [c for c in TOC.get(lv, []) if f"{c[0]}/{c[2]}" not in OFF]; slots = N * 3; pk = [int(j * len(toc) / slots) for j in range(slots)] if toc and not priv else []; picks = [toc[i] for i in pk]
+        rest = {pk[j]: [[c[0], c[2]] for c in toc[pk[j] + 1:(pk[j + 1] if j + 1 < len(pk) else len(toc))]] for j in range(len(pk))}   # the chapters between two chapters of the plan open together with the first of them
         ses = sessmap(N, S, [any(i["k"] == "test" for i in w["items"]) for w in W]); sn = 0; bn = 0
-        def btask(c): return dict(tk("book", f"{c[1]} · Kapitel {c[2]}: {c[3]}", url=f"{P.BK}/band{c[0]}/#k{c[2]}", sub=tr(c[4], c[5])), bk=c[3])
+        def btask(c): return dict(tk("book", f"{c[1]} · Kapitel {c[2]}: {c[3]}", url=f"{P.BK}/band{c[0]}/#k{c[2]}", sub=tr(c[4], c[5])), bk=c[3], **({"xc": rest[toc.index(c)]} if rest.get(toc.index(c)) else {}))
         for wk in W:
             w, it = wk["w"], wk["items"]; of = lambda k, opt=False: [i for i in it if i["k"] == k and bool(i.get("opt")) == opt]; g = of("gram"); goal = GOAL[lv, w]; rd = of("read"); di = [i for i in of("dict", True) if i["id"] in {r["id"] for r in rd}][:1]
             b = [btask(c) for c in picks[(w - 1) * 3:w * 3]] or [None] * 3

@@ -165,7 +165,7 @@ export function page(o) {
   const cr = crumbs ? `<nav class="crumbs" aria-label="Breadcrumb">${crumbs.map(([h, l], i) => (i ? `<i aria-hidden="true">${lang === "ar" ? "‹" : "›"}</i>` : "") + (h ? `<a href="${h}">${l}</a>` : `<span aria-current="page">${l}</span>`)).join("")}</nav>` : "";
   return `<!DOCTYPE html><html lang="${lang}" dir="${lang === "ar" ? "rtl" : "ltr"}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#111111"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><title>${esc(title)}</title><style>${CSS}</style></head>
 <body><a class="skip" href="#main">${lang === "ar" ? "تخطّي للمحتوى" : lang === "de" ? "Zum Inhalt" : "Skip to content"}</a><header class="top"><div class="in"><a class="logo" href="/" aria-label="DABEI DEUTSCH – ${t.lib}">${LOGO}<span>${t.books}</span></a>${lvn}<div class="tools">${seg}<a class="tl hm" href="${main}/app/#back">${lang === "ar" ? "→" : "←"} ${t.main}</a>${acct}</div></div></header>
-<main id="main">${cr}${body}</main><footer class="foot"><span>© dabei Deutsch</span><a href="${main}/app/#back">${t.main}</a>${s ? `<a href="/account">${t.manage}</a><a href="/logout">${t.out}</a>` : ""}</footer></body></html>`;
+<main id="main">${cr}${body}</main><footer class="foot"><span>© dabei Deutsch</span><a href="${main}/app/#back">${t.main}</a>${s ? `<a href="/account">${t.manage}</a><a href="/logout">${t.out}</a>` : ""}</footer>${s && o.day ? `<script src="${o.day}" data-main="${esc(main)}" defer></script>` : ""}</body></html>`;
 }
 
 export const cover = (L, code, title, sub, img) => {
