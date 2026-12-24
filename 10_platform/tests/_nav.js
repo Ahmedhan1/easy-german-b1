@@ -14,6 +14,8 @@ const unfold = async (side) => { const g = side.locator('xpath=ancestor::details
 exports.openTab = async (p, v, o = {}) => {
   const side = p.locator(`#nav button[data-v="${v}"]`);
   await side.waitFor({ state: 'attached', timeout: o.timeout || 20000 });
+  // pages that belong together have one entry in the menu: open its first page, then the tab at the top (#famRow)
+  if (await side.evaluate((b) => b.hidden)) { const lead = await side.evaluate((b) => { let x = b; while (x && x.hidden) x = x.previousElementSibling; return x && x.dataset.v; }); await exports.openTab(p, lead, o); await p.waitForSelector(`#famRow [data-fam="${v}"]`, { timeout: 20000 }); return p.click(`#famRow [data-fam="${v}"]`); }
   if (!(await p.locator('#bnav').isVisible())) { await unfold(side); return side.click(); }   // desktop: the side menu
   const bar = p.locator(`#bnav button[data-bv="${v}"]`);
   if (await bar.count()) return bar.click();

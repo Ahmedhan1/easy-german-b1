@@ -92,7 +92,7 @@ const G = JSON.parse(fs.readFileSync(__dirname + '/../public/learn/grammar.json'
     ok('progress store still accepts the browser\'s data', sv.ok, JSON.stringify(sv).slice(0, 80));
     await p.goto(L + '/app/?lang=en#learn'); await p.waitForSelector('.cw');
     ok('the saved lesson follows to the other device (server)', (await p.$$('#cBms [data-lgo]')).length === 1);
-    await p.click('#cBms [data-lgo]'); await p.waitForSelector('#stepBar'); await p.addStyleTag({ content: '#cNav{display:flex!important}' }); await p.waitForSelector('#cBm'); await p.click('#cBm');
+    { const g = JSON.parse(await p.getAttribute('#cBms [data-lgo]', 'data-lgo')); await p.goto(L + '/app/?lang=en&x=2#' + g.join('/')); } await p.waitForSelector('#stepBar'); await p.addStyleTag({ content: '#cNav{display:flex!important}' }); await p.waitForSelector('#cBm'); await p.click('#cBm');
     ok('a saved lesson can be removed again', (await p.getAttribute('#cBm', 'aria-pressed')) === 'false');
     await p.click('#cNav [data-lgo*="learn"]'); await p.waitForSelector('.cw');
     ok('removed lesson no longer listed', !(await p.$('#cBms')));
