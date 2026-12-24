@@ -120,5 +120,5 @@ window.DDAdminFollow = (X) => {
     V.querySelectorAll("[data-ib]").forEach((b) => (b.onclick = () => openAs(`/api/me/books?to=/band${b.dataset.ib}/`)));
     V.querySelectorAll("[data-op]").forEach((b) => (b.onclick = () => openAs(b.dataset.op)));
   }
-  return { follow: list, books, studentFile: file, tbook: () => TB.view() };
+  return { follow: list, books, studentFile: file, followOne: one, tbook: () => TB.view() };
 };

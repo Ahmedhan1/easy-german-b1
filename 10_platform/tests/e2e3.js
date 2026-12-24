@@ -44,7 +44,7 @@ const B = (process.env.BASE || 'http://127.0.0.1:8788'), out = (m) => console.lo
   // 5 messages
   await s.click('#nav button[data-v=msgs]'); await s.waitForSelector('#chat'); out('STUDENT msgs: ' + (await s.$$eval('#chat .m', (e) => e.map((x) => x.innerText.split('\n')[0]).join(' | '))));
   await s.fill('#mi', 'Danke! Wann ist die nächste Sitzung?'); await s.click('#mf button'); await s.waitForTimeout(700);
-  await t.click('button[data-v=inbox]'); await t.waitForSelector('[data-u]'); await t.click('[data-u]'); await t.waitForSelector('#ri'); await t.fill('#ri', 'Am Donnerstag um 19 Uhr!'); await t.click('#rf button'); await t.waitForTimeout(600);
+  await t.click('button[data-v=inbox]'); await t.waitForSelector('[data-u]'); await t.click('[data-u]'); await t.waitForSelector('#dkI'); await t.fill('#dkI', 'Am Donnerstag um 19 Uhr!'); await t.click('#dkMf .btn.navy'); await t.waitForTimeout(600);
   await s.click('#nav button[data-v=home]'); await s.click('#nav button[data-v=msgs]'); await s.waitForTimeout(800); out('CHAT after reply: ' + (await s.$$eval('#chat .m', (e) => e.length)) + ' messages');
   // 6 sessions + files
   await s.click('#nav button[data-v=sess]'); await s.waitForSelector('[data-book]'); await s.click('[data-book]:not([disabled])'); await s.waitForTimeout(800); out('SESSIONS booked: ' + (await s.$$eval('[data-cancel]', (e) => e.length)));

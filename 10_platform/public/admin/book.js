@@ -13,10 +13,10 @@ window.DDTrainerBook = ({ $, esc, api, V }) => {
   const pkOf = (p, v) => { const L = Object.keys(ix.g).filter((k) => k.split("/")[1] === v).map((k) => k.split("/")[0]), q = String(p || "").toLowerCase(); return L.find((k) => q.replace("kids_pro", "").startsWith(k)) || L[0]; };
   /** the card on a student's page: the next session, by the number of sessions already held */
   const card = async (D, box) => { try { await load(); } catch { return; } if (!ix.ok || !box.isConnected) return; const vs = (D.vols || []).filter((v) => ix.v[v]); if (!vs.length) return;
-    let n = (D.sessions_used || 0) + 1, v = vs[0]; for (const x of vs) { v = x; if (n <= ix.v[x].length) break; if (x !== vs[vs.length - 1]) n -= ix.v[x].length; } n = Math.min(n, ix.v[v].length);
+    let n = (D.sessions_used || 0) + 1, v = vs[0]; for (const x of vs) { v = x; if (n <= ix.v[x].length) break; if (x !== vs[vs.length - 1]) n -= ix.v[x].length; } if (D.at && ix.v[D.at[0]]) { [v, n] = D.at; if (!n) n = ix.v[v].findIndex((x) => D.day <= x.d[1]) + 1 || 1; } n = Math.min(n, ix.v[v].length);   // without a closed session yet: the one of the student's day
     const s = ix.v[v][n - 1], g = pkOf(D.pkg, v);
     box.innerHTML = `<h3 class="mt0">📕 حصته الجاية: ${n} من ${ix.v[v].length}${vs.length > 1 || /^[abc]/.test(v) ? ` · ${vn(v)}` : ""}</h3><p style="margin:0 0 8px">🎯 ${esc(s.t[l])} <span class="muted small">· أيام الخطة <bdi dir="ltr">${s.d[0]}–${s.d[1]}</bdi></span></p><div style="display:flex;gap:6px;flex-wrap:wrap">${both(g, v, n)} ${a(`/api/admin/plan-pdf?v=${encodeURIComponent(v)}&l=ar`, "🗓️ خطته اليومية PDF", "soft")} <button type="button" class="btn soft sm" id="tbAll">كل الحصص</button></div>`; box.hidden = false;
-    box.querySelector("#tbAll").onclick = () => { pk = g; vol = v; view(); }; };
+    box.querySelector("#tbAll").onclick = () => { pk = g; vol = v; view(); }; return { v, n, N: ix.v[v].length, d: s.d }; };
   async function view() {
     await load(); if (!ix.ok) { V.innerHTML = `<h2>📕 كتاب المدرّب</h2><p class="card">الكتاب لسه بيترفع. جرّب بعد شوية.</p>`; return; }
     const vs = Object.keys(ix.g).filter((k) => k.startsWith(pk + "/")).map((k) => k.split("/")[1]); if (!vs.includes(vol)) vol = vs[0];

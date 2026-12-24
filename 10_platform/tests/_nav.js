@@ -7,17 +7,20 @@
 /** Wait until the app has drawn its navigation (the items exist; on phones most are inside the closed sheet). */
 exports.appReady = (p, o = {}) => p.waitForSelector('#nav [data-v]', { state: 'attached', timeout: o.timeout || 20000 });
 
+// some destinations sit in a folded group of the menu (details.ngd): open the group first, like a student does
+const unfold = async (side) => { const g = side.locator('xpath=ancestor::details[1]'); if (await g.count() && !(await g.evaluate((d) => d.open))) await g.locator('summary').first().click(); };
+
 /** Open destination v the way a student would on this viewport. */
 exports.openTab = async (p, v, o = {}) => {
   const side = p.locator(`#nav button[data-v="${v}"]`);
   await side.waitFor({ state: 'attached', timeout: o.timeout || 20000 });
-  if (!(await p.locator('#bnav').isVisible())) return side.click();   // desktop: the side menu
+  if (!(await p.locator('#bnav').isVisible())) { await unfold(side); return side.click(); }   // desktop: the side menu
   const bar = p.locator(`#bnav button[data-bv="${v}"]`);
   if (await bar.count()) return bar.click();
   // phone: Menu, wait until the sheet has slid in, then the item
   if (!(await p.locator('#nav.mopen').count())) await p.click('#bnav button[data-menu]');
   await p.waitForFunction(() => { const s = document.getElementById('navSheet'); return s && getComputedStyle(s).visibility === 'visible' && Math.abs(new DOMMatrix(getComputedStyle(s).transform).m42) < 1; }, null, { timeout: 5000 });
-  return side.click();
+  await unfold(side); return side.click();
 };
 
 /** All destinations in menu order (side menu on desktop, bar + sheet on phones). */
