@@ -2690,10 +2690,19 @@ async function magCached(req, env, ctx, p) {
   if (C && r.status === 200 && /max-age=600/.test(r.headers.get("Cache-Control") || "") && ctx && ctx.waitUntil) ctx.waitUntil(C.put(key, r.clone()).catch(() => {}));
   return r;
 }
+/** one IndexNow message. The common address often answers 429 to the shared addresses of Workers, so the same message goes to
+ * the next search engine then; whoever takes it passes it on to the others (rule of IndexNow). @param {string[]} urls @returns {Promise<number>} the answer */
+async function inowPost(urls) {
+  const k = "cbb0fa6fa5b40929499e36242c689b28", body = JSON.stringify({ host: "dabeideutsch.com", key: k, keyLocation: `${SITE}/${k}.txt`, urlList: urls }); let st = 0;
+  for (const h of ["api.indexnow.org", "www.bing.com", "yandex.com"]) {
+    st = await fetch(`https://${h}/indexnow`, { method: "POST", headers: { "Content-Type": "application/json; charset=utf-8" }, body, signal: AbortSignal.timeout(8000) }).then((r) => r.status, () => 0);
+    if (st === 200 || st === 202) return st;
+  }
+  return st;
+}
 /** tells the search engines behind Bing, Copilot, ChatGPT search and others about a new page (IndexNow) @param {Env} env @param {string} key */
 async function indexNow(env, key) {
-  if (env.AI_MOCK || env.STANDBY) return; const k = "cbb0fa6fa5b40929499e36242c689b28";
-  await fetch("https://api.indexnow.org/indexnow", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ host: "dabeideutsch.com", key: k, keyLocation: `${SITE}/${k}.txt`, urlList: [`${SITE}/magazin/${key}/`, SITE + "/magazin/"] }), signal: AbortSignal.timeout(8000) });
+  if (env.AI_MOCK || env.STANDBY) return; await inowPost([`${SITE}/magazin/${key}/`, SITE + "/magazin/"]);
 }
 // ---------- Live lessons: Google Meet (or Teams / Zoom), run from the platform. Every trainer saves one permanent room; a
 // session uses its own link when it has one, otherwise the room of its trainer. Students never see a link before the
@@ -2727,11 +2736,10 @@ async function indexNowAll(env) {
   const xml = await (await env.ASSETS.fetch(new Request(SITE + "/sitemap.xml"))).text(), L = sitemapUrls(xml), ver = `${L.length}.${xml.length}.${(xml.match(/<lastmod>[^<]*/g) || []).sort().pop() || ""}`;
   const r = /** @type {any} */ (await env.DB.prepare("SELECT v FROM service_state WHERE k = 'indexnow'").first()), [v, n] = String(r ? r.v : "").split("|"), from = v === ver ? int(n) : 0;
   if (!L.length || from >= L.length) return null;
-  const k = "cbb0fa6fa5b40929499e36242c689b28", list = L.slice(from, from + 100);
-  const a = await fetch("https://api.indexnow.org/indexnow", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ host: "dabeideutsch.com", key: k, keyLocation: `${SITE}/${k}.txt`, urlList: list }), signal: AbortSignal.timeout(8000) });
-  if (a.status !== 200 && a.status !== 202) return { status: a.status, from };   // tried again an hour later (the caller's gate)
+  const list = L.slice(from, from + 100), st = await inowPost(list);
+  if (st !== 200 && st !== 202) return { status: st, from };   // tried again an hour later (the caller's gate)
   await env.DB.prepare("INSERT INTO service_state (k, v, at) VALUES ('indexnow', ?1, ?2) ON CONFLICT(k) DO UPDATE SET v = excluded.v, at = excluded.at").bind(`${ver}|${from + list.length}`, now()).run();
-  return { status: a.status, sent: from + list.length, of: L.length };
+  return { status: st, sent: from + list.length, of: L.length };
 }
 /** the page addresses of a sitemap (not the pictures) @param {string} xml */
 const sitemapUrls = (xml) => [...xml.matchAll(/<url>\s*<loc>([^<]+)<\/loc>/g)].map((m) => m[1]).filter((u) => u.startsWith(SITE + "/"));
