@@ -118,6 +118,19 @@ START_FIX = [
 MARK_FIX = [
     ('.replace(/[.!?,;:„“"\'’]/g, "").replace(/\\s+/g, " ");', '.replace(/[.!?,;:„“"\'’]/g, "").replace(/(^|\\s)[–-]+(?=\\s|$)/g, " ").replace(/\\s+/g, " ").trim();'),
     ('=== nums)); why = ok ? "" : "Lösung: "', '=== nums)) || !!(window.DabeiOrd && window.DabeiOrd(id, i, $$(".built .chip", item).map(c => c.dataset.src).join("-"))); why = ok ? "" : "Lösung: "'),
+    # gaps (reader.js DabeiGap): «rufe … an» belongs to two gaps, «gern / gerne» are two answers, «tuer» is «Tür», open questions get a model answer
+    ('answers: [String(q.a)] })) }; }', 'answers: [String(q.a)], quick: q.q })) }; }'),
+    ('if (!good) ok = false; });\n            why = (ok ? "" : "Lösung: " + ins.map((_, k) => accepted(it, k, ins.length)[0]).join(" … ") + ". ")',
+     'if (!good) ok = false; });\n            const dg = !ok && window.DabeiGap ? window.DabeiGap(it, ins.map(x => x.value)) : null;\n'
+     '            if (dg) { ok = dg.ok; ins.forEach((inp, k) => { const g = ok || !!dg.good[k]; inp.classList.toggle("right", g); inp.classList.toggle("wrong", !g && !dg.open); }); }\n'
+     '            if (dg && dg.open) { fb.className = "fb"; fb.innerHTML = `Mögliche Antwort: <b>${esc(dg.sol)}</b>${it.explain ? `<span class="why">${esc(it.explain)}</span>` : ""}`; return; }\n'
+     '            why = (ok ? "" : "Lösung: " + (dg ? dg.sol : ins.map((_, k) => accepted(it, k, ins.length)[0]).join(" … ")) + ". ")'),
+    # the right choice was nearly always a): the choices are mixed, the same way at every visit
+    ('${it.options.map((o, j) => `<button class="opt" data-j="${j}" aria-pressed="false">${"abcdef"[j]}) ', '${mixOpts(it.options, id + i).map(({ o, j }, k) => `<button class="opt" data-j="${j}" aria-pressed="false">${"abcdef"[k]}) '),
+    ('  const EXDATA = new Map();\n', '  function mixOpts(opts, key) { let h = 2166136261; for (const c of String(key) + opts[0]) h = Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0;\n'
+     '    const r = opts.map((o, j) => ({ o, j })), n = /^(alle|beide.*|both.*|all of.*|none.*|kein[es]* (von|davon).*)$/i.test(String(opts[opts.length - 1]).trim()) ? r.length - 1 : r.length;\n'
+     '    for (let i = n - 1; i > 0; i--) { h = Math.imul(h ^ (h >>> 15), 2246822507) >>> 0; h = (h ^ (h >>> 13)) >>> 0; const k = h % (i + 1); [r[i], r[k]] = [r[k], r[i]]; } return r; }\n'
+     '  const EXDATA = new Map(); // choices mixed\n'),
 ]
 
 def patch_marks(js: str) -> str:

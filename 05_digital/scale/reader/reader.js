@@ -595,6 +595,41 @@
   // without a hint at its first word; "book:chapter:exercise:item" -> numbers of the chips ----------
   var ORD = {"1:2:e7:3":["0-4-1-2-3"],"1:6:e7:0":["2-0-1"],"1:7:e7:1":["2-3-1-0","0-3-1-2"],"1:8:e7:0":["1-3-0-2"],"1:8:e7:1":["2-0-3-1-4"],"1:8:e7:2":["2-3-4-0-1"],"1:8:e7:3":["0-3-1-2","2-3-1-0"],"1:9:e6:1":["3-0-2-1"],"1:9:e6:3":["3-0-2-1","1-0-3-2"],"1:10:e7:1":["0-2-3-1","2-3-1-0"],"1:10:e7:2":["0-1-2-3","3-1-2-0"],"1:11:e7:0":["1-3-0-2"],"1:11:e7:2":["0-1-2"],"1:11:e7:3":["1-3-0-2"],"2:1:e8:1":["3-2-4-1-0","0-4-1-3-2"],"2:1:e8:2":["0-2-3-1"],"2:2:e7:1":["3-0-4-1-2","3-0-1-2-4"],"2:3:e7:1":["0-3-1-2"],"2:3:e7:2":["0-1-3-2","2-1-3-0"],"2:4:e7:0":["0-3-1-2"],"2:4:e7:1":["0-3-2-1"],"2:4:e7:2":["1-0-2"],"2:5:e6:0":["2-3-1-0","0-3-1-2"],"2:5:e6:2":["2-1-0"],"2:7:e8:3":["2-1-4-0-3"],"2:8:e6:0":["3-4-2-1-0","0-2-1-3-4"],"2:11:e7:1":["0-4-2-3-1","3-1-4-2-0","0-3-1-4-2","2-4-3-1-0"],"2:12:e7:0":["1-0-2-3","3-0-2-1"],"2:12:e7:2":["0-3-1-2"],"3:1:e8:2":["4-2-3-1-0-5"],"3:3:e7:3":["0-3-1-2","2-3-1-0"],"3:5:e7:2":["0-2-1"],"3:6:e7:1":["0-3-1-2"],"3:6:e7:2":["2-0-1"],"3:7:e7:3":["3-1-0-2"],"3:8:e7:1":["0-1-3-2","2-1-0-3"],"3:9:e7:1":["2-1-0-3"],"3:9:e7:2":["0-2-1-3"],"3:9:e7:3":["1-0-2"],"4:1:e7:0":["1-3-0-2"],"4:1:e7:1":["2-1-0-3"],"4:2:e7:0":["4-3-0-1-2"],"4:2:e7:3":["4-0-1-3-2"],"4:4:e7:1":["0-2-1"],"4:8:e7:0":["3-0-1-2"],"4:8:e7:1":["0-1-2-3"],"4:8:e7:2":["3-2-0-1"],"4:10:e7:0":["2-4-0-1-3","3-0-1-2-4"],"4:10:e7:1":["2-1-0"],"4:10:e7:2":["1-0-2-3","3-0-2-1"],"5:1:e6:0":["1-3-0-2"],"5:2:e7:2":["0-2-3-1"],"5:2:e7:3":["0-2-3-1"],"5:3:e7:0":["0-3-2-1"],"5:3:e7:1":["2-0-1"],"5:3:e7:3":["0-2-1"],"5:4:e7:2":["0-1-2"],"5:4:e7:3":["1-2-3-0","0-2-3-1"],"5:4:e7:4":["1-0-3-2","0-3-2-1","2-3-0-1"],"5:5:e7:0":["1-3-0-2"],"5:5:e7:1":["1-3-4-2-0"],"5:5:e7:2":["0-1-2"],"5:5:e7:3":["1-3-0-2"],"5:7:e7:3":["0-3-1-2"],"5:9:e6:1":["4-0-3-1-2-5","5-1-2-4-0-3","2-1-5-4-0-3"],"5:10:e7:0":["1-3-0-2"],"5:10:e7:3":["0-3-1-2"],"6:1:e6:2":["1-0-2-4-3","4-0-2-1-3","2-0-4-1-3"],"6:7:e6:0":["4-1-3-0-2","2-0-1-4-3"],"6:7:e6:1":["0-4-1-5-2-3"],"6:9:e6:1":["1-0-2-3"],"6:10:e7:0":["3-2-0-1"],"6:10:e7:1":["2-4-0-3-1"],"6:13:e7:0":["3-0-1-2","2-0-1-3"],"6:13:e7:1":["4-0-1-3-2","3-0-1-4-2","1-0-3-4-2"],"6:15:e6:0":["2-3-1-0","0-3-1-2"],"6:15:e6:3":["4-1-2-0-3","3-2-0-4-1"],"6:22:e6:0":["4-3-0-1-2","2-0-1-4-3"],"6:22:e6:2":["0-3-1-2"],"6:23:e6:0":["4-3-0-1-2","2-0-1-4-3"],"6:23:e6:2":["3-2-0-1","2-0-1-3"],"7:2:e7:0":["4-0-2-1-3","1-0-2-4-3"],"7:4:e6:0":["2-4-3-0-1"],"7:10:e6:0":["4-2-1-0-3"],"7:10:e6:2":["4-3-0-1-2"],"7:10:e6:3":["5-0-1-2-3-4","3-0-1-2-5-4","1-2-0-3-5-4"],"7:17:e6:1":["0-7-6-5-8-3-1-4-2","4-3-1-2-0-7-6-5-8"],"7:17:e6:3":["3-0-2-5-1-4"],"7:18:e6:3":["0-1-5-4-7-2-6-3","3-2-1-0-6-5-4-7"],"7:20:e6:2":["5-3-4-1-0-2","2-4-1-0-5-3","1-4-0-5-3-2"],"8:3:e6:3":["3-4-0-2-1-5"],"8:12:e7:0":["2-3-1-0","0-3-1-2"],"8:12:e7:1":["4-3-1-0-2"],"8:12:e7:2":["3-4-5-1-0-2"],"8:19:e6:3":["3-2-1-0","0-2-1-3","1-2-0-3"],"9:4:e6:0":["2-5-4-3-1-0"],"9:4:e6:2":["3-2-4-0-1"],"10:16:e6:3":["0-3-2-1","0-3-1-2","1-3-0-2"]};
   window.DabeiOrd = function (id, i, chips) { try { return (ORD[window.BOOK.book.no + ":" + id + ":" + i] || []).indexOf(chips) >= 0; } catch (e) { return false; } };
+  // ---------- gaps: what a right answer may look like. The key of a book writes «rufe … an» for two gaps, «gern / gerne» for two answers,
+  // «kurz (Doppelkonsonant)» with a remark, «-en (langen)» for an ending. Returns { ok, good[], open, sol } ----------
+  var gN = function (s) { return String(s == null ? "" : s).normalize("NFC").toLowerCase().replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss")
+    .replace(/[.!?,;:„“”"'’‘‚«»…\[\]()+]/g, " ").replace(/(^|\s)[–—-]+/g, " ").replace(/\s+/g, " ").trim(); };
+  var gVar = function (raw) { var L = [raw], add = function (x) { if (x != null && L.indexOf(x) < 0) L.push(x); }, i, x, m;
+    for (i = 0; i < L.length && L.length < 40; i++) { x = String(L[i]);
+      if ((m = x.match(/^(.*?)\s*\(([^()]*)\)\s*([.!?]?)$/))) { add(m[1] + m[3]); add(m[2]); }
+      if (/\s\/\s/.test(x)) { var p = x.split(/\s+\/\s+/), w0 = p[0].split(" "); p.forEach(function (y, k) { add(y); if (k) { var n = y.split(" ").length; if (w0.length > n) add(w0.slice(0, w0.length - n).concat(y).join(" ")); } }); }
+      if ((m = x.match(/^(.+?)\s+[–—]\s+.+$/))) add(m[1]);
+      if ((m = x.match(/^(nein|ja|no|yes|falsch|richtig)\b[,:]?\s+(.+)$/i))) { add(m[1]); add(m[2]); }
+      if ((m = x.match(/^(der|die|das|ein|eine|einen)\s+([^\s(]+)$/i))) add(m[2]);
+      if (/Akk\./.test(x)) { add(x.replace("Akk.", "Akkusativ")); add(x.replace(/\s*\+.*$/, "")); } if (/Dat\./.test(x)) { add(x.replace("Dat.", "Dativ")); add(x.replace(/\s*\+.*$/, "")); } }
+    if (/nothing|kein Artikel/i.test(raw)) ["", "nichts", "nothing", "kein Artikel", "0", "x"].forEach(add);
+    if (/^no\b/i.test(raw)) add("nein"); if (/^nein\b/i.test(raw)) add("no");
+    return L; };
+  var STRICT = /^\s*(Order|Ordne|Ordnen|Put in|Bring|Correct|Make a yes|Rewrite|Connect|Verbinden|Make indirect|Futur|Perfekt|Mehr Neugier|Frage:)/i;
+  window.DabeiGap = function (it, vals) { try {
+    var q = String(it.quick || it.q || ""), A = it.answers || [], n = vals.length, v = vals.map(gN), good = [], k;
+    var stems = (String(it.q || "").split("___").slice(0, n)).map(function (s) { var m = s.match(/[A-Za-zÄÖÜäöüß]+$/); return m ? gN(m[0]) : ""; });
+    var fits = function (val, list, st) { return list.some(function (a) { var g = gN(a); return g === val || (st && (st + g === val || st + val === g)); }); };
+    if (n > 1) {
+      var whole = A.length === 1 && !Array.isArray(A[0]) ? String(A[0]) : null;
+      if (whole == null) { for (k = 0; k < n; k++) good[k] = fits(v[k], (Array.isArray(A[k]) ? A[k] : [A[k]]), stems[k]); return { ok: good.every(Boolean), good: good, sol: A.map(function (x) { return Array.isArray(x) ? x[0] : x; }).join(" … ") }; }
+      var P = /…/.test(whole) ? whole.split(/\s*…\s*/) : whole.split(/\s+/), join = v.join("").replace(/\s/g, ""), all = join === gN(whole).replace(/\s/g, "");
+      if (P.length === n) for (k = 0; k < n; k++) good[k] = fits(v[k], [P[k]], stems[k]); else for (k = 0; k < n; k++) good[k] = all;
+      return { ok: all || good.every(Boolean), good: good, sol: whole }; }
+    var raw = Array.isArray(A[0]) ? A[0] : A, V = []; raw.forEach(function (x) { V = V.concat(it.quick ? gVar(x) : [x]); });
+    var ok = fits(v[0], V, stems[0]) && (v[0] !== "" || V.some(function (x) { return gN(x) === ""; })), Q = " " + gN(q) + " ", free = it.quick && !/___/.test(q);
+    // a question that already gives the beginning or the end of the sentence: writing it again, or leaving it out, is both right
+    if (!ok && free && v[0]) ok = V.some(function (x) { var g = gN(x), a, b; if (v[0].length > g.length) { a = v[0]; b = g; } else { a = g; b = v[0]; }
+      if (!b) return false; var pre = a.slice(-b.length - 1) === " " + b ? a.slice(0, -b.length - 1) : "", post = a.slice(0, b.length + 1) === b + " " ? a.slice(b.length + 1) : "";
+      return (pre && (pre.split(" ").length > 1 ? Q.indexOf(" " + pre + " ") >= 0 : gN(q.split("…")[0]).split(" ").pop() === pre && /…/.test(q))) || (post && /…/.test(q) && Q.indexOf(" " + post + " ") >= 0 && b.split(" ").length > 1); });
+    var sol = String(raw[0]);
+    return { ok: ok, good: [ok], sol: sol, open: !ok && !!free && !!v[0] && gN(sol).split(" ").length > 2 && !STRICT.test(q) };
+  } catch (e) { return null; } };
   // ---------- scene links play here, not on YouTube (audit #65) ----------
   function playHere(id, t) {
     var old = $(".dabei-yt"); if (old) old.remove();
