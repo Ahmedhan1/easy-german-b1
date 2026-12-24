@@ -1,0 +1,135 @@
+/* dabei Deutsch – the finished look of the student area and the trainer's pages. Loaded LAST (after site.css, the page's own
+   styles, ds.css and kids.css). Rules of the house:
+     one gold thing per screen = the next step · everything else is navy or outlined · white surfaces instead of boxes in boxes
+     type 13 / 15 / 17 / 20 / 26 · space 4 / 8 / 12 / 16 / 24 / 32 · radius 10 (controls) and 14 (surfaces) · line icons, no emoji
+   The kids' course (.kq) and the interview room keep their own look. The page's own <style> blocks are created later by the
+   scripts, so a rule against them needs one class more than they have (hence «.main»). */
+
+/* 1 · line icons: the picture characters in the texts (lock, bell, loudspeaker …) are drawn in the menu's icon set, in the
+   colour of the text around them. Built by tools/build_icon_font.py; the characters themselves stay in the texts. */
+@font-face{font-family:"dd icons";src:url(/assets/fonts/dd-icons.woff2?v=1) format("woff2");font-display:block;unicode-range:U+2328,U+23F0,U+23F1,U+23F3,U+23F8,U+23F9,U+25A0,U+25B6,U+25BE,U+2601,U+260E,U+2630,U+2699,U+26A0,U+26A1,U+2705,U+2708,U+2709,U+270D,U+270F,U+2714,U+2716,U+274C,U+2795,U+2B06,U+2B07,U+2B50,U+1F30D,U+1F381,U+1F393,U+1F399,U+1F3A4,U+1F3A5,U+1F3A7,U+1F3AC,U+1F3AE,U+1F3AF,U+1F3C1,U+1F3C6,U+1F3E0,U+1F440,U+1F441,U+1F442,U+1F446,U+1F44D,U+1F44E,U+1F451,U+1F464,U+1F465,U+1F46A,U+1F4A1,U+1F4AC,U+1F4B3,U+1F4BC,U+1F4C2,U+1F4C4,U+1F4C5,U+1F4C8,U+1F4CA,U+1F4CB,U+1F4CC,U+1F4D0,U+1F4D5,U+1F4D6,U+1F4D7,U+1F4D8,U+1F4D9,U+1F4DA,U+1F4DD,U+1F4DE,U+1F4E3,U+1F4E4,U+1F4E6,U+1F4E7,U+1F4E8,U+1F4EC,U+1F4F0,U+1F4F1,U+1F4F2,U+1F4F7,U+1F501,U+1F509,U+1F50A,U+1F50D,U+1F50E,U+1F510,U+1F511,U+1F512,U+1F514,U+1F517,U+1F524,U+1F525,U+1F552,U+1F5A5,U+1F5A8,U+1F5C2,U+1F5D1,U+1F5D3,U+1F5E3,U+1F642,U+1F680,U+1F6D2,U+1F6E0,U+1F916,U+1F9E9,U+1F9ED,U+1F9FE,U+1FA7A,U+FE0F}
+:root{--f:"dd icons","IBM Plex Sans Arabic","Inter",system-ui,sans-serif;--fl:"dd icons","Inter","IBM Plex Sans Arabic",system-ui,sans-serif;
+  --gold:#F5B700;--gold-ink:#7A5200;--line:#E1E6EF;--line2:#C6CFDD;--muted:#56607A;--page:#F4F6FA;--r:14px;--rc:10px;--pad:20px;
+  --t1:13px;--t2:15px;--t3:17px;--t4:20px;--t5:26px;--sh:0 1px 2px rgba(16,24,40,.05)}
+html[lang=en],html[lang=de]{--f:"dd icons","Inter",system-ui,sans-serif}
+.kq{--f:"IBM Plex Sans Arabic","Inter",system-ui,sans-serif;--fl:"Inter","IBM Plex Sans Arabic",system-ui,sans-serif;--gold:#F2B705;--r:20px}
+@media(max-width:560px){:root{--pad:16px}}
+body{background:var(--page);font-size:16px}:where(button,input,select,textarea){font-family:var(--f)}
+
+/* 2 · type */
+:is(.main,.mainA) h2:where(:not(.kq *)){font-size:var(--t5);line-height:1.35;letter-spacing:0}
+:is(.main,.mainA) h3:where(:not(.kq *)){font-size:var(--t3);line-height:1.5;letter-spacing:0}
+:is(.main,.mainA) h4:where(:not(.kq *)){font-size:var(--t2);line-height:1.5;letter-spacing:0}
+.main .topline{margin-bottom:12px}.main .topline+p.muted{margin:0 0 16px;font-size:var(--t2);max-width:68ch}
+.main h2 .muted{font-size:var(--t3)!important;font-weight:500}
+
+/* 3 · surfaces: white, no outline, a hair of depth. A box that only holds buttons is no box. */
+.card:where(:not(.kq *,.band *,.wl *)){border-color:transparent;box-shadow:var(--sh);padding:var(--pad)}
+.main .cpic:not(.kq *){width:calc(100% + 2*var(--pad));margin:calc(-1*var(--pad)) calc(-1*var(--pad)) 12px;border-radius:var(--r) var(--r) 0 0}
+.main>.card:has(>.btn):not(.tdE,.kq,:has(>:not(.btn,.small))){background:none;box-shadow:none;padding:0;border:0}
+.main :is(.hw,.pk,.sb,.slot,.lpH,.tdC,.mbB):where(:not(.kq *)){border-radius:var(--r)}
+.main .hwg.fold>summary{border-color:transparent;box-shadow:var(--sh);border-radius:var(--r)}
+.main .hw{border-color:transparent;box-shadow:var(--sh)}.main .hwr[open]{border-color:var(--navy2);box-shadow:none}
+
+/* a gold frame marked every second box; only a question that waits for an answer (a dialog) keeps it */
+.main .card[style*="2px solid var(--gold)"]:not([role],.kq *){border-color:transparent!important;background:#fff!important}.main .card[style*="2px solid var(--gold)"]:not([role])+.card{margin-top:12px}
+
+/* 4 · buttons: filled (gold = the next step, navy = the main thing on this page) and outlined (everything else) */
+.btn:where(:not(.kq *)){border-radius:var(--rc);font-size:var(--t2);padding:12px 20px;box-shadow:none}
+.btn.gold:where(:not(.kq *)){box-shadow:none}.btn:where(:not(.kq *)):hover{transform:none}
+.btn.sm:where(:not(.kq *)){padding:9px 14px;font-size:14px;border-radius:var(--rc)}
+:is(.main,.mainA) .btn.soft:not(.kq *,.plock,.lv-o *),:is(.main,.mainA) :is(.pc,.mbG,.wlk) .btn.gold:not(.kq *,.plock,.next),.mainA .dkC .btn.navy{background:#fff;color:var(--navy2);border:1px solid var(--line2);box-shadow:none}
+:is(.main,.mainA) .btn.soft:not(.kq *,.plock,.lv-o *):hover,:is(.main,.mainA) :is(.pc,.mbG,.wlk) .btn.gold:not(.kq *,.plock,.next):hover,.mainA .dkC .btn.navy:hover{border-color:var(--navy2);background:#F7F9FC}
+.main .btn.plock{background:none;border:0;padding-inline:0;color:var(--muted);font-weight:500;justify-content:flex-start}
+.main .btn.lvlock{background:none;border-color:transparent!important;color:var(--muted)}
+/* a chosen level, tab or filter is navy; gold is left for the next step */
+.main .btn[data-lv].gold,.main .lv-n .btn.gold{background:var(--navy2);color:#fff;border:1px solid var(--navy2)}
+
+/* 5 · labels: small plain text instead of coloured capsules */
+.pill:where(:not(.kq *,.hero *)){background:#ECEFF5;max-width:100%;border-radius:6px;padding:2px 8px;font-size:var(--t1);line-height:1.6;font-weight:600}
+.main .pc{flex-flow:row wrap;align-content:flex-start;gap:0 6px}.main .pc>*{flex:0 0 100%;min-width:0}.main .pc>.pill{flex:0 1 auto;max-width:100%;align-self:center;margin-bottom:4px}
+.main .pc>.cpic{flex-basis:calc(100% + 2*var(--pad))}.main .pc>.btn{flex:0 0 auto;margin-top:8px}.main .pc h3{margin-bottom:0!important}.main .pc>p{margin:4px 0 6px}
+.main .plk{opacity:1}.main .plk .cpic{opacity:.55}.main .plk h3{color:var(--muted)}   /* closed lessons stay readable */
+.main .st{border-radius:6px;padding:2px 8px}
+.main #famRow{gap:4px;margin-bottom:16px;border-bottom:1px solid var(--line);padding:0}
+.main #famRow button{border:0;background:none;border-radius:0;padding:8px 12px;color:var(--muted);border-bottom:3px solid transparent}
+.main #famRow button.on{background:none;color:var(--navy2);font-weight:700;border-bottom-color:var(--navy2)}
+
+/* 6 · my day: the step that is next is the only raised card and holds the only gold button */
+.main .tdH{border-radius:var(--r);padding:16px;gap:12px 14px;margin-bottom:12px;background:var(--navy2)}
+.main .tdH img{border-radius:var(--rc)}.main .tdH h2{font-size:var(--t4);line-height:1.45;margin:0 0 2px}.main .tdH small{font-size:var(--t1);font-weight:500}
+.main .tdH .st{background:none;padding:0;font-weight:500;font-size:14px;color:#DCE3F5}.main .tdH .st.late{color:#FFD67A}.main .tdH .bar{height:6px;background:rgba(255,255,255,.16)}
+.main .tdN{border:0;background:#fff;box-shadow:var(--sh);border-radius:var(--r);padding:12px 16px;margin-bottom:12px}
+.main .tdN h3{font-size:14px;font-weight:600;color:var(--gold-ink);margin:0}.main .tdN .r{border-color:var(--line);padding:8px 0}.main .tdN .r b{font-weight:600;font-size:16px}
+.main .tdG{background:none;padding:4px 0 0;margin-bottom:20px;font-size:var(--t2);color:var(--ink)}.main .tdG b{color:var(--gold-ink)}
+.main .tdS>li{margin-bottom:0;padding-inline-start:48px}.main .tdS>li::before{width:2px;inset-inline-start:16px;top:44px;bottom:-8px;background:#D5DCE8}
+.main .tdS .no{width:34px;height:34px;top:12px;font-size:var(--t2);font-weight:700;border-width:1.5px}
+.main .tdS .now>.no{background:var(--navy2);border-color:var(--navy2);color:#fff;box-shadow:none;top:18px}.main .tdS .ok>.no{background:#E3F2EA;border-color:#E3F2EA;color:#146340}
+.main .tdS :is(.ok,.later) .tdC{background:none;border:0;padding:10px 0;box-shadow:none;border-bottom:1px solid var(--line);border-radius:0;gap:8px}
+.main .tdS>li:last-child .tdC{border-bottom:0}.main .tdS>li:has(+.now) .tdC{border-bottom:0}
+.main .tdS .ok .tdC .b>b{font-weight:500;font-size:16px;color:var(--muted)}.main .tdS .later .tdC .b>b{font-size:16px;font-weight:600}
+.main .tdS .ok .btn{background:none;border:0;color:var(--navy2);text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:5px;padding-inline:6px;font-weight:500}
+@media(max-width:560px){.main .tdS .ok .tdC{column-gap:20px;row-gap:0;padding-bottom:2px}.main .tdS .ok .tdC .b{flex-basis:100%}.main .tdS .ok .btn{padding-inline:0}}
+.main .tdS .now .tdC{border:0;border-radius:var(--r);box-shadow:0 1px 2px rgba(16,24,40,.06),0 8px 24px rgba(30,42,68,.10);padding:16px;margin:6px 0 10px}
+.main .tdS .now .tdC .b>b{font-size:var(--t4);line-height:1.45}.main .tdS .now .btn{min-height:50px;font-size:16px}
+.main .tdC .b>small{font-size:14px;color:var(--muted)}.main .tdC .tg{background:#ECEFF5;color:var(--navy2);border-radius:6px;padding:1px 8px}
+.main .tdF{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0 16px;margin-top:16px;padding-top:4px}
+.main .tdF :is(a,button){color:var(--navy2);text-align:start;display:flex;align-items:center;font-size:14px;font-weight:500;text-decoration-color:var(--line2);text-underline-offset:6px;padding:8px 0}
+.main .tdX h4{font-size:14px;font-weight:600;color:var(--muted);margin:20px 0 6px}
+.main .tdX .r{background:#fff;border-radius:var(--r);box-shadow:var(--sh);padding:6px;gap:0}
+.main .tdX button{border:0;border-radius:var(--rc);background:none;min-height:52px;padding:8px 10px;font-weight:500}.main .tdX button .ic{color:var(--navy2)}.main .tdX button:hover{background:var(--page)}
+.main #stepBar:not(.ask){border-radius:var(--r);background:var(--navy2)}.main #stepBar.ask .bk,.main #stepBar.ask .btn{color:var(--navy2);background:none;border:0;font-weight:500;font-size:14px}
+.main #stepBar:not(.ask) .btn.gold{background:#fff;color:var(--navy2)}   /* the gold button is the exercise itself, then the end card */
+.main #stepBar.ask{justify-content:space-between}.main #stepEnd{border:0;box-shadow:var(--sh)}.main #stepEnd.ok{background:#fff}.main #stepEnd.ok .b>b{color:#146340}
+
+/* the plan of one day: the same quiet rows */
+.main .dpG{border:0;box-shadow:var(--sh);border-radius:var(--r);font-size:16px;font-weight:600}.main .dpG small{color:var(--gold-ink)}
+.main :is(.dpT,.dpB){border-color:transparent;border-radius:var(--r);box-shadow:var(--sh);background:#fff}.main .dpT.ok{background:none;box-shadow:none}.main .dpT p{color:var(--ink)}
+.main .dpC{border-radius:50%;border:1.5px solid var(--line2);font-size:18px}.main .ok .dpC{background:#1B7353;border-color:#1B7353}
+.main .dpV{gap:4px}.main .dpV button{border-radius:var(--rc);border:1px solid var(--line2);font-weight:600}.main .dpV .on{border-color:var(--navy2)}
+
+/* 7 · lessons and questions */
+.main .rd w.sv{color:inherit;font-size:inherit;font-weight:inherit;border-bottom:2px solid rgba(245,183,0,.65)}   /* «.sv» (a price label) made every saved word small, green and bold */
+.main .card>p.small[style*="FFF8E1"]{background:none!important;padding:0!important;color:var(--muted);margin:8px 0 14px}
+.main .rdimg,.main .lv-f,.main .lv-s img{border-radius:var(--rc)}
+.main .qz .qn{font-size:var(--t3);line-height:1.55;margin-bottom:8px}.main .qz .o{border:1px solid var(--line2);border-radius:var(--rc);min-height:48px;font-size:16px;padding:10px 14px}
+.main .qz .o.sel:not(.ok,.no){border-color:var(--navy2);box-shadow:inset 0 0 0 1px var(--navy2);background:#F4F6FB}
+.main .qz .o.ok{border:2px solid #1F8A56;background:#EFF9F3}.main .qz .o.no{border:2px solid #C8323F;background:#FFF3F3}
+.main .gsay{font-family:var(--f);min-width:44px;min-height:44px;background:none;color:var(--navy2);border:1px solid var(--line2);border-radius:var(--rc)}
+.main .cnav{border:0;box-shadow:var(--sh);border-radius:var(--r)}
+.main .vtab td{padding:12px 6px}.main .tb tr:has(.dots) td{padding:12px 6px;border-top:1px solid var(--line);vertical-align:middle}.main .tb{border-collapse:collapse}.main .tb tr:has(.dots) td:first-child{width:48%;overflow-wrap:break-word}.main .tb tr:first-child:has(.dots) td{border-top:0}
+@media(max-width:560px){.main .card:has(>[data-starter])>.btn{flex:1 1 40%;white-space:normal}}
+[dir=rtl] .main .tb tr:has(.dots) td:first-child{text-align:right!important;padding-inline-start:0}.main .tb tr:has(.dots) td:last-child{padding-inline-end:0}
+.main .tb .dots{white-space:nowrap}.main .tb .dots i{width:7px;height:7px;margin:0 1.5px}
+.main .crow{background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:10px 0}.main .crow.ok{background:none}.main .crow.clk{background:none}.main .crow.bkw{background:none}.main .cl{gap:0}
+.main .crow .ci{background:#ECEFF5;border:0}.main .crow.ok .ci{background:#E3F2EA;color:#146340}.main .crow:focus-visible{outline-offset:-2px}
+.main>a.card[style*="border-inline-start"],.main .card[style*="border-inline-start:4px"]{border-inline-start-color:transparent!important}
+.main .bkM .k{color:var(--gold-ink)}.main .mb{border-color:transparent;border-radius:var(--r);box-shadow:var(--sh)}.main .bkP{background:#E4E9F2}
+.main>.card:has(>.btn[data-lv])>a.small{margin-inline-start:4px!important}
+.main :is(.cpro,.bkH,.hwin,.lockc,.paycard){border:1px solid transparent;background:#fff;box-shadow:var(--sh)}
+.main :is(.cw,.lw) .n{background:#ECEFF5}.main :is(.cw,.lw).cur .n{background:var(--navy2);color:#fff}.main :is(.cw,.lw).ok .n{background:#E3F2EA;color:#146340}
+
+/* results of a correction and the assistant: brand navy instead of violet gradients */
+.aibox{border:1px solid var(--line);background:#fff;border-radius:var(--r)}.aibox .h{color:var(--navy2)}.meter .bar{background:#E4E9F2}.meter .bar i{background:var(--navy2)}
+.corr{border-inline-start-width:2px;background:#F7F9FC}
+
+@media(min-width:901px){.main .card>img:first-child:not(.cpic,.kq *){max-height:360px;object-fit:cover}}   /* the rule starts on the first screen */
+
+/* 8 · my books, homework, messages */
+/* the next live session */
+.main #liveC .lvH{padding:16px;border-radius:var(--r)}.main .lvH .btn[disabled]{background:rgba(255,255,255,.12);color:#fff;opacity:.75}
+.main .bkW{border:0;background:#fff}.main .bkW .c{background:#E3F2EA;color:#146340;border-color:transparent}
+.main .chat{background:none;border:0;padding:0}.main .chat .m{border-radius:var(--r);padding:10px 14px}.main .chat .m.them{border-color:transparent;box-shadow:var(--sh)}
+.main .mq,.mainA .dkQ{border-inline-start-width:2px}
+
+/* 9 · menu and top bar: the same dark, without a frame around every item */
+.nav .lsw button{border-color:transparent}.nav .lsw button.on{background:rgba(255,255,255,.14);color:#fff;border-color:transparent}
+.nav .arcl{border-color:transparent}.nav #plChip{background:rgba(245,183,0,.14)!important;color:#FFD67A!important;border-radius:var(--rc)!important;box-shadow:none!important}
+@media(max-width:900px){.nav .navtabs button{background:none}.nav .navtabs button.on{background:rgba(255,255,255,.10)}.nav .navtabs .mout{border:0}
+  .bnav button.on{background:none}.bnav button span:not(.b){hyphens:auto;overflow-wrap:anywhere}.nav{box-shadow:0 1px 0 rgba(255,255,255,.06)}}
+
+/* 10 · the trainer's work page: the card with something to do carries the gold button, the state is in the label */
+.mainA{--pad:18px}.mainA .dkC{border:0;border-radius:var(--r);box-shadow:var(--sh);padding:16px}
+.mainA .dkP{border-radius:6px;padding:2px 8px;font-size:var(--t1);font-weight:600;white-space:normal}.mainA .dkP.y{background:#FFF3D1}
+.mainA .dkS i{border:0;background:#ECEFF5;border-radius:6px;min-width:32px;text-align:center}.mainA .dkS i.k{background:#E3F2EA;color:#146340}
+.mainA .dkB,.mainA .dkH2{border:0;box-shadow:var(--sh);border-radius:var(--r)}.mainA .dkN button{border:0;border-radius:var(--rc)}.mainA #dkH{border-radius:var(--r)}

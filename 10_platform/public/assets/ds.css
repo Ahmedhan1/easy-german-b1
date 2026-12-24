@@ -39,3 +39,6 @@ h1,h2,h3,.ttl{text-wrap:balance}
   a.small[href*="wa.me"]{min-block-size:var(--tap);display:inline-flex;align-items:center}
   :is(li,div,section,nav,footer)>a.de{min-block-size:var(--tap);display:flex;align-items:center}
 }
+/* a long level label («Übung im Format telc/Goethe A1 · …») wraps instead of widening the page on phones */
+#view .pill{max-width:100%;white-space:normal}
+#view .chip:not([data-red]):not(button):not([role]){cursor:default}   /* plain word labels are not buttons */

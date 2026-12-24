@@ -13,9 +13,9 @@
 .tw{overflow-x:auto;border:1px solid var(--line);border-radius:14px}
 .tw table{width:100%;border-collapse:collapse;min-width:min(100%,420px)}
 .tw th,.tw td{padding:10px 13px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
-.tw th{background:#EEF5F1;color:#103d45;font-size:15px}.tw tr:last-child td{border-bottom:0}
-.say{border:0;background:#FFE7A8;color:#103d45;border-radius:50%;width:44px;height:44px;display:inline-grid;place-items:center;cursor:pointer;margin-inline-end:8px;vertical-align:middle}
-.say .ic{width:18px;height:18px}.say.on{background:#ffbf37}
+.tw th{background:#EEF1F7;color:#1E2A44;font-size:15px}.tw tr:last-child td{border-bottom:0}
+.say{border:0;background:#FFE7A8;color:#1E2A44;border-radius:50%;width:44px;height:44px;display:inline-grid;place-items:center;cursor:pointer;margin-inline-end:8px;vertical-align:middle}
+.say .ic{width:18px;height:18px}.say.on{background:#F5B700}
 .pubc ul.mis{list-style:none;padding:0;display:grid;gap:12px}
 .mis li{margin:0;border:1px solid var(--line);border-radius:14px;padding:12px 15px;display:grid;gap:4px}
 .mis .no b{color:#A3261F}.mis .yes b{color:#1F6B3A}.mis .no bdi{text-decoration:line-through;text-decoration-color:#A3261F}
@@ -25,7 +25,7 @@
 .pubw .rel h2{font-size:22px;margin:0 0 8px}.pubw .rel a{display:block;padding:10px 0;border-bottom:1px solid var(--line);text-decoration:none;font-weight:600}.pubw .rel a:hover{color:var(--red)}
 .pubw .rel a small{display:block;font-weight:500;color:var(--muted);text-align:start}[dir=rtl] .pubw .rel a small[dir=ltr]{text-align:right}
 .cols2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:0 28px}
-.chips{display:flex;gap:10px;flex-wrap:wrap}.chips a{background:#103d45;color:#fff;border-radius:999px;padding:8px 18px;font-weight:800;text-decoration:none}
+.chips{display:flex;gap:10px;flex-wrap:wrap}.chips a{background:#1E2A44;color:#fff;border-radius:999px;padding:8px 18px;font-weight:800;text-decoration:none}
 .pubw [id]{scroll-margin-top:90px}
 @media(max-width:620px){
  .pubw{padding-block:22px 40px}.pubc{padding:18px 15px}
