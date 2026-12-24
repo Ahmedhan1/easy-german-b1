@@ -15,6 +15,7 @@ window.DDAdminFollow = (X) => {
 .fwS{border-bottom:1px solid var(--line)}.fwS>summary{cursor:pointer;font-weight:700;padding:10px 0;display:flex;gap:8px;align-items:center;justify-content:space-between}.fwS>summary>span:first-child{flex:1;min-width:0;line-height:1.7}.fwS>summary::after{content:"▾";color:var(--muted)}.fwS[open]>summary::after{content:"▴"}.fwQ{margin:0;padding:0;list-style:none}.fwQ li{padding:8px 0;border-bottom:1px solid var(--line)}.fwQ .g{color:#0a7a3d}.fwQ .r{color:#b91c1c}.fwT{white-space:pre-wrap;background:#F6F8FC;border-radius:10px;padding:10px 12px;direction:ltr;text-align:left;font-family:var(--fl);margin:6px 0;overflow-wrap:anywhere}
 @media print{.side,.fwNo,#dlg,#dlgToast{display:none!important}.mainA{margin:0!important;padding:0!important}body{background:#fff}.fw2{grid-template-columns:1fr 1fr}.card{break-inside:avoid;box-shadow:none}}`; document.head.appendChild(s); };
   const pkn = (p) => ({ a1: "A1", a2: "A2", b1: "B1", b2: "B2", c1: "C1", pro: "Pro + ترينر", ziel: "Ziel Deutschland", komplett: "Komplett", exam: "تدريب امتحان", club: "Speaking Club", private: "خاص 1:1", kids: "أطفال", kids_pro: "أطفال + ترينر" }[p] || p || "");
+  const TB = window.DDTrainerBook && window.DDTrainerBook({ $, esc, api, V });
   let filt = "";
   async function list() {
     css(); const D = await api("follow?days=14"); if (!D.ok) throw new Error(D.error || "…");
@@ -59,12 +60,14 @@ window.DDAdminFollow = (X) => {
     V.innerHTML = `<div class="fwNo" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px"><button type="button" class="btn soft sm" id="fwB">→ كل الطلاب</button>${[[7, "أسبوع"], [30, "شهر"], [90, "3 شهور"]].map(([n, t]) => `<button type="button" class="btn ${n === days ? "navy" : "soft"} sm" data-fd="${n}">${t}</button>`).join("")}<button type="button" class="btn navy sm" id="fwF">📂 ملفه بالتفصيل: إجاباته وتسجيلاته</button><button type="button" class="btn gold sm" id="fwP">🖨️ اطبع / PDF</button>${u.phone ? `<a class="btn sm" target="_blank" rel="noopener" href="${wa(u.phone, rep)}">📲 ابعت التقرير واتساب</a>` : ""}<button type="button" class="btn soft sm" id="fwC">📋 انسخ التقرير</button></div>
       <h2 style="margin-bottom:0">${esc(u.name)}</h2><p class="muted mt0">${esc(pkn(D.pkg))}${D.level ? " · " + D.level : ""}${D.end ? ` · الاشتراك حتى ${esc(String(D.end).slice(0, 10))}` : ""} · آخر دخول ${ago(u.last_seen)}</p>
       <div class="fwK">${[[`${A.length}/${days}`, "أيام المذاكرة"], [streak, "أيام متتالية"], [uniq, "دروس وتدريبات"], [avg == null ? "—" : avg + "%", "متوسط الدرجات"], [hwN, "واجبات مسلّمة"], [`${att}/${D.sessions_total || 0}`, "جلسات حضرها"], ...(pct != null ? [[pct + "%", "من كورس " + D.level]] : D.kids ? [[kd + "/24", "وحدات بدأها"]] : [])].map(([n, t]) => `<div><b>${n}</b>${t}</div>`).join("")}</div>
+      <div class="card fwNo" id="fwBook" style="margin-bottom:14px" hidden></div>
       <div class="fw2"><div class="card"><h3 class="mt0">✅ عمل إيه النهارده</h3>${dl.length ? `<ul class="fwL">${dl.map(ln).join("")}</ul>` : `<p class="muted">لا يوجد نشاط اليوم حتى الآن.</p>`}</div>
       <div class="card" id="fwOpen"><h3 class="mt0">⏳ لسه عليه${cur ? ` (أسبوع ${cur.w} من الكورس)` : ""}</h3>${open.length ? `<ul class="fwL">${open.slice(0, 12).map(li).join("")}</ul>` : `<p class="muted">${D.kids ? "تابع الوحدات في كورس الأطفال." : "لا شيء متبقٍّ في هذا المستوى 🎉"}</p>`}${D.hw.length ? `<p class="small" style="color:#b91c1c;margin-bottom:0"><b>واجبات متأخرة:</b> <bdi lang="de">${D.hw.slice(0, 6).map(esc).join(" · ")}</bdi></p>` : ""}</div></div>
       <div class="card" style="margin-top:14px"><h3 class="mt0">📊 نشاط ${P}</h3><div class="fwBar" role="img" aria-label="${A.length} أيام مذاكرة من ${days}">${K.map((k) => { const n = (byD[k] || []).length; return `<i class="${n ? "" : "z"}" style="height:${n ? Math.max(8, n / mx * 100) : 3}%" title="${dn(k)}: ${n}"></i>`; }).join("")}</div>
         ${sk.length ? `<table class="t" style="margin-top:12px"><tr><th>المهارة</th><th>عدد المحاولات</th><th>المتوسط</th></tr>${sk.map(([k, n, a]) => `<tr><td>${N[k][0]} ${N[k][1]}</td><td>${n}</td><td><b style="color:${a >= 80 ? "#0a7a3d" : "#b45309"}">${a}%</b></td></tr>`).join("")}</table>` : ""}</div>
       <div class="card" style="margin-top:14px"><h3 class="mt0">🕒 الخط الزمني</h3>${Object.keys(byD).sort().reverse().map((k, i) => `<details ${i < 3 ? "open" : ""}><summary><b>${dn(k)}</b> <span class="muted small">· ${byD[k].length} نشاط</span></summary><ul class="fwL">${byD[k].map(ln).join("")}</ul></details>`).join("") || `<p class="muted">لا يوجد نشاط في هذه الفترة.</p>`}</div>
       <div class="card fwNo" style="margin-top:14px"><h3 class="mt0">📄 نص التقرير</h3><pre class="wtext" id="fwR" style="direction:rtl;text-align:right;font-family:var(--f);max-height:none">${esc(rep)}</pre></div>`;
+    TB && TB.card(D, $("#fwBook"));
     $("#fwF").onclick = () => file(id); $("#fwB").onclick = () => list(); $("#fwP").onclick = () => { V.querySelectorAll("details").forEach((d) => (d.open = true)); print(); };
     $("#fwC").onclick = () => navigator.clipboard.writeText(rep).then(() => notify("التقرير اتنسخ ✓", true)).catch(() => notify("✗ النسخ مشتغلش، حدّد النص وانسخه"));
     V.querySelectorAll("[data-fd]").forEach((b) => (b.onclick = () => one(id, +b.dataset.fd))); scrollTo(0, 0);
@@ -117,5 +120,5 @@ window.DDAdminFollow = (X) => {
     V.querySelectorAll("[data-ib]").forEach((b) => (b.onclick = () => openAs(`/api/me/books?to=/band${b.dataset.ib}/`)));
     V.querySelectorAll("[data-op]").forEach((b) => (b.onclick = () => openAs(b.dataset.op)));
   }
-  return { follow: list, books, studentFile: file };
+  return { follow: list, books, studentFile: file, tbook: () => TB.view() };
 };
