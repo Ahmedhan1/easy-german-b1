@@ -174,7 +174,7 @@ c.write(
   {"id": "7", "type": "order", "skill": "Satzbau", "title_de": "Sätze bauen", "instruction_de": "Bringen Sie die Wörter in die richtige Reihenfolge.", "instruction_en": "Put the words in order.", "items": [
    {"words": ["sehr viel", "Ich gehe", "essen.", "auswärts"], "answer": "Ich gehe sehr viel auswärts essen.", "alt": []},
    {"words": ["gerne", "experimentiere", "Ich", "mit Gemüse."], "answer": "Ich experimentiere gerne mit Gemüse.", "alt": []},
-   {"words": ["aufsteht.", "Beim Essen", "sollte", "keiner"], "answer": "Beim Essen sollte keiner aufstehen.", "alt": ["Beim Essen sollte keiner aufsteht."]},
+   {"words": ["aufstehen.", "Beim Essen", "sollte", "keiner"], "answer": "Beim Essen sollte keiner aufstehen.", "alt": []},
    {"words": ["so geduldig.", "Ich bin", "nicht"], "answer": "Ich bin nicht so geduldig.", "alt": []}]},
   {"id": "8", "type": "mc", "skill": "Wortschatz", "title_de": "Was bedeutet das?", "instruction_de": "Wählen Sie die richtige Bedeutung.", "instruction_en": "Choose the meaning.", "items": [
    {"q": "„Bisschen was in die Pfanne hauen.“ (ugs.)", "options": ["schnell etwas braten", "die Pfanne kaputt machen", "Pfannen kaufen"], "answer": 0, "explain": "hauen (ugs.) = schnell tun.", "t": t("Pfanne hauen")},
