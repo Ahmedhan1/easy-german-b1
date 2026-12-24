@@ -32,7 +32,10 @@ window.DDLearn = (ctx) => {
   const P = (() => { try { return JSON.parse(localStorage.getItem(LKEY) || "{}"); } catch { return {}; } })();
   const iso = (d) => new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10), today = () => iso(new Date());
   let pushT = null, dirty = false;
-  const flush = () => { if (!dirty) return Promise.resolve(); dirty = false; clearTimeout(pushT); pushT = null; api.drop && api.drop(); const bd = JSON.stringify({ data: P }); return fetch("/api/me/learn", { method: "POST", keepalive: new Blob([bd]).size < 50000, headers: { "Content-Type": "application/json" }, body: bd }).then((r) => { if (!r.ok) dirty = true; }).catch(() => { dirty = true; }); };
+  const flush = () => { if (!dirty) return Promise.resolve(); dirty = false; clearTimeout(pushT); pushT = null; api.drop && api.drop(); const bd = JSON.stringify({ data: P }); return fetch("/api/me/learn", { method: "POST", keepalive: new Blob([bd]).size < 50000, headers: { "Content-Type": "application/json" }, body: bd }).then((r) => { if (r.ok) FT = 0; else miss(r.status); }).catch(() => miss(0)); };
+  // not saved (no connection, a short fault): tried again by itself, later each time; the browser keeps it as well
+  let FT = 0; const miss = (st) => { dirty = true; if (st === 401 || st === 413 || pushT) return; FT = Math.min(6, FT + 1); pushT = setTimeout(flush, 10000 * FT); };
+  addEventListener("online", () => { if (dirty) flush(); });
   const push = () => { dirty = true; if (!pushT) pushT = setTimeout(flush, 20000); };   // one request for everything done in 20 s; leaving the page sends at once
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") flush(); }); addEventListener("pagehide", flush);
   const save = (sync = true) => { try { localStorage.setItem(LKEY, JSON.stringify(P)); } catch {} if (sync) push(); };

@@ -2226,6 +2226,8 @@ async function enrollUser(env, u, b) {
 async function readiness(env) {
   const DB = env.DB, q = async (sql, ...a) => ((await DB.prepare(sql).bind(...a).first()) || {}).n || 0, s = await getSettings(env), nowIso = now(), out = [];
   const trainers = await q("SELECT COUNT(*) n FROM users WHERE role = 'trainer' AND status = 'active'");
+  const er = (await DB.prepare("SELECT k, v, at FROM service_state WHERE k LIKE 'err:%' AND at > ?1 ORDER BY at DESC LIMIT 5").bind(new Date(Date.now() - 864e5).toISOString()).all().catch(() => ({ results: [] }))).results;
+  if (er.length) out.push({ level: "warn", text: `أعطال قصيرة في آخر 24 ساعة: ${er.map((/** @type {any} */ x) => x.k.slice(4) + " (" + String((JSON.parse(x.v) || {}).why || "").slice(0, 60) + ")").join("، ")}` });
   if (!trainers) out.push({ level: "bad", text: "لا يوجد ولا ترينر متسجل. باقات «Pro + Trainer» والسيشنز وتصحيح الترينر تعتمد عليه: أضف ترينر من «الترينرز» قبل أن تبيعها." });
   const noTrainer = await q("SELECT COUNT(*) n FROM users WHERE role = 'student' AND status = 'active' AND (trainer_id IS NULL OR trainer_id NOT IN (SELECT id FROM users WHERE role = 'trainer' AND status = 'active'))");
   if (noTrainer) out.push({ level: "warn", text: `${noTrainer} طالب مفعّل بدون ترينر. اختر لهم ترينر من «الطلاب».` });
@@ -5701,10 +5703,23 @@ export default {
     if (!env.SECRET || env.SECRET.length < 24) return json({ ok: false, error: "server not configured" }, 500);
     const bo = BOOKS_CORS.has(p) ? booksOrigin(req) : null;
     if (req.method === "OPTIONS") return bo ? new Response(null, { status: 204, headers: corsH(bo, { "Access-Control-Allow-Methods": "GET, POST", "Access-Control-Allow-Headers": "Content-Type", "Access-Control-Max-Age": "600" }) }) : new Response(null, { status: 403 });
-    if (bo) { const r = await api(req, env, ctx, p).catch(() => json({ ok: false, error: "bad request" }, 400)), h = new Headers(r.headers); for (const [k, v] of Object.entries(corsH(bo, {}))) h.set(k, v); return new Response(r.body, { status: r.status, headers: h }); }
+    if (bo) { const r = await api(req, env, ctx, p).catch((/** @type {any} */ e) => oops(req, env, ctx, p, e, dbFault(e) ? 503 : 400)), h = new Headers(r.headers); for (const [k, v] of Object.entries(corsH(bo, {}))) h.set(k, v); return new Response(r.body, { status: r.status, headers: h }); }
     if (Math.random() < 0.1) ctx.waitUntil(meter(env, "req", 10).catch(() => {}));
     if (Math.random() < 0.005) ctx.waitUntil(capacity(env).then((c) => checkAlarms(env, c)).catch(() => {}));
+    // a short fault of the database is tried once more where that is harmless (reading, saving the progress: it is joined, not added); it is
+    // counted, and the person reads what to do instead of «bad request»
+    const again = req.method === "GET" ? req : p === "/api/me/learn" ? req.clone() : null;
     try { return await api(req, env, ctx, p); }
-    catch (e) { return json({ ok: false, error: "bad request" }, 400); }
+    catch (e) { if (!dbFault(e)) return oops(req, env, ctx, p, e, 400);
+      if (again) { await new Promise((r) => setTimeout(r, 200)); try { return await api(/** @type {any} */ (again), env, ctx, p); } catch (e2) { return oops(req, env, ctx, p, e2, 503); } }
+      return oops(req, env, ctx, p, e, 503); }
   },
 };
+/** @param {any} e */
+const dbFault = (e) => /D1_|SQLITE|database|network connection lost|storage|timed? ?out|overloaded|reset/i.test(String((e && e.message) || e));
+/** @param {any} req @param {Env} env @param {any} ctx @param {string} p @param {any} e @param {number} st */
+function oops(req, env, ctx, p, e, st) {
+  const why = String((e && e.message) || e).slice(0, 200); console.error("api", p, why);
+  if (!(e instanceof SyntaxError)) ctx.waitUntil(env.DB.prepare("INSERT INTO service_state (k, v, at) VALUES (?1,?2,?3) ON CONFLICT(k) DO UPDATE SET v = excluded.v, at = excluded.at").bind("err:" + p.slice(0, 60), JSON.stringify({ why, m: req.method, st }), now()).run().catch(() => {}));   // the last fault of every address, for the admin
+  return json({ ok: false, error: "حدث خطأ مؤقت. حاول مرة أخرى بعد لحظات. · Please try again in a moment." }, st);
+}
