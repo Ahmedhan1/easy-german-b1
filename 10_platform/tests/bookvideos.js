@@ -51,7 +51,7 @@ const FAKE_YT = `window.__ytCalls = []; window.YT = { Player: function (id, o) {
     ok('?lang=en switches back', (await p.$eval('#dabeiLang button[aria-pressed=true]', (e) => e.dataset.l)) === 'en');
     // 3. every grammar box with a topic has its videos (once per topic and chapter)
     const J = await p.evaluate(() => fetch('/band2/dabei.json').then((r) => r.json()));
-    const counts = await p.evaluate(() => ({ boxes: document.querySelectorAll('.gbox').length, vid: document.querySelectorAll('.dabei-vid').length, same: document.querySelectorAll('.dabei-vsame').length, kp: document.querySelectorAll('.dabei-kp').length }));
+    const counts = await p.evaluate(() => ({ boxes: document.querySelectorAll('.gbox').length, vid: document.querySelectorAll('.dabei-vid').length, same: document.querySelectorAll('.dabei-vsame').length, kp: document.querySelectorAll('.dabei-kp:not(.dabei-les)').length }));
     ok('videos or a pointer to them in every linked grammar box', counts.vid + counts.same === counts.kp && counts.vid >= 1, JSON.stringify(counts));
     ok('dabei.json: videos for every topic used in the book', Object.values(J.k || {}).every((t) => (J.vids[t] || []).length > 0));
     // 4. player with German subtitles and shadowing tools

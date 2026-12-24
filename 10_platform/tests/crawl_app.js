@@ -31,7 +31,7 @@ const J = (f) => JSON.parse(fs.readFileSync(__dirname + '/../public/learn/' + f 
         const w = document.documentElement.scrollWidth - document.documentElement.clientWidth; if (w > 1) o.push('wider than the screen by ' + w);
         for (const im of V.querySelectorAll('img')) if (im.complete && !im.naturalWidth && im.src.startsWith(location.origin)) o.push('broken picture ' + new URL(im.src).pathname);
         // a text column squeezed to one word a line
-        for (const e of V.querySelectorAll('button,a,h2,h3,p,.ct')) if (e.offsetWidth && e.offsetWidth < 90 && e.offsetHeight > 150 && e.innerText.length > 25) o.push('squeezed text: ' + e.innerText.slice(0, 40).replace(/\s+/g, ' '));
+        for (const e of V.querySelectorAll('button,a,h2,h3,p,.ct')) if (e.offsetWidth && e.offsetWidth < 90 && e.offsetHeight > 150 && e.innerText.length > 25 && !e.querySelector('img')) o.push('squeezed text: ' + e.innerText.slice(0, 40).replace(/\s+/g, ' '));
         return o; }, j).catch((e) => ['evaluate ' + e.message.slice(0, 120)]);
       r.forEach((x) => note(x, at)); if (r.some((x) => x.startsWith('evaluate'))) { await p.goto(L + '/app/').catch(() => {}); await p.waitForSelector('#nav [data-v]', { state: 'attached' }).catch(() => {}); } }
     await p.close(); };

@@ -137,7 +137,7 @@ const beatAt = (st) => EP.beats[st.ep.s01e01.i];
   const after = (await A2('/api/me/arcade/life?day=' + day)).j.state;
   ok('save/resume: new sign-in, same beat, same life', after && after.ep.s01e01.i === before.ep.s01e01.i && JSON.stringify(after.ep.s01e01.seen) === JSON.stringify(before.ep.s01e01.seen) && after.money === before.money);
   // money gate: a choice you cannot afford is refused (set the money low on purpose)
-  const pid = sql("SELECT id FROM users WHERE role = 'preview' LIMIT 1")[0].id;
+  const pid = sql("SELECT s.user_id AS id FROM life_state s JOIN users u ON u.id = s.user_id WHERE u.role = 'preview' ORDER BY s.updated DESC LIMIT 1")[0].id;
   for (const s of ['keys', 'door']) await act('inspect', s, { at: 'explore' });
   h = await life(); while (!['decide', 'talk'].includes(beatAt(h.state).kind) || beatAt(h.state).id !== 'decide') {
     const b = beatAt(h.state); if (b.kind === 'talk') await act('say', b.opts.find((o) => !o.keep).id, { at: b.id }); else await act('next', '', { at: b.id }); h = await life(); }

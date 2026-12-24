@@ -22,7 +22,7 @@ assert(['127.0.0.1', 'localhost'].includes(new URL(base).hostname));
     const uid = sql(`SELECT id FROM users WHERE email = '${email}'`)[0].id;
     await p.goto(base + '/app/');
     await openTab(p, 'learn');
-    await p.locator('#cw1 .crow').first().click();
+    await p.locator('#cw1 .crow:not(.bkw)').first().click();
     const ctrl = p.locator('[data-qcheck]');
     await ctrl.waitFor();
     const counts = () => sql(`SELECT COUNT(*) AS n FROM course_tries WHERE user_id = ${uid}`)[0].n;

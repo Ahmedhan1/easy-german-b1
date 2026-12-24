@@ -16,19 +16,19 @@ const hit = (l, p) => l.some((x) => (x.endsWith('*') ? p.startsWith(x.slice(0, -
   await p.addInitScript(() => { try { localStorage.setItem('dd_lang', 'ar'); localStorage.setItem('dd_test_skip', String(Date.now())); } catch (x) {} });
   let seen = []; p.on('request', (r) => { const u = new URL(r.url()); if (u.origin === L && hit(R.include, u.pathname) && !hit(R.exclude, u.pathname)) seen.push(r.method() + ' ' + u.pathname); });
   const go = (...x) => p.evaluate((x) => { const e = document.createElement('button'); e.dataset.lgo = JSON.stringify(x); document.body.append(e); e.click(); e.remove(); }, x);
-  await p.goto(L + '/app/'); await p.waitForSelector('#nav button'); await p.waitForTimeout(1500);
-  seen = []; await p.goto(L + '/app/'); await p.waitForSelector('#nav button'); await p.waitForTimeout(1500);
+  await p.goto(L + '/app/'); await p.waitForSelector('#nav button[data-v]', { state: 'attached' }); await p.waitForTimeout(1500);
+  seen = []; await p.goto(L + '/app/'); await p.waitForSelector('#nav button[data-v]', { state: 'attached' }); await p.waitForTimeout(1500);
   console.log('second visit:', seen.join(', ')); ok('opening the dashboard again: at most 3 server requests', seen.length <= 3, seen.length);
   const me = await p.evaluate(() => localStorage.getItem('dd_me') || ''); ok('last account data kept without e-mail, phone, birth data', me && !me.includes(email) && !me.includes('01081') && !me.includes('1997-01-01'), me.slice(0, 200));
   let on = true; const dead = (r) => (on ? r.fulfill({ status: 404, contentType: 'text/html', body: '<h1>404</h1>' }) : r.fallback());
   await p.route('**/api/**', dead); await p.route('**/learn/pack/**', dead);
-  await p.goto(L + '/app/'); await p.waitForSelector('#nav button', { timeout: 10000 }).catch(() => {});
+  await p.goto(L + '/app/'); await p.waitForSelector('#nav button[data-v]', { state: 'attached', timeout: 10000 }).catch(() => {});
   ok('server down: the dashboard opens with a clear note', await p.locator('#downB').count() === 1 && await p.locator('#nav button').count() > 3, p.url());
   for (const s of ['gram', 'read', 'hear']) { await go(s, 'A1'); await p.waitForTimeout(1500); const n = await p.locator('#view [data-lgo]').count(); ok('server down: lessons listed in ' + s, n > 5, n + ' ' + (await p.locator('#view').innerText()).slice(0, 150)); }
   await p.locator('#view [data-lgo]').nth(2).click(); await p.waitForTimeout(1000); ok('server down: a lesson opens', (await p.locator('#view').innerText()).length > 300);
   await p.screenshot({ path: (process.env.SHOTS || '/tmp') + '/outage.png' });
   await p.evaluate(() => { const k = 'dd_learn_u' + JSON.parse(localStorage.getItem('dd_me')).me.user.id, P = JSON.parse(localStorage.getItem(k) || '{}'); (P.read = P.read || {})['outage-test'] = 77; localStorage.setItem(k, JSON.stringify(P)); });
-  on = false; await p.goto(L + '/app/'); await p.waitForSelector('#nav button'); await p.waitForTimeout(1000); ok('server back: the note is gone', await p.locator('#downB').count() === 0);
+  on = false; await p.goto(L + '/app/'); await p.waitForSelector('#nav button[data-v]', { state: 'attached' }); await p.waitForTimeout(1000); ok('server back: the note is gone', await p.locator('#downB').count() === 0);
   await p.evaluate(() => dispatchEvent(new Event('pagehide'))); await p.waitForTimeout(800);
   const d = F.sql(`SELECT data FROM learn_progress WHERE user_id = ${uid}`)[0]; ok('server back: progress made meanwhile is sent', d && JSON.parse(d.data).read?.['outage-test'] === 77, d && d.data.slice(0, 200));
   await p.evaluate(() => fetch('/api/auth/logout', { method: 'POST' })); await p.goto(L + '/app/'); await p.waitForURL('**/account/**', { timeout: 8000 }).catch(() => {}); ok('signed out: account page, kept data removed', /account/.test(p.url()) && !(await p.evaluate(() => localStorage.getItem('dd_me'))));

@@ -29,7 +29,7 @@ let pass = 0, fail = 0; const ok = (n, c, x = '') => { c ? pass++ : fail++; cons
     const r2 = await aapi('shop/order', { id, action: 'approve', levels: ['B1'], months: 3, sessions: 12 });
     ok('second confirmation of the same order changes nothing', r2.ok && r2.already && sql(`SELECT COUNT(*) n FROM enrollments WHERE user_id = ${uid}`)[0].n === 1);
     const ov = await aapi('overview');
-    ok('overview names the books-site failure', (ov.ready || []).some((x) => /ما اتفتحتش على موقع الكتب/.test(x.text)));
+    ok('overview names the books-site failure', (ov.ready || []).some((x) => /لم تُفتح على موقع الكتب/.test(x.text)));
     await ap.click('button[data-v=students]'); await ap.waitForSelector(`[data-resync="${uid}"]`, { state: 'attached', timeout: 15000 });
     ok('student row shows the retry button', true);
     const rf = await aapi('students', { id: uid, action: 'resync_books' });
