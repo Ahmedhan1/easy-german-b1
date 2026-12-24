@@ -3164,6 +3164,7 @@ async function studentApi(req, env, p, ctx) {
 
   const u = await userSession(env, req);
   if (!u && p === "/api/me/books") return new Response(null, { status: 302, headers: { Location: "/account/?next=/api/me/books", "Cache-Control": "no-store" } });
+  if (!u && p === "/api/me/bookday" && Mth === "GET") return json({ ok: false });   // the books ask on every page; a reader without an account is no error
   if (!u) return json({ ok: false, error: "login" }, 401);
   const DB0 = DB; if (u._view) { DB = readOnlyDB(DB); env = Object.assign(Object.create(env), { DB }); }
   if (!u.last_seen || Date.parse(u.last_seen) < Date.now() - 36e5) await DB.prepare("UPDATE users SET last_seen = ?2 WHERE id = ?1").bind(u.id, now()).run();

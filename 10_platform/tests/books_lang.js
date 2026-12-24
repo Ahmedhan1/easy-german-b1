@@ -33,10 +33,10 @@ const J = { 'content-type': 'application/json' };
       const c = await b.newContext({ locale: lg === 'en' ? 'ar-EG' : 'en-US', viewport: { width: 390, height: 844 } }), p = await c.newPage();
       p.on('pageerror', (e) => e.message === 'gis is not defined' || errs.push(lg + ': ' + e.message));
       await p.goto(L + '/account/'); await p.evaluate(async ([l, pw]) => { await fetch('/api/auth/login', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ login: l, password: pw }) }); }, [S.email, S.password]);
-      await p.goto(L + '/?lang=' + lg); await p.goto(L + '/app/');   // chosen on the home page, then the app without ?lang
+      await p.goto(L + '/?lang=' + lg); await p.goto(L + '/app/#mybooks');   // chosen on the home page, then the app without ?lang
       ok(`[${lg}] the app is in the chosen language`, (await p.evaluate(() => document.documentElement.lang)) === lg);
       const link = await p.waitForSelector('#view a[href*="/api/me/books"]', { timeout: 20000 }).catch(() => null);
-      ok(`[${lg}] the dashboard has a link to the books`, !!link);
+      ok(`[${lg}] «My books» has a link to the books`, !!link);
       if (!link) { await c.close(); continue; }
       let sent = ''; p.on('request', (q) => { if (q.url().includes('/api/me/books')) sent = q.url(); });
       await Promise.all([p.waitForURL((u) => u.href.startsWith(BK), { timeout: 30000 }).catch(() => {}), link.click()]);

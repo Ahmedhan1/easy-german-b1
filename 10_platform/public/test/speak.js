@@ -26,7 +26,7 @@ window.DSpeak = (() => {
   let have = null;
   let q0 = null; const load = () => q0 || (q0 = fetch(base.replace(/voice\/$/, "learn/voice.json")).then((r) => (r.ok ? r.json() : [])).then((a) => { have = new Set(a); }).catch(() => { have = new Set(); }));
   // the list (90 KB) never holds up the page itself: it comes after the page is there, or at once when a voice is asked for
-  if (document.readyState === "complete") load(); else addEventListener("load", () => setTimeout(load, 700), { once: true });
+  if (!document.readyState || document.readyState === "complete") load(); else window.addEventListener("load", () => setTimeout(load, 700), { once: true });
   const has = (t, who = "N") => (have || load(), !!have) && have.has(key(VO[who] || "h", t));
   // browser voice (fallback)
   const tts = "speechSynthesis" in window;

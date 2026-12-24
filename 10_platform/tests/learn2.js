@@ -73,7 +73,7 @@ const LV = ['A1', 'A2', 'B1', 'B2'];
     // a homework unit is handed in by recording (tests/hw_in_lesson.js): no button that only marks it on the device
     ok(lg + ': speaking unit: done button, or the homework box', dn ? /✓/.test(await p.$eval('#spDn', (e) => e.textContent)) : !!(await p.$('#spHw.hwin')));
     ok(lg + ': speaking page fits the screen', (await over()) <= 1);
-    await p.evaluate(() => { const b = document.createElement('button'); b.dataset.lgo = JSON.stringify(['speak', 'B1', 's-b1-bild-pflege']); document.body.appendChild(b); b.click(); }); await p.waitForSelector('#spMp');
+    await p.evaluate(() => { const b = document.createElement('button'); b.dataset.lgo = JSON.stringify(['speak', 'B1', 's-b1-bild-pflege']); document.body.appendChild(b); b.click(); }); await p.waitForFunction(() => (history.state || {}).id === 's-b1-bild-pflege'); await p.waitForSelector('#spMp');
     ok(lg + ': picture description shows the licensed photo', await p.waitForFunction(() => { const e = document.querySelector('.wt img'); return e && e.complete && e.naturalWidth > 0; }, null, { timeout: 8000 }).then(() => true, () => false));
     // writing: practice note and vocabulary
     await p.evaluate(() => { const b = document.createElement('button'); b.dataset.lgo = JSON.stringify(['write', 'B2', 'b2-w6']); document.body.appendChild(b); b.click(); }); await p.waitForSelector('#wtx');

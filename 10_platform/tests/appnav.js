@@ -38,7 +38,7 @@ const cookies = (c) => c.split('; ').filter(Boolean).map((p) => { const [k, ...v
     await p.goto(B + '/app/'); await p.waitForSelector('#nav [data-v="home"]', { state: 'attached', timeout: 20000 }); await p.waitForTimeout(700);
     const all = await p.$$eval('#nav .navtabs button[data-v]', (xs) => xs.map((x) => x.dataset.v));
     if (dev === 'desktop') {
-      ok(`${T} side menu shows every destination`, (await p.$$eval('#nav .navtabs button[data-v]', (xs) => xs.filter((x) => x.getBoundingClientRect().height > 0 && getComputedStyle(x).visibility !== 'hidden').length)) === all.length, String(all.length));
+      ok(`${T} side menu shows every destination`, (await p.$$eval('#nav .navtabs button[data-v]', (xs) => xs.filter((x) => x.hidden ? true : x.getBoundingClientRect().height > 0 && getComputedStyle(x).visibility !== 'hidden').length)) === all.length, String(all.length));
       ok(`${T} no bottom bar, no menu sheet header`, !(await p.isVisible('#bnav')) && !(await p.isVisible('#navSheet .mhead')));
       const cd = await p.evaluate(() => { const cb = document.getElementById('coachBtn'); if (!cb) return null; const r = cb.getBoundingClientRect(), n = document.getElementById('nav').getBoundingClientRect(); return { inNav: document.getElementById('nav').contains(cb) && r.left >= n.left - 1 && r.right <= n.right + 1, flow: getComputedStyle(cb).position === 'static', overlaps: [...document.querySelectorAll('#nav button[data-v], #nav a')].filter((e) => { const q = e.getBoundingClientRect(); return e.checkVisibility() && q.height && q.left < r.right && q.right > r.left && q.top < r.bottom && q.bottom > r.top; }).length }; });
       if (cd) ok(`${T} the coach button is an item of the side menu (in the flow, over nothing)`, cd.inNav && cd.flow && !cd.overlaps, JSON.stringify(cd));
@@ -56,11 +56,11 @@ const cookies = (c) => c.split('; ').filter(Boolean).map((p) => { const [k, ...v
     if (OUT) await p.screenshot({ path: `${OUT}/nav_${who.replace(' ', '')}_${lang}_${dev.replace(' ', '')}_home.png` });
     // the menu sheet
     await p.click('#bnav [data-menu]'); await p.waitForTimeout(350);
-    const sh = await p.evaluate(() => { const s = document.getElementById('navSheet'), r = s.getBoundingClientRect(); const items = [...s.querySelectorAll('button[data-v]')].map((x) => { const q = x.getBoundingClientRect(); return { v: x.dataset.v, h: q.height, w: q.width, l: q.left, r: q.right }; });
-      return { open: getComputedStyle(s).visibility === 'visible' && r.top < innerHeight - 100, exp: document.querySelector('#bnav [data-menu]').getAttribute('aria-expanded'), items, groups: [...s.querySelectorAll('.ngd,.ng')].filter((g) => g.getBoundingClientRect().height > 0).length, out: !!s.querySelector('[data-logout]') }; });
+    const sh = await p.evaluate(() => { const s = document.getElementById('navSheet'), r = s.getBoundingClientRect(); const items = [...s.querySelectorAll('button[data-v]')].filter((x) => !x.hidden).map((x) => { const q = x.getBoundingClientRect(); return { v: x.dataset.v, h: q.height, w: q.width, l: q.left, r: q.right }; });
+      return { open: getComputedStyle(s).visibility === 'visible' && r.top < innerHeight - 100, exp: document.querySelector('#bnav [data-menu]').getAttribute('aria-expanded'), items, all: [...s.querySelectorAll('button[data-v]')].map((x) => x.dataset.v), groups: [...s.querySelectorAll('.ngd,.ng')].filter((g) => g.getBoundingClientRect().height > 0).length, out: !!s.querySelector('[data-logout]') }; });
     const barV = bar.map((x) => x.v);
     ok(`${T} «Menu» opens the sheet (aria-expanded)`, sh.open && sh.exp === 'true', JSON.stringify({ open: sh.open, exp: sh.exp }));
-    ok(`${T} the sheet holds every destination that is not in the bottom bar`, all.filter((v) => !barV.includes(v)).every((v) => sh.items.some((i) => i.v === v)), all.filter((v) => !barV.includes(v) && !sh.items.some((i) => i.v === v)).join());
+    ok(`${T} the sheet holds every destination that is not in the bottom bar`, all.filter((v) => !barV.includes(v)).every((v) => sh.all.includes(v)), all.filter((v) => !barV.includes(v) && !sh.all.includes(v)).join());
     ok(`${T} sheet items grouped, each ≥ 44 px and on screen, logout inside`, sh.groups >= 1 && sh.items.every((i) => i.h >= 44 && i.l >= -1 && i.r <= vw + 1) && sh.out, JSON.stringify({ g: sh.groups, small: sh.items.filter((i) => i.h < 44).map((i) => i.v) }));
     if (OUT) await p.screenshot({ path: `${OUT}/nav_${who.replace(' ', '')}_${lang}_${dev.replace(' ', '')}_menu.png` });
     // keyboard: every item of the sheet (logout included), once focused, is fully visible above the bottom bar

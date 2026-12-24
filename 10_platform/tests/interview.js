@@ -49,9 +49,7 @@ const cookies = (c) => c.split('; ').filter(Boolean).map((p) => { const [k, ...v
     // the tab: locked for a1, open for pro
     const c1 = await b.newContext({ ...devices['Pixel 7'] }); await c1.addCookies(cookies(P1.c)); await c1.addInitScript(() => { try { localStorage.setItem('dd_lang', 'en'); localStorage.setItem('dd_welcome_seen', '1'); } catch {} });
     const p1 = await c1.newPage(); await p1.goto(L + '/app/#interview'); await appReady(p1);
-    ok('package a1: interview tab shows a lock', await p1.$eval('#nav [data-v="interview"]', (x) => x.classList.contains('lk')));
-    await openTab(p1, 'interview'); await p1.waitForTimeout(600);
-    ok('package a1: the page offers the packages instead', !!(await p1.$('[data-seclock="interview"]')));
+    ok('package a1: a section outside the package is not in the daily menu', !(await p1.$('#nav [data-v="interview"]')) && !(await p1.$('#nav .lk')));
     await c1.close();
     // package pro: the whole interview on a phone
     const c2 = await b.newContext({ ...devices['Pixel 7'] }); await c2.addCookies(cookies(P2.c));
