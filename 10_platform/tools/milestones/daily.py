@@ -11,14 +11,15 @@ sys.path.insert(0, str(Path(__file__).parent))
 import plans as P
 from plans import COURSE, GOAL, IDX, TOC, KIDS, HIRE, OFF, LV, L as LEARN, J
 ROOT = Path(__file__).resolve().parents[2]
+CB = json.loads((Path(__file__).parent / "coursebooks.json").read_text(encoding="utf-8"))
 VOLS = ["a1-60-0", "a2-90-0", "b1-90-0", "b2-90-0", "c1-90-0", "a1-60-8", "a1-90-12", "a2-90-12", "b1-90-12", "b2-90-12", "a2-75-10", "b1-75-10", "b2-75-10", "c1-75-10",
         "a1-90-10p", "a2-90-10p", "b1-90-10p", "b2-90-10p", "c1-90-10p", "exam-b1", "exam-b2", "career", "club-a1", "club-a2", "club-b1", "club-b2", "club-c1", "kids", "kids-pro"]
 # package (+ level) → volume; the same table is in _worker.js (dailyVol)
 SECN = {"words": ("كلمات", "Words", "Wörter"), "gram": ("قواعد", "Grammar", "Grammatik"), "voc": ("مفردات", "Vocabulary", "Wortschatz"), "read": ("قراءة", "Reading", "Lesen"), "hear": ("استماع", "Listening", "Hören"), "fun": ("فيديو", "Video", "Video"), "dict": ("إملاء", "Dictation", "Diktat"),
         "speak": ("محادثة", "Speaking", "Sprechen"), "write": ("كتابة", "Writing", "Schreiben"), "test": ("اختبار دوري", "Progress test", "Zwischentest"), "mock": ("امتحان تجريبي", "Mock exam", "Probeprüfung"), "exam": ("امتحان المستوى", "Level exam", "Niveauprüfung"),
-        "book": ("الكتاب التفاعلي", "Interactive book", "Interaktives Buch"), "fix": ("تصحيحات مدرّبك", "Your corrections", "Deine Korrekturen"), "rep": ("مراجعة", "Revision", "Wiederholung"), "mis": ("تحدّي اليوم", "Today's challenge", "Aufgabe des Tages"), "mag": ("مقال اليوم", "Today's article", "Artikel des Tages"),
+        "book": ("الكتاب التفاعلي", "Interactive book", "Interaktives Buch"), "kb": ("كتاب الدورة", "Course book", "Kursbuch"), "fix": ("تصحيحات مدرّبك", "Your corrections", "Deine Korrekturen"), "rep": ("مراجعة", "Revision", "Wiederholung"), "mis": ("تحدّي اليوم", "Today's challenge", "Aufgabe des Tages"), "mag": ("مقال اليوم", "Today's article", "Artikel des Tages"),
         "hw": ("الواجب", "Homework", "Hausaufgabe"), "sess": ("حصة مباشرة", "Live session", "Live-Termin"), "beruf": ("ألماني للعمل", "German for work", "Deutsch im Beruf"), "interview": ("مقابلة", "Interview", "Gespräch"), "hire": ("مسار العمل", "Career track", "Berufsweg"), "kids": ("مع لينا وعمر", "With Lina and Omar", "Mit Lina und Omar"), "fam": ("مهمة العائلة", "Family task", "Familienaufgabe"), "cert": ("شهادتك", "Your certificate", "Dein Zertifikat")}
-MINS = {"words": 10, "gram": 20, "voc": 10, "read": 20, "hear": 15, "fun": 10, "dict": 10, "speak": 25, "write": 30, "test": 25, "mock": 90, "exam": 90, "book": 45, "fix": 10, "rep": 20, "mis": 15, "mag": 10, "hw": 20, "sess": 45, "beruf": 20, "interview": 25, "hire": 30, "kids": 15, "fam": 10, "cert": 5}
+MINS = {"words": 10, "gram": 20, "voc": 10, "read": 20, "hear": 15, "fun": 10, "dict": 10, "speak": 25, "write": 30, "test": 25, "mock": 90, "exam": 90, "book": 45, "kb": 35, "fix": 10, "rep": 20, "mis": 15, "mag": 10, "hw": 20, "sess": 45, "beruf": 20, "interview": 25, "hire": 30, "kids": 15, "fam": 10, "cert": 5}
 # the right way to do each kind of task: three ways, used in turn
 HOW = {
  "words": [("اقرأ الكلمة الألمانية بصوت عالٍ أولًا، ثم اقلب البطاقة وتأكد.", "Say the German word out loud first, then flip the card to check.", "Sprich das deutsche Wort zuerst laut, dann dreh die Karte um."),
@@ -46,6 +47,9 @@ HOW = {
  "test": [("في مكان هادئ، مرة واحدة وبدون مساعدة. اكتب درجتك هنا وقارنها بالسابقة.", "In a quiet place, once and without help. Note your score and compare it with the last one.", "In Ruhe, einmal und ohne Hilfe. Ergebnis notieren und mit dem letzten vergleichen.")],
  "mock": [("اضبط الوقت مثل الامتحان الحقيقي: لا هاتف ولا قاموس.", "Time it like the real exam: no phone, no dictionary.", "Mit Zeit wie in der echten Prüfung: kein Handy, kein Wörterbuch.")],
  "exam": [("ادخل بعد نوم جيد. اقرأ كل سؤال مرتين، ولا تترك إجابة فارغة.", "Start well rested. Read each question twice and leave nothing blank.", "Ausgeschlafen starten. Jede Frage zweimal lesen, nichts leer lassen.")],
+ "kb": [("افتح الصفحات، حل التمارين في الكتاب نفسه، واضغط «تم» تحت كل صفحة. إجاباتك تُحفظ ويراها مدرّبك.", "Open the pages, do the exercises right in the book and tick each page. Your answers are saved and your trainer sees them.", "Öffne die Seiten, löse die Übungen direkt im Buch und hake jede Seite ab. Deine Antworten sind gespeichert, dein Trainer sieht sie."),
+        ("ابدأ بالصفحات التي شرحها مدرّبك، ثم أكمل الباقي وحدك.", "Start with the pages your trainer explained, then do the rest on your own.", "Beginne mit den Seiten, die ihr besprochen habt, und mach den Rest allein."),
+        ("اكتب بجانب كل تمرين صعب علامة، واسأل عنه في الحصة.", "Mark every exercise that was hard and ask about it in your session.", "Markiere jede schwere Übung und frag im Termin danach.")],
  "book": [("شاهد فيديو الفصل، اقرأ النص مع الصوت، ثم حل التمارين بالترتيب.", "Watch the chapter's video, read the text with the audio, then do the exercises in order.", "Video des Kapitels ansehen, Text mit Ton lesen, dann die Übungen der Reihe nach."),
           ("اضغط على أي كلمة جديدة لتحفظها في بطاقاتك.", "Tap any new word to save it to your cards.", "Tippe neue Wörter an, um sie in deinen Karten zu speichern.")],
  "fix": [("افتح كل تصحيح: اقرأ الغلط والصح، اسمع مدرّبك، وقل الجملة الصحيحة ثلاث مرات.", "Open each correction: compare wrong and right, listen, and say the correct sentence three times.", "Jede Korrektur öffnen: falsch und richtig vergleichen, anhören, den richtigen Satz dreimal sagen.")],
@@ -146,6 +150,28 @@ def pages(vol, lang):
         return o[:3]
     def add(kind, w, title, goal, tasks, img=None, **kw):
         d = {"n": len(out) + 1, "w": w, "kind": kind, "title": title, "goal": goal, "tasks": [x for x in tasks if x], "img": img or "assets/photo/home.webp"}; d.update({k: v for k, v in kw.items() if v}); d["min"] = sum(x["m"] for x in d["tasks"] if not x.get("o")); out.append(d); return d
+    def kbt(b, us, opt=0, mins=None, pg=None):
+        """one step in a publisher's course book: us = its chapters, pg = only these pages. kb = [band, first page, last page] ticks the step by itself"""
+        p0, p1 = pg or (us[0][3], us[-1][4]); ch = f"Kapitel {us[0][1]}" + (f"–{us[-1][1]}" if len(us) > 1 else f": {us[0][2]}") if us[0][1] and not us[0][2].startswith(("Modelltest", "Simulation")) else us[0][2]
+        return dict(tk("kb", f"{b[1]} · {ch}", url=f"{P.BK}/band{b[0]}/#u={us[0][0]}&p={p0}", sub=(T(f"صفحات {p0}–{p1} في الكتاب التفاعلي", f"pages {p0}–{p1} in the interactive reader", f"Seite {p0}–{p1} im interaktiven Buch")), mins=mins, opt=opt), kb=[b[0], p0, p1])
+    def kbput(w, steps):
+        """the steps of one week go to its lightest days without a chapter of our own book, the speaking and the writing day first"""
+        days = []
+        for st in steps:
+            c = [d for d in out if d["w"] == w and d["kind"] == "study" and d not in days and not any(x["k"] in ("kb", "book") for x in d["tasks"])] or [d for d in out if d["w"] == w and d["kind"] == "study" and d not in days and not any(x["k"] == "kb" for x in d["tasks"])]
+            if c: days.append(min(c, key=lambda d: (not any(x["k"] in ("speak", "write") for x in d["tasks"]), d["min"])))
+        for d, st in zip(sorted(days, key=lambda d: d["n"]), steps):
+            j = next((i for i, x in enumerate(d["tasks"]) if x["k"] == "sess"), len(d["tasks"])); d["tasks"].insert(j, st); d["min"] = sum(x["m"] for x in d["tasks"] if not x.get("o"))
+    def kbweeks(lv, N):
+        c = CB.get(lv)
+        if not c: return
+        for w in range(1, N + 1):
+            a, z = (w - 1) * 12 // N, w * 12 // N
+            if len(c["b"]) > 1: kbput(w, [kbt(b, b[2][a:z], mins=35 if z - a < 2 else 50) for b in c["b"]])
+            else: b = c["b"][0]; u = b[2][a]; h = (u[3] + u[4]) // 2; kbput(w, [kbt(b, [u], mins=40, pg=(u[3], h)), kbt(b, [u], mins=40, pg=(h + 1, u[4]))])
+        st = kbt(c["x"], [c["x"][2]], mins=60); rep = next((d for d in out if d["kind"] == "final" and not any(x["k"] in ("mock", "exam") for x in d["tasks"]) and any(x["k"] in ("fix", "rep") for x in d["tasks"])), None)
+        if rep: rep["tasks"].append(st); rep["min"] += 60
+        else: kbput(N, [st])
     def pic(lv, its):
         for i in sorted(its, key=lambda i: {"speak": 0, "write": 1, "read": 2}.get(i["k"], 9)):
             x = IDX.get(("read" if i["k"] in ("voc", "dict") else i["k"], lv, i["id"]), {})
@@ -230,7 +256,7 @@ def pages(vol, lang):
              "c": lambda: add("final", w, T("احتفل، ثم الخطوة التالية", "Celebrate, then the next step", "Feiern – und weiter"), T("شهادتك معك، والطريق مفتوح.", "The certificate is yours and the road is open.", "Das Zertifikat ist da, der Weg ist frei."), [tk("cert", T("حمّل شهادتك وشاركها", "Download and share your certificate", "Zertifikat herunterladen und teilen"), ["certs"], hw=""), tk("rep", T(f"افتح أول درس في {nx}", f"Open the first {nx} lesson", f"Die erste {nx}-Lektion öffnen") if nx else T("اقرأ مقالًا كل يوم حتى تحافظ على مستواك", "Read one article a day to keep your level", "Lies jeden Tag einen Artikel, damit dein Niveau bleibt"), ["learn", nx] if nx else ["mag"], hw=T("قل لنفسك أمام المرآة ثلاث جمل عن رحلتك حتى اليوم.", "Tell yourself three sentences about your journey so far.", "Sag dir drei Sätze über deinen Weg bis heute."), mins=20)], out=[T(f"أنهيت {lv} بالكامل. مبروك!", f"I have completed {lv}. Congratulations!", f"{lv} ist geschafft. Herzlichen Glückwunsch!")])}
         for k in {2: "mx", 3: "mxc", 4: "mfxc", 6: "gsmfxc"}[fin]: F[k]()
         if fin == 2: F_last = out[-1]; F_last["tasks"].append(tk("cert", T("حمّل شهادتك", "Download your certificate", "Zertifikat herunterladen"), ["certs"], hw="", opt=1))
-        assert len(out) == D, (vol, len(out), D); return out
+        kbweeks(lv, N); assert len(out) == D, (vol, len(out), D); return out
 
     # ---------- exam training: eight weeks, each with one part of the exam in focus
     if vol.startswith("exam-"):
@@ -255,6 +281,9 @@ def pages(vol, lang):
         add("final", 8, T("كتابة وكلام بالوقت", "Writing and speaking, timed", "Schreiben und Sprechen auf Zeit"), T("أنهي الجزأين في وقتهما.", "Finish both parts in time.", "Beide Teile in der Zeit schaffen."), [item(lv, nxt("write")), item(lv, nxt("speak"))], out=[T("سلّمت الاثنين قبل انتهاء الوقت.", "Both handed in before time was up.", "Beides rechtzeitig abgegeben.")])
         add("final", 8, T("الأوراق والهدوء", "Papers and calm", "Unterlagen und Ruhe"), T("كل شيء جاهز للغد.", "Everything is ready for tomorrow.", "Alles ist bereit für morgen."), [tk("rep", T("اقرأ نصائح كل جزء مرة أخيرة", "Read the tips once more", "Die Tipps noch einmal lesen"), ["prep", lv], hw=T("جهّز بطاقة الهوية وقلمين والعنوان، ونم مبكرًا.", "Get your ID, two pens and the address ready, and sleep early.", "Ausweis, zwei Stifte und Adresse bereitlegen, früh schlafen."))], out=[T("حقيبتي جاهزة وأعرف الطريق.", "My bag is packed and I know the way.", "Die Tasche ist gepackt und ich kenne den Weg.")])
         add("final", 8, T("يوم الامتحان", "Exam day", "Prüfungstag"), T("أتنفس، أقرأ كل سؤال مرتين، وأجيب عن كل شيء.", "Breathe, read each question twice, answer everything.", "Durchatmen, jede Frage zweimal lesen, alles beantworten."), [tk("mis", T("بعد الامتحان اكتب لنا كيف كان", "Tell us how it went afterwards", "Schreib uns danach, wie es war"), ["msgs"], hw="", mins=5)], out=[T("فعلتها!", "I did it!", "Geschafft!")])
+        if lv in CB["tests"]:
+            b = CB["tests"][lv]
+            for w, u in enumerate(b[2], 1): kbput(w, [kbt(b, [u], mins=60)])
         assert len(out) == 60, len(out); return out
 
     # ---------- speaking club: four topics in thirty days

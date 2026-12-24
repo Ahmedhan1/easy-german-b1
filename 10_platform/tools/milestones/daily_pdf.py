@@ -9,7 +9,7 @@ from pikepdf import Array, Dictionary, Name, String
 sys.path.insert(0, str(Path(__file__).parent))
 import render as RD, plans as P, daily as DY
 E = lambda s: html.escape(str(s or ""), quote=True); APP = P.APP; PUB = RD.PUB
-IC = {"words": "🔤", "gram": "📘", "voc": "🗂️", "read": "📖", "hear": "🎧", "fun": "🎬", "dict": "⌨️", "speak": "🎙️", "write": "✍️", "test": "📈", "mock": "🎯", "exam": "🏆", "book": "📚", "fix": "✏️", "rep": "🔁", "mis": "🚀", "mag": "📰", "hw": "📝", "sess": "🎥", "beruf": "💼", "interview": "🎤", "hire": "📞", "kids": "⭐", "fam": "🏠", "cert": "🎓"}
+IC = {"words": "🔤", "gram": "📘", "voc": "🗂️", "read": "📖", "hear": "🎧", "fun": "🎬", "dict": "⌨️", "speak": "🎙️", "write": "✍️", "test": "📈", "mock": "🎯", "exam": "🏆", "book": "📚", "kb": "📗", "fix": "✏️", "rep": "🔁", "mis": "🚀", "mag": "📰", "hw": "📝", "sess": "🎥", "beruf": "💼", "interview": "🎤", "hire": "📞", "kids": "⭐", "fam": "🏠", "cert": "🎓"}
 CSS = "".join(RD.font("Plex", w, f"IBMPlexSansArabic-{w}") for w in (400, 500, 600, 700)) + """
 @page{size:118mm 230mm;margin:0}*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;font:400 11.2pt/1.5 Plex,'Noto Color Emoji',sans-serif;color:#22304A;-webkit-print-color-adjust:exact}a{color:inherit;text-decoration:none}
 .p{width:118mm;height:230mm;position:relative;overflow:hidden;break-after:page;background:#F4F6FB}.p>.in{padding:0 5mm}

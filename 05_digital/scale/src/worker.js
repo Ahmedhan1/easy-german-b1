@@ -305,7 +305,7 @@ async function ssoMake(env, key, name) {
   return b64u(iv) + "." + b64u(await crypto.subtle.encrypt({ name: "AES-GCM", iv }, k, enc.encode(JSON.stringify({ k: key, n: String(name || "").slice(0, 40), e: Date.now() + 12e4 }))));
 }
 __name(ssoMake, "ssoMake");
-var SSO_TO = /^\/(a1|a2|b1|b2|c1|kids|kompass\/(a1|a2|b1|b2)|band\d{1,3}\/(#k\d{1,3}|\?review=1)?)?$/;
+var SSO_TO = /^\/(a1|a2|b1|b2|c1|kids|kompass\/(a1|a2|b1|b2)|band\d{1,3}\/(#k\d{1,3}|#u=[A-Z0-9-]{3,20}(&p=\d{1,3})?|\?review=1)?)?$/;
 var LOGIN_BOX = /* @__PURE__ */ __name((max, lang = "en", note = "") => {
   const t = ST[lang] || ST.en;
   return `<div class="gate"><section><span class="kick">${t.gateK}</span><h1>${t.gateH}</h1><p class="lead">${t.gateP}</p><ul class="feats">${t.feats.map((f) => `<li>${f}</li>`).join("")}</ul>
