@@ -79,6 +79,10 @@ MISS = [("غيّر لغة هاتفك إلى الألمانية لمدة ساعة
  ("اكتب خطتك للأسبوع القادم في 5 جمل فيها يوم وساعة.", "Write next week's plan in 5 sentences with days and times.", "Schreib deinen Plan für nächste Woche in 5 Sätzen mit Tag und Uhrzeit.")]
 TOPIC = [("التعارف وحياتي", "Getting to know each other", "Kennenlernen und mein Leben"), ("الأكل والتسوق والخدمة", "Food, shopping and service", "Essen, Einkaufen, Service"), ("العمل والدراسة", "Work and study", "Arbeit und Studium"), ("الرأي والمستقبل", "Opinions and the future", "Meinungen und Zukunft")]
 
+# the playlists of each level, and the fields of work by the level they start at
+PLAY, JOBS = {}, {}
+for _p in json.loads((P.D.parents[1] / "public/learn/fun.json").read_text())["playlists"]: PLAY.setdefault(_p["lv"], []).append(_p)
+for _b in json.loads((P.D.parents[1] / "public/learn/beruf.json").read_text())["fields"]: JOBS.setdefault(_b["lv"][:2], []).append(_b)
 def pages(vol, lang):
     """the days of one volume, ready for the page and for the PDF"""
     T = P.Lang(lang); t3 = lambda x: T(*x); tr = lambda ar, en: {"ar": ar, "en": en, "de": ""}[lang]
@@ -95,7 +99,7 @@ def pages(vol, lang):
         if opt: d["o"] = 1
         return d
     warm = lambda: tk("words", T("بطاقات كلماتي", "My word cards", "Meine Wortkarten"), ["words"])
-    def item(lv, i, opt=0):
+    def item(lv, i, opt=0, e=0):
         k = i["k"]; x = IDX.get(("read" if k in ("voc", "dict") else k, lv, i["id"]), {}); t = i["t"]; sub = ""
         if k in ("gram", "read", "voc", "dict"): sub = tr(x.get("ar", ""), x.get("en", ""))
         elif k == "hear": s = x.get("sit") or {}; sub = tr(P.first(s.get("ar", "")), P.first(s.get("en", "")))
@@ -103,7 +107,7 @@ def pages(vol, lang):
         elif k == "speak": s = x.get("t") or {}; sub = tr(P.first(s.get("ar", "")), P.first(s.get("en", ""))) if isinstance(s, dict) else ""
         elif k == "mock": t = f"Modelltest {lv}"
         elif k == "exam": t = f"Prüfung {lv}"
-        d = tk(k, t, i["go"], sub=sub, opt=opt); d["p"] = [lv, k, i["id"]]; return d   # p: ticked by itself once the lesson is done on the platform
+        d = tk(k, t, i["go"], sub=sub, opt=opt); d["p"] = [lv, k, i["id"]]; d.update({"e": 1} if e else {}); return d   # p: ticked by itself once the lesson is done on the platform
     ask = lambda q: re.sub(r"\?\s*[–-].*$", "?", q)   # C1 examples carry the answer too
     def words(lv, its):
         o, seen = [], set()
@@ -159,7 +163,7 @@ def pages(vol, lang):
         days = []
         for st in steps:
             c = [d for d in out if d["w"] == w and d["kind"] == "study" and d not in days and not any(x["k"] in ("kb", "book") for x in d["tasks"])] or [d for d in out if d["w"] == w and d["kind"] == "study" and d not in days and not any(x["k"] == "kb" for x in d["tasks"])]
-            if c: days.append(min(c, key=lambda d: (not any(x["k"] in ("speak", "write") for x in d["tasks"]), d["min"])))
+            if c: days.append(min(c, key=lambda d: d["min"] - 30 * any(x["k"] in ("speak", "write") for x in d["tasks"]) + 60 * any(x["k"] == "sess" for x in d["tasks"])))
         for d, st in zip(sorted(days, key=lambda d: d["n"]), steps):
             j = next((i for i, x in enumerate(d["tasks"]) if x["k"] == "sess"), len(d["tasks"])); d["tasks"].insert(j, st); d["min"] = sum(x["m"] for x in d["tasks"] if not x.get("o"))
     def kbweeks(lv, N):
@@ -172,6 +176,31 @@ def pages(vol, lang):
         st = kbt(c["x"], [c["x"][2]], mins=60); rep = next((d for d in out if d["kind"] == "final" and not any(x["k"] in ("mock", "exam") for x in d["tasks"]) and any(x["k"] in ("fix", "rep") for x in d["tasks"])), None)
         if rep: rep["tasks"].append(st); rep["min"] += 60
         else: kbput(N, [st])
+    def fill(lv, W, N, toc, rest):
+        """nobody finishes a level with something left: every lesson of the course that has no day yet gets the lightest day of its week
+        (e = extra round: a day that was finished before stays finished); the other chapters of our books stand on the light day of the week"""
+        has = {tuple(x["p"]) for d in out for x in d["tasks"] if x.get("p")}
+        for wk in W:
+            for i in wk["items"]:
+                key = (lv, i["k"], i["id"])
+                if key in has or i["k"] in ("mock", "exam"): continue
+                c = [d for d in out if d["kind"] in ("study", "free", "rev") and max(2, wk["w"]) <= d["w"] <= max(2, wk["w"]) + 1] or [d for d in out if d["kind"] in ("study", "free", "rev") and d["w"] >= N - 1]
+                if i["k"] == "dict": c = [d for d in out if any(x.get("p", [0, 0, 0])[1:] == ["read", i["id"]] for x in d["tasks"]) and d["n"] > 7] or c   # the dictation of a text on the day of the text
+                d = min(c, key=lambda d: (d["min"] + 25 * (d["kind"] == "free") + 60 * (d["kind"] == "free" and d["min"] + MINS[i["k"]] > 65) + 30 * any(x["k"] == i["k"] for x in d["tasks"]) + 15 * (d["w"] != max(2, wk["w"])), d["n"])); has.add(key)
+                x = item(lv, i, 0, 1); d["tasks"].append(x); d["min"] += x["m"]
+        light = [d for d in out if d["kind"] == "free"] or [d for d in out if d["kind"] == "rev"]; revs = [d for d in out if d["kind"] == "rev"]
+        for j, p in enumerate(PLAY.get(lv, [])):   # the playlists of the level one after the other: the video of the light day, a second one on the weekly review
+            t = dict(tk("fun", p["t"], ["fun", lv, p["id"]], sub=tr(P.first(p["x"]["ar"]), P.first(p["x"]["en"])), hw="", opt=1), p=[lv, "fun", p["id"]])
+            slot = next((i for i, x in enumerate(light[j]["tasks"]) if x["k"] == "fun" and x["go"] == ["watch"]), None) if j < len(light) else None
+            if slot is not None: light[j]["tasks"][slot] = t
+            else: (light[j] if j < len(light) else revs[j % len(revs)])["tasks"].append(t)
+        for j, b in enumerate(JOBS.get(lv, [])): revs[max(1, (j + 1) * len(revs) // (len(JOBS[lv]) + 1)) if len(revs) > 1 else 0]["tasks"].append(tk("beruf", b["de"], ["beruf", b["id"]], sub=T("اختر مجالك: ", "Choose your field: ", "") + tr(b["t"]["ar"], b["t"]["en"]), hw="", opt=1))
+        for d in out:   # a light day that carries a lesson says so
+            if d["kind"] == "free" and any(x.get("e") for x in d["tasks"]): d["title"] = T("يوم تثبيت خفيف", "Light catch-up day", "Leichter Übungstag"); d["goal"] = T("أثبّت كلمات الأسبوع بدرس قصير، ثم أستمتع بشيء بالألمانية.", "Settle the week with a short lesson, then enjoy something in German.", "Die Woche mit einer kurzen Lektion festigen, dann etwas Schönes auf Deutsch.")
+        for w in range(1, N + 1):
+            ch = [c for d in out if d["w"] == w for x in d["tasks"] for c in x.get("xc", [])]; day = next((d for d in reversed(out) if d["w"] == w and d["kind"] == "free"), None) or next((d for d in reversed(out) if d["w"] == w and d["kind"] in ("rev", "study")), None)
+            for b in dict.fromkeys(c[0] for c in ch):
+                L_ = [c for c in toc if c[0] == b and [c[0], c[2]] in ch]; t = tk("book", f"{L_[0][1]} · Kapitel " + ", ".join(str(c[2]) for c in L_), url=f"{P.BK}/band{b}/#k{L_[0][2]}", sub=T("فصول إضافية من الكتاب، لمن عنده وقت", "extra chapters of the book, if you have time", "weitere Kapitel des Buchs, wenn du Zeit hast"), hw="", opt=1); day["tasks"].append(t)
     def pic(lv, its):
         for i in sorted(its, key=lambda i: {"speak": 0, "write": 1, "read": 2}.get(i["k"], 9)):
             x = IDX.get(("read" if i["k"] in ("voc", "dict") else i["k"], lv, i["id"]), {})
@@ -190,21 +219,21 @@ def pages(vol, lang):
             out=[T(f"{goal[0]}", f"I can {goal[1]}", f"Ich kann {goal[2]}"), T("أنهيت كل دروس الأسبوع بدرجة 80% أو أكثر.", "Every lesson of the week is at 80 % or more.", "Alle Lektionen der Woche liegen bei mindestens 80 %."), T("سلّمت واجب الكتابة وواجب الكلام.", "I handed in the writing and the speaking task.", "Schreib- und Sprechaufgabe sind abgegeben.")], quiz=quiz(lv, grams[-1], 2) if grams else None, img="assets/photo/home.webp")
     def free(lv, w, extra=()):
         m = MISS[(len(out) + zlib.crc32(vol.encode()) % 7) % len(MISS)]
-        return add("free", w, T("يوم خفيف", "Light day", "Leichter Tag"), T("راحة مع قليل من الألمانية: عشر دقائق تكفي.", "Rest with a little German: ten minutes are enough.", "Pause mit etwas Deutsch: Zehn Minuten genügen."), [tk("mis", t3(m), hw=T("لا يوجد صح وغلط هنا. المهم أن تستخدم الألمانية خارج الدرس.", "No right or wrong here: just use German outside the lesson.", "Hier gibt es kein Richtig oder Falsch: Nutze Deutsch im Alltag.")), tk("fun", T("فيديو قصير للمتعة", "A short video for fun", "Ein kurzes Video zum Spaß"), ["watch"], hw="", opt=1)] + [item(lv, i, 1) for i in extra], img="assets/photo/home.webp",
+        return add("free", w, T("يوم خفيف", "Light day", "Leichter Tag"), T("راحة مع قليل من الألمانية: عشر دقائق تكفي.", "Rest with a little German: ten minutes are enough.", "Pause mit etwas Deutsch: Zehn Minuten genügen."), [tk("mis", t3(m), hw=T("لا يوجد صح وغلط هنا. المهم أن تستخدم الألمانية خارج الدرس.", "No right or wrong here: just use German outside the lesson.", "Hier gibt es kein Richtig oder Falsch: Nutze Deutsch im Alltag.")), tk("fun", T("فيديو قصير للمتعة", "A short video for fun", "Ein kurzes Video zum Spaß"), ["watch"], hw="", opt=1)] + [item(lv, i, 0, 1) for i in extra], img="assets/photo/home.webp",
             out=[T("استخدمت الألمانية اليوم في شيء حقيقي.", "I used German for something real today.", "Ich habe Deutsch heute im Alltag benutzt.")])
 
     # ---------- a level course
     m = re.match(r"([abc][12])-(\d+)-(\d+)(p?)$", vol)
     if m:
         lv, D, S, priv = m[1].upper(), int(m[2]), int(m[3]), bool(m[4]); W = COURSE[lv]; N = len(W); fin = {60: 4, 75: 3, 90: 6 if N == 12 else 2}[D]; q = (D - fin) // N
-        toc = [c for c in TOC.get(lv, []) if f"{c[0]}/{c[2]}" not in OFF]; slots = N * 3; pk = [int(j * len(toc) / slots) for j in range(slots)] if toc and not priv else []; picks = [toc[i] for i in pk]
+        toc = [c for c in TOC.get(lv, []) if f"{c[0]}/{c[2]}" not in OFF]; slots = N * 3; pk = [int(j * len(toc) / slots) for j in range(slots)] if toc else []; picks = [toc[i] for i in pk]
         rest = {pk[j]: [[c[0], c[2]] for c in toc[pk[j] + 1:(pk[j + 1] if j + 1 < len(pk) else len(toc))]] for j in range(len(pk))}   # the chapters between two chapters of the plan open together with the first of them
         ses = sessmap(N, S, [any(i["k"] == "test" for i in w["items"]) for w in W]); sn = 0; bn = 0
         def btask(c): return dict(tk("book", f"{c[1]} · Kapitel {c[2]}: {c[3]}", url=f"{P.BK}/band{c[0]}/#k{c[2]}", sub=tr(c[4], c[5])), bk=c[3], **({"xc": rest[toc.index(c)]} if rest.get(toc.index(c)) else {}))
         for wk in W:
             w, it = wk["w"], wk["items"]; of = lambda k, opt=False: [i for i in it if i["k"] == k and bool(i.get("opt")) == opt]; g = of("gram"); goal = GOAL[lv, w]; rd = of("read"); di = [i for i in of("dict", True) if i["id"] in {r["id"] for r in rd}][:1]
             b = [btask(c) for c in picks[(w - 1) * 3:w * 3]] or [None] * 3
-            if lv == "C1" and not priv: b = [tk("book", f"C1-Buch · Kapitel {min(16, round(1 + (w - 1) * 15 / 11))}", ["book", str(min(16, round(1 + (w - 1) * 15 / 11)))], sub=T("الكتاب التفاعلي", "the interactive book", "das interaktive Buch") if lang != "de" else ""), None, None]
+            if lv == "C1": b = ([tk("book", f"C1-Buch · Kapitel {c}", ["book", str(c)], sub=T("الكتاب التفاعلي", "the interactive book", "das interaktive Buch") if lang != "de" else "") for c in range(1, 17) if -(-c * N // 16) == w] + [None] * 3)[:3]   # all 16 chapters
             ck = of("test"); ex = [i for i in of("read", True) + of("hear", True) + of("write", True)]
             # the lessons open one after the other on the platform: the days keep exactly that order
             core = [i for i in it if not i.get("opt") and i["k"] not in ("test", "mock", "exam")]; n = 5 if q < 8 else q - 2; k = min(n, len(core)); mi = [MINS[i["k"]] for i in core]
@@ -257,7 +286,7 @@ def pages(vol, lang):
              "c": lambda: add("final", w, T("احتفل، ثم الخطوة التالية", "Celebrate, then the next step", "Feiern – und weiter"), T("شهادتك معك، والطريق مفتوح.", "The certificate is yours and the road is open.", "Das Zertifikat ist da, der Weg ist frei."), [tk("cert", T("حمّل شهادتك وشاركها", "Download and share your certificate", "Zertifikat herunterladen und teilen"), ["certs"], hw=""), tk("rep", T(f"افتح أول درس في {nx}", f"Open the first {nx} lesson", f"Die erste {nx}-Lektion öffnen") if nx else T("اقرأ مقالًا كل يوم حتى تحافظ على مستواك", "Read one article a day to keep your level", "Lies jeden Tag einen Artikel, damit dein Niveau bleibt"), ["learn", nx] if nx else ["mag"], hw=T("قل لنفسك أمام المرآة ثلاث جمل عن رحلتك حتى اليوم.", "Tell yourself three sentences about your journey so far.", "Sag dir drei Sätze über deinen Weg bis heute."), mins=20)], out=[T(f"أنهيت {lv} بالكامل. مبروك!", f"I have completed {lv}. Congratulations!", f"{lv} ist geschafft. Herzlichen Glückwunsch!")])}
         for k in {2: "mx", 3: "mxc", 4: "mfxc", 6: "gsmfxc"}[fin]: F[k]()
         if fin == 2: F_last = out[-1]; F_last["tasks"].append(tk("cert", T("حمّل شهادتك", "Download your certificate", "Zertifikat herunterladen"), ["certs"], hw="", opt=1))
-        kbweeks(lv, N); assert len(out) == D, (vol, len(out), D); return out
+        kbweeks(lv, N); fill(lv, W, N, toc, rest); assert len(out) == D, (vol, len(out), D); return out
 
     # ---------- exam training: eight weeks, each with one part of the exam in focus
     if vol.startswith("exam-"):
