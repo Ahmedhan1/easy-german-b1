@@ -54,7 +54,7 @@ table.t{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;o
   <main class="mainA" id="view"></main>
 </div>
 <script src="desk.js?v=814c7eb5b0"></script>
-<script src="/assets/site.js?v=99513f29de"></script>
+<script src="/assets/site.js?v=6f21d41fc4"></script>
 <script src="liverec.js?v=04646d046f"></script>
 <script src="live.js?v=0253bb9af4"></script>
 <script src="reading.js?v=b32523c07f"></script>
@@ -470,7 +470,7 @@ const emailHtml = (e) => esc(e || "").replace(/([@.])/g, "<wbr>$1").replace(/-/g
           <p class="small muted">كل اختبار اتقفل للآخر، حتى لو الزائر ما سابش بياناته. بنسجّل المستوى ودرجات كل جزء والهدف والدولة (من Cloudflare، من غير IP) ونوع الجهاز. اللي سجّل بعدها بيظهر اسمه. سابوا بياناتهم: <b>${linked}</b> من ${runs.length}.</p>
           <div class="small" style="display:flex;flex-direction:column;gap:6px;margin-bottom:10px"><div><b>المستوى:</b> ${chips(by((x) => x.label || x.level))}</div><div><b>الدولة:</b> ${chips(by((x) => x.country))}</div><div><b>الهدف:</b> ${chips(by((x) => x.goal))}</div></div>
           <div style="overflow:auto"><table class="t small"><thead><tr><th>الوقت</th><th>المستوى</th><th class="de">Gram.</th><th class="de">Lesen</th><th class="de">Hören</th><th class="de">Schr.</th><th>الهدف</th><th>الدولة</th><th>الجهاز</th><th>دقايق</th><th>التواصل</th></tr></thead><tbody>
-          ${runs.map((x) => { const sc = x.scores || {}; return `<tr><td>${esc(dt(x.at))}</td><td><b class="de">${esc(x.label || x.level || "–")}</b></td><td>${pc(sc.Grammatik)}</td><td>${pc(sc.Lesen)}</td><td>${pc(sc["Hören"])}</td><td>${pc(sc.Schreiben)}</td><td>${esc(x.goal || "–")}</td><td>${esc(x.country || "–")}</td><td>${x.mobile ? "📱" : "💻"}</td><td>${x.minutes ?? "–"}</td><td>${x.lead_id ? `${esc(x.name || "")} ${x.phone ? `<a href="https://wa.me/${esc(String(x.phone).replace(/\D/g, ""))}" target="_blank" rel="noopener">${esc(x.phone)}</a>` : ""}` : `<span class="muted">زائر</span>`}</td></tr>`; }).join("") || `<tr><td colspan="11" class="muted">مفيش اختبارات في الفترة دي.</td></tr>`}</tbody></table></div>`;
+          ${runs.map((x) => { const sc = x.scores || {}; return `<tr><td>${esc(dt(x.at))}</td><td><b class="de">${esc(x.label || x.level || "–")}</b></td><td>${pc(sc.Grammatik)}</td><td>${pc(sc.Lesen)}</td><td>${pc(sc["Hören"])}</td><td>${pc(sc.Schreiben)}</td><td>${esc(x.goal || "–")}</td><td>${esc(x.country || "–")}</td><td>${x.mobile ? "📱" : "💻"}</td><td>${x.minutes ?? "–"}</td><td>${x.lead_id ? `${esc(x.name || "")} ${x.phone ? `<a href="https://wa.me/${esc(String(x.phone).replace(/\D/g, "").replace(/^00/, "").replace(/^05(?=\d{8}$)/, "9665").replace(/^0/, "20"))}" target="_blank" rel="noopener">${esc(x.phone)}</a>` : ""}` : `<span class="muted">زائر</span>`}</td></tr>`; }).join("") || `<tr><td colspan="11" class="muted">مفيش اختبارات في الفترة دي.</td></tr>`}</tbody></table></div>`;
         $("#runDays").onchange = (e) => loadRuns(+e.target.value);
       };
       loadRuns(7).catch(() => (RS.innerHTML = `<p class="small muted">تعذّر تحميل قائمة الاختبارات.</p>`));

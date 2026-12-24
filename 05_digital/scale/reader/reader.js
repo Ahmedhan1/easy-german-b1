@@ -665,6 +665,8 @@
       if ((m = x.match(/^(.+?)\s+[–—]\s+.+$/))) add(m[1]);
       if ((m = x.match(/^(nein|ja|no|yes|falsch|richtig)\b[,:]?\s+(.+)$/i))) { add(m[1]); add(m[2]); }
       if ((m = x.match(/^(der|die|das|ein|eine|einen)\s+([^\s(]+)$/i))) add(m[2]);
+      if ((m = x.match(/^\(([a-d])\)\s+(.+)$/i))) { add(m[1]); add(m[2]); } // «(b) ich werde machen»: the letter alone is an answer too
+      if ((m = x.match(/^in (position (\d))\.?$/i))) { add(m[1]); add(m[2]); add("an Position " + m[2]); add("auf Position " + m[2]); }
       if (/Akk\./.test(x)) { add(x.replace("Akk.", "Akkusativ")); add(x.replace(/\s*\+.*$/, "")); } if (/Dat\./.test(x)) { add(x.replace("Dat.", "Dativ")); add(x.replace(/\s*\+.*$/, "")); } }
     if (/nothing|kein Artikel/i.test(raw)) ["", "nichts", "nothing", "kein Artikel", "0", "x"].forEach(add);
     if (/^no\b/i.test(raw)) add("nein"); if (/^nein\b/i.test(raw)) add("no");

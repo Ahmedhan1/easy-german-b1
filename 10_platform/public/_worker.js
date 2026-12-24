@@ -1432,6 +1432,8 @@ const profileVals = (/** @type {any} */ b) => ({ first_name: str(b.first_name, 5
 async function hashPw(pw) { const salt = crypto.randomUUID(); return salt + ":" + (await pbkdf2(pw, salt)); }
 async function checkPw(pw, stored) { if (!stored) return false; const [salt, h] = stored.split(":"); return safeEq(await pbkdf2(pw, salt), h); }
 // Arabic keyboards type ٠١٢ (or ۰۱۲): the same number
+/** the number as WhatsApp wants it: 0020…/00966… without the zeros, 05######## is Saudi (UAE when the order is in AED), other 0… is Egypt @param {any} v @param {string} [cur] */
+const waNum = (v, cur) => { const d = normPhone(v).replace(/\D/g, "").replace(/^00/, ""); return /^05\d{8}$/.test(d) ? (cur === "AED" ? "971" : "966") + d.slice(1) : d.replace(/^0/, "20"); };
 const normPhone = (/** @type {any} */ v) => str(v, 30).replace(/[\u0660-\u0669\u06F0-\u06F9]/g, (x) => String(x.charCodeAt(0) & 15)).replace(/[^\d+]/g, "");
 /** the ways one number is written: 010…, +2010…, 002010…, 2010… (other countries: +966…, 00966…, 966…). Always five entries, for «phone IN (…)» @param {any} v @returns {string[]} */
 const phoneForms = (v) => { const n = normPhone(v) || "-", x = n.replace(/^(\+|00)/, ""), eg = (/^(?:20|0)?(1[0125]\d{8})$/.exec(x) || [])[1], intl = /^(\+|00)/.test(n) || x.length > 11;
@@ -5007,7 +5009,7 @@ async function adminShop(req, env, p, staff) {
       WHERE (?1 = '' OR o.status = ?1) AND (?2 = '' OR o.id = ?2) ORDER BY CASE o.status WHEN 'review' THEN 0 WHEN 'awaiting_payment' THEN 1 ELSE 2 END, o.created DESC LIMIT 300`).bind(st, id).all()).results;
     const sum = (await DB.prepare("SELECT status, COUNT(*) n, SUM(CASE WHEN currency IS NULL OR currency = 'EGP' THEN total ELSE 0 END) t, ROUND(SUM(CASE WHEN currency = 'USD' THEN total ELSE 0 END),2) usd FROM shop_orders GROUP BY status").all()).results;
     const other = (await DB.prepare("SELECT currency, ROUND(SUM(total),2) t FROM shop_orders WHERE status = 'approved' AND currency NOT IN ('EGP','USD') GROUP BY currency").all()).results;
-    return json({ ok: true, orders: rows.map((o) => ({ ...o, items: JSON.parse(o.items || "[]"), bands: JSON.parse(o.bands || "[]"), wa_customer: o.phone ? `https://wa.me/${String(o.phone).replace(/\D/g, "").replace(/^0/, "20")}` : "" })), summary: sum, other });
+    return json({ ok: true, orders: rows.map((o) => ({ ...o, items: JSON.parse(o.items || "[]"), bands: JSON.parse(o.bands || "[]"), wa_customer: o.phone ? `https://wa.me/${waNum(o.phone, o.currency)}` : "" })), summary: sum, other });
   }
   if (p === "/api/admin/shop/receipt" && Mth === "GET") {
     const o = await DB.prepare("SELECT receipt_key FROM shop_orders WHERE id = ?1").bind(str(q.get("id"), 20)).first();
@@ -5039,7 +5041,7 @@ async function adminShop(req, env, p, staff) {
       if (!r.ok) { await DB.prepare("UPDATE shop_orders SET status = ?2 WHERE id = ?1").bind(o.id, o.status).run(); return json(r, 400); }
       await DB.prepare("INSERT INTO messages (user_id, created, sender, body) VALUES (?1,?2,'trainer',?3)").bind(o.user_id, now(), `✅ اشتراكك (${pit.title}) فُعّل – المستويات المفتوحة: ${r.levels.join(" + ")} حتى ${r.end.slice(0, 10)}. ادخل من ${SITE}/app/`).run();
       const trainer = pkE.trainer ? await DB.prepare("SELECT t.id, t.name FROM users u JOIN users t ON t.id = u.trainer_id WHERE u.id = ?1").bind(su.id).first() : null;
-      return json({ ok: true, enrolled: r.levels, end: r.end, books_ok: r.books_ok, ...(pkE.trainer ? { trainer: trainer ? { id: trainer.id, name: trainer.name, auto: trainerAuto } : null } : {}), wa_customer: o.phone ? `https://wa.me/${String(o.phone).replace(/\D/g, "").replace(/^0/, "20")}?text=${encodeURIComponent(`أهلاً ${o.name || ""} 👋\nاشتراكك في dabei Deutsch (${pit.title}) فُعّل ✓\nادخل وابدأ من هنا: ${SITE}/app/\nبالتوفيق!`)}` : "" });
+      return json({ ok: true, enrolled: r.levels, end: r.end, books_ok: r.books_ok, ...(pkE.trainer ? { trainer: trainer ? { id: trainer.id, name: trainer.name, auto: trainerAuto } : null } : {}), wa_customer: o.phone ? `https://wa.me/${waNum(o.phone, o.currency)}?text=${encodeURIComponent(`أهلاً ${o.name || ""} 👋\nاشتراكك في dabei Deutsch (${pit.title}) فُعّل ✓\nادخل وابدأ من هنا: ${SITE}/app/\nبالتوفيق!`)}` : "" });
     }
     if (b.action === "info") {
       if (!["review", "awaiting_payment", "rejected"].includes(o.status)) return json({ ok: false, error: "هذا الطلب ليس ينتظر مراجعة." }, 400);
@@ -5056,7 +5058,7 @@ async function adminShop(req, env, p, staff) {
         DB.prepare("UPDATE shop_orders SET status = 'approved', decided_at = ?2, decided_by = ?3, admin_note = ?4 WHERE id = ?1").bind(o.id, now(), by, str(b.note, 500)),
         DB.prepare("INSERT INTO messages (user_id, created, sender, body) VALUES (?1,?2,'trainer',?3)").bind(o.user_id, now(), `📚 طلبك ${o.id} فُعّل ✓ – الكتب PDF جاهزة للتحميل من ${SITE}/shop/orders/?id=${o.id}`)]);
       await notice(DB, o.user_id, "books", "order/" + o.id, {}, "/shop/orders/?id=" + o.id);
-      return json({ ok: true, wa_customer: o.phone ? `https://wa.me/${String(o.phone).replace(/\D/g, "").replace(/^0/, "20")}?text=${encodeURIComponent(`أهلاً ${o.name || ""} 👋\nطلبك رقم ${o.id} من متجر كتب dabei Deutsch فُعّل ✓\nحمّل الكتب PDF من هنا (بنفس حسابك): ${SITE}/shop/orders/?id=${o.id}\nبالتوفيق!`)}` : "" });
+      return json({ ok: true, wa_customer: o.phone ? `https://wa.me/${waNum(o.phone, o.currency)}?text=${encodeURIComponent(`أهلاً ${o.name || ""} 👋\nطلبك رقم ${o.id} من متجر كتب dabei Deutsch فُعّل ✓\nحمّل الكتب PDF من هنا (بنفس حسابك): ${SITE}/shop/orders/?id=${o.id}\nبالتوفيق!`)}` : "" });
     }
     if (b.action === "reject") {
       if (o.status === "approved") return json({ ok: false, error: pit ? "الاشتراك مفعَّل. لإيقافه استخدم «الطلاب» ← إيقاف." : "الطلب مفعَّل. لو تريد أن تسحب الكتب استخدم «سحب التفعيل»." }, 400);

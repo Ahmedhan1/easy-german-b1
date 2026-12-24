@@ -25,7 +25,7 @@ window.DD = (() => {
   const { t, L, lang } = window.I18N;
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   const fmt = (n) => Number(n || 0).toLocaleString(lang === "de" ? "de-DE" : "en-US");
-  const intl = (num) => { const d = String(num).replace(/\D/g, ""); return d.startsWith("0") ? "20" + d.slice(1) : d; };
+  const intl = (num) => { const d = String(num).replace(/\D/g, "").replace(/^00/, ""); return /^05\d{8}$/.test(d) ? "966" + d.slice(1) : d.startsWith("0") ? "20" + d.slice(1) : d; };
   const wa = (num, text) => `https://wa.me/${intl(num)}?text=${encodeURIComponent(text || "")}`;
   // the visitor's question with what sales needs to answer it at once: the page they wrote from and, after the placement
   // test, their result (the greeting itself is the approved wording from the settings, wa_ask)

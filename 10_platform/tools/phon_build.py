@@ -89,7 +89,7 @@ def page(lang):
 </head>
 <body>
 <section class="lh"><div class="wrap"><div class="crumb"><a href="/">dabei Deutsch</a> › {e(u['h1'])} · <a href="{PRE[other]}/aussprache/" hreflang="{other}" lang="{other}">{u['other']}</a></div>
-<span class="xfree" style="margin-top:12px">FREE · {len(C['lessons'])} {u['lessons']}</span><h1>{e(u['h1'])}</h1><p>{e(u['lead'])}</p><p style="font-size:16px">{e(C['intro'][lang])}</p></div></section>
+<span class="xfree" style="margin-top:12px">{('مجانًا · ' + str(len(C['lessons'])) + ' درسًا') if lang == 'ar' else ('FREE · ' + str(len(C['lessons'])) + ' lessons')}</span><h1>{e(u['h1'])}</h1><p>{e(u['lead'])}</p><p style="font-size:16px">{e(C['intro'][lang])}</p></div></section>
 <section style="padding-top:28px"><div class="wrap pw">
 <nav class="card xtoc" aria-label="{u['lessons']}"><b>{u['lessons']}</b><div class="xbar"><i id="pBar"></i></div><small class="muted" id="pTxt"></small>{toc}</nav>
 <div>{''.join(lesson(i, L, lang, u) for i, L in enumerate(C['lessons']))}
