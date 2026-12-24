@@ -1,7 +1,7 @@
 @field mfa | stethoscope | B1 | Medizinische/r Fachangestellte/r (MFA) | مساعد/ة طبيب (MFA) | Medical assistant (MFA)
 x.ar: الـ MFA هو الشخص الذي يستقبلك في عيادة الطبيب: يعطي المواعيد، ويأخذ بطاقة التأمين، ويسحب الدم، ويعمل رسم القلب، ويساعد الطبيب، ويكتب الفواتير. Ausbildung مزدوجة 3 سنوات بين العيادة ومدرسة مهنية. مناسبة لمن يحب العمل الطبي ومعه التنظيم وعمل المكتب.
 x.en: The MFA is the person who welcomes you at the doctor's practice: appointments, insurance card, blood samples, ECGs, assisting the doctor and billing. A 3-year dual Ausbildung in a practice and a vocational school, for people who like medical work combined with organisation and office tasks.
-fact: Dauer | 3 Jahre, dual (Praxis + Berufsschule) | 3 سنين مزدوجة (عيادة + مدرسة مهنية) | 3 years, dual (practice + school)
+fact: Dauer | 3 Jahre, dual (Praxis + Berufsschule) | 3 سنوات، تدريب مزدوج (عيادة + مدرسة مهنية) | 3 years, dual (practice + school)
 fact: Deutsch | B1–B2, viel Telefon und Kontakt mit Patienten | B1–B2، لأن فيها مكالمات وكلامًا كثيرًا مع المرضى | B1–B2: lots of phone calls and patient contact
 fact: Vergütung | ca. 1.000–1.200 € brutto (Tarif MFA, steigt pro Jahr) | حوالي 1000–1200 يورو قبل الضرائب وتزيد كل سنة | about €1,000–1,200 gross, rising each year
 fact: Prüfung | Abschlussprüfung bei der Ärztekammer | الامتحان النهائي في نقابة الأطباء | final exam at the medical association
@@ -10,12 +10,12 @@ link: Bundesärztekammer – MFA | https://www.bundesaerztekammer.de/themen/mfa
 vid: xHvukNCmWGY | Medizinische*r Fachangestellte*r | Bundesagentur für Arbeit
 w: die Praxis, Praxen | العيادة | practice
 w: die Anmeldung | الاستقبال | reception
-w: der Termin, -e | الميعاد | appointment
-w: die Versichertenkarte, -n | كارت التأمين الصحي | health insurance card
+w: der Termin, -e | الموعد | appointment
+w: die Versichertenkarte, -n | بطاقة التأمين الصحي | health insurance card
 w: die Krankenkasse, -n | شركة التأمين الصحي | health insurance fund
-w: das Wartezimmer | أوضة الانتظار | waiting room
+w: das Wartezimmer | غرفة الانتظار | waiting room
 w: die Überweisung, -en | تحويل إلى طبيب آخر | referral
-w: das Rezept, -e | الروشتة | prescription
+w: das Rezept, -e | الوصفة الطبية | prescription
 w: die Krankmeldung / die AU | الإجازة المرضية | sick note
 w: die Blutabnahme | سحب الدم | blood test
 w: das EKG | رسم القلب | ECG
@@ -47,8 +47,8 @@ B: Ja, das geht.
 A: Bitte bringen Sie Ihre Versichertenkarte mit und tragen Sie im Wartezimmer eine Maske.
 B: Mache ich. Vielen Dank!
 A: Gern geschehen. Gute Besserung, Herr Lehmann.
-w: der Husten | الكحة | cough
-w: das Fieber | السخونية | fever
+w: der Husten | السعال | cough
+w: das Fieber | الحمّى | fever
 w: einen Termin vergeben | يعطي موعدًا | to give an appointment
 w: die Maske | الكمامة | mask
 w: Gute Besserung! | سلامتك! | Get well soon!
@@ -71,12 +71,12 @@ B: Au. Geht schon.
 A: Schon fertig, drei Röhrchen. Drücken Sie bitte zwei Minuten fest auf das Pflaster und bleiben Sie noch kurz liegen.
 B: Wann bekomme ich das Ergebnis?
 A: Der Befund ist in zwei bis drei Tagen da. Die Ärztin ruft Sie an, wenn etwas auffällig ist.
-w: das Labor | المعمل | laboratory
+w: das Labor | المختبر | laboratory
 w: das Blut verdünnen | يسيّل الدم | to thin the blood
 w: die Liege | سرير الكشف | examination couch
-w: den Arm abbinden | يربط الدراع | to put on a tourniquet
-w: eine Faust machen | يقفل إيده | to make a fist
-w: pieksen | يشكّ | to prick
+w: den Arm abbinden | يربط الذراع | to put on a tourniquet
+w: eine Faust machen | يقبض يده | to make a fist
+w: pieksen | يغرز الإبرة | to prick
 w: das Röhrchen | أنبوبة التحليل | tube
 w: auffällig | شيء غير طبيعي | abnormal
 q: Was hat Herr Okafor heute getrunken? | ein Glas Wasser | einen Kaffee | nichts | «nur ein Glas Wasser» | Only a glass of water.
@@ -99,8 +99,8 @@ B: Und wie lange ist die Überweisung gültig?
 A: Bis zum Ende des Quartals, also bis Ende März.
 B: Gut, das schaffe ich. Danke für die Erklärung!
 A: Gern. Gute Besserung, Herr Öztürk!
-w: das Rezept, -e | الروشتة | prescription
-w: die Versichertenkarte | كارت التأمين الصحي | health insurance card
+w: das Rezept, -e | الوصفة الطبية | prescription
+w: die Versichertenkarte | بطاقة التأمين الصحي | health insurance card
 w: einlösen | يصرف | to redeem
 w: die Überweisung, -en | التحويل إلى طبيب آخر | referral
 w: gültig | ساري | valid

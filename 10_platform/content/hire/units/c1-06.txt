@@ -1,7 +1,7 @@
 @unit c1-06 | C1 | bar-chart | Ergebnisse präsentieren und Fragen beantworten | عرض النتايج والرد على الأسئلة | Presenting results and handling questions
-goal: Ich kann eine kurze Präsentation klar gliedern: Thema, Interesse wecken, Gliederung, Übergänge, Fazit, Dank, Fragen. | أقدر أقسّم عرض قصير بوضوح: الموضوع، جذب الانتباه، التقسيم، الانتقالات، الخلاصة، الشكر، الأسئلة.
-goal: Ich kann Zahlen und Grafiken präzise beschreiben (steigen, sinken, sich halbieren, im Vergleich zu). | أقدر أوصف الأرقام والرسوم البيانية بدقة (يزيد، يقل، يتقسم على اتنين، مقارنةً بـ).
-goal: Ich kann Aussagen von Kunden und Kollegen neutral wiedergeben (Konjunktiv I: Kunden sagen, die Wartezeit sei zu lang). | أقدر أنقل كلام العملاء والزملاء بحيادية (Konjunktiv I: Kunden sagen, die Wartezeit sei zu lang).
+goal: Ich kann eine kurze Präsentation klar gliedern: Thema, Interesse wecken, Gliederung, Übergänge, Fazit, Dank, Fragen. | أستطيع أن أقسّم عرض قصير بوضوح: الموضوع، جذب الانتباه، التقسيم، الانتقالات، الخلاصة، الشكر، الأسئلة.
+goal: Ich kann Zahlen und Grafiken präzise beschreiben (steigen, sinken, sich halbieren, im Vergleich zu). | أستطيع أن أصف الأرقام والرسوم البيانية بدقة (يزيد، يقل، ينقسم إلى نصفين، مقارنةً بـ).
+goal: Ich kann Aussagen von Kunden und Kollegen neutral wiedergeben (Konjunktiv I: Kunden sagen, die Wartezeit sei zu lang). | أستطيع أن أنقل كلام العملاء والزملاء بحياد (Konjunktiv I: Kunden sagen, die Wartezeit sei zu lang).
 goal: Ich kann auf kritische Fragen souverän reagieren, auch wenn ich die Antwort nicht weiß. | أستطيع أن أرد على الأسئلة الصعبة بثقة، حتى لو لم أعرف الإجابة.
 warm: Wann haben Sie zuletzt etwas präsentiert? Wie haben Sie sich gefühlt? | متى آخر مرة عرضت فيها شيئًا أمام الناس؟ بماذا شعرت؟
 warm: „Man macht eine Präsentation“ oder „man hält eine Präsentation“? | „Man macht eine Präsentation“ ولا „man hält eine Präsentation“؟
@@ -35,7 +35,7 @@ w: die Maßnahme, -n | الإجراء | measure | Wir schlagen drei Maßnahmen v
 w: zusammenfassend | باختصار / كخلاصة | in summary | Zusammenfassend lässt sich sagen, dass …
 w: festhalten (hat festgehalten) | يقرّر / يسجّل | to note | Wir können festhalten: …
 w: die Aufmerksamkeit | الانتباه | attention | Vielen Dank für Ihre Aufmerksamkeit.
-w: zur Verfügung stehen | يكون متاح | to be available | Für Fragen stehe ich gern zur Verfügung.
+w: zur Verfügung stehen | يكون متاحًا | to be available | Für Fragen stehe ich gern zur Verfügung.
 w: nachreichen (hat nachgereicht) | يرسل لاحقًا | to submit later | Die genaue Zahl reiche ich nach.
 
 r: Thema | Meine Präsentation befasst sich mit den Ergebnissen der Kundenumfrage im ersten Quartal. | عرضي عن نتائج استبيان العملاء في الربع الأول.
@@ -49,8 +49,8 @@ r: Frage | Das ist eine berechtigte Frage. Die genaue Zahl habe ich gerade nicht
 r: Abschluss | Vielen Dank für Ihre Aufmerksamkeit. Für Fragen stehe ich Ihnen gern zur Verfügung. | شكرًا على انتباهكم. وأنا موجود للإجابة عن أسئلتكم.
 
 who: A | Nada Hamdy, Senior Agentin | ندى حمدي، موظفة خبيرة
-who: B | Herr Vogel, Standortleiter | هير فوجل، مدير الفرع
-who: C | Frau Brandt, Teamleitung | فراو برانت، قائدة الفريق
+who: B | Herr Vogel, Standortleiter | السيد فوجل، مدير الفرع
+who: C | Frau Brandt, Teamleitung | السيدة برانت، قائدة الفريق
 sit: Nada präsentiert der Standortleitung in zehn Minuten die Ergebnisse der Kundenumfrage (1.200 Antworten) und schlägt Maßnahmen vor. Herr Vogel ist bekannt für kritische Fragen. | تعرض ندى في 10 دقائق على إدارة الفرع نتائج استبيان العملاء (1.200 رد) وتقترح إجراءات. السيد فوجل معروف بأسئلته الصعبة.
 A: Guten Morgen, Herr Vogel, guten Morgen, Frau Brandt. Meine Präsentation befasst sich mit den Ergebnissen der Kundenumfrage im ersten Quartal. | صباح الخير يا سيد فوجل، صباح الخير يا سيدة برانت. عرضي عن نتائج استبيان العملاء في الربع الأول.
 A: Wussten Sie eigentlich, dass sich die Beschwerden über unfreundliche Agenten in drei Monaten halbiert haben? | هل كنتم تعرفون أن الشكاوى من الموظفين غير اللطفاء انخفضت إلى النصف في 3 شهور؟
@@ -60,12 +60,12 @@ A: So viel zu den Zahlen. Damit komme ich zu den Ursachen. In den Kommentaren sc
 A: Gleichzeitig sagen 40 Prozent, die Wartezeit am Montagvormittag sei zu lang. | وفي نفس الوقت يقول 40% إن وقت الانتظار يوم الاثنين صباحًا طويل.
 B: Darf ich kurz unterbrechen? Ist der Anstieg nicht einfach Zufall? Vielleicht haben nur zufriedene Kunden geantwortet. | هل يمكن أن أقاطع لحظة؟ ألا يمكن أن تكون هذه الزيادة صدفة؟ ربما رد الراضون فقط.
 A: Das ist eine berechtigte Frage. Die Umfrage wird nach jedem dritten Anruf automatisch verschickt, also auch an unzufriedene Kunden. Die Rücklaufquote lag bei 18 Prozent, ähnlich wie im Vorjahr. | سؤال في محله. يُرسل الاستبيان تلقائيًا بعد كل ثالث مكالمة، أي للعملاء الغاضبين أيضًا. ونسبة الردود كانت 18%، قريبة من السنة الماضية.
-B: Gut. Und wie viele Anrufe haben wir montags im Vergleich zu den anderen Tagen? | تمام. وعندنا كام مكالمة يوم الاتنين مقارنةً بباقي الأيام؟
+B: Gut. Und wie viele Anrufe haben wir montags im Vergleich zu den anderen Tagen? | حسنًا. وكم مكالمة تصلنا يوم الاثنين مقارنةً بباقي الأيام؟
 A: Ungefähr 30 Prozent mehr als dienstags. Die genaue Zahl pro Stunde habe ich gerade nicht im Kopf – die reiche ich Ihnen bis morgen nach. | حوالي 30% أكثر من الثلاثاء. لا أتذكر الرقم بالضبط في الساعة الآن، سأرسله لك غدًا.
 C: Das kann ich bestätigen. Montags zwischen neun und elf ist es am schlimmsten. | وأنا أؤكد ذلك. يوم الاثنين من 9 إلى 11 يكون الوضع في أسوأ حالاته.
-A: Danke, Frau Brandt. Damit komme ich zum letzten Teil, unseren Vorschlägen: erstens zwei zusätzliche Agenten am Montagvormittag, zweitens ein Rückrufservice statt Warteschleife und drittens den neuen Gesprächsleitfaden für alle Teams. | شكرًا يا فراو برانت. وبكده أنتقل للجزء الأخير، اقتراحاتنا: أولًا موظفين زيادة يوم الاتنين الصبح، تانيًا خدمة رجوع المكالمة بدل الانتظار، وتالتًا الدليل الجديد لكل الفرق.
+A: Danke, Frau Brandt. Damit komme ich zum letzten Teil, unseren Vorschlägen: erstens zwei zusätzliche Agenten am Montagvormittag, zweitens ein Rückrufservice statt Warteschleife und drittens den neuen Gesprächsleitfaden für alle Teams. | شكرًا يا سيدة برانت. وبذلك أنتقل إلى الجزء الأخير، وهو اقتراحاتنا: أولًا موظفون إضافيون صباح الاثنين، وثانيًا خدمة معاودة الاتصال بدلًا من الانتظار، وثالثًا الدليل الجديد لكل الفرق.
 B: Und was kostet das? | وكم يكلّف ذلك؟
-A: Die zwei Agenten verschieben wir aus der ruhigeren Freitagsschicht, das kostet also nichts zusätzlich. Der Rückrufservice ist in unserer Software schon enthalten. | سننقل الموظفين الاثنين من شيفت الجمعة الأهدأ، أي بدون تكلفة إضافية. وخدمة معاودة الاتصال موجودة أصلًا في نظامنا.
+A: Die zwei Agenten verschieben wir aus der ruhigeren Freitagsschicht, das kostet also nichts zusätzlich. Der Rückrufservice ist in unserer Software schon enthalten. | سننقل الموظفين الاثنين من وردية الجمعة الأهدأ، أي بدون تكلفة إضافية. وخدمة معاودة الاتصال موجودة أصلًا في نظامنا.
 A: Zusammenfassend lässt sich sagen: Der neue Leitfaden wirkt, und mit zwei kleinen Änderungen können wir auch die Wartezeit senken. Vielen Dank für Ihre Aufmerksamkeit. Für Fragen stehe ich gern zur Verfügung. | باختصار: الدليل الجديد يعطي نتيجة، وبتغييرين صغيرين نستطيع أن نقلل وقت الانتظار أيضًا. شكرًا على انتباهكم. وأنا موجودة للإجابة عن أسئلتكم.
 B: Danke, Frau Hamdy. Überzeugend und gut vorbereitet. Wir testen Ihre Vorschläge ab April für zwei Monate. | شكرًا يا سيدة حمدي. مقنع ومُعدّ جيدًا. سنجرّب اقتراحاتك من أبريل لمدة شهرين.
 
@@ -78,7 +78,7 @@ gt: sein | sei | seien
 gt: haben | habe | hätten (Ersatz)
 gt: können / müssen | könne / müsse | könnten / müssten (Ersatz)
 gt: Vergangenheit | habe … gewartet / sei … gekommen | hätten … gewartet / seien … gekommen
-gx: Viele Kunden schreiben, die Agenten seien freundlicher geworden. | عملاء كتير كاتبين إن الموظفين بقوا ألطف.
+gx: Viele Kunden schreiben, die Agenten seien freundlicher geworden. | كتب كثير من العملاء أن الموظفين صاروا ألطف.
 gx: 40 Prozent sagen, die Wartezeit sei am Montag zu lang. | يقول 40% إن الانتظار يوم الاثنين طويل.
 gx: Eine Kundin schreibt, man habe ihr endlich zugehört. | عميلة كاتبة إنهم أخيرًا سمعوها.
 gq: Ein Kunde schreibt, die Hotline ___ immer besetzt. | sei ; ist gewesen ; wäre gewesen | Konjunktiv I von sein → sei.
@@ -112,7 +112,7 @@ tr: شكرًا على انتباهكم. | Vielen Dank für Ihre Aufmerksamkeit.
 shadow: 1, 2, 3, 4, 5, 8, 15
 dict: 3, 4, 6, 10, 15
 
-role: A | Präsentierende/r | Halten Sie eine 5-Minuten-Präsentation zu einer Grafik, die der Trainer verteilt (z. B. Anrufgründe nach Kategorie). Benutzen Sie alle Phasen, mindestens zwei Konjunktiv-I-Sätze und reagieren Sie auf zwei kritische Fragen. | قدّم عرضًا 5 دقائق عن رسم بياني يوزعه المدرّب (مثلًا أسباب المكالمات حسب الفئة). استخدم كل المراحل، وجملتي Konjunktiv I على الأقل، ورد على سؤالين صعبين.
+role: A | Präsentierende/r | Halten Sie eine 5-Minuten-Präsentation zu einer Grafik, die der Trainer verteilt (z. B. Anrufgründe nach Kategorie). Benutzen Sie alle Phasen, mindestens zwei Konjunktiv-I-Sätze und reagieren Sie auf zwei kritische Fragen. | قدّم عرضًا مدته 5 دقائق عن رسم بياني يوزعه المدرّب (مثلًا أسباب المكالمات حسب الفئة). استخدم كل المراحل، وجملتي Konjunktiv I على الأقل، ورد على سؤالين صعبين.
 role: B | Standortleitung (Publikum) | Stellen Sie zwei kritische Fragen: eine zur Methode („Ist das repräsentativ?“) und eine, die der/die Präsentierende wahrscheinlich nicht beantworten kann. Achten Sie darauf, ob die Antwort ehrlich und verbindlich ist. | اسأل سؤالين صعبين: واحدًا عن المنهجية („هل هذا ممثل للواقع؟“)، وواحدًا غالبًا لا يعرف المقدّم إجابته. لاحظ إن كان الرد أمينًا ومحددًا.
 
 write: Schreiben Sie eine Management-Zusammenfassung (Executive Summary) der Präsentation: Ziel, drei Kernergebnisse mit Zahlen, zwei Kundenaussagen im Konjunktiv I, drei Maßnahmen, Kosten, nächster Schritt. | اكتب ملخص للإدارة (Executive Summary) للعرض: الهدف، 3 نتايج أساسية بالأرقام، كلامين لعملاء بالـ Konjunktiv I، 3 إجراءات، التكلفة، والخطوة الجاية. | 140 | 200
@@ -123,7 +123,7 @@ model: Kundenstimmen: Viele Kunden schreiben, die Agenten seien deutlich freundl
 model: Maßnahmen: zwei zusätzliche Agenten montags von 9 bis 11 Uhr (aus der Freitagsschicht), Rückrufservice statt Warteschleife, Einführung des Leitfadens in allen Teams.
 model: Kosten: keine zusätzlichen Personalkosten; der Rückrufservice ist in der vorhandenen Software enthalten.
 model: Nächster Schritt: Testphase ab April für zwei Monate; Auswertung Anfang Juni. Die Anrufzahlen pro Stunde werden bis morgen nachgereicht; eine Entscheidung der Standortleitung ist noch offen.
-speak: Beschreiben Sie in 60–90 Sekunden eine Grafik Ihrer Wahl (z. B. aus einer Nachrichtenseite): Thema, wichtigste Entwicklung, Vergleich, mögliche Ursache, Fazit. | اوصف في 60–90 ثانية رسم بياني تختاره (مثلًا من موقع أخبار): الموضوع، أهم تطور، مقارنة، سبب محتمل، وخلاصة. | 90
+speak: Beschreiben Sie in 60–90 Sekunden eine Grafik Ihrer Wahl (z. B. aus einer Nachrichtenseite): Thema, wichtigste Entwicklung, Vergleich, mögliche Ursache, Fazit. | صف في 60–90 ثانية رسمًا بيانيًا تختاره (مثلًا من موقع أخبار): الموضوع، وأهم تطور، ومقارنة، وسببًا محتملًا، وخلاصة. | 90
 hw: Bereiten Sie eine 5-Minuten-Präsentation über Ihre Stadt oder Ihren Beruf vor (drei Folien). Nehmen Sie sie einmal komplett auf und zählen Sie Ihre Füllwörter. | جهّز عرضًا من 5 دقائق عن مدينتك أو شغلك (3 شرايح). سجّله مرة كاملة واحسب كلمات الحشو.
 
 plan: S1 | 10 | Ankommen | Jede Person nennt in einem Satz das Thema einer Präsentation, die sie gern halten würde.

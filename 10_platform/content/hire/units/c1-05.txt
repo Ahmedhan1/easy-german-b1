@@ -1,8 +1,8 @@
 @unit c1-05 | C1 | message-square | Feedback geben und annehmen | إعطاء الفيدباك واستقباله | Giving and receiving feedback
-goal: Ich kann konstruktive Kritik äußern: Ich-Botschaft, konkretes Beispiel, Vorschlag (Sandwich-Methode). | أقدر أقول نقد بنّاء: رسالة بصيغة „أنا“، مثال محدد، واقتراح (طريقة السندوتش).
+goal: Ich kann konstruktive Kritik äußern: Ich-Botschaft, konkretes Beispiel, Vorschlag (Sandwich-Methode). | أستطيع أن أقدّم نقدًا بنّاءً: رسالة بصيغة „أنا“، ومثال محدد، واقتراح (طريقة الشطيرة).
 goal: Ich kann Kritik professionell annehmen, nachfragen und mich nicht rechtfertigen. | أستطيع أن أستقبل النقد باحترافية، أسأل للتوضيح، ولا أبرّر.
-goal: Ich kann im Coaching-Gespräch nach einem Call Monitoring Ziele vereinbaren. | أقدر في جلسة الكوتشينج بعد مراجعة المكالمة أتفق على أهداف.
-goal: Ich kann über Vergangenes hypothetisch sprechen (Ich hätte … sollen; Es wäre besser gewesen, wenn …). | أقدر أتكلم عن الماضي بشكل افتراضي (Ich hätte … sollen; Es wäre besser gewesen, wenn …).
+goal: Ich kann im Coaching-Gespräch nach einem Call Monitoring Ziele vereinbaren. | أستطيع في جلسة التوجيه بعد مراجعة المكالمة أن أتفق على أهداف.
+goal: Ich kann über Vergangenes hypothetisch sprechen (Ich hätte … sollen; Es wäre besser gewesen, wenn …). | أستطيع أن أتكلم عن الماضي بشكل افتراضي (Ich hätte … sollen; Es wäre besser gewesen, wenn …).
 warm: Wie haben Sie zuletzt Kritik bekommen? Wie haben Sie reagiert? | كيف كانت آخر مرة انتُقدت فيها؟ وكيف رددت؟
 warm: Ist direkte Kritik in Deutschland unhöflich – oder ehrlich? | النقد المباشر في ألمانيا قلة ذوق – ولا صراحة؟
 warm: Was ist schwerer: Kritik geben oder Kritik bekommen? | ما الأصعب: أن تنتقد أم أن تُنتقد؟
@@ -27,7 +27,7 @@ w: der Gesprächsleitfaden, -fäden | دليل المكالمة | call script | 
 w: die Bewertung, -en | التقييم | evaluation | Ihre Bewertung lag bei 82 Prozent.
 w: das Verbesserungspotenzial | فرصة للتحسن | room for improvement | Beim Abschluss sehe ich Verbesserungspotenzial.
 w: auffallen (ist aufgefallen) | يلفت النظر | to strike, notice | Mir ist aufgefallen, dass …
-w: umsetzbar | ممكن يتنفذ | actionable | Das Feedback muss umsetzbar sein.
+w: umsetzbar | يمكن تنفيذه | actionable | Das Feedback muss umsetzbar sein.
 w: sich rechtfertigen | يبرّر | to justify oneself | Sie müssen sich nicht rechtfertigen.
 w: annehmen (hat angenommen) | يتقبّل | to accept | Ich nehme die Kritik an.
 w: wohlwollend | بنيّة طيبة | benevolent | Das Feedback war wohlwollend gemeint.
@@ -38,7 +38,7 @@ w: loben (hat gelobt) | يمدح | to praise | Ich möchte zuerst etwas loben.
 w: hätte … sollen | كان المفروض | should have | Ich hätte früher nachfragen sollen.
 w: es wäre besser gewesen | كان الأفضل | it would have been better | Es wäre besser gewesen, den Kunden zu fragen.
 
-r: Ankündigen | Ich würde dir gern ein Feedback zu dem Gespräch von gestern geben. Passt es dir jetzt? | حابب أديك فيدباك عن مكالمة امبارح. الوقت مناسب دلوقتي؟
+r: Ankündigen | Ich würde dir gern ein Feedback zu dem Gespräch von gestern geben. Passt es dir jetzt? | أودّ أن أعطيك ملاحظات عن مكالمة أمس. هل الوقت مناسب الآن؟
 r: Lob | Sehr gut fand ich, wie ruhig du am Anfang geblieben bist. | أعجبني جدًا كيف بقيت هادئًا في البداية.
 r: Ich-Botschaft | Mir ist aufgefallen, dass du dem Kunden dreimal ins Wort gefallen bist. | لاحظت إنك قاطعت العميل 3 مرات.
 r: Vorschlag | Ich schlage vor, dass du ihn ausreden lässt und dann kurz zusammenfasst. | أقترح أن تتركه يكمل كلامه ثم تلخّص بسرعة.
@@ -48,11 +48,11 @@ r: Annehmen | Da hast du recht. Ich hätte früher nachfragen sollen. | معك �
 r: Ziel | Was wäre ein realistisches Ziel bis zum nächsten Monitoring? | ما الهدف الواقعي حتى المراجعة القادمة؟
 r: Abschluss | Insgesamt bist du auf einem sehr guten Weg. Das möchte ich ausdrücklich sagen. | عمومًا أنت على طريق جيد جدًا. وأريد أن أقول ذلك بوضوح.
 
-who: A | Frau Hartmann, Qualitätscoach | فراو هارتمان، مدربة الجودة
+who: A | Frau Hartmann, Qualitätscoach | السيدة هارتمان، مدربة الجودة
 who: B | Omar Galal, Agent | عمر جلال، موظف
 sit: Coaching nach dem monatlichen Call Monitoring. Omars Bewertung: 78 Prozent (Ziel: 85). Ein Anruf mit einer Kundin, die ihre Rechnung nicht verstanden hat, lief schlecht. | جلسة تدريب بعد مراجعة المكالمات الشهرية. تقييم عمر: 78% (الهدف 85). مكالمة مع عميلة لم تفهم فاتورتها لم تكن جيدة.
 A: Hallo Omar, danke, dass du dir Zeit nimmst. Wir sprechen heute über zwei Gespräche aus dem Monitoring. Passt es dir jetzt? | أهلًا يا عمر، شكرًا لأن عندك وقتًا. نتكلم اليوم عن مكالمتين من المراجعة. هل الوقت مناسب؟
-B: Ja, passt. Ich bin ehrlich gesagt ein bisschen nervös. | أيوه، مناسب. بصراحة متوتر شوية.
+B: Ja, passt. Ich bin ehrlich gesagt ein bisschen nervös. | نعم، مناسب. بصراحة أنا متوتر قليلًا.
 A: Das verstehe ich, musst du aber nicht sein. Ich fange mit etwas Positivem an: Deine Begrüßung und dein Ton sind wirklich freundlich. Zwei Kunden haben dich sogar in der Umfrage erwähnt. | أفهم ذلك، لكن لا داعي للقلق. سأبدأ بشيء إيجابي: ترحيبك ونبرة صوتك لطيفان جدًا. ذكرك عميلان بالاسم في الاستبيان أيضًا.
 B: Oh, das wusste ich nicht. Das freut mich. | أوه، لم أكن أعرف. هذا يفرحني.
 A: Beim Gespräch mit Frau Weiß ist mir allerdings etwas aufgefallen. Sie hat ihre Rechnung nicht verstanden, und du hast ihr in zwei Minuten alle Positionen erklärt – sehr schnell und mit vielen Fachwörtern. | لكن في مكالمة السيدة فايس لاحظت شيئًا. هي لم تفهم الفاتورة، وأنت شرحت لها كل البنود في دقيقتين، بسرعة كبيرة وبمصطلحات كثيرة.
@@ -66,7 +66,7 @@ B: Das war mir gar nicht bewusst. Darf ich die Aufnahme noch einmal hören? | ل
 A: Natürlich, wir hören uns die Stelle gleich zusammen an. Was wäre für dich ein realistisches Ziel bis zum nächsten Monitoring? | طبعًا، نسمع هذا الجزء معًا الآن. ما الهدف الواقعي بالنسبة لك حتى المراجعة القادمة؟
 B: Ich würde sagen: bei Rechnungsfragen immer zuerst fragen, was genau unklar ist. Und die Kunden ausreden lassen. | أقول: في أسئلة الفواتير أسأل أولًا دائمًا ما الذي ليس واضحًا بالضبط. وأترك العملاء يكملون كلامهم.
 A: Sehr gut, das halten wir so fest. Ziel: 85 Prozent. Und Omar – insgesamt bist du auf einem sehr guten Weg. Das möchte ich ausdrücklich sagen. | ممتاز، نكتب ذلك هكذا. الهدف: 85%. ويا عمر، عمومًا أنت على طريق جيد جدًا. وأريد أن أقول ذلك بوضوح.
-B: Danke, Frau Hartmann. Das Gespräch war fairer, als ich dachte. | شكرًا يا فراو هارتمان. الجلسة كانت أعدل مما كنت متخيل.
+B: Danke, Frau Hartmann. Das Gespräch war fairer, als ich dachte. | شكرًا يا سيدة هارتمان. كانت الجلسة أكثر إنصافًا مما تخيلت.
 
 g: Konjunktiv II der Vergangenheit | الـ Konjunktiv II في الماضي | Past subjunctive
 gr: نستخدمه لنتكلم عن شيء لم يحدث في الماضي (ندم، نقد، بديل): hätte / wäre + Partizip II. Ich hätte nachgefragt. / Sie wäre zufriedener gewesen. | Unreal past: hätte/wäre + past participle.
@@ -88,20 +88,20 @@ gq: Du hättest nur einen Punkt erklären ___. | können ; gekonnt ; zu können 
 gq: Wenn der Techniker pünktlich gekommen ___, hätte es keine Beschwerde gegeben. | wäre ; hätte ; würde | kommen → sein → wäre.
 gq: Mir ist ___, dass du dem Kunden ins Wort gefallen bist. | aufgefallen ; aufgefällt ; auffallen | auffallen → ist aufgefallen.
 gq: Ich schlage vor, ___ du den Kunden zuerst fragst. | dass ; ob ; wenn | vorschlagen, dass.
-mist: Ich hätte sollen nachfragen. | Ich hätte nachfragen sollen. | الفعل المساعد في الآخر خالص.
+mist: Ich hätte sollen nachfragen. | Ich hätte nachfragen sollen. | الفعل المساعد في آخر الجملة تمامًا.
 mist: Du hast schon wieder alles falsch gemacht. | Mir ist aufgefallen, dass … Ich schlage vor, dass … | نقد بصيغة „أنا“ وبمثال واقتراح.
 mist: Ja, aber das war nicht meine Schuld, weil … | Danke, das ist hilfreich. Darf ich kurz nachfragen, …? | لا تبرّر، بل اسأل وتعلّم.
 
 q: Was lobt Frau Hartmann zuerst? | Omars Begrüßung und seinen freundlichen Ton ; seine Geschwindigkeit ; seine Fachwörter | البداية الإيجابية.
 q: Was war das Problem im Gespräch mit Frau Weiß? | zu schnell, zu viele Fachwörter, alles erklärt statt nachzufragen ; er war unhöflich ; er hat aufgelegt | الشرح السريع.
-q: Warum war Omars Strategie am Ende nicht effizient? | Die Kundin hat zweimal zurückgerufen. ; Er hat Überstunden gemacht. ; Der Chef war böse. | مكالمتين زيادة.
+q: Warum war Omars Strategie am Ende nicht effizient? | Die Kundin hat zweimal zurückgerufen. ; Er hat Überstunden gemacht. ; Der Chef war böse. | مكالمتان إضافيتان.
 q: Wie reagiert Omar auf die Kritik? | Er nimmt sie an, fragt nach und möchte die Aufnahme hören. ; Er wird wütend. ; Er schweigt. | تقبّل محترف.
 q: Was ist Omars Ziel? | bei Rechnungsfragen zuerst nachfragen und Kunden ausreden lassen ; schneller sprechen ; mehr verkaufen | الهدف.
 rf: Omar hatte 85 Prozent im Monitoring. | f | 78%.
 rf: Frau Hartmann schließt mit einem ehrlichen Lob. | r | Sandwich.
 rf: Omar rechtfertigt sich am Anfang ein bisschen. | r | „Ja, aber ich wollte …“
 
-tr: حابب أديك فيدباك عن مكالمة امبارح. | Ich würde dir gern ein Feedback zu dem Gespräch von gestern geben.
+tr: أودّ أن أعطيك ملاحظات عن مكالمة أمس. | Ich würde dir gern ein Feedback zu dem Gespräch von gestern geben.
 tr: لاحظت إنك قاطعت العميل مرتين. | Mir ist aufgefallen, dass du dem Kunden zweimal ins Wort gefallen bist.
 tr: كان الأفضل أن تسأل أولًا. | Es wäre besser gewesen, wenn du zuerst gefragt hättest.
 tr: معك حق. كان يجب أن أسأل قبل ذلك. | Da hast du recht. Ich hätte früher nachfragen sollen.
@@ -114,7 +114,7 @@ dict: 3, 9, 10, 11, 15
 role: A | Coach / Teamleitung | Sie haben ein Gespräch Ihres Partners gehört (aus der Hausaufgabe oder einem Rollenspiel). Geben Sie in fünf Minuten Feedback nach der Sandwich-Methode, mit zwei Ich-Botschaften, einem Satz „Es wäre besser gewesen, wenn …“ und einer Zielvereinbarung. | سمعت مكالمة لزميلك (من الواجب أو تمثيل). أعطِ ملاحظاتك في 5 دقائق بطريقة السندوتش، برسالتين بصيغة „أنا“، وجملة „Es wäre besser gewesen, wenn …“، واتفاق على هدف.
 role: B | Agent/in | Reagieren Sie zuerst defensiv („Aber der Kunde war schwierig …“). Danach nehmen Sie die Kritik an, fragen einmal nach und schlagen selbst ein Ziel vor. | رد في البداية بدفاع („لكن العميل كان صعبًا …“). ثم تقبّل النقد، اسأل مرة، واقترح هدفًا بنفسك.
 
-write: Schreiben Sie nach dem Coaching eine Zusammenfassung an Omar (Du-Form): zwei Stärken, zwei Entwicklungsfelder mit Beispielen, Ziele und nächster Termin. Benutzen Sie mindestens drei Formen des Konjunktivs II der Vergangenheit. | اكتب بعد الكوتشينج ملخص لعمر (بصيغة du): نقطتين قوة، نقطتين للتطوير بأمثلة، الأهداف، والميعاد الجاي. استخدم 3 صيغ Konjunktiv II في الماضي على الأقل. | 120 | 180
+write: Schreiben Sie nach dem Coaching eine Zusammenfassung an Omar (Du-Form): zwei Stärken, zwei Entwicklungsfelder mit Beispielen, Ziele und nächster Termin. Benutzen Sie mindestens drei Formen des Konjunktivs II der Vergangenheit. | اكتب بعد جلسة التوجيه ملخصًا لعمر (بصيغة du): نقطتي قوة، ونقطتين للتطوير مع أمثلة، والأهداف، والموعد القادم. استخدم 3 صيغ Konjunktiv II في الماضي على الأقل. | 120 | 180
 model: Betreff: Zusammenfassung unseres Coachings vom 18. April
 model: Hallo Omar,
 model: danke noch einmal für das offene Gespräch heute. Hier die wichtigsten Punkte:

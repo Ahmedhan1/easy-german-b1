@@ -1,26 +1,26 @@
 @unit b1-05 | B1 | shopping-cart | Rückgabe, Umtausch, Erstattung | المرتجعات والاستبدال واسترداد المال | Returns, exchanges and refunds
-goal: Ich kann die Regeln für Rückgabe und Umtausch erklären (Frist, Kassenbon, Zustand). | أقدر أشرح قواعد الإرجاع والاستبدال (المدة، الفاتورة، حالة المنتج).
-goal: Ich kann nach dem Grund fragen und einen Defekt genau aufnehmen. | أقدر أسأل عن السبب وأسجّل العيب بالتفصيل.
+goal: Ich kann die Regeln für Rückgabe und Umtausch erklären (Frist, Kassenbon, Zustand). | أستطيع أن أشرح قواعد الإرجاع والاستبدال (المدة، الفاتورة، حالة المنتج).
+goal: Ich kann nach dem Grund fragen und einen Defekt genau aufnehmen. | أستطيع أن أسأل عن السبب وأسجّل العيب بالتفصيل.
 goal: Ich kann sagen, was der Kunde tun muss und was erlaubt ist (müssen, können, dürfen). | أستطيع أن أقول ما يجب على العميل فعله وما المسموح (müssen, können, dürfen).
-goal: Ich kann „Nein“ freundlich sagen und eine Alternative anbieten. | أقدر أقول „لأ“ بلطف وأعرض بديل.
+goal: Ich kann „Nein“ freundlich sagen und eine Alternative anbieten. | أستطيع أن أقول „لا“ بلطف وأعرض بديلًا.
 warm: Haben Sie schon einmal etwas zurückgegeben? Wie war das? | هل أرجعت شيئًا من قبل؟ كيف كانت التجربة؟
 warm: Ist Umtausch in Ägypten einfach oder schwer? Was ist in Deutschland anders? | هل الاستبدال في مصر سهل أم صعب؟ وما المختلف في ألمانيا؟
 warm: Wie sagt man einem Kunden „Nein“, ohne dass er wütend wird? | كيف تقول للعميل „لا“ دون أن يغضب؟
 
 video: sUwLje72uws | 0 | 420 | Deutsch kurz & klar | Etwas zurückgeben auf Deutsch: So klappt der Umtausch
-vpre: Sehen Sie die Szenen am Serviceschalter. Notieren Sie: Was fragt die Verkäuferin? Was antwortet der Kunde? | شاهد المشاهد عند شباك الخدمة. اكتب: ماذا تسأل البائعة؟ وبماذا يجيب العميل؟
-vq: Was fragt die Mitarbeiterin zuerst? | Was ist der Grund? ; Wie heißen Sie? ; Wo wohnen Sie? | أول سؤال: السبب إيه؟
+vpre: Sehen Sie die Szenen am Serviceschalter. Notieren Sie: Was fragt die Verkäuferin? Was antwortet der Kunde? | شاهد المشاهد عند نافذة الخدمة. اكتب: ماذا تسأل البائعة؟ وبماذا يجيب العميل؟
+vq: Was fragt die Mitarbeiterin zuerst? | Was ist der Grund? ; Wie heißen Sie? ; Wo wohnen Sie? | السؤال الأول: ما السبب؟
 vq: Was braucht man meistens für eine Rückgabe? | den Kassenbon ; den Personalausweis ; die Kreditkarte | الإيصال (Kassenbon).
 vq: Was kann man fragen, wenn man den Bon nicht findet? | Geht es auch ohne Kassenbon? ; Wo ist das Geld? ; Darf ich nach Hause? | „هل يمكن بدون إيصال؟“ – والقرار للمحل.
 vq: Warum gibt der Kunde den Pullover zurück? | Er ist ihm zu klein. ; Er ist kaputt. ; Die Farbe gefällt ihm nicht. | المقاس صغير.
-vq: Was möchte der Kunde bei der Jacke? | die gleiche Jacke in einer anderen Größe ; sein Geld zurück ; eine andere Farbe | عايز يبدّل بمقاس L.
+vq: Was möchte der Kunde bei der Jacke? | die gleiche Jacke in einer anderen Größe ; sein Geld zurück ; eine andere Farbe | يريد استبداله بمقاس L.
 more: jTbvZiZkt4A | Hamburg Deutsch Podcast | Online Shopping in German | كمّل قصة توبي والجاكيت: 3 طلبات و2 مرتجع!
 listen: DW – Langsam gesprochene Nachrichten | https://learngerman.dw.com/de/langsam-gesprochene-nachrichten/s-60040332 | خبر في اليوم.
 
 w: die Rückgabe, -n | الإرجاع | return | Die Rückgabe ist innerhalb von 30 Tagen möglich.
 w: zurückgeben (hat zurückgegeben) | يرجّع | to return | Ich möchte die Jacke zurückgeben.
 w: der Umtausch | الاستبدال | exchange | Ein Umtausch ist kein Problem.
-w: umtauschen (hat umgetauscht) | يبدّل | to exchange | Kann ich die Schuhe umtauschen?
+w: umtauschen (hat umgetauscht) | يستبدل | to exchange | Kann ich die Schuhe umtauschen?
 w: die Erstattung, -en | استرداد المال | refund | Die Erstattung dauert fünf Werktage.
 w: erstatten (hat erstattet) | يعيد المال | to refund | Wir erstatten Ihnen den vollen Betrag.
 w: der Kassenbon, -s | الإيصال / الفاتورة | receipt | Haben Sie den Kassenbon noch?
@@ -40,23 +40,23 @@ w: die Kulanz | تساهل / مراعاة للعميل | goodwill | Aus Kulanz t
 
 r: Grund | Darf ich fragen, warum Sie den Artikel zurückgeben möchten? | هل يمكن أن أعرف لماذا تريد إرجاع المنتج؟
 r: Grund | Was genau funktioniert nicht? | ما الذي لا يعمل بالضبط؟
-r: Regel | Sie können die Ware innerhalb von 30 Tagen zurückgeben. | تقدر ترجّع المنتج خلال 30 يوم.
+r: Regel | Sie können die Ware innerhalb von 30 Tagen zurückgeben. | يمكنك إرجاع المنتج خلال 30 يومًا.
 r: Regel | Dafür müssen Sie uns den Kassenbon zeigen. | لهذا يجب أن ترينا الإيصال.
 r: Optionen | Möchten Sie lieber Ihr Geld zurück oder einen Umtausch? | هل تحب استرداد المال أم الاستبدال؟
 r: Nein sagen | Das ist leider nicht möglich, weil … Aber ich kann Ihnen … anbieten. | للأسف هذا غير ممكن لأن … لكن أستطيع أن أعرض عليك …
-r: Nein sagen | Ich verstehe Ihren Ärger. Leider ist die Frist abgelaufen. | فاهم زعلك. للأسف المدة خلصت.
-r: Erstattung | Wir erstatten Ihnen den Betrag innerhalb von fünf Werktagen. | هنرجّعلك المبلغ خلال 5 أيام عمل.
+r: Nein sagen | Ich verstehe Ihren Ärger. Leider ist die Frist abgelaufen. | أتفهّم انزعاجك. للأسف انتهت المدة.
+r: Erstattung | Wir erstatten Ihnen den Betrag innerhalb von fünf Werktagen. | سنعيد إليك المبلغ خلال 5 أيام عمل.
 r: Ablauf | Bitte drucken Sie den Rücksendeschein aus und bringen Sie das Paket zur Post. | اطبع ورقة الإرجاع ووديّ الطرد البوستة.
 
 who: A | Sara Mahmoud, Kundenservice TechHaus | سارة محمود، خدمة عملاء TechHaus
-who: B | Frau Neumann, Kundin | فراو نويمان، عميلة
+who: B | Frau Neumann, Kundin | السيدة نويمان، عميلة
 sit: Eine Kundin hat Kopfhörer online gekauft. Ein Ohrhörer funktioniert nicht. Die 30-Tage-Frist ist vorbei. | عميلة اشترت سماعات أونلاين. سماعة واحدة لا تعمل. ومدة الـ 30 يومًا انتهت.
-A: TechHaus Kundenservice, Sara Mahmoud. Was kann ich für Sie tun? | خدمة عملاء TechHaus، سارة محمود. أقدر أساعدك في إيه؟
+A: TechHaus Kundenservice, Sara Mahmoud. Was kann ich für Sie tun? | خدمة عملاء TechHaus، سارة محمود. كيف أستطيع أن أساعدك؟
 B: Guten Tag. Ich möchte meine Kopfhörer zurückgeben. Sie sind kaputt. | أهلًا. أريد أن أرجع سماعاتي. إنها تالفة.
-A: Das tut mir leid. Darf ich Ihre Bestellnummer haben? | آسفة. ممكن رقم الطلب؟
+A: Das tut mir leid. Darf ich Ihre Bestellnummer haben? | آسفة. ما رقم الطلب؟
 B: Ja: T H 8 8 4 0 2. | نعم: TH88402.
 A: Danke. Ich sehe, Sie haben die Kopfhörer am 2. April gekauft. Was genau funktioniert nicht? | شكرًا. أرى أنكِ اشتريتِ السماعات يوم 2 أبريل. ما الذي لا يعمل بالضبط؟
-B: Der linke Ohrhörer ist seit drei Tagen ganz still. Ich habe ihn schon geladen und neu verbunden. | السماعة الشمال ساكتة خالص من 3 أيام. شحنتها ووصلتها من جديد.
+B: Der linke Ohrhörer ist seit drei Tagen ganz still. Ich habe ihn schon geladen und neu verbunden. | السماعة اليسرى لا تعمل إطلاقًا منذ 3 أيام. شحنتها ووصلتها من جديد.
 A: Danke, das hilft mir. Die Rückgabefrist von 30 Tagen ist leider schon abgelaufen. | شكرًا، هذا يساعدني. للأسف مدة الإرجاع (30 يومًا) انتهت.
 B: Wie bitte? Ich muss also kaputte Kopfhörer behalten? | عفوًا؟ هل يجب أن أحتفظ بالسماعات التالفة؟
 A: Nein, keine Sorge. Die Kopfhörer haben zwei Jahre Garantie. Sie können sie also kostenlos reparieren lassen oder umtauschen. | لا، لا تقلقي. على السماعات ضمان سنتين. يمكنكِ إصلاحها مجانًا أو استبدالها.
@@ -71,8 +71,8 @@ A: Gern geschehen. Die E-Mail kommt in den nächsten Minuten. Auf Wiederhören, 
 
 g: Modalverben: müssen, können, dürfen, sollen | الأفعال المساعدة: müssen, können, dürfen, sollen | Modal verbs
 gr: الفعل المساعد في المكان التاني والفعل الأساسي (Infinitiv) في الآخر: Sie können die Ware zurückgeben. | Modal in position 2, the main verb (infinitive) at the end.
-gr: müssen = لازم. können = يقدر / ممكن. dürfen = مسموح. sollen = من المفروض / شخص طلب ذلك. „nicht müssen“ = ليس ضروريًا (وليس ممنوعًا!). „nicht dürfen“ = ممنوع. | müssen = must, können = can, dürfen = may, sollen = should. nicht müssen = don't have to; nicht dürfen = must not.
-gr: مع ich وer/sie/es التصريف من غير نهاية: ich muss, er kann, sie darf, er soll. | ich/er forms have no ending: ich muss, er kann.
+gr: müssen = يجب. können = يستطيع / يمكن. dürfen = مسموح. sollen = ينبغي / طلب شخص ذلك. „nicht müssen“ = ليس ضروريًا (وليس ممنوعًا!). „nicht dürfen“ = ممنوع. | müssen = must, können = can, dürfen = may, sollen = should. nicht müssen = don't have to; nicht dürfen = must not.
+gr: مع ich وer/sie/es التصريف من دون نهاية: ich muss, er kann, sie darf, er soll. | ich/er forms have no ending: ich muss, er kann.
 gt: | müssen | können | dürfen | sollen
 gt: ich | muss | kann | darf | soll
 gt: du | musst | kannst | darfst | sollst
@@ -80,21 +80,21 @@ gt: er/sie | muss | kann | darf | soll
 gt: wir/Sie | müssen | können | dürfen | sollen
 gx: Sie müssen nur das Paket zur Post bringen. | عليكِ فقط أن تأخذي الطرد إلى البريد.
 gx: Sie müssen die Originalverpackung nicht haben. | ليس ضروريًا أن تكون معكِ العلبة الأصلية.
-gx: Getragene Unterwäsche dürfen wir nicht zurücknehmen. | ممنوع نرجّع الملابس الداخلية الملبوسة.
+gx: Getragene Unterwäsche dürfen wir nicht zurücknehmen. | لا يجوز إرجاع الملابس الداخلية المستعملة.
 gq: Sie ___ die Ware innerhalb von 30 Tagen zurückgeben. | können ; müssen nicht ; dürfen nicht | هذا هو المسموح: Sie können.
 gq: Für den Umtausch ___ Sie den Kassenbon zeigen. | müssen ; dürfen ; sollen nicht | شرط ضروري → müssen.
 gq: Sie ___ die Originalverpackung nicht haben. Ein Karton reicht. | müssen ; dürfen ; können | „ليس ضروريًا“ = nicht müssen.
 gq: Aus hygienischen Gründen ___ wir Ohrringe nicht zurücknehmen. | dürfen ; müssen ; darf | ممنوع → nicht dürfen.
 gq: Die Kundin sagt, ich ___ sie heute zurückrufen. | soll ; sollst ; sollen | شخص طلب ذلك → sollen.
 gq: ___ ich Ihnen den Rücksendeschein per E-Mail schicken? | Soll ; Muss ; Sollst | عرض خدمة: Soll ich …?
-gq: Er ___ das Gerät kostenlos reparieren lassen. | kann ; können ; kannt | er → kann (من غير نهاية).
+gq: Er ___ das Gerät kostenlos reparieren lassen. | kann ; können ; kannt | er → kann (من دون نهاية).
 gq: Du ___ das Ladekabel dazulegen. | musst ; muss ; müsst | du → musst.
 mist: Sie müssen nicht die Ware zurückgeben, das ist verboten. | Sie dürfen die Ware nicht zurückgeben. | „ممنوع“ = nicht dürfen، وليس nicht müssen.
 mist: Ich kann zurückgeben die Jacke. | Ich kann die Jacke zurückgeben. | الفعل الأساسي في آخر الجملة.
-mist: Er muss zu bringen das Paket. | Er muss das Paket bringen. | مع الأفعال المساعدة من غير „zu“.
+mist: Er muss zu bringen das Paket. | Er muss das Paket bringen. | مع الأفعال المساعدة من دون „zu“.
 
 q: Was ist das Problem mit den Kopfhörern? | Der linke Ohrhörer ist still. ; Das Kabel fehlt. ; Sie sind zu groß. | السماعة اليسرى لا تعمل.
-q: Warum ist eine normale Rückgabe nicht möglich? | Die 30-Tage-Frist ist abgelaufen. ; Sie hat keinen Kassenbon. ; Die Ware ist getragen. | المدة خلصت.
+q: Warum ist eine normale Rückgabe nicht möglich? | Die 30-Tage-Frist ist abgelaufen. ; Sie hat keinen Kassenbon. ; Die Ware ist getragen. | انتهت المدة.
 q: Welche Lösung gibt es trotzdem? | Garantie: Reparatur oder Umtausch ; einen Gutschein über 10 Euro ; gar keine | عليها ضمان سنتين.
 q: Was muss Frau Neumann ins Paket legen? | das Ladekabel ; die Originalverpackung ; den Kassenbon | قالت: حطّي الشاحن.
 q: Wie lange dauert der Umtausch normalerweise? | fünf bis sieben Werktage ; zwei Tage ; 30 Tage | من 5 لـ 7 أيام عمل.
@@ -104,10 +104,10 @@ rf: Sara schickt den Rücksendeschein per Post. | f | بالإيميل.
 
 tr: هل يمكن أن أعرف لماذا تريد إرجاع المنتج؟ | Darf ich fragen, warum Sie den Artikel zurückgeben möchten?
 tr: يجب أن ترينا الإيصال. | Sie müssen uns den Kassenbon zeigen.
-tr: للأسف مدة الإرجاع خلصت. | Leider ist die Rückgabefrist abgelaufen.
+tr: للأسف انتهت مدة الإرجاع. | Leider ist die Rückgabefrist abgelaufen.
 tr: الجهاز عليه ضمان سنتين. | Das Gerät hat zwei Jahre Garantie.
 tr: العلبة الأصلية ليست ضرورية. | Sie brauchen die Originalverpackung nicht.
-tr: هنرجّعلك المبلغ خلال 5 أيام عمل. | Wir erstatten Ihnen den Betrag innerhalb von fünf Werktagen.
+tr: سنعيد إليك المبلغ خلال 5 أيام عمل. | Wir erstatten Ihnen den Betrag innerhalb von fünf Werktagen.
 tr: هل تحب استرداد المال أم الاستبدال؟ | Möchten Sie Ihr Geld zurück oder einen Umtausch?
 shadow: 5, 7, 9, 11, 13, 15
 dict: 6, 9, 11, 13, 15
@@ -123,7 +123,7 @@ model: Dafür müssen Sie nur den Rücksendeschein im Anhang ausdrucken und das 
 model: Nach dem Eingang bei uns dauert es etwa fünf bis sieben Werktage. Bitte sagen Sie uns, ob Sie eine Reparatur oder einen Umtausch möchten.
 model: Mit freundlichen Grüßen
 model: Sara Mahmoud, TechHaus Kundenservice
-speak: Ein Kunde möchte nach Ablauf der Frist zurückgeben. Sagen Sie freundlich Nein und bieten Sie eine Alternative an. Benutzen Sie mindestens drei Modalverben. | عميل عايز يرجّع بعد ما المدة خلصت. قول „لأ“ بلطف واعرض بديل. استخدم 3 أفعال مساعدة على الأقل. | 60
+speak: Ein Kunde möchte nach Ablauf der Frist zurückgeben. Sagen Sie freundlich Nein und bieten Sie eine Alternative an. Benutzen Sie mindestens drei Modalverben. | عميل يريد إرجاع سلعة بعد انتهاء المدة. قل „لا“ بلطف واعرض بديلًا. استخدم 3 أفعال مساعدة على الأقل. | 60
 hw: Suchen Sie die Rückgaberegeln eines deutschen Shops (Seite „Rücksendung“). Schreiben Sie drei Regeln mit müssen/können/dürfen auf. | دوّر على قواعد الإرجاع في موقع ألماني واكتب 3 قواعد بـ müssen/können/dürfen.
 
 plan: S1 | 10 | Ankommen | „Ich habe einmal … zurückgegeben, weil …“ – kurze Runde.

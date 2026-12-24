@@ -22,7 +22,7 @@ Viele Freunde haben am Anfang gesagt, dass eine Fernbeziehung nicht lange funkti
 Q mc | Wo haben sich Jana und Hamid kennengelernt? | in Dresden ; in Amman ; *in Wien | «… bei einem Austauschprogramm in Wien kennengelernt». | «… in Wien …».
 Q rf | Zwischen Dresden und Amman gibt es keine Zeitverschiebung. | f | توجد ساعة فرق في التوقيت. | There is a one-hour time difference.
 Q mc | Was ist für Jana am schwierigsten? | die Flüge ; *der Alltag ohne Hamid ; das Visum | «Am schwierigsten ist der Alltag». | «Am schwierigsten ist der Alltag».
-Q mc | Wie kochen sie „zusammen“? | Sie besuchen ein Restaurant. ; *Jeder kocht dasselbe Rezept in seiner Küche, per Handy verbunden. ; Hamids Mutter kocht für sie. | كل واحد في مطبخه والموبايل على الترابيزة. | Each in their own kitchen, phone on the table.
+Q mc | Wie kochen sie „zusammen“? | Sie besuchen ein Restaurant. ; *Jeder kocht dasselbe Rezept in seiner Küche, per Handy verbunden. ; Hamids Mutter kocht für sie. | كلٌّ في مطبخه، والهاتف على الطاولة. | Each in their own kitchen, phone on the table.
 Q rf | Hamids Visum war einmal erst kurz vor dem Flug fertig. | r | «… erst zwei Tage vor dem Flug fertig». | «… zwei Tage vor dem Flug …».
 Q mc | Was ist laut Hamid wichtig, während sie getrennt sind? | jeden Tag zu reisen ; *ein eigenes Leben mit Freunden und Hobbys ; keine Probleme zu besprechen | «… hat jeder sein eigenes Leben mit Freunden und Hobbys». | «… sein eigenes Leben …».
 Q mc | Was ist ihr gemeinsames Ziel? | in Wien zu leben ; *dass Hamid in Deutschland arbeitet ; zusammen zu studieren | «Nächstes Jahr möchte Hamid in Deutschland arbeiten». | «… in Deutschland arbeiten».
@@ -36,7 +36,7 @@ E jemandem das Gegenteil beweisen | إلى أن يثبت العكس | to prove s
 @text b1-lebensmittel
 lv B1
 title Zu gut für die Tonne
-ar أحسن من إنه يترمي
+ar أفضل من أن يُرمى
 en Too good for the bin
 img gen/b1-lebensmittel.webp
 min 6
@@ -57,7 +57,7 @@ Q mc | Bei welchen Produkten findet man ein Verbrauchsdatum? | bei Nudeln ; *bei
 Q rf | Bei Foodsharing bekommt man die Lebensmittel kostenlos. | r | «… und verteilen sie kostenlos». | «… verteilen sie kostenlos».
 Q mc | Was ist ein Fair-Teiler? | ein Supermarkt für arme Menschen ; *ein öffentlicher Kühlschrank ; eine App | «… öffentliche Kühlschränke …». | «… öffentliche Kühlschränke».
 Q mc | Was kann man laut Tanja Berger aus altem Brot machen? | einen Smoothie ; *Semmelknödel ; Kuchen | «Aus altem Brot macht man Semmelknödel». | «… Semmelknödel».
-Q order | Zahlen zur Verschwendung ; Gründe für die Verschwendung ; Initiativen gegen die Verschwendung ; Tipps für zu Hause | الأرقام، الأسباب، المبادرات، نصايح للبيت. | Figures, reasons, initiatives, tips.
+Q order | Zahlen zur Verschwendung ; Gründe für die Verschwendung ; Initiativen gegen die Verschwendung ; Tipps für zu Hause | الأرقام، الأسباب، المبادرات، نصائح للبيت. | Figures, reasons, initiatives, tips.
 V Lebensmittel ; wegwerfen ; Haushalt ; Reste ; Sonderangebot ; Mindesthaltbarkeitsdatum ; Hersteller ; Geschmack ; riechen ; Verschwendung ; Freiwillige ; einfrieren
 E Das stimmt aber nicht. | لكن هذا غير صحيح. | But that's not true.
 E sich von Sonderangeboten verführen lassen | ينجذب للعروض | to be tempted by special offers
@@ -66,7 +66,7 @@ E Man braucht nur ein bisschen Kreativität. | يحتاج قليلًا من ال
 @text b1-deutschlandticket
 lv B1
 title Quer durchs Land für 58 Euro
-ar ألمانيا كلها بـ ٥٨ يورو
+ar ألمانيا كلها بـ 58 يورو
 en Across the country for 58 euros
 img read/b1-deutschlandticket.webp
 min 6
@@ -123,9 +123,9 @@ Q mc | Was hat Mahmoud im Studienkolleg auch gelernt? | wie man eine Wohnung fin
 Q mc | Was ist Mahmouds Tipp? | spät bewerben ; *sich früh informieren ; nur Englisch lernen | «Informiert euch früh!» | «Informiert euch früh!»
 Q order | Wann man ein Studienkolleg braucht ; Wie das Studienkolleg aufgebaut ist ; Mahmouds Erfahrung ; Mahmouds Tipps | متى تحتاجه، تركيبه، تجربة محمود، نصائحه. | When needed, structure, experience, tips.
 V Abschluss ; anerkennen ; Zeugnis ; gleichwertig ; Abitur ; Studienkolleg ; Semester ; bestehen ; Aufnahmeprüfung ; verlangen ; selbstständig ; Frist
-E Der Weg führt über … | الطريق بيعدّي من … | The route goes via …
+E Der Weg führt über … | الطريق يمرّ عبر … | The route goes via …
 E eine Prüfung bestehen | ينجح في امتحان | to pass an exam
-E so viel wie möglich | على قد ما تقدر | as much as possible
+E so viel wie möglich | بقدر ما تستطيع | as much as possible
 
 @text b1-bewerbung
 lv B1
@@ -147,7 +147,7 @@ Dann fragt Herr Brandt, ob sie Erfahrung mit dem Programm SAP hat. Elif ist ehrl
 Am Ende fragt Herr Brandt: „Haben Sie noch Fragen an uns?“ Elif fragt, wie die Einarbeitung aussieht und ob es Möglichkeiten zur Weiterbildung gibt. Das macht einen guten Eindruck. Eine Woche später klingelt ihr Telefon: Sie hat die Stelle bekommen!
 ---
 Q mc | Für welche Stelle bewirbt sich Elif? | Lehrerin ; *Kauffrau für Büromanagement ; Programmiererin | «Die Firma sucht eine Kauffrau für Büromanagement». | «… eine Kauffrau für Büromanagement».
-Q rf | Elif hat sich nicht auf das Gespräch vorbereitet. | f | قرت الموقع واتمرّنت على الأسئلة مع صاحبتها. | She read the website and practised questions.
+Q rf | Elif hat sich nicht auf das Gespräch vorbereitet. | f | قرأت الموقع وتمرّنت على الأسئلة مع صديقتها. | She read the website and practised questions.
 Q mc | Wer ist Frau Kühn? | die Chefin der Firma ; *eine Mitarbeiterin der Personalabteilung ; Elifs Freundin | «… Frau Kühn aus der Personalabteilung». | «… aus der Personalabteilung».
 Q mc | Welche Schwäche nennt Elif? | Sie ist oft unpünktlich. ; *Sie ist manchmal zu perfektionistisch. ; Sie spricht schlecht Deutsch. | «… dass sie manchmal zu perfektionistisch ist». | «… zu perfektionistisch …».
 Q rf | Elif sagt ehrlich, dass sie nur wenig Erfahrung mit SAP hat. | r | «Nur ein bisschen. Aber ich lerne schnell …». | «Nur ein bisschen …».
@@ -155,7 +155,7 @@ Q mc | Was fragt Elif am Ende? | wie viel Urlaub sie bekommt ; *wie die Einarbei
 Q rf | Elif hat die Stelle nicht bekommen. | f | بعد أسبوع اتصلوا بها: حصلت على الوظيفة. | She got the job.
 Q order | Elif bekommt eine Einladung. ; Sie bereitet sich vor. ; Sie spricht über ihre Stärken und Schwächen. ; Sie stellt selbst Fragen. | الدعوة، التحضير، نقاط القوة والضعف، أسئلتها هي. | Invitation, preparation, strengths and weaknesses, her own questions.
 V Vorstellungsgespräch ; aufgeregt ; Vorbereitung ; Stärke ; Schwäche ; Abteilungsleiter ; Personalabteilung ; ehrlich ; Schulung ; Gehaltsvorstellung ; Einarbeitung ; Weiterbildung
-E Erzählen Sie etwas über sich. | احكيلنا عن نفسك. | Tell us about yourself.
+E Erzählen Sie etwas über sich. | حدّثنا عن نفسك. | Tell us about yourself.
 E Prioritäten setzen | يحدد الأولويات | to set priorities
 E einen guten Eindruck machen | يترك انطباعًا جيدًا | to make a good impression
 
@@ -185,7 +185,7 @@ Q mc | Wofür ist die Nummer 116 117? | für Notfälle mit Rettungswagen ; *für
 Q rf | Die Krankschreibung wird heute elektronisch an die Krankenkasse geschickt. | r | «… schickt die Praxis die Bescheinigung elektronisch an die Krankenkasse». | «… elektronisch an die Krankenkasse».
 Q mc | Warum sind Notaufnahmen oft überfüllt? | Es gibt zu wenige Krankenhäuser. ; *Viele kommen auch mit kleinen Problemen. ; Sie sind nur am Wochenende offen. | «… weil viele Menschen auch mit kleinen Problemen dorthin gehen». | «… mit kleinen Problemen …».
 Q mc | Wer zahlt keine Zuzahlung für Medikamente? | Rentner ; *Kinder und Jugendliche unter 18 ; Studenten | «Kinder und Jugendliche unter 18 Jahren zahlen nichts». | «… unter 18 Jahren zahlen nichts».
-Q order | Die Krankenversicherung ; Hausarzt und Facharzt ; Die Krankschreibung ; Notfälle und Bereitschaftsdienst | التأمين، الدكاترة، الأجازة المرضية، الطوارئ. | Insurance, doctors, sick note, emergencies.
+Q order | Die Krankenversicherung ; Hausarzt und Facharzt ; Die Krankschreibung ; Notfälle und Bereitschaftsdienst | التأمين، الأطباء، الإجازة المرضية، الطوارئ. | Insurance, doctors, sick note, emergencies.
 V krankenversichert ; Krankenkasse ; Beitrag ; Einkommen ; Hausarzt ; überweisen ; Facharzt ; Krankschreibung ; Notfall ; Rettungswagen ; Notaufnahme ; Zuzahlung
 E bei Bedarf | عند الحاجة | if necessary
 E Der Beitrag hängt vom Einkommen ab. | الاشتراك يعتمد على الدخل. | The contribution depends on income.
@@ -217,7 +217,7 @@ Q mc | Welches Risiko nennen Ärzte? | Kinder lernen zu viel. ; *Kinder schlafen
 Q mc | Was empfiehlt die Initiative „Schau hin!“? | Handys verbieten ; *gemeinsame Regeln aufstellen ; nur Lern-Apps erlauben | «… empfiehlt, mit den Kindern gemeinsame Regeln aufzustellen». | «… gemeinsame Regeln aufzustellen».
 Q rf | Bei Familie Schröder müssen nur die Kinder ihre Handys abgeben. | f | حتى الأهل يضعون هواتفهم في الصندوق. | The parents' phones go in the box too.
 Q mc | Was macht Familie Schröder jetzt abends öfter? | fernsehen ; *zusammen spielen oder reden ; früher schlafen | «… spielen wir abends wieder öfter zusammen oder reden einfach». | «… zusammen oder reden einfach».
-Q order | Wann Kinder ein Handy bekommen ; Vorteile ; Risiken ; Tipps und ein Beispiel | السن، المميزات، المخاطر، النصايح ومثال. | Age, advantages, risks, tips and an example.
+Q order | Wann Kinder ein Handy bekommen ; Vorteile ; Risiken ; Tipps und ein Beispiel | العمر، المزايا، المخاطر، النصائح ومثال. | Age, advantages, risks, tips and an example.
 V Gerät ; unsicher ; Bildschirm ; Vorteil ; erreichen ; ausgeschlossen ; Risiko ; Werbung ; empfehlen ; Regel ; Vorbild ; Streit
 E einerseits … andererseits … | من ناحية … ومن ناحية أخرى … | on the one hand … on the other hand …
 E ein gutes Vorbild sein | يكون قدوة جيدة | to be a good role model
@@ -255,7 +255,7 @@ Q order | Der Klimawandel in Deutschland ; Paula ; Detlef ; Amira | المقدم
 V Klimawandel ; Unwetter ; Hochwasser ; klimaneutral ; verursachen ; regional ; saisonal ; Solaranlage ; Strom ; leisten ; Maßnahme ; Einfluss
 E wenn es wirklich nicht anders geht | إذا لم يوجد أي حل آخر | if there's really no other way
 E Das können wir uns nicht leisten. | لا نستطيع أن نتحمّل ثمنه. | We can't afford that.
-E Einfluss nehmen auf | يأثّر على | to influence
+E Einfluss nehmen auf | يؤثّر في | to influence
 
 @text b1-verein
 lv B1
@@ -287,7 +287,7 @@ Q order | Zahlen über Vereine ; Was ein Verein ist ; Ibrahim und Waltraud erzä
 V Verein ; Mitglied ; gründen ; Satzung ; Vorstand ; Beitrag ; ehrenamtlich ; Kontakt ; Mannschaft ; einsam ; Verantwortung ; übernehmen
 E Kontakte knüpfen | يعمل علاقات | to make contacts
 E Kein Wunder, dass … | ليس غريبًا أن … | No wonder that …
-E Ich hätte nie gedacht, dass … | عمري ما كنت أتخيل إن … | I'd never have thought that …
+E Ich hätte nie gedacht, dass … | لم أكن أتخيّل قط أن … | I'd never have thought that …
 
 @text b1-wg
 lv B1
@@ -315,7 +315,7 @@ Q rf | Diego war vor dem Casting ganz ruhig. | f | كان متوترًا أكث�
 Q mc | Was hat Diego beim Casting geholfen? | seine guten Noten ; *eine kolumbianische Suppe ; seine Musik | «… dass ich für alle eine kolumbianische Suppe gekocht habe». | «… eine kolumbianische Suppe …».
 Q rf | In Diegos WG zahlt jeder zehn Euro im Monat in eine gemeinsame Kasse. | r | «… in die jeder zehn Euro im Monat zahlt». | «… zehn Euro im Monat …».
 Q mc | Wann sprechen sie über Konflikte? | jeden Tag beim Frühstück ; *beim WG-Abend einmal im Monat ; nie | «Dann sprechen wir das beim WG-Abend an …». | «… beim WG-Abend …».
-Q order | Was eine WG ist ; Wie man ein WG-Zimmer findet ; Diegos Casting ; Die Regeln in Diegos WG | تعريف، كيف تجد غرفة، الكاستنج، القواعد. | Definition, finding a room, casting, rules.
+Q order | Was eine WG ist ; Wie man ein WG-Zimmer findet ; Diegos Casting ; Die Regeln in Diegos WG | تعريف، كيف تجد غرفة، مقابلة اختيار الساكن، القواعد. | Definition, finding a room, casting, rules.
 V Wohngemeinschaft ; teilen ; Durchschnitt ; Interessent ; Bewohner ; ordentlich ; putzen ; Putzplan ; zuständig ; Konflikt ; Geschirr ; Mülltrennung
 E Vorsicht! | انتبه! | Careful!
 E Wer ist diese Woche zuständig? | من المسؤول هذا الأسبوع؟ | Who's in charge this week?
@@ -347,8 +347,8 @@ Q mc | Was ist eine Ich-Botschaft? | „Du kommst immer zu spät!“ ; *„Ich �
 Q mc | Wo sollte man das Problem ansprechen? | vor dem ganzen Team ; *in einem ruhigen Moment unter vier Augen ; per E-Mail | «… in einem ruhigen Moment unter vier Augen». | «… unter vier Augen».
 Q rf | Markus kommt zu spät, weil er seine kranke Mutter versorgt. | r | «… seine kranke Mutter versorgt, bevor er zur Arbeit fährt». | «… seine kranke Mutter versorgt …».
 Q mc | Welche Lösung haben sie gefunden? | Markus hat gekündigt. ; *Markus beginnt später und bleibt länger. ; Lena arbeitet nur nachts. | «… beginnt Markus’ Dienst eine halbe Stunde später, und er bleibt dafür am Ende länger». | He starts later and stays longer.
-Q order | Lena hat Probleme mit Markus. ; Die Trainerin gibt Tipps. ; Lena spricht mit Markus. ; Sie finden eine Lösung mit der Stationsleitung. | المشكلة، النصايح، الكلام، الحل. | Problem, tips, talk, solution.
+Q order | Lena hat Probleme mit Markus. ; Die Trainerin gibt Tipps. ; Lena spricht mit Markus. ; Sie finden eine Lösung mit der Stationsleitung. | المشكلة، النصائح، الحديث، الحل. | Problem, tips, talk, solution.
 V Station ; Übergabe ; Dokumentation ; Bemerkung ; genervt ; Stimmung ; Rat ; zeitnah ; angegriffen ; zuhören ; einbeziehen ; versorgen
-E zwischen Tür und Angel | على الماشي / بسرعة | in passing, hastily
+E zwischen Tür und Angel | على عجل | in passing, hastily
 E unter vier Augen | بيني وبينك / على انفراد | in private
 E sich ein Herz fassen | يستجمع شجاعته | to pluck up courage

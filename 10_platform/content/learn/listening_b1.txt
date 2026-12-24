@@ -15,7 +15,7 @@ D: Ich bleibe auch in stressigen Situationen ruhig und freundlich. Wenn ein Gast
 C: Wir arbeiten im Schichtdienst, auch am Wochenende. Ist das ein Problem für Sie?
 D: Nein, das kenne ich schon. Ich kann ab dem ersten des nächsten Monats anfangen.
 W die Bewerbung | طلب التوظيف | application
-W die Servicekraft | جرسون / موظف خدمة | waiter, service staff
+W die Servicekraft | نادل / موظف خدمة | waiter, service staff
 W wechseln | يغيّر (العمل) | to switch (jobs)
 W die Sprachkenntnisse | المعرفة باللغات | language skills
 W sich beschweren | يشتكي | to complain
@@ -38,8 +38,8 @@ D: Ich schicke Ihnen morgen früh einen Techniker. Er kommt zwischen acht und zw
 A: Ja, ich bin da. Aber morgen ist zu spät. Heute Nacht wird es sehr kalt.
 D: Sie haben recht. Ich bringe Ihnen heute noch zwei elektrische Heizgeräte vorbei. Die Stromkosten übernehmen wir natürlich.
 A: Danke, das hilft. Und bitte schicken Sie mir eine schriftliche Bestätigung für den Termin.
-W die Hausverwaltung | إدارة العمارة | property management
-W der Heizkörper | الدفاية (الرادياتير) | radiator
+W die Hausverwaltung | إدارة المبنى | property management
+W der Heizkörper | المدفأة (المشعّ الحراري) | radiator
 W der Techniker | الفني | technician
 W übernehmen | يتحمّل | to cover (costs)
 W die Bestätigung | تأكيد | confirmation
@@ -51,8 +51,8 @@ Q Wer bezahlt den Strom für die Geräte? | die Hausverwaltung ; Frau Hoffmann ;
 
 @h l-b1-uni-sprechstunde | B1 | gespraech | In der Sprechstunde
 who C=Professorin Lang ; B=Student
-sit طالب بيكلّم الدكتورة عن مشكلة في الهوم وورك (الـ Hausarbeit). | A student talks to his professor about his term paper. | Ein Student spricht mit seiner Professorin über seine Hausarbeit.
-pre اسمع: ماذا يحتاج؟ وعلى ماذا وافقت الدكتورة؟ | Listen: what does he need and what does she agree to?
+sit طالب يحدّث أستاذته عن مشكلة في بحثه (Hausarbeit). | A student talks to his professor about his term paper. | Ein Student spricht mit seiner Professorin über seine Hausarbeit.
+pre اسمع: ماذا يحتاج؟ وعلى ماذا وافقت الأستاذة؟ | Listen: what does he need and what does she agree to?
 B: Guten Tag, Frau Professor Lang. Haben Sie einen Moment Zeit?
 C: Ja, kommen Sie herein. Worum geht es?
 B: Es geht um meine Hausarbeit. Die Abgabe ist am fünfzehnten März, aber ich war zwei Wochen krank. Hier ist mein Attest.
@@ -90,10 +90,10 @@ A: Ja, unbedingt. Ihr Hausarzt schreibt Ihnen eine Verordnung. Gehen Sie bitte i
 B: Und wann kann ich wieder arbeiten?
 A: Sie sind erst einmal vier Wochen krankgeschrieben. Danach entscheidet Ihr Hausarzt.
 W die Entlassung | الخروج من المستشفى | discharge
-W belasten | يحمّل على | to put weight on
+W belasten | يضغط بثقله على | to put weight on
 W die Krücken | العكاكيز | crutches
 W anschwellen | يتورّم | to swell
-W krankgeschrieben | واخد إجازة مرضية | on sick leave
+W krankgeschrieben | في إجازة مرضية | on sick leave
 Q Was wurde operiert? | das Knie ; die Hüfte ; der Rücken | «… die Operation am Knie …». | The knee.
 Q Wie lange darf er nicht Auto fahren? | mindestens vier Wochen ; sechs Wochen ; zwei Wochen | «… mindestens vier Wochen nicht». | At least 4 weeks.
 Q Wann soll er sofort zurückkommen? | wenn das Knie stark anschwillt oder rot wird ; wenn er Hunger hat ; wenn die Tabletten zu Ende sind | «Wenn das Knie stark anschwillt oder rot wird …». | Swelling or redness.
@@ -120,7 +120,7 @@ Q Wie hat der Hamburger SV gespielt? | 2:1 gewonnen ; 1:2 verloren ; unentschied
 
 @h l-b1-ausbildung-pflege | B1 | interview | Ausbildung in der Pflege
 who A=Moderatorin ; C=Fatima
-sit حوار مع بنت تدرس التمريض. | An interview with a nursing trainee. | Interview mit einer Auszubildenden in der Pflege.
+sit حوار مع فتاة تدرس التمريض. | An interview with a nursing trainee. | Interview mit einer Auszubildenden in der Pflege.
 pre اسمع: ما الذي يعجبها وما الصعب؟ | Listen: what does she like and what is difficult?
 A: Fatima, du bist im zweiten Ausbildungsjahr zur Pflegefachfrau. Wie sieht deine Ausbildung aus?
 C: Die Ausbildung dauert drei Jahre. Ich bin abwechselnd in der Pflegeschule und im Krankenhaus. In der Praxis arbeite ich auf verschiedenen Stationen, zum Beispiel in der Inneren Medizin oder in der Kinderklinik.
@@ -136,7 +136,7 @@ W die Pflegefachfrau | ممرضة | nurse
 W abwechselnd | بالتبادل | alternately
 W die Station | القسم (في المستشفى) | ward
 W der Nachtdienst | الوردية الليلية | night shift
-W brutto | إجمالي (قبل الضرايب) | gross
+W brutto | إجمالي (قبل الضرائب) | gross
 Q Wie lange dauert die Ausbildung? | drei Jahre ; zwei Jahre ; dreieinhalb Jahre | «Die Ausbildung dauert drei Jahre». | Three years.
 Q Was gefällt Fatima besonders? | der Kontakt mit Menschen ; das Geld ; der Nachtdienst | «Der Kontakt mit den Menschen». | Contact with people.
 Q Was war am Anfang schwer? | die Fachsprache ; die Kollegen ; der Weg zur Arbeit | «Am Anfang war auch die Fachsprache schwer». | Technical language.
@@ -236,7 +236,7 @@ Q Was wollen sie nach einem Monat machen? | noch einmal darüber sprechen ; eine
 
 @h l-b1-bahn-durchsage | B1 | durchsage | Störung im Zugverkehr
 who N=Zugbegleiter
-sit إعلان داخل القطار عن عطل وتغيير الرحلة. | An announcement on a train about a disruption. | Eine Durchsage im Zug über eine Störung.
+sit إعلان داخل القطار عن عطل وتغيير مسار الرحلة. | An announcement on a train about a disruption. | Eine Durchsage im Zug über eine Störung.
 pre اسمع: ما المشكلة؟ وماذا يفعل الركاب المسافرون إلى برلين؟ | Listen: what's the problem and what should passengers to Berlin do?
 N: Sehr geehrte Fahrgäste, hier spricht Ihr Zugbegleiter.
 N: Wegen einer Signalstörung zwischen Hannover und Wolfsburg müssen wir leider eine Umleitung fahren. Wir erreichen Berlin voraussichtlich mit einer Verspätung von etwa fünfzig Minuten.
@@ -246,7 +246,7 @@ N: Im Bordrestaurant erhalten Sie als kleine Entschuldigung ein kostenloses Getr
 W die Signalstörung | عطل في الإشارات | signal failure
 W die Umleitung | تحويلة | diversion
 W voraussichtlich | على الأرجح | probably, expected
-W der Anschlusszug | قطر التوصيلة | connecting train
+W der Anschlusszug | القطار التالي (للمتابعة) | connecting train
 W der Anspruch auf | حق في | entitlement to
 Q Was ist das Problem? | eine Signalstörung ; ein Streik ; ein Unfall | «Wegen einer Signalstörung …». | Signal failure.
 Q Wie viel Verspätung hat der Zug ungefähr? | 50 Minuten ; 60 Minuten ; 25 Minuten | «… Verspätung von etwa fünfzig Minuten». | ~50 min.
@@ -291,11 +291,11 @@ A: Ist das erlaubt?
 B: Erlaubt sind mindestens eins Komma sechs Millimeter. Für diesen Winter reicht es noch, aber im Frühling würde ich neue Reifen kaufen.
 A: Dann machen wir heute nur die Bremsen. Wann ist das Auto fertig?
 B: Heute um sechzehn Uhr. Wir rufen Sie an.
-W die Bremsbeläge | تيل الفرامل | brake pads
+W die Bremsbeläge | بطانة المكابح | brake pads
 W abgefahren | مستهلك | worn out
 W wechseln | يغيّر | to change
-W der Reifen | الكاوتش / الإطار | tyre
-W das Profil | المداس / عمق النقشة | tread
+W der Reifen | الإطار | tyre
+W das Profil | نقشة الإطار / عمقها | tread
 Q Woher kommt das Geräusch? | von den Bremsbelägen ; vom Motor ; von den Reifen | «Das Geräusch … kommt von den Bremsbelägen». | Brake pads.
 Q Was kostet die Reparatur ungefähr? | 280 Euro ; 180 Euro ; 380 Euro | «… etwa zweihundertachtzig Euro …». | ~€280.
 Q Was sagt der Mechaniker über die Reifen? | Sie reichen noch für diesen Winter. ; Sie sind verboten. ; Sie sind ganz neu. | «Für diesen Winter reicht es noch …». | OK for this winter.
@@ -303,7 +303,7 @@ Q Wann ist das Auto fertig? | heute um 16 Uhr ; morgen früh ; im Frühling | «
 
 @h l-b1-vortrag-schlaf | B1 | monolog | Ein kurzer Vortrag über Schlaf
 who C=Dr. Berg
-sit دكتورة بتدّي محاضرة قصيرة عن النوم. | A doctor gives a short talk on sleep. | Eine Ärztin hält einen kurzen Vortrag über Schlaf.
+sit طبيبة تلقي محاضرة قصيرة عن النوم. | A doctor gives a short talk on sleep. | Eine Ärztin hält einen kurzen Vortrag über Schlaf.
 pre قبل أن تسمع: كم ساعة تنام؟ اسمع: ما النصائح الثلاث؟ | Before: how long do you sleep? Listen: what are the three tips?
 C: Meine Damen und Herren, wussten Sie, dass etwa ein Drittel der Erwachsenen in Deutschland schlecht schläft?
 C: Erwachsene brauchen im Durchschnitt sieben bis acht Stunden Schlaf. Wer dauerhaft weniger schläft, wird schneller krank und kann sich schlechter konzentrieren.
@@ -312,11 +312,11 @@ C: Erstens: Gehen Sie jeden Tag ungefähr zur gleichen Zeit ins Bett, auch am Wo
 C: Zweitens: Legen Sie das Handy mindestens eine Stunde vor dem Schlafen weg. Das blaue Licht vom Bildschirm sagt dem Gehirn, dass es noch Tag ist.
 C: Drittens: Trinken Sie nach fünfzehn Uhr keinen Kaffee mehr. Koffein bleibt viele Stunden im Körper.
 C: Und wenn Sie trotzdem länger als drei Wochen schlecht schlafen, sprechen Sie bitte mit Ihrem Hausarzt.
-W ein Drittel | التلت | one third
+W ein Drittel | الثلث | one third
 W im Durchschnitt | في المتوسط | on average
-W dauerhaft | على طول / بشكل دائم | permanently
+W dauerhaft | بشكل دائم | permanently
 W die Routine | الروتين | routine
-W das Gehirn | المخ | brain
+W das Gehirn | الدماغ | brain
 Q Wie viele Erwachsene schlafen schlecht? | etwa ein Drittel ; die Hälfte ; zehn Prozent | «… etwa ein Drittel der Erwachsenen …». | About a third.
 Q Wie viel Schlaf brauchen Erwachsene? | sieben bis acht Stunden ; fünf bis sechs Stunden ; neun bis zehn Stunden | «… sieben bis acht Stunden …». | 7–8 hours.
 Q Warum soll man das Handy weglegen? | Das blaue Licht sagt dem Gehirn, dass es Tag ist. ; Das Handy ist zu laut. ; Man schreibt zu viele Nachrichten. | «Das blaue Licht … dass es noch Tag ist». | Blue light.
@@ -339,7 +339,7 @@ A: Ja, die Eingewöhnung dauert etwa vier Wochen. In dieser Zeit muss ein Eltern
 B: Gut zu wissen. Kann ich die Kita vorher einmal besichtigen?
 A: Ja, jeden ersten Mittwoch im Monat haben wir einen Tag der offenen Tür.
 W die Krippe | حضانة للأطفال تحت ٣ | crèche
-W die Warteliste | قايمة الانتظار | waiting list
+W die Warteliste | قائمة الانتظار | waiting list
 W betreuen | يرعى | to look after
 W die Eingewöhnung | فترة التعوّد | settling-in period
 W der Tag der offenen Tür | يوم مفتوح للزوار | open day
@@ -361,7 +361,7 @@ C: Ich möchte den richtigen Tisch, und zwar schnell. Am Samstag kommt meine Fam
 B: Der Eichentisch ist vorrätig. Wir könnten ihn am Freitag zwischen zehn und vierzehn Uhr liefern und den falschen Tisch gleich mitnehmen.
 C: Freitag passt. Muss ich für die Rücksendung etwas bezahlen?
 B: Nein, natürlich nicht. Sie bekommen außerdem einen Gutschein über zwanzig Euro für die Unannehmlichkeiten. Die Bestätigung schicke ich Ihnen per E-Mail.
-W die Verwechslung | لخبطة / خلط | mix-up
+W die Verwechslung | خلط | mix-up
 W vorrätig | موجود في المخزن | in stock
 W die Rücksendung | الإرجاع | return
 W die Unannehmlichkeiten | الإزعاج | inconvenience
@@ -373,8 +373,8 @@ Q Was bekommt sie zusätzlich? | einen Gutschein über 20 Euro ; einen Stuhl ; i
 
 @h l-b1-stadtfuehrung | B1 | monolog | Stadtführung durch Leipzig
 who D=Stadtführer
-sit مرشد سياحي بيعرّف الزوار على مدينة لايبزيج. | A guide shows visitors around Leipzig. | Ein Stadtführer zeigt Besuchern Leipzig.
-pre اسمع: ما المكانان المهمان؟ وماذا حدث سنة ١٩٨٩؟ | Listen: two important places and what happened in 1989.
+sit مرشد سياحي يعرّف الزوار بمدينة لايبزيج. | A guide shows visitors around Leipzig. | Ein Stadtführer zeigt Besuchern Leipzig.
+pre اسمع: ما المكانان المهمان؟ وماذا حدث سنة 1989؟ | Listen: two important places and what happened in 1989.
 D: Herzlich willkommen in Leipzig! Mein Name ist Paul, und ich begleite Sie in den nächsten zwei Stunden durch die Innenstadt.
 D: Wir stehen hier vor der Nikolaikirche. Im Herbst neunzehnhundertneunundachtzig trafen sich hier jeden Montag Tausende Menschen zum Friedensgebet. Danach zogen sie friedlich durch die Stadt und riefen: „Wir sind das Volk!“ Diese Montagsdemonstrationen haben wesentlich zum Fall der Mauer beigetragen.
 D: Gleich gehen wir weiter zur Thomaskirche. Dort hat Johann Sebastian Bach fast dreißig Jahre lang als Kantor gearbeitet. Bis heute singt dort der berühmte Thomanerchor.

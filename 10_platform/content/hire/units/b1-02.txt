@@ -1,10 +1,10 @@
 @unit b1-02 | B1 | phone | Anrufe annehmen und weiterleiten | الرد على المكالمات وتحويلها | Taking and transferring calls
-goal: Ich kann einen Anruf mit Firma, Namen und Gruß professionell annehmen. | أقدر أرد على المكالمة باسم الشركة واسمي والتحية بشكل احترافي.
-goal: Ich kann nach dem Anliegen fragen und es kurz zusammenfassen. | أقدر أسأل عن سبب الاتصال وألخّصه في جملة.
-goal: Ich kann einen Anrufer verbinden oder um Geduld bitten. | أقدر أحوّل العميل أو أطلب منه يستنى شوية.
+goal: Ich kann einen Anruf mit Firma, Namen und Gruß professionell annehmen. | أستطيع أن أرد على المكالمة باسم الشركة واسمي والتحية بشكل احترافي.
+goal: Ich kann nach dem Anliegen fragen und es kurz zusammenfassen. | أستطيع أن أسأل عن سبب الاتصال وألخّصه في جملة.
+goal: Ich kann einen Anrufer verbinden oder um Geduld bitten. | أستطيع أن أحوّل العميل أو أطلب منه الانتظار قليلًا.
 goal: Ich kann indirekte Fragen bilden (Können Sie mir sagen, ob/wann …?). | أستطيع أن أكوّن أسئلة غير مباشرة (هل يمكنك أن تقول لي هل/متى …؟).
 warm: Wie melden Sie sich am Telefon auf Arabisch, wenn Sie arbeiten? Und privat? | كيف ترد على الهاتف بالعربية في العمل؟ وفي البيت؟
-warm: Was nervt Sie, wenn Sie eine Hotline anrufen? | إيه اللي بيضايقك لما تكلّم خدمة عملاء؟
+warm: Was nervt Sie, wenn Sie eine Hotline anrufen? | ما الذي يزعجك عندما تتصل بخدمة العملاء؟
 warm: Warum ist die erste Sekunde am Telefon so wichtig? | لماذا أول ثانية في المكالمة مهمة إلى هذا الحد؟
 
 video: OZ1d1LxhqXs | 105 | 262 | Richtig Deutsch sprechen | Telefonieren auf Deutsch – Redemittel für das Büro
@@ -15,9 +15,9 @@ vq: Was ist eine Durchwahl? | eine Nummer, mit der man direkt eine Person anruft
 vq: Wie kündigt man eine Wartezeit an? | Einen kleinen Moment, bitte! ; Auf Wiederhören! ; Das geht nicht! | „لحظة من فضلك“ قبل أن تجعل العميل ينتظر.
 vq: Was sagt man, wenn der Chef nicht im Büro ist? | Mein Chef ist momentan außer Haus. ; Mein Chef ist krank im Kopf. ; Ich weiß es nicht. | außer Haus = خارج المكتب.
 more: 27BJ_-VHmvU | einfach Deutsch mit Flora | B1–B2: So telefonierst du sicher auf Deutsch | تمرين سماع طويل: مكالمات حقيقية لمواعيد وورشة وخدمة عملاء.
-listen: DW – Langsam gesprochene Nachrichten | https://learngerman.dw.com/de/langsam-gesprochene-nachrichten/s-60040332 | اسمع خبر واحد كل يوم الأسبوع ده واكتب جملة منه.
+listen: DW – Langsam gesprochene Nachrichten | https://learngerman.dw.com/de/langsam-gesprochene-nachrichten/s-60040332 | استمع إلى خبر واحد كل يوم هذا الأسبوع واكتب جملة منه.
 
-w: sich melden (hat sich gemeldet) | يرد / يعرّف بنفسه في التليفون | to answer the phone | Bitte melden Sie sich immer mit dem Firmennamen.
+w: sich melden (hat sich gemeldet) | يرد / يعرّف بنفسه على الهاتف | to answer the phone | Bitte melden Sie sich immer mit dem Firmennamen.
 w: der Anrufer, - / die Anruferin, -nen | المتصل | caller | Der Anrufer klingt sehr gestresst.
 w: verbinden (hat verbunden) | يحوّل المكالمة | to put through | Ich verbinde Sie mit der Technik.
 w: weiterleiten (hat weitergeleitet) | يحوّل إلى شخص آخر | to forward | Ich leite Ihre Anfrage an die Buchhaltung weiter.
@@ -36,26 +36,26 @@ w: die Anfrage, -n | الاستفسار / الطلب | inquiry | Danke für Ihre
 w: die Kundennummer, -n | رقم العميل | customer number | Haben Sie Ihre Kundennummer zur Hand?
 w: erreichen (hat erreicht) | يصل إلى (شخص على الهاتف) | to reach | Wann kann ich Sie erreichen?
 w: die Wartezeit, -en | وقت الانتظار | waiting time | Die Wartezeit beträgt etwa zwei Minuten.
-w: Auf Wiederhören! | مع السلامة (في التليفون) | goodbye (on the phone) | Vielen Dank und auf Wiederhören!
+w: Auf Wiederhören! | مع السلامة (في الهاتف) | goodbye (on the phone) | Vielen Dank und auf Wiederhören!
 
 r: Annehmen | Kundenservice NetzPlus, mein Name ist …, was kann ich für Sie tun? | خدمة عملاء NetzPlus، معك …، كيف أستطيع مساعدتك؟
-r: Annehmen | Guten Tag, Sie sprechen mit … Wie kann ich Ihnen helfen? | أهلًا، حضرتك بتكلّم … أقدر أساعدك إزاي؟
-r: Anliegen | In welcher Angelegenheit rufen Sie an? | حضرتك متصل بخصوص إيه؟
-r: Anliegen | Darf ich fragen, worum es geht? | ممكن أعرف الموضوع إيه؟
+r: Annehmen | Guten Tag, Sie sprechen mit … Wie kann ich Ihnen helfen? | أهلًا، معك … كيف أستطيع أن أساعدك؟
+r: Anliegen | In welcher Angelegenheit rufen Sie an? | بخصوص ماذا تتصل؟
+r: Anliegen | Darf ich fragen, worum es geht? | هل يمكنني معرفة الموضوع؟
 r: Zusammenfassen | Sie möchten also …, richtig? | إذن حضرتك تريد …، صحيح؟
-r: Verbinden | Einen Moment, ich verbinde Sie mit der zuständigen Kollegin. | لحظة، هحوّلك للزميلة المسؤولة.
-r: Warten | Bitte bleiben Sie kurz in der Leitung. | خليك معايا على الخط لحظة من فضلك.
-r: Warten | Vielen Dank fürs Warten. | شكرًا إنك استنيت.
+r: Verbinden | Einen Moment, ich verbinde Sie mit der zuständigen Kollegin. | لحظة، سأحوّلك إلى الزميلة المسؤولة.
+r: Warten | Bitte bleiben Sie kurz in der Leitung. | ابقَ معي على الخط لحظة من فضلك.
+r: Warten | Vielen Dank fürs Warten. | شكرًا على انتظارك.
 r: Nicht erreichbar | Herr … ist gerade nicht am Platz. Kann ich etwas ausrichten? | السيد … ليس على مكتبه الآن. هل أبلّغه شيئًا؟
-r: Nicht erreichbar | Soll er Sie zurückrufen? | تحب يكلّمك هو؟
+r: Nicht erreichbar | Soll er Sie zurückrufen? | هل تريد أن يتصل بك هو؟
 
 who: A | Mona Fathy, Kundenservice NetzPlus | منى فتحي، خدمة عملاء NetzPlus
 who: B | Herr Becker, Kunde | الأستاذ بيكر، عميل
-sit: Ein Kunde ruft bei einem Internetanbieter an. Er möchte mit der Abteilung für Rechnungen sprechen. | عميل بيتصل بشركة إنترنت. عايز يكلّم قسم الفواتير.
+sit: Ein Kunde ruft bei einem Internetanbieter an. Er möchte mit der Abteilung für Rechnungen sprechen. | عميل يتصل بشركة إنترنت ويريد التحدث إلى قسم الفواتير.
 A: NetzPlus Kundenservice, mein Name ist Mona Fathy. Was kann ich für Sie tun? | خدمة عملاء NetzPlus، معك منى فتحي. كيف أستطيع مساعدتك؟
 B: Guten Tag, hier ist Becker. Ich habe eine Frage zu meiner Rechnung. | أهلًا، أنا بيكر. عندي سؤال عن فاتورتي.
-A: Guten Tag, Herr Becker. Haben Sie Ihre Kundennummer zur Hand? | أهلًا يا أستاذ بيكر. رقم العميل معاك؟
-B: Ja, Moment … das ist die 4 7 1 1 0 9. | أيوه، لحظة … 471109.
+A: Guten Tag, Herr Becker. Haben Sie Ihre Kundennummer zur Hand? | أهلًا يا سيد بيكر. هل رقم العميل معك؟
+B: Ja, Moment … das ist die 4 7 1 1 0 9. | نعم، لحظة … 471109.
 A: Vielen Dank. Darf ich fragen, worum es genau geht? | شكرًا. هل يمكن أن أعرف ما الموضوع بالضبط؟
 B: Auf der Rechnung für Mai stehen 49 Euro. Normalerweise zahle ich nur 39 Euro. | في فاتورة مايو مكتوب 49 يورو. أنا عادةً أدفع 39 فقط.
 A: Sie möchten also wissen, warum die Rechnung zehn Euro höher ist, richtig? | إذن حضرتك تريد أن تعرف لماذا زادت الفاتورة 10 يورو، صحيح؟
@@ -64,10 +64,10 @@ A: Dafür ist unsere Abteilung Rechnungen zuständig. Ich verbinde Sie gern mit 
 B: Gut, danke. | تمام، شكرًا.
 A: Bitte bleiben Sie kurz in der Leitung. … Herr Becker? Leider ist die Leitung gerade besetzt. | ابقَ معي على الخط لحظة. … سيد بيكر؟ للأسف الخط مشغول الآن.
 B: Oh, schade. Wie lange dauert das denn? | يا للأسف. كم سيستغرق ذلك؟
-A: Das weiß ich leider nicht. Soll Frau Lang Sie zurückrufen? | للأسف لا أعرف. هل تحب أن تتصل بك السيدة لانج؟
+A: Das weiß ich leider nicht. Soll Frau Lang Sie zurückrufen? | للأسف لا أعرف. هل تريد أن تتصل بك السيدة لانج؟
 B: Ja, gern. Am besten heute Nachmittag, nach 15 Uhr. | نعم، من فضلك. الأفضل اليوم بعد الظهر، بعد الساعة 3.
 A: Gut, ich notiere: Rückruf heute ab 15 Uhr wegen der Rechnung für Mai. Ist Ihre Nummer noch die 0170 3 22 45 67? | تمام، أكتب: اتصال اليوم من الساعة 3 بخصوص فاتورة مايو. هل رقمك ما زال 01703224567؟
-B: Ja, das ist richtig. | أيوه، صح.
+B: Ja, das ist richtig. | نعم، صحيح.
 A: Perfekt. Vielen Dank für Ihren Anruf, Herr Becker. Auf Wiederhören! | تمام. شكرًا على اتصالك يا سيد بيكر. مع السلامة!
 
 g: Indirekte Fragen | الأسئلة غير المباشرة | Indirect questions
@@ -80,7 +80,7 @@ gt: Ist das ein Fehler? | Können Sie mir sagen, ob das ein Fehler ist?
 gt: Worum geht es? | Darf ich fragen, worum es geht?
 gt: Haben Sie die Rechnung bekommen? | Wissen Sie, ob Sie die Rechnung bekommen haben?
 gt: Wie viel kostet der Tarif? | Ich möchte wissen, wie viel der Tarif kostet.
-gx: Können Sie mir sagen, wann Frau Lang zurückruft? | ممكن تقولّي فراو لانج هتكلّمني إمتى؟
+gx: Können Sie mir sagen, wann Frau Lang zurückruft? | هل يمكنك أن تخبرني متى ستتصل بي السيدة لانج؟
 gx: Darf ich fragen, ob Sie schon eine Bestellnummer haben? | هل يمكن أن أسأل إن كان معك رقم طلب؟
 gx: Ich weiß leider nicht, wie lange es dauert. | للأسف لا أعرف كم سيستغرق ذلك.
 gq: Können Sie mir sagen, ___ das ein Fehler ist? | ob ; wenn ; dass | سؤال نعم/لا → ob.
@@ -97,19 +97,19 @@ mist: Ich verbinde Sie zu meiner Kollegin. | Ich verbinde Sie mit meiner Kollegi
 
 q: Warum ruft Herr Becker an? | Seine Rechnung für Mai ist zehn Euro höher. ; Sein Internet funktioniert nicht. ; Er möchte kündigen. | 49 بدل 39 يورو.
 q: Was fragt Mona zuerst? | nach der Kundennummer ; nach der Adresse ; nach dem Geburtsdatum | سألت أولًا عن رقم العميل.
-q: Wer ist für Rechnungen zuständig? | Frau Lang ; Mona Fathy ; Herr Becker | فراو لانج في قسم الفواتير.
+q: Wer ist für Rechnungen zuständig? | Frau Lang ; Mona Fathy ; Herr Becker | السيدة لانج في قسم الفواتير.
 q: Warum kann Mona ihn nicht verbinden? | Die Leitung ist besetzt. ; Frau Lang ist im Urlaub. ; Das Telefon ist kaputt. | الخط كان مشغول.
 q: Wann soll Frau Lang zurückrufen? | heute ab 15 Uhr ; morgen früh ; heute um 12 Uhr | قال: اليوم بعد الساعة 3.
 rf: Herr Becker zahlt normalerweise 39 Euro. | r | هذا ما قاله بالضبط.
-rf: Mona sagt sofort, dass die Rechnung falsch ist. | f | منى ماعرفتش؛ حوّلته للقسم المسؤول.
+rf: Mona sagt sofort, dass die Rechnung falsch ist. | f | منى لم تعرف؛ فحوّلته إلى القسم المسؤول.
 rf: Mona prüft am Ende die Telefonnummer. | r | سألته إن كان رقمه ما زال نفس الرقم.
 rf: Herr Becker möchte lieber eine E-Mail bekommen. | f | طلب أن يتصل به أحد.
 
-tr: أقدر أساعد حضرتك في إيه؟ | Was kann ich für Sie tun?
-tr: رقم العميل معاك؟ | Haben Sie Ihre Kundennummer zur Hand?
-tr: هحوّلك للزميل المسؤول. | Ich verbinde Sie mit dem zuständigen Kollegen.
+tr: كيف أستطيع أن أساعدك؟ | Was kann ich für Sie tun?
+tr: هل رقم العميل معك؟ | Haben Sie Ihre Kundennummer zur Hand?
+tr: سأحوّلك إلى الزميل المسؤول. | Ich verbinde Sie mit dem zuständigen Kollegen.
 tr: الخط مشغول للأسف. | Die Leitung ist leider besetzt.
-tr: ممكن تقولّي الفني جاي إمتى؟ | Können Sie mir sagen, wann der Techniker kommt?
+tr: هل يمكنك أن تخبرني متى سيأتي الفني؟ | Können Sie mir sagen, wann der Techniker kommt?
 tr: هل تحب أن نعاود الاتصال بك غدًا صباحًا؟ | Sollen wir Sie morgen früh zurückrufen?
 tr: لا أعرف كم سيستغرق الموضوع. | Ich weiß nicht, wie lange es dauert.
 shadow: 1, 5, 7, 9, 11, 17
@@ -118,7 +118,7 @@ dict: 3, 7, 9, 13, 15
 role: A | Agent/in NetzPlus | Nehmen Sie den Anruf an (Firma, Name, Frage). Fragen Sie nach Kundennummer und Anliegen, fassen Sie zusammen. Die Kollegin ist nicht da: Bieten Sie einen Rückruf an und notieren Sie Zeit und Nummer. | رد على المكالمة (الشركة، اسمك، السؤال). اسأل عن رقم العميل والسبب ولخّص. الزميلة غير موجودة: اعرض أن يتصل به أحد وسجّل الموعد والرقم.
 role: B | Kunde/Kundin | Sie rufen an, weil Ihr Router seit gestern nicht funktioniert. Kundennummer 552 310. Sie möchten mit der Technik sprechen. Sie haben nur morgen Vormittag Zeit. | أنت المتصل لأن الراوتر لا يعمل منذ أمس. رقم العميل 552310. تريد أن تتكلم مع الدعم الفني. أنت متفرغ غدًا صباحًا فقط.
 
-write: Schreiben Sie eine Telefonnotiz für Frau Lang: Wer hat angerufen, Kundennummer, Anliegen, Rückruf wann, Telefonnummer. Schreiben Sie in ganzen Sätzen. | اكتب ملاحظة مكالمة لفراو لانج: مين اتصل، رقم العميل، السبب، يكلّمه إمتى، ورقم التليفون. اكتب جمل كاملة. | 50 | 80
+write: Schreiben Sie eine Telefonnotiz für Frau Lang: Wer hat angerufen, Kundennummer, Anliegen, Rückruf wann, Telefonnummer. Schreiben Sie in ganzen Sätzen. | اكتب ملاحظة مكالمة للسيدة لانج: من اتصل، ورقم العميل، والسبب، ومتى يُتصل به، ورقم الهاتف. اكتب جملًا كاملة. | 50 | 80
 model: Telefonnotiz für Frau Lang, Abteilung Rechnungen
 model: Herr Becker (Kundennummer 471109) hat heute um 10:20 Uhr angerufen.
 model: Er hat eine Frage zu seiner Rechnung für Mai: Dort stehen 49 Euro, normalerweise zahlt er 39 Euro. Er möchte wissen, ob das ein Fehler ist.

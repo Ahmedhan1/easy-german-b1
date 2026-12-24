@@ -3,7 +3,7 @@
 @text a2-freunde
 lv A2
 title Freundschaft über Grenzen
-ar صداقة من غير حدود
+ar صداقة بلا حدود
 en Friendship across borders
 img gen/a2-freunde.webp
 min 5
@@ -33,7 +33,7 @@ E Seitdem treffen wir uns jede Woche. | منذ ذلك الوقت نتقابل ك
 @text a2-kleidung
 lv A2
 title Eine Jacke für den Winter
-ar جاكيت للشتا
+ar سترة للشتاء
 en A jacket for the winter
 img gen/a2-kleidung.webp
 min 5
@@ -54,10 +54,10 @@ Q mc | Wie viel kostet die schwarze Jacke? | 249 Euro ; *129 Euro ; 29 Euro | «
 Q rf | Die schwarze Jacke hat eine Kapuze. | r | «… und sie hat eine Kapuze». | «… sie hat eine Kapuze».
 Q mc | Wie bezahlt Ahmed? | bar ; *mit Karte ; mit dem Handy | «Er zahlt mit Karte». | «Er zahlt mit Karte».
 Q mc | Wie lange kann er die Jacke umtauschen? | 7 Tage ; 14 Tage ; *30 Tage | «… innerhalb von 30 Tagen umtauschen». | «… 30 Tagen …».
-Q order | Ahmed und Clara gehen ins Kaufhaus. ; Ahmed probiert die blaue Jacke an. ; Clara zeigt ihm die schwarze Jacke. ; Ahmed bezahlt an der Kasse. | المحل، الجاكيت الأزرق، كلارا تريه الأسود، الدفع. | Shop, blue jacket, black jacket, paying.
+Q order | Ahmed und Clara gehen ins Kaufhaus. ; Ahmed probiert die blaue Jacke an. ; Clara zeigt ihm die schwarze Jacke. ; Ahmed bezahlt an der Kasse. | المتجر، السترة الزرقاء، كلارا تريها السوداء، الدفع. | Shop, blue jacket, black jacket, paying.
 V Kaufhaus ; Abteilung ; anprobieren ; Umkleidekabine ; eng ; passen ; teuer ; Angebot ; wasserdicht ; Kapuze ; bar ; umtauschen
 E Das ist mir zu teuer. | هذا غالٍ بالنسبة لي. | That's too expensive for me.
-E Haben Sie die Jacke eine Nummer größer? | هل عندك هذا الجاكيت بمقاس أكبر؟ | Do you have the jacket one size bigger?
+E Haben Sie die Jacke eine Nummer größer? | هل لديكم هذه السترة بمقاس أكبر؟ | Do you have the jacket one size bigger?
 E Zahlen Sie bar oder mit Karte? | هل ستدفع نقدًا أم بالبطاقة؟ | Cash or card?
 
 @text a2-urlaub
@@ -91,16 +91,16 @@ Q mc | Was hat die Familie am ersten Tag gemacht? | Sie waren am Strand. ; *Sie 
 Q rf | Das Wasser ist warm. | f | الماء بارد: ١٨ درجة فقط. | It is cold, only 18 degrees.
 Q mc | Was haben sie am Hafen gegessen? | Pizza ; *Fischbrötchen ; Eis | «Am Hafen haben wir Fischbrötchen gegessen». | «… Fischbrötchen …».
 Q rf | Die Familie fährt am Samstag nach Hause. | r | «Am Samstag fahren wir wieder nach Hause». | «Am Samstag fahren wir wieder nach Hause».
-Q order | Die Reise nach Rostock ; Die Ferienwohnung ; Das Wetter am Anfang ; Die Schiffstour | السفر، الشقة، الجو، رحلة المركب. | Journey, flat, weather, boat trip.
+Q order | Die Reise nach Rostock ; Die Ferienwohnung ; Das Wetter am Anfang ; Die Schiffstour | السفر، الشقة، الطقس، رحلة القارب. | Journey, flat, weather, boat trip.
 V Urlaub ; Reise ; umsteigen ; Verspätung ; Ferienwohnung ; gemütlich ; Strand ; Meer ; scheinen ; schwimmen ; Hafen ; Geschenk
 E Der Zug hatte 40 Minuten Verspätung. | تأخر القطار ٤٠ دقيقة. | The train was 40 minutes late.
 E Wir mussten umsteigen. | اضطررنا إلى تبديل القطار. | We had to change trains.
-E Wir freuen uns auf … | إحنا مستنيين … بفرحة | We're looking forward to …
+E Wir freuen uns auf … | نتطلّع بفرح إلى … | We're looking forward to …
 
 @text a2-minijob
 lv A2
 title Mein Minijob im Café
-ar شغلي الجانبي في الكافيه
+ar عملي الجانبي في المقهى
 en My mini-job in a café
 img gen/a2-minijob.webp
 min 5
@@ -118,21 +118,21 @@ Der Job ist gut für mein Deutsch. Ich spreche jeden Tag mit vielen Menschen und
 ---
 Q mc | Was studiert Samir? | Medizin ; *Maschinenbau ; Informatik | «… studiere seit einem Jahr Maschinenbau in Aachen». | «… Maschinenbau …».
 Q mc | Wie viel kostet sein Zimmer? | 320 Euro ; *420 Euro ; 556 Euro | «… kostet 420 Euro im Monat». | «… 420 Euro …».
-Q rf | Drei Cafés haben auf seine Bewerbung geantwortet. | f | كافيه واحد فقط رد. | Only one café answered.
-Q mc | Warum hat die Chefin Samir einen Probetag gegeben? | Er spricht sehr gut Deutsch. ; *Er hat schon in einem Restaurant gearbeitet. ; Er ist ihr Nachbar. | خبرته في مطعم في القاهرة عجبتها. | His restaurant experience in Cairo.
+Q rf | Drei Cafés haben auf seine Bewerbung geantwortet. | f | مقهى واحد فقط ردّ. | Only one café answered.
+Q mc | Warum hat die Chefin Samir einen Probetag gegeben? | Er spricht sehr gut Deutsch. ; *Er hat schon in einem Restaurant gearbeitet. ; Er ist ihr Nachbar. | أعجبتها خبرته في مطعم بالقاهرة. | His restaurant experience in Cairo.
 Q mc | Wann arbeitet Samir? | jeden Abend ; *am Samstag und am Sonntag ; von Montag bis Freitag | «… immer am Samstag und am Sonntag». | «… Samstag und … Sonntag».
 Q rf | Am Anfang war die Arbeit stressig. | r | «Am Anfang war das stressig …». | «Am Anfang war das stressig».
 Q mc | Was macht Samir, wenn er einen Gast nicht versteht? | Er ruft die Chefin. ; *Er fragt nach. ; Er spricht Englisch. | «… frage ich jetzt einfach nach». | «… frage ich … nach».
 Q order | Samir sucht einen Minijob im Internet. ; Er hat ein Gespräch mit der Chefin. ; Er macht einen Probetag. ; Er arbeitet am Wochenende im Café. | البحث، المقابلة، يوم التجربة، العمل. | Search, interview, trial day, job.
 V Miete ; Bewerbung ; Gespräch ; Erfahrung ; Probetag ; verdienen ; Steuer ; Aufgabe ; bedienen ; Gast ; Trinkgeld ; Kollege
 E Können Sie das bitte wiederholen? | هل يمكن أن تعيد ذلك من فضلك؟ | Could you repeat that, please?
-E Ich habe Erfahrung als Kellner. | عندي خبرة كجرسون. | I have experience as a waiter.
-E 13,50 Euro pro Stunde | ١٣٫٥٠ يورو في الساعة | €13.50 an hour
+E Ich habe Erfahrung als Kellner. | لدي خبرة نادلًا. | I have experience as a waiter.
+E 13,50 Euro pro Stunde | 13٫50 يورو في الساعة | €13.50 an hour
 
 @text a2-sport
 lv A2
 title Fit bleiben
-ar خلّيك فِت
+ar حافظ على لياقتك
 en Staying fit
 img gen/a2-sport.webp
 min 5
@@ -150,20 +150,20 @@ Herr Weber, 74, Rentner: „Ich bin Mitglied in einem Sportverein. Dort gibt es 
 ---
 Q mc | Wie lange sollte man sich jeden Tag bewegen? | 10 Minuten ; *30 Minuten ; zwei Stunden | «… jeden Tag mindestens 30 Minuten bewegen sollte». | «… mindestens 30 Minuten …».
 Q mc | Warum geht Thomas schwimmen? | Er mag Wasser. ; *Sein Rücken hat wehgetan. ; Er hat viel Zeit. | كان ظهره يؤلمه وقال له الطبيب أن يمارس الرياضة. | His back hurt.
-Q rf | Aylin geht jeden Tag ins Fitnessstudio. | f | ليس عندها وقت للجيم، وتذهب إلى العمل بالدراجة. | She cycles to work instead.
+Q rf | Aylin geht jeden Tag ins Fitnessstudio. | f | ليس لديها وقت للنادي الرياضي، وتذهب إلى العمل بالدراجة. | She cycles to work instead.
 Q mc | Wie weit fährt Aylin jeden Tag? | zwei Kilometer ; *zwölf Kilometer ; zwanzig Kilometer | «Das sind zwölf Kilometer hin und zurück». | «… zwölf Kilometer …».
 Q rf | Für Herrn Weber sind die Leute im Verein sehr wichtig. | r | «… noch wichtiger sind die Leute». | «… noch wichtiger sind die Leute».
 Q mc | Welcher Sport ist in Deutschland am beliebtesten? | Handball ; *Fußball ; Tennis | «Fußball ist am beliebtesten». | «Fußball ist am beliebtesten».
 Q order | Thomas ; Aylin ; Herr Weber ; Informationen über Sportvereine | توماس، أيلين، السيد فيبر، وأخيرًا معلومات عن الأندية. | Thomas, Aylin, Mr Weber, facts about clubs.
 V bewegen ; Rücken ; fühlen ; Fitnessstudio ; sparen ; Spaziergang ; Rentner ; Mitglied ; Verein ; Gymnastik ; beliebt
-E Ich fühle mich viel besser. | حاسس إني أحسن كتير. | I feel much better.
+E Ich fühle mich viel besser. | أشعر أنني أفضل بكثير. | I feel much better.
 E hin und zurück | ذهابًا وإيابًا | there and back
 E Mein Rücken tut weh. | ظهري يؤلمني. | My back hurts.
 
 @text a2-online
 lv A2
 title Online einkaufen – ja oder nein?
-ar الشرا أونلاين – آه ولا لأ؟
+ar الشراء عبر الإنترنت: نعم أم لا؟
 en Shopping online – yes or no?
 img gen/a2-online.webp
 min 5
@@ -180,7 +180,7 @@ Was ist Ihre Meinung? Schreiben Sie uns!
 Tipp: Wenn Sie online einkaufen, kaufen Sie nur bei bekannten Shops. Prüfen Sie das Impressum und bezahlen Sie nicht im Voraus an unbekannte Verkäufer. Leider gibt es im Internet auch Betrüger.
 ---
 Q mc | Warum kauft Marco online? | Er wohnt auf dem Land. ; *Es ist einfacher und schneller. ; Er hat kein Auto. | «Das ist einfacher und schneller». | «… einfacher und schneller».
-Q rf | Marco muss für die Rücksendung bezahlen. | f | بيرجّع الحاجة ببلاش (kostenlos). | He sends things back for free.
+Q rf | Marco muss für die Rücksendung bezahlen. | f | يعيد الأشياء مجانًا (kostenlos). | He sends things back for free.
 Q mc | Warum kauft Brigitte Kleidung lieber im Geschäft? | Die Verkäufer sind nett. ; *Jede Marke hat andere Größen. ; Es ist billiger. | «… weil jede Marke andere Größen hat». | «… jede Marke … andere Größen».
 Q mc | Was ist laut Brigitte schlecht für die Umwelt? | die Geschäfte ; *die vielen Pakete und Lieferwagen ; das Internet | «… die vielen Pakete schlecht für die Umwelt sind». | «… die vielen Pakete …».
 Q rf | Brigitte hat Angst, dass kleine Läden schließen. | r | «… schließen die kleinen Läden in unserer Straße». | «… schließen die kleinen Läden …».
@@ -188,13 +188,13 @@ Q mc | Was ist ein Tipp für sicheres Online-Shopping? | immer im Voraus bezahle
 Q order | Einleitung zum Thema ; Marcos Meinung ; Brigittes Meinung ; ein Tipp für Käufer | مقدمة، رأي ماركو، رأي بريجيته، نصيحة. | Intro, Marco, Brigitte, a tip.
 V online ; vergleichen ; Preis ; günstig ; Paket ; zurückschicken ; kostenlos ; Geschäft ; Umwelt ; Laden ; Betrüger
 E Ich habe keine Lust, … zu … | ليس عندي رغبة في أن … | I don't feel like …
-E Ich finde, dass … | أنا شايف إن … | I think that …
+E Ich finde, dass … | أرى أن … | I think that …
 E Das wäre sehr schade. | سيكون ذلك مؤسفًا. | That would be a real pity.
 
 @text a2-fahrrad
 lv A2
 title Mit dem Fahrrad durch die Stadt
-ar بالعجلة في المدينة
+ar بالدراجة في المدينة
 en By bike through the city
 img gen/a2-fahrrad.webp
 min 5
@@ -211,12 +211,12 @@ Felix hat auch gesagt: „Kauf dir ein gutes Schloss. In Münster werden viele F
 Jetzt fährt Rania jeden Tag zur Uni. Sie braucht nur zwölf Minuten. Mit dem Bus hat es 25 Minuten gedauert. „Fahrradfahren macht Spaß“, sagt sie, „nur bei Regen nicht so sehr.“
 ---
 Q mc | Wie viele Kilometer Radwege hat Münster? | 45 ; 150 ; *über 450 | «Die Stadt hat über 450 Kilometer Radwege». | «… über 450 Kilometer …».
-Q rf | Rania ist in Amman oft Fahrrad gefahren. | f | عمرها ما ركبت عجلة في عمّان. | She never cycled in Amman.
+Q rf | Rania ist in Amman oft Fahrrad gefahren. | f | لم تركب دراجة قط في عمّان. | She never cycled in Amman.
 Q mc | Wie viel hat Ranias Fahrrad gekostet? | 18 Euro ; *80 Euro ; 800 Euro | «… ein gebrauchtes Fahrrad für 80 Euro gekauft». | «… für 80 Euro …».
 Q mc | Was muss man bei Rot machen? | langsam fahren ; *an der Ampel halten ; klingeln | «Bei Rot musst du an der Ampel halten». | «… an der Ampel halten».
 Q rf | Ein Fahrradhelm ist in Deutschland Pflicht. | f | الخوذة ليست إجبارية، لكنها أكثر أمانًا. | It is not compulsory, but safer.
 Q mc | Wie lange braucht Rania jetzt zur Uni? | fünf Minuten ; *zwölf Minuten ; 25 Minuten | «Sie braucht nur zwölf Minuten». | «… nur zwölf Minuten».
-Q order | Informationen über Münster ; Rania kauft ein Fahrrad. ; Felix erklärt die Regeln. ; Rania fährt jeden Tag zur Uni. | مونستر، شرا العجلة، القواعد، الطريق للجامعة. | Münster, buying a bike, rules, ride to uni.
+Q order | Informationen über Münster ; Rania kauft ein Fahrrad. ; Felix erklärt die Regeln. ; Rania fährt jeden Tag zur Uni. | مونستر، شراء الدراجة، القواعد، الطريق إلى الجامعة. | Münster, buying a bike, rules, ride to uni.
 V Radweg ; Gehweg ; Ampel ; halten ; Licht ; Strafe ; Schloss ; stehlen ; Helm ; Pflicht ; sicher ; gebraucht
 E Bei Rot musst du halten. | عندما تكون حمراء يجب أن تقف. | You must stop at red.
 E Das kostet Strafe. | عليه غرامة. | You'll get a fine.
@@ -247,7 +247,7 @@ Q rf | Yusufs Lieblingsausflug war nach Dresden. | r | «Das war mein Lieblingsa
 Q mc | Wer hat Yusuf oft korrigiert? | Herr Krause ; *Paul ; Emma | «Paul ist zehn und hat mich oft korrigiert». | «Paul … hat mich oft korrigiert».
 Q rf | Bei der Gastfamilie hat Yusuf Englisch gesprochen. | f | كانوا يتكلمون الألمانية على العشاء دائمًا. | They always spoke German at dinner.
 Q mc | Was möchte Yusuf nächstes Jahr machen? | in Dresden arbeiten ; *in Leipzig studieren ; einen Kurs in Izmir machen | «… nächstes Jahr möchte ich in Leipzig studieren». | «… in Leipzig studieren».
-Q order | Yusuf beschreibt den Kurs. ; Er erzählt vom Freizeitprogramm. ; Er spricht über die Gastfamilie. ; Er sagt, was er gelernt hat. | الكورس، الأنشطة، العائلة، ما تعلّمه. | Course, activities, host family, what he learnt.
+Q order | Yusuf beschreibt den Kurs. ; Er erzählt vom Freizeitprogramm. ; Er spricht über die Gastfamilie. ; Er sagt, was er gelernt hat. | الدورة، الأنشطة، العائلة، ما تعلّمه. | Course, activities, host family, what he learnt.
 V Intensivkurs ; Gastfamilie ; Gruppe ; Präsentation ; Freizeit ; Stadtführung ; Ausflug ; korrigieren ; hilfreich ; Zertifikat ; Niveau
 E Ich habe keine Angst mehr vor dem Sprechen. | لم أعد خائفًا من الكلام. | I'm no longer afraid of speaking.
 E Das war lustig, aber auch hilfreich. | كان ذلك مضحكًا لكنه مفيد أيضًا. | That was funny but also helpful.
@@ -278,7 +278,7 @@ Q rf | Leyla hat nicht genug Dokumente mitgebracht. | f | المستشار قا�
 Q mc | Wie viel kostet das Konto für Leyla? | vier Euro im Monat ; *nichts ; zehn Euro im Jahr | «Für Azubis und Studenten ist es aber kostenlos». | «… kostenlos».
 Q rf | Die Karte und die PIN kommen im selben Brief. | f | يأتيان في رسالتين مختلفتين. | They come in two different letters.
 Q mc | Was soll Leyla mit ihrer PIN nie machen? | sie aufschreiben ; *sie weitergeben ; sie ändern | «Geben Sie Ihre PIN nie weiter». | «Geben Sie Ihre PIN nie weiter».
-Q order | Leyla macht einen Termin bei der Bank. ; Sie zeigt ihre Dokumente. ; Herr Yilmaz erklärt die Kosten. ; Leyla unterschreibt den Vertrag. | الميعاد، الورق، التكاليف، الإمضا. | Appointment, documents, costs, signing.
+Q order | Leyla macht einen Termin bei der Bank. ; Sie zeigt ihre Dokumente. ; Herr Yilmaz erklärt die Kosten. ; Leyla unterschreibt den Vertrag. | الموعد، الأوراق، التكاليف، التوقيع. | Appointment, documents, costs, signing.
 V Konto ; Gehalt ; Rechnung ; Arbeitgeber ; Dokument ; Anmeldebestätigung ; Vertrag ; Kosten ; Überweisung ; unterschreiben ; warnen
 E ein Konto eröffnen | يفتح حساب | to open an account
 E Könnte ich auch …? | هل يمكن أيضًا …؟ | Could I also …?
@@ -309,16 +309,16 @@ Q rf | Frau Vogel hat zuerst an die Hausverwaltung geschrieben. | f | نصحته
 Q mc | Wie hat Frau Osei reagiert? | Sie war böse. ; *Sie war überrascht und hat sich entschuldigt. ; Sie hat die Tür geschlossen. | «Oh, das tut mir leid! Das wussten wir nicht». | «… das tut mir leid …».
 Q rf | Die Familie hat einen Teppich gekauft. | r | «… die Familie hat einen dicken Teppich gekauft». | «… einen dicken Teppich gekauft».
 Q mc | Was haben die Kinder für Frau Vogel gemacht? | einen Kuchen ; *ein Bild ; einen Brief | «… haben die Kinder ein Bild für Frau Vogel gemalt». | «… ein Bild … gemalt».
-Q order | Informationen über die Hausordnung ; Das Problem mit den Kindern ; Das Gespräch an der Tür ; Die Lösung | قوانين العمارة، المشكلة، الكلام على الباب، الحل. | House rules, problem, talk, solution.
+Q order | Informationen über die Hausordnung ; Das Problem mit den Kindern ; Das Gespräch an der Tür ; Die Lösung | قوانين المبنى، المشكلة، الحديث عند الباب، الحل. | House rules, problem, talk, solution.
 V Hausordnung ; leise ; Ruhezeit ; Nachbar ; laut ; ärgern ; Hausverwaltung ; klingeln ; überrascht ; Lösung ; Teppich
 E Sprich doch zuerst mit … | كلّم … أولًا | Why don't you talk to … first
 E Das tut mir leid. | أنا آسف. | I'm sorry.
-E Wir haben eine Lösung gefunden. | لقينا حل. | We found a solution.
+E Wir haben eine Lösung gefunden. | وجدنا حلًا. | We found a solution.
 
 @text a2-weihnachten
 lv A2
 title Mein erstes Weihnachten in Deutschland
-ar أول كريسماس ليّا في ألمانيا
+ar أول عيد ميلاد أقضيه في ألمانيا
 en My first Christmas in Germany
 img gen/a2-weihnachten.webp
 min 5
@@ -336,12 +336,12 @@ Es war ein wunderschöner Abend. Ich habe gelernt, dass Weihnachten in Deutschla
 ---
 Q mc | Woher kannte der Erzähler Weihnachten? | aus der Schule ; *aus Filmen ; aus Büchern | «Weihnachten kannte ich nur aus Filmen». | «… nur aus Filmen».
 Q mc | Wie viele Kerzen hat ein Adventskranz? | zwei ; *vier ; vierundzwanzig | «… einen Adventskranz mit vier Kerzen». | «… mit vier Kerzen».
-Q rf | Der Erzähler ging am Nachmittag mit in die Kirche. | f | فضل في البيت مع الجد. | He stayed at home with the grandfather.
+Q rf | Der Erzähler ging am Nachmittag mit in die Kirche. | f | بقي في البيت مع الجد. | He stayed at home with the grandfather.
 Q mc | Was hat Katrins Mutter für ihn gekocht? | Schweinefleisch ; *Fisch ; Pizza | «… hatte Katrins Mutter extra Fisch gekocht». | «… extra Fisch gekocht».
 Q mc | Was ist die „Bescherung“? | das Weihnachtsessen ; *alle bekommen Geschenke ; der Weg zur Kirche | «Danach gab es die Bescherung: Alle bekamen Geschenke». | «… Alle bekamen Geschenke».
 Q rf | Der Erzähler hat Datteln aus Marokko mitgebracht. | r | «Ich hatte Datteln und Gebäck aus Marokko mitgebracht». | «… Datteln und Gebäck …».
-Q order | Katrin lädt ihn ein. ; Die Adventszeit ; Der Nachmittag mit dem Opa ; Das Essen und die Geschenke | الدعوة، فترة الأدفنت، بعد الضهر مع الجد، الأكل والهدايا. | Invitation, Advent, afternoon with grandad, dinner and presents.
+Q order | Katrin lädt ihn ein. ; Die Adventszeit ; Der Nachmittag mit dem Opa ; Das Essen und die Geschenke | الدعوة، فترة الأدفنت، بعد الظهر مع الجد، الطعام والهدايا. | Invitation, Advent, afternoon with grandad, dinner and presents.
 V neugierig ; Kerze ; Adventskalender ; Weihnachtsbaum ; Kirche ; Kindheit ; Geschenk ; Familienfest ; einladen
 E Das fand ich sehr nett. | أعجبني ذلك جدًا. | I found that very kind.
 E vor allem | قبل كل شيء / أساسًا | above all
-E zum Fastenbrechen einladen | يعزم على الفطار في رمضان | to invite to iftar
+E zum Fastenbrechen einladen | يدعو إلى الإفطار في رمضان | to invite to iftar

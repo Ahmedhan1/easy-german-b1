@@ -2,7 +2,7 @@
 
 @h l-a1-friseur | A1 | telefon | Ein Termin beim Friseur
 who A=Friseurin ; B=Herr Nowak
-sit رجل يتصل بالكوافير ليأخذ موعدًا. | A man phones the hairdresser for an appointment. | Ein Mann ruft beim Friseur an und möchte einen Termin.
+sit رجل يتصل بالحلّاق ليحجز موعدًا. | A man phones the hairdresser for an appointment. | Ein Mann ruft beim Friseur an und möchte einen Termin.
 pre اسمع: متى الموعد؟ وفي أي يوم؟ | Listen for: which day and what time?
 A: Salon Schick, guten Tag. Was kann ich für Sie tun?
 B: Guten Tag, hier ist Nowak. Ich möchte einen Termin zum Haareschneiden.
@@ -18,7 +18,7 @@ W einen Termin machen | يأخذ موعدًا | to make an appointment
 W Haare schneiden | يقص الشعر | to cut hair
 W Geht es am …? | هل يناسب يوم …؟ | Is … possible?
 W noch frei | ما زال متاحًا | still free
-W Auf Wiederhören! | مع السلامة (في التليفون) | Goodbye (on the phone)
+W Auf Wiederhören! | مع السلامة (في الهاتف) | Goodbye (on the phone)
 Q Wann hat Herr Nowak den Termin? | am Freitag um zehn Uhr ; am Donnerstag um zehn Uhr ; am Freitag um zwei Uhr | «am Freitag um zehn Uhr ist noch frei». | «am Freitag um zehn Uhr ist noch frei».
 Q Warum geht es nicht am Donnerstag? | Am Donnerstag ist alles voll. ; Der Salon ist zu. ; Herr Nowak arbeitet. | «Am Donnerstag ist alles voll». | «Am Donnerstag ist alles voll».
 Q Was möchte Herr Nowak? | Haare schneiden ; Haare färben ; einen Bart schneiden | «Ich möchte einen Termin zum Haareschneiden». | «… zum Haareschneiden».
@@ -35,11 +35,11 @@ N: Die Milch ist im Angebot: ein Liter für neunundachtzig Cent.
 N: Und an der Käsetheke gibt es Gouda: hundert Gramm für ein Euro zwanzig.
 N: Bitte beachten Sie: Unser Markt schließt heute schon um achtzehn Uhr.
 N: Vielen Dank für Ihren Einkauf!
-W Kundinnen und Kunden | الزباين | customers
+W Kundinnen und Kunden | الزبائن | customers
 W im Angebot | عليه عرض | on offer
 W ein Kilo / ein Liter | كيلو / لتر | a kilo / a litre
-W die Käsetheke | قسم الجبنة | cheese counter
-W schließen | يقفل | to close
+W die Käsetheke | قسم الأجبان | cheese counter
+W schließen | يُغلق | to close
 Q Was kosten die Äpfel? | 1,99 Euro das Kilo ; 0,89 Euro das Kilo ; 1,20 Euro das Kilo | «Ein Kilo Äpfel kostet heute nur ein Euro neunundneunzig». | «… ein Euro neunundneunzig».
 Q Was ist im Angebot für 89 Cent? | ein Liter Milch ; hundert Gramm Käse ; ein Kilo Äpfel | «… ein Liter für neunundachtzig Cent». | «… ein Liter für neunundachtzig Cent».
 Q Wann schließt der Markt heute? | um 18 Uhr ; um 20 Uhr ; um 8 Uhr | «… schließt heute schon um achtzehn Uhr». | «… um achtzehn Uhr».
@@ -60,11 +60,11 @@ D: Schade. Was macht das zusammen?
 C: Die Tomaten kosten zwei fünfzig, die Erdbeeren drei Euro. Das macht fünf Euro fünfzig.
 D: Hier sind zehn Euro.
 C: Und vier Euro fünfzig zurück. Schönen Tag noch!
-W Was darf es sein? | تفضل، ماذا تريد؟ | What can I get you?
+W Was darf es sein? | تفضّل، ماذا تريد؟ | What can I get you?
 W Ich hätte gern … | من فضلك أريد … | I would like …
 W Noch etwas? | هل تريد شيئًا آخر؟ | Anything else?
-W die Schale | علبة / سبت صغير | punnet, tray
-W … ist aus | … خلص | … is sold out
+W die Schale | علبة صغيرة / سلة صغيرة | punnet, tray
+W … ist aus | … نفد | … is sold out
 Q Wie viele Tomaten kauft der Mann? | ein Kilo ; zwei Kilo ; ein halbes Kilo | «Ich hätte gern ein Kilo Tomaten». | «… ein Kilo Tomaten».
 Q Warum kauft er keine Gurken? | Es gibt heute keine Gurken mehr. ; Sie sind zu teuer. ; Er mag keine Gurken. | «Die Gurken sind heute aus». | They are sold out.
 Q Wie viel kostet alles zusammen? | 5,50 Euro ; 4,50 Euro ; 3,00 Euro | «Das macht fünf Euro fünfzig». | «… fünf Euro fünfzig».
@@ -88,7 +88,7 @@ W Ist der Platz frei? | هل هذا المقعد خالٍ؟ | Is this seat free?
 W Freut mich. | تشرفت بمعرفتك. | Nice to meet you.
 W Woher kommst du? | من أين أنت؟ | Where are you from?
 W Was machst du beruflich? | ماذا تعمل؟ | What do you do for a living?
-W vorbeikommen | يعدّي / ييجي زيارة | to drop by
+W vorbeikommen | يزور / يمرّ على | to drop by
 Q Woher kommt Sofia? | aus Italien ; aus dem Irak ; aus Spanien | «Ich komme aus Italien, aus Neapel». | «… aus Italien …».
 Q Wie lange wohnt Amir schon in Mannheim? | ein Jahr ; drei Monate ; drei Jahre | «… ich wohne schon ein Jahr hier in Mannheim». | «… schon ein Jahr …».
 Q Was ist Amir von Beruf? | Elektriker ; Koch ; Lehrer | «Ich bin Elektriker». | «Ich bin Elektriker».
@@ -112,9 +112,9 @@ A: Dann kommen Sie bitte zehn Minuten früher. Sie müssen ein Formular ausfüll
 D: Gut, mache ich. Vielen Dank!
 W am Apparat | معك (بالهاتف) | speaking (on the phone)
 W Mir ist schlecht. | أشعر بالغثيان / لست بخير. | I feel sick.
-W Was haben Sie denn? | مالك؟ | What's the matter?
+W Was haben Sie denn? | ما بك؟ | What's the matter?
 W zum ersten Mal | أول مرة | for the first time
-W ein Formular ausfüllen | يملا استمارة | to fill in a form
+W ein Formular ausfüllen | يملأ استمارة | to fill in a form
 Q Was hat Herr Ali? | Bauchschmerzen ; Kopfschmerzen ; Rückenschmerzen | «Ich habe Bauchschmerzen …». | «… Bauchschmerzen …».
 Q Wann ist der Termin? | heute um elf Uhr ; morgen um elf Uhr ; heute um zehn Uhr | «Können Sie heute um elf Uhr kommen?» | «… heute um elf Uhr …».
 Q Warum soll er früher kommen? | Er muss ein Formular ausfüllen. ; Der Arzt hat wenig Zeit. ; Er muss bezahlen. | «Sie müssen ein Formular ausfüllen». | He must fill in a form.
@@ -140,7 +140,7 @@ Q Was darf man auf dem Bahnsteig nicht? | rauchen ; essen ; telefonieren | «Bit
 
 @h l-a1-hotel | A1 | gespraech | Im Hotel
 who C=Rezeptionistin ; B=Gast
-sit رجل يعمل تشيك إن في فندق. | A man checks in at a hotel. | Ein Gast kommt im Hotel an.
+sit رجل يسجّل وصوله إلى فندق. | A man checks in at a hotel. | Ein Gast kommt im Hotel an.
 pre اسمع: ما رقم الغرفة؟ ومتى الفطور؟ | Listen: room number and breakfast time.
 C: Guten Abend! Willkommen im Hotel Lindenhof.
 B: Guten Abend. Ich habe ein Zimmer reserviert. Mein Name ist Hassan.
@@ -178,8 +178,8 @@ A: Die Miete ist sechshundert Euro warm, also mit Heizung und Wasser.
 D: Das ist gut. Wann ist die Wohnung frei?
 A: Ab ersten März.
 W Kommen Sie herein. | تفضل بالدخول. | Come in.
-W hell | منوّر | bright
-W der Herd | البوتاجاز | cooker
+W hell | مضيء | bright
+W der Herd | الموقد | cooker
 W die Miete warm | الإيجار شامل التدفئة | rent incl. heating
 W ab ersten März | من أول مارس | from 1 March
 Q Wie groß ist die Wohnung? | 50 Quadratmeter ; 60 Quadratmeter ; 15 Quadratmeter | «Fünfzig Quadratmeter». | «Fünfzig Quadratmeter».
@@ -198,8 +198,8 @@ C: Mittags esse ich in der Mensa. Das Essen ist billig und ganz gut.
 C: Am Nachmittag arbeite ich drei Stunden in einer Buchhandlung.
 C: Am Abend koche ich mit meiner Mitbewohnerin. Danach lese ich oder sehe eine Serie.
 C: Um elf Uhr gehe ich ins Bett. Mein Tag ist lang, aber schön!
-W aufstehen | يصحى | to get up
-W duschen | ياخد دش | to shower
+W aufstehen | يستيقظ | to get up
+W duschen | يستحم | to shower
 W die Vorlesung | المحاضرة | lecture
 W die Mensa | مطعم الجامعة | university canteen
 W die Buchhandlung | مكتبة (محل كتب) | bookshop
@@ -223,10 +223,10 @@ C: Hm, die Hose ist zu lang. Haben Sie sie auch kürzer?
 A: Ja, in Kurzgröße. Und auch in Blau.
 C: Dann nehme ich die blaue Hose in Kurzgröße. Was kostet sie?
 A: Neununddreißig Euro neunzig.
-W Kann ich Ihnen helfen? | أقدر أساعدك؟ | Can I help you?
+W Kann ich Ihnen helfen? | هل يمكنني مساعدتك؟ | Can I help you?
 W die Größe | المقاس | size
-W anprobieren | يقيس | to try on
-W zu lang | طويل زيادة | too long
+W anprobieren | يجرّب (الملابس) | to try on
+W zu lang | طويل أكثر من اللازم | too long
 W die Kurzgröße | مقاس قصير | short fit
 Q Was sucht die Kundin? | eine Hose für die Arbeit ; ein Kleid ; eine Jacke | «Ich suche eine Hose für die Arbeit». | «… eine Hose für die Arbeit».
 Q Welche Größe hat sie? | 38 ; 36 ; 40 | «Größe achtunddreißig». | «Größe achtunddreißig».
@@ -252,8 +252,8 @@ A: Prima, danke!
 W etwas bestellen | يطلب شيئًا | to order something
 W der Thunfisch | تونة | tuna
 W die Adresse | العنوان | address
-W der Fahrer | السوّاق / الدليفري | driver
-W das Kartengerät | ماكينة الكارت | card reader
+W der Fahrer | السائق / عامل التوصيل | driver
+W das Kartengerät | جهاز الدفع بالبطاقة | card reader
 Q Was bestellt Frau Klein? | eine Margherita und eine Thunfischpizza ; zwei Margherita ; eine Pizza und einen Salat | «Eine Pizza Margherita und eine Pizza mit Thunfisch». | «… Margherita und … mit Thunfisch».
 Q Was trinkt sie? | Wasser ; Saft ; Cola | «… zwei Flaschen Wasser». | «… zwei Flaschen Wasser».
 Q Wann kommt die Pizza? | in 40 Minuten ; in 14 Minuten ; in einer Stunde | «Die Pizza kommt in vierzig Minuten». | «… in vierzig Minuten».
@@ -273,8 +273,8 @@ C: Wo kann ich eine Fahrkarte kaufen?
 B: Im Bus beim Fahrer. Oder mit der App.
 C: Vielen Dank für Ihre Hilfe!
 B: Gern geschehen.
-W die Linie | خط (أتوبيس) | line
-W der nächste Bus | الأتوبيس الجاي | the next bus
+W die Linie | خط (حافلة) | line
+W der nächste Bus | الحافلة القادمة | the next bus
 W aussteigen | ينزل | to get off
 W ungefähr | تقريبًا | about
 W Gern geschehen. | العفو. | You're welcome.
@@ -301,7 +301,7 @@ A: Sind Sie verheiratet?
 D: Nein, ledig.
 A: Gut. Hier ist Ihre Meldebestätigung. Bitte gut aufheben!
 W sich anmelden | يسجّل عنوانه | to register
-W die Wohnungsgeberbestätigung | ورقة من صاحب الشقة | landlord's confirmation
+W die Wohnungsgeberbestätigung | ورقة من صاحب السكن | landlord's confirmation
 W der Familienname / der Vorname | اسم العائلة / الاسم الأول | surname / first name
 W das Geburtsdatum | تاريخ الميلاد | date of birth
 W ledig | أعزب | single
@@ -336,18 +336,18 @@ Q Was kocht Jonas am liebsten? | Curry ; Pizza ; Suppe | «Am liebsten Curry». 
 
 @h l-a1-mailbox | A1 | monolog | Eine Nachricht auf der Mailbox
 who B=Tim
-sit رسالة صوتية على الموبايل. | A voicemail message. | Eine Nachricht auf der Mailbox.
+sit رسالة صوتية على الهاتف. | A voicemail message. | Eine Nachricht auf der Mailbox.
 pre اسمع: ماذا يريد تيم؟ وأين يتقابلان؟ | Listen: what does Tim want and where will they meet?
 B: Hallo Mia, hier ist Tim. Es ist Freitag, halb fünf.
 B: Hast du morgen Zeit? Ich möchte ins Kino gehen. Der neue Film mit Tom Hanks läuft um acht Uhr.
 B: Wir können vorher etwas essen. Treffen wir uns um sieben am Marktplatz, vor dem Café Zentral?
 B: Bitte ruf mich zurück oder schreib mir eine Nachricht. Meine Nummer ist null eins sieben drei, vier fünf sechs, acht neun zwei.
 B: Tschüss, bis bald!
-W Hast du Zeit? | فاضي؟ | Are you free?
-W ins Kino gehen | يروح السينما | to go to the cinema
+W Hast du Zeit? | هل أنت متفرّغ؟ | Are you free?
+W ins Kino gehen | يذهب إلى السينما | to go to the cinema
 W vorher | قبلها | beforehand
 W Treffen wir uns …? | نتقابل …؟ | Shall we meet …?
-W zurückrufen | يرد بمكالمة | to call back
+W zurückrufen | يعاود الاتصال | to call back
 Q Wohin möchte Tim gehen? | ins Kino ; ins Theater ; ins Konzert | «Ich möchte ins Kino gehen». | «… ins Kino …».
 Q Wann beginnt der Film? | um 20 Uhr ; um 19 Uhr ; um 16:30 Uhr | «… läuft um acht Uhr». | «… um acht Uhr».
 Q Wo wollen sie sich treffen? | am Marktplatz vor dem Café Zentral ; am Kino ; am Bahnhof | «… am Marktplatz, vor dem Café Zentral». | «… am Marktplatz …».
@@ -369,10 +369,10 @@ C: Zum Mitnehmen?
 B: Ja, zum Mitnehmen.
 C: Das macht elf Euro zehn, bitte.
 W Was bekommen Sie? | ماذا تحب أن تأخذ؟ | What would you like?
-W das Vollkornbrötchen | عيش فينو قمح كامل | wholemeal roll
+W das Vollkornbrötchen | خبز صغير من القمح الكامل | wholemeal roll
 W Sonst noch etwas? | هل تريد شيئًا آخر؟ | Anything else?
-W geschnitten | متقطّع | sliced
-W zum Mitnehmen | تيك أواي | to take away
+W geschnitten | مقطّع إلى شرائح | sliced
+W zum Mitnehmen | للأخذ خارج المحل | to take away
 Q Wie viele Brötchen kauft der Mann? | sechs ; drei ; zwei | «Sechs Brötchen, bitte». | «Sechs Brötchen …».
 Q Was möchte er mit dem Brot? | Es soll geschnitten sein. ; Es soll warm sein. ; Nichts. | «Möchten Sie das Brot geschnitten? – Ja, bitte». | Sliced.
 Q Was kauft er noch? | zwei Stück Käsekuchen ; einen Apfelkuchen ; Kaffee | «Und zwei Stück Käsekuchen». | «… zwei Stück Käsekuchen».
@@ -395,7 +395,7 @@ D: Um elf Uhr. Ich hole dich ab.
 W Wie wird das Wetter? | كيف سيكون الجو؟ | What will the weather be like?
 W der See | البحيرة | lake
 W grillen | يشوي | to barbecue
-W losfahren | يتحرك (بالعربية) | to set off
+W losfahren | ينطلق (بالسيارة) | to set off
 W abholen | يمر ليأخذ شخصًا | to pick up
 Q Wie ist das Wetter am Samstag? | Es regnet. ; Die Sonne scheint. ; Es schneit. | «Am Samstag regnet es». | «Am Samstag regnet es».
 Q Was machen sie am Sonntag? | Sie gehen an den See. ; Sie gehen ins Museum. ; Sie bleiben zu Hause. | «… gehen wir am Sonntag an den See». | Lake on Sunday.

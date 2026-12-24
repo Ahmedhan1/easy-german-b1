@@ -1,7 +1,7 @@
-@unit b2-03 | B2 | briefcase | Business-Telefonie: ausgehende Anrufe B2B | التليفون في البيزنس: مكالمات صادرة للشركات | Business calls: outbound B2B
-goal: Ich kann einen ausgehenden Anruf professionell eröffnen und mein Anliegen in einem Satz nennen. | أقدر أفتح مكالمة صادرة باحترافية وأقول طلبي في جملة واحدة.
-goal: Ich kann mich zur richtigen Ansprechperson durchfragen (verbinden lassen, Zuständigkeit klären). | أقدر أوصل للشخص المسؤول (أتحوّل، وأعرف مين المختص).
-goal: Ich kann eine Nachricht hinterlassen und den nächsten Schritt selbst festlegen. | أقدر أسيب رسالة وأحدد الخطوة الجاية بنفسي.
+@unit b2-03 | B2 | briefcase | Business-Telefonie: ausgehende Anrufe B2B | الهاتف في الأعمال: مكالمات صادرة إلى الشركات | Business calls: outbound B2B
+goal: Ich kann einen ausgehenden Anruf professionell eröffnen und mein Anliegen in einem Satz nennen. | أستطيع أن أفتح مكالمة صادرة باحترافية وأقول طلبي في جملة واحدة.
+goal: Ich kann mich zur richtigen Ansprechperson durchfragen (verbinden lassen, Zuständigkeit klären). | أستطيع أن أصل إلى الشخص المسؤول (أطلب التحويل، وأعرف من المختص).
+goal: Ich kann eine Nachricht hinterlassen und den nächsten Schritt selbst festlegen. | أستطيع أن أترك رسالة وأحدد الخطوة القادمة بنفسي.
 goal: Ich benutze Präpositionen mit Genitiv im formellen Stil (wegen, bezüglich, aufgrund, innerhalb). | أستخدم حروف الجر التي تأخذ Genitiv في الأسلوب الرسمي (wegen, bezüglich, aufgrund, innerhalb).
 warm: Was ist schwieriger: einen Anruf annehmen oder selbst anrufen? Warum? | ما الأصعب: أن ترد على مكالمة أم أن تتصل بنفسك؟ ولماذا؟
 warm: Was machen Sie, wenn Sie den Namen Ihrer Ansprechperson vergessen haben? | ماذا تفعل إذا نسيت اسم الشخص الذي يجب أن تكلّمه؟
@@ -38,19 +38,19 @@ w: aufgrund + Gen. | بسبب (رسمي) | due to | Aufgrund eines Systemfehlers
 w: innerhalb + Gen. | خلال | within | Wir melden uns innerhalb eines Werktages.
 w: trotz + Gen. | رغم | despite | Trotz der Mahnung bleibt der Termin.
 
-r: Eröffnung | Guten Tag, hier spricht Laila Nabil von OfficePro. Ich rufe wegen Ihrer Rechnung vom 3. Mai an. | أهلًا، معك ليلى نبيل من OfficePro. أتصل بخصوص فاتورتكم بتاريخ 3 مايو.
-r: Nachfragen | Entschuldigung, spreche ich mit Frau Seidel? | لا مؤاخذة، أنا بكلّم فراو زايدل؟
+r: Eröffnung | Guten Tag, hier spricht Laila Nabil von OfficePro. Ich rufe wegen Ihrer Rechnung vom 3. Mai an. | أهلًا، معك ليلى نبيل من OfficePro. أتصل بخصوص فاتورتكم المؤرخة في 3 مايو.
+r: Nachfragen | Entschuldigung, spreche ich mit Frau Seidel? | عذرًا، هل أتحدث مع السيدة زايدل؟
 r: Verbinden | Könnten Sie mich bitte mit jemandem verbinden, der für die Buchhaltung zuständig ist? | هل يمكن أن تحوّلني إلى مسؤول الحسابات؟
-r: Verbinden | Ich hätte gern Frau Seidel gesprochen. Ist sie heute im Haus? | كنت حابب أكلم فراو زايدل. هي موجودة النهارده؟
+r: Verbinden | Ich hätte gern Frau Seidel gesprochen. Ist sie heute im Haus? | أودّ التحدث إلى السيدة زايدل. هل هي موجودة اليوم؟
 r: Nicht da | Könnten Sie mir sagen, wann sie wieder zu erreichen ist? | هل يمكن أن تقول لي متى أستطيع الوصول إليها مرة أخرى؟
 r: Nachricht | Richten Sie ihr bitte aus, dass es um die Mahnung bezüglich der Rechnung R-2291 geht. | بلّغها من فضلك إن الموضوع عن الإنذار الخاص بالفاتورة R-2291.
 r: Kontrolle | Ich versuche es lieber um 14 Uhr selbst noch einmal. | الأفضل أن أحاول أنا مرة أخرى الساعة 2.
-r: Anliegen | Es handelt sich um eine Gutschrift, die Ihnen aufgrund eines Fehlers zusteht. | الموضوع عن رصيد ليكم من حقكم بسبب غلطة.
+r: Anliegen | Es handelt sich um eine Gutschrift, die Ihnen aufgrund eines Fehlers zusteht. | الأمر يتعلق برصيد تستحقونه بسبب خطأ.
 r: Abschluss | Ich fasse zusammen und schicke Ihnen innerhalb einer Stunde eine E-Mail. | هلخّص وأبعتلكم إيميل خلال ساعة.
 
 who: A | Laila Nabil, Kundenbetreuung OfficePro | ليلى نبيل، خدمة عملاء الشركات OfficePro
-who: B | Herr Graf, Empfang Kanzlei Berger | هير جراف، الاستقبال في مكتب محاماة Berger
-who: C | Frau Seidel, Buchhaltung Kanzlei Berger | فراو زايدل، الحسابات في مكتب Berger
+who: B | Herr Graf, Empfang Kanzlei Berger | السيد جراف، الاستقبال في مكتب محاماة Berger
+who: C | Frau Seidel, Buchhaltung Kanzlei Berger | السيدة زايدل، الحسابات في مكتب Berger
 sit: Die Kanzlei hat aufgrund eines Systemfehlers eine Mahnung bekommen, obwohl sie schon bezahlt hat. Laila ruft an, um sich zu entschuldigen und die Gutschrift zu erklären. | وصل إلى المكتب إنذار دفع بسبب خطأ في النظام، مع أنهم دفعوا. ليلى تتصل لتعتذر وتشرح الرصيد.
 B: Kanzlei Berger, Graf, guten Tag. | مكتب Berger، جراف، أهلًا.
 A: Guten Tag, Herr Graf. Hier spricht Laila Nabil von OfficePro. Ich hätte gern Frau Seidel aus der Buchhaltung gesprochen. Ist sie heute im Haus? | أهلًا يا سيد جراف. معك ليلى نبيل من OfficePro. أردت أن أكلّم السيدة زايدل من الحسابات. هل هي موجودة اليوم؟
@@ -97,16 +97,16 @@ mist: Ich rufe wegen die Rechnung an. | Ich rufe wegen der Rechnung an. | wegen 
 mist: Hallo, ich will Frau Seidel. | Guten Tag, ich hätte gern Frau Seidel gesprochen. | الافتتاح الرسمي: اسمك + شركتك + طلب مؤدب.
 mist: Aufgrund dem Fehler … | Aufgrund des Fehlers … | aufgrund دايمًا Genitiv.
 
-q: Warum ruft Laila an? | wegen einer falschen Mahnung ; um etwas zu verkaufen ; um einen Termin zu machen | إنذار غلط.
+q: Warum ruft Laila an? | wegen einer falschen Mahnung ; um etwas zu verkaufen ; um einen Termin zu machen | إنذار كاذب.
 q: Warum kann sie zuerst nicht mit Frau Seidel sprechen? | Frau Seidel ist in einem Termin. ; Sie ist krank. ; Sie ist im Urlaub. | في موعد.
 q: Was bekommt Laila vom Empfang? | die Durchwahl 214 ; eine E-Mail-Adresse ; einen Termin | داخلي 214.
-q: Was war die Ursache der Mahnung? | ein Fehler bei einem Update ; die Kanzlei hat nicht bezahlt ; die Bank | غلطة في تحديث.
+q: Was war die Ursache der Mahnung? | ein Fehler bei einem Update ; die Kanzlei hat nicht bezahlt ; die Bank | خطأ في تحديث.
 q: Was bekommt die Kanzlei? | Stornierung der Gebühren und 30 Euro Gutschrift ; nur eine Entschuldigung ; 15 Euro bar | إلغاء الرسوم + 30 يورو.
 rf: Die Kanzlei hat am 10. Mai bezahlt. | r | الدفعة وصلت في معادها.
 rf: Laila sagt, dass die Buchhaltung der Kanzlei einen Fehler gemacht hat. | f | الغلطة كانت عند OfficePro.
 rf: Frau Seidel schätzt den persönlichen Anruf. | r | „Das schätze ich.“
 
-tr: كنت حابة أكلم فراو زايدل. | Ich hätte gern Frau Seidel gesprochen.
+tr: كنت أودّ التحدث إلى السيدة زايدل. | Ich hätte gern Frau Seidel gesprochen.
 tr: أتصل بخصوص الإنذار. | Ich rufe wegen der Mahnung an.
 tr: هل يمكن أن تحوّلني إلى مسؤول الحسابات؟ | Könnten Sie mich mit jemandem verbinden, der für die Buchhaltung zuständig ist?
 tr: هل يمكن أن تعطيني رقمها الداخلي؟ | Könnten Sie mir ihre Durchwahl geben?

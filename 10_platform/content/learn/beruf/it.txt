@@ -1,11 +1,11 @@
 @field it | device-laptop | B1–B2 | Fachinformatiker/in | متخصص/ة معلوماتية (Fachinformatiker) | IT specialist (Fachinformatiker)
 x.ar: من أكثر الوظائف المطلوبة في ألمانيا. Ausbildung مزدوجة 3 سنوات وفيها 4 تخصصات: تطوير التطبيقات (Anwendungsentwicklung)، وأنظمة الشبكات (Systemintegration)، وتحليل البيانات والعمليات، والشبكات الرقمية. يجب أن تكون الألمانية جيدة من أجل الاجتماعات والدعم الفني والتوثيق، حتى لو كان الكود بالإنجليزية.
 x.en: One of the most wanted jobs in Germany. A 3-year dual Ausbildung with four specialisations: application development, system integration, data and process analysis, digital networks. You need good German for meetings, support and documentation, even if the code is in English.
-fact: Dauer | 3 Jahre, dual | 3 سنين مزدوجة | 3 years, dual
+fact: Dauer | 3 Jahre, dual | 3 سنوات، تدريب مزدوج | 3 years, dual
 fact: Fachrichtungen | Anwendungsentwicklung, Systemintegration, Daten- und Prozessanalyse, Digitale Vernetzung | تطوير التطبيقات، أنظمة الشبكات، تحليل البيانات والعمليات، الشبكات الرقمية | application development, system integration, data & process analysis, digital networking
 fact: Deutsch | meist B1–B2 | غالبًا B1–B2 | usually B1–B2
-fact: Vergütung | ca. 1.000–1.300 € brutto, je nach Firma und Tarif | حوالي 1000–1300 يورو قبل الضرايب حسب الشركة | about €1,000–1,300 gross, depending on the company
-fact: Prüfung | IHK-Abschlussprüfung in zwei Teilen + Projektarbeit | امتحان غرفة التجارة على جزئين + مشروع | chamber of commerce exam in two parts + project
+fact: Vergütung | ca. 1.000–1.300 € brutto, je nach Firma und Tarif | حوالي 1000–1300 يورو قبل الضرائب حسب الشركة | about €1,000–1,300 gross, depending on the company
+fact: Prüfung | IHK-Abschlussprüfung in zwei Teilen + Projektarbeit | امتحان غرفة التجارة على جزأين + مشروع | chamber of commerce exam in two parts + project
 link: BERUFENET – Fachinformatiker/in (Bundesagentur für Arbeit) | https://web.arbeitsagentur.de/berufenet/beruf/7856
 link: Make it in Germany – IT-Fachkräfte | https://www.make-it-in-germany.com/de/arbeiten-in-deutschland/gefragte-berufe/it-fachkraefte
 vid: PHA_agT87rI | Fachinformatiker*in Systemintegration | Bundesagentur für Arbeit
@@ -14,7 +14,7 @@ w: der Ausbildungsbetrieb, -e | الشركة التي تتدرّب فيها | tr
 w: die Berufsschule, -n | المدرسة المهنية | vocational school
 w: die Anwendung, -en | التطبيق / البرنامج | application
 w: die Datenbank, -en | قاعدة البيانات | database
-w: der Server, - | السيرفر | server
+w: der Server, - | الخادم | server
 w: das Netzwerk, -e | الشبكة | network
 w: die Störung, -en | عطل | fault, outage
 w: das Ticket, -s | طلب دعم فني | support ticket
@@ -23,16 +23,16 @@ w: die Anforderung, -en | المطلوب من البرنامج | requirement
 w: die Schnittstelle, -n | واجهة ربط (API) | interface
 w: das Update, -s | تحديث | update
 w: die Datensicherung | النسخة الاحتياطية | backup
-w: das Passwort, -wörter | الباسورد | password
-w: neu starten | يعمل ريستارت | to restart
-w: einrichten | يجهّز / يظبط | to set up
+w: das Passwort, -wörter | كلمة المرور | password
+w: neu starten | يعيد تشغيل | to restart
+w: einrichten | يجهّز / يضبط | to set up
 w: die Besprechung, -en | الاجتماع | meeting
-w: die Frist, -en | الميعاد النهائي | deadline
-p: Haben Sie den Rechner schon einmal neu gestartet? | جرّبت تعمل ريستارت للجهاز؟ | Have you tried restarting the computer?
+w: die Frist, -en | الموعد النهائي | deadline
+p: Haben Sie den Rechner schon einmal neu gestartet? | هل جرّبت إعادة تشغيل الجهاز؟ | Have you tried restarting the computer?
 p: Ich lege dafür ein Ticket an. | سأفتح تذكرة دعم لهذا الموضوع. | I'll create a ticket for that.
-p: Können Sie mir die Fehlermeldung vorlesen? | ممكن تقرالي رسالة الخطأ؟ | Can you read me the error message?
+p: Können Sie mir die Fehlermeldung vorlesen? | هل يمكنك أن تقرأ لي رسالة الخطأ؟ | Can you read me the error message?
 p: Gestern habe ich an der Schnittstelle gearbeitet, heute teste ich sie. | أمس عملت على الواجهة، واليوم سأختبرها. | Yesterday I worked on the interface, today I'm testing it.
-p: Bis wann brauchen Sie das? | محتاجها لإمتى؟ | By when do you need it?
+p: Bis wann brauchen Sie das? | متى تحتاج إليها؟ | By when do you need it?
 
 @unit b-it-support | B1 | Ein Anruf beim IT-Support
 who: A=Frau Berger (Buchhaltung); B=Karim (Azubi IT)
@@ -54,7 +54,7 @@ w: die Buchhaltung | قسم الحسابات | accounts department
 w: der Drucker | الطابعة | printer
 w: speichern | يحفظ | to save
 w: die Fehlermeldung | رسالة الخطأ | error message
-w: der Treiber | الدرايفر | driver
+w: der Treiber | برنامج التشغيل | driver
 w: verfügbar | متاح | available
 w: die Fernwartung | الدعم عن بُعد | remote maintenance
 q: Seit wann hat Frau Berger das Problem? | seit dem Update heute Morgen | seit gestern Abend | seit einer Woche | «Seit heute Morgen, seit dem Update.» | Since this morning's update.

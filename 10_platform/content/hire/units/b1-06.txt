@@ -1,9 +1,9 @@
 @unit b1-06 | B1 | message-circle | Höflich bitten und um Geduld bitten | الطلب بأدب وطلب الانتظار | Asking politely and asking for patience
-goal: Ich kann Kunden höflich um Informationen bitten (Könnten Sie …? Würden Sie …?). | أقدر أطلب من العميل معلومات بأدب (Könnten Sie …? Würden Sie …?).
+goal: Ich kann Kunden höflich um Informationen bitten (Könnten Sie …? Würden Sie …?). | أستطيع أن أطلب من العميل معلومات بأدب (Könnten Sie …? Würden Sie …?).
 goal: Ich kann einen Kunden in die Warteschleife legen und mich danach wieder melden. | أستطيع أن أضع العميل على الانتظار وأعود إليه بشكل محترف.
-goal: Ich kann direkte Sätze in höfliche Sätze umwandeln (Konjunktiv II). | أقدر أحوّل الجمل المباشرة لجمل مؤدبة (Konjunktiv II).
-goal: Ich kann die Identität eines Kunden freundlich prüfen. | أقدر أتأكد من هوية العميل بلطف.
-warm: Welcher Satz klingt besser: „Warten Sie!“ oder „Könnten Sie bitte einen Moment warten?“ Warum? | أنهي جملة أحسن: „Warten Sie!“ ولا „Könnten Sie bitte einen Moment warten?“ ليه؟
+goal: Ich kann direkte Sätze in höfliche Sätze umwandeln (Konjunktiv II). | أستطيع أن أحوّل الجمل المباشرة إلى جمل مؤدبة (Konjunktiv II).
+goal: Ich kann die Identität eines Kunden freundlich prüfen. | أستطيع أن أتأكد من هوية العميل بلطف.
+warm: Welcher Satz klingt besser: „Warten Sie!“ oder „Könnten Sie bitte einen Moment warten?“ Warum? | أي الجملتين أفضل: „Warten Sie!“ أم „Könnten Sie bitte einen Moment warten?“ ولماذا؟
 warm: Wie bitten Sie auf Arabisch höflich um etwas? Welche Wörter benutzen Sie? | كيف تطلب شيئًا بأدب بالعربية؟ وما الكلمات التي تستخدمها؟
 warm: Wie lange warten Sie selbst gern in einer Hotline? | كم تتحمل أنت شخصيًا الانتظار على الخط؟
 
@@ -17,11 +17,11 @@ vq: Was sagt man statt „Ich will einen Kaffee“? | Ich hätte gern einen Kaff
 more: _H4MRuUUJs8 | Easy German | Höfliche Bitten auf langsamem Deutsch | حلقة Easy German Live كاملة عن الطلبات المؤدبة – بالراحة.
 listen: DW – Langsam gesprochene Nachrichten | https://learngerman.dw.com/de/langsam-gesprochene-nachrichten/s-60040332 | دوّر على كل „könnten“ و„würden“ في النشرة.
 
-w: Könnten Sie …? | ممكن حضرتك …؟ | Could you …? | Könnten Sie mir bitte Ihr Geburtsdatum nennen?
-w: Würden Sie …? | ممكن حضرتك …؟ (أكثر رسمية) | Would you …? | Würden Sie bitte kurz am Apparat bleiben?
+w: Könnten Sie …? | هل يمكنك …؟ | Could you …? | Könnten Sie mir bitte Ihr Geburtsdatum nennen?
+w: Würden Sie …? | هل بإمكانك …؟ (أكثر رسمية) | Would you …? | Würden Sie bitte kurz am Apparat bleiben?
 w: Dürfte ich …? | تسمحلي …؟ | May I …? | Dürfte ich Ihnen noch eine Frage stellen?
 w: Ich hätte gern … | أريد … (بأدب) | I would like … | Ich hätte gern Ihre Kundennummer.
-w: Wäre es möglich, … zu …? | هل ممكن …؟ | Would it be possible to …? | Wäre es möglich, den Termin zu verschieben?
+w: Wäre es möglich, … zu …? | هل من الممكن …؟ | Would it be possible to …? | Wäre es möglich, den Termin zu verschieben?
 w: die Warteschleife, -n | الانتظار على الخط | hold queue | Ich lege Sie kurz in die Warteschleife.
 w: am Apparat bleiben | يفضل على الخط | to stay on the line | Bleiben Sie bitte am Apparat.
 w: die Geduld | الصبر | patience | Vielen Dank für Ihre Geduld.
@@ -38,34 +38,34 @@ w: Entschuldigen Sie die Wartezeit. | آسف على الانتظار. | Sorry fo
 w: vielleicht / mal | ربما / كلمة تليّن الطلب | maybe / just | Könnten Sie mal nachsehen?
 w: zurückhaltend | متحفّظ / غير مباشر | reserved | Im Beruf klingt man lieber zurückhaltend.
 
-r: Bitte | Könnten Sie mir bitte Ihre Kundennummer nennen? | ممكن تقولّي رقم العميل؟
-r: Bitte | Würden Sie mir das bitte buchstabieren? | ممكن تتهجّاه لي؟
+r: Bitte | Könnten Sie mir bitte Ihre Kundennummer nennen? | هل يمكنك أن تخبرني برقم العميل؟
+r: Bitte | Würden Sie mir das bitte buchstabieren? | هل يمكنك أن تتهجّاه لي؟
 r: Identität | Aus Datenschutzgründen muss ich kurz Ihre Identität prüfen. | لحماية البيانات يجب أن أتأكد من هويتك أولًا.
 r: Warten | Dürfte ich Sie kurz in die Warteschleife legen? Es dauert etwa zwei Minuten. | تسمحلي أحطك على الانتظار؟ حوالي دقيقتين.
 r: Zurück | Vielen Dank für Ihre Geduld. Ich bin wieder da. | شكرًا على صبرك. أنا رجعت.
-r: Zurück | Entschuldigen Sie bitte, dass es etwas länger gedauert hat. | آسف إنها أخدت وقت أطول شوية.
+r: Zurück | Entschuldigen Sie bitte, dass es etwas länger gedauert hat. | آسف لأن الأمر استغرق وقتًا أطول قليلًا.
 r: Angebot | Wäre es Ihnen lieber, wenn ich Sie zurückrufe? | هل تفضّل أن أعاود الاتصال بك؟
 r: Wunsch | Ich hätte gern noch Ihre aktuelle Telefonnummer. | وأحتاج أيضًا إلى رقم هاتفك الحالي.
-r: Verstehen | Könnten Sie das bitte noch einmal etwas langsamer sagen? | ممكن تعيد الكلام ده أبطأ شوية؟
+r: Verstehen | Könnten Sie das bitte noch einmal etwas langsamer sagen? | هل يمكنك أن تعيد ذلك ببطء أكثر قليلًا؟
 
 who: A | Omar Galal, Kundenservice Stadtbank | عمر جلال، خدمة عملاء Stadtbank
-who: B | Herr Schröder, Kunde | هير شرودر، عميل
+who: B | Herr Schröder, Kunde | السيد شرودر، عميل
 sit: Herr Schröder ist umgezogen und möchte seine neue Adresse ändern. Omar muss zuerst die Identität prüfen und dann eine Kollegin fragen. | السيد شرودر انتقل ويريد تغيير عنوانه. يجب على عمر أن يتأكد من هويته أولًا ثم يسأل زميلته.
-A: Stadtbank Kundenservice, Omar Galal, guten Morgen. Wie kann ich Ihnen helfen? | خدمة عملاء Stadtbank، عمر جلال، صباح الخير. أقدر أساعدك إزاي؟
+A: Stadtbank Kundenservice, Omar Galal, guten Morgen. Wie kann ich Ihnen helfen? | خدمة عملاء Stadtbank، عمر جلال، صباح الخير. كيف أستطيع أن أساعدك؟
 B: Morgen. Ich bin umgezogen und will meine Adresse ändern. | صباح النور. انتقلت إلى سكن جديد وأريد أن أغيّر عنواني.
 A: Sehr gern. Aus Datenschutzgründen muss ich zuerst Ihre Identität prüfen. Könnten Sie mir bitte Ihren Namen und Ihr Geburtsdatum nennen? | بكل سرور. لحماية البيانات يجب أن أتأكد من هويتك أولًا. هل يمكن أن تقول لي اسمك وتاريخ ميلادك؟
 B: Jens Schröder, geboren am 14. Juli 1979. | ينس شرودر، مواليد 14 يوليو 1979.
 A: Danke. Würden Sie mir noch die letzten vier Ziffern Ihrer Kontonummer sagen? | شكرًا. هل يمكن أيضًا آخر 4 أرقام من رقم حسابك؟
-B: Vier, zwei, null, acht. | أربعة، اتنين، صفر، تمانية.
+B: Vier, zwei, null, acht. | أربعة، اثنان، صفر، ثمانية.
 A: Perfekt, vielen Dank, Herr Schröder. Wie lautet Ihre neue Anschrift? | تمام، شكرًا جزيلًا يا سيد شرودر. ما عنوانك الجديد؟
 B: Lindenstraße 27, 50674 Köln. | Lindenstraße 27، 50674 كولونيا.
-A: Könnten Sie mir den Straßennamen bitte buchstabieren? | ممكن تتهجّى لي اسم الشارع؟
+A: Könnten Sie mir den Straßennamen bitte buchstabieren? | هل يمكنك أن تتهجّى لي اسم الشارع؟
 B: L wie Ludwig, I, N, D, E, N – Lindenstraße. | L مثل Ludwig، I، N، D، E، N – Lindenstraße.
 A: Danke. Ich sehe hier noch eine zweite Adresse für Ihre Kreditkarte. Dürfte ich Sie kurz in die Warteschleife legen? Ich frage eine Kollegin. Das dauert etwa zwei Minuten. | شكرًا. أرى هنا عنوانًا آخر لبطاقة الائتمان. هل تسمح أن أضعك على الانتظار قليلًا؟ سأسأل زميلتي. حوالي دقيقتين.
 B: Ja, aber bitte nicht zu lange. Ich bin bei der Arbeit. | حسنًا، لكن لا تتأخر من فضلك. أنا في العمل.
 A: Vielen Dank für Ihre Geduld, Herr Schröder. Ich habe die Adresse jetzt für das Konto und die Kreditkarte geändert. | شكرًا على صبرك يا سيد شرودر. غيّرت العنوان الآن للحساب ولبطاقة الائتمان.
 B: Super, danke. Bekomme ich eine Bestätigung? | تمام، شكرًا. هل سيصلني تأكيد؟
-A: Ja, Sie bekommen in drei bis fünf Tagen einen Brief an die neue Adresse. Wäre es Ihnen lieber, wenn wir zusätzlich eine E-Mail schicken? | نعم، ستصلك رسالة على العنوان الجديد خلال 3 إلى 5 أيام. هل تحب أن نرسل لك إيميلًا أيضًا؟
+A: Ja, Sie bekommen in drei bis fünf Tagen einen Brief an die neue Adresse. Wäre es Ihnen lieber, wenn wir zusätzlich eine E-Mail schicken? | نعم، ستصلك رسالة على العنوان الجديد خلال 3 إلى 5 أيام. هل تريد أن نرسل لك رسالة بالبريد الإلكتروني أيضًا؟
 B: Ja, gern, an die bekannte Adresse. | نعم من فضلك، على الإيميل الموجود عندكم.
 A: Gern erledigt. Kann ich sonst noch etwas für Sie tun? | تم ذلك. هل أستطيع مساعدتك في شيء آخر؟
 B: Nein, das war alles. Danke, Sie waren sehr freundlich. | لا، هذا كل شيء. شكرًا، كنت لطيفًا جدًا.
@@ -73,13 +73,13 @@ B: Nein, das war alles. Danke, Sie waren sehr freundlich. | لا، هذا كل �
 g: Konjunktiv II der Höflichkeit | الـ Konjunktiv II للأدب | Konjunktiv II for politeness
 gr: لتطلب بأدب: حوّل الأمر إلى سؤال، واستخدم könnten / würden / dürfte، وأضف bitte. „Warten Sie!“ ← „Könnten Sie bitte warten?“ | Turn the order into a question with könnten / würden / dürfte + bitte.
 gr: التركيبة: الفعل المساعد في البداية (سؤال) + Sie + … + الفعل الأساسي في النهاية: Würden Sie mir das bitte buchstabieren? | Modal first, main verb at the end.
-gr: صيغ مهمة: hätte gern (= أريد بأدب)، wäre (= يبقى): Wäre es möglich, …? | hätte gern = would like; wäre = would be.
+gr: صيغ مهمة: hätte gern (= أريد بأدب)، wäre (= يكون): Wäre es möglich, …? | hätte gern = would like; wäre = would be.
 gt: | können | dürfen | werden | haben | sein
 gt: ich | könnte | dürfte | würde | hätte | wäre
 gt: du | könntest | dürftest | würdest | hättest | wärst
 gt: er/sie | könnte | dürfte | würde | hätte | wäre
 gt: wir/Sie | könnten | dürften | würden | hätten | wären
-gx: Könnten Sie mir bitte Ihr Geburtsdatum nennen? | ممكن تقولّي تاريخ ميلادك؟
+gx: Könnten Sie mir bitte Ihr Geburtsdatum nennen? | هل يمكنك أن تخبرني بتاريخ ميلادك؟
 gx: Dürfte ich Sie kurz in die Warteschleife legen? | تسمحلي أحطك على الانتظار؟
 gx: Wäre es Ihnen lieber, wenn wir eine E-Mail schicken? | هل تفضّل أن نرسل لك إيميلًا؟
 gq: ___ Sie mir bitte Ihre Kundennummer nennen? | Könnten ; Können nicht ; Konnten | الصيغة المؤدبة: Könnten.
@@ -87,7 +87,7 @@ gq: ___ ich Sie etwas fragen? | Dürfte ; Darf nicht ; Durfte | طلب إذن م
 gq: ___ Sie mir das bitte buchstabieren? | Würden ; Wurden ; Werden nicht | Würden Sie …? = Would you …?
 gq: Ich ___ gern Ihre neue Telefonnummer. | hätte ; habe gern ; hatte | Ich hätte gern …
 gq: ___ es möglich, den Termin zu verschieben? | Wäre ; War ; Ist nicht | Wäre es möglich …?
-gq: Könnten Sie das bitte noch einmal ___? | wiederholen ; wiederholt ; zu wiederholen | الفعل الأساسي في الآخر من غير zu.
+gq: Könnten Sie das bitte noch einmal ___? | wiederholen ; wiederholt ; zu wiederholen | الفعل الأساسي في الآخر من دون zu.
 gq: Du, ___ du mir mal kurz helfen? | könntest ; könnten ; konntest | du → könntest.
 gq: Vielen Dank für Ihre ___. | Geduld ; Warten ; Gedult | die Geduld.
 mist: Können Sie mir bitte geben die Nummer? | Könnten Sie mir bitte die Nummer geben? | الفعل الأساسي في الآخر، وKönnten أكثر أدب.
@@ -103,12 +103,12 @@ rf: Herr Schröder nennt die ganze Kontonummer. | f | آخر 4 أرقام فقط
 rf: Die neue Adresse ist in Köln. | r | 50674 Köln.
 rf: Der Kunde möchte nicht lange warten. | r | قال: لكن لا تتأخر.
 
-tr: ممكن تقولّي تاريخ ميلادك؟ | Könnten Sie mir bitte Ihr Geburtsdatum nennen?
+tr: هل يمكنك أن تخبرني بتاريخ ميلادك؟ | Könnten Sie mir bitte Ihr Geburtsdatum nennen?
 tr: تسمحلي أحطك على الانتظار؟ | Dürfte ich Sie kurz in die Warteschleife legen?
 tr: شكرًا على صبرك. | Vielen Dank für Ihre Geduld.
-tr: ممكن تتهجّى لي اسم الشارع؟ | Könnten Sie mir den Straßennamen bitte buchstabieren?
+tr: هل يمكنك أن تتهجّى لي اسم الشارع؟ | Könnten Sie mir den Straßennamen bitte buchstabieren?
 tr: لحماية البيانات يجب أن أتأكد من هويتك. | Aus Datenschutzgründen muss ich Ihre Identität prüfen.
-tr: تحب أرجعلك بمكالمة؟ | Wäre es Ihnen lieber, wenn ich Sie zurückrufe?
+tr: هل تريد أن أعاود الاتصال بك؟ | Wäre es Ihnen lieber, wenn ich Sie zurückrufe?
 tr: هل يمكن أن تعيد ذلك أبطأ قليلًا؟ | Könnten Sie das bitte etwas langsamer wiederholen?
 shadow: 3, 5, 9, 11, 13, 15, 17
 dict: 3, 5, 11, 13, 15

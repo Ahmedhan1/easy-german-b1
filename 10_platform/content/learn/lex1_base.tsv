@@ -6,8 +6,8 @@ ich	Ich,mich,mir	Pronomen; Akk. mich, Dat. mir	أنا (ني / لي)	I, me
 du	dir,dich	Pronomen (informell); Dat. dir, Akk. dich	أنتَ / أنتِ	you (informal)
 er	Er,ihm,ihn	Pronomen; Dat. ihm, Akk. ihn	هو (له / ـه)	he, him
 sie	Sie,ihnen	sie = sie (Sg.)/sie (Pl.); Sie = höflich	هي / هم / حضرتك (Sie)	she, they, you (polite)
-es	Es	Pronomen	هو / هي (للأشياء)، أو «الجو / الموضوع»	it
-wir	Wir,uns	Pronomen; Akk./Dat. uns	إحنا (لنا)	we, us
+es	Es	Pronomen	هو / هي (للأشياء)، أو «الطقس / الأمر»	it
+wir	Wir,uns	Pronomen; Akk./Dat. uns	نحن (لنا)	we, us
 ihr	Ihr,euch,ihres	ihr = Pron. 2. Pl. (Dat./Akk. euch); auch Possessiv	أنتم / لها / لهم	you (plural); her, their
 mein	Mein,meine,Meine,meiner,meinen,meinem	Possessiv	لي (ضمير ملكية)	my
 dein	deine,deinen,deinem	Possessiv	لك (ضمير ملكية)	your
@@ -16,7 +16,7 @@ ihre	Ihre,ihrer,ihren,ihrem	Possessiv (sie / Sie)	لها / لهم / لحضرتك
 sich	Sich	Reflexivpronomen	نفسه / نفسها / نفسهم	oneself, himself, herself
 man	Man	Indefinitpronomen + Verb 3. Sg.	الواحد / الناس (فاعل عام)	one, you, people
 und	Und	Konjunktion	و	and
-oder	Oder	Konjunktion	أو / ولا	or
+oder	Oder	Konjunktion	أو	or
 aber	Aber	Konjunktion	لكن	but
 sondern	Sondern	nach Negation: nicht … sondern	بل / لكن (بعد النفي)	but rather
 denn	Denn	Konjunktion (Position 0)	لأن	because, for
@@ -49,7 +49,7 @@ sehr	Sehr	Adverb	جدًا	very
 viel	Viel,viele,Viele,vielen,vieles,mehr,meisten,meiste	viel – mehr – am meisten	كثير / أكثر / معظم	much, many, more, most
 wenig	wenige,weniger	wenig – weniger	قليل / أقل	little, few, less
 oft	Oft	Adverb	كثير / غالبًا	often
-immer	Immer	Adverb	دايمًا	always
+immer	Immer	Adverb	دائمًا	always
 nie	Nie	Adverb	أبدًا	never
 gern	gerne,Gern	gern + Verb = etwas gern tun	أحب (أن أفعل شيئًا)	gladly; like doing
 nicht	Nicht	Negation	لا / ليس	not
@@ -64,10 +64,10 @@ was	Was	Fragewort / Relativpronomen	ماذا / ما	what
 wer	Wer	Fragewort / «wer …, der» = jeder, der	من / الذي	who; whoever
 wo	Wo	Fragewort	أين	where
 wohin	Wohin	Fragewort: Richtung	إلى أين	where to
-woher	Woher	Fragewort: Herkunft	منين	where from
+woher	Woher	Fragewort: Herkunft	من أين	where from
 wann	Wann	Fragewort	متى	when
 warum	Warum	Fragewort	لماذا	why
-welch-	welche,Welche,welchen,Welchen,welchem,welcher,welches	Fragewort (Artikel)	أنهي	which
+welch-	welche,Welche,welchen,Welchen,welchem,welcher,welches	Fragewort (Artikel)	أيّ	which
 diese	dieser,diesen,diesem,dieses,Diese	Demonstrativ	هذا / هذه / هؤلاء	this, these
 jede	jeden,jeder,jedes,jedem	jeden Tag	كل	every
 alle	Alle,alles,Alles,allem,allen	alle Leute, alles	كل / كل شيء	all, everything
@@ -84,14 +84,14 @@ bei	Bei,beim,Beim	Präp. + Dat.; beim = bei dem	عند / أثناء	at, with, du
 mit	Mit	Präp. + Dat.	مع / بـ	with, by
 nach	Nach	Präp. + Dat.	لـ (بلد/مدينة) / بعد	to; after
 von	Von,vom	Präp. + Dat.; vom = von dem	من	from, of, by
-zu	Zu,zum,zur	Präp. + Dat.; zum = zu dem, zur = zu der; zu + Adj. = too	لـ / عند / زيادة عن اللزوم	to; too
+zu	Zu,zum,zur	Präp. + Dat.; zum = zu dem, zur = zu der; zu + Adj. = too	إلى / عند / أكثر من اللازم	to; too
 für	Für	Präp. + Akk.	لـ / من أجل	for
-ohne	Ohne	Präp. + Akk.	من غير	without
+ohne	Ohne	Präp. + Akk.	من دون	without
 gegen	Gegen	Präp. + Akk.	ضد / مقابل	against; for (in exchange)
 durch	Durch	Präp. + Akk.	من خلال / عن طريق	through, by
 um	Um	Präp. + Akk.: um 7 Uhr	الساعة (+ موعد) / حول	at (time); around
 über	Über	Präp. + Dat./Akk.	عن / فوق / أكثر من	about; over; via
-vor	Vor	Präp. + Dat.: vor zwei Monaten	قدام / من (مدة) / قبل	in front of; ago; before
+vor	Vor	Präp. + Dat.: vor zwei Monaten	أمام / منذ (مدة) / قبل	in front of; ago; before
 seit	Seit	Präp. + Dat.: seit drei Jahren	منذ (مدة ما زالت مستمرة)	since, for
 zwischen	Zwischen	Präp. + Dat./Akk.	بين	between
 pro	Pro	pro Woche	في (كل)	per
@@ -112,13 +112,13 @@ vorher	Vorher	Adverb	قبلها	before, beforehand
 später	Später	Adverb	ثم / بعد ذلك	later
 erst	Erst	1) zuerst 2) nicht früher als	أولًا / فقط (ليس قبل ذلك)	first; only (not before)
 wieder	Wieder	Adverb	مرة أخرى / من جديد	again
-zusammen	Zusammen	Adverb	مع بعض	together
-überall	Überall	Adverb	في كل حتة	everywhere
-direkt	Direkt	Adjektiv/Adverb	مباشرة / على طول	directly, right
+zusammen	Zusammen	Adverb	معًا	together
+überall	Überall	Adverb	في كل مكان	everywhere
+direkt	Direkt	Adjektiv/Adverb	مباشرة	directly, right
 genau	Genau	Adjektiv/Adverb	بالضبط / بدقة	exactly, precisely
-ganz	ganze,Ganz,ganzen	Adjektiv/Adverb: ganz = komplett	كله / خالص	whole; completely
-gar	Gar	gar nicht = überhaupt nicht	خالص (مع النفي)	at all
-wirklich	Wirklich	Adverb	فعلاً	really
+ganz	ganze,Ganz,ganzen	Adjektiv/Adverb: ganz = komplett	تمامًا / كليًا	whole; completely
+gar	Gar	gar nicht = überhaupt nicht	إطلاقًا (مع النفي)	at all
+wirklich	Wirklich	Adverb	فعلًا	really
 eigentlich	Eigentlich	Adverb	في الحقيقة / أصلاً	actually
 leider	Leider	Adverb	للأسف	unfortunately
 meistens	Meistens	Adverb	غالبًا	mostly, usually
@@ -133,18 +133,18 @@ einmal	Einmal	noch einmal	مرة	once
 dreimal	Dreimal	drei + mal	ثلاث مرات	three times
 bisschen	Bisschen	ein bisschen	قليلًا	a little
 ja	Ja	Antwortpartikel	نعم	yes
-nein	Nein	Antwortpartikel	لأ	no
+nein	Nein	Antwortpartikel	لا	no
 klar	Klar,klare,klaren	Adjektiv; «Klar!» = natürlich	واضح / أكيد	clear; sure!
-okay	Okay	umgangssprachlich	ماشي / تمام	okay
+okay	Okay	umgangssprachlich	حسنًا / تمام	okay
 hierherfahren	Hierherfahren	fährt hierher, ist hierhergefahren	يأتي هنا (بسيارة أو قطار)	to travel here
 allein	Allein	Adverb	وحده / فقط	alone, only
 zwingend	Zwingend	Adverb	إجباريًا	compulsorily
 frühzeitig	Frühzeitig	Adverb	مبكرًا	early (on)
-telefonisch	Telefonisch	Adverb	بالتليفون	by phone
-spontan	Spontan	Adjektiv/Adverb	تلقائي / من غير ترتيب	spontaneous(ly)
+telefonisch	Telefonisch	Adverb	بالهاتف	by phone
+spontan	Spontan	Adjektiv/Adverb	عفوي / تلقائي	spontaneous(ly)
 ausschließlich	Ausschließlich	Adverb	فقط / حصريًا	exclusively
 gleichzeitig	Gleichzeitig	Adverb	في نفس الوقت	at the same time
-abends	Abends	Adverb	بالليل	in the evenings
+abends	Abends	Adverb	ليلًا	in the evenings
 werktags	Werktags	Adverb	في أيام العمل (الاثنين–السبت)	on working days
 oben	Oben	von oben	فوق	above, at the top
 zurück	Zurück	Adverb	راجع	back

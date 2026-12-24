@@ -1,36 +1,36 @@
 @field hotel | building | A2–B1 | Hotelfachmann / Hotelfachfrau | الفندقة (Hotelfachmann / Hotelfachfrau) | Hotel management (Hotelfachmann / -frau)
-x.ar: Ausbildung مزدوجة 3 سنوات تمر فيها على كل أقسام الفندق: الاستقبال، والمطعم، والهاوس كيبينج، والحسابات. ألمانيا تحتاج أشخاصًا كثيرين في الفنادق، والبداية ممكنة بمستوى B1. الكلام مع الضيوف مؤدب ورسمي: Sie، وجمل جاهزة للشكاوى والحجوزات.
+x.ar: Ausbildung مزدوجة 3 سنوات تمر فيها على كل أقسام الفندق: الاستقبال، والمطعم، وتنظيف الغرف، والحسابات. ألمانيا تحتاج إلى كثير من العاملين في الفنادق، والبداية ممكنة بمستوى B1. الحديث مع الضيوف مهذّب ورسمي: Sie، وجمل جاهزة للشكاوى والحجوزات.
 x.en: A 3-year dual Ausbildung that rotates through every hotel department: reception, restaurant, housekeeping and accounts. Hotels in Germany need many people, and you can often start with B1. Talking to guests is polite and formal: Sie, and fixed phrases for complaints and bookings.
-fact: Dauer | 3 Jahre, dual | 3 سنين مزدوجة | 3 years, dual
-fact: Deutsch | B1 (Englisch ist ein Plus) | B1، والإنجليزي ميزة | B1, English is a plus
-fact: Vergütung | ca. 1.000–1.200 € brutto, oft mit Unterkunft/Verpflegung | حوالي 1000–1200 يورو، وأحيانًا مع سكن وأكل | about €1,000–1,200 gross, often with board and lodging
+fact: Dauer | 3 Jahre, dual | 3 سنوات، تدريب مزدوج | 3 years, dual
+fact: Deutsch | B1 (Englisch ist ein Plus) | B1، والإنجليزية ميزة | B1, English is a plus
+fact: Vergütung | ca. 1.000–1.200 € brutto, oft mit Unterkunft/Verpflegung | حوالي 1000–1200 يورو، وأحيانًا مع سكن وطعام | about €1,000–1,200 gross, often with board and lodging
 fact: Prüfung | IHK-Abschlussprüfung | امتحان غرفة التجارة | chamber of commerce exam
 link: BERUFENET – Hotelfachmann/-frau (Bundesagentur für Arbeit) | https://web.arbeitsagentur.de/berufenet/beruf/10009
 link: DEHOGA – Ausbildung im Gastgewerbe | https://www.dehoga-bundesverband.de/ausbildung-karriere/
 w: die Rezeption | الاستقبال | reception
 w: der Gast, Gäste | الضيف | guest
 w: die Reservierung, -en | الحجز | reservation
-w: das Einzelzimmer / das Doppelzimmer | أوضة فردي / أوضة دبل | single / double room
+w: das Einzelzimmer / das Doppelzimmer | غرفة فردية / غرفة مزدوجة | single / double room
 w: die Übernachtung, -en | الليلة | overnight stay
-w: das Frühstück inklusive | الفطار ضمن السعر | breakfast included
+w: das Frühstück inklusive | الإفطار ضمن السعر | breakfast included
 w: der Meldeschein | استمارة تسجيل النزيل | registration form
-w: die Zimmerkarte, -n | كارت الأوضة | key card
+w: die Zimmerkarte, -n | بطاقة الغرفة | key card
 w: der Check-out | المغادرة | check-out
 w: die Beschwerde, -n | الشكوى | complaint
 w: das Housekeeping | قسم تنظيف الغرف | housekeeping
 w: die Rechnung, -en | الفاتورة | bill
-w: die Minibar | الميني بار | minibar
+w: die Minibar | ثلاجة الغرفة الصغيرة | minibar
 w: sich entschuldigen | يعتذر | to apologise
-w: ein Upgrade anbieten | يعرض أوضة أحسن | to offer an upgrade
-p: Herzlich willkommen im Hotel am Park! Haben Sie reserviert? | أهلًا بحضرتك في فندق أم بارك! هل عندك حجز؟ | Welcome to the Hotel am Park! Do you have a reservation?
-p: Darf ich bitte Ihren Ausweis sehen? | ممكن أشوف البطاقة لو سمحت؟ | May I see your ID, please?
+w: ein Upgrade anbieten | يعرض غرفة أفضل | to offer an upgrade
+p: Herzlich willkommen im Hotel am Park! Haben Sie reserviert? | أهلًا بك في فندق أم بارك! هل لديك حجز؟ | Welcome to the Hotel am Park! Do you have a reservation?
+p: Darf ich bitte Ihren Ausweis sehen? | هل يمكنني رؤية البطاقة من فضلك؟ | May I see your ID, please?
 p: Das Frühstück gibt es von 6:30 bis 10:30 Uhr im ersten Stock. | الإفطار من 6:30 إلى 10:30 في الطابق الأول. | Breakfast is served from 6:30 to 10:30 on the first floor.
-p: Das tut mir sehr leid. Ich kümmere mich sofort darum. | آسف جدًا. هتصرّف حالًا. | I'm very sorry. I'll take care of it right away.
+p: Das tut mir sehr leid. Ich kümmere mich sofort darum. | آسف جدًا. سأتصرّف فورًا. | I'm very sorry. I'll take care of it right away.
 p: Darf ich Ihnen als Entschuldigung ein anderes Zimmer anbieten? | هل يمكن أن أعرض عليك غرفة أخرى كاعتذار؟ | May I offer you another room as an apology?
 
 @unit b-ho-checkin | A2 | Der Check-in
 who: A=Frau Al-Masri (Rezeption); B=Herr Novak
-sit.ar: موظفة الاستقبال تعمل check-in لضيف وتشرح له مواعيد الإفطار والواي فاي.
+sit.ar: موظفة الاستقبال تسجّل وصول ضيف وتشرح له مواعيد الإفطار والإنترنت اللاسلكي.
 sit.en: The receptionist checks in a guest and explains breakfast times and Wi-Fi.
 A: Guten Abend und herzlich willkommen im Hotel am Park! Haben Sie reserviert?
 B: Guten Abend. Ja, auf den Namen Novak, für drei Nächte.
@@ -45,10 +45,10 @@ B: Nein danke, ich habe nur einen Koffer.
 A: Dann wünsche ich Ihnen einen schönen Aufenthalt!
 w: reservieren | يحجز | to reserve
 w: der Ausweis | البطاقة الشخصية | ID card
-w: ausfüllen | يملا (استمارة) | to fill in
-w: unterschreiben | يمضي | to sign
+w: ausfüllen | يملأ (استمارة) | to fill in
+w: unterschreiben | يوقّع | to sign
 w: der Stock | الدور | floor
-w: das Gepäck | الشنط | luggage
+w: das Gepäck | الحقائب | luggage
 w: der Aufenthalt | الإقامة | stay
 q: Wie lange bleibt Herr Novak? | drei Nächte | eine Woche | eine Nacht | «für drei Nächte» | Three nights.
 q: Wo gibt es Frühstück? | im Restaurant im ersten Stock | auf dem Zimmer | im Erdgeschoss | «im Restaurant im ersten Stock» | In the restaurant on the first floor.
@@ -71,13 +71,13 @@ A: Gern. Wenn noch etwas ist, rufen Sie einfach die Neun an.
 w: sich beschweren | يشتكي | to complain
 w: ärgerlich | يضايق | annoying
 w: die Klimaanlage | التكييف | air conditioning
-w: der Innenhof | الحوش الداخلي | courtyard
+w: der Innenhof | الفناء الداخلي | courtyard
 w: ohne Aufpreis | بدون تكلفة إضافية | at no extra charge
 w: der Haustechniker | فنّي الصيانة | maintenance technician
-w: einladen | يعزم | to invite
+w: einladen | يدعو | to invite
 q: Warum konnte Herr Novak nicht schlafen? | Es war laut wegen einer Feier im Festsaal. | Das Bett war unbequem. | Er war krank. | «Mein Zimmer liegt direkt über dem Festsaal.» | The party in the function room below was loud.
 q: Was bietet die Rezeptionistin an? | ein ruhiges Zimmer ohne Aufpreis | Geld zurück | ein Frühstück im Zimmer | «ein ruhiges Zimmer zum Innenhof … ohne Aufpreis» | A quiet room at no extra cost.
-q: Was macht der Haustechniker? | Er repariert die Klimaanlage. | Er macht die Musik leiser. | Er trägt das Gepäck. | الفنّي رايح الأوضة القديمة بسبب التكييف. | He goes to the old room because of the air conditioning.
+q: Was macht der Haustechniker? | Er repariert die Klimaanlage. | Er macht die Musik leiser. | Er trägt das Gepäck. | الفنّي ذاهب إلى الغرفة القديمة بسبب التكييف. | He goes to the old room because of the air conditioning.
 
 @unit b-ho-fruehstueck | A2 | Am Frühstücksbuffet
 who: A=Frau Lindqvist (Gast); B=Jonas (Azubi)
@@ -98,7 +98,7 @@ A: Ein Rührei wäre toll, danke!
 w: das Buffet | البوفيه | buffet
 w: die Terrasse | التراس | terrace
 w: unter der Woche | أيام الأسبوع | on weekdays
-w: aufbacken | يسخّن العيش في الفرن | to warm up (bread)
+w: aufbacken | يسخّن الخبز في الفرن | to warm up (bread)
 w: das Spiegelei | البيض العيون | fried egg
 w: das Rührei | البيض المخفوق | scrambled eggs
 q: Bis wann gibt es am Samstag Frühstück? | bis halb elf | bis zehn | bis elf | «am Wochenende bis halb elf» | Until 10:30.

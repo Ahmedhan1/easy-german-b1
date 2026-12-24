@@ -1,6 +1,6 @@
 @unit b1-04 | B1 | truck | Bestellung und Lieferung | الطلبات والتوصيل | Orders and delivery
-goal: Ich kann den Status einer Bestellung prüfen und erklären. | أقدر أراجع حالة الطلب وأشرحها للعميل.
-goal: Ich kann Lieferzeiten und Versandkosten nennen. | أقدر أقول مواعيد التوصيل وتكلفة الشحن.
+goal: Ich kann den Status einer Bestellung prüfen und erklären. | أستطيع أن أراجع حالة الطلب وأشرحها للعميل.
+goal: Ich kann Lieferzeiten und Versandkosten nennen. | أستطيع أن أقول مواعيد التوصيل وتكلفة الشحن.
 goal: Ich kann bei einem verspäteten Paket Lösungen anbieten. | أستطيع أن أقترح حلولًا إذا تأخر الطرد.
 goal: Ich benutze Zeitangaben richtig (vor, seit, bis, ab, in). | بستخدم كلمات الوقت صح (vor, seit, bis, ab, in).
 warm: Kaufen Sie lieber online oder im Geschäft? Warum? | هل تحب الشراء أونلاين أم من المحل؟ ولماذا؟
@@ -14,7 +14,7 @@ vq: Was sind Versandkosten? | das Geld für die Lieferung ; der Preis der Jacke 
 vq: Wo landet das Paket, wenn man nicht zu Hause ist? | beim Nachbarn, in der Packstation oder im Paketshop ; immer bei der Polizei ; im Müll | عند الجيران أو في محطة الطرود أو محل الطرود.
 vq: Wie lange hat man in Deutschland meistens Zeit für eine Rücksendung? | 14 Tage ; 7 Tage ; 30 Tage | غالبًا 14 يوم.
 vq: Warum war Tobis Jacke zu klein? | Die Jacke fällt klein aus. ; Er hat S bestellt. ; Der Shop hat die falsche Jacke geschickt. | المقاس صغير عن المعتاد؛ وكان هذا مكتوبًا في التقييمات.
-more: sUwLje72uws | Deutsch kurz & klar | Etwas zurückgeben auf Deutsch | تمهيد للأسبوع الجاي (المرتجعات).
+more: sUwLje72uws | Deutsch kurz & klar | Etwas zurückgeben auf Deutsch | تمهيد للأسبوع القادم (المرتجعات).
 listen: DW – Langsam gesprochene Nachrichten | https://learngerman.dw.com/de/langsam-gesprochene-nachrichten/s-60040332 | اسمع وأنت تمشي، واكتب كلمة جديدة كل يوم.
 
 w: die Bestellung, -en | الطلب | order | Ihre Bestellung ist unterwegs.
@@ -38,30 +38,30 @@ w: die Lieferadresse, -n | عنوان التوصيل | delivery address | Bitte 
 w: auf Lager | متوفر في المخزن | in stock | Der Artikel ist leider nicht auf Lager.
 w: die Gutschrift, -en | رصيد / استرداد في الحساب | credit note | Sie bekommen eine Gutschrift über 5 Euro.
 
-r: Status prüfen | Einen Moment, ich schaue mir Ihre Bestellung an. | لحظة، هبص على طلبك.
+r: Status prüfen | Einen Moment, ich schaue mir Ihre Bestellung an. | لحظة، سأنظر في طلبك.
 r: Status prüfen | Ihre Bestellung wurde am … verschickt. | شُحن طلبك يوم …
-r: Status erklären | Laut Sendungsverfolgung ist das Paket seit gestern im Paketzentrum. | حسب التتبّع الطرد في مركز الطرود من امبارح.
+r: Status erklären | Laut Sendungsverfolgung ist das Paket seit gestern im Paketzentrum. | حسب التتبّع، الطرد في مركز الطرود منذ أمس.
 r: Lieferzeit | Die Lieferung dauert in der Regel zwei bis drei Werktage. | يستغرق التوصيل عادةً من يومين إلى ثلاثة أيام عمل.
 r: Entschuldigen | Das tut mir leid. Entschuldigen Sie bitte die Verzögerung. | آسف جدًا. نعتذر عن التأخير.
-r: Lösung | Ich kann Ihnen anbieten, … | أقدر أعرض على حضرتك …
-r: Lösung | Als Entschuldigung erstatten wir Ihnen die Versandkosten. | كاعتذار هنرجّعلك تكلفة الشحن.
+r: Lösung | Ich kann Ihnen anbieten, … | أستطيع أن أعرض على حضرتك …
+r: Lösung | Als Entschuldigung erstatten wir Ihnen die Versandkosten. | اعتذارًا منا سنعيد إليك تكلفة الشحن.
 r: Nächster Schritt | Sie bekommen die neue Sendungsnummer per E-Mail. | سيصلك رقم التتبّع الجديد على الإيميل.
 r: Abschluss | Kann ich sonst noch etwas für Sie tun? | هل يوجد أي شيء آخر أستطيع أن أفعله لحضرتك؟
 
 who: A | Nour Hassan, Kundenservice ModeMarkt | نور حسن، خدمة عملاء ModeMarkt
 who: B | Herr Wagner, Kunde | الأستاذ فاجنر، عميل
-sit: Ein Kunde wartet seit einer Woche auf seine Bestellung. Er braucht die Schuhe am Samstag. | عميل مستني طلبه بقاله أسبوع. ومحتاج الجزمة يوم السبت.
+sit: Ein Kunde wartet seit einer Woche auf seine Bestellung. Er braucht die Schuhe am Samstag. | عميل ينتظر طلبه منذ أسبوع، ويحتاج إلى الحذاء يوم السبت.
 A: ModeMarkt Kundenservice, Nour Hassan am Apparat. Wie kann ich Ihnen helfen? | خدمة عملاء ModeMarkt، معك نور حسن. كيف أستطيع مساعدتك؟
 B: Guten Tag. Ich habe vor einer Woche Schuhe bestellt und sie sind immer noch nicht da. | أهلًا. طلبت حذاءً منذ أسبوع ولم يصل بعد.
-A: Das tut mir leid. Nennen Sie mir bitte Ihre Bestellnummer. | آسفة جدًا. قولّي رقم الطلب من فضلك.
+A: Das tut mir leid. Nennen Sie mir bitte Ihre Bestellnummer. | آسفة جدًا. أعطني رقم الطلب من فضلك.
 B: Das ist die 2 0 9 8 5 5 1. | 2098551.
 A: Danke. Einen Moment, ich schaue mir Ihre Bestellung an. … Die Schuhe waren leider nicht auf Lager. Wir haben sie erst gestern verschickt. | شكرًا. لحظة، سأنظر في طلبك. … للأسف لم يكن الحذاء متوفرًا. شحنّاه أمس فقط.
 B: Gestern? Aber auf der Webseite stand: Lieferung in zwei bis drei Werktagen. | أمس؟ لكن على الموقع كان مكتوبًا: التوصيل في يومين إلى ثلاثة أيام.
 A: Sie haben recht, das hätten wir Ihnen sagen müssen. Entschuldigen Sie bitte die Verzögerung. | معك حق، كان يجب أن نخبرك. نعتذر عن التأخير.
 B: Ich brauche die Schuhe aber unbedingt am Samstag. Ich habe eine Hochzeit. | لكني أحتاج الحذاء يوم السبت ضروري. عندي حفل زفاف.
-A: Laut Sendungsverfolgung ist das Paket seit heute Morgen im Paketzentrum in Hamburg. Die Zustellung ist für Freitag geplant. | حسب التتبّع الطرد في مركز الطرود في هامبورج من الصبح. التسليم متخطط يوم الجمعة.
+A: Laut Sendungsverfolgung ist das Paket seit heute Morgen im Paketzentrum in Hamburg. Die Zustellung ist für Freitag geplant. | حسب التتبّع، الطرد في مركز الطرود في هامبورج منذ الصباح. التسليم مقرر يوم الجمعة.
 B: Freitag … Und wenn ich am Freitag nicht zu Hause bin? Ich arbeite bis 18 Uhr. | الجمعة … وإذا لم أكن في البيت يوم الجمعة؟ أعمل حتى الساعة 6.
-A: Ich kann Ihnen anbieten, das Paket an eine Packstation in Ihrer Nähe umzuleiten. Dann können Sie es ab Freitagabend abholen. | أقدر أعرض عليك نحوّل الطرد لمحطة طرود قريبة منك. وتقدر تستلمه من الجمعة بالليل.
+A: Ich kann Ihnen anbieten, das Paket an eine Packstation in Ihrer Nähe umzuleiten. Dann können Sie es ab Freitagabend abholen. | أستطيع أن أعرض عليك تحويل الطرد إلى محطة طرود قريبة منك، ويمكنك استلامه ابتداءً من مساء الجمعة.
 B: Das ist eine gute Idee. Die Packstation in der Bahnhofstraße, bitte. | فكرة جيدة. محطة الطرود في شارع Bahnhofstraße من فضلك.
 A: Gern, ich habe das geändert. Als Entschuldigung erstatten wir Ihnen außerdem die Versandkosten von 4,95 Euro. | تمام، غيّرتها. وكاعتذار سنعيد لك أيضًا تكلفة الشحن 4,95 يورو.
 B: Oh, das ist nett. Danke. | هذا لطف منكم. شكرًا.
@@ -79,7 +79,7 @@ gt: seit + Dativ | منذ (ما زال مستمرًا) | Ich warte seit drei Tag
 gt: in + Dativ | بعد (مستقبل) | Das Paket kommt in zwei Tagen.
 gt: bis | حتى | Ich arbeite bis 18 Uhr.
 gt: ab | من (بداية) | Ab Freitag können Sie es abholen.
-gx: Das Paket ist seit gestern unterwegs. | الطرد في الطريق من امبارح.
+gx: Das Paket ist seit gestern unterwegs. | الطرد في الطريق منذ أمس.
 gx: Wir haben die Schuhe vor zwei Tagen verschickt. | شحنّا الجزمة من يومين.
 gx: Sie bekommen in einer Stunde eine E-Mail. | سيصلك إيميل بعد ساعة.
 gq: Ich habe ___ einer Woche bestellt. | vor ; seit ; in | الطلب خلص في الماضي → vor.
@@ -104,17 +104,17 @@ rf: Herr Wagner arbeitet am Freitag bis 16 Uhr. | f | قال حتى الساعة
 rf: Nour gibt zu, dass der Shop einen Fehler gemacht hat. | r | قالت: كان المفروض نقولّك.
 
 tr: طلبت الجهاز من أسبوعين. | Ich habe das Gerät vor zwei Wochen bestellt.
-tr: الطرد في الطريق من امبارح. | Das Paket ist seit gestern unterwegs.
+tr: الطرد في الطريق منذ أمس. | Das Paket ist seit gestern unterwegs.
 tr: نعتذر عن التأخير. | Entschuldigen Sie bitte die Verzögerung.
 tr: يستغرق التوصيل عادةً ثلاثة أيام عمل. | Die Lieferung dauert in der Regel drei Werktage.
 tr: سيصلك إيميل بعد ساعة. | Sie bekommen in einer Stunde eine E-Mail.
-tr: أقدر أعرض عليك نبعت الطرد لمحطة طرود. | Ich kann Ihnen anbieten, das Paket an eine Packstation zu schicken.
+tr: أستطيع أن أعرض عليك إرسال الطرد إلى محطة طرود. | Ich kann Ihnen anbieten, das Paket an eine Packstation zu schicken.
 tr: الشحن مجاني من 50 يورو. | Ab 50 Euro ist der Versand kostenlos.
 shadow: 3, 5, 7, 11, 13, 15
 dict: 2, 5, 9, 11, 15
 
-role: A | Agent/in ModeMarkt | Prüfen Sie die Bestellung (Bestellnummer!). Grund der Verzögerung: Streik beim Paketdienst. Entschuldigen Sie sich, nennen Sie den neuen Liefertermin und bieten Sie eine Lösung an (Packstation, Gutschrift oder Storno). | راجع الطلب (رقم الطلب!). سبب التأخير: إضراب عند شركة الشحن. اعتذر، وقول الميعاد الجديد، واعرض حل.
-role: B | Kunde/Kundin | Sie haben vor 10 Tagen ein Handy bestellt (Bestellnummer 7731045). Es ist ein Geschenk für den Geburtstag Ihrer Mutter am Sonntag. Sie sind verärgert, aber höflich. | طلبت موبايل منذ 10 أيام. هو هدية لعيد ميلاد والدتك يوم الأحد. أنت متضايق لكنك مؤدب.
+role: A | Agent/in ModeMarkt | Prüfen Sie die Bestellung (Bestellnummer!). Grund der Verzögerung: Streik beim Paketdienst. Entschuldigen Sie sich, nennen Sie den neuen Liefertermin und bieten Sie eine Lösung an (Packstation, Gutschrift oder Storno). | راجع الطلب (رقم الطلب!). سبب التأخير: إضراب لدى شركة الشحن. اعتذر، واذكر الموعد الجديد، واعرض حلًا.
+role: B | Kunde/Kundin | Sie haben vor 10 Tagen ein Handy bestellt (Bestellnummer 7731045). Es ist ein Geschenk für den Geburtstag Ihrer Mutter am Sonntag. Sie sind verärgert, aber höflich. | طلبت هاتفًا منذ 10 أيام، وهو هدية لعيد ميلاد والدتك يوم الأحد. أنت منزعج لكنك مهذّب.
 
 write: Schreiben Sie eine E-Mail an einen Kunden, dessen Paket sich verspätet: Entschuldigung, Grund, neuer Liefertermin, Lösung, Sendungsnummer. | اكتب إيميلًا لعميل تأخر طرده: اعتذار، السبب، موعد التوصيل الجديد، الحل، ورقم التتبّع. | 70 | 100
 model: Sehr geehrter Herr Wagner,

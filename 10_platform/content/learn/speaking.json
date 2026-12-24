@@ -8,7 +8,7 @@
    "exam": "Format: Goethe A1 · Sprechen Teil 1",
    "t": {
     "de": "Stellen Sie sich vor: Name, Alter, Land, Wohnort, Sprachen, Beruf, Hobby.",
-    "ar": "عرّف بنفسك: الاسم، السن، البلد، السكن، اللغات، الشغل، الهواية.",
+    "ar": "عرّف بنفسك: الاسم، العمر، البلد، السكن، اللغات، العمل، الهواية.",
     "en": "Introduce yourself: name, age, country, home town, languages, job, hobby."
    },
    "prep": [
@@ -38,7 +38,7 @@
     ],
     [
      "Ich wohne in …",
-     "ساكن في …",
+     "أسكن في …",
      "I live in …"
     ],
     [
@@ -48,7 +48,7 @@
     ],
     [
      "Ich bin … von Beruf.",
-     "شغلتي …",
+     "مهنتي …",
      "I am a … by profession."
     ],
     [
@@ -121,7 +121,7 @@
    "phr": [
     [
      "Was kostet …?",
-     "… بكام؟",
+     "بكم …؟",
      "How much is …?"
     ],
     [
@@ -198,7 +198,7 @@
    "exam": "Format: Goethe A1 · Sprechen Teil 3",
    "t": {
     "de": "Bitten Sie höflich um etwas: Fenster öffnen, Stift, Wasser, langsamer sprechen. Reagieren Sie auf die Bitte.",
-    "ar": "اطلب أشياء بأدب: فتح الشباك، قلم، ماء، الكلام ببطء. ورد على الطلب.",
+    "ar": "اطلب أشياء بأدب: فتح النافذة، قلم، ماء، التحدث ببطء. ثم ردّ على الطلب.",
     "en": "Ask politely: open the window, a pen, water, speak more slowly. React to the request."
    },
    "prep": [
@@ -208,12 +208,12 @@
    "phr": [
     [
      "Können Sie bitte …?",
-     "هل يمكن لحضرتك أن …؟",
+     "هل يمكنك أن …؟",
      "Could you please …?"
     ],
     [
      "Haben Sie …?",
-     "هل عندك …؟",
+     "هل لديك …؟",
      "Do you have …?"
     ],
     [
@@ -223,7 +223,7 @@
     ],
     [
      "Ja, gern. / Natürlich.",
-     "أكيد.",
+     "بالتأكيد.",
      "Sure."
     ],
     [
@@ -297,12 +297,12 @@
    "phr": [
     [
      "Auf dem Bild sehe ich …",
-     "في الصورة شايف …",
+     "أرى في الصورة …",
      "In the picture I see …"
     ],
     [
      "Links / Rechts / In der Mitte …",
-     "شمال / يمين / في النص …",
+     "على اليسار / على اليمين / في الوسط …",
      "On the left / right / in the middle …"
     ],
     [
@@ -317,7 +317,7 @@
     ],
     [
      "Ich glaube, …",
-     "أعتقد إن …",
+     "أعتقد أن …",
      "I think …"
     ]
    ],
@@ -401,7 +401,7 @@
     ],
     [
      "Auf Wiederhören!",
-     "مع السلامة (تليفون)",
+     "مع السلامة (في الهاتف)",
      "Goodbye (phone)"
     ]
    ],
@@ -474,12 +474,12 @@
    "phr": [
     [
      "Ich habe … Geschwister.",
-     "عندي … إخوات.",
+     "لدي … إخوة.",
      "I have … siblings."
     ],
     [
      "Mein Bruder / Meine Schwester heißt …",
-     "أخويا / أختي اسمه/ا …",
+     "أخي / أختي اسمه/ا …",
      "My brother/sister is called …"
     ],
     [
@@ -489,7 +489,7 @@
     ],
     [
      "Meine Eltern wohnen in …",
-     "أهلي ساكنين في …",
+     "يسكن أهلي في …",
      "My parents live in …"
     ],
     [
@@ -573,7 +573,7 @@
     ],
     [
      "Mir gefällt …",
-     "عاجبني …",
+     "يعجبني …",
      "I like …"
     ]
    ],
@@ -638,7 +638,7 @@
     ],
     [
      "Hast du am … Zeit?",
-     "فاضي يوم …؟",
+     "هل أنت متفرّغ يوم …؟",
      "Are you free on …?"
     ],
     [
@@ -717,7 +717,7 @@
    "phr": [
     [
      "Am Samstag bin ich … gefahren.",
-     "السبت روحت …",
+     "يوم السبت ذهبت إلى …",
      "On Saturday I went …"
     ],
     [
@@ -802,7 +802,7 @@
    "phr": [
     [
      "Hast du am … Zeit?",
-     "فاضي يوم …؟",
+     "هل أنت متفرّغ يوم …؟",
      "Are you free on …?"
     ],
     [
@@ -896,7 +896,7 @@
     ],
     [
      "Ich denke, dass …",
-     "أعتقد إن …",
+     "أعتقد أن …",
      "I think that …"
     ],
     [
@@ -971,12 +971,12 @@
     ],
     [
      "Könnten Sie bitte … ?",
-     "هل يمكن لحضرتك أن …؟",
+     "هل يمكنك أن …؟",
      "Could you please …?"
     ],
     [
      "Wann können Sie kommen?",
-     "تقدر تيجي إمتى؟",
+     "متى يمكنك أن تأتي؟",
      "When can you come?"
     ]
    ],
@@ -1033,7 +1033,7 @@
    "exam": "Gespräch (A2)",
    "t": {
     "de": "Sagen Sie Ihre Meinung: Sport im Verein oder allein? Begründen Sie und fragen Sie Ihren Partner.",
-    "ar": "قول رأيك: رياضة في نادي ولا لوحدك؟ قول السبب واسأل زميلك.",
+    "ar": "قل رأيك: الرياضة في نادٍ أم وحدك؟ اذكر السبب واسأل زميلك.",
     "en": "Give your opinion: sport in a club or alone? Give reasons and ask your partner."
    },
    "prep": [
@@ -1123,7 +1123,7 @@
    "phr": [
     [
      "Gehen Sie geradeaus.",
-     "امشي على طول.",
+     "امشي إلى الأمام مباشرة.",
      "Go straight on."
     ],
     [
@@ -1133,7 +1133,7 @@
     ],
     [
      "Gegenüber von … / neben …",
-     "قصاد … / جنب …",
+     "مقابل … / بجانب …",
      "opposite … / next to …"
     ],
     [
@@ -1269,7 +1269,7 @@
    "exam": "Rollenspiel (A2)",
    "t": {
     "de": "Im Restaurant ist Ihr Essen kalt und Sie warten schon lange. Sprechen Sie höflich mit dem Kellner.",
-    "ar": "في المطعم الأكل بارد وتنتظر منذ وقت طويل. تكلم مع الجرسون بأدب.",
+    "ar": "في المطعم الطعام بارد وتنتظر منذ وقت طويل. تحدّث مع النادل بأدب.",
     "en": "Your food is cold and you have waited long. Speak politely to the waiter."
    },
    "prep": [
@@ -1285,7 +1285,7 @@
     ],
     [
      "Das Essen ist leider kalt.",
-     "الأكل للأسف بارد.",
+     "الطعام للأسف بارد.",
      "The food is unfortunately cold."
     ],
     [
@@ -1352,7 +1352,7 @@
    "exam": "Format: Goethe B1 · Sprechen Teil 2",
    "t": {
     "de": "Präsentieren Sie das Thema „Online einkaufen“: eigene Erfahrung, Situation in Ihrem Land, Vor- und Nachteile, Ihre Meinung, Abschluss.",
-    "ar": "قدّم موضوع «الشراء أونلاين»: تجربتك، الوضع في بلدك، المميزات والعيوب، رأيك، والختام.",
+    "ar": "قدّم موضوع «الشراء عبر الإنترنت»: تجربتك، الوضع في بلدك، المميزات والعيوب، رأيك، والخاتمة.",
     "en": "Present “Online shopping”: your experience, the situation in your country, pros and cons, your opinion, conclusion."
    },
    "prep": [
@@ -1381,7 +1381,7 @@
     ],
     [
      "Ein Vorteil ist, … / Ein Nachteil ist, …",
-     "ميزة إن … / عيب إن …",
+     "من المزايا أن … / من العيوب أن …",
      "One advantage is … / One disadvantage …"
     ],
     [
@@ -1445,7 +1445,7 @@
    "exam": "Format: Goethe B1 · Sprechen Teil 1",
    "t": {
     "de": "Ein Kollege hat bald 50. Geburtstag. Planen Sie zusammen eine Überraschung: Wo? Wann? Essen? Geschenk? Wer organisiert was?",
-    "ar": "زميل سيكمل ٥٠ سنة قريبًا. خطّطا مفاجأة: أين، متى، الأكل، الهدية، ومن يفعل ماذا.",
+    "ar": "سيبلغ زميل لكما 50 سنة قريبًا. خطّطا لمفاجأة: المكان، والموعد، والطعام، والهدية، ومن يفعل ماذا.",
     "en": "A colleague turns 50 soon. Plan a surprise together: where, when, food, present, who does what."
    },
    "prep": [
@@ -1461,7 +1461,7 @@
     ],
     [
      "Ich schlage vor, dass …",
-     "أقترح إن …",
+     "أقترح أن …",
      "I suggest that …"
     ],
     [
@@ -1538,7 +1538,7 @@
    "exam": "Format: Goethe B1 · Sprechen Teil 3 (Rückfragen)",
    "t": {
     "de": "Diskutieren Sie: „Sollten Kinder ein eigenes Smartphone haben?“ Nennen Sie Argumente, reagieren Sie auf Ihren Partner und stellen Sie Rückfragen.",
-    "ar": "ناقش: «هل يجب أن يكون عند الأطفال موبايل؟» قل حججًا، رد على زميلك، واسأل أسئلة.",
+    "ar": "ناقش: «هل يجب أن يكون لدى الأطفال هاتف محمول؟» قدّم حججًا، وردّ على زميلك، واطرح أسئلة.",
     "en": "Discuss whether children should have their own smartphone. Give arguments, react and ask follow-up questions."
    },
    "prep": [
@@ -1550,7 +1550,7 @@
    "phr": [
     [
      "Ich bin der Meinung, dass …",
-     "أنا شايف إن …",
+     "أرى أن …",
      "I am of the opinion that …"
     ],
     [
@@ -1560,7 +1560,7 @@
     ],
     [
      "Da bin ich anderer Meinung.",
-     "هنا أنا رأيي مختلف.",
+     "هنا رأيي مختلف.",
      "I disagree there."
     ],
     [
@@ -1640,7 +1640,7 @@
    "phr": [
     [
      "Das Bild zeigt …",
-     "الصورة بتوضّح …",
+     "توضّح الصورة …",
      "The picture shows …"
     ],
     [
@@ -1655,7 +1655,7 @@
     ],
     [
      "Ich stelle mir vor, dass …",
-     "بتخيّل إن …",
+     "أتخيّل أن …",
      "I imagine that …"
     ],
     [
@@ -1735,7 +1735,7 @@
     ],
     [
      "Ich erwarte, dass …",
-     "أنا متوقع إن …",
+     "أنا أتوقع أن …",
      "I expect that …"
     ],
     [
@@ -1835,7 +1835,7 @@
     ],
     [
      "Ich hätte nie gedacht, dass …",
-     "عمري ما كنت أتخيل إن …",
+     "لم أكن أتخيّل قط أن …",
      "I never would have thought that …"
     ]
    ],
@@ -1888,7 +1888,7 @@
    "exam": "Rollenspiel (B1)",
    "t": {
     "de": "Sie interessieren sich für einen Abendkurs „Buchhaltung“ an der Volkshochschule. Rufen Sie an und erfragen Sie: Termine, Kosten, Voraussetzungen, Anmeldung.",
-    "ar": "مهتم بكورس مسائي «محاسبة». اتصل واسأل: المواعيد، التكلفة، الشروط، والتسجيل.",
+    "ar": "أنت مهتم بدورة محاسبة مسائية. اتصل واسأل عن المواعيد والتكلفة والشروط والتسجيل.",
     "en": "You're interested in an evening course in bookkeeping. Call and ask about dates, cost, requirements, registration."
    },
    "prep": [
@@ -1914,7 +1914,7 @@
     ],
     [
      "Habe ich das richtig verstanden: … ?",
-     "فهمت صح: …؟",
+     "هل فهمت جيدًا: …؟",
      "Have I understood correctly: …?"
     ]
    ],
@@ -2002,7 +2002,7 @@
     ],
     [
      "Der Nachteil ist, dass …",
-     "العيب إن …",
+     "العيب أن …",
      "The disadvantage is that …"
     ]
    ],
@@ -2055,7 +2055,7 @@
    "exam": "Format: Goethe B2 · Sprechen Teil 1 (Vortrag)",
    "t": {
     "de": "Halten Sie einen Vortrag (ca. 4 Min.) zum Thema „Vier-Tage-Woche“: Beschreiben Sie die Idee, nennen Sie Vor- und Nachteile, vergleichen Sie mit Ihrem Land und begründen Sie Ihre Meinung.",
-    "ar": "قدّم عرضًا (٤ دقائق تقريبًا) عن «أسبوع العمل ٤ أيام»: الفكرة، المميزات والعيوب، المقارنة ببلدك، ورأيك بأسباب.",
+    "ar": "قدّم عرضًا (4 دقائق تقريبًا) عن «أسبوع العمل المكوّن من 4 أيام»: الفكرة، المميزات والعيوب، المقارنة ببلدك، ورأيك مع الأسباب.",
     "en": "Give a 4-minute talk on the four-day week: the idea, pros and cons, comparison with your country, your reasoned opinion."
    },
    "prep": [
@@ -2094,7 +2094,7 @@
     ],
     [
      "Alles in allem komme ich zu dem Schluss, dass …",
-     "في المجمل وصلت لإن …",
+     "في المجمل وصلتُ إلى أن …",
      "All in all I conclude that …"
     ]
    ],
@@ -2161,7 +2161,7 @@
    "phr": [
     [
      "Ich vertrete die Position, dass …",
-     "موقفي إن …",
+     "موقفي أن …",
      "My position is that …"
     ],
     [
@@ -2171,12 +2171,12 @@
     ],
     [
      "Das mag sein, aber …",
-     "ممكن، لكن …",
+     "ربما، لكن …",
      "That may be, but …"
     ],
     [
      "Ihr Argument überzeugt mich nur teilweise.",
-     "حجتك مقنعاني جزئيًا.",
+     "حجتك تقنعني جزئيًا.",
      "Your argument only partly convinces me."
     ],
     [
@@ -2253,12 +2253,12 @@
    "phr": [
     [
      "Das Foto vermittelt den Eindruck, dass …",
-     "الصورة بتدّي انطباع إن …",
+     "تعطي الصورة انطباعًا بأن …",
      "The photo gives the impression that …"
     ],
     [
      "Auffällig ist, dass …",
-     "اللافت إن …",
+     "اللافت أن …",
      "What stands out is that …"
     ],
     [
@@ -2349,7 +2349,7 @@
     ],
     [
      "Ich halte eine Erhöhung um … für angemessen.",
-     "شايف إن زيادة … مناسبة.",
+     "أرى أن زيادة … مناسبة.",
      "I consider an increase of … appropriate."
     ],
     [
@@ -2359,7 +2359,7 @@
     ],
     [
      "Können wir festhalten, dass … ?",
-     "نقدر نثبت إن …؟",
+     "هل يمكننا أن نتفق على أن …؟",
      "Can we agree that …?"
     ]
    ],
@@ -2520,7 +2520,7 @@
    "phr": [
     [
      "Im Vordergrund ist … zu sehen.",
-     "في المقدمة نقدر نشوف …",
+     "يمكننا أن نرى في المقدمة …",
      "In the foreground you can see …"
     ],
     [
@@ -2596,7 +2596,7 @@
    "phr": [
     [
      "Mir ist aufgefallen, dass …",
-     "لاحظت إن …",
+     "لاحظت أن …",
      "I've noticed that …"
     ],
     [
@@ -2616,7 +2616,7 @@
     ],
     [
      "Lass uns festhalten: …",
-     "خلّينا نثبّت: …",
+     "لنتفق على ما يلي: …",
      "Let's agree: …"
     ]
    ],

@@ -13,10 +13,10 @@
 x.ar: أكثر Ausbildung مطلوبة للمصريين. 3 سنوات بين مدرسة التمريض والمستشفى ودار المسنين والرعاية المنزلية، وبعدها شهادة معترف بها في كل أوروبا. هنا تتعلّم الكلام الذي تحتاجه كل يوم مع المريض والزملاء والطبيب: الاستقبال، والعلامات الحيوية، والألم، والنظافة الشخصية، والتسليم بين الورديات، والأدوية، والطوارئ، والتقرير المكتوب.
 x.en: The Ausbildung most in demand for Egyptians. Three years between nursing school, hospital, care home and home care, then a qualification recognised all over Europe. Here you learn the language you need every day with patients, colleagues and doctors: admission, vital signs, pain, personal care, shift handover, medication, emergencies and the written report.
 x.de: Die gefragteste Ausbildung. Drei Jahre im Wechsel zwischen Pflegeschule, Krankenhaus, Pflegeheim und ambulanter Pflege, danach ein Abschluss, der in ganz Europa anerkannt ist.
-fact: Dauer | 3 Jahre (Vollzeit), 2.100 Std. Theorie + 2.500 Std. Praxis | 3 سنين: 2100 ساعة نظري و2500 ساعة عملي | 3 years: 2,100 hours theory, 2,500 hours practice
+fact: Dauer | 3 Jahre (Vollzeit), 2.100 Std. Theorie + 2.500 Std. Praxis | 3 سنوات: 2100 ساعة نظرية و2500 ساعة عملية | 3 years: 2,100 hours theory, 2,500 hours practice
 fact: Deutsch | meist B1, viele Schulen wünschen B2 | غالبًا B1، ومدارس كثيرة تطلب B2 | usually B1, many schools ask for B2
-fact: Schulabschluss | mittlerer Schulabschluss (≈ 10 Jahre Schule) | شهادة تعادل 10 سنين دراسة (إعدادية + سنة) على الأقل | school leaving certificate after about 10 years
-fact: Vergütung | TVAöD-Pflege ab 1.5.2026: 1.490 € / 1.552 € / 1.653 € brutto (1./2./3. Jahr) | في المستشفيات الحكومية من مايو 2026: حوالي 1490 / 1552 / 1653 يورو قبل الضرايب | public hospitals from May 2026: about €1,490 / €1,552 / €1,653 gross
+fact: Schulabschluss | mittlerer Schulabschluss (≈ 10 Jahre Schule) | شهادة تعادل 10 سنوات دراسية على الأقل (الإعدادية + سنة) | school leaving certificate after about 10 years
+fact: Vergütung | TVAöD-Pflege ab 1.5.2026: 1.490 € / 1.552 € / 1.653 € brutto (1./2./3. Jahr) | في المستشفيات الحكومية منذ مايو 2026: حوالي 1490 / 1552 / 1653 يورو قبل الضرائب | public hospitals from May 2026: about €1,490 / €1,552 / €1,653 gross
 fact: Abschluss | staatliche Prüfung: schriftlich, mündlich, praktisch | امتحان حكومي: تحريري وشفهي وعملي | state exam: written, oral, practical
 fact: Danach | Pflegefachkraft, Weiterbildung (Intensiv, OP, Leitung), Studium | ممرض/ة متخصص/ة، وبعدها تخصّص (عناية مركّزة، عمليات، إدارة) أو جامعة | qualified nurse, then specialisation (ICU, theatre, management) or university
 link: BERUFENET – Pflegefachmann/-frau (Bundesagentur für Arbeit) | https://web.arbeitsagentur.de/berufenet/beruf/132173
@@ -29,7 +29,7 @@ w: die Pflegefachkraft, -kräfte | الممرض/ة المتخصص/ة | qualified
 w: der Patient, -en / die Patientin, -nen | المريض / المريضة | patient
 w: die Station, -en | القسم في المستشفى | ward
 w: die Schicht, -en | الوردية | shift
-w: der Frühdienst / der Spätdienst / der Nachtdienst | وردية الصبح / الضهر / الليل | early / late / night shift
+w: der Frühdienst / der Spätdienst / der Nachtdienst | وردية الصباح / الظهر / الليل | early / late / night shift
 w: die Übergabe, -n | التسليم بين الورديات | handover
 w: die Aufnahme, -n | استقبال المريض ودخوله | admission
 w: die Entlassung, -en | خروج المريض | discharge
@@ -40,9 +40,9 @@ w: die Temperatur, -en | درجة الحرارة | temperature
 w: der Blutzucker | السكر في الدم | blood sugar
 w: die Atmung | التنفّس | breathing
 w: der Schmerz, -en | الألم | pain
-w: die Schmerzskala | مقياس الألم من 0 لـ 10 | pain scale
-w: das Medikament, -e | الدوا | medication
-w: die Tablette, -n | البرشامة | tablet
+w: die Schmerzskala | مقياس الألم من 0 إلى 10 | pain scale
+w: das Medikament, -e | الدواء | medication
+w: die Tablette, -n | قرص الدواء | tablet
 w: die Spritze, -n | الحقنة | injection
 w: die Infusion, -en | المحلول | drip, infusion
 w: der Verband, Verbände | الضمادة | dressing, bandage
@@ -51,31 +51,31 @@ w: die Körperpflege | النظافة الشخصية | personal care
 w: die Grundpflege | الرعاية الأساسية (نظافة، أكل، حركة) | basic care
 w: die Lagerung | تغيير وضع المريض في السرير | positioning
 w: der Dekubitus | قرحة الفراش | pressure ulcer
-w: die Mobilisation | مساعدة المريض يتحرّك | mobilisation
-w: der Rollator, -en | المشّاية | walking frame
+w: die Mobilisation | مساعدة المريض على الحركة | mobilisation
+w: der Rollator, -en | أداة المساعدة على المشي | walking frame
 w: der Rollstuhl, -stühle | الكرسي المتحرّك | wheelchair
 w: die Klingel, -n | جرس المريض | call button
 w: die Pflegedokumentation | التوثيق التمريضي | care documentation
 w: der Pflegebericht, -e | تقرير التمريض | care report
-w: die Visite, -n | مرور الدكتور | ward round
-w: der Stationsarzt, -ärzte / die Stationsärztin | دكتور القسم | ward doctor
+w: die Visite, -n | جولة الطبيب | ward round
+w: der Stationsarzt, -ärzte / die Stationsärztin | طبيب القسم | ward doctor
 w: die Stationsleitung | رئيس/ة التمريض في القسم | ward manager
-w: die Angehörigen (Pl.) | أهل المريض | relatives
+w: die Angehörigen (Pl.) | أقارب المريض | relatives
 w: die Schweigepflicht | سرّية المهنة | confidentiality
 w: der Sturz, Stürze | الوقوع | fall
 w: die Allergie, -n | الحساسية | allergy
-w: nüchtern | صايم (من غير أكل ولا شرب) | fasting, nil by mouth
+w: nüchtern | صائم (دون أكل ولا شرب) | fasting, nil by mouth
 w: die Desinfektion | التطهير | disinfection
-w: die Handschuhe (Pl.) | الجوانتي | gloves
+w: die Handschuhe (Pl.) | القفازات | gloves
 p: Guten Morgen, ich bin Ihre Pflegekraft für heute. | صباح الخير، أنا الممرض/ة المسؤول/ة عنك اليوم. | Good morning, I'm your nurse for today.
 p: Haben Sie Schmerzen? Wo genau? | هل عندك ألم؟ أين بالضبط؟ | Are you in pain? Where exactly?
-p: Auf einer Skala von 0 bis 10: Wie stark sind die Schmerzen? | من 0 لـ 10: الألم قد إيه؟ | On a scale from 0 to 10, how bad is the pain?
+p: Auf einer Skala von 0 bis 10: Wie stark sind die Schmerzen? | من 0 إلى 10: ما شدة الألم؟ | On a scale from 0 to 10, how bad is the pain?
 p: Ich messe jetzt Ihren Blutdruck. | سأقيس ضغطك الآن. | I'm going to take your blood pressure now.
-p: Bitte machen Sie den Arm frei. | لو سمحت شمّر دراعك. | Please uncover your arm.
-p: Brauchen Sie Hilfe beim Waschen? | محتاج مساعدة في الغسيل؟ | Do you need help with washing?
+p: Bitte machen Sie den Arm frei. | من فضلك، شمّر عن ذراعك. | Please uncover your arm.
+p: Brauchen Sie Hilfe beim Waschen? | هل تحتاج إلى مساعدة في الاغتسال؟ | Do you need help with washing?
 p: Bitte klingeln Sie, wenn Sie etwas brauchen. | اضغط الجرس إذا احتجت شيئًا. | Please ring if you need anything.
-p: Sie dürfen ab Mitternacht nichts mehr essen und trinken. | ممنوع تاكل أو تشرب من نص الليل. | You mustn't eat or drink anything after midnight.
-p: Ich sage der Ärztin Bescheid. | هبلّغ الدكتورة. | I'll let the doctor know.
+p: Sie dürfen ab Mitternacht nichts mehr essen und trinken. | ممنوع الأكل أو الشرب بعد منتصف الليل. | You mustn't eat or drink anything after midnight.
+p: Ich sage der Ärztin Bescheid. | سأبلّغ الطبيبة. | I'll let the doctor know.
 p: Leider darf ich am Telefon keine Auskunft geben. | للأسف غير مسموح لي أن أعطي معلومات بالهاتف. | Unfortunately I can't give information on the phone.
 p: Der Patient ist kreislaufstabil. | حالة المريض مستقرة (الضغط والنبض جيدان). | The patient is haemodynamically stable.
 p: Ich habe das in der Dokumentation eingetragen. | كتبت ذلك في التوثيق. | I've entered that in the documentation.
@@ -99,11 +99,11 @@ B: Auch kein Wasser?
 A: Nein, leider auch kein Wasser, vielleicht müssen Sie operiert werden. Hier ist die Klingel, wenn Sie etwas brauchen.
 w: die Aufnahme | استقبال المريض | admission
 w: die Bauchschmerzen (Pl.) | ألم في البطن | stomach ache
-w: vertragen | يستحمل (الجسم يقبل) | to tolerate
+w: vertragen | يتحمّل (الجسم يتقبّل) | to tolerate
 w: der Ausschlag | طفح جلدي | rash
 w: eintragen | يسجّل | to enter (in a record)
-w: der Bluthochdruck | ضغط عالي | high blood pressure
-w: operieren | يعمل عملية | to operate
+w: der Bluthochdruck | ضغط مرتفع | high blood pressure
+w: operieren | يجري عملية جراحية | to operate
 q: Wo hat Herr Becker Schmerzen? | rechts unten im Bauch | im Kopf | links oben in der Brust | عنده ألم في البطن «vor allem rechts unten». | He has pain in the stomach, “vor allem rechts unten”.
 q: Was verträgt Herr Becker nicht? | Penicillin | Blutdrucktabletten | Wasser | «Ich vertrage kein Penicillin.» | “Ich vertrage kein Penicillin.”
 q: Warum darf er nichts trinken? | Er muss vielleicht operiert werden. | Er hat Bluthochdruck. | Die Ärztin kommt erst morgen. | الممرضة قالت: «vielleicht müssen Sie operiert werden». | The nurse says he may need an operation.
@@ -122,12 +122,12 @@ B: Nein, keine Sorge. Aber stehen Sie heute bitte langsam auf und trinken Sie ge
 A: Ich glaube, Fieber habe ich nicht.
 B: Stimmt, siebenunddreißig Komma eins, das ist normal. Wenn Ihnen wieder schwindelig wird, klingeln Sie bitte sofort.
 A: Mache ich. Danke, Omar.
-w: schwindelig | دايخ | dizzy
-w: messen | يقيس | to measure
-w: der Arm frei machen | يشمّر دراعه | to uncover the arm
-w: niedrig | واطي | low
-w: das Fieber | السخونية | fever
-w: langsam aufstehen | يقوم براحة | to get up slowly
+w: schwindelig | مصاب بالدوار | dizzy
+w: messen | يجرّب (الملابس) | to measure
+w: der Arm frei machen | يشمّر عن ذراعه | to uncover the arm
+w: niedrig | منخفض | low
+w: das Fieber | الحمّى | fever
+w: langsam aufstehen | ينهض ببطء | to get up slowly
 q: Was hatte Frau Schulz in der Nacht? | Ihr war schwindelig. | Sie hatte Fieber. | Sie hatte Bauchschmerzen. | «Mir war in der Nacht ein bisschen schwindelig.» | “Mir war in der Nacht ein bisschen schwindelig.”
 q: Wie ist der Blutdruck? | etwas niedrig | sehr hoch | normal | 105 على 65 «das ist etwas niedrig». | 105/65, “etwas niedrig”.
 q: Was soll Frau Schulz tun? | langsam aufstehen und genug trinken | im Bett bleiben und nichts trinken | eine Tablette nehmen | «stehen Sie heute bitte langsam auf und trinken Sie genug» | “langsam aufstehen und genug trinken”
@@ -146,12 +146,12 @@ B: Ja, heute Morgen um acht eine Tablette.
 A: Dann dürfen Sie jetzt wieder etwas bekommen. Ich hole die Tablette und lege Ihnen ein Kühlpack auf das Knie.
 B: Danke, das wäre gut.
 A: Ich komme in einer halben Stunde wieder und frage noch einmal nach. Wenn die Schmerzen stärker werden, sage ich der Ärztin Bescheid.
-w: wehtun | يوجع | to hurt
+w: wehtun | يؤلم | to hurt
 w: stechend | مثل الوخز | stabbing
 w: brennend | حرقان | burning
-w: dumpf | ألم تقيل مكتوم | dull
+w: dumpf | ألم ثقيل مكتوم | dull
 w: das Schmerzmittel | مسكّن | painkiller
-w: das Kühlpack | كمّادة تلج | cold pack
+w: das Kühlpack | كمّادة ثلج | cold pack
 w: nachfragen | يعاود السؤال ويتابع | to check back
 q: Wie stark sind die Schmerzen jetzt? | sieben | vier | zehn | «Ich würde sagen, sieben.» | “Ich würde sagen, sieben.”
 q: Wann tut es besonders weh? | wenn er das Bein bewegt | wenn er schläft | nach dem Essen | «besonders wenn ich das Bein bewege» | “besonders wenn ich das Bein bewege”
@@ -172,7 +172,7 @@ B: Das ist vom vielen Liegen, oder?
 A: Genau. Deshalb helfen wir Ihnen alle zwei Stunden, die Position zu wechseln. Möchten Sie heute die blaue oder die grüne Bluse anziehen?
 B: Die blaue, bitte. Die mag mein Sohn so gern.
 w: sich waschen | يغسل نفسه | to wash oneself
-w: selbst / allein | لوحده | by oneself
+w: selbst / allein | بمفرده | by oneself
 w: angenehm | مريح | pleasant
 w: zudecken | يغطّي | to cover
 w: gerötet | محمّر | reddened
@@ -184,7 +184,7 @@ q: Wie oft wechselt sie die Position? | alle zwei Stunden | einmal am Tag | jede
 
 @unit b-pf-uebergabe | B2 | Die Übergabe vom Früh- zum Spätdienst
 who: A=Pflegerin Julia (Frühdienst); B=Pfleger Ahmed (Spätdienst)
-sit.ar: تسليم الوردية: ممرضة وردية الصبح بتسلّم زميلها حالة مريضين.
+sit.ar: تسليم الوردية: ممرضة وردية الصباح تسلّم زميلها حالة مريضين.
 sit.en: Shift handover: the early-shift nurse hands over two patients to her colleague.
 A: Hallo Ahmed. Dann fangen wir mit Zimmer zwölf an. Herr Becker, zweiundfünfzig Jahre, Verdacht auf Blinddarmentzündung.
 B: Ist er schon operiert?
@@ -199,9 +199,9 @@ B: Sturzgefahr also. Ist das Bettgitter oben?
 A: Nein, das möchte sie nicht. Wir haben das Bett ganz tief gestellt und eine Sensormatte gelegt. Bitte regelmäßig reinschauen.
 B: Mache ich. Danke, Julia, schönen Feierabend!
 w: der Verdacht auf | اشتباه في | suspected
-w: die Blinddarmentzündung | التهاب الزايدة | appendicitis
+w: die Blinddarmentzündung | التهاب الزائدة | appendicitis
 w: gut verlaufen | مرّت بسلام | to go well
-w: die Kurve | ملف المريض (الشارت) | patient chart
+w: die Kurve | ملف المريض | patient chart
 w: verwirrt | غير مركّز / مشوّش | confused
 w: die Sturzgefahr | خطر الوقوع | risk of falling
 w: das Bettgitter | سور السرير | bed rail
@@ -212,7 +212,7 @@ q: Was hat das Team gegen den Sturz von Frau Wolf gemacht? | Bett tief gestellt 
 
 @unit b-pf-visite | B1 | Bei der Visite
 who: A=Dr. Neumann; B=Pfleger Omar
-sit.ar: دكتورة ومُمرّض في مرور الصبح بيتكلّموا عن مريضة ويتّفقوا على الأدوية.
+sit.ar: طبيبة وممرّض في الجولة الصباحية يتحدثان عن مريضة ويتفقان على الأدوية.
 sit.en: During the ward round a doctor and a nurse discuss a patient and agree on her medication.
 A: Wie geht es Frau Schulz heute?
 B: Besser. Der Blutdruck ist wieder normal, hundertfünfundzwanzig zu achtzig. Schwindelig ist ihr nicht mehr.
@@ -224,16 +224,16 @@ A: Die geben wir ab morgen wieder, aber nur die halbe Dosis. Bitte zweimal tägl
 B: Morgens und abends, verstanden. Soll ich das Labor für morgen bestellen?
 A: Ja, kleines Blutbild und Elektrolyte, bitte nüchtern abnehmen.
 B: Mache ich. Ich trage alles in die Kurve ein.
-w: die Visite | مرور الدكتور | ward round
+w: die Visite | جولة الطبيب | ward round
 w: zur Hälfte | النص | half
-w: absetzen | يوقّف (دوا أو محلول) | to stop (a medication)
+w: absetzen | يوقف (دواءً أو محلولًا) | to stop (a medication)
 w: die Dosis | الجرعة | dose
 w: zweimal täglich | مرتين في اليوم | twice a day
 w: das Blutbild | صورة دم | blood count
 w: Blut abnehmen | يسحب دم | to take blood
 q: Was passiert mit der Infusion? | Sie wird heute abgesetzt. | Sie läuft weiter. | Sie bekommt eine zweite. | «Dann setzen wir die Infusion heute ab.» | “Dann setzen wir die Infusion heute ab.”
 q: Wie bekommt Frau Schulz die Blutdrucktablette ab morgen? | die halbe Dosis | die doppelte Dosis | gar nicht mehr | «aber nur die halbe Dosis» | “nur die halbe Dosis”
-q: Was bedeutet „nüchtern abnehmen“? | Blut abnehmen, bevor die Patientin isst | Blut am Abend abnehmen | Blut zweimal abnehmen | nüchtern = من غير أكل. | nüchtern = before eating.
+q: Was bedeutet „nüchtern abnehmen“? | Blut abnehmen, bevor die Patientin isst | Blut am Abend abnehmen | Blut zweimal abnehmen | nüchtern = دون أكل. | nüchtern = before eating.
 
 @unit b-pf-sturz | B1 | Ein Sturz im Zimmer
 who: A=Pflegerin Lina; B=Herr Schmidt
@@ -251,7 +251,7 @@ A: Sie stören nicht, dafür sind wir da. Das nächste Mal klingeln Sie bitte, a
 B: Ja, versprochen.
 A: Ich messe gleich Blutdruck und Puls, und dann sieht sich die Ärztin Ihre Hüfte an. Den Sturz schreibe ich ins Sturzprotokoll.
 w: umfallen | يقع | to fall over
-w: sich den Kopf stoßen | يخبط راسه | to hit one's head
+w: sich den Kopf stoßen | يرتطم رأسه | to hit one's head
 w: die Hüfte | الورك | hip
 w: zu zweit | اثنان معًا | the two of us
 w: stören | يزعج | to disturb
@@ -275,7 +275,7 @@ B: Danke. Und wann kann ich ihn besuchen?
 A: Die Besuchszeit ist täglich von vierzehn bis neunzehn Uhr. Wenn Ihr Vater eine Schweigepflichtentbindung unterschreibt, darf ich Ihnen künftig Auskunft geben.
 B: Das ist eine gute Idee. Ich spreche mit ihm darüber.
 w: die Auskunft | معلومة | information
-w: am Apparat | على التليفون | on the line
+w: am Apparat | في الهاتف | on the line
 w: der Datenschutz | حماية البيانات | data protection
 w: sich Sorgen machen | يقلق | to worry
 w: die Besuchszeit | موعد الزيارة | visiting hours

@@ -1,7 +1,7 @@
 @unit c1-02 | C1 | trending-up | Beratung und ehrliches Upselling | الاستشارة والبيع الإضافي بأمانة | Consulting and honest upselling
 goal: Ich kann aus einem Serviceanruf heraus den Bedarf analysieren und ein passendes Zusatzangebot machen. | أستطيع من مكالمة خدمة عادية أن أحلل احتياج العميل وأعرض عليه شيئًا إضافيًا مناسبًا.
 goal: Ich kenne den Unterschied zwischen Cross-Selling und Upselling und die ethische Grenze (kein Druck, keine Ladenhüter). | أعرف الفرق بين Cross-Selling و Upselling والحد الأخلاقي (بدون ضغط، وبدون بيع أشياء لا لزوم لها).
-goal: Ich kann mit Meinungsfragen Kaufsignale erkennen und ein Nein respektieren. | أقدر بأسئلة الرأي ألقط إشارات الشراء وأحترم الرفض.
+goal: Ich kann mit Meinungsfragen Kaufsignale erkennen und ein Nein respektieren. | أستطيع أن ألتقط إشارات الشراء بأسئلة الرأي وأحترم الرفض.
 goal: Ich kann Bedingungen elegant formulieren: falls, sofern, vorausgesetzt, Verb-Erststellung (Sollten Sie …, dann …). | أستطيع أن أصيغ الشروط بأناقة: falls, sofern, vorausgesetzt، والفعل في البداية (Sollten Sie …, dann …).
 warm: Wann haben Sie zuletzt etwas Zusätzliches gekauft, weil ein Verkäufer Sie gut beraten hat? | متى آخر مرة اشتريت فيها شيئًا إضافيًا لأن بائعًا نصحك جيدًا؟
 warm: Wo ist die Grenze zwischen Beratung und Verkaufsdruck? | أين الحد بين الاستشارة وضغط البيع؟
@@ -9,7 +9,7 @@ warm: Viele Callcenter bezahlen Provision für Zusatzverkäufe. Ist das ein Prob
 
 video: qXx1XdYJ5Kk | 0 | 225 | Verkaufstrainer Thomas Pelzl | Wie du Zusatzverkäufe im Verkaufsgespräch ansprichst
 vpre: Ein Verkaufstrainer erklärt, wann und wie man Zusatzverkäufe anspricht. Notieren Sie: Zeitpunkt, Hilfsmittel, Frageart, Ehrlichkeitsregel. | مدرّب مبيعات يشرح متى وكيف تفتح موضوع البيع الإضافي. اكتب: التوقيت، الأداة المساعدة، نوع السؤال، قاعدة الأمانة.
-vq: Wann ist laut Trainer der richtige Zeitpunkt? | immer dann, wenn sich die Situation ergibt ; nur am Anfang ; nie | لما الموقف يسمح.
+vq: Wann ist laut Trainer der richtige Zeitpunkt? | immer dann, wenn sich die Situation ergibt ; nur am Anfang ; nie | عندما يسمح الموقف.
 vq: Welches Hilfsmittel empfiehlt er? | eine Checkliste ; ein Geschenk ; einen Rabattcode | تشيك ليست.
 vq: Welche „Universalformel“ für Fragen nennt er? | Meinungsfragen: „Was meinen Sie dazu?“ ; nur Ja/Nein-Fragen ; gar keine Fragen | سؤال الرأي.
 vq: Woran erkennt man, dass man auf dem richtigen Weg ist? | an positiven Äußerungen wie „Das macht Sinn“ ; am Schweigen ; am Auflegen | إشارات إيجابية.
@@ -28,18 +28,18 @@ w: der Einwand, Einwände | الاعتراض | objection | Den Einwand nehme ich
 w: die Meinungsfrage, -n | سؤال الرأي | opinion question | „Was halten Sie davon?“ ist eine Meinungsfrage.
 w: der Ladenhüter, - | بضاعة بايرة | shelf warmer | Wir verkaufen keine Ladenhüter.
 w: der Mehrwert | قيمة مضافة | added value | Welchen Mehrwert hat das für Sie?
-w: sich lohnen | يستاهل / يجيب همّه | to be worth it | Für Sie lohnt sich das Paket.
+w: sich lohnen | يستحق / يعود بفائدة | to be worth it | Für Sie lohnt sich das Paket.
 w: die Provision, -en | العمولة | commission | Agenten bekommen Provision für Abschlüsse.
 w: der Abschluss, Abschlüsse | إتمام البيع | closing a deal | Der Abschluss kam am Ende des Gesprächs.
 w: das Auslandspaket, -e | باقة السفر | travel add-on | Das Auslandspaket gilt 30 Tage.
 w: das Roaming | التجوال | roaming | Roaming außerhalb der EU ist teuer.
-w: unverbindlich | من غير التزام | without obligation | Ich schicke Ihnen das Angebot unverbindlich.
+w: unverbindlich | من دون التزام | without obligation | Ich schicke Ihnen das Angebot unverbindlich.
 w: falls / sofern | لو / طالما | in case / provided | Falls Sie Fragen haben, melden Sie sich.
 w: vorausgesetzt, dass | بشرط إن | provided that | Vorausgesetzt, dass Sie zustimmen, aktiviere ich es.
 w: aufdringlich | لزقة / مزعج | pushy | Gute Beratung ist nie aufdringlich.
 
 r: Übergang | Bevor ich Sie verabschiede: Darf ich Ihnen zu Ihrer Reise noch eine kurze Frage stellen? | قبل أن أنهي المكالمة: هل تسمح بسؤال سريع عن سفرك؟
-r: Bedarf | Wie nutzen Sie Ihr Handy im Urlaub – eher Nachrichten, Karten oder auch Videoanrufe? | كيف تستخدم الموبايل في الإجازة: رسائل، خرائط، أم مكالمات فيديو أيضًا؟
+r: Bedarf | Wie nutzen Sie Ihr Handy im Urlaub – eher Nachrichten, Karten oder auch Videoanrufe? | كيف تستخدم الهاتف في الإجازة: رسائل، خرائط، أم مكالمات فيديو أيضًا؟
 r: Angebot | Sollten Sie dort viel mobil surfen, wäre das Auslandspaket für Sie deutlich günstiger. | إذا كنت ستستخدم الإنترنت كثيرًا هناك، فباقة السفر أرخص لك بكثير.
 r: Meinung | Was halten Sie davon? | ما رأيك في ذلك؟
 r: Mehrwert | Für Sie heißt das konkret: Sie sparen etwa 40 Euro und haben keine Überraschung auf der Rechnung. | هذا يعني لك: توفّر حوالي 40 يورو ولا توجد مفاجآت في الفاتورة.
@@ -49,28 +49,28 @@ r: Abschluss | Sofern Sie einverstanden sind, aktiviere ich das Paket ab dem 3. 
 r: Bestätigen | Ich fasse zusammen: … Ist das so richtig für Sie? | ألخّص: … هل هذا صحيح بالنسبة لك؟
 
 who: A | Hend Mahmoud, Kundenberaterin MobilNet | هند محمود، مستشارة عملاء MobilNet
-who: B | Herr Schulz, Kunde | هير شولتس، عميل
+who: B | Herr Schulz, Kunde | السيد شولتس، عميل
 sit: Herr Schulz ruft an, weil er seine PIN vergessen hat. Im System sieht Hend: Er fährt seit drei Jahren im Sommer nach Ägypten (außerhalb der EU) und hatte letztes Jahr 63 Euro Roaming-Kosten. | السيد شولتس يتصل لأنه نسي الـ PIN. ترى هند في النظام أنه يسافر إلى مصر كل صيف منذ 3 سنوات (خارج الاتحاد الأوروبي)، ودفع السنة الماضية 63 يورو تجوالًا.
-A: MobilNet, Hend Mahmoud. Wie kann ich Ihnen helfen? | MobilNet، هند محمود. أقدر أساعدك إزاي؟
+A: MobilNet, Hend Mahmoud. Wie kann ich Ihnen helfen? | MobilNet، هند محمود. كيف أستطيع أن أساعدك؟
 B: Schulz, guten Tag. Ich habe meine PIN vergessen und das Handy dreimal falsch entsperrt. Jetzt will es eine PUK. | شولتس، أهلًا. نسيت الـ PIN وأدخلته خطأً 3 مرات. الآن أحتاج PUK.
 A: Kein Problem, das lösen wir sofort. Ich schicke Ihnen die PUK per SMS an Ihre Zweitnummer. … Ist sie angekommen? | لا مشكلة، نحلها حالًا. سأرسل لك الـ PUK في رسالة على رقمك الآخر. … هل وصلت؟
 B: Ja, da ist sie. Super, das ging schnell. | نعم، وصلت. ممتاز، كان هذا سريعًا.
 A: Das freut mich. Bevor ich Sie verabschiede: Darf ich Ihnen noch eine kurze Frage stellen? Ich sehe, dass Sie im Sommer oft in Ägypten sind. | يسعدني ذلك. قبل أن أنهي المكالمة: هل تسمح بسؤال سريع؟ أرى أنك تسافر كثيرًا إلى مصر في الصيف.
-B: Ja, meine Frau kommt aus Luxor. Warum? | أيوه، مراتي من الأقصر. ليه؟
-A: Letztes Jahr hatten Sie dort 63 Euro Roaming-Kosten. Wie nutzen Sie Ihr Handy im Urlaub – eher Nachrichten, Karten oder auch Videoanrufe? | دفعت هناك السنة الماضية 63 يورو تجوالًا. كيف تستخدم الموبايل في الإجازة: رسائل، خرائط، أم مكالمات فيديو أيضًا؟
+B: Ja, meine Frau kommt aus Luxor. Warum? | نعم، زوجتي من الأقصر. لماذا تسألين؟
+A: Letztes Jahr hatten Sie dort 63 Euro Roaming-Kosten. Wie nutzen Sie Ihr Handy im Urlaub – eher Nachrichten, Karten oder auch Videoanrufe? | دفعت هناك السنة الماضية 63 يورو تجوالًا. كيف تستخدم الهاتف في الإجازة: رسائل، خرائط، أم مكالمات فيديو أيضًا؟
 B: Vor allem WhatsApp-Videoanrufe mit den Kindern hier in Deutschland. Und Karten. | أغلب الوقت مكالمات فيديو واتساب مع أولادي هنا في ألمانيا. وخرائط.
 A: Dann hätte ich eine Idee. Sollten Sie auch dieses Jahr fahren, wäre unser Auslandspaket Welt deutlich günstiger: 10 Gigabyte für 30 Tage für 19,99 Euro, statt nach Verbrauch. Was halten Sie davon? | إذن عندي فكرة. إذا سافرت هذه السنة أيضًا، فباقة السفر „العالم“ أرخص بكثير: 10 جيجا لمدة 30 يومًا بـ 19.99 يورو، بدل الحساب بالاستهلاك. ما رأيك؟
 B: Hm, das klingt vernünftig. Muss ich da einen neuen Vertrag abschließen? | همم، هذا معقول. هل يجب أن أعمل عقدًا جديدًا؟
 A: Nein, das Paket ist einmalig und endet automatisch nach 30 Tagen. Keine Laufzeit, kein Abo. | لا، الباقة لمرة واحدة وتنتهي وحدها بعد 30 يومًا. بدون مدة ولا اشتراك.
-B: Gut. Wir fliegen am 3. August. Und was ist mit dieser Handyversicherung, von der mir ein Kollege von Ihnen letztes Mal erzählt hat? | تمام. نسافر 3 أغسطس. وماذا عن تأمين الموبايل الذي كلّمني عنه زميلك آخر مرة؟
-A: Ehrlich gesagt: Laut Ihren Angaben ist Ihr Handy bereits über Ihre Hausratversicherung geschützt. Dann bräuchten Sie unsere Versicherung nicht – Sie würden doppelt zahlen. | بصراحة: حسب بياناتك موبايلك مؤمَّن أصلًا ضمن تأمين البيت. إذن لا تحتاج تأميننا، وإلا ستدفع مرتين.
+B: Gut. Wir fliegen am 3. August. Und was ist mit dieser Handyversicherung, von der mir ein Kollege von Ihnen letztes Mal erzählt hat? | حسنًا. نسافر يوم 3 أغسطس. وماذا عن تأمين الهاتف الذي حدّثني عنه زميلك آخر مرة؟
+A: Ehrlich gesagt: Laut Ihren Angaben ist Ihr Handy bereits über Ihre Hausratversicherung geschützt. Dann bräuchten Sie unsere Versicherung nicht – Sie würden doppelt zahlen. | بصراحة: حسب بياناتك، هاتفك مؤمَّن أصلًا ضمن تأمين المنزل، فلا تحتاج إلى تأميننا، وإلا ستدفع مرتين.
 B: Oh, das ist ja mal ehrlich! Danke. Das hat mir noch niemand gesagt. | أوه، هذه صراحة فعلًا! شكرًا. لم يقل لي أحد ذلك من قبل.
 A: Gern. Sofern Sie einverstanden sind, aktiviere ich das Auslandspaket ab dem 3. August. Sie bekommen eine SMS, sobald es aktiv ist. | العفو. إذا كنت موافقًا، سأفعّل باقة السفر من 3 أغسطس. وستصلك رسالة بمجرد تفعيلها.
-B: Ja, machen Sie das. | أيوه، اعمليها.
+B: Ja, machen Sie das. | نعم، نفّذي ذلك.
 A: Ich fasse zusammen: PUK erledigt, Auslandspaket Welt für 19,99 Euro, aktiv vom 3. August für 30 Tage, endet automatisch. Ist das so richtig für Sie? | ألخّص: الـ PUK تم، باقة السفر „العالم“ بـ 19.99 يورو، من 3 أغسطس لمدة 30 يومًا، وتنتهي وحدها. هل هذا صحيح بالنسبة لك؟
 B: Perfekt. Grüßen Sie mir Luxor, falls Sie mal hinfahren! | ممتاز. سلّميلي على الأقصر لو رحتيها!
 
-g: Konditionale Ausdrücke ohne „wenn“ | تعبيرات الشرط من غير „wenn“ | Conditional expressions without “wenn”
+g: Konditionale Ausdrücke ohne „wenn“ | تعبيرات الشرط من دون „wenn“ | Conditional expressions without “wenn”
 gr: في الأسلوب الراقي (C1) نستبدل wenn بـ: falls (إذا، احتمال)، sofern (طالما، بشرط)، vorausgesetzt, dass (بشرط أن)، im Falle + Genitiv. | Elegant alternatives to wenn.
 gr: الشرط بالفعل في البداية (بدون wenn): Sollten Sie Fragen haben, (dann) melden Sie sich. / Haben Sie Fragen, rufen Sie an. – هذا شائع جدًا في الإيميلات والمكالمات الرسمية. | Verb-first conditionals: very common in formal service language.
 gr: „Sollten Sie …“ أكثر أدبًا وتعطي إحساسًا بأن الشرط غير مؤكد، وهي مثالية للعروض: Sollten Sie dieses Jahr fahren, wäre das Paket günstiger. | “Sollten Sie …” sounds polite and tentative – ideal for offers.
@@ -90,8 +90,8 @@ gq: Sollten Sie viel surfen, ___ das Paket günstiger. | wäre ; würde ; ist ge
 gq: Im Falle ___ Verlusts sperren wir die Karte sofort. | eines ; einem ; einen | im Falle + Genitiv.
 gq: ___ Sie das Angebot nicht nutzen, entstehen keine Kosten. | Sollten ; Solltest ; Soll | Sie → Sollten.
 gq: ___ Sie Fragen, melden Sie sich jederzeit. | Haben ; Hätten Sie ; Habt | Verb-Erststellung im Präsens.
-mist: Sie müssen das Paket nehmen, sonst wird es teuer! | Sollten Sie viel surfen, wäre das Paket für Sie günstiger. Was halten Sie davon? | من غير ضغط ولا تخويف.
-mist: Sollten Sie Fragen haben, Sie können anrufen. | Sollten Sie Fragen haben, können Sie anrufen. | بعد جملة الشرط الفعل ييجي على طول.
+mist: Sie müssen das Paket nehmen, sonst wird es teuer! | Sollten Sie viel surfen, wäre das Paket für Sie günstiger. Was halten Sie davon? | من دون ضغط ولا تخويف.
+mist: Sollten Sie Fragen haben, Sie können anrufen. | Sollten Sie Fragen haben, können Sie anrufen. | بعد جملة الشرط يأتي الفعل مباشرة.
 mist: Ja, nehmen Sie ruhig auch die Versicherung, schadet ja nicht. | Ehrlich gesagt brauchen Sie die Versicherung nicht. | لا تبع شيئًا لا يحتاجه العميل.
 
 q: Warum ruft Herr Schulz eigentlich an? | Er hat seine PIN vergessen. ; Er will kündigen. ; Er möchte ein Paket kaufen. | PIN.
@@ -109,14 +109,14 @@ tr: ما رأيك في ذلك؟ | Was halten Sie davon?
 tr: بصراحة أنت لا تحتاج هذا التأمين. | Ehrlich gesagt brauchen Sie die Versicherung nicht.
 tr: لو موافق، هفعّل الباقة من 3 أغسطس. | Sofern Sie einverstanden sind, aktiviere ich das Paket ab dem 3. August.
 tr: لو غيّرت رأيك، كل المعلومات في الرسالة. | Falls Sie es sich anders überlegen, finden Sie alle Infos in der SMS.
-tr: الباقة من غير مدة ولا اشتراك. | Das Paket hat keine Laufzeit und ist kein Abo.
+tr: الباقة من دون مدة ولا اشتراك. | Das Paket hat keine Laufzeit und ist kein Abo.
 shadow: 5, 7, 9, 11, 13, 15, 17
 dict: 7, 9, 11, 13, 15
 
 role: A | Kundenberater/in Bank | Eine Kundin ruft an, weil ihre Karte im Ausland gesperrt wurde. Lösen Sie das zuerst. Danach: Bedarfsanalyse (Reisen? Fremdwährung?) und höchstens ein passendes Angebot (z. B. Kreditkarte ohne Auslandsgebühr). Nach einem Nein: respektieren. | عميلة تتصل لأن بطاقتها أُوقفت في الخارج. حل ذلك أولًا. ثم: حلّل احتياجها (سفر؟ عملة أجنبية؟) واعرض عرضًا واحدًا مناسبًا على الأكثر (مثلًا بطاقة ائتمان بدون رسوم في الخارج). إذا قالت لا: احترم ذلك.
 role: B | Kundin | Sie reisen viermal im Jahr beruflich nach Dubai. Sie mögen keine Verkaufsgespräche, werden aber offen, wenn das Angebot zu Ihren Zahlen passt. Fragen Sie nach versteckten Kosten. | تسافرين إلى دبي 4 مرات في السنة للعمل. لا تحبين كلام البيع، لكنكِ تهتمين إذا كان العرض مناسبًا لأرقامكِ. اسألي عن تكاليف مخفية.
 
-write: Ihr Callcenter plant eine Kampagne „Jeder Anruf ein Zusatzverkauf“. Schreiben Sie Ihrer Teamleitung eine sachliche E-Mail: Vorteile, Risiken für Kundenzufriedenheit, drei Regeln für ehrliches Upselling, ein Vorschlag zur Messung. Benutzen Sie mindestens drei konditionale Formen ohne „wenn“. | مركز الاتصال عندك يخطط لحملة „كل مكالمة بيعة إضافية“. اكتب لقائد الفريق إيميلًا موضوعيًا: المميزات، المخاطر على رضا العملاء، 3 قواعد للبيع الأمين، واقتراحًا لطريقة القياس. استخدم 3 صيغ شرط على الأقل بدون „wenn“. | 140 | 200
+write: Ihr Callcenter plant eine Kampagne „Jeder Anruf ein Zusatzverkauf“. Schreiben Sie Ihrer Teamleitung eine sachliche E-Mail: Vorteile, Risiken für Kundenzufriedenheit, drei Regeln für ehrliches Upselling, ein Vorschlag zur Messung. Benutzen Sie mindestens drei konditionale Formen ohne „wenn“. | مركز الاتصال الذي تعمل فيه يخطط لحملة „مع كل مكالمة عملية بيع إضافية“. اكتب لقائد الفريق رسالة موضوعية: المزايا، والمخاطر على رضا العملاء، و3 قواعد للبيع الأمين، واقتراحًا لطريقة القياس. استخدم 3 صيغ شرط على الأقل بدون „wenn“. | 140 | 200
 model: Betreff: Vorschlag zur Kampagne „Jeder Anruf ein Zusatzverkauf“
 model: Guten Tag Frau Brandt,
 model: ich finde die Idee grundsätzlich gut: Bestandskunden vertrauen uns, und ein passendes Angebot kann für sie einen echten Mehrwert haben. Sollten wir aber in jedem Anruf verkaufen müssen, sehe ich ein Risiko für die Kundenzufriedenheit.

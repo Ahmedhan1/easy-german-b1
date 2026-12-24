@@ -1,8 +1,8 @@
-@unit c1-03 | C1 | lock | Datenschutz (DSGVO) am Telefon | حماية البيانات (DSGVO) على التليفون | Data protection (GDPR) on the phone
-goal: Ich kann die wichtigsten Kundenrechte nach DSGVO erklären (Auskunft, Berichtigung, Löschung, Widerspruch). | أقدر أشرح أهم حقوق العميل حسب DSGVO (الاطلاع، التصحيح، الحذف، الاعتراض).
+@unit c1-03 | C1 | lock | Datenschutz (DSGVO) am Telefon | حماية البيانات (DSGVO) على الهاتف | Data protection (GDPR) on the phone
+goal: Ich kann die wichtigsten Kundenrechte nach DSGVO erklären (Auskunft, Berichtigung, Löschung, Widerspruch). | أستطيع أن أشرح أهم حقوق العميل حسب DSGVO (الاطلاع، التصحيح، الحذف، الاعتراض).
 goal: Ich kann Auskünfte an Dritte freundlich, aber konsequent verweigern – auch bei Druck. | أستطيع أن أرفض إعطاء معلومات لطرف ثالث بلطف لكن بحزم، حتى تحت الضغط.
-goal: Ich kann komplexe Abläufe im Nominalstil verständlich formulieren und bei Bedarf in einfache Sprache übersetzen. | أقدر أصيغ الإجراءات المعقدة بأسلوب الأسماء بشكل مفهوم، وأبسّطها لما يلزم.
-goal: Ich kann Passiversatzformen benutzen (ist zu prüfen, lässt sich löschen, ist löschbar). | أقدر أستخدم بدائل المبني للمجهول (ist zu prüfen, lässt sich löschen, ist löschbar).
+goal: Ich kann komplexe Abläufe im Nominalstil verständlich formulieren und bei Bedarf in einfache Sprache übersetzen. | أستطيع أن أصوغ الإجراءات المعقدة بالأسلوب الاسمي بشكل مفهوم، وأبسّطها عند اللزوم.
+goal: Ich kann Passiversatzformen benutzen (ist zu prüfen, lässt sich löschen, ist löschbar). | أستطيع أن أستخدم بدائل المبني للمجهول (ist zu prüfen, lässt sich löschen, ist löschbar).
 warm: Welche Daten von Ihnen haben Firmen? Wissen Sie es genau? | ما الذي تعرفه الشركات من بياناتك؟ هل تعرف ذلك بالضبط؟
 warm: Ein Mann ruft an und sagt: „Ich bin der Ehemann, sagen Sie mir die Rechnung meiner Frau.“ Was tun Sie? | رجل يتصل ويقول: „أنا زوجها، قل لي فاتورة زوجتي.“ ماذا تفعل؟
 warm: Warum ist Datenschutz in Deutschland so ein großes Thema? | لماذا حماية البيانات موضوع كبير جدًا في ألمانيا؟
@@ -34,23 +34,23 @@ w: verweigern (hat verweigert) | يرفض (إعطاء) | to refuse | Ich muss di
 w: das Bußgeld, -er | الغرامة | fine | Verstöße kosten hohe Bußgelder.
 w: der Verstoß, Verstöße | المخالفة | violation | Das wäre ein Verstoß gegen die DSGVO.
 w: die Transparenz | الشفافية | transparency | Transparenz ist eine Pflicht.
-w: unverzüglich | من غير تأخير | without undue delay | Wir löschen die Daten unverzüglich.
+w: unverzüglich | من دون تأخير | without undue delay | Wir löschen die Daten unverzüglich.
 w: gesetzlich verpflichtet | ملزم قانونًا | legally obliged | Wir sind gesetzlich verpflichtet, Rechnungen zehn Jahre aufzubewahren.
-w: nachvollziehbar | مفهوم / ممكن يتتبع | comprehensible | Ich erkläre es Ihnen nachvollziehbar.
+w: nachvollziehbar | مفهوم / يمكن تتبّعه | comprehensible | Ich erkläre es Ihnen nachvollziehbar.
 
 r: Prüfung | Aus Datenschutzgründen darf ich Auskünfte nur der Vertragsinhaberin selbst geben. | بسبب حماية البيانات، مسموح لي أن أعطي معلومات لصاحبة العقد نفسها فقط.
 r: Alternative | Ihre Frau kann uns gern selbst anrufen oder Ihnen eine Vollmacht geben. | زوجتك تستطيع أن تتصل بنا بنفسها أو تعطيك توكيلًا.
 r: Druck | Ich verstehe, dass das umständlich ist. Die Regel schützt aber auch Ihre eigenen Daten. | أفهم أن هذا متعب. لكن هذه القاعدة تحمي بياناتك أنت أيضًا.
 r: Auskunft | Sie haben das Recht zu erfahren, welche Daten wir über Sie speichern. Die Auskunft bekommen Sie innerhalb eines Monats. | من حقك أن تعرف ما نحتفظ به من بياناتك. سيصلك الرد خلال شهر.
-r: Löschung | Ihre Kontaktdaten für Werbung lassen sich sofort löschen. | بيانات التواصل للإعلانات ممكن تتمسح حالًا.
+r: Löschung | Ihre Kontaktdaten für Werbung lassen sich sofort löschen. | يمكن حذف بيانات التواصل الخاصة بالإعلانات حالًا.
 r: Grenze | Ihre Rechnungen sind leider nicht sofort löschbar, weil wir gesetzlich verpflichtet sind, sie zehn Jahre aufzubewahren. | للأسف لا يمكن حذف فواتيرك الآن، لأننا ملزمون قانونًا بحفظها 10 سنوات.
 r: Einfach | Einfach gesagt: Werbung stoppen wir heute, Rechnungen müssen wir behalten. | ببساطة: الإعلانات نوقفها اليوم، والفواتير يجب أن نحتفظ بها.
 r: Aufzeichnung | Dieses Gespräch wird nicht aufgezeichnet. Ihr Antrag ist aber im System dokumentiert. | هذه المكالمة غير مسجلة. لكن طلبك موثّق في النظام.
 r: Weiterleitung | Ihre Anfrage ist an unsere Datenschutzbeauftragte weiterzuleiten. Sie meldet sich schriftlich. | يجب تحويل طلبك إلى مسؤولة حماية البيانات. سترد عليك كتابةً.
 
 who: A | Rana Ibrahim, Kundenservice Stromio | رنا إبراهيم، خدمة عملاء Stromio
-who: B | Herr Becker, Anrufer | هير بيكر، المتصل
-who: C | Frau Lindner, Kundin | فراو ليندنر، عميلة
+who: B | Herr Becker, Anrufer | السيد بيكر، المتصل
+who: C | Frau Lindner, Kundin | السيدة ليندنر، عميلة
 sit: Teil 1: Ein Mann möchte Informationen über den Vertrag seiner Frau. Teil 2: Eine Kundin will „alle Daten löschen lassen“ und weiß nicht, dass manche Daten aufbewahrt werden müssen. | الجزء 1: رجل يريد معلومات عن عقد زوجته. الجزء 2: عميلة تريد „حذف كل بياناتها“ ولا تعرف أن بعض البيانات يجب أن تُحفظ.
 B: Becker hier. Ich brauche die letzte Stromrechnung meiner Frau, Sabine Becker. Die Kundennummer habe ich hier. | معك بيكر. أحتاج آخر فاتورة كهرباء لزوجتي، سابينه بيكر. رقم العميل معي.
 A: Guten Tag, Herr Becker. Aus Datenschutzgründen darf ich Auskünfte leider nur der Vertragsinhaberin selbst geben. | أهلًا يا سيد بيكر. بسبب حماية البيانات، مسموح لي للأسف أن أعطي معلومات لصاحبة العقد نفسها فقط.
@@ -59,9 +59,9 @@ A: Ich verstehe, dass das umständlich ist. Die Regel schützt aber auch Ihre ei
 B: Und was soll ich jetzt machen? Meine Frau liegt im Krankenhaus. | وماذا أفعل الآن؟ زوجتي في المستشفى.
 A: Das tut mir leid, gute Besserung für Ihre Frau. Es gibt zwei Wege: Ihre Frau ruft kurz selbst an, oder sie gibt Ihnen eine schriftliche Vollmacht, die Sie uns per Foto in der App schicken. Dann kann ich Ihnen alles sagen. | يؤسفني ذلك جدًا، أتمنى لزوجتك الشفاء العاجل. يوجد طريقان: إما أن تتصل زوجتك بنفسها بسرعة، وإما أن تعطيك توكيلًا مكتوبًا ترسله لنا صورةً في التطبيق. عندها أستطيع أن أقول لك كل شيء.
 B: Na gut. Dann mache ich das mit der Vollmacht. | حسنًا. سأعمل موضوع التوكيل.
-C: Lindner, guten Tag. Ich ziehe nach Österreich und möchte, dass Sie alle meine Daten löschen. Alles. Sofort. | ليندنر، أهلًا. أنا نقلت النمسا وعايزاكم تمسحوا كل بياناتي. كله. حالًا.
+C: Lindner, guten Tag. Ich ziehe nach Österreich und möchte, dass Sie alle meine Daten löschen. Alles. Sofort. | ليندنر، أهلًا. سأنتقل إلى النمسا وأريد أن تحذفوا كل بياناتي. كلها. فورًا.
 A: Guten Tag, Frau Lindner. Das ist Ihr gutes Recht, und ich helfe Ihnen gern. Darf ich kurz erklären, was sofort geht und was nicht? | أهلًا يا سيدة ليندنر. هذا حقكِ تمامًا وسأساعدكِ بكل سرور. هل تسمحين أن أشرح بسرعة ما الممكن حالًا وما غير الممكن؟
-C: Wieso „nicht“? Die DSGVO sagt doch, Sie müssen löschen! | ماذا يعني „غير ممكن“؟ الـ DSGVO تقول إنكم يجب أن تحذفوا!
+C: Wieso „nicht“? Die DSGVO sagt doch, Sie müssen löschen! | ماذا يعني „غير ممكن“؟ قانون DSGVO يقول إنكم يجب أن تحذفوا!
 A: Grundsätzlich ja. Ihre Kontaktdaten für Werbung und Ihr Kundenkonto in der App lassen sich sofort löschen. Ihre Rechnungen sind aber nicht sofort löschbar, weil wir gesetzlich verpflichtet sind, sie zehn Jahre aufzubewahren. | في الأساس نعم. بيانات التواصل للإعلانات وحسابكِ في التطبيق يمكن حذفها حالًا. لكن فواتيركِ لا يمكن حذفها الآن، لأننا ملزمون قانونًا بالاحتفاظ بها 10 سنوات.
 C: Zehn Jahre? Und was machen Sie in der Zeit mit meinen Daten? | 10 سنوات؟ وماذا تفعلون ببياناتي في هذا الوقت؟
 A: Nichts außer Aufbewahren. Sie werden gesperrt und dürfen nur noch für das Finanzamt verwendet werden. Einfach gesagt: Werbung stoppen wir heute, Rechnungen liegen nur noch im Archiv. | لا شيء غير الحفظ. تُقفل ويُسمح باستخدامها لمصلحة الضرائب فقط. ببساطة: الإعلانات نوقفها اليوم، والفواتير تبقى في الأرشيف فقط.
@@ -72,7 +72,7 @@ A: Nein, es wird nicht aufgezeichnet. Ihr Antrag ist aber mit Datum und Uhrzeit 
 C: Sehr gut. Das war viel einfacher, als ich dachte. | ممتاز. كان هذا أسهل بكثير مما تخيلت.
 
 g: Passiversatz und Nominalstil | بدائل المبني للمجهول وأسلوب الأسماء | Passive alternatives and nominal style
-gr: بدائل الـ Passiv المشهورة في لغة الشركات: sein + zu + Infinitiv (= يجب/يمكن أن يُفعل): Die Anfrage ist weiterzuleiten. – sich lassen + Infinitiv (= ممكن يتعمل): Die Daten lassen sich löschen. – صفة بـ -bar (= ممكن): Die Rechnung ist nicht löschbar. | Passive substitutes: sein + zu, sich lassen, -bar adjectives.
+gr: بدائل الـ Passiv المشهورة في لغة الشركات: sein + zu + Infinitiv (= يجب/يمكن أن يُفعل): Die Anfrage ist weiterzuleiten. – sich lassen + Infinitiv (= يمكن فعله): Die Daten lassen sich löschen. – صفة بـ -bar (= ممكن): Die Rechnung ist nicht löschbar. | Passive substitutes: sein + zu, sich lassen, -bar adjectives.
 gr: أسلوب الأسماء: نحوّل الفعل إلى اسم حتى تصبح الجملة رسمية ومختصرة: Wir löschen die Daten → die Löschung der Daten. لكن على الهاتف: بعد الجملة الرسمية بسّط دائمًا („Einfach gesagt: …“). | Nominal style: verb → noun. On the phone always add a simple version.
 gr: مع الأسماء المشتقة: -ung (löschen → die Löschung)، -e (auskunft geben → die Auskunft)، Infinitiv als Nomen (das Speichern). | Common noun endings: -ung, Infinitive as noun.
 gt: Form | Bedeutung | Beispiel
@@ -80,7 +80,7 @@ gt: sein + zu + Infinitiv | muss / kann gemacht werden | Die Anfrage ist an die 
 gt: sich lassen + Infinitiv | kann gemacht werden | Ihre Werbedaten lassen sich sofort löschen.
 gt: Adjektiv auf -bar | kann (nicht) gemacht werden | Die Rechnungen sind nicht sofort löschbar.
 gt: Nominalisierung | Verb → Nomen | die Löschung der Daten, die Aufbewahrung der Rechnungen
-gx: Ihre Kontaktdaten lassen sich sofort löschen. | بيانات التواصل ممكن تتمسح حالًا.
+gx: Ihre Kontaktdaten lassen sich sofort löschen. | يمكن حذف بيانات التواصل حالًا.
 gx: Ihre Rechnungen sind nicht sofort löschbar. | لا يمكن حذف فواتيرك الآن.
 gx: Ihre Anfrage ist an unsere Datenschutzbeauftragte weiterzuleiten. | يجب تحويل طلبك إلى مسؤولة حماية البيانات.
 gq: Die Daten ___ sich leider nicht sofort löschen. | lassen ; sind ; werden zu | sich lassen + Infinitiv.
@@ -93,7 +93,7 @@ gq: Die Unterlagen sind bis Freitag ___ (müssen eingereicht werden). | einzurei
 gq: Die Weitergabe von Daten ___ Dritte ist verboten. | an ; zu ; für | weitergeben an → die Weitergabe an.
 mist: Ich kann Ihnen das sagen, Sie klingen ja nett. | Aus Datenschutzgründen darf ich das nur der Vertragsinhaberin sagen. | ممنوع تدي معلومات لطرف تالت مهما كان لطيف.
 mist: Die Löschung Ihrer Daten ist aufgrund der Aufbewahrungspflicht der Rechnungsunterlagen nicht vollumfänglich durchführbar. (und dann nichts mehr) | … Einfach gesagt: Werbung stoppen wir heute, Rechnungen müssen wir behalten. | بعد الجملة الرسمية بسّط للعميل.
-mist: Die Daten lassen sich zu löschen. | Die Daten lassen sich löschen. | sich lassen + Infinitiv من غير zu.
+mist: Die Daten lassen sich zu löschen. | Die Daten lassen sich löschen. | sich lassen + Infinitiv من دون zu.
 
 q: Warum bekommt Herr Becker keine Auskunft? | Er ist nicht der Vertragsinhaber. ; Er hat die falsche Nummer. ; Die Rechnung gibt es nicht. | ليس صاحب العقد.
 q: Welche Lösung bietet Rana Herrn Becker an? | Seine Frau ruft selbst an oder gibt eine Vollmacht. ; Er soll zur Polizei. ; Gar keine. | طريقين.
@@ -106,7 +106,7 @@ rf: Gesperrte Rechnungsdaten dürfen nur noch für das Finanzamt verwendet werde
 
 tr: بسبب حماية البيانات مسموح لي أن أعطي معلومات لصاحبة العقد فقط. | Aus Datenschutzgründen darf ich Auskünfte nur der Vertragsinhaberin geben.
 tr: هذه القاعدة تحمي بياناتك أنت أيضًا. | Diese Regel schützt auch Ihre eigenen Daten.
-tr: بيانات الإعلانات ممكن تتمسح حالًا. | Ihre Werbedaten lassen sich sofort löschen.
+tr: يمكن حذف بيانات الإعلانات حالًا. | Ihre Werbedaten lassen sich sofort löschen.
 tr: لا يمكن حذف الفواتير الآن. | Die Rechnungen sind nicht sofort löschbar.
 tr: نحن ملزمون قانونًا بالاحتفاظ بها 10 سنوات. | Wir sind gesetzlich verpflichtet, sie zehn Jahre aufzubewahren.
 tr: سيصلك الرد كتابةً خلال شهر. | Sie bekommen die Auskunft schriftlich innerhalb eines Monats.

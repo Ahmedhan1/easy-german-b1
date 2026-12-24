@@ -1,8 +1,8 @@
 @unit b2-07 | B2 | award | Das Vorstellungsgespräch im Kundenservice | مقابلة العمل في خدمة العملاء | The customer-service job interview
-goal: Ich kann mich in zwei Minuten überzeugend vorstellen (Werdegang, Erfahrung, Motivation). | أقدر أعرّف نفسي في دقيقتين بشكل مقنع (المسيرة، الخبرة، الدافع).
-goal: Ich kann Stärken und Schwächen ehrlich und mit Beispielen nennen. | أقدر أقول نقط قوتي وضعفي بصراحة وبأمثلة.
-goal: Ich kann Situationsfragen mit Konjunktiv II beantworten (Was würden Sie tun, wenn …?). | أقدر أرد على أسئلة المواقف بالـ Konjunktiv II (Was würden Sie tun, wenn …?).
-goal: Ich kann am Ende selbst gute Fragen stellen und über Gehalt und Schichten sachlich sprechen. | أستطيع أن أسأل أسئلة جيدة في النهاية وأتكلم عن الراتب والشيفتات بموضوعية.
+goal: Ich kann mich in zwei Minuten überzeugend vorstellen (Werdegang, Erfahrung, Motivation). | أستطيع أن أعرّف نفسي في دقيقتين بشكل مقنع (المسيرة، الخبرة، الدافع).
+goal: Ich kann Stärken und Schwächen ehrlich und mit Beispielen nennen. | أستطيع أن أذكر نقاط قوتي وضعفي بصراحة وبأمثلة.
+goal: Ich kann Situationsfragen mit Konjunktiv II beantworten (Was würden Sie tun, wenn …?). | أستطيع أن أرد على أسئلة المواقف بالـ Konjunktiv II (Was würden Sie tun, wenn …?).
+goal: Ich kann am Ende selbst gute Fragen stellen und über Gehalt und Schichten sachlich sprechen. | أستطيع أن أسأل أسئلة جيدة في النهاية وأتكلم عن الراتب والورديات بموضوعية.
 warm: Was war Ihr bestes oder schlimmstes Vorstellungsgespräch? | ما أفضل أو أسوأ مقابلة عمل حضرتها؟
 warm: Was ist in Deutschland bei Bewerbungsgesprächen anders als in Ägypten (Pünktlichkeit, Du/Sie, Gehalt)? | ما المختلف في المقابلة في ألمانيا عن مصر (المواعيد، du/Sie، الراتب)؟
 warm: Welche drei Fragen bekommt man fast immer? | ما الأسئلة الثلاثة التي تُسأل دائمًا تقريبًا؟
@@ -22,9 +22,9 @@ w: der Werdegang | المسيرة (التعليمية والمهنية) | career
 w: die Berufserfahrung | الخبرة العملية | work experience | Ich habe drei Jahre Berufserfahrung im Hotel.
 w: die Stärke, -n / die Schwäche, -n | نقطة قوة / نقطة ضعف | strength / weakness | Meine Stärke ist Geduld.
 w: belastbar | يتحمل الضغط | resilient | Ich bin belastbar, auch in stressigen Schichten.
-w: lösungsorientiert | بيدوّر على حلول | solution-oriented | Ich arbeite lösungsorientiert.
+w: lösungsorientiert | يبحث عن حلول | solution-oriented | Ich arbeite lösungsorientiert.
 w: die Schichtbereitschaft | الاستعداد للشيفتات | willingness to work shifts | Schichtbereitschaft ist für uns wichtig.
-w: die Gehaltsvorstellung, -en | المرتب المتوقع | salary expectation | Was ist Ihre Gehaltsvorstellung?
+w: die Gehaltsvorstellung, -en | الراتب المتوقع | salary expectation | Was ist Ihre Gehaltsvorstellung?
 w: brutto / netto | قبل / بعد الخصومات | gross / net | 2.700 Euro brutto im Monat
 w: die Probezeit | فترة الاختبار | probation period | Die Probezeit beträgt sechs Monate.
 w: die Einarbeitung | فترة التعريف بالعمل | onboarding | Die Einarbeitung dauert vier Wochen.
@@ -45,14 +45,14 @@ r: Schwäche | Früher habe ich zu selten Nein gesagt. Inzwischen plane ich mein
 r: Situation | Wenn ein Kunde mich beleidigen würde, würde ich ruhig bleiben und ihn einmal sachlich darauf hinweisen. | إذا شتمني عميل، سأبقى هادئًا وأنبّهه مرة واحدة بموضوعية.
 r: Gehalt | Ich habe mich informiert. Für diese Position halte ich etwa … Euro brutto für angemessen. | بحثت عن الموضوع. لهذه الوظيفة أرى أن حوالي … يورو إجمالي مناسب.
 r: Nachfragen | Könnten Sie mir das bitte noch einmal erläutern? | هل يمكن أن توضّح لي ذلك مرة أخرى؟
-r: Eigene Frage | Wie sieht die Einarbeitung in den ersten Wochen aus? | فترة التدريب في الأسابيع الأولى عاملة إزاي؟
-r: Abschluss | Vielen Dank für das Gespräch. Ich freue mich, von Ihnen zu hören. | شكرًا على المقابلة. مستني أسمع منكم.
+r: Eigene Frage | Wie sieht die Einarbeitung in den ersten Wochen aus? | كيف تكون فترة التدريب في الأسابيع الأولى؟
+r: Abschluss | Vielen Dank für das Gespräch. Ich freue mich, von Ihnen zu hören. | شكرًا على المقابلة. أنتظر ردكم.
 
-who: A | Frau Wolff, Personalabteilung ServiceOne | فراو فولف، الموارد البشرية ServiceOne
+who: A | Frau Wolff, Personalabteilung ServiceOne | السيدة فولف، الموارد البشرية ServiceOne
 who: B | Nada Hamdy, Bewerberin | ندى حمدي، متقدمة للوظيفة
-sit: Video-Interview: Nada sitzt in Kairo und bewirbt sich als Kundenservice-Mitarbeiterin (Deutsch) bei ServiceOne in Leipzig. Das Gespräch dauert 30 Minuten. | إنترفيو فيديو: ندى في القاهرة ومتقدمة كموظفة خدمة عملاء (ألماني) في ServiceOne في لايبزيج. المقابلة 30 دقيقة.
-A: Guten Tag, Frau Hamdy. Können Sie mich gut hören und sehen? | أهلًا يا فراو حمدي. سامعاني وشايفاني كويس؟
-B: Guten Tag, Frau Wolff. Ja, alles einwandfrei. Vielen Dank für die Einladung. | أهلًا يا فراو فولف. أيوه، كل حاجة تمام. شكرًا على الدعوة.
+sit: Video-Interview: Nada sitzt in Kairo und bewirbt sich als Kundenservice-Mitarbeiterin (Deutsch) bei ServiceOne in Leipzig. Das Gespräch dauert 30 Minuten. | مقابلة عبر الفيديو: ندى في القاهرة متقدمة لوظيفة خدمة عملاء (بالألمانية) في ServiceOne في لايبزيج. المقابلة 30 دقيقة.
+A: Guten Tag, Frau Hamdy. Können Sie mich gut hören und sehen? | أهلًا يا سيدة حمدي. هل تسمعينني وترينني جيدًا؟
+B: Guten Tag, Frau Wolff. Ja, alles einwandfrei. Vielen Dank für die Einladung. | أهلًا يا سيدة فولف. نعم، كل شيء على ما يرام. شكرًا على الدعوة.
 A: Sehr gern. Erzählen Sie doch bitte kurz etwas über sich und Ihren Werdegang. | العفو. احكيلنا بإختصار عن نفسك ومسيرتك.
 B: Gern. Ich habe in Kairo Germanistik studiert und danach drei Jahre an der Rezeption eines Hotels in Hurghada gearbeitet, zum Großteil mit deutschen Gästen. Seit einem Jahr arbeite ich im Kundenservice eines Reiseveranstalters – am Telefon und per E-Mail. | بكل سرور. درست الألمانية في القاهرة، ثم عملت 3 سنوات في استقبال فندق في الغردقة، وأغلب الضيوف كانوا ألمانًا. ومنذ سنة أعمل في خدمة عملاء شركة سياحة، هاتف وإيميل.
 A: Warum möchten Sie jetzt nach Deutschland und zu uns? | لماذا تريدين أن تأتي إلى ألمانيا الآن، وعندنا بالذات؟
@@ -63,19 +63,19 @@ A: Und Ihre Schwäche? | ونقطة ضعفك؟
 B: Früher habe ich zu selten Nein gesagt und dann zu viele Aufgaben übernommen. Inzwischen plane ich meinen Tag besser und sage meiner Teamleitung früh Bescheid, wenn es zu viel wird. | في السابق كنت نادرًا ما أقول لا، وكنت آخذ مهام كثيرة. الآن أنظم يومي أفضل وأقول لقائد الفريق مبكرًا إذا زاد العمل.
 A: Gut. Eine Situationsfrage: Was würden Sie tun, wenn ein Kunde Sie am Telefon beleidigt? | جيد. سؤال موقف: ماذا تفعلين إذا شتمكِ عميل على الهاتف؟
 B: Ich würde zuerst ruhig bleiben und nicht persönlich reagieren. Ich würde ihn einmal sachlich bitten, respektvoll zu bleiben. Wenn er weitermacht, würde ich das Gespräch nach den internen Regeln beenden und den Fall dokumentieren. | أولًا أبقى هادئة ولا آخذ الموضوع بشكل شخصي. أطلب منه مرة بموضوعية أن يحترم الكلام. إذا استمر، أنهي المكالمة حسب قواعد الشركة وأوثّق الحالة.
-A: Sehr gut. Bei uns wird im Schichtdienst gearbeitet, auch samstags bis 20 Uhr. Wäre das für Sie in Ordnung? | ممتاز. العمل عندنا بشيفتات، حتى السبت إلى الساعة 8. هل يناسبكِ ذلك؟
-B: Ja, das wäre kein Problem. Ich habe auch im Hotel in Schichten gearbeitet. | نعم، لا مشكلة. عملت بشيفتات في الفندق أيضًا.
+A: Sehr gut. Bei uns wird im Schichtdienst gearbeitet, auch samstags bis 20 Uhr. Wäre das für Sie in Ordnung? | ممتاز. العمل عندنا بنظام الورديات، ويشمل السبت حتى الساعة 8. هل يناسبكِ ذلك؟
+B: Ja, das wäre kein Problem. Ich habe auch im Hotel in Schichten gearbeitet. | نعم، لا مشكلة. عملت بنظام الورديات في الفندق أيضًا.
 A: Und was wäre Ihre Gehaltsvorstellung? | وما الراتب الذي تتوقعينه؟
 B: Ich habe mich über die Gehälter in Leipzig informiert. Für diese Position mit meiner Erfahrung halte ich etwa 2.700 Euro brutto im Monat für angemessen. | بحثت عن الرواتب في لايبزيج. لهذه الوظيفة وبخبرتي أرى أن حوالي 2.700 يورو إجمالي في الشهر مناسب.
-A: Das liegt in unserem Rahmen. Haben Sie noch Fragen an uns? | هذا في حدود ما عندنا. هل عندكِ أسئلة لنا؟
+A: Das liegt in unserem Rahmen. Haben Sie noch Fragen an uns? | هذا ضمن ما لدينا. هل لديكِ أسئلة لنا؟
 B: Ja, zwei. Wie sieht die Einarbeitung in den ersten Wochen konkret aus? Und würden Sie mich bei der Anerkennung und beim Visum unterstützen? | نعم، سؤالان. كيف يكون التدريب في الأسابيع الأولى بالضبط؟ وهل تساعدونني في معادلة الشهادة والتأشيرة؟
 A: Die Einarbeitung dauert vier Wochen mit einem festen Mentor. Beim Visum helfen wir mit allen Unterlagen. Wir melden uns bis Freitag bei Ihnen. | التدريب 4 أسابيع مع مُرشد ثابت. وفي التأشيرة نساعد بكل الأوراق. سنتواصل معكِ حتى الجمعة.
-B: Vielen Dank für das angenehme Gespräch, Frau Wolff. Ich freue mich, von Ihnen zu hören. | شكرًا جدًا على المقابلة اللطيفة يا فراو فولف. مستنية أسمع منكم.
+B: Vielen Dank für das angenehme Gespräch, Frau Wolff. Ich freue mich, von Ihnen zu hören. | شكرًا جزيلًا على المقابلة اللطيفة يا سيدة فولف. أنتظر ردكم.
 
 g: Konjunktiv II: hypothetische Situationen (wenn …, würde …) | الـ Konjunktiv II: المواقف الافتراضية (لو …، كنت …) | Konjunktiv II: hypothetical situations
 gr: أسئلة المواقف في المقابلة تأتي بالـ Konjunktiv II: Was würden Sie tun, wenn …? والرد أيضًا: Ich würde … | Situational questions and answers use Konjunktiv II.
 gr: أغلب الأفعال: würde + Infinitiv. لكن haben/sein/الأفعال المساعدة لها صيغ خاصة: hätte, wäre, könnte, müsste, sollte. | Most verbs: würde + infinitive; special forms for haben, sein, modals.
-gr: في جملة wenn الفعل في الآخر: Wenn ein Kunde mich beleidigen würde, würde ich ruhig bleiben. ممكن تبدأ الجملة الأساسية بالفعل على طول بعد جملة wenn. | In the wenn-clause the verb goes last; the main clause starts with the verb.
+gr: في جملة wenn يأتي الفعل في الآخر: Wenn ein Kunde mich beleidigen würde, würde ich ruhig bleiben. وتبدأ الجملة الأساسية بالفعل مباشرة بعد جملة wenn. | In the wenn-clause the verb goes last; the main clause starts with the verb.
 gt: Verb | Konjunktiv II | Beispiel
 gt: tun / bleiben | würde … tun / würde … bleiben | Ich würde ruhig bleiben.
 gt: haben | hätte | Wenn ich mehr Zeit hätte, …
@@ -91,7 +91,7 @@ gq: Wenn ein Kunde laut ___, würde ich ruhig bleiben. | würde ; werde ; wurde 
 gq: Ich ___ auch nachts arbeiten, wenn es nötig ist. | könnte ; konnte ; kann gehabt | Konjunktiv II von können → könnte.
 gq: Wenn ich die Antwort nicht wüsste, ___ ich bei einem Kollegen nachfragen. | würde ; werde ; wurde | الجملة الأساسية → würde.
 gq: An Ihrer Stelle ___ ich mich gut über das Unternehmen informieren. | würde ; wird ; wurde | نصيحة → würde.
-gq: Wie ___ Sie sich selbst in drei Worten beschreiben? | würden ; wurden ; würde | سؤال إنترفيو مؤدب → würden.
+gq: Wie ___ Sie sich selbst in drei Worten beschreiben? | würden ; wurden ; würde | سؤال مقابلة مهذّب → würden.
 mist: Was würden Sie machen, wenn ein Kunde wäre wütend? | Was würden Sie machen, wenn ein Kunde wütend wäre? | في جملة wenn الفعل في الآخر.
 mist: Meine Schwäche: Ich bin zu perfekt. | Früher habe ich zu selten Nein gesagt. Inzwischen … | ضعف حقيقي + كيف تعمل عليه، وليس „أنا مثالي“.
 mist: Ich will viel Geld verdienen. | Für diese Position halte ich etwa … Euro brutto für angemessen. | تكلّم عن الراتب بموضوعية وبرقم مبني على بحث.
@@ -111,7 +111,7 @@ tr: أكبر نقطة قوة عندي الصبر. | Meine größte Stärke ist G
 tr: إذا شتمني عميل، سأبقى هادئًا. | Wenn ein Kunde mich beleidigen würde, würde ich ruhig bleiben.
 tr: العمل يوم السبت ليس مشكلة. | Samstags zu arbeiten wäre kein Problem.
 tr: كيف تكون فترة التدريب في البداية؟ | Wie sieht die Einarbeitung am Anfang aus?
-tr: شكرًا على المقابلة. مستني أسمع منكم. | Vielen Dank für das Gespräch. Ich freue mich, von Ihnen zu hören.
+tr: شكرًا على المقابلة. أنتظر ردكم. | Vielen Dank für das Gespräch. Ich freue mich, von Ihnen zu hören.
 shadow: 2, 4, 6, 8, 10, 12, 18
 dict: 6, 8, 10, 14, 16
 

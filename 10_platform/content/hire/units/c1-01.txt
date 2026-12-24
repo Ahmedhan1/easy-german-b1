@@ -1,8 +1,8 @@
 @unit c1-01 | C1 | shield | Deeskalation: sehr verärgerte Kunden | تهدئة العملاء المتعصبين جدًا | De-escalation: very angry customers
-goal: Ich kann Deeskalationstechniken gezielt einsetzen: aktiv zuhören, spiegeln, Gefühle benennen, Kontrolle anbieten. | أقدر أستخدم أساليب التهدئة بشكل مقصود: الاستماع الفعّال، عكس الكلام، تسمية المشاعر، إعطاء العميل اختيار.
+goal: Ich kann Deeskalationstechniken gezielt einsetzen: aktiv zuhören, spiegeln, Gefühle benennen, Kontrolle anbieten. | أستطيع أن أستخدم أساليب التهدئة بشكل مقصود: الاستماع الفعّال، عكس الكلام، تسمية المشاعر، إعطاء العميل اختيار.
 goal: Ich kann eine Grenze setzen, wenn ein Kunde beleidigend wird – professionell und ohne Gegenangriff. | أستطيع أن أضع حدودًا عندما يسيء العميل، باحترافية وبدون هجوم مضاد.
 goal: Ich kann Modalpartikeln (ja, doch, mal, eben, wohl) verstehen und bewusst einsetzen, um natürlicher zu klingen. | أستطيع أن أفهم وأستخدم أدوات التلطيف (ja, doch, mal, eben, wohl) حتى يبدو كلامي طبيعيًا أكثر.
-goal: Ich kann eine schwache Agentenantwort analysieren und verbessern. | أقدر أحلل رد موظف ضعيف وأحسّنه.
+goal: Ich kann eine schwache Agentenantwort analysieren und verbessern. | أستطيع أن أحلل رد موظف ضعيف وأحسّنه.
 warm: Woran merken Sie am Telefon, dass ein Kunde gleich explodiert? | كيف تعرف على الهاتف أن العميل على وشك الانفجار؟
 warm: Was machen Sie mit Ihrem eigenen Ärger nach einem schlimmen Anruf? | ماذا تفعل بغضبك أنت بعد مكالمة سيئة؟
 warm: „Ich verstehe Sie total“ – hilft dieser Satz immer? Warum (nicht)? | „أفهمك تمامًا“ – هل تنفع هذه الجملة دائمًا؟ لماذا (لا)؟
@@ -26,7 +26,7 @@ w: spiegeln (hat gespiegelt) | يعكس كلام الطرف التاني | to mi
 w: das Gefühl benennen | يسمّي الإحساس | to name the feeling | „Das klingt, als wären Sie enttäuscht.“
 w: nachvollziehbar | مفهوم / منطقي | understandable | Ihr Ärger ist absolut nachvollziehbar.
 w: sich im Ton vergreifen | يغلط في الكلام | to strike the wrong tone | Der Kunde hat sich im Ton vergriffen.
-w: die Grenze, -n setzen | يحط حدود | to set a boundary | Bei Beleidigungen setze ich eine Grenze.
+w: die Grenze, -n setzen | يضع حدودًا | to set a boundary | Bei Beleidigungen setze ich eine Grenze.
 w: persönlich nehmen | ياخدها على نفسه | to take personally | Nehmen Sie den Ärger nicht persönlich.
 w: der Gegenangriff, -e | هجوم مضاد | counterattack | Ein Gegenangriff macht alles schlimmer.
 w: die Ich-Botschaft, -en | رسالة بصيغة „أنا“ | I-statement | „Ich möchte Ihnen helfen, dafür brauche ich …“
@@ -41,15 +41,15 @@ w: die Nachbereitung | المتابعة بعد المكالمة | follow-up work
 r: Spiegeln | Sie haben jetzt schon dreimal angerufen und niemand hat Ihnen geholfen – das ist wirklich ärgerlich. | اتصلت 3 مرات ولم يساعدك أحد، هذا مزعج فعلًا.
 r: Gefühl | Das klingt, als wären Sie nicht nur verärgert, sondern auch enttäuscht von uns. | واضح أنك لست متضايقًا فقط، بل خاب أملك فينا أيضًا.
 r: Verantwortung | Sie müssen mir die Nummer nicht noch einmal sagen, ich habe den Verlauf hier vor mir. | لا تحتاج أن تقول لي الرقم مرة أخرى، السجل أمامي.
-r: Kontrolle | Ich sehe zwei Wege: … oder … Was ist Ihnen lieber? | شايف طريقين: … أو … تفضّل إيه؟
-r: Zusage | Ich kümmere mich jetzt persönlich darum und rufe Sie bis 15 Uhr verbindlich zurück. | سأتابع الموضوع بنفسي الآن وأكلّمك قبل الساعة 3 بالتأكيد.
+r: Kontrolle | Ich sehe zwei Wege: … oder … Was ist Ihnen lieber? | أرى طريقين: … أو … فماذا تفضّل؟
+r: Zusage | Ich kümmere mich jetzt persönlich darum und rufe Sie bis 15 Uhr verbindlich zurück. | سأتابع الموضوع بنفسي الآن وأتصل بك قبل الساعة 3 بالتأكيد.
 r: Grenze | Ich möchte Ihnen wirklich helfen. Dafür bitte ich Sie aber, auf persönliche Beleidigungen zu verzichten. | أريد أن أساعدك فعلًا. ولهذا أطلب منك أن تبتعد عن الإهانات الشخصية.
 r: Grenze | Wenn das so weitergeht, muss ich das Gespräch leider beenden. Ich möchte das nicht. | إذا استمر الكلام هكذا، سأضطر للأسف إلى إنهاء المكالمة. وأنا لا أريد ذلك.
 r: Partikel | Das ist ja wirklich ärgerlich. Schauen wir mal gemeinsam. | هذا مزعج فعلًا. دعنا ننظر في الأمر معًا.
-r: Abschluss | Danke, dass Sie trotz allem dran geblieben sind. | شكرًا إنك فضلت معايا رغم كل حاجة.
+r: Abschluss | Danke, dass Sie trotz allem dran geblieben sind. | شكرًا على بقائك معي رغم كل ما حدث.
 
 who: A | Youssef Ali, Senior Agent Energieversorger | يوسف علي، موظف خبير في شركة كهربا
-who: B | Herr Krüger, Kunde | هير كروجر، عميل
+who: B | Herr Krüger, Kunde | السيد كروجر، عميل
 sit: Herr Krüger hat eine Nachzahlung von 1.240 Euro bekommen. Er hat schon dreimal angerufen, zweimal wurde ein Rückruf versprochen. Er ist laut und wird persönlich. | وصلت السيد كروجر فاتورة فروقات بـ 1.240 يورو. اتصل 3 مرات من قبل، ووُعد مرتين بأن يكلّمه أحد. صوته عالٍ وبدأ يسيء.
 B: Endlich geht mal jemand ran! Wissen Sie, wie oft ich schon angerufen habe? Ihr seid doch alle unfähig! | أخيرًا رد أحد! هل تعرف كم مرة اتصلت؟ كلكم غير أكفاء!
 A: Guten Tag, Herr Krüger, Youssef Ali. Ich sehe hier, Sie haben jetzt schon dreimal angerufen, und zweimal wurde Ihnen ein Rückruf versprochen, der nie kam. Das ist wirklich ärgerlich. | أهلًا يا سيد كروجر، يوسف علي. أرى هنا أنك اتصلت 3 مرات، ووُعدت مرتين بمكالمة ولم يكلّمك أحد. هذا مزعج فعلًا.
@@ -63,16 +63,16 @@ B: Ihr schätzt einfach? Ihr betrügt doch die Leute! Sie persönlich sind genau
 A: Herr Krüger, ich möchte Ihnen wirklich helfen, und ich bin auf einem guten Weg. Dafür bitte ich Sie aber, auf persönliche Vorwürfe zu verzichten. | سيد كروجر، أريد أن أساعدك فعلًا، وأنا على الطريق الصحيح. ولهذا أطلب منك أن تبتعد عن الاتهامات الشخصية.
 B: … Ja, schon gut. Sie können ja nichts dafür. | … حسنًا. ليس ذنبك أنت.
 A: Danke. Ich sehe jetzt etwas Wichtiges: Die Schätzung basiert auf einem Wert vom Vorbesitzer der Wohnung. Das ist eindeutig ein Fehler bei uns. | شكرًا. أرى الآن شيئًا مهمًا: التقدير مبني على قراءة من الساكن السابق. هذا خطأ واضح عندنا.
-B: Na also! Und was heißt das jetzt für mich? | أرأيت! وماذا يعني هذا بالنسبة لي؟
+B: Na also! Und was heißt das jetzt für mich? | حسنًا! وماذا يعني هذا بالنسبة لي؟
 A: Ich sehe zwei Wege. Entweder Sie lesen heute Ihren Zähler selbst ab und schicken mir ein Foto, dann korrigiere ich die Rechnung sofort. Oder wir schicken diese Woche einen Techniker. Was ist Ihnen lieber? | أرى طريقين. إما أن تقرأ العداد بنفسك اليوم وترسل لي صورة، وأصحّح الفاتورة فورًا. وإما أن نرسل فنيًا هذا الأسبوع. ماذا تفضّل؟
 B: Ich mache das Foto. Mein Enkel hilft mir. | سأصوّره أنا. حفيدي سيساعدني.
-A: Sehr gut. Bis zur Korrektur stoppe ich die Zahlung, es wird also nichts abgebucht. Und ich rufe Sie morgen bis 12 Uhr persönlich an – das ist eine verbindliche Zusage, keine weitere leere Versprechung. | ممتاز. إلى أن تُصحَّح الفاتورة سأوقف الدفع، أي لا يوجد خصم. وسأكلّمك بنفسي غدًا قبل الساعة 12: هذا التزام أكيد، وليس وعدًا فارغًا آخر.
+A: Sehr gut. Bis zur Korrektur stoppe ich die Zahlung, es wird also nichts abgebucht. Und ich rufe Sie morgen bis 12 Uhr persönlich an – das ist eine verbindliche Zusage, keine weitere leere Versprechung. | ممتاز. إلى أن تُصحَّح الفاتورة سأوقف الدفع، أي لا يوجد خصم. وسأتصل بك بنفسي غدًا قبل الساعة 12: هذا التزام أكيد، وليس وعدًا فارغًا آخر.
 B: Hm. Na gut. Wenn das klappt, dann haben Sie meinen Tag gerettet. | همم. حسنًا. إذا نجح هذا، تكون قد أنقذت يومي.
 A: Danke, dass Sie trotz allem dran geblieben sind, Herr Krüger. Und entschuldigen Sie bitte noch einmal den Ärger der letzten Wochen. | شكرًا لأنك بقيت معي رغم كل شيء يا سيد كروجر. ومرة أخرى نأسف للإزعاج في الأسابيع الماضية.
 
 g: Modalpartikeln: ja, doch, mal, eben, halt, wohl | أدوات التلطيف في الكلام: ja, doch, mal, eben, halt, wohl | Modal particles
 gr: هذه الكلمات الصغيرة ليس لها ترجمة مباشرة، لكنها تغيّر نبرة الجملة. الألمان يستخدمونها كثيرًا، وبدونها يبدو كلامك رسميًا وجامدًا. | These small words carry tone, not content. Without them you sound stiff.
-gr: ja = شيء معروف/تأكيد (Das ist ja ärgerlich). doch = اعتراض أو تذكير (Das ist doch eine Frechheit!). mal = بيليّن الطلب (Schauen wir mal). eben/halt = هذا هو الوضع (Das ist eben so). wohl = غالبًا (Das war wohl ein Fehler). | Rough meanings: ja (known fact), doch (protest), mal (softener), eben/halt (that's how it is), wohl (probably).
+gr: ja = أمر معروف/تأكيد (Das ist ja ärgerlich). doch = اعتراض أو تذكير (Das ist doch eine Frechheit!). mal = يلطّف الطلب (Schauen wir mal). eben/halt = هذا هو الوضع (Das ist eben so). wohl = غالبًا (Das war wohl ein Fehler). | Rough meanings: ja (known fact), doch (protest), mal (softener), eben/halt (that's how it is), wohl (probably).
 gr: تنبيه: مع العميل الغاضب لا تستخدم „Das ist halt so“ لأنها تبدو لامبالاة. استخدم ja و mal للتلطيف، و wohl عندما لا تكون متأكدًا. | Avoid eben/halt with angry customers – it sounds indifferent.
 gt: Partikel | Wirkung | Beispiel im Service
 gt: ja | Zustimmung, Bekanntes | Das ist ja wirklich ärgerlich.
@@ -87,7 +87,7 @@ gq: Agent: „Das ist ___ wirklich ärgerlich.“ (Zustimmung) | ja ; denn ; mal
 gq: Agent: „Schauen wir ___ zusammen in Ihr Konto.“ | mal ; denn ; wohl | تليين → mal.
 gq: Agent: „Da ist ___ ein Fehler passiert.“ (Vermutung) | wohl ; ja ; mal | تخمين → wohl.
 gq: Negativ bei wütenden Kunden: „Das ist ___ so.“ | halt ; ja ärgerlich ; mal | halt = لامبالاة: لا تقلها للعميل الغاضب.
-gq: „Sagen Sie ___ Ihre Postleitzahl.“ (freundliche Bitte) | mal ; doch nicht ; halt | mal بيليّن الأمر.
+gq: „Sagen Sie ___ Ihre Postleitzahl.“ (freundliche Bitte) | mal ; doch nicht ; halt | mal يلطّف صيغة الأمر.
 gq: Statt „Ich verstehe Sie total“ klingt es echter, das ___ zu benennen. | Gefühl ; Problem nicht ; Datum | تسمية الإحساس.
 gq: Bei Beleidigungen: „Ich möchte Ihnen helfen. Dafür bitte ich Sie, auf persönliche Vorwürfe zu ___.“ | verzichten ; verzichtet ; verzicht | um … zu / bitten … zu + Infinitiv.
 mist: Das ist halt so, da kann ich nichts machen. | Ich verstehe, dass das ärgerlich ist. Was ich tun kann, ist … | ركّز على ما تستطيع أن تفعله.
@@ -98,16 +98,16 @@ q: Warum ist Herr Krüger so wütend? | 1.240 € Nachzahlung und zwei nicht ein
 q: Was macht Youssef, als der Kunde die Nummer nicht noch einmal sagen will? | Er nutzt den Verlauf, der Kunde muss nichts wiederholen. ; Er besteht auf der Nummer. ; Er legt auf. | السجل قدامه.
 q: Wie reagiert Youssef auf „Betrüger“? | Er setzt eine Grenze, ohne anzugreifen. ; Er schreit zurück. ; Er ignoriert es. | حدود بدون هجوم.
 q: Was war die Ursache der Nachzahlung? | eine Schätzung auf Basis des Vorbesitzers ; hoher Verbrauch ; ein neuer Tarif | قراية الساكن القديم.
-q: Was bietet Youssef an? | zwei Wege: Foto vom Zähler oder Techniker ; Rabatt von 50 % ; nichts | يدي العميل اختيار.
+q: Was bietet Youssef an? | zwei Wege: Foto vom Zähler oder Techniker ; Rabatt von 50 % ; nichts | يعطي العميل خيارًا.
 rf: Youssef verspricht vage, „sich zu kümmern“. | f | التزام محدد: غدًا قبل 12.
 rf: Bis zur Korrektur wird nichts abgebucht. | r | الدفع موقوف.
-rf: Der Kunde muss seine Kundennummer zum vierten Mal nennen. | f | لأ، السجل موجود.
+rf: Der Kunde muss seine Kundennummer zum vierten Mal nennen. | f | لا، السجل موجود.
 
 tr: أرى أنك اتصلت 3 مرات ولم يساعدك أحد، هذا مزعج فعلًا. | Ich sehe, Sie haben dreimal angerufen und niemand hat Ihnen geholfen – das ist wirklich ärgerlich.
 tr: واضح أنك قلق جدًا بسبب المال. | Das klingt, als wären Sie wirklich in Sorge wegen des Geldes.
 tr: لا تحتاج أن تقول لي الرقم مرة أخرى. | Sie müssen mir die Nummer nicht noch einmal sagen.
 tr: أريد أن أساعدك، لكني أطلب منك أن تبتعد عن الاتهامات الشخصية. | Ich möchte Ihnen helfen, aber ich bitte Sie, auf persönliche Vorwürfe zu verzichten.
-tr: شايف طريقين. تفضّل إيه؟ | Ich sehe zwei Wege. Was ist Ihnen lieber?
+tr: أرى طريقين. ماذا تفضّل؟ | Ich sehe zwei Wege. Was ist Ihnen lieber?
 tr: هذا التزام أكيد، وليس وعدًا فارغًا. | Das ist eine verbindliche Zusage, keine leere Versprechung.
 tr: دعنا ننظر في الأمر معًا. | Schauen wir mal gemeinsam.
 shadow: 2, 4, 6, 10, 14, 16, 18

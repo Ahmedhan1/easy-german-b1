@@ -4,7 +4,7 @@
 @text a1-familie
 lv A1
 title Meine Familie
-ar عيلتي
+ar عائلتي
 en My family
 img gen/a1-familie.webp
 min 4
@@ -22,15 +22,15 @@ Ich bin nicht verheiratet, aber ich habe eine Freundin. Sie heißt Anna und komm
 ---
 Q mc | Wo wohnt Karim jetzt? | in Alexandria ; *in Köln ; in Kairo | «Jetzt wohne ich in Köln». | «Jetzt wohne ich in Köln».
 Q mc | Was ist Karims Mutter von Beruf? | Lehrerin ; *Ärztin ; Studentin | «Sie ist Ärztin». | «Sie ist Ärztin».
-Q rf | Nour hat drei Kinder. | f | عندها طفلين: ولد وبنت. | She has two children: a son and a daughter.
+Q rf | Nour hat drei Kinder. | f | عندها طفلان: ولد وبنت. | She has two children: a son and a daughter.
 Q rf | Adam geht noch zur Schule. | r | «Adam ist 16 und geht noch zur Schule». | «Adam ist 16 und geht noch zur Schule».
 Q mc | Wann telefoniert Karim mit seiner Familie? | am Samstag ; *am Sonntag ; jeden Tag | «Am Sonntag telefoniere ich immer mit meiner Familie». | «Am Sonntag telefoniere ich immer …».
 Q rf | Karim ist verheiratet. | f | «Ich bin nicht verheiratet, aber ich habe eine Freundin». | «Ich bin nicht verheiratet …».
 Q order | Karim stellt sich vor. ; Er erzählt von seinen Eltern. ; Er erzählt von seiner Schwester. ; Er spricht über seine Brüder. | يبدأ النص بكريم، ثم الأب والأم، ثم الأخت، ثم الإخوة. | The text goes: Karim, his parents, his sister, then his brothers.
 V Familie ; Bruder ; Schwester ; Vater ; Mutter ; Eltern ; verheiratet ; Sohn ; Tochter ; Onkel ; vermissen
 E Ich komme aus Ägypten. | أنا من مصر. | I'm from Egypt.
-E Er ist Lehrer von Beruf. | هو شغال مدرّس. | He is a teacher by profession.
-E Ich vermisse meine Familie. | عيلتي وحشاني. | I miss my family.
+E Er ist Lehrer von Beruf. | هو يعمل مدرّسًا. | He is a teacher by profession.
+E Ich vermisse meine Familie. | أشتاق إلى عائلتي. | I miss my family.
 
 @text a1-kochen
 lv A1
@@ -57,14 +57,14 @@ Q rf | Sara schneidet die Zwiebel. | r | «Sara schneidet die Zwiebel und die Pa
 Q mc | Was essen sie zum Nachtisch? | Obst ; Kuchen ; *Schokolade | «Und zum Nachtisch? Natürlich Schokolade!» | «Natürlich Schokolade!»
 Q order | Sara schaut in den Kühlschrank. ; Sie schreiben eine Einkaufsliste. ; Sie gehen in den Supermarkt. ; Sie kochen Nudeln mit Tomatensoße. | الترتيب: الثلاجة، ثم قائمة المشتريات، ثم السوبر ماركت، ثم الطبخ. | Fridge, shopping list, supermarket, cooking.
 V Hunger ; kochen ; Kühlschrank ; Ei ; Einkaufsliste ; Supermarkt ; Flasche ; bezahlen ; schmecken ; Nachtisch ; gesund
-E Ich habe Hunger. | أنا جعان. | I'm hungry.
+E Ich habe Hunger. | أنا جائع. | I'm hungry.
 E Das schmeckt sehr gut. | طعمه لذيذ جدًا. | That tastes very good.
-E zum Nachtisch | كحلو بعد الأكل | for dessert
+E zum Nachtisch | للتحلية بعد الأكل | for dessert
 
 @text a1-bus
 lv A1
 title Mit Bus und U-Bahn
-ar بالأتوبيس والمترو
+ar بالحافلة والمترو
 en By bus and underground
 img read/a1-bus.webp
 min 4
@@ -80,20 +80,20 @@ Aber wo ist die Schule? Mariam fragt eine Frau: „Entschuldigung, wo ist die Sp
 ---
 Q mc | Wo wohnt Mariam? | am Marienplatz ; *in Pasing ; in der Stadtmitte | «Mariam wohnt aber in Pasing». | «Mariam wohnt aber in Pasing».
 Q mc | Wann kommt der Bus? | um 8:55 Uhr ; *um 8:10 Uhr ; um 7:10 Uhr | «Der Bus kommt um 8:10 Uhr». | «Der Bus kommt um 8:10 Uhr».
-Q rf | Mariam kauft das Ticket im Bus. | f | اشترت التذكرة من المكنة في المحطة (am Automaten). | She buys it at the ticket machine at the station.
+Q rf | Mariam kauft das Ticket im Bus. | f | اشترت التذكرة من الماكينة في المحطة (am Automaten). | She buys it at the ticket machine at the station.
 Q rf | In der S-Bahn sind viele Leute. | r | «Die Bahn ist sehr voll». | «Die Bahn ist sehr voll».
 Q mc | Wo ist die Schule? | neben dem Bahnhof ; *neben der Apotheke ; neben dem Supermarkt | «Die Schule ist neben der Apotheke». | «… neben der Apotheke».
 Q mc | Was kauft Mariam morgen? | ein Fahrrad ; *eine Monatskarte ; ein Auto | «Morgen kauft sie eine Monatskarte». | «Morgen kauft sie eine Monatskarte».
-Q order | Mariam fährt mit dem Bus zum Bahnhof. ; Sie kauft ein Ticket. ; Sie fährt mit der S-Bahn. ; Sie fragt eine Frau nach dem Weg. | أولًا الباص، ثم التذكرة، ثم القطار، ثم سألت سيدة عن الطريق. | Bus, ticket, S-Bahn, asking the way.
+Q order | Mariam fährt mit dem Bus zum Bahnhof. ; Sie kauft ein Ticket. ; Sie fährt mit der S-Bahn. ; Sie fragt eine Frau nach dem Weg. | أولًا الحافلة، ثم التذكرة، ثم القطار، ثم سألت سيدة عن الطريق. | Bus, ticket, S-Bahn, asking the way.
 V Haltestelle ; Bahnhof ; Ticket ; Automat ; fahren ; voll ; Platz ; geradeaus ; links ; neben ; Monatskarte
 E Entschuldigung, wo ist …? | من فضلك، أين …؟ | Excuse me, where is …?
-E Gehen Sie geradeaus und dann links. | امشِ على طول ثم يسارًا. | Go straight on and then left.
+E Gehen Sie geradeaus und dann links. | امشِ إلى الأمام مباشرة ثم يسارًا. | Go straight on and then left.
 E Das dauert sieben Minuten. | يستغرق ذلك سبع دقائق. | That takes seven minutes.
 
 @text a1-kurs
 lv A1
 title Mein Deutschkurs
-ar كورس الألماني الخاص بي
+ar دورة اللغة الألمانية
 en My German course
 img read/a1-kurs.webp
 min 4
@@ -109,20 +109,20 @@ In der Pause trinken wir Kaffee und sprechen über das Wochenende. Meine Freundi
 ---
 Q mc | Seit wann lebt Daniel in Leipzig? | seit zwei Jahren ; *seit zwei Monaten ; seit zwei Wochen | «Seit zwei Monaten lebe ich in Leipzig». | «Seit zwei Monaten …».
 Q mc | Wie viele Leute sind in der Klasse? | vier ; *vierzehn ; vierzig | «In meiner Klasse sind vierzehn Leute». | «… vierzehn Leute».
-Q rf | Im Kurs sprechen alle Englisch. | f | يتكلمون الألمانية، فهي لغة الكورس. | They speak German, the course language.
+Q rf | Im Kurs sprechen alle Englisch. | f | يتكلمون الألمانية، فهي لغة الدورة. | They speak German, the course language.
 Q rf | Frau Becker erklärt alles gut. | r | «Sie ist sehr nett und erklärt alles gut». | «… erklärt alles gut».
 Q mc | Was ist für Daniel manchmal schwer? | das Lesen ; *die Artikel ; die Pause | «… zum Beispiel die Artikel der, die und das». | «… die Artikel der, die und das».
 Q mc | Wann ist die Prüfung? | im Mai ; *im Juni ; im Juli | «Im Juni machen wir die Prüfung A1». | «Im Juni …».
-Q order | Daniel erzählt, wann der Kurs ist. ; Er beschreibt die Leute in der Klasse. ; Er erzählt, wie er lernt. ; Er spricht über die Prüfung. | أولًا مواعيد الكورس، ثم الناس، ثم كيف يذاكر، وأخيرًا الامتحان. | Course times, classmates, how he learns, the exam.
+Q order | Daniel erzählt, wann der Kurs ist. ; Er beschreibt die Leute in der Klasse. ; Er erzählt, wie er lernt. ; Er spricht über die Prüfung. | أولًا مواعيد الدورة، ثم الزملاء، ثم طريقة مذاكرته، وأخيرًا الامتحان. | Course times, classmates, how he learns, the exam.
 V Kurs ; Klasse ; Land ; Sprache ; erklären ; Grammatik ; schwer ; lernen ; Pause ; Prüfung ; helfen
-E zu zweit sprechen | نتكلم اثنين اثنين | to talk in pairs
+E zu zweit sprechen | نتكلم في مجموعات ثنائية | to talk in pairs
 E Ich habe ein bisschen Angst. | أنا خائف قليلًا. | I'm a bit scared.
-E Ich kann das schaffen! | أقدر أعملها! | I can do it!
+E Ich kann das schaffen! | أستطيع أن أفعلها! | I can do it!
 
 @text a1-arzt
 lv A1
 title Beim Arzt
-ar عند الدكتور
+ar عند الطبيب
 en At the doctor's
 img read/a1-arzt.webp
 min 4
@@ -145,13 +145,13 @@ Q rf | Er bekommt eine Krankmeldung für seine Firma. | r | «… und eine Krank
 Q order | Herr Haddad ruft in der Praxis an. ; Er wartet im Wartezimmer. ; Die Ärztin untersucht ihn. ; Er geht zur Apotheke. | الهاتف، ثم الانتظار، ثم الكشف، ثم الصيدلية. | Call, waiting room, examination, pharmacy.
 V krank ; Kopfschmerzen ; Fieber ; Hals ; Praxis ; Versichertenkarte ; Wartezimmer ; untersuchen ; Grippe ; Tablette ; Rezept ; Krankmeldung
 E Was fehlt Ihnen? | ما بك؟ / بماذا تشعر؟ | What's wrong with you?
-E Mein Hals tut weh. | زوري واجعني. | My throat hurts.
+E Mein Hals tut weh. | حلقي يؤلمني. | My throat hurts.
 E dreimal am Tag nach dem Essen | ثلاث مرات في اليوم بعد الأكل | three times a day after meals
 
 @text a1-handy
 lv A1
 title Mein Handy
-ar موبايلي
+ar هاتفي المحمول
 en My mobile phone
 img gen/a1-handy.webp
 min 3
@@ -174,13 +174,13 @@ Q mc | Was macht Lukas am Samstag? | Er kauft ein neues Handy. ; *Er macht das H
 Q order | Der Wecker klingelt. ; Lukas hört im Bus Musik. ; Am Abend ist der Akku leer. ; Am Samstag spielt er Fußball. | المنبّه صباحًا، ثم الباص، ثم البطارية مساءً، ثم يوم السبت. | Alarm, bus, empty battery, Saturday.
 V Handy ; Nachricht ; Wecker ; telefonieren ; bezahlen ; Fahrkarte ; praktisch ; Akku ; leer ; ruhig
 E Das ist praktisch. | هذا عملي. | That's handy.
-E Der Akku ist leer. | البطارية فاضية. | The battery is dead.
+E Der Akku ist leer. | البطارية فارغة. | The battery is dead.
 E Das ist zu viel! | هذا كثير جدًا! | That's too much!
 
 @text a1-wetter
 lv A1
 title Das Wetter in Deutschland
-ar الجو في ألمانيا
+ar الطقس في ألمانيا
 en The weather in Germany
 img gen/a1-wetter.webp
 min 4
@@ -200,9 +200,9 @@ Q mc | Was hat Omar immer in der Tasche? | eine Mütze ; *einen Regenschirm ; ei
 Q mc | Welche Jahreszeit mag Omar am liebsten? | den Winter ; den Frühling ; *den Sommer | «Der Sommer ist Omars Lieblingsjahreszeit». | «Der Sommer ist Omars Lieblingsjahreszeit».
 Q rf | Im Sommer ist es am Abend früh dunkel. | f | في الصيف يبقى الضوء حتى الساعة العاشرة. | It stays light until ten.
 Q mc | Wie ist das Wetter im Herbst? | heiß und sonnig ; *windig und kühl ; kalt mit Schnee | «Es ist windig und kühl». | «Es ist windig und kühl».
-Q order | Omar erzählt vom Winter. ; Er erzählt vom Frühling. ; Er erzählt vom Sommer. ; Er erzählt vom Herbst. | الفصول بالترتيب في النص: الشتا، الربيع، الصيف، الخريف. | Winter, spring, summer, autumn.
+Q order | Omar erzählt vom Winter. ; Er erzählt vom Frühling. ; Er erzählt vom Sommer. ; Er erzählt vom Herbst. | الفصول بالترتيب في النص: الشتاء، الربيع، الصيف، الخريف. | Winter, spring, summer, autumn.
 V Wetter ; warm ; kalt ; dunkel ; schneien ; Jacke ; Frühling ; regnen ; Regenschirm ; Sommer ; Herbst ; windig
-E Es gibt kein schlechtes Wetter, nur falsche Kleidung. | لا يوجد جو سيئ، بل ملابس غير مناسبة. | There's no bad weather, only the wrong clothes.
+E Es gibt kein schlechtes Wetter, nur falsche Kleidung. | لا يوجد طقس سيئ، بل ملابس غير مناسبة. | There's no bad weather, only the wrong clothes.
 E Es ist null Grad. | الحرارة صفر. | It's zero degrees.
 E meine Lieblingsjahreszeit | فصلي المفضّل | my favourite season
 
@@ -229,13 +229,13 @@ Q mc | Wann ist Silvester? | am 24. Dezember ; *am 31. Dezember ; am 1. Januar |
 Q mc | Was suchen die Kinder an Ostern? | Geschenke ; *bunte Eier ; Kekse | «Die Kinder suchen bunte Eier im Garten». | «… bunte Eier …».
 Q rf | Sankt Martin ist im November. | r | «Das Fest ist am 11. November.» | «… am 11. November.»
 Q mc | Was trinkt man auf dem Weihnachtsmarkt? | Limonade ; *heißen Kakao oder Kinderpunsch ; Eistee | «Dort trinkt man heißen Kakao oder Kinderpunsch». | «… heißen Kakao oder Kinderpunsch».
-Q rf | Heiligabend ist am 25. Dezember. | f | Heiligabend يوم ٢٤ ديسمبر. | It is on 24 December.
+Q rf | Heiligabend ist am 25. Dezember. | f | Heiligabend يوم 24 ديسمبر. | It is on 24 December.
 Q mc | Was bekommen Yasmins Nachbarn? | Geld ; Blumen ; *Kekse | «Meine deutschen Nachbarn bekommen auch Kekse von uns». | «… Kekse von uns».
-Q order | Silvester ; Ostern ; Sankt Martin ; Weihnachten | النص ماشي مع السنة: رأس السنة، شم النسيم/عيد الفصح، سانت مارتن في نوفمبر، الكريسماس. | The text follows the year.
+Q order | Silvester ; Ostern ; Sankt Martin ; Weihnachten | النص يسير مع ترتيب السنة: رأس السنة، ثم عيد الفصح، ثم عيد القديس مارتن في نوفمبر، ثم عيد الميلاد. | The text follows the year.
 V Fest ; feiern ; Feuerwerk ; Ostern ; Weihnachtsmarkt ; schenken ; Verwandte ; Nachbar ; Süßigkeit
 E Frohes neues Jahr! | سنة جديدة سعيدة! | Happy New Year!
 E Schönes Fest! | كل عام وأنت بخير! | Happy holiday!
-E Frohe Weihnachten! | كريسماس سعيد! | Merry Christmas!
+E Frohe Weihnachten! | عيد ميلاد مجيد! | Merry Christmas!
 
 @text a1-neu
 lv A1
@@ -265,7 +265,7 @@ Q mc | Was möchte Fatma später arbeiten? | als Ärztin ; *als Erzieherin ; als
 Q order | Sie haben eine Wohnung gesucht. ; Sie sind zum Bürgeramt gegangen. ; Fatma hat die Stadt angesehen. ; Jetzt sucht sie einen Deutschkurs. | الشقة، ثم البلدية، ثم تجوّلت في المدينة، والآن تبحث عن كورس. | Flat, registration office, sightseeing, now a course.
 V Anfang ; Wohnung ; Zimmer ; Bürgeramt ; anmelden ; Konto ; Termin ; Fahrrad ; international ; Nachbarin
 E Am Anfang war alles neu. | في البداية كان كل شيء جديدًا. | At first everything was new.
-E Ein Konto eröffnen | يفتح حساب في البنك | to open a bank account
+E Ein Konto eröffnen | يفتح حسابًا في البنك | to open a bank account
 E Klingeln Sie einfach! | اضغطي الجرس فقط! | Just ring the bell!
 
 @text a1-beruf
@@ -295,9 +295,9 @@ Q mc | Was möchte Ali später haben? | ein Auto ; *eine eigene Firma ; ein Haus
 Q mc | Wer arbeitet manchmal in der Nacht? | Mustafa ; *Elena ; Julia | Elena قالت: «Manchmal arbeite ich in der Nacht». | Elena: «Manchmal arbeite ich in der Nacht».
 Q order | Elena ; Mustafa ; Julia ; Ali | الأشخاص بالترتيب: إلينا، مصطفى، يوليا، علي. | Elena, Mustafa, Julia, Ali.
 V Beruf ; Krankenhaus ; anstrengend ; Koch ; anfangen ; frei ; Firma ; verdienen ; Ausbildung ; Berufsschule
-E Was sind Sie von Beruf? | ماذا تعمل حضرتك؟ | What do you do for a living?
-E Ich arbeite als Koch. | أنا شغال طبّاخ. | I work as a cook.
-E Ich mache eine Ausbildung zum … | أنا بعمل تدريب مهني كـ … | I'm training to be a …
+E Was sind Sie von Beruf? | ما مهنتك؟ | What do you do for a living?
+E Ich arbeite als Koch. | أنا أعمل طبّاخًا. | I work as a cook.
+E Ich mache eine Ausbildung zum … | أنا أتدرّب تدريبًا مهنيًا لأصبح … | I'm training to be a …
 
 @text a1-nachricht
 lv A1
@@ -334,6 +334,6 @@ Q rf | Tom kommt mit seiner Schwester. | r | سأل: «Kann meine Schwester Lisa
 Q mc | Warum kommt Tom später? | Er hat keinen Bus. ; *Er arbeitet bis sieben Uhr. ; Er kauft ein Geschenk. | «Am Samstag arbeite ich bis sieben Uhr». | «… arbeite ich bis sieben Uhr».
 Q order | Hana lädt Tom ein. ; Sie sagt, was sie kocht. ; Sie bittet um eine Antwort. ; Tom antwortet. | الدعوة، الأكل، طلب الرد، ثم رد توم. | Invitation, food, asking for an answer, Tom's reply.
 V Geburtstag ; feiern ; einladen ; Party ; Getränk ; mitbringen ; Einladung ; später
-E Ich lade dich herzlich ein. | بعزمك من قلبي. | I warmly invite you.
-E Sag mir bitte Bescheid. | قولّي لو سمحت (بلّغني). | Please let me know.
-E Ich freue mich! | أنا مبسوط / مستنّيك! | I'm looking forward to it!
+E Ich lade dich herzlich ein. | أدعوك من كل قلبي. | I warmly invite you.
+E Sag mir bitte Bescheid. | أخبرني من فضلك. | Please let me know.
+E Ich freue mich! | أنا سعيد وأنتظر ذلك! | I'm looking forward to it!

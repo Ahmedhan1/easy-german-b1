@@ -1,7 +1,7 @@
 @unit b1-01 | B1 | headset | Willkommen im Kundenservice | أهلًا بك في خدمة العملاء | Welcome to customer service
 goal: Ich kann erklären, was eine Agentin oder ein Agent im Kundenservice macht. | أستطيع أن أشرح ماذا يفعل الـ Agent في خدمة العملاء.
 goal: Ich kann mich am Telefon kurz und klar vorstellen (Ausbildung, Erfahrung, Deutsch). | أستطيع أن أعرّف نفسي على الهاتف باختصار ووضوح (دراستي، خبرتي، مستواي في الألمانية).
-goal: Ich kann über meine Erfahrungen im Perfekt sprechen. | أقدر أتكلم عن خبراتي بالـ Perfekt.
+goal: Ich kann über meine Erfahrungen im Perfekt sprechen. | أستطيع أن أتكلم عن خبراتي بالـ Perfekt.
 goal: Ich kenne die wichtigsten Wörter aus dem Callcenter-Alltag. | أعرف أهم كلمات العمل اليومي في مركز الاتصال.
 warm: Haben Sie schon einmal bei einer Hotline angerufen? Was war gut, was war schlecht? | هل اتصلت من قبل بخط خدمة عملاء؟ ما الذي كان جيدًا وما الذي كان سيئًا؟
 warm: Was muss eine gute Agentin oder ein guter Agent können? Nennen Sie drei Dinge. | ماذا يجب أن يعرف الـ Agent الجيد؟ اذكر 3 أشياء.
@@ -12,10 +12,10 @@ vpre: Sehen Sie die ersten fünf Minuten. Notieren Sie: Wie lange dauert die Sch
 vq: Wie lange dauert das Training normalerweise? | drei Wochen ; eine Woche ; drei Tage | التدريب العادي 3 أسابيع، لكن Clair أخدت نسخة مختصرة أسبوع واحد.
 vq: Wie viel Prozent braucht man im Test, um telefonieren zu dürfen? | 80 Prozent ; 84 Prozent ; 50 Prozent | المطلوب 80%؛ حصلت Clair على 84%.
 vq: Welches Wort ist im Callcenter „tabu“? | Warteschleife ; Beschwerde ; Kundennummer | كلمة Warteschleife (الانتظار على الخط) حساسة، والعميل يكرهها.
-vq: Was möchte der erste Kunde? | seine SIM-Karte sperren lassen ; einen neuen Vertrag ; eine Rechnung bezahlen | العميل عايز يقفل الشريحة لأنه ضيّعها.
+vq: Was möchte der erste Kunde? | seine SIM-Karte sperren lassen ; einen neuen Vertrag ; eine Rechnung bezahlen | العميل يريد إيقاف الشريحة لأنه أضاعها.
 vq: Was ist bei einem Reklamationsgespräch laut Clair wichtig? | Verständnis zeigen ; schnell auflegen ; den Chef holen | قالت: المهم أظهر تفهّم لمشاعر العميل.
 more: hgTRd7tf8jg | Galileo | 10 Fragen an eine Call Center Agentin | فيديو آخر من نفس البرنامج: موظفة مركز الاتصال تجيب عن 10 أسئلة عن عملها.
-listen: DW – Langsam gesprochene Nachrichten | https://learngerman.dw.com/de/langsam-gesprochene-nachrichten/s-60040332 | اسمع نشرة واحدة الأسبوع ده واكتب 5 كلمات جديدة.
+listen: DW – Langsam gesprochene Nachrichten | https://learngerman.dw.com/de/langsam-gesprochene-nachrichten/s-60040332 | استمع إلى نشرة واحدة هذا الأسبوع واكتب 5 كلمات جديدة.
 
 w: der Kundenservice | خدمة العملاء | customer service | Ich arbeite seit zwei Jahren im Kundenservice.
 w: das Callcenter, - | مركز الاتصال | call center | Das Callcenter hat 300 Arbeitsplätze.
@@ -25,7 +25,7 @@ w: anrufen (hat angerufen) | يتصل | to call | Ein Kunde hat gestern dreimal 
 w: das Anliegen, - | الطلب / سبب الاتصال | concern, request | Was ist Ihr Anliegen?
 w: die Hotline, -s | الخط الساخن | hotline | Die Hotline ist rund um die Uhr erreichbar.
 w: die Schulung, -en | التدريب | training | Die Schulung dauert drei Wochen.
-w: die Schicht, -en | الشيفت | shift | Ich arbeite in der Spätschicht.
+w: die Schicht, -en | الوردية | shift | Ich arbeite in der Spätschicht.
 w: das Headset, -s | الهيدسيت | headset | Bitte setzen Sie Ihr Headset auf.
 w: die Warteschleife, -n | الانتظار على الخط | hold queue | Niemand wartet gern in der Warteschleife.
 w: die Beschwerde, -n | الشكوى | complaint | Heute hatte ich viele Beschwerden.
@@ -34,39 +34,39 @@ w: der Teamleiter, - / die Teamleiterin, -nen | التيم ليدر | team leade
 w: die Erfahrung, -en | الخبرة | experience | Haben Sie Erfahrung im Verkauf?
 w: geduldig | صبور | patient | Am Telefon muss man geduldig sein.
 w: freundlich | لطيف / ودود | friendly | Bleiben Sie immer freundlich.
-w: das Gehalt, Gehälter | المرتب | salary | Das Gehalt hängt vom Sprachniveau ab.
+w: das Gehalt, Gehälter | الراتب | salary | Das Gehalt hängt vom Sprachniveau ab.
 w: der Lebenslauf, -läufe | السي في | CV | Schicken Sie uns bitte Ihren Lebenslauf.
 w: die Bewerbung, -en | التقديم على وظيفة | application | Danke für Ihre Bewerbung.
 w: sich bewerben (hat sich beworben) | يقدّم على وظيفة | to apply | Ich habe mich bei drei Firmen beworben.
-w: das Vorstellungsgespräch, -e | الإنترفيو | job interview | Das Vorstellungsgespräch ist am Montag.
+w: das Vorstellungsgespräch, -e | مقابلة العمل | job interview | Das Vorstellungsgespräch ist am Montag.
 
 r: Sich vorstellen | Mein Name ist … Ich komme aus … und wohne in … | اسمي … أنا من … وساكن في …
 r: Sich vorstellen | Ich habe … studiert / eine Ausbildung als … gemacht. | درست … / عملت تدريب مهني كـ …
-r: Erfahrung | Ich habe zwei Jahre als … gearbeitet. | اشتغلت سنتين كـ …
+r: Erfahrung | Ich habe zwei Jahre als … gearbeitet. | عملت سنتين بوظيفة …
 r: Erfahrung | Ich habe noch keine Erfahrung im Callcenter, aber ich lerne schnell. | ليس عندي خبرة بعد في مركز الاتصال، لكني أتعلّم بسرعة.
-r: Deutsch | Ich lerne seit … Deutsch und habe das Niveau B1. | بتعلّم ألماني من … ومستوايا B1.
-r: Stärken | Ich bin geduldig und bleibe auch unter Stress ruhig. | أنا صبور وبفضل هادي حتى تحت الضغط.
-r: Nachfragen | Entschuldigung, können Sie das bitte wiederholen? | لو سمحت، ممكن تعيد الكلام ده؟
-r: Nachfragen | Habe ich Sie richtig verstanden: …? | فهمتك صح: …؟
-r: Abschluss | Vielen Dank für Ihren Anruf. Ich freue mich auf das Gespräch. | شكرًا على المكالمة. مستني المقابلة.
+r: Deutsch | Ich lerne seit … Deutsch und habe das Niveau B1. | أتعلّم الألمانية منذ … ومستواي B1.
+r: Stärken | Ich bin geduldig und bleibe auch unter Stress ruhig. | أنا صبور وأبقى هادئًا حتى تحت الضغط.
+r: Nachfragen | Entschuldigung, können Sie das bitte wiederholen? | من فضلك، هل يمكنك أن تعيد ما قلت؟
+r: Nachfragen | Habe ich Sie richtig verstanden: …? | هل فهمتك بشكل صحيح: …؟
+r: Abschluss | Vielen Dank für Ihren Anruf. Ich freue mich auf das Gespräch. | شكرًا على المكالمة. أنتظر المقابلة.
 
-who: A | Frau Krüger, Recruiterin bei ServiceOne Kairo | فراو كروجر، الريكروتر في ServiceOne القاهرة
+who: A | Frau Krüger, Recruiterin bei ServiceOne Kairo | السيدة كروجر، مسؤولة التوظيف في ServiceOne القاهرة
 who: B | Yasmin Adel, Bewerberin | ياسمين عادل، متقدمة للوظيفة
 sit: Eine Recruiterin ruft eine Bewerberin an. Es ist ein kurzes Telefoninterview (Screening). | مسؤولة توظيف تتصل بمتقدمة للوظيفة. هذه مقابلة قصيرة على الهاتف (Screening).
 A: Guten Tag, hier spricht Sabine Krüger von ServiceOne. Spreche ich mit Frau Adel? | أهلًا، معكِ سابينه كروجر من ServiceOne. هل أتكلم مع السيدة عادل؟
-B: Ja, guten Tag, Frau Krüger. Hier ist Yasmin Adel. | أيوه، أهلًا يا فراو كروجر. أنا ياسمين عادل.
-A: Sie haben sich bei uns als Kundenberaterin beworben. Haben Sie gerade zehn Minuten Zeit? | قدّمتِ عندنا كموظفة خدمة عملاء. هل عندكِ عشر دقائق الآن؟
+B: Ja, guten Tag, Frau Krüger. Hier ist Yasmin Adel. | نعم، أهلًا يا سيدة كروجر. أنا ياسمين عادل.
+A: Sie haben sich bei uns als Kundenberaterin beworben. Haben Sie gerade zehn Minuten Zeit? | تقدّمتِ لدينا لوظيفة خدمة العملاء. هل لديكِ عشر دقائق الآن؟
 B: Ja, natürlich. Ich habe Zeit. | نعم طبعًا، عندي وقت.
 A: Schön. Erzählen Sie bitte kurz etwas über sich. | رائع. احكي لي باختصار عن نفسكِ.
-B: Ich bin 24 Jahre alt und komme aus Alexandria. Ich habe Tourismus studiert und lerne seit zwei Jahren Deutsch. | عندي 24 سنة ومن إسكندرية. درست سياحة وبتعلّم ألماني من سنتين.
+B: Ich bin 24 Jahre alt und komme aus Alexandria. Ich habe Tourismus studiert und lerne seit zwei Jahren Deutsch. | عمري 24 سنة وأنا من الإسكندرية. درست السياحة وأتعلّم الألمانية منذ سنتين.
 A: Haben Sie schon im Kundenservice gearbeitet? | هل عملتِ من قبل في خدمة العملاء؟
 B: Ja, ich habe ein Jahr in einem Hotel an der Rezeption gearbeitet. Dort habe ich viel mit Gästen telefoniert. | نعم، عملت سنة في استقبال فندق. وهناك تكلمت مع ضيوف كثيرين على الهاتف.
 A: Was haben Sie gemacht, wenn ein Gast unzufrieden war? | ماذا كنتِ تفعلين عندما يكون الضيف غير راضٍ؟
 B: Ich habe zuerst gut zugehört. Dann habe ich eine Lösung gesucht und den Gast später noch einmal angerufen. | كنت أستمع جيدًا أولًا، ثم أبحث عن حل وأتصل بالضيف مرة أخرى بعدها.
-A: Sehr gut. Bei uns arbeiten Sie im Schichtdienst, auch samstags. Ist das ein Problem? | جيد جدًا. العمل عندنا بنظام الشيفتات، وأيضًا يوم السبت. هل هذه مشكلة؟
+A: Sehr gut. Bei uns arbeiten Sie im Schichtdienst, auch samstags. Ist das ein Problem? | جيد جدًا. العمل عندنا بنظام الورديات، ويشمل يوم السبت. هل هذه مشكلة؟
 B: Nein, das ist kein Problem. Ich bin flexibel. | لا، ليست مشكلة. أنا مرنة.
-A: Prima. Dann lade ich Sie zu einem Vorstellungsgespräch ein. Passt Ihnen Montag um zehn Uhr? | ممتاز. يبقى بعزمك على إنترفيو. يناسبك الإتنين الساعة عشرة؟
-B: Ja, Montag um zehn passt mir gut. Vielen Dank! | أيوه، الإتنين الساعة عشرة مناسب جدًا. شكرًا جدًا!
+A: Prima. Dann lade ich Sie zu einem Vorstellungsgespräch ein. Passt Ihnen Montag um zehn Uhr? | ممتاز. إذن أدعوكِ إلى مقابلة. هل يناسبكِ يوم الاثنين الساعة العاشرة؟
+B: Ja, Montag um zehn passt mir gut. Vielen Dank! | نعم، الاثنين الساعة العاشرة مناسب جدًا. شكرًا جزيلًا!
 A: Gern. Sie bekommen gleich eine E-Mail mit der Adresse. Auf Wiederhören, Frau Adel. | العفو. سيصلك إيميل حالًا وفيه العنوان. مع السلامة يا سيدة عادل.
 B: Auf Wiederhören! | مع السلامة!
 
@@ -90,31 +90,31 @@ gq: Haben Sie den Kunden schon ___? | angerufen ; geanrufen ; anrufen | الفع
 gq: Ich habe an der Universität Kairo Germanistik ___. | studiert ; gestudiert ; studieren | الأفعال المنتهية بـ ‎-ieren ليس لها ge.
 gq: Die Kundin ist trotz des Problems freundlich ___. | geblieben ; gebleibt ; bleiben | bleiben يأخذ sein والـ Partizip منه geblieben.
 gq: Was ___ Sie in Ihrem letzten Job gemacht? | haben ; sind ; hat | Sie → haben، وmachen يأخذ haben.
-gq: Ich habe mit vielen Gästen ___. | telefoniert ; getelefoniert ; telefonieren | ‎-ieren من غير ge.
+gq: Ich habe mit vielen Gästen ___. | telefoniert ; getelefoniert ; telefonieren | ‎-ieren من دون ge.
 gq: Um wie viel Uhr ___ du heute aufgestanden? | bist ; hast ; ist | aufstehen تغيير حالة → sein، ومع du → bist.
 mist: Ich bin in einem Hotel gearbeitet. | Ich habe in einem Hotel gearbeitet. | arbeiten ليس فعل حركة، لذلك يأخذ haben.
-mist: Ich habe gestudiert. | Ich habe studiert. | أفعال ‎-ieren من غير ge.
+mist: Ich habe gestudiert. | Ich habe studiert. | أفعال ‎-ieren من دون ge.
 mist: Ich habe gearbeitet ein Jahr. | Ich habe ein Jahr gearbeitet. | الـ Partizip دائمًا في آخر الجملة.
 
 q: Warum ruft Frau Krüger an? | Yasmin hat sich als Kundenberaterin beworben. ; Yasmin hat eine Beschwerde. ; Yasmin möchte ein Hotel buchen. | ياسمين قدّمت على وظيفة خدمة عملاء.
 q: Was hat Yasmin studiert? | Tourismus ; Germanistik ; Wirtschaft | قالت: درست سياحة.
-q: Wo hat Yasmin schon gearbeitet? | an der Rezeption eines Hotels ; in einem Callcenter ; in einem Reisebüro | اشتغلت سنة في ريسبشن فندق.
+q: Wo hat Yasmin schon gearbeitet? | an der Rezeption eines Hotels ; in einem Callcenter ; in einem Reisebüro | عملت سنة في استقبال فندق.
 q: Was hat Yasmin mit unzufriedenen Gästen gemacht? | zugehört, eine Lösung gesucht und zurückgerufen ; den Chef geholt ; nichts gesagt | هذا ما يبحثون عنه في خدمة العملاء: أستمع، أجد حلًا، أتابع.
-q: Wann ist das Vorstellungsgespräch? | am Montag um zehn Uhr ; am Samstag um zehn Uhr ; heute um zehn Uhr | الإتنين الساعة عشرة.
+q: Wann ist das Vorstellungsgespräch? | am Montag um zehn Uhr ; am Samstag um zehn Uhr ; heute um zehn Uhr | الاثنين الساعة العاشرة.
 rf: Yasmin lernt seit zwei Jahren Deutsch. | r | هذا ما قالته بالضبط.
-rf: Bei ServiceOne arbeitet man nie am Samstag. | f | العمل بنظام الشيفتات وأيضًا يوم السبت.
+rf: Bei ServiceOne arbeitet man nie am Samstag. | f | العمل بنظام الورديات ويشمل يوم السبت.
 rf: Yasmin bekommt eine E-Mail mit der Adresse. | r | قالت السيدة كروجر إن إيميلًا فيه العنوان سيصلها.
 
-tr: اشتغلت سنتين في خدمة العملاء. | Ich habe zwei Jahre im Kundenservice gearbeitet.
-tr: بتعلّم ألماني من سنة ونص. | Ich lerne seit anderthalb Jahren Deutsch.
-tr: أنا صبور وبحب أساعد الناس. | Ich bin geduldig und helfe gern Menschen.
-tr: العمل بنظام الشيفتات ليس مشكلة بالنسبة لي. | Schichtarbeit ist für mich kein Problem.
-tr: ممكن حضرتك تعيد السؤال؟ | Können Sie die Frage bitte wiederholen?
-tr: الإنترفيو يوم الإتنين الساعة عشرة. | Das Vorstellungsgespräch ist am Montag um zehn Uhr.
+tr: عملت سنتين في خدمة العملاء. | Ich habe zwei Jahre im Kundenservice gearbeitet.
+tr: أتعلّم الألمانية منذ سنة ونصف. | Ich lerne seit anderthalb Jahren Deutsch.
+tr: أنا صبور وأحب مساعدة الناس. | Ich bin geduldig und helfe gern Menschen.
+tr: العمل بنظام الورديات ليس مشكلة بالنسبة لي. | Schichtarbeit ist für mich kein Problem.
+tr: هل يمكنك أن تعيد السؤال من فضلك؟ | Können Sie die Frage bitte wiederholen?
+tr: المقابلة يوم الاثنين الساعة العاشرة. | Das Vorstellungsgespräch ist am Montag um zehn Uhr.
 shadow: 1, 3, 5, 8, 10, 13
 dict: 6, 8, 11, 13, 15
 
-role: A | Recruiter/in | Sie rufen eine Bewerberin oder einen Bewerber an. Fragen Sie nach: Ausbildung, Erfahrung, Deutsch, Schichtarbeit. Laden Sie zum Gespräch ein (Tag, Uhrzeit). | أنت مسؤول التوظيف. اتصل بالمتقدم واسأله عن: دراسته، خبرته، مستواه في الألمانية، الشيفتات. وادعُه إلى مقابلة (اليوم والساعة).
+role: A | Recruiter/in | Sie rufen eine Bewerberin oder einen Bewerber an. Fragen Sie nach: Ausbildung, Erfahrung, Deutsch, Schichtarbeit. Laden Sie zum Gespräch ein (Tag, Uhrzeit). | أنت مسؤول التوظيف. اتصل بالمتقدم واسأله عن: دراسته، خبرته، مستواه في الألمانية، الورديات. وادعُه إلى مقابلة (اليوم والساعة).
 role: B | Bewerber/in | Sie haben sich als Kundenberater/in beworben. Stellen Sie sich vor (Name, Alter, Stadt, Studium, Erfahrung, Deutsch seit …). Sagen Sie, wann Sie Zeit haben. | أنت المتقدم للوظيفة. عرّف نفسك (اسمك، عمرك، مدينتك، دراستك، خبرتك، منذ متى تتعلم الألمانية). وقل متى أنت متفرغ.
 
 write: Schreiben Sie eine kurze E-Mail an Frau Krüger: Bedanken Sie sich für den Anruf, bestätigen Sie den Termin am Montag um 10 Uhr und fragen Sie, welche Unterlagen Sie mitbringen sollen. | اكتب إيميلًا قصيرًا للسيدة كروجر: اشكرها على المكالمة، وأكّد موعد الاثنين الساعة 10، واسأل ما الأوراق التي تحضرها معك. | 60 | 90

@@ -1,8 +1,8 @@
 @unit b2-05 | B2 | mail | E-Mails und Tickets professionell beantworten | الرد الاحترافي على الإيميلات والتذاكر | Answering e-mails and tickets professionally
-goal: Ich kann eine formelle E-Mail klar aufbauen: Betreff, Anrede, Einleitung, Hauptteil, Schluss, Gruß. | أقدر أبني إيميل رسمي بشكل واضح: الموضوع، التحية، المقدمة، المحتوى، الخاتمة، السلام.
-goal: Ich kann die richtige Anrede wählen und typische Fehler vermeiden („Hallo Frau Annika“). | أقدر أختار التحية الصح وأتجنب الأخطاء المعتادة („Hallo Frau Annika“).
-goal: Ich kann Funktionsverbgefüge im Geschäftsstil benutzen (zur Verfügung stellen, in Auftrag geben). | أقدر أستخدم التعبيرات الفعلية الثابتة في أسلوب البيزنس (zur Verfügung stellen, in Auftrag geben).
-goal: Ich kann eine unfreundliche Kundenmail sachlich und freundlich beantworten. | أقدر أرد على إيميل عميل وحش بموضوعية ولطف.
+goal: Ich kann eine formelle E-Mail klar aufbauen: Betreff, Anrede, Einleitung, Hauptteil, Schluss, Gruß. | أستطيع أن أبني إيميل رسمي بشكل واضح: الموضوع، التحية، المقدمة، المحتوى، الخاتمة، السلام.
+goal: Ich kann die richtige Anrede wählen und typische Fehler vermeiden („Hallo Frau Annika“). | أستطيع أن أختار التحية الصحيحة وأتجنب الأخطاء المعتادة („Hallo Frau Annika“).
+goal: Ich kann Funktionsverbgefüge im Geschäftsstil benutzen (zur Verfügung stellen, in Auftrag geben). | أستطيع أن أستخدم التعبيرات الفعلية الثابتة في أسلوب البيزنس (zur Verfügung stellen, in Auftrag geben).
+goal: Ich kann eine unfreundliche Kundenmail sachlich und freundlich beantworten. | أستطيع أن أرد على رسالة عميل سيئة اللهجة بموضوعية ولطف.
 warm: Wie viele E-Mails schreiben Sie pro Tag? Auf Deutsch, Arabisch, Englisch? | كم إيميلًا تكتب في اليوم؟ بالألمانية أم العربية أم الإنجليزية؟
 warm: Welcher Betreff ist besser: „Problem“ oder „Bestellung 1234: Paket nicht angekommen“? Warum? | أي عنوان إيميل أفضل: „مشكلة“ أم „طلب 1234: الطرد لم يصل“؟ ولماذا؟
 warm: Was ist in einer E-Mail schwieriger als am Telefon – und was ist leichter? | ما الأصعب في الإيميل مقارنةً بالهاتف، وما الأسهل؟
@@ -22,11 +22,11 @@ w: die Anrede, -n | التحية / المخاطبة | salutation | Die Anrede �
 w: die Grußformel, -n | عبارة الختام | closing | „Mit freundlichen Grüßen“ ist die Standard-Grußformel.
 w: der Anhang, Anhänge | المرفق | attachment | Im Anhang finden Sie die Rechnung.
 w: das Ticket, -s | التذكرة (طلب الدعم) | ticket | Ich bearbeite Ihr Ticket heute.
-w: bearbeiten (hat bearbeitet) | يتعامل مع / يشتغل على | to process | Ihr Anliegen wird bearbeitet.
+w: bearbeiten (hat bearbeitet) | يتعامل مع / يعمل على | to process | Ihr Anliegen wird bearbeitet.
 w: die Anfrage, -n | الاستفسار / الطلب | inquiry | Vielen Dank für Ihre Anfrage.
-w: sich wenden an + Akk. | يتوجه لـ | to turn to | Ich wende mich wegen meiner Bestellung an Sie.
+w: sich wenden an + Akk. | يتوجه إلى | to turn to | Ich wende mich wegen meiner Bestellung an Sie.
 w: zur Verfügung stellen | يوفّر | to provide | Wir stellen Ihnen ein Ersatzgerät zur Verfügung.
-w: zur Verfügung stehen | يكون متاح | to be available | Für Rückfragen stehe ich Ihnen gern zur Verfügung.
+w: zur Verfügung stehen | يكون متاحًا | to be available | Für Rückfragen stehe ich Ihnen gern zur Verfügung.
 w: in Auftrag geben | يطلب تنفيذ | to commission | Wir haben die Reparatur in Auftrag gegeben.
 w: eine Entscheidung treffen | ياخد قرار | to make a decision | Die Fachabteilung trifft bis Freitag eine Entscheidung.
 w: Rücksprache halten mit | يرجع لـ / يستشير | to consult with | Ich halte Rücksprache mit der Technik.
@@ -40,11 +40,11 @@ w: eindeutig | واضح / لا يحتمل اللبس | unambiguous | Der Betreff
 
 r: Einleitung | vielen Dank für Ihre Nachricht vom 12. März. | شكرًا على رسالتك بتاريخ 12 مارس.
 r: Einleitung | mein Name ist …, ich habe die Bearbeitung Ihres Anliegens übernommen. | اسمي …، واستلمت متابعة طلبك.
-r: Verständnis | Ich kann gut nachvollziehen, dass Sie verärgert sind. | أفهم جيدًا أنك متضايق.
+r: Verständnis | Ich kann gut nachvollziehen, dass Sie verärgert sind. | أتفهّم انزعاجك جيدًا.
 r: Information | Wie Sie uns mitgeteilt haben, … | كما أبلغتنا، …
 r: Lösung | Wir haben die Reparatur bereits in Auftrag gegeben. | طلبنا الإصلاح بالفعل.
 r: Lösung | Bis dahin stellen wir Ihnen gern ein Ersatzgerät zur Verfügung. | وحتى ذلك الوقت نوفّر لك جهازًا بديلًا.
-r: Nächster Schritt | Sobald uns das Ergebnis vorliegt, setzen wir Sie in Kenntnis. | أول ما النتيجة توصلنا، هنبلّغك.
+r: Nächster Schritt | Sobald uns das Ergebnis vorliegt, setzen wir Sie in Kenntnis. | سنبلّغك بمجرد أن تصلنا النتيجة.
 r: Schluss | Für Rückfragen stehe ich Ihnen gern zur Verfügung. | إذا كان عندك أي استفسار فأنا موجود.
 r: Gruß | Mit freundlichen Grüßen / Viele Grüße | مع خالص التحيات / تحياتي
 
@@ -95,16 +95,16 @@ mist: Sehr geehrte Frau Krause, Vielen Dank für … | Sehr geehrte Frau Krause,
 mist: Betreff: Problem | Betreff: Ihre Reparatur – Ticket 58201 | يجب أن يكون الموضوع محددًا.
 
 q: Warum ist Rana unsicher? | Es ist ihre erste Antwort auf eine wütende Mail. ; Sie hat keine Zeit. ; Jonas ist streng. | أول رد ليها.
-q: Was ist falsch an „Hallo Frau Sabine“? | Sabine ist der Vorname. ; „Hallo“ ist verboten. ; Es fehlt „Liebe“. | Frau + Vorname = غلط.
+q: Was ist falsch an „Hallo Frau Sabine“? | Sabine ist der Vorname. ; „Hallo“ ist verboten. ; Es fehlt „Liebe“. | Frau + Vorname = خطأ.
 q: Was soll direkt nach dem Verständnissatz kommen? | die Lösung ; Informationen über die Firma ; eine Frage | الحل على طول.
 q: Was ist der wichtigste Satz laut Jonas? | das Angebot eines Leihgeräts ; die Entschuldigung ; der Gruß | جهاز سلفة.
 q: Welchen Tipp gibt Jonas am Ende? | die Mail einmal laut lesen ; kürzere Wörter benutzen ; mehr Emojis | اقرأ بصوت عالٍ.
-rf: Rana soll auf das Wort „unfähig“ direkt antworten. | f | لأ، تفهّم من غير خناق.
+rf: Rana soll auf das Wort „unfähig“ direkt antworten. | f | لا، تفهُّم من دون شجار.
 rf: Die Reparatur dauert zehn Tage. | r | عشر أيام.
 rf: Rana schickt die Mail sofort ohne Kontrolle ab. | f | سترسلها إلى يوناس أولًا.
 
 tr: شكرًا على رسالتك بتاريخ 12 مارس. | Vielen Dank für Ihre Nachricht vom 12. März.
-tr: أفهم جيدًا أنك متضايق. | Ich kann gut nachvollziehen, dass Sie verärgert sind.
+tr: أتفهّم انزعاجك جيدًا. | Ich kann gut nachvollziehen, dass Sie verärgert sind.
 tr: طُلب الإصلاح بالفعل. | Die Reparatur ist bereits in Auftrag gegeben.
 tr: وحتى ذلك الوقت نوفّر لك جهازًا بديلًا. | Bis dahin stellen wir Ihnen ein Ersatzgerät zur Verfügung.
 tr: سأرجع إلى القسم الفني وأبلّغك غدًا. | Ich halte Rücksprache mit der Technik und gebe Ihnen morgen Bescheid.

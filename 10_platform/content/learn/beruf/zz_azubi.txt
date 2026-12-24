@@ -229,8 +229,8 @@ t.en: Write one week of your training record: three tasks at work, two school to
 need: kontrolliert; Berufsschule; gelernt
 model: Betrieb: Wareneingang kontrolliert und Lieferscheine verglichen. Beschädigte Ware fotografiert und gemeldet. Unter Anleitung zwei Kunden beraten. Berufsschule: Wirtschaft: Aufbau eines Kaufvertrags. Deutsch: eine Reklamation schriftlich beantworten. Neu gelernt: Bei einer Lieferung mit Schäden darf ich den Lieferschein nur mit einem Vermerk unterschreiben.
 
-@field visum | plane | A2–B1 | Visum, Botschaft und Ausländerbehörde | الفيزا والسفارة ومكتب الأجانب | Visa, embassy and immigration office
-x.ar: كل المحادثات التي تحتاجها قبل السفر وبعد الوصول: حجز موعد الفيزا، ويوم السفارة، وسؤال عن ورق ناقص، وتسجيل السكن، وتصريح الإقامة. تدرّب عليها هنا، ثم جرّب محاكاة مقابلة السفارة في قسم «المقابلات».
+@field visum | plane | A2–B1 | Visum, Botschaft und Ausländerbehörde | التأشيرة والسفارة ومكتب الأجانب | Visa, embassy and immigration office
+x.ar: كل المحادثات التي تحتاجها قبل السفر وبعد الوصول: حجز موعد التأشيرة، ويوم السفارة، والسؤال عن أوراق ناقصة، وتسجيل السكن، وتصريح الإقامة. تدرّب عليها هنا، ثم جرّب محاكاة مقابلة السفارة في قسم «المقابلات».
 x.en: The conversations you need before you travel and after you arrive: booking the visa appointment, embassy day, a missing document, registering your address and the residence permit. Practise here, then try the embassy interview in the interview simulator.
 fact: Unterlagen | Originale und Kopien, übersetzt | أصول ونسخ مع ترجمة | originals and copies, translated
 fact: Wichtig | Angaben müssen zu den Unterlagen passen | كلامك يجب أن يطابق أوراقك | what you say must match your papers
@@ -256,7 +256,7 @@ p: Könnten Sie die Frage bitte wiederholen? | هل يمكنك إعادة الس
 
 @unit b-vi-termin | A2 | Einen Visumstermin vereinbaren
 who: A=Frau Neumann (Servicestelle); B=Hassan
-sit.ar: حسن يتصل بمركز الخدمة ليسأل عن موعد لفيزا الأوسبيلدونج.
+sit.ar: حسن يتصل بمركز الخدمة ليسأل عن موعد لتأشيرة الـ Ausbildung.
 sit.en: Hassan phones the service centre about an appointment for an Ausbildung visa.
 A: Servicestelle für Visa, Neumann, guten Tag.
 B: Guten Tag, mein Name ist Hassan Ali. Ich brauche einen Termin für ein Visum.
@@ -293,7 +293,7 @@ A: Und wer bezahlt Ihren Lebensunterhalt?
 B: Ich bekomme eine Ausbildungsvergütung. Der Betrag steht im Vertrag auf Seite drei.
 A: Gut. Es fehlt nur noch der Nachweis der Krankenversicherung für die ersten Tage.
 B: Den habe ich dabei. Einen Moment, bitte, hier ist er.
-w: sortiert | مرتّب | sorted
+w: sortiert | راتب | sorted
 w: sich entscheiden für + Akk. | يقرّر اختيار | to decide on
 w: zur Verfügung stellen | يوفّر | to provide
 w: der Lebensunterhalt | نفقات المعيشة | living costs
@@ -386,7 +386,7 @@ w: die Spannung, -en | الجهد الكهربائي | voltage
 w: die Leitung, -en | السلك، الخط | cable, line
 w: die Steckdose, -n | المقبس | socket
 w: der Schalter, - | مفتاح الإضاءة | switch
-w: die Sicherung, -en | الفيوز، القاطع | fuse, breaker
+w: die Sicherung, -en | المنصهر، القاطع | fuse, breaker
 w: der Sicherungskasten, ⸚ | لوحة القواطع | fuse box
 w: der Schraubendreher, - | المفك | screwdriver
 w: das Messgerät, -e | جهاز القياس | measuring device
@@ -607,7 +607,7 @@ B: Nein, erst prüfe ich die Zündkerze und das Kabel. Vielleicht ist nur ein St
 A: Genau richtig. Nie einfach Teile wechseln, das wird für den Kunden teuer.
 B: Tatsächlich, die Zündkerze ist verschlissen. Ich rufe den Kunden an, bevor ich sie ersetze.
 A: Sehr gut. Erst die Freigabe, dann die Reparatur.
-w: die Motorleuchte | لمبة المحرك | engine light
+w: die Motorleuchte | مصباح المحرك | engine light
 w: der Fehlerspeicher | ذاكرة الأعطال | fault memory
 w: die Zündkerze, -n | شمعة الاحتراق (البوجيه) | spark plug
 w: locker | غير مثبّت | loose

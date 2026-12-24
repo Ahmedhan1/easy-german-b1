@@ -1,8 +1,8 @@
 @unit c1-04 | C1 | users | Besprechungen moderieren und mitreden | إدارة الاجتماعات والمشاركة فيها | Leading and contributing to meetings
-goal: Ich kann eine Besprechung eröffnen, die Tagesordnung vorstellen und Aufgaben (Protokoll) höflich verteilen. | أقدر أفتح اجتماع، أعرض جدول الأعمال، وأوزّع المهام (المحضر) بأدب.
-goal: Ich kann Teilnehmende einbeziehen, höflich unterbrechen und eine Diskussion zurück zum Ziel führen. | أقدر أشرك الحاضرين، أقاطع بأدب، وأرجّع النقاش للهدف.
-goal: Ich kann Argumente abwägen und verbinden (einerseits … andererseits, zwar … aber, je … desto). | أقدر أوازن بين الحجج وأربطها (einerseits … andererseits, zwar … aber, je … desto).
-goal: Ich kann eine Besprechung mit Fazit, Verantwortlichen und Terminen abschließen. | أقدر أقفل الاجتماع بخلاصة ومسؤولين ومواعيد.
+goal: Ich kann eine Besprechung eröffnen, die Tagesordnung vorstellen und Aufgaben (Protokoll) höflich verteilen. | أستطيع أن أفتح اجتماع، أعرض جدول الأعمال، وأوزّع المهام (المحضر) بأدب.
+goal: Ich kann Teilnehmende einbeziehen, höflich unterbrechen und eine Diskussion zurück zum Ziel führen. | أستطيع أن أشرك الحاضرين، وأقاطع بأدب، وأعيد النقاش إلى الهدف.
+goal: Ich kann Argumente abwägen und verbinden (einerseits … andererseits, zwar … aber, je … desto). | أستطيع أن أوازن بين الحجج وأربطها (einerseits … andererseits, zwar … aber, je … desto).
+goal: Ich kann eine Besprechung mit Fazit, Verantwortlichen und Terminen abschließen. | أستطيع أن أختم الاجتماع بخلاصة ومسؤولين ومواعيد.
 warm: Was macht eine Besprechung gut – und was macht sie zur Zeitverschwendung? | ما الذي يجعل الاجتماع جيدًا، وما الذي يجعله تضييع وقت؟
 warm: Unterbrechen Sie Ihre Chefin, wenn Sie etwas Wichtiges sagen möchten? Wie in Ägypten, wie in Deutschland? | هل تقاطع مديرتك إذا أردت أن تقول شيئًا مهمًا؟ كيف ذلك في مصر، وكيف في ألمانيا؟
 warm: Wer schreibt bei Ihnen im Team das Protokoll? | من يكتب المحضر في فريقك؟
@@ -39,14 +39,14 @@ w: je … desto | كل ما … كل ما | the … the | Je kürzer die Warteze
 w: der Konsens | الاتفاق العام | consensus | Wir haben einen Konsens gefunden.
 
 r: Eröffnung | Danke, dass ihr alle da seid. Auf unserer Tagesordnung stehen heute drei Punkte. | شكرًا لأنكم كلكم هنا. على جدول أعمالنا اليوم 3 بنود.
-r: Ziel | Ziel unserer Besprechung ist eine Entscheidung über den neuen Schichtplan. | هدف الاجتماع قرار بخصوص جدول الشيفتات الجديد.
-r: Protokoll | Mona, wärst du so freundlich, heute das Protokoll zu führen? | منى، ممكن تكتبي المحضر النهارده؟
+r: Ziel | Ziel unserer Besprechung ist eine Entscheidung über den neuen Schichtplan. | هدف الاجتماع قرار بخصوص جدول الورديات الجديد.
+r: Protokoll | Mona, wärst du so freundlich, heute das Protokoll zu führen? | منى، هل يمكنكِ كتابة المحضر اليوم؟
 r: Beteiligung | Karim, du hast noch nichts gesagt – wie siehst du das? | كريم، لم تقل شيئًا بعد. كيف ترى الموضوع؟
 r: Unterbrechen | Darf ich da kurz einhaken? Ich glaube, wir schweifen gerade etwas ab. | هل تسمحون لي أن أتدخل بسرعة؟ أعتقد أننا نخرج قليلًا عن الموضوع.
 r: Abwägen | Einerseits bringt die Lösung mehr Flexibilität, andererseits brauchen wir mehr Personal am Wochenende. | من ناحية يعطينا الحل مرونة أكثر، ومن ناحية أخرى نحتاج أشخاصًا أكثر في عطلة نهاية الأسبوع.
 r: Zurück zum Ziel | Lasst uns zum Punkt zurückkommen: Was entscheiden wir heute? | لنرجع إلى الموضوع: ماذا نقرر اليوم؟
 r: Festhalten | Halten wir das doch schriftlich fest: Lisa ist verantwortlich, Termin Freitag. | لنكتب ذلك: ليزا مسؤولة، والموعد الجمعة.
-r: Abschluss | Ich fasse kurz zusammen: … Die nächste Besprechung ist am 12. Danke euch! | ألخّص بسرعة: … والاجتماع الجاي يوم 12. شكرًا ليكم!
+r: Abschluss | Ich fasse kurz zusammen: … Die nächste Besprechung ist am 12. Danke euch! | ألخّص بسرعة: … والاجتماع القادم يوم 12. شكرًا لكم!
 
 who: A | Hana Mostafa, Teamleiterin (neu) | هنا مصطفى، قائدة فريق (جديدة)
 who: B | Lukas, Agent | لوكاس، موظف
@@ -54,7 +54,7 @@ who: C | Mona, Agentin | منى، موظفة
 who: D | Karim, Agent | كريم، موظف
 sit: Hana leitet zum ersten Mal die wöchentliche Teambesprechung. Thema: Ein Kunde (Versandhändler) wünscht, dass das Team auch sonntags von 10 bis 16 Uhr erreichbar ist. | هنا تدير اجتماع الفريق الأسبوعي لأول مرة. الموضوع: عميل (شركة شحن) يريد أن يكون الفريق متاحًا يوم الأحد من 10 إلى 4.
 A: Guten Morgen zusammen, danke, dass ihr alle da seid. Auf unserer Tagesordnung stehen heute zwei Punkte: der Sonntagsdienst und die Urlaubsplanung. | صباح الخير جميعًا، شكرًا لأنكم كلكم هنا. على جدول الأعمال اليوم بندان: عمل الأحد وتخطيط الإجازات.
-A: Mona, wärst du so freundlich, heute das Protokoll zu führen? | منى، ممكن تكتبي المحضر النهارده؟
+A: Mona, wärst du so freundlich, heute das Protokoll zu führen? | منى، هل يمكنكِ كتابة المحضر اليوم؟
 C: Klar, mache ich. | أكيد، سأفعل.
 A: Danke. Ziel unserer Besprechung ist eine Entscheidung, wie wir den Sonntagsdienst ab März organisieren. Wer möchte beginnen? | شكرًا. هدف الاجتماع أن نقرر كيف ننظم عمل الأحد من مارس. من يحب أن يبدأ؟
 B: Ich sage es ehrlich: Ich finde Sonntagsarbeit schlecht. Ich habe Familie, und letztes Jahr bei dem anderen Projekt war das ein Chaos, weil … | سأقولها بصراحة: أرى عمل الأحد سيئًا. عندي عائلة، والسنة الماضية في المشروع الآخر كانت فوضى، لأن …
@@ -62,7 +62,7 @@ A: Darf ich da kurz einhaken, Lukas? Deine Sorge mit der Familie ist wichtig, di
 B: Okay, verstanden. | تمام، فهمت.
 A: Karim, du hast noch nichts gesagt – wie siehst du das? | كريم، لم تقل شيئًا بعد. كيف ترى الموضوع؟
 D: Einerseits verstehe ich Lukas. Andererseits ist der Kunde wichtig für uns. Ich würde zwar nicht jeden Sonntag arbeiten, aber zweimal im Monat wäre für mich okay – wenn es einen Zuschlag gibt. | من ناحية أفهم لوكاس. ومن ناحية أخرى العميل مهم لنا. صحيح أنني لن أعمل كل أحد، لكن مرتين في الشهر تناسبني إذا كان هناك بدل إضافي.
-C: Dürfte ich eine Zwischenfrage stellen? Wie viele Anrufe erwartet der Kunde sonntags überhaupt? | ممكن سؤال؟ العميل متوقع كام مكالمة يوم الحد أصلًا؟
+C: Dürfte ich eine Zwischenfrage stellen? Wie viele Anrufe erwartet der Kunde sonntags überhaupt? | هل لي بسؤال؟ كم عدد المكالمات التي يتوقعها العميل يوم الأحد أصلًا؟
 A: Gute Frage. Laut Prognose etwa 300, also reichen zwei Personen. Je mehr Leute mitmachen, desto seltener ist jeder dran. | سؤال جيد. حسب التوقعات حوالي 300، أي أن شخصين يكفيان. وكلما شارك أشخاص أكثر، عمل كل واحد أيام أحد أقل.
 D: Bei sechs Leuten wäre also jeder nur alle drei Wochen dran. | أي أنه مع 6 أشخاص، يعمل كل واحد يوم أحد كل 3 أسابيع فقط.
 B: Das klingt schon anders. Wenn es freiwillig ist und einen Zuschlag gibt, wäre ich auch alle drei Wochen dabei. | هذا كلام آخر. إذا كان اختياريًا وهناك بدل، فأنا أيضًا معكم كل 3 أسابيع.
@@ -73,7 +73,7 @@ A: Ich fasse kurz zusammen: Sonntagsdienst ab März, freiwillig, Rotation, Zusch
 B: Danke, Hana. Für die erste Besprechung war das richtig gut moderiert. | شكرًا يا هنا. لأول اجتماع، إدارتك كانت ممتازة.
 
 g: Argumente verbinden: zweiteilige Konnektoren | ربط الحجج: أدوات الربط المزدوجة | Two-part connectors
-gr: einerseits … andererseits = تعرض جانبين. zwar … aber = تعترف بشيء ثم تعترض. sowohl … als auch = الاتنين. weder … noch = لا هذا ولا ذاك. entweder … oder = إما هذا أو ذاك. | Two-part connectors to weigh arguments.
+gr: einerseits … andererseits = تعرض جانبين. zwar … aber = تعترف بشيء ثم تعترض. sowohl … als auch = كلاهما. weder … noch = لا هذا ولا ذاك. entweder … oder = إما هذا أو ذاك. | Two-part connectors to weigh arguments.
 gr: je + مقارنة … desto + مقارنة: الجملة الأولى فرعية (الفعل في النهاية)، والثانية تبدأ بـ desto + الصفة ثم الفعل: Je mehr Leute mitmachen, desto seltener ist jeder dran. | je + comparative (verb last), desto + comparative + verb.
 gr: einerseits / andererseits / zwar تعمل كعنصر في الجملة: إذا كانت في البداية، يأتي الفعل بعدها مباشرة: Einerseits verstehe ich Lukas. | When they start the sentence, the verb follows.
 gt: Konnektor | Funktion | Beispiel
@@ -106,7 +106,7 @@ rf: Der Sonntagsdienst ist für alle Pflicht. | f | اختياري.
 rf: Hana klärt den Zuschlag mit der Personalabteilung bis Freitag. | r | هذا عليها.
 
 tr: على جدول أعمالنا اليوم بندان. | Auf unserer Tagesordnung stehen heute zwei Punkte.
-tr: ممكن تكتب المحضر النهارده؟ | Wärst du so freundlich, heute das Protokoll zu führen?
+tr: هل يمكنك كتابة المحضر اليوم؟ | Wärst du so freundlich, heute das Protokoll zu führen?
 tr: تسمحلي أدخل بسرعة؟ | Darf ich da kurz einhaken?
 tr: لم تقل شيئًا بعد. كيف ترى الموضوع؟ | Du hast noch nichts gesagt – wie siehst du das?
 tr: من ناحية هذا يوفّر الوقت، ومن ناحية أخرى يكلّف مالًا. | Einerseits spart das Zeit, andererseits kostet es Geld.
@@ -124,7 +124,7 @@ model: TOP 1 Sonntagsdienst: Der Kunde wünscht ab März Erreichbarkeit sonntags
 model: Beschluss: Der Sonntagsdienst ist freiwillig, je zwei Personen, Rotation alle drei Wochen. Je mehr Freiwillige, desto seltener ist jede Person dran.
 model: Aufgabe: Hana klärt bis Freitag mit der Personalabteilung den Zuschlag. TOP 2 Urlaubsplanung: verschoben auf den 31. Januar.
 model: E-Mail: Guten Tag Frau Hartmann, ab März übernimmt unser Team freiwillig einen Sonntagsdienst. Könnten Sie mir bis Freitag mitteilen, welcher Zuschlag dafür vorgesehen ist? Zwar ist die Teilnahme freiwillig, aber ein Zuschlag ist für das Team entscheidend. Viele Grüße, Hana Mostafa
-speak: Sie haben eine Besprechung moderiert. Fassen Sie in 60–90 Sekunden zusammen: Ziel, wichtigste Argumente (mit einerseits/andererseits), Beschluss, Aufgaben, nächster Termin. | أدرت اجتماع. لخّص في 60–90 ثانية: الهدف، أهم الحجج (بـ einerseits/andererseits)، القرار، المهام، والميعاد الجاي. | 90
+speak: Sie haben eine Besprechung moderiert. Fassen Sie in 60–90 Sekunden zusammen: Ziel, wichtigste Argumente (mit einerseits/andererseits), Beschluss, Aufgaben, nächster Termin. | أدرتَ اجتماعًا. لخّصه في 60–90 ثانية: الهدف، وأهم الحجج (بـ einerseits/andererseits)، والقرار، والمهام، والموعد القادم. | 90
 hw: Beobachten Sie eine echte Besprechung (Arbeit, Uni, Verein – auch auf Arabisch) und notieren Sie: Wie wurde eröffnet, unterbrochen, abgeschlossen? Übersetzen Sie drei gute Momente in deutsche Redemittel. | راقب اجتماعًا حقيقيًا (عمل، جامعة، نادٍ – حتى لو بالعربية) واكتب: كيف افتُتح، كيف حدثت المقاطعة، كيف أُغلق؟ ترجم 3 لحظات جيدة إلى تعبيرات ألمانية.
 
 plan: S1 | 10 | Ankommen | „Das beste/schlimmste Meeting meines Lebens“ – ein Satz pro Person.

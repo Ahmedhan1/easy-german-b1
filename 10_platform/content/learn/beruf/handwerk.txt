@@ -1,9 +1,9 @@
 @field koch | chef-hat | A2–B1 | Koch / Köchin | الطبخ (Koch / Köchin) | Chef (Koch / Köchin)
-x.ar: Ausbildung مزدوجة 3 سنين في مطعم أو فندق. هتتعلّم التحضير (Mise en place)، وطرق الطبخ، والنظافة (HACCP)، والحساسية من الأكل. المطابخ في ألمانيا محتاجة ناس، والكلام فيها قصير وسريع: أوامر وأرقام وأسماء أكلات.
+x.ar: Ausbildung مزدوجة لمدة 3 سنوات في مطعم أو فندق. ستتعلّم التحضير (Mise en place)، وطرق الطبخ، والنظافة (HACCP)، والحساسية الغذائية. المطابخ في ألمانيا تحتاج إلى عاملين، والكلام فيها قصير وسريع: أوامر وأرقام وأسماء أطباق.
 x.en: A 3-year dual Ausbildung in a restaurant or hotel: preparation (mise en place), cooking methods, hygiene (HACCP) and food allergies. German kitchens need staff; kitchen talk is short and fast: orders, numbers and dish names.
-fact: Dauer | 3 Jahre, dual | 3 سنين مزدوجة | 3 years, dual
+fact: Dauer | 3 Jahre, dual | 3 سنوات، تدريب مزدوج | 3 years, dual
 fact: Deutsch | A2–B1 | A2–B1 | A2–B1
-fact: Vergütung | ca. 1.000–1.200 € brutto | حوالي 1000–1200 يورو قبل الضرايب | about €1,000–1,200 gross
+fact: Vergütung | ca. 1.000–1.200 € brutto | حوالي 1000–1200 يورو قبل الضرائب | about €1,000–1,200 gross
 link: BERUFENET – Koch/Köchin (Bundesagentur für Arbeit) | https://web.arbeitsagentur.de/berufenet/beruf/3726
 vid: IRlXVa6dJgQ | Koch/Köchin | Bundesagentur für Arbeit
 w: die Küche, -n | المطبخ | kitchen
@@ -14,19 +14,19 @@ w: schneiden | يقطّع | to cut
 w: braten | يحمّر | to fry
 w: kochen | يسلق / يطبخ | to boil, cook
 w: backen | يخبز | to bake
-w: abschmecken | يدوق ويظبط الطعم | to season to taste
+w: abschmecken | يتذوّق ويضبط الطعم | to season to taste
 w: die Allergie, -n | الحساسية | allergy
-w: glutenfrei / laktosefrei | من غير جلوتين / لاكتوز | gluten-free / lactose-free
+w: glutenfrei / laktosefrei | من دون غلوتين / لاكتوز | gluten-free / lactose-free
 w: die Hygiene | النظافة | hygiene
 w: das Haltbarkeitsdatum | تاريخ الصلاحية | best-before date
-w: der Kühlschrank | التلاجة | fridge
-p: Zweimal Schnitzel, einmal ohne Pommes! | 2 شنيتزل، واحد من غير بطاطس! | Two schnitzels, one without fries!
-p: Ist da Nüsse drin? Der Gast hat eine Allergie. | هل فيه مكسرات؟ الضيف عنده حساسية. | Are there nuts in it? The guest has an allergy.
-p: Achtung, heiß! | خلي بالك، سخن! | Careful, hot!
+w: der Kühlschrank | الثلاجة | fridge
+p: Zweimal Schnitzel, einmal ohne Pommes! | 2 شنيتزل، أحدهما من دون بطاطس! | Two schnitzels, one without fries!
+p: Ist da Nüsse drin? Der Gast hat eine Allergie. | هل فيه مكسرات؟ الضيف لديه حساسية. | Are there nuts in it? The guest has an allergy.
+p: Achtung, heiß! | انتبه، ساخن! | Careful, hot!
 
 @unit b-ko-allergie | B1 | Eine Allergie in der Küche
 who: A=Sophie (Service); B=Malik (Koch)
-sit.ar: الويترة بتبلّغ الطبّاخ إن ضيفة عندها حساسية من المكسرات، وهو بيغيّر الطبق.
+sit.ar: النادلة تبلّغ الطبّاخ أن ضيفة لديها حساسية من المكسرات، فيغيّر الطبق.
 sit.en: A waitress tells the cook that a guest is allergic to nuts, and he changes the dish.
 A: Malik, Tisch sieben, zweimal die Lachs-Bowl. Aber Achtung: Eine Dame hat eine Nussallergie!
 B: Danke für die Info. In der Soße sind Erdnüsse, die mache ich für sie ohne.
@@ -39,11 +39,11 @@ A: Super. Wie lange dauert es?
 B: Zehn Minuten. Ich stelle einen roten Zettel auf den Teller, damit niemand die Teller verwechselt.
 A: Perfekt, danke!
 w: die Nussallergie | حساسية المكسرات | nut allergy
-w: die Soße | الصوص | sauce
-w: weglassen | يشيل / ميحطّش | to leave out
-w: stattdessen | بدالها | instead
+w: die Soße | الصلصة | sauce
+w: weglassen | يزيل / لا يضيف | to leave out
+w: stattdessen | بدلًا منها | instead
 w: das Brett | لوح التقطيع | chopping board
-w: verwechseln | يلخبط بين حاجتين | to mix up
+w: verwechseln | يخلط بين شيئين | to mix up
 q: Was hat die Dame an Tisch sieben? | eine Nussallergie | eine Sesamallergie | keine Allergie | «Eine Dame hat eine Nussallergie!» | A nut allergy.
 q: Was nimmt Malik statt der Cashewkerne? | Sesam | Erdnüsse | nichts | «Ich nehme stattdessen Sesam.» | Sesame.
 q: Wozu ist der rote Zettel? | damit niemand die Teller verwechselt | damit der Gast bezahlt | damit das Essen warm bleibt | «damit niemand die Teller verwechselt» | So nobody mixes up the plates.
@@ -73,28 +73,28 @@ q: Was soll Amir zuerst machen? | die Kartoffeln schälen | die Soße kochen | d
 q: Warum schneidet Amir den Schnittlauch erst später? | Sonst sieht er nicht mehr frisch aus. | Er ist noch nicht geliefert. | Die Chefin braucht ihn nicht. | «Weil er sonst nicht mehr frisch aussieht.» | Otherwise it no longer looks fresh.
 q: Was schreibt Amir in die Liste? | die Temperatur im Kühlraum | die Reservierungen | die Zutaten für die Soße | «kontrolliere bitte noch die Temperatur im Kühlraum und schreib sie in die Liste» | The cold-room temperature.
 
-@field handel | shopping-cart | A2–B1 | Kaufmann / Kauffrau im Einzelhandel | البيع في المحلات (Kaufmann/-frau im Einzelhandel) | Retail sales (Kaufmann/-frau im Einzelhandel)
-x.ar: Ausbildung مزدوجة 3 سنين (أو سنتين لوظيفة Verkäufer/in). البيع، ونصيحة الزباين، والكاشير، والمخزن، والعروض. فيها كلام كتير مع الناس، فمناسبة جدًا لتقوية الألماني.
+@field handel | shopping-cart | A2–B1 | Kaufmann / Kauffrau im Einzelhandel | البيع في المتاجر (Kaufmann/-frau im Einzelhandel) | Retail sales (Kaufmann/-frau im Einzelhandel)
+x.ar: Ausbildung مزدوجة 3 سنوات (أو سنتان لوظيفة Verkäufer/in): البيع، ونصح الزبائن، وصندوق الدفع، والمخزن، والعروض. فيها حديث كثير مع الناس، فهي مناسبة جدًا لتقوية اللغة الألمانية.
 x.en: A 3-year dual Ausbildung (or 2 years for Verkäufer/in): selling, advising customers, the till, stock and promotions. Lots of talking to people, which is great for your German.
-fact: Dauer | 3 Jahre (Verkäufer/in: 2 Jahre), dual | 3 سنين (البائع: سنتين) مزدوجة | 3 years (sales assistant: 2), dual
+fact: Dauer | 3 Jahre (Verkäufer/in: 2 Jahre), dual | 3 سنوات (البائع: سنتان)، تدريب مزدوج | 3 years (sales assistant: 2), dual
 fact: Deutsch | B1 | B1 | B1
-fact: Vergütung | ca. 1.050–1.300 € brutto | حوالي 1050–1300 يورو قبل الضرايب | about €1,050–1,300 gross
+fact: Vergütung | ca. 1.050–1.300 € brutto | حوالي 1050–1300 يورو قبل الضرائب | about €1,050–1,300 gross
 link: BERUFENET – Kaufmann/-frau im Einzelhandel (Bundesagentur für Arbeit) | https://web.arbeitsagentur.de/berufenet/beruf/6580
 vid: 5l4jZJzEB88 | Kaufmann/-frau Einzelhandel | Bundesagentur für Arbeit
-w: die Kasse, -n | الكاشير | till, checkout
+w: die Kasse, -n | صندوق الدفع | till, checkout
 w: der Kassenbon, -s | الإيصال | receipt
 w: das Sonderangebot, -e | العرض | special offer
 w: die Größe, -n | المقاس | size
-w: die Umkleidekabine, -n | البروفة | fitting room
-w: umtauschen | يبدّل | to exchange
+w: die Umkleidekabine, -n | غرفة القياس | fitting room
+w: umtauschen | يستبدل | to exchange
 w: die Reklamation, -en | شكوى على منتج | complaint about a product
 w: das Lager | المخزن | stockroom
 w: vorrätig | موجود في المخزن | in stock
 w: bestellen | يطلب | to order
-w: bar / mit Karte zahlen | يدفع كاش / بالكارت | to pay cash / by card
-p: Kann ich Ihnen helfen? | أقدر أساعدك؟ | Can I help you?
-p: Welche Größe brauchen Sie? | محتاج مقاس كام؟ | What size do you need?
-p: Ich schaue gern im Lager nach. | سأبحث لحضرتك في المخزن. | I'll be happy to check the stockroom.
+w: bar / mit Karte zahlen | يدفع نقدًا / بالبطاقة | to pay cash / by card
+p: Kann ich Ihnen helfen? | هل يمكنني مساعدتك؟ | Can I help you?
+p: Welche Größe brauchen Sie? | ما المقاس الذي تحتاج إليه؟ | What size do you need?
+p: Ich schaue gern im Lager nach. | سأبحث لك في المخزن. | I'll be happy to check the stockroom.
 p: Möchten Sie bar oder mit Karte zahlen? | هل ستدفع نقدًا أم بالبطاقة؟ | Would you like to pay cash or by card?
 
 @unit b-ha-beratung | A2 | Kundenberatung im Schuhgeschäft
@@ -115,17 +115,17 @@ B: Neunundsiebzig Euro, diese Woche zwanzig Prozent günstiger.
 A: Dann nehme ich sie.
 w: bequem | مريح | comfortable
 w: empfehlen | يرشّح | to recommend
-w: rutschfest | مش بيتزحلق | non-slip
+w: rutschfest | لا ينزلق | non-slip
 w: das Regal | الرف | shelf
-w: anprobieren | يقيس | to try on
+w: anprobieren | يجرّب (الملابس) | to try on
 w: günstiger | أرخص | cheaper
 q: Warum braucht die Kundin bequeme Schuhe? | Sie steht bei der Arbeit den ganzen Tag. | Sie läuft einen Marathon. | Sie hat Rückenschmerzen. | «Ich stehe den ganzen Tag.» | She stands all day at work.
-q: Wo findet Yusuf Größe 39? | im Lager | im Regal | in einem anderen Geschäft | «Ich schaue gern im Lager nach.» – ولقاها. | In the stockroom.
+q: Wo findet Yusuf Größe 39? | im Lager | im Regal | in einem anderen Geschäft | «Ich schaue gern im Lager nach.»، ثم وجده. | In the stockroom.
 q: Wie viel kosten die Schuhe diese Woche? | 20 % weniger als 79 € | 79 € | 59 € plus 20 % | «Neunundsiebzig Euro, diese Woche zwanzig Prozent günstiger.» | 20 % off €79.
 
 @unit b-ha-umtausch | B1 | Umtausch an der Kasse
 who: A=Frau Wolf (Kundin); B=Lukas (Azubi)
-sit.ar: زبونة تعود إلى المحل لتبدّل جاكيت اشترته، والمتدرّب يشرح لها القواعد.
+sit.ar: زبونة تعود إلى المتجر لتستبدل سترة اشترتها، والمتدرّب يشرح لها القواعد.
 sit.en: A customer comes back to exchange a jacket she bought, and the trainee explains the rules to her.
 A: Guten Tag. Ich habe letzte Woche diese Jacke gekauft. Sie ist mir leider zu klein.
 B: Das tut mir leid. Haben Sie den Kassenbon dabei?
@@ -139,11 +139,11 @@ A: Kann ich nicht einfach das Geld zurückbekommen?
 B: Bei Umtausch ohne Mangel geben wir leider kein Geld zurück, nur einen Gutschein oder eine neue Ware.
 A: Na gut, dann bestellen Sie bitte Größe L.
 B: Gern. Ich brauche nur Ihre Telefonnummer, dann rufen wir Sie an.
-w: der Kassenbon, -s | إيصال الكاشير | receipt
-w: umtauschen | يبدّل | to exchange
+w: der Kassenbon, -s | إيصال الشراء | receipt
+w: umtauschen | يستبدل | to exchange
 w: innerhalb von | خلال | within
 w: der Werktag, -e | يوم عمل | working day
-w: der Gutschein, -e | القسيمة / الفاوتشر | voucher
+w: der Gutschein, -e | القسيمة | voucher
 w: der Mangel | العيب | defect
 q: Warum bringt Frau Wolf die Jacke zurück? | Sie ist zu klein. | Sie hat einen Mangel. | Die Farbe gefällt ihm nicht. | «Sie ist mir leider zu klein.» | It is too small.
 q: Wie lange kann man in diesem Geschäft umtauschen? | 14 Tage | 9 Tage | 3 Werktage | «innerhalb von vierzehn Tagen umtauschen» | 14 days.
@@ -152,25 +152,25 @@ q: Was bekommt man bei Umtausch ohne Mangel? | einen Gutschein oder neue Ware | 
 @field logistik | truck | A2–B1 | Fachkraft für Lagerlogistik | المخازن واللوجستيات (Fachkraft für Lagerlogistik) | Warehouse logistics
 x.ar: Ausbildung مزدوجة 3 سنوات (أو سنتان لـ Fachlagerist). استلام البضاعة، وفحصها، وتخزينها، وتجهيز الطلبات، والشحن، وقيادة الـ Gabelstapler بعد التدريب. العمل عملي، والأمان فيه أهم شيء.
 x.en: A 3-year dual Ausbildung (or 2 years as Fachlagerist): receiving, checking and storing goods, picking orders, shipping, and driving a forklift after training. Practical work where safety comes first.
-fact: Dauer | 3 Jahre (Fachlagerist: 2 Jahre), dual | 3 سنين (Fachlagerist: سنتين) مزدوجة | 3 years (Fachlagerist: 2), dual
+fact: Dauer | 3 Jahre (Fachlagerist: 2 Jahre), dual | 3 سنوات (Fachlagerist: سنتان)، تدريب مزدوج | 3 years (Fachlagerist: 2), dual
 fact: Deutsch | A2–B1 | A2–B1 | A2–B1
-fact: Vergütung | ca. 1.050–1.250 € brutto | حوالي 1050–1250 يورو قبل الضرايب | about €1,050–1,250 gross
+fact: Vergütung | ca. 1.050–1.250 € brutto | حوالي 1050–1250 يورو قبل الضرائب | about €1,050–1,250 gross
 link: BERUFENET – Fachkraft für Lagerlogistik (Bundesagentur für Arbeit) | https://web.arbeitsagentur.de/berufenet/beruf/27448
 vid: urnogSSq7fA | Fachkraft Lagerlogistik in 360° | Bundesagentur für Arbeit
 w: der Wareneingang | استلام البضاعة | goods receipt
 w: der Lieferschein, -e | إذن التسليم | delivery note
-w: die Palette, -n | البالتة | pallet
-w: der Karton, -s | الكرتونة | box
-w: beschädigt | متكسّر / تالف | damaged
-w: der Gabelstapler, - | الكلارك (الونش الصغير) | forklift
+w: die Palette, -n | منصة التحميل (الباليت) | pallet
+w: der Karton, -s | علبة الكرتون | box
+w: beschädigt | مكسور / تالف | damaged
+w: der Gabelstapler, - | الرافعة الشوكية | forklift
 w: kommissionieren | يجهّز الطلبات | to pick orders
-w: der Scanner, - | الاسكانر | scanner
+w: der Scanner, - | الماسح الضوئي | scanner
 w: das Regal, -e | الرف | rack, shelf
-w: die Sicherheitsschuhe (Pl.) | جزمة السيفتي | safety shoes
-w: die Warnweste, -n | الصديري العاكس | hi-vis vest
+w: die Sicherheitsschuhe (Pl.) | حذاء الأمان | safety shoes
+w: die Warnweste, -n | السترة العاكسة | hi-vis vest
 p: Die Lieferung ist unvollständig. | الشحنة ناقصة. | The delivery is incomplete.
 p: Zwei Kartons sind beschädigt, das notiere ich auf dem Lieferschein. | كرتونتان متضررتان، سأكتب ذلك على إذن التسليم. | Two boxes are damaged; I'll note it on the delivery note.
-p: Ohne Sicherheitsschuhe darfst du nicht ins Lager. | ممنوع تدخل المخزن من غير جزمة سيفتي. | You can't enter the warehouse without safety shoes.
+p: Ohne Sicherheitsschuhe darfst du nicht ins Lager. | ممنوع دخول المخزن من دون حذاء الأمان. | You can't enter the warehouse without safety shoes.
 
 @unit b-lo-eingang | B1 | Wareneingang: Die Lieferung stimmt nicht
 who: A=Frau Demir (Lagerleitung); B=Tobias (Azubi)
@@ -190,18 +190,18 @@ B: Verstanden. Und die anderen Paletten scanne ich ganz normal ein?
 A: Genau. Und denk an die Warnweste, gleich fahren hier die Stapler.
 w: laut Lieferschein | حسب إذن التسليم | according to the delivery note
 w: fehlen | ناقص | to be missing
-w: die Tour | المشوار (الرحلة) | (delivery) round
-w: nass | مبلول | wet
+w: die Tour | الرحلة (النقلة) | (delivery) round
+w: nass | مبتلّ | wet
 w: einlagern | يخزّن | to put into storage
 w: die Reklamationsfläche | مكان البضاعة المرفوضة | area for rejected goods
-w: einscannen | يعمل سكان | to scan in
-q: Wie viele Paletten fehlen? | zwei | zehn | zwölf | 12 مكتوبة و10 وصلت = ناقص 2. | 12 on paper, 10 delivered: 2 missing.
+w: einscannen | يمسح ضوئيًا | to scan in
+q: Wie viele Paletten fehlen? | zwei | zehn | zwölf | المكتوب 12 والواصل 10 = الناقص 2. | 12 on paper, 10 delivered: 2 missing.
 q: Was soll Tobias zuerst mit den nassen Kartons machen? | Fotos machen | sie ins Regal stellen | sie wegwerfen | «Dann bitte zuerst Fotos» | Take photos first.
 q: Was soll Tobias anziehen? | die Warnweste | Handschuhe | einen Helm | «denk an die Warnweste» | The hi-vis vest.
 
 @unit b-lo-kommission | A2 | Kommissionieren mit dem Scanner
 who: A=Frau Krause (Schichtleiterin); B=Daniel (Azubi)
-sit.ar: مسؤولة الوردية تشرح للمتدرّب كيف يجهّز طلبًا بالسكانر في المخزن.
+sit.ar: مسؤولة الوردية تشرح للمتدرّب كيف يجهّز طلبًا بالماسح الضوئي في المخزن.
 sit.en: The shift leader shows the trainee how to pick an order with the scanner in the warehouse.
 A: Daniel, heute kommissionierst du zum ersten Mal allein. Hast du den Scanner?
 B: Ja, hier. Was muss ich machen?
@@ -215,26 +215,26 @@ A: Zur Packstation am Tor zwei. Und denk an die Sicherheitsschuhe und die Warnwe
 B: Habe ich an. Wie viele Aufträge schaffe ich pro Stunde?
 A: Am Anfang vielleicht zehn. Keine Sorge, Genauigkeit ist wichtiger als Tempo.
 w: kommissionieren | يجهّز الطلبات من المخزن | to pick orders
-w: der Auftrag, Aufträge | الطلب / الأوردر | order
+w: der Auftrag, Aufträge | الطلب | order
 w: der Lagerplatz | مكان التخزين | storage location
 w: der Gang, Gänge | الممر | aisle
 w: die Fehlmenge | كمية ناقصة | shortage
-w: die Warnweste | السديري العاكس | high-visibility vest
+w: die Warnweste | السترة العاكسة | high-visibility vest
 q: Was scannt Daniel zuerst? | den Auftrag | den Artikel | das Paket | «Du scannst zuerst den Auftrag.» | The order.
 q: Was macht Daniel, wenn das Fach leer ist? | Er drückt auf „Fehlmenge" und sagt Bescheid. | Er nimmt einen anderen Artikel. | Er wartet eine Stunde. | «Dann drückst du auf „Fehlmenge" und sagst mir Bescheid.» | He presses "shortage" and tells her.
 q: Was ist am Anfang wichtiger? | Genauigkeit | Tempo | Pausen | «Genauigkeit ist wichtiger als Tempo.» | Accuracy.
 
-@field kfz | car | B1 | Kfz-Mechatroniker/in | ميكانيكا وكهربا العربيات (Kfz-Mechatroniker) | Car mechatronics technician
-x.ar: Ausbildung مزدوجة 3 سنين ونص في ورشة. صيانة، وكشف أعطال بالكمبيوتر، وكهربا العربيات، والعربيات الكهربا. وظيفة مطلوبة جدًا، والكلام فيها مع الزبون ومع الزمايل عن الأعطال والأسعار.
+@field kfz | car | B1 | Kfz-Mechatroniker/in | ميكانيكا وكهرباء السيارات (Kfz-Mechatroniker) | Car mechatronics technician
+x.ar: Ausbildung مزدوجة لمدة 3 سنوات ونصف في ورشة: الصيانة، وكشف الأعطال بالحاسوب، وكهرباء السيارات، والسيارات الكهربائية. وظيفة مطلوبة جدًا، والحديث فيها مع الزبائن والزملاء عن الأعطال والأسعار.
 x.en: A 3.5-year dual Ausbildung in a workshop: servicing, computer diagnostics, vehicle electrics and electric cars. Very much in demand; you talk with customers and colleagues about faults and prices.
-fact: Dauer | 3,5 Jahre, dual | 3 سنين ونص مزدوجة | 3.5 years, dual
+fact: Dauer | 3,5 Jahre, dual | 3 سنوات ونصف، تدريب مزدوج | 3.5 years, dual
 fact: Deutsch | B1 | B1 | B1
-fact: Vergütung | ca. 1.000–1.250 € brutto | حوالي 1000–1250 يورو قبل الضرايب | about €1,000–1,250 gross
+fact: Vergütung | ca. 1.000–1.250 € brutto | حوالي 1000–1250 يورو قبل الضرائب | about €1,000–1,250 gross
 link: BERUFENET – Kfz-Mechatroniker/in (Bundesagentur für Arbeit) | https://web.arbeitsagentur.de/berufenet/beruf/14799
 vid: fpRE1TmnLeo | Ausbildung in der Automobilbranche? | Bundesagentur für Arbeit
 w: die Werkstatt, -stätten | الورشة | workshop
 w: die Inspektion, -en | الصيانة الدورية | service
-w: der Reifen, - | الكاوتش | tyre
+w: der Reifen, - | الإطارات | tyre
 w: die Bremse, -n | الفرامل | brake
 w: der Ölwechsel | تغيير الزيت | oil change
 w: die Fehlermeldung, -en | رسالة عطل | error message
@@ -242,8 +242,8 @@ w: das Ersatzteil, -e | قطعة غيار | spare part
 w: der Kostenvoranschlag | تقدير التكلفة | cost estimate
 w: die Hebebühne, -n | الرافعة | lift
 w: der TÜV | الفحص الفني | MOT, roadworthiness test
-p: Was für ein Problem haben Sie mit dem Auto? | العربية فيها مشكلة إيه؟ | What's the problem with the car?
-p: Ich mache Ihnen einen Kostenvoranschlag. | سأعمل لحضرتك تقديرًا للتكلفة. | I'll give you a cost estimate.
+p: Was für ein Problem haben Sie mit dem Auto? | ما مشكلة السيارة؟ | What's the problem with the car?
+p: Ich mache Ihnen einen Kostenvoranschlag. | سأعدّ لك تقديرًا للتكلفة. | I'll give you a cost estimate.
 p: Das Auto ist morgen ab 16 Uhr fertig. | السيارة جاهزة غدًا من الساعة 4. | The car will be ready tomorrow from 4 pm.
 
 @unit b-kfz-annahme | B1 | Die Fahrzeugannahme
@@ -262,11 +262,11 @@ B: Natürlich, ohne Ihr Okay machen wir nichts. Ist das Ihre Handynummer hier im
 A: Ja, genau.
 B: Gut. Das Auto ist voraussichtlich morgen ab sechzehn Uhr fertig.
 w: bremsen | يفرمل | to brake
-w: quietschen | يزيّق | to squeak
-w: leuchten | ينوّر | to light up
-w: der Bremsbelag, -beläge | تيل الفرامل | brake pad
-w: den Fehlerspeicher auslesen | يقرا الأعطال بالكمبيوتر | to read the fault memory
-w: die Bremsscheibe, -n | طنبورة / ديسك الفرامل | brake disc
+w: quietschen | يصدر صريرًا | to squeak
+w: leuchten | يضيء | to light up
+w: der Bremsbelag, -beläge | بطانة المكابح | brake pad
+w: den Fehlerspeicher auslesen | يقرأ الأعطال بالحاسوب | to read the fault memory
+w: die Bremsscheibe, -n | أسطوانة / قرص المكابح | brake disc
 w: der Auftrag | أمر العمل | work order
 w: voraussichtlich | غالبًا / متوقع | probably
 q: Was ist das Problem? | Die Bremsen quietschen. | Der Motor startet nicht. | Ein Reifen ist kaputt. | «Mein Auto macht beim Bremsen so ein komisches Quietschen.» | The brakes squeak.
@@ -292,7 +292,7 @@ A: Danke, dann komme ich morgen um elf.
 w: die Werkstatt, Werkstätten | الورشة | garage, workshop
 w: abholen | يستلم | to pick up
 w: die Inspektion | الصيانة الدورية | service
-w: der Bremsbelag, -beläge | تيل الفرامل | brake pad
+w: der Bremsbelag, -beläge | بطانة المكابح | brake pad
 w: abgenutzt | مستهلك | worn
 w: die Erlaubnis | الإذن | permission
 q: Was hat die Werkstatt schon gemacht? | die Inspektion und den Ölwechsel | neue Bremsbeläge | nichts | «Wir haben die Inspektion gemacht und das Öl gewechselt.» | The service and the oil change.

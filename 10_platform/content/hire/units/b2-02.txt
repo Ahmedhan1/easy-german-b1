@@ -1,9 +1,9 @@
 @unit b2-02 | B2 | file-x | Kündigungen und Kundenbindung | إلغاء التعاقدات والاحتفاظ بالعميل | Cancellations and customer retention
-goal: Ich kann Laufzeit, Kündigungsfrist und Vertragsende korrekt erklären. | أقدر أشرح مدة العقد ومهلة الإلغاء ونهاية العقد صح.
-goal: Ich kann nach dem Kündigungsgrund fragen und ein passendes Halteangebot machen – ohne Druck. | أقدر أسأل عن سبب الإلغاء وأعرض عرض احتفاظ مناسب – من غير ضغط.
-goal: Ich kann die Entscheidung des Kunden respektieren und die Kündigung sauber bestätigen. | أقدر أحترم قرار العميل وأأكد الإلغاء بشكل نظيف.
-goal: Ich kann Zeitabläufe mit temporalen Konnektoren ausdrücken (bevor, nachdem, sobald, bis). | أقدر أعبّر عن تسلسل الوقت بأدوات الربط الزمنية (bevor, nachdem, sobald, bis).
-warm: Haben Sie schon einmal einen Vertrag gekündigt (Handy, Fitnessstudio)? War es leicht? | هل ألغيت عقدًا من قبل (موبايل، نادٍ رياضي)؟ هل كان سهلًا؟
+goal: Ich kann Laufzeit, Kündigungsfrist und Vertragsende korrekt erklären. | أستطيع أن أشرح مدة العقد ومهلة الإلغاء ونهاية العقد بشكل صحيح.
+goal: Ich kann nach dem Kündigungsgrund fragen und ein passendes Halteangebot machen – ohne Druck. | أستطيع أن أسأل عن سبب الإلغاء وأقدّم عرضًا مناسبًا للاحتفاظ بالعميل دون ضغط.
+goal: Ich kann die Entscheidung des Kunden respektieren und die Kündigung sauber bestätigen. | أستطيع أن أحترم قرار العميل وأؤكد الإلغاء بوضوح.
+goal: Ich kann Zeitabläufe mit temporalen Konnektoren ausdrücken (bevor, nachdem, sobald, bis). | أستطيع أن أعبّر عن تسلسل الوقت بأدوات الربط الزمنية (bevor, nachdem, sobald, bis).
+warm: Haben Sie schon einmal einen Vertrag gekündigt (Handy, Fitnessstudio)? War es leicht? | هل ألغيت عقدًا من قبل (هاتف، نادٍ رياضي)؟ هل كان ذلك سهلًا؟
 warm: Ist es fair, wenn eine Firma beim Kündigen ein Angebot macht? Wo ist die Grenze? | هل من العدل أن تعرض الشركة عرضًا وقت الإلغاء؟ أين الحد؟
 warm: Warum ist ein Kunde, der kündigt, für die Firma trotzdem wichtig? | لماذا يبقى العميل الذي يلغي مهمًا للشركة؟
 
@@ -32,27 +32,27 @@ w: der Anbieter, - | مقدم الخدمة | provider | Ich wechsle zu einem and
 w: die Rufnummernmitnahme | نقل الرقم إلى شركة أخرى | number porting | Die Rufnummernmitnahme ist kostenlos.
 w: die Lastschrift, -en | الخصم المباشر من الحساب | direct debit | Die letzte Lastschrift erfolgt im April.
 w: der Grund, Gründe | السبب | reason | Darf ich nach dem Grund fragen?
-w: unverbindlich | من غير التزام | without obligation | Das Angebot ist völlig unverbindlich.
+w: unverbindlich | من دون التزام | without obligation | Das Angebot ist völlig unverbindlich.
 w: die Entscheidung respektieren | يحترم القرار | to respect the decision | Ich respektiere Ihre Entscheidung natürlich.
 w: das Einschreiben, - | جواب مسجّل | registered letter | Schicken Sie die Kündigung per Einschreiben.
-w: der Kündigungsbutton | زرار الإلغاء على الموقع | cancellation button | Sie können auch online über den Kündigungsbutton kündigen.
+w: der Kündigungsbutton | زر الإلغاء على الموقع | cancellation button | Sie können auch online über den Kündigungsbutton kündigen.
 w: nachweislich | بإثبات | demonstrably | Die Kündigung muss nachweislich eingehen.
 
 r: Grund | Darf ich fragen, warum Sie kündigen möchten? Das hilft uns, besser zu werden. | هل يمكن أن أعرف لماذا تريد الإلغاء؟ هذا يساعدنا على التحسّن.
 r: Frist | Ihr Vertrag läuft noch bis zum 30. Juni. Danach ist er monatlich kündbar. | عقدك سارٍ حتى 30 يونيو. بعد ذلك يمكنك إلغاؤه شهرًا بشهر.
 r: Angebot | Bevor ich die Kündigung aufnehme: Darf ich Ihnen ein unverbindliches Angebot zeigen? | قبل أن أسجّل الإلغاء: هل تسمح أن أعرض عليك عرضًا بدون أي التزام؟
-r: Angebot | Wenn Sie bleiben, könnte ich Ihnen den Tarif für 19,99 statt 34,99 Euro anbieten. | لو فضلت معانا، أقدر أعرض عليك الباقة بـ 19.99 بدل 34.99 يورو.
+r: Angebot | Wenn Sie bleiben, könnte ich Ihnen den Tarif für 19,99 statt 34,99 Euro anbieten. | إذا بقيت معنا، يمكنني أن أعرض عليك الباقة بـ 19.99 بدل 34.99 يورو.
 r: Respekt | Ich verstehe, und ich respektiere Ihre Entscheidung natürlich. | فاهم، وطبعًا بحترم قرارك.
 r: Bestätigen | Ich habe Ihre Kündigung zum 30. Juni aufgenommen. Die Bestätigung bekommen Sie innerhalb von 24 Stunden per E-Mail. | سجّلت إلغاءك حتى 30 يونيو. سيصلك التأكيد على الإيميل خلال 24 ساعة.
-r: Ablauf | Sobald der neue Anbieter die Rufnummernmitnahme beantragt, kümmern wir uns um den Rest. | أول ما الشركة الجديدة تطلب نقل الرقم، إحنا هنكمّل الباقي.
+r: Ablauf | Sobald der neue Anbieter die Rufnummernmitnahme beantragt, kümmern wir uns um den Rest. | بمجرد أن تطلب الشركة الجديدة نقل الرقم، سنتولّى نحن الباقي.
 r: Ablauf | Nachdem der Vertrag beendet ist, wird keine Lastschrift mehr eingezogen. | بعد انتهاء العقد لا يوجد أي خصم آخر من الحساب.
 r: Abschluss | Falls Sie es sich anders überlegen, sind Sie jederzeit wieder willkommen. | إذا غيّرت رأيك، فأنت مرحّب بك في أي وقت.
 
 who: A | Ahmed Samir, Kundenservice MobilNet | أحمد سمير، خدمة عملاء MobilNet
-who: B | Frau Lehmann, Kundin | فراو ليمان، عميلة
+who: B | Frau Lehmann, Kundin | السيدة ليمان، عميلة
 sit: Frau Lehmann ist seit vier Jahren Kundin. Sie zahlt 34,99 Euro im Monat und möchte zu einem billigeren Anbieter wechseln. Ahmed darf bis zu 15 Euro Rabatt anbieten. | السيدة ليمان عميلة منذ 4 سنوات. تدفع 34.99 يورو في الشهر وتريد الانتقال إلى شركة أرخص. مسموح لأحمد أن يعرض خصمًا حتى 15 يورو.
-A: MobilNet Kundenservice, Ahmed Samir. Was kann ich für Sie tun? | خدمة عملاء MobilNet، أحمد سمير. أقدر أساعدك في إيه؟
-B: Guten Tag, Lehmann. Ich möchte meinen Handyvertrag kündigen. | أهلًا، معك ليمان. أريد أن ألغي عقد الموبايل.
+A: MobilNet Kundenservice, Ahmed Samir. Was kann ich für Sie tun? | خدمة عملاء MobilNet، أحمد سمير. كيف أستطيع أن أساعدك؟
+B: Guten Tag, Lehmann. Ich möchte meinen Handyvertrag kündigen. | أهلًا، معك ليمان. أريد أن ألغي عقد الهاتف.
 A: Das kann ich gern für Sie aufnehmen, Frau Lehmann. Darf ich vorher nach dem Grund fragen? Das hilft uns, besser zu werden. | أستطيع أن أسجّل ذلك بكل سرور يا سيدة ليمان. هل يمكن قبلها أن أعرف السبب؟ هذا يساعدنا على التحسّن.
 B: Ganz ehrlich: Es ist zu teuer. Bei einem anderen Anbieter bekomme ich doppelt so viele Daten für zwanzig Euro. | بصراحة: غالٍ جدًا. عند شركة أخرى سأحصل على ضعف الإنترنت بعشرين يورو.
 A: Das verstehe ich gut. Sie sind seit vier Jahren bei uns, und Ihr Tarif ist inzwischen wirklich nicht mehr aktuell. Bevor ich die Kündigung aufnehme: Darf ich Ihnen ein unverbindliches Angebot zeigen? | أفهم ذلك جيدًا. أنتِ معنا منذ 4 سنوات، وباقتكِ أصبحت قديمة فعلًا. قبل أن أسجّل الإلغاء: هل تسمحين أن أعرض عليكِ عرضًا بدون أي التزام؟
@@ -61,7 +61,7 @@ A: Wenn Sie bleiben, bekommen Sie 40 Gigabyte für 19,99 Euro statt 30 Gigabyte 
 B: Hm. Warum bekomme ich das erst, nachdem ich kündigen will? | همم. ولماذا لم أحصل على هذا إلا بعد أن قررت الإلغاء؟
 A: Das ist eine berechtigte Frage. Ehrlich gesagt hätten wir Ihnen das früher anbieten sollen. Ich kann es Ihnen jetzt aber sofort aktivieren. | سؤال في محله. بصراحة كان يجب أن نعرضه عليكِ قبل ذلك. لكن أستطيع أن أفعّله لكِ الآن حالًا.
 B: Nein, danke. Ich habe mich schon entschieden. Ich habe den neuen Vertrag gestern unterschrieben. | لا، شكرًا. لقد قررت. وقّعت العقد الجديد أمس.
-A: Ich verstehe, und ich respektiere Ihre Entscheidung natürlich. Möchten Sie Ihre Rufnummer mitnehmen? | فاهم، وطبعًا بحترم قرارك. تحبي تنقلي رقمك معاكي؟
+A: Ich verstehe, und ich respektiere Ihre Entscheidung natürlich. Möchten Sie Ihre Rufnummer mitnehmen? | أفهم ذلك، وأحترم قرارك طبعًا. هل تريدين نقل رقمك معك؟
 B: Ja, unbedingt. Wie lange dauert das? | نعم بالتأكيد. كم سيستغرق ذلك؟
 A: Sobald Ihr neuer Anbieter die Mitnahme beantragt, wird die Nummer am Tag des Vertragsendes umgestellt. Bis dahin können Sie ganz normal telefonieren. | بمجرد أن تطلب الشركة الجديدة النقل، يُنقل الرقم يوم نهاية العقد. وحتى ذلك الوقت يمكنكِ الاتصال بشكل عادي.
 B: Und wann genau endet mein Vertrag? | ومتى ينتهي عقدي بالضبط؟
@@ -78,11 +78,11 @@ gr: فرق مهم: bevor (أداة ربط + جملة) ≠ vor (حرف جر + ا�
 gt: Konnektor | Bedeutung | Beispiel
 gt: bevor | قبل أن | Bevor ich kündige, vergleiche ich die Tarife.
 gt: nachdem | بعد ما | Nachdem der Vertrag beendet ist, wird nichts mehr abgebucht.
-gt: sobald | أول ما | Sobald die Bestätigung kommt, melde ich mich.
+gt: sobald | بمجرد أن | Sobald die Bestätigung kommt, melde ich mich.
 gt: bis | إلى أن | Bis die Nummer umgestellt wird, telefonieren Sie normal.
 gt: seitdem | من ساعة ما | Seitdem ich den neuen Tarif habe, spare ich 15 Euro.
 gx: Bevor ich die Kündigung aufnehme, darf ich Ihnen ein Angebot zeigen? | قبل أن أسجّل الإلغاء، هل تسمح أن أعرض عليك عرضًا؟
-gx: Sobald Ihr neuer Anbieter die Mitnahme beantragt, wird die Nummer umgestellt. | أول ما الشركة الجديدة تطلب النقل، الرقم هيتحوّل.
+gx: Sobald Ihr neuer Anbieter die Mitnahme beantragt, wird die Nummer umgestellt. | بمجرد أن تطلب الشركة الجديدة النقل، سيُنقل الرقم.
 gx: Nachdem der Vertrag beendet ist, wird keine Lastschrift mehr eingezogen. | بعد انتهاء العقد لا يوجد خصم آخر.
 gq: ___ Sie kündigen, prüfen Sie bitte Ihre Mindestlaufzeit. | Bevor ; Nachdem ; Seitdem | قبل أن → Bevor.
 gq: ___ die Bestätigung da ist, wissen Sie das genaue Vertragsende. | Sobald ; Bevor ; Während | أول ما → Sobald.
@@ -98,10 +98,10 @@ mist: Sie müssen bleiben, sonst verlieren Sie Ihre Nummer. | Sie können Ihre N
 
 q: Warum möchte Frau Lehmann kündigen? | Ihr Vertrag ist zu teuer. ; Das Netz ist schlecht. ; Sie zieht ins Ausland. | غالي.
 q: Was bietet Ahmed an? | 40 GB für 19,99 € ohne neue Mindestlaufzeit ; ein neues Handy ; zwei Monate gratis | العرض.
-q: Warum nimmt sie das Angebot nicht an? | Sie hat schon einen neuen Vertrag unterschrieben. ; Es ist zu teuer. ; Sie mag Ahmed nicht. | مضت امبارح.
+q: Warum nimmt sie das Angebot nicht an? | Sie hat schon einen neuen Vertrag unterschrieben. ; Es ist zu teuer. ; Sie mag Ahmed nicht. | وقّعت أمس.
 q: Wann endet ihr Vertrag? | am 30. Juni ; morgen ; in 24 Monaten | 30 يونيو.
-q: Wie reagiert Ahmed auf die kritische Frage („Warum erst jetzt?“)? | Er gibt zu, dass man es früher hätte anbieten sollen. ; Er wird unfreundlich. ; Er ignoriert die Frage. | بيعترف بصراحة.
-rf: Frau Lehmann muss ihre Nummer abgeben. | f | تقدر تنقلها.
+q: Wie reagiert Ahmed auf die kritische Frage („Warum erst jetzt?“)? | Er gibt zu, dass man es früher hätte anbieten sollen. ; Er wird unfreundlich. ; Er ignoriert die Frage. | يعترف بصراحة.
+rf: Frau Lehmann muss ihre Nummer abgeben. | f | يمكنك نقلها.
 rf: Ahmed bedankt sich für die Treue der Kundin. | r | „Danke, dass Sie vier Jahre bei uns waren.“
 rf: Die Bestätigung kommt per Post in zwei Wochen. | f | بالإيميل خلال 24 ساعة.
 
@@ -110,13 +110,13 @@ tr: عقدك سارٍ حتى 30 يونيو. | Ihr Vertrag läuft noch bis zum 30
 tr: قبل أن أسجّل الإلغاء، هل تسمح أن أعرض عليك عرضًا؟ | Bevor ich die Kündigung aufnehme, darf ich Ihnen ein Angebot zeigen?
 tr: طبعًا بحترم قرارك. | Ich respektiere Ihre Entscheidung natürlich.
 tr: سيصلك التأكيد على الإيميل خلال 24 ساعة. | Die Bestätigung bekommen Sie innerhalb von 24 Stunden per E-Mail.
-tr: أول ما الشركة الجديدة تطلب النقل، الرقم هيتحوّل. | Sobald der neue Anbieter die Mitnahme beantragt, wird die Nummer umgestellt.
+tr: بمجرد أن تطلب الشركة الجديدة النقل، سيُنقل الرقم. | Sobald der neue Anbieter die Mitnahme beantragt, wird die Nummer umgestellt.
 tr: إذا غيّرت رأيك، فأنت مرحّب بك في أي وقت. | Falls Sie es sich anders überlegen, sind Sie jederzeit wieder willkommen.
 shadow: 3, 5, 7, 11, 13, 15, 17
 dict: 5, 9, 13, 15, 17
 
 role: A | Agent/in Fitnessstudio | Ein Mitglied kündigt, weil es umzieht. Klären Sie Frist und Vertragsende, prüfen Sie ein faires Angebot (z. B. Studio in der neuen Stadt), respektieren Sie ein Nein und bestätigen Sie alles. | عضو يلغي لأنه سينتقل. وضّح المهلة ونهاية العقد، اعرض عرضًا عادلًا (مثلًا فرع في المدينة الجديدة)، احترم الرفض وأكّد كل شيء.
-role: B | Mitglied | Sie ziehen in eine Stadt ohne Filiale. Sie haben gehört, dass man bei Umzug früher kündigen darf. Sie wollen das schriftlich. Werden Sie ungeduldig, wenn der Agent zweimal ein Angebot macht. | ستنتقل إلى مدينة ليس فيها فرع. سمعت أن الإلغاء المبكر ممكن في حالة الانتقال، وتريد ذلك مكتوبًا. تضايق إذا عرض الموظف عرضه مرتين.
+role: B | Mitglied | Sie ziehen in eine Stadt ohne Filiale. Sie haben gehört, dass man bei Umzug früher kündigen darf. Sie wollen das schriftlich. Werden Sie ungeduldig, wenn der Agent zweimal ein Angebot macht. | ستنتقل إلى مدينة ليس فيها فرع. سمعت أن الإلغاء المبكر ممكن في حالة الانتقال، وتريد ذلك مكتوبًا. انزعج إذا كرر الموظف عرضه مرتين.
 
 write: Schreiben Sie die Kündigungsbestätigung an Frau Lehmann: Dank, Vertragsende, Rufnummernmitnahme, letzte Lastschrift, Hinweis „jederzeit willkommen“. Benutzen Sie mindestens drei temporale Konnektoren. | اكتب تأكيد الإلغاء للسيدة ليمان: شكر، نهاية العقد، نقل الرقم، آخر خصم، وجملة „أنتِ مرحّب بكِ في أي وقت“. استخدم 3 أدوات ربط زمنية على الأقل. | 90 | 130
 model: Sehr geehrte Frau Lehmann,
