@@ -4,7 +4,7 @@ Branch `claude/modest-newton-xiq6q4` (from `improve/platform-qa` @ 0876ce8d). He
 The original Codex workspace was not available; all work was rebuilt from 0876ce8d.
 
 ## State 2026-12-24 evening (read this first): one place for the student, one place for the trainer
-- **Live:** website Pages `@PAGES@` = commit @SHA@ (rollback `f7c88fe0`). Books Worker `easygerman-a1` `@BW@` (rollback `2f4b5fdf`), Pages `easydeutsch` unchanged.
+- **Live:** website Pages `f2125e82` = commit 61ca311c (rollback `f7c88fe0`). Books Worker `easygerman-a1` `242379ba` (rollback `2f4b5fdf`), Pages `easydeutsch` `3a62e6e7`. Live checks after the release: live_smoke 98 (one line: statistics script blocked in the sandbox), seo 235, bots 186.
 - **Why:** a paying student had handed in 12 times for 5 tasks (no "it arrived" message, an 80 % rule that asked for new versions, 15 old duplicate tasks), four different "todays", about 26 menu entries, and the publishers' books in no plan.
 - **One calculation** of the student's day (`dayData`, `dayCalc`, `dayOf` in `_worker.js`) for `/api/me/day`, `/api/admin/desk` and `/api/admin/student`. Lessons, homework and book chapters tick by themselves; the rest is ticked by hand. Tables `student_tasks`, `session_log` (created on first use).
 - **Student:** `#home` = "يومي" (`app/today.js`: steps in order, step bar at the bottom of every lesson), `#hw` (to do now, with your trainer, corrected), `#mybooks` (this week's chapters from the plan, then the shelf), `#msgs`; everything else in folded groups. Accounts without a plan, and children, keep their old start page. A handed-in homework always counts; only "ask for a change" by the trainer reopens it.
