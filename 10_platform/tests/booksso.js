@@ -25,9 +25,9 @@ let pass = 0, fail = 0; const ok = (name, cond, extra = '') => { cond ? pass++ :
     const en = await api('students', { id: uid, action: 'enroll', levels: ['A1'], package: 'a1', months: 2, sessions: 0, trainer_id: '' });
     const key = en.lic_key; ok('enrolled, key created', !!key);
     // the dashboard buttons use the one-click link
-    await sp.goto(L + '/app/'); await sp.waitForSelector('#view .btn.gold');
+    await sp.goto(L + '/app/#mybooks'); await sp.waitForSelector('#view a[href*="books"]');
     const hrefs = await sp.$$eval('a[href*="books"]', (as) => as.map((a) => a.getAttribute('href')));
-    ok('dashboard book buttons use /api/me/books', hrefs.length >= 2 && hrefs.every((h) => h === '/api/me/books' || h.startsWith('/api/me/books?to=')), JSON.stringify(hrefs));
+    ok('the buttons of «My books» use /api/me/books', hrefs.length >= 2 && hrefs.every((h) => h === '/api/me/books' || h.startsWith('/api/me/books?to=')), JSON.stringify(hrefs));
     // one click → signed in on the books site, landing on the asked level
     await sp.goto(L + '/api/me/books?to=/a1'); await sp.waitForURL(BK + '/a1', { timeout: 15000 }).catch(() => {});
     ok('one click lands on the books level page', sp.url() === BK + '/a1', sp.url());

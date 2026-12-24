@@ -56,7 +56,7 @@ const AUDIO = Buffer.concat([Buffer.from([0x1a, 0x45, 0xdf, 0xa3]), Buffer.alloc
     const as = (await get(s.c, '/api/me/assignments')).j; const list = Array.isArray(as) ? as : as.items || as.assignments || [];
     const up = await upload(s.c, 'hw');
     ok(up.j?.key, `student ${i + 1} uploads a recording`);
-    const sub = await post(s.c, '/api/me/submit', { assignment_id: list[0].id, text: 'Ich heiße Test und ich komme aus Kairo. Ich wohne in Gizeh.', audio_key: up.j.key });
+    const sub = await post(s.c, '/api/me/submit', { assignment_id: list.find((x) => x.required).id, text: 'Ich heiße Test und ich komme aus Kairo. Ich wohne in Gizeh.', audio_key: up.j.key });
     ok(sub.j?.ok, `student ${i + 1} hands in homework with the recording`);
     s.audio = up.j.key; s.list = list;
     await post(s.c, '/api/me/messages', { body: `Hallo von Student ${i + 1}` });

@@ -61,8 +61,8 @@ const stamp = () => String(Date.now()).slice(-7) + Math.floor(Math.random() * 90
       const A = await g.newPage(); await A.goto(L + '/admin/'); await A.fill('#pw', process.env.ADMIN_PW || 'local-test-pass-123'); await A.click('#lf button'); await A.waitForSelector('.kpi', { timeout: 20000 });
       const en = await A.evaluate((uid) => fetch('/api/admin/students', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id: uid, action: 'enroll', levels: ['A1'], package: 'test', months: 1, sessions: 0, trainer_id: '' }) }).then((x) => x.json()), uid);
       ok(`${dev}: setup: enrolled`, en.ok, JSON.stringify(en));
-      await q.reload(); await appReady(q);   // a goto to the same #home only changes the hash (no reload)
-      ok(`${dev}: enrolled without certificate details: reminder card with a button to the profile`, !!(await q.waitForSelector('#view [data-go="profile"]', { timeout: 8000 }).catch(() => null)));
+      await q.goto(q.url().split('#')[0] + '#stats'); await q.reload(); await appReady(q);
+      ok(`${dev}: enrolled without certificate details: reminder card («My progress») with a button to the profile`, !!(await q.waitForSelector('#view [data-go="profile"]', { timeout: 8000 }).catch(() => null)));
       await g.close();
     }
     ok('no JS errors', !errs.length, errs.slice(0, 3).join(' | '));

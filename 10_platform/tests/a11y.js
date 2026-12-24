@@ -24,7 +24,7 @@ const audit = async (p) => { await p.addScriptTag({ content: AXE });
       // signed in as the enrolled test student
       await p.goto(L + '/account/'); const r = await p.evaluate((s) => fetch('/api/auth/login', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(s) }).then((x) => x.json()), ST);
       if (!r.ok) throw new Error('student login ' + JSON.stringify(r));
-      await p.goto(L + '/app/?lang=en#home'); await p.waitForSelector('#view .card', { timeout: 20000 }); await p.waitForTimeout(1500); await check('/app/ dashboard'); await p.goto(L + '/app/?lang=en#plan'); await p.waitForSelector('.dpT', { timeout: 20000 }).catch(() => {}); await p.waitForTimeout(600); await check('/app/ daily plan');
+      await p.goto(L + '/app/?lang=en#home'); await p.waitForSelector('#view .card, #tdHead', { timeout: 20000 }); await p.waitForTimeout(1500); await check('/app/ dashboard'); await p.goto(L + '/app/?lang=en#plan'); await p.waitForSelector('.dpT', { timeout: 20000 }).catch(() => {}); await p.waitForTimeout(600); await check('/app/ daily plan');
       await p.goto(L + '/app/?lang=en#prep'); await p.waitForSelector('#mockCard', { timeout: 20000 }).catch(() => {}); await p.waitForTimeout(800); await check('/app/ exam training');
       await c.close();
     }

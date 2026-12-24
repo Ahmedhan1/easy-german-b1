@@ -736,7 +736,7 @@ const KIND = { gespraech: "", telefon: "", durchsage: "", interview: "", monolog
           // one module open at a time (the current one), the others folded with their count – like a course syllabus
           return `<details class="card lw${d ? " ok" : ""}${cur ? " cur" : ""}" style="margin-bottom:10px"${cur || (!p.next && i === 0) ? " open" : ""}><summary><div class="n">${d ? "✓" : i + 1}</div><div class="b"><h3>${icon(s.ic)} ${s.t}${s.items.length ? ` <span class="small muted" style="font-weight:600">· ${nd}/${s.items.length}</span>` : ""}</h3><p class="muted mt0" style="margin-bottom:0">${s.x}</p></div></summary><div class="b">
           <div class="it">${s.link ? `<a class="btn navy sm" href="${esc(s.link)}">${L.open} ${lang === "ar" ? "←" : "→"}</a>` : ""}${s.go ? goBtn(s.go, L.open + (s.n ? ` · ${s.n} ${L.due}` : ""), "navy") : ""}${s.items.map((it) => goBtn(it.go, (it.done ? "✓ " : "") + esc(it.t), it.done ? "soft" : "soft")).join("")}${(s.lock || []).map(lockBtn).join("")}</div>${s.lock && s.lock.length ? `<p class="small" style="margin:10px 0 0"><a href="#shop" data-go="shop">🔒 ${esc(TQ[2](s.lock.length))} – ${esc(TQ[1])} ${lang === "ar" ? "←" : "→"}</a></p>` : ""}</div></details>`; }).join("");
-      V.onclick = (e) => onLv(e);
+      V.onclick = (e) => { onLv(e); };
     },
     async read(lv, id) {
       css(); await DD.on(ready); lv = myLv(lv); const R = await DD.on(data("reading"));
@@ -744,7 +744,7 @@ const KIND = { gespraech: "", telefon: "", durchsage: "", interview: "", monolog
       if (!id) {
         const T = R.texts.filter((t) => t.lv === lv);
         V.innerHTML = top(L.read) + `<p class="muted">${L.readX}</p>` + lvBar(lv, "read") + `<div class="grid g2">` + T.map((t) => `<div class="card tcard" role="button" tabindex="0" data-lgo='${esc(JSON.stringify(["read", lv, t.id]))}'>${t.img ? `<img src="/learn/img/${esc(t.img)}" alt="" loading="lazy" style="background:#EEF2F8">` : `<div style="height:8px"></div>`}<div class="b"><h3 class="mt0 de">${esc(t.title)}</h3><p class="muted mt0">${esc(lang === "de" ? "" : t[lang] || t.en)}</p><span class="pill">${t.words} ${L.words}</span> <span class="pill">${t.min} ${L.min}</span> <span class="pill">${NN(t, "q")} ${L.qs}</span>${got("read", t.id) ? ` <span class="pill" style="background:#E8F7EE">✓ ${P.read[t.id]}%</span>` : ""}</div></div>`).join("") + `</div>` + myWords(R);
-        V.onclick = (e) => onLv(e); return;
+        V.onclick = (e) => { onLv(e); }; return;
       }
       const t = R.texts.find((x) => x.id === id); if (!t) return views.read(lv);
       const W = /[A-Za-zÄÖÜäöüßé]+(?:-[A-Za-zÄÖÜäöüßé0-9]+)*/g, sv = P.words || {};
@@ -772,7 +772,7 @@ const KIND = { gespraech: "", telefon: "", durchsage: "", interview: "", monolog
         V.innerHTML = top(L.write) + `<p class="muted">${L.writeX}</p><p class="muted" style="font-size:.85em">ⓘ ${L.wNote}</p>` + lvBar(lv, "write") +
           `<div class="card" style="margin-bottom:14px"><b>${L.steps}</b><ol style="margin:8px 0 0">${Wd.steps.map((s) => `<li>${esc(tx(s))}</li>`).join("")}</ol></div>` +
           `<div class="grid g2">` + T.map((t) => `<div class="card pc">${t.img ? `<img class="cpic" src="/learn/img/${esc(t.img)}" alt="" width="768" height="512" loading="lazy" decoding="async">` : pic(t.id)}<span class="pill de">${esc(t.exam)}</span> <span class="pill">${t.words[0]}–${t.words[1]} ${L.wc}</span> <span class="pill">${t.min} ${L.min}</span>${doneU(lv, "write", t.id) ? ` <span class="pill" style="background:#E8F7EE">✓${(P.write || {})[t.id] > 1 ? ` ${L.best}: ${P.write[t.id]}` : ""}</span>` : ""}<p class="de" style="margin:10px 0 6px;direction:ltr;text-align:left">${esc(t.t)}</p>${lang === "de" ? "" : `<p class="muted mt0">${esc(t.ar && lang === "ar" ? t.ar : "")}</p>`}${goBtn(["write", lv, t.id], L.open + (lang === "ar" ? " ←" : " →"))}</div>`).join("") + `</div>`;
-        V.onclick = (e) => onLv(e); return;
+        V.onclick = (e) => { onLv(e); }; return;
       }
       const t = Wd.tasks.find((x) => x.id === id); if (!t) return views.write(lv);
       let HW = hwOf(lv, "write", t.id); const open0 = HW && HW.st !== "pass";
@@ -826,7 +826,7 @@ const KIND = { gespraech: "", telefon: "", durchsage: "", interview: "", monolog
     async prep(lv, testId) {
       css(); lv = myLv(lv); const E = await DD.on(data("exams")), X = (E.levels || {})[lv];
       // a level outside the plan: only the level bar with its lock card (the exam data of that level is not sent)
-      if (!X) { V.innerHTML = top(L.prep + ` <span class="de">${lv}</span>`) + `<p class="muted">${L.prepX}</p>` + lvBar(lv, "prep"); V.onclick = (e) => onLv(e); return; }
+      if (!X) { V.innerHTML = top(L.prep + ` <span class="de">${lv}</span>`) + `<p class="muted">${L.prepX}</p>` + lvBar(lv, "prep"); V.onclick = (e) => { onLv(e); }; return; }
       // «mock» (older links, the homework plan) opens the exam in progress, else the first one not done yet
       if (testId === "mock") { const sts = Array.from({ length: MOCKS }, (_, i) => mockState(lv, i + 1)); let n = sts.findIndex((x) => x && x.started && !x.done) + 1 || sts.findIndex((x) => !x || !x.done) + 1 || 1; return mockExam(lv, false, n); }
       const mn = /^mock([1-4])$/.exec(testId || ""); if (mn) return mockExam(lv, false, +mn[1]);
@@ -848,7 +848,7 @@ const KIND = { gespraech: "", telefon: "", durchsage: "", interview: "", monolog
         `<h3>${icon("world")} ${L.official}</h3><div class="card rel">${X.official.map((o) => `<a href="${esc(o.u)}" target="_blank" rel="noopener" class="de" style="display:block;margin:6px 0">${esc(o.t)} ↗</a>`).join("")}</div>` +
         (X.kb ? `<div class="card" style="margin-top:12px"><h3 class="mt0">${icon("book-2")} ${L.kb}</h3><p class="de mt0">${esc(X.kb.t)}</p><a class="btn navy sm" href="${esc(booksTo("/band" + X.kb.band + "/"))}">${L.open} ↗</a></div>` : "") +
         `<h3>${icon("sparkles")} ${L.tips}</h3><div class="card"><ul style="margin:0">${E.general.map((g) => `<li>${esc(tx(g))}</li>`).join("")}</ul></div>`;
-      V.onclick = (e) => onLv(e);
+      V.onclick = (e) => { onLv(e); };
     },
     async fun(lv, id) {
       const plFor = (F, l) => { const c = (x) => { const [a, b] = (x.range || x.lv).split("–").map((q) => LV.indexOf(q)); return LV.slice(a, (b === undefined ? a : b) + 1); };   // a playlist marked "B2–C1" belongs to both levels
@@ -865,7 +865,7 @@ const KIND = { gespraech: "", telefon: "", durchsage: "", interview: "", monolog
               its.map((t) => `<div class="card tcard" role="button" tabindex="0" data-lgo='${esc(JSON.stringify(["fun", lv, t.id]))}'>${t.yt ? `<img src="https://i.ytimg.com/vi/${esc(t.yt)}/mqdefault.jpg" alt="" loading="lazy">` : `<div aria-hidden="true" style="aspect-ratio:16/9;display:grid;place-items:center;font-size:34px;background:linear-gradient(135deg,#1E2A44,#3A4C75)">🔒</div>`}<div class="b"><b class="de">${esc(t.t)}</b><br><span class="pill de">${t.lv}</span> <span class="pill">${esc(t.len)}</span>${got("fun", t.id) ? ' <span class="pill" style="background:#E8F7EE">✓</span>' : ""}</div></div>`).join("") + `</div>`; }).join("") +
           (plFor(F, lv).length ? `<h3 id="plH">${icon("player-play")} ${L.plT}</h3><p class="muted mt0">${L.plX}</p><div class="grid g2" style="grid-template-columns:repeat(auto-fill,minmax(220px,1fr))">` +
             plFor(F, lv).map((x) => `<div class="card tcard pl" role="button" tabindex="0" data-lgo='${esc(JSON.stringify(["fun", lv, x.id]))}'><img src="https://i.ytimg.com/vi/${esc(x.img)}/mqdefault.jpg" alt="" loading="lazy"><div class="b"><b class="de">${esc(x.t)}</b><br><span class="pill de">${x.range || x.lv}</span> <span class="pill">▶ ${x.vids ? x.vids.length + " " + L.plV : x.pl ? L.plN : "1h"}</span>${got("fun", x.id) ? ' <span class="pill" style="background:#E8F7EE">✓</span>' : ""}<p class="small muted" style="margin:6px 0 0">${esc(tx(x.x))}</p></div></div>`).join("") + `</div>` : "");
-        V.onclick = (e) => onLv(e); if ($("#plJump")) $("#plJump").onclick = () => $("#plH").scrollIntoView({ behavior: "smooth" }); return;
+        V.onclick = (e) => { onLv(e); }; if ($("#plJump")) $("#plJump").onclick = () => $("#plH").scrollIntoView({ behavior: "smooth" }); return;
       }
       const pl = (F.playlists || []).find((x) => x.id === id);
       if (pl) {
@@ -965,7 +965,7 @@ const KIND = { gespraech: "", telefon: "", durchsage: "", interview: "", monolog
         const T = G.topics.filter((g) => g.lv === lv), weak = T.filter((g) => PG[g.id] > 1 && PG[g.id] < 70);
         V.innerHTML = top(L.gram) + `<p class="muted">${L.gramX}</p>` + lvBar(lv, "gram") + (weak.length ? `<div class="card" style="margin-bottom:12px;border-inline-start:4px solid var(--gold)"><b>${L.gRev}</b><div class="it" style="margin-top:8px">${weak.map((g) => goBtn(["gram", lv, g.id], `${esc(g.de)} · ${PG[g.id]}%`, "soft")).join("")}</div></div>` : "") +
           `<div class="grid g2">` + T.map((g, i) => `<div class="card pc">${pic(g.id)}<span class="pill">${i + 1}</span>${PG[g.id] ? ` <span class="pill" style="background:${PG[g.id] >= 70 ? "#E8F7EE" : "#FFF4E0"}">${PG[g.id] > 1 ? PG[g.id] + "%" : "✓"}</span>` : ""}<h3 style="margin:8px 0 4px">${ttl(g)}</h3><p class="muted mt0 small">${NN(g, "q")} ${L.qs} · ${NN(g, "v")} </p>${goBtn(["gram", lv, g.id], L.open + (lang === "ar" ? " ←" : " →"))}</div>`).join("") + `</div>`;
-        V.onclick = (e) => onLv(e); return;
+        V.onclick = (e) => { onLv(e); }; return;
       }
       const g = G.topics.find((x) => x.id === id); if (!g) return views.gram(lv);
       const T = G.topics.filter((x) => x.lv === g.lv), k = T.indexOf(g), nx = T[k + 1];
@@ -992,7 +992,7 @@ const KIND = { gespraech: "", telefon: "", durchsage: "", interview: "", monolog
       if (!id) {
         const T = R.texts.filter((t) => t.lv === lv), U = SP.units.filter((u) => u.lv === lv);
         V.innerHTML = top(L.speakL) + `<p class="muted">${L.spCurX}</p>` + lvBar(lv, "speak") + `<h3>${L.spCur}</h3><div class="grid g2" style="margin-bottom:18px">` + U.map((u) => `<div class="card pc">${u.img ? `<img class="cpic" src="/learn/img/${esc(u.img)}" alt="" width="768" height="512" loading="lazy" decoding="async">` : pic(u.id)}<span class="pill">${esc(L.spKinds[u.kind] || u.kind)}</span>${doneU(lv, "speak", u.id) ? ' <span class="pill" style="background:#E8F7EE">✓</span>' : ""}<h3 class="de" style="margin:8px 0 4px">${esc(u.title)}</h3><p class="muted mt0 small de">${esc(u.exam)}</p>${goBtn(["speak", lv, u.id], "" + L.open + (lang === "ar" ? " ←" : " →"))}</div>`).join("") + `</div><h3>${L.spRep}</h3><p class="muted">${L.speakX}</p><div class="grid g2">` + T.map((t) => t.lock ? lockT(lv, t) : `<div class="card"><h3 class="mt0 de">${esc(t.title)}</h3><p class="muted mt0">${sents(t).length} ${L.sents}${got("speak", t.id) ? ` · ✓ ${P.speak[t.id]}%` : ""}</p>${goBtn(["speak", lv, t.id], "" + L.go + (lang === "ar" ? " ←" : " →"))}</div>`).join("") + `</div>`;
-        V.onclick = (e) => onLv(e); return;
+        V.onclick = (e) => { onLv(e); }; return;
       }
       const t = R.texts.find((x) => x.id === id); if (!t) return views.speak(lv); if (t.lock) return lockGo("speak", lv, id);
       const S = sents(t), sc = [], said = [], SR = window.SpeechRecognition || window.webkitSpeechRecognition; let i = 0, rec = null;
@@ -1026,7 +1026,7 @@ const KIND = { gespraech: "", telefon: "", durchsage: "", interview: "", monolog
         const T = H.items.filter((t) => t.lv === lv);
         V.innerHTML = top(L.hear) + `<p class="muted">${L.hearX}</p>` + lvBar(lv, "hear") + `<div class="card" style="margin-bottom:14px"><b>${L.how}:</b> ${esc(tx(H.how))}</div><div class="grid g2">` +
           T.map((t) => `<div class="card pc">${pic(t.id)}<h3 class="mt0 de">${KIND[t.kind] || ""} ${esc(t.t)}</h3>${t.kind ? `<span class="pill">${esc(L.kinds[t.kind] || t.kind)}</span> ` : ""}<p class="muted mt0">${esc(tx(t.sit))}</p><p class="small muted">${NN(t, "lines")} ${L.linesN} · ${NN(t, "q")} ${L.qs}${got("hear", t.id) ? ` · ✓ ${P.hear[t.id]}%` : ""}</p>${goBtn(["hear", lv, t.id], L.go + (lang === "ar" ? " ←" : " →"))}</div>`).join("") + `</div>`;
-        V.onclick = (e) => onLv(e); return;
+        V.onclick = (e) => { onLv(e); }; return;
       }
       const d = H.items.find((x) => x.id === id); if (!d) return views.hear(lv);
       const back = `<button type="button" class="btn soft sm" data-lgo='${esc(JSON.stringify(["hear", lv]))}'>${icon(lang === "ar" ? "arrow-right" : "arrow-left")} ${L.back}</button>`;
@@ -1128,7 +1128,7 @@ const KIND = { gespraech: "", telefon: "", durchsage: "", interview: "", monolog
       if (!id) {
         const T = R.texts.filter((t) => t.lv === lv);
         V.innerHTML = top(L.dict) + `<p class="muted">${L.dictX}</p>` + lvBar(lv, "dict") + `<div class="grid g2">` + T.map((t) => t.lock ? lockT(lv, t) : `<div class="card"><h3 class="mt0 de">${esc(t.title)}</h3><p class="muted mt0">${sents(t).length} ${L.sents}${got("dict", t.id) ? ` · ✓ ${P.dict[t.id]}%` : ""}</p>${goBtn(["dict", lv, t.id], "" + L.go + (lang === "ar" ? " ←" : " →"))}</div>`).join("") + `</div>`;
-        V.onclick = (e) => onLv(e); return;
+        V.onclick = (e) => { onLv(e); }; return;
       }
       const t = R.texts.find((x) => x.id === id); if (!t) return views.dict(lv); if (t.lock) return lockGo("dict", lv, id);
       const S = sents(t), sc = [], said = []; let i = 0;

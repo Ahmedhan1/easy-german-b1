@@ -21,14 +21,14 @@ const B = (process.env.BASE || 'http://127.0.0.1:8788'), out = (m) => console.lo
   out('GROUP sessions: ' + (await a.$$eval('.pkE', (e) => e.length)));
   await a.click('button[data-v=files]'); await a.waitForSelector('#fu'); await a.selectOption('#fl', 'A1'); await a.fill('#ft', 'A1.1 Kursbuch'); await a.setInputFiles('#ff', __P.join(__FX, 'test.pdf')); await a.click('#fu'); await a.waitForTimeout(1200); out('FILES: ' + (await a.$$eval('table.t tr', (r) => r.length - 1)));
   // 3 student active
-  await s.reload(); await s.waitForSelector('.kp'); out('STUDENT home: ' + (await s.$eval('.kp', (e) => e.innerText.replace(/\s+/g, ' '))) + ' | key: ' + (await s.$eval('#lk', (e) => e.innerText).catch(() => 'none')));
+  await s.reload(); await s.waitForSelector('#tdHead'); out('STUDENT home: ' + (await s.$eval('#tdHead', (e) => e.innerText.replace(/\s+/g, ' '))) + ' | key: ' + (await s.$eval('#lk', (e) => e.innerText).catch(() => 'none')));
   await s.screenshot({ path: __P.join(__OUT, 'p3_home.png') });
   // homework x3
   await s.click('#nav button[data-v=hw]'); await s.waitForSelector('.hw');
   // this week's homework that takes a text, through the page (the weekly plan opens the current week)
-  const ids = await s.$$eval('.hwk[open] textarea[data-t]', (e) => e.map((x) => x.dataset.t)); out('HOMEWORK items this week: ' + ids.length);
+  const ids = await s.$$eval('#hw-now textarea[data-t]', (e) => e.map((x) => x.dataset.t)); out('HOMEWORK items this week: ' + ids.length);
   for (const [i, id] of ids.entries()) {
-    await s.waitForSelector(`[data-send="${id}"]`); await s.fill(`[data-t="${id}"]`, 'Ich heiße Mariam, ich komme aus Kairo und ich wohne in Gizeh. Ich spreche Arabisch und ein bisschen Deutsch.');
+    await s.waitForSelector(`[data-send="${id}"]`, { state: 'attached' }); await s.$eval(`#a${id}`, (d) => { d.open = true; const i = d.querySelector('.hwsend'); if (i) i.open = true; }); await s.fill(`[data-t="${id}"]`, 'Ich heiße Mariam, ich komme aus Kairo und ich wohne in Gizeh. Ich spreche Arabisch und ein bisschen Deutsch.');
     if (i === 0 && (await s.$(`[data-rec="${id}"]`))) { await s.click(`[data-rec="${id}"]`); await s.waitForTimeout(1800); await s.click(`[data-rec="${id}"]`); await s.waitForTimeout(500); }
     await s.click(`[data-send="${id}"]`); await s.waitForTimeout(2200);
   }
@@ -48,7 +48,7 @@ const B = (process.env.BASE || 'http://127.0.0.1:8788'), out = (m) => console.lo
   await s.click('#nav button[data-v=home]'); await s.click('#nav button[data-v=msgs]'); await s.waitForTimeout(800); out('CHAT after reply: ' + (await s.$$eval('#chat .m', (e) => e.length)) + ' messages');
   // 6 sessions + files
   await s.click('#nav button[data-v=sess]'); await s.waitForSelector('[data-book]'); await s.click('[data-book]:not([disabled])'); await s.waitForTimeout(800); out('SESSIONS booked: ' + (await s.$$eval('[data-cancel]', (e) => e.length)));
-  await s.click('#nav button[data-v=files]'); await s.waitForSelector('a[href*="/api/me/file"]'); const href = await s.$eval('a[href*="/api/me/file"]', (e) => e.href); const r = await s.evaluate(async (h) => { const x = await fetch(h, { credentials: 'include' }); return x.status + ' ' + x.headers.get('content-type') + ' ' + (await x.arrayBuffer()).byteLength + 'B'; }, href); out('FILE download: ' + r);
+  await require('./_nav').openTab(s, 'files'); await s.waitForSelector('a[href*="/api/me/file"]'); const href = await s.$eval('a[href*="/api/me/file"]', (e) => e.href); const r = await s.evaluate(async (h) => { const x = await fetch(h, { credentials: 'include' }); return x.status + ' ' + x.headers.get('content-type') + ' ' + (await x.arrayBuffer()).byteLength + 'B'; }, href); out('FILE download: ' + r);
   // 7 exam
   await s.click('#nav button[data-v=exam]'); await s.waitForSelector('#exGo'); await s.click('#exGo'); await s.waitForSelector('#exAsk');
   for (const [k, v] of Object.entries(ANS)) await s.check(`input[name="${k}"][value="${v}"]`);
@@ -59,10 +59,10 @@ const B = (process.env.BASE || 'http://127.0.0.1:8788'), out = (m) => console.lo
   const certHref = await s.$eval('a[href*="/cert/"]', (e) => e.getAttribute('href')).catch(() => null);
   if (certHref) { const cp = await sc.newPage(); await cp.goto(B + certHref); await cp.waitForSelector('.cp'); await cp.waitForTimeout(1200); out('CERT page: ' + (await cp.$eval('.cp h1', (e) => e.innerText)) + ' | ' + (await cp.$eval('.cp .grid', (e) => e.innerText.replace(/\s+/g, ' ').slice(0, 90))) + ' | qr: ' + (await cp.$$eval('#qr canvas, #qr img', (e) => e.length)));
     await cp.screenshot({ path: __P.join(__OUT, 'p3_cert.png') }); const vp = await sc.newPage(); await vp.goto(B + '/verify/?id=' + certHref.split('id=')[1]); await vp.waitForSelector('#out .aibox, #out .msg'); out('VERIFY: ' + (await vp.$eval('#out', (e) => e.innerText.replace(/\s+/g, ' ').slice(0, 100)))); }
-  await s.click('#nav button[data-v=home]'); await s.waitForSelector('.kp'); out('HOME after exam: ' + (await s.$eval('.kp', (e) => e.innerText.replace(/\s+/g, ' '))));
-  await s.click('#nav button[data-v=rank]'); await s.waitForSelector('.lb'); out('LEADERBOARD: ' + (await s.$eval('.lb', (e) => e.innerText.replace(/\s+/g, ' '))));
+  await s.goto(B + '/app/#stats'); await s.waitForSelector('.kp'); out('HOME after exam: ' + (await s.$eval('.kp', (e) => e.innerText.replace(/\s+/g, ' '))));
+  await require('./_nav').openTab(s, 'rank'); await s.waitForSelector('.lb'); out('LEADERBOARD: ' + (await s.$eval('.lb', (e) => e.innerText.replace(/\s+/g, ' '))));
   // 8 english dashboard
-  const ec = await mk('en'); await ec.addCookies(await sc.cookies()); const e2 = await ec.newPage(); await e2.goto(B + '/app/'); await e2.waitForSelector('.kp'); out('EN dashboard nav: ' + (await e2.$$eval('#nav button', (e) => e.map((x) => x.innerText.trim()).join(' / '))));
+  const ec = await mk('en'); await ec.addCookies(await sc.cookies()); const e2 = await ec.newPage(); await e2.goto(B + '/app/'); await e2.waitForSelector('#tdHead'); out('EN dashboard nav: ' + (await e2.$$eval('#nav button', (e) => e.map((x) => x.innerText.trim()).join(' / '))));
   await e2.screenshot({ path: __P.join(__OUT, 'p3_home_en.png') });
   // 9 login flow
   const lc = await mk('de'), l = await lc.newPage(); await l.goto(B + '/account/'); await l.fill('#fL [name=login]', globalThis.EM); await l.fill('#fL [name=password]', 'wrongpass'); await l.click('#bL'); await l.waitForTimeout(600); out('LOGIN wrong: ' + (await l.$eval('#m', (e) => e.innerText)));

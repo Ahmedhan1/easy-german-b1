@@ -27,7 +27,7 @@ const list = [...routes.keys()].sort((a, b) => (LAST.test(a) - LAST.test(b)) || 
 // what every trainer may open without extra permissions: who am I, own password, own students' work (filtered by mineOnly)
 // (students/queue/messages/sessions/assignments/exams are filtered to the trainer's own students and those without an active
 // trainer – mineOnly in staffApi; follow does the same; library is the list of books every trainer teaches from; ai-keys shows only the trainer's own masked keys and counts)
-const TRAINER_BASE = ['/api/admin/whoami', '/api/admin/ai-keys', '/api/admin/assignments', '/api/admin/exams', '/api/admin/follow', '/api/admin/library', '/api/admin/messages', '/api/admin/queue', '/api/admin/sessions', '/api/admin/students'];
+const TRAINER_BASE = ['/api/admin/whoami', '/api/admin/ai-keys', '/api/admin/assignments', '/api/admin/desk', '/api/admin/exams', '/api/admin/follow', '/api/admin/library', '/api/admin/messages', '/api/admin/queue', '/api/admin/sessions', '/api/admin/students', '/api/admin/trainer-book'];
 const ADMIN_ONLY = ['/api/admin/settings', '/api/admin/ai-keys', '/api/admin/ai-test', '/api/admin/packages', '/api/admin/trainers', '/api/admin/audit'];
 
 (async () => {
@@ -85,8 +85,8 @@ const ADMIN_ONLY = ['/api/admin/settings', '/api/admin/ai-keys', '/api/admin/ai-
     const as2 = JSON.parse((await R.admin.call('/api/admin/students', 'POST', { id: paidRow.id, action: 'enroll', trainer_id: String(t2.id), levels: ['A1'], package: 'a1', months: 3, sessions: 0 })).t);
     await R.paid.call('/api/me/messages', 'POST', { body: 'Hallo Trainer ' + tag });
     const seen = [];
-    for (const r of ['/api/admin/students', '/api/admin/students?q=sweep', '/api/admin/queue', '/api/admin/messages']) { const res = await R.trainer.call(r, 'GET'); if (res.t.includes(`sweeppaid${tag}`) || res.t.includes('Hallo Trainer ' + tag)) seen.push(r); }
-    ok("trainer isolation: another trainer's student is invisible (students, search, queue, messages)", as2.ok && !seen.length, JSON.stringify(as2.error || seen));
+    for (const r of ['/api/admin/desk', '/api/admin/students', '/api/admin/students?q=sweep', '/api/admin/queue', '/api/admin/messages']) { const res = await R.trainer.call(r, 'GET'); if (res.t.includes(`sweeppaid${tag}`) || res.t.includes('Hallo Trainer ' + tag)) seen.push(r); }
+    ok("trainer isolation: another trainer's student is invisible (desk, students, search, queue, messages)", as2.ok && !seen.length, JSON.stringify(as2.error || seen));
     ok('a trainer without permissions reaches only own-work routes', open0.every((r) => TRAINER_BASE.includes(r)), open0.filter((r) => !TRAINER_BASE.includes(r)).join(', '));
     ok(`every route × role answered without a server error and with the right refusals (${list.length} routes, ${calls} calls)`, !bad.length, bad.slice(0, 25).join(' | '));
 

@@ -23,7 +23,7 @@ const J = { 'content-type': 'application/json' };
   try {
     for (const [tag, opt] of [['phone', devices['Pixel 7']], ['desktop', { viewport: { width: 1366, height: 860 } }]]) {
       const c = await b.newContext({ ...opt, locale: 'en' }), p = await login(c, SA);
-      await p.goto(L + '/app/?lang=en#home'); await p.waitForSelector('#view .card', { timeout: 15000 }); await p.waitForTimeout(800);
+      await p.goto(L + '/app/?lang=en#home'); await p.waitForSelector('#view .card, #tdHead', { timeout: 15000 }); await p.waitForTimeout(800);
       const home = await p.textContent('#view');
       ok(`${tag} #56 home shows no book code`, !/[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}/.test(home) && !(await p.$('#cpk')));
       ok(`${tag} #33/#92 a complete profile is not sent to the profile gate`, !(await p.$('#cpf')));
@@ -42,7 +42,7 @@ const J = { 'content-type': 'application/json' };
       await p.evaluate(() => { history.pushState({ v: 'learn', lv: 'B2' }, '', '#learn'); dispatchEvent(new PopStateEvent('popstate', { state: { v: 'learn', lv: 'B2' } })); }); await p.waitForTimeout(1200);
       ok(`${tag} #60 a locked level cannot be forced open (shows A2)`, await p.$eval('#view [data-lv][aria-pressed="true"]', (e) => e.textContent.trim()).catch(() => '') === 'A2');
       // #73 every menu click shows something new at once
-      await p.goto(L + '/app/?lang=en#home'); await p.waitForSelector('#view .card');
+      await p.goto(L + '/app/?lang=en#home'); await p.waitForSelector('#view .card, #tdHead');
       const t0 = Date.now(); await p.evaluate(() => document.querySelector('#nav button[data-v="rank"]')?.click() || (location.hash = '#rank'));
       await p.waitForFunction(() => /Loading|lb|—/.test(document.querySelector('#view').innerHTML), null, { timeout: 3000 }).catch(() => {});
       ok(`${tag} #73 navigation answers within 300 ms`, Date.now() - t0 < 1500 && !/Hi|Hallo|أهلاً/.test((await p.textContent('#view .topline h2').catch(() => '')) || ''));
@@ -74,7 +74,7 @@ const J = { 'content-type': 'application/json' };
       await pw.click('#welc [data-wl="know"]'); await pw.click('#welc [data-wn]');
       let stops = 0; while (await pw.$('#wtip [data-tn]') && stops < 10) { if (!stops) ok(`${tag} #61 the tour lights up the real menu item`, !!(await pw.$('#nav button.wspot'))); stops++; await pw.click('#wtip [data-tn]'); await pw.waitForTimeout(150); }
       ok(`${tag} #61 tour has several stops and ends`, stops >= 4 && !(await pw.$('#wtip')) && !(await pw.$('.wspot')), String(stops));
-      ok(`${tag} #46 the goal «nursing» opens the job German page`, /#beruf/.test(pw.url()), pw.url());
+      ok(`${tag} #46 a new account ends on a page it can start with (the day, or the job page of the goal)`, /#(beruf|home)$/.test(pw.url()), pw.url());
       await pw.goto(L + '/app/?lang=en&welcome=1#home'); await pw.waitForTimeout(1200);
       ok(`${tag} #61 welcome is shown once per account`, !(await pw.$('#welc')));
       await pw.goto(L + '/app/?lang=en&welcome=1#acct'); await pw.waitForSelector('#tourAgain'); await pw.click('#tourAgain');

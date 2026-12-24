@@ -40,7 +40,7 @@ const cookies = (c) => c.split('; ').filter(Boolean).map((p) => { const [k, ...v
     if (dev === 'desktop') {
       ok(`${T} side menu shows every destination`, (await p.$$eval('#nav .navtabs button[data-v]', (xs) => xs.filter((x) => x.getBoundingClientRect().height > 0 && getComputedStyle(x).visibility !== 'hidden').length)) === all.length, String(all.length));
       ok(`${T} no bottom bar, no menu sheet header`, !(await p.isVisible('#bnav')) && !(await p.isVisible('#navSheet .mhead')));
-      const cd = await p.evaluate(() => { const cb = document.getElementById('coachBtn'); if (!cb) return null; const r = cb.getBoundingClientRect(), n = document.getElementById('nav').getBoundingClientRect(); return { inNav: document.getElementById('nav').contains(cb) && r.left >= n.left - 1 && r.right <= n.right + 1, flow: getComputedStyle(cb).position === 'static', overlaps: [...document.querySelectorAll('#nav button[data-v], #nav a')].filter((e) => { const q = e.getBoundingClientRect(); return q.height && q.left < r.right && q.right > r.left && q.top < r.bottom && q.bottom > r.top; }).length }; });
+      const cd = await p.evaluate(() => { const cb = document.getElementById('coachBtn'); if (!cb) return null; const r = cb.getBoundingClientRect(), n = document.getElementById('nav').getBoundingClientRect(); return { inNav: document.getElementById('nav').contains(cb) && r.left >= n.left - 1 && r.right <= n.right + 1, flow: getComputedStyle(cb).position === 'static', overlaps: [...document.querySelectorAll('#nav button[data-v], #nav a')].filter((e) => { const q = e.getBoundingClientRect(); return e.checkVisibility() && q.height && q.left < r.right && q.right > r.left && q.top < r.bottom && q.bottom > r.top; }).length }; });
       if (cd) ok(`${T} the coach button is an item of the side menu (in the flow, over nothing)`, cd.inNav && cd.flow && !cd.overlaps, JSON.stringify(cd));
       if (OUT) await p.screenshot({ path: `${OUT}/nav_${who.replace(' ', '')}_${lang}_desktop.png` });
       await c.close(); continue;
@@ -57,7 +57,7 @@ const cookies = (c) => c.split('; ').filter(Boolean).map((p) => { const [k, ...v
     // the menu sheet
     await p.click('#bnav [data-menu]'); await p.waitForTimeout(350);
     const sh = await p.evaluate(() => { const s = document.getElementById('navSheet'), r = s.getBoundingClientRect(); const items = [...s.querySelectorAll('button[data-v]')].map((x) => { const q = x.getBoundingClientRect(); return { v: x.dataset.v, h: q.height, w: q.width, l: q.left, r: q.right }; });
-      return { open: getComputedStyle(s).visibility === 'visible' && r.top < innerHeight - 100, exp: document.querySelector('#bnav [data-menu]').getAttribute('aria-expanded'), items, groups: [...s.querySelectorAll('.ng')].filter((g) => g.getBoundingClientRect().height > 0).length, out: !!s.querySelector('[data-logout]') }; });
+      return { open: getComputedStyle(s).visibility === 'visible' && r.top < innerHeight - 100, exp: document.querySelector('#bnav [data-menu]').getAttribute('aria-expanded'), items, groups: [...s.querySelectorAll('.ngd,.ng')].filter((g) => g.getBoundingClientRect().height > 0).length, out: !!s.querySelector('[data-logout]') }; });
     const barV = bar.map((x) => x.v);
     ok(`${T} «Menu» opens the sheet (aria-expanded)`, sh.open && sh.exp === 'true', JSON.stringify({ open: sh.open, exp: sh.exp }));
     ok(`${T} the sheet holds every destination that is not in the bottom bar`, all.filter((v) => !barV.includes(v)).every((v) => sh.items.some((i) => i.v === v)), all.filter((v) => !barV.includes(v) && !sh.items.some((i) => i.v === v)).join());
@@ -65,7 +65,7 @@ const cookies = (c) => c.split('; ').filter(Boolean).map((p) => { const [k, ...v
     if (OUT) await p.screenshot({ path: `${OUT}/nav_${who.replace(' ', '')}_${lang}_${dev.replace(' ', '')}_menu.png` });
     // keyboard: every item of the sheet (logout included), once focused, is fully visible above the bottom bar
     const hid = await p.evaluate(() => { const bar = document.getElementById('bnav').getBoundingClientRect().top, out = [];
-      for (const e of document.querySelectorAll('#navSheet button')) { e.focus(); const r = e.getBoundingClientRect(); if (r.top < 0 || r.bottom > bar + 1) out.push((e.dataset.v || (e.hasAttribute('data-logout') ? 'logout' : e.className)) + ':' + Math.round(r.bottom) + '>' + Math.round(bar)); }
+      for (const e of document.querySelectorAll('#navSheet button')) { const g = e.closest('details'); if (g) g.open = true; e.focus(); const r = e.getBoundingClientRect(); if (r.top < 0 || r.bottom > bar + 1) out.push((e.dataset.v || (e.hasAttribute('data-logout') ? 'logout' : e.className)) + ':' + Math.round(r.bottom) + '>' + Math.round(bar)); }
       return out; });
     ok(`${T} keyboard focus never leaves a menu item behind the bottom bar`, !hid.length, hid.slice(0, 4).join(' '));
     await p.keyboard.press('Escape'); await p.waitForTimeout(300);

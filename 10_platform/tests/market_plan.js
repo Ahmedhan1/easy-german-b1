@@ -44,7 +44,7 @@ if(!['127.0.0.1','localhost'].includes(new URL(baseURL).hostname)) throw Error('
     await row.locator('[data-plan]').scrollIntoViewIfNeeded();await shot(a,'activate');
     await Promise.all([a.waitForResponse(r=>r.url().endsWith('/admin/students')&&r.request().method()==='POST'),row.locator('[data-enroll]').click()]);
     const me=await api(s,'me');assert.equal(me.ent.pkg,'pro');assert.deepEqual(me.ent.levels,['A2']);assert(!me.ent.sec.includes('write'));assert(me.ent.sec.includes('interview'));
-    await s.goto('/app/?lang=en#home');await s.waitForSelector('#activePlan');await shot(s,'badge');
+    await s.goto('/app/?lang=en#stats');await s.reload();await s.waitForSelector('#activePlan');await shot(s,'badge');
     assert.equal(await s.locator('[data-included=write]').count(),0);await s.waitForSelector('[data-included=interview]');
     assert.equal(await s.evaluate(()=>fetch('/learn/lv/A2/writing.json').then(r=>r.status)),403);
     const result=await api(s,'placement',{goal:'Arbeit',level:'A2',scores:{label:'A2'}});

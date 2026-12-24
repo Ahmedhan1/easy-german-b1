@@ -12,7 +12,7 @@ window.DDDesk = (X) => {
 .dkR{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-top:1px solid var(--line);padding:10px 0}.dkR:first-of-type{border-top:0}.dkR>div{flex:1 1 220px;min-width:0;line-height:1.6;overflow-wrap:anywhere}.dkR .n{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#EEF1F6;font-weight:800}.dkR.k .n{background:#1B7353;color:#fff}.dkB{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px}.dkB>h3{margin:0 0 6px}.dkH2{border-inline-start:5px solid #F2B705}.dkF{display:grid;gap:8px;margin-top:8px}.dkF .l{display:flex;gap:8px;flex-wrap:wrap}.dkF .l>*{flex:1 1 180px;min-width:0}.dkV{border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin-top:8px}.dkV>summary{cursor:pointer;min-height:32px}
 .dkM{display:flex;flex-direction:column;gap:8px;max-height:56vh;overflow:auto;padding:4px}.dkM .m{max-width:84%;border-radius:14px;padding:9px 13px;white-space:pre-wrap;overflow-wrap:anywhere;background:#1E2A44;color:#fff;align-self:flex-start}.dkM .m.s{background:#F3F6FC;color:inherit;border:1px solid var(--line);align-self:flex-end}.dkM small{opacity:.75}.dkQ{display:block;width:100%;text-align:start;border:0;border-inline-start:4px solid #F2B705;background:rgba(242,183,5,.16);border-radius:9px;padding:7px 11px;margin:0 0 6px;font:inherit;color:inherit;cursor:pointer;white-space:normal}.dkQ b{display:block}.dkQ u{font-size:14px}`; document.head.append(s); };
   const TABS = { day: "النهارده", hw: "الواجبات", ses: "الحصة", msg: "الرسايل", file: "الملف والتقرير" };
-  let S = null, tab = "day", HDR = null, Q = null, SN = 0;   // the open student, the open tab, its header, a place to send along, the chosen session
+  let S = null, tab = "day", HDR = null, Q = null, SN = 0, run = 0;   // the open student, the open tab, its header, a place to send along, the chosen session
   new MutationObserver(() => { if (HDR && V.firstChild !== HDR) V.prepend(HDR); }).observe(V, { childList: true });
   const hash = (h, push) => { if (location.hash !== h) history[push ? "pushState" : "replaceState"](null, "", h || location.pathname); };
   const post = (p, body) => api(p, { method: "POST", body }).catch(() => null), bad = (r) => notify("✗ " + ((r && r.error) || "ما اتحفظش. جرّب تاني."), false);
@@ -26,7 +26,9 @@ window.DDDesk = (X) => {
   const nextOf = (s) => { const back = s.tasks.filter((t) => t.done).length, h = s.next_session ? (Date.parse(s.next_session) - Date.now()) / 36e5 : 99;
     return s.to_grade || s.exams ? ["hw", s.to_grade ? `صحّح ${s.to_grade === 1 ? "واجبه" : s.to_grade + " واجبات"}` : "صحّح امتحانه", 1] : s.unread ? ["msg", "رد على رسالته", 1] : h < 12 ? ["ses", "جهّز حصته", 1] : back ? ["day", "شوف المهمة اللي خلّصها", 1] : ["day", "افتح صفحته", 0]; };
   async function desk() {
-    css(); HDR = null; S = null; hash("#desk"); let D = await api("desk"); if (!D.ok) throw new Error(D.error || "…"); ALL = D.students; while (D.more) { D = await api("desk?o=" + D.more); if (!D.ok) break; ALL = ALL.concat(D.students); } draw(); }
+    css(); HDR = null; S = null; hash("#desk"); const my = ++run, D = await api("desk"); if (!D.ok) throw new Error(D.error || "…"); if (my !== run) return; ALL = D.students; draw();
+    // more than one page of students: the first cards are on the screen, the rest follow without holding up the next page
+    if (D.more) (async () => { let o = D.more; while (o) { const x = await api("desk?o=" + o); if (my !== run) return; ALL = ALL.concat(x.students || []); o = x.more; } const q = $("#dkS"), v = q ? q.value : ""; draw(); const n = $("#dkS"); if (n && v) { n.value = v; n.oninput(); } })().catch(() => {}); }
   function draw() {
     const W = (s) => (nextOf(s)[2] ? 0 : (s.day && !s.day.end && s.day.due - s.day.all > 1) ? 1 : 2), late = (s) => s.day && !s.day.end && s.day.due - s.day.all > 1, sum = (k) => ALL.reduce((a, s) => a + (s[k] || 0), 0);
     const fs = { "": ["كل الطلاب", ALL.length], do: ["مستنيين منك حاجة", ALL.filter((s) => nextOf(s)[2]).length], late: ["متأخرين عن خطتهم", ALL.filter(late).length], ok: ["ماشيين في معادهم", ALL.filter((s) => s.day && !late(s)).length] };
@@ -46,7 +48,7 @@ window.DDDesk = (X) => {
 
   // ---------- one student
   async function student(id, t, push) {
-    css(); tab = TABS[t] ? t : "day"; Q = null; if (!S || S.user.id !== id) { S = null; HDR = null; SN = 0; V.innerHTML = '<p class="muted">بيحمّل…</p>'; if (!(await load(id))) return desk(); }
+    css(); const my = ++run; tab = TABS[t] ? t : "day"; Q = null; if (!S || S.user.id !== id) { S = null; HDR = null; SN = 0; V.innerHTML = '<p class="muted">بيحمّل…</p>'; const okd = await load(id); if (my !== run) return; if (!okd) return desk(); }
     hash(`#st/${id}/${tab}`, push); show(); window.scrollTo(0, 0); }
   const load = async (id, q = "") => { const r = await api(`student?id=${id}${q}`).catch(() => null); if (!r || !r.ok) { bad(r); return false; } S = r; return true; };
   const again = async () => { if (S && (await load(S.user.id, S.day && S.day.look ? `&v=${S.day.v}&n=${S.day.n}` : ""))) show(); };
@@ -145,9 +147,9 @@ window.DDDesk = (X) => {
   function file() { const B = $("#dkV"); B.innerHTML = `<section class="dkB"><h3>📂 ملفه الكامل</h3><p class="muted" style="margin:0 0 8px">كل إجاباته: الكتب، التمارين سؤال بسؤال، الواجبات، التسجيلات والامتحانات.</p><button type="button" class="btn navy" data-x="f">افتح ملفه وإجاباته</button></section><section class="dkB"><h3>📈 تقرير الأسبوع أو الشهر</h3><p class="muted" style="margin:0 0 8px">عمل إيه بالساعة، ومتوسط درجاته، وتقرير جاهز تبعته واتساب أو تطبعه.</p><button type="button" class="btn navy" data-x="r">افتح التقرير</button></section>`;
     B.onclick = (e) => { const b = e.target.closest("[data-x]"); if (b) (b.dataset.x === "f" ? F.studentFile : F.followOne)(S.user.id, 30); }; }
 
-  const leave = () => { HDR = null; S = null; };
+  const leave = () => { run++; HDR = null; S = null; };
   // the address keeps the place: a reload or the browser's Back button returns to the same student and tab
   const route = () => { const m = /^#st\/(\d+)(?:\/(\w+))?/.exec(location.hash); if (m) { student(+m[1], m[2]); return true; } if (location.hash === "#desk") { desk(); return true; } return false; };
-  addEventListener("popstate", () => { if (/^#(st\/|desk)/.test(location.hash)) route(); });
+  addEventListener("popstate", () => { if (route() || !S) return; const b = document.querySelector(".side button.on"); if (b) b.click(); });   // Back to a page without an address of its own
   return { desk, student, leave, route };
 };

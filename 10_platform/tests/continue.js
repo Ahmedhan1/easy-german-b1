@@ -28,9 +28,9 @@ let pass = 0, fail = 0; const ok = (name, cond, extra = '') => { cond ? pass++ :
     const en = await api('students', { id: uid, action: 'enroll', levels: ['A1'], package: 'a1', months: 2, sessions: 0, trainer_id: '' });
     const key = en.lic_key; ok('enrolled, key created', !!key);
     // no progress yet
-    await sp.goto(L + '/app/'); await sp.waitForSelector('#contC h3'); await sp.waitForTimeout(1000);
+    await sp.goto(L + '/app/#learn'); await sp.reload(); await sp.waitForSelector('#contC h3'); await sp.waitForTimeout(1000);
     ok('continue card without progress invites to start', /افتح أي كتاب|Open any book|Öffne ein Buch|ابدأ من أول فصل|Start with the first chapter|Starte mit dem ersten Kapitel/.test(await sp.$eval('#contC', (e) => e.innerText)));
-    ok('Grammar Compass card links to /kompass/a1', (await sp.$eval('#contBox a[href*=kompass]', (a) => a.getAttribute('href'))) === '/api/me/books?to=%2Fkompass%2Fa1');
+    { const q = await sp.context().newPage(); await q.goto(L + '/app/#stats'); await q.waitForSelector('#contBox a[href*=kompass]'); ok('Grammar Compass card links to /kompass/a1', (await q.$eval('#contBox a[href*=kompass]', (a) => a.getAttribute('href'))) === '/api/me/books?to=%2Fkompass%2Fa1'); await q.close(); }
     // progress as the books save it
     const nk = key.toUpperCase().replace(/[^A-Z0-9]/g, '').replace(/(.{4})(?=.)/g, '$1-'), t = Date.now();
     sql(`INSERT INTO book_progress (lic_key, band, data, updated) VALUES ('${nk}', 2, '{"opened":{"1":${t - 9e6},"2":${t - 5e6},"3":${t - 1e6}},"done":{"1":true,"2":true}}', ${t}), ('${nk}', 1, '{"opened":{"13":${t - 2e7}},"done":{"13":true}}', ${t - 2e7}) ON CONFLICT(lic_key, band) DO UPDATE SET data = excluded.data, updated = excluded.updated`);

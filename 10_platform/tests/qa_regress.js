@@ -45,7 +45,7 @@ let pass = 0, fail = 0; const ok = (name, cond, extra = '') => { cond ? pass++ :
   const v = await sp.evaluate((id) => fetch('/api/cert?brief=1&id=' + id).then((r) => r.json()), r.cert_id);
   ok('public verification hides birth data', v.ok && !('birth_date' in v.cert) && !('detail' in v.cert));
   // 4. student-facing bits
-  await sp.goto(L + '/app/'); await sp.waitForSelector('#nav button[data-v]'); await sp.waitForTimeout(800);
+  await sp.goto(L + '/app/#stats'); await sp.waitForSelector('.kp'); await sp.waitForTimeout(800);
   const rank = await sp.evaluate(() => [...document.querySelectorAll('.kp .card')].map((x) => x.innerText).join(' | '));
   ok('no "#1" rank for a student with 0 points', !/#\d/.test(rank.split('|').pop() || ''), rank.slice(-60));
   // 5. admin UI never blocks with a native dialog

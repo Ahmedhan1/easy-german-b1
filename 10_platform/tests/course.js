@@ -46,7 +46,9 @@ const G = JSON.parse(fs.readFileSync(__dirname + '/../public/learn/grammar.json'
     ok(lg + ': course page fits the screen', (await over()) <= 1);
     // a lesson inside the course: position, previous / next, back to the outline
     const n1 = (await rowsOf(p, 1)).length;
-    await p.click(lg === 'ar' ? '#cPro [data-lgo]' : '#cw1 > ol.cl .crow >> nth=0'); await p.waitForSelector('#cNav');   // en: lesson 1 was passed on the phone
+    await p.click(lg === 'ar' ? '#cPro [data-lgo]' : '#cw1 > ol.cl .crow >> nth=0'); await p.waitForSelector('#stepBar'); ok(lg + ': a lesson of today shows the step bar of the day', !(await p.isVisible('#cNav')));
+    // the course navigation is what lessons outside of today show: made visible here to go through it
+    await p.addStyleTag({ content: '#cNav{display:flex!important}' }); await p.waitForSelector('#cNav');   // en: lesson 1 was passed on the phone
     ok(lg + ': «start» opens week 1, lesson 1 of ' + n1, new RegExp(`1\\D+1\\D+${n1}\\b`).test(await p.$eval('#cNav .cpos', (e) => e.textContent)), await p.$eval('#cNav .cpos', (e) => e.textContent));
     ok(lg + ': first lesson has «next» and no «previous»', (await p.$$('#cNav .btn.navy')).length === 1 && (await p.$$('#cNav .btn.soft:not(#cBm)')).length === 1);
     ok(lg + ': lesson page fits the screen', (await over()) <= 1);
@@ -61,7 +63,7 @@ const G = JSON.parse(fs.readFileSync(__dirname + '/../public/learn/grammar.json'
       ok('ar: 3 of 6 right → «needs 80 %», wrong answers marked, no answers revealed', /80/.test(await p.textContent(`#qz-g-${g1.id} .qres`)) && (await p.$$(`#qz-g-${g1.id} .o.no`)).length === 3 && !(await p.$(`#qz-g-${g1.id} .x.xs`)), await p.textContent(`#qz-g-${g1.id} .qres`));
       await p.click(`[data-qcheck="g-${g1.id}"]`); await pick(6); await p.click(`[data-qcheck="g-${g1.id}"]`); await p.waitForSelector(`#qz-g-${g1.id} .cnext`);
       ok('ar: 6 of 6 → passed, explanations shown, button to the next lesson', (await p.$$(`#qz-g-${g1.id} .x.xs`)).length > 0 && (await p.$$(`#qz-g-${g1.id} .o.ok`)).length >= 6);
-      await p.click(`#qz-g-${g1.id} .cnext [data-lgo]`); await p.waitForFunction(() => /\b2\b/.test((document.querySelector('#cNav .cpos') || {}).textContent || ''));
+      await p.click('#cNav .btn.navy'); await p.waitForFunction(() => /\b2\b/.test((document.querySelector('#cNav .cpos') || {}).textContent || ''));
     } else { await p.click('#cNav .btn.navy'); await p.waitForFunction(() => /\b2\b/.test((document.querySelector('#cNav .cpos') || {}).textContent || '')); }
     ok(lg + ': «next» goes to lesson 2, which has «previous»', (await p.$$('#cNav .btn:not(#cBm)')).length === 3);
     if (lg === 'en') {   // browser navigation (history state) to a lesson of week 2: the lock page, not the lesson
@@ -69,7 +71,7 @@ const G = JSON.parse(fs.readFileSync(__dirname + '/../public/learn/grammar.json'
       await p.evaluate((id) => { history.pushState({ v: 'gram', lv: 'A1', id }, '', '#gram'); history.pushState({ v: 'home' }, '', '#home'); history.back(); }, w2);
       await p.waitForSelector('#cLockV', { timeout: 10000 });
       ok('en: browser navigation to a week-2 lesson shows the lock page with the reason, not the lesson', /week 1/i.test(await p.textContent('#cLockV')) && !(await p.$('.qz')));
-      await p.goto(L + '/app/?lang=en#learn'); await p.waitForSelector('#cw1'); await p.click('#cw1 > ol.cl .crow >> nth=1'); await p.waitForSelector('#cBm'); }
+      await p.goto(L + '/app/?lang=en#learn'); await p.waitForSelector('#cw1'); await p.click('#cw1 > ol.cl .crow >> nth=1'); await p.addStyleTag({ content: '#cNav{display:flex!important}' }); await p.waitForSelector('#cBm'); }
     if (lg === 'en') { await p.click('#cBm'); ok('en: «save lesson» marks the lesson as saved', (await p.getAttribute('#cBm', 'aria-pressed')) === 'true' && /Saved/.test(await p.textContent('#cBm'))); await p.waitForTimeout(1800); }
     await p.click('#cNav [data-lgo*="learn"]'); await p.waitForSelector('#cPro');
     ok(lg + ': «course outline» leads back to the course', !!(await p.$('.cw')));
@@ -97,28 +99,28 @@ const G = JSON.parse(fs.readFileSync(__dirname + '/../public/learn/grammar.json'
     ok('«100 %» written into the progress store does not tick lesson 2', !rows[1].ok);
     const nx = await p.$eval('#cPro [data-lgo]', (e) => e.dataset.lgo);
     ok('«continue» points to the next open lesson', nx === JSON.stringify(rows[1].go), nx);
-    await p.goto(L + '/app/?lang=en#home'); await p.waitForSelector('#todayC', { timeout: 15000 });
-    { const tg = await p.$eval('#todayC [data-lgo]', (e) => e.dataset.lgo), tt = await p.$eval('#todayC', (e) => e.textContent.replace(/\s+/g, ' '));
-      ok('Home «today» names the same next lesson of the course', tg === nx && /Week 1/.test(tt), tg + ' | ' + tt.slice(0, 90)); }
-    let arrived, release;
+    await p.goto(L + '/app/?lang=en#home'); await p.waitForSelector('#tdSteps li.now', { timeout: 15000 });
+    { const D = await p.evaluate(() => fetch('/api/me/day?l=en').then((r) => r.json())), i = await p.$eval('#tdSteps li.now', (e) => +e.dataset.step), tg = JSON.stringify((D.day.tasks.filter((t) => !t.ok && !t.o)[0] || {}).i), tt = await p.$eval('#tdHead', (e) => e.textContent) + i;
+      ok('Home marks the first open step of the day as «now»', tg === String(i) && /Day 1/.test(tt), tg + ' | ' + tt.slice(0, 90)); }
+    let arrived, release, held = 0;
     const requested = new Promise(resolve => { arrived = resolve; });
     const unblock = new Promise(resolve => { release = resolve; });
-    // the first course answer normally comes with /api/me?pre=1: taken out here, so the page asks for it and the answer can be held back
-    await p.route(url => url.pathname === '/api/me', async route => { const r = await route.fetch(), j = await r.json(); for (const k of Object.keys(j.pre || {})) if (k.startsWith('/api/me/course')) delete j.pre[k]; await route.fulfill({ response: r, json: j }); });
-    await p.route(url => url.pathname === '/api/me/course', async route => {
+    // the day normally comes with /api/me?pre=1: taken out here, so the page asks for it and the answer can be held back
+    await p.route(url => url.pathname === '/api/me', async route => { const r = await route.fetch(), j = await r.json(); for (const k of Object.keys(j.pre || {})) if (k.startsWith('/api/me/day') || k.startsWith('/api/me/course')) delete j.pre[k]; await route.fulfill({ response: r, json: j }); });
+    await p.route(url => url.pathname === '/api/me/day', async route => {
       arrived();
-      await unblock;
+      if (!held) { held = 1; await unblock; }   // only the answer the day page waits for (the homework page asks for its own)
       await route.continue();
     });
     await p.reload();
     await requested;
     await openTab(p,'hw');
     await p.waitForSelector('#hwSum');
-    const late = p.waitForResponse(r => new URL(r.url()).pathname === '/api/me/course');
+    const late = p.waitForResponse(r => new URL(r.url()).pathname === '/api/me/day');
     release();
     await late;
     await p.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
-    ok('a delayed Today response does not render over Homework', !(await p.$('#todayC')) && !!(await p.$('#hwSum')));
+    ok('a delayed Today response does not render over Homework', !(await p.$('#tdSteps')) && !!(await p.$('#hw-now')));
     await c.close(); }
   ok('no JS errors', !errs.length, errs.slice(0, 3).join(' | '));
   await b.close(); console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);

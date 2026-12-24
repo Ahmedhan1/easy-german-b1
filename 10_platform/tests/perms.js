@@ -50,7 +50,7 @@ const post = (c, u, d) => c.call(u, 'POST', d), get = (c, u) => c.call(u, 'GET')
   const pg = P.pg; await pg.goto(L + '/admin/'); await pg.waitForSelector('.side button[data-v]'); await pg.waitForTimeout(800);
   const vs = await pg.$$eval('.side button[data-v]', (b) => b.map((x) => x.dataset.v));
   ok(vs.includes('overview') && vs.includes('students') && !vs.includes('placements') && !vs.includes('settings') && !vs.includes('trainers') && !vs.includes('ai'), 'trainer panel: ' + vs.join(','));
-  await pg.click('.side button[data-v=students]'); await pg.waitForTimeout(1200);
+  await pg.click('.side button[data-v=students]'); await pg.waitForSelector(`select[data-tr="${sid}"]`, { state: 'attached', timeout: 15000 }).catch(() => {});
   ok(await pg.locator(`select[data-tr="${sid}"]`).count() === 1 && await pg.locator('[data-enroll]').count() === 0, 'students page: trainer picker shown, activation hidden');
   await pg.selectOption(`select[data-tr="${sid}"]`, String(other.id)); await pg.waitForTimeout(1200);
   ok((await get(A, '/api/admin/students')).j.students.find((x) => x.id === sid).trainer_id === other.id, 'trainer moves a student from the page');

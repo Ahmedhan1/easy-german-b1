@@ -22,7 +22,7 @@ let pass = 0, fail = 0; const ok = (n, c, x = '') => { c ? pass++ : fail++; cons
       const uid = sql(`SELECT id FROM users WHERE email = '${email}'`)[0].id;
       if (enroll) { const en = await ap.evaluate((a) => fetch('/api/admin/students', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(a) }).then((r) => r.json()), { id: uid, action: 'enroll', trainer_id: '', ...enroll });
         if (!en.ok) throw new Error('enroll ' + JSON.stringify(en)); }
-      await p.goto(L + '/app/?lang=en#home'); await p.reload(); await p.waitForSelector('#view .card', { timeout: 20000 }); await p.waitForTimeout(800);
+      await p.goto(L + '/app/?lang=en#stats'); await p.reload(); await p.waitForSelector('#view .card', { timeout: 20000 }); await p.waitForTimeout(800);
       return { c, p };
     };
     // 1. B1 package: one level, no sessions, no personal trainer

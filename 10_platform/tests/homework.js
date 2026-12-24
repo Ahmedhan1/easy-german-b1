@@ -29,27 +29,20 @@ let pass = 0, fail = 0; const ok = (n, c, x = '') => { c ? pass++ : fail++; cons
     ok('model answer hidden before handing in', w1.has_model && w1.model === null);
     ok('deadline: week 1 = start + 7 days', Math.abs(Date.parse(w1.due) - Date.now() - 7 * 864e5) < 864e5);
     // dashboard: this week + first-week guide
-    await p.goto(L + '/app/?lang=en#home'); await p.reload(); await p.waitForSelector('#weekCard', { timeout: 20000 });
-    const wc = await p.textContent('#weekCard');
-    ok('dashboard: «This week · Week 1 of 8», the week\'s homework with deadlines and the next step', /Week 1 of 8/.test(wc) && (await p.$$('#weekCard li')).length >= 4 && /Next step/.test(wc) && /Due/.test(wc), wc.slice(0, 120));
-    ok('dashboard: first-week guide', !!(await p.$('#onbCard')));
-    await p.click('#onbOk'); await p.reload(); await p.waitForSelector('#weekCard'); ok('guide stays closed after a reload', !(await p.$('#onbCard')));
+    await p.goto(L + '/app/?lang=en#home'); await p.reload(); await p.waitForSelector('#tdSteps', { timeout: 20000 });
+    const wc = await p.textContent('#tdHead');
+    ok('home: the day of the plan, the steps of the day in order, one of them is «now»', /Day \d+ of 60/.test(wc) && (await p.$$('#tdSteps li')).length >= 2 && (await p.$$('#tdSteps li.now')).length <= 1, wc.slice(0, 120));
     ok('dashboard on the phone: no horizontal overflow', await p.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1));
     // the page
-    await p.goto(L + '/app/?lang=en#hw'); await p.reload(); await p.waitForSelector('#wk1', { timeout: 20000 });
-    ok('page: weeks with «This week» open and a progress bar', await p.$eval('#wk1', (d) => d.open && /This week/.test(d.querySelector('summary').innerText)) && !(await p.$eval('#wk5', (d) => d.open)));
-    await p.click('[data-hsk="schreiben"]'); await p.waitForTimeout(600);
-    const sk = await p.$$eval('.hw > small.muted', (x) => x.map((e) => e.textContent));
-    ok('skill filter: only writing', sk.length >= 8 && sk.every((t) => /Writing/.test(t)), sk.length + ' ' + sk.filter((t) => !/Writing/.test(t)).join(' / '));
-    await p.click('[data-hsk=""]'); await p.waitForTimeout(600);
-    await p.click(`#a${l1.id} [data-lgo]`); await p.waitForTimeout(1500);
+    await p.goto(L + '/app/?lang=en#hw'); await p.reload(); await p.waitForSelector('#hw-now', { timeout: 20000 });
+    await p.$eval(`#a${l1.id}`, (d) => { for (let e = d; e; e = e.parentElement) if (e.tagName === 'DETAILS') e.open = true; }); await p.click(`#a${l1.id} [data-lgo]`); await p.waitForTimeout(1500);
     ok('«Open the exercise» opens the reading text in the app', /Lina|Kairo/.test(await p.textContent('#view')));
     ok('phone: no horizontal overflow', await p.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1));
     // hand in: practice is done at once
     const sub = (id, text) => p.evaluate(([id, text]) => fetch('/api/me/submit', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ assignment_id: id, text }) }).then((r) => r.json()), [id, text]);
     await sub(l1.id, 'Lina wohnt in Kairo. Sie arbeitet in einem Büro. Sie lernt Deutsch.');
     // writing through the page
-    await p.goto(L + '/app/?lang=en#hw'); await p.reload(); await p.waitForSelector(`#a${w1.id} [data-t]`);
+    await p.goto(L + '/app/?lang=en#hw'); await p.reload(); await p.waitForSelector(`#a${w1.id} [data-t]`, { state: 'attached' }); await p.$eval(`#a${w1.id}`, (d) => { d.open = true; const i = d.querySelector('.hwsend'); if (i) i.open = true; });
     await p.fill(`#a${w1.id} textarea[data-t]`, 'Liebe Frau Wagner, es tut mir leid, ich kann morgen nicht kommen. Ich bin krank. Was sind die Hausaufgaben? Viele Grüße, Hana');
     await p.click(`#a${w1.id} [data-send]`); await p.waitForTimeout(2500);
     r = await me(); let W = r.items.find((a) => a.id === w1.id), Lr = r.items.find((a) => a.id === l1.id);
@@ -81,8 +74,8 @@ let pass = 0, fail = 0; const ok = (n, c, x = '') => { c ? pass++ : fail++; cons
     sql(`UPDATE enrollments SET start = '${new Date(Date.now() - 30 * 864e5).toISOString()}' WHERE user_id = ${uid}`);
     r = await me();
     ok('after 30 days: week 5, weeks 1–4 open work is late', r.week === 5 && r.items.filter((a) => a.week <= 4 && a.status === 'late').length >= 6 && r.items.find((a) => a.id === w1.id).status === 'reviewed', `week ${r.week}`);
-    await p.goto(L + '/app/?lang=en#home'); await p.reload(); await p.waitForSelector('#weekCard');
-    ok('dashboard after 30 days: week 5 of 8 and the late warning', /Week 5 of 8/.test(await p.textContent('#weekCard')) && /late/.test(await p.textContent('#weekCard')));
+    await p.goto(L + '/app/?lang=en#home'); await p.reload(); await p.waitForSelector('#tdHead');
+    ok('home after 30 days: still the plan of the day, with its pace', (await p.$$('#tdHead .st')).length === 1);
     q = await adm('queue'); const od = q.overdue.find((o) => o.id === uid);
     ok('trainer overdue list: required work only', od && od.overdue.length > 0 && od.overdue.every((t) => /^(Schreiben|Sprechen)|Ich stelle|Mein Tag|Einkaufen/.test(t)), od && od.overdue.slice(0, 3).join(' | '));
     // editor: partial edit keeps week/model; a new item with week and skill

@@ -32,7 +32,7 @@ const rnd = (n) => Array.from({ length: n }, () => 'abcdefghijklmnopqrstuvwxyz01
   const ag = (await A.call('/api/admin/ai-keys', 'GET')).j; ok(ag.keys.groq.some((k) => /^Keys /.test(k.by)), 'admin sees which trainer added a key');
   ok((await P.call('/api/admin/ai-keys', 'DELETE', { provider: 'groq', id: tg.keys.groq[0].id })).j?.ok, 'a trainer deletes their own key');
   // panel
-  await P.pg.goto(L + '/admin/'); await P.pg.waitForSelector('.side button[data-v=keys]'); await P.pg.click('.side button[data-v=keys]'); await P.pg.waitForSelector('#kKeys');
+  await P.pg.goto(L + '/admin/'); await P.pg.waitForSelector('.sdMore > summary'); await P.pg.click('.sdMore > summary'); await P.pg.click('.side button[data-v=keys]'); await P.pg.waitForSelector('#kKeys');
   await P.pg.fill('#kKeys', 'gsk_' + rnd(48) + '\n' + 'gsk_' + rnd(48)); await P.pg.click('#kAdd'); await P.pg.waitForTimeout(1500);
   ok(/اتضاف 2/.test(await P.pg.textContent('#kMsg')), 'trainer page: pasting 2 keys adds both');
   await A.pg.goto(L + '/admin/'); await A.pg.waitForSelector('.kpi'); await A.pg.click('.side button[data-v=ai]'); await A.pg.waitForSelector('#kKeys');

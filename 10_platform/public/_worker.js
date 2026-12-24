@@ -4046,7 +4046,7 @@ async function staffApi(req, env, p, staff) {
     const st = /** @type {any[]} */ ((await DB.prepare(`SELECT u.id, u.name, u.phone, u.lic_key, u.last_seen, u.trainer_id, (SELECT name FROM users t WHERE t.id = u.trainer_id) trainer, e.package, e.levels, e.current_level, e.start, e.end, e.sessions_total,
         (SELECT COUNT(*) FROM submissions s JOIN assignments a ON a.id = s.assignment_id WHERE s.user_id = u.id AND s.status = 'submitted' AND ${LATEST}) to_grade, (SELECT COUNT(*) FROM messages WHERE user_id = u.id AND sender = 'student' AND seen = 0) unread,
         (SELECT COUNT(*) FROM exams WHERE user_id = u.id AND passed = 2) exams, (SELECT MIN(l.starts_at) FROM bookings b JOIN slots l ON l.id = b.slot_id WHERE b.user_id = u.id AND b.status = 'booked' AND l.kind = 'session' AND l.starts_at > ?2) next_session,
-        (SELECT COUNT(*) FROM session_log WHERE user_id = u.id AND at >= e.start) closed, (SELECT MAX(created) FROM course_tries WHERE user_id = u.id) t1, (SELECT MAX(at) FROM activity WHERE user_id = u.id) t2, (SELECT MAX(created) FROM submissions WHERE user_id = u.id) t3
+        (SELECT COUNT(*) FROM session_log WHERE user_id = u.id AND slot_id IS NULL AND at >= e.start) + (SELECT COUNT(*) FROM bookings b JOIN slots l ON l.id = b.slot_id WHERE b.user_id = u.id AND l.kind = 'session' AND b.status = 'booked' AND l.starts_at >= e.start) closed, (SELECT MAX(created) FROM course_tries WHERE user_id = u.id) t1, (SELECT MAX(at) FROM activity WHERE user_id = u.id) t2, (SELECT MAX(created) FROM submissions WHERE user_id = u.id) t3
         FROM users u JOIN enrollments e ON e.id = (SELECT id FROM enrollments WHERE user_id = u.id AND status = 'active' ORDER BY id DESC LIMIT 1) WHERE u.status = 'active' AND e.end > ?1${mineOnly} ORDER BY u.name LIMIT 31 OFFSET ?3`).bind(T, new Date(Date.now() - 36e5).toISOString(), o).all()).results || []);
     const page = st.slice(0, 30), M = page.length ? await dayData(env, page) : new Map(), out = [];
     for (const u of page) { const X = M.get(u.id), R = await dayOf(env, u, X, "ar").catch(() => null), h = hwCounts(X);
@@ -4423,13 +4423,13 @@ async function staffApi(req, env, p, staff) {
     if (b.redo) {   // «اطلب تعديل»: the student gets the feedback and hands in a new version; it does not count as done
       if (str(b.feedback, 3000).trim().length < 5) return json({ ok: false, error: "اكتب للطالب يعدّل ما بالضبط" }, 400);
       await DB.prepare("UPDATE submissions SET grade = ?2, feedback = ?3, status = 'redo', reviewed = ?4 WHERE id = ?1").bind(int(b.id), typeof b.grade === "number" ? Math.max(0, Math.min(100, int(b.grade))) : null, str(b.feedback, 3000), now()).run();
-      await DB.prepare("INSERT INTO messages (user_id, created, sender, body, go) VALUES (?1,?2,'trainer',?3,?4)").bind(sub.user_id, now(), "🔁 " + str(b.feedback, 3000), "#fix/sub/" + int(b.id)).run(); await told("redo");
+      await DB.prepare("INSERT INTO messages (user_id, created, sender, body, go, q) VALUES (?1,?2,'trainer',?3,?4,(SELECT a.title FROM submissions x JOIN assignments a ON a.id = x.assignment_id WHERE x.id = ?5))").bind(sub.user_id, now(), "🔁 " + str(b.feedback, 3000), "#fix/sub/" + int(b.id), int(b.id)).run(); await told("redo");
       return json({ ok: true });
     }
     if (typeof b.grade !== "number" || !(b.grade >= 0 && b.grade <= 100)) return json({ ok: false, error: "اكتب الدرجة من 0 لـ 100 الأول" }, 400);
     await DB.prepare("UPDATE submissions SET grade = ?2, feedback = ?3, status = 'reviewed', reviewed = ?4 WHERE id = ?1").bind(int(b.id), Math.max(0, Math.min(100, int(b.grade))), str(b.feedback, 3000), now()).run();
     const s = await DB.prepare("SELECT user_id FROM submissions WHERE id = ?1").bind(int(b.id)).first();
-    if (s && str(b.feedback, 3000)) await DB.prepare("INSERT INTO messages (user_id, created, sender, body, go) VALUES (?1,?2,'trainer',?3,?4)").bind(s.user_id, now(), "📝 " + str(b.feedback, 3000), "#fix/sub/" + int(b.id)).run();
+    if (s && str(b.feedback, 3000)) await DB.prepare("INSERT INTO messages (user_id, created, sender, body, go, q) VALUES (?1,?2,'trainer',?3,?4,(SELECT a.title FROM submissions x JOIN assignments a ON a.id = x.assignment_id WHERE x.id = ?5))").bind(s.user_id, now(), "📝 " + str(b.feedback, 3000), "#fix/sub/" + int(b.id), int(b.id)).run();
     if (s) await told("reviewed");
     if (s && int(b.grade) >= 90) await addPoints(env, s.user_id, PTS.perfect, "excellent homework");
     return json({ ok: true });

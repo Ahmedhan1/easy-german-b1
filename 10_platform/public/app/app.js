@@ -178,7 +178,8 @@
   const DAY = active && !KID && !CHILD && DP.on, GN = { ar: ["تدريب إضافي", "خطتي وامتحاناتي", "حسابي والباقي", "تقدّمي واشتراكي", "مدرّبي"], en: ["Extra practice", "My plan and exams", "My account and more", "My progress and plan", "My trainer"], de: ["Extra üben", "Mein Plan und Prüfungen", "Mein Konto und mehr", "Fortschritt und Abo", "Mein Trainer"] }[lang];
   if (active && !KID) tabs.splice(tabs.findIndex((t) => t[0] === "home") + 1, 0, ["stats", "chart-line"]);
   if (active && !KID && secOff("hire")) tabs.splice(tabs.findIndex((t) => t[0] === "hire"), 1);
-  if (DAY) { const T0 = Object.fromEntries(tabs.map((t) => [t[0], t])), pick = (l) => l.map((k) => { const t = T0[k]; delete T0[k]; return t; }).filter(Boolean); delete T0["-"]; T0.home[1] = "calendar";
+  if (DAY) { const T0 = Object.fromEntries(tabs.map((t) => [t[0], t])), pick = (l) => l.map((k) => { const t = T0[k]; delete T0[k]; return t; }).filter((t) => t && !t[2]);   // a section outside the plan is not in the daily menu (the shop shows it)
+    delete T0["-"]; T0.home[1] = "calendar";
     const G = [pick(["home", "mybooks", "hw", "sess", "msgs"]), pick(["learn", "gram", "words", "mag", "read", "hear", "speak", "write", "watch", "fun", "prep", "beruf", "interview", "hire"]), pick(["plan", "exam", "stats", "certs", "files", "rank"])]; G.push(Object.values(T0));
     tabs.splice(0, tabs.length, ...G[0], ["-", GN[0], 1], ...G[1], ["-", GN[1], 1], ...G[2], ["-", GN[2], 1], ...G[3]); }
   // phones (<= 900 px): at most five destinations in a bottom bar, everything else in one grouped menu sheet (PQ-01);
@@ -626,7 +627,7 @@
   views.hire = (id, step) => DH.view(id, step);
   views.kids = (id, step) => DK.view(id, step);
   views.book = (n, pg) => DC.view(n, pg);
-  views.mybooks = () => DDMyBooks.view(V, { api, esc, icon, lang, top, level: lvNow() });
+  views.mybooks = () => DDMyBooks.view(V, { api, esc, icon, lang, top, level: lvNow(), day: DAY });
   const stats = views.stats; views.home = stats;   // accounts without a daily plan (trial, new account, clubs) keep the overview as their start page
   const place = (g) => { if (!g) return; if (g[0] === "/") return void (location.href = booksTo(g) + "&lang=" + lang); const p = g.slice(1).split("/").map((x) => { try { return decodeURIComponent(x); } catch { return x; } }); p.length > 1 ? lgo(p[0], p[1], p.slice(2).join("/") || null) : go(p[0]); };
   let ASK = null;   // the place a question is about: shown over the message box and sent with the message
@@ -812,7 +813,7 @@
     if (!b) { b = document.createElement("button"); b.type = "button"; b.id = "ddBack"; b.onclick = () => history.back(); $("#view").before(b); }
     document.body.classList.add("hasback"); b.innerHTML = `<span aria-hidden="true">${lang === "ar" ? "→" : "←"}</span> <b>${BKL}</b>${s.from ? `<small dir="auto">${esc(s.from)}</small>` : ""}`; b.setAttribute("aria-label", BKL + (s.from ? ": " + s.from : "")); };
   // where a tap leads: the page you just came from → the browser goes back to it (same spot); anything else → a new entry
-  const enter = (st, push) => { holding = 0; if (!push) { history.replaceState({ ...(same() === pkey(st.v, st.lv, st.id) ? history.state : {}), ...st }, "", "#" + st.v); return backBar(); return void (window.DDBar && DDBar(st)); }
+  const enter = (st, push) => { holding = 0; if (!push) { history.replaceState({ ...(same() === pkey(st.v, st.lv, st.id) ? history.state : {}), ...st }, "", "#" + st.v); backBar(); if (window.DDBar) DDBar(st); return; }
     keep(); const s = history.state || {}, k = same(); if (s.v && k === pkey(st.v, st.lv, st.id)) history.replaceState({ ...s, ...st, p: null }, "", "#" + st.v);
     else history.pushState({ ...st, n: (s.n || 0) + (s.v ? 1 : 0), pk: s.v ? k : "", from: s.v ? pageName() : "" }, "", "#" + st.v); backBar(); if (window.DDBar) DDBar(st); };
   const returns = (v, lv, id) => { const s = history.state || {}; return s.n > 0 && s.pk === pkey(v, lv, id) && same() !== s.pk; };
@@ -869,7 +870,7 @@
     // a reload, or Back from another page (a book, a game, the shop): the same lesson at the same place
     let was = first === true ? history.state : null;
     if (location.hash === "#back") { try { const x = JSON.parse(localStorage.getItem("dd_last") || "null"); was = x && Date.now() - x.at < 432e5 && x.v !== "profile" ? x : null; } catch { was = null; } history.replaceState(was ? { v: was.v, lv: was.lv, id: was.id, p: was.p } : null, "", "#" + (was ? was.v : "home")); }
-    if (was && was.v && was.p && location.hash === "#" + was.v && views[was.v] && tabs.some((t) => t[0] === was.v && !t[2])) { if (was.lv != null || was.id != null) lgo(was.v, was.lv, was.id, false); else go(was.v, false); return hold(was.p); }
+    if (was && was.v && (was.p || was.id != null || was.lv != null) && location.hash === "#" + was.v && views[was.v] && (tabs.some((t) => t[0] === was.v && !t[2]) || ["alerts", "fix"].includes(was.v))) { if (was.lv != null || was.id != null) lgo(was.v, was.lv, was.id, false); else go(was.v, false); return hold(was.p); }
     let [start, dl, di] = location.hash.slice(1).split("/").map((x) => { try { return decodeURIComponent(x); } catch { return x; } });
     const has = tabs.some((t) => t[0] === start && !t[2]) || (["dict", "book"].includes(start) && canLearn && !KID) || ["alerts", "fix"].includes(start), one = ["kids", "hire", "interview", "beruf", "book", "fix", "plan", "hw"].includes(start);
     if (!views[start] || !has) return go(views[start] && tabs.some((t) => t[0] === start) ? start : "home", false);

@@ -48,9 +48,9 @@ const DS = (() => { const w = {}; new Function('window', 'document', 'Audio', 'f
     const p = await c.newPage(); p.on('pageerror', (e) => e.message === 'gis is not defined' || errs.push(lg + ': ' + e.message));
     const over = () => p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     // home: «today» card
-    await p.goto(L + '/app/#home'); await p.waitForSelector('#todayC', { timeout: 15000 }).catch(() => {});
-    ok(lg + ': home shows the «today» card', !!(await p.$('#todayC')));
-    if (vp.width > 900) ok(lg + ': nav shows the three groups', (await p.$$('#nav .ng')).length >= 2);
+    await p.goto(L + '/app/#home'); await p.waitForSelector('#tdSteps', { timeout: 15000 }).catch(() => {});
+    ok(lg + ': home shows the steps of the day', !!(await p.$('#tdSteps li.now')));
+    if (vp.width > 900) ok(lg + ': nav shows the three groups', (await p.$$('#nav details.ngd')).length === 3);
     // learning path
     await openTab(p, 'learn'); await p.waitForSelector('.lw');
     ok(lg + ': learning path has 13 steps (grammar first, then vocabulary)', (await p.$$('.lw')).length === 13 && /gram/.test(await p.$eval('.lw [data-lgo]', (e) => e.dataset.lgo)));

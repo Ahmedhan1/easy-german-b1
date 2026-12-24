@@ -20,11 +20,11 @@ let pass = 0, fail = 0; const ok = (name, cond, extra = '') => { cond ? pass++ :
     const uid = sql(`SELECT id FROM users WHERE email = 'words${ts}@example.com'`)[0].id;
     const en = await api('students', { id: uid, action: 'enroll', levels: ['A1'], package: 'a1', months: 2, sessions: 0, trainer_id: '' });
     const key = en.lic_key, nk = key.toUpperCase().replace(/[^A-Z0-9]/g, '').replace(/(.{4})(?=.)/g, '$1-'); ok('enrolled, key created', !!key);
-    await sp.goto(L + '/app/'); await sp.waitForSelector('#wordsC', { timeout: 15000 });
+    await sp.goto(L + '/app/#stats'); await sp.waitForSelector('#wordsC', { timeout: 15000 });
     ok('«My words» card invites to save words while the bank is empty', /☆/.test(await sp.$eval('#wordsC', (e) => e.innerText)) && !(await sp.$('#wordsC a')));
     // into the book with one click (signed link), then the Words tab of chapter 1
     // the book opens in the same tab (audit #70); the app stays reachable in a second tab
-    const bp = await sc.newPage(); await bp.goto(await sp.$eval('#contC a.btn', (a) => a.href));
+    const bp = await sc.newPage(); await sp.goto(L + '/app/#learn'); await sp.waitForSelector('#contC a.btn', { timeout: 15000 }); await bp.goto(await sp.$eval('#contC a.btn', (a) => a.href));
     bp.on('pageerror', (e) => e.message === 'gis is not defined' || errs.push('book: ' + e.message)); const cons = []; bp.on('console', (m) => cons.push(m.type() + ': ' + m.text()));
     await bp.waitForURL((u) => String(u).startsWith(BK) && !/sso/.test(String(u)), { timeout: 15000 }); await bp.waitForTimeout(800);
     await bp.goto(BK + '/band2/?lang=ar#k1/words'); await bp.waitForSelector('.vcard .dabei-save', { timeout: 15000 });
@@ -82,7 +82,7 @@ let pass = 0, fail = 0; const ok = (name, cond, extra = '') => { cond ? pass++ :
     const c2 = await b.newContext(), p2 = await c2.newPage(); p2.on('pageerror', (e) => e.message === 'gis is not defined' || errs.push('device2: ' + e.message));
     // account keys are not typed on the books site any more: the second device signs in through the platform link
     await p2.goto(L + '/account/'); await p2.evaluate((ts) => fetch('/api/auth/login', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ login: 'words' + ts + '@example.com', password: 'secret123' }) }), ts);
-    await sp.goto(L + '/app/#home'); await sp.waitForSelector('#contC a.btn', { timeout: 15000 }); await p2.goto(await sp.$eval('#contC a.btn', (a) => a.href)); await p2.waitForURL((u) => String(u).startsWith(BK) && !/sso/.test(String(u)), { timeout: 15000 }).catch(() => {});
+    await sp.goto(L + '/app/#learn'); await sp.waitForSelector('#contC a.btn', { timeout: 15000 }); await p2.goto(await sp.$eval('#contC a.btn', (a) => a.href)); await p2.waitForURL((u) => String(u).startsWith(BK) && !/sso/.test(String(u)), { timeout: 15000 }).catch(() => {});
     await p2.goto(BK + '/band2/?lang=en#k1/words'); await p2.waitForSelector('.vcard .dabei-save'); await p2.waitForTimeout(1500);
     ok('second device: same saved words (minus the removed one)', (await p2.$$('.dabei-save[aria-pressed=true]')).length === nCards - 1, String((await p2.$$('.dabei-save[aria-pressed=true]')).length));
     ok('second device: nothing due right now', !/\d/.test(await p2.$eval('#dabeiRev', (e) => e.querySelector('b') ? e.querySelector('b').innerText : '')));
@@ -93,7 +93,7 @@ let pass = 0, fail = 0; const ok = (name, cond, extra = '') => { cond ? pass++ :
     const W2 = JSON.parse(sql(`SELECT data FROM book_progress WHERE lic_key = '${nk}' AND band = 0`)[0].data); const ids = Object.keys(W2.w).filter((i) => !W2.w[i].x);
     W2.w[ids[0]].due = Date.now() - 1000; W2.w[ids[0]].u = Date.now(); W2.w[ids[1]].due = Date.now() - 1000; W2.w[ids[1]].u = Date.now();
     sql(`UPDATE book_progress SET data = '${JSON.stringify(W2).replace(/'/g, "''")}', updated = ${Date.now()} WHERE lic_key = '${nk}' AND band = 0`);
-    await sp.reload(); await sp.waitForSelector('#wordsC a');
+    await sp.goto(L + '/app/#stats'); await sp.reload(); await sp.waitForSelector('#wordsC a');
     const wt = await sp.$eval('#wordsC', (e) => e.innerText), wh = await sp.$eval('#wordsC a', (a) => a.getAttribute('href'));
     ok('«My words» card: totals and 2 due', new RegExp('\\b' + (nCards - 1) + '\\b').test(wt) && /\b2\b/.test(wt), wt.replace(/\n/g, ' '));
     ok('card links into the review of the book', wh === '/api/me/books?to=%2Fband2%2F%3Freview%3D1', wh);
@@ -105,7 +105,7 @@ let pass = 0, fail = 0; const ok = (name, cond, extra = '') => { cond ? pass++ :
     ok('one click opens the review with the due words', !!(await rp.$('#dabeiReview .rv-de')) && /\b2 /.test(await rp.$eval('.rv-stat', (e) => e.innerText).catch(() => '')), await rp.$eval('.rv-stat', (e) => e.innerText).catch(() => 'no review'));
     // three languages of the student card, no AI wording
     for (const lg of ['en', 'de']) {
-      await sp.click(`#nav button[data-l=${lg}]`); await sp.waitForTimeout(600); await sp.goto(L + '/app/'); await sp.waitForSelector('#wordsC a');
+      await sp.click(`#nav button[data-l=${lg}]`); await sp.waitForTimeout(600); await sp.goto(L + '/app/#stats'); await sp.reload(); await sp.waitForSelector('#wordsC a');
       const tt = await sp.$eval('#wordsC', (e) => e.innerText);
       ok(`[${lg}] «My words» card translated`, lg === 'en' ? /My words/.test(tt) : /Meine Wörter/.test(tt), tt.split('\n')[0]);
     }

@@ -70,7 +70,7 @@ const cookies = (c) => c.split('; ').filter(Boolean).map((p) => { const [k, ...v
     await p2.click('[data-ivgo=\'["interview","g:callcenter"]\']'); await p2.waitForSelector('.ivRp');
     const gd = await p2.evaluate(() => ({ co: document.querySelectorAll('#view .grid b[dir=ltr]').length, ext: [...document.querySelectorAll('#view a[target=_blank]')].every((a) => /^https:/.test(a.href) && /noopener/.test(a.rel)), rp: document.querySelectorAll('.ivRp [data-ivsay]').length, ck: document.querySelectorAll('[data-ivck]').length, sx: document.documentElement.scrollWidth <= document.documentElement.clientWidth }));
     ok('guide: companies with sources, mock calls to listen to, ready-to-apply checklist, fits the phone', gd.co >= 5 && gd.ext && gd.rp === 5 && gd.ck >= 5 && gd.sx, JSON.stringify(gd));
-    await p2.click('[data-ivck="callcenter:0"]'); await p2.reload(); await p2.waitForSelector('[data-ivgo=\'["interview","g:callcenter"]\']'); await p2.click('[data-ivgo=\'["interview","g:callcenter"]\']'); await p2.waitForSelector('[data-ivck="callcenter:0"]');
+    await p2.click('[data-ivck="callcenter:0"]'); await p2.reload(); await p2.waitForSelector('[data-ivck="callcenter:0"]');
     ok('guide: checklist ticks are kept', await p2.$eval('[data-ivck="callcenter:0"]', (x) => x.checked));
     await shot(p2, 'guide'); const TR = (process.env.REALVOICE && process.env.TRACK) || 'visum';   // REALVOICE frame capture may pick another track (e.g. ausbildung for the male interviewer)
     await p2.click('#view [data-ivgo=\'["interview"]\']'); await p2.waitForSelector(`[data-ivgo='["interview","${TR}"]']`);

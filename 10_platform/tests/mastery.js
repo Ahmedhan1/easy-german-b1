@@ -160,8 +160,12 @@ const QK = ['gram', 'voc', 'read', 'hear', 'fun', 'test'];
   }
   S = (await call('/api/me/course?lv=A1', null, S1)).j;
   ok('week 1: every graded lesson is passed', core(S, 1).filter((o) => QK.includes(o.k)).every((o) => o.st === 'pass'), core(S, 1).filter((o) => o.st !== 'pass').map((o) => o.k + o.st).join(','));
-  ok('homework mark 79 % does not complete the week: week 2 stays locked', !S.weeks[1].open && S.weeks[0].miss.length && S.weeks[0].miss.every((m) => m.st === 'low' && m.g === 79), JSON.stringify(S.weeks[0].miss));
-  ok('the student sees why: the course waits / names the homework to improve', !!(S.next && S.next.st === 'low') || !!S.waiting, JSON.stringify(S.next || S.waiting));
+  ok('a handed-in homework with a low mark does not hold the student: week 2 is open', S.weeks[1].open && !S.weeks[0].miss.length, JSON.stringify(S.weeks[0].miss));
+  // the trainer asks for a new version: only this closes the week again
+  const back = await call('/api/admin/queue', { id: (await hwOf(1)).at(-1).submission.id, redo: 1, feedback: 'Bitte noch einmal schreiben.' }, TR); ok('the trainer sends one homework back', back.j && back.j.ok, JSON.stringify(back.j));
+  S = (await call('/api/me/course?lv=A1', null, S1)).j;
+  ok('sent back: week 2 waits for the new version', !S.weeks[1].open && S.weeks[0].miss.length === 1 && S.weeks[0].miss[0].st === 'redo', JSON.stringify(S.weeks[0].miss));
+  ok('the student sees why: the course waits / names the homework to improve', !!(S.next && S.next.st === 'redo') || !!S.waiting, JSON.stringify(S.next || S.waiting));
   { const sess = (await call('/api/me/sessions', null, S1)).j; ok('sessions: before week 1 is complete the next session (week 1) is not bookable', sess.ok && sess.total === 3, JSON.stringify(sess).slice(0, 80)); }
   // a session for the student's level (no own week: the student's first session = week 1) and one for week 2
   const day = (d) => new Date(Date.now() + d * 864e5).toISOString().slice(0, 10) + 'T17:00:00.000Z';
@@ -178,9 +182,10 @@ const QK = ['gram', 'voc', 'read', 'hear', 'fun', 'test'];
     S = (await call('/api/me/course?lv=A1', null, S1)).j;
     ok('all final grades at 80 unlock week 2', S.weeks[0].done && S.weeks[1].open);
   } else {
-    for (const a of await hwOf(1)) await call('/api/me/submit', { assignment_id: a.id, text: 'Ich heiße Mona. Ich komme aus Kairo, ich bin 25 und lerne Deutsch. [mock-score:80]', lang: 'en' }, S1);
+    // twice: while the sent-back one is open, the homework after it waits for it
+    for (let k = 0; k < 2; k++) for (const a of await hwOf(1)) if (!a.lock && (a.mark || {}).st !== 'pass') await call('/api/me/submit', { assignment_id: a.id, text: 'Ich heiße Mona. Ich komme aus Kairo, ich bin 25 und lerne Deutsch. [mock-score:80]', lang: 'en' }, S1);
     S = (await call('/api/me/course?lv=A1', null, S1)).j;
-    ok('failed homework handed in again: AI mark exactly 80 % completes week 1 (provisional)', S.weeks[0].done && S.weeks[1].open && core(S, 1).filter((o) => o.asg).every((o) => o.st === 'pass' && o.by === 'ai' && o.g === 80), JSON.stringify(S.weeks[0].miss));
+    ok('failed homework handed in again: AI mark exactly 80 % completes week 1 (provisional)', S.weeks[0].done && S.weeks[1].open && core(S, 1).filter((o) => o.asg).every((o) => o.st === 'pass' && o.by === 'ai' && o.g === 80), JSON.stringify(core(S, 1).filter((o) => o.asg).map((o) => [o.k, o.st, o.by, o.g])));
   }
   ok('week 2 opens automatically: its first lesson is open, «continue» points to it', !core(S, 2)[0].lock && S.next && S.next.w === 2);
   sess = (await call('/api/me/sessions', null, S1)).j;
@@ -227,13 +232,15 @@ const QK = ['gram', 'voc', 'read', 'hear', 'fun', 'test'];
     r = await call('/api/me/sessions', { slot_id: s1.id, lang: 'en' }, S1);
     ok('API: the week-1 session is booked', r.j && r.j.ok, JSON.stringify(r.j));
   }
-  // ---- 6. the trainer's grade replaces the AI mark: 79 locks again, «redo» locks, 80 opens
+  // ---- 6. the trainer's grade replaces the AI mark: 79 keeps the week, «redo» locks, 80 opens
   const subs = sql(`SELECT s.id, a.week FROM submissions s JOIN assignments a ON a.id = s.assignment_id WHERE s.user_id = ${uid} AND a.week = 1 AND a.required = 1 ORDER BY s.id DESC`);
   const lastSub = subs[0].id;
   r = await call('/api/admin/queue', { id: lastSub, grade: 79, feedback: 'Fast gut – bitte noch einmal.' }, TR);
   ok('trainer grades a week-1 homework 79', r.j && r.j.ok, JSON.stringify(r.j));
   S = (await call('/api/me/course?lv=A1', null, S1)).j;
-  ok('trainer grade 79 % closes week 2 again; the passed lessons of week 1 stay open', !S.weeks[1].open && core(S, 1).filter((o) => QK.includes(o.k)).every((o) => o.st === 'pass' && !o.lock) && S.weeks[0].miss.some((m) => m.st === 'low' && m.g === 79));
+  ok('trainer grade 79 %: the mark is shown, week 2 stays open', S.weeks[1].open && core(S, 1).some((o) => o.st === 'low' && o.g === 79));
+  await call('/api/admin/queue', { id: lastSub, redo: 1, feedback: 'Bitte noch einmal.' }, TR); S = (await call('/api/me/course?lv=A1', null, S1)).j;
+  ok('«redo» closes week 2 again; the passed lessons of week 1 stay open', !S.weeks[1].open && core(S, 1).filter((o) => QK.includes(o.k)).every((o) => o.st === 'pass' && !o.lock));
   sess = (await call('/api/me/sessions', null, S1)).j; const mine1 = sess.mine.find((m) => m.id === s1.id);
   ok('the booked week-1 session hides its link while week 1 is not complete', mine1 && mine1.cw === 1 && mine1.cw_ok === false && mine1.link === null);
   if (finalGrades) ok('a regrade blocks fresh entry for a booked student', (await call('/api/me/sessions/join',{slot_id:s1.id},S1)).s === 403);
