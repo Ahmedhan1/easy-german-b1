@@ -70,12 +70,12 @@ const turn = (w) => (WHO ? WHO === w : mine());
     // ---------- trainer (made by the admin pass above if missing) ----------
     if (turn(`trainer/${dev}`) && process.env.TR_LOGIN) {
       const tc = await b.newContext({ viewport: vp }); const t = await tc.newPage(); await watch(t, `trainer/${dev}`);
-      await t.goto(L + '/admin/'); await t.fill('#em', process.env.TR_LOGIN); await t.fill('#pw', process.env.TR_PW || 'trainerpass123'); await t.click('#lf button'); await t.waitForSelector('.side button[data-v]', { timeout: 20000 }); await t.waitForTimeout(800);
+      await t.goto(L + '/admin/'); await t.fill('#em', process.env.TR_LOGIN); await t.fill('#pw', process.env.TR_PW || 'trainerpass123'); await t.click('#lf button'); await t.waitForSelector('.side button[data-v]', { state: 'attached', timeout: 20000 }); await t.waitForTimeout(800);
       const tv = await t.$$eval('.side button[data-v]', (bs) => bs.map((x) => [x.dataset.v, x.textContent.trim()]));
       if (tv.some(([v]) => ['trainers', 'settings', 'ai', 'account', 'files'].includes(v))) fails.push(`trainer/${dev} sees admin-only pages`);
       for (const [v, name] of sl(tv)) {
         console.log(`progress trainer/${dev}/${v} · ${clicks} clicks · ${Math.round((Date.now() - T0) / 1000)}s`);
-        const open = async () => { await t.click(`.side button[data-v="${v}"]`, { force: true }).catch(() => {}); await t.waitForTimeout(900); };
+        const open = async () => { await t.evaluate((v) => document.querySelector(`.side button[data-v="${v}"]`).click(), v).catch(() => {}); await t.waitForTimeout(900); };
         await open();
         const txt = (await t.locator('#view').innerText().catch(() => '')).trim();
         if (txt.length < 15 || /بيحمّل…$/.test(txt)) fails.push(`trainer/${dev} view "${name}" stayed empty`);

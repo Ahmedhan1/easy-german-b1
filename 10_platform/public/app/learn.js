@@ -168,7 +168,7 @@ const KIND = { gespraech: "", telefon: "", durchsage: "", interview: "", monolog
       if (q.dataset.order) { q.querySelectorAll(".ordA .o").forEach((b) => b.classList.add(ok ? "ok" : "no")); if (K && !q.querySelector(".ordR")) q.insertAdjacentHTML("beforeend", `<ol class="x ordR">${K.a.map((o) => `<li>${esc(o)}</li>`).join("")}</ol>`); }
       else { const sel = q.querySelector(".o.sel"); if (sel) sel.classList.add(ok ? "ok" : "no"); if (K) q.querySelectorAll(".o").forEach((b) => { if (q.dataset.rf ? +b.dataset.k === +K.a : b.textContent === String(K.a)) b.classList.add("ok"); }); }
       if (K && K.x && !q.querySelector(".x.xs")) q.insertAdjacentHTML("beforeend", `<div class="x xs muted">${esc(txa(K.x))}</div>`); });
-    res.textContent = "✓ " + L.result(r.right, r.n) + " · " + (r.pass ? CL.passed(r.score) : CL.failed(r.score)); c.textContent = L.again; c.dataset.again = "1";
+    res.textContent = "✓ " + L.result(r.right, r.n) + " · " + (r.pass ? (window.DDNext && DDNext(srv.k, srv.lv, srv.id) ? CL.passed(r.score).split(" – ")[0] : CL.passed(r.score)) : CL.failed(r.score)); c.textContent = L.again; c.dataset.again = "1";
     if (r.pass) { cRefresh(srv.lv); const dn = window.DDNext ? DDNext(srv.k, srv.lv, srv.id) : ""; if (dn) res.insertAdjacentHTML("afterend", ` <span class="cnext">${dn}</span>`); else if (r.next) res.insertAdjacentHTML("afterend", ` <span class="cnext">${r.next.k === "hw" ? `<button type="button" class="btn gold sm" data-go="hw">${esc(CX.hwGo)} ${lang === "ar" ? "←" : "→"}</button>` : goBtn(r.next.go, esc(CX.next) + (lang === "ar" ? " ←" : " →"))}</span>`); }
     onDone && onDone(r.score, r.pass);
   };

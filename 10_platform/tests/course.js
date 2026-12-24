@@ -45,6 +45,8 @@ const G = JSON.parse(fs.readFileSync(__dirname + '/../public/learn/grammar.json'
     if (lg === 'ar') ok('ar: German lesson titles line up on the right like their labels (RTL)', await p.$eval('#cw1 .crow .ct', (e) => getComputedStyle(e).textAlign === 'right' && getComputedStyle(e).direction === 'ltr'));
     ok(lg + ': course page fits the screen', (await over()) <= 1);
     // a lesson inside the course: position, previous / next, back to the outline
+    // «next» of the course navigation without the plan's own lock (that one is tests/dayflow.js): the lock of the course itself
+    const nav = () => p.evaluate(() => { const b = document.createElement('button'); b.dataset.lgo = document.querySelector('#cNav .btn.navy').dataset.lgo; document.body.append(b); b.click(); setTimeout(() => b.remove(), 5e3); });
     const n1 = (await rowsOf(p, 1)).length;
     await p.click(lg === 'ar' ? '#cPro [data-lgo]' : '#cw1 > ol.cl .crow >> nth=0'); await p.waitForSelector('#stepBar'); ok(lg + ': a lesson of today shows the step bar of the day', !(await p.isVisible('#cNav')));
     // the course navigation is what lessons outside of today show: made visible here to go through it
@@ -53,7 +55,7 @@ const G = JSON.parse(fs.readFileSync(__dirname + '/../public/learn/grammar.json'
     ok(lg + ': first lesson has «next» and no «previous»', (await p.$$('#cNav .btn.navy')).length === 1 && (await p.$$('#cNav .btn.soft:not(#cBm)')).length === 1);
     ok(lg + ': lesson page fits the screen', (await over()) <= 1);
     if (lg === 'ar') {   // lesson 2 is locked: «next» explains why; lesson 1 is passed in the browser (marked on the server)
-      await p.click('#cNav .btn.navy'); await p.waitForSelector('#seqDlg');
+      await nav(); await p.waitForSelector('#seqDlg');
       ok('ar: «next» to the locked lesson 2 opens the «why locked» dialog naming lesson 1', /🔒/.test(await p.textContent('#seqDlg')) && (await p.textContent('#seqDlg')).includes(G.find((g) => g.lv === 'A1').de) && !!(await p.$('#cNav')), (await p.textContent('#seqDlg')).slice(0, 90));
       await p.click('#seqNo');
       const g1 = G.find((g) => g.lv === 'A1'), pick = async (good) => { for (const [i, q] of g1.q.entries()) { const want = i < good ? q.o[q.a] : q.o.find((x, k) => k !== q.a);
@@ -63,15 +65,15 @@ const G = JSON.parse(fs.readFileSync(__dirname + '/../public/learn/grammar.json'
       ok('ar: 3 of 6 right → «needs 80 %», wrong answers marked, no answers revealed', /80/.test(await p.textContent(`#qz-g-${g1.id} .qres`)) && (await p.$$(`#qz-g-${g1.id} .o.no`)).length === 3 && !(await p.$(`#qz-g-${g1.id} .x.xs`)), await p.textContent(`#qz-g-${g1.id} .qres`));
       await p.click(`[data-qcheck="g-${g1.id}"]`); await pick(6); await p.click(`[data-qcheck="g-${g1.id}"]`); await p.waitForSelector(`#qz-g-${g1.id} .cnext`);
       ok('ar: 6 of 6 → passed, explanations shown, button to the next lesson', (await p.$$(`#qz-g-${g1.id} .x.xs`)).length > 0 && (await p.$$(`#qz-g-${g1.id} .o.ok`)).length >= 6);
-      await p.click('#cNav .btn.navy'); await p.waitForFunction(() => /\b2\b/.test((document.querySelector('#cNav .cpos') || {}).textContent || ''));
-    } else { await p.click('#cNav .btn.navy'); await p.waitForFunction(() => /\b2\b/.test((document.querySelector('#cNav .cpos') || {}).textContent || '')); }
+      await nav(); await p.waitForFunction(() => /\b2\b/.test((document.querySelector('#cNav .cpos') || {}).textContent || ''));
+    } else { await nav(); await p.waitForFunction(() => /\b2\b/.test((document.querySelector('#cNav .cpos') || {}).textContent || '')); }
     ok(lg + ': «next» goes to lesson 2, which has «previous»', (await p.$$('#cNav .btn:not(#cBm)')).length === 3);
     if (lg === 'en') {   // browser navigation (history state) to a lesson of week 2: the lock page, not the lesson
       const w2 = await p.evaluate(() => fetch('/api/me/course?lv=A1').then((r) => r.json()).then((S) => S.weeks[1].items.find((o) => o.k === 'gram').id));
       await p.evaluate((id) => { history.pushState({ v: 'gram', lv: 'A1', id }, '', '#gram'); history.pushState({ v: 'home' }, '', '#home'); history.back(); }, w2);
       await p.waitForSelector('#cLockV', { timeout: 10000 });
       ok('en: browser navigation to a week-2 lesson shows the lock page with the reason, not the lesson', /week 1/i.test(await p.textContent('#cLockV')) && !(await p.$('.qz')));
-      await p.goto(L + '/app/?lang=en#learn'); await p.waitForSelector('#cw1'); await p.click('#cw1 > ol.cl .crow >> nth=1'); await p.addStyleTag({ content: '#cNav{display:flex!important}' }); await p.waitForSelector('#cBm'); }
+      await p.goto(L + '/app/?lang=en#learn'); await p.waitForSelector('#cw1'); { const g = JSON.parse(await p.getAttribute('#cw1 > ol.cl .crow >> nth=1', 'data-lgo')); await p.goto(L + '/app/?lang=en&x=1#' + g.join('/')); await p.waitForSelector('#stepBar'); } await p.addStyleTag({ content: '#cNav{display:flex!important}' }); await p.waitForSelector('#cBm'); }
     if (lg === 'en') { await p.click('#cBm'); ok('en: «save lesson» marks the lesson as saved', (await p.getAttribute('#cBm', 'aria-pressed')) === 'true' && /Saved/.test(await p.textContent('#cBm'))); await p.waitForTimeout(1800); }
     await p.click('#cNav [data-lgo*="learn"]'); await p.waitForSelector('#cPro');
     ok(lg + ': «course outline» leads back to the course', !!(await p.$('.cw')));
@@ -90,7 +92,7 @@ const G = JSON.parse(fs.readFileSync(__dirname + '/../public/learn/grammar.json'
     ok('progress store still accepts the browser\'s data', sv.ok, JSON.stringify(sv).slice(0, 80));
     await p.goto(L + '/app/?lang=en#learn'); await p.waitForSelector('.cw');
     ok('the saved lesson follows to the other device (server)', (await p.$$('#cBms [data-lgo]')).length === 1);
-    await p.click('#cBms [data-lgo]'); await p.waitForSelector('#cBm'); await p.click('#cBm');
+    await p.click('#cBms [data-lgo]'); await p.waitForSelector('#stepBar'); await p.addStyleTag({ content: '#cNav{display:flex!important}' }); await p.waitForSelector('#cBm'); await p.click('#cBm');
     ok('a saved lesson can be removed again', (await p.getAttribute('#cBm', 'aria-pressed')) === 'false');
     await p.click('#cNav [data-lgo*="learn"]'); await p.waitForSelector('.cw');
     ok('removed lesson no longer listed', !(await p.$('#cBms')));
