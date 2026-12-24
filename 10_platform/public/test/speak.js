@@ -43,7 +43,7 @@ window.DSpeak = (() => {
   function speak(lines, rate = 1, o = {}) {
     stop(); const my = run;
     const go = () => {
-      const parts = []; (Array.isArray(lines) ? lines : [["N", lines]]).forEach(([who, txt]) => split(txt).forEach((t) => parts.push([who, t])));
+      const parts = []; (Array.isArray(lines) ? lines : [["N", lines]]).forEach(([who, txt]) => (/…/.test(txt) && has(txt, who) ? [clean(txt)] : split(txt)).forEach((t) => parts.push([who, t])));   // «um … zu» is one recording, not two sentences
       const pr = Math.max(0.7, Math.min(1, rate));   // recordings are at natural speed: slow mode = slower playback, same pitch
       let i = 0;
       const next = () => {

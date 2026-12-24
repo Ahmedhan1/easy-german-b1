@@ -812,14 +812,14 @@ const KIND = { gespraech: "", telefon: "", durchsage: "", interview: "", monolog
       let tm = null; $("#wtT").onclick = (e) => { if (tm) { clearInterval(tm); tm = null; e.target.textContent = `⏱ ${L.timer} ${t.min}:00`; return; } const till = Date.now() + t.min * 6e4; tm = setInterval(() => { const s = Math.max(0, Math.round((till - Date.now()) / 1000)); e.target.textContent = `⏱ ${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; if (s <= 0) { clearInterval(tm); tm = null; e.target.textContent = "⏱ 0:00 ✓"; } }, 1000); };
       $("#wtM").onclick = () => { $("#wtMod").style.display = "block"; if (!HW && !got("write", t.id)) mark("write", t.id); };
       if ($("#wtTr")) $("#wtTr").onclick = async (e) => {
-        if (ta.value.trim().length < 20) { ta.focus(); return; }
+        if (ta.value.trim().length < 20) { $("#wtR").innerHTML = `<div class="hwres bad" role="alert"><p>${esc(HI.less)}</p></div>`; ta.focus(); return; }
         e.target.disabled = true;
         const head = `${L.write}: ${t.exam} (${t.lv})\n${t.t.slice(0, 300)}\n\n`, r = await DD.post("/api/me/messages", { body: (head + ta.value.trim()).slice(0, 2000) }).catch(() => ({}));
         e.target.disabled = false; $("#wtR").innerHTML = r.ok ? `<p class="msg ok">${L.sentT}</p>` : `<p class="msg err">${esc(r.error || "✗")}</p>`; if (r.ok && !got("write", t.id)) mark("write", t.id);
       };
       let job = null;
       $("#wtS").onclick = async (e) => {
-        if (ta.value.trim().length < 20) { if (open0) $("#wtR").innerHTML = `<div class="hwres bad" role="alert"><p>${esc(HI.less)}</p></div>`; ta.focus(); return; }
+        if (ta.value.trim().length < 20) { $("#wtR").innerHTML = `<div class="hwres bad" role="alert"><p>${esc(HI.less)}</p></div>`; ta.focus(); return; }
         if (HW && HW.st !== "pass") {   // the homework itself: handed in and marked here
           const b = $("#wtS"), text = ta.value.trim(); if (!job || job.text !== text) job = { text }; b.disabled = true;
           return handIn(lv, "write", HW, job, $("#wtR"), (ok, it) => { if (!b.isConnected) return; b.disabled = false; if (!ok) return; job = null; HW = it; b.textContent = it.st === "pass" ? L.send : HI.again; $("#wtM").hidden = false; });

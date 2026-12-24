@@ -21,8 +21,9 @@ window.DDToday = (X) => {
   const IC = window.DDPlan.IC, url = "/api/me/day?l=" + lang, today = () => new Date().toLocaleDateString("en-CA");
   const pl = () => (P.plan && typeof P.plan === "object" ? P.plan : (P.plan = {}));
   let D = null;   // the day as the server sees it; ticks made on this device in the last seconds are laid over it
+  let OLD = false; addEventListener("dd:write", () => { OLD = true; });   // something was handed in or saved since the day was read (homework page, messages): the bar over a lesson asks again
   let POS = "";
-  const load = async (q = "") => { D = await api(url + q); if (D && D.ok && D.day) { const k = D.v + "/" + D.pos; if (POS && POS !== k && window.DDPlanMoved) await DDPlanMoved(D.lv); POS = k; } if (D && D.ok && D.day) for (const t of D.day.tasks) { const k = pl()[`${D.v}/${D.n}_${t.i}`]; if (!t.auto && k != null) t.ok = !!k; } return D; };
+  const load = async (q = "") => { OLD = false; D = await api(url + q); if (D && D.ok && D.day) { const k = D.v + "/" + D.pos; if (POS && POS !== k && window.DDPlanMoved) await DDPlanMoved(D.lv); POS = k; } if (D && D.ok && D.day) for (const t of D.day.tasks) { const k = pl()[`${D.v}/${D.n}_${t.i}`]; if (!t.auto && k != null) t.ok = !!k; } return D; };
   const must = () => D.day.tasks.filter((t) => !t.o), cur = () => must().find((t) => !t.ok) || null;
   const mem = (x) => { try { if (x) localStorage.setItem(KEY, JSON.stringify(x)); return JSON.parse(localStorage.getItem(KEY) || "null"); } catch { return null; } };
   const at = (t) => { if (t.u) { const u = new URL(t.u); return "/api/me/books?to=" + encodeURIComponent(u.pathname + u.hash) + "&lang=" + lang; } return ""; };
@@ -110,6 +111,7 @@ window.DDToday = (X) => {
       const g = b.querySelector(".btn.gold"); if (g) { g.innerHTML = wait ? `${T[W[wait][3]]} ↓` : `${T.nxt} ${A1}`; g.toggleAttribute("data-ex", !!wait); g.toggleAttribute("data-next", !wait); } };
     DRAW();
     z.onclick = b.onclick; END = z; V.append(z);
+    if (OLD && L.length) { const k0 = D.v + "/" + D.n; load().then(() => { if (n !== my || !D || !D.day) return; if (D.v + "/" + D.n !== k0) return bar(st); for (const y of L) { const x = D.day.tasks.find((q) => q.i === y.i); if (x) { y.ok = x.ok; y.auto = x.auto; } } if (DRAW) DRAW(); }).catch(() => {}); }
   }
   // the next step: a step without an exercise is ticked here, a lesson has to be passed
   async function next(t, skip) {

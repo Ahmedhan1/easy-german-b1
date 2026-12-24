@@ -110,7 +110,7 @@ const DS = (() => { const w = {}; new Function('window', 'document', 'Audio', 'f
     if (cardsBtn) { await cardsBtn.click(); await p.waitForSelector('.fc .de1');
       for (let k = 0; k < 3; k++) { await p.click('#wShow'); await p.click(k === 1 ? '#wNo' : '#wOk'); }
       ok(lg + ': flashcards: show meaning, knew / not yet', !!(await p.$('.fc')));
-      await p.waitForSelector('#stepBar', { timeout: 4000 }).catch(() => {}); if (await p.isVisible('.topline [data-lgo]')) await p.click('.topline [data-lgo]'); else await p.goBack();   // inside a step of the day the step bar leads, the page's own back button is hidden
+      await p.waitForSelector('#stepBar', { timeout: 4000 }).catch(() => {}); await p.click('.topline [data-lgo]', { timeout: 3000 }).catch(() => p.goBack());   // inside a step of the day the step bar leads, the page's own back button is hidden
       await p.waitForSelector('[data-starter]'); }
     else ok(lg + ': flashcards (nothing due)', true);
     const typeBtn = await p.$('[data-lgo*="type"]');

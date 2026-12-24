@@ -50,6 +50,7 @@
   const grp = [["sales", "g_sales", "phone"], ["support", "g_support", "headset"], ["trainer", "g_trainer", "school"]];
   $("#phones").innerHTML = grp.map(([k, lbl, ic]) => `<div class="card"><h2>${icon(ic)} ${t(lbl)}</h2>${(c.phones?.[k] || []).map((p) => `<div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;gap:8px"><b class="de">${esc(p.number)}</b>${p.whatsapp ? `<a class="btn wa sm" href="${wa(p.number, L(c.wa_ask))}" target="_blank" rel="noopener">${icon("brand-whatsapp")} ${t("wa")}</a>` : `<a class="btn soft sm" href="tel:${esc(p.number)}">${icon("phone")} ${t("call")}</a>`}</div>`).join("")}</div>`).join("");
   $("#topic").innerHTML = t("c_topics").map((x) => `<option>${esc(x)}</option>`).join("");
+  $("#qf").onsubmit = (e) => { e.preventDefault(); const m = $("#qm"); m.className = "msg"; m.textContent = "…"; };   // until the security check is ready
   const t1 = await DD.turnstile($("#ts1")), t2 = await DD.turnstile($("#ts2"));
   $("#qf").onsubmit = async (e) => { e.preventDefault(); const d = Object.fromEntries(new FormData(e.target)); d.ts = t1(); const m = $("#qm"); m.className = "msg"; m.textContent = "…";
     const r = await post("/api/question", d); m.className = "msg " + (r.ok ? "ok" : "err"); m.textContent = r.ok ? t("c_sent") : r.error; if (r.ok) e.target.reset(); };

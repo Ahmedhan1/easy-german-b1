@@ -1113,7 +1113,7 @@ async function api(req, env, ctx, p) {
     const failed = async () => { await limited(env, "alf", 1e9, 3600); };
     if (b.email) {
       const t = await env.DB.prepare("SELECT * FROM users WHERE role = 'trainer' AND status = 'active' AND email = ?1").bind(normEmail(b.email)).first();
-      if (!t || !(await checkPw(pw, t.pass))) { await failed(); return json({ ok: false, error: "البيانات خطأ." }, 403); }
+      if (!t || !(await checkPw(pw, t.pass))) { await failed(); return json({ ok: false, error: "بيانات الدخول غير صحيحة. حاول مرة أخرى." }, 403); }
       const pl = `${Date.now() + 7 * 864e5}.trainer.${t.id}`;
       return json({ ok: true, role: "trainer" }, 200, { "Set-Cookie": `dda=${pl}.${await hmac(env.SECRET, "admin:" + pl)}; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=${7 * 86400}` });
     }
