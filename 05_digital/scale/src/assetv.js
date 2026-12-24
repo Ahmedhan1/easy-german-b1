@@ -4,6 +4,6 @@ export default {
  "kursbuch.css": "6d8d950bbf",
  "kursbuch.js": "1b294f27c4",
  "reader.css": "0316a27e59",
- "reader.js": "3967dd1fe8",
+ "reader.js": "b2138f9998",
  "patch_app.py": "d13c34be7e"
 };

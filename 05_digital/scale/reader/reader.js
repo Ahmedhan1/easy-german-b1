@@ -284,14 +284,49 @@
     "Im Video:": { en: "Im Video · In the video:", ar: "Im Video · في الفيديو:", de: "Im Video:" },
     "Hören & nachsprechen:": { en: "Hören & nachsprechen · Listen and repeat:", ar: "Hören & nachsprechen · اسمع وكرّر:", de: "Hören & nachsprechen:" }
   };
+  // the notes under the tabs were English only: [how the English note starts, Arabic, German]
+  var NOTES = [
+    ["Transcript edited for reading", "النص منقّح ليسهل قراءته. اضغط على أي سطر لتنتقل إلى هذه اللحظة في الفيديو.", "Transkript zum Lesen bearbeitet. Klick auf eine Zeile, um im Video dorthin zu springen."],
+    ["Closed exercises are checked", "التمارين المغلقة تُصحَّح تلقائيًا مع الشرح. في المهام المفتوحة اكتب إجابتك أولًا، ثم قارنها بالإجابة النموذجية.", "Geschlossene Übungen werden automatisch geprüft und erklärt. Bei offenen Aufgaben: erst schreiben, dann mit der Musterlösung vergleichen."],
+    ["Neu geschrieben New dialogues", "حوارات جديدة كُتبت لهذا الكتاب، وليست من الفيديو.", "Neue Dialoge, für dieses Buch geschrieben – nicht aus dem Video."],
+    ["Your recording stays on this device", "تسجيلك يبقى على هذا الجهاز. اضغط «Download» لتحفظه أو لترسله إلى مدرّبك. سيطلب المتصفح إذن استخدام الميكروفون.", "Deine Aufnahme bleibt auf diesem Gerät. Mit „Download“ kannst du sie speichern oder deinem Trainer schicken. Der Browser fragt nach dem Mikrofon."],
+    ["Simple Leitner system", "البطاقات التي تعرفها تعود إليك بعد 1 أو 3 أو 7 أو 14 يومًا، والبطاقات التي لا تعرفها تعود إلى المربع الأول.", "Bekannte Karten kommen nach 1, 3, 7 oder 14 Tagen wieder; unbekannte gehen zurück in Fach 1."],
+    ["Your progress is saved", "تقدّمك محفوظ في حسابك ويظهر على كل جهاز تفتح منه كتبك.", "Dein Fortschritt ist gespeichert und erscheint auf jedem Gerät, auf dem du deine Bücher öffnest."]
+  ];
+  var ARTN = { ar: ["مذكّر", "مؤنّث", "محايد", " · ☆ = احفظ الكلمة في «Meine Wörter» وفي البطاقات · 🔊 = اسمع الكلمة"], de: ["maskulin", "feminin", "neutral", " · ☆ = in „Meine Wörter“ und in den Karteikarten speichern · 🔊 = anhören"] };
+  function uiNotes() {
+    if (lang === "en") return;
+    $$("p.notice").forEach(function (e) {
+      if (e.dataset.dn) return; e.dataset.dn = "1";
+      var k = e.textContent.replace(/\s+/g, " ").trim(), A = $$(".art", e);
+      if (A.length === 3 && ARTN[lang]) {
+        e.textContent = ""; A.forEach(function (x, i) { e.appendChild(x); e.appendChild(document.createTextNode(" " + ARTN[lang][i] + (i < 2 ? " · " : ARTN[lang][3]))); }); e.dir = lang === "ar" ? "rtl" : "ltr"; return;
+      }
+      var m = NOTES.filter(function (n) { return k.indexOf(n[0]) === 0; })[0]; if (!m) return;
+      e.textContent = lang === "ar" ? m[1] : m[2]; e.dir = lang === "ar" ? "rtl" : "ltr"; e.lang = lang;
+    });
+  }
   function uiLabels() {
     $$(".tag, .mission h3, .mission h4, .notice > b, .card > b, p > b").forEach(function (e) {
       if (e.dataset.dl) return; var k = e.textContent.trim(), m = UIL[k]; if (!m) return;
       e.dataset.dl = "1"; e.textContent = m[lang] || m.en;
     });
   }
+  // Arabic text with German examples: every German run gets its own left-to-right box, so «mach → machen-», «Es regnet.»
+  // and «-st» keep their order and their signs at the right place
+  var MIXRE = /-\([a-z]+\)[a-z]+|(?:(?<![\w\u0600-\u06FF])[-\u2013])?[A-Za-z\u00C0-\u024F\u1E9E](?:(?:[A-Za-z\u00C0-\u024F\u1E9E0-9 .,:;!?'\u2019"\u201C\u201D\u201E/+=&\u2026\u2190\u2192\u2013\u00AB\u00BB-]|\([^()\u0600-\u06FF]*\))*(?:[A-Za-z\u00C0-\u024F\u1E9E0-9]|(?<= )\([^()\u0600-\u06FF]+\)))?(?:[!?]| ?\u2026|\.(?=[)'"\u201D\u00BB])|-(?![\w\u00C0-\u024F]))*/g;
+  function mixDir(root) {
+    if (lang !== "ar") return;
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), L = [], n;
+    while ((n = w.nextNode())) { var p = n.parentElement; if (/[\u0600-\u06FF]/.test(n.data) && /[A-Za-z\u00C0-\u024F]/.test(n.data) && p && !p.closest("bdi,button,a,select,textarea,script,style,.dabei-vid")) L.push(n); }
+    L.forEach(function (n) {
+      var s = n.data, f = document.createDocumentFragment(), i = 0;
+      s.replace(MIXRE, function (m, o) { f.appendChild(document.createTextNode(s.slice(i, o))); var b = document.createElement("bdi"); b.dir = "ltr"; b.textContent = m.replace(/\u2190/g, "\u2192"); f.appendChild(b); i = o + m.length; return m; });
+      if (!i) return; f.appendChild(document.createTextNode(s.slice(i))); n.parentNode.replaceChild(f, n);
+    });
+  }
   function decorate() {
-    try { uiLabels(); } catch (e) {}
+    try { uiLabels(); uiNotes(); var tb = $("#tabBody"); if (tb) mixDir(tb); } catch (e) {}
     var h = here(), body = $("#tabBody");
     if (!h || !body) return;
     var ch = h.ch, i = B.chapters.indexOf(ch), ti = TABS.indexOf(h.tab);

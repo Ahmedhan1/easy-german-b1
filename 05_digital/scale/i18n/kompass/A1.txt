@@ -2,7 +2,7 @@
 # @ id ¦ Deutsch ¦ English ¦ عربي ¦ regex on title_de (chapter mapping) ¦ priority (higher = matched first)
 @ a1-praesens ¦ Verben im Präsens ¦ Verbs in the present tense ¦ الأفعال في المضارع ¦ Präsens|Konjugation|Verben: er|Regelmäßige Verben|machen im|gehen im|wissen ¦ 1
 EN German verbs take an ending for each person. Take the stem (machen → mach-) and add the ending. The present tense is used for now, for habits and very often for the future (Morgen arbeite ich).
-AR الفعل الألماني بياخد نهاية مختلفة مع كل شخص. خد الجذر (machen ← mach-) وزوّد النهاية. المضارع بيستخدم للحاضر وللعادات، وكتير جدًا للمستقبل كمان (Morgen arbeite ich).
+AR الفعل الألماني يأخذ نهاية مختلفة مع كل شخص. خذ الجذر (machen ← mach-) وأضف النهاية. المضارع يستخدم للحاضر وللعادات، وكثيرًا جدًا للمستقبل أيضًا (Morgen arbeite ich).
 TH Person ¦ Endung ¦ machen ¦ wohnen
 TR ich ¦ -e ¦ mache ¦ wohne
 TR du ¦ -st ¦ machst ¦ wohnst
@@ -14,13 +14,13 @@ EX Ich wohne in Kairo.
 EX Was machst du heute?
 EX Wir lernen jeden Tag Deutsch.
 TIP_EN Stems ending in -t or -d add an -e-: du arbeitest, er findet.
-TIP_AR الجذر اللي آخره ‎-t‎ أو ‎-d‎ بياخد ‎-e-‎ زيادة: du arbeitest، er findet.
+TIP_AR الجذر الذي آخره ‎-t‎ أو ‎-d‎ يأخذ ‎-e-‎ زيادة: du arbeitest، er findet.
 Q Ergänze: Wir ___ (spielen) Fußball. ¦ spielen
 Q Ergänze: Er ___ (arbeiten) in Berlin. ¦ arbeitet
 
 @ a1-sein-haben ¦ sein und haben ¦ The verbs sein and haben ¦ الفعلين sein و haben ¦ „?sein“? im Präsens|„?haben“? im Präsens|Das Verb „(sein|haben)“|Ausdrücke mit „haben“|Angst haben|sein \+ Adjektiv ¦ 3
 EN sein (to be) and haben (to have) are irregular and are the two most important verbs: you need them for introductions, age, feelings and later for the Perfekt. Learn them by heart.
-AR ‏sein (يكون) و haben (يملك / عنده) شاذّين وهما أهم فعلين: محتاجهم في التعارف والسن والمشاعر، وبعدين في الـ Perfekt. احفظهم صم.
+AR ‏sein (يكون) و haben (يملك / عنده) شاذان وهما أهم فعلين: تحتاجهما في التعارف والسن والمشاعر، وبعد ذلك في الـ Perfekt. احفظهما غيبًا.
 TH Person ¦ sein ¦ haben
 TR ich ¦ bin ¦ habe
 TR du ¦ bist ¦ hast
@@ -32,13 +32,13 @@ EX Ich bin Ahmed. Ich bin 25 Jahre alt.
 EX Hast du Zeit? – Nein, ich habe keine Zeit.
 EX Wir haben Hunger.
 TIP_EN Age is said with sein, not haben: Ich bin 25 (Jahre alt).
-TIP_AR السن بيتقال بـ sein مش haben: Ich bin 25 (Jahre alt).
+TIP_AR السن يُقال بـ sein ليس haben: Ich bin 25 (Jahre alt).
 Q Ergänze: ___ ihr müde? ¦ Seid
 Q Ergänze: Sie (Plural) ___ zwei Kinder. ¦ haben
 
-@ a1-vokalwechsel ¦ Verben mit Vokalwechsel ¦ Verbs with a vowel change ¦ أفعال حرف العلّة فيها بيتغيّر ¦ Vokalwechsel|e → i|essen und nehmen ¦ 3
+@ a1-vokalwechsel ¦ Verben mit Vokalwechsel ¦ Verbs with a vowel change ¦ أفعال يتغيّر فيها حرف العلّة ¦ Vokalwechsel|e → i|essen und nehmen ¦ 3
 EN Some strong verbs change their stem vowel in the du- and er/sie/es-forms only: a → ä, e → i, e → ie. The other forms are regular.
-AR فيه أفعال قوية حرف العلّة في جذرها بيتغيّر مع du و er/sie/es بس: a ← ä، e ← i، e ← ie. باقي الصيغ عادية.
+AR هناك أفعال قوية يتغيّر حرف العلّة في جذرها مع du و er/sie/es فقط: a ← ä، e ← i، e ← ie. باقي الصيغ عادية.
 TH ¦ a → ä ¦ e → i ¦ e → ie
 TR Infinitiv ¦ fahren ¦ essen ¦ sehen
 TR du ¦ fährst ¦ isst ¦ siehst
@@ -48,12 +48,12 @@ EX Fährst du mit dem Bus?
 EX Er isst gern Fisch.
 EX Sie liest ein Buch.
 TIP_EN nehmen is special: du nimmst, er nimmt.
-TIP_AR ‏nehmen ليها شكل خاص: du nimmst، er nimmt.
+TIP_AR ‏nehmen لها شكل خاص: du nimmst، er nimmt.
 Q Ergänze: Was ___ du? (sprechen) ¦ sprichst
 
 @ a1-satzbau ¦ Satzbau: Aussage und Fragen ¦ Word order: statements and questions ¦ ترتيب الجملة: الخبر والسؤال ¦ W-Fragen|Ja/Nein|Position 2|Verbposition|Satzanfang|deshalb ¦ 2
 EN In a statement the conjugated verb is always in position 2. In a W-question the question word comes first and the verb second. In a yes/no question the verb comes first.
-AR في الجملة الخبرية الفعل المصرّف دايمًا في المكان التاني. في سؤال W كلمة الاستفهام الأول والفعل تاني. وفي سؤال نعم/لا الفعل الأول.
+AR في الجملة الخبرية الفعل المصرّف دائمًا في المكان الثاني. في سؤال W كلمة الاستفهام أولًا والفعل ثانيًا. وفي سؤال نعم/لا الفعل أولًا.
 TH Typ ¦ Position 1 ¦ Position 2 ¦ Rest
 TR Aussage ¦ Ich ¦ wohne ¦ in Kairo.
 TR Aussage ¦ Heute ¦ wohne ¦ ich in Kairo.
@@ -63,12 +63,12 @@ EX Woher kommst du? – Ich komme aus Ägypten.
 EX Sprechen Sie Deutsch? – Ja, ein bisschen.
 EX Am Montag habe ich frei.
 TIP_EN If something else is in position 1 (heute, am Montag), the subject moves behind the verb: Heute lerne ich.
-TIP_AR لو حاجة تانية في المكان الأول (heute، am Montag)، الفاعل بيروح بعد الفعل: Heute lerne ich.
+TIP_AR إذا كان شيء آخر في المكان الأول (heute، am Montag)، الفاعل يذهب بعد الفعل: Heute lerne ich.
 Q Stelle um: ich / morgen / arbeite → Morgen … ¦ Morgen arbeite ich.
 
 @ a1-artikel ¦ Artikel: der, die, das – ein, eine ¦ Articles: der, die, das – ein, eine ¦ أدوات التعريف والتنكير ¦ Artikel \(Nominativ\)|der, die, das und ein|Was ist das\?|Der Nominativ|Das ist … / Das sind|Das ist ein ¦ 2
 EN Every noun has a gender: masculine (der), feminine (die) or neuter (das). The indefinite article is ein (der/das) or eine (die). Nouns are always written with a capital letter. Always learn a noun together with its article.
-AR كل اسم ليه جنس: مذكّر (der)، مؤنّث (die)، أو محايد (das). وأداة التنكير ein (للـ der و das) أو eine (للـ die). الأسماء دايمًا بتتكتب بحرف كبير. احفظ كل اسم مع أداته من الأول.
+AR كل اسم له جنس: مذكّر (der)، مؤنّث (die)، أو محايد (das). وأداة التنكير ein (للـ der و das) أو eine (للـ die). الأسماء دائمًا تُكتب بحرف كبير. احفظ كل اسم مع أداته من الأول.
 TH ¦ maskulin ¦ feminin ¦ neutral ¦ Plural
 TR bestimmt ¦ der Tisch ¦ die Lampe ¦ das Buch ¦ die Bücher
 TR unbestimmt ¦ ein Tisch ¦ eine Lampe ¦ ein Buch ¦ – Bücher
@@ -77,11 +77,11 @@ EX Was ist das? – Das ist ein Stuhl. Der Stuhl ist neu.
 EX Das ist eine Tasche. Die Tasche ist teuer.
 EX Das sind Äpfel.
 TIP_EN Hints: -ung, -heit, -keit, -ion are die; -chen is das; days and months are der.
-TIP_AR علامات تساعدك: ‎-ung، -heit، -keit، -ion‎ دايمًا die؛ و‎-chen‎ دايمًا das؛ والأيام والشهور der.
+TIP_AR علامات تساعدك: ‎-ung، -heit، -keit، -ion‎ دائمًا die؛ و‎-chen‎ دائمًا das؛ والأيام والشهور der.
 
 @ a1-plural ¦ Der Plural ¦ Plural of nouns ¦ الجمع ¦ Plural ¦ 1
 EN In the plural the article is always die. German has several plural endings: -e, -(e)n, -er, -s or no ending, often with an umlaut. Learn the plural with every new noun.
-AR في الجمع الأداة دايمًا die. الألماني فيه كذا نهاية للجمع: ‎-e، -(e)n، -er، -s‎ أو من غير نهاية، وكتير مع Umlaut. احفظ الجمع مع كل اسم جديد.
+AR في الجمع الأداة دائمًا die. الألماني فيه أكثر من نهاية للجمع: ‎-e، -(e)n، -er، -s‎ أو بدون نهاية، وكثيرًا مع Umlaut. احفظ الجمع مع كل اسم جديد.
 TH Endung ¦ Singular ¦ Plural
 TR -e / ¨-e ¦ der Tag / der Stuhl ¦ die Tage / die Stühle
 TR -(e)n ¦ die Frau / die Lampe ¦ die Frauen / die Lampen
@@ -91,24 +91,24 @@ TR – / ¨ ¦ der Lehrer / die Mutter ¦ die Lehrer / die Mütter
 EX Ich habe zwei Brüder und eine Schwester.
 EX Die Kinder spielen im Park.
 TIP_EN Almost all feminine nouns take -(e)n: die Zeitung → die Zeitungen.
-TIP_AR تقريبًا كل الأسماء المؤنّثة بتاخد ‎-(e)n‎: die Zeitung ← die Zeitungen.
+TIP_AR تقريبًا كل الأسماء المؤنّثة تأخذ ‎-(e)n‎: die Zeitung ← die Zeitungen.
 
-@ a1-pronomen ¦ Personalpronomen, du oder Sie ¦ Personal pronouns, du or Sie ¦ الضماير، و du ولا Sie ¦ du und Sie|Formell oder informell|^Personalpronomen$|Wie geht ¦ 2
+@ a1-pronomen ¦ Personalpronomen, du oder Sie ¦ Personal pronouns, du or Sie ¦ الضمائر، و du أم Sie ¦ du und Sie|Formell oder informell|^Personalpronomen$|Wie geht ¦ 2
 EN Use du with friends, family and children, and Sie (always capital S) with adults you don't know, at work and at offices. Sie takes the same verb form as the plural sie.
-AR استخدم du مع الصحاب والعيلة والأطفال، و Sie (دايمًا بـ S كبيرة) مع الكبار اللي ما تعرفهمش وفي الشغل والمصالح. ‏Sie بتاخد نفس صيغة الفعل بتاعة sie الجمع.
+AR استخدم du مع الأصدقاء والعائلة والأطفال، و Sie (دائمًا بـ S كبيرة) مع الكبار الذين لا تعرفهم وفي العمل والمصالح. ‏Sie تأخذ نفس صيغة الفعل الخاصة بـ sie الجمع.
 TH Singular ¦ Plural
-TR ich (أنا) ¦ wir (إحنا)
-TR du (إنت/إنتي) ¦ ihr (إنتو)
-TR er / sie / es (هو / هي) ¦ sie (هما)
+TR ich (أنا) ¦ wir (نحن)
+TR du (أنت/أنتِ) ¦ ihr (أنتم)
+TR er / sie / es (هو / هي) ¦ sie (هم)
 TR Sie (حضرتك – رسمي) ¦ Sie (حضراتكم)
 EX Wie heißt du? – Wie heißen Sie?
 EX Wie geht es Ihnen? – Danke, gut. Und dir?
 TIP_EN When in doubt, use Sie. The other person will offer du.
-TIP_AR لو مش متأكد، استخدم Sie. والطرف التاني هو اللي هيعرض عليك du.
+TIP_AR إذا لم تكن متأكدًا فاستخدم Sie، والطرف الثاني هو الذي سيعرض عليك du.
 
 @ a1-negation ¦ Verneinung: nicht und kein ¦ Negation: nicht and kein ¦ النفي: nicht و kein ¦ kein|nicht ¦ 3
 EN Use kein for nouns with ein or without an article. kein has the same endings as ein. Use nicht for everything else: verbs, adjectives and nouns with der/die/das or mein.
-AR استخدم kein مع الاسم اللي معاه ein أو من غير أداة، و kein ليها نفس نهايات ein. واستخدم nicht مع أي حاجة تانية: الأفعال، والصفات، والأسماء اللي معاها der/die/das أو mein.
+AR استخدم kein مع الاسم الذي معه ein أو بدون أداة، و kein لها نفس نهايات ein. واستخدم nicht مع أي شيء آخر: الأفعال، والصفات، والأسماء التي معها der/die/das أو mein.
 TH positiv ¦ negativ
 TR Ich habe ein Auto. ¦ Ich habe kein Auto.
 TR Ich habe Zeit. ¦ Ich habe keine Zeit.
@@ -119,12 +119,12 @@ TR Ich kenne den Mann. ¦ Ich kenne den Mann nicht.
 EX Ich spreche nicht gut Deutsch.
 EX Wir haben keine Kinder.
 TIP_EN nicht never comes directly after the subject: Ich trinke nicht (not *Ich nicht trinke*).
-TIP_AR ‏nicht عمرها ما تيجي على طول بعد الفاعل: Ich trinke nicht (مش ‎*Ich nicht trinke*‎).
+TIP_AR ‏nicht لا تأتي مباشرة بعد الفاعل: Ich trinke nicht (ليس ‎*Ich nicht trinke*‎).
 Q Verneine: Ich habe Hunger. ¦ Ich habe keinen Hunger.
 
 @ a1-akkusativ ¦ Der Akkusativ ¦ The accusative case ¦ حالة المفعول (Akkusativ) ¦ Akkusativ|Wen oder was|der → den|Verben mit Akkusativ|einen kleinen ¦ 1
 EN The direct object (question: Wen? Was?) is in the accusative. Only the masculine forms change: der → den, ein → einen, kein → keinen, mein → meinen. Many verbs take the accusative: haben, brauchen, sehen, kaufen, essen, möchten, es gibt. Pronouns: mich, dich, ihn, sie, es, uns, euch, sie/Sie.
-AR المفعول المباشر (السؤال: Wen? Was?) بيبقى في الـ Akkusativ. المذكّر بس اللي بيتغيّر: der ← den، ein ← einen، kein ← keinen، mein ← meinen. أفعال كتير بتاخد Akkusativ: haben، brauchen، sehen، kaufen، essen، möchten، es gibt. والضماير: mich، dich، ihn، sie، es، uns، euch، sie/Sie.
+AR المفعول المباشر (السؤال: Wen? Was?) يكون في الـ Akkusativ. المذكّر فقط هو الذي يتغيّر: der ← den، ein ← einen، kein ← keinen، mein ← meinen. أفعال كثيرة تأخذ Akkusativ: haben، brauchen، sehen، kaufen، essen، möchten، es gibt. والضمائر: mich، dich، ihn، sie، es، uns، euch، sie/Sie.
 TH ¦ maskulin ¦ feminin ¦ neutral ¦ Plural
 TR Nominativ ¦ der / ein ¦ die / eine ¦ das / ein ¦ die / –
 TR Akkusativ ¦ den / einen ¦ die / eine ¦ das / ein ¦ die / –
@@ -133,13 +133,13 @@ EX Ich brauche einen Stift.
 EX Siehst du den Bus?
 EX Es gibt hier keinen Supermarkt.
 TIP_EN The subject stays in the nominative: Der Mann sieht den Hund.
-TIP_AR الفاعل بيفضل Nominativ: Der Mann sieht den Hund.
+TIP_AR الفاعل يبقى Nominativ: Der Mann sieht den Hund.
 Q Ergänze: Ich kaufe ___ Tisch. (ein) ¦ einen
 Q Ergänze: Kennst du ___? (er) ¦ ihn
 
 @ a1-possessiv ¦ Possessivartikel: mein, dein … ¦ Possessive articles ¦ أدوات الملكية ¦ Possessiv|mein, dein|sein oder ihr ¦ 3
 EN Possessive articles say who something belongs to. They take the same endings as ein: mein Bruder, meine Schwester, meinen Bruder (accusative).
-AR أدوات الملكية بتقول الحاجة بتاعة مين. وبتاخد نفس نهايات ein: mein Bruder، meine Schwester، meinen Bruder (Akkusativ).
+AR أدوات الملكية تقول لمن الشيء. وتأخذ نفس نهايات ein: mein Bruder، meine Schwester، meinen Bruder (Akkusativ).
 TH Person ¦ Artikel ¦ Beispiel
 TR ich ¦ mein ¦ mein Vater, meine Mutter
 TR du ¦ dein ¦ dein Handy
@@ -151,11 +151,11 @@ TR sie / Sie ¦ ihr / Ihr ¦ Ihr Pass, bitte!
 EX Das ist mein Bruder. Seine Frau heißt Sara.
 EX Ich suche meinen Schlüssel.
 TIP_EN sein = his, ihr = her: Ahmed und seine Schwester, Mona und ihr Bruder.
-TIP_AR ‏sein = بتاعه، ihr = بتاعها: Ahmed und seine Schwester، Mona und ihr Bruder.
+TIP_AR ‏sein = الخاص به، ihr = الخاص بها: Ahmed und seine Schwester، Mona und ihr Bruder.
 
 @ a1-modalverben ¦ Modalverben ¦ Modal verbs ¦ الأفعال المساعدة (Modalverben) ¦ Modalverb|können|müssen|wollen|möchte|mögen|man kann|dürfen ¦ 2
 EN Modal verbs (können, müssen, wollen, möchten, dürfen, sollen) are in position 2, the second verb goes to the end in the infinitive. In the singular they are irregular, and ich and er have the same form without an ending.
-AR الأفعال المساعدة (können، müssen، wollen، möchten، dürfen، sollen) في المكان التاني، والفعل التاني بيروح الآخر في المصدر. في المفرد شاذّين، و ich و er ليهم نفس الصيغة من غير نهاية.
+AR الأفعال المساعدة (können، müssen، wollen، möchten، dürfen، sollen) في المكان الثاني، والفعل الثاني يأتي في آخر الجملة في المصدر. في المفرد شاذة، و ich و er لهم نفس الصيغة بدون نهاية.
 TH ¦ können ¦ müssen ¦ wollen ¦ möchten
 TR ich ¦ kann ¦ muss ¦ will ¦ möchte
 TR du ¦ kannst ¦ musst ¦ willst ¦ möchtest
@@ -166,12 +166,12 @@ EX Ich kann gut schwimmen.
 EX Du musst heute zum Arzt gehen.
 EX Wir möchten einen Tisch reservieren.
 TIP_EN mögen (to like) is not the same as möchten (would like): Ich mag Kaffee. – Ich möchte einen Kaffee.
-TIP_AR ‏mögen (بحب) غير möchten (عايز / نفسي): Ich mag Kaffee. – Ich möchte einen Kaffee.
+TIP_AR ‏mögen (أحب) غير möchten (أريد / أودّ): Ich mag Kaffee. – Ich möchte einen Kaffee.
 Q Bilde einen Satz: können / ich / Deutsch / sprechen ¦ Ich kann Deutsch sprechen.
 
 @ a1-trennbar ¦ Trennbare Verben ¦ Separable verbs ¦ الأفعال المنفصلة ¦ [Tt]rennbar|aussehen ¦ 3
 EN Many verbs have a prefix (an-, auf-, aus-, ein-, mit-, ab-, zu-, fern-). In a statement or question the prefix goes to the end of the sentence. With a modal verb the verb stays together at the end.
-AR أفعال كتير ليها بادئة (‎an-، auf-، aus-، ein-، mit-، ab-، zu-، fern-‎). في الجملة أو السؤال البادئة بتروح آخر الجملة. ومع فعل مساعد الفعل بيفضل متجمّع في الآخر.
+AR أفعال كثيرة لها بادئة (‎an-، auf-، aus-، ein-، mit-، ab-، zu-، fern-‎). في الجملة أو السؤال البادئة تأتي في آخر الجملة. ومع فعل مساعد الفعل يبقى متجمّع في آخر الجملة.
 TH Infinitiv ¦ Satz ¦ mit Modalverb
 TR aufstehen ¦ Ich stehe um 7 Uhr auf. ¦ Ich muss um 7 Uhr aufstehen.
 TR einkaufen ¦ Wir kaufen heute ein. ¦ Wir wollen heute einkaufen.
@@ -179,11 +179,11 @@ TR anrufen ¦ Rufst du mich an? ¦ Kannst du mich anrufen?
 EX Der Zug fährt um 10 Uhr ab.
 EX Mach bitte das Fenster zu!
 TIP_EN Stress helps: separable prefixes are stressed (ANrufen), inseparable ones (be-, ver-, er-) are not (beSUCHen).
-TIP_AR النبرة بتساعد: البادئة المنفصلة عليها نبرة (ANrufen)، وغير المنفصلة (‎be-، ver-، er-‎) لأ (beSUCHen).
+TIP_AR النبر يساعد: البادئة المنفصلة منبورة (ANrufen)، وغير المنفصلة (‎be-، ver-، er-‎) لا (beSUCHen).
 
 @ a1-imperativ ¦ Der Imperativ ¦ The imperative ¦ الأمر ¦ Imperativ|Tipps geben|Freundlich bitten|Mach doch|Nimm doch ¦ 3
 EN The imperative gives instructions, requests and tips. du-form: stem without -st and without du (Komm!). ihr-form: like the present (Kommt!). Sie-form: verb + Sie (Kommen Sie!). Add bitte, mal or doch to sound friendly.
-AR الأمر بيستخدم للتعليمات والطلبات والنصايح. صيغة du: الجذر من غير ‎-st‎ ومن غير du ‏(Komm!). صيغة ihr: زي المضارع (Kommt!). صيغة Sie: الفعل + Sie ‏(Kommen Sie!). زوّد bitte أو mal أو doch علشان تبقى ودود.
+AR الأمر يستخدم للتعليمات والطلبات والنصائح. صيغة du: الجذر بدون ‎-st‎ وبدون du ‏(Komm!). صيغة ihr: مثل المضارع (Kommt!). صيغة Sie: الفعل + Sie ‏(Kommen Sie!). أضف bitte أو mal أو doch لكي تكون ودود.
 TH Infinitiv ¦ du ¦ ihr ¦ Sie
 TR kommen ¦ Komm! ¦ Kommt! ¦ Kommen Sie!
 TR nehmen ¦ Nimm! ¦ Nehmt! ¦ Nehmen Sie!
@@ -193,7 +193,7 @@ EX Komm bitte morgen pünktlich!
 EX Nehmen Sie Platz, bitte.
 EX Mach doch eine Pause!
 TIP_EN Verbs with e → i keep the change in the du-imperative: nehmen → Nimm!, essen → Iss!
-TIP_AR الأفعال اللي فيها e ← i بتحتفظ بالتغيير في أمر du: nehmen ← Nimm!، essen ← Iss!
+TIP_AR الأفعال التي فيها e ← i تحتفظ بالتغيير في أمر du: nehmen ← Nimm!، essen ← Iss!
 
 @ a1-zahlen-zeit ¦ Zahlen, Uhrzeit, Zeitangaben ¦ Numbers, time, time expressions ¦ الأرقام والساعة والمواعيد ¦ Uhrzeit|Uhr\b|Zahlen|Alter und Preise|Viertel|Tageszeit ¦ 3
 EN Official time uses 24 hours (14:30 = vierzehn Uhr dreißig). In everyday speech: halb drei (= 2:30!), Viertel nach zwei, Viertel vor drei. Use um for clock times, am for days and parts of the day, im for months and seasons.
@@ -206,11 +206,11 @@ TR Wann? (Monat, Jahreszeit) ¦ im ¦ im Mai, im Winter
 EX Der Kurs beginnt um Viertel nach neun.
 EX Am Wochenende schlafe ich lange.
 TIP_EN Numbers 21–99 are said backwards: 25 = fünfundzwanzig (five-and-twenty).
-TIP_AR الأرقام من 21 لـ 99 بتتقال بالمقلوب: 25 = fünfundzwanzig (خمسة وعشرين) – زي العربي بالظبط.
+TIP_AR الأرقام من 21 إلى 99 تُقال بالمقلوب: 25 = fünfundzwanzig (خمسة وعشرين) – مثل العربي بالضبط.
 
 @ a1-dativ ¦ Der Dativ – erste Schritte ¦ The dative – first steps ¦ حالة الـ Dativ – أول خطوات ¦ Dativ|Mir (ist|geht|tut)|mir / dir|schmecken|gefallen|Es schmeckt ¦ 1
 EN The dative is the case of the receiver and is used after some verbs and prepositions. At A1 you need: dative pronouns (mir, dir, ihm, ihr, uns, Ihnen), set phrases (Mir ist kalt. Wie geht es dir? Das gefällt mir.) and dative articles: dem, der, dem, den (+n).
-AR الـ Dativ حالة المستقبِل، وبيستخدم بعد أفعال وحروف جر معيّنة. في A1 محتاج: ضماير الـ Dativ (mir، dir، ihm، ihr، uns، Ihnen)، وعبارات ثابتة (Mir ist kalt. Wie geht es dir? Das gefällt mir.)، وأدوات الـ Dativ: dem، der، dem، den (+n).
+AR الـ Dativ حالة المستقبِل، ويستخدم بعد أفعال وحروف جر معيّنة. في A1 تحتاج: ضمائر الـ Dativ (mir، dir، ihm، ihr، uns، Ihnen)، وعبارات ثابتة (Mir ist kalt. Wie geht es dir? Das gefällt mir.)، وأدوات الـ Dativ: dem، der، dem، den (+n).
 TH ¦ maskulin ¦ feminin ¦ neutral ¦ Plural
 TR Nominativ ¦ der / ein ¦ die / eine ¦ das / ein ¦ die
 TR Dativ ¦ dem / einem ¦ der / einer ¦ dem / einem ¦ den + -n
@@ -219,11 +219,11 @@ EX Mir tut der Kopf weh.
 EX Die Suppe schmeckt mir.
 EX Ich helfe meiner Mutter.
 TIP_EN With gefallen and schmecken the thing is the subject: Der Film gefällt mir (not *Ich gefalle den Film*).
-TIP_AR مع gefallen و schmecken الحاجة هي الفاعل: Der Film gefällt mir (مش ‎*Ich gefalle den Film*‎).
+TIP_AR مع gefallen و schmecken الشيء هو الفاعل: Der Film gefällt mir (ليس ‎*Ich gefalle den Film*‎).
 
 @ a1-praepositionen ¦ Präpositionen: Ort und Richtung ¦ Prepositions: place and direction ¦ حروف الجر: المكان والاتجاه ¦ Präposition|mit \+|bei \+|Kurzformen|Wohin|Wo\?|ohne|Fragen mit bei|Mit wem|mit meiner ¦ 4
 EN mit, bei, zu, aus, von, nach, seit always take the dative; für, ohne, durch, um always take the accusative. Wo? (place) + dative: in der Küche. Wohin? (direction) + accusative: in die Küche. Short forms: im, am, beim, zum, zur, ins.
-AR ‏mit و bei و zu و aus و von و nach و seit دايمًا Dativ؛ و für و ohne و durch و um دايمًا Akkusativ. ‏Wo? (مكان) + Dativ: in der Küche. ‏Wohin? (اتجاه) + Akkusativ: in die Küche. الاختصارات: im، am، beim، zum، zur، ins.
+AR ‏mit و bei و zu و aus و von و nach و seit دائمًا Dativ؛ و für و ohne و durch و um دائمًا Akkusativ. ‏Wo? (مكان) + Dativ: in der Küche. ‏Wohin? (اتجاه) + Akkusativ: in die Küche. الاختصارات: im، am، beim، zum، zur، ins.
 TH Frage ¦ Beispiel ¦ Kasus
 TR Womit? ¦ mit dem Bus, mit meiner Frau ¦ Dativ
 TR Wo? ¦ beim Arzt, im Park, auf dem Tisch ¦ Dativ
@@ -233,11 +233,11 @@ EX Ich fahre mit dem Fahrrad zur Arbeit.
 EX Wir wohnen bei meinen Eltern.
 EX Das Geschenk ist für dich.
 TIP_EN Cities and most countries take nach (Ich fahre nach Berlin); people and places take zu (Ich gehe zum Arzt).
-TIP_AR المدن وأغلب الدول بتاخد nach (Ich fahre nach Berlin)؛ والناس والأماكن بتاخد zu (Ich gehe zum Arzt).
+TIP_AR المدن وأغلب الدول تأخذ nach (Ich fahre nach Berlin)؛ والناس والأماكن تأخذ zu (Ich gehe zum Arzt).
 
 @ a1-perfekt ¦ Das Perfekt ¦ The Perfekt (spoken past) ¦ الماضي المنطوق (Perfekt) ¦ Perfekt|Partizip|haben oder sein ¦ 2
 EN In spoken German the past is usually the Perfekt: haben or sein in position 2 + the participle at the end. sein is used with verbs of movement (gehen, fahren, kommen) and change (aufstehen), plus sein and bleiben.
-AR في الألماني المنطوق الماضي غالبًا بيبقى Perfekt: haben أو sein في المكان التاني + اسم المفعول في الآخر. بنستخدم sein مع أفعال الحركة (gehen، fahren، kommen) والتغيّر (aufstehen)، ومع sein و bleiben.
+AR في الألمانية المنطوق الماضي غالبًا يكون Perfekt: haben أو sein في المكان الثاني + اسم المفعول في آخر الجملة. نستخدم sein مع أفعال الحركة (gehen، fahren، kommen) والتغيّر (aufstehen)، ومع sein و bleiben.
 TH Typ ¦ Infinitiv ¦ Partizip II ¦ Satz
 TR regelmäßig ¦ machen ¦ gemacht ¦ Ich habe Sport gemacht.
 TR unregelmäßig ¦ trinken ¦ getrunken ¦ Er hat Tee getrunken.
@@ -247,12 +247,12 @@ TR mit sein ¦ fahren ¦ gefahren ¦ Sie ist nach Kairo gefahren.
 EX Was hast du am Wochenende gemacht?
 EX Ich bin um 7 Uhr aufgestanden.
 TIP_EN The participle always goes to the very end: Ich habe gestern Pizza gegessen.
-TIP_AR اسم المفعول دايمًا في الآخر خالص: Ich habe gestern Pizza gegessen.
+TIP_AR اسم المفعول دائمًا في آخر الجملة تمامًا: Ich habe gestern Pizza gegessen.
 Q Perfekt: Ich gehe ins Kino. ¦ Ich bin ins Kino gegangen.
 
 @ a1-praeteritum ¦ war und hatte ¦ Past of sein and haben ¦ الماضي من sein و haben ¦ Präteritum|\bwar\b|hatte|mochte|konnte ¦ 3
 EN For sein, haben and the modal verbs Germans use the Präteritum even when speaking: war, hatte, konnte, musste, wollte.
-AR مع sein و haben والأفعال المساعدة الألمان بيستخدموا الـ Präteritum حتى في الكلام: war، hatte، konnte، musste، wollte.
+AR مع sein و haben والأفعال المساعدة الألمان يستخدمون الـ Präteritum حتى في الكلام: war، hatte، konnte، musste، wollte.
 TH Person ¦ sein ¦ haben ¦ können
 TR ich ¦ war ¦ hatte ¦ konnte
 TR du ¦ warst ¦ hattest ¦ konntest
@@ -262,11 +262,11 @@ TR ihr ¦ wart ¦ hattet ¦ konntet
 EX Gestern war ich krank.
 EX Wir hatten keine Zeit.
 TIP_EN ich and er have the same form: ich war – er war.
-TIP_AR ‏ich و er ليهم نفس الصيغة: ich war – er war.
+TIP_AR ‏ich و er لهم نفس الصيغة: ich war – er war.
 
 @ a1-hoeflich ¦ Höflich bitten und bestellen ¦ Polite requests and ordering ¦ الطلب بأدب ¦ hätte|Höflich|[Bb]estellen|Wünsche|Könnte ¦ 4
 EN In shops, cafés and offices these forms are polite: Ich hätte gern … , Ich möchte … , Könnten Sie …? , Könnte ich …? The thing you order is in the accusative.
-AR في المحلات والكافيهات والمصالح الصيغ دي مؤدبة: Ich hätte gern … ، Ich möchte … ، Könnten Sie …? ، Könnte ich …? والحاجة اللي بتطلبها بتبقى في الـ Akkusativ.
+AR في المحلات والكافيهات والمصالح هذه الصيغ مؤدبة: Ich hätte gern … ، Ich möchte … ، Könnten Sie …? ، Könnte ich …? والشيء الذي تطلبه يكون في الـ Akkusativ.
 TH Situation ¦ Redemittel
 TR bestellen ¦ Ich hätte gern einen Kaffee. / Ich nehme die Suppe.
 TR bitten ¦ Könnten Sie das bitte wiederholen?
@@ -275,11 +275,11 @@ TR bezahlen ¦ Die Rechnung, bitte. – Zusammen oder getrennt?
 EX Ich hätte gern ein Wasser, bitte.
 EX Könnten Sie bitte langsamer sprechen?
 TIP_EN Ich will … sounds too direct when ordering. Use Ich hätte gern … or Ich möchte … .
-TIP_AR ‏Ich will … بتبان مباشرة أوي وإنت بتطلب. استخدم Ich hätte gern … أو Ich möchte … .
+TIP_AR ‏Ich will … تبدو مباشرة جدًا وأنت تطلب. استخدم Ich hätte gern … أو Ich möchte … .
 
 @ a1-es-gibt-man ¦ es gibt, es, man ¦ es gibt, impersonal es, man ¦ es gibt و es و man ¦ es gibt|Es gibt|Wetter|\bman\b ¦ 4
 EN es gibt + accusative means there is / there are (singular and plural). es is used for weather (Es regnet). man means people in general and takes the er-form: Hier kann man gut essen.
-AR ‏es gibt + Akkusativ معناها "فيه" (مفرد وجمع). و es بتستخدم للجو (Es regnet). و man معناها "الناس عمومًا" وبتاخد صيغة er: Hier kann man gut essen.
+AR ‏es gibt + Akkusativ معناها "يوجد" (مفرد وجمع). و es تستخدم للجو (Es regnet). و man معناها "الناس عمومًا" وتأخذ صيغة er: Hier kann man gut essen.
 TH Ausdruck ¦ Beispiel
 TR es gibt + Akk. ¦ Es gibt einen Park und viele Cafés.
 TR Wetter ¦ Es regnet. Es ist kalt. Es schneit.
@@ -287,11 +287,11 @@ TR man ¦ In Deutschland isst man um 12 Uhr zu Mittag.
 EX Gibt es hier eine Apotheke?
 EX Wie sagt man das auf Deutsch?
 TIP_EN Not *Es sind viele Cafés* – say Es gibt viele Cafés.
-TIP_AR مش ‎*Es sind viele Cafés*‎ – قول Es gibt viele Cafés.
+TIP_AR ليس ‎*Es sind viele Cafés*‎ – قل Es gibt viele Cafés.
 
 @ a1-vergleich ¦ gern, lieber, Vergleiche ¦ gern, lieber, comparisons ¦ gern و lieber والمقارنة ¦ gern|lieber|Kompar|Vergleich|Superlativ|höher ¦ 3
 EN Verb + gern says what you like doing; lieber what you prefer; am liebsten what you like most. The comparative adds -er (+ often an umlaut) and is followed by als. Equality: so … wie.
-AR فعل + gern بيقول بتحب تعمل إيه؛ و lieber بتفضّل إيه؛ و am liebsten أكتر حاجة بتحبها. والمقارنة بتزوّد ‎-er‎ (وكتير Umlaut) وبعدها als. والتساوي: so … wie.
+AR فعل + gern يقول ماذا تحب أن تفعل؛ و lieber ماذا تفضّل؛ و am liebsten أكثر شيء تحبه. والمقارنة تضيف ‎-er‎ (وكثيرًا Umlaut) وبعدها als. والتساوي: so … wie.
 TH Grundform ¦ Komparativ ¦ Superlativ
 TR gern ¦ lieber ¦ am liebsten
 TR gut ¦ besser ¦ am besten
@@ -302,11 +302,11 @@ EX Ich trinke gern Tee, aber lieber Kaffee.
 EX Kairo ist größer als Berlin.
 EX Mein Bruder ist so alt wie ich.
 TIP_EN After the comparative always als: größer als (not *größer wie*).
-TIP_AR بعد المقارنة دايمًا als: größer als (مش ‎*größer wie*‎).
+TIP_AR بعد المقارنة دائمًا als: größer als (ليس ‎*größer wie*‎).
 
 @ a1-reflexiv ¦ Reflexive Verben ¦ Reflexive verbs ¦ الأفعال الانعكاسية ¦ [Rr]eflexiv ¦ 3
 EN Some verbs need a reflexive pronoun that refers to the subject: sich freuen, sich waschen, sich anziehen, sich treffen. The pronoun changes with the person; er/sie/es and sie/Sie take sich.
-AR فيه أفعال محتاجة ضمير انعكاسي راجع على الفاعل: sich freuen، sich waschen، sich anziehen، sich treffen. الضمير بيتغيّر مع الشخص؛ و er/sie/es و sie/Sie بياخدوا sich.
+AR هناك أفعال تحتاج ضميرًا انعكاسيًا يعود على الفاعل: sich freuen، sich waschen، sich anziehen، sich treffen. الضمير يتغيّر مع الشخص؛ و er/sie/es و sie/Sie يأخذون sich.
 TH Person ¦ Pronomen ¦ Beispiel
 TR ich ¦ mich ¦ Ich freue mich.
 TR du ¦ dich ¦ Du ziehst dich an.
@@ -316,4 +316,4 @@ TR ihr ¦ euch ¦ Freut ihr euch?
 TR sie / Sie ¦ sich ¦ Setzen Sie sich, bitte.
 EX Ich freue mich auf das Wochenende.
 TIP_EN Don't drop the pronoun: Ich freue mich (not *Ich freue*).
-TIP_AR ما تشيلش الضمير: Ich freue mich (مش ‎*Ich freue*‎).
+TIP_AR لا تحذف الضمير: Ich freue mich (ليس ‎*Ich freue*‎).

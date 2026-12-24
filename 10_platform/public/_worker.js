@@ -1138,7 +1138,7 @@ async function api(req, env, ctx, p) {
     }
     if (p === "/api/admin/password" && Mth === "POST") {
       const b = await body(req, 2000), pw = String(b.password || "");
-      if (pw.length < 10) return json({ ok: false, error: "كلمة المرور لازم 10 حروف على الأقل." }, 400);
+      if (pw.length < 10) return json({ ok: false, error: "يجب أن تكون كلمة المرور 10 حروف على الأقل." }, 400);
       const salt = crypto.randomUUID();
       await DB.prepare("INSERT INTO settings (key, value) VALUES ('admin_hash', ?1) ON CONFLICT(key) DO UPDATE SET value = excluded.value").bind(JSON.stringify({ salt, hash: await pbkdf2(pw, salt) })).run();
       return json({ ok: true });
@@ -2016,11 +2016,11 @@ async function staffNotes(env, req, p, staff, canSee) {
   const b = await body(req, 9000);
   if (b.del) { const n = /** @type {any} */ (await DB.prepare("SELECT * FROM work_notes WHERE id = ?1").bind(int(b.del)).first()); if (!n || !(await canSee(n.user_id))) return no(); await DB.prepare("DELETE FROM work_notes WHERE id = ?1").bind(n.id).run(); if (n.audio_key) await env.UPLOADS.delete(n.audio_key).catch(() => {}); return json({ ok: true }); }
   const uid = int(b.user), src = String(b.src || ""), sid = str(b.id, 80), part = String(b.part || ""); if (!(await canSee(uid))) return no();
-  const u = /** @type {any} */ (await DB.prepare("SELECT * FROM users WHERE id = ?1").bind(uid).first()), s = NOTE_SRC.includes(src) ? await noteSource(DB, u, src, sid) : null; if (!s) return json({ ok: false, error: "العمل ده مش موجود" }, 404);
+  const u = /** @type {any} */ (await DB.prepare("SELECT * FROM users WHERE id = ?1").bind(uid).first()), s = NOTE_SRC.includes(src) ? await noteSource(DB, u, src, sid) : null; if (!s) return json({ ok: false, error: "هذا العمل غير موجود" }, 404);
   let a = Math.max(0, +b.a || 0), e = Math.max(0, +b.b || 0), quote = "";
   if (part === "t") { a = Math.floor(a); e = Math.floor(e); if (!(e > a) || e > s.text.length) return json({ ok: false, error: "ظلّل الكلمة أو الجملة الأول" }, 400); quote = s.text.slice(a, e); }
-  else if (part === "q") { a = Math.floor(a); if (!s.q || !s.q[a]) return json({ ok: false, error: "السؤال مش موجود" }, 400); quote = str(s.q[a][0], 300); }
-  else if (part === "a") { if (!s.audio) return json({ ok: false, error: "مفيش تسجيل" }, 400); a = Math.round(a * 10) / 10; e = 0; }
+  else if (part === "q") { a = Math.floor(a); if (!s.q || !s.q[a]) return json({ ok: false, error: "السؤال غير موجود" }, 400); quote = str(s.q[a][0], 300); }
+  else if (part === "a") { if (!s.audio) return json({ ok: false, error: "لا يوجد تسجيل" }, 400); a = Math.round(a * 10) / 10; e = 0; }
   else if (part !== "w") return json({ ok: false }, 400);
   const fix = str(b.fix, 500).trim(), txt = str(b.body, 1500).trim(), key = /^notes\/[\w.-]+$/.test(b.audio_key || "") ? b.audio_key : null;
   if (!fix && !txt && !key) return json({ ok: false, error: "اكتب التصحيح أو سجّل صوتك" }, 400);
@@ -4130,8 +4130,8 @@ async function staffApi(req, env, p, staff) {
     // the magazine: publish a topic today, hold a topic back, ask for a topic of one's own, one writing step now
     if (act === "mag") { const k = str(b.key, 60), op = str(b.op, 10); let r = /** @type {any} */ ({});
       if (op === "today") r = await magPublish(env, k); else if (op === "hold" || op === "ready") await DB.prepare("UPDATE magazine_bank SET status = ?2 WHERE key = ?1").bind(k, op).run();
-      else if (op === "topic") { const T = str(b.title, 80).trim(); if (T.length < 3 || !str(b.ar, 90).trim()) return json({ ok: false, error: "اكتب اسم صفحة ويكيبيديا بالألماني وعنوان عربي" }, 400); if (rdBlocked(T)) return json({ ok: false, error: "الموضوع ده مش من المواضيع اللي بننشرها" }, 400);
-        r = await magTopic(env, T, RD_CATS.includes(b.cat) ? b.cat : "Gesellschaft", "", str(b.ar, 90).trim()); if (!r.topic) return json({ ok: false, error: "ملقيناش صفحة مناسبة بالاسم ده في ويكيبيديا الألمانية" }, 400); }
+      else if (op === "topic") { const T = str(b.title, 80).trim(); if (T.length < 3 || !str(b.ar, 90).trim()) return json({ ok: false, error: "اكتب اسم صفحة ويكيبيديا بالألماني وعنوان عربي" }, 400); if (rdBlocked(T)) return json({ ok: false, error: "هذا الموضوع ليس من المواضيع التي ننشرها" }, 400);
+        r = await magTopic(env, T, RD_CATS.includes(b.cat) ? b.cat : "Gesellschaft", "", str(b.ar, 90).trim()); if (!r.topic) return json({ ok: false, error: "لم نجد صفحة مناسبة بهذا الاسم في ويكيبيديا الألمانية" }, 400); }
       else if (op === "step") r = await magStep(env); else if (op === "drop") await DB.prepare("UPDATE magazine_topics SET status = 'failed', reason = 'stopped' WHERE key = ?1").bind(k).run(); else return json({ ok: false }, 400);
       await audit(env, staff, "reading.mag." + op, k || str(b.title, 80), {}); return r.error ? json({ ok: false, error: r.error }, 400) : json({ ok: true, ...r }); }
     if (act === "report") { await DB.prepare("UPDATE reports SET status = 'done' WHERE id = ?1 AND kind = 'word'").bind(int(b.id)).run(); await audit(env, staff, "reading.report", int(b.id), {}); return json({ ok: true }); }
@@ -4280,7 +4280,7 @@ async function staffApi(req, env, p, staff) {
     if (b.del) { await DB.prepare("DELETE FROM student_tasks WHERE id = ?1").bind(id).run(); return json({ ok: true }); }
     if (b.ok) { await DB.prepare("UPDATE student_tasks SET ok = ?2 WHERE id = ?1").bind(id, now()).run(); return json({ ok: true }); }
     const title = str(b.title, 160), go = placeOf(b.go), due = /^\d{4}-\d\d-\d\d$/.test(b.due || "") ? b.due : null; if (title.length < 3) return json({ ok: false, error: "اكتب المطلوب من الطالب" }, 400);
-    if (b.go && !go) return json({ ok: false, error: "اللينك ده مش من المنصة. اختار الدرس أو صفحة الكتاب من القايمة." }, 400);
+    if (b.go && !go) return json({ ok: false, error: "هذا الرابط ليس من المنصة. اختر الدرس أو صفحة الكتاب من القائمة." }, 400);
     const by = isAdmin ? "الإدارة" : (/** @type {any} */ (await DB.prepare("SELECT name FROM users WHERE id = ?1").bind(staff.uid).first()) || {}).name || "";
     const r = /** @type {any} */ (await DB.prepare("INSERT INTO student_tasks (user_id, created, by_id, by_name, title, note, go, due) VALUES (?1,?2,?3,?4,?5,?6,?7,?8) RETURNING *").bind(uid, now(), int(staff.uid), by, title, str(b.note, 1500) || null, go, due).first());
     await notice(DB, uid, "task", "task/" + r.id, { t: title }, "#home"); return json({ ok: true, task: taskRow(r) });
@@ -4291,10 +4291,10 @@ async function staffApi(req, env, p, staff) {
     if (b.del) { const o = /** @type {any} */ (await DB.prepare("SELECT * FROM session_log WHERE id = ?1").bind(int(b.del)).first()); if (!o || !(await canSee(o.user_id))) return json({ ok: false }, 403); await DB.prepare("DELETE FROM session_log WHERE id = ?1").bind(o.id).run(); return json({ ok: true }); }
     const uid = int(b.user), en = /** @type {any} */ (await enrollment(env, uid)); if (!(await canSee(uid)) || !en) return json({ ok: false, error: "هذا الطالب ليس من طلابك" }, 403);
     const n = Math.max(1, Math.min(99, int(b.n, 1))), vol = DAILY.includes(b.vol) ? b.vol : null, note = str(b.note, 2000), t = Date.now();
-    if (await DB.prepare("SELECT 1 FROM session_log WHERE user_id = ?1 AND at > ?2").bind(uid, new Date(t - 10 * 6e4).toISOString()).first()) return json({ ok: false, error: "قفلت حصة للطالب ده من أقل من 10 دقايق. لو غلطت، احذفها من السجل الأول." }, 409);
+    if (await DB.prepare("SELECT 1 FROM session_log WHERE user_id = ?1 AND at > ?2").bind(uid, new Date(t - 10 * 6e4).toISOString()).first()) return json({ ok: false, error: "أغلقت حصة لهذا الطالب منذ أقل من 10 دقائق. إذا كان ذلك خطأ، فاحذفها من السجل أولًا." }, 409);
     // b.slot: the booked session the trainer chose (0 = one outside the platform); without it the last booked one of the week. Closing it late never counts it twice
     const own = b.slot !== undefined && b.slot !== null, bk = own && !int(b.slot) ? null : /** @type {any} */ (await DB.prepare("SELECT b.id, b.attended, l.id slot FROM bookings b JOIN slots l ON l.id = b.slot_id WHERE b.user_id = ?1 AND l.kind = 'session' AND b.status = 'booked' AND l.starts_at BETWEEN ?2 AND ?3 AND (?4 = 0 OR l.id = ?4) AND l.id NOT IN (SELECT slot_id FROM session_log WHERE user_id = ?1 AND slot_id IS NOT NULL) ORDER BY l.starts_at DESC LIMIT 1").bind(uid, new Date(t - (own ? 60 : 7) * 864e5).toISOString(), new Date(t + 36e5).toISOString(), int(b.slot)).first());
-    if (own && int(b.slot) && !bk) return json({ ok: false, error: "الحصة دي اتقفلت قبل كده أو مش محجوزة للطالب ده. حدّث الصفحة." }, 409);
+    if (own && int(b.slot) && !bk) return json({ ok: false, error: "هذه الحصة أُغلقت من قبل أو ليست محجوزة لهذا الطالب. حدّث الصفحة." }, 409);
     if (bk && !bk.attended) { await DB.prepare("UPDATE bookings SET attended = 1 WHERE id = ?1").bind(bk.id).run(); await addPoints(env, uid, PTS.session, "session"); }
     const by = isAdmin ? "الإدارة" : (/** @type {any} */ (await DB.prepare("SELECT name FROM users WHERE id = ?1").bind(staff.uid).first()) || {}).name || "";
     await DB.prepare("INSERT INTO session_log (user_id, at, by_id, by_name, vol, n, slot_id, note) VALUES (?1,?2,?3,?4,?5,?6,?7,?8)").bind(uid, now(), int(staff.uid), by, vol, n, bk ? bk.slot : null, note || null).run();
@@ -4581,7 +4581,7 @@ async function staffApi(req, env, p, staff) {
       const t = await DB.prepare("SELECT id FROM users WHERE id = ?1 AND role = 'trainer'").bind(editId).first();
       if (!t) return json({ ok: false, error: "هذا الترينر غير موجود" }, 404);
       if (name.length < 2 || !email) return json({ ok: false, error: "الاسم والبريد الإلكتروني مطلوبان" }, 400);
-      if (pw && pw.length < 10) return json({ ok: false, error: "كلمة المرور الجديدة لازم 10 حروف على الأقل (أو اتركه فارغ)" }, 400);
+      if (pw && pw.length < 10) return json({ ok: false, error: "يجب أن تكون كلمة المرور الجديدة 10 حروف على الأقل (أو اتركه فارغ)" }, 400);
       if (clash) return json({ ok: false, error: `البريد الإلكتروني أو هذا الرقم مستخدم في حساب ${who(clash)}` }, 409);
       await DB.prepare("UPDATE users SET name = ?2, phone = ?3, email = ?4 WHERE id = ?1").bind(editId, name, phone, email).run();
       if (pw) await DB.prepare("UPDATE users SET pass = ?2, pw_changed = ?3 WHERE id = ?1").bind(editId, await hashPw(pw), now()).run();
@@ -4687,21 +4687,21 @@ async function staffApi(req, env, p, staff) {
     const b = await body(req, 10000);
     if (b.attend) { const bk = await DB.prepare("SELECT * FROM bookings WHERE id = ?1").bind(int(b.attend)).first(); if (bk && !bk.attended) { await DB.prepare("UPDATE bookings SET attended = 1 WHERE id = ?1").bind(bk.id).run(); await addPoints(env, bk.user_id, PTS.session, "session"); } return json({ ok: true }); }
     // the trainer's permanent room (saved once), opening a session, the note and the recording link after it
-    if (b.room !== undefined) { const l = liveLink(b.room); if (!l && String(b.room).trim()) return json({ ok: false, error: "اللينك لازم يكون من Google Meet أو Teams أو Zoom" }, 400);
+    if (b.room !== undefined) { const l = liveLink(b.room); if (!l && String(b.room).trim()) return json({ ok: false, error: "يجب أن يكون الرابط من Google Meet أو Teams أو Zoom" }, 400);
       await DB.prepare("INSERT INTO service_state (k, v, at) VALUES (?1,?2,?3) ON CONFLICT(k) DO UPDATE SET v = excluded.v, at = excluded.at").bind("room:" + int(staff.uid), l, now()).run(); return json({ ok: true, room: l }); }
     if (b.open) { const s = /** @type {any} */ (await DB.prepare("SELECT * FROM slots WHERE id = ?1 AND kind = 'session'").bind(int(b.open)).first()); if (!s) return json({ ok: false }, 404);
       let link = await liveRoom(env, s);
-      if (!link) { link = await liveRoom(env, { host: int(staff.uid) }); if (!link) return json({ ok: false, error: "احفظ لينك غرفتك الأول (فوق في الصفحة)" }, 400);
+      if (!link) { link = await liveRoom(env, { host: int(staff.uid) }); if (!link) return json({ ok: false, error: "احفظ رابط غرفتك أولًا (أعلى الصفحة)" }, 400);
         await DB.prepare("UPDATE slots SET link = ?2 WHERE id = ?1").bind(s.id, link).run(); }   // someone stands in: the students go to this room
       if (Date.now() > Date.parse(s.starts_at) - LIVE_BEFORE) await DB.prepare("INSERT INTO live_rooms (slot_id, started) VALUES (?1,?2) ON CONFLICT(slot_id) DO UPDATE SET started = COALESCE(live_rooms.started, excluded.started)").bind(s.id, now()).run();
       return json({ ok: true, link }); }
-    if (b.after) { const rec = str(b.rec_url, 500).trim(); if (rec && !/^https:\/\/[^\s"'<>]+$/.test(rec)) return json({ ok: false, error: "لينك التسجيل لازم يبدأ بـ https" }, 400);
+    if (b.after) { const rec = str(b.rec_url, 500).trim(); if (rec && !/^https:\/\/[^\s"'<>]+$/.test(rec)) return json({ ok: false, error: "يجب أن يبدأ رابط التسجيل بـ https" }, 400);
       if (!await DB.prepare("SELECT 1 FROM slots WHERE id = ?1 AND kind = 'session'").bind(int(b.after)).first()) return json({ ok: false }, 404);
       await DB.prepare("INSERT INTO live_rooms (slot_id, note, rec_url) VALUES (?1,?2,?3) ON CONFLICT(slot_id) DO UPDATE SET note = excluded.note, rec_url = excluded.rec_url").bind(int(b.after), str(b.note, 2000).trim() || null, rec || null).run(); return json({ ok: true }); }
     // a booked session that cannot take place: the bookings are given back and every student gets a message
     if (b.cancel) { if (!staff.can("sessions")) return json({ ok: false, error: "إلغاء الحصص يحتاج صلاحية من الأدمن." }, 403);
       const s = /** @type {any} */ (await DB.prepare("SELECT * FROM slots WHERE id = ?1 AND kind = 'session'").bind(int(b.cancel)).first()); if (!s) return json({ ok: false }, 404);
-      if (Date.parse(s.starts_at) < Date.now()) return json({ ok: false, error: "الحصة دي بدأت خلاص" }, 400);
+      if (Date.parse(s.starts_at) < Date.now()) return json({ ok: false, error: "هذه الحصة بدأت بالفعل" }, 400);
       await noteTables(DB); await DB.prepare("INSERT INTO notices (user_id, created, k, ref, d, go) SELECT b.user_id, ?2, 'cancel', ?3, ?4, '#sess' FROM bookings b WHERE b.slot_id = ?1 AND b.status = 'booked' AND b.user_id IS NOT NULL").bind(s.id, now(), "live/" + s.id, JSON.stringify({ at: s.starts_at, c: 1 })).run();
       const R = await DB.batch([DB.prepare("INSERT INTO messages (user_id, created, sender, body) SELECT b.user_id, ?2, 'admin', ?3 FROM bookings b WHERE b.slot_id = ?1 AND b.status = 'booked' AND b.user_id IS NOT NULL").bind(s.id, now(), `نعتذر: الحصة المباشرة يوم ${cairo(s.starts_at)} أُلغيت. رجعت الحصة إلى رصيدك، ويمكنك حجز موعد آخر من «الحصص المباشرة».`),
         DB.prepare("UPDATE bookings SET status = 'cancelled' WHERE slot_id = ?1 AND status = 'booked'").bind(s.id), DB.prepare("DELETE FROM slots WHERE id = ?1").bind(s.id)]);

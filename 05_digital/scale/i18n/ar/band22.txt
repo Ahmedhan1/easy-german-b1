@@ -2,18 +2,18 @@
 T 1 ¦ من أين جاء أهل برلين
 T 2 ¦ الجو والفصول في ألمانيا
 T 3 ¦ لياقة الجسم والعقل
-T 4 ¦ الاتصال بصاحب الشقة والبوّاب والإدارة
-T 5 ¦ ‏7 نصائح علشان تفهم الألماني السريع أحسن
-T 6 ¦ كاش ولا كارت؟
+T 4 ¦ الاتصال بصديق الشقة والبوّاب والإدارة
+T 5 ¦ ‏7 نصائح لكي تفهم الألماني السريع أفضل
+T 6 ¦ نقدًا أم بطاقة؟
 T 7 ¦ جمل الصلة خطوة بخطوة
-T 8 ¦ المرتبات وتكلفة المعيشة في فرانكفورت
+T 8 ¦ الرواتب وتكلفة المعيشة في فرانكفورت
 T 9 ¦ فرز القمامة في ألمانيا
 T 10 ¦ المكالمات بالألماني
-T 11 ¦ الصداقة ودايرة الأصدقاء
-T 12 ¦ ثلاث طرق تقول بيها «علشان»
+T 11 ¦ الصداقة ودائرة الأصدقاء
+T 12 ¦ ثلاث طرق تقول بها «لكي»
 T 13 ¦ أفعال بالبادئة ab-
 T 14 ¦ كلمات العجلة وتصليحها
-T 15 ¦ تجارب برّه البلد
+T 15 ¦ تجارب خارج البلد
 T 16 ¦ كيف تجد غرفة في ألمانيا
 T 17 ¦ الـ Genitiv
 T 18 ¦ تحديات النطق
@@ -32,34 +32,34 @@ O 1:3 ¦ أستطيع أن أتكلم عن الوطن والتعزيل.
 O 1:4 ¦ أستطيع أن أتكلم عن خطط المستقبل.
 O 2:0 ¦ أستطيع أن أصف الجو.
 O 2:1 ¦ أستطيع أن أقول ما الذي أشعر أنه دافئ أو بارد.
-O 2:2 ¦ أستطيع أن أصف الجو اللي أحلم بيه وفصلي المفضل.
+O 2:2 ¦ أستطيع أن أصف الجو الذي أحلم به وفصلي المفضل.
 O 2:3 ¦ أستطيع أن أقارن الجو في منطقتين.
 O 2:4 ¦ أستطيع أن أستخدم es بدون فاعل و 'mir ist kalt' بشكل صحيح.
 O 3:0 ¦ أستطيع أن أقول كيف أحافظ على لياقتي.
 O 3:1 ¦ أستطيع أن أقول كم مرة أفعل الشيء.
 O 3:2 ¦ أستطيع أن أصف الطرق بـ indem و durch.
 O 3:3 ¦ أستطيع أن أتكلم عن اللياقة الجسدية والنفسية.
-O 3:4 ¦ أعرف الفرق بين 'fit' في الألماني والإنجليزي.
+O 3:4 ¦ أعرف الفرق بين 'fit' في الألمانية والإنجليزي.
 O 4:0 ¦ أستطيع أن أبلّغ عن مشكلة في شقتي بالهاتف.
 O 4:1 ¦ أعرف من المسؤول عن ماذا.
-O 4:2 ¦ أستطيع أن أطلب بأدب بس بوضوح.
+O 4:2 ¦ أستطيع أن أطلب بأدب وبوضوح.
 O 4:3 ¦ أستطيع أن أستخدم أفعال بحروف جر.
 O 4:4 ¦ أعرف كلمات أساسية عن الإيجار.
 O 5:0 ¦ أعرف الاختصارات المعتادة في الكلام.
-O 5:1 ¦ أفهم الكلام اليومي السريع أحسن.
+O 5:1 ¦ أفهم الكلام اليومي السريع أفضل.
 O 5:2 ¦ أربط الصيغ المختصرة بالصيغ الكاملة.
-O 5:3 ¦ أعرف إن نهايات الحالات بتفضل موجودة.
-O 6:0 ¦ أستطيع أن أتكلم عن الدفع والفلوس.
-O 6:1 ¦ أستطيع أن أعطي أسباب للكاش أو الكارت.
+O 5:3 ¦ أعرف أن نهايات الحالات تبقى موجودة.
+O 6:0 ¦ أستطيع أن أتكلم عن الدفع والمال.
+O 6:1 ¦ أستطيع أن أعطي أسبابًا للدفع نقدًا أو بالبطاقة.
 O 6:2 ¦ أستطيع أن أعبّر عن الاحتياطات بـ falls.
-O 6:3 ¦ أستطيع أن أعبّر عن شروط مش حقيقية.
+O 6:3 ¦ أستطيع أن أعبّر عن شروط غير حقيقية.
 O 6:4 ¦ أفهم لماذا الدفع نقدًا مهم في ألمانيا.
 O 7:0 ¦ أستطيع أن أكوّن جمل صلة في الـ Nominativ والـ Akkusativ والـ Dativ.
 O 7:1 ¦ أستطيع أن أستنتج حالة الضمير من الفعل.
 O 7:2 ¦ أستطيع أن أكوّن جمل صلة بحروف جر.
 O 7:3 ¦ أعرف الصيغ الخاصة denen و dessen و deren.
-O 7:4 ¦ أستطيع أن أصف حاجات وناس بدقة أكثر.
-O 8:0 ¦ أستطيع أن أتكلم عن المرتب وتكلفة المعيشة.
+O 7:4 ¦ أستطيع أن أصف أشياء وأشخاصًا بدقة أكثر.
+O 8:0 ¦ أستطيع أن أتكلم عن الراتب وتكلفة المعيشة.
 O 8:1 ¦ أستطيع أن أفرّق بين الإجمالي والصافي وأقول مبالغ.
 O 8:2 ¦ أستطيع أن أسأل أسئلة غير مباشرة مهذّبة.
 O 8:3 ¦ أستطيع أن أستخدم المجهول مع الأفعال المساعدة.
@@ -67,44 +67,44 @@ O 8:4 ¦ أستطيع أن أقول رأيي في موضوع حساس.
 O 9:0 ¦ أستطيع أن أقول أي قمامة توضع في أي صندوق.
 O 9:1 ¦ أستطيع أن أعبّر عن الاتجاه بـ gehören in + Akkusativ.
 O 9:2 ¦ أستطيع أن أصف عمليات بالمجهول.
-O 9:3 ¦ أعرف نظام تأمين الإزايز.
+O 9:3 ¦ أعرف نظام عربون الزجاجات.
 O 9:4 ¦ أستطيع أن أشتكي من القمامة وأعطي الجيران نصائح.
-O 10:0 ¦ أستطيع أن أقول في الهاتف إني مفهمتش.
-O 10:1 ¦ أستطيع أن آخذ موعد بالهاتف.
+O 10:0 ¦ أستطيع أن أقول في الهاتف أني لم أفهم.
+O 10:1 ¦ أستطيع أن أحدّد موعدًا بالهاتف.
 O 10:2 ¦ أستطيع أن أشتكي في الهاتف.
-O 10:3 ¦ أستطيع أن أفهم رسايل خدمة العملاء المعتادة.
+O 10:3 ¦ أستطيع أن أفهم رسائل خدمة العملاء المعتادة.
 O 10:4 ¦ أستطيع أن أطلب بأدب شديد بـ Könnten Sie …?
-O 11:0 ¦ أستطيع أن أصف دايرة أصدقائي.
-O 11:1 ¦ أستطيع أن أقول ماذا أقدّر في الأصدقاء.
+O 11:0 ¦ أستطيع أن أصف دائرة أصدقائي.
+O 11:1 ¦ أستطيع أن أقول ماذا أستطيع في الأصدقاء.
 O 11:2 ¦ أستطيع أن أتكلم عن أنشطة مع الأصدقاء.
 O 11:3 ¦ أستطيع أن أستخدم صيغ «بعض».
 O 11:4 ¦ أستطيع أن أستخدم نهايات الصفة بعد ein.
-O 12:0 ¦ أستطيع أن أعطي أسباب بـ weil و denn و da.
+O 12:0 ¦ أستطيع أن أعطي أسبابًا بـ weil و denn و da.
 O 12:1 ¦ أعرف الفرق بين أدوات الربط الرئيسية والفرعية.
 O 12:2 ¦ أضع الفعل في آخر الجملة الفرعية.
 O 12:3 ¦ أستطيع أن أستخدم da في النصوص الرسمية.
-O 12:4 ¦ أستطيع أن أعتذر عن حاجة بأدب وأعطي سبب.
+O 12:4 ¦ أستطيع أن أعتذر عن شيء بأدب وأعطي سببًا.
 O 13:0 ¦ أعرف المعنى الأساسي لـ ab-.
 O 13:1 ¦ أستطيع أن أستخدم أفعال ab- المنفصلة بشكل صحيح.
-O 13:2 ¦ أعرف كذا معنى لـ ablaufen و abmachen و abhängen.
+O 13:2 ¦ أعرف أكثر من معنى لـ ablaufen و abmachen و abhängen.
 O 13:3 ¦ أستطيع أن أتفق على موعد.
 O 13:4 ¦ أستطيع أن أتكلم عن غسيل المواعين.
 O 14:0 ¦ أستطيع أن أسمّي أجزاء العجلة.
 O 14:1 ¦ أستطيع أن أصف تصليحات بسيطة.
 O 14:2 ¦ أستطيع أن أقول فيم تُستخدم الأدوات.
 O 14:3 ¦ أستطيع أن أعلن الخطوات بالـ Futur I.
-O 14:4 ¦ أستطيع أن أفهم تعليمات وأديها.
-O 15:0 ¦ أستطيع أن أتكلم عن إقامة برّه.
+O 14:4 ¦ أستطيع أن أفهم تعليمات وأعطيها.
+O 15:0 ¦ أستطيع أن أتكلم عن إقامة خارج.
 O 15:1 ¦ أستطيع أن أصف صدمة ثقافية.
 O 15:2 ¦ أستطيع أن أحكي بـ als والـ Präteritum.
 O 15:3 ¦ أستطيع أن أفهم وأستخدم مصدر المجهول.
 O 15:4 ¦ أستطيع أن أقارن العقليات.
 O 16:0 ¦ أعرف خطوات التدوير على غرفة.
-O 16:1 ¦ أعرف الورق المهم للتدوير على شقة.
+O 16:1 ¦ أعرف الورق المهم للبحث عن شقة.
 O 16:2 ¦ أستطيع أن أعطي نصائح بأمر du.
 O 16:3 ¦ أستطيع أن أستخدم innerhalb / außerhalb + Genitiv.
 O 16:4 ¦ أستطيع أن أكتب بروفايل قصير لسكن مشترك.
-O 17:0 ¦ أستطيع أن أسأل «بتاع مين؟» بـ Wessen?
+O 17:0 ¦ أستطيع أن أسأل «لمن؟» بـ Wessen?
 O 17:1 ¦ أستطيع أن أكوّن الـ Genitiv بـ des / der.
 O 17:2 ¦ أستطيع أن أستخدم الـ Genitiv مع الأسماء.
 O 17:3 ¦ أعرف البديل von + Dativ.
@@ -113,18 +113,18 @@ O 18:0 ¦ أستطيع أن أسأل كيف تُنطق الكلمة.
 O 18:1 ¦ أعرف نصائح للأصوات الصعبة.
 O 18:2 ¦ أستطيع أن أطلب براتفورست.
 O 18:3 ¦ أستطيع أن أكوّن التصغير بـ ‎-chen‎.
-O 18:4 ¦ أستطيع أن أشجّع حد.
-O 19:0 ¦ أستطيع أن أسأل وأجيب على «إزيك؟».
+O 18:4 ¦ أستطيع أن أشجّع شخص.
+O 19:0 ¦ أستطيع أن أسأل وأجيب على «كيف حالك؟».
 O 19:1 ¦ أستطيع أن أنتقل بين du و ihr و Sie.
-O 19:2 ¦ أستطيع أن أعمل كلام خفيف في السوق.
+O 19:2 ¦ أستطيع أن أتبادل حديثًا خفيفًا في السوق.
 O 19:3 ¦ أستطيع أن أهنّي وأتمنّى للناس الخير.
 O 19:4 ¦ أعرف كلمات عن الشراء ووقت الفراغ.
 O 20:0 ¦ أعرف 15 فعل قوي من مجموعة ie–o–o.
-O 20:1 ¦ أستطيع أن أكوّن الـ Präteritum والـ Partizip II بتاعهم.
+O 20:1 ¦ أستطيع أن أكوّن الـ Präteritum والـ Partizip II الخاص بها.
 O 20:2 ¦ أعرف متى يأخذ الـ Perfekt الفعل sein.
-O 20:3 ¦ أعرف أسماء المفعول اللي من غير ge-.
-O 20:4 ¦ أستطيع أن أحكي أفعال بسيطة في الماضي.
-O 21:0 ¦ أعرف التسع حروف الجر المتغيّرة.
+O 20:3 ¦ أعرف أسماء المفعول التي بدون ge-.
+O 20:4 ¦ أستطيع أن أحكي أفعالًا بسيطة في الماضي.
+O 21:0 ¦ أعرف حروف الجر المتغيّرة التسعة.
 O 21:1 ¦ أستطيع أن أصف الأماكن بـ Wo? + Dativ.
 O 21:2 ¦ أفرّق بين أفعال المكان.
 O 21:3 ¦ أستطيع أن أصف غرفة.
@@ -136,97 +136,97 @@ O 22:3 ¦ أعرف تعبيرات مثل 'den Löffel abgeben' (يموت).
 O 22:4 ¦ أستطيع أن أناقش خطط الحياة.
 O 23:0 ¦ أستطيع أن أحكي كيف تعرّفت على أصدقائي.
 O 23:1 ¦ أستطيع أن أذكر أسبابًا لماذا تتكوّن الصداقات بسهولة أو بصعوبة.
-O 23:2 ¦ أستطيع أن أعطي نصائح للتعرّف على ناس جديدة.
+O 23:2 ¦ أستطيع أن أعطي نصائح للتعرّف على أشخاص جدد.
 O 23:3 ¦ أستطيع أن أستخدم je … desto والمصدر بـ zu.
 O 23:4 ¦ أستطيع أن أصف الفروق بين المناطق.
 O 24:0 ¦ أستطيع أن أقول ما الذي يسعدني.
-O 24:1 ¦ أعرف حاجات في كل غرفة.
+O 24:1 ¦ أعرف أشياء في كل غرفة.
 O 24:2 ¦ أستطيع أن أعبّر عن الهدف بـ um … zu.
-O 24:3 ¦ أستطيع أن أقول ما الذي ليس ضروريًا.
+O 24:3 ¦ أستطيع أن أقول ما هو غير ضروري.
 O 24:4 ¦ أستطيع أن أقول عن ماذا أستطيع أن أستغني وعن ماذا لا أستطيع.
 O 25:0 ¦ أستطيع أن أصف إجازة أحلامي.
 O 25:1 ¦ أستطيع أن أقول متى أخذت آخر إجازة.
 O 25:2 ¦ أستطيع أن أقارن أنواع الإجازات.
 O 25:3 ¦ أعرف الفرق بين Urlaub و Ferien و Reise.
 O 25:4 ¦ أستطيع أن أعبّر عن أمنيات بالـ Konjunktiv II.
-O 26:0 ¦ أستطيع أن أقول ماذا أعمل أو ماذا أريد أن أصبح.
+O 26:0 ¦ أستطيع أن أقول ماذا أفعل أو ماذا أريد أن أصبح.
 O 26:1 ¦ أستطيع أن أشرح كيف وصلت إلى عملي.
 O 26:2 ¦ أستطيع أن أسمّي الوظائف بالمذكّر والمؤنث.
 O 26:3 ¦ أستطيع أن أعبّر عن الأهداف بـ um … zu.
 O 26:4 ¦ أفهم تعبير 'Vitamin B' (الواسطة).
-G 1:g1 ¦ تعبيرات الوقت: seit و vor ¦ الفرق المهم في الفيديو ده: seit + Dativ + المضارع لحاجة لسه مستمرة (Ich lebe seit 50 Jahren hier – عايش هنا بقالي 50 سنة)؛ و vor + Dativ + الماضي لنقطة في الماضي (Ich bin vor acht Jahren gekommen – جيت من تمن سنين). والأسئلة: Wie lange …? / Seit wann …? / Wann …? وكمان: vorher (قبلها)، danach (بعدها)، halb sieben = 6:30. ¦ مع seit متستخدمش الـ Perfekt لحاجة مستمرة: Ich wohne seit zwei Jahren hier (مش ‎*habe gewohnt‎). و halb acht = 7:30.
-G 1:g2 ¦ المقارنة: anders als، im Vergleich zu، الـ Komparativ ¦ قارن بالمقارنة + als، أو anders als، أو im Vergleich zu + Dativ، وللمساواة so … wie. وقوّي المقارنة بـ viel (viel mehr Geschwindigkeit)، noch (noch größer، noch teurer) و deutlich (deutlich teurer). ومقارنة viel هي mehr، ودي عمرها ما بتاخد نهاية. ¦ بعد المقارنة als مش wie: größer als (مش ‎*größer wie‎).
-G 1:g3 ¦ تشبيهات مش حقيقية: als ob ¦ ‏als ob (+ الفعل في الآخر) أو als (+ الفعل على طول)، عادةً بالـ Konjunktiv II. هنا: لما ترجع بيتك القديم تحس كأن الوقت معدّاش – als ob es gestern wäre. ¦ ‏als ob ← الفعل في الآخر (als ob es gestern wäre)؛ و als لوحدها ← الفعل بعدها (als wäre es gestern).
-G 2:g1 ¦ ‏es اللي من غير فاعل حقيقي: الجو والإحساس ¦ أفعال الجو فاعلها es بس: es regnet، es schneit، es hagelt، es donnert، es blitzt. وكمان مع sein/werden + صفة: es ist kalt، es wird warm، es ist hell. لو حاجة تانية في أول الجملة، es بتيجي بعد الفعل: Gestern hat es geschneit. ومع mir/dir بتختفي es: Mir ist kalt (أنا بردان)، مش ‎*Ich bin kalt‎. ¦ ‏Ich bin kalt معناها «أنا إنسان بارد/مش ودود»! قول: Mir ist kalt. ومتشيلش es في الترتيب العادي: Es regnet (مش ‎*Regnet‎)، لكن: Heute regnet es.
-G 2:g2 ¦ الـ Konjunktiv II: أمنية ورأي بحذر ¦ هنا الـ Konjunktiv II بيعبّر عن أمنية عن الجو (es könnte kälter sein) وعن رأي حذر ومؤدب (ich würde sagen …). والصيغ: wäre، hätte، könnte، ولأغلب الأفعال würde + مصدر. ¦ متستخدمش würde مع sein و haben: es wäre schön (مش ‎*es würde schön sein‎).
-G 2:g3 ¦ مقارنة الجو ¦ المساواة: (genau)so + صفة + wie؛ وعدم المساواة: مقارنة + als. ومقارنات الجو: wärmer، kälter (بـ Umlaut)، sonniger، mehr / weniger Regen. ¦ بعد المقارنة als: kälter als in Berlin (مش ‎*kälter wie‎).
-G 3:g1 ¦ قد إيه؟ التكرار ¦ علشان تقول بتعمل حاجة قد إيه الألماني عنده ظروف (immer، meistens، oft، manchmal، selten، nie)، وصفات بـ ‎-lich‎ (täglich، wöchentlich، monatlich)، وعبارات بـ Mal: einmal، zweimal + die Woche / pro Woche / im Monat. و jeden Tag / jede Woche (Akkusativ، من غير حرف جر). وتعبيرات الوقت دي عادةً بتيجي بدري في نص الجملة: Ich fahre jeden Tag zweimal 13 Kilometer. ¦ ‏jeden Tag (Akkusativ) – مش ‎*an jedem Tag‎ في الكلام اليومي. و einmal كلمة واحدة، لكن: ein paar Mal، jedes Mal (كلمتين).
-G 3:g2 ¦ ‏indem و durch: إزاي؟ ¦ الإجابة المعتادة على 'Wie hältst du dich fit?': … indem ich … (+ الفعل في الآخر) = عن طريق إني. والبديل: durch + Akkusativ مع اسم – durch Bewegung، durch viel Spazierengehen. وكمان statt … zu (بدل ما) و um … zu (علشان). ¦ ‏indem مش 'in dem' (= اللي فيه). ومع المنفصلة zu في النص: statt fernzusehen.
-G 3:g3 ¦ أفعال انعكاسية للصحة ¦ أفعال صحة كتير انعكاسية: sich fit halten (يحافظ على لياقته)، sich ernähren (يتغذّى)، sich bewegen (يتحرك)، sich fühlen، sich entspannen، sich ausruhen (يرتاح). الضمير بيتغيّر مع الشخص، والـ Perfekt بـ haben. ¦ في الجملة الفرعية الضمير بدري والفعل في الآخر: …, weil ich mich viel bewege.
-G 4:g1 ¦ أفعال بحرف جر: sich wenden an، sich kümmern um، sich erkundigen nach ¦ أفعال كتير للتعامل مع الجهات الرسمية ليها حرف جر ثابت: sich wenden an + Akk. (يلجأ لـ / يتواصل مع)، sich kümmern um + Akk. (يهتم بـ / يتولّى)، sich erkundigen nach + Dat. (يستفسر عن)، sich beschweren über + Akk. (يشتكي من)، weiterleiten an + Akk. (يحوّل لـ). وللحاجات صيغ wo(r)-/da(r)-: Worum kümmert er sich? – Darum. ¦ ‏sich wenden an بـ Akkusativ: an Sie، an den Hausmeister (مش ‎*an dem‎). و sich beschweren bei + شخص / über + حاجة: Ich beschwere mich beim Vermieter über den Lärm.
-G 4:g2 ¦ الـ Konjunktiv II في الشكوى ¦ في الشكاوى الـ Konjunktiv II بيخلّي الطلب مؤدب: Es wäre super, wenn Sie … könnten. / Könnten Sie bitte …? / Ich hätte gern … ¦ متستخدمش würde مع sein و haben: Es wäre gut (مش ‎*würde gut sein‎).
-G 4:g3 ¦ السبب بحروف الجر في التليفون والجوابات ¦ في التليفون: Ich rufe wegen … an (الفصيح Genitiv: wegen des Schadens؛ وفي الكلام كتير Dativ). وفي الجوابات: bezüglich + Genitiv (رسمي = بخصوص). وكمان für + Akk. و zum + اسم. ¦ ‏Genitiv المذكّر/المحايد ‎-es/-s‎ على الأداة والاسم: wegen des Regens؛ والمؤنث: wegen der Heizung.
-G 5:g1 ¦ الاختصارات في الكلام المنطوق ¦ في الكلام السريع وغير الرسمي الألمان بيدمجوا ويختصروا الكلمات: hast du ← haste، ist es ← isses، ein/einen ← 'n/'nen، nicht ← nich/net، ich habe ← ich hab. مش لازم تتكلم كده، بس محتاج تعرفهم علشان تفهم الناس. وكتابتهم منتشرة بس في الشات والنصوص غير الرسمية (كتير بفاصلة عليا). ¦ القواعد بتفضل: 'nen (Akkusativ مذكّر) و 'n (محايد) – نهاية الحالة بتفضل حتى في الصيغة المختصرة.
-G 6:g1 ¦ شروط مش حقيقية من غير wenn ¦ ‏wenn … wäre/hätte/würde للموقف المتخيّل ونتيجته. والجديد: wenn ممكن تتشال، ساعتها الفعل بييجي الأول: Hätte ich kein Bargeld, ginge das nicht (لو مكانش معايا كاش …). و ginge هي Konjunktiv II من gehen (في الكلام: würde gehen). ¦ متخلطش الأزمنة: Wenn ich Zeit hätte, würde ich kommen (مش ‎*habe … würde‎).
-G 6:g2 ¦ الشروط: falls و wenn و im Fall ¦ ‏falls بتقدّم شرط ممكن يحصل وممكن لأ – كتير احتياط: Ich habe Bargeld dabei, falls es nicht mit Karte geht (لو بالصدفة). وزي wenn بتبعت الفعل للآخر. و wenn أعم (لو/لما). ومرادفات: im Fall, dass …؛ für den Fall, dass … (رسمي). وعبارة zur Sicherheit (للاحتياط) كتير بتيجي مع falls. ¦ ‏falls للشروط بس، عمرها ما بتكون للوقت: Wenn ich nach Hause komme, … (لما أرجع البيت) – مش ‎*Falls ich nach Hause komme‎ إلا لو مش أكيد.
-G 6:g3 ¦ صفات كأسماء محايدة: das Bare ¦ الصفات كأسماء بتحتفظ بنهايات الصفة (der Erwachsene، ein Erwachsener). والأسماء المحايدة من صفات بتعبّر عن أفكار مجردة: das Bare (الكاش)، das Wahre (الحقيقي)، das Neue. و Nur Bares ist Wahres مثل: الكاش بس هو الفلوس بجد. ¦ بعد etwas/nichts النهاية ‎-es‎: etwas Neues، nichts Besonderes.
-G 7:g1 ¦ جمل الصلة: قاعدة الفيديو ¦ قاعدة الفيديو: النوع والعدد من الاسم (der Gorilla ← مذكّر)، والحالة من الفعل اللي في جملة الصلة (ich mag den Gorilla ← den؛ ich gebe der Katze ← der). خلي بالك: der ممكن تبقى Dativ مؤنث! والفعل في الآخر. ¦ ‏der Gorilla, den ich mag – مش ‎*der ich mag‎. وجمع الـ Dativ denen مش den.
-G 7:g2 ¦ جمل صلة بأفعال ليها حرف جر ¦ الأفعال اللي ليها حرف جر ثابت بتحتفظ بيه في جملة الصلة، وبيروح لأول الجملة خالص: lachen über + Akk. ← über den؛ sich freuen auf + Akk. ← auf den؛ sprechen mit + Dat. ← mit der. ¦ الحالة من حرف الجر، والنوع من الاسم: der Witz, über den ich lache.
-G 7:g3 ¦ جدول ضماير الصلة (مع الـ Genitiv) ¦ ضماير الصلة شبه أداة التعريف، مع أربع استثناءات: Dativ الجمع denen، والـ Genitiv dessen (مذكّر/محايد) و deren (مؤنث/جمع). ضمير الـ Genitiv بيعبّر عن الملكية وبعده اسم من غير أداة: der Mann, dessen Hund lacht؛ die Frau, deren Katze gewonnen hat. ¦ ‏denen (مش ‎*den‎)، و dessen Hund (مش ‎*dessen der Hund‎).
-G 8:g1 ¦ أسئلة غير مباشرة مؤدبة ¦ الأسئلة المؤدبة عن مواضيع حساسة كتير بتبقى غير مباشرة: Darf ich fragen, …? / Ich wollte fragen, ob … والفعل في الآخر. آه/لأ ← ob؛ وأسئلة W بتحتفظ بأداتها. ¦ ‏Darf ich fragen, wie viel du verdienst? (مش ‎*wie viel verdienst du‎).
-G 8:g2 ¦ المجهول مع فعل مساعد: muss bezahlt werden ¦ المجهول ممكن ييجي مع الأفعال المساعدة: الفعل المساعد (مصرّف) + Partizip II + werden (مصدر في الآخر). المضارع: Das muss bezahlt werden. Viele Jobs sollten besser bezahlt werden. وفي الجملة الفرعية المساعد آخر حاجة خالص: …, dass nicht so viel geredet werden soll. ومن غير فاعل es ممكن تتشال: Hier darf nicht geraucht werden. ¦ الترتيب في الآخر: Partizip + werden + (المساعد في الفرعية): bezahlt werden muss – مش ‎*werden bezahlt muss‎. وفي الرئيسية المساعد في المكان التاني.
-G 8:g3 ¦ أفعال المواقف تجاه الناس بالـ Dativ ¦ أفعال عن موقفك من غيرك كتير بتاخد الشخص في الـ Dativ: jemandem etwas gönnen (يفرح لحد بحاجة) / neiden (يحسد)، jemandem helfen، jemandem (von etwas) abraten (ينصحه ميعملش). ¦ ‏Ich gönne es dir (مش ‎*dich‎).
-G 9:g1 ¦ دي مكانها فين؟ gehören in / kommen in + Akkusativ ¦ للزبالة الألمان بيقولوا: Das gehört in die gelbe Tonne / Das kommt in den Restmüll. علشان ده اتجاه (wohin?) in بتاخد Akkusativ: in den Glascontainer، in die Biotonne، ins Altpapier. وللمكان اللي الحاجة فيه (wo?) Dativ: Im Restmüll liegt Papier. و zu + Dativ للأماكن اللي بتودّي لها: zum Recyclinghof bringen. ¦ ‏gehören zu (ينتمي لمجموعة) و gehören in (مكانه في): Zahnbürsten gehören zum Plastikmüll / Zahnbürsten gehören in die gelbe Tonne. الاتنين صح بس بحروف مختلفة!
-G 9:g2 ¦ المجهول لوصف العمليات ¦ القواعد والعمليات (زي إعادة التدوير) بتتوصف عادةً بالمجهول: Der Müll wird getrennt, abgeholt, recycelt. وكمان مجهول الحالة بـ sein: Das ist korrekt entsorgt / richtig getrennt (النتيجة). ¦ ‏wird getrennt (بيتفرز دلوقتي) غير ist getrennt (متفرز خلاص).
-G 9:g3 ¦ الأفضل + Genitiv الجمع ¦ ‏der/die/das + أفضل + der + Genitiv جمع: die ekligste der Mülltonnen (أقرف صندوق من الصناديق). وقبل الاسم: der größte Wunsch؛ وبعد sein: am größten. ¦ الشاذ: gut ← beste، viel ← meiste، gern ← liebste.
-G 10:g1 ¦ طلبات مؤدبة في التليفون: Könnten Sie …? Ich möchte gerne … ¦ في التليفون الصيغ المؤدبة أساسية. الطلبات: Können Sie …? (مؤدبة) ← Könnten Sie …? (أأدب) ← Würden Sie bitte …? والأمنيات: Ich möchte gerne … / Ich hätte gern … / Könnte ich …? وعروض الطرف التاني: Darf ich Ihnen …? Wenn Sie …, können Sie … والمصدر في الآخر: Könnten Sie das bitte noch einmal wiederholen? ¦ في التليفون الأدب أهم من وش لوش. متستخدمش الأمر لوحده (‎*Wiederholen Sie!‎) – زوّد bitte واستخدم الـ Konjunktiv II: Könnten Sie das bitte wiederholen?
-G 10:g2 ¦ أسئلة غير مباشرة في التليفون ¦ في التليفون الأسئلة غير المباشرة طريقة مؤدبة: Können Sie mir sagen/erklären, … + أداة W / ob + الفعل في الآخر. ¦ ‏Können Sie mir sagen, wann der Techniker kommt? (مش ‎*wann kommt der Techniker‎).
-G 10:g3 ¦ المجهول مع فعل مساعد في قوائم التليفون ¦ الفعل المساعد (مصرّف) + Partizip II + werden: Das muss bezahlt werden. وقوائم التليفون مليانة مجهول: Sie werden verbunden (هيتم تحويلك)؛ verbunden werden möchten (عاوز تتحوّل) – فعل مساعد + Partizip II + werden. وفي الفرعية المساعد آخر حاجة. ¦ الترتيب في الآخر: verbunden werden möchten – مش ‎*werden verbunden möchten‎.
-G 11:g1 ¦ بعض: einander و miteinander و untereinander ¦ للحاجات اللي الناس بتعملها لبعض الألماني بيستخدم ضمير الانعكاس في الجمع (uns، euch، sich)، وكتير مع gegenseitig للوضوح: Wir helfen uns (gegenseitig). ومع حروف الجر استخدم mit/unter/über/von + einander كلمة واحدة: miteinander (مع بعض)، untereinander (بين بعض)، übereinander (عن بعض)، voneinander (من بعض). أفعال معتادة: sich kennen، sich verstehen، sich treffen، sich streiten، befreundet sein mit. ¦ صيغ einander كلمة واحدة: miteinander (مش ‎*mit einander‎). و Sie lieben sich ممكن تبقى «بيحبوا بعض» أو «بيحبوا نفسهم» – زوّد gegenseitig لو مش واضح.
-G 11:g2 ¦ نهايات الصفة بعد ein / kein / mein ¦ بعد كلمات ein (ein، kein، mein، dein، unser …) الصفة بتبيّن النوع لما الأداة مش بتبيّنه: ein großer Freundeskreis (مذكّر)، ein buntes Leben (محايد)، eine große Gruppe (مؤنث). وفي الـ Dativ والـ Genitiv وفي الجمع بعد kein/mein النهاية ‎-en‎: mit einem guten Freund، meine engsten Freunde، keine neuen Leute. ¦ المذكّر Akkusativ: einen großen Freundeskreis (مش ‎*einen großer‎). والمحايد: ein buntes Leben (الـ ‎-es‎ بتبيّن إنه محايد).
-G 11:g3 ¦ المصدر بـ zu ¦ بعد es ist schön/wichtig و jemanden bitten و um … zu المصدر بييجي بـ zu في الآخر؛ ومع المنفصلة zu في النص: hinzusetzen، auszugehen. ¦ مفيش zu بعد الأفعال المساعدة: Wir wollen ausgehen.
-G 12:g1 ¦ السبب بـ weil و denn و da و deshalb ¦ الفصل ده بيزوّد da: زي weil بتبعت الفعل للآخر، بس بتبان رسمية أكتر وكتير بتيجي في أول الجملة (Da ich unzufrieden bin, möchte ich mich beschweren.). و denn عمرها ما بتيجي في أول الجملة كلها. و deshalb/deswegen للنتيجة والفعل بعدها على طول. ¦ ‏deshalb + الفعل: Deshalb rufe ich an (مش ‎*Deshalb ich rufe an‎).
-G 12:g2 ¦ أدوات ربط رئيسية ولا فرعية؟ ¦ أدوات الربط الرئيسية بتربط جملتين رئيسيتين وبتقف في «المكان صفر»، فالترتيب مش بيتغيّر: und، aber، oder، denn، sondern (للحفظ: ADUSO). وأدوات الربط الفرعية بتبدأ جملة فرعية والفعل المصرّف بيروح للآخر: weil، da، dass، ob، wenn، als، obwohl، damit، bevor، nachdem، während، falls … ولو الفرعية جت الأول الرئيسية بتبدأ بالفعل. ¦ في الكلام كتير بتسمع weil بترتيب رئيسي (weil ich hab keine Zeit) – بس اكتب: weil ich keine Zeit habe. وبعد denn عمرك ما تحط الفعل في الآخر: ‎*denn ich Kopfschmerzen habe‎ غلط.
-G 12:g3 ¦ ‏da في الجوابات الرسمية ¦ في الجوابات الرسمية da كتير بتبقى الاختيار الأشيك وبتيجي في أول الجملة. وفي الشات والكلام weil هي العادية. والرسمي: Sie و Ihnen بحرف كبير، و Sehr geehrte/r … و Mit freundlichen Grüßen. ¦ متكتبش MfG مختصرة في جواب رسمي حقيقي.
-G 13:g1 ¦ أفعال منفصلة بـ ab- ¦ ‏ab- بادئة منفصلة. في الجملة الرئيسية جذر الفعل في المكان التاني و ab في الآخر: Ich mache den Aufkleber ab. وفي الـ Perfekt ge- في النص: abgemacht، abgewaschen. ومع zu، zu في النص: abzuwaschen. وفي الفرعية كله مع بعض في الآخر: …, weil er die Tassen abwäscht. المعنى الأساسي: بعيد عن، شيل، فصل، نهاية. ¦ متنساش البادئة في الآخر! ‎*Janusch lehnt.‎ ناقصة – Janusch lehnt ab (بيرفض). و ver- و be- و ent- مش منفصلة (sich verabschieden ← ich verabschiede mich).
-G 13:g2 ¦ فعل واحد – كذا معنى ¦ أفعال ab- كتير ليها معنى حرفي (بعيد فعليًا) ومعنى أو أكتر مجازي. السياق – وكتير حرف الجر أو المفعول – بيوضّح المعنى: abhängen (ein Bild) = ينزّل؛ abhängen von = يعتمد على؛ abhängen (عامية، من غير مفعول) = يتلكّع. و ablaufen (einen Park) = يلف ويدوّر في؛ ablaufen (Zeit، Milch) = تخلص صلاحيته. ¦ الفعل المساعد في الـ Perfekt ممكن يتغيّر مع المعنى: Der Timer ist abgelaufen (sein، تغيير حالة) – لكن: Er hat den ganzen Park abgelaufen (haben، مع مفعول).
-G 13:g3 ¦ ‏abhängen von / davon ab, ob … ¦ ‏abhängen von + Dativ / davon ab, ob/wie/wann …: كلمة da هنا davon بتمهّد لجملة كاملة: Das hängt davon ab, ob ich Zeit habe. والمرادف: Es kommt darauf an, … ¦ ‏Es hängt davon ab (مش ‎*Es hängt ab von das‎).
-G 14:g1 ¦ بالعدّة دي …: الأداة بـ mit + Dativ و um … zu ¦ علشان تقول الحاجة بتتستخدم في إيه الألماني عادةً بيستخدم: Mit diesem Schlüssel + فعل (Mit diesem Schlüssel werden wir die Pedale festziehen.)، أو um … zu + مصدر (die Luftpumpe, um die Reifen aufzupumpen)، أو جملة صلة بحرف جر (die Werkzeuge, mit denen wir das Fahrrad überprüfen). و dieser/diese/dieses + Dativ بعد mit: mit diesem Schlüssel، mit dieser Zange. ¦ بعد mit دايمًا Dativ: mit dieser Zange (die ← dieser)، mit diesem Schlüssel (der ← diesem). والمنفصلة في um … zu: aufzupumpen، festzuziehen.
-G 14:g2 ¦ الـ Futur I للإعلان عن الخطوات ¦ هنا الـ Futur I بيعلن الخطوات الجاية في خطة أو شرح: Jetzt werden wir … – معتاد في التعليمات والعروض. والمصدر في الآخر. ¦ متلخبطش werden + مصدر (مستقبل) مع werden + Partizip II (مجهول).
-G 14:g3 ¦ المجهول في الأسماء والتعليمات ¦ الأسماء: X wird … genannt (X بيتسمّى …). والتعليمات: Der Sattel sollte eingestellt werden (فعل مساعد + مصدر المجهول). ¦ الترتيب: eingestellt werden sollte في الفرعية – مش ‎*werden eingestellt‎.
-G 15:g1 ¦ ‏als و (immer) wenn في حكايات السفر ¦ حكايات السفر: als + موقف واحد في الماضي (Als ich in Vietnam war, …). وللأحداث المتكررة في الماضي استخدم (immer) wenn: Immer wenn es einen Sturm gab, … (كل ما كان فيه عاصفة). ¦ مش ‎*Wenn ich in Vietnam war‎ لمرة واحدة ← Als ich in Vietnam war.
-G 15:g2 ¦ الـ Präteritum في الحكايات الطويلة ¦ في الحكايات الطويلة متكلمين كتير بيتنقلوا للـ Präteritum للأحداث (fing an، fielen، saßen، stellte sich heraus)، خصوصًا في شمال ألمانيا وفي الحكي المكتوب. وفي الكلام العادي الـ Perfekt أشهر، إلا مع sein و haben والأفعال المساعدة. ¦ الاتنين نفس الماضي؛ الـ Präteritum بيبان «محكي» أكتر.
-G 15:g3 ¦ مصدر المجهول: erschlagen zu werden، aufgebaut werden müssen ¦ مصدر المجهول هو Partizip II + werden: erschlagen werden، ausgerissen werden. ومع zu: Ich habe Angst, erschlagen zu werden (خايف حاجة تقع عليّا وتموّتني). وبعد الأفعال المساعدة: Die Häuser müssen aufgebaut werden. وفي الـ Perfekt المجهول worden: Bäume sind ausgerissen worden. الصيغ دي معتادة في الكلام عن المخاطر والأحداث اللي الفاعل فيها مش مهم. ¦ الفاعل بـ von + Dativ: von einem Eiszapfen erschlagen. ومتلخبطش worden (Perfekt المجهول) و geworden (werden كفعل أساسي): Er ist Arzt geworden – Das Haus ist gebaut worden.
-G 16:g1 ¦ الأمر للنصايح: Schreibe! Bedenke! Sende nie …! ¦ النصايح والتعليمات كتير بتستخدم أمر du: جذر الفعل (+ ‎-e‎ في الكتابة أو الأسلوب الرسمي) في الأول من غير فاعل: Schreib(e) ein Profil! Bedenke, dass … والأفعال اللي بتغيّر e ← i: geben ← gib، sehen ← sieh، nehmen ← nimm. والمنفصلة البادئة في الآخر: Füll den Fragebogen aus! والنفي: Sende niemals …! Unterschreibe keinen Vertrag! ¦ أمر du من غير ‎-st‎ ومن غير du: Schreib! (مش ‎*Schreibst!‎). ومع Sie: Schreiben Sie!
-G 16:g2 ¦ ‏innerhalb و außerhalb + Genitiv ¦ ‏innerhalb (جوه) و außerhalb (برّه) بياخدوا Genitiv زي wegen: innerhalb des Rings، außerhalb der Stadt. و innerhalb كمان للوقت: innerhalb einer Woche (خلال أسبوع). ¦ ‏Genitiv المذكّر/المحايد ‎-es/-s‎: innerhalb des Rings (مش ‎*dem Ring‎ في الكتابة).
-G 16:g3 ¦ ‏damit لما الفاعل يتغيّر ¦ ‏damit (علشان / بحيث) بتبدأ جملة هدف لما الفاعل يتغيّر: Du füllst den Bogen aus, damit der Vermieter dich einschätzen kann. ولو الفاعل نفسه استخدم um … zu. والفعل في آخر جملة damit. ¦ مش ‎*um der Vermieter … zu‎ – مع فاعل مختلف damit.
-G 17:g1 ¦ الـ Genitiv: des Baumes، der Schule، Camillas Flasche ¦ الـ Genitiv بيجاوب على Wessen? (بتاع مين؟) وبيبيّن الملكية أو الانتماء. الأدوات: المذكّر والمحايد des (+ ‎-s‎ أو ‎-es‎ على الاسم: des Baumes، des Hauses، des Spiels)، والمؤنث والجمع der (من غير نهاية على الاسم: der Schule، der Hantel، der Fitnessgeräte). وكلمات ein: eines Baumes، einer Schule. والأسماء والبلاد بياخدوا ‎-s‎ من غير فاصلة عليا: Camillas Flasche، die Flagge Dänemarks. والـ Genitiv عادةً بييجي بعد الاسم اللي بيوصفه. ¦ الأسماء القصيرة المذكّرة والمحايدة (مقطع واحد) كتير بتاخد ‎-es‎: des Baumes، des Balles (والاتنين ممكنين: des Balls). ومن غير فاصلة عليا: Camillas Flasche (مش ‎*Camilla's‎).
-G 17:g2 ¦ ‏Genitiv ولا von + Dativ؟ ¦ في الكلام الناس كتير بتستبدل الـ Genitiv بـ von + Dativ: der Schlüsselbund von der Lehrerin بدل der Schlüsselbund der Lehrerin. الاتنين صح؛ الـ Genitiv بيبان مكتوب وأشيك. ومع أسماء الأشخاص الاتنين منتشرين: Camillas Flasche / die Flasche von Camilla. والأسئلة: Wessen Flasche ist das? (رسمي) – Wem gehört die Flasche? (يومي). ¦ الإجابة على Wessen?: Meine / Meiner – ضمير الملكية بياخد نهاية الحاجة: Wessen Flasche? – Meine (die Flasche). Wessen Schlüsselbund? – Meiner (der Schlüsselbund).
-G 17:g3 ¦ المجهول في الشرح ¦ مجهول معتاد في الشرح: X wird … benutzt / verwendet / gesagt (بيتستخدم / بيتقال). ¦ في الـ Perfekt: ist … worden (مش geworden).
-G 18:g1 ¦ أسئلة غير مباشرة: Ich frage mich, wie … ¦ مباشر: Wie spricht man das aus? ← غير مباشر: Ich frage mich, wie man das ausspricht. وفي السؤال غير المباشر الفعل المنفصل بيتلم في الآخر. ¦ ‏…, wie man das ausspricht (مش ‎*wie spricht man das aus‎).
-G 18:g2 ¦ ‏sich (nicht) … lassen ¦ ‏sich (nicht) … lassen + مصدر معناها «(مش) يسمح إن حاجة تحصله»: Wir lassen uns nicht unterkriegen = مش هنسيب حاجة تكسرنا. و lassen + مصدر عمومًا: حد تاني بيعمل الحاجة. ¦ الـ Perfekt بمصدرين: Ich habe mir die Haare schneiden lassen (مش ‎*gelassen‎).
-G 18:g3 ¦ التصغير: ‎-chen‎ و ‎-lein‎ ¦ الألماني بيصغّر الحاجات أو بيدلّعها بـ ‎-chen‎ (و ‎-lein‎ في الجنوب أو في الحواديت). المصغّرات دايمًا محايدة (das)، والحرف المتحرك غالبًا بياخد Umlaut: das Brot ← das Brötchen، die Katze ← das Kätzchen، die Hand ← das Händchen، der Bär ← das Bärchen. والجمع مش بيتغيّر: die Brötchen. وشوية كلمات موجودة كمصغّرات بس: das Mädchen، das Märchen، das Eichhörnchen. ¦ الأداة دايمًا بتبقى das: der Bär ← das Bärchen. والكلمات اللي بتخلص بـ ‎-g/-ch‎ كتير بتاخد ‎-lein‎: das Büchlein (مش ‎*Büchchen‎).
-G 19:g1 ¦ ‏Wie geht's? – إجابات من سوبر لـ مش كويس ¦ ‏Wie geht es dir/Ihnen? بالـ Dativ: es geht mir/dir/Ihnen gut. والمختصر: Wie geht's? – Gut, danke. Und dir/Ihnen? والإجابات من إيجابية جدًا (bestens، super، sehr gut، ich kann nicht klagen = مش هشتكي) لمحايدة (es geht، ganz gut، ganz okay) لسلبية (nicht so gut، ich bin übermüdet، mir geht's schlecht). الألمان كتير بيجاوبوا بصراحة – 'Wie geht's?' سؤال حقيقي، مش تحية بس. ¦ مش ‎*Wie geht es du?‎ – ده Dativ: Wie geht es dir / Ihnen / euch? ومش ‎*Ich bin gut‎ لـ «أنا كويس» – قول: Mir geht es gut.
-G 19:g2 ¦ التنقل بين du و ihr و Sie ¦ مارتن بيتنقل بين du (الشباب والطلبة) و ihr (المجموعات) و Sie (الكبار) – ده معتاد في مقابلات الشارع. و Hallöchen غير رسمية جدًا وفيها هزار. ¦ متخلطش في نفس الجملة: Wie geht es Ihnen? / Wie geht's dir? / Wie geht's euch?
-G 19:g3 ¦ المجهول في الأسئلة ¦ المجهول في الأسئلة: Wer wird getauft? (مين هيتعمّد؟) Was muss gemacht werden? – التركيز على الفعل. ¦ ‏muss gemacht werden (مش ‎*muss werden gemacht‎).
-G 20:g1 ¦ الأفعال القوية: ie – o – o ¦ أفعال قوية كتير بتغيّر حرفها المتحرك في الـ Präteritum والـ Partizip II. في مجموعة ie – o – o المصدر فيه ie (أو ü/ö/ä في شوية أفعال)، والـ Präteritum والـ Partizip فيهم o: fliegen – flog – geflogen. قبل ss/ß الـ o قصيرة (fließen – floss – geflossen، schießen – schoss، schließen – schloss، gießen – goss، genießen – genoss)؛ وغير كده طويلة (bog، flog، fror، kroch، roch، schob، zog، wog، verlor). والـ Partizip بيخلص بـ ‎-en‎. و ziehen كمان بيغيّر الحرف الساكن: zog – gezogen. ¦ الـ Präteritum للأفعال القوية من غير ‎-te‎: ‎*biegte‎ و ‎*wiegte‎ غلط – bog، wog. وصيغة ich و er زي بعض: ich flog، er flog.
-G 20:g2 ¦ ‏sein ولا haben في مجموعة ie–o–o ¦ أفعال الحركة من المجموعة دي بـ sein: fliegen، fließen، kriechen (ist geflogen). والباقي بـ haben: hat gefroren، hat gerochen، hat geschlossen. و ziehen: Ich habe an der Tür gezogen (شدّيت) – Ich bin nach Hamburg gezogen (عزّلت). ¦ المعنى بيحدد: ziehen بمعنى يعزّل ← sein.
-G 20:g3 ¦ ‏Partizip II من غير ge-: verloren، erschossen، angeboten ¦ الأفعال ببادئة مش منفصلة (be-، ver-، er-، ent-، ge-، zer-، emp-، miss-) من غير ge- في الـ Partizip II: verlieren ← verloren، erschießen ← erschossen، genießen ← genossen، bekommen ← bekommen. والمنفصلة بتحط ‎-ge-‎ بعد البادئة: anbieten ← angeboten، abbiegen ← abgebogen. وأفعال ‎-ieren‎ كمان من غير ge-: probieren ← probiert. ¦ مش ‎*geverloren‎ ولا ‎*gegenossen‎ – البادئة ver-/ge- بتمنع ge-. لكن angeboten فيها ‎-ge-‎ في النص علشان an- منفصلة.
-G 21:g1 ¦ حروف الجر المتغيّرة: Wo? ← Dativ ¦ تسع حروف جر بتاخد Dativ أو Akkusativ: in، an، auf، unter، über، vor، hinter، neben، zwischen. لما بتوصف مكان (Wo?) بتاخد Dativ: Justina ist in der Kirche / sitzt auf dem Tisch / steht zwischen den Fahrrädern. والاختصارات: in dem ← im، an dem ← am. وجمع الـ Dativ بياخد ‎-n‎: zwischen den Büschen، den Fahrrädern. ¦ ‏Wo? (مكان) ← Dativ: Ich bin in der Küche. و Wohin? (اتجاه) ← Akkusativ: Ich gehe in die Küche. متنساش ‎-n‎ جمع الـ Dativ.
-G 21:g2 ¦ ‏liegen/legen و stehen/stellen و sitzen/setzen و hängen ¦ الألماني بيفرّق بين المكان (حالة، Wo? + Dativ) وإنك تحط حاجة في مكان (فعل، Wohin? + Akkusativ): liegen – legen، stehen – stellen، sitzen – setzen، hängen – hängen. أفعال الحالة قوية (liegen، lag، gelegen)، وأفعال الفعل ضعيفة (legen، legte، gelegt). زي ما الفيديو بيقول: الفرق إن الحاجة واقفة على الترابيزة (Dativ) ولا بتتحط على الترابيزة (Akkusativ). ¦ ‏legen و stellen و setzen و hängen (فعل) دايمًا ليهم مفعول (أو ضمير انعكاس: sich setzen). و liegen و stehen و sitzen و hängen (حالة) من غير مفعول.
-G 21:g3 ¦ كلمات wo(r)- و da(r)- للمكان ¦ الأسئلة عن الحاجات بحروف الجر: wo(r) + حرف جر (worüber، worauf، wovor). والإجابات ممكن تستخدم كلمات da-: darüber، darauf، davor، daneben (جنبه)، dahinter (وراه)، dazwischen (بينهم). ¦ قبل الحرف المتحرك r: darauf، worauf (مش ‎*daauf‎).
-G 22:g1 ¦ الـ Konjunktiv II لأمنيات القائمة ¦ أمنيات قائمة الأحلام بتتقال بالـ Konjunktiv II: Ich würde gerne …، Ich hätte gern …، Es wäre toll, … zu … وفي الكلام ساعات الفعل بيتشال بعد würde: Ich würde gerne mal nach Amerika (fahren). ¦ مع sein/haben: Es wäre toll (مش ‎*würde toll sein‎).
-G 22:g2 ¦ خطط الحياة بالمصدر بـ zu ¦ خطط الحياة بالمصدر بـ zu: vorhaben, … zu (ناوي)؛ Der Traum ist (es), … zu؛ es schaffen, … zu (ينجح إنه)؛ versuchen, … zu. والمنفصلة zu في النص. ¦ مفيش zu بعد الأفعال المساعدة: Ich will reisen.
-G 22:g3 ¦ عيش كل يوم كأنه آخر يوم ¦ الشعار المشهور 'عيش كل يوم كأنه آخر يوم' بيستخدم als + Konjunktiv II والفعل بعد als على طول: Lebe jeden Tag, als wäre es dein letzter. ¦ ‏als wäre … (الفعل بعدها) أو als ob es … wäre (الفعل في الآخر).
-G 23:g1 ¦ ‏je … desto / umso ¦ ‏je + مقارنة (الفعل في الآخر)، وبعدها desto أو umso + مقارنة (والفعل على طول). وجزء je ممكن ييجي تاني: Eine Freundschaft wird besser, je länger sie existiert. ساعتها مش محتاج desto. ¦ الترتيب: Je mehr ich übe, desto besser spreche ich – مش ‎*desto ich spreche besser‎.
-G 23:g2 ¦ ‏Es ist + صفة + zu ¦ ‏Es ist + صفة / eine gute Idee + مصدر بـ zu: Es ist schwer, Leute kennenzulernen. ومع المنفصلة: kennenzulernen. ¦ ‏zu في نص المنفصلة: kennenzulernen (مش ‎*zu kennenlernen‎).
-G 23:g3 ¦ جمل الصلة: الفعل في الآخر ¦ في الكلام ساعات الناس بتستخدم ترتيب رئيسي بعد ضمير الصلة (mit denen war ich …) – في الكتابة الفعل في الآخر: mit denen ich … war. والحالة من الفعل أو حرف الجر، والنوع من الاسم. ¦ جمع الـ Dativ denen: die Freunde, mit denen ich … war.
-G 24:g1 ¦ ‏brauchen + nicht / kein … zu ¦ ‏brauchen ليه استخدامين: بمفعول (Man braucht ein Smartphone) وكفعل شبه مساعد مع nicht/kein/nur + مصدر بـ zu بمعنى «مش لازم» (Du brauchst nicht zu kommen = Du musst nicht kommen). وفي الكلام اليومي الناس كتير بتشيل zu (Du brauchst nicht kommen). ومع المفعول nicht unbedingt بتلطّف: Man braucht nicht unbedingt ein Smartphone. وخد بالك: عكس müssen هو nicht müssen / nicht brauchen zu – مش nicht dürfen (= ممنوع). ¦ متلخبطش: Du musst nicht kommen (مش لازم) = Du brauchst nicht zu kommen. لكن: Du darfst nicht kommen = ممنوع تيجي!
-G 24:g2 ¦ ‏um … zu: محتاج إيه علشان …؟ ¦ سؤال الفيديو الأساسي بيستخدم um … zu: Was braucht man, um glücklich zu sein? / um zu kochen / um klarzukommen. ومع الأفعال الانعكاسية الضمير قبل zu: um sich zu verbinden. ¦ المنفصلة: um klarzukommen (مش ‎*um zu klarkommen‎).
-G 24:g3 ¦ أفعال تانية بحروف جر: verzichten auf ¦ أفعال تانية بحروف جر: verzichten auf + Akk. (يستغنى عن)، sich umgeben mit + Dat. (يحاوط نفسه بـ)، Anforderungen stellen an + Akk. (يطلب كتير من)، abfärben auf + Akk. (يأثّر على). والسؤال: Worauf kannst du nicht verzichten? – Darauf … ¦ ‏verzichten auf + Akkusativ: auf den Kaffee (مش ‎*dem‎).
-G 25:g1 ¦ رحلة الأحلام بالـ Konjunktiv II ¦ رحلات الأحلام: Was wäre deine Traumreise? – Das wäre … / Ich würde am liebsten … وخد بالك: في الكلام ساعات المصدر بيتشال: Ich würde gern nach Mexiko (fahren). ¦ ‏Das wäre … (مش ‎*Das würde … sein‎).
-G 25:g2 ¦ أسئلة الإجازة: إمتى؟ ¦ أسئلة الإجازة: Wann … das letzte Mal / das nächste Mal …? والإجابات: im Juli، letztes Jahr im August، zwischen Weihnachten und Neujahr، vor einem halben Jahr (من نص سنة)، im nächsten Monat. ¦ ‏vor + Dativ للماضي: vor einem Jahr (مش ‎*vor ein Jahr‎).
-G 25:g3 ¦ ‏Urlaub و Ferien و Reise – وحروف الجر ¦ ‏Urlaub إجازة الشغل (Urlaub haben / machen / nehmen؛ in den Urlaub fahren؛ im Urlaub sein). و Ferien إجازات المدرسة أو الجامعة (die Sommerferien، in den Ferien). و eine Reise الرحلة نفسها (eine Reise machen؛ auf Reisen sein). والاتجاهات: nach + بلاد/مدن من غير أداة (nach Italien)، و in + بلاد بأداة (in die USA، in die Schweiz)، و an + مية (ans Meer، an die Küste)، و in + جبال (in die Berge). ¦ الموظفين عندهم Urlaub، والتلاميذ عندهم Ferien. و nach Italien لكن in die Türkei.
-G 26:g1 ¦ المهن: من غير أداة، والمؤنث بـ ‎-in‎ ¦ بعد sein و werden المهنة بتيجي من غير أداة: Ich bin Ärztin. Er ist Maler. (لو فيه صفة، الأداة بترجع: Sie ist eine gute Ärztin.) أغلب المهن بتعمل المؤنث بـ ‎-in‎ وأحيانًا مع Umlaut: der Arzt – die Ärztin، der Architekt – die Architektin، der Koch – die Köchin. اللي بتخلص بـ ‎-e‎ بتشيلها: der Kollege – die Kollegin. والأسماء اللي أصلها صفة نهايتها بتتغيّر: ein Polizeibeamter، der Polizeibeamte، eine Beamtin. ¦ من غير أداة بعد sein/werden: Ich bin Lehrer (مش ‎*Ich bin ein Lehrer‎). الأداة بترجع بس مع صفة: Ich bin ein guter Lehrer.
-G 26:g2 ¦ الأهداف: um … zu ¦ ‏um … zu + مصدر بتقول حد بيعمل حاجة ليه (الهدف). والمصدر بـ zu في الآخر: Ich mache ein Praktikum, um Erfahrung zu sammeln. ومع المنفصلة zu جوه: um früh aufzustehen. استخدم um … zu بس لما الفاعل نفسه؛ غير كده damit: Ich erkläre es, damit du es verstehst. وتراكيب قريبة: Wie kommst du dazu, Maler zu werden? Wie bist du darauf gekommen, Richter zu werden? ¦ نفس الفاعل ← um … zu. فاعل مختلف ← damit: Ich arbeite viel, damit meine Kinder studieren können.
-G 26:g3 ¦ المصدر بـ zu أو من غيره ¦ المصدر بـ zu بعد تعبيرات زي dazu kommen، darauf kommen، Lust haben، Spaß machen، anfangen. وقارن: müssen و können و wollen بياخدوا المصدر من غير zu (sich nicht totarbeiten müssen). ¦ ‏Ich muss arbeiten (مش ‎*zu arbeiten‎) لكن Ich habe Lust, zu arbeiten.
+G 1:g1 ¦ تعبيرات الوقت: seit و vor ¦ الفرق المهم في هذا الفيديو: seit + Dativ + المضارع لشيء ما زال مستمرًا (Ich lebe seit 50 Jahren hier – يعيش هنا منذ 50 سنة)؛ و vor + Dativ + الماضي لنقطة في الماضي (Ich bin vor acht Jahren gekommen – جئت قبل ثماني سنوات). والأسئلة: Wie lange …? / Seit wann …? / Wann …? وأيضًا: vorher (قبلها)، danach (بعدها)، halb sieben = 6:30. ¦ مع seit لا تستخدم الـ Perfekt لشيء مستمر: Ich wohne seit zwei Jahren hier (ليس ‎*habe gewohnt‎). و halb acht = 7:30.
+G 1:g2 ¦ المقارنة: anders als، im Vergleich zu، الـ Komparativ ¦ قارن بالمقارنة + als، أو anders als، أو im Vergleich zu + Dativ، وللمساواة so … wie. وقوِّ المقارنة بـ viel (viel mehr Geschwindigkeit)، noch (noch größer، noch teurer) و deutlich (deutlich teurer). ومقارنة viel هي mehr، وهذه لا تأخذ أبدًا نهاية. ¦ بعد المقارنة als ليس wie: größer als (ليس ‎*größer wie‎).
+G 1:g3 ¦ تشبيهات غير حقيقية: als ob ¦ ‏als ob (+ الفعل في آخر الجملة) أو als (+ الفعل مباشرة)، عادةً بالـ Konjunktiv II. هنا: عندما تعود إلى بيتك القديم تشعر كأن الوقت لم يمر – als ob es gestern wäre. ¦ ‏als ob ← الفعل في آخر الجملة (als ob es gestern wäre)؛ و als وحدها ← الفعل بعدها (als wäre es gestern).
+G 2:g1 ¦ ‏es ما بدون فاعل حقيقي: الجو والإحساس ¦ أفعال الجو فاعلها es فقط: es regnet، es schneit، es hagelt، es donnert، es blitzt. وأيضًا مع sein/werden + صفة: es ist kalt، es wird warm، es ist hell. إذا كان شيء آخر في أول الجملة، es تأتي بعد الفعل: Gestern hat es geschneit. ومع mir/dir تختفي es: Mir ist kalt (أنا أشعر بالبرد)، ليس ‎*Ich bin kalt‎. ¦ ‏Ich bin kalt معناها «أنا إنسان بارد/غير ودود»! قل: Mir ist kalt. ولا تحذف es في الترتيب العادي: Es regnet (ليس ‎*Regnet‎)، لكن: Heute regnet es.
+G 2:g2 ¦ الـ Konjunktiv II: أمنية ورأي بحذر ¦ هنا الـ Konjunktiv II يعبّر عن أمنية عن الجو (es könnte kälter sein) وعن رأي حذر ومؤدب (ich würde sagen …). والصيغ: wäre، hätte، könnte، ولأغلب الأفعال würde + مصدر. ¦ لا تستخدم würde مع sein و haben: es wäre schön (ليس ‎*es würde schön sein‎).
+G 2:g3 ¦ مقارنة الجو ¦ المساواة: (genau)so + صفة + wie؛ وعدم المساواة: مقارنة + als. ومقارنات الجو: wärmer، kälter (بـ Umlaut)، sonniger، mehr / weniger Regen. ¦ بعد المقارنة als: kälter als in Berlin (ليس ‎*kälter wie‎).
+G 3:g1 ¦ كم؟ التكرار ¦ لكي تقول تفعل شيئًا كم الألماني عنده ظروف (immer، meistens، oft، manchmal، selten، nie)، وصفات بـ ‎-lich‎ (täglich، wöchentlich، monatlich)، وعبارات بـ Mal: einmal، zweimal + die Woche / pro Woche / im Monat. و jeden Tag / jede Woche (Akkusativ، بدون حرف جر). وتعبيرات الوقت هذه عادةً تأتي مبكرًا في وسط الجملة: Ich fahre jeden Tag zweimal 13 Kilometer. ¦ ‏jeden Tag (Akkusativ) – ليس ‎*an jedem Tag‎ في الكلام اليومي. و einmal كلمة واحدة، لكن: ein paar Mal، jedes Mal (كلمتين).
+G 3:g2 ¦ ‏indem و durch: كيف؟ ¦ الإجابة المعتادة على 'Wie hältst du dich fit?': … indem ich … (+ الفعل في آخر الجملة) = عن طريق أن. والبديل: durch + Akkusativ مع اسم – durch Bewegung، durch viel Spazierengehen. وأيضًا statt … zu (بدلًا من أن) و um … zu (لكي). ¦ ‏indem ليس 'in dem' (= ما فيه). ومع المنفصلة zu في الوسط: statt fernzusehen.
+G 3:g3 ¦ أفعال انعكاسية للصحة ¦ كثير من أفعال الصحة انعكاسية: sich fit halten (يحافظ على لياقته)، sich ernähren (يتغذّى)، sich bewegen (يتحرك)، sich fühlen، sich entspannen، sich ausruhen (يرتاح). الضمير يتغيّر مع الشخص، والـ Perfekt بـ haben. ¦ في الجملة الفرعية الضمير مبكرًا والفعل في آخر الجملة: …, weil ich mich viel bewege.
+G 4:g1 ¦ أفعال بحرف جر: sich wenden an، sich kümmern um، sich erkundigen nach ¦ أفعال كثيرة للتعامل مع الجهات الرسمية لها حرف جر ثابت: sich wenden an + Akk. (يلجأ لـ / يتواصل مع)، sich kümmern um + Akk. (يهتم بـ / يتولّى)، sich erkundigen nach + Dat. (يستفسر عن)، sich beschweren über + Akk. (يشتكي من)، weiterleiten an + Akk. (يحوّل لـ). وللأشياء صيغ wo(r)-/da(r)-: Worum kümmert er sich? – Darum. ¦ ‏sich wenden an بـ Akkusativ: an Sie، an den Hausmeister (ليس ‎*an dem‎). و sich beschweren bei + شخص / über + شيء: Ich beschwere mich beim Vermieter über den Lärm.
+G 4:g2 ¦ الـ Konjunktiv II في الشكوى ¦ في الشكاوى الـ Konjunktiv II يجعل الطلب مؤدبًا: Es wäre super, wenn Sie … könnten. / Könnten Sie bitte …? / Ich hätte gern … ¦ لا تستخدم würde مع sein و haben: Es wäre gut (ليس ‎*würde gut sein‎).
+G 4:g3 ¦ السبب بحروف الجر في الهاتف والرسائل ¦ في الهاتف: Ich rufe wegen … an (الفصيح Genitiv: wegen des Schadens؛ وفي الكلام كثيرًا Dativ). وفي الرسائل: bezüglich + Genitiv (رسمي = بخصوص). وأيضًا für + Akk. و zum + اسم. ¦ ‏Genitiv المذكّر/المحايد ‎-es/-s‎ على الأداة والاسم: wegen des Regens؛ والمؤنث: wegen der Heizung.
+G 5:g1 ¦ الاختصارات في الكلام المنطوق ¦ في الكلام السريع وغير الرسمي يدمج الألمان الكلمات ويختصرونها: hast du ← haste، ist es ← isses، ein/einen ← 'n/'nen، nicht ← nich/net، ich habe ← ich hab. ليس من الضروري أن تتكلم هكذا، لكنك تحتاج أن تعرفها لكي تفهم الناس. وكتابتها منتشرة فقط في الدردشة والنصوص غير الرسمية (كثيرًا بفاصلة عليا). ¦ القواعد تبقى: 'nen (Akkusativ مذكّر) و 'n (محايد) – نهاية الحالة تبقى حتى في الصيغة المختصرة.
+G 6:g1 ¦ شروط غير حقيقية بدون wenn ¦ ‏wenn … wäre/hätte/würde للموقف المتخيّل ونتيجته. والجديد: wenn يمكن أن تُحذف، عندئذ الفعل يأتي أولًا: Hätte ich kein Bargeld, ginge das nicht (إذا لم يكن معي نقدًا …). و ginge هي Konjunktiv II من gehen (في الكلام: würde gehen). ¦ لا تخلط الأزمنة: Wenn ich Zeit hätte, würde ich kommen (ليس ‎*habe … würde‎).
+G 6:g2 ¦ الشروط: falls و wenn و im Fall ¦ ‏falls تقدّم شرطًا قد يحدث وقد لا يحدث – وكثيرًا للاحتياط: Ich habe Bargeld dabei, falls es nicht mit Karte geht (إذا حدث بالصدفة). ومثل wenn ترسل الفعل إلى آخر الجملة. و wenn أعم (إذا/عندما). ومرادفات: im Fall, dass …؛ für den Fall, dass … (رسمي). وعبارة zur Sicherheit (للاحتياط) كثيرًا ما تأتي مع falls. ¦ ‏falls للشروط فقط، لا تكون أبدًا للوقت: Wenn ich nach Hause komme, … (عندما أعود إلى البيت) – ليس ‎*Falls ich nach Hause komme‎ إلا إذا لم يكن الأمر أكيدًا.
+G 6:g3 ¦ صفات كأسماء محايدة: das Bare ¦ الصفات كأسماء تحتفظ بنهايات الصفة (der Erwachsene، ein Erwachsener). والأسماء المحايدة من صفات تعبّر عن أفكار مجردة: das Bare (النقد)، das Wahre (الحقيقي)، das Neue. و Nur Bares ist Wahres مثل: النقد وحده هو المال الحقيقي. ¦ بعد etwas/nichts النهاية ‎-es‎: etwas Neues، nichts Besonderes.
+G 7:g1 ¦ جمل الصلة: قاعدة الفيديو ¦ قاعدة الفيديو: النوع والعدد من الاسم (der Gorilla ← مذكّر)، والحالة من الفعل الذي في جملة الصلة (ich mag den Gorilla ← den؛ ich gebe der Katze ← der). انتبه: der يمكن أن تكون Dativ مؤنث! والفعل في آخر الجملة. ¦ ‏der Gorilla, den ich mag – ليس ‎*der ich mag‎. وجمع الـ Dativ denen ليس den.
+G 7:g2 ¦ جمل صلة بأفعال لها حرف جر ¦ الأفعال التي لها حرف جر ثابت تحتفظ به في جملة الصلة، ويأتي في أول الجملة تمامًا: lachen über + Akk. ← über den؛ sich freuen auf + Akk. ← auf den؛ sprechen mit + Dat. ← mit der. ¦ الحالة من حرف الجر، والنوع من الاسم: der Witz, über den ich lache.
+G 7:g3 ¦ جدول ضمائر الصلة (مع الـ Genitiv) ¦ ضمائر الصلة تشبه أداة التعريف، مع أربعة استثناءات: Dativ الجمع denen، والـ Genitiv dessen (مذكّر/محايد) و deren (مؤنث/جمع). ضمير الـ Genitiv يعبّر عن الملكية وبعده اسم بدون أداة: der Mann, dessen Hund lacht؛ die Frau, deren Katze gewonnen hat. ¦ ‏denen (ليس ‎*den‎)، و dessen Hund (ليس ‎*dessen der Hund‎).
+G 8:g1 ¦ أسئلة غير مباشرة مؤدبة ¦ الأسئلة المؤدبة عن مواضيع حساسة كثيرًا ما تكون غير مباشرة: Darf ich fragen, …? / Ich wollte fragen, ob … والفعل في آخر الجملة. نعم/لا ← ob؛ وأسئلة W تحتفظ بأداتها. ¦ ‏Darf ich fragen, wie viel du verdienst? (ليس ‎*wie viel verdienst du‎).
+G 8:g2 ¦ المجهول مع فعل مساعد: muss bezahlt werden ¦ المجهول يمكن أن يأتي مع الأفعال المساعدة: الفعل المساعد (مصرّف) + Partizip II + werden (مصدر في آخر الجملة). المضارع: Das muss bezahlt werden. Viele Jobs sollten besser bezahlt werden. وفي الجملة الفرعية المساعد في آخر الجملة تمامًا: …, dass nicht so viel geredet werden soll. وبدون فاعل es يمكن أن تُحذف: Hier darf nicht geraucht werden. ¦ الترتيب في آخر الجملة: Partizip + werden + (المساعد في الفرعية): bezahlt werden muss – ليس ‎*werden bezahlt muss‎. وفي الرئيسية المساعد في المكان الثاني.
+G 8:g3 ¦ أفعال المواقف تجاه الناس بالـ Dativ ¦ أفعال عن موقفك من غيرك كثيرًا ما تأخذ الشخص في الـ Dativ: jemandem etwas gönnen (يفرح لشخص بشيء) / neiden (يحسد)، jemandem helfen، jemandem (von etwas) abraten (ينصحه بألّا يفعل). ¦ ‏Ich gönne es dir (ليس ‎*dich‎).
+G 9:g1 ¦ أين مكان هذا؟ gehören in / kommen in + Akkusativ ¦ للقمامة يقول الألمان: Das gehört in die gelbe Tonne / Das kommt in den Restmüll. من أجل هذا اتجاه (wohin?) in تأخذ Akkusativ: in den Glascontainer، in die Biotonne، ins Altpapier. وللمكان الذي يوجد فيه الشيء (wo?) Dativ: Im Restmüll liegt Papier. و zu + Dativ للأماكن التي تأخذ الشيء إليها: zum Recyclinghof bringen. ¦ ‏gehören zu (ينتمي لمجموعة) و gehören in (مكانه في): Zahnbürsten gehören zum Plastikmüll / Zahnbürsten gehören in die gelbe Tonne. كلاهما صحيح، لكن بحروف مختلفة!
+G 9:g2 ¦ المجهول لوصف العمليات ¦ القواعد والعمليات (مثل إعادة التدوير) توصف عادةً بالمجهول: Der Müll wird getrennt, abgeholt, recycelt. وأيضًا مجهول الحالة بـ sein: Das ist korrekt entsorgt / richtig getrennt (النتيجة). ¦ ‏wird getrennt (يُفرز الآن) غير ist getrennt (مفروز انتهى).
+G 9:g3 ¦ الأفضل + Genitiv الجمع ¦ ‏der/die/das + أفضل + der + Genitiv جمع: die ekligste der Mülltonnen (أكثر صندوق قذارة بين الصناديق). وقبل الاسم: der größte Wunsch؛ وبعد sein: am größten. ¦ الشاذ: gut ← beste، viel ← meiste، gern ← liebste.
+G 10:g1 ¦ طلبات مؤدبة في الهاتف: Könnten Sie …? Ich möchte gerne … ¦ في الهاتف الصيغ المؤدبة أساسية. الطلبات: Können Sie …? (مؤدبة) ← Könnten Sie …? (أكثر تهذيبًا) ← Würden Sie bitte …? والأمنيات: Ich möchte gerne … / Ich hätte gern … / Könnte ich …? وعروض الطرف الثاني: Darf ich Ihnen …? Wenn Sie …, können Sie … والمصدر في آخر الجملة: Könnten Sie das bitte noch einmal wiederholen? ¦ في الهاتف الأدب أهم منه وجهًا لوجه. لا تستخدم الأمر وحده (‎*Wiederholen Sie!‎) – أضف bitte واستخدم الـ Konjunktiv II: Könnten Sie das bitte wiederholen?
+G 10:g2 ¦ أسئلة غير مباشرة في الهاتف ¦ في الهاتف الأسئلة غير المباشرة طريقة مؤدبة: Können Sie mir sagen/erklären, … + أداة W / ob + الفعل في آخر الجملة. ¦ ‏Können Sie mir sagen, wann der Techniker kommt? (ليس ‎*wann kommt der Techniker‎).
+G 10:g3 ¦ المجهول مع فعل مساعد في قوائم الهاتف ¦ الفعل المساعد (مصرّف) + Partizip II + werden: Das muss bezahlt werden. وقوائم الهاتف مليئة بالمجهول: Sie werden verbunden (سيتم تحويلك)؛ verbunden werden möchten (تريد أن يتم تحويلك) – فعل مساعد + Partizip II + werden. وفي الفرعية المساعد يأتي في الآخر. ¦ الترتيب في آخر الجملة: verbunden werden möchten – ليس ‎*werden verbunden möchten‎.
+G 11:g1 ¦ بعض: einander و miteinander و untereinander ¦ للأشياء التي يفعلها الناس بعضهم لبعض تستخدم الألمانية ضمير الانعكاس في الجمع (uns، euch، sich)، وكثيرًا مع gegenseitig للوضوح: Wir helfen uns (gegenseitig). ومع حروف الجر استخدم mit/unter/über/von + einander كلمة واحدة: miteinander (معًا)، untereinander (بعضهم بين بعض)، übereinander (بعضهم عن بعض)، voneinander (بعضهم من بعض). أفعال معتادة: sich kennen، sich verstehen، sich treffen، sich streiten، befreundet sein mit. ¦ صيغ einander كلمة واحدة: miteinander (ليس ‎*mit einander‎). و Sie lieben sich يمكن أن تكون «يحبون بعضهم» أو «يحبون أنفسهم» – أضف gegenseitig إذا كان غير واضح.
+G 11:g2 ¦ نهايات الصفة بعد ein / kein / mein ¦ بعد كلمات ein (ein، kein، mein، dein، unser …) الصفة تبيّن النوع عندما تكون الأداة لا تبيّنه: ein großer Freundeskreis (مذكّر)، ein buntes Leben (محايد)، eine große Gruppe (مؤنث). وفي الـ Dativ والـ Genitiv وفي الجمع بعد kein/mein النهاية ‎-en‎: mit einem guten Freund، meine engsten Freunde، keine neuen Leute. ¦ المذكّر Akkusativ: einen großen Freundeskreis (ليس ‎*einen großer‎). والمحايد: ein buntes Leben (الـ ‎-es‎ تبيّن أنه محايد).
+G 11:g3 ¦ المصدر بـ zu ¦ بعد es ist schön/wichtig و jemanden bitten و um … zu المصدر يأتي بـ zu في آخر الجملة؛ ومع المنفصلة zu في الوسط: hinzusetzen، auszugehen. ¦ لا يوجد zu بعد الأفعال المساعدة: Wir wollen ausgehen.
+G 12:g1 ¦ السبب بـ weil و denn و da و deshalb ¦ هذا الفصل يضيف da: مثل weil ترسل الفعل إلى آخر الجملة، لكن تبدو أكثر رسمية وكثيرًا ما تأتي في أول الجملة (Da ich unzufrieden bin, möchte ich mich beschweren.). و denn لا تأتي أبدًا في أول الجملة كلها. و deshalb/deswegen للنتيجة والفعل بعدها مباشرة. ¦ ‏deshalb + الفعل: Deshalb rufe ich an (ليس ‎*Deshalb ich rufe an‎).
+G 12:g2 ¦ أدوات ربط رئيسية أم فرعية؟ ¦ أدوات الربط الرئيسية تربط جملتين رئيسيتين وتقف في «المكان صفر»، فالترتيب لا يتغيّر: und، aber، oder، denn، sondern (للحفظ: ADUSO). وأدوات الربط الفرعية تبدأ جملة فرعية والفعل المصرّف يأتي في آخر الجملة: weil، da، dass، ob، wenn، als، obwohl، damit، bevor، nachdem، während، falls … وإذا جاءت الفرعية أولًا فالجملة الرئيسية تبدأ بالفعل. ¦ في الكلام كثيرًا ما تسمع weil بترتيب رئيسي (weil ich hab keine Zeit) – لكن اكتب: weil ich keine Zeit habe. وبعد denn لا تضع أبدًا الفعل في آخر الجملة: ‎*denn ich Kopfschmerzen habe‎ خطأ.
+G 12:g3 ¦ ‏da في الرسائل الرسمية ¦ في الرسائل الرسمية da كثيرًا ما تكون الاختيار الأفضل وتأتي في أول الجملة. وفي الدردشة والكلام weil هي العادية. والرسمي: Sie و Ihnen بحرف كبير، و Sehr geehrte/r … و Mit freundlichen Grüßen. ¦ لا تكتب MfG مختصرة في رسالة رسمية حقيقية.
+G 13:g1 ¦ أفعال منفصلة بـ ab- ¦ ‏ab- بادئة منفصلة. في الجملة الرئيسية جذر الفعل في المكان الثاني و ab في آخر الجملة: Ich mache den Aufkleber ab. وفي الـ Perfekt ge- في الوسط: abgemacht، abgewaschen. ومع zu، zu في الوسط: abzuwaschen. وفي الفرعية كلها معًا في آخر الجملة: …, weil er die Tassen abwäscht. المعنى الأساسي: ابتعاد، حذف، فصل، نهاية. ¦ لا تنسَ البادئة في آخر الجملة! ‎*Janusch lehnt.‎ ناقصة – Janusch lehnt ab (يرفض). و ver- و be- و ent- غير منفصلة (sich verabschieden ← ich verabschiede mich).
+G 13:g2 ¦ فعل واحد – أكثر من معنى ¦ أفعال ab- كثيرًا ما يكون لها معنى حرفي (ابتعاد فعلي) ومعنى أو أكثر مجازي. السياق – وكثيرًا حرف الجر أو المفعول – يوضّح المعنى: abhängen (ein Bild) = ينزّل؛ abhängen von = يعتمد على؛ abhängen (عامية، بدون مفعول) = يتباطأ. و ablaufen (einen Park) = يراوغ في الكلام؛ ablaufen (Zeit، Milch) = تنتهي صلاحيته. ¦ الفعل المساعد في الـ Perfekt يمكن أن يتغيّر مع المعنى: Der Timer ist abgelaufen (sein، تغيير حالة) – لكن: Er hat den ganzen Park abgelaufen (haben، مع مفعول).
+G 13:g3 ¦ ‏abhängen von / davon ab, ob … ¦ ‏abhängen von + Dativ / davon ab, ob/wie/wann …: كلمة da هنا davon تمهّد لجملة كاملة: Das hängt davon ab, ob ich Zeit habe. والمرادف: Es kommt darauf an, … ¦ ‏Es hängt davon ab (ليس ‎*Es hängt ab von das‎).
+G 14:g1 ¦ بهذه الأدوات …: الأداة بـ mit + Dativ و um … zu ¦ لكي تقول فيمَ يُستخدم الشيء تستخدم الألمانية عادةً: Mit diesem Schlüssel + فعل (Mit diesem Schlüssel werden wir die Pedale festziehen.)، أو um … zu + مصدر (die Luftpumpe, um die Reifen aufzupumpen)، أو جملة صلة بحرف جر (die Werkzeuge, mit denen wir das Fahrrad überprüfen). و dieser/diese/dieses + Dativ بعد mit: mit diesem Schlüssel، mit dieser Zange. ¦ بعد mit دائمًا Dativ: mit dieser Zange (die ← dieser)، mit diesem Schlüssel (der ← diesem). والمنفصلة في um … zu: aufzupumpen، festzuziehen.
+G 14:g2 ¦ الـ Futur I للإعلان عن الخطوات ¦ هنا الـ Futur I يعلن الخطوات القادمة في خطة أو شرح: Jetzt werden wir … – معتاد في التعليمات والعروض. والمصدر في آخر الجملة. ¦ لا تخلط بين werden + مصدر (مستقبل) مع werden + Partizip II (مجهول).
+G 14:g3 ¦ المجهول في الأسماء والتعليمات ¦ الأسماء: X wird … genannt (X يُسمّى …). والتعليمات: Der Sattel sollte eingestellt werden (فعل مساعد + مصدر المجهول). ¦ الترتيب: eingestellt werden sollte في الفرعية – ليس ‎*werden eingestellt‎.
+G 15:g1 ¦ ‏als و (immer) wenn في حكايات السفر ¦ حكايات السفر: als + موقف واحد في الماضي (Als ich in Vietnam war, …). وللأحداث المتكررة في الماضي استخدم (immer) wenn: Immer wenn es einen Sturm gab, … (كلما كانت هناك عاصفة). ¦ ليس ‎*Wenn ich in Vietnam war‎ لمرة واحدة ← Als ich in Vietnam war.
+G 15:g2 ¦ الـ Präteritum في الحكايات الطويلة ¦ في الحكايات الطويلة ينتقل كثير من المتكلمين إلى الـ Präteritum للأحداث (fing an، fielen، saßen، stellte sich heraus)، خصوصًا في شمال ألمانيا وفي الحكي المكتوب. وفي الكلام العادي الـ Perfekt أشهر، إلا مع sein و haben والأفعال المساعدة. ¦ الاثنان نفس الماضي؛ الـ Präteritum يبدو أقرب إلى أسلوب القصة.
+G 15:g3 ¦ مصدر المجهول: erschlagen zu werden، aufgebaut werden müssen ¦ مصدر المجهول هو Partizip II + werden: erschlagen werden، ausgerissen werden. ومع zu: Ich habe Angst, erschlagen zu werden (أخاف أن يقع عليّ شيء ويقتلني). وبعد الأفعال المساعدة: Die Häuser müssen aufgebaut werden. وفي الـ Perfekt المجهول worden: Bäume sind ausgerissen worden. هذه الصيغ معتادة في الكلام عن المخاطر والأحداث التي يكون الفاعل فيها غير مهم. ¦ الفاعل بـ von + Dativ: von einem Eiszapfen erschlagen. ولا تخلط بين worden (Perfekt المجهول) و geworden (werden كفعل أساسي): Er ist Arzt geworden – Das Haus ist gebaut worden.
+G 16:g1 ¦ الأمر للنصائح: Schreibe! Bedenke! Sende nie …! ¦ كثير من النصائح والتعليمات يستخدم أمر du: جذر الفعل (+ ‎-e‎ في الكتابة أو الأسلوب الرسمي) في البداية بدون فاعل: Schreib(e) ein Profil! Bedenke, dass … والأفعال التي تغيّر e ← i: geben ← gib، sehen ← sieh، nehmen ← nimm. والمنفصلة البادئة في آخر الجملة: Füll den Fragebogen aus! والنفي: Sende niemals …! Unterschreibe keinen Vertrag! ¦ أمر du بدون ‎-st‎ وبدون du: Schreib! (ليس ‎*Schreibst!‎). ومع Sie: Schreiben Sie!
+G 16:g2 ¦ ‏innerhalb و außerhalb + Genitiv ¦ ‏innerhalb (داخل) و außerhalb (خارج) تأخذ Genitiv مثل wegen: innerhalb des Rings، außerhalb der Stadt. و innerhalb أيضًا للوقت: innerhalb einer Woche (خلال أسبوع). ¦ ‏Genitiv المذكّر/المحايد ‎-es/-s‎: innerhalb des Rings (ليس ‎*dem Ring‎ في الكتابة).
+G 16:g3 ¦ ‏damit عندما يتغيّر الفاعل ¦ ‏damit (لكي / بحيث) تبدأ جملة هدف عندما يتغيّر الفاعل: Du füllst den Bogen aus, damit der Vermieter dich einschätzen kann. وإذا كان الفاعل نفسه فاستخدم um … zu. والفعل في آخر جملة damit. ¦ ليس ‎*um der Vermieter … zu‎ – مع فاعل مختلف damit.
+G 17:g1 ¦ الـ Genitiv: des Baumes، der Schule، Camillas Flasche ¦ الـ Genitiv يجيب على Wessen? (لمن؟) ويبيّن الملكية أو الانتماء. الأدوات: المذكّر والمحايد des (+ ‎-s‎ أو ‎-es‎ على الاسم: des Baumes، des Hauses، des Spiels)، والمؤنث والجمع der (بدون نهاية على الاسم: der Schule، der Hantel، der Fitnessgeräte). وكلمات ein: eines Baumes، einer Schule. والأسماء والبلاد تأخذ ‎-s‎ بدون فاصلة عليا: Camillas Flasche، die Flagge Dänemarks. والـ Genitiv عادةً يأتي بعد الاسم الذي يصفه. ¦ الأسماء القصيرة المذكّرة والمحايدة (مقطع واحد) كثيرًا ما تأخذ ‎-es‎: des Baumes، des Balles (والاثنان ممكنان: des Balls). وبدون فاصلة عليا: Camillas Flasche (ليس ‎*Camilla's‎).
+G 17:g2 ¦ ‏Genitiv أم von + Dativ؟ ¦ في الكلام يستبدل كثير من الناس الـ Genitiv بـ von + Dativ: der Schlüsselbund von der Lehrerin بدل der Schlüsselbund der Lehrerin. كلاهما صحيح؛ الـ Genitiv يبدو أقرب إلى الكتابة وأكثر أناقة. ومع أسماء الأشخاص الاثنان منتشران: Camillas Flasche / die Flasche von Camilla. والأسئلة: Wessen Flasche ist das? (رسمي) – Wem gehört die Flasche? (يومي). ¦ الإجابة على Wessen?: Meine / Meiner – ضمير الملكية يأخذ نهاية الشيء: Wessen Flasche? – Meine (die Flasche). Wessen Schlüsselbund? – Meiner (der Schlüsselbund).
+G 17:g3 ¦ المجهول في الشرح ¦ مجهول معتاد في الشرح: X wird … benutzt / verwendet / gesagt (يُستخدم / يُقال). ¦ في الـ Perfekt: ist … worden (ليس geworden).
+G 18:g1 ¦ أسئلة غير مباشرة: Ich frage mich, wie … ¦ مباشر: Wie spricht man das aus? ← غير مباشر: Ich frage mich, wie man das ausspricht. وفي السؤال غير المباشر الفعل المنفصل يُجمع في آخر الجملة. ¦ ‏…, wie man das ausspricht (ليس ‎*wie spricht man das aus‎).
+G 18:g2 ¦ ‏sich (nicht) … lassen ¦ ‏sich (nicht) … lassen + مصدر معناها «(لا) يسمح بأن يحدث له شيء»: Wir lassen uns nicht unterkriegen = لن نترك شيئًا يكسرنا. و lassen + مصدر عمومًا: شخص آخر يفعل الشيء. ¦ الـ Perfekt بمصدرين: Ich habe mir die Haare schneiden lassen (ليس ‎*gelassen‎).
+G 18:g3 ¦ التصغير: ‎-chen‎ و ‎-lein‎ ¦ تصغّر الألمانية الأشياء أو تدلّلها بـ ‎-chen‎ (و ‎-lein‎ في الجنوب أو في الحكايات). المصغّرات دائمًا محايدة (das)، والحرف المتحرك غالبًا يأخذ Umlaut: das Brot ← das Brötchen، die Katze ← das Kätzchen، die Hand ← das Händchen، der Bär ← das Bärchen. والجمع لا يتغيّر: die Brötchen. وبعض الكلمات موجودة كمصغّرات فقط: das Mädchen، das Märchen، das Eichhörnchen. ¦ الأداة دائمًا تكون das: der Bär ← das Bärchen. والكلمات التي تنتهي بـ ‎-g/-ch‎ كثيرًا ما تأخذ ‎-lein‎: das Büchlein (ليس ‎*Büchchen‎).
+G 19:g1 ¦ ‏Wie geht's? – إجابات من «ممتاز» إلى «ليس جيدًا» ¦ ‏Wie geht es dir/Ihnen? بالـ Dativ: es geht mir/dir/Ihnen gut. والمختصر: Wie geht's? – Gut, danke. Und dir/Ihnen? والإجابات من إيجابية جدًا (bestens، super، sehr gut، ich kann nicht klagen = ليس سأشتكي) لمحايدة (es geht، ganz gut، ganz okay) لسلبية (nicht so gut، ich bin übermüdet، mir geht's schlecht). الألمان كثيرًا ما يجيبون بصراحة – 'Wie geht's?' سؤال حقيقي، وليس تحية فقط. ¦ ليس ‎*Wie geht es du?‎ – هذا Dativ: Wie geht es dir / Ihnen / euch? وليس ‎*Ich bin gut‎ لـ «أنا جيد» – قل: Mir geht es gut.
+G 19:g2 ¦ التنقل بين du و ihr و Sie ¦ مارتن ينتقل بين du (الشباب والطلاب) و ihr (المجموعات) و Sie (الكبار) – هذا معتاد في مقابلات الشارع. و Hallöchen غير رسمية جدًا وفيها مزاح. ¦ لا تخلط في نفس الجملة: Wie geht es Ihnen? / Wie geht's dir? / Wie geht's euch?
+G 19:g3 ¦ المجهول في الأسئلة ¦ المجهول في الأسئلة: Wer wird getauft? (من سيُعمَّد؟) Was muss gemacht werden? – التركيز على الفعل. ¦ ‏muss gemacht werden (ليس ‎*muss werden gemacht‎).
+G 20:g1 ¦ الأفعال القوية: ie – o – o ¦ كثير من الأفعال القوية يغيّر حرفها المتحرك في الـ Präteritum والـ Partizip II. في مجموعة ie – o – o المصدر فيه ie (أو ü/ö/ä في أفعال قليلة)، والـ Präteritum والـ Partizip فيهم o: fliegen – flog – geflogen. قبل ss/ß الـ o قصيرة (fließen – floss – geflossen، schießen – schoss، schließen – schloss، gießen – goss، genießen – genoss)؛ وإلا فهي طويلة (bog، flog، fror، kroch، roch، schob، zog، wog، verlor). والـ Partizip ينتهي بـ ‎-en‎. و ziehen أيضًا يغيّر الحرف الساكن: zog – gezogen. ¦ الـ Präteritum للأفعال القوية بدون ‎-te‎: ‎*biegte‎ و ‎*wiegte‎ خطأ – bog، wog. وصيغة ich و er متشابهة: ich flog، er flog.
+G 20:g2 ¦ ‏sein أم haben في مجموعة ie–o–o ¦ أفعال الحركة من هذه المجموعة بـ sein: fliegen، fließen، kriechen (ist geflogen). والباقي بـ haben: hat gefroren، hat gerochen، hat geschlossen. و ziehen: Ich habe an der Tür gezogen (شددت) – Ich bin nach Hamburg gezogen (انتقلت إلى سكن جديد). ¦ المعنى يحدد: ziehen بمعنى ينتقل إلى سكن جديد ← sein.
+G 20:g3 ¦ ‏Partizip II بدون ge-: verloren، erschossen، angeboten ¦ الأفعال ببادئة غير منفصلة (be-، ver-، er-، ent-، ge-، zer-، emp-، miss-) بدون ge- في الـ Partizip II: verlieren ← verloren، erschießen ← erschossen، genießen ← genossen، bekommen ← bekommen. والمنفصلة تضع ‎-ge-‎ بعد البادئة: anbieten ← angeboten، abbiegen ← abgebogen. وأفعال ‎-ieren‎ أيضًا بدون ge-: probieren ← probiert. ¦ ليس ‎*geverloren‎ ولا ‎*gegenossen‎ – البادئة ver-/ge- تمنع ge-. لكن angeboten فيها ‎-ge-‎ في الوسط لكي an- منفصلة.
+G 21:g1 ¦ حروف الجر المتغيّرة: Wo? ← Dativ ¦ تسعة حروف جر تأخذ Dativ أو Akkusativ: in، an، auf، unter، über، vor، hinter، neben، zwischen. عندما تصف مكانًا (Wo?) تأخذ Dativ: Justina ist in der Kirche / sitzt auf dem Tisch / steht zwischen den Fahrrädern. والاختصارات: in dem ← im، an dem ← am. وجمع الـ Dativ يأخذ ‎-n‎: zwischen den Büschen، den Fahrrädern. ¦ ‏Wo? (مكان) ← Dativ: Ich bin in der Küche. و Wohin? (اتجاه) ← Akkusativ: Ich gehe in die Küche. لا تنسَ ‎-n‎ جمع الـ Dativ.
+G 21:g2 ¦ ‏liegen/legen و stehen/stellen و sitzen/setzen و hängen ¦ تفرّق الألمانية بين المكان (حالة، Wo? + Dativ) ووضع شيء في مكان (فعل، Wohin? + Akkusativ): liegen – legen، stehen – stellen، sitzen – setzen، hängen – hängen. أفعال الحالة قوية (liegen، lag، gelegen)، وأفعال الفعل ضعيفة (legen، legte، gelegt). كما الفيديو يقول: الفرق أن الشيء قائم على الطاولة (Dativ) ولا توضع على الطاولة (Akkusativ). ¦ ‏legen و stellen و setzen و hängen (فعل) دائمًا لها مفعول (أو ضمير انعكاس: sich setzen). و liegen و stehen و sitzen و hängen (حالة) بدون مفعول.
+G 21:g3 ¦ كلمات wo(r)- و da(r)- للمكان ¦ الأسئلة عن الأشياء بحروف الجر: wo(r) + حرف جر (worüber، worauf، wovor). والإجابات يمكن أن تستخدم كلمات da-: darüber، darauf، davor، daneben (جنبه)، dahinter (خلفه)، dazwischen (بينهم). ¦ قبل الحرف المتحرك r: darauf، worauf (ليس ‎*daauf‎).
+G 22:g1 ¦ الـ Konjunktiv II لأمنيات القائمة ¦ أمنيات قائمة الأحلام تُقال بالـ Konjunktiv II: Ich würde gerne …، Ich hätte gern …، Es wäre toll, … zu … وفي الكلام يُحذف الفعل أحيانًا بعد würde: Ich würde gerne mal nach Amerika (fahren). ¦ مع sein/haben: Es wäre toll (ليس ‎*würde toll sein‎).
+G 22:g2 ¦ خطط الحياة بالمصدر بـ zu ¦ خطط الحياة بالمصدر بـ zu: vorhaben, … zu (أنوي)؛ Der Traum ist (es), … zu؛ es schaffen, … zu (ينجح في أن)؛ versuchen, … zu. والمنفصلة zu في الوسط. ¦ لا يوجد zu بعد الأفعال المساعدة: Ich will reisen.
+G 22:g3 ¦ خبز كل يوم كأنه آخر يوم ¦ الشعار المشهور 'خبز كل يوم كأنه آخر يوم' يستخدم als + Konjunktiv II والفعل بعد als مباشرة: Lebe jeden Tag, als wäre es dein letzter. ¦ ‏als wäre … (الفعل بعدها) أو als ob es … wäre (الفعل في آخر الجملة).
+G 23:g1 ¦ ‏je … desto / umso ¦ ‏je + مقارنة (الفعل في آخر الجملة)، وبعدها desto أو umso + مقارنة (والفعل مباشرة). وجزء je يمكن أن يأتي في الآخر: Eine Freundschaft wird besser, je länger sie existiert. عندئذ لا يحتاج desto. ¦ الترتيب: Je mehr ich übe, desto besser spreche ich – ليس ‎*desto ich spreche besser‎.
+G 23:g2 ¦ ‏Es ist + صفة + zu ¦ ‏Es ist + صفة / eine gute Idee + مصدر بـ zu: Es ist schwer, Leute kennenzulernen. ومع المنفصلة: kennenzulernen. ¦ ‏zu في وسط المنفصلة: kennenzulernen (ليس ‎*zu kennenlernen‎).
+G 23:g3 ¦ جمل الصلة: الفعل في آخر الجملة ¦ في الكلام أحيانًا الناس تستخدم ترتيب رئيسي بعد ضمير الصلة (mit denen war ich …) – في الكتابة الفعل في آخر الجملة: mit denen ich … war. والحالة من الفعل أو حرف الجر، والنوع من الاسم. ¦ جمع الـ Dativ denen: die Freunde, mit denen ich … war.
+G 24:g1 ¦ ‏brauchen + nicht / kein … zu ¦ ‏brauchen له استخدامان: بمفعول (Man braucht ein Smartphone) وكفعل شبه مساعد مع nicht/kein/nur + مصدر بـ zu بمعنى «ليس من الضروري أن» (Du brauchst nicht zu kommen = Du musst nicht kommen). وفي الكلام اليومي كثير من الناس يحذفون zu (Du brauchst nicht kommen). ومع المفعول nicht unbedingt تلطّف: Man braucht nicht unbedingt ein Smartphone. وانتبه: عكس müssen هو nicht müssen / nicht brauchen zu – ليس nicht dürfen (= ممنوع). ¦ لا تخلط بين: Du musst nicht kommen (ليس من الضروري أن) = Du brauchst nicht zu kommen. لكن: Du darfst nicht kommen = ممنوع أن تأتي!
+G 24:g2 ¦ ‏um … zu: ماذا نحتاج لكي …؟ ¦ سؤال الفيديو الأساسي يستخدم um … zu: Was braucht man, um glücklich zu sein? / um zu kochen / um klarzukommen. ومع الأفعال الانعكاسية الضمير قبل zu: um sich zu verbinden. ¦ المنفصلة: um klarzukommen (ليس ‎*um zu klarkommen‎).
+G 24:g3 ¦ أفعال أخرى بحروف جر: verzichten auf ¦ أفعال أخرى بحروف جر: verzichten auf + Akk. (يستغني عن)، sich umgeben mit + Dat. (يحيط نفسه بـ)، Anforderungen stellen an + Akk. (يطلب الكثير من)، abfärben auf + Akk. (يؤثر على). والسؤال: Worauf kannst du nicht verzichten? – Darauf … ¦ ‏verzichten auf + Akkusativ: auf den Kaffee (ليس ‎*dem‎).
+G 25:g1 ¦ رحلة الأحلام بالـ Konjunktiv II ¦ رحلات الأحلام: Was wäre deine Traumreise? – Das wäre … / Ich würde am liebsten … وانتبه: في الكلام يُحذف المصدر أحيانًا: Ich würde gern nach Mexiko (fahren). ¦ ‏Das wäre … (ليس ‎*Das würde … sein‎).
+G 25:g2 ¦ أسئلة الإجازة: متى؟ ¦ أسئلة الإجازة: Wann … das letzte Mal / das nächste Mal …? والإجابات: im Juli، letztes Jahr im August، zwischen Weihnachten und Neujahr، vor einem halben Jahr (قبل نصف سنة)، im nächsten Monat. ¦ ‏vor + Dativ للماضي: vor einem Jahr (ليس ‎*vor ein Jahr‎).
+G 25:g3 ¦ ‏Urlaub و Ferien و Reise – وحروف الجر ¦ ‏Urlaub إجازة العمل (Urlaub haben / machen / nehmen؛ in den Urlaub fahren؛ im Urlaub sein). و Ferien إجازات المدرسة أو الجامعة (die Sommerferien، in den Ferien). و eine Reise الرحلة نفسها (eine Reise machen؛ auf Reisen sein). والاتجاهات: nach + بلاد/مدن بدون أداة (nach Italien)، و in + بلاد بأداة (in die USA، in die Schweiz)، و an + ماء (ans Meer، an die Küste)، و in + جبال (in die Berge). ¦ الموظفون لديهم Urlaub، والتلاميذ لديهم Ferien. و nach Italien لكن in die Türkei.
+G 26:g1 ¦ المهن: بدون أداة، والمؤنث بـ ‎-in‎ ¦ بعد sein و werden المهنة تأتي بدون أداة: Ich bin Ärztin. Er ist Maler. (إذا كانت هناك صفة، الأداة تعود: Sie ist eine gute Ärztin.) أغلب المهن تكوّن المؤنث بـ ‎-in‎ وأحيانًا مع Umlaut: der Arzt – die Ärztin، der Architekt – die Architektin، der Koch – die Köchin. ما تنتهي بـ ‎-e‎ تحذفها: der Kollege – die Kollegin. والأسماء التي أصلها صفة نهايتها تتغيّر: ein Polizeibeamter، der Polizeibeamte، eine Beamtin. ¦ بدون أداة بعد sein/werden: Ich bin Lehrer (ليس ‎*Ich bin ein Lehrer‎). الأداة تعود فقط مع صفة: Ich bin ein guter Lehrer.
+G 26:g2 ¦ الأهداف: um … zu ¦ ‏um … zu + مصدر تقول لماذا يفعل شخص شيئًا (الهدف). والمصدر بـ zu في آخر الجملة: Ich mache ein Praktikum, um Erfahrung zu sammeln. ومع المنفصلة zu داخل: um früh aufzustehen. استخدم um … zu فقط عندما يكون الفاعل نفسه؛ وإلا damit: Ich erkläre es, damit du es verstehst. وتراكيب قريبة: Wie kommst du dazu, Maler zu werden? Wie bist du darauf gekommen, Richter zu werden? ¦ نفس الفاعل ← um … zu. فاعل مختلف ← damit: Ich arbeite viel, damit meine Kinder studieren können.
+G 26:g3 ¦ المصدر بـ zu أو بدونه ¦ المصدر بـ zu بعد تعبيرات مثل dazu kommen، darauf kommen، Lust haben، Spaß machen، anfangen. وقارن: müssen و können و wollen تأخذ المصدر بدون zu (sich nicht totarbeiten müssen). ¦ ‏Ich muss arbeiten (ليس ‎*zu arbeiten‎) لكن Ich habe Lust, zu arbeiten.

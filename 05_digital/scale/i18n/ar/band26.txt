@@ -3,21 +3,21 @@ T 1 ¦ ما أكبر مشكلة عندك؟
 T 2 ¦ بالعجلة في ألمانيا
 T 3 ¦ أفلام شكّلت حياتنا
 T 4 ¦ في الصيدلية
-T 5 ¦ فاكر أول حب؟
-T 6 ¦ الألمان بيفكّروا في المعاش من دلوقتي؟
+T 5 ¦ أتذكر أول حب؟
+T 6 ¦ الألمان يفكرون في المعاش من الآن؟
 T 7 ¦ دوسلدورف، ماذا تفعلين اليوم؟
 T 8 ¦ مدينة واحدة، ثلاث بلاد؟
 T 9 ¦ تراكيب اسم + فعل
-T 10 ¦ خمس أكلات شارع ألمانية
-T 11 ¦ أهل برلين حاسّين بالوحدة؟
+T 10 ¦ خمس أطعمة شارع ألمانية
+T 11 ¦ أهل برلين يشعرون بالوحدة؟
 T 12 ¦ أهل برلين عفويين؟
-T 13 ¦ ‏7 غلطات بعد 40 سنة ألماني
+T 13 ¦ ‏7 أخطاء بعد 40 سنة ألماني
 T 14 ¦ متى لا نستخدم أداة؟
 T 15 ¦ ‏24 ساعة على الأوتوبان
 T 16 ¦ الإيجارات في برلين 2025
 T 17 ¦ ما الذي يسعد الألمان؟
-T 18 ¦ الألمان بيحبوا العمل؟
-T 19 ¦ كم يمكن أن ترى من ألمانيا في يوم واحد؟
+T 18 ¦ الألمان يحبون العمل؟
+T 19 ¦ كم ربما أن ترى من ألمانيا في يوم واحد؟
 O 1:0 ¦ أتكلم عن المشاكل والهموم.
 O 1:1 ¦ أقول طرق لحل المشاكل.
 O 1:2 ¦ أعطي نصائح.
@@ -28,12 +28,12 @@ O 2:2 ¦ أستخدم 'je …, desto …'.
 O 2:3 ¦ أخرج باستنتاج شخصي.
 O 3:0 ¦ أقول عمّ يتكلم الفيلم.
 O 3:1 ¦ أقيّم فيلم.
-O 3:2 ¦ أصف تأثير فيلم عليّا.
+O 3:2 ¦ أصف تأثير فيلم عليّ.
 O 3:3 ¦ أستخدم جمل الصلة في الوصف.
-O 4:0 ¦ أطلب دوا في الصيدلية.
+O 4:0 ¦ أطلب دواءً في الصيدلية.
 O 4:1 ¦ أفهم الجرعة وطريقة الاستخدام.
-O 4:2 ¦ أنفق روشتة.
-O 4:3 ¦ أعرف الفروق عن الصيدليات في بلاد تانية.
+O 4:2 ¦ أنفق وصفة طبية.
+O 4:3 ¦ أعرف الفروق عن الصيدليات في بلاد أخرى.
 O 5:0 ¦ أحكي عن أول حب.
 O 5:1 ¦ أصف إحساس الحب.
 O 5:2 ¦ أقول ماذا تعلّمت من تجربة.
@@ -44,36 +44,36 @@ O 6:2 ¦ أفهم تعبيرات عن التوفير.
 O 6:3 ¦ أستخدم الـ Konjunktiv II للأمنيات.
 O 7:0 ¦ أقول ماذا فعلت اليوم.
 O 7:1 ¦ أتكلم عن خطط اليوم والأسبوع.
-O 7:2 ¦ أرشّح أماكن تتزار.
+O 7:2 ¦ أرشّح أماكن تستحق الزيارة.
 O 7:3 ¦ أفرّق بين damit و um … zu.
 O 8:0 ¦ أتكلم عن الحدود والمناطق الحدودية.
 O 8:1 ¦ أصف تعدّد اللغات في الحياة اليومية.
 O 8:2 ¦ أفهم مصطلحات مثل الجمارك وضريبة القيمة المضافة.
-O 8:3 ¦ أعبّر عن مواقف ماضية مش حقيقية.
+O 8:3 ¦ أعبّر عن مواقف ماضية غير حقيقية.
 O 9:0 ¦ أفهم 13 تركيبة اسم + فعل منتشرة.
-O 9:1 ¦ أعرف بدايل بسيطة.
+O 9:1 ¦ أعرف بدائل بسيطة.
 O 9:2 ¦ أفرّق بين المستوى الرسمي واليومي.
 O 9:3 ¦ أحفظ التعبيرات كجمل كاملة.
 O 10:0 ¦ أصف الأكل وطعمه.
 O 10:1 ¦ أطلب من كشك أكل ومن مخبز.
 O 10:2 ¦ أعرف كلمات أكل إقليمية.
-O 10:3 ¦ أفهم وصف وصفات بسيط بالمجهول.
+O 10:3 ¦ أفهم وصفًا بسيطًا لوصفات الطعام بالمجهول.
 O 11:0 ¦ أصف المشاعر بدقّة.
-O 11:1 ¦ أفرّق بين إنك تبقى لوحدك وإنك تحسّ بالوحدة.
+O 11:1 ¦ أفرّق بين أنك تكون لوحدك وإنك تشعر بالوحدة.
 O 11:2 ¦ أقول طرق ضد الوحدة.
 O 11:3 ¦ أستخدم 'als ob' للمقارنة.
 O 12:0 ¦ أتكلم عن العفوية والتخطيط.
 O 12:1 ¦ أحكي حكاية عفوية.
 O 12:2 ¦ بعمل تجربة ذهنية بالـ Konjunktiv II.
 O 12:3 ¦ أقيّم نفسي على مقياس.
-O 13:0 ¦ أعرف الغلطات المعتادة عند المتقدّمين.
+O 13:0 ¦ أعرف الأخطاء المعتادة عند المتقدّمين.
 O 13:1 ¦ أفرّق بين konnte/könnte و durfte/dürfte.
 O 13:2 ¦ أستخدم الأفعال المنفصلة و 'zu' + مصدر بشكل صحيح.
 O 13:3 ¦ أعرف متى لا توجد أداة.
 O 14:0 ¦ أعرف عشر حالات بدون أداة.
 O 14:1 ¦ أفرّق بين العام والمحدّد.
 O 14:2 ¦ أستخدم تعبيرات ثابتة بدون أداة.
-O 14:3 ¦ أعرف البلاد اللي ليها أداة.
+O 14:3 ¦ أعرف البلاد التي لها أداة.
 O 15:0 ¦ أتكلم عن رحلة بالسيارة.
 O 15:1 ¦ أعرف مميزات الأوتوبان الألماني.
 O 15:2 ¦ أشرح الطريقة بـ 'indem'.
@@ -91,45 +91,45 @@ O 18:1 ¦ أصف دور العمل في حياتي.
 O 18:2 ¦ أتكلم عن مواقف افتراضية.
 O 18:3 ¦ أستخدم المصدرين مع hätte.
 O 19:0 ¦ أصف أماكن سياحية وتاريخها.
-O 19:1 ¦ أطلب أكل معروف.
+O 19:1 ¦ أطلب أكلًا معروفًا.
 O 19:2 ¦ أستخدم المجهول في الماضي للتاريخ.
 O 19:3 ¦ أخطّط لرحلة يوم.
-G 1:g1 ¦ تدّي نصيحة ¦ النصيحة ممكن تبقى جملة مصدر (Hilfe annehmen! = اقبل المساعدة!)، أو أمر، أو sollte + مصدر: Du solltest mit jemandem darüber reden. ¦ ‏sollte من غير Umlaut.
-G 1:g2 ¦ ‏sobald و bevor و nachdem ¦ ‏sobald = أول ما؛ والجملة الرئيسية بتبدأ بالفعل بعد الجملة الفرعية: Sobald ich Zeit habe, rufe ich dich an. ¦ ‏Sobald …, rufe ich (الفعل على طول).
-G 2:g1 ¦ ‏je … desto ¦ ‏je + Komparativ + الفعل في الآخر، desto + Komparativ + الفعل + الفاعل: Je länger ich fuhr, desto müder wurde ich. ¦ ‏desto müder wurde ich (مش ‎*desto ich wurde‎).
-G 2:g2 ¦ حاجات محصلتش: hätte/wäre + Partizip ¦ ‏hätte/wäre + Partizip للحاجات اللي محصلتش؛ و Ich hätte gedacht … = كنت فاكر … ¦ ‏Ich hätte nicht gedacht, dass es so schwer ist.
+G 1:g1 ¦ تعطي نصيحة ¦ النصيحة يمكن أن تكون جملة مصدر (Hilfe annehmen! = اقبل المساعدة!)، أو أمر، أو sollte + مصدر: Du solltest mit jemandem darüber reden. ¦ ‏sollte بدون Umlaut.
+G 1:g2 ¦ ‏sobald و bevor و nachdem ¦ ‏sobald = بمجرد أن؛ والجملة الرئيسية تبدأ بالفعل بعد الجملة الفرعية: Sobald ich Zeit habe, rufe ich dich an. ¦ ‏Sobald …, rufe ich (الفعل مباشرة).
+G 2:g1 ¦ ‏je … desto ¦ ‏je + Komparativ + الفعل في آخر الجملة، desto + Komparativ + الفعل + الفاعل: Je länger ich fuhr, desto müder wurde ich. ¦ ‏desto müder wurde ich (ليس ‎*desto ich wurde‎).
+G 2:g2 ¦ أشياء لم تحدث: hätte/wäre + Partizip ¦ ‏hätte/wäre + Partizip للأشياء التي لم تحدث؛ و Ich hätte gedacht … = كنت أتذكر … ¦ ‏Ich hätte nicht gedacht, dass es so schwer ist.
 G 3:g1 ¦ جمل الصلة ¦ ضمير الصلة = نوع/عدد الاسم، والحالة = دوره في جملة الصلة (den = Akk.، der = Nom.، dem = Dat.): der Film, den ich am liebsten mag. ¦ ‏der Film, der mich geprägt hat (Nom.) / den ich gesehen habe (Akk.).
-G 3:g2 ¦ الكلام عن الأفلام ¦ جُمل مفيدة: Der Film spielt in … (أحداثه في …) / Es geht um … (بيتكلم عن …) / Der Film basiert auf einer wahren Begebenheit (قصة حقيقية) / In der Hauptrolle: … / Der Film hat mir (nicht) gefallen, weil … / Das Ende hat mich (nicht) abgeholt / Der Film hat mich geprägt / beeinflusst / Ich kann ihn immer wieder schauen. ¦ السؤال: Worum geht es? – والإجابة بـ Es geht um + Akk.
-G 4:g1 ¦ طلبات مؤدّبة في المحل والصيدلية ¦ في المحلات والصيدلية الـ Konjunktiv II (bräuchte، hätten، könnten) بيبان أأدب: Ich bräuchte etwas gegen Kopfschmerzen. ¦ ‏bräuchte (من brauchen) أأدب من brauche.
-G 4:g2 ¦ في الصيدلية ¦ الزبون: Haben Sie etwas gegen …? / Ich habe Kopf-/Bauch-/Halsschmerzen. / Ich möchte ein Rezept einlösen (أصرف روشتة). / Muss ich noch etwas beachten? / Wie oft muss ich das nehmen? الصيدلي: Welche Art von Schmerzen haben Sie? / Das ist rezeptpflichtig (محتاج روشتة). / Nehmen Sie dreimal täglich … / Haben Sie Ihre Gesundheitskarte dabei? / Mit Karte oder bar? / Gute Besserung! ¦ ‏gegen + Akk.: etwas gegen Kopfschmerzen / gegen den Husten.
-G 5:g1 ¦ الحكي في الكلام ¦ في الكلام: Perfekt لأغلب الأفعال، بس Präteritum لـ sein و haben والأفعال المساعدة وكتير wissen و denken (war، hatte، wusste، dachte). ¦ ‏Ich dachte, … (أشهر من ‎Ich habe gedacht‎ في الحكي).
+G 3:g2 ¦ الكلام عن الأفلام ¦ جُمل مفيدة: Der Film spielt in … (أحداثه في …) / Es geht um … (يتكلم عن …) / Der Film basiert auf einer wahren Begebenheit (قصة حقيقية) / In der Hauptrolle: … / Der Film hat mir (nicht) gefallen, weil … / Das Ende hat mich (nicht) abgeholt / Der Film hat mich geprägt / beeinflusst / Ich kann ihn immer wieder schauen. ¦ السؤال: Worum geht es? – والإجابة بـ Es geht um + Akk.
+G 4:g1 ¦ طلبات مؤدّبة في المحل والصيدلية ¦ في المحلات والصيدلية الـ Konjunktiv II (bräuchte، hätten، könnten) يبدو أكثر تهذيبًا: Ich bräuchte etwas gegen Kopfschmerzen. ¦ ‏bräuchte (من brauchen) أكثر تهذيبًا من brauche.
+G 4:g2 ¦ في الصيدلية ¦ الزبون: Haben Sie etwas gegen …? / Ich habe Kopf-/Bauch-/Halsschmerzen. / Ich möchte ein Rezept einlösen (أصرف وصفة طبية). / Muss ich noch etwas beachten? / Wie oft muss ich das nehmen? الصيدلي: Welche Art von Schmerzen haben Sie? / Das ist rezeptpflichtig (يحتاج وصفة طبية). / Nehmen Sie dreimal täglich … / Haben Sie Ihre Gesundheitskarte dabei? / Mit Karte oder bar? / Gute Besserung! ¦ ‏gegen + Akk.: etwas gegen Kopfschmerzen / gegen den Husten.
+G 5:g1 ¦ الحكي في الكلام ¦ في الكلام: Perfekt لأغلب الأفعال، لكن Präteritum لـ sein و haben والأفعال المساعدة وكثيرة wissen و denken (war، hatte، wusste، dachte). ¦ ‏Ich dachte, … (أشهر من ‎Ich habe gedacht‎ في الحكي).
 G 5:g2 ¦ مشاعر افتراضية ¦ الـ Konjunktiv II للمشاعر الافتراضية: würde + مصدر، wäre، hätte. ¦ ‏Heute würde ich das anders machen.
 G 6:g1 ¦ أمنيات للمستقبل ¦ أمنيات المستقبل: wenn + hätte/wäre …، würde + مصدر. ¦ ‏Wenn ich genug Geld hätte, würde ich am Meer leben.
-G 6:g2 ¦ ‏Futur I مع فعل مساعد ¦ ‏Futur I للتوقّعات؛ ومع الأفعال المساعدة: werden + مصدر + مصدر الفعل المساعد (arbeiten müssen): Ich werde wohl bis 67 arbeiten müssen. ¦ مصدرين في الآخر: arbeiten müssen.
+G 6:g2 ¦ ‏Futur I مع فعل مساعد ¦ ‏Futur I للتوقّعات؛ ومع الأفعال المساعدة: werden + مصدر + مصدر الفعل المساعد (arbeiten müssen): Ich werde wohl bis 67 arbeiten müssen. ¦ مصدران في آخر الجملة: arbeiten müssen.
 G 7:g1 ¦ ‏Perfekt و war + مصدر ¦ ‏Perfekt بـ haben أو sein (حركة: gefahren، gegangen)؛ و war + مصدر للأنشطة (schwimmen، einkaufen). ¦ ‏Ich war heute schon einkaufen.
-G 7:g2 ¦ ‏damit ولا um … zu؟ ¦ ‏damit (فاعل مختلف أو نفسه، الفعل في الآخر) و um … zu (نفس الفاعل بس). ¦ ‏Ich zeige dir die Altstadt, damit du sie kennenlernst.
-G 8:g1 ¦ شرط ماضي مش حقيقي بفعل مساعد ¦ شرط ماضي مش حقيقي بفعل مساعد: … hätten … machen müssen (مصدرين). ¦ ‏Wir hätten an der Grenze anhalten müssen.
-G 8:g2 ¦ مجهول bekommen/kriegen ¦ المجهول بـ werden (عملية)؛ و 'kriegen/bekommen + Partizip' العامي هو مجهول Dativ: Man kriegt das Geld erstattet (بيرجّعولك الفلوس). ¦ ‏Ich bekomme die Mehrwertsteuer zurückerstattet.
-G 9:g1 ¦ تركيبات اسم + فعل (Funktionsverbgefüge) ¦ في التركيبة دي الفعل بيفقد معناه، والاسم هو اللي شايل المعنى. كتير منها ليه فعل بسيط بديل وبيبان رسمي أكتر: eine Entscheidung treffen = entscheiden، in Anspruch nehmen = nutzen، zum Ausdruck bringen = ausdrücken، in der Lage sein = können، zur Verfügung stehen = es gibt. وفيه تانيين منتشرين جدًا في الكلام اليومي: Bescheid geben/sagen، sich Mühe geben، sich Sorgen machen، Rücksicht nehmen، in Frage kommen، in Erfüllung gehen. احفظهم كجملة كاملة – ومتترجمش كلمة بكلمة (مش ‎*eine Entscheidung machen‎). ¦ النفي غالبًا بـ kein مع الاسم (keine Rücksicht nehmen) أو nicht قبل حرف الجر (nicht in Frage kommen).
-G 9:g2 ¦ رسمي ولا يومي؟ ¦ تراكيب الاسم + الفعل الرسمية قصاد الأفعال اليومية البسيطة: eine Entscheidung treffen ↔ entscheiden، zur Verfügung stehen ↔ es gibt. ¦ في الإيميلات الرسمية التراكيب دي بتبان احترافية؛ في الكلام الأفعال البسيطة أطبع.
+G 7:g2 ¦ ‏damit أم um … zu؟ ¦ ‏damit (فاعل مختلف أو نفسه، الفعل في آخر الجملة) و um … zu (نفس الفاعل فقط). ¦ ‏Ich zeige dir die Altstadt, damit du sie kennenlernst.
+G 8:g1 ¦ شرط ماضي غير حقيقي بفعل مساعد ¦ شرط ماضي غير حقيقي بفعل مساعد: … hätten … machen müssen (مصدرين). ¦ ‏Wir hätten an der Grenze anhalten müssen.
+G 8:g2 ¦ مجهول bekommen/kriegen ¦ المجهول بـ werden (عملية)؛ و 'kriegen/bekommen + Partizip' العامي هو مجهول Dativ: Man kriegt das Geld erstattet (يعيدون لك المال). ¦ ‏Ich bekomme die Mehrwertsteuer zurückerstattet.
+G 9:g1 ¦ تركيبات اسم + فعل (Funktionsverbgefüge) ¦ في هذه التركيبة الفعل يفقد معناه، والاسم هو الذي يحمل المعنى. كثير منها له فعل بسيط بديل ويبدو أكثر رسمية: eine Entscheidung treffen = entscheiden، in Anspruch nehmen = nutzen، zum Ausdruck bringen = ausdrücken، in der Lage sein = können، zur Verfügung stehen = es gibt. وهناك تعبيرات أخرى منتشرة جدًا في الكلام اليومي: Bescheid geben/sagen، sich Mühe geben، sich Sorgen machen، Rücksicht nehmen، in Frage kommen، in Erfüllung gehen. احفظها كجملة كاملة – ولا تترجم كلمة بكلمة (ليس ‎*eine Entscheidung machen‎). ¦ النفي غالبًا بـ kein مع الاسم (keine Rücksicht nehmen) أو nicht قبل حرف الجر (nicht in Frage kommen).
+G 9:g2 ¦ رسمي أم يومي؟ ¦ تراكيب الاسم + الفعل الرسمية مقابل الأفعال اليومية البسيطة: eine Entscheidung treffen ↔ entscheiden، zur Verfügung stehen ↔ es gibt. ¦ في الإيميلات الرسمية هذه التراكيب تبدو احترافية؛ في الكلام الأفعال البسيطة طبيعي أكثر.
 G 10:g1 ¦ المجهول في الأكل ¦ المجهول للعملية لوصف الوصفات وتقاليد الأكل: wird geknetet، wird gegessen. ¦ ‏Der Teig wird geknetet.
-G 10:g2 ¦ كلمات الأكل بتختلف من منطقة لمنطقة ¦ كلمات الأكل بتختلف حسب المنطقة والبلد: في برلين Pfannkuchen = في باقي ألمانيا Berliner = في النمسا وبافاريا Krapfen (دونت بالمربى). ‏Brezel في الشمال، Breze في بافاريا والنمسا. ‏Brötchen (الشمال) = Semmel (بافاريا/النمسا) = Schrippe (برلين) = Weckle (شفابن). النمسا: Powidl = Pflaumenmus (مربى برقوق)، Kasnocken ≈ Käsespätzle. لو عارف الفروق دي هتطلب صح في كل حتة. ¦ في مناطق تانية Pfannkuchen معناها «بان كيك» – فاطلب بحرص!
+G 10:g2 ¦ كلمات الأكل تختلف من منطقة لمنطقة ¦ كلمات الأكل تختلف حسب المنطقة والبلد: في برلين Pfannkuchen = في باقي ألمانيا Berliner = في النمسا وبافاريا Krapfen (دونت بالمربى). ‏Brezel في الشمال، Breze في بافاريا والنمسا. ‏Brötchen (الشمال) = Semmel (بافاريا/النمسا) = Schrippe (برلين) = Weckle (شفابن). النمسا: Powidl = Pflaumenmus (مربى برقوق)، Kasnocken ≈ Käsespätzle. إذا أعرف هذه الفروق ستطلب صحيح في كل مكان. ¦ في مناطق أخرى Pfannkuchen معناها «بان كعك» – فاطلب بحرص!
 G 11:g1 ¦ أسماء من صفات ومصادر ¦ الصفات ← أسماء بـ ‎-keit/-heit‎ (die Einsamkeit)؛ وجمل المصدر كأسماء محايدة (das Alleinsein). ¦ ‏allein sein ← das Alleinsein (حرف كبير وكلمة واحدة).
-G 11:g2 ¦ ‏Es fühlt sich an, als ob … ¦ وصف المشاعر: Es fühlt sich an, als ob … (الفعل في الآخر) / als wäre … (الفعل تاني). ¦ ‏Es fühlt sich an, als wäre ich unsichtbar.
+G 11:g2 ¦ ‏Es fühlt sich an, als ob … ¦ وصف المشاعر: Es fühlt sich an, als ob … (الفعل في آخر الجملة) / als wäre … (الفعل ثانيًا). ¦ ‏Es fühlt sich an, als wäre ich unsichtbar.
 G 12:g1 ¦ تجربة ذهنية ¦ تجربة ذهنية: Stell dir vor … – Was würdest du machen? – Ich würde … ¦ ‏Stell dir vor, du hättest morgen frei.
-G 12:g2 ¦ ‏ohne + اسم + hätte/wäre ¦ ‏ohne + اسم + hätte/wäre … + Partizip: لولا X مكنتش … : Ohne diesen Zufall hätte ich sie nie kennengelernt. ¦ الفعل بعد جزء ohne على طول: Ohne dich wäre ich …
-G 13:g1 ¦ ‏konnte ولا könnte؟ ¦ الـ Präteritum (من غير Umlaut): konnte، durfte، musste. والـ Konjunktiv II (بـ Umlaut): könnte، dürfte، müsste. ¦ ‏Ich konnte = قدرت (ماضي)؛ Ich könnte = ممكن أقدر (افتراضي).
-G 13:g2 ¦ إمتى منستخدمش أداة ¦ الألماني عادةً محتاج أداة، بس فيه استثناءات معروفة – أغلبها لما بنتكلم بشكل عام مش عن حاجة معيّنة: 1) الأسماء الأولى (Ich gehe mit Erik essen)؛ 2) أسماء الشركات (Audi hat …؛ لكن zum Aldi منتشرة)؛ 3) أغلب البلاد والمدن والقارات (nach Polen – لكن: in die Türkei، in die Schweiz، in die USA، in den Iran)؛ 4) الجمع غير المحدد (Das sind Gläser)؛ 5) الجنسية بعد sein (Ich bin Pole)؛ 6) المعاني والمشاعر (Ich habe Angst / Geduld)؛ 7) المهن بعد sein/werden (Ich bin Pilot)؛ 8) الحاجات اللي ما بتتعدّش (Ich trinke Wasser)؛ 9) المناسبات (Ich habe Geburtstag، Ich feiere Weihnachten)؛ 10) تعبيرات ثابتة (mit Karte zahlen، Auto fahren، Pause/Feierabend/Urlaub machen، Gitarre spielen، Hunger haben، Musik hören، Schlange stehen). ولو تقصد حاجة معيّنة استخدم الأداة: der Pole, den ich kennengelernt habe. ¦ لو زوّدت صفة، الأداة غالبًا بترجع: Ich bin Lehrer – Ich bin ein guter Lehrer.
-G 13:g3 ¦ مفيش zu بعد الأفعال المساعدة ¦ بعد الأفعال المساعدة (können، müssen، sollen …) أبدًا 'zu'. ¦ ‏Ich muss arbeiten (مش ‎*Ich muss zu arbeiten‎).
-G 14:g1 ¦ إمتى منستخدمش أداة ¦ الألماني عادةً محتاج أداة، بس فيه استثناءات معروفة – أغلبها لما بنتكلم بشكل عام مش عن حاجة معيّنة: 1) الأسماء الأولى (Ich gehe mit Erik essen)؛ 2) أسماء الشركات (Audi hat …؛ لكن zum Aldi منتشرة)؛ 3) أغلب البلاد والمدن والقارات (nach Polen – لكن: in die Türkei، in die Schweiz، in die USA، in den Iran)؛ 4) الجمع غير المحدد (Das sind Gläser)؛ 5) الجنسية بعد sein (Ich bin Pole)؛ 6) المعاني والمشاعر (Ich habe Angst / Geduld)؛ 7) المهن بعد sein/werden (Ich bin Pilot)؛ 8) الحاجات اللي ما بتتعدّش (Ich trinke Wasser)؛ 9) المناسبات (Ich habe Geburtstag، Ich feiere Weihnachten)؛ 10) تعبيرات ثابتة (mit Karte zahlen، Auto fahren، Pause/Feierabend/Urlaub machen، Gitarre spielen، Hunger haben، Musik hören، Schlange stehen). ولو تقصد حاجة معيّنة استخدم الأداة: der Pole, den ich kennengelernt habe. ¦ لو زوّدت صفة، الأداة غالبًا بترجع: Ich bin Lehrer – Ich bin ein guter Lehrer.
-G 14:g2 ¦ احفظ الاسم دايمًا بأداته ¦ في الألماني فيه 3 أنواع: der (مذكر)، die (مؤنث)، das (محايد). الاسم نفسه نادرًا ما بيتغيّر مع الحالة – الأداة هي اللي بتتغيّر: der Baum (Nom.) ← an dem / am Baum (Dat.) ← den Baum (Akk.) ← des Baumes (Gen.). نصايح: احفظ كل اسم كوحدة مع أداته وجمعه (der Baum, die Bäume)؛ استخدم ألوان (أزرق = der، أحمر = die، أخضر = das)؛ واحفظ النهايات اللي بتقولك النوع: ‎-ung, -heit, -keit, -schaft‎ ← die؛ ‎-chen, -lein‎ ← das؛ ‎-er‎ (للأشخاص)، ‎-ling‎ ← der. اتعلّم الأسماء دايمًا بأداتها – وبعدين اتعلّم إمتى تشيلها. ¦ الأداة هي اللي شايلة الحالة. من غيرها ممكن يفهموك – بس كل جملة هيبقى فيها غلطة.
-G 15:g1 ¦ ‏indem = عن طريق ¦ ‏indem = عن طريق إنك: بتشرح الحاجة بتتعمل إزاي؛ والفعل في الآخر: Man spart Zeit, indem man früh losfährt. ¦ ‏Wie? – Indem … (الإجابة على 'إزاي؟').
+G 12:g2 ¦ ‏ohne + اسم + hätte/wäre ¦ ‏ohne + اسم + hätte/wäre … + Partizip: لولا X لم تكن … : Ohne diesen Zufall hätte ich sie nie kennengelernt. ¦ الفعل بعد جزء ohne مباشرة: Ohne dich wäre ich …
+G 13:g1 ¦ ‏konnte أم könnte؟ ¦ الـ Präteritum (بدون Umlaut): konnte، durfte، musste. والـ Konjunktiv II (بـ Umlaut): könnte، dürfte، müsste. ¦ ‏Ich konnte = استطعت (ماضٍ)؛ Ich könnte = يمكنني (افتراضي).
+G 13:g2 ¦ متى لا نستخدم أداة ¦ تحتاج الألمانية عادةً إلى أداة، لكن هناك استثناءات معروفة – أغلبها عندما نتكلم بشكل عام وليس عن شيء معيّن: 1) الأسماء الأولى (Ich gehe mit Erik essen)؛ 2) أسماء الشركات (Audi hat …؛ لكن zum Aldi منتشرة)؛ 3) أغلب البلاد والمدن والقارات (nach Polen – لكن: in die Türkei، in die Schweiz، in die USA، in den Iran)؛ 4) الجمع غير المحدد (Das sind Gläser)؛ 5) الجنسية بعد sein (Ich bin Pole)؛ 6) المعاني والمشاعر (Ich habe Angst / Geduld)؛ 7) المهن بعد sein/werden (Ich bin Pilot)؛ 8) الأشياء التي لا تُعدّ (Ich trinke Wasser)؛ 9) المناسبات (Ich habe Geburtstag، Ich feiere Weihnachten)؛ 10) تعبيرات ثابتة (mit Karte zahlen، Auto fahren، Pause/Feierabend/Urlaub machen، Gitarre spielen، Hunger haben، Musik hören، Schlange stehen). وإذا كنت تقصد شيئًا معيّنًا فاستخدم الأداة: der Pole, den ich kennengelernt habe. ¦ إذا أضفت صفة، الأداة غالبًا تعود: Ich bin Lehrer – Ich bin ein guter Lehrer.
+G 13:g3 ¦ لا يوجد zu بعد الأفعال المساعدة ¦ بعد الأفعال المساعدة (können، müssen، sollen …) أبدًا 'zu'. ¦ ‏Ich muss arbeiten (ليس ‎*Ich muss zu arbeiten‎).
+G 14:g1 ¦ متى لا نستخدم أداة ¦ تحتاج الألمانية عادةً إلى أداة، لكن هناك استثناءات معروفة – أغلبها عندما نتكلم بشكل عام وليس عن شيء معيّن: 1) الأسماء الأولى (Ich gehe mit Erik essen)؛ 2) أسماء الشركات (Audi hat …؛ لكن zum Aldi منتشرة)؛ 3) أغلب البلاد والمدن والقارات (nach Polen – لكن: in die Türkei، in die Schweiz، in die USA، in den Iran)؛ 4) الجمع غير المحدد (Das sind Gläser)؛ 5) الجنسية بعد sein (Ich bin Pole)؛ 6) المعاني والمشاعر (Ich habe Angst / Geduld)؛ 7) المهن بعد sein/werden (Ich bin Pilot)؛ 8) الأشياء التي لا تُعدّ (Ich trinke Wasser)؛ 9) المناسبات (Ich habe Geburtstag، Ich feiere Weihnachten)؛ 10) تعبيرات ثابتة (mit Karte zahlen، Auto fahren، Pause/Feierabend/Urlaub machen، Gitarre spielen، Hunger haben، Musik hören، Schlange stehen). وإذا كنت تقصد شيئًا معيّنًا فاستخدم الأداة: der Pole, den ich kennengelernt habe. ¦ إذا أضفت صفة، الأداة غالبًا تعود: Ich bin Lehrer – Ich bin ein guter Lehrer.
+G 14:g2 ¦ احفظ الاسم دائمًا بأداته ¦ في الألمانية 3 أنواع: der (مذكر)، die (مؤنث)، das (محايد). الاسم نفسه نادرًا ما يتغيّر مع الحالة – الأداة هي التي تتغيّر: der Baum (Nom.) ← an dem / am Baum (Dat.) ← den Baum (Akk.) ← des Baumes (Gen.). نصائح: احفظ كل اسم كوحدة مع أداته وجمعه (der Baum, die Bäume)؛ استخدم ألوان (أزرق = der، أحمر = die، أخضر = das)؛ واحفظ النهايات التي تقول لك النوع: ‎-ung, -heit, -keit, -schaft‎ ← die؛ ‎-chen, -lein‎ ← das؛ ‎-er‎ (للأشخاص)، ‎-ling‎ ← der. تعلّم الأسماء دائمًا بأداتها – وبعد ذلك تعلّم متى تحذفها. ¦ الأداة هي التي تحمل الحالة. بدونها يمكن أن يفهموك – لكن سيكون في كل جملة خطأ.
+G 15:g1 ¦ ‏indem = عن طريق ¦ ‏indem = عن طريق أنك: تشرح كيف يُفعل الشيء؛ والفعل في آخر الجملة: Man spart Zeit, indem man früh losfährt. ¦ ‏Wie? – Indem … (الإجابة على 'كيف؟').
 G 15:g2 ¦ شرط افتراضي ¦ شرط افتراضي: wenn + wäre/hätte/würde …، (dann) + wäre/würde … ¦ ‏Wenn es ein Tempolimit gäbe, wäre es sicherer.
-G 16:g1 ¦ الكلام عن الإيجار والشقة ¦ جُمل مفيدة: Wie hoch ist deine Miete? – Ich zahle 560 Euro warm/kalt (warm = بالتدفئة والمصاريف، kalt = من غيرها). – Die Wohnung hat 50 Quadratmeter / drei Zimmer. – Die Nebenkosten betragen … – Die Miete ist ein Drittel / die Hälfte meines Gehalts. الكسور: die Hälfte (½)، ein Drittel (⅓)، zwei Drittel (⅔)، ein Viertel (¼). الإيجار: Ich zahle … warm/kalt für … Quadratmeter / … Zimmer، و in + اسم الحي. ¦ خلي بالك: im Wedding (حي بأداة) لكن in Spandau.
+G 16:g1 ¦ الكلام عن الإيجار والشقة ¦ جُمل مفيدة: Wie hoch ist deine Miete? – Ich zahle 560 Euro warm/kalt (warm = بالتدفئة والمصاريف، kalt = بدونها). – Die Wohnung hat 50 Quadratmeter / drei Zimmer. – Die Nebenkosten betragen … – Die Miete ist ein Drittel / die Hälfte meines Gehalts. الكسور: die Hälfte (½)، ein Drittel (⅓)، zwei Drittel (⅔)، ein Viertel (¼). الإيجار: Ich zahle … warm/kalt für … Quadratmeter / … Zimmer، و in + اسم الحي. ¦ انتبه: im Wedding (حي بأداة) لكن in Spandau.
 G 16:g2 ¦ أمنيات السكن ¦ أمنيات السكن: hätte gern / bräuchte / würde gern + مصدر. ¦ ‏Ich hätte gern einen Balkon.
-G 17:g1 ¦ ‏Wie entspannst du dich? – Indem … ¦ ‏Wie entspannst du dich? – Indem ich … (الفعل في الآخر). ¦ ‏Indem ich spazieren gehe.
-G 17:g2 ¦ المصدر كاسم ¦ المصادر كأسماء محايدة: das Lesen، das Nichtstun؛ و beim + مصدر = وإنت بتعمل. ¦ ‏beim Lesen entspanne ich mich.
-G 18:g1 ¦ الماضي المش حقيقي بفعل مساعد ¦ فعل مساعد في الماضي المش حقيقي: hätte + مصدر + مصدر الفعل المساعد (مصدرين). وفي الجملة الفرعية 'hätte' بتيجي قبل المصدرين: …, wenn ich nicht hätte arbeiten müssen. ¦ ‏…, wenn ich nicht hätte arbeiten müssen (مش ‎*arbeiten müssen hätte‎).
-G 18:g2 ¦ الحاضر المش حقيقي ¦ الحاضر المش حقيقي: wenn + müsste/hätte/wäre، … würde/könnte + مصدر. ¦ ‏Wenn ich nicht arbeiten müsste, würde ich reisen.
-G 19:g1 ¦ مجهول الـ Präteritum للتاريخ ¦ مجهول الـ Präteritum (wurde + Partizip) للحقايق التاريخية في جولات المدن: Der Dom wurde im 13. Jahrhundert begonnen. ¦ ‏wurde gebaut (ماضي) – wird gebaut (دلوقتي).
-G 19:g2 ¦ الحاضر المش حقيقي ¦ ‏Wenn wir mehr Zeit hätten, würden wir … ¦ ‏hätten (جمع) مع wir.
+G 17:g1 ¦ ‏Wie entspannst du dich? – Indem … ¦ ‏Wie entspannst du dich? – Indem ich … (الفعل في آخر الجملة). ¦ ‏Indem ich spazieren gehe.
+G 17:g2 ¦ المصدر كاسم ¦ المصادر كأسماء محايدة: das Lesen، das Nichtstun؛ و beim + مصدر = أثناء الفعل. ¦ ‏beim Lesen entspanne ich mich.
+G 18:g1 ¦ الماضي غير الحقيقي بفعل مساعد ¦ فعل مساعد في الماضي غير الحقيقي: hätte + مصدر + مصدر الفعل المساعد (مصدرين). وفي الجملة الفرعية 'hätte' تأتي قبل المصدرين: …, wenn ich nicht hätte arbeiten müssen. ¦ ‏…, wenn ich nicht hätte arbeiten müssen (ليس ‎*arbeiten müssen hätte‎).
+G 18:g2 ¦ الحاضر غير الحقيقي ¦ الحاضر غير الحقيقي: wenn + müsste/hätte/wäre، … würde/könnte + مصدر. ¦ ‏Wenn ich nicht arbeiten müsste, würde ich reisen.
+G 19:g1 ¦ مجهول الـ Präteritum للتاريخ ¦ مجهول الـ Präteritum (wurde + Partizip) للحقائق التاريخية في جولات المدن: Der Dom wurde im 13. Jahrhundert begonnen. ¦ ‏wurde gebaut (ماضي) – wird gebaut (الآن).
+G 19:g2 ¦ الحاضر غير الحقيقي ¦ ‏Wenn wir mehr Zeit hätten, würden wir … ¦ ‏hätten (جمع) مع wir.
