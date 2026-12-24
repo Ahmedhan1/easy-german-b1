@@ -214,7 +214,7 @@ const emailHtml = (e) => esc(e || "").replace(/([@.])/g, "<wbr>$1").replace(/-/g
     async questions() {
       const Q = await api("questions");
       V.innerHTML = `<h2>الأسئلة</h2><table class="t"><tr><th>التاريخ</th><th>من</th><th>السؤال</th><th>الرد</th></tr>${Q.map((q) => `<tr><td class="small">${dt(q.created)}<br><span class="pill">${esc(q.topic)}</span></td><td><b>${esc(q.name)}</b><br><span class="de">${esc(q.phone)}</span></td><td style="white-space:pre-wrap;max-width:360px">${esc(q.message)}</td>
-        <td><textarea class="f small" rows="3" id="a${q.id}">${esc(q.answer || "")}</textarea><select class="f small" id="s${q.id}">${[["new", "جديد"], ["answered", "اترد عليه"]].map(([v, t]) => `<option value="${v}"${q.status === v ? " selected" : ""}>${t}</option>`).join("")}</select>
+        <td><textarea class="f small" rows="3" id="a${q.id}" aria-label="الرد على السؤال">${esc(q.answer || "")}</textarea><select class="f small" id="s${q.id}">${[["new", "جديد"], ["answered", "اترد عليه"]].map(([v, t]) => `<option value="${v}"${q.status === v ? " selected" : ""}>${t}</option>`).join("")}</select>
         <button class="btn navy sm" data-q="${q.id}">حفظ</button> <button class="btn wa sm" data-wa="${q.id}" data-phone="${esc(q.phone)}">رد على واتساب</button></td></tr>`).join("") || "<tr><td colspan=4 class='muted'>مفيش أسئلة.</td></tr>"}</table>`;
       V.onclick = async (e) => { const t = e.target;
         if (t.dataset.q) { await api("questions", { method: "POST", body: { id: t.dataset.q, answer: $("#a" + t.dataset.q).value, status: $("#s" + t.dataset.q).value } }); t.textContent = "اتحفظ ✓"; }
