@@ -1,0 +1,336 @@
+# Public grammar pages (tools/grammar_pages.py): the direct answer and a table for each topic of content/learn/grammar_*.txt
+# @ id
+# Q the question people ask: Arabic | English
+# A direct answer: Arabic | English
+# T table header cells; "ar~en" gives two languages, no "~" = the same in both
+# - table row
+# P second question: Arabic | answer | English | answer
+
+@ a1-praesens
+Q كيف أصرّف الفعل الألماني في المضارع (Präsens)؟ | How do you conjugate German verbs in the present tense?
+A احذف ‎-en‎ من المصدر وأضف نهاية الشخص: ich ‎-e‎، وdu ‎-st‎، وer/sie/es ‎-t‎، وwir ‎-en‎، وihr ‎-t‎، وsie/Sie ‎-en‎. إذا انتهى الجذر بـ t أو d نضيف e قبل ‎-st‎ و‎-t‎: du arbeitest. | Drop -en from the infinitive and add the personal ending: ich -e, du -st, er/sie/es -t, wir -en, ihr -t, sie/Sie -en. If the stem ends in t or d, add an e before -st and -t: du arbeitest.
+T الشخص~Person | wohnen (يسكن~to live) | arbeiten (يعمل~to work) | heißen (اسمه~to be called)
+- ich | wohne | arbeite | heiße
+- du | wohnst | arbeitest | heißt
+- er / sie / es | wohnt | arbeitet | heißt
+- wir | wohnen | arbeiten | heißen
+- ihr | wohnt | arbeitet | heißt
+- sie / Sie | wohnen | arbeiten | heißen
+P هل يوجد في الألمانية مضارع مستمر؟ | لا. الجملة Ich lerne تعني «أتعلّم» و«أتعلّم الآن» معًا. للتوضيح نضيف gerade: ‏Ich lerne gerade. | Does German have a present continuous? | No. “Ich lerne” means both “I learn” and “I am learning”. Add gerade to stress that it is happening now: Ich lerne gerade.
+
+@ a1-vokalwechsel
+Q ما الأفعال الألمانية التي يتغيّر حرفها مع du وer؟ | Which German verbs change their vowel with du and er?
+A أفعال شائعة مثل fahren وsprechen وlesen يتغيّر حرف العلة فيها مع du وer/sie/es فقط: a تصبح ä، وe تصبح i أو ie. مع بقية الضمائر يبقى الفعل كما هو. | Common verbs such as fahren, sprechen and lesen change their vowel only with du and er/sie/es: a becomes ä, e becomes i or ie. All other persons keep the vowel of the infinitive.
+T التغيير~Change | المصدر~Infinitive | du | er / sie / es | ich
+- a → ä | fahren (يسافر~to go, drive) | fährst | fährt | fahre
+- a → ä | schlafen (ينام~to sleep) | schläfst | schläft | schlafe
+- e → i | sprechen (يتكلّم~to speak) | sprichst | spricht | spreche
+- e → i | essen (يأكل~to eat) | isst | isst | esse
+- e → i | nehmen (يأخذ~to take) | nimmst | nimmt | nehme
+- e → ie | lesen (يقرأ~to read) | liest | liest | lese
+- e → ie | sehen (يرى~to see) | siehst | sieht | sehe
+
+@ a1-sein-haben
+Q كيف أصرّف sein وhaben، ومتى أستخدم كلًّا منهما؟ | How do you conjugate sein and haben, and when do you use each?
+A الفعل sein يعني «يكون» ويُستخدم للاسم والعمر والمهنة والمكان والحالة، وhaben يعني «عنده» ويُستخدم للملكية والجوع والعطش والألم والوقت. الاثنان شاذان ويُحفظان. | sein means “to be” (name, age, job, place, state); haben means “to have” and is also used for hunger, thirst, pain and time. Both are irregular and have to be learned by heart.
+T الشخص~Person | sein | haben
+- ich | bin | habe
+- du | bist | hast
+- er / sie / es | ist | hat
+- wir | sind | haben
+- ihr | seid | habt
+- sie / Sie | sind | haben
+P كيف أقول عمري بالألمانية؟ | بالفعل sein وليس haben: ‏Ich bin 25 Jahre alt. | How do you say your age in German? | With sein, not haben: Ich bin 25 Jahre alt.
+
+@ a1-pronomen
+Q ما الفرق بين ich وmich وmir؟ | What is the difference between ich, mich and mir?
+A الضمير ich هو الفاعل (Nominativ)، وmich هو المفعول المباشر (Akkusativ)، وmir هو Dativ بعد أفعال مثل helfen وgefallen وبعد حروف مثل mit. | ich is the subject (nominative), mich the direct object (accusative) and mir the dative, used after verbs such as helfen and gefallen and after prepositions such as mit.
+T Nominativ | Akkusativ | Dativ
+- ich | mich | mir
+- du | dich | dir
+- er | ihn | ihm
+- sie | sie | ihr
+- es | es | ihm
+- wir | uns | uns
+- ihr | euch | euch
+- sie / Sie | sie / Sie | ihnen / Ihnen
+
+@ a1-satzbau
+Q ما ترتيب الكلمات في الجملة الألمانية؟ | What is the word order in a German sentence?
+A في الجملة الخبرية يأتي الفعل دائمًا في المكان الثاني. إذا بدأت بالزمن أو المكان ينتقل الفاعل إلى ما بعد الفعل: Heute lerne ich Deutsch. في سؤال نعم/لا يأتي الفعل أولًا. | In a statement the verb is always in second position. If you start with a time or place, the subject moves behind the verb: Heute lerne ich Deutsch. In a yes/no question the verb comes first.
+T نوع الجملة~Type | 1 | 2 | 3 | البقية~Rest
+- خبرية~Statement | Ich | lerne | heute | Deutsch.
+- تبدأ بالزمن~Time first | Heute | lerne | ich | Deutsch.
+- سؤال بأداة~W-question | Wo | lernst | du | Deutsch?
+- سؤال نعم/لا~Yes/no question | Lernst | du | heute | Deutsch?
+
+@ a1-artikel
+Q كيف أعرف هل الكلمة der أم die أم das؟ | How do you know if a noun is der, die or das?
+A لا توجد قاعدة تغطي كل الكلمات، لذلك احفظ الكلمة مع أداتها دائمًا. لكن النهايات تساعد كثيرًا: ‎-ung‎ و‎-heit‎ و‎-keit‎ و‎-schaft‎ دائمًا die، و‎-chen‎ و‎-lein‎ دائمًا das، و‎-ling‎ و‎-ismus‎ دائمًا der. | No rule covers every noun, so always learn the word together with its article. Endings help a lot: -ung, -heit, -keit and -schaft are always die, -chen and -lein always das, -ling and -ismus always der.
+T الأداة~Article | نهايات ومجموعات~Endings and groups | أمثلة~Examples
+- der | -ling, -ismus, -or; الأيام والشهور والفصول~-ling, -ismus, -or; days, months, seasons | der Lehrling, der Motor, der Montag, der Sommer
+- die | -ung, -heit, -keit, -schaft, -ion, -tät | die Wohnung, die Freiheit, die Möglichkeit, die Station
+- das | -chen, -lein, -ment; الأفعال المستخدمة كأسماء~-chen, -lein, -ment; verbs used as nouns | das Mädchen, das Dokument, das Essen
+P ما الفرق بين der وein؟ | der/die/das للشيء المعروف (الـ)، وein/eine للشيء غير المعروف أو المذكور أول مرة. | What is the difference between der and ein? | der/die/das is “the” (a known thing), ein/eine is “a” (something new or not specified).
+
+@ a1-plural
+Q كيف أكوّن الجمع في الألمانية؟ | How do you form the plural in German?
+A للجمع خمس صور رئيسية: ‎-e‎ و‎-(e)n‎ و‎-er‎ و‎-s‎ أو دون نهاية، وأحيانًا مع Umlaut. الأداة في الجمع دائمًا die. احفظ الجمع مع الكلمة؛ وأغلب الكلمات المؤنثة تأخذ ‎-(e)n‎. | There are five main plural forms: -e, -(e)n, -er, -s or no ending, sometimes with an umlaut. The plural article is always die. Learn the plural with the word; most feminine nouns take -(e)n.
+T النهاية~Ending | المفرد~Singular | الجمع~Plural | متى غالبًا~Typical for
+- -(e)n | die Frau, die Lampe | die Frauen, die Lampen | أغلب المؤنث~most feminine nouns
+- -e (¨) | der Tisch, der Stuhl | die Tische, die Stühle | كثير من المذكر~many masculine nouns
+- -er (¨) | das Kind, das Buch | die Kinder, die Bücher | محايد قصير~short neuter nouns
+- -s | das Auto, das Handy | die Autos, die Handys | كلمات أجنبية~foreign words
+- – (¨) | der Lehrer, der Apfel | die Lehrer, die Äpfel | ‎-er, -el, -en‎~nouns in -er, -el, -en
+
+@ a1-possessiv
+Q ما الفرق بين mein وdein وsein وihr؟ | What is the difference between mein, dein, sein and ihr?
+A أداة الملكية تتبع المالك: ich ← mein، وdu ← dein، وer ← sein، وsie ← ihr. أما نهايتها فتتبع الشيء المملوك: mein Bruder لكن meine Schwester. | The word follows the owner: ich → mein, du → dein, er → sein, sie → ihr. The ending follows the thing owned: mein Bruder but meine Schwester.
+T المالك~Owner | مذكر / محايد~Masc. / neut. | مؤنث / جمع~Fem. / plural
+- ich | mein Bruder, mein Buch | meine Schwester, meine Eltern
+- du | dein | deine
+- er / es | sein | seine
+- sie | ihr | ihre
+- wir | unser | unsere
+- ihr | euer | eure
+- sie / Sie | ihr / Ihr | ihre / Ihre
+
+@ a1-negation
+Q متى أستخدم nicht ومتى أستخدم kein؟ | When do you use nicht and when kein?
+A استخدم kein لنفي اسم معه ein أو دون أداة: Ich habe kein Auto. واستخدم nicht لنفي الفعل أو الصفة أو اسم معه der/die/das أو mein: Ich komme nicht. | Use kein to negate a noun with ein or without an article: Ich habe kein Auto. Use nicht for verbs, adjectives, and nouns with der/die/das or mein: Ich komme nicht.
+T الجملة المثبتة~Positive | النفي~Negative | السبب~Why
+- Ich habe ein Auto. | Ich habe kein Auto. | ein → kein
+- Ich trinke Kaffee. | Ich trinke keinen Kaffee. | اسم دون أداة~noun without article
+- Ich arbeite heute. | Ich arbeite heute nicht. | نفي الفعل~verb
+- Das ist teuer. | Das ist nicht teuer. | صفة~adjective
+- Das ist mein Buch. | Das ist nicht mein Buch. | اسم مع mein~noun with mein
+
+@ a1-imperativ
+Q كيف أكوّن صيغة الأمر في الألمانية؟ | How do you form the imperative in German?
+A مع du خذ صيغة du واحذف ‎-st‎ والضمير: Komm! ومع ihr استخدم صيغة ihr دون الضمير: Kommt! ومع Sie ضع الفعل أولًا ثم Sie: ‏Kommen Sie! وكلمة bitte تجعل الطلب مؤدبًا. | For du take the du-form without -st and without the pronoun: Komm! For ihr use the ihr-form without the pronoun: Kommt! For Sie put the verb first: Kommen Sie! bitte makes it polite.
+T المصدر~Infinitive | du | ihr | Sie
+- kommen | Komm! | Kommt! | Kommen Sie!
+- lesen | Lies! | Lest! | Lesen Sie!
+- fahren | Fahr! | Fahrt! | Fahren Sie!
+- warten | Warte! | Wartet! | Warten Sie!
+- sein | Sei leise! | Seid leise! | Seien Sie leise!
+
+@ a1-akkusativ
+Q ما هو Akkusativ في الألمانية ومتى أستخدمه؟ | What is the accusative in German and when do you use it?
+A حالة Akkusativ هي حالة المفعول به المباشر بعد أفعال مثل haben وkaufen وsehen، وبعد الحروف für وohne وgegen وum وdurch. التغيير يظهر في المذكر فقط: der ← den، وein ← einen. | The accusative is the case of the direct object after verbs such as haben, kaufen and sehen, and after für, ohne, gegen, um and durch. Only the masculine changes: der → den, ein → einen.
+T الحالة~Case | مذكر~Masculine | مؤنث~Feminine | محايد~Neuter | جمع~Plural
+- Nominativ | der / ein | die / eine | das / ein | die / –
+- Akkusativ | den / einen | die / eine | das / ein | die / –
+- النفي Akkusativ~negative, Akk. | keinen | keine | kein | keine
+P ما الفرق بين Akkusativ وDativ؟ | Akkusativ للشيء الذي يقع عليه الفعل (ماذا؟ مَن؟)، وDativ للشخص المستفيد (لمن؟): Ich gebe dem Kind einen Apfel. | What is the difference between accusative and dative? | The accusative is the thing directly affected (what?), the dative the receiver (to whom?): Ich gebe dem Kind einen Apfel.
+
+@ a1-modalverben
+Q ما هي Modalverben وكيف أستخدمها؟ | What are German modal verbs and how do you use them?
+A الأفعال الستة können وmüssen وdürfen وsollen وwollen وmögen/möchten تأتي في المكان الثاني، والفعل الأساسي يذهب إلى آخر الجملة في المصدر: Ich muss heute arbeiten. | können, müssen, dürfen, sollen, wollen and mögen/möchten stand in second position and send the main verb to the end in the infinitive: Ich muss heute arbeiten.
+T الفعل~Verb | المعنى~Meaning | ich / er | du | wir / sie
+- können | يستطيع~can, to be able to | kann | kannst | können
+- müssen | يجب~must, to have to | muss | musst | müssen
+- dürfen | مسموح له~may, to be allowed to | darf | darfst | dürfen
+- sollen | ينبغي (بطلب من شخص)~should, to be supposed to | soll | sollst | sollen
+- wollen | يريد~to want to | will | willst | wollen
+- möchten | يودّ~would like to | möchte | möchtest | möchten
+P ما الفرق بين muss nicht وdarf nicht؟ | muss nicht = ليس ضروريًا. darf nicht = ممنوع. | What is the difference between muss nicht and darf nicht? | muss nicht = don't have to. darf nicht = must not (forbidden).
+
+@ a1-trennbar
+Q ما هي الأفعال المنفصلة في الألمانية؟ | What are separable verbs in German?
+A هي أفعال لها بادئة مثل auf وan وein ومit، تنفصل في الجملة وتذهب إلى آخرها: aufstehen ← Ich stehe um 7 Uhr auf. مع Modalverb يبقى الفعل متصلًا في النهاية: Ich muss aufstehen. | They have a prefix such as auf-, an-, ein- or mit- that splits off and goes to the end of the sentence: aufstehen → Ich stehe um 7 Uhr auf. With a modal verb it stays together at the end: Ich muss aufstehen.
+T الفعل~Verb | المعنى~Meaning | مثال~Example
+- aufstehen | يستيقظ وينهض~to get up | Ich stehe um 7 Uhr auf.
+- einkaufen | يتسوّق~to shop | Wir kaufen heute ein.
+- anrufen | يتصل بـ~to call | Ich rufe dich morgen an.
+- mitkommen | يأتي مع~to come along | Kommst du mit?
+- verstehen | يفهم (غير منفصل)~to understand (not separable) | Ich verstehe das.
+P ما البادئات التي لا تنفصل أبدًا؟ | be- وge- وer- وver- وzer- وent- وemp- وmiss-. | Which prefixes are never separable? | be-, ge-, er-, ver-, zer-, ent-, emp- and miss-.
+
+@ a1-dativ
+Q ما حروف الجر التي تأخذ Dativ؟ | Which German prepositions take the dative?
+A الحروف aus وbei وmit وnach وseit وvon وzu تأخذ Dativ دائمًا. فتصبح der وdas ← dem، وdie ← der، والجمع ← den مع ‎-n‎ في آخر الاسم. | aus, bei, mit, nach, seit, von and zu always take the dative. der and das become dem, die becomes der, and the plural becomes den with an extra -n on the noun.
+T الحرف~Preposition | المعنى~Meaning | مثال~Example
+- aus | من (الأصل)~from, out of | Ich komme aus der Türkei.
+- bei | عند~at, near | Ich bin beim Arzt.
+- mit | مع، بـ~with, by | Ich fahre mit dem Bus.
+- nach | إلى (مدينة/بلد)، بعد~to (city, country), after | Nach dem Kurs gehe ich nach Hause.
+- seit | منذ~since, for | Ich lerne seit einem Jahr.
+- von | من، لِـ~from, of | Das ist das Auto von meinem Bruder.
+- zu | إلى (شخص/مكان)~to (person, place) | Ich gehe zur Ärztin.
+P ما الاختصارات الشائعة؟ | bei dem = beim، von dem = vom، zu dem = zum، zu der = zur. | Which short forms are common? | bei dem = beim, von dem = vom, zu dem = zum, zu der = zur.
+
+@ a1-zahlen-zeit
+Q كيف أقول الساعة والوقت بالألمانية؟ متى أستخدم um وam وim؟ | How do you tell the time in German, and when do you use um, am and im?
+A نستخدم um للساعة، وam لليوم والتاريخ وأجزاء اليوم، وim للشهر والفصل. وانتبه: halb drei تعني الثانية والنصف وليس الثالثة والنصف. | Use um for clock times, am for days, dates and parts of the day, im for months and seasons. Careful: halb drei is half past two, not half past three.
+T الحرف~Word | يُستخدم مع~Used for | مثال~Example
+- um | الساعة~clock time | um 9 Uhr, um halb drei (2:30)
+- am | اليوم والتاريخ وجزء اليوم~day, date, part of the day | am Montag, am 3. Mai, am Abend
+- im | الشهر والفصل~month, season | im Juli, im Winter
+- in der | الليل~night | in der Nacht
+- von … bis | من … إلى~from … to | von 8 bis 12 Uhr
+
+@ a1-hoeflich
+Q كيف أطلب شيئًا بأدب بالألمانية؟ | How do you ask politely in German?
+A استخدم ich möchte أو ich hätte gern بدل ich will. وللسؤال ابدأ بـ Können Sie أو Könnten Sie مع bitte. | Say ich möchte or ich hätte gern instead of ich will. For requests start with Können Sie or, more politely, Könnten Sie, and add bitte.
+T مباشر~Direct | مؤدب~Polite | الموقف~Situation
+- Ich will einen Kaffee. | Ich hätte gern einen Kaffee, bitte. | في المقهى~in a café
+- Ich will bezahlen. | Ich möchte bitte bezahlen. | الدفع~paying
+- Helfen Sie mir! | Könnten Sie mir bitte helfen? | طلب مساعدة~asking for help
+- Sprechen Sie langsam! | Können Sie bitte langsamer sprechen? | لم أفهم~you did not understand
+
+@ a1-perfekt
+Q كيف أكوّن الماضي Perfekt، ومتى أستخدم haben أو sein؟ | How do you form the German Perfekt, and when do you use haben or sein?
+A التكوين: haben أو sein في المكان الثاني + Partizip II في آخر الجملة. أغلب الأفعال مع haben. نستخدم sein مع الحركة من مكان إلى آخر (gehen, fahren) وتغيّر الحالة (aufstehen) ومع sein وbleiben. | haben or sein in second position + past participle at the end. Most verbs take haben. Use sein for movement from A to B (gehen, fahren), a change of state (aufstehen), and with sein and bleiben.
+T النوع~Type | المصدر~Infinitive | Partizip II | مثال~Example
+- منتظم~regular | lernen | ge-lern-t | Ich habe Deutsch gelernt.
+- شاذ~irregular | sehen | ge-seh-en | Ich habe den Film gesehen.
+- حركة (sein)~movement (sein) | fahren | ge-fahr-en | Ich bin nach Berlin gefahren.
+- منفصل~separable | einkaufen | ein-ge-kauft | Ich habe eingekauft.
+- ‎-ieren‎ دون ge~-ieren, no ge- | telefonieren | telefoniert | Ich habe telefoniert.
+P ما الفرق بين Perfekt وPräteritum؟ | المعنى واحد. Perfekt للكلام والرسائل اليومية، وPräteritum للكتابة والأخبار، ومعه غالبًا war وhatte والـ Modalverben حتى في الكلام. | What is the difference between Perfekt and Präteritum? | The meaning is the same. Perfekt is for speaking and everyday messages, Präteritum for writing and news; war, hatte and modal verbs are used in the Präteritum in speech too.
+
+@ a2-nebensaetze
+Q كيف أستخدم weil وdass وwenn؟ | How do you use weil, dass and wenn?
+A هذه الأدوات تبدأ جملة فرعية، وفيها يذهب الفعل المصرَّف إلى آخر الجملة، وقبلها فاصلة: Ich lerne Deutsch, weil ich in Deutschland arbeiten möchte. | They start a subordinate clause: a comma comes before it and the conjugated verb goes to the very end: Ich lerne Deutsch, weil ich in Deutschland arbeiten möchte.
+T الأداة~Word | المعنى~Meaning | مثال~Example
+- weil | لأنّ~because | Ich bleibe zu Hause, weil ich krank bin.
+- dass | أنّ~that | Ich glaube, dass er heute kommt.
+- wenn | إذا، عندما~if, when | Wenn ich Zeit habe, rufe ich dich an.
+- denn | لأنّ (لا تغيّر الترتيب)~because (normal word order) | Ich bleibe zu Hause, denn ich bin krank.
+P ما الفرق بين weil وdenn؟ | المعنى واحد، لكن بعد weil يأتي الفعل في النهاية، وبعد denn يبقى الترتيب عاديًا. | What is the difference between weil and denn? | Same meaning; after weil the verb goes to the end, after denn the word order stays normal.
+
+@ a2-temporal
+Q ما الفرق بين seit وvor، وبين als وwenn؟ | What is the difference between seit and vor, and between als and wenn?
+A استخدم seit لشيء بدأ في الماضي ومستمر (Ich lerne seit einem Jahr)، وvor لشيء انتهى (vor einem Jahr). واستخدم als لمرة واحدة في الماضي، وwenn لما يتكرر أو للحاضر والمستقبل. | seit is for something that started in the past and still goes on (Ich lerne seit einem Jahr); vor means “ago” (vor einem Jahr). als is for one single event in the past, wenn for repeated events or for the present and future.
+T الكلمة~Word | المعنى~Meaning | مثال~Example
+- seit + Dativ | منذ (مستمر)~since, for (still going on) | Ich wohne seit drei Jahren hier.
+- vor + Dativ | قبل (انتهى)~ago | Ich bin vor drei Jahren gekommen.
+- ab + Dativ | ابتداءً من~from … on | Ab Montag arbeite ich.
+- bis | حتى~until | Der Kurs geht bis Juni.
+- als | عندما (مرة واحدة في الماضي)~when (once in the past) | Als ich ein Kind war, …
+- wenn | كلما، عندما~whenever, when | Immer wenn es regnet, …
+
+@ a2-perfekt
+Q ما Partizip II لأهم الأفعال الشاذة؟ | What are the past participles of the most common irregular German verbs?
+A الأفعال الشاذة تنتهي في Partizip II بـ ‎-en‎ وقد يتغيّر حرفها: finden ← gefunden. وفي الأفعال المنفصلة تأتي ge في الوسط: angerufen. والأفعال التي تبدأ بـ be- وver- وer- لا تأخذ ge: verstanden. | Irregular verbs end in -en in the past participle and may change their vowel: finden → gefunden. Separable verbs put ge in the middle: angerufen. Verbs with be-, ver- or er- take no ge: verstanden.
+T المصدر~Infinitive | المعنى~Meaning | Perfekt
+- schreiben | يكتب~to write | hat geschrieben
+- finden | يجد~to find | hat gefunden
+- nehmen | يأخذ~to take | hat genommen
+- trinken | يشرب~to drink | hat getrunken
+- helfen | يساعد~to help | hat geholfen
+- gehen | يذهب~to go | ist gegangen
+- kommen | يأتي~to come | ist gekommen
+- anrufen | يتصل~to call | hat angerufen
+- verstehen | يفهم~to understand | hat verstanden
+
+@ a2-dativ
+Q ما الأفعال التي تأخذ Dativ في الألمانية؟ | Which German verbs take the dative?
+A أفعال مثل helfen وdanken وgefallen وgehören وschmecken وpassen وantworten تأخذ Dativ فقط. وأفعال مثل geben وzeigen وschicken تأخذ الشخص في Dativ والشيء في Akkusativ. | helfen, danken, gefallen, gehören, schmecken, passen and antworten take only a dative object. geben, zeigen and schicken take the person in the dative and the thing in the accusative.
+T الأداة~Article | مذكر~Masculine | مؤنث~Feminine | محايد~Neuter | جمع~Plural
+- Nominativ | der / ein | die / eine | das / ein | die / –
+- Dativ | dem / einem | der / einer | dem / einem | den / – (+ n)
+- مثال~Example | Ich helfe dem Mann. | Ich danke der Ärztin. | Das gefällt dem Kind. | Ich antworte den Freunden.
+
+@ a2-praeteritum
+Q كيف أقول «كنت» و«كان عندي» بالألمانية؟ | How do you say “I was” and “I had” in German?
+A «كنت» = ich war، و«كان عندي» = ich hatte. مع sein وhaben والـ Modalverben نستخدم Präteritum حتى في الكلام اليومي: ich konnte, ich musste, ich wollte. | “I was” is ich war, “I had” is ich hatte. With sein, haben and modal verbs the Präteritum is normal even in everyday speech: ich konnte, ich musste, ich wollte.
+T الشخص~Person | sein | haben | können | müssen
+- ich | war | hatte | konnte | musste
+- du | warst | hattest | konntest | musstest
+- er / sie / es | war | hatte | konnte | musste
+- wir | waren | hatten | konnten | mussten
+- ihr | wart | hattet | konntet | musstet
+- sie / Sie | waren | hatten | konnten | mussten
+
+@ a2-futur
+Q كيف أعبّر عن المستقبل في الألمانية؟ | How do you express the future in German?
+A غالبًا بالمضارع مع كلمة زمن: Morgen fahre ich nach Köln. وللوعد أو التوقّع نستخدم werden + المصدر في النهاية: Ich werde dir helfen. | Usually with the present tense and a time word: Morgen fahre ich nach Köln. For promises and predictions use werden + infinitive at the end: Ich werde dir helfen.
+T الشخص~Person | werden | مثال~Example
+- ich | werde | Ich werde viel lernen.
+- du | wirst | Du wirst das schaffen.
+- er / sie / es | wird | Es wird morgen regnen.
+- wir | werden | Wir werden umziehen.
+- ihr | werdet | Ihr werdet sehen.
+- sie / Sie | werden | Sie werden bald kommen.
+
+@ a2-wechselpraep
+Q متى تأخذ in وan وauf حالة Akkusativ ومتى Dativ؟ | When do in, an and auf take the accusative and when the dative?
+A اسأل: Wohin? (إلى أين؟ حركة نحو مكان) ← Akkusativ، وWo? (أين؟ مكان ثابت) ← Dativ. الحروف التسعة هي an وauf وhinter وin وneben وüber وunter وvor وzwischen. | Ask Wohin? (where to, movement towards a place) → accusative; Wo? (where, position) → dative. The nine two-way prepositions are an, auf, hinter, in, neben, über, unter, vor and zwischen.
+T الحرف~Preposition | Wohin? + Akkusativ | Wo? + Dativ
+- in | Ich gehe in die Küche. | Ich bin in der Küche.
+- auf | Ich lege das Buch auf den Tisch. | Das Buch liegt auf dem Tisch.
+- an | Ich hänge das Bild an die Wand. | Das Bild hängt an der Wand.
+- unter | Die Katze läuft unter das Bett. | Die Katze schläft unter dem Bett.
+P ما الفرق بين legen وliegen؟ | legen = يضع (حركة، Akkusativ)، وliegen = يوجد مستلقيًا (ثبات، Dativ). ومثلهما stellen/stehen وsetzen/sitzen. | What is the difference between legen and liegen? | legen = to put (movement, accusative), liegen = to lie (position, dative). The same goes for stellen/stehen and setzen/sitzen.
+
+@ a2-praep-richtung
+Q متى أستخدم nach ومتى zu ومتى in للذهاب إلى مكان؟ | When do you use nach, zu or in for going somewhere?
+A استخدم nach للمدن والبلاد دون أداة وnach Hause، وin مع الأداة للبلاد التي لها أداة وللدخول إلى مكان مغلق، وzu للأشخاص والأماكن التي تقصدها. | nach is for cities and countries without an article and for nach Hause; in + article for countries with an article and for going inside a place; zu for people and places you are heading to.
+T المكان~Place | Wohin? | Wo?
+- مدينة، بلد~city, country | nach Berlin, nach Ägypten | in Berlin, in Ägypten
+- بلد بأداة~country with article | in die Schweiz, in die Türkei | in der Schweiz, in der Türkei
+- شخص~person | zum Arzt, zu Maria | beim Arzt, bei Maria
+- مبنى~building | in die Schule, ins Kino | in der Schule, im Kino
+- البيت~home | nach Hause | zu Hause
+
+@ a2-reflexiv
+Q ما هي الأفعال الانعكاسية ومتى أستخدم mich أو mir؟ | What are reflexive verbs, and when do you use mich or mir?
+A هي أفعال يعود فيها الفعل على الفاعل: sich freuen, sich waschen. الضمير غالبًا Akkusativ (Ich wasche mich)، ويصبح Dativ إذا وُجد مفعول آخر (Ich wasche mir die Hände). | In reflexive verbs the action goes back to the subject: sich freuen, sich waschen. The pronoun is usually accusative (Ich wasche mich) and becomes dative when there is another object (Ich wasche mir die Hände).
+T الشخص~Person | Akkusativ | Dativ
+- ich | mich | mir
+- du | dich | dir
+- er / sie / es | sich | sich
+- wir | uns | uns
+- ihr | euch | euch
+- sie / Sie | sich | sich
+
+@ a2-verben-praep
+Q ما الفرق بين worauf وauf wen، وماذا تعني darauf؟ | What is the difference between worauf and auf wen, and what does darauf mean?
+A نسأل عن شيء بـ wo(r) + حرف الجر (Worauf wartest du?)، وعن شخص بحرف الجر + wen/wem (Auf wen wartest du?). وللإجابة عن شيء نقول darauf، وعن شخص auf ihn. | Ask about a thing with wo(r) + preposition (Worauf wartest du?) and about a person with preposition + wen/wem (Auf wen wartest du?). Refer back with darauf for things and auf ihn for people.
+T الفعل~Verb | السؤال عن شيء~Thing | السؤال عن شخص~Person
+- warten auf + Akk. | Worauf? – Darauf. | Auf wen? – Auf ihn.
+- sich freuen über + Akk. | Worüber? – Darüber. | Über wen? – Über sie.
+- denken an + Akk. | Woran? – Daran. | An wen? – An dich.
+- sprechen mit + Dat. | Womit? – Damit. | Mit wem? – Mit ihr.
+
+@ a2-komparation
+Q كيف أقارن في الألمانية (أكبر، الأكبر)؟ | How do you compare things in German (bigger, the biggest)?
+A للمقارنة أضف ‎-er‎ واستخدم als: ‏größer als. وللتفضيل استخدم am + ‎-sten‎ أو der/die/das + ‎-ste‎. وللتساوي: so … wie. | For the comparative add -er and use als: größer als. For the superlative use am + -sten or der/die/das + -ste. For equality use so … wie.
+T الصفة~Adjective | المقارنة~Comparative | التفضيل~Superlative
+- klein (صغير~small) | kleiner | am kleinsten
+- groß (كبير~big) | größer | am größten
+- alt (قديم~old) | älter | am ältesten
+- gut (جيد~good) | besser | am besten
+- viel (كثير~much) | mehr | am meisten
+- gern (بسرور~gladly) | lieber | am liebsten
+P هل أقول als أم wie؟ | als بعد المقارنة (besser als)، وwie بعد so (so gut wie). | als or wie? | als after a comparative (besser als), wie after so (so gut wie).
+
+@ a2-adjektive
+Q ما نهايات الصفات بعد der وdie وdas؟ | What are the adjective endings after der, die and das?
+A بعد أداة التعريف توجد نهايتان فقط: ‎-e‎ و‎-en‎. تكون ‎-e‎ في المفرد Nominativ، وفي Akkusativ المؤنث والمحايد؛ وكل ما عدا ذلك ‎-en‎. | After the definite article there are only two endings, -e and -en. Use -e in the nominative singular and in the accusative feminine and neuter; everything else takes -en.
+T الحالة~Case | مذكر~Masculine | مؤنث~Feminine | محايد~Neuter | جمع~Plural
+- Nominativ | der neue Tisch | die neue Lampe | das neue Bett | die neuen Tische
+- Akkusativ | den neuen Tisch | die neue Lampe | das neue Bett | die neuen Tische
+- Dativ | dem neuen Tisch | der neuen Lampe | dem neuen Bett | den neuen Tischen
+
+@ a2-konjunktiv2
+Q ما هو Konjunktiv II ومتى أستخدم würde وhätte وwäre؟ | What is the Konjunktiv II and when do you use würde, hätte and wäre?
+A نستخدمه للأدب والأمنيات والنصيحة. مع أغلب الأفعال: würde + المصدر. أما sein وhaben والـ Modalverben فلها صيغة خاصة: wäre, hätte, könnte, sollte. | It is used for polite requests, wishes and advice. Most verbs use würde + infinitive; sein, haben and the modal verbs have their own forms: wäre, hätte, könnte, sollte.
+T الشخص~Person | werden | haben | sein | können
+- ich | würde | hätte | wäre | könnte
+- du | würdest | hättest | wärst | könntest
+- er / sie / es | würde | hätte | wäre | könnte
+- wir | würden | hätten | wären | könnten
+- ihr | würdet | hättet | wärt | könntet
+- sie / Sie | würden | hätten | wären | könnten
+
+@ a2-infinitiv-zu
+Q متى أستخدم zu قبل الفعل؟ | When do you put zu before a German infinitive?
+A نستخدم zu + المصدر بعد أفعال مثل versuchen وanfangen وvergessen، وبعد تعبيرات مثل Es ist wichtig وIch habe Lust. ولا نستخدم zu بعد الـ Modalverben ولا بعد gehen وbleiben وlassen. | Use zu + infinitive after verbs such as versuchen, anfangen and vergessen and after phrases like Es ist wichtig and Ich habe Lust. No zu after modal verbs, nor after gehen, bleiben and lassen.
+T الحالة~Case | مثال~Example
+- فعل + zu~verb + zu | Ich versuche, jeden Tag zu lernen.
+- تعبير + zu~phrase + zu | Es ist wichtig, pünktlich zu sein.
+- فعل منفصل: zu في الوسط~separable verb: zu in the middle | Ich habe vergessen, dich anzurufen.
+- Modalverb دون zu~modal verb, no zu | Ich muss jeden Tag lernen.

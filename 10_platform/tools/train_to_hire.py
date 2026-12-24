@@ -152,7 +152,7 @@ def page(lang):
 <style>{CSS}</style>
 <link rel="stylesheet" href="/assets/ds.css">
 </head>
-<body>
+<body data-live-config>
 <section class="th"><div class="wrap"><div class="crumb"><a href="/">dabei Deutsch</a> › {e(t['crumb'])} · <a href="{PRE[other]}/{SLUG}/" hreflang="{other}" lang="{other}">{e(t['other'])}</a></div>
 <span class="eb">{e(t['eyebrow'])}</span><h1>{e(t['h1'])}</h1><p>{e(t['lead'])}</p>
 <div class="cta"><a class="btn gold" href="#apply">{e(t['cta1'])}</a><a class="btn ghost" style="color:#fff;border-color:rgba(255,255,255,.5)" href="#hr">{e(t['cta2'])}</a></div></div></section>

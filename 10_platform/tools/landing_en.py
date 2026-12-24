@@ -100,7 +100,7 @@ EN = {
    "who": ["You plan to move and don't know which level to aim for", "You want to know how much time and effort you need", "You can't decide between Goethe, telc and ÖSD"], "dur": "From zero: A1 about two months, B1 about 6–9 months of regular study",
    "faq": [("What is the minimum German level needed to move to Germany?", "It depends on the reason: family reunion usually A1, Ausbildung and residence B1, nursing B2, and a German-taught university C1. " + EMB),
            ("Is Goethe or telc better?", "Both are recognised in most cases. The differences are in the exam format, dates and price. Choose the one with the nearest dates and practise its format beforehand."),
-           ("How do I find out my level?", "Take our free placement test (about 25 minutes): listening, reading, writing and speaking. A trainer reviews the result and tells you which book to start with.")]},
+           ("How do I find out my level?", "Take our free placement test (55 minutes at most): listening, reading, writing and speaking. A trainer reviews the result and tells you which book to start with.")]},
   "guide/how-long-to-learn-german": {"title": "How Long Does It Take to Learn German? A1 to B1 and B2 in Months | dabei Deutsch",
    "desc": "How long do you need to learn German? The approximate time for each level from A1 to B2 in hours and months, and how to shorten it with regular study and speaking sessions.",
    "h1": "How Long Does It Take to Learn German?", "lead": "The time depends on how many hours you study each week and how regularly. These are approximate figures for a student who studies regularly, with tips to shorten the way.",

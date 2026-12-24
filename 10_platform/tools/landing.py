@@ -93,6 +93,12 @@ def loc(p, lang):
     return q
 
 PRE = {"ar": "", "en": "/en"}
+OPEN = [("grammar", "قواعد اللغة الألمانية: 71 موضوعًا مجانيًا بالصوت", "German grammar: 71 free topics with audio"), ("exam", "امتحانات جوته من A1 إلى C1: الأجزاء ودرجة النجاح", "Goethe exams A1 to C1: parts and pass marks"), ("guide/german-questions", "أسئلة وأجوبة عن تعلّم الألمانية", "Questions and answers about learning German"), ("guide/german-courses-for-arabic-speakers", "مقارنة كورسات الألماني أونلاين للعرب", "Online German courses for Arabic speakers compared")]
+def open_links(p, lang):
+    """the pages of tools/public_pages.py; a course page links to the exam of its own level first"""
+    lv = p["level"] if p["slug"].startswith("courses/") else ""; k = 1 if lang == "ar" else 2
+    L = ([(f"exam/goethe-{lv.lower()}", f"امتحان جوته {lv}: الأجزاء والمدة ودرجة النجاح", f"Goethe {lv} exam: parts, duration and pass mark")] if lv else []) + OPEN
+    return "".join(f'<a href="{PRE[lang]}/{x[0]}/">{html.escape(x[k])}</a>' for x in L)
 
 def body(p, u):
     """optional article body (sections: [(heading, paragraph or [items])]) and official sources (links: [(label, url)])"""
@@ -171,7 +177,7 @@ def page(p0, lang="ar"):
 </div></section>
 {body(p, u)}{kids_books(lang) if p["slug"] == "german-for-kids" else ""}<section style="padding-top:0"><div class="wrap"><div class="card" style="text-align:center;background:linear-gradient(135deg,#FFF4CC,#fff)"><h2 style="font-size:26px">{e(u['how_h'])}</h2><p class="muted" style="max-width:760px;margin:0 auto 16px">{e(u['how'])}</p><a class="btn navy" href="/#tour">{e(u['tour'])}</a> <a class="btn gold" href="/test/">{e(u['start'])}</a></div></div></section>
 <section style="padding-top:0"><div class="wrap grid g2" style="align-items:start"><div><h2 style="font-size:26px">{e(u['faq_h'])}</h2>{''.join(f'<details class="q"><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in p['faq'])}</div>
-<div class="card rel"><h3>{e(u['rel_h'])}</h3>{''.join(f'<a href="{PRE[lang]}/{o["slug"]}/">{e(o["h1"].split("–")[0].strip())}</a>' for o in others)}<a href="/magazin/">{'Free German reading texts: a new topic every day' if lang == "en" else 'نصوص ألماني مجانية للقراءة: موضوع جديد كل يوم'}</a><a href="/test/">{e(u['rel_test'])}</a></div></div></section>
+<div class="card rel"><h3>{e(u['rel_h'])}</h3>{''.join(f'<a href="{PRE[lang]}/{o["slug"]}/">{e(o["h1"].split("–")[0].strip())}</a>' for o in others)}{open_links(p, lang)}<a href="/magazin/">{'Free German reading texts: a new topic every day' if lang == "en" else 'نصوص ألماني مجانية للقراءة: موضوع جديد كل يوم'}</a><a href="/test/">{e(u['rel_test'])}</a></div></div></section>
 <script src="/assets/site.js"></script><script>DD.mount();</script>
 </body>
 </html>

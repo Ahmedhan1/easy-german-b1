@@ -19,6 +19,13 @@ User-agent: Google-Extended
 User-agent: Applebot-Extended
 User-agent: Bingbot
 User-agent: CCBot
+User-agent: Googlebot
+User-agent: Applebot
+User-agent: Amazonbot
+User-agent: DuckAssistBot
+User-agent: Meta-ExternalAgent
+User-agent: MistralAI-User
+User-agent: YouBot
 Allow: /
 Disallow: /admin/
 Disallow: /app/
@@ -29,3 +36,4 @@ Disallow: /trial/
 Sitemap: https://dabeideutsch.com/sitemap.xml
 Sitemap: https://dabeideutsch.com/sitemap-magazin.xml
 # A short description of the site for AI assistants: https://dabeideutsch.com/llms.txt (with current prices: https://dabeideutsch.com/llms-full.txt)
+# The open pages as plain text: https://dabeideutsch.com/bots/grammar-en.md, grammar-ar.md, guides-en.md, guides-ar.md

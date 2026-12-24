@@ -36,8 +36,8 @@ window.DD = (() => {
     return [L(c.wa_ask), "", `${lab[0]}: ${String(page).replace(/\s+/g, " ").trim().slice(0, 90)}`, location.origin + location.pathname, lv ? `${lab[1]}: ${lv}` : ""].filter((x, i) => x || i === 1).join("\n").trim();
   };
   const icon = (n, cls = "ic") => `<svg class="${cls}" aria-hidden="true"><use href="/assets/icons.svg#i-${n}"/></svg>`;
-  // One aggregate visit per tab and UTC day. No persistent visitor ID.
-  try {
+  // One aggregate visit per tab and UTC day. No persistent visitor ID. Search engines are not visitors (and cost no request).
+  if (!I18N.crawler) try {
     const day = new Date().toISOString().slice(0,10);
     if (!location.pathname.startsWith("/admin/") && sessionStorage.getItem("dd_visit_day") !== day) {
       sessionStorage.setItem("dd_visit_day",day);
@@ -50,8 +50,13 @@ window.DD = (() => {
   async function config() {
     if (CFG) return CFG;
     try { const s = JSON.parse(sessionStorage.getItem("dd_cfg_s") || "null"); if (s && Date.now() - s.at < 600e3 && s.cfg && s.cfg.ok !== false) return (CFG = s.cfg); } catch {}
+    // Pages written as static text (grammar, exams, guides, courses) show no prices, only the phone numbers and the offer bar:
+    // a copy up to 6 hours old is enough there, and a search engine needs no request at all (its numbers are in the page data).
+    const still = I18N.forced && !document.querySelector("[data-live-config]");
+    if (still && I18N.crawler) return (CFG = { phones: { sales: [{ number: "01011876425", whatsapp: true }], support: [{ number: "01228275295", whatsapp: true }] } });
+    if (still) try { const s = JSON.parse(localStorage.getItem("dd_cfg_l") || "null"); if (s && Date.now() - s.at < 216e5 && s.cfg && s.cfg.phones) return (CFG = s.cfg); } catch {}
     try { CFG = await fetch("/api/config").then((r) => r.json()); try { sessionStorage.setItem("dd_cfg_s", JSON.stringify({ at: Date.now(), cfg: CFG })); } catch {} } catch { CFG = cached() || {}; }
-    try { localStorage.setItem("dd_cfg", JSON.stringify({ flash: CFG.flash || null })); } catch {}
+    try { localStorage.setItem("dd_cfg", JSON.stringify({ flash: CFG.flash || null })); if (CFG.phones) localStorage.setItem("dd_cfg_l", JSON.stringify({ at: Date.now(), cfg: { phones: CFG.phones, wa_ask: CFG.wa_ask, flash: CFG.flash, links: CFG.links } })); } catch {}
     return CFG;
   }
   const cached = () => { try { return JSON.parse(localStorage.getItem("dd_cfg") || "null"); } catch { return null; } };
@@ -78,6 +83,7 @@ window.DD = (() => {
     const ph = (list) => (list || []).map((p) => `<a class="de" href="${p.whatsapp ? wa(p.number, askText(c)) : "tel:" + esc(p.number)}" target="_blank" rel="noopener">${esc(p.number)}</a>`).join("");
     return `<footer><div class="wrap"><div class="cols"><div><img src="/assets/logo-dark.svg" alt="dabei Deutsch"><p>${t("footer_tag")}</p></div>
       <div><p class="fh">${t("f_platform")}</p><a href="/#features">${t("nav_features")}</a><a href="/#packages">${t("nav_packages")}</a><a href="/test/">${t("nav_test")}</a><a href="/aussprache/">${t("nav_phon")}</a><a href="/shop/">${t("nav_shop")}</a><a href="/#levels">${t("nav_levels")}</a><a href="/courses/a1/">Deutsch A1</a><a href="/courses/a2/">Deutsch A2</a><a href="/courses/b1/">Deutsch B1</a><a href="/courses/b2/">Deutsch B2</a><a href="/courses/c1/">Deutsch C1</a><a href="/german-for-kids/">Deutsch für Kinder</a><a href="/goethe-telc/">Goethe · telc · ÖSD</a><a href="/german-for-work/">Ziel Deutschland</a><a href="/train-to-hire/">Train to Hire · Call Center</a></div>
+      <div><p class="fh">${t("f_learn")}</p><a href="/grammar/">${t("f_gram")}</a><a href="/exam/">${t("f_exam")}</a><a href="/magazin/">${t("f_mag")}</a><a href="/guide/german-questions/">${t("f_qa")}</a><a href="/guide/german-courses-for-arabic-speakers/">${t("f_cmp")}</a><a href="/german-online-egypt/">${lang === "ar" ? "ألماني أونلاين في مصر" : lang === "de" ? "Online in Ägypten" : "Online in Egypt"}</a><a href="/german-online-gulf/">${t("f_gulf")}</a><a href="/about/">${t("f_about")}</a></div>
       <div><p class="fh">${t("g_sales")}</p>${ph(c.phones?.sales)}<p class="fh" style="margin-top:14px">${t("g_trainer")}</p>${ph(c.phones?.trainer)}</div>
       <div><p class="fh">${t("g_support")}</p>${ph(c.phones?.support)}<p class="fh" style="margin-top:14px">${t("f_help")}</p><a href="/contact">${t("nav_contact")}</a><a href="/privacy">${({ ar: "الخصوصية", en: "Privacy", de: "Datenschutz" })[(document.documentElement.lang || "ar").slice(0, 2)] || "Privacy"}</a>${soc(c)}</div></div>
       <div class="bottom"><span>© ${new Date().getFullYear()} dabei Deutsch · ${t("rights")}</span><span class="de">Ich bin dabei.</span></div></div></footer>
@@ -109,7 +115,7 @@ window.DD = (() => {
     // pages written in Arabic only (SEO guides): in English / German every link to them says so before the click (audit #53)
     if (I18N.pref !== "ar") {
       // these have an English version under /en/: links go straight there; pages still only in Arabic get a tag
-      const HAS_EN = /^\/(ausbildung-germany|courses\/(a1|a2|b1|b2)|german-family-reunion|german-for-nursing|german-for-work|german-online-egypt|goethe-telc|train-to-hire|guide\/[a-z-]+|learn-german-from-zero|aussprache)\/?$/;
+      const HAS_EN = /^\/(ausbildung-germany|courses\/(a1|a2|b1|b2|c1)|german-for-kids|grammar(\/[a-z0-9-]+)?|exam(\/[a-z0-9-]+)?|about|german-online-gulf|german-placement-test|german-family-reunion|german-for-nursing|german-for-work|german-online-egypt|goethe-telc|train-to-hire|guide\/[a-z-]+|learn-german-from-zero|aussprache)\/?$/;
       const AR_ONLY = /^\/privacy\.html$/;
       const tag = { en: "Arabic page", de: "Seite auf Arabisch" }[I18N.pref] || "العربية";
       const mark = () => document.querySelectorAll("a[href]:not([data-arpg])").forEach((a) => { let u; try { u = new URL(a.getAttribute("href"), location.href); } catch { return; }

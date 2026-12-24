@@ -63,3 +63,9 @@
 /lab/piper/*
   ! Cache-Control
   Cache-Control: public, max-age=604800
+
+# open pages as plain text for assistants (tools/public_pages.py); the pages themselves are what search results should show
+/bots/*
+  Content-Type: text/markdown; charset=utf-8
+  X-Robots-Tag: noindex
+  Cache-Control: public, max-age=86400

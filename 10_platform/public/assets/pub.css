@@ -1,0 +1,36 @@
+/* open pages of tools/public_pages.py: grammar, exams, answers */
+.pubp .lh{color:#fff;padding-block:48px 54px}.pubp .lh h1{color:#fff;font-size:clamp(28px,3.6vw,44px);margin:14px 0 12px}.pubp .lh .crumb{font-size:14px}.pubp .lh .crumb a{color:#fff}
+.pubp .lh .lvb{display:inline-block;font:900 18px var(--fl);border-radius:10px;padding:4px 12px}
+.pubw{max-width:940px;padding-block:34px 60px;display:grid;gap:20px}
+.pubw>*{min-width:0;margin:0}
+.pubc{line-height:1.85;font-size:17px}
+.pubc h2{font-size:25px;margin:34px 0 10px;line-height:1.4}.pubc>h2:first-child{margin-top:0}
+.pubc h3{font-size:19px;margin:20px 0 4px;line-height:1.5}.pubc .qa p{margin:0 0 14px}
+.pubc ul{padding-inline-start:22px}.pubc li{margin:6px 0}
+.pubc a{color:#0B5FA5;text-underline-offset:3px}
+.lh .lead0{font-size:19px;max-width:760px;line-height:1.8}
+.nb{white-space:nowrap}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:14px}
+.tw table{width:100%;border-collapse:collapse;min-width:min(100%,420px)}
+.tw th,.tw td{padding:10px 13px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+.tw th{background:#EEF5F1;color:#103d45;font-size:15px}.tw tr:last-child td{border-bottom:0}
+.say{border:0;background:#FFE7A8;color:#103d45;border-radius:50%;width:44px;height:44px;display:inline-grid;place-items:center;cursor:pointer;margin-inline-end:8px;vertical-align:middle}
+.say .ic{width:18px;height:18px}.say.on{background:#ffbf37}
+.pubc ul.mis{list-style:none;padding:0;display:grid;gap:12px}
+.mis li{margin:0;border:1px solid var(--line);border-radius:14px;padding:12px 15px;display:grid;gap:4px}
+.mis .no b{color:#A3261F}.mis .yes b{color:#1F6B3A}.mis .no bdi{text-decoration:line-through;text-decoration-color:#A3261F}
+.pubc .opts{display:block;font-size:15px;font-weight:500;opacity:.8;margin-top:4px}
+.pn{display:grid;grid-template-columns:1fr 1fr;gap:14px}.pn a{border:1px solid var(--line);border-radius:14px;padding:12px 15px;background:#fff;text-decoration:none;font-weight:600}.pn a[rel=next]{text-align:end}.pn small{display:block;color:var(--muted);font-weight:500}
+.pubcta{text-align:center;background:linear-gradient(135deg,#FFF4CC,#fff)}.pubcta .btn{margin:4px}
+.pubw .rel h2{font-size:22px;margin:0 0 8px}.pubw .rel a{display:block;padding:10px 0;border-bottom:1px solid var(--line);text-decoration:none;font-weight:600}.pubw .rel a:hover{color:var(--red)}
+.pubw .rel a small{display:block;font-weight:500;color:var(--muted);text-align:start}[dir=rtl] .pubw .rel a small[dir=ltr]{text-align:right}
+.cols2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:0 28px}
+.chips{display:flex;gap:10px;flex-wrap:wrap}.chips a{background:#103d45;color:#fff;border-radius:999px;padding:8px 18px;font-weight:800;text-decoration:none}
+.pubw [id]{scroll-margin-top:90px}
+@media(max-width:620px){
+ .pubw{padding-block:22px 40px}.pubc{padding:18px 15px}
+ .tw th,.tw td{padding:9px 9px;font-size:15.5px}
+ table.exs thead{display:none}table.exs,table.exs tbody,table.exs tr,table.exs td{display:block}table.exs tr{border-bottom:1px solid var(--line);padding:6px 0}table.exs tr:last-child{border:0}table.exs td{border:0}
+ table.exs td::before{content:attr(data-l);display:block;font-size:13px;color:var(--muted)}
+ .pn{grid-template-columns:1fr}.pn a[rel=next]{text-align:start}
+}
