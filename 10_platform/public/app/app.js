@@ -132,8 +132,8 @@
     const cur = ME.enrollment && ME.enrollment.current_level;
     const W = document.createElement("div"); V.before(W); W.append(V);   // keep the page in its grid column
     W.insertAdjacentHTML("afterbegin", `<div class="card" id="pvBar" style="margin:16px clamp(14px,2vw,26px) 0;max-width:1098px;border:2px dashed var(--gold);background:#FFFBEA;display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between">
-      <span>👀 <b>وضع المعاينة</b>: أنت ترى المنصة مثل طالب مشترك في كل المستويات والكتب. ما تنجزه هنا لا يظهر للمدرّبين ولا في الإحصائيات، ولا يوجد شهادات ولا حجز حقيقي.</span>
-      <span style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><label class="small">المستوى</label><select class="f small" id="pvLv" style="width:auto">${["A1", "A2", "B1", "B2", "C1"].map((l) => `<option${l === cur ? " selected" : ""}>${l}</option>`).join("")}</select><a class="btn navy sm" href="/admin/">↩ لوحة التحكم</a><button type="button" class="btn soft sm" id="pvExit">✕ خروج من المعاينة</button></span></div>`);
+      <span>👀 <b>وضع المعاينة</b><span class="pvx">: أنت ترى المنصة مثل طالب مشترك في كل المستويات والكتب. ما تنجزه هنا لا يظهر للمدرّبين ولا في الإحصائيات، ولا يوجد شهادات ولا حجز حقيقي.</span></span>
+      <span style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><label class="small pvx" for="pvLv">المستوى</label><select class="f small" id="pvLv" aria-label="المستوى" style="width:auto">${["A1", "A2", "B1", "B2", "C1"].map((l) => `<option${l === cur ? " selected" : ""}>${l}</option>`).join("")}</select><a class="btn navy sm" href="/admin/" aria-label="لوحة التحكم">↩<span class="pvx"> لوحة التحكم</span></a><button type="button" class="btn soft sm" id="pvExit" aria-label="خروج من المعاينة">✕<span class="pvx"> خروج من المعاينة</span></button></span></div>`);
     // leave the preview: the student session of the preview account ends, the admin session stays (audit #23)
     $("#pvExit").onclick = async () => { leaving = true; forget(); await post("/api/auth/logout", {}); location.replace("/admin/"); };
     $("#pvLv").onchange = async (e) => { e.target.disabled = true; const r = await post("/api/me/preview-level", { level: e.target.value }); if (r.ok) location.reload(); else { e.target.disabled = false; alert("لم يتغيّر المستوى، جرّب مرة أخرى."); } };
@@ -587,7 +587,7 @@
       $("#chat").scrollTop = 1e6; ME.unread = 0; let about = ask; if (ask) { $("#mi").placeholder = MX[5]; if (ask.t) $("#mi").value = ask.t; $("#mi").focus(); $("#askX").onclick = () => { about = null; $("#askQ").remove(); }; }
       V.onclick = (e) => { const b = e.target.closest("[data-pl]"); if (b && b.dataset.pl) place(b.dataset.pl); };
       { const ask = new URLSearchParams(location.search).get("ask"); if (ask && $("#mi")) { $("#mi").value = ask.slice(0, 300); $("#mi").focus(); history.replaceState(null, "", location.pathname + "#msgs"); } }
-      $("#mf").onsubmit = async (e) => { e.preventDefault(); const v = $("#mi").value.trim(); if (!v) return; const res = await DD.on(post("/api/me/messages", { body: v, ...(about ? { q: about.q, go: about.go } : {}) })); if (res.ok) views.msgs(); };
+      $("#mf").onsubmit = async (e) => { e.preventDefault(); const v = $("#mi").value.trim(); if (!v) return $("#mi").focus(); const res = await DD.on(post("/api/me/messages", { body: v, ...(about ? { q: about.q, go: about.go } : {}) })); if (res.ok) views.msgs(); };
     },
     async files() {
       // one place for every file: the level files of the course and the PDF books bought in the shop (pdf_grants)

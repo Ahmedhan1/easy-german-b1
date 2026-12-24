@@ -1556,6 +1556,9 @@ async function dayData(env, us) {
       x.maps = x.maps || {}; x.maps[lv] = m; } }
   return M;
 }
+/** lessons that come a second time later in the plan ("85_1" = day_step): repetition the student ticks. They never count as «already at day 85»,
+ * otherwise the first lesson of the plan closed every day in between @param {any} D @returns {Set<string>} */
+function repeats(D) { if (D.rp) return D.rp; const seen = new Set(), R = new Set(); for (const d of D.d) d.tasks.forEach((/** @type {any} */ t, /** @type {number} */ i) => { if (!t.p || t.o) return; const k = t.p.join("/"); if (seen.has(k)) R.add(`${d.n}_${i}`); seen.add(k); }); D.rp = R; return R; }
 /** one student's day in one volume; n = 0: the day they are at. tasks[].ok = done, tasks[].must = the next day waits for it
  * @param {string} v @param {any} D @param {any} X @param {number} [n0] */
 function dayCalc(v, D, X, n0 = 0) {
@@ -1569,7 +1572,8 @@ function dayCalc(v, D, X, n0 = 0) {
     if (t.k === "kb" && t.kb) { const B = X.book[t.kb[0]]; if (!B) return false; let c = 0; for (const k of Object.keys(B.kd)) { const m = B.kd[k] && /:(\d+):page$/.exec(k); if (m && +m[1] >= t.kb[1] && +m[1] <= t.kb[2]) c++; } return c >= Math.ceil((t.kb[2] - t.kb[1] + 1) * 0.6); }
     if (t.k === "book") { const m = /band(\d+)\/#k(\d+)/.exec(t.u || ""); if (m) return !!(X.book[m[1]] && X.book[m[1]].done[m[2]]); const c = t.go && t.go[0] === "book" ? (X.learn.book || {})[t.go[1]] : null; return !!(c && c.done); }
     return false; };
-  const les = (/** @type {any} */ t) => !!t.p && !t.o && t.k !== "exam" && !soft.has(t.p.join("/")), ok = D.d.map((/** @type {any} */ d) => d.tasks.map((/** @type {any} */ t, /** @type {number} */ i) => did(t) || !!plan[`${v}/${d.n}`] || !!plan[`${v}/${d.n}_${i}`]));
+  const RP = repeats(D), again = new Set(); if (RP.size) for (const d of D.d) d.tasks.forEach((/** @type {any} */ t, /** @type {number} */ i) => { if (RP.has(`${d.n}_${i}`)) again.add(t); });
+  const les = (/** @type {any} */ t) => !!t.p && !t.o && t.k !== "exam" && !again.has(t) && !soft.has(t.p.join("/")), ok = D.d.map((/** @type {any} */ d) => d.tasks.map((/** @type {any} */ t, /** @type {number} */ i) => (!again.has(t) && did(t)) || !!plan[`${v}/${d.n}`] || !!plan[`${v}/${d.n}_${i}`]));
   let lastL = 0; D.d.forEach((/** @type {any} */ d) => { if (d.tasks.some((/** @type {any} */ t) => les(t) && did(t))) lastL = d.n; });
   // a day is done when all its steps are done (or the student closed it); with a lesson of a later day done nobody is sent back for a card game or a book page
   const done = D.d.map((/** @type {any} */ d, /** @type {number} */ j) => { if (plan[`${v}/${d.n}`] != null) return !!plan[`${v}/${d.n}`]; const L = d.tasks.filter(les), step = (/** @type {any} */ t) => did(t) || (X.pv && !!plan[`${v}/${d.n}_${d.tasks.indexOf(t)}`]);   // pv: the preview may skip an exercise
@@ -1577,7 +1581,7 @@ function dayCalc(v, D, X, n0 = 0) {
   let last = lastL - 1; done.forEach((/** @type {boolean} */ x, /** @type {number} */ i) => { if (x) last = Math.max(last, i + 1); });
   const at = D.d.find((/** @type {any} */ d, /** @type {number} */ i) => !done[i] && (d.n > last || d.tasks.some(les))), pos = at ? at.n : 0, N = D.d.length, n = Math.min(N, Math.max(0, n0)) || pos || N;
   const d = D.d[n - 1];
-  return { v, lv: volLv(v), n, N, pos, done: done.filter(Boolean).length, fin: done[n - 1], map: D.d.map((/** @type {any} */ x, /** @type {number} */ i) => ({ n: x.n, w: x.w, k: x.live ? "live" : x.kind, d: done[i] ? 1 : 0 })), day: { ...d, tasks: d.tasks.map((/** @type {any} */ t, /** @type {number} */ i) => ({ ...t, i, ok: ok[n - 1][i], auto: did(t), must: les(t) || (t.k === "book" && !t.o) })) } };
+  return { v, lv: volLv(v), n, N, pos, done: done.filter(Boolean).length, fin: done[n - 1], map: D.d.map((/** @type {any} */ x, /** @type {number} */ i) => ({ n: x.n, w: x.w, k: x.live ? "live" : x.kind, d: done[i] ? 1 : 0 })), day: { ...d, tasks: d.tasks.map((/** @type {any} */ t, /** @type {number} */ i) => ({ ...t, ...(again.has(t) ? { p: undefined } : {}), i, ok: ok[n - 1][i], auto: !again.has(t) && did(t), must: les(t) || (t.k === "book" && !t.o) })) } };
 }
 /** where a student is in the plan of the package: the volume and the day; want = { v, n } for one certain day
  * @param {Env} env @param {any} en @param {any} X @param {string} l @param {{ v?: string, n?: number }} [want] */
@@ -3671,7 +3675,7 @@ async function studentApi(req, env, p, ctx) {
     if (await limited(env, "sub:" + u.id, 300, 86400)) return json({ok:false,error:msg(req,"many")},429);
     if (CWEEKS[a.level]) { const S = /** @type {any} */ (await courseState(env, u, a.level, EH));
       const wk = S && S.gate ? S.weeks.find((/** @type {any} */ w) => [...w.items, ...w.extra].some((/** @type {any} */ o) => o.asg === a.id)) : null, it = wk ? [...wk.items, ...wk.extra].find((/** @type {any} */ o) => o.asg === a.id) : null;
-      if (wk && (!wk.open || (it && it.lock))) return json({ ok: false, error: "locked", lock: (it && it.lock) || { r: "week", w: wk.w - 1 } }, 403); }
+      if (wk && ((it && it.lock) || (!wk.open && !(it && (await planOpen(env, u, a.level)).has(it.k + "|" + it.id))))) return json({ ok: false, error: "locked", lock: (it && it.lock) || { r: "week", w: wk.w - 1 } }, 403); }
     const recording = key ? await env.UPLOADS.get(key) : null;
     if (key && (!recording || recording.customMetadata?.user !== String(u.id))) {
       return json({ ok: false, error: "audio" }, 403);

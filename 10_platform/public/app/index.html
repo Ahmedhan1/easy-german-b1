@@ -95,8 +95,8 @@ body{background:#F2F4F8}.shell{display:grid;grid-template-columns:250px minmax(0
 #ddBack{position:fixed;z-index:60;inset-inline-end:18px;bottom:18px;display:inline-flex;gap:8px;align-items:center;max-width:min(78vw,420px);min-height:48px;padding:8px 18px;border:2px solid #fff;border-radius:999px;background:var(--deep,#0B1222);color:#fff;font:600 15px var(--f);cursor:pointer;box-shadow:0 8px 24px rgba(11,18,34,.32)}#ddBack>span{font-size:19px;color:var(--gold)}#ddBack small{font-weight:500;opacity:.85;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border-inline-start:1px solid rgba(255,255,255,.3);padding-inline-start:8px}#ddBack:hover{background:#1E2A44}#ddBack:focus-visible{outline:3px solid var(--gold);outline-offset:2px}.hasback #view{padding-bottom:90px}
 @media print{#ddBack{display:none}}
 /* the back button never lies on a question or an answer: on phones it stands in the bar at the top, on wide screens at the foot of the menu column */
-@media(max-width:900px){#ddBack{position:fixed;top:7px;bottom:auto;inset-inline-end:10px;z-index:51;min-width:44px;min-height:44px;padding:4px 12px;justify-content:center;box-shadow:none;border:1px solid rgba(255,255,255,.35);opacity:1;max-width:44vw}#ddBack small,.hasback:has(#ddBack):not(:has(#stepBar:not(.ask))) .nav>a:first-child{display:none}.hasback:not(:has(#stepBar:not(.ask))) .nav{padding-inline-end:116px}.hasback #view{padding-bottom:96px}}
-@media(max-width:380px){#ddBack{padding:4px;width:44px}#ddBack>:not(span:first-child){display:none}.hasback:not(:has(#stepBar:not(.ask))) .nav{padding-inline-end:62px}}
+@media(max-width:900px){#ddBack{position:fixed;top:7px;bottom:auto;inset-inline-end:10px;z-index:51;min-width:44px;min-height:44px;padding:4px 12px;justify-content:center;box-shadow:none;border:1px solid rgba(255,255,255,.35);opacity:1;max-width:44vw}#ddBack small,.hasback:has(#ddBack):not(:has(#stepBar:not(.ask))):not(:has(.kq .kq-top)) .nav>a:first-child{display:none}.hasback:not(:has(#stepBar:not(.ask))):not(:has(.kq .kq-top)) .nav .lsw{margin-inline-start:0}.hasback:not(:has(#stepBar:not(.ask))):not(:has(.kq .kq-top)) .nav{padding-inline-end:116px}.hasback #view{padding-bottom:96px}}
+@media(max-width:380px){#ddBack{padding:4px;width:44px}#ddBack>:not(span:first-child){display:none}.hasback:not(:has(#stepBar:not(.ask))):not(:has(.kq .kq-top)) .nav{padding-inline-end:62px}}
 @media(min-width:901px){#ddBack{inset-inline-end:auto;inset-inline-start:12px;bottom:12px;width:216px;max-width:216px;min-height:48px;padding:8px 14px;justify-content:center;opacity:1;border:1px solid rgba(255,255,255,.35)}#ddBack{box-shadow:0 0 0 14px var(--deep,#0B1222)}#ddBack small{display:none}.hasback .nav{padding-bottom:84px}.hasback #view{padding-bottom:40px}}
 /* phones: the logo keeps its size, the plan chip shows its first word; the lock sits on the picture; the back button never covers the message field */
 @media(max-width:900px){.nav>a,.nav>a img{flex:none}#plChip{flex:0 1 auto;min-width:0}}
@@ -106,6 +106,8 @@ body{background:#F2F4F8}.shell{display:grid;grid-template-columns:250px minmax(0
 .pc>.pill{align-self:flex-start}
 :where(#view) section{padding-block:0}
 body:has(.nav.mopen) #ddBack{display:none}
+#stepBar .l1,#stepBar .l2{background:none}   /* .l1/.l2 are level colours in site.css */
+@media(max-width:900px){#pvBar{padding:6px 12px!important;margin-top:10px!important;flex-wrap:nowrap!important;font-size:14px}#pvBar .pvx{display:none}#pvBar .btn{min-width:44px;justify-content:center}}
 </style>
 <link rel="stylesheet" href="/assets/ds.css?v=3cc9cca892">
 <link rel="stylesheet" href="/app/kids.css?v=5805249749">
@@ -117,20 +119,20 @@ body:has(.nav.mopen) #ddBack{display:none}
 </div>
 <script src="/assets/site.js?v=99513f29de"></script>
 <script src="/test/speak.js?v=f07df023cb"></script>
-<script src="learn.js?v=76260d63f1"></script>
+<script src="learn.js?v=10a5234aa5"></script>
 <script src="ivlive.js?v=967a9e14dc"></script>
 <script src="avatar/photo.js?v=f57da3e359"></script>
 <script src="hire.js?v=49e91d6bcf"></script>
-<script src="c1book.js?v=dd9a14fe3d"></script>
-<script src="kids.js?v=a477c51d1e"></script>
+<script src="c1book.js?v=1109ba7dfd"></script>
+<script src="kids.js?v=e39c302a79"></script>
 <script src="mybooks.js?v=411f2436ac"></script>
 <script src="interview.js?v=f214f24be6"></script>
 <script src="live.js?v=ea564a2071"></script>
 <script src="reading.js?v=5dde12ef18"></script>
 <script src="welcome.js?v=3b10a57233"></script>
-<script src="today.js?v=8df19e1401"></script>
+<script src="today.js?v=3cee340afd"></script>
 <script src="daily.js?v=eb7ba3fda5"></script>
 <script src="notes.js?v=91537b778e"></script>
-<script src="app.js?v=a6715ed686"></script>
+<script src="app.js?v=811b3ebb62"></script>
 </body>
 </html>
