@@ -46,15 +46,18 @@ async function clickAll(page, tag, container, reopen) {
   }
 }
 
+// one slice of one role: WHO=admin/desk | trainer/mob | app/desk/en, VIEWS=i/n (every n-th view)
+const WHO = process.env.WHO || '', [VI, VN] = (process.env.VIEWS || '1/1').split('/').map(Number), sl = (a) => a.filter((_, i) => i % VN === VI - 1);
+const turn = (w) => (WHO ? WHO === w : mine());
 (async () => { await ensureStudent(L);
   const b = await chromium.launch();
   for (const [dev, vp] of [['desk', { width: 1440, height: 900 }], ['mob', { width: 390, height: 844 }]]) {
     // ---------- admin ----------
-    if (mine()) {
+    if (turn(`admin/${dev}`)) {
     const ac = await b.newContext({ viewport: vp }); const a = await ac.newPage(); await watch(a, `admin/${dev}`);
     await a.goto(L + '/admin/'); await a.fill('#pw', ADMIN_PW); await a.click('#lf button'); await a.waitForSelector('.kpi', { timeout: 20000 });
     const views = await a.$$eval('.side button[data-v]', (bs) => bs.map((x) => [x.dataset.v, x.textContent.trim()]));
-    for (const [v, name] of views) {
+    for (const [v, name] of sl(views)) {
       console.log(`progress admin/${dev}/${v} · ${clicks} clicks · ${Math.round((Date.now() - T0) / 1000)}s`);
       const open = async () => { await a.click(`.side button[data-v="${v}"]`, { force: true }).catch(async () => a.evaluate((v) => document.querySelector(`.side button[data-v="${v}"]`).click(), v)); await a.waitForTimeout(900); };
       await open();
@@ -65,12 +68,12 @@ async function clickAll(page, tag, container, reopen) {
     await ac.close();
     }
     // ---------- trainer (made by the admin pass above if missing) ----------
-    if (mine() && process.env.TR_LOGIN) {
+    if (turn(`trainer/${dev}`) && process.env.TR_LOGIN) {
       const tc = await b.newContext({ viewport: vp }); const t = await tc.newPage(); await watch(t, `trainer/${dev}`);
       await t.goto(L + '/admin/'); await t.fill('#em', process.env.TR_LOGIN); await t.fill('#pw', process.env.TR_PW || 'trainerpass123'); await t.click('#lf button'); await t.waitForSelector('.side button[data-v]', { timeout: 20000 }); await t.waitForTimeout(800);
       const tv = await t.$$eval('.side button[data-v]', (bs) => bs.map((x) => [x.dataset.v, x.textContent.trim()]));
       if (tv.some(([v]) => ['trainers', 'settings', 'ai', 'account', 'files'].includes(v))) fails.push(`trainer/${dev} sees admin-only pages`);
-      for (const [v, name] of tv) {
+      for (const [v, name] of sl(tv)) {
         console.log(`progress trainer/${dev}/${v} · ${clicks} clicks · ${Math.round((Date.now() - T0) / 1000)}s`);
         const open = async () => { await t.click(`.side button[data-v="${v}"]`, { force: true }).catch(() => {}); await t.waitForTimeout(900); };
         await open();
@@ -86,14 +89,14 @@ async function clickAll(page, tag, container, reopen) {
     }
     // ---------- student ----------
     for (const lg of ['ar', 'en', 'de']) {
-      if (!mine()) continue;
+      if (!turn(`app/${dev}/${lg}`)) continue;
       const sc = await b.newContext({ viewport: vp }); const s = await sc.newPage(); await watch(s, `app/${dev}/${lg}`);
       await s.goto(L + '/account/'); await s.evaluate((lg) => localStorage.setItem('dd_lang', lg), lg);
       const r = await s.evaluate((c) => fetch('/api/auth/login', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(c) }).then((x) => x.json()), STUDENT);
       if (!r.ok) { fails.push('student login failed: ' + JSON.stringify(r)); break; }
       await s.goto(L + '/app/'); await s.waitForSelector('#nav button[data-v]', { state: 'attached', timeout: 20000 });
       const tabs = await s.$$eval('#nav button[data-v]', (bs) => bs.map((x) => [x.dataset.v, x.textContent.trim()]));
-      for (const [v, name] of tabs) {
+      for (const [v, name] of sl(tabs)) {
         console.log(`progress app/${dev}/${lg}/${v} · ${clicks} clicks · ${Math.round((Date.now() - T0) / 1000)}s`);
         const open = async () => { await openTab(s, v).catch(() => {}); await s.waitForTimeout(900); };
         await open();

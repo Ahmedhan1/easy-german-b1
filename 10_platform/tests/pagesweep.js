@@ -12,6 +12,8 @@ const L = process.env.BASE || 'http://127.0.0.1:8788', ADMIN_PW = process.env.AD
 const SIZES = [['phone', 360, 740], ['tablet', 768, 1024], ['laptop', 1366, 860]];
 let pass = 0, fail = 0; const ok = (n, c, x = '') => { c ? pass++ : fail++; console.log((c ? 'PASS ' : 'FAIL ') + n + (x ? ' — ' + x : '')); };
 const PUB = path.join(__dirname, '..', 'public');
+// slow parts can run side by side: ONLY=pub|app|admin, SIZE=phone|tablet|laptop (public pages)
+const ONLY = process.env.ONLY || '', on = (k) => !ONLY || ONLY === k;
 const pages = [];
 (function walk(d) { for (const f of fs.readdirSync(d)) { const p = path.join(d, f); if (fs.statSync(p).isDirectory()) walk(p); else if (f.endsWith('.html')) pages.push('/' + path.relative(PUB, p).replace(/\\/g, '/').replace(/index\.html$/, '')); } })(PUB);
 // pages that only make sense with a token in the URL or that redirect by design are opened anyway: they must not break
@@ -50,13 +52,13 @@ const probe = () => {
   try {
     // 1. public pages, three sizes, as a visitor
     const links = new Set();
-    for (const [size, w, h] of SIZES) { const c = await B.newContext({ viewport: { width: w, height: h } });
+    for (const [size, w, h] of on('pub') ? SIZES.filter((x) => !process.env.SIZE || x[0] === process.env.SIZE) : []) { const c = await B.newContext({ viewport: { width: w, height: h } });
       for (const pg of pages) { const pr = await visit(c, pg, pg, 'visitor', size); (pr.links || []).forEach((u) => links.add(u)); }
       await c.close(); }
-    ok(`public pages: ${pages.length} pages × 3 sizes render without errors, overflow or unnamed controls`, !problems.length, problems.slice(0, 20).join(' | '));
+    if (on('pub')) ok(`public pages: ${pages.length} pages × 3 sizes render without errors, overflow or unnamed controls`, !problems.length, problems.slice(0, 20).join(' | '));
     const dead = [];
     for (const u of links) { const r = await fetch(u, { redirect: 'follow' }).catch(() => ({ status: 0 })); if (r.status >= 400 || r.status === 0) dead.push(u.replace(L, '') + ' ' + r.status); }
-    ok(`internal links found on the public pages answer (${links.size} distinct)`, !dead.length, dead.slice(0, 20).join(' | '));
+    if (on('pub')) ok(`internal links found on the public pages answer (${links.size} distinct)`, !dead.length, dead.slice(0, 20).join(' | '));
 
     // 2. student views as a paid and a free student
     const before = problems.length; const tag = String(Date.now()).slice(-7);
@@ -82,19 +84,19 @@ const probe = () => {
     const codeViews = [...new Set([...[...code.matchAll(/\n {4,6}(?:async )?(\w+)\s*\([^)]{0,20}\)\s*\{/g)].map((m) => m[1]), ...[...code.matchAll(/views\.(\w+) = /g)].map((m) => m[1])])].filter((v) => navViews.includes(v) || /^(placement|germany|home|exam|sess|msgs|files|certs|rank|acct|profile|shop|hw|watch|beruf|dict|fun|gram|hear|learn|prep|read|speak|words|write)$/.test(v));
     const views = [...new Set([...navViews, ...codeViews])].filter((v) => !/^(logout)$/.test(v));
     console.log('INFO student views: ' + views.join(' '));
-    for (const [size, w, h] of [SIZES[0], SIZES[2]]) {
+    for (const [size, w, h] of on('app') ? [SIZES[0], SIZES[2]] : []) {
       for (const [who, enroll] of [['paid', true], ['free', false]]) {
         const c = await studentCtx(who, enroll, w, h);
         for (const v of views) await visit(c, '/app/?lang=en#' + v, '/app/#' + v, who, size);
         await c.close();
       }
     }
-    ok(`student app: ${views.length} views × paid/free × phone/laptop render without errors, overflow or unnamed controls`, problems.length === before, problems.slice(before, before + 20).join(' | '));
+    if (on('app')) ok(`student app: ${views.length} views × paid/free × phone/laptop render without errors, overflow or unnamed controls`, problems.length === before, problems.slice(before, before + 20).join(' | '));
 
     // 3. admin views as the admin, phone and laptop
     const b2 = problems.length;
     const av = await ap.evaluate(() => fetch('/admin/').then((r) => r.text())).then((t) => [...new Set([...t.matchAll(/data-v="([\w-]+)"/g)].map((m) => m[1]))]);
-    for (const [size, w, h] of [SIZES[0], SIZES[2]]) {
+    for (const [size, w, h] of on('admin') ? [SIZES[0], SIZES[2]] : []) {
       const c = await B.newContext({ viewport: { width: w, height: h } }), p = await c.newPage(); await p.goto(L + '/robots.txt');
       await p.evaluate((pw) => fetch('/api/admin/login', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ password: pw }) }), ADMIN_PW); await p.close();
       // the admin panel has no hash routes: open it once and switch views with the side menu, as a person does

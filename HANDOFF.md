@@ -3,7 +3,19 @@
 Branch `claude/modest-newton-xiq6q4` (from `improve/platform-qa` @ 0876ce8d). Head: see `git log -1`. main: only dr.yml changed.
 The original Codex workspace was not available; all work was rebuilt from 0876ce8d.
 
-## State 2026-12-24 midday (read this first): trainer book, daily plan, exact comments, notifications, full review
+## State 2026-12-24 evening (read this first): one place for the student, one place for the trainer
+- **Live:** website Pages `@PAGES@` = commit @SHA@ (rollback `f7c88fe0`). Books Worker `easygerman-a1` `@BW@` (rollback `2f4b5fdf`), Pages `easydeutsch` unchanged.
+- **Why:** a paying student had handed in 12 times for 5 tasks (no "it arrived" message, an 80 % rule that asked for new versions, 15 old duplicate tasks), four different "todays", about 26 menu entries, and the publishers' books in no plan.
+- **One calculation** of the student's day (`dayData`, `dayCalc`, `dayOf` in `_worker.js`) for `/api/me/day`, `/api/admin/desk` and `/api/admin/student`. Lessons, homework and book chapters tick by themselves; the rest is ticked by hand. Tables `student_tasks`, `session_log` (created on first use).
+- **Student:** `#home` = "يومي" (`app/today.js`: steps in order, step bar at the bottom of every lesson), `#hw` (to do now, with your trainer, corrected), `#mybooks` (this week's chapters from the plan, then the shelf), `#msgs`; everything else in folded groups. Accounts without a plan, and children, keep their old start page. A handed-in homework always counts; only "ask for a change" by the trainer reopens it.
+- **Trainer:** `#desk` "شغلي النهارده" and one page per student `#st/ID/day|hw|ses|msg|file` (`admin/desk.js`): tasks from any book, answers tied to a place, closing a session without a booking, "شوف منصته" (`/api/admin/viewas`, read-only, two hours).
+- **Books in the plan:** `tools/milestones/coursebooks.json` (chapter titles and page numbers only) gives Netzwerk etc. a step per week; a chapter counts when 60 % of its pages were opened. After a change: `daily.py json`, copy to `public/app/coursebooks.json`, `daily.py pdf`, upload to R2 `plans/`.
+- **Fixed on the way:** links on the lesson pages of the course did nothing (`onclick` returned false), also "Start the book"; a reload inside a correction went back to the list.
+- **Guides:** `staff/00 دليل المدرّب السريع.pdf` and `staff/01 دليل الطالب السريع.pdf` in R2 (trainer area, books and files).
+- **Tests:** new `desk` 45. `clickall` takes `WHO=` and `VIEWS=i/n`, `pagesweep` `ONLY=`/`SIZE=`, `audit2` `PART=`, so the slow sweeps run in parts. Locally `COURSE_TEST_EXEMPT` puts new accounts near the last day of the plan; use `course_gate: true` to see the real day 1.
+- **Not tested:** a signed-in student or trainer on the live site (Turnstile), a real Meet call.
+
+## State 2026-12-24 midday: trainer book, daily plan, exact comments, notifications, full review
 - **Live:** website Pages `f7c88fe0` = commit 8c91def9 (rollback `cd791647`, `60bf0983`; before this work `37c1c02d`). Books unchanged (`2f4b5fdf`, Pages `9af16038`).
 - **Daily plan** (`tools/milestones/daily.py`, `daily_pdf.py`): 29 volumes x 3 languages, one page per day, lessons strictly in course order. In the app `#plan` (`app/daily.js`, data `learn/daily/*.json`), as a PDF from R2 `plans/` (`/api/me/plan-pdf`, own volumes only). `dailyVols(enrolment)` in `_worker.js` decides the volumes. Exam and club packages: every week open.
 - **Trainer book** (`tools/milestones/trainer_book.py`, questions in `content/trainer_questions.txt`): for every live session of every package a manual (prepare, 60 minutes, homework with model answers, grammar in five steps, words, speaking, light activity, message) and the student's screen (16:9). 98 PDFs (ar, en) plus `web.json` in R2 `staff/book/`; trainer area "كتاب المدرّب" (`admin/book.js`), and the next session on each student's page. After a change of course content: rebuild both, upload, then deploy.

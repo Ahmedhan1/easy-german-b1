@@ -16,6 +16,9 @@ const CHECK = (lg) => { const W = document.documentElement.clientWidth, out = { 
   // public pages never say AI (the trainers and sessions are people; the instant correction is just called instant)
   if (!adm) { const tx = (document.title + ' ' + (document.querySelector('meta[name=description]') || {}).content + ' ' + document.body.innerText); out.aiw = (tx.match(/\bAI\b|\bA\.I\.|ذكاء اصطناعي|الذكاء الاصطناعي|مدرّب ذكي|مدرب ذكي|ChatGPT|\bKI\b|künstliche Intelligenz|artificial intelligence/gi) || []); } else out.aiw = [];
   out.ar = [...new Set(out.ar)].slice(0, 5); out.raw = [...new Set(out.raw)].slice(0, 8); return out; };
+const { openTab } = require('./_nav');
+// slow parts can run side by side: PART=desk/ar … mob/de, admin
+const PART = process.env.PART || '';
 (async () => { await require('./fixture').ensureStudent(L, ADMIN_PW);
   const b = await chromium.launch(); const issues = []; let n = 0;
   const visit = async (c, name, lg, fn) => {
@@ -29,16 +32,14 @@ const CHECK = (lg) => { const W = document.documentElement.clientWidth, out = { 
     await p.close(); };
   for (const [dn, dev] of [['desk', { viewport: { width: 1366, height: 860 } }], ['mob', devices['iPhone 13']]]) {
     for (const lg of ['ar', 'en', 'de']) {
+      if (PART && PART !== `${dn}/${lg}`) continue;
       const c = await b.newContext({ ...dev }); await c.addInitScript(INIT);
       await c.addInitScript((l) => { try { localStorage.setItem('dd_lang', l); localStorage.setItem('dd_test_skip', '1'); sessionStorage.setItem('dd_wl', '1'); } catch {} }, lg);
       for (const pg of PUBLIC) await visit(c, `${dn}/${lg}${pg}`, lg, async (p) => { await p.goto(L + pg, { waitUntil: 'load' }); await p.waitForTimeout(1200); });
       // logged-in student: every dashboard view, the free chapter, certificate
       const p0 = await c.newPage(); await p0.goto(L + '/account/'); await p0.evaluate(() => fetch('/api/auth/login', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ login: 'nour1795978591827@example.com', password: 'secret123' }) })); await p0.close();
       for (const v of ['home', 'placement', 'hw', 'exam', 'sess', 'msgs', 'files', 'certs', 'rank', 'acct']) await visit(c, `${dn}/${lg}/app#${v}`, lg, async (p) => { await p.goto(L + '/app/');
-        // phones show a bottom bar and keep the other destinations in the «Menu» sheet (appnav.js): open it like a person would
-        await p.waitForSelector('#nav button[data-v]:visible, #bnav [data-menu]:visible');
-        if (await p.isVisible(`#nav button[data-v="${v}"]`)) await p.click(`#nav button[data-v="${v}"]`, { force: true });
-        else { await p.click('#bnav [data-menu]'); await p.click(`#nav button[data-v="${v}"]`); } await p.waitForTimeout(900); });
+await openTab(p, v); await p.waitForTimeout(900); });
       for (const t of ['/trial/', '/trial/#k1/video', '/trial/#k1/grammatik', '/trial/shadowing', '/trial/homework', '/cert/?id=DD-A1-LCEL-EP', '/verify/?id=DD-A1-LCEL-EP']) await visit(c, `${dn}/${lg}${t}`, lg, async (p) => { await p.goto(L + t, { waitUntil: 'load' }); await p.waitForTimeout(1500); });
       await c.close();
     }
@@ -47,7 +48,7 @@ const CHECK = (lg) => { const W = document.documentElement.clientWidth, out = { 
   const ca = await b.newContext({ viewport: { width: 1366, height: 860 } }); await ca.addInitScript(INIT);
   const pa = await ca.newPage(); await pa.goto(L + '/admin/'); await pa.waitForSelector('#pw', { state: 'visible' }); await pa.fill('#pw', ADMIN_PW); await pa.click('#lf button'); await pa.waitForSelector('.kpi', { timeout: 20000 });
   const views = await pa.$$eval('.side button[data-v]', (e) => e.map((x) => x.dataset.v)); await pa.close();
-  for (const v of views) await visit(ca, `admin#${v}`, 'ar', async (p) => { await p.goto(L + '/admin/'); await p.waitForSelector('.kpi'); await p.click(`.side button[data-v="${v}"]`); await p.waitForTimeout(1200); });
+  for (const v of PART && PART !== 'admin' ? [] : views) await visit(ca, `admin#${v}`, 'ar', async (p) => { await p.goto(L + '/admin/'); await p.waitForSelector('.kpi'); await p.click(`.side button[data-v="${v}"]`); await p.waitForTimeout(1200); });
   await ca.close(); await b.close();
   console.log(`checked ${n} page views`); console.log(issues.length ? issues.join('\n') : 'NO ISSUES');
 })();

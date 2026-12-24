@@ -136,6 +136,7 @@ def main():
     assert seen == set(LV), f"lesson_videos.json: unknown lessons {set(LV) - seen}"; print("videos inside the lessons:", len(seen))
     for t in texts: assert not t.get("img") or os.path.exists(os.path.join(OUT, "img", t["img"])), t["id"] + ": image missing " + t["img"]
     G = read_grammar(texts); json.dump({"topics": G}, open(os.path.join(OUT, "grammar.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    import gram_places; gram_places.main()   # the passages that show the rule, inside the lesson
     print("grammar.json ok:", len(G), "topics,", sum(len(g["q"]) for g in G), "exercises,", sum(len(g["v"]) for g in G), "videos,", sum(1 for g in G if not g["v"]), "without video")
     B = read_beruf(); json.dump(B, open(os.path.join(OUT, "beruf.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     print("beruf.json ok:", len(B["fields"]), "fields,", sum(len(f["units"]) for f in B["fields"]), "dialogues,", sum(len(f["w"]) for f in B["fields"]), "words")
