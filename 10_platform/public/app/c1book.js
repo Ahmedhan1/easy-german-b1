@@ -4,6 +4,8 @@
 // Progress: P.book[chapter] = { st: { page: best score 1–100 }, done } (synced by learn.js through /api/me/learn);
 // what the student wrote or answered goes to the student's file (kit.work, kind «book»).
 window.DDC1Book = (ctx) => {
+  // other word orders that are correct German too (read by hand)
+  const ALT = new Set(["Versiegelte Flächen lassen sich wieder nur mit großem Aufwand öffnen", "Das Regenwasser ist vor Ort möglichst zu speichern", "Der Politiker soll nie das Zitat gesagt haben", "Bis morgen wird die Meldung sich überall verbreitet haben", "Während sich die einen langfristig binden, bevorzugen andere kurze Projekte", "Ungeachtet der hohen Belastung bleiben dem Verein viele treu", "Die Politik sollte wirksame Maßnahmen endlich ergreifen", "Infolge des Schlafmangels nimmt spürbar die Konzentration ab", "Innerhalb weniger Tage gewöhnt der Körper sich um", "Man hätte auch den Akku verschrauben können", "Auf das Auto verzichten können nur wenige auf dem Land", "Gefahren wird nur, wenn jemand vorher anruft", "Neue Wirkstoffe zu entwickeln, lohnt sich kaum für viele Firmen", "Wer Neues im Alter lernt, hält sein Gehirn fit", "Er hat die Prüfung bestanden, worüber alle sich freuten", "Die Lücke lässt sich mit guten Worten nicht allein schließen"]);
   const { V, lang, esc, icon, top, kit } = ctx, ENT = ctx.ent || {}, { quiz, wireQuiz, speak, hush, split, P, save, tick, hash, shuffle, ready, cmpWords, work, cast } = kit;
   const PG = ["start", "text", "words", "gram", "ex", "speak"], ar = lang === "ar", FW = ar ? "←" : "→", BWD = ar ? "→" : "←";
   const L = {
@@ -102,7 +104,7 @@ window.DDC1Book = (ctx) => {
           V.querySelectorAll("[data-b]").forEach((box) => { const i = +box.dataset.b, s = c.S[i], A = box.querySelector(".cb-a"), Q = box.querySelector("[data-pool]"), st = box.querySelector("[role=status]");
             box.onclick = (e) => { const w = e.target.closest("[data-k]"); if (w) { (w.parentElement === A ? Q : A).appendChild(w); A.classList.remove("ok", "no"); return; }
               if (e.target.closest("[data-bx]")) { [...A.children].forEach((x) => Q.appendChild(x)); A.classList.remove("ok", "no"); st.textContent = ""; return; }
-              if (!e.target.closest("[data-bc]") || !A.children.length) return; const got = [...A.children].map((x) => s[+x.dataset.k]).join(" "), sol = s.join(" "), ok = got === sol; A.classList.toggle("ok", ok); A.classList.toggle("no", !ok);
+              if (!e.target.closest("[data-bc]") || !A.children.length) return; const got = [...A.children].map((x) => s[+x.dataset.k]).join(" "), sol = s.join(" "), ok = got === sol || ALT.has(got); A.classList.toggle("ok", ok); A.classList.toggle("no", !ok);
               st.innerHTML = ok ? `<b>${L.good}</b> ${ear(sol + ".")}` : Q.children.length ? "…" : `<b>${L.sol}:</b> ${esc(sol)}. ${ear(sol + ".")}`; if (!Q.children.length) { if (!R[i] || !R[i][2]) R[i] = [`${L.build} ${i + 1}`, got, ok, sol]; end(); } }; });
           V.querySelectorAll("[data-q]").forEach((box) => { box.onclick = (e) => { if (e.target.closest("[data-qr]")) { box.querySelector(".hide").classList.remove("hide"); e.target.closest("[data-qr]").remove(); } const k = e.target.closest("[data-qk]"); if (!k) return; K[box.dataset.q] = +k.dataset.qk; box.querySelectorAll("[data-qk]").forEach((x) => { const on = x === k; x.classList.toggle("navy", on); x.classList.toggle("soft", !on); x.setAttribute("aria-pressed", String(on)); }); end(); }; });
         } };

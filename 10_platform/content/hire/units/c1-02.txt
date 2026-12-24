@@ -5,7 +5,7 @@ goal: Ich kann mit Meinungsfragen Kaufsignale erkennen und ein Nein respektieren
 goal: Ich kann Bedingungen elegant formulieren: falls, sofern, vorausgesetzt, Verb-Erststellung (Sollten Sie …, dann …). | أستطيع أن أصيغ الشروط بأناقة: falls, sofern, vorausgesetzt، والفعل في البداية (Sollten Sie …, dann …).
 warm: Wann haben Sie zuletzt etwas Zusätzliches gekauft, weil ein Verkäufer Sie gut beraten hat? | متى آخر مرة اشتريت فيها شيئًا إضافيًا لأن بائعًا نصحك جيدًا؟
 warm: Wo ist die Grenze zwischen Beratung und Verkaufsdruck? | أين الحد بين الاستشارة وضغط البيع؟
-warm: Viele Callcenter bezahlen Provision für Zusatzverkäufe. Ist das ein Problem? | كول سنترات كثيرة تدفع عمولة على البيع الإضافي. هل هذه مشكلة؟
+warm: Viele Callcenter bezahlen Provision für Zusatzverkäufe. Ist das ein Problem? | مركز الاتصالات كثيرة تدفع عمولة على البيع الإضافي. هل هذه مشكلة؟
 
 video: qXx1XdYJ5Kk | 0 | 225 | Verkaufstrainer Thomas Pelzl | Wie du Zusatzverkäufe im Verkaufsgespräch ansprichst
 vpre: Ein Verkaufstrainer erklärt, wann und wie man Zusatzverkäufe anspricht. Notieren Sie: Zeitpunkt, Hilfsmittel, Frageart, Ehrlichkeitsregel. | مدرّب مبيعات يشرح متى وكيف تفتح موضوع البيع الإضافي. اكتب: التوقيت، الأداة المساعدة، نوع السؤال، قاعدة الأمانة.
@@ -86,7 +86,7 @@ gq: ___ Sie weitere Fragen haben, rufen Sie uns gern an. | Sollten ; Solltet ; W
 gq: ___ Sie einverstanden sind, aktiviere ich das Paket sofort. | Sofern ; Obwohl ; Damit | شرط مؤدب → Sofern.
 gq: ___ Sie es sich anders überlegen, finden Sie die Infos in der SMS. | Falls ; Weil ; Nachdem | احتمال → Falls.
 gq: Wir aktivieren das Paket, vorausgesetzt, ___ Sie zustimmen. | dass ; ob ; wenn | vorausgesetzt, dass …
-gq: Sollten Sie viel surfen, ___ das Paket günstiger. | wäre ; würde ; ist gewesen | الجملة التانية Konjunktiv II: wäre.
+gq: Sollten Sie viel surfen, ___ das Paket günstiger. | wäre ; würde ; ist gewesen | الجملة الثانية Konjunktiv II: wäre.
 gq: Im Falle ___ Verlusts sperren wir die Karte sofort. | eines ; einem ; einen | im Falle + Genitiv.
 gq: ___ Sie das Angebot nicht nutzen, entstehen keine Kosten. | Sollten ; Solltest ; Soll | Sie → Sollten.
 gq: ___ Sie Fragen, melden Sie sich jederzeit. | Haben ; Hätten Sie ; Habt | Verb-Erststellung im Präsens.
@@ -116,7 +116,7 @@ dict: 7, 9, 11, 13, 15
 role: A | Kundenberater/in Bank | Eine Kundin ruft an, weil ihre Karte im Ausland gesperrt wurde. Lösen Sie das zuerst. Danach: Bedarfsanalyse (Reisen? Fremdwährung?) und höchstens ein passendes Angebot (z. B. Kreditkarte ohne Auslandsgebühr). Nach einem Nein: respektieren. | عميلة تتصل لأن بطاقتها أُوقفت في الخارج. حل ذلك أولًا. ثم: حلّل احتياجها (سفر؟ عملة أجنبية؟) واعرض عرضًا واحدًا مناسبًا على الأكثر (مثلًا بطاقة ائتمان بدون رسوم في الخارج). إذا قالت لا: احترم ذلك.
 role: B | Kundin | Sie reisen viermal im Jahr beruflich nach Dubai. Sie mögen keine Verkaufsgespräche, werden aber offen, wenn das Angebot zu Ihren Zahlen passt. Fragen Sie nach versteckten Kosten. | تسافرين إلى دبي 4 مرات في السنة للعمل. لا تحبين كلام البيع، لكنكِ تهتمين إذا كان العرض مناسبًا لأرقامكِ. اسألي عن تكاليف مخفية.
 
-write: Ihr Callcenter plant eine Kampagne „Jeder Anruf ein Zusatzverkauf“. Schreiben Sie Ihrer Teamleitung eine sachliche E-Mail: Vorteile, Risiken für Kundenzufriedenheit, drei Regeln für ehrliches Upselling, ein Vorschlag zur Messung. Benutzen Sie mindestens drei konditionale Formen ohne „wenn“. | الكول سنتر عندك يخطط لحملة „كل مكالمة بيعة إضافية“. اكتب لقائد الفريق إيميلًا موضوعيًا: المميزات، المخاطر على رضا العملاء، 3 قواعد للبيع الأمين، واقتراحًا لطريقة القياس. استخدم 3 صيغ شرط على الأقل بدون „wenn“. | 140 | 200
+write: Ihr Callcenter plant eine Kampagne „Jeder Anruf ein Zusatzverkauf“. Schreiben Sie Ihrer Teamleitung eine sachliche E-Mail: Vorteile, Risiken für Kundenzufriedenheit, drei Regeln für ehrliches Upselling, ein Vorschlag zur Messung. Benutzen Sie mindestens drei konditionale Formen ohne „wenn“. | مركز الاتصال عندك يخطط لحملة „كل مكالمة بيعة إضافية“. اكتب لقائد الفريق إيميلًا موضوعيًا: المميزات، المخاطر على رضا العملاء، 3 قواعد للبيع الأمين، واقتراحًا لطريقة القياس. استخدم 3 صيغ شرط على الأقل بدون „wenn“. | 140 | 200
 model: Betreff: Vorschlag zur Kampagne „Jeder Anruf ein Zusatzverkauf“
 model: Guten Tag Frau Brandt,
 model: ich finde die Idee grundsätzlich gut: Bestandskunden vertrauen uns, und ein passendes Angebot kann für sie einen echten Mehrwert haben. Sollten wir aber in jedem Anruf verkaufen müssen, sehe ich ein Risiko für die Kundenzufriedenheit.

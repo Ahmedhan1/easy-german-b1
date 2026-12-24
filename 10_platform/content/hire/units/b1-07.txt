@@ -51,7 +51,7 @@ r: Beenden | Schön, dass wir gequatscht haben. Bis morgen! | جميل أننا 
 who: A | Hana Mostafa, neue Agentin | هنا مصطفى، موظفة جديدة
 who: B | Lukas, Kollege | لوكاس، زميل
 who: C | Frau Brandt, Teamleitung | فراو برانت، قائدة الفريق
-sit: Hanas erste Woche im Callcenter in Berlin. Es ist Mittagspause im Pausenraum. Später kommt die Teamleiterin dazu. | أول أسبوع لهنا في الكول سنتر في برلين. استراحة الغداء في غرفة الاستراحة. ثم تأتي قائدة الفريق.
+sit: Hanas erste Woche im Callcenter in Berlin. Es ist Mittagspause im Pausenraum. Später kommt die Teamleiterin dazu. | أول أسبوع لهنا في مركز الاتصال في برلين. استراحة الغداء في غرفة الاستراحة. ثم تأتي قائدة الفريق.
 A: Hallo! Ist hier noch frei? | أهلًا! المكان ده فاضي؟
 B: Klar, setz dich! Du bist neu, oder? Ich bin Lukas. Wir duzen uns hier alle. | أكيد، تفضلي بالجلوس! أنتِ جديدة، صحيح؟ أنا لوكاس. كلنا هنا نقول لبعضنا du.
 A: Freut mich, Lukas! Ich bin Hana. Ja, heute ist mein dritter Tag. | تشرفت يا لوكاس! أنا هنا. نعم، اليوم ثالث يوم لي.
@@ -86,7 +86,7 @@ gx: Wenn du fährst, gebe ich dir gern ein paar Tipps. | لو سافرت، أد�
 gq: Ich mache die Spätschicht, weil ich vormittags ___. | studiere ; studiere ich ; studieren | الفعل في الآخر.
 gq: Weißt du, ___ die Besprechung heute stattfindet? | ob ; dass ; weil | سؤال نعم/لا → ob.
 gq: Ich glaube, ___ Lukas heute Spätschicht hat. | dass ; ob ; wenn | رأي → dass.
-gq: ___ du Zeit hast, trinken wir einen Kaffee. | Wenn ; Weil ; Ob | شرط → Wenn.
+gq: ___ du Zeit hast, trinken wir einen Kaffee. | Wenn ; Dass ; Ob | شرط → Wenn.
 gq: Wenn du Hilfe brauchst, ___ mich an. | ruf ; du rufst ; rufst du nicht | بعد جملة wenn: الجملة الأساسية تبدأ بالفعل.
 gq: Ich bin müde, weil ich gestern lange ___. | gearbeitet habe ; habe gearbeitet ; gearbeitet | الفعل المصرّف (habe) في النهاية تمامًا.
 gq: Die Teamleiterin sagt, dass Hana sehr gut ___. | arbeitet ; arbeiten ; arbeitet sie | الفعل في الآخر.

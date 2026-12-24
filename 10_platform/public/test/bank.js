@@ -37,7 +37,7 @@ window.BANK = {
       { q: "Obwohl es stark regnete, ___ spazieren.", o: ["wir gingen", "gingen wir", "gehen wir"], a: 1, topic: "Satzbau / Konnektoren" },
       { q: "Die Wohnung ___ letztes Jahr komplett renoviert.", o: ["wird", "wurde", "war"], a: 1, topic: "Passiv" },
       { q: "Ich habe leider vergessen, die Tür ___.", o: ["abschließen", "zu abschließen", "abzuschließen"], a: 2, topic: "Infinitiv mit zu" },
-      { q: "___ des schlechten Wetters fand das Konzert statt.", o: ["Trotz", "Wegen", "Während"], a: 0, topic: "Genitiv-Präpositionen" },
+      { q: "___ des schlechten Wetters fand das Konzert statt.", o: ["Trotz", "Wegen", "Obwohl"], a: 0, topic: "Genitiv-Präpositionen" },
       { q: "Je mehr du übst, ___ besser sprichst du.", o: ["als", "desto", "so"], a: 1, topic: "je … desto" },
       { q: "Er tut so, als ___ er alles wüsste.", o: ["ob", "wenn", "dass"], a: 0, topic: "als ob" },
       { q: "Ich möchte mich um die Stelle als Pflegekraft ___.", o: ["bewerben", "anmelden", "vorstellen"], a: 0, topic: "Wortschatz Beruf" },

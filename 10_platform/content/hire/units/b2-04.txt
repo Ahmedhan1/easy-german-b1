@@ -19,7 +19,7 @@ listen: Deutschlandfunk – Nachrichten | https://www.deutschlandfunk.de/nachric
 
 w: der Router, - | الراوتر | router | Bitte schauen Sie auf Ihren Router.
 w: die Leuchte / das Lämpchen | اللمبة الصغيرة / الضوء | indicator light | Welche Lämpchen leuchten?
-w: leuchten / blinken | ينوّر / يرمش | to light up / to blink | Die Lampe „Internet“ blinkt rot.
+w: leuchten / blinken | يضيء / يومض | to light up / to blink | Die Lampe „Internet“ blinkt rot.
 w: neu starten | يعيد التشغيل | to restart | Bitte starten Sie den Router neu.
 w: der Stecker, - | الفيشة | plug | Ziehen Sie bitte den Stecker.
 w: die Steckdose, -n | البريزة | socket | Stecken Sie das Kabel wieder in die Steckdose.
@@ -58,7 +58,7 @@ B: Alle. Das Tablet und das Handy. Beim Handy geht es nur mit den mobilen Daten.
 A: Danke, das hilft mir sehr. Ich führe Sie jetzt Schritt für Schritt durch. Können Sie bitte zu Ihrem Router gehen? Das ist das weiße Kästchen mit den kleinen Lämpchen. | شكرًا، هذا يساعدني جدًا. سأوجّهكِ الآن خطوة بخطوة. هل يمكن أن تذهبي إلى الراوتر؟ هو الصندوق الأبيض الذي عليه لمبات صغيرة.
 B: Ja, ich stehe davor. | أيوه، أنا واقفة قدامه.
 A: Sehr gut. Welche Lämpchen leuchten, und welche Farbe haben sie? | ممتاز. أنهي لمبات منوّرة، ولونها إيه؟
-B: „Power“ ist grün. Bei „Internet“ blinkt es rot. | „Power“ أخضر. و„Internet“ يرمش أحمر.
+B: „Power“ ist grün. Bei „Internet“ blinkt es rot. | „Power“ أخضر. و„Internet“ يومض بالأحمر.
 A: Danke. Jetzt ziehen Sie bitte den Stecker aus der Steckdose. Warten Sie 30 Sekunden, und stecken Sie ihn dann wieder ein. Ich bleibe so lange dran. | شكرًا. الآن افصلي القابس من الكهرباء. انتظري 30 ثانية، ثم أعيديه. أنا معكِ على الخط.
 B: So … er ist wieder drin. Jetzt blinkt alles. | هكذا … أعدته. الآن كل شيء يرمش.
 A: Das ist normal, der Router startet neu. Das dauert etwa drei Minuten. Darf ich Sie in der Zeit noch etwas fragen, um den Fehler besser zu verstehen? Haben Sie gestern etwas am Router verändert? | هذا طبيعي، الراوتر يعيد التشغيل. حوالي 3 دقائق. هل تسمحين أن أسألكِ شيئًا في هذا الوقت حتى أفهم الخطأ أفضل؟ هل غيّرتِ أي شيء في الراوتر أمس؟
@@ -67,7 +67,7 @@ A: Das ist eine wichtige Information! Sehen Sie hinten das graue Kabel mit der A
 B: Oh … es war ein bisschen locker. Jetzt hat es geklickt. | أوه … كان مرخيًا قليلًا. الآن سمعت الطقّة.
 A: Perfekt. Und jetzt: Was sieht die Lampe „Internet“? | ممتاز. والآن: كيف لمبة „Internet“؟
 B: Sie ist grün! Und das Tablet zeigt das WLAN-Zeichen! | بقت خضرا! والتابلت ظهر عليه علامة الواي فاي!
-A: Wunderbar. Öffnen Sie bitte einmal eine Internetseite, damit wir sicher sind, dass alles funktioniert. | رائع. افتحي أي صفحة إنترنت من فضلك، عشان نتأكد إن كل حاجة شغالة.
+A: Wunderbar. Öffnen Sie bitte einmal eine Internetseite, damit wir sicher sind, dass alles funktioniert. | رائع. افتحي أي صفحة إنترنت من فضلك، لنتأكد أن كل شيء يعمل.
 B: Ja, die Seite der Arztpraxis geht auf. Vielen, vielen Dank! Sie haben das so ruhig erklärt. | نعم، فتح موقع العيادة. شكرًا، شكرًا جزيلًا! شرحت بهدوء كبير.
 A: Sehr gern, Frau Schuster. Ich notiere den Fall unter der Ticketnummer 77310. Falls es morgen vor der Sprechstunde wieder Probleme gibt, nennen Sie einfach diese Nummer. Alles Gute für morgen! | العفو يا سيدة شوستر. سأسجّل الحالة برقم تذكرة 77310. إذا حدثت مشكلة أخرى غدًا قبل الموعد، قولي هذا الرقم فقط. بالتوفيق غدًا!
 
@@ -81,13 +81,13 @@ gt: damit + Nebensatz | verschieden | Ich bleibe dran, damit Sie nicht allein si
 gt: Imperativ (Sie) | – | Starten Sie den Router bitte neu.
 gt: Imperativ trennbar | – | Stecken Sie den Stecker wieder ein.
 gx: Ich frage das, um den Fehler besser zu verstehen. | أسأل هذا لأفهم الخطأ أفضل.
-gx: Öffnen Sie bitte eine Internetseite, damit wir sicher sind. | افتحي صفحة إنترنت عشان نتأكد.
+gx: Öffnen Sie bitte eine Internetseite, damit wir sicher sind. | افتحي صفحة إنترنت لنتأكد.
 gx: Ziehen Sie bitte den Stecker und warten Sie 30 Sekunden. | اشيلي الفيشة واستني 30 ثانية.
 gq: Ich stelle diese Frage, ___ das Problem einzugrenzen. | um ; damit ; dass | نفس الفاعل → um … zu.
 gq: Ich notiere die Ticketnummer, ___ Sie sie morgen nennen können. | damit ; um ; weil | فاعل مختلف → damit.
 gq: Bitte starten Sie den Router neu, um die Verbindung zu ___. | prüfen ; prüft ; geprüft | um … zu + Infinitiv.
 gq: Um den Fehler ___, brauche ich die Seriennummer. | zu finden ; finden zu ; findet | zu قبل الـ Infinitiv في الآخر.
-gq: Stecken Sie das Kabel bitte wieder ___. | ein ; an ; zu | einstecken → ein في الآخر.
+gq: Stecken Sie das Kabel bitte wieder ___. | ein ; mit ; zu | einstecken → ein في الآخر.
 gq: ___ Sie bitte auf „Einstellungen“. | Tippen ; Tippst ; Getippt | Imperativ Sie → Tippen Sie.
 gq: Wir schicken einen Techniker, ___ das Problem schnell gelöst wird. | damit ; um ; zu | جملة فرعية بفاعل مختلف → damit.
 gq: Sie müssen das Kabel fest hineindrücken, um eine stabile Verbindung zu ___. | haben ; hat ; gehabt | um … zu haben.
@@ -110,7 +110,7 @@ tr: اشيل الفيشة واستنى 30 ثانية. | Ziehen Sie den Stecker u
 tr: أسأل هذا لأعرف إن كانت المشكلة في الراوتر. | Ich frage das, um herauszufinden, ob das Problem am Router liegt.
 tr: أنا معك على الخط. | Ich bleibe dran.
 tr: سأكتب كل شيء في التذكرة حتى لا تضطر إلى الشرح مرة أخرى. | Ich schreibe alles ins Ticket, damit Sie nicht alles noch einmal erklären müssen.
-tr: افتح صفحة إنترنت عشان نتأكد إن كل حاجة شغالة. | Öffnen Sie eine Internetseite, damit wir sicher sind, dass alles funktioniert.
+tr: افتح صفحة إنترنت لنتأكد أن كل شيء يعمل. | Öffnen Sie eine Internetseite, damit wir sicher sind, dass alles funktioniert.
 shadow: 3, 5, 9, 11, 13, 17, 19
 dict: 5, 9, 11, 13, 19
 
