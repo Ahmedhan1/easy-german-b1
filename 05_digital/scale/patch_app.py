@@ -111,6 +111,8 @@ ORDER_NEW = ('const nums = $$(".built .chip", item).map(c => (c.textContent.matc
 START_FIX = [
     ('<p class="notice"><b>Format:</b> ${esc(m.format)}', '<p class="notice">${m.format ? `<b>Format:</b> ${esc(m.format)}` : ""}'),
     ('<ol>${m.before_watch.map(p => `<li>${esc(p)}</li>`).join("")}</ol>', '<ol>${(m.before_watch || []).map(p => `<li>${esc(p)}</li>`).join("")}</ol>'),
+    # books 11-16 list the speakers as {name, role}: the Start tab said «[object Object], [object Object]»
+    ('esc(m.speakers.join(", "))', 'esc(m.speakers.map(x => (x && x.name) || x).join(", "))'),
 ]
 
 # marking (24 Dec): a question mark that is a chip of its own left a space at the end, so «hast du Geschwister ?» was marked wrong;
@@ -127,6 +129,11 @@ MARK_FIX = [
      '            why = (ok ? "" : "Lösung: " + (dg ? dg.sol : ins.map((_, k) => accepted(it, k, ins.length)[0]).join(" … ")) + ". ")'),
     # the right choice was nearly always a): the choices are mixed, the same way at every visit
     ('${it.options.map((o, j) => `<button class="opt" data-j="${j}" aria-pressed="false">${"abcdef"[j]}) ', '${mixOpts(it.options, id + i).map(({ o, j }, k) => `<button class="opt" data-j="${j}" aria-pressed="false">${"abcdef"[k]}) '),
+    # «Prüfen» with nothing filled in saved 0/n and counted the exercise as done (a «no article» gap may stay empty)
+    ('      chk.onclick = () => {\n        let got = 0, max = 0;\n',
+     '      chk.onclick = () => {\n        if (!$$(\'.opt[aria-pressed="true"]\', sec).length && !$$("input.gap", sec).some(x => x.value.trim()) && !$$(".built .chip", sec).length && !$$("select", sec).some(x => x.value)\n'
+     '          && !(ex.type === "gap" && ex.items.some(it => (it.answers || []).flat().some(a => /^\\s*[–-]?\\s*$|nothing|kein Artikel/i.test(String(a)))))) { $(".score", sec).textContent = "Bitte zuerst antworten."; say("Bitte zuerst antworten."); return; }\n'
+     '        let got = 0, max = 0;\n'),
     ('  const EXDATA = new Map();\n', '  function mixOpts(opts, key) { let h = 2166136261; for (const c of String(key) + opts[0]) h = Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0;\n'
      '    const r = opts.map((o, j) => ({ o, j })), n = /^(alle|beide.*|both.*|all of.*|none.*|kein[es]* (von|davon).*)$/i.test(String(opts[opts.length - 1]).trim()) ? r.length - 1 : r.length;\n'
      '    for (let i = n - 1; i > 0; i--) { h = Math.imul(h ^ (h >>> 15), 2246822507) >>> 0; h = (h ^ (h >>> 13)) >>> 0; const k = h % (i + 1); [r[i], r[k]] = [r[k], r[i]]; } return r; }\n'

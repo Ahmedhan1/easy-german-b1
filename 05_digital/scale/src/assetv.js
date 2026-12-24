@@ -3,7 +3,7 @@ export default {
  "day.js": "cfc1170261",
  "kursbuch.css": "6d8d950bbf",
  "kursbuch.js": "1b294f27c4",
- "reader.css": "aab7a56fa9",
+ "reader.css": "0316a27e59",
  "reader.js": "3967dd1fe8",
- "patch_app.py": "85cbf6d7c1"
+ "patch_app.py": "d13c34be7e"
 };
