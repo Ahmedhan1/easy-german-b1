@@ -3,7 +3,18 @@
 Branch `claude/modest-newton-xiq6q4` (from `improve/platform-qa` @ 0876ce8d). Head: see `git log -1`. main: only dr.yml changed.
 The original Codex workspace was not available; all work was rebuilt from 0876ce8d.
 
-## State 2026-12-24 evening (read this first): one place for the student, one place for the trainer
+## State 2026-12-24 night (read this first): full review by zones, client's complaints, new design
+- **Live:** website Pages `5c459bb2` = commit 470ba60c (rollback `1ec0b308`). Books Worker `easygerman-a1` `76b9e9e2` (rollback `0e69f4be`), Pages `easydeutsch` `43c824a5` (rollback `e2c14ec3`). live_smoke 97 (statistics host blocked here; an old copy of the unversioned `learn.js`, the versioned one is right), seo 235, bots 186.
+- **Client's complaints:** writing on the course book pages is always on (`reader/kursbuch.js`, test `kbwrite`); the trainer's page, file and reports count everything since the first day (test `trainer_progress`); a homework handed in on the homework page ticks its step at once (`today.js` OLD, test `handin_bar`).
+- **Packages:** `komplett` always opens A1 to C1, also with an old row; a second order joins the running plan (`joinPlan`, test `plan_orders`); sessions can be booked 5 days before their plan day; renewal button; phone numbers in all spellings (`phoneForms`).
+- **Safe saving:** progress of two devices is joined (`learnMerge`); a failed save is repeated (`learn.js` miss, test `save_retry`); database faults are tried again, stored as `service_state` `err:<address>` and shown to the admin (`oops`). `planOpen` stays under the 50 queries of the free plan.
+- **Books:** marking (word order, gaps in two parts), empty exercises are not counted, KV corrections in 8/13, 24/11, 26/18.
+- **Design:** `assets/polish.css` (last sheet of app and admin) and the icon font `fonts/dd-icons.woff2` (`tools/build_icon_font.py`); navy and gold on all public pages. Undo: revert 470ba60c.
+- **Tests:** `everybutton` (EB_VIEWS=, EB_MODE=look) and `daywalk` (PKG=, AT=volume/day) walk like a person. Days 6 to 17 of komplett walked.
+- **Open:** Arabic of the own books' grammar in dialect (`05_digital/scale/i18n/ar`, 46,000 words); 5 recordings to hear (zone F: sa9f0ab24, h128542af, he512c84b, f5aa7aa6d, fd84b609b); coarse words in books 14/1, 15/4, 8/17, 9/20 and alcohol in picture lines 9/7, 24/9; no live session dates on the site.
+- **Not tested:** signed-in live account (Turnstile), real Meet call, real payment, iPhone Safari.
+
+## State 2026-12-24 evening: one place for the student, one place for the trainer
 - **Live:** website Pages `f2125e82` = commit 61ca311c (rollback `f7c88fe0`). Books Worker `easygerman-a1` `242379ba` (rollback `2f4b5fdf`), Pages `easydeutsch` `3a62e6e7`. Live checks after the release: live_smoke 98 (one line: statistics script blocked in the sandbox), seo 235, bots 186.
 - **Why:** a paying student had handed in 12 times for 5 tasks (no "it arrived" message, an 80 % rule that asked for new versions, 15 old duplicate tasks), four different "todays", about 26 menu entries, and the publishers' books in no plan.
 - **One calculation** of the student's day (`dayData`, `dayCalc`, `dayOf` in `_worker.js`) for `/api/me/day`, `/api/admin/desk` and `/api/admin/student`. Lessons, homework and book chapters tick by themselves; the rest is ticked by hand. Tables `student_tasks`, `session_log` (created on first use).
