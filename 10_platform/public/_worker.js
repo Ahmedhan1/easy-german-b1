@@ -1563,6 +1563,7 @@ function dayCalc(v, D, X, n0 = 0) {
   const soft = new Set(), wk = new Map(); for (const l of lvs) { const m = X.maps && X.maps[l]; if (m) { m.soft.forEach((/** @type {string} */ k) => soft.add(k)); m.wk.forEach((/** @type {[string, number]} */ [k, w]) => wk.set(k, w)); } }
   const did = (/** @type {any} */ t) => {
     if (t.p) { const k = t.p.join("/"), s = X.hw.get(k); if (s) return s.status !== "redo"; if (X.cp.has(k) || (X.up[t.p[0]] && wk.has(k) && wk.get(k) <= X.up[t.p[0]])) return true;
+      if (X.pv && X.learn[t.p[1]]) { const x = X.learn[t.p[1]][t.p[2]]; if (x === 1 || x >= 80 || (x != null && CHW.includes(t.p[1]))) return true; }   // the preview marks its exercises in the browser
       return !wk.has(k) || soft.has(k) ? !!(X.learn[t.p[1]] && X.learn[t.p[1]][t.p[2]] != null) : false; }
     { const h = t.k === "kb" && t.kb ? X.hw.get(`${t.kb[0]}/book/${t.kb[1]}-${t.kb[2]}`) : t.k === "book" ? X.hw.get((/band(\d+)\/#(k\d+)/.exec(t.u || "") || []).slice(1).join("/book/")) : null; if (h) return h.status !== "redo"; }
     if (t.k === "kb" && t.kb) { const B = X.book[t.kb[0]]; if (!B) return false; let c = 0; for (const k of Object.keys(B.kd)) { const m = B.kd[k] && /:(\d+):page$/.exec(k); if (m && +m[1] >= t.kb[1] && +m[1] <= t.kb[2]) c++; } return c >= Math.ceil((t.kb[2] - t.kb[1] + 1) * 0.6); }
@@ -1571,8 +1572,8 @@ function dayCalc(v, D, X, n0 = 0) {
   const les = (/** @type {any} */ t) => !!t.p && !t.o && t.k !== "exam" && !soft.has(t.p.join("/")), ok = D.d.map((/** @type {any} */ d) => d.tasks.map((/** @type {any} */ t, /** @type {number} */ i) => did(t) || !!plan[`${v}/${d.n}`] || !!plan[`${v}/${d.n}_${i}`]));
   let lastL = 0; D.d.forEach((/** @type {any} */ d) => { if (d.tasks.some((/** @type {any} */ t) => les(t) && did(t))) lastL = d.n; });
   // a day is done when all its steps are done (or the student closed it); with a lesson of a later day done nobody is sent back for a card game or a book page
-  const done = D.d.map((/** @type {any} */ d, /** @type {number} */ j) => { if (plan[`${v}/${d.n}`] != null) return !!plan[`${v}/${d.n}`]; const L = d.tasks.filter(les);
-    return L.every(did) && (d.tasks.every((/** @type {any} */ t, /** @type {number} */ i) => t.o || ok[j][i]) || (L.length > 0 && lastL > d.n)); });
+  const done = D.d.map((/** @type {any} */ d, /** @type {number} */ j) => { if (plan[`${v}/${d.n}`] != null) return !!plan[`${v}/${d.n}`]; const L = d.tasks.filter(les), step = (/** @type {any} */ t) => did(t) || (X.pv && !!plan[`${v}/${d.n}_${d.tasks.indexOf(t)}`]);   // pv: the preview may skip an exercise
+    return L.every(step) && (d.tasks.every((/** @type {any} */ t, /** @type {number} */ i) => t.o || ok[j][i]) || (L.length > 0 && lastL > d.n)); });
   let last = lastL - 1; done.forEach((/** @type {boolean} */ x, /** @type {number} */ i) => { if (x) last = Math.max(last, i + 1); });
   const at = D.d.find((/** @type {any} */ d, /** @type {number} */ i) => !done[i] && (d.n > last || d.tasks.some(les))), pos = at ? at.n : 0, N = D.d.length, n = Math.min(N, Math.max(0, n0)) || pos || N;
   const d = D.d[n - 1];
@@ -1616,8 +1617,8 @@ function bookMap(D) {
 }
 /** @param {Env} env @param {any} u @param {any} en @param {any} E @param {string} l @param {number} band @param {string} base */
 async function bookDay(env, u, en, E, l, band, base) {
-  if (!en || u.role === "preview" || u.status !== "active" || !E.paid || !dailyVols(en).length) return { ok: true, day: null };
-  const X = (await dayData(env, [{ id: u.id, lic_key: u.lic_key, package: en.package }])).get(u.id), R = await dayOf(env, en, X, l); if (!R) return { ok: true, day: null };
+  if (!en || u.status !== "active" || !E.paid || !dailyVols(en).length) return { ok: true, day: null };
+  const X = (await dayData(env, [{ id: u.id, lic_key: u.lic_key, package: en.package }])).get(u.id); X.pv = u.role === "preview"; const R = await dayOf(env, en, X, l); if (!R) return { ok: true, day: null };
   const D = await planFile(env, R.v, l), lv = volLv(R.v), gate = /^[abc]\d-\d/.test(R.v) && R.pos > 0, M = D && gate ? bookMap(D) : /** @type {any} */ ({}), B = band ? bandInfo(band) : null, m = band ? M[band] : null, DB = env.DB, like = `/band${band}/%`;
   await noteTables(DB);
   const [un, go] = band ? await Promise.all([DB.prepare("SELECT COUNT(*) n FROM messages WHERE user_id = ?1 AND sender <> 'student' AND seen = 0 AND (go LIKE ?2 OR re IN (SELECT id FROM messages WHERE user_id = ?1 AND go LIKE ?2))").bind(u.id, like).first(), DB.prepare("SELECT DISTINCT go FROM messages WHERE user_id = ?1 AND sender <> 'student' AND go LIKE ?2 LIMIT 60").bind(u.id, like).all()]) : [null, null];
@@ -2263,6 +2264,17 @@ const hwMark = (/** @type {any} */ s, finalRequired = false) => {
   const g = aiMark(s.ai); if (g == null) return { st: "wait", sub: s.id };   // no AI mark: the trainer's grade decides
   return { st: g >= CPASS ? "pass" : "low", g, by: "ai", sub: s.id };
 };
+// what the plan of the days has opened so far in one level ("gram|a1-praesens"): the plan leads the student, so a lesson of a day
+// that is open is never locked by the order of the course. Worked out once per request.
+const PLAN_OPEN = new WeakMap();
+/** @param {Env} env @param {any} u @param {string} lv @returns {Promise<Set<string>>} */
+async function planOpen(env, u, lv) {
+  let M = PLAN_OPEN.get(u); if (!M) PLAN_OPEN.set(u, M = {}); if (M[lv]) return M[lv];
+  return (M[lv] = (async () => { const o = /** @type {Set<string>} */ (new Set()), en = /** @type {any} */ (await enrollment(env, u.id)), vols = en ? dailyVols(en) : []; if (!vols.some((v) => volLv(v) === lv)) return o;
+    const X = (await dayData(env, [{ id: u.id, lic_key: u.lic_key, package: en.package }])).get(u.id), R = await dayOf(env, en, X, "ar"); if (!R) return o;
+    const at = vols.indexOf(R.v); for (let i = 0; i <= at; i++) if (volLv(vols[i]) === lv) { const D = await planFile(env, vols[i], "ar"); for (const d of (D && D.d) || []) if (i < at || !R.pos || d.n <= R.pos) for (const t of d.tasks) if (t.p && t.p[0] === lv) o.add(`${t.p[1]}|${t.p[2]}`); }
+    return o; })().catch(() => new Set()));
+}
 // the state of one student's course: every lesson with pass / open / lock and why, every week, the next step
 /** @param {Env} env @param {{ id: number }} u @param {string} lv @param {any} E */
 async function courseState(env, u, lv, E) {
@@ -2318,6 +2330,7 @@ async function courseState(env, u, lv, E) {
     weeks.push({ w, open: !gate || open, done, staff, items, extra, miss: done ? [] : req.filter((o) => !okd(o)).map((o) => ({ k: o.k, id: o.id, t: o.t, st: o.st, g: o.g ?? o.best ?? null })) });
     if (gate && !free && !done) open = false;
   }
+  if (gate && weeks.some((x) => x.items.some((/** @type {any} */ o) => o.lock))) { const op = await planOpen(env, u, lv); if (op.size) for (const x of weeks) for (const o of x.items) if (o.lock && op.has(o.k + "|" + o.id)) delete o.lock; }
   // the one next step: the first lesson to do (open, not passed, not just waiting for a grade); else what the course waits for
   let next = null, waiting = null;
   for (const wk of weeks) { if (!wk.open) break;
@@ -3318,7 +3331,7 @@ async function studentApi(req, env, p, ctx) {
       if (t && t.n >= CTRY.n) return json({ ok: false, error: "tries", wait_ms: Math.max(0, Date.parse(String(t.f)) + CTRY.ms - Date.now()) }, 429); }
     const ans = Array.isArray(b.ans) ? b.ans.slice(0, Q.length) : [], res = Q.map((q, i) => cRight(q, ans[i]));
     const right = res.filter(Boolean).length, score = courseScore(right, Q.length), pass = coursePass(right, Q.length);
-    if (S.gate) {
+    if (S.gate || u.role === "preview") {   // the preview counts too: its day of the plan has to go on like a student's
       await DBc.batch([DBc.prepare("INSERT INTO course_tries (user_id, level, k, item, created, score) VALUES (?1,?2,?3,?4,?5,?6)").bind(u.id, lv, k, id, now(), score),
         DBc.prepare("INSERT INTO course_progress (user_id, level, k, item, best, tries, passed, last) VALUES (?1,?2,?3,?4,?5,1,?6,?7) ON CONFLICT(user_id, level, k, item) DO UPDATE SET best = MAX(best, excluded.best), tries = tries + 1, passed = COALESCE(passed, excluded.passed), last = excluded.last")
           .bind(u.id, lv, k, id, score, pass ? now() : null, now())]); }
@@ -3471,7 +3484,7 @@ async function studentApi(req, env, p, ctx) {
   if (p === "/api/me/day" && Mth === "GET") {
     const q = new URL(req.url).searchParams, E = await entitlements(env, req, u), en = !enr ? null : isPreview ? { ...enr, package: "komplett" } : enr;
     if (!en || u.status !== "active" || !E.paid || !dailyVols(en).length) return json({ ok: true, day: null, tasks: [], hw: { redo: [], wait: 0, back: 0 } }, 200, { "Cache-Control": "no-store" });
-    const X = (await dayData(env, [{ id: u.id, lic_key: u.lic_key, package: en.package }])).get(u.id), R = await dayOf(env, en, X, lang(q.get("l") || u.lang), { v: String(q.get("v") || ""), n: int(q.get("n")) });
+    const X = (await dayData(env, [{ id: u.id, lic_key: u.lic_key, package: en.package }])).get(u.id); X.pv = isPreview; const R = await dayOf(env, en, X, lang(q.get("l") || u.lang), { v: String(q.get("v") || ""), n: int(q.get("n")) });
     const old = new Date(Date.now() - 3 * 864e5).toISOString();
     return json({ ok: true, ...(R || { day: null }), tasks: X.tasks.filter((/** @type {any} */ t) => !t.done || t.done > old).map(taskRow), hw: hwCounts(X) }, 200, { "Cache-Control": "no-store" });
   }
@@ -3484,12 +3497,12 @@ async function studentApi(req, env, p, ctx) {
   }
   // the books site: the student's day inside a book (GET), a step without an exercise ticked there (POST)
   if (p === "/api/me/bookday") {
-    const q = new URL(req.url).searchParams, l = lang(q.get("l") || u.lang), band = int(q.get("band"));
+    const q = new URL(req.url).searchParams, l = lang(q.get("l") || u.lang), band = int(q.get("band")), en = enr && isPreview ? { ...enr, package: "komplett" } : enr;
     if (Mth === "POST") { const b = await body(req, 500), v = String(b.v || ""), n = int(b.n), i = int(b.i); if (await limited(env, "bkd:" + u.id, 400, 86400)) return json({ ok: false, error: msg(req, "many") }, 429);
-      const D = /^[a-z0-9-]{3,14}$/.test(v) && enr && dailyVols(enr).includes(v) ? await planFile(env, v, "ar") : null, t = D && D.d[n - 1] && D.d[n - 1].tasks[i]; if (!t || t.p) return json({ ok: false }, 400);
+      const D = /^[a-z0-9-]{3,14}$/.test(v) && en && dailyVols(en).includes(v) ? await planFile(env, v, "ar") : null, t = D && D.d[n - 1] && D.d[n - 1].tasks[i]; if (!t || t.p) return json({ ok: false }, 400);
       await learnTable(DB); await DB.prepare("INSERT INTO learn_progress (user_id, data, summary, updated) VALUES (?1, json_object('plan', json_object(?2, 1)), '{}', ?3) ON CONFLICT(user_id) DO UPDATE SET data = json_set(json_set(data, '$.plan', json(COALESCE(json_extract(data, '$.plan'), '{}'))), ?4, 1), updated = excluded.updated").bind(u.id, `${v}/${n}_${i}`, Date.now(), `$.plan."${v}/${n}_${i}"`).run(); }
     else if (Mth !== "GET") return json({ ok: false }, 405);
-    return json(await bookDay(env, u, enr, await entitlements(env, req, u), l, band, new URL(req.url).origin), 200, { "Cache-Control": "private, no-store" });
+    return json(await bookDay(env, u, en, await entitlements(env, req, u), l, band, new URL(req.url).origin), 200, { "Cache-Control": "private, no-store" });
   }
   if (p === "/api/placement" && Mth === "POST") {
     if (u.role === "preview") return json({ ok: false, error: "هذا وضع معاينة: الاختبار لا يُسجَّل ولا يذهب للمراجعة. جرّبه بحساب طالب لو تريد أن ترى النتيجة." }, 400);
@@ -3729,7 +3742,7 @@ async function studentApi(req, env, p, ctx) {
   }
   // a chapter or the pages of a course book, handed in from the book: a homework of its own per place, a new version replaces the old one
   if (p === "/api/me/bookwork" && Mth === "POST") {
-    if (isPreview) return json({ ok: false, error: "preview" }, 403); await hwTables(env);
+    if (isPreview) return json({ ok: false, preview: true, error: "وضع المعاينة: زر التسليم يعمل عند الطالب ويصل لمدرّبه. من هنا لا يُرسل شيء." }); await hwTables(env);
     if (await limited(env, "bkw:" + u.id, 60, 86400)) return json({ ok: false, error: msg(req, "many") }, 429);
     const b = await body(req, 20000), band = int(b.band), B = bandInfo(band), E = await entitlements(env, req, u), text = str(b.text, 5000).trim(), k = int(b.k), a0 = int(b.from), z0 = int(b.to), unit = /^[A-Z0-9-]{3,20}$/i.test(b.unit || "") ? String(b.unit) : "";
     if (!B || !(E.all || (E.levels || []).includes(B.level)) || !(k || (unit && a0 > 0 && z0 >= a0))) return json({ ok: false }, 400);

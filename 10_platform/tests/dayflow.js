@@ -17,12 +17,13 @@ const GR = JSON.parse(fs.readFileSync(__dirname + '/../public/learn/grammar.json
   const D = JSON.parse(fs.readFileSync(__dirname + '/../public/learn/daily/a1-60-0.ar.json')).d, gi = D[0].tasks.findIndex((x) => x.k === 'gram'), g = D[0].tasks[gi];
   let p = await open('#home'); await p.waitForSelector('#tdSteps li'); t('day 1: all steps under one another', await p.locator('#tdSteps li').count() === D[0].tasks.filter((x) => !x.o).length);
   await p.locator(`#tdSteps li[data-step="${gi}"] [data-st]`).click(); await p.waitForSelector('#gPl'); await p.waitForSelector('#stepEnd');
-  t('the end of the lesson names the next step of the day', await p.locator('#stepEnd [data-next]').count() === 1 && await p.locator('#stepEnd bdi').count() === 1, await p.locator('#stepEnd').innerText());
+  t('the end of the lesson says what is missing and leads to the questions', await p.locator('#stepEnd [data-ex]').count() === 1 && !(await p.locator('#stepEnd [data-next]').count()), await p.locator('#stepEnd').innerText());
   t('no button to the next grammar lesson', await p.locator('.gnext:visible, #cNav:visible').count() === 0 && await p.locator('#view').evaluate((v, me) => ![...v.querySelectorAll('[data-lgo]')].some((x) => x.offsetParent && JSON.parse(x.dataset.lgo)[0] === 'gram' && JSON.parse(x.dataset.lgo)[2] !== me), g.p[2]));
   t('the end card is the last thing on the page', await p.locator('#view').evaluate((v) => v.lastElementChild.id === 'stepEnd'));
   const h0 = p.url();
-  await p.locator('#stepEnd [data-next]').click(); await p.waitForTimeout(1500); t('an exercise that is not passed keeps the student here', p.url() === h0);
-  await p.locator('#stepEnd [data-home]').click(); await p.waitForSelector('#tdSteps .now'); await p.waitForTimeout(500); t('«back to my day» shows the step that is next', await p.locator('#tdSteps .now').evaluate((e) => { const r = e.getBoundingClientRect(); return r.top >= 0 && r.top < innerHeight; }));
+  await p.locator('#stepEnd [data-ex]').click(); await p.waitForTimeout(1500); t('its button shows the questions, on the same page', p.url() === h0 && await p.locator('[id^="qz-"] .qz').first().evaluate((e) => { const r = e.getBoundingClientRect(); return r.top > 0 && r.top < innerHeight; }));
+
+  await p.locator('#stepBar [data-home]').click(); await p.waitForSelector('#tdSteps .now'); await p.waitForTimeout(500); t('«back to my day» shows the step that is next', await p.locator('#tdSteps .now').evaluate((e) => { const r = e.getBoundingClientRect(); return r.top >= 0 && r.top < innerHeight; }));
   // --- lists: later days closed
   await p.goto(L + '/app/?lang=ar&x=2#gram/A1'); await p.waitForSelector('.plock', { timeout: 15000 }); await p.waitForTimeout(400); const st = await p.evaluate(() => ({ open: [...document.querySelectorAll('#view .pc .btn:not(.plock)')].filter((x) => x.offsetParent).length, lock: [...document.querySelectorAll('#view .plock')].filter((x) => x.offsetParent).length, rest: !!document.querySelector('.plR') }));
   t('grammar list: today open, two ahead shown closed, the rest folded', st.open === 1 && st.lock === 2 && st.rest, st);

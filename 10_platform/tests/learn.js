@@ -50,7 +50,7 @@ const DS = (() => { const w = {}; new Function('window', 'document', 'Audio', 'f
     // home: «today» card
     await p.goto(L + '/app/#home'); await p.waitForSelector('#tdSteps', { timeout: 15000 }).catch(() => {});
     ok(lg + ': home shows the steps of the day', !!(await p.$('#tdSteps li.now')));
-    if (vp.width > 900) ok(lg + ': nav shows the three groups', (await p.$$('#nav details.ngd')).length === 3);
+    if (vp.width > 900) ok(lg + ': nav shows its groups, every one open', await p.$$eval('#nav details.ngd', (g) => g.length >= 3 && g.every((x) => x.open)));
     // learning path
     await openTab(p, 'learn'); await p.waitForSelector('.lw');
     ok(lg + ': learning path has 13 steps (grammar first, then vocabulary)', (await p.$$('.lw')).length === 13 && /gram/.test(await p.$eval('.lw [data-lgo]', (e) => e.dataset.lgo)));
@@ -110,7 +110,8 @@ const DS = (() => { const w = {}; new Function('window', 'document', 'Audio', 'f
     if (cardsBtn) { await cardsBtn.click(); await p.waitForSelector('.fc .de1');
       for (let k = 0; k < 3; k++) { await p.click('#wShow'); await p.click(k === 1 ? '#wNo' : '#wOk'); }
       ok(lg + ': flashcards: show meaning, knew / not yet', !!(await p.$('.fc')));
-      await p.click('.topline [data-lgo]'); await p.waitForSelector('[data-starter]'); }
+      await p.waitForSelector('#stepBar', { timeout: 4000 }).catch(() => {}); if (await p.isVisible('.topline [data-lgo]')) await p.click('.topline [data-lgo]'); else await p.goBack();   // inside a step of the day the step bar leads, the page's own back button is hidden
+      await p.waitForSelector('[data-starter]'); }
     else ok(lg + ': flashcards (nothing due)', true);
     const typeBtn = await p.$('[data-lgo*="type"]');
     if (typeBtn) { await typeBtn.click(); await p.waitForSelector('#wIn');
