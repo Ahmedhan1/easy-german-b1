@@ -5,7 +5,7 @@
 const { chromium } = require('playwright'); const { appReady, openTab, tabs } = require('./_nav');
 const { STUDENT, ensureStudent } = require('./fixture');
 const L = (process.env.BASE || 'http://127.0.0.1:8788').replace(/\/$/, '');
-const PUB = ['/', '/shop/', '/test/', '/contact', '/privacy', '/courses/a1/', '/goethe-telc/', '/german-for-work/', '/verify/', '/account/'];
+const PUB = ['/', '/shop/', '/test/', '/contact', '/privacy', '/courses/a1/', '/goethe-telc/', '/german-for-work/', '/verify/', '/account/', '/en/', '/de/', '/grammar/', '/grammar/a1-artikel/', '/en/grammar/c1-konnektoren/', '/exam/', '/exam/goethe-b1/', '/guide/german-courses-for-arabic-speakers/', '/guide/german-questions/', '/about/', '/german-online-gulf/'];
 let pass = 0, fail = 0; const ok = (n, c, x = '') => { c ? pass++ : fail++; console.log((c ? 'PASS ' : 'FAIL ') + n + (x ? ' — ' + x : '')); };
 const probe = (p) => p.evaluate(() => {
   const W = innerWidth, out = [], small = [];

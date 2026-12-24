@@ -29,7 +29,7 @@ step "python syntax (tools)" py_syntax
 step "book reader asset versions" stamps
 smimg() { python3 "$PLAT/tools/sitemap_images.py" --check; }
 step "sitemap lists page images (Google Images)" smimg
-for t in assetstamp.mjs aikeys_unit.mjs cf_unit.mjs publicsync.mjs audio_refs.mjs books_clean.mjs books_unit.mjs typecheck.mjs query_plans.mjs learn_images.mjs; do step "unit: ${t%.*}" unit "$t"; done
+for t in assetstamp.mjs aikeys_unit.mjs cf_unit.mjs publicsync.mjs audio_refs.mjs books_clean.mjs books_unit.mjs typecheck.mjs query_plans.mjs learn_images.mjs indexnow_unit.mjs; do step "unit: ${t%.*}" unit "$t"; done
 # the Arcade upload to the private bucket, against a local stand-in of the R2 API (resume, batches, failures, no overwrite, no delete)
 arcsync() { (cd "$PLAT" && python3 tests/arcade_r2_sync_test.py > /tmp/fast_arcsync.log 2>&1) || { tail -20 /tmp/fast_arcsync.log; return 1; }; }
 booksconf() { python3 "$PLAT/tests/books_config.py"; }

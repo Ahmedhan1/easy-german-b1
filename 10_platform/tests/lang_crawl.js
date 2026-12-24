@@ -5,6 +5,7 @@
 const { chromium } = require('playwright'); const fs = require('fs');
 const B = (process.env.BASE || 'http://127.0.0.1:8788').replace(/\/$/, ''), OUT = process.env.OUT || '';
 const LANGS = (process.env.LANGS || 'en,de,ar').split(',');
+const TABS = +process.env.TABS || 4;
 let pass = 0, fail = 0; const rows = [];
 const ok = (n, c, x = '') => { c ? pass++ : fail++; if (!c || process.env.VERBOSE) console.log((c ? 'PASS ' : 'FAIL ') + n + (x && !c ? ' — ' + x : '')); return c; };
 const AR = /[؀-ۿ]/g, LAT = /[A-Za-zÄÖÜäöüß]/g;
@@ -18,11 +19,12 @@ const AR = /[؀-ۿ]/g, LAT = /[A-Za-zÄÖÜäöüß]/g;
   for (const lang of LANGS) {
     const ctx = await br.newContext({ viewport: { width: 390, height: 844 }, locale: lang === 'ar' ? 'ar-EG' : lang });
     await ctx.addInitScript((l) => { try { if (!sessionStorage.getItem('lc')) { localStorage.setItem('dd_lang', l); sessionStorage.setItem('lc', '1'); } } catch {} }, lang);
-    for (const u of urls) {
+    if (/127\.0\.0\.1|localhost/.test(B)) await ctx.route((u) => !u.href.startsWith(B) || u.pathname === '/api/activity', (r) => r.request().url().startsWith(B) ? r.fulfill({ status: 200, contentType: 'application/json', body: '{}' }) : r.abort());   // locally: other hosts hang in the sandbox, and the visit counter allows few calls a minute
+    const todo = [...urls], one = async (u) => {
       const p = await ctx.newPage(); const errs = [], bad = [];
       p.on('pageerror', (e) => e.message === 'gis is not defined' || errs.push(e.message.slice(0, 120)));
       // ignored: the guest sign-in check (401 /api/me) and Cloudflare's security-check widget, which logs styled noise and cannot reach its server from a sandbox
-      const noise = (t) => /^%c/.test(t) || /status of 401/.test(t) || (/127\.0\.0\.1|localhost/.test(B) && /GSI_LOGGER|status of 403/.test(t));   // locally Google sign-in refuses the 127.0.0.1 origin
+      const noise = (t) => /^%c/.test(t) || /status of 401/.test(t) || (/127\.0\.0\.1|localhost/.test(B) && /GSI_LOGGER|status of 403|ERR_TUNNEL_CONNECTION_FAILED|ERR_FAILED/.test(t));   // locally Google sign-in refuses the 127.0.0.1 origin, and the sandbox cannot reach Google and the security check
       p.on('console', (m) => { if (m.type() === 'error' && !noise(m.text())) errs.push('console: ' + m.text().slice(0, 120)); });
       p.on('response', (r) => { const s = r.status(); if (s >= 400 && r.url().startsWith(B) && !(s === 401 && /\/api\/me$/.test(new URL(r.url()).pathname))) bad.push(s + ' ' + new URL(r.url()).pathname); });
       let final = u, arShare = 0;
@@ -30,7 +32,7 @@ const AR = /[؀-ۿ]/g, LAT = /[A-Za-zÄÖÜäöüß]/g;
         await p.goto(B + u, { waitUntil: 'load', timeout: 30000 });
         await p.waitForLoadState('networkidle', { timeout: 8000 }).catch(() => {}); await p.waitForTimeout(400);
         final = new URL(p.url()).pathname;
-        const txt = await p.evaluate(() => { const c = document.body.cloneNode(true); c.querySelectorAll('script,style,[lang=ar],.lang-note,[aria-hidden=true]').forEach((x) => x.remove()); return c.innerText; });
+        const txt = await p.evaluate((ar) => { const c = document.body.cloneNode(true); c.querySelectorAll('script,style,.lang-note,[aria-hidden=true],' + (ar ? 'bdi[lang=de]' : '[lang=ar]')).forEach((x) => x.remove()); return c.innerText; }, lang === 'ar');   // German examples marked as German are not the page's language
         const a = (txt.match(AR) || []).length, l = (txt.match(LAT) || []).length; arShare = a / Math.max(1, a + l);
         const links = await p.evaluate(() => [...document.querySelectorAll('a[href]')].map((a) => a.getAttribute('href')).filter((h) => h.startsWith('/') && !h.startsWith('//')));
         for (const h of links) { const k = h.split('#')[0].split('?')[0] || '/'; if (!linkStatus.has(k)) linkStatus.set(k, { from: u, s: null }); }
@@ -42,7 +44,8 @@ const AR = /[؀-ۿ]/g, LAT = /[A-Za-zÄÖÜäöüß]/g;
       ok(`${lang} ${u}: no broken files`, !bad.length, bad.slice(0, 3).join(', '));
       rows.push([lang, u, final, Math.round(arShare * 100), errs.length, bad.length, errs.slice(0, 2).join(' | ').replace(/\t/g, ' '), bad.slice(0, 3).join(',')].join('\t'));
       await p.close();
-    }
+    };
+    await Promise.all([...Array(TABS)].map(async () => { while (todo.length) await one(todo.shift()); }));   // several pages at a time
     await ctx.close();
   }
   // internal links: every one answers (no 404/500)

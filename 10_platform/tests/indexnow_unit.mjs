@@ -1,0 +1,20 @@
+// IndexNow for the whole sitemap (public/_worker.js, indexNowAll): node tests/indexnow_unit.mjs – no network, the call is recorded.
+import fs from "node:fs";
+const w = fs.readFileSync(new URL("../public/_worker.js", import.meta.url), "utf8"), i = w.indexOf("async function indexNowAll"), j = w.indexOf("/** @param {Env} env the cron's call: today's topic first");
+const mk = new Function("fetch", `const SITE="https://dabeideutsch.com",int=(v,d=0)=>Number.isFinite(+v)?Math.round(+v):d,now=()=>"t";${w.slice(i, j)};return {indexNowAll,sitemapUrls};`);
+let pass = 0, fail = 0, status = 200; const ok = (n, c, x = "") => { c ? pass++ : fail++; console.log((c ? "PASS " : "FAIL ") + n + (x ? " — " + x : "")); };
+const sent = [], F = mk(async (u, o) => { sent.push(JSON.parse(o.body)); return { status }; });
+let xml = fs.readFileSync(new URL("../public/sitemap.xml", import.meta.url), "utf8"), row = null, writes = 0;
+const env = (x = {}) => ({ ASSETS: { fetch: async () => new Response(xml) }, DB: { prepare: (q) => ({ first: async () => row, bind: (v) => ({ run: async () => { writes++; row = { v }; } }) }) }, ...x });
+const N = F.sitemapUrls(xml).length;
+ok("the pages of the sitemap are read, pictures are not", N > 200 && F.sitemapUrls(xml).every((u) => !/\.(jpg|webp|png)$/.test(u)), String(N));
+for (let k = 0; k < 6; k++) await F.indexNowAll(env());
+const all = sent.flatMap((x) => x.urlList);
+ok("every page is announced exactly once, at most 100 per call", all.length === N && new Set(all).size === N && sent.every((x) => x.urlList.length <= 100), `${sent.length} calls`);
+ok("one small write per call, none when nothing changed", writes === sent.length);
+ok("host and key file are ours", sent.every((x) => x.host === "dabeideutsch.com" && fs.existsSync(new URL("../public/" + x.key + ".txt", import.meta.url)) && x.keyLocation.endsWith(x.key + ".txt")));
+sent.length = 0; xml = xml.replace("</urlset>", "<url><loc>https://dabeideutsch.com/new/</loc><lastmod>2027-01-01</lastmod></url></urlset>"); status = 429;
+const w0 = writes, v0 = row.v; await F.indexNowAll(env()); ok("refused (429): nothing is noted, so it is tried again later", writes === w0 && row.v === v0);
+status = 200; await F.indexNowAll(env()); ok("a changed sitemap starts again", sent.length === 2 && row.v.endsWith("|100"));
+sent.length = 0; await F.indexNowAll(env({ STANDBY: "1" })); await F.indexNowAll(env({ AI_MOCK: "1" })); ok("nothing is sent from the standby site or from tests", !sent.length);
+console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);

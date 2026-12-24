@@ -2681,6 +2681,15 @@ ${x.gram ? `<div class="card"><h2 style="font-size:22px;margin-top:0">القاع
 <div class="card" style="margin:18px 0;text-align:center;background:linear-gradient(135deg,#FFF4CC,#fff)"><h2 style="font-size:22px;margin-top:0">نفس الموضوع بمستوى A1 وA2 وB2 وC1</h2><p>داخل المنصة تسمع النص بصوت ألماني، وتضغط على أي كلمة لمعناها، وتجيب عن الأسئلة، وتكتب رأيك فيُصحَّح.</p><a class="btn gold" href="/account/#register">أنشئ حسابًا مجانيًا</a> <a class="btn navy" href="/test/">اختبر مستواك</a></div>
 ${M.some((q) => q.key !== m[1]) ? `<h2 style="font-size:24px">مواضيع أخرى</h2>${cards(M.filter((q) => q.key !== m[1]).slice(0, 6))}` : ""}</div></section>` });
 }
+/** the public pages above, built once per 10 minutes and data centre: visits of search engines do not read the database. The
+ * pages are the same for everyone (no account, no prices per person), so the shared cache is safe. @param {Request} req @param {Env} env @param {any} ctx @param {string} p */
+async function magCached(req, env, ctx, p) {
+  const local = ["localhost", "127.0.0.1"].includes(new URL(req.url).hostname), C = local ? null : /** @type {any} */ (/** @type {any} */ (globalThis).caches || {}).default, key = SITE + p;
+  const hit = C && await C.match(key).catch(() => null); if (hit) return hit;
+  const r = await magPublic(req, env, p);
+  if (C && r.status === 200 && /max-age=600/.test(r.headers.get("Cache-Control") || "") && ctx && ctx.waitUntil) ctx.waitUntil(C.put(key, r.clone()).catch(() => {}));
+  return r;
+}
 /** tells the search engines behind Bing, Copilot, ChatGPT search and others about a new page (IndexNow) @param {Env} env @param {string} key */
 async function indexNow(env, key) {
   if (env.AI_MOCK || env.STANDBY) return; const k = "cbb0fa6fa5b40929499e36242c689b28";
@@ -2711,6 +2720,21 @@ async function liveRemind(env) {
   }
   return L.length;
 }
+/** the same for every page of sitemap.xml: once per change of the file (its date and size), 100 addresses per call of the cron.
+ * The state is one small row in service_state ("indexnow": version|next address). @param {Env} env */
+async function indexNowAll(env) {
+  if (env.AI_MOCK || env.STANDBY) return null;
+  const xml = await (await env.ASSETS.fetch(new Request(SITE + "/sitemap.xml"))).text(), L = sitemapUrls(xml), ver = `${L.length}.${xml.length}.${(xml.match(/<lastmod>[^<]*/g) || []).sort().pop() || ""}`;
+  const r = /** @type {any} */ (await env.DB.prepare("SELECT v FROM service_state WHERE k = 'indexnow'").first()), [v, n] = String(r ? r.v : "").split("|"), from = v === ver ? int(n) : 0;
+  if (!L.length || from >= L.length) return null;
+  const k = "cbb0fa6fa5b40929499e36242c689b28", list = L.slice(from, from + 100);
+  const a = await fetch("https://api.indexnow.org/indexnow", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ host: "dabeideutsch.com", key: k, keyLocation: `${SITE}/${k}.txt`, urlList: list }), signal: AbortSignal.timeout(8000) });
+  if (a.status !== 200 && a.status !== 202) return { status: a.status, from };   // tried again an hour later (the caller's gate)
+  await env.DB.prepare("INSERT INTO service_state (k, v, at) VALUES ('indexnow', ?1, ?2) ON CONFLICT(k) DO UPDATE SET v = excluded.v, at = excluded.at").bind(`${ver}|${from + list.length}`, now()).run();
+  return { status: a.status, sent: from + list.length, of: L.length };
+}
+/** the page addresses of a sitemap (not the pictures) @param {string} xml */
+const sitemapUrls = (xml) => [...xml.matchAll(/<url>\s*<loc>([^<]+)<\/loc>/g)].map((m) => m[1]).filter((u) => u.startsWith(SITE + "/"));
 /** @param {Env} env the cron's call: today's topic first, then one step of writing (at most one step every 5 minutes) */
 async function cronTick(env) {
   const out = /** @type {any} */ ({ mag: null, step: null });
@@ -2719,6 +2743,7 @@ async function cronTick(env) {
     if (out.mag && out.mag.published) await indexNow(env, out.mag.key).catch(() => {});
     if (await env.DB.prepare("INSERT INTO service_state (k, v, at) VALUES ('mag_step', '', ?1) ON CONFLICT(k) DO UPDATE SET at = excluded.at WHERE service_state.at < ?2 RETURNING k").bind(now(), new Date(Date.now() - 3e5).toISOString()).first()) out.step = await magStep(env).catch((e) => ({ error: String(e.message || e).slice(0, 200) }));
   }
+  if (await env.DB.prepare("INSERT INTO service_state (k, v, at) VALUES ('indexnow_try', '', ?1) ON CONFLICT(k) DO UPDATE SET at = excluded.at WHERE service_state.at < ?2 RETURNING k").bind(now(), new Date(Date.now() - 36e5).toISOString()).first()) out.inow = await indexNowAll(env).catch((e) => ({ error: String(e.message || e).slice(0, 100) }));
   out.remind = await liveRemind(env).catch((e) => String(e.message || e).slice(0, 100));
   await env.DB.prepare("INSERT INTO service_state (k, v, at) VALUES ('tick', ?1, ?2) ON CONFLICT(k) DO UPDATE SET v = excluded.v, at = excluded.at").bind(JSON.stringify(out).slice(0, 2000), now()).run();
   return out;
@@ -5113,7 +5138,7 @@ export default {
       return new Response(r.body, { status: r.status, headers: h });
     }
     if (p.startsWith("/arcade/media/")) { if (!env.SECRET) return new Response("server not configured", { status: 500 }); try { return await arcadeMedia(req, env, p); } catch { return new Response("error", { status: 500 }); } }
-    if (req.method === "GET" && (p.startsWith("/magazin/") || p === "/sitemap-magazin.xml" || p === "/llms-full.txt")) { try { return await magPublic(req, env, p); } catch { return env.ASSETS.fetch(new Request(new URL(p === "/llms-full.txt" ? "/llms.txt" : p.startsWith("/magazin/") ? "/magazin/" : "/404", req.url))); } }
+    if (req.method === "GET" && (p.startsWith("/magazin/") || p === "/sitemap-magazin.xml" || p === "/llms-full.txt")) { try { return await magCached(req, env, ctx, p); } catch { return env.ASSETS.fetch(new Request(new URL(p === "/llms-full.txt" ? "/llms.txt" : p.startsWith("/magazin/") ? "/magazin/" : "/404", req.url))); } }
     if (!p.startsWith("/api/") && p !== "/trial/book-data.js") {
       const asset = await env.ASSETS.fetch(req);
       if (req.method !== "GET" || !asset.ok || !asset.headers.get("Content-Type")?.includes("text/html") || p.startsWith("/admin/")) return asset;
