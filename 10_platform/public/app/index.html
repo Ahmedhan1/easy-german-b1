@@ -90,7 +90,7 @@ body{background:#F2F4F8}.shell{display:grid;grid-template-columns:250px minmax(0
 /* phones: the logo keeps its size, the plan chip shows its first word; the lock sits on the picture; the back button never covers the message field */
 @media(max-width:900px){.nav>a,.nav>a img{flex:none}#plChip{flex:0 1 auto;min-width:0}}
 @media(max-width:480px){#plChip .plr{display:none}#plChip{padding:5px 9px!important;font-size:12px!important}.nav{gap:6px;padding:6px 8px}.nav img{height:22px}.nav .lsw{gap:3px}.nav .lsw button{padding:0 5px;font-size:13px}.pkg{align-items:flex-start}}
-@media(max-width:370px){#plChip{display:none}}
+@media(max-width:470px){#plChip{display:none}.nav .mhead small{display:inline}}.nav .mhead small{color:#F6C453;font-weight:700;margin-inline-start:10px}
 .seqlock,.tcard.clk{position:relative}.seqlock>.sqi:has(+img),.clk>.cli:has(+img){position:absolute;z-index:1;top:10px;inset-inline-start:10px;background:#fff;border-radius:999px;padding:5px 9px;line-height:1.2;box-shadow:0 2px 8px rgba(11,18,34,.25)}
 .pc>.pill{align-self:flex-start}
 :where(#view) section{padding-block:0}
@@ -120,6 +120,6 @@ body:has(.nav.mopen) #ddBack{display:none}
 <script src="reading.js?v=5dde12ef18"></script>
 <script src="welcome.js?v=9fb1380edd"></script>
 <script src="notes.js?v=0618fe9f73"></script>
-<script src="app.js?v=2ee9af7bbe"></script>
+<script src="app.js?v=efdb52f12c"></script>
 </body>
 </html>
