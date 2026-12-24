@@ -12,6 +12,8 @@
 
 <link rel="stylesheet" href="/assets/fonts/main.css?v=38d8c3efeb">
 <script src="/assets/i18n.js?v=0c7a0f310d"></script>
+<script>// the account and the day are asked for at once, while the scripts are still loading
+window.__me={l:I18N.lang,q:fetch("/api/me?pre=1&l="+I18N.lang)};window.__me.q.catch(function(){});</script>
 <link rel="stylesheet" href="/assets/site.css?v=67f7bddc85">
 <style>
 body{background:#F2F4F8}.shell{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100vh}
@@ -111,7 +113,7 @@ body:has(.nav.mopen) #ddBack{display:none}
   <main class="main" id="view"><div aria-busy="true" aria-label="…"><span class="skel" style="height:44px;max-width:320px;margin-bottom:16px"></span><span class="skel" style="height:120px;margin-bottom:14px"></span><span class="skel" style="height:220px"></span></div></main>
 </div>
 <script src="/assets/site.js?v=99513f29de"></script>
-<script src="/test/speak.js?v=da3fc1c998"></script>
+<script src="/test/speak.js?v=3b34d9be99"></script>
 <script src="learn.js?v=8ac6e5339b"></script>
 <script src="ivlive.js?v=967a9e14dc"></script>
 <script src="avatar/photo.js?v=f57da3e359"></script>
@@ -126,6 +128,6 @@ body:has(.nav.mopen) #ddBack{display:none}
 <script src="today.js?v=991055fac2"></script>
 <script src="daily.js?v=eb7ba3fda5"></script>
 <script src="notes.js?v=91537b778e"></script>
-<script src="app.js?v=1906e59c75"></script>
+<script src="app.js?v=cc197d25bf"></script>
 </body>
 </html>

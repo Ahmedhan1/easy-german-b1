@@ -880,11 +880,14 @@ async function handle(req, env) {
       if (rest === "/book-data.js") {
         let js = await assetText(env, `/band${n}/book-data.js`);
         if (!js) return new Response("Not found", { status: 404 });
+        // the browser keeps its copy and asks whether it is still the right one (same text, same reader, same licence): 130 KB less per visit
+        const tag = `"${(await sha256hex([AV["patch_app.py"], isTrialLic(s.lic) ? 1 : 0, s.lic.name, s.dev.name, js].join("|"))).slice(0, 24)}"`, DH = { "Cache-Control": "private, no-cache", ETag: tag, ...H };
+        if ((req.headers.get("If-None-Match") || "").replace(/^W\//, "") === tag) return new Response(null, { status: 304, headers: DH });
         js = cleanBook(js);
         if (isTrialLic(s.lic)) js = trialBook(js);
         return new Response(js + `
 window.LICENSEE=${JSON.stringify({ name: s.lic.name, device: s.dev.name })};
-`, { headers: { "Content-Type": "application/javascript; charset=utf-8", "Cache-Control": "no-store", ...H } });
+`, { headers: { "Content-Type": "application/javascript; charset=utf-8", ...DH } });
       }
       return asset(env, `/band${n}${rest}`);
     }

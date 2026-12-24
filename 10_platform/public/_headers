@@ -21,6 +21,12 @@
 /app/*
   Cache-Control: public, max-age=0, must-revalidate
 
+# its scripts carry their version in the address (?v=, tools/stamp_assets.py): a new release has new addresses, so for a day nothing is asked again
+# (a day and not a year: should a browser catch an old file in the seconds of a release, it heals by itself)
+/app/*.js
+  ! Cache-Control
+  Cache-Control: public, max-age=86400
+
 /learn/*
   Cache-Control: public, max-age=0, must-revalidate
 

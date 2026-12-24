@@ -24,8 +24,10 @@ window.DSpeak = (() => {
   }
   const key = (v, t) => { let h = 0x811c9dc5; for (const c of v + "|" + clean(t)) { h ^= c.codePointAt(0); h = Math.imul(h, 16777619) >>> 0; } return v + h.toString(16).padStart(8, "0"); };
   let have = null;
-  const ready = fetch(base.replace(/voice\/$/, "learn/voice.json")).then((r) => (r.ok ? r.json() : [])).then((a) => { have = new Set(a); }).catch(() => { have = new Set(); });
-  const has = (t, who = "N") => !!have && have.has(key(VO[who] || "h", t));
+  let q0 = null; const load = () => q0 || (q0 = fetch(base.replace(/voice\/$/, "learn/voice.json")).then((r) => (r.ok ? r.json() : [])).then((a) => { have = new Set(a); }).catch(() => { have = new Set(); }));
+  // the list (90 KB) never holds up the page itself: it comes after the page is there, or at once when a voice is asked for
+  if (document.readyState === "complete") load(); else addEventListener("load", () => setTimeout(load, 700), { once: true });
+  const has = (t, who = "N") => (have || load(), !!have) && have.has(key(VO[who] || "h", t));
   // browser voice (fallback)
   const tts = "speechSynthesis" in window;
   const voices = () => (tts ? speechSynthesis.getVoices() || [] : []).filter((v) => /^de/i.test(v.lang));
@@ -67,9 +69,9 @@ window.DSpeak = (() => {
       };
       next();
     };
-    if (have) go(); else ready.then(() => my === run && go());
+    if (have) go(); else load().then(() => my === run && go());
   }
-  return { speak, stop, split, has, key, file, ready, el: au, VO, ok: true };   // el: the playing recording (the interview simulator moves the interviewer's lips with it)
+  return { speak, stop, split, has, key, file, get ready() { return load(); }, el: au, VO, ok: true };   // el: the playing recording (the interview simulator moves the interviewer's lips with it)
 })();
 // Small recorder helper: returns {toggle(), upload(), blob}. One recorder runs at a time. When the page inside the app changes,
 // DRec.leave() ends it: the microphone goes off, the recording stays in R.blob, and the page that is gone is not written to.

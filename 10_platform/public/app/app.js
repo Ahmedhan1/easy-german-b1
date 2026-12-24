@@ -75,7 +75,7 @@
   // a few student reads are asked by several parts of one screen (continue, weekly plan, words): one answer is shared
   // for 30 s, and dropped at once after any write (DD.post fires «dd:write»; learn.js calls api.drop()).
   const MEMO = new Map(), MEMO_P = new Set(["/api/me/continue", "/api/me/assignments", "/api/me/words", "/api/me/day?l=" + lang]);
-  const api0 = (p) => fetch(p).then((r) => (r.status === 401 ? (leaving || location.replace("/account/"), {}) : r.json())).catch((e) => { throw Object.assign(new Error(lang === "ar" ? "لا يوجد اتصال، جرّب مرة أخرى." : lang === "de" ? "Keine Verbindung, bitte erneut versuchen." : "No connection, please try again."), { offline: true }); });
+  const api0 = (p, q) => (q || fetch(p)).then((r) => (r.status === 401 ? (leaving || location.replace("/account/"), {}) : r.json())).catch((e) => { throw Object.assign(new Error(lang === "ar" ? "لا يوجد اتصال، جرّب مرة أخرى." : lang === "de" ? "Keine Verbindung, bitte erneut versuchen." : "No connection, please try again."), { offline: true }); });
   const api = (p) => { if (!MEMO_P.has(p)) return api0(p); const m = MEMO.get(p); if (m && Date.now() - m.at < 30e3) return m.q;
     const q = api0(p); MEMO.set(p, { at: Date.now(), q }); q.catch(() => MEMO.delete(p)); return q; };
   api.drop = () => MEMO.clear(); addEventListener("dd:write", api.drop);
@@ -83,7 +83,8 @@
   // of this browser (kept at most 7 days, without phone, e-mail and birth data), so the lessons still open; progress stays
   // here and is sent later. The content files keep their own check on the server.
   const MEK = "dd_me", forget = () => { try { localStorage.removeItem(MEK); } catch {} };
-  let ME = await api("/api/me?pre=1&l=" + lang).catch(() => ({ down: true }));
+  const early = window.__me && window.__me.l === lang ? window.__me.q : null; window.__me = null;   // asked for by the page head already
+  let ME = await api0("/api/me?pre=1&l=" + lang, early).catch(() => ({ down: true }));
   const PRE = ME.pre || {}; delete ME.pre; for (const k of MEMO_P) if (PRE[k]) MEMO.set(k, { at: Date.now(), q: Promise.resolve(PRE[k]) });   // came along with the account
   if (ME.ok) try { const { phone, email, birth_date, birth_place, city, lic_key, ...user } = ME.user; localStorage.setItem(MEK, JSON.stringify({ at: Date.now(), me: { ...ME, user, next_session: null } })); } catch {}
   else if (ME.down) { let K = null; try { K = JSON.parse(localStorage.getItem(MEK) || "null"); } catch {}

@@ -163,5 +163,7 @@ CSS_ADD = "\n.tframe img{aspect-ratio:16/9;object-fit:cover;background:rgba(127,
 def patch_css(css: str) -> str:
     # the platform and the reader layer are light: a phone in dark mode gave white text on the white buttons
     css = css.replace("@media (prefers-color-scheme: dark)", "@media not all")
+    # one small copy of the fonts for all books (it was 500 KB again in every book)
+    css = re.sub(r'url\("fonts/([\w-]+)\.ttf"\)', r'url("/_dabei/fonts/\1.woff2") format("woff2")', css)
     if "color-scheme:" not in css: css = ":root{color-scheme:only light}\n" + css
     return css if ".tframe img{aspect-ratio" in css else css + CSS_ADD
