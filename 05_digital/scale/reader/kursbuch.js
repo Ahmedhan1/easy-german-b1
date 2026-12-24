@@ -14,9 +14,9 @@
     de: { lib: "Zurück zur Bibliothek", book: "Zurück zum Buch", unit: "Einheit", page: "Seite", orig: "Originalseite", hide: "Original ausblenden", ex: "Übung", listen: "Anhören", answers: "Meine Antworten", done: "Erledigt", prev: "Zurück", next: "Weiter", cd: "Audio", nocd: "Audio folgt", kap: "Kapitel", teil: "Teil", front: "Extras", save: "In Meine Wörter", saved: "Gespeichert", look: "Wörterbuch", of: "von", empty: "Für diesen Band gibt es noch keine Kursbuchseiten.", sync: "Deine Antworten werden gespeichert und mit deiner Lizenz synchronisiert.", lang: "Sprache", more: "Weitere Hörtexte dieser Einheit", trk: "Track", key: "Lösung", keyhint: "Erst selbst lösen, dann vergleichen.", web: "Online-Übungen zu Kapitel", ws: "Arbeitsblatt (PDF)", progress: "erledigt" }
   };
   // companion material of library books (word list, Redemittel, transcripts, solutions)
-  [["en", { voc: "Word list", art: "Article trainer", red: "Useful phrases", sol: "Solutions", tx: "Transcript", score: "Best", again: "Again", mean: "my meaning", artq: "der, die or das?", fin: "Finished", wr: "Write on the page", wrOn: "Tap the spot on the page where you want to write", wrDone: "Done writing", wrN: "answers on this page" }],
-   ["ar", { voc: "قائمة الكلمات", art: "تدريب أدوات التعريف", red: "عبارات مهمة", sol: "الحلول", tx: "نص التسجيل", score: "أفضل نتيجة", again: "من جديد", mean: "المعنى الذي كتبته", artq: "der أم die أم das؟", fin: "انتهيت", wr: "اكتب على الصفحة", wrOn: "اضغط على المكان الذي تريد الكتابة فيه في الصفحة", wrDone: "انتهيت من الكتابة", wrN: "إجابة على هذه الصفحة" }],
-   ["de", { voc: "Wortliste", art: "Artikeltrainer", red: "Redemittel", sol: "Lösungen", tx: "Transkript", score: "Bestwert", again: "Nochmal", mean: "meine Bedeutung", artq: "der, die oder das?", fin: "Fertig", wr: "Auf die Seite schreiben", wrOn: "Tippen Sie auf die Stelle, an der Sie schreiben möchten", wrDone: "Fertig mit Schreiben", wrN: "Antworten auf dieser Seite" }]
+  [["en", { voc: "Word list", art: "Article trainer", red: "Useful phrases", sol: "Solutions", tx: "Transcript", score: "Best", again: "Again", mean: "my meaning", artq: "der, die or das?", fin: "Finished", wr: "Write on the page", wrOn: "Tap any spot on the page and write your answer. It is saved by itself.", zin: "Enlarge the page", zout: "Close", wrN: "answers on this page" }],
+   ["ar", { voc: "قائمة الكلمات", art: "تدريب أدوات التعريف", red: "عبارات مهمة", sol: "الحلول", tx: "نص التسجيل", score: "أفضل نتيجة", again: "من جديد", mean: "المعنى الذي كتبته", artq: "der أم die أم das؟", fin: "انتهيت", wr: "اكتب على الصفحة", wrOn: "اضغط على أي مكان في الصفحة واكتب إجابتك. تُحفظ وحدها.", zin: "كبّر الصفحة", zout: "إغلاق", wrN: "إجابة على هذه الصفحة" }],
+   ["de", { voc: "Wortliste", art: "Artikeltrainer", red: "Redemittel", sol: "Lösungen", tx: "Transkript", score: "Bestwert", again: "Nochmal", mean: "meine Bedeutung", artq: "der, die oder das?", fin: "Fertig", wr: "Auf die Seite schreiben", wrOn: "Tippen Sie auf eine Stelle der Seite und schreiben Sie Ihre Antwort. Sie wird von selbst gespeichert.", zin: "Seite vergrößern", zout: "Schließen", wrN: "Antworten auf dieser Seite" }]
   ].forEach(function (x) { Object.keys(x[1]).forEach(function (k) { if (T[x[0]]) T[x[0]][k] = x[1][k]; }); });
   [["en", { b5: "Back 5 seconds", rep: "Repeat sentence", play: "Play", pause: "Pause", close: "Close", speed: "Speed", cueh: "Listen first, then read along. Tap a sentence to hear it.", cueauto: "Text written by speech recognition: small mistakes are possible.", own: "Recorded by dabei Deutsch with AI voices." }],
    ["ar", { b5: "رجوع 5 ثوانٍ", rep: "تكرار الجملة", play: "تشغيل", pause: "إيقاف", close: "إغلاق", speed: "السرعة", cueh: "استمع أولًا، ثم تابع النص. اضغط على أي جملة لتسمعها.", cueauto: "النص مكتوب آليًا من التسجيل، وقد تجد فيه أخطاء صغيرة.", own: "تسجيل من dabei Deutsch بأصوات الذكاء الاصطناعي." }],
@@ -247,13 +247,14 @@
   function writeLayer(pw, fig, id, wb, wn) {
     // the learner writes straight onto the original page: tap a spot, a field opens there; kept per page and synced.
     // Positions are in % of the page, so they stay in place on every screen size and in the enlarged view.
-    var key = id + ":w", on = false, list = [];
+    var key = id + ":w", list = [];
     try { list = JSON.parse(S.a[key] || "[]"); } catch (e) { list = []; }
     function store() {
       list = list.filter(function (n) { return n[2] && n[2].trim(); });
       if (list.length) S.a[key] = JSON.stringify(list); else delete S.a[key];
       wn.textContent = list.length ? list.length + " " + t("wrN") : ""; save();
     }
+    function store0() { wn.textContent = list.length ? list.length + " " + t("wrN") : ""; }
     function field(n) {
       var f = el("input", "kb-wf"); f.type = "text"; f.value = n[2] || ""; f.setAttribute("lang", "de"); f.spellcheck = false; f.autocomplete = "off";
       f.style.left = n[0] + "%"; f.style.top = n[1] + "%"; f.setAttribute("aria-label", t("wr"));
@@ -261,19 +262,24 @@
       f.oninput = function () { n[2] = f.value; fit(); S.a[key] = JSON.stringify(list.filter(function (x) { return x[2]; })); save(); };
       f.onblur = function () { if (!f.value.trim()) { f.remove(); } store(); };
       f.onclick = function (e) { e.stopPropagation(); };
+      f.onpointerdown = function () { f.classList.add("ed"); };   // 16 px before the focus: phones do not jump into a zoom of their own
+      f.onfocus = function () { f.classList.add("ed"); }; f.addEventListener("blur", function () { f.classList.remove("ed"); });
+      f.onkeydown = function (e) { if (e.key === "Enter") f.blur(); };
       pw.appendChild(f); return f;
     }
     list.forEach(field);
-    function mode(v) { on = v; fig.classList.toggle("kb-writing", on); wb.textContent = on ? "✓ " + t("wrDone") : "✎ " + t("wr"); wb.setAttribute("aria-pressed", on ? "true" : "false"); wb.title = on ? "" : t("wrOn"); }
-    wb.onclick = function () { mode(!on); if (on) fig.classList.remove("zoom"); };
+    // writing is always on (a student took the first tap for «write», and it only enlarged the page); enlarging has a button of its own
+    var hint = el("span", "kb-wh", "\u270E " + t("wrOn")), zx = el("button", "kb-zx", "\u2715 " + t("zout")); zx.type = "button"; fig.classList.add("kb-writing"); fig.appendChild(zx);
+    wb.parentNode.insertBefore(hint, wb); wb.textContent = "\uD83D\uDD0D " + t("zin");
+    wb.onclick = function () { fig.classList.add("zoom"); }; zx.onclick = function () { fig.classList.remove("zoom"); fig.scrollIntoView({ block: "nearest" }); };
     pw.onclick = function (e) {
-      if (!on) { fig.classList.toggle("zoom"); return; }
       if (e.target.tagName === "INPUT") return;
+      if (document.activeElement && document.activeElement.classList.contains("kb-wf") && !document.activeElement.value) { document.activeElement.blur(); }
       var r = pw.getBoundingClientRect();
-      var n = [+(100 * (e.clientX - r.left) / r.width).toFixed(2), +(100 * (e.clientY - r.top) / r.height - 1.2).toFixed(2), ""];
-      list.push(n); field(n).focus();
+      var n = [+(100 * (e.clientX - r.left) / r.width).toFixed(2), +(100 * (e.clientY - r.top) / r.height - 0.6).toFixed(2), ""];
+      list.push(n); var f = field(n); f.classList.add("ed"); f.focus();
     };
-    mode(false); store();
+    store0();
   }
   function libPage(u, pg) {
     // library book: the original page, the publisher's tracks printed on it, a done box and notes (no scanned text layer)

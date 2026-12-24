@@ -32,7 +32,7 @@ window.DDLearn = (ctx) => {
   const P = (() => { try { return JSON.parse(localStorage.getItem(LKEY) || "{}"); } catch { return {}; } })();
   const iso = (d) => new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10), today = () => iso(new Date());
   let pushT = null, dirty = false;
-  const flush = () => { if (!dirty) return Promise.resolve(); dirty = false; clearTimeout(pushT); pushT = null; api.drop && api.drop(); return fetch("/api/me/learn", { method: "POST", keepalive: true, headers: { "Content-Type": "application/json" }, body: JSON.stringify({ data: P }) }).then((r) => { if (!r.ok) dirty = true; }).catch(() => { dirty = true; }); };
+  const flush = () => { if (!dirty) return Promise.resolve(); dirty = false; clearTimeout(pushT); pushT = null; api.drop && api.drop(); const bd = JSON.stringify({ data: P }); return fetch("/api/me/learn", { method: "POST", keepalive: new Blob([bd]).size < 50000, headers: { "Content-Type": "application/json" }, body: bd }).then((r) => { if (!r.ok) dirty = true; }).catch(() => { dirty = true; }); };
   const push = () => { dirty = true; if (!pushT) pushT = setTimeout(flush, 20000); };   // one request for everything done in 20 s; leaving the page sends at once
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") flush(); }); addEventListener("pagehide", flush);
   const save = (sync = true) => { try { localStorage.setItem(LKEY, JSON.stringify(P)); } catch {} if (sync) push(); };
@@ -43,7 +43,7 @@ window.DDLearn = (ctx) => {
   // what the server has (another device) + this browser: best score, every word (0 = removed), newest card state
   const merge = (S) => {
     if (!S || typeof S !== "object") return; const M = (k) => (P[k] = P[k] && typeof P[k] === "object" ? P[k] : {});
-    for (const k of ["read", "test", "dict", "write", "speak", "hear", "gram", "voc", "mock"]) for (const [id, v] of Object.entries(S[k] || {})) if (typeof v === "number" && !(M(k)[id] >= v)) M(k)[id] = v;
+    for (const k of ["read", "test", "dict", "write", "speak", "hear", "gram", "voc", "mock", "beruf"]) for (const [id, v] of Object.entries(S[k] || {})) if (typeof v === "number" && !(M(k)[id] >= v)) M(k)[id] = v;
     for (const k of ["fun", "words", "bm", "plan"]) for (const [id, v] of Object.entries(S[k] || {})) if (!(id in M(k))) M(k)[id] = v;
     for (const [d, v] of Object.entries(S.days || {})) if (!(M("days")[d] >= v)) M("days")[d] = v;
     for (const [w, v] of Object.entries(S.srs || {})) if (v && (!M("srs")[w] || (v.t || 0) > (M("srs")[w].t || 0))) M("srs")[w] = v;

@@ -113,13 +113,16 @@ main { max-width: 1400px; margin: 0 auto; padding: 14px; }
 .kb-img.zoom .kb-pw img { width: 100%; min-width: 0; }
 .kb-img.kb-writing img { cursor: text; }
 .kb-wbar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 0 0 8px; }
-.kb-wb { border: 1px solid #1f5fa8; color: #1f5fa8; background: #fff; border-radius: 8px; padding: 6px 12px; font: inherit; font-weight: 600; cursor: pointer; }
+.kb-wb { min-height: 44px; border: 1px solid #1f5fa8; color: #1f5fa8; background: #fff; border-radius: 8px; padding: 6px 12px; font: inherit; font-weight: 600; cursor: pointer; }
 .kb-wb[aria-pressed="true"] { background: #1f5fa8; color: #fff; }
 .kb-wn { font-size: .85rem; color: var(--kb-mut); }
 .kb-wf { position: absolute; transform: translateY(-50%); min-width: 3ch; max-width: 60%; padding: 1px 4px; border: 0; border-bottom: 2px solid #1f5fa8;
   background: rgba(255, 255, 255, .88); color: #0b3d91; font: 600 clamp(11px, 1.6vw, 17px)/1.2 "Segoe Print", "Bradley Hand", "Comic Neue", cursive, sans-serif; outline: none; border-radius: 3px 3px 0 0; }
 .kb-wf:focus { background: #fffbe6; box-shadow: 0 0 0 2px rgba(31, 95, 168, .25); }
 .kb-img.zoom .kb-wf { font-size: 18px; }
+.kb-wf.ed { font-size: 16px; z-index: 4; }
+.kb-wh { font-size: .95rem; font-weight: 600; color: #1f5fa8; flex: 1 1 260px; }
+.kb-zx { display: none; } .kb-img.zoom .kb-zx { display: block; position: fixed; top: 12px; inset-inline-end: 12px; z-index: 22; min-height: 44px; padding: 8px 16px; border: 2px solid #fff; border-radius: 999px; background: #0b1222; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
 /* recordings in step with their text; play buttons on the page; bar while a recording plays */
 .kb-aud-s { min-height: 34px; } .kb-aud-s.on { background: var(--kb-acc); border-color: var(--kb-acc); color: #fff; }
 .kb-cues { max-height: 46vh; position: relative; padding: 4px; margin-top: 6px; } .kb-cue-h { margin: 6px 2px; font-size: .85rem; color: var(--kb-mut); }
@@ -127,7 +130,7 @@ main { max-width: 1400px; margin: 0 auto; padding: 14px; }
 .kb-cue small { color: var(--kb-mut); font-variant-numeric: tabular-nums; } .kb-cue:hover { background: #eef3f5; }
 .kb-cue.on { background: #dff3f1; border-inline-start-color: var(--kb-acc); font-weight: 600; } .kb-cue:focus-visible, .kb-pin:focus-visible, .kb-now button:focus-visible { outline: 3px solid #1f5fa8; outline-offset: 1px; }
 .kb-pin { position: absolute; transform: translate(-50%, -50%); width: 34px; height: 34px; padding: 0; border: 2px solid #fff; border-radius: 50%; background: var(--kb-acc); color: #fff; font-size: 12px; line-height: 1; cursor: pointer; box-shadow: 0 1px 5px rgba(0, 0, 0, .35); }
-.kb-pin.on { background: #b3261e; } .kb-writing .kb-pin { display: none; } @media (max-width: 600px) { .kb-pin { width: 24px; height: 24px; border-width: 1px; font-size: 9px; } .kb-pin::after { content: ""; position: absolute; inset: 0 -14px; } }
+.kb-pin.on { background: #b3261e; } @media (max-width: 600px) { .kb-pin { width: 24px; height: 24px; border-width: 1px; font-size: 9px; } .kb-pin::after { content: ""; position: absolute; inset: 0 -14px; } }
 .kb-now { position: fixed; z-index: 25; left: 50%; bottom: calc(10px + env(safe-area-inset-bottom)); transform: translateX(-50%); display: flex; gap: 6px; align-items: center; max-width: calc(100vw - 20px); padding: 6px 8px; border-radius: 999px; background: #1d2433; color: #fff; box-shadow: 0 6px 20px rgba(0, 0, 0, .3); }
 .kb-now[hidden] { display: none; } .kb-now button { min-height: 40px; min-width: 40px; padding: 0 10px; border: 0; border-radius: 999px; background: rgba(255, 255, 255, .12); color: #fff; font: inherit; font-size: .9rem; cursor: pointer; white-space: nowrap; }
 .kb-now .kb-now-l { background: none; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }

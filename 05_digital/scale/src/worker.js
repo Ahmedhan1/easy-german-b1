@@ -36,7 +36,7 @@ var maxDev = /* @__PURE__ */ __name((env) => +env.MAX_DEVICES || 3, "maxDev");
 var H = { "X-Content-Type-Options": "nosniff", "Referrer-Policy": "strict-origin-when-cross-origin", "X-Frame-Options": "SAMEORIGIN", "Strict-Transport-Security": "max-age=31536000", "Permissions-Policy": "camera=(), geolocation=(), payment=(), microphone=(self)" };
 var json = /* @__PURE__ */ __name((o, status = 200, extra = {}) => new Response(JSON.stringify(o), { status, headers: { "Content-Type": "application/json", ...H, ...extra } }), "json");
 var html = /* @__PURE__ */ __name((s, status = 200, extra = {}) => new Response(s, { status, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store", ...H, ...extra } }), "html");
-var cookies = /* @__PURE__ */ __name((req) => Object.fromEntries((req.headers.get("Cookie") || "").split(";").map((c) => c.trim().split("=")).filter((p) => p[0]).map(([k, ...v]) => [k, decodeURIComponent(v.join("="))])), "cookies");
+var cookies = /* @__PURE__ */ __name((req) => Object.fromEntries((req.headers.get("Cookie") || "").split(";").map((c) => c.trim().split("=")).filter((p) => p[0]).map(([k, ...v]) => { const x = v.join("="); try { return [k, decodeURIComponent(x)]; } catch { return [k, x]; } })), "cookies");
 var TYPES = { html: "text/html; charset=utf-8", js: "application/javascript; charset=utf-8", css: "text/css; charset=utf-8", jpg: "image/jpeg", png: "image/png", svg: "image/svg+xml", ttf: "font/ttf", json: "application/json" };
 var isStatic = /* @__PURE__ */ __name((path) => {
   const m = path.match(/^\/band(\d+)\//);

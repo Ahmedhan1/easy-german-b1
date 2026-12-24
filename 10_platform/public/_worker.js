@@ -8,7 +8,9 @@ const now = () => new Date().toISOString();
 const str = (v, n) => String(v ?? "").trim().slice(0, n);
 const int = (v, d = 0) => (Number.isFinite(+v) ? Math.round(+v) : d);
 const b64u = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
-const cookies = (req) => Object.fromEntries((req.headers.get("Cookie") || "").split(";").map((c) => c.trim().split("=")).filter((p) => p[0]).map(([k, ...v]) => [k, decodeURIComponent(v.join("="))]));
+/** a set-up step that several parts of one request ask for at the same time runs once (a failed one is tried again) @type {Map<string, Promise<any>>} */ const ONCE = new Map();
+const once = (/** @type {string} */ k, /** @type {() => Promise<any>} */ f) => { let p = ONCE.get(k); if (!p) { p = f(); ONCE.set(k, p); p.finally(() => ONCE.delete(k)).catch(() => {}); } return p; };
+const cookies = (req) => Object.fromEntries((req.headers.get("Cookie") || "").split(";").map((c) => c.trim().split("=")).filter((p) => p[0]).map(([k, ...v]) => { const x = v.join("="); try { return [k, decodeURIComponent(x)]; } catch { return [k, x]; } }));   // a broken cookie of another tool never signs the student out
 const LANGS = ["ar", "en", "de"];
 const lang = (v) => (LANGS.includes(v) ? v : "ar");
 
@@ -310,8 +312,9 @@ async function turnstileOk(env, token, ip) {
 // learning-area progress (reading, tests, writing, videos, words, streak) per student; created on first use
 let learnReady = false;
 /** @param {D1Database} DB */
-async function learnTable(DB) {
-  if (learnReady) return;
+async function learnTable(DB) { if (!learnReady) await once("learn", () => learnTable0(DB)); }
+/** @param {D1Database} DB */
+async function learnTable0(DB) {
   await DB.prepare("CREATE TABLE IF NOT EXISTS learn_progress (user_id INTEGER PRIMARY KEY, data TEXT NOT NULL, summary TEXT, updated INTEGER NOT NULL)").run();
   learnReady = true;
 }
@@ -1427,8 +1430,19 @@ const cleanDate = (v) => (/^\d{4}-\d{2}-\d{2}$/.test(String(v || "")) ? String(v
 const profileVals = (b) => ({ first_name: str(b.first_name, 50), last_name: str(b.last_name, 50), birth_date: cleanDate(b.birth_date), birth_place: str(b.birth_place, 60), country: str(b.country, 60), city: str(b.city, 60) });
 async function hashPw(pw) { const salt = crypto.randomUUID(); return salt + ":" + (await pbkdf2(pw, salt)); }
 async function checkPw(pw, stored) { if (!stored) return false; const [salt, h] = stored.split(":"); return safeEq(await pbkdf2(pw, salt), h); }
-const normPhone = (v) => str(v, 30).replace(/[^\d+]/g, "");
+const normPhone = (v) => str(v, 30).replace(/[\u0660-\u0669\u06F0-\u06F9]/g, (c) => String(c.charCodeAt(0) & 15)).replace(/[^\d+]/g, "").replace(/^00/, "+");   // Arabic digits count as digits
+/** the same mobile number the way people write it: 010…, +2010…, 002010…, 2010… @param {any} v @returns {string[]} */
+const phoneForms = (v) => { const p = normPhone(v), d = p.replace(/\D/g, ""); if (d.length < 8) return [p]; const CC = ["20", "966", "971", "965", "974", "973", "968", "962", "970", "964", "49"];
+  const c = d[0] === "0" ? null : CC.find((x) => d.startsWith(x) && d.length >= x.length + 8), n = (c ? d.slice(c.length) : d).replace(/^0/, "");
+  return [...new Set([p, d, "0" + n, ...(c ? [c] : CC).flatMap((x) => ["+" + x + n, "00" + x + n, x + n])])]; };
 const normEmail = (v) => str(v, 120).toLowerCase();
+/** from when the homework weeks of a level count: the first level from the start of the plan, a later one from the student's first exercise in it @param {D1Database} DB @param {number} uid @param {any} enr @param {string} lv */
+async function levelStart(DB, uid, enr, lv) {
+  let L = /** @type {string[]} */ ([]); try { L = JSON.parse(enr.levels) || []; } catch {}
+  if (!(L.indexOf(lv) > 0)) return Date.parse(enr.start);
+  const r = /** @type {any} */ (await DB.prepare("SELECT MIN(created) t FROM course_tries WHERE user_id = ?1 AND level = ?2").bind(uid, lv).first().catch(() => null));
+  return r && r.t ? Math.max(Date.parse(enr.start), Date.parse(r.t)) : Date.now();
+}
 async function addPoints(env, uid, pts, reason) { await env.DB.prepare("INSERT INTO points (user_id, created, pts, reason) SELECT ?1,?2,?3,?4 WHERE EXISTS (SELECT 1 FROM users WHERE id = ?1 AND role = 'student')").bind(uid, now(), pts, reason).run(); }
 // ---------- entitlements: the one place that says who may open which learning content ----------
 // all   : admin/staff session or the admin's preview account – everything
@@ -1514,7 +1528,9 @@ function dailyVols(e) {
 // so both always see the same steps, the same day and the same marks
 let dayReady = false;
 /** @param {D1Database} DB */
-async function dayTables(DB) { if (dayReady) return;
+async function dayTables(DB) { if (!dayReady) await once("day", () => dayTables0(DB)); }
+/** @param {D1Database} DB */
+async function dayTables0(DB) {
   await DB.batch([DB.prepare("CREATE TABLE IF NOT EXISTS student_tasks (id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER NOT NULL, created TEXT NOT NULL, by_id INTEGER, by_name TEXT, title TEXT NOT NULL, note TEXT, go TEXT, due TEXT, done TEXT, answer TEXT, ok TEXT)"),
     DB.prepare("CREATE INDEX IF NOT EXISTS student_tasks_user ON student_tasks(user_id, id)"),
     DB.prepare("CREATE TABLE IF NOT EXISTS session_log (id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER NOT NULL, at TEXT NOT NULL, by_id INTEGER, by_name TEXT, vol TEXT, n INTEGER, slot_id INTEGER, note TEXT)"),
@@ -1680,8 +1696,9 @@ async function enrollment(env, uid) { return env.DB.prepare("SELECT * FROM enrol
 // exercise in the app (ref), required (counts for the level exam; practice items do not) and src ('plan' = weekly plan).
 let hwReady = false;
 /** @param {Env} env */
-async function hwTables(env) {
-  if (hwReady) return;
+async function hwTables(env) { if (!hwReady) await once("hw", () => hwTables0(env)); }
+/** @param {Env} env */
+async function hwTables0(env) {
   for (const c of ["week INTEGER", "skill TEXT", "model TEXT", "ref TEXT", "required INTEGER DEFAULT 1", "src TEXT"]) await env.DB.prepare(`ALTER TABLE assignments ADD COLUMN ${c}`).run().catch(() => {});
   await env.DB.prepare("CREATE UNIQUE INDEX IF NOT EXISTS asg_plan ON assignments(level, ref) WHERE src = 'plan'").run().catch(() => {});
   // every gated learning file, /api/me/course and /api/me/assignments read one level's assignments: without this index
@@ -2008,6 +2025,20 @@ async function saveWork(DB, u, k, lv, item, score, data) {
 /** the questions of a quiz as short rows: question, given answer, right?, right answer @param {any} v @returns {any[][]} */
 const workRows = (v) => (Array.isArray(v) ? v : []).slice(0, 80).map((/** @type {any} */ r) => Array.isArray(r) ? [str(r[0], 300), str(r[1], 300), r[2] ? 1 : 0, str(r[3], 300)] : ["", "", 0, ""]);
 /** @param {string} before @param {Record<string, any>} after @returns {any[][]} */
+function learnMerge(before, sent) {
+  let o = /** @type {Record<string, any>} */ ({}); try { o = JSON.parse(before) || {}; } catch {}
+  const isO = (/** @type {any} */ x) => !!x && typeof x === "object" && !Array.isArray(x);
+  /** @type {(a: any, b: any) => any} */ const best = (a, b) => { if (typeof a === "number" && typeof b === "number") return Math.max(a, b);
+    if (isO(a) && isO(b)) { const r = { ...a }; for (const k of Object.keys(b)) r[k] = k in a ? best(a[k], b[k]) : b[k]; return r; } return b ?? a; };
+  const r = /** @type {Record<string, any>} */ ({ ...o });
+  for (const k of Object.keys(sent)) { const a = o[k], b = sent[k];
+    if (!isO(a) || !isO(b)) r[k] = b;
+    else if (["words", "bm", "fun", "plan"].includes(k)) r[k] = { ...a, ...b };   // 0 = taken off the list / unticked by the student
+    else if (k === "srs") { r[k] = { ...a }; for (const w of Object.keys(b)) if (!isO(a[w]) || !isO(b[w]) || (+b[w].t || 0) >= (+a[w].t || 0)) r[k][w] = b[w]; }
+    else r[k] = best(a, b); }
+  return r;
+}
+/** @param {string} before @param {Record<string, any>} after */
 function learnDiff(before, after) {
   let o = /** @type {Record<string, any>} */ ({}); try { o = JSON.parse(before) || {}; } catch {}
   const out = /** @type {any[][]} */ ([]);
@@ -2198,8 +2229,9 @@ const coursePass = (/** @type {number} */ ok, /** @type {number} */ n) => n > 0 
 const courseScore = (/** @type {number} */ ok, /** @type {number} */ n) => (n > 0 ? Math.floor((ok * 100) / n) : 0);
 let courseReady = false;
 /** @param {Env} env */
-async function courseTables(env) {
-  if (courseReady) return;
+async function courseTables(env) { if (!courseReady) await once("course", () => courseTables0(env)); }
+/** @param {Env} env */
+async function courseTables0(env) {
   await env.DB.batch([
     env.DB.prepare("CREATE TABLE IF NOT EXISTS course_progress (user_id INTEGER NOT NULL, level TEXT NOT NULL, k TEXT NOT NULL, item TEXT NOT NULL, best INTEGER NOT NULL DEFAULT 0, tries INTEGER NOT NULL DEFAULT 0, passed TEXT, last TEXT, PRIMARY KEY (user_id, level, k, item))"),
     env.DB.prepare("CREATE TABLE IF NOT EXISTS course_tries (id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER NOT NULL, level TEXT NOT NULL, k TEXT NOT NULL, item TEXT NOT NULL, created TEXT NOT NULL, score INTEGER NOT NULL)"),
@@ -2274,8 +2306,8 @@ const PLAN_OPEN = new WeakMap();
 /** @param {Env} env @param {any} u @param {string} lv @returns {Promise<Set<string>>} */
 async function planOpen(env, u, lv) {
   let M = PLAN_OPEN.get(u); if (!M) PLAN_OPEN.set(u, M = {}); if (M[lv]) return M[lv];
-  return (M[lv] = (async () => { const o = /** @type {Set<string>} */ (new Set()), en = /** @type {any} */ (await enrollment(env, u.id)), vols = en ? dailyVols(en) : []; if (!vols.some((v) => volLv(v) === lv)) return o;
-    const X = (await dayData(env, [{ id: u.id, lic_key: u.lic_key, package: en.package }])).get(u.id), R = await dayOf(env, en, X, "ar"); if (!R) return o;
+  return (M[lv] = (async () => { const o = /** @type {Set<string>} */ (new Set()), { vols, R } = await (M._ = M._ || (async () => { const en = /** @type {any} */ (await enrollment(env, u.id)), vols = en ? dailyVols(en) : []; if (!vols.length) return { vols, R: null };
+      return { vols, R: await dayOf(env, en, (await dayData(env, [{ id: u.id, lic_key: u.lic_key, package: en.package }])).get(u.id), "ar") }; })()); if (!R || !vols.some((v) => volLv(v) === lv)) return o;   // read once for all levels: 50 queries a request is the limit
     const at = vols.indexOf(R.v); for (let i = 0; i <= at; i++) if (volLv(vols[i]) === lv) { const D = await planFile(env, vols[i], "ar"); for (const d of (D && D.d) || []) if (i < at || !R.pos || d.n <= R.pos) for (const t of d.tasks) if (t.p && t.p[0] === lv) o.add(`${t.p[1]}|${t.p[2]}`); }
     return o; })().catch(() => new Set()));
 }
@@ -3140,8 +3172,9 @@ async function studentApi(req, env, p, ctx) {
   if (p === "/api/auth/login" && Mth === "POST") {
     if (await limited(env, "login:" + ip, 40, 900)) return json({ ok: false, error: msg(req, "many") }, 429);
     const b = await body(req, 3000), id = str(b.login, 120);
-    let u = await DB.prepare("SELECT * FROM users WHERE role = 'student' AND (phone = ?1 OR email = ?2)").bind(normPhone(id), normEmail(id)).first();
-    if (!u || !(await checkPw(String(b.password || ""), u.pass))) u = await childLogin(env, id, String(b.password || ""));
+    const F = id.includes("@") ? [] : phoneForms(id), us = (await DB.prepare(`SELECT * FROM users WHERE role = 'student' AND (email = ?1${F.length ? ` OR phone IN (${F.map((_, i) => "?" + (i + 2)).join(",")})` : ""}) LIMIT 5`).bind(normEmail(id), ...F).all()).results || [];
+    let u = null; for (const x of us) if (!u && (await checkPw(String(b.password || ""), x.pass))) u = x;   // the number may be written in another way than at registration
+    if (!u) u = await childLogin(env, id, String(b.password || ""));
     if (!u) return json({ ok: false, error: b.lang ? Mfor(req, b).badlogin : msg(req, "badlogin") }, 403);
     const fam = await familyOf(env, u.id);
     return json({ ok: true, ...(fam && fam.kind ? { family: fam.kind } : {}) }, 200, { "Set-Cookie": await userCookie(env, u.id) });
@@ -3435,12 +3468,13 @@ async function studentApi(req, env, p, ctx) {
     return json({ ok: true, data: d, updated: r ? r.updated : 0 }, 200, { "Cache-Control": "no-store" });
   }
   if (p === "/api/me/learn" && Mth === "POST") {
-    let d; try { d = (await body(req, 120000)).data; } catch { return json({ ok: false, error: "too large" }, 413); }
+    let d; try { d = (await body(req, 1200000)).data; } catch { return json({ ok: false, error: "too large" }, 413); }
     if (!d || typeof d !== "object" || Array.isArray(d)) return json({ ok: false }, 400);
-    const keep = {}; for (const k of ["read", "test", "write", "fun", "words", "days", "srs", "dict", "speak", "hear", "beruf", "goal", "gram", "voc", "mock", "hire", "kids", "bm", "book", "plan"]) if (d[k] != null) keep[k] = d[k];
-    const txt = JSON.stringify(keep); if (txt.length > 100000) return json({ ok: false, error: "too large" }, 413);
+    let keep = /** @type {Record<string, any>} */ ({}); for (const k of ["read", "test", "write", "fun", "words", "days", "srs", "dict", "speak", "hear", "beruf", "goal", "gram", "voc", "mock", "hire", "kids", "bm", "book", "plan"]) if (d[k] != null) keep[k] = d[k];
     await learnTable(DB); await activityTable(DB);
-    const t = Date.now(), old = /** @type {any} */ (await DB.prepare("SELECT data FROM learn_progress WHERE user_id = ?1").bind(u.id).first()), ch = old && u.role === "student" ? learnDiff(old.data, keep) : [];
+    const t = Date.now(), old = /** @type {any} */ (await DB.prepare("SELECT data FROM learn_progress WHERE user_id = ?1").bind(u.id).first()); if (old) keep = learnMerge(old.data, keep);   // another device, an old tab or a tick made in a book is never overwritten
+    const txt = JSON.stringify(keep); if (txt.length > 900000) return json({ ok: false, error: "too large" }, 413);
+    const ch = old && u.role === "student" ? learnDiff(old.data, keep) : [];
     if (ch.length) await DB.prepare("INSERT INTO activity (user_id, at, items) VALUES (?1,?2,?3)").bind(u.id, new Date(t).toISOString(), JSON.stringify(ch)).run();
     if (ch.length && Math.random() < 0.01) await DB.prepare("DELETE FROM activity WHERE at < ?1").bind(new Date(t - 400 * 864e5).toISOString()).run();   // kept for 400 days
     await DB.prepare("INSERT INTO learn_progress (user_id, data, summary, updated) VALUES (?1, ?2, ?3, ?4) ON CONFLICT(user_id) DO UPDATE SET data = excluded.data, summary = excluded.summary, updated = excluded.updated").bind(u.id, txt, JSON.stringify(learnSummary(keep)), t).run();
@@ -3628,7 +3662,7 @@ async function studentApi(req, env, p, ctx) {
     return json({ ok: true, id: ins.id });
   }
   if (p === "/api/me/assignments") {
-    const as = await assignmentsFor(env, level), start = Date.parse(enr.start);
+    const as = await assignmentsFor(env, level), start = await levelStart(DB, u.id, enr, level);
     const subs = (await DB.prepare("SELECT * FROM submissions WHERE user_id = ?1 ORDER BY id").bind(u.id).all()).results;
     const week = Math.max(1, Math.floor((Date.now() - start) / (7 * 864e5)) + 1);
     await noteTables(DB); const NC = new Map(/** @type {any[]} */ ((await DB.prepare("SELECT src_id, COUNT(*) n FROM work_notes WHERE user_id = ?1 AND src = 'sub' GROUP BY src_id").bind(u.id).all()).results || []).map((x) => [x.src_id, x.n]));
@@ -3680,7 +3714,7 @@ async function studentApi(req, env, p, ctx) {
     if (key && (!recording || recording.customMetadata?.user !== String(u.id))) {
       return json({ ok: false, error: "audio" }, 403);
     }
-    const due = Date.parse(enr.start) + a.due_days * 864e5, late = a.level === level && Date.now() > due ? 1 : 0;
+    const due = (await levelStart(DB, u.id, enr, a.level)) + a.due_days * 864e5, late = a.level === level && Date.now() > due ? 1 : 0;
     let ai = null; const s = await getSettings(env), cfg = s.ai;
     if (cfg.enabled && (await aiReady(env)) && (await aiBudget(env, cfg))) {
       ai = /** @type {Record<string, any>} */ ({});
@@ -3835,8 +3869,9 @@ async function studentApi(req, env, p, ctx) {
       try { if (/^hw\/[\w.-]+$/.test(b.audio_key || "")) { const o = await env.UPLOADS.get(b.audio_key); if (o) ai.speaking = await assessSpeaking(env, cfg, lang(b.lang), E.s, lv, await stt(env, cfg, await o.blob(), o.httpMetadata?.contentType || "audio/webm")); } } catch {}
     }
     const wrote = str(b.writing, 6000).length > 10, spoke = /^hw\/[\w.-]+$/.test(b.audio_key || "");
-    if (ai.writing && ai.writing.score != null) detail.Schreiben = Math.round(ai.writing.score); else if (!wrote) detail.Schreiben = 0;
-    if (ai.speaking && ai.speaking.fluency != null) detail.Sprechen = Math.round((ai.speaking.fluency + ai.speaking.grammar + ai.speaking.vocabulary + ai.speaking.task) / 4); else if (!spoke) detail.Sprechen = 0;
+    const mk = (/** @type {any} */ v) => (v == null || v === "" ? NaN : +v), sp = ["fluency", "grammar", "vocabulary", "task"].map((k) => mk((ai.speaking || {})[k]));   // an incomplete answer of the AI is no mark: the trainer marks it
+    if (Number.isFinite(mk((ai.writing || {}).score))) detail.Schreiben = Math.round(mk(ai.writing.score)); else if (!wrote) detail.Schreiben = 0;
+    if (sp.every(Number.isFinite)) detail.Sprechen = Math.round(sp.reduce((x, y) => x + y, 0) / 4); else if (!spoke) detail.Sprechen = 0;
     // writing or speaking handed in but not marked yet: the trainer marks it, then the result (and certificate) is released
     const pending = !late && ((wrote && detail.Schreiben == null) || (spoke && detail.Sprechen == null));
     const vals = Object.values(detail), score = Math.round(vals.reduce((x, y) => x + y, 0) / vals.length);
@@ -4892,10 +4927,10 @@ async function adminShop(req, env, p, staff) {
       const su = await DB.prepare("SELECT * FROM users WHERE id = ?1 AND role = 'student'").bind(o.user_id).first(); if (!su) return json({ ok: false, error: "الطالب غير موجود." }, 404);
       const levels = (Array.isArray(b.levels) && b.levels.length ? b.levels : pit.levels || []).filter((l) => LEVELS.includes(l));
       if (!levels.length) return json({ ok: false, error: "اختر المستوى الذي سيُفتح للطالب." }, 400);
+      const tf = await trainerFor(env, su, pit.id, b.trainer_id), trainerId = tf.id, trainerAuto = tf.auto, pkE = { trainer: tf.plan };
       // the same order can never enrol twice: the status flips first, only if it is still open
       const lock = await DB.prepare("UPDATE shop_orders SET status = 'approved', decided_at = ?2, decided_by = ?3, admin_note = ?4 WHERE id = ?1 AND status IN ('review','awaiting_payment','rejected','info')").bind(o.id, now(), by, str(b.note, 500)).run();
       if (!lock.meta || !lock.meta.changes) return json({ ok: true, already: true });
-      const tf = await trainerFor(env, su, pit.id, b.trainer_id), trainerId = tf.id, trainerAuto = tf.auto, pkE = { trainer: tf.plan };
       const r = await enrollUser(env, su, { levels, package: pit.id, months: int(b.months, pit.months || 3), sessions: int(b.sessions, pit.sessions || 0), ...(trainerId ? { trainer_id: trainerId } : {}) });
       if (!r.ok) { await DB.prepare("UPDATE shop_orders SET status = ?2 WHERE id = ?1").bind(o.id, o.status).run(); return json(r, 400); }
       await DB.prepare("INSERT INTO messages (user_id, created, sender, body) VALUES (?1,?2,'trainer',?3)").bind(o.user_id, now(), `✅ اشتراكك (${pit.title}) فُعّل – المستويات المفتوحة: ${levels.join(" + ")} حتى ${r.end.slice(0, 10)}. ادخل من ${SITE}/app/`).run();

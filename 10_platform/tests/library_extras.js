@@ -45,7 +45,7 @@ let pass = 0, fail = 0; const ok = (n, c, x = '') => { c ? pass++ : fail++; cons
     ok(tag + ': best score shown after reload', /\d+\/\d+/.test(await p.textContent('.kb-art summary')));
     // writing on the original page: tap a spot, type, kept in place after reload
     const pg = await p.$('.kb-lib');
-    await pg.scrollIntoViewIfNeeded(); await p.click('.kb-lib .kb-wb');
+    await pg.scrollIntoViewIfNeeded();   // writing is always on: no button before it
     await p.$eval('.kb-lib .kb-pw', (e) => e.scrollIntoView({ block: 'start' }));
     const box = await p.$eval('.kb-lib .kb-pw', (e) => { const r = e.getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width, h: r.height }; });
     await p.waitForFunction(() => document.querySelector('.kb-lib .kb-pw img').complete);
@@ -58,7 +58,7 @@ let pass = 0, fail = 0; const ok = (n, c, x = '') => { c ? pass++ : fail++; cons
     const pos1 = await p.$$eval('.kb-lib .kb-wf', (F, tk) => { const f = F.find((x) => x.value === tk); return f ? [f.style.left, f.style.top] : []; }, tok);
     ok(tag + ': write mode puts a field where the page was tapped', !!pos1[0] && Math.abs(parseFloat(pos1[0]) - 40) < 2, pos1.join(' '));
     if (SH) await p.screenshot({ path: SH + '/mib-' + tag + '-write.png' });
-    await p.click('.kb-lib .kb-wb');   // leave write mode
+    await p.keyboard.press('Enter'); await p.waitForTimeout(3200);   // saved by itself
     await p.reload(); await p.waitForSelector('.kb-lib .kb-wf', { timeout: 8000 }).catch(() => {});
     const kept = await p.$$eval('.kb-lib .kb-wf', (F, tk) => { const f = F.find((x) => x.value === tk); return f ? [f.value, f.style.left, f.style.top] : []; }, tok);
     ok(tag + ': written answer kept in place after reload', kept[0] === tok && kept[1] === pos1[0] && kept[2] === pos1[1], kept.join(' '));
