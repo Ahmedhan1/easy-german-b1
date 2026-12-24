@@ -225,6 +225,40 @@ def map_chapters(topics, books, level):
     return kmap, unmatched
 
 
+ENGLISH = re.compile(r"(to|the|a|an|I|I'm|you|it|we|he|she|they|not|very|for|with|of|what|how|when|where|by|from|if|so|as|no|too|my|your|noise|parking|ten|or) ", re.I)
+def answers_ar(B, voc, path):
+    """Arabic meanings for the English answers of «match» and «choose the meaning»: {exercise id: {english: arabic}}"""
+    ex_de, ex_en = {}, {}
+    for l in open(path, encoding="utf-8"):
+        if l.startswith("#") or l.count("\t") < 2: continue
+        d, e, x = l.rstrip("\n").split("\t")[:3]
+        if d: ex_de[(d, e)] = x
+        ex_en.setdefault(e, x)
+    by_en = {}
+    for k, v in voc.items(): by_en.setdefault(k.split("|", 1)[1].strip().lower(), v)
+    out = {}
+    for c in B["chapters"]:
+        st = [c]
+        while st:
+            x = st.pop()
+            if isinstance(x, list): st += x; continue
+            if not isinstance(x, dict): continue
+            ins, m = str(x.get("instruction_en", "")), {}
+            if x.get("type") == "match" and ("eaning" in ins or "English" in ins):
+                for d, e in x["pairs"]:
+                    v = ex_de.get((d, e)) or voc.get(d + "|" + e) or by_en.get(e.strip().lower()) or ex_en.get(e)
+                    if v: m[e] = v
+                if len(m) < len(x["pairs"]) or len(set(m.values())) < len(m): m = {}
+            elif x.get("type") == "mc":
+                for it in x["items"]:
+                    o = it.get("options") or []
+                    if "eaning" not in ins and not any(ENGLISH.match(t) for t in o): continue
+                    t = {e: by_en.get(e.strip().lower()) or ex_en.get(e) for e in o}
+                    if all(t.values()) and len(set(t.values())) == len(o): m.update(t)
+            if m:
+                i = str(x.get("id")); out[f"{c['kap']}:" + (i if i[0] in "wq" else "e" + i)] = m
+            st += [v for v in x.values() if isinstance(v, (dict, list))]
+    return out
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--books", required=True, help="folder with band<N>.js (book data; keep it out of git)")
@@ -301,6 +335,21 @@ def main():
                     else: vmiss += 1
             ov[lg] = {"t": t, "o": o, "g": g, "v": voc}
             print(f"band {n} ({B['book']['code']}) {lg}: {len(t)} titles, {len(o)} goals, {len(g)} grammar, {len(voc)} words" + (f" – missing {len(miss)}: {miss[:6]}" if miss else "") + (f" – {vmiss} words without meaning" if vmiss else ""))
+        # exercise instructions in Arabic: only the ones this book uses (German stays above; without an entry the English line stays)
+        ip = os.path.join(HERE, "ar", "instructions.tsv")
+        if "ar" in ov and os.path.exists(ip):
+            ins = dict(l.rstrip("\n").split("\t")[:2] for l in open(ip, encoding="utf-8") if "\t" in l and not l.startswith("#"))
+            seen, st = {}, [B]
+            while st:
+                x = st.pop()
+                if isinstance(x, list): st += x
+                elif isinstance(x, dict):
+                    for k, v in x.items():
+                        if isinstance(v, str) and k in ("instruction_en", "instruction"):
+                            if v in ins: seen[v] = ins[v]
+                        elif isinstance(v, (dict, list)): st.append(v)
+            ov["ar"]["i"] = seen
+            ov["ar"]["a"] = answers_ar(B, ov["ar"]["v"], os.path.join(HERE, "ar", "answers.tsv"))
         if n in kmaps:
             ov["k"] = kmaps[n]
             used = set(kmaps[n].values())

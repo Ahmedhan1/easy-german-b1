@@ -306,6 +306,30 @@
       e.textContent = lang === "ar" ? m[1] : m[2]; e.dir = lang === "ar" ? "rtl" : "ltr"; e.lang = lang;
     });
   }
+  // the line under the German instruction of an exercise: Arabic when we have it, nothing for a German reader
+  function uiIns() {
+    if (lang === "en") return; var I = (X && X.ar && X.ar.i) || {};
+    $$(".ins-en").forEach(function (e) {
+      if (e.dataset.di) return; e.dataset.di = "1";
+      if (lang === "de") { if (e.previousElementSibling && e.previousElementSibling.classList.contains("ins")) e.hidden = true; return; }
+      var a = I[e.textContent.trim()]; if (a) { e.textContent = a; e.dir = "rtl"; e.lang = "ar"; e.style.fontStyle = "normal"; }
+    });
+  }
+  // «match» and «choose the meaning»: the meanings in Arabic. The value that is checked stays the original one; an exercise is only
+  // changed when every choice has its own Arabic meaning
+  function uiAnswers() {
+    if (lang !== "ar") return; var A = (X && X.ar && X.ar.a) || {};
+    $$(".ex[data-ex]").forEach(function (ex) {
+      var m = A[ex.dataset.ex]; if (!m) return;
+      $$("select option", ex).forEach(function (o) { if (!o.dataset.da && m[o.textContent]) { o.dataset.da = "1"; o.value = o.textContent; o.textContent = m[o.value]; o.dir = "rtl"; } });
+      $$(".opts", ex).forEach(function (g) {
+        if (g.dataset.da) return; g.dataset.da = "1";
+        var L = $$(".opt", g), T = L.map(function (b) { return m[b.textContent.slice(3)]; });
+        if (T.every(Boolean)) L.forEach(function (b, i) { b.textContent = b.textContent.slice(0, 3); var x = document.createElement("bdi"); x.dir = "rtl"; x.lang = "ar"; x.textContent = T[i]; b.appendChild(x); });
+      });
+      $$(".fb .why", ex).forEach(function (w) { var t = w.textContent.replace(/^\u2192 /, ""); if (m[t]) { w.textContent = "\u2190 " + m[t]; w.dir = "rtl"; w.lang = "ar"; } });
+    });
+  }
   function uiLabels() {
     $$(".tag, .mission h3, .mission h4, .notice > b, .card > b, p > b").forEach(function (e) {
       if (e.dataset.dl) return; var k = e.textContent.trim(), m = UIL[k]; if (!m) return;
@@ -326,7 +350,7 @@
     });
   }
   function decorate() {
-    try { uiLabels(); uiNotes(); var tb = $("#tabBody"); if (tb) mixDir(tb); } catch (e) {}
+    try { uiLabels(); uiNotes(); uiIns(); uiAnswers(); var tb = $("#tabBody"); if (tb) mixDir(tb); } catch (e) {}
     var h = here(), body = $("#tabBody");
     if (!h || !body) return;
     var ch = h.ch, i = B.chapters.indexOf(ch), ti = TABS.indexOf(h.tab);
