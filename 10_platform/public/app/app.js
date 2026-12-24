@@ -167,11 +167,13 @@
   // tab in the menu (the trial lists it nowhere); the shop and the «after subscribing» group of a new account show it
   if (KID) tabs.splice(0, tabs.length, ["-", GL[0]], ["kids", "star"], ["mybooks", "book-2"], ["sess", "users"], ["msgs", "message-circle"], ["shop", "shopping-cart"], ["acct", "user-check"]);
   if (CHILD) { const drop = active ? ["shop"] : ["shop", "sess", "mybooks", "msgs"]; for (const k of drop) { const i = tabs.findIndex((t) => t[0] === k); if (i >= 0) tabs.splice(i, 1); } }   // a child never sees prices: the parent subscribes
+  const DP = window.DDPlan({ V, lang, esc, icon, api, kit: DL.kit, vols: ME.daily || [], level: ME.level, start: ME.enrollment && ME.enrollment.start, top: (t, x = "") => `<div class="topline"><h2>${t}</h2>${x}</div>` });   // the daily plan of the package (daily.js)
+  if (DP.on) tabs.splice(KID ? 1 : tabs.findIndex((t) => t[0] === "home") + 1, 0, ["plan", "calendar"]);
   if (!KID) { const i = tabs.findIndex((t) => t[0] === "germany"); tabs.splice(i >= 0 ? i : tabs.length, 0, ["kids", "star"]); }
   if (active && !KID && secOff("hire")) tabs.splice(tabs.findIndex((t) => t[0] === "hire"), 1);
   // phones (<= 900 px): at most five destinations in a bottom bar, everything else in one grouped menu sheet (PQ-01);
   // the side menu on wider screens is unchanged. Bottom bar per account: active course, free trial, no plan yet.
-  const lab = (k) => (k === "mybooks" ? DDMyBooks.T[lang].t : k === "mag" && DR ? DR.labels.mag : k === "shop" ? SX.shop : k === "placement" ? X.pl : k === "words" ? DL.labels.vocab : ["learn", "read", "write", "prep", "fun", "hear", "beruf", "gram", "interview", "hire", "kids"].includes(k) ? DL.labels[k] : k === "speak" ? DL.labels.speakL : ["x"].includes(k) ? DL.labels[k] : X[k]);
+  const lab = (k) => (k === "mybooks" ? DDMyBooks.T[lang].t : k === "plan" ? DP.label : k === "mag" && DR ? DR.labels.mag : k === "shop" ? SX.shop : k === "placement" ? X.pl : k === "words" ? DL.labels.vocab : ["learn", "read", "write", "prep", "fun", "hear", "beruf", "gram", "interview", "hire", "kids"].includes(k) ? DL.labels[k] : k === "speak" ? DL.labels.speakL : ["x"].includes(k) ? DL.labels[k] : X[k]);
   const MN = { ar: { menu: "القائمة", close: "إغلاق", main: "التنقل الرئيسي" }, en: { menu: "Menu", close: "Close", main: "Main navigation" }, de: { menu: "Menü", close: "Schließen", main: "Hauptnavigation" } }[lang];
   const BK = (KID ? ["kids", "mybooks", "sess", "msgs"] : active ? ["home", "mybooks", "learn", "hw"] : onTrial ? ["home", "mybooks", "learn", "shop"] : ["home", "shop", "placement", "msgs"]).filter((k) => tabs.some((t) => t[0] === k));
   const plChip = (() => { const pkN = (v) => (typeof v === "string" ? v : (v && (v[lang] || v.en || v.ar || v.de)) || ""), pk = active && ME.enrollment ? (C.packages || []).find((p) => p.id === ME.enrollment.package) : null;
@@ -179,7 +181,7 @@
     return `<button type="button" id="plChip" data-bv="${active || KID ? "home" : "shop"}" title="${esc(t)}" dir="auto" style="min-height:32px;border:0;cursor:pointer;border-radius:20px;padding:5px 12px;font:700 13px var(--fl);white-space:nowrap;max-width:46vw;overflow:hidden;text-overflow:ellipsis;${active ? (top ? "background:linear-gradient(135deg,#f6c453,#e09b16);color:#1d1400" : "background:#1B7353;color:#fff") : "background:#EEF1F6;color:#33405c"}">${(() => { const m = String(t).match(/^(\S+\s+\S+)(\s.*)$/); return m && pk ? `${esc(m[1])}<span class="plr">${esc(m[2])}</span>` : esc(t); })()}</button>`; })();
   // the bell, the page of notifications and the trainer's corrections on the exact place (notes.js)
   const when = (q, fn, n = 40) => { const el = $(q); if (el) return fn(el); if (n) setTimeout(() => when(q, fn, n - 1), 150); };
-  const NFX = window.DDFix({ V, lang, esc, icon, api, post, dt, when, hwTask: (t) => hwTask(t), notices: ME.notices || [], top: (t, x = "") => `<div class="topline"><h2>${t}</h2>${x}</div>`, go: (v) => go(v), lgo: (...a) => lgo(...a), has: (k) => k === "plan" ? !!views.plan : (tabs.some((t) => t[0] === k && !t[2]) || (k === "book" && canLearn && !KID)) });
+  const NFX = window.DDFix({ V, lang, esc, icon, api, post, dt, when, hwTask: (t) => hwTask(t), notices: ME.notices || [], top: (t, x = "") => `<div class="topline"><h2>${t}</h2>${x}</div>`, go: (v) => go(v), lgo: (...a) => lgo(...a), today: (el) => DP.today(el), has: (k) => k === "plan" ? DP.on : (tabs.some((t) => t[0] === k && !t[2]) || (k === "book" && canLearn && !KID)) });
   $("#nav").innerHTML = `<a href="/" aria-label="dabei Deutsch"><img src="/assets/logo-dark.svg" alt="dabei Deutsch"></a>${plChip}${ME.user.role === "preview" ? "" : NFX.badgeHtml}<div class="lsw" role="group" aria-label="Language">${[["ar", "ع"], ["en", "EN"], ["de", "DE"]].map(([k, n]) => `<button type="button" data-l="${k}" class="${lang === k ? "on" : ""}" aria-pressed="${lang === k}" lang="${k}">${n}</button>`).join("")}</div><div class="navtabs" id="navSheet" aria-label="${MN.menu}"><div class="mhead"><b>${MN.menu}<small>${(plChip.match(/title="([^"]*)"/) || [])[1] || ""}</small></b><button type="button" class="mx" data-mclose aria-label="${MN.close}">${icon("x")}</button></div>${tabs.map(([k, ic, lk]) => k === "-" ? `<div class="ng">${ic}</div>` : `<button data-v="${k}"${lk ? ' class="lk"' : ""}>${icon(ic)} ${lab(k)}${k === "msgs" ? ` <span class="b" id="unread">${ME.unread || ""}</span>` : ""}${lk ? `<svg class="ic lki" aria-hidden="true"><use href="/assets/icons.svg#i-lock"/></svg>` : ""}</button>`).join("")}<button type="button" class="mout" data-logout>${icon("logout")} ${X.out}</button></div>
     <div class="foot"><span class="un">${esc(ME.user.name)}</span><br><a href="#" id="logout" style="color:#AEB8D0">${X.out}</a></div>
     <div class="nscrim" data-mclose></div><nav class="bnav" id="bnav" aria-label="${MN.main}">${BK.map((k) => `<button type="button" data-bv="${k}">${icon(tabs.find((t) => t[0] === k)[1])}<span>${lab(k)}</span>${k === "msgs" ? `<span class="b" id="unreadB">${ME.unread || ""}</span>` : ""}</button>`).join("")}<button type="button" data-menu aria-controls="navSheet" aria-expanded="false">${icon("menu-2")}<span>${MN.menu}</span>${BK.includes("msgs") ? "" : `<span class="b" id="unreadB">${ME.unread || ""}</span>`}</button></nav>`;
@@ -343,7 +345,7 @@
       const e = ME.enrollment, ex = ME.exam || {}, pr = ex.total ? Math.round(((ex.total - ex.open) / ex.total) * 100) : 0;
       const ns = ME.next_session;
       V.innerHTML = top(X.hi(esc(ME.user.name.split(" ")[0]))) +
-        `<div id="liveC"></div>${BOOKSLOT}` + badge() + graceCard() + emailCard() + certCard() + plCard() + `<div class="kp"><div class="card"><small>${X.level}</small><b class="de">${esc(ME.level)}</b><small class="de">${e.levels.join(" → ")}</small></div><div class="card"><small>${X.pts}</small><b>${fmt(ME.points)}</b></div><div class="card"><small>${X.streak}</small><b>🔥 ${ME.streak}</b></div><div class="card"><small>${X.rankM}</small><b>${ME.points > 0 ? "#" + ME.rank : "—"}</b></div></div>
+        `<div id="liveC"></div>${BOOKSLOT}<div id="dpHome"></div>` + badge() + graceCard() + emailCard() + certCard() + plCard() + `<div class="kp"><div class="card"><small>${X.level}</small><b class="de">${esc(ME.level)}</b><small class="de">${e.levels.join(" → ")}</small></div><div class="card"><small>${X.pts}</small><b>${fmt(ME.points)}</b></div><div class="card"><small>${X.streak}</small><b>🔥 ${ME.streak}</b></div><div class="card"><small>${X.rankM}</small><b>${ME.points > 0 ? "#" + ME.rank : "—"}</b></div></div>
         ${DR ? `<button class="btn soft" data-go="mag" style="margin:12px 0">${icon("sparkles")} ${esc(lab("mag"))} · XP</button>` : ""}<div id="onbC"></div><div id="weekC"></div>${planCard()}
         <div class="grid g2" style="margin-top:14px"><div class="card" style="display:flex;flex-wrap:wrap;gap:18px;align-items:center"><div class="lvl-ring" style="--p:${pr}"><div>${ex.total - ex.open}/${ex.total}<small>${X.progress}</small></div></div><div><h3 class="mt0">${X.progress} <span class="de">${esc(ME.level)}</span></h3><p class="muted mt0">${X.hwDone(ex.total - ex.open, ex.total)}</p>
           <button class="btn navy sm" data-go="${ex.open ? "hw" : "exam"}">${ex.open ? X.hw : X.exam}</button></div></div>
@@ -352,7 +354,7 @@
       DDLive.home($("#liveC"), ns, { post, esc, icon, lang, dt });
       const r0 = bookHero(); if (ME.user.lic_key) contCard(lvNow(), r0);
       V.querySelector(".kp").insertAdjacentHTML("afterend", todaySlot);
-      todayCard(); weekCard(e);
+      todayCard(); weekCard(e); DP.today($("#dpHome"));
     },
     async hw(fsk) {
       const r = await DD.on(api("/api/me/assignments")); const late = r.items.filter((x) => x.status === "late" && x.required).length;
@@ -595,6 +597,7 @@
     },
   };
   Object.assign(views, DL.views); if (DR) Object.assign(views, DR.views);
+  if (DP.on) views.plan = (v, n) => DP.view(v, n);
   views.interview = (id) => DI.views.interview(id);
   views.hire = (id, step) => DH.view(id, step);
   views.kids = (id, step) => DK.view(id, step);
@@ -838,7 +841,7 @@
     if (location.hash === "#back") { try { const x = JSON.parse(localStorage.getItem("dd_last") || "null"); was = x && Date.now() - x.at < 432e5 && x.v !== "profile" ? x : null; } catch { was = null; } history.replaceState(was ? { v: was.v, lv: was.lv, id: was.id, p: was.p } : null, "", "#" + (was ? was.v : "home")); }
     if (was && was.v && was.p && location.hash === "#" + was.v && views[was.v] && tabs.some((t) => t[0] === was.v && !t[2])) { if (was.lv != null || was.id != null) lgo(was.v, was.lv, was.id, false); else go(was.v, false); return hold(was.p); }
     let [start, dl, di] = location.hash.slice(1).split("/").map((x) => { try { return decodeURIComponent(x); } catch { return x; } });
-    const has = tabs.some((t) => t[0] === start && !t[2]) || (["dict", "book"].includes(start) && canLearn && !KID) || ["alerts", "fix"].includes(start), one = ["kids", "hire", "interview", "beruf", "book", "fix"].includes(start);
+    const has = tabs.some((t) => t[0] === start && !t[2]) || (["dict", "book"].includes(start) && canLearn && !KID) || ["alerts", "fix"].includes(start), one = ["kids", "hire", "interview", "beruf", "book", "fix", "plan"].includes(start);
     if (!views[start] || !has) return go(views[start] && tabs.some((t) => t[0] === start) ? start : "home", false);
     if (!dl || !/^[\w:.-]+$/.test(dl) || (di && !/^[\w:.-]+$/.test(di))) return go(start, false);
     if (one) return lgo(start, dl, di || null, false);

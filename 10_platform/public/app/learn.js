@@ -44,7 +44,7 @@ window.DDLearn = (ctx) => {
   const merge = (S) => {
     if (!S || typeof S !== "object") return; const M = (k) => (P[k] = P[k] && typeof P[k] === "object" ? P[k] : {});
     for (const k of ["read", "test", "dict", "write", "speak", "hear", "gram", "voc", "mock"]) for (const [id, v] of Object.entries(S[k] || {})) if (typeof v === "number" && !(M(k)[id] >= v)) M(k)[id] = v;
-    for (const k of ["fun", "words", "bm"]) for (const [id, v] of Object.entries(S[k] || {})) if (!(id in M(k))) M(k)[id] = v;
+    for (const k of ["fun", "words", "bm", "plan"]) for (const [id, v] of Object.entries(S[k] || {})) if (!(id in M(k))) M(k)[id] = v;
     for (const [d, v] of Object.entries(S.days || {})) if (!(M("days")[d] >= v)) M("days")[d] = v;
     for (const [w, v] of Object.entries(S.srs || {})) if (v && (!M("srs")[w] || (v.t || 0) > (M("srs")[w].t || 0))) M("srs")[w] = v;
     if (S.goal && !P.goal) P.goal = S.goal;
@@ -1221,5 +1221,5 @@ const KIND = { gespraech: "", telefon: "", durchsage: "", interview: "", monolog
     const n = c ? (c.next ? { st: CX.wk(c.next.w) + " · " + (CX.k[c.next.k] || CL.hwK), t: c.next.t, go: c.next.k === "hw" ? ["hw"] : c.next.go } : null) : p.next && { st: p.next.st, t: p.next.t, go: p.next.go };
     return { lv, pct: c ? c.pct : p.pct, next: n, wait: c && c.waiting ? CL.waiting(c.waiting.w) : "", rec: p.rec.filter((x) => x.it).map((x) => ({ t: x.t, l: x.it.t, go: x.it.go })), due: deck().filter(isDue).length };
   };
-  return { views, labels: L, todayCard, guide, kit: { quiz, wireQuiz, cmpWords, speak, hush, split, P, save, tick, saveAll, wgrid, shuffle, hash, css, ready, work, cast } };
+  return { views, labels: L, todayCard, guide, kit: { quiz, wireQuiz, cmpWords, speak, hush, split, P, save, tick, saveAll, wgrid, shuffle, hash, css, ready, work, cast, courseOf: (lv) => (canCourse(lv) ? cState(lv).catch(() => null) : Promise.resolve(null)), synced } };
 };

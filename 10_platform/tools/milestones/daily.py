@@ -1,0 +1,331 @@
+#!/usr/bin/env python3
+"""The student's daily plan: one page per day for every package, in ar / en / de, from the platform's own content.
+Every day: the goal, the tasks in the right order (each with its link, the minutes and how to do it well), words, the rule,
+a speaking task, what the student can do in the evening, two quick questions; with the trainer's sessions on their days.
+  python3 tools/milestones/daily.py json [vol …]          → public/learn/daily/<vol>.<lang>.json (the page «My daily plan»)
+  python3 tools/milestones/daily.py pdf OUT [vol …] [--lang ar]   → OUT/<vol>.<lang>.pdf (R2 staff-only upload: daily_pdf.py)
+Volumes: <level>-<days>-<sessions>, e.g. a1-60-0; exam-b1, exam-b2, career, club-a1 … club-c1, kids, kids-pro."""
+import json, re, sys, zlib
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).parent))
+import plans as P
+from plans import COURSE, GOAL, IDX, TOC, KIDS, HIRE, OFF, LV, L as LEARN, J
+ROOT = Path(__file__).resolve().parents[2]
+VOLS = ["a1-60-0", "a2-90-0", "b1-90-0", "b2-90-0", "c1-90-0", "a1-60-8", "a1-90-12", "a2-90-12", "b1-90-12", "b2-90-12", "a2-75-10", "b1-75-10", "b2-75-10", "c1-75-10",
+        "a1-90-10p", "a2-90-10p", "b1-90-10p", "b2-90-10p", "c1-90-10p", "exam-b1", "exam-b2", "career", "club-a1", "club-a2", "club-b1", "club-b2", "club-c1", "kids", "kids-pro"]
+# package (+ level) → volume; the same table is in _worker.js (dailyVol)
+SECN = {"words": ("كلمات", "Words", "Wörter"), "gram": ("قواعد", "Grammar", "Grammatik"), "voc": ("مفردات", "Vocabulary", "Wortschatz"), "read": ("قراءة", "Reading", "Lesen"), "hear": ("استماع", "Listening", "Hören"), "fun": ("فيديو", "Video", "Video"), "dict": ("إملاء", "Dictation", "Diktat"),
+        "speak": ("محادثة", "Speaking", "Sprechen"), "write": ("كتابة", "Writing", "Schreiben"), "test": ("اختبار دوري", "Progress test", "Zwischentest"), "mock": ("امتحان تجريبي", "Mock exam", "Probeprüfung"), "exam": ("امتحان المستوى", "Level exam", "Niveauprüfung"),
+        "book": ("الكتاب التفاعلي", "Interactive book", "Interaktives Buch"), "fix": ("تصحيحات مدرّبك", "Your corrections", "Deine Korrekturen"), "rep": ("مراجعة", "Revision", "Wiederholung"), "mis": ("تحدّي اليوم", "Today's challenge", "Aufgabe des Tages"), "mag": ("مقال اليوم", "Today's article", "Artikel des Tages"),
+        "hw": ("الواجب", "Homework", "Hausaufgabe"), "sess": ("حصة مباشرة", "Live session", "Live-Termin"), "beruf": ("ألماني للعمل", "German for work", "Deutsch im Beruf"), "interview": ("مقابلة", "Interview", "Gespräch"), "hire": ("مسار العمل", "Career track", "Berufsweg"), "kids": ("مع لينا وعمر", "With Lina and Omar", "Mit Lina und Omar"), "fam": ("مهمة العائلة", "Family task", "Familienaufgabe"), "cert": ("شهادتك", "Your certificate", "Dein Zertifikat")}
+MINS = {"words": 10, "gram": 20, "voc": 10, "read": 20, "hear": 15, "fun": 10, "dict": 10, "speak": 25, "write": 30, "test": 25, "mock": 90, "exam": 90, "book": 45, "fix": 10, "rep": 20, "mis": 15, "mag": 10, "hw": 20, "sess": 45, "beruf": 20, "interview": 25, "hire": 30, "kids": 15, "fam": 10, "cert": 5}
+# the right way to do each kind of task: three ways, used in turn
+HOW = {
+ "words": [("اقرأ الكلمة الألمانية بصوت عالٍ أولًا، ثم اقلب البطاقة وتأكد.", "Say the German word out loud first, then flip the card to check.", "Sprich das deutsche Wort zuerst laut, dann dreh die Karte um."),
+           ("الكلمة التي تنساها مرتين: اكتبها في جملة عن حياتك.", "Forgot a word twice? Write it in a sentence about your own life.", "Zweimal vergessen? Schreib das Wort in einen Satz über dein Leben."),
+           ("قل كل اسم مع der أو die أو das، ولا تحفظ الاسم وحده أبدًا.", "Always say the noun with der, die or das, never on its own.", "Sprich jedes Nomen mit der, die oder das – nie allein.")],
+ "gram": [("شاهد الشرح، اقرأ الأمثلة بصوت عالٍ، ثم حل. أقل من 80%؟ اقرأ شرح أخطائك وأعد.", "Watch the explanation, read the examples aloud, then do the questions. Below 80 %? Read why and repeat.", "Erklärung ansehen, Beispiele laut lesen, dann üben. Unter 80 %? Erklärungen lesen und wiederholen."),
+          ("قبل الأسئلة: غطِّ الأمثلة وحاول أن تكوّن مثالًا من عندك.", "Before the questions: cover the examples and build one of your own.", "Vor den Fragen: Beispiele abdecken und selbst eins bilden."),
+          ("ركّز على جدول «غلط ← صح»؛ هذه أكثر أخطاء يقع فيها الطلاب.", "Look closely at “wrong → right”: these are the mistakes most learners make.", "Achte auf „falsch → richtig“: Das sind die häufigsten Fehler.")],
+ "voc": [("اسمع كل كلمة وكرّرها مرتين قبل أن تقرأ النص.", "Listen to every word and repeat it twice before you read the text.", "Jedes Wort anhören und zweimal nachsprechen, bevor du den Text liest.")],
+ "read": [("اقرأ الأسئلة أولًا، ثم النص كله مرة واحدة بدون ترجمة، ثم أجب.", "Read the questions first, then the whole text once without translating, then answer.", "Zuerst die Fragen lesen, dann den ganzen Text einmal ohne Übersetzung, dann antworten."),
+          ("خمّن معنى الكلمة من الجملة قبل أن تضغط عليها.", "Guess a word from its sentence before you tap it.", "Rate ein Wort aus dem Satz, bevor du es antippst."),
+          ("بعد الإجابة شغّل صوت النص واقرأ معه بصوت عالٍ.", "After answering, play the audio and read along out loud.", "Nach den Antworten den Ton anmachen und laut mitlesen.")],
+ "hear": [("اسمع أول مرة بدون نص لتعرف الموضوع، ثم مرة ثانية للتفاصيل، ثم افتح النص.", "First time without the text for the topic, second time for details, then open the text.", "Beim ersten Mal ohne Text (Thema), beim zweiten Mal Details, danach den Text öffnen."),
+          ("أوقف الصوت بعد كل جملة وكرّرها بنفس النغمة.", "Pause after each sentence and repeat it with the same melody.", "Nach jedem Satz stoppen und mit derselben Melodie nachsprechen."),
+          ("لا توقف الصوت عند كلمة لا تعرفها. أكمل، فالمعنى يظهر من الباقي.", "Do not stop at an unknown word; keep going, the rest explains it.", "Nicht beim unbekannten Wort stoppen – der Rest erklärt es.")],
+ "fun": [("شاهد مرة للمتعة، ثم مرة وأنت تكرّر الجمل القصيرة.", "Watch once for fun, then once repeating the short sentences.", "Einmal zum Spaß ansehen, dann kurze Sätze nachsprechen.")],
+ "dict": [("اسمع الجملة كاملة قبل أن تكتب، وانتبه للحروف الكبيرة في الأسماء.", "Hear the whole sentence before writing, and mind the capital letters of nouns.", "Erst den ganzen Satz hören, dann schreiben; Nomen groß."),
+          ("قارن كل حرف بالحل، وأعد كتابة الكلمة الخطأ ثلاث مرات.", "Compare letter by letter and write each wrong word three times.", "Buchstabe für Buchstabe vergleichen, falsche Wörter dreimal schreiben.")],
+ "speak": [("اسمع الحوار، كرّره جملة جملة، ثم سجّل نفسك بدون قراءة وسلّم.", "Listen to the dialogue, repeat it line by line, then record without reading and hand in.", "Dialog hören, Satz für Satz nachsprechen, dann ohne Ablesen aufnehmen und abgeben."),
+           ("تكلّم ببطء وبجمل كاملة. الجملة القصيرة الصحيحة أفضل من الطويلة الغلط.", "Speak slowly in full sentences. A short correct sentence beats a long wrong one.", "Langsam und in ganzen Sätzen. Kurz und richtig ist besser als lang und falsch."),
+           ("سجّل مرتين، واسمع الفرق بين الأولى والثانية، وسلّم الأفضل.", "Record twice, hear the difference, hand in the better one.", "Zweimal aufnehmen, den Unterschied hören, die bessere Aufnahme abgeben.")],
+ "write": [("اكتب جملة لكل نقطة مطلوبة أولًا، ثم اربطها، ثم راجع مكان الفعل.", "Write one sentence per point first, then link them, then check the verb position.", "Zuerst einen Satz pro Punkt, dann verbinden, dann die Verbposition prüfen."),
+           ("اكتب بنفسك بدون مترجم. التصحيح الفوري يشرح لك كل خطأ.", "Write on your own without a translator; the instant correction explains each mistake.", "Schreib selbst ohne Übersetzer; die Sofortkorrektur erklärt jeden Fehler."),
+           ("استخدم جملتين من «التعبيرات الجاهزة»، ثم سلّم واقرأ التصحيح كاملًا.", "Use two of the ready phrases, hand in and read the whole correction.", "Zwei Redemittel verwenden, abgeben und die ganze Korrektur lesen.")],
+ "test": [("في مكان هادئ، مرة واحدة وبدون مساعدة. اكتب درجتك هنا وقارنها بالسابقة.", "In a quiet place, once and without help. Note your score and compare it with the last one.", "In Ruhe, einmal und ohne Hilfe. Ergebnis notieren und mit dem letzten vergleichen.")],
+ "mock": [("اضبط الوقت مثل الامتحان الحقيقي: لا هاتف ولا قاموس.", "Time it like the real exam: no phone, no dictionary.", "Mit Zeit wie in der echten Prüfung: kein Handy, kein Wörterbuch.")],
+ "exam": [("ادخل بعد نوم جيد. اقرأ كل سؤال مرتين، ولا تترك إجابة فارغة.", "Start well rested. Read each question twice and leave nothing blank.", "Ausgeschlafen starten. Jede Frage zweimal lesen, nichts leer lassen.")],
+ "book": [("شاهد فيديو الفصل، اقرأ النص مع الصوت، ثم حل التمارين بالترتيب.", "Watch the chapter's video, read the text with the audio, then do the exercises in order.", "Video des Kapitels ansehen, Text mit Ton lesen, dann die Übungen der Reihe nach."),
+          ("اضغط على أي كلمة جديدة لتحفظها في بطاقاتك.", "Tap any new word to save it to your cards.", "Tippe neue Wörter an, um sie in deinen Karten zu speichern.")],
+ "fix": [("افتح كل تصحيح: اقرأ الغلط والصح، اسمع مدرّبك، وقل الجملة الصحيحة ثلاث مرات.", "Open each correction: compare wrong and right, listen, and say the correct sentence three times.", "Jede Korrektur öffnen: falsch und richtig vergleichen, anhören, den richtigen Satz dreimal sagen.")],
+ "rep": [("ارجع إلى أقل درجة عندك هذا الأسبوع وأعد الدرس حتى 80% أو أكثر.", "Go back to this week's lowest score and repeat that lesson to 80 % or more.", "Zum schwächsten Ergebnis der Woche zurück und die Lektion bis 80 % wiederholen.")],
+ "mag": [("اقرأ المقال القصير واشرح فكرته في جملة واحدة.", "Read the short article and give its idea in one sentence.", "Den kurzen Artikel lesen und die Idee in einem Satz sagen.")],
+ "beruf": [("كرّر الجمل المهمة بصوت عالٍ كأنك في العمل.", "Say the key sentences out loud as if you were at work.", "Die wichtigen Sätze laut sprechen, als wärst du bei der Arbeit.")],
+ "interview": [("اجلس مستقيمًا وتكلّم بصوت واضح. جملتان أو ثلاث لكل إجابة، ثم مثال.", "Sit up and speak clearly: two or three sentences per answer, then an example.", "Aufrecht sitzen, klar sprechen: zwei bis drei Sätze pro Antwort, dann ein Beispiel.")],
+ "hire": [("اسمع المكالمة، تدرّب على الدور، ثم سجّل نفسك.", "Listen to the call, practise the role, then record yourself.", "Das Gespräch anhören, die Rolle üben, dann aufnehmen.")],
+}
+MISS = [("غيّر لغة هاتفك إلى الألمانية لمدة ساعة واكتب 5 كلمات فهمتها.", "Switch your phone to German for an hour and note 5 words you understood.", "Stell dein Handy eine Stunde auf Deutsch und notiere 5 verstandene Wörter."),
+ ("ضع أوراقًا بأسماء 10 أشياء في بيتك مع der أو die أو das.", "Label 10 things at home with der, die or das.", "Beschrifte 10 Dinge zu Hause mit der, die oder das."),
+ ("اكتب قائمة مشترياتك القادمة بالألمانية.", "Write your next shopping list in German.", "Schreib deinen nächsten Einkaufszettel auf Deutsch."),
+ ("احكِ لأحد في البيت 3 جمل ألمانية واشرح له معناها.", "Teach someone at home 3 German sentences.", "Bring jemandem zu Hause 3 deutsche Sätze bei."),
+ ("صف ما تراه من النافذة في 5 جمل بصوت عالٍ.", "Describe the view from your window in 5 spoken sentences.", "Beschreib laut in 5 Sätzen, was du aus dem Fenster siehst."),
+ ("اقرأ مكوّنات أي منتج بالألمانية من الإنترنت واكتب 4 كلمات جديدة.", "Read a German product label online and note 4 new words.", "Lies online ein deutsches Etikett und notiere 4 neue Wörter."),
+ ("تكلّم مع نفسك بالألمانية دقيقتين وأنت تجهّز الطعام: ماذا تفعل الآن؟", "Talk to yourself in German for two minutes while cooking: what are you doing?", "Sprich beim Kochen zwei Minuten mit dir: Was machst du gerade?"),
+ ("ابحث على الخريطة عن مدينة ألمانية تعجبك واكتب عنها 4 جمل.", "Pick a German city on the map and write 4 sentences about it.", "Such auf der Karte eine deutsche Stadt aus und schreib 4 Sätze über sie."),
+ ("اكتب يومياتك اليوم في 5 جمل ألمانية قصيرة.", "Write today's diary in 5 short German sentences.", "Schreib dein heutiges Tagebuch in 5 kurzen Sätzen."),
+ ("سجّل رسالة صوتية مدتها دقيقة لصديق ألماني متخيّل: كيف كان أسبوعك؟", "Record a one-minute voice message to an imaginary German friend: how was your week?", "Nimm eine Sprachnachricht von einer Minute auf: Wie war deine Woche?"),
+ ("عدّ درجات السلم أو خطواتك بالألمانية حتى 100.", "Count your steps in German up to 100.", "Zähl deine Schritte auf Deutsch bis 100."),
+ ("ابحث عن طقس برلين اليوم واقرأه بصوت عالٍ بالألمانية.", "Look up today's weather in Berlin and say it in German.", "Such das heutige Wetter in Berlin und sag es auf Deutsch."),
+ ("اكتب 5 أسئلة تحب أن تسألها لشخص يعيش في ألمانيا.", "Write 5 questions for someone who lives in Germany.", "Schreib 5 Fragen an jemanden, der in Deutschland lebt."),
+ ("شاهد إعلانًا ألمانيًا قصيرًا مرتين واكتب الجملة التي فهمتها.", "Watch a short German advert twice and write down the sentence you understood.", "Sieh eine kurze deutsche Werbung zweimal und notiere den verstandenen Satz."),
+ ("رتّب غرفتك وقل اسم كل شيء تلمسه بالألمانية.", "Tidy your room and name everything you touch in German.", "Räum auf und nenn alles, was du anfasst, auf Deutsch."),
+ ("اختر صورة من هاتفك وصفها: من، أين، ماذا يفعل؟", "Pick a photo on your phone and describe it: who, where, doing what?", "Wähl ein Foto auf deinem Handy und beschreib es: wer, wo, was?"),
+ ("أعد أفضل تسجيل صوتي لك من هذا الأسبوع، ولكن أسرع قليلًا.", "Redo your best recording of the week, a little faster.", "Wiederhole deine beste Aufnahme der Woche, etwas schneller."),
+ ("اكتب خطتك للأسبوع القادم في 5 جمل فيها يوم وساعة.", "Write next week's plan in 5 sentences with days and times.", "Schreib deinen Plan für nächste Woche in 5 Sätzen mit Tag und Uhrzeit.")]
+TOPIC = [("التعارف وحياتي", "Getting to know each other", "Kennenlernen und mein Leben"), ("الأكل والتسوق والخدمة", "Food, shopping and service", "Essen, Einkaufen, Service"), ("العمل والدراسة", "Work and study", "Arbeit und Studium"), ("الرأي والمستقبل", "Opinions and the future", "Meinungen und Zukunft")]
+
+def pages(vol, lang):
+    """the days of one volume, ready for the page and for the PDF"""
+    T = P.Lang(lang); t3 = lambda x: T(*x); tr = lambda ar, en: {"ar": ar, "en": en, "de": ""}[lang]
+    out, turn = [], {}
+    def how(k):
+        v = HOW.get(k)
+        if not v: return ""
+        n = turn[k] = turn.get(k, -1) + 1; return t3(v[n % len(v)])
+    def tk(k, title, go=None, url=None, sub="", mins=None, hw=None, opt=0):
+        d = {"k": k, "s": t3(SECN[k]), "t": title, "m": mins or MINS[k], "h": how(k) if hw is None else hw}
+        if sub: d["x"] = sub
+        if go: d["go"] = go
+        if url: d["u"] = url
+        if opt: d["o"] = 1
+        return d
+    warm = lambda: tk("words", T("بطاقات كلماتي", "My word cards", "Meine Wortkarten"), ["words"])
+    def item(lv, i, opt=0):
+        k = i["k"]; x = IDX.get(("read" if k in ("voc", "dict") else k, lv, i["id"]), {}); t = i["t"]; sub = ""
+        if k in ("gram", "read", "voc", "dict"): sub = tr(x.get("ar", ""), x.get("en", ""))
+        elif k == "hear": s = x.get("sit") or {}; sub = tr(P.first(s.get("ar", "")), P.first(s.get("en", "")))
+        elif k == "write": t = P.first(x.get("t", t)); sub = tr(P.first(x.get("ar", "")), "")
+        elif k == "speak": s = x.get("t") or {}; sub = tr(P.first(s.get("ar", "")), P.first(s.get("en", ""))) if isinstance(s, dict) else ""
+        elif k == "mock": t = f"Modelltest {lv}"
+        elif k == "exam": t = f"Prüfung {lv}"
+        d = tk(k, t, i["go"], sub=sub, opt=opt); d["p"] = [lv, k, i["id"]]; return d   # p: ticked by itself once the lesson is done on the platform
+    ask = lambda q: re.sub(r"\?\s*[–-].*$", "?", q)   # C1 examples carry the answer too
+    def words(lv, its):
+        o, seen = [], set()
+        for i in its:
+            x = IDX.get(("read" if i["k"] in ("voc", "dict") else i["k"], lv, i["id"]), {})
+            for w in (x.get("vw") or []) + (x.get("words") if isinstance(x.get("words"), list) else []) + (x.get("phr") or []):
+                if isinstance(w, list) and len(w) > 2 and isinstance(w[1], str) and w[0] not in seen and len(w[0]) < 46: seen.add(w[0]); o.append([w[0], w[1] if lang == "ar" else w[2] if lang == "en" else ""])
+        return o
+    def rule(lv, g, n=0):
+        x = IDX.get(("gram", lv, g["id"])); 
+        if not x: return None
+        m = x["x"][n % len(x["x"])]; return {"t": x["de"] if lang == "de" else (x["ar"] if lang == "ar" else x["en"]), "de": x["de"], "ok": [r[0] for r in x["f"]], "x": [m[0], m[1], tr(m[2], m[3])]}
+    def quiz(lv, g, a):
+        x = IDX.get(("gram", lv, g["id"])); o = []
+        for q in ((x or {}).get("q") or [])[a:a + 2]: o.append({"q": q["q"], "o": q["o"], "a": q["o"][q["a"]]})
+        return o
+    def say(lv, its):
+        """the speaking task of the day comes from the main lesson of the day"""
+        by = {i["k"]: i for i in its}
+        if "speak" in by:
+            x = IDX["speak", lv, by["speak"]["id"]]; return {"t": T("تكلّم دقيقة واحدة عن الموقف. النقاط:", "Speak for one minute. Your points:", "Sprich eine Minute. Deine Punkte:"), "q": [x["title"]] + [p if isinstance(p, str) else p[0] for p in (x.get("prep") or [])[:5]], "st": [p[0] for p in (x.get("phr") or [])[:3]]}
+        if "write" in by:
+            x = IDX["write", lv, by["write"]["id"]]; return {"t": T("اقرأ النص الذي كتبته بصوت عالٍ، ثم احكِه بدون ورقة:", "Read your own text aloud, then tell it without the paper:", "Lies deinen Text laut vor und erzähl ihn dann ohne Zettel:"), "q": [P.first(p) for p in (x.get("points") or [])[:4]], "st": (x.get("red") or [])[1:4]}
+        if "hear" in by:
+            x = IDX["hear", lv, by["hear"]["id"]]; qs = [l[1] for l in x.get("lines") or [] if l[1].endswith("?")]; qs = [m for q in qs for m in re.findall(r"[^.!?]+\?", q)]; qs = [q.strip() for q in qs if 12 < len(q) < 90][:4]
+            if len(qs) >= 2: return {"t": T("أنت الآن في الحوار. أجب بصوت عالٍ:", "You are in the dialogue now. Answer out loud:", "Jetzt bist du im Dialog. Antworte laut:"), "q": qs, "st": []}
+        if "read" in by or "voc" in by:
+            x = IDX["read", lv, (by.get("read") or by["voc"])["id"]]; qs = [q["q"] for q in x.get("q") or [] if str(q.get("q", "")).endswith("?")][:3]; return {"t": T("احكِ النص بكلماتك في 4 جمل، ثم أجب بدون النظر:", "Tell the text in 4 sentences, then answer without looking:", "Erzähl den Text in 4 Sätzen und antworte dann ohne Text:"), "q": qs, "st": ["Im Text geht es um …", "Zuerst …", "Am Ende …"]}
+        if "gram" in by: x = IDX["gram", lv, by["gram"]["id"]]; return {"t": T("أجب بصوت عالٍ بجملة كاملة:", "Answer out loud in full sentences:", "Antworte laut in ganzen Sätzen:"), "q": [ask(r[2]) for r in x["f"]], "st": []}
+        return None
+    def can(lv, its, book=None):
+        o = []
+        for i in sorted(its, key=lambda i: ["speak", "write", "read", "hear", "gram", "voc", "fun", "dict"].index(i["k"]) if i["k"] in HOW and i["k"] not in ("test", "mock", "exam") else 9):   # the main result of the day first
+            k = i["k"]; x = IDX.get((k, lv, i["id"]), {})
+            if k == "gram": o.append(T(f"أستخدم «{x['de']}» في جملة صحيحة من عندي.", f"I use “{x['de']}” in a correct sentence of my own.", f"Ich benutze „{x['de']}“ in einem eigenen richtigen Satz."))
+            elif k == "read": o.append(T(f"أفهم نص «{x['title']}» وأحكيه في 4 جمل.", f"I understand “{x['title']}” and can retell it in 4 sentences.", f"Ich verstehe „{x['title']}“ und erzähle den Text in 4 Sätzen."))
+            elif k == "voc" and not any(j["k"] == "read" for j in its): o.append(T("أعرف كلمات النص قبل أن أقرأه.", "I know the key words before I read the text.", "Ich kenne die Schlüsselwörter, bevor ich lese."))
+            elif k == "hear": o.append(T(f"أفهم حوار «{x['t']}» من غير النص.", f"I follow the dialogue “{x['t']}” without the text.", f"Ich verstehe den Dialog „{x['t']}“ ohne Text."))
+            elif k == "speak": o.append(T(f"أتكلم دقيقة في موقف «{x['title']}» بدون ورقة.", f"I speak for a minute on “{x['title']}” without notes.", f"Ich spreche eine Minute zu „{x['title']}“ ohne Zettel."))
+            elif k == "write": o.append(T("كتبت النص بنفسي وفهمت كل خطأ في التصحيح.", "I wrote the text myself and understand every correction.", "Ich habe den Text selbst geschrieben und verstehe jede Korrektur."))
+            elif k == "fun": o.append(T("ألتقط 3 جمل من الفيديو وأكررها.", "I catch 3 sentences from the video and repeat them.", "Ich erkenne 3 Sätze aus dem Video und spreche sie nach."))
+            elif k == "dict": o.append(T("أكتب ما أسمعه بأقل من 3 أخطاء.", "I write what I hear with fewer than 3 mistakes.", "Ich schreibe das Gehörte mit weniger als 3 Fehlern."))
+        if book: o.append(T(f"أنهيت فصل «{book}» بتمارينه.", f"I finished the chapter “{book}” with its exercises.", f"Ich habe das Kapitel „{book}“ mit Übungen geschafft."))
+        return o[:3]
+    def add(kind, w, title, goal, tasks, img=None, **kw):
+        d = {"n": len(out) + 1, "w": w, "kind": kind, "title": title, "goal": goal, "tasks": [x for x in tasks if x], "img": img or "assets/photo/home.webp"}; d.update({k: v for k, v in kw.items() if v}); d["min"] = sum(x["m"] for x in d["tasks"] if not x.get("o")); out.append(d); return d
+    def pic(lv, its):
+        for i in sorted(its, key=lambda i: {"speak": 0, "write": 1, "read": 2}.get(i["k"], 9)):
+            x = IDX.get(("read" if i["k"] in ("voc", "dict") else i["k"], lv, i["id"]), {})
+            if x.get("img"): return "learn/img/" + x["img"]
+        return None
+    FT = {"voc": ("كلمات النص", "Words of the text", "Wörter zum Text"), "test": ("اختبار", "Test", "Test"), "gram": ("قاعدة جديدة", "New grammar", "Neue Grammatik"), "read": ("كلمات وقراءة", "Words and reading", "Wörter und Lesen"), "hear": ("أذنك اليوم", "Train your ear", "Hörtraining"), "speak": ("يوم الكلام", "Speaking day", "Sprechtag"), "write": ("يوم الكتابة", "Writing day", "Schreibtag"), "book": ("يوم الكتاب", "Book day", "Buchtag"), "dict": ("اكتب ما تسمع", "Write what you hear", "Schreib, was du hörst"), "fun": ("شاهد وكرّر", "Watch and repeat", "Sehen und nachsprechen")}
+    live_go = ["sess"]
+    def live(n, of, goal, second=False):
+        prep = [T("اكتب 3 أخطاء من تصحيحات هذا الأسبوع.", "Note 3 mistakes from this week's corrections.", "Notiere 3 Fehler aus den Korrekturen der Woche."), T("جهّز سؤالين لمدرّبك.", "Prepare two questions for your trainer.", "Bereite zwei Fragen vor."), T("كرّر موقف الكلام مرة قبل الحصة.", "Run through the speaking task once before the session.", "Übe die Sprechaufgabe einmal vor dem Termin.")]
+        return {"n": n, "of": of, "t": T(f"ستتدرّب مع مدرّبك على: {goal[0]}", f"With your trainer you practise to: {goal[1]}", f"Mit deiner Betreuung übst du: {goal[2]}") if not second else T("محاكاة شفهية للامتحان، ثم علاج نقاط الضعف.", "A spoken exam simulation, then work on weak points.", "Mündliche Prüfungssimulation, dann Arbeit an Schwächen."), "p": prep}
+    def rev(lv, w, grams, goal, s=None, ck=(), nw=0):
+        g = grams[0] if grams else None; qs = [ask(r[2]) for i in grams for r in IDX["gram", lv, i["id"]]["f"]][:5]
+        ts = [warm(), tk("fix", T("افتح التصحيحات الجديدة", "Open your new corrections", "Neue Korrekturen öffnen"), ["alerts"])] + [item(lv, i) for i in ck if i["k"] == "test"] + ([] if any(i["k"] == "test" for i in ck) else [tk("rep", T("أعد أضعف درس في الأسبوع", "Repeat the week's weakest lesson", "Die schwächste Lektion wiederholen"), ["learn", lv])])
+        if s: ts.append(tk("sess", T(f"الحصة {s['n']} من {s['of']}", f"Session {s['n']} of {s['of']}", f"Termin {s['n']} von {s['of']}"), live_go, hw=T("ادخل قبل الموعد بخمس دقائق، والكاميرا والميكروفون جاهزان.", "Join five minutes early with camera and microphone ready.", "Fünf Minuten vorher da sein, Kamera und Mikrofon bereit.")))
+        return add("rev", w, T("مراجعة الأسبوع", "Weekly review", "Wochenrückblick") if not s else T("مراجعة وحصة مباشرة", "Review and live session", "Rückblick und Live-Termin"), T(f"هدف الأسبوع: {goal[0]}", f"The week's goal: {goal[1]}", f"Wochenziel: {goal[2]}"), ts, live=s, say={"t": T("5 أسئلة سريعة، ثانيتان للتفكير ثم أجب:", "Five quick questions: think two seconds, then answer:", "Fünf schnelle Fragen: zwei Sekunden denken, dann antworten:"), "q": qs, "st": []} if qs else None,
+            out=[T(f"{goal[0]}", f"I can {goal[1]}", f"Ich kann {goal[2]}"), T("أنهيت كل دروس الأسبوع بدرجة 80% أو أكثر.", "Every lesson of the week is at 80 % or more.", "Alle Lektionen der Woche liegen bei mindestens 80 %."), T("سلّمت واجب الكتابة وواجب الكلام.", "I handed in the writing and the speaking task.", "Schreib- und Sprechaufgabe sind abgegeben.")], quiz=quiz(lv, grams[-1], 2) if grams else None, img="assets/photo/home.webp")
+    def free(lv, w, extra=()):
+        m = MISS[(len(out) + zlib.crc32(vol.encode()) % 7) % len(MISS)]
+        return add("free", w, T("يوم خفيف", "Light day", "Leichter Tag"), T("راحة مع قليل من الألمانية: عشر دقائق تكفي.", "Rest with a little German: ten minutes are enough.", "Pause mit etwas Deutsch: Zehn Minuten genügen."), [tk("mis", t3(m), hw=T("لا يوجد صح وغلط هنا. المهم أن تستخدم الألمانية خارج الدرس.", "No right or wrong here: just use German outside the lesson.", "Hier gibt es kein Richtig oder Falsch: Nutze Deutsch im Alltag.")), tk("fun", T("فيديو قصير للمتعة", "A short video for fun", "Ein kurzes Video zum Spaß"), ["watch"], hw="", opt=1)] + [item(lv, i, 1) for i in extra], img="assets/photo/home.webp",
+            out=[T("استخدمت الألمانية اليوم في شيء حقيقي.", "I used German for something real today.", "Ich habe Deutsch heute im Alltag benutzt.")])
+
+    # ---------- a level course
+    m = re.match(r"([abc][12])-(\d+)-(\d+)(p?)$", vol)
+    if m:
+        lv, D, S, priv = m[1].upper(), int(m[2]), int(m[3]), bool(m[4]); W = COURSE[lv]; N = len(W); fin = {60: 4, 75: 3, 90: 6 if N == 12 else 2}[D]; q = (D - fin) // N
+        toc = [c for c in TOC.get(lv, []) if f"{c[0]}/{c[2]}" not in OFF]; slots = N * 3; picks = [toc[int(j * len(toc) / slots)] for j in range(slots)] if toc and not priv else []
+        ses = sessmap(N, S, [any(i["k"] == "test" for i in w["items"]) for w in W]); sn = 0; bn = 0
+        def btask(c): return dict(tk("book", f"{c[1]} · Kapitel {c[2]}: {c[3]}", url=f"{P.BK}/band{c[0]}/#k{c[2]}", sub=tr(c[4], c[5])), bk=c[3])
+        for wk in W:
+            w, it = wk["w"], wk["items"]; of = lambda k, opt=False: [i for i in it if i["k"] == k and bool(i.get("opt")) == opt]; g = of("gram"); goal = GOAL[lv, w]; rd = of("read"); di = [i for i in of("dict", True) if i["id"] in {r["id"] for r in rd}][:1]
+            b = [btask(c) for c in picks[(w - 1) * 3:w * 3]] or [None] * 3
+            if lv == "C1" and not priv: b = [tk("book", f"C1-Buch · Kapitel {min(16, round(1 + (w - 1) * 15 / 11))}", ["book", str(min(16, round(1 + (w - 1) * 15 / 11)))], sub=T("الكتاب التفاعلي", "the interactive book", "das interaktive Buch") if lang != "de" else ""), None, None]
+            ck = of("test"); ex = [i for i in of("read", True) + of("hear", True) + of("write", True)]
+            # the lessons open one after the other on the platform: the days keep exactly that order
+            core = [i for i in it if not i.get("opt") and i["k"] not in ("test", "mock", "exam")]; n = 5 if q < 8 else q - 2; k = min(n, len(core)); mi = [MINS[i["k"]] for i in core]
+            def cut(c, k):
+                """k consecutive groups with the smallest longest day (speaking and writing not on the same day if possible)"""
+                if k == 1: return [c], sum(MINS[i["k"]] for i in c) + 25 * ({"speak", "write"} <= {i["k"] for i in c})
+                best = None
+                for x in range(1, len(c) - k + 2):
+                    r, m0 = cut(c[x:], k - 1); m1 = max(m0, cut(c[:x], 1)[1])
+                    if best is None or m1 < best[1]: best = ([c[:x]] + r, m1)
+                return best
+            G = [[x, None] for x in cut(core, k)[0]]; bks = [x for x in b if x]
+            for x in G:   # dictation on the day of its text
+                if di and any(i["k"] in ("read", "voc") and i["id"] == di[0]["id"] for i in x[0]): x[0] = x[0] + di; break
+            gap = max(1, len(G) // max(1, len(bks)))
+            for j, bk in enumerate(bks):
+                if len(G) < n: G.insert(min(len(G), (j + 1) * gap + j), [[], bk]); continue
+                free_ = [x for x in G if not x[1]]; x = min(free_ or G, key=lambda x: sum(MINS[i["k"]] for i in x[0]) + 30 * any(i["k"] in ("speak", "write") for i in x[0])); x[1] = bk
+            pool_ = iter(of("hear", True) + of("read", True))
+            while len(G) < n:
+                x = next(pool_, None)
+                if not x: break
+                G.insert(-1, [[x], None])
+            ws = words(lv, rd + of("voc") + of("hear") + of("fun") + of("speak") + ex); used = 0
+            for j, (its, bk) in enumerate(G):
+                if not its and not bk: continue
+                k0 = next((k for k in ("speak", "write", "read", "hear", "gram") if any(i["k"] == k for i in its)), its[0]["k"] if its else "book")
+                own = words(lv, its) or ws[used:used + 6]; used += 0 if words(lv, its) else 6; gr = [i for i in its if i["k"] == "gram"] or (g[j % len(g):][:1] if g else [])
+                cn = can(lv, its, bk.get("bk") if bk else None); sy = say(lv, its) or (say(lv, gr) if gr else None)
+                extra = []
+                if lv in ("B2", "C1") and S == 10 and not priv and k0 == "speak":
+                    hn = (w - 1) + (12 if lv == "C1" else 0)
+                    if hn < 24: u = HIRE["units"][hn]; extra = [tk("hire", u["t"]["de"], ["hire", u["id"]], sub=tr(u["t"]["ar"], u["t"]["en"]), opt=1)]
+                add("study", w, t3(FT[k0]), T("اليوم: ", "Today: ", "Heute: ") + (cn[0] if cn else ""), [warm()] + [item(lv, i) for i in its] + ([{k: v for k, v in bk.items() if k != "bk"}] if bk else []) + extra, pic(lv, its) or (("learn/img/" + IDX["read", lv, rd[0]["id"]]["img"]) if rd and IDX["read", lv, rd[0]["id"]].get("img") else None),
+                    words=own[:6], rule=rule(lv, gr[0], j) if gr else None, say=sy, out=cn, quiz=quiz(lv, gr[0], (j * 2) % 4) if gr else None)
+            s = None; mine = [x for x in ses if x[0] == w]
+            if len(mine) > 1:   # a second session of the week: on its speaking day
+                sn += 1; day = next((d for d in reversed(out) if d["w"] == w and any(x["k"] == "speak" for x in d["tasks"])), out[-1]); day["live"] = live(sn, S, goal, True); day["tasks"].append(tk("sess", T(f"الحصة {sn} من {S}", f"Session {sn} of {S}", f"Termin {sn} von {S}"), live_go, hw="")); day["min"] += 45
+            if mine: sn += 1; s = live(sn, S, goal) if not priv else dict(live(sn, S, goal), t=T("حصة خاصة لهدفك أنت: عمل أو امتحان أو مقابلة.", "A private lesson for your own goal: work, exam or interview.", "Eine Einzelstunde für dein Ziel: Beruf, Prüfung oder Gespräch."))
+            rev(lv, w, g, goal, s, ck); out[-1]["img"] = pic(lv, of("speak")) or out[-1]["img"]
+            while len(out) < w * q: free(lv, w, ex[:1] if len(out) + 1 == w * q else ex[1:2]); out[-1]["img"] = pic(lv, of("write")) or pic(lv, ex) or out[-1]["img"]
+        last = [i for i in W[-1]["items"] if i["k"] in ("mock", "exam")]; mk = [i for i in last if i["k"] == "mock"]; xm = [i for i in last if i["k"] == "exam"]
+        g3 = [i for w in W for i in w["items"] if i["k"] == "gram"]; g3 = [g3[0], g3[len(g3) // 2], g3[-1]]
+        nx = {"A1": "A2", "A2": "B1", "B1": "B2", "B2": "C1", "C1": None}[lv]; w = N
+        F = {"g": lambda: add("final", w, T("أصعب 3 قواعد", "Your 3 hardest topics", "Deine 3 schwersten Themen"), T("أقفل نقاط ضعفي قبل الامتحان.", "Close the gaps before the exam.", "Lücken vor der Prüfung schließen."), [warm()] + [item(lv, i) for i in g3], rule=rule(lv, g3[1], 1), quiz=quiz(lv, g3[1], 4), out=[T("أشرح كل قاعدة بمثال من عندي.", "I can explain each rule with my own example.", "Ich erkläre jede Regel mit einem eigenen Beispiel.")]),
+             "m": lambda: add("final", w, T("امتحان تجريبي كامل", "Full mock exam", "Komplette Probeprüfung"), T("أعرف درجتي الآن في كل جزء.", "I know my score in every part.", "Ich kenne mein Ergebnis in jedem Teil."), [item(lv, i) for i in mk], out=[T("كتبت درجة كل جزء، وعرفت أضعف جزء.", "I noted every score and know my weakest part.", "Alle Ergebnisse sind notiert; ich kenne den schwächsten Teil.")]),
+             "f": lambda: add("final", w, T("علاج الأخطاء", "Repair day", "Fehler beheben"), T("أفهم كل خطأ وقعت فيه في الامتحان التجريبي.", "I understand every mistake of the mock exam.", "Ich verstehe jeden Fehler der Probeprüfung."), [tk("fix", T("تصحيحات الكتابة والكلام", "Writing and speaking corrections", "Korrekturen zu Schreiben und Sprechen"), ["alerts"]), tk("rep", T("تدريبات أضعف جزء", "Practice for your weakest part", "Übungen zum schwächsten Teil"), ["prep", lv])], out=[T("أعرف كيف أتجنب أكثر 3 أخطاء تكررت.", "I know how to avoid my 3 most frequent mistakes.", "Ich weiß, wie ich meine 3 häufigsten Fehler vermeide.")]),
+             "s": lambda: add("final", w, T("كلام وكتابة تحت الوقت", "Speaking and writing, timed", "Sprechen und Schreiben auf Zeit"), T("أنهي الجزأين في وقتهما.", "Finish both parts in time.", "Beide Teile in der Zeit schaffen."), [item(lv, next(i for x in reversed(W) for i in x["items"] if i["k"] == "write")), item(lv, next(i for x in reversed(W) for i in x["items"] if i["k"] == "speak"))], out=[T("أنهيت الجزأين قبل انتهاء الوقت.", "I finished both parts before the time was up.", "Beide Teile waren rechtzeitig fertig.")]),
+             "x": lambda: add("final", w, T("يوم الامتحان", "Exam day", "Prüfungstag"), T(f"أنجح في امتحان {lv} وآخذ شهادتي.", f"Pass the {lv} exam and earn my certificate.", f"Die {lv}-Prüfung bestehen und das Zertifikat bekommen."), [item(lv, i) for i in xm], out=[T("سلّمت الامتحان كاملًا.", "I handed in the whole exam.", "Ich habe die ganze Prüfung abgegeben.")]),
+             "c": lambda: add("final", w, T("احتفل، ثم الخطوة التالية", "Celebrate, then the next step", "Feiern – und weiter"), T("شهادتك معك، والطريق مفتوح.", "The certificate is yours and the road is open.", "Das Zertifikat ist da, der Weg ist frei."), [tk("cert", T("حمّل شهادتك وشاركها", "Download and share your certificate", "Zertifikat herunterladen und teilen"), ["certs"], hw=""), tk("rep", T(f"افتح أول درس في {nx}", f"Open the first {nx} lesson", f"Die erste {nx}-Lektion öffnen") if nx else T("اقرأ مقالًا كل يوم حتى تحافظ على مستواك", "Read one article a day to keep your level", "Lies jeden Tag einen Artikel, damit dein Niveau bleibt"), ["learn", nx] if nx else ["mag"], hw=T("قل لنفسك أمام المرآة ثلاث جمل عن رحلتك حتى اليوم.", "Tell yourself three sentences about your journey so far.", "Sag dir drei Sätze über deinen Weg bis heute."), mins=20)], out=[T(f"أنهيت {lv} بالكامل. مبروك!", f"I have completed {lv}. Congratulations!", f"{lv} ist geschafft. Herzlichen Glückwunsch!")])}
+        for k in {2: "mx", 3: "mxc", 4: "mfxc", 6: "gsmfxc"}[fin]: F[k]()
+        if fin == 2: F_last = out[-1]; F_last["tasks"].append(tk("cert", T("حمّل شهادتك", "Download your certificate", "Zertifikat herunterladen"), ["certs"], hw="", opt=1))
+        assert len(out) == D, (vol, len(out), D); return out
+
+    # ---------- exam training: eight weeks, each with one part of the exam in focus
+    if vol.startswith("exam-"):
+        lv = vol[5:].upper(); it = lambda k: [i for w in COURSE[lv] for i in w["items"] if i["k"] == k]; pool = {k: iter(it(k) * 4) for k in ("read", "hear", "write", "speak", "gram")}; ts = it("test"); nxt = lambda k: next(pool[k]); sno = 0
+        TH = [(("تعرّف على الامتحان", "Know the exam", "Die Prüfung kennenlernen"), ("أعرف شكل كل جزء ونقاط ضعفي.", "I know every part and my weak points.", "Ich kenne jeden Teil und meine Schwächen."), ["prep", "read", "hear", "write", "speak"]), (("القراءة", "Reading", "Lesen"), ("أجد الإجابة بسرعة وأنهي الجزء في وقته.", "I find answers fast and finish on time.", "Ich finde Antworten schnell und werde rechtzeitig fertig."), ["read", "read", "gram", "read", "write"]),
+              (("الاستماع", "Listening", "Hören"), ("أفهم الموضوع من أول مرة والتفاصيل من الثانية.", "Topic the first time, details the second.", "Beim ersten Hören das Thema, beim zweiten die Details."), ["hear", "hear", "gram", "hear", "speak"]), (("الكتابة", "Writing", "Schreiben"), ("أكتب كل النقاط بالترتيب وفي الوقت.", "I cover every point, in order and on time.", "Ich bearbeite alle Punkte geordnet und in der Zeit."), ["write", "gram", "write", "hear", "write"]),
+              (("الكلام", "Speaking", "Sprechen"), ("أقدّم موضوعًا وأناقش وأتفق مع شريك.", "I present, discuss and agree with a partner.", "Ich präsentiere, diskutiere und einige mich."), ["speak", "read", "speak", "gram", "speak"]), (("كل الأجزاء بالوقت", "All parts, timed", "Alle Teile auf Zeit"), ("أحافظ على الوقت في كل جزء.", "I keep to the time in every part.", "Ich halte in jedem Teil die Zeit ein."), ["read", "hear", "write", "speak", "gram"]),
+              (("نقاط الضعف", "Weak points", "Schwächen"), ("أرفع أضعف جزء عندي 10 درجات.", "I raise my weakest part by 10 points.", "Mein schwächster Teil wird 10 Punkte besser."), ["gram", "write", "hear", "read", "speak"]), (("محاكاة كاملة", "Full simulation", "Volle Simulation"), ("أدخل الامتحان وأنا أعرف كل خطوة.", "I walk in knowing every step.", "Ich gehe in die Prüfung und kenne jeden Schritt."), ["mock", "write", "speak", "read", "hear"])]
+        for w, (tt, gg, ks) in enumerate(TH, 1):
+            grs = []
+            for j, k in enumerate(ks):
+                its = []; first = []
+                if k == "prep": first = [tk("rep", T("شكل الامتحان ونصائحه", "Exam format and tips", "Prüfungsformat und Tipps"), ["prep", lv], hw=T("اكتب وقت كل جزء على ورقة وعلّقها أمامك.", "Write the time of each part on a note in front of you.", "Schreib die Zeit jedes Teils auf einen Zettel."))]; its = [ts[0]] if ts else []
+                elif k == "mock": first = [tk("mock", f"Modelltest {lv}", ["prep", lv, "mock"])]
+                else: its = [nxt(k)] + ([nxt({"read": "gram", "hear": "gram", "gram": "read", "speak": "hear"}[k])] if k != "write" else [])
+                gr = [i for i in its if i["k"] == "gram"] or [nxt("gram")]; grs += gr[:1]; ci = [i for i in its if (i["k"], lv, i["id"]) in IDX]
+                add("study", w, t3(tt), t3(gg), [warm()] + first + [item(lv, i) for i in its], pic(lv, ci), words=words(lv, ci)[:6], rule=rule(lv, gr[0], j), say=say(lv, ci or gr), out=can(lv, ci) or [T("كتبت درجتي في كل جزء.", "I noted my score in every part.", "Ich habe mein Ergebnis pro Teil notiert.")], quiz=quiz(lv, gr[0], (j * 2) % 4))
+            s = None
+            if w % 2 == 0: sno += 1; s = live(sno, 4, gg)
+            rev(lv, w, grs[:3], gg, s, [ts[w // 2 - 1]] if w in (4, 6) and len(ts) > w // 2 - 1 else ()); out[-1]["out"][0] = t3(gg); out[-1]["goal"] = t3(gg); free(lv, w)
+        add("final", 8, T("مراجعة الجزء الأضعف", "Weakest part once more", "Der schwächste Teil"), T("آخر تدريب مركّز.", "The last focused practice.", "Die letzte gezielte Übung."), [warm(), item(lv, nxt("read")), item(lv, nxt("hear"))], out=[T("80% أو أكثر في الاثنين.", "80 % or more in both.", "Mindestens 80 % in beiden.")])
+        add("final", 8, T("كتابة وكلام بالوقت", "Writing and speaking, timed", "Schreiben und Sprechen auf Zeit"), T("أنهي الجزأين في وقتهما.", "Finish both parts in time.", "Beide Teile in der Zeit schaffen."), [item(lv, nxt("write")), item(lv, nxt("speak"))], out=[T("سلّمت الاثنين قبل انتهاء الوقت.", "Both handed in before time was up.", "Beides rechtzeitig abgegeben.")])
+        add("final", 8, T("الأوراق والهدوء", "Papers and calm", "Unterlagen und Ruhe"), T("كل شيء جاهز للغد.", "Everything is ready for tomorrow.", "Alles ist bereit für morgen."), [tk("rep", T("اقرأ نصائح كل جزء مرة أخيرة", "Read the tips once more", "Die Tipps noch einmal lesen"), ["prep", lv], hw=T("جهّز بطاقة الهوية وقلمين والعنوان، ونم مبكرًا.", "Get your ID, two pens and the address ready, and sleep early.", "Ausweis, zwei Stifte und Adresse bereitlegen, früh schlafen."))], out=[T("حقيبتي جاهزة وأعرف الطريق.", "My bag is packed and I know the way.", "Die Tasche ist gepackt und ich kenne den Weg.")])
+        add("final", 8, T("يوم الامتحان", "Exam day", "Prüfungstag"), T("أتنفس، أقرأ كل سؤال مرتين، وأجيب عن كل شيء.", "Breathe, read each question twice, answer everything.", "Durchatmen, jede Frage zweimal lesen, alles beantworten."), [tk("mis", T("بعد الامتحان اكتب لنا كيف كان", "Tell us how it went afterwards", "Schreib uns danach, wie es war"), ["msgs"], hw="", mins=5)], out=[T("فعلتها!", "I did it!", "Geschafft!")])
+        assert len(out) == 60, len(out); return out
+
+    # ---------- speaking club: four topics in thirty days
+    if vol.startswith("club-"):
+        lv = vol[5:].upper(); sp = [x for (k, l, _), x in IDX.items() if k == "speak" and l == lv]; he = [x for (k, l, _), x in IDX.items() if k == "hear" and l == lv]; I = lambda k, x: {"k": k, "id": x["id"], "t": x.get("title") or x.get("t"), "go": [k, lv, x["id"]]}
+        for w, tp in enumerate(TOPIC, 1):
+            a, b, h = sp[(2 * w - 2) % len(sp)], sp[(2 * w - 1) % len(sp)], he[(w * 3) % len(he)]; g5 = T(f"أتكلم 5 دقائق عن: {tp[0]}.", f"I speak for 5 minutes about: {tp[1].lower()}.", f"Ich spreche fünf Minuten über: {tp[2]}."); A, B, Hh = I("speak", a), I("speak", b), I("hear", h)
+            line = lambda x: [l[1] for l in (x.get("lines") or [])][:4]
+            add("study", w, t3(tp), g5, [warm(), item(lv, A)], pic(lv, [A]), words=words(lv, [A])[:6], say=say(lv, [A]), out=can(lv, [A]))
+            add("study", w, T("كرّر مثل الأصل", "Shadow the original", "Nachsprechen wie im Original"), g5, [tk("speak", a["title"], A["go"], hw=T("شغّل كل جملة وكرّرها معها في نفس اللحظة، ثلاث مرات.", "Play each line and speak along with it, three times.", "Jeden Satz abspielen und gleichzeitig mitsprechen, dreimal."))], pic(lv, [A]), say={"t": T("جمل التدريب:", "Your lines:", "Deine Sätze:"), "q": line(a), "st": []}, out=[T("أقول الجمل الأربع بنفس السرعة والنغمة.", "I say the four lines with the same speed and melody.", "Ich spreche die vier Sätze mit gleichem Tempo und gleicher Melodie.")])
+            add("study", w, t3(FT["hear"]), g5, [warm(), item(lv, Hh)], None, words=words(lv, [Hh])[:6], say=say(lv, [Hh]), out=can(lv, [Hh]))
+            add("study", w, t3(FT["speak"]), g5, [item(lv, B)], pic(lv, [B]), words=words(lv, [B])[:6], say=say(lv, [B]), out=can(lv, [B]))
+            s = {"n": w, "of": 4, "t": T(f"محادثة جماعية: {tp[0]}. هدفك أن تتكلم 5 دقائق على الأقل.", f"Group talk: {tp[1]}. Aim to speak for at least 5 minutes.", f"Gesprächsrunde: {tp[2]}. Ziel: mindestens 5 Minuten selbst sprechen."), "p": [T("اكتب 3 أسئلة ستسألها للآخرين.", "Write 3 questions for the others.", "Schreib 3 Fragen an die anderen."), T("جهّز جملة البداية: Ich möchte etwas über … sagen.", "Have your opener ready: Ich möchte etwas über … sagen.", "Leg dir den Anfang zurecht: Ich möchte etwas über … sagen.")]}
+            add("rev", w, T("يوم الحصة", "Session day", "Gesprächsrunde"), g5, [warm(), tk("sess", T(f"الحصة {w} من 4", f"Session {w} of 4", f"Runde {w} von 4"), live_go, hw=T("تكلّم أول واحد. الخطأ في الحصة مكسب وليس مشكلة.", "Be the first to speak. A mistake in the session is a win.", "Sprich als Erstes. Ein Fehler in der Runde ist ein Gewinn."))], live=s, out=[g5])
+            add("study", w, T("استخدم التصحيحات", "Use the corrections", "Korrekturen anwenden"), T("أستخدم أهم 3 تصحيحات في جمل من عندي.", "I use the 3 key corrections in my own sentences.", "Ich benutze die 3 wichtigsten Korrekturen in eigenen Sätzen."), [tk("fix", T("تصحيحات الحصة", "Corrections of the session", "Korrekturen der Runde"), ["alerts"]), tk("speak", T("سجّل نفس الموضوع من جديد", "Record the topic again", "Das Thema neu aufnehmen"), B["go"])], out=[T("تسجيلي الجديد أفضل من الأول.", "My new recording is better than the first.", "Meine neue Aufnahme ist besser als die erste.")]); free(lv, w)
+        x = I("speak", sp[0]); add("final", 4, T("قارن نفسك بأول يوم", "Compare yourself with day 1", "Vergleich dich mit Tag 1"), T("أسمع الفرق بأذني.", "Hear the difference yourself.", "Den Unterschied selbst hören."), [item(lv, x)], out=[T("سمعت أول تسجيل وآخر تسجيل، وعرفت أين تحسّنت.", "I heard my first and last recording and know what improved.", "Ich habe die erste und letzte Aufnahme gehört und kenne den Fortschritt.")])
+        add("final", 4, T("الخطوة التالية", "The next step", "Der nächste Schritt"), T("أحافظ على 10 دقائق كلام كل يوم.", "Keep speaking 10 minutes every day.", "Jeden Tag 10 Minuten sprechen – weiter so."), [tk("hw", T("اسأل مدرّبك: على ماذا أركّز الشهر القادم؟", "Ask your trainer what to focus on next month", "Frag nach, worauf du dich als Nächstes konzentrierst"), ["msgs"], hw="", mins=5)], out=[T("عندي هدف كلام واضح للشهر القادم.", "I have a clear speaking goal for next month.", "Ich habe ein klares Sprechziel für den nächsten Monat.")])
+        assert len(out) == 30, len(out); return out
+
+    # ---------- the last month of «Ziel Deutschland»: official exam, application, interview, papers
+    if vol == "career":
+        lv = "B1"; pw = lambda n: words(lv, [{"k": "hear", "id": x["id"]} for x in [v for (k, l, _), v in IDX.items() if k == "hear" and l == lv][n:n + 2]])[:6]
+        X = [(("الامتحان الرسمي", "The official exam", "Die offizielle Prüfung"), ("أتدرّب على شكل امتحان B1 الرسمي بالوقت.", "Practise the official B1 format against the clock.", "Das offizielle B1-Format auf Zeit üben."), "learn/img/gen/b1-w8.webp", [("rep", ("شكل الامتحان", "Exam format", "Prüfungsformat"), ["prep", "B1"]), ("read", ("4 نصوص بالوقت", "4 timed texts", "4 Texte auf Zeit"), ["read", "B1"]), ("hear", ("5 تدريبات استماع", "5 listening tasks", "5 Hörübungen"), ["hear", "B1"]), ("write", ("رسالتان في 60 دقيقة", "2 texts in 60 minutes", "2 Texte in 60 Minuten"), ["write", "B1"]), ("mock", ("امتحان تجريبي كامل", "Full mock exam", "Komplette Probeprüfung"), ["prep", "B1", "mock"])], ["Erzählen Sie etwas über sich.", "Wie bereiten Sie sich auf die Prüfung vor?", "Was fällt Ihnen beim Deutschlernen schwer?"]),
+             (("السيرة الذاتية والخطاب", "CV and cover letter", "Lebenslauf und Anschreiben"), ("أكتب سيرتي وخطاب الدافع بالألمانية.", "Write my CV and cover letter in German.", "Lebenslauf und Anschreiben auf Deutsch schreiben."), "learn/img/gen/bf-bewerbung.webp", [("beruf", ("كلمات التقديم", "Application words", "Bewerbungswörter"), ["beruf", "bewerbung"]), ("mis", ("سيرة ذاتية في صفحة واحدة: بياناتك، الدراسة، الخبرة، اللغات", "A one-page CV: details, education, experience, languages", "Eine Seite Lebenslauf: Daten, Ausbildung, Erfahrung, Sprachen"), None), ("mis", ("خطاب الدافع: لماذا هذه المهنة ولماذا أنت (150 كلمة)", "Cover letter: why this job, why you (150 words)", "Anschreiben: Warum dieser Beruf, warum du (150 Wörter)"), None), ("fix", ("أرسل الملفين لمدرّبك وطبّق ملاحظاته", "Send both to your trainer and apply the comments", "Beides an die Betreuung schicken und Hinweise einarbeiten"), ["msgs"]), ("beruf", ("حوارات مجالك", "Dialogues of your field", "Dialoge deines Fachs"), ["beruf"])], ["Warum haben Sie sich für diesen Beruf entschieden?", "Was sind Ihre Stärken?", "Welche Erfahrung haben Sie schon?"]),
+             (("المقابلة", "The interview", "Das Gespräch"), ("أجيب عن أسئلة المقابلة بثقة.", "Answer interview questions with confidence.", "Fragen im Gespräch sicher beantworten."), "learn/img/gen/b-bw-gespraech.webp", [("interview", ("مقابلة الأوسبيلدونج", "Ausbildung interview", "Ausbildungsgespräch"), ["interview", "ausbildung"]), ("interview", ("أعد المقابلة بعد قراءة التقييم", "Repeat it after reading the feedback", "Nach dem Feedback wiederholen"), ["interview", "ausbildung"]), ("interview", ("مقابلة السفارة", "Embassy interview", "Botschaftsgespräch"), ["interview", "visum"]), ("interview", ("مقابلة وظيفة", "Job interview", "Jobinterview"), ["interview", "callcenter"]), ("interview", ("بروفة كاملة بلا توقف", "Full rehearsal without a break", "Generalprobe ohne Pause"), ["interview"])], ["Warum möchten Sie nach Deutschland kommen?", "Wo sehen Sie sich in fünf Jahren?", "Haben Sie noch Fragen an uns?"]),
+             (("الأوراق والسفر", "Papers and travel", "Unterlagen und Reise"), ("أعرف خطواتي وأوراقي القادمة.", "Know my next steps and papers.", "Die nächsten Schritte und Unterlagen kennen."), "learn/img/gen/bf-visum.webp", [("rep", ("خطوات السفر والأوراق", "Steps and paperwork", "Schritte und Unterlagen"), ["germany"]), ("beruf", ("ألماني للمكاتب والفيزا", "German for offices and visa", "Deutsch für Ämter und Visum"), ["beruf", "visum"]), ("rep", ("أعد أضعف 3 قواعد", "Repeat your 3 weakest topics", "Die 3 schwächsten Themen wiederholen"), ["gram", "B1"]), ("speak", ("تكلّم 5 دقائق عن خطتك في ألمانيا", "Speak 5 minutes about your plan", "Fünf Minuten über deinen Plan sprechen"), ["speak", "B1"]), ("cert", ("حمّل شهاداتك الثلاث", "Download your three certificates", "Deine drei Zertifikate herunterladen"), ["certs"])], ["Welche Unterlagen brauchen Sie?", "Wann möchten Sie anfangen?", "Wo möchten Sie wohnen?"])]
+        gs = [i for w in COURSE["B1"] for i in w["items"] if i["k"] == "gram"]
+        for w, (tt, gg, im, rows, qs) in enumerate(X, 1):
+            for j, (k, t, go) in enumerate(rows): add("study", w, t3(tt), t3(gg), [warm(), tk(k, t3(t), go, hw=None if k != "mis" else T("اكتب مسودة بسرعة، ثم صحّحها جملة جملة.", "Draft quickly, then correct it sentence by sentence.", "Schnell entwerfen, dann Satz für Satz verbessern."), mins=30 if k == "mis" else None)], im, words=pw(w * 5 + j * 2), rule=rule(lv, gs[(w * 5 + j) % len(gs)], j), say={"t": T("سؤال مقابلة. أجب بثلاث جمل:", "Interview question. Answer in three sentences:", "Interviewfrage. Antworte in drei Sätzen:"), "q": [qs[j % 3]], "st": ["Ich habe …", "Außerdem …", "Zum Beispiel …"]}, out=[t3(gg)], quiz=quiz(lv, gs[(w * 5 + j) % len(gs)], 0))
+            rev(lv, w, [gs[(w * 5 + j) % len(gs)] for j in range(2)], gg, live(w, 4, gg)); out[-1]["out"][0] = t3(gg); free(lv, w)
+        add("final", 4, T("اكتب خطتك", "Write your plan", "Schreib deinen Plan"), T("خطة واضحة لثلاثة أشهر.", "A clear three-month plan.", "Ein klarer Plan für drei Monate."), [tk("mis", T("اكتب 5 خطوات بتاريخ لكل خطوة", "Write 5 steps with a date each", "5 Schritte mit Datum aufschreiben"), hw="")], out=[T("عندي 5 خطوات بتواريخ.", "I have 5 steps with dates.", "Ich habe 5 Schritte mit Datum.")])
+        add("final", 4, T("مبروك!", "Congratulations!", "Glückwunsch!"), T("من أول كلمة إلى B1.", "From the first word to B1.", "Vom ersten Wort bis B1."), [tk("mis", T("احكِ لمدرّبك أين وصلت", "Tell your trainer how far you got", "Erzähl deiner Betreuung, wie weit du bist"), ["msgs"], hw="", mins=5)], out=[T("أنا جاهز لألمانيا.", "I am ready for Germany.", "Ich bin bereit für Deutschland.")])
+        assert len(out) == 30, len(out); return out
+
+    # ---------- children: one unit in six days, 30 units, 180 days
+    pro = vol == "kids-pro"; sno = 0; img = lambda x: x.lstrip("/")
+    for w, u in enumerate(KIDS[:30], 1):
+        go = ["kids", u["id"]]; W = [[x[0], x[1] if lang == "ar" else x[2] if lang == "en" else "", img(x[4]) if len(x) > 4 else ""] for x in u["w"]]; S = [[x[0], tr(x[1], x[2]), img(x[3]) if len(x) > 3 else ""] for x in u["s"]]; ut = u["t"]["de"] + (f" · {u['t'][lang]}" if lang != "de" else ""); im = img((u.get("c") or [u.get("img")])[0] if (u.get("c") or u.get("img")) else "learn/img/kids/k1-hallo-c2.webp"); im = im if isinstance(im, str) else "learn/img/kids/k1-hallo-c2.webp"
+        K = lambda t, h, k="kids", g=go, mm=None: tk(k, T(*t), g, hw=T(*h), mins=mm)
+        add("kids", w, ut, T("أتعلم 5 كلمات جديدة.", "I learn 5 new words.", "Ich lerne 5 neue Wörter."), [K(("اسمع الكلمات واضغط على الصور", "Listen to the words and tap the pictures", "Wörter hören und Bilder antippen"), ("كرّر كل كلمة ثلاث مرات: بصوت عالٍ، ثم همسًا، ثم وأنت تقفز!", "Say each word three times: loud, whispering, and jumping!", "Sag jedes Wort dreimal: laut, leise und beim Hüpfen!"))], im, pics=W[:5], out=[T("أشير إلى 5 أشياء وأسمّيها.", "I point at 5 things and name them.", "Ich zeige auf 5 Dinge und nenne sie.")])
+        add("kids", w, ut, T("أشاهد وأغني، وأتعلم 5 كلمات أخرى.", "I watch, sing and learn 5 more words.", "Ich sehe, singe und lerne 5 weitere Wörter."), [K(("شاهد فيديو الوحدة", "Watch the unit's video", "Das Video ansehen"), ("ارفع يدك كلما سمعت كلمة تعرفها.", "Raise your hand when you hear a word you know.", "Heb die Hand, wenn du ein Wort kennst."), "kids", go)], im, pics=W[5:10], out=[T("أعرف 10 كلمات من الوحدة.", "I know 10 words of the unit.", "Ich kenne 10 Wörter der Einheit.")])
+        add("kids", w, ut, T("أقول 4 جمل كاملة.", "I say 4 full sentences.", "Ich sage 4 ganze Sätze."), [K(("كرّر الجمل بالميكروفون", "Say the sentences into the microphone", "Die Sätze ins Mikrofon sprechen"), ("قل الجملة لدمية أو لأخيك قبل أن تسجّل.", "Tell the sentence to a toy or your brother or sister first.", "Sag den Satz zuerst einem Kuscheltier oder Geschwisterkind."))], S[0][2] or im, sents=S[:4], out=[T("أقول جملة عن نفسي بدون مساعدة.", "I say a sentence about myself without help.", "Ich sage ohne Hilfe einen Satz über mich.")])
+        add("kids", w, ut, T("أقرأ القصة وأمثّلها.", "I read the story and act it.", "Ich lese die Geschichte und spiele sie nach."), [K(("اقرأ قصة لينا وعمر", "Read the story of Lina and Omar", "Die Geschichte von Lina und Omar lesen"), ("اختر دورًا وغيّر صوتك.", "Pick a role and change your voice.", "Wähl eine Rolle und verstell deine Stimme."))], (img(u["c"][1]) if len(u.get("c") or []) > 1 and isinstance(u["c"][1], str) else im), sents=[[d[1], tr(d[2], d[3]), ""] for d in u["d"][:4]], out=[T("أمثّل الحوار مع أحد في البيت.", "I act the dialogue with someone at home.", "Ich spiele den Dialog mit jemandem zu Hause.")])
+        add("kids", w, ut, T("ألعب وأجمع كل النجوم.", "I play and collect all the stars.", "Ich spiele und sammle alle Sterne."), [K(("العب ألعاب الوحدة", "Play the unit's games", "Die Spiele der Einheit spielen"), ("نجمتان فقط؟ العب مرة ثانية!", "Only two stars? Play again!", "Nur zwei Sterne? Noch einmal!")), tk("book", T("لوّن صفحات الوحدة في كتابك", "Colour the unit's pages in your book", "Die Seiten der Einheit im Buch ausmalen"), ["mybooks"], hw="", mins=10)], im, pics=W[2:7], out=[T("معي كل نجوم الوحدة.", "I have all the stars of the unit.", "Ich habe alle Sterne der Einheit.")])
+        s = None; n12 = [round(30 * (j + 1) / 12) for j in range(12)]
+        if pro and w in n12: sno += 1; s = {"n": sno, "of": 12, "t": T("لعب ومحادثة قصيرة مع المدرّب عن آخر الوحدات.", "Games and a short chat with the trainer about the last units.", "Spiele und ein kurzes Gespräch über die letzten Einheiten."), "p": [T("اختر لعبة أو شيئًا تحبه لتعرضه.", "Choose a toy to show.", "Such ein Spielzeug zum Zeigen aus.")]}
+        add("kids", w, ut, T("أستخدم الألمانية مع عائلتي.", "I use German with my family.", "Ich benutze Deutsch mit meiner Familie."), [tk("fam", T(u["m"]["ar"], u["m"]["en"], u["m"]["de"]), hw=T("للأهل: امدحوا المحاولة ولا تصحّحوا كل خطأ.", "Parents: praise the attempt, do not correct every mistake.", "Eltern: Lobt den Versuch, korrigiert nicht jeden Fehler."))] + ([tk("sess", T(f"الحصة {sno} من 12", f"Session {sno} of 12", f"Termin {sno} von 12"), live_go, hw="", mins=30)] if s else []), im, live=s, pics=W[:3], out=[T("علّمت شخصًا كلمة ألمانية.", "I taught someone a German word.", "Ich habe jemandem ein deutsches Wort beigebracht.")])
+    assert len(out) == 180, len(out); return out
+
+def sessmap(N, S, tests):
+    """[(course week, second in the week)] for S sessions over N course weeks; the trainer book uses the same table"""
+    if not S: return []
+    if S <= N: return [(max(1, round((j + 1) * N / S)), 0) for j in range(S)]
+    o = [(w, 0) for w in range(1, N + 1)]; ex = [w for w in range(1, N + 1) if tests[w - 1]] + [w for w in range(N - 1, 0, -1) if not tests[w - 1]]
+    return sorted(o + [(w, 1) for w in ex[:S - N]])
+def cover(vol, lang):
+    T = P.Lang(lang); m = re.match(r"([abc][12])-(\d+)-(\d+)(p?)$", vol)
+    if m: lv = m[1].upper(); return {"t": T(f"خطتي اليومية · {lv}", f"My daily plan · {lv}", f"Mein Tagesplan · {lv}"), "s": T(*P.CAN[lv]), "img": P.PH[lv], "lv": lv, "days": int(m[2]), "sess": int(m[3])}
+    k = vol.split("-")[0]; lv = vol[5:].upper()
+    return {"exam": lambda: {"t": T(f"تدريب امتحان {lv}", f"{lv} exam training", f"Prüfungstraining {lv}"), "s": T("60 يومًا حتى تدخل الامتحان بثقة.", "60 days to walk in with confidence.", "60 Tage bis zur sicheren Prüfung."), "img": "learn/img/gen/b1-w8.webp", "lv": lv, "days": 60, "sess": 4},
+            "club": lambda: {"t": T(f"نادي الكلام · {lv}", f"Speaking Club · {lv}", f"Speaking Club · {lv}"), "s": T("30 يومًا تكسر فيها حاجز الكلام.", "30 days to break the speaking barrier.", "30 Tage, die die Zunge lösen."), "img": "learn/img/gen/a2-freunde.webp", "lv": lv, "days": 30, "sess": 4},
+            "career": lambda: {"t": T("الشهر الأخير: إلى ألمانيا", "The last month: to Germany", "Der letzte Monat: nach Deutschland"), "s": T("الامتحان الرسمي والسيرة الذاتية والمقابلة والأوراق.", "Official exam, CV, interview and papers.", "Offizielle Prüfung, Lebenslauf, Gespräch und Unterlagen."), "img": "learn/img/gen/bf-visum.webp", "lv": "B1", "days": 30, "sess": 4},
+            "kids": lambda: {"t": T("مغامرتي مع لينا وعمر", "My adventure with Lina and Omar", "Mein Abenteuer mit Lina und Omar"), "s": T("180 يومًا من اللعب والألمانية، ربع ساعة كل يوم.", "180 days of play and German, a quarter of an hour a day.", "180 Tage Spielen und Deutsch, jeden Tag eine Viertelstunde."), "img": "learn/img/kids/k1-hallo-c2.webp", "lv": "A1–A2", "days": 180, "sess": 12 if vol == "kids-pro" else 0}}[k]()
+
+if __name__ == "__main__":
+    a = sys.argv[1:]; langs = [a[a.index("--lang") + 1]] if "--lang" in a else ["ar", "en", "de"]; a = [x for x in a if x not in ("--lang", *langs)]
+    mode = a[0] if a else "json"; vs = [v for v in a[1:] if v in VOLS] or VOLS
+    if mode == "json":
+        o = ROOT / "public/learn/daily"; o.mkdir(exist_ok=True)
+        for v in vs:
+            for l in langs: (o / f"{v}.{l}.json").write_text(json.dumps({"v": 1, "vol": v, **cover(v, l), "d": pages(v, l)}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+            print(v, len(json.loads((o / f"{v}.{langs[0]}.json").read_text())["d"]), "days", round((o / f"{v}.{langs[0]}.json").stat().st_size / 1024), "KB")
+    else:
+        import daily_pdf; daily_pdf.build(Path(a[1]), vs, langs)

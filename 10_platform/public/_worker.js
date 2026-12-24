@@ -1490,6 +1490,29 @@ async function sectionsFor(env, kind, pkg) {
   if (kind === "paid" && isKids(id)) return ["kids"];   // a child sees the kids course only
   return SECTIONS.filter((k) => (kind === "trial" ? P[k].trial : kind === "paid" ? P[k].pkgs === "*" || P[k].pkgs.includes(id) : false));
 }
+// the daily plan of a package (tools/milestones/daily.py): its volumes in order, <level>-<days>-<sessions> or a special one
+const DAILY = ["a1-60-0", "a2-90-0", "b1-90-0", "b2-90-0", "c1-90-0", "a1-60-8", "a1-90-12", "a2-90-12", "b1-90-12", "b2-90-12", "a2-75-10", "b1-75-10", "b2-75-10", "c1-75-10", "a1-90-10p", "a2-90-10p", "b1-90-10p", "b2-90-10p", "c1-90-10p", "exam-b1", "exam-b2", "career", "club-a1", "club-a2", "club-b1", "club-b2", "club-c1", "kids", "kids-pro"];
+/** @param {any} e an enrolment @returns {string[]} */
+function dailyVols(e) {
+  if (!e) return [];
+  let lv = e.levels || []; if (typeof lv === "string") { try { lv = JSON.parse(lv); } catch { lv = []; } }
+  const id = String(e.package || "").toLowerCase(), L = LEVELS.filter((x) => lv.includes(x)).map((x) => x.toLowerCase()), n = int(e.sessions_total);
+  const f = (/** @type {(l: string) => string} */ g) => L.map(g).filter((v) => DAILY.includes(v));
+  if (/kids/.test(id)) return [/pro/.test(id) || n > 0 ? "kids-pro" : "kids"];
+  if (/^exam/.test(id)) return f((l) => "exam-" + l);
+  if (/^club/.test(id)) return f((l) => "club-" + l).slice(0, 1);
+  if (/^private/.test(id)) return f((l) => l + "-90-10p");
+  if (/^ziel/.test(id)) return [...f((l) => l + (l === "a1" ? "-60-8" : "-90-12")), "career"];
+  if (/^komplett/.test(id) || (L.length > 3 && n >= 24)) return f((l) => l + (l === "a1" ? "-60-8" : "-75-10"));
+  if (/^pro/.test(id) || (L.length < 4 && n >= 8)) return f((l) => l + "-90-12");
+  return f((l) => l + (l === "a1" ? "-60-0" : "-90-0"));
+}
+// the plan as a PDF with tick boxes: private bucket, only the volumes of this subscription
+/** @param {Env} env @param {string} v @param {string} l */
+async function dailyPdf(env, v, l) {
+  const o = DAILY.includes(v) && ["ar", "en", "de"].includes(l) ? await env.UPLOADS.get(`plans/${v}.${l}.pdf`) : null; if (!o) return json({ ok: false, error: "not found" }, 404);
+  return new Response(o.body, { headers: { "Content-Type": "application/pdf", "Content-Length": String(o.size), "Content-Disposition": `attachment; filename="dabei-Deutsch-${v}-${l}.pdf"`, "Cache-Control": "private, no-store", "X-Content-Type-Options": "nosniff" } });
+}
 // may this request read a content bucket (public/learn/lv/<bucket>/<file>.json)?
 /** @param {any} E @param {string} bucket @param {string} file */
 function mayRead(E, bucket, file) {
@@ -1741,7 +1764,7 @@ async function noteTables(DB) { if (noteReady) return;
     DB.prepare("CREATE INDEX IF NOT EXISTS work_notes_user ON work_notes(user_id, src, src_id)"),
     DB.prepare("CREATE TABLE IF NOT EXISTS notices (id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER NOT NULL, created TEXT NOT NULL, k TEXT NOT NULL, ref TEXT, d TEXT, go TEXT, seen TEXT)"),
     DB.prepare("CREATE INDEX IF NOT EXISTS notices_user ON notices(user_id, id)")]);
-  for (const c of ["re INTEGER", "go TEXT"]) await DB.prepare(`ALTER TABLE messages ADD COLUMN ${c}`).run().catch(() => {});
+  await DB.prepare("ALTER TABLE messages ADD COLUMN re INTEGER").run().catch(() => {}); await DB.prepare("ALTER TABLE messages ADD COLUMN go TEXT").run().catch(() => {});
   noteReady = true; }
 // one notification; an unread one about the same thing is renewed instead of a second one. Never stands in the way of the action.
 /** @param {D1Database} DB @param {number} uid @param {string} k @param {string} ref @param {any} d @param {string} go */
@@ -2097,6 +2120,8 @@ async function courseState(env, u, lv, E) {
   await courseTables(env);
   const map = courseMap(await courseFiles(env), lv, E && E.all ? null : (E && E.sec) || null); if (!map) return null;
   const gate = !(E && E.all);
+  // exam training and the speaking club are practice, not a course from week 1: every lesson is open, marks still count
+  const free = !!(E && /^(exam|club)\b/i.test(E.pkg || ""));
   // Enable only on a reviewed cohort once the owner approves transition.
   // Never take this setting from browser state or the learner's request.
   const strict = env.COURSE_FINAL_GRADES === "1";
@@ -2130,7 +2155,7 @@ async function courseState(env, u, lv, E) {
     // completed lessons always stay open (revision), also when a later grade closes the week again
     let prev = /** @type {any} */ (null);
     for (const o of items) {
-      if (!gate || o.k === "exam" || o.st === "pass") continue;
+      if (!gate || free || o.k === "exam" || o.st === "pass") continue;
       if (!open) { o.lock = { r: "week", w: w - 1 }; continue; }
       if (o.opt) continue;
       if (prev) { o.lock = { r: "prev", k: prev.k, id: prev.id, t: prev.t }; continue; }
@@ -2140,7 +2165,7 @@ async function courseState(env, u, lv, E) {
     const done = req.every((o) => o.st === "pass");
     total += core.length; passed += core.filter((o) => o.st === "pass").length;
     weeks.push({ w, open: !gate || open, done, staff, items, extra, miss: done ? [] : req.filter((o) => o.st !== "pass").map((o) => ({ k: o.k, id: o.id, t: o.t, st: o.st, g: o.g ?? o.best ?? null })) });
-    if (gate && !done) open = false;
+    if (gate && !free && !done) open = false;
   }
   // the one next step: the first lesson to do (open, not passed, not just waiting for a grade); else what the course waits for
   let next = null, waiting = null;
@@ -2150,7 +2175,7 @@ async function courseState(env, u, lv, E) {
     if (it) { next = { k: it.k, id: it.id, t: it.t, go: it.go || ["hw"], w: wk.w, st: it.st }; break; }
     if (!wk.done) { waiting = { w: wk.w, items: wk.miss }; break; } }
   const cur = next ? next.w : waiting ? waiting.w : (weeks.find((x) => !x.done) || { w: map.n }).w;
-  return { ok: true, lv, n: map.n, gate, pass: CPASS, pct: total ? Math.round((passed / total) * 100) : 0, done: passed, total, cur, next, waiting, weeks,
+  return { ok: true, lv, n: map.n, gate, ...(free ? { free: true } : {}), pass: CPASS, pct: total ? Math.round((passed / total) * 100) : 0, done: passed, total, cur, next, waiting, weeks,
     override: ov ? { upto, by: /** @type {any} */ (ov).by, at: /** @type {any} */ (ov).at, note: /** @type {any} */ (ov).note } : null };
 }
 // one lesson of a state (k, id) and its week
@@ -2241,7 +2266,7 @@ const sessMsg = (/** @type {Request} */ req, /** @type {any} */ b, /** @type {nu
   de: `Diese Sitzung gehört zu Woche ${w}. Du kannst sie buchen, sobald Woche ${w} abgeschlossen ist: jede Lektion mit mindestens 80 % und die Pflicht-Hausaufgabe abgegeben und mit mindestens 80 % bewertet.` }))[lang((b && b.lang) || new URL(req.url).searchParams.get("lang") || "")];
 // may this student book (or join) a session of a level? the session of week w opens when week w of the course is complete
 /** @param {any} S @param {number | null} w */
-const sessionWeekOk = (S, w) => { if (!S || !S.gate) return { ok: true }; const wk = S.weeks[Math.max(1, Math.min(S.n, w || 1)) - 1]; return wk && wk.done ? { ok: true, w: wk.w } : { ok: false, w: wk ? wk.w : w, miss: wk ? wk.miss : [] }; };
+const sessionWeekOk = (S, w) => { if (!S || !S.gate || S.free) return { ok: true }; const wk = S.weeks[Math.max(1, Math.min(S.n, w || 1)) - 1]; return wk && wk.done ? { ok: true, w: wk.w } : { ok: false, w: wk ? wk.w : w, miss: wk ? wk.miss : [] }; };
 /** @param {Env} env @param {Request} req @param {any} user @param {string} level @param {unknown} week */
 async function fixedSessionWeek(env, req, user, level, week) {
   const n = typeof week === "number" && Number.isInteger(week) ? week : 0;
@@ -3241,7 +3266,7 @@ async function studentApi(req, env, p, ctx) {
   if (p === "/api/me/learn" && Mth === "POST") {
     let d; try { d = (await body(req, 120000)).data; } catch { return json({ ok: false, error: "too large" }, 413); }
     if (!d || typeof d !== "object" || Array.isArray(d)) return json({ ok: false }, 400);
-    const keep = {}; for (const k of ["read", "test", "write", "fun", "words", "days", "srs", "dict", "speak", "hear", "beruf", "goal", "gram", "voc", "mock", "hire", "kids", "bm", "book"]) if (d[k] != null) keep[k] = d[k];
+    const keep = {}; for (const k of ["read", "test", "write", "fun", "words", "days", "srs", "dict", "speak", "hear", "beruf", "goal", "gram", "voc", "mock", "hire", "kids", "bm", "book", "plan"]) if (d[k] != null) keep[k] = d[k];
     const txt = JSON.stringify(keep); if (txt.length > 100000) return json({ ok: false, error: "too large" }, 413);
     await learnTable(DB); await activityTable(DB);
     const t = Date.now(), old = /** @type {any} */ (await DB.prepare("SELECT data FROM learn_progress WHERE user_id = ?1").bind(u.id).first()), ch = old && u.role === "student" ? learnDiff(old.data, keep) : [];
@@ -3283,10 +3308,10 @@ async function studentApi(req, env, p, ctx) {
       if (w && !sessionWeekOk(await courseState(env, u, level, ent), w).ok) next.link = null; }
     const aset = await arcadeSettings(env), arcade_open = u.role === "preview" || (aset.enabled && !aset.staff_only) || !!(await adminSession(env, req).catch(() => null));   // the games link of the app
     // the daily plan of the package: told once to a new subscriber and to everybody who subscribed before
-    if (enr && u.role === "student" && u.status === "active" && !isKids(enr.package)) { await noteTables(DB); if (!await DB.prepare("SELECT id FROM notices WHERE user_id = ?1 AND k = 'plan' AND ref = ?2 LIMIT 1").bind(u.id, "plan/" + enr.id).first()) await notice(DB, u.id, "plan", "plan/" + enr.id, {}, "#plan"); }
+    if (enr && u.role === "student" && u.status === "active" && dailyVols(enr).length) { await noteTables(DB); if (!await DB.prepare("SELECT id FROM notices WHERE user_id = ?1 AND k = 'plan' AND ref = ?2 LIMIT 1").bind(u.id, "plan/" + enr.id).first()) await notice(DB, u.id, "plan", "plan/" + enr.id, {}, "#plan"); }
     const notices = u.role === "student" ? await noticesOf(DB, u.id) : [];
     const fam = await familyOf(env, u.id), pu = /** @type {any} */ (pub(u)); if (fam && fam.kind === "child") { pu.basics = true; pu.login = fam.login; }   // a child has no phone or e-mail: never ask for them
-    return json({ ok: true, ent, family: fam, arcade_open, reading: rdMay(rdCfg(await getSettings(env)), ent), trial: tr ? Date.parse(tr.trial_until) : null, placement: pl ? { ...pl, final: pl.review === "released" && pl.final ? JSON.parse(pl.final) : null, level: pl.review === "released" ? pl.level : null } : null, user: pu, enrollment: enr ? { ...enr, levels: JSON.parse(enr.levels), sessions_used: used } : null, level, points: pts, rank, certificates: certs, trainer, unread, notices, next_session: next, exam: ex, streak: st });
+    return json({ ok: true, ent, family: fam, arcade_open, reading: rdMay(rdCfg(await getSettings(env)), ent), trial: tr ? Date.parse(tr.trial_until) : null, placement: pl ? { ...pl, final: pl.review === "released" && pl.final ? JSON.parse(pl.final) : null, level: pl.review === "released" ? pl.level : null } : null, user: pu, enrollment: enr ? { ...enr, levels: JSON.parse(enr.levels), sessions_used: used } : null, level, points: pts, rank, certificates: certs, trainer, unread, notices, daily: u.role === "preview" ? dailyVols({ package: "komplett", levels: LEVELS }) : ent.paid ? dailyVols(enr) : [], next_session: next, exam: ex, streak: st });
   }
   if (p === "/api/placement" && Mth === "POST") {
     if (u.role === "preview") return json({ ok: false, error: "هذا وضع معاينة: الاختبار لا يُسجَّل ولا يذهب للمراجعة. جرّبه بحساب طالب لو تريد أن ترى النتيجة." }, 400);
@@ -3628,6 +3653,11 @@ async function studentApi(req, env, p, ctx) {
     await DB.prepare("INSERT OR IGNORE INTO live_visits (slot_id, user_id, joined) VALUES (?1,?2,?3)").bind(slot.id, u.id, now()).run();
     return json({ok:true,link},200,{"Cache-Control":"private, no-store"});
   }
+  if (p === "/api/me/plan-pdf" && Mth === "GET") {
+    const q = new URL(req.url).searchParams, v = String(q.get("v") || ""), pv = u.role === "preview";
+    if (!pv && !(dailyVols(enr).includes(v) && (await entitlements(env, req, u)).paid)) return json({ ok: false, error: "plan" }, 403);
+    return dailyPdf(env, v, String(q.get("l") || u.lang || "ar"));
+  }
   if (p === "/api/me/sessions") {
     if (Mth === "POST") {
       const b = await body(req, 2000), sid = int(b.slot_id);
@@ -3830,6 +3860,7 @@ async function staffApi(req, env, p, staff) {
     const fl = await env.UPLOADS.list({ prefix: "staff/", limit: 1000 }).catch(() => null);
     return json({ ok: true, ...(await library(env, { all: true, paid: true, levels: LEVELS, sec: SECTIONS }, null, "")), files: fl ? fl.objects.map((/** @type {any} */ o) => ({ key: o.key.slice(6), size: o.size })) : [] });
   }
+  if (p === "/api/admin/plan-pdf" && Mth === "GET") { const q = new URL(req.url).searchParams; return dailyPdf(env, String(q.get("v") || ""), String(q.get("l") || "ar")); }   // the plan a student follows, for the team
   if (p === "/api/admin/staff-file" && Mth === "GET") {
     const f = String(new URL(req.url).searchParams.get("f") || ""), o = /^[\w \-.+\u0600-\u06ff]+(\/[\w \-.+\u0600-\u06ff]+)*\.(pdf|docx)$/.test(f) && !f.includes("..") ? await env.UPLOADS.get("staff/" + f) : null;
     return o ? new Response(o.body, { headers: { "Content-Type": f.endsWith(".pdf") ? "application/pdf" : "application/vnd.openxmlformats-officedocument.wordprocessingml.document", "Content-Disposition": `${f.endsWith(".pdf") ? "inline" : "attachment"}; filename*=UTF-8''${encodeURIComponent(f.split("/").pop() || "file")}`, "Cache-Control": "private, no-store", ...H } }) : json({ ok: false }, 404);

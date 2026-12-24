@@ -24,6 +24,11 @@
 /learn/*
   Cache-Control: public, max-age=0, must-revalidate
 
+# the daily plans change only with a new release of the course
+/learn/daily/*
+  ! Cache-Control
+  Cache-Control: public, max-age=86400
+
 # the list of recordings is read by the books too (books.dabeideutsch.com)
 /learn/voice.json
   Access-Control-Allow-Origin: *

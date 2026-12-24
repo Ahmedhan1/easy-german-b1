@@ -16,13 +16,13 @@ let pass = 0, fail = 0; const ok = (n, c, x = '') => { c ? pass++ : fail++; cons
   ok('registration sends a verification email', reg.ok && !!vlink, vm.split('\n')[0]);
   await p1.goto(L + '/app/'); await p1.waitForSelector('#nav button[data-v]'); await p1.waitForTimeout(600);
   ok('dashboard asks to confirm the email', await p1.evaluate(() => !!document.querySelector('#veR')));
-  await p1.click('#veR'); await p1.waitForTimeout(800); ok('resend button works', /اتبعت/.test(await p1.$eval('#veM', (e) => e.textContent)));
+  await p1.click('#veR'); await p1.waitForTimeout(800); ok('resend button works', /أُرسل/.test(await p1.$eval('#veM', (e) => e.textContent)));
   const vlink2 = (lastMail(email, 'verify').match(/https:\/\/dabeideutsch\.com(\/api\/auth\/verify\?t=[a-f0-9]{64})/) || [])[1];
   const r1 = await p1.request.get(L + vlink, { maxRedirects: 0 }); ok('old link invalid after resend', /verify=failed/.test(r1.headers().location || ''), r1.headers().location);
   const r2 = await p1.request.get(L + vlink2, { maxRedirects: 0 }); ok('new link confirms and goes to dashboard', /\/app\/\?verified=1/.test(r2.headers().location || ''), r2.headers().location);
   ok('email marked verified', sql(`SELECT email_verified v FROM users WHERE email = '${email}'`)[0].v === 1);
   const r3 = await p1.request.get(L + vlink2, { maxRedirects: 0 }); ok('confirmation link works only once', /verify=failed/.test(r3.headers().location || ''));
-  await p1.goto(L + '/app/?verified=1'); await p1.waitForTimeout(1200); ok('dashboard: notice shown, card gone', await p1.evaluate(() => document.body.innerText.includes('إيميلك اتأكد') && !document.querySelector('#veR')));
+  await p1.goto(L + '/app/?verified=1'); await p1.waitForTimeout(1200); ok('dashboard: notice shown, card gone', await p1.evaluate(() => document.body.innerText.includes('بريدك الإلكتروني تأكّد') && !document.querySelector('#veR')));
   // a second device is logged in
   const c2 = await b.newContext(), p2 = await c2.newPage(); await p2.goto(L + '/account/');
   await p2.evaluate((e) => fetch('/api/auth/login', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ login: e, password: 'oldpass123' }) }), email);
@@ -30,16 +30,16 @@ let pass = 0, fail = 0; const ok = (n, c, x = '') => { c ? pass++ : fail++; cons
   // forgot password through the UI
   const c3 = await b.newContext(), p3 = await c3.newPage(); p3.on('pageerror', (e) => e.message === 'gis is not defined' || errs.push(e.message)); await p3.addInitScript(() => { localStorage.setItem('dd_lang', 'ar'); });
   await p3.goto(L + '/account/'); await p3.click('#fgLink'); await p3.fill('#fF [name=login]', email); await p3.click('#fgB'); await p3.waitForTimeout(1000);
-  ok('forgot form answers', /هيوصلك لينك/.test(await p3.$eval('#m', (e) => e.textContent)));
+  ok('forgot form answers', /سيصلك رابط/.test(await p3.$eval('#m', (e) => e.textContent)));
   const rm = lastMail(email, 'reset'), rlink = (rm.match(/https:\/\/dabeideutsch\.com(\/account\/reset\/\?t=[a-f0-9]{64})/) || [])[1];
   ok('reset email sent with a link', !!rlink);
   const n0 = sql(`SELECT COUNT(*) n FROM mail_log WHERE to_addr = 'nobody${ts}@example.com'`)[0].n;
   await p3.fill('#fF [name=login]', `nobody${ts}@example.com`); await p3.click('#fgB'); await p3.waitForTimeout(800);
-  ok('unknown email: same answer, nothing sent', /هيوصلك لينك/.test(await p3.$eval('#m', (e) => e.textContent)) && sql(`SELECT COUNT(*) n FROM mail_log WHERE to_addr = 'nobody${ts}@example.com'`)[0].n === n0);
+  ok('unknown email: same answer, nothing sent', /سيصلك رابط/.test(await p3.$eval('#m', (e) => e.textContent)) && sql(`SELECT COUNT(*) n FROM mail_log WHERE to_addr = 'nobody${ts}@example.com'`)[0].n === n0);
   await p3.goto(L + rlink); await p3.waitForSelector('#pw1');
   ok('token hidden from the address bar', !/[a-f0-9]{64}/.test(p3.url()), p3.url());
   await p3.fill('#pw1', 'newpass123'); await p3.fill('#pw2', 'newpass12x'); await p3.click('#b'); await p3.waitForTimeout(300);
-  ok('mismatched passwords refused', /مش زي بعض/.test(await p3.$eval('#m', (e) => e.textContent)));
+  ok('mismatched passwords refused', /غير متطابقتين/.test(await p3.$eval('#m', (e) => e.textContent)));
   await p3.fill('#pw2', 'newpass123'); await p3.click('#b'); await p3.waitForURL(/\/app\//, { timeout: 8000 });
   ok('new password saved, logged in', (await p3.evaluate(() => fetch('/api/me').then((r) => r.status))) === 200);
   ok('other device logged out', (await p2.evaluate(() => fetch('/api/me').then((r) => r.status))) === 401);
