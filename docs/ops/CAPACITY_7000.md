@@ -88,3 +88,19 @@ cd 10_platform && printf 'D1_METER=1\n' >> .dev.vars   # local only, with AI_MOC
 npx wrangler@4 pages dev --port 8824 --ip 127.0.0.1 > /tmp/wr.log 2>&1 &
 WRLOG=/tmp/wr.log node tools/capacity/journeys.js
 ```
+
+## Update 2026-12-25: one complete study day, books included
+
+Measured with `COUNT=1 MODE=st FROM=1 DAYS=1 node tests/daywalk.js` (phone, empty cache, every step of day 1 really done) and with 1,000 synthetic students and 300 trainers on a local copy.
+
+| Part of the day | Worker calls |
+|---|---|
+| App: page, day, lessons, answers, saving | about 19 |
+| One chapter of our book (page, licence, text, progress) | about 8 |
+| Pages of a course book on the same day (estimate, same way) | about 8 |
+| **Whole day** | **about 27 to 35** |
+
+- 100,000 free calls a day carry about **2,800 to 3,700 full study days**. 7,000 students a day need about 190,000 to 245,000 calls: **the free plan does not carry them.** The Workers paid plan (USD 5 a month, 10 million calls a month) would: about 5.7 to 7.4 million a month. Not booked; the owner decides.
+- D1 rows read with 1,000 students: home 221, home with the day loaded ahead 794, trainer's desk 1,306, admin overview 34,455, admin student list about 87,000 for 1,000 rows (the list now loads 300 at a time).
+- 1,000 + 300 people in the same second on one local server: every request answered, every hand-in stored once; the slowest page took 27 s there. Production spreads over many machines; this was not measured on production.
+- Rows written: about 5 per session and one per saved step. At 7,000 full days a day this also passes the free 100,000.

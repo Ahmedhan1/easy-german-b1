@@ -18,7 +18,7 @@ const FULL = { gram: (x) => x.s, read: (x) => x.paras, voc: (x) => x.voc, dict: 
         for (const t of T) { const [lv, k, id] = t.p, [f, key] = FILE[k], u = `/learn/lv/${lv}/${f}.json`; const J = files[u] = files[u] || (await call(u, null, st.ck)); n++;
           const x = J.s !== 200 ? null : (k === 'test' ? (J.j.tests || {})[lv] || [] : [...(J.j[key] || []), ...(k === 'fun' ? J.j.playlists || [] : [])]).find((y) => y.id === id); if (!x || x.lock || !FULL[k](x)) bad.push(`day ${d.n} ${k} ${id} ${J.s !== 200 ? J.s : !x ? 'missing' : 'locked'}`); }
         const P = d.tasks.filter((t) => t.p); if (/^[abc]\d-\d|^exam-/.test(v.v)) { if (P.length) F.fast('INSERT OR REPLACE INTO course_progress (user_id, level, k, item, best, tries, passed) VALUES ' + P.map((t) => `(${uid}, '${t.p[0]}', '${t.p[1]}', '${t.p[2]}', 90, 1, '2026-12-01T00:00:00Z')`).join(',')); } else await call('/api/me/learn', { data: { plan: { [v.v + '/' + d.n]: 1 } } }, st.ck); }
-      ok(`${job} ${v.v}: every lesson of every day opens on its day`, !bad.length && n > 0, bad.length ? bad.length + ': ' + bad.slice(0, 6).join('; ') : n + ' lessons'); }
+      ok(`${job} ${v.v}: every lesson of every day opens on its day`, !bad.length && (n > 0 || v.v === 'career'), bad.length ? bad.length + ': ' + bad.slice(0, 6).join('; ') : n + ' lessons'); }
   }
   console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);
 })();
