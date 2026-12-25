@@ -321,6 +321,21 @@ async function learnTable0(DB) {
   await DB.prepare("CREATE TABLE IF NOT EXISTS learn_progress (user_id INTEGER PRIMARY KEY, data TEXT NOT NULL, summary TEXT, updated INTEGER NOT NULL)").run();
   learnReady = true;
 }
+// indexes for many students (migrations/0022_load_indexes.sql, trial with 1000 students and 300 trainers)
+const LOAD_IX = ["cert_user ON certificates(user_id)", "users_role ON users(role, status)", "msg_unseen ON messages(user_id) WHERE sender = 'student' AND seen = 0", "tries_time ON course_tries(user_id, created)", "sub_time ON submissions(user_id, created)"];
+/** The place of a student in the month's points. The totals of all students are added up at most every 10 minutes and kept in
+ * one row: adding them up on every page view read the whole month for everybody (30,000 rows with 1000 students).
+ * @param {D1Database} DB @param {number} uid */
+async function monthRank(DB, uid) {
+  const month = new Date().toISOString().slice(0, 7), T = Date.now(), r = /** @type {any} */ (await DB.prepare("SELECT v, at FROM service_state WHERE k = 'rank'").first().catch(() => null));
+  let v = /** @type {any} */ (null); try { v = JSON.parse(r.v); } catch {}
+  if (!v || v.m !== month || T - Date.parse(r.at) > 6e5) {
+    v = { m: month, s: (/** @type {any[]} */ ((await DB.prepare("SELECT user_id u, SUM(pts) s FROM points WHERE created >= ?1 GROUP BY user_id").bind(month).all()).results || [])).map((x) => [x.u, x.s]) };
+    await DB.prepare("INSERT INTO service_state (k, v, at) VALUES ('rank', ?1, ?2) ON CONFLICT(k) DO UPDATE SET v = excluded.v, at = excluded.at").bind(JSON.stringify(v), now()).run().catch(() => {});
+  }
+  const me = int((/** @type {any} */ (await DB.prepare("SELECT COALESCE(SUM(pts),0) n FROM points WHERE user_id = ?1 AND created >= ?2").bind(uid, month).first())).n);
+  return 1 + v.s.filter((/** @type {any[]} */ x) => x[0] !== uid && x[1] > me).length;
+}
 let adminReady = false;
 /** @param {D1Database} DB */
 async function adminTables(DB) {
@@ -329,7 +344,7 @@ async function adminTables(DB) {
   try { await DB.prepare("ALTER TABLE users ADD COLUMN is_test INTEGER DEFAULT 0").run(); } catch {}
   // lookup indexes (migrations/0012_lookup_indexes.sql, QA-DB-01): created here too, so production gets them with the first
   // admin action after a deploy, without a manual migration. Additive; IF NOT EXISTS makes a repeat free.
-  for (const ix of ["users_email_lookup ON users(email)", "users_phone_lookup ON users(phone)", "users_google_sub ON users(google_sub)", "mail_log_created ON mail_log(created)", "sub_audio_key ON submissions(audio_key)", "bookings_user ON bookings(user_id)", "bookings_slot ON bookings(slot_id)"])
+  for (const ix of ["users_email_lookup ON users(email)", "users_phone_lookup ON users(phone)", "users_google_sub ON users(google_sub)", "mail_log_created ON mail_log(created)", "sub_audio_key ON submissions(audio_key)", "bookings_user ON bookings(user_id)", "bookings_slot ON bookings(slot_id)", ...LOAD_IX])
     try { await DB.prepare("CREATE INDEX IF NOT EXISTS " + ix).run(); } catch {}
   adminReady = true;
 }
@@ -1466,6 +1481,15 @@ async function trialOf(env, u) {
   const r = await env.DB.prepare("SELECT id, trial_until FROM leads WHERE (user_id = ?1 OR phone = ?2) AND trial_until IS NOT NULL ORDER BY id LIMIT 1").bind(u.id, u.phone || "-").first();
   return r ? { id: r.id, exp: Date.parse(r.trial_until) } : null;
 }
+// the sections for work open with the level they are made for; whoever has worked there before keeps them open, and the package «hire» is that course itself
+const SEC_FROM = /** @type {Record<string, string>} */ ({ beruf: "A2", interview: "B1", hire: "B1" });
+/** @param {Env} env @param {any} u @param {any} e the enrolment @param {string[]} sec @returns {Promise<{ sec: string[], secAt?: Record<string, string> }>} */
+async function secByLevel(env, u, e, sec) {
+  const at = LEVELS.indexOf(String(e.current_level || "").slice(0, 2).toUpperCase()), off = at < 0 || /^hire/i.test(String(e.package || "")) ? [] : sec.filter((k) => SEC_FROM[k] && LEVELS.indexOf(SEC_FROM[k]) > at);
+  if (!off.length) return { sec };
+  const was = await env.DB.prepare("SELECT k FROM student_work WHERE user_id = ?1 AND k IN ('beruf','interview','hire') UNION SELECT 'hire' FROM submissions s JOIN assignments a ON a.id = s.assignment_id WHERE s.user_id = ?1 AND a.level = 'HIRE'").bind(u.id).all().then((/** @type {any} */ r) => (r.results || []).map((/** @type {any} */ x) => x.k)).catch(() => []);
+  const shut = off.filter((k) => !was.includes(k)); return { sec: sec.filter((k) => !shut.includes(k)), ...(shut.length ? { secAt: Object.fromEntries(shut.map((k) => [k, SEC_FROM[k]])) } : {}) };
+}
 async function entitlements(env, req, u) {
   if (u === undefined) { if (await adminSession(env, req).catch(() => null)) return { all: true, paid: true, trial: false, levels: LEVELS.slice(), sec: SECTIONS.slice() }; u = await userSession(env, req); }
   if (u && u.role === "preview") return { all: true, paid: true, trial: false, levels: LEVELS.slice(), sec: SECTIONS.slice() };
@@ -1473,7 +1497,7 @@ async function entitlements(env, req, u) {
     const ended = await subEnded(env, e); if (ended) return { all: false, paid: false, trial: false, levels: [], expired: e.end, was: lv, sec: [] };   // nothing is deleted: renewing opens the same account again
     // past the end date but inside the grace days: still open, and the app says clearly until when (audit #98)
     const grace = e.end && Date.parse(e.end) < Date.now() ? await graceEnd(env, e) : null;
-    return { all: false, paid: true, trial: false, levels: lv, until: e.end || null, pkg: e.package || null, sec: await sectionsFor(env, "paid", e.package), ...(grace ? { grace } : {}) }; } }
+    return { all: false, paid: true, trial: false, levels: lv, until: e.end || null, pkg: e.package || null, ...(await secByLevel(env, u, e, await sectionsFor(env, "paid", e.package))), ...(grace ? { grace } : {}) }; } }
   const t = (u && (await trialOf(env, u))) || (await trialPass(env, req));
   if (t && t.exp > Date.now()) return { all: false, paid: false, trial: true, levels: [], until: t.exp, sec: await sectionsFor(env, "trial") };
   return { all: false, paid: false, trial: false, levels: [], used: !!t, sec: [] };
@@ -1563,19 +1587,22 @@ async function dayData(env, us) {
   const DB = env.DB, ids = us.map((u) => int(u.id)), IN = `(${ids.join(",") || 0})`; await learnTable(DB); await courseTables(env); await hwTables(env); await dayTables(DB);
   const lic = new Map(us.filter((u) => u.lic_key).map((u) => [licKey(u.lic_key), int(u.id)])), LQ = [...lic.keys()].map((k) => `'${k}'`).join(",");
   const q = (/** @type {string} */ sql) => DB.prepare(sql).all().then((r) => /** @type {any[]} */ (r.results || [])).catch(() => /** @type {any[]} */ ([]));
-  const [lp, cp, ov, sb, bp, tk, ex] = await Promise.all([
+  const [lp, cp, ov, sb, bp, tk, ex, ss] = await Promise.all([
     q(`SELECT user_id, data FROM learn_progress WHERE user_id IN ${IN}`), q(`SELECT user_id, level, k, item FROM course_progress WHERE passed IS NOT NULL AND user_id IN ${IN}`), q(`SELECT user_id, level, upto FROM course_override WHERE user_id IN ${IN}`),
     q(`SELECT s.user_id, s.id, s.status, s.grade, s.ai, s.created, a.id asg, a.ref, a.level, a.title, a.required, a.src FROM submissions s JOIN assignments a ON a.id = s.assignment_id WHERE s.id IN (SELECT MAX(id) FROM submissions WHERE user_id IN ${IN} GROUP BY user_id, assignment_id) AND s.created > ${SINCE("s.user_id", "a.level")}`),
-    LQ ? q(`SELECT lic_key, band, json_extract(data, '$.done') done, json_extract(data, '$.kb.d') kd, json_extract(data, '$.kb.a') ka, json_extract(data, '$.ex') ex, json_extract(data, '$.kb.at.p') at, updated FROM book_progress WHERE band > 0 AND lic_key IN (${LQ})`) : [],
-    q(`SELECT * FROM student_tasks WHERE user_id IN ${IN} ORDER BY id`), q(`SELECT DISTINCT user_id, level FROM exams x WHERE passed = 1 AND user_id IN ${IN} AND created > ${SINCE("x.user_id", "x.level")}`)]);
+    LQ ? q(`SELECT lic_key, band, json_extract(data, '$.done') done, json_extract(data, '$.kb.d') kd, json_extract(data, '$.kb.q') kq, json_extract(data, '$.kb.a') ka, json_extract(data, '$.ex') ex, json_extract(data, '$.kb.at.p') at, updated FROM book_progress WHERE band > 0 AND lic_key IN (${LQ})`) : [],
+    q(`SELECT * FROM student_tasks WHERE user_id IN ${IN} ORDER BY id`), q(`SELECT DISTINCT user_id, level FROM exams x WHERE passed = 1 AND user_id IN ${IN} AND created > ${SINCE("x.user_id", "x.level")}`),
+    // live sessions that took place since the start of the subscription, booked ones and those the trainer closed without a booking
+    q(`SELECT e.user_id, (SELECT COUNT(*) FROM bookings b JOIN slots s ON s.id = b.slot_id WHERE b.user_id = e.user_id AND b.status = 'booked' AND s.kind = 'session' AND COALESCE(s.level, '') <> 'HIRE' AND s.starts_at >= e.start AND s.starts_at < '${now()}') + (SELECT COUNT(*) FROM session_log l WHERE l.user_id = e.user_id AND l.slot_id IS NULL AND l.at >= e.start) n FROM enrollments e WHERE e.status = 'active' AND e.user_id IN ${IN}`)]);
   const J = (/** @type {any} */ x) => { try { return JSON.parse(x) || {}; } catch { return {}; } }, M = new Map(), F = await courseFiles(env), maps = /** @type {Record<string, any>} */ ({});
   for (const u of us) M.set(int(u.id), { learn: {}, cp: new Set(), up: {}, hw: new Map(), subs: [], book: {}, tasks: [], pkg: u.package || "", soft: new Set(), wk: new Map() });
   for (const r of lp) M.get(r.user_id).learn = J(r.data);
   for (const r of cp) M.get(r.user_id).cp.add(`${r.level}/${r.k}/${r.item}`);
   for (const r of ov) M.get(r.user_id).up[r.level] = r.upto;
   for (const r of sb) { const x = M.get(r.user_id), ref = J(r.ref); x.subs.push(r); if (Array.isArray(ref) && ref.length > 2) x.hw.set(`${ref[1]}/${ref[0]}/${ref[2]}`, r); }
-  for (const r of bp) M.get(lic.get(r.lic_key)).book[r.band] = { done: J(r.done), kd: J(r.kd), ka: J(r.ka), ex: J(r.ex), at: r.at || null, t: r.updated };
+  for (const r of bp) M.get(lic.get(r.lic_key)).book[r.band] = { done: J(r.done), kd: J(r.kd), kq: J(r.kq), ka: J(r.ka), ex: J(r.ex), at: r.at || null, t: r.updated };
   for (const r of tk) M.get(r.user_id).tasks.push(r);
+  for (const r of ss) M.get(r.user_id).sess = int(r.n);
   for (const r of ex) M.get(r.user_id).cp.add(`${r.level}/exam/${r.level}`);
   // what is optional in the course of this package never holds a day back; the week of a lesson is needed for «opened by the school»
   for (const x of M.values()) { const sec = await sectionsFor(env, "paid", x.pkg), key = sec.join();
@@ -1586,35 +1613,52 @@ async function dayData(env, us) {
 /** lessons that come a second time later in the plan ("85_1" = day_step): repetition the student ticks. They never count as «already at day 85»,
  * otherwise the first lesson of the plan closed every day in between @param {any} D @returns {Set<string>} */
 function repeats(D) { if (D.rp) return D.rp; const seen = new Set(), R = /** @type {Set<string>} */ (new Set()); for (const d of D.d) d.tasks.forEach((/** @type {any} */ t, /** @type {number} */ i) => { if (!t.p || t.o) return; const k = t.p.join("/"); if (seen.has(k)) R.add(`${d.n}_${i}`); seen.add(k); }); D.rp = R; return R; }
-/** one student's day in one volume; n = 0: the day they are at. tasks[].ok = done, tasks[].must = the next day waits for it
+/** the key of a step the student ticks by hand: its kind inside its day ("a1-60-8/7.words"), never its place in the list, so a plan that is
+ * built anew keeps the ticks. @param {any} d one day @param {number} i @returns {string} */
+const stepKey = (d, i) => { const k = d.tasks[i].k; let j = 0; for (let x = 0; x < i; x++) if (d.tasks[x].k === k) j++; return `${d.n}.${k}${j ? j + 1 : ""}`; };
+const bandCh = (/** @type {any} */ t) => /band(\d+)\/#k(\d+)/.exec(t.u || "");
+/** one student's day in one volume; n = 0: the day they are at. tasks[].ok = done, tasks[].man = the student ticks it (nothing the platform can see).
+ * A day is done when every required step of it is really done: lessons passed, the chapter of the book solved, the pages worked through.
+ * Nobody is locked out: `reach` = the last day that is open, always the next day with lessons beyond the student's own work (a review day in between is open too); what was left out stays listed (`open`).
  * @param {string} v @param {any} D @param {any} X @param {number} [n0] */
 function dayCalc(v, D, X, n0 = 0) {
   const plan = X.learn.plan && typeof X.learn.plan === "object" ? X.learn.plan : {}, lvs = new Set(D.d.flatMap((/** @type {any} */ d) => d.tasks.filter((/** @type {any} */ t) => t.p).map((/** @type {any} */ t) => t.p[0])));
+  const course = /^[abc]\d-\d|^exam-/.test(v), up = int(X.up[volLv(v)]), N = D.d.length;   // course: the plans with lessons and books; the others (children, club, last month) are ticked by hand
   const soft = new Set(), wk = new Map(); for (const l of lvs) { const m = X.maps && X.maps[l]; if (m) { m.soft.forEach((/** @type {string} */ k) => soft.add(k)); m.wk.forEach((/** @type {[string, number]} */ [k, w]) => wk.set(k, w)); } }
-  const did = (/** @type {any} */ t) => {
+  const RP = repeats(D), again = new Set(); if (RP.size) for (const d of D.d) d.tasks.forEach((/** @type {any} */ t, /** @type {number} */ i) => { if (RP.has(`${d.n}_${i}`)) again.add(t); });
+  const book = (/** @type {any} */ t) => (t.k === "kb" && !!t.kb) || (t.k === "book" && (!!bandCh(t) || !!(t.go && t.go[0] === "book"))), sess = (/** @type {any} */ t) => t.k === "sess" && !!t.go && t.go[0] === "sess", man = (/** @type {any} */ t) => again.has(t) || !(t.p || book(t) || (sess(t) && course));
+  // what the platform sees by itself
+  const did = (/** @type {any} */ t, /** @type {any} */ d) => {
     if (t.p) { const k = t.p.join("/"), s = X.hw.get(k); if (s) return s.status !== "redo"; if (X.cp.has(k) || (X.up[t.p[0]] && wk.has(k) && wk.get(k) <= X.up[t.p[0]])) return true;
       if (X.pv && X.learn[t.p[1]]) { const x = X.learn[t.p[1]][t.p[2]]; if (x === 1 || x >= 80 || (x != null && CHW.includes(t.p[1]))) return true; }   // the preview marks its exercises in the browser
       return !wk.has(k) || soft.has(k) ? !!(X.learn[t.p[1]] && X.learn[t.p[1]][t.p[2]] != null) : false; }
-    { const h = t.k === "kb" && t.kb ? X.hw.get(`${t.kb[0]}/book/${t.kb[1]}-${t.kb[2]}`) : t.k === "book" ? X.hw.get((/band(\d+)\/#(k\d+)/.exec(t.u || "") || []).slice(1).join("/book/")) : null; if (h) return h.status !== "redo"; }
-    if (t.k === "kb" && t.kb) { const B = X.book[t.kb[0]]; if (!B) return false; let c = 0; for (const k of Object.keys(B.kd)) { const m = B.kd[k] && /:(\d+):page$/.exec(k); if (m && +m[1] >= t.kb[1] && +m[1] <= t.kb[2]) c++; } return c >= Math.ceil((t.kb[2] - t.kb[1] + 1) * 0.6); }
-    if (t.k === "book") { const m = /band(\d+)\/#k(\d+)/.exec(t.u || ""); if (m) return !!(X.book[m[1]] && X.book[m[1]].done[m[2]]); const c = t.go && t.go[0] === "book" ? (X.learn.book || {})[t.go[1]] : null; return !!(c && c.done); }
+    if (book(t)) { if (up && /^[abc]\d-\d/.test(v) && d.w <= up) return true;   // weeks the school counted as complete
+      if (t.k === "kb") { const [b, a, z] = t.kb, B = X.book[b];
+        for (const [k, h] of X.hw) { const m = /^(\d+)\/book\/(\d+)-(\d+)$/.exec(k); if (m && +m[1] === b && +m[2] <= a && +m[3] >= z && h.status !== "redo") return true; }   // handed in to the trainer
+        if (!B) return false; let c = 0; for (const k of Object.keys(B.kd)) { const m = B.kd[k] && /:(\d+):page$/.exec(k); if (m && +m[1] >= a && +m[1] <= z) c++; }
+        return c >= z - a + 1 && (!t.kb[3] || +(B.kq || {})[`${a}-${z}`] >= 80); }
+      const m = bandCh(t), h = m ? X.hw.get(`${m[1]}/book/k${m[2]}`) : null; if (h) return h.status !== "redo"; if (m) return !!(X.book[m[1]] && X.book[m[1]].done[m[2]]);
+      const c = (X.learn.book || {})[t.go[1]]; return !!(c && (c.done || (t.bp && t.bp.every((/** @type {string} */ p) => c.st && c.st[p] > 0)))); }
+    if (sess(t) && course) return !!(d.live && X.sess && X.sess >= (X.sb || 0) + d.live.n);
     return false; };
-  const RP = repeats(D), again = new Set(); if (RP.size) for (const d of D.d) d.tasks.forEach((/** @type {any} */ t, /** @type {number} */ i) => { if (RP.has(`${d.n}_${i}`)) again.add(t); });
-  const les = (/** @type {any} */ t) => !!t.p && !t.o && t.k !== "exam" && !again.has(t) && !soft.has(t.p.join("/")), ok = D.d.map((/** @type {any} */ d) => d.tasks.map((/** @type {any} */ t, /** @type {number} */ i) => (!again.has(t) && did(t)) || !!plan[`${v}/${d.n}`] || !!plan[`${v}/${d.n}_${i}`]));
-  let lastL = 0; D.d.forEach((/** @type {any} */ d) => { if (d.tasks.some((/** @type {any} */ t) => les(t) && did(t))) lastL = d.n; });
-  // a day is done when all its steps are done (or the student closed it); with a lesson of a later day done nobody is sent back for a card game or a book page
-  const tick = Object.keys(plan).reduce((/** @type {number} */ m, k) => (k.startsWith(v + "/") && plan[k] ? Math.max(m, parseInt(k.slice(v.length + 1), 10) || 0) : m), 0);   // e: a lesson added to a day later on never sends back a student who is further on
-  const done = D.d.map((/** @type {any} */ d, /** @type {number} */ j) => { if (plan[`${v}/${d.n}`] != null) return !!plan[`${v}/${d.n}`]; const L = d.tasks.filter((/** @type {any} */ t) => les(t) && !(t.e && tick > d.n)), step = (/** @type {any} */ t) => did(t) || (X.pv && !!plan[`${v}/${d.n}_${d.tasks.indexOf(t)}`]);   // pv: the preview may skip an exercise
-    return L.every(step) && (d.tasks.every((/** @type {any} */ t, /** @type {number} */ i) => t.o || ok[j][i] || (t.e && tick > d.n)) || (L.length > 0 && lastL > d.n)); });
-  let last = lastL - 1; done.forEach((/** @type {boolean} */ x, /** @type {number} */ i) => { if (x) last = Math.max(last, i + 1); });
-  const at = D.d.find((/** @type {any} */ d, /** @type {number} */ i) => !done[i] && (d.n > last || d.tasks.some(les))), pos = at ? at.n : 0, N = D.d.length, n = Math.min(N, Math.max(0, n0)) || pos || N;
-  const d = D.d[n - 1], sofar = [0, 0];   // steps so far: only what the platform can see (a card game nobody ticked is not «missing»)
-  const school = (/** @type {any} */ t) => { if (!t.p) return false; const k = t.p.join("/"); return !!X.up[t.p[0]] && wk.has(k) && wk.get(k) <= X.up[t.p[0]] && !X.cp.has(k) && !X.hw.has(k) && (X.learn[t.p[1]] || {})[t.p[2]] == null; };   // weeks the school counted as complete are not the student's own work
-  D.d.forEach((/** @type {any} */ x, /** @type {number} */ j) => { if (pos && x.n > pos) return; x.tasks.forEach((/** @type {any} */ t, /** @type {number} */ i) => { if (t.o || school(t) || (!ok[j][i] && (x.n === pos || !(les(t) || t.k === "book" || t.k === "kb")))) return; sofar[1]++; if (ok[j][i]) sofar[0]++; }); });
-  const part = (/** @type {any} */ t) => { const m = /band(\d+)\/#k(\d+)/.exec(t.u || ""), B = t.kb ? X.book[t.kb[0]] : m ? X.book[m[1]] : null; if (!B) return null; if (t.kb) return B.at ? { at: B.at } : null; const E = Object.entries(B.ex || {}).filter(([k, e]) => m && k.startsWith(m[2] + ":") && e && e.max).map(([, e]) => e), mx = E.reduce((a, e) => a + e.max, 0); return E.length ? { n: E.length, pc: Math.round(E.reduce((a, e) => a + (e.got || 0), 0) / mx * 100) } : null; };   // a chapter that is begun, not finished
-  // the last days of a level: what is still open from the days before, so that nobody graduates with a gap (a reminder, nothing is locked); a day closed with «finish anyway» still counts as open
-  const open = (d.kind === "final" || !pos) && /^[abc]\d-/.test(v) ? D.d.flatMap((/** @type {any} */ x) => x.n >= n && pos ? [] : x.tasks.flatMap((/** @type {any} */ t, /** @type {number} */ i) => t.o || did(t) || !!plan[`${v}/${x.n}_${i}`] || again.has(t) || !(t.p || t.k === "book" || t.k === "kb") || t.k === "exam" ? [] : [{ n: x.n, k: t.k, t: t.t, go: t.go, u: t.u }])) : null;
-  return { v, sofar, ...(open ? { open: open.slice(0, 60), openN: open.length } : {}), lv: volLv(v), n, N, pos, done: done.filter(Boolean).length, fin: done[n - 1], map: D.d.map((/** @type {any} */ x, /** @type {number} */ i) => ({ n: x.n, w: x.w, k: x.live ? "live" : x.kind, d: done[i] ? 1 : 0 })), day: { ...d, tasks: d.tasks.map((/** @type {any} */ t, /** @type {number} */ i) => ({ ...t, ...(again.has(t) ? { p: undefined } : {}), i, ...(!t.o && (t.k === "book" || t.k === "kb") ? { pr: part(t) } : {}), ok: ok[n - 1][i], auto: !again.has(t) && did(t), must: les(t) || (t.k === "book" && !t.o) })) } };
+  const les = (/** @type {any} */ t) => !!t.p && !t.o && t.k !== "exam" && !again.has(t) && !soft.has(t.p.join("/"));
+  const A = D.d.map((/** @type {any} */ d) => d.tasks.map((/** @type {any} */ t) => !again.has(t) && did(t, d)));
+  const hand = (/** @type {any} */ d, /** @type {number} */ i) => plan[`${v}/${stepKey(d, i)}`] != null ? !!plan[`${v}/${stepKey(d, i)}`] : !course && !!(plan[`${v}/${d.n}`] || plan[`${v}/${d.n}_${i}`]);
+  const ok = D.d.map((/** @type {any} */ d, /** @type {number} */ j) => d.tasks.map((/** @type {any} */ t, /** @type {number} */ i) => A[j][i] || ((man(t) || X.pv) && hand(d, i))));
+  const own1 = (/** @type {any} */ t) => !!t.p && !t.o && !again.has(t);   // a lesson of the plan, required or not, the exam too
+  // far = the last day with a lesson or a book step of the student's own; before it a card game or a session nobody ticked holds nobody back
+  let far = 0; D.d.forEach((/** @type {any} */ d, /** @type {number} */ j) => { if (d.tasks.some((/** @type {any} */ t, /** @type {number} */ i) => (own1(t) || (book(t) && !t.o)) && ok[j][i])) far = d.n; });
+  const old = course ? Object.keys(plan).reduce((/** @type {number} */ m, k) => (k.startsWith(v + "/") && plan[k] && /^\d+(_\d+)?$/.test(k.slice(v.length + 1)) ? Math.max(m, parseInt(k.slice(v.length + 1), 10) || 0) : m), 0) : 0;   // days ticked in the earlier form of the plan
+  const done = D.d.map((/** @type {any} */ d, /** @type {number} */ j) => d.tasks.every((/** @type {any} */ t, /** @type {number} */ i) => t.o || ok[j][i] || (course && !les(t) && !book(t) && t.k !== "exam" && t.k !== "mock" && (d.n < far || d.n <= old))) || (!course && !!plan[`${v}/${d.n}`]));
+  const lastD = course ? 0 : done.lastIndexOf(true) + 1, at = D.d.find((/** @type {any} */ d, /** @type {number} */ i) => !done[i] && (d.n > lastD || d.tasks.some(les))), pos = at ? at.n : 0, n = Math.min(N, Math.max(0, n0)) || pos || N, ahead = Math.max(pos || N, far), own = D.d.find((/** @type {any} */ d) => d.n > ahead && d.tasks.some(own1)), reach = !course ? Math.min(N, ahead + 1) : own ? own.n : N, thru = course && D.d.every((/** @type {any} */ d, /** @type {number} */ j) => !d.tasks.some(own1) || d.n < far || d.tasks.some((/** @type {any} */ t, /** @type {number} */ i) => own1(t) && ok[j][i])) && D.d.every((/** @type {any} */ d, /** @type {number} */ j) => d.tasks.every((/** @type {any} */ t, /** @type {number} */ i) => t.k !== "exam" || t.o || ok[j][i])), d = D.d[n - 1], sofar = [0, 0];
+  const school = (/** @type {any} */ t, /** @type {any} */ x) => { if (!t.p) return book(t) && !!up && x.w <= up; const k = t.p.join("/"); return !!X.up[t.p[0]] && wk.has(k) && wk.get(k) <= X.up[t.p[0]] && !X.cp.has(k) && !X.hw.has(k) && (X.learn[t.p[1]] || {})[t.p[2]] == null; };   // weeks the school counted as complete are not the student's own work
+  // steps so far: only what the platform can see (a card game nobody ticked is not «missing»)
+  D.d.forEach((/** @type {any} */ x, /** @type {number} */ j) => { if (pos && x.n > ahead) return; x.tasks.forEach((/** @type {any} */ t, /** @type {number} */ i) => { if (t.o || school(t, x) || (!ok[j][i] && !(les(t) || book(t)))) return; sofar[1]++; if (ok[j][i]) sofar[0]++; }); });
+  const part = (/** @type {any} */ t) => { const m = bandCh(t), B = t.kb ? X.book[t.kb[0]] : m ? X.book[m[1]] : null; if (t.kb) { const c = B ? new Set(Object.keys(B.kd).flatMap((k) => { const y = B.kd[k] && /:(\d+):page$/.exec(k); return y && +y[1] >= t.kb[1] && +y[1] <= t.kb[2] ? [y[1]] : []; })).size : 0; return { pg: [c, t.kb[2] - t.kb[1] + 1], ...(t.kb[3] ? { q: B && B.kq && B.kq[`${t.kb[1]}-${t.kb[2]}`] != null ? +B.kq[`${t.kb[1]}-${t.kb[2]}`] : null } : {}), ...(B && B.at ? { at: B.at } : {}) }; }
+    if (!B) return null; const E = Object.entries(B.ex || {}).filter(([k, e]) => m && k.startsWith(m[2] + ":") && e && e.max).map(([, e]) => e), mx = E.reduce((a, e) => a + e.max, 0); return E.length ? { n: E.length, pc: Math.round(E.reduce((a, e) => a + (e.got || 0), 0) / mx * 100) } : null; };   // what is begun, not finished
+  // everything that was left out on the way, with its day: nothing is hidden, nothing is locked
+  const open = course ? D.d.flatMap((/** @type {any} */ x, /** @type {number} */ j) => (x.n === n && !thru) || x.n > ahead || (x.n === ahead && x.n > far) ? [] : x.tasks.flatMap((/** @type {any} */ t, /** @type {number} */ i) => t.o || ok[j][i] || again.has(t) || !(les(t) || book(t) || sess(t)) ? [] : [{ n: x.n, k: t.k, t: t.t, go: t.go, u: t.u }])) : null;
+  return { v, sofar, thru, ...(open && (open.length || d.kind === "final" || !pos) ? { open: open.slice(0, 60), openN: open.length } : {}), lv: volLv(v), n, N, pos, far, reach, done: done.filter(Boolean).length, fin: done[n - 1], map: D.d.map((/** @type {any} */ x, /** @type {number} */ i) => ({ n: x.n, w: x.w, k: x.live ? "live" : x.kind, d: done[i] ? 1 : 0, ...(!done[i] && x.n <= far && A[i].some(Boolean) ? { h: 1 } : {}) })), day: { ...d, tasks: d.tasks.map((/** @type {any} */ t, /** @type {number} */ i) => ({ ...t, ...(again.has(t) ? { p: undefined } : {}), i, q: stepKey(d, i), ...(!t.o && book(t) ? { pr: part(t) } : {}), ok: ok[n - 1][i], auto: A[n - 1][i], man: man(t), must: les(t) || (book(t) && !t.o) })) } };
 }
 // what a student has finished since the start, counted once for every page of the team (work page, student page, follow-up, report):
 // steps of the plan so far (days before today, and what is ticked today), lessons, homework, exercises in the books
@@ -1631,13 +1675,15 @@ function doneSum(X, R) {
 async function dayOf(env, en, X, l, want = {}) {
   const vols = dailyVols(en); if (!vols.length) return null;
   const from = Math.max(0, vols.findIndex((v) => volLv(v) === String(en.current_level || "").slice(0, 2).toUpperCase()));
-  /** @type {any} */ let R = null;
-  if (want.v && vols.includes(want.v)) { const D = await planFile(env, want.v, l); if (D) R = dayCalc(want.v, D, X, int(want.n)); }
-  if (!R) for (let i = from; i < vols.length; i++) { const D = await planFile(env, vols[i], l); if (!D) return null; R = dayCalc(vols[i], D, X); if (R.pos) break; }
+  /** @type {any} */ let R = null; const sOff = (/** @type {string} */ v) => { X.sb = vols.slice(0, vols.indexOf(v)).reduce((a, x) => a + int((/^[abc]\d-\d+-(\d+)/.exec(x) || [])[1]), 0); };   // sessions of the volumes before this one
+  if (want.v && vols.includes(want.v)) { const D = await planFile(env, want.v, l); sOff(want.v); if (D) R = dayCalc(want.v, D, X, int(want.n)); }
+  // a level whose lessons and exam are behind the student does not hold back the next one; what is left of its books stays listed there
+  const left = /** @type {any[]} */ ([]); if (!R) for (let i = from; i < vols.length; i++) { const D = await planFile(env, vols[i], l); if (!D) return null; sOff(vols[i]); R = dayCalc(vols[i], D, X); if (R.pos && !(R.thru && i < vols.length - 1)) break; if (R.pos) left.push(...(R.open || []).map((/** @type {any} */ x) => ({ ...x, lv: R.lv }))); }
+  if (R && left.length) { R.openN = (R.openN || 0) + left.length; R.open = [...left, ...(R.open || [])].slice(0, 60); }
   if (!R) return null;
   const before = vols.slice(0, vols.indexOf(R.v)).reduce((a, x) => a + volLen(x), 0), total = vols.reduce((a, x) => a + volLen(x), 0), cal = Math.floor((Date.now() - Date.parse(en.start)) / 864e5) + 1;
   const D = await planFile(env, R.v, l), nx = R.pos && R.n < R.N ? D.d[R.n] : null;
-  return { ...R, vols: vols.map((v) => ({ v, lv: volLv(v), n: volLen(v) })), all: before + (R.pos || R.N), total, due: Math.max(1, Math.min(total, cal)), next: nx ? { n: nx.n, title: nx.title, goal: nx.goal, min: nx.min, k: nx.tasks.filter((/** @type {any} */ t) => !t.o).map((/** @type {any} */ t) => t.k) } : null };
+  return { ...R, vols: vols.map((v) => ({ v, lv: volLv(v), n: volLen(v) })), all: before + (R.pos || R.N), lead: before + Math.max(R.pos || R.N, R.far), total, due: Math.max(1, Math.min(total, cal)), next: nx ? { n: nx.n, title: nx.title, goal: nx.goal, min: nx.min, k: nx.tasks.filter((/** @type {any} */ t) => !t.o).map((/** @type {any} */ t) => t.k) } : null };
 }
 // live sessions used in this subscription: booked places, plus sessions the trainer closed without a booking (Meet, phone, …)
 const sessUsed = async (/** @type {any} */ DB, /** @type {number} */ uid, /** @type {string} */ start) => { await dayTables(DB); return int(/** @type {any} */ (await DB.prepare("SELECT (SELECT COUNT(*) FROM bookings b JOIN slots s ON s.id = b.slot_id WHERE b.user_id = ?1 AND s.kind = 'session' AND b.status = 'booked' AND s.starts_at >= ?2) + (SELECT COUNT(*) FROM session_log WHERE user_id = ?1 AND slot_id IS NULL AND at >= ?2) n").bind(uid, start).first()).n); };
@@ -1671,7 +1717,7 @@ async function bookDay(env, u, en, E, l, band, base) {
   const [un, go] = band ? await Promise.all([DB.prepare("SELECT COUNT(*) n FROM messages WHERE user_id = ?1 AND sender <> 'student' AND seen = 0 AND (go LIKE ?2 OR re IN (SELECT id FROM messages WHERE user_id = ?1 AND go LIKE ?2))").bind(u.id, like).first(), DB.prepare("SELECT DISTINCT go FROM messages WHERE user_id = ?1 AND sender <> 'student' AND go LIKE ?2 LIMIT 60").bind(u.id, like).all()]) : [null, null];
   const free = [...X.tasks.map((/** @type {any} */ t) => t.go), ...((go && go.results) || []).map((/** @type {any} */ x) => x.go), ...X.subs.filter((/** @type {any} */ s) => s.src === "book").map((/** @type {any} */ s) => bookTo(s.ref))].filter((x) => x && band && String(x).startsWith(`/band${band}/`));
   const hand = X.subs.filter((/** @type {any} */ s) => s.src === "book").map((/** @type {any} */ s) => { let r = []; try { r = JSON.parse(s.ref); } catch {} return { b: int(r[1]), r: r[2], id: s.id, st: s.status, g: s.grade, at: s.created }; }).filter((/** @type {any} */ h) => h.b === band);
-  return { ok: true, day: { v: R.v, lv, n: R.n, N: R.N, pos: R.pos, title: R.day.title, fin: !!R.fin, steps: R.day.tasks.map((/** @type {any} */ t) => ({ i: t.i, k: t.k, t: t.t, s: t.s, ok: !!t.ok, o: !!t.o, p: !!t.p, u: t.u ? t.u.replace(/^https?:\/\/[^/]+/, "") : t.go ? `${base}/app/#${t.go.map(encodeURIComponent).join("/")}` : "" })) },
+  return { ok: true, day: { v: R.v, lv, n: R.n, N: R.N, pos: R.pos, reach: R.reach, title: R.day.title, fin: !!R.fin, steps: R.day.tasks.map((/** @type {any} */ t) => ({ i: t.i, k: t.k, t: t.t, s: t.s, ok: !!t.ok, o: !!t.o, p: !!t.p, man: !!t.man, ...(t.kb ? { kb: t.kb } : {}), ...(t.pr ? { pr: t.pr } : {}), u: t.u ? t.u.replace(/^https?:\/\/[^/]+/, "") : t.go ? `${base}/app/#${t.go.map(encodeURIComponent).join("/")}` : "" })) },
     gate: !!gate, later: gate && B && LEVELS.indexOf(B.level) > LEVELS.indexOf(lv) ? B.level : "", ch: m ? m.ch : null, pg: m ? m.pg : null, free, hand, un: un ? int(un.n) : 0,
     tr: !!(u.trainer_id || en.sessions_total > 0), books: gate && !band ? Object.fromEntries(Object.entries(M).map(([b, x]) => [b, [x.a, x.z]])) : undefined };
 }
@@ -1802,6 +1848,28 @@ async function grantBooks(env, u, levels, end, maxDevices = 3) {
   const lic = { key, name: u.name.slice(0, 80), email: (u.email || "").slice(0, 120), note: `dabei:user:${u.id}`, books, maxDevices, expires: till, active: true, created: now(), devices: [] };
   await env.LIC.put("lic:" + key, JSON.stringify(lic));
   return key;
+}
+/** Deletes one student for good: every row of every table that carries the user id (new tables are found by themselves), the
+ * uploaded recordings and pictures those rows name, the book licences and the progress in the books. What stays: a confirmed
+ * payment without name and contact (amount, date, receipt – the accounts of the school) and one line in the audit log.
+ * Cloudflare keeps its own database history (Time Travel) for a few days; it runs out by itself.
+ * @param {Env} env @param {any} u @returns {Promise<Record<string, number>>} how many rows went, per table */
+async function eraseStudent(env, u) {
+  const DB = env.DB, id = int(u.id), T = /** @type {any[]} */ ((await DB.prepare("SELECT name, sql FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%' AND name NOT LIKE '_cf_%' AND name NOT LIKE 'd1_%'").all()).results || []);
+  const own = T.filter((t) => t.name !== "users" && /[(,\s]"?user_id"?\s+INT/i.test(t.sql || "")).map((t) => String(t.name)), have = new Set(T.map((t) => t.name)), files = new Set(), lic = new Set([u.lic_key].filter(Boolean)), counts = /** @type {Record<string, number>} */ ({});
+  const note = (/** @type {any[]} */ rows) => { for (const m of JSON.stringify(rows).matchAll(/\b(?:hw|tests|notes|msgs|voice|shadow|receipts)\/[\w.-]{8,80}\.[a-z0-9]{2,5}\b/gi)) files.add(m[0]); };
+  for (let i = 0; i < own.length; i += 40) (await DB.batch(own.slice(i, i + 40).map((t) => DB.prepare(`SELECT * FROM "${t}" WHERE user_id = ?1${t === "shop_orders" ? " AND status <> 'approved'" : ""} LIMIT 5000`).bind(id)))).forEach((/** @type {any} */ r, k) => { const L = r.results || []; if (!L.length) return; counts[own[i + k]] = L.length; note(L); for (const x of L) if (x.lic_key) lic.add(x.lic_key); });
+  const del = own.filter((t) => counts[t]).map((t) => DB.prepare(`DELETE FROM "${t}" WHERE user_id = ?1${t === "shop_orders" ? " AND status <> 'approved'" : ""}`).bind(id));
+  if (have.has("shop_orders")) del.push(DB.prepare("UPDATE shop_orders SET user_id = 0, name = 'حساب محذوف', phone = NULL, email = NULL, payer_ref = NULL, note = NULL WHERE user_id = ?1 AND status = 'approved'").bind(id));
+  if (have.has("family_links")) del.push(DB.prepare("DELETE FROM family_links WHERE parent_id = ?1 OR child_id = ?1").bind(id));
+  if (u.phone) del.push(DB.prepare("DELETE FROM leads WHERE phone = ?1 AND (user_id IS NULL OR user_id = ?2)").bind(u.phone, id));
+  for (const k of lic) if (have.has("book_progress")) del.push(DB.prepare("DELETE FROM book_progress WHERE lic_key IN (?1, ?2)").bind(k, licKey(k)));
+  del.push(DB.prepare("DELETE FROM users WHERE id = ?1 AND role = 'student'").bind(id));
+  for (let i = 0; i < del.length - 1; i += 40) await DB.batch(del.slice(i, Math.min(i + 40, del.length - 1)));
+  await del[del.length - 1].run();   // the account itself last: if something fails before, the owner still sees it and can try again
+  counts.files = files.size; for (const k of files) await env.UPLOADS.delete(k).catch(() => {});
+  if (env.LIC) for (const k of lic) { const r = await env.LIC.get("lic:" + k).catch(() => null); if (r && r.includes(`dabei:user:${id}`)) await env.LIC.delete("lic:" + k).catch(() => {}); }
+  return counts;
 }
 /** @param {Env} env */
 async function grantTrialBook(env, u, exp) {
@@ -2437,7 +2505,7 @@ async function planOpen(env, u, lv) {
   let M = PLAN_OPEN.get(u); if (!M) PLAN_OPEN.set(u, M = {}); if (M[lv]) return M[lv];
   return (M[lv] = (async () => { const o = /** @type {Set<string>} */ (new Set()), { vols, R } = await (M._ = M._ || (async () => { const en = /** @type {any} */ (await enrollment(env, u.id)), vols = en ? dailyVols(en) : []; if (!vols.length) return { vols, R: null };
       return { vols, R: await dayOf(env, en, (await dayData(env, [{ id: u.id, lic_key: u.lic_key, package: en.package }])).get(u.id), "ar") }; })()); if (!R || !vols.some((v) => volLv(v) === lv)) return o;   // read once for all levels: 50 queries a request is the limit
-    const at = vols.indexOf(R.v); for (let i = 0; i <= at; i++) if (volLv(vols[i]) === lv) { const D = await planFile(env, vols[i], "ar"); for (const d of (D && D.d) || []) if (i < at || !R.pos || d.n <= R.pos) for (const t of d.tasks) if (t.p && t.p[0] === lv) o.add(`${t.p[1]}|${t.p[2]}`); }
+    const at = vols.indexOf(R.v); for (let i = 0; i <= at; i++) if (volLv(vols[i]) === lv) { const D = await planFile(env, vols[i], "ar"); for (const d of (D && D.d) || []) if (i < at || !R.pos || d.n <= R.reach) for (const t of d.tasks) if (t.p && t.p[0] === lv) o.add(`${t.p[1]}|${t.p[2]}`); }
     return o; })().catch(() => new Set()));
 }
 // the state of one student's course: every lesson with pass / open / lock and why, every week, the next step
@@ -2606,7 +2674,7 @@ async function sessPlan(env, u, en) {
   if (!L.length) return null;
   const X = (await dayData(env, [{ id: u.id, lic_key: u.lic_key, package: en.package }])).get(u.id), R = await dayOf(env, en, X, "ar"); if (!R) return null;
   const n = int((await env.DB.prepare("SELECT (SELECT COUNT(*) FROM bookings b JOIN slots s ON s.id = b.slot_id WHERE b.user_id = ?1 AND b.status = 'booked' AND s.kind = 'session' AND COALESCE(s.level, '') <> 'HIRE' AND s.starts_at >= ?2) + (SELECT COUNT(*) FROM session_log WHERE user_id = ?1 AND slot_id IS NULL AND at >= ?2) n").bind(u.id, en.start || "").first()).n) + 1;
-  const x = L[Math.min(n, L.length) - 1], open = x.all - 5; return { ok: !R.pos || R.all >= open, d: Math.max(1, x.d - 5), at: R.pos };
+  const x = L[Math.min(n, L.length) - 1], open = x.all - 5; return { ok: !R.pos || R.lead >= open, d: Math.max(1, x.d - 5), at: R.pos };
 }
 /** @param {Env} env @param {Request} req @param {any} user @param {string} level @param {unknown} week */
 async function fixedSessionWeek(env, req, user, level, week) {
@@ -3642,8 +3710,7 @@ async function studentApi(req, env, p, ctx) {
   if (p === "/api/me" && Mth === "GET") {
     const q = (sql, ...a) => DB.prepare(sql).bind(...a).first();
     const pts = (await q("SELECT COALESCE(SUM(pts),0) n FROM points WHERE user_id = ?1", u.id)).n;
-    const month = new Date().toISOString().slice(0, 7);
-    const rank = (await q("SELECT COUNT(*)+1 n FROM (SELECT user_id, SUM(pts) s FROM points WHERE created >= ?1 GROUP BY user_id) WHERE s > (SELECT COALESCE(SUM(pts),0) FROM points WHERE user_id = ?2 AND created >= ?1)", month, u.id)).n;
+    const rank = await monthRank(DB, u.id);
     const certs = (await DB.prepare("SELECT * FROM certificates WHERE user_id = ?1 ORDER BY issued").bind(u.id).all()).results;
     const trainer = u.trainer_id ? await q("SELECT name, phone FROM users WHERE id = ?1 AND role = 'trainer' AND status = 'active'", u.trainer_id) : null;
     const unread = (await q("SELECT COUNT(*) n FROM messages WHERE user_id = ?1 AND sender <> 'student' AND seen = 0", u.id)).n;
@@ -3687,8 +3754,8 @@ async function studentApi(req, env, p, ctx) {
   if (p === "/api/me/bookday") {
     const q = new URL(req.url).searchParams, l = lang(q.get("l") || u.lang), band = int(q.get("band")), en = enr && isPreview ? { ...enr, package: "komplett" } : enr;
     if (Mth === "POST") { const b = await body(req, 500), v = String(b.v || ""), n = int(b.n), i = int(b.i); if (await limited(env, "bkd:" + u.id, 400, 86400)) return json({ ok: false, error: msg(req, "many") }, 429);
-      const D = /^[a-z0-9-]{3,14}$/.test(v) && en && dailyVols(en).includes(v) ? await planFile(env, v, "ar") : null, t = D && D.d[n - 1] && D.d[n - 1].tasks[i]; if (!t || t.p) return json({ ok: false }, 400);
-      await learnTable(DB); await DB.prepare("INSERT INTO learn_progress (user_id, data, summary, updated) VALUES (?1, json_object('plan', json_object(?2, 1)), '{}', ?3) ON CONFLICT(user_id) DO UPDATE SET data = json_set(json_set(data, '$.plan', json(COALESCE(json_extract(data, '$.plan'), '{}'))), ?4, 1), updated = excluded.updated").bind(u.id, `${v}/${n}_${i}`, Date.now(), `$.plan."${v}/${n}_${i}"`).run(); }
+      const D = /^[a-z0-9-]{3,14}$/.test(v) && en && dailyVols(en).includes(v) ? await planFile(env, v, "ar") : null, t = D && D.d[n - 1] && D.d[n - 1].tasks[i]; if (!t || ((t.p || ["book", "kb", "sess"].includes(t.k)) && !isPreview)) return json({ ok: false }, 400);   // a lesson, a chapter and pages count by their own work only
+      await learnTable(DB); await DB.prepare("INSERT INTO learn_progress (user_id, data, summary, updated) VALUES (?1, json_object('plan', json_object(?2, 1)), '{}', ?3) ON CONFLICT(user_id) DO UPDATE SET data = json_set(json_set(data, '$.plan', json(COALESCE(json_extract(data, '$.plan'), '{}'))), ?4, 1), updated = excluded.updated").bind(u.id, `${v}/${stepKey(D.d[n - 1], i)}`, Date.now(), `$.plan."${v}/${stepKey(D.d[n - 1], i)}"`).run(); }
     else if (Mth !== "GET") return json({ ok: false }, 405);
     return json(await bookDay(env, u, en, await entitlements(env, req, u), l, band, new URL(req.url).origin), 200, { "Cache-Control": "private, no-store" });
   }
@@ -4306,15 +4373,15 @@ async function staffApi(req, env, p, staff) {
         FROM users u JOIN enrollments e ON e.id = (SELECT id FROM enrollments WHERE user_id = u.id AND status = 'active' ORDER BY id DESC LIMIT 1) WHERE u.status = 'active' AND e.end > ?1${mineOnly} ORDER BY (u.trainer_id = ${int(staff.uid)}) DESC, e.id DESC LIMIT 500`).bind(now()).all()).results || []);
     const by = new Map(st.map(({ lic_key, ...x }) => [x.id, { ...x, days: {}, last: null, tot: { les: 0, hw: 0, ex: 0, kb: 0 } }])), LK = new Map(st.filter((x) => x.lic_key).map((x) => [licKey(x.lic_key), x.id]));
     const add = (/** @type {any[]} */ rows) => { for (const r of rows) { const x = by.get(r.user_id); if (!x) continue; const d = x.days[r.d] || (x.days[r.d] = { n: 0, s: 0, c: 0, hw: 0 }); d.n += r.n; if (r.sc != null) { d.s += r.sc * r.n; d.c += r.n; } if (r.hw) d.hw += r.n; if (!x.last || r.t > x.last) x.last = r.t; } };
-    const run = (/** @type {string} */ sql) => DB.prepare(sql).bind(from).all().then((/** @type {any} */ r) => /** @type {any[]} */ (r.results || [])).catch(() => /** @type {any[]} */ ([]));
+    const IDS = [...by.keys()].join(",") || "0", run = (/** @type {string} */ sql) => DB.prepare(sql).bind(from).all().then((/** @type {any} */ r) => /** @type {any[]} */ (r.results || [])).catch(() => /** @type {any[]} */ ([]));
     const [a, b, c] = await Promise.all([
-      run("SELECT user_id, substr(datetime(created, '+3 hours'), 1, 10) d, COUNT(*) n, AVG(score) sc, MAX(created) t FROM course_tries WHERE created >= ?1 GROUP BY user_id, d"),
-      run("SELECT user_id, substr(datetime(at, '+3 hours'), 1, 10) d, SUM(json_array_length(items)) n, MAX(at) t FROM activity WHERE at >= ?1 GROUP BY user_id, d"),
-      run("SELECT user_id, substr(datetime(created, '+3 hours'), 1, 10) d, COUNT(*) n, MAX(created) t, 1 hw FROM submissions WHERE created >= ?1 GROUP BY user_id, d")]);
+      run(`SELECT user_id, substr(datetime(created, '+3 hours'), 1, 10) d, COUNT(*) n, AVG(score) sc, MAX(created) t FROM course_tries WHERE created >= ?1 AND user_id IN (${IDS}) GROUP BY user_id, d`),
+      run(`SELECT user_id, substr(datetime(at, '+3 hours'), 1, 10) d, SUM(json_array_length(items)) n, MAX(at) t FROM activity WHERE at >= ?1 AND user_id IN (${IDS}) GROUP BY user_id, d`),
+      run(`SELECT user_id, substr(datetime(created, '+3 hours'), 1, 10) d, COUNT(*) n, MAX(created) t, 1 hw FROM submissions WHERE created >= ?1 AND user_id IN (${IDS}) GROUP BY user_id, d`)]);
     // a finished lesson is written in both tables (try + saved progress): the larger number of the day counts, not the sum
     const T = new Map(a.map((/** @type {any} */ r) => [r.user_id + r.d, r])); add(a); add(b.map((/** @type {any} */ r) => { const t = T.get(r.user_id + r.d); return { ...r, n: Math.max(0, r.n - (t ? t.n : 0)) }; })); add(c);
     // the books: exercises solved per day; a course book (Netzwerk) keeps only the last time. And the totals since the start, counted as on the student's page
-    const LQ = [...LK.keys()].map((k) => `'${k}'`).join(","), IDS = [...by.keys()].join(",") || "0", q2 = (/** @type {string} */ sql) => DB.prepare(sql).all().then((/** @type {any} */ r) => /** @type {any[]} */ (r.results || [])).catch(() => /** @type {any[]} */ ([])), iso = (/** @type {any} */ n) => new Date(+n || 0).toISOString();
+    const LQ = [...LK.keys()].map((k) => `'${k}'`).join(","), q2 = (/** @type {string} */ sql) => DB.prepare(sql).all().then((/** @type {any} */ r) => /** @type {any[]} */ (r.results || [])).catch(() => /** @type {any[]} */ ([])), iso = (/** @type {any} */ n) => new Date(+n || 0).toISOString();
     const [bx, bb, tl, th] = await Promise.all([
       LQ ? q2(`SELECT b.lic_key k, substr(datetime(json_extract(e.value, '$.at') / 1000, 'unixepoch', '+3 hours'), 1, 10) d, COUNT(*) n, MAX(json_extract(e.value, '$.at')) t, AVG(100.0 * json_extract(e.value, '$.got') / json_extract(e.value, '$.max')) sc FROM book_progress b, json_each(b.data, '$.ex') e WHERE b.band > 0 AND b.lic_key IN (${LQ}) AND json_extract(e.value, '$.max') > 0 GROUP BY k, d`) : [],
       LQ ? q2(`SELECT lic_key k, band, updated t, (SELECT COUNT(*) FROM json_each(data, '$.kb.a')) a, (SELECT COUNT(*) FROM json_each(data, '$.kb.d')) d, json_extract(data, '$.kb.at.p') p FROM book_progress WHERE band > 0 AND lic_key IN (${LQ})`) : [],
@@ -4590,29 +4657,17 @@ async function staffApi(req, env, p, staff) {
         await audit(env, staff, "restore", "user:" + u.id, { name: u.name, to: st }); return json({ ok: true, status: st });
       }
       if (b.action === "delete") {
-        // owner only; typed confirmation; never when money or certificates are attached (those stay for the records: archive instead)
+        // owner only; the request names the account (typed word + the name the owner saw), so a stale list can never delete somebody else.
+        // An active subscription, a confirmed payment or a certificate needs a second yes (force) that names them.
         if (staff.role !== "admin") return json({ ok: false, error: "الحذف النهائي للأدمن (صاحب المنصة) فقط. استخدم «أرشفة»." }, 403);
         await adminTables(DB); await shopTables(DB);
         const want = String(b.confirm || "").trim(), keys = [u.phone, u.email, u.name].filter(Boolean).map(String);
-        if (!want || !keys.includes(want)) return json({ ok: false, error: "اكتب رقم الهاتف أو البريد الإلكتروني الخاص بالطالب بالضبط لتأكيد الحذف." }, 400);
-        const q1 = async (sql) => ((await DB.prepare(sql).bind(u.id).first()) || {}).n || 0;
-        const paid = await q1("SELECT COUNT(*) n FROM shop_orders WHERE user_id = ?1 AND status = 'approved'"), certs = await q1("SELECT COUNT(*) n FROM certificates WHERE user_id = ?1");
-        const enr = await q1("SELECT COUNT(*) n FROM enrollments WHERE user_id = ?1 AND status = 'active' AND package NOT IN ('test','qa','demo','')");
-        if (paid || certs || (enr && !u.is_test)) return json({ ok: false, error: `لا يمكن يُحذف نهائي: عليه ${paid ? paid + " دفع متأكد" : ""}${paid && certs ? " و" : ""}${certs ? certs + " شهادة" : ""}${!paid && !certs ? "اشتراك فعّال" : ""}. هذه السجلات يجب أن تبقى. استخدم «أرشفة» بدل الحذف.` }, 409);
-        const counts = {}; for (const t of ["enrollments", "submissions", "messages", "points", "learn_progress", "bookings", "downloads", "exams", "shop_orders", "leads"]) counts[t] = await q1(`SELECT COUNT(*) n FROM ${t} WHERE user_id = ?1`).catch(() => 0);
-        const receipts = (await DB.prepare("SELECT receipt_key FROM shop_orders WHERE user_id = ?1 AND receipt_key IS NOT NULL").bind(u.id).all()).results.map((r) => r.receipt_key);
-        const del = ["enrollments", "submissions", "messages", "points", "learn_progress", "bookings", "downloads", "exams", "shop_orders", "pdf_grants", "leads"].map((t) => DB.prepare(`DELETE FROM ${t} WHERE user_id = ?1`).bind(u.id));
-        if (u.lic_key) del.push(DB.prepare("DELETE FROM book_progress WHERE lic_key = ?1").bind(u.lic_key));
-        // the course and reading data (their tables exist only once the module was used: a missing table would fail the whole batch)
-        const opt = ["course_progress", "course_tries", "course_override", "course_cycles", "reading_progress", "user_vocab", "xp_events", "reports", "activity", "student_work", "work_notes", "notices"];
-        const have = new Set(((await DB.prepare(`SELECT name FROM sqlite_master WHERE type = 'table' AND name IN (${opt.map((t) => `'${t}'`).join(",")})`).all()).results || []).map((/** @type {any} */ r) => r.name));
-        for (const t of opt) if (have.has(t)) del.push(DB.prepare(`DELETE FROM ${t} WHERE user_id = ?1`).bind(u.id));
-        await familyTables(DB); for (const c of ["family_accounts WHERE user_id", "family_codes WHERE user_id", "family_links WHERE parent_id", "family_links WHERE child_id"]) del.push(DB.prepare(`DELETE FROM ${c} = ?1`).bind(u.id));
-        del.push(DB.prepare("DELETE FROM users WHERE id = ?1 AND role = 'student'").bind(u.id));
-        await DB.batch(del);
-        for (const k of receipts) { try { await env.UPLOADS.delete(k); } catch {} }
-        try { await setBooksActive(env, u.lic_key, false); } catch {}
-        await audit(env, staff, "delete", "user:" + u.id, { name: u.name, phone: maskPhone(u.phone), email: maskMail(u.email), test: !!u.is_test, counts });
+        if (!(keys.includes(want) || (want === "حذف" && String(b.name || "") === String(u.name || "")))) return json({ ok: false, error: "اكتب كلمة «حذف» لتأكيد الحذف." }, 400);
+        const q1 = async (/** @type {string} */ sql) => int((/** @type {any} */ (await DB.prepare(sql).bind(u.id).first().catch(() => null)) || {}).n);
+        const has = { paid: await q1("SELECT COUNT(*) n FROM shop_orders WHERE user_id = ?1 AND status = 'approved'"), certs: await q1("SELECT COUNT(*) n FROM certificates WHERE user_id = ?1"), sub: await q1("SELECT COUNT(*) n FROM enrollments WHERE user_id = ?1 AND status = 'active' AND end > strftime('%Y-%m-%dT%H:%M:%fZ','now')") };
+        if ((has.paid || has.certs || (has.sub && !u.is_test)) && b.force !== true) return json({ ok: false, need: "force", has, error: `«${u.name}» عليه ${[has.sub ? "اشتراك فعّال" : "", has.paid ? has.paid + " دفع مؤكد" : "", has.certs ? has.certs + " شهادة" : ""].filter(Boolean).join(" و")}. الحذف النهائي يحتاج تأكيدًا ثانيًا.` }, 409);
+        const counts = await eraseStudent(env, u);
+        await audit(env, staff, "delete", "user:" + u.id, { name: u.name, phone: maskPhone(u.phone), email: maskMail(u.email), test: !!u.is_test, ...has, counts });
         return json({ ok: true, deleted: counts });
       }
     }
@@ -4697,7 +4752,7 @@ async function staffApi(req, env, p, staff) {
       const overdue = [];
       // one query for every hand-in of these students and each level's homework loaded once (it was 2 queries per student)
       const doneBy = new Map(), perLevel = new Map();
-      for (const x of (await DB.prepare(`SELECT DISTINCT s.user_id u, s.assignment_id a FROM submissions s JOIN assignments sa ON sa.id = s.assignment_id JOIN users u ON u.id = s.user_id JOIN enrollments e ON e.user_id = u.id AND e.status = 'active' WHERE u.status = 'active' AND s.created > ${SINCE("s.user_id", "sa.level")}${mineOnly}`).all()).results || []) { if (!doneBy.has(x.u)) doneBy.set(x.u, new Set()); doneBy.get(x.u).add(x.a); }
+      for (const x of late.length ? (await DB.prepare(`SELECT DISTINCT s.user_id u, s.assignment_id a FROM submissions s JOIN assignments sa ON sa.id = s.assignment_id WHERE s.user_id IN (${late.map((/** @type {any} */ x) => int(x.id)).join(",")}) AND s.created > ${SINCE("s.user_id", "sa.level")}`).all()).results || [] : []) { if (!doneBy.has(x.u)) doneBy.set(x.u, new Set()); doneBy.get(x.u).add(x.a); }
       for (const st of late) {
         if (!perLevel.has(st.current_level)) perLevel.set(st.current_level, await assignmentsFor(env, st.current_level));
         const as = perLevel.get(st.current_level), done = doneBy.get(st.id) || new Set(), from = levelFrom(st, st.current_level, st.lv_from);   // the same start as on the student's own page
@@ -4757,7 +4812,7 @@ async function staffApi(req, env, p, staff) {
       if (uid) { if (!(await canSee(uid))) return json({ ok: false, error: "هذا الطالب ليس من طلابك" }, 403);
         await DB.prepare("UPDATE messages SET seen = 1 WHERE user_id = ?1 AND sender = 'student'").bind(uid).run();
         return json((await DB.prepare("SELECT * FROM messages WHERE user_id = ?1 ORDER BY id").bind(uid).all()).results); }
-      return json((await DB.prepare(`SELECT u.id, u.name, u.phone, MAX(m.created) last, SUM(CASE WHEN m.sender = 'student' AND m.seen = 0 THEN 1 ELSE 0 END) unread FROM messages m JOIN users u ON u.id = m.user_id WHERE 1=1${mineOnly} GROUP BY u.id ORDER BY last DESC LIMIT 200`).all()).results);
+      return json((await DB.prepare(`SELECT u.id, u.name, u.phone, MAX(m.created) last, SUM(CASE WHEN m.sender = 'student' AND m.seen = 0 THEN 1 ELSE 0 END) unread FROM users u CROSS JOIN messages m ON m.user_id = u.id WHERE 1=1${mineOnly} GROUP BY u.id ORDER BY last DESC LIMIT 200`).all()).results);
     }
     const b = await body(req, 5000);
     if (!(await canSee(b.user))) return json({ ok: false, error: "هذا الطالب ليس من طلابك" }, 403);

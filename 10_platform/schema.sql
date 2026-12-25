@@ -97,3 +97,8 @@ CREATE INDEX IF NOT EXISTS student_work_user ON student_work(user_id, at);
 -- a level that a student starts again from the first day; what was done before is kept
 CREATE TABLE IF NOT EXISTS course_cycles (id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER NOT NULL, level TEXT NOT NULL, since TEXT NOT NULL, by TEXT, lic_key TEXT, data TEXT NOT NULL);
 CREATE INDEX IF NOT EXISTS course_cycles_user ON course_cycles(user_id, level, since);
+-- indexes for many students: found by the trial with 1000 students and 300 trainers (additive; also created on first admin action)
+CREATE INDEX IF NOT EXISTS cert_user ON certificates(user_id);
+CREATE INDEX IF NOT EXISTS users_role ON users(role, status);
+CREATE INDEX IF NOT EXISTS msg_unseen ON messages(user_id) WHERE sender = 'student' AND seen = 0;
+CREATE INDEX IF NOT EXISTS sub_time ON submissions(user_id, created);

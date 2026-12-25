@@ -9,7 +9,7 @@ for (const v of vols) {
   for (const k of Object.keys(all)) { const miss = all[k].filter((x) => x.lv === lv && !has.has(k + "/" + x.id)).map((x) => x.id); T(`${v}: every ${k} has a day`, !miss.length, miss.join(" ")); }
   T(`${v}: every job field that starts here`, jobs.filter((b) => b.lv.startsWith(lv)).every((b) => go.has("beruf/" + b.id)));
   T(`${v}: mock exam before the level exam, certificate last`, (() => { const at = (k) => D.findIndex((d) => d.tasks.some((t) => t.k === k)); return at("mock") > 0 && at("exam") > at("mock") && at("cert") >= at("exam"); })());
-  const long = D.filter((d) => d.min > 120).map((d) => `${d.n}:${d.min}`); T(`${v}: no day over two hours`, !long.length, long.join(" "));
+  const cap = +v.split('-')[1] === 60 ? 150 : +v.split('-')[1] === 75 ? 135 : 125, long = D.filter((d) => d.min > cap).map((d) => `${d.n}:${d.min}`); T(`${v}: no day longer than its package allows (a chapter and 3–4 pages a day: 90 days 2:05, 75 days 2:15, 60 days 2:30)`, !long.length, long.join(" "));
   T(`${v}: the minutes are the sum of the steps`, D.every((d) => d.min === d.tasks.reduce((a, t) => a + (t.o ? 0 : t.m), 0)));
   for (const l of ["en", "de"]) T(`${v}: ${l} has the same steps`, JSON.stringify(J(`daily/${v}.${l}.json`).d.map((d) => d.tasks.map((t) => [t.k, t.p, t.o]))) === JSON.stringify(D.map((d) => d.tasks.map((t) => [t.k, t.p, t.o]))));
 }

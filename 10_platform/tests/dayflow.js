@@ -25,15 +25,16 @@ const GR = JSON.parse(fs.readFileSync(__dirname + '/../public/learn/grammar.json
 
   await p.locator('#stepBar [data-home]').click(); await p.waitForSelector('#tdSteps .now'); await p.waitForTimeout(500); t('«back to my day» shows the step that is next', await p.locator('#tdSteps .now').evaluate((e) => { const r = e.getBoundingClientRect(); return r.top >= 0 && r.top < innerHeight; }));
   // --- lists: later days closed
+  const seen0 = D.slice(0, 2).flatMap((d) => d.tasks.filter((x) => x.p && x.go && x.go[0] === 'gram')).length;
   await p.goto(L + '/app/?lang=ar&x=2#gram/A1'); await p.waitForSelector('.plock', { timeout: 15000 }); await p.waitForTimeout(400); const st = await p.evaluate(() => ({ open: [...document.querySelectorAll('#view .pc .btn:not(.plock)')].filter((x) => x.offsetParent).length, lock: [...document.querySelectorAll('#view .plock')].filter((x) => x.offsetParent).length, rest: !!document.querySelector('.plR') }));
-  t('grammar list: today open, two ahead shown closed, the rest folded', st.open === 1 && st.lock === 2 && st.rest, st);
-  t('a closed lesson says its day', /اليوم \d+/.test(await p.locator('.plock').first().innerText())); await p.locator('.plock').first().click(); t('tapping it explains and offers the day', /اليوم 1\b/.test(await p.locator('#tdLock').innerText()) && !/#gram\/A1\/./.test(p.url()), await p.locator('#tdLock').innerText());
+  t('grammar list: today and tomorrow open, two ahead shown closed, the rest folded', st.open === seen0 && st.lock === 2 && st.rest, st);
+  t('a closed lesson says its day', /اليوم \d+/.test(await p.locator('.plock').first().innerText())); await p.locator('.plock').first().click(); t('tapping it explains and offers the day', /اليوم 2\b/.test(await p.locator('#tdLock').innerText()) && !/#gram\/A1\/./.test(p.url()), await p.locator('#tdLock').innerText());
   await p.locator('#tdLock [data-h]').click(); await p.waitForSelector('#tdSteps'); t('its button leads to the day', !(await p.locator('#tdLock').count()));
   for (const v of ['read', 'hear', 'write', 'speak', 'learn']) { await p.goto(L + `/app/?lang=ar&x=${v}#${v}/A1`); await p.waitForSelector('.plock', { timeout: 15000 }).catch(() => {}); t(`${v}: later lessons closed too`, await p.locator('.plock').count() > 0); }
   // --- finish day 1: day 2 opens at once, day 3 stays closed
-  await p.evaluate(() => 0); await call('/api/me/learn', { data: { plan: { 'a1-60-0/1': 1 } } }, W.ck); const dd = (await call('/api/me/day?l=ar', null, W.ck)).j; t('day 1 finished: the plan is at day 2', dd.pos === 2, [dd.pos, dd.v]);
+  await p.evaluate(() => 0); F.doneDays(W.uid, 'a1-60-0', 1, 1); const dd = (await call('/api/me/day?l=ar', null, W.ck)).j; t('day 1 finished: the plan is at day 2', dd.pos === 2, [dd.pos, dd.v]);
   const seen = (n) => D[n - 1].tasks.filter((x) => x.p && x.go && x.go[0] === 'gram').map((x) => x.go.join('/')); await p.context().close(); p = await open('#gram/A1', 'en', 1280); await p.waitForSelector('.plock', { timeout: 15000 }); await p.waitForTimeout(400);
-  const op = await p.evaluate(() => [...document.querySelectorAll('#view .pc .btn:not(.plock)')].map((x) => JSON.parse(x.dataset.lgo).join('/'))); t('open now: exactly the grammar of days 1 and 2', JSON.stringify(op.sort()) === JSON.stringify([...seen(1), ...seen(2)].sort()), [op, seen(1), seen(2)]);
+  const op = await p.evaluate(() => [...document.querySelectorAll('#view .pc .btn:not(.plock)')].map((x) => JSON.parse(x.dataset.lgo).join('/'))); t('open now: exactly the grammar of days 1 to 3', JSON.stringify(op.sort()) === JSON.stringify([...seen(1), ...seen(2), ...seen(3)].sort()), [op, seen(1), seen(2)]);
   const far = GR.find((x) => x.lv === 'A1' && !op.includes('gram/A1/' + x.id)); await p.goto(L + `/app/?lang=en&x=9#gram/A1/${far.id}`); await p.waitForTimeout(2500); t('a direct link (trainer, message, PDF) is not stopped by the plan', !(await p.locator('#tdLock').count()));
   t('no page error', !p.errs.length, p.errs); await p.context().close();
   // --- a text that is open for the student opens whole, inside the lesson

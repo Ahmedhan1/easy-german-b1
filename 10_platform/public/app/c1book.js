@@ -16,7 +16,7 @@ window.DDC1Book = (ctx) => {
   const OPEN = ENT.all || (ENT.levels || []).includes("C1");
   let D = null; const load = async () => D || (D = await fetch("/learn/lv/C1/book.json").then((r) => (r.ok ? r.json() : Promise.reject(new Error("book " + r.status)))));
   const B = () => (P.book = P.book && typeof P.book === "object" ? P.book : {}), U = (n) => { const b = B(); b[n] = b[n] || { st: {} }; b[n].st = b[n].st || {}; return b[n]; }, sc = (n, k) => ((B()[n] || {}).st || {})[k], isDone = (n) => !!(B()[n] || {}).done;
-  const setSc = (n, k, v) => { const u = U(n); if (!(u.st[k] >= v)) u.st[k] = v; if (!u.done && PG.every((p) => u.st[p] > 0)) { u.done = Date.now(); } u.at = Date.now(); tick(); save(); paint(n); };
+  const setSc = (n, k, v) => { const u = U(n); if (!(u.st[k] >= v)) u.st[k] = v; if (!u.done && PG.every((p) => u.st[p] > 0)) { u.done = Date.now(); } u.at = Date.now(); tick(); save(); paint(n); dispatchEvent(new CustomEvent("dd:done", { detail: { k: "book", id: n } })); };
   const E3 = (de, a, e) => (ar ? a : lang === "en" ? e : ""), lgo = (...a) => `data-lgo='${esc(JSON.stringify(a))}'`;
   const css = () => { if (document.getElementById("cbCss")) return; const s = document.createElement("style"); s.id = "cbCss"; s.textContent = `
 .cb-h{display:flex;gap:14px;align-items:center;border-radius:16px;overflow:hidden;background:var(--navy,#14213D);color:#fff;margin-bottom:12px}.cb-h img{width:34%;max-width:280px;align-self:stretch;object-fit:cover;min-height:120px}.cb-h>div{padding:14px 16px;min-width:0;flex:1}.cb-h h2{color:#fff;margin:4px 0;font-size:clamp(19px,4.6vw,26px);line-height:1.35;overflow-wrap:break-word;hyphens:auto}.cb-h small{color:#D9E1F5}

@@ -59,7 +59,7 @@ window.DDLearn = (ctx) => {
     if (S.rst && Object.keys(S.rst).some((l) => (P.rst || {})[l] !== S.rst[l])) { for (const k of ["read", "test", "dict", "write", "speak", "hear", "gram", "voc", "mock", "fun", "plan", "kids", "book"]) delete P[k]; P.rst = S.rst; }
     const M = (k) => (P[k] = P[k] && typeof P[k] === "object" ? P[k] : {});
     for (const k of ["read", "test", "dict", "write", "speak", "hear", "gram", "voc", "mock", "beruf"]) for (const [id, v] of Object.entries(S[k] || {})) if (typeof v === "number" && !(M(k)[id] >= v)) M(k)[id] = v;
-    for (const k of ["fun", "words", "bm", "plan"]) for (const [id, v] of Object.entries(S[k] || {})) if (!(id in M(k))) M(k)[id] = v;
+    for (const k of ["fun", "words", "bm", "plan"]) for (const [id, v] of Object.entries(S[k] || {})) if (!(id in M(k)) || (k === "plan" && v && !M(k)[id])) M(k)[id] = v;   // a step taken back on this device and ticked on another one is ticked
     for (const [d, v] of Object.entries(S.days || {})) if (!(M("days")[d] >= v)) M("days")[d] = v;
     for (const [w, v] of Object.entries(S.srs || {})) if (v && (!M("srs")[w] || (v.t || 0) > (M("srs")[w].t || 0))) M("srs")[w] = v;
     if (S.goal && !P.goal) P.goal = S.goal;

@@ -2,7 +2,7 @@
 """The trainer's book: for every package and level a complete manual of each live session (prepare, the 60 minutes, the week's
 homework with model answers, how to explain the grammar, exercises with solutions, words, role play, a light activity, what to
 send afterwards) and, with the same numbers, the student's screen (16:9 pages to share and explain from).
-Sessions and weeks are those of the student's daily plan (daily.py, sessmap).
+Sessions and weeks are those of the student's daily plan (daily.py): a session covers the days since the one before.
   python3 tools/milestones/trainer_book.py OUT [book …] [--lang ar|en] [--only guide|screen]
 Books: guide-<package>-<volume>.<lang>.pdf, screen-<volume>.<lang>.pdf; index.json has the page of every session."""
 import html, json, os, re, subprocess, sys, tempfile, zlib
@@ -87,15 +87,12 @@ def sessions(vol):
         g = lambda kd, opt=False: [IDX[kd, lv, i["id"]] for i in items if i["k"] == kd and (kd, lv, i["id"]) in IDX and bool(i.get("opt")) == opt]
         return {"lv": lv, "gram": g("gram"), "write": g("write") or g("write", True), "speak": g("speak"), "read": g("read"), "hear": g("hear"), "tests": [i["k"] for i in items if i["k"] in ("test", "mock")], **k}
     if m:
-        lv, S = m[1].upper(), int(m[3]); W = COURSE[lv]; sm = DY.sessmap(len(W), S, [any(i["k"] == "test" for i in w["items"]) for w in W]); prev = 0
-        for n, (w, sec) in enumerate(sm, 1):
-            two = [x for x in sm if x[0] == w]; wks = list(range(prev + 1, w + 1)) if not sec else [w]
-            if len(two) > 1 and not sec: wks = list(range(prev + 1, w + 1))
-            if sec or len(two) < 2: prev = w
-            items = [i for x in wks for i in W[x - 1]["items"]]; d = [x["n"] for x in days if x["w"] in wks and x["kind"] != "final"]; nx = W[w]["items"][:4] if w < len(W) and (sec or len(two) < 2) else []
-            s = pack(lv, items, n=n, of=S, weeks=wks, second=bool(sec), goal=GOAL[lv, w], days=(d[0], d[-1]), next=nx)
-            if sec:   # the second session of a test week: spoken exam, weak grammar of all weeks so far
-                U = UN(lv); s["speak"] = [U[(w * 3 + 1) % len(U)]]; s["gram"] = [IDX["gram", lv, i["id"]] for x in range(1, w + 1) for i in W[x - 1]["items"] if i["k"] == "gram"][-6:-3] or s["gram"]; s["write"] = []
+        lv, S = m[1].upper(), int(m[3]); W = COURSE[lv]; prev = 0
+        for x in [x for x in days if x.get("live")]:
+            n = x["live"]["n"]; part = [y for y in days if prev < y["n"] <= x["n"]]; prev = x["n"]; key = {tuple(t["p"][1:]) for y in part for t in y["tasks"] if t.get("p") and not t.get("e")}; wks = sorted({y["w"] for y in part if y["kind"] == "study"} or {x["w"]}); w = wks[-1]
+            items = [i for c in W for i in c["items"] if (i["k"], i["id"]) in key]; after = {tuple(t["p"][1:]) for y in days if prev < y["n"] <= prev + 7 and y["kind"] == "study" for t in y["tasks"] if t.get("p") and not t.get("e")}; nx = [i for c in W for i in c["items"] if (i["k"], i["id"]) in after][:4]
+            s = pack(lv, items, n=n, of=S, weeks=wks, second=False, goal=GOAL[lv, w], days=(part[0]["n"], prev), next=nx)
+            if not s["gram"]: s["gram"] = [IDX["gram", lv, i["id"]] for c in W[:w] for i in c["items"] if i["k"] == "gram"][-1:]
             if n == S:   # the last session is the spoken part of the exam: two tasks, one after the other
                 s["again"] = 0 if s["speak"] else 1; U = [x for x in UN(lv) if x not in s["speak"]]; s["speak"] = (s["speak"] + U[-2:])[:2]; s["last"] = 1
             if not s["speak"]: U = UN(lv); s["speak"] = [U[(w * 3) % len(U)]]; s["again"] = 1
