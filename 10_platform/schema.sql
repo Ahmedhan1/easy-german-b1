@@ -94,3 +94,6 @@ CREATE TABLE IF NOT EXISTS family_orders (order_id TEXT PRIMARY KEY, parent_id I
 -- what a student answered or wrote in an exercise (opened by the trainer, kept 400 days)
 CREATE TABLE IF NOT EXISTS student_work (id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER NOT NULL, at TEXT NOT NULL, k TEXT NOT NULL, lv TEXT, item TEXT, score INTEGER, data TEXT NOT NULL);
 CREATE INDEX IF NOT EXISTS student_work_user ON student_work(user_id, at);
+-- a level that a student starts again from the first day; what was done before is kept
+CREATE TABLE IF NOT EXISTS course_cycles (id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER NOT NULL, level TEXT NOT NULL, since TEXT NOT NULL, by TEXT, lic_key TEXT, data TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS course_cycles_user ON course_cycles(user_id, level, since);

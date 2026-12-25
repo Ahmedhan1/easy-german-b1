@@ -1445,7 +1445,7 @@ const phoneForms = (v) => { const n = normPhone(v) || "-", x = n.replace(/^(\+|0
 const normEmail = (v) => str(v, 120).toLowerCase();
 /** from when the homework weeks of a level count: the first level from the start of the plan, a later one from the student's first exercise in it @param {D1Database} DB @param {number} uid @param {any} enr @param {string} lv */
 async function levelStart(DB, uid, enr, lv) {
-  const r = /** @type {any} */ (await DB.prepare("SELECT MIN(created) t FROM course_tries WHERE user_id = ?1 AND level = ?2").bind(uid, lv).first().catch(() => null));
+  const r = /** @type {any} */ (await DB.prepare(`SELECT MIN(created) t FROM course_tries WHERE user_id = ?1 AND level = ?2 AND created > ${SINCE("?1", "?2")}`).bind(uid, lv).first().catch(() => null));
   return levelFrom(enr, lv, r && r.t);
 }
 /** @param {any} enr @param {string} lv @param {any} first the student's first exercise in this level */
@@ -1565,9 +1565,9 @@ async function dayData(env, us) {
   const q = (/** @type {string} */ sql) => DB.prepare(sql).all().then((r) => /** @type {any[]} */ (r.results || [])).catch(() => /** @type {any[]} */ ([]));
   const [lp, cp, ov, sb, bp, tk, ex] = await Promise.all([
     q(`SELECT user_id, data FROM learn_progress WHERE user_id IN ${IN}`), q(`SELECT user_id, level, k, item FROM course_progress WHERE passed IS NOT NULL AND user_id IN ${IN}`), q(`SELECT user_id, level, upto FROM course_override WHERE user_id IN ${IN}`),
-    q(`SELECT s.user_id, s.id, s.status, s.grade, s.ai, s.created, a.id asg, a.ref, a.level, a.title, a.required, a.src FROM submissions s JOIN assignments a ON a.id = s.assignment_id WHERE s.id IN (SELECT MAX(id) FROM submissions WHERE user_id IN ${IN} GROUP BY user_id, assignment_id)`),
+    q(`SELECT s.user_id, s.id, s.status, s.grade, s.ai, s.created, a.id asg, a.ref, a.level, a.title, a.required, a.src FROM submissions s JOIN assignments a ON a.id = s.assignment_id WHERE s.id IN (SELECT MAX(id) FROM submissions WHERE user_id IN ${IN} GROUP BY user_id, assignment_id) AND s.created > ${SINCE("s.user_id", "a.level")}`),
     LQ ? q(`SELECT lic_key, band, json_extract(data, '$.done') done, json_extract(data, '$.kb.d') kd, json_extract(data, '$.kb.a') ka, json_extract(data, '$.ex') ex, json_extract(data, '$.kb.at.p') at, updated FROM book_progress WHERE band > 0 AND lic_key IN (${LQ})`) : [],
-    q(`SELECT * FROM student_tasks WHERE user_id IN ${IN} ORDER BY id`), q(`SELECT DISTINCT user_id, level FROM exams WHERE passed = 1 AND user_id IN ${IN}`)]);
+    q(`SELECT * FROM student_tasks WHERE user_id IN ${IN} ORDER BY id`), q(`SELECT DISTINCT user_id, level FROM exams x WHERE passed = 1 AND user_id IN ${IN} AND created > ${SINCE("x.user_id", "x.level")}`)]);
   const J = (/** @type {any} */ x) => { try { return JSON.parse(x) || {}; } catch { return {}; } }, M = new Map(), F = await courseFiles(env), maps = /** @type {Record<string, any>} */ ({});
   for (const u of us) M.set(int(u.id), { learn: {}, cp: new Set(), up: {}, hw: new Map(), subs: [], book: {}, tasks: [], pkg: u.package || "", soft: new Set(), wk: new Map() });
   for (const r of lp) M.get(r.user_id).learn = J(r.data);
@@ -2100,6 +2100,11 @@ async function studentFile(env, u) {
     for (const [k, v] of Object.entries(d.notes || {})) if (String(v || "").trim()) ans.push([k, String(v).slice(0, 1500)]);
     books.push({ at: (kb.at || {}).p || null, band: r.band, code: B.code || "", title: B.title || "Band " + r.band, level: B.level || "", ch: B.ch || 0, updated: r.updated, opened: d.opened || {}, done: d.done || {},
       ex: Object.entries(d.ex || {}).map(([k, v]) => [k, (/** @type {any} */ (v)).got, (/** @type {any} */ (v)).max, (/** @type {any} */ (v)).at]).slice(0, 600), kbDone: Object.keys(kb.d || {}).filter((k) => kb.d[k]).length, ans: ans.slice(0, 400) }); }
+  // a level that was started again: the lesson marks and the books of the first time, marked as such
+  await courseTables(env); const cyc = await q("SELECT level, since, lic_key, data FROM course_cycles WHERE user_id = ?1 ORDER BY since DESC"), cycles = /** @type {any[]} */ ([]);
+  for (const c of cyc) { const d = J(c.data), ob = c.lic_key && licKey(c.lic_key) !== lic ? await q("SELECT band, data, updated FROM book_progress WHERE lic_key = ?1 AND band > 0", licKey(c.lic_key)) : [], mb = new Set((/** @type {Record<string, number[]>} */ (BANDS))[c.level] || []);
+    const les = /** @type {any[]} */ ((d.cp || []).filter((/** @type {any} */ x) => x.k !== "exam").map((/** @type {any} */ x) => [x.k, x.item, x.best, x.last])), has = new Set(les.map((x) => x[0] + "/" + x[1])); for (const k of SKILLK) for (const [i, v] of Object.entries((d.learn || {})[k] || {})) if (!has.has(k + "/" + i)) les.push([k, i, typeof v === "number" && v > 1 ? v : null, null]);
+    cycles.push({ level: c.level, since: c.since, hw: d.hw || 0, ex: d.ex || 0, les, books: ob.filter((r) => mb.has(r.band)).map((r) => { const x = J(r.data), B = /** @type {any} */ (SHOP_BAND[r.band] || {}), E = Object.values(x.ex || {}).filter((/** @type {any} */ e) => e && e.max); return { band: r.band, code: B.code || "", title: B.title || "Band " + r.band, done: Object.keys(x.done || {}).length, ch: B.ch || 0, ex: E.length, pc: E.length ? Math.round(E.reduce((/** @type {number} */ a, /** @type {any} */ e) => a + (e.got || 0) / e.max, 0) / E.length * 100) : null }; }) }); }
   const F = await courseFiles(env), T = /** @type {Record<string, string>} */ ({});   // the names of the lessons instead of their ids
   for (const l of [(F.grammar || {}).topics, (F.reading || {}).texts, (F.listening || {}).items, (F.fun || {}).items, (F.speaking || {}).units, (F.writing || {}).tasks, ...Object.values((F.exams || {}).tests || {})]) for (const x of l || []) T[x.id] = str(x.title || (typeof x.t === "string" ? x.t : "") || x.de, 90);
   // work from before the answers were kept question by question (student_work): shown from the saved progress with its result
@@ -2113,7 +2118,8 @@ async function studentFile(env, u) {
   for (const w of work) { const c = w.k === "book" ? /^(\d+)-(\w+)$/.exec(w.item || "") : null, kd = w.k === "kids" ? String(w.item || "").replace(/-read$/, "") : ""; if (c) { w.t = `C1 · Kapitel ${c[1]} · ${PG1[c[2]] || c[2]}`; continue; } if (KUNIT[kd]) { w.t = KUNIT[kd] + (kd === w.item ? "" : " · 2"); continue; }
     const m = /^([ABC][12])#(\d)$/.exec(w.item || ""); w.t = m ? `Probeprüfung ${m[1]} · ${m[2]}` : T[w.item] || w.item; }
   const nt = /** @type {Record<string, any[]>} */ ({}); await noteTables(DB); for (const n of await q("SELECT * FROM work_notes WHERE user_id = ?1 ORDER BY id")) (nt[n.src + "/" + n.src_id] = nt[n.src + "/" + n.src_id] || []).push(noteRow(n));
-  return { user: { id: u.id, name: u.name }, notes: nt, books, work, subs: subs.map((x) => ({ ...x, ai: x.ai ? J(x.ai) : null })), exams: ex.map((x) => ({ ...x, detail: J(x.detail) })), reading: rd, words: { bank, saved: (vc[0] || {}).n || 0, known: (vc[0] || {}).k || 0, course: Object.keys(L.words || {}).length } };
+  for (const c of cycles) for (const x of c.les) x[4] = T[x[1]] || x[1];
+  return { user: { id: u.id, name: u.name }, cycles, notes: nt, books, work, subs: subs.map((x) => ({ ...x, ai: x.ai ? J(x.ai) : null })), exams: ex.map((x) => ({ ...x, detail: J(x.detail) })), reading: rd, words: { bank, saved: (vc[0] || {}).n || 0, known: (vc[0] || {}).k || 0, course: Object.keys(L.words || {}).length } };
 }
 // one student's days: every try, saved change, homework, session, exam and message, newest first
 /** @param {D1Database} DB @param {any} u @param {string} from */
@@ -2219,12 +2225,20 @@ async function enrollUser(env, u, b) {
   const DB = env.DB; let levels = /** @type {string[]} */ (b.levels || []).filter((l) => LEVELS.includes(l)); if (!levels.length) return { ok: false, error: "اختر مستوى" };
   if (b.trainer_id && !(await DB.prepare("SELECT id FROM users WHERE id = ?1 AND role = 'trainer' AND status = 'active'").bind(int(b.trainer_id)).first())) return { ok: false, error: "الترينر الذي اخترته موقوف. اختر ترينر متاح." };
   const start = b.start ? new Date(b.start).toISOString() : now(); let end = new Date(Date.parse(start) + spanDays(b.months, b.days) * 864e5).toISOString();
-  const J = b.order ? await joinPlan(env, u, b, levels) : null; if (J) { levels = J.levels; end = J.end; }   // a paid order on top of a running plan
+  const want = levels, before = /** @type {any} */ (await DB.prepare("SELECT levels, current_level FROM enrollments WHERE user_id = ?1 ORDER BY id DESC LIMIT 1").bind(u.id).first());
+  // the same level again: the student goes on where they stopped (nothing to choose), or starts from the first day and keeps the old work (b.fresh)
+  const again = b.fresh === true && before ? await restartLevels(env, u, want, isKids(b.package), str(b.by, 40) || "admin") : [];
+  let cur = again.length || !before || !levels.includes(before.current_level) ? levels[0] : before.current_level;
+  if (cur !== levels[0]) { const nx = levels[levels.indexOf(cur) + 1]; if (nx && (await DB.prepare("SELECT id FROM certificates WHERE user_id = ?1 AND level = ?2 AND type = 'exam' LIMIT 1").bind(u.id, cur).first())) cur = nx; }
+  const J = b.order ? await joinPlan(env, u, b, levels) : null; if (J) { levels = J.levels; end = J.end; if (again.length) await DB.prepare("UPDATE enrollments SET current_level = ?2 WHERE user_id = ?1 AND status = 'active'").bind(u.id, again[0]).run(); }   // a paid order on top of a running plan
   else await DB.batch([
     DB.prepare("UPDATE enrollments SET status = 'ended' WHERE user_id = ?1 AND status = 'active'").bind(u.id),
-    DB.prepare("INSERT INTO enrollments (user_id, created, package, levels, current_level, start, end, sessions_total) VALUES (?1,?2,?3,?4,?5,?6,?7,?8)").bind(u.id, now(), str(b.package, 40), JSON.stringify(levels), levels[0], start, end, int(b.sessions, 12)),
+    DB.prepare("INSERT INTO enrollments (user_id, created, package, levels, current_level, start, end, sessions_total) VALUES (?1,?2,?3,?4,?5,?6,?7,?8)").bind(u.id, now(), str(b.package, 40), JSON.stringify(levels), cur, start, end, int(b.sessions, 12)),
   ]);
+  const oldLic = again.length ? u.lic_key : null; if (oldLic) u = { ...u, lic_key: null };   // empty books for the new start: a new licence; the answers of the first time stay with the old one
   const bs = await syncBooks(env, u, isKids(b.package) ? [] : levels, end), lic = bs.lic;   // the books are for adults
+  if (oldLic && lic && lic !== oldLic) { const gone = again.flatMap((l) => (/** @type {Record<string, number[]>} */ (BANDS))[l] || []);   // the word bank and the books of the other levels move on with the student
+    await DB.prepare(`INSERT OR IGNORE INTO book_progress (lic_key, band, data, updated) SELECT ?1, band, data, updated FROM book_progress WHERE lic_key = ?2 AND band NOT IN (${gone.join(",") || -1})`).bind(licKey(lic), licKey(oldLic)).run().catch(() => {}); await setBooksActive(env, oldLic, false).catch(() => {}); }
   const tr = "trainer_id" in b ? (b.trainer_id ? int(b.trainer_id) : null) : u.trainer_id || null;
   await DB.prepare("UPDATE users SET status = 'active', trainer_id = ?2, lic_key = ?3 WHERE id = ?1").bind(u.id, tr, lic).run();
   // local tests only (AI_MOCK and COURSE_TEST_EXEMPT, never set in production): the older test suites open any lesson, so a
@@ -2233,7 +2247,7 @@ async function enrollUser(env, u, b) {
   if (env.AI_MOCK && env.COURSE_TEST_EXEMPT && !b.course_gate) { await courseTables(env);
     for (const l of levels) if (CWEEKS[l]) await env.DB.prepare("INSERT INTO course_override (user_id, level, upto, by, at, note) VALUES (?1,?2,?3,'test',?4,'local test fixture') ON CONFLICT(user_id, level) DO NOTHING").bind(u.id, l, CWEEKS[l], now()).run(); }
   await notice(DB, u.id, "active", "enr", { t: levels.join(" + ") }, "#home");
-  return { ok: true, lic_key: lic, levels, end, books_ok: bs.ok };
+  return { ok: true, lic_key: lic, levels, end, books_ok: bs.ok, ...(b.fresh ? { again } : {}) };
 }
 // what must be in place before selling (shown at the top of the admin overview)
 async function readiness(env) {
@@ -2303,6 +2317,38 @@ const CPASS = 80, CQUIZ = ["gram", "voc", "read", "hear", "fun", "test"], CHW = 
 const coursePass = (/** @type {number} */ ok, /** @type {number} */ n) => n > 0 && ok * 100 >= CPASS * n;
 const courseScore = (/** @type {number} */ ok, /** @type {number} */ n) => (n > 0 ? Math.floor((ok * 100) / n) : 0);
 let courseReady = false;
+// a level that a student starts again from the first day (chosen by the team when the plan is renewed): since = the moment of the
+// new start. Everything from before stays: hand-ins, exams, certificates and tries in their tables, the lesson marks and the
+// ticks of the plan in data, the books under the old licence. What counts for the course is only what came after «since».
+const CYCLES_SQL = "CREATE TABLE IF NOT EXISTS course_cycles (id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER NOT NULL, level TEXT NOT NULL, since TEXT NOT NULL, by TEXT, lic_key TEXT, data TEXT NOT NULL)";
+/** SQL: from when the work of this student counts in this level ('' = always) @param {string} u @param {string} lv */
+const SINCE = (u, lv) => `COALESCE((SELECT MAX(cc.since) FROM course_cycles cc WHERE cc.user_id = ${u} AND cc.level = ${lv}), '')`;
+/** does an entry of the learning record (learn_progress) belong to this level? @param {any} F course files @param {string} lv @param {boolean} kids */
+const learnOfLevel = (F, lv, kids) => { const re = new RegExp(`(^|[-./])${lv}([-./#]|$)`, "i"), fun = new Set((((F.fun || {}).items) || []).filter((/** @type {any} */ x) => x.lv === lv).map((/** @type {any} */ x) => x.id));
+  return (/** @type {string} */ k, /** @type {string} */ id) => k === "kids" ? kids : k === "book" ? lv === "C1" : k === "plan" ? re.test(id) || (kids && /^kids/.test(id)) : ["gram", "voc", "read", "dict", "hear", "speak", "write", "fun", "test", "mock"].includes(k) && (re.test(id) || (k === "fun" && fun.has(id))); };
+const CYCLE_K = ["gram", "voc", "read", "dict", "hear", "speak", "write", "fun", "test", "mock", "kids", "book", "plan"];
+/** takes the entries of these levels out of a learning record; returns what was taken @param {Record<string, any>} d @param {((k: string, id: string) => boolean)[]} tests */
+const learnTake = (d, tests) => { const out = /** @type {Record<string, any>} */ ({}); for (const k of CYCLE_K) { const o = d[k]; if (!o || typeof o !== "object") continue; for (const id of Object.keys(o)) if (tests.some((t) => t(k, id))) { (out[k] = out[k] || {})[id] = o[id]; delete o[id]; } } return out; };
+/** «start again»: the old work of these levels is put aside, nothing is deleted. Returns the levels that really had work.
+ * @param {Env} env @param {any} u @param {string[]} levels @param {boolean} kids @param {string} by */
+async function restartLevels(env, u, levels, kids, by) {
+  const DB = env.DB; await courseTables(env); await learnTable(DB); const F = await courseFiles(env), at = now(), done = /** @type {string[]} */ ([]);
+  const lr = /** @type {any} */ (await DB.prepare("SELECT data FROM learn_progress WHERE user_id = ?1").bind(u.id).first()); let L = /** @type {Record<string, any>} */ ({}); try { L = lr ? JSON.parse(lr.data) || {} : {}; } catch {}
+  const run = /** @type {any[]} */ ([]);
+  for (const lv of levels) {
+    const [cp, ov, n] = await Promise.all([DB.prepare("SELECT k, item, best, tries, passed, last FROM course_progress WHERE user_id = ?1 AND level = ?2").bind(u.id, lv).all().then((r) => /** @type {any[]} */ (r.results || [])),
+      DB.prepare("SELECT upto, by, at, note FROM course_override WHERE user_id = ?1 AND level = ?2").bind(u.id, lv).first(),
+      DB.prepare(`SELECT (SELECT COUNT(*) FROM submissions s JOIN assignments a ON a.id = s.assignment_id WHERE s.user_id = ?1 AND a.level = ?2 AND s.created > ${SINCE("?1", "?2")}) h, (SELECT COUNT(*) FROM exams WHERE user_id = ?1 AND level = ?2 AND created > ${SINCE("?1", "?2")}) e`).bind(u.id, lv).first()]);
+    const taken = learnTake(L, [learnOfLevel(F, lv, kids)]), c = /** @type {any} */ (n || {}); if (!cp.length && !c.h && !c.e && !Object.keys(taken).length) continue;
+    done.push(lv);
+    run.push(DB.prepare("INSERT INTO course_cycles (user_id, level, since, by, lic_key, data) VALUES (?1,?2,?3,?4,?5,?6)").bind(u.id, lv, at, by, u.lic_key || null, JSON.stringify({ cp, ov: ov || null, learn: taken, hw: c.h || 0, ex: c.e || 0 })),
+      DB.prepare("DELETE FROM course_progress WHERE user_id = ?1 AND level = ?2").bind(u.id, lv), DB.prepare("DELETE FROM course_override WHERE user_id = ?1 AND level = ?2").bind(u.id, lv));
+  }
+  if (!done.length) return done;
+  L.rst = { ...(L.rst || {}), ...Object.fromEntries(done.map((l) => [l, at])) };   // a browser that still holds the old marks is told to drop them, and its old marks are not taken (/api/me/learn)
+  const txt = JSON.stringify(L); run.push(DB.prepare("INSERT INTO learn_progress (user_id, data, summary, updated) VALUES (?1,?2,?3,?4) ON CONFLICT(user_id) DO UPDATE SET data = excluded.data, summary = excluded.summary, updated = excluded.updated").bind(u.id, txt, JSON.stringify(learnSummary(L)), Date.now()));
+  await DB.batch(run); return done;   // all or nothing
+}
 /** @param {Env} env */
 async function courseTables(env) { if (!courseReady) await once("course", () => courseTables0(env)); }
 /** @param {Env} env */
@@ -2312,6 +2358,7 @@ async function courseTables0(env) {
     env.DB.prepare("CREATE TABLE IF NOT EXISTS course_tries (id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER NOT NULL, level TEXT NOT NULL, k TEXT NOT NULL, item TEXT NOT NULL, created TEXT NOT NULL, score INTEGER NOT NULL)"),
     env.DB.prepare("CREATE INDEX IF NOT EXISTS course_tries_user ON course_tries(user_id, level, k, item, created)"),
     env.DB.prepare("CREATE TABLE IF NOT EXISTS course_override (user_id INTEGER NOT NULL, level TEXT NOT NULL, upto INTEGER NOT NULL, by TEXT, at TEXT NOT NULL, note TEXT, PRIMARY KEY (user_id, level))"),
+    env.DB.prepare(CYCLES_SQL), env.DB.prepare("CREATE INDEX IF NOT EXISTS course_cycles_user ON course_cycles(user_id, level, since)"),
   ]);
   await env.DB.prepare("ALTER TABLE slots ADD COLUMN week INTEGER").run().catch(() => {});
   courseReady = true;
@@ -2403,7 +2450,7 @@ async function courseState(env, u, lv, E) {
     DB.prepare("SELECT k, item, best, tries, passed FROM course_progress WHERE user_id = ?1 AND level = ?2").bind(u.id, lv).all().then((r) => r.results || []),
     DB.prepare("SELECT upto, by, at, note FROM course_override WHERE user_id = ?1 AND level = ?2").bind(u.id, lv).first(),
     assignmentsFor(env, lv),
-    DB.prepare("SELECT s.id, s.assignment_id, s.status, s.grade, s.ai, s.created, s.feedback FROM submissions s JOIN assignments a ON a.id = s.assignment_id WHERE s.user_id = ?1 AND a.level = ?2 ORDER BY s.id").bind(u.id, lv).all().then((r) => r.results || [])]);
+    DB.prepare(`SELECT s.id, s.assignment_id, s.status, s.grade, s.ai, s.created, s.feedback FROM submissions s JOIN assignments a ON a.id = s.assignment_id WHERE s.user_id = ?1 AND a.level = ?2 AND s.created > ${SINCE("?1", "?2")} ORDER BY s.id`).bind(u.id, lv).all().then((r) => r.results || [])]);
   const P = /** @type {Record<string, any>} */ ({}); for (const r of /** @type {any[]} */ (pr)) P[r.k + "|" + r.item] = r;
   const last = /** @type {Record<number, any>} */ ({}); for (const s of /** @type {any[]} */ (subs)) last[s.assignment_id] = s;
   const upto = ov ? int(/** @type {any} */ (ov).upto) : 0;
@@ -3160,10 +3207,10 @@ async function cronTick(env) {
 
 /** @param {Env} env @param {number} uid @param {string} level */
 async function examStatus(env, uid, level) {
-  const as = (await assignmentsFor(env, level)).filter((/** @type {any} */ a) => a.required);
-  const done = (await env.DB.prepare("SELECT DISTINCT assignment_id FROM submissions WHERE user_id = ?1 AND status <> 'redo'").bind(uid).all()).results.map((x) => x.assignment_id);
+  await courseTables(env); const as = (await assignmentsFor(env, level)).filter((/** @type {any} */ a) => a.required);
+  const done = (await env.DB.prepare(`SELECT DISTINCT assignment_id FROM submissions WHERE user_id = ?1 AND status <> 'redo' AND created > ${SINCE("?1", "?2")}`).bind(uid, level).all()).results.map((x) => x.assignment_id);
   const open = as.filter((a) => !done.includes(a.id)).length;
-  const last = /** @type {any} */ (await env.DB.prepare("SELECT * FROM exams WHERE user_id = ?1 AND level = ?2 ORDER BY id DESC LIMIT 1").bind(uid, level).first());
+  const last = /** @type {any} */ (await env.DB.prepare(`SELECT * FROM exams WHERE user_id = ?1 AND level = ?2 AND created > ${SINCE("?1", "?2")} ORDER BY id DESC LIMIT 1`).bind(uid, level).first());
   const pending = !!(last && last.passed === 2), passed = !!(last && last.passed === 1);
   const wait = last && last.passed === 0 ? Math.max(0, Date.parse(last.created) + 3 * 864e5 - Date.now()) : 0;
   return { open, total: as.length, eligible: open === 0 && !wait && !pending && !passed, passed, pending, wait_ms: wait, last_score: last && !pending ? last.score : null };
@@ -3565,7 +3612,10 @@ async function studentApi(req, env, p, ctx) {
     if (!d || typeof d !== "object" || Array.isArray(d)) return json({ ok: false }, 400);
     let keep = /** @type {Record<string, any>} */ ({}); for (const k of ["read", "test", "write", "fun", "words", "days", "srs", "dict", "speak", "hear", "beruf", "goal", "gram", "voc", "mock", "hire", "kids", "bm", "book", "plan"]) if (d[k] != null) keep[k] = d[k];
     await learnTable(DB); await activityTable(DB);
-    const t = Date.now(), old = /** @type {any} */ (await DB.prepare("SELECT data FROM learn_progress WHERE user_id = ?1").bind(u.id).first()); if (old) keep = learnMerge(old.data, keep);   // another device, an old tab or a tick made in a book is never overwritten
+    const t = Date.now(), old = /** @type {any} */ (await DB.prepare("SELECT data FROM learn_progress WHERE user_id = ?1").bind(u.id).first());
+    let rst = /** @type {any} */ (null); if (old && old.data.includes('"rst"')) try { rst = JSON.parse(old.data).rst || null; } catch {}
+    if (rst) { const mine = d.rst && typeof d.rst === "object" ? d.rst : {}, stale = Object.keys(rst).filter((l) => mine[l] !== rst[l]); if (stale.length) { const F = await courseFiles(env); learnTake(keep, stale.map((l) => learnOfLevel(F, l, /^A/.test(l)))); } }   // a page opened before «start again» does not bring the old marks back
+    if (old) keep = learnMerge(old.data, keep); if (rst) keep.rst = rst;   // another device, an old tab or a tick made in a book is never overwritten
     const txt = JSON.stringify(keep); if (txt.length > 900000) return json({ ok: false, error: "too large" }, 413);
     const ch = old && u.role === "student" ? learnDiff(old.data, keep) : [];
     if (ch.length) await DB.prepare("INSERT INTO activity (user_id, at, items) VALUES (?1,?2,?3)").bind(u.id, new Date(t).toISOString(), JSON.stringify(ch)).run();
@@ -3766,6 +3816,7 @@ async function studentApi(req, env, p, ctx) {
   if (p === "/api/me/assignments") {
     const as = await assignmentsFor(env, level), start = await levelStart(DB, u.id, enr, level);
     const subs = (await DB.prepare("SELECT * FROM submissions WHERE user_id = ?1 ORDER BY id").bind(u.id).all()).results;
+    await courseTables(env); const CY = /** @type {any} */ (await DB.prepare("SELECT since, json_extract(data, '$.hw') hw, json_array_length(data, '$.cp') cp FROM course_cycles WHERE user_id = ?1 AND level = ?2 ORDER BY since DESC LIMIT 1").bind(u.id, level).first()), from = (CY && CY.since) || "";   // the level was started again: the hand-ins from before are history
     const week = Math.max(1, Math.floor((Date.now() - start) / (7 * 864e5)) + 1);
     await noteTables(DB); const NC = new Map(/** @type {any[]} */ ((await DB.prepare("SELECT src_id, COUNT(*) n FROM work_notes WHERE user_id = ?1 AND src = 'sub' GROUP BY src_id").bind(u.id).all()).results || []).map((x) => [x.src_id, x.n]));
     const ref = (x) => { try { const r = JSON.parse(x || "null"); return Array.isArray(r) ? r : null; } catch { return null; } };
@@ -3781,12 +3832,12 @@ async function studentApi(req, env, p, ctx) {
       return { ...own, ai:row.ai ? JSON.parse(row.ai) : null, notes: NC.get(String(row.id)) || 0 };
     };
     const BKS = (await DB.prepare("SELECT s.id, s.created, s.text, s.status, s.grade, s.feedback, a.title, a.ref FROM submissions s JOIN assignments a ON a.id = s.assignment_id WHERE a.src = 'book' AND s.id IN (SELECT MAX(id) FROM submissions WHERE user_id = ?1 GROUP BY assignment_id) ORDER BY s.id DESC LIMIT 60").bind(u.id).all()).results || [];
-    return json({ ok: true, books: BKS.map((/** @type {any} */ x) => ({ id: x.id, created: x.created, title: x.title, text: x.text, status: x.status, grade: x.grade, feedback: x.feedback, notes: NC.get(String(x.id)) || 0, to: bookTo(x.ref) })), receipts: env.HOMEWORK_RECEIPTS === "1", level, week, start: enr.start, pass: CPASS, course: CS ? { cur: CS.cur, gate: CS.gate } : null, items: as.map((a) => { const mine = subs.filter((x) => x.assignment_id === a.id), s = mine[mine.length - 1]; const due = new Date(start + a.due_days * 864e5).toISOString();
+    return json({ ok: true, books: BKS.map((/** @type {any} */ x) => ({ id: x.id, created: x.created, title: x.title, text: x.text, status: x.status, grade: x.grade, feedback: x.feedback, notes: NC.get(String(x.id)) || 0, to: bookTo(x.ref) })), receipts: env.HOMEWORK_RECEIPTS === "1", level, week, start: enr.start, pass: CPASS, course: CS ? { cur: CS.cur, gate: CS.gate } : null, before: CY ? { since: CY.since, hw: CY.hw || 0, les: CY.cp || 0 } : null, items: as.map((a) => { const every = subs.filter((x) => x.assignment_id === a.id), mine = every.filter((x) => String(x.created) > from), s = mine[mine.length - 1]; const due = new Date(start + a.due_days * 864e5).toISOString();
       const status = s ? (s.status === "redo" && Date.parse(due) < Date.now() ? "redo" : s.status) : solved(a) ? "done" : Date.parse(due) < Date.now() ? "late" : "open";
       return { id: a.id, title: a.title, task: a.task, kind: a.kind, week: a.week, skill: a.skill || (a.kind === "audio" ? "sprechen" : "schreiben"), required: a.required, ref: ref(a.ref), due, status, lock: lockOf(a.id), mark: markOf(a.id),
         model: s && s.status !== "redo" ? a.model || null : null, has_model: !!a.model,
         submission: studentSubmission(s),
-        history: mine.slice(0, -1).reverse().map((x) => ({ id: x.id, created: x.created, status: x.status, grade: x.grade, feedback: x.feedback, late: x.late, text: (x.text || "").slice(0, 600), audio: !!x.audio_key, notes: NC.get(String(x.id)) || 0 })) }; }) });
+        history: every.filter((/** @type {any} */ x) => x !== s).reverse().map((x) => ({ id: x.id, created: x.created, status: x.status, grade: x.grade, feedback: x.feedback, late: x.late, text: (x.text || "").slice(0, 600), audio: !!x.audio_key, notes: NC.get(String(x.id)) || 0 })) }; }) });
   }
   if (p === "/api/me/submit" && Mth === "POST") {
     await hwTables(env);
@@ -4238,7 +4289,7 @@ async function staffApi(req, env, p, staff) {
       const lv = en && CWEEKS[en.current_level] ? en.current_level : (E.levels || []).find((/** @type {string} */ l) => CWEEKS[l]) || null;
       const C = lv && !isKids(en && en.package) ? await courseState(env, su, lv, { ...E, all: false }).catch(() => null) : null, ev = await studentEvents(DB, su, from);
       let kids = null; if (isKids(en && en.package)) { const r = /** @type {any} */ (await DB.prepare("SELECT data FROM learn_progress WHERE user_id = ?1").bind(uid).first()); try { kids = (JSON.parse(r.data) || {}).kids || {}; } catch { kids = {}; } }
-      const done = new Set((/** @type {any[]} */ ((await DB.prepare("SELECT DISTINCT assignment_id a FROM submissions WHERE user_id = ?1").bind(uid).all()).results || [])).map((x) => x.a));
+      const done = new Set((/** @type {any[]} */ ((await DB.prepare(`SELECT DISTINCT s.assignment_id a FROM submissions s JOIN assignments a ON a.id = s.assignment_id WHERE s.user_id = ?1 AND s.created > ${SINCE("s.user_id", "a.level")}`).bind(uid).all()).results || [])).map((x) => x.a));
       const lvStart = lv && en ? await levelStart(DB, uid, en, lv) : 0;
       const hw = lv && en && !isKids(en.package) ? (await assignmentsFor(env, lv)).filter((/** @type {any} */ a) => a.required && !done.has(a.id) && lvStart + a.due_days * 864e5 < Date.now()).map((/** @type {any} */ a) => a.title) : [];
       return json({ ok: true, user: { id: uid, name: su.name, phone: su.phone, last_seen: su.last_seen, note: su.note }, pkg: en ? en.package : null, start: en ? en.start : null, end: en ? en.end : null, sessions_total: en ? en.sessions_total : 0, sessions_used: en ? int(/** @type {any} */ (await DB.prepare("SELECT (SELECT COUNT(*) FROM bookings b JOIN slots l ON l.id = b.slot_id WHERE b.user_id = ?1 AND l.kind = 'session' AND b.status = 'booked' AND l.starts_at >= ?2 AND l.starts_at < ?3) + (SELECT COUNT(*) FROM session_log WHERE user_id = ?1 AND slot_id IS NULL AND at >= ?2) n").bind(uid, en.start, now()).first()).n) : 0, vols: dailyVols(en), ...(await (async () => { const X = (await dayData(env, [{ id: uid, lic_key: su.lic_key, package: en ? en.package : "" }])).get(uid), R = en ? await dayOf(env, en, X, "ar").catch(() => null) : null; return { sum: doneSum(X, R), plan: R ? { n: R.pos || R.N, N: R.N, lv: R.lv, all: R.all, due: R.due, total: R.total, end: !R.pos } : null }; })()), level: lv, course: C, kids, hw, days, from, day0: day0.toISOString(), events: ev.slice(0, 1200) }, 200, { "Cache-Control": "no-store" });
@@ -4496,9 +4547,9 @@ async function staffApi(req, env, p, staff) {
         if (!Array.isArray(b.levels) || b.levels.some((/** @type {string} */ l) => !LEVELS.includes(l))) return json({ok:false,error:"راجع المستويات"},400);
         let tf = null;
         if (b.catalog) { tf = await trainerFor(env, u, b.package, b.trainer_id); if (tf.plan && tf.id) b.trainer_id = tf.id; }
-        const r = /** @type {Record<string, any>} */ (await enrollUser(env, u, b));
+        const r = /** @type {Record<string, any>} */ (await enrollUser(env, u, { ...b, order: undefined, by: staff.role === "admin" ? "admin" : "trainer:" + staff.uid }));
         if (r.ok && tf && tf.plan) r.trainer = tf.id ? { id: tf.id, auto: tf.auto, name: ((await DB.prepare("SELECT name FROM users WHERE id = ?1").bind(tf.id).first()) || {}).name || "" } : null;
-        if (r.ok) await audit(env, staff, "student_enroll", u.id, {package:b.package,levels:r.levels,end:r.end}).catch(()=>{});
+        if (r.ok) await audit(env, staff, "student_enroll", u.id, {package:b.package,levels:r.levels,end:r.end,...((r.again || []).length ? { fresh: r.again } : {})}).catch(()=>{});
         return json(r, r.ok ? 200 : 400);
       }
       if (b.action === "resync_books") {
@@ -4547,7 +4598,7 @@ async function staffApi(req, env, p, staff) {
         const del = ["enrollments", "submissions", "messages", "points", "learn_progress", "bookings", "downloads", "exams", "shop_orders", "pdf_grants", "leads"].map((t) => DB.prepare(`DELETE FROM ${t} WHERE user_id = ?1`).bind(u.id));
         if (u.lic_key) del.push(DB.prepare("DELETE FROM book_progress WHERE lic_key = ?1").bind(u.lic_key));
         // the course and reading data (their tables exist only once the module was used: a missing table would fail the whole batch)
-        const opt = ["course_progress", "course_tries", "course_override", "reading_progress", "user_vocab", "xp_events", "reports", "activity", "student_work", "work_notes", "notices"];
+        const opt = ["course_progress", "course_tries", "course_override", "course_cycles", "reading_progress", "user_vocab", "xp_events", "reports", "activity", "student_work", "work_notes", "notices"];
         const have = new Set(((await DB.prepare(`SELECT name FROM sqlite_master WHERE type = 'table' AND name IN (${opt.map((t) => `'${t}'`).join(",")})`).all()).results || []).map((/** @type {any} */ r) => r.name));
         for (const t of opt) if (have.has(t)) del.push(DB.prepare(`DELETE FROM ${t} WHERE user_id = ?1`).bind(u.id));
         await familyTables(DB); for (const c of ["family_accounts WHERE user_id", "family_codes WHERE user_id", "family_links WHERE parent_id", "family_links WHERE child_id"]) del.push(DB.prepare(`DELETE FROM ${c} = ?1`).bind(u.id));
@@ -4636,11 +4687,11 @@ async function staffApi(req, env, p, staff) {
       await hwTables(env);
       const r = (await DB.prepare(`SELECT s.*, a.title, a.task, a.level, a.model, a.week, a.skill, a.ref, u.name, u.phone, (SELECT COUNT(*) FROM submissions p WHERE p.user_id = s.user_id AND p.assignment_id = s.assignment_id AND p.id < s.id) tries FROM submissions s JOIN assignments a ON a.id = s.assignment_id JOIN users u ON u.id = s.user_id WHERE s.status = 'submitted' AND ${LATEST}${mineOnly} ORDER BY COALESCE(u.trainer_id = ${int(staff.uid)}, 0) DESC, s.id LIMIT 200`).all()).results, wait = /** @type {any} */ (await DB.prepare(`SELECT COUNT(*) n, MIN(s.created) old FROM submissions s JOIN assignments a ON a.id = s.assignment_id JOIN users u ON u.id = s.user_id WHERE s.status = 'submitted' AND ${LATEST}${mineOnly}`).first());
       const nb = /** @type {Record<string, any[]>} */ ({}); for (const n of /** @type {any[]} */ ((await DB.prepare("SELECT n.* FROM work_notes n JOIN submissions s ON s.id = CAST(n.src_id AS INTEGER) WHERE n.src = 'sub' AND s.status = 'submitted' ORDER BY n.id LIMIT 1000").all()).results || [])) (nb[n.src_id] = nb[n.src_id] || []).push(noteRow(n));
-      const late = (await DB.prepare(`SELECT u.id, u.name, u.phone, e.current_level, e.start, e.levels, (SELECT MIN(created) FROM course_tries c WHERE c.user_id = u.id AND c.level = e.current_level) lv_from FROM users u JOIN enrollments e ON e.user_id = u.id AND e.status = 'active' AND e.end > strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE u.status = 'active'${mineOnly}`).all()).results;
+      const late = (await DB.prepare(`SELECT u.id, u.name, u.phone, e.current_level, e.start, e.levels, (SELECT MIN(created) FROM course_tries c WHERE c.user_id = u.id AND c.level = e.current_level AND c.created > ${SINCE("u.id", "e.current_level")}) lv_from FROM users u JOIN enrollments e ON e.user_id = u.id AND e.status = 'active' AND e.end > strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE u.status = 'active'${mineOnly}`).all()).results;
       const overdue = [];
       // one query for every hand-in of these students and each level's homework loaded once (it was 2 queries per student)
       const doneBy = new Map(), perLevel = new Map();
-      for (const x of (await DB.prepare(`SELECT DISTINCT s.user_id u, s.assignment_id a FROM submissions s JOIN users u ON u.id = s.user_id JOIN enrollments e ON e.user_id = u.id AND e.status = 'active' WHERE u.status = 'active'${mineOnly}`).all()).results || []) { if (!doneBy.has(x.u)) doneBy.set(x.u, new Set()); doneBy.get(x.u).add(x.a); }
+      for (const x of (await DB.prepare(`SELECT DISTINCT s.user_id u, s.assignment_id a FROM submissions s JOIN assignments sa ON sa.id = s.assignment_id JOIN users u ON u.id = s.user_id JOIN enrollments e ON e.user_id = u.id AND e.status = 'active' WHERE u.status = 'active' AND s.created > ${SINCE("s.user_id", "sa.level")}${mineOnly}`).all()).results || []) { if (!doneBy.has(x.u)) doneBy.set(x.u, new Set()); doneBy.get(x.u).add(x.a); }
       for (const st of late) {
         if (!perLevel.has(st.current_level)) perLevel.set(st.current_level, await assignmentsFor(env, st.current_level));
         const as = perLevel.get(st.current_level), done = doneBy.get(st.id) || new Set(), from = levelFrom(st, st.current_level, st.lv_from);   // the same start as on the student's own page
@@ -5035,7 +5086,7 @@ async function adminShop(req, env, p, staff) {
   }
   if (p === "/api/admin/shop/orders" && Mth === "GET") {
     const st = q.get("status") || "", id = str(q.get("id"), 20);
-    const rows = (await DB.prepare(`SELECT o.*, u.name uname, u.phone uphone, u.email uemail FROM shop_orders o LEFT JOIN users u ON u.id = o.user_id
+    const rows = (await DB.prepare(`SELECT o.*, u.name uname, u.phone uphone, u.email uemail, (SELECT e.levels FROM enrollments e WHERE e.user_id = o.user_id AND e.created < o.created ORDER BY e.id DESC LIMIT 1) had FROM shop_orders o LEFT JOIN users u ON u.id = o.user_id
       WHERE (?1 = '' OR o.status = ?1) AND (?2 = '' OR o.id = ?2) ORDER BY CASE o.status WHEN 'review' THEN 0 WHEN 'awaiting_payment' THEN 1 ELSE 2 END, o.created DESC LIMIT 300`).bind(st, id).all()).results;
     const sum = (await DB.prepare("SELECT status, COUNT(*) n, SUM(CASE WHEN currency IS NULL OR currency = 'EGP' THEN total ELSE 0 END) t, ROUND(SUM(CASE WHEN currency = 'USD' THEN total ELSE 0 END),2) usd FROM shop_orders GROUP BY status").all()).results;
     const other = (await DB.prepare("SELECT currency, ROUND(SUM(total),2) t FROM shop_orders WHERE status = 'approved' AND currency NOT IN ('EGP','USD') GROUP BY currency").all()).results;
@@ -5067,7 +5118,7 @@ async function adminShop(req, env, p, staff) {
       // the same order can never enrol twice: the status flips first, only if it is still open
       const lock = await DB.prepare("UPDATE shop_orders SET status = 'approved', decided_at = ?2, decided_by = ?3, admin_note = ?4 WHERE id = ?1 AND status IN ('review','awaiting_payment','rejected','info')").bind(o.id, now(), by, str(b.note, 500)).run();
       if (!lock.meta || !lock.meta.changes) return json({ ok: true, already: true });
-      const r = await enrollUser(env, su, { levels, package: pit.id, months: int(b.months, pit.months || 3), sessions: int(b.sessions, pit.sessions || 0), order: o.id, ...(trainerId ? { trainer_id: trainerId } : {}) }).catch(() => ({ ok: false, error: "لم يكتمل التفعيل بسبب خطأ مؤقت، والطلب ما زال مفتوحًا. اضغط «تفعيل» مرة أخرى." }));
+      const r = await enrollUser(env, su, { levels, package: pit.id, months: int(b.months, pit.months || 3), sessions: int(b.sessions, pit.sessions || 0), order: o.id, fresh: b.fresh === true, by, ...(trainerId ? { trainer_id: trainerId } : {}) }).catch(() => ({ ok: false, error: "لم يكتمل التفعيل بسبب خطأ مؤقت، والطلب ما زال مفتوحًا. اضغط «تفعيل» مرة أخرى." }));
       if (!r.ok) { await DB.prepare("UPDATE shop_orders SET status = ?2 WHERE id = ?1").bind(o.id, o.status).run(); return json(r, 400); }
       await DB.prepare("INSERT INTO messages (user_id, created, sender, body) VALUES (?1,?2,'trainer',?3)").bind(o.user_id, now(), `✅ اشتراكك (${pit.title}) فُعّل – المستويات المفتوحة: ${r.levels.join(" + ")} حتى ${r.end.slice(0, 10)}. ادخل من ${SITE}/app/`).run();
       const trainer = pkE.trainer ? await DB.prepare("SELECT t.id, t.name FROM users u JOIN users t ON t.id = u.trainer_id WHERE u.id = ?1").bind(su.id).first() : null;
