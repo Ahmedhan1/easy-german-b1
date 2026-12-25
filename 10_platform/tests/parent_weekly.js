@@ -23,6 +23,7 @@ const call = async (p, b, c, m) => { const r = await fetch(L + p, { method: m ||
   ok('trainer note saved', (await call('/api/admin/students', { id: uid, action: 'parent_note', note: 'Salma is doing great with colours.' }, ac)).j.ok);
   const rep = (await call('/api/parent', { mail: +m[1], token: m[2] })).j; ok('report opens from the e-mail link', rep.ok && rep.week && rep.week.next === 'k1-hallo' && /colours/.test(rep.note), JSON.stringify(rep).slice(0, 300));
   ok('report holds no private data', !JSON.stringify(rep).includes(email) && !JSON.stringify(rep).includes(mail));
+  F.sql("UPDATE mail_log SET created = '2026-01-01T00:00:00Z' WHERE created >= date('now')");   // the daily limit of 60 weekly mails is not what is tested here
   const run = async () => (await call('/api/admin/students', { action: 'parent_weekly' }, ac)).j;
   const w = await run(); ok('weekly mail sent', w.ok && /weekly report|week of German/i.test(last()) && /colours/.test(last()) && /Next unit: Hallo/.test(last()), JSON.stringify(w) + last().slice(0, 300));
   const c = cnt(); await run(); ok('never twice in one week', cnt() === c);

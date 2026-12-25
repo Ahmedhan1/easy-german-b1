@@ -12,6 +12,39 @@ const spanDays = (/** @type {any} */ m, /** @type {any} */ days = 0) => { if (in
 const b64u = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 /** a set-up step that several parts of one request ask for at the same time runs once (a failed one is tried again) @type {Map<string, Promise<any>>} */ const ONCE = new Map();
 const once = (/** @type {string} */ k, /** @type {() => Promise<any>} */ f) => { let p = ONCE.get(k); if (!p) { p = f(); ONCE.set(k, p); p.finally(() => ONCE.delete(k)).catch(() => {}); } return p; };
+// The tables that the site makes by itself: what was made is remembered in service_state («tables», name → fingerprint of its own
+// code), so that a freshly started Worker asks once instead of sending about 25 CREATE / ALTER statements before the first answer.
+// A changed function has another fingerprint and runs again; a missing table clears the note (oops).
+let tablesSeen = /** @type {Promise<Record<string, string>>|null} */ (null);
+const fprint = (/** @type {string} */ t) => { let h = 2166136261; for (let i = 0; i < t.length; i++) h = Math.imul(h ^ t.charCodeAt(i), 16777619); return (h >>> 0).toString(36) + t.length.toString(36); };
+/** @param {any} DB @param {string} k @param {(x: any) => Promise<any>} fn @param {any} arg @param {string} [more] texts used by fn that are written elsewhere */
+const setUp = (DB, k, fn, arg, more = "") => once(k, async () => {
+  if (!tablesSeen) tablesSeen = DB.prepare("SELECT v FROM service_state WHERE k = 'tables'").first().then((/** @type {any} */ r) => (r && JSON.parse(r.v)) || {}).catch(() => ({}));
+  const T = await /** @type {Promise<Record<string, string>>} */ (tablesSeen), h = fprint(String(fn) + more); if (T[k] === h) return;
+  if ((await fn(arg)) === false) return; T[k] = h;
+  await DB.prepare("INSERT INTO service_state (k, v, at) VALUES ('tables', json_object(?1, ?2), ?3) ON CONFLICT(k) DO UPDATE SET v = json_set(service_state.v, '$.' || ?1, ?2), at = excluded.at").bind(k, h, new Date().toISOString()).run().catch(() => {});
+});
+/** Several parts of one page ask for the same rows (the student, the subscription, the settings …): within one request the same
+ * SELECT is sent once, everybody gets an own copy. A write forgets what was read from that table. @param {any} env @returns {any} */
+const SETS = "SELECT key, value FROM settings", SET1 = /^SELECT value FROM settings WHERE key = '(\w+)'$/;
+const oneRead = (env) => {
+  const C = /** @type {Map<string, Promise<any>>} */ (new Map()), raw = new WeakMap(), SQLS = new WeakMap(), db = env.DB;
+  // a write forgets the reads that name the same table; a statement that is not understood forgets everything
+  const drop = (/** @type {string[]} */ T) => { if (T.includes("")) return C.clear(); for (const k of [...C.keys()]) if (T.some((t) => new RegExp("\\b" + t + "\\b", "i").test(k))) C.delete(k); }, tableOf = (/** @type {string} */ q) => (/^\s*(?:INSERT(?:\s+OR\s+\w+)?\s+INTO|UPDATE|DELETE\s+FROM|CREATE\s+(?:TABLE|(?:UNIQUE\s+)?INDEX)\s+IF\s+NOT\s+EXISTS)\s+"?(\w+)/i.exec(q) || ["", ""])[1];
+  const write = async (/** @type {() => Promise<any>} */ f, /** @type {string[]} */ T) => { drop(T); try { return await f(); } finally { drop(T); } };
+  /** @param {any} st @param {string} q @param {string} key @returns {any} */
+  const wrap = (st, q, key) => { const sel = /^\s*SELECT\b/i.test(q);
+    const all = async () => { const m = SET1.exec(key), s = m && C.get(SETS); if (m && s) return { success: true, meta: {}, results: ((await s).results || []).filter((/** @type {any} */ x) => x.key === m[1]).map((/** @type {any} */ x) => ({ value: x.value })) };   // one setting, when all of them are read anyway
+      let p = C.get(key); if (!p) { p = st.all(); C.set(key, p); p.catch(() => { if (C.get(key) === p) C.delete(key); }); } return structuredClone(await p); };
+    const w = { bind: (/** @type {any[]} */ ...a) => wrap(st.bind(...a), q, q + "\u0000" + JSON.stringify(a)),
+      all: () => (sel ? all() : write(() => st.all(), [tableOf(q)])), run: () => (sel ? all() : write(() => st.run(), [tableOf(q)])), raw: (/** @type {any} */ o) => (sel ? st.raw(o) : write(() => st.raw(o), [tableOf(q)])),
+      first: async (/** @type {string|undefined} */ c) => { if (!sel) return write(() => (c === undefined ? st.first() : st.first(c)), [tableOf(q)]); const r = ((await all()).results || [])[0]; return r === undefined ? null : c === undefined ? r : r[c] === undefined ? null : r[c]; } };
+    raw.set(w, st); SQLS.set(w, q); return w; };
+  const DB = { prepare: (/** @type {string} */ q) => wrap(db.prepare(q), q, q), batch: (/** @type {any[]} */ l) => write(() => db.batch(l.map((x) => raw.get(x) || x)), l.map((x) => { const q = SQLS.get(x) || ""; return /^\s*SELECT\b/i.test(q) ? "-" : tableOf(q); })), exec: (/** @type {string} */ q) => write(() => db.exec(q), [""]) };
+  return Object.assign(Object.create(env), { DB });
+};
+/** an object whose values may be promises: all of them asked at the same time @param {Record<string, any>} o @returns {Promise<any>} */
+const together = async (o) => Object.fromEntries(await Promise.all(Object.entries(o).map(async ([k, v]) => [k, await v])));
 const cookies = (req) => Object.fromEntries((req.headers.get("Cookie") || "").split(";").map((c) => c.trim().split("=")).filter((p) => p[0]).map(([k, ...v]) => { const x = v.join("="); try { return [k, decodeURIComponent(x)]; } catch { return [k, x]; } }));   // a broken cookie of another tool never signs the student out
 const LANGS = ["ar", "en", "de"];
 const lang = (v) => (LANGS.includes(v) ? v : "ar");
@@ -292,8 +325,9 @@ async function limited(env, key, max, windowSec) {
 // one row per browser test run (sid is random, kept in the visitor's localStorage); created on first use
 let runsReady = false;
 /** @param {D1Database} DB */
-async function runsTable(DB) {
-  if (runsReady) return;
+async function runsTable(DB) { if (!runsReady) { await setUp(DB, "runs", runsTable0, DB); runsReady = true; } }
+/** @param {D1Database} DB */
+async function runsTable0(DB) {
   await DB.prepare("CREATE TABLE IF NOT EXISTS placement_runs (id INTEGER PRIMARY KEY AUTOINCREMENT, at TEXT NOT NULL, sid TEXT NOT NULL UNIQUE, level TEXT, label TEXT, scores TEXT, goal TEXT, lang TEXT, country TEXT, mobile INTEGER NOT NULL DEFAULT 0, minutes INTEGER, user_id INTEGER, lead_id INTEGER)").run();
   await DB.prepare("CREATE INDEX IF NOT EXISTS placement_runs_at ON placement_runs(at)").run();
   runsReady = true;
@@ -315,7 +349,7 @@ async function turnstileOk(env, token, ip) {
 // learning-area progress (reading, tests, writing, videos, words, streak) per student; created on first use
 let learnReady = false;
 /** @param {D1Database} DB */
-async function learnTable(DB) { if (!learnReady) await once("learn", () => learnTable0(DB)); }
+async function learnTable(DB) { if (!learnReady) { await setUp(DB, "learn", learnTable0, DB); learnReady = true; } }
 /** @param {D1Database} DB */
 async function learnTable0(DB) {
   await DB.prepare("CREATE TABLE IF NOT EXISTS learn_progress (user_id INTEGER PRIMARY KEY, data TEXT NOT NULL, summary TEXT, updated INTEGER NOT NULL)").run();
@@ -325,21 +359,22 @@ async function learnTable0(DB) {
 const LOAD_IX = ["cert_user ON certificates(user_id)", "users_role ON users(role, status)", "msg_unseen ON messages(user_id) WHERE sender = 'student' AND seen = 0", "tries_time ON course_tries(user_id, created)", "sub_time ON submissions(user_id, created)"];
 /** The place of a student in the month's points. The totals of all students are added up at most every 10 minutes and kept in
  * one row: adding them up on every page view read the whole month for everybody (30,000 rows with 1000 students).
- * @param {D1Database} DB @param {number} uid */
-async function monthRank(DB, uid) {
+ * @param {D1Database} DB @param {number} uid @param {Promise<any[]>} [days] the points of each day, when they are read anyway */
+async function monthRank(DB, uid, days) {
   const month = new Date().toISOString().slice(0, 7), T = Date.now(), r = /** @type {any} */ (await DB.prepare("SELECT v, at FROM service_state WHERE k = 'rank'").first().catch(() => null));
   let v = /** @type {any} */ (null); try { v = JSON.parse(r.v); } catch {}
   if (!v || v.m !== month || T - Date.parse(r.at) > 6e5) {
     v = { m: month, s: (/** @type {any[]} */ ((await DB.prepare("SELECT user_id u, SUM(pts) s FROM points WHERE created >= ?1 GROUP BY user_id").bind(month).all()).results || [])).map((x) => [x.u, x.s]) };
     await DB.prepare("INSERT INTO service_state (k, v, at) VALUES ('rank', ?1, ?2) ON CONFLICT(k) DO UPDATE SET v = excluded.v, at = excluded.at").bind(JSON.stringify(v), now()).run().catch(() => {});
   }
-  const me = int((/** @type {any} */ (await DB.prepare("SELECT COALESCE(SUM(pts),0) n FROM points WHERE user_id = ?1 AND created >= ?2").bind(uid, month).first())).n);
+  const me = days ? (await days).reduce((n, x) => n + (x.d >= month ? int(x.n) : 0), 0) : int((/** @type {any} */ (await DB.prepare("SELECT COALESCE(SUM(pts),0) n FROM points WHERE user_id = ?1 AND created >= ?2").bind(uid, month).first())).n);
   return 1 + v.s.filter((/** @type {any[]} */ x) => x[0] !== uid && x[1] > me).length;
 }
 let adminReady = false;
 /** @param {D1Database} DB */
-async function adminTables(DB) {
-  if (adminReady) return;
+async function adminTables(DB) { if (!adminReady) { await setUp(DB, "admin", adminTables0, DB, LOAD_IX.join()); adminReady = true; } }
+/** @param {D1Database} DB */
+async function adminTables0(DB) {
   await DB.prepare("CREATE TABLE IF NOT EXISTS audit (id INTEGER PRIMARY KEY AUTOINCREMENT, created TEXT NOT NULL, actor TEXT, action TEXT NOT NULL, target TEXT, detail TEXT)").run();
   try { await DB.prepare("ALTER TABLE users ADD COLUMN is_test INTEGER DEFAULT 0").run(); } catch {}
   // lookup indexes (migrations/0012_lookup_indexes.sql, QA-DB-01): created here too, so production gets them with the first
@@ -387,9 +422,9 @@ function learnSummary(d) {
 }
 async function body(req, max = 200000) { const t = await req.text(); if (t.length > max) throw new Error("too large"); const j = JSON.parse(t || "{}"); return j && typeof j === "object" ? j : {}; }
 const M = {
-  ar: { busy: "الأسئلة السريعة مغلقة اليوم بسبب الضغط. أرسل سؤالك للترينر من «الترينر» في لوحتك وسيرد عليك.", many: "محاولات كثيرة، جرّب بعد قليل.", ts: "تحقق الأمان فشل، حدّث الصفحة وجرّب مرة أخرى.", contact: "اكتب الاسم ورقم هاتف صحيح.", q: "اكتب سؤالك ورقم هاتف صحيح.", taken: "هذا الموعد حُجز، اختر موعد آخر.", trialUsed: "هذا الرقم خذ الفصل المجاني من قبل.", trial: "يجب أن تأخذ اختبار المستوى الأول حتى تفتح الفصل المجاني.", ai: "التصحيح الفوري غير متاح الآن، جرّب بعد قليل، والترينر سيراجع معك.", reg: "اكتب الاسم، ورقم هاتف صحيح، وكلمة مرور 8 حروف على الأقل.", exists: "الرقم أو هذا البريد الإلكتروني عليه حساب من قبل. سجّل دخول.", badlogin: "البيانات خطأ. جرّب مرة أخرى.", empty: "اكتب أو سجّل شيء الأول.", late_cancel: "لا يمكن تلغي قبل الموعد بأقل من 12 ساعة.", no_sessions: "استخدمت كل الحصص التي في باقتك.", dl_limit: "وصلت للحد الأقصى لتحميل هذا الملف." },
-  en: { busy: "Quick questions are paused for today because of high demand. Send your question to your trainer from “Trainer” in your dashboard.", many: "Too many attempts, please try again later.", ts: "Security check failed – reload and try again.", contact: "Please enter your name and a valid mobile number.", q: "Please enter your question and a valid mobile number.", taken: "That slot was just booked – pick another one.", trialUsed: "This number already used the free chapter.", trial: "Take the placement test first to unlock the free chapter.", ai: "Instant feedback isn't available right now – try again shortly; your trainer will review it.", reg: "Enter your name, a valid mobile number and a password of at least 8 characters.", exists: "This number or email already has an account – please log in.", badlogin: "Wrong login details – try again.", empty: "Write or record something first.", late_cancel: "You can't cancel less than 12 hours before the session.", no_sessions: "You have used all sessions in your package.", dl_limit: "Download limit reached for this file." },
-  de: { busy: "Schnelle Fragen sind heute wegen hoher Nachfrage pausiert. Schick deine Frage über „Trainer“ in deinem Bereich an deinen Trainer.", many: "Zu viele Versuche – bitte später erneut.", ts: "Sicherheitsprüfung fehlgeschlagen – Seite neu laden.", contact: "Bitte Name und gültige Handynummer eingeben.", q: "Bitte Frage und gültige Handynummer eingeben.", taken: "Der Termin ist schon vergeben – bitte einen anderen wählen.", trialUsed: "Diese Nummer hat das Gratis-Kapitel schon genutzt.", trial: "Mach zuerst den Einstufungstest, um das Gratis-Kapitel freizuschalten.", ai: "Die Sofortkorrektur ist gerade nicht verfügbar – bitte gleich nochmal; dein Trainer prüft nach.", reg: "Bitte Name, gültige Handynummer und ein Passwort mit mindestens 8 Zeichen eingeben.", exists: "Für diese Nummer oder E-Mail gibt es schon ein Konto – bitte einloggen.", badlogin: "Falsche Zugangsdaten – bitte erneut.", empty: "Bitte zuerst etwas schreiben oder aufnehmen.", late_cancel: "Absagen ist nur bis 12 Stunden vorher möglich.", no_sessions: "Alle Sitzungen deines Pakets sind verbraucht.", dl_limit: "Download-Limit für diese Datei erreicht." },
+  ar: { busy: "الأسئلة السريعة مغلقة اليوم بسبب الضغط. أرسل سؤالك للترينر من «الترينر» في لوحتك وسيرد عليك.", many: "محاولات كثيرة، جرّب بعد قليل.", retry: "لم يُحفظ بعد. سنحاول مرة أخرى تلقائيًا.", ts: "تحقق الأمان فشل، حدّث الصفحة وجرّب مرة أخرى.", contact: "اكتب الاسم ورقم هاتف صحيح.", q: "اكتب سؤالك ورقم هاتف صحيح.", taken: "هذا الموعد حُجز، اختر موعد آخر.", trialUsed: "هذا الرقم خذ الفصل المجاني من قبل.", trial: "يجب أن تأخذ اختبار المستوى الأول حتى تفتح الفصل المجاني.", ai: "التصحيح الفوري غير متاح الآن، جرّب بعد قليل، والترينر سيراجع معك.", reg: "اكتب الاسم، ورقم هاتف صحيح، وكلمة مرور 8 حروف على الأقل.", exists: "الرقم أو هذا البريد الإلكتروني عليه حساب من قبل. سجّل دخول.", badlogin: "البيانات خطأ. جرّب مرة أخرى.", empty: "اكتب أو سجّل شيء الأول.", late_cancel: "لا يمكن تلغي قبل الموعد بأقل من 12 ساعة.", no_sessions: "استخدمت كل الحصص التي في باقتك.", dl_limit: "وصلت للحد الأقصى لتحميل هذا الملف." },
+  en: { busy: "Quick questions are paused for today because of high demand. Send your question to your trainer from “Trainer” in your dashboard.", many: "Too many attempts, please try again later.", retry: "Not saved yet. We will try again automatically.", ts: "Security check failed – reload and try again.", contact: "Please enter your name and a valid mobile number.", q: "Please enter your question and a valid mobile number.", taken: "That slot was just booked – pick another one.", trialUsed: "This number already used the free chapter.", trial: "Take the placement test first to unlock the free chapter.", ai: "Instant feedback isn't available right now – try again shortly; your trainer will review it.", reg: "Enter your name, a valid mobile number and a password of at least 8 characters.", exists: "This number or email already has an account – please log in.", badlogin: "Wrong login details – try again.", empty: "Write or record something first.", late_cancel: "You can't cancel less than 12 hours before the session.", no_sessions: "You have used all sessions in your package.", dl_limit: "Download limit reached for this file." },
+  de: { busy: "Schnelle Fragen sind heute wegen hoher Nachfrage pausiert. Schick deine Frage über „Trainer“ in deinem Bereich an deinen Trainer.", many: "Zu viele Versuche – bitte später erneut.", retry: "Noch nicht gespeichert. Wir versuchen es automatisch noch einmal.", ts: "Sicherheitsprüfung fehlgeschlagen – Seite neu laden.", contact: "Bitte Name und gültige Handynummer eingeben.", q: "Bitte Frage und gültige Handynummer eingeben.", taken: "Der Termin ist schon vergeben – bitte einen anderen wählen.", trialUsed: "Diese Nummer hat das Gratis-Kapitel schon genutzt.", trial: "Mach zuerst den Einstufungstest, um das Gratis-Kapitel freizuschalten.", ai: "Die Sofortkorrektur ist gerade nicht verfügbar – bitte gleich nochmal; dein Trainer prüft nach.", reg: "Bitte Name, gültige Handynummer und ein Passwort mit mindestens 8 Zeichen eingeben.", exists: "Für diese Nummer oder E-Mail gibt es schon ein Konto – bitte einloggen.", badlogin: "Falsche Zugangsdaten – bitte erneut.", empty: "Bitte zuerst etwas schreiben oder aufnehmen.", late_cancel: "Absagen ist nur bis 12 Stunden vorher möglich.", no_sessions: "Alle Sitzungen deines Pakets sind verbraucht.", dl_limit: "Download-Limit für diese Datei erreicht." },
 };
 const Mfor = (req, b) => M[lang((b && b.lang) || new URL(req.url).searchParams.get("lang") || (req.headers.get("Accept-Language") || "").slice(0, 2))];
 const msg = (req, k) => M[lang(new URL(req.url).searchParams.get("lang") || (req.headers.get("Accept-Language") || "").slice(0, 2))][k];
@@ -929,15 +964,17 @@ async function api(req, env, ctx, p) {
   // the dashboard asks /api/me?pre=1: the answers its first screen needs come along («pre»: path → answer), one Worker
   // request instead of six. Each part runs through its normal handler with this request's cookie.
   if (p === "/api/me" && req.method === "GET" && new URL(req.url).searchParams.get("pre") === "1") {
+    env = oneRead(env); getSettings(env).catch(() => null);   // read once for everybody below
+    const get = async (/** @type {string} */ path) => { try { const u = new URL(path, req.url), x = await studentApi(new Request(u, { headers: req.headers }), env, u.pathname, ctx); return x && x.status === 200 ? [path, await x.json()] : null; } catch { return null; } };
+    const ql = new URL(req.url).searchParams.get("l"), first = ql ? ["/api/me/learn", "/api/me/continue", "/api/me/assignments", "/api/me/day?l=" + lang(ql)].map((x) => /** @type {[string, Promise<any>]} */ ([x, get(x)])) : [];   // asked at the same time as the account itself
     const r = await studentApi(req, env, p, ctx); if (!r || r.status !== 200) return r;
     const me = await r.json(), lv = me.level ? String(me.level).slice(0, 2).toUpperCase() : "";
     if (!me.ok) return json(me);
-    const get = async (/** @type {string} */ path) => { try { const u = new URL(path, req.url), x = await studentApi(new Request(u, { headers: req.headers }), env, u.pathname, ctx); return x && x.status === 200 ? [path, await x.json()] : null; } catch { return null; } };
     const paths = ["/api/me/learn", ...(me.enrollment ? ["/api/me/continue", "/api/me/assignments", "/api/me/day?l=" + lang(new URL(req.url).searchParams.get("l") || me.user.lang), ...(CWEEKS[lv] ? ["/api/me/course?lv=" + lv] : [])] : [])];
-    me.pre = Object.fromEntries((await Promise.all(paths.map(get))).flatMap((x) => (x ? [x] : [])));
+    me.pre = Object.fromEntries((await Promise.all(paths.map((x) => (first.find((f) => f[0] === x) || [x, get(x)])[1]))).flatMap((x) => (x ? [x] : [])));
     return json(me, 200, { "Cache-Control": "no-store" });
   }
-  if (p.startsWith("/api/auth/") || p === "/api/me" || p.startsWith("/api/me/") || p === "/api/cert" || p === "/api/placement") return studentApi(req, env, p, ctx);
+  if (p.startsWith("/api/auth/") || p === "/api/me" || p.startsWith("/api/me/") || p === "/api/cert" || p === "/api/placement") return studentApi(req, req.method === "GET" ? oneRead(env) : env, p, ctx);
 
   // Operational totals only. No event identifiers, test answers, visitor profiles or contact details.
   if (p === "/api/activity" && Mth === "POST") {
@@ -1143,6 +1180,7 @@ async function api(req, env, ctx, p) {
     return json({ ok: true }, 200, { "Set-Cookie": `dda=${exp}.${await hmac(env.SECRET, "admin:" + exp)}; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=${7 * 86400}` });
   }
   if (p.startsWith("/api/admin/")) {
+    if (Mth === "GET") env = oneRead(env);
     const staff = await adminSession(env, req);
     if (!staff) return json({ ok: false, error: "login" }, 401);
     const DB = env.DB;
@@ -1164,28 +1202,29 @@ async function api(req, env, ctx, p) {
     }
     if (p === "/api/admin/capacity") { const caps = await capacity(env, true); const hot = await checkAlarms(env, caps); return json({ ok: true, caps, hot: hot.map((h) => h.key) }); }
     if (p === "/api/admin/overview") {
-      const q = (sql, ...a) => DB.prepare(sql).bind(...a).first();
+      const q = (/** @type {string} */ sql, /** @type {any[]} */ ...a) => /** @type {Promise<any>} */ (DB.prepare(sql).bind(...a).first());
       const day = new Date(Date.now() - 864e5).toISOString(), week = new Date(Date.now() - 7 * 864e5).toISOString(), today = new Date().toISOString().slice(0, 10);
-      return json({
-        activity: { visits: await meterGet(env,"activity_visit"), started: await meterGet(env,"activity_start"), finished: await meterGet(env,"activity_finish"),
-          sent: (await q("SELECT COUNT(*) n FROM leads WHERE created >= ?1 AND review IN ('pending','released')",today)).n },
-        leads_total: (await q("SELECT COUNT(*) n FROM leads")).n, leads_24h: (await q("SELECT COUNT(*) n FROM leads WHERE created > ?1", day)).n,
-        runs_24h: await runsTable(DB).then(() => q("SELECT COUNT(*) n FROM placement_runs WHERE at > ?1", day)).then((r) => r.n).catch(() => 0),
-        runs_7d: await runsTable(DB).then(() => q("SELECT COUNT(*) n FROM placement_runs WHERE at > ?1", week)).then((r) => r.n).catch(() => 0),
-        leads_7d: (await q("SELECT COUNT(*) n FROM leads WHERE created > ?1", week)).n, leads_new: (await q("SELECT COUNT(*) n FROM leads WHERE status = 'new'")).n,
-        won: (await q("SELECT COUNT(DISTINCT e.user_id) n FROM enrollments e JOIN users u ON u.id = e.user_id WHERE e.status = 'active' AND u.role = 'student'")).n, trials_active: (await q("SELECT COUNT(*) n FROM leads WHERE trial_until > ?1", now())).n,
-        questions_new: (await q("SELECT COUNT(*) n FROM questions WHERE status = 'new'")).n,
-        shop_review: await shopTables(DB).then(() => q("SELECT COUNT(*) n FROM shop_orders WHERE status = 'review'")).then((r) => r.n).catch(() => 0),
-        bookings_next: (await q("SELECT COUNT(*) n FROM bookings b JOIN slots s ON s.id = b.slot_id WHERE s.starts_at > ?1 AND b.status = 'booked'", now())).n,
-        ai_today: ((await q("SELECT n FROM hits WHERE k = ?1", "ai:" + today)) || { n: 0 }).n,
-        ready: await readiness(env),
-        students_active: (await q("SELECT COUNT(*) n FROM users WHERE role = 'student' AND status = 'active'")).n, students_pending: (await q("SELECT COUNT(*) n FROM users WHERE role = 'student' AND status = 'pending'")).n,
-        queue: (await q(`SELECT COUNT(*) n FROM submissions s JOIN assignments a ON a.id = s.assignment_id JOIN users u ON u.id = s.user_id WHERE s.status = 'submitted' AND ${LATEST} AND u.role = 'student'`)).n, placements_pending: (await q("SELECT COUNT(*) n FROM leads WHERE user_id IS NOT NULL AND (review IS NULL OR review NOT IN ('released', 'trial'))")).n, unread: (await q("SELECT COUNT(*) n FROM messages m JOIN users u ON u.id = m.user_id WHERE m.sender = 'student' AND m.seen = 0 AND u.role = 'student'")).n, certs: (await q("SELECT COUNT(*) n FROM certificates")).n,
-        ai_ready: await (async () => { const k = await aiKeys(env); return { groq: k.groq.length, openrouter: k.openrouter.length, gemini: k.gemini.length, mock: !!env.AI_MOCK }; })(),
-        ai_cf: env.AI ? { on: true, neurons_today: await cfUsed(env), cap: cfCap((await getSettings(env)).ai || {}) } : { on: false },
-        levels: (await DB.prepare("SELECT level, COUNT(*) n FROM leads GROUP BY level ORDER BY level").all()).results,
-        goals: (await DB.prepare("SELECT goal, COUNT(*) n FROM leads GROUP BY goal ORDER BY n DESC LIMIT 6").all()).results,
-      });
+      const N = (/** @type {any} */ r) => r.n;
+      return json(await together({
+        activity: together({ visits: meterGet(env,"activity_visit"), started: meterGet(env,"activity_start"), finished: meterGet(env,"activity_finish"),
+          sent: q("SELECT COUNT(*) n FROM leads WHERE created >= ?1 AND review IN ('pending','released')",today).then(N) }),
+        leads_total: q("SELECT COUNT(*) n FROM leads").then(N), leads_24h: q("SELECT COUNT(*) n FROM leads WHERE created > ?1", day).then(N),
+        runs_24h: runsTable(DB).then(() => q("SELECT COUNT(*) n FROM placement_runs WHERE at > ?1", day)).then((r) => r.n).catch(() => 0),
+        runs_7d: runsTable(DB).then(() => q("SELECT COUNT(*) n FROM placement_runs WHERE at > ?1", week)).then((r) => r.n).catch(() => 0),
+        leads_7d: q("SELECT COUNT(*) n FROM leads WHERE created > ?1", week).then(N), leads_new: q("SELECT COUNT(*) n FROM leads WHERE status = 'new'").then(N),
+        won: q("SELECT COUNT(DISTINCT e.user_id) n FROM enrollments e JOIN users u ON u.id = e.user_id WHERE e.status = 'active' AND u.role = 'student'").then(N), trials_active: q("SELECT COUNT(*) n FROM leads WHERE trial_until > ?1", now()).then(N),
+        questions_new: q("SELECT COUNT(*) n FROM questions WHERE status = 'new'").then(N),
+        shop_review: shopTables(DB).then(() => q("SELECT COUNT(*) n FROM shop_orders WHERE status = 'review'")).then((r) => r.n).catch(() => 0),
+        bookings_next: q("SELECT COUNT(*) n FROM bookings b JOIN slots s ON s.id = b.slot_id WHERE s.starts_at > ?1 AND b.status = 'booked'", now()).then(N),
+        ai_today: q("SELECT n FROM hits WHERE k = ?1", "ai:" + today).then((/** @type {any} */ r) => (r ? r.n : 0)),
+        ready: readiness(env),
+        students_active: q("SELECT COUNT(*) n FROM users WHERE role = 'student' AND status = 'active'").then(N), students_pending: q("SELECT COUNT(*) n FROM users WHERE role = 'student' AND status = 'pending'").then(N),
+        queue: q(`SELECT COUNT(*) n FROM submissions s JOIN assignments a ON a.id = s.assignment_id JOIN users u ON u.id = s.user_id WHERE s.status = 'submitted' AND ${LATEST} AND u.role = 'student'`).then(N), placements_pending: q("SELECT COUNT(*) n FROM leads WHERE user_id IS NOT NULL AND (review IS NULL OR review NOT IN ('released', 'trial'))").then(N), unread: q("SELECT COUNT(*) n FROM messages m JOIN users u ON u.id = m.user_id WHERE m.sender = 'student' AND m.seen = 0 AND u.role = 'student'").then(N), certs: q("SELECT COUNT(*) n FROM certificates").then(N),
+        ai_ready: (async () => { const k = await aiKeys(env); return { groq: k.groq.length, openrouter: k.openrouter.length, gemini: k.gemini.length, mock: !!env.AI_MOCK }; })(),
+        ai_cf: env.AI ? together({ on: true, neurons_today: cfUsed(env), cap: getSettings(env).then((/** @type {any} */ x) => cfCap(x.ai || {})) }) : { on: false },
+        levels: DB.prepare("SELECT level, COUNT(*) n FROM leads GROUP BY level ORDER BY level").all().then((r) => r.results),
+        goals: DB.prepare("SELECT goal, COUNT(*) n FROM leads GROUP BY goal ORDER BY n DESC LIMIT 6").all().then((r) => r.results),
+      }));
     }
     if (p === "/api/admin/videos") {
       if (Mth === "GET") return json({ ok: true, ...(await videoList(env, req)) });
@@ -1563,7 +1602,7 @@ function dailyVols(e) {
 // so both always see the same steps, the same day and the same marks
 let dayReady = false;
 /** @param {D1Database} DB */
-async function dayTables(DB) { if (!dayReady) await once("day", () => dayTables0(DB)); }
+async function dayTables(DB) { if (!dayReady) { await setUp(DB, "day", dayTables0, DB); dayReady = true; } }
 /** @param {D1Database} DB */
 async function dayTables0(DB) {
   await DB.batch([DB.prepare("CREATE TABLE IF NOT EXISTS student_tasks (id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER NOT NULL, created TEXT NOT NULL, by_id INTEGER, by_name TEXT, title TEXT NOT NULL, note TEXT, go TEXT, due TEXT, done TEXT, answer TEXT, ok TEXT)"),
@@ -1769,7 +1808,7 @@ async function enrollment(env, uid) { return env.DB.prepare("SELECT * FROM enrol
 // exercise in the app (ref), required (counts for the level exam; practice items do not) and src ('plan' = weekly plan).
 let hwReady = false;
 /** @param {Env} env */
-async function hwTables(env) { if (!hwReady) await once("hw", () => hwTables0(env)); }
+async function hwTables(env) { if (!hwReady) { hwReceipts = true; await setUp(env.DB, "hw", hwTables0, env); hwReady = true; } }
 /** @param {Env} env */
 async function hwTables0(env) {
   for (const c of ["week INTEGER", "skill TEXT", "model TEXT", "ref TEXT", "required INTEGER DEFAULT 1", "src TEXT"]) await env.DB.prepare(`ALTER TABLE assignments ADD COLUMN ${c}`).run().catch(() => {});
@@ -1780,8 +1819,7 @@ async function hwTables0(env) {
   // a hand-in carries a number: sent again after a lost answer it is the same hand-in, never a second one (migration 0015)
   for (const c of ["request_id TEXT", "request_hash TEXT", "award INTEGER NOT NULL DEFAULT 0"]) await env.DB.prepare(`ALTER TABLE submissions ADD COLUMN ${c}`).run().catch(() => {});
   await env.DB.prepare("CREATE UNIQUE INDEX IF NOT EXISTS submission_request ON submissions(user_id, request_id) WHERE request_id IS NOT NULL").run().catch(() => {});
-  hwReceipts = await env.DB.prepare("SELECT request_id, request_hash, award FROM submissions LIMIT 1").all().then(() => true, () => false);
-  hwReady = true;
+  return hwReceipts = await env.DB.prepare("SELECT request_id, request_hash, award FROM submissions LIMIT 1").all().then(() => true, () => false);
 }
 let hwReceipts = false;
 const receiptsOn = (/** @type {any} */ env) => hwReceipts && env.HOMEWORK_RECEIPTS !== "0";
@@ -1911,7 +1949,11 @@ async function trainerFor(env, su, pkgId, chosen) {
   return { plan: true, id: t ? t.id : null, auto: !!t };
 }
 /** @param {Env["DB"]} DB */
-const parentTable = (DB) => DB.batch([DB.prepare("CREATE TABLE IF NOT EXISTS parent_links (user_id INTEGER PRIMARY KEY, hash TEXT NOT NULL UNIQUE, created TEXT NOT NULL)"),
+let parReady = false;
+/** @param {any} DB */
+const parentTable = async (DB) => { if (!parReady) { await setUp(DB, "parent", parentTable0, DB); parReady = true; } };
+/** @param {any} DB */
+const parentTable0 = (DB) => DB.batch([DB.prepare("CREATE TABLE IF NOT EXISTS parent_links (user_id INTEGER PRIMARY KEY, hash TEXT NOT NULL UNIQUE, created TEXT NOT NULL)"),
   DB.prepare("CREATE TABLE IF NOT EXISTS parent_mail (user_id INTEGER PRIMARY KEY, mail TEXT NOT NULL, lang TEXT NOT NULL, ok INTEGER NOT NULL DEFAULT 0, sent TEXT, created TEXT NOT NULL)"),
   DB.prepare("CREATE TABLE IF NOT EXISTS parent_notes (user_id INTEGER PRIMARY KEY, note TEXT NOT NULL, at TEXT NOT NULL)")]);
 // ---------- parent accounts and child accounts ----------
@@ -1919,12 +1961,14 @@ const parentTable = (DB) => DB.batch([DB.prepare("CREATE TABLE IF NOT EXISTS par
 // child's account (user name + password, no phone or e-mail) or links an existing one with a code the student makes.
 let famReady = false;
 /** @param {Env["DB"]} DB */
-const familyTables = async (DB) => { if (famReady) return; await DB.batch([
+const familyTables = async (DB) => { if (!famReady) { await setUp(DB, "fam", familyTables0, DB); famReady = true; } };
+/** @param {Env["DB"]} DB */
+const familyTables0 = async (DB) => { await DB.batch([
   DB.prepare("CREATE TABLE IF NOT EXISTS family_accounts (user_id INTEGER PRIMARY KEY, kind TEXT NOT NULL, login TEXT UNIQUE, age INTEGER, made_by INTEGER, created TEXT NOT NULL)"),
   DB.prepare("CREATE TABLE IF NOT EXISTS family_links (parent_id INTEGER NOT NULL, child_id INTEGER NOT NULL, created TEXT NOT NULL, PRIMARY KEY (parent_id, child_id))"),
   DB.prepare("CREATE INDEX IF NOT EXISTS family_links_child ON family_links(child_id)"),
   DB.prepare("CREATE TABLE IF NOT EXISTS family_codes (hash TEXT PRIMARY KEY, user_id INTEGER NOT NULL UNIQUE, exp INTEGER NOT NULL)"),
-  DB.prepare("CREATE TABLE IF NOT EXISTS family_orders (order_id TEXT PRIMARY KEY, parent_id INTEGER NOT NULL)")]); famReady = true; };
+  DB.prepare("CREATE TABLE IF NOT EXISTS family_orders (order_id TEXT PRIMARY KEY, parent_id INTEGER NOT NULL)")]); };
 const CHILD_LOGIN = /^(?=.*[a-z])[a-z0-9._-]{4,24}$/;
 /** kind, user name and children of an account; null for everyone else, also if the tables cannot be read (sign-in and the app never depend on them) @param {Env} env @param {number} id */
 const familyOf = async (env, id) => { try { await familyTables(env.DB);
@@ -2020,18 +2064,24 @@ let parentCheck = 0;   // per isolate: look for due reports at most every ten mi
 // items = [[section, lesson, score], …]. Kept for 400 days.
 let actReady = false;
 /** @param {D1Database} DB */
-async function activityTable(DB) { if (actReady) return;
+async function activityTable(DB) { if (!actReady) { await setUp(DB, "act", activityTable0, DB); actReady = true; } }
+/** @param {D1Database} DB */
+async function activityTable0(DB) {
   await DB.batch([DB.prepare("CREATE TABLE IF NOT EXISTS activity (id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER NOT NULL, at TEXT NOT NULL, items TEXT NOT NULL)"), DB.prepare("CREATE INDEX IF NOT EXISTS activity_user ON activity(user_id, at)")]); actReady = true; }
 // what a student answered or wrote in an exercise (questions with the given answer, texts with the correction), so that the
 // trainer can open the work itself and not only the score. Best effort: it never stands in the way of the exercise.
 let workReady = false;
 /** @param {D1Database} DB */
-async function workTable(DB) { if (workReady) return;
+async function workTable(DB) { if (!workReady) { await setUp(DB, "work", workTable0, DB); workReady = true; } }
+/** @param {D1Database} DB */
+async function workTable0(DB) {
   await DB.batch([DB.prepare("CREATE TABLE IF NOT EXISTS student_work (id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER NOT NULL, at TEXT NOT NULL, k TEXT NOT NULL, lv TEXT, item TEXT, score INTEGER, data TEXT NOT NULL)"), DB.prepare("CREATE INDEX IF NOT EXISTS student_work_user ON student_work(user_id, at)")]); workReady = true; }
 // ---------- the trainer's comment on one exact place of a student's work, and the student's notifications ----------
 let noteReady = false;
 /** @param {D1Database} DB */
-async function noteTables(DB) { if (noteReady) return;
+async function noteTables(DB) { if (!noteReady) { await setUp(DB, "note", noteTables0, DB); noteReady = true; } }
+/** @param {D1Database} DB */
+async function noteTables0(DB) {
   await DB.batch([DB.prepare("CREATE TABLE IF NOT EXISTS work_notes (id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER NOT NULL, created TEXT NOT NULL, by_id INTEGER, by_role TEXT, src TEXT NOT NULL, src_id TEXT NOT NULL, part TEXT NOT NULL, a REAL, b REAL, quote TEXT, fix TEXT, body TEXT, audio_key TEXT, title TEXT, seen TEXT, done TEXT)"),
     DB.prepare("CREATE INDEX IF NOT EXISTS work_notes_user ON work_notes(user_id, src, src_id)"),
     DB.prepare("CREATE TABLE IF NOT EXISTS notices (id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER NOT NULL, created TEXT NOT NULL, k TEXT NOT NULL, ref TEXT, d TEXT, go TEXT, seen TEXT)"),
@@ -2120,14 +2170,16 @@ async function staffNotes(env, req, p, staff, canSee) {
 const TIMES_DAYS = 28;
 let timesReady = false;
 /** @param {D1Database} DB */
-const timesTables = (DB) => timesReady ? Promise.resolve() : once("times", async () => {
+const timesTables = async (DB) => { if (!timesReady) { await setUp(DB, "times", timesTables0, DB); timesReady = true; } };
+/** @param {D1Database} DB */
+const timesTables0 = async (DB) => {
   await DB.batch([DB.prepare("CREATE TABLE IF NOT EXISTS avail_rules (id INTEGER PRIMARY KEY AUTOINCREMENT, host INTEGER NOT NULL, dow INTEGER NOT NULL, hm TEXT NOT NULL, minutes INTEGER NOT NULL DEFAULT 45, capacity INTEGER NOT NULL DEFAULT 1, level TEXT, title TEXT, created TEXT NOT NULL)"),
     DB.prepare("CREATE INDEX IF NOT EXISTS avail_rules_host ON avail_rules(host, dow)"),
     DB.prepare("CREATE TABLE IF NOT EXISTS avail_off (id INTEGER PRIMARY KEY AUTOINCREMENT, host INTEGER NOT NULL, from_day TEXT NOT NULL, to_day TEXT NOT NULL, at TEXT, note TEXT, created TEXT NOT NULL)"),
     DB.prepare("CREATE INDEX IF NOT EXISTS avail_off_host ON avail_off(host, to_day)")]);
   if (!await DB.prepare("SELECT host, rule_id, only_user, own FROM slots LIMIT 1").all().catch(() => null)) for (const c of ["host INTEGER", "rule_id INTEGER", "only_user INTEGER", "own INTEGER"]) await DB.prepare("ALTER TABLE slots ADD COLUMN " + c).run().catch(() => {});
-  await DB.prepare("CREATE INDEX IF NOT EXISTS slots_host ON slots(host, starts_at)").run(); timesReady = true;
-});
+  await DB.prepare("CREATE INDEX IF NOT EXISTS slots_host ON slots(host, starts_at)").run();
+};
 /** minutes Cairo is ahead of UTC at noon of a day @param {string} day */
 const cairoOff = (day) => { const t = Date.parse(day + "T12:00:00Z"), p = Object.fromEntries(new Intl.DateTimeFormat("en-GB", { timeZone: "Africa/Cairo", hourCycle: "h23", year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric" }).formatToParts(t).map((x) => [x.type, +x.value])); return (Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute) - t) / 6e4; };
 const cairoDay = (t = Date.now()) => new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Cairo" }).format(t);
@@ -2613,7 +2665,7 @@ async function restartLevels(env, u, levels, kids, by) {
   await DB.batch(run); return done;   // all or nothing
 }
 /** @param {Env} env */
-async function courseTables(env) { if (!courseReady) await once("course", () => courseTables0(env)); }
+async function courseTables(env) { if (!courseReady) { await setUp(env.DB, "course", courseTables0, env, CYCLES_SQL); courseReady = true; } }
 /** @param {Env} env */
 async function courseTables0(env) {
   await env.DB.batch([
@@ -3487,8 +3539,9 @@ const examPassed = (detail) => { const v = Object.values(detail); return Math.ro
 const EXAM_MIN = 60, EXAM_GRACE_MS = 10 * 60e3;
 let attemptsReady = false;
 /** @param {D1Database} DB */
-async function attemptTable(DB) {
-  if (attemptsReady) return;
+async function attemptTable(DB) { if (!attemptsReady) { await setUp(DB, "attempts", attemptTable0, DB); attemptsReady = true; } }
+/** @param {D1Database} DB */
+async function attemptTable0(DB) {
   await DB.prepare("CREATE TABLE IF NOT EXISTS exam_attempts (id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER NOT NULL, level TEXT NOT NULL, started TEXT NOT NULL, deadline TEXT NOT NULL, submitted TEXT, exam_id INTEGER)").run();
   await DB.prepare("CREATE INDEX IF NOT EXISTS exam_attempts_open ON exam_attempts(user_id, level, submitted)").run();
   attemptsReady = true;
@@ -3511,6 +3564,7 @@ function examPublic(level) {
 // 10 random characters (about 49 bits): certificate links cannot be guessed
 function certId(level) { const b = crypto.getRandomValues(new Uint8Array(10)); let s = ""; for (const x of b) s += LIC_ALPHA[x % LIC_ALPHA.length]; return `DD-${level}-${s.slice(0, 5)}-${s.slice(5)}`; }
 
+const SEEN = /** @type {Map<number, number>} */ (new Map());
 async function studentApi(req, env, p, ctx) {
   const ip = req.headers.get("CF-Connecting-IP") || "0", Mth = req.method; let DB = env.DB;
   if (p === "/api/cert" && Mth === "GET") {
@@ -3619,7 +3673,7 @@ async function studentApi(req, env, p, ctx) {
   if (!u && p === "/api/me/bookday" && Mth === "GET") return json({ ok: false });   // the books ask on every page; a reader without an account is no error
   if (!u) return json({ ok: false, error: "login" }, 401);
   const DB0 = DB; if (u._view) { DB = readOnlyDB(DB); env = Object.assign(Object.create(env), { DB }); }
-  if (!u.last_seen || Date.parse(u.last_seen) < Date.now() - 36e5) await DB.prepare("UPDATE users SET last_seen = ?2 WHERE id = ?1").bind(u.id, now()).run();
+  if ((!u.last_seen || Date.parse(u.last_seen) < Date.now() - 36e5) && !(/** @type {number} */ (SEEN.get(u.id)) > Date.now() - 36e5)) { SEEN.set(u.id, Date.now()); if (SEEN.size > 5000) SEEN.clear(); const w = DB0.prepare("UPDATE users SET last_seen = ?2 WHERE id = ?1").bind(u.id, now()).run().catch(() => {}); if (ctx && ctx.waitUntil) ctx.waitUntil(w); else await w; }
   const enr = await enrollment(env, u.id);
   const level = enr ? enr.current_level || JSON.parse(enr.levels)[0] : null;
   const isPreview = u.role === "preview";
@@ -3877,16 +3931,23 @@ async function studentApi(req, env, p, ctx) {
     if (!d || typeof d !== "object" || Array.isArray(d)) return json({ ok: false }, 400);
     let keep = /** @type {Record<string, any>} */ ({}); for (const k of ["read", "test", "write", "fun", "words", "days", "srs", "dict", "speak", "hear", "beruf", "goal", "gram", "voc", "mock", "hire", "kids", "bm", "book", "plan"]) if (d[k] != null) keep[k] = d[k];
     await learnTable(DB); await activityTable(DB);
-    const t = Date.now(), old = /** @type {any} */ (await DB.prepare("SELECT data FROM learn_progress WHERE user_id = ?1").bind(u.id).first());
-    let rst = /** @type {any} */ (null); if (old && old.data.includes('"rst"')) try { rst = JSON.parse(old.data).rst || null; } catch {}
-    if (rst) { const mine = d.rst && typeof d.rst === "object" ? d.rst : {}, stale = Object.keys(rst).filter((l) => mine[l] !== rst[l]); if (stale.length) { const F = await courseFiles(env); learnTake(keep, stale.map((l) => learnOfLevel(F, l, /^A/.test(l)))); } }   // a page opened before «start again» does not bring the old marks back
-    if (old) keep = learnMerge(old.data, keep); if (rst) keep.rst = rst;   // another device, an old tab or a tick made in a book is never overwritten
-    const txt = JSON.stringify(keep); if (txt.length > 900000) return json({ ok: false, error: "too large" }, 413);
-    const ch = old && u.role === "student" ? learnDiff(old.data, keep) : [];
-    if (ch.length) await DB.prepare("INSERT INTO activity (user_id, at, items) VALUES (?1,?2,?3)").bind(u.id, new Date(t).toISOString(), JSON.stringify(ch)).run();
-    if (ch.length && Math.random() < 0.01) await DB.prepare("DELETE FROM activity WHERE at < ?1").bind(new Date(t - 400 * 864e5).toISOString()).run();   // kept for 400 days
-    await DB.prepare("INSERT INTO learn_progress (user_id, data, summary, updated) VALUES (?1, ?2, ?3, ?4) ON CONFLICT(user_id) DO UPDATE SET data = excluded.data, summary = excluded.summary, updated = excluded.updated").bind(u.id, txt, JSON.stringify(learnSummary(keep)), t).run();
-    return json({ ok: true, updated: t });
+    const sent = JSON.stringify(keep);
+    // two devices (or two tabs) may save in the same moment: the record is written only when it is still the one that was read, otherwise read and joined again
+    for (let go = 0; go < 12; go++) {
+      if (go) { await new Promise((r) => setTimeout(r, 15 + Math.random() * 60 * go)); keep = JSON.parse(sent); }
+      const old = /** @type {any} */ (await DB.prepare("SELECT data, updated FROM learn_progress WHERE user_id = ?1").bind(u.id).first()), t = Math.max(Date.now(), old ? int(old.updated) + 1 : 0);
+      let rst = /** @type {any} */ (null); if (old && old.data.includes('"rst"')) try { rst = JSON.parse(old.data).rst || null; } catch {}
+      if (rst) { const mine = d.rst && typeof d.rst === "object" ? d.rst : {}, stale = Object.keys(rst).filter((l) => mine[l] !== rst[l]); if (stale.length) { const F = await courseFiles(env); learnTake(keep, stale.map((l) => learnOfLevel(F, l, /^A/.test(l)))); } }   // a page opened before «start again» does not bring the old marks back
+      if (old) keep = learnMerge(old.data, keep); if (rst) keep.rst = rst;   // another device, an old tab or a tick made in a book is never overwritten
+      const txt = JSON.stringify(keep), sum = JSON.stringify(learnSummary(keep)); if (txt.length > 900000) return json({ ok: false, error: "too large" }, 413);
+      const w = old ? await DB.prepare("UPDATE learn_progress SET data = ?2, summary = ?3, updated = ?4 WHERE user_id = ?1 AND updated = ?5").bind(u.id, txt, sum, t, old.updated).run() : await DB.prepare("INSERT OR IGNORE INTO learn_progress (user_id, data, summary, updated) VALUES (?1, ?2, ?3, ?4)").bind(u.id, txt, sum, t).run();
+      if (!w.meta.changes) continue;
+      const ch = old && u.role === "student" ? learnDiff(old.data, keep) : [];
+      if (ch.length) await DB.prepare("INSERT INTO activity (user_id, at, items) VALUES (?1,?2,?3)").bind(u.id, new Date(t).toISOString(), JSON.stringify(ch)).run();
+      if (ch.length && Math.random() < 0.01) await DB.prepare("DELETE FROM activity WHERE at < ?1").bind(new Date(t - 400 * 864e5).toISOString()).run();   // kept for 400 days
+      return json({ ok: true, updated: t });
+    }
+    return json({ ok: false, error: msg(req, "retry") }, 503);   // the page keeps its copy and sends it again by itself
   }
   // my word bank (saved in the books, band 0 of book_progress): how many words, how many due for review now
   if (p === "/api/me/words" && Mth === "GET") {
@@ -3899,32 +3960,33 @@ async function studentApi(req, env, p, ctx) {
     return json({ ok: true, total: live.length, due: live.filter((o) => (o.due || 0) <= n).length, learned: live.filter((o) => (o.box || 0) >= 5).length, band: last.b || null }, 200, { "Cache-Control": "no-store" });
   }
   if (p === "/api/me" && Mth === "GET") {
-    const q = (sql, ...a) => DB.prepare(sql).bind(...a).first();
-    const pts = (await q("SELECT COALESCE(SUM(pts),0) n FROM points WHERE user_id = ?1", u.id)).n;
-    const rank = await monthRank(DB, u.id);
-    const certs = (await DB.prepare("SELECT * FROM certificates WHERE user_id = ?1 ORDER BY issued").bind(u.id).all()).results;
-    const trainer = u.trainer_id ? await q("SELECT name, phone FROM users WHERE id = ?1 AND role = 'trainer' AND status = 'active'", u.trainer_id) : null;
-    const unread = (await q("SELECT COUNT(*) n FROM messages WHERE user_id = ?1 AND sender <> 'student' AND seen = 0", u.id)).n;
-    const used = enr ? await sessUsed(DB, u.id, enr.start) : 0;
-    const next = (await q("SELECT s.*, (SELECT name FROM users t WHERE t.id = s.host) host_name, (SELECT started FROM live_rooms r WHERE r.slot_id = s.id) started FROM bookings b JOIN slots s ON s.id = b.slot_id WHERE b.user_id = ?1 AND b.status = 'booked' AND b.attended = 0 AND strftime('%s', s.starts_at) + COALESCE(s.minutes, 45) * 60 > ?2 ORDER BY s.starts_at LIMIT 1", u.id, Math.floor(Date.now() / 1000)));
-    const ex = level ? await exStatus(level) : null;
-    const streak = (await DB.prepare("SELECT DISTINCT substr(created,1,10) d FROM points WHERE user_id = ?1 ORDER BY d DESC LIMIT 400").bind(u.id).all()).results.map((x) => x.d); await learnTable(DB);
-    { const r = /** @type {any} */ (await DB.prepare("SELECT json_extract(data, '$.days') d FROM learn_progress WHERE user_id = ?1").bind(u.id).first().catch(() => null)); try { for (const [k, v] of Object.entries(JSON.parse((r && r.d) || "{}"))) if (v && !streak.includes(k)) streak.push(k); } catch {} }   // a day of study counts, with or without points: the same run as in the reports
+    // everything that does not wait for something else is asked together: the database is in London, one question after the other took seconds
+    const q = (/** @type {string} */ sql, /** @type {any[]} */ ...a) => /** @type {Promise<any>} */ (DB.prepare(sql).bind(...a).first()), all = async (/** @type {string} */ sql, /** @type {any[]} */ ...a) => /** @type {any[]} */ ((await DB.prepare(sql).bind(...a).all()).results || []);
+    const DAYS = all("SELECT substr(created, 1, 10) d, SUM(pts) n FROM points WHERE user_id = ?1 GROUP BY d ORDER BY d DESC", u.id);   // the points of each day: total, month and run of days from one read
+    const [days, rank, certs, trainer, unreadR, used, next, ex, ld, pl, tr, ent, aset, staff, fam, cfg] = await Promise.all([
+      DAYS, monthRank(DB, u.id, DAYS), all("SELECT * FROM certificates WHERE user_id = ?1 ORDER BY issued", u.id),
+      u.trainer_id ? q("SELECT name, phone FROM users WHERE id = ?1 AND role = 'trainer' AND status = 'active'", u.trainer_id) : null,
+      q("SELECT COUNT(*) n FROM messages WHERE user_id = ?1 AND sender <> 'student' AND seen = 0", u.id), enr ? sessUsed(DB, u.id, enr.start) : 0,
+      q("SELECT s.*, (SELECT name FROM users t WHERE t.id = s.host) host_name, (SELECT started FROM live_rooms r WHERE r.slot_id = s.id) started FROM bookings b JOIN slots s ON s.id = b.slot_id WHERE b.user_id = ?1 AND b.status = 'booked' AND b.attended = 0 AND strftime('%s', s.starts_at) + COALESCE(s.minutes, 45) * 60 > ?2 ORDER BY s.starts_at LIMIT 1", u.id, Math.floor(Date.now() / 1000)),
+      level ? exStatus(level) : null,
+      learnTable(DB).then(() => q("SELECT json_extract(data, '$.days') d FROM learn_progress WHERE user_id = ?1", u.id)).catch(() => null),
+      q("SELECT id, created, level, review, final, cert_id FROM leads WHERE user_id = ?1 AND COALESCE(review, '') <> 'trial' ORDER BY id DESC LIMIT 1", u.id),
+      q("SELECT trial_until FROM leads WHERE (user_id = ?1 OR phone = ?2) AND trial_until IS NOT NULL ORDER BY id LIMIT 1", u.id, u.phone || "-"),
+      entitlements(env, req, u), arcadeSettings(env), adminSession(env, req).catch(() => null), familyOf(env, u.id), getSettings(env)]);
+    const pts = days.reduce((n, x) => n + int(x.n), 0), unread = unreadR.n, streak = days.map((x) => x.d);
+    try { for (const [k, v] of Object.entries(JSON.parse((ld && ld.d) || "{}"))) if (v && !streak.includes(k)) streak.push(k); } catch {}   // a day of study counts, with or without points: the same run as in the reports
     let st = 0; for (let i = 0; i <= streak.length; i++) { const d = new Date(Date.now() - i * 864e5).toISOString().slice(0, 10); if (streak.includes(d)) st++; else if (i > 0) break; }
-    const pl = await q("SELECT id, created, level, review, final, cert_id FROM leads WHERE user_id = ?1 AND COALESCE(review, '') <> 'trial' ORDER BY id DESC LIMIT 1", u.id);
-    const tr = await DB.prepare("SELECT trial_until FROM leads WHERE (user_id = ?1 OR phone = ?2) AND trial_until IS NOT NULL ORDER BY id LIMIT 1").bind(u.id, u.phone || "-").first();
-    const ent = await entitlements(env, req, u);
     // the link of a course session only once its week of the course is complete (mastery course)
     if (next && next.kind === "session") { const st = Date.parse(next.starts_at); next.link = null; next.join_ready = Date.now() >= st - LIVE_BEFORE; }   // the address comes from /api/me/sessions/join
     if (next && next.link && next.level !== "HIRE" && level && CWEEKS[level] && enr) { await courseTables(env);
       const w = next.week ? int(next.week) : ((await sessWeeks(env, u.id, level, enr.start)).find((x) => x.id === next.id) || { w: 0 }).w;
       if (w && !sessionWeekOk(await courseState(env, u, level, ent), w).ok) next.link = null; }
-    const aset = await arcadeSettings(env), arcade_open = u.role === "preview" || (aset.enabled && !aset.staff_only && !isKids(/** @type {any} */ (ent).pkg)) || !!(await adminSession(env, req).catch(() => null));   // the games link of the app
+    const arcade_open = u.role === "preview" || (aset.enabled && !aset.staff_only && !isKids(/** @type {any} */ (ent).pkg)) || !!staff;   // the games link of the app
     // the daily plan of the package: told once to a new subscriber and to everybody who subscribed before
-    if (enr && u.role === "student" && u.status === "active" && dailyVols(enr).length) { await noteTables(DB); if (!await DB.prepare("SELECT id FROM notices WHERE user_id = ?1 AND k = 'plan' AND ref = ?2 LIMIT 1").bind(u.id, "plan/" + enr.id).first()) await notice(DB, u.id, "plan", "plan/" + enr.id, {}, "#plan"); }
+    if (enr && u.role === "student" && u.status === "active" && dailyVols(enr).length) { await noteTables(DB); if (!await DB.prepare("SELECT id FROM notices WHERE user_id = ?1 AND k = 'plan' AND ref = ?2 LIMIT 1").bind(u.id, "plan/" + enr.id).first()) await DB.prepare("INSERT INTO notices (user_id, created, k, ref, d, go) VALUES (?1, ?2, 'plan', ?3, ?4, '#plan')").bind(u.id, now(), "plan/" + enr.id, JSON.stringify({ c: 1 })).run().catch(() => {}); }
     const notices = u.role === "student" ? await noticesOf(DB, u.id) : [];
-    const fam = await familyOf(env, u.id), pu = /** @type {any} */ (pub(u)); if (fam && fam.kind === "child") { pu.basics = true; pu.login = fam.login; }   // a child has no phone or e-mail: never ask for them
-    return json({ ok: true, ent, family: fam, arcade_open, reading: rdMay(rdCfg(await getSettings(env)), ent), trial: tr ? Date.parse(tr.trial_until) : null, placement: pl ? { ...pl, final: pl.review === "released" && pl.final ? JSON.parse(pl.final) : null, level: pl.review === "released" ? pl.level : null } : null, ...(u._view ? { view: true } : {}), user: pu, enrollment: enr ? { ...enr, levels: JSON.parse(enr.levels), sessions_used: used } : null, level, points: pts, rank, certificates: certs, trainer, unread, notices, daily: u.role === "preview" ? dailyVols({ package: "komplett", levels: LEVELS }) : ent.paid ? dailyVols(enr) : [], next_session: next, exam: ex, streak: st });
+    const pu = /** @type {any} */ (pub(u)); if (fam && fam.kind === "child") { pu.basics = true; pu.login = fam.login; }   // a child has no phone or e-mail: never ask for them
+    return json({ ok: true, ent, family: fam, arcade_open, reading: rdMay(rdCfg(cfg), ent), trial: tr ? Date.parse(tr.trial_until) : null, placement: pl ? { ...pl, final: pl.review === "released" && pl.final ? JSON.parse(pl.final) : null, level: pl.review === "released" ? pl.level : null } : null, ...(u._view ? { view: true } : {}), user: pu, enrollment: enr ? { ...enr, levels: JSON.parse(enr.levels), sessions_used: used } : null, level, points: pts, rank, certificates: certs, trainer, unread, notices, daily: u.role === "preview" ? dailyVols({ package: "komplett", levels: LEVELS }) : ent.paid ? dailyVols(enr) : [], next_session: next, exam: ex, streak: st });
   }
   // «my day»: the day the student is at (or ?v=&n=), with every step, what is done, the trainer's tasks and the state of the homework
   if (p === "/api/me/day" && Mth === "GET") {
@@ -3946,7 +4008,7 @@ async function studentApi(req, env, p, ctx) {
     const q = new URL(req.url).searchParams, l = lang(q.get("l") || u.lang), band = int(q.get("band")), en = enr && isPreview ? { ...enr, package: "komplett" } : enr;
     if (Mth === "POST") { const b = await body(req, 500), v = String(b.v || ""), n = int(b.n), i = int(b.i); if (await limited(env, "bkd:" + u.id, 400, 86400)) return json({ ok: false, error: msg(req, "many") }, 429);
       const D = /^[a-z0-9-]{3,14}$/.test(v) && en && dailyVols(en).includes(v) ? await planFile(env, v, "ar") : null, t = D && D.d[n - 1] && D.d[n - 1].tasks[i]; if (!t || ((t.p || ["book", "kb", "sess"].includes(t.k)) && !isPreview)) return json({ ok: false }, 400);   // a lesson, a chapter and pages count by their own work only
-      await learnTable(DB); await DB.prepare("INSERT INTO learn_progress (user_id, data, summary, updated) VALUES (?1, json_object('plan', json_object(?2, 1)), '{}', ?3) ON CONFLICT(user_id) DO UPDATE SET data = json_set(json_set(data, '$.plan', json(COALESCE(json_extract(data, '$.plan'), '{}'))), ?4, 1), updated = excluded.updated").bind(u.id, `${v}/${stepKey(D.d[n - 1], i)}`, Date.now(), `$.plan."${v}/${stepKey(D.d[n - 1], i)}"`).run(); }
+      await learnTable(DB); await DB.prepare("INSERT INTO learn_progress (user_id, data, summary, updated) VALUES (?1, json_object('plan', json_object(?2, 1)), '{}', ?3) ON CONFLICT(user_id) DO UPDATE SET data = json_set(json_set(data, '$.plan', json(COALESCE(json_extract(data, '$.plan'), '{}'))), ?4, 1), updated = MAX(excluded.updated, updated + 1)").bind(u.id, `${v}/${stepKey(D.d[n - 1], i)}`, Date.now(), `$.plan."${v}/${stepKey(D.d[n - 1], i)}"`).run(); }
     else if (Mth !== "GET") return json({ ok: false }, 405);
     return json(await bookDay(env, u, en, await entitlements(env, req, u), l, band, new URL(req.url).origin), 200, { "Cache-Control": "private, no-store" });
   }
@@ -4585,7 +4647,7 @@ async function staffApi(req, env, p, staff) {
     const LQ = [...LK.keys()].map((k) => `'${k}'`).join(","), q2 = (/** @type {string} */ sql) => DB.prepare(sql).all().then((/** @type {any} */ r) => /** @type {any[]} */ (r.results || [])).catch(() => /** @type {any[]} */ ([])), iso = (/** @type {any} */ n) => new Date(+n || 0).toISOString();
     const [bx, bb, tl, th] = await Promise.all([
       LQ ? q2(`SELECT b.lic_key k, substr(datetime(json_extract(e.value, '$.at') / 1000, 'unixepoch', '+3 hours'), 1, 10) d, COUNT(*) n, MAX(json_extract(e.value, '$.at')) t, AVG(100.0 * json_extract(e.value, '$.got') / json_extract(e.value, '$.max')) sc FROM book_progress b, json_each(b.data, '$.ex') e WHERE b.band > 0 AND b.lic_key IN (${LQ}) AND json_extract(e.value, '$.max') > 0 GROUP BY k, d`) : [],
-      LQ ? q2(`SELECT lic_key k, band, updated t, (SELECT COUNT(*) FROM json_each(data, '$.kb.a')) a, (SELECT COUNT(*) FROM json_each(data, '$.kb.d')) d, json_extract(data, '$.kb.at.p') p FROM book_progress WHERE band > 0 AND lic_key IN (${LQ})`) : [],
+      LQ ? q2(`SELECT lic_key k, band, updated t, (SELECT COUNT(*) FROM json_each(data, '$.kb.a') WHERE COALESCE(value, '') != '') a, (SELECT COUNT(*) FROM json_each(data, '$.kb.d') WHERE value) d, json_extract(data, '$.kb.at.p') p FROM book_progress WHERE band > 0 AND lic_key IN (${LQ})`) : [],
       q2(`SELECT user_id, COUNT(*) n FROM (SELECT user_id, k || '/' || item x FROM course_progress WHERE passed IS NOT NULL AND k <> 'exam' AND user_id IN (${IDS}) UNION SELECT l.user_id, j.key || '/' || i.key FROM learn_progress l, json_each(l.data) j, json_each(CASE WHEN j.type = 'object' THEN j.value ELSE '{}' END) i WHERE l.user_id IN (${IDS}) AND j.key IN (${[...SKILLK, "kids"].map((k) => `'${k}'`).join(",")})) GROUP BY user_id`),
       q2(`SELECT user_id, COUNT(DISTINCT assignment_id) n FROM submissions WHERE user_id IN (${IDS}) GROUP BY user_id`)]);
     for (const r of bx) { const x = by.get(LK.get(r.k)); if (!x) continue; x.tot.ex += r.n; if (r.t && iso(r.t) >= from) add([{ user_id: x.id, d: r.d, n: r.n, sc: r.sc, t: iso(r.t) }]); }
@@ -4602,7 +4664,8 @@ async function staffApi(req, env, p, staff) {
         (SELECT COUNT(*) FROM session_log WHERE user_id = u.id AND slot_id IS NULL AND at >= e.start) + (SELECT COUNT(*) FROM bookings b JOIN slots l ON l.id = b.slot_id WHERE b.user_id = u.id AND l.kind = 'session' AND b.status = 'booked' AND l.starts_at >= e.start) closed, (SELECT MAX(created) FROM course_tries WHERE user_id = u.id) t1, (SELECT MAX(at) FROM activity WHERE user_id = u.id) t2, (SELECT MAX(created) FROM submissions WHERE user_id = u.id) t3
         FROM users u JOIN enrollments e ON e.id = (SELECT id FROM enrollments WHERE user_id = u.id AND status = 'active' ORDER BY id DESC LIMIT 1) WHERE u.status = 'active' AND e.end > ?1${mineOnly} ORDER BY (u.trainer_id = ${int(staff.uid)}) DESC, e.id DESC LIMIT 31 OFFSET ?3`).bind(T, new Date(Date.now() - 36e5).toISOString(), o).all()).results || []);
     const page = st.slice(0, 30), M = page.length ? await dayData(env, page) : new Map(), out = [];
-    for (const u of page) { const X = M.get(u.id), R = await dayOf(env, u, X, "ar").catch(() => null), h = hwCounts(X);
+    const RS = await Promise.all(page.map((u) => dayOf(env, u, M.get(u.id), "ar").catch(() => null)));
+    for (const [ui, u] of page.entries()) { const X = M.get(u.id), R = RS[ui], h = hwCounts(X);
       out.push({ id: u.id, name: u.name, phone: u.phone, trainer: u.trainer, pkg: u.package, level: u.current_level, start: u.start, end: u.end, sum: doneSum(X, R), last: [u.t1, u.t2, u.t3, ...Object.values(X.book).map((/** @type {any} */ b) => (b.t ? new Date(+b.t).toISOString() : null))].filter(Boolean).sort().pop() || null, seen: u.last_seen, to_grade: u.to_grade, unread: u.unread, exams: u.exams, next_session: u.next_session, sessions: [u.closed, u.sessions_total], redo: h.redo.length,
         tasks: X.tasks.filter((/** @type {any} */ t) => !t.ok).map(taskRow), day: R ? { v: R.v, lv: R.lv, n: R.n, N: R.N, all: R.all, total: R.total, due: R.due, end: !R.pos, title: R.day.title, live: R.day.live || null, steps: R.day.tasks.filter((/** @type {any} */ t) => !t.o).map((/** @type {any} */ t) => ({ k: t.k, t: t.t, ok: t.ok })) } : null }); }
     return json({ ok: true, students: out, more: st.length > 30 ? o + 30 : null }, 200, { "Cache-Control": "no-store" });
@@ -4769,8 +4832,8 @@ async function staffApi(req, env, p, staff) {
     if (Mth === "GET") {
       await learnTable(DB); await adminTables(DB); await familyTables(DB);
       // the newest ones first, a part at a time; the search looks through all of them, whatever their number
-      const sp = new URL(req.url).searchParams, find = str(sp.get("q"), 80).toLowerCase().replace(/[%_\\]/g, ""), n0 = Math.max(50, Math.min(1500, int(sp.get("n"), 300)));
-      const arch = (sp.get("archived") === "1" ? " AND u.status = 'archived'" : " AND u.status <> 'archived'") + (find ? " AND (LOWER(u.name) LIKE ?1 OR u.phone LIKE ?1 OR LOWER(u.email) LIKE ?1)" : ""), bindQ = (/** @type {any} */ x) => (find ? x.bind("%" + find + "%") : x);
+      const sp = new URL(req.url).searchParams, find = str(sp.get("q"), 80).toLowerCase().replace(/[%_\\]/g, "").replace(/[أإآ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").replace(/[\u064B-\u0652\u0640]/g, "").replace(/[٠-٩]/g, (c) => String(c.charCodeAt(0) - 1632)).replace(/\s+/g, " ").trim(), dg = /^[\d\s+()-]{5,}$/.test(find) ? find.replace(/\D/g, "").replace(/^0+/, "").slice(-9) : "", n0 = Math.max(50, Math.min(1500, int(sp.get("n") || 300)));
+      const arch = (sp.get("archived") === "1" ? " AND u.status = 'archived'" : " AND u.status <> 'archived'") + (find ? " AND (LOWER(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(u.name, 'أ', 'ا'), 'إ', 'ا'), 'آ', 'ا'), 'ى', 'ي'), 'ة', 'ه')) LIKE ?1 OR u.phone LIKE ?1 OR LOWER(u.email) LIKE ?1" + (dg.length > 4 ? ` OR REPLACE(REPLACE(u.phone, ' ', ''), '-', '') LIKE '%${dg}%'` : "") + ")" : ""), bindQ = (/** @type {any} */ x) => (find ? x.bind("%" + find + "%") : x);
       const total = /** @type {any} */ (await bindQ(DB.prepare(`SELECT COUNT(*) n FROM users u WHERE u.role = 'student'${mineOnly}${arch}`)).first()).n;
       const r = (await bindQ(DB.prepare(`SELECT u.*, e.id eid, e.levels, e.current_level, e.start, e.end, e.package, e.sessions_total,
         (SELECT COALESCE(SUM(pts),0) FROM points WHERE user_id = u.id) pts, (SELECT COUNT(*) FROM submissions WHERE user_id = u.id) subs,
@@ -5448,8 +5511,9 @@ const ARCADE_DEFAULT = {
 };
 let arcadeReady = false;
 /** @param {Env} env */
-async function arcadeTables(env) {
-  if (arcadeReady) return;
+async function arcadeTables(env) { if (!arcadeReady) { await setUp(env.DB, "arcade", arcadeTables0, env); arcadeReady = true; } }
+/** @param {Env} env */
+async function arcadeTables0(env) {
   await env.DB.batch([
     env.DB.prepare("CREATE TABLE IF NOT EXISTS arcade_runs (id TEXT PRIMARY KEY, user_id INTEGER NOT NULL, game TEXT NOT NULL, chapter TEXT NOT NULL, day TEXT NOT NULL, kind TEXT NOT NULL, status TEXT NOT NULL, created TEXT NOT NULL, updated TEXT NOT NULL, ver INTEGER DEFAULT 0, state TEXT, idem TEXT NOT NULL)"),
     env.DB.prepare("CREATE UNIQUE INDEX IF NOT EXISTS arcade_runs_idem ON arcade_runs(user_id, idem)"),
@@ -5741,8 +5805,9 @@ const lifeEp = (env, id, g = "germanlife") => ((g === "last60" ? /^c\d\d$/ : /^s
 const lifeIndex = async (env, g = "germanlife") => (await lifeFile(env, "index.json", g)) || { episodes: [] };
 let lifeReady = false;
 /** @param {Env} env */
-async function lifeTables(env) {
-  if (lifeReady) return;
+async function lifeTables(env) { if (!lifeReady) { await setUp(env.DB, "life", lifeTables0, env); lifeReady = true; } }
+/** @param {Env} env */
+async function lifeTables0(env) {
   await env.DB.batch([
     env.DB.prepare("CREATE TABLE IF NOT EXISTS life_state (user_id INTEGER PRIMARY KEY, ver INTEGER NOT NULL DEFAULT 0, state TEXT NOT NULL, updated TEXT NOT NULL)"),
     env.DB.prepare("CREATE TABLE IF NOT EXISTS life_log (id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER NOT NULL, idem TEXT NOT NULL, ep TEXT, beat TEXT, act TEXT, delta TEXT, at TEXT NOT NULL)"),
@@ -6083,6 +6148,7 @@ const errCode = (e) => e instanceof SyntaxError ? 400 : /^too large$/.test(Strin
 /** @param {any} req @param {Env} env @param {any} ctx @param {string} p @param {any} e @param {number} st */
 function oops(req, env, ctx, p, e, st) {
   const why = String((e && e.message) || e).slice(0, 200), ref = Math.random().toString(36).slice(2, 8); console.error("api", p, ref, why);
+  if (/no such (table|column)/i.test(why) && env.DB) { tablesSeen = null; ctx.waitUntil(env.DB.prepare("DELETE FROM service_state WHERE k = 'tables'").run().catch(() => {})); }   // e.g. after an older copy was restored: the next start makes its tables again
   if (st >= 500 && env.DB) ctx.waitUntil(env.DB.prepare("INSERT INTO service_state (k, v, at) VALUES (?1,?2,?3) ON CONFLICT(k) DO UPDATE SET v = excluded.v, at = excluded.at").bind("err:" + p.slice(0, 60), JSON.stringify({ why, m: req.method, st, ref }), now()).run().catch(() => {}));   // the last fault of every address, for the admin
   return json({ ok: false, error: "حدث خطأ مؤقت. حاول مرة أخرى بعد لحظات. · Please try again in a moment.", ref }, st);
 }
