@@ -188,9 +188,15 @@ def patch(js: str) -> str:
     # numbers of the chips the student placed; before, even the right order was marked wrong (band 1, Kapitel 2, Übung 7)
     js = js.replace(ORDER_OLD, ORDER_NEW)
     for a, b in START_FIX: js = js.replace(a, b)
+    # a card taken off is kept as 0, so that the other devices and the server take it off too (they join entry by entry)
+    for a, b in CARDS_OFF: js = js.replace(a, b)
     js = patch_marks(js)
     return js.replace("setInterval(chk, 5 * 60e3); chk();", "setInterval(chk, 30 * 60e3);")
 
+
+CARDS_OFF = [("if (S.cards[id]) delete S.cards[id]; else", "if (S.cards[id]) S.cards[id] = 0; else"), ("() => { delete S.cards[b.dataset.id]; save();", "() => { S.cards[b.dataset.id] = 0; save();"),
+             ("if (!Object.keys(S.cards).length) {", "if (!Object.values(S.cards).some(Boolean)) {"), ("Object.values(S.cards).forEach(c => c.due = 0);", "Object.values(S.cards).forEach(c => { if (c) c.due = 0; });"),
+             ("Object.keys(S.cards).filter(id => findVocab(id)", "Object.keys(S.cards).filter(id => S.cards[id] && findVocab(id)")]
 
 # Reserve space for scene images inside the transcript so lazy loading does not shift the lines.
 CSS_ADD = "\n.tframe img{aspect-ratio:16/9;object-fit:cover;background:rgba(127,127,127,.15)}\n.transcript{overscroll-behavior:contain}\n"

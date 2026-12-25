@@ -8,8 +8,8 @@ export default {
  "kbq-107.js": "2c4bd34b3c",
  "kbq-110.js": "a811b55fc2",
  "kursbuch.css": "a9f9ec7caf",
- "kursbuch.js": "ce8ee35929",
+ "kursbuch.js": "2c72a18407",
  "reader.css": "0316a27e59",
  "reader.js": "7ff5d3976d",
- "patch_app.py": "d27af2bec7"
+ "patch_app.py": "14859c56b9"
 };

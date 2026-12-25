@@ -555,18 +555,33 @@ var worker_default = {
     return res;
   }
 };
-// SYNC-03: keep the stored course-book answers unless the incoming copy carries answers that are at least as new
-function keepKb(prevText, data) {
-  let pk; try { pk = (JSON.parse(prevText) || {}).kb; } catch (e) { return data; }
-  if (!pk || typeof pk !== "object") return data;
-  const nk = data.kb;
-  // questions on the pages: the best result of all devices stays, whichever copy is newer
-  const q = Object.assign({}, pk.q || {}); if (nk && nk.q) for (const k of Object.keys(nk.q)) q[k] = Math.max(+q[k] || 0, +nk.q[k] || 0);
-  if (Object.keys(q).length) { if (nk && typeof nk === "object") nk.q = q; pk.q = q; }
-  if (nk && typeof nk === "object" && (+nk.t || 0) >= (+pk.t || 0)) return data;
-  return Object.assign({}, data, { kb: pk });
+// Two devices of one student: every save is joined with the stored copy, entry by entry (the newer copy wins where both have the same
+// entry), so that what one device does not know yet is never taken off by its save.
+const isMap = (x) => !!x && typeof x === "object" && !Array.isArray(x);
+const joinMaps = (older, newer) => { const o = { ...older, ...newer }; for (const k of Object.keys(older)) if (isMap(older[k]) && isMap(newer[k])) { o[k] = { ...older[k], ...newer[k] };
+  if (k === "ex") for (const e of Object.keys(older[k])) { const a = older[k][e], b = newer[k][e]; if (a && b && +a.at > +b.at) o[k][e] = a; } } return o; };   // an exercise has its own time
+/** the course-book answers ("kb"): questions keep their best result, everything else entry by entry */
+const joinKb = (a, b) => { if (!isMap(a)) return b; if (!isMap(b)) return a; const nw = (+b.t || 0) >= (+a.t || 0) ? b : a, o = joinMaps(nw === a ? b : a, nw); o.t = Math.max(+a.t || 0, +b.t || 0);
+  const at = [a.at, b.at].filter(isMap).sort((x, y) => (+y.ts || 0) - (+x.ts || 0))[0]; if (at) o.at = at;
+  const q = {}; for (const m of [a.q, b.q]) for (const k of Object.keys(m || {})) q[k] = Math.max(+q[k] || 0, +m[k] || 0); if (Object.keys(q).length) o.q = q; return o; };
+/** stored copy + sent copy of a book */
+const joinBook = (prev, sent) => { if (!isMap(prev)) return sent; const newer = (+sent._t || 0) >= (+prev._t || 0), { kb: pk, ...p } = prev, { kb: sk, ...n } = sent, o = newer ? joinMaps(p, n) : joinMaps(n, p), kb = joinKb(pk, sk); if (kb) o.kb = kb;
+  if (p._t || n._t) o._t = Math.max(+p._t || 0, +n._t || 0); return o; };
+/** the word bank: the newest change of each word */
+const joinWords = (prev, sent) => { const w = { ...((prev && prev.w) || {}) }; for (const id of Object.keys(sent.w)) if (!w[id] || (+(sent.w[id] || {}).u || 0) >= (+w[id].u || 0)) w[id] = sent.w[id]; return { w }; };
+/** Reads, joins and writes; when another device wrote in between, reads and joins again. Returns the time of the stored copy, 0 = too large, -1 = too busy. */
+async function saveJoined(env, k, band, upd, join, max) {
+  for (let go = 0; go < 12; go++) {
+    if (go) await new Promise((r) => setTimeout(r, 15 + Math.random() * 60 * go));
+    const old = await env.PDB.prepare("SELECT data, updated FROM book_progress WHERE lic_key = ?1 AND band = ?2").bind(k, band).first(); let prev = null; try { prev = old ? JSON.parse(old.data) : null; } catch (e) {}
+    const txt = JSON.stringify(join(prev)), t = old ? Math.max(upd, +old.updated + 1) : upd; if (txt.length > max) return 0;
+    const w = old ? await env.PDB.prepare("UPDATE book_progress SET data = ?3, updated = ?4 WHERE lic_key = ?1 AND band = ?2 AND updated = ?5").bind(k, band, txt, t, old.updated).run()
+      : await env.PDB.prepare("INSERT OR IGNORE INTO book_progress (lic_key, band, data, updated) VALUES (?1, ?2, ?3, ?4)").bind(k, band, txt, t).run();
+    if (w.meta.changes) return t;
+  }
+  return -1;
 }
-__name(keepKb, "keepKb");
+__name(saveJoined, "saveJoined");
 async function handle(req, env) {
   {
     const u = new URL(req.url), p = decodeURIComponent(u.pathname), ip = req.headers.get("CF-Connecting-IP") || "0";
@@ -574,7 +589,7 @@ async function handle(req, env) {
     // site icon: the same files as dabeideutsch.com (browsers and search engines ask for /favicon.ico)
     if (/^\/(favicon\.ico|favicon\.svg|favicon-\d+x\d+\.png|apple-touch-icon\.png)$/.test(p)) return Response.redirect(MAIN + p, 301);
     if (!env.SECRET || env.SECRET.length < 24 || !env.ADMIN_PASSWORD) return new Response("Server not configured: set SECRET and ADMIN_PASSWORD.", { status: 500 });
-    // ---------- progress sync: one copy per licence key and book, newest write wins, merged on the device ----------
+    // ---------- progress sync: one copy per licence key and book, joined on the device and here ----------
     if (p === "/api/progress") {
       const s = await readSession(env, req);
       if (!s) return json({ ok: false, error: "login" }, 401);
@@ -592,13 +607,9 @@ async function handle(req, env) {
         let b; try { b = JSON.parse(txt); } catch (e) { return json({ ok: false }, 400); }
         if (!b || typeof b.data !== "object" || Array.isArray(b.data)) return json({ ok: false }, 400);
         const upd = Math.min(Date.now() + 6e4, +b.updated || Date.now());
-        // SYNC-03: the course-book answers ("kb") are written only by the course-book page, which merges before it writes.
-        // A book app sends the whole band copy, with an old "kb" or none: the stored answers are kept unless the
-        // incoming ones are at least as new (kb.t), so opening a book never puts older answers back.
-        const prev = await env.PDB.prepare("SELECT data FROM book_progress WHERE lic_key = ?1 AND band = ?2").bind(k, band).first();
-        if (prev) b.data = keepKb(prev.data, b.data);
-        await env.PDB.prepare("INSERT INTO book_progress (lic_key, band, data, updated) VALUES (?1, ?2, ?3, ?4) ON CONFLICT(lic_key, band) DO UPDATE SET data = excluded.data, updated = excluded.updated WHERE excluded.updated >= book_progress.updated").bind(k, band, JSON.stringify(b.data), upd).run();
-        return json({ ok: true, updated: upd });
+        const t = await saveJoined(env, k, band, upd, (prev) => joinBook(prev, b.data), 800000);
+        if (t < 1) return json({ ok: false, error: t ? "busy" : "too large" }, t ? 503 : 413);
+        return json({ ok: true, updated: t });
       }
       return json({ ok: false }, 405);
     }
@@ -619,8 +630,9 @@ async function handle(req, env) {
         let b; try { b = JSON.parse(txt); } catch (e) { return json({ ok: false }, 400); }
         if (!b || !b.data || typeof b.data.w !== "object" || Array.isArray(b.data.w) || Object.keys(b.data.w).length > 5000) return json({ ok: false }, 400);
         const upd = Math.min(Date.now() + 6e4, +b.updated || Date.now());
-        await env.PDB.prepare("INSERT INTO book_progress (lic_key, band, data, updated) VALUES (?1, 0, ?2, ?3) ON CONFLICT(lic_key, band) DO UPDATE SET data = excluded.data, updated = excluded.updated").bind(k, JSON.stringify({ w: b.data.w }), upd).run();
-        return json({ ok: true, updated: upd });
+        const t = await saveJoined(env, k, 0, upd, (prev) => joinWords(prev, b.data), 1500000);
+        if (t < 1) return json({ ok: false, error: t ? "busy" : "too large" }, t ? 503 : 413);
+        return json({ ok: true, updated: t });
       }
       return json({ ok: false }, 405);
     }

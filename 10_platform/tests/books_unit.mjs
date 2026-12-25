@@ -95,11 +95,10 @@ ok("paid licence: the whole book (13 chapters, no trial mark)", js.includes("GEH
   ok("the Kursbuch page loads kursbuch.js and .css with ?v=", src.includes('dv("kursbuch.js")') && src.includes('dv("kursbuch.css")'));
   ok("book pages load app.js and app.css with the patch_app.py version (?v=)", src.includes('app.js?v=${AV["patch_app.py"]') && src.includes('app.css?v=${AV["patch_app.py"]')); }
 // ---- SYNC-03: a book app's write never puts older course-book answers ("kb") back on the server ----
-{ const rows = new Map();   // minimal D1 stand-in: book_progress (lic_key, band) → { data, updated }
-  env.PDB = { prepare: (sql) => ({ bind: (...a) => ({
-    first: async () => { const r = rows.get(a[0] + "|" + (/band = 0/.test(sql) ? 0 : a[1])); return r ? { ...r } : null; },
-    run: async () => { const band = /VALUES \(\?1, 0,/.test(sql) ? 0 : a[1], key = a[0] + "|" + band, data = band === 0 ? a[1] : a[2], upd = band === 0 ? a[2] : a[3], cur = rows.get(key);
-      if (!cur || band === 0 || upd >= cur.updated) rows.set(key, { data, updated: upd }); return {}; } }) }) };
+{ const { DatabaseSync } = await import("node:sqlite"), db = new DatabaseSync(":memory:"), wait = () => new Promise((r) => setTimeout(r, Math.random() * 8));   // the real SQL; every query takes a moment, as on the network
+  db.exec("CREATE TABLE book_progress (lic_key TEXT, band INTEGER, data TEXT, updated INTEGER, PRIMARY KEY (lic_key, band))");
+  env.PDB = { prepare: (sql) => ({ bind: (...a) => { const st = db.prepare(sql.replace(/\?(\d)/g, ":p$1")), b = Object.fromEntries(a.map((v, i) => ["p" + (i + 1), v])); return {
+    first: async () => { await wait(); const r = st.get(b); await wait(); return r ? { ...r } : null; }, run: async () => { await wait(); const r = st.run(b); await wait(); return { meta: { changes: Number(r.changes) } }; } }; } }) };
   const K3 = "SYNC-THRE-EKBX-TEST"; store.set("lic:" + K3, JSON.stringify({ key: K3, name: "Sync", note: "manual", books: [1, 2], maxDevices: 3, active: true, devices: [] }));
   const ra = await go("https://books.dabeideutsch.com/api/activate", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ key: K3, id: "sync3", hw: "s3" }) });
   const ck = (ra.headers.get("Set-Cookie") || "").split(";")[0];
@@ -114,6 +113,14 @@ ok("paid licence: the whole book (13 chapters, no trial mark)", js.includes("GEH
   d = await get(); ok("SYNC-03: a write without course-book answers keeps the stored ones", d && d.kb && d.kb.a.x === "new" && d.notes[1] === "n3", JSON.stringify(d && d.kb));
   r = await put({ notes: { 1: "n3" }, kb: { a: { x: "newest" }, d: {}, t: t0 + 4000 } }, t0 + 4000);
   d = await get(); ok("SYNC-03: newer course-book answers replace the stored ones", d && d.kb && d.kb.a.x === "newest");
+  // two devices of one student at the same moment: nothing of either is lost
+  await Promise.all(Array.from({ length: 10 }, (_, i) => put({ ex: { ["1:e" + i]: { got: 1, max: 1, at: t0 + 5000 + i } }, done: { [i]: 1 }, kb: { a: { ["a" + i]: "x" + i }, d: { ["p" + i]: 1 }, q: { "1-4": 50 + i }, t: t0 + 5000 + i }, _t: t0 + 5000 + i }, t0 + 5000 + i)));
+  d = await get(); ok("10 saves at once: every exercise, tick and answer is there", [...Array(10).keys()].every((i) => d.ex["1:e" + i] && d.done[i] && d.kb.a["a" + i] === "x" + i && d.kb.d["p" + i]) && d.kb.q["1-4"] === 59 && d.kb.a.x === "newest", JSON.stringify(d).slice(0, 200));
+  await put({ ex: { "1:e0": { got: 0, max: 1, at: t0 + 4000 } }, _t: t0 + 9000 }, t0 + 9000); d = await get(); ok("an older result of an exercise does not replace the newer one, and a copy that knows less removes nothing", d.ex["1:e0"].got === 1 && !!d.ex["1:e9"], JSON.stringify(d.ex["1:e0"]));
+  await put({ kb: { d: { p1: 0 }, a: { a1: "" }, t: t0 + 9500 }, _t: t0 + 9500 }, t0 + 9500); d = await get(); ok("a tick and an answer that were taken back stay away", d.kb.d.p1 === 0 && d.kb.a.a1 === "" && d.kb.d.p2 === 1);
+  const words = (w) => go("https://books.dabeideutsch.com/api/words", { method: "PUT", headers: { Cookie: ck, "content-type": "application/json" }, body: JSON.stringify({ data: { w }, updated: Date.now() }) }), bank = async () => (await (await go("https://books.dabeideutsch.com/api/words", { headers: { Cookie: ck } })).json()).data.w;
+  await Promise.all(Array.from({ length: 10 }, (_, i) => words({ ["w" + i]: { de: "Wort" + i, u: 100 + i }, all: { box: i, u: 100 + i } }))); let wb = await bank(); ok("10 word lists at once: every word is there, the newest change of a word counts", [...Array(10).keys()].every((i) => wb["w" + i]) && wb.all.box === 9, JSON.stringify(Object.keys(wb)));
+  await words({ w3: { x: 1, u: 500 } }); await words({ w3: { de: "Wort3", u: 103 } }); wb = await bank(); ok("a word taken off the list stays off", wb.w3.x === 1);
   delete env.PDB; }
 // recordings of our own (R2, bucket dabei-uploads, book/) behind the same licence check as the publisher's (KV)
 { store.set("dabei:kb:/band101", JSON.stringify({ units: [{ id: "NWU-A1-001", book: "NWU-A1", pages: [{ n: 1, p: 1, els: [], aud: ["1.02", "1.03", "1.04"] }] }] }));

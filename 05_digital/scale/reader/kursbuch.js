@@ -155,7 +155,7 @@
       box._key = kd;
     }
     var dn = el("label", "kb-done"), cb = el("input"); cb.type = "checkbox"; cb.checked = !!S.d[id];
-    cb.onchange = function () { if (cb.checked) S.d[id] = 1; else delete S.d[id]; box.classList.toggle("ok", cb.checked); save(); };
+    cb.onchange = function () { if (cb.checked) S.d[id] = 1; else S.d[id] = 0; box.classList.toggle("ok", cb.checked); save(); };
     dn.appendChild(cb); dn.appendChild(document.createTextNode(" " + t("done"))); h.appendChild(dn);
     box.classList.toggle("ok", !!S.d[id]);
     return box;
@@ -258,7 +258,7 @@
     try { list = JSON.parse(S.a[key] || "[]"); } catch (e) { list = []; }
     function store() {
       list = list.filter(function (n) { return n[2] && n[2].trim(); });
-      if (list.length) S.a[key] = JSON.stringify(list); else delete S.a[key];
+      if (list.length) S.a[key] = JSON.stringify(list); else S.a[key] = "";
       wn.textContent = list.length ? list.length + " " + t("wrN") : ""; save();
     }
     function store0() { wn.textContent = list.length ? list.length + " " + t("wrN") : ""; }
@@ -290,7 +290,7 @@
   }
   // a page is ticked at its top or in the card below its group: both boxes always say the same
   function tickPage(id, on) {
-    if (on) S.d[id] = 1; else delete S.d[id];
+    S.d[id] = on ? 1 : 0;   // 0, not removed: the other devices take it over too
     [].forEach.call(document.querySelectorAll("input[data-pg='" + id + "']"), function (c) { c.checked = on; }); save(); quizHeads();
   }
   function quizHeads() { [].forEach.call(document.querySelectorAll(".kb-q"), function (c) { if (c._head) c._head(); }); }
@@ -420,7 +420,7 @@
         w.setAttribute("lang", "de"); w.dir = "ltr";
         var sp = el("button", "kb-say", "🔊"); sp.type = "button"; sp.title = t("listen"); sp.onclick = function () { speak((v.a ? v.a + " " : "") + v.w.split(",")[0]); };
         var id = u.id + ":v" + i, f = el("input", "kb-vm"); f.type = "text"; f.placeholder = t("mean"); f.value = S.a[id] || ""; f.setAttribute("aria-label", t("mean") + ": " + v.w);
-        f.oninput = function () { if (f.value) S.a[id] = f.value; else delete S.a[id]; save(); };
+        f.oninput = function () { S.a[id] = f.value; save(); };
         row.appendChild(sp); row.appendChild(w); row.appendChild(f); tb.appendChild(row);
       });
       main.appendChild(wv);
@@ -535,7 +535,7 @@
   window.DabeiKB = { get S() { return S; }, get UNIT() { return UNIT; }, get D() { return D; }, save: save, push: function () { clearTimeout(timer); return push(); }, label: function (u) { return unitLabel(u); },
     text: function (a, z) { var u = UNIT, out = []; u.pages.forEach(function (pg) { if (pg.n < a || pg.n > z) return; var pre = u.id + ":" + pg.n + ":", G = {}, O = [];
       Object.keys(S.a).filter(function (k) { return k.indexOf(pre) === 0 && String(S.a[k]).trim(); }).sort(function (x, y) { return x.localeCompare(y, "de", { numeric: true }); }).forEach(function (k) { var r = k.slice(pre.length).split(":"), ex = r[0], v = S.a[k]; if (r[r.length - 1] === "w") { try { v = JSON.parse(v).map(function (n) { return n[2]; }).filter(Boolean).join(" · "); } catch (e) {} } if (!v) return; if (!G[ex]) { G[ex] = []; O.push(ex); } G[ex].push(String(v).trim()); });
-      var done = Object.keys(S.d).filter(function (k) { return k.indexOf(pre) === 0; }).length;
+      var done = Object.keys(S.d).filter(function (k) { return S.d[k] && k.indexOf(pre) === 0; }).length;
       if (O.length || done) out.push("Seite " + (pg.p > 0 ? pg.p : pg.n) + (done ? " ✓" : "")); O.forEach(function (ex) { out.push((/^(page|_)$/.test(ex) ? "" : "Übung " + ex + ": ") + G[ex].join(" · ")); }); }); Object.keys(S.q || {}).forEach(function (k) { var r = k.split("-"); if (+r[0] <= z && +r[1] >= a && window.DabeiKBQ && DabeiKBQ[k]) out.push("Fragen zu den Seiten " + k + ": " + S.q[k] + " %"); }); return out.join("\n"); } };
   function frame() {
     root.innerHTML = "";
