@@ -33,7 +33,7 @@ const B = (process.env.BASE || 'http://127.0.0.1:8788'), out = (m) => console.lo
     await s.click(`[data-send="${id}"]`); await s.waitForTimeout(2200);
   }
   // the rest of the required homework (later weeks) through the API, so the level exam opens in step 7
-  await s.evaluate(() => fetch('/api/me/assignments').then((r) => r.json()).then(async (j) => { for (const a of j.items.filter((x) => x.required && x.status !== 'submitted' && x.status !== 'reviewed')) await fetch('/api/me/submit', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ assignment_id: a.id, text: 'Ich heiße Mariam und ich komme aus Kairo. Ich lerne jeden Tag Deutsch.' }) }); }));
+  await s.evaluate(() => { const up = () => fetch('/api/upload?kind=hw', { method: 'POST', headers: { 'content-type': 'audio/webm' }, body: new Uint8Array([0x1a, 0x45, 0xdf, 0xa3, ...Array(4000).fill(7)]) }).then((r) => r.json()).then((r) => r.key); return fetch('/api/me/assignments').then((r) => r.json()).then(async (j) => { for (const a of j.items.filter((x) => x.required && x.status !== 'submitted' && x.status !== 'reviewed')) await fetch('/api/me/submit', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ assignment_id: a.id, text: 'Ich heiße Mariam und ich komme aus Kairo. Ich lerne jeden Tag Deutsch.', ...(a.kind === 'audio' ? { audio_key: await up() } : {}) }) }); }); });
   out('HOMEWORK statuses: ' + (await s.$$eval('.hw .st', (e) => e.map((x) => x.innerText).join(' | '))) + ' | AI boxes: ' + (await s.$$eval('.aibox', (e) => e.length)));
   await s.screenshot({ path: __P.join(__OUT, 'p3_hw.png'), fullPage: true });
   // 4 trainer reviews

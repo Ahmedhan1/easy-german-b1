@@ -31,6 +31,10 @@ assert(['127.0.0.1', 'localhost'].includes(new URL(base).hostname));
       const input = route.request().postDataJSON();
       return route.continue({ postData: JSON.stringify({ ...input, version: 'stale' }) });
     });
+    // nothing answered yet: nothing is sent and the page says what is missing
+    await ctrl.click(); await p.waitForFunction(() => document.querySelector('.qres')?.textContent.trim().length > 10); assert.equal(counts(), 0);
+    const one = () => p.locator('.qz .o:not(.done .o)').first().click();   // one question answered, the others left blank
+    await one();
     let res = submit();
     await ctrl.click();
     assert.equal((await res).status(), 409);
@@ -39,13 +43,14 @@ assert(['127.0.0.1', 'localhost'].includes(new URL(base).hostname));
     if (process.env.SHOTS) await p.screenshot({path:process.env.SHOTS+'/quiz-stale-ar.png'});
     await p.unroute('**/api/me/course/check');
     await p.waitForEvent('load'); await ctrl.waitFor();   // the new questions open by themselves, on the same lesson
+    await one();
     res = submit();
     await ctrl.click();
     const fresh = await res;
     assert(fresh.request().postDataJSON().version?.length >= 32);
     const marked = await fresh.json();
     assert.equal(fresh.status(), 200);
-    assert.equal(marked.right, 0);
+    assert(marked.right <= 1);
     assert.equal(marked.keys, null);
     assert.equal(counts(), 1);
     assert(await p.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth));
@@ -54,6 +59,6 @@ assert(['127.0.0.1', 'localhost'].includes(new URL(base).hostname));
     assert.equal(state.weeks[0].items[0].tries, 1);
     const denied = await b.newContext();
     assert.equal((await denied.request.post(base + '/api/me/course/check', {data:{lv:'A1',k:'gram',id:'a1-sein-haben',ans:[]}})).status(),401);
-    console.log('PASS stale quiz rejected without an attempt, valid browser version persisted, blank scored zero, mobile fit, guest denied');
+    console.log('PASS stale quiz rejected without an attempt, valid browser version persisted, an empty check is not sent, blanks are wrong, mobile fit, guest denied');
   } finally { await b.close(); }
 })().catch(e => { console.error(e); process.exitCode = 1; });

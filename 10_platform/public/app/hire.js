@@ -240,7 +240,7 @@ window.DDHire = (ctx) => {
       sb.addEventListener("click", (e) => { const b = e.target.closest("[data-show]"); if (b) { document.getElementById("hzSo" + b.dataset.show).classList.remove("hide"); b.remove(); } });
     },
     async write(u, S) {
-      const w = u.write, h = handed(u.id, "w"), dk = "dd_hire_w_" + u.id, cnt = (t) => t.split(/\s+/).filter(Boolean).length;
+      const w = u.write, h = handed(u.id, "w"), dk = kit.dkey ? kit.dkey("dd_hire_w_" + u.id) : "dd_hire_w_" + u.id, cnt = (t) => t.split(/\s+/).filter(Boolean).length;
       S.innerHTML = `<div class="card"><p class="mt0 de" dir="ltr"><b>${esc(w.de)}</b></p>${lang === "ar" ? `<p class="small muted">${esc(w.ar)}</p>` : ""}<p class="small muted">${w.min}–${w.max} ${L.words} · ${L.wX}</p>
         ${h ? status(h) : `<textarea class="inp" id="hzWt" rows="9" dir="ltr" lang="de" style="width:100%;font-size:16px">${esc(localStorage.getItem(dk) || "")}</textarea>
         <div style="display:flex;gap:8px;align-items:center;margin-top:8px"><span class="small muted" id="hzWc"></span><button type="button" class="btn gold" id="hzWs">${L.send}</button><span class="msg" id="hzWm"></span></div>`}</div>

@@ -82,6 +82,8 @@
   // The server does not answer (daily request limit reached, outage): the page then works with the last known account data
   // of this browser (kept at most 7 days, without phone, e-mail and birth data), so the lessons still open; progress stays
   // here and is sent later. The content files keep their own check on the server.
+  // before signing out: what is not saved yet goes to this account (3 s at most)
+  let LEARN = null; const bye = () => (LEARN ? Promise.race([LEARN.kit.flush(), new Promise((r) => setTimeout(r, 3000))]).catch(() => {}) : Promise.resolve());
   const MEK = "dd_me", forget = () => { try { localStorage.removeItem(MEK); } catch {} };
   const early = window.__me && window.__me.l === lang ? window.__me.q : null; window.__me = null;   // asked for by the page head already
   let ME = await api0("/api/me?pre=1&l=" + lang, early).catch(() => ({ down: true }));
@@ -135,7 +137,7 @@
       <span>👀 <b>وضع المعاينة</b><span class="pvx">: أنت ترى المنصة مثل طالب مشترك في كل المستويات والكتب. ما تنجزه هنا لا يظهر للمدرّبين ولا في الإحصائيات، ولا يوجد شهادات ولا حجز حقيقي.</span></span>
       <span style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><label class="small pvx" for="pvLv">المستوى</label><select class="f small" id="pvLv" aria-label="المستوى" style="width:auto">${["A1", "A2", "B1", "B2", "C1"].map((l) => `<option${l === cur ? " selected" : ""}>${l}</option>`).join("")}</select><a class="btn navy sm" href="/admin/" aria-label="لوحة التحكم">↩<span class="pvx"> لوحة التحكم</span></a><button type="button" class="btn soft sm" id="pvExit" aria-label="خروج من المعاينة">✕<span class="pvx"> خروج من المعاينة</span></button></span></div>`);
     // leave the preview: the student session of the preview account ends, the admin session stays (audit #23)
-    $("#pvExit").onclick = async () => { leaving = true; forget(); await post("/api/auth/logout", {}); location.replace("/admin/"); };
+    $("#pvExit").onclick = async () => { leaving = true; forget(); await bye(); await post("/api/auth/logout", {}); location.replace("/admin/"); };
     $("#pvLv").onchange = async (e) => { e.target.disabled = true; const r = await post("/api/me/preview-level", { level: e.target.value }); if (r.ok) location.reload(); else { e.target.disabled = false; alert("لم يتغيّر المستوى، جرّب مرة أخرى."); } };
   }
   // a trainer looks at the platform as this student sees it (admin: «شوف منصته»): reading only, with the way back
@@ -146,6 +148,7 @@
   const DL = window.DDLearn({ V, lang, esc, icon, api, top: (t, x = "") => `<div class="topline"><h2>${t}</h2>${x}</div>`, booksTo: (to) => "/api/me/books?to=" + encodeURIComponent(to), C, ent: ME.ent, pre: PRE, uid: ME.user.id, level: ME.level || (ME.placement && ME.placement.level) || "" });
   // daily reading (reading.js): only when the server says this account may read (settings.reading)
   const DR = ME.reading && window.DDReading ? window.DDReading({ V, lang, esc, icon, api, post, level: String(ME.level || (ME.placement && ME.placement.level) || "").slice(0, 2), top: (t, x = "") => `<div class="topline"><h2>${t}</h2>${x}</div>` }) : null;
+  LEARN = DL;
   const DI = window.DDInterview({ V, lang, esc, icon, top: (t, x = "") => `<div class="topline"><h2>${t}</h2>${x}</div>`, uid: ME.user.id });
   DL.labels.interview = DI.label; DL.labels.interviewX = DI.labelX;
   const DH = window.DDHire({ V, lang, esc, icon, top: (t, x = "") => `<div class="topline"><h2>${t}</h2>${x}</div>`, kit: DL.kit, ent: ME.ent });
@@ -203,7 +206,7 @@
     <div class="foot"><span class="un">${esc(ME.user.name)}</span><br><a href="#" id="logout" style="color:#AEB8D0">${X.out}</a></div>
     <div class="nscrim" data-mclose></div><nav class="bnav" id="bnav" aria-label="${MN.main}">${BK.map((k) => `<button type="button" data-bv="${k}">${icon(tabs.find((t) => t[0] === k)[1])}<span>${lab(k)}</span>${k === "msgs" ? `<span class="b" id="unreadB">${ME.unread || ""}</span>` : ""}</button>`).join("")}<button type="button" data-menu aria-controls="navSheet" aria-expanded="false">${icon("menu-2")}<span>${MN.menu}</span>${BK.includes("msgs") ? "" : `<span class="b" id="unreadB">${ME.unread || ""}</span>`}</button></nav>`;
   document.documentElement.classList.add("has-bnav"); NFX.badge(); if ($("#bell")) $("#bell").onclick = () => go("alerts");
-  $("#logout").onclick = async (e) => { e.preventDefault(); leaving = true; forget(); await post("/api/auth/logout", {}); location.replace("/"); };
+  $("#logout").onclick = async (e) => { e.preventDefault(); leaving = true; forget(); await bye(); await post("/api/auth/logout", {}); location.replace("/"); };
   // Dabei Arcade: the link appears only when the server opens it for this account (switched off = nothing shown)
   if (ME.arcade_open && !$("#arcLink")) {   // comes with /api/me (no request of its own)
     const a = document.createElement("a"); a.id = "arcLink"; a.href = "/arcade/"; a.className = "arcl";
@@ -620,9 +623,9 @@
         <hr style="border:0;border-top:1px solid #eee;margin:18px 0"><p style="display:flex;gap:8px;flex-wrap:wrap;margin:0"><a class="btn soft sm" href="#profile" data-go="profile" style="white-space:normal;max-width:100%">${icon("user-check")} ${ST.prof}</a><button type="button" class="btn soft sm" id="tourAgain">🧭 ${{ ar: "الجولة التعريفية وهدفي", en: "Tour and my goal", de: "Rundgang und mein Ziel" }[lang]}</button><button type="button" class="btn soft sm" id="acctOut" style="color:var(--red)">⎋ ${X.out}</button><button type="button" class="btn soft sm" id="acctOutAll" style="color:var(--red)">⎋ ${{ ar: "خروج من كل الأجهزة", en: "Sign out on all devices", de: "Auf allen Geräten abmelden" }[lang]}</button></p></div>`;
       if (active) V.insertAdjacentHTML("beforeend", DK.parentCard());
       $("#tourAgain").onclick = () => { if (window.__ddWel) window.__ddWel.show(); };
-      $("#acctOut").onclick = async () => { leaving = true; forget(); await post("/api/auth/logout", {}); location.replace("/"); };
+      $("#acctOut").onclick = async () => { leaving = true; forget(); await bye(); await post("/api/auth/logout", {}); location.replace("/"); };
       // SEC-08: ends this account's sessions on every phone and computer, this one included
-      $("#acctOutAll").onclick = async () => { leaving = true; await post("/api/auth/logout-all", {}); location.replace("/"); };
+      $("#acctOutAll").onclick = async () => { leaving = true; await bye(); await post("/api/auth/logout-all", {}); location.replace("/"); };
       $("#pf").onsubmit = async (e) => { e.preventDefault(); const d = Object.fromEntries(new FormData(e.target));
         if (!d.password) delete d.password; if ((d.email || "") === (U.email || "")) delete d.email; if (!d.password && d.email === undefined) delete d.current;
         const res = await post("/api/me/profile", d); const pm = $("#pm"); if (pm) { pm.className = "msg " + (res.ok ? "ok" : "err"); pm.textContent = res.ok ? X.saved : res.error; }

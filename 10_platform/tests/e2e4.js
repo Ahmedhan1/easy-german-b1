@@ -42,8 +42,8 @@ const B = (process.env.BASE || 'http://127.0.0.1:8788'), out = (m) => console.lo
   // 5 level exam -> exam certificate with points
   await a.click('button[data-v=students]'); await a.waitForSelector('#stT'); const sid = await a.$eval(`#stT tr[data-q*="${EM}"] [data-enroll]`, (e) => e.dataset.enroll).catch(() => null);
   if (sid) { await a.click(`#stT tr[data-q*="${EM}"] details summary`); await a.check(`[data-lv="${sid}"][value=A1]`); a.once('dialog', (d) => d.accept()); await a.click(`[data-enroll="${sid}"]`); await a.waitForTimeout(1200);
-    const ids = await s.evaluate(() => fetch('/api/me/assignments').then((r) => r.json()).then((j) => j.items.filter((x) => x.required).map((x) => x.id)));
-    for (const x of ids) await s.evaluate((x) => fetch('/api/me/submit', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ assignment_id: x, text: 'Ich heiße Nour und ich komme aus Alexandria in Ägypten.' }) }), x);
+    const ids = await s.evaluate(() => fetch('/api/me/assignments').then((r) => r.json()).then((j) => j.items.filter((x) => x.required).map((x) => [x.id, x.kind])));
+    for (const x of ids) await s.evaluate(async ([x, kind]) => { const up = () => fetch('/api/upload?kind=hw', { method: 'POST', headers: { 'content-type': 'audio/webm' }, body: new Uint8Array([0x1a, 0x45, 0xdf, 0xa3, ...Array(4000).fill(7)]) }).then((r) => r.json()).then((r) => r.key); return fetch('/api/me/submit', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ assignment_id: x, text: 'Ich heiße Nour und ich komme aus Alexandria in Ägypten.', ...(kind === 'audio' ? { audio_key: await up() } : {}) }) }); }, x);
     // the speaking part needs a recording (no recording = no pass)
     const ex = await s.evaluate(async (ans) => { const up = await fetch('/api/upload?kind=hw', { method: 'POST', headers: { 'Content-Type': 'audio/webm' }, body: new Uint8Array(4000).fill(7) }).then((r) => r.json());
       await fetch('/api/me/exam', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'start' }) });   // the server keeps the exam clock (EX-05)

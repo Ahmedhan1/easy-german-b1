@@ -19,7 +19,11 @@ if (!['localhost','127.0.0.1'].includes(new URL(L).hostname)) throw new Error('M
 const fixtureIP = '192.0.2.' + (1 + Date.now() % 250);
 const cookieOf = (r) => (r.headers.get('set-cookie') || '').split(';')[0];
 const call = async (path_, body, cookie, method) => { const r = await fetch(L + path_, { method: method || (body ? 'POST' : 'GET'), headers: { 'content-type': 'application/json', 'CF-Connecting-IP':fixtureIP, ...(cookie ? { Cookie: cookie } : {}) }, body: body ? JSON.stringify(body) : undefined, redirect: 'manual' });
-  let j = null; try { j = await r.json(); } catch {} return { s: r.status, j, r }; };
+  let j = null; try { j = await r.json(); } catch {}
+  if (path_ === '/api/me/submit' && j && j.need === 'audio' && !body.audio_key) {   // a speaking task: record and send again, like a student
+    const up = await (await fetch(L + '/api/upload?kind=hw', { method: 'POST', headers: { 'content-type': 'audio/webm', 'CF-Connecting-IP': fixtureIP, Cookie: cookie }, body: Buffer.concat([Buffer.from([0x1a, 0x45, 0xdf, 0xa3]), Buffer.alloc(4000, 7)]) })).json();
+    if (up.key) return call(path_, { ...body, audio_key: up.key }, cookie, method); }
+  return { s: r.status, j, r }; };
 // the questions of a lesson with their answers, read from the content files on disk (the browser never gets them)
 const arr = (q) => (q || []).map((x) => Array.isArray(x) ? { t: 'mc', q: x[0], o: x[1], a: x[2] } : x);
 function keyOf(lv, k, id) {
@@ -184,8 +188,10 @@ const QK = ['gram', 'voc', 'read', 'hear', 'fun', 'test'];
   } else {
     // twice: while the sent-back one is open, the homework after it waits for it
     for (let k = 0; k < 2; k++) for (const a of await hwOf(1)) if (!a.lock && (a.mark || {}).st !== 'pass') await call('/api/me/submit', { assignment_id: a.id, text: 'Ich heiße Mona. Ich komme aus Kairo, ich bin 25 und lerne Deutsch. [mock-score:80]', lang: 'en' }, S1);
+    // a recording is marked by what is heard, so the trainer gives the speaking task its 80
+    for (const a of await hwOf(1)) if (a.kind === 'audio' && a.submission) await call('/api/admin/queue', { id: a.submission.id, grade: 80, feedback: 'Gut gemacht.' }, TR);
     S = (await call('/api/me/course?lv=A1', null, S1)).j;
-    ok('failed homework handed in again: AI mark exactly 80 % completes week 1 (provisional)', S.weeks[0].done && S.weeks[1].open && core(S, 1).filter((o) => o.asg).every((o) => o.st === 'pass' && o.by === 'ai' && o.g === 80), JSON.stringify(core(S, 1).filter((o) => o.asg).map((o) => [o.k, o.st, o.by, o.g])));
+    ok('failed homework handed in again: AI mark exactly 80 % completes week 1 (provisional)', S.weeks[0].done && S.weeks[1].open && core(S, 1).filter((o) => o.asg).every((o) => o.st === 'pass' && (o.k === 'speak' || o.by === 'ai') && o.g === 80), JSON.stringify(core(S, 1).filter((o) => o.asg).map((o) => [o.k, o.st, o.by, o.g])));
   }
   ok('week 2 opens automatically: its first lesson is open, «continue» points to it', !core(S, 2)[0].lock && S.next && S.next.w === 2);
   sess = (await call('/api/me/sessions', null, S1)).j;
