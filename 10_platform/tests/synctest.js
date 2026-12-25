@@ -1,7 +1,7 @@
 // Run from 10_platform: BASE=http://127.0.0.1:8788 node tests/synctest.js  (see tests/README.md)
 const __P = require('path'), __OS = require('os'), __FX = __P.join(__dirname, 'fixtures'), __OUT = process.env.OUT || __OS.tmpdir();
 const { chromium } = require('playwright');
-const B = 'http://127.0.0.1:8799/band21/';
+const B = process.env.BOOK || 'http://127.0.0.1:8799/band21/';
 let server = null, puts = 0, pass = 0, fail = 0;
 const ok = (name, c) => { c ? pass++ : fail++; console.log((c ? 'OK   ' : 'FAIL ') + name); }; // fake /api/progress with the same rules as the Worker
 const route = async (r) => { const q = r.request(); if (q.method() === 'GET') return r.fulfill({ contentType: 'application/json', body: JSON.stringify({ ok: true, data: server ? server.data : null, updated: server ? server.updated : 0 }) });
