@@ -137,6 +137,13 @@ def main():
     for t in texts: assert not t.get("img") or os.path.exists(os.path.join(OUT, "img", t["img"])), t["id"] + ": image missing " + t["img"]
     G = read_grammar(texts); json.dump({"topics": G}, open(os.path.join(OUT, "grammar.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     import gram_places; gram_places.main()   # the passages that show the rule, inside the lesson
+    HD = json.load(open(os.path.join(SRC, "heard.json"), encoding="utf-8")); VD = os.path.join(OUT, "..", "app", "vq"); os.makedirs(VD, exist_ok=True); keep = {v[0] for x in LV.values() for v in x}   # what is said in each lesson video, one small file per video (served without the Worker)
+    for f in os.listdir(VD):
+        if f[:-5] not in HD or f[:-5] not in keep: os.remove(os.path.join(VD, f))
+    for k, q in HD.items():
+        assert all(a[0] < b[0] for a, b in zip(q, q[1:])) and all(len(set(x[2])) == 3 for x in q), k
+        if k in keep: json.dump(q, open(os.path.join(VD, k + ".json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    print("videos with questions of their own:", len(os.listdir(VD)))
     print("grammar.json ok:", len(G), "topics,", sum(len(g["q"]) for g in G), "exercises,", sum(len(g["v"]) for g in G), "videos,", sum(1 for g in G if not g["v"]), "without video")
     B = read_beruf(); json.dump(B, open(os.path.join(OUT, "beruf.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     print("beruf.json ok:", len(B["fields"]), "fields,", sum(len(f["units"]) for f in B["fields"]), "dialogues,", sum(len(f["w"]) for f in B["fields"]), "words")

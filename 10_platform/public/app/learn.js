@@ -234,7 +234,7 @@ const KIND = { gespraech: "", telefon: "", durchsage: "", interview: "", monolog
   const PLN = 50;
   const plSrc = (pl, n) => { const v = (pl.vids || []).slice(n * PLN, n * PLN + PLN); return v.length ? "https://www.youtube-nocookie.com/embed/" + v[0] + "?playlist=" + v.join(",") : pl.pl ? "https://www.youtube-nocookie.com/embed/videoseries?list=" + pl.pl : "https://www.youtube-nocookie.com/embed/" + pl.yt; };
   const plParts = (pl) => { const k = Math.ceil((pl.vids || []).length / PLN); return k > 1 ? `<div class="small" style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:4px 0"><b>${L.plPart}:</b>${Array.from({ length: k }, (_, i) => `<button type="button" class="btn sm ${i ? "soft" : "gold"}" data-plpart="${i}">${i * PLN + 1}–${Math.min((i + 1) * PLN, pl.vids.length)}</button>`).join("")}</div>` : ""; };
-  const ytBox = (src, title) => `<iframe class="ytbox" id="ytF" src="${esc(src)}${src.includes("?") ? "&" : "?"}rel=0&playsinline=1&cc_load_policy=1&cc_lang_pref=de&hl=de&enablejsapi=1&origin=${encodeURIComponent(location.origin)}" title="${esc(title)}" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+  const ytBox = (src, title, under = "") => `${under ? '<div class="lv-f">' : ""}<iframe class="ytbox" id="ytF" src="${esc(src)}${src.includes("?") ? "&" : "?"}rel=0&playsinline=1&cc_load_policy=1&cc_lang_pref=de&hl=de&enablejsapi=1&origin=${encodeURIComponent(location.origin)}" title="${esc(title)}" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>${under ? under + "</div>" : ""}
     <div class="small" style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:8px 0 2px"><b>${L.subs}:</b>${[["de", "Deutsch"], ["ar", "عربي"], ["en", "English"], ["off", L.noSubs]].map(([c, n]) => `<button type="button" class="btn ${c === "de" ? "gold" : "soft"} sm" data-cc="${c}">${n}</button>`).join("")}</div><p class="small muted" style="margin:2px 0 8px">${L.subsTip}</p>`;
   const wireCC = () => document.querySelectorAll("[data-cc]").forEach((b) => (b.onclick = () => {
     const f = document.getElementById("ytF"), c = b.dataset.cc; if (!f) return;
@@ -519,35 +519,56 @@ const KIND = { gespraech: "", telefon: "", durchsage: "", interview: "", monolog
     try { const s = history.state; if (s && s.v === b.dataset.view) history.replaceState({ ...s, lv: b.dataset.lv || null, id: null, p: null }, ""); } catch {} return true; };
 
   // ---------- the video inside a lesson: three stills to guess from, the embedded player, three stops with a question ----------
-  const VX = { ar: { h: "شاهد الموضوع في فيديو", b: "قبل المشاهدة: انظر إلى اللقطات الثلاث. ماذا يحدث؟ خمّن ثم شغّل.", w: "يتوقف الفيديو ثلاث مرات ويسألك.", now: "اسألني الآن", q: "ما معنى", say: "قل جملة واحدة بصوت عالٍ عمّا رأيته الآن. هذه البداية تساعدك:", said: "قلتها، أكمل", ok: "صحيح!", no: "ليست هذه. حاول مرة أخرى.", end: "أحسنت! الآن أكمل الدرس.", more: "فيديو آخر", fail: "إذا لم يعمل الفيديو، حدّث الصفحة." },
-    en: { h: "Watch the topic", b: "Before you watch: look at the three pictures. What happens? Guess, then press play.", w: "The video stops three times and asks you something.", now: "Ask me now", q: "What does this mean:", say: "Say one sentence out loud about what you just saw. This beginning helps you:", said: "I said it, go on", ok: "Correct!", no: "Not this one. Try again.", end: "Well done! Now go on with the lesson.", more: "Another video", fail: "If the video does not start, reload the page." },
-    de: { h: "Das Thema im Video", b: "Vor dem Sehen: Sieh dir die drei Bilder an. Was passiert? Rate und starte dann.", w: "Das Video stoppt dreimal und fragt dich etwas.", now: "Frag mich jetzt", q: "Was bedeutet", say: "Sag laut einen Satz über das, was du gerade gesehen hast. Dieser Anfang hilft dir:", said: "Gesagt, weiter", ok: "Richtig!", no: "Das passt nicht. Versuch es noch einmal.", end: "Gut gemacht! Mach jetzt mit der Lektion weiter.", more: "Noch ein Video", fail: "Wenn das Video nicht startet, lade die Seite neu." } }[lang] || {};
+  const VX = { ar: { h: "شاهد الموضوع في فيديو", b: "قبل المشاهدة: انظر إلى اللقطات الثلاث. ماذا يحدث؟ خمّن ثم شغّل.", w: (n) => `يتوقف الفيديو ${n === 2 ? "مرتين" : n + (n > 10 ? " مرة" : " مرات")} ويسألك.`, now: "اسألني الآن", q: "ما معنى", qs: "أي جملة سمعتها الآن؟", qg: "ما الكلمة الناقصة؟", qw: "أي كلمة سمعتها الآن؟", re: "اسمع المقطع مرة أخرى", of: (i, n) => `سؤال ${i} من ${n}`, say: "قل جملة واحدة بصوت عالٍ عمّا رأيته الآن. هذه البداية تساعدك:", said: "قلتها، أكمل", go: "أكمل الفيديو", ok: "صحيح!", no: "ليست هذه. حاول مرة أخرى أو اسمع المقطع من جديد.", end: "أحسنت! الآن أكمل الدرس.", fin: "أجبت عن كل أسئلة الفيديو.", hand: "سلّم إجاباتك", more: "فيديو آخر" },
+    en: { h: "Watch the topic", b: "Before you watch: look at the three pictures. What happens? Guess, then press play.", w: (n) => `The video stops ${n === 2 ? "twice" : n + " times"} and asks you something.`, now: "Ask me now", q: "What does this mean:", qs: "Which sentence did you just hear?", qg: "Which word is missing?", qw: "Which word did you just hear?", re: "Hear this part again", of: (i, n) => `Question ${i} of ${n}`, say: "Say one sentence out loud about what you just saw. This beginning helps you:", said: "I said it, go on", go: "Go on with the video", ok: "Correct!", no: "Not this one. Try again, or hear the part once more.", end: "Well done! Now go on with the lesson.", fin: "You answered all questions of the video.", hand: "Hand in your answers", more: "Another video" },
+    de: { h: "Das Thema im Video", b: "Vor dem Sehen: Sieh dir die drei Bilder an. Was passiert? Rate und starte dann.", w: (n) => `Das Video stoppt ${n === 2 ? "zweimal" : n + "-mal"} und fragt dich etwas.`, now: "Frag mich jetzt", q: "Was bedeutet", qs: "Welchen Satz hast du gerade gehört?", qg: "Welches Wort fehlt?", qw: "Welches Wort hast du gerade gehört?", re: "Diesen Teil noch einmal hören", of: (i, n) => `Frage ${i} von ${n}`, say: "Sag laut einen Satz über das, was du gerade gesehen hast. Dieser Anfang hilft dir:", said: "Gesagt, weiter", go: "Weiter im Video", ok: "Richtig!", no: "Das passt nicht. Versuch es noch einmal oder hör den Teil noch einmal.", end: "Gut gemacht! Mach jetzt mit der Lektion weiter.", fin: "Du hast alle Fragen zum Video beantwortet.", hand: "Antworten abgeben", more: "Noch ein Video" } }[lang] || {};
   const STARTS = ["Ich sehe …", "Die Person sagt, dass …", "Am Anfang …, dann …"];
+  // a YouTube player that stops at the seconds «stops» and shows a question in the panel A under the picture.
+  // draw(i) → html of question i; right(i, button) → true | false | null (null = not marked, go on) ; end() → html when all are answered
+  const YTN = "https://www.youtube-nocookie.com";
+  const vstop = (F, A, o) => {
+    const N = o.stops.length; let at = 0, open = 0, tm = 0, busy = 0, still = 0;
+    const cmd = (f, args = []) => { try { F.contentWindow.postMessage(JSON.stringify({ event: "command", func: f, args }), YTN); } catch {} };
+    const play = () => { still = 0; cmd("playVideo"); };
+    const next = () => { open = 0; at++; A.innerHTML = at >= N ? o.end() : ""; if (at >= N && o.done) o.done(); play(); };
+    const ask = () => { if (open || at >= N) return; open = 1; A.dataset.n = at; still = Date.now() + 1500; cmd("pauseVideo"); try { if (document.fullscreenElement) document.exitFullscreen(); } catch {}
+      A.innerHTML = `<div class="lv-a"><p class="lv-c">${esc(VX.of(at + 1, N))}</p>${o.draw(at)}<p class="small" data-m role="status"></p><button type="button" class="btn soft sm" data-lvr>${icon("volume")} ${esc(VX.re)}</button></div>`; A.scrollIntoView({ block: "nearest", behavior: "smooth" }); };
+    const again = () => { open = 0; still = Date.now() + 2500; A.innerHTML = ""; cmd("seekTo", [Math.max(at ? o.stops[at - 1] : 0, o.stops[at] - 25, 0), true]); cmd("playVideo"); };
+    const pick = async (a) => { if (!open || busy) return; busy = 1; const m = A.querySelector("[data-m]"), i = at, r = await o.right(i, a); busy = 0; if (!open || i !== at || !A.isConnected) return;
+      if (r === null) return next(); if (!r) { a.classList.add("bad"); a.disabled = true; m.textContent = VX.no; return; }
+      a.classList.add("good"); A.querySelectorAll("[data-lva]").forEach((b) => (b.disabled = true)); const x = typeof r === "string" ? r : ""; m.innerHTML = "✓ " + esc(VX.ok) + (x ? " " + mix(x) : "");
+      if (x) { A.querySelector("[data-lvr]").hidden = true; m.insertAdjacentHTML("afterend", `<button type="button" class="btn gold" data-lvg>${esc(VX.go)}</button>`); } else setTimeout(() => A.isConnected && open && i === at && next(), 900); };
+    const onMsg = (e) => { if (!F.isConnected) return off(); if (e.source !== F.contentWindow || e.origin !== YTN) return; let m; try { m = JSON.parse(e.data); } catch { return; } const i = (m && m.info) || {};
+      if (i.playerState === 1) { if (window.hush) window.hush(); if (open && Date.now() > still) { still = Date.now() + 1500; cmd("pauseVideo"); } }   // the question first, then the film
+      if (at < N && !open && Date.now() > still && (i.currentTime >= o.stops[at] || i.playerState === 0)) ask(); };
+    const off = () => { removeEventListener("message", onMsg); clearInterval(tm); }; addEventListener("message", onMsg);
+    tm = setInterval(() => { if (!F.isConnected) return off(); try { F.contentWindow.postMessage(JSON.stringify({ event: "listening", id: 1, channel: "widget" }), YTN); } catch {} }, 1000);
+    return { off, ask, click: (e) => { if (e.target.closest("[data-lvr]")) { again(); return true; } if (e.target.closest("[data-lvg]")) { next(); return true; } const a = e.target.closest("[data-lva]"); if (a) { pick(a); return true; } return false; } };
+  };
+  const lvOpts = (O) => `<div class="lv-o">${O.map(([t, r, de]) => `<button type="button" class="btn soft${de ? " de" : ""}"${de ? ' lang="de" dir="ltr"' : ""} data-lva="${r}">${esc(t)}</button>`).join("")}</div>`;
   let LVQ = null;   // the open lesson: { v: videos, t: title, w: [[word, ar, en]], p: [[phrase, ar, en]] }
   const lvid = (x, w, p) => { if (!(x.vid || []).length) return ""; LVQ = { v: x.vid, t: x.t && typeof x.t === "string" && x.t.length < 60 ? x.t : x.title || "", w: (w || []).filter((y) => y && y[1] && y[2]), p: p || [] };
     return `<section class="card lvid" id="lvid" aria-label="${esc(VX.h)}"></section>`; };
-  const lvidOpen = (n, auto) => {
-    const box = document.getElementById("lvid"), Q = LVQ; if (!box || !Q) return; const [id, t, sec] = Q.v[n], YT = "https://www.youtube-nocookie.com", shots = [1, 2, 3].map((k) => `https://i.ytimg.com/vi/${encodeURIComponent(id)}/hq${k}.jpg`);
-    const rnd = (a) => a.map((x) => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map((x) => x[1]), W = rnd(Q.w), me = (x) => (lang === "ar" ? x[1] : x[2]), quiz = W.length >= 3;
+  const VQ = {};   // questions made of what is said in one video (tools/watch_heard.py): [second, kind, [right, wrong, wrong], sentence]
+  const lvidOpen = async (n, auto) => {
+    const box = document.getElementById("lvid"), Q = LVQ; if (!box || !Q) return; const [id, t, sec] = Q.v[n], shots = [1, 2, 3].map((k) => `https://i.ytimg.com/vi/${encodeURIComponent(id)}/hq${k}.jpg`);
+    const rnd = (a) => a.map((x) => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map((x) => x[1]), W = rnd(Q.w), me = (x) => (lang === "ar" ? x[1] : x[2]);
     box.innerHTML = `<div class="lv-h"><h3>${icon("video")} ${esc(VX.h)}</h3>${Q.v.length > 1 ? `<div class="lv-n">${Q.v.map((y, i) => `<button type="button" class="btn ${i === n ? "gold" : "soft"} sm" data-lvn="${i}" aria-pressed="${i === n}">${i + 1}</button>`).join("")}</div>` : ""}</div>
       <p class="muted lv-b">${esc(VX.b)}</p><div class="lv-s" aria-hidden="true">${shots.map((u) => `<img src="${u}" alt="" width="480" height="270" loading="lazy" referrerpolicy="no-referrer">`).join("")}</div>
-      <div class="lv-f"><iframe title="${esc(t || Q.t || VX.h)}" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" src="${YT}/embed/${encodeURIComponent(id)}?${auto ? "autoplay=1&" : ""}rel=0&playsinline=1&iv_load_policy=3&cc_load_policy=1&cc_lang_pref=de&hl=de&enablejsapi=1&origin=${encodeURIComponent(location.origin)}"></iframe><div class="lv-q" role="status"></div></div>
-      <div class="lv-t"><b class="de" lang="de" dir="auto">${esc(t || Q.t)}</b><span class="muted small">${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, "0")} · ${esc(VX.w)}</span><button type="button" class="btn navy sm" data-now>${esc(VX.now)}</button></div>`;
-    const F = box.querySelector("iframe"), A = box.querySelector(".lv-q"), stops = [0.3, 0.6, 0.92].map((x) => x * sec); let at = 0, open = 0, tm = 0;
-    const cmd = (f) => { try { F.contentWindow.postMessage(JSON.stringify({ event: "command", func: f, args: [] }), YT); } catch {} };
-    const next = () => { open = 0; at++; A.innerHTML = at >= 3 ? `<p class="lv-ok">✓ ${esc(VX.end)}</p>` : ""; if (at >= 3) box.querySelector("[data-now]").hidden = true; cmd("playVideo"); };
-    const ask = () => { if (open || at >= 3) return; open = 1; A.dataset.n = at; cmd("pauseVideo");
-      if (quiz) { const w = W[at % W.length], O = rnd([w, ...rnd(W.filter((x) => me(x) !== me(w))).slice(0, 2)]);
-        A.innerHTML = `<div class="lv-a"><p>${esc(VX.q)} <button type="button" class="btn soft sm" data-say="${esc(w[0])}">🔊</button> <b class="de" lang="de" dir="ltr">${esc(w[0])}</b></p><div class="lv-o">${O.map((o) => `<button type="button" class="btn soft" data-lva="${o === w ? 1 : 0}">${esc(me(o))}</button>`).join("")}</div><p class="small" data-m></p></div>`; }
-      else { const ph = Q.p.length ? Q.p[at % Q.p.length] : [STARTS[at]];
-        A.innerHTML = `<div class="lv-a"><p>${esc(VX.say)}</p><p class="de lv-p" lang="de" dir="ltr"><button type="button" class="btn soft sm" data-say="${esc(ph[0].replace(/…/g, ""))}">🔊</button> ${esc(ph[0])}</p><button type="button" class="btn gold" data-lva="1">${esc(VX.said)}</button></div>`; }
-      A.scrollIntoView({ block: "nearest", behavior: "smooth" }); };
-    box.onclick = (e) => { const n2 = e.target.closest("[data-lvn]"), a = e.target.closest("[data-lva]"); if (n2) { off(); return lvidOpen(+n2.dataset.lvn, 1); } if (e.target.closest("[data-now]")) return ask(); if (!a || !open) return;
-      const m = A.querySelector("[data-m]"); if (a.dataset.lva !== "1") { a.classList.add("bad"); a.disabled = true; m.textContent = VX.no; return; }
-      if (!m) return next(); a.classList.add("good"); m.textContent = "✓ " + VX.ok; A.querySelectorAll("[data-lva]").forEach((b) => (b.disabled = true)); setTimeout(() => box.isConnected && next(), 900); };
-    const onMsg = (e) => { if (!F.isConnected) return off(); if (e.source !== F.contentWindow || e.origin !== YT) return; let m; try { m = JSON.parse(e.data); } catch { return; } const i = (m && m.info) || {}; if (i.playerState === 1 && window.hush) window.hush(); if (at < 3 && !open && (i.currentTime >= stops[at] || i.playerState === 0)) ask(); };
-    const off = () => { removeEventListener("message", onMsg); clearInterval(tm); }; addEventListener("message", onMsg);
-    tm = setInterval(() => { if (!F.isConnected) return off(); try { F.contentWindow.postMessage(JSON.stringify({ event: "listening", id: 1, channel: "widget" }), YT); } catch {} }, 1000);
+      <div class="lv-f"><iframe title="${esc(t || Q.t || VX.h)}" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" src="${YTN}/embed/${encodeURIComponent(id)}?${auto ? "autoplay=1&" : ""}rel=0&playsinline=1&iv_load_policy=3&cc_load_policy=1&cc_lang_pref=de&hl=de&enablejsapi=1&origin=${encodeURIComponent(location.origin)}"></iframe><div class="lv-q" role="status"></div></div>
+      <div class="lv-t"><b class="de" lang="de" dir="auto">${esc(t || Q.t)}</b><span class="muted small">${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, "0")} · <span data-lvw></span></span><button type="button" class="btn navy sm" data-now>${esc(VX.now)}</button></div>`;
+    const F = box.querySelector("iframe"), A = box.querySelector(".lv-q");
+    box.onclick = (e) => { const n2 = e.target.closest("[data-lvn]"); if (n2) { if (box._v) box._v.off(); lvidOpen(+n2.dataset.lvn, 1); } };
+    const H = VQ[id] || (VQ[id] = await fetch("/app/vq/" + encodeURIComponent(id) + ".json").then((r) => (r.ok ? r.json() : [])).catch(() => [])); if (!F.isConnected) return;
+    const heard = Array.isArray(H) && H.length > 1, quiz = W.length >= 3;
+    const V1 = box._v = vstop(F, A, { stops: heard ? H.map((h) => h[0]) : [0.3, 0.6, 0.92].map((x) => x * sec),
+      draw: (i) => { if (heard) { const [, k, o, s] = H[i]; return `<p><b>${esc(k === "s" ? VX.qs : k === "g" ? VX.qg : VX.qw)}</b></p>${k === "g" ? `<p class="de lv-p" lang="de" dir="ltr">${esc(s)}</p>` : ""}${lvOpts(rnd(o.map((x, j) => [x, j ? 0 : 1, 1])))}`; }
+        if (quiz) { const w = W[i % W.length]; return `<p>${esc(VX.q)} <button type="button" class="btn soft sm" data-say="${esc(w[0])}">🔊</button> <b class="de" lang="de" dir="ltr">${esc(w[0])}</b></p>${lvOpts(rnd([w, ...rnd(W.filter((x) => me(x) !== me(w))).slice(0, 2)]).map((o) => [me(o), o === w ? 1 : 0]))}`; }
+        const ph = Q.p.length ? Q.p[i % Q.p.length] : [STARTS[i]];
+        return `<p>${esc(VX.say)}</p><p class="de lv-p" lang="de" dir="ltr"><button type="button" class="btn soft sm" data-say="${esc(ph[0].replace(/…/g, ""))}">🔊</button> ${esc(ph[0])}</p><button type="button" class="btn gold" data-lva="1">${esc(VX.said)}</button>`; },
+      right: (i, a) => (heard || quiz ? a.dataset.lva === "1" : null), end: () => `<p class="lv-ok">✓ ${esc(VX.end)}</p>`, done: () => (box.querySelector("[data-now]").hidden = true) });
+    box.querySelector("[data-lvw]").textContent = VX.w(heard ? H.length : 3); box.dataset.q = heard ? "heard" : quiz ? "word" : "say";
+    box.onclick = (e) => { const n2 = e.target.closest("[data-lvn]"); if (n2) { V1.off(); lvidOpen(+n2.dataset.lvn, 1); return; } if (e.target.closest("[data-now]")) return V1.ask(); V1.click(e); };
   };
   new MutationObserver(() => { const b = document.getElementById("lvid"); if (b && !b.firstChild) lvidOpen(0); }).observe(V, { childList: true, subtree: true });
 
@@ -915,12 +936,23 @@ const KIND = { gespraech: "", telefon: "", durchsage: "", interview: "", monolog
       }
       const t = F.items.find((x) => x.id === id); if (!t) return views.fun(lv); const s = S[t.s];
       V.innerHTML = top(`<span class="de">${esc(s.name)} · ${esc(t.t)}</span>`, `<button type="button" class="btn soft sm" data-lgo='${esc(JSON.stringify(["fun", lv]))}'>${icon(lang === "ar" ? "arrow-right" : "arrow-left")} ${L.back}</button>`) +
-        `<div class="grid g2"><div>${ytBox("https://www.youtube-nocookie.com/embed/" + t.yt, t.t)}
+        `<div class="grid g2 vwatch"><div>${ytBox(YTN + "/embed/" + t.yt, t.t, (t.at || []).length ? `<div class="lv-q" id="vsQ" role="status"></div>` : "")}
+        ${(t.at || []).length ? `<div class="lv-t"><span class="muted">${esc(VX.w(t.at.length))}</span><button type="button" class="btn navy sm" id="vsNow">${esc(VX.now)}</button></div>` : ""}
         <div class="card"><h3 class="mt0">👀 ${L.watchT}</h3><p class="mt0">${esc(tx(t.task))}</p></div></div>
         <div><div class="card"><h3 class="mt0">${L.wordsT}</h3><p class="mt0"><button type="button" class="btn gold sm" data-saveall="1">${L.saveAll}</button> <span class="small muted" id="saR"></span></p><div class="fwl">${t.words.map(([de, ar, en]) => `<div><button type="button" class="btn soft sm" data-say="${esc(de)}" aria-label="${L.say}">🔊</button><span><b class="de" lang="de" dir="ltr">${esc(de)}</b><small>${esc(lang === "ar" ? ar : en)}</small></span><button type="button" class="btn soft sm" data-svw='${esc(JSON.stringify([de, ar, en]))}'>${(P.words || {})[de] ? "★" : "☆"} ${L.saveW}</button></div>`).join("")}</div></div>
         <h3>${L.qT}</h3>${quiz(t.id, t.q.map(([q, o, a, x]) => ({ t: "mc", q, o, a, x })), t.kx)}</div></div>`;
       wireQuiz(t.id, () => mark("fun", t.id), { lv: t.lv || lv, k: "fun", id: t.id, version: t.quiz_version }); wireCC();
-      V.onclick = (e) => { const b = e.target.closest("[data-say]"); if (b) return speak(b.dataset.say, 0.85);
+      // the film stops where the answer was just said; the answer also goes into the quiz below
+      let VS = null; if ((t.at || []).length) { const qs = [...document.querySelectorAll(`#qz-${CSS.escape(t.id)} .qz`)], O = t.q.map(([, o]) => shuffle(o, hash(t.id + "v" + o.join())));
+        VS = vstop($("#ytF"), $("#vsQ"), { stops: t.at, draw: (i) => `<p class="de lv-p" lang="de" dir="ltr">${esc(t.q[i][0])}</p>${lvOpts(O[i].map(([o]) => [o, "", 1]))}`,
+          right: async (i, a) => { const v = a.textContent; let ok, x;
+            if (t.kx) { const r = await fetch("/api/me/course/check", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ lv: t.lv, k: "fun", id: t.id, version: t.quiz_version, one: i, a: v, lang }) }).then((z) => z.json()).catch(() => ({})); if (!r.ok) return null; ok = r.right; x = r.x; }
+            else { ok = v === t.q[i][1][t.q[i][2]]; x = t.q[i][3]; }
+            if (ok && qs[i] && !qs[i].classList.contains("done")) qs[i].querySelectorAll(".o").forEach((b) => b.classList.toggle("sel", b.textContent === v));
+            return ok ? (x ? txa(x) : true) : false; },
+          end: () => `<div class="lv-ok">✓ ${esc(VX.fin)} <button type="button" class="btn gold sm" id="vsHand">${esc(VX.hand)}</button></div>`, done: () => ($("#vsNow").hidden = true) });
+        $("#vsNow").onclick = () => VS.ask(); }
+      V.onclick = (e) => { if (VS && VS.click(e)) return; if (e.target.closest("#vsHand")) { const c = $(`#qz-${CSS.escape(t.id)} [data-qcheck]`); if (c && !c.dataset.again) c.click(); if (c) c.scrollIntoView({ block: "center", behavior: "smooth" }); return; } const b = e.target.closest("[data-say]"); if (b) return speak(b.dataset.say, 0.85);
         if (e.target.closest("[data-saveall]")) { const n = saveAll(t.words); $("#saR").textContent = L.savedAll(n); document.querySelectorAll("[data-svw]").forEach((v) => (v.textContent = "★ " + L.saveW)); return; }
         const v = e.target.closest("[data-svw]"); if (!v) return; const [de, ar, en] = JSON.parse(v.dataset.svw); P.words = P.words || {}; P.words[de] = P.words[de] ? 0 : ["", ar, en]; save(); v.textContent = (P.words[de] ? "★ " : "☆ ") + L.saveW; };
     },

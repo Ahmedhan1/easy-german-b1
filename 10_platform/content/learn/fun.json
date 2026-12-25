@@ -1,8 +1,8 @@
 {
  "how": {
-  "ar": "شاهد مرة بدون ترجمة، اقرأ الكلمات، شاهد مرة ثانية بترجمة ألمانية (CC)، ثم أجب عن الأسئلة.",
-  "en": "Watch once without subtitles, read the words, watch again with German subtitles (CC), then answer the questions.",
-  "de": "Einmal ohne Untertitel schauen, Wörter lesen, mit deutschen Untertiteln (CC) noch einmal schauen, dann die Fragen beantworten."
+  "ar": "شغّل الفيديو. يتوقف وحده بعد كل مقطع ويسألك عمّا سمعت. لم تفهم؟ اسمع المقطع مرة أخرى ثم أجب. في النهاية سلّم إجاباتك.",
+  "en": "Start the video. It stops by itself after each part and asks what you heard. Not sure? Hear the part again, then answer. At the end, hand in your answers.",
+  "de": "Starte das Video. Es stoppt nach jedem Teil von selbst und fragt, was du gehört hast. Nicht sicher? Hör den Teil noch einmal und antworte dann. Gib am Ende deine Antworten ab."
  },
  "series": [
   {
@@ -52,6 +52,70 @@
     "de": "Echte Menschen auf der Straße, mit deutschen und englischen Untertiteln. A2–B2."
    },
    "more": "https://www.youtube.com/@EasyGerman"
+  },
+  {
+   "id": "dlab",
+   "name": "Das Deutschlandlabor",
+   "by": "Deutsche Welle",
+   "kind": {
+    "ar": "تقارير قصيرة عن الحياة في ألمانيا",
+    "en": "short reports about life in Germany",
+    "de": "kurze Reportagen über das Leben in Deutschland"
+   },
+   "x": {
+    "ar": "نينا وديفيد يسألان: كيف يعيش الألمان؟ ألمانية واضحة لمستوى A2.",
+    "en": "Nina and David ask how people live in Germany. Clear German for A2.",
+    "de": "Nina und David fragen: Wie leben die Deutschen? Klares Deutsch für A2."
+   },
+   "more": "https://learngerman.dw.com/"
+  },
+  {
+   "id": "job",
+   "name": "Deutsch im Job",
+   "by": "Deutsche Welle",
+   "kind": {
+    "ar": "مواقف من العمل",
+    "en": "scenes from work",
+    "de": "Szenen aus dem Berufsleben"
+   },
+   "x": {
+    "ar": "من السيرة الذاتية إلى أول يوم عمل: مواقف حقيقية بمستوى B1.",
+    "en": "From the CV to the first day at work: real situations at B1.",
+    "de": "Vom Lebenslauf bis zum ersten Arbeitstag: echte Situationen auf B1."
+   },
+   "more": "https://learngerman.dw.com/"
+  },
+  {
+   "id": "dw",
+   "name": "Deutsch lernen mit Videos",
+   "by": "Deutsche Welle",
+   "kind": {
+    "ar": "تقارير إخبارية بمستوى B2",
+    "en": "news reports at B2",
+    "de": "Reportagen auf B2"
+   },
+   "x": {
+    "ar": "العمل والبيئة والمجتمع: تقارير حقيقية من 3 إلى 5 دقائق.",
+    "en": "Work, environment and society: real reports of 3 to 5 minutes.",
+    "de": "Arbeit, Umwelt und Gesellschaft: echte Reportagen von 3 bis 5 Minuten."
+   },
+   "more": "https://learngerman.dw.com/"
+  },
+  {
+   "id": "dwc",
+   "name": "Wissen und Gesellschaft",
+   "by": "Deutsche Welle",
+   "kind": {
+    "ar": "علوم ومجتمع بمستوى C1",
+    "en": "science and society at C1",
+    "de": "Wissenschaft und Gesellschaft auf C1"
+   },
+   "x": {
+    "ar": "تقارير علمية قصيرة بألمانية طبيعية وسريعة، كما في امتحان C1.",
+    "en": "Short science reports in natural, fast German, as in the C1 exam.",
+    "de": "Kurze Wissenschaftsbeiträge in natürlichem Deutsch, wie in der C1-Prüfung."
+   },
+   "more": "https://www.dw.com/de/"
   }
  ],
  "items": [
@@ -64,74 +128,93 @@
    "len": "1:37",
    "words": [
     [
-     "Hallo!",
-     "أهلاً",
-     "Hello!"
+     "Guten Morgen!",
+     "صباح الخير!",
+     "Good morning!"
     ],
     [
-     "Ich heiße …",
-     "اسمي …",
-     "My name is …"
+     "Wie geht es Ihnen?",
+     "كيف حالك؟ (رسمي)",
+     "How are you? (formal)"
     ],
     [
-     "Wie heißt du?",
-     "ما اسمك؟",
-     "What's your name?"
+     "Wie geht's dir?",
+     "كيف حالك؟ (غير رسمي)",
+     "How are you? (informal)"
     ],
     [
-     "Ich bin …",
-     "أنا …",
-     "I am …"
+     "Danke, gut!",
+     "بخير، شكرًا!",
+     "Fine, thanks!"
     ],
     [
-     "Tschüss!",
-     "مع السلامة",
-     "Bye!"
+     "schön",
+     "جميل",
+     "nice, beautiful"
     ]
    ],
    "task": {
     "ar": "كيف يسلّم الناس بعضهم على بعض؟ اكتب كل تحية تسمعها.",
-    "en": "how do people greet each other? Write down every greeting you hear.",
+    "en": "How do people greet each other? Write down every greeting you hear.",
     "de": "Wie begrüßen sich die Leute? Notiere jede Begrüßung."
    },
+   "at": [
+    30,
+    33,
+    47,
+    62
+   ],
    "q": [
     [
-     "Wie fragt man nach dem Namen (informell)?",
+     "Frau Schneider und Herr Müller sagen:",
      [
-      "Wie heißt du?",
-      "Wie geht's?",
-      "Woher kommst du?"
+      "Guten Morgen!",
+      "Gute Nacht!",
+      "Tschüss!"
      ],
      0,
      {
-      "ar": "السؤال عن الاسم مع شخص نقول له du: Wie heißt du?",
-      "en": "Asking for a name with du: Wie heißt du?"
+      "ar": "يقولان عند اللقاء صباحًا: Guten Morgen.",
+      "en": "When they meet in the morning they say: Guten Morgen."
      }
     ],
     [
-     "Was sagt man zum Abschied?",
+     "Wie fragt man höflich (mit Sie)?",
      [
-      "Tschüss!",
-      "Hallo!",
-      "Danke!"
+      "Wie geht es Ihnen?",
+      "Wie geht's dir?",
+      "Na, wie geht's?"
      ],
      0,
      {
-      "ar": "Tschüss نقولها عند الوداع، و Hallo عند اللقاء.",
-      "en": "Tschüss is for goodbye, Hallo for meeting."
+      "ar": "مع Herr و Frau نستخدم الصيغة الرسمية: Ihnen.",
+      "en": "With Herr and Frau we use the formal form: Ihnen."
      }
     ],
     [
-     "„Ich heiße Nico.“ bedeutet:",
+     "Lena, Opa, Sarah und Tom sind Familie oder Freunde. Sie sagen:",
      [
-      "Mein Name ist Nico.",
-      "Ich wohne bei Nico.",
-      "Ich suche Nico."
+      "Hallo! und Hi!",
+      "Guten Tag, Frau Kamp!",
+      "Auf Wiedersehen!"
      ],
      0,
      {
-      "ar": "ich heiße و mein Name ist لهما المعنى نفسه.",
-      "en": "ich heiße and mein Name ist mean the same."
+      "ar": "مع العائلة والأصدقاء: Hallo و Hi.",
+      "en": "With family and friends: Hallo and Hi."
+     }
+    ],
+    [
+     "Was ist schön?",
+     [
+      "die Tasche",
+      "das Taxi",
+      "die Straße"
+     ],
+     0,
+     {
+      "ar": "يقول: Die Tasche ist schön!",
+      "en": "He says: Die Tasche ist schön!"
      }
     ]
    ]
@@ -146,73 +229,78 @@
    "words": [
     [
      "Kein Problem!",
-     "لا مشكلة",
+     "لا مشكلة!",
      "No problem!"
     ],
     [
-     "Entschuldigung!",
-     "من فضلك / عفوًا",
-     "Excuse me! / Sorry!"
+     "ins Zentrum",
+     "إلى وسط المدينة",
+     "to the centre"
     ],
     [
-     "Danke!",
-     "شكرًا",
-     "Thanks!"
+     "das Hotel, -s",
+     "الفندق",
+     "hotel"
     ],
     [
-     "Bitte!",
-     "العفو / من فضلك",
-     "You're welcome / please"
+     "Noch mal!",
+     "مرة أخرى!",
+     "Again!"
     ],
     [
-     "Woher kommst du?",
-     "من أين أنت؟",
-     "Where are you from?"
+     "bitte",
+     "من فضلك",
+     "please"
     ]
    ],
    "task": {
-    "ar": "اكتب كل جملة فيها «Entschuldigung» أو «Danke» أو «Bitte».",
-    "en": "Write down every sentence with «Entschuldigung», «Danke» or «Bitte».",
-    "de": "Notiere alle Sätze mit «Entschuldigung», «Danke» oder «Bitte»."
+    "ar": "إلى أين يريد الرجل أن يذهب بالتاكسي؟ اكتب المكان.",
+    "en": "Where does the man want to go by taxi? Write down the place.",
+    "de": "Wohin möchte der Mann mit dem Taxi? Notiere den Ort."
    },
+   "at": [
+    63,
+    79,
+    82
+   ],
    "q": [
     [
-     "Jemand sagt „Danke!“. Du antwortest:",
+     "Wohin fährt das Taxi?",
      [
-      "Bitte!",
-      "Tschüss!",
-      "Entschuldigung!"
+      "ins Zentrum",
+      "zum Flughafen",
+      "zur Schule"
      ],
      0,
      {
-      "ar": "الرد على Danke هو Bitte.",
-      "en": "The answer to Danke is Bitte."
+      "ar": "يقول للسائق: Ins Zentrum bitte.",
+      "en": "He tells the driver: Ins Zentrum bitte."
      }
     ],
     [
-     "„Kein Problem!“ bedeutet:",
+     "Der Mann möchte …",
      [
-      "Das ist okay.",
-      "Ich habe ein Problem.",
+      "zum Hotel Königshof.",
+      "ins Restaurant Königshof.",
+      "nach Hause."
+     ],
+     0,
+     {
+      "ar": "يسأله السائق: المطعم أم الفندق؟ فيجيب: Hotel Königshof.",
+      "en": "The driver asks: restaurant or hotel? He answers: Hotel Königshof."
+     }
+    ],
+    [
+     "„Okay, kein Problem.“ bedeutet:",
+     [
+      "Ja, das geht.",
+      "Nein, das geht nicht.",
       "Ich verstehe nicht."
      ],
      0,
      {
-      "ar": "Kein Problem تعني أن الأمر بسيط ولا مشكلة.",
-      "en": "Kein Problem means it is fine."
-     }
-    ],
-    [
-     "Wie fragt man nach dem Land?",
-     [
-      "Woher kommst du?",
-      "Wo wohnst du?",
-      "Wie alt bist du?"
-     ],
-     0,
-     {
-      "ar": "woher تسأل عن البلد الأصلي، و wo عن المكان الآن.",
-      "en": "woher asks where you are from, wo where you are now."
+      "ar": "Kein Problem تعني: نعم، هذا ممكن.",
+      "en": "Kein Problem means: yes, that is fine."
      }
     ]
    ]
@@ -226,56 +314,1016 @@
    "len": "1:28",
    "words": [
     [
-     "Auf Wiedersehen!",
-     "مع السلامة (رسمي)",
-     "Goodbye! (formal)"
+     "Gute Reise!",
+     "رحلة سعيدة!",
+     "Have a good trip!"
     ],
     [
      "Bis bald!",
-     "أراك قريبًا",
+     "أراك قريبًا!",
      "See you soon!"
     ],
     [
-     "Bis morgen!",
-     "أراك غدًا",
-     "See you tomorrow!"
+     "Auf Wiedersehen!",
+     "إلى اللقاء! (رسمي)",
+     "Goodbye! (formal)"
     ],
     [
-     "Schönen Tag noch!",
-     "يومك سعيد",
-     "Have a nice day!"
+     "die Hilfe",
+     "المساعدة",
+     "help"
+    ],
+    [
+     "weg",
+     "غير موجود، ضائع",
+     "gone"
     ]
    ],
    "task": {
     "ar": "ما الفرق بين «Tschüss» و «Auf Wiedersehen»؟ اسمع من يقول ماذا.",
-    "en": "What's the difference between «Tschüss» and «Auf Wiedersehen»? Listen to who says what.",
-    "de": "Was ist der Unterschied zwischen «Tschüss» und «Auf Wiedersehen»?"
+    "en": "What is the difference between «Tschüss» and «Auf Wiedersehen»? Listen to who says what.",
+    "de": "Was ist der Unterschied zwischen «Tschüss» und «Auf Wiedersehen»? Wer sagt was?"
    },
+   "at": [
+    13,
+    22,
+    43,
+    68
+   ],
    "q": [
     [
-     "Zu einer Beamtin sagst du am Ende:",
+     "Martina reist. Herbert sagt:",
      [
-      "Auf Wiedersehen!",
-      "Bis dann, du!",
-      "Hallo!"
+      "Tschüss, Gute Reise!",
+      "Hallo, wie geht's?",
+      "Entschuldigung!"
      ],
      0,
      {
-      "ar": "مع الموظفين نتكلم بأسلوب رسمي: Auf Wiedersehen!",
-      "en": "With officials we are formal: Auf Wiedersehen!"
+      "ar": "Gute Reise نقولها لمن يسافر.",
+      "en": "Gute Reise is what you say to someone who is travelling."
      }
     ],
     [
-     "„Bis morgen!“ sagt man, wenn …",
+     "Herr Tillmanns und Frau Scholl sagen:",
      [
-      "man sich morgen wieder sieht.",
-      "man nach Hause kommt.",
-      "man etwas bestellt."
+      "Auf Wiedersehen!",
+      "Hi!",
+      "Mach's gut!"
      ],
      0,
      {
-      "ar": "morgen هنا تعني «غدًا»: نراك غدًا.",
-      "en": "morgen means tomorrow here: see you tomorrow."
+      "ar": "مع Herr و Frau نودّع بالصيغة الرسمية: Auf Wiedersehen.",
+      "en": "With Herr and Frau the goodbye is formal: Auf Wiedersehen."
+     }
+    ],
+    [
+     "Nico braucht …",
+     [
+      "Hilfe.",
+      "Wasser.",
+      "ein Hotel."
+     ],
+     0,
+     {
+      "ar": "تسأله: Brauchst du Hilfe? فيقول: Ja!",
+      "en": "She asks: Brauchst du Hilfe? He says: Ja!"
+     }
+    ],
+    [
+     "Wo ist die Tasche von Nico?",
+     [
+      "im Taxi",
+      "im Zentrum",
+      "bei Lisa"
+     ],
+     0,
+     {
+      "ar": "الحقيبة ضاعت في التاكسي: weg in dem Taxi.",
+      "en": "The bag is gone, in the taxi: weg in dem Taxi."
+     }
+    ]
+   ]
+  },
+  {
+   "id": "nico-a1-4",
+   "s": "nico",
+   "lv": "A1",
+   "yt": "-qAuGimugds",
+   "t": "Folge 4: Von A bis Z",
+   "len": "1:49",
+   "opt": 1,
+   "words": [
+    [
+     "die Tante, -n",
+     "العمة / الخالة",
+     "aunt"
+    ],
+    [
+     "die Adresse, -n",
+     "العنوان",
+     "address"
+    ],
+    [
+     "die Straße, -n",
+     "الشارع",
+     "street"
+    ],
+    [
+     "die Hausnummer, -n",
+     "رقم المنزل",
+     "house number"
+    ],
+    [
+     "Wir helfen dir!",
+     "نحن نساعدك!",
+     "We'll help you!"
+    ]
+   ],
+   "task": {
+    "ar": "من هي Yara؟ ومن هي Emma؟ اكتب جملة عن كل واحدة.",
+    "en": "Who is Yara? Who is Emma? Write one sentence about each.",
+    "de": "Wer ist Yara? Wer ist Emma? Schreib je einen Satz."
+   },
+   "at": [
+    15,
+    26,
+    62,
+    72
+   ],
+   "q": [
+    [
+     "Wer ist Yara?",
+     [
+      "die Tante von Nico",
+      "die Mama von Nico",
+      "eine Lehrerin"
+     ],
+     0,
+     {
+      "ar": "يسألونه: Deine Tante? أي عمتك أو خالتك.",
+      "en": "They ask him: Deine Tante? – his aunt."
+     }
+    ],
+    [
+     "Zu einer Adresse gehören:",
+     [
+      "Straße und Hausnummer",
+      "Name und Beruf",
+      "Tag und Uhrzeit"
+     ],
+     0,
+     {
+      "ar": "العنوان: Straße, Hausnummer.",
+      "en": "An address: Straße, Hausnummer."
+     }
+    ],
+    [
+     "Lisa ist Emmas …",
+     [
+      "Tante.",
+      "Mama.",
+      "Freundin aus der Schule."
+     ],
+     0,
+     {
+      "ar": "تقول Emma: Lisa ist nicht meine Mama. Sie ist meine Tante.",
+      "en": "Emma says: Lisa ist nicht meine Mama. Sie ist meine Tante."
+     }
+    ],
+    [
+     "Wo arbeitet Emmas Mama?",
+     [
+      "in Amerika",
+      "in Spanien",
+      "im Taxi"
+     ],
+     0,
+     {
+      "ar": "أمها تسافر إلى أمريكا وتعمل هناك: Sie arbeitet da.",
+      "en": "Her mum flies to America: Sie arbeitet da."
+     }
+    ]
+   ]
+  },
+  {
+   "id": "nico-a1-5",
+   "s": "nico",
+   "lv": "A1",
+   "yt": "FoYSUfsLcjA",
+   "t": "Folge 5: Ich heiße Emma",
+   "len": "1:24",
+   "opt": 1,
+   "words": [
+    [
+     "Ich heiße …",
+     "اسمي …",
+     "My name is …"
+    ],
+    [
+     "Wie heißt du?",
+     "ما اسمك؟",
+     "What's your name?"
+    ],
+    [
+     "Und du?",
+     "وأنت؟",
+     "And you?"
+    ],
+    [
+     "Moment bitte!",
+     "لحظة من فضلك!",
+     "One moment, please!"
+    ],
+    [
+     "kurz",
+     "لوقت قصير",
+     "for a short time"
+    ]
+   ],
+   "task": {
+    "ar": "قل اسمك واسأل عن اسم شخص آخر مثل Emma.",
+    "en": "Say your name and ask for another person's name, like Emma.",
+    "de": "Sag deinen Namen und frag nach einem Namen, wie Emma."
+   },
+   "at": [
+    20,
+    27,
+    58
+   ],
+   "q": [
+    [
+     "Emma fragt nach dem Namen. Sie sagt:",
+     [
+      "Wie heißt du?",
+      "Woher kommst du?",
+      "Wie geht es dir?"
+     ],
+     0,
+     {
+      "ar": "السؤال عن الاسم: Wie heißt du?",
+      "en": "Asking for the name: Wie heißt du?"
+     }
+    ],
+    [
+     "Lisa antwortet:",
+     [
+      "Ich heiße Lisa.",
+      "Du heißt Lisa.",
+      "Sie heißt Lisa."
+     ],
+     0,
+     {
+      "ar": "عن نفسي أقول: Ich heiße …",
+      "en": "About myself I say: Ich heiße …"
+     }
+    ],
+    [
+     "Die Frau im Auto sagt „Moment bitte“. Sie muss noch …",
+     [
+      "tanken.",
+      "schlafen.",
+      "essen."
+     ],
+     0,
+     {
+      "ar": "تقول: Ich muss noch kurz tanken، أي تملأ الوقود.",
+      "en": "She says: Ich muss noch kurz tanken – fill up the car."
+     }
+    ]
+   ]
+  },
+  {
+   "id": "nico-a1-6",
+   "s": "nico",
+   "lv": "A1",
+   "yt": "fZr-eVZ3YOs",
+   "t": "Folge 6: Das ist Nico",
+   "len": "1:02",
+   "opt": 1,
+   "words": [
+    [
+     "suchen",
+     "يبحث عن",
+     "to look for"
+    ],
+    [
+     "die Tasche, -n",
+     "الحقيبة",
+     "bag"
+    ],
+    [
+     "Keine Ahnung!",
+     "لا أعرف!",
+     "No idea!"
+    ],
+    [
+     "hier",
+     "هنا",
+     "here"
+    ],
+    [
+     "Komm!",
+     "تعال!",
+     "Come on!"
+    ]
+   ],
+   "task": {
+    "ar": "ماذا يبحث Nico؟ وأين؟ اكتب جملتين.",
+    "en": "What is Nico looking for, and where? Write two sentences.",
+    "de": "Was sucht Nico und wo? Schreib zwei Sätze."
+   },
+   "at": [
+    25,
+    33,
+    40,
+    45
+   ],
+   "q": [
+    [
+     "Nico sucht …",
+     [
+      "seine Tasche.",
+      "sein Telefon.",
+      "seine Tante."
+     ],
+     0,
+     {
+      "ar": "تقول Lisa: Nico sucht seine Tasche.",
+      "en": "Lisa says: Nico sucht seine Tasche."
+     }
+    ],
+    [
+     "Ist die Tasche in diesem Taxi?",
+     [
+      "Nein, sie ist nicht im Taxi.",
+      "Ja, sie ist im Taxi.",
+      "Ja, sie ist bei Emma."
+     ],
+     0,
+     {
+      "ar": "السائق يقول: Die Tasche ist nicht im Taxi.",
+      "en": "The driver says: Die Tasche ist nicht im Taxi."
+     }
+    ],
+    [
+     "„Keine Ahnung.“ bedeutet:",
+     [
+      "Ich weiß es nicht.",
+      "Ich habe keine Zeit.",
+      "Das ist richtig."
+     ],
+     0,
+     {
+      "ar": "Keine Ahnung تعني: لا أعرف.",
+      "en": "Keine Ahnung means: I don't know."
+     }
+    ],
+    [
+     "Was machen Lisa, Emma und Nico jetzt?",
+     [
+      "Sie suchen die Tasche.",
+      "Sie fahren nach Hause.",
+      "Sie kaufen eine Tasche."
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «Komm, wir suchen die Tasche».",
+      "en": "In the video: “Komm, wir suchen die Tasche”."
+     }
+    ]
+   ]
+  },
+  {
+   "id": "nico-a1-7",
+   "s": "nico",
+   "lv": "A1",
+   "yt": "Q7ECRAQrzFc",
+   "t": "Folge 7: Woher kommst du?",
+   "len": "1:54",
+   "opt": 1,
+   "words": [
+    [
+     "Woher kommst du?",
+     "من أين أنت؟",
+     "Where are you from?"
+    ],
+    [
+     "Ich komme aus …",
+     "أنا من …",
+     "I come from …"
+    ],
+    [
+     "Wo wohnst du?",
+     "أين تسكن؟",
+     "Where do you live?"
+    ],
+    [
+     "anrufen",
+     "يتصل هاتفيًا",
+     "to phone"
+    ],
+    [
+     "die Polizei",
+     "الشرطة",
+     "police"
+    ]
+   ],
+   "task": {
+    "ar": "من أين أنت وأين تسكن؟ أجب بجملتين مثل Nico.",
+    "en": "Where are you from and where do you live? Answer in two sentences like Nico.",
+    "de": "Woher kommst du und wo wohnst du? Antworte in zwei Sätzen wie Nico."
+   },
+   "at": [
+    42,
+    59,
+    71,
+    79,
+    91
+   ],
+   "q": [
+    [
+     "Woher kommt Nico?",
+     [
+      "aus Spanien",
+      "aus Deutschland",
+      "aus Amerika"
+     ],
+     0,
+     {
+      "ar": "يقول: Ich komme aus Spanien.",
+      "en": "He says: Ich komme aus Spanien."
+     }
+    ],
+    [
+     "In welcher Stadt wohnt Nico?",
+     [
+      "in Sevilla",
+      "in Madrid",
+      "in Barcelona"
+     ],
+     0,
+     {
+      "ar": "يقول: Ich wohne in Sevilla.",
+      "en": "He says: Ich wohne in Sevilla."
+     }
+    ],
+    [
+     "Welches Problem hat Nico?",
+     [
+      "Er hat die Adresse seiner Tante nicht.",
+      "Er hat keine Familie.",
+      "Er spricht kein Spanisch."
+     ],
+     0,
+     {
+      "ar": "العمة تسكن في ألمانيا، لكن العنوان ليس معه: Er hat die Adresse nicht.",
+      "en": "His aunt lives in Germany, but: Er hat die Adresse nicht."
+     }
+    ],
+    [
+     "Kann Nico seine Tante anrufen?",
+     [
+      "Nein, sein Telefon ist weg.",
+      "Ja, er hat die Nummer.",
+      "Ja, mit dem Telefon von Max."
+     ],
+     0,
+     {
+      "ar": "الحقيبة والهاتف والرقم: كلها ضاعت (weg).",
+      "en": "Bag, phone and number are all gone (weg)."
+     }
+    ],
+    [
+     "Lisas Vater ist …",
+     [
+      "Polizist.",
+      "Taxifahrer.",
+      "Lehrer."
+     ],
+     0,
+     {
+      "ar": "تقول Lisa: Mein Vater ist Polizist.",
+      "en": "Lisa says: Mein Vater ist Polizist."
+     }
+    ]
+   ]
+  },
+  {
+   "id": "nico-a1-8",
+   "s": "nico",
+   "lv": "A1",
+   "yt": "T89sIATrpBc",
+   "t": "Folge 8: Nico hat ein Problem",
+   "len": "1:44",
+   "opt": 1,
+   "words": [
+    [
+     "Was ist los?",
+     "ماذا حدث؟",
+     "What's the matter?"
+    ],
+    [
+     "Keine Sorge!",
+     "لا تقلق!",
+     "Don't worry!"
+    ],
+    [
+     "der Pass, Pässe",
+     "جواز السفر",
+     "passport"
+    ],
+    [
+     "das Geschäft, -e",
+     "المتجر",
+     "shop"
+    ],
+    [
+     "Viel Erfolg!",
+     "بالتوفيق!",
+     "Good luck!"
+    ]
+   ],
+   "task": {
+    "ar": "ما الذي ينقص Nico؟ اكتب 3 أشياء.",
+    "en": "What is Nico missing? Write three things.",
+    "de": "Was fehlt Nico? Notiere drei Dinge."
+   },
+   "at": [
+    17,
+    43,
+    57,
+    66
+   ],
+   "q": [
+    [
+     "Lisa ruft an. Geht es Emma gut?",
+     [
+      "Ja, Emma geht es gut.",
+      "Nein, sie ist krank.",
+      "Nein, sie ist weg."
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «Keine Sorge! Emma geht es gut».",
+      "en": "In the video: “Keine Sorge! Emma geht es gut”."
+     }
+    ],
+    [
+     "Wo ist Nicos Pass?",
+     [
+      "in seiner Tasche",
+      "bei der Polizei",
+      "bei seiner Tante"
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «Nicos Pass ist in seiner Tasche».",
+      "en": "In the video: “Nicos Pass ist in seiner Tasche”."
+     }
+    ],
+    [
+     "Nicos Tante hat …",
+     [
+      "ein Fahrradgeschäft.",
+      "ein kleines Restaurant.",
+      "ein Taxi."
+     ],
+     0,
+     {
+      "ar": "Fahrradgeschäft متجر للدراجات.",
+      "en": "Fahrradgeschäft is a bicycle shop."
+     }
+    ],
+    [
+     "Wohin sollen Lisa und Nico kommen?",
+     [
+      "zur Polizei",
+      "zum Flughafen",
+      "ins Hotel"
+     ],
+     0,
+     {
+      "ar": "يقول الأب: Komm doch mit Nico zur Polizei.",
+      "en": "Her father says: Komm doch mit Nico zur Polizei."
+     }
+    ]
+   ]
+  },
+  {
+   "id": "nico-a1-9",
+   "s": "nico",
+   "lv": "A1",
+   "yt": "p1dci7nBJRo",
+   "t": "Folge 9: Zahlen von 1 bis 100",
+   "len": "1:50",
+   "opt": 1,
+   "words": [
+    [
+     "die Zahl, -en",
+     "العدد، الرقم",
+     "number"
+    ],
+    [
+     "Wie viele?",
+     "كم؟",
+     "How many?"
+    ],
+    [
+     "richtig",
+     "صحيح",
+     "right, correct"
+    ],
+    [
+     "die Einladung, -en",
+     "الدعوة",
+     "invitation"
+    ],
+    [
+     "das Geschenk, -e",
+     "الهدية",
+     "present"
+    ]
+   ],
+   "task": {
+    "ar": "عدّ بصوت عالٍ من 1 إلى 12، ثم قل رقم بيتك.",
+    "en": "Count aloud from 1 to 12, then say your house number.",
+    "de": "Zähle laut von 1 bis 12 und sag dann deine Hausnummer."
+   },
+   "at": [
+    23,
+    54,
+    72,
+    84
+   ],
+   "q": [
+    [
+     "Welche Hausnummer suchen sie?",
+     [
+      "elf",
+      "achtunddreißig",
+      "dreiundachtzig"
+     ],
+     0,
+     {
+      "ar": "تفكر Emma لحظة ثم تقول: elf، أي 11.",
+      "en": "Emma thinks for a moment and says: elf, 11."
+     }
+    ],
+    [
+     "Was üben Emma und Nico?",
+     [
+      "Zahlen",
+      "Farben",
+      "Namen"
+     ],
+     0,
+     {
+      "ar": "يعدّان معًا: eins, zwei, drei …",
+      "en": "They count together: eins, zwei, drei …"
+     }
+    ],
+    [
+     "Wer hat Geburtstag?",
+     [
+      "Charlotte",
+      "Emma",
+      "Lisa"
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «Eine Einladung zum Geburtstag von Charlotte».",
+      "en": "In the video: “Eine Einladung zum Geburtstag von Charlotte”."
+     }
+    ],
+    [
+     "Was hat Emma dabei?",
+     [
+      "ein Geschenk",
+      "eine Tasche",
+      "ein Telefon"
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «und das hier ist ein Geschenk».",
+      "en": "In the video: “und das hier ist ein Geschenk”."
+     }
+    ]
+   ]
+  },
+  {
+   "id": "nico-a1-10",
+   "s": "nico",
+   "lv": "A1",
+   "yt": "5wyalwdmpzk",
+   "t": "Folge 10: Wichtige Nummern",
+   "len": "1:46",
+   "opt": 1,
+   "words": [
+    [
+     "Herzlichen Glückwunsch!",
+     "تهانينا!",
+     "Congratulations!"
+    ],
+    [
+     "Wie alt …?",
+     "كم عمر …؟",
+     "How old …?"
+    ],
+    [
+     "das Fundbüro, -s",
+     "مكتب المفقودات",
+     "lost property office"
+    ],
+    [
+     "verlieren (hat verloren)",
+     "يفقد، يضيّع",
+     "to lose"
+    ],
+    [
+     "die Telefonnummer, -n",
+     "رقم الهاتف",
+     "telephone number"
+    ]
+   ],
+   "task": {
+    "ar": "قل رقم هاتفك بالألمانية رقمًا رقمًا.",
+    "en": "Say your phone number in German, digit by digit.",
+    "de": "Sag deine Telefonnummer auf Deutsch, Ziffer für Ziffer."
+   },
+   "at": [
+    27,
+    41,
+    54,
+    81
+   ],
+   "q": [
+    [
+     "Wie alt ist Lotte?",
+     [
+      "acht Jahre",
+      "elf Jahre",
+      "achtzehn Jahre"
+     ],
+     0,
+     {
+      "ar": "Sie ist acht، و Emma أيضًا عمرها 8.",
+      "en": "Sie ist acht – and so is Emma."
+     }
+    ],
+    [
+     "Wo hat der Mann seine Traumfrau kennengelernt?",
+     [
+      "im Fundbüro",
+      "im Restaurant",
+      "am Flughafen"
+     ],
+     0,
+     {
+      "ar": "يقول: Im Fundbüro. Sie arbeitet da.",
+      "en": "He says: Im Fundbüro. Sie arbeitet da."
+     }
+    ],
+    [
+     "Was hat der Mann verloren?",
+     [
+      "seine Tasche",
+      "sein Telefon",
+      "seinen Pass"
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «Ich habe meine Tasche verloren».",
+      "en": "In the video: “Ich habe meine Tasche verloren”."
+     }
+    ],
+    [
+     "Die Nummer hat dreimal die …",
+     [
+      "Sieben.",
+      "Drei.",
+      "Vier."
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «dreimal die Sieben, zweimal die Drei, zweimal die Vier».",
+      "en": "In the video: “dreimal die Sieben, zweimal die Drei, zweimal die Vier”."
+     }
+    ]
+   ]
+  },
+  {
+   "id": "nico-a1-11",
+   "s": "nico",
+   "lv": "A1",
+   "yt": "AI9EmNzxXGE",
+   "t": "Folge 11: Adressen",
+   "len": "1:59",
+   "opt": 1,
+   "words": [
+    [
+     "die Handynummer, -n",
+     "رقم الهاتف المحمول",
+     "mobile number"
+    ],
+    [
+     "Alles klar!",
+     "حسنًا!",
+     "All right!"
+    ],
+    [
+     "schwarz",
+     "أسود",
+     "black"
+    ],
+    [
+     "finden",
+     "يجد",
+     "to find"
+    ],
+    [
+     "Viel Glück!",
+     "حظًا سعيدًا!",
+     "Good luck!"
+    ]
+   ],
+   "task": {
+    "ar": "صِف حقيبتك في جملتين: ما لونها؟ وماذا فيها؟",
+    "en": "Describe your bag in two sentences: what colour is it, what is in it?",
+    "de": "Beschreib deine Tasche in zwei Sätzen: Welche Farbe? Was ist darin?"
+   },
+   "at": [
+    27,
+    67,
+    79,
+    98
+   ],
+   "q": [
+    [
+     "Wie geht es Nico am Anfang?",
+     [
+      "Er sagt: gut.",
+      "Er sagt: sehr schlecht.",
+      "Er sagt nichts."
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «Danke, danke, mir geht's gut».",
+      "en": "In the video: “Danke, danke, mir geht's gut”."
+     }
+    ],
+    [
+     "Welche Farbe hat Nicos Tasche?",
+     [
+      "schwarz",
+      "rot",
+      "blau"
+     ],
+     0,
+     {
+      "ar": "Seine Tasche ist schwarz وعليها رقعة فيها دراجة.",
+      "en": "Seine Tasche ist schwarz, with a bicycle patch."
+     }
+    ],
+    [
+     "Man hat die Tasche gefunden. Wohin damit?",
+     [
+      "zur Polizei",
+      "zum Flughafen",
+      "ins Fundbüro"
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «gebt sie bitte bei der Polizeistelle Ost ab».",
+      "en": "In the video: “gebt sie bitte bei der Polizeistelle Ost ab”."
+     }
+    ],
+    [
+     "Welche Hausnummer hat die Polizei?",
+     [
+      "144",
+      "114",
+      "44"
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «Und die Hausnummer ist die 144».",
+      "en": "In the video: “Und die Hausnummer ist die 144”."
+     }
+    ]
+   ]
+  },
+  {
+   "id": "nico-a1-12",
+   "s": "nico",
+   "lv": "A1",
+   "yt": "IhLqeX8QjSg",
+   "t": "Folge 12: Auf dem Amt",
+   "len": "2:16",
+   "opt": 1,
+   "words": [
+    [
+     "das Geburtsdatum",
+     "تاريخ الميلاد",
+     "date of birth"
+    ],
+    [
+     "die Passnummer, -n",
+     "رقم جواز السفر",
+     "passport number"
+    ],
+    [
+     "Setzen Sie sich!",
+     "تفضّل بالجلوس!",
+     "Please sit down!"
+    ],
+    [
+     "freut mich",
+     "تشرفت بمعرفتك",
+     "pleased to meet you"
+    ],
+    [
+     "warum",
+     "لماذا",
+     "why"
+    ]
+   ],
+   "task": {
+    "ar": "املأ بياناتك بالألمانية: الاسم، تاريخ الميلاد، العنوان.",
+    "en": "Give your details in German: name, date of birth, address.",
+    "de": "Sag deine Daten auf Deutsch: Name, Geburtsdatum, Adresse."
+   },
+   "at": [
+    16,
+    46,
+    60,
+    77,
+    119
+   ],
+   "q": [
+    [
+     "Wer ist Jürgen Brunner?",
+     [
+      "Lisas Vater",
+      "Nicos Onkel",
+      "Lisas Bruder"
+     ],
+     0,
+     {
+      "ar": "تقول Lisa له: Hallo, Papa!",
+      "en": "Lisa says to him: Hallo, Papa!"
+     }
+    ],
+    [
+     "Welche Adresse schreiben sie auf?",
+     [
+      "die Adresse von Lisa",
+      "die Adresse von Yara",
+      "die Adresse vom Hotel"
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «Wir nehmen meine Adresse. Ich wohne in der Wagnergasse 136».",
+      "en": "In the video: “Wir nehmen meine Adresse. Ich wohne in der Wagnergasse 136”."
+     }
+    ],
+    [
+     "Hat Nico seinen Pass?",
+     [
+      "Nein, der Pass ist weg.",
+      "Ja, in der Tasche.",
+      "Ja, bei Lisa."
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «Mein Pass ist weg».",
+      "en": "In the video: “Mein Pass ist weg”."
+     }
+    ],
+    [
+     "Wer ist Yara?",
+     [
+      "Nicos Tante",
+      "Nicos Schwester",
+      "eine Polizistin"
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «Yara ist Ihre Tante. – Ja, meine Tante».",
+      "en": "In the video: “Yara ist Ihre Tante. – Ja, meine Tante”."
+     }
+    ],
+    [
+     "Was macht Lisas Vater?",
+     [
+      "Er hilft Nico.",
+      "Er fährt nach Spanien.",
+      "Er ruft Yara an."
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «Ich helfe Nico».",
+      "en": "In the video: “Ich helfe Nico”."
      }
     ]
    ]
@@ -289,61 +1337,107 @@
    "len": "1:16",
    "words": [
     [
-     "der Lebenslauf",
-     "السيرة الذاتية",
-     "CV"
+     "sich kennen",
+     "يعرف بعضهم بعضًا",
+     "to know each other"
     ],
     [
-     "geboren",
-     "وُلد",
-     "born"
+     "ein bisschen",
+     "قليلًا",
+     "a little"
     ],
     [
-     "die Schule besuchen",
-     "يذهب إلى المدرسة",
-     "to attend school"
+     "vor ein paar Wochen",
+     "قبل بضعة أسابيع",
+     "a few weeks ago"
     ],
     [
-     "eine Ausbildung machen",
-     "يعمل Ausbildung",
-     "to do an apprenticeship"
+     "die Geschichte, -n",
+     "القصة",
+     "story"
     ],
     [
-     "umziehen",
-     "ينتقل (إلى سكن جديد)",
-     "to move house"
+     "erzählen",
+     "يحكي",
+     "to tell"
     ]
    ],
    "task": {
-    "ar": "اكتب 3 جمل عن حياتك بالماضي (Perfekt) مثل: Ich bin 2001 in Tanta geboren.",
-    "en": "Write 3 sentences about your life in the past (Perfekt), e.g. Ich bin 2001 in Tanta geboren.",
-    "de": "Schreib 3 Sätze über dein Leben im Perfekt."
+    "ar": "منذ متى تتعلم الألمانية؟ وماذا فعلت قبل بضعة أسابيع؟ اكتب 3 جمل بـ «seit» و «vor».",
+    "en": "How long have you been learning German? What did you do a few weeks ago? Write 3 sentences with «seit» and «vor».",
+    "de": "Seit wann lernst du Deutsch? Was hast du vor ein paar Wochen gemacht? Schreib 3 Sätze mit «seit» und «vor»."
    },
+   "at": [
+    17,
+    23,
+    32,
+    42,
+    58
+   ],
    "q": [
     [
-     "„Ich bin 1998 geboren.“ – welches Hilfsverb?",
+     "Was macht Nico manchmal im Restaurant?",
      [
-      "sein",
-      "haben",
-      "werden"
+      "Er hilft dort.",
+      "Er lernt dort Deutsch.",
+      "Er wohnt dort."
      ],
      0,
      {
-      "ar": "نقول ich bin geboren، أي مع sein.",
-      "en": "We say ich bin geboren, with sein."
+      "ar": "يقول: Ich helfe manchmal im Restaurant.",
+      "en": "He says: Ich helfe manchmal im Restaurant."
      }
     ],
     [
-     "Ein Lebenslauf ist …",
+     "Wie lernt Nico Deutsch?",
      [
-      "eine Liste mit den Stationen deines Lebens.",
-      "ein Sport.",
-      "ein Brief an Freunde."
+      "mit einem Audiokurs",
+      "mit einem Buch",
+      "an der Universität"
      ],
      0,
      {
-      "ar": "السيرة الذاتية تذكر الدراسة والعمل بترتيب الزمن.",
-      "en": "A CV lists school and work in order of time."
+      "ar": "قيل في الفيديو: «Ich mache einen Audiokurs».",
+      "en": "In the video: “Ich mache einen Audiokurs”."
+     }
+    ],
+    [
+     "Seit wann ist Nico in Deutschland?",
+     [
+      "seit ein paar Wochen",
+      "seit ein paar Tagen",
+      "seit einem Jahr"
+     ],
+     0,
+     {
+      "ar": "وصل vor ein paar Wochen، أي قبل بضعة أسابيع.",
+      "en": "He came vor ein paar Wochen, a few weeks ago."
+     }
+    ],
+    [
+     "Wo war seine Tante?",
+     [
+      "in der Schweiz",
+      "in Spanien",
+      "in der Türkei"
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «Aber du warst in der Schweiz».",
+      "en": "In the video: “Aber du warst in der Schweiz”."
+     }
+    ],
+    [
+     "Was machen alle zuerst?",
+     [
+      "Sie gehen ins Restaurant und essen.",
+      "Sie erzählen die ganze Geschichte.",
+      "Sie gehen nach Hause."
+     ],
+     0,
+     {
+      "ar": "أولًا الطعام، ثم الحكاية: nach dem Essen erzählen wir dir alles.",
+      "en": "First the meal, then the story: nach dem Essen erzählen wir dir alles."
      }
     ]
    ]
@@ -357,124 +1451,514 @@
    "len": "1:44",
    "words": [
     [
-     "ankommen",
-     "يوصل",
-     "to arrive"
+     "das Heimweh",
+     "الحنين إلى الوطن",
+     "homesickness"
     ],
     [
-     "Ich bin angekommen.",
-     "وصلت",
-     "I have arrived."
+     "vermissen",
+     "يشتاق إلى",
+     "to miss"
     ],
     [
-     "die Wohnung suchen",
-     "يبحث عن شقة",
-     "to look for a flat"
+     "das Heimatland",
+     "الوطن الأم",
+     "home country"
     ],
     [
-     "sich anmelden",
-     "يسجّل (عنوانه)",
-     "to register"
+     "das Zuhause",
+     "البيت، حيث تشعر بالانتماء",
+     "home"
+    ],
+    [
+     "fremd",
+     "غريب، غير مألوف",
+     "strange, unfamiliar"
+    ],
+    [
+     "verlassen",
+     "يغادر",
+     "to leave"
     ]
    ],
    "task": {
-    "ar": "ما أول الأشياء التي يجب أن تفعلها عندما تصل إلى مدينة جديدة في ألمانيا؟ اكتب 3.",
-    "en": "What are the first things you must do when you arrive in a new German city? Write 3.",
-    "de": "Was muss man in einer neuen Stadt zuerst erledigen? Schreib 3 Dinge."
+    "ar": "ما الفرق عندك بين «Heimatland» و «Zuhause»؟ اكتب 3 جمل.",
+    "en": "What is the difference between «Heimatland» and «Zuhause» for you? Write 3 sentences.",
+    "de": "Was ist für dich «Heimatland» und was «Zuhause»? Schreib 3 Sätze."
    },
+   "at": [
+    29,
+    43,
+    47,
+    59,
+    79
+   ],
    "q": [
     [
-     "„ankommen“ im Perfekt:",
+     "Welches Land hat Yara vermisst?",
      [
-      "ist angekommen",
-      "hat angekommen",
-      "ist ankommen"
+      "Deutschland",
+      "Spanien",
+      "die Schweiz"
      ],
      0,
      {
-      "ar": "ankommen فيه انتقال، فيأخذ sein: ist angekommen.",
-      "en": "ankommen is movement, so it takes sein: ist angekommen."
+      "ar": "قيل في الفيديو: «Mein Zuhause ist Deutschland. Und Deutschland hab ich vermisst».",
+      "en": "In the video: “Mein Zuhause ist Deutschland. Und Deutschland hab ich vermisst”."
      }
     ],
     [
-     "Nach dem Umzug muss man sich beim Bürgeramt …",
+     "Seit wann lebt Tarek in Deutschland?",
      [
-      "anmelden",
-      "ankommen",
-      "anrufen"
+      "seit 30 Jahren",
+      "seit 15 Jahren",
+      "seit 5 Jahren"
      ],
      0,
      {
-      "ar": "sich anmelden تعني تسجيل عنوان السكن الجديد.",
-      "en": "sich anmelden means registering your new address."
+      "ar": "جاء مع والديه قبل 30 سنة: vor 30 Jahren.",
+      "en": "He came with his parents 30 years ago: vor 30 Jahren."
+     }
+    ],
+    [
+     "Yara ist zuerst als … nach Deutschland gekommen.",
+     [
+      "Au-pair-Mädchen",
+      "Deutschlehrerin",
+      "Köchin"
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «vor 15 Jahren als Au-pair-Mädchen».",
+      "en": "In the video: “vor 15 Jahren als Au-pair-Mädchen”."
+     }
+    ],
+    [
+     "Was war am Anfang wichtig für Yara?",
+     [
+      "Sie hatte Hilfe.",
+      "Sie hatte viel Geld.",
+      "Sie konnte schon gut Deutsch."
+     ],
+     0,
+     {
+      "ar": "Ich hatte Glück. Ich hatte Hilfe. أما اللغة فكانت غريبة عليها.",
+      "en": "Ich hatte Glück. Ich hatte Hilfe. The language was new to her."
+     }
+    ],
+    [
+     "Warum ist Yara nach Zürich geflogen?",
+     [
+      "Ihre Freundin Sarah hat Hilfe gebraucht.",
+      "Sie wollte dort studieren.",
+      "Sie hat dort eine neue Stelle gefunden."
+     ],
+     0,
+     {
+      "ar": "Sie hat meine Hilfe gebraucht، فسافرت إليها.",
+      "en": "Sie hat meine Hilfe gebraucht, so she flew there."
      }
     ]
    ]
   },
   {
-   "id": "nico-b1-1",
-   "s": "nico",
-   "lv": "B1",
-   "yt": "o1zJ-BNQrU0",
-   "t": "Folge 1: Berufsberatung",
-   "len": "1:54",
+   "id": "dlab-schule",
+   "s": "dlab",
+   "lv": "A2",
+   "yt": "jgdPdeQZ3T8",
+   "t": "Schule in Deutschland",
+   "len": "5:13",
+   "opt": 1,
    "words": [
     [
-     "die Berufsberatung",
-     "الإرشاد المهني",
-     "career advice"
+     "die Grundschule, -n",
+     "المدرسة الابتدائية",
+     "primary school"
     ],
     [
-     "sich bewerben (um)",
-     "يتقدّم لـ (وظيفة)",
-     "to apply (for)"
+     "der Schulabschluss",
+     "الشهادة المدرسية",
+     "school-leaving qualification"
     ],
     [
-     "die Stelle",
-     "الوظيفة",
-     "position, job"
+     "das Abitur",
+     "الثانوية العامة الألمانية",
+     "German higher school certificate"
     ],
     [
-     "Erfahrung haben",
-     "لديه خبرة",
-     "to have experience"
+     "das Lieblingsfach",
+     "المادة المفضلة",
+     "favourite subject"
     ],
     [
-     "Was möchten Sie werden?",
-     "ماذا تريد أن تصبح؟",
-     "What would you like to become?"
+     "ein Referat halten",
+     "يلقي عرضًا أمام الصف",
+     "to give a class presentation"
+    ],
+    [
+     "die Mensa",
+     "مطعم المدرسة أو الجامعة",
+     "canteen"
     ]
    ],
    "task": {
-    "ar": "حضّر إجابتك: Was möchten Sie beruflich machen und warum? (3–4 جمل)",
-    "en": "Prepare your answer: Was möchten Sie beruflich machen und warum? (3–4 sentences)",
-    "de": "Bereite deine Antwort vor: Was möchten Sie beruflich machen und warum?"
+    "ar": "ما مادتك المفضلة؟ وكيف كانت مدرستك؟ اكتب 4 جمل.",
+    "en": "What was your favourite subject? What was your school like? Write 4 sentences.",
+    "de": "Was war dein Lieblingsfach? Wie war deine Schule? Schreib 4 Sätze."
    },
+   "at": [
+    26,
+    41,
+    80,
+    148,
+    190,
+    254
+   ],
    "q": [
     [
-     "„Ich bewerbe mich ___ die Stelle.“",
+     "Wie lange gehen Kinder in Deutschland in die Grundschule?",
      [
-      "um",
-      "für",
-      "an"
+      "bis zur vierten oder sechsten Klasse",
+      "bis zur neunten oder zehnten Klasse",
+      "bis zum Abitur"
      ],
      0,
      {
-      "ar": "نقول sich bewerben um eine Stelle.",
-      "en": "The verb goes with um: sich bewerben um eine Stelle."
+      "ar": "bis zur vierten oder sechsten Klasse، حسب الولاية.",
+      "en": "bis zur vierten oder sechsten Klasse, depending on the state."
      }
     ],
     [
-     "Die Berufsberatung hilft dir, …",
+     "Was kann man mit dem Abitur machen?",
      [
-      "den passenden Beruf zu finden.",
-      "eine Wohnung zu mieten.",
-      "ein Visum zu kaufen."
+      "an einer Universität studieren",
+      "ohne Studium Lehrer werden",
+      "in die Grundschule gehen"
      ],
      0,
      {
-      "ar": "Beruf تعني «مهنة»، و Beratung تعني «استشارة».",
-      "en": "Beruf is a profession, Beratung is advice."
+      "ar": "قيل في الفيديو: «Damit kann man an einer Universität studieren».",
+      "en": "In the video: “Damit kann man an einer Universität studieren”."
+     }
+    ],
+    [
+     "Welches Fach ist an der Schule sehr beliebt?",
+     [
+      "Sport",
+      "Physik",
+      "Geschichte"
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «Sportunterricht ist eins der beliebtesten Fächer».",
+      "en": "In the video: “Sportunterricht ist eins der beliebtesten Fächer”."
+     }
+    ],
+    [
+     "Was muss man für ein warmes Essen in der Mensa machen?",
+     [
+      "es vorher bestellen",
+      "es selbst kochen",
+      "es von zu Hause mitbringen"
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «aber die muss man vorher bestellen».",
+      "en": "In the video: “aber die muss man vorher bestellen”."
+     }
+    ],
+    [
+     "Wer steht im Informatik-Unterricht an der Tafel?",
+     [
+      "Pia, eine Schülerin",
+      "David, der Reporter",
+      "der Lehrer"
+     ],
+     0,
+     {
+      "ar": "Pia hält ein Referat، أي أن الطلاب يتعلمون من الطلاب.",
+      "en": "Pia hält ein Referat – students learn from students."
+     }
+    ],
+    [
+     "Welches Team hat mehr Sprachen gesammelt?",
+     [
+      "Johannes und David mit 23",
+      "Nina und Pia mit 23",
+      "Beide Teams haben 22."
+     ],
+     0,
+     {
+      "ar": "Nina و Pia جمعتا 22، و Johannes و David جمعا 23.",
+      "en": "Nina and Pia have 22, Johannes and David have 23."
+     }
+    ]
+   ]
+  },
+  {
+   "id": "dlab-wohnen",
+   "s": "dlab",
+   "lv": "A2",
+   "yt": "isZUM7BuX_8",
+   "t": "Wohnen in Deutschland",
+   "len": "4:47",
+   "opt": 1,
+   "words": [
+    [
+     "zur Miete wohnen",
+     "يسكن بالإيجار",
+     "to rent"
+    ],
+    [
+     "das Wohnzimmer, -",
+     "غرفة المعيشة",
+     "living room"
+    ],
+    [
+     "gemütlich",
+     "مريح ودافئ",
+     "cosy"
+    ],
+    [
+     "der Nachmieter, -",
+     "المستأجر التالي",
+     "next tenant"
+    ],
+    [
+     "der Vermieter, -",
+     "المؤجر",
+     "landlord"
+    ],
+    [
+     "der Quadratmeter, -",
+     "متر مربع",
+     "square metre"
+    ]
+   ],
+   "task": {
+    "ar": "صِف بيتك: كم غرفة؟ كم مترًا؟ وما أهم شيء فيه عندك؟ اكتب 4 جمل.",
+    "en": "Describe your home: how many rooms, how big, what matters most to you? Write 4 sentences.",
+    "de": "Beschreib deine Wohnung: Wie viele Zimmer? Wie groß? Was ist dir wichtig? Schreib 4 Sätze."
+   },
+   "at": [
+    34,
+    47,
+    102,
+    138,
+    182,
+    227
+   ],
+   "q": [
+    [
+     "Wie wohnen die meisten Deutschen?",
+     [
+      "zur Miete",
+      "im eigenen Haus",
+      "in einer WG"
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «Die Mehrheit der Deutschen wohnt zur Miete».",
+      "en": "In the video: “Die Mehrheit der Deutschen wohnt zur Miete”."
+     }
+    ],
+    [
+     "München ist die Stadt mit …",
+     [
+      "den teuersten Mieten.",
+      "den größten Wohnungen.",
+      "den meisten Studenten."
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «der Stadt mit den teuersten Mieten Deutschlands».",
+      "en": "In the video: “der Stadt mit den teuersten Mieten Deutschlands”."
+     }
+    ],
+    [
+     "Gibt es die typisch deutsche Wohnung?",
+     [
+      "Nein, jeder wohnt so, wie es ihm gefällt.",
+      "Ja, mit viel Holz und großen Fenstern.",
+      "Ja, alle haben eine große Küche."
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «Anscheinend gibt es keine typisch deutsche Wohnung».",
+      "en": "In the video: “Anscheinend gibt es keine typisch deutsche Wohnung”."
+     }
+    ],
+    [
+     "Wie macht man eine Wohnung gemütlich?",
+     [
+      "mit Holz, Stoffen und warmen Farben",
+      "mit weißen Wänden, Glas und Metall",
+      "mit einem großen Fernseher"
+     ],
+     0,
+     {
+      "ar": "الخبيرة تنصح بالخشب والأقمشة والألوان الدافئة والوسائد.",
+      "en": "The expert recommends wood, fabrics, warm colours and cushions."
+     }
+    ],
+    [
+     "Wie groß ist die Wohnung mit drei Zimmern?",
+     [
+      "68 Quadratmeter",
+      "43 Quadratmeter",
+      "86 Quadratmeter"
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «Wie groß ist denn die Wohnung? 68 Quadratmeter».",
+      "en": "In the video: “Wie groß ist denn die Wohnung? 68 Quadratmeter”."
+     }
+    ],
+    [
+     "Haben Nina und David die Wohnung bekommen?",
+     [
+      "Nein, und sie war auch sehr teuer.",
+      "Ja, sie ziehen im nächsten Monat ein.",
+      "Nein, sie war zu klein."
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «Wir haben die Wohnung leider nicht bekommen! Aber sie war auch sehr teuer».",
+      "en": "In the video: “Wir haben die Wohnung leider nicht bekommen! Aber sie war auch sehr teuer”."
+     }
+    ]
+   ]
+  },
+  {
+   "id": "dlab-muell",
+   "s": "dlab",
+   "lv": "A2",
+   "yt": "WYHQE23TXMg",
+   "t": "Müll trennen",
+   "len": "4:53",
+   "opt": 1,
+   "words": [
+    [
+     "der Müll",
+     "القمامة",
+     "rubbish, waste"
+    ],
+    [
+     "Müll trennen",
+     "يفرز القمامة",
+     "to sort waste"
+    ],
+    [
+     "die Mülltonne, -n",
+     "صندوق القمامة",
+     "bin"
+    ],
+    [
+     "die Verpackung, -en",
+     "التغليف",
+     "packaging"
+    ],
+    [
+     "vermeiden",
+     "يتجنّب",
+     "to avoid"
+    ],
+    [
+     "kaputt",
+     "معطّل، مكسور",
+     "broken"
+    ]
+   ],
+   "task": {
+    "ar": "كيف يمكن أن تقلل القمامة في بيتك؟ اكتب 3 أفكار بـ «Man kann …».",
+    "en": "How can you produce less waste at home? Write 3 ideas with «Man kann …».",
+    "de": "Wie kannst du zu Hause Müll vermeiden? Schreib 3 Ideen mit «Man kann …»."
+   },
+   "at": [
+    27,
+    43,
+    94,
+    118,
+    155,
+    230
+   ],
+   "q": [
+    [
+     "Wie viel Müll macht jeder Deutsche ungefähr pro Jahr?",
+     [
+      "450 Kilogramm",
+      "150 Kilogramm",
+      "45 Kilogramm"
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «etwa 450 Kilogramm Müll pro Jahr».",
+      "en": "In the video: “etwa 450 Kilogramm Müll pro Jahr”."
+     }
+    ],
+    [
+     "Wohin bringt man alte Batterien?",
+     [
+      "in ein Geschäft",
+      "in den Biomüll",
+      "in den Container für Altglas"
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «Alte Batterien kann man in Geschäften abgeben».",
+      "en": "In the video: “Alte Batterien kann man in Geschäften abgeben”."
+     }
+    ],
+    [
+     "Was passiert mit Davids kaputtem Fahrrad?",
+     [
+      "Es kann recycelt werden.",
+      "Es kommt in die Mülltonne.",
+      "Er repariert es selbst."
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «Sogar Davids kaputtes Fahrrad kann noch recycelt werden».",
+      "en": "In the video: “Sogar Davids kaputtes Fahrrad kann noch recycelt werden”."
+     }
+    ],
+    [
+     "Was macht man mit der Wärme aus der Verbrennung?",
+     [
+      "Man heizt damit oder macht Wasser warm.",
+      "Man macht daraus Papier und Kartons.",
+      "Man braucht sie nicht."
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «Die Wärme wird für Heizungen oder warmes Wasser genutzt».",
+      "en": "In the video: “Die Wärme wird für Heizungen oder warmes Wasser genutzt”."
+     }
+    ],
+    [
+     "Was ist noch besser, als Müll zu trennen?",
+     [
+      "Müll zu vermeiden",
+      "Müll zu verbrennen",
+      "Müll zu sammeln"
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «noch besser ist es, Müll zu vermeiden».",
+      "en": "In the video: “noch besser ist es, Müll zu vermeiden”."
+     }
+    ],
+    [
+     "Wie kauft man in diesem Biosupermarkt ein?",
+     [
+      "Man bringt eigene Gefäße mit.",
+      "Man bestellt alles im Internet.",
+      "Man bekommt Plastiktüten."
+     ],
+     0,
+     {
+      "ar": "Da kann man sein eigenes Gefäß mitbringen أو كيسًا ورقيًا.",
+      "en": "Da kann man sein eigenes Gefäß mitbringen, or use a paper bag."
      }
     ]
    ]
@@ -494,7 +1978,7 @@
     ],
     [
      "stechen (sticht, hat gestochen)",
-     "يقرص / يلدغ",
+     "يلدغ",
      "to sting, to bite"
     ],
     [
@@ -503,14 +1987,19 @@
      "blood"
     ],
     [
-     "jucken",
-     "يحكّ / يسبّب الحكّة",
-     "to itch"
+     "das Ei, -er",
+     "البيضة",
+     "egg"
     ],
     [
-     "der Stich, -e",
-     "قرصة",
-     "bite, sting"
+     "die Flügel (Pl.)",
+     "الأجنحة",
+     "wings"
+    ],
+    [
+     "fliegen",
+     "يطير",
+     "to fly"
     ]
    ],
    "task": {
@@ -518,31 +2007,91 @@
     "en": "Write 3 things you learned about mosquitoes, in German.",
     "de": "Schreib 3 Dinge, die du über Mücken gelernt hast."
    },
+   "at": [
+    14,
+    56,
+    112,
+    137,
+    202,
+    296
+   ],
    "q": [
     [
-     "„Der Stich juckt.“ bedeutet:",
+     "Warum kann Gregor nicht gut schlafen?",
      [
-      "Man möchte kratzen.",
-      "Es tut nicht weh.",
-      "Es blutet stark."
+      "Eine Mücke ist im Zimmer.",
+      "Das Fenster ist offen.",
+      "Er hat Schmerzen."
      ],
      0,
      {
-      "ar": "jucken إحساس يجعلك تريد حكّ الجلد.",
-      "en": "jucken is the feeling that makes you want to scratch."
+      "ar": "stört ihn das Surren einer Mücke: صوت البعوضة يزعجه.",
+      "en": "stört ihn das Surren einer Mücke: the buzzing disturbs him."
      }
     ],
     [
-     "Das Perfekt von „stechen“:",
+     "Warum merkt man den Stich meistens nicht?",
      [
-      "hat gestochen",
-      "ist gestecht",
-      "hat gestecht"
+      "Die Mücke betäubt die Haut.",
+      "Die Mücke ist zu klein.",
+      "Man schläft sehr tief."
      ],
      0,
      {
-      "ar": "stechen فعل غير منتظم: sticht، stach، hat gestochen.",
-      "en": "stechen is irregular: sticht, stach, hat gestochen."
+      "ar": "تحقن البعوضة مادة مخدّرة في الجلد: Betäubungsmittel.",
+      "en": "The mosquito injects a numbing substance: Betäubungsmittel."
+     }
+    ],
+    [
+     "Wofür braucht die Mücke das Blut?",
+     [
+      "für ihre Eier",
+      "für ihre Flügel",
+      "zum Atmen"
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «Sie braucht das Blut, um Mückeneier zu bilden».",
+      "en": "In the video: “Sie braucht das Blut, um Mückeneier zu bilden”."
+     }
+    ],
+    [
+     "Wohin legt die Mücke ihre Eier?",
+     [
+      "aufs Wasser",
+      "in das Bett",
+      "an die Wand"
+     ],
+     0,
+     {
+      "ar": "تضعها على سطح الماء في Regenfass.",
+      "en": "On the surface of the water, in the Regenfass."
+     }
+    ],
+    [
+     "Wie bekommt die Larve unter Wasser Luft?",
+     [
+      "durch eine Atemröhre",
+      "durch die Flügel",
+      "Sie braucht keine Luft."
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «diese lange, dünne Röhre, das ist die Atemröhre».",
+      "en": "In the video: “diese lange, dünne Röhre, das ist die Atemröhre”."
+     }
+    ],
+    [
+     "Welche Mücken stechen?",
+     [
+      "nur die Weibchen",
+      "nur die Männchen",
+      "alle Mücken"
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «nur die Weibchen, die brauchen das Blut».",
+      "en": "In the video: “nur die Weibchen, die brauchen das Blut”."
      }
     ]
    ]
@@ -561,24 +2110,29 @@
      "blind"
     ],
     [
-     "der Blindenhund",
-     "كلب إرشاد للمكفوفين",
-     "guide dog"
-    ],
-    [
      "führen",
-     "يقود / يوجّه",
+     "يقود، يوجّه",
      "to guide, to lead"
     ],
     [
-     "die Ampel",
-     "إشارة المرور",
-     "traffic light"
+     "die Belohnung, -en",
+     "المكافأة",
+     "reward"
     ],
     [
-     "trainieren",
-     "يدرّب",
-     "to train"
+     "die Aufgabe, -n",
+     "المهمة",
+     "task"
+    ],
+    [
+     "das Hindernis, -se",
+     "العائق",
+     "obstacle"
+    ],
+    [
+     "stehen bleiben",
+     "يتوقف",
+     "to stop, to stand still"
     ]
    ],
    "task": {
@@ -586,31 +2140,810 @@
     "en": "What does the dog learn? Write 3 things with «Der Hund lernt, …».",
     "de": "Was lernt der Hund? Schreib 3 Sätze mit «Der Hund lernt, …»."
    },
+   "at": [
+    12,
+    69,
+    101,
+    141,
+    215,
+    322
+   ],
    "q": [
     [
-     "Ein Blindenhund …",
+     "Was für eine Schule ist das?",
      [
-      "führt einen Menschen, der nicht sehen kann.",
-      "sucht Menschen in den Bergen.",
-      "spielt im Fernsehen."
+      "eine Schule für Blindenführhunde",
+      "eine Grundschule mit vielen Tieren",
+      "eine Sportschule"
      ],
      0,
      {
-      "ar": "blind تعني «لا يرى»، والكلب يقوده في الطريق.",
-      "en": "blind means unable to see; the dog leads the person."
+      "ar": "قيل في الفيديو: «Es ist die hessische Blindenführhundschule».",
+      "en": "In the video: “Es ist die hessische Blindenführhundschule”."
      }
     ],
     [
-     "An der roten Ampel …",
+     "Welches Wort soll Billy heute lernen?",
      [
-      "bleibt man stehen.",
-      "geht man schnell.",
-      "fährt man los."
+      "Tür",
+      "Auto",
+      "Treppe"
      ],
      0,
      {
-      "ar": "الضوء الأحمر يعني الوقوف: stehen bleiben.",
-      "en": "A red light means stop: stehen bleiben."
+      "ar": "قيل في الفيديو: «Heute soll Billy lernen, was „Tür“ bedeutet».",
+      "en": "In the video: “Heute soll Billy lernen, was „Tür“ bedeutet”."
+     }
+    ],
+    [
+     "Was bekommt Billy, wenn er alles richtig macht?",
+     [
+      "etwas zu fressen",
+      "einen Ball",
+      "ein neues Geschirr"
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «Die Belohnung ist das Fressen».",
+      "en": "In the video: “Die Belohnung ist das Fressen”."
+     }
+    ],
+    [
+     "Chili macht einen Fehler. Was passiert dann?",
+     [
+      "Sie wiederholt die Übung.",
+      "Sie geht nach Hause.",
+      "Sie bekommt nichts mehr."
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «die Übung wird so lange wiederholt, bis es klappt».",
+      "en": "In the video: “die Übung wird so lange wiederholt, bis es klappt”."
+     }
+    ],
+    [
+     "Was können Hunde besser als Menschen?",
+     [
+      "hören und riechen",
+      "Farben erkennen",
+      "scharf sehen"
+     ],
+     0,
+     {
+      "ar": "Hunde können viel besser hören und riechen، لكن نظرهم أضعف.",
+      "en": "Hunde können viel besser hören und riechen; their sight is weaker."
+     }
+    ],
+    [
+     "Cross bleibt vor der Treppe stehen. Warum?",
+     [
+      "Er zeigt Herrn Schäfer ein Hindernis.",
+      "Er ist müde und will nach Hause.",
+      "Er hat Hunger."
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «so zeigt er Herrn Schäfer, dass hier die Treppe anfängt».",
+      "en": "He shows Herr Schäfer dass hier die Treppe anfängt."
+     }
+    ]
+   ]
+  },
+  {
+   "id": "nico-b1-1",
+   "s": "nico",
+   "lv": "B1",
+   "yt": "o1zJ-BNQrU0",
+   "t": "Folge 1: Berufsberatung",
+   "len": "1:54",
+   "words": [
+    [
+     "eine Ausbildung beginnen",
+     "يبدأ تدريبًا مهنيًا",
+     "to start vocational training"
+    ],
+    [
+     "das Studium",
+     "الدراسة الجامعية",
+     "university studies"
+    ],
+    [
+     "verlangen",
+     "يطلب، يشترط",
+     "to require"
+    ],
+    [
+     "der Nachweis, -e",
+     "الإثبات، الشهادة",
+     "proof, certificate"
+    ],
+    [
+     "die Aufnahmeprüfung, -en",
+     "امتحان القبول",
+     "entrance exam"
+    ],
+    [
+     "der Arbeitsmarkt",
+     "سوق العمل",
+     "job market"
+    ]
+   ],
+   "task": {
+    "ar": "حضّر إجابتك: Was möchten Sie beruflich machen und warum? (3–4 جمل)",
+    "en": "Prepare your answer: Was möchten Sie beruflich machen und warum? (3–4 sentences)",
+    "de": "Bereite deine Antwort vor: Was möchten Sie beruflich machen und warum? (3–4 Sätze)"
+   },
+   "at": [
+    27,
+    43,
+    51,
+    74,
+    96
+   ],
+   "q": [
+    [
+     "Was braucht man für eine Ausbildung oder ein Studium?",
+     [
+      "gute bis sehr gute Deutschkenntnisse",
+      "mehrere Jahre Berufserfahrung",
+      "eine eigene Wohnung"
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «Ohne gute bis sehr gute Deutschkenntnisse geht das nicht».",
+      "en": "In the video: “Ohne gute bis sehr gute Deutschkenntnisse geht das nicht”."
+     }
+    ],
+    [
+     "Welche Prüfung hat Nico bisher gemacht?",
+     [
+      "Keine, er hat nur einen Kurs gemacht.",
+      "die A2-Prüfung mit einer guten Note",
+      "die B1-Prüfung"
+     ],
+     0,
+     {
+      "ar": "على سؤال امتحان A2 يجيب: Nein، لكنه أكمل الدورة.",
+      "en": "Asked about the A2 exam he says no; he only did the course."
+     }
+    ],
+    [
+     "Was wollen die meisten Betriebe sehen?",
+     [
+      "einen Nachweis über die Deutschkenntnisse",
+      "eine Empfehlung von einem Freund",
+      "ein Zeugnis der Universität"
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «dass die meisten Betriebe einen Nachweis verlangen».",
+      "en": "In the video: “dass die meisten Betriebe einen Nachweis verlangen”."
+     }
+    ],
+    [
+     "Warum ist es schwer, auf eine Schauspielschule zu kommen?",
+     [
+      "Die Aufnahmeprüfung ist sehr schwer.",
+      "In Deutschland gibt es keine Schule.",
+      "Man muss Deutscher sein."
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «da gibt es eine sehr schwere Aufnahmeprüfung».",
+      "en": "In the video: “da gibt es eine sehr schwere Aufnahmeprüfung”."
+     }
+    ],
+    [
+     "Was kann Nico sehr gut?",
+     [
+      "Fahrräder und Mopeds reparieren",
+      "kochen und Pizza backen",
+      "Theater spielen"
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «Ich kann Fahrräder und Mopeds reparieren».",
+      "en": "In the video: “Ich kann Fahrräder und Mopeds reparieren”."
+     }
+    ]
+   ]
+  },
+  {
+   "id": "job-lebenslauf",
+   "s": "job",
+   "lv": "B1",
+   "yt": "DgH7lcxif60",
+   "t": "Der Lebenslauf",
+   "len": "2:29",
+   "opt": 1,
+   "words": [
+    [
+     "die Frist, -en",
+     "الموعد النهائي",
+     "deadline"
+    ],
+    [
+     "das Anschreiben, -",
+     "خطاب التقديم",
+     "cover letter"
+    ],
+    [
+     "der Lebenslauf, -läufe",
+     "السيرة الذاتية",
+     "CV"
+    ],
+    [
+     "die Berufserfahrung",
+     "الخبرة المهنية",
+     "work experience"
+    ],
+    [
+     "ehrenamtlich",
+     "تطوعي",
+     "voluntary"
+    ],
+    [
+     "die Kenntnisse (Pl.)",
+     "المعارف والمهارات",
+     "skills, knowledge"
+    ]
+   ],
+   "task": {
+    "ar": "اكتب 5 نقاط من سيرتك الذاتية بالألمانية: المدرسة، العمل، التطوع، اللغات، الاهتمامات.",
+    "en": "Write 5 points of your CV in German: school, work, volunteering, languages, interests.",
+    "de": "Schreib 5 Punkte aus deinem Lebenslauf: Schule, Arbeit, Ehrenamt, Sprachen, Interessen."
+   },
+   "at": [
+    17,
+    56,
+    75,
+    90,
+    124
+   ],
+   "q": [
+    [
+     "Warum hat Sadi Stress?",
+     [
+      "Die Frist endet morgen.",
+      "Er hat seine Stelle verloren.",
+      "Er findet kein Zeugnis."
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «Die Frist endet ja schon morgen».",
+      "en": "In the video: “Die Frist endet ja schon morgen”."
+     }
+    ],
+    [
+     "Was steht in einem Lebenslauf?",
+     [
+      "persönliche Daten, Ausbildung und Arbeit",
+      "die Gründe für die Bewerbung bei der Firma",
+      "das gewünschte Gehalt"
+     ],
+     0,
+     {
+      "ar": "البيانات الشخصية ومحطات التعليم والعمل: die verschiedenen Stationen.",
+      "en": "Personal data and the stages of education and work: die verschiedenen Stationen."
+     }
+    ],
+    [
+     "Soll Sadi das Zeitungsaustragen nennen?",
+     [
+      "Ja, es zeigt, dass er verantwortungsbewusst ist.",
+      "Nein, das zählt nicht als richtige Arbeit.",
+      "Nein, das ist zu lange her."
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «Das zeigt doch, dass du selbstständig und verantwortungsbewusst bist».",
+      "en": "In the video: “Das zeigt doch, dass du selbstständig und verantwortungsbewusst bist”."
+     }
+    ],
+    [
+     "Wohin gehört die Jugendgruppe?",
+     [
+      "zu den ehrenamtlichen Tätigkeiten",
+      "zu den Zeugnissen aus der Schule",
+      "zu den Sprachen"
+     ],
+     0,
+     {
+      "ar": "unter ehrenamtliche Tätigkeit، أي العمل التطوعي.",
+      "en": "unter ehrenamtliche Tätigkeit – voluntary work."
+     }
+    ],
+    [
+     "Was schreibt Sadi unter „besondere Kenntnisse“?",
+     [
+      "alle Sprachen, die er spricht",
+      "seine Hobbys und Interessen",
+      "seine Adresse"
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «da kannst du alle Sprachen aufzählen, die du sprichst».",
+      "en": "In the video: “da kannst du alle Sprachen aufzählen, die du sprichst”."
+     }
+    ]
+   ]
+  },
+  {
+   "id": "job-gespraech",
+   "s": "job",
+   "lv": "B1",
+   "yt": "m0gtw44eMDI",
+   "t": "Das Bewerbungsgespräch",
+   "len": "2:07",
+   "opt": 1,
+   "words": [
+    [
+     "das Bewerbungsgespräch, -e",
+     "مقابلة العمل",
+     "job interview"
+    ],
+    [
+     "die Einladung, -en",
+     "الدعوة",
+     "invitation"
+    ],
+    [
+     "sich melden",
+     "يتواصل",
+     "to get in touch"
+    ],
+    [
+     "erleichtert",
+     "مرتاح بعد قلق",
+     "relieved"
+    ],
+    [
+     "einen guten Eindruck hinterlassen",
+     "يترك انطباعًا جيدًا",
+     "to make a good impression"
+    ],
+    [
+     "sich vorbereiten auf",
+     "يستعد لـ",
+     "to prepare for"
+    ]
+   ],
+   "task": {
+    "ar": "«Haben Sie noch Fragen?» حضّر 3 أسئلة تطرحها أنت في المقابلة.",
+    "en": "«Haben Sie noch Fragen?» Prepare 3 questions you would ask in an interview.",
+    "de": "«Haben Sie noch Fragen?» Bereite 3 eigene Fragen für ein Gespräch vor."
+   },
+   "at": [
+    34,
+    48,
+    57,
+    102,
+    118
+   ],
+   "q": [
+    [
+     "Was zeigt Herr Mutlu Frau Kimani später?",
+     [
+      "die Station",
+      "das Büro der Chefin",
+      "die Kantine"
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «später zeige ich Ihnen dann noch die Station».",
+      "en": "In the video: “später zeige ich Ihnen dann noch die Station”."
+     }
+    ],
+    [
+     "Wann bekommt Frau Kimani eine Antwort?",
+     [
+      "spätestens nächste Woche",
+      "noch heute am Nachmittag",
+      "in einem Monat"
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «Wir melden uns spätestens nächste Woche bei Ihnen».",
+      "en": "In the video: “Wir melden uns spätestens nächste Woche bei Ihnen”."
+     }
+    ],
+    [
+     "Wie fühlt sich Ayo nach dem Gespräch?",
+     [
+      "erleichtert",
+      "enttäuscht",
+      "müde"
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «Erleichtert. Ich denke, es ist gut gelaufen».",
+      "en": "In the video: “Erleichtert. Ich denke, es ist gut gelaufen”."
+     }
+    ],
+    [
+     "Womit zeigt man echtes Interesse an der Stelle?",
+     [
+      "Man bereitet sich gut vor und ist pünktlich.",
+      "Man fragt zuerst nach Gehalt und Urlaub.",
+      "Man redet möglichst viel."
+     ],
+     0,
+     {
+      "ar": "الاستعداد الجيد والالتزام بالموعد والملابس المناسبة.",
+      "en": "Good preparation, being on time and suitable clothes."
+     }
+    ],
+    [
+     "Welche Frage konnte Ayo nicht gut beantworten?",
+     [
+      "Haben Sie noch Fragen?",
+      "Warum möchten Sie hier arbeiten?",
+      "Wo haben Sie gelernt?"
+     ],
+     0,
+     {
+      "ar": "السؤال الأخير: Haben Sie noch Fragen?",
+      "en": "The last one: Haben Sie noch Fragen?"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "job-erster-tag",
+   "s": "job",
+   "lv": "B1",
+   "yt": "fXeGtBaqChU",
+   "t": "Der erste Arbeitstag",
+   "len": "3:15",
+   "opt": 1,
+   "words": [
+    [
+     "sich orientieren",
+     "يتعرّف على المكان",
+     "to find one's way"
+    ],
+    [
+     "austauschen",
+     "يستبدل",
+     "to replace"
+    ],
+    [
+     "vorlesen",
+     "يقرأ بصوت عالٍ لغيره",
+     "to read aloud"
+    ],
+    [
+     "die Einweisung, -en",
+     "التعريف بقواعد العمل",
+     "briefing, instruction"
+    ],
+    [
+     "die Ansprechperson, -en",
+     "الشخص المسؤول عن أسئلتك",
+     "contact person"
+    ],
+    [
+     "anstrengend",
+     "مُتعِب",
+     "exhausting"
+    ]
+   ],
+   "task": {
+    "ar": "كيف كان أول يوم لك في عمل أو دراسة؟ اكتب 4–5 جمل بالماضي.",
+    "en": "What was your first day at work or college like? Write 4–5 sentences in the past.",
+    "de": "Wie war dein erster Tag in einem Job oder Kurs? Schreib 4–5 Sätze in der Vergangenheit."
+   },
+   "at": [
+    44,
+    60,
+    100,
+    142,
+    178
+   ],
+   "q": [
+    [
+     "Was macht Tara auf der Baustelle?",
+     [
+      "Sie tauscht ein Waschbecken aus.",
+      "Sie streicht eine Wand.",
+      "Sie baut eine Küche ein."
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «Ich muss das Waschbecken austauschen».",
+      "en": "In the video: “Ich muss das Waschbecken austauschen”."
+     }
+    ],
+    [
+     "Womit kennt sich Tara noch nicht so gut aus?",
+     [
+      "mit Heizungen",
+      "mit Waschbecken",
+      "mit Kunden"
+     ],
+     0,
+     {
+      "ar": "ستساعد زميلها في فحص التدفئة: Damit kenne ich mich noch nicht so gut aus.",
+      "en": "She will help check a heating system: Damit kenne ich mich noch nicht so gut aus."
+     }
+    ],
+    [
+     "Wie findet Sadi die Arbeit in der Kita?",
+     [
+      "anstrengender als gedacht",
+      "langweiliger als gedacht",
+      "leichter als gedacht"
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «Echt anstrengender als gedacht».",
+      "en": "In the video: “Echt anstrengender als gedacht”."
+     }
+    ],
+    [
+     "Was macht Ajo gerade?",
+     [
+      "eine Einweisung in die Hygiene",
+      "eine Pause mit Kollegen",
+      "einen Rundgang auf der Station"
+     ],
+     0,
+     {
+      "ar": "Hygieneunterweisung، ولم يصل إلى القسم بعد: Bis jetzt noch nicht.",
+      "en": "Hygieneunterweisung; not on the ward yet: Bis jetzt noch nicht."
+     }
+    ],
+    [
+     "Was macht eine Mentorin oder ein Mentor?",
+     [
+      "Sie oder er hilft bei Fragen in der Einarbeitung.",
+      "Sie oder er schreibt die Verträge der Firma.",
+      "Sie oder er prüft das Zeugnis."
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «Sie hilft während der Einarbeitungszeit bei Fragen oder Sorgen weiter».",
+      "en": "In the video: “Sie hilft während der Einarbeitungszeit bei Fragen oder Sorgen weiter”."
+     }
+    ]
+   ]
+  },
+  {
+   "id": "job-anschreiben",
+   "s": "job",
+   "lv": "B1",
+   "yt": "W2KrOXIv9jU",
+   "t": "Das Bewerbungsanschreiben",
+   "len": "3:22",
+   "opt": 1,
+   "words": [
+    [
+     "das Anschreiben, -",
+     "خطاب التقديم",
+     "cover letter"
+    ],
+    [
+     "der Flüchtigkeitsfehler, -",
+     "خطأ بسبب السرعة",
+     "careless mistake"
+    ],
+    [
+     "die Anrede",
+     "التحية في بداية الخطاب",
+     "salutation"
+    ],
+    [
+     "der Betreff",
+     "الموضوع",
+     "subject line"
+    ],
+    [
+     "die Stärke, -n",
+     "نقطة القوة",
+     "strength"
+    ],
+    [
+     "sich beziehen auf",
+     "يستند إلى، يشير إلى",
+     "to refer to"
+    ]
+   ],
+   "task": {
+    "ar": "اكتب 4 جمل من خطاب تقديم: لماذا هذا المكان؟ ولماذا أنت مناسب؟",
+    "en": "Write 4 sentences of a cover letter: why this place, and why you?",
+    "de": "Schreib 4 Sätze für dein Anschreiben: Warum diese Stelle? Warum du?"
+   },
+   "at": [
+    39,
+    61,
+    92,
+    152,
+    168
+   ],
+   "q": [
+    [
+     "Warum soll der Name der Ansprechperson in die Anrede?",
+     [
+      "Es zeigt, dass man sich informiert hat.",
+      "Sonst kommt der Brief nicht bei der Firma an.",
+      "Es spart Platz auf der Seite."
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «Damit zeigst du, dass du dich gut informiert hast».",
+      "en": "In the video: “Damit zeigst du, dass du dich gut informiert hast”."
+     }
+    ],
+    [
+     "Was stimmt nicht an Sadis erstem Satz?",
+     [
+      "Er spricht nur vom schnellen Geldverdienen.",
+      "Er ist viel zu höflich und zu lang.",
+      "Er nennt seine Adresse."
+     ],
+     0,
+     {
+      "ar": "يجب أن يذكر لماذا يريد هذا التدريب عند هذه الجهة تحديدًا.",
+      "en": "He should say why he wants this training at this provider."
+     }
+    ],
+    [
+     "Wohin kommt die eigene Adresse?",
+     [
+      "oben links",
+      "oben rechts",
+      "ganz unten"
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «Die eigene Adresse kommt oben links auf das Anschreiben».",
+      "en": "In the video: “Die eigene Adresse kommt oben links auf das Anschreiben”."
+     }
+    ],
+    [
+     "Worauf soll man sich im Anschreiben beziehen?",
+     [
+      "auf die Punkte in der Stellenanzeige",
+      "auf die Fehler anderer Bewerber",
+      "auf das Gehalt"
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «dass man sich auf die Punkte in der Stellenanzeige bezieht».",
+      "en": "In the video: “dass man sich auf die Punkte in der Stellenanzeige bezieht”."
+     }
+    ],
+    [
+     "Wie lang soll ein Anschreiben sein?",
+     [
+      "eine Seite",
+      "zwei bis drei Seiten",
+      "nur drei Sätze"
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «Eine Seite ist völlig ausreichend».",
+      "en": "In the video: “Eine Seite ist völlig ausreichend”."
+     }
+    ]
+   ]
+  },
+  {
+   "id": "job-smalltalk",
+   "s": "job",
+   "lv": "B1",
+   "yt": "an4DfrHKWZI",
+   "t": "Small Talk bei der Arbeit",
+   "len": "3:08",
+   "opt": 1,
+   "words": [
+    [
+     "eingespielt",
+     "متناغم في العمل معًا",
+     "working well together"
+    ],
+    [
+     "sich unterhalten",
+     "يتحادث",
+     "to chat"
+    ],
+    [
+     "verregnet",
+     "ممطر",
+     "rainy"
+    ],
+    [
+     "die Freizeit",
+     "وقت الفراغ",
+     "free time"
+    ],
+    [
+     "das Vertrauen",
+     "الثقة",
+     "trust"
+    ],
+    [
+     "die Gemeinsamkeit, -en",
+     "شيء مشترك",
+     "thing in common"
+    ]
+   ],
+   "task": {
+    "ar": "ابدأ حديثًا قصيرًا مع زميل: جملة عن الطقس وسؤالان عن وقت الفراغ.",
+    "en": "Start a short chat with a colleague: one sentence about the weather and two questions about free time.",
+    "de": "Beginne einen Small Talk: ein Satz über das Wetter und zwei Fragen zur Freizeit."
+   },
+   "at": [
+    54,
+    105,
+    116,
+    138,
+    165
+   ],
+   "q": [
+    [
+     "Warum spricht Danilo über das Wetter?",
+     [
+      "Er möchte sich ein bisschen unterhalten.",
+      "Er will heute nicht draußen arbeiten.",
+      "Er plant eine Reise."
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «ich wollte mich nur ein bisschen mit dir unterhalten».",
+      "en": "In the video: “ich wollte mich nur ein bisschen mit dir unterhalten”."
+     }
+    ],
+    [
+     "Was isst Tara in Indonesien morgens?",
+     [
+      "etwas Warmes, zum Beispiel Suppe",
+      "Brötchen mit Käse und Wurst",
+      "Müsli mit Milch"
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «wir essen eigentlich immer warm morgens».",
+      "en": "In the video: “wir essen eigentlich immer warm morgens”."
+     }
+    ],
+    [
+     "Welche Themen passen für Small Talk?",
+     [
+      "Freizeit, Urlaub und Sport",
+      "Gehalt und Krankheiten",
+      "Streit im Team"
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «Freizeit, Urlaub, Sport oder Kultur».",
+      "en": "In the video: “Freizeit, Urlaub, Sport oder Kultur”."
+     }
+    ],
+    [
+     "Was haben Danilo und Tara gemeinsam?",
+     [
+      "Sie fahren gern Rennrad.",
+      "Sie gehen gern klettern.",
+      "Sie kommen aus Indonesien."
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «Ich bin in Indonesien auch Rennrad gefahren».",
+      "en": "In the video: “Ich bin in Indonesien auch Rennrad gefahren”."
+     }
+    ],
+    [
+     "Wobei hilft Small Talk im Beruf?",
+     [
+      "Er schafft Vertrauen.",
+      "Er spart Zeit.",
+      "Er ersetzt Besprechungen."
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «Vertrauen schaffen, Sympathien erzeugen oder beim Netzwerken helfen».",
+      "en": "In the video: “Vertrauen schaffen, Sympathien erzeugen oder beim Netzwerken helfen”."
      }
     ]
    ]
@@ -624,7 +2957,7 @@
    "len": "12:37",
    "words": [
     [
-     "die Raumstation",
+     "die Raumstation, -en",
      "محطة الفضاء",
      "space station"
     ],
@@ -634,19 +2967,24 @@
      "to float"
     ],
     [
-     "die Schwerkraft",
-     "الجاذبية",
-     "gravity"
+     "die Schwerelosigkeit",
+     "انعدام الوزن",
+     "weightlessness"
     ],
     [
-     "der Astronaut, -en",
-     "رائد فضاء",
-     "astronaut"
+     "der Klettverschluss",
+     "شريط لاصق (فيلكرو)",
+     "Velcro fastener"
     ],
     [
-     "festschnallen",
-     "يربط (بحزام)",
-     "to strap in"
+     "die Aussicht",
+     "المنظر",
+     "view"
+    ],
+    [
+     "winzig",
+     "صغير جدًا",
+     "tiny"
     ]
    ],
    "task": {
@@ -654,99 +2992,211 @@
     "en": "How is daily life in space different? Compare: «Auf der Erde …, auf der ISS …».",
     "de": "Vergleiche: «Auf der Erde …, auf der ISS …»."
    },
+   "at": [
+    62,
+    185,
+    405,
+    563,
+    605,
+    716
+   ],
    "q": [
     [
-     "Ohne Schwerkraft …",
+     "Wie schläft Alexander auf der Raumstation?",
      [
-      "schwebt alles.",
-      "fällt alles schneller.",
-      "ist alles schwerer."
+      "schwerelos in einem Schlafsack",
+      "mit einem Gurt auf dem Bett",
+      "im Sitzen"
      ],
      0,
      {
-      "ar": "بدون الجاذبية لا يسقط شيء، بل يطفو: schweben.",
-      "en": "Without gravity nothing falls, it floats: schweben."
+      "ar": "قيل في الفيديو: «Ich bin schwerelos in meinem Schlafsack».",
+      "en": "In the video: “Ich bin schwerelos in meinem Schlafsack”."
      }
     ],
     [
-     "„sich festschnallen“ macht man zum Beispiel …",
+     "Was muss man mit den Cornflakes machen?",
      [
-      "im Auto mit dem Gurt.",
-      "in der Küche.",
-      "beim Lesen."
+      "Wasser dazugeben",
+      "sie warm machen",
+      "sie klein schneiden"
      ],
      0,
      {
-      "ar": "sich festschnallen تعني ربط حزام الأمان.",
-      "en": "sich festschnallen means fastening the seat belt."
+      "ar": "هي جافة تمامًا: Wir müssen die mit Wasser auffüllen.",
+      "en": "They are dry: Wir müssen die mit Wasser auffüllen."
+     }
+    ],
+    [
+     "Warum haben viele Sachen einen Klettverschluss?",
+     [
+      "damit sie nicht wegfliegen",
+      "damit sie warm bleiben",
+      "damit man sie leichter findet"
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «man muss schauen, dass nicht eins davon wegfliegt».",
+      "en": "In the video: “man muss schauen, dass nicht eins davon wegfliegt”."
+     }
+    ],
+    [
+     "Was machen die Astronauten im Columbus-Labor?",
+     [
+      "Experimente",
+      "Gymnastik",
+      "Pause"
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «das Forschungslabor, in dem wir Experimente durchführen».",
+      "en": "In the video: “das Forschungslabor, in dem wir Experimente durchführen”."
+     }
+    ],
+    [
+     "Warum ist die Cupola der Lieblingsort der Astronauten?",
+     [
+      "Man sieht von dort die Erde.",
+      "Dort ist es am wärmsten.",
+      "Dort gibt es Essen."
+     ],
+     0,
+     {
+      "ar": "Man hat eine grandiose Aussicht على الأرض.",
+      "en": "Man hat eine grandiose Aussicht of the Earth."
+     }
+    ],
+    [
+     "Worüber machen sich viele Astronauten Sorgen?",
+     [
+      "über unsere Erde",
+      "über die Raumstation",
+      "über ihre Gesundheit"
+     ],
+     0,
+     {
+      "ar": "يرون من أعلى قطع الغابات والدخان: Sorgen um unsere Erde.",
+      "en": "From above they see cleared forests and smog: Sorgen um unsere Erde."
      }
     ]
    ]
   },
   {
-   "id": "easy-geld",
-   "s": "easy",
+   "id": "nico-b1-geld",
+   "s": "nico",
    "lv": "B1",
-   "yt": "Lfoai_nP7lc",
-   "t": "Wie wichtig ist dir Geld?",
-   "len": "13:38",
+   "yt": "FL0n-FMuxhA",
+   "t": "Geldprobleme",
+   "len": "1:54",
+   "opt": 1,
    "words": [
     [
-     "Geld ausgeben",
-     "ينفق المال",
-     "to spend money"
+     "die Schulden (Pl.)",
+     "الديون",
+     "debts"
     ],
     [
-     "sparen",
-     "يدّخر",
-     "to save"
+     "der Auftrag, Aufträge",
+     "طلب عمل من عميل",
+     "order, commission"
     ],
     [
-     "glücklich machen",
-     "يسعد",
-     "to make happy"
+     "platzen (Geschäft)",
+     "يفشل، يُلغى",
+     "to fall through"
     ],
     [
-     "Es kommt darauf an.",
-     "على حسب",
-     "It depends."
+     "die Meinung ändern",
+     "يغيّر رأيه",
+     "to change one's mind"
     ],
     [
-     "Meiner Meinung nach …",
-     "في رأيي …",
-     "In my opinion …"
+     "lügen (hat gelogen)",
+     "يكذب",
+     "to lie"
+    ],
+    [
+     "stolz auf",
+     "فخور بـ",
+     "proud of"
     ]
    ],
    "task": {
-    "ar": "أجب عن نفس سؤال الفيديو بالألمانية في 4–5 جمل، وسجّل صوتك.",
-    "en": "Answer the video's question in German in 4–5 sentences and record yourself.",
-    "de": "Beantworte die Frage selbst in 4–5 Sätzen und nimm dich auf."
+    "ar": "هل يجب أن نقول الحقيقة دائمًا في أمور المال؟ اكتب 4 جمل بـ «weil» و «obwohl».",
+    "en": "Should you always tell the truth about money? Write 4 sentences with «weil» and «obwohl».",
+    "de": "Soll man bei Geld immer die Wahrheit sagen? Schreib 4 Sätze mit «weil» und «obwohl»."
    },
+   "at": [
+    24,
+    50,
+    60,
+    78,
+    90
+   ],
    "q": [
     [
-     "„Es kommt darauf an.“ bedeutet:",
+     "Warum kommt Pepe zu Yara?",
      [
-      "Das hängt von der Situation ab.",
-      "Es kommt gleich.",
-      "Ich komme mit."
+      "Er möchte jetzt doch ihre Website machen.",
+      "Er möchte sie zum Essen einladen.",
+      "Er sucht seinen Bruder Nico."
      ],
      0,
      {
-      "ar": "es kommt darauf an تعني «حسب الظروف».",
-      "en": "es kommt darauf an means “it depends”."
+      "ar": "كان قد رفض قبل أيام، والآن يريد مساعدتها: Deswegen möchte ich dir helfen.",
+      "en": "He refused a few days ago; now: Deswegen möchte ich dir helfen."
      }
     ],
     [
-     "Das Gegenteil von „Geld ausgeben“:",
+     "Was vermutet Yara?",
      [
-      "Geld sparen",
-      "Geld verdienen",
-      "Geld zählen"
+      "Sein Geschäft mit Max und Tarek ist geplatzt.",
+      "Er hat eine neue Firma gegründet.",
+      "Er will nach Spanien zurück."
      ],
      0,
      {
-      "ar": "ausgeben تعني الصرف، وعكسها الادخار: sparen.",
-      "en": "ausgeben is to spend; the opposite is sparen, to save."
+      "ar": "قيل في الفيديو: «Das Geschäft mit Max und Tarek ist geplatzt, deshalb kommst du jetzt zu mir».",
+      "en": "In the video: “Das Geschäft mit Max und Tarek ist geplatzt, deshalb kommst du jetzt zu mir”."
+     }
+    ],
+    [
+     "Welches Problem hat Pepe wirklich?",
+     [
+      "Er hat Schulden.",
+      "Er ist krank.",
+      "Er hat keine Wohnung."
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «Ich hab Schulden, Yara».",
+      "en": "In the video: “Ich hab Schulden, Yara”."
+     }
+    ],
+    [
+     "Warum hat Pepe gelogen?",
+     [
+      "Seine Eltern sollten stolz auf ihn sein.",
+      "Er wollte Nico Geld leihen.",
+      "Yara hat es von ihm verlangt."
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «Ich wollte, dass unsere Eltern stolz auf mich sind».",
+      "en": "In the video: “Ich wollte, dass unsere Eltern stolz auf mich sind”."
+     }
+    ],
+    [
+     "Was soll Pepe jetzt tun?",
+     [
+      "die Wahrheit sagen und neu anfangen",
+      "teure Autos verkaufen und wegfahren",
+      "seine Eltern um Geld bitten"
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «Du wirst die Wahrheit sagen. Keine Show mehr».",
+      "en": "In the video: “Du wirst die Wahrheit sagen. Keine Show mehr”."
      }
     ]
    ]
@@ -760,106 +3210,2024 @@
    "len": "13:58",
    "words": [
     [
-     "die Work-Life-Balance",
-     "التوازن بين العمل والحياة",
-     "work-life balance"
+     "der Kundenkontakt",
+     "التعامل مع العملاء",
+     "customer contact"
     ],
     [
-     "Überstunden machen",
-     "يعمل ساعات إضافية",
-     "to work overtime"
+     "die Verantwortung",
+     "المسؤولية",
+     "responsibility"
     ],
     [
-     "der Feierabend",
-     "نهاية العمل (آخر اليوم)",
-     "end of the working day"
+     "die Lebensqualität",
+     "جودة الحياة",
+     "quality of life"
     ],
     [
-     "sich selbst verwirklichen",
-     "يحقق ذاته",
-     "to fulfil oneself"
+     "ehrenamtlich",
+     "تطوعي",
+     "voluntary"
     ],
     [
-     "Teilzeit / Vollzeit",
-     "دوام جزئي / كامل",
-     "part-time / full-time"
+     "in Anspruch nehmen",
+     "يستغرق، يشغل",
+     "to take up"
+    ],
+    [
+     "sich langweilen",
+     "يشعر بالملل",
+     "to be bored"
     ]
    ],
    "task": {
-    "ar": "قارن: العمل في ألمانيا وفي مصر. اكتب 5 جمل بـ «Während …, …».",
-    "en": "Compare work in Germany and Egypt – write 5 sentences with «Während …, …».",
-    "de": "Vergleiche die Arbeit in Deutschland und in Ägypten mit «Während …, …»."
+    "ar": "قارن: العمل في ألمانيا وفي بلدك. اكتب 5 جمل بـ «Während …, …».",
+    "en": "Compare work in Germany and in your country. Write 5 sentences with «Während …, …».",
+    "de": "Vergleiche die Arbeit in Deutschland und in deinem Land mit «Während …, …». 5 Sätze."
    },
+   "at": [
+    47,
+    101,
+    258,
+    450,
+    553,
+    640
+   ],
    "q": [
     [
-     "„Feierabend“ ist …",
+     "Seit wann geht die erste Frau gern arbeiten?",
      [
-      "die Zeit nach der Arbeit.",
-      "eine Party am Abend.",
-      "ein Feiertag."
+      "seit sie den Job gewechselt hat",
+      "seit dem Ende ihres Studiums",
+      "schon immer"
      ],
      0,
      {
-      "ar": "Feierabend هو الوقت بعد انتهاء العمل كل يوم.",
-      "en": "Feierabend is the time after work each day."
+      "ar": "قيل في الفيديو: «vorher war es mühsam, aber jetzt habe ich meinen Job gewechselt».",
+      "en": "In the video: “vorher war es mühsam, aber jetzt habe ich meinen Job gewechselt”."
      }
     ],
     [
-     "Wer Überstunden macht, …",
+     "Was gefällt dem Mann an seinem Job?",
      [
-      "arbeitet länger als vereinbart.",
-      "arbeitet weniger.",
-      "hat Urlaub."
+      "der Kontakt zu Menschen",
+      "das hohe Gehalt",
+      "die kurzen Arbeitszeiten"
      ],
      0,
      {
-      "ar": "Überstunden هي ساعات عمل زائدة على المتفق عليه.",
-      "en": "Überstunden are hours worked beyond the agreed time."
+      "ar": "Ich habe Kundenkontakt, ich habe Sozialkontakt، ويجد بذلك أصدقاء.",
+      "en": "Ich habe Kundenkontakt, ich habe Sozialkontakt – and he finds friends that way."
+     }
+    ],
+    [
+     "Als was hat die Frau früher gearbeitet?",
+     [
+      "als Krankenschwester",
+      "als Architektin",
+      "als Lehrerin"
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «Ich habe jahrelang als Krankenschwester gearbeitet».",
+      "en": "In the video: “Ich habe jahrelang als Krankenschwester gearbeitet”."
+     }
+    ],
+    [
+     "Welche Rolle spielt der Job für die erste Person?",
+     [
+      "eine sehr große",
+      "eine kleine",
+      "keine"
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «Eine sehr große. Nimmt viel Zeit in Anspruch».",
+      "en": "In the video: “Eine sehr große. Nimmt viel Zeit in Anspruch”."
+     }
+    ],
+    [
+     "Was hat sich mit dem neuen Job geändert?",
+     [
+      "weniger Verantwortung und mehr Ruhe",
+      "mehr Geld, aber auch mehr Stress",
+      "längere Arbeitswege"
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «nicht mehr ganz so viel Verantwortung und mehr Ruhe».",
+      "en": "In the video: “nicht mehr ganz so viel Verantwortung und mehr Ruhe”."
+     }
+    ],
+    [
+     "Was würde die Person mit viel Geld machen?",
+     [
+      "soziale Projekte leichter umsetzen",
+      "nur noch durch die Welt reisen",
+      "gar nicht mehr arbeiten"
+     ],
+     0,
+     {
+      "ar": "ich würde weiterhin soziale Projekte umsetzen، مثل مركز للشباب.",
+      "en": "ich würde weiterhin soziale Projekte umsetzen, such as a youth centre."
      }
     ]
    ]
   },
   {
-   "id": "nico-film-a1",
-   "s": "nico",
-   "lv": "A1",
-   "yt": "4-eDoThe6qo",
-   "t": "Nicos Weg A1 – der ganze Film",
-   "len": "1:43:41",
+   "id": "dw-viertagewoche",
+   "s": "dw",
+   "lv": "B2",
+   "yt": "PUk6lcigcXs",
+   "t": "Die Vier-Tage-Woche: ein Modell für die Zukunft?",
+   "len": "3:55",
+   "opt": 1,
    "words": [
     [
-     "der Film",
-     "الفيلم",
-     "film"
+     "das Arbeitspensum",
+     "حجم العمل المطلوب",
+     "workload"
     ],
     [
-     "die Untertitel",
-     "الترجمة",
-     "subtitles"
+     "der Fachkräftemangel",
+     "نقص العمالة الماهرة",
+     "shortage of skilled workers"
     ],
     [
-     "Pause machen",
-     "يأخذ استراحة",
-     "to take a break"
+     "die Produktivität",
+     "الإنتاجية",
+     "productivity"
+    ],
+    [
+     "der Leerlauf, -läufe",
+     "وقت ضائع بلا إنتاج",
+     "idle time"
+    ],
+    [
+     "wettbewerbsfähig",
+     "قادر على المنافسة",
+     "competitive"
+    ],
+    [
+     "scheitern",
+     "يفشل",
+     "to fail"
     ]
    ],
    "task": {
-    "ar": "شاهد 15 دقيقة كل يوم، وتوقف بعد كل مشهد وكرّر جملة بصوت عالٍ.",
-    "en": "Watch 15 minutes a day – pause after each scene and repeat one sentence aloud.",
-    "de": "Schau jeden Tag 15 Minuten – nach jeder Szene einen Satz laut nachsprechen."
+    "ar": "هل تناسب الأيام الأربعة مهنتك؟ اكتب حجتين مع وحجة ضد.",
+    "en": "Would a four-day week suit your job? Write two arguments for and one against.",
+    "de": "Passt die Vier-Tage-Woche zu deinem Beruf? Schreib zwei Argumente dafür und eins dagegen."
    },
+   "at": [
+    6,
+    56,
+    102,
+    122,
+    161,
+    221
+   ],
    "q": [
     [
-     "„Pause machen“ bedeutet:",
+     "Wie viel verdient Jasmin mit vier Arbeitstagen?",
      [
-      "kurz aufhören",
-      "schneller arbeiten",
-      "nach Hause gehen"
+      "genauso viel wie vorher",
+      "ein Fünftel weniger",
+      "etwas mehr als vorher"
      ],
      0,
      {
-      "ar": "Pause machen تعني التوقف وقتًا قصيرًا للراحة.",
-      "en": "Pause machen means stopping for a short rest."
+      "ar": "قيل في الفيديو: «vier Tage in der Woche und das für denselben Lohn».",
+      "en": "In the video: “vier Tage in der Woche und das für denselben Lohn”."
+     }
+    ],
+    [
+     "Welche Sorge hat der Monteur Steffen Mende?",
+     [
+      "ob er die Arbeit in vier Tagen schafft",
+      "ob er am Ende weniger Geld bekommt",
+      "ob er seine Stelle verliert"
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «fragt sich, ob er das Arbeitspensum dann noch schafft».",
+      "en": "In the video: “fragt sich, ob er das Arbeitspensum dann noch schafft”."
+     }
+    ],
+    [
+     "Was zeigen Studien aus Großbritannien?",
+     [
+      "Es gab weniger Krankheitstage.",
+      "Die Produktivität ging stark zurück.",
+      "Viele Firmen gaben sofort auf."
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «Krankheitstage gingen um 20 Prozent zurück».",
+      "en": "In the video: “Krankheitstage gingen um 20 Prozent zurück”."
+     }
+    ],
+    [
+     "Was will Henning Röper mit dem Modell vor allem erreichen?",
+     [
+      "Fachkräfte anlocken",
+      "Löhne senken",
+      "neue Kunden finden"
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «möchte mit der Vier-Tage-Woche vor allem Fachkräfte anlocken».",
+      "en": "In the video: “möchte mit der Vier-Tage-Woche vor allem Fachkräfte anlocken”."
+     }
+    ],
+    [
+     "Was passiert, wenn die Firma nicht mehr wettbewerbsfähig ist?",
+     [
+      "Sie kehrt zu fünf Tagen zurück.",
+      "Sie stellt mehr Personal ein.",
+      "Sie verlängert die Testphase."
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «dann ist der Test gescheitert und wir gehen wieder in den Fünf-Tage-Modus».",
+      "en": "In the video: “dann ist der Test gescheitert und wir gehen wieder in den Fünf-Tage-Modus”."
+     }
+    ],
+    [
+     "Wie viele Unternehmen blieben in Island und Großbritannien dabei?",
+     [
+      "90 Prozent",
+      "20 Prozent",
+      "die Hälfte"
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «90 Prozent der Unternehmen blieben dabei, auch nach der Testphase».",
+      "en": "In the video: “90 Prozent der Unternehmen blieben dabei, auch nach der Testphase”."
+     }
+    ]
+   ]
+  },
+  {
+   "id": "dw-homeoffice",
+   "s": "dw",
+   "lv": "B2",
+   "yt": "IOxt8yQUWeg",
+   "t": "Überfordert im Homeoffice: Was tun?",
+   "len": "3:39",
+   "opt": 1,
+   "words": [
+    [
+     "die Unterbrechung, -en",
+     "المقاطعة",
+     "interruption"
+    ],
+    [
+     "Prioritäten setzen",
+     "يحدد الأولويات",
+     "to set priorities"
+    ],
+    [
+     "abwägen",
+     "يوازن بين الأمور",
+     "to weigh up"
+    ],
+    [
+     "dringend",
+     "عاجل",
+     "urgent"
+    ],
+    [
+     "der Verteiler, -",
+     "قائمة المراسلة",
+     "mailing list"
+    ],
+    [
+     "der Feierabend",
+     "نهاية يوم العمل",
+     "end of the working day"
+    ]
+   ],
+   "task": {
+    "ar": "ما الذي يقاطعك أثناء الدراسة أو العمل؟ اكتب 3 نصائح لنفسك بـ «Ich sollte …».",
+    "en": "What interrupts you while you study or work? Write 3 pieces of advice to yourself with «Ich sollte …».",
+    "de": "Was unterbricht dich beim Lernen oder Arbeiten? Schreib dir 3 Tipps mit «Ich sollte …»."
+   },
+   "at": [
+    59,
+    78,
+    107,
+    165,
+    190
+   ],
+   "q": [
+    [
+     "Was ist der erste Tipp?",
+     [
+      "Aufgaben und Zeiten festlegen",
+      "alle Nachrichten sofort beantworten",
+      "das Telefon ausschalten"
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «Legt fest, was ihr wann machen wollt».",
+      "en": "In the video: “Legt fest, was ihr wann machen wollt”."
+     }
+    ],
+    [
+     "Was passiert nach einer Unterbrechung?",
+     [
+      "Man braucht bis zu 23 Minuten, um wieder ins Thema zu finden.",
+      "Man arbeitet danach etwa 23 Minuten lang viel schneller.",
+      "Man vergisst die Aufgabe ganz."
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «bis zu 23 Minuten, bis man wieder in ein Thema findet».",
+      "en": "In the video: “bis zu 23 Minuten, bis man wieder in ein Thema findet”."
+     }
+    ],
+    [
+     "Warum soll man abwägen, bevor man sofort hilft?",
+     [
+      "Es kann den Fortschritt des Teams bremsen.",
+      "Die Kollegen wollen meistens keine Hilfe.",
+      "Es ist nicht erlaubt."
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «das könnte den Fortschritt des gesamten Teams beeinträchtigen».",
+      "en": "In the video: “das könnte den Fortschritt des gesamten Teams beeinträchtigen”."
+     }
+    ],
+    [
+     "Wie kommunizieren viele lieber?",
+     [
+      "in Textform",
+      "per Video",
+      "nur persönlich"
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «Viele von uns kommunizieren lieber in Textform».",
+      "en": "In the video: “Viele von uns kommunizieren lieber in Textform”."
+     }
+    ],
+    [
+     "Wie lange beschäftigen wir uns täglich mit Mails?",
+     [
+      "zwei bis drei Stunden",
+      "nicht mehr als 23 Minuten",
+      "den halben Tag"
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «Wir verbringen täglich zwei bis drei Stunden damit».",
+      "en": "In the video: “Wir verbringen täglich zwei bis drei Stunden damit”."
+     }
+    ]
+   ]
+  },
+  {
+   "id": "dw-nahverkehr",
+   "s": "dw",
+   "lv": "B2",
+   "yt": "7S-ADaWjim4",
+   "t": "Fachkräfte im Nahverkehr dringend gesucht",
+   "len": "3:09",
+   "opt": 1,
+   "words": [
+    [
+     "voraussichtlich",
+     "من المتوقع",
+     "probably, expected to"
+    ],
+    [
+     "die Umschulung, -en",
+     "إعادة التأهيل المهني",
+     "retraining"
+    ],
+    [
+     "anerkennen",
+     "يعترف بـ (شهادة)",
+     "to recognise"
+    ],
+    [
+     "die Rücksichtnahme",
+     "مراعاة الآخرين",
+     "consideration"
+    ],
+    [
+     "die Unterbringung",
+     "توفير السكن",
+     "accommodation"
+    ],
+    [
+     "den Lebensunterhalt bestreiten",
+     "يغطي تكاليف المعيشة",
+     "to earn one's living"
+    ]
+   ],
+   "task": {
+    "ar": "ما الذي تحتاجه لتعمل في ألمانيا بمهنتك؟ اكتب 5 جمل، منها جملتان بـ Passiv.",
+    "en": "What do you need to work in Germany in your job? Write 5 sentences, two of them in the passive.",
+    "de": "Was brauchst du, um in deinem Beruf in Deutschland zu arbeiten? 5 Sätze, zwei davon im Passiv."
+   },
+   "at": [
+    16,
+    49,
+    101,
+    127,
+    152
+   ],
+   "q": [
+    [
+     "Was macht Millicent Atieno gerade?",
+     [
+      "eine Ausbildung zur Busfahrerin",
+      "einen Deutschkurs in Flensburg",
+      "Urlaub in Kenia"
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «Millicent Atieno macht eine Ausbildung zur Busfahrerin».",
+      "en": "In the video: “Millicent Atieno macht eine Ausbildung zur Busfahrerin”."
+     }
+    ],
+    [
+     "Warum muss Stephen Sunday eine Umschulung machen?",
+     [
+      "Sein Führerschein wird nicht anerkannt.",
+      "Er ist in Kenia noch nie Bus gefahren.",
+      "Er hat keinen Schulabschluss."
+     ],
+     0,
+     {
+      "ar": "weil sein Führerschein in Deutschland nicht anerkannt wird، مع أنه سائق منذ 14 سنة.",
+      "en": "weil sein Führerschein in Deutschland nicht anerkannt wird – although he has driven for 14 years."
+     }
+    ],
+    [
+     "Was lernen die Teilnehmer außer der Sprache?",
+     [
+      "Disziplin, Rücksichtnahme und Vorsicht",
+      "die Pflege und Reparatur von Bussen",
+      "Kochen und Buchhaltung"
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «Disziplin, das richtige Verhalten als Autofahrer, Rücksichtnahme und Vorsicht».",
+      "en": "In the video: “Disziplin, das richtige Verhalten als Autofahrer, Rücksichtnahme und Vorsicht”."
+     }
+    ],
+    [
+     "Wobei hilft die Agentur?",
+     [
+      "beim Visum und bei der Reise",
+      "beim Kauf eines Autos",
+      "bei der Führerscheinprüfung"
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «helfen beim Einreisevisum und den Vorbereitungen der Reise».",
+      "en": "In the video: “helfen beim Einreisevisum und den Vorbereitungen der Reise”."
+     }
+    ],
+    [
+     "Wer kümmert sich im ersten Jahr um die Wohnung?",
+     [
+      "das Busunternehmen",
+      "die deutsche Botschaft",
+      "die Familie"
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «Das Busunternehmen in Deutschland kümmert sich um die Unterbringung für das erste Jahr».",
+      "en": "In the video: “Das Busunternehmen in Deutschland kümmert sich um die Unterbringung für das erste Jahr”."
+     }
+    ]
+   ]
+  },
+  {
+   "id": "dw-berufsabschluss",
+   "s": "dw",
+   "lv": "B2",
+   "yt": "SFc_V5hoSfY",
+   "t": "Wenn der Berufsabschluss nicht anerkannt wird",
+   "len": "2:59",
+   "opt": 1,
+   "words": [
+    [
+     "der Berufsabschluss, -abschlüsse",
+     "الشهادة المهنية",
+     "professional qualification"
+    ],
+    [
+     "die Meisterprüfung",
+     "امتحان درجة المعلّم المهني",
+     "master craftsman's exam"
+    ],
+    [
+     "der Zoll, Zölle",
+     "الرسوم الجمركية",
+     "customs duty"
+    ],
+    [
+     "bremsen",
+     "يعيق، يبطئ",
+     "to slow down"
+    ],
+    [
+     "ablehnen",
+     "يرفض",
+     "to reject"
+    ],
+    [
+     "zustimmen",
+     "يوافق",
+     "to agree"
+    ]
+   ],
+   "task": {
+    "ar": "هل يجب أن تعترف كل الدول بكل الشهادات المهنية؟ اكتب رأيك مع سببين.",
+    "en": "Should every country recognise every professional qualification? Give your opinion with two reasons.",
+    "de": "Sollten alle Länder alle Berufsabschlüsse anerkennen? Schreib deine Meinung mit zwei Gründen."
+   },
+   "at": [
+    15,
+    53,
+    87,
+    106,
+    136,
+    162
+   ],
+   "q": [
+    [
+     "Warum durfte Ludovic keine eigene Bäckerei eröffnen?",
+     [
+      "Sein französischer Abschluss wurde nicht anerkannt.",
+      "Er sprach noch nicht gut genug Deutsch.",
+      "Er hatte nicht genug Geld für eine Bäckerei."
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «Sein französischer Abschluss wurde nicht anerkannt».",
+      "en": "In the video: “Sein französischer Abschluss wurde nicht anerkannt”."
+     }
+    ],
+    [
+     "Womit vergleicht der Internationale Währungsfonds die unterschiedlichen Regeln?",
+     [
+      "mit einem Zoll von 110 Prozent",
+      "mit einer Steuer von 27 Prozent",
+      "mit einer Prüfung"
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «als gäbe es einen Zoll von 110 Prozent».",
+      "en": "In the video: “als gäbe es einen Zoll von 110 Prozent”."
+     }
+    ],
+    [
+     "Was hat Ludovic die Prüfung gekostet?",
+     [
+      "ein Jahr und mehrere tausend Euro",
+      "nur ein paar Wochen und kein Geld",
+      "seine Stelle in Frankreich"
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «musste ein Jahr und mehrere tausend Euro für eine Prüfung investieren».",
+      "en": "In the video: “musste ein Jahr und mehrere tausend Euro für eine Prüfung investieren”."
+     }
+    ],
+    [
+     "Wie begründen einige die nationalen Regeln?",
+     [
+      "Sie schützen die Qualität lokaler Produkte.",
+      "Sie machen Brot für alle billiger.",
+      "Sie helfen Bäckern aus dem Ausland."
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «Nationale Regeln seien nötig, um die Qualität lokaler Produkte zu schützen».",
+      "en": "In the video: “Nationale Regeln seien nötig, um die Qualität lokaler Produkte zu schützen”."
+     }
+    ],
+    [
+     "Welche Abschlüsse gelten schon in der ganzen EU?",
+     [
+      "die von Ärzten, Pflegekräften und Hebammen",
+      "die von Bäckern, Anwälten und Buchhaltern",
+      "alle Berufsabschlüsse"
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «etwa von Ärzten, Pflegekräften und Hebammen».",
+      "en": "In the video: “etwa von Ärzten, Pflegekräften und Hebammen”."
+     }
+    ],
+    [
+     "Was macht Ludovic heute?",
+     [
+      "Er unterrichtet an einer Bäckerakademie.",
+      "Er sitzt als Politiker im EU-Parlament.",
+      "Er lebt wieder in Frankreich."
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «Ludovic unterrichtet inzwischen an der Bayerischen Bäckerakademie».",
+      "en": "In the video: “Ludovic unterrichtet inzwischen an der Bayerischen Bäckerakademie”."
+     }
+    ]
+   ]
+  },
+  {
+   "id": "dw-plastik",
+   "s": "dw",
+   "lv": "B2",
+   "yt": "-i9xH0_Ftgg",
+   "t": "Wie KI beim Kampf gegen Plastikmüll hilft",
+   "len": "2:23",
+   "opt": 1,
+   "words": [
+    [
+     "orten",
+     "يحدد الموقع",
+     "to locate"
+    ],
+    [
+     "vorhersagen",
+     "يتنبأ",
+     "to predict"
+    ],
+    [
+     "auswerten",
+     "يحلل (بيانات)",
+     "to evaluate, to analyse"
+    ],
+    [
+     "driften",
+     "ينجرف",
+     "to drift"
+    ],
+    [
+     "gezielt",
+     "بشكل موجّه",
+     "in a targeted way"
+    ],
+    [
+     "das Förderband, -bänder",
+     "السير الناقل",
+     "conveyor belt"
+    ]
+   ],
+   "task": {
+    "ar": "أين يمكن أن يساعد الذكاء الاصطناعي في حماية البيئة؟ اكتب 3 أمثلة.",
+    "en": "Where could AI help to protect the environment? Write 3 examples.",
+    "de": "Wo könnte KI beim Umweltschutz helfen? Schreib 3 Beispiele."
+   },
+   "at": [
+    11,
+    50,
+    80,
+    101,
+    133
+   ],
+   "q": [
+    [
+     "Wobei hilft die KI der Organisation?",
+     [
+      "den Müll zu orten und seine Bewegung vorherzusagen",
+      "Spenden zu sammeln und Helfer zu finden",
+      "neues Plastik herzustellen"
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «den Müll präzise zu orten und seine Bewegungen vorherzusagen».",
+      "en": "In the video: “den Müll präzise zu orten und seine Bewegungen vorherzusagen”."
+     }
+    ],
+    [
+     "Warum können die Schiffe gezielt fahren?",
+     [
+      "Die KI berechnet, wohin das Plastik treibt.",
+      "Fischer melden den Müll jeden Tag per Telefon.",
+      "Der Müll bewegt sich nicht."
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «Die KI berechnet, wo sich Plastik sammelt und wohin es treiben wird».",
+      "en": "In the video: “Die KI berechnet, wo sich Plastik sammelt und wohin es treiben wird”."
+     }
+    ],
+    [
+     "Wie viel Plastik wurde in den letzten sechs Monaten gesammelt?",
+     [
+      "mehr als in den elf Jahren davor",
+      "genauso viel wie im Jahr davor",
+      "weniger als erwartet"
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «mehr Plastik gesammelt als in den elf Jahren davor».",
+      "en": "In the video: “mehr Plastik gesammelt als in den elf Jahren davor”."
+     }
+    ],
+    [
+     "Wie kommt der meiste Plastikmüll ins Meer?",
+     [
+      "über Flüsse",
+      "durch Schiffe",
+      "durch den Wind"
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «rund 80 Prozent des Plastikmülls über etwa 1000 Flüsse».",
+      "en": "In the video: “rund 80 Prozent des Plastikmülls über etwa 1000 Flüsse”."
+     }
+    ],
+    [
+     "Was ist das Ziel bis 2040?",
+     [
+      "90 Prozent weniger Plastik im Meer",
+      "1000 saubere Flüsse in Europa",
+      "kein neues Plastik mehr"
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «die Menge an Plastik im Meer bis 2040 um 90 Prozent zu reduzieren».",
+      "en": "In the video: “die Menge an Plastik im Meer bis 2040 um 90 Prozent zu reduzieren”."
+     }
+    ]
+   ]
+  },
+  {
+   "id": "dw-rhein",
+   "s": "dw",
+   "lv": "B2",
+   "yt": "HYXVVe0QIkk",
+   "t": "Niedrigwasser am Rhein",
+   "len": "4:27",
+   "opt": 1,
+   "words": [
+    [
+     "der Pegelstand, -stände",
+     "منسوب المياه",
+     "water level"
+    ],
+    [
+     "die Fähre, -n",
+     "العبّارة",
+     "ferry"
+    ],
+    [
+     "die Kurzarbeit",
+     "العمل بساعات مخفّضة",
+     "short-time work"
+    ],
+    [
+     "angewiesen sein auf",
+     "يعتمد على",
+     "to depend on"
+    ],
+    [
+     "beladen",
+     "يحمّل",
+     "to load"
+    ],
+    [
+     "die Trockenheit",
+     "الجفاف",
+     "drought"
+    ]
+   ],
+   "task": {
+    "ar": "ما نتائج الجفاف على الاقتصاد والبيئة؟ اكتب 4 جمل بـ «dadurch» و «deshalb».",
+    "en": "What are the effects of the drought on the economy and nature? Write 4 sentences with «dadurch» and «deshalb».",
+    "de": "Welche Folgen hat das Niedrigwasser für Wirtschaft und Natur? 4 Sätze mit «dadurch» und «deshalb»."
+   },
+   "at": [
+    13,
+    50,
+    95,
+    127,
+    221,
+    250
+   ],
+   "q": [
+    [
+     "Warum steht der Betrieb der Fähre still?",
+     [
+      "Das Wasser ist zu flach.",
+      "Der Motor ist kaputt.",
+      "Es fehlt Personal."
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «Zu flach das Wasser für die Fähre».",
+      "en": "In the video: “Zu flach das Wasser für die Fähre”."
+     }
+    ],
+    [
+     "Welche Bedeutung hat der Rhein für die Schifffahrt?",
+     [
+      "80 Prozent der Binnenschifffahrt laufen über ihn.",
+      "Er ist heute nur noch für Touristen wichtig.",
+      "Er verbindet zwei Meere."
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «80 Prozent der deutschen Binnenschifffahrt läuft über den Rhein».",
+      "en": "In the video: “80 Prozent der deutschen Binnenschifffahrt läuft über den Rhein”."
+     }
+    ],
+    [
+     "Warum wird der Transport teurer?",
+     [
+      "Die Schiffe können nicht voll beladen werden.",
+      "Das Benzin kostet mehr als im letzten Jahr.",
+      "Es gibt neue Steuern."
+     ],
+     0,
+     {
+      "ar": "نحتاج مساحة شحن أكبر 3 إلى 4 مرات لنقل الكمية نفسها.",
+      "en": "Three to four times the cargo space is needed for the same amount."
+     }
+    ],
+    [
+     "Welche Tiere sterben zuerst?",
+     [
+      "Tiere, die sich nicht zurückziehen können",
+      "große Fische, die weit schwimmen",
+      "alle Vögel"
+     ],
+     0,
+     {
+      "ar": "alle Lebewesen, die sich nicht zurückziehen können، مثل الحلزون والمحار.",
+      "en": "alle Lebewesen, die sich nicht zurückziehen können – such as snails and mussels."
+     }
+    ],
+    [
+     "Warum fährt die Fähre von Martin Schnaas noch?",
+     [
+      "Sie ist für flaches Wasser gebaut.",
+      "Sie hat nur sehr wenige Gäste an Bord.",
+      "Dort ist der Fluss tiefer."
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «seine Fähre ist speziell für extrem flaches Wasser konstruiert».",
+      "en": "In the video: “seine Fähre ist speziell für extrem flaches Wasser konstruiert”."
+     }
+    ],
+    [
+     "Wie oft gibt es heute so niedriges Wasser?",
+     [
+      "etwa alle zwei Jahre",
+      "alle 20 Jahre",
+      "jedes Jahr im Winter"
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «Früher vielleicht alle 20 Jahre, jetzt alle zwei Jahre».",
+      "en": "In the video: “Früher vielleicht alle 20 Jahre, jetzt alle zwei Jahre”."
+     }
+    ]
+   ]
+  },
+  {
+   "id": "dw-stress",
+   "s": "dw",
+   "lv": "B2",
+   "yt": "jiafUUJzcuk",
+   "t": "Wenn Stress krank macht",
+   "len": "4:02",
+   "opt": 1,
+   "words": [
+    [
+     "die Wertschätzung",
+     "التقدير",
+     "appreciation"
+    ],
+    [
+     "die Erschöpfung",
+     "الإرهاق الشديد",
+     "exhaustion"
+    ],
+    [
+     "der Antrieb",
+     "الدافع، الحماس",
+     "drive, motivation"
+    ],
+    [
+     "der Fehltag, -e",
+     "يوم غياب عن العمل",
+     "day of absence"
+    ],
+    [
+     "die Vorbeugung",
+     "الوقاية",
+     "prevention"
+    ],
+    [
+     "die Kehrtwende",
+     "تغيير كامل للاتجاه",
+     "U-turn"
+    ]
+   ],
+   "task": {
+    "ar": "ماذا تفعل ضد ضغط العمل أو الدراسة؟ اكتب 4 نصائح لصديق.",
+    "en": "What do you do against stress at work or in your studies? Write 4 pieces of advice for a friend.",
+    "de": "Was hilft gegen Stress bei der Arbeit oder beim Lernen? Schreib 4 Tipps für einen Freund."
+   },
+   "at": [
+    18,
+    45,
+    71,
+    138,
+    187,
+    227
+   ],
+   "q": [
+    [
+     "Wie viele Stunden hat Mark Brandner pro Woche gearbeitet?",
+     [
+      "60 bis 70",
+      "etwa 40",
+      "30 bis 35"
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «arbeitet 60 bis 70 Wochenstunden».",
+      "en": "In the video: “arbeitet 60 bis 70 Wochenstunden”."
+     }
+    ],
+    [
+     "Was trieb ihn an, rund um die Uhr zu arbeiten?",
+     [
+      "Druck und die Angst zu versagen",
+      "die Freude an Reisen und Hotels",
+      "der Wunsch nach einem Haus"
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «Dieser hohe Druck und die Angst, dabei zu versagen».",
+      "en": "In the video: “Dieser hohe Druck und die Angst, dabei zu versagen”."
+     }
+    ],
+    [
+     "Was geschah, als immer neue Aufgaben kamen?",
+     [
+      "Er sagte Ja, erledigte sie aber nicht mehr.",
+      "Er gab sie alle an seine Kollegen weiter.",
+      "Er lehnte sie ab."
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «hab dazu Ja und Amen gesagt, aber die Sachen nicht mehr gemacht».",
+      "en": "In the video: “hab dazu Ja und Amen gesagt, aber die Sachen nicht mehr gemacht”."
+     }
+    ],
+    [
+     "Wie haben sich die Fehltage von 2006 bis 2016 entwickelt?",
+     [
+      "Sie sind stark gestiegen.",
+      "Sie sind gleich geblieben.",
+      "Sie sind gesunken."
+     ],
+     0,
+     {
+      "ar": "من 20 يومًا لكل 1000 موظف إلى 110.",
+      "en": "From 20 days per 1,000 employees to 110."
+     }
+    ],
+    [
+     "Was bringt jeder Dollar für Vorbeugung und Behandlung?",
+     [
+      "vier Dollar durch höhere Produktivität",
+      "einen Dollar durch weniger Fehltage",
+      "nichts, er ist verloren"
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «zu einer höheren Arbeitsproduktivität im Wert von vier Dollar».",
+      "en": "In the video: “zu einer höheren Arbeitsproduktivität im Wert von vier Dollar”."
+     }
+    ],
+    [
+     "Wie lebt Mark Brandner heute?",
+     [
+      "Er ist Segellehrer und verdient weniger.",
+      "Er arbeitet wieder in seinem alten Job.",
+      "Er leitet eine Klinik."
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «arbeite jetzt als Segellehrer … viel, viel weniger Geld. Es ist egal».",
+      "en": "In the video: “arbeite jetzt als Segellehrer … viel, viel weniger Geld. Es ist egal”."
+     }
+    ]
+   ]
+  },
+  {
+   "id": "dw-algorithmen",
+   "s": "dwc",
+   "lv": "C1",
+   "yt": "Mew1TzLccJY",
+   "t": "Algorithmen in sozialen Netzwerken",
+   "len": "1:36",
+   "opt": 1,
+   "words": [
+    [
+     "ausschlaggebend",
+     "حاسم",
+     "decisive"
+    ],
+    [
+     "vorenthalten",
+     "يحجب عن",
+     "to withhold"
+    ],
+    [
+     "schlussfolgern",
+     "يستنتج",
+     "to conclude"
+    ],
+    [
+     "die Vorliebe, -n",
+     "التفضيل",
+     "preference"
+    ],
+    [
+     "die Einnahmen (Pl.)",
+     "الإيرادات",
+     "revenue"
+    ],
+    [
+     "rückgängig machen",
+     "يلغي، يعيد كما كان",
+     "to undo"
+    ]
+   ],
+   "task": {
+    "ar": "هل تعرف المنصة عنك أكثر مما تريد؟ اكتب فقرة من 80 كلمة مع حجتين.",
+    "en": "Does the network know more about you than you would like? Write a paragraph of 80 words with two arguments.",
+    "de": "Wissen Netzwerke zu viel über uns? Schreib einen Absatz von 80 Wörtern mit zwei Argumenten."
+   },
+   "at": [
+    20,
+    42,
+    61,
+    75,
+    92
+   ],
+   "q": [
+    [
+     "Woran orientiert sich die Auswahl der Inhalte vor allem?",
+     [
+      "an den Likes der Nutzer",
+      "am Alter der Beiträge",
+      "an der Qualität der Texte"
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «ausschlaggebend sind vor allem die Likes».",
+      "en": "In the video: “ausschlaggebend sind vor allem die Likes”."
+     }
+    ],
+    [
+     "Welche Folge hat die Auswahl?",
+     [
+      "Abweichende Meinungen bekommt man nicht zu sehen.",
+      "Alle Nutzer sehen genau dieselben Beiträge.",
+      "Die Beiträge werden kürzer."
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «abweichende Meinungen und umfassende Informationen werden dem User vorenthalten».",
+      "en": "In the video: “abweichende Meinungen und umfassende Informationen werden dem User vorenthalten”."
+     }
+    ],
+    [
+     "Was kann ein Algorithmus nach etwa 300 Likes?",
+     [
+      "auf Privates schließen, das nie geteilt wurde",
+      "die Identität fremder Personen übernehmen",
+      "Beiträge selbst schreiben"
+     ],
+     0,
+     {
+      "ar": "مثلًا يستنتج إن كان والدا المستخدم منفصلين.",
+      "en": "For example, he can conclude whether the user's parents are divorced."
+     }
+    ],
+    [
+     "Womit verdienen die Netzwerke Geld?",
+     [
+      "mit gezielter Werbung",
+      "mit Mitgliedsbeiträgen",
+      "mit dem Verkauf von Geräten"
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «mit gezielter Werbung generieren die sozialen Netzwerke hohe Einnahmen».",
+      "en": "In the video: “mit gezielter Werbung generieren die sozialen Netzwerke hohe Einnahmen”."
+     }
+    ],
+    [
+     "Warum hilft die chronologische Anzeige nur kurz?",
+     [
+      "Beim nächsten Login wird sie zurückgesetzt.",
+      "Nach einigen Tagen kostet sie Geld.",
+      "Sie zeigt nur Werbung."
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «beim nächsten Login wird das automatisch rückgängig gemacht».",
+      "en": "In the video: “beim nächsten Login wird das automatisch rückgängig gemacht”."
+     }
+    ]
+   ]
+  },
+  {
+   "id": "dw-filterblase",
+   "s": "dwc",
+   "lv": "C1",
+   "yt": "wu51nAcou_E",
+   "t": "Wie entstehen Filterblasen?",
+   "len": "1:40",
+   "opt": 1,
+   "words": [
+    [
+     "die Filterblase, -n",
+     "فقاعة المعلومات",
+     "filter bubble"
+    ],
+    [
+     "das Weltbild, -er",
+     "النظرة إلى العالم",
+     "world view"
+    ],
+    [
+     "die Wertvorstellung, -en",
+     "القيم التي يؤمن بها",
+     "values"
+    ],
+    [
+     "bestätigen",
+     "يؤكد",
+     "to confirm"
+    ],
+    [
+     "einschränken",
+     "يحدّ من",
+     "to restrict"
+    ],
+    [
+     "den Horizont erweitern",
+     "يوسّع المدارك",
+     "to broaden one's horizons"
+    ]
+   ],
+   "task": {
+    "ar": "كيف تخرج من فقاعة المعلومات؟ اكتب 3 خطوات تطبّقها هذا الأسبوع.",
+    "en": "How do you get out of a filter bubble? Write 3 steps you will take this week.",
+    "de": "Wie kommst du aus deiner Filterblase? Schreib 3 Schritte für diese Woche."
+   },
+   "at": [
+    12,
+    36,
+    46,
+    80,
+    90
+   ],
+   "q": [
+    [
+     "Welche Inhalte sieht man in einer Filterblase?",
+     [
+      "nur solche, die zum eigenen Weltbild passen",
+      "nur bezahlte Werbung",
+      "nur solche, die aus dem eigenen Ort kommen"
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «alles, was zum eigenen Weltbild passt».",
+      "en": "In the video: “alles, was zum eigenen Weltbild passt”."
+     }
+    ],
+    [
+     "Wer wählt die Inhalte passgenau aus?",
+     [
+      "die Algorithmen der Netzwerke und Suchmaschinen",
+      "die Redaktionen der großen Zeitungen",
+      "die Freunde der Nutzer"
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «die Algorithmen selektieren Inhalte passgenau nach den Vorlieben des Users».",
+      "en": "In the video: “die Algorithmen selektieren Inhalte passgenau nach den Vorlieben des Users”."
+     }
+    ],
+    [
+     "Welche Seiten schlagen Suchmaschinen bevorzugt vor?",
+     [
+      "die, die man schon kennt",
+      "die aus dem Ausland",
+      "die neuesten"
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «bevorzugt die Seiten, die er schon kennt».",
+      "en": "In the video: “bevorzugt die Seiten, die er schon kennt”."
+     }
+    ],
+    [
+     "Welcher Rat betrifft die Suchmaschinen?",
+     [
+      "Suchverlauf löschen und Personalisierung ausschalten",
+      "nur eine Suchmaschine nutzen und den Standort angeben",
+      "immer dieselben Wörter suchen"
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «also Suchverlauf löschen und Personalisierung ausschalten».",
+      "en": "In the video: “also Suchverlauf löschen und Personalisierung ausschalten”."
+     }
+    ],
+    [
+     "Warum soll man auch Gruppen folgen, deren Ansichten man nicht teilt?",
+     [
+      "um die Algorithmen zu täuschen und mehr zu erfahren",
+      "um andere von der eigenen Meinung zu überzeugen",
+      "um mehr Likes zu bekommen"
+     ],
+     0,
+     {
+      "ar": "so täuscht man die Algorithmen، وتتوسع مداركك.",
+      "en": "so täuscht man die Algorithmen – and you broaden your horizons."
+     }
+    ]
+   ]
+  },
+  {
+   "id": "dw-ethik",
+   "s": "dwc",
+   "lv": "C1",
+   "yt": "aBlanmI5F7Y",
+   "t": "Ethik und Algorithmen – passt das zusammen?",
+   "len": "2:14",
+   "opt": 1,
+   "words": [
+    [
+     "das Vorurteil, -e",
+     "الحكم المسبق",
+     "prejudice"
+    ],
+    [
+     "die Annahme, -n",
+     "الافتراض",
+     "assumption"
+    ],
+    [
+     "die Richtlinie, -n",
+     "المبدأ التوجيهي",
+     "guideline"
+    ],
+    [
+     "offenlegen",
+     "يكشف، يعلن",
+     "to disclose"
+    ],
+    [
+     "der Erlös, -e",
+     "العائد المالي",
+     "proceeds"
+    ],
+    [
+     "hoch im Kurs stehen",
+     "يحظى بإقبال كبير",
+     "to be very popular"
+    ]
+   ],
+   "task": {
+    "ar": "هل يجب أن تكشف الشركات كيف تعمل خوارزمياتها؟ اكتب رأيك في 100 كلمة.",
+    "en": "Should companies disclose how their algorithms work? Give your opinion in 100 words.",
+    "de": "Sollten Firmen ihre Algorithmen offenlegen? Schreib deine Meinung in 100 Wörtern."
+   },
+   "at": [
+    13,
+    49,
+    62,
+    70,
+    100
+   ],
+   "q": [
+    [
+     "Warum sind Algorithmen niemals neutral?",
+     [
+      "Vorurteile der Menschen fließen in sie ein.",
+      "Sie arbeiten für große Mengen zu langsam.",
+      "Sie kennen keine Sprachen."
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «deren Vorurteile oder fehlerhafte Annahmen fließen in die Programmierung mit ein».",
+      "en": "In the video: “deren Vorurteile oder fehlerhafte Annahmen fließen in die Programmierung mit ein”."
+     }
+    ],
+    [
+     "Woher bekommen Algorithmen ihre Daten?",
+     [
+      "aus dem Surfverhalten der Nutzer",
+      "aus Büchern und Bibliotheken",
+      "aus Umfragen auf der Straße"
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «die User liefern dem Algorithmus erst durch ihr Surfverhalten die notwendigen Daten».",
+      "en": "In the video: “die User liefern dem Algorithmus erst durch ihr Surfverhalten die notwendigen Daten”."
+     }
+    ],
+    [
+     "Was fordert die Expertin?",
+     [
+      "Algorithmen offenzulegen und regelmäßig zu prüfen",
+      "Algorithmen in Zeitungen und Netzwerken zu verbieten",
+      "Algorithmen teurer zu machen"
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «dass die Funktionsweisen offengelegt und regelmäßig überprüft werden».",
+      "en": "In the video: “dass die Funktionsweisen offengelegt und regelmäßig überprüft werden”."
+     }
+    ],
+    [
+     "Worum geht es dem Algorithmus der Videoplattform?",
+     [
+      "um Sehdauer und Werbeerlöse",
+      "um gut geprüfte Fakten",
+      "um kurze Videos"
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «geht es um Watchtime und Werbeerlöse».",
+      "en": "In the video: “geht es um Watchtime und Werbeerlöse”."
+     }
+    ],
+    [
+     "Welche Videos sind bei vielen Nutzern beliebt?",
+     [
+      "Videos, die polarisieren",
+      "gut recherchierte Reportagen",
+      "Videos ohne Ton"
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «Videos, die polarisieren, stehen bei vielen Nutzern hoch im Kurs».",
+      "en": "In the video: “Videos, die polarisieren, stehen bei vielen Nutzern hoch im Kurs”."
+     }
+    ]
+   ]
+  },
+  {
+   "id": "dw-faul",
+   "s": "dwc",
+   "lv": "C1",
+   "yt": "o3zzesF82xI",
+   "t": "Warum sind Menschen faul?",
+   "len": "2:15",
+   "opt": 1,
+   "words": [
+    [
+     "sich anstrengen",
+     "يبذل جهدًا",
+     "to make an effort"
+    ],
+    [
+     "verpönt",
+     "مستهجن",
+     "frowned upon"
+    ],
+    [
+     "die Muße",
+     "وقت الصفاء والتأمل",
+     "leisure"
+    ],
+    [
+     "zeitraubend",
+     "يستهلك الوقت",
+     "time-consuming"
+    ],
+    [
+     "aufschieben",
+     "يؤجل",
+     "to put off"
+    ],
+    [
+     "vererben",
+     "يورّث",
+     "to pass on genetically"
+    ]
+   ],
+   "task": {
+    "ar": "هل للكسل فائدة؟ اكتب فقرة من 80 كلمة مع مثال من حياتك.",
+    "en": "Can laziness be useful? Write a paragraph of 80 words with an example from your life.",
+    "de": "Kann Faulheit nützlich sein? Schreib einen Absatz von 80 Wörtern mit einem eigenen Beispiel."
+   },
+   "at": [
+    35,
+    52,
+    88,
+    108,
+    131
+   ],
+   "q": [
+    [
+     "Wie dachte man in der Antike über Anstrengung?",
+     [
+      "Sie war verpönt, Philosophieren galt als edel.",
+      "Sie war die höchste Tugend für alle Bürger.",
+      "Sie war gesetzlich vorgeschrieben."
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «in der Antike dagegen war Anstrengung verpönt».",
+      "en": "In the video: “in der Antike dagegen war Anstrengung verpönt”."
+     }
+    ],
+    [
+     "Wozu ist Faulheit von Zeit zu Zeit gut?",
+     [
+      "um sich zu erholen und Ideen zu entwickeln",
+      "um länger zu leben und gesund zu bleiben",
+      "um Geld zu sparen"
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «sich erholen, Kraft tanken, neue Ideen entwickeln».",
+      "en": "In the video: “sich erholen, Kraft tanken, neue Ideen entwickeln”."
+     }
+    ],
+    [
+     "Warum erfand Konrad Zuse den Computer?",
+     [
+      "Er hasste zeitraubende Berechnungen.",
+      "Er wollte reich und berühmt werden.",
+      "Er bekam einen Auftrag."
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «aus reiner Faulheit, wie er sagte».",
+      "en": "In the video: “aus reiner Faulheit, wie er sagte”."
+     }
+    ],
+    [
+     "Wie nutzten unsere Vorfahren die Zeit, wenn sie nicht jagten?",
+     [
+      "Sie dachten über Werkzeuge und Strategien nach.",
+      "Sie schliefen den ganzen Tag in ihren Höhlen.",
+      "Sie bauten Häuser."
+     ],
+     0,
+     {
+      "ar": "um über Werkzeuge und Strategien nachzudenken، فزادت فرص بقائهم.",
+      "en": "um über Werkzeuge und Strategien nachzudenken – which raised their chances of survival."
+     }
+    ],
+    [
+     "Was behauptet die Forschung über das Aufschieben?",
+     [
+      "Es kann vererbt werden.",
+      "Man lernt es in der Schule.",
+      "Es verschwindet im Alter."
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «es gibt ein Gen fürs Aufschieben und das kann vererbt werden».",
+      "en": "In the video: “es gibt ein Gen fürs Aufschieben und das kann vererbt werden”."
+     }
+    ]
+   ]
+  },
+  {
+   "id": "dw-reisen",
+   "s": "dwc",
+   "lv": "C1",
+   "yt": "jnIEhQBwABc",
+   "t": "Smart und nachhaltig reisen",
+   "len": "2:21",
+   "opt": 1,
+   "words": [
+    [
+     "das Ebenbild, -er",
+     "نسخة مطابقة",
+     "exact likeness"
+    ],
+    [
+     "erkunden",
+     "يستكشف",
+     "to explore"
+    ],
+    [
+     "die Anfahrt",
+     "الرحلة إلى المكان",
+     "journey there"
+    ],
+    [
+     "nachhaltig",
+     "مستدام",
+     "sustainable"
+    ],
+    [
+     "die Emission, -en",
+     "الانبعاث",
+     "emission"
+    ],
+    [
+     "klimaneutral",
+     "محايد مناخيًا",
+     "climate-neutral"
+    ]
+   ],
+   "task": {
+    "ar": "هل تغني الزيارة الافتراضية عن السفر؟ وازن بين الرأيين في 100 كلمة.",
+    "en": "Can a virtual visit replace travelling? Weigh up both sides in 100 words.",
+    "de": "Kann eine virtuelle Reise das echte Reisen ersetzen? Wäge in 100 Wörtern ab."
+   },
+   "at": [
+    12,
+    55,
+    62,
+    95,
+    136
+   ],
+   "q": [
+    [
+     "Wie erkundet man Helsinki hier?",
+     [
+      "mit einer VR-Brille, ohne zu reisen",
+      "mit einem Reisebus",
+      "mit einer Stadtführerin vor Ort"
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «per Virtual-Reality-Brille erkunden, und zwar ganz ohne Reise».",
+      "en": "In the video: “per Virtual-Reality-Brille erkunden, und zwar ganz ohne Reise”."
+     }
+    ],
+    [
+     "Für wen ist das Angebot besonders gedacht?",
+     [
+      "für Menschen, die nicht anreisen können",
+      "für Architekten",
+      "für Schulklassen aus ganz Finnland"
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «nicht alle können es sich leisten, hierherzukommen».",
+      "en": "In the video: “nicht alle können es sich leisten, hierherzukommen”."
+     }
+    ],
+    [
+     "Was spart man außer der Anfahrt noch?",
+     [
+      "CO₂",
+      "Eintrittskarten",
+      "Steuern"
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «spart sich die Anfahrt und damit auch CO₂».",
+      "en": "In the video: “spart sich die Anfahrt und damit auch CO₂”."
+     }
+    ],
+    [
+     "Was kann man mit der App machen?",
+     [
+      "jedes Verkehrsmittel suchen, buchen und bezahlen",
+      "Karten für Konzerte und Museen verkaufen",
+      "ein Auto kaufen"
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «jedes Transportmittel gesucht, gebucht und bezahlt werden».",
+      "en": "In the video: “jedes Transportmittel gesucht, gebucht und bezahlt werden”."
+     }
+    ],
+    [
+     "Welches Ziel hat Helsinki bis 2035?",
+     [
+      "komplett klimaneutral zu werden",
+      "doppelt so viele Touristen zu haben",
+      "Fahrräder zu verbieten"
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «Helsinki plant, bis 2035 komplett klimaneutral zu werden».",
+      "en": "In the video: “Helsinki plant, bis 2035 komplett klimaneutral zu werden”."
+     }
+    ]
+   ]
+  },
+  {
+   "id": "dw-lifi",
+   "s": "dwc",
+   "lv": "C1",
+   "yt": "rnsHy-XiMy4",
+   "t": "LiFi: Internet aus Licht",
+   "len": "4:14",
+   "opt": 1,
+   "words": [
+    [
+     "die Datenübertragung, -en",
+     "نقل البيانات",
+     "data transmission"
+    ],
+    [
+     "der Empfänger, -",
+     "المستقبِل",
+     "receiver"
+    ],
+    [
+     "wahrnehmen",
+     "يدرك بالحواس",
+     "to perceive"
+    ],
+    [
+     "die Voraussetzung, -en",
+     "الشرط",
+     "requirement"
+    ],
+    [
+     "von außen stören",
+     "يشوّش من الخارج",
+     "to interfere from outside"
+    ],
+    [
+     "der Bedarf",
+     "الحاجة",
+     "demand, need"
+    ]
+   ],
+   "task": {
+    "ar": "أين تنفع هذه التقنية وأين لا تنفع؟ اكتب مقارنة مع WLAN من 100 كلمة.",
+    "en": "Where is this technology useful and where not? Compare it with Wi-Fi in 100 words.",
+    "de": "Wo ist LiFi sinnvoll und wo nicht? Vergleiche es mit WLAN in 100 Wörtern."
+   },
+   "at": [
+    38,
+    80,
+    104,
+    127,
+    180,
+    238
+   ],
+   "q": [
+    [
+     "Warum arbeitet LiFi mit LEDs?",
+     [
+      "Andere Lichtquellen wären viel zu langsam.",
+      "LEDs brauchen dafür gar keinen Strom.",
+      "LEDs sind besonders warm."
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «andere Lichtquellen wären viel zu langsam».",
+      "en": "In the video: “andere Lichtquellen wären viel zu langsam”."
+     }
+    ],
+    [
+     "Warum stört das schnelle Flackern die Augen nicht?",
+     [
+      "Es ist so schnell, dass man es nicht sieht.",
+      "Man trägt dabei immer eine Schutzbrille.",
+      "Das Licht ist sehr schwach."
+     ],
+     0,
+     {
+      "ar": "التردد أعلى بكثير مما تستطيع العين إدراكه.",
+      "en": "The frequency is far higher than the eye can perceive."
+     }
+    ],
+    [
+     "Welche Voraussetzung braucht das optische WLAN?",
+     [
+      "direkten Sichtkontakt zwischen Sender und Empfänger",
+      "einen dunklen Raum ohne Fenster und Lampen",
+      "ein Kabel zum Gerät"
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «zwischen Sender und Empfänger braucht es den direkten Sichtkontakt».",
+      "en": "In the video: “zwischen Sender und Empfänger braucht es den direkten Sichtkontakt”."
+     }
+    ],
+    [
+     "Welchen Vorteil hat die Technik für die Sicherheit?",
+     [
+      "Die Daten bleiben im Raum.",
+      "Die Daten werden automatisch gelöscht.",
+      "Niemand braucht ein Passwort."
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «meine Daten bleiben sicher im Raum».",
+      "en": "In the video: “meine Daten bleiben sicher im Raum”."
+     }
+    ],
+    [
+     "Wo wird LiFi nach Ansicht des Forschers zuerst eingesetzt?",
+     [
+      "in der Industrie",
+      "in Schulen und Büros",
+      "zu Hause"
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «ihren ersten Einsatz im Industriebereich finden».",
+      "en": "In the video: “ihren ersten Einsatz im Industriebereich finden”."
+     }
+    ],
+    [
+     "Welches Problem ist noch zu lösen?",
+     [
+      "eine Verbindung ohne Unterbrechung, wenn man sich bewegt",
+      "die Farbe des Lichts, die viele Menschen stört",
+      "der Preis der Lampen"
+     ],
+     0,
+     {
+      "ar": "عند الانتقال من غرفة إلى أخرى يجب ألا تنقطع البيانات.",
+      "en": "The data must not break off when you move from room to room."
+     }
+    ]
+   ]
+  },
+  {
+   "id": "dw-fischerei",
+   "s": "dwc",
+   "lv": "C1",
+   "yt": "MXRH4ZjpOi8",
+   "t": "Fischen ohne Beifang: Tunesien",
+   "len": "5:03",
+   "opt": 1,
+   "words": [
+    [
+     "der Beifang",
+     "الصيد العرضي غير المقصود",
+     "bycatch"
+    ],
+    [
+     "abwandern",
+     "يهاجر بحثًا عن عمل",
+     "to migrate away"
+    ],
+    [
+     "die Bestandsaufnahme, -n",
+     "الحصر، تقييم الوضع",
+     "stocktaking"
+    ],
+    [
+     "gefährdet",
+     "مهدد بالانقراض",
+     "endangered"
+    ],
+    [
+     "das Schleppnetz, -e",
+     "شبكة الجر",
+     "trawl net"
+    ],
+    [
+     "unverrichteter Dinge",
+     "دون تحقيق شيء",
+     "without having achieved anything"
+    ]
+   ],
+   "task": {
+    "ar": "اشرح في 100 كلمة لماذا تُعد طريقة الخيوط الطويلة أفضل للبيئة من شباك الجر.",
+    "en": "Explain in 100 words why longlines are better for nature than trawl nets.",
+    "de": "Erkläre in 100 Wörtern, warum Langleinen schonender sind als Schleppnetze."
+   },
+   "at": [
+    37,
+    64,
+    157,
+    200,
+    246,
+    264
+   ],
+   "q": [
+    [
+     "Was rät der Fischer jungen Leuten?",
+     [
+      "einen anderen Beruf zu lernen",
+      "größere Boote und Netze zu kaufen",
+      "in Zarzis zu bleiben"
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «Macht etwas anderes … Davon kann man nicht mehr leben».",
+      "en": "In the video: “Macht etwas anderes … Davon kann man nicht mehr leben”."
+     }
+    ],
+    [
+     "Was macht das Massensterben der Fische wahrscheinlicher?",
+     [
+      "wärmeres Wasser und giftige Algen",
+      "zu viele Haie an der Küste",
+      "zu wenig Regen"
+     ],
+     0,
+     {
+      "ar": "الطحالب السامة تجد ظروفًا مثالية مع ارتفاع حرارة الماء.",
+      "en": "Toxic algae find ideal conditions in warmer water."
+     }
+    ],
+    [
+     "Was möchte das Projekt Med Bycatch erreichen?",
+     [
+      "dass bedrohte Arten nicht mehr gefangen werden",
+      "dass auf dem Markt mehr Haie verkauft werden",
+      "dass der Hafen größer wird"
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «keine gefährdeten Arten, wie Haie, mehr zu fangen».",
+      "en": "In the video: “keine gefährdeten Arten, wie Haie, mehr zu fangen”."
+     }
+    ],
+    [
+     "Worüber klärt Nidhal Trabelsi die Fischer auf?",
+     [
+      "über Schonzeiten",
+      "über neue Preise",
+      "über das Wetter"
+     ],
+     0,
+     {
+      "ar": "متى تضع الأسماك بيضها فلا يجوز صيدها: Schonzeiten.",
+      "en": "When fish lay their eggs and must not be caught: Schonzeiten."
+     }
+    ],
+    [
+     "Was ist der Vorteil von Langleinen gegenüber Schleppnetzen?",
+     [
+      "Nur Fische, die den Köder fressen, werden gefangen.",
+      "Man fängt damit in kurzer Zeit viel mehr Fisch.",
+      "Sie sind billiger."
+     ],
+     0,
+     {
+      "ar": "Den anderen passiert nichts، أما شبكة الجر فتأخذ كل شيء.",
+      "en": "Den anderen passiert nichts – a trawl net takes everything."
+     }
+    ],
+    [
+     "Warum fischt Lassad an diesem Tag nicht?",
+     [
+      "Wind und Wellen sind zu gefährlich.",
+      "Seine Leinen und Haken sind kaputt.",
+      "Es ist Schonzeit."
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «Der Wind ist zu rau, die Wellen sind zu hoch».",
+      "en": "In the video: “Der Wind ist zu rau, die Wellen sind zu hoch”."
+     }
+    ]
+   ]
+  },
+  {
+   "id": "dw-permafrost",
+   "s": "dwc",
+   "lv": "C1",
+   "yt": "9t1Zk10naVY",
+   "t": "Der Permafrost taut",
+   "len": "3:59",
+   "opt": 1,
+   "words": [
+    [
+     "auftauen",
+     "يذوب (الجليد)",
+     "to thaw"
+    ],
+    [
+     "fatale Folgen",
+     "عواقب وخيمة",
+     "fatal consequences"
+    ],
+    [
+     "freisetzen",
+     "يطلق، يحرّر",
+     "to release"
+    ],
+    [
+     "der Teufelskreis, -e",
+     "الحلقة المفرغة",
+     "vicious circle"
+    ],
+    [
+     "der Kohlenstoff",
+     "الكربون",
+     "carbon"
+    ],
+    [
+     "erheblich",
+     "كبير، ملحوظ",
+     "considerable"
+    ]
+   ],
+   "task": {
+    "ar": "اشرح الحلقة المفرغة في 4 جمل بـ «je …, desto …» و «dadurch».",
+    "en": "Explain the vicious circle in 4 sentences with «je …, desto …» and «dadurch».",
+    "de": "Erkläre den Teufelskreis in 4 Sätzen mit «je …, desto …» und «dadurch»."
+   },
+   "at": [
+    12,
+    25,
+    57,
+    71,
+    120,
+    180
+   ],
+   "q": [
+    [
+     "Wie schnell erwärmt sich die Arktis?",
+     [
+      "doppelt so schnell wie der Rest der Erde",
+      "genauso schnell wie der Süden Europas",
+      "langsamer als die Meere"
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «erwärmt sich doppelt so schnell wie der Rest unserer Erde».",
+      "en": "In the video: “erwärmt sich doppelt so schnell wie der Rest unserer Erde”."
+     }
+    ],
+    [
+     "Welche Folgen sieht man in den Städten?",
+     [
+      "Häuser, Straßen und Brücken werden beschädigt.",
+      "Die Städte wachsen und brauchen mehr Strom.",
+      "Es gibt mehr Schnee."
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «Fundamente sacken ab, Straßen und Brücken brechen ein».",
+      "en": "In the video: “Fundamente sacken ab, Straßen und Brücken brechen ein”."
+     }
+    ],
+    [
+     "Warum ist von einem Teufelskreis die Rede?",
+     [
+      "Das Tauen setzt Gase frei, die weiter erwärmen.",
+      "Die Forscher müssen alle Messungen wiederholen.",
+      "Der Boden friert jede Nacht wieder."
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «CO₂ und Methan heizen die Atmosphäre, und dann taut noch mehr Boden».",
+      "en": "In the video: “CO₂ und Methan heizen die Atmosphäre, und dann taut noch mehr Boden”."
+     }
+    ],
+    [
+     "Wie viel Kohlenstoff steckt im Permafrost?",
+     [
+      "fast doppelt so viel wie in der Atmosphäre",
+      "etwa halb so viel wie in den Meeren",
+      "kaum messbare Mengen"
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «fast doppelt so viel Kohlenstoff wie derzeit in der gesamten Atmosphäre».",
+      "en": "In the video: “fast doppelt so viel Kohlenstoff wie derzeit in der gesamten Atmosphäre”."
+     }
+    ],
+    [
+     "Was geschieht an der Küste im Norden Kanadas?",
+     [
+      "Jeden Sommer verschwinden bis zu 20 Meter Land.",
+      "Jeden Sommer entstehen dort neue Inseln.",
+      "Das Wasser wird klarer."
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «jeden Sommer verschwinden hier teils bis zu 20 Meter Land».",
+      "en": "In the video: “jeden Sommer verschwinden hier teils bis zu 20 Meter Land”."
+     }
+    ],
+    [
+     "Was ist an den neuen Ergebnissen beunruhigend?",
+     [
+      "Diese CO₂-Mengen fehlen in den bisherigen Klimamodellen.",
+      "Die Messgeräte haben jahrelang falsche Werte geliefert.",
+      "Es gibt keine Forscher mehr vor Ort."
+     ],
+     0,
+     {
+      "ar": "قيل في الفيديو: «die in bisherigen Klimamodellen noch gar nicht eingerechnet sind».",
+      "en": "In the video: “die in bisherigen Klimamodellen noch gar nicht eingerechnet sind”."
      }
     ]
    ]
@@ -894,7 +5262,6 @@
     "AI9EmNzxXGE",
     "IhLqeX8QjSg",
     "VWDtpIIAgAI",
-    "J71RxF7qU2o",
     "uJ6uLjJxX-8",
     "9obS6QT10To",
     "MNx10ASRCwM",
@@ -1019,7 +5386,6 @@
     "0LKY0B6Mnu0",
     "kyNuCQrICZY",
     "81prxHr16E4",
-    "Ffor99SoVQQ",
     "c1GMNGgAj2M",
     "lPpC52SBIe4",
     "cqL5iN6wdhk",
@@ -1332,8 +5698,6 @@
     "-9h-NgKEDII",
     "k1wv5qVy2NY",
     "9UGG6LqVw94",
-    "dB-WPrGP--s",
-    "0yvY1H3i4Ss",
     "CjDcCMIw980",
     "yET2vvqJrs0",
     "F4Uqilxa58A",
@@ -1595,7 +5959,6 @@
     "IDefusGwY0E",
     "n9v4oSJck5U",
     "UMqkq7DMPSY",
-    "eVU8h9bdnGo",
     "J8j6iTglPQE",
     "bvUA0KhNtts",
     "7younerzXcw",
@@ -1798,7 +6161,6 @@
     "an4DfrHKWZI",
     "wxJW2fi1umA",
     "jixxIFq-H6w",
-    "bzfo1MYA8DI",
     "oXh59XiCq3U",
     "gzUNpRFVa4M",
     "JWryztI6ZnE",
@@ -2015,8 +6377,7 @@
     "udD0jn05YiA",
     "21lmawvjBog",
     "5eVFAMvTi6g",
-    "jC-3uOtUOZE",
-    "9i6ZxDn8PN4"
+    "jC-3uOtUOZE"
    ]
   },
   {
@@ -2552,7 +6913,6 @@
     "TttobZ9jya8",
     "lFBRaAMH0uc",
     "q7stqA843Fg",
-    "MBtXt8VeRUk",
     "ggZnDWlMBJ8",
     "4o-5FkeGUSk",
     "nOAg4xyScmI",

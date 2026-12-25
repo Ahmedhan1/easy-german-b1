@@ -2347,7 +2347,8 @@ function courseMap(F, lv, sec) {
     add(w, "read", t.id, t.title, ["read", lv, t.id], { opt, hw: !opt });
     add(w, "dict", t.id, t.title, ["dict", lv, t.id], { opt: true }); });
   hr.forEach((t, j) => add(wkOf(j, hr.length, 1), "hear", t.id, t.t, ["hear", lv, t.id], { opt: j >= n, hw: j < n }));
-  fn.forEach((t, j) => add(wkOf(j, fn.length), "fun", t.id, t.t, ["fun", lv, t.id]));
+  // the later videos of a level are extra (opt): a student who already passed a week keeps it
+  for (const opt of [false, true]) { const v = fn.filter((t) => !!t.opt === opt); v.forEach((t, j) => add(wkOf(j, v.length), "fun", t.id, t.t, ["fun", lv, t.id], opt ? { opt } : {})); }
   sp.forEach((u, j) => add(wkOf(j, sp.length, 1), "speak", u.id, u.title, ["speak", lv, u.id], { opt: j >= n, hw: j < n }));
   wr.forEach((t, j) => add(wkOf(j, wr.length, 1), "write", t.id, (String(t.t).match(/^.*?[.!?](?=\s|$)/) || [t.exam])[0], ["write", lv, t.id], { opt: !!t.optional || j >= n, hw: j < n }));
   // Optional reading cases must not reschedule or gate the existing course.
@@ -3451,6 +3452,8 @@ async function studentApi(req, env, p, ctx) {
     if (p === "/api/me/course/voc") return json({ ok: true, quiz_version: await quizVersion(seed, Q), items: Q.map((q, i) => cBare(q, seed + "|" + i)) });
     if (Mth !== "POST") return json({ ok: false }, 405);
     if (b.version != null && b.version !== await quizVersion(seed, Q)) return json({ ok: false, error: "quiz_version" }, 409);
+    // a video that stops and asks: one question, right or wrong, nothing is saved; the quiz under the video is what counts
+    if (b.one != null) { const q = k === "fun" ? Q[+b.one] : null; if (!q) return json({ ok: false, error: "not found" }, 404); const right = cRight(q, b.a); return json({ ok: true, right, x: right ? q.x || null : null }); }
     const was = x.it.st === "pass", DBc = env.DB;
     if (S.gate && !was) {   // ten attempts per lesson and hour, so guessing through the options does not pay
       const t = await DBc.prepare("SELECT COUNT(*) n, MIN(created) f FROM course_tries WHERE user_id = ?1 AND level = ?2 AND k = ?3 AND item = ?4 AND created > ?5").bind(u.id, lv, k, id, new Date(Date.now() - CTRY.ms).toISOString()).first();
