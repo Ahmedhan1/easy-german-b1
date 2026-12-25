@@ -47,13 +47,14 @@ table.t{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;o
 <body>
 <div id="login" class="hide" style="max-width:420px;margin:12vh auto"><div class="card"><img src="/assets/logo.svg" alt="dabei Deutsch" style="height:46px"><h3>لوحة التحكم</h3><form method="post" action="#" id="lf"><label class="f" for="em">إيميل الترينر <small class="muted">(سيبه فاضي لو إنت الأدمن)</small></label><input class="f de" type="email" id="em" autocomplete="username"><label class="f" for="pw">الباسورد</label><input class="f" type="password" id="pw" autocomplete="current-password"><div id="lts" style="margin-top:12px"></div><button class="btn navy block" style="margin-top:12px">دخول</button><div class="msg err" id="lm"></div></form></div></div>
 <div id="ui" class="hide">
-  <aside class="side"><button type="button" id="mMenu" aria-expanded="false">☰ <span>القائمة</span></button><img src="/assets/logo-dark.svg">
-    <button data-v="overview" class="on" data-admin>📊 نظرة عامة</button><button data-v="desk">🏠 شغلي النهارده</button><button data-v="follow">📈 متابعة الطلاب اليوم</button><button data-v="tbook">📕 كتاب المدرّب</button><button data-v="students">🎓 الطلاب <span class="cnt" id="cSt"></span></button><button data-v="queue">📝 طابور التصحيح <span class="cnt" id="cQu"></span></button><button data-v="inbox">💬 رسايل الطلاب <span class="cnt" id="cIn"></span></button><button data-v="books">📚 الكتب وملفات المدرّب</button><button data-v="groups">🎥 الحصص اللايف</button><button data-v="assign" data-admin>📚 الواجبات</button><button data-v="files" data-admin>📄 ملفات المستويات للطلاب</button><button data-v="trainers" data-admin>🧑‍🏫 الترينرز</button><button data-v="keys">🔑 مفاتيح التصحيح</button><button data-v="placements">🎯 مراجعة اختبار المستوى <span class="cnt" id="cLeads"></span></button><button data-admin data-v="questions">✉️ الأسئلة <span class="cnt" id="cQ"></span></button>
+  <aside class="side"><button type="button" id="mMenu" aria-expanded="false">☰ <span>القائمة</span></button><img src="/assets/logo-dark.svg" alt="dabei Deutsch">
+    <button data-v="overview" class="on" data-admin>📊 نظرة عامة</button><button data-v="desk">🏠 شغلي النهارده</button><button data-v="times">🗓️ مواعيدي</button><button data-v="follow">📈 متابعة الطلاب اليوم</button><button data-v="tbook">📕 كتاب المدرّب</button><button data-v="students">🎓 الطلاب <span class="cnt" id="cSt"></span></button><button data-v="queue">📝 طابور التصحيح <span class="cnt" id="cQu"></span></button><button data-v="inbox">💬 رسايل الطلاب <span class="cnt" id="cIn"></span></button><button data-v="books">📚 الكتب وملفات المدرّب</button><button data-v="groups">🎥 الحصص اللايف</button><button data-v="assign" data-admin>📚 الواجبات</button><button data-v="files" data-admin>📄 ملفات المستويات للطلاب</button><button data-v="trainers" data-admin>🧑‍🏫 الترينرز</button><button data-v="keys">🔑 مفاتيح التصحيح</button><button data-v="placements">🎯 مراجعة اختبار المستوى <span class="cnt" id="cLeads"></span></button><button data-admin data-v="questions">✉️ الأسئلة <span class="cnt" id="cQ"></span></button>
     <button data-admin data-v="slots">📅 المواعيد والحجوزات</button><button data-admin data-v="shop">🛒 طلبات متجر الكتب <span class="cnt" id="cShop"></span></button><button data-admin data-v="packages">💳 الباقات والأسعار</button><button data-admin data-v="builder">🧩 صمّم باقتك (الأسعار)</button>
     <button data-admin data-v="reading">📰 القراءة اليومية</button><button data-admin data-v="videos">🎬 فيديوهات القواعد</button><button data-admin data-v="settings">⚙️ الإعدادات والباقات</button><button data-admin data-v="ai">🤖 التصحيح الفوري (إعدادات)</button><button data-admin data-v="signature">✍️ التوقيع على الشهادات</button><button data-admin data-v="account">🔐 الحساب</button><button type="button" id="pvGo">👀 عرض المنصة كطالب</button><a class="sideLink" href="/" target="_blank" rel="noopener">↗ فتح الموقع</a></aside>
   <main class="mainA" id="view"></main>
 </div>
-<script src="desk.js?v=814c7eb5b0"></script>
+<script src="times.js?v=494914f4f3"></script>
+<script src="desk.js?v=e33d9ac095"></script>
 <script src="/assets/site.js?v=6f21d41fc4"></script>
 <script src="liverec.js?v=04646d046f"></script>
 <script src="live.js?v=0253bb9af4"></script>
@@ -685,6 +686,7 @@ const emailHtml = (e) => esc(e || "").replace(/([@.])/g, "<wbr>$1").replace(/-/g
       V.innerHTML = `<h2>رسايل الطلاب</h2><p class="muted">دوس على الطالب: رسايله بتفتح في صفحته، وكل رسالة بخصوص درس أو واجب عليها زرار يفتح المكان نفسه.</p><div class="card" style="padding:8px;max-width:560px">${list.map((u) => `<button class="btn soft block" style="justify-content:space-between;margin-bottom:6px" data-u="${u.id}"><span>${esc(u.name)}</span>${u.unread ? `<span class="cnt">${u.unread}</span>` : ""}</button>`).join("") || "<p class='muted'>مفيش رسايل.</p>"}</div>`;
       V.onclick = (e) => { const b = e.target.closest("[data-u]"); if (b) views.student(+b.dataset.u, "msg"); };
     },
+    async times() { await DK.times(V); },
     async groups() { await DDLiveAdmin(V, { api, esc, dt, CAN, again: () => views.groups() }); },
     async assign(lv = "A1") {
       const A = await api("assignments?level=" + lv);
@@ -843,7 +845,7 @@ const emailHtml = (e) => esc(e || "").replace(/([@.])/g, "<wbr>$1").replace(/-/g
       if (ord && CAN("shop")) { $$(".side button").forEach((b) => b.classList.toggle("on", b.dataset.v === "shop")); return views.shop(ord).catch(() => {}); }
       if (picked && $(".side button.on")) return;
       // a short menu for trainers: the pages of every day; everything else folded under «أدوات تانية»
-      { const main = ["desk", "queue", "inbox", "students", "groups", "tbook", "books"], S0 = $(".side"), rest = $$(".side button[data-v]").filter((b) => !main.includes(b.dataset.v)), pv = $("#pvGo");
+      { const main = ["desk", "times", "queue", "inbox", "students", "groups", "tbook", "books"], S0 = $(".side"), rest = $$(".side button[data-v]").filter((b) => !main.includes(b.dataset.v)), pv = $("#pvGo");
         for (const k of main) { const b = $(`.side button[data-v="${k}"]`); if (b) S0.insertBefore(b, pv); }
         if (rest.length) { const d = document.createElement("details"); d.className = "sdMore"; d.innerHTML = "<summary>⚙️ أدوات تانية</summary>"; rest.forEach((b) => d.append(b)); S0.insertBefore(d, pv); } }
       $$(".side button").forEach((b) => b.classList.remove("on")); $(".side button[data-v=desk]").classList.add("on"); return DK.route() ? undefined : views.desk().catch(() => {}); }

@@ -88,7 +88,7 @@ window.DRec = (onState) => {
     rec.onstop = () => { clearInterval(iv); if (D.cur === R) D.cur = null; st.getTracks().forEach((x) => x.stop()); R.sec = t; R.blob = new Blob(chunks, { type: (rec.mimeType || "audio/webm").split(";")[0] }); R.url = URL.createObjectURL(R.blob); tell("done", t, R.url); };
     R.gone = false; D.cur = R; rec.start(); t = 0; tell("rec", 0); iv = setInterval(() => { t++; tell("rec", t); if (t >= 150) R.stop(); }, 1000);
   };
-  R.upload = async () => { if (!R.blob || R.blob.size < 1000) return null; const u = await fetch("/api/upload?kind=hw", { method: "POST", headers: { "Content-Type": R.blob.type || "audio/webm" }, body: R.blob }).then((r) => r.json()).catch(() => ({})); if (!u.key) throw new Error(u.error || "upload failed"); return u.key; };
+  R.upload = async (kind = "hw") => { if (!R.blob || R.blob.size < 1000) return null; const u = await fetch("/api/upload?kind=" + kind, { method: "POST", headers: { "Content-Type": R.blob.type || "audio/webm" }, body: R.blob }).then((r) => r.json()).catch(() => ({})); if (!u.key) throw new Error(u.error || "upload failed"); return u.key; };
   return R;
 };
 window.DRec.leave = () => { const D = window.DRec, r = D.cur; D.page = (D.page || 0) + 1; if (D.sr) { try { D.sr.abort(); } catch (e) {} D.sr = null; } if (!r) return null; r.gone = true; r.stop(); D.cur = null; return r; };
