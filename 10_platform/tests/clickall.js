@@ -5,7 +5,7 @@
 const { chromium } = require('playwright'); const { appReady, openTab, tabs } = require('./_nav');
 const L = process.env.BASE || 'http://127.0.0.1:8788';
 const ADMIN_PW = process.env.ADMIN_PW || 'local-test-pass-123';
-const { STUDENT, ensureStudent } = require('./fixture');
+const { STUDENT, ensureStudent, trainerWithStudent } = require('./fixture');
 // never click these (they delete, block, log out or open external apps)
 const SKIP = /مسح|امسح|احذف|حذف|إلغاء الحجز|ألغي|Block|حظر|إيقاف|اقفل الحساب|خروج|Log ?out|Sign ?out|Abmelden|logout|WhatsApp|واتساب|Excel|تنزيل|download|نزّل|PDF|طباعة|Print|Drucken|ارفع|Upload|Hochladen|سجّل صوت|Aufnahme|Record|ابدأ الامتحان|Start exam|Prüfung starten|أرسل للتصحيح|Submit|Abgeben|إلغاء|Cancel/i;
 let fails = [], notes = [], clicks = 0, dead = [], log = []; const T0 = Date.now();
@@ -67,10 +67,11 @@ const turn = (w) => (WHO ? WHO === w : mine());
     }
     await ac.close();
     }
-    // ---------- trainer (made by the admin pass above if missing) ----------
-    if (turn(`trainer/${dev}`) && process.env.TR_LOGIN) {
+    // ---------- trainer (made here with one student of their own; until December 2026 this part was skipped without a word) ----------
+    if (turn(`trainer/${dev}`)) {
+      const TR = process.env.TR_LOGIN ? { login: process.env.TR_LOGIN, password: process.env.TR_PW || 'trainerpass123' } : await trainerWithStudent(L);
       const tc = await b.newContext({ viewport: vp }); const t = await tc.newPage(); await watch(t, `trainer/${dev}`);
-      await t.goto(L + '/admin/'); await t.fill('#em', process.env.TR_LOGIN); await t.fill('#pw', process.env.TR_PW || 'trainerpass123'); await t.click('#lf button'); await t.waitForSelector('.side button[data-v]', { state: 'attached', timeout: 20000 }); await t.waitForTimeout(800);
+      await t.goto(L + '/admin/'); await t.fill('#em', TR.login); await t.fill('#pw', TR.password); await t.click('#lf button'); await t.waitForSelector('.side button[data-v]', { state: 'attached', timeout: 20000 }); await t.waitForTimeout(800);
       const tv = await t.$$eval('.side button[data-v]', (bs) => bs.map((x) => [x.dataset.v, x.textContent.trim()]));
       if (tv.some(([v]) => ['trainers', 'settings', 'ai', 'account', 'files'].includes(v))) fails.push(`trainer/${dev} sees admin-only pages`);
       for (const [v, name] of sl(tv)) {
@@ -114,6 +115,7 @@ const turn = (w) => (WHO ? WHO === w : mine());
       await sc.close();
     }
   }
+  if (!clicks) fails.push('nothing was clicked: this part tested nothing');
   console.log(`clicked ${clicks} buttons` + (PN > 1 ? ` (part ${PI}/${PN})` : ''));
   // every click with what it did (docs/audit/BUTTON_AND_FORM_AUDIT.csv is built from these files)
   require('fs').writeFileSync(require('path').join(process.env.OUT || require('os').tmpdir(), `clickall_${PI || 1}of${PN || 1}.tsv`), log.map((r) => r.map((x) => String(x).replace(/\t/g, ' ')).join('\t')).join('\n') + '\n');

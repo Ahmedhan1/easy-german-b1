@@ -55,4 +55,15 @@ function doneDays(uid, vol, a, z, skip = []) {
   if (key) for (const b of Object.keys(bk)) { const o = fast(`SELECT data FROM book_progress WHERE lic_key = '${key}' AND band = ${b}`)[0], N = merge(o ? JSON.parse(o.data) : {}, { ...(Object.keys(bk[b].done).length ? { done: bk[b].done } : {}), ...(Object.keys(bk[b].d).length ? { kb: { d: bk[b].d, q: bk[b].q, t: Date.now() } } : {}) }); fast(`INSERT INTO book_progress (lic_key, band, data, updated) VALUES ('${key}', ${b}, ${q(N)}, ${Date.now()}) ON CONFLICT(lic_key, band) DO UPDATE SET data = excluded.data, updated = excluded.updated`); }
   for (let i = 0; i < sess; i++) fast(`INSERT INTO session_log (user_id, at, by_name, vol, n, note) VALUES (${uid}, '${T}', 'Test', '${vol}', ${z}, '')`);
 }
-module.exports = { fast, doneDays, STUDENT, ensureStudent, enrolEmail, sql };
+// a trainer with one student of their own: one homework to mark, one message, one upcoming day → {login, password, student}
+async function trainerWithStudent(L) {
+  const ts = String(Date.now()).slice(-7), call = async (u, b, c) => { const r = await fetch(L + u, { method: b ? 'POST' : 'GET', headers: { 'content-type': 'application/json', connection: 'close', ...(c ? { Cookie: c } : {}) }, body: b ? JSON.stringify(b) : undefined }); return { j: await r.json().catch(() => ({})), c: (r.headers.get('set-cookie') || '').split(';')[0] }; };
+  const A = (await call('/api/admin/login', { password: process.env.ADMIN_PW || 'local-test-pass-123' })).c, login = `tk${ts}@example.com`, password = 'trainer-pass-1', email = `tks${ts}@example.com`;
+  await call('/api/admin/trainers', { name: 'Trainer Klick', email: login, password, phone: '0127' + ts }, A); const tid = sql(`SELECT id FROM users WHERE email = '${login}'`)[0].id;
+  const S = (await call('/api/auth/register', { first_name: 'Klick', last_name: 'Schueler', phone: '0106' + ts, email, password: 'secret123', country: 'Egypt', city: 'Cairo', birth_date: '1997-01-01', birth_place: 'Cairo', lang: 'ar' })).c, id = sql(`SELECT id FROM users WHERE email = '${email}'`)[0].id;
+  const e = await call('/api/admin/students', { id, action: 'enroll', levels: ['A1'], package: 'pro', months: 3, sessions: 12, trainer_id: tid }, A); if (!e.j.ok) throw new Error('enrol: ' + JSON.stringify(e.j));
+  await call('/api/me/messages', { body: 'Guten Tag, ich habe eine Frage zu «dem» und «den».' }, S);
+  const a = sql("SELECT id FROM assignments WHERE level = 'A1' AND kind = 'text' ORDER BY id LIMIT 1")[0]; if (a) sql(`INSERT INTO submissions (user_id,assignment_id,created,text,late,status) VALUES (${id},${a.id},datetime('now'),'Ich heiße Lina und ich wohne in Kairo. Ich lerne Deutsch.',0,'pending')`);
+  return { login, password, id: tid, student: id };
+}
+module.exports = { trainerWithStudent, fast, doneDays, STUDENT, ensureStudent, enrolEmail, sql };
