@@ -42,7 +42,7 @@ const AUDIO = Buffer.concat([Buffer.from([0x1a, 0x45, 0xdf, 0xa3]), Buffer.alloc
     const p0 = sql(`SELECT COALESCE(SUM(pts),0) s, COUNT(*) n FROM points WHERE user_id = ${S2.id} AND reason = 'homework'`)[0];
     const sts = await S2.c.both('/api/me/submit', { assignment_id: w.id, text: 'Liebe Frau Wagner, ich kann morgen leider nicht kommen. Viele Grüße' });
     const p1 = sql(`SELECT COALESCE(SUM(pts),0) s, COUNT(*) n FROM points WHERE user_id = ${S2.id} AND reason = 'homework'`)[0], subs = sql(`SELECT COUNT(*) n FROM submissions WHERE user_id = ${S2.id} AND assignment_id = ${w.id}`)[0].n;
-    ok('a first hand-in sent twice at once: both stored as versions, homework points given once', sts.every((s) => s === 200) && subs === 2 && p1.n - p0.n === 1, JSON.stringify({ sts, subs, before: p0, after: p1 }));
+    ok('a first hand-in sent twice at once: kept (the same text is no new version), homework points given once', sts.every((s) => s === 200) && (subs === 1 || subs === 2) && p1.n - p0.n === 1, JSON.stringify({ sts, subs, before: p0, after: p1 }));
   } finally { await BR.close(); }
   console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);
 })().catch((e) => { console.log('FAIL', e.message); console.log(`\n${pass} passed, ${fail + 1} failed`); process.exit(1); });

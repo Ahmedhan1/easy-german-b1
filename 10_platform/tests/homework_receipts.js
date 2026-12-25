@@ -20,7 +20,7 @@ assert(['localhost','127.0.0.1'].includes(new URL(url).hostname));
     await enrolEmail(url,email,['A1']);
     await p.goto(url+'/app/');
     await openTab(p,'hw');
-    const a = await p.evaluate(()=>fetch('/api/me/assignments').then(r=>r.json()).then(j=>j.receipts && j.items.find(x=>x.kind==='text'&&!x.lock)));
+    const a = await p.evaluate(()=>fetch('/api/me/assignments').then(r=>r.json()).then(j=>j.receipts && j.items.find(x=>x.kind==='text'&&x.required&&!x.lock)));
     assert(a?.id,'receipt-enabled assignment is required');
     const uid = sql(`SELECT id FROM users WHERE email = '${email}'`)[0].id;
     const getRows = () => sql(`SELECT id, award FROM submissions WHERE user_id = ${uid} AND assignment_id = ${a.id}`);

@@ -119,3 +119,4 @@ body>main{min-height:100vh}
 /* the English and German menus are longer: tighter links, so the logo keeps its size */
 @media(min-width:1180px) and (max-width:1500px){html:not([dir=rtl]) .top .wrap{gap:8px}html:not([dir=rtl]) .top nav{gap:0;margin-inline-start:4px}html:not([dir=rtl]) .top nav a{font-size:14px;padding:8px 6px}}
 @media(max-width:350px){.top .wrap{gap:8px;padding-inline:12px}.top .logo{min-width:104px}.top .logo img{height:auto;width:104px}.top .end{gap:6px}.top .langsw>button{padding-inline:7px}}
+.mkpts{margin:12px 0}.mkpts ul{list-style:none;margin:6px 0 0;padding:0}.mkpts li{display:flex;gap:8px;align-items:baseline;margin:4px 0}.mkpts li.ok>span{color:#1B7353;font-weight:700}.mkpts li.no>span{color:#A3541B;font-weight:700}.mkpts bdi{min-width:0;overflow-wrap:anywhere}

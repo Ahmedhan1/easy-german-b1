@@ -6,12 +6,12 @@
    "de": "Lies die Aufgabe und markiere die Inhaltspunkte."
   },
   {
-   "ar": "اختر تعبيرات من «Redemittel» واكتب مسودة.",
-   "en": "Pick phrases from the Redemittel and write a draft.",
+   "ar": "اختر من «تعبيرات تساعدك» ما يناسبك واكتب مسودة.",
+   "en": "Pick useful phrases and write a draft.",
    "de": "Wähle Redemittel aus und schreib einen Entwurf."
   },
   {
-   "ar": "راجع بالـ Checkliste وعدد الكلمات.",
+   "ar": "راجع نصك بقائمة «قبل الإرسال».",
    "en": "Check with the checklist and the word count.",
    "de": "Prüfe mit der Checkliste und der Wortzahl."
   },
@@ -42,7 +42,7 @@
     "Liebe Frau Wagner,",
     "es tut mir leid, aber …",
     "Ich kann morgen leider nicht kommen.",
-    "Ich bin krank / Ich habe Fieber.",
+    "Ich bin krank.", "Ich habe Fieber.",
     "Was sind die Hausaufgaben?",
     "Viele Grüße"
    ],
@@ -77,7 +77,7 @@
     "Ich komme gern.",
     "Um wie viel Uhr beginnt die Party?",
     "Was kann ich mitbringen?",
-    "Bis Samstag! / Liebe Grüße"
+    "Bis Samstag!", "Liebe Grüße"
    ],
    "check": [
     "Anrede für Freunde (Lieber/Liebe …)",
@@ -569,7 +569,7 @@
     "Lieber Paul,",
     "am Wochenende war ich in …",
     "Ich bin mit … gefahren.",
-    "Wir haben … besucht / gegessen / gesehen.",
+    "Wir haben … besucht.", "Wir haben … gegessen.",
     "Besonders gut hat mir … gefallen.",
     "Nicht so schön war …",
     "Liebe Grüße"
@@ -908,8 +908,8 @@
    "ar": "ابنك مريض ولن يذهب إلى المدرسة يومين. اكتب للمدرّسة: لماذا هو غائب، كم المدة، واطلب الواجب.",
    "red": [
     "Sehr geehrte Frau Arslan,",
-    "mein Sohn / meine Tochter … ist krank.",
-    "Er/Sie kann bis … nicht in die Schule kommen.",
+    "mein Sohn … ist krank.", "meine Tochter … ist krank.",
+    "Er kann bis … nicht in die Schule kommen.", "Sie kann bis … nicht in die Schule kommen.",
     "Könnten Sie mir bitte die Hausaufgaben schicken?",
     "Mit freundlichen Grüßen"
    ],
@@ -1010,7 +1010,7 @@
     "Schlusssatz",
     "ca. 80 Wörter"
    ],
-   "model": "Meiner Meinung nach sollten Handys im Unterricht verboten sein, aber in den Pausen erlaubt. Einerseits kann man mit dem Handy schnell Informationen suchen oder Wörter nachschlagen. Andererseits lenkt es viele Schüler ab, weil sie ständig Nachrichten lesen. Ein wichtiger Grund ist auch, dass Kinder in der Pause lieber miteinander sprechen sollten. Bei meinem kleinen Bruder habe ich gesehen, dass er sich ohne Handy viel besser konzentriert. Deshalb finde ich klare Regeln sinnvoll.",
+   "model": "Meiner Meinung nach sollten Handys im Unterricht verboten sein, aber in den Pausen erlaubt. Einerseits kann man mit dem Handy schnell Informationen suchen oder Wörter nachschlagen. Andererseits lenkt es viele Schüler ab, weil sie ständig Nachrichten lesen. Ein wichtiger Grund ist auch, dass die Kinder im Unterricht aktiv mitsprechen sollen. Bei meinem kleinen Bruder habe ich gesehen, dass er sich ohne Handy viel besser konzentriert. Deshalb finde ich klare Regeln sinnvoll.",
    "img": "gen/b1-w2.webp"
   },
   {
@@ -1472,8 +1472,8 @@
     "Sehr geehrte Frau Dr. Roth,",
     "leider muss ich Ihnen mitteilen, dass …",
     "Laut meinem Arzt …",
-    "Ich schlage vor, dass Herr/Frau … die Präsentation übernimmt, da …",
-    "Gerne kann ich … vorbereiten / per Telefon erreichbar sein.",
+    "Ich schlage vor, dass Frau … die Präsentation übernimmt, da …",
+    "Gerne kann ich … vorbereiten.", "Am Telefon bin ich … erreichbar.",
     "Ich bedaure die Umstände sehr.",
     "Mit freundlichen Grüßen"
    ],
@@ -1847,7 +1847,7 @@
     120,
     160
    ],
-   "t": "Ihr Vermieter hat die Miete um 20 % erhöht, obwohl seit Monaten der Aufzug kaputt ist und es Schimmel im Bad gibt. Schreiben Sie ihm.",
+   "t": "Ihr Vermieter, Herr Krämer, hat die Miete um 20 % erhöht, obwohl seit Monaten der Aufzug kaputt ist und es Schimmel im Bad gibt. Schreiben Sie ihm.",
    "points": [
     "Bezug auf das Schreiben zur Mieterhöhung",
     "Beschreibung der Mängel",
@@ -1856,7 +1856,7 @@
    ],
    "ar": "رفع صاحب البيت الإيجار 20٪، والمصعد لا يعمل، وفي الحمام عفن. اكتب له: إشارة إلى خطاب الزيادة، والعيوب، وموقفك ومطالبك، والمهلة والخطوات القادمة.",
    "red": [
-    "Bezug nehmend auf Ihr Schreiben vom …",
+    "Sehr geehrter Herr Krämer,", "mit Bezug auf Ihr Schreiben vom …",
     "Ich widerspreche hiermit …",
     "Bereits seit … besteht folgender Mangel: …",
     "Ich fordere Sie auf, … bis zum … zu beheben.",
@@ -1869,7 +1869,7 @@
     "eigene Meinung mit Begründung und Beispiel",
     "Konnektoren und Register passend (formell)"
    ],
-   "model": "Bezug nehmend auf Ihr Schreiben vom 1. Juni widerspreche ich hiermit der angekündigten Mieterhöhung um 20 Prozent. Nach meinen Informationen darf die Miete innerhalb von drei Jahren höchstens um 15 Prozent steigen; außerdem fehlt in Ihrem Schreiben eine Begründung mit dem Mietspiegel.\nHinzu kommt, dass die Wohnung seit Monaten erhebliche Mängel hat. Bereits seit Februar ist der Aufzug außer Betrieb, was für meine Familie mit einem Kinderwagen im fünften Stock eine große Belastung ist. Im Bad bildet sich trotz regelmäßigen Lüftens Schimmel; ich habe Ihnen dazu im März Fotos geschickt, aber keine Antwort erhalten.\nIch fordere Sie auf, beide Mängel bis zum 15. Juli zu beheben. Bis dahin behalte ich mir vor, die Miete angemessen zu mindern. Andernfalls werde ich mich an den Mieterverein wenden.\nMit freundlichen Grüßen\nRami Haddad",
+   "model": "Sehr geehrter Herr Krämer,\nmit Bezug auf Ihr Schreiben vom 1. Juni widerspreche ich hiermit der angekündigten Mieterhöhung um 20 Prozent. Nach meinen Informationen darf die Miete innerhalb von drei Jahren höchstens um 15 Prozent steigen; außerdem fehlt in Ihrem Schreiben eine Begründung mit dem Mietspiegel.\nHinzu kommt, dass die Wohnung seit Monaten erhebliche Mängel hat. Bereits seit Februar ist der Aufzug außer Betrieb, was für meine Familie mit einem Kinderwagen im fünften Stock eine große Belastung ist. Im Bad bildet sich trotz regelmäßigen Lüftens Schimmel; ich habe Ihnen dazu im März Fotos geschickt, aber keine Antwort erhalten.\nIch fordere Sie auf, beide Mängel bis zum 15. Juli zu beheben. Bis dahin behalte ich mir vor, die Miete angemessen zu mindern. Andernfalls werde ich mich an den Mieterverein wenden.\nMit freundlichen Grüßen\nRami Haddad",
    "voc": [
     [
      "widersprechen",
@@ -2099,7 +2099,7 @@
     "Der Anteil hat sich mehr als verdoppelt.",
     "Dies dürfte unter anderem darauf zurückzuführen sein, dass …",
     "Daraus ergibt sich die Gefahr, dass …",
-    "In meinem Herkunftsland zeigt sich ein ähnliches / anderes Bild:",
+    "In meinem Herkunftsland zeigt sich ein ähnliches Bild:", "In meinem Herkunftsland zeigt sich ein anderes Bild:",
     "Um … zu fördern, wäre es sinnvoll, …",
     "Letztlich liegt es auch an jedem Einzelnen, …"
    ],
@@ -2184,7 +2184,7 @@
     "keine Meinung",
     "ca. 170 Wörter"
    ],
-   "model": "Ergebnisprotokoll der Teambesprechung vom 30. Januar\nTeilnehmende: Frau Roth, Herr Ali, Frau Nowak, Herr Schulz, Frau Haddad\nZiel der Besprechung war die Planung der Einführung des neuen Kundenverwaltungsprogramms. Das neue Programm soll die Arbeit mit Kundendaten vereinfachen und Fehler bei der Eingabe verringern.\n1. Start: Es wurde beschlossen, das Programm ab dem 1. März zu nutzen. Ab diesem Tag werden keine Daten mehr im alten System erfasst.\n2. Schulung: Für alle Mitarbeitenden werden zwei Schulungstermine angeboten. Die Teilnahme an mindestens einem Termin ist verpflichtend. Zuständig für die Organisation: Frau Roth.\n3. Offene Punkte: Offen bleibt die Frage, wie die Daten aus dem alten System übernommen werden können. Da die alte Kundenliste doppelte Einträge enthält, muss sie vorher bereinigt werden. Zuständig: Herr Ali (IT). Bis zum nächsten Treffen wird ein Vorschlag zur Datenübernahme erarbeitet.\n4. Nächster Termin: Das nächste Treffen findet am 15. Februar um 10 Uhr im Besprechungsraum 2 statt.\nProtokoll: Lina Haddad",
+   "model": "Ergebnisprotokoll der Teambesprechung vom 30. Januar\nTeilnehmende: Frau Roth, Herr Ali, Frau Nowak, Herr Schulz, Frau Haddad\nZiel der Besprechung war die Planung der Einführung des neuen Kundenverwaltungsprogramms. Das neue Programm soll die Arbeit mit Kundendaten vereinfachen und Fehler bei der Eingabe verringern.\n1. Start: Es wurde beschlossen, das Programm ab dem 1. März zu nutzen. Ab diesem Tag werden keine Daten mehr im alten System erfasst.\n2. Schulung: Für alle Mitarbeitenden werden zwei Schulungstermine angeboten. Die Teilnahme an beiden Terminen ist verpflichtend. Zuständig für die Organisation: Frau Roth.\n3. Offene Punkte: Offen bleibt die Frage, wie die Daten aus dem alten System übernommen werden können. Da die alte Kundenliste doppelte Einträge enthält, muss sie vorher bereinigt werden. Zuständig: Herr Ali (IT). Bis zum nächsten Treffen wird ein Vorschlag zur Datenübernahme erarbeitet.\n4. Nächster Termin: Das nächste Treffen findet am 15. Februar um 10 Uhr im Besprechungsraum 2 statt.\nProtokoll: Lina Haddad",
    "lv": "C1",
    "img": "gen/c1-w8.webp"
   },

@@ -199,23 +199,24 @@ window.DD = (() => {
   }
   // AI feedback rendering (writing / speaking)
   const AIL = {
-    ar: { w: "تقييم الكتابة (تصحيح فوري)", s: "تقييم الكلام (تصحيح فوري)", score: "الدرجة", tf: "تنفيذ المهمة", g: "القواعد", v: "المفردات", c: "الترابط", fl: "الطلاقة", corr: "التصحيحات", better: "نسخة محسّنة", tips: "نصائح", heard: "سمعناك تقول", str: "نقاط قوتك", imp: "حسّن في" },
-    en: { w: "Instant feedback – writing", s: "Instant feedback – speaking", score: "Score", tf: "Task", g: "Grammar", v: "Vocabulary", c: "Coherence", fl: "Fluency", corr: "Corrections", better: "Improved version", tips: "Tips", heard: "We heard", str: "Strengths", imp: "Work on" },
-    de: { w: "Sofortkorrektur – Schreiben", s: "Sofortkorrektur – Sprechen", score: "Punkte", tf: "Aufgabe", g: "Grammatik", v: "Wortschatz", c: "Kohärenz", fl: "Flüssigkeit", corr: "Korrekturen", better: "Verbesserte Fassung", tips: "Tipps", heard: "Wir haben gehört", str: "Stärken", imp: "Daran arbeiten" },
+    ar: { w: "تقييم الكتابة (تصحيح فوري)", s: "تقييم الكلام (تصحيح فوري)", score: "الدرجة", tf: "تنفيذ المهمة", g: "القواعد", v: "المفردات", c: "الترابط", fl: "الطلاقة", corr: "أخطاء تحتاج إلى تصحيح", pts: "المطلوب في الواجب", better: "نصك بعد التصحيح", cop: "هذا هو نموذج الإجابة نفسه. جرّب أن تكتب نصًا عن نفسك.", tips: "نصائح", heard: "سمعناك تقول", str: "نقاط قوتك", imp: "حسّن في" },
+    en: { w: "Instant feedback – writing", s: "Instant feedback – speaking", score: "Score", tf: "Task", g: "Grammar", v: "Vocabulary", c: "Coherence", fl: "Fluency", corr: "Mistakes to correct", pts: "What the task asks", better: "Your text, corrected", cop: "This is the model answer itself. Try to write a text of your own.", tips: "Tips", heard: "We heard", str: "Strengths", imp: "Work on" },
+    de: { w: "Sofortkorrektur – Schreiben", s: "Sofortkorrektur – Sprechen", score: "Punkte", tf: "Aufgabe", g: "Grammatik", v: "Wortschatz", c: "Kohärenz", fl: "Flüssigkeit", corr: "Fehler zum Verbessern", pts: "Was die Aufgabe verlangt", better: "Dein Text, korrigiert", cop: "Das ist die Musterlösung selbst. Schreib auch einen eigenen Text.", tips: "Tipps", heard: "Wir haben gehört", str: "Stärken", imp: "Daran arbeiten" },
   }[lang];
   const meter = (k, v) => (v == null ? "" : `<div class="meter"><small>${k} · <b class="de">${v}</b></small><div class="bar"><i style="width:${Math.max(0, Math.min(100, v))}%"></i></div></div>`);
-  const corrs = (list) => (list || []).map((c) => `<div class="corr"><span class="de x">${esc(c.original)}</span> → <span class="de v">${esc(c.corrected)}</span><br><small class="muted">${esc(c.explanation)}</small></div>`).join("");
+  const corrs = (list) => (list || []).map((c) => `<div class="corr"><div class="de" dir="ltr" lang="de" style="text-align:start"><span class="de x">${esc(c.original)}</span> → <span class="de v">${esc(c.corrected)}</span></div><small class="muted">${esc(c.explanation)}</small></div>`).join("");
+  const ptsOf = (a) => ((a.points || []).length ? `<div class="mkpts"><b>${AIL.pts}</b><ul>${a.points.map((p) => `<li class="${p.ok ? "ok" : "no"}"><span aria-hidden="true">${p.ok ? "✓" : "✗"}</span> <bdi class="de" dir="ltr">${esc(p.t)}</bdi></li>`).join("")}</ul></div>` : "");
   function aiWriting(a) {
     if (!a || a.score == null) return "";
-    return `<div class="aibox"><div class="h">${icon("sparkles")} ${AIL.w} · <span class="de">${esc(a.cefr || "")}</span></div><p class="mt0">${esc(a.summary || "")}</p>
+    return `<div class="aibox"><div class="h">${icon("sparkles")} ${AIL.w} · <span class="de">${esc(a.cefr || "")}</span></div><p class="mt0">${esc(a.summary || "")}</p>${a.copied ? `<p class="mt0">${AIL.cop}</p>` : ""}
       <div class="meters">${meter(AIL.score, a.score)}${meter(AIL.tf, a.task_fulfilment)}${meter(AIL.g, a.grammar)}${meter(AIL.v, a.vocabulary)}${meter(AIL.c, a.coherence)}</div>
       ${(a.strengths || []).length ? `<b>${AIL.str}:</b> ${a.strengths.map(esc).join(" · ")}<br>` : ""}${(a.improve || []).length ? `<b>${AIL.imp}:</b> ${a.improve.map(esc).join(" · ")}` : ""}
-      ${(a.corrections || []).length ? `<h4 style="margin:12px 0 4px">${AIL.corr}</h4>${corrs(a.corrections)}` : ""}${a.improved_text ? `<h4 style="margin:12px 0 4px">${AIL.better}</h4><div class="de" style="background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px;text-align:left">${esc(a.improved_text)}</div>` : ""}</div>`;
+      ${ptsOf(a)}${(a.corrections || []).length ? `<h4 style="margin:12px 0 4px">${AIL.corr} (${a.corrections.length})</h4>${corrs(a.corrections)}` : ""}${a.improved_text ? `<h4 style="margin:12px 0 4px">${AIL.better}</h4><div class="de" dir="ltr" style="white-space:pre-wrap;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px;text-align:left">${esc(a.improved_text)}</div>` : ""}</div>`;
   }
   function aiSpeaking(a) {
     if (!a || a.fluency == null) return "";
     return `<div class="aibox"><div class="h">${icon("microphone")} ${AIL.s} · <span class="de">${esc(a.cefr || "")}</span></div>${a.transcript ? `<small class="muted">${AIL.heard}:</small><div class="de" style="text-align:left;font-style:italic">„${esc(a.transcript)}“</div>` : ""}<p>${esc(a.summary || "")}</p>
-      <div class="meters">${meter(AIL.fl, a.fluency)}${meter(AIL.g, a.grammar)}${meter(AIL.v, a.vocabulary)}${meter(AIL.tf, a.task)}</div>${(a.tips || []).length ? `<b>${AIL.tips}:</b><ul>${a.tips.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}${corrs(a.corrections)}</div>`;
+      <div class="meters">${meter(AIL.fl, a.fluency)}${meter(AIL.g, a.grammar)}${meter(AIL.v, a.vocabulary)}${meter(AIL.tf, a.task)}</div>${(a.tips || []).length ? `<b>${AIL.tips}:</b><ul>${a.tips.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}${ptsOf(a)}${(a.corrections || []).length ? `<h4 style="margin:12px 0 4px">${AIL.corr} (${a.corrections.length})</h4>${corrs(a.corrections)}` : ""}</div>`;
   }
   // AI coach chat widget (styles in /assets/coach.css, loaded on demand)
   // kit (student area only): guide() = next lesson / weak point / due words from the device, sec = {section: label} that open.

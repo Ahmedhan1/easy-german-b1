@@ -35,8 +35,9 @@ let pass = 0, fail = 0; const ok = (n, c, x = '') => { c ? pass++ : fail++; cons
     ok('dashboard on the phone: no horizontal overflow', await p.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1));
     // the page
     await p.goto(L + '/app/?lang=en#hw'); await p.reload(); await p.waitForSelector('#hw-now', { timeout: 20000 });
-    await p.$eval(`#a${l1.id}`, (d) => { for (let e = d; e; e = e.parentElement) if (e.tagName === 'DETAILS') e.open = true; }); await p.click(`#a${l1.id} [data-lgo]`); await p.waitForTimeout(1500);
-    ok('«Open the exercise» opens the reading text in the app', /Lina|Kairo/.test(await p.textContent('#view')));
+    ok('the reading lesson is not asked for a second time as homework', !(await p.$(`#a${l1.id}`)));
+    await p.$eval(`#a${w1.id}`, (d) => { for (let e = d; e; e = e.parentElement) if (e.tagName === 'DETAILS') e.open = true; }); await p.click(`#a${w1.id} [data-lgo]`); await p.waitForTimeout(1500);
+    ok('«Open the exercise» opens the writing task in the app', /Frau Wagner/.test(await p.textContent('#view')));
     ok('phone: no horizontal overflow', await p.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1));
     // hand in: practice is done at once
     const sub = (id, text) => p.evaluate(([id, text]) => fetch('/api/me/submit', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ assignment_id: id, text }) }).then((r) => r.json()), [id, text]);

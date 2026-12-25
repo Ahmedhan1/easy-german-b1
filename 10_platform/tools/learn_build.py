@@ -10,6 +10,7 @@
 
 lex*.tsv: lemma <TAB> other forms (comma separated) <TAB> grammar (article/plural, verb forms) <TAB> Arabic <TAB> English
 """
+import learn_checks  # check lists and titles in three languages
 import json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -116,7 +117,7 @@ def main():
     for name in ("exams", "writing", "fun", "listening", "speaking"):
         f = os.path.join(SRC, name + ".json")
         if os.path.exists(f):
-            d = L if name == "listening" else json.load(open(f, encoding="utf-8")); json.dump(d, open(os.path.join(OUT, name + ".json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":")); print(name + ".json ok")
+            d = L if name == "listening" else json.load(open(f, encoding="utf-8")); name in ("writing", "speaking") and learn_checks.apply(name, d); json.dump(d, open(os.path.join(OUT, name + ".json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":")); print(name + ".json ok")
     LV = json.load(open(os.path.join(SRC, "lesson_videos.json"), encoding="utf-8")); seen = set()   # lesson id -> [[YouTube id, title ("" = the lesson's own title), seconds]]: the video inside the lesson
     for name, key in (("reading", "texts"), ("listening", "items"), ("speaking", "units"), ("writing", "tasks")):
         f = os.path.join(OUT, name + ".json"); d = json.load(open(f, encoding="utf-8"))

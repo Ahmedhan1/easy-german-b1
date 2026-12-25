@@ -33,7 +33,7 @@ for lv, n in WEEKS.items():
         if i < len(w):
             t = w[i]
             items.append({'week': wk, 'skill': 'schreiben', 'kind': 'text', 'required': 0 if t.get('optional') else 1, 'ref': ['write', lv, t['id']],
-                          'title': f"Schreiben · {t['exam']}",
+                          'title': f"Schreiben · {t['n']['de']}",
                           'task': t['t'] + '\n' + '\n'.join('– ' + p for p in t['points']) + f"\n({t['words'][0]}–{t['words'][1]} Wörter) / {t['ar']}",
                           'model': t['model']})
         if i < len(s):
@@ -53,4 +53,6 @@ for lv, n in WEEKS.items():
                           'task': f"Machen Sie die komplette Probeprüfung {lv} (App → Prüfungstraining) und schreiben Sie hier Ihr Ergebnis pro Modul und was Ihnen schwer gefallen ist. / حلّ الامتحان التجريبي الكامل، ثم اكتب هنا نتيجتك في كل جزء وما الذي كان صعبًا."})
     out[lv] = items
 json.dump(out, open(os.path.join(B, 'hwplan.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
+# short titles in the student's language for the homework page: {"a1-w1": ["…", "…"]} (Arabic, English)
+json.dump({t['id']: [t['n']['ar'], t['n']['en']] for t in W}, open(os.path.join(B, '..', 'app', 'hwt.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 print({lv: len(v) for lv, v in out.items()})
