@@ -144,7 +144,7 @@ const DS = (() => { const w = {}; new Function('window', 'document', 'Audio', 'f
     await openTab(p, 'fun'); await p.waitForSelector('.tcard');
     await p.click('.tcard'); await p.waitForSelector('iframe.ytbox');
     ok(lg + ': video plays inside the platform (youtube-nocookie)', /youtube-nocookie\.com\/embed\/[\w-]{11}/.test(await p.$eval('iframe.ytbox', (e) => e.src)));
-    ok(lg + ': video has key words and questions', (await p.$$('table.tb tr')).length >= 3 && (await p.$$('.qz')).length >= 1);
+    ok(lg + ': video has key words and questions', (await p.$$('.fwl > div')).length >= 3 && (await p.$$('.qz')).length >= 1);
     { const before = await p.$eval('[data-svw]', (e) => e.textContent); await p.click('[data-svw]'); ok(lg + ': video word can be saved to my words', before !== (await p.$eval('[data-svw]', (e) => e.textContent))); }
     ok(lg + ': video page fits the screen', (await over()) <= 1);
     // playlists with a subtitle switch
