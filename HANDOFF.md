@@ -3,7 +3,15 @@
 Branch `claude/modest-newton-xiq6q4` (from `improve/platform-qa` @ 0876ce8d). Head: see `git log -1`. main: only dr.yml changed.
 The original Codex workspace was not available; all work was rebuilt from 0876ce8d.
 
-## State 2026-12-25 (read this first): plan complete, Arabic of the books and the Germany guide
+## State 2026-12-25 evening (read this first): every level walked as a student, day by day
+- **Live:** website Pages = b5e3f701 (rollback `421e7cfe` = 6497201d). Books Worker `3abb09af` = 015db782 (rollback `8d789735`, before the new bar; `76b9e9e2`), Pages `easydeutsch` `930ca69a` (rollback `156aeb5c`). 30 KV overlay keys, plan PDFs of exam-b1 and A2 replaced.
+- **Fixed:** vocabulary questions asked «Adjektiv» instead of the word (students stopped below 80 %); two options with the same meaning; a dictation of an open day was locked when its reading came a day later (20 plans); a passed step looked failed while saving; the «next» button of the books was covered or cut on phones; a free writing step counts with a text of one's own, not by opening the model; own students first in the correction queue.
+- **New:** grammar lessons = idea, table, steps, 9 examples with sound and translation, 9 exercises (3 sentences to build): `content/learn/steps_a.txt`, `steps_b.txt`. All 1,123 exercise instructions of the books have Arabic.
+- **Tests:** `daywalk.js` (student, `AT=vol/day`, `LOW=1`), `plan_locks.js` (every lesson opens on its day), `kids_all.js` (30 units). Run login-heavy suites with `DELETE FROM hits` before each one (local rate limit).
+- **Open:** 5 recordings to hear; coarse words in books 14/1, 15/4, 8/17, 9/20 and alcohol in picture lines 9/7, 24/9; no live session dates; course book steps for exam-b2.
+- **Not tested:** signed-in live account (Turnstile), real Meet call, real payment, iPhone Safari.
+
+## State 2026-12-25: plan complete, Arabic of the books and the Germany guide
 - **Live:** website Pages: head of this branch (rollback `4d2ae5fe` = a4e463cb, before that ae986d5f, `5c459bb2`). Books Worker = ae986d5f (rollback `76b9e9e2`), Pages `easydeutsch` `9226c7f5` (rollback `43c824a5`), 30 KV overlay keys.
 - **Plan:** every lesson, text, dialogue, task, playlist and job field of a level has its day (`fill` in `daily.py`); the exam package holds every lesson of its level too; new volume `c1-90-12` (Pro C1 with 12 session days). 30 volumes x 3 languages.
 - **Trainer book:** rebuilt completely (102 PDFs). The C1 books had still followed an older order of the grammar topics. After any change of a course: rebuild and upload `trainer_book.py`, not only the plan.
