@@ -11,3 +11,8 @@ ALTER TABLE messages ADD COLUMN audio_key TEXT;
 ALTER TABLE messages ADD COLUMN topic TEXT;
 ALTER TABLE messages ADD COLUMN solved TEXT;
 ALTER TABLE messages ADD COLUMN voice_gone INTEGER;
+-- the place of a question in the lesson or book, the message it answers (created by the site since 0020 on first use)
+ALTER TABLE messages ADD COLUMN re INTEGER;
+ALTER TABLE messages ADD COLUMN go TEXT;
+ALTER TABLE messages ADD COLUMN q TEXT;
+CREATE INDEX IF NOT EXISTS messages_voice ON messages(created) WHERE audio_key IS NOT NULL;
