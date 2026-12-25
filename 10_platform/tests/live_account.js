@@ -10,7 +10,7 @@ let pass = 0, fail = 0; const ok = (n, c, x = '') => { c ? pass++ : fail++; cons
 const LV = ['A1', 'A2', 'B1', 'B2'];
 (async () => {
   const b = await chromium.launch(), errs = [], bad = [];
-  for (const [tag, vp] of [['phone', { width: 390, height: 844 }], ['desktop', { width: 1366, height: 860 }]]) {
+  for (const [tag, vp] of [['phone', { width: 390, height: 844 }], ['desktop', { width: 1366, height: 860 }]].filter(([t]) => !process.env.ONLY || process.env.ONLY === t)) {
     const c = await b.newContext({ viewport: vp, locale: 'ar-EG' }), p = await c.newPage(); let cur = '';
     p.on('pageerror', (e) => e.message === 'gis is not defined' || errs.push(tag + ' ' + cur + ': ' + e.message));
     p.on('console', (m) => m.type() === 'error' && !/favicon|Failed to load resource|GSI_LOGGER/i.test(m.text()) && errs.push(tag + ' ' + cur + ': ' + m.text()));
