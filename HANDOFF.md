@@ -3,7 +3,14 @@
 Branch `claude/modest-newton-xiq6q4` (from `improve/platform-qa` @ 0876ce8d). Head: see `git log -1`. main: only dr.yml changed.
 The original Codex workspace was not available; all work was rebuilt from 0876ce8d.
 
-## State 2026-12-25 night (read this first): full system audit, days, books, trainer workspace, deletion, clean-up
+## State 2026-12-25 late (read this first): QA round, books in the preview, five devices
+- **Live:** website Pages `95872e75` = 971cb748 (rollback `ebb201b1`, `031c71e7`). Books Worker `b2ec1f4e` (rollback `1c57283d`), Pages `easydeutsch` `b4c5f49a` (rollback `23f768db`). main stands at 1e5d730e.
+- **Full log, matrix, defects, numbers, open points:** `docs/qa/QA_2026-12.md`, one line per test in `docs/qa/QA_2026-12_RESULTS.csv`.
+- **Preview of a student's books:** `ssoToken(…, view)` gives a token with `v: 1`; the books answer with a two-hour session (`viewSession`) that is never a device and whose saves are answered but not stored. Release the books before the site when this changes.
+- **Devices:** `devMax` in `05_digital/scale/src/worker.js`: 3, and 5 from 15 books (three levels).
+- **Tests:** `everybutton` and `booksso` need the main copy on 8788; a second copy has another licence store.
+
+## State 2026-12-25 night: full system audit, days, books, trainer workspace, deletion, clean-up
 - **Live:** website Pages `031c71e7` = 20e94e8d (rollback `ac72e6fa` = 93743f68). Books Worker `8de01471` (rollback `3abb09af`), Pages `easydeutsch` `8cd3ed9e` (rollback `930ca69a`). R2: 90 plan PDFs (`plans/`), 102 trainer PDFs and `web.json` (`staff/book/`). Indexes of migrations 0021 to 0023 are additive.
 - **Root causes:** the day counted the calendar, not the finished books; admin buttons lost their handlers when the list was drawn again; deletion only archived; a placement result was lost when sending failed, and stored twice when it was sent twice; the limit of 12 tests per address blocked a class.
 - **Days:** `reach` = day + 3 is open, later lessons are locked on the server too; `SEC_FROM` opens work sections with the level (beruf A2, interview and hire B1). A plan day holds the own chapter and/or course book pages with deep links; the PDF has the same ones. In `a1-90-12` 12 study days have no course book page and 19 no own chapter (the books are finite); every study day has one of them.

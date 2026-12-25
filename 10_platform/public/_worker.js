@@ -1608,8 +1608,20 @@ async function dayTables0(DB) {
   await DB.batch([DB.prepare("CREATE TABLE IF NOT EXISTS student_tasks (id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER NOT NULL, created TEXT NOT NULL, by_id INTEGER, by_name TEXT, title TEXT NOT NULL, note TEXT, go TEXT, due TEXT, done TEXT, answer TEXT, ok TEXT)"),
     DB.prepare("CREATE INDEX IF NOT EXISTS student_tasks_user ON student_tasks(user_id, id)"),
     DB.prepare("CREATE TABLE IF NOT EXISTS session_log (id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER NOT NULL, at TEXT NOT NULL, by_id INTEGER, by_name TEXT, vol TEXT, n INTEGER, slot_id INTEGER, note TEXT)"),
-    DB.prepare("CREATE INDEX IF NOT EXISTS session_log_user ON session_log(user_id, id)")]);
+    DB.prepare("CREATE INDEX IF NOT EXISTS session_log_user ON session_log(user_id, id)"),
+    // what the team allowed one student: a step counted as done (q = its key), or days opened ahead of time (q = 'reach', n = the last one)
+    DB.prepare("CREATE TABLE IF NOT EXISTS step_ok (user_id INTEGER NOT NULL, v TEXT NOT NULL, q TEXT NOT NULL, n INTEGER, by_id INTEGER, by_name TEXT, at TEXT NOT NULL, PRIMARY KEY (user_id, v, q))")]);
   dayReady = true; }
+/** the exercises that make a chapter of our own books complete, with the number shown in the book: { "1": { "3": "w1:1 w2:2 e1:3" } } @type {any} */
+let BOOKEX = null;
+/** @param {Env} env */
+async function bookEx(env) { if (BOOKEX) return BOOKEX; const r = await env.ASSETS.fetch(new Request("https://assets.local/app/bookex.json")).catch(() => null), j = r && r.ok ? await r.json().catch(() => null) : null; if (j) BOOKEX = j; return j || {}; }
+/** a chapter of our own books: how many of its exercises are answered, and the numbers of the missing ones @param {any} X @param {any} band @param {any} kap */
+function chapState(X, band, kap) {
+  const B = X.book[band], L = String(((X.bx || {})[band] || {})[kap] || "").split(" ").filter(Boolean).map((x) => x.split(":")); if (!B) return { ok: false, n: 0, of: L.length, miss: /** @type {number[]} */ ([]) };
+  const miss = L.filter(([id]) => !(B.ex[`${kap}:${id}`] && B.ex[`${kap}:${id}`].max)).map(([, n]) => +n);
+  return { ok: !!B.done[kap] || (L.length > 0 && !miss.length), n: L.length - miss.length, of: L.length, miss };
+}
 const licKey = (/** @type {any} */ k) => String(k || "").toUpperCase().replace(/[^A-Z0-9]/g, "").replace(/(.{4})(?=.)/g, "$1-");
 const volLen = (/** @type {string} */ v) => +((/^[abc]\d-(\d+)/.exec(v) || [])[1] || (/^kids/.test(v) ? 180 : /^exam/.test(v) ? 60 : 30));
 const volLv = (/** @type {string} */ v) => (/[abc]\d/.exec(v) || [""])[0].toUpperCase();
@@ -1626,21 +1638,23 @@ async function dayData(env, us) {
   const DB = env.DB, ids = us.map((u) => int(u.id)), IN = `(${ids.join(",") || 0})`; await learnTable(DB); await courseTables(env); await hwTables(env); await dayTables(DB);
   const lic = new Map(us.filter((u) => u.lic_key).map((u) => [licKey(u.lic_key), int(u.id)])), LQ = [...lic.keys()].map((k) => `'${k}'`).join(",");
   const q = (/** @type {string} */ sql) => DB.prepare(sql).all().then((r) => /** @type {any[]} */ (r.results || [])).catch(() => /** @type {any[]} */ ([]));
-  const [lp, cp, ov, sb, bp, tk, ex, ss] = await Promise.all([
+  const [lp, cp, ov, sb, bp, tk, ex, ss, gv, bx] = await Promise.all([
     q(`SELECT user_id, data FROM learn_progress WHERE user_id IN ${IN}`), q(`SELECT user_id, level, k, item FROM course_progress WHERE passed IS NOT NULL AND user_id IN ${IN}`), q(`SELECT user_id, level, upto FROM course_override WHERE user_id IN ${IN}`),
     q(`SELECT s.user_id, s.id, s.status, s.grade, s.ai, s.created, a.id asg, a.ref, a.level, a.title, a.required, a.src FROM submissions s JOIN assignments a ON a.id = s.assignment_id WHERE s.id IN (SELECT MAX(id) FROM submissions WHERE user_id IN ${IN} GROUP BY user_id, assignment_id) AND s.created > ${SINCE("s.user_id", "a.level")}`),
     LQ ? q(`SELECT lic_key, band, json_extract(data, '$.done') done, json_extract(data, '$.kb.d') kd, json_extract(data, '$.kb.q') kq, json_extract(data, '$.kb.a') ka, json_extract(data, '$.ex') ex, json_extract(data, '$.kb.at.p') at, updated FROM book_progress WHERE band > 0 AND lic_key IN (${LQ})`) : [],
     q(`SELECT * FROM student_tasks WHERE user_id IN ${IN} ORDER BY id`), q(`SELECT DISTINCT user_id, level FROM exams x WHERE passed = 1 AND user_id IN ${IN} AND created > ${SINCE("x.user_id", "x.level")}`),
     // live sessions that took place since the start of the subscription, booked ones and those the trainer closed without a booking
-    q(`SELECT e.user_id, (SELECT COUNT(*) FROM bookings b JOIN slots s ON s.id = b.slot_id WHERE b.user_id = e.user_id AND b.status = 'booked' AND s.kind = 'session' AND COALESCE(s.level, '') <> 'HIRE' AND s.starts_at >= e.start AND s.starts_at < '${now()}') + (SELECT COUNT(*) FROM session_log l WHERE l.user_id = e.user_id AND l.slot_id IS NULL AND l.at >= e.start) n FROM enrollments e WHERE e.status = 'active' AND e.user_id IN ${IN}`)]);
+    q(`SELECT e.user_id, (SELECT COUNT(*) FROM bookings b JOIN slots s ON s.id = b.slot_id WHERE b.user_id = e.user_id AND b.status = 'booked' AND s.kind = 'session' AND COALESCE(s.level, '') <> 'HIRE' AND s.starts_at >= e.start AND s.starts_at < '${now()}') + (SELECT COUNT(*) FROM session_log l WHERE l.user_id = e.user_id AND l.slot_id IS NULL AND l.at >= e.start) n FROM enrollments e WHERE e.status = 'active' AND e.user_id IN ${IN}`),
+    q(`SELECT user_id, v, q, n, by_name, at FROM step_ok WHERE user_id IN ${IN}`), bookEx(env)]);
   const J = (/** @type {any} */ x) => { try { return JSON.parse(x) || {}; } catch { return {}; } }, M = new Map(), F = await courseFiles(env), maps = /** @type {Record<string, any>} */ ({});
-  for (const u of us) M.set(int(u.id), { learn: {}, cp: new Set(), up: {}, hw: new Map(), subs: [], book: {}, tasks: [], pkg: u.package || "", soft: new Set(), wk: new Map() });
+  for (const u of us) M.set(int(u.id), { learn: {}, cp: new Set(), up: {}, hw: new Map(), subs: [], book: {}, tasks: [], pkg: u.package || "", soft: new Set(), wk: new Map(), giv: new Map(), open: {}, bx });
   for (const r of lp) M.get(r.user_id).learn = J(r.data);
   for (const r of cp) M.get(r.user_id).cp.add(`${r.level}/${r.k}/${r.item}`);
   for (const r of ov) M.get(r.user_id).up[r.level] = r.upto;
   for (const r of sb) { const x = M.get(r.user_id), ref = J(r.ref); x.subs.push(r); if (Array.isArray(ref) && ref.length > 2) x.hw.set(`${ref[1]}/${ref[0]}/${ref[2]}`, r); }
   for (const r of bp) M.get(lic.get(r.lic_key)).book[r.band] = { done: J(r.done), kd: J(r.kd), kq: J(r.kq), ka: J(r.ka), ex: J(r.ex), at: r.at || null, t: r.updated };
   for (const r of tk) M.get(r.user_id).tasks.push(r);
+  for (const r of gv) { const x = M.get(r.user_id); if (r.q === "reach") x.open[r.v] = int(r.n); else x.giv.set(`${r.v}/${r.q}`, r); }
   for (const r of ss) M.get(r.user_id).sess = int(r.n);
   for (const r of ex) M.get(r.user_id).cp.add(`${r.level}/exam/${r.level}`);
   // what is optional in the course of this package never holds a day back; the week of a lesson is needed for «opened by the school»
@@ -1676,28 +1690,31 @@ function dayCalc(v, D, X, n0 = 0) {
         for (const [k, h] of X.hw) { const m = /^(\d+)\/book\/(\d+)-(\d+)$/.exec(k); if (m && +m[1] === b && +m[2] <= a && +m[3] >= z && h.status !== "redo") return true; }   // handed in to the trainer
         if (!B) return false; let c = 0; for (const k of Object.keys(B.kd)) { const m = B.kd[k] && /:(\d+):page$/.exec(k); if (m && +m[1] >= a && +m[1] <= z) c++; }
         return c >= z - a + 1 && (!t.kb[3] || +(B.kq || {})[`${a}-${z}`] >= 80); }
-      const m = bandCh(t), h = m ? X.hw.get(`${m[1]}/book/k${m[2]}`) : null; if (h) return h.status !== "redo"; if (m) return !!(X.book[m[1]] && X.book[m[1]].done[m[2]]);
+      const m = bandCh(t), h = m ? X.hw.get(`${m[1]}/book/k${m[2]}`) : null; if (h) return h.status !== "redo"; if (m) return chapState(X, m[1], m[2]).ok;
       const c = (X.learn.book || {})[t.go[1]]; return !!(c && (c.done || (t.bp && t.bp.every((/** @type {string} */ p) => c.st && c.st[p] > 0)))); }
     if (sess(t) && course) return !!(d.live && X.sess && X.sess >= (X.sb || 0) + d.live.n);
     return false; };
   const les = (/** @type {any} */ t) => !!t.p && !t.o && t.k !== "exam" && !again.has(t) && !soft.has(t.p.join("/"));
   const A = D.d.map((/** @type {any} */ d) => d.tasks.map((/** @type {any} */ t) => !again.has(t) && did(t, d)));
   const hand = (/** @type {any} */ d, /** @type {number} */ i) => plan[`${v}/${stepKey(d, i)}`] != null ? !!plan[`${v}/${stepKey(d, i)}`] : !course && !!(plan[`${v}/${d.n}`] || plan[`${v}/${d.n}_${i}`]);
-  const ok = D.d.map((/** @type {any} */ d, /** @type {number} */ j) => d.tasks.map((/** @type {any} */ t, /** @type {number} */ i) => A[j][i] || ((man(t) || X.pv) && hand(d, i))));
+  const ok = D.d.map((/** @type {any} */ d, /** @type {number} */ j) => d.tasks.map((/** @type {any} */ t, /** @type {number} */ i) => A[j][i] || X.giv.has(`${v}/${stepKey(d, i)}`) || ((man(t) || X.pv) && hand(d, i))));
   const own1 = (/** @type {any} */ t) => !!t.p && !t.o && !again.has(t);   // a lesson of the plan, required or not, the exam too
   // far = the last day with a lesson or a book step of the student's own; before it a card game or a session nobody ticked holds nobody back
   let far = 0; D.d.forEach((/** @type {any} */ d, /** @type {number} */ j) => { if (d.tasks.some((/** @type {any} */ t, /** @type {number} */ i) => (own1(t) || (book(t) && !t.o)) && ok[j][i])) far = d.n; });
   const old = course ? Object.keys(plan).reduce((/** @type {number} */ m, k) => (k.startsWith(v + "/") && plan[k] && /^\d+(_\d+)?$/.test(k.slice(v.length + 1)) ? Math.max(m, parseInt(k.slice(v.length + 1), 10) || 0) : m), 0) : 0;   // days ticked in the earlier form of the plan
   const done = D.d.map((/** @type {any} */ d, /** @type {number} */ j) => d.tasks.every((/** @type {any} */ t, /** @type {number} */ i) => t.o || ok[j][i] || (course && !les(t) && !book(t) && t.k !== "exam" && t.k !== "mock" && (d.n < far || d.n <= old))) || (!course && !!plan[`${v}/${d.n}`]));
-  const lastD = course ? 0 : done.lastIndexOf(true) + 1, at = D.d.find((/** @type {any} */ d, /** @type {number} */ i) => !done[i] && (d.n > lastD || d.tasks.some(les))), pos = at ? at.n : 0, n = Math.min(N, Math.max(0, n0)) || pos || N, ahead = Math.max(pos || N, far), own = D.d.find((/** @type {any} */ d) => d.n > ahead && d.tasks.some(own1)), reach = !course ? Math.min(N, ahead + 1) : own ? own.n : N, thru = course && D.d.every((/** @type {any} */ d, /** @type {number} */ j) => !d.tasks.some(own1) || d.n < far || d.tasks.some((/** @type {any} */ t, /** @type {number} */ i) => own1(t) && ok[j][i])) && D.d.every((/** @type {any} */ d, /** @type {number} */ j) => d.tasks.every((/** @type {any} */ t, /** @type {number} */ i) => t.k !== "exam" || t.o || ok[j][i])), d = D.d[n - 1], sofar = [0, 0];
+  // Where the student is: never pulled back to an earlier day whose lessons are all done. What is left there (book pages, mostly) stays «not done» and listed in
+  // `open`; it is no delay. (24 Dec: the course books joined the plan and put a student who was at day 5 back to day 1, «3 days behind».)
+  const past = (/** @type {any} */ d, /** @type {number} */ j) => course && d.n < far && d.tasks.every((/** @type {any} */ t, /** @type {number} */ i) => !les(t) || ok[j][i]);
+  const lastD = course ? 0 : done.lastIndexOf(true) + 1, at = D.d.find((/** @type {any} */ d, /** @type {number} */ i) => !done[i] && (d.n > lastD || d.tasks.some(les)) && !past(d, i)), pos = at ? at.n : 0, n = Math.min(N, Math.max(0, n0)) || pos || N, ahead = Math.max(pos || N, far), own = D.d.find((/** @type {any} */ d) => d.n > ahead && d.tasks.some(own1)), reach = Math.max(!course ? Math.min(N, ahead + 1) : own ? own.n : N, Math.min(N, int(X.open[v]))), thru = course && D.d.every((/** @type {any} */ d, /** @type {number} */ j) => !d.tasks.some(own1) || d.n < far || d.tasks.some((/** @type {any} */ t, /** @type {number} */ i) => own1(t) && ok[j][i])) && D.d.every((/** @type {any} */ d, /** @type {number} */ j) => d.tasks.every((/** @type {any} */ t, /** @type {number} */ i) => t.k !== "exam" || t.o || ok[j][i])), d = D.d[n - 1], sofar = [0, 0];
   const school = (/** @type {any} */ t, /** @type {any} */ x) => { if (!t.p) return book(t) && !!up && x.w <= up; const k = t.p.join("/"); return !!X.up[t.p[0]] && wk.has(k) && wk.get(k) <= X.up[t.p[0]] && !X.cp.has(k) && !X.hw.has(k) && (X.learn[t.p[1]] || {})[t.p[2]] == null; };   // weeks the school counted as complete are not the student's own work
   // steps so far: only what the platform can see (a card game nobody ticked is not «missing»)
   D.d.forEach((/** @type {any} */ x, /** @type {number} */ j) => { if (pos && x.n > ahead) return; x.tasks.forEach((/** @type {any} */ t, /** @type {number} */ i) => { if (t.o || school(t, x) || (!ok[j][i] && !(les(t) || book(t)))) return; sofar[1]++; if (ok[j][i]) sofar[0]++; }); });
   const part = (/** @type {any} */ t) => { const m = bandCh(t), B = t.kb ? X.book[t.kb[0]] : m ? X.book[m[1]] : null; if (t.kb) { const c = B ? new Set(Object.keys(B.kd).flatMap((k) => { const y = B.kd[k] && /:(\d+):page$/.exec(k); return y && +y[1] >= t.kb[1] && +y[1] <= t.kb[2] ? [y[1]] : []; })).size : 0; return { pg: [c, t.kb[2] - t.kb[1] + 1], ...(t.kb[3] ? { q: B && B.kq && B.kq[`${t.kb[1]}-${t.kb[2]}`] != null ? +B.kq[`${t.kb[1]}-${t.kb[2]}`] : null } : {}), ...(B && B.at ? { at: B.at } : {}) }; }
-    if (!B) return null; const E = Object.entries(B.ex || {}).filter(([k, e]) => m && k.startsWith(m[2] + ":") && e && e.max).map(([, e]) => e), mx = E.reduce((a, e) => a + e.max, 0); return E.length ? { n: E.length, pc: Math.round(E.reduce((a, e) => a + (e.got || 0), 0) / mx * 100) } : null; };   // what is begun, not finished
+    if (!B) return null; const E = Object.entries(B.ex || {}).filter(([k, e]) => m && k.startsWith(m[2] + ":") && e && e.max).map(([, e]) => e), mx = E.reduce((a, e) => a + e.max, 0); const cs = m ? chapState(X, m[1], m[2]) : null; return E.length ? { n: cs && cs.of ? cs.n : E.length, ...(cs && cs.of ? { of: cs.of, miss: cs.miss.slice(0, 12) } : {}), pc: Math.round(E.reduce((a, e) => a + (e.got || 0), 0) / mx * 100) } : null; };   // what is begun, not finished
   // everything that was left out on the way, with its day: nothing is hidden, nothing is locked
-  const open = course ? D.d.flatMap((/** @type {any} */ x, /** @type {number} */ j) => (x.n === n && !thru) || x.n > ahead || (x.n === ahead && x.n > far) ? [] : x.tasks.flatMap((/** @type {any} */ t, /** @type {number} */ i) => t.o || ok[j][i] || again.has(t) || !(les(t) || book(t) || sess(t)) ? [] : [{ n: x.n, k: t.k, t: t.t, go: t.go, u: t.u }])) : null;
-  return { v, sofar, thru, ...(open && (open.length || d.kind === "final" || !pos) ? { open: open.slice(0, 60), openN: open.length } : {}), lv: volLv(v), n, N, pos, far, reach, done: done.filter(Boolean).length, fin: done[n - 1], map: D.d.map((/** @type {any} */ x, /** @type {number} */ i) => ({ n: x.n, w: x.w, k: x.live ? "live" : x.kind, d: done[i] ? 1 : 0, ...(!done[i] && x.n <= far && A[i].some(Boolean) ? { h: 1 } : {}) })), day: { ...d, tasks: d.tasks.map((/** @type {any} */ t, /** @type {number} */ i) => ({ ...t, ...(again.has(t) ? { p: undefined } : {}), i, q: stepKey(d, i), ...(!t.o && book(t) ? { pr: part(t) } : {}), ok: ok[n - 1][i], auto: A[n - 1][i], man: man(t), must: les(t) || (book(t) && !t.o) })) } };
+  const open = course ? D.d.flatMap((/** @type {any} */ x, /** @type {number} */ j) => (x.n === n && !thru) || x.n > ahead || (x.n === ahead && x.n > far) ? [] : x.tasks.flatMap((/** @type {any} */ t, /** @type {number} */ i) => t.o || ok[j][i] || again.has(t) || !(les(t) || book(t) || sess(t)) ? [] : [{ n: x.n, k: t.k, t: t.t, go: t.go, u: t.u, ...(book(t) ? { pr: part(t), i, q: stepKey(x, i), ...(t.kb ? { kb: t.kb } : {}) } : {}) }])) : null;
+  return { v, sofar, thru, ...(open && (open.length || d.kind === "final" || !pos) ? { open: open.slice(0, 60), openN: open.length } : {}), lv: volLv(v), n, N, pos, far, reach, done: done.filter(Boolean).length, fin: done[n - 1], map: D.d.map((/** @type {any} */ x, /** @type {number} */ i) => ({ n: x.n, w: x.w, k: x.live ? "live" : x.kind, d: done[i] ? 1 : 0, ...(!done[i] && x.n <= far && A[i].some(Boolean) ? { h: 1 } : {}) })), day: { ...d, tasks: d.tasks.map((/** @type {any} */ t, /** @type {number} */ i) => ({ ...t, ...(again.has(t) ? { p: undefined } : {}), i, q: stepKey(d, i), ...(!t.o && book(t) ? { pr: part(t) } : {}), ok: ok[n - 1][i], auto: A[n - 1][i], ...(X.giv.has(`${v}/${stepKey(d, i)}`) ? { giv: X.giv.get(`${v}/${stepKey(d, i)}`).by_name || "1" } : {}), man: man(t), must: les(t) || (book(t) && !t.o) })) } };
 }
 // what a student has finished since the start, counted once for every page of the team (work page, student page, follow-up, report):
 // steps of the plan so far (days before today, and what is ticked today), lessons, homework, exercises in the books
@@ -1723,6 +1740,28 @@ async function dayOf(env, en, X, l, want = {}) {
   const before = vols.slice(0, vols.indexOf(R.v)).reduce((a, x) => a + volLen(x), 0), total = vols.reduce((a, x) => a + volLen(x), 0), cal = Math.floor((Date.now() - Date.parse(en.start)) / 864e5) + 1;
   const D = await planFile(env, R.v, l), nx = R.pos && R.n < R.N ? D.d[R.n] : null;
   return { ...R, vols: vols.map((v) => ({ v, lv: volLv(v), n: volLen(v) })), all: before + (R.pos || R.N), lead: before + Math.max(R.pos || R.N, R.far), total, due: Math.max(1, Math.min(total, cal)), next: nx ? { n: nx.n, title: nx.title, goal: nx.goal, min: nx.min, k: nx.tasks.filter((/** @type {any} */ t) => !t.o).map((/** @type {any} */ t) => t.k) } : null };
+}
+/** the plan of one student so far, for the trainer: every step with its result, its tries and the wrong answers
+ * @param {Env} env @param {any} u @param {any} en @param {string} v0 */
+async function progressOf(env, u, en, v0) {
+  const DB = env.DB, J = (/** @type {any} */ x) => { try { return JSON.parse(x) || {}; } catch { return {}; } }, X = (await dayData(env, [{ id: u.id, lic_key: u.lic_key, package: en.package }])).get(u.id), R = await dayOf(env, en, X, "ar", { v: v0 }); if (!R) return { days: [] };
+  await workTable(DB); const lk = licKey(u.lic_key), D = await planFile(env, R.v, "ar"), q = (/** @type {string} */ sql, /** @type {any[]} */ ...a) => DB.prepare(sql).bind(...a).all().then((r) => /** @type {any[]} */ (r.results || [])).catch(() => /** @type {any[]} */ ([]));
+  const [tr, wk, sb, er] = await Promise.all([q("SELECT level, k, item, score, created FROM course_tries WHERE user_id = ?1 ORDER BY id LIMIT 3000", u.id), q("SELECT at, k, item, score, data FROM student_work WHERE user_id = ?1 ORDER BY id DESC LIMIT 400", u.id),
+    q("SELECT s.assignment_id asg, COUNT(*) n, MAX(s.id) id FROM submissions s WHERE s.user_id = ?1 GROUP BY s.assignment_id", u.id), lk ? q("SELECT band, json_extract(data, '$.er') er, json_extract(data, '$.notes') nt FROM book_progress WHERE lic_key = ?1 AND band > 0", lk) : []]);
+  const T = /** @type {Record<string, any>} */ ({}); for (const t of tr) { const k = `${t.level}/${t.k}/${t.item}`, x = T[k] || (T[k] = { n: 0, first: t.score, best: 0, at: "" }); x.n++; x.best = Math.max(x.best, int(t.score)); x.at = t.created; }
+  // the wrong answers of the platform exercises, the newest try first, each question once; fixed = the same question was right in a later try
+  const W = /** @type {Record<string, any>} */ ({}); for (const w of wk) { const x = W[`${w.k}/${w.item}`] || (W[`${w.k}/${w.item}`] = { n: 0, at: w.at, seen: new Set(), good: new Set(), er: [] }); x.n++; for (const y of J(w.data).q || []) { if (!Array.isArray(y)) continue; const h = String(y[0]); if (y[2]) x.good.add(h); else if (!x.seen.has(h)) { x.seen.add(h); x.er.push([h, String(y[1] == null ? "" : y[1]), String(y[3] == null ? "" : y[3]), x.good.has(h) ? 1 : 0]); } } }
+  const S = new Map(sb.map((x) => [x.asg, x.n])), ER = /** @type {Record<string, any>} */ ({}), NT = /** @type {Record<string, any>} */ ({}); for (const b of er) { ER[b.band] = J(b.er); NT[b.band] = J(b.nt); }
+  const upto = Math.max(R.pos || R.N, R.far, Math.min(R.N, R.due));
+  const days = []; for (const d of D.d.slice(0, upto)) { const c = dayCalc(R.v, D, X, d.n); days.push({ n: d.n, title: d.title, fin: !!c.fin, tasks: c.day.tasks.map((/** @type {any} */ t) => {
+    const o = /** @type {any} */ ({ q: t.q, k: t.k, s: t.s, t: t.t, x: t.x, go: t.go, u: t.u, ok: !!t.ok, o: !!t.o, man: !!t.man, must: !!t.must, giv: t.giv || "" });
+    const raw = d.tasks[t.i]; if (raw.p) { const key = raw.p.join("/"), a = T[key], w = W[`${raw.p[1]}/${raw.p[2]}`], h = X.hw.get(key), l = (X.learn[raw.p[1]] || {})[raw.p[2]];
+      o.tries = h ? int(S.get(h.asg)) || 1 : Math.max(a ? a.n : 0, w ? w.n : 0) || (l != null ? 1 : 0); o.best = h ? h.grade : a ? a.best : typeof l === "number" && l > 1 ? l : null; if (a && a.n > 1) o.first = a.first; o.at = h ? h.created : a ? a.at : w ? w.at : null; if (h) { o.hw = h.id; o.st = h.status; } if (w && w.er.length) o.er = w.er.slice(0, 30); else if (!w && !h && o.tries) o.noer = 1; }
+    const m = bandCh(raw); if (m) { const cs = chapState(X, m[1], m[2]), B = X.book[m[1]]; o.of = cs.of; o.n = cs.n; o.miss = cs.ok ? [] : cs.miss; o.exs = []; const lab = Object.fromEntries(String(((X.bx || {})[m[1]] || {})[m[2]] || "").split(" ").filter(Boolean).map((x) => x.split(":")));
+      let g = 0, mx = 0, at = 0; for (const [k, e] of Object.entries((B && B.ex) || {})) { if (!k.startsWith(m[2] + ":") || !e || !e.max) continue; const id = k.slice(m[2].length + 1), z = (ER[m[1]] || {})[k]; g += e.got || 0; mx += e.max; at = Math.max(at, +e.at || 0); o.exs.push({ id, no: lab[id] ? +lab[id] : 0, got: e.got, max: e.max, n: e.n || 1, first: e.f != null && e.f !== e.got ? e.f : null, at: e.at || null, er: z && z.w ? z.w.slice(0, 12).map((/** @type {any[]} */ y) => [str(y[0], 200), str(y[1], 200), str(y[2], 200), z.ok ? 1 : 0]) : [] }); }
+      o.exs.sort((/** @type {any} */ a, /** @type {any} */ b) => (a.no || 99) - (b.no || 99) || (a.id < b.id ? -1 : 1)); if (mx) o.best = Math.round(g / mx * 100); if (at) o.at = new Date(at).toISOString(); o.txt = Object.entries(NT[m[1]] || {}).filter(([k, y]) => k.startsWith(m[2] + ":") && String(y || "").trim()).map(([, y]) => str(y, 800)).slice(0, 8); }
+    if (t.pr && t.pr.pg) o.pg = t.pr.pg; if (t.pr && "q" in t.pr) o.qz = t.pr.q; return o; }) }); }
+  return { v: R.v, lv: R.lv, N: R.N, pos: R.pos, far: R.far, reach: R.reach, open: int(X.open[R.v]), due: R.due, all: R.all, vols: R.vols, days };
 }
 // live sessions used in this subscription: booked places, plus sessions the trainer closed without a booking (Meet, phone, …)
 const sessUsed = async (/** @type {any} */ DB, /** @type {number} */ uid, /** @type {string} */ start) => { await dayTables(DB); return int(/** @type {any} */ (await DB.prepare("SELECT (SELECT COUNT(*) FROM bookings b JOIN slots s ON s.id = b.slot_id WHERE b.user_id = ?1 AND s.kind = 'session' AND b.status = 'booked' AND s.starts_at >= ?2) + (SELECT COUNT(*) FROM session_log WHERE user_id = ?1 AND slot_id IS NULL AND at >= ?2) n").bind(uid, start).first()).n); };
@@ -1757,6 +1796,8 @@ async function bookDay(env, u, en, E, l, band, base) {
   const free = [...X.tasks.map((/** @type {any} */ t) => t.go), ...((go && go.results) || []).map((/** @type {any} */ x) => x.go), ...X.subs.filter((/** @type {any} */ s) => s.src === "book").map((/** @type {any} */ s) => bookTo(s.ref))].filter((x) => x && band && String(x).startsWith(`/band${band}/`));
   const hand = X.subs.filter((/** @type {any} */ s) => s.src === "book").map((/** @type {any} */ s) => { let r = []; try { r = JSON.parse(s.ref); } catch {} return { b: int(r[1]), r: r[2], id: s.id, st: s.status, g: s.grade, at: s.created }; }).filter((/** @type {any} */ h) => h.b === band);
   return { ok: true, day: { v: R.v, lv, n: R.n, N: R.N, pos: R.pos, reach: R.reach, title: R.day.title, fin: !!R.fin, steps: R.day.tasks.map((/** @type {any} */ t) => ({ i: t.i, k: t.k, t: t.t, s: t.s, ok: !!t.ok, o: !!t.o, p: !!t.p, man: !!t.man, ...(t.kb ? { kb: t.kb } : {}), ...(t.pr ? { pr: t.pr } : {}), u: t.u ? t.u.replace(/^https?:\/\/[^/]+/, "") : t.go ? `${base}/app/#${t.go.map(encodeURIComponent).join("/")}` : "" })) },
+    // steps of earlier days that are still open in this book: the book treats them like a step (what is missing, hand in, next)
+    left: band ? (R.open || []).filter((/** @type {any} */ t) => t.u && t.u.includes(`/band${band}/`)).map((/** @type {any} */ t) => ({ i: -1, d: t.n, k: t.k, t: t.t, s: t.s || "", ok: false, o: false, p: false, man: false, ...(t.kb ? { kb: t.kb } : {}), ...(t.pr ? { pr: t.pr } : {}), u: t.u.replace(/^https?:\/\/[^/]+/, "") })) : [],
     gate: !!gate, later: gate && B && LEVELS.indexOf(B.level) > LEVELS.indexOf(lv) ? B.level : "", ch: m ? m.ch : null, pg: m ? m.pg : null, free, hand, un: un ? int(un.n) : 0,
     tr: !!(u.trainer_id || en.sessions_total > 0), books: gate && !band ? Object.fromEntries(Object.entries(M).map(([b, x]) => [b, [x.a, x.z]])) : undefined };
 }
@@ -4685,6 +4726,23 @@ async function staffApi(req, env, p, staff) {
     const wk = R ? R.day.w : 0, todo = R && CWEEKS[R.lv] && en ? (await assignmentsFor(env, R.lv)).filter((/** @type {any} */ a) => a.required && a.src !== "hire" && !by.has(a.id)).map((/** @type {any} */ a) => ({ asg: a.id, title: a.title, task: a.task, week: a.week, skill: a.skill, now: a.week <= wk })) : [];
     return json({ ok: true, user: { id: uid, name: u.name, phone: u.phone, last_seen: u.last_seen, note: u.note, trainer: u.trainer, trainer_id: u.trainer_id, lang: u.lang }, pkg: en ? en.package : null, level: en ? en.current_level : null, start: en ? en.start : null, end: en ? en.end : null, day: R, sum: doneSum(X, R), tasks: X.tasks.slice(-60).map(taskRow), hw: [...by.values()], todo, unread: um[0].n,
       sessions: { used: en ? await sessUsed(DB, uid, en.start) : 0, total: en ? en.sessions_total : 0, log: sl, booked: bk, n: 1 + (R ? sl.filter((/** @type {any} */ x) => x.vol === R.v) : sl).reduce((/** @type {number} */ m, /** @type {any} */ x) => Math.max(m, int(x.n)), 0) } }, 200, { "Cache-Control": "no-store" });
+  }
+  // everything one student did, day by day of the plan: result, number of tries, and the answers that were wrong with the right one next to them
+  if (p === "/api/admin/progress" && Mth === "GET") {
+    const q = new URL(req.url).searchParams, uid = int(q.get("id")); if (!(await canSee(uid))) return json({ ok: false, error: "هذا الطالب ليس من طلابك" }, 403);
+    const u = /** @type {any} */ (await DB.prepare("SELECT id, lic_key FROM users WHERE id = ?1").bind(uid).first()), en = /** @type {any} */ (await enrollment(env, uid)); if (!u || !en) return json({ ok: true, days: [] });
+    return json({ ok: true, ...(await progressOf(env, u, en, String(q.get("v") || ""))) }, 200, { "Cache-Control": "no-store" });
+  }
+  // the team allows a student something: count a step as done (off = take it back), or open the plan up to a day (n = 0: normal order again)
+  if (p === "/api/admin/step" && Mth === "POST") {
+    await dayTables(DB); const b = await body(req, 1000), uid = int(b.user), v = str(b.v, 20), k = str(b.q, 40); if (!(await canSee(uid))) return json({ ok: false, error: "هذا الطالب ليس من طلابك" }, 403);
+    const en = /** @type {any} */ (await enrollment(env, uid)); if (!en || !dailyVols(en).includes(v)) return json({ ok: false, error: "الخطة دي مش في باقة الطالب" }, 400);
+    const D = await planFile(env, v, "ar"), day = b.reach != null ? int(b.reach) : 0; if (!D || (b.reach != null ? day < 0 || day > D.d.length : !D.d.some((/** @type {any} */ d) => d.tasks.some((/** @type {any} */ t, /** @type {number} */ i) => stepKey(d, i) === k)))) return json({ ok: false, error: "الخطوة دي مش موجودة في خطته" }, 400);
+    const by = isAdmin ? "الإدارة" : (/** @type {any} */ (await DB.prepare("SELECT name FROM users WHERE id = ?1").bind(staff.uid).first()) || {}).name || "", key = b.reach != null ? "reach" : k;
+    if (b.off || (b.reach != null && !day)) await DB.prepare("DELETE FROM step_ok WHERE user_id = ?1 AND v = ?2 AND q = ?3").bind(uid, v, key).run();
+    else await DB.prepare("INSERT INTO step_ok (user_id, v, q, n, by_id, by_name, at) VALUES (?1,?2,?3,?4,?5,?6,?7) ON CONFLICT(user_id, v, q) DO UPDATE SET n = excluded.n, by_id = excluded.by_id, by_name = excluded.by_name, at = excluded.at").bind(uid, v, key, day || null, int(staff.uid), by, now()).run();
+    await audit(env, staff, b.reach != null ? "student.reach" : "student.step", uid, { v, q: key, n: day || undefined, off: b.off ? 1 : undefined }).catch(() => {});
+    return json({ ok: true });
   }
   // a task for one student: it stands in their day and in their homework until they tick it; ok = the trainer has seen it
   if (p === "/api/admin/task" && Mth === "POST") {

@@ -86,7 +86,7 @@ clearRl();
       await c.close();
       const s2 = await ctx({ width: 1280, height: 800 }, 'de'); await s2.p.goto(BK + '/'); await s2.p.fill('#k', KEY1); await s2.p.click('#f button');
       await s2.p.waitForFunction(() => /err/.test(document.getElementById('m').className), null, { timeout: 8000 }).catch(() => {});
-      ok('device limit: second device refused with a clear German message', /bereits auf 1 Geräten aktiv/.test(await s2.p.textContent('#m')) && s2.p.url() === BK + '/');
+      ok('device limit: second device refused with a clear German message', /schon auf 1 Geräten geöffnet/.test(await s2.p.textContent('#m')) && s2.p.url() === BK + '/');
       await s2.c.close(); }
 
     // 4. network failure on activation: message, no crash

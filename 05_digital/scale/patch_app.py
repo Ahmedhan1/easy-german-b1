@@ -191,7 +191,37 @@ def patch(js: str) -> str:
     # a card taken off is kept as 0, so that the other devices and the server take it off too (they join entry by entry)
     for a, b in CARDS_OFF: js = js.replace(a, b)
     js = patch_marks(js)
+    js = patch_tries(js)
     return js.replace("setInterval(chk, 5 * 60e3); chk();", "setInterval(chk, 30 * 60e3);")
+
+
+# The trainer sees which answers were wrong and how often an exercise was tried; the student sees which exercises of the chapter are still open.
+# S.ex[id] = {got, max, at, n: tries, f: points of the first try}; S.er[id] = {w: [[question, given, right]], at, ok: 1 = right in the last try}
+TRIES = [
+    ('MAPS = ["ex", "cards",', 'MAPS = ["ex", "er", "cards",'),
+    ('        let got = 0, max = 0;\n        $$(".item", sec)', '        let got = 0, max = 0; const WR = [];\n        $$(".item", sec)'),
+    ('max++; if (ok) got++;', 'max++; if (ok) got++; else WR.push(wrongOf(ex, i, item));'),
+    ('S.ex[id] = { got, max, at: Date.now() }; save();', """const was = S.ex[id], er = S.er = S.er || {}; S.ex[id] = { got, max, at: Date.now(), n: (was ? was.n || 1 : 0) + 1, f: was ? (was.f == null ? was.got : was.f) : got };
+        if (WR.length) er[id] = { w: WR.slice(0, 8), at: Date.now() }; else if (er[id]) er[id] = { w: er[id].w, at: Date.now(), ok: 1 }; save();"""),
+    ('  function checkDone(ch) {', r"""  /** a wrong answer for the trainer: question, what the student answered, the right answer */
+  function wrongOf(ex, i, item) {
+    const it = (ex.items || [])[i] || {}, cut = x => String(x == null ? "" : x).replace(/\s+/g, " ").trim().slice(0, 140), sel = $('.opt[aria-pressed="true"]', item); let q = it.q, a = "", r = "";
+    if (ex.type === "mc") { a = sel ? it.options[+sel.dataset.j] : ""; r = it.options[it.answer]; }
+    else if (ex.type === "tf") { a = sel ? (sel.dataset.j === "1" ? "richtig" : "falsch") : ""; r = it.answer ? "richtig" : "falsch"; }
+    else if (ex.type === "gap") { const ins = $$("input.gap", item), v = ins.map(x => x.value.trim()); a = v.some(Boolean) ? v.map(x => x || "–").join(" … ") : ""; r = ins.map((_, k) => accepted(it, k, ins.length)[0]).join(" … "); }
+    else if (ex.type === "order") { q = (it.words || []).join(" / "); a = $$(".built .chip", item).map(c => c.textContent).join(" "); r = it.answer; }
+    else if (ex.type === "match") { q = ex.pairs[i][0]; a = $("select", item).value; r = ex.pairs[i][1]; }
+    return [cut(q), cut(a), cut(r)];
+  }
+  function checkDone(ch) {"""),
+]
+
+
+def patch_tries(js: str) -> str:
+    if "function wrongOf(" in js: return js
+    for a, b in TRIES:
+        assert js.count(a) == 1, (a, js.count(a)); js = js.replace(a, b)
+    return js
 
 
 CARDS_OFF = [("if (S.cards[id]) delete S.cards[id]; else", "if (S.cards[id]) S.cards[id] = 0; else"), ("() => { delete S.cards[b.dataset.id]; save();", "() => { S.cards[b.dataset.id] = 0; save();"),

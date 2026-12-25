@@ -570,7 +570,7 @@ var worker_default = {
 // entry), so that what one device does not know yet is never taken off by its save.
 const isMap = (x) => !!x && typeof x === "object" && !Array.isArray(x);
 const joinMaps = (older, newer) => { const o = { ...older, ...newer }; for (const k of Object.keys(older)) if (isMap(older[k]) && isMap(newer[k])) { o[k] = { ...older[k], ...newer[k] };
-  if (k === "ex") for (const e of Object.keys(older[k])) { const a = older[k][e], b = newer[k][e]; if (a && b && +a.at > +b.at) o[k][e] = a; } } return o; };   // an exercise has its own time
+  if (k === "ex" || k === "er") for (const e of Object.keys(older[k])) { const a = older[k][e], b = newer[k][e]; if (a && b && +a.at > +b.at) o[k][e] = k === "ex" && b.n > a.n ? { ...a, n: b.n } : a; } } return o; };   // an exercise has its own time
 /** the course-book answers ("kb"): questions keep their best result, everything else entry by entry */
 const joinKb = (a, b) => { if (!isMap(a)) return b; if (!isMap(b)) return a; const nw = (+b.t || 0) >= (+a.t || 0) ? b : a, o = joinMaps(nw === a ? b : a, nw); o.t = Math.max(+a.t || 0, +b.t || 0);
   const at = [a.at, b.at].filter(isMap).sort((x, y) => (+y.ts || 0) - (+x.ts || 0))[0]; if (at) o.at = at;
