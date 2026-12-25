@@ -97,7 +97,7 @@ body{background:var(--page);font-size:16px}:where(button,input,select,textarea){
 .main .qz .o.ok{border:2px solid #1F8A56;background:#EFF9F3}.main .qz .o.no{border:2px solid #C8323F;background:#FFF3F3}
 .main .gsay{font-family:var(--f);min-width:44px;min-height:44px;background:none;color:var(--navy2);border:1px solid var(--line2);border-radius:var(--rc)}
 .main .cnav{border:0;box-shadow:var(--sh);border-radius:var(--r)}
-.main .vtab td{padding:12px 6px}.main .tb tr:has(.dots) td{padding:12px 6px;border-top:1px solid var(--line);vertical-align:middle}.main .tb{border-collapse:collapse}.main .tb tr:has(.dots) td:first-child{width:48%;overflow-wrap:break-word}.main .tb tr:first-child:has(.dots) td{border-top:0}
+.main .vtab td{padding:12px 6px}.main .tb tr:has(.dots) td{padding:12px 6px;border-top:1px solid var(--line);vertical-align:middle}.main .tb{border-collapse:collapse}.main .tb tr:has(.dots) td{overflow-wrap:anywhere}.main .tb tr:has(.dots) td:first-child{width:46%}.main .tb tr:first-child:has(.dots) td{border-top:0}
 @media(max-width:560px){.main .card:has(>[data-starter])>.btn{flex:1 1 40%;white-space:normal}}
 [dir=rtl] .main .tb tr:has(.dots) td:first-child{text-align:right!important;padding-inline-start:0}.main .tb tr:has(.dots) td:last-child{padding-inline-end:0}
 .main .tb .dots{white-space:nowrap}.main .tb .dots i{width:7px;height:7px;margin:0 1.5px}

@@ -731,7 +731,7 @@
       <ul class="pkf pkg2">${pkGets(p).map((x) => `<li><b>${esc(x)}</b></li>`).join("")}</ul>
       <ul class="pkf">${txs(p.features).map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
       ${mine === p.id && active ? `<span class="pill" style="background:#E8F7EE">✓ ${PX.own}</span> ` : ""}<button type="button" class="btn ${mine === p.id && active ? "soft" : p.highlight ? "gold" : "navy"} sm pkc" data-pkbuy="${esc(p.id)}">${mine === p.id && active ? { ar: "جدّد اشتراكك", en: "Renew", de: "Verlängern" }[lang] : SX.pick}</button>
-      <a class="small pkwa" style="display:inline-flex;align-items:center;min-height:32px" target="_blank" rel="noopener" href="${wa(num, subMsg() + " — " + pkName(p.name))}">${icon("brand-whatsapp")} ${PX.wa}</a></article>`).join("")}</div></div>`; };
+      <a class="small pkwa" style="display:inline-flex;align-items:center;min-height:44px" target="_blank" rel="noopener" href="${wa(num, subMsg() + " — " + pkName(p.name))}">${icon("brand-whatsapp")} ${PX.wa}</a></article>`).join("")}</div></div>`; };
   document.addEventListener("click", async (e) => {
     const b = e.target.closest && e.target.closest("[data-pkbuy],[data-pkgo]"); if (!b) return;
     const card = b.closest("[data-pk]"), id = card.dataset.pk, pk = (C.packages || []).find((x) => x.id === id); if (!pk) return;
