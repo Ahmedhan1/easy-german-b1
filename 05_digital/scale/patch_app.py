@@ -70,9 +70,10 @@ SAVE_NEW = r"""const save = () => { S._t = Date.now(); try { localStorage.setIte
       if (!dirty || !ready) return; dirty = false;
       const body = JSON.stringify({ data: S, updated: S._t || Date.now() });
       if (beacon && navigator.sendBeacon && navigator.sendBeacon(URL_, new Blob([body], { type: "application/json" }))) return;
-      fetch(URL_, { method: "PUT", headers: { "Content-Type": "application/json" }, body, keepalive: body.length < 60000 }).then(r => { if (!r.ok && r.status !== 401 && r.status !== 403) dirty = true; }).catch(() => { dirty = true; });
+      return fetch(URL_, { method: "PUT", headers: { "Content-Type": "application/json" }, body, keepalive: body.length < 60000 }).then(r => { if (!r.ok && r.status !== 401 && r.status !== 403) dirty = true; }).catch(() => { dirty = true; });
     };
     window.__egSync = () => { dirty = true; clearTimeout(timer); timer = setTimeout(() => push(false), 4000); };
+    window.__egPush = () => { clearTimeout(timer); return push(false) || Promise.resolve(); };   // before the reader goes on to the next step of the day
     addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") push(true); });
     addEventListener("pagehide", () => push(true));
     addEventListener("online", () => { if (dirty) push(false); });

@@ -22,6 +22,11 @@
    ["ar", { b5: "رجوع 5 ثوانٍ", rep: "تكرار الجملة", play: "تشغيل", pause: "إيقاف", close: "إغلاق", speed: "السرعة", cueh: "استمع أولًا، ثم تابع النص. اضغط على أي جملة لتسمعها.", cueauto: "النص مكتوب آليًا من التسجيل، وقد تجد فيه أخطاء صغيرة.", own: "تسجيل من dabei Deutsch بأصوات الذكاء الاصطناعي." }],
    ["de", { b5: "5 Sekunden zurück", rep: "Satz wiederholen", play: "Abspielen", pause: "Pause", close: "Schließen", speed: "Tempo", cueh: "Hören Sie zuerst, lesen Sie dann mit. Tippen Sie auf einen Satz, um ihn zu hören.", cueauto: "Text automatisch erkannt: kleine Fehler sind möglich.", own: "Aufnahme von dabei Deutsch mit KI-Stimmen." }]
   ].forEach(function (x) { Object.keys(x[1]).forEach(function (k) { T[x[0]][k] = x[1][k]; }); });
+  // the questions on every three or four pages (kbq-<band>.js: our own words, sentences and grammar questions)
+  [["en", { qT: "Questions on pages", qP: "Pages you have finished", qPa: "I have worked through all of these pages", qX: "Each answer is corrected at once. With 80% or more this part counts as done.", qm: "What does it mean?", qa: "der, die or das?", qg: "Which word is missing?", qt: "Write it in German, nouns with their article.", qh: "Listen and choose what you hear.", qc: "Choose the right answer.", qo: "Put the words in the right order.", qk: "Check", qy: "Correct", qn: "The right answer is:", qr: "Your result", qa1: "Do the wrong ones again", qa2: "Do all of them again", qd: "This part is done", qq: "Question", qu: "Take back", qf: "Not finished yet: tick the pages you have worked through and answer the questions." }],
+   ["ar", { qT: "أسئلة على الصفحات", qP: "الصفحات التي أنهيتها", qPa: "أنهيت كل هذه الصفحات", qX: "تُصحَّح كل إجابة فورًا. وبنتيجة 80% أو أكثر يُحسب هذا الجزء منتهيًا.", qm: "ما معناها؟", qa: "der أم die أم das؟", qg: "ما الكلمة الناقصة؟", qt: "اكتبها بالألمانية، والاسم مع أداته.", qh: "استمع واختر ما تسمعه.", qc: "اختر الإجابة الصحيحة.", qo: "رتّب الكلمات.", qk: "تحقّق", qy: "صحيح", qn: "الإجابة الصحيحة:", qr: "نتيجتك", qa1: "أعد ما أخطأت فيه", qa2: "أعد الأسئلة كلها", qd: "أنهيت هذا الجزء", qq: "سؤال", qu: "تراجع", qf: "لم يكتمل بعد: ضع علامة على الصفحات التي أنهيتها وأجب عن الأسئلة." }],
+   ["de", { qT: "Fragen zu den Seiten", qP: "Diese Seiten sind fertig", qPa: "Ich habe alle diese Seiten durchgearbeitet", qX: "Jede Antwort wird sofort korrigiert. Ab 80 % zählt dieser Teil als geschafft.", qm: "Was bedeutet das?", qa: "der, die oder das?", qg: "Welches Wort fehlt?", qt: "Schreiben Sie es auf Deutsch, Nomen mit Artikel.", qh: "Hören Sie und wählen Sie aus.", qc: "Wählen Sie die richtige Antwort.", qo: "Ordnen Sie die Wörter.", qk: "Prüfen", qy: "Richtig", qn: "Richtig ist:", qr: "Ihr Ergebnis", qa1: "Die falschen noch einmal", qa2: "Alle noch einmal", qd: "Dieser Teil ist geschafft", qq: "Frage", qu: "Zurücknehmen", qf: "Noch nicht fertig: Haken Sie die fertigen Seiten ab und beantworten Sie die Fragen." }]
+  ].forEach(function (x) { Object.keys(x[1]).forEach(function (k) { T[x[0]][k] = x[1][k]; }); });
   var t = function (k) { return (T[LG] || T.en)[k] || T.en[k]; };
   var D = null, S = load(), UNIT = null;
 
@@ -43,12 +48,14 @@
     var o = { a: {}, d: {}, t: Math.max(a.t || 0, b.t || 0) }, at = !a.at ? b.at : !b.at ? a.at : (a.at.ts || 0) > (b.at.ts || 0) ? a.at : b.at, newer = (b.t || 0) >= (a.t || 0) ? b : a, older = newer === a ? b : a;
     ["a", "d"].forEach(function (k) { Object.assign(o[k], older[k] || {}, newer[k] || {}); });
     if (at) o.at = at;   // where the student stopped (day.js)
+    o.q = {}; [a.q, b.q].forEach(function (q) { Object.keys(q || {}).forEach(function (k) { o.q[k] = Math.max(+o.q[k] || 0, +q[k] || 0); }); });   // questions on the pages: the best result counts, whatever the device
+    var qa = Object.assign({}, older.qa || {}, newer.qa || {}); if (Object.keys(qa).length) o.qa = qa;
     return o;
   }
   var SRV = null;   // last copy of the band progress seen on the server
   function push() {
     timer = null;
-    fetch("/api/progress?band=" + N, { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+    return fetch("/api/progress?band=" + N, { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
       if (!j || !j.ok) return;
       var data = j.data && typeof j.data === "object" ? j.data : {}, upd = Math.max(Date.now(), j.updated || 0);
       data.kb = mergeKb(data.kb || {}, S);
@@ -281,12 +288,80 @@
     };
     store0();
   }
+  // a page is ticked at its top or in the card below its group: both boxes always say the same
+  function tickPage(id, on) {
+    if (on) S.d[id] = 1; else delete S.d[id];
+    [].forEach.call(document.querySelectorAll("input[data-pg='" + id + "']"), function (c) { c.checked = on; }); save(); quizHeads();
+  }
+  function quizHeads() { [].forEach.call(document.querySelectorAll(".kb-q"), function (c) { if (c._head) c._head(); }); }
+  function norm(x) { return String(x).toLowerCase().replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss").replace(/[.,!?;:"„“”]/g, " ").replace(/\s+/g, " ").trim(); }
+  function quizCard(u, key, Q) {
+    // our own questions on these pages: instant correction, saved for every device, the best result counts
+    var ab = key.split("-"), pgs = u.pages.filter(function (p) { return p.n >= +ab[0] && p.n <= +ab[1]; }), pr = function (p) { return p.p > 0 ? p.p : p.n; }, box = el("section", "kb-q"), ML = LG === "ar" ? "ar" : "en";
+    box.id = "q" + key; box.dir = LG === "ar" ? "rtl" : "ltr"; box.setAttribute("lang", LG); box.dataset.key = key;
+    var h = el("h2", "", "📝 " + t("qT") + " "); h.appendChild(el("bdi", "", pr(pgs[0]) + "–" + pr(pgs[pgs.length - 1]))); var badge = el("span", "kb-q-b"); h.appendChild(badge); box.appendChild(h); box.appendChild(el("p", "kb-q-x", t("qX")));
+    var fs = el("fieldset", "kb-q-p"), lg = el("legend", "", t("qP")); fs.appendChild(lg);
+    pgs.forEach(function (p) { var id = u.id + ":" + p.n + ":page", l = el("label"), c = el("input"); c.type = "checkbox"; c.checked = !!S.d[id]; c.dataset.pg = id; c.onchange = function () { tickPage(id, c.checked); }; l.appendChild(c); l.appendChild(document.createTextNode(" " + t("page") + " " + pr(p))); fs.appendChild(l); });
+    var al = el("button", "kb-q-s", "✓ " + t("qPa")); al.type = "button"; al.onclick = function () { pgs.forEach(function (p) { tickPage(u.id + ":" + p.n + ":page", true); }); }; fs.appendChild(al); box.appendChild(fs);
+    var L = el("ol", "kb-q-l"), end = el("div", "kb-q-e"); end.setAttribute("role", "status"); box.appendChild(L); box.appendChild(end);
+    var st = String((S.qa || {})[key] || ""); if (st.length !== Q.length) st = Q.map(function () { return "-"; }).join("");   // "-" open, "1" right, "0" wrong
+    function keep() { S.qa = S.qa || {}; S.qa[key] = st; if (st.indexOf("-") < 0) { var pc = Math.round(100 * st.split("1").length - 100) / Q.length; S.q = S.q || {}; S.q[key] = Math.max(+S.q[key] || 0, Math.round(pc)); } save(); head(); }
+    function head() { var b = S.q && S.q[key], done = pgs.every(function (p) { return S.d[u.id + ":" + p.n + ":page"]; }), ok = done && b >= 80; box.classList.toggle("ok", ok); badge.textContent = ok ? "✓ " + t("qd") : b != null ? b + "%" : ""; al.hidden = done; }
+    box._head = head;
+    function set(i, hit) { st = st.slice(0, i) + (hit ? "1" : "0") + st.slice(i + 1); keep(); fin(); }
+    function fin() {
+      end.innerHTML = ""; if (st.indexOf("-") >= 0) return; var n = st.split("1").length - 1, bad = Q.length - n;
+      end.appendChild(el("b", "", t("qr") + ": " + n + "/" + Q.length + " · " + Math.round(100 * n / Q.length) + "%" + (n / Q.length >= 0.8 ? " 🎉" : "")));
+      var again = function (all) { return function () { st = st.split("").map(function (c) { return all || c === "0" ? "-" : c; }).join(""); S.qa[key] = st; save(); draw(); var f = L.querySelector("li:not(.done)"); if (f) f.scrollIntoView({ block: "center" }); }; };
+      if (bad) { var b1 = el("button", "kb-q-g", "↻ " + t("qa1") + " (" + bad + ")"); b1.type = "button"; b1.onclick = again(false); end.appendChild(b1); }
+      else { var b2 = el("button", "kb-q-s", "↻ " + t("qa2")); b2.type = "button"; b2.onclick = again(true); end.appendChild(b2); }
+    }
+    function sayB(txt, who, big) { var b = el("button", big ? "kb-q-s" : "kb-say", big ? "🔊 " + t("listen") : "🔊"); b.type = "button"; if (!big) { b.title = t("listen"); b.setAttribute("aria-label", t("listen") + ": " + txt); } b.onclick = function () { if (window.DSpeak) window.DSpeak.speak([[who, txt]], 0.9); else speak(txt); }; return b; }
+    function item(q, i) {
+      var li = el("li"), was = st[i], de = function (x) { var s = el("span", "", x); s.setAttribute("lang", "de"); s.dir = "ltr"; return s; }, top = el("p", "kb-q-t"), fb = el("p", "kb-q-f"), right = q.k === "o" ? q.o.join(" ") : q.k === "t" ? q.w : q.k === "a" ? ["der", "die", "das"][q.a] + " " + q.w : q.k === "m" ? q[ML][q.a] : q.k === "g" ? q.s.replace("___", q.o[q.a]) : q.o[q.a];
+      top.appendChild(el("small", "", t("q" + q.k)));
+      if (q.k === "m") { var b = el("b"); b.appendChild(de(q.w)); top.appendChild(b); if (q.v) top.appendChild(sayB(q.w, q.v)); }
+      else if (q.k === "a") { var b0 = el("b"); b0.appendChild(de("___ " + q.w)); top.appendChild(b0); top.appendChild(el("span", "kb-q-m", q[ML])); }
+      else if (q.k === "g") { var b3 = el("b"); b3.appendChild(de(q.s)); top.appendChild(b3); top.appendChild(el("span", "kb-q-m", "(" + q[ML] + ")")); }
+      else if (q.k === "c") { var b4 = el("b"); b4.appendChild(de(q.q)); top.appendChild(b4); }
+      else if (q.k === "h") top.appendChild(sayB(q.s, q.v, true));
+      else top.appendChild(el("b", "", q[ML]));
+      li.appendChild(top);
+      function show(hit, mine) {
+        li.classList.add("done"); li.classList.toggle("ok", hit); li.classList.toggle("no", !hit); fb.innerHTML = ""; fb.appendChild(document.createTextNode(hit ? "✓ " + t("qy") : "✗ " + t("qn") + " "));
+        if (!hit || q.k === "a" || q.k === "h" || q.k === "o") { if (hit) fb.appendChild(document.createTextNode(": ")); fb.appendChild(q.k === "m" ? el("bdi", "", right) : de(right)); if (q.k === "h") fb.appendChild(document.createTextNode(" = " + q[ML])); }
+        if (q.k === "c" && q[ML]) { var ex = el("span", "kb-q-m", q[ML]); fb.appendChild(ex); }
+        if (q.v && q.k !== "h") fb.appendChild(sayB(q.k === "a" ? right : q.w, q.v)); li.appendChild(fb);
+      }
+      var opts = q.k === "a" ? ["der", "die", "das"] : q.k === "m" ? q[ML] : q.o;
+      if (q.k === "t") {
+        var f = el("form", "kb-q-o"), inp = el("input"), go = el("button", "kb-q-s", t("qk")); inp.type = "text"; inp.autocomplete = "off"; inp.spellcheck = false; inp.setAttribute("autocapitalize", "off"); inp.setAttribute("lang", "de"); inp.dir = "ltr"; inp.setAttribute("aria-label", q[ML] + " – " + t("qt")); f.appendChild(inp); f.appendChild(go);
+        f.onsubmit = function (e) { e.preventDefault(); if (!inp.value.trim()) return inp.focus(); var hit = norm(inp.value) === norm(q.w); inp.disabled = go.disabled = true; show(hit); set(i, hit); }; li.appendChild(f); if (was !== "-") { inp.disabled = go.disabled = true; if (was === "1") inp.value = q.w; }
+      } else if (q.k === "o") {
+        var line = el("p", "kb-q-w"), bank = el("div", "kb-q-o"), pick = []; line.dir = bank.dir = "ltr"; line.setAttribute("lang", "de"); line.setAttribute("aria-live", "polite");
+        var ix = q.o.map(function (_, j) { return j; }), sd = key.length + i; ix.sort(function (a, c) { return ((a * 7 + sd) % 11) - ((c * 7 + sd) % 11) || a - c; }); if (ix.every(function (x, j) { return x === j; })) ix.reverse();
+        var und = el("button", "kb-q-s", "↶ " + t("qu")); und.type = "button"; und.disabled = true;
+        ix.forEach(function (j) { var w = el("button", "", q.o[j].replace(/[.!?]$/, "")); w.type = "button"; w.setAttribute("lang", "de"); w.onclick = function () { w.disabled = true; pick.push([j, w]); paint(); if (pick.length === q.o.length) { var hit = pick.map(function (x) { return q.o[x[0]]; }).join(" ") === q.o.join(" "); und.disabled = true; show(hit); set(i, hit); } }; bank.appendChild(w); });
+        var paint = function () { line.textContent = pick.map(function (x) { return x[1].textContent; }).join(" ") || "…"; und.disabled = !pick.length; };
+        und.onclick = function () { var x = pick.pop(); if (x) x[1].disabled = false; paint(); }; paint(); bank.appendChild(und); li.appendChild(line); li.appendChild(bank);
+        if (was !== "-") { [].forEach.call(bank.children, function (x) { x.disabled = true; }); line.textContent = was === "1" ? q.o.join(" ") : "…"; }
+      } else {
+        var row = el("div", "kb-q-o"); if (q.k !== "m") { row.dir = "ltr"; }
+        opts.forEach(function (o, j) { var b = el("button", "", o); b.type = "button"; if (q.k !== "m") b.setAttribute("lang", "de"); b.onclick = function () { [].forEach.call(row.children, function (x, n) { x.disabled = true; if (n === q.a) x.classList.add("ok"); }); if (j !== q.a) b.classList.add("no"); show(j === q.a); set(i, j === q.a); }; if (was !== "-") { b.disabled = true; if (j === q.a) b.classList.add("ok"); } row.appendChild(b); });
+        li.appendChild(row);
+      }
+      if (was !== "-") show(was === "1");
+      return li;
+    }
+    function draw() { L.innerHTML = ""; Q.forEach(function (q, i) { L.appendChild(item(q, i)); }); head(); fin(); }
+    draw(); return box;
+  }
   function libPage(u, pg) {
     // library book: the original page, the publisher's tracks printed on it, a done box and notes (no scanned text layer)
     var sec = el("article", "kb-page kb-lib"), head = el("div", "kb-ph"), id = u.id + ":" + pg.n + ":page";
     head.appendChild(el("b", "", pg.p > 0 ? t("page") + " " + pg.p : "\u00A0"));
     var dl = el("label", "kb-done"), cb = el("input"); cb.type = "checkbox"; cb.checked = !!S.d[id];
-    cb.onchange = function () { if (cb.checked) S.d[id] = 1; else delete S.d[id]; save(); };
+    cb.dataset.pg = id; cb.onchange = function () { tickPage(id, cb.checked); };
     dl.appendChild(cb); dl.appendChild(document.createTextNode(" " + t("done"))); head.appendChild(dl); sec.appendChild(head);
     var au = pg.aud || [], host = sec;
     if (au.length > 3) { host = el("details", "kb-more"); host.appendChild(el("summary", "", "" + au.length + " × " + t("trk") + " " + au[0] + " – " + au[au.length - 1])); sec.appendChild(host); }
@@ -447,6 +522,7 @@
     }
     extras(u, main);
     u.pages.forEach(function (pg) { var a = renderPage(u, pg); a.id = "p" + pg.n; main.appendChild(a); });
+    var QS = window.DabeiKBQ || {}; Object.keys(QS).forEach(function (k) { var z = k.split("-"), a = document.getElementById("p" + z[1]); if (a && +z[0] >= u.pages[0].n) a.appendChild(quizCard(u, k, QS[k])); });
     var nav = el("nav", "kb-nav");
     if (i > 0) { var pv = el("a", "", "← " + t("prev")); pv.href = "#u=" + us[i - 1].id; nav.appendChild(pv); } else nav.appendChild(el("span"));
     if (i < us.length - 1) { var nx = el("a", "", t("next") + " →"); nx.href = "#u=" + us[i + 1].id; nav.appendChild(nx); }
@@ -456,11 +532,11 @@
   }
   function route() { var m = location.hash.match(/u=([A-Za-z0-9-]+)(?:&p=(\d+))?/); var last = null; try { last = localStorage.getItem(KEY + ":last"); } catch (e) {} var at = !m && S.at && D.units.some(function (u) { return u.id === S.at.u; }) ? S.at : null; show(m ? m[1] : at ? at.u : (last || D.units[0].id), m ? m[2] : at && at.p); }
   // for day.js: the open unit, the answers, and the answers of some pages as text for the trainer
-  window.DabeiKB = { get S() { return S; }, get UNIT() { return UNIT; }, get D() { return D; }, save: save, push: function () { clearTimeout(timer); push(); }, label: function (u) { return unitLabel(u); },
+  window.DabeiKB = { get S() { return S; }, get UNIT() { return UNIT; }, get D() { return D; }, save: save, push: function () { clearTimeout(timer); return push(); }, label: function (u) { return unitLabel(u); },
     text: function (a, z) { var u = UNIT, out = []; u.pages.forEach(function (pg) { if (pg.n < a || pg.n > z) return; var pre = u.id + ":" + pg.n + ":", G = {}, O = [];
       Object.keys(S.a).filter(function (k) { return k.indexOf(pre) === 0 && String(S.a[k]).trim(); }).sort(function (x, y) { return x.localeCompare(y, "de", { numeric: true }); }).forEach(function (k) { var r = k.slice(pre.length).split(":"), ex = r[0], v = S.a[k]; if (r[r.length - 1] === "w") { try { v = JSON.parse(v).map(function (n) { return n[2]; }).filter(Boolean).join(" · "); } catch (e) {} } if (!v) return; if (!G[ex]) { G[ex] = []; O.push(ex); } G[ex].push(String(v).trim()); });
       var done = Object.keys(S.d).filter(function (k) { return k.indexOf(pre) === 0; }).length;
-      if (O.length || done) out.push("Seite " + (pg.p > 0 ? pg.p : pg.n) + (done ? " ✓" : "")); O.forEach(function (ex) { out.push((/^(page|_)$/.test(ex) ? "" : "Übung " + ex + ": ") + G[ex].join(" · ")); }); }); return out.join("\n"); } };
+      if (O.length || done) out.push("Seite " + (pg.p > 0 ? pg.p : pg.n) + (done ? " ✓" : "")); O.forEach(function (ex) { out.push((/^(page|_)$/.test(ex) ? "" : "Übung " + ex + ": ") + G[ex].join(" · ")); }); }); Object.keys(S.q || {}).forEach(function (k) { var r = k.split("-"); if (+r[0] <= z && +r[1] >= a && window.DabeiKBQ && DabeiKBQ[k]) out.push("Fragen zu den Seiten " + k + ": " + S.q[k] + " %"); }); return out.join("\n"); } };
   function frame() {
     root.innerHTML = "";
     if (LG === "ar") document.documentElement.dir = "ltr";

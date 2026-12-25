@@ -140,7 +140,7 @@ async function kbImage(env, book, page) {
 }
 __name(kbImage, "kbImage");
 var kursbuchShell = /* @__PURE__ */ __name((n) => `<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><title>Kursbuch \xB7 dabei Deutsch</title><link rel="stylesheet" href="${dv("kursbuch.css")}"></head><body data-band="${n}"><div id="kb"><p class="kb-load">\u2026</p></div><script src="${dv("kursbuch.js")}"></script><script src="${dv("day.js")}" data-main="${MAIN.replace(/[^\w:/.-]/g, "")}"></script></body></html>`, "kursbuchShell");
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><title>Kursbuch \xB7 dabei Deutsch</title><link rel="stylesheet" href="${dv("kursbuch.css")}"></head><body data-band="${n}"><div id="kb"><p class="kb-load">\u2026</p></div>${AV[`kbq-${n}.js`] ? `<script src="${dv(`kbq-${n}.js`)}"></script>` : ""}<script src="${dv("kursbuch.js")}"></script><script src="${dv("day.js")}" data-main="${MAIN.replace(/[^\w:/.-]/g, "")}"></script></body></html>`, "kursbuchShell");
 var hex = /* @__PURE__ */ __name((b) => [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, "0")).join(""), "hex");
 async function hmacRaw(key, msg) {
   const k = await crypto.subtle.importKey("raw", typeof key === "string" ? enc.encode(key) : key, { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
@@ -560,6 +560,9 @@ function keepKb(prevText, data) {
   let pk; try { pk = (JSON.parse(prevText) || {}).kb; } catch (e) { return data; }
   if (!pk || typeof pk !== "object") return data;
   const nk = data.kb;
+  // questions on the pages: the best result of all devices stays, whichever copy is newer
+  const q = Object.assign({}, pk.q || {}); if (nk && nk.q) for (const k of Object.keys(nk.q)) q[k] = Math.max(+q[k] || 0, +nk.q[k] || 0);
+  if (Object.keys(q).length) { if (nk && typeof nk === "object") nk.q = q; pk.q = q; }
   if (nk && typeof nk === "object" && (+nk.t || 0) >= (+pk.t || 0)) return data;
   return Object.assign({}, data, { kb: pk });
 }

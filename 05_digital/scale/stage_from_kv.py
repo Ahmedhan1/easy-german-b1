@@ -81,7 +81,7 @@ for n in nos:
 # dabei reader layer (code only: no book content), added to every book page by the Worker
 RD = os.path.join(os.path.dirname(os.path.abspath(__file__)), "reader")
 os.makedirs(os.path.join(OUT, "_dabei"), exist_ok=True)
-for f in ("reader.js", "reader.css", "kursbuch.js", "kursbuch.css", "day.js"): shutil.copy(os.path.join(RD, f), os.path.join(OUT, "_dabei", f))
+for f in ["reader.js", "reader.css", "kursbuch.js", "kursbuch.css", "day.js"] + [x for x in os.listdir(RD) if x.startswith("kbq-")]: shutil.copy(os.path.join(RD, f), os.path.join(OUT, "_dabei", f))
 # publishers' covers for the library (private repo only: kursbuch/covers; the public copy has none and skips this)
 CV = os.path.join(os.path.dirname(os.path.abspath(__file__)), "kursbuch", "covers")
 if os.path.isdir(CV): shutil.copytree(CV, os.path.join(OUT, "_dabei", "covers"), dirs_exist_ok=True)
