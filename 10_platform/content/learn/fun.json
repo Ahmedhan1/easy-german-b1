@@ -102,7 +102,11 @@
       "Wie geht's?",
       "Woher kommst du?"
      ],
-     0
+     0,
+     {
+      "ar": "السؤال عن الاسم مع شخص نقول له du: Wie heißt du?",
+      "en": "Asking for a name with du: Wie heißt du?"
+     }
     ],
     [
      "Was sagt man zum Abschied?",
@@ -111,7 +115,11 @@
       "Hallo!",
       "Danke!"
      ],
-     0
+     0,
+     {
+      "ar": "Tschüss نقولها عند الوداع، و Hallo عند اللقاء.",
+      "en": "Tschüss is for goodbye, Hallo for meeting."
+     }
     ],
     [
      "„Ich heiße Nico.“ bedeutet:",
@@ -120,7 +128,11 @@
       "Ich wohne bei Nico.",
       "Ich suche Nico."
      ],
-     0
+     0,
+     {
+      "ar": "ich heiße و mein Name ist لهما المعنى نفسه.",
+      "en": "ich heiße and mein Name ist mean the same."
+     }
     ]
    ]
   },
@@ -171,7 +183,11 @@
       "Tschüss!",
       "Entschuldigung!"
      ],
-     0
+     0,
+     {
+      "ar": "الرد على Danke هو Bitte.",
+      "en": "The answer to Danke is Bitte."
+     }
     ],
     [
      "„Kein Problem!“ bedeutet:",
@@ -180,7 +196,11 @@
       "Ich habe ein Problem.",
       "Ich verstehe nicht."
      ],
-     0
+     0,
+     {
+      "ar": "Kein Problem تعني أن الأمر بسيط ولا مشكلة.",
+      "en": "Kein Problem means it is fine."
+     }
     ],
     [
      "Wie fragt man nach dem Land?",
@@ -189,7 +209,11 @@
       "Wo wohnst du?",
       "Wie alt bist du?"
      ],
-     0
+     0,
+     {
+      "ar": "woher تسأل عن البلد الأصلي، و wo عن المكان الآن.",
+      "en": "woher asks where you are from, wo where you are now."
+     }
     ]
    ]
   },
@@ -232,10 +256,14 @@
      "Zu einer Beamtin sagst du am Ende:",
      [
       "Auf Wiedersehen!",
-      "Tschüss, Süße!",
+      "Bis dann, du!",
       "Hallo!"
      ],
-     0
+     0,
+     {
+      "ar": "مع الموظفين نتكلم بأسلوب رسمي: Auf Wiedersehen!",
+      "en": "With officials we are formal: Auf Wiedersehen!"
+     }
     ],
     [
      "„Bis morgen!“ sagt man, wenn …",
@@ -244,7 +272,11 @@
       "man nach Hause kommt.",
       "man etwas bestellt."
      ],
-     0
+     0,
+     {
+      "ar": "morgen هنا تعني «غدًا»: نراك غدًا.",
+      "en": "morgen means tomorrow here: see you tomorrow."
+     }
     ]
    ]
   },
@@ -295,7 +327,11 @@
       "haben",
       "werden"
      ],
-     0
+     0,
+     {
+      "ar": "نقول ich bin geboren، أي مع sein.",
+      "en": "We say ich bin geboren, with sein."
+     }
     ],
     [
      "Ein Lebenslauf ist …",
@@ -304,7 +340,11 @@
       "ein Sport.",
       "ein Brief an Freunde."
      ],
-     0
+     0,
+     {
+      "ar": "السيرة الذاتية تذكر الدراسة والعمل بترتيب الزمن.",
+      "en": "A CV lists school and work in order of time."
+     }
     ]
    ]
   },
@@ -350,7 +390,11 @@
       "hat angekommen",
       "ist ankommen"
      ],
-     0
+     0,
+     {
+      "ar": "ankommen فيه انتقال، فيأخذ sein: ist angekommen.",
+      "en": "ankommen is movement, so it takes sein: ist angekommen."
+     }
     ],
     [
      "Nach dem Umzug muss man sich beim Bürgeramt …",
@@ -359,7 +403,11 @@
       "ankommen",
       "anrufen"
      ],
-     0
+     0,
+     {
+      "ar": "sich anmelden تعني تسجيل عنوان السكن الجديد.",
+      "en": "sich anmelden means registering your new address."
+     }
     ]
    ]
   },
@@ -410,7 +458,11 @@
       "für",
       "an"
      ],
-     0
+     0,
+     {
+      "ar": "نقول sich bewerben um eine Stelle.",
+      "en": "The verb goes with um: sich bewerben um eine Stelle."
+     }
     ],
     [
      "Die Berufsberatung hilft dir, …",
@@ -419,7 +471,11 @@
       "eine Wohnung zu mieten.",
       "ein Visum zu kaufen."
      ],
-     0
+     0,
+     {
+      "ar": "Beruf تعني «مهنة»، و Beratung تعني «استشارة».",
+      "en": "Beruf is a profession, Beratung is advice."
+     }
     ]
    ]
   },
@@ -470,7 +526,11 @@
       "Es tut nicht weh.",
       "Es blutet stark."
      ],
-     0
+     0,
+     {
+      "ar": "jucken إحساس يجعلك تريد حكّ الجلد.",
+      "en": "jucken is the feeling that makes you want to scratch."
+     }
     ],
     [
      "Das Perfekt von „stechen“:",
@@ -479,7 +539,11 @@
       "ist gestecht",
       "hat gestecht"
      ],
-     0
+     0,
+     {
+      "ar": "stechen فعل غير منتظم: sticht، stach، hat gestochen.",
+      "en": "stechen is irregular: sticht, stach, hat gestochen."
+     }
     ]
    ]
   },
@@ -530,7 +594,11 @@
       "sucht Menschen in den Bergen.",
       "spielt im Fernsehen."
      ],
-     0
+     0,
+     {
+      "ar": "blind تعني «لا يرى»، والكلب يقوده في الطريق.",
+      "en": "blind means unable to see; the dog leads the person."
+     }
     ],
     [
      "An der roten Ampel …",
@@ -539,7 +607,11 @@
       "geht man schnell.",
       "fährt man los."
      ],
-     0
+     0,
+     {
+      "ar": "الضوء الأحمر يعني الوقوف: stehen bleiben.",
+      "en": "A red light means stop: stehen bleiben."
+     }
     ]
    ]
   },
@@ -590,7 +662,11 @@
       "fällt alles schneller.",
       "ist alles schwerer."
      ],
-     0
+     0,
+     {
+      "ar": "بدون الجاذبية لا يسقط شيء، بل يطفو: schweben.",
+      "en": "Without gravity nothing falls, it floats: schweben."
+     }
     ],
     [
      "„sich festschnallen“ macht man zum Beispiel …",
@@ -599,7 +675,11 @@
       "in der Küche.",
       "beim Lesen."
      ],
-     0
+     0,
+     {
+      "ar": "sich festschnallen تعني ربط حزام الأمان.",
+      "en": "sich festschnallen means fastening the seat belt."
+     }
     ]
    ]
   },
@@ -650,7 +730,11 @@
       "Es kommt gleich.",
       "Ich komme mit."
      ],
-     0
+     0,
+     {
+      "ar": "es kommt darauf an تعني «حسب الظروف».",
+      "en": "es kommt darauf an means “it depends”."
+     }
     ],
     [
      "Das Gegenteil von „Geld ausgeben“:",
@@ -659,7 +743,11 @@
       "Geld verdienen",
       "Geld zählen"
      ],
-     0
+     0,
+     {
+      "ar": "ausgeben تعني الصرف، وعكسها الادخار: sparen.",
+      "en": "ausgeben is to spend; the opposite is sparen, to save."
+     }
     ]
    ]
   },
@@ -710,7 +798,11 @@
       "eine Party am Abend.",
       "ein Feiertag."
      ],
-     0
+     0,
+     {
+      "ar": "Feierabend هو الوقت بعد انتهاء العمل كل يوم.",
+      "en": "Feierabend is the time after work each day."
+     }
     ],
     [
      "Wer Überstunden macht, …",
@@ -719,7 +811,11 @@
       "arbeitet weniger.",
       "hat Urlaub."
      ],
-     0
+     0,
+     {
+      "ar": "Überstunden هي ساعات عمل زائدة على المتفق عليه.",
+      "en": "Überstunden are hours worked beyond the agreed time."
+     }
     ]
    ]
   },
@@ -760,7 +856,11 @@
       "schneller arbeiten",
       "nach Hause gehen"
      ],
-     0
+     0,
+     {
+      "ar": "Pause machen تعني التوقف وقتًا قصيرًا للراحة.",
+      "en": "Pause machen means stopping for a short rest."
+     }
     ]
    ]
   }

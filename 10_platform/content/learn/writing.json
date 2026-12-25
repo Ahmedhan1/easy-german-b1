@@ -52,7 +52,7 @@
     "Verb auf Position 2",
     "Gruß und Name am Ende"
    ],
-   "model": "Liebe Frau Wagner,\nes tut mir leid, aber ich kann morgen leider nicht zum Kurs kommen. Ich bin krank und habe Fieber. Ich muss zu Hause bleiben. Was sind die Hausaufgaben? Können Sie mir bitte eine E-Mail schreiben?\nViele Grüße\nLina",
+   "model": "Liebe Frau Wagner,\nes tut mir leid, aber ich kann morgen nicht zum Kurs kommen. Ich bin krank und habe Fieber. Ich muss zu Hause bleiben. Was sind die Hausaufgaben? Können Sie mir bitte eine E-Mail schreiben?\nViele Grüße\nLina",
    "img": "gen/a1-w1.webp"
   },
   {
@@ -150,7 +150,7 @@
     "Verb auf Position 2",
     "Viele Grüße + Name"
    ],
-   "model": "Liebe Anna,\nich habe eine neue Wohnung! Sie ist in Nasr City, nicht weit von der Metro. Die Wohnung hat zwei Zimmer, eine kleine Küche und einen Balkon. Das Wohnzimmer ist groß und hell. Möchtest du mich am Samstag um vier Uhr besuchen? Ich mache Kaffee und Kuchen.\nViele Grüße\nLina",
+   "model": "Liebe Anna,\nich habe eine neue Wohnung! Sie ist in Nasr City, nicht weit von der Metro. Die Wohnung hat zwei Zimmer, eine kleine Küche und einen Balkon. Möchtest du mich am Samstag um vier Uhr besuchen?\nViele Grüße\nLina",
    "img": "gen/a1-w4.webp"
   },
   {
@@ -183,7 +183,7 @@
     "Verb auf Position 2",
     "Gruß und Name am Ende"
    ],
-   "model": "Sehr geehrte Damen und Herren,\nich heiße Omar Saleh. Ich bin 27 Jahre alt und komme aus Ägypten. Ich möchte gern Fußball spielen. Ich habe am Dienstag und am Samstag Zeit. Was kostet das?\nMit freundlichen Grüßen\nOmar Saleh",
+   "model": "Sehr geehrte Damen und Herren,\nich heiße Omar Saleh. Ich bin 27 Jahre alt und komme aus Ägypten. Ich möchte Fußball spielen. Ich habe am Dienstag und Samstag Zeit.\nMit freundlichen Grüßen\nOmar Saleh",
    "voc": [
     [
      "der Verein",
@@ -239,7 +239,7 @@
     "Verb auf Position 2",
     "Gruß und Name am Ende"
    ],
-   "model": "Liebe Maria,\nhast du am Samstag Zeit? Ich möchte den neuen Film „Sommer in Berlin“ sehen. Der Film beginnt um 20 Uhr. Treffen wir uns um halb acht vor dem Kino? Bitte schreib mir bald.\nViele Grüße\nSamira",
+   "model": "Liebe Maria,\nhast du am Samstag Zeit? Ich möchte den Film „Sommer in Berlin“ sehen. Der Film beginnt um 20 Uhr. Treffen wir uns um halb acht vor dem Kino? Ruf mich an oder schreib mir bald.\nViele Grüße\nSamira",
    "voc": [
     [
      "das Kino",
@@ -294,7 +294,7 @@
     "Verb auf Position 2",
     "Gruß und Name am Ende"
    ],
-   "model": "Liebe Nachbarn,\nich bin neu hier. Mein Name ist Lea Kowalski. Ich wohne im zweiten Stock links. Ich lade Sie am Sonntag um 15 Uhr zu einem Kaffee ein. Es gibt Kaffee und Kuchen. Ich freue mich!\nViele Grüße\nLea Kowalski",
+   "model": "Liebe Nachbarn,\nich bin neu hier. Mein Name ist Lea Kowalski. Ich wohne im zweiten Stock links. Ich lade Sie am Sonntag um 15 Uhr zu Kaffee und Kuchen ein.\nViele Grüße\nLea Kowalski",
    "voc": [
     [
      "die Nachbarn",
@@ -403,7 +403,7 @@
     "Verb auf Position 2",
     "Gruß und Name am Ende"
    ],
-   "model": "Sehr geehrte Damen und Herren,\nich habe am Mittwoch um 10 Uhr einen Termin bei Doktor Fischer. Leider kann ich nicht kommen. Ich muss arbeiten. Haben Sie am Freitag Zeit? Am Freitag kann ich den ganzen Tag.\nMit freundlichen Grüßen\nAli Hassan",
+   "model": "Sehr geehrte Damen und Herren,\nich habe am Mittwoch um 10 Uhr einen Termin bei Doktor Fischer. Leider kann ich nicht kommen. Ich muss arbeiten. Haben Sie am Freitag Zeit? Ich kann den ganzen Tag.\nMit freundlichen Grüßen\nAli Hassan",
    "voc": [
     [
      "der Termin",
@@ -546,7 +546,7 @@
     "alle 3 Punkte",
     "höfliche Bitte (Könnten Sie …?)"
    ],
-   "model": "Sehr geehrter Herr Schulz,\nseit gestern funktioniert die Heizung in meiner Wohnung nicht mehr. Es ist sehr kalt, besonders am Abend. Könnten Sie bitte einen Handwerker schicken? Ich bin jeden Tag ab 16 Uhr zu Hause, am Samstag den ganzen Tag.\nMit freundlichen Grüßen\nYoussef Hassan",
+   "model": "Sehr geehrter Herr Schulz,\nseit gestern funktioniert die Heizung in meiner Wohnung nicht mehr. Es ist sehr kalt, deshalb brauche ich schnell Hilfe. Könnten Sie bitte einen Handwerker schicken? Ich bin jeden Tag ab 16 Uhr zu Hause und am Samstag den ganzen Tag.\nMit freundlichen Grüßen\nYoussef Hassan",
    "img": "gen/a2-w2.webp"
   },
   {
@@ -580,7 +580,7 @@
     "Konnektoren: und, aber, dann",
     "Gruß"
    ],
-   "model": "Lieber Paul,\nam Wochenende war ich mit meiner Freundin Sara in Hamburg. Wir sind mit dem Zug gefahren. Am Samstag haben wir den Hafen und die Elbphilharmonie besucht. Die alten Häuser in der Speicherstadt haben mir sehr gut gefallen. Nicht so schön war das Wetter: Es hat den ganzen Tag geregnet.\nLiebe Grüße\nHana",
+   "model": "Lieber Paul,\nam Wochenende war ich mit meiner Freundin Sara in Hamburg. Wir sind mit dem Zug gefahren. Am Samstag haben wir den Hafen und die Elbphilharmonie besucht. Die alten Häuser in der Speicherstadt haben mir sehr gut gefallen. Nicht so schön war das Wetter, denn es hat den ganzen Tag geregnet.\nLiebe Grüße\nHana",
    "img": "gen/a2-w3.webp"
   },
   {
@@ -613,7 +613,7 @@
     "alle 3 Punkte",
     "Vorschlag mit Können wir …?"
    ],
-   "model": "Lieber Herr Braun,\nvielen Dank für die Einladung zu Ihrer Abschiedsfeier. Leider kann ich am Freitag nicht kommen, weil meine Schwester aus Ägypten zu Besuch kommt und ich sie vom Flughafen abholen muss. Das tut mir sehr leid. Können wir vielleicht nächste Woche zusammen Mittag essen? Ich lade Sie ein!\nViele Grüße\nOmar Saleh",
+   "model": "Lieber Herr Braun,\nvielen Dank für die Einladung zu Ihrer Abschiedsfeier. Leider kann ich am Freitag nicht kommen, weil meine Schwester aus Ägypten zu Besuch kommt und ich sie vom Flughafen abholen muss. Können wir vielleicht nächste Woche zusammen Mittag essen? Ich lade Sie ein!\nViele Grüße\nOmar Saleh",
    "img": "gen/a2-w4.webp"
   },
   {
@@ -646,7 +646,7 @@
     "weil / dass / aber benutzt",
     "Gruß am Ende"
    ],
-   "model": "Hallo Petra,\nleider kann ich heute nicht zur Arbeit kommen. Ich habe hohes Fieber und Halsschmerzen, deshalb bleibe ich zu Hause. Kannst du bitte die Bestellung für Herrn Klein schicken? Die Unterlagen liegen auf meinem Tisch. Danke dir!\nBis bald\nNadia",
+   "model": "Hallo Petra,\nleider kann ich heute nicht zur Arbeit kommen. Ich habe hohes Fieber und Halsschmerzen, deshalb bleibe ich zu Hause. Kannst du bitte die Bestellung für Herrn Klein schicken? Die Unterlagen liegen auf meinem Tisch. Danke!\nBis bald\nNadia",
    "voc": [
     [
      "Halsschmerzen",
@@ -810,7 +810,7 @@
     "weil / dass / aber benutzt",
     "Gruß am Ende"
    ],
-   "model": "Liebe Sara,\ndanke für deine Nachricht! Seit Januar arbeite ich in einem Hotel an der Rezeption. Die Kollegen sind sehr nett, und ich spreche viel Deutsch und Englisch. Aber ich muss oft am Wochenende arbeiten, das finde ich nicht so gut. Wollen wir uns am Mittwochabend in der Stadt treffen?\nLiebe Grüße\nMona",
+   "model": "Liebe Sara,\ndanke für deine Nachricht! Seit Januar arbeite ich in einem Hotel an der Rezeption. Die Kollegen sind sehr nett, und ich spreche viel Deutsch und Englisch. Aber ich muss oft am Wochenende arbeiten, das finde ich nicht so gut. Wollen wir uns am Mittwochabend treffen?\nLiebe Grüße\nMona",
    "voc": [
     [
      "die Stelle",
@@ -1278,7 +1278,7 @@
     "Gegenvorschlag",
     "passender Gruß"
    ],
-   "model": "Sehr geehrter Herr Vogel,\nvielen Dank für Ihre freundliche Einladung zu Ihrem 60. Geburtstag. Leider kann ich nicht kommen, da ich an diesem Wochenende bei meiner Schwester in München bin. Darf ich Sie stattdessen nächste Woche zu einem Kaffee einladen? Ich wünsche Ihnen schon jetzt eine schöne Feier!\nMit freundlichen Grüßen\nLaila Nasser",
+   "model": "Sehr geehrter Herr Vogel,\nvielen Dank für Ihre freundliche Einladung zu Ihrem 60. Geburtstag. Leider kann ich nicht kommen, da ich an diesem Wochenende bei meiner Schwester in München bin. Darf ich Sie stattdessen nächste Woche zu einem Kaffee einladen? Ich wünsche Ihnen und Ihrer Familie schon jetzt eine schöne Feier!\nMit freundlichen Grüßen\nLaila Nasser",
    "voc": [
     [
      "die Absage",
@@ -1590,7 +1590,7 @@
     "eigene Meinung mit Begründung und Beispiel",
     "Konnektoren und Register passend (formell)"
    ],
-   "model": "Die Frage, ob Autos aus den Innenstädten verbannt werden sollen, wird zurzeit in vielen Städten heftig diskutiert. Ich vertrete die Ansicht, dass ein vollständiges Verbot zwar sinnvoll klingt, aber nur schrittweise umgesetzt werden sollte.\nDafür spricht vor allem die Lebensqualität: Weniger Autos bedeuten saubere Luft, weniger Lärm und mehr Platz für Fußgänger, Radfahrer und Cafés. Städte wie Kopenhagen zeigen, dass Innenstädte dadurch sogar attraktiver werden.\nKritiker wenden jedoch ein, dass kleine Geschäfte Kundschaft verlieren könnten, besonders wenn der öffentliche Nahverkehr schlecht ausgebaut ist. Auch für ältere oder behinderte Menschen wäre ein striktes Verbot problematisch.\nEine mögliche Alternative wäre daher, zunächst Parkplätze zu reduzieren, Busse und Bahnen günstiger zu machen und Ausnahmen für Lieferverkehr zu schaffen. Alles in allem bin ich überzeugt, dass die autofreie Innenstadt kommen wird – entscheidend ist, dass niemand dabei auf der Strecke bleibt.",
+   "model": "Die Frage, ob Autos aus den Innenstädten verbannt werden sollen, wird zurzeit in vielen Städten heftig diskutiert. Ich vertrete die Ansicht, dass ein vollständiges Verbot zwar sinnvoll klingt, aber nur schrittweise umgesetzt werden sollte.\nDafür spricht vor allem die Lebensqualität: Weniger Autos bedeuten saubere Luft, weniger Lärm und mehr Platz für Fußgänger, Radfahrer und Cafés. Städte wie Kopenhagen zeigen, dass Innenstädte dadurch sogar attraktiver werden.\nKritiker wenden jedoch ein, dass kleine Geschäfte Kundschaft verlieren könnten, besonders wenn der öffentliche Nahverkehr schlecht ausgebaut ist. Auch für ältere oder behinderte Menschen wäre ein striktes Verbot problematisch. Hinzu kommt, dass viele Bewohner ihr Auto beruflich brauchen und auf einen Parkplatz in der Nähe angewiesen sind.\nEine mögliche Alternative wäre daher, zunächst Parkplätze zu reduzieren, Busse und Bahnen günstiger zu machen und Ausnahmen für Lieferverkehr zu schaffen. Alles in allem bin ich überzeugt, dass die autofreie Innenstadt kommen wird – entscheidend ist, dass niemand dabei auf der Strecke bleibt.",
    "voc": [
     [
      "verbannen",
@@ -1758,7 +1758,7 @@
     "eigene Meinung mit Begründung und Beispiel",
     "Konnektoren und Register passend (formell)"
    ],
-   "model": "Mit Bestürzung habe ich Ihren Artikel vom 5. Februar über die geplanten Kürzungen bei der Stadtbibliothek gelesen.\nFür viele Menschen ist die Bibliothek weit mehr als ein Ort zum Bücherausleihen. Schülerinnen und Schüler, die zu Hause keinen ruhigen Platz haben, machen dort ihre Hausaufgaben. Ältere Menschen lesen Zeitungen und treffen Bekannte. Und gerade für Zugewanderte wie mich ist sie unverzichtbar: Hier habe ich Deutsch-Lernmaterial, kostenloses WLAN und Hilfe beim Ausfüllen von Formularen gefunden.\nIch halte die Entscheidung deshalb für kurzsichtig, denn gerade die Abendstunden, die gestrichen werden sollen, nutzen Berufstätige. Statt die Öffnungszeiten zu kürzen, könnte die Stadt zum Beispiel Ehrenamtliche einbinden, Räume am Abend für Kurse vermieten oder Sponsoren aus der regionalen Wirtschaft gewinnen.\nIch appelliere daher an den Stadtrat, die Pläne noch einmal zu überdenken.\nAmal Darwish, Weststadt",
+   "model": "Mit Bestürzung habe ich Ihren Artikel vom 5. Februar über die geplanten Kürzungen bei der Stadtbibliothek gelesen.\nFür viele Menschen ist die Bibliothek weit mehr als ein Ort zum Bücherausleihen. Schülerinnen und Schüler, die zu Hause keinen ruhigen Platz haben, machen dort ihre Hausaufgaben. Ältere Menschen lesen Zeitungen und treffen Bekannte. Und gerade für Zugewanderte wie mich ist sie unverzichtbar: Hier habe ich Deutsch-Lernmaterial, kostenloses WLAN und Hilfe beim Ausfüllen von Formularen gefunden.\nIch halte die Entscheidung deshalb für kurzsichtig, denn gerade die Abendstunden, die gestrichen werden sollen, nutzen Berufstätige. Bereits heute sind die Arbeitsplätze an vielen Nachmittagen voll belegt. Wer erst nach 18 Uhr Zeit hat, könnte die Bibliothek künftig kaum noch besuchen. Statt die Öffnungszeiten zu kürzen, könnte die Stadt zum Beispiel Ehrenamtliche einbinden, Räume am Abend für Kurse vermieten oder Sponsoren aus der regionalen Wirtschaft gewinnen.\nIch appelliere daher an den Stadtrat, die Pläne noch einmal zu überdenken.\nAmal Darwish, Weststadt",
    "voc": [
     [
      "die Bestürzung",
@@ -1928,7 +1928,7 @@
     "klare Empfehlung mit Bedingungen",
     "ca. 230 Wörter, Absätze"
    ],
-   "model": "Die Frage, ob Unternehmen künstliche Intelligenz bei der Personalauswahl einsetzen dürfen, wird derzeit kontrovers diskutiert. Meiner Ansicht nach ist das nur unter strengen Bedingungen vertretbar.\nDass Firmen auf solche Programme setzen, lässt sich vor allem mit der Menge an Bewerbungen erklären. Große Unternehmen erhalten für eine einzige Stelle oft Hunderte von Unterlagen, deren Sichtung viel Zeit kostet. Ein Programm kann Lebensläufe in Sekunden nach Qualifikationen sortieren und so die Personalabteilung entlasten.\nDiesen Vorteilen stehen jedoch erhebliche Risiken gegenüber. Algorithmen lernen aus früheren Entscheidungen. Wurden in der Vergangenheit etwa bestimmte Gruppen benachteiligt, übernimmt das Programm diese Muster, ohne dass es jemand bemerkt. Hinzu kommt, dass Bewerber kaum nachvollziehen können, warum sie abgelehnt wurden.\nNicht zu unterschätzen ist außerdem die Frage der Verantwortung. Eine Absage darf nicht damit begründet werden, dass „der Computer“ entschieden habe. Verantwortlich bleibt stets das Unternehmen, und zwar ein Mensch, der die Entscheidung erklären kann.\nUnter der Voraussetzung, dass Programme nur zur Vorsortierung dienen, regelmäßig auf Benachteiligungen überprüft werden und Bewerber darüber informiert werden, halte ich ihren Einsatz für vertretbar. Die endgültige Entscheidung sollte jedoch immer bei Menschen liegen, zumal es bei einer Stelle nicht nur um Daten geht, sondern auch um Persönlichkeit.\nAbschließend möchte ich betonen, dass Technik die Auswahl fairer machen kann, aber nur, wenn wir sie bewusst kontrollieren.",
+   "model": "Die Frage, ob Unternehmen künstliche Intelligenz bei der Personalauswahl einsetzen dürfen, wird derzeit kontrovers diskutiert. Meiner Ansicht nach ist das nur unter strengen Bedingungen vertretbar.\nDass Firmen auf solche Programme setzen, lässt sich vor allem mit der Menge an Bewerbungen erklären. Große Unternehmen erhalten für eine einzige Stelle oft Hunderte von Unterlagen, deren Sichtung viel Zeit kostet. Ein Programm kann Lebensläufe in Sekunden nach Qualifikationen sortieren und so die Personalabteilung entlasten.\nDiesen Vorteilen stehen jedoch erhebliche Risiken gegenüber. Algorithmen lernen aus früheren Entscheidungen. Wurden in der Vergangenheit etwa bestimmte Gruppen benachteiligt, übernimmt das Programm diese Muster, ohne dass es jemand bemerkt. Hinzu kommt, dass Bewerber kaum nachvollziehen können, warum sie abgelehnt wurden.\nNicht zu unterschätzen ist außerdem die Frage der Verantwortung. Eine Absage darf nicht damit begründet werden, dass „der Computer“ entschieden habe. Verantwortlich bleibt stets das Unternehmen, und zwar ein Mensch, der die Entscheidung erklären kann.\nUnter der Voraussetzung, dass Programme nur zur Vorsortierung dienen, regelmäßig auf Benachteiligungen überprüft werden und Bewerber darüber informiert werden, halte ich ihren Einsatz für vertretbar. Die endgültige Entscheidung sollte jedoch immer bei Menschen liegen, zumal es bei einer Stelle nicht nur um Daten geht, sondern auch um Persönlichkeit. Ebenso wichtig sind Schulungen für alle, die mit solchen Programmen arbeiten.\nAbschließend möchte ich betonen, dass Technik die Auswahl fairer machen kann, aber nur, wenn wir sie bewusst kontrollieren.",
    "lv": "C1",
    "img": "gen/c1-w1.webp"
   },
@@ -1964,7 +1964,7 @@
     "Register: Sie, Konjunktiv II für Vorschläge",
     "ca. 120 Wörter"
    ],
-   "model": "Sehr geehrte Frau Dr. Brandt,\nvielen Dank für die Gelegenheit, an der Fortbildung „Projektmanagement“ teilzunehmen. Gern komme ich Ihrer Bitte um eine Rückmeldung nach.\nInhaltlich war die Schulung durchaus hilfreich, organisatorisch gab es jedoch zwei Probleme. Zum einen erhielten wir die Unterlagen erst am zweiten Tag, sodass eine Vorbereitung nicht möglich war. Zum anderen war der Raum für zwanzig Personen zu klein, und der Beamer fiel mehrmals aus.\nFür künftige Veranstaltungen würde ich vorschlagen, die Materialien eine Woche vorher per E-Mail zu verschicken und die Technik am Vortag zu prüfen. Bei der Planung der nächsten Fortbildung unterstütze ich Sie gern.\nMit freundlichen Grüßen\nAmira Saleh",
+   "model": "Sehr geehrte Frau Dr. Brandt,\nvielen Dank für die Gelegenheit, an der Fortbildung „Projektmanagement“ teilzunehmen. Gern komme ich Ihrer Bitte um eine Rückmeldung nach.\nInhaltlich war die Schulung durchaus hilfreich, organisatorisch gab es jedoch zwei Probleme. Zum einen erhielten wir die Unterlagen erst am zweiten Tag, sodass eine Vorbereitung nicht möglich war. Zum anderen war der Raum für zwanzig Personen zu klein, und der Beamer fiel mehrmals aus.\nFür künftige Veranstaltungen würde ich vorschlagen, die Materialien eine Woche vorher per E-Mail zu verschicken und die Technik am Vortag zu prüfen. So ließe sich die Zeit vor Ort deutlich besser nutzen. Bei der Planung der nächsten Fortbildung unterstütze ich Sie gern.\nMit freundlichen Grüßen\nAmira Saleh",
    "lv": "C1",
    "img": "gen/c1-w2.webp"
   },
@@ -2001,7 +2001,7 @@
     "Fazit mit Begründung",
     "ca. 270 Wörter"
    ],
-   "model": "In vielen europäischen Städten wird derzeit darüber diskutiert, ob private Autos aus den Innenstädten weitgehend verbannt werden sollten. Anlass sind Lärm, Luftverschmutzung und der Mangel an Platz für Fußgänger und Radfahrer.\nBefürworter verweisen darauf, dass autofreie Zonen die Lebensqualität deutlich erhöhen. Wo früher Parkplätze waren, entstehen Grünflächen, Spielplätze und Cafés. Beispiele aus Städten wie Pontevedra in Spanien zeigen, dass die Zahl der Unfälle stark gesunken ist und mehr Menschen zu Fuß einkaufen.\nKritiker wenden ein, dass Händler Kundschaft verlieren könnten, wenn diese nicht mehr direkt vor dem Geschäft parken kann. Besonders betroffen wären zudem ältere Menschen und Menschen mit Behinderung, für die weite Wege eine echte Hürde darstellen. Auch Familien, die mit kleinen Kindern Großeinkäufe erledigen, sehen ein Verbot skeptisch.\nEs ist allerdings zu bedenken, dass viele dieser Probleme lösbar sind. Ausnahmen für Lieferverkehr, Taxis und Menschen mit Behinderung, gute Busverbindungen und Parkhäuser am Rand der Innenstadt können die Nachteile weitgehend ausgleichen. Studien zeigen außerdem, dass Fußgänger häufiger in Geschäfte gehen als Autofahrer, sodass der Handel langfristig sogar profitieren kann.\nWägt man die Argumente gegeneinander ab, so überwiegen meines Erachtens die Vorteile, sofern die Umstellung schrittweise erfolgt und die Bedürfnisse aller Gruppen berücksichtigt werden. Ein abruptes Verbot ohne Alternativen würde dagegen vor allem jene treffen, die ohnehin wenig Möglichkeiten haben.",
+   "model": "In vielen europäischen Städten wird derzeit darüber diskutiert, ob private Autos aus den Innenstädten weitgehend verbannt werden sollten. Anlass sind Lärm, Luftverschmutzung und der Mangel an Platz für Fußgänger und Radfahrer.\nBefürworter verweisen darauf, dass autofreie Zonen die Lebensqualität deutlich erhöhen. Wo früher Parkplätze waren, entstehen Grünflächen, Spielplätze und Cafés. Beispiele aus Städten wie Pontevedra in Spanien zeigen, dass die Zahl der Unfälle stark gesunken ist und mehr Menschen zu Fuß einkaufen.\nKritiker wenden ein, dass Händler Kundschaft verlieren könnten, wenn diese nicht mehr direkt vor dem Geschäft parken kann. Besonders betroffen wären zudem ältere Menschen und Menschen mit Behinderung, für die weite Wege eine echte Hürde darstellen. Auch Familien, die mit kleinen Kindern Großeinkäufe erledigen, sehen ein Verbot skeptisch.\nEs ist allerdings zu bedenken, dass viele dieser Probleme lösbar sind. Ausnahmen für Lieferverkehr, Taxis und Menschen mit Behinderung, gute Busverbindungen und Parkhäuser am Rand der Innenstadt können die Nachteile weitgehend ausgleichen. Studien zeigen außerdem, dass Fußgänger häufiger in Geschäfte gehen als Autofahrer, sodass der Handel langfristig sogar profitieren kann.\nNicht vergessen werden darf außerdem die finanzielle Seite. Der Umbau von Straßen und der Ausbau des Nahverkehrs kosten viel Geld, das in manchen Städten fehlt. Andererseits sinken langfristig die Ausgaben für Straßenreparaturen, und auch das Gesundheitssystem wird entlastet, wenn die Luft sauberer wird und sich die Menschen mehr bewegen.\nWägt man die Argumente gegeneinander ab, so überwiegen meines Erachtens die Vorteile, sofern die Umstellung schrittweise erfolgt und die Bedürfnisse aller Gruppen berücksichtigt werden. Ein abruptes Verbot ohne Alternativen würde dagegen vor allem jene treffen, die ohnehin wenig Möglichkeiten haben.",
    "lv": "C1",
    "img": "gen/c1-w3.webp"
   },
@@ -2037,7 +2037,7 @@
     "alle Hauptpunkte",
     "ca. 140 Wörter"
    ],
-   "model": "Der Text befasst sich mit der Frage, wie Städte sich an Hitze und Starkregen anpassen können. Da Asphalt und Beton Wärme speichern und Regenwasser nicht versickern lassen, heizen sich Innenstädte stark auf, und bei Unwettern wird die Kanalisation überlastet.\nDas Konzept der „Schwammstadt“ sieht vor, Regenwasser nicht abzuleiten, sondern vor Ort zu speichern, etwa in begrünten Dächern oder unterirdischen Speichern. In trockenen Phasen verdunstet es und kühlt die Umgebung. Als Beispiel wird Kopenhagen genannt, wo Straßen im Notfall zu Kanälen werden.\nProblematisch sei allerdings der aufwendige Umbau bestehender Straßen; zudem gehörten viele Flächen Privatleuten. Fachleuten zufolge ist die Schwammstadt kein Allheilmittel, gilt aber als besonders wirksam, weil sie mehrere Probleme zugleich angeht.",
+   "model": "Der Text befasst sich mit der Frage, wie Städte sich an Hitze und Starkregen anpassen können. Da Asphalt und Beton Wärme speichern und Regenwasser nicht versickern lassen, heizen sich Innenstädte stark auf, und bei Unwettern wird die Kanalisation überlastet.\nDas Konzept der „Schwammstadt“ sieht vor, Regenwasser nicht abzuleiten, sondern vor Ort zu speichern, etwa in begrünten Dächern oder unterirdischen Speichern. In trockenen Phasen verdunstet es und kühlt die Umgebung. Auf diese Weise wird die Kanalisation entlastet, und gleichzeitig entstehen mehr Grünflächen. Als Beispiel wird Kopenhagen genannt, wo Straßen im Notfall zu Kanälen werden.\nProblematisch sei allerdings der aufwendige Umbau bestehender Straßen; zudem gehörten viele Flächen Privatleuten. Fachleuten zufolge ist die Schwammstadt kein Allheilmittel, gilt aber als besonders wirksam, weil sie mehrere Probleme zugleich angeht.",
    "lv": "C1",
    "img": "gen/c1-w4.webp"
   },
@@ -2111,7 +2111,7 @@
     "konkrete Vorschläge",
     "ca. 230 Wörter"
    ],
-   "model": "Aus der Umfrage geht hervor, dass inzwischen 62 Prozent der Befragten Nachrichten vor allem in sozialen Netzwerken lesen. 2015 waren es lediglich 25 Prozent; der Anteil hat sich also mehr als verdoppelt.\nDies dürfte unter anderem darauf zurückzuführen sein, dass fast jeder ein Smartphone besitzt und Nachrichten dort kostenlos und jederzeit verfügbar sind. Hinzu kommt, dass viele Menschen keine Zeitung mehr abonnieren und Informationen lieber kurz und mit Bildern aufnehmen.\nDaraus ergibt sich die Gefahr, dass wir vor allem sehen, was Algorithmen für uns auswählen. Wer immer nur Beiträge erhält, die seine Meinung bestätigen, nimmt andere Sichtweisen kaum noch wahr. Zudem verbreiten sich falsche Informationen in Netzwerken oft schneller als ihre Richtigstellung.\nIn meinem Herkunftsland Marokko zeigt sich ein ähnliches Bild. Besonders junge Menschen informieren sich fast ausschließlich über Video-Plattformen, während Ältere noch Fernsehnachrichten schauen. Seriöse Quellen sind dort allerdings häufig nur auf Französisch oder Arabisch verfügbar, was die Auswahl zusätzlich einschränkt.\nUm Medienkompetenz zu fördern, wäre es sinnvoll, das Thema fest im Unterricht zu verankern, etwa durch Übungen, in denen Jugendliche Quellen überprüfen. Auch öffentlich-rechtliche Sender könnten ihre Inhalte stärker dort anbieten, wo junge Menschen sich aufhalten.\nLetztlich liegt es aber auch an jedem Einzelnen, vor dem Teilen kurz innezuhalten und zu fragen, woher eine Nachricht stammt.",
+   "model": "Aus der Umfrage geht hervor, dass inzwischen 62 Prozent der Befragten Nachrichten vor allem in sozialen Netzwerken lesen. 2015 waren es lediglich 25 Prozent; der Anteil hat sich also mehr als verdoppelt.\nDies dürfte unter anderem darauf zurückzuführen sein, dass fast jeder ein Smartphone besitzt und Nachrichten dort kostenlos und jederzeit verfügbar sind. Hinzu kommt, dass viele Menschen keine Zeitung mehr abonnieren und Informationen lieber kurz und mit Bildern aufnehmen.\nDaraus ergibt sich die Gefahr, dass wir vor allem sehen, was Algorithmen für uns auswählen. Wer immer nur Beiträge erhält, die seine Meinung bestätigen, nimmt andere Sichtweisen kaum noch wahr. Viele merken dabei gar nicht, wie einseitig ihr Bild von einem Thema allmählich wird. Zudem verbreiten sich falsche Informationen in Netzwerken oft schneller als ihre Richtigstellung.\nIn meinem Herkunftsland Marokko zeigt sich ein ähnliches Bild. Besonders junge Menschen informieren sich fast ausschließlich über Video-Plattformen, während Ältere noch Fernsehnachrichten schauen. Seriöse Quellen sind dort allerdings häufig nur auf Französisch oder Arabisch verfügbar, was die Auswahl zusätzlich einschränkt.\nUm Medienkompetenz zu fördern, wäre es sinnvoll, das Thema fest im Unterricht zu verankern, etwa durch Übungen, in denen Jugendliche Quellen überprüfen. Auch öffentlich-rechtliche Sender könnten ihre Inhalte stärker dort anbieten, wo junge Menschen sich aufhalten.\nLetztlich liegt es aber auch an jedem Einzelnen, vor dem Teilen kurz innezuhalten und zu fragen, woher eine Nachricht stammt.",
    "lv": "C1",
    "img": "gen/c1-w6.webp"
   },
@@ -2184,7 +2184,7 @@
     "keine Meinung",
     "ca. 170 Wörter"
    ],
-   "model": "Ergebnisprotokoll der Teambesprechung vom 30. Januar\nTeilnehmende: Frau Roth, Herr Ali, Frau Nowak, Herr Schulz, Frau Haddad\nZiel der Besprechung war die Planung der Einführung des neuen Kundenverwaltungsprogramms.\n1. Start: Es wurde beschlossen, das Programm ab dem 1. März zu nutzen. Ab diesem Tag werden keine Daten mehr im alten System erfasst.\n2. Schulung: Für alle Mitarbeitenden werden zwei Schulungstermine angeboten. Die Teilnahme an mindestens einem Termin ist verpflichtend. Zuständig für die Organisation: Frau Roth.\n3. Offene Punkte: Offen bleibt die Frage, wie die Daten aus dem alten System übernommen werden können. Insbesondere die alte Kundenliste enthält doppelte Einträge, die vorher bereinigt werden müssen. Zuständig: Herr Ali (IT). Bis zum nächsten Treffen wird ein Vorschlag zur Datenübernahme erarbeitet.\n4. Nächster Termin: Das nächste Treffen findet am 15. Februar um 10 Uhr im Besprechungsraum 2 statt.\nProtokoll: Lina Haddad",
+   "model": "Ergebnisprotokoll der Teambesprechung vom 30. Januar\nTeilnehmende: Frau Roth, Herr Ali, Frau Nowak, Herr Schulz, Frau Haddad\nZiel der Besprechung war die Planung der Einführung des neuen Kundenverwaltungsprogramms. Das neue Programm soll die Arbeit mit Kundendaten vereinfachen und Fehler bei der Eingabe verringern.\n1. Start: Es wurde beschlossen, das Programm ab dem 1. März zu nutzen. Ab diesem Tag werden keine Daten mehr im alten System erfasst.\n2. Schulung: Für alle Mitarbeitenden werden zwei Schulungstermine angeboten. Die Teilnahme an mindestens einem Termin ist verpflichtend. Zuständig für die Organisation: Frau Roth.\n3. Offene Punkte: Offen bleibt die Frage, wie die Daten aus dem alten System übernommen werden können. Da die alte Kundenliste doppelte Einträge enthält, muss sie vorher bereinigt werden. Zuständig: Herr Ali (IT). Bis zum nächsten Treffen wird ein Vorschlag zur Datenübernahme erarbeitet.\n4. Nächster Termin: Das nächste Treffen findet am 15. Februar um 10 Uhr im Besprechungsraum 2 statt.\nProtokoll: Lina Haddad",
    "lv": "C1",
    "img": "gen/c1-w8.webp"
   },
@@ -2221,7 +2221,7 @@
     "Konzessivsatz (so … auch, obgleich, dennoch)",
     "ca. 230 Wörter, Absätze"
    ],
-   "model": "In den vergangenen Jahren hat sich das Studium grundlegend gewandelt. Aufgezeichnete Vorlesungen, digitale Sprechstunden und gemeinsame Dokumente gehören inzwischen an vielen Hochschulen zum Alltag. Ob man deshalb ganz auf Vorlesungen im Hörsaal verzichten sollte, halte ich jedoch für fraglich.\nVon Online-Angeboten profitieren insbesondere diejenigen, die neben dem Studium arbeiten, Kinder betreuen oder weit entfernt wohnen. Auch für internationale Studierende ist es hilfreich, eine Aufzeichnung anhalten und schwierige Stellen wiederholen zu können. Hinzu kommt, dass überfüllte Hörsäle entlastet werden.\nSo überzeugend diese Argumente klingen mögen, sie zeigen nur eine Seite. Was dabei häufig übersehen wird, ist die soziale Bedeutung der Hochschule. Wer allein vor dem Bildschirm sitzt, stellt seltener Fragen und findet schwerer Anschluss. Gerade im ersten Semester entscheiden Lerngruppen oft darüber, ob jemand durchhält. Außerdem verlangt das Lernen zu Hause ein hohes Maß an Selbstdisziplin, das nicht alle von Anfang an mitbringen.\nStatt beide Formen gegeneinander auszuspielen, sollte man ihre Stärken verbinden. Denkbar wäre beispielsweise ein Modell, bei dem die Grundlagen als Video bereitstehen, während die Zeit vor Ort für Diskussionen, Übungen und Projekte genutzt wird. Voraussetzung dafür ist allerdings, dass Lehrende entsprechend geschult werden und alle Studierenden über die nötige Technik verfügen.\nMein Fazit lautet daher: Digitale Vorlesungen sind eine wertvolle Ergänzung, sie können die Begegnung auf dem Campus aber nicht ersetzen.",
+   "model": "In den vergangenen Jahren hat sich das Studium grundlegend gewandelt. Aufgezeichnete Vorlesungen, digitale Sprechstunden und gemeinsame Dokumente gehören inzwischen an vielen Hochschulen zum Alltag. Ob man deshalb ganz auf Vorlesungen im Hörsaal verzichten sollte, halte ich jedoch für fraglich.\nVon Online-Angeboten profitieren insbesondere diejenigen, die neben dem Studium arbeiten, Kinder betreuen oder weit entfernt wohnen. Auch für internationale Studierende ist es hilfreich, eine Aufzeichnung anhalten und schwierige Stellen wiederholen zu können. Hinzu kommt, dass überfüllte Hörsäle entlastet werden.\nSo überzeugend diese Argumente klingen mögen, sie zeigen nur eine Seite. Was dabei häufig übersehen wird, ist die soziale Bedeutung der Hochschule. Wer allein vor dem Bildschirm sitzt, stellt seltener Fragen und findet schwerer Anschluss. Auch Rückfragen lassen sich im direkten Gespräch meist schneller klären. Gerade im ersten Semester entscheiden Lerngruppen oft darüber, ob jemand durchhält. Außerdem verlangt das Lernen zu Hause ein hohes Maß an Selbstdisziplin, das nicht alle von Anfang an mitbringen.\nStatt beide Formen gegeneinander auszuspielen, sollte man ihre Stärken verbinden. Denkbar wäre beispielsweise ein Modell, bei dem die Grundlagen als Video bereitstehen, während die Zeit vor Ort für Diskussionen, Übungen und Projekte genutzt wird. Voraussetzung dafür ist allerdings, dass Lehrende entsprechend geschult werden und alle Studierenden über die nötige Technik verfügen.\nMein Fazit lautet daher: Digitale Vorlesungen sind eine wertvolle Ergänzung, sie können die Begegnung auf dem Campus aber nicht ersetzen.",
    "lv": "C1",
    "img": "gen/c1-w9.webp"
   },
@@ -2256,7 +2256,7 @@
     "höflicher Konjunktiv",
     "Grußformel"
    ],
-   "model": "Betreff: Antrag auf befristete Reduzierung meiner Arbeitszeit\n\nSehr geehrte Frau Dr. Lindner,\n\nhiermit möchte ich Sie bitten, meine wöchentliche Arbeitszeit von März bis August von 40 auf 30 Stunden zu reduzieren. Ich beabsichtige, in diesem Zeitraum eine berufsbegleitende Weiterbildung im Projektmanagement zu absolvieren.\n\nDie dort erworbenen Kenntnisse kämen unmittelbar unserer Abteilung zugute, da im Herbst die Umstellung auf das neue Bestellsystem ansteht und dafür eine Projektleitung benötigt wird.\n\nUm einen reibungslosen Ablauf zu gewährleisten, schlage ich vor, die Betreuung der Bestandskunden vorübergehend mit Herrn Aydin zu teilen. Er hat sich dazu bereits bereit erklärt. Dringende Anfragen würde ich weiterhin selbst übernehmen.\n\nÜber die Möglichkeit, die Einzelheiten in einem persönlichen Gespräch zu klären, würde ich mich freuen.\n\nMit freundlichen Grüßen\nSamir Haddad",
+   "model": "Betreff: Antrag auf befristete Reduzierung meiner Arbeitszeit\n\nSehr geehrte Frau Dr. Lindner,\n\nhiermit möchte ich Sie bitten, meine wöchentliche Arbeitszeit von März bis August von 40 auf 30 Stunden zu reduzieren. Ich beabsichtige, in diesem Zeitraum eine berufsbegleitende Weiterbildung im Projektmanagement zu absolvieren.\n\nDie dort erworbenen Kenntnisse kämen unmittelbar unserer Abteilung zugute, da im Herbst die Umstellung auf das neue Bestellsystem ansteht und dafür eine Projektleitung benötigt wird.\n\nUm einen reibungslosen Ablauf zu gewährleisten, schlage ich vor, die Betreuung der Bestandskunden vorübergehend mit Herrn Aydin zu teilen. Er hat sich dazu bereits bereit erklärt, sodass keine zusätzlichen Kosten entstehen. Dringende Anfragen würde ich weiterhin selbst übernehmen.\n\nÜber die Möglichkeit, die Einzelheiten in einem persönlichen Gespräch zu klären, würde ich mich freuen.\n\nMit freundlichen Grüßen\nSamir Haddad",
    "lv": "C1",
    "img": "gen/c1-w10.webp"
   },
@@ -2293,7 +2293,7 @@
     "Schlussfolgerung statt Wiederholung",
     "Genitivpräpositionen (angesichts, infolge, aufgrund)"
    ],
-   "model": "Angesichts des Mangels an Pflegekräften, Ärztinnen und Handwerkern werben viele europäische Länder gezielt um Fachkräfte aus dem Ausland. Was für die einen eine Lösung ist, empfinden die anderen als Verlust. Doch lässt sich das so einfach gegenüberstellen?\nAuf den ersten Blick scheint das Zielland eindeutig zu profitieren. Offene Stellen werden besetzt, ohne dass der Staat die gesamte Ausbildung bezahlen musste. Darüber hinaus zahlen die Zugewanderten Steuern und Sozialabgaben und bringen neue Perspektiven in die Betriebe ein.\nDem steht gegenüber, dass im Herkunftsland genau diese Menschen fehlen. Besonders spürbar ist das in ländlichen Regionen, in denen eine einzige Ärztin für Tausende von Patienten zuständig sein kann. Hinzu kommen die Kosten einer Ausbildung, deren Ertrag nun einem anderen Land zugutekommt.\nAllerdings greift diese Sichtweise zu kurz, denn sie übersieht die Menschen selbst. Aus Sicht der Betroffenen geht es um bessere Arbeitsbedingungen, um Sicherheit und um die Zukunft ihrer Kinder. Viele unterstützen ihre Familien finanziell, und manche kehren nach einigen Jahren mit Erfahrung und Kontakten zurück. Ihnen den Weg zu versperren, wäre weder gerecht noch sinnvoll.\nDaraus lässt sich schließen, dass nicht die Migration als solche das Problem ist, sondern ihre Gestaltung. Es käme darauf an, faire Vereinbarungen zu treffen, bei denen das Zielland beispielsweise Ausbildungsplätze im Herkunftsland mitfinanziert. Werden zugleich Abschlüsse zügig anerkannt und Rückkehrende unterstützt, können tatsächlich alle Seiten gewinnen.",
+   "model": "Angesichts des Mangels an Pflegekräften, Ärztinnen und Handwerkern werben viele europäische Länder gezielt um Fachkräfte aus dem Ausland. Was für die einen eine Lösung ist, empfinden die anderen als Verlust. Doch lässt sich das so einfach gegenüberstellen?\nAuf den ersten Blick scheint das Zielland eindeutig zu profitieren. Offene Stellen werden besetzt, ohne dass der Staat die gesamte Ausbildung bezahlen musste. Darüber hinaus zahlen die Zugewanderten Steuern und Sozialabgaben und bringen neue Perspektiven in die Betriebe ein.\nDem steht gegenüber, dass im Herkunftsland genau diese Menschen fehlen. Besonders spürbar ist das in ländlichen Regionen, in denen eine einzige Ärztin für Tausende von Patienten zuständig sein kann. Hinzu kommen die Kosten einer Ausbildung, deren Ertrag nun einem anderen Land zugutekommt.\nAllerdings greift diese Sichtweise zu kurz, denn sie übersieht die Menschen selbst. Aus Sicht der Betroffenen geht es um bessere Arbeitsbedingungen, um Sicherheit und um die Zukunft ihrer Kinder. Viele unterstützen ihre Familien finanziell, und manche kehren nach einigen Jahren mit Erfahrung und Kontakten zurück. Dieses Wissen kommt später wiederum Krankenhäusern, Schulen und Betrieben in der Heimat zugute. Ihnen den Weg zu versperren, wäre weder gerecht noch sinnvoll.\nDaraus lässt sich schließen, dass nicht die Migration als solche das Problem ist, sondern ihre Gestaltung. Es käme darauf an, faire Vereinbarungen zu treffen, bei denen das Zielland beispielsweise Ausbildungsplätze im Herkunftsland mitfinanziert. Werden zugleich Abschlüsse zügig anerkannt und Rückkehrende unterstützt, können tatsächlich alle Seiten gewinnen.",
    "lv": "C1",
    "img": "gen/c1-w11.webp"
   },
@@ -2330,7 +2330,7 @@
     "machbare Alternative",
     "Anrede und Schluss"
    ],
-   "model": "Sehr geehrte Mitglieder des Stadtrats,\n\ndas kürzlich vorgestellte Gutachten empfiehlt, die sechs Stadtteilbibliotheken zu schließen. Die Verfasser argumentieren, die Zahl der Ausleihen gehe zurück, während die Nachfrage nach digitalen Angeboten steige. Eine moderne Zentralbibliothek sei daher wirtschaftlicher.\n\nZu begrüßen ist zweifellos, dass die Stadt in digitale Medien investieren möchte. Längere Öffnungszeiten und ein größeres Angebot an E-Books kämen vielen Berufstätigen entgegen.\n\nUnberücksichtigt bleibt jedoch, dass Bibliotheken längst mehr sind als Orte der Ausleihe. In unserem Stadtteil machen Kinder dort ihre Hausaufgaben, Neuzugewanderte üben Deutsch, und ältere Menschen lassen sich bei Online-Formularen helfen. Insbesondere für diejenigen, die zu Hause weder Ruhe noch einen Computer haben, hätte eine Schließung zur Folge, dass sie den Zugang zu Bildung teilweise verlören. Eine Fahrt ins Zentrum ist für Grundschulkinder allein kaum zumutbar.\n\nIch rege daher an, eine abgestufte Lösung zu prüfen: Drei gut besuchte Standorte könnten erhalten und mit digitalen Arbeitsplätzen ausgestattet werden, während die übrigen durch einen Bücherbus ersetzt würden. Zusätzlich sollten die Nutzerinnen und Nutzer befragt werden, bevor eine endgültige Entscheidung fällt.\n\nVor diesem Hintergrund bitte ich Sie, dem Vorschlag in seiner jetzigen Form nicht zuzustimmen.\n\nMit freundlichen Grüßen\nLeila Mansour",
+   "model": "Sehr geehrte Mitglieder des Stadtrats,\n\ndas kürzlich vorgestellte Gutachten empfiehlt, die sechs Stadtteilbibliotheken zu schließen. Die Verfasser argumentieren, die Zahl der Ausleihen gehe zurück, während die Nachfrage nach digitalen Angeboten steige. Eine moderne Zentralbibliothek sei daher wirtschaftlicher.\n\nZu begrüßen ist zweifellos, dass die Stadt in digitale Medien investieren möchte. Längere Öffnungszeiten und ein größeres Angebot an E-Books kämen vielen Berufstätigen entgegen.\n\nUnberücksichtigt bleibt jedoch, dass Bibliotheken längst mehr sind als Orte der Ausleihe. In unserem Stadtteil machen Kinder dort ihre Hausaufgaben, Neuzugewanderte üben Deutsch, und ältere Menschen lassen sich bei Online-Formularen helfen. Insbesondere für diejenigen, die zu Hause weder Ruhe noch einen Computer haben, hätte eine Schließung zur Folge, dass sie den Zugang zu Bildung teilweise verlören. Eine Fahrt ins Zentrum ist für Grundschulkinder allein kaum zumutbar. Für viele ältere Bewohner ginge zudem ein wichtiger Treffpunkt in ihrer unmittelbaren Nachbarschaft verloren.\n\nIch rege daher an, eine abgestufte Lösung zu prüfen: Drei gut besuchte Standorte könnten erhalten und mit digitalen Arbeitsplätzen ausgestattet werden, während die übrigen durch einen Bücherbus ersetzt würden. Zusätzlich sollten die Nutzerinnen und Nutzer befragt werden, bevor eine endgültige Entscheidung fällt.\n\nVor diesem Hintergrund bitte ich Sie, dem Vorschlag in seiner jetzigen Form nicht zuzustimmen.\n\nMit freundlichen Grüßen\nLeila Mansour",
    "lv": "C1",
    "img": "gen/c1-w12.webp"
   }

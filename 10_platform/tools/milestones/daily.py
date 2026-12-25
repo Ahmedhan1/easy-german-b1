@@ -321,6 +321,14 @@ def pages(vol, lang):
                 if not d: kbput(w, [kbt(b, [u], mins=60)]); continue
                 d.update(kind="study", title=T("نموذج امتحان من الكتاب", "Model test from the book", "Modelltest aus dem Buch"), goal=T("أحل نموذجًا كاملًا في ساعة وأعرف أين أفقد الدرجات.", "Do a whole model test in one hour and see where I lose points.", "Einen Modelltest in einer Stunde lösen und sehen, wo ich Punkte verliere."), tasks=[warm(), kbt(b, [u], mins=60)] + [x for x in d["tasks"] if x["k"] == "fun"],
                     out=[T("حللت النموذج في ساعة واحدة وبدون قاموس.", "I did the test in one hour without a dictionary.", "Ich habe den Test in einer Stunde ohne Wörterbuch gelöst."), T("كتبت أخطائي في ورقة، وعرفت الجزء الذي سأتدرب عليه.", "I wrote down my mistakes and know which part to practise.", "Ich habe meine Fehler notiert und weiß, welchen Teil ich übe.")]); d["min"] = sum(x["m"] for x in d["tasks"] if not x.get("o"))
+        else:   # no book of model tests for this level: the exams 1 to 3 of the app get the quiet days of weeks 3, 5 and 7, number 4 is the one of the last week (the package promises four)
+            for no, w in enumerate((3, 5, 7), 1):
+                d = next(d for d in out if d["w"] == w and d["kind"] == "free")
+                d.update(kind="study", title=T(f"الامتحان التجريبي {no} من 4", f"Mock exam {no} of 4", f"Probeprüfung {no} von 4"), goal=T("أحل امتحانًا كاملًا بالوقت وأعرف أين أفقد الدرجات.", "Do a whole exam against the clock and see where I lose points.", "Eine ganze Prüfung auf Zeit machen und sehen, wo ich Punkte verliere."), tasks=[warm(), tk("mock", f"Modelltest {lv} · {no}", ["prep", lv, f"mock{no}"])] + [x for x in d["tasks"] if x["k"] == "fun"],
+                    out=[T("كتبت درجتي في كل جزء.", "I noted my score in every part.", "Ich habe mein Ergebnis pro Teil notiert."), T("عرفت الجزء الذي سأتدرب عليه هذا الأسبوع.", "I know which part to practise next.", "Ich weiß, welchen Teil ich als Nächstes übe.")]); d["min"] = sum(x["m"] for x in d["tasks"] if not x.get("o"))
+            for d in out:
+                for x in d["tasks"]:
+                    if x["k"] == "mock" and x["go"][-1] == "mock": x["go"][-1] = "mock4"; x["t"] = f"Modelltest {lv} · 4"
         assert len(out) == 60, len(out); return out
 
     # ---------- speaking club: four topics in thirty days
