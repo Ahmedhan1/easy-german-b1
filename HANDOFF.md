@@ -3,7 +3,16 @@
 Branch `claude/modest-newton-xiq6q4` (from `improve/platform-qa` @ 0876ce8d). Head: see `git log -1`. main: only dr.yml changed.
 The original Codex workspace was not available; all work was rebuilt from 0876ce8d.
 
-## State 2026-12-24 night (read this first): full review by zones, client's complaints, new design
+## State 2026-12-25 (read this first): plan complete, Arabic of the books and the Germany guide
+- **Live:** website Pages: head of this branch (rollback `4d2ae5fe` = a4e463cb, before that ae986d5f, `5c459bb2`). Books Worker = ae986d5f (rollback `76b9e9e2`), Pages `easydeutsch` `9226c7f5` (rollback `43c824a5`), 30 KV overlay keys.
+- **Plan:** every lesson, text, dialogue, task, playlist and job field of a level has its day (`fill` in `daily.py`); the exam package holds every lesson of its level too; new volume `c1-90-12` (Pro C1 with 12 session days). 30 volumes x 3 languages.
+- **Trainer book:** rebuilt completely (102 PDFs). The C1 books had still followed an older order of the grammar topics. After any change of a course: rebuild and upload `trainer_book.py`, not only the plan.
+- **Arabic:** book explanations (`05_digital/scale/i18n/ar`), exercise instructions (`instructions.tsv`), meanings (`answers.tsv`), Germany guide, job course: simple standard Arabic. Build with `build_i18n.py` on the private book data (30 keys).
+- **Checked:** 994 chapter views in Arabic without an error, 1,598 choice questions, 204 match exercises solved in the browser.
+- **Open:** 375 English instruction lines in B1/B2 books (the German one stands above them); 5 recordings to hear; coarse words in books 14/1, 15/4, 8/17, 9/20 and alcohol in picture lines 9/7, 24/9; no live session dates; course book steps for exam-b2.
+- **Not tested:** signed-in live account (Turnstile), real Meet call, real payment, iPhone Safari.
+
+## State 2026-12-24 night: full review by zones, client's complaints, new design
 - **Live:** website Pages `5c459bb2` = commit 470ba60c (rollback `1ec0b308`). Books Worker `easygerman-a1` `76b9e9e2` (rollback `0e69f4be`), Pages `easydeutsch` `43c824a5` (rollback `e2c14ec3`). live_smoke 97 (statistics host blocked here; an old copy of the unversioned `learn.js`, the versioned one is right), seo 235, bots 186.
 - **Client's complaints:** writing on the course book pages is always on (`reader/kursbuch.js`, test `kbwrite`); the trainer's page, file and reports count everything since the first day (test `trainer_progress`); a homework handed in on the homework page ticks its step at once (`today.js` OLD, test `handin_bar`).
 - **Packages:** `komplett` always opens A1 to C1, also with an old row; a second order joins the running plan (`joinPlan`, test `plan_orders`); sessions can be booked 5 days before their plan day; renewal button; phone numbers in all spellings (`phoneForms`).

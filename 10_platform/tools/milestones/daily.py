@@ -12,7 +12,7 @@ import plans as P
 from plans import COURSE, GOAL, IDX, TOC, KIDS, HIRE, OFF, LV, L as LEARN, J
 ROOT = Path(__file__).resolve().parents[2]
 CB = json.loads((Path(__file__).parent / "coursebooks.json").read_text(encoding="utf-8"))
-VOLS = ["a1-60-0", "a2-90-0", "b1-90-0", "b2-90-0", "c1-90-0", "a1-60-8", "a1-90-12", "a2-90-12", "b1-90-12", "b2-90-12", "a2-75-10", "b1-75-10", "b2-75-10", "c1-75-10",
+VOLS = ["a1-60-0", "a2-90-0", "b1-90-0", "b2-90-0", "c1-90-0", "a1-60-8", "a1-90-12", "a2-90-12", "b1-90-12", "b2-90-12", "c1-90-12", "a2-75-10", "b1-75-10", "b2-75-10", "c1-75-10",
         "a1-90-10p", "a2-90-10p", "b1-90-10p", "b2-90-10p", "c1-90-10p", "exam-b1", "exam-b2", "career", "club-a1", "club-a2", "club-b1", "club-b2", "club-c1", "kids", "kids-pro"]
 # package (+ level) → volume; the same table is in _worker.js (dailyVol)
 SECN = {"words": ("كلمات", "Words", "Wörter"), "gram": ("قواعد", "Grammar", "Grammatik"), "voc": ("مفردات", "Vocabulary", "Wortschatz"), "read": ("قراءة", "Reading", "Lesen"), "hear": ("استماع", "Listening", "Hören"), "fun": ("فيديو", "Video", "Video"), "dict": ("إملاء", "Dictation", "Diktat"),
@@ -311,6 +311,9 @@ def pages(vol, lang):
         add("final", 8, T("كتابة وكلام بالوقت", "Writing and speaking, timed", "Schreiben und Sprechen auf Zeit"), T("أنهي الجزأين في وقتهما.", "Finish both parts in time.", "Beide Teile in der Zeit schaffen."), [item(lv, nxt("write")), item(lv, nxt("speak"))], out=[T("سلّمت الاثنين قبل انتهاء الوقت.", "Both handed in before time was up.", "Beides rechtzeitig abgegeben.")])
         add("final", 8, T("الأوراق والهدوء", "Papers and calm", "Unterlagen und Ruhe"), T("كل شيء جاهز للغد.", "Everything is ready for tomorrow.", "Alles ist bereit für morgen."), [tk("rep", T("اقرأ نصائح كل جزء مرة أخيرة", "Read the tips once more", "Die Tipps noch einmal lesen"), ["prep", lv], hw=T("جهّز بطاقة الهوية وقلمين والعنوان، ونم مبكرًا.", "Get your ID, two pens and the address ready, and sleep early.", "Ausweis, zwei Stifte und Adresse bereitlegen, früh schlafen."))], out=[T("حقيبتي جاهزة وأعرف الطريق.", "My bag is packed and I know the way.", "Die Tasche ist gepackt und ich kenne den Weg.")])
         add("final", 8, T("يوم الامتحان", "Exam day", "Prüfungstag"), T("أتنفس، أقرأ كل سؤال مرتين، وأجيب عن كل شيء.", "Breathe, read each question twice, answer everything.", "Durchatmen, jede Frage zweimal lesen, alles beantworten."), [tk("mis", T("بعد الامتحان اكتب لنا كيف كان", "Tell us how it went afterwards", "Schreib uns danach, wie es war"), ["msgs"], hw="", mins=5)], out=[T("فعلتها!", "I did it!", "Geschafft!")])
+        has = {tuple(x["p"]) for d in out for x in d["tasks"] if x.get("p")}   # nobody goes to the exam with a lesson of the level left out
+        for i in [i for k in ("gram", "read", "hear", "write", "speak") for i in it(k) if (lv, k, i["id"]) not in has]:
+            d = min((d for d in out if d["kind"] == "study" and d["w"] > 1), key=lambda d: (d["min"] + 30 * any(x["k"] == i["k"] for x in d["tasks"]), d["n"])); x = item(lv, i); d["tasks"].append(x); d["min"] += x["m"]
         if lv in CB["tests"]:
             b = CB["tests"][lv]
             for w, u in enumerate(b[2], 1): kbput(w, [kbt(b, [u], mins=60)])

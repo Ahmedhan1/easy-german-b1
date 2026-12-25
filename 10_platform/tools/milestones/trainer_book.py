@@ -13,7 +13,7 @@ import plans as P, daily as DY, render as RD, pikepdf
 from daily_pdf import IC
 from plans import COURSE, GOAL, IDX, KIDS, APP
 E = lambda s: html.escape(str(s or ""), quote=True); ADM = "https://dabeideutsch.com/admin/"; ROOT = DY.ROOT
-PK = {"pro": ["a1-90-12", "a2-90-12", "b1-90-12", "b2-90-12"], "ziel": ["a1-60-8", "a2-90-12", "b1-90-12", "career"], "komplett": ["a1-60-8", "a2-75-10", "b1-75-10", "b2-75-10", "c1-75-10"], "exam": ["exam-b1", "exam-b2"],
+PK = {"pro": ["a1-90-12", "a2-90-12", "b1-90-12", "b2-90-12", "c1-90-12"], "ziel": ["a1-60-8", "a2-90-12", "b1-90-12", "career"], "komplett": ["a1-60-8", "a2-75-10", "b1-75-10", "b2-75-10", "c1-75-10"], "exam": ["exam-b1", "exam-b2"],
       "club": ["club-a1", "club-a2", "club-b1", "club-b2", "club-c1"], "private": ["a1-90-10p", "a2-90-10p", "b1-90-10p", "b2-90-10p", "c1-90-10p"], "kids_pro": ["kids-pro"]}
 NAME = {"pro": "Pro + Trainer", "ziel": "Ziel Deutschland", "komplett": "Komplett A1 → C1", "exam": "Prüfungstraining", "club": "Speaking Club", "private": "1:1 Privat", "kids_pro": "Kinder + Trainer"}
 # who the student is and how this package works (shown in front of the book)

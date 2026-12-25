@@ -1511,7 +1511,7 @@ async function sectionsFor(env, kind, pkg) {
   return SECTIONS.filter((k) => (kind === "trial" ? P[k].trial : kind === "paid" ? P[k].pkgs === "*" || P[k].pkgs.includes(id) : false));
 }
 // the daily plan of a package (tools/milestones/daily.py): its volumes in order, <level>-<days>-<sessions> or a special one
-const DAILY = ["a1-60-0", "a2-90-0", "b1-90-0", "b2-90-0", "c1-90-0", "a1-60-8", "a1-90-12", "a2-90-12", "b1-90-12", "b2-90-12", "a2-75-10", "b1-75-10", "b2-75-10", "c1-75-10", "a1-90-10p", "a2-90-10p", "b1-90-10p", "b2-90-10p", "c1-90-10p", "exam-b1", "exam-b2", "career", "club-a1", "club-a2", "club-b1", "club-b2", "club-c1", "kids", "kids-pro"];
+const DAILY = ["a1-60-0", "a2-90-0", "b1-90-0", "b2-90-0", "c1-90-0", "a1-60-8", "a1-90-12", "a2-90-12", "b1-90-12", "b2-90-12", "c1-90-12", "a2-75-10", "b1-75-10", "b2-75-10", "c1-75-10", "a1-90-10p", "a2-90-10p", "b1-90-10p", "b2-90-10p", "c1-90-10p", "exam-b1", "exam-b2", "career", "club-a1", "club-a2", "club-b1", "club-b2", "club-c1", "kids", "kids-pro"];
 /** @param {any} e an enrolment @returns {string[]} */
 function dailyVols(e) {
   if (!e) return [];
@@ -1524,7 +1524,7 @@ function dailyVols(e) {
   if (/^private/.test(id)) return f((l) => l + "-90-10p");
   if (/^ziel/.test(id)) return [...f((l) => l + (l === "a1" ? "-60-8" : "-90-12")), "career"];
   if (/^komplett/.test(id) || (L.length > 3 && n >= 24)) return f((l) => l + (l === "a1" ? "-60-8" : "-75-10"));
-  if (/^pro/.test(id) || (L.length < 4 && n >= 8)) return f((l) => l + (l === "c1" ? "-90-0" : "-90-12"));   // no C1 volume with 12 sessions: the full C1 plan, the sessions stand on the page of the day
+  if (/^pro/.test(id) || (L.length < 4 && n >= 8)) return f((l) => l + "-90-12");
   return f((l) => l + (l === "a1" ? "-60-0" : "-90-0"));
 }
 // ---------- the student's day: one calculation for the student (/api/me/day) and for the team (/api/admin/desk, /api/admin/student),
