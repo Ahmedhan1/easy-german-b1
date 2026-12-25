@@ -27,11 +27,11 @@
     var h = location.hostname, main = /^books\./.test(h) ? "https://" + h.slice(6) + "/app/#back" : "https://dabeideutsch.com/app/#back";   // back to the lesson and the place the reader came from
     var L = { en: ["Library", "My course"], ar: ["المكتبة", "العودة إلى المنصة"], de: ["Bibliothek", "Mein Kurs"] }[lang] || ["Library", "My course"];
     var n = document.createElement("nav"); n.className = "dabei-home"; n.setAttribute("aria-label", "dabei Deutsch");
-    n.innerHTML = '<a href="/">📚 ' + L[0] + '</a><a href="' + main + '">← ' + L[1] + "</a>";
+    n.innerHTML = '<a href="/" class="dabei-lib" aria-label="' + L[0] + '">📚 <span>' + L[0] + '</span></a><a href="' + main + '">← ' + L[1] + "</a>";
     var css = document.createElement("style");
     css.textContent = ".dabei-home{position:fixed;z-index:9990;bottom:14px;inset-inline-start:14px;display:flex;gap:6px;font:600 14px/1 system-ui,sans-serif}" +
       ".dabei-home a{background:#14213D;color:#fff;text-decoration:none;padding:10px 14px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.25);min-height:44px;display:flex;align-items:center}" +
-      ".dabei-home a:focus-visible{outline:3px solid #F5B700;outline-offset:2px}@media print{.dabei-home{display:none}}";
+      ".dabei-lib{gap:6px}@media(max-width:560px){.dabei-dock .dabei-lib span{display:none}.dabei-dock .dabei-lib{flex:none}.dabei-dock .dabei-nx{flex:1 1 44%;max-width:none}}.dabei-home a:focus-visible{outline:3px solid #F5B700;outline-offset:2px}@media print{.dabei-home{display:none}}";
     document.head.appendChild(css);
     (document.body ? Promise.resolve() : new Promise(function (r) { document.addEventListener("DOMContentLoaded", r); })).then(function () { document.body.appendChild(n); });
   })();
@@ -625,7 +625,7 @@
       ".dabei-txm{margin:12px 0;border:1.5px solid #cfd8cf;border-radius:12px;background:#fff;overflow:hidden}.dabei-txm>.dabei-txh{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;font-weight:700;background:#f4f7f4}" +
       ".dabei-txm>.dabei-txh button{font:600 14px system-ui,sans-serif;border:1px solid #1E5631;background:#fff;color:#1E5631;border-radius:999px;padding:6px 14px;min-height:36px}" +
       ".dabei-txm .transcript{max-height:46vh!important;overflow:auto!important;padding:0 10px}.dabei-txm.fold .transcript,.dabei-txm.fold .toggles,.dabei-txm.fold .notice{display:none}" +
-      ".dabei-txm .seg{opacity:1!important}.dabei-dock{display:flex}.dabei-dock .dabei-nx{background:#F5B700!important;color:#0B1222!important;margin-inline-start:auto;max-width:56vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}" +
+      ".dabei-txm .seg{opacity:1!important}.dabei-dock{display:flex}.dabei-dock .dabei-nx{background:#F5B700!important;color:#0B1222!important;margin-inline-start:auto;max-width:56vw;min-width:0}@media(max-width:560px){.dabei-dock .dabei-nx{max-width:none}}.dabei-dock .dabei-nx{flex-direction:column;align-items:stretch;justify-content:center;line-height:1.3}.dabei-nx span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center}" +
       "@media (min-width:901px){.dabei-home{left:0;right:0;bottom:0;inset-inline-start:0;padding:8px 18px;background:rgba(255,255,255,.97);box-shadow:0 -2px 12px rgba(0,0,0,.12)}body{padding-bottom:64px}.sidebar{max-height:calc(100vh - 128px)!important}}" +
       "@media (max-width:900px){.dabei-home{left:0;right:0;bottom:0;inset-inline-start:0;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);box-shadow:0 -2px 12px rgba(0,0,0,.12);border-radius:0}.dabei-home a{padding:10px 12px;font-size:13px}body{padding-bottom:76px}}";
     document.head.appendChild(css);
@@ -647,7 +647,8 @@
       if (!nx) { if (f) f.remove(); return; }
       if (!f) { f = document.createElement("a"); f.className = "dabei-nx"; home.appendChild(f); home.classList.add("dabei-dock");
         f.addEventListener("click", function () { if ((f.getAttribute("href") || "").charAt(0) === "#") setTimeout(function () { window.scrollTo(0, 0); }, 0); }); }
-      if (f.getAttribute("href") !== nx.getAttribute("href")) { f.setAttribute("href", nx.getAttribute("href")); f.textContent = nx.textContent.replace(/^(Next|Weiter|التالي)\s*:\s*/, MT[3] + ": "); f.title = nx.textContent; }
+      if (f.getAttribute("href") !== nx.getAttribute("href")) { f.setAttribute("href", nx.getAttribute("href")); var tx = nx.textContent.replace(/^(Next|Weiter|التالي)\s*:\s*/, MT[3] + ": ").replace(/\s*→\s*$/, ""), cu = tx.indexOf(":"), ra = /^[\u0600-\u06FF]/.test(tx);
+        f.textContent = ""; [[cu < 0 ? tx : tx.slice(0, cu) + (ra ? " ←" : " →"), ra ? "rtl" : "ltr"], [cu < 0 ? "" : tx.slice(cu + 1).trim(), "ltr"]].forEach(function (q) { if (!q[0]) return; var sp = document.createElement("span"); sp.dir = q[1]; sp.textContent = q[0]; f.appendChild(sp); }); f.title = nx.textContent; }
     }
   }
   // ---------- «Sätze bauen»: other orders that are correct German too ("Pizza ist …" / "… ist Pizza"), read by hand for every sentence
