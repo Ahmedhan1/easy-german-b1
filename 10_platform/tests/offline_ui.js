@@ -20,6 +20,7 @@ assert.equal(new URL(base).hostname,'127.0.0.1');
     assert(await p.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth));
     if(process.env.SHOTS)await p.screenshot({path:process.env.SHOTS+'/'+name+'-'+lang+'.png'});
    };
+   await p.route('**/shop/img/*',r=>r.abort());   // the covers are our own files now: the drawn cover must still stand in when one does not load
    await p.goto(base+'/shop/');
    await p.waitForFunction(()=>[...document.querySelectorAll('img[data-fallback]')].some(im=>im.complete && im.naturalWidth>0));
    await check('shop');

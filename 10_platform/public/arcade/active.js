@@ -33,9 +33,10 @@
       const el = document.createElement("div"); el.className = "act-ask"; el.setAttribute("role", "group"); el.setAttribute("aria-label", o.title);
       el.innerHTML = `<div class="act-h"><b>${esc(o.title)}</b><button type="button" class="act-re" aria-label="${T.again}">🔊</button></div>${o.html || ""}<div class="act-o">${o.opts.map((x, i) => `<button type="button" class="act-b" data-ax="${i}" ${o.optLang ? `lang="${o.optLang}" dir="ltr"` : `dir="auto"`}>${esc(x.t)}</button>`).join("")}</div><p class="act-r" role="status"></p>`;
       host.append(el); el.querySelector(".act-re").onclick = (e) => { e.stopPropagation(); o.play(); };
-      const bs = [...el.querySelectorAll("[data-ax]")]; bs[0].focus({ preventScroll: true });
+      const bs = [...el.querySelectorAll("[data-ax]")]; bs[0].focus({ preventScroll: true }); const t0 = performance.now();
       bs.forEach((b) => (b.onclick = async (e) => {
-        e.stopPropagation(); const x = o.opts[+b.dataset.ax], good = o.opts.findIndex((y) => y.ok); bs.forEach((y) => (y.disabled = true));
+        e.stopPropagation(); if (!e.detail && performance.now() - t0 < 400) return;   // the key press that went on to the next step must not answer the new question
+        const x = o.opts[+b.dataset.ax], good = o.opts.findIndex((y) => y.ok); bs.forEach((y) => (y.disabled = true));
         b.classList.add(x.ok ? "good" : "bad"); bs[good].classList.add("good"); const g = el.querySelector(".act-g"); if (g) { g.textContent = o.opts[good].t; g.classList.add("in"); }
         el.querySelector(".act-r").innerHTML = x.ok ? T.ok : `${esc(o.wrong)}: <bdi${o.optLang ? ` lang="${o.optLang}"` : ""}>${esc(o.opts[good].t)}</bdi>`;
         if (o.fx) o.fx(!!x.ok); if (window.AFX && x.ok) AFX.burst(b, 10, "ok");

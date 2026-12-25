@@ -4,7 +4,7 @@
   document.addEventListener('error', event => {
     const img = event.target;
     if (!(img instanceof HTMLImageElement)) return;
-    const match = /^https:\/\/books\.dabeideutsch\.com\/band(\d+)\/img\/cover\.jpg$/.exec(img.src);
+    const match = /\/shop\/img\/c(\d+)\.webp$/.exec(img.src);
     if (!match) return;
     const number = Number(match[1]);
     const [ink,accent] = palettes[(number - 1) % palettes.length] || palettes[0];

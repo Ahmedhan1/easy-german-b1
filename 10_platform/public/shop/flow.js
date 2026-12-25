@@ -29,7 +29,7 @@
       payT: "Bezahlen und Beleg hochladen", amt: "Betrag", s1: "Überweise den genauen Betrag mit InstaPay", acct: "Kontoname", openIP: "Zahlungslink öffnen", s2: "Beleg hochladen", ref: "Transaktionsnr. (optional)", up: "Beleg hochladen", upOk: "Beleg erhalten ✓ Wir prüfen ihn.", s3: "Oder per WhatsApp schicken", waBtn: "Per WhatsApp senden",
       why: "Unser Hinweis", content: "Inhalt", method: "Zahlungsart", help: "Hilfe nötig?", helpX: "Schreib uns per WhatsApp mit deiner Bestellnummer.", all: "Alle Bestellungen", pkg: "Abo", nf: "Diese Bestellung gehört nicht zu deinem Konto.", upd: "Zuletzt aktualisiert", login: "Melde dich an, um deine Bestellungen zu sehen" },
   }[lang] || {};
-  const unit = o => o.unit || (o.currency === "EGP" || !o.currency ? (lang === "ar" ? "ج.م" : "EGP") : o.currency), cover = (n) => `https://books.dabeideutsch.com/band${n}/img/cover.jpg`;
+  const unit = o => o.unit || (o.currency === "EGP" || !o.currency ? (lang === "ar" ? "ج.م" : "EGP") : o.currency), cover = (n) => `/shop/img/c${n}.webp`;
   const api = async (p, o = {}) => { const r = await fetch("/api/shop/" + p + (p.includes("?") ? "&" : "?") + "lang=" + lang, { headers: o.body && !(o.body instanceof Blob) ? { "Content-Type": "application/json" } : o.headers || {}, ...o, body: o.body && !(o.body instanceof Blob) ? JSON.stringify(o.body) : o.body });
     const j = await r.json().catch(() => ({ ok: false })); if (r.status === 401) j.login = true; return j; };
   const toast = (m, ok = true) => { const el = document.createElement("div"); el.className = "toast " + (ok ? "ok" : "bad"); el.setAttribute("role", "status"); el.textContent = m; document.body.appendChild(el); setTimeout(() => el.remove(), 5000); };

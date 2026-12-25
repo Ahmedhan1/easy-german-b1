@@ -49,7 +49,7 @@ body:not(:has(>header.top)){padding-top:112px}
 @media(max-width:640px){.cartbtn{bottom:14px;inset-inline-end:14px;padding:10px 14px}.grid{grid-template-columns:repeat(2,1fr);gap:10px}.bk .tt{font-size:13.5px}}
 </style>
 <link rel="stylesheet" href="/assets/ds.css?v=3d5ccb3f45">
-<script src="/shop/covers.js?v=b569bf1f88"></script>
+<script src="/shop/covers.js?v=f53e55b6c4"></script>
 </head>
 <body>
 <section class="shop-hero"><div class="wrap"><h1 id="hT">كتب ألماني PDF كاملة – من A1 إلى B2</h1><p id="hS">نفس كتبنا التفاعلية بصيغة PDF تحمّلها وتذاكر منها في أي مكان: فيديوهات ألمانية حقيقية بالتوقيت، نص كل حوار، مفردات، قواعد، تمارين، والحلول في آخر الكتاب.</p><div class="pills" id="hP"><span><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-check"/></svg> فهرس يُضغط عليه</span><span><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-check"/></svg> رابط لكل فيديو بالثانية</span><span><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-check"/></svg> تمارين + حلول</span><span><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-check"/></svg> قاموس الكلمات في النهاية</span><span><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-check"/></svg> تُطبع A4</span></div><div class="price" id="hPr"><span style="visibility:hidden">&nbsp;<b>000</b>&nbsp;</span></div></div></section>
@@ -110,7 +110,7 @@ body:not(:has(>header.top)){padding-top:112px}
   }[lang] || {};
   $("#hT").textContent = X.hT; $("#hS").textContent = X.hS; $("#hP").innerHTML = X.pills.map((p) => `<span>${icon("check")} ${esc(p)}</span>`).join("");
   await DD.mount("/shop/");
-  const unit = o => o.unit || (o.currency === "EGP" || !o.currency ? (lang === "ar" ? "ج.م" : "EGP") : o.currency), cover = (n) => `https://books.dabeideutsch.com/band${n}/img/cover.jpg`;
+  const unit = o => o.unit || (o.currency === "EGP" || !o.currency ? (lang === "ar" ? "ج.م" : "EGP") : o.currency), cover = (n) => `/shop/img/c${n}.webp`;
   const api = async (p, o = {}) => { const r = await fetch("/api/shop/" + p + (p.includes("?") ? "&" : "?") + "lang=" + lang, { headers: o.body && !(o.body instanceof Blob) ? { "Content-Type": "application/json" } : o.headers || {}, ...o, body: o.body && !(o.body instanceof Blob) ? JSON.stringify(o.body) : o.body });
     const j = await r.json().catch(() => ({ ok: false })); if (r.status === 401) j.login = true; return j; };
   const toast = (m, ok = true) => { const el = document.createElement("div"); el.className = "card"; el.setAttribute("role", "status"); el.style.cssText = `position:fixed;bottom:80px;left:50%;transform:translateX(-50%);z-index:99;max-width:min(520px,92vw);border-color:${ok ? "#9ED9B8" : "#F5C2C9"};box-shadow:0 12px 30px rgba(0,0,0,.18)`; el.textContent = m; document.body.appendChild(el); setTimeout(() => el.remove(), 5000); };
