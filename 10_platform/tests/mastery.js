@@ -61,9 +61,9 @@ const QK = ['gram', 'voc', 'read', 'hear', 'fun', 'test'];
   // ---- 1. the start: lesson 1 open, lesson 2 locked, week 2 locked
   let S = (await call('/api/me/course?lv=A1', null, S1)).j;
   ok('course state: A1, 8 weeks, under the course rules, 0 %', S && S.ok && S.n === 8 && S.gate === true && S.pct === 0, S && JSON.stringify({ n: S.n, gate: S.gate, pct: S.pct }));
-  const c1 = core(S, 1), first = c1[0], second = c1[1];
+  const c1 = core(S, 1), first = c1[0], li = c1.findIndex((o) => o.lock), second = c1[li];   // the lessons of today and the next three days of the plan are open, the first one after them is locked
   ok('lesson 1 is open and is the «continue» step', !first.lock && S.next && S.next.k === first.k && S.next.id === first.id, JSON.stringify(S.next));
-  ok('lesson 2 stays locked before lesson 1 is passed (reason: the lesson before)', second.lock && second.lock.r === 'prev' && second.lock.id === first.id, JSON.stringify(second.lock));
+  ok('a lesson of a later day stays locked before lesson 1 is passed (reason: the lesson before)', li > 0 && second.lock.r === 'prev', JSON.stringify(second.lock));
   ok('week 2 is locked (reason: week 1)', !S.weeks[1].open && items(S, 2).filter((o) => o.k !== 'exam').every((o) => o.lock && o.lock.r === 'week' && o.lock.w === 1));
   ok('week 1 lessons follow the course order (grammar first, homework lessons inside)', first.k === 'gram' && c1.some((o) => o.k === 'write' && o.hw) && c1.some((o) => o.k === 'speak' && o.hw));
   // ---- 2. no skipping: the lesson files and the API
@@ -78,7 +78,7 @@ const QK = ['gram', 'voc', 'read', 'hear', 'fun', 'test'];
   ok('API: marking a locked lesson is refused (403 locked)', r.s === 403 && r.j && r.j.error === 'locked', r.s + ' ' + JSON.stringify(r.j).slice(0, 60));
   r = await call('/api/me/learn', { data: { gram: { [first.id]: 100, [second.id]: 100 } } }, S1);
   S = (await call('/api/me/course?lv=A1', null, S1)).j;
-  ok('API: writing «100 %» into the progress store does not pass a lesson', core(S, 1)[0].st !== 'pass' && core(S, 1)[1].lock, core(S, 1)[0].st);
+  ok('API: writing «100 %» into the progress store does not pass a lesson', core(S, 1)[0].st !== 'pass' && core(S, 1)[li].lock, core(S, 1)[0].st);
   const hwr = (await call('/api/me/assignments', null, S1)).j, w2hw = hwr.items.find((a) => a.week === 2 && a.required);
   ok('homework list: required homework of week 2 is shown locked', w2hw && w2hw.lock && w2hw.lock.r === 'week', JSON.stringify(w2hw && w2hw.lock));
   r = await call('/api/me/submit', { assignment_id: w2hw.id, text: 'Ich heiße Mona und ich wohne in Kairo. [mock-score:95]', lang: 'en' }, S1);
@@ -89,7 +89,7 @@ const QK = ['gram', 'voc', 'read', 'hear', 'fun', 'test'];
   r = await check(S1, 'A1', first.k, first.id, answers(Q1, need - 1));
   ok(`quiz: ${need - 1}/${n} (${Math.floor(((need - 1) * 100) / n)} %) stays locked`, r.j && r.j.ok && r.j.pass === false && r.j.keys === null && r.j.res.filter(Boolean).length === need - 1, JSON.stringify(r.j).slice(0, 80));
   S = (await call('/api/me/course?lv=A1', null, S1)).j;
-  ok('after a failed try lesson 2 is still locked, best score kept', core(S, 1)[1].lock && core(S, 1)[0].best === r.j.score);
+  ok('after a failed try the later lesson is still locked, best score kept', core(S, 1)[li].lock && core(S, 1)[0].best === r.j.score);
   r = await check(S1, 'A1', first.k, first.id, answers(Q1, need));
   ok(`quiz: ${need}/${n} (${Math.floor((need * 100) / n)} %, ≥ 80 %) passes and sends the answers and explanations`, r.j && r.j.pass === true && Array.isArray(r.j.keys) && r.j.keys.length === n, JSON.stringify(r.j).slice(0, 80));
   S = (await call('/api/me/course?lv=A1', null, S1)).j;

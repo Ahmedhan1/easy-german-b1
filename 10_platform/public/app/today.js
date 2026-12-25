@@ -96,7 +96,7 @@ window.DDToday = (X) => {
     const t = find(st), les = st.id != null, L = t && !t.o ? must() : []; if (!t && !les) return;
     const b = document.createElement("div"); b.id = "stepBar"; b.setAttribute("role", "navigation"); b.setAttribute("aria-label", T.my);
     const ask = les ? `<button type="button" class="btn sm as" data-ask aria-label="${T.ask}">💬 <span>${T.ask}</span></button>` : "";
-    const home1 = `<button type="button" class="bk" data-home aria-label="${T.back}"><span class="l1">${T.back}</span><span class="l2">${lang === "ar" ? "→" : "←"} ${T.my}</span></button>`;
+    const home1 = `<button type="button" class="bk" data-home><span class="l1">${T.back}</span><span class="l2">${lang === "ar" ? "→" : "←"} ${T.my}</span></button>`;
     if (L.length) b.innerHTML = `${home1}<b>${T.step(L.indexOf(t) + 1, L.length)}</b>${ask}<button type="button" class="btn gold sm" data-next>${T.nxt} ${A1}</button>`;
     else { b.className = "ask"; b.innerHTML = home1 + (ME.enrollment ? ask : ""); }
     BAR = b; V.prepend(b);

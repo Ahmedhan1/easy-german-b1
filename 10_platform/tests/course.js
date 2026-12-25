@@ -41,7 +41,7 @@ const G = JSON.parse(fs.readFileSync(__dirname + '/../public/learn/grammar.json'
       ok(lg + ': every week holds that week\'s homework items (hwplan.json)', !bad.length, bad.slice(0, 3).join(' ')); }
     ok(lg + ': every A1 grammar topic is a lesson of some week', await p.evaluate((ids) => ids.every((id) => document.querySelector(`.course .crow[data-lgo='["gram","A1","${id}"]']`)), G.filter((g) => g.lv === 'A1').map((g) => g.id)));
     ok(lg + ': the last week ends with the level exam; the mock exam is extra practice there', await p.$$eval('#cw8 > ol.cl .crow', (bs) => { const g = bs.map((x) => x.dataset.lgo); return g[g.length - 1] === '["exam"]' && !g.some((x) => /"mock"/.test(x)); }) && !!(await p.$('#cw8 .cx .crow[data-lgo*="mock"]')));
-    if (lg === 'ar') ok('ar: week 2 is shown locked with its reason; lesson 1 open, lesson 2 locked', await p.$eval('#cw2', (e) => e.classList.contains('wlk') && !!e.querySelector('.cwl')) && await p.$$eval('#cw1 > ol.cl .crow', (bs) => !bs[0].classList.contains('clk') && bs[1].classList.contains('clk')));
+    if (lg === 'ar') ok('ar: week 2 is shown locked with its reason; lesson 1 open, the first lesson after the open days locked', await p.$eval('#cw2', (e) => e.classList.contains('wlk') && !!e.querySelector('.cwl')) && await p.$$eval('#cw1 > ol.cl .crow', (bs) => !bs[0].classList.contains('clk') && bs.some((b) => b.classList.contains('clk'))));
     if (lg === 'ar') ok('ar: German lesson titles line up on the right like their labels (RTL)', await p.$eval('#cw1 .crow .ct', (e) => getComputedStyle(e).textAlign === 'right' && getComputedStyle(e).direction === 'ltr'));
     ok(lg + ': course page fits the screen', (await over()) <= 1);
     // a lesson inside the course: position, previous / next, back to the outline
@@ -55,9 +55,12 @@ const G = JSON.parse(fs.readFileSync(__dirname + '/../public/learn/grammar.json'
     ok(lg + ': first lesson has «next» and no «previous»', (await p.$$('#cNav .btn.navy')).length === 1 && (await p.$$('#cNav .btn.soft:not(#cBm)')).length === 1);
     ok(lg + ': lesson page fits the screen', (await over()) <= 1);
     if (lg === 'ar') {   // lesson 2 is locked: «next» explains why; lesson 1 is passed in the browser (marked on the server)
+      // the last open lesson has a locked one behind it
+      const own = await p.evaluate(() => location.hash); const lastOpen = await p.evaluate(() => fetch('/api/me/course?lv=A1').then((r) => r.json()).then((S) => { const l = S.weeks[0].items.filter((o) => !o.opt && o.k !== 'exam'), i = l.findIndex((o) => o.lock); return { a: [l[i - 1].k, 'A1', l[i - 1].id], t: l[i].lock.t }; }));
+      await p.evaluate((g) => { const b = document.createElement('button'); b.dataset.lgo = JSON.stringify(g); document.body.append(b); b.click(); setTimeout(() => b.remove(), 5e3); }, lastOpen.a); await p.waitForFunction(() => (document.querySelector('#cNav .btn.navy') || document.body).classList.contains('clk')); await p.waitForTimeout(800);
       await nav(); await p.waitForSelector('#seqDlg');
-      ok('ar: «next» to the locked lesson 2 opens the «why locked» dialog naming lesson 1', /🔒/.test(await p.textContent('#seqDlg')) && (await p.textContent('#seqDlg')).includes(G.find((g) => g.lv === 'A1').de) && !!(await p.$('#cNav')), (await p.textContent('#seqDlg')).slice(0, 90));
-      await p.click('#seqNo');
+      ok('ar: «next» to a locked lesson opens the «why locked» dialog and names the lesson before', /🔒/.test(await p.textContent('#seqDlg')) && (await p.textContent('#seqDlg')).includes(lastOpen.t || G.find((g) => g.lv === 'A1').de) && !!(await p.$('#cNav')), (await p.textContent('#seqDlg')).slice(0, 90));
+      await p.click('#seqNo'); await p.evaluate((g) => { const b = document.createElement('button'); b.dataset.lgo = g; document.body.append(b); b.click(); b.remove(); }, JSON.stringify(['gram', 'A1', G.find((g) => g.lv === 'A1').id])); await p.waitForSelector(`#qz-g-${G.find((g) => g.lv === 'A1').id}`); void own;
       const g1 = G.find((g) => g.lv === 'A1'), pick = async (good) => { for (const [i, q] of g1.q.entries()) { if (q.t === 'order') { if (i < good) for (const w of q.o) await p.locator(`#qz-g-${g1.id} .qz`).nth(i).locator('.ordP').getByText(w, { exact: true }).first().click(); continue; } const want = i < good ? q.o[q.a] : q.o.find((x, k) => k !== q.a);
         await p.locator(`#qz-g-${g1.id} .qz`).nth(i).locator('.o', { hasText: want }).first().click(); } };
       ok('ar: the quiz of the open lesson comes without answers (server marks it)', !!(await p.$(`#qz-g-${g1.id}[data-srv="1"]`)) && !(await p.$(`#qz-g-${g1.id} .qz[data-a]`)));

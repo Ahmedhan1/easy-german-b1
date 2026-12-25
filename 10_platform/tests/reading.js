@@ -141,7 +141,7 @@ const findTok = (a, s) => { for (const [pi, row] of a.paras.entries()) for (cons
     await call('/api/me/vocab', { a: id, pi: ab.pi, ti: ab.ti }, D); await call('/api/me/reading/report', { a: id, pi: ab.pi, ti: ab.ti, note: 'x' }, D);
     const rows = () => ['reading_progress', 'user_vocab', 'xp_events', 'reports'].map((t) => sql(`SELECT COUNT(*) n FROM ${t} WHERE user_id = ${du.id}`)[0].n);
     const had = rows();
-    const del = await call('/api/admin/students', { id: du.id, action: 'delete', confirm: du.phone }, A);
+    const del = await call('/api/admin/students', { id: du.id, action: 'delete', confirm: du.phone, force: true }, A);
     ok('deleting an account removes its reading progress, words, XP and reports', had.every((n) => n > 0) && del.j && del.j.ok && rows().every((n) => n === 0), JSON.stringify({ had, after: rows(), del: del.j }));
 
     // ---- the reader in the browser: Arabic phone, English desktop

@@ -50,7 +50,7 @@ const DS = (() => { const w = {}; new Function('window', 'document', 'Audio', 'f
     // home: «today» card
     await p.goto(L + '/app/#home'); await p.waitForSelector('#tdSteps', { timeout: 15000 }).catch(() => {});
     ok(lg + ': home shows the steps of the day', !!(await p.$('#tdSteps li.now')));
-    if (vp.width > 900) ok(lg + ': nav shows its groups, every one open', await p.$$eval('#nav details.ngd', (g) => g.length >= 3 && g.every((x) => x.open)));
+    if (vp.width > 900) ok(lg + ': nav shows its groups, folded: only today is in front', await p.$$eval('#nav details.ngd', (g) => g.length >= 3 && g.every((x) => !x.open)), await p.$$eval('#nav details.ngd', (g) => g.map((x) => x.open + ':' + x.textContent.slice(0, 40)).join(' | ')));
     // learning path
     await openTab(p, 'learn'); await p.waitForSelector('.lw');
     ok(lg + ': learning path has 13 steps (grammar first, then vocabulary)', (await p.$$('.lw')).length === 13 && /gram/.test(await p.$eval('.lw [data-lgo]', (e) => e.dataset.lgo)));
@@ -193,6 +193,7 @@ const DS = (() => { const w = {}; new Function('window', 'document', 'Audio', 'f
     const c = await b.newContext({ viewport: { width: 360, height: 780 } }); await c.addCookies(cookies);
     await c.addInitScript(() => { try { localStorage.setItem('dd_test_skip', String(Date.now())); localStorage.setItem('lang', 'ar'); localStorage.setItem('dd_lang', 'ar'); } catch (e) {} });
     const p = await c.newPage(); p.on('pageerror', (e) => e.message === 'gis is not defined' || errs.push('beruf: ' + e.message));
+    require('./fixture').sql(`UPDATE enrollments SET current_level = 'B1' WHERE user_id = (SELECT id FROM users WHERE email = 'learn${ts}@example.com')`);   // German for work opens with level A2
     await p.goto(L + '/app/'); await openTab(p, 'beruf');
     await p.waitForSelector('[data-lgo*="pflege"]');
     ok('beruf: field list shows all fields', (await p.$$('[data-lgo]')).length >= BJ.fields.length);

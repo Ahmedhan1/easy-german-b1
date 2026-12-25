@@ -58,7 +58,7 @@ let pass = 0, fail = 0; const ok = (n, c, x = '') => { c ? pass++ : fail++; cons
     const st = await p.evaluate(() => Promise.all(['/learn/lv/A2/reading.json', '/learn/lv/B1/reading.json'].map((u) => fetch(u).then((r) => r.status))));
     ok('A2 content opens, B1 stays closed', JSON.stringify(st) === '[200,403]', JSON.stringify(st));
     await p.goto(L + '/app/?lang=en#home'); await p.reload(); await p.waitForTimeout(2500);
-    ok('student app: subscribed now (no locked tabs)', (await p.$$('#nav button.lk')).length === 0);
+    ok('student app: subscribed now (only the work sections of a later level wait)', (await p.$$eval('#nav button.lk', (x) => x.map((y) => y.dataset.v))).every((v) => ['beruf', 'interview', 'hire', 'jobs'].includes(v)));
     ok('message to the student', sql(`SELECT COUNT(*) n FROM messages WHERE user_id = (SELECT id FROM users WHERE email = '${email}') AND body LIKE '%فُعّل%'`)[0].n >= 1);
     ok('no JS errors', !errs.length, errs.join(' | '));
   } finally { await b.close(); }

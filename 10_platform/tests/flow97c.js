@@ -48,13 +48,13 @@ const register = async (p, tag) => { const ts = String(Date.now()).slice(-7) + M
     await p1.goto(L + '/app/?lang=en#gram'); await p1.waitForSelector('#view [data-lgo]', { timeout: 20000 }); await p1.waitForTimeout(800);
     ok('the first lesson of the course (grammar) is open', !(await p1.$eval('#view [data-lgo*="\\"a1-"]', (e) => e.classList.contains('clk')).catch(() => true)));
     await p1.goto(L + '/app/?lang=en#read'); await p1.waitForSelector('#view .clk'); await p1.waitForTimeout(500);
-    await (await p1.$$('#view .clk')).pop().click(); await p1.waitForSelector('#seqDlg', { timeout: 5000 }).catch(() => {});
-    ok('a later lesson opens the «still locked» dialog with what is missing', !!(await p1.$('#seqDlg')) && /still locked/i.test(await p1.textContent('#seqDlg')) && !!(await p1.$('#seqDlg #seqGo')));
-    await p1.click('#seqGo'); await p1.waitForTimeout(1500);
+    await (await p1.$$('#view .clk')).pop().click(); await p1.waitForSelector('#seqDlg, #tdLock', { timeout: 5000 }).catch(() => {});
+    ok('a later lesson opens the «still locked» dialog with what is missing', /locked|opens/i.test((await p1.textContent('#seqDlg, #tdLock').catch(() => '')) || '') && !!(await p1.$('#seqDlg #seqGo, #tdLock [data-h]')));
+    const byPlan = !!(await p1.$('#tdLock')); await p1.click('#seqGo, #tdLock [data-h]'); await p1.waitForTimeout(1500);   // the plan's own dialog leads to «my day»
     const hs = await p1.evaluate(() => history.state);
-    ok('«go to that step» opens the step the student is on', !(await p1.$('#seqDlg')) && !!hs && !!hs.id && !(await p1.$('#view .clk[aria-current]')) && (!step || !step.id || String(hs.id) === String(step.id)), JSON.stringify(hs) + ' next=' + JSON.stringify(step));
-    await p1.goto(L + '/app/?lang=en#read'); await p1.waitForSelector('#view .clk'); await (await p1.$$('#view .clk'))[0].click(); await p1.waitForSelector('#seqDlg');
-    await p1.click('#seqNo'); ok('«not now» closes the dialog', !(await p1.$('#seqDlg')));
+    ok('«go to that step» opens the step the student is on (or the day page with it)', byPlan ? !!(await p1.$('#tdSteps')) : !(await p1.$('#seqDlg')) && !!hs && !!hs.id && !(await p1.$('#view .clk[aria-current]')) && (!step || !step.id || String(hs.id) === String(step.id)), JSON.stringify(hs) + ' next=' + JSON.stringify(step));
+    await p1.goto(L + '/app/?lang=en#read'); await p1.waitForSelector('#view .clk'); await (await p1.$$('#view .clk'))[0].click(); await p1.waitForSelector('#seqDlg, #tdLock');
+    await p1.click('#seqNo, #tdLock [data-c]'); ok('«not now» closes the dialog', !(await p1.$('#seqDlg, #tdLock')));
     ok('no sideways scrolling on the phone', await p1.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1));
 
     // ---------------- 2. the free trial: small taste + blurred locked rest ----------------

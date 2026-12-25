@@ -30,7 +30,7 @@ const SH = process.env.SHOTS;
 
     // PQ-26 grading queue
     await p.evaluate(() => document.querySelector('.side button[data-v="queue"]').click()); await p.waitForFunction(() => document.body.textContent.includes('Queue Late'), null, { timeout: 15000 });   // wait for the student, not for the new markup, so the old page fails on the checks
-    const q = await p.evaluate((name) => { const row = [...document.querySelectorAll('.odrow')].find((x) => x.textContent.includes(name)); if (!row) return null;
+    const q = await p.evaluate((name) => { const row = [...document.querySelectorAll('.odrow')].find((x) => x.textContent.includes(name)); if (!row) return null; row.querySelectorAll('details').forEach((d) => { d.open = true; });   // the list is folded, one tap opens it
       const ul = row.querySelector('ul.odl'); if (!ul) return { items: 0, titles: [], note: 'no list' }; const btn = row.querySelector('a.btn'), lr = ul.getBoundingClientRect(), br = btn ? btn.getBoundingClientRect() : null;
       return { items: ul.querySelectorAll('li').length, titles: [...ul.querySelectorAll('li')].map((x) => x.textContent), overlap: br ? !(br.bottom <= lr.top || br.top >= lr.bottom || br.right <= lr.left || br.left >= lr.right) : false,
         btnH: br ? br.height : 0, below: br ? br.top >= lr.bottom - 0.5 : false, inside: [...ul.querySelectorAll('li')].every((li) => { const r = li.getBoundingClientRect(); return r.left >= lr.left - 0.5 && r.right <= lr.right + 0.5; }), sx: Math.max(document.documentElement.scrollWidth, innerWidth) - visualViewport.width }; }, 'Queue');

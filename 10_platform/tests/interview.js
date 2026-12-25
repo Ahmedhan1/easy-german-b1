@@ -34,7 +34,7 @@ const cookies = (c) => c.split('; ').filter(Boolean).map((p) => { const [k, ...v
     const P2 = await reg('i2'); await enrol(P2.email, ['B1'], 'pro');
     ok('trial: interview bank refused', (await st('/learn/lv/paid/interview.json', T.c)) === 403);
     ok('package a1: interview bank refused', (await st('/learn/lv/paid/interview.json', P1.c)) === 403);
-    ok('package a1: job German still open', (await st('/learn/lv/paid/beruf.json', P1.c)) === 200);
+    ok('package a1: job German waits for level A2 (refused by the server)', (await st('/learn/lv/paid/beruf.json', P1.c)) >= 402);
     ok('package a1: feedback endpoint refused (plan)', (await call('/api/me/interview', { audio_key: 'hw/x.webm', track: 'visum', q: 'vi1' }, P1.c)).r.status === 403);
     ok('guest: bank refused', (await st('/learn/lv/paid/interview.json', '')) === 403);
     const bank = (await call('/learn/lv/paid/interview.json', null, P2.c)).j;
@@ -49,7 +49,7 @@ const cookies = (c) => c.split('; ').filter(Boolean).map((p) => { const [k, ...v
     // the tab: locked for a1, open for pro
     const c1 = await b.newContext({ ...devices['Pixel 7'] }); await c1.addCookies(cookies(P1.c)); await c1.addInitScript(() => { try { localStorage.setItem('dd_lang', 'en'); localStorage.setItem('dd_welcome_seen', '1'); } catch {} });
     const p1 = await c1.newPage(); await p1.goto(L + '/app/#interview'); await appReady(p1);
-    ok('package a1: a section outside the package is not in the daily menu', !(await p1.$('#nav [data-v="interview"]')) && !(await p1.$('#nav .lk')));
+    ok('package a1: a section outside the package is not in the daily menu', !(await p1.$('#nav [data-v="interview"]')) && (await p1.$$eval('#nav .lk', (x) => x.map((y) => y.dataset.v))).every((v) => v === 'beruf'));
     await c1.close();
     // package pro: the whole interview on a phone
     const c2 = await b.newContext({ ...devices['Pixel 7'] }); await c2.addCookies(cookies(P2.c));

@@ -10,7 +10,7 @@ const jar = (r, c = '') => { const m = {}; for (const p of c.split('; ').filter(
   return Object.entries(m).filter(([, v]) => v).map(([k, v]) => k + '=' + v).join('; '); };
 const call = async (path, body, cookie = '', method) => { const r = await fetch(L + path, { method: method || (body ? 'POST' : 'GET'), headers: { 'content-type': 'application/json', connection: 'close', ...(cookie ? { Cookie: cookie } : {}) }, body: body ? JSON.stringify(body) : undefined, redirect: 'manual' }); let j = null; try { j = await r.clone().json(); } catch {} return { r, j, c: jar(r, cookie) }; };
 const st = async (path, c) => (await call(path, null, c)).r.status;
-const reg = async (tag) => { const ts = String(Date.now()).slice(-7) + tag; const x = await call('/api/auth/register', { first_name: 'Ent', last_name: tag, phone: '0108' + ts.slice(-7), email: `ent${ts}@example.com`, password: 'secret123', country: 'Egypt', city: 'Cairo', birth_date: '1995-01-01', birth_place: 'Cairo', lang: 'en' }); if (!x.j || !x.j.ok) throw new Error('register ' + JSON.stringify(x.j)); return { c: x.c, email: `ent${ts}@example.com` }; };
+const reg = async (tag) => { const ts = String(Date.now()).slice(-7) + tag; const x = await call('/api/auth/register', { first_name: 'Ent', last_name: tag, phone: '01' + String(100000000 + Math.floor(Math.random() * 9e8)), email: `ent${ts}@example.com`, password: 'secret123', country: 'Egypt', city: 'Cairo', birth_date: '1995-01-01', birth_place: 'Cairo', lang: 'en' }); if (!x.j || !x.j.ok) throw new Error('register ' + JSON.stringify(x.j)); return { c: x.c, email: `ent${ts}@example.com` }; };
 (async () => {
   sql("DELETE FROM hits");
   const A = (await call('/api/admin/login', { password: 'local-test-pass-123' })).c;
@@ -53,7 +53,8 @@ const reg = async (tag) => { const ts = String(Date.now()).slice(-7) + tag; cons
 
   // paid
   const P1 = await reg('a'); await enrol(P1.email, ['A1']);
-  expect('paid A1', await row(P1.c), ['lv/common/reading.json', 'lv/trial/reading.json', 'lv/A1/reading.json', 'lv/paid/beruf.json']);
+  // German for work opens with level A2 (SEC_FROM in the Worker)
+  expect('paid A1', await row(P1.c), ['lv/common/reading.json', 'lv/trial/reading.json', 'lv/A1/reading.json']);
   await pack('paid A1', P1.c, '1110', 'private, no-store');   // A1 reading is filtered per student (course locks): never cached
   const P2 = await reg('b'); await enrol(P2.email, ['A2']);
   expect('paid A2', await row(P2.c), ['lv/common/reading.json', 'lv/trial/reading.json', 'lv/A2/grammar.json', 'lv/paid/beruf.json']);
@@ -66,15 +67,15 @@ const reg = async (tag) => { const ts = String(Date.now()).slice(-7) + tag; cons
   const uid1 = sql(`SELECT id FROM users WHERE email = '${P1.email}'`)[0].id, endOf = () => sql(`SELECT end FROM enrollments WHERE user_id = ${uid1} AND status = 'active'`)[0].end;
   const end0 = endOf(), ago = (d) => new Date(Date.now() - d * 864e5).toISOString();
   sql(`UPDATE enrollments SET end = '${ago(3)}' WHERE user_id = ${uid1} AND status = 'active'`);
-  expect('paid A1, ended 3 days ago (grace)', await row(P1.c), ['lv/common/reading.json', 'lv/trial/reading.json', 'lv/A1/reading.json', 'lv/paid/beruf.json']);
+  expect('paid A1, ended 3 days ago (grace)', await row(P1.c), ['lv/common/reading.json', 'lv/trial/reading.json', 'lv/A1/reading.json']);
   sql(`UPDATE enrollments SET end = '${ago(10)}' WHERE user_id = ${uid1} AND status = 'active'`);
   expect('paid A1, ended 10 days ago', await row(P1.c), []);
   me = (await call('/api/me', null, P1.c)).j; ok('/api/me says: subscription ended, levels kept for the renew card', me.ent && me.ent.expired && !me.ent.paid && (me.ent.was || []).includes('A1'), JSON.stringify(me.ent));
   ok('the enrolment row is kept', sql(`SELECT COUNT(*) n FROM enrollments WHERE user_id = ${uid1} AND status = 'active'`)[0].n === 1);
   await call('/api/admin/settings', { access: { enforce_end: false, grace_days: 7 } }, A, 'PUT');
-  expect('paid A1, ended, rule switched off by the team', await row(P1.c), ['lv/common/reading.json', 'lv/trial/reading.json', 'lv/A1/reading.json', 'lv/paid/beruf.json']);
+  expect('paid A1, ended, rule switched off by the team', await row(P1.c), ['lv/common/reading.json', 'lv/trial/reading.json', 'lv/A1/reading.json']);
   await call('/api/admin/settings', { access: { enforce_end: true, grace_days: 7 } }, A, 'PUT');
-  await enrol(P1.email, ['A1']); expect('renewed', await row(P1.c), ['lv/common/reading.json', 'lv/trial/reading.json', 'lv/A1/reading.json', 'lv/paid/beruf.json']);
+  await enrol(P1.email, ['A1']); expect('renewed', await row(P1.c), ['lv/common/reading.json', 'lv/trial/reading.json', 'lv/A1/reading.json']);
   ok('renewal sets a new end date', Date.parse(endOf()) > Date.now() && end0);
 
   expect('admin', await row(A), files.concat(['videos.json']));

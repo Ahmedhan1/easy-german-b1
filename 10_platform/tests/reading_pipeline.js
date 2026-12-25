@@ -136,7 +136,7 @@ const FACTS = (w) => [`In ${w} gibt es seit Montag neue Fahrräder.`, 'Die Stadt
       await P.click('#reSave'); await P.waitForFunction((t) => document.querySelector('#reT') && document.querySelector('#reT').value === t && /التحليل/.test(document.body.innerText), title, { timeout: 8000 }).catch(() => {});
       const row = sql(`SELECT id, status, quiz, words FROM reading_articles WHERE title = '${title}'`)[0];
       ok(`${tagV}: the editor saves a draft with its quiz and word analysis`, row && row.status === 'draft' && JSON.parse(row.quiz).length === 1 && JSON.parse(row.words).some((w) => w.l === 'Ablauf'), JSON.stringify(row || {}).slice(0, 160));
-      ok(`${tagV}: the editor fits the screen`, await fits());
+      ok(`${tagV}: the editor fits the screen`, await fits(), await P.evaluate(() => [...document.querySelectorAll('body *')].filter((e) => { const r = e.getBoundingClientRect(); const u = document.querySelector('#ui').getBoundingClientRect(); return r.width && (r.left < u.left - 1 || r.right > u.right + 1); }).slice(0, 5).map((e) => e.tagName + '#' + e.id + '.' + e.className + ' ' + Math.round(e.getBoundingClientRect().left) + '..' + Math.round(e.getBoundingClientRect().right)).join(' | ')));
       await P.click('button[data-ra="publish"]'); await P.waitForTimeout(800);
       ok(`${tagV}: publish from the editor`, sql(`SELECT status FROM reading_articles WHERE id = ${row && row.id}`)[0].status === 'published');
       await P.click('[data-rt="briefs"]'); await P.waitForSelector('#rbRun');

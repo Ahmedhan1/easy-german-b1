@@ -50,7 +50,7 @@ const FILES = ['reading', 'listening', 'writing', 'grammar', 'speaking', 'exams'
   await enrolEmail(L, email, ['A1']);
   const c = await b.newContext({ viewport: { width: 1366, height: 800 } }); await c.addCookies(cookies); const p = await c.newPage(); p.on('pageerror', (e) => e.message === 'gis is not defined' || errs.push('enrolled: ' + e.message));
   await p.goto(L + '/app/#read'); await p.waitForTimeout(2000);
-  ok('after enrolment: nothing in the menu is locked (what is not part of the A1 plan is not shown)', (await p.$$eval('#nav button.lk', (x) => x.map((y) => y.dataset.v).join())) === '' && !(await p.$('.lockc')));
+  ok('after enrolment: nothing in the menu is locked except the work sections of a later level (what is not part of the A1 plan is not shown)', (await p.$$eval('#nav button.lk', (x) => x.map((y) => y.dataset.v))).every((v) => ['beruf', 'interview', 'hire', 'jobs'].includes(v)) && !(await p.$('.lockc')));
   // enrolled in A1: the A1 files open, other levels and the whole files (staff only) stay closed (see tests/entitlements.js)
   ok('after enrolment: A1 content open, A2 and the whole files closed', JSON.stringify(await p.evaluate(() => Promise.all(['/learn/lv/A1/reading.json', '/learn/lv/A2/reading.json', '/learn/reading.json'].map((u) => fetch(u).then((r) => r.status))))) === '[200,403,403]');
   ok('after enrolment: books & prices still in the menu', !!(await p.$('#nav button[data-v=shop]')));

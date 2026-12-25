@@ -22,7 +22,7 @@ const reg = async (tag) => { const ts = String(Date.now()).slice(-7) + tag; cons
   try {
     const T = await reg('pt'); T.c = (await call('/api/me/trial', {}, T.c)).c;
     const P1 = await reg('p1'); await enrol(P1.email, ['A1'], 'a1');
-    const P2 = await reg('p2'); await enrol(P2.email, ['A1'], 'pro');
+    const P2 = await reg('p2'); await enrol(P2.email, ['A1'], 'pro'); sql(`UPDATE enrollments SET current_level = 'B1' WHERE user_id IN (SELECT id FROM users WHERE email IN ('${P1.email}', '${P2.email}'))`); /* the work sections open with their level (SEC_FROM): the student is at B1 here */
     // default: nothing changes for anyone
     ok('default: trial opens the grammar taster', (await st('/learn/lv/trial/grammar.json', T.c)) === 200);
     ok('default: trial has no job German', (await st('/learn/lv/paid/beruf.json', T.c)) === 403);

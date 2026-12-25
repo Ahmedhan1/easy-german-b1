@@ -43,7 +43,7 @@ const PICK = { pro: 'B1', exam: 'B2' }, MANUAL = { club: 'A2', private: 'B1' };
     ok(`${p.id}: approving the same order again changes nothing`, again.j && again.j.already && rows.n === 1 && rows.e === en.end, JSON.stringify({ again: again.j, rows }));
     const dup = await call('/api/shop/package', { id: p.id, level: PICK[p.id], phone: '0107' + ts, method: 'instapay' }, U);
     ok(`${p.id}: a second order while the first is open/approved does not touch the active plan`, sql(`SELECT COUNT(*) n FROM enrollments WHERE user_id = ${uid} AND status = 'active'`)[0].n === 1, JSON.stringify(dup.j).slice(0, 80));
-    ok(`${p.id}: access length = ${e.months * 30} days sold`, Math.abs(days - e.months * 30) <= 1, days + ' days');
+    ok(`${p.id}: access length = ${e.months * 30 + 5 * Math.floor(e.months / 12)} days sold`, Math.abs(days - e.months * 30 - 5 * Math.floor(e.months / 12)) <= 1, days + ' days');
     ok(`${p.id}: sessions = ${e.sessions} sold`, +(en.sessions_total ?? en.sessions ?? 0) === e.sessions, JSON.stringify({ total: en.sessions_total, s: en.sessions }));
     if (e.trainer) { const tid = sql(`SELECT trainer_id FROM users WHERE id = ${uid}`)[0].trainer_id;
       ok(`${p.id}: personal trainer sold → a trainer is assigned on day one`, !!tid && ap.j.trainer && ap.j.trainer.id === tid, 'trainer_id=' + tid + ' ' + JSON.stringify(ap.j.trainer)); }
