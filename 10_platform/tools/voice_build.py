@@ -56,12 +56,23 @@ def key(v, t):
     return f"{v}{h:08x}"
 
 
+_D = "null eins zwei drei vier fünf sechs sieben acht neun".split()
+def _num(n):
+    if n < 10: return _D[n]
+    if n < 20: return "zehn elf zwölf dreizehn vierzehn fünfzehn sechzehn siebzehn achtzehn neunzehn".split()[n - 10]
+    z = " zwanzig dreißig vierzig fünfzig sechzig siebzig achtzig neunzig".split(" ")[n // 10 - 1]
+    return z if n % 10 == 0 else ("ein" if n % 10 == 1 else _D[n % 10]) + "und" + z
+def _tel(m): return " ".join(_D[int(c)] for c in m[1]) + ", " + ", ".join(("null " + _D[int(p[1])] if len(p) == 2 and p[0] == "0" else _num(int(p))) for p in m[2].split())
+
+
 def spoken(t):
     """What the voice reads (the key stays the written text): abbreviations and times written out."""
     # After a sentence split an entire part may consist of parenthesised alternatives.
     if re.fullmatch(r"\([^()]+\)", t):
         t = t[1:-1].replace(" / ", " oder ")
-    r = [(r",\s*-[a-zäöüß]*(?=\s|$|,)", ""), (r",\s*-(?=\s|$)", ""), (r"\s*\([^)]*\)", ""), (r"\s+/\s+", ", "), (r"\b([A-Za-zÄÖÜäöüß]+)/([A-Za-zÄÖÜäöüß]+)\b", r"\1 oder \2"),   # word lists: "die Mücke, -n", "stechen (sticht, …)", "Teilzeit / Vollzeit"
+    t = re.sub(r"\b(0\d{2,3})((?: \d{1,2}){3,6})\b", _tel, t)   # a phone number: the code digit by digit, then pair by pair
+    r = [(r"\s*\+ ?Akk(?:usativ|\.)?", " mit Akkusativ"), (r"\s*\+ ?Dat(?:iv|\.)?", ", mit Daatief"), (r"\s*\+ ?Gen(?:itiv|\.)?", " mit Genitiv"), (r"^/\s*", ""), (r"\bTel\.", "Telefon"), (r"\bRückr\.", "Rückruf"),
+         (r",\s*-[a-zäöüß]*(?=\s|$|,)", ""), (r",\s*-(?=\s|$)", ""), (r"\s*\([^)]*\)", ""), (r"\s+/\s+", ", "), (r"\b([A-Za-zÄÖÜäöüß]+)/([A-Za-zÄÖÜäöüß]+)\b", r"\1 oder \2"),   # word lists: "die Mücke, -n", "stechen (sticht, …)", "Teilzeit / Vollzeit"
          (r"\bz\. ?B\.", "zum Beispiel"), (r"\bd\. ?h\.", "das heißt"), (r"\bu\. ?a\.", "unter anderem"), (r"\busw\.", "und so weiter"), (r"\bbzw\.", "beziehungsweise"),
          (r"\bca\.", "circa"), (r"\bNr\.", "Nummer"), (r"\bDr\.", "Doktor"), (r"\bStr\.", "Straße"), (r"\bevtl\.", "eventuell"), (r"\bggf\.", "gegebenenfalls"),
          (r"\b(\d{1,2}):(\d{2}) Uhr", lambda m: f"{int(m[1])} Uhr {int(m[2])}" if int(m[2]) else f"{int(m[1])} Uhr"), (r"\b(\d{1,2}):(\d{2})\b", lambda m: f"{int(m[1])} Uhr {int(m[2])}" if int(m[2]) else f"{int(m[1])} Uhr"),

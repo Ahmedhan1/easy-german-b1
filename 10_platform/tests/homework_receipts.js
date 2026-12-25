@@ -1,9 +1,9 @@
-// Run against local Pages with HOMEWORK_RECEIPTS=1 and local migration 0015 applied.
+// Run from 10_platform: node tests/homework_receipts.js  (site on :8788). A hand-in sent twice (lost answer, double tap) is stored once.
 const assert = require('node:assert/strict');
 const {chromium} = require('playwright');
 const {enrolEmail,sql} = require('./fixture');
 const {openTab} = require('./_nav');
-const url = process.env.BASE || 'http://127.0.0.1:8796';
+const url = process.env.BASE || 'http://127.0.0.1:8788';
 assert(['localhost','127.0.0.1'].includes(new URL(url).hostname));
 (async()=>{
   const b = await chromium.launch();

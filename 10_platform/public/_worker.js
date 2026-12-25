@@ -1731,8 +1731,14 @@ async function hwTables0(env) {
   // every gated learning file, /api/me/course and /api/me/assignments read one level's assignments: without this index
   // each read scanned the whole table (about 210 rows locally, more in production)
   await env.DB.prepare("CREATE INDEX IF NOT EXISTS asg_level ON assignments(level, sort, id)").run().catch(() => {});
+  // a hand-in carries a number: sent again after a lost answer it is the same hand-in, never a second one (migration 0015)
+  for (const c of ["request_id TEXT", "request_hash TEXT", "award INTEGER NOT NULL DEFAULT 0"]) await env.DB.prepare(`ALTER TABLE submissions ADD COLUMN ${c}`).run().catch(() => {});
+  await env.DB.prepare("CREATE UNIQUE INDEX IF NOT EXISTS submission_request ON submissions(user_id, request_id) WHERE request_id IS NOT NULL").run().catch(() => {});
+  hwReceipts = await env.DB.prepare("SELECT request_id, request_hash, award FROM submissions LIMIT 1").all().then(() => true, () => false);
   hwReady = true;
 }
+let hwReceipts = false;
+const receiptsOn = (/** @type {any} */ env) => hwReceipts && env.HOMEWORK_RECEIPTS !== "0";
 // One static JSON read per isolate. Compare by stable ref, including inactive
 // assignments, so additions reach existing levels without replacing staff edits.
 let hwCatalog = /** @type {Record<string, any[]> | null} */ (null);
@@ -3832,7 +3838,7 @@ async function studentApi(req, env, p, ctx) {
       return { ...own, ai:row.ai ? JSON.parse(row.ai) : null, notes: NC.get(String(row.id)) || 0 };
     };
     const BKS = (await DB.prepare("SELECT s.id, s.created, s.text, s.status, s.grade, s.feedback, a.title, a.ref FROM submissions s JOIN assignments a ON a.id = s.assignment_id WHERE a.src = 'book' AND s.id IN (SELECT MAX(id) FROM submissions WHERE user_id = ?1 GROUP BY assignment_id) ORDER BY s.id DESC LIMIT 60").bind(u.id).all()).results || [];
-    return json({ ok: true, books: BKS.map((/** @type {any} */ x) => ({ id: x.id, created: x.created, title: x.title, text: x.text, status: x.status, grade: x.grade, feedback: x.feedback, notes: NC.get(String(x.id)) || 0, to: bookTo(x.ref) })), receipts: env.HOMEWORK_RECEIPTS === "1", level, week, start: enr.start, pass: CPASS, course: CS ? { cur: CS.cur, gate: CS.gate } : null, before: CY ? { since: CY.since, hw: CY.hw || 0, les: CY.cp || 0 } : null, items: as.map((a) => { const every = subs.filter((x) => x.assignment_id === a.id), mine = every.filter((x) => String(x.created) > from), s = mine[mine.length - 1]; const due = new Date(start + a.due_days * 864e5).toISOString();
+    return json({ ok: true, books: BKS.map((/** @type {any} */ x) => ({ id: x.id, created: x.created, title: x.title, text: x.text, status: x.status, grade: x.grade, feedback: x.feedback, notes: NC.get(String(x.id)) || 0, to: bookTo(x.ref) })), receipts: receiptsOn(env), level, week, start: enr.start, pass: CPASS, course: CS ? { cur: CS.cur, gate: CS.gate } : null, before: CY ? { since: CY.since, hw: CY.hw || 0, les: CY.cp || 0 } : null, items: as.map((a) => { const every = subs.filter((x) => x.assignment_id === a.id), mine = every.filter((x) => String(x.created) > from), s = mine[mine.length - 1]; const due = new Date(start + a.due_days * 864e5).toISOString();
       const status = s ? (s.status === "redo" && Date.parse(due) < Date.now() ? "redo" : s.status) : solved(a) ? "done" : Date.parse(due) < Date.now() ? "late" : "open";
       return { id: a.id, title: a.title, task: a.task, kind: a.kind, week: a.week, skill: a.skill || (a.kind === "audio" ? "sprechen" : "schreiben"), required: a.required, ref: ref(a.ref), due, status, lock: lockOf(a.id), mark: markOf(a.id),
         model: s && s.status !== "redo" ? a.model || null : null, has_model: !!a.model,
@@ -3848,7 +3854,7 @@ async function studentApi(req, env, p, ctx) {
     const text = str(b.text, 5000), key = new RegExp(`^hw/[\\w.-]+$`).test(b.audio_key || "") ? b.audio_key : null;
     if (text.length < 10 && !key) return json({ ok: false, error: Mfor(req, b).empty }, 400);
     if (a.kind === "audio" && !key && a.required !== 0) return json({ ok: false, need: "audio", error: tri("هذا واجب كلام: سجّل صوتك أو ارفع ملفًا صوتيًا، ثم أرسله.", "This is a speaking task: record your voice or upload a voice file, then send it.", "Das ist eine Sprechaufgabe: Nimm deine Stimme auf oder lade eine Sprachdatei hoch und sende sie ab.")[lang(b.lang || u.lang)] }, 400);
-    const receiptOn = env.HOMEWORK_RECEIPTS === "1";
+    const receiptOn = receiptsOn(env);
     if (receiptOn && b.request_id != null && !/^[0-9a-f-]{36}$/i.test(String(b.request_id))) return json({ok:false,error:"request_id"},422);
     const token = receiptOn && b.request_id ? String(b.request_id) : null;
     const digest = token ? await sha256hex(JSON.stringify([a.id,text,key])) : null;
