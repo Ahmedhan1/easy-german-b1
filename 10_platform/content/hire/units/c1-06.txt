@@ -98,7 +98,7 @@ q: Wie hoch ist die Zufriedenheit jetzt? | 81 Prozent ; 9 Prozent ; 40 Prozent |
 q: Welche kritische Frage stellt Herr Vogel? | ob nur zufriedene Kunden geantwortet haben ; warum Nada spät ist ; wer die Grafik gemacht hat | التحيز في العينة.
 q: Wie reagiert Nada auf die Frage nach der genauen Zahl pro Stunde? | Sie gibt zu, dass sie sie nicht im Kopf hat, und reicht sie nach. ; Sie erfindet eine Zahl. ; Sie ignoriert die Frage. | الأمانة.
 q: Warum kosten die zwei zusätzlichen Agenten nichts extra? | Sie kommen aus der ruhigeren Freitagsschicht. ; Sie arbeiten umsonst. ; Der Kunde bezahlt sie. | إعادة توزيع.
-rf: Die Umfrage wird nur an zufriedene Kunden geschickt. | f | بعد كل تالت مكالمة أوتوماتيك.
+rf: Die Umfrage wird nur an zufriedene Kunden geschickt. | f | بعد كل ثالث مكالمة أوتوماتيك.
 rf: Montags gibt es etwa 30 Prozent mehr Anrufe als dienstags. | r | حوالي 30%.
 rf: Herr Vogel lehnt alle Vorschläge ab. | f | سيجربونها شهرين.
 
@@ -124,7 +124,7 @@ model: Maßnahmen: zwei zusätzliche Agenten montags von 9 bis 11 Uhr (aus der F
 model: Kosten: keine zusätzlichen Personalkosten; der Rückrufservice ist in der vorhandenen Software enthalten.
 model: Nächster Schritt: Testphase ab April für zwei Monate; Auswertung Anfang Juni. Die Anrufzahlen pro Stunde werden bis morgen nachgereicht; eine Entscheidung der Standortleitung ist noch offen.
 speak: Beschreiben Sie in 60–90 Sekunden eine Grafik Ihrer Wahl (z. B. aus einer Nachrichtenseite): Thema, wichtigste Entwicklung, Vergleich, mögliche Ursache, Fazit. | صف في 60–90 ثانية رسمًا بيانيًا تختاره (مثلًا من موقع أخبار): الموضوع، وأهم تطور، ومقارنة، وسببًا محتملًا، وخلاصة. | 90
-hw: Bereiten Sie eine 5-Minuten-Präsentation über Ihre Stadt oder Ihren Beruf vor (drei Folien). Nehmen Sie sie einmal komplett auf und zählen Sie Ihre Füllwörter. | جهّز عرضًا من 5 دقائق عن مدينتك أو شغلك (3 شرايح). سجّله مرة كاملة واحسب كلمات الحشو.
+hw: Bereiten Sie eine 5-Minuten-Präsentation über Ihre Stadt oder Ihren Beruf vor (drei Folien). Nehmen Sie sie einmal komplett auf und zählen Sie Ihre Füllwörter. | جهّز عرضًا من 5 دقائق عن مدينتك أو عملك (3 شرائح). سجّله مرة كاملة واحسب كلمات الحشو.
 
 plan: S1 | 10 | Ankommen | Jede Person nennt in einem Satz das Thema einer Präsentation, die sie gern halten würde.
 plan: S1 | 15 | Warm-up | Lampenfieber: Was hilft? Sammeln und eine Technik ausprobieren (Atmen, Stand, Blick).

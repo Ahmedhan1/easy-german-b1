@@ -60,7 +60,7 @@ B: W S 2 0 4 4 7 1. | WS204471.
 A: Danke. Ich sehe es jetzt. Laut System wurde der Tisch erst am Mittwoch im Lager verpackt, und die Lieferung wurde dann vom Spediteur zweimal verschoben. Ihre Beschwerde ist absolut berechtigt. | شكرًا. أراه الآن. حسب النظام غُلّفت الطاولة في المخزن يوم الأربعاء فقط، ثم أجّلت شركة الشحن التوصيل مرتين. شكواك في محلها تمامًا.
 B: Und was ist jetzt mit dem Kratzer? Ich will keinen kaputten Tisch für fast 500 Euro. | وماذا عن الخدش؟ أنا لا أريد طاولة تالفة بحوالي 500 يورو.
 A: Natürlich nicht. Darf ich kurz fragen: Wie lang ist der Kratzer ungefähr, und war der Karton beschädigt? | طبعًا لا. هل تسمح أن أسأل: كم طول الخدش تقريبًا، وهل كانت الكرتونة متضررة؟
-B: Etwa zehn Zentimeter, mitten auf der Platte. Der Karton hatte ein Loch an der Ecke. | حوالي 10 سنتي، في نص السطح. والكرتونة كان فيها خرم في الركن.
+B: Etwa zehn Zentimeter, mitten auf der Platte. Der Karton hatte ein Loch an der Ecke. | حوالي 10 سنتيمترات، في وسط السطح. والكرتونة كان فيها خرم في الركن.
 A: Danke, das ist wichtig. Dann handelt es sich um einen Transportschaden. Ich kann Ihnen zwei Möglichkeiten anbieten: Wir schicken eine neue Tischplatte, oder Sie behalten den Tisch und bekommen 25 Prozent des Preises zurück. | شكرًا، هذا مهم. إذن هذا ضرر حدث أثناء الشحن. أستطيع أن أعرض عليك اختيارين: نرسل لك سطحًا جديدًا، أو تحتفظ بالطاولة ونعيد لك 25% من الثمن.
 B: Eine neue Platte. Aber ich nehme nicht noch einmal Urlaub. | سطح جديد. لكني لن آخذ إجازة مرة أخرى.
 A: Das verstehe ich. Die Platte wird morgen verschickt, und Sie können den Liefertermin selbst online wählen – auch samstags oder abends bis 20 Uhr. | أفهم ذلك. سيُرسل السطح غدًا، ويمكنك أن تختار موعد التوصيل بنفسك أونلاين، حتى يوم السبت أو مساءً إلى الساعة 8.
@@ -95,7 +95,7 @@ mist: Das Paket wurde gestern geschickt worden. | Das Paket wurde gestern geschi
 mist: Der Tisch hat verpackt geworden. | Der Tisch ist verpackt worden. | Perfekt Passiv: ist + Partizip + worden.
 mist: Das ist nicht meine Schuld, das war das Lager. | Da ist leider ein Fehler passiert. Ich kümmere mich darum. | لا تلقِ اللوم على زملائك أمام العميل.
 
-q: Warum ist Herr Hoffmann so verärgert? | Er ruft zum dritten Mal an, der Tisch kam zu spät und ist zerkratzt. ; Der Tisch ist zu teuer. ; Er hat den falschen Tisch bekommen. | تأخير + خدش + تالت مكالمة.
+q: Warum ist Herr Hoffmann so verärgert? | Er ruft zum dritten Mal an, der Tisch kam zu spät und ist zerkratzt. ; Der Tisch ist zu teuer. ; Er hat den falschen Tisch bekommen. | تأخير + خدش + ثالث مكالمة.
 q: Was war die Ursache der Verspätung? | Der Spediteur hat die Lieferung zweimal verschoben. ; Der Tisch war ausverkauft. ; Die Adresse war falsch. | شركة الشحن أجّلت مرتين.
 q: Welche zwei Möglichkeiten bietet Mariam an? | neue Tischplatte oder 25 % zurück ; neuer Tisch oder Gutschein ; Reparatur oder Rückgabe | سطح جديد أو 25%.
 q: Wie hoch ist die Entschädigung für die Verspätung? | 40 Euro ; 25 Euro ; 489 Euro | 40 يورو.

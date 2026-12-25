@@ -115,7 +115,7 @@ dict: 6, 9, 11, 13, 15
 role: A | Agent/in | Ein Kunde möchte ein Kleid nach 40 Tagen zurückgeben (Frist: 30 Tage). Es ist ungetragen, mit Etikett. Sagen Sie freundlich Nein, aber bieten Sie aus Kulanz einen Gutschein an. Erklären Sie den Ablauf. | عميلة تريد إرجاع فستان بعد 40 يومًا (المدة 30). غير ملبوس والبطاقة عليه. قل „لا“ بلطف، واعرض كوبونًا كنوع من المراعاة. واشرح الخطوات.
 role: B | Kunde/Kundin | Sie möchten Ihr Geld zurück, nicht einen Gutschein. Sie waren im Krankenhaus und konnten nicht früher zurückschicken. Bleiben Sie höflich, aber bestimmt. | تريدين مالكِ لا كوبونًا. كنتِ في المستشفى ولم تستطيعي إرجاعه قبل ذلك. ابقي مؤدبة لكن حازمة.
 
-write: Eine Kundin hat geschrieben: „Mein Wasserkocher ist nach 3 Monaten kaputt. Was kann ich tun?“ Antworten Sie: Entschuldigung, Garantie, zwei Möglichkeiten, was sie tun muss, wie lange es dauert. | كتبت عميلة: „تعطّلت الغلاية عندي بعد 3 شهور. ماذا أفعل؟“ رد عليها: اعتذار، الضمان، اختياران، ماذا يجب أن تفعل، وكم سيستغرق ذلك. | 70 | 100
+write: Eine Kundin hat geschrieben: „Mein Wasserkocher ist nach 3 Monaten kaputt. Was kann ich tun?“ Antworten Sie: Entschuldigung, Garantie, zwei Möglichkeiten, was sie tun muss, wie lange es dauert. | كتبت عميلة: „تعطّلت الغلاية عندي بعد 3 أشهر. ماذا أفعل؟“ رد عليها: اعتذار، الضمان، اختياران، ماذا يجب أن تفعل، وكم سيستغرق ذلك. | 70 | 100
 model: Sehr geehrte Frau Yilmaz,
 model: vielen Dank für Ihre Nachricht. Es tut mir leid, dass Ihr Wasserkocher nicht mehr funktioniert.
 model: Das Gerät hat zwei Jahre Garantie. Sie können es deshalb kostenlos reparieren lassen oder gegen ein neues Gerät umtauschen.

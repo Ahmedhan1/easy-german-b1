@@ -1,7 +1,7 @@
 # The complete Ausbildung course (from the contract to the final exam), the visa and authority appointments, two more jobs and more
 # dialogues for the existing jobs. Format: see pflege.txt. «@more id» adds units to a field of another file.
-@field azubi | certificate | A2–B2 | Mein Weg durch die Ausbildung | رحلة الأوسبيلدونج كاملة | My Ausbildung from start to finish
-x.ar: كورس مستقل يمشي معك من يوم توقيع العقد حتى الامتحان النهائي: العقد، وأول يوم عمل، والمدرسة المهنية، ودفتر التقارير، والمرض والإجازات، وكشف الراتب، وحل المشاكل، ثم التثبيت في الشركة. يصلح لكل المهن.
+@field azubi | certificate | A2–B2 | Mein Weg durch die Ausbildung | رحلة الـ Ausbildung كاملة | My Ausbildung from start to finish
+x.ar: دورة مستقلة ترافقك من يوم توقيع العقد حتى الامتحان النهائي: العقد، وأول يوم عمل، والمدرسة المهنية، ودفتر التقارير، والمرض والإجازات، وكشف الراتب، وحل المشاكل، ثم التثبيت في الشركة. يصلح لكل المهن.
 x.en: A course of its own that goes with you from signing the contract to the final exam: contract, first day, vocational school, training record, sick leave and holidays, pay slip, solving problems and being taken on. For every trade.
 fact: Dauer | meist 3 bis 3,5 Jahre | غالبًا من 3 إلى 3.5 سنة | usually 3 to 3.5 years
 fact: Probezeit | 1 bis 4 Monate | من شهر إلى 4 أشهر | 1 to 4 months
