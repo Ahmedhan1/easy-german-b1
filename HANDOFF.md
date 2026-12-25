@@ -3,7 +3,14 @@
 Branch `claude/modest-newton-xiq6q4` (from `improve/platform-qa` @ 0876ce8d). Head: see `git log -1`. main: only dr.yml changed.
 The original Codex workspace was not available; all work was rebuilt from 0876ce8d.
 
-## State 2026-12-25 late (read this first): QA round, books in the preview, five devices
+## State 2026-12-25, last release (read this first): position in the plan, progress and mistakes for the trainer
+- **Live:** website Pages `914e4973` = 86798f55 (rollback `95872e75` = 971cb748). Books Worker `ca801497` (rollback `b2ec1f4e`), Pages `easydeutsch` `07983e41` (rollback `b4c5f49a`). main stands at 1e5d730e.
+- **Position:** `dayCalc` (`past`): never earlier than the last day worked on when the lessons before it are done; open book steps stay in `open`, the day is not finished. A missing lesson still holds.
+- **Chapter of our books:** `chapState` + `public/app/bookex.json` (ids and numbers only; `tools/book_exercises.py` writes it from the private book data, run it when a book changes). Exercises 1 and 2 stand in the tab `video`.
+- **Books save from now on** `ex[id].n` (tries), `ex[id].f` (first result) and `er[id]` (wrong answers): `patch_tries` in `patch_app.py`. Older work has only its result.
+- **Trainer:** tab `#st/ID/prog`, `/api/admin/progress`, `/api/admin/step`, table `step_ok` (0024). Test: `student_progress`. `book_day`, `daywalk`, `student_progress` need the main copy on 8788.
+
+## State 2026-12-25 late: QA round, books in the preview, five devices
 - **Live:** website Pages `95872e75` = 971cb748 (rollback `ebb201b1`, `031c71e7`). Books Worker `b2ec1f4e` (rollback `1c57283d`), Pages `easydeutsch` `b4c5f49a` (rollback `23f768db`). main stands at 1e5d730e.
 - **Full log, matrix, defects, numbers, open points:** `docs/qa/QA_2026-12.md`, one line per test in `docs/qa/QA_2026-12_RESULTS.csv`.
 - **Preview of a student's books:** `ssoToken(…, view)` gives a token with `v: 1`; the books answer with a two-hour session (`viewSession`) that is never a device and whose saves are answered but not stored. Release the books before the site when this changes.
