@@ -142,7 +142,9 @@ const emailHtml = (e) => esc(e || "").replace(/([@.])/g, "<wbr>$1").replace(/-/g
     load();
   };
   const api = async (p, opt = {}) => {
-    let r; try { r = await fetch("/api/admin/" + p, { headers: { "Content-Type": "application/json" }, ...opt, body: opt.body ? JSON.stringify(opt.body) : undefined }); }
+    const ask = () => fetch("/api/admin/" + p, { headers: { "Content-Type": "application/json" }, ...opt, body: opt.body ? JSON.stringify(opt.body) : undefined });
+    // a phone that was asleep loses its first request: reading is asked once more by itself before anything is said
+    let r; try { r = await ask().catch((e) => { if (opt.method && opt.method !== "GET" || opt.body) throw e; return new Promise((k) => setTimeout(k, 1200)).then(ask); }); }
     catch (e) { notify("✗ مفيش اتصال بالنت. اتأكد من النت وجرّب تاني.", false); throw new Error("offline"); }
     if (r.status === 401) { showLogin(); throw new Error("login"); }
     const j = await r.json().catch(() => null);
