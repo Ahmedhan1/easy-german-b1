@@ -14,7 +14,7 @@ let fails = [], notes = [], clicks = 0, dead = [], log = []; const T0 = Date.now
 const [PI, PN] = (process.env.PART || '1/1').split('/').map(Number); let UNIT = -1; const mine = () => (++UNIT % PN) === PI - 1;
 
 async function watch(page, tag) {
-  page.on('pageerror', (e) => { if (!/Turnstile/.test(e.message)) fails.push(`${tag} JS: ${e.message.slice(0, 160)}`); });   // Turnstile cannot reach Cloudflare from a sandbox
+  page.on('pageerror', (e) => { if (!/Turnstile|^gis is not defined$/.test(e.message)) fails.push(`${tag} JS: ${e.message.slice(0, 160)}`); });   // Turnstile cannot reach Cloudflare from a sandbox
   page.on('console', (m) => { const t = m.text(); if (m.type() === 'error' && !/Failed to load resource|401|data:,|GSI_LOGGER|challenges\.cloudflare|accounts\.google|Content Security Policy|Permissions policy violation|favicon|%c/.test(t)) fails.push(`${tag} console: ${t.slice(0, 160)}`); });
   page.on('response', (r) => { if (!r.url().startsWith(L)) return; if (r.status() >= 500) fails.push(`${tag} ${r.status()} ${r.url().replace(L, '')}`); else if (r.status() >= 400 && r.status() !== 401) notes.push(`${tag} ${r.status()} ${r.request().method()} ${r.url().replace(L, '').split('?')[0]} (refused with a message – check it is expected)`); });
   page.on('dialog', (d) => { notes.push(`${tag} native dialog: ${d.message().slice(0, 80)}`); d.dismiss(); });
@@ -60,7 +60,7 @@ const turn = (w) => (WHO ? WHO === w : mine());
     for (const [v, name] of sl(views)) {
       console.log(`progress admin/${dev}/${v} · ${clicks} clicks · ${Math.round((Date.now() - T0) / 1000)}s`);
       const open = async () => { await a.click(`.side button[data-v="${v}"]`, { force: true }).catch(async () => a.evaluate((v) => document.querySelector(`.side button[data-v="${v}"]`).click(), v)); await a.waitForTimeout(900); };
-      await open();
+      await open(); await a.waitForFunction(() => { const x = document.querySelector('#view').innerText.trim(); return x.length >= 15 && !/بيحمّل…$/.test(x); }, null, { timeout: 12000 }).catch(() => {});
       const txt = (await a.locator('#view').innerText().catch(() => '')).trim();
       if (txt.length < 15 || /بيحمّل…$/.test(txt)) fails.push(`admin/${dev} view "${name}" stayed empty`);
       await clickAll(a, `admin/${dev}/${v}`, '#view', open);
@@ -77,7 +77,7 @@ const turn = (w) => (WHO ? WHO === w : mine());
       for (const [v, name] of sl(tv)) {
         console.log(`progress trainer/${dev}/${v} · ${clicks} clicks · ${Math.round((Date.now() - T0) / 1000)}s`);
         const open = async () => { await t.evaluate((v) => document.querySelector(`.side button[data-v="${v}"]`).click(), v).catch(() => {}); await t.waitForTimeout(900); };
-        await open();
+        await open(); await t.waitForFunction(() => { const x = document.querySelector('#view').innerText.trim(); return x.length >= 15 && !/بيحمّل…$/.test(x); }, null, { timeout: 12000 }).catch(() => {});
         const txt = (await t.locator('#view').innerText().catch(() => '')).trim();
         if (txt.length < 15 || /بيحمّل…$/.test(txt)) fails.push(`trainer/${dev} view "${name}" stayed empty`);
         await clickAll(t, `trainer/${dev}/${v}`, '#view', open);

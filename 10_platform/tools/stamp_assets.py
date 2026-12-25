@@ -8,7 +8,8 @@ The HTML pages themselves are not cached, so a new version number in them makes 
 Run from 10_platform after changing any .js/.css file:  python3 tools/stamp_assets.py
 Check only (what tests/assetstamp.mjs does in the full check):  python3 tools/stamp_assets.py --check
 """
-import hashlib, pathlib, re, sys
+import hashlib
+import json, pathlib, re, sys
 
 PUB = pathlib.Path(__file__).resolve().parent.parent / "public"
 # files the worker writes itself (not a file in public/) keep their plain name
@@ -30,9 +31,20 @@ def stamp(html_path, text):
     return REF.sub(one, text)
 
 
+def video_questions():
+    """public/app/vq/index.json: the videos that have questions of their own, so the app asks for no file that is not there."""
+    d = PUB / "app" / "vq"
+    return d / "index.json", json.dumps(sorted(f.stem for f in d.glob("*.json") if f.name != "index.json"), separators=(",", ":")) + "\n"
+
+
 def main():
     check = "--check" in sys.argv
     stale = []
+    q, want = video_questions()
+    if not q.exists() or q.read_text(encoding="utf-8") != want:
+        stale.append(q.relative_to(PUB).as_posix())
+        if not check:
+            q.write_text(want, encoding="utf-8")
     for f in sorted(PUB.rglob("*.html")):
         old = f.read_text(encoding="utf-8")
         new = stamp(f, old)

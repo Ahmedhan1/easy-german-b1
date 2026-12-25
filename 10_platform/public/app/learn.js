@@ -552,7 +552,7 @@ const KIND = { gespraech: "", telefon: "", durchsage: "", interview: "", monolog
   let LVQ = null;   // the open lesson: { v: videos, t: title, w: [[word, ar, en]], p: [[phrase, ar, en]] }
   const lvid = (x, w, p) => { if (!(x.vid || []).length) return ""; LVQ = { v: x.vid, t: x.t && typeof x.t === "string" && x.t.length < 60 ? x.t : x.title || "", w: (w || []).filter((y) => y && y[1] && y[2]), p: p || [] };
     return `<section class="card lvid" id="lvid" aria-label="${esc(VX.h)}"></section>`; };
-  const VQ = {};   // questions made of what is said in one video (tools/watch_heard.py): [second, kind, [right, wrong, wrong], sentence]
+  const VQ = {}; let VQI = null;   // questions made of what is said in one video (tools/watch_heard.py): [second, kind, [right, wrong, wrong], sentence]
   const lvidOpen = async (n, auto) => {
     const box = document.getElementById("lvid"), Q = LVQ; if (!box || !Q) return; const [id, t, sec] = Q.v[n], shots = [1, 2, 3].map((k) => `https://i.ytimg.com/vi/${encodeURIComponent(id)}/hq${k}.jpg`);
     const rnd = (a) => a.map((x) => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map((x) => x[1]), W = rnd(Q.w), me = (x) => (lang === "ar" ? x[1] : x[2]);
@@ -562,7 +562,8 @@ const KIND = { gespraech: "", telefon: "", durchsage: "", interview: "", monolog
       <div class="lv-t"><b class="de" lang="de" dir="auto">${esc(t || Q.t)}</b><span class="muted small">${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, "0")} · <span data-lvw></span></span><button type="button" class="btn navy sm" data-now>${esc(VX.now)}</button></div>`;
     const F = box.querySelector("iframe"), A = box.querySelector(".lv-q");
     box.onclick = (e) => { const n2 = e.target.closest("[data-lvn]"); if (n2) { if (box._v) box._v.off(); lvidOpen(+n2.dataset.lvn, 1); } };
-    const H = VQ[id] || (VQ[id] = await fetch("/app/vq/" + encodeURIComponent(id) + ".json").then((r) => (r.ok ? r.json() : [])).catch(() => [])); if (!F.isConnected) return;
+    VQI = VQI || fetch("/app/vq/index.json").then((r) => (r.ok ? r.json() : null)).catch(() => null); const has = await VQI;   // which videos have questions: no request for a file that is not there
+    const H = VQ[id] || (VQ[id] = has && !has.includes(id) ? [] : await fetch("/app/vq/" + encodeURIComponent(id) + ".json").then((r) => (r.ok ? r.json() : [])).catch(() => [])); if (!F.isConnected) return;
     const heard = Array.isArray(H) && H.length > 1, quiz = W.length >= 3;
     const V1 = box._v = vstop(F, A, { stops: heard ? H.map((h) => h[0]) : [0.3, 0.6, 0.92].map((x) => x * sec),
       draw: (i) => { if (heard) { const [, k, o, s] = H[i]; return `<p><b>${esc(k === "s" ? VX.qs : k === "g" ? VX.qg : VX.qw)}</b></p>${k === "g" ? `<p class="de lv-p" lang="de" dir="ltr">${esc(s)}</p>` : ""}${lvOpts(rnd(o.map((x, j) => [x, j ? 0 : 1, 1])))}`; }

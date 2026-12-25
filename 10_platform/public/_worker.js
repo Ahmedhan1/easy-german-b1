@@ -4387,7 +4387,7 @@ async function studentApi(req, env, p, ctx) {
       if (!gate.ok) return json({ok:false,error:"week",need:gate},403); }
     const start = Date.parse(slot.starts_at), end = start + Number(slot.minutes || 45) * 60000;
     if (!(Date.now() >= start - LIVE_BEFORE && Date.now() <= end + LIVE_AFTER)) return json({ok:false,error:"time"},409);
-    const link = await liveRoom(env, slot); if (!link) return json({ok:false,error:"link"},503);
+    const link = await liveRoom(env, slot); if (!link) return json({ok:false,error:"link"},409);   // not a server fault: the trainer has not added the room yet
     await DB.prepare("INSERT OR IGNORE INTO live_visits (slot_id, user_id, joined) VALUES (?1,?2,?3)").bind(slot.id, u.id, now()).run();
     return json({ok:true,link},200,{"Cache-Control":"private, no-store"});
   }
