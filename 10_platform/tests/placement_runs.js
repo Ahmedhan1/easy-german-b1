@@ -41,9 +41,9 @@ let pass = 0, fail = 0; const ok = (n, c, x = '') => { c ? pass++ : fail++; cons
     await ap.click('[data-v="placements"]'); await ap.waitForSelector('#runsBox table', { timeout: 15000 });
     const txt = await ap.textContent('#runsBox');
     ok('admin placements view shows the runs table', txt.includes('كل اللي خلّصوا الاختبار') && txt.includes('زائر') && txt.includes(phone), txt.slice(0, 160));
-    // flood: 12 runs per IP per day
-    let last = 0; for (let i = 0; i < 13; i++) last = await run(vp, { sid: 'fl' + i + ts + 'dddd', level: 'A1' });
-    ok('flood limited per IP', last === 429);
+    // flood: 300 runs per IP and day (one classroom or one mobile network shares an address)
+    let last = 0, i = 0; for (; i < 320 && last !== 429; i++) last = await run(vp, { sid: 'fl' + i + ts + 'dddd', level: 'A1' });
+    ok('a class of 100 on one address fits, a flood is stopped', last === 429 && i > 100, String(i));
     ok('no page errors', !errs.length, errs.join(' | '));
   } finally { await b.close(); }
   console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);

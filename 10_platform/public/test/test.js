@@ -171,7 +171,7 @@
     };
     let warnedS = false;
     $("#skip").onclick = () => { if (!warnedS) { warnedS = true; $("#skip").textContent = TX.skipSGo; const m = Object.assign(document.createElement("div"), { className: "msg err" }); m.textContent = TX.skipS; $("#skip").insertAdjacentElement("beforebegin", m); return; } S.blob = null; contact(); };
-    $("#nx").onclick = () => { if (rec && rec.state === "recording") { rec.onstop2 = true; rec.stop(); setTimeout(contact, 400); } else contact(); };
+    $("#nx").onclick = () => { if (rec && rec.state === "recording") { rec.onstop2 = true; rec.stop(); setTimeout(() => contact(), 400); } else contact(); };
   }
   // the level: DDScore.decide (score.js) – conservative, see the rules there
   function score() {
@@ -201,11 +201,19 @@
     <div class="mockcert"><img src="/assets/logo.svg" alt="" style="height:30px"><b class="de">Einstufungstest · ${esc(lv)}</b><div class="de">Hören ██,██ / 25 · Lesen ██,██ / 25<br>Schreiben ██,██ / 25 · Sprechen ██,██ / 25</div><div class="de"><b>Gesamt ██ / 100</b></div></div></div><div class="lockb">${icon("lock")} ${RX.prev}</div></div>`;
   // one random id per finished test in this browser: links the run to the registration that follows (no personal data)
   function runSid() { const id = (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2)).replace(/[^\w-]/g, "").slice(0, 40); try { sessionStorage.setItem("dd_run", id); } catch {} return id; }
-  async function contact() {
-    clearInterval(timer); S.res = score(); post("/api/activity",{stage:"finish"}).catch(()=>{}); S.sid = runSid();
+  // a finished test stays in this browser until the server has confirmed it: a closed page, a sign-in on another page or a lost
+  // connection never costs the student the result (tests/placement_keep.js)
+  const OUT = "dd_test_out", KX = { ar: { have: "نتيجة اختبارك محفوظة ولم تُرسل بعد", x: "أنهيت الاختبار من قبل. أكمل بياناتك لتصل نتيجتك إلى المدرّب. لا تحتاج أن تعيد الاختبار.", go: "أكمل إرسال نتيجتي", other: (n) => `لست ${n}؟ أرسل النتيجة باسم طالب آخر`, net: "لم يصل الإرسال. نتيجتك محفوظة هنا. اضغط مرة أخرى.", drop: "احذف هذه النتيجة وابدأ من جديد", next: "طالب آخر على هذا الجهاز؟ ابدأ الاختبار باسمه" }, en: { have: "Your test result is saved and not sent yet", x: "You have already finished the test. Add your details so that the result reaches the trainer. You do not need to repeat the test.", go: "Send my result", other: (n) => `Not ${n}? Send the result for another student`, net: "It was not sent. Your result is saved here. Please press again.", drop: "Delete this result and start again", next: "Another student on this device? Start the test for them" }, de: { have: "Dein Testergebnis ist gespeichert, aber noch nicht gesendet", x: "Du hast den Test schon beendet. Ergänze deine Daten, damit das Ergebnis beim Trainer ankommt. Du musst den Test nicht wiederholen.", go: "Ergebnis senden", other: (n) => `Nicht ${n}? Ergebnis für eine andere Person senden`, net: "Das Senden hat nicht geklappt. Dein Ergebnis ist hier gespeichert. Drücke bitte noch einmal.", drop: "Dieses Ergebnis löschen und neu beginnen", next: "Andere Person an diesem Gerät? Test für sie starten" } }[lang];
+  const kept = () => { try { const o = JSON.parse(localStorage.getItem(OUT) || "null"); return o && o.sid && o.res && Date.now() - o.at < 30 * 864e5 ? o : null; } catch { return null; } }, forget = () => { try { localStorage.removeItem(OUT); } catch {} };
+  const keep = async () => { const o = { at: Date.now(), sid: S.sid, res: S.res, goal: S.goal, w: S.w, wTask: S.wTask, spTask: S.spTask, key: S.key || null }; const put = (x) => { try { localStorage.setItem(OUT, JSON.stringify(x)); return true; } catch { return false; } }; put(o);
+    if (S.blob && S.blob.size > 1000 && S.blob.size < 2e6 && !S.key) { const d = await new Promise((r) => { const f = new FileReader(); f.onload = () => r(f.result); f.onerror = () => r(null); f.readAsDataURL(S.blob); }); const c = kept(); if (d && c && c.sid === o.sid) put({ ...o, snd: d }); } };
+  const signOut = () => fetch("/api/auth/logout").catch(() => {});
+  async function contact(old) {
+    clearInterval(timer); if (old && old.sid) { Object.assign(S, { sid: old.sid, res: old.res, goal: old.goal, w: old.w, wTask: old.wTask, spTask: old.spTask, key: old.key }); if (old.snd) S.blob = await fetch(old.snd).then((r) => r.blob()).catch(() => null); }
+    else { S.res = score(); post("/api/activity",{stage:"finish"}).catch(()=>{}); S.sid = runSid(); keep(); }
     post("/api/placement/run", { sid: S.sid, level: S.res.overall || "-", label: S.res.label, scores: S.res.skills, goal: S.goal, lang, minutes: S.res.minutes }).catch(() => {}); try { localStorage.setItem("dd_level", TX.waLevel(S.res)); localStorage.setItem("dd_test_done", "1"); } catch {}
     const me = await fetch("/api/me").then((r) => r.json()).catch(() => ({}));
-    const formHtml = me.ok ? `<p class="center">${RX.logged(esc(me.user.first_name || me.user.name))}</p><button class="btn gold block" id="sendL">${RX.sendL} ${icon("arrow-right", "ic flipx")}</button>`
+    const formHtml = me.ok ? `<p class="center">${RX.logged(esc(me.user.first_name || me.user.name))}</p><button class="btn gold block" id="sendL">${RX.sendL} ${icon("arrow-right", "ic flipx")}</button><button type="button" class="btn soft block" id="otherS" style="margin-top:8px;white-space:normal">${KX.other(esc(me.user.first_name || me.user.name))}</button>`
       : `<p>${RX.why}</p><form method="post" action="#" id="rf" class="regf"><div class="g2f"><div><label class="f">${RX.first}</label><input class="f" name="first_name" required maxlength="50" autocomplete="given-name"></div><div><label class="f">${RX.last}</label><input class="f" name="last_name" required maxlength="50" autocomplete="family-name"></div>
         <div><label class="f">${RX.phone}</label><input class="f de" name="phone" required inputmode="tel" maxlength="30" placeholder="01xxxxxxxxx" autocomplete="tel"></div><div><label class="f">${RX.email}</label><input class="f de" name="email" type="email" required maxlength="120" autocomplete="email"></div>
         <div><label class="f">${RX.country}</label><input class="f" name="country" required maxlength="60" value="${lang === "ar" ? "مصر" : lang === "de" ? "Ägypten" : "Egypt"}" autocomplete="country-name"></div><div><label class="f">${RX.city}</label><input class="f" name="city" required maxlength="60" autocomplete="address-level2"></div>
@@ -215,23 +223,25 @@
     window.scrollTo({ top: 0, behavior: "smooth" });
     const submit = async () => {
       const m = $("#lm"); m.className = "msg"; m.textContent = RX.sending; let key = null;
-      if (S.blob && S.blob.size > 1000) { const u = await fetch("/api/upload", { method: "POST", headers: { "Content-Type": S.blob.type || "audio/webm" }, body: S.blob }).then((r) => r.json()).catch(() => ({})); key = u.key || null; }
-      const R = S.res, r = await post("/api/placement", { goal: S.goal, level: R.overall, scores: { label: R.label, start: R.start, ...R.skills }, detail: { byLv: R.byLv, weak: R.weak, strong: R.strong, writing: R.writing, minutes: R.minutes, plus: R.plus, why: R.why, rule: R.rule }, writing: S.w, speaking_key: key, package: R.pkg, task: S.wTask, speak_task: S.spTask, sid: S.sid });
-      if (!r.ok) { m.className = "msg err"; m.textContent = r.error || "✗"; return; }
+      if (S.key) key = S.key; else if (S.blob && S.blob.size > 1000) { const u = await fetch("/api/upload", { method: "POST", headers: { "Content-Type": S.blob.type || "audio/webm" }, body: S.blob }).then((r) => r.json()).catch(() => ({})); key = u.key || null; if (key) { S.key = key; const c = kept(); if (c && c.sid === S.sid) { delete c.snd; try { localStorage.setItem(OUT, JSON.stringify({ ...c, key })); } catch {} } } }
+      const R = S.res, r = await post("/api/placement", { goal: S.goal, level: R.overall, scores: { label: R.label, start: R.start, ...R.skills }, detail: { byLv: R.byLv, weak: R.weak, strong: R.strong, writing: R.writing, minutes: R.minutes, plus: R.plus, why: R.why, rule: R.rule }, writing: S.w, speaking_key: key, package: R.pkg, task: S.wTask, speak_task: S.spTask, sid: S.sid }).catch(() => ({}));
+      if (!r.ok) { m.className = "msg err"; m.textContent = r.error || KX.net; return; } forget();
       box.innerHTML = `<div class="card tcard center"><h2 class="mt0">${RX.ok}</h2><p class="muted">${RX.okx}</p>${r.trial === "active" ? `<div class="trialok"><b>${RX.trial}</b><a class="btn gold" href="/trial/">${icon("player-play")} ${RX.openTrial}</a></div>` : ""}<a class="btn navy" href="/app/#placement">${icon("user-check")} ${RX.myAcc}</a></div>`;
     };
-    if (me.ok) $("#sendL").onclick = submit;
+    if (me.ok) { $("#sendL").onclick = async () => { const b = $("#sendL"); b.disabled = true; await submit(); if (b.isConnected) b.disabled = false; }; $("#otherS").onclick = async () => { await signOut(); contact(kept() || S); }; }
     else {
       let tsGet = () => ""; DD.turnstile($("#ts")).then((f) => (tsGet = f));
       $("#rf").onsubmit = async (e) => { e.preventDefault(); const d = Object.fromEntries(new FormData(e.target)); const m = $("#lm"); m.className = "msg"; m.textContent = RX.sending;
-        const reg = await post("/api/auth/register", { ...d, ts: tsGet() }); if (!reg.ok) { m.className = "msg err"; m.textContent = reg.error; return; } await submit(); };
+        const b = $("#rf button"); b.disabled = true; try { if (!S.regd) { const reg = await post("/api/auth/register", { ...d, ts: tsGet() }).catch(() => ({ error: KX.net })); if (!reg.ok) { m.className = "msg err"; m.textContent = reg.error || KX.net; return; } S.regd = 1; } await submit(); } finally { if (b.isConnected) b.disabled = false; } };
     }
   }
   // skip link on the intro screen
   const _intro = intro;
   // a signed-in student whose last result is still being reviewed: say so before the test starts (audit #87)
   fetch("/api/me").then((r) => r.json()).then((me) => { const pl = me && me.ok && me.placement; if (!pl || pl.review !== "pending") return; const g = document.querySelector("#go"); if (!g) return;
-    g.insertAdjacentHTML("beforebegin", `<div class="msg" id="plPend" style="background:#FFFBEA;border:1px solid #F5D77A;border-radius:10px;padding:10px;margin-bottom:10px">⏳ ${{ ar: "نتيجتك السابقة ما زالت عند الترينر للمراجعة. سيظهر التقرير والشهادة في حسابك بعد المراجعة.", en: "Your last result is still being reviewed by the trainer. The report and certificate appear in your account once it is reviewed.", de: "Dein letztes Ergebnis wird noch geprüft. Bericht und Zertifikat erscheinen danach in deinem Konto." }[lang]} <a href="/app/#placement">→</a></div>`); g.disabled = true; }).catch(() => {});
+    g.insertAdjacentHTML("beforebegin", `<div class="msg" id="plPend" style="background:#FFFBEA;border:1px solid #F5D77A;border-radius:10px;padding:10px;margin-bottom:10px">⏳ ${{ ar: "نتيجتك السابقة ما زالت عند الترينر للمراجعة. سيظهر التقرير والشهادة في حسابك بعد المراجعة.", en: "Your last result is still being reviewed by the trainer. The report and certificate appear in your account once it is reviewed.", de: "Dein letztes Ergebnis wird noch geprüft. Bericht und Zertifikat erscheinen danach in deinem Konto." }[lang]} <a href="/app/#placement">→</a><br><button type="button" class="btn soft sm" id="nextS" style="margin-top:8px;white-space:normal">${KX.next}</button></div>`); g.disabled = true; $("#nextS").onclick = async () => { await signOut(); location.reload(); }; }).catch(() => {});
   intro = function () { _intro(); const c = document.querySelector("#go"); if (c) c.insertAdjacentHTML("afterend", `<a class="btn soft block" style="margin-top:8px" href="/" id="skipT">${{ ar: "تخطَّ الآن – سأعمله لاحقًا", en: "Skip for now – I'll do it later", de: "Jetzt überspringen – später machen" }[lang]}</a>`); $("#skipT").onclick = () => { try { localStorage.setItem("dd_test_skip", String(Date.now())); } catch {} }; };
   intro();
+  // a finished test that never reached the server: send it now instead of taking the test again
+  { const o = kept(), g = $("#go"); if (o && g) { g.insertAdjacentHTML("beforebegin", `<div class="msg" id="outS" style="background:#FFFBEA;color:#3A2A00;border:1px solid #F5D77A;border-radius:10px;padding:12px;margin-bottom:12px"><b>${KX.have}</b><br>${KX.x}<br><button type="button" class="btn gold block" id="outGo" style="margin-top:8px">${KX.go}</button><button type="button" class="btn soft sm" id="outX" style="margin-top:8px;white-space:normal">${KX.drop}</button></div>`); $("#outGo").onclick = () => contact(o); $("#outX").onclick = () => { forget(); $("#outS").remove(); }; } }
 })();

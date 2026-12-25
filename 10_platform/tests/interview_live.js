@@ -134,7 +134,7 @@ async function student(p, script, log) {
       const lw = await p.$('#ivLW'); ok(`${dev || 'Pixel 7'}: «show my words» offered only where the browser has speech recognition, off by default, says where the voice goes`, withSR ? !!lw && !(await lw.isChecked()) && /Google/.test(await p.$eval('#ivLW', (x) => x.closest('label').textContent)) : !lw);
       if (withSR) await p.check('#ivLW');
       await p.check('#ivDress'); await p.click('#ivCam'); await p.waitForSelector('#ivPrev video');
-      { const ai = await p.$('#ivSendAudio'); ok(`${dev || 'Pixel 7'}: «upload my recordings for feedback» is offered, off by default, names the outside services`, !!ai && !(await ai.isChecked()) && /Groq/.test(await p.$eval('#ivSendAudio', (x) => x.closest('label').textContent))); }
+      { const ai = await p.$('#ivSendAudio'); ok(`${dev || 'Pixel 7'}: «upload my recordings for feedback» is offered, off by default, names the outside services`, !!ai && !(await ai.isChecked()) && /Groq/.test(await p.$eval('#ivSendAudio', (x) => x.closest('.ivCk').textContent))); }
       await p.check('#ivSendAudio');
       await p.click('#ivGo'); if (long) return { c, p, errs }; await p.waitForSelector('#ivHear');
       const room = await p.evaluate(() => { const r = document.getElementById('ivRoom').getBoundingClientRect(), h = document.getElementById('ivHear').getBoundingClientRect(), vw = visualViewport.width; return { w: Math.round(r.width), vw: Math.round(vw), btns: [...document.querySelectorAll('#ivRoom button')].every((b) => { const q = b.getBoundingClientRect(); return q.left >= 0 && q.right <= vw + 1; }), hear: h.bottom <= innerHeight }; });

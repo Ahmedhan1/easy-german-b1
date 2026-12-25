@@ -11,7 +11,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 
 <link rel="stylesheet" href="/assets/fonts/main.css?v=38d8c3efeb">
-<script src="/assets/i18n.js?v=0c7a0f310d"></script>
+<script src="/assets/i18n.js?v=404de60def"></script>
 <link rel="stylesheet" href="/assets/site.css?v=5cfb619c19">
 <style>
 body{background:#EEF1F7}.side{position:fixed;inset-block:0;inset-inline-start:0;width:240px;background:var(--deep);color:#fff;padding:18px 12px;overflow:auto}.side img{height:38px;margin:0 6px 18px}
@@ -55,9 +55,9 @@ table.t{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;o
 </div>
 <script src="times.js?v=494914f4f3"></script>
 <script src="desk.js?v=e33d9ac095"></script>
-<script src="/assets/site.js?v=6f21d41fc4"></script>
+<script src="/assets/site.js?v=f71b8190fe"></script>
 <script src="liverec.js?v=04646d046f"></script>
-<script src="live.js?v=0253bb9af4"></script>
+<script src="live.js?v=1456c89e5d"></script>
 <script src="reading.js?v=b32523c07f"></script>
 <script src="notes.js?v=1eae140e36"></script>
 <script src="book.js?v=0fca0b2481"></script>
@@ -361,7 +361,7 @@ const emailHtml = (e) => esc(e || "").replace(/([@.])/g, "<wbr>$1").replace(/-/g
         <div class="card" style="margin-bottom:12px"><b>💬 رسايل الواتساب</b><label class="f">رسالة الاشتراك ({package} {price} {name} {level})</label><textarea class="f" rows="3" id="waB">${esc(gL(S.wa_buy))}</textarea><label class="f">رسالة السؤال العام</label><input class="f" id="waA" value="${esc(gL(S.wa_ask))}"></div>
         <div class="card" style="margin-bottom:12px"><b>🏠 الصفحة الرئيسية</b><label class="f">العنوان (الجزء بعد … بيتلوّن)</label><input class="f" id="hT" value="${esc(gL(S.hero.title))}"><label class="f">الوصف</label><textarea class="f" rows="3" id="hS">${esc(gL(S.hero.sub))}</textarea>
           <label class="f">الأرقام (كل سطر: رقم | وصف)</label><textarea class="f" rows="4" id="st">${esc((S.stats || []).map((x) => `${x.n} | ${gL(x.t)}`).join("\n"))}</textarea></div>
-        <div class="card" style="margin-bottom:12px"><b>💼 الشغل و ✈️ السفر</b><div class="row2"><div><label class="f">عنوان الشغل</label><input class="f" id="jT" value="${esc(gL(S.jobs.title))}"><textarea class="f" rows="3" id="jP">${esc(gL(S.jobs.text))}</textarea></div><div><label class="f">عنوان السفر</label><input class="f" id="tT" value="${esc(gL(S.travel.title))}"><textarea class="f" rows="3" id="tP">${esc(gL(S.travel.text))}</textarea></div></div></div>
+        <div class="card" style="margin-bottom:12px"><b>💼 الشغل و ✈️ السفر</b><div class="row2"><div><label class="f">عنوان الشغل</label><input class="f" id="jT" value="${esc(gL(S.jobs.title))}"><textarea class="f" rows="3" id="jP" aria-label="نص الشغل">${esc(gL(S.jobs.text))}</textarea></div><div><label class="f">عنوان السفر</label><input class="f" id="tT" value="${esc(gL(S.travel.title))}"><textarea class="f" rows="3" id="tP" aria-label="نص السفر">${esc(gL(S.travel.text))}</textarea></div></div></div>
         <div class="card" style="margin-bottom:12px"><b>❓ الأسئلة الشائعة</b><p class="muted small mt0">كل سؤال في سطر يبدأ بـ س: (أو Q:) وإجابته في السطر اللي بعده بـ ج: (أو A:)</p><textarea class="f" rows="10" id="fq">${esc((S.faqs || []).map((x) => `س: ${gL(x.q)}\nج: ${gL(x.a)}`).join("\n"))}</textarea></div>
         <div class="card" style="margin-bottom:12px"><b id="teL">⭐ آراء الطلاب</b><p class="muted small mt0" id="teH">كل رأي في سطر: الاسم | الوصف | الرأي (آراء حقيقية بس)</p><textarea class="f" rows="5" id="te" aria-labelledby="teL" aria-describedby="teH">${esc((S.testimonials || []).map((x) => `${x.name} | ${gL(x.meta)} | ${gL(x.text)}`).join("\n"))}</textarea></div>
         <div class="card" style="margin-bottom:12px"><b>🎁 الفصل المجاني</b><label class="f">مدته (ساعات) بعد اختبار المستوى</label><input class="f" type="number" id="trH" value="${(S.trial || {}).hours || 24}" style="max-width:140px"><p class="muted small">التجربة المجانية: عينة A1.1 بس (الكتاب الأول + دروسه في التطبيق). رقم الموبايل ياخدها مرة واحدة بس.</p></div>
@@ -374,7 +374,11 @@ const emailHtml = (e) => esc(e || "").replace(/([@.])/g, "<wbr>$1").replace(/-/g
           <div class="row2"><div><label class="f">جلسات في اليوم – أساسي</label><input class="f" type="number" min="0" max="99" id="arT1" value="${(t.entry || {}).daily ?? 99}" style="max-width:140px"></div><div><label class="f">جلسات في اليوم – متوسط</label><input class="f" type="number" min="0" max="99" id="arT2" value="${(t.middle || {}).daily ?? 99}" style="max-width:140px"></div></div>
           <label class="f">جلسات في اليوم – متقدم</label><input class="f" type="number" min="0" max="99" id="arT3" value="${(t.top || {}).daily ?? 99}" style="max-width:140px">
           <p class="small muted">جرّبها الأول من «عرض المنصة» ← <a href="/arcade/" target="_blank" rel="noopener">/arcade/</a></p></div>`; })()}
+        ${ROLE === "admin" ? `<div class="card" style="margin-bottom:12px" id="keepC"><b>🧹 تنضيف الحاجات المؤقتة</b><p class="muted small">النظام بينضّف لوحده مرة كل يوم: صوت الرسائل الصوتية اللي اتسمعت (الكلام المكتوب بيفضل)، ملفات اترفعت ومحدش ربطها بواجب أو رسالة، ومواعيد فاضية عدّى وقتها. <b>الواجبات والدرجات والامتحانات والفواتير والمشاكل المفتوحة ما بتتمسحش.</b></p>
+          <label class="f" for="keepN">يحتفظ بالحاجات المؤقتة كام يوم؟ (0 = وقّف التنضيف)</label><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><input class="f small" id="keepN" type="number" min="0" max="365" style="max-width:110px"><button type="button" class="btn sm navy" id="keepS">حفظ</button><button type="button" class="btn sm soft" id="keepR">نضّف دلوقتي</button></div><p class="small" id="keepM" role="status"></p></div>` : ""}
         <div class="save"><button class="btn gold" id="saveS">حفظ الإعدادات</button><span class="msg ok" role="status" id="sm"></span></div>`; $("#lb").replaceWith(langbar(draw));
+        if ($("#keepC")) { const show = (r, t) => { if (!r || !r.ok) { $("#keepM").textContent = "✗ ما اتحفظش. جرّب تاني."; return; } const l = r.last || {}, NM = { voice: "صوت رسالة", files: "ملف", rows: "سطر مؤقت" }, did = Object.keys(NM).filter((k) => l[k] > 0).map((k) => `${l[k]} ${NM[k]}`).join(" · "); $("#keepN").value = r.days; $("#keepM").textContent = (t ? t + " " : "") + (r.at ? `آخر تنضيف: ${dt(r.at)}${did ? " · اتمسح " + did : " · مفيش حاجة كانت محتاجة تتمسح"}` : "لسه ما اتعملش تنضيف."); };
+          api("clean").then((r) => $("#keepM") && show(r)); $("#keepS").onclick = async () => show(await api("clean", { method: "POST", body: { days: +$("#keepN").value } }), "✓ اتحفظ."); $("#keepR").onclick = async () => { $("#keepR").disabled = true; const r = await api("clean", { method: "POST", body: { run: 1 } }); $("#keepR").disabled = false; show(r, "✓ خلص."); }; }
         $("#paPlan").value=chosen; $("#paPlan").onchange=e=>{chosen=e.target.value;renderAccess();}; renderAccess();
         // jump bar: one chip per card of this long page
         const cards = $$(".card", V).filter((c) => c.querySelector("b")), nav = document.createElement("nav"); nav.id = "setNav";
@@ -470,7 +474,7 @@ const emailHtml = (e) => esc(e || "").replace(/([@.])/g, "<wbr>$1").replace(/-/g
         const R = await api("placement-runs?days=" + days), runs = R.runs || [], by = (f) => { const m = {}; runs.forEach((x) => { const k = f(x) || "—"; m[k] = (m[k] || 0) + 1; }); return Object.entries(m).sort((a, b) => b[1] - a[1]); };
         const chips = (arr) => arr.slice(0, 8).map(([k, n]) => `<span style="display:inline-block;padding:2px 8px;border-radius:99px;background:#eef2f7;margin:2px">${esc(k)} · ${n}</span>`).join(" "), linked = runs.filter((x) => x.lead_id).length, pc = (v) => (v == null ? "–" : v + "%");
         RS.innerHTML = `<div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center"><h3 style="margin:0">كل اللي خلّصوا الاختبار <span class="muted small">(${runs.length})</span></h3>
-          <select class="f small" id="runDays" style="width:auto">${[1, 7, 30, 90].map((d) => `<option value="${d}"${d === R.days ? " selected" : ""}>آخر ${d === 1 ? "24 ساعة" : d + " يوم"}</option>`).join("")}</select></div>
+          <select class="f small" id="runDays" aria-label="المدة" style="width:auto">${[1, 7, 30, 90].map((d) => `<option value="${d}"${d === R.days ? " selected" : ""}>آخر ${d === 1 ? "24 ساعة" : d + " يوم"}</option>`).join("")}</select></div>
           <p class="small muted">كل اختبار اتقفل للآخر، حتى لو الزائر ما سابش بياناته. بنسجّل المستوى ودرجات كل جزء والهدف والدولة (من Cloudflare، من غير IP) ونوع الجهاز. اللي سجّل بعدها بيظهر اسمه. سابوا بياناتهم: <b>${linked}</b> من ${runs.length}.</p>
           <div class="small" style="display:flex;flex-direction:column;gap:6px;margin-bottom:10px"><div><b>المستوى:</b> ${chips(by((x) => x.label || x.level))}</div><div><b>الدولة:</b> ${chips(by((x) => x.country))}</div><div><b>الهدف:</b> ${chips(by((x) => x.goal))}</div></div>
           <div style="overflow:auto"><table class="t small"><thead><tr><th>الوقت</th><th>المستوى</th><th class="de">Gram.</th><th class="de">Lesen</th><th class="de">Hören</th><th class="de">Schr.</th><th>الهدف</th><th>الدولة</th><th>الجهاز</th><th>دقايق</th><th>التواصل</th></tr></thead><tbody>
@@ -525,7 +529,7 @@ const emailHtml = (e) => esc(e || "").replace(/([@.])/g, "<wbr>$1").replace(/-/g
     async signature() {
       const S = await api("settings"), sg = S.signature || {};
       V.innerHTML = `<h2>✍️ التوقيع على الشهادات</h2><p class="muted">ارفع صورة توقيعك (PNG بخلفية شفافة أو بيضا). هيظهر على كل الشهادات: شهادة الامتحان، وشهادة اختبار المستوى، وشهادة إتمام الكورس، حتى اللي اتصدرت قبل كده.</p>
-        <div class="card" style="max-width:560px"><div id="sgPrev" style="height:110px;border:1px dashed var(--line);border-radius:12px;display:grid;place-items:center;background:#fff">${sg.img ? `<img src="${esc(sg.img)}" style="max-height:100px;max-width:100%">` : '<span class="muted">مفيش توقيع</span>'}</div>
+        <div class="card" style="max-width:560px"><div id="sgPrev" style="height:110px;border:1px dashed var(--line);border-radius:12px;display:grid;place-items:center;background:#fff">${sg.img ? `<img src="${esc(sg.img)}" style="max-height:100px;max-width:100%" alt="صورة التوقيع">` : '<span class="muted">مفيش توقيع</span>'}</div>
           <input class="f" type="file" id="sgF" aria-label="صورة التوقيع (PNG أو JPG)" accept="image/png,image/jpeg" style="margin-top:10px"><label class="f">الاسم تحت التوقيع</label><input class="f" id="sgN" value="${esc(sg.name || "")}" placeholder="مثلاً: Ahmed Han"><label class="f">الصفة</label><input class="f" id="sgT" value="${esc(sg.title || "")}" placeholder="Kursleitung · Prüfungskommission">
           <div class="save"><button class="btn gold" id="sgS">حفظ</button><button class="btn soft" id="sgD">مسح التوقيع</button><span class="msg ok" id="sgM"></span></div></div>`;
       let img = sg.img || "";
@@ -535,7 +539,7 @@ const emailHtml = (e) => esc(e || "").replace(/([@.])/g, "<wbr>$1").replace(/-/g
       $("#sgS").onclick = async () => { if (img.length > 300000) return notify("الصورة كبيرة، جرّب صورة أصغر"); await api("settings", { method: "PUT", body: { signature: { img, name: $("#sgN").value, title: $("#sgT").value } } }); $("#sgM").textContent = "اتحفظ ✓"; };
       $("#sgD").onclick = async () => { img = ""; await api("settings", { method: "PUT", body: { signature: { img: "", name: $("#sgN").value, title: $("#sgT").value } } }); views.signature(); };
     },
-    async students(arch) {
+    async students(arch, find = "", many = 300) {
       window.exportStudents = async (from, to) => {
         const r = await api(`students/export?from=${encodeURIComponent(from || "")}&to=${encodeURIComponent(to || "")}`); if (!r.ok) return notify("✗ " + (r.error || "فشل"), false);
         const L = (u) => { try { return u.learn ? JSON.parse(u.learn) : {}; } catch { return {}; } }, d10 = (x) => (x ? String(x).slice(0, 10) : "");
@@ -549,7 +553,7 @@ const emailHtml = (e) => esc(e || "").replace(/([@.])/g, "<wbr>$1").replace(/-/g
         const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `dabei-students-${from || "all"}_${to || "all"}.xlsx`; document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
         notify(`✓ اتصدّر ${rows.length} طالب`, true);
       };
-      const d = await api("students" + (arch ? "?archived=1" : "")), T = d.trainers, isA = CAN("manage_students"), canAssign = CAN("assign_students");
+      const d = await api(`students?n=${many}${arch ? "&archived=1" : ""}${find ? "&q=" + encodeURIComponent(find) : ""}`), part = d.total > d.students.length || !!find, T = d.trainers, isA = CAN("manage_students"), canAssign = CAN("assign_students");
       const isTest = (u) => u.is_test || u.looks_test;
       const tsel = (v, id) => `<select class="f small" data-tr="${id}"${CAN("assign_students") ? "" : ' disabled title="تغيير الترينر محتاج صلاحية «توزيع الطلاب»"'}><option value="">— بدون ترينر —</option>${T.map((t) => `<option value="${t.id}"${+v === t.id ? " selected" : ""}>${esc(t.name)}</option>`).join("")}</select>`;
       const stl = { pending: "⏳ مستني التفعيل", active: "✅ شغال", paused: "⏸ موقوف", blocked: "⛔ محظور", archived: "📦 في الأرشيف" };
@@ -561,7 +565,7 @@ const emailHtml = (e) => esc(e || "").replace(/([@.])/g, "<wbr>$1").replace(/-/g
             <input class="f" name="first_name" placeholder="الاسم الأول *" required><input class="f" name="last_name" placeholder="اسم العائلة"><input class="f" name="phone" placeholder="الموبايل *" required dir="ltr"><input class="f" name="email" type="email" placeholder="الإيميل" dir="ltr"><input class="f" name="password" placeholder="باسورد (اختياري، 8 حروف+)" dir="ltr"><input class="f" name="country" placeholder="الدولة" value="Egypt">
             <button class="btn">إنشاء الحساب</button></form><div id="nsOut" class="small" style="margin-top:8px"></div></details>` : ""}
         <div class="card" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px">
-          <input class="f" id="flt" placeholder="بحث بالاسم أو الرقم أو الإيميل…" style="max-width:280px">
+          <input class="f" id="flt" placeholder="بحث بالاسم أو الرقم أو الإيميل…" aria-label="بحث بالاسم أو الرقم أو الإيميل" style="max-width:280px" value="${esc(find)}"><span class="small muted" id="stN" role="status">${d.students.length} من ${d.total} طالب</span>
           ${[["all", "الكل"], ["trial", "تجربة مجانية / مش مشترك"], ["active", "مشترك"], ["test", "🧪 حسابات تجربة"]].map(([k, n]) => `<button class="btn sm ${k === "all" ? "navy" : "soft"}" data-sk="${k}">${n}</button>`).join("")}
           <button class="btn sm soft" data-arch="${arch ? "" : "1"}">${arch ? "↩ الطلاب" : "📦 الأرشيف"}</button>
           ${CAN("export") ? `<span style="display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap;margin-inline-start:auto"><label class="small">من <input class="f small" type="date" id="exF" value="${monthAgo}"></label><label class="small">لحد <input class="f small" type="date" id="exT" value="${today}"></label><button class="btn gold sm" id="exX">⬇ Excel</button></span>` : ""}
@@ -599,7 +603,8 @@ const emailHtml = (e) => esc(e || "").replace(/([@.])/g, "<wbr>$1").replace(/-/g
         if(d.plans.some(p=>p.id===fields[0].value)){sel.value=fields[0].value; apply();}
       }
       let kind = "all"; const filt = () => { const q = $("#flt").value.toLowerCase(); $$("#stT tr[data-q]").forEach((r) => r.classList.toggle("hide", !r.dataset.q.includes(q) || (kind !== "all" && !r.dataset.k.split(" ").includes(kind)))); };
-      $("#flt").oninput = filt;
+      let fT = 0; $("#flt").oninput = () => { filt(); if (!part) return; clearTimeout(fT); fT = setTimeout(async () => { const v = $("#flt"); if (!v) return; const q = v.value.trim(); if (q === find) return; await views.students(arch, q); const n = $("#flt"); if (n) { n.focus(); n.setSelectionRange(n.value.length, n.value.length); } }, 600); };   // not every student is on the page: the server looks through all of them
+      if (d.total > d.students.length && many < 1500) { $("#stT").insertAdjacentHTML("afterend", `<p style="text-align:center"><button type="button" class="btn soft" id="stMore">اعرض طلاب أكتر (${d.total - d.students.length})</button></p>`); $("#stMore").onclick = () => views.students(arch, find, Math.min(1500, many * 2)); }
       const act = (id, body) => api("students", { method: "POST", body: { id, ...body } });
       const nsF = document.getElementById("nsF");
       if (nsF) nsF.onsubmit = async (e) => { e.preventDefault(); const d = Object.fromEntries(new FormData(nsF)); const r = await api("students", { method: "POST", body: { action: "create", ...d } });

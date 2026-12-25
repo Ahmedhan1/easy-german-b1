@@ -283,21 +283,24 @@ window.DD = (() => {
     const grow = () => { inp.style.height = "auto"; inp.style.height = Math.min(120, inp.scrollHeight) + "px"; };
     inp.addEventListener("input", grow);
     inp.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); $("#coachF").requestSubmit(); } });
+    // every question can go on to the trainer: one tap sends it as a message of the student
+    const TT = { ar: ["أرسل هذا السؤال إلى مدرّبك أيضًا", "✓ وصل سؤالك إلى مدرّبك. يرد عليك في «مدرّبي»."], en: ["Send this question to your trainer too", "✓ Your trainer has your question and answers under “My trainer”."], de: ["Diese Frage auch an deinen Trainer schicken", "✓ Dein Trainer hat deine Frage und antwortet unter „Mein Trainer“."] }[lang] || [], toTr = (q) => (kit && kit.ask ? `<div class="chips"><button type="button" data-totr="${esc(q)}">✉ ${esc(TT[0])}</button></div>` : "");
+    box.addEventListener("click", async (e) => { const b = e.target.closest("[data-totr]"); if (!b || b.disabled) return; b.disabled = true; const r = await kit.ask(b.dataset.totr).catch(() => null); if (r && r.ok) b.textContent = TT[1]; else b.disabled = false; });
     const send = async (v) => {
       $("#coachChips")?.remove();
       box.insertAdjacentHTML("beforeend", row("u", fmtMsg(v)) + `<div class="row a" id="typing"><span class="mini">${icon("robot")}</span><div class="m a typing"><i></i><i></i><i></i></div></div>`); box.scrollTop = 1e6;
       hist.push({ role: "user", content: v }); btn.disabled = true;
       const k = intent(v), own = k ? await local(k).catch(() => null) : null;
       const r = own ? {} : await (async () => { const g = kit ? await kit.guide().catch(() => null) : null;
-        return post("/api/ai/chat", { messages: hist.slice(-12).map((m) => ({ role: m.role, content: m.content })), ctx: kit ? { sec: Object.keys(SEC), lv: g ? g.lv : "", next: g && g.next ? g.next.st + " – " + g.next.t : "", weak: g ? g.rec.map((x) => x.t).join("; ") : "" } : undefined }); })().catch(() => ({}));
+        return post("/api/ai/chat", { messages: hist.slice(-12).map((m) => ({ role: m.role, content: m.content })), ctx: kit ? { sec: Object.keys(SEC), lv: g ? g.lv : "", next: g && g.next ? g.next.st + " – " + g.next.t : "", weak: g ? g.rec.map((x) => x.t).join("; ") : "", here: kit.here ? kit.here() : "" } : undefined }); })().catch(() => ({}));
       $("#typing")?.remove(); btn.disabled = false;
       if (own) { hist.push({ role: "assistant", content: own[0], a: own[1] }); box.insertAdjacentHTML("beforeend", bub(own[0], own[1])); }
-      else if (r.ok) { hist.push({ role: "assistant", content: r.reply }); box.insertAdjacentHTML("beforeend", bub(r.reply)); }
-      else { hist.pop(); box.insertAdjacentHTML("beforeend", row("a", esc(r.error || CX.err || t("coach_off")), "err")); }
+      else if (r.ok) { hist.push({ role: "assistant", content: r.reply }); box.insertAdjacentHTML("beforeend", bub(r.reply) + toTr(v)); }
+      else { hist.pop(); box.insertAdjacentHTML("beforeend", row("a", esc(r.error || CX.err || t("coach_off")), "err") + toTr(v)); }
       try { sessionStorage.setItem("dd_coach", JSON.stringify(hist.slice(-20))); } catch {}
       box.scrollTop = 1e6;
     };
-    box.addEventListener("click", (e) => { const b = e.target.closest(".chips button"); if (b && !btn.disabled) send(b.textContent.trim()); });
+    box.addEventListener("click", (e) => { const b = e.target.closest(".chips button:not([data-totr])"); if (b && !btn.disabled) send(b.textContent.trim()); });
     if ($("#coachQ")) $("#coachQ").onclick = (e) => { const b = e.target.closest("button"); if (b && !btn.disabled) send(b.textContent.trim()); };
     // an action button leaves the chat and opens the section or lesson through the page's own links
     box.addEventListener("click", (e) => { const b = e.target.closest("[data-act]"); if (!b) return; const g = JSON.parse(b.dataset.act), a = document.createElement("button"); a.type = "button"; a.hidden = true;

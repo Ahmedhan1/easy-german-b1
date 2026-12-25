@@ -218,7 +218,7 @@
   if (ME.down) { const m = document.createElement("div"); m.id = "downB"; m.setAttribute("role", "status"); m.style.cssText = "background:#FFF7DB;border-bottom:1px solid #E7C65A;padding:10px 16px;text-align:center;font-weight:600";
     m.textContent = { ar: "الدروس والكتب تعمل. الرسائل والحجز والتصحيح تعود بعد قليل، وتقدّمك محفوظ على هذا الجهاز ويُرسل تلقائيًا.", en: "Lessons and books work. Messages, booking and corrections will be back shortly; your progress is saved on this device and sent automatically.", de: "Lektionen und Bücher funktionieren. Nachrichten, Buchung und Korrektur sind bald zurück; dein Fortschritt ist auf diesem Gerät gespeichert und wird automatisch gesendet." }[lang]; document.body.prepend(m); }
   // the assistant knows the sections this account may open and can start the next lesson (its answers carry buttons)
-  if (C.ai && active) { DD.coach({ guide: DL.guide, sec: Object.fromEntries(tabs.filter((t) => t[0] !== "-" && !t[2]).map(([k]) => [k, String(lab(k)).replace(/<[^>]*>/g, "")])) }); const cb = $("#coachBtn"), f = $("#nav .foot"); if (cb && f) $("#nav").insertBefore(cb, f); }   // part of the menu, never over the page (PQ-02)
+  if (active) { DD.coach({ guide: DL.guide, ask: (q) => post("/api/me/messages", { body: q, topic: "q" }), here: () => [...V.querySelectorAll("h1,h2,h3")].filter((x) => x.offsetParent).slice(0, 2).map((x) => x.textContent.trim()).filter(Boolean).join(" · ").slice(0, 160), sec: Object.fromEntries(tabs.filter((t) => t[0] !== "-" && !t[2]).map(([k]) => [k, String(lab(k)).replace(/<[^>]*>/g, "")])) }); const cb = $("#coachBtn"), f = $("#nav .foot"); if (cb && f) $("#nav").insertBefore(cb, f); }   // part of the menu, never over the page (PQ-02)
   const top = (title, extra = "") => `<div class="topline"><h2>${title}</h2>${extra}</div>`;
   const plCard = () => {
     const p = ME.placement; if (ME.user.role === "preview") return "";
@@ -731,7 +731,7 @@
       <ul class="pkf pkg2">${pkGets(p).map((x) => `<li><b>${esc(x)}</b></li>`).join("")}</ul>
       <ul class="pkf">${txs(p.features).map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
       ${mine === p.id && active ? `<span class="pill" style="background:#E8F7EE">✓ ${PX.own}</span> ` : ""}<button type="button" class="btn ${mine === p.id && active ? "soft" : p.highlight ? "gold" : "navy"} sm pkc" data-pkbuy="${esc(p.id)}">${mine === p.id && active ? { ar: "جدّد اشتراكك", en: "Renew", de: "Verlängern" }[lang] : SX.pick}</button>
-      <a class="small pkwa" target="_blank" rel="noopener" href="${wa(num, subMsg() + " — " + pkName(p.name))}">${icon("brand-whatsapp")} ${PX.wa}</a></article>`).join("")}</div></div>`; };
+      <a class="small pkwa" style="display:inline-flex;align-items:center;min-height:32px" target="_blank" rel="noopener" href="${wa(num, subMsg() + " — " + pkName(p.name))}">${icon("brand-whatsapp")} ${PX.wa}</a></article>`).join("")}</div></div>`; };
   document.addEventListener("click", async (e) => {
     const b = e.target.closest && e.target.closest("[data-pkbuy],[data-pkgo]"); if (!b) return;
     const card = b.closest("[data-pk]"), id = card.dataset.pk, pk = (C.packages || []).find((x) => x.id === id); if (!pk) return;

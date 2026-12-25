@@ -23,7 +23,7 @@ const B = (process.env.BASE || 'http://127.0.0.1:8788'), errs = [];
     await p.waitForTimeout(800); await p.click('#coachBtn'); await p.waitForTimeout(400);
     const col = await p.$eval('#coachMsgs .m.a', (e) => getComputedStyle(e).color + ' on ' + getComputedStyle(e).backgroundColor);
     await p.screenshot({ path: `${__OUT}/coach_${lng}${dev ? '_m' : ''}_1.png` });
-    await p.click('#coachChips button >> nth=0'); await p.waitForSelector('#coachMsgs .row.a:nth-last-child(1) .m:not(.typing)'); await p.waitForTimeout(1500);
+    await p.click('#coachChips button >> nth=0'); await p.waitForFunction(() => document.querySelectorAll('#coachMsgs .row.a .m:not(.typing)').length > 1 && !document.querySelector('#coachMsgs .typing') && document.querySelector('#coachMsgs [data-totr]')); await p.waitForTimeout(1500);
     await p.fill('#coachIn', 'Was bedeutet "gute Laune"?'); await p.keyboard.press('Enter'); await p.waitForTimeout(2500);
     const n = await p.$$eval('#coachMsgs .m', (e) => e.length);
     await p.screenshot({ path: `${__OUT}/coach_${lng}${dev ? '_m' : ''}_2.png` });
