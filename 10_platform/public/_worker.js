@@ -2286,6 +2286,10 @@ async function setBooksActive(env, key, active) {
 // they are passed. Staff and the preview account see everything. Additive tables: migrations/0013_course_mastery.sql.
 const CWEEKS = /** @type {Record<string, number>} */ ({ A1: 8, A2: 12, B1: 12, B2: 12, C1: 12 });
 const CRANK = /** @type {Record<string, number>} */ ({ gram: 1, voc: 2, read: 3, hear: 4, fun: 5, dict: 6, speak: 7, write: 8, test: 12, mock: 13, exam: 14 });
+// the word a vocabulary question asks for: the noun with its article, the verb with its forms; never only the label «Adjektiv»
+const vocWord = (/** @type {any[]} */ e) => { const w = String(e[0] || ""), g = String(e[1] || ""); return /^(der|die|das|sich)\b/.test(g) || g.toLowerCase().startsWith(w.toLowerCase().slice(0, 4)) ? g : w; };
+// two meanings that say the same («flawless» and «perfect, flawless») are never offered side by side
+const sameMean = (/** @type {string} */ a, /** @type {string} */ b) => { const f = (/** @type {string} */ s) => s.replace(/\(.*?\)/g, "").split(/[\/;,،]/).map((x) => x.trim()).filter(Boolean), B = f(b); return a === b || f(a).some((x) => B.includes(x)); };
 const CPASS = 80, CQUIZ = ["gram", "voc", "read", "hear", "fun", "test"], CHW = ["speak", "write"], CTRY = { n: 10, ms: 3600e3 };
 // a pass is exact: ok / n ≥ 80 % (4 of 5 passes, 79.2 % does not); the score shown is rounded down so it never says 80 for less
 const coursePass = (/** @type {number} */ ok, /** @type {number} */ n) => n > 0 && ok * 100 >= CPASS * n;
@@ -2461,14 +2465,14 @@ function courseQuestions(F, lv, k, id, L) {
   if (k === "voc") {   // the key words of a text: «what does it mean?» with the meanings of the other words as wrong answers
     const R = F.reading || {}, t = (R.texts || []).find((/** @type {any} */ x) => x.lv === lv && x.id === id); if (!t || !(t.voc || []).length) return null;
     const ix = L === "ar" ? 2 : 3, W = (/** @type {number[]} */ (t.voc)).map((i) => (R.lex || [])[i]).filter(Boolean), mean = [...new Set(W.map((e) => String(e[ix])))];
-    return W.map((e, i) => { const right = String(e[ix]), wrong = cShuffle(mean.filter((x) => x !== right), "voc|" + id + "|" + i).slice(0, 3);
-      return { t: "mc", q: "«" + (e[1] || e[0]) + "»", o: [right, ...wrong], a: 0 }; }).filter((q) => q.o.length >= 2);
+    return W.map((e, i) => { const right = String(e[ix]), wrong = cShuffle(mean.filter((x) => !sameMean(x, right)), "voc|" + id + "|" + i).slice(0, 3);
+      return { t: "mc", q: "«" + vocWord(e) + "»", o: [right, ...wrong], a: 0 }; }).filter((q) => q.o.length >= 2);
   }
   return null;
 }
 // what the browser gets of a question that is not passed yet: options mixed with a secret seed, no answer, no explanation
 /** @param {any} q @param {string} seed */
-const cBare = (q, seed) => q.t === "rf" ? { t: "rf", q: q.q } : { t: q.t || "mc", q: q.q, o: cShuffle(q.o || [], seed) };
+/** @returns {any} */ const cBare = (/** @type {any} */ q, /** @type {string} */ seed) => q.t === "rf" ? { t: "rf", q: q.q } : { t: q.t || "mc", q: q.q, o: cShuffle(q.o || [], seed), ...(q.w ? { w: 1, m: q.m } : {}) };
 /** @param {any} q @param {any} a */
 const cRight = (q, a) => {
   if (q.t === "order") return Array.isArray(a) && a.length === q.o.length &&
@@ -2503,7 +2507,7 @@ async function courseFilter(file, J, S, seed) {
   if (file === "writing") list("tasks", (d) => { const it = st("write", d.id); return it && locked(it) ? stub(d) : d; });
   if (file === "reading") list("texts", (t) => { const r = st("read", t.id), v = st("voc", t.id), d = st("dict", t.id); if (!r && !v && !d) return t;
     if ([r, v, d].every((x) => !x || locked(x))) return stub(t);
-    if (r && locked(r)) return stub(t, v && !locked(v) ? { voc: t.voc } : {});
+    if (r && locked(r) && (!d || locked(d))) return stub(t, v && !locked(v) ? { voc: t.voc } : {});   // the dictation of a text can stand on an earlier day than the reading: the text comes with it
     return passed(r) ? t : { ...t, q: bareQ(t.q, "read|" + t.id), kx: 1 }; });
   if (file === "exams" && J.tests && Array.isArray(J.tests[lv])) out.tests = { ...J.tests, [lv]: J.tests[lv].map((/** @type {any} */ t) => { const it = st("test", t.id);
     return !it ? t : locked(it) ? stub(t) : passed(it) ? t : { ...t, items: bareQ(t.items, "test|" + t.id), kx: 1 }; }) };
@@ -3449,8 +3453,8 @@ async function studentApi(req, env, p, ctx) {
           .bind(u.id, lv, k, id, score, pass ? now() : null, now())]); }
     // the right answers and the explanations come only with a pass (and stay there for revision)
     const keys = pass || was ? Q.map((q) => ({ a: q.t === "order" ? q.o : q.t === "rf" ? q.a : q.o[q.a], x: q.x || null })) : null;
-    const rfT = (/** @type {any} */ v) => v === 0 ? "Richtig" : v === 1 ? "Falsch" : "", say = (/** @type {any} */ q, /** @type {any} */ v) => q.t === "rf" ? rfT(v) : Array.isArray(v) ? v.join(" / ") : v == null ? "" : String(v);
-    const work = saveWork(DBc, u, k, lv, id, score, { q: workRows(Q.map((q, i) => [q.t === "order" ? "Reihenfolge" : q.q, say(q, ans[i]), res[i], q.t === "order" ? q.o.join(" / ") : q.t === "rf" ? rfT(q.a) : q.o[q.a]])) });
+    const rfT = (/** @type {any} */ v) => v === 0 ? "Richtig" : v === 1 ? "Falsch" : "", say = (/** @type {any} */ q, /** @type {any} */ v) => q.t === "rf" ? rfT(v) : Array.isArray(v) ? v.join(q.w ? " " : " / ") : v == null ? "" : String(v);
+    const work = saveWork(DBc, u, k, lv, id, score, { q: workRows(Q.map((q, i) => [q.w ? "Satz bauen: " + (lang(b.lang) === "ar" ? q.m.ar : q.m.en) : q.t === "order" ? "Reihenfolge" : q.q, say(q, ans[i]), res[i], q.t === "order" ? q.o.join(q.w ? " " : " / ") : q.t === "rf" ? rfT(q.a) : q.o[q.a]])) });
     if (ctx && ctx.waitUntil) ctx.waitUntil(work); else await work;
     const S2 = S.gate ? /** @type {any} */ (await courseState(env, u, lv, E)) : S;
     return json({ ok: true, score, pass, need: CPASS, n: Q.length, right, res, keys, next: S2.next, pct: S2.pct, waiting: S2.waiting });

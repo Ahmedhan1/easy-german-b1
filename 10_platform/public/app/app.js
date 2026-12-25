@@ -75,7 +75,7 @@
   // a few student reads are asked by several parts of one screen (continue, weekly plan, words): one answer is shared
   // for 30 s, and dropped at once after any write (DD.post fires «dd:write»; learn.js calls api.drop()).
   const MEMO = new Map(), MEMO_P = new Set(["/api/me/continue", "/api/me/assignments", "/api/me/words", "/api/me/day?l=" + lang]);
-  const api0 = (p, q) => (q || fetch(p)).then((r) => (r.status === 401 ? (leaving || location.replace("/account/"), {}) : r.json())).catch((e) => { throw Object.assign(new Error(lang === "ar" ? "لا يوجد اتصال، جرّب مرة أخرى." : lang === "de" ? "Keine Verbindung, bitte erneut versuchen." : "No connection, please try again."), { offline: true }); });
+  const api0 = (p, q) => (q || fetch(p, window.AbortSignal && AbortSignal.timeout ? { signal: AbortSignal.timeout(25000) } : {})).then((r) => (r.status === 401 ? (leaving || location.replace("/account/"), {}) : r.json())).catch((e) => { throw Object.assign(new Error(lang === "ar" ? "لا يوجد اتصال، جرّب مرة أخرى." : lang === "de" ? "Keine Verbindung, bitte erneut versuchen." : "No connection, please try again."), { offline: true }); });
   const api = (p) => { if (!MEMO_P.has(p)) return api0(p); const m = MEMO.get(p); if (m && Date.now() - m.at < 30e3) return m.q;
     const q = api0(p); MEMO.set(p, { at: Date.now(), q }); q.catch(() => MEMO.delete(p)); return q; };
   api.drop = () => MEMO.clear(); addEventListener("dd:write", api.drop);

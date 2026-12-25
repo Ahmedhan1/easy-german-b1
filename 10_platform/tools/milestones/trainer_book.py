@@ -134,7 +134,7 @@ def quests(s, n=5):
     L = [QB[kind, str(w)] for w in W]; o = [x[i] for i in range(6) for x in L if i < len(x)]
     if s.get("second"): o = [q for w in range(max(1, W[0] - 2), W[0]) for q in QB[kind, str(w)][2:4]] or o
     return o[:n]
-def drill(g, n=6): return [(q["q"], q["o"], q["o"][q["a"]], q["x"]) for q in g["q"][:n]]
+def drill(g, n=6): return [(q["q"], q["o"], q["o"][q["a"]], q["x"]) for q in [x for x in g["q"] if x.get("t") != "order"][:n]]
 def control(s):
     o = []
     for r in s["read"][:2]:

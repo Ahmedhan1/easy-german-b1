@@ -23,7 +23,10 @@ window.DDToday = (X) => {
   let D = null;   // the day as the server sees it; ticks made on this device in the last seconds are laid over it
   let OLD = false; addEventListener("dd:write", () => { OLD = true; });   // something was handed in or saved since the day was read (homework page, messages): the bar over a lesson asks again
   let POS = "";
-  const load = async (q = "") => { OLD = false; D = await api(url + q); if (D && D.ok && D.day) { const k = D.v + "/" + D.pos; if (POS && POS !== k && window.DDPlanMoved) await DDPlanMoved(D.lv); POS = k; } if (D && D.ok && D.day) for (const t of D.day.tasks) { const k = pl()[`${D.v}/${D.n}_${t.i}`]; if (!t.auto && k != null) t.ok = !!k; } return D; };
+  const load = async (q = "") => { OLD = false; const O = D; D = await api(url + q);
+    // the bar over an open lesson holds the steps it was drawn with: the same day read again keeps those very steps (a step passed after a homework was handed in must count at once), and what was passed here stays passed while it is being saved
+    if (O && O.day && D && D.day && O.v === D.v && O.n === D.n) D.day.tasks = D.day.tasks.map((x) => { const y = O.day.tasks.find((z) => z.i === x.i && String(z.p) === String(x.p)); if (!y) return x; const k = y.okL; Object.assign(y, x); if (k) y.ok = y.auto = true; return y; });
+    if (D && D.ok && D.day) { const k = D.v + "/" + D.pos; if (POS && POS !== k && window.DDPlanMoved) await DDPlanMoved(D.lv); POS = k; } if (D && D.ok && D.day) for (const t of D.day.tasks) { const k = pl()[`${D.v}/${D.n}_${t.i}`]; if (!t.auto && k != null) t.ok = !!k; } return D; };
   const must = () => D.day.tasks.filter((t) => !t.o), cur = () => must().find((t) => !t.ok) || null;
   const mem = (x) => { try { if (x) localStorage.setItem(KEY, JSON.stringify(x)); return JSON.parse(localStorage.getItem(KEY) || "null"); } catch { return null; } };
   const at = (t) => { if (t.u) { const u = new URL(t.u); return "/api/me/books?to=" + encodeURIComponent(u.pathname + u.hash) + "&lang=" + lang; } return ""; };
@@ -88,8 +91,8 @@ window.DDToday = (X) => {
   const spot = () => [...V.querySelectorAll('[id^="qz-"]')].find((x) => x.offsetParent) || null, hand = () => V.querySelector("#hwBox, .hwin");
   const open0 = () => (spot() ? "ex" : hand() ? "hw" : "pr"), W = { ex: ["exT", "exX", "exG", "exB"], hw: ["hwT", "hwX", "hwG", "hwG"], pr: ["prT", "prX", "prG", "prB"] };   // "pr" = practice without questions: dictation, speaking, word cards
   const toEx = () => { const q = spot() || hand() || V.querySelector("#dIn, .fc, .card"); if (!q) return; const a = q.querySelector("[data-again]"); if (a) a.click(); const h = q.previousElementSibling && /^H\d$/.test(q.previousElementSibling.tagName) ? q.previousElementSibling : q; scrollTo({ top: Math.max(0, h.getBoundingClientRect().top + scrollY - 90), behavior: "smooth" }); };
-  addEventListener("dd:quiz", (e) => { const q = e.detail || {}, k = [q.lv, q.k, q.id].join("/"); LAST[k] = q.score; if (D && D.day) for (const t of D.day.tasks) if (t.p && t.p.join("/") === k && q.pass) t.ok = t.auto = true; if (DRAW) DRAW(); });
-  addEventListener("dd:done", (e) => { const q = e.detail || {}; if (!["dict", "speak", "write", "mock"].includes(q.k) || !D || !D.day) return; for (const t of D.day.tasks) if (t.p && t.p[1] === q.k && String(t.p[2]) === String(q.id)) t.ok = t.auto = true; if (DRAW) DRAW(); });
+  addEventListener("dd:quiz", (e) => { const q = e.detail || {}, k = [q.lv, q.k, q.id].join("/"); LAST[k] = q.score; if (D && D.day) for (const t of D.day.tasks) if (t.p && t.p.join("/") === k && q.pass) t.ok = t.auto = t.okL = true; if (DRAW) DRAW(); });
+  addEventListener("dd:done", (e) => { const q = e.detail || {}; if (!["dict", "speak", "write", "mock"].includes(q.k) || !D || !D.day) return; for (const t of D.day.tasks) if (t.p && t.p[1] === q.k && String(t.p[2]) === String(q.id)) t.ok = t.auto = t.okL = true; if (DRAW) DRAW(); });
   async function bar(st) {
     const n = ++my, old = document.getElementById("stepBar"); BAR = END = DRAW = null; if (old) old.remove(); { const e = document.getElementById("stepEnd"); if (e) e.remove(); } if (!X.on0 || st.v === "home" || (["plan", "msgs", "hw", "alerts", "fix", "stats", "mybooks", "acct", "profile", "shop"].includes(st.v) && !find(st))) return;
     if (!D) { await load().catch(() => null); if (n !== my) return; } css();
@@ -118,6 +121,9 @@ window.DDToday = (X) => {
   }
   // the next step: a step without an exercise is ticked here, a lesson has to be passed
   async function next(t, skip) {
+    // the server has already said «passed» or the work is saved: on to the next step at once, saving goes on behind it (a slow connection never holds the student)
+    const soon = (q, ms) => Promise.race([q, new Promise((r) => setTimeout(r, ms))]);
+    if (t && t.ok) { const L = must(), y = L.find((x) => !x.ok && L.indexOf(x) > L.indexOf(t)) || L.find((x) => !x.ok), q = kit.flush(); if (y) { if (at(y)) await soon(q, 4000); return goto(y); } await soon(q, 8000); return toDay(); }
     const v = D.v, n = D.n; if (t && !t.ok && (!t.p || (skip && PV))) { t.ok = true; await tick(t.i, true); } else { await kit.flush(); api.drop(); }
     await load().catch(() => null); if (!D || !D.day || D.v !== v || D.n !== n) return toDay();
     const y = t && D.day.tasks.find((z) => z.i === t.i); if (y && t.p && !y.ok && !(skip && PV)) { X.note(T[W[open0()][1]]); return spot() || hand() || V.querySelector("#dIn, .fc, .qz") || [...V.querySelectorAll(".btn.gold")].some((x) => !x.closest("#stepBar, #stepEnd")) ? toEx() : toDay(); }   // not done yet: say what is missing and go there

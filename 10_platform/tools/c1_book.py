@@ -150,7 +150,7 @@ def book(vol):
         if len(nouns) > 3: o += ue("Der, die oder das?", "WORTSCHATZ", "Ergänzen Sie den Artikel.", "Fill in the article.", '<div class="q" style="columns:2">' + "".join(f'{i}. <span class="gp" style="display:inline-block;width:14mm"></span> {e(y[4:])}<br>' for i, y in enumerate(nouns, 1)) + "</div>", " · ".join(f"{i} {y[:3]}" for i, y in enumerate(nouns, 1)))
         o += head("C", "Grammatik", "GRAMMAR LAB", "bulb") + f'<div class="gr"><h3>{e(g["de"])}<i>{e(g["en"])}</i></h3><div><p class="ar">{e(g["r"]["ar"])}</p><p><i>{e(g["r"]["en"])}</i></p><table>' + "".join("<tr>" + "".join(f"<td>{'<b>' if j == 1 else ''}{e(y)}{'</b>' if j == 1 else ''}</td>" for j, y in enumerate(f)) + "</tr>" for f in g["f"]) + '</table><div class="ac"><h4>ACHTUNG! HÄUFIGE FEHLER</h4>' + "".join(f'<p><span class="wr">{e(y[0])}</span><br><span class="ok">{e(y[1])}</span><br><span class="ar" style="display:block">{e(y[2])}</span></p>' for y in g["x"]) + "</div></div></div>"
         inner, A = "", []
-        for i, q in enumerate(g["q"], 1): op, a = shuf(q["o"], q["a"]); inner += mc(i, q["q"], op); A.append(f"{i}{AB[a]}")
+        for i, q in enumerate([x for x in g["q"] if x.get("t") != "order"], 1): op, a = shuf(q["o"], q["a"]); inner += mc(i, q["q"], op); A.append(f"{i}{AB[a]}")
         o += ue("Formen und Bedeutung", "GRAMMATIK", "Was ist richtig?", "Choose.", inner, " · ".join(A))
         o += ue("Umformen", "GRAMMATIK", "Formen Sie die Sätze um.", "Rewrite the sentences with the word in brackets.", "".join(f'<div class="q">{i}. {e(a)} <b>({e(b)})</b><div class="ln"></div></div>' for i, (a, b, _) in enumerate(x["U"], 1)), " · ".join(f"{i} {e(c)}" for i, (_, _, c) in enumerate(x["U"], 1)))
         inner = ""

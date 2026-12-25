@@ -177,7 +177,52 @@ def read_grammar(texts):
         g["v"] = vs[:2]
         rx = re.compile(g.pop("k", "^$"), re.I)
         g["rd"] = [t["id"] for t in texts if t.get("gram") and rx.search(t["gram"])][:6]
+    gram_steps(out)
     return out
+
+
+def gram_steps(G):
+    """How a lesson explains its topic: the short answer (a) and the table (t) of the public page (content/seo/grammar_*.txt), then
+    content/learn/steps_*.txt: the steps (s), the meaning of every example sentence (e, same rows and columns as f; lb = other
+    column names) and, from the sentences marked *, exercises «build the sentence» (t order, w 1, m meaning, o the words in order)"""
+    BY = {g["id"]: g for g in G}; mark = re.compile("[\u200e\u200f\u202a-\u202e\u2066-\u2069]"); two = lambda s: [x.strip() for x in s.split(" | ")]
+    clean = lambda s: re.sub(r"\[\[([^\]|]+)\|[^\]]+\]\]", r"\1", mark.sub("", s)).strip()
+    def cell(s):   # «wohnen (يسكن~to live)», «الشخص~Person»: [Arabic, English], one text when both are the same
+        s = clean(s)
+        if "~" not in s: return s
+        m = re.match(r"^(.*?\()([^()~]*)~([^()]*)(\).*)$", s)
+        if m: return [m[1] + m[2] + m[4], m[1] + m[3] + m[4]]
+        return [x.strip() for x in s.split("~", 1)]
+    seo = os.path.join(SRC, "..", "seo")
+    for fn in ("grammar_1.txt", "grammar_2.txt"):
+        g = None
+        for ln in open(os.path.join(seo, fn), encoding="utf-8"):
+            tag, _, r = ln.rstrip("\n").partition(" ")
+            if tag == "@": g = BY.get(r.strip())
+            elif g is None: continue
+            elif tag == "A": p = two(r); g["a"] = {"ar": clean(p[0]), "en": clean(p[1])}
+            elif tag == "T" and "t" not in g: g["t"] = {"h": [cell(x) for x in two(r)], "r": []}
+            elif tag == "-": g["t"]["r"].append([cell(x) for x in two(r)])
+    for fn in sorted(x for x in os.listdir(SRC) if re.fullmatch(r"steps_\w\.txt", x)):
+        g = None
+        for n, ln in enumerate(open(os.path.join(SRC, fn), encoding="utf-8"), 1):
+            ln = ln.rstrip("\n"); w = f"{fn}:{n}"
+            if not ln.strip() or ln.startswith("#"): continue
+            tag, _, r = ln.partition(" ")
+            if tag == "@": g = BY[r.strip()]; g["s"], g["e"] = [], []; continue
+            if tag == "L": g["lb"] = [] if r.strip() == "-" else [x.strip() for x in r.split(" ; ")]; continue
+            p = two(r); assert len(p) == 2, w
+            if tag == "S": g["s"].append({"ar": p[0], "en": p[1]}); continue
+            assert tag == "E", w; ar, en = ([x.strip() for x in y.split(" ; ")] for y in p); F = g["f"][len(g["e"])]; assert len(ar) == len(en) == 3, w
+            row = []
+            for de, a, b in zip(F, ar, en):
+                assert (de == "–") == (a == "–"), f"{w}: {de}"
+                if a.startswith("*"):
+                    a = a[1:]; o = de.split(); assert 3 <= len(o) <= 9, f"{w}: {de}"
+                    g["q"].append({"t": "order", "w": 1, "m": {"ar": a, "en": b}, "o": o})
+                row.append([a, b])
+            g["e"].append(row)
+    for g in G: assert g.get("a") and g["t"]["r"] and len(g.get("s", [])) >= 3 and len(g["e"]) == len(g["f"]), g["id"]
 
 
 def read_listen():

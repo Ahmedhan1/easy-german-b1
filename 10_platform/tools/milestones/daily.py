@@ -122,7 +122,7 @@ def pages(vol, lang):
         m = x["x"][n % len(x["x"])]; return {"t": x["de"] if lang == "de" else (x["ar"] if lang == "ar" else x["en"]), "de": x["de"], "ok": [r[0] for r in x["f"]], "x": [m[0], m[1], tr(m[2], m[3])]}
     def quiz(lv, g, a):
         x = IDX.get(("gram", lv, g["id"])); o = []
-        for q in ((x or {}).get("q") or [])[a:a + 2]: o.append({"q": q["q"], "o": q["o"], "a": q["o"][q["a"]]})
+        for q in [y for y in ((x or {}).get("q") or []) if y.get("t") != "order"][a:a + 2]: o.append({"q": q["q"], "o": q["o"], "a": q["o"][q["a"]]})
         return o
     def say(lv, its):
         """the speaking task of the day comes from the main lesson of the day"""
@@ -316,7 +316,11 @@ def pages(vol, lang):
             d = min((d for d in out if d["kind"] == "study" and d["w"] > 1), key=lambda d: (d["min"] + 30 * any(x["k"] == i["k"] for x in d["tasks"]), d["n"])); x = item(lv, i); d["tasks"].append(x); d["min"] += x["m"]
         if lv in CB["tests"]:
             b = CB["tests"][lv]
-            for w, u in enumerate(b[2], 1): kbput(w, [kbt(b, [u], mins=60)])
+            for w, u in enumerate(b[2], 1):   # the model test of the book gets the quiet day of its week, not a day with writing or speaking
+                d = next((d for d in out if d["w"] == w and d["kind"] == "free"), None)
+                if not d: kbput(w, [kbt(b, [u], mins=60)]); continue
+                d.update(kind="study", title=T("نموذج امتحان من الكتاب", "Model test from the book", "Modelltest aus dem Buch"), goal=T("أحل نموذجًا كاملًا في ساعة وأعرف أين أفقد الدرجات.", "Do a whole model test in one hour and see where I lose points.", "Einen Modelltest in einer Stunde lösen und sehen, wo ich Punkte verliere."), tasks=[warm(), kbt(b, [u], mins=60)] + [x for x in d["tasks"] if x["k"] == "fun"],
+                    out=[T("حللت النموذج في ساعة واحدة وبدون قاموس.", "I did the test in one hour without a dictionary.", "Ich habe den Test in einer Stunde ohne Wörterbuch gelöst."), T("كتبت أخطائي في ورقة، وعرفت الجزء الذي سأتدرب عليه.", "I wrote down my mistakes and know which part to practise.", "Ich habe meine Fehler notiert und weiß, welchen Teil ich übe.")]); d["min"] = sum(x["m"] for x in d["tasks"] if not x.get("o"))
         assert len(out) == 60, len(out); return out
 
     # ---------- speaking club: four topics in thirty days
