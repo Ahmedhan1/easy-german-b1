@@ -908,7 +908,7 @@
     if (location.hash === "#back") { try { const x = JSON.parse(localStorage.getItem("dd_last") || "null"); was = x && Date.now() - x.at < 432e5 && x.v !== "profile" ? x : null; } catch { was = null; } history.replaceState(was ? { v: was.v, lv: was.lv, id: was.id, p: was.p } : null, "", "#" + (was ? was.v : "home")); }
     if (was && was.v && (was.p || was.id != null || was.lv != null) && location.hash === "#" + was.v && views[was.v] && (tabs.some((t) => t[0] === was.v && !t[2]) || ["alerts", "fix"].includes(was.v) || (canLearn && !KID && ["dict", "vocab", "mag", "maga", "mock", "test", "plan", "stats"].includes(was.v)))) { if (was.lv != null || was.id != null) lgo(was.v, was.lv, was.id, false); else go(was.v, false); return hold(was.p); }
     let [start, dl, di] = location.hash.slice(1).split("/").map((x) => { try { return decodeURIComponent(x); } catch { return x; } });
-    const has = tabs.some((t) => t[0] === start && !t[2]) || (["dict", "book"].includes(start) && canLearn && !KID) || ["alerts", "fix"].includes(start), one = ["kids", "hire", "interview", "beruf", "book", "fix", "plan", "hw"].includes(start);
+    const has = tabs.some((t) => t[0] === start && !t[2]) || (["dict", "book", "vocab", "mag"].includes(start) && canLearn && !KID) || ["alerts", "fix"].includes(start), one = ["kids", "hire", "interview", "beruf", "book", "fix", "plan", "hw"].includes(start);
     if (!views[start] || !has) return go(views[start] && tabs.some((t) => t[0] === start) ? start : "home", false);
     if (!dl || !/^[\w:.-]+$/.test(dl) || (di && !/^[\w:.-]+$/.test(di))) return go(start, false);
     if (one) return lgo(start, dl, di || null, false);

@@ -116,7 +116,7 @@ const SNAP = () => [location.href, Math.round(scrollY / 20), document.body.inner
         if (path.clicks.length) {   // reload keeps the page, back goes to where one came from
           await p.reload(); await p.waitForSelector('#nav button[data-v]', { state: 'attached', timeout: 15000 }); await settle(700);
           const again = await p.evaluate(STATE); if (again !== key) log('reload', name, `${key} -> ${again}`); else log('ok', name, 'reload');
-          if (await open(path)) { await p.goBack().catch(() => {}); await settle(400); const back = await p.evaluate(STATE); if (back === key || !/\/app\//.test(p.url())) log('back', name, `still ${back}`); else log('ok', name, 'back'); await open(path); }
+          if (await open(path)) { await p.goBack().catch(() => {}); await settle(400); const back = await p.evaluate(STATE), left = !p.url().includes(`eb=${n}`); if ((back === key && !left) || !/\/app\//.test(p.url())) log('back', name, `still ${back}`); else log('ok', name, 'back'); await open(path); }
           flush(name);
         }
         const list = await p.evaluate(LIST), count = {}; let dirty = false;
