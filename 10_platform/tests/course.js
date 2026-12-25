@@ -58,12 +58,12 @@ const G = JSON.parse(fs.readFileSync(__dirname + '/../public/learn/grammar.json'
       await nav(); await p.waitForSelector('#seqDlg');
       ok('ar: «next» to the locked lesson 2 opens the «why locked» dialog naming lesson 1', /🔒/.test(await p.textContent('#seqDlg')) && (await p.textContent('#seqDlg')).includes(G.find((g) => g.lv === 'A1').de) && !!(await p.$('#cNav')), (await p.textContent('#seqDlg')).slice(0, 90));
       await p.click('#seqNo');
-      const g1 = G.find((g) => g.lv === 'A1'), pick = async (good) => { for (const [i, q] of g1.q.entries()) { const want = i < good ? q.o[q.a] : q.o.find((x, k) => k !== q.a);
+      const g1 = G.find((g) => g.lv === 'A1'), pick = async (good) => { for (const [i, q] of g1.q.entries()) { if (q.t === 'order') { if (i < good) for (const w of q.o) await p.locator(`#qz-g-${g1.id} .qz`).nth(i).locator('.ordP').getByText(w, { exact: true }).first().click(); continue; } const want = i < good ? q.o[q.a] : q.o.find((x, k) => k !== q.a);
         await p.locator(`#qz-g-${g1.id} .qz`).nth(i).locator('.o', { hasText: want }).first().click(); } };
       ok('ar: the quiz of the open lesson comes without answers (server marks it)', !!(await p.$(`#qz-g-${g1.id}[data-srv="1"]`)) && !(await p.$(`#qz-g-${g1.id} .qz[data-a]`)));
       await pick(3); await p.click(`[data-qcheck="g-${g1.id}"]`); await p.waitForFunction((id) => /%/.test(document.querySelector(`#qz-g-${id} .qres`).textContent), g1.id);
       ok('ar: 3 of 6 right → «needs 80 %», wrong answers marked, no answers revealed', /80/.test(await p.textContent(`#qz-g-${g1.id} .qres`)) && (await p.$$(`#qz-g-${g1.id} .o.no`)).length === 3 && !(await p.$(`#qz-g-${g1.id} .x.xs`)), await p.textContent(`#qz-g-${g1.id} .qres`));
-      await p.click(`[data-qcheck="g-${g1.id}"]`); await pick(6); await p.click(`[data-qcheck="g-${g1.id}"]`); await p.waitForSelector("#stepEnd.ok [data-next]");
+      await p.click(`[data-qcheck="g-${g1.id}"]`); await pick(g1.q.length); await p.click(`[data-qcheck="g-${g1.id}"]`); await p.waitForSelector("#stepEnd.ok [data-next]");
       ok('ar: 6 of 6 → passed, explanations shown, button to the next lesson', (await p.$$(`#qz-g-${g1.id} .x.xs`)).length > 0 && (await p.$$(`#qz-g-${g1.id} .o.ok`)).length >= 6);
       await nav(); await p.waitForFunction(() => /\b2\b/.test((document.querySelector('#cNav .cpos') || {}).textContent || ''));
     } else { await nav(); await p.waitForFunction(() => /\b2\b/.test((document.querySelector('#cNav .cpos') || {}).textContent || '')); }

@@ -34,10 +34,11 @@ assert(['127.0.0.1', 'localhost'].includes(new URL(base).hostname));
     let res = submit();
     await ctrl.click();
     assert.equal((await res).status(), 409);
-    await p.waitForFunction(() => document.querySelector('.qres')?.textContent.includes('أعد تحميل'));
+    await p.waitForFunction(() => document.querySelector('.qres')?.textContent.includes('النسخة الجديدة'));
     assert.equal(counts(), 0);
     if (process.env.SHOTS) await p.screenshot({path:process.env.SHOTS+'/quiz-stale-ar.png'});
     await p.unroute('**/api/me/course/check');
+    await p.waitForEvent('load'); await ctrl.waitFor();   // the new questions open by themselves, on the same lesson
     res = submit();
     await ctrl.click();
     const fresh = await res;

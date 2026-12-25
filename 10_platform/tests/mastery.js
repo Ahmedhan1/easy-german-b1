@@ -91,7 +91,7 @@ const QK = ['gram', 'voc', 'read', 'hear', 'fun', 'test'];
   S = (await call('/api/me/course?lv=A1', null, S1)).j;
   ok('lesson 2 opens automatically after the pass; «continue» moves to it', core(S, 1)[0].st === 'pass' && !core(S, 1)[1].lock && S.next && S.next.id === core(S, 1)[1].id && S.pct > 0);
   const g1b = (await call('/learn/lv/A1/grammar.json', null, S1)).j.topics.find((g) => g.id === first.id);
-  ok('the passed lesson stays open for revision, now with its answer key', g1b && !g1b.kx && !g1b.lock && g1b.q.every((q) => 'a' in q));
+  ok('the passed lesson stays open for revision, now with its answer key', g1b && !g1b.kx && !g1b.lock && g1b.q.every((q) => q.t === 'order' || 'a' in q));
   // the exact 80 % rule for every length 1..100 (5 → 4, 10 → 8, 24 → 20: 19/24 = 79.2 % fails)
   { const src = fs.readFileSync(path.join(__dirname, '..', 'public', '_worker.js'), 'utf8'), m = src.match(/const coursePass = [^;]+;/);
     const cp = new Function('CPASS', m[0].replace(/\/\*\*[^*]*\*\//g, '') + ' return coursePass;')(80), bad = [];

@@ -14,3 +14,10 @@ assert(cRight({t:'order',o:['A','B']}, ['A','B']));
 assert(!cRight({t:'order',o:['A','B']}, ['B','A']));
 assert(!cRight({t:'order',o:['A','B']}, ['A']));
 console.log('PASS binary, choice and ordering answer types');
+
+// every vocabulary question names its word (not only «Adjektiv» or «Verb»), and no text asks the same thing twice
+{ const fs = await import('node:fs'), src = fs.readFileSync(new URL('../public/_worker.js', import.meta.url), 'utf8').split('\n').find((l) => l.startsWith('const vocWord'));
+  const vocWord = new Function(src + '; return vocWord;')(), R = JSON.parse(fs.readFileSync(new URL('../public/learn/reading.json', import.meta.url), 'utf8')); let n = 0;
+  for (const t of R.texts) { const Q = (t.voc || []).map((i) => vocWord(R.lex[i]));
+    if (Q.some((q) => !q || /^(Adjektiv|Adverb|Verb|Nomen|trennbar|\+)/.test(q)) || new Set(Q).size !== Q.length) throw new Error('vocabulary question without its word: ' + t.id + ' ' + Q.join(' | ')); n += Q.length; }
+  console.log('PASS ' + n + ' vocabulary questions name their word'); }

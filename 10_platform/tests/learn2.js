@@ -24,7 +24,8 @@ const LV = ['A1', 'A2', 'B1', 'B2'];
   ok('writing: every task has points, phrases, checklist and a model answer', W.tasks.every((t) => t.points.length >= 3 && t.red.length >= 3 && t.check.length >= 3 && t.model.length > 60));
   ok('writing: tasks are marked as practice, not official exams', W.tasks.every((t) => /^Übung im Format/.test(t.exam)));
   ok('grammar: every topic has rule, forms, mistakes, 6 exercises and 2 videos', G.topics.every((g) => g.r.ar && g.r.en && g.f.length >= 3 && g.x.length >= 3 && g.q.length >= 6 && g.v.length === 2));
-  ok('grammar: every exercise has 3 different options and an explanation', G.topics.every((g) => g.q.every((q) => new Set(q.o).size === 3 && q.x.ar && q.x.en)));
+  ok('grammar: every exercise has 3 different options and an explanation, or is a sentence to build from its meaning', G.topics.every((g) => g.q.every((q) => (q.t === 'order' ? q.w && q.m.ar && q.m.en && q.o.length >= 3 : new Set(q.o).size === 3 && q.x.ar && q.x.en))));
+  ok('grammar: every topic explains itself: short answer, table, steps, a translation for every example', G.topics.every((g) => g.a.ar && g.a.en && g.t.r.length >= 2 && g.s.length >= 3 && g.e.length === g.f.length && g.e.every((r, i) => r.every((c, j) => (g.f[i][j] === '–') === (c[0] === '–') && c[1]))));
   { const DS = (() => { const w = {}; new Function('window', 'document', 'Audio', 'fetch', 'speechSynthesis', 'location', fs.readFileSync(__dirname + '/../public/test/speak.js', 'utf8'))(w, {}, function () { return {}; }, () => Promise.resolve({ json: () => [] }), undefined, { hostname: 'dabeideutsch.com' }); return w.DSpeak; })();
     const V1 = { A: 'f', B: 'h', N: 'h', C: 's', D: 'n' }, VC = { ...V1, A: 'w', B: 'm' }, miss = [];
     for (const u of S.units) for (const [w, t] of u.lines) for (const x of DS.split(t)) if (!VOICE.has(DS.key((u.lv === 'C1' ? VC : V1)[w], x))) miss.push(x);
@@ -54,12 +55,12 @@ const LV = ['A1', 'A2', 'B1', 'B2'];
     }
     const g = G.topics.find((x) => x.lv === 'A2');
     await p.evaluate((id) => { const b = document.createElement('button'); b.dataset.lgo = JSON.stringify(['gram', 'A2', id]); document.body.appendChild(b); b.click(); }, g.id);
-    await p.waitForSelector('.gtab');
-    ok(lg + ': grammar topic shows rule, forms table and mistakes', (await p.$$('.gtab tr')).length === g.f.length + 1 && (await p.$$('.gvp')).length === 2);
+    await p.waitForSelector('.gst');
+    ok(lg + ': grammar topic shows the table, the steps, every example with its translation, the videos', (await p.$$('.gtt tr')).length === g.t.r.length + 1 && (await p.$$('.gst li')).length === g.s.length && (await p.$$('.gx .gtr')).length === g.f.flat().filter((x) => x !== '–').length && (await p.$$('.gvp')).length === 2);
     await p.click('.gvp'); ok(lg + ': grammar video plays inside the platform', /youtube-nocookie\.com\/embed\/[\w-]{11}\?autoplay=1/.test(await p.$eval('iframe.ytbox', (e) => e.src)));
-    await p.$$eval('#qz-g-' + g.id + ' .qz', (qs) => qs.forEach((q) => q.querySelector('.o[data-k="0"]').click()));
+    await p.$$eval('#qz-g-' + g.id + ' .qz', (qs) => qs.forEach((q) => { if (q.dataset.order) [...q.querySelectorAll('.o')].sort((a, b) => a.dataset.k - b.dataset.k).forEach((b) => b.click()); else q.querySelector('.o[data-k="0"]').click(); }));
     await p.click('[data-qcheck="g-' + g.id + '"]');
-    ok(lg + ': grammar exercises all right → 6 of 6', /6/.test(await p.$eval('#qz-g-' + g.id + ' .qres', (e) => e.textContent)) && (await p.$$('#qz-g-' + g.id + ' .x')).length > 0);
+    ok(lg + ': grammar exercises all right, sentences to build too', new RegExp('^✓ .*' + g.q.length).test(await p.$eval('#qz-g-' + g.id + ' .qres', (e) => e.textContent)) && (await p.$$('#qz-g-' + g.id + ' .x')).length > 0);
     ok(lg + ': grammar page fits the screen', (await over()) <= 1);
     // speaking: list, unit with photo, phrases, recorded model, speech check, checklist
     await openTab(p, 'speak'); await p.waitForSelector('[data-lgo*="s-a"], [data-lgo*="s-b"]');
