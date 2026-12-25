@@ -1784,7 +1784,7 @@ async function previewUser(env, staff) {
   else await DB.prepare("UPDATE enrollments SET levels = ?2, end = ?3, sessions_total = 999 WHERE id = ?1").bind(e.id, JSON.stringify(LEVELS), end).run();
   let lic = u.lic_key; try { lic = await grantBooks(env, u, LEVELS, end, 10); } catch {}
   // complete sample profile, so the platform opens straight away (certificates are never issued to this account)
-  await DB.prepare("UPDATE users SET lic_key = ?2, status = 'active', name = ?3, first_name = 'معاينة', last_name = ?4, birth_date = COALESCE(birth_date, '2000-01-01'), birth_place = COALESCE(birth_place, 'Kairo'), country = COALESCE(country, 'Egypt'), city = COALESCE(city, 'Cairo') WHERE id = ?1").bind(u.id, lic, "معاينة – " + who, who).run();
+  await DB.prepare("UPDATE users SET lic_key = COALESCE(?2, lic_key), status = 'active', name = ?3, first_name = 'معاينة', last_name = ?4, birth_date = COALESCE(birth_date, '2000-01-01'), birth_place = COALESCE(birth_place, 'Kairo'), country = COALESCE(country, 'Egypt'), city = COALESCE(city, 'Cairo') WHERE id = ?1").bind(u.id, lic, "معاينة – " + who, who).run();
   return { ...u, lic_key: lic };
 }
 // the plan as a PDF with tick boxes: private bucket, only the volumes of this subscription
@@ -2600,10 +2600,11 @@ async function ssoSecret(env) {
   SSO_K = { t: Date.now(), v }; return v;
 }
 // the token is encrypted (AES-GCM, key derived from the shared secret): an old link never shows the licence key
-async function ssoToken(env, key, name) {
+/** @param {Env} env @param {string} key @param {any} name @param {boolean} [view] a look at a student's books by the team: reading only, no device is registered */
+async function ssoToken(env, key, name, view) {
   const k = await crypto.subtle.importKey("raw", await crypto.subtle.digest("SHA-256", enc.encode("sso-aes:" + await ssoSecret(env))), "AES-GCM", false, ["encrypt"]);
   const iv = crypto.getRandomValues(new Uint8Array(12));
-  const ct = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, k, enc.encode(JSON.stringify({ k: key, n: String(name || "").slice(0, 40), e: Date.now() + 120e3 })));
+  const ct = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, k, enc.encode(JSON.stringify({ k: key, n: String(name || "").slice(0, 40), e: Date.now() + 120e3, ...(view ? { v: 1 } : {}) })));
   return b64u(iv) + "." + b64u(ct);
 }
 // pause/block on the platform locks the book key too (only keys this platform created)
@@ -3872,11 +3873,10 @@ async function studentApi(req, env, p, ctx) {
     const go = (loc) => new Response(null, { status: 302, headers: { Location: loc, "Cache-Control": "no-store", "Referrer-Policy": "no-referrer" } });
     // the site language (i18n.js adds ?lang= to every link to the books) goes to the books site, which keeps it in its own cookie
     const lg = ["ar", "en", "de"].includes(new URL(req.url).searchParams.get("lang") || "") ? new URL(req.url).searchParams.get("lang") : "";
-    if (u._view) { const st = await adminSession(env, req), pv = st && await previewUser({ ...env, DB: DB0 }, st); if (pv && pv.lic_key) return go(base + "sso?t=" + encodeURIComponent(await ssoToken(env, pv.lic_key, pv.name)) + "&to=" + encodeURIComponent(String(to)) + (lg ? "&lang=" + lg : "")); }   // never on the student's own licence: it counts devices
     const E = await entitlements(env, req, u);
     if (!u.lic_key || !(E.paid || E.trial) || !env.LIC) return go(base.replace(/\/$/, "") + (lg ? (([pth, hs]) => pth + (pth.includes("?") ? "&" : "?") + "lang=" + lg + (hs != null ? "#" + hs : ""))(to.split(/#(.*)/s)) : to));   // lang before any #anchor
-    if (/** @type {any} */ (E).grace) await syncBooks(env, u, isKids(enr.package) ? [] : E.levels, enr.end);   // grace days: keys made before the books followed the grace days get the right date
-    return go(base + "sso?t=" + encodeURIComponent(await ssoToken(env, u.lic_key, u.name)) + "&to=" + encodeURIComponent(to) + (lg ? "&lang=" + lg : ""));
+    if (/** @type {any} */ (E).grace && !u._view) await syncBooks(env, u, isKids(enr.package) ? [] : E.levels, enr.end);   // grace days: keys made before the books followed the grace days get the right date
+    return go(base + "sso?t=" + encodeURIComponent(await ssoToken(env, u.lic_key, u.name, !!u._view)) + "&to=" + encodeURIComponent(to) + (lg ? "&lang=" + lg : ""));
   }
   // «continue where you left off»: the books save their progress per licence key (table book_progress, written by the books site)
   if (p === "/api/me/videos" && Mth === "GET") {

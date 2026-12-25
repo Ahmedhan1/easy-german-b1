@@ -54,6 +54,25 @@ let pass = 0, fail = 0; const ok = (name, cond, extra = '') => { cond ? pass++ :
     await fp.goto(raw); await fp.waitForURL(BK + '/a1', { timeout: 15000 }).catch(() => {});
     lic = kv('lic:' + key); ok('valid link on a 2nd browser → signed in (same machine = same device slot)', fp.url() === BK + '/a1' && lic.devices.length >= 1 && lic.devices.length <= 2, fp.url() + ' ' + lic.devices.length);
     ok('open redirect blocked (to=//evil)', !/evil/.test((await (await fetch(L + '/api/me/books?to=//evil.example', { redirect: 'manual', headers: { Cookie: await ck() } })).headers.get('location')) || ''));
+    // «see it as this student»: the team opens the student's books without using one of the student's devices, reading only
+    const put = (o) => { require('fs').writeFileSync('/tmp/booksso_lic.json', JSON.stringify(o)); execSync(`npx wrangler@4 kv key put "lic:${key}" --path /tmp/booksso_lic.json --binding LIC --local`, { cwd: ROOT, stdio: 'ignore' }); };
+    lic = kv('lic:' + key); const mine = lic.devices.slice(); put({ ...lic, devices: [1, 2, 3].map((n) => ({ id: 'full' + n, name: 'D' + n, first: new Date().toISOString(), last: new Date().toISOString() })) });
+    const va = await api('viewas', { user: uid }); ok('the team opens the platform as this student', va.ok, JSON.stringify(va));
+    const vp = await c.newPage(); await vp.goto(L + va.url); await vp.goto(L + '/api/me/books?to=/band1/'); await vp.waitForTimeout(2500);
+    ok('view with all three devices taken: the book opens', vp.url().startsWith(BK + '/band1/') && !/3 أجهزة|already/i.test(await vp.locator('body').innerText()), vp.url());
+    const sv = await vp.evaluate(() => fetch('/api/progress?band=1', { method: 'PUT', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ updated: Date.now(), data: { notes: { probe: 'viewer' } } }) }).then((r) => r.json()));
+    const gv = await vp.evaluate(() => fetch('/api/progress?band=1').then((r) => r.json())); ok('view: a change is answered but never stored in the student\'s book', sv.ok && sv.view && !JSON.stringify(gv.data || {}).includes('viewer'), JSON.stringify([sv, gv]).slice(0, 200));
+    ok('view: no device of the student can be removed', (await vp.evaluate(() => fetch('/api/device/remove', { method: 'POST', body: '{"id":"full1"}' }).then((r) => r.status))) === 403);
+    lic = kv('lic:' + key); ok('view: the devices of the student are unchanged', lic.devices.map((d) => d.id).join() === 'full1,full2,full3', JSON.stringify(lic.devices.map((d) => d.id)));
+    const vraw = await vp.evaluate(() => 1) && await (await fetch(L + '/api/me/books?to=/a1', { redirect: 'manual', headers: { Cookie: (await c.cookies()).map((x) => x.name + '=' + x.value).join('; ') } })).headers.get('location');
+    const vact = await fetch(BK + '/api/activate', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ sso: new URL(vraw).searchParams.get('t'), id: 'steal' }) }); ok('a view link can never register a device', vact.status === 403, vact.status);
+    const own = await api('preview', {}); ok('own preview account still opens', own.ok); const ow = sql("SELECT lic_key FROM users WHERE note = 'preview:admin:0'")[0]; ok('the preview account keeps its own licence', !!(ow && ow.lic_key));
+    // three devices on a small package, five on a big one (three levels or more)
+    const reg = async (id) => { const u = await (await fetch(L + '/api/me/books?to=/a1', { redirect: 'manual', headers: { Cookie: await ck() } })).headers.get('location'); const r = await fetch(BK + '/api/activate', { method: 'POST', headers: { 'content-type': 'application/json', 'user-agent': 'UA-' + id }, body: JSON.stringify({ sso: new URL(u).searchParams.get('t'), id, hw: 'hw' + id, fp: 'fp' + id, name: id }) }); return [r.status, await r.json()]; };
+    let q = await reg('n4'); ok('small package: the fourth device is refused and the number is right', q[0] === 403 && /3/.test(q[1].error), JSON.stringify(q));
+    await api('students', { id: uid, action: 'enroll', levels: ['A1', 'A2', 'B1', 'B2', 'C1'], package: 'komplett', months: 12, sessions: 0, trainer_id: '' });
+    const q4 = await reg('n4'), q5 = await reg('n5'), q6 = await reg('n6'); ok('big package: devices 4 and 5 are accepted', q4[0] === 200 && q5[0] === 200, JSON.stringify([q4, q5])); ok('big package: device 6 is refused, the message says 5', q6[0] === 403 && /5/.test(q6[1].error), JSON.stringify(q6));
+    lic = kv('lic:' + key); put({ ...lic, devices: mine });
     // paused student: no signed link any more
     await api('students', { id: uid, action: 'status', status: 'paused' });
     const loc = await (await fetch(L + '/api/me/books', { redirect: 'manual', headers: { Cookie: await ck() } })).headers.get('location');

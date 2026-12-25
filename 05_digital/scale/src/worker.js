@@ -33,6 +33,10 @@ function newKey() {
 }
 __name(newKey, "newKey");
 var maxDev = /* @__PURE__ */ __name((env) => +env.MAX_DEVICES || 3, "maxDev");
+// how many devices one licence may use: 3, and 5 for a platform account whose package opens three levels or more
+// (A1 + A2 + B1 = 18 books; two levels have at most 13). Worked out here, so running subscriptions have it at once.
+var BIG_DEVICES = 5, BIG_BOOKS = 15;
+var devMax = (env, lic) => Math.max(lic.maxDevices || maxDev(env), /^dabei:user:\d+$/.test(String(lic.note || "")) && (lic.books || []).length >= BIG_BOOKS ? BIG_DEVICES : 0);
 var H = { "X-Content-Type-Options": "nosniff", "Referrer-Policy": "strict-origin-when-cross-origin", "X-Frame-Options": "SAMEORIGIN", "Strict-Transport-Security": "max-age=31536000", "Permissions-Policy": "camera=(), geolocation=(), payment=(), microphone=(self)" };
 var json = /* @__PURE__ */ __name((o, status = 200, extra = {}) => new Response(JSON.stringify(o), { status, headers: { "Content-Type": "application/json", ...H, ...extra } }), "json");
 var html = /* @__PURE__ */ __name((s, status = 200, extra = {}) => new Response(s, { status, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store", ...H, ...extra } }), "html");
@@ -222,6 +226,12 @@ async function makeSession(env, key, dev, name) {
   return p + "." + await hmac(env, p);
 }
 __name(makeSession, "makeSession");
+// a look by the team («see it as this student»): two hours, reading only, never counted as a device of the student
+var VIEW_S = 7200;
+async function viewSession(env, key) {
+  const p = b64uStr(JSON.stringify({ k: key, d: "view", v: 1, e: Date.now() + VIEW_S * 1e3 }));
+  return p + "." + await hmac(env, p);
+}
 async function readSession(env, req) {
   const c = cookies(req).egs;
   if (!c) return null;
@@ -239,6 +249,7 @@ async function readSession(env, req) {
   }
   if (!lic || !lic.active) return null;
   if (lic.expires && Date.parse(lic.expires) < Date.now()) return null;
+  if (o.v) return { lic, dev: { id: "view", name: "Vorschau" }, exp: o.e, view: true };   // the team looks at the student's books: no device, nothing is saved
   let dev = lic.devices.find((d) => d.id === o.d);
   if (!dev && o.i && Date.now() - o.i < FRESH_MS && o.i <= Date.now() + 6e4) dev = { id: o.d, name: o.n || "Ger\xE4t", fresh: true };
   if (!dev) return null;
@@ -545,7 +556,7 @@ var worker_default = {
     if (env.PDB && ctx && Math.random() < 0.1) ctx.waitUntil(env.PDB.prepare("INSERT INTO hits (k, n, exp) VALUES (?1, 10, ?2) ON CONFLICT(k) DO UPDATE SET n = n + 10").bind("m:req_books:" + (/* @__PURE__ */ new Date()).toISOString().slice(0, 10), Math.floor(Date.now() / 1e3) + 40 * 86400).run().catch(() => {}));
     const res = withCsp(await handle(req, env));
     const s = SESS.get(req);
-    if (s && s.exp - Date.now() < (SESSION_DAYS - REFRESH_DAYS) * 864e5 && !res.headers.has("Set-Cookie")) {
+    if (s && !s.view && s.exp - Date.now() < (SESSION_DAYS - REFRESH_DAYS) * 864e5 && !res.headers.has("Set-Cookie")) {
       const lic = await getLic(env, s.lic.key), d = lic && lic.devices.find((x) => x.id === s.dev.id);
       if (d) { d.last = (/* @__PURE__ */ new Date()).toISOString(); await putLic(env, lic); }
       const r = new Response(res.body, res);
@@ -601,6 +612,7 @@ async function handle(req, env) {
         const r = await env.PDB.prepare("SELECT data, updated FROM book_progress WHERE lic_key = ?1 AND band = ?2").bind(k, band).first();
         return json({ ok: true, data: r ? JSON.parse(r.data) : null, updated: r ? r.updated : 0, who: await licWho(k) }, 200, { "Cache-Control": "no-store" });
       }
+      if (s.view && req.method !== "GET") return json({ ok: true, updated: Date.now(), view: true });   // answered, not stored
       if (req.method === "PUT" || req.method === "POST") {
         const txt = await req.text();
         if (txt.length > 400000) return json({ ok: false, error: "too large" }, 413);
@@ -624,6 +636,7 @@ async function handle(req, env) {
         const r = await env.PDB.prepare("SELECT data, updated FROM book_progress WHERE lic_key = ?1 AND band = 0").bind(k).first();
         return json({ ok: true, data: r ? JSON.parse(r.data) : null, updated: r ? r.updated : 0, who: await licWho(k) }, 200, { "Cache-Control": "no-store" });
       }
+      if (s.view && req.method !== "GET") return json({ ok: true, updated: Date.now(), view: true });   // answered, not stored
       if (req.method === "PUT" || req.method === "POST") {
         const txt = await req.text();
         if (txt.length > 600000) return json({ ok: false, error: "too large" }, 413);
@@ -642,7 +655,7 @@ async function handle(req, env) {
       const b = await req.json().catch(() => ({}));
       if (b.sso) {
         const t = await ssoRead(env, b.sso);
-        if (!t) { await rlFail(env, ip); return json({ ok: false, sso: "expired", code: "link", error: AT.errLink }, 403); }
+        if (!t || t.v) { await rlFail(env, ip); return json({ ok: false, sso: "expired", code: "link", error: AT.errLink }, 403); }
         b.key = t.k;
       }
       const lic = await getLic(env, b.key);
@@ -656,7 +669,7 @@ async function handle(req, env) {
       const dev = { id: String(b.id || "").replace(/[^\w-]/g, "").slice(0, 64) || newKey(), fp: String(b.fp || "").slice(0, 64), hw: String(b.hw || "").slice(0, 64), ua: (req.headers.get("User-Agent") || "").slice(0, 200), name: String(b.name || "").slice(0, 60) };
       let d = lic.devices.find((x) => x.id === dev.id) || dev.hw && lic.devices.find((x) => x.hw === dev.hw) || dev.fp && lic.devices.find((x) => x.fp === dev.fp && x.ua === dev.ua);
       let added = false;
-      if (!d && lic.devices.length >= (lic.maxDevices || maxDev(env))) {
+      if (!d && lic.devices.length >= devMax(env, lic)) {
         const idle = lic.devices.filter((x) => Date.parse(x.last || x.first || 0) < Date.now() - IDLE_DAYS * 864e5).sort((p, q) => Date.parse(p.last || p.first || 0) - Date.parse(q.last || q.first || 0))[0];
         if (idle) {
           lic.devices = lic.devices.filter((x) => x !== idle);
@@ -664,9 +677,9 @@ async function handle(req, env) {
         }
       }
       if (!d) {
-        if (lic.devices.length >= (lic.maxDevices || maxDev(env))) {
+        if (lic.devices.length >= devMax(env, lic)) {
           await log(env, "device_limit", { ip, key: lic.key, name: lic.name });
-          return json({ ok: false, code: "full", error: AT.errFull(lic.maxDevices || maxDev(env)) }, 403);
+          return json({ ok: false, code: "full", error: AT.errFull(devMax(env, lic)) }, 403);
         }
         d = { ...dev, first: (/* @__PURE__ */ new Date()).toISOString() };
         lic.devices.push(d);
@@ -733,7 +746,7 @@ async function handle(req, env) {
     // one books address: pages on an old host (easydeutsch.pages.dev, workers.dev, easygerman.eu.org) move to CANONICAL_HOST, signed in when they were
     const canon = env.CANONICAL_HOST;
     if (canon && u.hostname !== canon && /\.(pages|workers)\.dev$|(^|\.)easygerman\.eu\.org$/.test(u.hostname) && req.method === "GET" && SSO_TO.test(p.replace(/index\.html$/, ""))) {
-      const to = p.replace(/index\.html$/, ""), t = s && await ssoMake(env, s.lic.key, s.lic.name);
+      const to = p.replace(/index\.html$/, ""), t = s && !s.view && await ssoMake(env, s.lic.key, s.lic.name);
       return new Response(null, { status: 302, headers: { Location: t ? `https://${canon}/sso?t=${encodeURIComponent(t)}&to=${encodeURIComponent(to)}` : `https://${canon}${to}`, "Cache-Control": "no-store" } });
     }
     if (p === "/sso" && req.method === "GET") {
@@ -741,13 +754,14 @@ async function handle(req, env) {
       const tk = u.searchParams.get("t") || "", to0 = SSO_TO.test(u.searchParams.get("to") || "") ? u.searchParams.get("to") : "/", t = await ssoRead(env, tk);
       // lang goes into the query, before any "#k3" chapter anchor (after it, it broke the anchor and was not read)
       const to = SL.set ? (([pth, hs]) => pth + (pth.includes("?") ? "&" : "?") + "lang=" + lang + (hs != null ? "#" + hs : ""))(to0.split(/#(.*)/s)) : to0;
-      if (t && s && normKey(s.lic.key) === normKey(t.k)) return new Response(null, { status: 302, headers: { Location: to, "Cache-Control": "no-store", ...(SL.set ? { "Set-Cookie": SL.set } : {}) } });
+      if (t && s && !!t.v === !!s.view && normKey(s.lic.key) === normKey(t.k)) return new Response(null, { status: 302, headers: { Location: to, "Cache-Control": "no-store", ...(SL.set ? { "Set-Cookie": SL.set } : {}) } });
+      if (t && t.v) { const h = new Headers({ Location: to, "Cache-Control": "no-store" }); if (SL.set) h.append("Set-Cookie", SL.set); h.append("Set-Cookie", `egs=${await viewSession(env, t.k)}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${VIEW_S}`); return new Response(null, { status: 302, headers: h }); }
       if (!t) return P({ title: "dabei Deutsch \u2013 " + ST[lang].books, anon: true, body: LOGIN_BOX(maxDev(env), lang, `<p class="err" role="alert">${ST[lang].expired}</p>`) + LOGIN_JS }, 200, { "Referrer-Policy": "no-referrer" });
       return P({ title: "dabei Deutsch \u2013 " + ST[lang].books, anon: true, body: `<div class="card msg"><div class="ic" aria-hidden="true">\u{1F4DA}</div><h1>${esc(t.n || "")}</h1><p id="m" class="muted" role="status">${ST[lang].opening}</p></div>
 <script>${LOGIN_FN}(async()=>{const m=document.getElementById('m');try{const r=await fetch('/api/activate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sso:${JSON.stringify(tk).replace(/</g, "\\u003c")},id:devId(),fp:await fp(),hw:await hw(),name:devName()})});const j=await r.json();if(j.ok){history.replaceState(null,'','/');location.replace(${JSON.stringify(to)});return}m.className='err';m.textContent=j.error||'?'}catch(e){m.className='err';m.textContent=${JSON.stringify(ST[lang].noConn)}}})();<\/script>` }, 200, { "Referrer-Policy": "no-referrer" });
     }
     if (p === "/api/device/remove" && req.method === "POST") {
-      if (!s) return json({ ok: false }, 401);
+      if (!s || s.view) return json({ ok: false }, s ? 403 : 401);
       const b = await req.json().catch(() => ({})), lic = await getLic(env, s.lic.key);
       if (!b.id || b.id === s.dev.id || !lic.devices.some((x) => x.id === b.id)) return json({ ok: false, error: "?" }, 400);
       lic.rm = (lic.rm || []).filter((t) => Date.parse(t) > Date.now() - 30 * 864e5);
@@ -762,7 +776,7 @@ async function handle(req, env) {
     if (p === "/api/check") return json({ ok: !!s, name: s && s.lic.name }, s ? 200 : 401);
     if (p === "/" || p === "/index.html") {
       if (!s) return P({ title: "dabei Deutsch – " + t.books, body: LOGIN_BOX(maxDev(env), lang) + LOGIN_JS });
-      const all = await books(env, req), mx = s.lic.maxDevices || maxDev(env);
+      const all = await books(env, req), mx = devMax(env, s.lic);
       const tiles = Object.values(LEVELS).map((L) => {
         const bs = all.filter((b) => b.level === L.name), own = bs.filter((b) => s.lic.books.includes(b.no)), first = own[0] || bs[0], c = LV_COL[L.name];
         return `<a class="lv${own.length ? "" : " off"}" href="/${L.name.toLowerCase()}" style="--c:${c[0]};--d:${c[1]};--a:${c[2]}"><span class="big">${L.name}</span><span class="nm">${esc(lvName(L))}</span>${lang === "de" ? "" : `<span class="sub" lang="de">${esc(L.de)}</span>`}
@@ -774,7 +788,7 @@ async function handle(req, env) {
     }
     if (p === "/account" || p === "/account/") {
       if (!s) return new Response(null, { status: 302, headers: { Location: "/" } });
-      const mx = s.lic.maxDevices || maxDev(env), d10 = (x) => esc((x || "").slice(0, 10));
+      const mx = devMax(env, s.lic), d10 = (x) => esc((x || "").slice(0, 10));
       const devs = s.lic.devices.map((x) => `<li><span class="n">${esc(x.name || "?")}</span><span class="muted">${t.lastUsed}: <bdi>${d10(x.last || x.first)}</bdi></span>${x.id === s.dev.id ? `<span class="tag">${t.thisDev}</span>` : `<button type="button" class="btn danger sm" data-rm="${String(x.id).replace(/[^\w-]/g, "")}">${t.remove}</button>`}</li>`).join("");
       return P({ title: "dabei Deutsch – " + t.acct, crumbs: [["/", t.lib], [null, t.acct]], body: `<h1 style="font-size:28px;margin-bottom:18px">${t.acct}</h1><div class="cols">
         <section class="card"><h2 style="font-size:19px">${t.key}</h2>${/^dabei:user:/.test(String(s.lic.note || "")) ? `<p class="muted">${t.keyAcct || t.keyUse}</p>` : `<p class="muted">${t.keyUse}</p><div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><code id="lk" class="key">${esc(s.lic.key)}</code><button type="button" class="btn sm" id="cp">${t.copy}</button></div>`}
