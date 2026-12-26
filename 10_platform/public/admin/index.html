@@ -54,8 +54,8 @@ fieldset{min-width:0}.odrow{display:flex;flex-wrap:wrap;justify-content:space-be
   <main class="mainA" id="view"></main>
 </div>
 <script src="times.js?v=494914f4f3"></script>
-<script src="desk.js?v=ca38f821e3"></script>
-<script src="/assets/site.js?v=a8e1e51072"></script>
+<script src="desk.js?v=7bda7ee53d"></script>
+<script src="/assets/site.js?v=fd05eba70a"></script>
 <script src="liverec.js?v=04646d046f"></script>
 <script src="live.js?v=b737e85029"></script>
 <script src="reading.js?v=b32523c07f"></script>
@@ -203,7 +203,7 @@ const emailHtml = (e) => esc(e || "").replace(/([@.])/g, "<wbr>$1").replace(/-/g
       api("capacity").then((c) => { if (!$("#capBox")) return;
         const fmtN = (v, u) => u === "بايت" ? (v >= 1024 ** 3 ? (v / 1024 ** 3).toFixed(2) + " GB" : (v / 1024 ** 2).toFixed(1) + " MB") : Number(v).toLocaleString("en-US");
         const rows = (c.caps || []).map((m) => { const col = m.pct >= 85 ? "#C81F37" : m.pct >= 60 ? "#8A6100" : "#14774A", w = Math.min(100, m.pct);
-          return `<div style="background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:8px"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>${esc(m.label)}</b><span class="de" style="color:${col};font-weight:700">${fmtN(m.used, m.unit)} / ${fmtN(m.limit, m.unit)} · ${m.pct}%</span></div>
+          return `<div style="background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:8px"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>${esc(m.label)}</b><span class="de" style="color:${col};font-weight:700"><bdi dir="ltr">${fmtN(m.used, m.unit)} / ${fmtN(m.limit, m.unit)}</bdi> · ${m.pct}%</span></div>
             <div style="height:8px;background:#EEF1F7;border-radius:99px;margin:8px 0 4px;overflow:hidden"><div style="height:100%;width:${w}%;background:${col}"></div></div>${m.pct >= 60 ? `<div class="small" style="color:${col}">${esc(m.fix)}</div>` : ""}</div>`; }).join("");
         const hot = (c.caps || []).filter((m) => m.pct >= 80);
         $("#capBox").innerHTML = `<h3 style="margin:6px 0 10px">سعة المنصة النهارده</h3>${hot.length ? `<div style="background:#FFF5F6;border:1px solid #F5C2C9;border-radius:12px;padding:10px 14px;margin-bottom:10px">🚨 <b>تنبيه:</b> ${hot.map((m) => esc(m.label) + " " + m.pct + "%").join(" · ")}. الحل مكتوب تحت كل بند. اتبعتلك إيميل لو حاطط إيميل التنبيهات في الإعدادات.</div>` : ""}${rows}<p class="small muted">الحدود دي حدود الخطط المجانية وبتتجدد يوميًا الساعة 2 الفجر بتوقيت القاهرة. الطلبات تقديرية. للنقل لسيرفر تاني استخدم أداة dabei-ops.</p>`;
@@ -311,7 +311,7 @@ const emailHtml = (e) => esc(e || "").replace(/([@.])/g, "<wbr>$1").replace(/-/g
           for(const id of ["arE","arAll","arT1","arT2","arT3"]) $("#"+id).oninput=describe;
           describe();
         }
-        $("#paCount").textContent = Object.keys(SECN).filter(has).length + " / " + Object.keys(SECN).length;
+        $("#paCount").textContent = Object.keys(SECN).filter(has).length + " من " + Object.keys(SECN).length;
         $("#paGrid").innerHTML = Object.entries(SECN).map(([k,n])=>`<label><input type="checkbox" data-sec="${k}" ${has(k)?"checked":""}><span><b>${n}</b><small>${notes[k]}</small></span></label>`).join("");
         $("#paGrid").onchange = e => {
           const k=e.target.dataset.sec, r=rules[k], yes=e.target.checked;
@@ -322,7 +322,7 @@ const emailHtml = (e) => esc(e || "").replace(/([@.])/g, "<wbr>$1").replace(/-/g
             r.pkgs=Array.from(ids);
           }
           if(k==="read") renderAccess();
-          $("#paCount").textContent=Object.keys(SECN).filter(has).length+" / "+Object.keys(SECN).length;
+          $("#paCount").textContent=Object.keys(SECN).filter(has).length+" من "+Object.keys(SECN).length;
           $("#sm").textContent="تعديلات لم تُحفظ";
         };
       };
@@ -682,6 +682,7 @@ const emailHtml = (e) => esc(e || "").replace(/([@.])/g, "<wbr>$1").replace(/-/g
           t.closest(".pkE").remove(); notify("✓ اتبعت للطالب يعدّل", true); const c = $("#cQu"); if (c && +c.textContent > 1) c.textContent = +c.textContent - 1; else if (c) c.textContent = ""; return; }
         if (t.dataset.rv) { const id = t.dataset.rv, g = $(`[data-g="${id}"]`).value.trim();
           if (g === "" || isNaN(+g) || +g < 0 || +g > 100) return notify("✗ اكتب الدرجة من 0 لـ 100 الأول", false);
+          if (+g < 80 && !(await ask("الدرجة أقل من 80. لو عايزه يعدّل ويسلّمه تاني، ارجع ودوس «🔁 اطلب من الطالب يعدّل». تكمّل وتقفل التصحيح بالدرجة دي؟"))) return;
           t.disabled = true; const r = await api("queue", { method: "POST", body: { id, grade: +g, feedback: $(`[data-fb="${id}"]`).value } }).catch(() => null); t.disabled = false;
           if (!r || !r.ok) return r && notify("✗ " + (r.error || "متحفظش"), false);
           t.closest(".pkE").remove(); notify("✓ اتصحح ووصل للطالب", true); const c = $("#cQu"); if (c && +c.textContent > 1) c.textContent = +c.textContent - 1; else if (c) c.textContent = ""; }

@@ -72,11 +72,16 @@ let pass = 0, fail = 0; const ok = (n, c, x = '') => { c ? pass++ : fail++; cons
       const res = await p.textContent('#view');
       ok(`${tag}: result: total and per module`, /\d+%/.test(res) && ['Lesen', 'Hören', 'Schreiben'].every((m) => res.includes(m)));
       ok(`${tag}: review lists every question with the right answer`, (await p.$$('#view .card div[style*="border-top"]')).length >= nL);
+      if (process.env.SHOT) { await p.evaluate(() => scrollTo(0, 0)); await p.screenshot({ path: `${process.env.SHOT}/mock_${tag}.png` }); }
       await p.check('[data-chk="w0"]'); await p.waitForTimeout(300);
-      ok(`${tag}: self-check of the writing changes the result`, (await p.evaluate(() => JSON.parse(localStorage.getItem(Object.keys(localStorage).find((k) => k.startsWith('dd_mock_B1')))).chk.w0)) === true);
+      ok(`${tag}: a tick is kept and shown at once as part of the checklist`, (await p.evaluate(() => JSON.parse(localStorage.getItem(Object.keys(localStorage).find((k) => k.startsWith('dd_mock_B1')))).chk.w0)) === true && /1\s(of|من)\s\d/.test(await p.textContent('[data-ck="Schreiben"]')), await p.textContent('[data-ck="Schreiben"]'));
+      { const head = (await p.textContent('#view .card.center')).replace(/\s+/g, ' '), n0 = await p.$eval('#view .card.center div', (e) => e.textContent), all = await p.$$('[data-chk]'); for (const x of all) await x.check(); await p.waitForTimeout(200);
+        ok(`${tag}: every box ticked: the number stays the same (D01, D07)`, all.length > 4 && (await p.$eval('#view .card.center div', (e) => e.textContent)) === n0, n0);
+        ok(`${tag}: writing and speaking show what is there, never a number`, !/%/.test(await p.$eval('[data-ck="Schreiben"]', (e) => e.closest('.card').textContent)) && !/%/.test(await p.$eval('[data-ck="Sprechen"]', (e) => e.closest('.card').textContent)), head);
+        ok(`${tag}: the audio that was not played is named, and there is no «target reached»`, /(audio played: 1\sof\s2|شغّلت الصوت في 1\sمن\s2)/.test(head) && !/(Target reached|وصلت للهدف)/.test(head), head); }
       await p.waitForTimeout(2500);
       const lp = await p.evaluate(() => fetch('/api/me/learn').then((r) => r.json()));
-      ok(`${tag}: result saved in the progress on the server`, lp.data && lp.data.mock && typeof lp.data.mock.B1 === 'number' && lp.data.mock['B1:n'] === 1, JSON.stringify(lp.data && lp.data.mock));
+      ok(`${tag}: result saved in the progress on the server`, lp.data && lp.data.mock && typeof lp.data.mock.B1 === 'number' && lp.data.mock['B1:a'] === lp.data.mock['B1@1'] && !('B1#1' in lp.data.mock) && lp.data.mock['B1:n'] === 1, JSON.stringify(lp.data && lp.data.mock));
       await p.click('#mkSend').catch(() => {}); await p.waitForTimeout(1200);
       ok(`${tag}: writing sent to the trainer`, /✓/.test(await p.textContent('#mkSent').catch(() => '')));
       // SUB-01: exam 2 is a different exam (no shared text or task), each exam keeps its own best result
@@ -88,7 +93,7 @@ let pass = 0, fail = 0; const ok = (n, c, x = '') => { c ? pass++ : fail++; cons
       ok(`${tag}: mock exam 2 starts empty and is titled as exam 2`, (await p.$$('.qz .o.sel')).length === 0 && /(Mock exam 2|Probeprüfung 2|امتحان تجريبي 2)/.test(await p.textContent('#view')));
       await p.waitForTimeout(2500);
       const lp2 = await p.evaluate(() => fetch('/api/me/learn').then((r) => r.json()));
-      ok(`${tag}: best result of mock exam 1 saved on the server`, typeof (lp2.data.mock || {})['B1#1'] === 'number', JSON.stringify(lp2.data.mock));
+      ok(`${tag}: best result of mock exam 1 saved on the server`, typeof (lp2.data.mock || {})['B1@1'] === 'number', JSON.stringify(lp2.data.mock));
       await p.goto(L + `/app/?lang=${lang}#prep`); await p.reload(); await p.waitForSelector('#mockCard [data-mock]', { timeout: 20000 });
       const cardTx = await p.$$eval('#mockCard [data-mock]', (x) => x.map((e) => e.textContent.trim()));
       ok(`${tag}: card shows exam 1 with its best result and exam 2 in progress`, /\d+%/.test(cardTx[0]) && !/\d+%/.test(cardTx[1]) && cardTx[1] !== cardTx[2], cardTx.join(' | '));
@@ -96,6 +101,10 @@ let pass = 0, fail = 0; const ok = (n, c, x = '') => { c ? pass++ : fail++; cons
       ok(`${tag}: a finished mock exam opens on its result`, !!(await p.$('#mkNext')));
       await p.click('#mkNew'); await p.waitForSelector('#view .card [data-mmod]');
       ok(`${tag}: a new mock exam starts empty`, (await p.$$('.qz .o.sel')).length === 0);
+      // D01: an exam handed in empty with every box ticked is 0 %, not a pass, and does not finish the step of the plan
+      await p.evaluate(() => { for (const k of Object.keys(localStorage)) if (k.startsWith('dd_mock_B1')) localStorage.removeItem(k); }); await p.goto(L + `/app/?lang=${lang}#prep/B1/mock3`); await p.reload(); await p.waitForSelector('#view .card [data-mmod]', { timeout: 20000 });
+      await p.click('#mkDone'); await p.waitForSelector('#mkConf:not([hidden])'); await p.click('#mkYes'); await p.waitForSelector('#mkNew', { timeout: 10000 }); for (const x of await p.$$('[data-chk]')) await x.check();
+      { const t = (await p.textContent('#view .card.center')).replace(/\s+/g, ' '); ok(`${tag}: empty exam, all boxes ticked: 0 %, no text, no recording, no pass`, /(^|\D)0%/.test(t) && !/(100%|[1-9]\d%.*(Passed|ناجح))/.test(t.replace(/60%/g, '')) && /(no text written|لم تكتب نصًا)/.test(t) && /(no recording|بلا تسجيل)/.test(t) && !/(Passed|Target reached|ناجح|وصلت للهدف)/.test(t), t); if (process.env.SHOT) await p.evaluate(() => scrollTo(0, 0)), await p.screenshot({ path: `${process.env.SHOT}/mock_empty_${tag}.png` }); }
       await c.close();
     }
     ok('no JS errors', !errs.length, errs.join(' | '));

@@ -321,6 +321,16 @@ window.DD = (() => {
   return { $, $$, esc, fmt, wa, icon, config, mount, countdown, fill, salesNumber, cur, turnstile, post, aiWriting, aiSpeaking, coach, t, L, lang, copy };
 })();
 /* a counted thing in Arabic: one, two, 3 to 10, 11 and more («168 كلمة», «3 صفحات») */
+// The banks keep the right answer at the same place, so every screen has to mix. optMix gives the order of the options for a whole list of questions
+// ({ o, a }): the right answers are spread evenly over the places, the same seed gives the same order. Answers are kept by the number of the option in the
+// bank, never by its place. Two options (Richtig / Falsch) stay as they are. «a» may be missing (the browser does not know it): then only mixed.
+window.optRnd = function (s) { var h = 2166136261, i; s = String(s); for (i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return function () { h = (h + 0x6D2B79F5) | 0; var t = Math.imul(h ^ (h >>> 15), 1 | h); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
+window.optMix = function (qs, seed) {
+  var bag = {}, rnd = window.optRnd(seed), mix = function (a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(rnd() * (i + 1)), x = a[i]; a[i] = a[j]; a[j] = x; } return a; };
+  return qs.map(function (q) { var n = (q.o || []).length, r = [], i; for (i = 0; i < n; i++) r.push(i); if (n < 3) return r;
+    mix(r); if (!(q.a >= 0 && q.a < n)) return r;
+    if (!bag[n] || !bag[n].length) { bag[n] = []; for (i = 0; i < n; i++) bag[n].push(i); mix(bag[n]); }
+    var to = bag[n].pop(), at = r.indexOf(q.a); r[at] = r[to]; r[to] = q.a; return r; }); };
 window.arN = function (n, one, two, few, many) { n = +n || 0; var r = n % 100; return n === 1 ? one : n === 2 ? two : n + " " + (r > 2 && r < 11 ? few : many); };
 /* the same for a label out of a language table: cntW(4, "دقيقة") is «4 دقائق»; other languages and unknown words stay «4 word» */
 (function () {

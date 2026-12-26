@@ -46,8 +46,8 @@ const reg = async (tag, email) => { const ts = stamp(); email = email || `ex${ta
     const F = require('fs').readFileSync(ROOT + '/migrations/0025_one_open_attempt.sql', 'utf8').split('\n').filter((l) => !l.startsWith('--')).join(' '); sql(F.split(';')[0]); sql(F.split(';')[1]);
     const r = sql(`SELECT id, submitted, exam_id FROM exam_attempts WHERE user_id = ${P.uid} ORDER BY id`), g0 = (await call('/api/me/exam', null, P.c)).j;
     ok('R-02 older copies are closed, the newest one goes on', r.length === 3 && r.filter((x) => !x.submitted).length === 1 && !r[2].submitted && r[0].exam_id === 0 && g0.attempt.id === r[2].id, JSON.stringify(r.map((x) => x.exam_id)));
-    const first = (await call('/api/me/exam', { action: 'start' }, S0.c)).j, form1 = JSON.stringify(first.exam.grammar);
-    ok('R-02 closed copies do not count as a first try (the student still gets form 1)', JSON.stringify(g0.exam.grammar) === form1); }
+    const first = (await call('/api/me/exam', { action: 'start' }, S0.c)).j, qo = (e) => JSON.stringify(e.grammar.map((q) => [q.q, q.o])), form1 = qo(first.exam);
+    ok('R-02 closed copies do not count as a first try (the student still gets form 1)', qo(g0.exam) === form1); }
 
   // ---- EX-05: questions only with a server attempt, deadline from the server
   const S = await ready('a');
@@ -58,7 +58,7 @@ const reg = async (tag, email) => { const ts = stamp(); email = email || `ex${ta
   const st = (await call('/api/me/exam', { action: 'start' }, S.c)).j;
   const mins = st.attempt ? (st.attempt.deadline - st.attempt.now) / 60e3 : -1;
   ok('EX-05 start hands out the questions and a 60-minute server deadline', st.ok && st.exam && st.exam.grammar.length && mins > 59 && mins <= 60, `minutes ${mins.toFixed(2)}`);
-  ok('EX-05 the answer key is not sent', !JSON.stringify(st.exam).includes('"a":') && st.exam.grammar.every((q) => Object.keys(q).join() === 'q,o'));
+  ok('EX-05 the answer key is not sent', !JSON.stringify(st.exam).includes('"a":') && st.exam.grammar.every((q) => Object.keys(q).join() === 'q,o,s' && [...q.s].sort().join() === q.o.map((_, i) => i).join()));
   const st2 = (await call('/api/me/exam', { action: 'start' }, S.c)).j;
   ok('EX-05 starting again continues the same attempt (no fresh clock)', st2.ok && st2.attempt.id === st.attempt.id && st2.attempt.deadline === st.attempt.deadline);
   g = (await call('/api/me/exam', null, S.c)).j;

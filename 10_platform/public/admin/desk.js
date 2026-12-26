@@ -24,7 +24,7 @@ window.DDDesk = (X) => {
   const days = (n) => (n === 1 ? "يوم واحد" : n === 2 ? "يومين" : `${n} ${n % 100 > 2 && n % 100 < 11 ? "أيام" : "يوم"}`);
   // Arabic text with German in it: every German piece keeps its own direction, so «Wohnst du in Kairo?» does not get its question mark in front
   const mix = (t) => String(t || "").split(/([A-Za-zÄÖÜäöüß](?:[A-Za-zÄÖÜäöüßéèàç0-9 .,;:!?·\/()%'’„“–&-]*[A-Za-zÄÖÜäöüßéèàç0-9.!?)%])?)/).map((x, i) => (i % 2 ? `<bdi dir="ltr">${esc(x)}</bdi>` : esc(x))).join("");
-  const pace = (d) => { if (!d) return ["", ""]; if (d.end) return ["g", "خلّص الخطة كلها 🎉"]; const x = d.due - d.all; return x > 6 ? ["r", `متأخر ${days(x)}`] : x > 1 ? ["y", `متأخر ${days(x)}`] : x < -1 ? ["g", `سابق ${days(-x)}`] : ["g", "ماشي في معاده"]; };
+  const pace = (d, from) => { if (!d) return ["", ""]; if (from && Date.parse(from) > Date.now()) return ["y", `اشتراكه لسه هيبدأ يوم ${dd(from)}`]; if (d.end) return ["g", "خلّص الخطة كلها 🎉"]; const x = d.due - d.all; return x > 6 ? ["r", `متأخر ${days(x)}`] : x > 1 ? ["y", `متأخر ${days(x)}`] : x < -1 ? ["g", `سابق ${days(-x)}`] : ["g", "ماشي في معاده"]; };
 
   // what the student has finished since the start: the same numbers here, on the student's page, in the follow-up and in the report
   const pct = (a) => (a && a[1] ? Math.round(a[0] / a[1] * 100) : null);
@@ -48,7 +48,7 @@ window.DDDesk = (X) => {
     V.onclick = (e) => { const b = e.target.closest("button"); if (!b) return; if (b.dataset.f != null) { filt = b.dataset.f; return draw(); } if (b.dataset.see) return see(+b.dataset.see, "#home"); if (b.dataset.op) { const [i, t] = b.dataset.op.split("/"); return student(+i, t, 1); } };
     const q = $("#dkS"); if (q) q.oninput = () => { const x = q.value.trim().toLowerCase(); V.querySelectorAll(".dkC").forEach((c) => (c.hidden = !c.dataset.n.includes(x))); };
   }
-  const card = (s) => { const d = s.day, [pc, pt] = pace(d), nx = nextOf(s), back = s.tasks.filter((t) => t.done).length, open = s.tasks.filter((t) => !t.done).length;
+  const card = (s) => { const d = s.day, [pc, pt] = pace(d, s.start), nx = nextOf(s), back = s.tasks.filter((t) => t.done).length, open = s.tasks.filter((t) => !t.done).length;
     return `<article class="dkC ${nx[2] ? "do" : pc === "r" || pc === "y" ? "late" : "ok"}" data-n="${esc((s.name || "").toLowerCase())}" data-id="${s.id}"><div><h3>${esc(s.name)}</h3><span class="sm0">${esc(s.level || "")}${!s.trainer ? " · <b style='color:#A3172E'>من غير مدرّب</b>" : X.admin() ? ` · المدرّب: ${esc(s.trainer)}` : ""} · آخر نشاط ${ago(s.last || s.seen)}</span></div>
       ${d ? `<div><b>اليوم ${d.n} من ${d.N} <span class="de">${esc(d.lv || "")}</span></b> <span class="dkP ${pc}">${pt}</span><br><span class="sm0">${esc(d.title)}</span></div><div class="dkS" aria-label="خطوات اليوم">${d.steps.map((t) => `<i class="${t.ok ? "k" : ""}" title="${esc(t.t)}">${IC[t.k] || "•"}${t.ok ? " ✓" : ""}</i>`).join("")}</div>` : `<span class="sm0">باقته من غير خطة يومية.</span>`}
       ${s.sum ? `<div class="sm0" data-sum>من الأول: ${sumTxt(s.sum).map(([i, n, t]) => `${i} <b>${n}</b> ${t}`).join(" · ")}</div>` : ""}
@@ -162,6 +162,7 @@ window.DDDesk = (X) => {
     B.onclick = async (e) => { const b = e.target.closest("button"); if (!b) return; const d = b.dataset; if (d.cat) { HF = d.cat; return cat(); } if (d.fw) return fwd(d.q, d.fw); if (!d.rv && !d.redo) return;
       const box = b.closest("[data-hw]"), fb = box.querySelector("[data-fb]"), g = box.querySelector("[data-g]").value.trim(), n = g === "" || isNaN(+g) || +g < 0 || +g > 100 ? null : +g;
       if (d.redo && fb.value.trim().length < 5) { fb.focus(); return notify("✗ اكتب في الملاحظة يعدّل إيه بالظبط", false); } if (d.rv && n == null) { box.querySelector("[data-g]").focus(); return notify("✗ اكتب الدرجة من 0 لـ 100 الأول", false); }
+      if (d.rv && n < 80 && !(await ask("الدرجة أقل من 80. لو عايزه يعدّل ويسلّمه تاني، ارجع ودوس «🔁 اطلب منه يعدّل». تكمّل وتقفل التصحيح بالدرجة دي؟"))) return;
       b.disabled = true; const r = await post("queue", d.redo ? { id: d.redo, redo: 1, feedback: fb.value.trim(), ...(n == null ? {} : { grade: n }) } : { id: d.rv, grade: n, feedback: fb.value }); b.disabled = false; if (!r || !r.ok) return bad(r); notify(d.redo ? "✓ اتبعت للطالب يعدّل" : "✓ اتصحح ووصل للطالب", true); HP = W.length > 1; HF = "w"; again(); };
   }
 

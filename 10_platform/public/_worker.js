@@ -727,9 +727,20 @@ function commaFaults(text) {
   // «nicht» belongs to the main clause («Ich komme nicht, weil …») except in «…, nicht weil …, sondern weil …»
   const notMain = (/** @type {RegExpMatchArray} */ m) => /^nicht$/i.test(m[1]) && !/^(bevor|nachdem)$/.test(m[3]) && /[\p{L}\p{N}] +$/u.test(text.slice(0, m.index)) && !/(^|[^\p{L}])(und|oder|aber|zwar|also|vielleicht|sicher|bestimmt) +$/iu.test(text.slice(0, m.index)) && !/^[^.!?\n]*(sondern|aber)(?!\p{L})/u.test(text.slice(/** @type {number} */ (m.index)));
   for (const m of text.matchAll(X)) { if (before.test(m[1]) && !notMain(m)) continue; out.push({ original: m[0], corrected: `${m[1]}, ${m[3]}`, why: m[3] }); }
+  // «damit», «während» and «seit» are also an adverb or a preposition («Ich fahre damit», «während des Essens», «seit einem Jahr»): only with a subject behind them and
+  // the verb at the end of the clause. «erst wenn», «nur weil»: the comma stands before the small word
+  const VE = /^(?:bin|bist|ist|sind|seid|war|waren|habe|hast|hat|haben|habt|hatte|hatten|werde|wirst|wird|werden|kann|kannst|können|könnt|konnte|konnten|muss|musst|müssen|müsst|musste|will|willst|wollen|soll|sollen|darf|dürfen|möchte|möchten|\p{Ll}{2,}(?:e|st|t|en|ern|eln))$/u;
+  for (const m of text.matchAll(/(?<![\p{L}\p{N}-])([\p{L}\p{N}-]+)([ \t]+)(?:(damit)[ \t]+(?:ich|du|er|wir|man|sie|Sie|es)|(während|seit)[ \t]+(?:ich|du|er|es|wir|ihr|man|sie|Sie|die|das))[ \t]+([^,.;:!?\n–]+)/gu)) {   // «während der Ferien» is no clause
+    const c = m[3] || m[4], end = (m[5].match(/[\p{L}\p{N}-]+(?=[^\p{L}\p{N}]*$)/u) || [""])[0]; if (before.test(m[1]) || !VE.test(end)) continue;
+    out.push({ original: `${m[1]}${m[2]}${c}`, corrected: `${m[1]}, ${c}`, why: c }); }
+  for (const m of text.matchAll(/(?<![\p{L}\p{N}-])([\p{L}\p{N}-]+)([ \t]+)(erst|nur) (wenn|weil)(?![\p{L}\p{N}-])/gu)) {
+    if (/^(und|oder|aber|sondern|denn|nicht|auch|ist|sind|war|das|dann|also)$/i.test(m[1]) || !/[\p{L}\p{N}] +$/u.test(text.slice(0, m.index))) continue;
+    out.push({ original: m[0], corrected: `${m[1]} ${m[3]}, ${m[4]}`, why: m[4] }); }
+  // the clause first, then an order without a subject («Falls du Zeit hast, ruf mich an.»)
+  for (const m of text.matchAll(/(?:^|[.!?:\n]\s*)((?:Wenn|Falls|Sobald|Bevor|Nachdem) (?:du|Sie|ihr) [^,.;:!?\n–]*? (hast|kannst|bist|willst|musst|möchtest|kommst|gehst|brauchst|haben|können|sind|wollen|möchten|habt|könnt|seid)) ((?:ruf|ruft|rufen|komm|kommt|kommen|schreib|schreibt|schreiben|sag|sagt|sagen|geh|geht|gehen|hilf|helft|helfen|nimm|nehmt|nehmen|bring|bringt|bringen|warte|wartet|warten|frag|fragt|fragen|melde|meldet|melden|mach|macht|machen)) (?=mich|mir|uns|bitte|doch|einfach|zu|nach|dich|Sie|den|die|das|ein)/gu)) out.push({ original: `${m[2]} ${m[3]}`, corrected: `${m[2]}, ${m[3]}`, why: "" });
   // the clause stands first («Wenn du kommst, essen wir»): only the clear case, the verb that ends the clause directly before the verb and the subject of
   // the main clause, both forms known and no comma so far. Anything less certain is left to the trainer
-  const V1 = /^(?:bin|bist|ist|sind|seid|war|warst|waren|wart|habe|hast|hat|haben|habt|hatte|hattest|hatten|hattet|werde|wirst|wird|werden|werdet|kann|kannst|können|könnt|konnte|konnten|muss|musst|müssen|müsst|musste|mussten|will|willst|wollen|wollt|wollte|wollten|soll|sollst|sollen|darf|darfst|dürfen|möchte|möchtest|möchten|mag|magst|mögen|(?:an|auf|ab|ein|mit|zurück|vorbei|her|hin)?(?:komm|geh|brauch|arbeit|wohn|lern|regn|schnei|ruf|schreib|bleib|find|mach|sag|frag|kauf|spiel|koch|trink|schein|steh|versteh|lieg|beginn|bekomm|besuch|bezahl)(?:e|st|est|t|et|en)|kommst|gibt|gibst|nimmt|nimmst|fährt|fährst|isst|liest|liest|sieht|siehst|schläft|läuft|spricht|sprichst|hilft|hilfst|trifft|weiß|weißt|kam|kamen|ging|gingen|fand|blieb)$/;
+  const V1 = /^(?:bin|bist|ist|sind|seid|war|warst|waren|wart|habe|hast|hat|haben|habt|hatte|hattest|hatten|hattet|werde|wirst|wird|werden|werdet|kann|kannst|können|könnt|konnte|konnten|muss|musst|müssen|müsst|musste|mussten|will|willst|wollen|wollt|wollte|wollten|soll|sollst|sollen|darf|darfst|dürfen|möchte|möchtest|möchten|mag|magst|mögen|(?:an|auf|ab|ein|mit|zurück|vorbei|her|hin)?(?:komm|geh|brauch|arbeit|wohn|lern|regn|schnei|ruf|halt|schreib|bleib|find|mach|sag|frag|kauf|spiel|koch|trink|schein|steh|versteh|lieg|beginn|bekomm|besuch|bezahl)(?:e|st|est|t|et|en)|kommst|gibt|gibst|nimmt|nimmst|fährt|fährst|isst|liest|liest|sieht|siehst|schläft|läuft|spricht|sprichst|hilft|hilfst|trifft|hält|hältst|weiß|weißt|kam|kamen|ging|gingen|fand|blieb)$/;
   const V2 = /^(?:bin|bist|ist|sind|seid|war|waren|habe|hast|hat|haben|habt|hatte|hatten|werde|wirst|wird|werden|werdet|kann|kannst|können|könnt|konnte|konnten|muss|musst|müssen|müsst|musste|mussten|will|willst|wollen|wollt|wollte|wollten|soll|sollst|sollen|sollte|darf|darfst|dürfen|möchte|möchtest|möchten|würde|würden|\p{Ll}{2,}(?:e|st|t|en|ern|eln))$/u;
   const fits = (/** @type {string} */ v, /** @type {string} */ su) => ({ ich: /(?:e|bin|war|kann|muss|will|soll|darf|weiß|ging|kam|fand|blieb)$/, du: /st$|isst$/, wir: /(?:n|sind)$/, ihr: /t$|seid$/ }[su] || /(?:t|e|n|war|kann|muss|will|soll|darf|weiß|sind|ging|kam|fand|blieb)$/).test(v);
   for (const m of text.matchAll(/(?:^|[.!?:\n]\s*|(?:^|[.!?\n]\s*)(?:Und|Aber|Denn) )((?:Wenn|Weil|Obwohl|Falls|Sobald|Nachdem|Bevor|Als|Da|Während) [^,.;:!?\n–]*)/gu)) {
@@ -814,7 +825,7 @@ function mockAI(system, wantJson, /** @type {any[]} */ turns = []) {
   if (system.includes("German recruiter")) return { text: JSON.stringify({ score: 68, content: 70, german: 64, politeness: 80, cefr: "B1", verdict: "ok", summary: "إجابة مفهومة ومؤدبة، لكن تحتاج مثال ملموس أكثر.", tips: ["ابدأ بجملة واضحة تجاوب على السؤال", "اذكر مثال حقيقي من عملك", "اختم بجملة عن الشركة"], corrections: [{ original: "Ich habe arbeiten im Verkauf", corrected: "Ich habe im Verkauf gearbeitet", explanation: "Perfekt: haben + Partizip في النهاية" }], better: "Ich habe zwei Jahre im Verkauf gearbeitet und spreche gern mit Kunden." }), provider: "mock" };
   // the local stand-in quotes the learner's first words for every numbered point, as the real marker does
   const ask = String((turns[0] || {}).content || ""), T0 = (ask.split(/\n(?:Transcript|Learner text):\n/)[1] || "").trim(), points = [...(/\nPoints:\n((?:\d+\. .*\n?)+)/.exec(ask) || ["", ""])[1].matchAll(/^\d+\. /gm)].map(() => T0.split(/\s+/).slice(0, 8).join(" "));
-  if (system.includes("strict German proofreader")) return { text: JSON.stringify({ k: [], p: [...((/\nClaims:\n([\s\S]*)$/.exec(ask) || ["", ""])[1]).matchAll(/^\d+\. point: /gm)].map(() => true) }), provider: "mock" };
+  if (system.includes("strict German proofreader")) return { text: JSON.stringify({ about: true, k: [...((/\nCorrections:\n([\s\S]*?)\n\nClaims:/.exec(ask) || ["", ""])[1]).matchAll(/^\d+\. original: /gm)].map(() => ({ ok: true, why: "" })), p: [...((/\nClaims:\n([\s\S]*)$/.exec(ask) || ["", ""])[1]).matchAll(/^\d+\. point: /gm)].map(() => ({ says: "mock", ok: true })) }), provider: "mock" };
   if (system.includes("oral exam)")) return { text: JSON.stringify({ points, coherence: 60, cefr: "A2", fluency: 62, grammar: 58, vocabulary: 60, task: 70, summary: "إجابة واضحة ومفهومة، لكن تحتاج جمل أطول.", tips: ["استخدم weil و dass", "اربط الجمل", "تكلّم أبطأ قليلًا"], corrections: [{ original: "ich komme aus Kairo", corrected: "Ich komme aus Kairo", explanation: "الأسماء والجمل تبدأ بحرف كبير" }] }), provider: "mock" };
   return { text: JSON.stringify({ points, cefr: "B1", score: 74, task_fulfilment: 80, grammar: 68, vocabulary: 75, coherence: 72, summary: "نص جيد ومترابط، فيه أخطاء بسيطة في ترتيب الكلمات.", strengths: ["استخدام أدوات ربط", "رأي واضح"], improve: ["ترتيب الفعل بعد weil", "حروف الجر"], corrections: [{ original: "weil ich habe keine Zeit", corrected: "weil ich keine Zeit habe", explanation: "بعد weil الفعل يذهب إلى آخر الجملة" }, { original: "Viele Grüße", corrected: "Mit freundlichen Grüßen", explanation: "خاتمة أكثر رسمية" }, { original: "Was sind die Hausaufgaben?", corrected: "Könnten Sie mir bitte die Hausaufgaben mitteilen?", explanation: "سؤال مهذب" }] }), provider: "mock" };
 }
@@ -839,7 +850,9 @@ function spanOf(quote, text) {
 function markValid(o, n, text, speech) {
   if (!o || typeof o !== "object" || Array.isArray(o)) return "no answer"; if (o.german === false) return "";
   if (!Array.isArray(o.corrections)) return "corrections"; const num = (/** @type {any} */ v) => typeof v === "number" ? Number.isFinite(v) : typeof v === "string" && v.trim() !== "" && Number.isFinite(+v);
-  if (![o.vocabulary, o.coherence, ...(speech ? [o.fluency] : [])].every(num)) return "numbers";
+  const N = [o.vocabulary, o.coherence, ...(speech ? [o.fluency] : [])]; if (!N.every((v) => num(v) && +v >= 0 && +v <= 100)) return "numbers";
+  // a number that cannot belong to this text: the marker itself names the points as done and finds no mistake, but gives 12 of 100. It is asked again, never rounded up
+  const fine = !o.corrections.length && (!n || (Array.isArray(o.points) && o.points.every(Boolean))); if (N.some((v) => +v < (fine ? 40 : 15))) return "contradiction";
   if (!n) return ""; if (!Array.isArray(o.points) || o.points.length !== n) return "points";
   return o.points.every((/** @type {any} */ p) => p === false || p === "" || p === null || (typeof p === "string" && quoted(p, text))) ? "" : "evidence";
 }
@@ -856,7 +869,7 @@ async function markText(env, cfg, L, task, level, text, ref, speech = false) {
   const q = `Target level: ${level}\nTask: ${str(R.task || own, 900)}${points.length ? "\nPoints:\n" + points.map((x, i) => `${i + 1}. ${x}`).join("\n") : ""}${(R.say || []).length ? "\nTaught phrases: " + R.say.join(" | ") : ""}${R.model ? "\nSample answer:\n" + str(R.model, 2500) : ""}${R.src ? "\nThe text the learner read or heard (its sentences are right German; content is judged against it):\n" + str(R.src, 3500) : ""}\n\n${speech ? "Transcript" : "Learner text"}:\n${text}`;
   // no usable answer twice = no mark: the caller leaves the work to the trainer, a number is never made up
   let r = await llm(env, cfg, MARK_SYS(lg, speech), [{ role: "user", content: q }], true), o = parseJson(r.text), bad = markValid(o, points.length, text, speech);
-  if (bad) { const say = { evidence: "At least one entry of «points» is not in the learner's text. Copy the learner's own words exactly, or give \"\" when the text does not deal with the point.", points: `«points» must have exactly ${points.length} entries, in order.` }[bad] || "The answer was not complete. Return the whole JSON object.";
+  if (bad) { const say = { evidence: "At least one entry of «points» is not in the learner's text. Copy the learner's own words exactly, or give \"\" when the text does not deal with the point.", points: `«points» must have exactly ${points.length} entries, in order.`, contradiction: `The numbers do not fit your own findings. They are relative to level ${level}: 0-100, 85-100 for a learner of this level who does the task well. If the text is weaker than that, name the mistakes in «corrections».`, numbers: "vocabulary, coherence" + (speech ? " and fluency" : "") + " must be numbers from 0 to 100." }[bad] || "The answer was not complete. Return the whole JSON object.";
     r = await llm(env, cfg, MARK_SYS(lg, speech), [{ role: "user", content: `${q}\n\n(${say})` }], true); o = parseJson(r.text); bad = markValid(o, points.length, text, speech); }
   if (bad) throw new Error("mark: " + bad);
   let C = cleanMarks(o.corrections, text, R, speech); const german = o.german !== false;
@@ -865,14 +878,18 @@ async function markText(env, cfg, L, task, level, text, ref, speech = false) {
   const E = points.map((_, i) => { const x = german && typeof o.points[i] === "string" ? spanOf(o.points[i], text) : null; return x ? text.slice(x[0], x[1]).replace(/\s+/g, " ").trim() : ""; }), claims = E.map((x, i) => (x ? i : -1)).filter((i) => i >= 0), okP = new Set();
   if (C.length || claims.length) {
     const ask = `Level: ${level}\nTask: ${str(R.task || own, 900)}\n${speech ? "Transcript" : "Learner text"}:\n${text}\n\nCorrections:\n${C.map((x, i) => `${i + 1}. original: «${x.original}» -> corrected: «${x.corrected}»`).join("\n") || "(none)"}\n\nClaims:\n${claims.map((i, k) => `${k + 1}. point: «${points[i]}» | learner's words: «${E[i]}»`).join("\n") || "(none)"}`;
-    const yes = (/** @type {any} */ x) => (typeof x === "boolean" ? x : x && typeof x.ok === "boolean" ? x.ok && !(typeof x.says === "string" && !x.says.trim()) : null); let seen = false;
-    for (let t = 0; t < 2 && !seen; t++) try {
-      const c = parseJson((await llm(env, cfg, CHECK_SYS(lg), [{ role: "user", content: ask + (t ? `\n\n(«p» must have exactly ${claims.length} entries, each with "says" and "ok": true or false.)` : "") }], true)).text) || {}, k = c.k, p = claims.length ? c.p : [];
-      if (!Array.isArray(p) || p.length !== claims.length || p.some((x) => yes(x) === null)) continue;
-      if (Array.isArray(k) && k.length === C.length) C = C.map((x, i) => (k[i] && k[i].why ? { ...x, explanation: str(k[i].why, 300) } : x)).filter((_, i) => k[i] !== false && !(k[i] && k[i].ok === false));
-      p.forEach((x, i) => { if (c.about !== false && yes(x)) okP.add(claims[i]); }); seen = true;
+    // a «yes» needs its evidence: what the words say. A bare true, a missing «says» or a missing «about» is no answer; a «no» stands on its own.
+    // Both halves count on their own, so the second try only has to bring what is missing (D03, D04)
+    const yes = (/** @type {any} */ x) => (x === false || (x && x.ok === false) ? false : x && typeof x === "object" && x.ok === true && typeof x.says === "string" ? !!x.says.trim() : null);
+    const seenK = (/** @type {any} */ x) => (x === false || (x && x.ok === false) ? false : x === true || (x && x.ok === true) ? true : null);
+    let gotP = !claims.length, gotK = !C.length;
+    for (let t = 0; t < 3 && !(gotP && gotK); t++) try {
+      const c = parseJson((await llm(env, cfg, CHECK_SYS(lg), [{ role: "user", content: ask + (t ? `\n\n(Return the whole JSON object. «about» must be true or false. «k» must have exactly ${C.length} entries, each with "ok": true or false. «p» must have exactly ${claims.length} entries, each with "says" and "ok": true or false.)` : "") }], true)).text) || {}, k = c.k, p = c.p;
+      if (!gotP && typeof c.about === "boolean" && Array.isArray(p) && p.length === claims.length && !p.some((x) => yes(x) === null)) { p.forEach((x, i) => { if (c.about && yes(x)) okP.add(claims[i]); }); gotP = true; }
+      if (!gotK && Array.isArray(k) && k.length === C.length && !k.some((x) => seenK(x) === null)) { const K = k; C = C.map((x, i) => (K[i].why ? { ...x, explanation: str(K[i].why, 300) } : x)).filter((_, i) => seenK(K[i])); gotK = true; }
     } catch {}
-    if (!seen && claims.length) throw new Error("mark: relevance");
+    if (!gotP) throw new Error("mark: relevance");
+    if (!gotK) throw new Error("mark: corrections");   // a correction nobody confirmed is neither shown nor counted: the trainer reads the text
   }
   const missing = speech || !german ? [] : commaFaults(text);   // the commas are counted here, not left to the marker
   for (const f of missing) { const i = C.findIndex((x) => x.original.includes(f.original)); if (i < 0) { if (C.length < 8) C.push({ original: f.original, corrected: f.corrected, explanation: COMMA_WHY[lg](f.why) }); } else if (!C[i].corrected.includes(f.corrected)) C[i] = { ...C[i], corrected: C[i].corrected.replace(f.original, f.corrected) }; }
@@ -883,7 +900,7 @@ async function markText(env, cfg, L, task, level, text, ref, speech = false) {
   // nothing of the task is in the text: as in the official exams good German alone does not pass
   const off = P.length > 0 && !P.some((x) => x.ok), cap = (/** @type {number} */ x) => (off ? Math.min(30, x) : x);
   const tf = !german ? 0 : Math.max(0, (P.length ? done : good ? 95 : 85) - (min && words < min * 0.7 ? 20 : min && words < min * 0.9 ? 5 : 0));
-  const out = { v: 2, cefr: /^[ABC][12]$/.test(o.cefr) ? o.cefr : level, points: P, corrections: C, summary: markSays(lg, { german, err: C.length, points: P, words, min }), ...(C.length && !speech ? { improved_text: fixText(text, C) } : {}), provider: r.provider };
+  const out = { v: 2, cefr: /^[ABC][12]$/.test(o.cefr) ? o.cefr : level, points: P, corrections: C, summary: markSays(lg, { german, err: C.length, points: P, words, min }), ...(C.length && !speech ? { improved_text: fixText(text, C) } : {}), provider: r.provider, raw: { vocabulary: +o.vocabulary, coherence: +o.coherence, ...(speech ? { fluency: +o.fluency } : {}) } };   // raw: what the marker gave, kept next to what is reported
   const mock = env.AI_MOCK ? o : {};   // local tests set the numbers themselves
   if (speech) return { ...out, fluency: num(mock.fluency, !german ? 0 : cap(Math.max(good && words > 12 ? 85 : 50, num(o.fluency)))), grammar: num(mock.grammar, cap(grammar)), vocabulary: num(mock.vocabulary, cap(voc)), task: num(mock.task, tf) };
   return { ...out, score: num(mock.score, cap(Math.round(tf * 0.4 + grammar * 0.4 + voc * 0.1 + coh * 0.1))), task_fulfilment: num(mock.task_fulfilment, tf), grammar: num(mock.grammar, grammar), vocabulary: num(mock.vocabulary, voc), coherence: num(mock.coherence, coh) };
@@ -1539,7 +1556,7 @@ const EXAM = {
   },
   B1: {
     g: [["Das Buch, ___ ich gerade lese, ist sehr spannend.", ["das", "den", "dem"], 0], ["Ich würde gern mitkommen, aber ich muss heute arbeiten und ___ leider keine Zeit.", ["hätte", "habe", "hatte"], 1], ["Nachdem er gegessen ___, ging er spazieren.", ["hat", "war", "hatte"], 2], ["Das Haus muss dringend ___ werden.", ["renoviert", "renovieren", "renovierte"], 0],
-      ["Statt zu arbeiten, ___ er den ganzen Tag.", ["schlief", "schlafen", "geschlafen"], 0], ["Während ___ Urlaubs habe ich viel gelesen.", ["dem", "des", "den"], 1], ["Sie spricht so leise, ___ man sie kaum versteht.", ["damit", "weil", "dass"], 2], ["Ich gewöhne mich langsam ___ das Wetter hier.", ["an", "auf", "mit"], 0]],
+      ["Statt zu arbeiten, ___ er den ganzen Tag.", ["schlief", "schlafen", "geschlafen"], 0], ["(formell, geschrieben) Während ___ Urlaubs habe ich viel gelesen.", ["dem", "des", "den"], 1], ["Sie spricht so leise, ___ man sie kaum versteht.", ["damit", "weil", "dass"], 2], ["Ich gewöhne mich langsam ___ das Wetter hier.", ["an", "auf", "mit"], 0]],
     r: { text: "Immer mehr Menschen in Deutschland engagieren sich ehrenamtlich – sie arbeiten also ohne Bezahlung für andere. Besonders beliebt sind Sportvereine, die Hilfe für ältere Menschen und Projekte für Geflüchtete. Viele Ehrenamtliche sagen, dass sie dadurch neue Freunde finden und sich weniger allein fühlen. Für Zugewanderte ist ein Ehrenamt außerdem eine gute Möglichkeit, die Sprache im Alltag zu üben. Kritisch wird es allerdings, wenn Ehrenamtliche Aufgaben übernehmen, für die eigentlich bezahlte Fachkräfte nötig wären.",
       items: [["Ehrenamtliche bekommen für ihre Arbeit Geld.", ["richtig", "falsch"], 1], ["Was sagen viele Ehrenamtliche?", ["Sie finden neue Freunde.", "Sie verdienen besser.", "Sie haben weniger Freizeit."], 0], ["Warum ist ein Ehrenamt für Zugewanderte gut?", ["Sie bekommen schneller ein Visum.", "Sie können im Alltag Deutsch üben.", "Sie müssen keinen Kurs besuchen."], 1], ["Was wird kritisiert?", ["Dass es zu wenige Vereine gibt.", "Dass Ehrenamtliche manchmal bezahlte Fachkräfte ersetzen.", "Dass ältere Menschen keine Hilfe wollen."], 1]] },
     h: [{ lines: [["A", "Liebe Fahrgäste, wegen Bauarbeiten fährt die S-Bahn zwischen Hauptbahnhof und Flughafen am Wochenende nicht. Bitte nutzen Sie die Ersatzbusse vor dem Bahnhof. Die Fahrt dauert etwa zwanzig Minuten länger."]], items: [["Warum fährt die S-Bahn nicht?", ["Wegen eines Streiks", "Wegen Bauarbeiten", "Wegen des Wetters"], 1], ["Was sollen die Fahrgäste tun?", ["Ein Taxi nehmen", "Die Ersatzbusse nutzen", "Am Montag fahren"], 1]] },
@@ -1958,8 +1975,9 @@ function dayCalc(v, D, X, n0 = 0) {
   const past = (/** @type {any} */ d, /** @type {number} */ j) => course && d.n < far && d.tasks.every((/** @type {any} */ t, /** @type {number} */ i) => !les(t) || ok[j][i]);
   const lastD = course ? 0 : done.lastIndexOf(true) + 1, at = D.d.find((/** @type {any} */ d, /** @type {number} */ i) => !done[i] && (d.n > lastD || d.tasks.some(les)) && !past(d, i)), pos = at ? at.n : 0, n = Math.min(N, Math.max(0, n0)) || pos || N, ahead = Math.max(pos || N, far), own = D.d.find((/** @type {any} */ d) => d.n > ahead && d.tasks.some(own1)), reach = Math.max(!course ? Math.min(N, ahead + 1) : own ? own.n : N, Math.min(N, int(X.open[v]))), thru = course && D.d.every((/** @type {any} */ d, /** @type {number} */ j) => !d.tasks.some(own1) || d.n < far || d.tasks.some((/** @type {any} */ t, /** @type {number} */ i) => own1(t) && ok[j][i])) && D.d.every((/** @type {any} */ d, /** @type {number} */ j) => d.tasks.every((/** @type {any} */ t, /** @type {number} */ i) => t.k !== "exam" || t.o || ok[j][i])), d = D.d[n - 1], sofar = [0, 0];
   const school = (/** @type {any} */ t, /** @type {any} */ x) => { if (!t.p) return book(t) && !!up && x.w <= up; const k = t.p.join("/"); return !!X.up[t.p[0]] && wk.has(k) && wk.get(k) <= X.up[t.p[0]] && !X.cp.has(k) && !X.hw.has(k) && (X.learn[t.p[1]] || {})[t.p[2]] == null; };   // weeks the school counted as complete are not the student's own work
-  // steps so far: only what the platform can see (a card game nobody ticked is not «missing»)
-  D.d.forEach((/** @type {any} */ x, /** @type {number} */ j) => { if (pos && x.n > ahead) return; x.tasks.forEach((/** @type {any} */ t, /** @type {number} */ i) => { if (t.o || school(t, x) || (!ok[j][i] && !(les(t) || book(t)))) return; sofar[1]++; if (ok[j][i]) sofar[0]++; }); });
+  // steps so far: of the day the student is at every required step, as on the own screen (0 of 4 there and here); of the days before only what the platform can see
+  // (a card game nobody ticked is not «missing»)
+  D.d.forEach((/** @type {any} */ x, /** @type {number} */ j) => { if (pos && x.n > ahead) return; x.tasks.forEach((/** @type {any} */ t, /** @type {number} */ i) => { if (t.o || school(t, x) || (!ok[j][i] && !(les(t) || book(t)) && x.n !== pos)) return; sofar[1]++; if (ok[j][i]) sofar[0]++; }); });
   const part = (/** @type {any} */ t) => { const m = bandCh(t), B = t.kb ? X.book[t.kb[0]] : m ? X.book[m[1]] : null; if (t.kb) { const c = B ? new Set(Object.keys(B.kd).flatMap((k) => { const y = B.kd[k] && /:(\d+):page$/.exec(k); return y && +y[1] >= t.kb[1] && +y[1] <= t.kb[2] ? [y[1]] : []; })).size : 0; return { pg: [c, t.kb[2] - t.kb[1] + 1], ...(t.kb[3] ? { q: B && B.kq && B.kq[`${t.kb[1]}-${t.kb[2]}`] != null ? +B.kq[`${t.kb[1]}-${t.kb[2]}`] : null } : {}), ...(B && B.at ? { at: B.at } : {}) }; }
     if (!B) return null; const E = Object.entries(B.ex || {}).filter(([k, e]) => m && k.startsWith(m[2] + ":") && e && e.max).map(([, e]) => e), mx = E.reduce((a, e) => a + e.max, 0); const cs = m ? chapState(X, m[1], m[2]) : null; return E.length ? { n: cs && cs.of ? cs.n : E.length, ...(cs && cs.of ? { of: cs.of, miss: cs.miss.slice(0, 12) } : {}), pc: Math.round(E.reduce((a, e) => a + (e.got || 0), 0) / mx * 100) } : null; };   // what is begun, not finished
   // everything that was left out on the way, with its day: nothing is hidden, nothing is locked
@@ -3133,6 +3151,17 @@ const courseItem = (S, k, id) => { for (const wk of S.weeks) { const it = wk.ite
 const cHash = (s) => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };
 /** @param {any[]} a @param {string} seed */
 const cShuffle = (a, seed) => { const r = a.slice(); let s = cHash(seed) || 1; for (let i = r.length - 1; i > 0; i--) { s = (Math.imul(s, 1103515245) + 12345) >>> 0; const j = s % (i + 1); [r[i], r[j]] = [r[j], r[i]]; } return r; };
+/** the order of the options of a list of questions: the right answers are spread evenly over the places (the banks keep them at one place). The same rule as
+ * optMix in assets/site.js, here with a secret seed @param {{ o?: any[], a?: any }[]} qs @param {string} seed @returns {number[][]} */
+function optOrder(qs, seed) {
+  const bag = /** @type {Record<number, number[]>} */ ({}); let h = cHash(seed);
+  const rnd = () => { h = (h + 0x6D2B79F5) | 0; let t = Math.imul(h ^ (h >>> 15), 1 | h); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  const mix = (/** @type {number[]} */ a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  return qs.map((q) => { const n = (q.o || []).length, r = Array.from({ length: n }, (_, i) => i); if (n < 3) return r;   // Richtig / Falsch stay as they are
+    mix(r); if (!(q.a >= 0 && q.a < n)) return r;
+    if (!bag[n] || !bag[n].length) bag[n] = mix(Array.from({ length: n }, (_, i) => i));
+    const to = /** @type {number} */ (bag[n].pop()), at = r.indexOf(q.a); r[at] = r[to]; r[to] = q.a; return r; });
+}
 // the questions of a graded lesson in one shape: { t: mc|rf|order, q, o, a, x }
 const courseQuizItems = (/** @type {any[]} */ q) => (q || []).map((x) => Array.isArray(x) ? { t: "mc", q: x[0], o: x[1], a: x[2], x: x[3] } : x);
 /** @param {Record<string, any>} F @param {string} lv @param {string} k @param {string} id @param {string} L */
@@ -3176,8 +3205,8 @@ async function courseFilter(file, J, S, seed) {
     for (const k of KEEP) if (k in x) o[k] = k === "t" && typeof x.t === "string" ? x.t.slice(0, 160) : x[k];
     for (const k of Object.keys(x)) if (Array.isArray(x[k]) && !(k in o)) cnt[k] = x[k].length;
     return { ...o, cnt, ...extra }; };
-  const bareQ = (/** @type {any[]} */ q, /** @type {string} */ key) => (q || []).map((x, i) => { const n = Array.isArray(x) ? { t: "mc", q: x[0], o: x[1] } : x, b = cBare(n, seed + "|" + key + "|" + i);
-    return Array.isArray(x) ? [b.q, b.o] : b; });
+  const bareQ = (/** @type {any[]} */ q, /** @type {string} */ key) => { const N = courseQuizItems(q), M = optOrder(N.map((x) => (x.t === "rf" || x.t === "order" ? {} : x)), seed + "|" + key);
+    return N.map((n, i) => { const b = cBare(n, seed + "|" + key + "|" + i); if (M[i].length) b.o = M[i].map((k) => n.o[k]); return Array.isArray(q[i]) ? [b.q, b.o] : b; }); };
   const out = { ...J };
   const list = (/** @type {string} */ key, /** @type {(x: any) => any} */ f) => { if (Array.isArray(J[key])) out[key] = J[key].map((x) => (x && x.lv === lv ? f(x) : x)); };
   if (file === "grammar") list("topics", (g) => { const it = st("gram", g.id); return !it ? g : locked(it) ? stub(g) : passed(it) ? g : { ...g, q: bareQ(g.q, "gram|" + g.id), kx: 1 }; });
@@ -3834,13 +3863,18 @@ async function cronTick(env) {
 /** @param {Env} env @param {number} uid @param {string} level */
 async function examStatus(env, uid, level) {
   await courseTables(env); const as = (await assignmentsFor(env, level)).filter((/** @type {any} */ a) => a.required);
-  const done = (await env.DB.prepare(`SELECT DISTINCT assignment_id FROM submissions WHERE user_id = ?1 AND status <> 'redo' AND created > ${SINCE("?1", "?2")}`).bind(uid, level).all()).results.map((x) => x.assignment_id);
+  // the same rule as the course page (courseState): normally a hand-in counts; with COURSE_FINAL_GRADES the last hand-in must be reviewed and good enough
+  const strict = env.COURSE_FINAL_GRADES === "1", lastS = new Map((await env.DB.prepare(`SELECT id, assignment_id, status, grade, ai FROM submissions WHERE user_id = ?1 AND created > ${SINCE("?1", "?2")} ORDER BY id`).bind(uid, level).all()).results.map((/** @type {any} */ x) => [x.assignment_id, x]));
+  const done = [...lastS.values()].filter((x) => (strict ? hwMark(x, true).st === "pass" : x.status !== "redo")).map((x) => x.assignment_id);
   const open = as.filter((a) => !done.includes(a.id)).length;
   const last = /** @type {any} */ (await env.DB.prepare(`SELECT * FROM exams WHERE user_id = ?1 AND level = ?2 AND created > ${SINCE("?1", "?2")} ORDER BY id DESC LIMIT 1`).bind(uid, level).first());
   const pending = !!(last && last.passed === 2), passed = !!(last && last.passed === 1);
   const wait = last && last.passed === 0 ? Math.max(0, Date.parse(last.created) + 3 * 864e5 - Date.now()) : 0;
   return { open, total: as.length, eligible: open === 0 && !wait && !pending && !passed, passed, pending, wait_ms: wait, last_score: last && !pending ? last.score : null, ...(passed ? { weak: weakOf(last.detail) } : {}) };
 }
+/** the chosen option of a question: a whole number of one of its options, or -1. Nothing, null, "" and " " are no answer (as numbers they would all be 0, the first option)
+ * @param {any} v @param {number} n */
+const pickOf = (v, n) => { const x = typeof v === "number" ? v : typeof v === "string" && /^\d+$/.test(v) ? +v : -1; return Number.isInteger(x) && x >= 0 && x < n ? x : -1; };
 const weakOf = (/** @type {any} */ raw) => { try { return examWeak(JSON.parse(raw).detail); } catch { return []; } };
 /** the skills below 60: the official exams of Goethe (from B1) ask for 60 in every module, our course exam asks for 60 on average and 40 in each part.
  * A course exam that is passed therefore says nothing about readiness for the official one while a skill stands here. @param {any} detail */
@@ -3875,9 +3909,12 @@ async function passExam(env, u, enr, lv, score, detail) {
   return cert;
 }
 /** @param {string} level @param {number} [form] */
-function examPublic(level, form = 0) {
-  const E = examForm(level, form);
-  return { level, grammar: E.g.map(([q, o]) => ({ q, o })), reading: { text: E.r.text, items: E.r.items.map(([q, o]) => ({ q, o })) }, listening: E.h.map((c) => ({ lines: c.lines, items: c.items.map(([q, o]) => ({ q, o })) })), writing: E.w, speaking: E.s };
+/** the questions without the key; «s» is the order in which the options are shown (their numbers stay those of the bank, so a saved answer keeps its meaning)
+ * @param {string} level @param {number} form @param {any} [seed] the attempt: the same order after a reload, another one in the next attempt */
+function examPublic(level, form = 0, seed = "") {
+  const E = examForm(level, form), all = [...E.g, ...E.r.items, ...E.h.flatMap((/** @type {any} */ c) => c.items)], M = optOrder(all.map(([, o, a]) => ({ o, a })), `exam|${level}|${form}|${seed}`);
+  let n = 0; const it = (/** @type {any[]} */ [q, o]) => ({ q, o, s: M[n++] });
+  return { level, grammar: E.g.map(it), reading: { text: E.r.text, items: E.r.items.map(it) }, listening: E.h.map((/** @type {any} */ c) => ({ lines: c.lines, items: c.items.map(it) })), writing: E.w, speaking: E.s };
 }
 // 10 random characters (about 49 bits): certificate links cannot be guessed
 function certId(level) { const b = crypto.getRandomValues(new Uint8Array(10)); let s = ""; for (const x of b) s += LIC_ALPHA[x % LIC_ALPHA.length]; return `DD-${level}-${s.slice(0, 5)}-${s.slice(5)}`; }
@@ -4653,7 +4690,7 @@ async function studentApi(req, env, p, ctx) {
       await attemptTable(DB);
       const att0 = await openAttempt(DB, u.id, lv);
       // the questions are handed out only with a running attempt: the clock starts on the server (EX-05)
-      if (Mth === "GET") return json({ ok: true, status: stt0, exam: stt0.eligible && att0 ? examPublic(lv, await formOf(DB, att0)) : null, attempt: attemptPub(att0), startable: stt0.eligible && !att0 });
+      if (Mth === "GET") return json({ ok: true, status: stt0, exam: stt0.eligible && att0 ? examPublic(lv, await formOf(DB, att0), att0.id) : null, attempt: attemptPub(att0), startable: stt0.eligible && !att0 });
       const b0 = await body(req, 40000);
       if (b0.action === "start") {
         if (!stt0.eligible) return json({ ok: false, error: "not eligible", status: stt0 }, 403);
@@ -4664,7 +4701,7 @@ async function studentApi(req, env, p, ctx) {
           await DB.prepare("INSERT INTO exam_attempts (user_id, level, started, deadline) SELECT ?1,?2,?3,?4 WHERE NOT EXISTS (SELECT 1 FROM exam_attempts WHERE user_id = ?1 AND level = ?2 AND (submitted IS NULL OR (exam_id IS NULL AND submitted > ?5))) ON CONFLICT DO NOTHING").bind(u.id, lv, new Date(st).toISOString(), new Date(st + EXAM_MIN * 60e3).toISOString(), new Date(st - 3 * 60e3).toISOString()).run();
           a = await openAttempt(DB, u.id, lv);
           if (!a) return json({ ok: false, error: tri("امتحانك وصلنا ويجري تصحيحه الآن. انتظر دقيقة ثم حدّث الصفحة.", "Your exam has arrived and is being marked. Wait a minute, then reload the page.", "Deine Prüfung ist angekommen und wird gerade korrigiert. Warte eine Minute und lade die Seite neu.")[lang(new URL(req.url).searchParams.get("lang") || u.lang)] }, 409); }
-        return json({ ok: true, exam: examPublic(lv, await formOf(DB, a)), attempt: attemptPub(a) });
+        return json({ ok: true, exam: examPublic(lv, await formOf(DB, a), a.id), attempt: attemptPub(a) });
       }
       req = new Request(req.url, { method: "POST", headers: req.headers, body: JSON.stringify(b0) });
       if (!stt0.eligible) return json({ ok: false, error: "not eligible", status: stt0 }, 403);
@@ -4681,9 +4718,9 @@ async function studentApi(req, env, p, ctx) {
   async function gradeExam(att) {
     const lv = level, late = !!(att && Date.now() > Date.parse(att.deadline) + EXAM_GRACE_MS);
     const b = await body(req, 40000), form = att ? await formOf(DB, att) : int(new URL(req.url).searchParams.get("form")) % 2, E = examForm(lv, form), A = b.answers || {};
-    const mcItems = [...E.g.map((x, i) => ["g" + i, x[2]]), ...E.r.items.map((x, i) => ["r" + i, x[2]]), ...E.h.flatMap((c, ci) => c.items.map((x, i) => [`h${ci}_${i}`, x[2]]))];
+    const mcItems = [...E.g.map((x, i) => ["g" + i, x[2], x[1].length]), ...E.r.items.map((x, i) => ["r" + i, x[2], x[1].length]), ...E.h.flatMap((c, ci) => c.items.map((x, i) => [`h${ci}_${i}`, x[2], x[1].length]))];
     const parts = { Grammatik: [0, 0], Lesen: [0, 0], Hören: [0, 0] };
-    for (const [k, a] of mcItems) { const part = k[0] === "g" ? "Grammatik" : k[0] === "r" ? "Lesen" : "Hören"; parts[part][1]++; if (+A[k] === a) parts[part][0]++; }
+    for (const [k, a, n] of mcItems) { const part = k[0] === "g" ? "Grammatik" : k[0] === "r" ? "Lesen" : "Hören"; parts[part][1]++; if (pickOf(A[k], n) === a) parts[part][0]++; }
     const pct = (x) => Math.round((x[0] / x[1]) * 100);
     const detail = { Grammatik: pct(parts.Grammatik), Lesen: pct(parts.Lesen), Hören: pct(parts.Hören) };
     const s = await getSettings(env), cfg = s.ai; let ai = {};

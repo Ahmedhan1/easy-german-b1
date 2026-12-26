@@ -220,7 +220,7 @@ void main(){vec2 u=v+vec2(sin(t*13.)*.0006,cos(t*11.)*.0006)*shake;
     const tabs = [0, ...lvls.filter((l) => l.st.length).map((l) => l.n)].map((n) => `<button class="${n === lv ? "on" : ""}" data-lv="${n}" aria-pressed="${n === lv}">${n ? T.level + " " + n : T.all}</button>`).join("");
     const board = j.board.length ? `<ol class="lboard">${j.board.map((r) => `<li class="${r.me ? "me" : ""}"><span class="rk">${r.rank <= 3 ? ["🥇", "🥈", "🥉"][r.rank - 1] : r.rank}</span><b>${esc(r.name)}${r.me ? ` <small>(${T.you})</small>` : ""}</b><span>${r.pts}</span></li>`).join("")}</ol>${j.me && j.me.rank > 20 ? `<p class="lme">${T.you}: #${j.me.rank} · ${j.me.pts}</p>` : ""}` : `<p class="lmuted">${T.noBoard}</p>`;
     M.innerHTML = `<div class="lhome">
-      <div class="lhero"><div class="lhbg" style="background-image:url('/arcade/media/lieordie/${(j.stages[0] || {}).id || "s0101"}/sc01d.webp')"></div><div class="lhtx"><button class="abtn ghost sm" id="lback">← ${T.back}</button><h1 class="lglitch" data-t="${esc(T.title)}">${esc(T.title)}</h1><p>${esc(T.sub)}</p>${j.staff || j.daily >= 50 ? "" : `<p class="lmeta">${T.left}: <b>${j.left} / ${j.daily}</b></p>`}${may ? "" : `<p class="lwarn">${T.subOnly}</p>`}</div></div>
+      <div class="lhero"><div class="lhbg" style="background-image:url('/arcade/media/lieordie/${(j.stages[0] || {}).id || "s0101"}/sc01d.webp')"></div><div class="lhtx"><button class="abtn ghost sm" id="lback">← ${T.back}</button><h1 class="lglitch" data-t="${esc(T.title)}">${esc(T.title)}</h1><p>${esc(T.sub)}</p>${j.staff || j.daily >= 50 ? "" : `<p class="lmeta">${T.left}: <b dir="ltr">${j.left} / ${j.daily}</b></p>`}${may ? "" : `<p class="lwarn">${T.subOnly}</p>`}</div></div>
       <div class="lgrid"><div class="lmap">${lvHtml}</div><aside class="lside"><h2>🏆 ${T.board} <small>${esc(j.week)}</small></h2><div class="ltabs" role="group">${tabs}</div>${board}</aside></div></div>`;
     $("#lback").onclick = () => onExit();
     $$("[data-lv]").forEach((b) => (b.onclick = () => { sessionStorage.setItem("lod_lv", b.dataset.lv); home(M); }));
@@ -267,7 +267,7 @@ void main(){vec2 u=v+vec2(sin(t*13.)*.0006,cos(t*11.)*.0006)*shake;
     const srv = run.srv || { steps: {} }; let score = Object.values(srv.steps || {}).reduce((a, x) => a + (x.pts || 0), 0), final = srv.final || null, alive = true;
     const gloss = new Map(); S.steps.filter((s) => s.type === "debrief").forEach((s) => s.words.forEach((w) => { const k = w.de.replace(/^(der|die|das|den|dem)\s+/i, "").toLowerCase(); gloss.set(k, w); }));
     const stepsEl = $("#lsteps", host); stepsEl.innerHTML = S.steps.map((s, i) => `<i class="${s.judged ? "j" : ""}" data-i="${i}"></i>`).join("");
-    const showScore = () => { $("#lsc", host).textContent = `${score} / ${S.total}`; };
+    const showScore = () => { $("#lsc", host).textContent = `\u2066${score} / ${S.total}\u2069`; };
     const markSteps = () => $$("i", stepsEl).forEach((e, i) => { e.classList.toggle("on", i === st.i); e.classList.toggle("past", i < st.i); });
     const notesN = () => { $("#lnn", host).textContent = st.notes.length || ""; };
     showScore(); notesN();

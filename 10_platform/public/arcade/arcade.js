@@ -295,7 +295,7 @@
         const D = C.debrief, mins = Math.max(1, Math.round((S.ms || 0) / 60000)), seen = Object.keys(S.seen).length;
         const words = G.map((g) => `<li><b lang="de">${esc(g.de)}</b> <small class="muted">${esc(g.gram || "")}</small> – ${esc(g[tl] || g.en)}</li>`).join("");
         const o = overlay(`<div class="deb"><h2 style="font-size:30px">🏁 ${T.debT}</h2><p class="muted" lang="de">${esc(C.title.de)} · ${esc(L(C.title))}</p>
-          <div class="sum"><div class="st"><span>${T.time}</span><b>${mins} ${T.min}</b></div><div class="st"><span>${T.tries}</span><b>${S.tries}</b></div><div class="st"><span>${T.hints}</span><b>${S.hints}</b></div><div class="st"><span>${T.clueN}</span><b>${seen} / ${CL.length}</b></div></div>
+          <div class="sum"><div class="st"><span>${T.time}</span><b>${mins} ${T.min}</b></div><div class="st"><span>${T.tries}</span><b>${S.tries}</b></div><div class="st"><span>${T.hints}</span><b>${S.hints}</b></div><div class="st"><span>${T.clueN}</span><b dir="ltr">${seen} / ${CL.length}</b></div></div>
           <h3>${T.phrases}</h3><ul>${D.phrases.map((p) => `<li lang="de"><b>${esc(p)}</b></li>`).join("")}</ul><h3>${T.words}</h3><ul>${words}</ul>
           <div class="note"><h2>${T.nextC}: <span lang="de">${esc(D.next.de)}</span></h2><p>${esc(L(D.next))} · ${T.soonC}</p></div>${(C.credits || []).length ? `<details class="cred"><summary>${T.credL}</summary><ul lang="de">${C.credits.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></details>` : ""}</div>`);
         window.arcadeRecall($(".deb", o), G);
