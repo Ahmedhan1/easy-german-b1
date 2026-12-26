@@ -1,4 +1,4 @@
-@unit c1-06 | C1 | bar-chart | Ergebnisse präsentieren und Fragen beantworten | عرض النتايج والرد على الأسئلة | Presenting results and handling questions
+@unit c1-06 | C1 | bar-chart | Ergebnisse präsentieren und Fragen beantworten | عرض النتائج والرد على الأسئلة | Presenting results and handling questions
 goal: Ich kann eine kurze Präsentation klar gliedern: Thema, Interesse wecken, Gliederung, Übergänge, Fazit, Dank, Fragen. | أستطيع أن أقسّم عرض قصير بوضوح: الموضوع، جذب الانتباه، التقسيم، الانتقالات، الخلاصة، الشكر، الأسئلة.
 goal: Ich kann Zahlen und Grafiken präzise beschreiben (steigen, sinken, sich halbieren, im Vergleich zu). | أستطيع أن أصف الأرقام والرسوم البيانية بدقة (يزيد، يقل، ينقسم إلى نصفين، مقارنةً بـ).
 goal: Ich kann Aussagen von Kunden und Kollegen neutral wiedergeben (Konjunktiv I: Kunden sagen, die Wartezeit sei zu lang). | أستطيع أن أنقل كلام العملاء والزملاء بحياد (Konjunktiv I: Kunden sagen, die Wartezeit sei zu lang).
@@ -15,7 +15,7 @@ vq: Wie kann man das Interesse wecken? | mit einer rhetorischen Frage („Wusste
 vq: Worauf muss man bei Nebensätzen nach „Wussten Sie, dass …“ achten? | Das Verb steht am Ende. ; Das Verb steht am Anfang. ; Es gibt kein Verb. | الفعل في الآخر.
 vq: Wie stellt man die Gliederung vor? | „Mein Vortrag besteht aus drei Teilen: zuerst …, danach …, anschließend …“ ; gar nicht ; nur am Ende | التقسيم.
 more: PBJ2W6PSR8U | Let's GO! Deutsch mit Laura und Theresa | Redemittel für Meetings und Besprechungen | يكون العرض غالبًا داخل اجتماع: راجع التعبيرات.
-listen: Deutschlandfunk – Nachrichten | https://www.deutschlandfunk.de/nachrichten-100.html | النشرة مليانة Konjunktiv I: „Der Minister sagte, er sei …“ – اكتب 5 أمثلة.
+listen: Deutschlandfunk – Nachrichten | https://www.deutschlandfunk.de/nachrichten-100.html | النشرة مليئة بـ Konjunktiv I: „Der Minister sagte, er sei …“ – اكتب 5 أمثلة.
 
 w: eine Präsentation halten | يقدّم عرض | to give a presentation | Morgen halte ich eine Präsentation.
 w: sich befassen mit | يتناول / يتعامل مع | to deal with | Meine Präsentation befasst sich mit der Kundenzufriedenheit.
@@ -26,7 +26,7 @@ w: übergehen zu | ينتقل لـ | to move on to | Ich gehe jetzt zum zweiten 
 w: die Umfrage, -n | الاستبيان | survey | Die Umfrage hatte 1.200 Teilnehmende.
 w: die Kundenzufriedenheit | رضا العملاء | customer satisfaction | Die Kundenzufriedenheit ist gestiegen.
 w: steigen (ist gestiegen) / sinken (ist gesunken) | يزيد / يقل | to rise / to fall | Die Wartezeit ist um 20 Prozent gesunken.
-w: sich halbieren / sich verdoppeln | يتقسم نصين / يتضاعف | to halve / to double | Die Beschwerden haben sich halbiert.
+w: sich halbieren / sich verdoppeln | ينقسم إلى نصفين / يتضاعف | to halve / to double | Die Beschwerden haben sich halbiert.
 w: im Vergleich zu + Dat. | مقارنةً بـ | compared to | Im Vergleich zum Vorjahr …
 w: der Anteil, -e | النسبة / الحصة | share | Der Anteil zufriedener Kunden liegt bei 81 Prozent.
 w: die Grafik, -en / das Diagramm, -e | الرسم البياني | chart | Wie Sie in der Grafik sehen, …
@@ -98,7 +98,7 @@ q: Wie hoch ist die Zufriedenheit jetzt? | 81 Prozent ; 9 Prozent ; 40 Prozent |
 q: Welche kritische Frage stellt Herr Vogel? | ob nur zufriedene Kunden geantwortet haben ; warum Nada spät ist ; wer die Grafik gemacht hat | التحيز في العينة.
 q: Wie reagiert Nada auf die Frage nach der genauen Zahl pro Stunde? | Sie gibt zu, dass sie sie nicht im Kopf hat, und reicht sie nach. ; Sie erfindet eine Zahl. ; Sie ignoriert die Frage. | الأمانة.
 q: Warum kosten die zwei zusätzlichen Agenten nichts extra? | Sie kommen aus der ruhigeren Freitagsschicht. ; Sie arbeiten umsonst. ; Der Kunde bezahlt sie. | إعادة توزيع.
-rf: Die Umfrage wird nur an zufriedene Kunden geschickt. | f | بعد كل ثالث مكالمة أوتوماتيك.
+rf: Die Umfrage wird nur an zufriedene Kunden geschickt. | f | بعد كل ثالث مكالمة تلقائيًا.
 rf: Montags gibt es etwa 30 Prozent mehr Anrufe als dienstags. | r | حوالي 30%.
 rf: Herr Vogel lehnt alle Vorschläge ab. | f | سيجربونها شهرين.
 
@@ -115,7 +115,7 @@ dict: 3, 4, 6, 10, 15
 role: A | Präsentierende/r | Halten Sie eine 5-Minuten-Präsentation zu einer Grafik, die der Trainer verteilt (z. B. Anrufgründe nach Kategorie). Benutzen Sie alle Phasen, mindestens zwei Konjunktiv-I-Sätze und reagieren Sie auf zwei kritische Fragen. | قدّم عرضًا مدته 5 دقائق عن رسم بياني يوزعه المدرّب (مثلًا أسباب المكالمات حسب الفئة). استخدم كل المراحل، وجملتي Konjunktiv I على الأقل، ورد على سؤالين صعبين.
 role: B | Standortleitung (Publikum) | Stellen Sie zwei kritische Fragen: eine zur Methode („Ist das repräsentativ?“) und eine, die der/die Präsentierende wahrscheinlich nicht beantworten kann. Achten Sie darauf, ob die Antwort ehrlich und verbindlich ist. | اسأل سؤالين صعبين: واحدًا عن المنهجية („هل هذا ممثل للواقع؟“)، وواحدًا غالبًا لا يعرف المقدّم إجابته. لاحظ إن كان الرد أمينًا ومحددًا.
 
-write: Schreiben Sie eine Management-Zusammenfassung (Executive Summary) der Präsentation: Ziel, drei Kernergebnisse mit Zahlen, zwei Kundenaussagen im Konjunktiv I, drei Maßnahmen, Kosten, nächster Schritt. | اكتب ملخص للإدارة (Executive Summary) للعرض: الهدف، 3 نتايج أساسية بالأرقام، كلامين لعملاء بالـ Konjunktiv I، 3 إجراءات، التكلفة، والخطوة الجاية. | 140 | 200
+write: Schreiben Sie eine Management-Zusammenfassung (Executive Summary) der Präsentation: Ziel, drei Kernergebnisse mit Zahlen, zwei Kundenaussagen im Konjunktiv I, drei Maßnahmen, Kosten, nächster Schritt. | اكتب ملخصًا للإدارة (Executive Summary) للعرض: الهدف، 3 نتائج أساسية بالأرقام، قولين لعملاء بالـ Konjunktiv I، 3 إجراءات، التكلفة، والخطوة القادمة. | 140 | 200
 model: Executive Summary – Kundenumfrage Q1 (Nada Hamdy, Senior Agentin)
 model: Ziel: Bewertung der Wirkung des neuen Gesprächsleitfadens und Ableitung von Maßnahmen.
 model: Kernergebnisse: Erstens ist die Kundenzufriedenheit im Vergleich zum Vorjahr um neun Prozentpunkte auf 81 Prozent gestiegen. Zweitens haben sich die Beschwerden über unfreundliche Agenten in drei Monaten halbiert. Drittens ist die durchschnittliche Wartezeit nur leicht gesunken; montags gibt es rund 30 Prozent mehr Anrufe als dienstags.

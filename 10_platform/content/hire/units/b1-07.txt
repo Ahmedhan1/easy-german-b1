@@ -22,14 +22,14 @@ w: der Pausenraum, -räume | غرفة الاستراحة | break room | Wir tref
 w: quatschen (hat gequatscht) | يدردش (عامية) | to chat | Ich habe kurz mit Annika gequatscht.
 w: anstehen (hat angestanden) | يكون عليه (مهام) | to be coming up | Was steht diese Woche bei dir an?
 w: sich einleben (hat sich eingelebt) | يتأقلم / يتعوّد | to settle in | Hast du dich schon gut eingelebt?
-w: sich treffen auf + Akk. | يتقابلوا على (قهوة) | to meet for | Treffen wir uns auf einen Kaffee?
+w: sich treffen auf + Akk. | يلتقون لشرب (القهوة) | to meet for | Treffen wir uns auf einen Kaffee?
 w: die Besprechung, -en | الاجتماع | meeting | Ich habe gleich eine Besprechung.
 w: die Zusammenarbeit | التعاون / العمل معًا | cooperation | Ich freue mich auf die Zusammenarbeit.
 w: gespannt sein auf + Akk. | متحمس / يترقّب | to be curious about | Ich bin gespannt auf das neue Projekt.
 w: die Schicht, -en | الوردية | shift | Ich habe heute die Spätschicht.
 w: die Teamleitung | قائد الفريق | team lead | Die Teamleitung heißt Frau Brandt.
 w: der Feierabend | نهاية يوم العمل | end of the workday | Schönen Feierabend!
-w: sich duzen | ينادوا بعض بـ du | to use “du” | Im Team duzen wir uns.
+w: sich duzen | يخاطبون بعضهم بـ du | to use “du” | Im Team duzen wir uns.
 w: sich vorstellen | يعرّف بنفسه | to introduce oneself | Darf ich mich kurz vorstellen?
 w: der erste Arbeitstag | أول يوم عمل | first day at work | Wie war dein erster Arbeitstag?
 w: anstrengend | متعب | exhausting | Die Spätschicht war anstrengend.
@@ -41,7 +41,7 @@ w: ehrlich gesagt | بصراحة | to be honest | Ehrlich gesagt bin ich noch et
 r: Beginnen | Hallo, ich bin neu hier. Ich heiße … – Darf ich mich zu dir setzen? | أهلًا، أنا جديد هنا. اسمي … هل تسمح لي بالجلوس معك؟
 r: Fragen | Na, wie läuft’s? Was steht bei dir heute noch an? | كيف الحال؟ ماذا عندك اليوم أيضًا؟
 r: Fragen | Wie war dein Wochenende? Hast du etwas Schönes gemacht? | كيف كانت عطلة نهاية الأسبوع؟ هل فعلت شيئًا جميلًا؟
-r: Erzählen | Ich war am Wochenende …, weil … | كنت في الويك إند …، لأن …
+r: Erzählen | Ich war am Wochenende …, weil … | كنت في عطلة نهاية الأسبوع …، لأن …
 r: Interesse | Echt? Das klingt toll! Erzähl mal! | حقًا؟ يبدو ذلك جميلًا! احكِ لي!
 r: Mitgefühl | Oh, das klingt anstrengend. Hoffentlich wird es besser. | أوه، شكلها متعبة. إن شاء الله تتحسن.
 r: Vorschlag | Wenn du möchtest, können wir in der Mittagspause zusammen essen. | إن شئت، يمكننا أن نأكل معًا في استراحة الغداء.
@@ -69,7 +69,7 @@ C: Hallo zusammen! Hana, schön, dass ich dich hier treffe. Wie war dein Vormitt
 A: Hallo, Frau Brandt! Gut, danke. Ich habe schon zwölf Anrufe allein geschafft. | أهلًا يا سيدة برانت! بخير، شكرًا. أنهيت 12 مكالمة بمفردي.
 C: Super! Ich finde, dass du das sehr gut machst. Nach der Pause hören wir zusammen zwei Gespräche an, okay? | ممتاز! أرى أنكِ تعملين جيدًا جدًا. بعد الاستراحة نسمع مكالمتين معًا، تمام؟
 A: Sehr gern. Oh, meine Pause ist gleich vorbei. Bis später, Lukas! | بكل سرور. أوه، الاستراحة تقترب من نهايتها. أراك لاحقًا يا لوكاس!
-B: Bis später! Und viel Erfolg bei den nächsten Anrufen! | سلام! وبالتوفيق في المكالمات الجاية!
+B: Bis später! Und viel Erfolg bei den nächsten Anrufen! | سلام! وبالتوفيق في المكالمات القادمة!
 
 g: Nebensätze mit weil, dass, wenn, ob | الجمل الفرعية بـ weil, dass, wenn, ob | Subordinate clauses
 gr: في الجملة الفرعية يذهب الفعل المصرّف إلى آخر الجملة: Ich bin nervös, weil die Kunden schnell sprechen. | In a subordinate clause the conjugated verb goes to the end.
@@ -114,7 +114,7 @@ tr: استراحتي تقترب من نهايتها. أراك لاحقًا! | Me
 shadow: 1, 3, 5, 7, 11, 13, 17
 dict: 5, 8, 13, 16, 17
 
-role: A | Neue/r Kollege/Kollegin | Erster Tag. Sprechen Sie eine Kollegin im Pausenraum an: vorstellen, zwei Fragen stellen (Wochenende, Schicht), von sich erzählen (mit weil), einen Vorschlag machen (wenn …) und das Gespräch freundlich beenden. | أول يوم. تكلّم مع زميلة في الاستراحة: عرّف بنفسك، اسأل سؤالين (عطلة نهاية الأسبوع، الشيفت)، احكِ عن نفسك (بـ weil)، اقترح شيئًا (wenn …) وأنهِ الكلام بلطف.
+role: A | Neue/r Kollege/Kollegin | Erster Tag. Sprechen Sie eine Kollegin im Pausenraum an: vorstellen, zwei Fragen stellen (Wochenende, Schicht), von sich erzählen (mit weil), einen Vorschlag machen (wenn …) und das Gespräch freundlich beenden. | أول يوم. تكلّم مع زميلة في الاستراحة: عرّف بنفسك، اسأل سؤالين (عطلة نهاية الأسبوع، الوردية)، احكِ عن نفسك (بـ weil)، اقترح شيئًا (wenn …) وأنهِ الكلام بلطف.
 role: B | Erfahrene/r Kollege/Kollegin | Sie arbeiten seit fünf Jahren hier. Erzählen Sie von einem lustigen Kundenanruf, fragen Sie nach Ägypten und geben Sie einen Tipp für die erste Woche. Ihre Pause endet nach drei Minuten. | تعمل هنا منذ 5 سنوات. احكِ عن مكالمة عميل مضحكة، اسأل عن مصر وأعطِه نصيحة لأول أسبوع. استراحتك تنتهي بعد 3 دقائق.
 
 write: Ihr Teamchat: Eine Kollegin fragt „Wie war deine erste Woche? 😊“. Antworten Sie: was gut war, was schwer war (weil …), was Sie gelernt haben, und schlagen Sie ein Treffen vor (wenn …). | محادثة الفريق: زميلة تسأل „كيف كان أول أسبوع؟ 😊“. رد: ما الذي كان جميلًا، ما الذي كان صعبًا (weil …)، ماذا تعلمت، واقترح أن تلتقوا (wenn …). | 60 | 90

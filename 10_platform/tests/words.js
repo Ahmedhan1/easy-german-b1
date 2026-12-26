@@ -82,7 +82,7 @@ let pass = 0, fail = 0; const ok = (name, cond, extra = '') => { cond ? pass++ :
     const c2 = await b.newContext(), p2 = await c2.newPage(); p2.on('pageerror', (e) => e.message === 'gis is not defined' || errs.push('device2: ' + e.message));
     // account keys are not typed on the books site any more: the second device signs in through the platform link
     await p2.goto(L + '/account/'); await p2.evaluate((ts) => fetch('/api/auth/login', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ login: 'words' + ts + '@example.com', password: 'secret123' }) }), ts);
-    await sp.goto(L + '/app/#learn'); await sp.waitForSelector('#contC a.btn', { timeout: 15000 }); await p2.goto(await sp.$eval('#contC a.btn', (a) => a.href)); await p2.waitForURL((u) => String(u).startsWith(BK) && !/sso/.test(String(u)), { timeout: 15000 }).catch(() => {});
+    await sp.goto(L + '/app/#learn'); await sp.waitForSelector('#contC a.btn', { timeout: 15000 }); await p2.goto(await sp.$eval('#contC a.btn', (a) => a.href)); await p2.waitForURL((u) => String(u).startsWith(BK) && !/sso/.test(String(u)), { timeout: 15000 }).catch(() => {}); await p2.waitForTimeout(800);   // the book sets its own #k1 after the signed landing
     await p2.goto(BK + '/band2/?lang=en#k1/words'); await p2.waitForSelector('.vcard .dabei-save'); await p2.waitForTimeout(1500);
     ok('second device: same saved words (minus the removed one)', (await p2.$$('.dabei-save[aria-pressed=true]')).length === nCards - 1, String((await p2.$$('.dabei-save[aria-pressed=true]')).length));
     ok('second device: nothing due right now', !/\d/.test(await p2.$eval('#dabeiRev', (e) => e.querySelector('b') ? e.querySelector('b').innerText : '')));

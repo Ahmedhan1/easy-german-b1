@@ -110,14 +110,14 @@ Ich heiße Samir und studiere seit einem Jahr Maschinenbau in Aachen. Das Studiu
 
 Zuerst habe ich im Internet gesucht. Ich habe drei Bewerbungen geschrieben, aber nur ein Café hat geantwortet. Ich musste zu einem kurzen Gespräch kommen. Die Chefin, Frau Petersen, hat gefragt, ob ich Erfahrung habe. Ich habe gesagt, dass ich in Kairo zwei Jahre in einem Restaurant gearbeitet habe. Das hat ihr gefallen. Ich konnte am nächsten Samstag einen Probetag machen.
 
-Jetzt arbeite ich zweimal pro Woche im Café, immer am Samstag und am Sonntag von acht bis vierzehn Uhr. Ich verdiene 13,50 Euro pro Stunde. Mit einem Minijob darf man bis 556 Euro im Monat verdienen, ohne Steuern zu bezahlen.
+Jetzt arbeite ich zweimal pro Woche im Café, immer am Samstag und am Sonntag von neun bis vierzehn Uhr. Ich bekomme den Mindestlohn: Ab Januar 2027 sind das 14,60 Euro pro Stunde. Mit einem Minijob darf man dann bis 633 Euro im Monat verdienen, ohne Steuern zu bezahlen.
 
 Meine Aufgaben sind verschieden: Ich mache Kaffee, bediene die Gäste und räume die Tische ab. Am Anfang war das stressig, weil ich die Gäste manchmal nicht verstanden habe. Viele sprechen schnell oder mit Dialekt. Wenn ich etwas nicht verstehe, frage ich jetzt einfach nach: „Entschuldigung, können Sie das bitte wiederholen?“
 
 Der Job ist gut für mein Deutsch. Ich spreche jeden Tag mit vielen Menschen und lerne neue Wörter. Meine Kollegen sind nett, und manchmal bekomme ich viel Trinkgeld. Nur das frühe Aufstehen am Sonntag mag ich nicht!
 ---
 Q mc | Was studiert Samir? | Medizin ; *Maschinenbau ; Informatik | «… studiere seit einem Jahr Maschinenbau in Aachen». | «… Maschinenbau …».
-Q mc | Wie viel kostet sein Zimmer? | 320 Euro ; *420 Euro ; 556 Euro | «… kostet 420 Euro im Monat». | «… 420 Euro …».
+Q mc | Wie viel kostet sein Zimmer? | 320 Euro ; *420 Euro ; 633 Euro | «… kostet 420 Euro im Monat». | «… 420 Euro …».
 Q rf | Drei Cafés haben auf seine Bewerbung geantwortet. | f | مقهى واحد فقط ردّ. | Only one café answered.
 Q mc | Warum hat die Chefin Samir einen Probetag gegeben? | Er spricht sehr gut Deutsch. ; *Er hat schon in einem Restaurant gearbeitet. ; Er ist ihr Nachbar. | أعجبتها خبرته في مطعم بالقاهرة. | His restaurant experience in Cairo.
 Q mc | Wann arbeitet Samir? | jeden Abend ; *am Samstag und am Sonntag ; von Montag bis Freitag | «… immer am Samstag und am Sonntag». | «… Samstag und … Sonntag».
@@ -127,7 +127,7 @@ Q order | Samir sucht einen Minijob im Internet. ; Er hat ein Gespräch mit der 
 V Miete ; Bewerbung ; Gespräch ; Erfahrung ; Probetag ; verdienen ; Steuer ; Aufgabe ; bedienen ; Gast ; Trinkgeld ; Kollege
 E Können Sie das bitte wiederholen? | هل يمكن أن تعيد ذلك من فضلك؟ | Could you repeat that, please?
 E Ich habe Erfahrung als Kellner. | لدي خبرة نادلًا. | I have experience as a waiter.
-E 13,50 Euro pro Stunde | 13٫50 يورو في الساعة | €13.50 an hour
+E 14,60 Euro pro Stunde | 14٫60 يورو في الساعة | €14.60 an hour
 
 @text a2-sport
 lv A2

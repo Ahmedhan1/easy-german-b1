@@ -10,7 +10,7 @@ warm: Viele Callcenter bezahlen Provision für Zusatzverkäufe. Ist das ein Prob
 video: qXx1XdYJ5Kk | 0 | 225 | Verkaufstrainer Thomas Pelzl | Wie du Zusatzverkäufe im Verkaufsgespräch ansprichst
 vpre: Ein Verkaufstrainer erklärt, wann und wie man Zusatzverkäufe anspricht. Notieren Sie: Zeitpunkt, Hilfsmittel, Frageart, Ehrlichkeitsregel. | مدرّب مبيعات يشرح متى وكيف تفتح موضوع البيع الإضافي. اكتب: التوقيت، الأداة المساعدة، نوع السؤال، قاعدة الأمانة.
 vq: Wann ist laut Trainer der richtige Zeitpunkt? | immer dann, wenn sich die Situation ergibt ; nur am Anfang ; nie | عندما يسمح الموقف.
-vq: Welches Hilfsmittel empfiehlt er? | eine Checkliste ; ein Geschenk ; einen Rabattcode | تشيك ليست.
+vq: Welches Hilfsmittel empfiehlt er? | eine Checkliste ; ein Geschenk ; einen Rabattcode | قائمة مراجعة.
 vq: Welche „Universalformel“ für Fragen nennt er? | Meinungsfragen: „Was meinen Sie dazu?“ ; nur Ja/Nein-Fragen ; gar keine Fragen | سؤال الرأي.
 vq: Woran erkennt man, dass man auf dem richtigen Weg ist? | an positiven Äußerungen wie „Das macht Sinn“ ; am Schweigen ; am Auflegen | إشارات إيجابية.
 vq: Was darf man laut Trainer niemals? | Ladenhüter verkaufen oder etwas, das der Kunde nicht braucht ; Fragen stellen ; zuhören | الأمانة 100%.
@@ -26,7 +26,7 @@ w: der Bestandskunde, -n | عميل حالي | existing customer | Bestandskunde
 w: das Kaufsignal, -e | إشارة شراء | buying signal | „Das klingt interessant“ ist ein Kaufsignal.
 w: der Einwand, Einwände | الاعتراض | objection | Den Einwand nehme ich ernst.
 w: die Meinungsfrage, -n | سؤال الرأي | opinion question | „Was halten Sie davon?“ ist eine Meinungsfrage.
-w: der Ladenhüter, - | بضاعة بايرة | shelf warmer | Wir verkaufen keine Ladenhüter.
+w: der Ladenhüter, - | بضاعة كاسدة | shelf warmer | Wir verkaufen keine Ladenhüter.
 w: der Mehrwert | قيمة مضافة | added value | Welchen Mehrwert hat das für Sie?
 w: sich lohnen | يستحق / يعود بفائدة | to be worth it | Für Sie lohnt sich das Paket.
 w: die Provision, -en | العمولة | commission | Agenten bekommen Provision für Abschlüsse.
@@ -36,7 +36,7 @@ w: das Roaming | التجوال | roaming | Roaming außerhalb der EU ist teuer.
 w: unverbindlich | من دون التزام | without obligation | Ich schicke Ihnen das Angebot unverbindlich.
 w: falls / sofern | لو / طالما | in case / provided | Falls Sie Fragen haben, melden Sie sich.
 w: vorausgesetzt, dass | بشرط إن | provided that | Vorausgesetzt, dass Sie zustimmen, aktiviere ich es.
-w: aufdringlich | لزقة / مزعج | pushy | Gute Beratung ist nie aufdringlich.
+w: aufdringlich | لحوح / مزعج | pushy | Gute Beratung ist nie aufdringlich.
 
 r: Übergang | Bevor ich Sie verabschiede: Darf ich Ihnen zu Ihrer Reise noch eine kurze Frage stellen? | قبل أن أنهي المكالمة: هل تسمح بسؤال سريع عن سفرك؟
 r: Bedarf | Wie nutzen Sie Ihr Handy im Urlaub – eher Nachrichten, Karten oder auch Videoanrufe? | كيف تستخدم الهاتف في الإجازة: رسائل، خرائط، أم مكالمات فيديو أيضًا؟
@@ -45,7 +45,7 @@ r: Meinung | Was halten Sie davon? | ما رأيك في ذلك؟
 r: Mehrwert | Für Sie heißt das konkret: Sie sparen etwa 40 Euro und haben keine Überraschung auf der Rechnung. | هذا يعني لك: توفّر حوالي 40 يورو ولا توجد مفاجآت في الفاتورة.
 r: Nein respektieren | Völlig in Ordnung. Dann schicke ich Ihnen nur die Infos per SMS, falls Sie es sich anders überlegen. | لا مشكلة أبدًا. سأرسل لك المعلومات فقط في رسالة، إذا غيّرت رأيك.
 r: Ehrlich | Ehrlich gesagt brauchen Sie die Versicherung nicht, weil Ihr Handy schon über Ihre Hausratversicherung geschützt ist. | بصراحة أنت لا تحتاج هذا التأمين، لأن هاتفك مؤمَّن أصلًا ضمن تأمين البيت.
-r: Abschluss | Sofern Sie einverstanden sind, aktiviere ich das Paket ab dem 3. August. | لو موافق، هفعّل الباقة من 3 أغسطس.
+r: Abschluss | Sofern Sie einverstanden sind, aktiviere ich das Paket ab dem 3. August. | إذا كنت موافقًا، سأفعّل الباقة من 3 أغسطس.
 r: Bestätigen | Ich fasse zusammen: … Ist das so richtig für Sie? | ألخّص: … هل هذا صحيح بالنسبة لك؟
 
 who: A | Hend Mahmoud, Kundenberaterin MobilNet | هند محمود، مستشارة عملاء MobilNet
@@ -68,7 +68,7 @@ B: Oh, das ist ja mal ehrlich! Danke. Das hat mir noch niemand gesagt. | أوه�
 A: Gern. Sofern Sie einverstanden sind, aktiviere ich das Auslandspaket ab dem 3. August. Sie bekommen eine SMS, sobald es aktiv ist. | العفو. إذا كنت موافقًا، سأفعّل باقة السفر من 3 أغسطس. وستصلك رسالة بمجرد تفعيلها.
 B: Ja, machen Sie das. | نعم، نفّذي ذلك.
 A: Ich fasse zusammen: PUK erledigt, Auslandspaket Welt für 19,99 Euro, aktiv vom 3. August für 30 Tage, endet automatisch. Ist das so richtig für Sie? | ألخّص: الـ PUK تم، باقة السفر „العالم“ بـ 19.99 يورو، من 3 أغسطس لمدة 30 يومًا، وتنتهي وحدها. هل هذا صحيح بالنسبة لك؟
-B: Perfekt. Grüßen Sie mir Luxor, falls Sie mal hinfahren! | ممتاز. سلّميلي على الأقصر لو رحتيها!
+B: Perfekt. Grüßen Sie mir Luxor, falls Sie mal hinfahren! | ممتاز. سلّمي لي على الأقصر إن ذهبتِ إليها!
 
 g: Konditionale Ausdrücke ohne „wenn“ | تعبيرات الشرط من دون „wenn“ | Conditional expressions without “wenn”
 gr: في الأسلوب الراقي (C1) نستبدل wenn بـ: falls (إذا، احتمال)، sofern (طالما، بشرط)، vorausgesetzt, dass (بشرط أن)، im Falle + Genitiv. | Elegant alternatives to wenn.
@@ -80,7 +80,7 @@ gt: sofern | Sofern Sie einverstanden sind, aktiviere ich es. | Bedingung, höfl
 gt: vorausgesetzt, dass | Vorausgesetzt, dass Sie zustimmen, … | klare Bedingung
 gt: Sollten Sie … | Sollten Sie viel surfen, lohnt sich das Paket. | sehr höflich, formell
 gx: Sollten Sie auch dieses Jahr fahren, wäre das Paket deutlich günstiger. | إذا سافرت هذه السنة أيضًا، فالباقة أرخص بكثير.
-gx: Sofern Sie einverstanden sind, aktiviere ich das Paket. | لو موافق، هفعّل الباقة.
+gx: Sofern Sie einverstanden sind, aktiviere ich das Paket. | إذا كنت موافقًا، سأفعّل الباقة.
 gx: Falls Sie es sich anders überlegen, finden Sie alle Infos in der SMS. | لو غيرت رأيك، كل المعلومات في الرسالة.
 gq: ___ Sie weitere Fragen haben, rufen Sie uns gern an. | Sollten ; Solltet ; Wenn sollten | Verb-Erststellung: Sollten Sie …
 gq: ___ Sie einverstanden sind, aktiviere ich das Paket sofort. | Sofern ; Obwohl ; Damit | شرط مؤدب → Sofern.
@@ -107,7 +107,7 @@ tr: قبل أن أنهي المكالمة: هل تسمح بسؤال سريع؟ |
 tr: إذا سافرت هذه السنة أيضًا، فالباقة أرخص. | Sollten Sie auch dieses Jahr fahren, wäre das Paket günstiger.
 tr: ما رأيك في ذلك؟ | Was halten Sie davon?
 tr: بصراحة أنت لا تحتاج هذا التأمين. | Ehrlich gesagt brauchen Sie die Versicherung nicht.
-tr: لو موافق، هفعّل الباقة من 3 أغسطس. | Sofern Sie einverstanden sind, aktiviere ich das Paket ab dem 3. August.
+tr: إذا كنت موافقًا، سأفعّل الباقة من 3 أغسطس. | Sofern Sie einverstanden sind, aktiviere ich das Paket ab dem 3. August.
 tr: لو غيّرت رأيك، كل المعلومات في الرسالة. | Falls Sie es sich anders überlegen, finden Sie alle Infos in der SMS.
 tr: الباقة من دون مدة ولا اشتراك. | Das Paket hat keine Laufzeit und ist kein Abo.
 shadow: 5, 7, 9, 11, 13, 15, 17

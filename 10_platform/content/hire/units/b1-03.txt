@@ -34,7 +34,7 @@ w: die Bestellnummer, -n | رقم الطلب | order number | Die Bestellnummer 
 w: die Ziffer, -n | رقم (خانة) | digit | Bitte nennen Sie die letzten vier Ziffern.
 w: wiederholen (hat wiederholt) | يعيد | to repeat | Ich wiederhole zur Sicherheit.
 w: groß / klein geschrieben | بحرف كبير / صغير | upper / lower case | Alles klein geschrieben.
-w: zusammen geschrieben | متكتب لازق | written as one word | Das schreibt man zusammen.
+w: zusammen geschrieben | مكتوب كلمة واحدة | written as one word | Das schreibt man zusammen.
 w: doppelt | مكرر (حرفين) | double | Mit Doppel-S oder ß?
 w: korrigieren (hat korrigiert) | يصحّح | to correct | Darf ich kurz korrigieren?
 
@@ -46,7 +46,7 @@ r: Kontrolle | Habe ich das richtig notiert: …? | كتبتها صح: …؟
 r: Korrigieren | Nicht ganz: Nicht B wie Berta, sondern P wie Paula. | ليس بالضبط: ليس B، بل P.
 r: Korrigieren | Entschuldigung, ich habe mich vertan. Richtig ist … | آسف، أخطأت. الصحيح …
 r: Datum | Am ersten März / am 1. 3. | يوم 1 مارس
-r: Uhrzeit | Um halb drei / um 14:30 Uhr | الساعة 2 ونص
+r: Uhrzeit | Um halb drei / um 14:30 Uhr | الساعة 2:30
 
 who: A | Karim Saad, Kundenservice ReiseWelt | كريم سعد، خدمة عملاء ReiseWelt
 who: B | Frau Pfeiffer, Kundin | السيدة فايفر، عميلة
@@ -80,7 +80,7 @@ gt: 7. | der siebte | am siebten
 gt: 13. | der dreizehnte | am dreizehnten
 gt: 20. | der zwanzigste | am zwanzigsten
 gt: 31. | der einunddreißigste | am einunddreißigsten
-gx: Der Termin ist am vierzehnten März. | الميعاد يوم 14 مارس.
+gx: Der Termin ist am vierzehnten März. | الموعد يوم 14 مارس.
 gx: Heute ist der dritte Juni. | اليوم 3 يونيو.
 gx: Wir treffen uns um halb drei. | سنلتقي الساعة الثانية والنصف.
 gq: Der Termin ist am ___ Juni. (3.) | dritten ; dritte ; dreiten | am + Dativ → dritten.

@@ -17,7 +17,7 @@ vq: Wie hoch kann das Bußgeld sein? | bis zu vier Prozent des Jahresumsatzes ; 
 more: lCtEbDuCWxE | Deutsch mit Rieke | So schreibst du bessere E-Mails | راجع شكل الإيميل الرسمي قبل أن تكتب ردًا على طلب حذف بيانات.
 listen: Deutschlandfunk – Nachrichten | https://www.deutschlandfunk.de/nachrichten-100.html | دوّر على خبر عن Datenschutz أو KI ولخّصه.
 
-w: die Datenschutz-Grundverordnung (DSGVO) | اللايحة العامة لحماية البيانات | GDPR | Die DSGVO gilt in der ganzen EU.
+w: die Datenschutz-Grundverordnung (DSGVO) | اللائحة العامة لحماية البيانات | GDPR | Die DSGVO gilt in der ganzen EU.
 w: personenbezogene Daten | البيانات الشخصية | personal data | Name und Adresse sind personenbezogene Daten.
 w: der/die Datenschutzbeauftragte | مسؤول حماية البيانات | data protection officer | Fragen Sie unsere Datenschutzbeauftragte.
 w: das Auskunftsrecht | حق الاطلاع | right of access | Sie haben ein Auskunftsrecht über Ihre Daten.
@@ -64,7 +64,7 @@ A: Guten Tag, Frau Lindner. Das ist Ihr gutes Recht, und ich helfe Ihnen gern. D
 C: Wieso „nicht“? Die DSGVO sagt doch, Sie müssen löschen! | ماذا يعني „غير ممكن“؟ قانون DSGVO يقول إنكم يجب أن تحذفوا!
 A: Grundsätzlich ja. Ihre Kontaktdaten für Werbung und Ihr Kundenkonto in der App lassen sich sofort löschen. Ihre Rechnungen sind aber nicht sofort löschbar, weil wir gesetzlich verpflichtet sind, sie zehn Jahre aufzubewahren. | في الأساس نعم. بيانات التواصل للإعلانات وحسابكِ في التطبيق يمكن حذفها حالًا. لكن فواتيركِ لا يمكن حذفها الآن، لأننا ملزمون قانونًا بالاحتفاظ بها 10 سنوات.
 C: Zehn Jahre? Und was machen Sie in der Zeit mit meinen Daten? | 10 سنوات؟ وماذا تفعلون ببياناتي في هذا الوقت؟
-A: Nichts außer Aufbewahren. Sie werden gesperrt und dürfen nur noch für das Finanzamt verwendet werden. Einfach gesagt: Werbung stoppen wir heute, Rechnungen liegen nur noch im Archiv. | لا شيء غير الحفظ. تُقفل ويُسمح باستخدامها لمصلحة الضرائب فقط. ببساطة: الإعلانات نوقفها اليوم، والفواتير تبقى في الأرشيف فقط.
+A: Nichts außer Aufbewahren. Sie werden gesperrt und dürfen nur noch für das Finanzamt verwendet werden. Einfach gesagt: Werbung stoppen wir heute, Rechnungen liegen nur noch im Archiv. | لا شيء غير الحفظ. تُحجب ويُسمح باستخدامها لمصلحة الضرائب فقط. ببساطة: الإعلانات نوقفها اليوم، والفواتير تبقى في الأرشيف فقط.
 C: Okay, das klingt fair. Und kann ich sehen, was Sie überhaupt alles über mich gespeichert haben? | تمام، هذا عادل. وهل أستطيع أن أرى ما تحتفظون به عني أصلًا؟
 A: Ja, das ist Ihr Auskunftsrecht. Ihre Anfrage ist an unsere Datenschutzbeauftragte weiterzuleiten. Sie bekommen die Auskunft schriftlich, spätestens innerhalb eines Monats. | نعم، هذا هو حق الاطلاع. يجب تحويل طلبكِ إلى مسؤولة حماية البيانات. سيصلكِ الرد كتابةً، خلال شهر على الأكثر.
 C: Wird dieses Gespräch eigentlich aufgezeichnet? | هل تُسجَّل هذه المكالمة أصلًا؟
@@ -117,7 +117,7 @@ dict: 2, 6, 11, 13, 15
 role: A | Agent/in | Eine Anruferin sagt, sie sei die Tochter eines Kunden, der dement ist, und möchte seine Bankverbindung ändern. Sie ist sehr freundlich, dann traurig, dann verärgert. Bleiben Sie konsequent, aber menschlich, und bieten Sie den richtigen Weg (Betreuungsvollmacht) an. | متصلة تقول إنها ابنة عميل مريض بالزهايمر وتريد تغيير حسابه البنكي. تبدأ لطيفة، ثم حزينة، ثم غاضبة. ابقَ ملتزمًا لكن إنسانيًا، واعرض الطريق الصحيح (توكيل رعاية).
 role: B | Anruferin | Sie versuchen dreimal, die Daten trotzdem zu bekommen (Mitleid, Zeitdruck, Drohung mit Beschwerde). Ändern Sie Ihre Strategie nur, wenn der Agent einen klaren Weg erklärt. | تحاولين 3 مرات أن تحصلي على البيانات رغم ذلك (استعطاف، ضيق وقت، تهديد بشكوى). لا تغيّري أسلوبكِ إلا إذا شرح الموظف طريقًا واضحًا.
 
-write: Frau Lindner hat schriftlich „Löschung aller Daten nach DSGVO“ verlangt. Schreiben Sie die formelle Antwort: was gelöscht wurde, was aus welchem Grund gesperrt bleibt, Hinweis auf das Auskunftsrecht, Kontakt der Datenschutzbeauftragten. Benutzen Sie Passiversatzformen und mindestens einen Satz „Einfach gesagt: …“. | طلبت السيدة ليندنر كتابةً „حذف كل البيانات حسب DSGVO“. اكتب الرد الرسمي: ما الذي حُذف، وما الذي يبقى مقفولًا ولماذا، وحق الاطلاع، والتواصل مع مسؤولة حماية البيانات. استخدم بدائل المبني للمجهول وجملة „Einfach gesagt: …“ على الأقل. | 120 | 180
+write: Frau Lindner hat schriftlich „Löschung aller Daten nach DSGVO“ verlangt. Schreiben Sie die formelle Antwort: was gelöscht wurde, was aus welchem Grund gesperrt bleibt, Hinweis auf das Auskunftsrecht, Kontakt der Datenschutzbeauftragten. Benutzen Sie Passiversatzformen und mindestens einen Satz „Einfach gesagt: …“. | طلبت السيدة ليندنر كتابةً „حذف كل البيانات حسب DSGVO“. اكتب الرد الرسمي: ما الذي حُذف، وما الذي يبقى محجوبًا ولماذا، وحق الاطلاع، والتواصل مع مسؤولة حماية البيانات. استخدم بدائل المبني للمجهول وجملة „Einfach gesagt: …“ على الأقل. | 120 | 180
 model: Betreff: Ihr Antrag auf Löschung Ihrer Daten vom 4. Juni
 model: Guten Tag Frau Lindner,
 model: vielen Dank für Ihre Nachricht. Wir bestätigen die Löschung Ihres Kundenkontos in unserer App sowie aller Kontaktdaten, die für Werbezwecke gespeichert waren. Sie erhalten von uns ab sofort keine Werbung mehr.

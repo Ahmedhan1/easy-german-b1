@@ -748,7 +748,7 @@
     ].join("");
     return `<div class="card" id="planC" style="margin-top:14px"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline"><h3 class="mt0" style="margin-bottom:4px">${icon("gift")} ${PLX.t}</h3>${pk ? `<small class="muted">${PLX.pkg}: <b>${esc(pkName(pk.name))}</b></small>` : ""}</div>
       <p class="small mt0" style="margin-bottom:6px"><b>${PLX.lv}:</b> <span class="de">${esc(lv.join(" · "))}</span>${E.until ? ` · <b>${PLX.until}</b> ${day(E.until)}` : ""}${E.grace ? ` <span class="muted">(${PLX.grace(day(E.grace))})</span>` : ""}</p>
-      <div style="display:flex;flex-wrap:wrap;gap:6px;margin:12px 0">${(E.sec||[]).map(k=>`<span class="pill" data-included="${esc(k)}" style="color:#105848;background:#e3f6ef">✓ ${esc(lab(k)||k)}</span>`).join("")}</div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;margin:12px 0">${(E.sec||[]).map(k=>`<span class="pill" data-included="${esc(k)}" style="color:#105848;background:#e3f6ef">✓ ${esc(lab(k)||k)}</span>`).join("")}${Object.entries(E.secAt||{}).map(([k,l])=>`<span class="pill" data-later="${esc(k)}">${esc(lab(k)||k)} · ${{ar:"يُفتح مع مستوى",en:"opens with level",de:"ab Niveau"}[lang]} ${esc(l)}</span>`).join("")}</div>
       <ul style="list-style:none;margin:0;padding:0">${items}</ul></div>`;
   };
   const pkCards = () => { const num = DD.salesNumber(C), P = (C.packages || []).filter((p) => p.active !== 0 && !p.coming_soon), mine = ME.enrollment && ME.enrollment.package;

@@ -21,7 +21,7 @@ w: die Reklamation, -en | الشكوى (على منتج/خدمة) | complaint | 
 w: reklamieren (hat reklamiert) | يشتكي / يرجّع لعيب | to complain about | Der Kunde reklamiert die defekte Ware.
 w: die Verzögerung, -en | التأخير | delay | Es gibt leider eine Verzögerung bei der Lieferung.
 w: voraussichtlich | غالبًا / المتوقع | expected | Das Paket kommt voraussichtlich morgen.
-w: beschädigt | متضرر / متكسّر | damaged | Der Karton war beschädigt.
+w: beschädigt | متضرر / مكسور | damaged | Der Karton war beschädigt.
 w: der Transportschaden, -schäden | ضرر أثناء الشحن | shipping damage | Wir melden den Transportschaden beim Paketdienst.
 w: die Entschädigung, -en | التعويض | compensation | Als Entschädigung erhalten Sie zehn Prozent.
 w: die Gutschrift, -en | رصيد / خصم في الحساب | credit note | Die Gutschrift wird mit der nächsten Rechnung verrechnet.
@@ -51,7 +51,7 @@ r: Bestätigen | Ich fasse zusammen: Die Ersatzlieferung wird heute verschickt, 
 
 who: A | Mariam Tarek, Kundenservice WohnStil | مريم طارق، خدمة عملاء WohnStil
 who: B | Herr Hoffmann, Kunde | السيد هوفمان، عميل
-sit: Herr Hoffmann hat einen Esstisch für 489 Euro bestellt. Die Lieferung kam fünf Tage zu spät, und eine Tischplatte ist zerkratzt. Er hat schon zweimal angerufen. | طلب السيد هوفمان طاولة سفرة بـ 489 يورو. تأخر التوصيل 5 أيام، وسطح الطاولة مخدوش. اتصل مرتين من قبل.
+sit: Herr Hoffmann hat einen Esstisch für 489 Euro bestellt. Die Lieferung kam fünf Tage zu spät, und eine Tischplatte ist zerkratzt. Er hat schon zweimal angerufen. | طلب السيد هوفمان طاولة طعام بـ 489 يورو. تأخر التوصيل 5 أيام، وسطح الطاولة مخدوش. اتصل مرتين من قبل.
 B: Hoffmann. Ich rufe jetzt zum dritten Mal an! Mein Tisch ist endlich gekommen, und er ist zerkratzt. Das ist eine Frechheit! | معك هوفمان. هذه ثالث مرة أتصل! وصلت الطاولة أخيرًا وهي مخدوشة. هذه قلة احترام!
 A: Guten Tag, Herr Hoffmann. Mein Name ist Mariam Tarek. Ich verstehe, dass Sie sehr verärgert sind – das wäre ich an Ihrer Stelle auch. | أهلًا يا سيد هوفمان. اسمي مريم طارق. أفهم أنك منزعج جدًا، ولو كنت مكانك لانزعجت أيضًا.
 B: Zweimal wurde mir gesagt, der Tisch kommt am Freitag. Ich habe extra Urlaub genommen! | قيل لي مرتين إن الطاولة ستصل يوم الجمعة، وأخذت إجازة من أجل ذلك خصوصًا!
@@ -80,9 +80,9 @@ gt: Präsens | wird + Partizip II | Die Platte wird morgen verschickt.
 gt: Präteritum | wurde + Partizip II | Der Tisch wurde am Mittwoch verpackt.
 gt: Perfekt | ist + Partizip II + worden | Der Fall ist dokumentiert worden.
 gt: mit Modalverb | muss/kann + Partizip II + werden | Der Schaden muss gemeldet werden.
-gx: Laut System wurde der Tisch am Mittwoch verpackt. | حسب السيستم الترابيزة اتغلّفت يوم الأربع.
+gx: Laut System wurde der Tisch am Mittwoch verpackt. | حسب النظام غُلّفت الطاولة يوم الأربعاء.
 gx: Die neue Platte wird morgen verschickt. | سيُرسل السطح الجديد غدًا.
-gx: Die Lieferung wurde vom Spediteur zweimal verschoben. | التوصيل اتأجّل مرتين من شركة الشحن.
+gx: Die Lieferung wurde vom Spediteur zweimal verschoben. | أجّلت شركة الشحن التوصيل مرتين.
 gq: Das Paket ___ gestern verschickt. | wurde ; wird ; ist | «أمس» → Präteritum: wurde.
 gq: Ihre Bestellung ___ gerade bearbeitet. | wird ; werden ; worden | الآن → Präsens: wird.
 gq: Der Fall ist an die Fachabteilung weitergeleitet ___. | worden ; geworden ; werden | Perfekt Passiv → worden.
@@ -105,11 +105,11 @@ rf: Herr Hoffmann kann den neuen Liefertermin selbst wählen. | r | أونلاي
 rf: Der Kratzer ist etwa zehn Zentimeter lang. | r | حوالي 10 سنتي.
 
 tr: أفهم أنك منزعج جدًا. | Ich verstehe, dass Sie sehr verärgert sind.
-tr: شكوتك في محلها تمامًا. | Ihre Beschwerde ist absolut berechtigt.
+tr: شكواك في محلها تمامًا. | Ihre Beschwerde ist absolut berechtigt.
 tr: حسب النظام أُرسل الطلب يوم الاثنين. | Laut System wurde die Bestellung am Montag verschickt.
 tr: ستُرسل الشحنة البديلة غدًا. | Die Ersatzlieferung wird morgen verschickt.
 tr: هذا للأسف ليس من صلاحياتي. | Das liegt leider nicht in meiner Befugnis.
-tr: حالتك اتحوّلت للقسم المختص. | Ihr Fall ist an die Fachabteilung weitergeleitet worden.
+tr: حُوّلت حالتك إلى القسم المختص. | Ihr Fall ist an die Fachabteilung weitergeleitet worden.
 tr: كتعويض سأضيف لك 40 يورو رصيدًا. | Als Entschädigung schreibe ich Ihnen 40 Euro gut.
 tr: آسفين جدًا على الإزعاج. | Entschuldigen Sie bitte die Unannehmlichkeiten.
 shadow: 2, 4, 6, 10, 12, 14, 16

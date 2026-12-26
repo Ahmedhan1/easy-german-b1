@@ -21,13 +21,13 @@ w: deeskalieren (hat deeskaliert) | يهدّي الموقف | to de-escalate | R
 w: aufgebracht | منفعل جدًا | agitated | Der Kunde war sehr aufgebracht.
 w: die Frechheit, -en | قلة أدب / وقاحة | impudence | „Das ist doch eine Frechheit!“
 w: jemandem hinterherlaufen | يلاحق شخصًا | to chase someone | Ich laufe Ihnen seit Tagen hinterher.
-w: am Ende mit der Geduld sein | صبره خلص | to be at the end of one's tether | Ich bin echt am Ende mit meiner Geduld.
-w: spiegeln (hat gespiegelt) | يعكس كلام الطرف التاني | to mirror | Spiegeln Sie das Gefühl des Kunden.
+w: am Ende mit der Geduld sein | نفد صبره | to be at the end of one's tether | Ich bin echt am Ende mit meiner Geduld.
+w: spiegeln (hat gespiegelt) | يعكس كلام الطرف الآخر | to mirror | Spiegeln Sie das Gefühl des Kunden.
 w: das Gefühl benennen | يسمّي الإحساس | to name the feeling | „Das klingt, als wären Sie enttäuscht.“
 w: nachvollziehbar | مفهوم / منطقي | understandable | Ihr Ärger ist absolut nachvollziehbar.
-w: sich im Ton vergreifen | يغلط في الكلام | to strike the wrong tone | Der Kunde hat sich im Ton vergriffen.
+w: sich im Ton vergreifen | يخطئ في الكلام | to strike the wrong tone | Der Kunde hat sich im Ton vergriffen.
 w: die Grenze, -n setzen | يضع حدودًا | to set a boundary | Bei Beleidigungen setze ich eine Grenze.
-w: persönlich nehmen | ياخدها على نفسه | to take personally | Nehmen Sie den Ärger nicht persönlich.
+w: persönlich nehmen | يعدّها إهانة شخصية | to take personally | Nehmen Sie den Ärger nicht persönlich.
 w: der Gegenangriff, -e | هجوم مضاد | counterattack | Ein Gegenangriff macht alles schlimmer.
 w: die Ich-Botschaft, -en | رسالة بصيغة „أنا“ | I-statement | „Ich möchte Ihnen helfen, dafür brauche ich …“
 w: das Versprechen, - | الوعد | promise | Machen Sie keine leeren Versprechen.
@@ -48,7 +48,7 @@ r: Grenze | Wenn das so weitergeht, muss ich das Gespräch leider beenden. Ich m
 r: Partikel | Das ist ja wirklich ärgerlich. Schauen wir mal gemeinsam. | هذا مزعج فعلًا. دعنا ننظر في الأمر معًا.
 r: Abschluss | Danke, dass Sie trotz allem dran geblieben sind. | شكرًا على بقائك معي رغم كل ما حدث.
 
-who: A | Youssef Ali, Senior Agent Energieversorger | يوسف علي، موظف خبير في شركة كهربا
+who: A | Youssef Ali, Senior Agent Energieversorger | يوسف علي، موظف خبير في شركة كهرباء
 who: B | Herr Krüger, Kunde | السيد كروجر، عميل
 sit: Herr Krüger hat eine Nachzahlung von 1.240 Euro bekommen. Er hat schon dreimal angerufen, zweimal wurde ein Rückruf versprochen. Er ist laut und wird persönlich. | وصلت السيد كروجر فاتورة فروقات بـ 1.240 يورو. اتصل 3 مرات من قبل، ووُعد مرتين بأن يكلّمه أحد. صوته عالٍ وبدأ يسيء.
 B: Endlich geht mal jemand ran! Wissen Sie, wie oft ich schon angerufen habe? Ihr seid doch alle unfähig! | أخيرًا رد أحد! هل تعرف كم مرة اتصلت؟ كلكم غير أكفاء!
@@ -95,9 +95,9 @@ mist: Beruhigen Sie sich mal! | Ich höre, wie sehr Sie das ärgert. Lassen Sie 
 mist: Ich verspreche Ihnen, ich kümmere mich, okay? | Ich rufe Sie morgen bis 12 Uhr persönlich an. | خطوة محددة بوقت بدل الوعد.
 
 q: Warum ist Herr Krüger so wütend? | 1.240 € Nachzahlung und zwei nicht eingehaltene Rückrufe ; falscher Tarif ; Stromausfall | الفاتورة + وعود لم تُنفَّذ.
-q: Was macht Youssef, als der Kunde die Nummer nicht noch einmal sagen will? | Er nutzt den Verlauf, der Kunde muss nichts wiederholen. ; Er besteht auf der Nummer. ; Er legt auf. | السجل قدامه.
+q: Was macht Youssef, als der Kunde die Nummer nicht noch einmal sagen will? | Er nutzt den Verlauf, der Kunde muss nichts wiederholen. ; Er besteht auf der Nummer. ; Er legt auf. | السجل أمامه.
 q: Wie reagiert Youssef auf „Betrüger“? | Er setzt eine Grenze, ohne anzugreifen. ; Er schreit zurück. ; Er ignoriert es. | حدود بدون هجوم.
-q: Was war die Ursache der Nachzahlung? | eine Schätzung auf Basis des Vorbesitzers ; hoher Verbrauch ; ein neuer Tarif | قراية الساكن القديم.
+q: Was war die Ursache der Nachzahlung? | eine Schätzung auf Basis des Vorbesitzers ; hoher Verbrauch ; ein neuer Tarif | قراءة عدّاد الساكن القديم.
 q: Was bietet Youssef an? | zwei Wege: Foto vom Zähler oder Techniker ; Rabatt von 50 % ; nichts | يعطي العميل خيارًا.
 rf: Youssef verspricht vage, „sich zu kümmern“. | f | التزام محدد: غدًا قبل 12.
 rf: Bis zur Korrektur wird nichts abgebucht. | r | الدفع موقوف.
