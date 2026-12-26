@@ -3,7 +3,13 @@
 Branch `claude/modest-newton-xiq6q4` (from `improve/platform-qa` @ 0876ce8d). Head: see `git log -1`. main: only dr.yml changed.
 The original Codex workspace was not available; all work was rebuilt from 0876ce8d.
 
-## State 2026-12-25, last release (read this first): position in the plan, progress and mistakes for the trainer
+## State 2026-12-26, last release (read this first): homework marking
+- **Live:** website Pages `a5350020` = 27d327de (rollback `914e4973` = 86798f55). Books unchanged. 50 stored homework titles updated with `tools/hw_sync.py`. main stands at 1e5d730e.
+- **Marking:** `markText` in `_worker.js`: one call finds, `CHECK_SYS` confirms, `cleanMarks` drops what the lesson itself taught, style and doubles; points need a quote; score and summary are counted on the server. `markRef` loads phrases, sample answer or text from `a.ref`. `aiView` cleans results from before (`v` missing) when they are read; stored rows stay as they are.
+- **Content:** `content/learn/checks.tsv`, `write_titles.tsv` (`tools/learn_checks.py`, stops when a translation is missing or a sample answer breaks our own rules). `public/app/bookwrite.json`: writing exercise of every chapter (`tools/book_exercises.py`).
+- **Test:** `marking` (with BASE also through the API). Reading and listening lessons are no longer listed as homework.
+
+## State 2026-12-25, the release before: position in the plan, progress and mistakes for the trainer
 - **Live:** website Pages `914e4973` = 86798f55 (rollback `95872e75` = 971cb748). Books Worker `ca801497` (rollback `b2ec1f4e`), Pages `easydeutsch` `07983e41` (rollback `b4c5f49a`). main stands at 1e5d730e.
 - **Position:** `dayCalc` (`past`): never earlier than the last day worked on when the lessons before it are done; open book steps stay in `open`, the day is not finished. A missing lesson still holds.
 - **Chapter of our books:** `chapState` + `public/app/bookex.json` (ids and numbers only; `tools/book_exercises.py` writes it from the private book data, run it when a book changes). Exercises 1 and 2 stand in the tab `video`.
