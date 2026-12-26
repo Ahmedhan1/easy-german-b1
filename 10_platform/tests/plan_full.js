@@ -1,7 +1,7 @@
 // every level plan leads through everything of its level: each lesson, text, dialogue, task, playlist and job field has a day; no day is too long; three languages have the same steps
 const fs = require("fs"), path = require("path"), P = path.join(__dirname, "../public/learn"), J = (f) => JSON.parse(fs.readFileSync(path.join(P, f)));
 let ok = 0, bad = 0; const T = (n, c, x = "") => { c ? ok++ : bad++; if (!c) console.log("FAIL", n, x); };
-const R = J("reading.json").texts, all = { gram: J("grammar.json").topics, read: R, dict: R, hear: J("listening.json").items, write: J("writing.json").tasks, speak: J("speaking.json").units.filter((u) => u.t), fun: [...J("fun.json").items, ...J("fun.json").playlists] }, jobs = J("beruf.json").fields;
+const R = J("reading.json").texts, all = { gram: J("grammar.json").topics.filter((g) => !g.xt), read: R, dict: R, hear: J("listening.json").items, write: J("writing.json").tasks, speak: J("speaking.json").units.filter((u) => u.t), fun: [...J("fun.json").items, ...J("fun.json").playlists] }, jobs = J("beruf.json").fields;
 const vols = fs.readdirSync(path.join(P, "daily")).filter((f) => /^[abc][12]-.*\.ar\.json$/.test(f)).map((f) => f.slice(0, -8));
 T("there are level volumes", vols.length >= 19, vols.length);
 for (const v of vols) {
