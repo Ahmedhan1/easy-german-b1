@@ -4,10 +4,11 @@ Branch `claude/modest-newton-xiq6q4` (from `improve/platform-qa` @ 0876ce8d). He
 The original Codex workspace was not available; all work was rebuilt from 0876ce8d.
 
 ## State 2026-12-26 evening, last release (read this first): the trainer sees the student's answers
-- **Live:** website Pages `ee802882` = 8462c41c (rollback `653b9982` = 0aba2d46, before today's work `0c488671`). Books Worker `71c80831` (rollback `ca801497`), Pages `easydeutsch` `9020c6a4` (rollback `07983e41`). Trainer books and exam plans renewed in R2.
+- **Live:** website Pages `d7e88327` = b9e516bd (rollback `ee802882` = 8462c41c, before today's work `0c488671`). Books Worker `71c80831` (rollback `ca801497`), Pages `easydeutsch` `9020c6a4` (rollback `07983e41`). Trainer books and exam plans renewed in R2.
 - **Numbers:** what a person reads is always the printed number (inner e9 = Übung 11). `noOf` in the book app, `exNo`/`bookTxt` in `_worker.js`.
 - **Answers:** `S.an[id]` in `patch_app.py` (`patch_answers`), `qg` in `kursbuch.js`. Work from before this release: shown when everything was right or the wrong ones were known, otherwise only the result, and the page says so.
 - **Looking at a student** (`view:true`): server copy only, nothing is stored or sent. `/api/me/books` answers as the student.
+- After new public pages: `tools/sitemap_images.py`, then `12_ops/check/fast_check.sh`.
 - **Extra grammar:** `grammar_x.txt` (tag `O` = topic it belongs to, field `xt`). Every count and plan must leave `xt` out.
 - **The website has 19,597 files; a Pages project takes 20,000.** Put new recordings on the books host (`05_digital/scale/voice`).
 - LanguageTool runs from Maven (`language-de`), see D12-52. Findings: `docs/qa/QA_2026-12.md` D12-45 to 52.
