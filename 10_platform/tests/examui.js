@@ -58,6 +58,14 @@ const sec = (t) => { const [m, s] = String(t).split(':').map(Number); return m *
       const p2 = await c.newPage(); await p2.goto(L + '/app/#home'); await appReady(p2); await openTab(p2, 'exam'); await p2.waitForSelector('#exGo'); await p2.click('#exGo'); await p2.waitForSelector('#exAsk');
       await p.click('#exAsk'); const q = await p.textContent('#exConfT');
       ok(`${dev}: the hand-in question says it is final`, /cannot change/.test(q), q);
+      // R-03: the server answers 503 to the first hand-in: the clock goes on, nothing is lost, the same button sends it again
+      let how = '503'; const rt = (r) => (r.request().method() !== 'POST' ? r.continue() : how === '503' ? r.fulfill({ status: 503, contentType: 'application/json', body: '{"ok":false,"error":"busy"}' }) : r.abort()); await p.route(/\/api\/me\/exam(\?|$)/, rt);
+      for (const why of ['503', 'no connection']) { how = why; await p.evaluate(() => { document.querySelector('#exM').textContent = ''; });
+        await p.click('#exSend'); await p.waitForFunction(() => /not arrived/.test(document.querySelector('#exM').textContent), null, { timeout: 30000 }); const c1 = sec(await p.textContent('#clk')); await p.waitForTimeout(2300); const c2 = sec(await p.textContent('#clk'));
+        const st = await p.evaluate(() => ({ role: document.querySelector('#exM').getAttribute('role'), focus: document.activeElement.id, on: !document.querySelector('#exSend').disabled, a: document.querySelector('input[name="g0"][value="0"]').checked }));
+        ok(`${dev}: hand-in failed (${why}): the clock keeps running, the answers stay, the button has the focus and works`, c1 - c2 >= 2 && c1 - c2 <= 4 && st.role === 'alert' && st.focus === 'exSend' && st.on && st.a, `${c1} → ${c2} ${JSON.stringify(st)}`); }
+      if (process.env.OUT) await p.screenshot({ path: require('path').join(process.env.OUT, `examui_retry_${dev}.png`) });
+      ok(`${dev}: nothing was stored by the failed hand-ins`, sql(`SELECT COUNT(*) n FROM exams WHERE user_id = ${uid}`)[0].n === 0); await p.unroute(/\/api\/me\/exam(\?|$)/, rt);
       await p.click('#exSend'); await p.waitForFunction(() => !document.querySelector('#exSend'), null, { timeout: 30000 });
       ok(`${dev}: result shown`, /\d+%/.test(await p.textContent('#view')));
       await p2.click('#exAsk'); await p2.click('#exSend'); await p2.waitForFunction(() => !document.querySelector('#exSend'), null, { timeout: 30000 }).catch(() => {});

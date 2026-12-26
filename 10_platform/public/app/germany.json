@@ -125,7 +125,12 @@
     ]
    ],
    "phase": "before",
-   "img": "berlin"
+   "img": "berlin",
+   "by": {
+    "ar": "السفارة أو القنصلية الألمانية في البلد الذي تعيش فيه",
+    "en": "the German embassy or consulate in the country where you live",
+    "de": "die deutsche Botschaft oder das Konsulat in dem Land, in dem du lebst"
+   }
   },
   {
    "id": "study",
@@ -265,7 +270,12 @@
      "DAAD Kairo",
      "https://www.daad.eg/"
     ]
-   ]
+   ],
+   "by": {
+    "ar": "الجامعة، وبعدها السفارة الألمانية للتأشيرة",
+    "en": "the university, then the German embassy for the visa",
+    "de": "die Hochschule, danach die deutsche Botschaft für das Visum"
+   }
   },
   {
    "id": "chancen",
@@ -405,7 +415,12 @@
      "Make it in Germany – Sperrkonto",
      "https://www.make-it-in-germany.com/de/visum-aufenthalt/visum/sperrkonto"
     ]
-   ]
+   ],
+   "by": {
+    "ar": "السفارة أو القنصلية الألمانية في البلد الذي تعيش فيه",
+    "en": "the German embassy or consulate in the country where you live",
+    "de": "die deutsche Botschaft oder das Konsulat in dem Land, in dem du lebst"
+   }
   },
   {
    "id": "skilled",
@@ -500,7 +515,12 @@
      "Make it in Germany – Pflegekräfte",
      "https://www.make-it-in-germany.com/de/arbeiten-in-deutschland/gefragte-berufe/pflegekraefte"
     ]
-   ]
+   ],
+   "by": {
+    "ar": "جهة المعادلة المختصة بمهنتك، وبعدها السفارة الألمانية",
+    "en": "the recognition authority for your profession, then the German embassy",
+    "de": "die Anerkennungsstelle für deinen Beruf, danach die deutsche Botschaft"
+   }
   },
   {
    "id": "azubiweg",
@@ -668,7 +688,12 @@
      "https://kairo.diplo.de/eg-de/service/05-visaeinreise"
     ]
    ],
-   "beruf": 1
+   "beruf": 1,
+   "by": {
+    "ar": "السفارة أو القنصلية الألمانية في البلد الذي تعيش فيه",
+    "en": "the German embassy or consulate in the country where you live",
+    "de": "die deutsche Botschaft oder das Konsulat in dem Land, in dem du lebst"
+   }
   },
   {
    "id": "papers",
@@ -774,7 +799,12 @@
     ]
    ],
    "phase": "before",
-   "img": "airport"
+   "img": "airport",
+   "by": {
+    "ar": "السفارة أو القنصلية الألمانية في البلد الذي تعيش فيه",
+    "en": "the German embassy or consulate in the country where you live",
+    "de": "die deutsche Botschaft oder das Konsulat in dem Land, in dem du lebst"
+   }
   },
   {
    "id": "money",
@@ -786,8 +816,8 @@
     "de": "Sperrkonto und Krankenversicherung"
    },
    "x": {
-    "ar": "لتأشيرة الدراسة ودورة اللغة وبطاقة الفرص يجب أن تثبت أن معك مالًا يكفي معيشتك. أشهر طريقة هي الحساب المجمّد: تضع المبلغ مرة واحدة وتسحب منه مبلغًا محددًا كل شهر. لتأشيرة الدراسة في 2026 المبلغ 992 يورو في الشهر (11.904 في السنة)، وقد يكون المبلغ أعلى لأنواع أخرى، وهو يتغيّر كل سنة، لذلك تأكّد من موقع السفارة. والتأمين الصحي إجباري: من أول يوم عمل أو دراسة تشترك في تأمين، وللتأشيرة تحتاج غالبًا إلى تأمين سفر حتى تبدأ.",
-    "en": "For study, language-course and Opportunity Card visas you must prove you can pay for your living costs. The usual way is a blocked account: you pay the amount in once and can withdraw a fixed sum each month. For a study visa in 2026 it is €992 a month (€11,904 a year); other visa types can need more, and the amount changes every year – check the embassy website. Health insurance is compulsory: from your first day of work or study you are insured, and for the visa you usually need travel insurance until then."
+    "ar": "لتأشيرة الدراسة ودورة اللغة وبطاقة الفرص يجب أن تثبت أن معك مالًا يكفي معيشتك. أشهر طريقة هي الحساب المجمّد: تضع المبلغ مرة واحدة وتسحب منه مبلغًا محددًا كل شهر. لتأشيرة الدراسة في 2026 المبلغ 992 يورو في الشهر (11.904 في السنة)، وقد يكون المبلغ أعلى لأنواع أخرى، وهو يتغيّر كل سنة، لذلك تأكّد من موقع السفارة. والتأمين الصحي إجباري في ألمانيا، لكن يوم بدايته يختلف من حالة إلى أخرى: مع وظيفة أو Ausbildung فيها تأمينات اجتماعية يبدأ عادةً من أول يوم في العقد، أما الطالب، ومن جاء لدورة لغة أو ببطاقة الفرص، فيشترك بنفسه. وللتأشيرة تقدّم غالبًا تأمين سفر يغطي المدة حتى ذلك اليوم.",
+    "en": "For study, language-course and Opportunity Card visas you must prove you can pay for your living costs. The usual way is a blocked account: you pay the amount in once and can withdraw a fixed sum each month. For a study visa in 2026 it is €992 a month (€11,904 a year); other visa types can need more, and the amount changes every year – check the embassy website. Health insurance is compulsory in Germany, but the day it starts depends on your case: with a job or an Ausbildung that pays social insurance it usually starts on the first day of the contract; students, language-course students and people with an Opportunity Card arrange it themselves. For the visa you usually show travel insurance that covers the time until then."
    },
    "words": [
     [
@@ -848,7 +878,12 @@
     ]
    ],
    "phase": "before",
-   "img": "frankfurt"
+   "img": "frankfurt",
+   "by": {
+    "ar": "السفارة أو القنصلية الألمانية في البلد الذي تعيش فيه",
+    "en": "the German embassy or consulate in the country where you live",
+    "de": "die deutsche Botschaft oder das Konsulat in dem Land, in dem du lebst"
+   }
   },
   {
    "id": "family",
@@ -908,7 +943,12 @@
     ]
    ],
    "phase": "before",
-   "img": "muenchen"
+   "img": "muenchen",
+   "by": {
+    "ar": "السفارة أو القنصلية الألمانية في البلد الذي تعيش فيه",
+    "en": "the German embassy or consulate in the country where you live",
+    "de": "die deutsche Botschaft oder das Konsulat in dem Land, in dem du lebst"
+   }
   },
   {
    "id": "safe",
@@ -1786,7 +1826,12 @@
      "Rundfunkbeitrag",
      "https://www.rundfunkbeitrag.de/"
     ]
-   ]
+   ],
+   "by": {
+    "ar": "شركة التأمين الصحي التي تختارها (Krankenkasse)",
+    "en": "the health insurer you choose (Krankenkasse)",
+    "de": "die Krankenkasse, die du wählst"
+   }
   },
   {
    "id": "permit",
@@ -1896,7 +1941,12 @@
      "§ 81 Aufenthaltsgesetz (Gesetzestext)",
      "https://www.gesetze-im-internet.de/aufenthg_2004/__81.html"
     ]
-   ]
+   ],
+   "by": {
+    "ar": "مكتب الأجانب (Ausländerbehörde) في مدينتك في ألمانيا",
+    "en": "the foreigners' office (Ausländerbehörde) of your city in Germany",
+    "de": "die Ausländerbehörde deiner Stadt in Deutschland"
+   }
   },
   {
    "id": "work",
@@ -2278,7 +2328,12 @@
      "BAMF – Abschlussprüfung mit Test „Leben in Deutschland“",
      "https://www.bamf.de/DE/Themen/Integration/ZugewanderteTeilnehmende/Integrationskurse/Abschlusspruefung/abschlusspruefung-node.html"
     ]
-   ]
+   ],
+   "by": {
+    "ar": "مكتب الأجانب (Ausländerbehörde) في مدينتك في ألمانيا",
+    "en": "the foreigners' office (Ausländerbehörde) of your city in Germany",
+    "de": "die Ausländerbehörde deiner Stadt in Deutschland"
+   }
   },
   {
    "id": "citizen",
@@ -2358,7 +2413,12 @@
      "Gesetz: StAG (gesetze-im-internet.de)",
      "https://www.gesetze-im-internet.de/stag/"
     ]
-   ]
+   ],
+   "by": {
+    "ar": "مكتب التجنيس (Einbürgerungsbehörde) في مدينتك في ألمانيا",
+    "en": "the naturalisation office (Einbürgerungsbehörde) of your city in Germany",
+    "de": "die Einbürgerungsbehörde deiner Stadt in Deutschland"
+   }
   }
  ],
  "watch": [

@@ -311,7 +311,7 @@
           <h4>${X.checklist}</h4>${cl.map((c, i) => `<label style="display:flex;gap:8px;align-items:flex-start;margin:6px 0"><input type="checkbox" data-ck="${st.id + i}"${ck[st.id + i] ? " checked" : ""}> <span>${esc(c)}</span></label>`).join("")}
           ${tips.length ? `<div class="card" style="background:#FFF8E6;border-color:#F3DFA8;margin-top:12px"><b>${X.tipsT}</b><ul style="margin:6px 0 0;padding-inline-start:20px">${tips.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></div>` : ""}
           ${st.beruf ? `<p><a class="btn soft sm" href="#beruf" data-gov="beruf">💼 ${X.toBeruf} ${lang === "ar" ? "←" : "→"}</a></p>` : ""}
-          ${st.links ? `<h4>${X.official}</h4>${st.links.map((l) => `<a class="pill de" style="margin:4px;white-space:normal;overflow-wrap:anywhere" target="_blank" rel="noopener" href="${esc(l[1])}">${esc(l[0])} ↗</a>`).join("")}` : ""}</details>`; };
+          ${st.links ? `<h4>${X.official}</h4>${st.links.map((l) => `<a class="pill de" style="margin:4px;white-space:normal;overflow-wrap:anywhere" target="_blank" rel="noopener" href="${esc(l[1])}">${esc(l[0])} ↗</a>`).join("")}` : ""}${st.by ? `<p class="small muted" data-by>${{ ar: ["آخر مراجعة لنا", "القرار النهائي عند"], en: ["Last checked by us", "The decision is made by"], de: ["Zuletzt von uns geprüft", "Entscheidung"] }[lang].map((t, i) => `${t}: <b>${esc(i ? tx(st.by) : dt(G.reviewed, { day: "numeric", month: "long", year: "numeric" }))}</b>`).join(" · ")}</p>` : ""}</details>`; };
       const draw = () => {
         const steps = G.steps.filter((s) => (s.phase || phases[0].id) === ph), P = phases.find((p) => p.id === ph);
         V.innerHTML = top(X.germany, `<span class="pill">${X.reviewed}: ${dt(G.reviewed, { day: "numeric", month: "long", year: "numeric" })}</span>`) + `<p class="muted">${X.deX}</p>` +
@@ -563,7 +563,13 @@
         cnt();
         V.onchange = (ev) => { if (ev.target.type === "radio") { sv.ans[ev.target.name] = +ev.target.value; keepX(); cnt(); flash(); } };
         $("#exW").oninput = (ev) => { sv.w = ev.target.value; keepX(); flash(); };
-        const end = sv.end, iv = setInterval(() => { const ck = $("#clk"); if (!ck) return clearInterval(iv); const s2 = Math.max(0, Math.round((end - Date.now()) / 1000)); ck.textContent = `${Math.floor(s2 / 60)}:${String(s2 % 60).padStart(2, "0")}`; if (!s2) { clearInterval(iv); $("#exConf").hidden = false; $("#exSend").click(); } }, 1000);
+        // the clock follows the server's deadline until the hand-in has really arrived: a failed one changes nothing about it (R-03).
+        // When the time is over the exam is sent by itself, and again every 20 seconds while the server still takes it (10 minutes)
+        const end = sv.end, grace = (att && att.grace_ms) || 0; let sending = false, again = 0;
+        const XN = { ar: ["لم يصل امتحانك بعد. إجاباتك وتسجيلك محفوظة على هذا الجهاز، والوقت مستمر. اضغط «سلّم الامتحان» مرة أخرى.", "انتهى الوقت ولم يصل امتحانك بعد. لا تغلق الصفحة: نعيد الإرسال تلقائيًا، ويُقبل حتى", "انتهى الوقت ومهلة التسليم. إذا سلّمت الآن فلن تُحسب المحاولة ناجحة.", "السبب"], en: ["Your exam has not arrived yet. Your answers and your recording are saved on this device and the clock is running. Press «Submit exam» again.", "The time is over and your exam has not arrived yet. Keep this page open: we send it again by itself, it is accepted until", "The time and the extra time are over. If you hand in now, the attempt counts as not passed.", "Reason"], de: ["Deine Prüfung ist noch nicht angekommen. Antworten und Aufnahme sind auf diesem Gerät gespeichert, die Zeit läuft weiter. Drück noch einmal «Prüfung abgeben».", "Die Zeit ist um und deine Prüfung ist noch nicht angekommen. Lass die Seite offen: Wir senden sie von selbst noch einmal. Angenommen wird sie bis", "Die Zeit und die Nachfrist sind um. Wenn du jetzt abgibst, gilt der Versuch als nicht bestanden.", "Grund"] }[lang];
+        const notSent = (why) => { sending = false; again = Date.now() + 2e4; const m = $("#exM"), b = $("#exSend"); if (!m || !b) return; const over = Date.now() >= end, out = over && Date.now() >= end + grace;
+          m.className = "msg err"; m.setAttribute("role", "alert"); m.textContent = (out ? XN[2] : over ? `${XN[1]} \u2066${new Date(end + grace).toLocaleTimeString(lang === "ar" ? "ar-EG-u-nu-latn" : lang, { hour: "2-digit", minute: "2-digit" })}\u2069.` : XN[0]) + (why ? ` (${XN[3]}: ${why})` : ""); b.disabled = false; $("#exConf").hidden = false; if (!over) b.focus(); };
+        const iv = setInterval(() => { const ck = $("#clk"); if (!ck) return clearInterval(iv); const s2 = Math.max(0, Math.round((end - Date.now()) / 1000)); ck.textContent = `${Math.floor(s2 / 60)}:${String(s2 % 60).padStart(2, "0")}`; if (!s2 && !sending && Date.now() >= again && (!again || Date.now() < end + grace)) { $("#exConf").hidden = false; $("#exSend").disabled = false; $("#exSend").click(); } }, 1000);
         V.onclick = async (ev) => {
           const tl = ev.target.closest("[data-teil]"); if (tl) { ev.preventDefault(); const el = $("#teil" + tl.dataset.teil); if (el) { window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - navOff() - ($(".exbar") ? $(".exbar").offsetHeight + 12 : 0), behavior: "smooth" }); el.setAttribute("tabindex", "-1"); el.focus({ preventScroll: true }); } return; }
           const t = ev.target.closest("button"); if (!t) return;
@@ -581,14 +587,15 @@
             $("#exConf").hidden = false; $("#exConf").scrollIntoView({ block: "center" }); $("#exSend").focus(); return; }
           if (t.id === "exBack") { $("#exConf").hidden = true; $("#exAsk").focus(); return; }
           if (t.id === "exSend") {
-            const here = DD.here(); clearInterval(iv); t.disabled = true; $("#exM").textContent = X.exGrading;
+            if (sending) return; sending = true; const here = DD.here(); t.disabled = true; $("#exM").className = "msg"; $("#exM").setAttribute("role", "status"); $("#exM").textContent = X.exGrading;
             const answers = {}; $$("input[type=radio]:checked").forEach((x) => (answers[x.name] = +x.value));
-            let audio_key = null; try { if (rec && rec.stop && $("#exRec").textContent === X.stop) { rec.stop(); await new Promise((f) => setTimeout(f, 400)); } audio_key = rec && rec.blob ? await rec.upload() : sv.ak || null; } catch { $("#exM").className = "msg err"; $("#exM").textContent = X.recFail; t.disabled = false; return; }
+            let audio_key = null; try { if (rec && rec.stop && $("#exRec").textContent === X.stop) { rec.stop(); await new Promise((f) => setTimeout(f, 400)); } audio_key = rec && rec.blob ? await rec.upload() : sv.ak || null; } catch { if (here()) notSent({ ar: "تعذّر رفع التسجيل", en: "the recording could not be uploaded", de: "die Aufnahme konnte nicht hochgeladen werden" }[lang]); return; }
             const res = await post("/api/me/exam", { answers, writing: $("#exW").value, audio_key }).catch((e) => ({ ok: false, error: e.message }));
             // already handed in (second tab, double tap) or the attempt is gone: show the current state instead of sending again
-            if (!res.ok && (res.error === "duplicate" || res.error === "no_attempt" || res.error === "not eligible")) { try { localStorage.removeItem(XK); } catch {} ME = await api("/api/me"); if (!here()) return; V.onchange = null; return views.exam(); }
+            if (!res.ok && (res.error === "duplicate" || res.error === "no_attempt" || res.error === "not eligible")) { try { localStorage.removeItem(XK); } catch {} clearInterval(iv); ME = await api("/api/me"); if (!here()) return; V.onchange = null; return views.exam(); }
             if (!here() && !res.ok) return;
-            if (!res.ok) { $("#exM").className = "msg err"; $("#exM").textContent = res.error || "✗"; t.disabled = false; return; }
+            if (!res.ok) { notSent(res.error); return; }
+            clearInterval(iv);
             try { localStorage.removeItem(XK); } catch {} if (rec) rec.forget(); if (!here()) { ME = await api("/api/me"); return; } V.onchange = null;
             if (res.pending && res.preview) { V.innerHTML = top(`${X.exam} · <span class="de">${esc(E.level)}</span>`) + `<div class="card center"><h2>👀 وضع المعاينة</h2><p class="muted">الطالب الحقيقي هنا يرى «امتحانك سُلّم، المدرّب يصحح الكتابة والكلام». في المعاينة لا شيء يُسجَّل ولا يُرسل للمدرّب.</p></div>`; return; }
             if (res.pending) { ME = await DD.on(api("/api/me")); V.innerHTML = top(`${X.exam} · <span class="de">${esc(E.level)}</span>`) + `<div class="card center"><h2>${X.exPending}</h2></div>`; return; }

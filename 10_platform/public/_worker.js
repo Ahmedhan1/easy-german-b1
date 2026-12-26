@@ -32,10 +32,16 @@ const oneRead = (env) => {
   // a write forgets the reads that name the same table; a statement that is not understood forgets everything
   const drop = (/** @type {string[]} */ T) => { if (T.includes("")) return C.clear(); for (const k of [...C.keys()]) if (T.some((t) => new RegExp("\\b" + t + "\\b", "i").test(k))) C.delete(k); }, tableOf = (/** @type {string} */ q) => (/^\s*(?:INSERT(?:\s+OR\s+\w+)?\s+INTO|UPDATE|DELETE\s+FROM|CREATE\s+(?:TABLE|(?:UNIQUE\s+)?INDEX)\s+IF\s+NOT\s+EXISTS)\s+"?(\w+)/i.exec(q) || ["", ""])[1];
   const write = async (/** @type {() => Promise<any>} */ f, /** @type {string[]} */ T) => { drop(T); try { return await f(); } finally { drop(T); } };
+  // reads that are asked for in the same moment travel together: one trip to the database instead of one each (R-09). When one of them fails they
+  // are sent again one by one, so that only the broken one reports its error
+  let Q = /** @type {{ st: any, ok: (x: any) => void, no: (e: any) => void }[]} */ ([]);
+  const flush = () => { const L = Q; Q = []; const single = () => L.forEach((x) => x.st.all().then(x.ok, x.no)); if (L.length < 2) return single();
+    db.batch(L.map((x) => x.st)).then((/** @type {any[]} */ R) => L.forEach((x, i) => x.ok(R[i])), single); };
+  const send = (/** @type {any} */ st) => new Promise((ok, no) => { if (Q.push({ st, ok, no }) === 1) Promise.resolve().then(() => {}).then(() => {}).then(() => {}).then(flush); });
   /** @param {any} st @param {string} q @param {string} key @returns {any} */
   const wrap = (st, q, key) => { const sel = /^\s*SELECT\b/i.test(q);
     const all = async () => { const m = SET1.exec(key), s = m && C.get(SETS); if (m && s) return { success: true, meta: {}, results: ((await s).results || []).filter((/** @type {any} */ x) => x.key === m[1]).map((/** @type {any} */ x) => ({ value: x.value })) };   // one setting, when all of them are read anyway
-      let p = C.get(key); if (!p) { p = st.all(); C.set(key, p); p.catch(() => { if (C.get(key) === p) C.delete(key); }); } return structuredClone(await p); };
+      let p = C.get(key); if (!p) { p = send(st); C.set(key, p); p.catch(() => { if (C.get(key) === p) C.delete(key); }); } return structuredClone(await p); };
     const w = { bind: (/** @type {any[]} */ ...a) => wrap(st.bind(...a), q, q + "\u0000" + JSON.stringify(a)),
       all: () => (sel ? all() : write(() => st.all(), [tableOf(q)])), run: () => (sel ? all() : write(() => st.run(), [tableOf(q)])), raw: (/** @type {any} */ o) => (sel ? st.raw(o) : write(() => st.raw(o), [tableOf(q)])),
       first: async (/** @type {string|undefined} */ c) => { if (!sel) return write(() => (c === undefined ? st.first() : st.first(c)), [tableOf(q)]); const r = ((await all()).results || [])[0]; return r === undefined ? null : c === undefined ? r : r[c] === undefined ? null : r[c]; } };
@@ -695,7 +701,7 @@ const MARK_RULES = `Facts you must respect: after a greeting that ends with a co
 /** @param {"ar" | "en" | "de"} L @param {boolean} speech */
 const MARK_SYS = (L, speech) => `You mark a German learner's ${speech ? "spoken answer (automatic transcript, oral exam)" : "text"} for a language school. Learners speak Arabic. You get the level, the task, its numbered points and, when the school has them, the phrases it taught and its sample answer. Taught phrases and the sample answer are always right.
 Return ONLY JSON: {"german":true,"cefr":"A1|A2|B1|B2|C1","points":["quote","quote",""],"vocabulary":0-100,"coherence":0-100,${speech ? '"fluency":0-100,' : ""}"corrections":[{"original":"...","corrected":"...","explanation":"..."}]}
-points: one entry per numbered point, in order: copy the learner's own words that deal with this point (one short sentence is enough, a different wording is fine: «Ich habe Fieber» answers «say why you cannot come», «Leider kann ich nicht kommen» or «es tut mir leid» answers «apologise»), or "" when nothing in the text deals with it; an empty list when there are no numbered points.
+points: one entry per numbered point, in order: copy the learner's own words that deal with this point (one short sentence is enough, a different wording is fine: «Ich habe Fieber» answers «say why you cannot come», «Leider kann ich nicht kommen» or «es tut mir leid» answers «apologise»), or "" when nothing in the text gives this information (a word of the point alone is not enough); an empty list when there are no numbered points.
 The numbers are relative to the target level, not to a native speaker: a learner of that level who does the task well gets 85-100. german: false only when it is empty or not German.
 corrections: ONLY real mistakes that every German teacher marks as wrong: spelling, wrong form, wrong article or case, wrong word order, a missing word that makes the sentence wrong, a word that does not mean what is needed, an unfinished sentence.
 Never a correction: politeness or register, a nicer, longer or more usual wording, another word with the same meaning, linking or shortening sentences, extra details, commas (they are checked elsewhere), line breaks, a missing name. If you are not sure that something is wrong, leave it out. No mistakes = an empty list; that is normal.
@@ -705,7 +711,10 @@ Write each explanation in ${LANG_NAME[L]}: one short sentence with the rule. The
 /** @param {"ar" | "en" | "de"} L */
 const CHECK_SYS = (L) => `You are a strict German proofreader who checks another marker's corrections. For each numbered correction decide whether the ORIGINAL fragment, exactly as it stands in the learner's sentence, is truly wrong German (grammar, spelling, word order, wrong word, unfinished) AND the corrected fragment is right. Answer false when the original is acceptable German, when it is only a matter of style, politeness or preference, or when you are unsure.
 ${MARK_RULES}
-Return ONLY JSON: {"k":[{"ok":true,"why":"..."}]} with one entry per correction in order. why = one short, factually right sentence in ${LANG_NAME[L]} that tells the learner the rule for this mistake (no guess about gender or case names if you are not sure; German words stay German); empty when ok is false.`;
+You also check another marker's claims about the task. Each numbered claim has one point of the task and the learner's words that are said to deal with it. Read these words in their sentence and in the whole text, and keep the situation of the task in mind. First decide "about": true when the text as a whole deals with the situation of the task (even in part, short or with mistakes), false when it tells about another situation or subject (task: the last holiday; text: today, a book in the park, the evening at home). Then write in "says" what concrete information they give for THIS point IN THIS situation (at most 8 words), or "" when they give none. Then "ok":
+true when the information is there: short, simple or faulty German is enough, and one sentence may deal with two points when it contains both.
+false when the words are about another situation (the task asks about the last holiday, the text is about an ordinary day at home: the walk home is not the transport of the holiday), or when they only name or repeat a word of the point without the information it asks for («Das Reiseziel ist wichtig» does not say where somebody went). Good German about another subject is false.
+Return ONLY JSON: {"about":true,"k":[{"ok":true,"why":"..."}],"p":[{"says":"...","ok":true}]} with one entry in k per correction and one entry in p per claim, in order; an empty list where there is none. why = one short, factually right sentence in ${LANG_NAME[L]} that tells the learner the rule for this mistake (no guess about gender or case names if you are not sure; German words stay German); empty when ok is false.`;
 /** letters only, small: to compare two phrases */
 const plainDe = (/** @type {any} */ s) => String(s || "").toLowerCase().replace(/[^a-zäöüßéèàç0-9]+/g, " ").trim();
 const deSentences = (/** @type {any} */ s) => String(s || "").split(/(?<=[.!?])\s+|\n+/).map(plainDe).filter(Boolean);
@@ -715,10 +724,20 @@ const MARK_STYLE = /أكثر (رسمية|لباقة|شيوعًا|شيوعا|دق
 function commaFaults(text) {
   const out = [], X = /(?<![\p{L}\p{N}-])([\p{L}\p{N}-]+)([ \t]+)(weil|dass|obwohl|wenn|ob|falls|sobald|bevor|nachdem)(?![\p{L}\p{N}-])/gu;
   const before = /^(und|oder|aber|denn|sondern|sowie|als|wie|so|nur|auch|selbst|erst|schon|noch|ohne|statt|anstatt|außer|besonders|vor|kurz|lange|immer|je|insbesondere|gerade|allem|sogar|nicht|bis|seit|ob|wenn|dass|weil|falls|doch|egal|vorausgesetzt|angenommen|jedes|mal|tag|tage|woche|wochen|stunde|stunden|minute|minuten|monat|monate|jahr|jahre|ja|nein|beispiel|etwa|vielleicht|eben|genau|einfach|bloß|zumindest|eher|außerdem|dann|oft|rothenburg)$/i;
-  for (const m of text.matchAll(X)) { if (before.test(m[1]) && !(m[3] === "obwohl" && /^nicht$/i.test(m[1]))) continue; out.push({ original: m[0], corrected: `${m[1]}, ${m[3]}`, why: m[3] }); }
+  // «nicht» belongs to the main clause («Ich komme nicht, weil …») except in «…, nicht weil …, sondern weil …»
+  const notMain = (/** @type {RegExpMatchArray} */ m) => /^nicht$/i.test(m[1]) && !/^(bevor|nachdem)$/.test(m[3]) && /[\p{L}\p{N}] +$/u.test(text.slice(0, m.index)) && !/(^|[^\p{L}])(und|oder|aber|zwar|also|vielleicht|sicher|bestimmt) +$/iu.test(text.slice(0, m.index)) && !/^[^.!?\n]*(sondern|aber)(?!\p{L})/u.test(text.slice(/** @type {number} */ (m.index)));
+  for (const m of text.matchAll(X)) { if (before.test(m[1]) && !notMain(m)) continue; out.push({ original: m[0], corrected: `${m[1]}, ${m[3]}`, why: m[3] }); }
+  // the clause stands first («Wenn du kommst, essen wir»): only the clear case, the verb that ends the clause directly before the verb and the subject of
+  // the main clause, both forms known and no comma so far. Anything less certain is left to the trainer
+  const V1 = /^(?:bin|bist|ist|sind|seid|war|warst|waren|wart|habe|hast|hat|haben|habt|hatte|hattest|hatten|hattet|werde|wirst|wird|werden|werdet|kann|kannst|können|könnt|konnte|konnten|muss|musst|müssen|müsst|musste|mussten|will|willst|wollen|wollt|wollte|wollten|soll|sollst|sollen|darf|darfst|dürfen|möchte|möchtest|möchten|mag|magst|mögen|(?:an|auf|ab|ein|mit|zurück|vorbei|her|hin)?(?:komm|geh|brauch|arbeit|wohn|lern|regn|schnei|ruf|schreib|bleib|find|mach|sag|frag|kauf|spiel|koch|trink|schein|steh|versteh|lieg|beginn|bekomm|besuch|bezahl)(?:e|st|est|t|et|en)|kommst|gibt|gibst|nimmt|nimmst|fährt|fährst|isst|liest|liest|sieht|siehst|schläft|läuft|spricht|sprichst|hilft|hilfst|trifft|weiß|weißt|kam|kamen|ging|gingen|fand|blieb)$/;
+  const V2 = /^(?:bin|bist|ist|sind|seid|war|waren|habe|hast|hat|haben|habt|hatte|hatten|werde|wirst|wird|werden|werdet|kann|kannst|können|könnt|konnte|konnten|muss|musst|müssen|müsst|musste|mussten|will|willst|wollen|wollt|wollte|wollten|soll|sollst|sollen|sollte|darf|darfst|dürfen|möchte|möchtest|möchten|würde|würden|\p{Ll}{2,}(?:e|st|t|en|ern|eln))$/u;
+  const fits = (/** @type {string} */ v, /** @type {string} */ su) => ({ ich: /(?:e|bin|war|kann|muss|will|soll|darf|weiß|ging|kam|fand|blieb)$/, du: /st$|isst$/, wir: /(?:n|sind)$/, ihr: /t$|seid$/ }[su] || /(?:t|e|n|war|kann|muss|will|soll|darf|weiß|sind|ging|kam|fand|blieb)$/).test(v);
+  for (const m of text.matchAll(/(?:^|[.!?:\n]\s*|(?:^|[.!?\n]\s*)(?:Und|Aber|Denn) )((?:Wenn|Weil|Obwohl|Falls|Sobald|Nachdem|Bevor|Als|Da|Während) [^,.;:!?\n–]*)/gu)) {
+    const w = [...m[1].matchAll(/[\p{L}\p{N}-]+/gu)].map((x) => x[0]), subj = /^(ich|du|er|es|wir|ihr|man|sie|Sie)$/; if (!/^(ich|du|er|es|wir|ihr|man|sie|Sie|mein\p{Ll}*|dein\p{Ll}*|sein\p{Ll}*|unser\p{Ll}*|der|die|das|den|dem|ein\p{Ll}*|\p{Lu}\p{Ll}+)$/u.test(w[1] || "")) continue;
+    for (let k = 3; k < w.length - 1; k++) { if (!V1.test(w[k - 1]) || !V2.test(w[k]) || !subj.test(w[k + 1]) || !fits(w[k], w[k + 1])) continue; const o = `${w[k - 1]} ${w[k]}`; if (m[1].includes(o)) out.push({ original: o, corrected: `${w[k - 1]}, ${w[k]}`, why: "" }); break; } }
   return out.filter((x, i) => out.findIndex((y) => y.original === x.original) === i);
 }
-const COMMA_WHY = { ar: (/** @type {string} */ w) => `نضع فاصلة قبل «${w}» لأن جملة جديدة تبدأ هنا.`, en: (/** @type {string} */ w) => `A comma stands before «${w}», because a new clause starts here.`, de: (/** @type {string} */ w) => `Vor «${w}» steht ein Komma, weil hier ein Nebensatz beginnt.` };
+const COMMA_WHY = { ar: (/** @type {string} */ w) => w ? `نضع فاصلة قبل «${w}» لأن جملة جديدة تبدأ هنا.` : "الجملة الفرعية انتهت هنا، فنضع فاصلة قبل فعل الجملة الرئيسية.", en: (/** @type {string} */ w) => w ? `A comma stands before «${w}», because a new clause starts here.` : "The subordinate clause ends here: a comma stands before the verb of the main clause.", de: (/** @type {string} */ w) => w ? `Vor «${w}» steht ein Komma, weil hier ein Nebensatz beginnt.` : "Hier endet der Nebensatz: Vor dem Verb des Hauptsatzes steht ein Komma." };
 /** the corrections that may be shown @param {any} list @param {string} text @param {any} [ref] @param {boolean} [speech] */
 function cleanMarks(list, text, ref, speech) {
   const T = plainDe(text), sents = deSentences(text), R = ref || {}, taught = [...(R.say || []).flatMap((/** @type {string} */ x) => x.split("…")), ...String(R.model || "").split(/\n+/)].map(plainDe).filter(Boolean);
@@ -795,17 +814,25 @@ function mockAI(system, wantJson, /** @type {any[]} */ turns = []) {
   if (system.includes("German recruiter")) return { text: JSON.stringify({ score: 68, content: 70, german: 64, politeness: 80, cefr: "B1", verdict: "ok", summary: "إجابة مفهومة ومؤدبة، لكن تحتاج مثال ملموس أكثر.", tips: ["ابدأ بجملة واضحة تجاوب على السؤال", "اذكر مثال حقيقي من عملك", "اختم بجملة عن الشركة"], corrections: [{ original: "Ich habe arbeiten im Verkauf", corrected: "Ich habe im Verkauf gearbeitet", explanation: "Perfekt: haben + Partizip في النهاية" }], better: "Ich habe zwei Jahre im Verkauf gearbeitet und spreche gern mit Kunden." }), provider: "mock" };
   // the local stand-in quotes the learner's first words for every numbered point, as the real marker does
   const ask = String((turns[0] || {}).content || ""), T0 = (ask.split(/\n(?:Transcript|Learner text):\n/)[1] || "").trim(), points = [...(/\nPoints:\n((?:\d+\. .*\n?)+)/.exec(ask) || ["", ""])[1].matchAll(/^\d+\. /gm)].map(() => T0.split(/\s+/).slice(0, 8).join(" "));
-  if (system.includes("strict German proofreader")) return { text: JSON.stringify({ k: [] }), provider: "mock" };
+  if (system.includes("strict German proofreader")) return { text: JSON.stringify({ k: [], p: [...((/\nClaims:\n([\s\S]*)$/.exec(ask) || ["", ""])[1]).matchAll(/^\d+\. point: /gm)].map(() => true) }), provider: "mock" };
   if (system.includes("oral exam)")) return { text: JSON.stringify({ points, coherence: 60, cefr: "A2", fluency: 62, grammar: 58, vocabulary: 60, task: 70, summary: "إجابة واضحة ومفهومة، لكن تحتاج جمل أطول.", tips: ["استخدم weil و dass", "اربط الجمل", "تكلّم أبطأ قليلًا"], corrections: [{ original: "ich komme aus Kairo", corrected: "Ich komme aus Kairo", explanation: "الأسماء والجمل تبدأ بحرف كبير" }] }), provider: "mock" };
   return { text: JSON.stringify({ points, cefr: "B1", score: 74, task_fulfilment: 80, grammar: 68, vocabulary: 75, coherence: 72, summary: "نص جيد ومترابط، فيه أخطاء بسيطة في ترتيب الكلمات.", strengths: ["استخدام أدوات ربط", "رأي واضح"], improve: ["ترتيب الفعل بعد weil", "حروف الجر"], corrections: [{ original: "weil ich habe keine Zeit", corrected: "weil ich keine Zeit habe", explanation: "بعد weil الفعل يذهب إلى آخر الجملة" }, { original: "Viele Grüße", corrected: "Mit freundlichen Grüßen", explanation: "خاتمة أكثر رسمية" }, { original: "Was sind die Hausaufgaben?", corrected: "Könnten Sie mir bitte die Hausaufgaben mitteilen?", explanation: "سؤال مهذب" }] }), provider: "mock" };
 }
-/** does the quote really stand in the learner's text? Letter case, punctuation and a corrected ending do not matter, invented words do
- * @param {any} quote @param {string} text */
-function quoted(quote, text) {
-  const q = plainDe(quote), T = plainDe(text); if (!q) return false; if ((" " + T + " ").includes(" " + q + " ")) return true;
-  const W = q.split(" "), have = T.split(" "); if (W.length < 3) return false;
-  const like = (/** @type {string} */ w) => have.some((h) => h === w || (w.length > 4 && h.length > 4 && h.slice(0, Math.ceil(w.length * 0.7)) === w.slice(0, Math.ceil(w.length * 0.7))));
-  return W.filter(like).length >= Math.ceil(W.length * 0.8);
+/** does the quote really stand in the learner's text? @param {any} quote @param {string} text */
+function quoted(quote, text) { return !!spanOf(quote, text); }
+/** where the quote of the marker stands in the learner's text: [from, to] in characters, or null. The words must stand there in this order and
+ * together; one word in five may differ (a corrected ending), so nothing invented and nothing put in another order passes @param {any} quote @param {string} text */
+function spanOf(quote, text) {
+  const W = plainDe(quote).split(" ").filter(Boolean), T = [...String(text || "").matchAll(/[a-zäöüßéèàç0-9]+/gi)].map((m) => ({ w: m[0].toLowerCase(), a: m.index, b: m.index + m[0].length })); if (!W.length || !T.length) return null;
+  const at = (/** @type {number} */ i, /** @type {number} */ j) => /** @type {[number, number]} */ ([T[i].a, T[j].b]);
+  for (let i = 0; i + W.length <= T.length; i++) if (W.every((w, k) => T[i + k].w === w)) return at(i, i + W.length - 1);
+  if (W.length < 3) return null;
+  const like = (/** @type {string} */ a, /** @type {string} */ b) => a === b || (a.length > 4 && b.length > 4 && a.slice(0, Math.ceil(a.length * 0.7)) === b.slice(0, Math.ceil(a.length * 0.7))), need = Math.ceil(W.length * 0.8);
+  for (let i = 0; i < T.length; i++) {   // in order, inside a window that is at most two words longer than the quote
+    let k = 0, n = 0, last = i; if (!W.slice(0, 2).some((w) => like(w, T[i].w))) continue;
+    for (let j = i; j < Math.min(T.length, i + W.length + 2) && k < W.length; j++) { const h = W.slice(k, k + 3).findIndex((w) => like(w, T[j].w)); if (h >= 0) { k += h + 1; n++; last = j; } }
+    if (n >= need) return at(i, last); }
+  return null;
 }
 /** the answer of the marker, only when it can be used: valid JSON, the list of corrections, one entry for every point and a real quote for each
  * point it calls done. Anything else is no mark at all. @param {any} o @param {number} n @param {string} text @param {boolean} speech */
@@ -821,10 +848,10 @@ async function markText(env, cfg, L, task, level, text, ref, speech = false) {
   const lg = /** @type {"ar"|"en"|"de"} */ (["ar", "en", "de"].includes(L) ? L : "ar"), R = ref || {}, words = (text.match(/[\p{L}\p{N}-]+/gu) || []).length, min = !speech && R.words ? R.words[0] : 0;
   const own = String(task || "").replace(/\s*\/\s*[^/]*[\u0600-\u06FF][^/]*$/, ""), points = /** @type {string[]} */ (R.points || own.split("\n").filter((x) => /^–\s/.test(x)).map((x) => x.replace(/^–\s*/, "")));
   if (!points.length && own.trim()) points.push("Thema der Aufgabe");   // a task without a list of points: the text has to be about it at least
-  // the sample answer itself, handed in as it stands: right by definition, no AI is asked
+  // the sample answer itself, handed in as it stands: right, but no proof that the learner can do it, so no number (R-06). No AI is asked
   const right = new Set([...deSentences(R.model), ...(R.say || []).filter((/** @type {string} */ x) => !x.includes("…")).map(plainDe)]), S = deSentences(text);
   if (!speech && R.model && S.length > 2 && S.filter((x) => !right.has(x) && x.split(" ").length > 3).length === 0 && words >= min) {
-    const P = points.map((t) => ({ t, ok: true })); return { v: 2, cefr: level, score: 100, task_fulfilment: 100, grammar: 100, vocabulary: 100, coherence: 100, copied: true, points: P, corrections: [], summary: markSays(lg, { err: 0, points: P }), provider: "school" };
+    return { v: 2, cefr: level, score: null, copied: true, points: [], corrections: [], summary: { ar: "هذا نموذج الإجابة نفسه، وهو صحيح. لا نعطيه درجة لأن الدرجة لما تكتبه أنت.", en: "This is the sample answer itself, and it is right. It gets no points: points are for what you write yourself.", de: "Das ist die Musterlösung selbst, sie ist richtig. Punkte gibt es dafür nicht: Punkte gibt es für das, was du selbst schreibst." }[lg], provider: "school" };
   }
   const q = `Target level: ${level}\nTask: ${str(R.task || own, 900)}${points.length ? "\nPoints:\n" + points.map((x, i) => `${i + 1}. ${x}`).join("\n") : ""}${(R.say || []).length ? "\nTaught phrases: " + R.say.join(" | ") : ""}${R.model ? "\nSample answer:\n" + str(R.model, 2500) : ""}${R.src ? "\nThe text the learner read or heard (its sentences are right German; content is judged against it):\n" + str(R.src, 3500) : ""}\n\n${speech ? "Transcript" : "Learner text"}:\n${text}`;
   // no usable answer twice = no mark: the caller leaves the work to the trainer, a number is never made up
@@ -832,16 +859,26 @@ async function markText(env, cfg, L, task, level, text, ref, speech = false) {
   if (bad) { const say = { evidence: "At least one entry of «points» is not in the learner's text. Copy the learner's own words exactly, or give \"\" when the text does not deal with the point.", points: `«points» must have exactly ${points.length} entries, in order.` }[bad] || "The answer was not complete. Return the whole JSON object.";
     r = await llm(env, cfg, MARK_SYS(lg, speech), [{ role: "user", content: `${q}\n\n(${say})` }], true); o = parseJson(r.text); bad = markValid(o, points.length, text, speech); }
   if (bad) throw new Error("mark: " + bad);
-  let C = cleanMarks(o.corrections, text, R, speech);
-  if (C.length) try {   // the second look: only what is confirmed as wrong stays
-    const c = await llm(env, cfg, CHECK_SYS(lg), [{ role: "user", content: `Level: ${level}\nLearner text:\n${text}\n\nCorrections:\n${C.map((x, i) => `${i + 1}. original: «${x.original}» -> corrected: «${x.corrected}»`).join("\n")}` }], true), k = (parseJson(c.text) || {}).k;
-    if (Array.isArray(k) && k.length === C.length) C = C.map((x, i) => (k[i] && k[i].why ? { ...x, explanation: str(k[i].why, 300) } : x)).filter((_, i) => k[i] !== false && !(k[i] && k[i].ok === false));
-  } catch {}
-  const missing = speech || o.german === false ? [] : commaFaults(text);   // the commas are counted here, not left to the marker
+  let C = cleanMarks(o.corrections, text, R, speech); const german = o.german !== false;
+  // what the marker calls done is read again by an independent second look, with the learner's real words at that place. Without a usable
+  // answer there is no mark: the trainer decides (R-01)
+  const E = points.map((_, i) => { const x = german && typeof o.points[i] === "string" ? spanOf(o.points[i], text) : null; return x ? text.slice(x[0], x[1]).replace(/\s+/g, " ").trim() : ""; }), claims = E.map((x, i) => (x ? i : -1)).filter((i) => i >= 0), okP = new Set();
+  if (C.length || claims.length) {
+    const ask = `Level: ${level}\nTask: ${str(R.task || own, 900)}\n${speech ? "Transcript" : "Learner text"}:\n${text}\n\nCorrections:\n${C.map((x, i) => `${i + 1}. original: «${x.original}» -> corrected: «${x.corrected}»`).join("\n") || "(none)"}\n\nClaims:\n${claims.map((i, k) => `${k + 1}. point: «${points[i]}» | learner's words: «${E[i]}»`).join("\n") || "(none)"}`;
+    const yes = (/** @type {any} */ x) => (typeof x === "boolean" ? x : x && typeof x.ok === "boolean" ? x.ok && !(typeof x.says === "string" && !x.says.trim()) : null); let seen = false;
+    for (let t = 0; t < 2 && !seen; t++) try {
+      const c = parseJson((await llm(env, cfg, CHECK_SYS(lg), [{ role: "user", content: ask + (t ? `\n\n(«p» must have exactly ${claims.length} entries, each with "says" and "ok": true or false.)` : "") }], true)).text) || {}, k = c.k, p = claims.length ? c.p : [];
+      if (!Array.isArray(p) || p.length !== claims.length || p.some((x) => yes(x) === null)) continue;
+      if (Array.isArray(k) && k.length === C.length) C = C.map((x, i) => (k[i] && k[i].why ? { ...x, explanation: str(k[i].why, 300) } : x)).filter((_, i) => k[i] !== false && !(k[i] && k[i].ok === false));
+      p.forEach((x, i) => { if (c.about !== false && yes(x)) okP.add(claims[i]); }); seen = true;
+    } catch {}
+    if (!seen && claims.length) throw new Error("mark: relevance");
+  }
+  const missing = speech || !german ? [] : commaFaults(text);   // the commas are counted here, not left to the marker
   for (const f of missing) { const i = C.findIndex((x) => x.original.includes(f.original)); if (i < 0) { if (C.length < 8) C.push({ original: f.original, corrected: f.corrected, explanation: COMMA_WHY[lg](f.why) }); } else if (!C[i].corrected.includes(f.corrected)) C[i] = { ...C[i], corrected: C[i].corrected.replace(f.original, f.corrected) }; }
   const commas = C.filter((x) => plainDe(x.original) === plainDe(x.corrected) && commaFaults(x.original).length).length;
-  const num = (/** @type {any} */ v, d = 80) => (Number.isFinite(+v) && v !== null && v !== "" ? Math.max(0, Math.min(100, Math.round(+v))) : d), good = !C.length && (!min || words >= min * 0.9), german = o.german !== false;
-  const P = points.map((t, i) => ({ t, ok: german && typeof o.points[i] === "string" && quoted(o.points[i], text) })), done = P.length ? Math.round((100 * P.filter((x) => x.ok).length) / P.length) : 0;
+  const num = (/** @type {any} */ v, d = 80) => (Number.isFinite(+v) && v !== null && v !== "" ? Math.max(0, Math.min(100, Math.round(+v))) : d), good = !C.length && (!min || words >= min * 0.9);
+  const P = points.map((t, i) => ({ t, ok: okP.has(i), ...(okP.has(i) && E[i] ? { q: str(E[i], 160) } : {}) })), done = P.length ? Math.round((100 * P.filter((x) => x.ok).length) / P.length) : 0;
   const grammar = !german ? 0 : Math.max(30, 100 - Math.round((7 * (C.length - commas * 0.7) * 30) / Math.max(30, words))), voc = !german ? 0 : Math.max(good ? 90 : 60, num(o.vocabulary)), coh = !german ? 0 : Math.max(good ? 90 : 60, num(o.coherence));
   // nothing of the task is in the text: as in the official exams good German alone does not pass
   const off = P.length > 0 && !P.some((x) => x.ok), cap = (/** @type {number} */ x) => (off ? Math.min(30, x) : x);
@@ -1253,7 +1290,7 @@ async function api(req, env, ctx, p) {
         const out = {}, lv = str(b.level, 4) || "A1";
         if (str(b.text, 4000).length > 10) out.writing = await assessWriting(env, cfg, L, str(b.task, 600), lv, str(b.text, 4000), str(b.ref, 80) ? await markRef(env, ["write", lv, str(b.ref, 80)]) : null);
         if (/^hw\/[\w.-]+$/.test(b.audio_key || "")) { const o = await env.UPLOADS.get(b.audio_key); if (o) out.speaking = await assessSpeaking(env, cfg, L, str(b.task, 600), lv, await stt(env, cfg, await o.blob(), o.httpMetadata?.contentType || "audio/webm")); }
-        if (out.writing && str(b.ref, 80)) await saveWork(env.DB, await userSession(env, req), "write", lv, str(b.ref, 80), Number.isFinite(+out.writing.score) ? Math.round(+out.writing.score) : null, { task: str(b.task, 600), text: str(b.text, 4000), ai: out.writing });
+        if (out.writing && str(b.ref, 80)) await saveWork(env.DB, await userSession(env, req), "write", lv, str(b.ref, 80), out.writing.score != null && Number.isFinite(+out.writing.score) ? Math.round(+out.writing.score) : null, { task: str(b.task, 600), text: str(b.text, 4000), ai: out.writing });
         return json({ ok: true, ai: out });
       }
       if (p === "/api/ai/chat") {
@@ -1535,7 +1572,7 @@ const EXAM = {
 const EXAM2 = {
   A1: {
     g: [["___ du heute Zeit?", ["Hast", "Habt", "Hat"], 0], ["Das ist ___ Schwester. Sie heißt Mona.", ["mein", "meine", "meinen"], 1], ["Ich möchte ___ Kaffee, bitte.", ["eine", "ein", "einen"], 2], ["___ kommst du? – Aus Ägypten.", ["Woher", "Wohin", "Wo"], 0],
-      ["Wir ___ am Sonntag lange schlafen.", ["kann", "können", "könnt"], 1], ["Der Kurs beginnt ___ neun Uhr.", ["um", "am", "im"], 0], ["Ich stehe jeden Tag um sieben Uhr ___.", ["an", "ab", "auf"], 2], ["Der Film ist langweilig. Ich finde ihn ___ gut.", ["kein", "nicht", "nichts"], 1]],
+      ["Wir ___ am Sonntag lange schlafen.", ["kann", "können", "könnt"], 1], ["Der Kurs beginnt ___ neun Uhr.", ["um", "am", "im"], 0], ["Der Wecker klingelt und ich stehe sofort ___.", ["ein", "ab", "auf"], 2], ["Der Film ist langweilig. Ich finde ihn ___ gut.", ["kein", "nicht", "nichts"], 1]],
     r: { text: "Hallo Karim,\nam Samstag habe ich Geburtstag. Ich mache eine kleine Feier bei mir zu Hause. Wir fangen um 16 Uhr an. Es gibt Kuchen und Saft, und am Abend grillen wir im Garten. Kannst du bitte einen Salat mitbringen? Du kannst mit dem Bus Nummer 12 kommen, die Haltestelle ist vor meinem Haus.\nBis Samstag!\nLisa",
       items: [["Die Feier ist in einem Restaurant.", ["richtig", "falsch"], 1], ["Die Feier beginnt am Nachmittag.", ["richtig", "falsch"], 0], ["Karim soll einen Salat mitbringen.", ["richtig", "falsch"], 0], ["Wie kann Karim zu Lisa kommen?", ["Mit dem Zug", "Mit dem Bus", "Mit der U-Bahn"], 1]] },
     h: [{ lines: [["A", "Guten Tag, hier ist die Sprachschule Müller. Ihr Kurs ist heute nicht im Raum drei. Bitte kommen Sie in den Raum sieben im zweiten Stock."]], items: [["Wer spricht?", ["Eine Arztpraxis", "Eine Sprachschule", "Ein Hotel"], 1], ["Wo ist der Kurs heute?", ["In Raum 2", "In Raum 3", "In Raum 7"], 2]] },
@@ -1564,7 +1601,7 @@ const EXAM2 = {
     s: "Sie möchten mit einem Kollegen einen Ausflug für Ihren Deutschkurs planen. Machen Sie Vorschläge: Wohin fahren Sie? Wie kommen Sie dorthin? Wer kümmert sich um das Essen? Begründen Sie.",
   },
   B2: {
-    g: [["Nicht nur die Preise, ___ auch die Löhne sind gestiegen.", ["aber", "sondern", "und"], 1], ["Der Vertrag muss bis Freitag ___ werden.", ["unterschreiben", "unterschrieben", "unterschreibt"], 1], ["Sie tut so, als ___ sie nichts gehört.", ["hätte", "hat", "wäre"], 0], ["Das ist ein Problem, ___ Lösung viel Zeit kostet.", ["deren", "dessen", "das"], 1],
+    g: [["Nicht nur die Preise, ___ auch die Löhne sind gestiegen.", ["aber", "sondern", "und"], 1], ["Der Vertrag muss bis Freitag ___ werden.", ["unterschreiben", "unterschrieben", "unterschreibt"], 1], ["Sie tut so, als ___ sie nichts gehört. (Konjunktiv II)", ["hätte", "hat", "wäre"], 0], ["Das ist ein Problem, ___ Lösung viel Zeit kostet.", ["deren", "dessen", "das"], 1],
       ["___ sie viel geübt hatte, war sie vor der Prüfung nervös.", ["Obwohl", "Trotzdem", "Dennoch"], 0], ["Die Frage lässt sich nicht einfach ___.", ["beantwortet", "zu beantworten", "beantworten"], 2], ["Er ist ___ angewiesen, dass ihm jemand hilft.", ["daran", "darauf", "damit"], 1], ["Er sagte, er ___ gestern krank gewesen. (Konjunktiv I)", ["sei", "ist", "war"], 0]],
     r: { text: "Immer mehr Betriebe erproben die Vier-Tage-Woche. Die Beschäftigten arbeiten dabei weniger Stunden, erhalten aber den vollen Lohn. Erste Pilotprojekte zeigen, dass die Produktivität in vielen Büros gleich bleibt, weil Besprechungen gekürzt und Abläufe vereinfacht werden. Auch die Zahl der Krankheitstage gehe mitunter zurück, heißt es in einem Bericht. Skeptisch äußern sich dagegen Vertreter von Branchen, in denen rund um die Uhr jemand anwesend sein muss, etwa in der Pflege. Dort lasse sich die gleiche Leistung nicht in kürzerer Zeit erbringen; man müsste also zusätzliches Personal einstellen, das schon heute fehlt.",
       items: [["Bei der beschriebenen Vier-Tage-Woche verdienen die Beschäftigten weniger.", ["richtig", "falsch"], 1], ["Warum bleibt die Produktivität in vielen Büros gleich?", ["Weil die Beschäftigten pro Tag länger arbeiten.", "Weil mehr Personal eingestellt wurde.", "Weil Besprechungen kürzer und Abläufe einfacher wurden."], 2], ["Was steht im Text über die Krankheitstage?", ["Sie nehmen manchmal ab.", "Sie nehmen immer zu.", "Sie wurden nicht untersucht."], 0], ["Welches Problem gibt es in der Pflege?", ["Die Löhne sind zu hoch.", "Es wäre mehr Personal nötig, das jedoch fehlt.", "Die Beschäftigten lehnen das Modell ab."], 1]] },
@@ -1599,7 +1636,7 @@ const examForm = (lv, form = 0) => /** @type {any} */ (form % 2 ? EXAM2 : EXAM)[
 /** first exam: form 1, the repetition: form 2, and so on @param {D1Database} DB @param {any} att */
 async function formOf(DB, att) {
   if (!att) return 0;
-  const r = /** @type {any} */ (await DB.prepare("SELECT (SELECT COUNT(*) FROM exam_attempts WHERE user_id = ?1 AND level = ?2 AND id < ?3 AND submitted IS NOT NULL) a, (SELECT COUNT(*) FROM exams WHERE user_id = ?1 AND level = ?2) e").bind(att.user_id, att.level, att.id).first());
+  const r = /** @type {any} */ (await DB.prepare("SELECT (SELECT COUNT(*) FROM exam_attempts WHERE user_id = ?1 AND level = ?2 AND id < ?3 AND submitted IS NOT NULL AND COALESCE(exam_id, -1) <> 0) a, (SELECT COUNT(*) FROM exams WHERE user_id = ?1 AND level = ?2) e").bind(att.user_id, att.level, att.id).first());
   return Math.max(r.a, r.e) % 2;
 }
 const DEFAULT_ASSIGNMENTS = {
@@ -1971,15 +2008,19 @@ async function progressOf(env, u, en, v0) {
     const raw = d.tasks[t.i]; if (raw.p) { const key = raw.p.join("/"), a = T[key], w = W[`${raw.p[1]}/${raw.p[2]}`], h = X.hw.get(key), l = (X.learn[raw.p[1]] || {})[raw.p[2]];
       o.tries = h ? int(S.get(h.asg)) || 1 : Math.max(a ? a.n : 0, w ? w.n : 0) || (l != null ? 1 : 0); o.best = h ? h.grade : a ? a.best : typeof l === "number" && l > 1 ? l : null; if (a && a.n > 1) o.first = a.first; o.at = h ? h.created : a ? a.at : w ? w.at : null; if (h) { o.hw = h.id; o.st = h.status; } if (w && w.er.length) o.er = w.er.slice(0, 30); else if (!w && !h && o.tries) o.noer = 1; }
     const m = bandCh(raw); if (m) { const cs = chapState(X, m[1], m[2]), B = X.book[m[1]]; o.of = cs.of; o.n = cs.n; o.miss = cs.ok ? [] : cs.miss; o.exs = []; const lab = Object.fromEntries(String(((X.bx || {})[m[1]] || {})[m[2]] || "").split(" ").filter(Boolean).map((x) => x.split(":")));
-      let g = 0, mx = 0, at = 0; for (const [k, e] of Object.entries((B && B.ex) || {})) { if (!k.startsWith(m[2] + ":") || !e || !e.max) continue; const id = k.slice(m[2].length + 1), z = (ER[m[1]] || {})[k]; g += e.got || 0; mx += e.max; at = Math.max(at, +e.at || 0); o.exs.push({ id, no: lab[id] ? +lab[id] : 0, got: e.got, max: e.max, n: e.n || 1, first: e.f != null && e.f !== e.got ? e.f : null, at: e.at || null, er: z && z.w ? z.w.slice(0, 12).map((/** @type {any[]} */ y) => [str(y[0], 200), str(y[1], 200), str(y[2], 200), z.ok ? 1 : 0]) : [] }); }
-      o.exs.sort((/** @type {any} */ a, /** @type {any} */ b) => (a.no || 99) - (b.no || 99) || (a.id < b.id ? -1 : 1)); if (mx) o.best = Math.round(g / mx * 100); if (at) o.at = new Date(at).toISOString(); o.txt = Object.entries(NT[m[1]] || {}).filter(([k, y]) => k.startsWith(m[2] + ":") && String(y || "").trim()).map(([, y]) => str(y, 800)).slice(0, 8); }
+      let g = 0, mx = 0, at = 0; for (const [k, e] of Object.entries((B && B.ex) || {})) { if (!k.startsWith(m[2] + ":") || !e || !e.max) continue; const id = k.slice(m[2].length + 1), z = (ER[m[1]] || {})[k]; g += e.got || 0; mx += e.max; at = Math.max(at, +e.at || 0); o.exs.push({ id, no: lab[id] ? +lab[id] : 0, got: e.got, max: e.max, n: e.n || 1, first: e.f != null && e.f !== e.got ? e.f : null, at: e.at || null, er: z && z.w ? z.w.slice(0, 12).map((/** @type {any[]} */ y) => [str(y[0], 200), str(y[1], 200), str(y[2], 200).replace(/( … undefined)+$/, ""), z.ok ? 1 : 0]) : [] }); }
+      o.exs.sort((/** @type {any} */ a, /** @type {any} */ b) => (a.no || 99) - (b.no || 99) || (a.id < b.id ? -1 : 1)); if (mx) o.best = Math.round(g / mx * 100); if (at) o.at = new Date(at).toISOString(); o.txt = Object.entries(NT[m[1]] || {}).filter(([k, y]) => k.startsWith(m[2] + ":") && String(y || "").trim()).map(([k, y]) => { const e = exNo(k.split(":")[1] || ""); return (e ? `Übung ${e}: ` : "") + str(y, 800); }).slice(0, 12); }
     if (t.pr && t.pr.pg) o.pg = t.pr.pg; if (t.pr && "q" in t.pr) o.qz = t.pr.q; return o; }) }); }
   return { v: R.v, lv: R.lv, N: R.N, pos: R.pos, far: R.far, reach: R.reach, open: int(X.open[R.v]), due: R.due, all: R.all, vols: R.vols, days };
 }
 // live sessions used in this subscription: booked places, plus sessions the trainer closed without a booking (Meet, phone, …)
 const sessUsed = async (/** @type {any} */ DB, /** @type {number} */ uid, /** @type {string} */ start) => { await dayTables(DB); return int(/** @type {any} */ (await DB.prepare("SELECT (SELECT COUNT(*) FROM bookings b JOIN slots s ON s.id = b.slot_id WHERE b.user_id = ?1 AND s.kind = 'session' AND b.status = 'booked' AND s.starts_at >= ?2) + (SELECT COUNT(*) FROM session_log WHERE user_id = ?1 AND slot_id IS NULL AND at >= ?2) n").bind(uid, start).first()).n); };
 // a place inside the platform a message or a task points to: a page of the app (#gram/A1/…) or a book page; anything else is dropped
-const placeOf = (/** @type {any} */ g) => { const x = str(g, 200); return /^#[a-z]{2,12}(\/[\w.:%~-]{1,60}){0,3}$/i.test(x) || /^\/(band\d{1,3}\/(#k\d{1,3}(\/[a-z]{4,8})?|#u=[A-Z0-9-]{3,20}(&p=\d{1,3})?)?|buch\/[a-z0-9-]{3,12})$/.test(x) ? x : null; };
+/** the number an exercise of our own books carries on the page, from its id in the saved progress: the two video exercises are 1 and 2 (app/bookex.json; tests/bookanswers.js) @param {string} id */
+const exNo = (id) => { const m = /^([ew])(\d+)$/.exec(id); return m ? int(m[2]) + (m[1] === "e" ? 2 : 0) : 0; };
+/** hand-ins from our own books up to 26 Dec named the exercises by their inner id: shown with the number printed in the book @param {any} text @param {any} ref */
+const bookTxt = (text, ref) => { let r = ref; if (typeof r === "string") try { r = JSON.parse(r); } catch { r = null; } const t = String(text || ""); return !Array.isArray(r) || r[0] !== "book" || int(r[1]) > 99 || /^■ /m.test(t) ? t : t.replace(/^Übung (\d+)(?=(?:\.\d+)?(?: \(.*\))?: )/gm, (/** @type {string} */ x, /** @type {string} */ n) => "Übung " + (int(n) + 2)).replace(/^Video ([12]): (?=\d+\/\d+$)/gm, "Übung $1 (Video): "); };
+const placeOf = (/** @type {any} */ g) => { const x = str(g, 200); return /^#[a-z]{2,12}(\/[\w.:%~-]{1,60}){0,3}$/i.test(x) || /^\/(band\d{1,3}\/(#k\d{1,3}(\/[a-z]{4,8}(\/[a-z]{1,2}\d{1,2})?)?|#u=[A-Z0-9-]{3,20}(&p=\d{1,3})?)?|buch\/[a-z0-9-]{3,12})$/.test(x) ? x : null; };
 const taskRow = (/** @type {any} */ t) => ({ id: t.id, at: t.created, by: t.by_name || "", title: t.title, note: t.note || "", go: t.go || "", due: t.due || null, done: t.done || null, answer: t.answer || "", ok: t.ok || null });
 // only the newest version of a homework is work for the trainer (a recording from the books is a homework of its own each time)
 const LATEST = "(a.src = 'shadow' OR NOT EXISTS (SELECT 1 FROM submissions nv WHERE nv.user_id = s.user_id AND nv.assignment_id = s.assignment_id AND nv.id > s.id))";
@@ -2020,7 +2061,8 @@ const VIEWS = new WeakMap();
 /** @param {Env} env @param {Request} req @returns {Promise<any>} */
 async function viewOf(env, req) {
   const c = cookies(req).ddv; if (!c) return null; const hit = VIEWS.get(req); if (hit !== undefined) return hit; let u = null;
-  try { const from = req.headers.get("Referer"); if (!(from && new URL(from).pathname.startsWith("/admin"))) {
+  // the admin pages themselves are never «as the student»; the way into his books is, though it starts there (it opened the team's own empty book)
+  try { const from = req.headers.get("Referer"); if (new URL(req.url).pathname === "/api/me/books" || !(from && new URL(from).pathname.startsWith("/admin"))) {
     const [exp, uid, who, s] = c.split("."); if (s && +exp > Date.now() && safeEq(await hmac(env.SECRET, `view:${exp}:${uid}:${who}`), s)) { const st = await adminSession(env, req);
       if (st && `${st.role}-${st.uid}` === who) { u = /** @type {any} */ (await env.DB.prepare("SELECT * FROM users WHERE id = ?1 AND role = 'student'").bind(int(uid)).first()); if (u) u._view = who; } } } } catch {}
   VIEWS.set(req, u); return u;
@@ -2359,15 +2401,15 @@ const NOTE_SRC = ["sub", "work", "exam", "book"], NOTE_GO = /** @type {Record<st
 async function noteSource(DB, u, src, sid) {
   const J = (/** @type {any} */ x) => { try { return JSON.parse(x) || {}; } catch { return {}; } }, one = (/** @type {string} */ q, /** @type {any[]} */ ...a) => /** @type {Promise<any>} */ (DB.prepare(q).bind(...a).first());
   if (src === "sub") { const x = await one("SELECT s.id, s.created, s.text, s.audio_key, s.grade, s.status, s.feedback, s.assignment_id, a.title, a.task, a.ref, a.src, a.level FROM submissions s LEFT JOIN assignments a ON a.id = s.assignment_id WHERE s.id = ?1 AND s.user_id = ?2", int(sid), u.id); if (!x) return null;
-    const r = J(x.ref), hire = x.src === "hire"; return { title: x.title || "", task: x.task || "", text: x.text || "", audio: x.audio_key || "", q: null, at: x.created, grade: x.grade, status: x.status, feedback: x.feedback || "", asg: x.src === "shadow" || x.src === "book" || hire ? null : x.assignment_id, ...(x.src === "book" ? { book: "/api/me/books?to=" + encodeURIComponent(bookTo(r)) } : {}), go: hire ? ["hire", r[0]] : x.src !== "book" && Array.isArray(r) && r.length > 1 ? r : null }; }
+    const r = J(x.ref), hire = x.src === "hire"; return { title: x.title || "", task: x.task || "", text: bookTxt(x.text, x.ref), audio: x.audio_key || "", q: null, at: x.created, grade: x.grade, status: x.status, feedback: x.feedback || "", asg: x.src === "shadow" || x.src === "book" || hire ? null : x.assignment_id, ...(x.src === "book" ? { book: "/api/me/books?to=" + encodeURIComponent(bookTo(r)) } : {}), go: hire ? ["hire", r[0]] : x.src !== "book" && Array.isArray(r) && r.length > 1 ? r : null }; }
   if (src === "work") { await workTable(DB); const x = await one("SELECT * FROM student_work WHERE id = ?1 AND user_id = ?2", int(sid), u.id); if (!x) return null; const d = J(x.data), c = x.k === "book" ? /^(\d+)-(\w+)$/.exec(x.item || "") : null;
     return { title: "", item: x.item, k: x.k, task: d.task || "", text: d.text || "", audio: "", q: d.q || null, at: x.at, grade: x.score, go: c ? ["book", c[1], /^(memo|write)$/.test(c[2]) ? "speak" : c[2]] : x.k === "kids" ? ["kids", String(x.item).replace(/-read$/, "")] : x.k === "hire" ? ["hire", x.item] : NOTE_GO[x.k] ? [NOTE_GO[x.k], x.lv, String(x.item).replace(/^[ABC][12]#\d$/, "mock")] : null }; }
   if (src === "exam") { const x = await one("SELECT id, created, level, score, detail FROM exams WHERE id = ?1 AND user_id = ?2", int(sid), u.id); if (!x) return null; const d = J(x.detail); return { title: "Prüfung " + x.level, task: "", text: d.writing || "", audio: d.audio_key || "", q: null, at: x.created, grade: x.score, go: ["exam"] }; }
   if (src === "book") { const m = /^(\d+)\.([\w:.-]{1,60})$/.exec(sid); if (!m || !u.lic_key) return null; const lic = String(u.lic_key).toUpperCase().replace(/[^A-Z0-9]/g, "").replace(/(.{4})(?=.)/g, "$1-");
     const x = await one("SELECT data, updated FROM book_progress WHERE lic_key = ?1 AND band = ?2", lic, int(m[1])); if (!x) return null; const d = J(x.data), k = m[2], n = int(m[1]), B = /** @type {any} */ (SHOP_BAND[n] || PUB_BOOKS.find((b) => b.to.startsWith(`/band${n}/`)) || {});
     let t = String((d.kb && d.kb.a && d.kb.a[k]) || (d.notes || {})[k] || ""); if (k.endsWith(":w")) try { t = JSON.parse(t).map((/** @type {any} */ z) => z[2]).filter(Boolean).join(" · "); } catch {}
-    const e = (d.ex || {})[k]; if (!t && !e) return null; const kap = k.split(":")[0], pg = k.split(":")[1] || "", url = n < 100 ? `/band${n}/#k${kap}` : `/band${n}/#u=${kap}${/^\d+$/.test(pg) ? "&p=" + pg : ""}`;
-    return { title: `${B.code || "Band " + n} · ${B.title || ""}`.trim(), task: "Kapitel " + kap.replace(/^c0*/, "").replace(/-.*/, "") + (n > 99 && /^\d+$/.test(pg) ? " · Seite " + pg : "") + (/:e\d/.test(k) ? " · Übung " + k.split(":e")[1] : ""), text: t, audio: "", q: null, at: x.updated ? new Date(x.updated).toISOString() : null, grade: e && e.max ? Math.round(e.got / e.max * 100) : null, book: "/api/me/books?to=" + encodeURIComponent(url), go: null }; }
+    const e = (d.ex || {})[k]; if (!t && !e) return null; const kap = k.split(":")[0], pg = k.split(":")[1] || "", url = n < 100 ? `/band${n}/#k${kap}${exNo(k.split(":")[1] || "") ? (k.split(":")[1][0] === "w" ? "/video/" : "/practice/") + k.split(":")[1] : ""}` : `/band${n}/#u=${kap}${/^\d+$/.test(pg) ? "&p=" + pg : ""}`;
+    return { title: `${B.code || "Band " + n} · ${B.title || ""}`.trim(), task: "Kapitel " + kap.replace(/^c0*/, "").replace(/-.*/, "") + (n > 99 && /^\d+$/.test(pg) ? " · Seite " + pg : "") + (n < 100 && exNo(k.split(":")[1] || "") ? " · Übung " + exNo(k.split(":")[1]) + (/^\d+$/.test(k.split(":")[2] || "") ? ", Frage " + (int(k.split(":")[2]) + 1) : "") : ""), text: t, audio: "", q: null, at: x.updated ? new Date(x.updated).toISOString() : null, grade: e && e.max ? Math.round(e.got / e.max * 100) : null, book: "/api/me/books?to=" + encodeURIComponent(url), go: null }; }
   return null;
 }
 const noteRow = (/** @type {any} */ n) => ({ id: n.id, at: n.created, by: n.by_role, part: n.part, a: n.a, b: n.b, quote: n.quote, fix: n.fix, body: n.body, voice: !!n.audio_key, done: n.done, seen: n.seen });
@@ -2657,7 +2699,7 @@ async function studentFile(env, u) {
     q("SELECT level, k, item, best, last FROM course_progress WHERE user_id = ?1 AND k <> 'exam' ORDER BY last DESC LIMIT 400"), q("SELECT at, items FROM activity WHERE user_id = ?1 ORDER BY id DESC LIMIT 1500"),
     lic ? q("SELECT band, data, updated FROM book_progress WHERE lic_key = ?1 ORDER BY updated DESC", lic) : [],
     q("SELECT id, at, k, lv, item, score FROM student_work WHERE user_id = ?1 ORDER BY id DESC LIMIT 400"),
-    q("SELECT s.id, s.created, s.text, s.audio_key, s.ai, s.grade, s.feedback, s.status, s.late, a.title, a.level, a.task FROM submissions s LEFT JOIN assignments a ON a.id = s.assignment_id WHERE s.user_id = ?1 ORDER BY s.id DESC LIMIT 200"),
+    q("SELECT s.id, s.created, s.text, s.audio_key, s.ai, s.grade, s.feedback, s.status, s.late, a.title, a.level, a.task, a.ref FROM submissions s LEFT JOIN assignments a ON a.id = s.assignment_id WHERE s.user_id = ?1 ORDER BY s.id DESC LIMIT 200"),
     q("SELECT id, created, level, score, passed, detail FROM exams WHERE user_id = ?1 ORDER BY id DESC LIMIT 30"),
     q("SELECT a.title, a.lv, r.opened, r.done, r.best FROM reading_progress r JOIN reading_articles a ON a.id = r.article_id WHERE r.user_id = ?1 ORDER BY r.opened DESC LIMIT 100"),
     q("SELECT COUNT(*) n, SUM(box >= 4) k FROM user_vocab WHERE user_id = ?1"), q("SELECT data FROM learn_progress WHERE user_id = ?1")]);
@@ -2688,7 +2730,7 @@ async function studentFile(env, u) {
     const m = /^([ABC][12])#(\d)$/.exec(w.item || ""); w.t = m ? `Probeprüfung ${m[1]} · ${m[2]}` : T[w.item] || w.item; }
   const nt = /** @type {Record<string, any[]>} */ ({}); await noteTables(DB); for (const n of await q("SELECT * FROM work_notes WHERE user_id = ?1 ORDER BY id")) (nt[n.src + "/" + n.src_id] = nt[n.src + "/" + n.src_id] || []).push(noteRow(n));
   for (const c of cycles) for (const x of c.les) x[4] = T[x[1]] || x[1];
-  return { user: { id: u.id, name: u.name }, cycles, notes: nt, books, work, subs: subs.map((x) => ({ ...x, ai: aiView(x.ai, x.text, "ar") })), exams: ex.map((x) => ({ ...x, detail: J(x.detail) })), reading: rd, words: { bank, saved: (vc[0] || {}).n || 0, known: (vc[0] || {}).k || 0, course: Object.keys(L.words || {}).length } };
+  return { user: { id: u.id, name: u.name }, cycles, notes: nt, books, work, subs: subs.map((x) => ({ ...x, text: bookTxt(x.text, x.ref), ai: aiView(x.ai, x.text, "ar") })), exams: ex.map((x) => ({ ...x, detail: J(x.detail) })), reading: rd, words: { bank, saved: (vc[0] || {}).n || 0, known: (vc[0] || {}).k || 0, course: Object.keys(L.words || {}).length } };
 }
 // one student's days: every try, saved change, homework, session, exam and message, newest first
 /** @param {D1Database} DB @param {any} u @param {string} from */
@@ -3799,13 +3841,17 @@ const examPassed = (detail) => { const v = Object.values(detail); return Math.ro
 // the server's, a hand-in after deadline + grace counts as a failed attempt, and one attempt is handed in exactly once.
 // Additive table (migrations/0011_exam_attempts.sql), created on first use like the other newer tables.
 const EXAM_MIN = 60, EXAM_GRACE_MS = 10 * 60e3;
+const ATTEMPT_MERGE = "UPDATE exam_attempts SET submitted = started, exam_id = 0 WHERE submitted IS NULL AND EXISTS (SELECT 1 FROM exam_attempts n WHERE n.user_id = exam_attempts.user_id AND n.level = exam_attempts.level AND n.submitted IS NULL AND n.id > exam_attempts.id)";
 let attemptsReady = false;
 /** @param {D1Database} DB */
-async function attemptTable(DB) { if (!attemptsReady) { await setUp(DB, "attempts", attemptTable0, DB); attemptsReady = true; } }
+async function attemptTable(DB) { if (!attemptsReady) { await setUp(DB, "attempts", attemptTable0, DB, ATTEMPT_MERGE); attemptsReady = true; } }
 /** @param {D1Database} DB */
 async function attemptTable0(DB) {
   await DB.prepare("CREATE TABLE IF NOT EXISTS exam_attempts (id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER NOT NULL, level TEXT NOT NULL, started TEXT NOT NULL, deadline TEXT NOT NULL, submitted TEXT, exam_id INTEGER)").run();
   await DB.prepare("CREATE INDEX IF NOT EXISTS exam_attempts_open ON exam_attempts(user_id, level, submitted)").run();
+  // one running attempt for each student and level, whatever arrives at the same moment (migration 0025). Copies from before this rule are
+  // closed first and marked with exam_id 0: the newest one, the one the student's device shows and saves its draft for, stays open
+  await DB.batch([DB.prepare(ATTEMPT_MERGE), DB.prepare("CREATE UNIQUE INDEX IF NOT EXISTS exam_attempts_one ON exam_attempts(user_id, level) WHERE submitted IS NULL")]);
   attemptsReady = true;
 }
 /** @param {D1Database} DB @param {number} uid @param {string} lv */
@@ -4132,7 +4178,7 @@ async function studentApi(req, env, p, ctx) {
   }
   if (p === "/api/me/books" && Mth === "GET") {
     const base = String(((await getSettings(env)).links || {}).books || "https://books.dabeideutsch.com/").replace(/\/?$/, "/");
-    const to = /^\/(a1|a2|b1|b2|kompass\/(a1|a2|b1|b2)|band\d{1,3}\/(#k\d{1,3}(\/[a-z]{4,8})?|#u=[A-Z0-9-]{3,20}(&p=\d{1,3})?|\?review=1)?|buch\/(beg-a1|beg-a2|beg-b1|erk-b2))?$/.test(new URL(req.url).searchParams.get("to") || "") ? new URL(req.url).searchParams.get("to") : "/";
+    const to = /^\/(a1|a2|b1|b2|kompass\/(a1|a2|b1|b2)|band\d{1,3}\/(#k\d{1,3}(\/[a-z]{4,8}(\/[a-z]{1,2}\d{1,2})?)?|#u=[A-Z0-9-]{3,20}(&p=\d{1,3})?|\?review=1)?|buch\/(beg-a1|beg-a2|beg-b1|erk-b2))?$/.test(new URL(req.url).searchParams.get("to") || "") ? new URL(req.url).searchParams.get("to") : "/";
     const go = (loc) => new Response(null, { status: 302, headers: { Location: loc, "Cache-Control": "no-store", "Referrer-Policy": "no-referrer" } });
     // the site language (i18n.js adds ?lang= to every link to the books) goes to the books site, which keeps it in its own cookie
     const lg = ["ar", "en", "de"].includes(new URL(req.url).searchParams.get("lang") || "") ? new URL(req.url).searchParams.get("lang") : "";
@@ -4429,7 +4475,7 @@ async function studentApi(req, env, p, ctx) {
       return { ...own, ai: aiView(row.ai, row.text, lang(u.lang), row.mdl), notes: NC.get(String(row.id)) || 0 };
     };
     const BKS = (await DB.prepare("SELECT s.id, s.created, s.text, s.status, s.grade, s.feedback, a.title, a.ref FROM submissions s JOIN assignments a ON a.id = s.assignment_id WHERE a.src = 'book' AND s.id IN (SELECT MAX(id) FROM submissions WHERE user_id = ?1 GROUP BY assignment_id) ORDER BY s.id DESC LIMIT 60").bind(u.id).all()).results || [];
-    return json({ ok: true, books: BKS.map((/** @type {any} */ x) => ({ id: x.id, created: x.created, title: x.title, text: x.text, status: x.status, grade: x.grade, feedback: x.feedback, notes: NC.get(String(x.id)) || 0, to: bookTo(x.ref) })), receipts: receiptsOn(env), level, week, start: enr.start, pass: CPASS, course: CS ? { cur: CS.cur, gate: CS.gate } : null, before: CY ? { since: CY.since, hw: CY.hw || 0, les: CY.cp || 0 } : null, items: as.map((a) => { const every = subs.filter((x) => x.assignment_id === a.id), mine = every.filter((x) => String(x.created) > from), s = mine[mine.length - 1]; const due = new Date(start + a.due_days * 864e5).toISOString();
+    return json({ ok: true, books: BKS.map((/** @type {any} */ x) => ({ id: x.id, created: x.created, title: x.title, text: bookTxt(x.text, x.ref), status: x.status, grade: x.grade, feedback: x.feedback, notes: NC.get(String(x.id)) || 0, to: bookTo(x.ref) })), receipts: receiptsOn(env), level, week, start: enr.start, pass: CPASS, course: CS ? { cur: CS.cur, gate: CS.gate } : null, before: CY ? { since: CY.since, hw: CY.hw || 0, les: CY.cp || 0 } : null, items: as.map((a) => { const every = subs.filter((x) => x.assignment_id === a.id), mine = every.filter((x) => String(x.created) > from), s = mine[mine.length - 1]; const due = new Date(start + a.due_days * 864e5).toISOString();
       const status = s ? (s.status === "redo" && Date.parse(due) < Date.now() ? "redo" : s.status) : solved(a) ? "done" : Date.parse(due) < Date.now() ? "late" : "open";
       return { id: a.id, title: a.title, task: a.task, kind: a.kind, week: a.week, skill: a.skill || (a.kind === "audio" ? "sprechen" : "schreiben"), required: a.required, ref: ref(a.ref), due, status, lock: lockOf(a.id), mark: markOf(a.id),
         model: s && s.status !== "redo" ? a.model || null : null, has_model: !!a.model,
@@ -4541,9 +4587,9 @@ async function studentApi(req, env, p, ctx) {
   }
   // a chapter or the pages of a course book, handed in from the book: a homework of its own per place, a new version replaces the old one
   if (p === "/api/me/bookwork" && Mth === "POST") {
-    if (isPreview) return json({ ok: false, preview: true, error: "وضع المعاينة: زر التسليم يعمل عند الطالب ويصل لمدرّبه. من هنا لا يُرسل شيء." }); await hwTables(env);
+    if (isPreview) return json({ ok: false, preview: true, error: "وضع المعاينة: زر التسليم يعمل عند الطالب ويصل لمدرّبه. من هنا لا يُرسل شيء." }); if (u._view) return json({ ok: false, error: "إنت فاتح كتاب الطالب للمشاهدة بس. التسليم من حسابه هو." }); await hwTables(env);
     if (await limited(env, "bkw:" + u.id, 60, 86400)) return json({ ok: false, error: msg(req, "many") }, 429);
-    const b = await body(req, 20000), band = int(b.band), B = bandInfo(band), E = await entitlements(env, req, u), text = str(b.text, 5000).trim(), k = int(b.k), a0 = int(b.from), z0 = int(b.to), unit = /^[A-Z0-9-]{3,20}$/i.test(b.unit || "") ? String(b.unit) : "";
+    const b = await body(req, 90000), band = int(b.band), B = bandInfo(band), E = await entitlements(env, req, u), text = str(b.text, 30000).trim(), k = int(b.k), a0 = int(b.from), z0 = int(b.to), unit = /^[A-Z0-9-]{3,20}$/i.test(b.unit || "") ? String(b.unit) : "";
     if (!B || !(E.all || (E.levels || []).includes(B.level)) || !(k || (unit && a0 > 0 && z0 >= a0))) return json({ ok: false }, 400);
     if (text.length < 2) return json({ ok: false, error: Mfor(req, b).empty }, 400);
     const pl = k ? "k" + k : a0 + "-" + z0, ref = JSON.stringify(k ? ["book", String(band), pl] : ["book", String(band), pl, unit]);
@@ -4601,7 +4647,12 @@ async function studentApi(req, env, p, ctx) {
       if (b0.action === "start") {
         if (!stt0.eligible) return json({ ok: false, error: "not eligible", status: stt0 }, 403);
         let a = att0;
-        if (!a) { const st = Date.now(); a = await DB.prepare("INSERT INTO exam_attempts (user_id, level, started, deadline) VALUES (?1,?2,?3,?4) RETURNING *").bind(u.id, lv, new Date(st).toISOString(), new Date(st + EXAM_MIN * 60e3).toISOString()).first(); }
+        // several clicks at once: the database lets exactly one row in, everybody reads that row afterwards (R-02). No new attempt either
+        // while the last one is being marked (it is closed, its result is not written yet)
+        if (!a) { const st = Date.now();
+          await DB.prepare("INSERT INTO exam_attempts (user_id, level, started, deadline) SELECT ?1,?2,?3,?4 WHERE NOT EXISTS (SELECT 1 FROM exam_attempts WHERE user_id = ?1 AND level = ?2 AND (submitted IS NULL OR (exam_id IS NULL AND submitted > ?5))) ON CONFLICT DO NOTHING").bind(u.id, lv, new Date(st).toISOString(), new Date(st + EXAM_MIN * 60e3).toISOString(), new Date(st - 3 * 60e3).toISOString()).run();
+          a = await openAttempt(DB, u.id, lv);
+          if (!a) return json({ ok: false, error: tri("امتحانك وصلنا ويجري تصحيحه الآن. انتظر دقيقة ثم حدّث الصفحة.", "Your exam has arrived and is being marked. Wait a minute, then reload the page.", "Deine Prüfung ist angekommen und wird gerade korrigiert. Warte eine Minute und lade die Seite neu.")[lang(new URL(req.url).searchParams.get("lang") || u.lang)] }, 409); }
         return json({ ok: true, exam: examPublic(lv, await formOf(DB, a)), attempt: attemptPub(a) });
       }
       req = new Request(req.url, { method: "POST", headers: req.headers, body: JSON.stringify(b0) });
@@ -4954,7 +5005,7 @@ async function staffApi(req, env, p, staff) {
       all("SELECT * FROM work_notes WHERE user_id = ?1 AND src = 'sub' ORDER BY id"), all("SELECT * FROM session_log WHERE user_id = ?1 ORDER BY id DESC LIMIT 100"),
       all("SELECT l.id, b.id bid, l.starts_at, l.minutes, l.title, l.link, l.host, b.attended, b.status FROM bookings b JOIN slots l ON l.id = b.slot_id WHERE b.user_id = ?1 AND l.kind = 'session' AND b.status = 'booked' ORDER BY l.starts_at DESC LIMIT 30"), all("SELECT COUNT(*) n FROM messages WHERE user_id = ?1 AND sender = 'student' AND seen = 0")]);
     const nb = /** @type {Record<string, any[]>} */ ({}); for (const n of nt) (nb[n.src_id] = nb[n.src_id] || []).push(noteRow(n));
-    const by = /** @type {Map<any, any>} */ (new Map()); for (const s of subs) { const k = s.src === "shadow" ? "s" + s.id : s.asg; if (!by.has(k)) by.set(k, { asg: s.asg, title: s.title, task: s.task, level: s.level, week: s.week, skill: s.skill, required: s.required, src: s.src, model: s.model, ref: s.ref, v: [] }); by.get(k).v.push({ id: s.id, at: s.created, text: s.text, audio: !!s.audio_key, audio_key: s.audio_key, ai: aiView(s.ai, s.text, "ar", s.model), grade: s.grade, feedback: s.feedback, status: s.status, late: s.late, reviewed: s.reviewed, notes: nb[s.id] || [] }); }
+    const by = /** @type {Map<any, any>} */ (new Map()); for (const s of subs) { const k = s.src === "shadow" ? "s" + s.id : s.asg; if (!by.has(k)) by.set(k, { asg: s.asg, title: s.title, task: s.task, level: s.level, week: s.week, skill: s.skill, required: s.required, src: s.src, model: s.model, ref: s.ref, v: [] }); by.get(k).v.push({ id: s.id, at: s.created, text: bookTxt(s.text, s.ref), audio: !!s.audio_key, audio_key: s.audio_key, ai: aiView(s.ai, s.text, "ar", s.model), grade: s.grade, feedback: s.feedback, status: s.status, late: s.late, reviewed: s.reviewed, notes: nb[s.id] || [] }); }
     const wk = R ? R.day.w : 0, todo = R && CWEEKS[R.lv] && en ? (await assignmentsFor(env, R.lv)).filter((/** @type {any} */ a) => a.required && a.src !== "hire" && !by.has(a.id)).map((/** @type {any} */ a) => ({ asg: a.id, title: a.title, task: a.task, week: a.week, skill: a.skill, now: a.week <= wk })) : [];
     return json({ ok: true, user: { id: uid, name: u.name, phone: u.phone, last_seen: u.last_seen, note: u.note, trainer: u.trainer, trainer_id: u.trainer_id, lang: u.lang }, pkg: en ? en.package : null, level: en ? en.current_level : null, start: en ? en.start : null, end: en ? en.end : null, day: R, sum: doneSum(X, R), tasks: X.tasks.slice(-60).map(taskRow), hw: [...by.values()], todo, unread: um[0].n,
       sessions: { used: en ? await sessUsed(DB, uid, en.start) : 0, total: en ? en.sessions_total : 0, log: sl, booked: bk, n: 1 + (R ? sl.filter((/** @type {any} */ x) => x.vol === R.v) : sl).reduce((/** @type {number} */ m, /** @type {any} */ x) => Math.max(m, int(x.n)), 0) } }, 200, { "Cache-Control": "no-store" });
@@ -5321,7 +5372,7 @@ async function staffApi(req, env, p, staff) {
         if (!perLevel.has(st.current_level)) perLevel.set(st.current_level, await assignmentsFor(env, st.current_level));
         const as = perLevel.get(st.current_level), done = doneBy.get(st.id) || new Set(), from = levelFrom(st, st.current_level, st.lv_from);   // the same start as on the student's own page
         const od = as.filter((a) => a.required && !done.has(a.id) && from + a.due_days * 864e5 < Date.now()); if (od.length) overdue.push({ id: st.id, name: st.name, phone: st.phone, current_level: st.current_level, start: st.start, overdue: od.map((a) => a.title) }); }
-      return json({ items: r.map((x) => ({ ...x, ai: aiView(x.ai, x.text, "ar", x.model), notes: nb[x.id] || [] })), overdue, total: int(wait && wait.n), oldest: (wait && wait.old) || null });
+      return json({ items: r.map((x) => ({ ...x, text: bookTxt(x.text, x.ref), ai: aiView(x.ai, x.text, "ar", x.model), notes: nb[x.id] || [] })), overdue, total: int(wait && wait.n), oldest: (wait && wait.old) || null });
     }
     const b = await body(req, 8000);
     const sub = await DB.prepare("SELECT s.user_id, s.status, s.grade, s.feedback, a.title, (SELECT COUNT(*) FROM work_notes n WHERE n.src = 'sub' AND n.src_id = CAST(s.id AS TEXT)) notes FROM submissions s LEFT JOIN assignments a ON a.id = s.assignment_id WHERE s.id = ?1").bind(int(b.id)).first();
@@ -6348,7 +6399,7 @@ function meterEnv(env, path) {
     const v = t[k]; return typeof v === "function" ? v.bind(t) : v; } }); real.set(w, st); return w; };
   const db = env.DB, DB = new Proxy(db, { get(t, k) {
     if (k === "prepare") return (/** @type {string} */ q) => wrap(t.prepare(q), q);
-    if (k === "batch") return async (/** @type {any[]} */ list) => { const r = await t.batch(list.map((x) => real.get(x) || x)); for (const x of r) log("d1", x.meta?.rows_read || 0, x.meta?.rows_written || 0); return r; };
+    if (k === "batch") return async (/** @type {any[]} */ list) => { const r = await t.batch(list.map((x) => real.get(x) || x)); log("trip"); for (const x of r) log("d1", x.meta?.rows_read || 0, x.meta?.rows_written || 0); return r; };
     if (k === "exec") return async (/** @type {string} */ q) => { log("d1exec"); return t.exec(q); };
     const v = /** @type {any} */ (t)[k]; return typeof v === "function" ? v.bind(t) : v; } });
   /** @param {any} b @param {string} n */

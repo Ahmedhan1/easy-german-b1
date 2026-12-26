@@ -15,19 +15,39 @@ const jar = (r, c = '') => { const m = {}; for (const p of c.split('; ').filter(
   return Object.entries(m).filter(([, v]) => v).map(([k, v]) => k + '=' + v).join('; '); };
 const call = async (path, body, cookie = '') => { const r = await fetch(L + path, { method: body ? 'POST' : 'GET', headers: { 'content-type': 'application/json', ...(cookie ? { Cookie: cookie } : {}) }, body: body ? JSON.stringify(body) : undefined, redirect: 'manual' }).catch((e) => { throw new Error(`${path}: ${e.message} ${e.cause ? e.cause.code : ''}`); }); let j = null; try { j = await r.clone().json(); } catch {} return { r, j, c: jar(r, cookie) }; };
 const stamp = () => String(Date.now()).slice(-7) + Math.floor(Math.random() * 90 + 10);
-const reg = async (tag, email) => { const ts = stamp(); email = email || `ex${tag}${ts}@example.com`;
+const reg = async (tag, email) => { const ts = stamp(); email = email || `ex${tag.toLowerCase()}${ts}@example.com`;
   const x = await call('/api/auth/register', { first_name: 'Exam', last_name: tag, phone: '0109' + ts.slice(-7), email, password: 'secret123', country: 'Egypt', city: 'Cairo', birth_date: '1995-01-01', birth_place: 'Cairo', lang: 'en' });
   if (!x.j || !x.j.ok) throw new Error('register ' + JSON.stringify(x.j)); return { c: x.c, email, uid: sql(`SELECT id FROM users WHERE email = '${email}'`)[0].id }; };
 (async () => {
   sql('DELETE FROM hits');
   const A = (await call('/api/admin/login', { password: process.env.ADMIN_PW || 'local-test-pass-123' })).c;
   // an enrolled A1 student whose required homework is all done: the level exam is open
-  const ready = async (tag) => { const s = await reg(tag);
-    const e = await call('/api/admin/students', { id: s.uid, action: 'enroll', levels: ['A1'], package: 'test', months: 1, sessions: 0, trainer_id: '' }, A); if (!e.j || !e.j.ok) throw new Error('enrol ' + JSON.stringify(e.j));
+  const ready = async (tag, lv = 'A1') => { const s = await reg(tag);
+    const e = await call('/api/admin/students', { id: s.uid, action: 'enroll', levels: [lv], package: 'test', months: 1, sessions: 0, trainer_id: '' }, A); if (!e.j || !e.j.ok) throw new Error('enrol ' + JSON.stringify(e.j));
     await call('/api/me/assignments', null, s.c);
     // one statement (a long pause between requests lets the server close the kept-alive connection)
-    sql(`INSERT INTO submissions (user_id, assignment_id, created, text, status) SELECT ${s.uid}, id, '2026-01-01T00:00:00Z', 'done in the test', 'reviewed' FROM assignments WHERE level = 'A1' AND active = 1 AND COALESCE(required, 1) = 1`);
+    sql(`INSERT INTO submissions (user_id, assignment_id, created, text, status) SELECT ${s.uid}, id, '2026-01-01T00:00:00Z', 'done in the test', 'reviewed' FROM assignments WHERE level = '${lv}' AND active = 1 AND COALESCE(required, 1) = 1`);
     return s; };
+
+  const S0 = await ready('form');
+  // ---- R-02: eight clicks on «start» at the same moment open one attempt, on every level; a hand-in at the same moment as a start opens no second one
+  for (const lv of ['A1', 'A2', 'B1', 'B2', 'C1']) {
+    const P = await ready('p' + lv, lv), R = await Promise.all(Array.from({ length: 8 }, () => call('/api/me/exam', { action: 'start' }, P.c))), ids = new Set(R.map((x) => x.j && x.j.attempt && x.j.attempt.id)), ends = new Set(R.map((x) => x.j && x.j.attempt && x.j.attempt.deadline));
+    const n = sql(`SELECT COUNT(*) n FROM exam_attempts WHERE user_id = ${P.uid}`)[0].n, again = (await call('/api/me/exam', null, P.c)).j;
+    ok(`R-02 ${lv}: 8 starts at once → one attempt, one deadline, one set of questions`, R.every((x) => x.r.status === 200) && ids.size === 1 && ends.size === 1 && n === 1 && new Set(R.map((x) => JSON.stringify(x.j.exam))).size === 1, `ids ${ids.size}, rows ${n}, status ${[...new Set(R.map((x) => x.r.status))]}`);
+    ok(`R-02 ${lv}: a refresh shows the same attempt`, again.attempt && ids.has(again.attempt.id));
+    const M = await Promise.all([call('/api/me/exam', { answers: { g0: 0 }, writing: '', audio_key: null, lang: 'en' }, P.c), ...Array.from({ length: 4 }, () => call('/api/me/exam', { action: 'start' }, P.c))]);
+    const f = sql(`SELECT (SELECT COUNT(*) FROM exams WHERE user_id = ${P.uid}) e, (SELECT COUNT(*) FROM exam_attempts WHERE user_id = ${P.uid}) a, (SELECT COUNT(*) FROM exam_attempts WHERE user_id = ${P.uid} AND submitted IS NULL) o`)[0];
+    ok(`R-02 ${lv}: handing in while other clicks start again leaves one result and no open attempt`, M[0].j.ok && f.e === 1 && f.a === 1 && f.o === 0, JSON.stringify(f));
+  }
+  // copies from before the rule: closed, not deleted, the newest stays
+  { const P = await ready('dup'); sql('DROP INDEX IF EXISTS exam_attempts_one'); const t = new Date().toISOString(), d = new Date(Date.now() + 36e5).toISOString();
+    sql(`INSERT INTO exam_attempts (user_id, level, started, deadline) VALUES (${P.uid},'A1','${t}','${d}'),(${P.uid},'A1','${t}','${d}'),(${P.uid},'A1','${t}','${d}')`);
+    const F = require('fs').readFileSync(ROOT + '/migrations/0025_one_open_attempt.sql', 'utf8').split('\n').filter((l) => !l.startsWith('--')).join(' '); sql(F.split(';')[0]); sql(F.split(';')[1]);
+    const r = sql(`SELECT id, submitted, exam_id FROM exam_attempts WHERE user_id = ${P.uid} ORDER BY id`), g0 = (await call('/api/me/exam', null, P.c)).j;
+    ok('R-02 older copies are closed, the newest one goes on', r.length === 3 && r.filter((x) => !x.submitted).length === 1 && !r[2].submitted && r[0].exam_id === 0 && g0.attempt.id === r[2].id, JSON.stringify(r.map((x) => x.exam_id)));
+    const first = (await call('/api/me/exam', { action: 'start' }, S0.c)).j, form1 = JSON.stringify(first.exam.grammar);
+    ok('R-02 closed copies do not count as a first try (the student still gets form 1)', JSON.stringify(g0.exam.grammar) === form1); }
 
   // ---- EX-05: questions only with a server attempt, deadline from the server
   const S = await ready('a');
