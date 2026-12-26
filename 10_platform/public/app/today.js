@@ -122,11 +122,12 @@ window.DDToday = (X) => {
   }
   // the next step: a step without an exercise is ticked here, a lesson has to be passed
   async function next(t, skip) {
+    const here = DD.here(), gone = () => !here();   // whoever has opened another page meanwhile stays there
     // the server has already said «passed» or the work is saved: on to the next step at once, saving goes on behind it (a slow connection never holds the student)
     const soon = (q, ms) => Promise.race([q, new Promise((r) => setTimeout(r, ms))]);
-    if (t && t.ok) { const L = must(), y = L.find((x) => !x.ok && L.indexOf(x) > L.indexOf(t)) || L.find((x) => !x.ok), q = kit.flush(); if (y) { if (at(y)) await soon(q, 4000); return goto(y); } await soon(q, 8000); return toDay(); }
+    if (t && t.ok) { const L = must(), y = L.find((x) => !x.ok && L.indexOf(x) > L.indexOf(t)) || L.find((x) => !x.ok), q = kit.flush(); if (y) { if (at(y)) await soon(q, 4000); return gone() ? 0 : goto(y); } await soon(q, 8000); return gone() ? 0 : toDay(); }
     const v = D.v, n = D.n; if (t && !t.ok && (t.man || (skip && PV))) { t.ok = true; await tick(t.i, true); } else { await kit.flush(); api.drop(); }
-    await load().catch(() => null); if (!D || !D.day || D.v !== v || D.n !== n) return toDay();
+    await load().catch(() => null); if (gone()) return; if (!D || !D.day || D.v !== v || D.n !== n) return toDay();
     const y = t && D.day.tasks.find((z) => z.i === t.i); if (y && (t.p || t.bp) && !y.ok && !(skip && PV)) { X.note(T[W[open0()][1]]); return spot() || hand() || V.querySelector("#dIn, .fc, .qz") || [...V.querySelectorAll(".btn.gold")].some((x) => !x.closest("#stepBar, #stepEnd")) ? toEx() : toDay(); }   // not done yet: say what is missing and go there
     const c = cur(); c ? goto(c) : toDay();
   }
