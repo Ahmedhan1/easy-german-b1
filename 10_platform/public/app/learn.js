@@ -735,7 +735,7 @@ const KIND = { gespraech: "", telefon: "", durchsage: "", interview: "", monolog
       V.onclick = (e) => { onLv(e); };
     };
     if (st.done) return showResult();
-    const handIn = () => { stopClock(); hush(); st.done = true; keep(); const r = result(), n = Object.keys(r).length;
+    const handIn = () => { stopClock(); hush(); st.done = true; keep(); if (st.t0 && window.DRec) DRec(() => {}, KEY + "_rec" + st.t0).forget(); const r = result(), n = Object.keys(r).length;
       P.mock = P.mock || {}; P.mock[lv] = Math.round(Object.values(r).reduce((s, v) => s + v, 0) / n); setBest(lv, no, P.mock[lv]); P.mock[lv + ":n"] = +(P.mock[lv + ":n"] || 0) + 1; tick(); save(); flush(); dispatchEvent(new CustomEvent("dd:done", { detail: { k: "mock", id: lv, v: 1 } })); work("mock", lv, lv + "#" + no, P.mock[lv], { q: QS.map((q) => { const y = st.ans[q.k]; return [q.m + ": " + q.q, y == null ? "" : q.o[y], y === q.a, q.o[q.a]]; }), text: st.text.trim(), task: WT.t });   /* an exam result goes to the server at once */ showResult(); };
     const render = () => {
       stopClock(); hush(); const m = st.mod;
@@ -766,7 +766,7 @@ const KIND = { gespraech: "", telefon: "", durchsage: "", interview: "", monolog
       iv = setInterval(() => { const c = $("#mkClk"); if (!c) return stopClock(); const left = st.end[m] - Date.now(); c.textContent = clk(left); if (left <= 0) { stopClock(); hush(); const ni = modsOf.indexOf(m); if (ni < modsOf.length - 1) { st.mod = modsOf[ni + 1]; keep(); render(); } else render(); } }, 1000);
       V.querySelectorAll("[data-chk]").forEach((c) => (c.onchange = () => { st.chk[c.dataset.chk] = c.checked; keep(); }));
       const ta = $("#mkW"); if (ta) ta.oninput = () => { st.text = ta.value; keep(); $("#mkWc").textContent = MX.words((ta.value.match(/[A-Za-zÄÖÜäöüß]+/g) || []).length, WT.words[0], WT.words[1]); };
-      if ($("#mkRec")) { const Rr = DRec((s2, t2, url) => { const b = $("#mkRec"); if (!b) return; if (s2 === "rec") { b.textContent = MX.recStop; $("#mkRt").textContent = clk(t2 * 1000); } else { b.textContent = MX.rec; if (url) { const a = $("#mkAu"); a.src = url; a.style.display = "block"; } } });
+      if ($("#mkRec")) { const Rr = DRec((s2, t2, url) => { const b = $("#mkRec"); if (!b) return; if (s2 === "rec") { b.textContent = MX.recStop; $("#mkRt").textContent = clk(t2 * 1000); } else { b.textContent = MX.rec; if (url) { const a = $("#mkAu"); a.src = url; a.style.display = "block"; } } }, KEY + "_rec" + (st.t0 = st.t0 || Date.now())); keep(); Rr.restore().then((y) => { const a = $("#mkAu"); if (y && a) { a.src = Rr.url; a.style.display = "block"; } });   // the recording is still there after a reload
         $("#mkRec").onclick = () => { hush(); Rr.toggle().catch(() => { $("#mkRt").textContent = MX.noRec; }); }; }
       V.onclick = (e) => {
         const o = e.target.closest("[data-mo]"); if (o && !o.disabled) { st.ans[o.dataset.mo] = +o.dataset.i; keep(); o.parentElement.querySelectorAll(".o").forEach((b) => b.classList.toggle("sel", b === o)); return; }

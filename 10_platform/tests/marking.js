@@ -33,6 +33,7 @@ const WT = J('/learn/writing.json').tasks, SU = J('/learn/speaking.json').units,
   const old = M.aiView(JSON.stringify({ writing: { score: 60, summary: 'نص جيد لكن استخدم أسلوبًا رسميًا', tips: ['x'], improve: ['y'], corrections: [mk('Viele Grüße', 'Mit freundlichen Grüßen'), mk('Ich bin krank.', 'Ich bin leider krank.'), mk('Was sind die Hausaufgaben?', 'Wie sind die Aufgaben?'), mk('Ich bin krank', 'Ich bin leider sehr krank'), mk('Hobby', 'Freizeit')], improved_text: 'z' } }), T, 'ar', by('a1-w1').model + '\nWas sind die Hausaufgaben?');
   ok('an old result shows no false correction', old.writing.score === 60 && !old.writing.tips && !old.writing.corrections.some((x) => /Grüße|Hausaufgaben/.test(x.original)), old);
   ok('an old result keeps a real mistake', M.aiView({ writing: { corrections: [mk('im Riad', 'in Riad'), mk('mit seiner Familie', 'mit ihrer Familie'), mk('Aegypten', 'Ägypten'), mk('fahren Fahrrad', 'Fahrrad fahren')] } }, 'Ich wohne im Riad. Sie lebt mit seiner Familie in Aegypten. Ich mag fahren Fahrrad.', 'ar').writing.corrections.length === 4);
+  await fixtures();
   if (process.env.BASE) await api(); console.log(`${n} passed, ${bad} failed`); process.exit(bad ? 1 : 0);
 })();
 async function api() {
@@ -51,4 +52,22 @@ async function api() {
   sql(`UPDATE submissions SET ai = '${JSON.stringify({ writing: { score: 62, summary: 'alt', tips: ['Schreibstil'], corrections: [mk('Viele Grüße', 'Mit freundlichen Grüßen'), mk('Liebe Frau Wagner', 'Sehr geehrte Frau Wagner')] } })}' WHERE id = ${rows().at(-1).id}`);
   const s1 = (await items()).find((x) => x.id === X.id).submission.ai.writing; ok('student: the old false corrections are gone', !s1.corrections.length && !s1.tips && /لا توجد أخطاء/.test(s1.summary), s1);
   const q = (await call('/api/admin/queue', null, A)).j, it = ((q && q.items) || []).find((x) => x.user_id === uid); ok('trainer: the same clean result', it && !it.ai.writing.corrections.length, q && Object.keys(q));
+}
+// ---- what the marking service sends back is checked before it becomes a mark (the service itself is replaced here by fixed answers)
+async function fixtures() {
+  const X = (n, e) => W.slice(W.indexOf(n), W.indexOf(e, W.indexOf(n))), src = X('const plainDe =', '/** what the school itself') + X('function quoted(', '/** @param {any} env @param {any} cfg @param {any} L @param {string} task @param {string} level @param {string} text @param {any} [ref] */\nconst assessWriting');
+  const K = new Function('str', 'llm', 'MARK_SYS', 'CHECK_SYS', 'parseJson', src + 'return { markText, commaFaults, quoted };');
+  const T = 'Liebe Frau Wagner,\nich kann morgen leider nicht zum Kurs kommen. Ich bin krank und gehe heute zum Arzt. Können Sie mir bitte die Hausaufgaben schicken?\nViele Grüße\nMona', Rf = { points: ['Warum?', 'Wann?', 'Hausaufgaben'], words: [20, 40] }, full = { corrections: [], vocabulary: 90, coherence: 90, fluency: 80, cefr: 'A1', german: true };
+  const run = async (answers, text = T, ref = Rf, speech = false) => { let i = 0; const kit = K((x, n) => String(x || '').slice(0, n), async (e, c, sys) => (sys === 'check' ? { text: '{"k":[true,true,true,true]}' } : { text: JSON.stringify(answers[Math.min(i++, answers.length - 1)]), provider: 'fix' }), () => 'mark', () => 'check', (t) => { try { return JSON.parse(t); } catch { return null; } }); try { return { r: await kit.markText({}, {}, 'ar', 'x', 'A1', text, ref, speech), n: i }; } catch (e) { return { e: e.message, n: i }; } };
+  const good = { ...full, points: ['Ich bin krank', 'morgen leider nicht zum Kurs kommen', 'mir bitte die Hausaufgaben schicken'] };
+  let r = await run([good]); ok('every point with a quote from the text: a mark', r.r && r.r.score >= 95 && r.r.points.every((x) => x.ok) && r.n === 1, r);
+  for (const [name, o] of [['an empty answer', {}], ['no list of points', { ...full }], ['points only said to be done', { ...full, points: [true, true, true] }], ['invented quotes', { ...full, points: ['Ich habe Fieber und Husten', 'am nächsten Dienstag um acht', 'alles per Post bekommen'] }], ['too few points', { ...full, points: ['Ich bin krank'] }]]) {
+    r = await run([o]); ok(`${name}: no mark at all, the work goes to the trainer`, r.e && /^mark: /.test(r.e) && r.n === 2, r); r = await run([o, good]); ok(`${name}, then a right answer: the second one counts`, r.r && r.r.score >= 95 && r.n === 2, r); }
+  r = await run([{ ...good, points: ['Ich bin krank', '', 'mir bitte die Hausaufgaben schicken'] }]); ok('a point that is missing in the text is not given', r.r && !r.r.points[1].ok && r.r.score < 90, r);
+  // commas in front of a subordinate clause
+  const kit = K((x, n) => String(x || '').slice(0, n)), bad2 = ['Ich lerne Deutsch weil ich in Köln arbeiten möchte.', 'Ich glaube dass er morgen kommt.', 'Ich komme nicht obwohl ich Zeit habe.'], fine = ['Ich lerne Deutsch, weil ich in Köln arbeiten möchte.', 'Weil ich krank bin, bleibe ich zu Hause.', 'Er kommt, und wenn er Zeit hat, kochen wir.', 'Auch wenn es regnet, gehe ich joggen.', 'Sie wohnt in Rothenburg ob der Tauber.', 'So dass alle zufrieden sind.', 'Ich rufe an, sobald ich da bin.'];
+  for (const t of bad2) ok(`comma missing is found: ${t}`, kit.commaFaults(t).length === 1, kit.commaFaults(t)); for (const t of fine) ok(`no false comma: ${t}`, !kit.commaFaults(t).length, kit.commaFaults(t));
+  for (const t of WT) ok(`${t.id}: the model answer has all its commas`, !kit.commaFaults(t.model).length, kit.commaFaults(t.model));
+  const c1 = T.replace('Ich bin krank und gehe heute zum Arzt.', 'Ich schreibe weil ich krank bin.'); r = await run([{ ...good, points: ['weil ich krank bin', ...good.points.slice(1)] }], c1); ok('a missing comma is shown and costs little', r.r && r.r.corrections.length === 1 && /schreibe, weil/.test(r.r.corrections[0].corrected) && r.r.score >= 90 && r.r.score < 100 && /schreibe, weil/.test(r.r.improved_text), r.r);
+  r = await run([{ ...good, points: ['weil ich krank bin', ...good.points.slice(1)] }], c1, Rf, true); ok('a spoken answer is not judged by commas', r.r && !r.r.corrections.length, r);
 }

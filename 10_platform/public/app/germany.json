@@ -1,5 +1,5 @@
 {
- "reviewed": "2026-12-04",
+ "reviewed": "2026-12-26",
  "steps": [
   {
    "id": "visa",
@@ -50,7 +50,7 @@
       "Chancenkarte",
       "بطاقة الفرص: تبحث عن عمل داخل ألمانيا",
       "Opportunity Card: look for work inside Germany",
-      "mind. A1 (oder Englisch B2)"
+      "mit Punkten: mind. A1 (oder Englisch B2)"
      ],
      [
       "Familiennachzug",
@@ -279,8 +279,8 @@
     "de": "Die Chancenkarte"
    },
    "x": {
-    "ar": "تأشيرة لمدة تصل إلى سنة، تبحث بها عن عمل داخل ألمانيا. الشروط الأساسية: مؤهل مهني (سنتان على الأقل) أو شهادة جامعية معترف بها في بلدها، ومستوى A1 في الألمانية أو B2 في الإنجليزية، ومال يكفيك. إذا كان مؤهلك معادَلًا بالكامل في ألمانيا، فلا تحتاج إلى نقاط. وإذا لم يكن معادَلًا، فتحتاج إلى 6 نقاط على الأقل (اللغة، والخبرة، والسن، والمعادلة الجزئية…). يُسمح لك بالعمل حتى 20 ساعة في الأسبوع، وبتجربة عمل لمدة أسبوعين.",
-    "en": "A visa of up to one year to look for work inside Germany. Basic conditions: a vocational qualification (at least two years) or a university degree recognised in Egypt, German A1 or English B2, and enough money to live on. If your qualification is fully recognised in Germany you need no points; otherwise you need at least 6 points (language, experience, age, partial recognition…). You may work up to 20 hours a week and do two-week trial jobs."
+    "ar": "تأشيرة لمدة تصل إلى سنة، تبحث بها عن عمل داخل ألمانيا. لها طريقان. الطريق الأول: مؤهلك معادَل بالكامل في ألمانيا (أو شهادتك الجامعية معترف بها هناك)، فتأخذ البطاقة بدون نقاط. الطريق الثاني: مؤهلك غير معادَل بالكامل، فتحتاج إلى مؤهل مهني (سنتان على الأقل) أو شهادة جامعية معترف بها في البلد الذي درست فيه، ومستوى A1 في الألمانية أو B2 في الإنجليزية، و6 نقاط على الأقل (اللغة، والخبرة، والسن، والمعادلة الجزئية…). وفي الطريقين يجب أن تثبت أن معك مالًا يكفيك. يُسمح لك بالعمل حتى 20 ساعة في الأسبوع، وبتجربة عمل حتى أسبوعين عند كل صاحب عمل.",
+    "en": "A visa of up to one year to look for work inside Germany. There are two ways. First way: your qualification is fully recognised in Germany (or your degree is accepted there as equal), and you get the card without points. Second way: it is not fully recognised. Then you need a vocational qualification (at least two years) or a university degree recognised in the country where you got it, German A1 or English B2, and at least 6 points (language, experience, age, partial recognition…). In both cases you must show enough money to live on. You may work up to 20 hours a week and do trial jobs of up to two weeks for each employer."
    },
    "table": {
     "head": [
@@ -342,7 +342,7 @@
     ],
     [
      "die Arbeitssuche",
-     "التدوير على عمل",
+     "البحث عن عمل",
      "job search"
     ],
     [
@@ -352,7 +352,7 @@
     ],
     [
      "der Punkterechner",
-     "حاسبة النقط",
+     "حاسبة النقاط",
      "points calculator"
     ],
     [
@@ -369,16 +369,16 @@
    "check": {
     "ar": [
      "حسبت نقاطي على Make it in Germany",
-     "شهادتي المصرية معترف بها رسميًا في مصر",
-     "عندي A1 في الألمانية أو B2 في الإنجليزية (والأفضل B1 في الألمانية)",
-     "عندي ما يكفي من المال لسنة: 1091 يورو في الشهر في 2026 (حساب مجمّد أو تعهّد)",
+     "عرفت طريقي: مؤهلي معادَل بالكامل في ألمانيا، أو معترف به رسميًا في البلد الذي درست فيه",
+     "لطريق النقاط: عندي A1 في الألمانية أو B2 في الإنجليزية (والأفضل B1 في الألمانية)",
+     "أستطيع إثبات المال: 1091 يورو صافي في الشهر على الأقل (رقم 2026، ويتغير كل سنة) في حساب مجمّد، أو بتعهّد من شخص في ألمانيا (Verpflichtungserklärung). وقد يُحسب عقد عمل جزئي في ألمانيا أيضًا",
      "جهّزت سيرة ذاتية بالألمانية وقائمة شركات"
     ],
     "en": [
      "I calculated my points on Make it in Germany",
-     "My Egyptian qualification is officially recognised in Egypt",
-     "I have German A1 or English B2 (better: German B1)",
-     "I can show the money for the year: €1,091 a month in 2026 (blocked account or declaration of commitment)",
+     "I know my way: my qualification is fully recognised in Germany, or officially recognised in the country where I studied",
+     "For the points way: I have German A1 or English B2 (better: German B1)",
+     "I can show the money: at least €1,091 net a month (figure for 2026, it changes every year) in a blocked account, or a declaration of commitment from someone in Germany (Verpflichtungserklärung). A contract for a part-time job in Germany can count too",
      "German CV and a list of companies ready"
     ]
    },
@@ -1253,8 +1253,8 @@
     "de": "Stellenanzeigen verstehen"
    },
    "x": {
-    "ar": "إعلان الوظيفة الألماني له دائمًا الترتيب نفسه: الشركة (Wir sind…) – الوظيفة – المهام (Ihre Aufgaben) – المطلوب منك (Ihr Profil) – ما ستحصل عليه (Wir bieten) – كيف تقدّم. (m/w/d) معناها أن الوظيفة متاحة للجميع. Vollzeit دوام كامل، Teilzeit دوام جزئي، unbefristet عقد غير محدد المدة، befristet عقد محدد المدة. وإذا كانت مهنتك منظّمة (تمريض، طب، تدريس) فأنت تحتاج إلى Anerkennung (معادلة) قبل أن تعمل بها؛ تعرّف على خطواتها في بوابة Anerkennung in Deutschland (متاحة بالعربية). وبطاقة الفرص (Chancenkarte) تسمح لك بالبحث عن عمل داخل ألمانيا بنظام النقاط، وتحتاج على الأقل إلى A1 في الألمانية أو B2 في الإنجليزية.",
-    "en": "German job ads always follow the same order: the company (Wir sind…) – the position – the tasks (Ihre Aufgaben) – what they want from you (Ihr Profil) – what you get (Wir bieten) – how to apply. (m/w/d) means the job is open to men, women and diverse people. Vollzeit is full-time, Teilzeit part-time, unbefristet a permanent contract, befristet a fixed-term contract. If your profession is regulated (nursing, medicine, teaching) you need recognition (Anerkennung) before you can work in it; the steps are on the portal Anerkennung in Deutschland (also in Arabic). The Opportunity Card (Chancenkarte) lets you look for work inside Germany with a points system; it needs at least A1 German or B2 English."
+    "ar": "إعلانات الوظائف الألمانية فيها غالبًا الأجزاء نفسها، وقد يختلف ترتيبها: الشركة (Wir sind…) – الوظيفة – المهام (Ihre Aufgaben) – المطلوب منك (Ihr Profil) – ما ستحصل عليه (Wir bieten) – كيف تقدّم. (m/w/d) معناها أن الوظيفة متاحة للجميع. Vollzeit دوام كامل، Teilzeit دوام جزئي، unbefristet عقد غير محدد المدة، befristet عقد محدد المدة. وإذا كانت مهنتك منظّمة (تمريض، طب، تدريس) فأنت تحتاج إلى Anerkennung (معادلة) قبل أن تعمل بها؛ تعرّف على خطواتها في بوابة Anerkennung in Deutschland (متاحة بالعربية). وبطاقة الفرص (Chancenkarte) تسمح لك بالبحث عن عمل داخل ألمانيا بنظام النقاط، ومستوى A1 في الألمانية أو B2 في الإنجليزية شرط في طريق النقاط. وإذا كان مؤهلك معادَلًا بالكامل، فلا تحتاج إلى نقاط.",
+    "en": "German job ads usually have the same parts, though the order can differ: the company (Wir sind…) – the position – the tasks (Ihre Aufgaben) – what they want from you (Ihr Profil) – what you get (Wir bieten) – how to apply. (m/w/d) means the job is open to men, women and diverse people. Vollzeit is full-time, Teilzeit part-time, unbefristet a permanent contract, befristet a fixed-term contract. If your profession is regulated (nursing, medicine, teaching) you need recognition (Anerkennung) before you can work in it; the steps are on the portal Anerkennung in Deutschland (also in Arabic). The Opportunity Card (Chancenkarte) lets you look for work inside Germany with a points system that asks for at least A1 German or B2 English. With a fully recognised qualification you need no points."
    },
    "table": {
     "head": [
@@ -1364,12 +1364,12 @@
     [
      "Personalerin",
      "Sind Sie bereit, im Schichtdienst zu arbeiten?",
-     "مستعد تعمل ورديات؟"
+     "هل أنت مستعد للعمل بالورديات؟"
     ],
     [
      "Sie",
      "Ja, das kenne ich aus dem Krankenhaus in Alexandria.",
-     "نعم، معتاد على ذلك من المستشفى في إسكندرية."
+     "نعم، معتاد على ذلك من المستشفى في الإسكندرية."
     ]
    ],
    "check": {
@@ -1709,8 +1709,8 @@
     "de": "Krankenversicherung und wichtige Versicherungen"
    },
    "x": {
-    "ar": "التأمين الصحي إجباري لكل شخص في ألمانيا. سواء كنت تعمل أو في Ausbildung، تشترك في التأمين الحكومي (gesetzlich) مثل TK و AOK و Barmer، ويُقسَّم الاشتراك بينك وبين الشركة ويُخصم من الراتب. وللطلاب سعر خاص. بعد أن تشترك تصلك بطاقة التأمين (Gesundheitskarte)، وتأخذها معك إلى الطبيب. نصيحة: تأمين المسؤولية (Haftpflicht) رخيص ومهم جدًا. وهناك أيضًا رسوم الإذاعة (Rundfunkbeitrag) على كل شقة.",
-    "en": "Health insurance is compulsory for everyone in Germany. If you work or do an Ausbildung, you join the statutory insurance (gesetzlich) such as TK, AOK or Barmer; you and your employer share the contribution, which is deducted from your pay. Students have a special rate. You then get the insurance card (Gesundheitskarte) to show at the doctor's. Tip: personal liability insurance (Haftpflicht) is cheap and very useful. And every household pays the broadcasting fee (Rundfunkbeitrag)."
+    "ar": "التأمين الصحي إجباري لكل شخص في ألمانيا. معظم الموظفين، وكل من في Ausbildung تقريبًا، يشتركون في التأمين الحكومي (gesetzlich) مثل TK و AOK و Barmer، ويُقسَّم الاشتراك بينك وبين الشركة ويُخصم نصيبك من الراتب. وهناك استثناءات: من يزيد راتبه على حد معيّن (77400 يورو في السنة في 2026)، وأصحاب العمل الحر، يمكنهم اختيار تأمين خاص (privat). والعمل الصغير (Minijob) وحده لا يعطيك تأمينًا صحيًا. وللطلاب سعر خاص. بعد أن تشترك تصلك بطاقة التأمين (Gesundheitskarte)، وتأخذها معك إلى الطبيب. نصيحة: تأمين المسؤولية (Haftpflicht) رخيص ومهم جدًا. وهناك أيضًا رسوم الإذاعة (Rundfunkbeitrag) على كل شقة.",
+    "en": "Health insurance is compulsory for everyone in Germany. Most employees, and almost everyone in an Ausbildung, are in the statutory insurance (gesetzlich) such as TK, AOK or Barmer; you and your employer share the contribution, and your part is deducted from your pay. There are exceptions: people who earn more than a certain limit (€77,400 a year in 2026) and the self-employed may choose private insurance (privat). A Minijob alone does not give you health insurance. Students have a special rate. You then get the insurance card (Gesundheitskarte) to show at the doctor's. Tip: personal liability insurance (Haftpflicht) is cheap and very useful. And every household pays the broadcasting fee (Rundfunkbeitrag)."
    },
    "words": [
     [
@@ -1800,8 +1800,8 @@
     "de": "Aufenthaltstitel: vom Visum zur Karte"
    },
    "x": {
-    "ar": "التأشيرة الوطنية (D) مدتها قصيرة غالبًا. قبل أن تنتهي، يجب أن تحجز موعدًا في مكتب الأجانب (Ausländerbehörde) في مدينتك لتحصل على الإقامة، وهي بطاقة إلكترونية (eAT). الحصول على موعد قد يستغرق أسابيع، فاحجز مبكرًا. وإذا كان الموعد بعد انتهاء التأشيرة، فقدّم طلبك قبل أن تنتهي، وستحصل على Fiktionsbescheinigung، وهي تثبت أن إقامتك قانونية حتى يصلك الرد.",
-    "en": "The national visa (D) is usually short. Before it expires you must book an appointment at the foreigners' office (Ausländerbehörde) of your city to get your residence permit, an electronic card (eAT). Appointments can take weeks, so book early. If the appointment is after your visa ends, apply before it ends; you then get a Fiktionsbescheinigung, which keeps your stay legal until the decision."
+    "ar": "التأشيرة الوطنية (D) مدتها قصيرة غالبًا. قبل أن تنتهي، يجب أن تحجز موعدًا في مكتب الأجانب (Ausländerbehörde) في مدينتك لتحصل على الإقامة، وهي بطاقة إلكترونية (eAT). الحصول على موعد قد يستغرق أسابيع، فاحجز مبكرًا. المهم هو تاريخ تقديم الطلب، وليس حجز الموعد وحده: قدّم الطلب نفسه (عبر الإنترنت أو كتابةً، حسب مدينتك) قبل أن تنتهي التأشيرة، واحتفظ بإثبات. عندها تبقى تأشيرتك سارية بشروطها حتى يصلك الرد، وتثبت ذلك ورقة اسمها Fiktionsbescheinigung، فاطلبها إذا لم تصلك. وهذا لا ينطبق على تأشيرة شنغن القصيرة. وقبل السفر خارج ألمانيا أو تغيير صاحب العمل بهذه الورقة، اسأل مكتب الأجانب.",
+    "en": "The national visa (D) is usually short. Before it expires you must book an appointment at the foreigners' office (Ausländerbehörde) of your city to get your residence permit, an electronic card (eAT). Appointments can take weeks, so book early. What counts is the date you apply, not a booked appointment alone: send the application itself (online or in writing, depending on your city) before the visa ends and keep proof. Your visa then stays valid with its conditions until the decision. The paper that shows this is the Fiktionsbescheinigung; ask for it if you do not get one. This does not work with a short Schengen visa. Ask the office before you travel abroad or change your employer with this paper."
    },
    "words": [
     [
@@ -1861,12 +1861,14 @@
     "ar": [
      "كتبت موعد انتهاء التأشيرة في الهاتف",
      "حجزت موعد Ausländerbehörde قبلها بـ 6 أسابيع على الأقل",
+     "قدّمت الطلب نفسه قبل انتهاء التأشيرة ومعي إثبات",
      "جهّزت: جواز السفر، والصورة، و Meldebescheinigung، والتأمين، والعقد أو القيد",
      "أخذت البطاقة (أو Fiktionsbescheinigung)"
     ],
     "en": [
      "Saved my visa end date in my phone",
      "Booked the Ausländerbehörde at least 6 weeks before",
+     "Handed in the application itself before the visa ends, with proof",
      "Prepared passport, photo, Meldebescheinigung, insurance, contract or enrolment",
      "Got the card (or a Fiktionsbescheinigung)"
     ]
@@ -1889,6 +1891,10 @@
     [
      "Make it in Germany – Aufenthaltstitel",
      "https://www.make-it-in-germany.com/de/visum-aufenthalt/visum/aufenthaltstitel"
+    ],
+    [
+     "§ 81 Aufenthaltsgesetz (Gesetzestext)",
+     "https://www.gesetze-im-internet.de/aufenthg_2004/__81.html"
     ]
    ]
   },

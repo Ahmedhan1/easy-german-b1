@@ -55,7 +55,7 @@ fieldset{min-width:0}.odrow{display:flex;flex-wrap:wrap;justify-content:space-be
 </div>
 <script src="times.js?v=494914f4f3"></script>
 <script src="desk.js?v=fc15bb070c"></script>
-<script src="/assets/site.js?v=7c2fa11942"></script>
+<script src="/assets/site.js?v=031ccbdbdc"></script>
 <script src="liverec.js?v=04646d046f"></script>
 <script src="live.js?v=97e62e6691"></script>
 <script src="reading.js?v=b32523c07f"></script>
@@ -671,7 +671,7 @@ const emailHtml = (e) => esc(e || "").replace(/([@.])/g, "<wbr>$1").replace(/-/g
         return `<div class="pkE"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>${esc(x.name)} · امتحان <span class="de">${esc(x.level)}</span></b><span class="small muted">${dt(x.created)}</span></div>
           <div class="small" style="margin:6px 0">${Object.entries(d).map(([k, v]) => `<span class="pill de">${k}: ${v}%</span>`).join(" ")}</div>
           ${NT.block({ user: x.user_id, src: "exam", id: x.id, text: D.writing || "", audio: D.audio_key ? "/api/admin/file?key=" + encodeURIComponent(D.audio_key) : "", notes: x.notes, title: "Prüfung " + x.level })}${D.writing ? "" : "<div class='small muted'>من غير كتابة</div>"}${D.audio_key ? "" : "<div class='small muted'>من غير تسجيل</div>"}${ai(A)}
-          ${x.passed === 2 ? `<div class="row2" style="grid-template-columns:110px 110px 1fr auto;align-items:center;margin-top:8px"><input class="f" type="number" min="0" max="100" data-xs="${x.id}" placeholder="الكتابة %" value="${d.Schreiben ?? ""}"><input class="f" type="number" min="0" max="100" data-xp="${x.id}" placeholder="الكلام %" value="${d.Sprechen ?? ""}"><input class="f" data-xn="${x.id}" placeholder="ملاحظة للطالب (اختياري)"><button class="btn navy sm" data-xr="${x.id}">اعتمد النتيجة</button></div>` : `<div class="small">${x.passed ? "✅ نجح" : "❌ معدّاش"} · ${x.score}%</div>`}</div>`; };
+          ${x.passed === 2 ? `<div class="row2" style="grid-template-columns:110px 110px 1fr auto;align-items:center;margin-top:8px"><input class="f" type="number" min="0" max="100" data-xs="${x.id}" placeholder="الكتابة %" value="${d.Schreiben ?? ""}"><input class="f" type="number" min="0" max="100" data-xp="${x.id}" placeholder="الكلام %" value="${d.Sprechen ?? ""}"><input class="f" data-xn="${x.id}" placeholder="ملاحظة للطالب (اختياري)"><button class="btn navy sm" data-xr="${x.id}">اعتمد النتيجة</button></div>` : `<div class="small">${x.passed ? "✅ نجح" : "❌ معدّاش"} · ${x.score}%${D.form === 2 ? " · النموذج الثاني" : ""}</div>${x.passed && ["Lesen", "Hören", "Schreiben", "Sprechen"].some((k) => !(d[k] >= 60)) ? `<div class="small" style="color:#8a5a00">لسه مش جاهز للامتحان الرسمي: <span class="de">${["Lesen", "Hören", "Schreiben", "Sprechen"].filter((k) => !(d[k] >= 60)).join(", ")}</span> أقل من 60%</div>` : ""}`}</div>`; };
       V.insertAdjacentHTML("beforeend", `<h2 style="margin-top:22px">امتحانات المستوى ${pend.length ? `<span class="cnt" style="background:var(--red);color:#fff;border-radius:999px;padding:0 8px;font-size:13px">${pend.length} مستني تصحيح</span>` : ""}</h2>
         ${pend.map(exCard).join("") || "<p class='muted'>مفيش امتحانات مستنية تصحيح.</p>"}${done.length ? `<details style="margin-top:8px"><summary class="btn soft sm">آخر الامتحانات اللي اتصححت (${done.length})</summary>${done.map(exCard).join("")}</details>` : ""}`);
       V.onclick = async (e) => { const t = e.target;

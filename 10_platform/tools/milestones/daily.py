@@ -144,10 +144,10 @@ def pages(vol, lang):
         o = []
         for i in sorted(its, key=lambda i: ["speak", "write", "read", "hear", "gram", "voc", "fun", "dict"].index(i["k"]) if i["k"] in HOW and i["k"] not in ("test", "mock", "exam") else 9):   # the main result of the day first
             k = i["k"]; x = IDX.get((k, lv, i["id"]), {})
-            if k == "gram": o.append(T(f"أستخدم «{x['de']}» في جملة صحيحة من عندي.", f"I use “{x['de']}” in a correct sentence of my own.", f"Ich benutze „{x['de']}“ in einem eigenen richtigen Satz."))
-            elif k == "read": o.append(T(f"أفهم نص «{x['title']}» وأحكيه في 4 جمل.", f"I understand “{x['title']}” and can retell it in 4 sentences.", f"Ich verstehe „{x['title']}“ und erzähle den Text in 4 Sätzen."))
+            if k == "gram": o.append(T(f"أفهم «{x['de']}» وأجيب عن أسئلته بنسبة 80% أو أكثر.", f"I understand “{x['de']}” and get 80 % or more of its questions right.", f"Ich verstehe „{x['de']}“ und beantworte mindestens 80 % der Fragen richtig."))
+            elif k == "read": o.append(T(f"أفهم نص «{x['title']}» وأجيب عن أسئلته.", f"I understand “{x['title']}” and answer its questions.", f"Ich verstehe „{x['title']}“ und beantworte die Fragen dazu."))
             elif k == "voc" and not any(j["k"] == "read" for j in its): o.append(T("أعرف كلمات النص قبل أن أقرأه.", "I know the key words before I read the text.", "Ich kenne die Schlüsselwörter, bevor ich lese."))
-            elif k == "hear": o.append(T(f"أفهم حوار «{x['t']}» من غير النص.", f"I follow the dialogue “{x['t']}” without the text.", f"Ich verstehe den Dialog „{x['t']}“ ohne Text."))
+            elif k == "hear": o.append(T(f"أفهم «{x['t']}» وأجيب عن أسئلته قبل أن أفتح النص.", f"I understand “{x['t']}” and answer the questions before I open the text.", f"Ich verstehe „{x['t']}“ und beantworte die Fragen, bevor ich den Text öffne."))
             elif k == "speak": o.append(T(f"أتكلم دقيقة في موقف «{x['title']}» بدون ورقة.", f"I speak for a minute on “{x['title']}” without notes.", f"Ich spreche eine Minute zu „{x['title']}“ ohne Zettel."))
             elif k == "write": o.append(T("كتبت النص بنفسي وفهمت كل خطأ في التصحيح.", "I wrote the text myself and understand every correction.", "Ich habe den Text selbst geschrieben und verstehe jede Korrektur."))
             elif k == "fun": o.append(T("ألتقط 3 جمل من الفيديو وأكررها.", "I catch 3 sentences from the video and repeat them.", "Ich erkenne 3 Sätze aus dem Video und spreche sie nach."))
@@ -328,7 +328,17 @@ def pages(vol, lang):
             CH_ = [c["t"] for c in json.loads((P.D.parents[1] / "public/learn/lv/C1/book.json").read_text(encoding="utf-8"))["ch"]]; days_ = [d for d in out if d["kind"] in ("study", "free")]
             st_ = [dict(tk("book", f"C1-Buch · Kapitel {c + 1} · {nm}", ["book", str(c + 1), pg[0]], sub=CH_[c], mins=mi_), bp=list(pg)) for c in range(16) for pg, nm, mi_ in PG_]
             spread(days_, st_)
-        kbweeks(lv, N); fill(lv, W, N, toc, rest); assert len(out) == D, (vol, len(out), D); return out
+        kbweeks(lv, N); fill(lv, W, N, toc, rest)
+        for d in out:
+            # no day asks for more than two hours: what is over that stays in the plan, but the student may leave it out
+            for k_ in ("mis", "dict", "fun", "kb", "kb", "kb"):
+                if d["min"] <= 120 or any(x["k"] in ("mock", "exam") for x in d["tasks"]) and k_ != "kb": continue
+                c_ = [x for x in d["tasks"] if x["k"] == k_ and not x.get("o")]
+                if c_: c_[-1]["o"] = 1; d["min"] -= c_[-1]["m"]
+            # a day with this much to do is not a light day
+            if d["kind"] == "free" and d["min"] > 45: d["title"] = T("يوم الكتاب والتعويض", "Book and catch-up day", "Buch- und Nachholtag"); d["goal"] = T("لا درس جديد اليوم: أكمل صفحات الكتاب وما فاتك هذا الأسبوع.", "No new lesson today: finish the book pages and whatever is left of this week.", "Heute keine neue Lektion: Buchseiten und Offenes aus dieser Woche schaffen."); d["out"] = [T("أنهيت خطوات هذا الأسبوع، ولا شيء متأخر.", "I finished this week's steps; nothing is left behind.", "Ich habe die Schritte dieser Woche geschafft; nichts ist offen.")]
+            assert d["min"] <= 120, (vol, d["n"], d["min"])
+        assert len(out) == D, (vol, len(out), D); return out
 
     # ---------- exam training: eight weeks, each with one part of the exam in focus
     if vol.startswith("exam-"):
@@ -352,7 +362,7 @@ def pages(vol, lang):
         add("final", 8, T("مراجعة الجزء الأضعف", "Weakest part once more", "Der schwächste Teil"), T("آخر تدريب مركّز.", "The last focused practice.", "Die letzte gezielte Übung."), [warm(), item(lv, nxt("read")), item(lv, nxt("hear"))], out=[T("80% أو أكثر في الاثنين.", "80 % or more in both.", "Mindestens 80 % in beiden.")])
         add("final", 8, T("كتابة وكلام بالوقت", "Writing and speaking, timed", "Schreiben und Sprechen auf Zeit"), T("أنهي الجزأين في وقتهما.", "Finish both parts in time.", "Beide Teile in der Zeit schaffen."), [item(lv, nxt("write")), item(lv, nxt("speak"))], out=[T("سلّمت الاثنين قبل انتهاء الوقت.", "Both handed in before time was up.", "Beides rechtzeitig abgegeben.")])
         add("final", 8, T("الأوراق والهدوء", "Papers and calm", "Unterlagen und Ruhe"), T("كل شيء جاهز للغد.", "Everything is ready for tomorrow.", "Alles ist bereit für morgen."), [tk("rep", T("اقرأ نصائح كل جزء مرة أخيرة", "Read the tips once more", "Die Tipps noch einmal lesen"), ["prep", lv], hw=T("جهّز بطاقة الهوية وقلمين والعنوان، ونم مبكرًا.", "Get your ID, two pens and the address ready, and sleep early.", "Ausweis, zwei Stifte und Adresse bereitlegen, früh schlafen."))], out=[T("حقيبتي جاهزة وأعرف الطريق.", "My bag is packed and I know the way.", "Die Tasche ist gepackt und ich kenne den Weg.")])
-        add("final", 8, T("يوم الامتحان", "Exam day", "Prüfungstag"), T("أتنفس، أقرأ كل سؤال مرتين، وأجيب عن كل شيء.", "Breathe, read each question twice, answer everything.", "Durchatmen, jede Frage zweimal lesen, alles beantworten."), [tk("mis", T("بعد الامتحان اكتب لنا كيف كان", "Tell us how it went afterwards", "Schreib uns danach, wie es war"), ["msgs"], hw="", mins=5)], out=[T("فعلتها!", "I did it!", "Geschafft!")])
+        add("final", 8, T("يوم الامتحان", "Exam day", "Prüfungstag"), T("أتنفس، أقرأ كل سؤال مرتين، وأجيب عن كل شيء.", "Breathe, read each question twice, answer everything.", "Durchatmen, jede Frage zweimal lesen, alles beantworten."), [tk("mis", T("بعد الامتحان اكتب لنا كيف كان", "Tell us how it went afterwards", "Schreib uns danach, wie es war"), ["msgs"], hw="", mins=5)], out=[T("دخلت الامتحان، وكتبت لمدرّبي كيف كان كل جزء.", "I took the exam and wrote to my trainer how each part went.", "Ich war in der Prüfung und habe geschrieben, wie jeder Teil lief.")])
         has = {tuple(x["p"]) for d in out for x in d["tasks"] if x.get("p")}   # nobody goes to the exam with a lesson of the level left out
         for i in [i for k in ("gram", "read", "hear", "write", "speak") for i in it(k) if (lv, k, i["id"]) not in has]:
             d = min((d for d in out if d["kind"] == "study" and d["w"] > 1), key=lambda d: (d["min"] + 30 * any(x["k"] == i["k"] for x in d["tasks"]), d["n"])); x = item(lv, i); d["tasks"].append(x); d["min"] += x["m"]

@@ -26,7 +26,8 @@ const qcheck = (where, q, o, a, issues) => {
 };
 const add = (r, issues) => { if (issues.length) bad++; rows.push([...r, issues.length ? 'FAIL' : 'ok', issues.join(' | '), r[1] === 'level exam' ? 'levelexam.js examattempt.js examui.js' : r[1] === 'Probeprüfung' ? 'mockexam.js' : 'learn.js learn2.js']); };
 // 1. level exams
-for (const [lv, E] of Object.entries(EXAM)) {
+const EXAM2 = vm.runInNewContext('(' + /\nconst EXAM2 = (\{[\s\S]*?\n\});\n/.exec(W)[1] + ')');
+for (const [lv, E, f] of [...Object.entries(EXAM), ...Object.entries(EXAM2).map(([k, v]) => [k, v, '-form2'])]) {
   const is = [];
   E.g.forEach(([q, o, a], i) => qcheck(`Grammatik ${i + 1}`, q, o, a, is));
   if (!String(E.r.text || '').trim()) is.push('reading text empty');
@@ -34,7 +35,7 @@ for (const [lv, E] of Object.entries(EXAM)) {
   E.h.forEach((c, k) => { if (!(c.lines || []).length) is.push(`Hören ${k + 1}: nothing to play`); c.items.forEach(([q, o, a], i) => qcheck(`Hören ${k + 1}.${i + 1}`, q, o, a, is)); });
   if (!E.w) is.push('no writing task'); if (!E.s) is.push('no speaking task');
   const n = E.g.length + E.r.items.length + E.h.reduce((s, c) => s + c.items.length, 0);
-  add([`level-exam-${lv}`, 'level exam', lv, n, E.h.length, E.w ? 'yes' : 'no', E.s ? 'yes' : 'no', +(W.match(/const EXAM_MIN = (\d+)/) || [])[1]], is);
+  add([`level-exam-${lv}${f || ''}`, 'level exam', lv, n, E.h.length, E.w ? 'yes' : 'no', E.s ? 'yes' : 'no', +(W.match(/const EXAM_MIN = (\d+)/) || [])[1]], is);
 }
 // 2. Zwischentests
 for (const [lv, list] of Object.entries(EX.tests)) for (const t of list) {

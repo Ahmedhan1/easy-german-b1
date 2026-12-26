@@ -27,6 +27,12 @@ const call = async (p, b, c, m) => { const r = await fetch(L + p, { method: m ||
   const run = async () => (await call('/api/admin/students', { action: 'parent_weekly' }, ac)).j;
   const w = await run(); ok('weekly mail sent', w.ok && /weekly report|week of German/i.test(last()) && /colours/.test(last()) && /Next unit: Hallo/.test(last()), JSON.stringify(w) + last().slice(0, 300));
   const c = cnt(); await run(); ok('never twice in one week', cnt() === c);
+  // a mail that was not delivered is due again: not at once, but after six hours; one failure does not cost the family a week
+  const pm = () => F.sql(`SELECT sent FROM parent_mail WHERE user_id = ${uid}`)[0].sent, fail = (h) => F.sql(`UPDATE mail_log SET kind = 'parent', status = 'failed', created = '${new Date(Date.now() - h * 36e5).toISOString()}' WHERE id = (SELECT MAX(id) FROM mail_log WHERE to_addr = '${mail}')`);
+  F.sql(`UPDATE parent_mail SET sent = NULL WHERE user_id = ${uid}`); fail(1); const c1 = cnt(); await run(); ok('failed an hour ago: waits', cnt() === c1 && !pm());
+  fail(7); await run(); ok('failed seven hours ago: sent again', cnt() === c1 + 1 && pm(), [cnt(), c1]);
+  F.sql(`UPDATE parent_mail SET sent = '${new Date(Date.now() - 12 * 864e5).toISOString()}' WHERE user_id = ${uid}`); const al = (await call('/api/admin/overview', null, ac, 'GET')).j; ok('the team sees a late weekly report', /تقرير أسبوعي لولي أمر متأخر/.test(JSON.stringify(al)), JSON.stringify(al).slice(0, 300));
+  ok('children: the report does not name a level for adults', rep.kids && !rep.level && /does not mean that the adult level/.test(last()), rep.level);
   ok('stop link works', (await call('/api/parent', { mail: +m[1], token: m[2], act: 'stop' })).j.act === 'stop' && !(await call('/api/me/parent', { state: 1 }, ck)).j.mail);
   ok('report closed after stopping', (await call('/api/parent', { mail: +m[1], token: m[2] })).s === 404);
   console.log(`${n - bad}/${n}`); process.exit(bad ? 1 : 0);

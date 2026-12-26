@@ -75,7 +75,9 @@ window.DSpeak = (() => {
 })();
 // Small recorder helper: returns {toggle(), upload(), blob}. One recorder runs at a time. When the page inside the app changes,
 // DRec.leave() ends it: the microphone goes off, the recording stays in R.blob, and the page that is gone is not written to.
-window.DRec = (onState) => {
+// With a key the finished recording is also kept on this device (IndexedDB, at most 3 days, wiped at sign-out) until it is handed in: a
+// reload, a closed browser or a lost connection does not lose it. restore() brings it back, forget() removes it after the hand-in.
+window.DRec = (onState, key) => {
   let rec = null, chunks = [], t = 0, iv = null; const R = { blob: null, gone: false }, D = window.DRec, tell = (...a) => { if (!R.gone) onState(...a); };
   R.stop = () => { if (rec && rec.state === "recording") rec.stop(); };
   R.toggle = async () => {
@@ -85,10 +87,17 @@ window.DRec = (onState) => {
     if (page !== (D.page || 0)) { st.getTracks().forEach((x) => x.stop()); return; }   // left while the browser was asking for the microphone
     rec = new MediaRecorder(st, MediaRecorder.isTypeSupported("audio/webm;codecs=opus") ? { mimeType: "audio/webm;codecs=opus", audioBitsPerSecond: 32000 } : {}); chunks = [];
     rec.ondataavailable = (e) => chunks.push(e.data);
-    rec.onstop = () => { clearInterval(iv); if (D.cur === R) D.cur = null; st.getTracks().forEach((x) => x.stop()); R.sec = t; R.blob = new Blob(chunks, { type: (rec.mimeType || "audio/webm").split(";")[0] }); R.url = URL.createObjectURL(R.blob); tell("done", t, R.url); };
+    rec.onstop = () => { clearInterval(iv); if (D.cur === R) D.cur = null; st.getTracks().forEach((x) => x.stop()); R.sec = t; R.blob = new Blob(chunks, { type: (rec.mimeType || "audio/webm").split(";")[0] }); R.url = URL.createObjectURL(R.blob); if (key) R.saved = D.store("put", key, { at: Date.now(), sec: t, blob: R.blob }).then(() => true, () => false); tell("done", t, R.url); };
     R.gone = false; D.cur = R; rec.start(); t = 0; tell("rec", 0); iv = setInterval(() => { t++; tell("rec", t); if (t >= 150) R.stop(); }, 1000);
   };
   R.upload = async (kind = "hw") => { if (!R.blob || R.blob.size < 1000) return null; const u = await fetch("/api/upload?kind=" + kind, { method: "POST", headers: { "Content-Type": R.blob.type || "audio/webm" }, body: R.blob }).then((r) => r.json()).catch(() => ({})); if (!u.key) throw new Error(u.error || "upload failed"); return u.key; };
+  R.restore = async () => { if (!key || R.blob) return false; const v = await D.store("get", key).catch(() => null); if (!v || !v.blob || R.blob || Date.now() - v.at > 3 * 864e5) return false; R.blob = v.blob; R.sec = v.sec; R.url = URL.createObjectURL(v.blob); return true; };
+  R.forget = () => (key ? D.store("delete", key).catch(() => {}) : Promise.resolve());
   return R;
 };
+window.DRec.store = (op, key, val) => new Promise((ok, no) => {
+  const o = indexedDB.open("dd_rec", 1); o.onupgradeneeded = () => o.result.createObjectStore("r"); o.onerror = () => no(o.error); o.onblocked = () => no(new Error("blocked"));
+  o.onsuccess = () => { const db = o.result, t = db.transaction("r", op === "get" || op === "keys" ? "readonly" : "readwrite"), s = t.objectStore("r"), q = op === "put" ? s.put(val, key) : op === "clear" ? s.clear() : op === "keys" ? s.getAllKeys() : s[op](key);
+    t.oncomplete = () => { db.close(); ok(q.result); }; t.onerror = t.onabort = () => { db.close(); no(t.error); }; };
+});
 window.DRec.leave = () => { const D = window.DRec, r = D.cur; D.page = (D.page || 0) + 1; if (D.sr) { try { D.sr.abort(); } catch (e) {} D.sr = null; } if (!r) return null; r.gone = true; r.stop(); D.cur = null; return r; };
