@@ -125,7 +125,7 @@ const DS = (() => { const w = {}; new Function('window', 'document', 'Audio', 'f
     await p.click('.card [data-lgo]'); await p.waitForSelector('#wtx');
     await p.click('[data-red]'); await p.click('[data-red]:nth-of-type(2)');
     await p.type('#wtx', ' Ich bin krank und kann leider nicht kommen.');
-    ok(lg + ': phrases inserted, words counted', +(await p.$eval('#wc', (e) => e.textContent)) >= 8);
+    ok(lg + ': phrases inserted, words counted', parseInt(await p.$eval('#wc', (e) => e.textContent), 10) >= 8);
     ok(lg + ': self-check while writing (word count, connectors, capitals)', (await p.$$('#wtSelf li')).length >= 3);
     await p.click('#wtTr'); await p.waitForSelector('#wtR .msg', { timeout: 8000 }).catch(() => {});
     ok(lg + ': text sent to the trainer', !!(await p.$('#wtR .msg.ok')), await p.$eval('#wtR', (e) => e.innerText.slice(0, 60)));

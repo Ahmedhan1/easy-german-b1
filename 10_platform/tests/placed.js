@@ -1,0 +1,34 @@
+// Run from 10_platform: node tests/placed.js   (site on :8788, local database)
+// A student who joins a big package at A2 (26 Dec: «60 days ahead», 61 empty days in the progress tab, a week report with zeros).
+// The trainer sees the same numbers in every tab, ticks only on what is done, and counts written the way Arabic writes them.
+const { chromium } = require('playwright'), F = require('./fixture'), L = process.env.BASE || 'http://127.0.0.1:8788';
+let pass = 0, fail = 0; const ok = (n, c, x = '') => { c ? pass++ : fail++; console.log((c ? 'PASS ' : 'FAIL ') + n + (c || x === '' ? '' : ' — ' + (typeof x === 'string' ? x : JSON.stringify(x)).slice(0, 400))); };
+const call = async (u, b, c) => { const r = await fetch(L + u, { method: b ? 'POST' : 'GET', headers: { 'content-type': 'application/json', connection: 'close', ...(c ? { Cookie: c } : {}) }, body: b ? JSON.stringify(b) : undefined }); let j = {}; try { j = await r.json(); } catch {} return { j, c: (r.headers.getSetCookie() || []).map((x) => x.split(';')[0]).join('; ') }; };
+const jar = (c) => c.split('; ').map((q) => { const i = q.indexOf('='); return { name: q.slice(0, i), value: q.slice(i + 1), url: L }; });
+(async () => {
+  const ts = String(Date.now()).slice(-7), D = 864e5, now = Date.now(), iso = (d) => new Date(now - d * D).toISOString(), A = (await call('/api/admin/login', { password: process.env.ADMIN_PW || 'local-test-pass-123' })).c;
+  const student = async (t, start) => { const email = `pl${t}${ts}@example.com`, S = (await call('/api/auth/register', { first_name: 'Pl' + t, last_name: 'Stufe', phone: '010' + t + ts, email, password: 'secret123', country: 'Egypt', city: 'Cairo', birth_date: '1997-01-01', birth_place: 'Cairo', lang: 'ar' })).c, id = F.sql(`SELECT id FROM users WHERE email='${email}'`)[0].id;
+    await call('/api/admin/students', { id, action: 'enroll', levels: ['A1', 'A2', 'B1', 'B2', 'C1'], package: 'komplett', months: 12, sessions: 48, trainer_id: '', course_gate: true }, A); F.sql(`UPDATE enrollments SET current_level='A2', start='${iso(start)}' WHERE user_id=${id}`); return { id, S, lic: String(F.sql(`SELECT lic_key FROM users WHERE id=${id}`)[0].lic_key || '').toUpperCase() }; };
+  const get = async (id, q = '') => (await call('/api/admin/student?id=' + id + q, null, A)).j;
+  // ---- joined today at A2
+  const n = await student(1, 0), g = await get(n.id), d = g.day; ok('day 1 of A2', d && d.lv === 'A2' && d.pos === 1, d && [d.lv, d.pos]); ok('on the first day not ahead and not behind', d && d.due === d.all, d && [d.due, d.all]);
+  ok('one string of ticks per day, nothing ticked', d && Array.isArray(d.each) && d.each.length === d.N && d.each.every((x) => /^0+$/.test(x)), d && d.each && d.each.slice(0, 3));
+  // ---- joined 9 days ago at A2 and did nothing: behind by nine days, not 51 ahead
+  const s = await student(2, 9), e = (await get(s.id)).day; ok('nine days without work: behind by nine', e.due - e.all === 9, [e.due, e.all]);
+  // ---- works: one lesson in the order of the course, one outside it, five exercises of the book
+  F.sql(`INSERT INTO course_progress (user_id,level,k,item,best,tries,passed,last) VALUES (${s.id},'A2','gram','a2-nebensaetze',100,1,'${iso(1)}','${iso(1)}')`); F.sql(`INSERT INTO course_tries (user_id,level,k,item,created,score) VALUES (${s.id},'A2','gram','a2-nebensaetze','${iso(1)}',100)`);
+  F.sql(`INSERT INTO student_work (user_id,k,item,at,score,data) VALUES (${s.id},'gram','b1-passiv','${iso(2)}',90,'{}')`); const ex = {}; for (let i = 1; i <= 5; i++) ex['1:e' + i] = { got: 3, max: 4, at: now - 3 * D + i * 6e4 };
+  F.sql(`INSERT OR REPLACE INTO book_progress (lic_key,band,data,updated) VALUES ('${s.lic}',6,'${JSON.stringify({ opened: { 1: now - 3 * D }, ex })}',${now - 3 * D})`);
+  const w = (await call('/api/admin/week?user=' + s.id, null, A)).j; ok('week: two lessons, five exercises of the book, three days', w.done && w.done.les === 2 && w.done.ex === 5 && w.days === 3, [w.done, w.days, w.error]);
+  const b = await chromium.launch(), err = []; for (const [vw, vh] of [[390, 844], [1280, 800]]) { const c = await b.newContext({ viewport: { width: vw, height: vh }, locale: 'ar' }); await c.addCookies(jar(A)); const p = await c.newPage(); p.on('pageerror', (x) => err.push(x.message)); const open = async (tab) => { await p.goto(`${L}/admin/?r=${tab}${vw}#st/${s.id}/${tab}`); await p.waitForTimeout(300); await p.waitForSelector('#view h3'); await p.waitForTimeout(1300); return p.innerText('#view'); };
+    const day = await open('day'), prog = await open('prog'), rep = await open('rep'), ses = await open('ses'), X = (t) => (t.match(/(\d+) من (\d+)/g) || []);
+    ok(`${vw}: day tab does not say «ahead»`, !/سابق/.test(day)); const st = (await get(s.id)).sum.steps; ok(`${vw}: progress tab has the same steps as the day tab`, X(prog).includes(`${st[0]} من ${st[1]}`), [st, X(prog).slice(0, 4)]);
+    ok(`${vw}: progress lists the days so far only`, (prog.match(/اليوم \d+:/g) || []).length <= 12, (prog.match(/اليوم \d+:/g) || []).length); ok(`${vw}: report shows the exercises of the books`, /تمارين في الكتب\s*5/.test(rep), rep.slice(0, 300));
+    ok(`${vw}: session tab ticks finished steps only`, await p.evaluate(() => { const r = [...document.querySelectorAll('#view .dkR')], k = r.filter((x) => x.classList.contains('k')); return r.length > 5 && k.length === 1 && /Nebensätze mit weil/.test(k[0].textContent); }));
+    for (const [t, v] of [['day', day], ['prog', prog], ['rep', rep], ['ses', ses]]) { const bad = [...v.matchAll(/(?<![\d.:/٪%–-])(\d+) (يوم|أيام|خطوة|خطوات|واجب|واجبات|درس|دروس|تمرين|تمارين|دقيقة|دقائق)(?![\u0600-\u06FF])/g)].filter((m) => { const k = +m[1] % 100, few = k > 2 && k < 11; return +m[1] > 0 && few !== /^(أيام|خطوات|واجبات|دروس|تمارين|دقائق)$/.test(m[2]); }).map((m) => m[0]); ok(`${vw}: ${t}: counts are written correctly`, !bad.length, bad); }
+    ok(`${vw}: fits`, await p.evaluate(() => document.documentElement.scrollWidth - innerWidth) <= 0); await c.close(); }
+  // ---- the student: the same day, no «ahead»
+  const c = await b.newContext({ viewport: { width: 390, height: 844 }, locale: 'ar' }); await c.addInitScript(() => localStorage.setItem('dd_lang', 'ar')); await c.addCookies(jar(n.S)); const p = await c.newPage(); p.on('pageerror', (x) => /gis is not/.test(x.message) || err.push(x.message));
+  await p.goto(L + '/app/#home'); await p.waitForSelector('#view h1, #view h2'); await p.waitForTimeout(1500); const home = await p.innerText('#view'); ok('student: day 1 of A2, on time', /اليوم 1 من/.test(home) && !/سابق|متأخر/.test(home), home.slice(0, 200));
+  await c.close(); await b.close(); ok('no script errors', !err.length, err.join(' | ')); console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);
+})().catch((e) => { console.log('FAIL', String(e.stack || e).slice(0, 700)); process.exit(1); });

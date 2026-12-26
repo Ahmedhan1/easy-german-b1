@@ -5,7 +5,7 @@
 //   EB_CK=account.json ({ck:[..]})  EB_VIEWS=home,learn  EB_OUT=dir  EB_PER=2 (controls of one kind)  EB_DEPTH=2
 // Without EB_CK it makes its own local account with the package «komplett». Local server only.
 const { chromium } = require('playwright'), fs = require('fs'), F = require('./fixture');
-const L = 'http://127.0.0.1:8788', E = process.env, LANG = E.EB_LANG || 'ar', W = +(E.EB_W || 390), MODE = E.EB_MODE || 'click';
+const E = process.env, L = E.BASE || 'http://127.0.0.1:8788', LANG = E.EB_LANG || 'ar', W = +(E.EB_W || 390), MODE = E.EB_MODE || 'click';
 const OUT = E.EB_OUT || require('os').tmpdir() + '/everybutton', PER = +(E.EB_PER || 2), DEPTH = +(E.EB_DEPTH || 2), tag = `${LANG}${W}`;
 const PAGES = E.EB_PAGES || `${OUT}/pages.jsonl`, BUDGET = +(E.EB_SECONDS || 280) * 1000, T0 = Date.now();
 fs.mkdirSync(`${OUT}/shots`, { recursive: true });

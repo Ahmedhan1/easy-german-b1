@@ -505,7 +505,7 @@ ${x.src ? `<p class="small muted" style="margin-bottom:0">${x.src.map(link).join
       stopMedia(); const P = prog();
       V.innerHTML = top(`${icon("video")} ${L.name}`) + `<p class="muted">${L.x}</p><p class="small muted">${L.sim}</p>${(B.guides || []).map((g) => `<div class="card" style="border:2px solid var(--gold)"><h3 class="mt0">${icon(g.icon)} ${esc(T3(g.t))}</h3><p class="mt0">${esc(T3(g.x))}</p><button type="button" class="btn gold sm" data-ivgo='${esc(JSON.stringify(["interview", "g:" + g.id]))}'>${L.open} ${lang === "ar" ? "←" : "→"}</button></div>`).join("")}<div class="grid g2">${B.tracks.map((t) => { const p = P[t.id];
         return `<div class="card"><img class="ivPortrait" loading="lazy" src="/app/avatar/${esc(t.id)}.webp" alt=""><h3 class="mt0">${icon(t.icon)} ${esc(T3(t.t))}</h3><p class="de muted mt0" dir="ltr">${esc(t.de)}</p><p>${esc(T3(t.x))}</p>
-<p class="small muted"><span class="pill">${esc(t.lv)}</span> ${t.q.length} ${L.q} · ~${Math.round(t.q.reduce((s, q) => s + q.sec, 0) / 60 + t.q.length * 0.4)} ${L.min} · ${esc(t.iv.name)}${p ? ` · ${L.best}: <b>${p.best}</b>/100` : ""}</p>
+<p class="small muted"><span class="pill">${esc(t.lv)}</span> ${cntW(t.q.length, L.q)} · ~${cntW(Math.round(t.q.reduce((s, q) => s + q.sec, 0) / 60 + t.q.length * 0.4), L.min)} · ${esc(t.iv.name)}${p ? ` · ${L.best}: <b>${p.best}</b>/100` : ""}</p>
 <button type="button" class="btn gold sm" data-ivgo='${esc(JSON.stringify(["interview", t.id]))}'>${L.prep} ${lang === "ar" ? "←" : "→"}</button></div>`; }).join("")}</div>`;
     },
   };

@@ -32,7 +32,7 @@ const AR = /[؀-ۿ]/g, LAT = /[A-Za-zÄÖÜäöüß]/g;
         await p.goto(B + u, { waitUntil: 'load', timeout: 30000 });
         await p.waitForLoadState('networkidle', { timeout: 8000 }).catch(() => {}); await p.waitForTimeout(400);
         final = new URL(p.url()).pathname;
-        const txt = await p.evaluate((ar) => { const c = document.body.cloneNode(true); c.querySelectorAll('script,style,.lang-note,[aria-hidden=true],' + (ar ? 'bdi[lang=de]' : '[lang=ar]')).forEach((x) => x.remove()); return c.innerText; }, lang === 'ar');   // German examples marked as German are not the page's language
+        const txt = await p.evaluate((ar) => { const c = document.body.cloneNode(true); c.querySelectorAll('script,style,.lang-note,[aria-hidden=true],' + (ar ? '[lang=de]' : '[lang=ar]')).forEach((x) => x.remove()); return c.innerText; }, lang === 'ar');   // German examples marked as German are not the page's language
         const a = (txt.match(AR) || []).length, l = (txt.match(LAT) || []).length; arShare = a / Math.max(1, a + l);
         const links = await p.evaluate(() => [...document.querySelectorAll('a[href]')].map((a) => a.getAttribute('href')).filter((h) => h.startsWith('/') && !h.startsWith('//')));
         for (const h of links) { const k = h.split('#')[0].split('?')[0] || '/'; if (!linkStatus.has(k)) linkStatus.set(k, { from: u, s: null }); }

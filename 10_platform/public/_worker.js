@@ -227,14 +227,14 @@ const LV_COUNT = { A1: [17, 15, 20, 10, 8], A2: [14, 15, 20, 10, 8], B1: [13, 15
 /** @param {any} p @param {Record<string,SecRule>} rules @param {any} games @param {any} settings */
 function describePlan(p,rules,games,settings) {
   if(p.coming_soon || isKids(p.id)) return p;
-  const id=String(p.id).toLowerCase(), e=p.ent, duration=tri(`${spanDays(e.months)} يوم`,`${spanDays(e.months)} days`,`${spanDays(e.months)} Tage`);
+  const id=String(p.id).toLowerCase(), e=p.ent, duration=tri(`${arN(spanDays(e.months), "يوم واحد", "يومان", "أيام", "يومًا")}`,`${spanDays(e.months)} days`,`${spanDays(e.months)} Tage`);
   const open=SECTIONS.filter(k=>rules[k].pkgs==="*" || rules[k].pkgs.includes(id));
   const tier=games.tiers[games.plan_tier[id] || games.default_tier];
   const features=Object.fromEntries((/** @type {const} */ (["ar","en","de"])).map(l=>{
     const levels=e.pick?.length ? tri("مستوى واحد يتم اختياره:","One level of your choice:","Eine Stufe nach Wahl:")[l]+" "+e.pick.join(" / ") :
       e.levels.length ? e.levels.join(" → ") : tri("تحديد المستوى مع الفريق","Level agreed with our team","Niveau nach Absprache")[l];
     const lvLine=(e.pick?.length ? "" : e.levels.length ? tri(e.levels.length > 1 ? "المستويات: " : "المستوى: ",e.levels.length > 1 ? "Levels: " : "Level: ",e.levels.length > 1 ? "Stufen: " : "Stufe: ")[l] : "")+levels;
-    const parts=[lvLine, tri(`مدة الوصول ${spanDays(e.months)} يوم من التفعيل`,`Access for ${spanDays(e.months)} days from activation`,`Zugang ${spanDays(e.months)} Tage ab Freischaltung`)[l]];
+    const parts=[lvLine, tri(`مدة الوصول ${arN(spanDays(e.months), "يوم واحد", "يومان", "أيام", "يومًا")} من التفعيل`,`Access for ${spanDays(e.months)} days from activation`,`Zugang ${spanDays(e.months)} Tage ab Freischaltung`)[l]];
     if (["level","bundle"].includes(p.category)) parts.push(tri("كتب تفاعلية للمستويات المفعّلة: فيديو وصوت مع النص وتمارين","Interactive books for your levels: video, audio with transcript and exercises","Interaktive Bücher für deine Stufen: Video, Audio mit Text und Übungen")[l]);
     if (["level","bundle"].includes(p.category) && e.levels.length && !e.pick?.length) {
       const N = e.levels.reduce((/** @type {number[]} */ a,/** @type {string} */ x)=>a.map((n,i)=>n+(LV_COUNT[x]||[0,0,0,0,0])[i]),[0,0,0,0,0]);
@@ -1889,7 +1889,7 @@ async function dayData(env, us) {
   const lic = new Map(us.filter((u) => u.lic_key).map((u) => [licKey(u.lic_key), int(u.id)])), LQ = [...lic.keys()].map((k) => `'${k}'`).join(",");
   const q = (/** @type {string} */ sql) => DB.prepare(sql).all().then((r) => /** @type {any[]} */ (r.results || [])).catch(() => /** @type {any[]} */ ([]));
   const [lp, cp, ov, sb, bp, tk, ex, ss, gv, bx] = await Promise.all([
-    q(`SELECT user_id, data FROM learn_progress WHERE user_id IN ${IN}`), q(`SELECT user_id, level, k, item FROM course_progress WHERE passed IS NOT NULL AND user_id IN ${IN}`), q(`SELECT user_id, level, upto FROM course_override WHERE user_id IN ${IN}`),
+    q(`SELECT user_id, data FROM learn_progress WHERE user_id IN ${IN}`), q(`SELECT user_id, level, k, item, passed FROM course_progress WHERE passed IS NOT NULL AND user_id IN ${IN}`), q(`SELECT user_id, level, upto FROM course_override WHERE user_id IN ${IN}`),
     q(`SELECT s.user_id, s.id, s.status, s.grade, s.ai, s.created, a.id asg, a.ref, a.level, a.title, a.required, a.src FROM submissions s JOIN assignments a ON a.id = s.assignment_id WHERE s.id IN (SELECT MAX(id) FROM submissions WHERE user_id IN ${IN} GROUP BY user_id, assignment_id) AND s.created > ${SINCE("s.user_id", "a.level")}`),
     LQ ? q(`SELECT lic_key, band, json_extract(data, '$.done') done, json_extract(data, '$.kb.d') kd, json_extract(data, '$.kb.q') kq, json_extract(data, '$.kb.a') ka, json_extract(data, '$.ex') ex, json_extract(data, '$.kb.at.p') at, updated FROM book_progress WHERE band > 0 AND lic_key IN (${LQ})`) : [],
     q(`SELECT * FROM student_tasks WHERE user_id IN ${IN} ORDER BY id`), q(`SELECT DISTINCT user_id, level FROM exams x WHERE passed = 1 AND user_id IN ${IN} AND created > ${SINCE("x.user_id", "x.level")}`),
@@ -1897,9 +1897,9 @@ async function dayData(env, us) {
     q(`SELECT e.user_id, (SELECT COUNT(*) FROM bookings b JOIN slots s ON s.id = b.slot_id WHERE b.user_id = e.user_id AND b.status = 'booked' AND s.kind = 'session' AND COALESCE(s.level, '') <> 'HIRE' AND s.starts_at >= e.start AND s.starts_at < '${now()}') + (SELECT COUNT(*) FROM session_log l WHERE l.user_id = e.user_id AND l.slot_id IS NULL AND l.at >= e.start) n FROM enrollments e WHERE e.status = 'active' AND e.user_id IN ${IN}`),
     q(`SELECT user_id, v, q, n, by_name, at FROM step_ok WHERE user_id IN ${IN}`), bookEx(env)]);
   const J = (/** @type {any} */ x) => { try { return JSON.parse(x) || {}; } catch { return {}; } }, M = new Map(), F = await courseFiles(env), maps = /** @type {Record<string, any>} */ ({});
-  for (const u of us) M.set(int(u.id), { learn: {}, cp: new Set(), up: {}, hw: new Map(), subs: [], book: {}, tasks: [], pkg: u.package || "", soft: new Set(), wk: new Map(), giv: new Map(), open: {}, bx });
+  for (const u of us) M.set(int(u.id), { learn: {}, cp: new Set(), at: {}, up: {}, hw: new Map(), subs: [], book: {}, tasks: [], pkg: u.package || "", soft: new Set(), wk: new Map(), giv: new Map(), open: {}, bx });
   for (const r of lp) M.get(r.user_id).learn = J(r.data);
-  for (const r of cp) M.get(r.user_id).cp.add(`${r.level}/${r.k}/${r.item}`);
+  for (const r of cp) { const x = M.get(r.user_id); x.cp.add(`${r.level}/${r.k}/${r.item}`); (x.at[r.level] = x.at[r.level] || []).push(String(r.passed)); }
   for (const r of ov) M.get(r.user_id).up[r.level] = r.upto;
   for (const r of sb) { const x = M.get(r.user_id), ref = J(r.ref); x.subs.push(r); if (Array.isArray(ref) && ref.length > 2) x.hw.set(`${ref[1]}/${ref[0]}/${ref[2]}`, r); }
   for (const r of bp) M.get(lic.get(r.lic_key)).book[r.band] = { done: J(r.done), kd: J(r.kd), kq: J(r.kq), ka: J(r.ka), ex: J(r.ex), at: r.at || null, t: r.updated };
@@ -1964,7 +1964,7 @@ function dayCalc(v, D, X, n0 = 0) {
     if (!B) return null; const E = Object.entries(B.ex || {}).filter(([k, e]) => m && k.startsWith(m[2] + ":") && e && e.max).map(([, e]) => e), mx = E.reduce((a, e) => a + e.max, 0); const cs = m ? chapState(X, m[1], m[2]) : null; return E.length ? { n: cs && cs.of ? cs.n : E.length, ...(cs && cs.of ? { of: cs.of, miss: cs.miss.slice(0, 12) } : {}), pc: Math.round(E.reduce((a, e) => a + (e.got || 0), 0) / mx * 100) } : null; };   // what is begun, not finished
   // everything that was left out on the way, with its day: nothing is hidden, nothing is locked
   const open = course ? D.d.flatMap((/** @type {any} */ x, /** @type {number} */ j) => (x.n === n && !thru) || x.n > ahead || (x.n === ahead && x.n > far) ? [] : x.tasks.flatMap((/** @type {any} */ t, /** @type {number} */ i) => t.o || ok[j][i] || again.has(t) || !(les(t) || book(t) || sess(t)) ? [] : [{ n: x.n, k: t.k, t: t.t, go: t.go, u: t.u, ...(book(t) ? { pr: part(t), i, q: stepKey(x, i), ...(t.kb ? { kb: t.kb } : {}) } : {}) }])) : null;
-  return { v, sofar, thru, ...(open && (open.length || d.kind === "final" || !pos) ? { open: open.slice(0, 60), openN: open.length } : {}), lv: volLv(v), n, N, pos, far, reach, done: done.filter(Boolean).length, fin: done[n - 1], map: D.d.map((/** @type {any} */ x, /** @type {number} */ i) => ({ n: x.n, w: x.w, k: x.live ? "live" : x.kind, d: done[i] ? 1 : 0, ...(!done[i] && x.n <= far && A[i].some(Boolean) ? { h: 1 } : {}) })), day: { ...d, tasks: d.tasks.map((/** @type {any} */ t, /** @type {number} */ i) => ({ ...t, ...(again.has(t) ? { p: undefined } : {}), i, q: stepKey(d, i), ...(!t.o && book(t) ? { pr: part(t) } : {}), ok: ok[n - 1][i], auto: A[n - 1][i], ...(X.giv.has(`${v}/${stepKey(d, i)}`) ? { giv: X.giv.get(`${v}/${stepKey(d, i)}`).by_name || "1" } : {}), man: man(t), must: les(t) || (book(t) && !t.o) })) } };
+  return { v, sofar, thru, ...(X.each ? { each: ok.map((/** @type {boolean[]} */ r) => r.map((x) => (x ? 1 : 0)).join("")) } : {}), ...(open && (open.length || d.kind === "final" || !pos) ? { open: open.slice(0, 60), openN: open.length } : {}), lv: volLv(v), n, N, pos, far, reach, done: done.filter(Boolean).length, fin: done[n - 1], map: D.d.map((/** @type {any} */ x, /** @type {number} */ i) => ({ n: x.n, w: x.w, k: x.live ? "live" : x.kind, d: done[i] ? 1 : 0, ...(!done[i] && x.n <= far && A[i].some(Boolean) ? { h: 1 } : {}) })), day: { ...d, tasks: d.tasks.map((/** @type {any} */ t, /** @type {number} */ i) => ({ ...t, ...(again.has(t) ? { p: undefined } : {}), i, q: stepKey(d, i), ...(!t.o && book(t) ? { pr: part(t) } : {}), ok: ok[n - 1][i], auto: A[n - 1][i], ...(X.giv.has(`${v}/${stepKey(d, i)}`) ? { giv: X.giv.get(`${v}/${stepKey(d, i)}`).by_name || "1" } : {}), man: man(t), must: les(t) || (book(t) && !t.o) })) } };
 }
 // what a student has finished since the start, counted once for every page of the team (work page, student page, follow-up, report):
 // steps of the plan so far (days before today, and what is ticked today), lessons, homework, exercises in the books
@@ -1987,7 +1987,11 @@ async function dayOf(env, en, X, l, want = {}) {
   const left = /** @type {any[]} */ ([]); if (!R) for (let i = from; i < vols.length; i++) { const D = await planFile(env, vols[i], l); if (!D) return null; sOff(vols[i]); R = dayCalc(vols[i], D, X); if (R.pos && !(R.thru && i < vols.length - 1)) break; if (R.pos) left.push(...(R.open || []).map((/** @type {any} */ x) => ({ ...x, lv: R.lv }))); }
   if (R && left.length) { R.openN = (R.openN || 0) + left.length; R.open = [...left, ...(R.open || [])].slice(0, 60); }
   if (!R) return null;
-  const before = vols.slice(0, vols.indexOf(R.v)).reduce((a, x) => a + volLen(x), 0), total = vols.reduce((a, x) => a + volLen(x), 0), cal = Math.floor((Date.now() - Date.parse(en.start)) / 864e5) + 1;
+  const before = vols.slice(0, vols.indexOf(R.v)).reduce((a, x) => a + volLen(x), 0), total = vols.reduce((a, x) => a + volLen(x), 0), day = (/** @type {number} */ t) => Math.floor((Date.now() - t) / 864e5) + 1;
+  // A student who joins at A2 did not skip 60 days and is not «60 days ahead»: the levels before the one they were placed in are not on their calendar. Someone who
+  // really worked there and was moved on without the exam counts from their first lesson of the new level.
+  const jump = vols.slice(0, from).filter((v) => !X.cp.has(`${volLv(v)}/exam/${volLv(v)}`)), skip = jump.reduce((a, v) => a + volLen(v), 0), since = Date.parse(en.start), at = (/** @type {string} */ l0) => /** @type {string[]} */ (X.at[l0] || []).filter((t) => Date.parse(t) >= since).sort();
+  const t1 = skip && jump.reduce((a, v) => a + at(volLv(v)).length, 0) >= 5 ? Date.parse(at(volLv(vols[from]))[0] || now()) : since, cal = skip + day(t1);
   const D = await planFile(env, R.v, l), nx = R.pos && R.n < R.N ? D.d[R.n] : null;
   return { ...R, vols: vols.map((v) => ({ v, lv: volLv(v), n: volLen(v) })), all: before + (R.pos || R.N), lead: before + Math.max(R.pos || R.N, R.far), total, due: Math.max(1, Math.min(total, cal)), next: nx ? { n: nx.n, title: nx.title, goal: nx.goal, min: nx.min, k: nx.tasks.filter((/** @type {any} */ t) => !t.o).map((/** @type {any} */ t) => t.k) } : null };
 }
@@ -2002,7 +2006,7 @@ async function progressOf(env, u, en, v0) {
   // the wrong answers of the platform exercises, the newest try first, each question once; fixed = the same question was right in a later try
   const W = /** @type {Record<string, any>} */ ({}); for (const w of wk) { const x = W[`${w.k}/${w.item}`] || (W[`${w.k}/${w.item}`] = { n: 0, at: w.at, seen: new Set(), good: new Set(), er: [] }); x.n++; for (const y of J(w.data).q || []) { if (!Array.isArray(y)) continue; const h = String(y[0]); if (y[2]) x.good.add(h); else if (!x.seen.has(h)) { x.seen.add(h); x.er.push([h, String(y[1] == null ? "" : y[1]), String(y[3] == null ? "" : y[3]), x.good.has(h) ? 1 : 0]); } } }
   const S = new Map(sb.map((x) => [x.asg, x.n])), ER = /** @type {Record<string, any>} */ ({}), NT = /** @type {Record<string, any>} */ ({}); for (const b of er) { ER[b.band] = J(b.er); NT[b.band] = J(b.nt); }
-  const upto = Math.max(R.pos || R.N, R.far, Math.min(R.N, R.due));
+  const upto = Math.max(R.pos || R.N, R.far, Math.min(R.N, R.due - (R.all - (R.pos || R.N))));   // due counts over all volumes, the list is this one
   const days = []; for (const d of D.d.slice(0, upto)) { const c = dayCalc(R.v, D, X, d.n); days.push({ n: d.n, title: d.title, fin: !!c.fin, tasks: c.day.tasks.map((/** @type {any} */ t) => {
     const o = /** @type {any} */ ({ q: t.q, k: t.k, s: t.s, t: t.t, x: t.x, go: t.go, u: t.u, ok: !!t.ok, o: !!t.o, man: !!t.man, must: !!t.must, giv: t.giv || "" });
     const raw = d.tasks[t.i]; if (raw.p) { const key = raw.p.join("/"), a = T[key], w = W[`${raw.p[1]}/${raw.p[2]}`], h = X.hw.get(key), l = (X.learn[raw.p[1]] || {})[raw.p[2]];
@@ -2011,7 +2015,7 @@ async function progressOf(env, u, en, v0) {
       let g = 0, mx = 0, at = 0; for (const [k, e] of Object.entries((B && B.ex) || {})) { if (!k.startsWith(m[2] + ":") || !e || !e.max) continue; const id = k.slice(m[2].length + 1), z = (ER[m[1]] || {})[k]; g += e.got || 0; mx += e.max; at = Math.max(at, +e.at || 0); o.exs.push({ id, no: lab[id] ? +lab[id] : 0, got: e.got, max: e.max, n: e.n || 1, first: e.f != null && e.f !== e.got ? e.f : null, at: e.at || null, er: z && z.w ? z.w.slice(0, 12).map((/** @type {any[]} */ y) => [str(y[0], 200), str(y[1], 200), str(y[2], 200).replace(/( … undefined)+$/, ""), z.ok ? 1 : 0]) : [] }); }
       o.exs.sort((/** @type {any} */ a, /** @type {any} */ b) => (a.no || 99) - (b.no || 99) || (a.id < b.id ? -1 : 1)); if (mx) o.best = Math.round(g / mx * 100); if (at) o.at = new Date(at).toISOString(); o.txt = Object.entries(NT[m[1]] || {}).filter(([k, y]) => k.startsWith(m[2] + ":") && String(y || "").trim()).map(([k, y]) => { const e = exNo(k.split(":")[1] || ""); return (e ? `Übung ${e}: ` : "") + str(y, 800); }).slice(0, 12); }
     if (t.pr && t.pr.pg) o.pg = t.pr.pg; if (t.pr && "q" in t.pr) o.qz = t.pr.q; return o; }) }); }
-  return { v: R.v, lv: R.lv, N: R.N, pos: R.pos, far: R.far, reach: R.reach, open: int(X.open[R.v]), due: R.due, all: R.all, vols: R.vols, days };
+  return { v: R.v, lv: R.lv, N: R.N, pos: R.pos, far: R.far, reach: R.reach, open: int(X.open[R.v]), due: R.due, all: R.all, sofar: R.sofar, vols: R.vols, days };
 }
 // live sessions used in this subscription: booked places, plus sessions the trainer closed without a booking (Meet, phone, …)
 const sessUsed = async (/** @type {any} */ DB, /** @type {number} */ uid, /** @type {string} */ start) => { await dayTables(DB); return int(/** @type {any} */ (await DB.prepare("SELECT (SELECT COUNT(*) FROM bookings b JOIN slots s ON s.id = b.slot_id WHERE b.user_id = ?1 AND s.kind = 'session' AND b.status = 'booked' AND s.starts_at >= ?2) + (SELECT COUNT(*) FROM session_log WHERE user_id = ?1 AND slot_id IS NULL AND at >= ?2) n").bind(uid, start).first()).n); };
@@ -2575,6 +2579,8 @@ async function staffTimes(env, req, p, staff, canSee) {
 // ---------- the week of one student for the trainer: what went well, mistakes, questions, targets, and the plan of the session ----------
 const SK_AR = /** @type {Record<string, string>} */ ({ gram: "القواعد", voc: "الكلمات", read: "القراءة", hear: "الاستماع", dict: "الإملاء", speak: "الكلام", write: "الكتابة", fun: "الفيديو", test: "الاختبارات", mock: "الامتحان التجريبي", beruf: "ألماني العمل", hw: "الواجبات", book: "الكتب" });
 const TIP = /** @type {Record<string, string>} */ ({ gram: "اشرح القاعدة بثلاث جمل من حياته، وخليه يقول جملتين هو. ما تكتبش القاعدة كلها.", voc: "اختار 8 كلمات من الأسبوع، وخليه يعمل بكل كلمة جملة بصوته.", read: "اقرا معاه فقرة واحدة: هو يقرا بصوته، وبعدها يقولك المعنى بجملة.", hear: "اسمعوا نفس المقطع مرتين: الأولى للفكرة، والتانية لكلمة ناقصة.", dict: "اقرا له 4 جمل قصيرة يكتبها، وصححوها سوا.", speak: "خليه يتكلم دقيقة كاملة من غير ما تقاطعه، وبعدها صحح غلطتين بس.", write: "افتح آخر كتابة ليه، وخليه يصلّح الغلط بنفسه قبل ما تقوله الصح.", fun: "اسأله الفيديو كان عن إيه في 3 جمل.", test: "افتح الأسئلة اللي غلط فيها، وخليه يشرحلك ليه الإجابة دي.", mock: "راجع معاه وقت كل جزء في الامتحان، مش الإجابات بس.", beruf: "مثّلوا موقف شغل واحد: إنت الزميل وهو نفسه.", book: "افتح الصفحة اللي وقف عندها، وحل معاه أول سؤال بس." });
+/** a counted thing in Arabic: 1 واحد, 2 dual, 3–10 plural, 11 and more singular @param {number} n @param {string} a @param {string} b @param {string} c @param {string} d */
+const arN = (n, a, b, c, d) => (n === 1 ? a : n === 2 ? b : `${n} ${n % 100 > 2 && n % 100 < 11 ? c : d}`);
 /** @param {Env} env @param {any} u @param {any} en */
 async function weekOf(env, u, en) {
   const DB = env.DB, uid = int(u.id), T = Date.now(), from = new Date(T - 7 * 864e5).toISOString(); await workTable(DB); await noteTables(DB); await dayTables(DB);
@@ -2587,6 +2593,9 @@ async function weekOf(env, u, en) {
   const ttl = /** @type {Record<string, string>} */ ({}); for (const l of [(F.grammar || {}).topics, (F.reading || {}).texts, (F.listening || {}).items, (F.fun || {}).items, (F.speaking || {}).units, (F.writing || {}).tasks, ...Object.values((F.exams || {}).tests || {})]) for (const x of l || []) ttl[x.id] = str(x.title || (typeof x.t === "string" ? x.t : "") || x.de, 90);
   // the result of a lesson is its best try of the week; the first try shows what was hard
   const B = new Map(); for (const t of tr) { if (t.k === "exam") continue; const x = t.k + "/" + t.item, o = B.get(x) || { k: t.k, id: t.item, t: ttl[t.item] || t.item, best: 0, n: 0 }; o.best = Math.max(o.best, t.score); o.n++; o.first = t.score; B.set(x, o); }
+  // a lesson solved outside the course order has no try of its own, but its answers are there: it is work of this week too
+  for (const w of [...wk].reverse()) { const x = w.k + "/" + w.item; if (w.score == null || w.k === "exam" || (B.has(x) && !B.get(x).w)) continue; const o = B.get(x) || { k: w.k, id: w.item, t: ttl[w.item] || w.item, best: 0, n: 0, first: w.score, w: 1 }; o.best = Math.max(o.best, w.score); o.n++; B.set(x, o); }
+  const bkAt = /** @type {number[]} */ ([]); for (const b of Object.values(X.book)) for (const e of Object.values(b.ex || {})) if (e && e.max && +e.at >= Date.parse(from)) bkAt.push(+e.at);   // the exercises of the interactive books
   const les = [...B.values()], sk = /** @type {Record<string, number[]>} */ ({}); for (const l of les) (sk[l.k] = sk[l.k] || []).push(l.first);
   const skills = Object.entries(sk).map(([k, v]) => ({ k, name: SK_AR[k] || k, n: v.length, avg: Math.round(v.reduce((a, x) => a + x, 0) / v.length) })).sort((a, b) => a.avg - b.avg);
   // questions answered wrong this week, and corrections in texts: at most ten, each one once
@@ -2596,11 +2605,11 @@ async function weekOf(env, u, en) {
   const hs = new Set(), hw = sb.filter((s) => !hs.has(s.title) && hs.add(s.title)).map((/** @type {any} */ s) => ({ id: s.id, t: s.title, grade: s.grade, status: s.status }));
   const todo = R && CWEEKS[R.lv] ? (await assignmentsFor(env, R.lv)).filter((/** @type {any} */ a) => a.required && a.src !== "hire" && a.week <= R.day.w && !X.hw.has(a.id) && !X.subs.some((/** @type {any} */ s) => s.asg === a.id)).map((/** @type {any} */ a) => ({ t: a.title, w: a.week })).slice(0, 12) : [];
   const D = R ? await planFile(env, R.v, "ar") : null, pos = R ? R.pos || R.N : 0, next = D ? D.d.filter((/** @type {any} */ d) => d.n >= pos && d.n < pos + 7).map((/** @type {any} */ d) => ({ n: d.n, t: d.title, min: d.tasks.filter((/** @type {any} */ t) => !t.o).reduce((/** @type {number} */ a, /** @type {any} */ t) => a + (t.m || 0), 0) })) : [];
-  const days = new Set([...tr.map((t) => t.created), ...sb.map((s) => s.created), ...wk.map((w) => w.at)].map((t) => cairoDay(Date.parse(t)))).size, open = R ? R.open || [] : [], late = R ? R.due - R.all : 0;
+  const days = new Set([...tr.map((t) => t.created), ...sb.map((s) => s.created), ...wk.map((w) => w.at), ...bkAt.map((t) => new Date(t).toISOString())].map((t) => cairoDay(Date.parse(t)))).size, open = R ? R.open || [] : [], late = R ? R.due - R.all : 0;
   const ask = ms.map((m) => ({ id: m.id, at: m.created, body: String(m.body || "").slice(0, 300) || "🎙️ رسالة صوتية", q: m.q, go: m.go, topic: m.topic, solved: !!m.solved }));
   // what to do about it: from the numbers above only
-  const good = [days >= 5 ? `ذاكر ${days} أيام من 7.` : "", ...les.filter((l) => l.best >= 90).slice(0, 3).map((l) => `${SK_AR[l.k] || l.k}: ${l.t} (${l.best}%)`), hw.filter((h) => (h.grade || 0) >= 80).length ? `${hw.filter((h) => (h.grade || 0) >= 80).length} واجب بدرجة 80 أو أكتر.` : ""].filter(Boolean);
-  const weak = skills.filter((s) => s.avg < 80).slice(0, 2), advice = [...weak.map((s) => ({ t: `${s.name} (${s.avg}% من أول محاولة)`, d: TIP[s.k] || "" })), ...(open.length ? [{ t: `${open.length} خطوة متسابة من أيام فاتت`, d: `ابدأ بأول واحدة: يوم ${open[0].n || ""} · ${open[0].t || ""}. اتفق معاه على خطوتين زيادة كل يوم لحد ما يلحق.` }] : []), ...(days < 4 ? [{ t: `ذاكر ${days} ${days > 2 ? "أيام" : "يوم"} بس الأسبوع ده`, d: "اسأله إيه اللي عطّله، واتفقوا على ساعة ثابتة كل يوم." }] : []), ...(late > 6 ? [{ t: `متأخر ${late} يوم عن خطته`, d: "ركّز على خطوات اليوم الحالي بالترتيب، وما تفتحش موضوع جديد قبل ما يخلّصها." }] : [])];
+  const good = [days >= 5 ? `ذاكر ${days} أيام من 7.` : "", ...les.filter((l) => l.best >= 90).slice(0, 3).map((l) => `${SK_AR[l.k] || l.k}: ${l.t} (${l.best}%)`), hw.filter((h) => (h.grade || 0) >= 80).length ? `${arN(hw.filter((h) => (h.grade || 0) >= 80).length, "واجب واحد", "واجبين", "واجبات", "واجب")} بدرجة 80 أو أكتر.` : ""].filter(Boolean);
+  const weak = skills.filter((s) => s.avg < 80).slice(0, 2), advice = [...weak.map((s) => ({ t: `${s.name} (${s.avg}% من أول محاولة)`, d: TIP[s.k] || "" })), ...(open.length ? [{ t: `${arN(R ? R.openN : open.length, "خطوة واحدة", "خطوتين", "خطوات", "خطوة")} متسابة من أيام فاتت`, d: `ابدأ بأول واحدة: يوم ${open[0].n || ""} · ${open[0].t || ""}${/[.!?]$/.test(open[0].t || "") ? "" : "."} اتفق معاه على خطوتين زيادة كل يوم لحد ما يلحق.` }] : []), ...(days < 4 ? [{ t: days ? `ذاكر ${arN(days, "يوم واحد", "يومين", "أيام", "يوم")} بس الأسبوع ده` : "ما ذاكرش خالص الأسبوع ده", d: "اسأله إيه اللي عطّله، واتفقوا على ساعة ثابتة كل يوم." }] : []), ...(late > 6 ? [{ t: `متأخر ${arN(late, "يوم واحد", "يومين", "أيام", "يوم")} عن خطته`, d: "ركّز على خطوات اليوم الحالي بالترتيب، وما تفتحش موضوع جديد قبل ما يخلّصها." }] : [])];
   const live = D ? D.d.filter((/** @type {any} */ d) => d.live && d.n >= pos - 1)[0] || D.d.filter((/** @type {any} */ d) => d.live).pop() : null, M = (nx[0] && nx[0].minutes) || 45, part = [3, 7, 9, 5, 12, 6, 3], sum = 45, min = part.map((x) => Math.max(1, Math.round(x / sum * M))); min[4] += M - min.reduce((a, x) => a + x, 0);
   const goals = next.slice(0, 7), steps = [
     ["ترحيب وكلام خفيف", `اسأله بالألماني عن أسبوعه، سؤالين بس.${live && live.say && live.say.q ? ` مثلًا: ${live.say.q.slice(0, 2).join(" / ")}` : ""}`],
@@ -2610,7 +2619,7 @@ async function weekOf(env, u, en) {
     ["موضوع الحصة", live ? `${live.live.t || live.goal || live.title}` : "كمّلوا من الدرس اللي واقف عنده."],
     ["تدريب كلام", live && live.say && live.say.t ? live.say.t : "دقيقة كلام في موضوع الأسبوع، وبعدها أهم غلطتين."],
     ["هدف الأسبوع الجاي", goals.length ? `من يوم ${goals[0].n} ليوم ${goals[goals.length - 1].n}: ${goals.slice(0, 3).map((/** @type {any} */ g) => g.t).join("، ")}. اتفقوا على معاد الحصة الجاية.` : "راجعوا سوا اللي فاضل قبل امتحان المستوى."]].map(([t, d], i) => ({ t, d, m: min[i] }));
-  return { user: { id: uid, name: u.name }, from, at: now(), lv: R ? R.lv : en.current_level, day: R ? { n: pos, N: R.N, v: R.v, late, openN: R.openN || 0 } : null, days, done: { les: les.length, hw: hw.length, tries: tr.length }, skills, good, err, wrong, hw, todo, open: open.slice(0, 8).map((/** @type {any} */ o) => ({ n: o.n, t: o.t, lv: o.lv })), ask, advice, next: goals, last: sl[0] || null, session: nx[0] || null, minutes: M, steps };
+  return { user: { id: uid, name: u.name }, from, at: now(), lv: R ? R.lv : en.current_level, day: R ? { n: pos, N: R.N, v: R.v, late, openN: R.openN || 0 } : null, days, done: { les: les.length, hw: hw.length, ex: bkAt.length, tries: tr.length }, skills, good, err, wrong, hw, todo, open: open.slice(0, 8).map((/** @type {any} */ o) => ({ n: o.n, t: o.t, lv: o.lv })), ask, advice, next: goals, last: sl[0] || null, session: nx[0] || null, minutes: M, steps };
 }
 // ---------- weekly clean-up: only what nobody needs any more; what a student handed in and the trainer's corrections stay ----------
 /** the kept days (settings key «retention», 0 = off) @param {any} s */
@@ -4999,7 +5008,7 @@ async function staffApi(req, env, p, staff) {
     const q = new URL(req.url).searchParams, uid = int(q.get("id")); if (!(await canSee(uid))) return json({ ok: false, error: "هذا الطالب ليس من طلابك" }, 403);
     await noteTables(DB); await dayTables(DB);
     const u = /** @type {any} */ (await DB.prepare("SELECT *, (SELECT name FROM users t WHERE t.id = u.trainer_id) trainer FROM users u WHERE id = ?1").bind(uid).first()), en = /** @type {any} */ (await enrollment(env, uid)), X = (await dayData(env, [{ id: uid, lic_key: u.lic_key, package: en ? en.package : "" }])).get(uid);
-    const R = en ? await dayOf(env, en, X, "ar", { v: String(q.get("v") || ""), n: int(q.get("n")) }) : null, all = (/** @type {string} */ sql) => DB.prepare(sql).bind(uid).all().then((/** @type {any} */ r) => /** @type {any[]} */ (r.results || []));
+    X.each = 1; const R = en ? await dayOf(env, en, X, "ar", { v: String(q.get("v") || ""), n: int(q.get("n")) }) : null, all = (/** @type {string} */ sql) => DB.prepare(sql).bind(uid).all().then((/** @type {any} */ r) => /** @type {any[]} */ (r.results || []));
     const [subs, nt, sl, bk, um] = await Promise.all([
       all("SELECT s.id, s.created, s.text, s.audio_key, s.ai, s.grade, s.feedback, s.status, s.late, s.reviewed, a.id asg, a.title, a.task, a.level, a.week, a.skill, a.required, a.src, a.model, a.ref FROM submissions s JOIN assignments a ON a.id = s.assignment_id WHERE s.user_id = ?1 ORDER BY s.id DESC LIMIT 300"),
       all("SELECT * FROM work_notes WHERE user_id = ?1 AND src = 'sub' ORDER BY id"), all("SELECT * FROM session_log WHERE user_id = ?1 ORDER BY id DESC LIMIT 100"),
@@ -5615,7 +5624,7 @@ function usdBank(raw) {
 const pubOrder = (o, S, cfg, L) => {
   const usd = !!o.currency && o.currency!=="EGP", open = ["awaiting_payment","info","rejected"].includes(o.status), fx = fxOf(S.fx), unit = curLabel(o.currency || "EGP")[L], bank = usd && ["awaiting_payment","info","rejected"].includes(o.status) ? cfg.transferBank : null;
   const items=JSON.parse(o.items || "[]").map((/** @type {any} */ item)=>item.t==="p" && item.label ?
-    {...item,title:[item.label,item.levels.join(" + "),spanDays(item.months)+" "+tri("يوم","days","Tage")[L]].filter(Boolean).join(" · ")}:item);
+    {...item,title:[item.label,item.levels.join(" + "),(L==="ar"?arN(spanDays(item.months),"يوم واحد","يومان","أيام","يومًا"):spanDays(item.months)+" "+tri("","days","Tage")[L])].filter(Boolean).join(" · ")}:item);
   const text = bank || o.status==="review"
     ? tri("تأكيد دفع من خارج مصر: تم التحويل، ومرفق الإيصال للمراجعة والتفعيل.","Payment confirmation from abroad: the transfer is done; the receipt is attached for review and activation.","Zahlungsbestätigung aus dem Ausland: Die Überweisung ist erledigt, der Beleg liegt zur Prüfung und Freischaltung bei.")
     : tri("طلب بيانات التحويل من خارج مصر.","Request for the transfer details from abroad.","Anfrage der Zahlungsdaten für eine Überweisung aus dem Ausland.");
@@ -5666,7 +5675,7 @@ async function shopApi(req, env, p) {
     if (await DB.prepare("SELECT id FROM shop_orders WHERE user_id = ?1 AND bands = '[]' AND status IN ('review','info')").bind(forId).first()) return json({ ok: false, error: E3[2] }, 409);
     const name = kid ? `${kid.name} · ${tri("ولي الأمر","parent","Eltern").ar}: ${u.name}`.slice(0, 80) : str(b.name, 80) || u.name, phone = str(b.phone, 30).replace(/[^\d+]/g, "") || u.phone || "";
     if (phone.length < 8) return json({ ok: false, error: E3[3] }, 400);
-    const nm = typeof pk.name === "string" ? pk.name : (pk.name || {})[L] || (pk.name || {}).en || (pk.name || {}).ar || pk.id, dur = spanDays(en.months)+" "+tri("يوم","days","Tage")[L];
+    const nm = typeof pk.name === "string" ? pk.name : (pk.name || {})[L] || (pk.name || {}).en || (pk.name || {}).ar || pk.id, dur = (L==="ar"?arN(spanDays(en.months),"يوم واحد","يومان","أيام","يومًا"):spanDays(en.months)+" "+tri("","days","Tage")[L]);
     const item = { t: "p", id: pk.id, label:nm, title: `${nm}${levels.length ? " · " + levels.join(" + ") : ""}${dur ? " · " + dur : ""}`, price: region.price(pk.price_new, pk.id), levels, months: en.months, sessions: en.sessions, trainer: en.trainer, manual: en.manual };
     await DB.prepare("UPDATE shop_orders SET status = 'cancelled' WHERE user_id = ?1 AND bands = '[]' AND status = 'awaiting_payment'").bind(forId).run();
     const o = { id: orderId(), created: now(), user_id: forId, name, phone, email: u.email || "", items: JSON.stringify([item]), bands: "[]", total: item.price, currency: region.code, method: region.labels ? "whatsapp" : b.method === "whatsapp" ? "whatsapp" : "instapay", note: str(b.note, 500) };

@@ -4,7 +4,8 @@ const { chromium, devices } = require('playwright'); const B = process.env.BASE 
 let pass = 0, fail = 0; const ok = (n, c, x = '') => { c ? pass++ : fail++; console.log((c ? 'PASS ' : 'FAIL ') + n + (x ? ' — ' + x : '')); };
 (async () => { const b = await chromium.launch(), errs = [];
   const a = await b.newContext(); const ap = await a.newPage(); await ap.goto(B + '/admin/'); await ap.waitForSelector('#pw', { state: 'visible' }); await ap.fill('#pw', 'local-test-pass-123'); await ap.keyboard.press('Enter'); await ap.waitForTimeout(1500);
-  ok('preview account', (await ap.evaluate(() => fetch('/api/admin/preview', { method: 'POST' }).then((r) => r.status))) === 200); const st = await a.storageState(); await a.close();
+  ok('preview account', (await ap.evaluate(() => fetch('/api/admin/preview', { method: 'POST' }).then((r) => r.status))) === 200); await ap.evaluate(() => fetch('/api/me/preview-level', { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{"level":"A2"}' }));   // the account is shared by several tests: its level is set here
+  const st = await a.storageState(); await a.close();
   for (const [name, o] of [['desktop', { viewport: { width: 1366, height: 800 } }], ['phone', { ...devices['Pixel 7'] }]]) {
     const c = await b.newContext({ ...o, storageState: st }); await c.addInitScript(() => localStorage.setItem('dd_lang', 'ar')); const p = await c.newPage(); p.on('pageerror', (e) => e.message === 'gis is not defined' || errs.push(e.message));
     const Y = () => p.evaluate(() => Math.round(scrollY)), S = () => p.evaluate(() => { const s = history.state || {}; return [s.v, s.lv ?? '', s.id ?? ''].join('|'); });
@@ -13,7 +14,7 @@ let pass = 0, fail = 0; const ok = (n, c, x = '') => { c ? pass++ : fail++; cons
     await p.goto(B + '/app/#gram/A2'); await p.waitForSelector('#view [data-lgo*="gram"]', { timeout: 20000 }); await p.waitForTimeout(1200);
     ok(`${name}: no back button on the first page`, !(await p.$('#ddBack')));
     const pick = async (sel) => { const h = await p.$$(sel); for (const x of h) { const bx = await x.boundingBox(); if (bx && bx.y > 700) { await x.evaluate((e) => e.scrollIntoView({ block: 'center', behavior: 'instant' })); await p.waitForTimeout(500); return x; } } return h[h.length - 1]; };
-    const card = await pick('#view [data-lgo^=\'["gram","A2","\']'); const y1 = await Y(), s1 = await S(); await card.click(); await p.waitForFunction((s) => (history.state || {}).id != null, null, { timeout: 8000 }); await p.waitForTimeout(1500);
+    const card = await pick('#view [data-lgo^=\'["gram","A2","\']:not(.plock)'); const y1 = await Y(), s1 = await S(); await card.click(); await p.waitForFunction((s) => (history.state || {}).id != null, null, { timeout: 8000 }); await p.waitForTimeout(1500);
     ok(`${name}: lesson opened from the middle of the list`, y1 > 100, `y ${y1}`); ok(`${name}: back button with the page's name`, (await p.getAttribute('#ddBack', 'aria-label')).length > 6, await p.innerText('#ddBack'));
     if (SH) await p.screenshot({ path: `${SH}/back_${name}.png` });
     // deeper: a link inside the lesson to another page

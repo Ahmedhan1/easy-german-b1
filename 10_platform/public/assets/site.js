@@ -320,3 +320,11 @@ window.DD = (() => {
   }
   return { $, $$, esc, fmt, wa, icon, config, mount, countdown, fill, salesNumber, cur, turnstile, post, aiWriting, aiSpeaking, coach, t, L, lang, copy };
 })();
+/* a counted thing in Arabic: one, two, 3 to 10, 11 and more («168 كلمة», «3 صفحات») */
+window.arN = function (n, one, two, few, many) { n = +n || 0; var r = n % 100; return n === 1 ? one : n === 2 ? two : n + " " + (r > 2 && r < 11 ? few : many); };
+/* the same for a label out of a language table: cntW(4, "دقيقة") is «4 دقائق»; other languages and unknown words stay «4 word» */
+(function () {
+  var T = {}; [["كلمة واحدة", "كلمتان", "كلمات", "كلمة"], ["صفحة واحدة", "صفحتان", "صفحات", "صفحة"], ["سؤال واحد", "سؤالان", "أسئلة", "سؤالًا"], ["تمرين واحد", "تمرينان", "تمارين", "تمرينًا"], ["دقيقة واحدة", "دقيقتان", "دقائق", "دقيقة"], ["ساعة واحدة", "ساعتان", "ساعات", "ساعة"], ["جملة واحدة", "جملتان", "جمل", "جملة"], ["يوم واحد", "يومان", "أيام", "يومًا"], ["درس واحد", "درسان", "دروس", "درسًا"], ["خطوة واحدة", "خطوتان", "خطوات", "خطوة"], ["كتاب واحد", "كتابان", "كتب", "كتابًا"], ["واجب واحد", "واجبان", "واجبات", "واجبًا"], ["رسالة واحدة", "رسالتان", "رسائل", "رسالة"], ["مرة واحدة", "مرتان", "مرات", "مرة"]].forEach(function (f) { T[f[0].split(" ")[0]] = T[f[2]] = T[f[3]] = f; });
+  window.cntW = function (n, w) { var f = T[w]; if (f && /^\/admin/.test(location.pathname)) f = [f[0], f[1].replace(/ان$/, "ين"), f[2], f[3].replace(/ًا$/, "")];   /* the team pages are in Egyptian */
+    return f && /^\d+$/.test(String(n)) ? window.arN(n, f[0], f[1], f[2], f[3]) : n + " " + w; };
+})();
