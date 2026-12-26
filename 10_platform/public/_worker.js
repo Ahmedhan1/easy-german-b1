@@ -4399,7 +4399,9 @@ async function studentApi(req, env, p, ctx) {
   if (p === "/api/me/leaderboard") {
     const month = new Date().toISOString().slice(0, 7);
     const r = (await DB.prepare("SELECT u.id, u.name, u.email, u.first_name, u.last_name, u.note, SUM(p.pts) s FROM points p JOIN users u ON u.id = p.user_id WHERE p.created >= ?1 AND u.role = 'student' GROUP BY u.id ORDER BY s DESC LIMIT 30").bind(month).all()).results;
-    return json({ ok: true, top: r.filter((x) => x.id === u.id || !looksTest(x)).slice(0, 10).map((x) => ({ name: x.name.split(" ")[0] + (x.name.split(" ")[1] ? " " + x.name.split(" ")[1][0] + "." : ""), pts: x.s, me: x.id === u.id })) });
+    // somebody further down sees the own place under the list, the same number as on «my progress»
+    const mine = async (/** @type {any[]} */ top) => { if (top.filter((x) => x.id === u.id || !looksTest(x)).slice(0, 10).some((x) => x.id === u.id)) return {}; const s = int((/** @type {any} */ (await DB.prepare("SELECT COALESCE(SUM(pts),0) n FROM points WHERE user_id = ?1 AND created >= ?2").bind(u.id, month).first())).n); return s > 0 ? { me: { rank: await monthRank(DB, u.id), pts: s, name: String(u.name || "").split(" ")[0] } } : {}; };
+    return json({ ok: true, top: r.filter((x) => x.id === u.id || !looksTest(x)).slice(0, 10).map((x) => ({ name: x.name.split(" ")[0] + (x.name.split(" ")[1] ? " " + x.name.split(" ")[1][0] + "." : ""), pts: x.s, me: x.id === u.id })), ...(await mine(r)) });
   }
   if (p === "/api/me/notices" || p === "/api/me/notes" || p === "/api/me/note-audio") return notesApi(env, req, u, p);
   // the voice of a message, for the student it belongs to; the first answer of the AI

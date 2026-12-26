@@ -191,6 +191,7 @@
     w.appendChild(lb); w.appendChild(a); w.appendChild(b5); w.appendChild(sp);
     var cu = UNIT && UNIT.cu && UNIT.cu[tr], x = UNIT && UNIT.tx && UNIT.tx[tr], me = { a: a, w: w, label: label, pins: [] }, tick = null;
     if (!PLAYERS[tr]) PLAYERS[tr] = me;
+    if (cu && cu.length > 2 && /^[A-Z]$/.test(cu[0][2])) cu = cu.slice(1);   // the number at the start of a track, heard as a lone letter
     if (cu && cu.length) {   // [[start, end, sentence], …] in seconds
       var d = el("details", "kb-tx"), sm = el("summary", "", t("tx") + (x && x.a ? " · " + x.a : "")), body = el("div", "kb-tx-t kb-cues"), rp = el("button", "kb-aud-s kb-rep", "🔁 " + t("rep")), rows = [], cur = -1, rep = false;
       body.setAttribute("lang", "de"); body.dir = "ltr"; rp.type = "button"; rp.setAttribute("aria-pressed", "false");
@@ -279,7 +280,7 @@
     }
     list.forEach(field);
     // writing is always on (a student took the first tap for «write», and it only enlarged the page); enlarging has a button of its own
-    var hint = el("span", "kb-wh", "\u270E " + t("wrOn")), zx = el("button", "kb-zx", "\u2715 " + t("zout")); zx.type = "button"; fig.classList.add("kb-writing"); fig.appendChild(zx);
+    var hint = el("span", "kb-wh", "\u270E " + t("wrOn")), zx = el("button", "kb-zx", "\u2715 " + t("zout")); zx.type = "button"; hint.dir = LG === "ar" ? "rtl" : "ltr"; fig.classList.add("kb-writing"); fig.appendChild(zx);
     wb.parentNode.insertBefore(hint, wb); wb.textContent = "\uD83D\uDD0D " + t("zin");
     wb.onclick = function () { fig.classList.add("zoom"); }; zx.onclick = function () { fig.classList.remove("zoom"); fig.scrollIntoView({ block: "nearest" }); };
     pw.onclick = function (e) {
