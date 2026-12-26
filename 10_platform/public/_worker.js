@@ -820,6 +820,7 @@ function markValid(o, n, text, speech) {
 async function markText(env, cfg, L, task, level, text, ref, speech = false) {
   const lg = /** @type {"ar"|"en"|"de"} */ (["ar", "en", "de"].includes(L) ? L : "ar"), R = ref || {}, words = (text.match(/[\p{L}\p{N}-]+/gu) || []).length, min = !speech && R.words ? R.words[0] : 0;
   const own = String(task || "").replace(/\s*\/\s*[^/]*[\u0600-\u06FF][^/]*$/, ""), points = /** @type {string[]} */ (R.points || own.split("\n").filter((x) => /^–\s/.test(x)).map((x) => x.replace(/^–\s*/, "")));
+  if (!points.length && own.trim()) points.push("Thema der Aufgabe");   // a task without a list of points: the text has to be about it at least
   // the sample answer itself, handed in as it stands: right by definition, no AI is asked
   const right = new Set([...deSentences(R.model), ...(R.say || []).filter((/** @type {string} */ x) => !x.includes("…")).map(plainDe)]), S = deSentences(text);
   if (!speech && R.model && S.length > 2 && S.filter((x) => !right.has(x) && x.split(" ").length > 3).length === 0 && words >= min) {
@@ -842,11 +843,13 @@ async function markText(env, cfg, L, task, level, text, ref, speech = false) {
   const num = (/** @type {any} */ v, d = 80) => (Number.isFinite(+v) && v !== null && v !== "" ? Math.max(0, Math.min(100, Math.round(+v))) : d), good = !C.length && (!min || words >= min * 0.9), german = o.german !== false;
   const P = points.map((t, i) => ({ t, ok: german && typeof o.points[i] === "string" && quoted(o.points[i], text) })), done = P.length ? Math.round((100 * P.filter((x) => x.ok).length) / P.length) : 0;
   const grammar = !german ? 0 : Math.max(30, 100 - Math.round((7 * (C.length - commas * 0.7) * 30) / Math.max(30, words))), voc = !german ? 0 : Math.max(good ? 90 : 60, num(o.vocabulary)), coh = !german ? 0 : Math.max(good ? 90 : 60, num(o.coherence));
+  // nothing of the task is in the text: as in the official exams good German alone does not pass
+  const off = P.length > 0 && !P.some((x) => x.ok), cap = (/** @type {number} */ x) => (off ? Math.min(30, x) : x);
   const tf = !german ? 0 : Math.max(0, (P.length ? done : good ? 95 : 85) - (min && words < min * 0.7 ? 20 : min && words < min * 0.9 ? 5 : 0));
   const out = { v: 2, cefr: /^[ABC][12]$/.test(o.cefr) ? o.cefr : level, points: P, corrections: C, summary: markSays(lg, { german, err: C.length, points: P, words, min }), ...(C.length && !speech ? { improved_text: fixText(text, C) } : {}), provider: r.provider };
   const mock = env.AI_MOCK ? o : {};   // local tests set the numbers themselves
-  if (speech) return { ...out, fluency: num(mock.fluency, !german ? 0 : Math.max(good && words > 12 ? 85 : 50, num(o.fluency))), grammar: num(mock.grammar, grammar), vocabulary: num(mock.vocabulary, voc), task: num(mock.task, tf) };
-  return { ...out, score: num(mock.score, Math.round(tf * 0.4 + grammar * 0.4 + voc * 0.1 + coh * 0.1)), task_fulfilment: num(mock.task_fulfilment, tf), grammar: num(mock.grammar, grammar), vocabulary: num(mock.vocabulary, voc), coherence: num(mock.coherence, coh) };
+  if (speech) return { ...out, fluency: num(mock.fluency, !german ? 0 : cap(Math.max(good && words > 12 ? 85 : 50, num(o.fluency)))), grammar: num(mock.grammar, cap(grammar)), vocabulary: num(mock.vocabulary, cap(voc)), task: num(mock.task, tf) };
+  return { ...out, score: num(mock.score, cap(Math.round(tf * 0.4 + grammar * 0.4 + voc * 0.1 + coh * 0.1))), task_fulfilment: num(mock.task_fulfilment, tf), grammar: num(mock.grammar, grammar), vocabulary: num(mock.vocabulary, voc), coherence: num(mock.coherence, coh) };
 }
 /** @param {any} env @param {any} cfg @param {any} L @param {string} task @param {string} level @param {string} text @param {any} [ref] */
 const assessWriting = (env, cfg, L, task, level, text, ref) => markText(env, cfg, L, task, level, text, ref);
@@ -1581,6 +1584,16 @@ const EXAM2 = {
     s: "Halten Sie einen Vortrag (ca. 3 Minuten): „Ständige Erreichbarkeit – Fortschritt oder Belastung?“ Gliedern Sie den Vortrag, nennen Sie Beispiele und schließen Sie mit einer begründeten Einschätzung.",
   },
 };
+/** what the writing and the speaking part of an exam have to deal with: [form 1, form 2] of w(riting) and s(peaking); each point needs a quote from the answer */
+const EXAM_POINTS = /** @type {Record<string, { w: string[][], s: string[][] }>} */ ({
+  A1: { w: [["Was hat die Person? (Krankheit)", "Wann kommt sie wieder?"], ["Wann treffen sie sich?", "Wo treffen sie sich?", "Was soll der Freund mitbringen?"]], s: [["Sich vorstellen", "Wann aufstehen?", "Vormittag und Abend"], ["Familie", "Wohnung und Zimmer", "Wochenende zusammen"]] },
+  A2: { w: [["Wer war da?", "Was haben sie gemacht?", "Das schönste Geschenk"], ["Was hatte die Person? (Krankheit)", "Was hat sie zu Hause gemacht?", "Eine Bitte an die Freundin"]], s: [["Wo hat die Person als Kind gewohnt?", "Was hat sie gern gemacht?"], ["Wohin und mit wem?", "Was hat die Person dort gemacht?", "Was hat ihr gefallen?"]] },
+  B1: { w: [["Eigene Meinung zum ehrenamtlichen Jahr", "Gründe", "Ein Beispiel"], ["Eigene Meinung zum Handy für Kinder", "Gründe", "Ein Beispiel"]], s: [["Vorschläge für das Geschenk", "Wer kümmert sich um was?", "Begründung"], ["Wohin geht der Ausflug?", "Wie kommt man dorthin?", "Wer kümmert sich um das Essen?", "Begründung"]] },
+  B2: { w: [["Stellung zur autofreien Innenstadt", "Ein Vorteil", "Ein Nachteil", "Eigener Vorschlag"], ["Stellung zum kostenlosen Mittagessen an Schulen", "Ein Vorteil", "Ein Nachteil", "Eigener Vorschlag"]], s: [["Argumente zur bezahlten Weiterbildung", "Eigene Meinung"], ["Argumente zum kostenlosen Nahverkehr", "Eigene Meinung"]] },
+  C1: { w: [["Erläuterung des Problems (Reparaturcafés, neue Geräte)", "Argumente dafür und dagegen", "Bezug zum eigenen Land", "Begründete Position"], ["Erläuterung des Problems (kostenlose Museen, Sparen)", "Argumente dafür und dagegen", "Bezug zum eigenen Land", "Begründete Position"]], s: [["Gliederung oder Einleitung", "Ein Beispiel zum lebenslangen Lernen", "Begründete Einschätzung"], ["Gliederung oder Einleitung", "Ein Beispiel zur ständigen Erreichbarkeit", "Begründete Einschätzung"]] },
+});
+/** @param {string} lv @param {number} form @param {"w"|"s"} k */
+const examRef = (lv, form, k) => { const n = k === "w" ? +((/ca\. (\d+) Wörter/.exec(examForm(lv, form).w) || [])[1] || 0) : 0; return { points: EXAM_POINTS[lv][k][form % 2], ...(n ? { words: [Math.round(n * 0.8), Math.round(n * 1.5)] } : {}) }; };
 /** the questions of one attempt @param {string} lv @param {number} [form] 0 or 1 */
 const examForm = (lv, form = 0) => /** @type {any} */ (form % 2 ? EXAM2 : EXAM)[lv];
 /** first exam: form 1, the repetition: form 2, and so on @param {D1Database} DB @param {any} att */
@@ -4615,8 +4628,8 @@ async function studentApi(req, env, p, ctx) {
     // handed in after the deadline + grace: a failed attempt (time over); writing and speaking are not marked
     if (late) { detail.Schreiben = 0; detail.Sprechen = 0; }
     else if (cfg.enabled && (await aiReady(env))) {
-      try { if (str(b.writing, 6000).length > 10) ai.writing = await assessWriting(env, cfg, lang(b.lang), E.w, lv, str(b.writing, 6000)); } catch {}
-      try { if (/^hw\/[\w.-]+$/.test(b.audio_key || "")) { const o = await env.UPLOADS.get(b.audio_key); if (o) ai.speaking = await assessSpeaking(env, cfg, lang(b.lang), E.s, lv, await stt(env, cfg, await o.blob(), o.httpMetadata?.contentType || "audio/webm")); } } catch {}
+      try { if (str(b.writing, 6000).length > 10) ai.writing = await assessWriting(env, cfg, lang(b.lang), E.w, lv, str(b.writing, 6000), examRef(lv, form, "w")); } catch {}
+      try { if (/^hw\/[\w.-]+$/.test(b.audio_key || "")) { const o = await env.UPLOADS.get(b.audio_key); if (o) ai.speaking = await assessSpeaking(env, cfg, lang(b.lang), E.s, lv, await stt(env, cfg, await o.blob(), o.httpMetadata?.contentType || "audio/webm"), examRef(lv, form, "s")); } } catch {}
     }
     const wrote = str(b.writing, 6000).length > 10, spoke = /^hw\/[\w.-]+$/.test(b.audio_key || "");
     const mk = (/** @type {any} */ v) => (v == null || v === "" ? NaN : +v), sp = ["fluency", "grammar", "vocabulary", "task"].map((k) => mk((ai.speaking || {})[k]));   // an incomplete answer of the AI is no mark: the trainer marks it
