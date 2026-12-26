@@ -736,6 +736,13 @@ function cleanMarks(list, text, ref, speech) {
     seen.push(po); return true;
   }).slice(0, 8).map((/** @type {any} */ c) => ({ original: str(c.original, 200).trim(), corrected: str(c.corrected, 200).trim(), explanation: str(c.explanation, 300).trim() }));
 }
+/** results from before the second look: only a wrong form, spelling or word order counts, never another word, an added or a dropped one @param {string} o @param {string} n */
+function smallFix(o, n) {
+  const a = plainDe(o).split(" "), b = plainDe(n).split(" "); if (a.length !== b.length) return false; if ([...a].sort().join(" ") === [...b].sort().join(" ")) return true;
+  const small = /^(der|die|das|den|dem|des|ein|eine|einen|einem|einer|eines|kein\w*|mein\w*|dein\w*|sein\w*|ihr\w*|unser\w*|euer|eure\w*|ich|du|er|sie|es|wir|mich|mir|dich|dir|ihn|ihm|ihnen|uns|euch|in|im|ins|an|am|auf|aus|zu|zum|zur|nach|von|vom|bei|beim|mit|um|habe|hast|hat|haben|habt|bin|bist|ist|sind|seid)$/;
+  const near = (/** @type {string} */ x, /** @type {string} */ y) => { let p = Array.from({ length: y.length + 1 }, (_, i) => i); for (let i = 1; i <= x.length; i++) { const q = [i]; for (let j = 1; j <= y.length; j++) q[j] = Math.min(p[j] + 1, q[j - 1] + 1, p[j - 1] + (x[i - 1] === y[j - 1] ? 0 : 1)); p = q; } return p[y.length] <= Math.max(1, Math.min(3, Math.floor(Math.max(x.length, y.length) / 3))); };
+  return a.every((x, i) => x === b[i] || (small.test(x) && small.test(b[i])) || near(x, b[i]));
+}
 /** the learner's own text with exactly these corrections in it @param {string} text @param {any[]} list */
 const fixText = (text, list) => list.reduce((t, c) => { const i = t.indexOf(c.original); return i < 0 ? t : t.slice(0, i) + c.corrected + t.slice(i + c.original.length); }, text);
 /** one or two sentences counted from the result, so that they always fit it @param {"ar"|"en"|"de"} L */
@@ -756,7 +763,7 @@ async function markRef(env, ref) {
   const key = r[1] + F[0]; if (!markRefs.has(key)) { const d = await env.ASSETS.fetch(new Request(`https://assets.local/learn/lv/${r[1]}/${F[0]}.json`)).then((/** @type {Response} */ x) => (x.ok ? x.json() : null)).catch(() => null); if (!d) return null; markRefs.set(key, d[F[1]] || []); }
   const t = markRefs.get(key).find((/** @type {any} */ x) => x.id === String(r[2])); if (!t) return null;
   return r[0] === "write" ? { task: t.t, points: t.points, say: t.red, model: t.model, words: t.words }
-    : r[0] === "speak" ? { task: t.t.de, points: t.prep, say: t.phr.map((/** @type {string[]} */ x) => x[0]), model: t.lines.map((/** @type {string[]} */ x) => x[1]).join("\n") }
+    : r[0] === "speak" ? { task: t.t.de, points: t.prep, say: t.phr.flatMap((/** @type {string[]} */ x) => x[0].split(" / ")), model: t.lines.map((/** @type {string[]} */ x) => x[1]).join("\n") }
     : { points: [], src: r[0] === "read" ? t.paras.join("\n") : t.lines.map((/** @type {string[]} */ x) => x[1]).join("\n") };
 }
 /** a phrase of the lesson that was put in but not completed («es tut mir leid, aber …») @param {string} text @param {any} ref */
@@ -815,7 +822,7 @@ const assessSpeaking = async (env, cfg, L, task, level, transcript, ref) => ({ .
 function aiView(raw, text, L, model) {
   let a = raw; if (typeof a === "string") { try { a = JSON.parse(a); } catch { return null; } } if (!a || typeof a !== "object") return null;
   const one = (/** @type {any} */ x, /** @type {string} */ t, /** @type {boolean} */ sp) => { if (!x || typeof x !== "object" || x.v) return x;
-    const C = cleanMarks(x.corrections, t, { model: model || "" }, sp), { strengths, improve, tips, improved_text, ...rest } = x;
+    const C = cleanMarks(x.corrections, t, { model: model || "" }, sp).filter((/** @type {any} */ c) => smallFix(c.original, c.corrected)), { strengths, improve, tips, improved_text, ...rest } = x;
     return { ...rest, corrections: C, summary: markSays(/** @type {any} */ (["ar", "en", "de"].includes(L) ? L : "ar"), { err: C.length }), ...(C.length && !sp ? { improved_text: fixText(t, C) } : {}) }; };
   return { ...a, ...(a.writing ? { writing: one(a.writing, String(text || ""), false) } : {}), ...(a.speaking ? { speaking: one(a.speaking, String(a.speaking.transcript || ""), true) } : {}) };
 }
