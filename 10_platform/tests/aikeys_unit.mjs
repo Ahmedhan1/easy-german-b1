@@ -6,9 +6,9 @@ import path from "node:path";
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const db = new DatabaseSync(":memory:");
 for (const f of ["schema.sql", ...fs.readdirSync(path.join(ROOT, "migrations")).sort().map((m) => "migrations/" + m)]) { try { db.exec(fs.readFileSync(path.join(ROOT, f), "utf8")); } catch {} }
-const stmt = (sql) => { let args = []; const o = { bind: (...a) => { args = a.map((x) => (typeof x === "boolean" ? +x : x)); return o; },
+const stmt = (sql) => { let args = []; const o = { sel: /^\s*SELECT/i.test(sql), bind: (...a) => { args = a.map((x) => (typeof x === "boolean" ? +x : x)); return o; },
   first: async () => db.prepare(sql).get(...args) ?? null, all: async () => ({ results: db.prepare(sql).all(...args) }), run: async () => { const r = db.prepare(sql).run(...args); return { meta: { changes: r.changes, size_after: 0 } }; } }; return o; };
-const DB = { prepare: stmt, batch: async (l) => Promise.all(l.map((s) => s.run())) };
+const DB = { prepare: stmt, batch: async (l) => Promise.all(l.map((s) => (s.sel ? s.all() : s.run()))) };
 const calls = [];
 globalThis.fetch = async (url, init = {}) => {
   url = String(url); const auth = (init.headers || {}).Authorization || (init.headers || {})["x-goog-api-key"] || ""; calls.push(url.replace(/https:\/\/([^/]+).*/, "$1") + " " + auth.slice(-6));
