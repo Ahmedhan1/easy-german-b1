@@ -18,8 +18,9 @@ let pass = 0, fail = 0; const ok = (n, c, x = '') => { c ? pass++ : fail++; cons
     await p.goto(L + '/account/');
     await p.evaluate(([ts, email]) => fetch('/api/auth/register', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ first_name: 'Sub', last_name: 'Scriber', phone: '0105' + ts, email, password: 'secret123', country: 'Egypt', city: 'Cairo', birth_date: '1995-01-01', birth_place: 'Cairo', lang: 'en' }) }), [ts, email]);
     await p.goto(L + '/app/?lang=en#shop'); await p.waitForSelector('[data-pk=pro] [data-pkbuy]', { timeout: 15000 });
-    ok('package cards say what they open', /Levels: A1 \/ A2 \/ B1 \/ B2.*3 months access.*12 speaking sessions.*Personal trainer/s.test(await p.textContent('[data-pk=pro]')), (await p.textContent('[data-pk=pro] .pkg2')).trim());
-    ok('A1 package: A1, 2 months', /Levels: A1.*2 months/s.test(await p.textContent('[data-pk=a1] .pkg2')));
+    const facts = async (id, l) => { const x = (await p.locator(`[data-pk=${id}] li`).allTextContents()); return l.map((r) => x.filter((y) => r.test(y)).length); };   // every fact stands on the card, and only once
+    let fx = await facts('pro', [/A1 \/ A2 \/ B1 \/ B2/, /Access for 90 days/, /12 live sessions/, /personal trainer/i]); ok('package cards say what they open, each fact once', fx.every((n) => n === 1), String(fx));
+    fx = await facts('a1', [/Level: A1$/, /Access for 60 days/, /No live sessions/]); ok('A1 package: A1, 60 days, no live sessions', fx.every((n) => n === 1), String(fx));
     await p.click('[data-pk=pro] [data-pkbuy]'); await p.waitForSelector('[data-pk=pro] [data-pklv]');
     await p.selectOption('[data-pk=pro] [data-pklv]', 'A2');
     await Promise.all([p.waitForURL(/\/shop\/orders\/\?id=/, { timeout: 15000 }), p.click('[data-pk=pro] [data-pkgo]')]);

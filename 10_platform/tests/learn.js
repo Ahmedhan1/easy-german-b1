@@ -185,7 +185,7 @@ const DS = (() => { const w = {}; new Function('window', 'document', 'Audio', 'f
     await c.addInitScript(() => { try { localStorage.setItem('dd_test_skip', String(Date.now())); } catch (e) {} });
     const p = await c.newPage(); p.on('pageerror', (e) => e.message === 'gis is not defined' || errs.push('dev2: ' + e.message));
     await p.goto(L + '/app/#learn'); await p.waitForSelector('.lw', { timeout: 15000 });
-    ok('second device: progress comes from the server', /[1-9]\d*%/.test(await p.$eval('#lpP b', (e) => e.textContent)) && /🔥 [1-9]/.test(await p.$eval('.dots', (e) => e.closest('.card').textContent)));
+    ok('second device: progress comes from the server', /[1-9]\d*%/.test(await p.$eval('#lpP b', (e) => e.textContent)) && /🔥 ([1-9]|يوم واحد|يومان)/.test(await p.$eval('.dots', (e) => e.closest('.card').textContent)));
     await c.close(); }
   { // Ausbildung & work centre (mobile, Arabic)
     const BJ = JSON.parse(fs.readFileSync(__dirname + '/../public/learn/beruf.json', 'utf8'));
