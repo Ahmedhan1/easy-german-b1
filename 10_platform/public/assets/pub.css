@@ -19,7 +19,7 @@
 .pubc ul.mis{list-style:none;padding:0;display:grid;gap:12px}
 .mis li{margin:0;border:1px solid var(--line);border-radius:14px;padding:12px 15px;display:grid;gap:4px}
 .mis .no b{color:#A3261F}.mis .yes b{color:#1F6B3A}.mis .no bdi{text-decoration:line-through;text-decoration-color:#A3261F}
-.pubc .opts{display:block;font-size:15px;font-weight:500;opacity:.8;margin-top:4px}
+.pubc .opts{display:block;font-size:15px;font-weight:500;opacity:.8;margin-top:4px}@media(max-width:900px){.pubc summary:has(.opts){display:grid;grid-template-columns:1fr auto;column-gap:10px;padding-block:8px}.pubc summary .opts{grid-area:2/1}.pubc summary:has(.opts)>bdi{justify-self:start}.pubc summary:has(.opts)::after{grid-area:1/2/span 2}}
 .pn{display:grid;grid-template-columns:1fr 1fr;gap:14px}.pn a{border:1px solid var(--line);border-radius:14px;padding:12px 15px;background:#fff;text-decoration:none;font-weight:600}.pn a[rel=next]{text-align:end}.pn small{display:block;color:var(--muted);font-weight:500}
 .pubcta{text-align:center;background:linear-gradient(135deg,#FFF4CC,#fff)}.pubcta .btn{margin:4px}
 .pubw .rel h2{font-size:22px;margin:0 0 8px}.pubw .rel a{display:block;padding:10px 0;border-bottom:1px solid var(--line);text-decoration:none;font-weight:600}.pubw .rel a:hover{color:var(--red)}
