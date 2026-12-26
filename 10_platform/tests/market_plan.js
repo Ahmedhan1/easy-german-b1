@@ -1,4 +1,4 @@
-// Local Pages + AI_MOCK only. Run on a clean, disposable D1 with no published articles.
+// Local Pages + AI_MOCK only. Disposable local D1: the published articles in it are taken back first (only the daily practice text is tested here).
 const {chromium} = require('playwright');
 const assert = require('node:assert/strict');
 const baseURL = process.env.BASE || 'http://127.0.0.1:8788';
@@ -26,7 +26,8 @@ if(!['127.0.0.1','localhost'].includes(new URL(baseURL).hostname)) throw Error('
     assert(!(await api(a,'admin/settings')).plan_access.sections.write.pkgs.includes('pro'));
     assert.equal((await api(a,'admin/settings')).arcade.plan_tier.pro,'top');
     console.log('PASS mobile settings, named plan split, persistence');
-    await set({reading:{enabled:true,who:'enrolled',daily:false,practice:true}});
+    require('./fixture').sql("UPDATE reading_articles SET status = 'archived' WHERE id > 0");
+    await set({reading:{enabled:true,who:'enrolled',daily:false,practice:true,mag:false}});
     await s.goto('/test/?lang=ar');await s.click('#follow summary');await s.fill('#callback [name=name]','Demo QA');await s.fill('#callback [name=phone]','0107'+ts);
     await s.check('#callback input[type=checkbox]');await s.click('#callback button');await s.waitForSelector('#callback:has-text("وصل طلبك")');
     await s.selectOption('#goal',{index:1});await Promise.all([s.waitForResponse(r=>r.url().includes('/api/activity')&&r.request().postData().includes('start')),s.click('#go')]);
