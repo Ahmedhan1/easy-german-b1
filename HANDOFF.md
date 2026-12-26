@@ -3,7 +3,14 @@
 Branch `claude/modest-newton-xiq6q4` (from `improve/platform-qa` @ 0876ce8d). Head: see `git log -1`. main: only dr.yml changed.
 The original Codex workspace was not available; all work was rebuilt from 0876ce8d.
 
-## State 2026-12-26, last release (read this first): homework marking
+## State 2026-12-26, last release (read this first): learning-quality audit
+- **Live:** website Pages `84b1baac` = 3d7aec24 (rollback `a5350020` = 27d327de). Books unchanged. 81 plan PDFs renewed in R2 `plans/`. Stored homework rows needed no change. main stands at 1e5d730e.
+- **Marking:** no mark without evidence: `markValid` (one more try, then the trainer marks). Exam tasks have their points in `EXAM_POINTS`; nothing of the task in the text = 30 at most.
+- **Exam:** second form `EXAM2`, changes with every attempt; `weak` = skills under 60. A change of a task needs its points, its recordings and `exams_audit.mjs`.
+- **Children's plans** get neither the adult course nor its exam. **Daily plan:** no day over 120 minutes; after a change build the PDFs and upload them.
+- Findings and what was not tested: `docs/qa/QA_2026-12.md` D12-28 to 38 and section 10.
+
+## State 2026-12-26, the release before: homework marking
 - **Live:** website Pages `a5350020` = 27d327de (rollback `914e4973` = 86798f55). Books unchanged. 50 stored homework titles updated with `tools/hw_sync.py`. main stands at 1e5d730e.
 - **Marking:** `markText` in `_worker.js`: one call finds, `CHECK_SYS` confirms, `cleanMarks` drops what the lesson itself taught, style and doubles; points need a quote; score and summary are counted on the server. `markRef` loads phrases, sample answer or text from `a.ref`. `aiView` cleans results from before (`v` missing) when they are read; stored rows stay as they are.
 - **Content:** `content/learn/checks.tsv`, `write_titles.tsv` (`tools/learn_checks.py`, stops when a translation is missing or a sample answer breaks our own rules). `public/app/bookwrite.json`: writing exercise of every chapter (`tools/book_exercises.py`).
