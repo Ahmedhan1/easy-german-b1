@@ -5196,9 +5196,9 @@ async function staffApi(req, env, p, staff) {
         const missing = Object.keys(pts).filter((k) => !(pts[k] > 0)).map((k) => NAMES[k]);
         if (missing.length) return json({ ok: false, code: "missing", error: `لا يمكن تصدر شهادة: ${missing.join(" و")} بدون درجة. اطلب من الطالب يعيد هذا الجزء، أو اعتمد النتيجة كتقرير فقط بدون شهادة.` }, 400);
         if (total < 60) return json({ ok: false, code: "low", error: `المجموع ${total}/100 أقل من 60، فمينفعش شهادة بمستوى ${lvl}. حمّل المستوى لمستوى الطالب الفعلي، أو اعتمد النتيجة كتقرير فقط بدون شهادة.` }, 400);
-        // like the Goethe modules: every skill from 60 % (15 of 25), not only the total
+        // the rule of our own certificate at every level: each skill from 60 % (15 of 25), not only the total (Goethe asks for that from B1 on; A1 counts the total, A2 45 written + 15 oral)
         const weak = Object.keys(pts).filter((k) => pts[k] < 15).map((k) => NAMES[k]);
-        if (weak.length) return json({ ok: false, code: "skill", error: `لا يمكن شهادة بمستوى ${lvl}: ${weak.join(" و")} أقل من 15 من 25 (60%). مثل امتحانات جوته، كل مهارة يجب أن تعدّي تلقائيًا. حمّل المستوى، أو اعتمد النتيجة كتقرير فقط بدون شهادة.` }, 400);
+        if (weak.length) return json({ ok: false, code: "skill", error: `لا يمكن شهادة بمستوى ${lvl}: ${weak.join(" و")} أقل من 15 من 25 (60%). قاعدة شهاداتنا: كل مهارة لازم تعدّي لوحدها. حمّل المستوى، أو اعتمد النتيجة كتقرير فقط بدون شهادة.` }, 400);
         if (!((await getSettings(env)).signature || {}).img) return json({ ok: false, code: "nosig", error: "ارفع التوقيع الإلكتروني الأول (من «التوقيع على الشهادات») قبل إصدار أي شهادة." }, 400);
       }
       const final = { level: lvl, start: str(b.start, 10), points: pts, total, note: str(b.note, 2000), reviewer: staff.role, reviewed: now(), report_only: reportOnly };
