@@ -1,9 +1,19 @@
 # HANDOFF (single agent, keep short)
 
-Branch `claude/modest-newton-xiq6q4` (from `improve/platform-qa` @ 0876ce8d). Head: see `git log -1`. main holds the released state (fast-forward, 26 Dec).
+Branch `claude/modest-newton-xiq6q4` (from `improve/platform-qa` @ 0876ce8d). Head: see `git log -1`. main holds the released state (fast-forward, 26 Dec night).
 The original Codex workspace was not available; all work was rebuilt from 0876ce8d.
 
-## State 2026-12-26 evening, last release (read this first): the trainer sees the student's answers
+## State 2026-12-26 night, last release (read this first): what a person sees on a phone
+- **Live:** website Pages `7327fd84` = e75f6644 (rollback `d7e88327` = b9e516bd, before tonight's work). Books Worker `6349d9a2` (rollback `71c80831`), Pages `easydeutsch` `73217c69` (rollback `9020c6a4`). main = head of this branch.
+- **`tests/squeezed.js [app|admin|pub] [ar|en|de]`** is new: every screen at 360 px, folds open; finds text pressed into narrow columns and numbers on the wrong side of an Arabic line. Run it with `BASE=https://dabeideutsch.com … pub ar` after a release: the live settings (countdown, prices, page counts) differ from the local ones.
+- **Counts in Arabic:** `arN` / `cntW` in `assets/site.js`, `arN` in the Worker. A number after a Latin word needs `<bdi>` or U+2068/2069.
+- **Class names:** `site.css` belongs to the public site but is loaded in the app too (`.lvl` broke the menu there). Give a new part of the app its own class.
+- **Placed student:** `dayOf` counts from the day the plan starts at that level; `tests/placed.js`.
+- **Name of the package** follows the levels of the student (`mineN` in `app.js`).
+- **Copies of real students** (local only, never in git) show more than fresh test accounts: look at every screen as a picture before a release.
+- Findings: `docs/qa/QA_2026-12.md` D12-53 to 73. Not tested: signed-in pages on the live site (no account there), real payments, Meet, an iPhone.
+
+## State 2026-12-26 evening, the release before: the trainer sees the student's answers
 - **Live:** website Pages `d7e88327` = b9e516bd (rollback `ee802882` = 8462c41c, before today's work `0c488671`). Books Worker `71c80831` (rollback `ca801497`), Pages `easydeutsch` `9020c6a4` (rollback `07983e41`). Trainer books and exam plans renewed in R2.
 - **Numbers:** what a person reads is always the printed number (inner e9 = Übung 11). `noOf` in the book app, `exNo`/`bookTxt` in `_worker.js`.
 - **Answers:** `S.an[id]` in `patch_app.py` (`patch_answers`), `qg` in `kursbuch.js`. Work from before this release: shown when everything was right or the wrong ones were known, otherwise only the result, and the page says so.
