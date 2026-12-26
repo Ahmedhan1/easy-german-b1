@@ -5,7 +5,7 @@ a speaking task, what the student can do in the evening, two quick questions; wi
   python3 tools/milestones/daily.py json [vol …]          → public/learn/daily/<vol>.<lang>.json (the page «My daily plan»)
   python3 tools/milestones/daily.py pdf OUT [vol …] [--lang ar]   → OUT/<vol>.<lang>.pdf (R2 staff-only upload: daily_pdf.py)
 Volumes: <level>-<days>-<sessions>, e.g. a1-60-0; exam-b1, exam-b2, career, club-a1 … club-c1, kids, kids-pro."""
-import json, re, sys, zlib
+import json, random, re, sys, zlib
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 import plans as P
@@ -21,7 +21,10 @@ SECN = {"words": ("كلمات", "Words", "Wörter"), "gram": ("قواعد", "Gra
         "speak": ("محادثة", "Speaking", "Sprechen"), "write": ("كتابة", "Writing", "Schreiben"), "test": ("اختبار دوري", "Progress test", "Zwischentest"), "mock": ("امتحان تجريبي", "Mock exam", "Probeprüfung"), "exam": ("امتحان المستوى", "Level exam", "Niveauprüfung"),
         "book": ("الكتاب التفاعلي", "Interactive book", "Interaktives Buch"), "kb": ("كتاب الدورة", "Course book", "Kursbuch"), "fix": ("تصحيحات مدرّبك", "Your corrections", "Deine Korrekturen"), "rep": ("مراجعة", "Revision", "Wiederholung"), "mis": ("تحدّي اليوم", "Today's challenge", "Aufgabe des Tages"), "mag": ("مقال اليوم", "Today's article", "Artikel des Tages"),
         "hw": ("الواجب", "Homework", "Hausaufgabe"), "sess": ("حصة مباشرة", "Live session", "Live-Termin"), "beruf": ("ألماني للعمل", "German for work", "Deutsch im Beruf"), "interview": ("مقابلة", "Interview", "Gespräch"), "hire": ("مسار العمل", "Career track", "Berufsweg"), "kids": ("مع لينا وعمر", "With Lina and Omar", "Mit Lina und Omar"), "fam": ("مهمة العائلة", "Family task", "Familienaufgabe"), "cert": ("شهادتك", "Your certificate", "Dein Zertifikat")}
-MINS = {"words": 10, "gram": 20, "voc": 10, "read": 20, "hear": 15, "fun": 10, "dict": 10, "speak": 25, "write": 30, "test": 25, "mock": 90, "exam": 90, "book": 45, "kb": 35, "fix": 10, "rep": 20, "mis": 15, "mag": 10, "hw": 20, "sess": 45, "beruf": 20, "interview": 25, "hire": 30, "kids": 15, "fam": 10, "cert": 5}
+MINS = {"words": 10, "gram": 20, "voc": 10, "read": 20, "hear": 15, "fun": 10, "dict": 10, "speak": 25, "write": 30, "test": 25, "exam": 60, "book": 45, "kb": 35, "fix": 10, "rep": 20, "mis": 15, "mag": 10, "hw": 20, "sess": 45, "beruf": 20, "interview": 25, "hire": 30, "kids": 15, "fam": 10, "cert": 5}
+# the minutes of a mock exam are those of its own timers (mockMin in learn.js): A1 53 … C1 120, never one number for all levels
+_mk = (P.D.parents[1] / "public/app/learn.js").read_text(encoding="utf-8").split("const mockMin = (lv) =>")[1].split(";")[0]
+MOCKM = {l: sum(int(x) for x in re.findall(l + r": (\d+)", _mk)) for l in ("A1", "A2", "B1", "B2", "C1")}; assert min(MOCKM.values()) >= 40, MOCKM
 # the right way to do each kind of task: three ways, used in turn
 HOW = {
  "words": [("اقرأ الكلمة الألمانية بصوت عالٍ أولًا، ثم اقلب البطاقة وتأكد.", "Say the German word out loud first, then flip the card to check.", "Sprich das deutsche Wort zuerst laut, dann dreh die Karte um."),
@@ -94,7 +97,7 @@ def pages(vol, lang):
         if not v: return ""
         n = turn[k] = turn.get(k, -1) + 1; return t3(v[n % len(v)])
     def tk(k, title, go=None, url=None, sub="", mins=None, hw=None, opt=0):
-        d = {"k": k, "s": t3(SECN[k]), "t": title, "m": mins or MINS[k], "h": how(k) if hw is None else hw}
+        d = {"k": k, "s": t3(SECN[k]), "t": title, "m": mins or (MOCKM[go[1]] if k == "mock" else MINS[k]), "h": how(k) if hw is None else hw}
         if sub: d["x"] = sub
         if go: d["go"] = go
         if url: d["u"] = url
@@ -124,7 +127,12 @@ def pages(vol, lang):
         m = x["x"][n % len(x["x"])]; return {"t": x["de"] if lang == "de" else (x["ar"] if lang == "ar" else x["en"]), "de": x["de"], "ok": [r[0] for r in x["f"]], "x": [m[0], m[1], tr(m[2], m[3])]}
     def quiz(lv, g, a):
         x = IDX.get(("gram", lv, g["id"])); o = []
-        for q in [y for y in ((x or {}).get("q") or []) if y.get("t") != "order"][a:a + 2]: o.append({"q": q["q"], "o": q["o"], "a": q["o"][q["a"]]})
+        for q in [y for y in ((x or {}).get("q") or []) if y.get("t") != "order"][a:a + 2]:
+            # the bank keeps the right answer first; here it takes each place in turn (page and PDF print the options in this order)
+            r = q["o"][q["a"]]; l = [y for y in q["o"] if y != r]
+            if len(l) > 1: random.Random(q["q"]).shuffle(l); m = turn["quiz", len(l)] = turn.get(("quiz", len(l)), -1) + 1; per = random.Random(f"{vol}|{len(l)}|{m // (len(l) + 1)}").sample(range(len(l) + 1), len(l) + 1); l.insert(per[m % (len(l) + 1)], r)
+            else: l = q["o"]
+            o.append({"q": q["q"], "o": l, "a": r})
         return o
     def say(lv, its):
         """the speaking task of the day comes from the main lesson of the day"""
