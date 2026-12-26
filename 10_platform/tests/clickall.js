@@ -99,7 +99,9 @@ const turn = (w) => (WHO ? WHO === w : mine());
       const tabs = await s.$$eval('#nav button[data-v]', (bs) => bs.map((x) => [x.dataset.v, x.textContent.trim()]));
       for (const [v, name] of sl(tabs)) {
         console.log(`progress app/${dev}/${lg}/${v} · ${clicks} clicks · ${Math.round((Date.now() - T0) / 1000)}s`);
-        const open = async () => { await openTab(s, v).catch(() => {}); await s.waitForTimeout(900); };
+        // a homework button leads into the books (another site): come back first, or every later click would find nothing (found 26 Dec 2026)
+        const open = async () => { if (!s.url().startsWith(L + '/app/')) { await s.goto(L + '/app/'); await s.waitForSelector('#nav button[data-v]', { state: 'attached', timeout: 20000 }); }
+          await openTab(s, v, { timeout: 8000 }).catch((e) => fails.push(`app/${dev}/${lg} tab "${v}" did not open: ${e.message.slice(0, 80)}`)); await s.waitForTimeout(900); };
         await open();
         const txt = (await s.locator('#view').innerText().catch(() => '')).trim();
         if (txt.length < 15) fails.push(`app/${dev}/${lg} tab "${name}" stayed empty`);

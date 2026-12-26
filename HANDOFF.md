@@ -1,9 +1,16 @@
 # HANDOFF (single agent, keep short)
 
-Branch `claude/modest-newton-xiq6q4` (from `improve/platform-qa` @ 0876ce8d). Head: see `git log -1`. main: only dr.yml changed.
+Branch `claude/modest-newton-xiq6q4` (from `improve/platform-qa` @ 0876ce8d). Head: see `git log -1`. main holds the released state (fast-forward, 26 Dec).
 The original Codex workspace was not available; all work was rebuilt from 0876ce8d.
 
-## State 2026-12-26, last release (read this first): learning-quality audit
+## State 2026-12-26, last release (read this first): final content review, main merged
+- **Live:** website Pages `0c488671` = 0a06c6ae (rollback `84b1baac` = 3d7aec24). Books unchanged. 45 plan PDFs and 102 trainer PDFs renewed in R2 (`plans/`, `staff/book/`). One stored homework row updated.
+- **After a content change, in this order:** `learn_build`, `learn_split`, `hire_build`, `hw_plan`, `c1_ebook`, `node tools/milestones/course_dump.mjs`, `daily.py json`, `voice_build`, then the PDFs: `daily.py pdf`, `trainer_book.py`, `c1_book.py`; `hw_sync` for the live rows.
+- **Figures that change in January** stand with their year (`reading_a2.txt` mini-job, `reading_b1.txt` rail ticket, `germany.json`). Check them again in autumn 2027.
+- **No live test account any more** (deleted by the owner). Ask before making one.
+- Findings: `docs/qa/QA_2026-12.md` D12-39 to 44.
+
+## State 2026-12-26, the release before: learning-quality audit
 - **Live:** website Pages `84b1baac` = 3d7aec24 (rollback `a5350020` = 27d327de). Books unchanged. 81 plan PDFs renewed in R2 `plans/`. Stored homework rows needed no change. main stands at 1e5d730e.
 - **Marking:** no mark without evidence: `markValid` (one more try, then the trainer marks). Exam tasks have their points in `EXAM_POINTS`; nothing of the task in the text = 30 at most.
 - **Exam:** second form `EXAM2`, changes with every attempt; `weak` = skills under 60. A change of a task needs its points, its recordings and `exams_audit.mjs`.

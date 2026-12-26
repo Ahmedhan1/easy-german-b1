@@ -12,6 +12,7 @@ const call = async (p, body, cookie, method, h = {}) => { const o = { method: me
   const before = ((await call('/api/admin/settings', null, A)).j || {}).reading || {}; await call('/api/admin/settings', { reading: { ...before, enabled: true, who: 'enrolled', mag: true, mag_ai: true, daily: false } }, A, 'PUT');
   const email = `mag${T}@example.com`, r0 = await call('/api/auth/register', { first_name: 'Rana', last_name: 'Leser', phone: '0105' + String(T).slice(-7), email, password: 'secret123', country: 'Egypt', city: 'Cairo', birth_date: '2000-01-02', birth_place: 'Cairo', address: 'Str. 1' }), C = cookieOf(r0.r); await enrolEmail(L, email, ['A1']);
   const uid = sql(`SELECT id FROM users WHERE email = '${email}'`)[0].id, key = sql("SELECT v FROM service_state WHERE k = 'tick_key'")[0].v;
+  await call('/api/me/reading', null, C);   // a freshly started server creates its tables and fills the text bank with its first visit
   sql(`DELETE FROM magazine_days; DELETE FROM reading_articles WHERE topic LIKE 'mag:%'; DELETE FROM magazine_topics; DELETE FROM magazine_bank WHERE by = 'ai'; UPDATE magazine_bank SET used = NULL, status = 'ready'; DELETE FROM service_state WHERE k <> 'tick_key'`);
   try {
     ok('the cron call without the key is refused', (await call('/api/cron/tick', {}, null, 'POST', { 'X-Tick': 'x' })).s === 403);
