@@ -59,7 +59,7 @@ TIMING_LOADER = r'''
 
 # Progress sync with the account (server copy per licence key and book), merged on the device.
 SAVE_OLD = 'const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* private mode: keep in memory */ } };'
-SAVE_NEW = r"""const save = () => { S._t = Date.now(); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* private mode: keep in memory */ } if (window.__egSync) window.__egSync(); };
+SAVE_NEW = r"""const save = () => { S._t = Date.now(); if (window.__egView) return; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* private mode: keep in memory */ } if (window.__egSync) window.__egSync(); };
   // ---------- progress sync: every device of this licence sees the same progress ----------
   (function () {
     if (location.protocol === "file:") return;
@@ -78,6 +78,8 @@ SAVE_NEW = r"""const save = () => { S._t = Date.now(); try { localStorage.setIte
     addEventListener("pagehide", () => push(true));
     addEventListener("online", () => { if (dirty) push(false); });
     fetch(URL_, { cache: "no-store" }).then(r => r.ok ? r.json() : null).then(j => {
+      if (j && j.ok && j.view) {   // the trainer looks at the student's book: exactly the student's copy, nothing of this browser, nothing saved
+        window.__egView = 1; Object.keys(S).forEach(k => delete S[k]); Object.assign(S, j.data || {}); MAPS.forEach(k => { S[k] = S[k] || {}; }); if (typeof route === "function") route(); return; }
       ready = true; if (!j || !j.ok) return;
       // another licence signed in on this browser: park the earlier student's copy (nothing is lost) and never merge it
       let swapped = false;
@@ -192,13 +194,14 @@ def patch(js: str) -> str:
     for a, b in CARDS_OFF: js = js.replace(a, b)
     js = patch_marks(js)
     js = patch_tries(js)
+    js = patch_answers(js)
     return js.replace("setInterval(chk, 5 * 60e3); chk();", "setInterval(chk, 30 * 60e3);")
 
 
 # The trainer sees which answers were wrong and how often an exercise was tried; the student sees which exercises of the chapter are still open.
 # S.ex[id] = {got, max, at, n: tries, f: points of the first try}; S.er[id] = {w: [[question, given, right]], at, ok: 1 = right in the last try}
 TRIES = [
-    ('MAPS = ["ex", "cards",', 'MAPS = ["ex", "er", "cards",'),
+    ('MAPS = ["ex", "cards",', 'MAPS = ["ex", "er", "an", "cards",'),
     ('        let got = 0, max = 0;\n        $$(".item", sec)', '        let got = 0, max = 0; const WR = [];\n        $$(".item", sec)'),
     ('max++; if (ok) got++;', 'max++; if (ok) got++; else WR.push(wrongOf(ex, i, item));'),
     ('S.ex[id] = { got, max, at: Date.now() }; save();', """const was = S.ex[id], er = S.er = S.er || {}; S.ex[id] = { got, max, at: Date.now(), n: (was ? was.n || 1 : 0) + 1, f: was ? (was.f == null ? was.got : was.f) : got };
@@ -220,6 +223,105 @@ TRIES = [
 def patch_tries(js: str) -> str:
     if "function wrongOf(" in js: return js
     for a, b in TRIES:
+        assert js.count(a) == 1, (a, js.count(a)); js = js.replace(a, b)
+    return js
+
+
+# The student's own answers stay in the book (26 Dec): the exercise opens the way it was solved, for the student and for the trainer who looks
+# at the student's page, and the hand-in lists question, answer and solution with the numbers printed in the book.
+# S.an[id] = {a: [answer of each item], k: "1" right / "0" wrong / "-" open question (one sign per item), at}
+ANSWERS = [
+    ('      chk.onclick = () => {\n        if (!$$(', '      chk.onclick = quiet => { quiet = quiet === 1;\n        if (!quiet && !$$('),
+    ('let got = 0, max = 0; const WR = [];', 'let got = 0, max = 0; const WR = [], GV = [], OK = [];'),
+    ('const i = +item.dataset.i, fb = $(".fb", item); let ok = false, why = "";', 'const i = +item.dataset.i, fb = $(".fb", item); let ok = false, why = ""; GV[i] = givenOf(ex, item); OK[i] = "-";'),
+    ('max++; if (ok) got++;', 'max++; OK[i] = ok ? "1" : "0"; if (ok) got++;'),
+    ('const was = S.ex[id], er = S.er', 'if (quiet) return; (S.an = S.an || {})[id] = { a: GV, k: OK.join(""), at: Date.now() };\n        const was = S.ex[id], er = S.er'),
+    ('f.textContent = ""; f.className = "fb"; });\n      };\n', 'f.textContent = ""; f.className = "fb"; });\n      };\n      refill(ex, id, sec, chk);\n'),
+    ('    $$("textarea[data-note]", root).forEach(', '    if (window.__egView) viewNotes(root);\n    $$("textarea[data-note]", root).forEach('),
+    ('  /** a wrong answer for the trainer:', r"""  const cutA = x => String(x == null ? "" : x).replace(/\s+/g, " ").trim().slice(0, 140);
+  function givenOf(ex, item) {
+    if (ex.type === "mc" || ex.type === "tf") { const o = $('.opt[aria-pressed="true"]', item); return o ? +o.dataset.j : null; }
+    if (ex.type === "gap") return $$("input.gap", item).map(x => x.value.trim().slice(0, 160));
+    if (ex.type === "order") return $$(".built .chip", item).map(c => +c.dataset.src);
+    return ($("select", item) || {}).value || "";
+  }
+  /** the words of an «order» item in the order of this sentence, null = cannot be told */
+  function orderOf(it, text) {
+    const W = it.words || [], nm = String(text).match(/^\s*\d+(\s*[–-]\s*\d+)+\s*$/) ? String(text).match(/\d+/g) : null, z = x => norm(x).replace(/ /g, "");
+    if (nm) { const o = nm.map(n => W.findIndex(w => new RegExp("^\\s*\\(" + n + "\\)").test(w))); return o.length === W.length && !o.includes(-1) ? o : null; }
+    let t = z(text), left = 4000; const go = (rest, used) => { if (left-- < 0) return null; if (used.length === W.length) return rest ? null : used;
+      for (let j = 0; j < W.length; j++) { if (used.includes(j)) continue; const w = z(W[j]); if (rest.startsWith(w)) { const x = go(rest.slice(w.length), used.concat(j)); if (x) return x; } } return null; };
+    return go(t, []);
+  }
+  const blanks = it => Math.max(1, (String(it.q || "").match(/___/g) || []).length);
+  /** the solution of an item in the same form as a given answer */
+  function keyOf(ex, i) {
+    if (ex.type === "match") return ex.pairs[i][1]; const it = ex.items[i];
+    if (ex.type === "mc") return it.answer; if (ex.type === "tf") return it.answer ? 1 : 0;
+    if (ex.type === "gap") return Array.from({ length: blanks(it) }, (_, k) => String(accepted(it, k, blanks(it))[0] == null ? "" : accepted(it, k, blanks(it))[0]));
+    return orderOf(it, it.answer);
+  }
+  /** what the student answered in this exercise: kept with it, or told from the result of the time before (all right, or the wrong ones are known); null = only the result is known */
+  function ansOf(ex, id) {
+    const n = (ex.pairs || ex.items || []).length, r = S.ex[id], e = (S.er || {})[id], x = (S.an || {})[id]; if (!r || !n || ex.type === "open") return null;
+    if (x && x.a && x.a.length === n && String(x.k).length === n && +x.at >= +r.at - 5000) return x;
+    if (!r.max || r.max !== n) return null; const a = [], k = []; let W = r.got === r.max ? [] : e && !e.ok && e.w && e.w.length === r.max - r.got ? e.w.slice() : null; if (!W) return null;
+    for (let i = 0; i < n; i++) { const q = cutA(rowOf(ex, i, null)[0]), j = W.findIndex(w => w[0] === q); let g;
+      if (j < 0) { g = keyOf(ex, i); if (g == null) return null; }
+      else { const t = W.splice(j, 1)[0][1], it = (ex.items || [])[i];
+        if (ex.type === "mc") { g = it.options.findIndex(o => cutA(o) === t); if (g < 0) g = null; } else if (ex.type === "tf") g = t === "richtig" ? 1 : t === "falsch" ? 0 : null;
+        else if (ex.type === "gap") { g = t ? t.split(" … ").map(y => (y === "–" ? "" : y)) : []; while (g.length < blanks(it)) g.push(""); } else if (ex.type === "order") g = t ? orderOf(it, t) || [] : [];
+        else g = (ex.pairs.find(p => cutA(p[1]) === t) || ["", ""])[1]; }
+      a.push(g); k.push(j < 0 ? "1" : "0"); }
+    return W.length ? null : { a, k: k.join(""), at: r.at, old: 1 };
+  }
+  /** question, answer and solution of an item in words */
+  function rowOf(ex, i, g) {
+    if (ex.type === "match") return [ex.pairs[i][0], g || "", ex.pairs[i][1]]; const it = ex.items[i];
+    if (ex.type === "mc") return [it.q, g == null ? "" : it.options[g], it.options[it.answer]];
+    if (ex.type === "tf") return [it.q, g == null ? "" : g ? "richtig" : "falsch", it.answer ? "richtig" : "falsch"];
+    if (ex.type === "gap") return [it.quick || it.q, g && g.some(Boolean) ? g.map(x => x || "–").join(" … ") : "", keyOf(ex, i).filter(Boolean).join(" … ")];
+    return [(it.words || []).join(" / "), (g || []).map(j => it.words[j]).join(" "), it.answer];
+  }
+  const vNote = (sec, t) => { const p = document.createElement("p"); p.className = "eg-view"; p.dir = "rtl"; p.textContent = t; p.style.cssText = "margin:10px 0 0;padding:8px 12px;border-radius:10px;background:#FFF6DA;color:#1E2A44;font-size:15px"; sec.appendChild(p); };
+  /** puts the student's answers back into the exercise and marks them again (nothing is saved) */
+  function refill(ex, id, sec, chk) {
+    const x = ansOf(ex, id), r = S.ex[id];
+    if (!x) { if (window.__egView) vNote(sec, r && r.max ? `نتيجة الطالب هنا ${r.got} من ${r.max}. حلّه قبل ما الكتاب يبدأ يحفظ الإجابات نفسها، فالنتيجة بس هي الموجودة.` : "الطالب لسه ما حلّش التمرين ده."); return; }
+    $$(".item", sec).forEach(item => { const g = x.a[+item.dataset.i];
+      if (ex.type === "mc" || ex.type === "tf") { const o = g == null ? null : $(`.opt[data-j="${g}"]`, item); if (o) o.setAttribute("aria-pressed", "true"); }
+      else if (ex.type === "gap") $$("input.gap", item).forEach((inp, k) => { inp.value = (g || [])[k] || ""; });
+      else if (ex.type === "order") (g || []).forEach(j => { const c = $(`.chips .chip[data-j="${j}"]`, item); if (c) c.click(); });
+      else { const s = $("select", item); if (s) s.value = g || ""; } });
+    chk.onclick(1); if (window.__egView && r.n > 1) vNote(sec, `دي إجاباته في آخر مرة. حلّ التمرين ${r.n} مرات${r.f != null ? `، وأول مرة جاب ${r.f} من ${r.max}` : ""}.`);
+  }
+  /** the student's texts for the trainer: to read, not to change */
+  function viewNotes(root) { $$(".ex[data-type='open']", root).forEach(sec => { const T = $$("textarea[data-note]", sec); T.forEach(t => { t.readOnly = true; t.rows = Math.min(14, 2 + Math.ceil(t.value.length / 60)); }); if (T.length && !T.some(t => t.value.trim())) vNote(sec, "الطالب لسه ما كتبش حاجة هنا."); }); }
+  /** the number an exercise carries on the page; "" for the short check of a grammar box */
+  function noOf(ch, key) { const n = ch.exnum; return key === "w1" ? n.first : key === "w2" ? n.second : key[0] === "q" ? "" : n.second + 1 + ch.exercises.findIndex(e => "e" + e.id === key); }
+  /** the whole chapter as text for the trainer: every exercise with its number, each question with the student's answer and the solution */
+  function sheet(ch) {
+    const out = [], open = [], line = x => String(x == null ? "" : x).replace(/\s+/g, " ").trim();
+    const L = [["w1", "Video, erstes Sehen"], ["w2", "Video, zweites Sehen"], ...ch.exercises.map(e => ["e" + e.id, e.title_de || "Übung"]), ...ch.grammar.filter(g => (g.quick_check || []).length).map(g => ["q" + g.id, g.title_de])];
+    for (const [key, title] of L) { const id = `${ch.kap}:${key}`, ex = exData(ch, id), no = noOf(ch, key), head = no ? `■ Übung ${no} · ${line(title)}` : `■ Kurz-Check · ${line(title)}`; if (!ex) continue;
+      if (ex.type === "open") { const T = (ex.items || []).map((it, i) => [it, (S.notes[`${id}:${i}`] || "").trim()]).filter(x => x[1]); if (!T.length) { open.push(no); continue; }
+        out.push(head, ...T.flatMap(([it, t], i) => [`${i + 1}. ${line(it.q)}`, `   ✎ ${t}`]), ""); continue; }
+      const r = S.ex[id]; const x = ansOf(ex, id); if (!r || (!r.max && !x)) { if (no) open.push(no); continue; } out.push(head + (r.max ? ` · ${r.got}/${r.max}` : ""));
+      if (!x) out.push("   (nur das Ergebnis ist gespeichert)"); else x.a.forEach((g, i) => { const [q, a, s] = rowOf(ex, i, g).map(line), k = String(x.k)[i]; out.push(`${i + 1}. ${q}`, k === "1" ? `   ✓ ${a || "–"}` : k === "0" ? `   ✗ ${a || "(keine Antwort)"} → Lösung: ${s || "–"}` : `   ✎ ${a || "(keine Antwort)"} (Beispiel: ${s})`); }); out.push(""); }
+    if (out.length && open.length) out.push(`Noch offen: Übung ${open.join(", ")}`, "");
+    return out.join("\n").trim();
+  }
+  /** a wrong answer for the trainer:"""),
+    ('$(".score", sec).textContent = `Ergebnis: ${got}/${max}`;', '$(".score", sec).textContent = max ? `Ergebnis: ${got}/${max}` : "Vergleichen Sie Ihre Antwort mit der möglichen Antwort.";'),
+    # two gaps with one answer («rufe … an»): each gap its own part, never «undefined» in a solution
+    ('if (nBlanks > 1) { const x = a[k];', 'if (nBlanks > 1) { if (a.length === 1 && !Array.isArray(a[0])) { const w = String(a[0]), P = /…/.test(w) ? w.split(/\\s*…\\s*/) : w.split(/\\s+/); return P.length === nBlanks ? [P[k]] : k ? [] : [w]; } const x = a[k];'),
+    ('get S() { return S; }, save,', 'get S() { return S; }, sheet, noOf, save,'),
+]
+
+
+def patch_answers(js: str) -> str:
+    if "function givenOf(" in js: return js
+    for a, b in ANSWERS:
         assert js.count(a) == 1, (a, js.count(a)); js = js.replace(a, b)
     return js
 

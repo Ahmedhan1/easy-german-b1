@@ -316,7 +316,7 @@ async function ssoMake(env, key, name) {
   return b64u(iv) + "." + b64u(await crypto.subtle.encrypt({ name: "AES-GCM", iv }, k, enc.encode(JSON.stringify({ k: key, n: String(name || "").slice(0, 40), e: Date.now() + 12e4 }))));
 }
 __name(ssoMake, "ssoMake");
-var SSO_TO = /^\/(a1|a2|b1|b2|c1|kids|kompass\/(a1|a2|b1|b2)|band\d{1,3}\/(#k\d{1,3}(\/[a-z]{4,8})?|#u=[A-Z0-9-]{3,20}(&p=\d{1,3})?|\?review=1)?)?$/;
+var SSO_TO = /^\/(a1|a2|b1|b2|c1|kids|kompass\/(a1|a2|b1|b2)|band\d{1,3}\/(#k\d{1,3}(\/[a-z]{4,8}(\/[a-z]{1,2}\d{1,2})?)?|#u=[A-Z0-9-]{3,20}(&p=\d{1,3})?|\?review=1)?)?$/;
 var LOGIN_BOX = /* @__PURE__ */ __name((max, lang = "en", note = "") => {
   const t = ST[lang] || ST.en;
   return `<div class="gate"><section><span class="kick">${t.gateK}</span><h1>${t.gateH}</h1><p class="lead">${t.gateP}</p><ul class="feats">${t.feats.map((f) => `<li>${f}</li>`).join("")}</ul>
@@ -570,7 +570,7 @@ var worker_default = {
 // entry), so that what one device does not know yet is never taken off by its save.
 const isMap = (x) => !!x && typeof x === "object" && !Array.isArray(x);
 const joinMaps = (older, newer) => { const o = { ...older, ...newer }; for (const k of Object.keys(older)) if (isMap(older[k]) && isMap(newer[k])) { o[k] = { ...older[k], ...newer[k] };
-  if (k === "ex" || k === "er") for (const e of Object.keys(older[k])) { const a = older[k][e], b = newer[k][e]; if (a && b && +a.at > +b.at) o[k][e] = k === "ex" && b.n > a.n ? { ...a, n: b.n } : a; } } return o; };   // an exercise has its own time
+  if (k === "ex" || k === "er" || k === "an") for (const e of Object.keys(older[k])) { const a = older[k][e], b = newer[k][e]; if (a && b && +a.at > +b.at) o[k][e] = k === "ex" && b.n > a.n ? { ...a, n: b.n } : a; } } return o; };   // an exercise has its own time
 /** the course-book answers ("kb"): questions keep their best result, everything else entry by entry */
 const joinKb = (a, b) => { if (!isMap(a)) return b; if (!isMap(b)) return a; const nw = (+b.t || 0) >= (+a.t || 0) ? b : a, o = joinMaps(nw === a ? b : a, nw); o.t = Math.max(+a.t || 0, +b.t || 0);
   const at = [a.at, b.at].filter(isMap).sort((x, y) => (+y.ts || 0) - (+x.ts || 0))[0]; if (at) o.at = at;
@@ -610,7 +610,7 @@ async function handle(req, env) {
       const k = normKey(s.lic.key);
       if (req.method === "GET") {
         const r = await env.PDB.prepare("SELECT data, updated FROM book_progress WHERE lic_key = ?1 AND band = ?2").bind(k, band).first();
-        return json({ ok: true, data: r ? JSON.parse(r.data) : null, updated: r ? r.updated : 0, who: await licWho(k) }, 200, { "Cache-Control": "no-store" });
+        return json({ ok: true, data: r ? JSON.parse(r.data) : null, updated: r ? r.updated : 0, who: await licWho(k), ...(s.view ? { view: true } : {}) }, 200, { "Cache-Control": "no-store" });
       }
       if (s.view && req.method !== "GET") return json({ ok: true, updated: Date.now(), view: true });   // answered, not stored
       if (req.method === "PUT" || req.method === "POST") {
@@ -634,7 +634,7 @@ async function handle(req, env) {
       const k = normKey(s.lic.key);
       if (req.method === "GET") {
         const r = await env.PDB.prepare("SELECT data, updated FROM book_progress WHERE lic_key = ?1 AND band = 0").bind(k).first();
-        return json({ ok: true, data: r ? JSON.parse(r.data) : null, updated: r ? r.updated : 0, who: await licWho(k) }, 200, { "Cache-Control": "no-store" });
+        return json({ ok: true, data: r ? JSON.parse(r.data) : null, updated: r ? r.updated : 0, who: await licWho(k), ...(s.view ? { view: true } : {}) }, 200, { "Cache-Control": "no-store" });
       }
       if (s.view && req.method !== "GET") return json({ ok: true, updated: Date.now(), view: true });   // answered, not stored
       if (req.method === "PUT" || req.method === "POST") {
