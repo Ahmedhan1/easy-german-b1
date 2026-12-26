@@ -1074,3 +1074,217 @@ Level C1 · Modal-, Vergleichs- und Proportionalsätze · https://dabeideutsch.c
 | insofern … als | من حيث إنّ | Das ist insofern wichtig, als es alle betrifft. |
 
 Examples: Sie sparte Zeit, indem sie den Zug nahm. Je mehr man liest, desto mehr versteht man. Er tut so, als ob er alles wüsste.
+
+## كيف أربط جملتين بـ und وoder وaber وdenn؟
+Level A1 · Sätze verbinden: und, oder, aber, denn · https://dabeideutsch.com/grammar/a1-und-aber-denn/
+
+ضع الكلمة بين الجملتين ولا تغيّر ترتيب الجملة الثانية: Ich bleibe zu Hause, denn ich bin müde. بعد الكلمة يأتي الفاعل ثم الفعل، وقبل aber وdenn توجد فاصلة.
+
+| الكلمة | المعنى | الفاصلة | مثال |
+|---|---|---|---|
+| und | إضافة | غير لازمة | Er kocht und sie liest. |
+| oder | اختيار | غير لازمة | Kommst du heute oder kommst du morgen? |
+| aber | عكس | لازمة | Ich bin müde, aber ich arbeite. |
+| denn | سبب | لازمة | Ich schlafe, denn ich bin müde. |
+
+Examples: Ich lerne Deutsch und meine Schwester lernt Englisch. Er ist müde, aber er arbeitet weiter. Wir fahren mit dem Bus, denn das Auto ist kaputt.
+
+## كيف أستخدم war وhatte في الماضي؟
+Level A1 · war und hatte: über gestern sprechen · https://dabeideutsch.com/grammar/a1-war-hatte/
+
+war هي ماضي sein وhatte هي ماضي haben: Gestern war ich krank. Wir hatten keine Zeit. مع ich ومع er وsie وes الصيغة نفسها بلا نهاية.
+
+| الضمير | sein ← war | haben ← hatte |
+|---|---|---|
+| ich | war | hatte |
+| du | warst | hattest |
+| er / sie / es | war | hatte |
+| wir | waren | hatten |
+| ihr | wart | hattet |
+| sie / Sie | waren | hatten |
+
+Examples: Gestern war ich krank. Wir hatten am Montag Besuch. Das Wetter war schön.
+
+## ما الفرق بين welcher وdieser؟
+Level A1 · Welcher? Dieser! · https://dabeideutsch.com/grammar/a1-welcher-dieser/
+
+نسأل بـ welcher (أيّ) ونجيب بـ dieser (هذا)، والكلمتان تأخذان نهايات أداة التعريف: der ← dieser، وdie ← diese، وdas ← dieses، وفي Akkusativ مع المذكر diesen.
+
+| الحالة | مذكر | مؤنث | محايد | جمع |
+|---|---|---|---|---|
+| Nominativ | welcher / dieser | welche / diese | welches / dieses | welche / diese |
+| Akkusativ | welchen / diesen | welche / diese | welches / dieses | welche / diese |
+
+Examples: Dieser Mantel ist warm. Ich nehme diesen Pullover. Diese Schuhe passen gut.
+
+## كيف أقول أين يوجد الشيء بالألمانية؟
+Level A1 · Wo ist das? in, an, auf, unter, neben + Dativ · https://dabeideutsch.com/grammar/a1-wo-dativ/
+
+بعد السؤال Wo? نستخدم حرف الجر مع Dativ: Das Buch liegt auf dem Tisch. تتغير الأداة: der وdas ← dem، وdie ← der، وفي الجمع den.
+
+| حرف الجر | المعنى | مثال |
+|---|---|---|
+| in | داخل | im Garten (in dem) |
+| an | عند، على سطح عمودي | an der Wand |
+| auf | على | auf dem Tisch |
+| unter | تحت | unter dem Bett |
+| neben | بجانب | neben der Tür |
+
+Examples: Das Buch liegt auf dem Tisch. Die Lampe steht neben der Tür. Wir sind im Garten.
+
+## ما الفرق بين deshalb وtrotzdem؟
+Level A2 · Folge und Gegensatz: deshalb, trotzdem · https://dabeideutsch.com/grammar/a2-deshalb-trotzdem/
+
+deshalb (لذلك) تعطي النتيجة المتوقعة، وtrotzdem (رغم ذلك) تعطي عكس المتوقع. بعد الكلمتين يأتي الفعل مباشرة: Es regnet, deshalb nehme ich den Bus.
+
+| الكلمة | المعنى | مثال |
+|---|---|---|
+| deshalb | نتيجة متوقعة | Es regnet, deshalb nehme ich den Bus. |
+| trotzdem | عكس المتوقع | Es regnet, trotzdem fahre ich mit dem Rad. |
+
+Examples: Es regnet, deshalb nehme ich den Bus. Sie ist krank, deshalb bleibt sie im Bett. Der Kurs ist teuer, deshalb macht er ihn nicht.
+
+## ما نهايات الصفة بعد ein وkein وmein؟
+Level A2 · Adjektive nach ein, kein, mein · https://dabeideutsch.com/grammar/a2-adjektive-ein/
+
+إذا كانت ein بلا نهاية تُظهر الصفة جنس الاسم: ein guter Preis, ein altes Fahrrad. ومع eine تأخذ الصفة -e، ومع einen وeinem وeiner تأخذ -en.
+
+| الحالة | مذكر | مؤنث | محايد | الجمع مع keine |
+|---|---|---|---|---|
+| Nominativ | ein guter Preis | eine kleine Wohnung | ein altes Fahrrad | keine neuen Schuhe |
+| Akkusativ | einen guten Preis | eine kleine Wohnung | ein altes Fahrrad | keine neuen Schuhe |
+| Dativ | einem guten Preis | einer kleinen Wohnung | einem alten Fahrrad | keinen neuen Schuhen |
+
+Examples: Das ist ein guter Preis. Ich suche eine kleine Wohnung. Sie hat ein altes Fahrrad.
+
+## كيف أسأل بأدب في الألمانية؟
+Level A2 · Höflich fragen: Wissen Sie, wo …? · https://dabeideutsch.com/grammar/a2-indirekte-fragen/
+
+ابدأ بـ Wissen Sie أو Können Sie mir sagen، ثم أداة السؤال، ثم ضع الفعل في النهاية: Wissen Sie, wo der Ausgang ist? وإذا كان الجواب نعم أو لا نستخدم ob.
+
+| السؤال المباشر | السؤال المهذّب |
+|---|---|
+| Wo ist der Ausgang? | Wissen Sie, wo der Ausgang ist? |
+| Wann beginnt der Kurs? | Können Sie mir sagen, wann der Kurs beginnt? |
+| Hat das Büro heute offen? | Wissen Sie, ob das Büro heute offen hat? |
+
+Examples: Wo ist der Ausgang? Wann beginnt der Kurs? Hat das Büro heute offen?
+
+## كيف أقول «الرجل الذي …» بالألمانية؟
+Level A2 · Der Mann, der …: einfache Relativsätze · https://dabeideutsch.com/grammar/a2-relativsaetze/
+
+نستخدم der أو die أو das بحسب الاسم، وقبلها فاصلة، والفعل في نهاية الجملة: Das ist der Nachbar, der oben wohnt. إذا كان الاسم المذكر مفعولًا به نكتب den: der Nachbar, den ich kenne.
+
+| الدور | مذكر | مؤنث | محايد | جمع |
+|---|---|---|---|---|
+| الفاعل (Nominativ) | der | die | das | die |
+| المفعول به (Akkusativ) | den | die | das | die |
+
+Examples: Das ist der Nachbar, der oben wohnt. Das ist die Lehrerin, die Deutsch unterrichtet. Das ist das Buch, das auf dem Tisch lag.
+
+## ما الفرق بين jemand وniemand وetwas وnichts؟
+Level A2 · jemand, niemand, etwas, nichts, einer, keiner · https://dabeideutsch.com/grammar/a2-indefinit/
+
+jemand (شخص ما) وniemand (لا أحد) للأشخاص، وetwas (شيء ما) وnichts (لا شيء) للأشياء. niemand وnichts فيهما النفي، فلا نضيف nicht: Ich habe nichts gehört.
+
+| المعنى | مع الأشخاص | مع الأشياء |
+|---|---|---|
+| موجود | jemand | etwas |
+| غير موجود | niemand | nichts |
+| واحد من مجموعة (مذكر) | einer | einer |
+| لا واحد من مجموعة (مذكر) | keiner | keiner |
+
+Examples: Jemand hat angerufen. Ich habe etwas gehört. Hier darf man parken.
+
+## ما الفرق بين indem وsodass وsonst؟
+Level B1 · Art und Folge: indem, sodass, sonst · https://dabeideutsch.com/grammar/b1-indem-sodass/
+
+indem تشرح الطريقة، وsodass تعطي النتيجة، ومعهما يذهب الفعل إلى النهاية. وsonst (وإلا) تحذّر، وبعدها يأتي الفعل مباشرة: Du musst üben, sonst vergisst du die Wörter.
+
+| الكلمة | المعنى | مكان الفعل | مثال |
+|---|---|---|---|
+| indem | الطريقة: بأن | في النهاية | Man lernt Wörter, indem man sie oft benutzt. |
+| sodass | النتيجة: بحيث | في النهاية | Er übt jeden Tag, sodass er schnell besser wird. |
+| sonst | وإلا | بعد sonst مباشرة | Du musst üben, sonst vergisst du die Wörter. |
+
+Examples: Man lernt Wörter, indem man sie oft benutzt. Wir sparen Strom, indem wir das Licht ausmachen. Sie hilft mir, indem sie auf die Kinder aufpasst.
+
+## ما الصفات التي تأتي مع حرف جر ثابت في الألمانية؟
+Level B1 · Adjektive mit Präposition: stolz auf, zufrieden mit · https://dabeideutsch.com/grammar/b1-adjektive-praep/
+
+صفات كثيرة لها حرف جر ثابت يُحفظ معها ومع حالته: stolz auf + Akkusativ وzufrieden mit + Dativ وinteressiert an + Dativ. ونسأل عن الأشياء بـ worauf وwomit وworan.
+
+| الصفة وحرف الجر | الحالة | المعنى | السؤال عن شيء |
+|---|---|---|---|
+| stolz auf | Akkusativ | فخور بـ | Worauf …? |
+| zufrieden mit | Dativ | راضٍ عن | Womit …? |
+| interessiert an | Dativ | مهتم بـ | Woran …? |
+
+Examples: Sie ist stolz auf ihren Sohn. Ich bin mit der Arbeit zufrieden. Er ist an dem Kurs interessiert.
+
+## متى أستخدم Futur II في الألمانية؟
+Level B2 · Futur II: Es wird wohl geklappt haben · https://dabeideutsch.com/grammar/b2-futur2/
+
+غالبًا للتخمين عن شيء انتهى: Er wird den Zug verpasst haben (لا بد أنه فاته القطار)، وأحيانًا لشيء سينتهي قبل موعد: Bis Freitag wird sie alles vorbereitet haben.
+
+| الاستخدام | التركيب | مثال |
+|---|---|---|
+| تخمين مع haben | wird … Partizip II + haben | Er wird den Zug verpasst haben. |
+| تخمين مع sein | wird … Partizip II + sein | Sie wird wohl schon losgefahren sein. |
+| منتهٍ قبل موعد | bis … wird … | Bis Freitag wird sie alles vorbereitet haben. |
+
+Examples: Er hat den Zug verpasst. Sie ist schon losgefahren. Sie haben sich geirrt.
+
+## ما الفرق بين wird geöffnet وist geöffnet؟
+Level B2 · Zustandspassiv: Die Tür ist geöffnet · https://dabeideutsch.com/grammar/b2-zustandspassiv/
+
+مع werden نتحدث عن الحدث نفسه: Die Tür wird geöffnet (يجري فتح الباب). ومع sein نتحدث عن النتيجة: Die Tür ist geöffnet (الباب مفتوح الآن).
+
+| الزمن | الحدث (werden) | الحالة (sein) |
+|---|---|---|
+| Präsens | Der Tisch wird gedeckt. | Der Tisch ist gedeckt. |
+| Präteritum | Der Tisch wurde gedeckt. | Der Tisch war gedeckt. |
+
+Examples: Der Tisch wird gedeckt. Das Geschäft wird geschlossen. Die Rechnung wird bezahlt.
+
+## كيف أعبّر عن التضاد بـ während وhingegen وdagegen وjedoch؟
+Level B2 · Gegensätze: während, hingegen, dagegen, jedoch · https://dabeideutsch.com/grammar/b2-adversativ/
+
+während تبدأ جملة فرعية والفعل في نهايتها. أما hingegen وdagegen وjedoch فتأتي في جملة أساسية، في البداية أو بعد الفعل: Die Miete steigt, der Lohn bleibt jedoch gleich.
+
+| الكلمة | نوع الجملة | مثال |
+|---|---|---|
+| während | فرعية | Während die Miete steigt, bleibt der Lohn gleich. |
+| hingegen | أساسية | Die Miete steigt, der Lohn hingegen bleibt gleich. |
+| dagegen | أساسية | Im Norden regnet es, im Süden dagegen scheint die Sonne. |
+| jedoch | أساسية | Sie reist gern, jedoch hat sie wenig Zeit. |
+
+Examples: Während sie gern reist, bleibt er lieber zu Hause. Während die Miete steigt, bleibt der Lohn gleich. Während es im Norden regnet, scheint im Süden die Sonne.
+
+## ما الفرق بين aufgrund وdank وinfolge وdurch؟
+Level B2 · Grund und Folge mit Präposition: aufgrund, dank, infolge, durch · https://dabeideutsch.com/grammar/b2-praep-grund/
+
+aufgrund تذكر السبب بشكل محايد، وdank لسبب جيد، وinfolge لنتيجة حدث، وdurch للوسيلة أو المسبّب. الثلاث الأولى مع Genitiv، وdurch مع Akkusativ.
+
+| الحرف | الحالة | المعنى | مثال |
+|---|---|---|---|
+| aufgrund | Genitiv | بسبب (محايد) | Aufgrund des schlechten Wetters fiel das Spiel aus. |
+| dank | Genitiv, Dativ | بفضل | Dank ihrer Hilfe habe ich es geschafft. |
+| infolge | Genitiv | نتيجةً لـ | Infolge eines Unfalls wurde die Straße gesperrt. |
+| durch | Akkusativ | بواسطة، عن طريق | Durch den Unfall entstand ein Stau. |
+
+Examples: Weil das Wetter schlecht war, fiel das Spiel aus. Weil sie mir geholfen hat, habe ich es geschafft. Weil ein Unfall passiert war, wurde die Straße gesperrt.
+
+## ما ترتيب الكلمات في وسط الجملة الألمانية؟
+Level B2 · Satzbau im Mittelfeld: Zeit, Grund, Art, Ort · https://dabeideutsch.com/grammar/b2-satzstellung/
+
+الترتيب المعتاد: الزمن، ثم السبب، ثم الطريقة، ثم المكان: Sie ist gestern mit dem Bus zur Arbeit gefahren. ومع اسمين يأتي Dativ قبل Akkusativ، ومع ضميرين يأتي Akkusativ أولًا: Er hat ihn ihr gegeben.
+
+| الترتيب | السؤال | مثال |
+|---|---|---|
+| 1. الزمن | Wann? | gestern |
+| 2. السبب | Warum? | wegen des Regens |
+| 3. الطريقة | Wie? | mit dem Bus |
+| 4. المكان | Wo? Wohin? | zur Arbeit |
+
+Examples: Sie ist gestern mit dem Bus zur Arbeit gefahren. Ich habe meiner Chefin den Bericht geschickt. Er hat ihn ihr gestern gegeben.

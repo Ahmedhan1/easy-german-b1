@@ -3000,7 +3000,7 @@ function courseMap(F, lv, sec) {
   const add = (/** @type {number} */ w, /** @type {string} */ k, /** @type {any} */ id, /** @type {any} */ t, /** @type {any[]} */ go, o = {}) => M[w].items.push({ k, id: String(id), t: String(t || ""), go, r: CRANK[k] + (/** @type {any} */ (o).opt ? 8 : 0), ...o });
   const of = (/** @type {string} */ f, /** @type {string} */ key) => /** @type {any[]} */ (((F[f] || {})[key]) || []).filter((x) => x && x.lv === lv);
   const rd = has("read") ? of("reading", "texts") : [], hr = has("hear") ? of("listening", "items") : [], wr = has("write") ? of("writing", "tasks") : [];
-  const sp = has("speak") ? of("speaking", "units").filter((u) => u.t) : [], gr = has("gram") ? of("grammar", "topics") : [], fn = has("fun") ? of("fun", "items") : [];
+  const sp = has("speak") ? of("speaking", "units").filter((u) => u.t) : [], gr = has("gram") ? of("grammar", "topics").filter((g) => !g.xt) : [], fn = has("fun") ? of("fun", "items") : [];
   const ts = has("prep") ? /** @type {any[]} */ ((((F.exams || {}).tests || {})[lv]) || []) : [];
   gr.forEach((g, j) => add(wkOf(j, gr.length), "gram", g.id, g.de, ["gram", lv, g.id]));
   rd.forEach((t, j) => { const w = wkOf(j, rd.length, 1), opt = j >= n;

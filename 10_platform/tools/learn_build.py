@@ -168,6 +168,7 @@ def read_grammar(texts):
                 assert len(p) == 5 and p[1] in ("A1", "A2", "B1", "B2", "C1"), where
                 cur = {"id": p[0], "lv": p[1], "de": p[2], "en": p[3], "ar": p[4], "f": [], "x": [], "q": []}; out.append(cur)
             elif tag == "K": cur["k"] = rest.strip()
+            elif tag == "O": cur["xt"] = rest.strip()   # extra practice behind this topic of the course: in the library, outside the weeks and the counts
             elif tag == "R": assert len(p) == 2, where; cur["r"] = {"ar": p[0], "en": p[1]}
             elif tag == "F": assert len(p) == 3, where; cur["f"].append(p)
             elif tag == "X": assert len(p) == 4, where; cur["x"].append(p)
@@ -185,6 +186,8 @@ def read_grammar(texts):
         g["v"] = vs[:2]
         rx = re.compile(g.pop("k", "^$"), re.I)
         g["rd"] = [t["id"] for t in texts if t.get("gram") and rx.search(t["gram"])][:6]
+    pos = {g["id"]: i for i, g in enumerate(out)}
+    for g in out: assert "xt" not in g or (g["xt"] in pos and "xt" not in out[pos[g["xt"]]] and out[pos[g["xt"]]]["lv"] == g["lv"]), g["id"]
     gram_steps(out)
     return out
 
@@ -202,7 +205,7 @@ def gram_steps(G):
         if m: return [m[1] + m[2] + m[4], m[1] + m[3] + m[4]]
         return [x.strip() for x in s.split("~", 1)]
     seo = os.path.join(SRC, "..", "seo")
-    for fn in ("grammar_1.txt", "grammar_2.txt"):
+    for fn in ("grammar_1.txt", "grammar_2.txt", "grammar_3.txt"):
         g = None
         for ln in open(os.path.join(seo, fn), encoding="utf-8"):
             tag, _, r = ln.rstrip("\n").partition(" ")

@@ -1074,3 +1074,217 @@ indem explains how (by doing), ohne dass what did not happen (without), anstatt 
 | insofern … als | insofar as | Das ist insofern wichtig, als es alle betrifft. |
 
 Examples: Sie sparte Zeit, indem sie den Zug nahm. Je mehr man liest, desto mehr versteht man. Er tut so, als ob er alles wüsste.
+
+## How do I join two sentences with und, oder, aber and denn?
+Level A1 · Sätze verbinden: und, oder, aber, denn · https://dabeideutsch.com/en/grammar/a1-und-aber-denn/
+
+Put the word between the two sentences and keep the order of the second one: Ich bleibe zu Hause, denn ich bin müde. After the word come the subject and then the verb; a comma stands before aber and denn.
+
+| Word | Meaning | Comma | Example |
+|---|---|---|---|
+| und | addition | not needed | Er kocht und sie liest. |
+| oder | choice | not needed | Kommst du heute oder kommst du morgen? |
+| aber | contrast | needed | Ich bin müde, aber ich arbeite. |
+| denn | reason | needed | Ich schlafe, denn ich bin müde. |
+
+Examples: Ich lerne Deutsch und meine Schwester lernt Englisch. Er ist müde, aber er arbeitet weiter. Wir fahren mit dem Bus, denn das Auto ist kaputt.
+
+## How do I use war and hatte for the past?
+Level A1 · war und hatte: über gestern sprechen · https://dabeideutsch.com/en/grammar/a1-war-hatte/
+
+war is the past of sein and hatte is the past of haben: Gestern war ich krank. Wir hatten keine Zeit. ich and er, sie, es share the same form without an ending.
+
+| Person | sein → war | haben → hatte |
+|---|---|---|
+| ich | war | hatte |
+| du | warst | hattest |
+| er / sie / es | war | hatte |
+| wir | waren | hatten |
+| ihr | wart | hattet |
+| sie / Sie | waren | hatten |
+
+Examples: Gestern war ich krank. Wir hatten am Montag Besuch. Das Wetter war schön.
+
+## What is the difference between welcher and dieser?
+Level A1 · Welcher? Dieser! · https://dabeideutsch.com/en/grammar/a1-welcher-dieser/
+
+welcher asks (which) and dieser points (this). Both take the endings of the definite article: der → dieser, die → diese, das → dieses, and diesen for the masculine accusative.
+
+| Case | Masculine | Feminine | Neuter | Plural |
+|---|---|---|---|---|
+| Nominativ | welcher / dieser | welche / diese | welches / dieses | welche / diese |
+| Akkusativ | welchen / diesen | welche / diese | welches / dieses | welche / diese |
+
+Examples: Dieser Mantel ist warm. Ich nehme diesen Pullover. Diese Schuhe passen gut.
+
+## How do I say where something is in German?
+Level A1 · Wo ist das? in, an, auf, unter, neben + Dativ · https://dabeideutsch.com/en/grammar/a1-wo-dativ/
+
+After the question Wo? the preposition takes the dative: Das Buch liegt auf dem Tisch. The article changes: der and das → dem, die → der, plural → den.
+
+| Preposition | Meaning | Example |
+|---|---|---|
+| in | in | im Garten (in dem) |
+| an | at, on (a wall) | an der Wand |
+| auf | on | auf dem Tisch |
+| unter | under | unter dem Bett |
+| neben | next to | neben der Tür |
+
+Examples: Das Buch liegt auf dem Tisch. Die Lampe steht neben der Tür. Wir sind im Garten.
+
+## What is the difference between deshalb and trotzdem?
+Level A2 · Folge und Gegensatz: deshalb, trotzdem · https://dabeideutsch.com/en/grammar/a2-deshalb-trotzdem/
+
+deshalb (that is why) gives the expected result, trotzdem (still) gives the opposite. The verb comes right after both: Es regnet, deshalb nehme ich den Bus.
+
+| Word | Meaning | Example |
+|---|---|---|
+| deshalb | expected result | Es regnet, deshalb nehme ich den Bus. |
+| trotzdem | against expectation | Es regnet, trotzdem fahre ich mit dem Rad. |
+
+Examples: Es regnet, deshalb nehme ich den Bus. Sie ist krank, deshalb bleibt sie im Bett. Der Kurs ist teuer, deshalb macht er ihn nicht.
+
+## Which endings do adjectives take after ein, kein and mein?
+Level A2 · Adjektive nach ein, kein, mein · https://dabeideutsch.com/en/grammar/a2-adjektive-ein/
+
+When ein has no ending, the adjective shows the gender: ein guter Preis, ein altes Fahrrad. After eine it takes -e, after einen, einem and einer it takes -en.
+
+| Case | Masculine | Feminine | Neuter | Plural with keine |
+|---|---|---|---|---|
+| Nominativ | ein guter Preis | eine kleine Wohnung | ein altes Fahrrad | keine neuen Schuhe |
+| Akkusativ | einen guten Preis | eine kleine Wohnung | ein altes Fahrrad | keine neuen Schuhe |
+| Dativ | einem guten Preis | einer kleinen Wohnung | einem alten Fahrrad | keinen neuen Schuhen |
+
+Examples: Das ist ein guter Preis. Ich suche eine kleine Wohnung. Sie hat ein altes Fahrrad.
+
+## How do I ask politely in German?
+Level A2 · Höflich fragen: Wissen Sie, wo …? · https://dabeideutsch.com/en/grammar/a2-indirekte-fragen/
+
+Start with Wissen Sie or Können Sie mir sagen, then the question word, and put the verb at the end: Wissen Sie, wo der Ausgang ist? For yes/no questions use ob.
+
+| Direct question | Polite question |
+|---|---|
+| Wo ist der Ausgang? | Wissen Sie, wo der Ausgang ist? |
+| Wann beginnt der Kurs? | Können Sie mir sagen, wann der Kurs beginnt? |
+| Hat das Büro heute offen? | Wissen Sie, ob das Büro heute offen hat? |
+
+Examples: Wo ist der Ausgang? Wann beginnt der Kurs? Hat das Büro heute offen?
+
+## How do I say “the man who …” in German?
+Level A2 · Der Mann, der …: einfache Relativsätze · https://dabeideutsch.com/en/grammar/a2-relativsaetze/
+
+Use der, die or das to match the noun, put a comma before it and the verb at the end: Das ist der Nachbar, der oben wohnt. If the masculine noun is the object, write den: der Nachbar, den ich kenne.
+
+| Role | Masculine | Feminine | Neuter | Plural |
+|---|---|---|---|---|
+| Subject (Nominativ) | der | die | das | die |
+| Object (Akkusativ) | den | die | das | die |
+
+Examples: Das ist der Nachbar, der oben wohnt. Das ist die Lehrerin, die Deutsch unterrichtet. Das ist das Buch, das auf dem Tisch lag.
+
+## What is the difference between jemand, niemand, etwas and nichts?
+Level A2 · jemand, niemand, etwas, nichts, einer, keiner · https://dabeideutsch.com/en/grammar/a2-indefinit/
+
+jemand (someone) and niemand (no one) are for people, etwas (something) and nichts (nothing) are for things. niemand and nichts are already negative, so nicht is not added: Ich habe nichts gehört.
+
+| Meaning | People | Things |
+|---|---|---|
+| some | jemand | etwas |
+| none | niemand | nichts |
+| one of a group (masculine) | einer | einer |
+| none of a group (masculine) | keiner | keiner |
+
+Examples: Jemand hat angerufen. Ich habe etwas gehört. Hier darf man parken.
+
+## What is the difference between indem, sodass and sonst?
+Level B1 · Art und Folge: indem, sodass, sonst · https://dabeideutsch.com/en/grammar/b1-indem-sodass/
+
+indem explains how, sodass gives the result, and both send the verb to the end. sonst (otherwise) warns, and the verb comes right after it: Du musst üben, sonst vergisst du die Wörter.
+
+| Word | Meaning | Verb position | Example |
+|---|---|---|---|
+| indem | manner: by doing | at the end | Man lernt Wörter, indem man sie oft benutzt. |
+| sodass | result: so that | at the end | Er übt jeden Tag, sodass er schnell besser wird. |
+| sonst | otherwise | right after sonst | Du musst üben, sonst vergisst du die Wörter. |
+
+Examples: Man lernt Wörter, indem man sie oft benutzt. Wir sparen Strom, indem wir das Licht ausmachen. Sie hilft mir, indem sie auf die Kinder aufpasst.
+
+## Which German adjectives have a fixed preposition?
+Level B1 · Adjektive mit Präposition: stolz auf, zufrieden mit · https://dabeideutsch.com/en/grammar/b1-adjektive-praep/
+
+Many adjectives have a fixed preposition that is learned together with its case: stolz auf + accusative, zufrieden mit + dative, interessiert an + dative. For things we ask with worauf, womit and woran.
+
+| Adjective and preposition | Case | Meaning | Question about a thing |
+|---|---|---|---|
+| stolz auf | Akkusativ | proud of | Worauf …? |
+| zufrieden mit | Dativ | satisfied with | Womit …? |
+| interessiert an | Dativ | interested in | Woran …? |
+
+Examples: Sie ist stolz auf ihren Sohn. Ich bin mit der Arbeit zufrieden. Er ist an dem Kurs interessiert.
+
+## When do I use the Futur II in German?
+Level B2 · Futur II: Es wird wohl geklappt haben · https://dabeideutsch.com/en/grammar/b2-futur2/
+
+Mostly to guess about something finished: Er wird den Zug verpasst haben (he must have missed the train), and sometimes for something that will be finished by a certain time: Bis Freitag wird sie alles vorbereitet haben.
+
+| Use | Structure | Example |
+|---|---|---|
+| guess with haben | wird … Partizip II + haben | Er wird den Zug verpasst haben. |
+| guess with sein | wird … Partizip II + sein | Sie wird wohl schon losgefahren sein. |
+| finished by a point in time | bis … wird … | Bis Freitag wird sie alles vorbereitet haben. |
+
+Examples: Er hat den Zug verpasst. Sie ist schon losgefahren. Sie haben sich geirrt.
+
+## What is the difference between wird geöffnet and ist geöffnet?
+Level B2 · Zustandspassiv: Die Tür ist geöffnet · https://dabeideutsch.com/en/grammar/b2-zustandspassiv/
+
+With werden we talk about the action: Die Tür wird geöffnet (someone is opening it). With sein we talk about the result: Die Tür ist geöffnet (the door is open now).
+
+| Tense | Action (werden) | Result (sein) |
+|---|---|---|
+| Präsens | Der Tisch wird gedeckt. | Der Tisch ist gedeckt. |
+| Präteritum | Der Tisch wurde gedeckt. | Der Tisch war gedeckt. |
+
+Examples: Der Tisch wird gedeckt. Das Geschäft wird geschlossen. Die Rechnung wird bezahlt.
+
+## How do I express contrast with während, hingegen, dagegen and jedoch?
+Level B2 · Gegensätze: während, hingegen, dagegen, jedoch · https://dabeideutsch.com/en/grammar/b2-adversativ/
+
+während opens a subordinate clause with the verb at the end. hingegen, dagegen and jedoch stand in a main clause, at the start or after the verb: Die Miete steigt, der Lohn bleibt jedoch gleich.
+
+| Word | Type of clause | Example |
+|---|---|---|
+| während | subordinate | Während die Miete steigt, bleibt der Lohn gleich. |
+| hingegen | main | Die Miete steigt, der Lohn hingegen bleibt gleich. |
+| dagegen | main | Im Norden regnet es, im Süden dagegen scheint die Sonne. |
+| jedoch | main | Sie reist gern, jedoch hat sie wenig Zeit. |
+
+Examples: Während sie gern reist, bleibt er lieber zu Hause. Während die Miete steigt, bleibt der Lohn gleich. Während es im Norden regnet, scheint im Süden die Sonne.
+
+## What is the difference between aufgrund, dank, infolge and durch?
+Level B2 · Grund und Folge mit Präposition: aufgrund, dank, infolge, durch · https://dabeideutsch.com/en/grammar/b2-praep-grund/
+
+aufgrund names a reason neutrally, dank a good reason, infolge the consequence of an event, durch the means or cause. The first three take the genitive, durch takes the accusative.
+
+| Preposition | Case | Meaning | Example |
+|---|---|---|---|
+| aufgrund | Genitiv | because of (neutral) | Aufgrund des schlechten Wetters fiel das Spiel aus. |
+| dank | Genitiv, Dativ | thanks to | Dank ihrer Hilfe habe ich es geschafft. |
+| infolge | Genitiv | as a result of | Infolge eines Unfalls wurde die Straße gesperrt. |
+| durch | Akkusativ | through, by | Durch den Unfall entstand ein Stau. |
+
+Examples: Weil das Wetter schlecht war, fiel das Spiel aus. Weil sie mir geholfen hat, habe ich es geschafft. Weil ein Unfall passiert war, wurde die Straße gesperrt.
+
+## What is the word order in the middle of a German sentence?
+Level B2 · Satzbau im Mittelfeld: Zeit, Grund, Art, Ort · https://dabeideutsch.com/en/grammar/b2-satzstellung/
+
+The usual order is time, reason, manner, place: Sie ist gestern mit dem Bus zur Arbeit gefahren. With two nouns the dative comes before the accusative; with two pronouns the accusative comes first: Er hat ihn ihr gegeben.
+
+| Order | Question | Example |
+|---|---|---|
+| 1. Time | Wann? | gestern |
+| 2. Reason | Warum? | wegen des Regens |
+| 3. Manner | Wie? | mit dem Bus |
+| 4. Place | Wo? Wohin? | zur Arbeit |
+
+Examples: Sie ist gestern mit dem Bus zur Arbeit gefahren. Ich habe meiner Chefin den Bericht geschickt. Er hat ihn ihr gestern gegeben.

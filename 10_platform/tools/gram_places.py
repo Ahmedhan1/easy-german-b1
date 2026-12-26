@@ -111,6 +111,24 @@ OV = {   # chosen by hand where the pattern alone would mislead: topic -> [(text
  "c1-funktionsverbgefuege": [("c1-verkehr", "Inzwischen wird diese Aufteilung in immer mehr Rathäusern [[infrage gestellt]]."), ("c1-ehrenamt", "Vorstandsposten bleiben unbesetzt, weil sich niemand findet, der die damit verbundene [[Verantwortung]] und Bürokratie [[übernehmen]] möchte.")],
  "c1-feste-praepositionen": [("c1-bibliothek", "Es sei immer darum gegangen, allen Menschen [[Zugang zu]] Wissen zu verschaffen, [[unabhängig von]] ihrem Einkommen."), ("c1-antibiotika", "Gründliches Händewaschen und Impfungen verringern die Zahl der Infektionen und damit auch den [[Bedarf an]] Antibiotika.")],
 }
+OV.update({   # the extra topics (content/learn/grammar_x.txt): short passages of our own
+ "a1-und-aber-denn": [("+Mein Samstag", "Am Samstag arbeite ich nicht, [[denn]] ich habe frei. Ich putze die Wohnung [[und]] meine Schwester kocht. Am Abend möchte ich lesen, [[aber]] meine Freunde kommen zu Besuch.")],
+ "a1-war-hatte": [("+Mein erster Tag im Kurs", "Gestern [[war]] mein erster Tag im Deutschkurs. Ich [[war]] sehr nervös. Die Lehrerin [[war]] nett, und wir [[hatten]] viel Spaß. Am Nachmittag [[hatte]] ich keine Hausaufgaben.")],
+ "a1-welcher-dieser": [("+Im Geschäft", "„[[Welche]] Jacke gefällt dir?“ – „[[Diese]] Jacke hier. Und [[welchen]] Pullover nimmst du?“ – „Ich nehme [[diesen]] Pullover, er ist warm.“")],
+ "a1-wo-dativ": [("+Mein Zimmer", "Mein Bett steht [[neben dem]] Fenster. [[Auf dem]] Tisch liegen meine Bücher, und [[an der]] Wand hängt ein Bild. Mein Koffer ist [[unter dem]] Bett.")],
+ "a2-deshalb-trotzdem": [("+Der Weg zur Arbeit", "Heute fahren keine Züge, [[deshalb]] nimmt Omar das Fahrrad. Es ist kalt und windig, [[trotzdem]] kommt er pünktlich an. Am Abend ist er müde, [[deshalb]] geht er früh ins Bett.")],
+ "a2-adjektive-ein": [("+Die Wohnung", "Wir suchen [[eine helle Wohnung]] mit [[einem kleinen Balkon]]. Gestern haben wir [[eine schöne Küche]] und [[ein großes Zimmer]] gesehen, aber leider gibt es [[keinen eigenen Keller]].")],
+ "a2-indirekte-fragen": [("+Am Bahnhof", "„Entschuldigung, können Sie mir sagen, [[wo]] der Zug nach Köln [[abfährt]]?“ – „An Gleis sieben.“ – „Und wissen Sie, [[ob]] er pünktlich [[ist]]?“")],
+ "a2-relativsaetze": [("+Mein Haus", "Im ersten Stock wohnt eine Frau, [[die]] jeden Morgen [[läuft]]. Neben mir wohnt ein Student, [[den]] ich oft [[treffe]]. Das Haus, [[das]] gegenüber [[steht]], ist noch leer.")],
+ "a2-indefinit": [("+Im Büro am Abend", "Ist noch [[jemand]] im Büro? Nein, [[niemand]] ist da. Ich höre [[nichts]]. Auf dem Tisch liegen zwei Schlüssel. [[Einer]] gehört mir, aber [[keiner]] passt zu dieser Tür.")],
+ "b1-indem-sodass": [("+Besser lernen", "Sie lernt neue Wörter, [[indem]] sie kurze Texte [[schreibt]]. Ihr Lehrer korrigiert sie sofort, [[sodass]] sie ihre Fehler gleich [[versteht]]. Man muss aber dranbleiben, [[sonst]] vergisst man alles wieder.")],
+ "b1-adjektive-praep": [("+Nach einem Jahr im Beruf", "Nach einem Jahr ist Mariam [[zufrieden mit]] ihrer Stelle. Ihre Eltern sind [[stolz auf]] sie. Sie ist auch [[interessiert an]] einer Fortbildung und fragt ihren Chef danach.")],
+ "b2-futur2": [("+Wo ist das Paket?", "Das Paket ist nicht da. Der Bote [[wird]] es bei den Nachbarn [[abgegeben haben]]. Oder er [[wird]] zur falschen Adresse [[gefahren sein]]. Bis morgen [[wird]] sich alles [[geklärt haben]].")],
+ "b2-zustandspassiv": [("+Vor der Feier", "Um fünf Uhr werden noch Stühle gestellt. Eine Stunde später [[ist]] alles [[vorbereitet]]: Die Tische [[sind gedeckt]], das Essen [[ist gekocht]], und der Saal [[ist geschmückt]].")],
+ "b2-adversativ": [("+Stadt und Land", "[[Während]] die Mieten in der Stadt weiter steigen, sind Wohnungen auf dem Land oft günstig. In der Stadt fährt alle fünf Minuten ein Bus, auf dem Land [[dagegen]] braucht man meist ein Auto. Viele Familien möchten umziehen, finden [[jedoch]] keine passende Schule.")],
+ "b2-praep-grund": [("+Durchsage am Bahnhof", "[[Aufgrund einer Störung]] verspäten sich heute mehrere Züge. [[Infolge des Sturms]] liegen Bäume auf den Gleisen. [[Dank der schnellen Hilfe]] der Feuerwehr ist die Strecke bald wieder frei.")],
+ "b2-satzstellung": [("+Die Reise", "Wir sind [[letzten Sommer]] [[wegen der Hitze]] [[mit dem Nachtzug]] [[in die Berge]] gefahren. Meine Schwester hat [[jeden Morgen]] [[am See]] Fotos gemacht und [[sie mir]] sofort geschickt.")],
+})
 def marks(p, s):
     out = []
     for m in re.finditer(p, s): out += [m.span(i) for i in range(1, (m.re.groups or 0) + 1) if m.group(i)] or [m.span()]

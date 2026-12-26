@@ -16,12 +16,12 @@ e = html.escape
 LV = {"A1": "#2F7A27", "A2": "#2160A8", "B1": "#6A44A6", "B2": "#A33B1F", "C1": "#7A5A14"}
 IMG = {"exam": "l-b1-uni-sprechstunde", "exam/goethe-a1": "l-a1-bahnhof", "exam/goethe-a2": "a2-dativ", "exam/goethe-b1": "l-b1-uni-sprechstunde", "exam/goethe-b2": "l-b2-mitarbeitergespraech", "exam/goethe-c1": "l-c1-gedaechtnis", "guide/german-courses-for-arabic-speakers": "b2-konnektoren", "german-online-gulf": "a1-modalverben", "german-placement-test": "b1-indirekte-fragen", "about": "a1-satzbau", "guide/german-questions": "a1-pronomen", "en": "l-a1-bahnhof", "de": "l-b1-uni-sprechstunde"}
 U = {
- "ar": {"loc": "ar_EG", "gr": "قواعد اللغة الألمانية", "gr_t": "قواعد اللغة الألمانية بالعربي من A1 إلى C1: شرح وجداول وأمثلة بالصوت | dabei Deutsch", "gr_d": "71 موضوعًا في قواعد اللغة الألمانية بشرح عربي واضح: إجابة مباشرة وجدول وأمثلة تسمعها وأخطاء شائعة وتمرين، من A1 إلى C1. مجانًا.",
-        "gr_h": "قواعد اللغة الألمانية بالعربي من A1 إلى C1", "gr_l": "71 موضوعًا مجانيًا: في كل صفحة إجابة مباشرة وجدول وأمثلة بالصوت وأخطاء شائعة وتمرين قصير. ابدأ من مستواك.",
+ "ar": {"loc": "ar_EG", "gr": "قواعد اللغة الألمانية", "gr_t": "قواعد اللغة الألمانية بالعربي من A1 إلى C1: شرح وجداول وأمثلة بالصوت | dabei Deutsch", "gr_d": "87 موضوعًا في قواعد اللغة الألمانية بشرح عربي واضح: إجابة مباشرة وجدول وأمثلة تسمعها وأخطاء شائعة وتمرين، من A1 إلى C1. مجانًا.",
+        "gr_h": "قواعد اللغة الألمانية بالعربي من A1 إلى C1", "gr_l": "87 موضوعًا مجانيًا: في كل صفحة إجابة مباشرة وجدول وأمثلة بالصوت وأخطاء شائعة وتمرين قصير. ابدأ من مستواك.",
         "rule": "شرح القاعدة", "table": "الجدول", "ex": "أمثلة", "exh": ["الجملة", "النفي", "السؤال"], "mist": "أخطاء شائعة", "wrong": "خطأ", "right": "صحيح", "why": "السبب", "try": "اختبر نفسك", "ans": "الإجابة", "more": "موضوعات أخرى في مستوى", "all": "كل القواعد", "prev": "السابق", "next": "التالي",
         "cta_h": "هل تريد أن تتدرّب على هذه القاعدة؟", "cta_p": "داخل المنصة تجد باقي التمارين وفيديوهات الشرح وواجبًا يُصحَّح لك. وابدأ باختبار المستوى المجاني.", "cta": "اعرف مستواك مجانًا", "course": "كورس الألماني", "exam": "امتحان جوته", "faq": "أسئلة شائعة", "src": "المصادر الرسمية", "note": "تتغيّر المواعيد والشروط والرسوم، فراجع الموقع الرسمي قبل أن تقرّر.", "upd": "آخر تحديث: 24 ديسمبر 2026", "play": "استمع", "home": "dabei Deutsch", "other": "English version", "see": "اقرأ أيضًا", "gx": "القاعدة"},
- "en": {"loc": "en_US", "gr": "German grammar", "gr_t": "German Grammar A1 to C1: Rules, Tables and Examples With Audio | dabei Deutsch", "gr_d": "71 German grammar topics explained simply: a direct answer, a table, examples you can listen to, typical mistakes and an exercise, from A1 to C1. Free.",
-        "gr_h": "German grammar from A1 to C1", "gr_l": "71 free topics. Every page has a direct answer, a table, examples with audio, typical mistakes and a short exercise. Start at your level.",
+ "en": {"loc": "en_US", "gr": "German grammar", "gr_t": "German Grammar A1 to C1: Rules, Tables and Examples With Audio | dabei Deutsch", "gr_d": "87 German grammar topics explained simply: a direct answer, a table, examples you can listen to, typical mistakes and an exercise, from A1 to C1. Free.",
+        "gr_h": "German grammar from A1 to C1", "gr_l": "87 free topics. Every page has a direct answer, a table, examples with audio, typical mistakes and a short exercise. Start at your level.",
         "rule": "The rule", "table": "Table", "ex": "Examples", "exh": ["Statement", "Negative", "Question"], "mist": "Typical mistakes", "wrong": "Wrong", "right": "Right", "why": "Why", "try": "Test yourself", "ans": "Answer", "more": "More topics at level", "all": "All grammar topics", "prev": "Previous", "next": "Next",
         "cta_h": "Want to practise this rule?", "cta_p": "On the platform you find the other exercises, video explanations and homework that is corrected for you. Start with the free placement test.", "cta": "Find out your level for free", "course": "German course", "exam": "Goethe exam", "faq": "Frequently asked questions", "src": "Official sources", "note": "Dates, rules and fees change. Check the official website before you decide.", "upd": "Last updated: 24 December 2026", "play": "Listen", "home": "dabei Deutsch", "other": "النسخة العربية", "see": "Read next", "gx": "Rule"},
 }
@@ -129,7 +129,7 @@ def cell(c, lang):
     return c.strip()
 def read_grammar():
     G, cur = {}, None
-    for f in ("grammar_1.txt", "grammar_2.txt"):
+    for f in ("grammar_1.txt", "grammar_2.txt", "grammar_3.txt"):
         for ln in open(os.path.join(SEO, f), encoding="utf-8"):
             ln = ln.rstrip("\n")
             if not ln.strip() or ln.startswith("#"): continue

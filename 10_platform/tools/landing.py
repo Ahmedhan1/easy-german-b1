@@ -93,7 +93,7 @@ def loc(p, lang):
     return q
 
 PRE = {"ar": "", "en": "/en"}
-OPEN = [("grammar", "قواعد اللغة الألمانية: 71 موضوعًا مجانيًا بالصوت", "German grammar: 71 free topics with audio"), ("exam", "امتحانات جوته من A1 إلى C1: الأجزاء ودرجة النجاح", "Goethe exams A1 to C1: parts and pass marks"), ("guide/german-questions", "أسئلة وأجوبة عن تعلّم الألمانية", "Questions and answers about learning German"), ("guide/german-courses-for-arabic-speakers", "مقارنة كورسات الألماني أونلاين للعرب", "Online German courses for Arabic speakers compared")]
+OPEN = [("grammar", "قواعد اللغة الألمانية: 87 موضوعًا مجانيًا بالصوت", "German grammar: 87 free topics with audio"), ("exam", "امتحانات جوته من A1 إلى C1: الأجزاء ودرجة النجاح", "Goethe exams A1 to C1: parts and pass marks"), ("guide/german-questions", "أسئلة وأجوبة عن تعلّم الألمانية", "Questions and answers about learning German"), ("guide/german-courses-for-arabic-speakers", "مقارنة كورسات الألماني أونلاين للعرب", "Online German courses for Arabic speakers compared")]
 def open_links(p, lang):
     """the pages of tools/public_pages.py; a course page links to the exam of its own level first"""
     lv = p["level"] if p["slug"].startswith("courses/") else ""; k = 1 if lang == "ar" else 2
