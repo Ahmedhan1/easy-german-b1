@@ -1,5 +1,7 @@
 import type { Language, Localized } from "../../shared/languages";
 import type { Catalog } from "../../shop/types";
+import type { DayKeeper } from "../features/day/day";
+import type { NextBooking } from "../features/live/lessons";
 import type { Notice } from "../features/notes/notes";
 import type { Certificate } from "../features/student/certificates";
 
@@ -95,6 +97,13 @@ export interface AppHost {
   trainer: { name?: string | null; phone?: string | null } | null;
   /** The start of the next live session. */
   nextSession: string | null;
+  /** The next booking with its room, for the card on the start page. */
+  nextLesson: NextBooking | null;
+  /** New messages from the trainer. */
+  unread: number;
+  /** The first day of the subscription, which can lie ahead. */
+  subscriptionStart: string | null;
+  day: DayKeeper;
   /** The subscription includes live sessions. */
   hasSessions: boolean;
   /** The app opens with the plan of the day. */

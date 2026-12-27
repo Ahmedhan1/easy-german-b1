@@ -49,6 +49,11 @@ export const startOf = ({ starts_at }: Lesson) => Date.parse(starts_at);
 /** Half an hour is added, because lessons run over. */
 const isOver = (lesson: BookedLesson, now: number) =>
   startOf(lesson) + ((lesson.minutes || USUAL_LENGTH) + 30) * MINUTE < now;
+/** What the app knows about the next booking; only live lessons have a room. */
+export type NextBooking = BookedLesson & { kind?: string };
+/** A live lesson that is on or less than a day away. */
+export const isSoon = (booking: NextBooking | null, now = Date.now()): booking is NextBooking =>
+  booking?.kind === "session" && !isOver(booking, now) && startOf(booking) - now <= 24 * HOUR;
 export const canCancel = (lesson: Lesson, now = Date.now()) => startOf(lesson) - now > CANCEL_UNTIL;
 
 export function sortLessons({ mine, open }: Lessons, now = Date.now()) {

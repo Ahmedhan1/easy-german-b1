@@ -69,6 +69,7 @@ const WITH_SUBSCRIPTION = {
   exam: ".exst",
   sess: "#sessNone, #sessInfo",
   alerts: "#alL",
+  home: "#tdSteps, #tdEnd",
   files: 'a[href="/shop/orders/"]',
   certs: "#offF",
   rank: "ol",

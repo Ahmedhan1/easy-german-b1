@@ -12,7 +12,7 @@ import { cpSync, readdirSync, readFileSync, realpathSync, rmSync, writeFileSync 
 import { join, relative } from "node:path";
 import { transform } from "esbuild";
 import { isMediaPath } from "../src/edge/media-paths";
-import { withAppHook, withBellHook } from "./app-hook";
+import { withAppHook, withBellHook, withDayHook } from "./app-hook";
 import { PAGES } from "./pages";
 
 // a link would be copied as a link, and the steps below would then change the originals
@@ -52,6 +52,7 @@ cpSync(SOURCE, TARGET, {
 const HOOKS: Record<string, (code: string) => string> = {
   [join("app", "app.js")]: withAppHook,
   [join("app", "notes.js")]: withBellHook,
+  [join("app", "today.js")]: withDayHook,
 };
 let before = 0;
 let after = 0;

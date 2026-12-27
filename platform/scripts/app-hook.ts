@@ -16,6 +16,8 @@ const HOOK = `
       salesNumber: DD.salesNumber(C), salesMessage: subMsg(), catalog: async () => SHOPC || (SHOPC = await catalog()),
       load: (path) => DD.on(api(path)), get certificates() { return ME.certificates || []; }, trainer: ME.trainer || null,
       nextSession: ME.next_session ? ME.next_session.starts_at : null, hasSessions: !!(ME.enrollment && ME.enrollment.sessions_total),
+      get nextLesson() { return ME.next_session || null; }, get unread() { return +ME.unread || 0; },
+      subscriptionStart: ME.enrollment ? ME.enrollment.start : null, day: TD.keeper,
       hasDayPlan: !!DAY, assistant: !!C.ai, openPlace: (p) => place(p), takeQuestion: () => { const q = ASK; ASK = null; return q || null; },
       ask: (question) => { ASK = question; go("msgs"); }, loadFresh: (path) => { api.drop(); return DD.on(api(path)); },
       notices: NFX, drawDayPlan: (place) => { if (place && !DAY) DP.today(place); },
@@ -56,6 +58,15 @@ const PROFILE_HOOK = `  const profileForm = (block) => {
   const oldProfileForm = (block) => {
 `;
 
+/** The start page of a student with a plan of the day. */
+const HOME = "await TD.home();";
+const HOME_HOOK = `await (CHILD ? TD.home() : moved("home", () => TD.home())());`;
+/** The day itself stays in today.js, because the bar above every lesson works with the same steps. */
+const DAY = "  return { home, bar, nextBtn,";
+const DAY_HOOK = `  const openLeftOver = (t) => { const u = at(t); if (u) location.href = u; else if (t.go.length > 1) X.lgo(...t.go); else X.go(t.go[0]); };
+  const keeper = { load: () => X.on(load()), tick, open: goto, openLeftOver, cameBack: () => { const b = back; back = false; return b; }, overview: () => X.old() };
+  return { keeper, home, bar, nextBtn,`;
+
 /** The bell above every page stays in notes.js; the new page of notifications reads and changes the same list. */
 const BELL = "  return { msgsSeen, alerts, fix,";
 const BELL_HOOK = "  return { list: () => N, refresh, seen, msgsSeen, alerts, fix,";
@@ -67,9 +78,15 @@ function replaceOnce(code: string, place: string, by: string): string {
 }
 
 export const withAppHook = (code: string): string =>
-  replaceOnce(replaceOnce(code, ANCHOR, HOOK + ANCHOR), PROFILE, PROFILE_HOOK);
+  [
+    [ANCHOR, HOOK + ANCHOR],
+    [PROFILE, PROFILE_HOOK],
+    [HOME, HOME_HOOK],
+  ].reduce((done, [place = "", by = ""]) => replaceOnce(done, place, by), code);
 
 export const withBellHook = (code: string): string => replaceOnce(code, BELL, BELL_HOOK);
+
+export const withDayHook = (code: string): string => replaceOnce(code, DAY, DAY_HOOK);
 
 export const setAppViews = (code: string, file: string): string => {
   if (!code.includes("__APP_VIEWS__")) throw new Error("app.js: the hook is missing");

@@ -1,6 +1,7 @@
 import { type ReactNode, StrictMode } from "react";
 import { flushSync } from "react-dom";
 import { createRoot, type Root } from "react-dom/client";
+import { DayPage, loadDay } from "../features/day/day-page";
 import { ExamPage, loadExam } from "../features/exam/exam-page";
 import { HomeworkPage, loadHomework } from "../features/homework/homework-page";
 import { LivePage, loadLessons } from "../features/live/live-page";
@@ -54,6 +55,12 @@ const notices = async (host: AppHost) => <NoticesPage host={host} loaded={await 
 
 /** Every view loads first and is shown then: a lost connection is reported by the app, as for the views that have not moved. */
 const VIEWS: Record<string, (host: AppHost, place: (string | undefined)[]) => ReactNode | Promise<ReactNode>> = {
+  home: async (host) => {
+    const day = await loadDay(host);
+    if (day !== null) return <DayPage host={host} start={day} />;
+    await host.day.overview(); // a package without a plan of the day; the app draws the page itself
+    return null;
+  },
   shop: (host) => <SubscribePage host={host} />,
   placement: async (host) => <PlacementResult host={host} placement={await loadPlacement(host)} />,
   msgs: async (host) => {
@@ -84,5 +91,6 @@ const VIEWS: Record<string, (host: AppHost, place: (string | undefined)[]) => Re
 /** Shows a view that has moved; the address is #name or #name/level/lesson, and `place` is what follows the name. */
 export async function show(name: string, host: AppHost, locked: boolean, place: (string | undefined)[]) {
   const view = VIEWS[name];
-  mount(host.view, locked || !view ? <LockedSection host={host} lock={host.lockOf(name)} /> : await view(host, place));
+  const content = locked || !view ? <LockedSection host={host} lock={host.lockOf(name)} /> : await view(host, place);
+  if (content) mount(host.view, content);
 }

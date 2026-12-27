@@ -27,3 +27,5 @@ export const dayAndMonth = (iso: string | null, language: Language) =>
   format(iso, language, { day: "numeric", month: "long" });
 export const hourAndMinute = (iso: string, language: Language) =>
   format(iso, language, { hour: "2-digit", minute: "2-digit" });
+export const weekdayAndDay = (iso: string, language: Language) =>
+  format(iso, language, { weekday: "long", day: "numeric", month: "long" });
