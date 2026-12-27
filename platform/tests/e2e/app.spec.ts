@@ -1,5 +1,20 @@
 import AxeBuilder from "@axe-core/playwright";
-import { collectErrors, expect, newPhone, register, test } from "./helpers";
+import type { Page } from "@playwright/test";
+import { collectErrors, expect, LANGUAGES, newPhone, PASSWORD, register, test } from "./helpers";
+
+/** Nothing wider than the screen, no accessibility violation. */
+async function expectSoundView(page: Page) {
+  const address = page.url();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), address).toBeLessThanOrEqual(0);
+  const { violations } = await new AxeBuilder({ page })
+    .include("#view")
+    .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
+    .analyze();
+  expect(
+    violations.map(({ id, nodes }) => `${id}: ${nodes[0]?.html}`),
+    address,
+  ).toEqual([]);
+}
 
 test("student app: a locked section, the packages, the PDF books and a package order", async ({ page }) => {
   await register(page, newPhone());
@@ -22,12 +37,7 @@ test("student app: a locked section, the packages, the PDF books and a package o
   await expect(view.locator('a[href="/shop/#cart"]')).toContainText("(1)");
   await formOfPro.locator("[data-pkbuy]").click();
   await expect(formOfPro.locator("form")).toHaveCount(1);
-  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
-  const { violations } = await new AxeBuilder({ page })
-    .include("#view")
-    .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
-    .analyze();
-  expect(violations.map(({ id, nodes }) => `${id}: ${nodes[0]?.html}`)).toEqual([]);
+  await expectSoundView(page);
 
   await page.goto("/app/?lang=en&plan=pro&level=A2&n=3#shop");
   await expect(formOfPro.locator("[data-pklv]")).toHaveValue("A2");
@@ -43,4 +53,139 @@ test("student app: the old view stands in when the new one cannot be loaded", as
   await page.route("**/build/app-views*", (route) => route.abort());
   await page.goto("/app/?lang=en&n=1#shop");
   await expect(page.locator("#view .pks [data-pk=pro] [data-pkbuy]")).toBeVisible();
+});
+
+/** What the first screen of each view shows. */
+const FIRST_LOOK = {
+  placement: 'a[href="/test/"]',
+  msgs: "#chatWho",
+  germany: "#de-visa",
+  acct: "#famA",
+};
+const WITH_SUBSCRIPTION = {
+  acct: "[data-parent]",
+  watch: "[data-glv=A1]",
+  files: 'a[href="/shop/orders/"]',
+  certs: "#offF",
+  rank: "ol",
+};
+
+/** Asks from within the page: outside it, Playwright does not send the secure cookies to a local address. */
+const callApi = (page: Page, path: string, data?: object) =>
+  page.evaluate(
+    async ([address, body]) => {
+      const response = await fetch(address, body ? { method: "POST", body } : {});
+      return { status: response.status, body: await response.json() };
+    },
+    [path, data && JSON.stringify(data)] as const,
+  );
+
+async function expectViews(page: Page, language: string, views: Record<string, string>) {
+  for (const [name, sign] of Object.entries(views)) {
+    await page.goto(`/app/?lang=${language}&n=${name}#${name}`);
+    await expect(page.locator(`#view > div ${sign}`).first(), name).toBeAttached();
+    await expectSoundView(page);
+  }
+}
+
+for (const language of LANGUAGES) {
+  test(`student app in ${language}: the views of a new student`, async ({ page }) => {
+    await register(page, newPhone());
+    await page.waitForURL(/\/app\//);
+    const errors = collectErrors(page);
+    await expectViews(page, language, FIRST_LOOK);
+    await page.locator('#view [data-go="profile"]').click();
+    await expect(page.locator("#view > div #cpf")).toBeVisible();
+    await expectSoundView(page);
+    expect(errors).toEqual([]);
+  });
+
+  test(`student app in ${language}: the views of a subscriber`, async ({ page, browser, baseURL }) => {
+    const password = process.env.E2E_ADMIN_PASSWORD;
+    test.skip(!password, "only an administrator can enrol a student: set E2E_ADMIN_PASSWORD");
+    await register(page, newPhone());
+    await page.waitForURL(/\/app\//);
+    const { body: me } = await callApi(page, "/api/me");
+    const admin = await browser.newPage({ baseURL });
+    await admin.goto("/robots.txt");
+    const signIn = await callApi(admin, "/api/admin/login", { password });
+    expect(signIn.body).toMatchObject({ ok: true });
+    const enrolment = { id: me.user.id, action: "enroll", levels: ["A1"], package: "a1", months: 1 };
+    expect((await callApi(admin, "/api/admin/students", enrolment)).body).toMatchObject({ ok: true });
+    await admin.close();
+    const errors = collectErrors(page);
+    await expectViews(page, language, WITH_SUBSCRIPTION);
+    expect(errors).toEqual([]);
+  });
+}
+
+test("student app: account settings, a new password and the profile", async ({ page }) => {
+  const phone = newPhone();
+  await register(page, phone);
+  await page.waitForURL(/\/app\//);
+  await page.goto("/app/?lang=en#acct");
+  const message = page.locator("#pm");
+  await page.locator("#pfN").fill("another-secret-1");
+  await page.locator("#pf button[type=submit]").click();
+  await expect(message).toContainText("current password");
+  await expect(page.locator("#pfC")).toBeFocused();
+  await page.locator("#pfC").fill(PASSWORD);
+  await page.locator("#pf button[type=submit]").click();
+  await expect(message).toHaveText(/Saved/);
+
+  await page.locator("[data-fc]").click();
+  await expect(page.locator("[data-code]")).toHaveText(/\w{4,}/);
+
+  await page.locator('#view [data-go="profile"]').click();
+  await page.locator("#cpFirst").fill("لينا");
+  await expect(page.locator("#cpLat")).toContainText("Arabic script");
+  await page.locator("#cpFirst").fill("Mona");
+  await page.locator("#cpCity").fill("Cairo");
+  await page.locator("#cpf button[type=submit]").click();
+  await page.waitForURL(/#home/);
+  await page.goto("/app/?lang=en&n=2#acct");
+  await expect(page.locator("#view")).toContainText("Mona Test");
+
+  // the language is saved with the account and the app starts again in it
+  await page.goto("/app/#acct");
+  await page.locator("#pfL").selectOption("de");
+  await page.locator("#pf button[type=submit]").click();
+  await expect(page.locator("html")).toHaveAttribute("lang", "de");
+  await page.locator("#acctOut").click();
+  await page.waitForURL((url) => url.pathname === "/");
+  expect((await callApi(page, "/api/me")).status).toBe(401);
+});
+
+test("life in Germany: the ticks stay", async ({ page }) => {
+  await register(page, newPhone());
+  await page.waitForURL(/\/app\//);
+  await page.goto("/app/?lang=en#germany");
+  await page.locator("[data-ph=arrive]").click();
+  await page.locator("#de-week1 summary").click();
+  await page.locator("[data-ck=week10]").check();
+  await expect(page.locator("#de-week1 summary")).toContainText("1/");
+  await page.reload();
+  await expect(page.locator("#de-week1 summary")).toContainText("1/");
+});
+
+test("student app: a message with a topic, a voice message, and a question that comes with the address", async ({
+  page,
+}) => {
+  await register(page, newPhone());
+  await page.waitForURL(/\/app\//);
+  await page.goto("/app/?lang=en&ask=Chapter+1%3A+#msgs");
+  const input = page.locator("#mi");
+  await expect(input).toHaveValue("Chapter 1: ");
+  await input.fill("The video does not start.");
+  await page.locator("[data-tp=tech]").click();
+  await page.locator("#mf button").click();
+  await expect(page.locator("#mM")).toContainText("Your message has arrived");
+  await expect(input).toHaveValue("");
+  await expect(page.locator("#chat .me")).toContainText("Something does not work");
+
+  await page.locator("#mvR").click();
+  await expect(page.locator("#mvT")).toHaveText("0:02", { timeout: 10_000 });
+  await page.locator("#mvR").click();
+  await page.locator("#mvS").click();
+  await expect(page.locator("#chat .me audio")).toBeAttached();
 });

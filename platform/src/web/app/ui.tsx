@@ -13,9 +13,10 @@ export const CardTitle = ({ children }: { children: ReactNode }) => (
 );
 
 /** The heading of a view; the app takes the name of the page from it. */
-export const ViewTitle = ({ children }: { children: ReactNode }) => (
+export const ViewTitle = ({ children, action }: { children: ReactNode; action?: ReactNode }) => (
   <div className="topline">
     <h2>{children}</h2>
+    {action}
   </div>
 );
 
@@ -23,6 +24,7 @@ const VARIANTS = {
   navy: "border-0 bg-navy text-white hover:bg-navy-hover",
   gold: "border-0 bg-gold text-deep hover:bg-gold-hover",
   soft: "border border-solid border-[#c6cfdd] bg-white text-navy hover:bg-soft",
+  danger: "border border-solid border-[#c6cfdd] bg-white text-danger hover:bg-soft",
   whatsapp: "border-0 bg-[#15803d] text-white",
 };
 export type AppButtonVariant = keyof typeof VARIANTS;
@@ -39,3 +41,12 @@ export const AppButton = ({
 
 export const appInput =
   "w-full rounded-xl border border-solid border-line bg-white px-3.5 py-3 text-[16px] text-ink focus:border-navy focus:shadow-field focus:outline-none";
+
+export const AppField = ({ id, label, ...input }: { id: string; label: ReactNode } & ComponentProps<"input">) => (
+  <div>
+    <label htmlFor={id} className="mt-3.5 mb-1.5 block text-[14.5px] font-semibold">
+      {label}
+    </label>
+    <input id={id} {...input} className={appInput} />
+  </div>
+);

@@ -11,6 +11,7 @@ export interface Recorder {
   start: () => Promise<void>;
   /** Ends a running recording; the last recording, if there is one. */
   stop: () => Promise<Blob | null>;
+  discard: () => void;
 }
 
 /** Records from the microphone, for at most `limit` seconds. */
@@ -80,5 +81,10 @@ export function useRecorder(limit: number): Recorder {
     }
   };
 
-  return { state, seconds, recording, address, start, stop };
+  const discard = () => {
+    setRecording(null);
+    setAddress(undefined);
+  };
+
+  return { state, seconds, recording, address, start, stop, discard };
 }

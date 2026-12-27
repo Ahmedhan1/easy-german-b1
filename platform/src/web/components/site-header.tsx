@@ -1,11 +1,10 @@
 import { useLocation } from "@tanstack/react-router";
 import { Globe, Menu, UserCheck } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { LANGUAGES } from "../../shared/languages";
+import { LANGUAGE_NAMES, LANGUAGES } from "../../shared/languages";
 import { localizedPath, useLanguage, useTexts } from "../lib/language";
 import { buttonClass } from "./button";
 
-const NAMES = { ar: "العربية", en: "English", de: "Deutsch" };
 const LINKS = ["/#features", "/#tour", "/#levels", "/#packages", "/test/", "/aussprache/", "/shop/", "/contact"];
 const TEXTS = {
   ar: {
@@ -73,7 +72,7 @@ function LanguageMenu() {
                 }}
                 className="block w-full cursor-pointer rounded-lg px-3 py-2 text-start font-medium hover:bg-soft aria-[current=true]:bg-soft max-[900px]:min-h-11"
               >
-                {NAMES[option]}
+                {LANGUAGE_NAMES[option]}
               </button>
             </li>
           ))}

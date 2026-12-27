@@ -7,7 +7,7 @@ import {
   percentRight,
   rateWriting,
 } from "../../../placement/level";
-import { get, post } from "../../lib/api";
+import { get, post, uploadRecording } from "../../lib/api";
 import type { Language } from "../../lib/language";
 import { BOOKS, SPEAKING, WRITING } from "./bank";
 import { PLACEMENT_TEXTS } from "./texts";
@@ -172,25 +172,16 @@ function fromDataAddress(address: string): Blob {
 
 const isRecording = (blob: Blob) => blob.size > 1000;
 
-async function uploadRecording(test: FinishedTest, fresh: Blob | null): Promise<string | null> {
+async function storeRecording(test: FinishedTest, fresh: Blob | null): Promise<string | null> {
   if (test.key) return test.key;
   const recording = fresh ?? (test.snd ? fromDataAddress(test.snd) : null);
   if (!recording || !isRecording(recording)) return null;
-  try {
-    const response = await fetch("/api/upload", {
-      method: "POST",
-      headers: { "Content-Type": recording.type || "audio/webm" },
-      body: recording,
-    });
-    return ((await response.json()) as { key?: string }).key ?? null;
-  } catch {
-    return null;
-  }
+  return (await uploadRecording(recording)).key ?? null;
 }
 
 /** Sends the result of the signed-in student to the trainers. */
 export async function sendTest(test: FinishedTest, recording: Blob | null, language: Language) {
-  const key = await uploadRecording(test, recording);
+  const key = await storeRecording(test, recording);
   const { snd: _, ...sent } = { ...test, key };
   if (key && !test.key && keptTest()?.sid === test.sid) keep(sent);
   const { res } = test;

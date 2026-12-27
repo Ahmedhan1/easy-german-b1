@@ -1,5 +1,6 @@
-import type { Localized } from "../../shared/languages";
+import type { Language, Localized } from "../../shared/languages";
 import type { Catalog } from "../../shop/types";
+import type { Certificate } from "../features/student/certificates";
 
 /** A course package as the settings (/api/config) list it. */
 export interface CoursePackage {
@@ -36,13 +37,31 @@ export interface Lock {
   mayTry: boolean;
 }
 
+/** A question about one place in the course: its name, its address and the start of the text. */
+export interface PlaceQuestion {
+  q: string;
+  go?: string;
+  t?: string;
+}
+
 /** What the existing student app hands over (scripts/app-hook.ts). */
 export interface AppHost {
   view: HTMLElement;
   config: { packages?: CoursePackage[]; currency?: Localized };
-  user: { phone?: string | null };
+  user: Partial<
+    Record<
+      "phone" | "email" | "first_name" | "last_name" | "country" | "city" | "birth_date" | "birth_place",
+      string | null
+    >
+  > & { name: string; email_verified?: unknown };
+  /** A trainer looking at the app as a student sees it. */
+  preview: boolean;
+  /** A subscription is running. */
+  subscribed: boolean;
   /** The level reached in the course or in the placement test. */
   level: string;
+  /** Lessons of this level are open: the subscription, the free trial or a preview has it. */
+  opensLevel: (level: string) => boolean;
   /** The package of the running subscription. */
   currentPackage: string;
   /** For a parent. */
@@ -52,5 +71,26 @@ export interface AppHost {
   salesMessage: string;
   /** The PDF books; kept for ten minutes. */
   catalog: () => Promise<Catalog | { ok: false } | null>;
+  /** Reads from the server like the rest of the app: shared answers, the way back to the sign-in, the page for a lost connection. */
+  load: <T>(path: string) => Promise<T>;
+  certificates: Certificate[];
+  trainer: { name?: string | null; phone?: string | null } | null;
+  /** The start of the next live session. */
+  nextSession: string | null;
+  /** The subscription includes live sessions. */
+  hasSessions: boolean;
+  /** The app opens with the plan of the day. */
+  hasDayPlan: boolean;
+  /** The AI assistant is switched on. */
+  assistant: boolean;
+  messagesSeen: () => void;
+  /** The question the student came with; it is asked once. */
+  takeQuestion: () => PlaceQuestion | null;
+  openPlace: (place: string) => void;
+  setLanguage: (language: Language) => void;
+  /** The welcome tour with the choice of a goal. */
+  showTour: () => void;
+  /** Sends what is not saved yet, then signs out here or on every device. */
+  signOut: (everywhere: boolean) => void;
   lockOf: (section: string) => Lock;
 }

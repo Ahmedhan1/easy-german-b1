@@ -1,6 +1,15 @@
 import { type ReactNode, StrictMode } from "react";
 import { flushSync } from "react-dom";
 import { createRoot, type Root } from "react-dom/client";
+import { AccountPage } from "../features/student/account";
+import { CertificatesPage } from "../features/student/certificates";
+import { FilesPage, loadFiles } from "../features/student/files";
+import { GermanyPage, loadGermany } from "../features/student/germany";
+import { loadMessages, MessagesPage } from "../features/student/messages";
+import { loadPlacement, PlacementResult } from "../features/student/placement-result";
+import { ProfilePage } from "../features/student/profile";
+import { loadRanking, RankingPage } from "../features/student/ranking";
+import { loadVideos, VideosPage } from "../features/student/videos";
 import { LockedSection } from "../features/subscribe/locked-section";
 import { SubscribePage } from "../features/subscribe/subscribe-page";
 import { LanguageProvider } from "../lib/language";
@@ -36,10 +45,25 @@ function mount(view: HTMLElement, content: ReactNode) {
   left.observe(view, { childList: true });
 }
 
-/** Shows a view that has moved; `name` is the part of the address after "#". */
-export function show(name: string, host: AppHost) {
-  mount(
-    host.view,
-    name === "shop" ? <SubscribePage host={host} /> : <LockedSection host={host} lock={host.lockOf(name)} />,
-  );
+/** Every view loads first and is shown then: a lost connection is reported by the app, as for the views that have not moved. */
+const VIEWS: Record<string, (host: AppHost, place: (string | undefined)[]) => ReactNode | Promise<ReactNode>> = {
+  shop: (host) => <SubscribePage host={host} />,
+  placement: async (host) => <PlacementResult host={host} placement={await loadPlacement(host)} />,
+  msgs: async (host) => {
+    const loaded = await loadMessages(host);
+    return <MessagesPage host={host} loaded={loaded} asked={host.takeQuestion()} />;
+  },
+  files: async (host) => <FilesPage host={host} data={await loadFiles(host)} />,
+  certs: (host) => <CertificatesPage host={host} />,
+  germany: async (host) => <GermanyPage host={host} guide={await loadGermany()} />,
+  watch: async (host, [level]) => <VideosPage host={host} topics={await loadVideos(host)} start={level} />,
+  acct: (host) => <AccountPage host={host} />,
+  profile: (host, [first]) => <ProfilePage host={host} first={first === "first"} />,
+  rank: async (host) => <RankingPage ranking={await loadRanking(host)} />,
+};
+
+/** Shows a view that has moved; the address is #name or #name/level/lesson, and `place` is what follows the name. */
+export async function show(name: string, host: AppHost, locked: boolean, place: (string | undefined)[]) {
+  const view = VIEWS[name];
+  mount(host.view, locked || !view ? <LockedSection host={host} lock={host.lockOf(name)} /> : await view(host, place));
 }

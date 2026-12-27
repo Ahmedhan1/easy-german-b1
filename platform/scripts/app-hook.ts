@@ -5,35 +5,61 @@
  */
 const ANCHOR = "  // one page at a time: views load in order and only the last one asked for is shown";
 const HOOK = `
+  let moved;
   {
     const locked = canLearn ? SECK.filter(secOff) : LOCKED;
     const host = {
       view: V, config: C, user: ME.user, family: KIDS_OF,
+      preview: ME.user.role === "preview", subscribed: !!(active && ME.enrollment),
       level: String(ME.level || (ME.placement && ME.placement.level) || "").slice(0, 2),
       currentPackage: (active && ME.enrollment.package) || "",
       salesNumber: DD.salesNumber(C), salesMessage: subMsg(), catalog: async () => SHOPC || (SHOPC = await catalog()),
+      load: (path) => DD.on(api(path)), certificates: ME.certificates || [], trainer: ME.trainer || null,
+      nextSession: ME.next_session ? ME.next_session.starts_at : null, hasSessions: !!(ME.enrollment && ME.enrollment.sessions_total),
+      hasDayPlan: !!DAY, assistant: !!C.ai, openPlace: (p) => place(p), takeQuestion: () => { const q = ASK; ASK = null; return q || null; },
+      messagesSeen: () => { NFX.msgsSeen(); ME.unread = 0; for (const id of ["#unread", "#unreadB"]) if ($(id)) $(id).textContent = ""; },
+      opensLevel: (l) => !!(ENT.all || (ENT.levels || []).includes(l) || (ENT.trial && l === "A1")),
+      setLanguage: (l) => I18N.set(l), showTour: () => { if (window.__ddWel) window.__ddWel.show(); },
+      signOut: async (everywhere) => {
+        leaving = true; forget();
+        if (window.DRec && DRec.store) DRec.store("clear").catch(() => {});
+        await bye(); await post(everywhere ? "/api/auth/logout-all" : "/api/auth/logout", {}); location.replace("/");
+      },
       lockOf: (k) => ({
         section: k, level: lvOff(k), reason: !canLearn ? "account" : lvOff(k) ? "level" : active ? "plan" : "trial",
         name: k === "words" ? DL.labels.vocab : k === "speak" ? DL.labels.speakL : k === "watch" ? X.watch : DL.labels[k] || X[k] || k,
         about: DL.labels[(k === "watch" ? "kompass" : k) + "X"] || "", mayTry: !canLearn && !ENT.used,
       }),
     };
-    for (const k of CHILD ? [] : ["shop", ...locked]) {
-      const old = views[k];
-      views[k] = async (...a) => {
-        let app;
-        try { app = await import("__APP_VIEWS__"); } catch { return old.apply(views, a); }
-        return app.show(k, host);
-      };
+    moved = (k, old, isLocked = false) => async (...a) => {
+      let app;
+      try { app = await import("__APP_VIEWS__"); } catch { return old.apply(views, a); }
+      return app.show(k, host, isLocked, a);
+    };
+    if (!CHILD) {
+      for (const k of ["shop", "placement", "msgs", "files", "certs", "rank", "germany", "watch", "acct"]) if (views[k]) views[k] = moved(k, views[k]);
+      for (const k of locked) views[k] = moved(k, views[k], true);
     }
   }
 `;
 
-export function withAppHook(code: string): string {
-  const parts = code.split(ANCHOR);
-  if (parts.length !== 2) throw new Error("app.js: the place for the new views was not found");
-  return parts.join(HOOK + ANCHOR);
+/** The form with the name and the phone also stands before the app when an account has none yet (`block`). */
+const PROFILE = "  const profileForm = (block) => {\n";
+const PROFILE_HOOK = `  const profileForm = (block) => {
+    if (block) for (const q of ["#nav .navtabs", "#bnav"]) if ($(q)) $(q).style.display = "none";
+    return moved("profile", async () => oldProfileForm(block))(block ? "first" : "");
+  };
+  const oldProfileForm = (block) => {
+`;
+
+function replaceOnce(code: string, place: string, by: string): string {
+  const parts = code.split(place);
+  if (parts.length !== 2) throw new Error(`app.js: this place for the new views was not found: ${place}`);
+  return parts.join(by);
 }
+
+export const withAppHook = (code: string): string =>
+  replaceOnce(replaceOnce(code, ANCHOR, HOOK + ANCHOR), PROFILE, PROFILE_HOOK);
 
 export const setAppViews = (code: string, file: string): string => {
   if (!code.includes("__APP_VIEWS__")) throw new Error("app.js: the hook is missing");

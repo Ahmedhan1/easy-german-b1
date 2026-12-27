@@ -16,7 +16,7 @@ function Preview({ level, start }: { level: string; start: string }) {
   const big = "font-latin text-[64px]/[1.1] font-black";
   return (
     <div className="relative mt-4 mb-5 overflow-hidden rounded-2xl border border-line">
-      <div aria-hidden className="pointer-events-none bg-white p-3 blur-[7px] select-none">
+      <div aria-hidden className="blurred pointer-events-none bg-white p-3 blur-[7px] select-none">
         <div className="mt-2.5 mb-[18px] grid grid-cols-2 gap-4 rounded-[14px] bg-[#f3f5fa] p-[18px] text-center">
           <div>
             <small className="text-muted">{texts.levelNow}</small>
@@ -145,7 +145,7 @@ function Sent({ trial }: { trial: boolean }) {
       </h1>
       <p className="mb-4 text-muted">{texts.sentHint}</p>
       {trial && (
-        <div className="mt-1.5 mb-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border-[1.5px] border-gold bg-linear-to-r from-gold-soft to-[#fffbea] px-[18px] py-3.5">
+        <div className="trialok mt-1.5 mb-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border-[1.5px] border-gold bg-linear-to-r from-gold-soft to-[#fffbea] px-[18px] py-3.5">
           <b>{texts.trialReady}</b>
           <a href="/trial/" className={buttonClass({ variant: "gold" })}>
             <Play aria-hidden className="size-5" /> {texts.openTrial}

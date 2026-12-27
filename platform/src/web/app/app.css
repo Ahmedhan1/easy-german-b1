@@ -7,6 +7,8 @@
 @import "../theme.css";
 @import "tailwindcss/utilities" layer(utilities) source(none) important;
 @source "../features/subscribe";
+@source "../features/student";
+@source "../components/whatsapp-mark.tsx";
 @source ".";
 
 /* the app's own shades */

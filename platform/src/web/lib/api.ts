@@ -18,7 +18,7 @@ export async function post<T = unknown>(path: string, body: object, language: La
     const response = await fetch(`${path}?lang=${language}`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ ...body, lang: language }),
+      body: JSON.stringify({ lang: language, ...body }),
     });
     return (await response.json()) as ApiResult & T;
   } catch {
@@ -31,6 +31,20 @@ export async function get<T>(path: string): Promise<T | null> {
     return (await (await fetch(path)).json()) as T;
   } catch {
     return null;
+  }
+}
+
+/** Stores a recording; `kind` is the folder it belongs to. */
+export async function uploadRecording(recording: Blob, kind = "hw"): Promise<{ key?: string; error?: string }> {
+  try {
+    const response = await fetch(`/api/upload?kind=${kind}`, {
+      method: "POST",
+      headers: { "Content-Type": recording.type || "audio/webm" },
+      body: recording,
+    });
+    return (await response.json()) as { key?: string; error?: string };
+  } catch {
+    return {};
   }
 }
 

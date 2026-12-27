@@ -10,9 +10,14 @@ function format(iso: string | null, language: Language, options: Intl.DateTimeFo
 
 export const longDate = (iso: string | null, language: Language) =>
   format(iso, language, { day: "numeric", month: "long", year: "numeric" });
+export const shortDay = (iso: string | null, language: Language) =>
+  format(iso, language, { day: "numeric", month: "short" });
 export const mediumDate = (iso: string | null, language: Language) => format(iso, language, { dateStyle: "medium" });
 export const dateAndTime = (iso: string | null, language: Language) =>
   format(iso, language, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+/** With the day of the week, for what happens soon or lately. */
+export const weekdayAndTime = (iso: string | null, language: Language) =>
+  format(iso, language, { weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
 /** With the year, for dates that can lie far back or ahead. */
 export const fullDateAndTime = (iso: string | null, language: Language) =>
   format(iso, language, { dateStyle: "medium", timeStyle: "short" });

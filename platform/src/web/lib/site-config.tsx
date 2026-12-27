@@ -1,7 +1,8 @@
 import { createContext, type ReactNode, use, useEffect, useLayoutEffect, useState } from "react";
 import { get, post } from "./api";
-import { CONFIG_PATH, freshConfig, keepConfig, newVisit, read, visitCounted, write } from "./config-request";
+import { CONFIG_PATH, freshConfig, keepConfig, newVisit, visitCounted } from "./config-request";
 import type { Localized } from "./language";
+import { read, write } from "./storage";
 
 export interface Phone {
   number: string;

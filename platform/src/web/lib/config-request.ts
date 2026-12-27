@@ -1,26 +1,11 @@
 import { isCrawler } from "./first-language";
 import type { SiteConfig } from "./site-config";
+import { read, write } from "./storage";
 
 /** The same browser caches the other pages use: ten minutes for the settings, one visit per tab and UTC day. */
 const SESSION_KEY = "dd_cfg_s";
 const VISIT_KEY = "dd_visit_day";
 const MAX_AGE = 600_000;
-
-export function read<T>(storage: () => Storage, key: string): T | null {
-  try {
-    return JSON.parse(storage().getItem(key) ?? "null") as T | null;
-  } catch {
-    return null;
-  }
-}
-
-export function write(storage: () => Storage, key: string, value: object) {
-  try {
-    storage().setItem(key, JSON.stringify(value));
-  } catch {
-    // storage is full or blocked: the next page asks the server again
-  }
-}
 
 /** The settings, and with `visit` one more anonymous visit in the same request. */
 export const CONFIG_PATH = (visit: boolean) => (visit ? "/api/config?visit=1" : "/api/config");
