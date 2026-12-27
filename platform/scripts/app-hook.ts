@@ -9,15 +9,16 @@ const HOOK = `
   {
     const locked = canLearn ? SECK.filter(secOff) : LOCKED;
     const host = {
-      view: V, config: C, user: ME.user, family: KIDS_OF,
+      view: V, config: C, get user() { return ME.user; }, family: KIDS_OF, language: lang, get fullLevel() { return String(ME.level || ""); },
       preview: ME.user.role === "preview", subscribed: !!(active && ME.enrollment),
       level: String(ME.level || (ME.placement && ME.placement.level) || "").slice(0, 2),
       currentPackage: (active && ME.enrollment.package) || "",
       salesNumber: DD.salesNumber(C), salesMessage: subMsg(), catalog: async () => SHOPC || (SHOPC = await catalog()),
-      load: (path) => DD.on(api(path)), certificates: ME.certificates || [], trainer: ME.trainer || null,
+      load: (path) => DD.on(api(path)), get certificates() { return ME.certificates || []; }, trainer: ME.trainer || null,
       nextSession: ME.next_session ? ME.next_session.starts_at : null, hasSessions: !!(ME.enrollment && ME.enrollment.sessions_total),
       hasDayPlan: !!DAY, assistant: !!C.ai, openPlace: (p) => place(p), takeQuestion: () => { const q = ASK; ASK = null; return q || null; },
       messagesSeen: () => { NFX.msgsSeen(); ME.unread = 0; for (const id of ["#unread", "#unreadB"]) if ($(id)) $(id).textContent = ""; },
+      refresh: async () => { ME = await api("/api/me"); }, speak: (lines, rate, onEnd) => DSpeak.speak(lines, rate, { onEnd }),
       opensLevel: (l) => !!(ENT.all || (ENT.levels || []).includes(l) || (ENT.trial && l === "A1")),
       setLanguage: (l) => I18N.set(l), showTour: () => { if (window.__ddWel) window.__ddWel.show(); },
       signOut: async (everywhere) => {
@@ -37,7 +38,7 @@ const HOOK = `
       return app.show(k, host, isLocked, a);
     };
     if (!CHILD) {
-      for (const k of ["shop", "placement", "msgs", "files", "certs", "rank", "germany", "watch", "acct"]) if (views[k]) views[k] = moved(k, views[k]);
+      for (const k of ["shop", "placement", "msgs", "files", "certs", "rank", "hw", "exam", "germany", "watch", "acct"]) if (views[k]) views[k] = moved(k, views[k]);
       for (const k of locked) views[k] = moved(k, views[k], true);
     }
   }

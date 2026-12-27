@@ -11,7 +11,7 @@ export const NumberBadge = ({ children }: { children: ReactNode }) => (
 );
 
 export const Section = ({ title, badge, children }: { title: ReactNode; badge?: ReactNode; children: ReactNode }) => (
-  <Card>
+  <Card className="sc">
     <h2 className="mt-0 mb-3 flex items-center gap-2.5 text-[19px] font-bold">
       {badge}
       {title}
@@ -27,10 +27,10 @@ export const EmptyCard = ({
   href,
   action,
 }: Record<"title" | "href" | "action", string> & { icon?: ReactNode }) => (
-  <Card className="px-[18px] py-10 text-center">
+  <Card className="emptyc px-[18px] py-10 text-center">
     {icon && <div className="mb-2 grid place-items-center opacity-50">{icon}</div>}
     <h2 className="mt-0 mb-3 text-[19px] font-bold">{title}</h2>
-    <a href={href} className={buttonClass({ variant: "gold" })}>
+    <a href={href} className={buttonClass({ variant: "gold", className: "btn" })}>
       {action}
     </a>
   </Card>
@@ -87,7 +87,7 @@ export const ITEM_COVER = "h-[66px] w-12 flex-none rounded-md shadow-[0_2px_8px_
 export function Stepper({ current }: { current: number }) {
   const { checkout, steps } = useTexts(ORDER_TEXTS);
   return (
-    <ol aria-label={checkout} className="mt-0 mb-[18px] flex list-none p-0">
+    <ol aria-label={checkout} className="stp mt-0 mb-[18px] flex list-none p-0">
       {steps.map((step, index) => {
         const done = index < current;
         const active = index === current;

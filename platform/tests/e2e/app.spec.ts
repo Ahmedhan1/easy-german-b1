@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import type { Page } from "@playwright/test";
+import type { Browser, Page } from "@playwright/test";
 import { collectErrors, expect, LANGUAGES, newPhone, PASSWORD, register, test } from "./helpers";
 
 /** Nothing wider than the screen, no accessibility violation. */
@@ -65,6 +65,8 @@ const FIRST_LOOK = {
 const WITH_SUBSCRIPTION = {
   acct: "[data-parent]",
   watch: "[data-glv=A1]",
+  hw: "#hw-now .hwr",
+  exam: ".exst",
   files: 'a[href="/shop/orders/"]',
   certs: "#offF",
   rank: "ol",
@@ -79,6 +81,19 @@ const callApi = (page: Page, path: string, data?: object) =>
     },
     [path, data && JSON.stringify(data)] as const,
   );
+
+/** A new student with a subscription for A1, signed in on `page`. */
+async function enrol(page: Page, browser: Browser, baseURL: string | undefined, password: string) {
+  await register(page, newPhone());
+  await page.waitForURL(/\/app\//);
+  const { body: me } = await callApi(page, "/api/me");
+  const admin = await browser.newPage({ baseURL });
+  await admin.goto("/robots.txt");
+  expect((await callApi(admin, "/api/admin/login", { password })).body).toMatchObject({ ok: true });
+  const enrolment = { id: me.user.id, action: "enroll", levels: ["A1"], package: "a1", months: 1 };
+  expect((await callApi(admin, "/api/admin/students", enrolment)).body).toMatchObject({ ok: true });
+  await admin.close();
+}
 
 async function expectViews(page: Page, language: string, views: Record<string, string>) {
   for (const [name, sign] of Object.entries(views)) {
@@ -103,21 +118,53 @@ for (const language of LANGUAGES) {
   test(`student app in ${language}: the views of a subscriber`, async ({ page, browser, baseURL }) => {
     const password = process.env.E2E_ADMIN_PASSWORD;
     test.skip(!password, "only an administrator can enrol a student: set E2E_ADMIN_PASSWORD");
-    await register(page, newPhone());
-    await page.waitForURL(/\/app\//);
-    const { body: me } = await callApi(page, "/api/me");
-    const admin = await browser.newPage({ baseURL });
-    await admin.goto("/robots.txt");
-    const signIn = await callApi(admin, "/api/admin/login", { password });
-    expect(signIn.body).toMatchObject({ ok: true });
-    const enrolment = { id: me.user.id, action: "enroll", levels: ["A1"], package: "a1", months: 1 };
-    expect((await callApi(admin, "/api/admin/students", enrolment)).body).toMatchObject({ ok: true });
-    await admin.close();
+    await enrol(page, browser, baseURL, String(password));
     const errors = collectErrors(page);
     await expectViews(page, language, WITH_SUBSCRIPTION);
     expect(errors).toEqual([]);
   });
 }
+
+test("student app: the level exam of the preview account, and a homework that is handed in", async ({
+  page,
+  browser,
+  baseURL,
+}) => {
+  const password = process.env.E2E_ADMIN_PASSWORD;
+  test.skip(!password, "only an administrator can enrol a student: set E2E_ADMIN_PASSWORD");
+  const errors = collectErrors(page);
+  await enrol(page, browser, baseURL, String(password));
+  await page.goto("/app/?lang=en#hw");
+  const card = page.locator("#hw-now .hwr:has(textarea)").first();
+  await card.locator("summary").first().click();
+  await expectSoundView(page);
+  await card
+    .locator("textarea")
+    .fill("Liebe Frau Wagner, ich bin krank und kann morgen nicht kommen. Viele Grüße, Lina");
+  await card.locator("[data-send]").click();
+  await expect(page.locator("#hw-wait .hwr[open]")).toContainText("Your trainer has it");
+  await expectSoundView(page);
+  expect(errors).toEqual([]);
+
+  const context = await browser.newContext({ baseURL });
+  const staff = await context.newPage();
+  await staff.goto("/robots.txt");
+  await callApi(staff, "/api/admin/login", { password });
+  expect((await callApi(staff, "/api/admin/preview", {})).body).toMatchObject({ ok: true });
+  expect((await callApi(staff, "/api/me/preview-level", { level: "A1" })).body).toMatchObject({ ok: true });
+  await staff.goto("/app/?lang=en#exam");
+  await staff.locator("#exGo").click();
+  await expect(staff.locator("#exCnt")).toContainText("0 /");
+  await staff.locator("input[name=g0]").first().check();
+  await expect(staff.locator("#exCnt")).toContainText("1 /");
+  await expectSoundView(staff);
+  await staff.locator("#exAsk").click();
+  await expect(staff.locator("#exConfT")).toContainText("Writing and speaking are empty");
+  await expect(staff.locator("#exSend")).toBeFocused();
+  await staff.locator("#exSend").click();
+  await expect(staff.locator("#view h2").nth(1)).toBeVisible();
+  await context.close();
+});
 
 test("student app: account settings, a new password and the profile", async ({ page }) => {
   const phone = newPhone();

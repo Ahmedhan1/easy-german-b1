@@ -1,6 +1,8 @@
 import { type ReactNode, StrictMode } from "react";
 import { flushSync } from "react-dom";
 import { createRoot, type Root } from "react-dom/client";
+import { ExamPage, loadExam } from "../features/exam/exam-page";
+import { HomeworkPage, loadHomework } from "../features/homework/homework-page";
 import { AccountPage } from "../features/student/account";
 import { CertificatesPage } from "../features/student/certificates";
 import { FilesPage, loadFiles } from "../features/student/files";
@@ -59,6 +61,10 @@ const VIEWS: Record<string, (host: AppHost, place: (string | undefined)[]) => Re
   watch: async (host, [level]) => <VideosPage host={host} topics={await loadVideos(host)} start={level} />,
   acct: (host) => <AccountPage host={host} />,
   profile: (host, [first]) => <ProfilePage host={host} first={first === "first"} />,
+  hw: async (host, [wanted]) => (
+    <HomeworkPage host={host} loaded={await loadHomework(host, host.language)} wanted={wanted} />
+  ),
+  exam: async (host) => <ExamPage host={host} loaded={await loadExam(host)} />,
   rank: async (host) => <RankingPage ranking={await loadRanking(host)} />,
 };
 

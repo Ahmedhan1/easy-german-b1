@@ -79,7 +79,7 @@ function PaymentChoice({ abroad }: { abroad: boolean }) {
   const world = useTexts(ABROAD_TEXTS);
   if (!abroad) {
     return (
-      <div className="grid gap-2.5">
+      <div className="pmo grid gap-2.5">
         <PaymentOption
           value="instapay"
           chosen

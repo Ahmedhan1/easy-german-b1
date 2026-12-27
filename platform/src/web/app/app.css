@@ -8,6 +8,8 @@
 @import "tailwindcss/utilities" layer(utilities) source(none) important;
 @source "../features/subscribe";
 @source "../features/student";
+@source "../features/homework";
+@source "../features/exam";
 @source "../components/whatsapp-mark.tsx";
 @source ".";
 

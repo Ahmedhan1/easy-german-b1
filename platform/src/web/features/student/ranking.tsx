@@ -21,7 +21,7 @@ export function RankingPage({ ranking }: { ranking: Ranking }) {
       <ViewTitle>{texts.title}</ViewTitle>
       <AppCard>
         {places.length === 0 && <p className="mt-0 text-muted">{texts.none}</p>}
-        <ol className="m-0 list-none p-0">
+        <ol className="lb m-0 list-none p-0">
           {places.map((place) => (
             <li
               key={place.rank}

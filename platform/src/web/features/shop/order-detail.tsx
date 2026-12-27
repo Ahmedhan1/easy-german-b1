@@ -24,12 +24,12 @@ const REACHED: Record<OrderStatus, number> = {
   cancelled: 0,
 };
 const HERO: Record<OrderStatus, string> = {
-  approved: "from-[#e9f8f0] to-[#d4f1e2]",
-  review: "from-[#eaf1ff] to-[#dbe6ff]",
-  awaiting_payment: "from-[#fff7dd] to-[#ffedb3]",
-  info: "from-[#ffedef] to-[#ffd9de]",
-  rejected: "from-[#ffedef] to-[#ffd9de]",
-  cancelled: "from-[#f3f5fb] to-[#f3f5fb]",
+  approved: "g from-[#e9f8f0] to-[#d4f1e2]",
+  review: "b from-[#eaf1ff] to-[#dbe6ff]",
+  awaiting_payment: "a from-[#fff7dd] to-[#ffedb3]",
+  info: "r from-[#ffedef] to-[#ffd9de]",
+  rejected: "r from-[#ffedef] to-[#ffd9de]",
+  cancelled: "x from-[#f3f5fb] to-[#f3f5fb]",
 };
 const FILLED = ["w-0", "w-1/3", "w-2/3", "w-full"];
 
@@ -67,7 +67,7 @@ function Timeline({ order }: { order: Order }) {
             <li
               key={step}
               aria-current={active ? "step" : undefined}
-              className={`flex flex-col items-center gap-1 text-center text-[13.5px] max-[900px]:text-xs ${done ? "text-[#0a7a45]" : active ? "text-deep" : "text-[#5d6678]"}`}
+              className={`flex flex-col items-center gap-1 text-center text-[13.5px] max-[900px]:text-xs ${done ? "done text-[#0a7a45]" : active ? "text-deep" : "text-[#5d6678]"}`}
             >
               <span
                 className={`grid size-[34px] place-items-center rounded-full border-3 border-white font-extrabold ${dot}`}
@@ -98,7 +98,7 @@ function Unlocked({ order, mine }: { order: Order; mine: MyOrders }) {
           {texts.openApp}
         </a>
       ) : (
-        <div className="grid gap-2.5">
+        <div className="dls grid gap-2.5">
           {mine.books
             .filter((book) => order.bands.includes(book.band))
             .map((book) => (

@@ -13,6 +13,9 @@ const NETWORK_ERROR: Record<Language, string> = {
   de: "Fehler – bitte erneut versuchen.",
 };
 
+/** Tells the student app that something was saved, so that it asks the server again instead of showing kept answers. */
+const announceWrite = () => window.dispatchEvent(new Event("dd:write"));
+
 export async function post<T = unknown>(path: string, body: object, language: Language): Promise<ApiResult & T> {
   try {
     const response = await fetch(`${path}?lang=${language}`, {
@@ -20,7 +23,9 @@ export async function post<T = unknown>(path: string, body: object, language: La
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ lang: language, ...body }),
     });
-    return (await response.json()) as ApiResult & T;
+    const result = (await response.json()) as ApiResult & T;
+    announceWrite();
+    return result;
   } catch {
     return { ok: false, code: "network", error: NETWORK_ERROR[language] } as ApiResult & T;
   }

@@ -7,7 +7,7 @@ const L = (process.env.BASE || 'http://127.0.0.1:8788');
   for (const [dn, dev] of [['desktop', { viewport: { width: 1366, height: 860 } }], ['mobile', devices['iPhone 13']]]) {
     const c = await b.newContext({ ...dev }); const p = await c.newPage();
     await p.addInitScript(() => { try { localStorage.setItem('dd_test_skip', '1'); sessionStorage.setItem('dd_wl', '1'); } catch {} });
-    const sw = async (l) => { await p.click('#langsw > button'); await p.click(`#langsw a[data-l=${l}]`); await p.waitForLoadState('load'); await p.waitForTimeout(600); };
+    const sw = async (l) => { await p.click('#langsw > button'); await p.click(`#langsw [data-l=${l}]`); await p.waitForLoadState('load'); await p.waitForTimeout(600); };
     const st = () => p.evaluate(() => ({ lang: document.documentElement.lang, dir: document.documentElement.dir, nav: (document.querySelector('#mainnav a') || {}).textContent, h1: (document.querySelector('h1') || {}).textContent?.slice(0, 25) }));
     for (const url of ['/', '/#packages', '/test/', '/contact']) {
       await p.goto(L + url); await p.waitForTimeout(500);

@@ -47,7 +47,7 @@ function LanguageMenu() {
     return () => document.removeEventListener("click", close);
   }, []);
   return (
-    <div ref={menu} className="relative">
+    <div ref={menu} id="langsw" className="relative">
       <button
         type="button"
         aria-label={`${language.toUpperCase()} – Language`}
@@ -65,6 +65,7 @@ function LanguageMenu() {
               <button
                 type="button"
                 lang={option}
+                data-l={option}
                 aria-current={option === language}
                 onClick={() => {
                   setLanguage(option);
@@ -104,6 +105,7 @@ export function SiteHeader() {
           />
         </a>
         <nav
+          id="mainnav"
           className={`ms-3 gap-0.5 min-[1180px]:max-[1500px]:ltr:ms-1 min-[1180px]:max-[1500px]:ltr:gap-0 max-[1140px]:absolute max-[1140px]:inset-x-0 max-[1140px]:top-[70px] max-[1140px]:m-0 max-[1140px]:flex-col max-[1140px]:border-b max-[1140px]:border-line max-[1140px]:bg-white max-[1140px]:px-[18px] max-[1140px]:pt-2.5 max-[1140px]:pb-4 ${open ? "flex" : "flex max-[1140px]:hidden"}`}
         >
           {LINKS.map((href, index) => (

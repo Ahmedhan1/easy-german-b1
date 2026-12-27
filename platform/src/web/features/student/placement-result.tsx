@@ -3,7 +3,8 @@ import type { AppHost } from "../../app/host";
 import { AppCard, appButton, CardTitle, ViewTitle } from "../../app/ui";
 import { shortDay } from "../../lib/dates";
 import { useLanguage, useTexts } from "../../lib/language";
-import { SpeakingFeedback, type SpeakingFeedbackData, WritingFeedback, type WritingFeedbackData } from "./feedback";
+import { SpeakingFeedback, WritingFeedback } from "./feedback";
+import type { SpeakingFeedbackData, WritingFeedbackData } from "./feedback-data";
 import { German } from "./parts";
 import { PLACEMENT_TEXTS } from "./texts";
 

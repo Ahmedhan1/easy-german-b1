@@ -22,3 +22,8 @@ export const weekdayAndTime = (iso: string | null, language: Language) =>
 export const fullDateAndTime = (iso: string | null, language: Language) =>
   format(iso, language, { dateStyle: "medium", timeStyle: "short" });
 export const timeOfDay = (iso: string) => format(iso, "de", { hour: "2-digit", minute: "2-digit" });
+/** Without a year, for deadlines and what was handed in. */
+export const dayAndMonth = (iso: string | null, language: Language) =>
+  format(iso, language, { day: "numeric", month: "long" });
+export const hourAndMinute = (iso: string, language: Language) =>
+  format(iso, language, { hour: "2-digit", minute: "2-digit" });

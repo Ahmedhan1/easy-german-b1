@@ -146,7 +146,7 @@ function StepTable({ head, rows }: { head: string[]; rows: Row[] }) {
   const texts = useTexts(GERMANY_TEXTS);
   const cell = "border-0 border-t border-solid border-line px-1.5 py-2 text-start align-top";
   return (
-    <table className="w-full table-fixed border-collapse text-[14px] wrap-anywhere">
+    <table className="tb w-full table-fixed border-collapse text-[14px] wrap-anywhere">
       <thead>
         <tr>
           <th scope="col" className="px-1.5 py-2 text-start">

@@ -53,7 +53,7 @@ export interface AppHost {
       "phone" | "email" | "first_name" | "last_name" | "country" | "city" | "birth_date" | "birth_place",
       string | null
     >
-  > & { name: string; email_verified?: unknown };
+  > & { id: number; name: string; complete?: unknown; email_verified?: unknown };
   /** A trainer looking at the app as a student sees it. */
   preview: boolean;
   /** A subscription is running. */
@@ -62,6 +62,13 @@ export interface AppHost {
   level: string;
   /** Lessons of this level are open: the subscription, the free trial or a preview has it. */
   opensLevel: (level: string) => boolean;
+  /** The level of the student with its part (A1.2); `level` is only its first two characters. */
+  fullLevel: string;
+  language: Language;
+  /** Asks again who the student is and what they have, after something changed that. */
+  refresh: () => Promise<void>;
+  /** Plays a German dialogue; leaving the view ends it. */
+  speak: (lines: [speaker: string, text: string][], rate: number, onEnd: () => void) => void;
   /** The package of the running subscription. */
   currentPackage: string;
   /** For a parent. */

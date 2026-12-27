@@ -26,7 +26,7 @@ function Layout() {
     <div className={font}>
       <OfferBar />
       <SiteHeader />
-      <main>
+      <main id="main">
         <Outlet />
       </main>
       <SiteFooter />

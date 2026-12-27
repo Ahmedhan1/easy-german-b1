@@ -9,12 +9,12 @@ import { needsPayment, orderPath, orderTitle } from "./shop-api";
 import { ORDER_TEXTS } from "./texts-orders";
 
 const CHIP: Record<OrderStatus, string> = {
-  approved: "bg-[#e9f8f0] text-[#0a7a45]",
-  review: "bg-[#eaf1ff] text-[#1d4ed8]",
-  awaiting_payment: "bg-[#fff3cc] text-[#7a4f00]",
-  info: "bg-[#ffedef] text-[#b42318]",
-  rejected: "bg-[#ffedef] text-[#b42318]",
-  cancelled: "bg-[#f3f5fb] text-[#5d6678]",
+  approved: "g bg-[#e9f8f0] text-[#0a7a45]",
+  review: "b bg-[#eaf1ff] text-[#1d4ed8]",
+  awaiting_payment: "a bg-[#fff3cc] text-[#7a4f00]",
+  info: "r bg-[#ffedef] text-[#b42318]",
+  rejected: "r bg-[#ffedef] text-[#b42318]",
+  cancelled: "x bg-[#f3f5fb] text-[#5d6678]",
 };
 const COVERS_SHOWN = 4;
 
@@ -50,7 +50,7 @@ function OrderCard({ order }: { order: Order }) {
           )}
         </div>
         <div className="min-w-[200px] flex-1">
-          <span className={`inline-block rounded-full px-3 py-1 text-[13px] font-bold ${CHIP[order.status]}`}>
+          <span className={`chip inline-block rounded-full px-3 py-1 text-[13px] font-bold ${CHIP[order.status]}`}>
             {texts.status[order.status]}
           </span>
           <p className="mt-1.5 mb-0 text-[14px] text-[#4b5468]">{orderTitle(order)}</p>

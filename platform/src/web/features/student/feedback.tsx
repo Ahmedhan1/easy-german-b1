@@ -1,34 +1,9 @@
 import { Mic, Sparkles } from "lucide-react";
 import type { ReactNode } from "react";
 import { useTexts } from "../../lib/language";
+import type { FeedbackBasics, SpeakingFeedbackData, WritingFeedbackData } from "./feedback-data";
 import { German } from "./parts";
 import { FEEDBACK_TEXTS } from "./texts";
-
-interface Common {
-  cefr?: string;
-  summary?: string;
-  grammar?: number | null;
-  vocabulary?: number | null;
-  corrections?: { original: string; corrected: string; explanation: string }[];
-  /** What the task asks for, and whether the text has it. */
-  points?: { t: string; ok: boolean; q?: string }[];
-}
-export interface WritingFeedbackData extends Common {
-  score?: number | null;
-  /** The text is a copy of the example: there is no mark. */
-  copied?: boolean;
-  task_fulfilment?: number | null;
-  coherence?: number | null;
-  strengths?: string[];
-  improve?: string[];
-  improved_text?: string;
-}
-export interface SpeakingFeedbackData extends Common {
-  fluency?: number | null;
-  task?: number | null;
-  transcript?: string;
-  tips?: string[];
-}
 
 const Box = ({ title, children }: { title: ReactNode; children: ReactNode }) => (
   <section className="mt-3.5 rounded-[14px] border border-solid border-line bg-white p-[18px]">
@@ -60,7 +35,7 @@ function Meters({ values }: { values: [label: string, value: number | null | und
   );
 }
 
-function Details({ points = [], corrections = [] }: Common) {
+function Details({ points = [], corrections = [] }: FeedbackBasics) {
   const texts = useTexts(FEEDBACK_TEXTS);
   return (
     <>
