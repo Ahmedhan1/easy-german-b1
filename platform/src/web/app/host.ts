@@ -3,6 +3,7 @@ import type { Catalog } from "../../shop/types";
 import type { DayKeeper } from "../features/day/day";
 import type { NextBooking } from "../features/live/lessons";
 import type { Notice } from "../features/notes/notes";
+import type { Access, Enrollment } from "../features/overview/overview";
 import type { Certificate } from "../features/student/certificates";
 
 /** A course package as the settings (/api/config) list it. */
@@ -61,6 +62,29 @@ export interface AppHost {
   preview: boolean;
   /** A subscription is running. */
   subscribed: boolean;
+  /** Lessons are open: a subscription, the free trial or a preview. */
+  canLearn: boolean;
+  access: Access;
+  enrollment: Enrollment | null;
+  /** The end of the last free trial in milliseconds. */
+  lastTrial: number | null;
+  /** How long a free trial lasts, in words. */
+  trialLength: string;
+  placement: { review: string } | null;
+  standing: { points: number; streak: number; rank: number };
+  /** The homework that has to be done before the level exam. */
+  examHomework: { open: number; total: number };
+  /** The interactive books are open. */
+  hasBooks: boolean;
+  hasMagazine: boolean;
+  /** The site can send e-mails. */
+  sendsMail: boolean;
+  /** The subscription includes this section. */
+  opens: (section: string) => boolean;
+  sectionName: (section: string) => string;
+  /** Cards of the books and of the lessons, which the existing app draws. */
+  drawBooks: (place: HTMLElement) => void;
+  drawToday: (place: HTMLElement) => void;
   /** The level reached in the course or in the placement test. */
   level: string;
   /** Lessons of this level are open: the subscription, the free trial or a preview has it. */
@@ -90,7 +114,7 @@ export interface AppHost {
   /** Opens the messages with a question about one place. */
   ask: (question: PlaceQuestion) => void;
   /** The card of the daily plan, for accounts without the plan of the day. */
-  drawDayPlan: (place: HTMLElement | null) => void;
+  drawDayPlan: (place: HTMLElement) => void;
   /** The student can open this section of the app. */
   hasSection: (section: string) => boolean;
   certificates: Certificate[];

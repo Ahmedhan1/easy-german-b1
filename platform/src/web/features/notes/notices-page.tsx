@@ -18,7 +18,8 @@ import {
   Trophy,
   Video,
 } from "lucide-react";
-import { type ReactNode, useCallback, useState } from "react";
+import { type ReactNode, useState } from "react";
+import { AppDrawn } from "../../app/app-drawn";
 import type { AppHost } from "../../app/host";
 import { AppButton, AppCard, CardTitle, ViewTitle } from "../../app/ui";
 import { post } from "../../lib/api";
@@ -204,8 +205,6 @@ export function NoticesPage({ host, loaded }: { host: AppHost; loaded: LoadedNot
   const texts = useTexts(NOTES_TEXTS);
   const { language } = useLanguage();
   const [{ notices, works }, setLoaded] = useState(loaded);
-  // the card of the daily plan is still drawn by the app
-  const dayPlan = useCallback((place: HTMLDivElement | null) => host.drawDayPlan(place), [host]);
   const markAll = async () => {
     await post("/api/me/notices", { all: 1 }, language);
     setLoaded(await loadNotices(host));
@@ -223,7 +222,7 @@ export function NoticesPage({ host, loaded }: { host: AppHost; loaded: LoadedNot
       >
         {texts.title}
       </ViewTitle>
-      <div ref={dayPlan} />
+      <AppDrawn draw={host.drawDayPlan} />
       {works.length > 0 && <Corrections works={works} host={host} />}
       {notices.length > 0 ? (
         <Items id="alL">

@@ -1,10 +1,22 @@
 import type { ComponentProps, ReactNode } from "react";
 
+const TONES = {
+  plain: "border border-transparent bg-white",
+  info: "border border-[#c9d3f0] bg-[#f4f6fd]",
+  hint: "border border-[#f2d98a] bg-[#fffbea]",
+  soft: "border border-transparent bg-gold-soft",
+  warning: "border-2 border-danger bg-[#fff5f5]",
+};
+
 /** The look of the student app, which is calmer and denser than the public site. The class "card" is for the browser tests. */
-export const AppCard = ({ className = "", ...props }: ComponentProps<"section">) => (
+export const AppCard = ({
+  className = "",
+  tone = "plain",
+  ...props
+}: { tone?: keyof typeof TONES } & ComponentProps<"section">) => (
   <section
     {...props}
-    className={`card rounded-[14px] border border-transparent bg-white p-5 shadow-[0_1px_2px_rgb(16_24_40/.05)] max-[900px]:p-4 ${className}`}
+    className={`card rounded-[14px] border-solid p-5 shadow-[0_1px_2px_rgb(16_24_40/.05)] max-[900px]:p-4 ${TONES[tone]} ${className}`}
   />
 );
 

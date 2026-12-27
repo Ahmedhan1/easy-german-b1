@@ -70,6 +70,7 @@ const WITH_SUBSCRIPTION = {
   sess: "#sessNone, #sessInfo",
   alerts: "#alL",
   home: "#tdSteps, #tdEnd",
+  stats: "#planC [data-go=exam]",
   files: 'a[href="/shop/orders/"]',
   certs: "#offF",
   rank: "ol",

@@ -139,7 +139,8 @@ if os.environ.get("DABEI_ALL_BOOKS", "1") != "0":
             bulk.append({"key": f"pack:/band{n}/index", "value": json.dumps(pk)})
             bulk.append({"key": f"pack:/band{n}/local/0", "value": base64.b64encode(blob).decode(), "base64": True})
         print("band", n, "core files ok", flush=True)
-for f in ("reader.js", "reader.css", "kursbuch.js", "kursbuch.css"):
+# the same reader files that stage_from_kv.py publishes; without day.js the books have no bar of the day (book_day, booklink, student_progress)
+for f in ("reader.js", "reader.css", "kursbuch.js", "kursbuch.css", "day.js", *sorted(x for x in os.listdir(os.path.join(SCALE, "reader")) if x.startswith("kbq-"))):
     write(os.path.join(WORK, "dist"), "/_dabei/" + f, open(os.path.join(SCALE, "reader", f), "rb").read())
 shutil.copy(os.path.join(SCALE, "_headers"), os.path.join(WORK, "dist", "_headers"))
 # dabei:* keys exactly as build_i18n.py builds them (it also checks every overlay file)

@@ -20,7 +20,12 @@ const HOOK = `
       subscriptionStart: ME.enrollment ? ME.enrollment.start : null, day: TD.keeper,
       hasDayPlan: !!DAY, assistant: !!C.ai, openPlace: (p) => place(p), takeQuestion: () => { const q = ASK; ASK = null; return q || null; },
       ask: (question) => { ASK = question; go("msgs"); }, loadFresh: (path) => { api.drop(); return DD.on(api(path)); },
-      notices: NFX, drawDayPlan: (place) => { if (place && !DAY) DP.today(place); },
+      canLearn, access: ENT, get enrollment() { return active ? ME.enrollment : null; }, lastTrial: +ME.trial || null, trialLength: THT, placement: ME.placement || null,
+      get standing() { return { points: +ME.points || 0, streak: +ME.streak || 0, rank: +ME.rank || 0 }; },
+      get examHomework() { return { open: +(ME.exam || {}).open || 0, total: +(ME.exam || {}).total || 0 }; },
+      hasBooks: !!ME.user.lic_key, hasMagazine: !!DR, sendsMail: !!C.mail, opens: (k) => !secOff(k), sectionName: (k) => String(lab(k) || k).replace(/<[^>]*>/g, ""),
+      drawBooks: () => { bookHero(); }, drawToday: async (place) => { const card = await DL.todayCard().catch(() => ""); if (place.isConnected) place.innerHTML = card || \`<button type="button" class="btn navy" data-go="learn">\${DL.labels.learn}</button>\`; },
+      notices: NFX, drawDayPlan: (place) => { if (!DAY) DP.today(place); },
       hasSection: (k) => k === "plan" ? DP.on : tabs.some((t) => t[0] === k && !t[2]) || (k === "book" && canLearn && !KID),
       messagesSeen: () => { NFX.msgsSeen(); ME.unread = 0; for (const id of ["#unread", "#unreadB"]) if ($(id)) $(id).textContent = ""; },
       refresh: async () => { ME = await api("/api/me"); }, speak: (lines, rate, onEnd) => DSpeak.speak(lines, rate, { onEnd }),
@@ -43,7 +48,8 @@ const HOOK = `
       return app.show(k, host, isLocked, a);
     };
     if (!CHILD) {
-      for (const k of ["shop", "placement", "msgs", "files", "certs", "rank", "alerts", "fix", "hw", "exam", "sess", "germany", "watch", "acct"]) if (views[k]) views[k] = moved(k, views[k]);
+      for (const k of ["shop", "stats", "placement", "msgs", "files", "certs", "rank", "alerts", "fix", "hw", "exam", "sess", "germany", "watch", "acct"]) if (views[k]) views[k] = moved(k, views[k]);
+      overview = views.stats;
       for (const k of locked) views[k] = moved(k, views[k], true);
     }
   }
@@ -61,10 +67,13 @@ const PROFILE_HOOK = `  const profileForm = (block) => {
 /** The start page of a student with a plan of the day. */
 const HOME = "await TD.home();";
 const HOME_HOOK = `await (CHILD ? TD.home() : moved("home", () => TD.home())());`;
+/** Without a plan of the day the overview is the start page. It is called directly: the app shows one view at a time, and a view that waits for another one would never end. */
+const START = "views.home = stats;";
+const START_HOOK = "let overview = stats; views.home = (...a) => overview(...a);";
 /** The day itself stays in today.js, because the bar above every lesson works with the same steps. */
 const DAY = "  return { home, bar, nextBtn,";
 const DAY_HOOK = `  const openLeftOver = (t) => { const u = at(t); if (u) location.href = u; else if (t.go.length > 1) X.lgo(...t.go); else X.go(t.go[0]); };
-  const keeper = { load: () => X.on(load()), tick, open: goto, openLeftOver, cameBack: () => { const b = back; back = false; return b; }, overview: () => X.old() };
+  const keeper = { load: () => X.on(load()), tick, open: goto, openLeftOver, cameBack: () => { const b = back; back = false; return b; } };
   return { keeper, home, bar, nextBtn,`;
 
 /** The bell above every page stays in notes.js; the new page of notifications reads and changes the same list. */
@@ -82,6 +91,7 @@ export const withAppHook = (code: string): string =>
     [ANCHOR, HOOK + ANCHOR],
     [PROFILE, PROFILE_HOOK],
     [HOME, HOME_HOOK],
+    [START, START_HOOK],
   ].reduce((done, [place = "", by = ""]) => replaceOnce(done, place, by), code);
 
 export const withBellHook = (code: string): string => replaceOnce(code, BELL, BELL_HOOK);

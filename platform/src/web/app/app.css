@@ -13,6 +13,7 @@
 @source "../features/day";
 @source "../features/live";
 @source "../features/notes";
+@source "../features/overview";
 @source "../components/whatsapp-mark.tsx";
 @source ".";
 

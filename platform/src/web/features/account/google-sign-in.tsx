@@ -75,7 +75,12 @@ export function GoogleSignIn({ clientId, kind, trial, onResult }: GoogleSignInPr
     };
   }, [clientId, language, trial]);
 
-  if (state === "failed") return <p role="status">{texts.googleFailed}</p>;
+  if (state === "failed")
+    return (
+      <p id="gbox" role="status">
+        {texts.googleFailed}
+      </p>
+    );
   return (
     <div id="gbox" className={state === "loading" ? "invisible h-0 overflow-hidden" : ""}>
       <div className="my-4 flex items-center gap-2.5 text-[13px] text-muted before:flex-1 before:border-t before:border-line after:flex-1 after:border-t after:border-line">

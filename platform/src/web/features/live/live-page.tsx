@@ -136,7 +136,7 @@ function OpenSlot({ lesson, busy, book }: { lesson: OpenLesson } & LessonActions
 function NothingOpen() {
   const texts = useTexts(LIVE_TEXTS);
   return (
-    <AppCard id="sessEmpty" className="bg-gold-soft!">
+    <AppCard id="sessEmpty" tone="soft">
       <p className="mt-0 flex items-start gap-2 font-bold">
         <CalendarDays aria-hidden className="mt-0.5 size-5 flex-none" /> {texts.empty}
       </p>

@@ -1,9 +1,10 @@
 import { Check } from "lucide-react";
 import { useState } from "react";
+import { type Localized, localized } from "../../../shared/languages";
 import type { AppHost, CoursePackage } from "../../app/host";
 import { AppButton, appInput, CardTitle } from "../../app/ui";
 import { WhatsAppMark } from "../../components/whatsapp-mark";
-import { type Language, type Localized, useLanguage, useTexts } from "../../lib/language";
+import { useLanguage, useTexts } from "../../lib/language";
 import { whatsappLink } from "../../lib/whatsapp";
 import { codeOf, orderPath, requestPackage } from "../shop/shop-api";
 import { keepFromApp } from "./keep-from-app";
@@ -15,9 +16,6 @@ export interface Choice {
   level: string | null;
   child: string | null;
 }
-
-const textOf = (value: Localized | undefined, language: Language): string =>
-  typeof value === "object" ? value[language] || value.en || value.ar || value.de || "" : (value ?? "");
 
 const amount = (value: number) => value.toLocaleString("en-US");
 
@@ -126,7 +124,7 @@ function PackageCard({ host, offer, choice }: { host: AppHost; offer: CoursePack
   const texts = useTexts(SUBSCRIBE_TEXTS);
   const [open, setOpen] = useState(choice !== null);
   const contents = useContents(offer);
-  const text = (value: Localized | undefined) => textOf(value, language);
+  const text = (value: Localized | undefined) => localized(value, language);
   const name = text(offer.name);
   const badge = text(offer.badge);
   const duration = text(offer.duration);

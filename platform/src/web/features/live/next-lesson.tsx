@@ -99,7 +99,7 @@ export function NextLesson({
           data-join={lesson.id}
           disabled={busy || !lesson.join_ready}
           onClick={() => join(lesson)}
-          className="min-h-12 cursor-pointer rounded-xl border-0 bg-gold px-[26px] text-[17px] font-semibold text-deep hover:bg-gold-hover disabled:pointer-events-none disabled:opacity-55"
+          className="min-h-12 cursor-pointer rounded-xl border-0 bg-gold px-[26px] text-[17px] font-semibold text-deep hover:bg-gold-hover disabled:pointer-events-none disabled:bg-white/10 disabled:text-white/60"
         >
           {texts.join}
         </button>

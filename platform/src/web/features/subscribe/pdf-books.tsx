@@ -42,7 +42,7 @@ function CartButton({ item, owned, available, cart, onToggle }: OfferProps) {
   );
 }
 
-function Books({ catalog }: { catalog: Catalog }) {
+function Books({ catalog, single }: { catalog: Catalog; single: boolean }) {
   const { localize } = useLanguage();
   const texts = useTexts(SUBSCRIBE_TEXTS);
   const [cart, setCart] = useState(() => loadCart(catalog));
@@ -106,44 +106,50 @@ function Books({ catalog }: { catalog: Catalog }) {
           </article>
         ))}
       </div>
-      <details className="sbl mt-3">
-        <summary className="flex min-h-11 cursor-pointer items-center font-bold">
-          {texts.books(catalog.books.length)}
-        </summary>
-        <ul className="m-0 list-none p-0">
-          {catalog.books.map((book) => (
-            <li
-              key={book.band}
-              className="flex min-h-11 flex-wrap items-center gap-x-3 gap-y-1 border-b border-line py-2 last:border-b-0"
-            >
-              <bdi lang="de" className="min-w-0 flex-[1_1_200px] font-latin">
-                {book.code} · {book.title}
-              </bdi>
-              <b>
-                {book.price} {currency}
-              </b>
-              <CartButton
-                item={{ t: "b", id: book.band }}
-                owned={owns(book.band)}
-                available={book.available}
-                cart={cart}
-                onToggle={onToggle}
-              />
-            </li>
-          ))}
-        </ul>
-      </details>
+      {single && (
+        <details className="sbl mt-3">
+          <summary className="flex min-h-11 cursor-pointer items-center font-bold">
+            {texts.books(catalog.books.length)}
+          </summary>
+          <ul className="m-0 list-none p-0">
+            {catalog.books.map((book) => (
+              <li
+                key={book.band}
+                className="flex min-h-11 flex-wrap items-center gap-x-3 gap-y-1 border-b border-line py-2 last:border-b-0"
+              >
+                <bdi lang="de" className="min-w-0 flex-[1_1_200px] font-latin">
+                  {book.code} · {book.title}
+                </bdi>
+                <b>
+                  {book.price} {currency}
+                </b>
+                <CartButton
+                  item={{ t: "b", id: book.band }}
+                  owned={owns(book.band)}
+                  available={book.available}
+                  cart={cart}
+                  onToggle={onToggle}
+                />
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
     </div>
   );
 }
 
-/** The PDF shop inside the app, with the same cart as /shop/. */
-export function PdfBooks({ host }: { host: AppHost }) {
+/** The PDF shop inside the app, with the same cart as /shop/; the list of single books can be left out. */
+export function PdfBooks({ host, single = true }: { host: AppHost; single?: boolean }) {
   const [catalog, setCatalog] = useState<Catalog | null>();
   useEffect(() => {
     void host.catalog().then((loaded) => setCatalog(loaded?.ok ? loaded : null));
   }, [host]);
-  return catalog ? <Books catalog={catalog} /> : <p className="m-0">{catalog === null ? "…" : <Loading />}</p>;
+  return catalog ? (
+    <Books catalog={catalog} single={single} />
+  ) : (
+    <p className="m-0">{catalog === null ? "…" : <Loading />}</p>
+  );
 }
 
 const Loading = () => (

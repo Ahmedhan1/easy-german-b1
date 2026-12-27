@@ -35,7 +35,7 @@ function Callback() {
     <details id="follow" className="mb-4" onToggle={(event) => setOpen(event.currentTarget.open)}>
       <summary className="cursor-pointer rounded-xl bg-[#edf6f5] p-3">{texts.title}</summary>
       {state === "sent" ? (
-        <p role="status" className="mt-3 font-semibold text-success">
+        <p id="callback" role="status" className="mt-3 font-semibold text-success">
           {texts.sent}
         </p>
       ) : (

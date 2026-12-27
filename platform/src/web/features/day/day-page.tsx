@@ -6,6 +6,7 @@ import { useLanguage, useTexts } from "../../lib/language";
 import { read, write } from "../../lib/storage";
 import type { Homework, HomeworkAnswer } from "../homework/plan";
 import { LessonSoon } from "../live/next-lesson";
+import { GraceNotice, OfficialExam } from "../overview/reminders";
 import { German } from "../student/parts";
 import {
   type BookProgress,
@@ -528,6 +529,7 @@ export function DayPage({ host, start }: { host: AppHost; start: LoadedDay | und
   const isRunning = !finished && plan.pos > 0;
   return (
     <>
+      <GraceNotice host={host} />
       {isRunning && <DayHead plan={plan} name={host.user.name.split(" ")[0] ?? ""} />}
       <LessonSoon host={host} />
       <TrainerWishes plan={plan} host={host} />
@@ -543,6 +545,7 @@ export function DayPage({ host, start }: { host: AppHost; start: LoadedDay | und
           <MoreOfThePlan plan={plan} />
         </>
       )}
+      <OfficialExam host={host} />
     </>
   );
 }

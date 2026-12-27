@@ -84,8 +84,6 @@ export interface DayKeeper {
   openLeftOver: (step: LeftOver) => void;
   /** The student comes back from a lesson: once. */
   cameBack: () => boolean;
-  /** The start page without a plan of the day. */
-  overview: () => Promise<void>;
 }
 
 /** The volume and the day on the screen, with the date it was opened. */

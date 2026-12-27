@@ -7,6 +7,7 @@ import { HomeworkPage, loadHomework } from "../features/homework/homework-page";
 import { LivePage, loadLessons } from "../features/live/live-page";
 import { CorrectionPage, loadWork } from "../features/notes/correction-page";
 import { loadNotices, NoticesPage } from "../features/notes/notices-page";
+import { OverviewPage } from "../features/overview/overview-page";
 import { AccountPage } from "../features/student/account";
 import { CertificatesPage } from "../features/student/certificates";
 import { FilesPage, loadFiles } from "../features/student/files";
@@ -57,10 +58,9 @@ const notices = async (host: AppHost) => <NoticesPage host={host} loaded={await 
 const VIEWS: Record<string, (host: AppHost, place: (string | undefined)[]) => ReactNode | Promise<ReactNode>> = {
   home: async (host) => {
     const day = await loadDay(host);
-    if (day !== null) return <DayPage host={host} start={day} />;
-    await host.day.overview(); // a package without a plan of the day; the app draws the page itself
-    return null;
+    return day === null ? <OverviewPage host={host} /> : <DayPage host={host} start={day} />;
   },
+  stats: (host) => <OverviewPage host={host} />,
   shop: (host) => <SubscribePage host={host} />,
   placement: async (host) => <PlacementResult host={host} placement={await loadPlacement(host)} />,
   msgs: async (host) => {
@@ -92,5 +92,5 @@ const VIEWS: Record<string, (host: AppHost, place: (string | undefined)[]) => Re
 export async function show(name: string, host: AppHost, locked: boolean, place: (string | undefined)[]) {
   const view = VIEWS[name];
   const content = locked || !view ? <LockedSection host={host} lock={host.lockOf(name)} /> : await view(host, place);
-  if (content) mount(host.view, content);
+  mount(host.view, content);
 }
