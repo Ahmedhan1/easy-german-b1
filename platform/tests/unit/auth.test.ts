@@ -193,6 +193,13 @@ describe("sessions", () => {
     await sql("UPDATE users SET signed_out = NULL WHERE id = 1").run();
   });
 
+  it("clears away expired sessions with the next sign-in", async () => {
+    await signIn();
+    await sql("UPDATE auth_session SET expires_at = 1").run();
+    await signIn();
+    expect((await sql("SELECT COUNT(*) n FROM auth_session").first<{ n: number }>())?.n).toBe(1);
+  });
+
   it("ends when the password changes after the sign-in", async () => {
     const browser = await signIn();
     await sql("UPDATE users SET pw_changed = ? WHERE id = 1", new Date(Date.now() + 1000).toISOString()).run();

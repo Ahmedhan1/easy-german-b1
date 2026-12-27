@@ -1,3 +1,5 @@
+import { lt } from "drizzle-orm";
+import { authSession } from "../db/auth-schema";
 import type { Database } from "../db/client";
 import { createDatabase } from "../db/client";
 import { type Auth, createAuth } from "./auth";
@@ -54,6 +56,7 @@ export class AuthGateway {
   /** Opens a Better Auth session and returns the cookies for the browser; the old cookie comes first while it is kept. */
   async open(session: LegacySession): Promise<string[]> {
     if (!(await syncIdentity(this.db, session.identity))) return [];
+    await this.db.delete(authSession).where(lt(authSession.expiresAt, new Date()));
     const response = await this.auth(session.realm).api.openSession({
       body: { identity: session.identity, issuedAt: session.issuedAt },
       headers: new Headers(),

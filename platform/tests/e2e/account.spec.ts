@@ -120,11 +120,11 @@ test("a student registers, signs out, and signs in again with another spelling o
 }) => {
   const phone = newPhone();
   await register(page, phone);
-  await page.waitForURL(/\/app\//);
+  await page.waitForURL((url) => url.pathname === "/app/");
   expect((await context.cookies()).map(({ name }) => name)).toContain("__Secure-dabei-student.session_token");
 
   await page.goto("/account/");
-  await page.waitForURL(/\/app\//);
+  await page.waitForURL((url) => url.pathname === "/app/");
 
   expect(await callApi(page, "POST", "/api/auth/logout")).toBe(200);
   expect(await callApi(page, "GET", "/api/me")).toBe(401);
@@ -134,19 +134,19 @@ test("a student registers, signs out, and signs in again with another spelling o
   await expect(page.locator("#m")).toHaveText(/.+/);
   await page.locator("#lPwI").fill(PASSWORD);
   await page.locator("#bL").click();
-  await page.waitForURL(/\/app\//);
+  await page.waitForURL((url) => url.pathname === "/app/");
   expect(await callApi(page, "GET", "/api/me")).toBe(200);
 });
 
 test("a parent account opens the family area", async ({ page }) => {
   await register(page, newPhone(), "/account/?lang=en&as=parent");
-  await page.waitForURL(/\/parent\//);
+  await page.waitForURL((url) => url.pathname === "/parent/");
 });
 
 test("after signing in the visitor reaches the page they came for, never another site", async ({ page, context }) => {
   const phone = newPhone();
   await register(page, phone, "/account/?lang=en&next=/shop/#register");
-  await page.waitForURL(/\/shop\//);
+  await page.waitForURL((url) => url.pathname === "/shop/");
   await page.close();
   for (const next of ["//evil.example/", "https://evil.example/", "/\\evil.example", "javascript:alert(1)"]) {
     // a tab of its own: the student area in the first one reacts to the sign-out by itself
