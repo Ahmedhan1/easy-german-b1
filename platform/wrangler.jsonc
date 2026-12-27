@@ -1,0 +1,73 @@
+{
+  // The staging copy. It shares nothing with production: own Worker, database, licence store and upload bucket.
+  // There is deliberately no production configuration here; going live is a separate, approved step (docs/ROLLOUT.md).
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "dabei-staging",
+  "main": "src/edge/index.ts",
+  "compatibility_date": "2025-06-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": { "enabled": true },
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+    // the addresses of 10_platform/public/_routes.json, plus the recorded voices
+    "run_worker_first": [
+      "/api/*",
+      "/trial/book-data.js",
+      "/learn/*",
+      "/app/videos.json",
+      "/arcade/media/*",
+      "/404",
+      "/account/",
+      "/account/reset/",
+      "/app/",
+      "/arcade/",
+      "/arcade/kurier/",
+      "/contact",
+      "/",
+      "/privacy",
+      "/shop/checkout/",
+      "/shop/",
+      "/shop/orders/",
+      "/test/",
+      "/trial/homework",
+      "/trial/",
+      "/trial/shadowing",
+      "/verify/",
+      "/magazin/*",
+      "/sitemap-magazin.xml",
+      "/llms-full.txt",
+      "/voice/*",
+      "!/learn/img/*",
+      "!/learn/voice.json"
+    ]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "dabei-staging",
+      "database_id": "900b6de8-6dac-4a9f-86d8-b1a2bc0cfa1c",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "kv_namespaces": [{ "binding": "LIC", "id": "0b19f07910984886a965ff08790c3c5f" }],
+  "r2_buckets": [
+    { "binding": "UPLOADS", "bucket_name": "dabei-staging-uploads" },
+    { "binding": "MEDIA", "bucket_name": "dabei-media" }
+  ],
+  "vars": {
+    "PUBLIC_ORIGIN": "https://dabei-staging.gymio-lic.workers.dev",
+    "LEGACY_COOKIES": "keep",
+    "PASSWORD_ITERATIONS": "100000",
+    // no real mail, AI provider or anti-bot account is used on staging: fixed answers and Cloudflare's public test keys
+    "MAIL_MOCK": "1",
+    "AI_MOCK": "1",
+    "STANDBY": "1",
+    "TURNSTILE_SITEKEY": "1x00000000000000000000AA",
+    "TURNSTILE_SECRET": "1x0000000000000000000000000000000AA"
+  }
+}

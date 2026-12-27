@@ -1,0 +1,47 @@
+# The existing regression suites (10_platform/tests, 12_ops/check/full_check.sh) against the new platform: every server and
+# database is a local copy on the runner, nothing is deployed. Started by hand, or by a push whose commit message contains
+# [regression] ([regression-both] also runs them against the existing site, for a comparison under the same conditions).
+name: Platform regression
+on:
+  push:
+    branches: ["claude/sleepy-heisenberg-506qp9"]
+  workflow_dispatch:
+permissions: { contents: read }
+concurrency: { group: platform-regression, cancel-in-progress: true }
+jobs:
+  suites:
+    if: >-
+      github.repository == 'ahmedhan1/easy-german-b1' &&
+      (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[regression'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        site: ${{ fromJSON(contains(github.event.head_commit.message, '[regression-both]') && '["platform","pages"]' || '["platform"]') }}
+        shard: [1, 2, 3, 4, 5, 6, 7, 8]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            platform
+            10_platform
+            12_ops
+            05_digital
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020  # v4
+        with: { node-version: "22" }
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5
+        with: { python-version: "3.12" }
+      - run: npm install --global bun@1.4.5
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830  # v4
+        with: { path: ~/.bun/install/cache, key: "bun-${{ runner.os }}-${{ hashFiles('platform/bun.lock') }}" }
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830  # v4
+        with: { path: ~/.cache/ms-playwright, key: "pw-1.63.0-${{ runner.os }}" }
+      - run: pip install -q requests && npm i --no-save playwright@1.63.0 axe-core@4.14.1 && npx playwright install --with-deps chromium
+      - name: Suites (share ${{ matrix.shard }} of 8)
+        env: { SITE: "${{ matrix.site }}", AXE: "${{ github.workspace }}/node_modules/axe-core/axe.min.js" }
+        run: bash 12_ops/check/full_check.sh --no-books --shard ${{ matrix.shard }}/8
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4
+        if: always()
+        with: { name: "regression-${{ matrix.site }}-${{ matrix.shard }}", path: 12_ops/check/report, retention-days: 14 }

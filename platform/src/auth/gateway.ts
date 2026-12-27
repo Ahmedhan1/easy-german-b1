@@ -1,0 +1,128 @@
+import type { Database } from "../db/client";
+import { createDatabase } from "../db/client";
+import { type Auth, createAuth } from "./auth";
+import { syncIdentity } from "./identities";
+import {
+  type LegacySession,
+  legacySetCookie,
+  REALMS,
+  type Realm,
+  readLegacyValue,
+  signLegacyValue,
+} from "./legacy-cookies";
+
+export interface AuthEnv {
+  DB: D1Database;
+  SECRET: string;
+  /** "keep": the old cookie is still handed out next to the new one, so a rollback signs nobody out. */
+  LEGACY_COOKIES: "keep" | "drop";
+}
+
+const realms = Object.keys(REALMS) as Realm[];
+
+function parseCookies(header: string | null): Map<string, string> {
+  const cookies = new Map<string, string>();
+  for (const part of (header ?? "").split(";")) {
+    const at = part.indexOf("=");
+    if (at > 0) cookies.set(part.slice(0, at).trim(), part.slice(at + 1).trim());
+  }
+  return cookies;
+}
+
+const sessionCookie = (realm: Realm) => `__Secure-dabei-${realm}.session_token`;
+
+/** Translates between Better Auth sessions (what the browser holds) and the cookies the existing Worker understands. */
+export class AuthGateway {
+  readonly db: Database;
+  private readonly instances = new Map<Realm, Auth>();
+
+  constructor(
+    private readonly env: AuthEnv,
+    private readonly origin: string,
+  ) {
+    this.db = createDatabase(env.DB);
+  }
+
+  private auth(realm: Realm): Auth {
+    const existing = this.instances.get(realm);
+    if (existing) return existing;
+    const created = createAuth(this.db, realm, this.env.SECRET, this.origin);
+    this.instances.set(realm, created);
+    return created;
+  }
+
+  /** Opens a Better Auth session and returns the cookies for the browser; the old cookie comes first while it is kept. */
+  async open(session: LegacySession): Promise<string[]> {
+    if (!(await syncIdentity(this.db, session.identity))) return [];
+    const response = await this.auth(session.realm).api.openSession({
+      body: { identity: session.identity, issuedAt: session.issuedAt },
+      headers: new Headers(),
+      asResponse: true,
+    });
+    const legacy = this.env.LEGACY_COOKIES === "keep" ? [await legacySetCookie(this.env.SECRET, session)] : [];
+    return [...legacy, ...response.headers.getSetCookie()];
+  }
+
+  /**
+   * Puts the sessions of a request into the form the Worker reads. `setCookies` belongs on the response: a renewed
+   * session cache, or a new session for a browser that still holds only the old cookie.
+   */
+  async incoming(request: Request, adopt: boolean): Promise<{ request: Request; setCookies: string[] }> {
+    const cookies = parseCookies(request.headers.get("Cookie"));
+    const setCookies: string[] = [];
+    let changed = false;
+    for (const realm of realms) {
+      const { cookie } = REALMS[realm];
+      if (cookies.has(sessionCookie(realm))) {
+        const result = await this.auth(realm).api.getSession({ headers: request.headers, returnHeaders: true });
+        setCookies.push(...result.headers.getSetCookie());
+        const session = result.response?.session;
+        if (session?.realm === realm) {
+          const legacy = { realm, identity: session.userId, issuedAt: new Date(session.createdAt) };
+          cookies.set(cookie, await signLegacyValue(this.env.SECRET, legacy));
+        } else {
+          cookies.delete(cookie);
+        }
+        changed = true;
+      } else if (adopt && cookies.has(cookie)) {
+        const legacy = await readLegacyValue(this.env.SECRET, realm, cookies.get(cookie) ?? "");
+        if (legacy) setCookies.push(...(await this.open(legacy)));
+      }
+    }
+    if (!changed) return { request, setCookies };
+    const headers = new Headers(request.headers);
+    headers.set("Cookie", [...cookies].map(([name, value]) => `${name}=${value}`).join("; "));
+    return { request: new Request(request, { headers }), setCookies };
+  }
+
+  /** Replaces the sign-in and sign-out cookies of a Worker response by Better Auth sessions. */
+  async outgoing(request: Request, setCookies: string[]): Promise<string[]> {
+    const result: string[] = [];
+    for (const header of setCookies) {
+      const realm = realms.find((name) => header.startsWith(`${REALMS[name].cookie}=`));
+      if (!realm) {
+        result.push(header);
+        continue;
+      }
+      const value = header.slice(REALMS[realm].cookie.length + 1).split(";")[0] ?? "";
+      if (!value) {
+        result.push(header, ...(await this.close(realm, request)));
+        continue;
+      }
+      const session = await readLegacyValue(this.env.SECRET, realm, value);
+      result.push(...(session ? await this.open(session) : [header]));
+    }
+    return result;
+  }
+
+  private async close(realm: Realm, request: Request): Promise<string[]> {
+    if (!parseCookies(request.headers.get("Cookie")).has(sessionCookie(realm))) return [];
+    const response = await this.auth(realm).api.signOut({ headers: request.headers, asResponse: true });
+    return response.headers.getSetCookie();
+  }
+
+  async closeEverywhere(request: Request): Promise<void> {
+    const result = await this.auth("student").api.getSession({ headers: request.headers });
+    if (result) await this.auth("student").api.closeAllSessions({ body: { identity: result.user.id } });
+  }
+}

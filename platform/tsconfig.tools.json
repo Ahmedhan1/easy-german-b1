@@ -1,0 +1,10 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "lib": ["ES2023"],
+    "types": ["node", "bun", "@cloudflare/workers-types"]
+  },
+  "files": [],
+  "include": ["scripts", "tests/unit", "*.config.ts", "src/edge/legacy.d.ts"],
+  "references": []
+}

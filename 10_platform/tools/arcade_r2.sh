@@ -30,6 +30,11 @@ json.dump(new, open(f"{t}/new.json", "w"), indent=0, sort_keys=True)
 open(f"{t}/todo.txt", "w").write("\n".join(todo) + ("\n" if todo else ""))
 print(f"{len(new)} files, {len(todo)} new or changed")
 EOF
+if [ "$MODE" = "--local" ]; then
+  npx --yes -p wrangler@4.176.0 node tools/arcade_local.mjs "$T/todo.txt" "${PERSIST:-.wrangler/state}"
+  W r2 object put dabei-uploads/arcade/manifest.json --file "$T/new.json" --content-type application/json
+  exit 0
+fi
 # --remote with CLOUDFLARE_API_TOKEN + CLOUDFLARE_ACCOUNT_ID: one curl PUT per file to the R2 REST API (the call wrangler
 # makes, without starting node for every file: the first upload of ~5,000 files did not finish in 72 minutes that way).
 API=""; [ "$MODE" = "--remote" ] && [ -n "${CLOUDFLARE_API_TOKEN:-}" ] && [ -n "${CLOUDFLARE_ACCOUNT_ID:-}" ] && API="https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/r2/buckets/dabei-uploads/objects/arcade"

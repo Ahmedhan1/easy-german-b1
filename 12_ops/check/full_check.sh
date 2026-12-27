@@ -5,6 +5,7 @@
 #   bash 12_ops/check/full_check.sh --no-books                          # site tests only (no token needed)
 #   bash 12_ops/check/full_check.sh --hold                             # set up, start the servers and keep them up (qa/run.sh)
 #   bash 12_ops/check/full_check.sh --shard 2/4                         # every 4th test from the 2nd (parallel CI jobs; all shards = all tests)
+#   SITE=platform bash 12_ops/check/full_check.sh --no-books            # the same tests against the new Worker (platform/)
 # Reads the live books KV (read-only) for the test data; writes only to the LOCAL copy (.wrangler/state).
 # Book content goes to a temp folder that is deleted at the end, also on Ctrl-C or failure.
 # Report: 12_ops/check/report/summary.md (+ one log per test). Exit code 0 only when every test passed.
@@ -59,7 +60,12 @@ python3 -c "import json; json.dump({'bands':[{'band':n,'code':'test','pages':3,'
 
 # ---- 2. servers ------------------------------------------------------------------------------------
 log "starting servers"
-start site "$PLAT" $WR pages dev --port 8788 --ip 127.0.0.1 --inspector-port 9231
+if [ "${SITE:-pages}" = platform ]; then
+  (cd "$ROOT/platform" && bun install --frozen-lockfile && bun run build) >>"$REPORT/logs/setup.log" 2>&1 || { log "platform build failed (see logs/setup.log)"; exit 1; }
+  start site "$ROOT/platform" env PORT=8788 bun scripts/start-local.ts
+else
+  start site "$PLAT" $WR pages dev --port 8788 --ip 127.0.0.1 --inspector-port 9231
+fi
 # both servers use the same local state: start the books Worker only once the site is up (opening the SQLite files at
 # the same moment made the second one fail now and then); one retry if it still does not come up
 wait_up http://127.0.0.1:8788/ || exit 1

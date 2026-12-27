@@ -1,0 +1,60 @@
+import { Flame } from "lucide-react";
+import { useEffect, useState } from "react";
+import { useLanguage, useTexts } from "../lib/language";
+import { useSiteConfig } from "../lib/site-config";
+
+const UNITS = {
+  ar: ["يوم", "ساعة", "دقيقة", "ثانية"],
+  en: ["days", "hrs", "min", "sec"],
+  de: ["Tage", "Std", "Min", "Sek"],
+};
+
+function Countdown({ until }: { until: number }) {
+  const units = useTexts(UNITS);
+  const [now, setNow] = useState(Date.now);
+  useEffect(() => {
+    const timer = setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(timer);
+  }, []);
+  const seconds = Math.max(0, Math.floor((until - now) / 1000));
+  const parts = [
+    Math.floor(seconds / 86_400),
+    Math.floor(seconds / 3600) % 24,
+    Math.floor(seconds / 60) % 60,
+    seconds % 60,
+  ];
+  return (
+    <span className="inline-flex gap-1.5 max-[560px]:flex-[1_1_100%] max-[560px]:justify-center">
+      {parts.map((value, index) => (
+        <span
+          key={units[index]}
+          className="min-w-[46px] rounded-lg bg-black/28 px-2 py-1 text-center font-latin text-[15px]/[1.1] font-bold text-white"
+        >
+          {String(value).padStart(2, "0")}
+          <small className="mt-0.5 block text-xs font-medium opacity-70">{units[index]}</small>
+        </span>
+      ))}
+    </span>
+  );
+}
+
+export function OfferBar() {
+  const { localize } = useLanguage();
+  const { config, knownOffer } = useSiteConfig();
+  const offer = config ? config.flash : knownOffer;
+  const frame =
+    "flex flex-wrap items-center justify-center gap-3 bg-deep px-3.5 py-1.5 text-[13px] font-semibold text-[#fff4cf] max-[560px]:gap-x-2.5 max-[560px]:gap-y-1.5";
+  // a first visit keeps the usual height free, so the page does not jump when the offer arrives
+  if (offer === undefined && !config) return <div className={`${frame} min-h-[41px]`} />;
+  const until = offer?.ends_at ? Date.parse(offer.ends_at) : null;
+  if (!offer?.active || (until && until < Date.now())) return null;
+  return (
+    <div className={frame}>
+      <Flame aria-hidden className="size-[22px] flex-none" />
+      <span className="min-w-0 max-w-[60ch] flex-[1_1_0] max-[560px]:flex-[1_1_220px]">
+        {localize(offer.label)} – {localize(offer.note)}
+      </span>
+      {until && <Countdown until={until} />}
+    </div>
+  );
+}

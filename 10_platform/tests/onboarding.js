@@ -26,7 +26,7 @@ const stamp = () => String(Date.now()).slice(-7) + Math.floor(Math.random() * 90
       ok(`${dev}: e-mail is optional`, !req.includes('email'), req.join(','));
       const unl = await p.$$eval('form input:not([type=hidden])', (xs) => xs.filter((x) => !x.closest('#ts,#fgTs') && !(x.labels && x.labels.length) && !x.getAttribute('aria-label')).map((x) => x.closest('form').id + ':' + x.name));
       ok(`${dev}: every field of the sign-in, forgot and register forms has a label`, !unl.length, unl.join(','));
-      ok(`${dev}: the mobile field says why it is needed`, ((await p.textContent('#rPh')) || '').length > 20);
+      ok(`${dev}: the mobile field says why it is needed`, ((await p.textContent('#rPh, #rPhoneI-hint')) || '').length > 20);
       const ts = stamp(), em = `onb${ts}@example.com`;
       await p.fill('#fR [name=first_name]', 'Lina'); await p.fill('#fR [name=last_name]', 'Fathy'); await p.fill('#fR [name=phone]', '0103' + ts.slice(-7)); await p.fill('#fR [name=email]', em); await p.fill('#fR [name=password]', 'secret123');
       await p.click('#bR'); await p.waitForURL(/\/app\//, { timeout: 20000 }); await appReady(p, { timeout: 20000 });

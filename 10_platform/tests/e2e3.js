@@ -58,7 +58,7 @@ const B = (process.env.BASE || 'http://127.0.0.1:8788'), out = (m) => console.lo
   out('EXAM result: ' + (await s.$eval('.card.center', (e) => e.innerText.replace(/\s+/g, ' ').slice(0, 160))));
   const certHref = await s.$eval('a[href*="/cert/"]', (e) => e.getAttribute('href')).catch(() => null);
   if (certHref) { const cp = await sc.newPage(); await cp.goto(B + certHref); await cp.waitForSelector('.cp'); await cp.waitForTimeout(1200); out('CERT page: ' + (await cp.$eval('.cp h1', (e) => e.innerText)) + ' | ' + (await cp.$eval('.cp .grid', (e) => e.innerText.replace(/\s+/g, ' ').slice(0, 90))) + ' | qr: ' + (await cp.$$eval('#qr canvas, #qr img', (e) => e.length)));
-    await cp.screenshot({ path: __P.join(__OUT, 'p3_cert.png') }); const vp = await sc.newPage(); await vp.goto(B + '/verify/?id=' + certHref.split('id=')[1]); await vp.waitForSelector('#out .aibox, #out .msg'); out('VERIFY: ' + (await vp.$eval('#out', (e) => e.innerText.replace(/\s+/g, ' ').slice(0, 100)))); }
+    await cp.screenshot({ path: __P.join(__OUT, 'p3_cert.png') }); const vp = await sc.newPage(); await vp.goto(B + '/verify/?id=' + certHref.split('id=')[1]); await vp.waitForSelector('#out .aibox, #out .msg, #out[data-result]'); out('VERIFY: ' + (await vp.$eval('#out', (e) => e.innerText.replace(/\s+/g, ' ').slice(0, 100)))); }
   await s.goto(B + '/app/#stats'); await s.waitForSelector('.kp'); out('HOME after exam: ' + (await s.$eval('.kp', (e) => e.innerText.replace(/\s+/g, ' '))));
   await require('./_nav').openTab(s, 'rank'); await s.waitForSelector('.lb'); out('LEADERBOARD: ' + (await s.$eval('.lb', (e) => e.innerText.replace(/\s+/g, ' '))));
   // 8 english dashboard
