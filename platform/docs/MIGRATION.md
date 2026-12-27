@@ -54,12 +54,12 @@ pages lighter.** The gains are in deployments, maintenance and safety.
 
 CPU time of `/api/me` on staging, 60 requests each, mixed:
 
-| | Median | 75 % | Over 10 ms |
-| --- | --- | --- | --- |
-| Old cookie | 6 ms | 8 ms | 10 of 60 |
-| New session, remembered (the usual case) | 7 ms | 9 ms | 11 of 60 |
-| New session, read from the database (once in five minutes) | 11 ms | 18 ms | 36 of 60 |
-| Sign-in with 100,000 rounds | 49 ms | 61 ms | 8 of 8 |
+|                                                            | Median | 75 %  | Over 10 ms |
+| ---------------------------------------------------------- | ------ | ----- | ---------- |
+| Old cookie                                                 | 6 ms   | 8 ms  | 10 of 60   |
+| New session, remembered (the usual case)                   | 7 ms   | 9 ms  | 11 of 60   |
+| New session, read from the database (once in five minutes) | 11 ms  | 18 ms | 36 of 60   |
+| Sign-in with 100,000 rounds                                | 49 ms  | 61 ms | 8 of 8     |
 
 Cloudflare tolerates short peaks, and none of these requests failed. The sign-in is still the reason to decide about the plan first.
 

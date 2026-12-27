@@ -10,6 +10,7 @@ on:
     paths:
       - "platform/**"
       - "!platform/docs/**"
+      - "!platform/docs/**"
       - "10_platform/public/**"
       - "!10_platform/public/voice/**"
       - ".github/workflows/platform-staging.yml"
