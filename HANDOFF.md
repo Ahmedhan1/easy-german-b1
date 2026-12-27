@@ -3,7 +3,17 @@
 Branch `claude/modest-newton-xiq6q4` (from `improve/platform-qa` @ 0876ce8d). Head: see `git log -1`. main holds the released state (fast-forward, 26 Dec night).
 The original Codex workspace was not available; all work was rebuilt from 0876ce8d.
 
-## State 2026-12-26 night, last release (read this first): what a person sees on a phone
+## State 2026-12-27, last release (read this first): marks that mean something
+- **Live:** website Pages `3c5196fc` = 28666ef5 (rollback `7327fd84` = e75f6644; not `ff934cb3`, it has old heads). Books unchanged: Worker `6349d9a2`, Pages `73217c69`. 84 plan PDFs renewed in R2 `plans/`. main = head of this branch.
+- **Mock exam:** the number is reading + listening only. `P.mock["B1@2"]` = best result by the computer, `"B1:a"` = last one; `"B1#2"` and `"B1"` are from before and contain ticks of the student.
+- **Order of options:** `optMix` (`assets/site.js`) and `optOrder` (Worker). Never show a bank in its own order; `tests/optorder.js`.
+- **Marking:** the second look needs evidence for a «yes» and one verdict per correction; otherwise no mark, the trainer reads the text.
+- **Level exam and course page** use one rule (`hwMark`). `COURSE_FINAL_GRADES` is off.
+- **`tools/seo.py` is retired.** After `public_pages.py`: `stamp_assets.py`, `sitemap_images.py`, then `git diff` of the public pages.
+- Before a release: `tests/bots.js` and `tests/seo.js` also against the local site. Findings: `docs/qa/QA_2026-12.md` D12-74 to 89.
+- Not tested: signed-in pages on the live site, a real AI provider with the new marking rules, capacity, an iPhone.
+
+## State 2026-12-26 night, the release before: what a person sees on a phone
 - **Live:** website Pages `7327fd84` = e75f6644 (rollback `d7e88327` = b9e516bd, before tonight's work). Books Worker `6349d9a2` (rollback `71c80831`), Pages `easydeutsch` `73217c69` (rollback `9020c6a4`). main = head of this branch.
 - **`tests/squeezed.js [app|admin|pub] [ar|en|de]`** is new: every screen at 360 px, folds open; finds text pressed into narrow columns and numbers on the wrong side of an Arabic line. Run it with `BASE=https://dabeideutsch.com … pub ar` after a release: the live settings (countdown, prices, page counts) differ from the local ones.
 - **Counts in Arabic:** `arN` / `cntW` in `assets/site.js`, `arN` in the Worker. A number after a Latin word needs `<bdi>` or U+2068/2069.
