@@ -49,7 +49,7 @@ export async function register(page: Page, phone: string, path = "/account/?lang
 }
 
 /** Where the anti-bot check is active (staging, with Cloudflare's test keys), its answer has to arrive first. */
-async function waitForBotCheck(page: Page) {
+export async function waitForBotCheck(page: Page) {
   const config = (await (await page.request.get("/api/config")).json()) as { turnstile?: string };
   if (config.turnstile?.startsWith("1x")) {
     await expect(page.locator("#ts [name=cf-turnstile-response]")).not.toHaveValue("", { timeout: 20_000 });

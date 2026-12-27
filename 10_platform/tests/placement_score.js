@@ -73,6 +73,7 @@ const run = (g, r, h, writing) => SC.decide({ g, r, h, writing });
       const ctx = await browser.newContext({ locale: 'de-DE' }), p = await ctx.newPage(), errs = [];
       p.on('pageerror', (e) => e.message === 'gis is not defined' || errs.push(String(e)));
       await p.addInitScript(() => { window.speechSynthesis && (window.speechSynthesis.speak = () => {}); });
+      await p.addInitScript({ path: require.resolve('../public/test/bank.js') });   // the robot's own copy of the answers: the page need not have them as a global
       await p.goto(L + '/test/?lang=de'); await p.waitForSelector('#go');
       await p.selectOption('#goal', { index: 1 }); await p.selectOption('#self', String(self)); await p.click('#go');
       const seen = [], moved = [0, 0];

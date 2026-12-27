@@ -13,16 +13,16 @@ const NETWORK_ERROR: Record<Language, string> = {
   de: "Fehler – bitte erneut versuchen.",
 };
 
-export async function post(path: string, body: object, language: Language): Promise<ApiResult> {
+export async function post<T = unknown>(path: string, body: object, language: Language): Promise<ApiResult & T> {
   try {
     const response = await fetch(`${path}?lang=${language}`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ ...body, lang: language }),
     });
-    return (await response.json()) as ApiResult;
+    return (await response.json()) as ApiResult & T;
   } catch {
-    return { ok: false, error: NETWORK_ERROR[language] };
+    return { ok: false, code: "network", error: NETWORK_ERROR[language] } as ApiResult & T;
   }
 }
 

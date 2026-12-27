@@ -24,6 +24,9 @@ const NOT_COPIED = new Set([
   "/shop/covers.js",
   "/shop/flow.css",
   "/shop/flow.js",
+  "/test/bank.js",
+  "/test/score.js",
+  "/test/test.js",
   ...PAGES.map((page) => `${page}index.html`),
 ]);
 

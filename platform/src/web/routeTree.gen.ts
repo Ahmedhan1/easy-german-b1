@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as ParentRouteImport } from './routes/parent'
+import { Route as TestRouteImport } from './routes/test'
 import { Route as VerifyRouteImport } from './routes/verify'
 import { Route as AccountIndexRouteImport } from './routes/account/index'
 import { Route as AccountResetRouteImport } from './routes/account/reset'
@@ -20,6 +21,11 @@ import { Route as ShopOrdersRouteImport } from './routes/shop/orders'
 const ParentRoute = ParentRouteImport.update({
   id: '/parent',
   path: '/parent',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TestRoute = TestRouteImport.update({
+  id: '/test',
+  path: '/test',
   getParentRoute: () => rootRouteImport,
 } as any)
 const VerifyRoute = VerifyRouteImport.update({
@@ -55,6 +61,7 @@ const ShopOrdersRoute = ShopOrdersRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/parent': typeof ParentRoute
+  '/test': typeof TestRoute
   '/verify': typeof VerifyRoute
   '/account/reset': typeof AccountResetRoute
   '/shop/checkout': typeof ShopCheckoutRoute
@@ -64,6 +71,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/parent': typeof ParentRoute
+  '/test': typeof TestRoute
   '/verify': typeof VerifyRoute
   '/account/reset': typeof AccountResetRoute
   '/shop/checkout': typeof ShopCheckoutRoute
@@ -74,6 +82,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/parent': typeof ParentRoute
+  '/test': typeof TestRoute
   '/verify': typeof VerifyRoute
   '/account/reset': typeof AccountResetRoute
   '/shop/checkout': typeof ShopCheckoutRoute
@@ -85,6 +94,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/parent'
+    | '/test'
     | '/verify'
     | '/account/reset'
     | '/shop/checkout'
@@ -94,6 +104,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/parent'
+    | '/test'
     | '/verify'
     | '/account/reset'
     | '/shop/checkout'
@@ -103,6 +114,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/parent'
+    | '/test'
     | '/verify'
     | '/account/reset'
     | '/shop/checkout'
@@ -113,6 +125,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   ParentRoute: typeof ParentRoute
+  TestRoute: typeof TestRoute
   VerifyRoute: typeof VerifyRoute
   AccountResetRoute: typeof AccountResetRoute
   ShopCheckoutRoute: typeof ShopCheckoutRoute
@@ -128,6 +141,13 @@ declare module '@tanstack/react-router' {
       path: '/parent'
       fullPath: '/parent'
       preLoaderRoute: typeof ParentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/test': {
+      id: '/test'
+      path: '/test'
+      fullPath: '/test'
+      preLoaderRoute: typeof TestRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/verify': {
@@ -177,6 +197,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   ParentRoute: ParentRoute,
+  TestRoute: TestRoute,
   VerifyRoute: VerifyRoute,
   AccountResetRoute: AccountResetRoute,
   ShopCheckoutRoute: ShopCheckoutRoute,

@@ -5,13 +5,13 @@ const base = process.env.BASE || 'http://127.0.0.1:8794';
   const b = await chromium.launch();
   try {
     const p = await b.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
-    await p.goto(base+'/test/');
+    await p.goto(base+'/aussprache/');
     await p.evaluate(async () => {
       await DSpeak.ready;
       const button = document.createElement('button');
       button.type = 'button'; button.id = 'speech-fixture'; button.textContent = 'Play German at 0.8×';
       button.onclick = () => DSpeak.speak('Ich bin nach Berlin gefahren.', .8);
-      document.querySelector('main').prepend(button);
+      document.body.prepend(button);
     });
     await p.click('#speech-fixture');
     await p.waitForFunction(() => DSpeak.el.currentTime > 0);

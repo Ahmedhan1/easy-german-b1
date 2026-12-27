@@ -6,5 +6,6 @@ export const PAGES = [
   "/shop/",
   "/shop/checkout/",
   "/shop/orders/",
+  "/test/",
   "/verify/",
 ] as const;
