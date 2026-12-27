@@ -1,6 +1,16 @@
 // Loaded by full_check.sh before every suite when SITE=platform. The suites copy the cookies of a sign-in into a browser as
 // { name, value, url }. The new site also hands out «__Secure-» cookies; those need the Secure flag, which Playwright refuses
 // together with an http address. Real browsers accept them on 127.0.0.1, so they are passed on in the form Playwright takes.
+//
+// The suites run database commands that stop their whole process for seconds. The server closes a connection that was quiet
+// for 15 seconds; a stopped process does not notice and sends its next request into the closed one ("fetch failed
+// UND_ERR_SOCKET"). Every request of a suite therefore gets its own connection.
+const request = globalThis.fetch;
+globalThis.fetch = (url, options = {}) => {
+  const headers = new Headers(options.headers ?? (url instanceof Request ? url.headers : undefined));
+  headers.set('connection', 'close');
+  return request(url, { ...options, headers });
+};
 let pw; try { pw = require(require.resolve('playwright', { paths: [process.cwd(), ...(require('module').globalPaths || [])] })); } catch { return; }
 const fit = (c) => (c.url && c.name.startsWith('__Secure-') ? { ...c, url: undefined, domain: new URL(c.url).hostname, path: '/', secure: true } : c);
 const after = (o, name, change) => { const f = o[name].bind(o); o[name] = async (...a) => change(await f(...a)); };

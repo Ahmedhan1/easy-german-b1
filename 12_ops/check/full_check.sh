@@ -63,7 +63,7 @@ log "starting servers"
 if [ "${SITE:-pages}" = platform ]; then
   (cd "$ROOT/platform" && bun install --frozen-lockfile && bun run build) >>"$REPORT/logs/setup.log" 2>&1 || { log "platform build failed (see logs/setup.log)"; exit 1; }
   start site "$ROOT/platform" env PORT=8788 bun scripts/start-local.ts
-  export NODE_OPTIONS="${NODE_OPTIONS:-} --require $ROOT/12_ops/check/secure_cookies.cjs"   # for the suites, not for the server
+  export NODE_OPTIONS="${NODE_OPTIONS:-} --require $ROOT/12_ops/check/suite_setup.cjs"   # for the suites, not for the server
 else
   start site "$PLAT" $WR pages dev --port 8788 --ip 127.0.0.1 --inspector-port 9231
 fi
@@ -91,7 +91,7 @@ TESTS="notes.js|5|0|count book_two_devices.mjs|2|0|count official_result.js|5|0|
 qa_regress.js|15|0|count uifixes.js|10|0|count sessions.js|5|0|count hw_integrity.js|5|0|count booking_atomic.js|5|0|count examattempt.js|10|0|count onboarding.js|10|0|count examui.js|10|0|count mailtest.js|15|0|count e2e3.js|20|0|js e2e4.js|20|0|js trial.js|10|0|js coach.js|10|0|js
 critical.js|5|0|count d1_budget.js|5|0|count icons.mjs|5|0|count access.js|5|0|count desk.js|5|0|count students_page.js|5|0|count family.js|5|0|count times.js|5|0|count renew.js|5|0|count audit35.js|5|0|count save_retry.js|5|0|count outage.js|5|0|count placement_keep.js|5|0|count placement_runs.js|5|0|count admin_walk.js|5|0|count langsw.js|10|0|ok learn.js|10|0|count learn2.js|15|0|count course.js|5|0|count mastery.js|5|0|count reading.js|5|0|count reading_pipeline.js|5|0|count placement_score.js|5|0|count shop.js|10|0|count seo.js|5|0|count captest.js|15|0|js clickall.js@1/10|20|0|nf clickall.js@2/10|20|0|nf clickall.js@3/10|20|0|nf clickall.js@4/10|20|0|nf clickall.js@5/10|20|0|nf clickall.js@6/10|20|0|nf clickall.js@7/10|20|0|nf clickall.js@8/10|20|0|nf clickall.js@9/10|20|0|nf clickall.js@10/10|20|0|nf tour.js|20|0|nf audit2.js|60|0|ni
 arcade_api.js|10|0|count arcade_admin.js|5|0|count arcade_play.js|15|0|count sternpost.js|5|0|count drache.js|10|0|count chronicle.js|5|0|count krone.js|5|0|count lod_play.js|20|0|count lod_all.js|10|0|count lod_content.js|2|0|count life_api.js|10|0|count life_s01e02.js|10|0|count life_s01e03.js|10|0|count life_s01e04.js|10|0|count life_s01e05.js|10|0|count life_s02e01.js|10|0|count life_s02e02.js|10|0|count life_s02e03.js|10|0|count life_s02e04.js|10|0|count life_s02e05.js|10|0|count life_s03e01.js|10|0|count life_s03e02.js|10|0|count life_s03e03.js|10|0|count life_s03e04.js|10|0|count life_s03e05.js|10|0|count life_s04e01.js|10|0|count life_s04e02.js|10|0|count life_s04e03.js|10|0|count life_s04e04.js|10|0|count life_s04e05.js|10|0|count life_s05e01.js|10|0|count life_s05e02.js|10|0|count life_s05e03.js|10|0|count life_s05e04.js|10|0|count life_s05e05.js|10|0|count life_s06e01.js|10|0|count life_s06e02.js|10|0|count life_s06e03.js|10|0|count life_s06e04.js|10|0|count life_s06e05.js|10|0|count life_s07e01.js|10|0|count life_s07e02.js|10|0|count life_s07e03.js|10|0|count life_s07e04.js|10|0|count life_s07e05.js|10|0|count life_play.js|15|0|count l60_chapters.js|25|0|count l60_play.js|15|0|count mobile_app.js|8|0|count appnav.js|10|0|count plan_access.js|10|0|count hire.js|10|0|count interview.js|10|0|count interview_perm.js|5|0|count interview_live.js|30|0|count kurier_play.js|15|0|count ds_sweep.js|15|0|count admin_pq.js|10|0|count public_pq.js|5|0|count lang_crawl.js|20|0|count
-apisweep.js|10|1|count pagesweep.js|20|0|count synctest.js|5|1|count booksso.js|15|1|count bookvideos.js|15|1|count  bookshadow.js|10|1|count continue.js|15|1|count words.js|15|1|count kursbuch.js|10|1|count booksui.js|15|1|count bookwriting.js|20|1|count"
+apisweep.js|10|1|count pagesweep.js@1/5|20|0|count pagesweep.js@2/5|20|0|count pagesweep.js@3/5|20|0|count pagesweep.js@4/5|20|0|count pagesweep.js@5/5|20|0|count synctest.js|5|1|count booksso.js|15|1|count bookvideos.js|15|1|count  bookshadow.js|10|1|count continue.js|15|1|count words.js|15|1|count kursbuch.js|10|1|count booksui.js|15|1|count bookwriting.js|20|1|count"
 judge() { local rule="$1" f="$2"
   case "$rule" in
     count) grep -Eq '^[0-9]+ passed, 0 failed' "$f" ;;
@@ -107,7 +107,7 @@ judge() { local rule="$1" f="$2"
 (cd "$PLAT" && $WR d1 execute dabei --local --command "DELETE FROM mail_log WHERE created >= strftime('%Y-%m-%d','now'); UPDATE settings SET value = json_set(value, '\$.enabled', json('true')) WHERE key = 'ai'" >/dev/null 2>&1)
 # --shard i/N: the tests are shared out by their measured time (12_ops/check/durations.tsv, longest first onto the
 # shard with the least work so far), so parallel CI jobs end at about the same time; all shards together = all tests.
-# A test written name.js@i/N runs with PART=i/N (that test does only its i-th share; clickall is split this way).
+# A test written name.js@i/N runs with PART=i/N (that test does only its i-th share; clickall and pagesweep are split this way).
 SHARD_SEL=""
 if [ -n "$SHARD" ]; then
   SHARD_SEL="$(python3 - "$SHARD" "$ROOT/12_ops/check/durations.tsv" $TESTS <<'PY'

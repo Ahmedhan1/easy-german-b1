@@ -32,14 +32,15 @@ Object.defineProperty(globalThis, "navigator", { value: { userAgent: "", languag
 // the browser wraps routes in <Suspense>, a server does not; the markup has to be the browser's
 const { routeTree } = await import("../src/web/routeTree.gen");
 
-const bundle = await Bun.build({
-  entrypoints: [join(import.meta.dir, "../src/web/inline.ts")],
-  format: "iife",
-  minify: true,
-  target: "browser",
-});
-const inline = (await bundle.outputs[0]?.text())?.trim();
-if (!inline || inline.includes("</")) throw new Error("the inline script cannot stand in the HTML");
+async function inlineScript(name: string): Promise<string> {
+  const entry = join(import.meta.dir, "../src/web", name);
+  const bundle = await Bun.build({ entrypoints: [entry], format: "iife", minify: true, target: "browser" });
+  const code = (await bundle.outputs[0]?.text())?.trim();
+  if (!code || code.includes("</")) throw new Error(`${name} cannot stand in the HTML`);
+  return `<script>${code}</script>`;
+}
+const before = await inlineScript("hold-forms.ts");
+const behind = await inlineScript("inline.ts");
 
 // the code of a page is a file of its own, asked for together with the common script instead of after it
 interface Chunk {
@@ -77,7 +78,7 @@ for (const page of PAGES) {
     .map((name) => `<link rel="modulepreload" crossorigin href="/${name}">`)
     .join("");
   const result = html
-    .replace('<div id="root"></div>', () => `<div id="root">${markup}</div><script>${inline}</script>`)
+    .replace('<div id="root"></div>', () => `${before}<div id="root">${markup}</div>${behind}`)
     .replace('<script type="module"', () => `${preloads}<script type="module"`)
     .replaceAll('<script type="module"', () => `<script type="module" onerror='${RETRY}'`);
   if (!result.includes(markup) || !result.includes("onerror=")) throw new Error(`${page}: unexpected HTML`);
