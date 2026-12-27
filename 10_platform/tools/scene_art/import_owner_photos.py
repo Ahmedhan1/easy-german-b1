@@ -4,7 +4,7 @@
   r-<id>                             -> public/learn/img/read/<id>.webp         768x512, <= 60 KB
   rd-practice-<place>, rd-<cat>      -> public/learn/img/rd/<...>.webp          768x512, <= 60 KB
   web-home-hero                      -> public/assets/photo/home.webp (1008x732, home hero) + city.webp (1200x800, backgrounds)
-  web-shop / web-signin              -> public/assets/photo/shop.webp (1200x800) / signin.webp (720x1080)
+  web-shop                           -> public/assets/photo/shop.webp (1200x800); the sign-in page uses student.webp (from b1-w3; the first picture had a third hand)
 Every picture is cropped to the target ratio around its centre and saved at the highest quality that fits the budget.
 Run from 10_platform: python3 -I tools/scene_art/import_owner_photos.py <list-1 folder> <list-2 folder>"""
 import csv, glob, io, os, sys
@@ -47,7 +47,6 @@ for r in rows(p2):
     elif n.startswith("rd-"): out = [("learn/img/rd/" + n[3:], 768, 512, 60)]
     elif n == "web-home-hero": out = [("assets/photo/home", 1008, 732, 110), ("assets/photo/city", 1200, 800, 110)]
     elif n == "web-shop": out = [("assets/photo/shop", 1200, 800, 110)]
-    elif n == "web-signin": out = [("assets/photo/signin", 720, 1080, 110)]
     else: raise SystemExit(f"{n}: no target")
     for o, w, h, kb in out: done.append((o, *save(s, os.path.join(PUB, o + ".webp"), w, h, kb)))
 tot = sum(k for _, k, _ in done)
