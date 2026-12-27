@@ -140,6 +140,8 @@ test("the page written into the HTML is the one the script expects, also on a la
 }) => {
   await page.clock.setFixedTime(new Date(Date.UTC(new Date().getUTCFullYear() + 1, 0, 2)));
   const errors: string[] = [];
+  // Cloudflare's anti-bot check refuses a clock that is a year ahead; that is not what is tested here
+  await page.route("https://challenges.cloudflare.com/**", (route) => route.abort());
   page.on("pageerror", (error) => errors.push(`${page.url()}: ${error.message}`));
   const variants = [
     "",

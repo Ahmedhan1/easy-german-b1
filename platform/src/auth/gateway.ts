@@ -1,3 +1,4 @@
+import { getCookieCache } from "better-auth/cookies";
 import { lt } from "drizzle-orm";
 import { authSession } from "../db/auth-schema";
 import type { Database } from "../db/client";
@@ -41,13 +42,17 @@ const started = new WeakMap<D1Database, Map<Realm, Auth>>();
 
 /** Translates between Better Auth sessions (what the browser holds) and the cookies the existing Worker understands. */
 export class AuthGateway {
-  readonly db: Database;
+  private database: Database | undefined;
 
   constructor(
     private readonly env: AuthEnv,
     private readonly origin: string,
-  ) {
-    this.db = createDatabase(env.DB);
+  ) {}
+
+  /** Made on first use: most requests need no database here. */
+  get db(): Database {
+    this.database ??= createDatabase(this.env.DB);
+    return this.database;
   }
 
   private async auth(realm: Realm): Promise<Auth> {
@@ -74,6 +79,19 @@ export class AuthGateway {
   }
 
   /**
+   * The session as the browser got it, signed, at most five minutes ago. Checking the signature takes a fraction of the
+   * CPU time of starting Better Auth, which a new Worker instance would otherwise do for its first request.
+   */
+  private async remembered(realm: Realm, request: Request, signedToken: string) {
+    const options = { cookiePrefix: `dabei-${realm}`, isSecure: true, secret: this.env.SECRET };
+    // a damaged cookie throws
+    const cache = await getCookieCache(request, options).catch(() => null);
+    // a token has no character that a cookie would encode
+    if (!cache || cache.session.token !== signedToken.split(".")[0]) return;
+    return cache.session as typeof cache.session & { realm?: string };
+  }
+
+  /**
    * Puts the sessions of a request into the form the Worker reads. `setCookies` belongs on the response: a renewed
    * session cache, or a new session for a browser that still holds only the old cookie.
    */
@@ -84,9 +102,13 @@ export class AuthGateway {
     for (const realm of realms) {
       const { cookie } = REALMS[realm];
       if (cookies.has(sessionCookie(realm))) {
-        const result = await (await this.auth(realm)).api.getSession({ headers: request.headers, returnHeaders: true });
-        setCookies.push(...result.headers.getSetCookie());
-        const session = result.response?.session;
+        let session = await this.remembered(realm, request, cookies.get(sessionCookie(realm)) ?? "");
+        if (!session) {
+          const auth = await this.auth(realm);
+          const result = await auth.api.getSession({ headers: request.headers, returnHeaders: true });
+          setCookies.push(...result.headers.getSetCookie());
+          session = result.response?.session;
+        }
         if (session?.realm === realm) {
           const legacy = { realm, identity: session.userId, issuedAt: new Date(session.createdAt) };
           cookies.set(cookie, await signLegacyValue(this.env.SECRET, legacy));

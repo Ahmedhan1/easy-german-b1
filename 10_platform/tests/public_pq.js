@@ -18,11 +18,11 @@ let pass = 0, fail = 0; const ok = (n, c, x = '') => { c ? pass++ : fail++; cons
         await p.goto(L + u + '?lang=' + lg, { waitUntil: 'load' });
         await p.waitForFunction(() => { const f = document.querySelector('#flash'); return f && !f.classList.contains('pending'); }, null, { timeout: 15000 });
         const m = await p.evaluate(() => {
-          const f = document.querySelector('#flash'), h = document.querySelector('header.top');
+          const f = document.querySelector('#flash'), h = document.querySelector('header');
           const lines = (e) => { const rg = document.createRange(); rg.selectNodeContents(e); return [...new Set([...rg.getClientRects()].filter((r) => r.width).map((r) => Math.round(r.top)))]; };
           const r = { on: !!f && !f.classList.contains('hide') && f.getBoundingClientRect().height > 0 };
           if (r.on) {
-            const fr = f.getBoundingClientRect(), hr = h.getBoundingClientRect(), ic = f.querySelector('svg.ic'), tx = f.querySelector('span:not(.cd)');
+            const fr = f.getBoundingClientRect(), hr = h.getBoundingClientRect(), ic = f.querySelector('svg'), tx = f.querySelector('span:not(.cd)');
             const ir = ic.getBoundingClientRect(), tl = lines(tx), tr = tx.getBoundingClientRect();
             r.above = fr.bottom <= hr.top + 0.5 && fr.top >= -0.5; r.barH = Math.round(fr.height); r.textLines = tl.length;
             r.iconOnTextLine = ir.bottom > tr.top && ir.top < tr.top + 30;   // the icon overlaps the first text line vertically

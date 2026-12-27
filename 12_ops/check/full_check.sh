@@ -63,6 +63,7 @@ log "starting servers"
 if [ "${SITE:-pages}" = platform ]; then
   (cd "$ROOT/platform" && bun install --frozen-lockfile && bun run build) >>"$REPORT/logs/setup.log" 2>&1 || { log "platform build failed (see logs/setup.log)"; exit 1; }
   start site "$ROOT/platform" env PORT=8788 bun scripts/start-local.ts
+  export NODE_OPTIONS="${NODE_OPTIONS:-} --require $ROOT/12_ops/check/secure_cookies.cjs"   # for the suites, not for the server
 else
   start site "$PLAT" $WR pages dev --port 8788 --ip 127.0.0.1 --inspector-port 9231
 fi

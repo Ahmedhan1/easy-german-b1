@@ -41,7 +41,7 @@ jobs:
         with: { path: ~/.bun/install/cache, key: "bun-${{ runner.os }}-${{ hashFiles('platform/bun.lock') }}" }
       - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830  # v4
         with: { path: ~/.cache/ms-playwright, key: "pw-1.63.0-${{ runner.os }}" }
-      - run: pip install -q requests && npm i --no-save playwright@1.63.0 axe-core@4.14.1 && npx playwright install --with-deps chromium
+      - run: pip install -q requests python-docx jinja2 qrcode pillow pypdf && npm i --no-save playwright@1.63.0 axe-core@4.14.1 && npx playwright install --with-deps chromium
       - name: Suites (share ${{ matrix.shard }} of 8)
         env: { SITE: "${{ matrix.site }}", AXE: "${{ github.workspace }}/node_modules/axe-core/axe.min.js" }
         run: bash 12_ops/check/full_check.sh --no-books --shard ${{ matrix.shard }}/8

@@ -175,6 +175,35 @@ describe("sessions", () => {
     expect((await browser.open("/internal/auth/get-session")).status).toBe(404);
   });
 
+  it("trusts the remembered session only when it is unchanged and belongs to the same sign-in", async () => {
+    const DATA = "__Secure-dabei-student.session_data";
+    const sara = await signIn();
+    const child = new Browser();
+    await child.post("/api/auth/login", { login: "kind.01", password: "new-by-parent" });
+    for (const browser of [sara, child]) browser.cookies.delete("dds");
+    const own = sara.cookies.get(DATA) ?? "";
+    expect((await child.me())?.id).toBe(3);
+    expect([own, child.cookies.get(DATA)]).toEqual([expect.stringMatching(/.{50}/), expect.stringMatching(/.{50}/)]);
+
+    sara.cookies.set(DATA, child.cookies.get(DATA) ?? "");
+    expect((await sara.me())?.id).toBe(1);
+    sara.cookies.set(DATA, `${own.slice(0, 20)}${own[20] === "A" ? "B" : "A"}${own.slice(21)}`);
+    expect((await sara.me())?.id).toBe(1);
+
+    sara.cookies.set(DATA, own);
+    await sql("DELETE FROM auth_session WHERE user_id = '1'").run();
+    expect((await sara.me())?.id).toBe(1);
+    sara.cookies.delete(DATA);
+    expect(await sara.me()).toBeUndefined();
+  });
+
+  it("answers damaged cookies like missing ones", async () => {
+    const browser = new Browser();
+    for (const name of ["session_token", "session_data"])
+      browser.cookies.set(`__Secure-dabei-student.${name}`, "%zz.%");
+    expect((await browser.open("/api/me")).status).toBe(401);
+  });
+
   it("ends with sign-out, also on the server", async () => {
     const browser = await signIn();
     const copy = new Browser();

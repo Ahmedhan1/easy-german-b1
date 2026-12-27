@@ -47,9 +47,9 @@ export function OfferBar() {
   // a first visit keeps the usual height free, so the page does not jump when the offer arrives
   if (offer === undefined && !config) return <div className={`${frame} min-h-[41px]`} />;
   const until = offer?.ends_at ? Date.parse(offer.ends_at) : null;
-  if (!offer?.active || (until && until < Date.now())) return null;
+  if (!offer?.active || (until && until < Date.now())) return <div id="flash" hidden />;
   return (
-    <div className={frame}>
+    <div id="flash" className={frame}>
       <Flame aria-hidden className="size-[22px] flex-none" />
       <span className="min-w-0 max-w-[60ch] flex-[1_1_0] max-[560px]:flex-[1_1_220px]">
         {localize(offer.label)} – {localize(offer.note)}

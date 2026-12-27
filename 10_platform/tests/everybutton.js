@@ -75,7 +75,7 @@ const SNAP = () => [location.href, /^(INPUT|TEXTAREA|SELECT)$/.test((document.ac
   const ck = await account(), b = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required', '--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream'] });
   const c = await b.newContext({ viewport: { width: W, height: W < 900 ? 844 : 800 }, isMobile: W < 900, hasTouch: W < 900, permissions: ['microphone'] });
   await c.addInitScript((l) => { try { localStorage.setItem('dd_lang', l); localStorage.removeItem('dd_last'); } catch {} }, LANG); await c.addInitScript(HOOK);
-  await c.addCookies(require('./fixture').browserCookies(ck, L));
+  await c.addCookies(ck.map((x) => { const i = x.indexOf('='); return { name: x.slice(0, i), value: x.slice(i + 1), url: L }; }));
   await c.route(/youtube|google|gstatic/, (r) => r.abort());
   const p = await c.newPage(); let errs = [], reqs = 0, dl = 0, dlg = 0;
   p.on('pageerror', (e) => errs.push(e.message)); p.on('request', (r) => { if (/\/(api|content)\//.test(r.url()) || r.method() !== 'GET') reqs++; }); p.on('download', () => dl++); p.on('dialog', (d) => { dlg++; d.dismiss().catch(() => {}); }); p.on('popup', (x) => x.close().catch(() => {}));
