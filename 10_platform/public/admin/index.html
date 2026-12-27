@@ -842,7 +842,7 @@ const emailHtml = (e) => esc(e || "").replace(/([@.])/g, "<wbr>$1").replace(/-/g
     },
     async account() {
       V.innerHTML = `<h2>الحساب</h2><div class="card" style="max-width:480px"><b>تغيير الباسورد</b><label class="f">الباسورد الجديد (10 حروف على الأقل)</label><input class="f" type="password" id="np" autocomplete="new-password"><button class="btn navy" id="cp" style="margin-top:10px">غيّر</button> <span class="msg" id="cm"></span><hr style="margin:18px 0;border:0;border-top:1px solid var(--line)"><button class="btn soft" id="lo">تسجيل خروج</button></div>`;
-      $("#cp").onclick = async () => { const r = await api("password", { method: "POST", body: { password: $("#np").value } }); $("#cm").className = "msg " + (r.ok ? "ok" : "err"); $("#cm").textContent = r.ok ? "اتغير ✓" : r.error; };
+      $("#cp").onclick = async () => { const r = await api("password", { method: "POST", body: { password: $("#np").value } }); $("#cm").className = "msg " + (r.ok ? "ok" : "err"); $("#cm").textContent = r.ok ? "اتغير ✓ وأي جهاز تاني كان مفتوح عليه الأدمن اتسجّل خروجه." : r.error; };
       $("#lo").onclick = async () => { await api("logout", { method: "POST" }); location.reload(); };
     },
   };

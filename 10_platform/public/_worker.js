@@ -1133,11 +1133,14 @@ async function adminSession(env, req) {
   const [exp, role = "admin", uid = "0"] = p.split(".");
   if (+exp < Date.now()) return null;
   let perms = Object.keys(PERMS);
+  if (role === "admin") { const h = await adminHash(env); if (h && h.at && +exp - 7 * 864e5 < h.at) return null; }   // signed in before the last change of the admin password
   if (role === "trainer") { const t = await env.DB.prepare("SELECT id, pw_changed FROM users WHERE id = ?1 AND role = 'trainer' AND status = 'active'").bind(+uid).first(); if (!t) return null;
     if (t.pw_changed && +exp - 7 * 864e5 < Date.parse(t.pw_changed)) return null;   // signed in before the last password change
     const all = await trainerPerms(env); perms = (all[uid] || DEFAULT_PERMS).filter((k) => k in PERMS); }
   return { role, uid: +uid, perms, can: (k) => role === "admin" || perms.includes(k) };
 }
+/** @param {Env} env @param {number} at */
+async function adminCookie(env, at) { const exp = String(at + 7 * 864e5); return `dda=${exp}.${await hmac(env.SECRET, "admin:" + exp)}; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=${7 * 86400}`; }
 async function adminHash(env) { const r = await env.DB.prepare("SELECT value FROM settings WHERE key = 'admin_hash'").first(); return r ? JSON.parse(r.value) : null; }
 
 // ---------- handlers ----------
@@ -1372,8 +1375,7 @@ async function api(req, env, ctx, p) {
     const h = await adminHash(env);
     const ok = h ? safeEq(await pbkdf2(pw, h.salt), h.hash) : !!env.ADMIN_PASSWORD && safeEq(await hmac(env.SECRET, pw), await hmac(env.SECRET, env.ADMIN_PASSWORD));
     if (!ok) { await failed(); return json({ ok: false, error: "كلمة المرور خطأ." }, 403); }
-    const exp = String(Date.now() + 7 * 864e5);
-    return json({ ok: true }, 200, { "Set-Cookie": `dda=${exp}.${await hmac(env.SECRET, "admin:" + exp)}; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=${7 * 86400}` });
+    return json({ ok: true }, 200, { "Set-Cookie": await adminCookie(env, Date.now()) });
   }
   if (p.startsWith("/api/admin/")) {
     if (Mth === "GET") env = oneRead(env);
@@ -1392,9 +1394,9 @@ async function api(req, env, ctx, p) {
     if (p === "/api/admin/password" && Mth === "POST") {
       const b = await body(req, 2000), pw = String(b.password || "");
       if (pw.length < 10) return json({ ok: false, error: "يجب أن تكون كلمة المرور 10 حروف على الأقل." }, 400);
-      const salt = crypto.randomUUID();
-      await DB.prepare("INSERT INTO settings (key, value) VALUES ('admin_hash', ?1) ON CONFLICT(key) DO UPDATE SET value = excluded.value").bind(JSON.stringify({ salt, hash: await pbkdf2(pw, salt) })).run();
-      return json({ ok: true });
+      const salt = crypto.randomUUID(), at = Date.now();   // every other admin sign-in ends; this browser gets a new one
+      await DB.prepare("INSERT INTO settings (key, value) VALUES ('admin_hash', ?1) ON CONFLICT(key) DO UPDATE SET value = excluded.value").bind(JSON.stringify({ salt, hash: await pbkdf2(pw, salt), at })).run();
+      return json({ ok: true }, 200, { "Set-Cookie": await adminCookie(env, at) });
     }
     // how well the school runs right now: everything that waits too long or went wrong, counted in the database (admin overview, «جودة التشغيل»)
     if (p === "/api/admin/quality" && Mth === "GET") {

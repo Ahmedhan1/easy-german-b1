@@ -95,3 +95,4 @@ The self-hosted server (`12_ops/selfhost`) passes the same tests. Start it with 
 | `node tests/squeezed.js [app\|admin\|pub] [ar\|en\|de]` | every screen on a phone 360 px wide with all folds open: no label or line squeezed into a narrow column; the package name never names a level that is closed | `47 / 33 / 60 passed, 0 failed` |
 
 `gis is not defined`: Google refuses its sign-in button (403) on 127.0.0.1 and its own frame then throws. It is not our code; the tests ignore exactly this message.
+| `api_rest.js` | The server addresses that no other test names: files of the team, sign-out, video link check, AI reading of a placement test, book work, own words, interview laboratory, «I have transferred» |

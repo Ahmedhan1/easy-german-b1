@@ -298,5 +298,35 @@
   "fix": "The settings are inherited instead of copied; a failure is written to the server log.",
   "test": "tests/magazine.js (T-161) on a freshly started server; tests/typecheck.mjs refuses any copy of env",
   "ev": "Directly reproduced"
+ },
+ {
+  "id": "D12-110",
+  "sev": "P2",
+  "title": "After a new admin password, older admin sign-ins stayed open",
+  "cat": "Security",
+  "comp": "Admin sign-in",
+  "levels": "–",
+  "pk": "–",
+  "roles": "admin",
+  "was": "When the admin changed the password, a browser that had signed in before kept full admin access for up to seven days. For trainers and students older sign-ins were already closed. No misuse is known.",
+  "cause": "The signed cookie of the admin was checked only for its signature and its end date, not against the last password change.",
+  "fix": "The time of the change is stored; every admin sign-in from before it ends at once, the browser that changed the password stays signed in, and the page says so.",
+  "test": "tests/api_rest.js (T-241)",
+  "ev": "Directly reproduced"
+ },
+ {
+  "id": "D12-111",
+  "sev": "P4",
+  "title": "Nine server addresses had no test that names them",
+  "cat": "Test coverage",
+  "comp": "Server",
+  "levels": "–",
+  "pk": "–",
+  "roles": "developer",
+  "was": "Files of the team, sign-out, video link check, AI reading of a placement test, book work, own words, interview laboratory and the notice of a transfer were reached only by the general sweep or by clicking. Checking them found D12-110.",
+  "cause": "The list of addresses is new (audit of 27 December).",
+  "fix": "New test api_rest.js; the inventory now lists 167 of 167 addresses with a test.",
+  "test": "tests/api_rest.js (T-241), qa/inventory/build.mjs",
+  "ev": "Directly reproduced"
  }
 ]
