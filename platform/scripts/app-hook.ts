@@ -24,8 +24,8 @@ const HOOK = `
       get standing() { return { points: +ME.points || 0, streak: +ME.streak || 0, rank: +ME.rank || 0 }; },
       get examHomework() { return { open: +(ME.exam || {}).open || 0, total: +(ME.exam || {}).total || 0 }; },
       hasBooks: !!ME.user.lic_key, hasMagazine: !!DR, sendsMail: !!C.mail, opens: (k) => !secOff(k), sectionName: (k) => String(lab(k) || k).replace(/<[^>]*>/g, ""),
-      drawBooks: () => { bookHero(); }, drawToday: async (place) => { const card = await DL.todayCard().catch(() => ""); if (place.isConnected) place.innerHTML = card || \`<button type="button" class="btn navy" data-go="learn">\${DL.labels.learn}</button>\`; },
-      notices: NFX, drawDayPlan: (place) => { if (!DAY) DP.today(place); },
+      drawToday: async (place) => { const card = await DL.todayCard().catch(() => ""); if (place.isConnected) place.innerHTML = card || \`<button type="button" class="btn navy" data-go="learn">\${DL.labels.learn}</button>\`; },
+      notices: NFX, plan: DP.keeper, bookInApp: async () => { await DL.kit.ready; return DDMyBooks.extra(); }, say: (german) => DL.kit.speak(german, 0.9),
       hasSection: (k) => k === "plan" ? DP.on : tabs.some((t) => t[0] === k && !t[2]) || (k === "book" && canLearn && !KID),
       messagesSeen: () => { NFX.msgsSeen(); ME.unread = 0; for (const id of ["#unread", "#unreadB"]) if ($(id)) $(id).textContent = ""; },
       refresh: async () => { ME = await api("/api/me"); }, speak: (lines, rate, onEnd) => DSpeak.speak(lines, rate, { onEnd }),
@@ -48,7 +48,7 @@ const HOOK = `
       return app.show(k, host, isLocked, a);
     };
     if (!CHILD) {
-      for (const k of ["shop", "stats", "placement", "msgs", "files", "certs", "rank", "alerts", "fix", "hw", "exam", "sess", "germany", "watch", "acct"]) if (views[k]) views[k] = moved(k, views[k]);
+      for (const k of ["shop", "stats", "plan", "mybooks", "placement", "msgs", "files", "certs", "rank", "alerts", "fix", "hw", "exam", "sess", "germany", "watch", "acct"]) if (views[k]) views[k] = moved(k, views[k]);
       overview = views.stats;
       for (const k of locked) views[k] = moved(k, views[k], true);
     }
@@ -76,6 +76,35 @@ const DAY_HOOK = `  const openLeftOver = (t) => { const u = at(t); if (u) locati
   const keeper = { load: () => X.on(load()), tick, open: goto, openLeftOver, cameBack: () => { const b = back; back = false; return b; } };
   return { keeper, home, bar, nextBtn,`;
 
+/** What is ticked in the plan stays in daily.js, because it depends on what the lessons know. */
+const PLAN = "  return { view, today, label: T.plan, on:";
+const PLAN_HOOK = `  const state = (v, D, n) => ({ volume: v, n, days: D.d, finished: D.d.map((x) => dayDone(v, x)), pos: posOf(v, D), steps: D.d[n - 1].tasks.map((_, i) => ({ ok: tickOf(v, D.d[n - 1], i), byHand: hand(v, D.d[n - 1], i) })) });
+  const keeper = {
+    volumes: vols, started: X.start || null,
+    load: async (v, n) => {
+      if (!vols.includes(v)) { const now = await current(); return state(now.v, now.D, now.n); }
+      const D = await load(v);
+      if (!(await srv(v, n))) await learnt(D);
+      return state(v, D, Math.max(1, Math.min(D.d.length, n || posOf(v, D) || 1)));
+    },
+    tick: async (v, n, i, on) => {
+      const D = await load(v), d = D.d[n - 1];
+      // a day that was closed as a whole before the steps were kept one by one
+      if (!on && !course(v) && st()[v + "/" + n]) { d.tasks.forEach((_, j) => { if (j !== i && hand(v, d, j)) st()[key(v, d, j)] = 1; }); st()[v + "/" + n] = 0; }
+      st()[key(v, d, i)] = on ? 1 : 0; kit.save();
+      if (!on || !d.tasks.every((t, j) => t.o || tickOf(v, d, j))) return state(v, D, n);
+      kit.tick(); if (SV) await kit.flush();
+      return keeper.load(v, n);
+    },
+    reopen: async (v, n) => {
+      const D = await load(v), d = D.d[n - 1];
+      d.tasks.forEach((_, j) => { if (hand(v, d, j)) st()[key(v, d, j)] = 0; }); if (!course(v)) st()[v + "/" + n] = 0;
+      kit.save(); if (SV) await kit.flush();
+      return keeper.load(v, n);
+    },
+  };
+  return { keeper, view, today, label: T.plan, on:`;
+
 /** The bell above every page stays in notes.js; the new page of notifications reads and changes the same list. */
 const BELL = "  return { msgsSeen, alerts, fix,";
 const BELL_HOOK = "  return { list: () => N, refresh, seen, msgsSeen, alerts, fix,";
@@ -95,6 +124,8 @@ export const withAppHook = (code: string): string =>
   ].reduce((done, [place = "", by = ""]) => replaceOnce(done, place, by), code);
 
 export const withBellHook = (code: string): string => replaceOnce(code, BELL, BELL_HOOK);
+
+export const withPlanHook = (code: string): string => replaceOnce(code, PLAN, PLAN_HOOK);
 
 export const withDayHook = (code: string): string => replaceOnce(code, DAY, DAY_HOOK);
 

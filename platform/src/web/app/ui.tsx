@@ -41,8 +41,12 @@ const VARIANTS = {
 };
 export type AppButtonVariant = keyof typeof VARIANTS;
 
+/** A lesson the plan has not opened yet: today.js gives its button this class and the day it opens. */
+const LOCKED =
+  "[&.plock]:border-transparent [&.plock]:bg-transparent [&.plock]:px-0 [&.plock]:font-medium [&.plock]:text-muted";
+
 export const appButton = (variant: AppButtonVariant) =>
-  `inline-flex cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-[10px] px-3.5 py-[9px] text-[14px] leading-[1.2] font-semibold no-underline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#2f6feb] disabled:pointer-events-none disabled:opacity-50 max-[900px]:min-h-11 max-[400px]:whitespace-normal ${VARIANTS[variant]}`;
+  `inline-flex cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-[10px] px-3.5 py-[9px] text-[14px] leading-[1.2] font-semibold no-underline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#2f6feb] disabled:pointer-events-none disabled:opacity-50 max-[900px]:min-h-11 max-[400px]:whitespace-normal ${VARIANTS[variant]} ${LOCKED}`;
 
 export const AppButton = ({
   variant,

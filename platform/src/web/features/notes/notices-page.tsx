@@ -19,12 +19,12 @@ import {
   Video,
 } from "lucide-react";
 import { type ReactNode, useState } from "react";
-import { AppDrawn } from "../../app/app-drawn";
 import type { AppHost } from "../../app/host";
 import { AppButton, AppCard, CardTitle, ViewTitle } from "../../app/ui";
 import { post } from "../../lib/api";
 import { weekdayAndTime } from "../../lib/dates";
 import { useLanguage, useTexts } from "../../lib/language";
+import { PlanCard } from "../plan/plan-card";
 import { German, Pill } from "../student/parts";
 import { type CorrectedWork, type Notice, type WorkKind, workAddress } from "./notes";
 import { NOTES_TEXTS } from "./texts";
@@ -222,7 +222,7 @@ export function NoticesPage({ host, loaded }: { host: AppHost; loaded: LoadedNot
       >
         {texts.title}
       </ViewTitle>
-      <AppDrawn draw={host.drawDayPlan} />
+      <PlanCard host={host} />
       {works.length > 0 && <Corrections works={works} host={host} />}
       {notices.length > 0 ? (
         <Items id="alL">

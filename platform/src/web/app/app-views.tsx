@@ -1,6 +1,8 @@
 import { type ReactNode, StrictMode } from "react";
 import { flushSync } from "react-dom";
 import { createRoot, type Root } from "react-dom/client";
+import { BooksPage } from "../features/books/books-page";
+import { loadBooks } from "../features/books/load-books";
 import { DayPage, loadDay } from "../features/day/day-page";
 import { ExamPage, loadExam } from "../features/exam/exam-page";
 import { HomeworkPage, loadHomework } from "../features/homework/homework-page";
@@ -8,6 +10,7 @@ import { LivePage, loadLessons } from "../features/live/live-page";
 import { CorrectionPage, loadWork } from "../features/notes/correction-page";
 import { loadNotices, NoticesPage } from "../features/notes/notices-page";
 import { OverviewPage } from "../features/overview/overview-page";
+import { loadPlan, PlanPage } from "../features/plan/plan-page";
 import { AccountPage } from "../features/student/account";
 import { CertificatesPage } from "../features/student/certificates";
 import { FilesPage, loadFiles } from "../features/student/files";
@@ -61,6 +64,8 @@ const VIEWS: Record<string, (host: AppHost, place: (string | undefined)[]) => Re
     return day === null ? <OverviewPage host={host} /> : <DayPage host={host} start={day} />;
   },
   stats: (host) => <OverviewPage host={host} />,
+  plan: async (host, [volume, day]) => <PlanPage host={host} start={await loadPlan(host, volume, day)} />,
+  mybooks: async (host) => <BooksPage loaded={await loadBooks(host)} />,
   shop: (host) => <SubscribePage host={host} />,
   placement: async (host) => <PlacementResult host={host} placement={await loadPlacement(host)} />,
   msgs: async (host) => {

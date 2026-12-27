@@ -5,7 +5,9 @@ import type { AppHost } from "../../app/host";
 import { AppButton, AppCard, CardTitle, ViewTitle } from "../../app/ui";
 import { weekdayAndTime } from "../../lib/dates";
 import { useLanguage, useTexts } from "../../lib/language";
+import { MyCurrentBook } from "../books/current-book";
 import { LessonSoon } from "../live/next-lesson";
+import { PlanCard } from "../plan/plan-card";
 import { German } from "../student/parts";
 import { PackageCards } from "../subscribe/package-cards";
 import { PdfBooks } from "../subscribe/pdf-books";
@@ -39,7 +41,7 @@ function Visitor({ host }: { host: AppHost }) {
       <TrialCard host={host} />
       {host.canLearn && (
         <>
-          {!!access.trial && <AppDrawn id="bookHero" height="min-h-[300px]" draw={host.drawBooks} />}
+          {!!access.trial && <MyCurrentBook host={host} />}
           <AppDrawn id="todaySlot" height="min-h-[180px]" draw={host.drawToday} />
         </>
       )}
@@ -158,8 +160,8 @@ function Student({ host }: { host: AppHost }) {
       {isStart && (
         <>
           <LessonSoon host={host} />
-          <AppDrawn id="bookHero" height="min-h-[300px]" draw={host.drawBooks} />
-          <AppDrawn id="dpHome" draw={host.drawDayPlan} />
+          <MyCurrentBook host={host} />
+          <PlanCard host={host} />
         </>
       )}
       <ActivePlan host={host} />

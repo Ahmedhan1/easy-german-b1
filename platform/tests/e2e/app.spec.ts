@@ -71,6 +71,8 @@ const WITH_SUBSCRIPTION = {
   alerts: "#alL",
   home: "#tdSteps, #tdEnd",
   stats: "#planC [data-go=exam]",
+  plan: ".dpT",
+  mybooks: "#bkWeek, .mb",
   files: 'a[href="/shop/orders/"]',
   certs: "#offF",
   rank: "ol",

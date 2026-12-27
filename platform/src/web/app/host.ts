@@ -1,9 +1,11 @@
 import type { Language, Localized } from "../../shared/languages";
 import type { Catalog } from "../../shop/types";
+import type { BookState } from "../features/books/books";
 import type { DayKeeper } from "../features/day/day";
 import type { NextBooking } from "../features/live/lessons";
 import type { Notice } from "../features/notes/notes";
 import type { Access, Enrollment } from "../features/overview/overview";
+import type { PlanKeeper } from "../features/plan/volume";
 import type { Certificate } from "../features/student/certificates";
 
 /** A course package as the settings (/api/config) list it. */
@@ -82,8 +84,7 @@ export interface AppHost {
   /** The subscription includes this section. */
   opens: (section: string) => boolean;
   sectionName: (section: string) => string;
-  /** Cards of the books and of the lessons, which the existing app draws. */
-  drawBooks: (place: HTMLElement) => void;
+  /** The card of the next lesson, which the existing app draws. */
   drawToday: (place: HTMLElement) => void;
   /** The level reached in the course or in the placement test. */
   level: string;
@@ -113,8 +114,11 @@ export interface AppHost {
   notices: { list: () => Notice[]; refresh: () => Promise<boolean>; seen: (notice: Notice) => void };
   /** Opens the messages with a question about one place. */
   ask: (question: PlaceQuestion) => void;
-  /** The card of the daily plan, for accounts without the plan of the day. */
-  drawDayPlan: (place: HTMLElement) => void;
+  plan: PlanKeeper;
+  /** The progress in the C1 book, which is part of the app; empty before it is begun. */
+  bookInApp: () => Promise<BookState[]>;
+  /** Says a German word or sentence. */
+  say: (german: string) => void;
   /** The student can open this section of the app. */
   hasSection: (section: string) => boolean;
   certificates: Certificate[];
