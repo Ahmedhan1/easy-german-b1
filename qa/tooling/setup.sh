@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Tools of the test system, inside the project folder only (git-ignored), with fixed versions and checksums.   bash qa/tooling/setup.sh
 set -euo pipefail; cd "$(dirname "$0")"; npm ci --silent --ignore-scripts
-[ -x venv/bin/python ] || python3 -m venv venv; venv/bin/pip install -q --no-deps "german-nouns==1.2.5" "zstandard==0.25.0"
+[ -x venv/bin/python ] || python3 -m venv venv; venv/bin/pip install -q --no-deps "german-nouns==1.2.5" "zstandard==0.25.0" "numpy==2.5.5" "soundfile==0.14.0" "cffi==2.1.1" "pycparser==3.12"
 [ -x k6/k6 ] || { mkdir -p k6; curl -fsSL https://github.com/grafana/k6/releases/download/v1.4.2/k6-v1.4.2-linux-amd64.tar.gz | tar xz --strip-components=1 -C k6; }
 # Firefox and its driver from conda-forge (Mozilla's own download host is not needed)
 get() { curl -fsSL -o "$1" "https://conda.anaconda.org/conda-forge/linux-64/$1"; echo "$2  $1" | sha256sum -c --quiet; }

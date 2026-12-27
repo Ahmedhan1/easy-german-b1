@@ -1,0 +1,30 @@
+# Weekly quality check (Tier 2b): content, plans and scoring rules, on the default branch. No secrets, no deploy, no
+# server, nothing on the live site is touched. A dated fact, a changed plan or a weaker rule shows up here even when
+# nobody pushed anything. Findings are in the log of the run; GitHub mails the owner of the repository when it fails.
+name: Weekly quality
+on:
+  schedule:
+    - cron: "37 4 * * 1"   # Monday 04:37 UTC
+  workflow_dispatch:
+permissions: { contents: read }
+concurrency: { group: weekly-quality, cancel-in-progress: true }
+jobs:
+  quality:
+    if: github.repository == 'ahmedhan1/easy-german-b1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020  # v4
+        with: { node-version: "22" }
+      - name: Tools (pinned, no install scripts)
+        run: |
+          cd qa/tooling && npm ci --silent --ignore-scripts
+          python3 -m venv venv && venv/bin/pip install -q --no-deps "german-nouns==1.2.5"
+      - name: Questions, evidence, verbs, nouns, plans, scoring rules
+        run: |
+          bad=0
+          for t in academic/testwise.mjs academic/evidence.mjs academic/verbs.mjs journeys/register.mjs property/scoring.mjs property/mutation.mjs; do
+            echo "::group::$t"; node --no-warnings "qa/$t" || bad=1; echo "::endgroup::"; done
+          echo "::group::academic/nouns.py"; (cd 10_platform && ../qa/tooling/venv/bin/python ../qa/academic/nouns.py) || bad=1; echo "::endgroup::"
+          exit $bad
