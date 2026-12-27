@@ -12,6 +12,8 @@ on:
       - "!platform/docs/**"
       - "10_platform/public/**"
       - "!10_platform/public/voice/**"
+      - "10_platform/schema.sql"
+      - "10_platform/migrations/**"
       - ".github/workflows/platform-staging.yml"
   workflow_dispatch:
 permissions: { contents: read }
@@ -30,6 +32,8 @@ jobs:
           sparse-checkout: |
             /platform/
             /10_platform/public/
+            /10_platform/schema.sql
+            /10_platform/migrations/
             !/10_platform/public/voice/
             !/10_platform/public/learn/lv/**/*.pdf
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020  # v4
