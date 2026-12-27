@@ -10,17 +10,21 @@ const int = (v, d = 0) => (Number.isFinite(+v) ? Math.round(+v) : d);
 /** length of a subscription in days: whole days when given, else months (a month = 30 days, a year = 365); 1.4 months = 42 days */
 const spanDays = (/** @type {any} */ m, /** @type {any} */ days = 0) => { if (int(days) > 0) return Math.min(1100, int(days)); const x = +m > 0 ? +m : 3; return Math.max(1, Math.min(1100, Math.round(x * 30) + 5 * Math.floor(x / 12))); };
 const b64u = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
-/** a set-up step that several parts of one request ask for at the same time runs once (a failed one is tried again) @type {Map<string, Promise<any>>} */ const ONCE = new Map();
-const once = (/** @type {string} */ k, /** @type {() => Promise<any>} */ f) => { let p = ONCE.get(k); if (!p) { p = f(); ONCE.set(k, p); p.finally(() => ONCE.delete(k)).catch(() => {}); } return p; };
+/** A set-up step that several parts of one request ask for at the same time runs once (a failed one is tried again). Only inside one request: Cloudflare
+ * does not let a request wait for a promise that another request started (it failed with «created by a request that has since ended» under load).
+ * For the same reason no promise is ever kept in a variable of this file – only finished values. */
+const ONCE = /** @type {WeakMap<any, Map<string, Promise<any>>>} */ (new WeakMap());
+const once = (/** @type {any} */ DB, /** @type {string} */ k, /** @type {() => Promise<any>} */ f) => { const M = ONCE.get(DB); if (!M) return f(); let p = M.get(k); if (!p) { p = f(); M.set(k, p); p.catch(() => M.delete(k)); } return p; };
 // The tables that the site makes by itself: what was made is remembered in service_state («tables», name → fingerprint of its own
 // code), so that a freshly started Worker asks once instead of sending about 25 CREATE / ALTER statements before the first answer.
 // A changed function has another fingerprint and runs again; a missing table clears the note (oops).
-let tablesSeen = /** @type {Promise<Record<string, string>>|null} */ (null);
+let tablesSeen = /** @type {Record<string, string>|null} */ (null);
 const fprint = (/** @type {string} */ t) => { let h = 2166136261; for (let i = 0; i < t.length; i++) h = Math.imul(h ^ t.charCodeAt(i), 16777619); return (h >>> 0).toString(36) + t.length.toString(36); };
 /** @param {any} DB @param {string} k @param {(x: any) => Promise<any>} fn @param {any} arg @param {string} [more] texts used by fn that are written elsewhere */
-const setUp = (DB, k, fn, arg, more = "") => once(k, async () => {
-  if (!tablesSeen) tablesSeen = DB.prepare("SELECT v FROM service_state WHERE k = 'tables'").first().then((/** @type {any} */ r) => (r && JSON.parse(r.v)) || {}).catch(() => ({}));
-  const T = await /** @type {Promise<Record<string, string>>} */ (tablesSeen), h = fprint(String(fn) + more); if (T[k] === h) return;
+const setUp = (DB, k, fn, arg, more = "") => once(DB, k, async () => {
+  // a busy database is a fault, not «no tables yet»: otherwise every request would send all CREATE statements to it
+  if (!tablesSeen) { const v = await DB.prepare("SELECT v FROM service_state WHERE k = 'tables'").first().then((/** @type {any} */ r) => (r && JSON.parse(r.v)) || {}).catch((/** @type {any} */ e) => { if (/no such table/i.test(String((e && e.message) || e)) || e instanceof SyntaxError) return {}; throw e; }); tablesSeen = tablesSeen || v; }
+  const T = /** @type {Record<string, string>} */ (tablesSeen), h = fprint(String(fn) + more); if (T[k] === h) return;
   if ((await fn(arg)) === false) return; T[k] = h;
   await DB.prepare("INSERT INTO service_state (k, v, at) VALUES ('tables', json_object(?1, ?2), ?3) ON CONFLICT(k) DO UPDATE SET v = json_set(service_state.v, '$.' || ?1, ?2), at = excluded.at").bind(k, h, new Date().toISOString()).run().catch(() => {});
 });
@@ -47,7 +51,7 @@ const oneRead = (env) => {
       first: async (/** @type {string|undefined} */ c) => { if (!sel) return write(() => (c === undefined ? st.first() : st.first(c)), [tableOf(q)]); const r = ((await all()).results || [])[0]; return r === undefined ? null : c === undefined ? r : r[c] === undefined ? null : r[c]; } };
     raw.set(w, st); SQLS.set(w, q); return w; };
   const DB = { prepare: (/** @type {string} */ q) => wrap(db.prepare(q), q, q), batch: (/** @type {any[]} */ l) => write(() => db.batch(l.map((x) => raw.get(x) || x)), l.map((x) => { const q = SQLS.get(x) || ""; return /^\s*SELECT\b/i.test(q) ? "-" : tableOf(q); })), exec: (/** @type {string} */ q) => write(() => db.exec(q), [""]) };
-  return Object.assign(Object.create(env), { DB });
+  ONCE.set(DB, new Map()); return Object.assign(Object.create(env), { DB });
 };
 /** an object whose values may be promises: all of them asked at the same time @param {Record<string, any>} o @returns {Promise<any>} */
 const together = async (o) => Object.fromEntries(await Promise.all(Object.entries(o).map(async ([k, v]) => [k, await v])));
