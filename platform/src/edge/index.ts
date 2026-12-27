@@ -1,13 +1,14 @@
 import legacy from "../../../10_platform/public/_worker.js";
 import { type AuthEnv, AuthGateway } from "../auth/gateway";
+import { type ShopEnv, shopApi } from "../shop/api";
+import { answerFailure } from "./failures";
 import { serveMedia, withMedia } from "./media";
 import { isMediaPath } from "./media-paths";
 import { signIn } from "./sign-in";
 
-interface Env extends AuthEnv {
+interface Env extends AuthEnv, ShopEnv {
   ASSETS: Fetcher;
   MEDIA: R2Bucket;
-  UPLOADS: R2Bucket;
   LIC: KVNamespace;
   /** Address of this deployment. The existing Worker redirects to the production address in a few places. */
   PUBLIC_ORIGIN: string;
@@ -48,6 +49,13 @@ export default {
     }
     const incoming = await gateway.incoming(request, request.method === "GET" && ADOPTING_PATHS.has(pathname));
     if (pathname === "/api/auth/logout-all" && request.method === "POST") await gateway.closeEverywhere(request);
+    // the team looks at the platform as a student (cookie "ddv"): that belongs to the admin area, which is not moved yet
+    if (pathname.startsWith("/api/shop/") && !incoming.cookies.has("ddv")) {
+      const answer = await shopApi(incoming.request, env, incoming.cookies).catch((error) =>
+        answerFailure(error, pathname, env.DB, ctx),
+      );
+      return withCookies(answer, incoming.setCookies, env.PUBLIC_ORIGIN);
+    }
     const response = await legacy.fetch(incoming.request, { ...env, ASSETS: withMedia(env.ASSETS, env.MEDIA) }, ctx);
     const outgoing = await gateway.outgoing(request, response.headers.getSetCookie());
     return withCookies(response, [...incoming.setCookies, ...outgoing], env.PUBLIC_ORIGIN);

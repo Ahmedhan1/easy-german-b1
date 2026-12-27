@@ -1,5 +1,4 @@
-export const LANGUAGES = ["ar", "en", "de"] as const;
-export type Language = (typeof LANGUAGES)[number];
+import { LANGUAGES, type Language } from "../../shared/languages";
 
 export const STORAGE_KEY = "dd_lang";
 const CRAWLER =

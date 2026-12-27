@@ -4,6 +4,7 @@ const VARIANTS = {
   navy: "bg-navy text-white hover:bg-navy-hover",
   gold: "bg-gold text-deep shadow-gold hover:bg-gold-hover",
   soft: "bg-[#eef1f7] text-ink",
+  whatsapp: "bg-[#15803d] text-white",
 };
 const SIZES = {
   normal: "rounded-xl px-[22px] py-[13px] text-base",

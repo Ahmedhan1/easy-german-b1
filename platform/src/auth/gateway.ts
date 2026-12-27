@@ -21,6 +21,13 @@ export interface AuthEnv {
   LEGACY_COOKIES: "keep" | "drop";
 }
 
+interface Incoming {
+  request: Request;
+  /** The cookies of `request`, in the form the Worker reads. */
+  cookies: Map<string, string>;
+  setCookies: string[];
+}
+
 const realms = Object.keys(REALMS) as Realm[];
 
 function parseCookies(header: string | null): Map<string, string> {
@@ -95,7 +102,7 @@ export class AuthGateway {
    * Puts the sessions of a request into the form the Worker reads. `setCookies` belongs on the response: a renewed
    * session cache, or a new session for a browser that still holds only the old cookie.
    */
-  async incoming(request: Request, adopt: boolean): Promise<{ request: Request; setCookies: string[] }> {
+  async incoming(request: Request, adopt: boolean): Promise<Incoming> {
     const cookies = parseCookies(request.headers.get("Cookie"));
     const setCookies: string[] = [];
     let changed = false;
@@ -121,10 +128,10 @@ export class AuthGateway {
         if (legacy) setCookies.push(...(await this.open(legacy)));
       }
     }
-    if (!changed) return { request, setCookies };
+    if (!changed) return { request, cookies, setCookies };
     const headers = new Headers(request.headers);
     headers.set("Cookie", [...cookies].map(([name, value]) => `${name}=${value}`).join("; "));
-    return { request: new Request(request, { headers }), setCookies };
+    return { request: new Request(request, { headers }), cookies, setCookies };
   }
 
   /** Replaces the sign-in and sign-out cookies of a Worker response by Better Auth sessions. */

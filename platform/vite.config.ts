@@ -4,6 +4,7 @@ import tailwindcss from "@tailwindcss/vite";
 import { tanstackRouter } from "@tanstack/router-plugin/vite";
 import react from "@vitejs/plugin-react";
 import { defineConfig, type Plugin } from "vite";
+import { PAGES } from "./scripts/pages";
 
 const root = resolve(import.meta.dirname, "src/web");
 const existingSite = resolve(import.meta.dirname, "../10_platform/public");
@@ -28,8 +29,7 @@ export default defineConfig({
     sharedFonts(),
     tanstackRouter({
       target: "react",
-      // three small pages: one file saves a round trip, and there is no second file that can be missing during a deployment
-      autoCodeSplitting: false,
+      autoCodeSplitting: true,
       routesDirectory: resolve(root, "routes"),
       generatedRouteTree: resolve(root, "routeTree.gen.ts"),
     }),
@@ -40,8 +40,18 @@ export default defineConfig({
     outDir: resolve(import.meta.dirname, "dist"),
     emptyOutDir: false,
     assetsDir: "build",
+    manifest: true,
     rollupOptions: {
-      input: ["account/index.html", "account/reset/index.html", "verify/index.html"].map((page) => resolve(root, page)),
+      // what every page needs is one file, each page adds its own
+      output: {
+        codeSplitting: {
+          groups: [
+            { name: "site", test: /node_modules|web\/(?:components|lib|routes\/__root)|routeTree/ },
+            { name: "shop-parts", test: /features\/shop/, minShareCount: 2 },
+          ],
+        },
+      },
+      input: PAGES.map((page) => resolve(root, `.${page}index.html`)),
     },
   },
   server: { proxy: Object.fromEntries(["/api", "/assets", "/app", "/favicon"].map((path) => [path, localWorker])) },

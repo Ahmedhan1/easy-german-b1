@@ -1,8 +1,8 @@
 import { createContext, type ReactNode, use, useLayoutEffect, useState } from "react";
-import { chosenLanguage, firstLanguage, LANGUAGES, type Language, STORAGE_KEY } from "./first-language";
+import { LANGUAGES, type Language, type Localized } from "../../shared/languages";
+import { chosenLanguage, firstLanguage, STORAGE_KEY } from "./first-language";
 
-export type { Language };
-export type Localized = Partial<Record<Language, string>> | string;
+export type { Language, Localized };
 
 function store(language: Language) {
   try {

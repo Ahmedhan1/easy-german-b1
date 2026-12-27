@@ -11,15 +11,17 @@ import { cpSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:f
 import { join, relative } from "node:path";
 import { transform } from "esbuild";
 import { isMediaPath } from "../src/edge/media-paths";
+import { PAGES } from "./pages";
 
 const SOURCE = join(import.meta.dir, "../../10_platform/public");
 const TARGET = join(import.meta.dir, "../dist");
 const NOT_COPIED = new Set([
   "/_worker.js",
   "/_routes.json",
-  "/account/index.html",
-  "/account/reset/index.html",
-  "/verify/index.html",
+  "/shop/covers.js",
+  "/shop/flow.css",
+  "/shop/flow.js",
+  ...PAGES.map((page) => `${page}index.html`),
 ]);
 
 const NEW_FILES_HEADERS = `

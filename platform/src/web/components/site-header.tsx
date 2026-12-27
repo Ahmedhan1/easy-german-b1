@@ -1,6 +1,7 @@
+import { useLocation } from "@tanstack/react-router";
 import { Globe, Menu, UserCheck } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { LANGUAGES } from "../lib/first-language";
+import { LANGUAGES } from "../../shared/languages";
 import { localizedPath, useLanguage, useTexts } from "../lib/language";
 import { buttonClass } from "./button";
 
@@ -85,6 +86,7 @@ function LanguageMenu() {
 export function SiteHeader() {
   const texts = useTexts(TEXTS);
   const { language } = useLanguage();
+  const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
   return (
     <header className="sticky top-0 z-50 border-b border-line bg-white/88 backdrop-blur-md backdrop-saturate-140">
@@ -109,7 +111,8 @@ export function SiteHeader() {
             <a
               key={href}
               href={localizedPath(href, language)}
-              className="rounded-[9px] px-2.5 py-2 text-[15px] font-medium whitespace-nowrap text-muted hover:bg-soft hover:text-ink min-[1180px]:max-[1500px]:ltr:px-1.5 min-[1180px]:max-[1500px]:ltr:text-sm"
+              aria-current={pathname.startsWith(href) ? "page" : undefined}
+              className="rounded-[9px] px-2.5 py-2 text-[15px] font-medium whitespace-nowrap text-muted hover:bg-soft hover:text-ink aria-[current=page]:bg-soft aria-[current=page]:text-ink min-[1180px]:max-[1500px]:ltr:px-1.5 min-[1180px]:max-[1500px]:ltr:text-sm"
             >
               {texts.links[index]}
             </a>

@@ -12,6 +12,9 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as VerifyRouteImport } from './routes/verify'
 import { Route as AccountIndexRouteImport } from './routes/account/index'
 import { Route as AccountResetRouteImport } from './routes/account/reset'
+import { Route as ShopIndexRouteImport } from './routes/shop/index'
+import { Route as ShopCheckoutRouteImport } from './routes/shop/checkout'
+import { Route as ShopOrdersRouteImport } from './routes/shop/orders'
 
 const VerifyRoute = VerifyRouteImport.update({
   id: '/verify',
@@ -28,35 +31,81 @@ const AccountResetRoute = AccountResetRouteImport.update({
   path: '/account/reset',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ShopIndexRoute = ShopIndexRouteImport.update({
+  id: '/shop/',
+  path: '/shop/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ShopCheckoutRoute = ShopCheckoutRouteImport.update({
+  id: '/shop/checkout',
+  path: '/shop/checkout',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ShopOrdersRoute = ShopOrdersRouteImport.update({
+  id: '/shop/orders',
+  path: '/shop/orders',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/verify': typeof VerifyRoute
   '/account/reset': typeof AccountResetRoute
+  '/shop/checkout': typeof ShopCheckoutRoute
+  '/shop/orders': typeof ShopOrdersRoute
   '/account/': typeof AccountIndexRoute
+  '/shop/': typeof ShopIndexRoute
 }
 export interface FileRoutesByTo {
   '/verify': typeof VerifyRoute
   '/account/reset': typeof AccountResetRoute
+  '/shop/checkout': typeof ShopCheckoutRoute
+  '/shop/orders': typeof ShopOrdersRoute
   '/account': typeof AccountIndexRoute
+  '/shop': typeof ShopIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/verify': typeof VerifyRoute
   '/account/reset': typeof AccountResetRoute
+  '/shop/checkout': typeof ShopCheckoutRoute
+  '/shop/orders': typeof ShopOrdersRoute
   '/account/': typeof AccountIndexRoute
+  '/shop/': typeof ShopIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/verify' | '/account/reset' | '/account/'
+  fullPaths:
+    | '/verify'
+    | '/account/reset'
+    | '/shop/checkout'
+    | '/shop/orders'
+    | '/account/'
+    | '/shop/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/verify' | '/account/reset' | '/account'
-  id: '__root__' | '/verify' | '/account/reset' | '/account/'
+  to:
+    | '/verify'
+    | '/account/reset'
+    | '/shop/checkout'
+    | '/shop/orders'
+    | '/account'
+    | '/shop'
+  id:
+    | '__root__'
+    | '/verify'
+    | '/account/reset'
+    | '/shop/checkout'
+    | '/shop/orders'
+    | '/account/'
+    | '/shop/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   VerifyRoute: typeof VerifyRoute
   AccountResetRoute: typeof AccountResetRoute
+  ShopCheckoutRoute: typeof ShopCheckoutRoute
+  ShopOrdersRoute: typeof ShopOrdersRoute
   AccountIndexRoute: typeof AccountIndexRoute
+  ShopIndexRoute: typeof ShopIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -82,13 +131,37 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AccountResetRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/shop/': {
+      id: '/shop/'
+      path: '/shop'
+      fullPath: '/shop/'
+      preLoaderRoute: typeof ShopIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/shop/checkout': {
+      id: '/shop/checkout'
+      path: '/shop/checkout'
+      fullPath: '/shop/checkout'
+      preLoaderRoute: typeof ShopCheckoutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/shop/orders': {
+      id: '/shop/orders'
+      path: '/shop/orders'
+      fullPath: '/shop/orders'
+      preLoaderRoute: typeof ShopOrdersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   VerifyRoute: VerifyRoute,
   AccountResetRoute: AccountResetRoute,
+  ShopCheckoutRoute: ShopCheckoutRoute,
+  ShopOrdersRoute: ShopOrdersRoute,
   AccountIndexRoute: AccountIndexRoute,
+  ShopIndexRoute: ShopIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

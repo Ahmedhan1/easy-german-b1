@@ -3,14 +3,14 @@
  * it) before any script has run. React then takes over what is there, including text that was typed in the meantime.
  * Visitors who get another language or another view see nothing of it (`hidden`).
  */
-import { readFileSync, writeFileSync } from "node:fs";
+import { readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { createMemoryHistory, createRouter, RouterProvider } from "@tanstack/react-router";
 import { createElement } from "react";
 import { renderToString } from "react-dom/server";
+import { PAGES } from "./pages";
 
 const TARGET = join(import.meta.dir, "../dist");
-const PAGES = ["/account/", "/account/reset/", "/verify/"];
 
 /** During a deployment a new file can be missing for a moment: ask again instead of leaving a page that does nothing. */
 const RETRY = `let n=9;try{n=+sessionStorage.dd_retry||0;sessionStorage.dd_retry=n+1}catch{}if(n<4)setTimeout(()=>location.reload(),1000*(n+1))`;
@@ -39,6 +39,28 @@ const bundle = await Bun.build({
 const inline = (await bundle.outputs[0]?.text())?.trim();
 if (!inline || inline.includes("</")) throw new Error("the inline script cannot stand in the HTML");
 
+// the code of a page is a file of its own, asked for together with the common script instead of after it
+interface Chunk {
+  file: string;
+  imports?: string[];
+}
+const MANIFEST = join(TARGET, ".vite");
+const manifest = JSON.parse(readFileSync(join(MANIFEST, "manifest.json"), "utf8")) as Record<string, Chunk>;
+rmSync(MANIFEST, { recursive: true });
+
+function filesOf(name: string, files = new Set<string>()): Set<string> {
+  const chunk = manifest[name];
+  if (!chunk) throw new Error(`${name} is missing in the build`);
+  files.add(chunk.file);
+  for (const other of chunk.imports ?? []) if (!files.has(manifest[other]?.file ?? "")) filesOf(other, files);
+  return files;
+}
+const routeFiles = (page: string) => {
+  const route = `routes${page.slice(0, -1)}`;
+  const names = [`${route}.tsx`, `${route}/index.tsx`].map((file) => `${file}?tsr-split=component`);
+  return filesOf(names.find((name) => name in manifest) ?? page);
+};
+
 for (const page of PAGES) {
   const history = createMemoryHistory({ initialEntries: [page] });
   const router = createRouter({ routeTree, history, trailingSlash: "always" });
@@ -48,9 +70,14 @@ for (const page of PAGES) {
 
   const file = join(TARGET, page, "index.html");
   const html = readFileSync(file, "utf8");
+  const preloads = [...routeFiles(page)]
+    .filter((name) => !html.includes(name))
+    .map((name) => `<link rel="modulepreload" crossorigin href="/${name}">`)
+    .join("");
   const result = html
     .replace('<div id="root"></div>', () => `<div id="root">${markup}</div><script>${inline}</script>`)
-    .replace('<script type="module"', () => `<script type="module" onerror='${RETRY}'`);
+    .replace('<script type="module"', () => `${preloads}<script type="module"`)
+    .replaceAll('<script type="module"', () => `<script type="module" onerror='${RETRY}'`);
   if (!result.includes(markup) || !result.includes("onerror=")) throw new Error(`${page}: unexpected HTML`);
   writeFileSync(file, result);
   console.log(`${page} ${(html.length / 1024).toFixed(1)} -> ${(result.length / 1024).toFixed(1)} KiB`);

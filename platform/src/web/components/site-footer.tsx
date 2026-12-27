@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { localizedPath, useLanguage, useTexts } from "../lib/language";
 import { type Phone, useSiteConfig } from "../lib/site-config";
 import { questionText, whatsappLink } from "../lib/whatsapp";
+import { WhatsAppMark } from "./whatsapp-mark";
 
 const TEXTS = {
   ar: {
@@ -125,22 +126,6 @@ function Phones({ phones, message }: { phones: Phone[] | undefined; message: str
   ));
 }
 
-const WhatsAppMark = () => (
-  <svg
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    aria-hidden
-    className="size-[30px] max-[640px]:size-6"
-  >
-    <path d="m3 21 1.65-3.8a9 9 0 1 1 3.4 2.9z" />
-    <path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1" />
-  </svg>
-);
-
 export function SiteFooter() {
   const texts = useTexts(TEXTS);
   const { language, localize } = useLanguage();
@@ -213,9 +198,9 @@ export function SiteFooter() {
           target="_blank"
           rel="noopener"
           aria-label="WhatsApp"
-          className="fixed end-5 bottom-5 z-60 grid size-[58px] place-items-center rounded-full bg-whatsapp text-white shadow-fab max-[640px]:end-3.5 max-[640px]:bottom-3.5 max-[640px]:size-[46px] max-[640px]:in-[body:has(input:focus)]:hidden"
+          className="fixed end-5 bottom-5 z-60 grid  size-[58px] place-items-center rounded-full bg-whatsapp text-white shadow-fab max-[640px]:end-3.5 max-[640px]:bottom-3.5 in-[body:has(#cartBtn)]:bottom-[84px]! max-[640px]:size-[46px] max-[640px]:in-[body:has(input:focus)]:hidden"
         >
-          <WhatsAppMark />
+          <WhatsAppMark className="size-[30px] max-[640px]:size-6" />
         </a>
       )}
     </>
