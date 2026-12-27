@@ -268,5 +268,20 @@
   "fix": "Long tests are shared in parts with one result; missing requirements are reported as blocked, never as passed or failed.",
   "test": "clickall synctest ivchat_lab everybutton",
   "ev": "Directly reproduced"
+ },
+ {
+  "id": "D12-108",
+  "sev": "P1",
+  "title": "The new package.json of the checks made the local site start without its database",
+  "cat": "Release",
+  "comp": "Build and release",
+  "levels": "–",
+  "pk": "–",
+  "roles": "developer",
+  "was": "After package.json was added at the root on 27 December, wrangler took the root as its project. The local site answered with error 500; a release from the GitHub workflow could have gone out without database, storage and settings. Found before any release; the live site was never affected.",
+  "cause": "wrangler uses the nearest package.json above the folder.",
+  "fix": "Both deployed folders have their own package.json; the fast check stops when one is missing.",
+  "test": "qa/registry.mjs --check (fast check)",
+  "ev": "Directly reproduced"
  }
 ]

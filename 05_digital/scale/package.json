@@ -1,0 +1,5 @@
+{
+  "name": "dabei-books-worker",
+  "private": true,
+  "description": "Marks this folder as the project of the books Worker: without it wrangler takes the repository root (package.json of the checks) and starts without its storage. No packages, no build step."
+}

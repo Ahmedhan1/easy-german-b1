@@ -13,6 +13,8 @@ const SIZES = [['phone', 360, 740], ['tablet', 768, 1024], ['laptop', 1366, 860]
 let pass = 0, fail = 0; const ok = (n, c, x = '') => { c ? pass++ : fail++; console.log((c ? 'PASS ' : 'FAIL ') + n + (x ? ' — ' + x : '')); };
 const PUB = path.join(__dirname, '..', 'public');
 // slow parts can run side by side: ONLY=pub|app|admin, SIZE=phone|tablet|laptop (public pages)
+// PART=1/5 … 5/5 does the same for qa/run.mjs: phone, tablet, laptop, app, admin
+if (/^[1-5]\/5$/.test(process.env.PART || '')) { const i = +process.env.PART[0]; process.env.ONLY = i < 4 ? 'pub' : i === 4 ? 'app' : 'admin'; if (i < 4) process.env.SIZE = ['phone', 'tablet', 'laptop'][i - 1]; }
 const ONLY = process.env.ONLY || '', on = (k) => !ONLY || ONLY === k;
 const pages = [];
 (function walk(d) { for (const f of fs.readdirSync(d)) { const p = path.join(d, f); if (fs.statSync(p).isDirectory()) walk(p); else if (f.endsWith('.html')) pages.push('/' + path.relative(PUB, p).replace(/\\/g, '/').replace(/index\.html$/, '')); } })(PUB);

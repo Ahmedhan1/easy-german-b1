@@ -1,0 +1,5 @@
+{
+  "name": "dabeideutsch-site",
+  "private": true,
+  "description": "Marks this folder as the project of the site: without it wrangler takes the repository root (package.json of the checks) and starts without the database. No packages, no build step."
+}

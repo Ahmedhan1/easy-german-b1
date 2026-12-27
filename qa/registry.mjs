@@ -37,5 +37,7 @@ for (const f of fs.readdirSync(T).sort()) { if (!/\.(js|mjs|py)$/.test(f) || f.s
 const all = [...extra, ...out].map((t) => { const o = old.find((x) => x.file === t.file); return { id: o ? o.id : 'T-' + String(next++).padStart(3, '0'), ...t }; });
 for (const o of old) if (!all.some((t) => t.file === o.file)) all.push({ ...o, retired: true });
 all.sort((a, b) => a.id.localeCompare(b.id)); const txt = '[\n' + all.map((t) => JSON.stringify(t)).join(',\n') + '\n]\n';
+// wrangler takes the nearest package.json above it as its project: every folder with a wrangler.toml needs its own, or the site starts (and deploys) without its database
+for (const d of ['10_platform', '05_digital/scale']) if (process.argv.includes('--check') && !fs.existsSync(`${Q}/../${d}/package.json`)) { console.log(`${d}/package.json is missing: wrangler would use the package.json of the repository root and lose the bindings\n0 passed, 1 failed`); process.exit(1); }
 if (process.argv.includes('--check')) { const same = fs.existsSync(OUT) && fs.readFileSync(OUT, 'utf8') === txt; console.log(same ? `${all.length} tests registered\n1 passed, 0 failed` : 'qa/registry.json is out of date: run node qa/registry.mjs and commit it\n0 passed, 1 failed'); process.exit(same ? 0 : 1); }
 fs.writeFileSync(OUT, txt); const c = {}; for (const t of all) for (const g of t.groups) c[g] = (c[g] || 0) + 1; console.log(all.length, 'tests', c);
