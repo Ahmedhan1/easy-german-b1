@@ -6,6 +6,7 @@ import { Message, type Notice } from "../../components/message";
 import { post } from "../../lib/api";
 import { onSubmit } from "../../lib/form";
 import { useLanguage, useTexts } from "../../lib/language";
+import { usePageReady } from "../../lib/page-ready";
 
 const TEXTS = {
   ar: {
@@ -53,6 +54,7 @@ const validToken = /^[a-f0-9]{64}$/.test(token);
 export const Route = createFileRoute("/account/reset")({ component: ResetPage });
 
 function ResetPage() {
+  usePageReady();
   const texts = useTexts(TEXTS);
   const { language } = useLanguage();
   const [open, setOpen] = useState(validToken);

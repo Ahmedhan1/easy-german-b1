@@ -5,8 +5,8 @@
   "packageManager": "bun@1.4.5",
   "scripts": {
     "dev": "vite",
-    "build": "bun scripts/build-site.ts && vite build",
-    "build:staging": "bun scripts/build-site.ts --staging && vite build",
+    "build": "bun scripts/build-site.ts && vite build && bun --conditions=browser scripts/prerender.ts",
+    "build:staging": "bun scripts/build-site.ts --staging && vite build && bun --conditions=browser scripts/prerender.ts",
     "start:local": "bun scripts/start-local.ts",
     "typecheck": "tsc -p tsconfig.edge.json && tsc -p tsconfig.web.json && tsc -p tsconfig.tools.json && tsc -p tsconfig.e2e.json",
     "lint": "biome check .",

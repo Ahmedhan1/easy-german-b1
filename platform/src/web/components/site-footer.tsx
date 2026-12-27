@@ -204,7 +204,7 @@ export function SiteFooter() {
             </div>
           </div>
           <div className="mt-8 flex flex-wrap justify-between gap-2.5 border-t border-white/8 pt-5">
-            <span>
+            <span suppressHydrationWarning>
               © {new Date().getFullYear()} dabei Deutsch · {texts.rights}
             </span>
             <span dir="ltr" className="font-latin">

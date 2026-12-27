@@ -6,6 +6,7 @@ import { inputClass } from "../components/field";
 import { get } from "../lib/api";
 import { onSubmit } from "../lib/form";
 import { useLanguage, useTexts } from "../lib/language";
+import { usePageReady } from "../lib/page-ready";
 
 const TEXTS = {
   ar: {
@@ -57,6 +58,7 @@ const linkedId = new URLSearchParams(location.search).get("id") ?? "";
 export const Route = createFileRoute("/verify")({ component: VerifyPage });
 
 function VerifyPage() {
+  usePageReady();
   const texts = useTexts(TEXTS);
   const { language } = useLanguage();
   const [certificate, setCertificate] = useState<Certificate | null | undefined>();

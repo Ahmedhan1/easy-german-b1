@@ -10,6 +10,7 @@ import { SignInForm } from "../../features/account/sign-in-form";
 import { ACCOUNT_TEXTS } from "../../features/account/texts";
 import { type ApiResult, get } from "../../lib/api";
 import { useTexts } from "../../lib/language";
+import { usePageReady } from "../../lib/page-ready";
 import { useSiteConfig } from "../../lib/site-config";
 
 /** The element ids of this page are those of its predecessor: the test suites in 10_platform/tests and qa/ use them. */
@@ -38,6 +39,7 @@ export const Route = createFileRoute("/account/")({
 });
 
 function AccountPage() {
+  usePageReady();
   const texts = useTexts(ACCOUNT_TEXTS);
   const { config } = useSiteConfig();
   const [view, setView] = useState<View>(startsWithRegister ? "register" : "sign-in");

@@ -114,6 +114,66 @@ test("what was typed stays when switching between the forms", async ({ page }) =
   await expect(page.locator("#lLoginI")).toHaveValue("someone@example.com");
 });
 
+test("text typed before the script has arrived stays, and the form is sent as soon as it can be", async ({ page }) => {
+  let deliver = () => {};
+  const arrived = new Promise<void>((resolve) => {
+    deliver = resolve;
+  });
+  await page.route(/\/build\/main.*\.js/, async (route) => {
+    await arrived;
+    await route.continue();
+  });
+  await page.goto("/account/?lang=ar", { waitUntil: "commit" });
+  await page.locator("#lLoginI").fill("nobody@example.com");
+  await page.locator("#lPwI").fill("not-a-password");
+  await page.locator("#lPwI").press("Enter");
+  const sent = page.waitForRequest("**/api/auth/login*");
+  deliver();
+  expect((await sent).postDataJSON()).toMatchObject({ login: "nobody@example.com", password: "not-a-password" });
+  await expect(page.locator("#lLoginI")).toHaveValue("nobody@example.com");
+  await expect(page.locator("#m")).not.toBeEmpty();
+  expect(new URL(page.url()).search).not.toContain("password");
+});
+
+test("the page written into the HTML is the one the script expects, also on a later visit and next year", async ({
+  page,
+}) => {
+  await page.clock.setFixedTime(new Date(Date.UTC(new Date().getUTCFullYear() + 1, 0, 2)));
+  const errors: string[] = [];
+  page.on("pageerror", (error) => errors.push(`${page.url()}: ${error.message}`));
+  const variants = [
+    "",
+    "",
+    "?trial=1",
+    "?as=parent",
+    "?as=parent#login",
+    "?verify=failed",
+    "?next=/shop/",
+    "#register",
+  ];
+  const paths = [
+    ...variants.map((variant) => `/account/${variant}`),
+    "/account/reset/",
+    "/verify/?id=DD-1",
+    "/verify/",
+  ];
+  for (const path of paths) {
+    await page.goto("about:blank");
+    await page.goto(path);
+    await expect(page.locator("#root")).toBeVisible();
+  }
+  expect(errors).toEqual([]);
+});
+
+test("a page whose script is missing for a moment recovers by itself", async ({ page }) => {
+  let refused = 0;
+  await page.route(/\/build\/main.*\.js/, (route) =>
+    refused++ < 2 ? route.fulfill({ status: 404, body: "" }) : route.continue(),
+  );
+  await page.goto("/account/?lang=de");
+  await expect(page.locator("h1")).toHaveText(TITLES.de);
+});
+
 test("a student registers, signs out, and signs in again with another spelling of the number", async ({
   page,
   context,

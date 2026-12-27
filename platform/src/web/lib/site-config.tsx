@@ -1,4 +1,4 @@
-import { createContext, type ReactNode, use, useEffect, useState } from "react";
+import { createContext, type ReactNode, use, useEffect, useLayoutEffect, useState } from "react";
 import { get } from "./api";
 import type { Localized } from "./language";
 
@@ -65,7 +65,9 @@ const ConfigContext = createContext<ConfigValue>({ config: null, knownOffer: und
 
 export function SiteConfigProvider({ children }: { children: ReactNode }) {
   const [config, setConfig] = useState<SiteConfig | null>(null);
-  const [knownOffer] = useState(() => read<SiteConfig>(localStorage, OFFER_KEY)?.flash);
+  const [knownOffer, setKnownOffer] = useState<Offer | null>();
+  // not as the initial state: the first view has to be the one in the HTML (scripts/prerender.ts)
+  useLayoutEffect(() => setKnownOffer(read<SiteConfig>(localStorage, OFFER_KEY)?.flash), []);
   useEffect(() => {
     void loadConfig().then(setConfig);
   }, []);

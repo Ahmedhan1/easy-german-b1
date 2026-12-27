@@ -28,7 +28,8 @@ export default defineConfig({
     sharedFonts(),
     tanstackRouter({
       target: "react",
-      autoCodeSplitting: true,
+      // three small pages: one file saves a round trip, and there is no second file that can be missing during a deployment
+      autoCodeSplitting: false,
       routesDirectory: resolve(root, "routes"),
       generatedRouteTree: resolve(root, "routeTree.gen.ts"),
     }),
