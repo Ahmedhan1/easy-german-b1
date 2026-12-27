@@ -3,7 +3,17 @@
 Branch `claude/modest-newton-xiq6q4` (from `improve/platform-qa` @ 0876ce8d). Head: see `git log -1`. main holds the released state (fast-forward, 26 Dec night).
 The original Codex workspace was not available; all work was rebuilt from 0876ce8d.
 
-## State 2026-12-27 evening, last release (read this first): the full audit
+## State 2026-12-27 night, last release (read this first): the 20 open points
+- **Live:** website Pages `79518d25` = 29ed8e7d (rollback `42611ecc` = ef1d49ed; before this work `7d4c08c1` = 9d179282). Books Worker `50c7bb97` (rollback `6349d9a2`), Pages `easydeutsch` `c5d6fa53` (rollback `73217c69`). main = head of this branch.
+- **Open points:** 12 closed completely, the rest wait for the owner or for people: `qa/report/data/open.py` (OPEN and CLOSED). Owner: Workers Paid before about 2,500 active students a day (R-03), live test account (R-05), real phones (R-06), private repository (R-15), branch protection (R-16), e-mail key (R-17). Trainers mark as usual (R-04).
+- **Load:** measured in the cloud up to 1,000 learners in a minute: `docs/ops/CAPACITY_7000.md`. The local steps test (T-236) shows the limit of one laptop process, not of the platform.
+- **Pictures:** about 1,450 were looked at for wrong hands and objects. Look at every new picture enlarged before it goes in.
+- `content/learn/fun.json` is built by `tools/watch_a.py` / `watch_b.py`: change the sources, not the file.
+- `node qa/run.mjs live` runs only the two read-only live tests. `--base` is not an option; use `--lane DIR=URL`.
+- A push with documents only starts no Fast check.
+- Not verified: signed-in pages on the live site, a real phone, real e-mail.
+
+## State 2026-12-27 evening, the release before: the full audit
 - **Live:** website Pages `7d4c08c1` = 9d179282 (rollback `19d7e888` = db537ba1, before the audit `3c5196fc` = 28666ef5). Books unchanged: Worker `6349d9a2`, Pages `73217c69`. 42 plan PDFs and 42 trainer PDFs renewed in R2. main = head of this branch.
 - **Tests:** `qa/README.md`. One command: `node qa/run.mjs regression --lane DIR=URL …`; long tests run in parts (`--parts 5,6` repeats some). Do nothing heavy beside it: the local server stops answering and tests fail for no reason.
 - **Report:** `python3 qa/report/build.py OUT --shots DIR --meta meta.json`; open points R-01 to R-20 in `qa/report/data/open.py`; findings D12-90 to 111 in `docs/qa/QA_2026-12.md`.
@@ -11,7 +21,6 @@ The original Codex workspace was not available; all work was rebuilt from 0876ce
 - **`env` in the Worker** is inherited inside a request: `Object.create(env, …)`, never `{...env}`.
 - **Admin password:** a change ends all older admin sign-ins (`admin_hash.at`).
 - After a content change also rebuild the trainer PDFs, not only the plans.
-- Not verified: signed-in pages on the live site, load above 250 learners at once, a real phone, 217 video questions, real e-mail.
 
 ## State 2026-12-27, the release before: marks that mean something
 - **Live:** website Pages `3c5196fc` = 28666ef5 (rollback `7327fd84` = e75f6644; not `ff934cb3`, it has old heads). Books unchanged: Worker `6349d9a2`, Pages `73217c69`. 84 plan PDFs renewed in R2 `plans/`. main = head of this branch.

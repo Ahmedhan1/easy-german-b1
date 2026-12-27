@@ -21,7 +21,7 @@ HIST = [
 (18, "Stale examination results after self-assessment changes", V, "Ticks never change the number; old results stay, marked as older.", "learn2", ""),
 (19, "Incorrect answers being counted as mastery", V, "The first right answer counts; the share of right answers is on the finished step.", "mastery student_progress", ""),
 (20, "Homework submission being treated as reviewed achievement", V, "«With the trainer» and «corrected» are separate states on both sides; a mark counts only after the review.", "homework desk", ""),
-(21, "Exam access while required work remains under review", S, "By rule: a hand-in is enough to open the level exam. A switch exists and is off.", "exam_gate", "Decision of the owner (R-01)."),
+(21, "Exam access while required work remains under review", S, "By rule: a hand-in is enough to open the level exam. A switch exists and is off.", "exam_gate", "Decision of the owner, kept on 27 December."),
 (22, "Progress differences between students and trainers", V, "Both sides use one number; compared for 1,400 made-up students.", "placed trainer_progress check", ""),
 (23, "Different progress denominators across screens", V, "One function for all tabs.", "placed trainer_progress", ""),
 (24, "Early access before the intended enrollment start", S, "By rule: lessons open at once, hand-in and booking wait for the start day, both sides see the date.", "plan_locks", "Decision of the owner, kept on 27 December."),

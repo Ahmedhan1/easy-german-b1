@@ -478,5 +478,20 @@
   "fix": "New picture for the sign-in page, the third arm and the spoon removed, the unused picture deleted. About 1,450 pictures of the platform and the books were looked at on contact sheets.",
   "test": "visual check of every picture on contact sheets",
   "ev": "Directly reproduced"
+ },
+ {
+  "id": "D12-122",
+  "sev": "P3",
+  "title": "The Google button on the sign-in page had no right edge",
+  "cat": "Design",
+  "comp": "Sign-in",
+  "levels": "all",
+  "pk": "all",
+  "roles": "visitor, student",
+  "was": "Seen on the owner's screenshot and measured on the live site at 1600, 390 and 320 px.",
+  "cause": "A width limit of ours was narrower than Google's frame, which has 10 px of empty margin on each side.",
+  "fix": "The limit was removed; measured again at the three widths in English, Arabic and German, nothing scrolls sideways.",
+  "test": "measured in the browser with Google's real button",
+  "ev": "Directly reproduced"
  }
 ]
