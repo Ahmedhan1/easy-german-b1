@@ -188,8 +188,32 @@ def read_grammar(texts):
         g["rd"] = [t["id"] for t in texts if t.get("gram") and rx.search(t["gram"])][:6]
     pos = {g["id"]: i for i, g in enumerate(out)}
     for g in out: assert "xt" not in g or (g["xt"] in pos and "xt" not in out[pos[g["xt"]]] and out[pos[g["xt"]]]["lv"] == g["lv"]), g["id"]
-    gram_steps(out)
+    gram_steps(out); gram_de(out)
     return out
+
+
+def gram_de(G):
+    """content/learn/notes_de.txt: the German wording of every note, beside the Arabic and the English one (nothing may be missing)"""
+    D, cur = {}, None
+    for ln in open(os.path.join(SRC, "notes_de.txt"), encoding="utf-8"):
+        ln = ln.rstrip("\n")
+        if ln.startswith("# "): cur = D.setdefault(ln[2:].strip(), {}); continue
+        if ln.strip(): k, v = ln.split("|", 1); assert v.strip() and k not in cur, ln; cur[k] = v.strip()
+    for g in G:
+        N = D.get(g["id"], {}); used = set()
+        def de(k):
+            assert k in N, f'notes_de.txt: {g["id"]} {k} is missing'
+            used.add(k); return N[k]
+        g["r"]["de"], g["a"]["de"] = de("r"), de("a")
+        for i, s in enumerate(g["s"]): s["de"] = de(f"s{i}")
+        for i, x in enumerate(g["x"]): x.append(de(f"x{i}"))
+        for i, q in enumerate(q for q in g["q"] if "x" in q): q["x"]["de"] = de(f"q{i}")
+        for i, h in enumerate(g["t"]["h"]):
+            if isinstance(h, list): h.append(de(f"h{i}"))
+        for i, r in enumerate(g["t"]["r"]):
+            for j, c in enumerate(r):
+                if isinstance(c, list): c.append(de(f"c{i}.{j}"))
+        assert used == set(N), f'notes_de.txt: {g["id"]} has unknown keys {set(N) - used}'
 
 
 def gram_steps(G):
