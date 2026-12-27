@@ -53,7 +53,7 @@ const size = (buf) => { // PNG / JPEG width×height
   const shop = await (await get('/shop/')).text(), sg = JSON.parse(shop.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
   const prod = sg.find((x) => x['@type'] === 'Product'), faq = sg.find((x) => x['@type'] === 'FAQPage');
   ok('shop: product with prices in EGP, FAQ and breadcrumb in JSON-LD', prod?.offers?.priceCurrency === 'EGP' && +prod.offers.lowPrice > 0 && faq?.mainEntity?.length >= 3 && sg.some((x) => x['@type'] === 'BreadcrumbList'));
-  ok('shop: the FAQ is in the HTML before JavaScript', (shop.match(/<details>/g) || []).length >= 3);
+  ok('shop: the FAQ is in the HTML before JavaScript', (shop.match(/<details[ >]/g) || []).length >= 3);
   const llms = await (await get('/llms.txt')).text();
   ok('llms.txt names the PDF shop', /dabeideutsch\.com\/shop\//.test(llms));
   console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);

@@ -9,7 +9,8 @@ export function reportError(error: unknown) {
     error instanceof Error ? `${error.message} | ${error.stack?.split("\n")[1]?.trim() ?? ""}` : String(error);
   if (!message || IGNORED.test(message) || sent++ >= MAX_REPORTS) return;
   const report = {
-    path: location.pathname + location.hash,
+    // the token of a private link stays with its reader
+    path: location.pathname + location.hash.replace(/[0-9a-f]{20,}/g, "…"),
     msg: message.slice(0, 600),
     ua: navigator.userAgent.slice(0, 200),
   };

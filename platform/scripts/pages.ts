@@ -2,6 +2,7 @@
 export const PAGES = [
   "/account/",
   "/account/reset/",
+  "/parent/",
   "/shop/",
   "/shop/checkout/",
   "/shop/orders/",

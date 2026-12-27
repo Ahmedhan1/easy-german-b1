@@ -7,13 +7,14 @@
  *
  * `vite build` then adds the new pages. With --staging the copy tells search engines to stay away.
  */
-import { cpSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, readdirSync, readFileSync, realpathSync, rmSync, writeFileSync } from "node:fs";
 import { join, relative } from "node:path";
 import { transform } from "esbuild";
 import { isMediaPath } from "../src/edge/media-paths";
 import { PAGES } from "./pages";
 
-const SOURCE = join(import.meta.dir, "../../10_platform/public");
+// a link would be copied as a link, and the steps below would then change the originals
+const SOURCE = realpathSync(join(import.meta.dir, "../../10_platform/public"));
 const TARGET = join(import.meta.dir, "../dist");
 const NOT_COPIED = new Set([
   "/_worker.js",

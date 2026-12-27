@@ -4,7 +4,7 @@
  */
 const HOME = "/app/";
 const PLAN = /^[a-z0-9_-]{1,40}$/i;
-const ORDER = /^\/shop\/orders\/\?id=DD[A-Z2-9]{8}(?:&new=1)?$/;
+const ORDER = /^\/shop\/orders\/\?id=DD[A-Z2-9]{6}(?:&new=1)?$/;
 const PATH = /^\/(?!\/)[\w/-]*$/;
 
 export function destinationAfterSignIn(search: string, family?: string): string {

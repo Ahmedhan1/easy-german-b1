@@ -1,4 +1,5 @@
 import type { Catalog, MyOrders, Order } from "../../../shop/types";
+import { signOut } from "../../lib/api";
 import type { Language, Localized } from "../../lib/language";
 
 interface Failure {
@@ -40,11 +41,7 @@ export const uploadReceipt = (language: Language, id: string, file: File, refere
 
 /** Leaves the account and comes back to `path` after the next sign-in. */
 export async function signOutFor(path: string) {
-  await fetch("/api/auth/logout", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: "{}",
-  }).catch(() => undefined);
+  await signOut();
   location.href = signInPath(path);
 }
 export const signInPath = (path: string) => `/account/?next=${encodeURIComponent(path)}`;

@@ -33,3 +33,8 @@ export async function get<T>(path: string): Promise<T | null> {
     return null;
   }
 }
+
+export async function signOut() {
+  const init = { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" };
+  await fetch("/api/auth/logout", init).catch(() => undefined);
+}

@@ -163,12 +163,15 @@ function Checkout({ catalog }: { catalog: Catalog }) {
   const lines = orderLines(catalog, cart);
   if (!lines.length) {
     return (
-      <EmptyCard
-        icon={<ShoppingCart aria-hidden className="size-11" />}
-        title={texts.empty}
-        href="/shop/"
-        action={texts.back}
-      />
+      <>
+        <h1 className="sr-only">{texts.checkout}</h1>
+        <EmptyCard
+          icon={<ShoppingCart aria-hidden className="size-11" />}
+          title={texts.empty}
+          href="/shop/"
+          action={texts.back}
+        />
+      </>
     );
   }
   const total = cartTotal(catalog, cart);

@@ -74,6 +74,7 @@ function Shop({ catalog }: { catalog: Catalog }) {
     const next = toggle(catalog, cart, item);
     setCart(next);
     saveCart(catalog, next);
+    if (item.t === "k") setOpen(true);
   };
   const loadMine = useCallback(async () => {
     if (!catalog.user) return;

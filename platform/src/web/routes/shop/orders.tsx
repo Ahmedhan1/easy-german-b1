@@ -43,7 +43,12 @@ function OrdersPage() {
     }
     if (!catalog || !mine) {
       const here = location.pathname + location.search;
-      return <EmptyCard title={texts.signInToSee} href={signInPath(here)} action={texts.signIn} />;
+      return (
+        <>
+          <h1 className="sr-only">{texts.orders}</h1>
+          <EmptyCard title={texts.signInToSee} href={signInPath(here)} action={texts.signIn} />
+        </>
+      );
     }
     const id = new URLSearchParams(location.search).get("id");
     if (!id) return <OrderList orders={mine.orders} />;

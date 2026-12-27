@@ -1,18 +1,25 @@
 /**
  * Creates the demo accounts of the staging copy through the site's own API, so every role can be tried:
  * a trainer, a subscribed student and a parent with one child. Safe to run again: existing accounts are left alone.
+ * Every book of the shop gets a sample PDF, never the real file, so that orders and downloads can be tried.
  *
- *   STAGING_ADMIN_PASSWORD=… DEMO_PASSWORD=… bun scripts/seed-staging.ts
+ *   STAGING_ADMIN_PASSWORD=… DEMO_PASSWORD=… CLOUDFLARE_API_TOKEN=… bun scripts/seed-staging.ts
  *
  * Made-up people only. The address is fixed, so this can never reach production.
  */
+import { readFile } from "node:fs/promises";
 import { env } from "node:process";
+import { BOOKS } from "../src/shop/books";
 
 const SITE = "https://dabei-staging.gymio-lic.workers.dev";
 /** Accepted by Cloudflare's public test secret, which only staging uses. */
 const BOT_CHECK = "XXXX.DUMMY.TOKEN.XXXX";
-const { STAGING_ADMIN_PASSWORD, DEMO_PASSWORD } = env;
-if (!STAGING_ADMIN_PASSWORD || !DEMO_PASSWORD) throw new Error("STAGING_ADMIN_PASSWORD and DEMO_PASSWORD are needed");
+const UPLOADS =
+  "https://api.cloudflare.com/client/v4/accounts/4679bb21f13d7a85e83c68ea96972c34/r2/buckets/dabei-staging-uploads/objects";
+const { STAGING_ADMIN_PASSWORD, DEMO_PASSWORD, CLOUDFLARE_API_TOKEN } = env;
+if (!STAGING_ADMIN_PASSWORD || !DEMO_PASSWORD || !CLOUDFLARE_API_TOKEN) {
+  throw new Error("STAGING_ADMIN_PASSWORD, DEMO_PASSWORD and CLOUDFLARE_API_TOKEN are needed");
+}
 
 interface Answer {
   ok?: boolean;
@@ -95,4 +102,15 @@ if (!children.length) {
   const created = await parent.visitor.call("/api/me/family", child);
   if (!created.ok) throw new Error(`child: ${created.error}`);
 }
+
+async function upload(key: string, body: BodyInit, type: string) {
+  const headers = { Authorization: `Bearer ${CLOUDFLARE_API_TOKEN}`, "Content-Type": type };
+  const response = await fetch(`${UPLOADS}/${key}`, { method: "PUT", headers, body });
+  if (!response.ok) throw new Error(`${key}: ${response.status} ${await response.text()}`);
+}
+const sample = await readFile(new URL("../../10_platform/tests/fixtures/test.pdf", import.meta.url));
+await Promise.all(BOOKS.map(({ band }) => upload(`pdf/band${band}.pdf`, sample, "application/pdf")));
+const bands = BOOKS.map(({ band, code }) => ({ band, code, pages: 3, bytes: sample.byteLength }));
+await upload("pdf/manifest.json", JSON.stringify({ bands }), "application/json");
+
 console.log("staging accounts ready: trainer@example.com, student@example.com, parent@example.com, child adam-demo");
