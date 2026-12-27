@@ -10,17 +10,21 @@ const int = (v, d = 0) => (Number.isFinite(+v) ? Math.round(+v) : d);
 /** length of a subscription in days: whole days when given, else months (a month = 30 days, a year = 365); 1.4 months = 42 days */
 const spanDays = (/** @type {any} */ m, /** @type {any} */ days = 0) => { if (int(days) > 0) return Math.min(1100, int(days)); const x = +m > 0 ? +m : 3; return Math.max(1, Math.min(1100, Math.round(x * 30) + 5 * Math.floor(x / 12))); };
 const b64u = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
-/** a set-up step that several parts of one request ask for at the same time runs once (a failed one is tried again) @type {Map<string, Promise<any>>} */ const ONCE = new Map();
-const once = (/** @type {string} */ k, /** @type {() => Promise<any>} */ f) => { let p = ONCE.get(k); if (!p) { p = f(); ONCE.set(k, p); p.finally(() => ONCE.delete(k)).catch(() => {}); } return p; };
+/** A set-up step that several parts of one request ask for at the same time runs once (a failed one is tried again). Only inside one request: Cloudflare
+ * does not let a request wait for a promise that another request started (it failed with «created by a request that has since ended» under load).
+ * For the same reason no promise is ever kept in a variable of this file – only finished values. */
+const ONCE = /** @type {WeakMap<any, Map<string, Promise<any>>>} */ (new WeakMap());
+const once = (/** @type {any} */ DB, /** @type {string} */ k, /** @type {() => Promise<any>} */ f) => { const M = ONCE.get(DB); if (!M) return f(); let p = M.get(k); if (!p) { p = f(); M.set(k, p); p.catch(() => M.delete(k)); } return p; };
 // The tables that the site makes by itself: what was made is remembered in service_state («tables», name → fingerprint of its own
 // code), so that a freshly started Worker asks once instead of sending about 25 CREATE / ALTER statements before the first answer.
 // A changed function has another fingerprint and runs again; a missing table clears the note (oops).
-let tablesSeen = /** @type {Promise<Record<string, string>>|null} */ (null);
+let tablesSeen = /** @type {Record<string, string>|null} */ (null);
 const fprint = (/** @type {string} */ t) => { let h = 2166136261; for (let i = 0; i < t.length; i++) h = Math.imul(h ^ t.charCodeAt(i), 16777619); return (h >>> 0).toString(36) + t.length.toString(36); };
 /** @param {any} DB @param {string} k @param {(x: any) => Promise<any>} fn @param {any} arg @param {string} [more] texts used by fn that are written elsewhere */
-const setUp = (DB, k, fn, arg, more = "") => once(k, async () => {
-  if (!tablesSeen) tablesSeen = DB.prepare("SELECT v FROM service_state WHERE k = 'tables'").first().then((/** @type {any} */ r) => (r && JSON.parse(r.v)) || {}).catch(() => ({}));
-  const T = await /** @type {Promise<Record<string, string>>} */ (tablesSeen), h = fprint(String(fn) + more); if (T[k] === h) return;
+const setUp = (DB, k, fn, arg, more = "") => once(DB, k, async () => {
+  // a busy database is a fault, not «no tables yet»: otherwise every request would send all CREATE statements to it
+  if (!tablesSeen) { const v = await DB.prepare("SELECT v FROM service_state WHERE k = 'tables'").first().then((/** @type {any} */ r) => (r && JSON.parse(r.v)) || {}).catch((/** @type {any} */ e) => { if (/no such table/i.test(String((e && e.message) || e)) || e instanceof SyntaxError) return {}; throw e; }); tablesSeen = tablesSeen || v; }
+  const T = /** @type {Record<string, string>} */ (tablesSeen), h = fprint(String(fn) + more); if (T[k] === h) return;
   if ((await fn(arg)) === false) return; T[k] = h;
   await DB.prepare("INSERT INTO service_state (k, v, at) VALUES ('tables', json_object(?1, ?2), ?3) ON CONFLICT(k) DO UPDATE SET v = json_set(service_state.v, '$.' || ?1, ?2), at = excluded.at").bind(k, h, new Date().toISOString()).run().catch(() => {});
 });
@@ -50,7 +54,7 @@ const oneRead = (env) => {
       first: async (/** @type {string|undefined} */ c) => { if (!sel) return write(() => (c === undefined ? st.first() : st.first(c)), [tableOf(q)]); const r = ((await all()).results || [])[0]; return r === undefined ? null : c === undefined ? r : r[c] === undefined ? null : r[c]; } };
     raw.set(w, st); SQLS.set(w, q); return w; };
   const DB = { prepare: (/** @type {string} */ q) => wrap(db.prepare(q), q, q), batch: (/** @type {any[]} */ l) => write(() => db.batch(l.map((x) => raw.get(x) || x)), l.map((x) => { const q = SQLS.get(x) || ""; return /^\s*SELECT\b/i.test(q) ? "-" : tableOf(q); })), exec: (/** @type {string} */ q) => write(() => db.exec(q), [""]) };
-  return Object.assign(Object.create(env), { DB, ONE: true });
+  ONCE.set(DB, new Map()); return Object.assign(Object.create(env), { DB, ONE: true });
 };
 /** asks already now for something that is needed in a moment: it travels with the other reads of the same moment (oneRead keeps the answer), instead of
  * one more way to the database afterwards. Every way costs 20–100 ms, and the database serves only a limited number of them a second. @param {any} env @param {(() => Promise<any>)[]} fs */
@@ -61,9 +65,9 @@ const cookies = (req) => Object.fromEntries((req.headers.get("Cookie") || "").sp
 const LANGS = ["ar", "en", "de"];
 const lang = (v) => (LANGS.includes(v) ? v : "ar");
 
-const HK = /** @type {Map<string, Promise<CryptoKey>>} */ (new Map());   // the key is prepared once
+const HK = /** @type {Map<string, CryptoKey>} */ (new Map());   // the key is prepared once
 async function hmac(secret, msg) {
-  const k = await (HK.get(secret) || (HK.size > 20 && HK.clear(), HK.set(secret, crypto.subtle.importKey("raw", enc.encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"])), HK.get(secret)));
+  let k = HK.get(secret); if (!k) { k = await crypto.subtle.importKey("raw", enc.encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]); if (HK.size > 20) HK.clear(); HK.set(secret, k); }
   return b64u(await crypto.subtle.sign("HMAC", k, enc.encode(msg)));
 }
 function safeEq(a, b) { if (a.length !== b.length) return false; let r = 0; for (let i = 0; i < a.length; i++) r |= a.charCodeAt(i) ^ b.charCodeAt(i); return r === 0; }
@@ -1827,13 +1831,13 @@ const SEC_FROM = /** @type {Record<string, string>} */ ({ beruf: "A2", interview
 /** One file of the course (public/learn/lv/<level>/<section>.json) as text and, when somebody asks, read. The files change only with a new version of
  * the site, so an instance keeps the last ones (at most 6 MB of text) instead of reading the same 600 KB again for every learner; what is handed out is
  * never changed (courseFilter makes copies). @typedef {{ txt: string, obj: () => any }} LevelFile */
-const LVF = { size: 0, m: /** @type {Map<string, Promise<LevelFile | null>>} */ (new Map()), n: /** @type {Map<string, number>} */ (new Map()) };
+const LVF = { size: 0, m: /** @type {Map<string, LevelFile>} */ (new Map()) };
 /** @param {Env} env @param {string} b @param {string} n @returns {Promise<LevelFile | null>} */
-const levelFile = (env, b, n) => { const k = b + "/" + n, hit = LVF.m.get(k); if (hit) { LVF.m.delete(k); LVF.m.set(k, hit); return hit; }
-  const p = env.ASSETS.fetch(new Request(`https://assets.local/learn/lv/${k}.json`)).then(async (/** @type {Response} */ r) => { if (!r.ok) return null; const txt = await r.text(); let o = /** @type {any} */ (null);
-    LVF.n.set(k, txt.length); LVF.size += txt.length; for (const x of LVF.m.keys()) { if (LVF.size <= 6e6) break; if (x !== k && LVF.n.has(x)) { LVF.size -= LVF.n.get(x) || 0; LVF.n.delete(x); LVF.m.delete(x); } }
-    return { txt, obj: () => (o = o || JSON.parse(txt)) }; });
-  LVF.m.set(k, p); p.then((/** @type {any} */ x) => { if (!x) LVF.m.delete(k); }, () => LVF.m.delete(k)); return p; };
+const levelFile = async (env, b, n) => { const k = b + "/" + n, hit = LVF.m.get(k); if (hit) { LVF.m.delete(k); LVF.m.set(k, hit); return hit; }
+  const r = await env.ASSETS.fetch(new Request(`https://assets.local/learn/lv/${k}.json`)); if (!r.ok) return null;
+  const txt = await r.text(); let o = /** @type {any} */ (null); const F = { txt, obj: () => (o = o || JSON.parse(txt)) };
+  if (!LVF.m.has(k)) { LVF.m.set(k, F); LVF.size += txt.length; for (const [x, y] of LVF.m) { if (LVF.size <= 6e6 || x === k) break; LVF.size -= y.txt.length; LVF.m.delete(x); } }
+  return F; };
 /** the later sections this student has already worked in @param {Env} env @param {any} u */
 const workKinds = (env, u) => env.DB.prepare("SELECT k FROM student_work WHERE user_id = ?1 AND k IN ('beruf','interview','hire') UNION SELECT 'hire' FROM submissions s JOIN assignments a ON a.id = s.assignment_id WHERE s.user_id = ?1 AND a.level = 'HIRE'").bind(u.id).all();
 async function secByLevel(env, u, e, sec) {

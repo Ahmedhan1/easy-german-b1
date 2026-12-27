@@ -28,4 +28,7 @@ ok(`worker: strict-mode errors do not grow (${strict} ≤ ${limit})`, strict <= 
 // inside a request env inherits its bindings (Object.create): a copy with {...env} loses all of them (27 Dec 2026, magazine)
 const copies = readFileSync(join(ROOT, 'public/_worker.js'), 'utf8').split('\n').map((l, i) => [i + 1, l]).filter(([, l]) => /\{\s*\.\.\.env\b|Object\.assign\(\{\},\s*env\b/.test(l.replace(/\/\/.*$/, '')) && !/ops\(env\.LIC/.test(l));
 ok('worker: env is never copied with a spread', !copies.length, copies.map(([n]) => 'line ' + n).join(', '));
+// Cloudflare refuses to wait in one request for a promise that another request started: under load that was a 500 (load test, 27 Dec 2026). Variables of the file keep finished values only
+const kept = readFileSync(join(ROOT, 'public/_worker.js'), 'utf8').split('\n').map((l, i) => [i + 1, l]).filter(([, l]) => /^(?:const|let) \w+ = [^=]*Promise</.test(l) && !/=>/.test(l) && !/WeakMap/.test(l));
+ok('worker: no variable of the file keeps a promise', !kept.length, kept.map(([n]) => 'line ' + n).join(', '));
 console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);

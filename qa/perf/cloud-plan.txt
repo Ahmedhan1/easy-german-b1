@@ -1,7 +1,6 @@
 base https://dabei-load-test.pages.dev
-# run 4: course files are read once per server instance, ready text is joined instead of written again (half of the computing time)
+# run 5: no request waits for a promise of another request; a busy database is never taken for an empty one
 step 1
 step 250
-step 250 10
-step 500 10
+step 500 30
 step 1000 60
