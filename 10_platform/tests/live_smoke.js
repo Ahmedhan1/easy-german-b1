@@ -23,7 +23,8 @@ const PAGES = ['/', '/app/', '/account/', '/test/', '/shop/', '/trial/', '/verif
   //    the voices w, m, g, b (kids, C1) are served by the books host
   const far = (k) => 'wmgb'.includes(k[0]);
   for (const [f, disk, url] of [...['app/learn.js', 'learn/voice.json', 'test/score.js', ...picks.filter((k) => !far(k)).map((k) => 'voice/' + k + '.mp3')].map((f) => [f, path.join(PUB, f), MAIN + '/' + f]), ...picks.filter(far).map((k) => [k + '.mp3', path.join(__dirname, '../../05_digital/scale/voice', k + '.mp3'), BK + '/_dabei/voice/' + k + '.mp3'])]) {
-    const a = sha(fs.readFileSync(disk)), b = sha(await live(url));
+    // a script is asked for with its version (?v=…); the address without it may be an older copy in the cache for a day and no page uses it
+    const ver = /^app\//.test(f) ? ((await live(MAIN + '/app/')).toString().match(new RegExp(path.basename(f).replace('.', '\\.') + '(\\?v=[a-z0-9]+)')) || [])[1] || '' : '', a = sha(fs.readFileSync(disk)), b = sha(await live(url + ver));
     ok(`deployed = this checkout: ${f}`, a === b, a + ' / live ' + b);
   }
   // … and the learning content stays for subscribers: a visitor gets exactly 403 «subscribers only», never the file, never
