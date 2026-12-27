@@ -82,7 +82,7 @@ KX = {"ar": ["أنشئ حساب ولي أمر مجانًا", "كتب الأطف�
 def kids_books(lang):
     x = KX[lang]
     return ('<section style="padding-top:0"><div class="wrap"><div class="card" style="display:flex;gap:22px;flex-wrap:wrap;align-items:center">' + "".join(f'<img src="/learn/img/books/kids-{l}.webp" alt="Deutsch für Kinder {n}" width="170" height="240" loading="lazy" style="border-radius:10px;box-shadow:0 10px 26px rgba(20,30,60,.22)">' for n, l in ((1, "a1"), (2, "a2")))
-      + f'<div style="flex:1;min-width:240px"><h2 style="font-size:26px">{x[1]}</h2><p>{x[2]}</p><a class="btn navy" href="/account/?as=parent#register">{x[0]}</a></div></div><h2 style="font-size:26px;margin:34px 0 14px">{x[3]}</h2><div class="grid g3">' + "".join(f'<div class="card"><h3 class="mt0">{a}</h3><p class="muted" style="margin:0">{b}</p></div>' for a, b in x[4:]) + "</div></div></section>")
+      + f'<div style="flex:1 1 240px;min-width:min(240px,100%)"><h2 style="font-size:26px">{x[1]}</h2><p>{x[2]}</p><a class="btn navy" href="/account/?as=parent#register">{x[0]}</a></div></div><h2 style="font-size:26px;margin:34px 0 14px">{x[3]}</h2><div class="grid g3">' + "".join(f'<div class="card"><h3 class="mt0">{a}</h3><p class="muted" style="margin:0">{b}</p></div>' for a, b in x[4:]) + "</div></div></section>")
 
 def loc(p, lang):
     """the page in one language: English replaces the texts it has; source links keep their URL (None = keep the original label)"""

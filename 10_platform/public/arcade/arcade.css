@@ -18,7 +18,7 @@ main{max-width:1100px;margin:0 auto;padding:20px 16px 60px}main:focus{outline:no
 .st{background:#0F1628;border:1px solid rgba(255,255,255,.07);border-radius:18px;padding:14px 16px}.st b{display:block;font:800 22px var(--fl)}.st span{font-size:14px;color:#9AA6C1}
 .st .bar{height:8px;border-radius:9px;background:rgba(255,255,255,.08);margin-top:8px;overflow:hidden}.st .bar i{display:block;height:100%;background:linear-gradient(90deg,#16834F,#4ADE80)}
 .note{background:#131B31;border:1px solid rgba(242,183,5,.35);border-radius:18px;padding:16px 18px;margin:0 0 20px}.note h2{font-size:19px;margin:0 0 6px}.note p{margin:0 0 12px;color:#C6CEE0}
-.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:16px}
 .game{position:relative;border-radius:22px;overflow:hidden;background:#0F1628;border:1px solid rgba(255,255,255,.07);display:flex;flex-direction:column;min-height:330px}
 .game .art{aspect-ratio:16/9;background:#1A2340 center/cover no-repeat;position:relative}.game .art::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,#0F1628)}
 .game .bd{padding:4px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}.game h3{font:800 21px var(--fl);margin:0}.game p{margin:0;color:#9AA6C1;font-size:15px}

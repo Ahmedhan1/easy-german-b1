@@ -1,0 +1,10 @@
+// One step of the load test (started by steps.mjs): what learners do in the first minute, and trainers with their work list. Local copy only.
+import http from 'k6/http'; import { check, sleep } from 'k6'; import { Trend, Counter } from 'k6/metrics';
+const B = __ENV.BASE, D = JSON.parse(open(__ENV.USERS)), V = +__ENV.V; if (!/^http:\/\/127\.0\.0\.1:\d+$/.test(B)) throw new Error('local copy only');
+const T = V >= 20 ? Math.max(1, Math.round(V / 20)) : 0;   // one trainer for twenty learners
+export const options = { scenarios: { learners: { executor: 'constant-vus', vus: V, duration: __ENV.HOLD, gracefulStop: '4s', exec: 'learner' }, ...(T ? { trainers: { executor: 'constant-vus', vus: T, duration: __ENV.HOLD, gracefulStop: '4s', exec: 'trainer' } } : {}) }, summaryTrendStats: ['avg', 'med', 'p(75)', 'p(90)', 'p(95)', 'p(99)', 'max'], discardResponseBodies: true };
+const rd = new Trend('read_ms'), wr = new Trend('write_ms'), tr = new Trend('trainer_ms'), lost = new Counter('failed_writes');
+export function learner() { const c = D.s[(__VU * 7 + __ITER) % D.s.length], h = { headers: { cookie: c, origin: B, 'content-type': 'application/json' }, timeout: '20s' };
+  const r = http.batch([['GET', B + '/app/', null, h], ['GET', B + '/api/me?pre=1&l=ar', null, h], ['GET', B + '/api/me/words', null, h]]); r.forEach((x) => rd.add(x.timings.duration)); check(r, { read: (x) => x.every((y) => y.status === 200) }); sleep(0.5 + Math.random());
+  const w = http.post(B + '/api/me/learn', JSON.stringify({ data: { gram: { 'a1-praesens': 1 + (__ITER % 100) } } }), h); wr.add(w.timings.duration); if (!check(w, { saved: (x) => x.status === 200 })) lost.add(1); sleep(1.5 + Math.random() * 2); }
+export function trainer() { const c = D.t[__VU % D.t.length], h = { headers: { cookie: c, origin: B }, timeout: '20s' }; const r = http.batch([['GET', B + '/api/admin/desk', null, h], ['GET', B + '/api/admin/queue', null, h]]); r.forEach((x) => tr.add(x.timings.duration)); check(r, { 'work list': (x) => x.every((y) => y.status === 200) }); sleep(3 + Math.random() * 2); }

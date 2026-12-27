@@ -5,7 +5,7 @@
   "scripts": {
     "qa:list": "node qa/run.mjs all --list",
     "qa:registry": "node qa/registry.mjs",
-    "qa:setup": "npm ci --prefix qa/tooling --ignore-scripts",
+    "qa:setup": "bash qa/tooling/setup.sh",
     "qa:all": "node qa/run.mjs all",
     "qa:smoke": "node qa/run.mjs smoke",
     "qa:unit": "node qa/run.mjs unit",

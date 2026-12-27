@@ -89,7 +89,7 @@
 .ldl{display:block;width:100%;text-align:left;background:none;border:0;border-radius:4px;padding:6px 8px;margin:0 -8px;font:600 15px "JetBrains Mono",monospace;color:#1D1A14;cursor:pointer;min-height:40px}
 .ldl small{display:block;font:500 13px var(--f);color:#5D5648}.ldl:hover{background:rgba(242,183,5,.25)}.ldl.sel{background:rgba(224,53,63,.2);outline:2px solid var(--lred)}
 /* interview */
-.lqs{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.lqs{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))}
 .lq{text-align:start;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);color:#fff;border-radius:14px;padding:12px 14px;cursor:pointer;font:600 16px var(--f);min-height:52px}
 .lq span[lang=de]{display:block;text-align:left}.lq small{display:block;color:#AEB8D0;font-weight:500;font-size:13px}.lq:hover{border-color:var(--lgold);background:rgba(242,183,5,.12)}.lq.done{opacity:.6}.lq.done::after{content:" ✓";color:var(--lgreen)}
 .lnotes{list-style:none;padding:0;margin:0;display:grid;gap:8px}.lnotes li{background:var(--lpaper);color:#1D1A14;border-radius:4px;padding:10px 12px}.lnotes p{margin:0;font-family:"JetBrains Mono",monospace;font-size:14px;text-align:left}.lnotes small{color:#5D5648}

@@ -24,7 +24,7 @@
 .pubcta{text-align:center;background:linear-gradient(135deg,#FFF4CC,#fff)}.pubcta .btn{margin:4px}
 .pubw .rel h2{font-size:22px;margin:0 0 8px}.pubw .rel a{display:block;padding:10px 0;border-bottom:1px solid var(--line);text-decoration:none;font-weight:600}.pubw .rel a:hover{color:var(--red)}
 .pubw .rel a small{display:block;font-weight:500;color:var(--muted);text-align:start}[dir=rtl] .pubw .rel a small[dir=ltr]{text-align:right}
-.cols2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:0 28px}
+.cols2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:0 28px}
 .chips{display:flex;gap:10px;flex-wrap:wrap}.chips a{background:#1E2A44;color:#fff;border-radius:999px;padding:8px 18px;font-weight:800;text-decoration:none}
 .pubw [id]{scroll-margin-top:90px}
 @media(max-width:620px){
