@@ -106,8 +106,6 @@ const SOCIAL = [
   ["tiktok", "TikTok", /^https:\/\/(www\.)?tiktok\.com\/@/],
   ["youtube", "YouTube", /^https:\/\/(www\.)?youtube\.com\//],
 ] as const;
-const LINK = "block py-[3px] hover:text-white max-[900px]:flex max-[900px]:min-h-11 max-[900px]:items-center";
-
 const Heading = ({ children }: { children: ReactNode }) => (
   <p className="mb-3 text-[15px] font-bold text-white not-first:mt-3.5">{children}</p>
 );
@@ -120,7 +118,7 @@ function Phones({ phones, message }: { phones: Phone[] | undefined; message: str
       target="_blank"
       rel="noopener"
       dir="ltr"
-      className={`font-latin rtl:text-end ${LINK}`}
+      className="font-latin max-[900px]:flex! max-[900px]:min-h-11 max-[900px]:items-center rtl:text-end"
     >
       {number}
     </a>
@@ -154,13 +152,13 @@ export function SiteFooter() {
   const sales = phones.sales?.find((phone) => phone.whatsapp) ?? phones.sales?.[0];
   const list = (paths: readonly string[], labels: readonly string[]) =>
     paths.map((path, index) => (
-      <a key={path} href={localizedPath(path, language)} className={LINK}>
+      <a key={path} href={localizedPath(path, language)}>
         {labels[index]}
       </a>
     ));
   return (
     <>
-      <footer className="bg-footer pt-14 pb-7 text-[14.5px] text-on-footer">
+      <footer className="bg-footer pt-14 pb-7 text-[14.5px] text-on-footer [&_a]:block [&_a]:py-[3px] [&_a:hover]:text-white">
         <div className="mx-auto max-w-[1200px] px-[22px]">
           <div className="grid grid-cols-[1.5fr_repeat(4,1fr)] gap-7 max-[800px]:grid-cols-2">
             <div>
@@ -189,16 +187,12 @@ export function SiteFooter() {
               <Heading>{texts.support}</Heading>
               <Phones phones={phones.support} message={message} />
               <Heading>{texts.help}</Heading>
-              <a href="/contact" className={LINK}>
-                {texts.contact}
-              </a>
-              <a href="/privacy" className={LINK}>
-                {texts.privacy}
-              </a>
+              <a href="/contact">{texts.contact}</a>
+              <a href="/privacy">{texts.privacy}</a>
               {social.length > 0 && <Heading>{texts.follow}</Heading>}
               {social.map(([key, name]) => (
-                <a key={key} href={links[key]} target="_blank" rel="noopener me" className={`font-latin ${LINK}`}>
-                  {name}
+                <a key={key} href={links[key]} target="_blank" rel="noopener me">
+                  <span className="font-latin">{name}</span>
                 </a>
               ))}
             </div>
