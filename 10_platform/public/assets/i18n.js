@@ -89,7 +89,13 @@ window.DD_SITE = "https://dabeideutsch.com";
   const q = new URLSearchParams(location.search).get("lang");
   let cur = LANGS.includes(q) ? q : (() => { try { return localStorage.getItem("dd_lang"); } catch { return null; } })();
   const chosen = LANGS.includes(cur);
-  const countryLang = document.documentElement.dataset.marketLang;
+  // The first language of a new visitor follows the place, told by the clock of the device: Egypt or unknown = the browser's language,
+  // Arab countries = Arabic, Germany and Austria = German, elsewhere German for German browsers and otherwise English. (It was written
+  // into the page by the server before; now every open page is a plain file, so a visit costs none of the daily server requests.)
+  const countryLang = (() => { let z = ""; try { z = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch {}
+    if (!/^(Africa|America|Antarctica|Asia|Atlantic|Australia|Europe|Indian|Pacific)\//.test(z) || z === "Africa/Cairo") return "";
+    if (/\/(Riyadh|Dubai|Qatar|Bahrain|Muscat|Amman|Baghdad|Kuwait|Damascus|Beirut|Gaza|Hebron|Aden|Tripoli|Tunis|Algiers|Casablanca|El_Aaiun|Khartoum|Nouakchott|Mogadishu|Djibouti|Comoro)$/.test(z)) return "ar";
+    return /\/(Berlin|Busingen|Vienna|Vaduz)$/.test(z) || /^de/i.test(navigator.language || "") ? "de" : "en"; })();
   const root = document.documentElement, forced = root.getAttribute("data-force-lang");
   // First visit: a page written in one language stays as it is, wherever the reader is. Search engines visit from the USA:
   // sent on by country, they never saw the Arabic pages (24 December 2026). They get the page as it is written (tests/bots.js).

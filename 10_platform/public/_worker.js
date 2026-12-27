@@ -1164,12 +1164,14 @@ async function api(req, env, ctx, p) {
   // request instead of six. Each part runs through its normal handler with this request's cookie.
   if (p === "/api/me" && req.method === "GET" && new URL(req.url).searchParams.get("pre") === "1") {
     env = oneRead(env); getSettings(env).catch(() => null);   // read once for everybody below
-    const get = async (/** @type {string} */ path) => { try { const u = new URL(path, req.url), x = await studentApi(new Request(u, { headers: req.headers }), env, u.pathname, ctx); return x && x.status === 200 ? [path, await x.json()] : null; } catch { return null; } };
+    const get = async (/** @type {string} */ path) => { try { const u = new URL(path, req.url), x = await (path === "/api/config" ? api(new Request(u, { headers: req.headers, cf: req.cf }), env, ctx, path) : studentApi(new Request(u, { headers: req.headers }), env, u.pathname, ctx)); return x && x.status === 200 ? [path, await x.json()] : null; } catch { return null; } };
     const ql = new URL(req.url).searchParams.get("l"), first = ql ? ["/api/me/learn", "/api/me/continue", "/api/me/assignments", "/api/me/day?l=" + lang(ql)].map((x) => /** @type {[string, Promise<any>]} */ ([x, get(x)])) : [];   // asked at the same time as the account itself
     const r = await studentApi(req, env, p, ctx); if (!r || r.status !== 200) return r;
     const me = await r.json(), lv = me.level ? String(me.level).slice(0, 2).toUpperCase() : "";
     if (!me.ok) return json(me);
     const paths = ["/api/me/learn", ...(me.enrollment ? ["/api/me/continue", "/api/me/assignments", "/api/me/day?l=" + lang(new URL(req.url).searchParams.get("l") || me.user.lang), ...(CWEEKS[lv] ? ["/api/me/course?lv=" + lv] : [])] : [])];
+    const sp = new URL(req.url).searchParams; if (sp.get("c") === "1") paths.push("/api/config");
+    if (sp.get("v") === "1") { const m = meter(env, "activity_visit").catch(() => {}); if (ctx && ctx.waitUntil) ctx.waitUntil(m); }
     me.pre = Object.fromEntries((await Promise.all(paths.map((x) => (first.find((f) => f[0] === x) || [x, get(x)])[1]))).flatMap((x) => (x ? [x] : [])));
     return json(me, 200, { "Cache-Control": "no-store" });
   }
@@ -1224,6 +1226,7 @@ async function api(req, env, ctx, p) {
     return r ? json({ ok: true, ...r }, 200, { "Cache-Control": "private, no-store" }) : json({ ok: false }, 404);
   }
   if (p === "/api/config" && Mth === "GET") {
+    if (new URL(req.url).searchParams.get("visit") === "1" && !(await limited(env, "activity:" + ip, 120, 3600))) await meter(env, "activity_visit");   // the first page of a visit is counted with this request instead of a second one
     const s = await getSettings(env), pub = /** @type {Record<string,any>} */ ({});
     PUBLIC_KEYS.forEach((k) => (pub[k] = s[k]));
     const region = market(req, env, /** @type {any} */ (s).shop?.fx);
@@ -3026,12 +3029,19 @@ async function courseTables0(env) {
 /** @param {Env} env */
 async function courseFiles(env) {
   if (courseFilesC) return courseFilesC;
-  const v = /** @type {Record<string, any>} */ ({});
-  await Promise.all(["grammar", "reading", "listening", "speaking", "writing", "fun", "exams"].map(async (n) => {
-    const r = await env.ASSETS.fetch(new Request("https://assets.local/learn/" + n + ".json")).catch(() => null);
-    v[n] = r && r.ok ? await r.json().catch(() => ({})) : {}; }));
-  if (Object.values(v).every((x) => Object.keys(x).length)) courseFilesC = v;
-  return v;
+  const r = await env.ASSETS.fetch(new Request("https://assets.local/learn/index.json")).catch(() => null), v = r && r.ok ? await r.json().catch(() => null) : null;
+  if (v && v.grammar) courseFilesC = v;
+  return v || {};
+}
+// the questions of one lesson: only the file of its level (and the word list for a vocabulary quiz), not the whole course
+const QFILE = /** @type {Record<string, string>} */ ({ gram: "grammar", read: "reading", hear: "listening", fun: "fun", test: "exams", voc: "reading" }), QFILES = new Map();
+/** @param {Env} env @param {string} lv @param {string} k @returns {Promise<Record<string, any>>} */
+async function quizFiles(env, lv, k) {
+  const n = QFILE[k]; if (!n || !CWEEKS[lv]) return {};
+  const one = async (/** @type {string} */ b) => { const x = b + "/" + n; let v = QFILES.get(x); if (v) return v;
+    const r = await env.ASSETS.fetch(new Request(`https://assets.local/learn/lv/${x}.json`)).catch(() => null); v = r && r.ok ? await r.json().catch(() => null) : null;
+    if (v) { if (QFILES.size > 7) QFILES.delete(QFILES.keys().next().value); QFILES.set(x, v); } return v || {}; };
+  const [a, c] = await Promise.all([one(lv), k === "voc" ? one("common") : /** @type {any} */ ({})]); return { [n]: { ...a, ...(k === "voc" ? { lex: c.lex } : {}) } };
 }
 /** @typedef {{ k: string, id: string, t: string, go: any[], r: number, opt?: boolean, hw?: boolean, w?: number }} CItem */
 // the course of one level for the sections of a plan (a section outside the plan is not part of the course, as on the page)
@@ -3977,7 +3987,7 @@ async function studentApi(req, env, p, ctx) {
     const b = await body(req, 2000), id = str(b.login, 120);
     if (!(await turnstileOk(env, b.ts, ip))) return json({ ok: false, error: msg(req, "ts") }, 403);
     if (!mailProvider(env)) return json({ ok: false, code: "nomail" }, 503);
-    const u = id ? await DB.prepare("SELECT * FROM users WHERE role = 'student' AND (phone IN (?1,?2,?3,?4,?5) OR email = ?6) ORDER BY (email = ?6) DESC, (phone = ?1) DESC, id LIMIT 1").bind(...phoneForms(id), normEmail(id)).first() : null;
+    const u = id ? await DB.prepare("SELECT * FROM users WHERE +role = 'student' AND (phone IN (?1,?2,?3,?4,?5) OR email = ?6) ORDER BY (email = ?6) DESC, (phone = ?1) DESC, id LIMIT 1").bind(...phoneForms(id), normEmail(id)).first() : null;
     // same answer whether or not the account exists (nobody can probe for accounts)
     if (u && u.email && !(await limited(env, "fgu:" + u.id, 3, 3600))) {
       const raw = await newToken(env, u.id, "reset", u.email, 36e5);
@@ -4002,7 +4012,7 @@ async function studentApi(req, env, p, ctx) {
     if ((lk && lk.n >= 40) || (await limited(env, "login:" + ip, 300, 900))) return json({ ok: false, error: msg(req, "many") }, 429);
     const b = await body(req, 3000), id = str(b.login, 120);
     // the number may be typed with or without the country code: the account whose password fits is meant
-    let u = null; for (const x of (await DB.prepare("SELECT * FROM users WHERE role = 'student' AND (phone IN (?1,?2,?3,?4,?5) OR email = ?6) ORDER BY (email = ?6) DESC, (phone = ?1) DESC, id LIMIT 3").bind(...phoneForms(id), normEmail(id)).all()).results || []) if (await checkPw(String(b.password || ""), /** @type {any} */ (x).pass)) { u = /** @type {any} */ (x); break; }
+    let u = null; for (const x of (await DB.prepare("SELECT * FROM users WHERE +role = 'student' AND (phone IN (?1,?2,?3,?4,?5) OR email = ?6) ORDER BY (email = ?6) DESC, (phone = ?1) DESC, id LIMIT 3").bind(...phoneForms(id), normEmail(id)).all()).results || []) if (await checkPw(String(b.password || ""), /** @type {any} */ (x).pass)) { u = /** @type {any} */ (x); break; }
     if (!u) u = await childLogin(env, id, String(b.password || ""));
     if (!u) { await limited(env, "lgf:" + ip, 1e9, 900); return json({ ok: false, error: b.lang ? Mfor(req, b).badlogin : msg(req, "badlogin") }, 403); }
     const fam = await familyOf(env, u.id);
@@ -4187,7 +4197,7 @@ async function studentApi(req, env, p, ctx) {
     const S = /** @type {any} */ (await courseState(env, u, lv, E)), x = courseItem(S, k, id);
     if (!x) return json({ ok: false, error: "not found" }, 404);
     if (x.it.lock) return json({ ok: false, error: "locked", lock: x.it.lock }, 403);
-    const Q = courseQuestions(await courseFiles(env), lv, k, id, L); if (!Q || !Q.length) return json({ ok: false, error: "not found" }, 404);
+    const Q = courseQuestions(await quizFiles(env, lv, k), lv, k, id, L); if (!Q || !Q.length) return json({ ok: false, error: "not found" }, 404);
     const seed = String(env.SECRET) + "|" + u.id + "|" + k + "|" + id;
     if (p === "/api/me/course/voc") return json({ ok: true, quiz_version: await quizVersion(seed, Q), items: Q.map((q, i) => cBare(q, seed + "|" + i)) });
     if (Mth !== "POST") return json({ ok: false }, 405);
@@ -4210,7 +4220,7 @@ async function studentApi(req, env, p, ctx) {
     const work = saveWork(DBc, u, k, lv, id, score, { q: workRows(Q.map((q, i) => [q.w ? "Satz bauen: " + (lang(b.lang) === "ar" ? q.m.ar : q.m.en) : q.t === "order" ? "Reihenfolge" : q.q, say(q, ans[i]), res[i], q.t === "order" ? q.o.join(q.w ? " " : " / ") : q.t === "rf" ? rfT(q.a) : q.o[q.a]])) });
     if (ctx && ctx.waitUntil) ctx.waitUntil(work); else await work;
     const S2 = S.gate ? /** @type {any} */ (await courseState(env, u, lv, E)) : S;
-    return json({ ok: true, score, pass, need: CPASS, n: Q.length, right, res, keys, next: S2.next, pct: S2.pct, waiting: S2.waiting });
+    return json({ ok: true, score, pass, need: CPASS, n: Q.length, right, res, keys, next: S2.next, pct: S2.pct, waiting: S2.waiting, ...(pass && !was ? { course: S2 } : {}) });
   }
   // exercises marked in the browser (dictation, speaking, mock exam, work German …) hand in what the student wrote or said
   if (p === "/api/me/work" && Mth === "POST") {
@@ -4318,7 +4328,10 @@ async function studentApi(req, env, p, ctx) {
       const ch = old && u.role === "student" ? learnDiff(old.data, keep) : [];
       if (ch.length) await DB.prepare("INSERT INTO activity (user_id, at, items) VALUES (?1,?2,?3)").bind(u.id, new Date(t).toISOString(), JSON.stringify(ch)).run();
       if (ch.length && Math.random() < 0.01) await DB.prepare("DELETE FROM activity WHERE at < ?1").bind(new Date(t - 400 * 864e5).toISOString()).run();   // kept for 400 days
-      return json({ ok: true, updated: t });
+      // the page needs the day right after this save (?day=language): it comes along, instead of two more requests
+      const dl = new URL(req.url).searchParams.get("day"), pre = /** @type {Record<string, any>} */ ({});
+      if (dl && enr) { const E1 = oneRead(env); await Promise.all(["/api/me/day?l=" + lang(dl), "/api/me/continue"].map(async (x) => { try { const u1 = new URL(x, req.url), y = await studentApi(new Request(u1, { headers: req.headers }), E1, u1.pathname, ctx); if (y && y.status === 200) pre[x] = await y.json(); } catch {} })); }
+      return json({ ok: true, updated: t, ...(dl ? { pre } : {}) });
     }
     return json({ ok: false, error: msg(req, "retry") }, 503);   // the page keeps its copy and sends it again by itself
   }
@@ -6485,23 +6498,25 @@ export default {
     // one section of the learning area in one request (/learn/pack/<file>.json?b=common,A1,…): the same per-level files
     // and the same checks as /learn/lv/<bucket>/<file>.json below, as a list in the order asked; a bucket this account
     // may not read comes back as {} (as the client treated the 403 before); none at all: 403. Half the Worker calls of asking each file.
-    const pk = p.match(/^\/learn\/pack\/([\w-]+)\.json$/);
+    // several sections in one request: /learn/pack/fun,reading.json → { fun: […], reading: […] } (a page that needs two asks once)
+    const pk = p.match(/^\/learn\/pack\/([\w-]+(?:,[\w-]+){0,6})\.json$/);
     if (pk && req.method === "GET") {
-      const E = env.SECRET ? await entitlements(env, req).catch(() => null) : null;
+      const db = /** @type {Env} */ (oneRead(env)), names = pk[1].split(","), E = env.SECRET ? await entitlements(db, req).catch(() => null) : null;
       const want = [...new Set(String(new URL(req.url).searchParams.get("b") || "").split(","))].filter((b) => /^(common|trial|teaser|paid|A1|A2|B1|B2|C1)$/.test(b)).slice(0, 8);
-      if (!E || !want.some((b) => mayRead(E, b, pk[1]))) return new Response(JSON.stringify({ ok: false, error: "subscribers only" }), { status: 403, headers: { "Content-Type": "application/json", "Cache-Control": "private, no-store" } });
-      const filtered = (b) => !E.all && mayRead(E, b, pk[1]) && CWEEKS[b] && ["grammar", "reading", "listening", "fun", "speaking", "writing", "exams"].includes(pk[1]);
-      const u = want.some(filtered) ? await userSession(env, req).catch(() => null) : null;
-      const parts = await Promise.all(want.map(async (b) => {
-        if (!mayRead(E, b, pk[1])) return {};
-        const r = await env.ASSETS.fetch(new Request(new URL("/learn/lv/" + b + "/" + pk[1] + ".json", req.url)));
+      if (!E || !want.some((b) => names.some((n) => mayRead(E, b, n)))) return new Response(JSON.stringify({ ok: false, error: "subscribers only" }), { status: 403, headers: { "Content-Type": "application/json", "Cache-Control": "private, no-store" } });
+      const filtered = (/** @type {string} */ b, /** @type {string} */ n) => !E.all && mayRead(E, b, n) && CWEEKS[b] && ["grammar", "reading", "listening", "fun", "speaking", "writing", "exams"].includes(n), any = want.some((b) => names.some((n) => filtered(b, n)));
+      const u = any ? await userSession(db, req).catch(() => null) : null, SM = /** @type {Record<string, Promise<any>>} */ ({});
+      const one = (/** @type {string} */ n) => Promise.all(want.map(async (b) => {
+        if (!mayRead(E, b, n)) return {};
+        const r = await env.ASSETS.fetch(new Request(new URL("/learn/lv/" + b + "/" + n + ".json", req.url)));
         if (!r.ok) return {};
-        if (!filtered(b)) return r.json();
-        const S = u ? await courseState(env, u, b, E).catch(() => null) : null;
-        return S ? courseFilter(pk[1], await r.json(), S, String(env.SECRET) + "|" + u.id) : {};
+        if (!filtered(b, n)) return r.json();
+        const S = u ? await (SM[b] = SM[b] || courseState(db, u, b, E).catch(() => null)) : null;
+        return S ? courseFilter(n, await r.json(), S, String(env.SECRET) + "|" + u.id) : {};
       }));
-      return new Response(JSON.stringify(parts), { status: 200, headers: { "Content-Type": "application/json; charset=utf-8",
-        ...(want.some(filtered) ? { "Cache-Control": "private, no-store" } : { "Cache-Control": "private, max-age=600", Vary: "Cookie" }) } });
+      const out = names.length === 1 ? await one(names[0]) : Object.fromEntries(await Promise.all(names.map(async (n) => [n, await one(n)])));
+      return new Response(JSON.stringify(out), { status: 200, headers: { "Content-Type": "application/json; charset=utf-8",
+        ...(any ? { "Cache-Control": "private, no-store" } : { "Cache-Control": "private, max-age=600", Vary: "Cookie" }) } });
     }
     const lvm = p.match(/^\/learn\/lv\/(common|trial|teaser|paid|A1|A2|B1|B2|C1)\/([\w-]+)\.(?:json|pdf)$/);
     if (lvm || (/^\/learn\/[\w-]+\.json$/.test(p) && p !== "/learn/voice.json") || p === "/app/videos.json" || p.startsWith("/learn/lv/")) {
@@ -6525,13 +6540,7 @@ export default {
     if (p.startsWith("/arcade/media/")) { if (!env.SECRET) return new Response("server not configured", { status: 500 }); try { return await arcadeMedia(req, env, p); } catch { return new Response("error", { status: 500 }); } }
     if (req.method === "GET" && (p.startsWith("/magazin/") || p === "/sitemap-magazin.xml" || p === "/llms-full.txt")) { try { return await magCached(req, env, ctx, p); } catch { return env.ASSETS.fetch(new Request(new URL(p === "/llms-full.txt" ? "/llms.txt" : p.startsWith("/magazin/") ? "/magazin/" : "/404", req.url))); } }
     if (!p.startsWith("/api/") && p !== "/trial/book-data.js") {
-      const asset = await env.ASSETS.fetch(req);
-      if (req.method !== "GET" || !asset.ok || !asset.headers.get("Content-Type")?.includes("text/html") || p.startsWith("/admin/")) return asset;
-      const ui = market(req,env).ui;
-      const page = new HTMLRewriter().on("html",{element(el){ if(ui) el.setAttribute("data-market-lang",ui); }}).transform(asset);
-      page.headers.set("Cache-Control","private, no-store");
-      page.headers.delete("ETag");
-      return page;
+      return env.ASSETS.fetch(req);   // open pages are plain files (public/_routes.json does not send them here)
     }
     if (!env.SECRET || env.SECRET.length < 24) return json({ ok: false, error: "server not configured" }, 500);
     const bo = BOOKS_CORS.has(p) ? booksOrigin(req) : null;

@@ -81,6 +81,8 @@
   const api = (p) => { if (!MEMO_P.has(p)) return api0(p); const m = MEMO.get(p); if (m && Date.now() - m.at < 30e3) return m.q;
     const q = api0(p); MEMO.set(p, { at: Date.now(), q }); q.catch(() => MEMO.delete(p)); return q; };
   api.drop = () => MEMO.clear(); addEventListener("dd:write", api.drop);
+  api.put = (o) => { for (const k of MEMO_P) if (o && o[k]) MEMO.set(k, { at: Date.now(), q: Promise.resolve(o[k]) }); };   // answers that came along with a save
+  api.dropOld = (t) => { for (const [k, m] of [...MEMO]) if (m.at < t) MEMO.delete(k); };
   // The server does not answer (daily request limit reached, outage): the page then works with the last known account data
   // of this browser (kept at most 7 days, without phone, e-mail and birth data), so the lessons still open; progress stays
   // here and is sent later. The content files keep their own check on the server.

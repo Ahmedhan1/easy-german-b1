@@ -37,11 +37,15 @@ window.DD = (() => {
   };
   const icon = (n, cls = "ic") => `<svg class="${cls}" aria-hidden="true"><use href="/assets/icons.svg#i-${n}"/></svg>`;
   // One aggregate visit per tab and UTC day. No persistent visitor ID. Search engines are not visitors (and cost no request).
+  let visitT = 0;
   if (!I18N.crawler) try {
     const day = new Date().toISOString().slice(0,10);
     if (!location.pathname.startsWith("/admin/") && sessionStorage.getItem("dd_visit_day") !== day) {
       sessionStorage.setItem("dd_visit_day",day);
-      fetch("/api/activity",{method:"POST",headers:{"Content-Type":"application/json"},body:'{"stage":"visit"}',keepalive:true}).catch(()=>{});
+      // counted together with the settings of the page where they are asked for anyway; alone only when nothing else is asked within 5 s
+      const post = () => { if (visitT) { clearTimeout(visitT); visitT = 0; fetch("/api/activity",{method:"POST",headers:{"Content-Type":"application/json"},body:'{"stage":"visit"}',keepalive:true}).catch(()=>{}); } };
+      visitT = setTimeout(post, 5000); addEventListener("pagehide", post);
+      if (window.__cfg) window.__cfg.then((x) => { if (x && x.v) { clearTimeout(visitT); visitT = 0; } });
     }
   } catch {}
   let CFG = null;
@@ -55,7 +59,9 @@ window.DD = (() => {
     const still = I18N.forced && !document.querySelector("[data-live-config]");
     if (still && I18N.crawler) return (CFG = { phones: { sales: [{ number: "01011876425", whatsapp: true }], support: [{ number: "01228275295", whatsapp: true }] } });
     if (still) try { const s = JSON.parse(localStorage.getItem("dd_cfg_l") || "null"); if (s && Date.now() - s.at < 216e5 && s.cfg && s.cfg.phones) return (CFG = s.cfg); } catch {}
-    try { CFG = await fetch("/api/config").then((r) => r.json()); try { sessionStorage.setItem("dd_cfg_s", JSON.stringify({ at: Date.now(), cfg: CFG })); } catch {} } catch { CFG = cached() || {}; }
+    const seen = visitT && !window.__cfg; if (seen) { clearTimeout(visitT); visitT = 0; }
+    const came = window.__cfg ? await window.__cfg : null; if (CFG) return CFG;   // on the student's page the settings come along with the account
+    try { CFG = came && came.c ? came.c : await fetch("/api/config" + (seen ? "?visit=1" : "")).then((r) => r.json()); try { sessionStorage.setItem("dd_cfg_s", JSON.stringify({ at: Date.now(), cfg: CFG })); } catch {} } catch { CFG = cached() || {}; }
     try { localStorage.setItem("dd_cfg", JSON.stringify({ flash: CFG.flash || null })); if (CFG.phones) localStorage.setItem("dd_cfg_l", JSON.stringify({ at: Date.now(), cfg: { phones: CFG.phones, wa_ask: CFG.wa_ask, flash: CFG.flash, links: CFG.links } })); } catch {}
     return CFG;
   }

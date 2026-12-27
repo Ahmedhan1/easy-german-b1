@@ -33,7 +33,7 @@ window.DDLearn = (ctx) => {
   const iso = (d) => new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10), today = () => iso(new Date());
   let pushT = null, dirty = false;
   let SENT = null; const TMO = (n) => (window.AbortSignal && AbortSignal.timeout ? { signal: AbortSignal.timeout(n) } : {});   // SENT = a save on its way: whoever asks for a flush waits for it, too
-  const flush = (out) => { if (!dirty) return SENT || Promise.resolve(); dirty = false; clearTimeout(pushT); pushT = null; api.drop && api.drop(); const bd = JSON.stringify({ data: P, uid: ctx.uid || 0 }), q = fetch("/api/me/learn", { method: "POST", keepalive: out === 1 && new Blob([bd]).size < 50000, headers: { "Content-Type": "application/json" }, body: bd, ...TMO(20000) }).then((r) => { if (r.ok) { FT = 0; svSay(0); } else miss(r.status); return r.text(); }).catch(() => miss(0)).then(() => { if (SENT === q) SENT = null; }); return (SENT = q); };
+  const flush = (out) => { if (!dirty) return SENT || Promise.resolve(); dirty = false; clearTimeout(pushT); pushT = null; api.drop && api.drop(); const bd = JSON.stringify({ data: P, uid: ctx.uid || 0 }), q = fetch("/api/me/learn" + (out === 2 ? "?day=" + lang : ""), { method: "POST", keepalive: out === 1 && new Blob([bd]).size < 50000, headers: { "Content-Type": "application/json" }, body: bd, ...TMO(20000) }).then(async (r) => { if (r.ok) { FT = 0; svSay(0); } else miss(r.status); const x = await r.text(); if (r.ok && out === 2 && api.put) try { api.put(JSON.parse(x).pre); } catch {} }).catch(() => miss(0)).then(() => { if (SENT === q) SENT = null; });   /* 2 = the page needs the day right after the save: it comes back with the answer */ return (SENT = q); };
   // not saved (no connection, a short fault): tried again by itself, later each time; the browser keeps it as well
   let FT = 0; const miss = (st) => { if (st === 409) return;   /* another account signed in in this browser: this page writes nothing more */ dirty = true; if (st === 401 || st === 413 || pushT) return; FT = Math.min(6, FT + 1); if (FT > 3 || (FT > 1 && navigator.onLine === false)) svSay(1); pushT = setTimeout(flush, 10000 * FT); };
   // said calmly on the page when saving takes longer (offline, or after a minute of tries), gone as soon as everything is stored
@@ -110,12 +110,16 @@ window.DDLearn = (ctx) => {
       else if (!(k in o)) o[k] = v;
     } return o; };
   // the server cannot build the pack (daily request limit): the same parts one by one as plain files
-  const pack = (n, bs) => fetch("/learn/pack/" + n + ".json?b=" + bs.join(",")).then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+  // sections asked for in the same moment travel in one request
+  let PQ = null; const packs = (n, bs) => { if (!PQ) { const Q = PQ = { n: [], b: bs }; Q.p = Promise.resolve().then(() => { PQ = null; return fetch("/learn/pack/" + Q.n.join(",") + ".json?b=" + Q.b.join(",")); }).then((r) => (r.ok ? r.json() : Promise.reject(r.status))).then((j) => (Q.n.length > 1 ? j : { [Q.n[0]]: j })); }
+    if (!PQ.n.includes(n)) PQ.n.push(n); return PQ.p.then((j) => j[n] || []); };
+  const pack = (n, bs) => packs(n, bs)
     .catch((e) => (e === 403 ? [] : Promise.all(bs.map((b) => fetchJ("/learn/lv/" + b + "/" + n + ".json").catch(() => ({}))))));
   const data = (n) => cache[n] || (cache[n] = ENT.all ? fetchJ("/learn/" + n + ".json")
     : n === "beruf" ? fetchJ("/learn/lv/paid/beruf.json")
     : pack(n, ["common", ...(ENT.levels || []), ...((ENT.trial || ENT.paid) && !(ENT.levels || []).includes("A1") ? ["trial"] : [])])
       .then((a) => Array.isArray(a) ? a : [], () => []).then(mergeJ));   // one request per section: the worker sends every part the account may read
+  const ask = (...n) => n.forEach((x) => { data(x).catch(() => {}); });   // what a page needs in a moment is asked for together: one request, less waiting
   // a level outside the plan is never rendered: asking for it (old link, typed hash) shows your own level instead
   const canSee = (l) => isOpen(l) || (ENT.trial && l === "A1");
   const myLv = (lv) => { const c = String(ctx.level || "").slice(0, 2).toUpperCase(), first = LV.find(canSee) || "A1";
@@ -195,7 +199,7 @@ const KIND = { gespraech: "", telefon: "", durchsage: "", interview: "", monolog
       else { const sel = q.querySelector(".o.sel"); if (sel) sel.classList.add(ok ? "ok" : "no"); if (K) q.querySelectorAll(".o").forEach((b) => { if (q.dataset.rf ? +b.dataset.k === +K.a : b.textContent === String(K.a)) b.classList.add("ok"); }); }
       if (K && K.x && !q.querySelector(".x.xs")) q.insertAdjacentHTML("beforeend", `<div class="x xs muted">${esc(txa(K.x))}</div>`); });
     res.textContent = (r.pass ? "✓ " : "✗ ") + L.result(r.right, r.n) + " · " + (r.pass ? (window.DDNext && DDNext(srv.k, srv.lv, srv.id) ? CL.passed(r.score).split(" – ")[0] : CL.passed(r.score)) : CL.failed(r.score)); c.classList.toggle("gold", !r.pass); c.classList.toggle("soft", !!r.pass); c.textContent = L.again; c.dataset.again = "1";
-    if (r.pass) { cRefresh(srv.lv); const dn = window.DDNext ? DDNext(srv.k, srv.lv, srv.id) : ""; if (dn) res.insertAdjacentHTML("afterend", ` <span class="cnext">${dn}</span>`); else if (r.next) res.insertAdjacentHTML("afterend", ` <span class="cnext">${r.next.k === "hw" ? `<button type="button" class="btn gold sm" data-go="hw">${esc(CX.hwGo)} ${lang === "ar" ? "←" : "→"}</button>` : goBtn(r.next.go, esc(CX.next) + (lang === "ar" ? " ←" : " →"))}</span>`); }
+    if (r.pass) { if (r.course && ctx.pre) ctx.pre["/api/me/course?lv=" + encodeURIComponent(srv.lv)] = r.course; cRefresh(srv.lv); const dn = window.DDNext ? DDNext(srv.k, srv.lv, srv.id) : ""; if (dn) res.insertAdjacentHTML("afterend", ` <span class="cnext">${dn}</span>`); else if (r.next) res.insertAdjacentHTML("afterend", ` <span class="cnext">${r.next.k === "hw" ? `<button type="button" class="btn gold sm" data-go="hw">${esc(CX.hwGo)} ${lang === "ar" ? "←" : "→"}</button>` : goBtn(r.next.go, esc(CX.next) + (lang === "ar" ? " ←" : " →"))}</span>`); }
     onDone && onDone(r.score, r.pass);
     dispatchEvent(new CustomEvent("dd:quiz", { detail: { k: srv.k, lv: srv.lv, id: srv.id, score: r.score, pass: r.pass } }));
   };
@@ -979,6 +983,7 @@ const KIND = { gespraech: "", telefon: "", durchsage: "", interview: "", monolog
       const mean = (w) => (lang === "ar" ? w.ar || w.en : w.en || w.ar);
       if (!mode) {
         // «add words» buttons only for levels whose word lists this student can load (the data follows the plan): UI-15
+        if (!du.length) ask("fun", "reading");
         const F0 = await DD.on(data("fun").catch(() => ({}))), SL = LV.filter((l) => ((F0 && F0.items) || []).some((x) => x.lv === l && (x.words || []).length));
         const nl = SL.includes(lv) ? lv : SL[0], R0 = du.length ? null : await DD.on(data("reading").catch(() => null)), pool = [...(R0 ? R0.texts.filter((x) => x.lv === lv).flatMap((x) => [...(x.vw || []).filter(Array.isArray).map(([de, ar, en]) => [de, "", ar, en]), ...(x.voc || []).map((k) => R0.lex[k]).filter(Boolean)]) : []), ...(nl && !du.length ? F0.items.filter((x) => x.lv === nl).flatMap((x) => x.words || []).map(([de, ar, en]) => [de, "", ar, en]) : [])], seen = new Set();
         const fresh = pool.filter(([de]) => !(P.words || {})[de] && !seen.has(de) && seen.add(de)).slice(0, 10);
@@ -1049,7 +1054,7 @@ const KIND = { gespraech: "", telefon: "", durchsage: "", interview: "", monolog
       card();
     },
     async gram(lv, id) {
-      css(); lv = myLv(lv); const G = await DD.on(data("grammar")), R = await DD.on(data("reading")), PG = P.gram || {};
+      css(); lv = myLv(lv); ask("grammar", "reading"); const G = await DD.on(data("grammar")), R = await DD.on(data("reading")), PG = P.gram || {};
       const ttl = (g) => lang === "de" ? g.de : `<span class="de">${esc(g.de)}</span> <span class="muted small" style="display:inline-block">${esc(g[lang] || g.en)}</span>`;
       // extra topics: practice for who wants more, outside the weeks of the course and outside every count
       const XT = { ar: { h: "تدريب إضافي", x: "مواضيع أخرى من هذا المستوى. حلّها متى شئت، فهي لا تغيّر خطتك ولا نسبتك.", tag: "إضافي", to: "تدريب إضافي على هذا الموضوع", base: "الدرس الأساسي" }, en: { h: "Extra practice", x: "More topics of this level. Do them whenever you like; they change neither your plan nor your percentage.", tag: "Extra", to: "Extra practice for this topic", base: "Main lesson" }, de: { h: "Zusätzlich üben", x: "Weitere Themen dieser Stufe. Du kannst sie jederzeit machen, dein Plan und deine Prozente bleiben gleich.", tag: "Extra", to: "Mehr Übungen zu diesem Thema", base: "Hauptlektion" } }[lang];
@@ -1093,7 +1098,7 @@ const KIND = { gespraech: "", telefon: "", durchsage: "", interview: "", monolog
       };
     },
     async speak(lv, id) {
-      css(); await DD.on(ready); lv = myLv(lv); const R = await DD.on(data("reading")), SP = await DD.on(data("speaking").catch(() => ({ units: [] }))); await DD.on(cState(lv).catch(() => null));
+      css(); await DD.on(ready); lv = myLv(lv); ask("reading", "speaking"); const R = await DD.on(data("reading")), SP = await DD.on(data("speaking").catch(() => ({ units: [] }))); await DD.on(cState(lv).catch(() => null));
       if (id && id.startsWith("s-")) return spUnit(lv, SP.units.find((u) => u.id === id));
       if (!id) {
         const T = R.texts.filter((t) => t.lv === lv), U = SP.units.filter((u) => u.lv === lv);

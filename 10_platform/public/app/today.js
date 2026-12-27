@@ -33,7 +33,9 @@ window.DDToday = (X) => {
   const at = (t) => { if (t.u) { const u = new URL(t.u), ms = !t.ok && t.pr && t.pr.n && t.pr.miss; if (ms && ms.length && /^#k\d+$/.test(u.hash)) u.hash += ms[0] < 3 ? "/video" : "/practice"; return "/api/me/books?to=" + encodeURIComponent(u.pathname + u.hash) + "&lang=" + lang; } return ""; };
   const goto = (t) => { const u = at(t); if (u) { try { sessionStorage.setItem("dd_step", JSON.stringify([D.v, D.n, t.i])); } catch {} return void (location.href = u); } if (!t.go) return X.go("home"); t.go.length > 1 ? X.lgo(...t.go) : X.go(t.go[0]); };
   const asgOf = async () => { const r = await api("/api/me/assignments").catch(() => null), M = {}; for (const a of (r && r.items) || []) if (Array.isArray(a.ref)) M[a.ref.join("/")] = a; return M; };
-  const flush = async () => { kit.save(); await kit.flush(); api.drop(); };
+  // saves what is open and leaves the fresh day of the server ready (it comes back with the save)
+  const sync = async () => { const t = Date.now(); await kit.flush(2); api.dropOld(t); };
+  const flush = async () => { kit.save(); await sync(); };
   const tick = async (i, on) => { const t = D.day.tasks.find((x) => x.i === i); pl()[`${D.v}/${t.q}`] = on ? 1 : 0; await flush(); };
   const cap = (t) => `${IC[t.k] || "•"} ${esc(t.s)} · ${cntW(t.m, T.min)}`;
 
@@ -127,7 +129,7 @@ window.DDToday = (X) => {
     // the server has already said «passed» or the work is saved: on to the next step at once, saving goes on behind it (a slow connection never holds the student)
     const soon = (q, ms) => Promise.race([q, new Promise((r) => setTimeout(r, ms))]);
     if (t && t.ok) { const L = must(), y = L.find((x) => !x.ok && L.indexOf(x) > L.indexOf(t)) || L.find((x) => !x.ok), q = kit.flush(); if (y) { if (at(y)) await soon(q, 4000); return gone() ? 0 : goto(y); } await soon(q, 8000); return gone() ? 0 : toDay(); }
-    const v = D.v, n = D.n; if (t && !t.ok && (t.man || (skip && PV))) { t.ok = true; await tick(t.i, true); } else { await kit.flush(); api.drop(); }
+    const v = D.v, n = D.n; if (t && !t.ok && (t.man || (skip && PV))) { t.ok = true; await tick(t.i, true); } else await sync();
     await load().catch(() => null); if (gone()) return; if (!D || !D.day || D.v !== v || D.n !== n) return toDay();
     const y = t && D.day.tasks.find((z) => z.i === t.i); if (y && (t.p || t.bp) && !y.ok && !(skip && PV)) { X.note(T[W[open0()][1]]); return spot() || hand() || V.querySelector("#dIn, .fc, .qz") || [...V.querySelectorAll(".btn.gold")].some((x) => !x.closest("#stepBar, #stepEnd")) ? toEx() : toDay(); }   // not done yet: say what is missing and go there
     const c = cur(); c ? goto(c) : toDay();
