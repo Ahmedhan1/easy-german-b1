@@ -1382,7 +1382,7 @@ async function api(req, env, ctx, p) {
     const DB = env.DB;
     if (p.startsWith("/api/admin/shop/")) return staff.can("shop") ? adminShop(req, env, p, staff) : json({ ok: false, error: "متجر الـ PDF يحتاج صلاحية من الأدمن." }, 403);
     const extra = await staffApi(req, env, p, staff); if (extra) return extra;
-    const ROUTE_PERM = { overview: "overview", capacity: "overview", "client-errors": "overview", questions: "questions", slots: "slots", leads: "slots", packages: "packages" };
+    const ROUTE_PERM = { overview: "overview", capacity: "overview", quality: "overview", "client-errors": "overview", questions: "questions", slots: "slots", leads: "slots", packages: "packages" };
     if (staff.role !== "admin" && p !== "/api/admin/logout" && !staff.can(ROUTE_PERM[p.slice(11)] || "-")) return json({ ok: false, error: "غير مسموح لك بهذه الصفحة. اطلب الصلاحية من الأدمن." }, 403);
     if (p === "/api/admin/logout") {   // also ends the preview («view as student») in this browser (audit #23)
       const r = json({ ok: true }, 200, { "Set-Cookie": "dda=; Path=/; Max-Age=0" }), su = await userSession(env, req).catch(() => null);
@@ -1395,6 +1395,21 @@ async function api(req, env, ctx, p) {
       const salt = crypto.randomUUID();
       await DB.prepare("INSERT INTO settings (key, value) VALUES ('admin_hash', ?1) ON CONFLICT(key) DO UPDATE SET value = excluded.value").bind(JSON.stringify({ salt, hash: await pbkdf2(pw, salt) })).run();
       return json({ ok: true });
+    }
+    // how well the school runs right now: everything that waits too long or went wrong, counted in the database (admin overview, «جودة التشغيل»)
+    if (p === "/api/admin/quality" && Mth === "GET") {
+      const one = (/** @type {string} */ sql, /** @type {any[]} */ ...a) => /** @type {Promise<any>} */ (DB.prepare(sql).bind(...a).first().catch(() => null)), d1 = new Date(Date.now() - 864e5).toISOString(), hrs = (/** @type {any} */ at) => (at ? Math.max(0, Math.round((Date.now() - Date.parse(at)) / 36e5)) : 0);
+      const [hw, ms, ex, er, ml, ck, cl, od, ce, bf] = await Promise.all([
+        one(`SELECT COUNT(*) n, MIN(s.created) t FROM submissions s JOIN assignments a ON a.id = s.assignment_id JOIN users u ON u.id = s.user_id WHERE s.status = 'submitted' AND ${LATEST} AND u.role = 'student'`),
+        one("SELECT COUNT(*) n, MIN(m.created) t FROM messages m JOIN users u ON u.id = m.user_id WHERE m.sender = 'student' AND m.seen = 0 AND u.role = 'student'"), one("SELECT COUNT(*) n, MIN(created) t FROM exams WHERE passed = 2"),
+        one("SELECT COUNT(*) n, MAX(at) t FROM service_state WHERE k LIKE 'err:%' AND at > ?1", d1), one("SELECT COUNT(*) n, SUM(status = 'failed') bad FROM mail_log WHERE created > ?1", d1), one("SELECT at t FROM service_state WHERE k = 'tick'"), one("SELECT at t FROM service_state WHERE k = 'clean'"),
+        one("SELECT (SELECT COUNT(*) FROM enrollments WHERE user_id NOT IN (SELECT id FROM users)) + (SELECT COUNT(*) FROM submissions WHERE assignment_id NOT IN (SELECT id FROM assignments)) + (SELECT COUNT(*) FROM (SELECT 1 FROM enrollments WHERE status = 'active' GROUP BY user_id HAVING COUNT(*) > 1)) n"),
+        one("SELECT value v FROM settings WHERE key = 'client_errors'"), bookSyncFails(env).catch(() => [])]);
+      let ceN = 0; try { ceN = ce ? JSON.parse(ce.v).filter((/** @type {any} */ x) => x.at > d1).length : 0; } catch {}
+      const it = (/** @type {string} */ k, /** @type {number} */ n, /** @type {number} */ h, /** @type {boolean} */ bad) => ({ k, n, h, ok: !bad });
+      const items = [it("hw", hw ? hw.n : 0, hrs(hw && hw.t), hrs(hw && hw.t) > 48), it("msg", ms ? ms.n : 0, hrs(ms && ms.t), hrs(ms && ms.t) > 48), it("exam", ex ? ex.n : 0, hrs(ex && ex.t), hrs(ex && ex.t) > 72), it("err", er ? er.n : 0, 0, !!(er && er.n)), it("ce", ceN, 0, ceN > 0), it("mail", int(ml && ml.bad), 0, int(ml && ml.bad) > 0),
+        it("books", bf.length, 0, bf.length > 0), it("data", od ? od.n : 0, 0, !!(od && od.n)), it("tick", 0, ck ? hrs(ck.t) : -1, !ck || hrs(ck.t) > 1), it("clean", 0, cl ? hrs(cl.t) : -1, !cl || hrs(cl.t) > 72)];
+      return json({ ok: true, at: now(), good: items.filter((x) => x.ok).length, items, mails: ml ? ml.n : 0 }, 200, { "Cache-Control": "no-store" });
     }
     if (p === "/api/admin/capacity") { const caps = await capacity(env, true); const hot = await checkAlarms(env, caps); return json({ ok: true, caps, hot: hot.map((h) => h.key) }); }
     if (p === "/api/admin/overview") {
