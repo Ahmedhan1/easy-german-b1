@@ -36,7 +36,9 @@ const oneRead = (env) => {
   // are sent again one by one, so that only the broken one reports its error
   let Q = /** @type {{ st: any, ok: (x: any) => void, no: (e: any) => void }[]} */ ([]);
   const flush = () => { const L = Q; Q = []; const single = () => L.forEach((x) => x.st.all().then(x.ok, x.no)); if (L.length < 2) return single();
-    db.batch(L.map((x) => x.st)).then((/** @type {any[]} */ R) => L.forEach((x, i) => x.ok(R[i])), single); };
+    // a busy database is not asked twenty single questions instead of one: the fault goes up, and the whole request is tried again after a pause
+    // an answer without rows and without an error is a fault, too – never «this person does not exist»
+    db.batch(L.map((x) => x.st)).then((/** @type {any[]} */ R) => L.forEach((x, i) => (R[i] && Array.isArray(R[i].results) ? x.ok(R[i]) : x.no(new Error("D1_ERROR: no answer")))), (/** @type {any} */ e) => (/overloaded|network connection lost|timed? ?out|reset|too many/i.test(String((e && e.message) || e)) ? L.forEach((x) => x.no(e)) : single())); };
   const later = async (/** @type {number} */ n) => { while (n--) await null; };   // a few steps of patience (no real time): whoever is just about to ask comes along
   const send = (/** @type {any} */ st) => new Promise((ok, no) => { if (Q.push({ st, ok, no }) === 1) later(12).then(flush); });
   /** @param {any} st @param {string} q @param {string} key @returns {any} */
@@ -1150,7 +1152,7 @@ async function adminHash(env) { const r = await env.DB.prepare("SELECT value FRO
 
 // ---------- handlers ----------
 async function api(req, env, ctx, p) {
-  const ip = req.headers.get("CF-Connecting-IP") || "0", Mth = req.method;
+  const ip = req.headers.get("CF-Connecting-IP") || "0", Mth = req.method; if (Mth !== "GET" && p !== "/api/me/learn") OVERDUE.clear();
   // looking at the platform as a student: nothing is ever written to the student's account
   if (!["GET", "HEAD"].includes(Mth) && !p.startsWith("/api/admin/") && !p.startsWith("/api/auth/") && await viewOf(env, req)) return json({ ok: false, error: "👀 أنت تشاهد منصة الطالب: القراءة فقط.", view: true }, 403);
 
@@ -2146,6 +2148,22 @@ async function dailyPdf(env, v, l) {
 }
 // may this request read a content bucket (public/learn/lv/<bucket>/<file>.json)?
 /** @param {any} E @param {string} bucket @param {string} file */
+/** the late homework of the students a trainer sees (all for the team) */
+const OVERDUE = /** @type {Map<string, { at: number, rows: any[] }>} */ (new Map());
+/** @param {Env} env @param {string} mineOnly SQL that limits the students @returns {Promise<any[]>} */
+async function overdueOf(env, mineOnly) {
+  const DB = env.DB;
+  const late = (await DB.prepare(`SELECT u.id, u.name, u.phone, e.current_level, e.start, e.levels, (SELECT MIN(created) FROM course_tries c WHERE c.user_id = u.id AND c.level = e.current_level AND c.created > ${SINCE("u.id", "e.current_level")}) lv_from FROM users u JOIN enrollments e ON e.user_id = u.id AND e.status = 'active' AND e.end > strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE u.status = 'active'${mineOnly}`).all()).results;
+  const overdue = /** @type {any[]} */ ([]);
+  // one query for every hand-in of these students and each level's homework loaded once (it was 2 queries per student)
+  const doneBy = new Map(), perLevel = new Map();
+  for (const x of late.length ? (await DB.prepare(`SELECT DISTINCT s.user_id u, s.assignment_id a FROM submissions s JOIN assignments sa ON sa.id = s.assignment_id WHERE s.user_id IN (${late.map((/** @type {any} */ x) => int(x.id)).join(",")}) AND s.created > ${SINCE("s.user_id", "sa.level")}`).all()).results || [] : []) { if (!doneBy.has(x.u)) doneBy.set(x.u, new Set()); doneBy.get(x.u).add(x.a); }
+  for (const st of late) {
+    if (!perLevel.has(st.current_level)) perLevel.set(st.current_level, await assignmentsFor(env, st.current_level));
+    const as = perLevel.get(st.current_level), done = doneBy.get(st.id) || new Set(), from = levelFrom(st, String(st.current_level), st.lv_from);   // the same start as on the student's own page
+    const od = as.filter((a) => a.required && !done.has(a.id) && from + a.due_days * 864e5 < Date.now()); if (od.length) overdue.push({ id: st.id, name: st.name, phone: st.phone, current_level: st.current_level, start: st.start, overdue: od.map((a) => a.title) }); }
+  return overdue;
+}
 function mayRead(E, bucket, file) {
   if (!E) return false; if (E.all) return true;
   if (bucket === "teaser") return true;   // titles only (no content): the locked preview for the trial
@@ -5086,7 +5104,8 @@ async function staffApi(req, env, p, staff) {
         (SELECT COUNT(*) FROM submissions s JOIN assignments a ON a.id = s.assignment_id WHERE s.user_id = u.id AND s.status = 'submitted' AND ${LATEST}) to_grade, (SELECT COUNT(*) FROM messages WHERE user_id = u.id AND sender = 'student' AND seen = 0) unread,
         (SELECT COUNT(*) FROM exams WHERE user_id = u.id AND passed = 2) exams, (SELECT MIN(l.starts_at) FROM bookings b JOIN slots l ON l.id = b.slot_id WHERE b.user_id = u.id AND b.status = 'booked' AND l.kind = 'session' AND l.starts_at > ?2) next_session,
         (SELECT COUNT(*) FROM session_log WHERE user_id = u.id AND slot_id IS NULL AND at >= e.start) + (SELECT COUNT(*) FROM bookings b JOIN slots l ON l.id = b.slot_id WHERE b.user_id = u.id AND l.kind = 'session' AND b.status = 'booked' AND l.starts_at >= e.start) closed, (SELECT MAX(created) FROM course_tries WHERE user_id = u.id) t1, (SELECT MAX(at) FROM activity WHERE user_id = u.id) t2, (SELECT MAX(created) FROM submissions WHERE user_id = u.id) t3
-        FROM users u JOIN enrollments e ON e.id = (SELECT id FROM enrollments WHERE user_id = u.id AND status = 'active' ORDER BY id DESC LIMIT 1) WHERE u.status = 'active' AND e.end > ?1${mineOnly} ORDER BY (${int(staff.uid)} > 0 AND COALESCE(u.trainer_id, 0) = ${int(staff.uid)}) DESC, e.id DESC LIMIT 31 OFFSET ?3`).bind(T, new Date(Date.now() - 36e5).toISOString(), o).all()).results || []);
+        FROM (SELECT u.id uid, e.id eid FROM users u JOIN enrollments e ON e.id = (SELECT id FROM enrollments WHERE user_id = u.id AND status = 'active' ORDER BY id DESC LIMIT 1) WHERE u.status = 'active' AND e.end > ?1${mineOnly} ORDER BY (${int(staff.uid)} > 0 AND COALESCE(u.trainer_id, 0) = ${int(staff.uid)}) DESC, e.id DESC LIMIT 31 OFFSET ?3) k JOIN users u ON u.id = k.uid JOIN enrollments e ON e.id = k.eid
+        ORDER BY (${int(staff.uid)} > 0 AND COALESCE(u.trainer_id, 0) = ${int(staff.uid)}) DESC, e.id DESC`).bind(T, new Date(Date.now() - 36e5).toISOString(), o).all()).results || []);
     const page = st.slice(0, 30), M = page.length ? await dayData(env, page) : new Map(), out = [];
     const RS = await Promise.all(page.map((u) => dayOf(env, u, M.get(u.id), "ar").catch(() => null)));
     for (const [ui, u] of page.entries()) { const X = M.get(u.id), R = RS[ui], h = hwCounts(X);
@@ -5463,15 +5482,9 @@ async function staffApi(req, env, p, staff) {
       await hwTables(env);
       const r = (await DB.prepare(`SELECT s.*, a.title, a.task, a.level, a.model, a.week, a.skill, a.ref, u.name, u.phone, (SELECT COUNT(*) FROM submissions p WHERE p.user_id = s.user_id AND p.assignment_id = s.assignment_id AND p.id < s.id) tries FROM submissions s JOIN assignments a ON a.id = s.assignment_id JOIN users u ON u.id = s.user_id WHERE s.status = 'submitted' AND ${LATEST}${mineOnly} ORDER BY COALESCE(u.trainer_id = ${int(staff.uid)}, 0) DESC, s.id LIMIT 200`).all()).results, wait = /** @type {any} */ (await DB.prepare(`SELECT COUNT(*) n, MIN(s.created) old FROM submissions s JOIN assignments a ON a.id = s.assignment_id JOIN users u ON u.id = s.user_id WHERE s.status = 'submitted' AND ${LATEST}${mineOnly}`).first());
       const nb = /** @type {Record<string, any[]>} */ ({}); for (const n of /** @type {any[]} */ ((await DB.prepare("SELECT n.* FROM work_notes n JOIN submissions s ON s.id = CAST(n.src_id AS INTEGER) WHERE n.src = 'sub' AND s.status = 'submitted' ORDER BY n.id LIMIT 1000").all()).results || [])) (nb[n.src_id] = nb[n.src_id] || []).push(noteRow(n));
-      const late = (await DB.prepare(`SELECT u.id, u.name, u.phone, e.current_level, e.start, e.levels, (SELECT MIN(created) FROM course_tries c WHERE c.user_id = u.id AND c.level = e.current_level AND c.created > ${SINCE("u.id", "e.current_level")}) lv_from FROM users u JOIN enrollments e ON e.user_id = u.id AND e.status = 'active' AND e.end > strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE u.status = 'active'${mineOnly}`).all()).results;
-      const overdue = [];
-      // one query for every hand-in of these students and each level's homework loaded once (it was 2 queries per student)
-      const doneBy = new Map(), perLevel = new Map();
-      for (const x of late.length ? (await DB.prepare(`SELECT DISTINCT s.user_id u, s.assignment_id a FROM submissions s JOIN assignments sa ON sa.id = s.assignment_id WHERE s.user_id IN (${late.map((/** @type {any} */ x) => int(x.id)).join(",")}) AND s.created > ${SINCE("s.user_id", "sa.level")}`).all()).results || [] : []) { if (!doneBy.has(x.u)) doneBy.set(x.u, new Set()); doneBy.get(x.u).add(x.a); }
-      for (const st of late) {
-        if (!perLevel.has(st.current_level)) perLevel.set(st.current_level, await assignmentsFor(env, st.current_level));
-        const as = perLevel.get(st.current_level), done = doneBy.get(st.id) || new Set(), from = levelFrom(st, st.current_level, st.lv_from);   // the same start as on the student's own page
-        const od = as.filter((a) => a.required && !done.has(a.id) && from + a.due_days * 864e5 < Date.now()); if (od.length) overdue.push({ id: st.id, name: st.name, phone: st.phone, current_level: st.current_level, start: st.start, overdue: od.map((a) => a.title) }); }
+      // who is late with which homework: read again at most every 30 seconds for the same trainer (any write through this server forgets it at once)
+      const ok = `${staff.role}|${int(staff.uid)}`, seen = OVERDUE.get(ok); let overdue = seen && Date.now() - seen.at < 3e4 ? seen.rows : null;
+      if (!overdue) { overdue = await overdueOf(env, mineOnly); if (OVERDUE.size > 200) OVERDUE.clear(); OVERDUE.set(ok, { at: Date.now(), rows: overdue }); }
       return json({ items: r.map((x) => ({ ...x, text: bookTxt(x.text, x.ref), ai: aiView(x.ai, x.text, "ar", x.model), notes: nb[x.id] || [] })), overdue, total: int(wait && wait.n), oldest: (wait && wait.old) || null });
     }
     const b = await body(req, 8000);
@@ -6525,7 +6538,7 @@ export default {
       const db = /** @type {any} */ (oneRead(env)); db.WARM = (/** @type {number} */ id) => workKinds(db, { id });
       const names = pk[1].split(","), E = env.SECRET ? await calm(() => entitlements(db, req)).catch(() => /** @type {0} */ (0)) : null; if (E === 0) return busy();
       const want = [...new Set(String(new URL(req.url).searchParams.get("b") || "").split(","))].filter((b) => /^(common|trial|teaser|paid|A1|A2|B1|B2|C1)$/.test(b)).slice(0, 8);
-      if (!E || !want.some((b) => names.some((n) => mayRead(E, b, n)))) return new Response(JSON.stringify({ ok: false, error: "subscribers only" }), { status: 403, headers: { "Content-Type": "application/json", "Cache-Control": "private, no-store" } });
+      if (!E || !want.some((b) => names.some((n) => mayRead(E, b, n)))) return new Response(JSON.stringify({ ok: false, error: "subscribers only", why: !E ? "none" : E.paid ? "plan" : /** @type {any} */ (E).expired ? "ended" : "none" }), { status: 403, headers: { "Content-Type": "application/json", "Cache-Control": "private, no-store" } });
       const filtered = (/** @type {string} */ b, /** @type {string} */ n) => !E.all && mayRead(E, b, n) && CWEEKS[b] && ["grammar", "reading", "listening", "fun", "speaking", "writing", "exams"].includes(n), any = want.some((b) => names.some((n) => filtered(b, n)));
       const u = any ? await userSession(db, req).catch(() => null) : null, SM = /** @type {Record<string, Promise<any>>} */ ({});
       const one = (/** @type {string} */ n) => Promise.all(want.map(async (b) => {

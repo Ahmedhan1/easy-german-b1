@@ -3,7 +3,7 @@
 // And a blank value in the exam form scores nothing at every level (D17).
 const W = require('fs').readFileSync('public/_worker.js', 'utf8'), cut = (a, b) => { const i = W.indexOf(a); if (i < 0) throw new Error(a); return W.slice(i, W.indexOf(b, i)); };
 let pass = 0, fail = 0; const ok = (n, c, x = '') => { c ? pass++ : fail++; if (!c) console.log('FAIL ' + n + ' — ' + JSON.stringify(x)); };
-const mk = new Function('assignmentsFor', 'courseTables', 'SINCE', 'weakOf', cut('const CPASS = ', ',') + ';\n' + cut('const aiMark = ', '/** @returns') + cut('const hwMark = ', '// what the plan') + cut('async function examStatus(', '/** the chosen option') + 'return examStatus;');
+const mk = new Function('assignmentsFor', 'courseTables', 'SINCE', 'weakOf', cut('const soon = ', '/** an object whose') + cut('const CPASS = ', ',') + ';\n' + cut('const aiMark = ', '/** @returns') + cut('const hwMark = ', '// what the plan') + cut('async function examStatus(', '/** the chosen option') + 'return examStatus;');
 const status = async (strict, subs) => { const DB = { prepare: (q) => ({ bind: () => ({ all: async () => ({ results: subs.map((s, i) => ({ id: i + 1, ...s })) }), first: async () => null }) }) }; return mk(async () => [1, 2].map((id) => ({ id, required: 1 })), async () => {}, () => "''", () => [])({ DB, COURSE_FINAL_GRADES: strict ? '1' : undefined }, 7, 'A1'); };
 (async () => {
   const good = { assignment_id: 1, status: 'reviewed', grade: 90 }, T = [

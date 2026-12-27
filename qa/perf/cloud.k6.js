@@ -8,7 +8,7 @@ const T = Math.max(1, Math.round(V / 20)), S = __ENV.SPREAD || 0;
 export const options = { scenarios: { learners: { executor: 'per-vu-iterations', vus: V, iterations: 1, maxDuration: '60s', exec: 'learner' }, trainers: { executor: 'per-vu-iterations', vus: T, iterations: 1, maxDuration: '60s', exec: 'trainer' } }, summaryTrendStats: ['med', 'p(75)', 'p(95)', 'p(99)', 'max'] };
 const pg = new Trend('page_ms'), rd = new Trend('home_ms'), pk = new Trend('pack_ms'), wr = new Trend('save_ms'), tr = new Trend('trainer_ms'), lost = new Counter('failed_saves'), bad = new Counter('failed_reads');
 export function setup() { return http.get(B + '/qa-users.json').json(); }
-const st = {}; const no = (x, w) => { const k = w + ' ' + x.status; if (!st[k]) { st[k] = 1; console.log('NOT OK ' + k + ' ' + String(x.body || x.error).slice(0, 120)); } };
+const st = {}; const no = (x, w) => { const k = w + ' ' + x.status; if (!st[k]) { st[k] = 1; console.log('NOT OK ' + k + ' ' + String(x.body || x.error).replace(/["{}]/g, "").slice(0, 160)); } };
 export function learner(D) { sleep(Math.random() * S); const h = { headers: { cookie: D.s[__VU % D.s.length], origin: B, 'content-type': 'application/json' }, timeout: '30s' };
   const a = http.get(B + '/app/', h); pg.add(a.timings.duration); const r = http.get(B + '/api/me?pre=1&l=ar&c=1', h); rd.add(r.timings.duration); if (!check(r, { home: (x) => x.status === 200 })) { bad.add(1); no(r, 'home'); }
   const q = http.get(B + '/learn/pack/grammar,reading.json?b=common,A1,A2,B1,B2,C1', h); pk.add(q.timings.duration); if (!check(q, { pack: (x) => x.status === 200 })) { bad.add(1); no(q, 'pack'); }
