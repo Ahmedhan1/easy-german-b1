@@ -4,11 +4,11 @@
 const { chromium } = require('playwright'), fs = require('fs'), os = require('os'), path = require('path'), { sql } = require('./fixture'), { appReady, openTab } = require('./_nav');
 const L = process.env.BASE || 'http://127.0.0.1:8788', PW = process.env.ADMIN_PW || 'local-test-pass-123', st = String(Date.now()).slice(-8), J = JSON.stringify;
 let pass = 0, fail = 0; const ok = (n, c, x) => { c ? pass++ : fail++; console.log((c ? 'PASS ' : 'FAIL ') + n + (c || x == null ? '' : ' — ' + (typeof x === 'string' ? x : J(x)).slice(0, 300))); };
-const W = fs.readFileSync(path.join(__dirname, '../public/_worker.js'), 'utf8'), tab = (n) => require('vm').runInNewContext('(' + new RegExp('\\nconst ' + n + ' = (\\{[\\s\\S]*?\\n\\});\\n').exec(W)[1] + ')'), F = [tab('EXAM'), tab('EXAM2')];
+const W = fs.readFileSync(path.join(__dirname, '../public/_worker.js'), 'utf8'), tab = (n) => require('vm').runInNewContext('(' + new RegExp('\\nconst ' + n + ' = (\\{[\\s\\S]*?\\n\\});\\n').exec(W)[1] + ')'), F = [tab('EXAM'), tab('EXAM2'), tab('EXAM3')];
 (async () => {
-  for (const lv of Object.keys(F[0])) { const [a, b] = F.map((x) => x[lv]), n = (x) => J([x.g.length, x.r.items.length, x.h.map((h) => h.items.length)]); ok(`${lv}: two forms of the same length`, n(a) === n(b));
-    ok(`${lv}: no question, text or recording twice`, !a.g.some((x) => b.g.some((y) => y[0] === x[0])) && a.r.text !== b.r.text && a.w !== b.w && a.s !== b.s && !a.h.some((x) => b.h.some((y) => J(x.lines) === J(y.lines))));
-    const pos = [0, 0, 0]; [...b.g, ...b.r.items, ...b.h.flatMap((h) => h.items)].filter((x) => x[1].length === 3).forEach((x) => pos[x[2]]++); ok(`${lv}: right answers are spread over the options`, pos.every((x) => x >= 2), pos); }
+  for (const lv of Object.keys(F[0])) { const f = F.map((x) => x[lv]), n = (x) => J([x.g.length, x.r.items.length, x.h.map((h) => h.items.length)]); ok(`${lv}: three forms of the same length`, f.every((x) => x && n(x) === n(f[0])));
+    for (const [i, k] of [[0, 1], [0, 2], [1, 2]]) { const a = f[i], b = f[k]; ok(`${lv}: forms ${i + 1} and ${k + 1} share no question, text or recording`, !a.g.some((x) => b.g.some((y) => y[0] === x[0])) && a.r.text !== b.r.text && a.w !== b.w && a.s !== b.s && !a.h.some((x) => b.h.some((y) => J(x.lines) === J(y.lines)))); }
+    for (const k of [1, 2]) { const b = f[k], pos = [0, 0, 0]; [...b.g, ...b.r.items, ...b.h.flatMap((h) => h.items)].filter((x) => x[1].length === 3).forEach((x) => pos[x[2]]++); ok(`${lv}: form ${k + 1}, right answers are spread over the options`, pos.every((x) => x >= 2), pos); } }
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'examf-')), open = () => chromium.launchPersistentContext(dir, { viewport: { width: 390, height: 844 }, permissions: ['microphone'], args: ['--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream'] });
   let c = await open(), errs = []; const SEEN = [];
   try {
@@ -43,6 +43,9 @@ const W = fs.readFileSync(path.join(__dirname, '../public/_worker.js'), 'utf8'),
     await all(F[1].A1); await p.fill('#exW', 'Hallo Ali, wir spielen am Samstag um drei Uhr im Park. Bring bitte den Ball mit.');
     await p.click('#exAsk'); const w2 = await p.textContent('#exConfT'); ok('only speaking is empty: said so', /Speaking has no recording/.test(w2), w2); await p.click('#exSend'); await p.waitForFunction(() => !document.querySelector('#exSend'), null, { timeout: 60000 });
     const E2 = sql(`SELECT id, detail FROM exams WHERE user_id = ${id} ORDER BY id DESC LIMIT 1`)[0], d2 = JSON.parse(E2.detail); ok('second form graded with its own answers', d2.form === 2 && d2.detail.Lesen === 100 && d2.detail['Hören'] === 100 && d2.detail.Sprechen === 0, d2.detail);
+    // failed twice → the third form, not the first one again
+    sql(`UPDATE exams SET passed = 0, score = 40, created = '${new Date(Date.now() - 8 * 864e5).toISOString()}' WHERE user_id = ${id}`); await exam(); const t3 = await p.textContent('#teil2');
+    ok('second repetition: the third form', t3.includes(F[2].A1.r.text.split('\n').pop().slice(0, 40)) && !t3.includes(F[0].A1.r.text.split('\n').pop().slice(0, 40)) && (await p.textContent('#teil4')).includes(F[2].A1.w.slice(0, 40)));
     // passed the course exam with a weak skill: the certificate is one thing, the official exam another
     sql(`UPDATE exams SET passed = 1, score = 70, detail = '${J({ ...d2, detail: { ...d2.detail, Schreiben: 45, Sprechen: 62 } }).replace(/'/g, "''")}' WHERE id = ${E2.id}`);
     ok('server names the weak skill', J((await get('/api/me/exam')).j.status.weak) === '["Schreiben"]', (await get('/api/me/exam')).j.status);

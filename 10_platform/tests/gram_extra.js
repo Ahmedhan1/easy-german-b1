@@ -18,5 +18,10 @@ let ok = 0, bad = 0; const t = (n, c, x = '') => { c ? ok++ : bad++; console.log
   const items = await p.$$eval('.qz', (q) => q.length); t('exercises stand in the lesson', items >= 8, items);
   await p.goto(L + '/app/#gram/A2/a2-adjektive'); await p.waitForFunction(() => /Extra|إضافي/.test((document.querySelector('#gXt') || {}).textContent || '')); t('the main lesson offers its extra practice', (await p.$$('#gXt button, #gXt a')).length === X.filter((g) => g.xt === 'a2-adjektive').length);
   const sc = await c.request.post(L + '/api/me/learn', { data: { k: 'gram', id: 'a2-relativsaetze', v: 90 } }).catch(() => null); const after = await co(); t('a finished extra topic changes no percentage', JSON.stringify(after.weeks || after) === JSON.stringify(before.weeks || before), sc && sc.status());
+  // the notes of every topic exist in German too, and the German page shows them (audit R-13)
+  const de = (g) => [g.r, g.a, ...g.s, ...g.q.filter((q) => q.x).map((q) => q.x)].every((o) => o.ar && o.en && o.de && !/[\u0600-\u06ff]/.test(o.de)) && g.x.every((x) => x.length === 5) && [...g.t.h, ...g.t.r.flat()].every((c) => !Array.isArray(c) || c.length === 3);
+  t('every topic has its notes in Arabic, English and German', G.length === 87 && G.every(de), G.filter((g) => !de(g)).map((g) => g.id));
+  const D = G.find((g) => g.id === 'a2-relativsaetze'); await p.goto(L + '/app/?lang=de#gram/A2/a2-relativsaetze'); await p.waitForFunction(() => /Schritt für Schritt/.test(document.querySelector('#view').textContent));
+  const txt = (await p.textContent('#view')).replace(/\s+/g, ' '); t('the German page explains in German', [D.a.de, D.r.de, ...D.s.map((x) => x.de), ...D.x.map((x) => x[4]), D.t.r[0][0][2]].every((x) => txt.includes(x.replace(/\s+/g, ' '))) && ![D.a.en, D.r.en, ...D.s.map((x) => x.en), D.t.r[0][0][1]].some((x) => txt.includes(x)));
   t('no page error', !errs.length, errs); await b.close(); console.log(`\n${ok} passed, ${bad} failed`); process.exit(bad ? 1 : 0);
 })();

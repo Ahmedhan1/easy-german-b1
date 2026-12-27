@@ -5,7 +5,7 @@ if (!['localhost','127.0.0.1'].includes(new URL(baseURL).hostname)) throw Error(
 (async()=>{
   const browser=await chromium.launch(),errors=[];
   const make=async(country,width=390)=>{
-    const p=await browser.newPage({baseURL,viewport:{width,height:844},locale:'en-US',extraHTTPHeaders:{'X-Test-Market':country}});
+    const p=await browser.newPage({baseURL,viewport:{width,height:844},locale:'en-US',timezoneId:{EG:'Africa/Cairo',DE:'Europe/Berlin',CA:'America/Toronto',SA:'Asia/Riyadh',AE:'Asia/Dubai',KW:'Asia/Kuwait',IQ:'Asia/Baghdad',MA:'Africa/Casablanca',SY:'Asia/Damascus',US:'America/New_York'}[country]||'UTC',extraHTTPHeaders:{'X-Test-Market':country}});
     p.setDefaultTimeout(12000);
     p.on('pageerror',e=>errors.push(e.message));
     await p.route('**/*',r=>new URL(r.request().url()).origin===baseURL?r.continue():r.abort());

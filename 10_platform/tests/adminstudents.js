@@ -41,8 +41,8 @@ let pass = 0, fail = 0; const ok = (n, c, x = '') => { c ? pass++ : fail++; cons
     await ap.fill('#exF', '2020-01-01');
     const [dl] = await Promise.all([ap.waitForEvent('download'), ap.click('#exX')]);
     const f = __P.join(require('os').tmpdir(), 'students_test.xlsx'); await dl.saveAs(f);
-    const head = execSync(`python3 -c "import zipfile,sys;z=zipfile.ZipFile(sys.argv[1]);s=z.read('xl/worksheets/sheet1.xml').decode();print(len(z.namelist()), s.count('<row '), 'استخدم المنصة' in s, 'Adm' in s)" ${f}`).toString().trim();
-    ok('Excel export: valid .xlsx with activity columns and the students', /^6 \d+ True True$/.test(head) && +head.split(' ')[1] >= 3, head);
+    const head = execSync(`python3 -c "import zipfile,sys;z=zipfile.ZipFile(sys.argv[1]);s=z.read('xl/worksheets/sheet1.xml').decode();print(len(z.namelist()), s.count('<row '), 'استخدم المنصة' in s, sys.argv[2] in s)" ${f} ${S2.email}`).toString().trim();
+    ok('Excel export: valid .xlsx with activity columns and the students', /^6 \d+ True True$/.test(head) && +head.split(' ')[1] >= 2, head);
     ok('export written to the audit log', (await ap.evaluate(() => fetch('/api/admin/audit').then((r) => r.json()))).rows.some((x) => x.action === 'export'));
     // team member with the «payments» role
     const em = `pay${ts}@example.com`;

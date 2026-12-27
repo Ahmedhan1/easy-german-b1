@@ -12,17 +12,6 @@ import { renderToString } from "react-dom/server";
 const TARGET = join(import.meta.dir, "../dist");
 const PAGES = ["/account/", "/account/reset/", "/verify/"];
 
-/** The same order as `initialLanguage` in src/web/lib/language.tsx. */
-const HIDE_OTHER_VIEWS = `{const q=new URLSearchParams(location.search);let s=null;try{s=localStorage.getItem("dd_lang")}catch{}
-const l=q.get("lang")||s||document.documentElement.dataset.marketLang||(navigator.language.startsWith("de")?"de":"ar");
-const view=location.hash||["trial","as","verify"].some((k)=>q.has(k))||(/reset/.test(location.pathname)&&!/^[a-f0-9]{64}$/.test(q.get("t")));
-if(l!=="ar"||view)document.getElementById("root").hidden=true}`;
-/** A form sent before its script is there would put the password into the address; it is sent again when the page is ready. */
-const HOLD_FORMS = `{let form=null;const hold=(e)=>{e.preventDefault();e.stopPropagation();form=e.target};
-document.addEventListener("submit",hold,true);
-document.addEventListener("page-ready",()=>{document.removeEventListener("submit",hold,true);
-try{sessionStorage.removeItem("dd_retry")}catch{}
-if(form)setTimeout(()=>form.requestSubmit())},{once:true})}`;
 /** During a deployment a new file can be missing for a moment: ask again instead of leaving a page that does nothing. */
 const RETRY = `let n=9;try{n=+sessionStorage.dd_retry||0;sessionStorage.dd_retry=n+1}catch{}if(n<4)setTimeout(()=>location.reload(),1000*(n+1))`;
 
@@ -41,6 +30,15 @@ Object.defineProperty(globalThis, "navigator", { value: { userAgent: "", languag
 // the browser wraps routes in <Suspense>, a server does not; the markup has to be the browser's
 const { routeTree } = await import("../src/web/routeTree.gen");
 
+const bundle = await Bun.build({
+  entrypoints: [join(import.meta.dir, "../src/web/inline.ts")],
+  format: "iife",
+  minify: true,
+  target: "browser",
+});
+const inline = (await bundle.outputs[0]?.text())?.trim();
+if (!inline || inline.includes("</")) throw new Error("the inline script cannot stand in the HTML");
+
 for (const page of PAGES) {
   const history = createMemoryHistory({ initialEntries: [page] });
   const router = createRouter({ routeTree, history, trailingSlash: "always" });
@@ -51,10 +49,7 @@ for (const page of PAGES) {
   const file = join(TARGET, page, "index.html");
   const html = readFileSync(file, "utf8");
   const result = html
-    .replace(
-      '<div id="root"></div>',
-      () => `<div id="root">${markup}</div><script>${HIDE_OTHER_VIEWS}${HOLD_FORMS}</script>`,
-    )
+    .replace('<div id="root"></div>', () => `<div id="root">${markup}</div><script>${inline}</script>`)
     .replace('<script type="module"', () => `<script type="module" onerror='${RETRY}'`);
   if (!result.includes(markup) || !result.includes("onerror=")) throw new Error(`${page}: unexpected HTML`);
   writeFileSync(file, result);

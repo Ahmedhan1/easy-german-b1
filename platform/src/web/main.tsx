@@ -2,7 +2,7 @@ import { createRouter, RouterProvider } from "@tanstack/react-router";
 import { StrictMode } from "react";
 import { flushSync } from "react-dom";
 import { createRoot, hydrateRoot } from "react-dom/client";
-import { countVisit, reportError } from "./lib/telemetry";
+import { reportError } from "./lib/telemetry";
 import { routeTree } from "./routeTree.gen";
 import "./styles.css";
 
@@ -16,7 +16,6 @@ declare module "@tanstack/react-router" {
 
 addEventListener("error", (event) => reportError(event.error ?? event.message));
 addEventListener("unhandledrejection", (event) => reportError(event.reason));
-countVisit();
 
 const container = document.getElementById("root");
 if (!container) throw new Error("#root is missing");

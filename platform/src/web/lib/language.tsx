@@ -1,24 +1,8 @@
 import { createContext, type ReactNode, use, useLayoutEffect, useState } from "react";
+import { chosenLanguage, firstLanguage, LANGUAGES, type Language, STORAGE_KEY } from "./first-language";
 
-export const LANGUAGES = ["ar", "en", "de"] as const;
-export type Language = (typeof LANGUAGES)[number];
+export type { Language };
 export type Localized = Partial<Record<Language, string>> | string;
-
-const STORAGE_KEY = "dd_lang";
-const CRAWLER =
-  /bot|crawl|spider|slurp|inspectiontool|google-extended|externalhit|chatgpt-user|claude-user|perplexity-user/i;
-
-export const isCrawler = CRAWLER.test(navigator.userAgent);
-
-const isLanguage = (value: unknown): value is Language => LANGUAGES.includes(value as Language);
-
-function stored(): string | null {
-  try {
-    return localStorage.getItem(STORAGE_KEY);
-  } catch {
-    return null;
-  }
-}
 
 function store(language: Language) {
   try {
@@ -28,17 +12,10 @@ function store(language: Language) {
   }
 }
 
-/** `?lang=`, then the visitor's earlier choice, then the market the server recognised, then the browser. */
 function initialLanguage(): Language {
-  const chosen = [new URLSearchParams(location.search).get("lang"), stored()].find(isLanguage);
-  if (chosen) {
-    store(chosen);
-    return chosen;
-  }
-  const market = document.documentElement.dataset.marketLang;
-  if (isCrawler) return "ar";
-  if (isLanguage(market)) return market;
-  return navigator.language.startsWith("de") ? "de" : "ar";
+  const chosen = chosenLanguage();
+  if (chosen) store(chosen);
+  return chosen ?? firstLanguage();
 }
 
 interface LanguageValue {

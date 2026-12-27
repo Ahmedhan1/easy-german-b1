@@ -16,9 +16,11 @@ interface Env extends AuthEnv {
 
 const PRODUCTION_ORIGIN = "https://dabeideutsch.com";
 
-/** Only one request per page view adopts an old cookie, so parallel API calls do not each open a session. */
-const adoptsSession = (request: Request) =>
-  request.method === "GET" && request.headers.get("Sec-Fetch-Dest") === "document";
+/**
+ * The pages are plain files, so an old cookie is adopted with the request every signed-in page starts with. Only with
+ * that one: parallel API calls would each open a session.
+ */
+const ADOPTING_PATHS = new Set(["/api/me", "/api/admin/whoami"]);
 
 function withCookies(response: Response, setCookies: string[], origin: string): Response {
   const location = response.headers.get("Location");
@@ -44,7 +46,7 @@ export default {
     if (pathname === "/api/auth/login" && request.method === "POST") {
       return signIn(request, gateway, Number(env.PASSWORD_ITERATIONS));
     }
-    const incoming = await gateway.incoming(request, adoptsSession(request));
+    const incoming = await gateway.incoming(request, request.method === "GET" && ADOPTING_PATHS.has(pathname));
     if (pathname === "/api/auth/logout-all" && request.method === "POST") await gateway.closeEverywhere(request);
     const response = await legacy.fetch(incoming.request, { ...env, ASSETS: withMedia(env.ASSETS, env.MEDIA) }, ctx);
     const outgoing = await gateway.outgoing(request, response.headers.getSetCookie());

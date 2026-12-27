@@ -571,12 +571,29 @@ var worker_default = {
 const isMap = (x) => !!x && typeof x === "object" && !Array.isArray(x);
 const joinMaps = (older, newer) => { const o = { ...older, ...newer }; for (const k of Object.keys(older)) if (isMap(older[k]) && isMap(newer[k])) { o[k] = { ...older[k], ...newer[k] };
   if (k === "ex" || k === "er" || k === "an") for (const e of Object.keys(older[k])) { const a = older[k][e], b = newer[k][e]; if (a && b && +a.at > +b.at) o[k][e] = k === "ex" && b.n > a.n ? { ...a, n: b.n } : a; } } return o; };   // an exercise has its own time
+/* keepText */ // The same text written on two devices (audit R-14). writing on a page (":w", a list [x, y, text, time]): entry by entry, the newer one of each spot, an emptied
+// entry stays as empty so that it is not brought back. Any other text: when 15 letters or more would be lost, the earlier version is kept in «old» and shown under the field.
+function keepText(older, newer, old, at) {
+  var o = Object.assign({}, older, newer), z = Object.assign({}, old || {});
+  Object.keys(older || {}).forEach(function (k) {
+    var a = older[k], b = (newer || {})[k]; if (typeof a !== "string" || typeof b !== "string" || a === b) return;
+    if (/:w$/.test(k)) { try {
+      var M = {}, put = function (e) { var p = e[0] + "/" + e[1]; if (!M[p] || (+e[3] || 0) >= (+M[p][3] || 0)) M[p] = e; }; JSON.parse(a || "[]").forEach(put); JSON.parse(b || "[]").forEach(put);
+      var L = Object.keys(M).map(function (p) { return M[p]; }); o[k] = L.length ? JSON.stringify(L) : ""; } catch (e) {} return; }
+    var x = a.trim(), y = b.trim(), i = 0, j = 0, n = Math.min(x.length, y.length); while (i < n && x[i] === y[i]) i++; while (j < n - i && x[x.length - 1 - j] === y[y.length - 1 - j]) j++;
+    if (x.length - i - j < 15 || (z[k] && String(z[k][0]).indexOf(x) >= 0)) return; z[k] = [x.slice(0, 3000), at || Date.now()];
+  });
+  Object.keys(z).sort(function (p, q) { return z[q][1] - z[p][1]; }).slice(40).forEach(function (k) { delete z[k]; });
+  return { o: o, old: z };
+}
 /** the course-book answers ("kb"): questions keep their best result, everything else entry by entry */
-const joinKb = (a, b) => { if (!isMap(a)) return b; if (!isMap(b)) return a; const nw = (+b.t || 0) >= (+a.t || 0) ? b : a, o = joinMaps(nw === a ? b : a, nw); o.t = Math.max(+a.t || 0, +b.t || 0);
+const joinKb = (a, b) => { if (!isMap(a)) return b; if (!isMap(b)) return a; const nw = (+b.t || 0) >= (+a.t || 0) ? b : a, ol = nw === a ? b : a, o = joinMaps(ol, nw); o.t = Math.max(+a.t || 0, +b.t || 0);
+  const T = keepText(ol.a, nw.a, { ...ol.old, ...nw.old }, +ol.t); o.a = T.o; if (Object.keys(T.old).length) o.old = T.old;
   const at = [a.at, b.at].filter(isMap).sort((x, y) => (+y.ts || 0) - (+x.ts || 0))[0]; if (at) o.at = at;
   const q = {}; for (const m of [a.q, b.q]) for (const k of Object.keys(m || {})) q[k] = Math.max(+q[k] || 0, +m[k] || 0); if (Object.keys(q).length) o.q = q; return o; };
 /** stored copy + sent copy of a book */
 const joinBook = (prev, sent) => { if (!isMap(prev)) return sent; const newer = (+sent._t || 0) >= (+prev._t || 0), { kb: pk, ...p } = prev, { kb: sk, ...n } = sent, o = newer ? joinMaps(p, n) : joinMaps(n, p), kb = joinKb(pk, sk); if (kb) o.kb = kb;
+  const [ol, nw] = newer ? [p, n] : [n, p]; if (isMap(ol.notes) && isMap(nw.notes)) { const T = keepText(ol.notes, nw.notes, { ...ol.old, ...nw.old }, +ol._t); o.notes = T.o; if (Object.keys(T.old).length) o.old = T.old; }
   if (p._t || n._t) o._t = Math.max(+p._t || 0, +n._t || 0); return o; };
 /** the word bank: the newest change of each word */
 const joinWords = (prev, sent) => { const w = { ...((prev && prev.w) || {}) }; for (const id of Object.keys(sent.w)) if (!w[id] || (+(sent.w[id] || {}).u || 0) >= (+w[id].u || 0)) w[id] = sent.w[id]; return { w }; };

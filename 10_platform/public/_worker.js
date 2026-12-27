@@ -40,27 +40,34 @@ const oneRead = (env) => {
   // are sent again one by one, so that only the broken one reports its error
   let Q = /** @type {{ st: any, ok: (x: any) => void, no: (e: any) => void }[]} */ ([]);
   const flush = () => { const L = Q; Q = []; const single = () => L.forEach((x) => x.st.all().then(x.ok, x.no)); if (L.length < 2) return single();
-    db.batch(L.map((x) => x.st)).then((/** @type {any[]} */ R) => L.forEach((x, i) => x.ok(R[i])), single); };
-  const send = (/** @type {any} */ st) => new Promise((ok, no) => { if (Q.push({ st, ok, no }) === 1) Promise.resolve().then(() => {}).then(() => {}).then(() => {}).then(flush); });
+    // a busy database is not asked twenty single questions instead of one: the fault goes up, and the whole request is tried again after a pause
+    // an answer without rows and without an error is a fault, too – never «this person does not exist»
+    db.batch(L.map((x) => x.st)).then((/** @type {any[]} */ R) => L.forEach((x, i) => (R[i] && Array.isArray(R[i].results) ? x.ok(R[i]) : x.no(new Error("D1_ERROR: no answer")))), (/** @type {any} */ e) => (/overloaded|network connection lost|timed? ?out|reset|too many/i.test(String((e && e.message) || e)) ? L.forEach((x) => x.no(e)) : single())); };
+  const later = async (/** @type {number} */ n) => { while (n--) await null; };   // a few steps of patience (no real time): whoever is just about to ask comes along
+  const send = (/** @type {any} */ st) => new Promise((ok, no) => { if (Q.push({ st, ok, no }) === 1) later(12).then(flush); });
   /** @param {any} st @param {string} q @param {string} key @returns {any} */
   const wrap = (st, q, key) => { const sel = /^\s*SELECT\b/i.test(q);
     const all = async () => { const m = SET1.exec(key), s = m && C.get(SETS); if (m && s) return { success: true, meta: {}, results: ((await s).results || []).filter((/** @type {any} */ x) => x.key === m[1]).map((/** @type {any} */ x) => ({ value: x.value })) };   // one setting, when all of them are read anyway
-      let p = C.get(key); if (!p) { p = send(st); C.set(key, p); p.catch(() => { if (C.get(key) === p) C.delete(key); }); } return structuredClone(await p); };
+      let p = C.get(key); if (!p) { p = send(st); C.set(key, p); p.catch(() => { if (C.get(key) === p) C.delete(key); }); } const x = await p; return { ...x, results: (x.results || []).map((/** @type {any} */ y) => ({ ...y })) }; };   // rows are flat: everybody gets own ones
     const w = { bind: (/** @type {any[]} */ ...a) => wrap(st.bind(...a), q, q + "\u0000" + JSON.stringify(a)),
       all: () => (sel ? all() : write(() => st.all(), [tableOf(q)])), run: () => (sel ? all() : write(() => st.run(), [tableOf(q)])), raw: (/** @type {any} */ o) => (sel ? st.raw(o) : write(() => st.raw(o), [tableOf(q)])),
       first: async (/** @type {string|undefined} */ c) => { if (!sel) return write(() => (c === undefined ? st.first() : st.first(c)), [tableOf(q)]); const r = ((await all()).results || [])[0]; return r === undefined ? null : c === undefined ? r : r[c] === undefined ? null : r[c]; } };
     raw.set(w, st); SQLS.set(w, q); return w; };
   const DB = { prepare: (/** @type {string} */ q) => wrap(db.prepare(q), q, q), batch: (/** @type {any[]} */ l) => write(() => db.batch(l.map((x) => raw.get(x) || x)), l.map((x) => { const q = SQLS.get(x) || ""; return /^\s*SELECT\b/i.test(q) ? "-" : tableOf(q); })), exec: (/** @type {string} */ q) => write(() => db.exec(q), [""]) };
-  ONCE.set(DB, new Map()); return Object.assign(Object.create(env), { DB });
+  ONCE.set(DB, new Map()); return Object.assign(Object.create(env), { DB, ONE: true });
 };
+/** asks already now for something that is needed in a moment: it travels with the other reads of the same moment (oneRead keeps the answer), instead of
+ * one more way to the database afterwards. Every way costs 20–100 ms, and the database serves only a limited number of them a second. @param {any} env @param {(() => Promise<any>)[]} fs */
+const soon = (env, ...fs) => { if (env.ONE) for (const f of fs) try { Promise.resolve(f()).catch(() => {}); } catch {} };
 /** an object whose values may be promises: all of them asked at the same time @param {Record<string, any>} o @returns {Promise<any>} */
 const together = async (o) => Object.fromEntries(await Promise.all(Object.entries(o).map(async ([k, v]) => [k, await v])));
 const cookies = (req) => Object.fromEntries((req.headers.get("Cookie") || "").split(";").map((c) => c.trim().split("=")).filter((p) => p[0]).map(([k, ...v]) => { const x = v.join("="); try { return [k, decodeURIComponent(x)]; } catch { return [k, x]; } }));   // a broken cookie of another tool never signs the student out
 const LANGS = ["ar", "en", "de"];
 const lang = (v) => (LANGS.includes(v) ? v : "ar");
 
+const HK = /** @type {Map<string, CryptoKey>} */ (new Map());   // the key is prepared once
 async function hmac(secret, msg) {
-  const k = await crypto.subtle.importKey("raw", enc.encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  let k = HK.get(secret); if (!k) { k = await crypto.subtle.importKey("raw", enc.encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]); if (HK.size > 20) HK.clear(); HK.set(secret, k); }
   return b64u(await crypto.subtle.sign("HMAC", k, enc.encode(msg)));
 }
 function safeEq(a, b) { if (a.length !== b.length) return false; let r = 0; for (let i = 0; i < a.length; i++) r |= a.charCodeAt(i) ^ b.charCodeAt(i); return r === 0; }
@@ -127,7 +134,7 @@ const DEFAULT_SETTINGS = {
     kids: { trial: false, pkgs: ["kids", "kids_pro", "komplett"] } } },
 };
 const PUBLIC_KEYS = ["links", "brand", "currency", "phones", "wa_buy", "wa_ask", "flash", "hero", "stats", "faqs", "testimonials", "jobs", "travel", "builder", "trial"];
-const ADMIN_KEYS = [...PUBLIC_KEYS, "ai", "signature", "alerts", "access", "arcade", "plan_access", "reading"];
+const ADMIN_KEYS = [...PUBLIC_KEYS, "ai", "signature", "alerts", "access", "arcade", "plan_access", "reading", "rules"];
 
 const P = (id, category, name, tagline, price_old, price_new, duration, features, extra = {}) => ({ id, category, name, tagline, price_old, price_new, duration, features, highlight: 0, coming_soon: 0, badge: "", ...extra });
 const DEFAULT_PACKAGES = [
@@ -146,7 +153,7 @@ const DEFAULT_PACKAGES = [
   P("komplett", "bundle", "Komplett A1 → C1", tri("الرحلة كلها حتى C1", "The whole journey to C1", "Die ganze Reise bis C1"), 16000, 9999, tri("12 شهر", "12 months", "12 Monate"),
     tri(["كل المستويات A1 → C1 (23 كتابًا تفاعليًا + محتوى C1 كامل)", "ترينر خاص + جلسة محادثة أسبوعية", "امتحان وشهادة لكل مستوى", "تحضير امتحان B1 وB2 الرسمي", "دعم العمل والسفر"], ["All levels A1 → C1 (23 interactive books + full C1 content)", "Personal trainer + weekly speaking", "Exam and certificate for every level", "Official B1 and B2 exam prep", "Job and relocation support"], ["Alle Niveaus A1 → C1 (23 interaktive Bücher + kompletter C1-Inhalt)", "Trainer + wöchentliche Sprechstunden", "Prüfung und Zertifikat je Niveau", "Vorbereitung B1- und B2-Prüfung", "Job- und Umzugshilfe"]), { badge: tri("أوفر سعر", "Best value", "Bester Preis") }),
   P("exam", "special", "Prüfungstraining", tri("تحضير امتحان B1 أو B2 الرسمي", "Official B1 or B2 exam prep", "Vorbereitung B1- oder B2-Prüfung"), 2500, 1699, tri("6 أسابيع", "6 weeks", "6 Wochen"),
-    tri(["4 امتحانات تجريبية كاملة بوقت", "تصحيح كتابة وكلام (فوري + ترينر)", "استراتيجيات كل جزء في الامتحان", "محاكاة الامتحان الشفهي"], ["4 full timed mock exams", "Writing and speaking correction (instant + trainer)", "Strategies for every exam part", "Oral exam simulation"], ["4 komplette Modelltests mit Zeit", "Korrektur Schreiben & Sprechen (sofort + Trainer)", "Strategien für jeden Prüfungsteil", "Simulation der mündlichen Prüfung"])),
+    tri(["4 امتحانات تجريبية بوقت محدد، بالأجزاء الأربعة", "تصحيح كتابة وكلام (فوري + ترينر)", "استراتيجيات كل جزء في الامتحان", "محاكاة الامتحان الشفهي"], ["4 timed mock exams with all four parts", "Writing and speaking correction (instant + trainer)", "Strategies for every exam part", "Oral exam simulation"], ["4 Modelltests mit Zeit und allen vier Teilen", "Korrektur Schreiben & Sprechen (sofort + Trainer)", "Strategien für jeden Prüfungsteil", "Simulation der mündlichen Prüfung"])),
   P("club", "special", "Speaking Club", tri("تكلّم ألماني كل أسبوع", "Speak German every week", "Jede Woche Deutsch sprechen"), 900, 599, tri("شهريًا", "monthly", "monatlich"),
     tri(["4 جلسات جماعية في الشهر", "مواضيع حسب مستواك", "تصحيح ونصائح بعد كل جلسة"], ["4 group sessions per month", "Topics for your level", "Feedback after every session"], ["4 Gruppensitzungen pro Monat", "Themen nach Niveau", "Feedback nach jeder Sitzung"])),
   P("private", "special", "1:1 Privat", tri("10 حصص خاصة مع ترينر", "10 private lessons", "10 Einzelstunden"), 5000, 3500, tri("على راحتك", "flexible", "flexibel"),
@@ -359,6 +366,7 @@ async function turnstileOk(env, token, ip) {
 // learning-area progress (reading, tests, writing, videos, words, streak) per student; created on first use
 let learnReady = false;
 /** @param {D1Database} DB */
+const LEARN_SQL = "SELECT data, updated FROM learn_progress WHERE user_id = ?1";
 async function learnTable(DB) { if (!learnReady) { await setUp(DB, "learn", learnTable0, DB); learnReady = true; } }
 /** @param {D1Database} DB */
 async function learnTable0(DB) {
@@ -514,6 +522,82 @@ async function capacity(env, fresh) {
   ];
 }
 // at most one alarm per metric per day: admin overview banner + email to the alert address
+// how well the school runs right now: everything that waits too long or went wrong, counted in the database (admin overview, «جودة التشغيل»)
+/** @param {Env} env */
+async function quality(env) {
+  const DB = env.DB, one = (/** @type {string} */ sql, /** @type {any[]} */ ...a) => /** @type {Promise<any>} */ (DB.prepare(sql).bind(...a).first().catch(() => null)), d1 = new Date(Date.now() - 864e5).toISOString(), hrs = (/** @type {any} */ at) => (at ? Math.max(0, Math.round((Date.now() - Date.parse(at)) / 36e5)) : 0);
+  const [hw, ms, ex, er, ml, ck, cl, od, ce, bf] = await Promise.all([
+    one(`SELECT COUNT(*) n, MIN(s.created) t FROM submissions s JOIN assignments a ON a.id = s.assignment_id JOIN users u ON u.id = s.user_id WHERE s.status = 'submitted' AND ${LATEST} AND u.role = 'student'`),
+    one("SELECT COUNT(*) n, MIN(m.created) t FROM messages m JOIN users u ON u.id = m.user_id WHERE m.sender = 'student' AND m.seen = 0 AND u.role = 'student'"), one("SELECT COUNT(*) n, MIN(created) t FROM exams WHERE passed = 2"),
+    one("SELECT COUNT(*) n, MAX(at) t FROM service_state WHERE k LIKE 'err:%' AND at > ?1", d1), one("SELECT COUNT(*) n, SUM(status = 'failed') bad FROM mail_log WHERE created > ?1", d1), one("SELECT at t FROM service_state WHERE k = 'tick'"), one("SELECT at t FROM service_state WHERE k = 'clean'"),
+    one("SELECT (SELECT COUNT(*) FROM enrollments WHERE user_id NOT IN (SELECT id FROM users)) + (SELECT COUNT(*) FROM submissions WHERE assignment_id NOT IN (SELECT id FROM assignments)) + (SELECT COUNT(*) FROM (SELECT 1 FROM enrollments WHERE status = 'active' GROUP BY user_id HAVING COUNT(*) > 1)) n"),
+    one("SELECT value v FROM settings WHERE key = 'client_errors'"), bookSyncFails(env).catch(() => [])]);
+  let ceN = 0; try { ceN = ce ? JSON.parse(ce.v).filter((/** @type {any} */ x) => x.at > d1).length : 0; } catch {}
+  const it = (/** @type {string} */ k, /** @type {number} */ n, /** @type {number} */ h, /** @type {boolean} */ bad) => ({ k, n, h, ok: !bad });
+  const items = [it("hw", hw ? hw.n : 0, hrs(hw && hw.t), hrs(hw && hw.t) > 48), it("msg", ms ? ms.n : 0, hrs(ms && ms.t), hrs(ms && ms.t) > 48), it("exam", ex ? ex.n : 0, hrs(ex && ex.t), hrs(ex && ex.t) > 72), it("err", er ? er.n : 0, 0, !!(er && er.n)), it("ce", ceN, 0, ceN > 0), it("mail", int(ml && ml.bad), 0, int(ml && ml.bad) > 0),
+    it("books", bf.length, 0, bf.length > 0), it("data", od ? od.n : 0, 0, !!(od && od.n)), it("tick", 0, ck ? hrs(ck.t) : -1, !ck || hrs(ck.t) > 1), it("clean", 0, cl ? hrs(cl.t) : -1, !cl || hrs(cl.t) > 72)];
+  return { ok: true, at: now(), good: items.filter((x) => x.ok).length, items, mails: ml ? ml.n : 0 };
+}
+const TECH = ["err", "books", "data", "tick", "clean", "mail"];   // what only the technician can mend; the rest waits for people
+/** the state for a watcher outside the site (.github/workflows/live-watch.yml, daily; GitHub mails the owner when it is red): names of the red points only, no numbers and
+ * nothing about people. Counted at most every ten minutes @param {Env} env */
+async function statusOf(env) {
+  const r = /** @type {any} */ (await env.DB.prepare("SELECT v, at FROM service_state WHERE k = 'watch'").first());
+  if (r && Date.now() - Date.parse(r.at) < 6e5) { try { return JSON.parse(r.v); } catch {} }
+  const o = { ok: true, at: now(), red: (await quality(env)).items.filter((x) => !x.ok && TECH.includes(x.k)).map((x) => x.k) }; o.ok = !o.red.length;
+  await env.DB.prepare("INSERT INTO service_state (k, v, at) VALUES ('watch', ?1, ?2) ON CONFLICT(k) DO UPDATE SET v = excluded.v, at = excluded.at").bind(JSON.stringify(o), o.at).run().catch(() => {});
+  return o;
+}
+const QNAME = /** @type {Record<string, string>} */ ({ hw: "واجبات مستنية تصحيح أكتر من يومين", msg: "رسايل طلاب ماتقرتش من أكتر من يومين", exam: "امتحانات مستنية تصحيح أكتر من 3 أيام", err: "أعطال في السيرفر آخر 24 ساعة", ce: "أخطاء في متصفحات المستخدمين", mail: "إيميلات ماوصلتش", books: "طلاب كتبهم ماتفتحتش", data: "سجلات بيانات مش سليمة", tick: "المهام التلقائية واقفة", clean: "تنضيف الملفات القديمة واقف" });
+/** once a day, when something is red: one mail with everything that waits or went wrong @param {Env} env */
+async function qualityMail(env) {
+  const s = /** @type {any} */ (await getSettings(env)), to = (s.alerts || {}).email, k = "alarm:quality:" + today();
+  if (!to || !mailProvider(env) || await env.DB.prepare("SELECT 1 FROM hits WHERE k = ?1").bind(k).first()) return false;
+  const red = (await quality(env)).items.filter((x) => !x.ok); if (!red.length) return false;
+  const L = red.map((x) => `${QNAME[x.k] || x.k}${x.n ? ": " + x.n : ""}`);
+  const sent = await sendMail(env, to, "alarm", { subject: `⚠️ dabei Deutsch: ${red.length} حاجة محتاجة متابعة`, text: L.join("\n") + `\n\nلوحة الإدارة: ${SITE}/admin/`, html: `<div dir="rtl" style="font-family:Tahoma,Arial;line-height:1.8"><h3>⚠️ محتاج متابعة</h3><ul>${L.map((x) => `<li>${x}</li>`).join("")}</ul><p><a href="${SITE}/admin/">افتح لوحة الإدارة</a></p></div>` });
+  if (sent) await env.DB.prepare("INSERT INTO hits (k, n, exp) VALUES (?1, 1, ?2) ON CONFLICT(k) DO NOTHING").bind(k, Math.floor(Date.now() / 1000) + 2 * 86400).run();
+  return !!sent;
+}
+// Results of official exams (Goethe, telc, …), told by the students: do people who pass here pass there too? (audit R-19; migrations/0026_official_results.sql)
+const OFF_SQL = "CREATE TABLE IF NOT EXISTS official_results (user_id INTEGER NOT NULL, level TEXT NOT NULL, inst TEXT NOT NULL, day TEXT NOT NULL, score INTEGER, passed INTEGER NOT NULL, at TEXT NOT NULL, PRIMARY KEY (user_id, level, day))";
+const OFF_INST = ["goethe", "telc", "oesd", "testdaf", "other"], OFF_LV = ["A1", "A2", "B1", "B2", "C1"];
+/** @param {Env} env @param {any} u @param {any} b  what the student sends (null: only read) @param {boolean} preview */
+async function officialMe(env, u, b, preview) {
+  const DB = env.DB, all = () => DB.prepare("SELECT level, inst, day, score, passed FROM official_results WHERE user_id = ?1 ORDER BY day DESC").bind(u.id).all(), noTable = (/** @type {any} */ e) => /no such table/i.test(String(e));
+  if (b) {
+    if (preview) return json({ ok: false }, 403);
+    const lv = String(b.level || "").toUpperCase(), day = String(b.day || ""), sc = b.score === "" || b.score == null ? null : Number(b.score);
+    if (!OFF_LV.includes(lv) || !/^\d{4}-\d\d-\d\d$/.test(day) || !(Date.parse(day) <= Date.now() + 864e5) || Date.parse(day) < Date.parse("2015-01-01")) return json({ ok: false, error: "date" }, 400);
+    await DB.prepare(OFF_SQL).run();
+    if (b.del) await DB.prepare("DELETE FROM official_results WHERE user_id = ?1 AND level = ?2 AND day = ?3").bind(u.id, lv, day).run();
+    else {
+      if (!OFF_INST.includes(b.inst) || (sc !== null && !(Number.isInteger(sc) && sc >= 0 && sc <= 100)) || typeof b.passed !== "boolean") return json({ ok: false, error: "fields" }, 400);
+      if (/** @type {any} */ (await DB.prepare("SELECT COUNT(*) n FROM official_results WHERE user_id = ?1").bind(u.id).first()).n >= 30) return json({ ok: false, error: "many" }, 400);
+      await DB.prepare("INSERT INTO official_results (user_id, level, inst, day, score, passed, at) VALUES (?1,?2,?3,?4,?5,?6,?7) ON CONFLICT(user_id, level, day) DO UPDATE SET inst = excluded.inst, score = excluded.score, passed = excluded.passed, at = excluded.at").bind(u.id, lv, b.inst, day, sc, b.passed ? 1 : 0, now()).run();
+    }
+  }
+  const r = await all().catch((e) => { if (noTable(e)) return { results: [] }; throw e; });
+  return json({ ok: true, items: r.results }, 200, { "Cache-Control": "no-store" });
+}
+/** per level: how many told us, how many passed there, and the same people's best level exam here @param {Env} env */
+async function officialAll(env) {
+  const r = await env.DB.prepare(`SELECT o.level, o.inst, o.day, o.score, o.passed, u.id uid, u.name, (SELECT MAX(e.score) FROM exams e WHERE e.user_id = o.user_id AND e.level = o.level AND substr(e.created, 1, 10) <= o.day) here,
+    (SELECT MAX(e.passed = 1) FROM exams e WHERE e.user_id = o.user_id AND e.level = o.level AND substr(e.created, 1, 10) <= o.day) hp FROM official_results o JOIN users u ON u.id = o.user_id AND u.role = 'student' ORDER BY o.day DESC LIMIT 2000`).all()
+    .catch((/** @type {any} */ e) => { if (/no such table/i.test(String(e))) return { results: [] }; throw e; });
+  const L = /** @type {any[]} */ (r.results || []), avg = (/** @type {any[]} */ x) => (x.length ? Math.round(x.reduce((a, b) => a + b, 0) / x.length) : null);
+  const levels = OFF_LV.map((lv) => { const X = L.filter((x) => x.level === lv), both = X.filter((x) => x.score != null && x.here != null), ph = X.filter((x) => x.hp === 1);
+    return { level: lv, n: X.length, passed: X.filter((x) => x.passed).length, both: both.length, there: avg(both.map((x) => x.score)), here: avg(both.map((x) => x.here)), hp: ph.length, hpp: ph.filter((x) => x.passed).length }; }).filter((x) => x.n);
+  return { ok: true, levels, items: L.slice(0, 200), marks: await markCompare(env) };
+}
+/** the automatic mark beside the trainer's mark of the same hand-in, per level (audit R-04): nothing is changed by it, it shows whether the scale fits @param {Env} env */
+async function markCompare(env) {
+  const r = await env.DB.prepare(`SELECT a.level, s.grade, s.ai FROM submissions s JOIN assignments a ON a.id = s.assignment_id JOIN users u ON u.id = s.user_id AND u.role = 'student'
+    WHERE s.grade IS NOT NULL AND s.ai IS NOT NULL AND s.ai <> '' ORDER BY s.id DESC LIMIT 1000`).all();
+  const X = /** @type {any[]} */ (r.results || []).map((x) => ({ lv: x.level, t: +x.grade, a: aiMark(x.ai) })).filter((x) => x.a != null);
+  return OFF_LV.map((lv) => { const Y = /** @type {any[]} */ (X.filter((x) => x.lv === lv)), n = Y.length, D = Y.map((x) => x.t - x.a), c = (/** @type {(d: number) => boolean} */ f) => D.filter(f).length;
+    return { level: lv, n, same: c((d) => d === 0), near: c((d) => Math.abs(d) <= 10), far: c((d) => Math.abs(d) > 20), diff: n ? Math.round(D.reduce((x, y) => x + y, 0) / n) : 0, pass: Y.filter((x) => (x.t >= CPASS) === (x.a >= CPASS)).length }; }).filter((x) => x.n);
+}
 /** @param {Env} env */
 async function checkAlarms(env, caps) {
   const s = await getSettings(env), to = (s.alerts || {}).email, hot = caps.filter((c) => c.pct >= 80);
@@ -1146,10 +1230,12 @@ async function adminSession(env, req) {
 /** @param {Env} env @param {number} at */
 async function adminCookie(env, at) { const exp = String(at + 7 * 864e5); return `dda=${exp}.${await hmac(env.SECRET, "admin:" + exp)}; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=${7 * 86400}`; }
 async function adminHash(env) { const r = await env.DB.prepare("SELECT value FROM settings WHERE key = 'admin_hash'").first(); return r ? JSON.parse(r.value) : null; }
+/** the password of the admin: the one set in the panel, else the first one from the secrets. Way out for a forgotten one: delete the row admin_hash of the table settings, the first one works again @param {Env} env @param {string} pw */
+const adminPwOk = async (env, pw) => { const h = await adminHash(env); return h ? safeEq(await pbkdf2(pw, h.salt), h.hash) : !!env.ADMIN_PASSWORD && safeEq(await hmac(env.SECRET, pw), await hmac(env.SECRET, env.ADMIN_PASSWORD)); };
 
 // ---------- handlers ----------
 async function api(req, env, ctx, p) {
-  const ip = req.headers.get("CF-Connecting-IP") || "0", Mth = req.method;
+  const ip = req.headers.get("CF-Connecting-IP") || "0", Mth = req.method; if (Mth !== "GET" && p !== "/api/me/learn") OVERDUE.clear();
   // looking at the platform as a student: nothing is ever written to the student's account
   if (!["GET", "HEAD"].includes(Mth) && !p.startsWith("/api/admin/") && !p.startsWith("/api/auth/") && await viewOf(env, req)) return json({ ok: false, error: "👀 أنت تشاهد منصة الطالب: القراءة فقط.", view: true }, 403);
 
@@ -1167,17 +1253,24 @@ async function api(req, env, ctx, p) {
   // the dashboard asks /api/me?pre=1: the answers its first screen needs come along («pre»: path → answer), one Worker
   // request instead of six. Each part runs through its normal handler with this request's cookie.
   if (p === "/api/me" && req.method === "GET" && new URL(req.url).searchParams.get("pre") === "1") {
-    env = oneRead(env); getSettings(env).catch(() => null);   // read once for everybody below
-    const get = async (/** @type {string} */ path) => { try { const u = new URL(path, req.url), x = await studentApi(new Request(u, { headers: req.headers }), env, u.pathname, ctx); return x && x.status === 200 ? [path, await x.json()] : null; } catch { return null; } };
+    env = oneRead(env); const wc = new URL(req.url).searchParams.get("c") === "1"; env.WARM = (/** @type {number} */ id) => Promise.all([workKinds(env, { id }), wc ? getPackages(env) : null]);   // read once for everybody below
+    const get = async (/** @type {string} */ path) => { try { const u = new URL(path, req.url), x = await (path === "/api/config" ? api(new Request(u, { headers: req.headers, cf: req.cf }), env, ctx, path) : studentApi(new Request(u, { headers: req.headers }), env, u.pathname, ctx)); return x && x.status === 200 ? [path, await x.text()] : null; } catch { return null; } };   // ready text: it is not read and written a second time
     const ql = new URL(req.url).searchParams.get("l"), first = ql ? ["/api/me/learn", "/api/me/continue", "/api/me/assignments", "/api/me/day?l=" + lang(ql)].map((x) => /** @type {[string, Promise<any>]} */ ([x, get(x)])) : [];   // asked at the same time as the account itself
     const r = await studentApi(req, env, p, ctx); if (!r || r.status !== 200) return r;
-    const me = await r.json(), lv = me.level ? String(me.level).slice(0, 2).toUpperCase() : "";
+    const own = await r.text(), me = JSON.parse(own), lv = me.level ? String(me.level).slice(0, 2).toUpperCase() : "";
     if (!me.ok) return json(me);
     const paths = ["/api/me/learn", ...(me.enrollment ? ["/api/me/continue", "/api/me/assignments", "/api/me/day?l=" + lang(new URL(req.url).searchParams.get("l") || me.user.lang), ...(CWEEKS[lv] ? ["/api/me/course?lv=" + lv] : [])] : [])];
-    me.pre = Object.fromEntries((await Promise.all(paths.map((x) => (first.find((f) => f[0] === x) || [x, get(x)])[1]))).flatMap((x) => (x ? [x] : [])));
-    return json(me, 200, { "Cache-Control": "no-store" });
+    const sp = new URL(req.url).searchParams; if (sp.get("c") === "1") paths.push("/api/config");
+    if (sp.get("v") === "1") { const m = meter(env, "activity_visit").catch(() => {}); if (ctx && ctx.waitUntil) ctx.waitUntil(m); }
+    const parts = (await Promise.all(paths.map((x) => (first.find((f) => f[0] === x) || [x, get(x)])[1]))).flatMap((x) => (x ? [JSON.stringify(x[0]) + ":" + x[1]] : []));
+    return new Response(own.slice(0, -1) + ',"pre":{' + parts.join(",") + "}}", { status: 200, headers: { "Content-Type": "application/json; charset=utf-8", ...H, "Cache-Control": "no-store" } });
   }
-  if (p.startsWith("/api/auth/") || p === "/api/me" || p.startsWith("/api/me/") || p === "/api/cert" || p === "/api/placement") return studentApi(req, req.method === "GET" ? oneRead(env) : env, p, ctx);
+  if (p.startsWith("/api/auth/") || p === "/api/me" || p.startsWith("/api/me/") || p === "/api/cert" || p === "/api/placement") {
+    if (req.method !== "GET" && p !== "/api/me/learn" && p !== "/api/me/course/check") return studentApi(req, env, p, ctx);
+    const e1 = oneRead(env);   // what this address needs besides the account is asked for together with the account
+    if (p === "/api/me/learn") e1.WARM = (/** @type {number} */ id) => e1.DB.prepare(LEARN_SQL).bind(id).first();
+    else if (/^\/api\/me\/(day|bookday|assignments|course|course\/check)$/.test(p)) e1.WARM = (/** @type {number} */ id) => workKinds(e1, { id });
+    return studentApi(req, e1, p, ctx); }
 
   // Operational totals only. No event identifiers, test answers, visitor profiles or contact details.
   if (p === "/api/activity" && Mth === "POST") {
@@ -1228,7 +1321,8 @@ async function api(req, env, ctx, p) {
     return r ? json({ ok: true, ...r }, 200, { "Cache-Control": "private, no-store" }) : json({ ok: false }, 404);
   }
   if (p === "/api/config" && Mth === "GET") {
-    const s = await getSettings(env), pub = /** @type {Record<string,any>} */ ({});
+    if (new URL(req.url).searchParams.get("visit") === "1" && !(await limited(env, "activity:" + ip, 120, 3600))) await meter(env, "activity_visit");   // the first page of a visit is counted with this request instead of a second one
+    soon(env, () => getPackages(env)); const s = await getSettings(env), pub = /** @type {Record<string,any>} */ ({});
     PUBLIC_KEYS.forEach((k) => (pub[k] = s[k]));
     const region = market(req, env, /** @type {any} */ (s).shop?.fx);
     const products=await getPackages(env),rules=sectionRules(s.plan_access?.sections || {}),games=gameRules(s.arcade || {});
@@ -1360,6 +1454,7 @@ async function api(req, env, ctx, p) {
   }
 
   // ----- admin -----
+  if (p === "/api/status" && Mth === "GET") return json(await statusOf(env), 200, { "Cache-Control": "public, max-age=300" });
   if (p === "/api/admin/login" && Mth === "POST") {
     // ten wrong tries in 15 minutes per address; a right login does not count (a training centre shares one address)
     const alKey = "al:" + ip + ":" + Math.floor(Date.now() / 900e3), al = /** @type {any} */ (await env.DB.prepare("SELECT n FROM hits WHERE k = ?1").bind(alKey).first());
@@ -1376,9 +1471,7 @@ async function api(req, env, ctx, p) {
       const pl = `${Date.now() + 7 * 864e5}.trainer.${t.id}`;
       return json({ ok: true, role: "trainer" }, 200, { "Set-Cookie": `dda=${pl}.${await hmac(env.SECRET, "admin:" + pl)}; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=${7 * 86400}` });
     }
-    const h = await adminHash(env);
-    const ok = h ? safeEq(await pbkdf2(pw, h.salt), h.hash) : !!env.ADMIN_PASSWORD && safeEq(await hmac(env.SECRET, pw), await hmac(env.SECRET, env.ADMIN_PASSWORD));
-    if (!ok) { await failed(); return json({ ok: false, error: "كلمة المرور خطأ." }, 403); }
+    if (!(await adminPwOk(env, pw))) { await failed(); return json({ ok: false, error: "كلمة المرور خطأ." }, 403); }
     return json({ ok: true }, 200, { "Set-Cookie": await adminCookie(env, Date.now()) });
   }
   if (p.startsWith("/api/admin/")) {
@@ -1388,7 +1481,7 @@ async function api(req, env, ctx, p) {
     const DB = env.DB;
     if (p.startsWith("/api/admin/shop/")) return staff.can("shop") ? adminShop(req, env, p, staff) : json({ ok: false, error: "متجر الـ PDF يحتاج صلاحية من الأدمن." }, 403);
     const extra = await staffApi(req, env, p, staff); if (extra) return extra;
-    const ROUTE_PERM = { overview: "overview", capacity: "overview", quality: "overview", "client-errors": "overview", questions: "questions", slots: "slots", leads: "slots", packages: "packages" };
+    const ROUTE_PERM = { overview: "overview", capacity: "overview", quality: "overview", official: "overview", "client-errors": "overview", questions: "questions", slots: "slots", leads: "slots", packages: "packages" };
     if (staff.role !== "admin" && p !== "/api/admin/logout" && !staff.can(ROUTE_PERM[p.slice(11)] || "-")) return json({ ok: false, error: "غير مسموح لك بهذه الصفحة. اطلب الصلاحية من الأدمن." }, 403);
     if (p === "/api/admin/logout") {   // also ends the preview («view as student») in this browser (audit #23)
       const r = json({ ok: true }, 200, { "Set-Cookie": "dda=; Path=/; Max-Age=0" }), su = await userSession(env, req).catch(() => null);
@@ -1398,26 +1491,17 @@ async function api(req, env, ctx, p) {
     if (p === "/api/admin/password" && Mth === "POST") {
       const b = await body(req, 2000), pw = String(b.password || "");
       if (pw.length < 10) return json({ ok: false, error: "يجب أن تكون كلمة المرور 10 حروف على الأقل." }, 400);
+      // the present password is asked too: an admin page left open is not enough to take the account over (audit R-20). Wrong tries count like at the sign-in
+      const alKey = "al:" + ip + ":" + Math.floor(Date.now() / 900e3), al = /** @type {any} */ (await DB.prepare("SELECT n FROM hits WHERE k = ?1").bind(alKey).first());
+      if (al && al.n >= 10) return json({ ok: false, error: "محاولات كثيرة، انتظر ربع ساعة." }, 429);
+      if (!(await adminPwOk(env, String(b.old || "")))) { await limited(env, "alf", 1e9, 3600); await limited(env, "al:" + ip, 1e9, 900); return json({ ok: false, error: "كلمة المرور الحالية غير صحيحة." }, 403); }
       const salt = crypto.randomUUID(), at = Date.now();   // every other admin sign-in ends; this browser gets a new one
       await DB.prepare("INSERT INTO settings (key, value) VALUES ('admin_hash', ?1) ON CONFLICT(key) DO UPDATE SET value = excluded.value").bind(JSON.stringify({ salt, hash: await pbkdf2(pw, salt), at })).run();
       return json({ ok: true }, 200, { "Set-Cookie": await adminCookie(env, at) });
     }
-    // how well the school runs right now: everything that waits too long or went wrong, counted in the database (admin overview, «جودة التشغيل»)
-    if (p === "/api/admin/quality" && Mth === "GET") {
-      const one = (/** @type {string} */ sql, /** @type {any[]} */ ...a) => /** @type {Promise<any>} */ (DB.prepare(sql).bind(...a).first().catch(() => null)), d1 = new Date(Date.now() - 864e5).toISOString(), hrs = (/** @type {any} */ at) => (at ? Math.max(0, Math.round((Date.now() - Date.parse(at)) / 36e5)) : 0);
-      const [hw, ms, ex, er, ml, ck, cl, od, ce, bf] = await Promise.all([
-        one(`SELECT COUNT(*) n, MIN(s.created) t FROM submissions s JOIN assignments a ON a.id = s.assignment_id JOIN users u ON u.id = s.user_id WHERE s.status = 'submitted' AND ${LATEST} AND u.role = 'student'`),
-        one("SELECT COUNT(*) n, MIN(m.created) t FROM messages m JOIN users u ON u.id = m.user_id WHERE m.sender = 'student' AND m.seen = 0 AND u.role = 'student'"), one("SELECT COUNT(*) n, MIN(created) t FROM exams WHERE passed = 2"),
-        one("SELECT COUNT(*) n, MAX(at) t FROM service_state WHERE k LIKE 'err:%' AND at > ?1", d1), one("SELECT COUNT(*) n, SUM(status = 'failed') bad FROM mail_log WHERE created > ?1", d1), one("SELECT at t FROM service_state WHERE k = 'tick'"), one("SELECT at t FROM service_state WHERE k = 'clean'"),
-        one("SELECT (SELECT COUNT(*) FROM enrollments WHERE user_id NOT IN (SELECT id FROM users)) + (SELECT COUNT(*) FROM submissions WHERE assignment_id NOT IN (SELECT id FROM assignments)) + (SELECT COUNT(*) FROM (SELECT 1 FROM enrollments WHERE status = 'active' GROUP BY user_id HAVING COUNT(*) > 1)) n"),
-        one("SELECT value v FROM settings WHERE key = 'client_errors'"), bookSyncFails(env).catch(() => [])]);
-      let ceN = 0; try { ceN = ce ? JSON.parse(ce.v).filter((/** @type {any} */ x) => x.at > d1).length : 0; } catch {}
-      const it = (/** @type {string} */ k, /** @type {number} */ n, /** @type {number} */ h, /** @type {boolean} */ bad) => ({ k, n, h, ok: !bad });
-      const items = [it("hw", hw ? hw.n : 0, hrs(hw && hw.t), hrs(hw && hw.t) > 48), it("msg", ms ? ms.n : 0, hrs(ms && ms.t), hrs(ms && ms.t) > 48), it("exam", ex ? ex.n : 0, hrs(ex && ex.t), hrs(ex && ex.t) > 72), it("err", er ? er.n : 0, 0, !!(er && er.n)), it("ce", ceN, 0, ceN > 0), it("mail", int(ml && ml.bad), 0, int(ml && ml.bad) > 0),
-        it("books", bf.length, 0, bf.length > 0), it("data", od ? od.n : 0, 0, !!(od && od.n)), it("tick", 0, ck ? hrs(ck.t) : -1, !ck || hrs(ck.t) > 1), it("clean", 0, cl ? hrs(cl.t) : -1, !cl || hrs(cl.t) > 72)];
-      return json({ ok: true, at: now(), good: items.filter((x) => x.ok).length, items, mails: ml ? ml.n : 0 }, 200, { "Cache-Control": "no-store" });
-    }
-    if (p === "/api/admin/capacity") { const caps = await capacity(env, true); const hot = await checkAlarms(env, caps); return json({ ok: true, caps, hot: hot.map((h) => h.key) }); }
+    if (p === "/api/admin/official" && Mth === "GET") return json(await officialAll(env), 200, { "Cache-Control": "no-store" });
+    if (p === "/api/admin/quality" && Mth === "GET") return json(await quality(env), 200, { "Cache-Control": "no-store" });
+    if (p === "/api/admin/capacity") { const caps = await capacity(env, true); const hot = await checkAlarms(env, caps); ctx.waitUntil(qualityMail(env).catch(() => {})); return json({ ok: true, caps, hot: hot.map((h) => h.key) }); }
     if (p === "/api/admin/overview") {
       const q = (/** @type {string} */ sql, /** @type {any[]} */ ...a) => /** @type {Promise<any>} */ (DB.prepare(sql).bind(...a).first());
       const day = new Date(Date.now() - 864e5).toISOString(), week = new Date(Date.now() - 7 * 864e5).toISOString(), today = new Date().toISOString().slice(0, 10);
@@ -1659,23 +1743,76 @@ const EXAM2 = {
     s: "Halten Sie einen Vortrag (ca. 3 Minuten): „Ständige Erreichbarkeit – Fortschritt oder Belastung?“ Gliedern Sie den Vortrag, nennen Sie Beispiele und schließen Sie mit einer begründeten Einschätzung.",
   },
 };
-/** what the writing and the speaking part of an exam have to deal with: [form 1, form 2] of w(riting) and s(peaking); each point needs a quote from the answer */
+// The third form (audit R-08): somebody who takes a level exam three times never sees a question again.
+const EXAM3 = {
+  A1: {
+    g: [["Meine Eltern ___ in Kairo.", ["wohnt", "wohnen", "wohnst"], 1], ["Hast du Geschwister? – Ja, ich habe ___ Bruder.", ["ein", "eine", "einen"], 2], ["___ ist dein Geburtstag? – Im Mai.", ["Wann", "Wo", "Wer"], 0], ["Nach dem Essen ___ wir einen Tee.", ["trinkt", "trinkst", "trinken"], 2],
+      ["Ich fahre jeden Tag ___ dem Bus zur Arbeit.", ["zu", "mit", "auf"], 1], ["Das ist Herr Weber und das ist ___ Frau.", ["sein", "seine", "seinen"], 1], ["Am Sonntag bin ich zu Hause. Ich arbeite ___.", ["nicht", "kein", "keine"], 0], ["___ Sie bitte das Formular aus!", ["Füllt", "Füllen", "Füll"], 1]],
+    r: { text: "Liebe Eltern,\nam Mittwoch machen wir mit der Klasse einen Ausflug in den Zoo. Wir treffen uns um halb neun vor der Schule und fahren mit dem Zug. Ihr Kind braucht feste Schuhe, ein Brot und etwas zu trinken. Der Ausflug kostet 8 Euro. Um 15 Uhr sind wir wieder an der Schule.\nViele Grüße\nAnna Koch",
+      items: [["Die Klasse fährt am Mittwoch in den Zoo.", ["richtig", "falsch"], 0], ["Die Kinder treffen sich am Bahnhof.", ["richtig", "falsch"], 1], ["Die Kinder brauchen etwas zu trinken.", ["richtig", "falsch"], 0], ["Wann kommt die Klasse zurück?", ["Um 8:30 Uhr", "Um 13 Uhr", "Um 15 Uhr"], 2]] },
+    h: [{ lines: [["A", "Guten Tag, Frau Salem, hier ist die Zahnarztpraxis Berger. Ihr Termin am Dienstag um zehn Uhr geht leider nicht. Können Sie am Mittwoch um elf Uhr kommen? Bitte rufen Sie uns an."]], items: [["Wer ruft an?", ["Eine Schule", "Eine Zahnarztpraxis", "Eine Freundin"], 1], ["Wann ist der neue Termin?", ["Am Dienstag um 10 Uhr", "Am Mittwoch um 10 Uhr", "Am Mittwoch um 11 Uhr"], 2]] },
+      { lines: [["A", "Entschuldigung, wo ist hier die Post?"], ["B", "Gehen Sie geradeaus und dann die zweite Straße links. Die Post ist neben der Bäckerei."], ["A", "Ist das weit?"], ["B", "Nein, nur fünf Minuten zu Fuß."]], items: [["Wo ist die Post?", ["Neben der Bäckerei", "Neben dem Bahnhof", "Neben der Schule"], 0], ["Wie lange geht man zu Fuß?", ["2 Minuten", "5 Minuten", "15 Minuten"], 1]] }],
+    w: "Sie möchten eine Freundin zum Essen einladen. Schreiben Sie ihr eine kurze Nachricht: An welchem Tag und um wie viel Uhr? Was kochen Sie? (ca. 30 Wörter)",
+    s: "Erzählen Sie vom Einkaufen und Essen: Wo kaufen Sie ein? Was essen und trinken Sie gern? Was essen Sie zum Frühstück?",
+  },
+  A2: {
+    g: [["Wir haben uns im Urlaub gut ___.", ["erholt", "erholen", "erholte"], 0], ["Er kommt heute nicht, ___ er keine Zeit hat.", ["denn", "weil", "deshalb"], 1], ["Das Kleid gefällt ___ sehr. Ich nehme es.", ["mich", "ich", "mir"], 2], ["Das Bild hängt an ___ Wand.", ["die", "der", "den"], 1],
+      ["Von allen Städten gefällt mir Wien ___.", ["am besten", "besser", "gut"], 0], ["Wir warten schon seit zwanzig Minuten ___ den Bus.", ["auf", "an", "für"], 0], ["___ ich ein Kind war, hatten wir einen Hund.", ["Wenn", "Als", "Wann"], 1], ["Es ist kalt. Du ___ eine warme Jacke anziehen.", ["sollte", "solltet", "solltest"], 2]],
+    r: { text: "Hallo zusammen,\nunser Sportverein sucht neue Mitglieder! Jeden Dienstag und Donnerstag spielen wir von 18 bis 20 Uhr Volleyball in der Halle am Stadtpark. Sie müssen nicht gut spielen können, bei uns lernen auch Anfänger schnell. Die ersten zwei Male sind kostenlos, danach zahlt man 12 Euro im Monat. Bringen Sie bitte Sportschuhe für die Halle mit. In den Schulferien ist kein Training.\nBis bald!\nMarkus Lange",
+      items: [["Man kann zweimal pro Woche trainieren.", ["richtig", "falsch"], 0], ["Nur gute Spieler dürfen mitmachen.", ["richtig", "falsch"], 1], ["Auch in den Schulferien gibt es Training.", ["richtig", "falsch"], 1], ["Was kostet das erste Training?", ["2 Euro", "12 Euro", "Nichts"], 2]] },
+    h: [{ lines: [["A", "Hallo Nadia, hier ist Paul. Ich stehe noch im Stau und komme erst um halb acht. Geh bitte schon ins Restaurant, ich habe einen Tisch am Fenster reserviert. Bis gleich!"]], items: [["Warum kommt Paul später?", ["Er hat den Bus verpasst.", "Er muss länger arbeiten.", "Er steht im Stau."], 2], ["Was soll Nadia tun?", ["Schon ins Restaurant gehen", "Vor dem Restaurant warten", "Einen Tisch reservieren"], 0]] },
+      { lines: [["A", "Guten Tag, ich habe diese Kaffeemaschine letzte Woche gekauft, aber sie funktioniert nicht."], ["B", "Das tut mir leid. Haben Sie die Rechnung dabei?"], ["A", "Ja, hier. Kann ich mein Geld zurückbekommen?"], ["B", "Natürlich. Oder möchten Sie lieber ein neues Gerät?"], ["A", "Nein danke, lieber das Geld."]], items: [["Was ist das Problem?", ["Die Maschine war zu teuer.", "Die Maschine ist kaputt.", "Die Rechnung fehlt."], 1], ["Was möchte die Person?", ["Ihr Geld zurück", "Eine neue Maschine", "Eine Reparatur"], 0]] }],
+    w: "Sie sind in eine neue Wohnung umgezogen. Schreiben Sie einem Freund: Wie ist die Wohnung? Wer hat Ihnen beim Umzug geholfen? Wann kann er Sie besuchen? (ca. 50 Wörter)",
+    s: "Erzählen Sie von einem Fest in Ihrer Familie: Was haben Sie gefeiert? Wer war da? Was haben Sie gegessen und gemacht?",
+  },
+  B1: {
+    g: [["Das ist der Nachbar, ___ uns beim Umzug geholfen hat.", ["der", "den", "dem"], 0], ["___ Sie mir bitte sagen, wie ich zum Rathaus komme?", ["Konnten", "Könnten", "Gekonnt"], 1], ["Die Rechnung ___ schon gestern bezahlt.", ["wurde", "würde", "worden"], 0], ["Ich habe vergessen, die Tür ___.", ["abschließen", "abgeschlossen", "abzuschließen"], 2],
+      ["Er ist erkältet. ___ geht er heute schwimmen.", ["Obwohl", "Trotzdem", "Weil"], 1], ["Sie arbeitet in einem Büro ___ der Nähe des Bahnhofs.", ["in", "an", "bei"], 0], ["Viele Leute ärgern sich ___ die lauten Autos.", ["auf", "über", "für"], 1], ["Das ist das Auto ___ Chefs.", ["meinem", "meinen", "meines"], 2]],
+    r: { text: "Immer mehr Menschen kaufen ihre Lebensmittel direkt beim Bauernhof. Manche Höfe haben einen eigenen Laden, andere stellen Automaten auf, an denen man rund um die Uhr Eier, Milch oder Kartoffeln bekommt. Die Kunden schätzen vor allem, dass sie wissen, woher die Produkte kommen. Für die Landwirte lohnt es sich ebenfalls: Weil kein Händler dazwischen ist, bleibt ihnen mehr vom Verkaufspreis. Allerdings liegen viele Höfe weit außerhalb der Städte. Wer für ein paar Eier zwanzig Kilometer mit dem Auto fährt, tut der Umwelt damit keinen Gefallen. Einige Höfe liefern ihre Waren deshalb einmal in der Woche in die Stadt.",
+      items: [["An den Automaten kann man auch nachts einkaufen.", ["richtig", "falsch"], 0], ["Was ist den Kunden besonders wichtig?", ["Dass die Produkte billiger sind", "Dass sie die Herkunft kennen", "Dass der Hof in der Nähe liegt"], 1], ["Warum bleibt den Landwirten mehr Geld?", ["Weil sie höhere Preise verlangen", "Weil sie mehr Produkte anbieten", "Weil kein Händler mitverdient"], 2], ["Was machen einige Höfe für Kunden in der Stadt?", ["Sie bringen die Waren dorthin.", "Sie eröffnen dort neue Läden.", "Sie bezahlen ihnen die Fahrt."], 0]] },
+    h: [{ lines: [["A", "Liebe Hörerinnen und Hörer, am kommenden Samstag öffnet das neue Schwimmbad im Stadtteil Nord. Zur Eröffnung ist der Eintritt für alle frei. Ab Sonntag zahlen Erwachsene fünf Euro, Kinder unter sechs Jahren kommen weiterhin kostenlos hinein."]], items: [["Was kostet der Eintritt am Samstag?", ["Fünf Euro", "Nichts", "Das wird nicht gesagt."], 1], ["Für wen ist der Eintritt auch später kostenlos?", ["Für Kinder unter sechs", "Für alle Familien", "Für Leute aus dem Stadtteil"], 0]] },
+      { lines: [["A", "Stimmt es, dass du jetzt eine Weiterbildung machst?"], ["B", "Ja, abends, zweimal in der Woche. Ich möchte später in der Buchhaltung arbeiten."], ["A", "Ist das nicht zu viel neben dem Job?"], ["B", "Manchmal schon. Aber meine Firma bezahlt den Kurs, und an diesen Abenden passt meine Mutter auf die Kinder auf."]], items: [["Was möchte die Person später machen?", ["In der Buchhaltung arbeiten", "Eine eigene Firma gründen", "Abends unterrichten"], 0], ["Wer bezahlt den Kurs?", ["Die Person selbst", "Die Mutter", "Die Firma"], 2]] }],
+    w: "In einem Forum wird diskutiert: „Sollten Geschäfte auch am Sonntag geöffnet sein?“ Schreiben Sie Ihre Meinung mit Gründen und einem Beispiel. (ca. 80 Wörter)",
+    s: "Sie möchten mit einer Nachbarin ein Sommerfest für Ihr Haus organisieren. Machen Sie Vorschläge: Wann und wo feiern Sie? Wer bringt was mit? Was machen Sie mit den Kindern? Begründen Sie.",
+  },
+  B2: {
+    g: [["Weder der Chef ___ die Kollegin wusste davon.", ["oder", "noch", "und"], 1], ["Die ___ Preise machen vielen Familien Sorgen.", ["gestiegene", "steigende", "steigenden"], 2], ["Ohne deine Hilfe ___ ich den Zug sicher verpasst.", ["würde", "hätte", "wäre"], 1], ["Er soll die Unterlagen so schnell wie möglich ___.", ["einreichen", "einzureichen", "eingereicht"], 0],
+      ["Das Konzert findet nur statt, ___ genügend Karten verkauft werden.", ["trotzdem", "sodass", "sofern"], 2], ["Der Erfolg des Projekts hängt ___ der Finanzierung ab.", ["von", "an", "mit"], 0], ["Die Sitzung, an ___ alle teilnahmen, dauerte drei Stunden.", ["die", "der", "deren"], 1], ["Das Formular ist bis Montag ___.", ["auszufüllen", "ausfüllen", "ausfüllend"], 0]],
+    r: { text: "Viele Städte pflanzen inzwischen Bäume, begrünen Dächer und entfernen Asphalt. Der Grund sind die zunehmend heißen Sommer: Beton und Asphalt speichern die Wärme, sodass es in dicht bebauten Vierteln nachts deutlich wärmer bleibt als im Umland. Bäume spenden nicht nur Schatten, sondern kühlen die Luft auch, indem sie Wasser verdunsten. Fachleute geben allerdings zu bedenken, dass ein junger Baum diese Wirkung erst nach Jahrzehnten voll entfalte. Wichtiger als jede Neupflanzung sei es daher, alte Bäume zu erhalten. Gerade das scheitere jedoch oft daran, dass unter den Straßen Leitungen verlaufen und niemand auf Parkplätze verzichten will.",
+      items: [["In dicht bebauten Vierteln kühlt es nachts stärker ab als im Umland.", ["richtig", "falsch"], 1], ["Wie kühlen Bäume laut Text die Luft?", ["Sie halten den Wind ab.", "Sie verdunsten Wasser.", "Sie speichern die Wärme."], 1], ["Was ist laut den Fachleuten am wichtigsten?", ["Alte Bäume zu erhalten", "Möglichst viele junge Bäume zu pflanzen", "Dächer zu begrünen"], 0], ["Was macht den Schutz alter Bäume schwierig?", ["Die Kosten für das Wasser", "Die Meinung der Anwohner", "Leitungen und Parkplätze"], 2]] },
+    h: [{ lines: [["A", "Die Stadtbibliothek verzichtet ab Januar auf Mahngebühren. Wer Bücher zu spät zurückbringt, muss künftig nichts mehr zahlen, kann aber so lange nichts Neues ausleihen. Die Leitung hofft, dass dadurch wieder mehr Familien mit geringem Einkommen die Bibliothek nutzen. Kritiker befürchten längere Wartezeiten bei beliebten Titeln."]], items: [["Was gilt künftig, wenn man ein Buch zu spät zurückbringt?", ["Man zahlt eine höhere Gebühr.", "Man verliert seinen Ausweis.", "Man kann vorerst nichts ausleihen."], 2], ["Was befürchten die Kritiker?", ["Dass man länger auf Bücher warten muss", "Dass weniger Familien kommen", "Dass die Bibliothek schließt"], 0]] },
+      { lines: [["A", "Unser Sohn will nach dem Abitur erst einmal ein Jahr ins Ausland. Ich finde, er verliert damit nur Zeit."], ["B", "Das würde ich nicht so sehen. Viele wissen danach viel genauer, was sie studieren wollen."], ["A", "Und wer bezahlt das Ganze?"], ["B", "Unsere Tochter hat damals vor Ort gearbeitet. Wir haben nur den Flug übernommen."]], items: [["Welche Meinung hat die erste Person?", ["Das Auslandsjahr ist verlorene Zeit.", "Das Auslandsjahr ist zu gefährlich.", "Das Auslandsjahr hilft bei der Studienwahl."], 0], ["Womit hat die Tochter ihren Aufenthalt vor allem bezahlt?", ["Mit einem Stipendium", "Mit eigener Arbeit", "Mit einem Kredit"], 1]] }],
+    w: "Ihre Gemeinde möchte die Bibliothek schließen, um Geld zu sparen. Schreiben Sie einen Leserbrief an die Lokalzeitung: Nehmen Sie Stellung, nennen Sie Vor- und Nachteile und machen Sie einen eigenen Vorschlag. (ca. 150 Wörter)",
+    s: "Halten Sie einen kurzen Vortrag (ca. 2 Minuten): „Sollten Hausaufgaben an Schulen abgeschafft werden?“ Nennen Sie Argumente und Ihre Meinung.",
+  },
+  C1: {
+    g: [["___ der Tatsache, dass die Zahlen sinken, sind neue Maßnahmen nötig.", ["Angesichts", "Zwecks", "Mittels"], 0], ["Der Vorschlag stieß ___ breite Zustimmung.", ["an", "auf", "gegen"], 1], ["Die Ergebnisse sind nicht ohne Weiteres auf andere Länder ___.", ["übertragend", "zu übertragend", "übertragbar"], 2], ["Er tat, als ___ ihn die Kritik nicht berührt.", ["hätte", "hat", "wäre"], 0],
+      ["Die Sitzung wurde vertagt, ___ nicht alle Mitglieder anwesend waren.", ["da", "sodass", "obschon"], 0], ["Bei der Planung muss man auch die Kosten in ___ ziehen.", ["Kauf", "Betracht", "Kraft"], 1], ["Das neue Gesetz betrifft alle, ___ Einkommen unter dieser Grenze liegt.", ["deren", "dessen", "denen"], 0], ["Hier ___ es sich um einen Irrtum handeln, ganz sicher ist das aber nicht.", ["darf", "durfte", "dürfte"], 2]],
+    r: { text: "Dass Straßennamen geändert werden, sorgt vielerorts für Streit. Befürworter argumentieren, eine Straße nach jemandem zu benennen sei eine Ehrung; wer diese Ehrung nach heutigem Wissen nicht verdiene, dürfe sie auch wieder verlieren. Gegner wenden ein, mit dem Namen verschwinde zugleich ein Stück Geschichte aus dem Alltag. Einige Städte gehen daher einen Mittelweg: Sie behalten das Schild, ergänzen es jedoch um eine Tafel, die über die Person aufklärt. Ob solche Tafeln überhaupt gelesen werden, ist allerdings kaum untersucht. Für die Anwohner stehen ohnehin meist praktische Fragen im Vordergrund, etwa der Aufwand, neue Papiere zu beantragen.",
+      items: [["Für die Befürworter ist es eine Ehrung, eine Straße nach jemandem zu benennen.", ["richtig", "falsch"], 0], ["Was wenden die Gegner ein?", ["Die Kosten seien zu hoch.", "Geschichte verschwinde aus dem Alltag.", "Straßen seien schwerer zu finden."], 1], ["Worin besteht der Mittelweg?", ["Der Name bleibt und wird erklärt.", "Die Straße bekommt zwei Namen.", "Die Anwohner stimmen darüber ab."], 0], ["Was steht im Text über die Wirkung der Tafeln?", ["Sie ist eindeutig belegt.", "Sie ist enttäuschend.", "Man weiß darüber wenig."], 2]] },
+    h: [{ lines: [["B", "Guten Abend. Wenn wir über Einsamkeit reden, denken viele an ältere Menschen. Befragungen zeigen jedoch, dass sich auch viele junge Erwachsene einsam fühlen, häufig nach einem Umzug. Ratgeber empfehlen dann, mehr auszugehen. Ich halte das für zu einfach. Was hilft, sind regelmäßige Anlässe, bei denen man immer wieder dieselben Leute trifft."]], items: [["Wann fühlen sich junge Erwachsene laut dem Vortrag häufig einsam?", ["Nach einem Umzug", "Bei viel Stress im Beruf", "Während einer Krankheit"], 0], ["Was hält der Redner für hilfreich?", ["Häufiger auszugehen", "Ratgeber zu lesen", "Regelmäßige Treffen mit denselben Menschen"], 2]] },
+      { lines: [["A", "Wir überlegen, in der Firma nur noch Bewerbungen ohne Foto und Namen anzunehmen. Dann zählt allein die Qualifikation."], ["B", "Im ersten Schritt ja. Spätestens im Gespräch sieht man die Leute aber doch."], ["A", "Immerhin werden dann mehr Menschen überhaupt eingeladen."], ["B", "Da gebe ich dir recht. Nur sollten wir die Gespräche ebenfalls verändern und zum Beispiel allen die gleichen Fragen stellen."]], items: [["Was spricht laut der ersten Person für das Verfahren?", ["Es geht schneller.", "Mehr Menschen bekommen eine Einladung.", "Es kostet weniger."], 1], ["Was schlägt die zweite Person vor?", ["Allen die gleichen Fragen zu stellen", "Auf Gespräche ganz zu verzichten", "Fotos doch wieder zu verlangen"], 0]] }],
+    w: "In einem Forum wird diskutiert: „Sollte der Staat festlegen, wie viel Zucker Lebensmittel enthalten dürfen?“ Schreiben Sie einen Beitrag: Erläutern Sie das Problem, wägen Sie Argumente ab, beziehen Sie sich auf Ihr Land und begründen Sie Ihre Position. (ca. 230 Wörter)",
+    s: "Halten Sie einen Vortrag (ca. 3 Minuten): „Reisen in ferne Länder – Bereicherung oder Belastung für die Umwelt?“ Gliedern Sie den Vortrag, nennen Sie Beispiele und schließen Sie mit einer begründeten Einschätzung.",
+  },
+};
+/** what the writing and the speaking part of an exam have to deal with: [form 1, form 2, form 3] of w(riting) and s(peaking); each point needs a quote from the answer */
 const EXAM_POINTS = /** @type {Record<string, { w: string[][], s: string[][] }>} */ ({
-  A1: { w: [["Was hat die Person? (Krankheit)", "Wann kommt sie wieder?"], ["Wann treffen sie sich?", "Wo treffen sie sich?", "Was soll der Freund mitbringen?"]], s: [["Sich vorstellen", "Wann aufstehen?", "Vormittag und Abend"], ["Familie", "Wohnung und Zimmer", "Wochenende zusammen"]] },
-  A2: { w: [["Wer war da?", "Was haben sie gemacht?", "Das schönste Geschenk"], ["Was hatte die Person? (Krankheit)", "Was hat sie zu Hause gemacht?", "Eine Bitte an die Freundin"]], s: [["Wo hat die Person als Kind gewohnt?", "Was hat sie gern gemacht?"], ["Wohin und mit wem?", "Was hat die Person dort gemacht?", "Was hat ihr gefallen?"]] },
-  B1: { w: [["Eigene Meinung zum ehrenamtlichen Jahr", "Gründe", "Ein Beispiel"], ["Eigene Meinung zum Handy für Kinder", "Gründe", "Ein Beispiel"]], s: [["Vorschläge für das Geschenk", "Wer kümmert sich um was?", "Begründung"], ["Wohin geht der Ausflug?", "Wie kommt man dorthin?", "Wer kümmert sich um das Essen?", "Begründung"]] },
-  B2: { w: [["Stellung zur autofreien Innenstadt", "Ein Vorteil", "Ein Nachteil", "Eigener Vorschlag"], ["Stellung zum kostenlosen Mittagessen an Schulen", "Ein Vorteil", "Ein Nachteil", "Eigener Vorschlag"]], s: [["Argumente zur bezahlten Weiterbildung", "Eigene Meinung"], ["Argumente zum kostenlosen Nahverkehr", "Eigene Meinung"]] },
-  C1: { w: [["Erläuterung des Problems (Reparaturcafés, neue Geräte)", "Argumente dafür und dagegen", "Bezug zum eigenen Land", "Begründete Position"], ["Erläuterung des Problems (kostenlose Museen, Sparen)", "Argumente dafür und dagegen", "Bezug zum eigenen Land", "Begründete Position"]], s: [["Gliederung oder Einleitung", "Ein Beispiel zum lebenslangen Lernen", "Begründete Einschätzung"], ["Gliederung oder Einleitung", "Ein Beispiel zur ständigen Erreichbarkeit", "Begründete Einschätzung"]] },
+  A1: { w: [["Was hat die Person? (Krankheit)", "Wann kommt sie wieder?"], ["Wann treffen sie sich?", "Wo treffen sie sich?", "Was soll der Freund mitbringen?"], ["An welchem Tag?", "Um wie viel Uhr?", "Was wird gekocht?"]], s: [["Sich vorstellen", "Wann aufstehen?", "Vormittag und Abend"], ["Familie", "Wohnung und Zimmer", "Wochenende zusammen"], ["Wo einkaufen?", "Was isst und trinkt die Person gern?", "Frühstück"]] },
+  A2: { w: [["Wer war da?", "Was haben sie gemacht?", "Das schönste Geschenk"], ["Was hatte die Person? (Krankheit)", "Was hat sie zu Hause gemacht?", "Eine Bitte an die Freundin"], ["Wie ist die Wohnung?", "Wer hat beim Umzug geholfen?", "Wann kann der Freund kommen?"]], s: [["Wo hat die Person als Kind gewohnt?", "Was hat sie gern gemacht?"], ["Wohin und mit wem?", "Was hat die Person dort gemacht?", "Was hat ihr gefallen?"], ["Welches Fest?", "Wer war da?", "Was haben sie gegessen und gemacht?"]] },
+  B1: { w: [["Eigene Meinung zum ehrenamtlichen Jahr", "Gründe", "Ein Beispiel"], ["Eigene Meinung zum Handy für Kinder", "Gründe", "Ein Beispiel"], ["Eigene Meinung zu Geschäften am Sonntag", "Gründe", "Ein Beispiel"]], s: [["Vorschläge für das Geschenk", "Wer kümmert sich um was?", "Begründung"], ["Wohin geht der Ausflug?", "Wie kommt man dorthin?", "Wer kümmert sich um das Essen?", "Begründung"], ["Wann und wo ist das Fest?", "Wer bringt was mit?", "Etwas für die Kinder", "Begründung"]] },
+  B2: { w: [["Stellung zur autofreien Innenstadt", "Ein Vorteil", "Ein Nachteil", "Eigener Vorschlag"], ["Stellung zum kostenlosen Mittagessen an Schulen", "Ein Vorteil", "Ein Nachteil", "Eigener Vorschlag"], ["Stellung zur Schließung der Bibliothek", "Ein Vorteil", "Ein Nachteil", "Eigener Vorschlag"]], s: [["Argumente zur bezahlten Weiterbildung", "Eigene Meinung"], ["Argumente zum kostenlosen Nahverkehr", "Eigene Meinung"], ["Argumente zu Hausaufgaben", "Eigene Meinung"]] },
+  C1: { w: [["Erläuterung des Problems (Reparaturcafés, neue Geräte)", "Argumente dafür und dagegen", "Bezug zum eigenen Land", "Begründete Position"], ["Erläuterung des Problems (kostenlose Museen, Sparen)", "Argumente dafür und dagegen", "Bezug zum eigenen Land", "Begründete Position"], ["Erläuterung des Problems (Zucker in Lebensmitteln, Vorgaben des Staates)", "Argumente dafür und dagegen", "Bezug zum eigenen Land", "Begründete Position"]], s: [["Gliederung oder Einleitung", "Ein Beispiel zum lebenslangen Lernen", "Begründete Einschätzung"], ["Gliederung oder Einleitung", "Ein Beispiel zur ständigen Erreichbarkeit", "Begründete Einschätzung"], ["Gliederung oder Einleitung", "Ein Beispiel zu Reisen in ferne Länder", "Begründete Einschätzung"]] },
 });
 /** @param {string} lv @param {number} form @param {"w"|"s"} k */
-const examRef = (lv, form, k) => { const n = k === "w" ? +((/ca\. (\d+) Wörter/.exec(examForm(lv, form).w) || [])[1] || 0) : 0; return { points: EXAM_POINTS[lv][k][form % 2], ...(n ? { words: [Math.round(n * 0.8), Math.round(n * 1.5)] } : {}) }; };
-/** the questions of one attempt @param {string} lv @param {number} [form] 0 or 1 */
-const examForm = (lv, form = 0) => /** @type {any} */ (form % 2 ? EXAM2 : EXAM)[lv];
-/** first exam: form 1, the repetition: form 2, and so on @param {D1Database} DB @param {any} att */
+const examRef = (lv, form, k) => { const n = k === "w" ? +((/ca\. (\d+) Wörter/.exec(examForm(lv, form).w) || [])[1] || 0) : 0; return { points: EXAM_POINTS[lv][k][form % 3], ...(n ? { words: [Math.round(n * 0.8), Math.round(n * 1.5)] } : {}) }; };
+/** the questions of one attempt @param {string} lv @param {number} [form] 0, 1 or 2 */
+const examForm = (lv, form = 0) => /** @type {any} */ ([EXAM, EXAM2, EXAM3][form % 3])[lv];
+/** first exam: form 1, the repetition: form 2, then form 3, then from the start again @param {D1Database} DB @param {any} att */
 async function formOf(DB, att) {
   if (!att) return 0;
   const r = /** @type {any} */ (await DB.prepare("SELECT (SELECT COUNT(*) FROM exam_attempts WHERE user_id = ?1 AND level = ?2 AND id < ?3 AND submitted IS NOT NULL AND COALESCE(exam_id, -1) <> 0) a, (SELECT COUNT(*) FROM exams WHERE user_id = ?1 AND level = ?2) e").bind(att.user_id, att.level, att.id).first());
-  return Math.max(r.a, r.e) % 2;
+  return Math.max(r.a, r.e) % 3;
 }
 const DEFAULT_ASSIGNMENTS = {
   A1: [["Ich stelle mich vor", "Schreiben Sie 5–6 Sätze über sich: Name, Herkunft, Wohnort, Sprachen, Hobbys. Nehmen Sie den Text danach als Sprachnachricht auf."], ["Mein Tag", "Beschreiben Sie Ihren Tagesablauf mit Uhrzeiten (mindestens 6 Sätze). Sprechen Sie ihn danach laut."], ["Einkaufen", "Schreiben Sie einen Einkaufszettel für ein Abendessen mit Freunden und einen kurzen Dialog im Supermarkt."]],
@@ -1759,6 +1896,7 @@ async function userSession(env, req) {
   const c = cookies(req).dds; if (!c) return null;
   const [exp, uid, s] = c.split(".");
   if (!exp || !s || !safeEq(await hmac(env.SECRET, `user:${exp}:${uid}`), s) || +exp < Date.now()) return null;
+  soon(env, () => enrollment(env, int(uid)), () => getSettings(env), ...(env.WARM ? [() => env.WARM(int(uid))] : []));
   const u = await env.DB.prepare("SELECT * FROM users WHERE id = ?1").bind(+uid).first();
   if (!u || u.status === "blocked" || u.status === "archived" || u.role === "trainer" || u.role === "admin") return null;
   // a session started before the last password change is no longer valid (issued = exp - 180 days)
@@ -1811,10 +1949,22 @@ async function trialOf(env, u) {
 // the sections for work open with the level they are made for; whoever has worked there before keeps them open, and the package «hire» is that course itself
 const SEC_FROM = /** @type {Record<string, string>} */ ({ beruf: "A2", interview: "B1", hire: "B1" });
 /** @param {Env} env @param {any} u @param {any} e the enrolment @param {string[]} sec @returns {Promise<{ sec: string[], secAt?: Record<string, string> }>} */
+/** One file of the course (public/learn/lv/<level>/<section>.json) as text and, when somebody asks, read. The files change only with a new version of
+ * the site, so an instance keeps the last ones (at most 6 MB of text) instead of reading the same 600 KB again for every learner; what is handed out is
+ * never changed (courseFilter makes copies). @typedef {{ txt: string, obj: () => any }} LevelFile */
+const LVF = { size: 0, m: /** @type {Map<string, LevelFile>} */ (new Map()) };
+/** @param {Env} env @param {string} b @param {string} n @returns {Promise<LevelFile | null>} */
+const levelFile = async (env, b, n) => { const k = b + "/" + n, hit = LVF.m.get(k); if (hit) { LVF.m.delete(k); LVF.m.set(k, hit); return hit; }
+  const r = await env.ASSETS.fetch(new Request(`https://assets.local/learn/lv/${k}.json`)); if (!r.ok) return null;
+  const txt = await r.text(); let o = /** @type {any} */ (null); const F = { txt, obj: () => (o = o || JSON.parse(txt)) };
+  if (!LVF.m.has(k)) { LVF.m.set(k, F); LVF.size += txt.length; for (const [x, y] of LVF.m) { if (LVF.size <= 6e6 || x === k) break; LVF.size -= y.txt.length; LVF.m.delete(x); } }
+  return F; };
+/** the later sections this student has already worked in @param {Env} env @param {any} u */
+const workKinds = (env, u) => env.DB.prepare("SELECT k FROM student_work WHERE user_id = ?1 AND k IN ('beruf','interview','hire') UNION SELECT 'hire' FROM submissions s JOIN assignments a ON a.id = s.assignment_id WHERE s.user_id = ?1 AND a.level = 'HIRE'").bind(u.id).all();
 async function secByLevel(env, u, e, sec) {
   const at = LEVELS.indexOf(String(e.current_level || "").slice(0, 2).toUpperCase()), off = at < 0 || /^hire/i.test(String(e.package || "")) ? [] : sec.filter((k) => SEC_FROM[k] && LEVELS.indexOf(SEC_FROM[k]) > at);
   if (!off.length) return { sec };
-  const was = await env.DB.prepare("SELECT k FROM student_work WHERE user_id = ?1 AND k IN ('beruf','interview','hire') UNION SELECT 'hire' FROM submissions s JOIN assignments a ON a.id = s.assignment_id WHERE s.user_id = ?1 AND a.level = 'HIRE'").bind(u.id).all().then((/** @type {any} */ r) => (r.results || []).map((/** @type {any} */ x) => x.k)).catch(() => []);
+  const was = await workKinds(env, u).then((/** @type {any} */ r) => (r.results || []).map((/** @type {any} */ x) => x.k)).catch(() => []);
   const shut = off.filter((k) => !was.includes(k)); return { sec: sec.filter((k) => !shut.includes(k)), ...(shut.length ? { secAt: Object.fromEntries(shut.map((k) => [k, SEC_FROM[k]])) } : {}) };
 }
 async function entitlements(env, req, u) {
@@ -1918,7 +2068,7 @@ const PLANF = /** @type {Map<string, any>} */ (new Map());
 async function planFile(env, v, l) {
   const k = `${v}.${["ar", "en", "de"].includes(l) ? l : "ar"}`, hit = PLANF.get(k); if (hit) return hit;
   const r = await env.ASSETS.fetch(new Request(`https://assets.local/learn/daily/${k}.json`)).catch(() => null), D = r && r.ok ? await r.json().catch(() => null) : null;
-  if (D) { if (PLANF.size > 9) PLANF.delete(/** @type {string} */ (PLANF.keys().next().value)); PLANF.set(k, D); }
+  if (D) { if (PLANF.size > 23) PLANF.delete(/** @type {string} */ (PLANF.keys().next().value)); PLANF.set(k, D); }
   return D;
 }
 /** everything the days of these students depend on, in a fixed number of queries. us = [{ id, lic_key, package }] @param {Env} env @param {any[]} us @returns {Promise<Map<number, any>>} */
@@ -2134,6 +2284,22 @@ async function dailyPdf(env, v, l) {
 }
 // may this request read a content bucket (public/learn/lv/<bucket>/<file>.json)?
 /** @param {any} E @param {string} bucket @param {string} file */
+/** the late homework of the students a trainer sees (all for the team) */
+const OVERDUE = /** @type {Map<string, { at: number, rows: any[] }>} */ (new Map());
+/** @param {Env} env @param {string} mineOnly SQL that limits the students @returns {Promise<any[]>} */
+async function overdueOf(env, mineOnly) {
+  const DB = env.DB;
+  const late = (await DB.prepare(`SELECT u.id, u.name, u.phone, e.current_level, e.start, e.levels, (SELECT MIN(created) FROM course_tries c WHERE c.user_id = u.id AND c.level = e.current_level AND c.created > ${SINCE("u.id", "e.current_level")}) lv_from FROM users u JOIN enrollments e ON e.user_id = u.id AND e.status = 'active' AND e.end > strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE u.status = 'active'${mineOnly}`).all()).results;
+  const overdue = /** @type {any[]} */ ([]);
+  // one query for every hand-in of these students and each level's homework loaded once (it was 2 queries per student)
+  const doneBy = new Map(), perLevel = new Map();
+  for (const x of late.length ? (await DB.prepare(`SELECT DISTINCT s.user_id u, s.assignment_id a FROM submissions s JOIN assignments sa ON sa.id = s.assignment_id WHERE s.user_id IN (${late.map((/** @type {any} */ x) => int(x.id)).join(",")}) AND s.created > ${SINCE("s.user_id", "sa.level")}`).all()).results || [] : []) { if (!doneBy.has(x.u)) doneBy.set(x.u, new Set()); doneBy.get(x.u).add(x.a); }
+  for (const st of late) {
+    if (!perLevel.has(st.current_level)) perLevel.set(st.current_level, await assignmentsFor(env, st.current_level));
+    const as = perLevel.get(st.current_level), done = doneBy.get(st.id) || new Set(), from = levelFrom(st, String(st.current_level), st.lv_from);   // the same start as on the student's own page
+    const od = as.filter((a) => a.required && !done.has(a.id) && from + a.due_days * 864e5 < Date.now()); if (od.length) overdue.push({ id: st.id, name: st.name, phone: st.phone, current_level: st.current_level, start: st.start, overdue: od.map((a) => a.title) }); }
+  return overdue;
+}
 function mayRead(E, bucket, file) {
   if (!E) return false; if (E.all) return true;
   if (bucket === "teaser") return true;   // titles only (no content): the locked preview for the trial
@@ -2778,7 +2944,7 @@ async function studentFile(env, u) {
     const m = /^([ABC][12])#(\d)$/.exec(w.item || ""); w.t = m ? `Probeprüfung ${m[1]} · ${m[2]}` : T[w.item] || w.item; }
   const nt = /** @type {Record<string, any[]>} */ ({}); await noteTables(DB); for (const n of await q("SELECT * FROM work_notes WHERE user_id = ?1 ORDER BY id")) (nt[n.src + "/" + n.src_id] = nt[n.src + "/" + n.src_id] || []).push(noteRow(n));
   for (const c of cycles) for (const x of c.les) x[4] = T[x[1]] || x[1];
-  return { user: { id: u.id, name: u.name }, cycles, notes: nt, books, work, subs: subs.map((x) => ({ ...x, text: bookTxt(x.text, x.ref), ai: aiView(x.ai, x.text, "ar") })), exams: ex.map((x) => ({ ...x, detail: J(x.detail) })), reading: rd, words: { bank, saved: (vc[0] || {}).n || 0, known: (vc[0] || {}).k || 0, course: Object.keys(L.words || {}).length } };
+  return { user: { id: u.id, name: u.name }, cycles, notes: nt, books, work, subs: subs.map((x) => ({ ...x, text: bookTxt(x.text, x.ref), ai: aiView(x.ai, x.text, "ar") })), exams: ex.map((x) => ({ ...x, detail: J(x.detail) })), official: await q("SELECT level, inst, day, score, passed FROM official_results WHERE user_id = ?1 ORDER BY day DESC"), reading: rd, words: { bank, saved: (vc[0] || {}).n || 0, known: (vc[0] || {}).k || 0, course: Object.keys(L.words || {}).length } };
 }
 // one student's days: every try, saved change, homework, session, exam and message, newest first
 /** @param {D1Database} DB @param {any} u @param {string} from */
@@ -3030,12 +3196,19 @@ async function courseTables0(env) {
 /** @param {Env} env */
 async function courseFiles(env) {
   if (courseFilesC) return courseFilesC;
-  const v = /** @type {Record<string, any>} */ ({});
-  await Promise.all(["grammar", "reading", "listening", "speaking", "writing", "fun", "exams"].map(async (n) => {
-    const r = await env.ASSETS.fetch(new Request("https://assets.local/learn/" + n + ".json")).catch(() => null);
-    v[n] = r && r.ok ? await r.json().catch(() => ({})) : {}; }));
-  if (Object.values(v).every((x) => Object.keys(x).length)) courseFilesC = v;
-  return v;
+  const r = await env.ASSETS.fetch(new Request("https://assets.local/learn/index.json")).catch(() => null), v = r && r.ok ? await r.json().catch(() => null) : null;
+  if (v && v.grammar) courseFilesC = v;
+  return v || {};
+}
+// the questions of one lesson: only the file of its level (and the word list for a vocabulary quiz), not the whole course
+const QFILE = /** @type {Record<string, string>} */ ({ gram: "grammar", read: "reading", hear: "listening", fun: "fun", test: "exams", voc: "reading" }), QFILES = new Map();
+/** @param {Env} env @param {string} lv @param {string} k @returns {Promise<Record<string, any>>} */
+async function quizFiles(env, lv, k) {
+  const n = QFILE[k]; if (!n || !CWEEKS[lv]) return {};
+  const one = async (/** @type {string} */ b) => { const x = b + "/" + n; let v = QFILES.get(x); if (v) return v;
+    const r = await env.ASSETS.fetch(new Request(`https://assets.local/learn/lv/${x}.json`)).catch(() => null); v = r && r.ok ? await r.json().catch(() => null) : null;
+    if (v) { if (QFILES.size > 7) QFILES.delete(QFILES.keys().next().value); QFILES.set(x, v); } return v || {}; };
+  const [a, c] = await Promise.all([one(lv), k === "voc" ? one("common") : /** @type {any} */ ({})]); return { [n]: { ...a, ...(k === "voc" ? { lex: c.lex } : {}) } };
 }
 /** @typedef {{ k: string, id: string, t: string, go: any[], r: number, opt?: boolean, hw?: boolean, w?: number }} CItem */
 // the course of one level for the sections of a plan (a section outside the plan is not part of the course, as on the page)
@@ -3098,6 +3271,12 @@ async function planOpen(env, u, lv) {
     return o; })().catch(() => new Set()));
 }
 // the state of one student's course: every lesson with pass / open / lock and why, every week, the next step
+/** what courseState reads @param {Env} env @param {{ id: number }} u @param {string} lv @returns {Promise<any[]>} */
+const courseReads = (env, u, lv) => { const DB = env.DB; return Promise.all([
+    DB.prepare("SELECT k, item, best, tries, passed FROM course_progress WHERE user_id = ?1 AND level = ?2").bind(u.id, lv).all().then((r) => r.results || []),
+    DB.prepare("SELECT upto, by, at, note FROM course_override WHERE user_id = ?1 AND level = ?2").bind(u.id, lv).first(),
+    assignmentsFor(env, lv),
+    DB.prepare(`SELECT s.id, s.assignment_id, s.status, s.grade, s.ai, s.created, s.feedback FROM submissions s JOIN assignments a ON a.id = s.assignment_id WHERE s.user_id = ?1 AND a.level = ?2 AND s.created > ${SINCE("?1", "?2")} ORDER BY s.id`).bind(u.id, lv).all().then((r) => r.results || [])]); };
 /** @param {Env} env @param {{ id: number }} u @param {string} lv @param {any} E */
 async function courseState(env, u, lv, E) {
   await courseTables(env);
@@ -3108,12 +3287,7 @@ async function courseState(env, u, lv, E) {
   // Enable only on a reviewed cohort once the owner approves transition.
   // Never take this setting from browser state or the learner's request.
   const strict = env.COURSE_FINAL_GRADES === "1";
-  const DB = env.DB;
-  const [pr, ov, as, subs] = await Promise.all([
-    DB.prepare("SELECT k, item, best, tries, passed FROM course_progress WHERE user_id = ?1 AND level = ?2").bind(u.id, lv).all().then((r) => r.results || []),
-    DB.prepare("SELECT upto, by, at, note FROM course_override WHERE user_id = ?1 AND level = ?2").bind(u.id, lv).first(),
-    assignmentsFor(env, lv),
-    DB.prepare(`SELECT s.id, s.assignment_id, s.status, s.grade, s.ai, s.created, s.feedback FROM submissions s JOIN assignments a ON a.id = s.assignment_id WHERE s.user_id = ?1 AND a.level = ?2 AND s.created > ${SINCE("?1", "?2")} ORDER BY s.id`).bind(u.id, lv).all().then((r) => r.results || [])]);
+  const [pr, ov, as, subs] = await courseReads(env, u, lv);
   const P = /** @type {Record<string, any>} */ ({}); for (const r of /** @type {any[]} */ (pr)) P[r.k + "|" + r.item] = r;
   const last = /** @type {Record<number, any>} */ ({}); for (const s of /** @type {any[]} */ (subs)) last[s.assignment_id] = s;
   const upto = ov ? int(/** @type {any} */ (ov).upto) : 0;
@@ -3886,13 +4060,16 @@ async function cronTick(env) {
 async function examStatus(env, uid, level) {
   await courseTables(env); const as = (await assignmentsFor(env, level)).filter((/** @type {any} */ a) => a.required);
   // the same rule as the course page (courseState): normally a hand-in counts; with COURSE_FINAL_GRADES the last hand-in must be reviewed and good enough
+  const lastQ = () => env.DB.prepare(`SELECT * FROM exams WHERE user_id = ?1 AND level = ?2 AND created > ${SINCE("?1", "?2")} ORDER BY id DESC LIMIT 1`).bind(uid, level).first(); soon(env, lastQ);
+  // «rules.exam_review» (admin, settings): the owner may ask that the trainer has seen every homework first; off = handing it in is enough
+  let seen = false; try { seen = !!JSON.parse(/** @type {any} */ (await env.DB.prepare("SELECT value FROM settings WHERE key = 'rules'").first()).value).exam_review; } catch {}
   const strict = env.COURSE_FINAL_GRADES === "1", lastS = new Map((await env.DB.prepare(`SELECT id, assignment_id, status, grade, ai FROM submissions WHERE user_id = ?1 AND created > ${SINCE("?1", "?2")} ORDER BY id`).bind(uid, level).all()).results.map((/** @type {any} */ x) => [x.assignment_id, x]));
-  const done = [...lastS.values()].filter((x) => (strict ? hwMark(x, true).st === "pass" : x.status !== "redo")).map((x) => x.assignment_id);
-  const open = as.filter((a) => !done.includes(a.id)).length;
-  const last = /** @type {any} */ (await env.DB.prepare(`SELECT * FROM exams WHERE user_id = ?1 AND level = ?2 AND created > ${SINCE("?1", "?2")} ORDER BY id DESC LIMIT 1`).bind(uid, level).first());
+  const done = [...lastS.values()].filter((x) => (strict ? hwMark(x, true).st === "pass" : seen ? x.status === "reviewed" : x.status !== "redo")).map((x) => x.assignment_id);
+  const open = as.filter((a) => !done.includes(a.id)).length, unseen = seen ? as.filter((/** @type {any} */ a) => !done.includes(a.id) && lastS.has(a.id) && lastS.get(a.id).status !== "redo").length : 0;
+  const last = /** @type {any} */ (await lastQ());
   const pending = !!(last && last.passed === 2), passed = !!(last && last.passed === 1);
   const wait = last && last.passed === 0 ? Math.max(0, Date.parse(last.created) + 3 * 864e5 - Date.now()) : 0;
-  return { open, total: as.length, eligible: open === 0 && !wait && !pending && !passed, passed, pending, wait_ms: wait, last_score: last && !pending ? last.score : null, ...(passed ? { weak: weakOf(last.detail) } : {}) };
+  return { open, total: as.length, ...(unseen ? { unseen } : {}), eligible: open === 0 && !wait && !pending && !passed, passed, pending, wait_ms: wait, last_score: last && !pending ? last.score : null, ...(passed ? { weak: weakOf(last.detail) } : {}) };
 }
 /** the chosen option of a question: a whole number of one of its options, or -1. Nothing, null, "" and " " are no answer (as numbers they would all be 0, the first option)
  * @param {any} v @param {number} n */
@@ -3981,7 +4158,7 @@ async function studentApi(req, env, p, ctx) {
     const b = await body(req, 2000), id = str(b.login, 120);
     if (!(await turnstileOk(env, b.ts, ip))) return json({ ok: false, error: msg(req, "ts") }, 403);
     if (!mailProvider(env)) return json({ ok: false, code: "nomail" }, 503);
-    const u = id ? await DB.prepare("SELECT * FROM users WHERE role = 'student' AND (phone IN (?1,?2,?3,?4,?5) OR email = ?6) ORDER BY (email = ?6) DESC, (phone = ?1) DESC, id LIMIT 1").bind(...phoneForms(id), normEmail(id)).first() : null;
+    const u = id ? await DB.prepare("SELECT * FROM users WHERE +role = 'student' AND (phone IN (?1,?2,?3,?4,?5) OR email = ?6) ORDER BY (email = ?6) DESC, (phone = ?1) DESC, id LIMIT 1").bind(...phoneForms(id), normEmail(id)).first() : null;
     // same answer whether or not the account exists (nobody can probe for accounts)
     if (u && u.email && !(await limited(env, "fgu:" + u.id, 3, 3600))) {
       const raw = await newToken(env, u.id, "reset", u.email, 36e5);
@@ -4006,7 +4183,7 @@ async function studentApi(req, env, p, ctx) {
     if ((lk && lk.n >= 40) || (await limited(env, "login:" + ip, 300, 900))) return json({ ok: false, error: msg(req, "many") }, 429);
     const b = await body(req, 3000), id = str(b.login, 120);
     // the number may be typed with or without the country code: the account whose password fits is meant
-    let u = null; for (const x of (await DB.prepare("SELECT * FROM users WHERE role = 'student' AND (phone IN (?1,?2,?3,?4,?5) OR email = ?6) ORDER BY (email = ?6) DESC, (phone = ?1) DESC, id LIMIT 3").bind(...phoneForms(id), normEmail(id)).all()).results || []) if (await checkPw(String(b.password || ""), /** @type {any} */ (x).pass)) { u = /** @type {any} */ (x); break; }
+    let u = null; for (const x of (await DB.prepare("SELECT * FROM users WHERE +role = 'student' AND (phone IN (?1,?2,?3,?4,?5) OR email = ?6) ORDER BY (email = ?6) DESC, (phone = ?1) DESC, id LIMIT 3").bind(...phoneForms(id), normEmail(id)).all()).results || []) if (await checkPw(String(b.password || ""), /** @type {any} */ (x).pass)) { u = /** @type {any} */ (x); break; }
     if (!u) u = await childLogin(env, id, String(b.password || ""));
     if (!u) { await limited(env, "lgf:" + ip, 1e9, 900); return json({ ok: false, error: b.lang ? Mfor(req, b).badlogin : msg(req, "badlogin") }, 403); }
     const fam = await familyOf(env, u.id);
@@ -4191,7 +4368,7 @@ async function studentApi(req, env, p, ctx) {
     const S = /** @type {any} */ (await courseState(env, u, lv, E)), x = courseItem(S, k, id);
     if (!x) return json({ ok: false, error: "not found" }, 404);
     if (x.it.lock) return json({ ok: false, error: "locked", lock: x.it.lock }, 403);
-    const Q = courseQuestions(await courseFiles(env), lv, k, id, L); if (!Q || !Q.length) return json({ ok: false, error: "not found" }, 404);
+    const Q = courseQuestions(await quizFiles(env, lv, k), lv, k, id, L); if (!Q || !Q.length) return json({ ok: false, error: "not found" }, 404);
     const seed = String(env.SECRET) + "|" + u.id + "|" + k + "|" + id;
     if (p === "/api/me/course/voc") return json({ ok: true, quiz_version: await quizVersion(seed, Q), items: Q.map((q, i) => cBare(q, seed + "|" + i)) });
     if (Mth !== "POST") return json({ ok: false }, 405);
@@ -4214,7 +4391,7 @@ async function studentApi(req, env, p, ctx) {
     const work = saveWork(DBc, u, k, lv, id, score, { q: workRows(Q.map((q, i) => [q.w ? "Satz bauen: " + (lang(b.lang) === "ar" ? q.m.ar : q.m.en) : q.t === "order" ? "Reihenfolge" : q.q, say(q, ans[i]), res[i], q.t === "order" ? q.o.join(q.w ? " " : " / ") : q.t === "rf" ? rfT(q.a) : q.o[q.a]])) });
     if (ctx && ctx.waitUntil) ctx.waitUntil(work); else await work;
     const S2 = S.gate ? /** @type {any} */ (await courseState(env, u, lv, E)) : S;
-    return json({ ok: true, score, pass, need: CPASS, n: Q.length, right, res, keys, next: S2.next, pct: S2.pct, waiting: S2.waiting });
+    return json({ ok: true, score, pass, need: CPASS, n: Q.length, right, res, keys, next: S2.next, pct: S2.pct, waiting: S2.waiting, ...(pass && !was ? { course: S2 } : {}) });
   }
   // exercises marked in the browser (dictation, speaking, mock exam, work German …) hand in what the student wrote or said
   if (p === "/api/me/work" && Mth === "POST") {
@@ -4306,23 +4483,28 @@ async function studentApi(req, env, p, ctx) {
   if (p === "/api/me/learn" && Mth === "POST") {
     let d; try { const b0 = await body(req, 1200000); if (b0.uid && int(b0.uid) !== int(u.id)) return json({ ok: false, error: "account" }, 409); d = b0.data; } catch { return json({ ok: false, error: "too large" }, 413); }   // a page of another account that is still open never writes here
     if (!d || typeof d !== "object" || Array.isArray(d)) return json({ ok: false }, 400);
+    if (u._view) return json({ ok: true, updated: Date.now() });   // the team looks at the platform as this student: answered, nothing is stored
     let keep = /** @type {Record<string, any>} */ ({}); for (const k of ["read", "test", "write", "fun", "words", "days", "srs", "dict", "speak", "hear", "beruf", "goal", "gram", "voc", "mock", "hire", "kids", "bm", "book", "plan"]) if (d[k] != null) keep[k] = d[k];
     await learnTable(DB); await activityTable(DB);
     const sent = JSON.stringify(keep);
     // two devices (or two tabs) may save in the same moment: the record is written only when it is still the one that was read, otherwise read and joined again
     for (let go = 0; go < 12; go++) {
       if (go) { await new Promise((r) => setTimeout(r, 15 + Math.random() * 60 * go)); keep = JSON.parse(sent); }
-      const old = /** @type {any} */ (await DB.prepare("SELECT data, updated FROM learn_progress WHERE user_id = ?1").bind(u.id).first()), t = Math.max(Date.now(), old ? int(old.updated) + 1 : 0);
+      const old = /** @type {any} */ (await DB.prepare(LEARN_SQL).bind(u.id).first()), t = Math.max(Date.now(), old ? int(old.updated) + 1 : 0);
       let rst = /** @type {any} */ (null); if (old && old.data.includes('"rst"')) try { rst = JSON.parse(old.data).rst || null; } catch {}
       if (rst) { const mine = d.rst && typeof d.rst === "object" ? d.rst : {}, stale = Object.keys(rst).filter((l) => mine[l] !== rst[l]); if (stale.length) { const F = await courseFiles(env); learnTake(keep, stale.map((l) => learnOfLevel(F, l, /^A/.test(l)))); } }   // a page opened before «start again» does not bring the old marks back
       if (old) keep = learnMerge(old.data, keep); if (rst) keep.rst = rst;   // another device, an old tab or a tick made in a book is never overwritten
       const txt = JSON.stringify(keep), sum = JSON.stringify(learnSummary(keep)); if (txt.length > 900000) return json({ ok: false, error: "too large" }, 413);
-      const w = old ? await DB.prepare("UPDATE learn_progress SET data = ?2, summary = ?3, updated = ?4 WHERE user_id = ?1 AND updated = ?5").bind(u.id, txt, sum, t, old.updated).run() : await DB.prepare("INSERT OR IGNORE INTO learn_progress (user_id, data, summary, updated) VALUES (?1, ?2, ?3, ?4)").bind(u.id, txt, sum, t).run();
-      if (!w.meta.changes) continue;
       const ch = old && u.role === "student" ? learnDiff(old.data, keep) : [];
-      if (ch.length) await DB.prepare("INSERT INTO activity (user_id, at, items) VALUES (?1,?2,?3)").bind(u.id, new Date(t).toISOString(), JSON.stringify(ch)).run();
+      // the record and its line in the activity list are one step: the line is written only when the record was
+      const w = old ? (await DB.batch([DB.prepare("UPDATE learn_progress SET data = ?2, summary = ?3, updated = ?4 WHERE user_id = ?1 AND updated = ?5").bind(u.id, txt, sum, t, old.updated),
+        ...(ch.length ? [DB.prepare("INSERT INTO activity (user_id, at, items) SELECT ?1, ?2, ?3 WHERE changes() > 0").bind(u.id, new Date(t).toISOString(), JSON.stringify(ch))] : [])]))[0] : await DB.prepare("INSERT OR IGNORE INTO learn_progress (user_id, data, summary, updated) VALUES (?1, ?2, ?3, ?4)").bind(u.id, txt, sum, t).run();
+      if (!w.meta.changes) continue;
       if (ch.length && Math.random() < 0.01) await DB.prepare("DELETE FROM activity WHERE at < ?1").bind(new Date(t - 400 * 864e5).toISOString()).run();   // kept for 400 days
-      return json({ ok: true, updated: t });
+      // the page needs the day right after this save (?day=language): it comes along, instead of two more requests
+      const dl = new URL(req.url).searchParams.get("day"), pre = /** @type {Record<string, any>} */ ({});
+      if (dl && enr) { const E1 = oneRead(env); await Promise.all(["/api/me/day?l=" + lang(dl), "/api/me/continue"].map(async (x) => { try { const u1 = new URL(x, req.url), y = await studentApi(new Request(u1, { headers: req.headers }), E1, u1.pathname, ctx); if (y && y.status === 200) pre[x] = await y.json(); } catch {} })); }
+      return json({ ok: true, updated: t, ...(dl ? { pre } : {}) });
     }
     return json({ ok: false, error: msg(req, "retry") }, 503);   // the page keeps its copy and sends it again by itself
   }
@@ -4339,6 +4521,7 @@ async function studentApi(req, env, p, ctx) {
   if (p === "/api/me" && Mth === "GET") {
     // everything that does not wait for something else is asked together: the database is in London, one question after the other took seconds
     const q = (/** @type {string} */ sql, /** @type {any[]} */ ...a) => /** @type {Promise<any>} */ (DB.prepare(sql).bind(...a).first()), all = async (/** @type {string} */ sql, /** @type {any[]} */ ...a) => /** @type {any[]} */ ((await DB.prepare(sql).bind(...a).all()).results || []);
+    if (u.role === "student") soon(env, () => noticesOf(DB, u.id), () => enr ? DB.prepare("SELECT id FROM notices WHERE user_id = ?1 AND k = 'plan' AND ref = ?2 LIMIT 1").bind(u.id, "plan/" + enr.id).first() : Promise.resolve());
     const DAYS = all("SELECT substr(created, 1, 10) d, SUM(pts) n FROM points WHERE user_id = ?1 GROUP BY d ORDER BY d DESC", u.id);   // the points of each day: total, month and run of days from one read
     const [days, rank, certs, trainer, unreadR, used, next, ex, ld, pl, tr, ent, aset, staff, fam, cfg] = await Promise.all([
       DAYS, monthRank(DB, u.id, DAYS), all("SELECT * FROM certificates WHERE user_id = ?1 ORDER BY issued", u.id),
@@ -4367,9 +4550,11 @@ async function studentApi(req, env, p, ctx) {
   }
   // «my day»: the day the student is at (or ?v=&n=), with every step, what is done, the trainer's tasks and the state of the homework
   if (p === "/api/me/day" && Mth === "GET") {
-    const q = new URL(req.url).searchParams, E = await entitlements(env, req, u), en = !enr ? null : isPreview ? { ...enr, package: "komplett" } : enr;
+    const q = new URL(req.url).searchParams, en = !enr ? null : isPreview ? { ...enr, package: "komplett" } : enr;
+    const XP = en && u.status === "active" ? dayData(env, [{ id: u.id, lic_key: u.lic_key, package: en.package }]) : null; if (XP) XP.catch(() => {});   // asked together with what follows
+    const E = await entitlements(env, req, u);
     if (!en || u.status !== "active" || !E.paid || !dailyVols(en).length) return json({ ok: true, day: null, tasks: [], hw: { redo: [], wait: 0, back: 0 } }, 200, { "Cache-Control": "no-store" });
-    const X = (await dayData(env, [{ id: u.id, lic_key: u.lic_key, package: en.package }])).get(u.id); X.pv = isPreview; const R = await dayOf(env, en, X, lang(q.get("l") || u.lang), { v: String(q.get("v") || ""), n: int(q.get("n")) });
+    const X = (await (XP || dayData(env, [{ id: u.id, lic_key: u.lic_key, package: en.package }]))).get(u.id); X.pv = isPreview; const R = await dayOf(env, en, X, lang(q.get("l") || u.lang), { v: String(q.get("v") || ""), n: int(q.get("n")) });
     const old = new Date(Date.now() - 3 * 864e5).toISOString();
     return json({ ok: true, ...(R || { day: null }), tasks: X.tasks.filter((/** @type {any} */ t) => !t.done || t.done > old).map(taskRow), hw: hwCounts(X) }, 200, { "Cache-Control": "no-store" });
   }
@@ -4527,11 +4712,12 @@ async function studentApi(req, env, p, ctx) {
     return json({ ok: true, id: ins.id });
   }
   if (p === "/api/me/assignments") {
-    const as = await assignmentsFor(env, level), start = await levelStart(DB, u.id, enr, level);
-    const subs = (await DB.prepare("SELECT * FROM submissions WHERE user_id = ?1 ORDER BY id").bind(u.id).all()).results;
-    await courseTables(env); const CY = /** @type {any} */ (await DB.prepare("SELECT since, json_extract(data, '$.hw') hw, json_array_length(data, '$.cp') cp FROM course_cycles WHERE user_id = ?1 AND level = ?2 ORDER BY since DESC LIMIT 1").bind(u.id, level).first()), from = (CY && CY.since) || "";   // the level was started again: the hand-ins from before are history
+    await courseTables(env); await noteTables(DB); if (CWEEKS[level]) soon(env, () => courseReads(env, u, level));
+    const bksQ = DB.prepare("SELECT s.id, s.created, s.text, s.status, s.grade, s.feedback, a.title, a.ref FROM submissions s JOIN assignments a ON a.id = s.assignment_id WHERE a.src = 'book' AND s.id IN (SELECT MAX(id) FROM submissions WHERE user_id = ?1 GROUP BY assignment_id) ORDER BY s.id DESC LIMIT 60").bind(u.id).all();
+    const [as, start, subs, CY, ncR, bksR] = /** @type {any[]} */ (await Promise.all([assignmentsFor(env, level), levelStart(DB, u.id, enr, level), DB.prepare("SELECT * FROM submissions WHERE user_id = ?1 ORDER BY id").bind(u.id).all().then((r) => r.results), DB.prepare("SELECT since, json_extract(data, '$.hw') hw, json_array_length(data, '$.cp') cp FROM course_cycles WHERE user_id = ?1 AND level = ?2 ORDER BY since DESC LIMIT 1").bind(u.id, level).first(),
+      DB.prepare("SELECT src_id, COUNT(*) n FROM work_notes WHERE user_id = ?1 AND src = 'sub' GROUP BY src_id").bind(u.id).all(), bksQ])), from = (CY && CY.since) || "";   // the level was started again: the hand-ins from before are history
     const week = Math.max(1, Math.floor((Date.now() - start) / (7 * 864e5)) + 1);
-    await noteTables(DB); const NC = new Map(/** @type {any[]} */ ((await DB.prepare("SELECT src_id, COUNT(*) n FROM work_notes WHERE user_id = ?1 AND src = 'sub' GROUP BY src_id").bind(u.id).all()).results || []).map((x) => [x.src_id, x.n]));
+    const NC = new Map(/** @type {any[]} */ (ncR.results || []).map((x) => [x.src_id, x.n]));
     const ref = (x) => { try { const r = JSON.parse(x || "null"); return Array.isArray(r) ? r : null; } catch { return null; } };
     // the mastery course: the homework of a lesson or week that is not open yet is shown locked (and cannot be handed in)
     const CS = CWEEKS[level] ? /** @type {any} */ (await courseState(env, u, level, await entitlements(env, req, u))) : null, lockOf = (/** @type {number} */ id) => {
@@ -4544,7 +4730,7 @@ async function studentApi(req, env, p, ctx) {
       const { request_id, request_hash, award, mdl, ...own } = row;
       return { ...own, ai: aiView(row.ai, row.text, lang(u.lang), row.mdl), notes: NC.get(String(row.id)) || 0 };
     };
-    const BKS = (await DB.prepare("SELECT s.id, s.created, s.text, s.status, s.grade, s.feedback, a.title, a.ref FROM submissions s JOIN assignments a ON a.id = s.assignment_id WHERE a.src = 'book' AND s.id IN (SELECT MAX(id) FROM submissions WHERE user_id = ?1 GROUP BY assignment_id) ORDER BY s.id DESC LIMIT 60").bind(u.id).all()).results || [];
+    const BKS = bksR.results || [];
     return json({ ok: true, books: BKS.map((/** @type {any} */ x) => ({ id: x.id, created: x.created, title: x.title, text: bookTxt(x.text, x.ref), status: x.status, grade: x.grade, feedback: x.feedback, notes: NC.get(String(x.id)) || 0, to: bookTo(x.ref) })), receipts: receiptsOn(env), level, week, start: enr.start, pass: CPASS, course: CS ? { cur: CS.cur, gate: CS.gate } : null, before: CY ? { since: CY.since, hw: CY.hw || 0, les: CY.cp || 0 } : null, items: as.map((a) => { const every = subs.filter((x) => x.assignment_id === a.id), mine = every.filter((x) => String(x.created) > from), s = mine[mine.length - 1]; const due = new Date(start + a.due_days * 864e5).toISOString();
       const status = s ? (s.status === "redo" && Date.parse(due) < Date.now() ? "redo" : s.status) : solved(a) ? "done" : Date.parse(due) < Date.now() ? "late" : "open";
       return { id: a.id, title: a.title, task: a.task, kind: a.kind, week: a.week, skill: a.skill || (a.kind === "audio" ? "sprechen" : "schreiben"), required: a.required, ref: ref(a.ref), due, status, lock: lockOf(a.id), mark: markOf(a.id),
@@ -4739,7 +4925,7 @@ async function studentApi(req, env, p, ctx) {
   }
   async function gradeExam(att) {
     const lv = level, late = !!(att && Date.now() > Date.parse(att.deadline) + EXAM_GRACE_MS);
-    const b = await body(req, 40000), form = att ? await formOf(DB, att) : int(new URL(req.url).searchParams.get("form")) % 2, E = examForm(lv, form), A = b.answers || {};
+    const b = await body(req, 40000), form = att ? await formOf(DB, att) : int(new URL(req.url).searchParams.get("form")) % 3, E = examForm(lv, form), A = b.answers || {};
     const mcItems = [...E.g.map((x, i) => ["g" + i, x[2], x[1].length]), ...E.r.items.map((x, i) => ["r" + i, x[2], x[1].length]), ...E.h.flatMap((c, ci) => c.items.map((x, i) => [`h${ci}_${i}`, x[2], x[1].length]))];
     const parts = { Grammatik: [0, 0], Lesen: [0, 0], Hören: [0, 0] };
     for (const [k, a, n] of mcItems) { const part = k[0] === "g" ? "Grammatik" : k[0] === "r" ? "Lesen" : "Hören"; parts[part][1]++; if (pickOf(A[k], n) === a) parts[part][0]++; }
@@ -4871,6 +5057,7 @@ async function studentApi(req, env, p, ctx) {
     const r = (await DB.prepare(`SELECT f.id, f.level, f.title, f.size, COALESCE(d.n,0) used FROM files f LEFT JOIN downloads d ON d.file_id = f.id AND d.user_id = ?1 WHERE f.level IN (${lvls.map(() => "?").join(",")}) ORDER BY f.level, f.id`).bind(u.id, ...lvls).all()).results;
     return json({ ok: true, files: r, max: 50 });
   }
+  if (p === "/api/me/official") return officialMe(env, u, Mth === "POST" ? await body(req, 1000) : null, isPreview);
   if (p === "/api/me/file") {
     const id = int(new URL(req.url).searchParams.get("id")), f = await DB.prepare("SELECT * FROM files WHERE id = ?1").bind(id).first();
     if (!f || !JSON.parse(enr.levels).includes(f.level)) return json({ ok: false }, 404);
@@ -5056,7 +5243,8 @@ async function staffApi(req, env, p, staff) {
         (SELECT COUNT(*) FROM submissions s JOIN assignments a ON a.id = s.assignment_id WHERE s.user_id = u.id AND s.status = 'submitted' AND ${LATEST}) to_grade, (SELECT COUNT(*) FROM messages WHERE user_id = u.id AND sender = 'student' AND seen = 0) unread,
         (SELECT COUNT(*) FROM exams WHERE user_id = u.id AND passed = 2) exams, (SELECT MIN(l.starts_at) FROM bookings b JOIN slots l ON l.id = b.slot_id WHERE b.user_id = u.id AND b.status = 'booked' AND l.kind = 'session' AND l.starts_at > ?2) next_session,
         (SELECT COUNT(*) FROM session_log WHERE user_id = u.id AND slot_id IS NULL AND at >= e.start) + (SELECT COUNT(*) FROM bookings b JOIN slots l ON l.id = b.slot_id WHERE b.user_id = u.id AND l.kind = 'session' AND b.status = 'booked' AND l.starts_at >= e.start) closed, (SELECT MAX(created) FROM course_tries WHERE user_id = u.id) t1, (SELECT MAX(at) FROM activity WHERE user_id = u.id) t2, (SELECT MAX(created) FROM submissions WHERE user_id = u.id) t3
-        FROM users u JOIN enrollments e ON e.id = (SELECT id FROM enrollments WHERE user_id = u.id AND status = 'active' ORDER BY id DESC LIMIT 1) WHERE u.status = 'active' AND e.end > ?1${mineOnly} ORDER BY (${int(staff.uid)} > 0 AND COALESCE(u.trainer_id, 0) = ${int(staff.uid)}) DESC, e.id DESC LIMIT 31 OFFSET ?3`).bind(T, new Date(Date.now() - 36e5).toISOString(), o).all()).results || []);
+        FROM (SELECT u.id uid, e.id eid FROM users u JOIN enrollments e ON e.id = (SELECT id FROM enrollments WHERE user_id = u.id AND status = 'active' ORDER BY id DESC LIMIT 1) WHERE u.status = 'active' AND e.end > ?1${mineOnly} ORDER BY (${int(staff.uid)} > 0 AND COALESCE(u.trainer_id, 0) = ${int(staff.uid)}) DESC, e.id DESC LIMIT 31 OFFSET ?3) k JOIN users u ON u.id = k.uid JOIN enrollments e ON e.id = k.eid
+        ORDER BY (${int(staff.uid)} > 0 AND COALESCE(u.trainer_id, 0) = ${int(staff.uid)}) DESC, e.id DESC`).bind(T, new Date(Date.now() - 36e5).toISOString(), o).all()).results || []);
     const page = st.slice(0, 30), M = page.length ? await dayData(env, page) : new Map(), out = [];
     const RS = await Promise.all(page.map((u) => dayOf(env, u, M.get(u.id), "ar").catch(() => null)));
     for (const [ui, u] of page.entries()) { const X = M.get(u.id), R = RS[ui], h = hwCounts(X);
@@ -5433,15 +5621,9 @@ async function staffApi(req, env, p, staff) {
       await hwTables(env);
       const r = (await DB.prepare(`SELECT s.*, a.title, a.task, a.level, a.model, a.week, a.skill, a.ref, u.name, u.phone, (SELECT COUNT(*) FROM submissions p WHERE p.user_id = s.user_id AND p.assignment_id = s.assignment_id AND p.id < s.id) tries FROM submissions s JOIN assignments a ON a.id = s.assignment_id JOIN users u ON u.id = s.user_id WHERE s.status = 'submitted' AND ${LATEST}${mineOnly} ORDER BY COALESCE(u.trainer_id = ${int(staff.uid)}, 0) DESC, s.id LIMIT 200`).all()).results, wait = /** @type {any} */ (await DB.prepare(`SELECT COUNT(*) n, MIN(s.created) old FROM submissions s JOIN assignments a ON a.id = s.assignment_id JOIN users u ON u.id = s.user_id WHERE s.status = 'submitted' AND ${LATEST}${mineOnly}`).first());
       const nb = /** @type {Record<string, any[]>} */ ({}); for (const n of /** @type {any[]} */ ((await DB.prepare("SELECT n.* FROM work_notes n JOIN submissions s ON s.id = CAST(n.src_id AS INTEGER) WHERE n.src = 'sub' AND s.status = 'submitted' ORDER BY n.id LIMIT 1000").all()).results || [])) (nb[n.src_id] = nb[n.src_id] || []).push(noteRow(n));
-      const late = (await DB.prepare(`SELECT u.id, u.name, u.phone, e.current_level, e.start, e.levels, (SELECT MIN(created) FROM course_tries c WHERE c.user_id = u.id AND c.level = e.current_level AND c.created > ${SINCE("u.id", "e.current_level")}) lv_from FROM users u JOIN enrollments e ON e.user_id = u.id AND e.status = 'active' AND e.end > strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE u.status = 'active'${mineOnly}`).all()).results;
-      const overdue = [];
-      // one query for every hand-in of these students and each level's homework loaded once (it was 2 queries per student)
-      const doneBy = new Map(), perLevel = new Map();
-      for (const x of late.length ? (await DB.prepare(`SELECT DISTINCT s.user_id u, s.assignment_id a FROM submissions s JOIN assignments sa ON sa.id = s.assignment_id WHERE s.user_id IN (${late.map((/** @type {any} */ x) => int(x.id)).join(",")}) AND s.created > ${SINCE("s.user_id", "sa.level")}`).all()).results || [] : []) { if (!doneBy.has(x.u)) doneBy.set(x.u, new Set()); doneBy.get(x.u).add(x.a); }
-      for (const st of late) {
-        if (!perLevel.has(st.current_level)) perLevel.set(st.current_level, await assignmentsFor(env, st.current_level));
-        const as = perLevel.get(st.current_level), done = doneBy.get(st.id) || new Set(), from = levelFrom(st, st.current_level, st.lv_from);   // the same start as on the student's own page
-        const od = as.filter((a) => a.required && !done.has(a.id) && from + a.due_days * 864e5 < Date.now()); if (od.length) overdue.push({ id: st.id, name: st.name, phone: st.phone, current_level: st.current_level, start: st.start, overdue: od.map((a) => a.title) }); }
+      // who is late with which homework: read again at most every 30 seconds for the same trainer (any write through this server forgets it at once)
+      const ok = `${staff.role}|${int(staff.uid)}`, seen = OVERDUE.get(ok); let overdue = seen && Date.now() - seen.at < 3e4 ? seen.rows : null;
+      if (!overdue) { overdue = await overdueOf(env, mineOnly); if (OVERDUE.size > 200) OVERDUE.clear(); OVERDUE.set(ok, { at: Date.now(), rows: overdue }); }
       return json({ items: r.map((x) => ({ ...x, text: bookTxt(x.text, x.ref), ai: aiView(x.ai, x.text, "ar", x.model), notes: nb[x.id] || [] })), overdue, total: int(wait && wait.n), oldest: (wait && wait.old) || null });
     }
     const b = await body(req, 8000);
@@ -6489,27 +6671,29 @@ export default {
     // one section of the learning area in one request (/learn/pack/<file>.json?b=common,A1,…): the same per-level files
     // and the same checks as /learn/lv/<bucket>/<file>.json below, as a list in the order asked; a bucket this account
     // may not read comes back as {} (as the client treated the 403 before); none at all: 403. Half the Worker calls of asking each file.
-    const pk = p.match(/^\/learn\/pack\/([\w-]+)\.json$/);
+    // several sections in one request: /learn/pack/fun,reading.json → { fun: […], reading: […] } (a page that needs two asks once)
+    const pk = p.match(/^\/learn\/pack\/([\w-]+(?:,[\w-]+){0,6})\.json$/);
     if (pk && req.method === "GET") {
-      const E = env.SECRET ? await entitlements(env, req).catch(() => null) : null;
+      const db = /** @type {any} */ (oneRead(env)); db.WARM = (/** @type {number} */ id) => workKinds(db, { id });
+      const names = pk[1].split(","), E = env.SECRET ? await calm(() => entitlements(db, req)).catch(() => /** @type {0} */ (0)) : null; if (E === 0) return busy();
       const want = [...new Set(String(new URL(req.url).searchParams.get("b") || "").split(","))].filter((b) => /^(common|trial|teaser|paid|A1|A2|B1|B2|C1)$/.test(b)).slice(0, 8);
-      if (!E || !want.some((b) => mayRead(E, b, pk[1]))) return new Response(JSON.stringify({ ok: false, error: "subscribers only" }), { status: 403, headers: { "Content-Type": "application/json", "Cache-Control": "private, no-store" } });
-      const filtered = (b) => !E.all && mayRead(E, b, pk[1]) && CWEEKS[b] && ["grammar", "reading", "listening", "fun", "speaking", "writing", "exams"].includes(pk[1]);
-      const u = want.some(filtered) ? await userSession(env, req).catch(() => null) : null;
-      const parts = await Promise.all(want.map(async (b) => {
-        if (!mayRead(E, b, pk[1])) return {};
-        const r = await env.ASSETS.fetch(new Request(new URL("/learn/lv/" + b + "/" + pk[1] + ".json", req.url)));
-        if (!r.ok) return {};
-        if (!filtered(b)) return r.json();
-        const S = u ? await courseState(env, u, b, E).catch(() => null) : null;
-        return S ? courseFilter(pk[1], await r.json(), S, String(env.SECRET) + "|" + u.id) : {};
-      }));
-      return new Response(JSON.stringify(parts), { status: 200, headers: { "Content-Type": "application/json; charset=utf-8",
-        ...(want.some(filtered) ? { "Cache-Control": "private, no-store" } : { "Cache-Control": "private, max-age=600", Vary: "Cookie" }) } });
+      if (!E || !want.some((b) => names.some((n) => mayRead(E, b, n)))) return new Response(JSON.stringify({ ok: false, error: "subscribers only", why: !E ? "none" : E.paid ? "plan" : /** @type {any} */ (E).expired ? "ended" : "none" }), { status: 403, headers: { "Content-Type": "application/json", "Cache-Control": "private, no-store" } });
+      const filtered = (/** @type {string} */ b, /** @type {string} */ n) => !E.all && mayRead(E, b, n) && CWEEKS[b] && ["grammar", "reading", "listening", "fun", "speaking", "writing", "exams"].includes(n), any = want.some((b) => names.some((n) => filtered(b, n)));
+      const u = any ? await userSession(db, req).catch(() => null) : null, SM = /** @type {Record<string, Promise<any>>} */ ({});
+      const one = (/** @type {string} */ n) => Promise.all(want.map(async (b) => {
+        if (!mayRead(E, b, n)) return "{}";
+        const F = await levelFile(env, b, n); if (!F) return "{}";
+        if (!filtered(b, n)) return F.txt;
+        const S = u ? await (SM[b] = SM[b] || calm(() => courseState(db, u, b, E)).catch(() => null)) : null;
+        return S ? JSON.stringify(await courseFilter(n, F.obj(), S, String(env.SECRET) + "|" + u.id)) : "{}";
+      })).then((x) => "[" + x.join(",") + "]");
+      const out = names.length === 1 ? await one(names[0]) : "{" + (await Promise.all(names.map(async (n) => JSON.stringify(n) + ":" + await one(n)))).join(",") + "}";
+      return new Response(out, { status: 200, headers: { "Content-Type": "application/json; charset=utf-8",
+        ...(any ? { "Cache-Control": "private, no-store" } : { "Cache-Control": "private, max-age=600", Vary: "Cookie" }) } });
     }
     const lvm = p.match(/^\/learn\/lv\/(common|trial|teaser|paid|A1|A2|B1|B2|C1)\/([\w-]+)\.(?:json|pdf)$/);
     if (lvm || (/^\/learn\/[\w-]+\.json$/.test(p) && p !== "/learn/voice.json") || p === "/app/videos.json" || p.startsWith("/learn/lv/")) {
-      const E = env.SECRET ? await entitlements(env, req).catch(() => null) : null;
+      const E = env.SECRET ? await calm(() => entitlements(env, req)).catch(() => /** @type {0} */ (0)) : null; if (E === 0) return busy();
       // a book opened from a link (books site, message): a page instead of an error text – sign in first, or the packages
       if (lvm && !mayRead(E, lvm[1], lvm[2]) && p.endsWith(".pdf") && req.headers.get("Sec-Fetch-Mode") === "navigate") return new Response(null, { status: 302, headers: { Location: (await userSession(env, req).catch(() => null)) ? "/app/#shop" : "/account/?next=" + encodeURIComponent("/app/"), "Cache-Control": "private, no-store" } });
       if (!lvm ? !(E && E.all) : !mayRead(E, lvm[1], lvm[2])) return new Response(JSON.stringify({ ok: false, error: "subscribers only" }), { status: 403, headers: { "Content-Type": "application/json", "Cache-Control": "private, no-store" } });
@@ -6529,29 +6713,29 @@ export default {
     if (p.startsWith("/arcade/media/")) { if (!env.SECRET) return new Response("server not configured", { status: 500 }); try { return await arcadeMedia(req, env, p); } catch { return new Response("error", { status: 500 }); } }
     if (req.method === "GET" && (p.startsWith("/magazin/") || p === "/sitemap-magazin.xml" || p === "/llms-full.txt")) { try { return await magCached(req, env, ctx, p); } catch { return env.ASSETS.fetch(new Request(new URL(p === "/llms-full.txt" ? "/llms.txt" : p.startsWith("/magazin/") ? "/magazin/" : "/404", req.url))); } }
     if (!p.startsWith("/api/") && p !== "/trial/book-data.js") {
-      const asset = await env.ASSETS.fetch(req);
-      if (req.method !== "GET" || !asset.ok || !asset.headers.get("Content-Type")?.includes("text/html") || p.startsWith("/admin/")) return asset;
-      const ui = market(req,env).ui;
-      const page = new HTMLRewriter().on("html",{element(el){ if(ui) el.setAttribute("data-market-lang",ui); }}).transform(asset);
-      page.headers.set("Cache-Control","private, no-store");
-      page.headers.delete("ETag");
-      return page;
+      return env.ASSETS.fetch(req);   // open pages are plain files (public/_routes.json does not send them here)
     }
     if (!env.SECRET || env.SECRET.length < 24) return json({ ok: false, error: "server not configured" }, 500);
     const bo = BOOKS_CORS.has(p) ? booksOrigin(req) : null;
     if (req.method === "OPTIONS") return bo ? new Response(null, { status: 204, headers: corsH(bo, { "Access-Control-Allow-Methods": "GET, POST", "Access-Control-Allow-Headers": "Content-Type", "Access-Control-Max-Age": "600" }) }) : new Response(null, { status: 403 });
     if (bo) { const r = await api(req, env, ctx, p).catch((/** @type {any} */ e) => oops(req, env, ctx, p, e, dbFault(e) ? 503 : errCode(e))), h = new Headers(r.headers); for (const [k, v] of Object.entries(corsH(bo, {}))) h.set(k, v); return new Response(r.body, { status: r.status, headers: h }); }
     if (Math.random() < 0.1) ctx.waitUntil(meter(env, "req", 10).catch(() => {}));
-    if (Math.random() < 0.005) ctx.waitUntil(capacity(env).then((c) => checkAlarms(env, c)).catch(() => {}));
+    if (Math.random() < 0.005) ctx.waitUntil(capacity(env).then((c) => checkAlarms(env, c)).then(() => qualityMail(env)).catch(() => {}));
     // a short fault of the database is tried once more where that is harmless (reading, saving the progress: it is joined, not added); it is
     // counted, and the person reads what to do instead of «bad request»
     const again = req.method === "GET" ? req : p === "/api/me/learn" ? req.clone() : null;
     try { return await api(req, env, ctx, p); }
     catch (e) { if (!dbFault(e)) return oops(req, env, ctx, p, e, errCode(e));
-      if (again) { await new Promise((r) => setTimeout(r, 200)); try { return await api(/** @type {any} */ (again), env, ctx, p); } catch (e2) { return oops(req, env, ctx, p, e2, 503); } }
+      // many people in the same second: the database refuses some of them. They are asked again a little later, each after a different pause
+      for (let i = 0; again && i < 3; i++) { await rest(i); try { return await api(/** @type {any} */ (p === "/api/me/learn" && i < 2 ? again.clone() : again), env, ctx, p); } catch (e2) { e = e2; if (!dbFault(e2)) return oops(req, env, ctx, p, e2, errCode(e2)); } }
       return oops(req, env, ctx, p, e, 503); }
   },
 };
+const rest = (/** @type {number} */ i) => new Promise((r) => setTimeout(r, 150 + Math.random() * 350 * 3 ** i));
+/** a read that is tried again when the database is busy; what is wrong stays wrong at once @template T @param {() => Promise<T>} f @returns {Promise<T>} */
+const calm = async (f) => { for (let i = 0; ; i++) try { return await f(); } catch (e) { if (i > 2 || !dbFault(e)) throw e; await rest(i); } };
+/** «not now» is not «not allowed»: the page asks again instead of showing a lock */
+const busy = () => new Response(JSON.stringify({ ok: false, error: "busy" }), { status: 503, headers: { "Content-Type": "application/json", "Cache-Control": "private, no-store", "Retry-After": "2" } });
 /** @param {any} e */
 const dbFault = (e) => /D1_|SQLITE|database|network connection lost|storage|timed? ?out|overloaded|reset/i.test(String((e && e.message) || e));
 /** unreadable or too much input is the sender's fault, everything else is ours @param {any} e */

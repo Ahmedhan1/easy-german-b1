@@ -11,10 +11,9 @@ let local: Awaited<ReturnType<typeof startLocalEnvironment>>;
 class Browser {
   readonly cookies = new Map<string, string>();
 
-  async open(path: string, init: RequestInit = {}, document = false): Promise<Response> {
+  async open(path: string, init: RequestInit = {}): Promise<Response> {
     const headers = new Headers(init.headers as Record<string, string>);
     headers.set("Cookie", [...this.cookies].map(([k, v]) => `${k}=${v}`).join("; "));
-    if (document) headers.set("Sec-Fetch-Dest", "document");
     const request = new Request(ORIGIN + path, { ...init, headers });
     const response = await edge.fetch(request as never, local.env as never, local.ctx as never);
     for (const line of response.headers.getSetCookie()) {
@@ -52,6 +51,9 @@ const createdAt = "2026-12-01T10:00:00.000Z";
 
 beforeAll(async () => {
   local = await startLocalEnvironment();
+  // the test key of the anti-bot check needs the network; the check itself belongs to the existing Worker
+  const env = local.env as unknown as { TURNSTILE_SECRET: string };
+  env.TURNSTILE_SECRET = "";
   const password = await legacyHash("old-password");
   await local.env.DB.batch([
     sql(
@@ -236,18 +238,26 @@ describe("sessions", () => {
     await sql("UPDATE users SET pw_changed = NULL WHERE id = 1").run();
   });
 
-  it("turns a session from before the migration into a new one on the next page view, once", async () => {
+  it("turns a session from before the migration into a new one with the first account request, once", async () => {
     const browser = await signIn();
     for (const name of [...browser.cookies.keys()]) if (name !== "dds") browser.cookies.delete(name);
     const before = await sql("SELECT COUNT(*) n FROM auth_session").first<{ n: number }>();
-    expect((await browser.me())?.id).toBe(1);
+    expect((await browser.open("/api/me/day")).status).not.toBe(401);
     const untouched = await sql("SELECT COUNT(*) n FROM auth_session").first<{ n: number }>();
     expect(untouched?.n).toBe(before?.n);
-    await browser.open("/api/config", {}, true);
-    await browser.open("/api/config", {}, true);
+    expect((await browser.me())?.id).toBe(1);
+    expect((await browser.me())?.id).toBe(1);
     const after = await sql("SELECT COUNT(*) n FROM auth_session").first<{ n: number }>();
     expect((after?.n ?? 0) - (before?.n ?? 0)).toBe(1);
     expect((await browser.onlyNewSession().me())?.id).toBe(1);
+  });
+
+  it("turns an old staff session into a new one with the first request of the team pages", async () => {
+    const browser = new Browser();
+    await browser.post("/api/admin/login", { email: "trainer@example.com", password: "old-password" });
+    for (const name of [...browser.cookies.keys()]) if (name !== "dda") browser.cookies.delete(name);
+    expect((await browser.open("/api/admin/whoami")).status).toBe(200);
+    expect((await browser.onlyNewSession().open("/api/admin/whoami")).status).toBe(200);
   });
 
   it("does not turn a forged or expired old cookie into a session", async () => {
@@ -258,7 +268,7 @@ describe("sessions", () => {
     for (const value of [otherUser, badSignature, await signLegacyValue(local.env.SECRET, past)]) {
       const browser = new Browser();
       browser.cookies.set("dds", value);
-      await browser.open("/api/config", {}, true);
+      await browser.open("/api/me");
       expect([...browser.cookies.keys()], value).toEqual(["dds"]);
     }
   });
@@ -266,9 +276,6 @@ describe("sessions", () => {
   it("opens a new session for sign-ins the existing Worker handles (registration, trainer)", async () => {
     const student = new Browser();
     const form = { first_name: "Neu", last_name: "Hier", phone: "01099999999", password: "a-new-password", lang: "en" };
-    // the test key of the anti-bot check needs the network; the check itself belongs to the existing Worker
-    const env = local.env as unknown as { TURNSTILE_SECRET: string };
-    env.TURNSTILE_SECRET = "";
     expect((await student.post("/api/auth/register", form)).status).toBe(200);
     expect(await student.onlyNewSession().me()).toMatchObject({ phone: "01099999999" });
 

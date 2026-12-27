@@ -1,5 +1,6 @@
 import { createContext, type ReactNode, use, useEffect, useLayoutEffect, useState } from "react";
-import { get } from "./api";
+import { get, post } from "./api";
+import { CONFIG_PATH, freshConfig, keepConfig, newVisit, read, visitCounted, write } from "./config-request";
 import type { Localized } from "./language";
 
 export interface Phone {
@@ -23,34 +24,23 @@ export interface SiteConfig {
   turnstile?: string;
 }
 
-/** The same browser caches the other pages use: ten minutes for the settings, and the last known offer for first paint. */
-const SESSION_KEY = "dd_cfg_s";
+/** The last known offer, for the first paint of the next page. */
 const OFFER_KEY = "dd_cfg";
-const MAX_AGE = 600_000;
 
-function read<T>(storage: Storage, key: string): T | null {
-  try {
-    return JSON.parse(storage.getItem(key) ?? "null") as T | null;
-  } catch {
-    return null;
-  }
-}
-
-function write(storage: Storage, key: string, value: object) {
-  try {
-    storage.setItem(key, JSON.stringify(value));
-  } catch {
-    // storage is full or blocked: the next page asks the server again
-  }
-}
+const knownConfig = () => read<SiteConfig>(() => localStorage, OFFER_KEY);
 
 async function loadConfig(): Promise<SiteConfig> {
-  const cached = read<{ at: number; cfg: SiteConfig }>(sessionStorage, SESSION_KEY);
-  if (cached && Date.now() - cached.at < MAX_AGE) return cached.cfg;
-  const config = await get<SiteConfig>("/api/config");
-  if (!config) return read<SiteConfig>(localStorage, OFFER_KEY) ?? {};
-  write(sessionStorage, SESSION_KEY, { at: Date.now(), cfg: config });
-  write(localStorage, OFFER_KEY, { flash: config.flash ?? null });
+  const visit = newVisit();
+  if (visit) visitCounted();
+  const fresh = freshConfig();
+  if (fresh) {
+    if (visit) void post("/api/activity", { stage: "visit" }, "ar");
+    return fresh;
+  }
+  const config = await get<SiteConfig>(CONFIG_PATH(visit));
+  if (!config) return knownConfig() ?? {};
+  keepConfig(config);
+  write(() => localStorage, OFFER_KEY, { flash: config.flash ?? null });
   return config;
 }
 
@@ -67,7 +57,7 @@ export function SiteConfigProvider({ children }: { children: ReactNode }) {
   const [config, setConfig] = useState<SiteConfig | null>(null);
   const [knownOffer, setKnownOffer] = useState<Offer | null>();
   // not as the initial state: the first view has to be the one in the HTML (scripts/prerender.ts)
-  useLayoutEffect(() => setKnownOffer(read<SiteConfig>(localStorage, OFFER_KEY)?.flash), []);
+  useLayoutEffect(() => setKnownOffer(knownConfig()?.flash), []);
   useEffect(() => {
     void loadConfig().then(setConfig);
   }, []);

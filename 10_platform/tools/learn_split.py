@@ -59,7 +59,21 @@ def split(name, d):
     return out
 
 
+def index():
+    """public/learn/index.json: only what the course map of the server needs (ids, titles, order, optional), about 5 % of the full
+    files. Every fresh server instance reads it for the first page of a student; the full 2 MB took most of its processor time."""
+    F = ("id", "lv", "title", "t", "de", "exam", "xt", "opt", "optional"); D = {n: json.load(open(os.path.join(PUB, "learn", n + ".json"), encoding="utf-8")) for n in NAMES}
+    def slim(x):
+        o = {k: x[k] if isinstance(x[k], (str, bool, int)) else 1 for k in F if x.get(k)}
+        if x.get("voc"): o["voc"] = [1]
+        return o
+    I = {n: {k: [slim(x) for x in D[n][k]]} for n, k in [("grammar", "topics"), ("reading", "texts"), ("listening", "items"), ("writing", "tasks"), ("speaking", "units"), ("fun", "items")]}
+    I["exams"] = {"tests": {L: [slim(x) for x in v] for L, v in D["exams"]["tests"].items()}}
+    s = json.dumps(I, ensure_ascii=False, separators=(",", ":")); open(os.path.join(PUB, "learn", "index.json"), "w", encoding="utf-8").write(s); return len(s.encode())
+
+
 def main():
+    print(f"learn_split: index.json {index() // 1024} KB")
     # files other builders write into lv/ (hire_build.py: the Train to Hire course) are kept, not deleted with the rest
     keep = {}
     for rel in OTHER:

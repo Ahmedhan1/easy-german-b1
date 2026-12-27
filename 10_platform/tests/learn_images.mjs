@@ -27,6 +27,6 @@ const W = fs.readFileSync(ROOT + "/public/_worker.js", "utf8"), cats = JSON.pars
 const slug = (c) => c.toLowerCase().replace(/ü/g, "ue").replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ß/g, "ss").replace(/[^a-z]+/g, "-").replace(/^-|-$/g, "");
 const rdMiss = [...cats.map((c) => "rd/" + slug(c) + ".webp"), ...places.map((p) => "rd/practice-" + p + ".webp")].filter((f) => !fs.existsSync(IMG + f));
 ok("daily reading: a photo for each of " + cats.length + " categories and " + places.length + " practice places", !rdMiss.length && places.length === 7, rdMiss.join(", "));
-const pages = ["home", "city", "shop", "signin"].filter((n) => !fs.existsSync(ROOT + "/public/assets/photo/" + n + ".webp") || fs.statSync(ROOT + "/public/assets/photo/" + n + ".webp").size > 120 * 1024);
+const pages = ["home", "city", "shop", "student"].filter((n) => !fs.existsSync(ROOT + "/public/assets/photo/" + n + ".webp") || fs.statSync(ROOT + "/public/assets/photo/" + n + ".webp").size > 120 * 1024);
 ok("page photos exist within 120 KB", !pages.length, pages.join(", "));
 console.log(`${pass} passed, ${fail} failed`); process.exitCode = fail ? 1 : 0;

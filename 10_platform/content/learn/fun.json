@@ -259,7 +259,7 @@
     "de": "Wohin möchte der Mann mit dem Taxi? Notiere den Ort."
    },
    "at": [
-    63,
+    71,
     79,
     82
    ],
@@ -369,7 +369,7 @@
      [
       "Auf Wiedersehen!",
       "Hi!",
-      "Mach's gut!"
+      "Mach's gut, bis bald!"
      ],
      0,
      {
@@ -469,7 +469,7 @@
      "Zu einer Adresse gehören:",
      [
       "Straße und Hausnummer",
-      "Name und Beruf",
+      "Name, Alter und Beruf",
       "Tag und Uhrzeit"
      ],
      0,
@@ -548,7 +548,7 @@
    },
    "at": [
     20,
-    27,
+    30,
     58
    ],
    "q": [
@@ -658,7 +658,7 @@
      [
       "Nein, sie ist nicht im Taxi.",
       "Ja, sie ist im Taxi.",
-      "Ja, sie ist bei Emma."
+      "Ja, der Fahrer hat sie dort."
      ],
      0,
      {
@@ -735,7 +735,7 @@
     "de": "Woher kommst du und wo wohnst du? Antworte in zwei Sätzen wie Nico."
    },
    "at": [
-    42,
+    46,
     59,
     71,
     79,
@@ -773,7 +773,7 @@
      [
       "Er hat die Adresse seiner Tante nicht.",
       "Er hat keine Familie.",
-      "Er spricht kein Spanisch."
+      "Er hat das Geschenk für Emma verloren."
      ],
      0,
      {
@@ -850,7 +850,7 @@
     "de": "Was fehlt Nico? Notiere drei Dinge."
    },
    "at": [
-    17,
+    23,
     43,
     57,
     66
@@ -1052,7 +1052,7 @@
     "de": "Sag deine Telefonnummer auf Deutsch, Ziffer für Ziffer."
    },
    "at": [
-    27,
+    30,
     41,
     54,
     81
@@ -1153,23 +1153,23 @@
     "de": "Beschreib deine Tasche in zwei Sätzen: Welche Farbe? Was ist darin?"
    },
    "at": [
-    27,
+    43,
     67,
     79,
     98
    ],
    "q": [
     [
-     "Wie geht es Nico am Anfang?",
+     "„Wie geht's dir?“ Was antwortet Nico?",
      [
-      "Er sagt: gut.",
-      "Er sagt: sehr schlecht.",
-      "Er sagt nichts."
+      "Nicht so gut.",
+      "Mir geht's gut.",
+      "Super, danke."
      ],
      0,
      {
-      "ar": "قيل في الفيديو: «Danke, danke, mir geht's gut».",
-      "en": "In the video: “Danke, danke, mir geht's gut”."
+      "ar": "قيل في الفيديو: «Hmm. Nicht so gut».",
+      "en": "In the video: “Hmm. Nicht so gut”."
      }
     ],
     [
@@ -1291,8 +1291,8 @@
      "Hat Nico seinen Pass?",
      [
       "Nein, der Pass ist weg.",
-      "Ja, in der Tasche.",
-      "Ja, bei Lisa."
+      "Ja, in seiner Tasche.",
+      "Ja, Lisa hat den Pass."
      ],
      0,
      {
@@ -1632,8 +1632,8 @@
      "Was kann man mit dem Abitur machen?",
      [
       "an einer Universität studieren",
-      "ohne Studium sofort Lehrer werden",
-      "in die Grundschule gehen"
+      "ohne Studium Lehrer werden",
+      "zurück in die Grundschule gehen"
      ],
      0,
      {
@@ -1685,7 +1685,7 @@
      [
       "Johannes und David mit 23",
       "Nina und Pia mit 23",
-      "Beide Teams haben 22."
+      "keins, beide Teams haben 22"
      ],
      0,
      {
@@ -1742,11 +1742,11 @@
    },
    "at": [
     34,
-    47,
-    102,
+    50,
+    107,
     138,
     182,
-    227
+    234
    ],
    "q": [
     [
@@ -2011,7 +2011,7 @@
     14,
     56,
     112,
-    137,
+    146,
     202,
     296
    ],
@@ -2034,7 +2034,7 @@
      [
       "Die Mücke betäubt die Haut.",
       "Die Mücke ist zu klein.",
-      "Man schläft sehr tief."
+      "Man schläft in der Nacht sehr tief."
      ],
      0,
      {
@@ -2218,8 +2218,8 @@
      "Cross bleibt vor der Treppe stehen. Warum?",
      [
       "Er zeigt Herrn Schäfer ein Hindernis.",
-      "Er ist müde und will schnell nach Hause.",
-      "Er hat Hunger."
+      "Er ist müde und will nach Hause.",
+      "Er hat vor der langen Treppe große Angst."
      ],
      0,
      {
@@ -2274,7 +2274,7 @@
     "de": "Bereite deine Antwort vor: Was möchten Sie beruflich machen und warum? (3–4 Sätze)"
    },
    "at": [
-    27,
+    33,
     43,
     51,
     74,
@@ -2285,8 +2285,8 @@
      "Was braucht man für eine Ausbildung oder ein Studium?",
      [
       "gute bis sehr gute Deutschkenntnisse",
-      "mehrere Jahre Berufserfahrung in Deutschland",
-      "eine eigene Wohnung"
+      "mehrere Jahre Berufserfahrung",
+      "eine eigene Wohnung in der Nähe der Arbeit"
      ],
      0,
      {
@@ -2312,7 +2312,7 @@
      [
       "einen Nachweis über die Deutschkenntnisse",
       "eine Empfehlung von einem Freund",
-      "ein Zeugnis der Universität mit guten Noten"
+      "ein Zeugnis von einer deutschen Universität"
      ],
      0,
      {
@@ -2337,7 +2337,7 @@
      "Was kann Nico sehr gut?",
      [
       "Fahrräder und Mopeds reparieren",
-      "kochen, Pizza backen und Kuchen machen",
+      "kochen und Pizza backen",
       "Theater spielen"
      ],
      0,
@@ -2432,7 +2432,7 @@
      [
       "Ja, es zeigt, dass er verantwortungsbewusst ist.",
       "Nein, das zählt nicht als richtige Arbeit.",
-      "Nein, das ist zu lange her."
+      "Nein, das interessiert einen Arbeitgeber überhaupt nicht."
      ],
      0,
      {
@@ -2565,7 +2565,7 @@
      [
       "Man bereitet sich gut vor und ist pünktlich.",
       "Man fragt zuerst nach Gehalt und Urlaub.",
-      "Man redet möglichst viel."
+      "Man redet möglichst viel über das eigene Privatleben."
      ],
      0,
      {
@@ -2646,7 +2646,7 @@
      [
       "Sie tauscht ein Waschbecken aus.",
       "Sie streicht eine Wand.",
-      "Sie baut eine neue Küche für Danilo ein."
+      "Sie baut eine neue Küche für den Kunden ein."
      ],
      0,
      {
@@ -2681,7 +2681,7 @@
      }
     ],
     [
-     "Was macht Ajo gerade?",
+     "Was macht Ayo gerade?",
      [
       "eine Einweisung in die Hygiene",
       "eine Pause mit Kollegen",
@@ -2698,7 +2698,7 @@
      [
       "Sie oder er hilft bei Fragen in der Einarbeitung.",
       "Sie oder er schreibt die Verträge der Firma.",
-      "Sie oder er prüft das Zeugnis."
+      "Sie oder er entscheidet über das Gehalt der neuen Mitarbeiter."
      ],
      0,
      {
@@ -2778,8 +2778,8 @@
      "Was stimmt nicht an Sadis erstem Satz?",
      [
       "Er spricht nur vom schnellen Geldverdienen.",
-      "Er ist viel zu höflich und außerdem zu lang.",
-      "Er nennt seine Adresse."
+      "Er ist viel zu höflich und zu lang.",
+      "Er nennt den Namen der Ansprechperson nicht richtig."
      ],
      0,
      {
@@ -2805,7 +2805,7 @@
      [
       "auf die Punkte in der Stellenanzeige",
       "auf die Fehler anderer Bewerber",
-      "auf das Gehalt"
+      "auf das Gehalt und die Zahl der Urlaubstage"
      ],
      0,
      {
@@ -2874,7 +2874,7 @@
     "de": "Beginne einen Small Talk: ein Satz über das Wetter und zwei Fragen zur Freizeit."
    },
    "at": [
-    54,
+    56,
     105,
     116,
     138,
@@ -2899,7 +2899,7 @@
      [
       "etwas Warmes, zum Beispiel Suppe",
       "Brötchen mit Käse und Wurst",
-      "Müsli mit Milch"
+      "nur Obst, zum Beispiel Mango und Banane"
      ],
      0,
      {
@@ -2912,7 +2912,7 @@
      [
       "Freizeit, Urlaub und Sport",
       "Gehalt und Krankheiten",
-      "Streit im Team"
+      "Streit mit der Chefin oder dem Chef"
      ],
      0,
      {
@@ -3058,7 +3058,7 @@
      [
       "Man sieht von dort die Erde.",
       "Dort ist es am wärmsten.",
-      "Dort gibt es Essen."
+      "Dort kann man zusammen essen und Tee trinken."
      ],
      0,
      {
@@ -3127,11 +3127,11 @@
     "de": "Soll man bei Geld immer die Wahrheit sagen? Schreib 4 Sätze mit «weil» und «obwohl»."
    },
    "at": [
-    24,
+    29,
     50,
     60,
     78,
-    90
+    94
    ],
    "q": [
     [
@@ -3139,7 +3139,7 @@
      [
       "Er möchte jetzt doch ihre Website machen.",
       "Er möchte sie zum Essen einladen.",
-      "Er sucht seinen Bruder Nico und braucht Hilfe."
+      "Er sucht seinen Bruder Nico und braucht ihre Hilfe."
      ],
      0,
      {
@@ -3151,8 +3151,8 @@
      "Was vermutet Yara?",
      [
       "Sein Geschäft mit Max und Tarek ist geplatzt.",
-      "Er hat eine neue Firma gegründet und hat viel zu tun.",
-      "Er will nach Spanien zurück."
+      "Er hat eine neue Firma gegründet.",
+      "Er will mit seiner Familie für immer nach Spanien zurück."
      ],
      0,
      {
@@ -3178,7 +3178,7 @@
      [
       "Seine Eltern sollten stolz auf ihn sein.",
       "Er wollte Nico Geld leihen.",
-      "Yara hat es am Telefon von ihm verlangt."
+      "Max und Tarek haben es von ihm verlangt."
      ],
      0,
      {
@@ -3249,7 +3249,7 @@
     47,
     101,
     258,
-    450,
+    453,
     553,
     640
    ],
@@ -3258,7 +3258,7 @@
      "Seit wann geht die erste Frau gern arbeiten?",
      [
       "seit sie den Job gewechselt hat",
-      "seit dem Ende ihres Studiums in Berlin",
+      "seit dem Ende ihres Studiums",
       "schon immer"
      ],
      0,
@@ -3284,7 +3284,7 @@
      "Als was hat die Frau früher gearbeitet?",
      [
       "als Krankenschwester",
-      "als Architektin in Hamburg",
+      "als Architektin",
       "als Lehrerin"
      ],
      0,
@@ -3297,7 +3297,7 @@
      "Welche Rolle spielt der Job für die erste Person?",
      [
       "eine sehr große",
-      "eine eher kleine Rolle",
+      "eine kleine",
       "keine"
      ],
      0,
@@ -3310,7 +3310,7 @@
      "Was hat sich mit dem neuen Job geändert?",
      [
       "weniger Verantwortung und mehr Ruhe",
-      "mehr Geld, aber auch viel mehr Stress als früher",
+      "mehr Geld, aber auch mehr Stress",
       "längere Arbeitswege"
      ],
      0,
@@ -3323,7 +3323,7 @@
      "Was würde die Person mit viel Geld machen?",
      [
       "soziale Projekte leichter umsetzen",
-      "nur noch durch die Welt reisen und schreiben",
+      "nur noch lesen und durch die Welt reisen",
       "gar nicht mehr arbeiten"
      ],
      0,
@@ -3405,8 +3405,8 @@
      "Welche Sorge hat der Monteur Steffen Mende?",
      [
       "ob er die Arbeit in vier Tagen schafft",
-      "ob er am Ende des Monats weniger Geld bekommt",
-      "ob er seine Stelle verliert"
+      "ob er am Ende weniger Geld bekommt",
+      "ob er seine Stelle in der Firma ganz verliert"
      ],
      0,
      {
@@ -3538,8 +3538,8 @@
      "Was passiert nach einer Unterbrechung?",
      [
       "Man braucht bis zu 23 Minuten, um wieder ins Thema zu finden.",
-      "Man arbeitet danach ungefähr 23 Minuten lang sehr viel schneller.",
-      "Man vergisst die Aufgabe ganz."
+      "Man arbeitet danach etwa 23 Minuten lang viel schneller.",
+      "Man vergisst die Aufgabe ganz und beginnt meistens mit etwas Neuem."
      ],
      0,
      {
@@ -3758,7 +3758,7 @@
     53,
     87,
     106,
-    136,
+    140,
     162
    ],
    "q": [
@@ -3767,7 +3767,7 @@
      [
       "Sein französischer Abschluss wurde nicht anerkannt.",
       "Er sprach noch nicht gut genug Deutsch.",
-      "Er hatte nicht genug Geld für eine Bäckerei in der Stadt."
+      "Er hatte nicht genug Geld für eine Bäckerei."
      ],
      0,
      {
@@ -3806,7 +3806,7 @@
      [
       "Sie schützen die Qualität lokaler Produkte.",
       "Sie machen Brot für alle billiger.",
-      "Sie helfen Bäckern aus dem Ausland bei der Arbeit."
+      "Sie helfen Bäckern aus dem Ausland bei der Anerkennung."
      ],
      0,
      {
@@ -3899,8 +3899,8 @@
      "Wobei hilft die KI der Organisation?",
      [
       "den Müll zu orten und seine Bewegung vorherzusagen",
-      "Spenden zu sammeln und neue Helfer im Internet zu finden",
-      "neues Plastik herzustellen"
+      "Spenden zu sammeln und Helfer zu finden",
+      "aus dem gesammelten Müll neue Produkte herzustellen"
      ],
      0,
      {
@@ -3951,8 +3951,8 @@
      "Was ist das Ziel bis 2040?",
      [
       "90 Prozent weniger Plastik im Meer",
-      "1000 saubere Flüsse in ganz Europa",
-      "kein neues Plastik mehr"
+      "1000 saubere Flüsse in Europa",
+      "kein neues Plastik mehr in ganz Europa"
      ],
      0,
      {
@@ -4033,8 +4033,8 @@
      "Welche Bedeutung hat der Rhein für die Schifffahrt?",
      [
       "80 Prozent der Binnenschifffahrt laufen über ihn.",
-      "Er ist heute fast nur noch für Touristen und Fähren wichtig.",
-      "Er verbindet zwei Meere."
+      "Er ist heute nur noch für Touristen wichtig.",
+      "Er ist die einzige Verbindung zwischen zwei großen Meeren."
      ],
      0,
      {
@@ -4059,8 +4059,8 @@
      "Welche Tiere sterben zuerst?",
      [
       "Tiere, die sich nicht zurückziehen können",
-      "große Fische, die sehr weit schwimmen können",
-      "alle Vögel"
+      "große Fische, die weit schwimmen",
+      "Vögel, die im Winter in den Süden fliegen"
      ],
      0,
      {
@@ -4300,8 +4300,8 @@
      "Welche Folge hat die Auswahl?",
      [
       "Abweichende Meinungen bekommt man nicht zu sehen.",
-      "Alle Nutzer sehen am Ende genau dieselben Beiträge.",
-      "Die Beiträge werden kürzer."
+      "Alle Nutzer sehen genau dieselben Beiträge.",
+      "Die Beiträge werden immer kürzer und weniger persönlich."
      ],
      0,
      {
@@ -4313,8 +4313,8 @@
      "Was kann ein Algorithmus nach etwa 300 Likes?",
      [
       "auf Privates schließen, das nie geteilt wurde",
-      "die Identität fremder Personen im Netz übernehmen",
-      "Beiträge selbst schreiben"
+      "die Identität fremder Personen übernehmen",
+      "im Namen des Nutzers selbst Beiträge schreiben"
      ],
      0,
      {
@@ -4339,8 +4339,8 @@
      "Warum hilft die chronologische Anzeige nur kurz?",
      [
       "Beim nächsten Login wird sie zurückgesetzt.",
-      "Nach einigen Tagen kostet diese Einstellung Geld.",
-      "Sie zeigt nur Werbung."
+      "Nach einigen Tagen kostet sie Geld.",
+      "Sie zeigt nach kurzer Zeit nur noch bezahlte Werbung."
      ],
      0,
      {
@@ -4420,8 +4420,8 @@
      "Wer wählt die Inhalte passgenau aus?",
      [
       "die Algorithmen der Netzwerke und Suchmaschinen",
-      "die Redaktionen der großen Zeitungen und Sender",
-      "die Freunde der Nutzer"
+      "die Redaktionen der großen Zeitungen",
+      "die Freunde der Nutzer mit ihren eigenen Beiträgen"
      ],
      0,
      {
@@ -4433,7 +4433,7 @@
      "Welche Seiten schlagen Suchmaschinen bevorzugt vor?",
      [
       "die, die man schon kennt",
-      "die aus dem Ausland und die neuesten",
+      "die, die gerade neu im Netz sind",
       "die neuesten"
      ],
      0,
@@ -4460,7 +4460,7 @@
      [
       "um die Algorithmen zu täuschen und mehr zu erfahren",
       "um andere von der eigenen Meinung zu überzeugen",
-      "um mehr Likes zu bekommen"
+      "um mehr Likes für die eigenen Beiträge zu bekommen"
      ],
      0,
      {
@@ -4541,7 +4541,7 @@
      [
       "aus dem Surfverhalten der Nutzer",
       "aus Büchern und Bibliotheken",
-      "aus Umfragen auf der Straße"
+      "aus Umfragen unter Fachleuten und Forschern"
      ],
      0,
      {
@@ -4566,8 +4566,8 @@
      "Worum geht es dem Algorithmus der Videoplattform?",
      [
       "um Sehdauer und Werbeerlöse",
-      "um gut geprüfte Fakten und Quellen",
-      "um kurze Videos"
+      "um gut geprüfte Fakten",
+      "um kurze Videos für junge Zuschauer"
      ],
      0,
      {
@@ -4756,7 +4756,7 @@
     "de": "Kann eine virtuelle Reise das echte Reisen ersetzen? Wäge in 100 Wörtern ab."
    },
    "at": [
-    12,
+    14,
     55,
     62,
     95,
@@ -4767,7 +4767,7 @@
      "Wie erkundet man Helsinki hier?",
      [
       "mit einer VR-Brille, ohne zu reisen",
-      "mit einem Reisebus",
+      "mit einem Reisebus und einem Stadtplan",
       "mit einer Stadtführerin vor Ort"
      ],
      0,
@@ -4780,8 +4780,8 @@
      "Für wen ist das Angebot besonders gedacht?",
      [
       "für Menschen, die nicht anreisen können",
-      "für Architekten",
-      "für Schulklassen aus ganz Finnland und Schweden"
+      "für Architekten, die neue Häuser planen",
+      "für Schulklassen aus ganz Finnland"
      ],
      0,
      {
@@ -4806,8 +4806,8 @@
      "Was kann man mit der App machen?",
      [
       "jedes Verkehrsmittel suchen, buchen und bezahlen",
-      "Karten für Konzerte, Museen und Sportspiele verkaufen",
-      "ein Auto kaufen"
+      "Karten für Konzerte und Museen verkaufen",
+      "ein gebrauchtes Auto suchen, vergleichen und günstig kaufen"
      ],
      0,
      {
@@ -4888,8 +4888,8 @@
      "Warum arbeitet LiFi mit LEDs?",
      [
       "Andere Lichtquellen wären viel zu langsam.",
-      "LEDs brauchen dafür überhaupt keinen Strom mehr.",
-      "LEDs sind besonders warm."
+      "LEDs brauchen dafür gar keinen Strom.",
+      "LEDs sind viel heller als das Sonnenlicht draußen."
      ],
      0,
      {
@@ -4914,8 +4914,8 @@
      "Welche Voraussetzung braucht das optische WLAN?",
      [
       "direkten Sichtkontakt zwischen Sender und Empfänger",
-      "einen ganz dunklen Raum ohne Fenster und ohne Lampen",
-      "ein Kabel zum Gerät"
+      "einen dunklen Raum ohne Fenster und Lampen",
+      "ein besonders langes Kabel zwischen Lampe und Computer"
      ],
      0,
      {
@@ -4953,8 +4953,8 @@
      "Welches Problem ist noch zu lösen?",
      [
       "eine Verbindung ohne Unterbrechung, wenn man sich bewegt",
-      "die Farbe des Lichts, die viele Menschen bei der Arbeit stört",
-      "der Preis der Lampen"
+      "die Farbe des Lichts, die viele Menschen stört",
+      "der hohe Preis der Lampen, die man dafür zu Hause braucht"
      ],
      0,
      {
@@ -5035,8 +5035,8 @@
      "Was macht das Massensterben der Fische wahrscheinlicher?",
      [
       "wärmeres Wasser und giftige Algen",
-      "zu viele Haie und Boote an der Küste",
-      "zu wenig Regen"
+      "zu viele Haie an der Küste",
+      "zu wenig Regen in den Wintermonaten"
      ],
      0,
      {
@@ -5075,7 +5075,7 @@
      [
       "Nur Fische, die den Köder fressen, werden gefangen.",
       "Man fängt damit in kurzer Zeit viel mehr Fisch.",
-      "Sie sind billiger."
+      "Sie sind billiger und halten viel länger als jedes Netz."
      ],
      0,
      {
@@ -5195,8 +5195,8 @@
      "Wie viel Kohlenstoff steckt im Permafrost?",
      [
       "fast doppelt so viel wie in der Atmosphäre",
-      "etwa halb so viel wie in allen Meeren zusammen",
-      "kaum messbare Mengen"
+      "etwa halb so viel wie in den Meeren",
+      "nur ein Zehntel der Menge in der Atmosphäre"
      ],
      0,
      {
@@ -5208,8 +5208,8 @@
      "Was geschieht an der Küste im Norden Kanadas?",
      [
       "Jeden Sommer verschwinden bis zu 20 Meter Land.",
-      "Jeden Sommer entstehen dort neue Inseln aus Sand.",
-      "Das Wasser wird klarer."
+      "Jeden Sommer entstehen dort neue Inseln.",
+      "Jeden Sommer wird das Wasser dort klarer und kälter."
      ],
      0,
      {

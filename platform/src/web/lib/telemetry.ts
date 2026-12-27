@@ -1,5 +1,3 @@
-import { isCrawler } from "./language";
-
 const IGNORED =
   /ResizeObserver|^Script error|AbortError|turnstile|challenges\.cloudflare|googleusercontent|accounts\.google|extension:\/\/|Load failed|NetworkError|Failed to fetch/i;
 const MAX_REPORTS = 5;
@@ -16,22 +14,4 @@ export function reportError(error: unknown) {
     ua: navigator.userAgent.slice(0, 200),
   };
   navigator.sendBeacon("/api/client-error", new Blob([JSON.stringify(report)], { type: "application/json" }));
-}
-
-/** One anonymous visit per tab and UTC day. */
-export function countVisit() {
-  if (isCrawler) return;
-  try {
-    const day = new Date().toISOString().slice(0, 10);
-    if (sessionStorage.getItem("dd_visit_day") === day) return;
-    sessionStorage.setItem("dd_visit_day", day);
-  } catch {
-    return;
-  }
-  void fetch("/api/activity", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: '{"stage":"visit"}',
-    keepalive: true,
-  }).catch(() => undefined);
 }

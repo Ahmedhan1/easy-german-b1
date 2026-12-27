@@ -1,6 +1,7 @@
 import { Globe, Menu, UserCheck } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { LANGUAGES, localizedPath, useLanguage, useTexts } from "../lib/language";
+import { LANGUAGES } from "../lib/first-language";
+import { localizedPath, useLanguage, useTexts } from "../lib/language";
 import { buttonClass } from "./button";
 
 const NAMES = { ar: "العربية", en: "English", de: "Deutsch" };

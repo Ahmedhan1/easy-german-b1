@@ -65,7 +65,23 @@ SAVE_NEW = r"""const save = () => { S._t = Date.now(); if (window.__egView) retu
     if (location.protocol === "file:") return;
     const URL_ = "/api/progress?band=" + B.book.no, MAPS = ["ex", "cards", "notes", "opened", "cando", "done"];
     let timer = null, dirty = false, ready = false;
-    const merge = (older, newer) => { const o = Object.assign({}, older, newer); MAPS.forEach(k => { o[k] = Object.assign({}, older[k] || {}, newer[k] || {}); }); o._t = Math.max(older._t || 0, newer._t || 0); return o; };
+    // The same text written on two devices (audit R-14). writing on a page (":w", a list [x, y, text, time]): entry by entry, the newer one of each spot, an emptied
+    // entry stays as empty so that it is not brought back. Any other text: when 15 letters or more would be lost, the earlier version is kept in «old» and shown under the field.
+    function keepText(older, newer, old, at) {
+      var o = Object.assign({}, older, newer), z = Object.assign({}, old || {});
+      Object.keys(older || {}).forEach(function (k) {
+        var a = older[k], b = (newer || {})[k]; if (typeof a !== "string" || typeof b !== "string" || a === b) return;
+        if (/:w$/.test(k)) { try {
+          var M = {}, put = function (e) { var p = e[0] + "/" + e[1]; if (!M[p] || (+e[3] || 0) >= (+M[p][3] || 0)) M[p] = e; }; JSON.parse(a || "[]").forEach(put); JSON.parse(b || "[]").forEach(put);
+          var L = Object.keys(M).map(function (p) { return M[p]; }); o[k] = L.length ? JSON.stringify(L) : ""; } catch (e) {} return; }
+        var x = a.trim(), y = b.trim(), i = 0, j = 0, n = Math.min(x.length, y.length); while (i < n && x[i] === y[i]) i++; while (j < n - i && x[x.length - 1 - j] === y[y.length - 1 - j]) j++;
+        if (x.length - i - j < 15 || (z[k] && String(z[k][0]).indexOf(x) >= 0)) return; z[k] = [x.slice(0, 3000), at || Date.now()];
+      });
+      Object.keys(z).sort(function (p, q) { return z[q][1] - z[p][1]; }).slice(40).forEach(function (k) { delete z[k]; });
+      return { o: o, old: z };
+    }
+    const merge = (older, newer) => { const o = Object.assign({}, older, newer); MAPS.forEach(k => { o[k] = Object.assign({}, older[k] || {}, newer[k] || {}); });
+      const T = keepText(older.notes || {}, newer.notes || {}, Object.assign({}, older.old, newer.old), older._t); o.notes = T.o; if (Object.keys(T.old).length) o.old = T.old; o._t = Math.max(older._t || 0, newer._t || 0); return o; };
     const push = (beacon) => {
       if (!dirty || !ready) return; dirty = false;
       const body = JSON.stringify({ data: S, updated: S._t || Date.now() });
@@ -77,6 +93,13 @@ SAVE_NEW = r"""const save = () => { S._t = Date.now(); if (window.__egView) retu
     addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") push(true); });
     addEventListener("pagehide", () => push(true));
     addEventListener("online", () => { if (dirty) push(false); });
+    // an earlier version of a text (written on another device, or taken out here): shown under its field, put back with one tap
+    const OT = { ar: ["نسخة سابقة من هذا النص", "استخدم هذه النسخة"], en: ["An earlier version of this text", "Use this version"], de: ["Eine frühere Fassung dieses Textes", "Diese Fassung nehmen"] };
+    const oldText = () => { if (window.__egView || !S.old) return; const m = location.hash.match(/^#k(\d+)/); let lg = "ar"; try { lg = localStorage.getItem("dabei-explain") || document.documentElement.lang || "ar"; } catch (e) {} const X = OT[lg] || OT.ar;
+      document.querySelectorAll("textarea[data-note],#pred,#notes").forEach(ta => { const k = ta.dataset.note || (m && m[1] + (ta.id === "pred" ? ":pred" : "")), z = k && S.old[k]; if (!z || ta.dataset.old || ta.value.includes(z[0])) return; ta.dataset.old = 1;
+        const d = document.createElement("details"), s = document.createElement("summary"), p = document.createElement("p"), b = document.createElement("button"); d.className = "egOld"; s.textContent = "🕘 " + X[0]; p.textContent = z[0]; p.dir = "auto"; p.style.whiteSpace = "pre-wrap"; b.type = "button"; b.className = "btn"; b.textContent = X[1]; d.append(s, p, b); ta.after(d);
+        b.onclick = () => { const cur = ta.value.trim(); if (cur) S.old[k] = [cur, Date.now()]; else delete S.old[k]; ta.value = z[0]; ta.dispatchEvent(new Event("input", { bubbles: true })); d.remove(); delete ta.dataset.old; oldText(); }; }); };
+    ["hashchange", "click", "focusin"].forEach(e => addEventListener(e, () => setTimeout(oldText, 60))); setTimeout(oldText, 1500);
     fetch(URL_, { cache: "no-store" }).then(r => r.ok ? r.json() : null).then(j => {
       if (j && j.ok && j.view) {   // the trainer looks at the student's book: exactly the student's copy, nothing of this browser, nothing saved
         window.__egView = 1; Object.keys(S).forEach(k => delete S[k]); Object.assign(S, j.data || {}); MAPS.forEach(k => { S[k] = S[k] || {}; }); if (typeof route === "function") route(); return; }

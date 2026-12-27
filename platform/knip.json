@@ -1,5 +1,5 @@
 {
   "$schema": "./node_modules/knip/schema.json",
-  "entry": ["src/web/main.tsx!", "scripts/*.ts"],
+  "entry": ["src/web/main.tsx!", "src/web/inline.ts!", "scripts/*.ts"],
   "ignore": ["src/web/routeTree.gen.ts"]
 }

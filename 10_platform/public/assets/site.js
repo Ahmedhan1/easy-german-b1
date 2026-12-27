@@ -37,11 +37,15 @@ window.DD = (() => {
   };
   const icon = (n, cls = "ic") => `<svg class="${cls}" aria-hidden="true"><use href="/assets/icons.svg#i-${n}"/></svg>`;
   // One aggregate visit per tab and UTC day. No persistent visitor ID. Search engines are not visitors (and cost no request).
+  let visitT = 0;
   if (!I18N.crawler) try {
     const day = new Date().toISOString().slice(0,10);
     if (!location.pathname.startsWith("/admin/") && sessionStorage.getItem("dd_visit_day") !== day) {
       sessionStorage.setItem("dd_visit_day",day);
-      fetch("/api/activity",{method:"POST",headers:{"Content-Type":"application/json"},body:'{"stage":"visit"}',keepalive:true}).catch(()=>{});
+      // counted together with the settings of the page where they are asked for anyway; alone only when nothing else is asked within 5 s
+      const post = () => { if (visitT) { clearTimeout(visitT); visitT = 0; fetch("/api/activity",{method:"POST",headers:{"Content-Type":"application/json"},body:'{"stage":"visit"}',keepalive:true}).catch(()=>{}); } };
+      visitT = setTimeout(post, 5000); addEventListener("pagehide", post);
+      if (window.__cfg) window.__cfg.then((x) => { if (x && x.v) { clearTimeout(visitT); visitT = 0; } });
     }
   } catch {}
   let CFG = null;
@@ -55,7 +59,9 @@ window.DD = (() => {
     const still = I18N.forced && !document.querySelector("[data-live-config]");
     if (still && I18N.crawler) return (CFG = { phones: { sales: [{ number: "01011876425", whatsapp: true }], support: [{ number: "01228275295", whatsapp: true }] } });
     if (still) try { const s = JSON.parse(localStorage.getItem("dd_cfg_l") || "null"); if (s && Date.now() - s.at < 216e5 && s.cfg && s.cfg.phones) return (CFG = s.cfg); } catch {}
-    try { CFG = await fetch("/api/config").then((r) => r.json()); try { sessionStorage.setItem("dd_cfg_s", JSON.stringify({ at: Date.now(), cfg: CFG })); } catch {} } catch { CFG = cached() || {}; }
+    const seen = visitT && !window.__cfg; if (seen) { clearTimeout(visitT); visitT = 0; }
+    const came = window.__cfg ? await window.__cfg : null; if (CFG) return CFG;   // on the student's page the settings come along with the account
+    try { CFG = came && came.c ? came.c : await fetch("/api/config" + (seen ? "?visit=1" : "")).then((r) => r.json()); try { sessionStorage.setItem("dd_cfg_s", JSON.stringify({ at: Date.now(), cfg: CFG })); } catch {} } catch { CFG = cached() || {}; }
     try { localStorage.setItem("dd_cfg", JSON.stringify({ flash: CFG.flash || null })); if (CFG.phones) localStorage.setItem("dd_cfg_l", JSON.stringify({ at: Date.now(), cfg: { phones: CFG.phones, wa_ask: CFG.wa_ask, flash: CFG.flash, links: CFG.links } })); } catch {}
     return CFG;
   }
@@ -82,7 +88,7 @@ window.DD = (() => {
   function footer(c) {
     const ph = (list) => (list || []).map((p) => `<a class="de" href="${p.whatsapp ? wa(p.number, askText(c)) : "tel:" + esc(p.number)}" target="_blank" rel="noopener">${esc(p.number)}</a>`).join("");
     return `<footer><div class="wrap"><div class="cols"><div><img src="/assets/logo-dark.svg" alt="dabei Deutsch"><p>${t("footer_tag")}</p></div>
-      <div><p class="fh">${t("f_platform")}</p><a href="/#features">${t("nav_features")}</a><a href="/#packages">${t("nav_packages")}</a><a href="/test/">${t("nav_test")}</a><a href="/aussprache/">${t("nav_phon")}</a><a href="/shop/">${t("nav_shop")}</a><a href="/#levels">${t("nav_levels")}</a><a href="/courses/a1/">Deutsch A1</a><a href="/courses/a2/">Deutsch A2</a><a href="/courses/b1/">Deutsch B1</a><a href="/courses/b2/">Deutsch B2</a><a href="/courses/c1/">Deutsch C1</a><a href="/german-for-kids/">Deutsch für Kinder</a><a href="/goethe-telc/">Goethe · telc · ÖSD</a><a href="/german-for-work/">Ziel Deutschland</a><a href="/train-to-hire/">Train to Hire · Call Center</a></div>
+      <div><p class="fh">${t("f_platform")}</p><a href="/#features">${t("nav_features")}</a><a href="/#packages">${t("nav_packages")}</a><a href="/test/">${t("nav_test")}</a><a href="/aussprache/">${t("nav_phon")}</a><a href="/shop/">${t("nav_shop")}</a><a href="/#levels">${t("nav_levels")}</a><a href="/courses/a1/">Deutsch A1</a><a href="/courses/a2/">Deutsch A2</a><a href="/courses/b1/">Deutsch B1</a><a href="/courses/b2/">Deutsch B2</a><a href="/courses/c1/">Deutsch C1</a><a href="/german-for-kids/" lang="de">Deutsch für Kinder</a><a href="/goethe-telc/">Goethe · telc · ÖSD</a><a href="/german-for-work/">Ziel Deutschland</a><a href="/train-to-hire/">Train to Hire · Call Center</a></div>
       <div><p class="fh">${t("f_learn")}</p><a href="/grammar/">${t("f_gram")}</a><a href="/exam/">${t("f_exam")}</a><a href="/magazin/">${t("f_mag")}</a><a href="/guide/german-questions/">${t("f_qa")}</a><a href="/guide/german-courses-for-arabic-speakers/">${t("f_cmp")}</a><a href="/german-online-egypt/">${lang === "ar" ? "ألماني أونلاين في مصر" : lang === "de" ? "Online in Ägypten" : "Online in Egypt"}</a><a href="/german-online-gulf/">${t("f_gulf")}</a><a href="/about/">${t("f_about")}</a></div>
       <div><p class="fh">${t("g_sales")}</p>${ph(c.phones?.sales)}<p class="fh" style="margin-top:14px">${t("g_trainer")}</p>${ph(c.phones?.trainer)}</div>
       <div><p class="fh">${t("g_support")}</p>${ph(c.phones?.support)}<p class="fh" style="margin-top:14px">${t("f_help")}</p><a href="/contact">${t("nav_contact")}</a><a href="/privacy">${({ ar: "الخصوصية", en: "Privacy", de: "Datenschutz" })[(document.documentElement.lang || "ar").slice(0, 2)] || "Privacy"}</a>${soc(c)}</div></div>
@@ -337,4 +343,12 @@ window.arN = function (n, one, two, few, many) { n = +n || 0; var r = n % 100; r
   var T = {}; [["كلمة واحدة", "كلمتان", "كلمات", "كلمة"], ["صفحة واحدة", "صفحتان", "صفحات", "صفحة"], ["سؤال واحد", "سؤالان", "أسئلة", "سؤالًا"], ["تمرين واحد", "تمرينان", "تمارين", "تمرينًا"], ["دقيقة واحدة", "دقيقتان", "دقائق", "دقيقة"], ["ساعة واحدة", "ساعتان", "ساعات", "ساعة"], ["جملة واحدة", "جملتان", "جمل", "جملة"], ["يوم واحد", "يومان", "أيام", "يومًا"], ["درس واحد", "درسان", "دروس", "درسًا"], ["خطوة واحدة", "خطوتان", "خطوات", "خطوة"], ["كتاب واحد", "كتابان", "كتب", "كتابًا"], ["واجب واحد", "واجبان", "واجبات", "واجبًا"], ["رسالة واحدة", "رسالتان", "رسائل", "رسالة"], ["مرة واحدة", "مرتان", "مرات", "مرة"]].forEach(function (f) { T[f[0].split(" ")[0]] = T[f[2]] = T[f[3]] = f; });
   window.cntW = function (n, w) { var f = T[w]; if (f && /^\/admin/.test(location.pathname)) f = [f[0], f[1].replace(/ان$/, "ين"), f[2], f[3].replace(/ًا$/, "")];   /* the team pages are in Egyptian */
     return f && /^\d+$/.test(String(n)) ? window.arN(n, f[0], f[1], f[2], f[3]) : n + " " + w; };
+})();
+/* German text says that it is German (a screen reader changes its voice), and a page drawn by script keeps one main heading. The app does the same for its lessons (app.js). */
+(function () {
+  if (document.getElementById("view") || /^\/admin/.test(location.pathname)) return; var due = 0;
+  var mark = function () { due = 0; if (document.documentElement.lang !== "de") document.querySelectorAll(".de:not([lang])").forEach(function (e) { if (!/[\u0600-\u06FF]/.test(e.textContent)) e.lang = "de"; });
+    if (!document.querySelector("h1")) { var h = document.querySelector("main h2"); if (h) h.setAttribute("aria-level", "1"); } };
+  var on = function () { mark(); new MutationObserver(function () { if (!due) due = setTimeout(mark, 150); }).observe(document.body, { childList: true, subtree: true }); };
+  if (document.readyState === "loading") addEventListener("DOMContentLoaded", on); else on();
 })();

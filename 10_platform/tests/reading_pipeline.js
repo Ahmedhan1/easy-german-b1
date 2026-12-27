@@ -29,7 +29,7 @@ const FACTS = (w) => [`In ${w} gibt es seit Montag neue Fahrräder.`, 'Die Stadt
   const t1 = String(Date.now()).slice(-7).replace(/\d/g, (d) => 'abcdefghij'[d]), tag = t1 + ' ' + [...t1].reverse().join('') + 'x';
   const A = cookieOf((await call('/api/admin/login', { password: ADMIN_PW })).r); ok('admin logs in', !!A);
   const before = ((await call('/api/admin/settings', null, A)).j || {}).reading;
-  const put = (o) => call('/api/admin/settings', { reading: { enabled: true, who: 'enrolled', days: 7, pass: 60, xp: { read: 15, quiz: 20, perfect: 10, day: 10 }, ...o } }, A, 'PUT');
+  const put = (o) => call('/api/admin/settings', { reading: { enabled: true, who: 'enrolled', days: 7, pass: 60, xp: { read: 15, quiz: 20, perfect: 10, day: 10 }, collect: false, ...o } }, A, 'PUT');
   await put({ auto: false, daily: false, target: 3 });
   const day = new Date().toISOString().slice(0, 10);
   try {

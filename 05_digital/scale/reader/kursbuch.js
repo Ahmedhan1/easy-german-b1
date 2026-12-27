@@ -9,9 +9,9 @@
     try { if (L.indexOf(q) >= 0) localStorage.setItem("dabei-explain", q); s = localStorage.getItem("dabei-explain"); } catch (e) {}
     return [q, s, c, "en"].filter(function (l) { return L.indexOf(l) >= 0; })[0]; })();
   var T = {
-    en: { lib: "Back to the library", book: "Back to the book", unit: "Unit", page: "Page", orig: "Original page", hide: "Hide original", ex: "Exercise", listen: "Listen", answers: "My answers", done: "Done", prev: "Previous", next: "Next", cd: "Audio", nocd: "audio coming soon", kap: "Chapter", teil: "Part", front: "Extras", save: "Save to My words", saved: "Saved", look: "Dictionary", of: "of", empty: "No course book pages for this band yet.", sync: "Your answers are saved and synced to your licence.", lang: "Language", more: "More listening for this unit", trk: "Track", key: "Solution", keyhint: "Try it yourself first, then compare.", web: "Extra practice online for Chapter", ws: "worksheet (PDF)", progress: "done" },
-    ar: { lib: "العودة إلى المكتبة", book: "العودة إلى الكتاب", unit: "الوحدة", page: "صفحة", orig: "الصفحة الأصلية", hide: "إخفاء الأصل", ex: "تمرين", listen: "اسمع", answers: "إجاباتي", done: "أنهيته", prev: "السابق", next: "التالي", cd: "الصوت", nocd: "الصوت قريبًا", kap: "الفصل", teil: "الجزء", front: "إضافات", save: "احفظ في كلماتي", saved: "تم الحفظ", look: "القاموس", of: "من", empty: "لا توجد صفحات كتاب لهذا المستوى بعد.", sync: "إجاباتك تُحفظ وتتزامن مع حسابك.", lang: "اللغة", more: "صوتيات أخرى لهذه الوحدة", trk: "تسجيل", key: "الحل", keyhint: "حلّ بنفسك أولًا، ثم قارن.", web: "تمارين إضافية أونلاين للفصل", ws: "ورقة عمل (PDF)", progress: "انتهيت" },
-    de: { lib: "Zurück zur Bibliothek", book: "Zurück zum Buch", unit: "Einheit", page: "Seite", orig: "Originalseite", hide: "Original ausblenden", ex: "Übung", listen: "Anhören", answers: "Meine Antworten", done: "Erledigt", prev: "Zurück", next: "Weiter", cd: "Audio", nocd: "Audio folgt", kap: "Kapitel", teil: "Teil", front: "Extras", save: "In Meine Wörter", saved: "Gespeichert", look: "Wörterbuch", of: "von", empty: "Für diesen Band gibt es noch keine Kursbuchseiten.", sync: "Deine Antworten werden gespeichert und mit deiner Lizenz synchronisiert.", lang: "Sprache", more: "Weitere Hörtexte dieser Einheit", trk: "Track", key: "Lösung", keyhint: "Erst selbst lösen, dann vergleichen.", web: "Online-Übungen zu Kapitel", ws: "Arbeitsblatt (PDF)", progress: "erledigt" }
+    en: { old: "An earlier version of this text", oldUse: "Use this version", lib: "Back to the library", book: "Back to the book", unit: "Unit", page: "Page", orig: "Original page", hide: "Hide original", ex: "Exercise", listen: "Listen", answers: "My answers", done: "Done", prev: "Previous", next: "Next", cd: "Audio", nocd: "audio coming soon", kap: "Chapter", teil: "Part", front: "Extras", save: "Save to My words", saved: "Saved", look: "Dictionary", of: "of", empty: "No course book pages for this band yet.", sync: "Your answers are saved and synced to your licence.", lang: "Language", more: "More listening for this unit", trk: "Track", key: "Solution", keyhint: "Try it yourself first, then compare.", web: "Extra practice online for Chapter", ws: "worksheet (PDF)", progress: "done" },
+    ar: { old: "نسخة سابقة من هذا النص", oldUse: "استخدم هذه النسخة", lib: "العودة إلى المكتبة", book: "العودة إلى الكتاب", unit: "الوحدة", page: "صفحة", orig: "الصفحة الأصلية", hide: "إخفاء الأصل", ex: "تمرين", listen: "اسمع", answers: "إجاباتي", done: "أنهيته", prev: "السابق", next: "التالي", cd: "الصوت", nocd: "الصوت قريبًا", kap: "الفصل", teil: "الجزء", front: "إضافات", save: "احفظ في كلماتي", saved: "تم الحفظ", look: "القاموس", of: "من", empty: "لا توجد صفحات كتاب لهذا المستوى بعد.", sync: "إجاباتك تُحفظ وتتزامن مع حسابك.", lang: "اللغة", more: "صوتيات أخرى لهذه الوحدة", trk: "تسجيل", key: "الحل", keyhint: "حلّ بنفسك أولًا، ثم قارن.", web: "تمارين إضافية أونلاين للفصل", ws: "ورقة عمل (PDF)", progress: "انتهيت" },
+    de: { old: "Eine frühere Fassung dieses Textes", oldUse: "Diese Fassung nehmen", lib: "Zurück zur Bibliothek", book: "Zurück zum Buch", unit: "Einheit", page: "Seite", orig: "Originalseite", hide: "Original ausblenden", ex: "Übung", listen: "Anhören", answers: "Meine Antworten", done: "Erledigt", prev: "Zurück", next: "Weiter", cd: "Audio", nocd: "Audio folgt", kap: "Kapitel", teil: "Teil", front: "Extras", save: "In Meine Wörter", saved: "Gespeichert", look: "Wörterbuch", of: "von", empty: "Für diesen Band gibt es noch keine Kursbuchseiten.", sync: "Deine Antworten werden gespeichert und mit deiner Lizenz synchronisiert.", lang: "Sprache", more: "Weitere Hörtexte dieser Einheit", trk: "Track", key: "Lösung", keyhint: "Erst selbst lösen, dann vergleichen.", web: "Online-Übungen zu Kapitel", ws: "Arbeitsblatt (PDF)", progress: "erledigt" }
   };
   // companion material of library books (word list, Redemittel, transcripts, solutions)
   [["en", { voc: "Word list", art: "Article trainer", red: "Useful phrases", sol: "Solutions", tx: "Transcript", score: "Best", again: "Again", mean: "my meaning", artq: "der, die or das?", fin: "Finished", wr: "Write on the page", wrOn: "Tap any spot on the page and write your answer. It is saved by itself.", zin: "Enlarge the page", zout: "Close", wrN: "answers on this page" }],
@@ -44,9 +44,25 @@
     S.t = Date.now(); if (VIEW) return stats(); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
     clearTimeout(timer); timer = setTimeout(push, 2500); stats();
   }
+  // The same text written on two devices (audit R-14). writing on a page (":w", a list [x, y, text, time]): entry by entry, the newer one of each spot, an emptied
+  // entry stays as empty so that it is not brought back. Any other text: when 15 letters or more would be lost, the earlier version is kept in «old» and shown under the field.
+  function keepText(older, newer, old, at) {
+    var o = Object.assign({}, older, newer), z = Object.assign({}, old || {});
+    Object.keys(older || {}).forEach(function (k) {
+      var a = older[k], b = (newer || {})[k]; if (typeof a !== "string" || typeof b !== "string" || a === b) return;
+      if (/:w$/.test(k)) { try {
+        var M = {}, put = function (e) { var p = e[0] + "/" + e[1]; if (!M[p] || (+e[3] || 0) >= (+M[p][3] || 0)) M[p] = e; }; JSON.parse(a || "[]").forEach(put); JSON.parse(b || "[]").forEach(put);
+        var L = Object.keys(M).map(function (p) { return M[p]; }); o[k] = L.length ? JSON.stringify(L) : ""; } catch (e) {} return; }
+      var x = a.trim(), y = b.trim(), i = 0, j = 0, n = Math.min(x.length, y.length); while (i < n && x[i] === y[i]) i++; while (j < n - i && x[x.length - 1 - j] === y[y.length - 1 - j]) j++;
+      if (x.length - i - j < 15 || (z[k] && String(z[k][0]).indexOf(x) >= 0)) return; z[k] = [x.slice(0, 3000), at || Date.now()];
+    });
+    Object.keys(z).sort(function (p, q) { return z[q][1] - z[p][1]; }).slice(40).forEach(function (k) { delete z[k]; });
+    return { o: o, old: z };
+  }
   function mergeKb(a, b) {
     var o = { a: {}, d: {}, t: Math.max(a.t || 0, b.t || 0) }, at = !a.at ? b.at : !b.at ? a.at : (a.at.ts || 0) > (b.at.ts || 0) ? a.at : b.at, newer = (b.t || 0) >= (a.t || 0) ? b : a, older = newer === a ? b : a;
     ["a", "d"].forEach(function (k) { Object.assign(o[k], older[k] || {}, newer[k] || {}); });
+    var T = keepText(older.a || {}, newer.a || {}, Object.assign({}, older.old, newer.old), older.t); o.a = T.o; if (Object.keys(T.old).length) o.old = T.old;
     if (at) o.at = at;   // where the student stopped (day.js)
     o.q = {}; [a.q, b.q].forEach(function (q) { Object.keys(q || {}).forEach(function (k) { o.q[k] = Math.max(+o.q[k] || 0, +q[k] || 0); }); });   // questions on the pages: the best result counts, whatever the device
     var qa = Object.assign({}, older.qa || {}, newer.qa || {}); if (Object.keys(qa).length) o.qa = qa;
@@ -253,24 +269,31 @@
     ta.value = S.a[id + ":n"] || ""; ta.rows = 3; ta.setAttribute("lang", "de"); ta.spellcheck = true;
     ta.oninput = function () { S.a[id + ":n"] = ta.value; save(); };
     if (ta.value) d.open = true;
-    d.appendChild(s); d.appendChild(ta); return d;
+    d.appendChild(s); d.appendChild(ta); oldText(d, id + ":n", function (x) { ta.value = x; ta.oninput(); d.open = true; }); return d;
+  }
+  // an earlier version of this text (written on another device, or taken out here): shown, and put back with one tap
+  function oldText(box, k, use) {
+    var z = S.old && S.old[k]; if (!z || VIEW || String(S.a[k] || "").indexOf(z[0]) >= 0) return;
+    var d = el("details", "kb-old"), b = el("button", "", t("oldUse")), x = el("p", "", z[0]); x.dir = "auto"; b.type = "button"; d.appendChild(el("summary", "", "🕘 " + t("old"))); d.appendChild(x); d.appendChild(b);
+    b.onclick = function () { var cur = String(S.a[k] || "").trim(); if (cur) S.old[k] = [cur, Date.now()]; else delete S.old[k]; use(z[0]); d.remove(); oldText(box, k, use); }; box.appendChild(d);
   }
   function writeLayer(pw, fig, id, wb, wn) {
     // the learner writes straight onto the original page: tap a spot, a field opens there; kept per page and synced.
     // Positions are in % of the page, so they stay in place on every screen size and in the enlarged view.
     var key = id + ":w", list = [];
     try { list = JSON.parse(S.a[key] || "[]"); } catch (e) { list = []; }
-    function store() {
-      list = list.filter(function (n) { return n[2] && n[2].trim(); });
-      if (list.length) S.a[key] = JSON.stringify(list); else S.a[key] = "";
-      wn.textContent = list.length ? list.length + " " + t("wrN") : ""; save();
+    var full = function (n) { return n[2] && n[2].trim(); };
+    function store() {   // an emptied entry that was saved before stays as empty (n[3]): the other device takes it out too
+      list = list.filter(function (n) { return full(n) || n[4]; }); keep(); store0(); save();
     }
-    function store0() { wn.textContent = list.length ? list.length + " " + t("wrN") : ""; }
+    function keep() { var L = list.filter(function (n) { return full(n) || n[4]; }).slice(-300).map(function (n) { return [n[0], n[1], full(n) ? n[2] : "", n[3] || 0]; }); S.a[key] = L.length ? JSON.stringify(L) : ""; }
+    function store0() { var c = list.filter(full).length; wn.textContent = c ? c + " " + t("wrN") : ""; }
+    list.forEach(function (n) { n[4] = 1; });
     function field(n) {
       var f = el("input", "kb-wf"); f.type = "text"; f.value = n[2] || ""; f.setAttribute("lang", "de"); f.spellcheck = false; f.autocomplete = "off";
       f.style.left = n[0] + "%"; f.style.top = n[1] + "%"; f.setAttribute("aria-label", t("wr"));
       var fit = function () { f.style.width = Math.max(3, f.value.length + 1.5) + "ch"; }; fit();
-      f.oninput = function () { n[2] = f.value; fit(); S.a[key] = JSON.stringify(list.filter(function (x) { return x[2]; })); save(); };
+      f.oninput = function () { n[2] = f.value; n[3] = Date.now(); if (full(n)) n[4] = 1; fit(); keep(); save(); };
       f.onblur = function () { if (!f.value.trim()) { f.remove(); } store(); };
       f.onclick = function (e) { e.stopPropagation(); };
       f.onpointerdown = function () { f.classList.add("ed"); };   // 16 px before the focus: phones do not jump into a zoom of their own
@@ -278,7 +301,7 @@
       f.onkeydown = function (e) { if (e.key === "Enter") f.blur(); };
       pw.appendChild(f); return f;
     }
-    list.forEach(field);
+    list.filter(full).forEach(field);
     // writing is always on (a student took the first tap for «write», and it only enlarged the page); enlarging has a button of its own
     var hint = el("span", "kb-wh", "\u270E " + t("wrOn")), zx = el("button", "kb-zx", "\u2715 " + t("zout")); zx.type = "button"; hint.dir = LG === "ar" ? "rtl" : "ltr"; fig.classList.add("kb-writing"); fig.appendChild(zx);
     wb.parentNode.insertBefore(hint, wb); wb.textContent = "\uD83D\uDD0D " + t("zin");

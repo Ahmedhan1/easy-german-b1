@@ -32,7 +32,7 @@ let pass = 0, fail = 0; const ok = (n, c, x = '') => { c ? pass++ : fail++; cons
       const t = await p.textContent('#planC');
       ok('B1: package name and level', /Your plan: .*B1/i.test(t) && /Levels:\s*B1\b/.test(t), t.slice(0, 160));
       ok('B1: access end date from the enrollment', /Access until (\d{1,2} \w+|\w+ \d{1,2},) 20\d\d/.test(t), t.slice(0, 200));
-      ok('B1: lessons, mock exams, level exam, homework, instant feedback', ['All lessons', '4 full timed mock exams', 'level exam', 'homework', 'Instant automatic feedback'].every((w) => t.includes(w)));
+      ok('B1: lessons, mock exams, level exam, homework, instant feedback', ['All lessons', '4 timed mock exams with all four parts', 'level exam', 'homework', 'Instant automatic feedback'].every((w) => t.includes(w)));
       ok('B1: no speaking sessions line (the package has none)', !/Speaking sessions/.test(t));
       ok('B1: no trainer line (no personal trainer in this package)', !/trainer:|assign your personal trainer/.test(t));
       ok('B1: no horizontal overflow on a phone', await p.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1));

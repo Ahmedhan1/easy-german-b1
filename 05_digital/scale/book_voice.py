@@ -61,6 +61,7 @@ def main():
     ap.add_argument("--books", required=True); ap.add_argument("--cache", required=True); ap.add_argument("--out", required=True)
     ap.add_argument("--voices", default=os.environ.get("VOICES", "/opt/voices")); ap.add_argument("--minutes", type=float, default=150)
     ap.add_argument("--bands", nargs="*", type=int)
+    ap.add_argument("--patch", action="store_true", help="keep the recordings that --out has, record only the sentences without one, into one more file per band")
     a = ap.parse_args(); t0 = time.time(); M = {}
     os.makedirs(a.out, exist_ok=True); stats = []
     files = sorted((f for f in os.listdir(a.books) if re.fullmatch(r"band\d+\.js", f)), key=lambda f: int(f[4:-3]))
@@ -71,6 +72,19 @@ def main():
         except Exception as e: print("band", n, "unreadable", e); continue
         chs = B.get("chapters") or []
         if not chs or not any(chapter_items(c) for c in chs): continue          # Kursbuch bands have the publisher's audio
+        if a.patch:
+            mp = os.path.join(a.out, f"band{n}.json"); J = json.load(open(mp)) if os.path.exists(mp) else {"v": 1, "f": [], "k": {}}; new = 0
+            for ci, ch in enumerate(chs):
+                it = {}
+                for vo, t in chapter_items(ch):
+                    if key(t) not in J["k"]: it.setdefault(key(t), (vo, t, key(t)))
+                if not it: continue
+                items = list(it.values()); h = hashlib.sha1(json.dumps([VERSION, MODEL, items], ensure_ascii=False).encode()).hexdigest()
+                pub = f"c{ci + 1}-{h[:10]}.mp3"; os.makedirs(os.path.join(a.out, f"band{n}"), exist_ok=True)
+                m = record(items, a.voices, M, os.path.join(a.out, f"band{n}", pub)); J["f"].append(pub)
+                for k, (s, d) in m["k"].items(): J["k"][k] = [len(J["f"]) - 1, s, d]; new += 1
+                json.dump(J, open(mp, "w"), separators=(",", ":"))   # after every chapter: a stopped run goes on where it was
+            print(f"band {n}: {new} sentences recorded", flush=True); continue
         seen, fl, km, made, reused, skipped = set(), [], {}, 0, 0, 0
         cdir = os.path.join(a.cache, f"band{n}"); os.makedirs(cdir, exist_ok=True)
         odir = os.path.join(a.out, f"band{n}"); os.makedirs(odir, exist_ok=True)

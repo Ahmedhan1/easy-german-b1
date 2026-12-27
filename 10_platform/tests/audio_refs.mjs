@@ -45,11 +45,11 @@ for (const lv of ['A1', 'A2', 'B1', 'B2', 'trial']) {
 }
 
 // 2. level exams (/api/me/exam, data in _worker.js: EXAM[level].h = [{ lines, items: [[q, options, answer]] }])
-const W = fs.readFileSync(path.join(PUB, '_worker.js'), 'utf8'), m = W.match(/\nconst EXAM = (\{[\s\S]*?\n\});\n/), m2 = W.match(/\nconst EXAM2 = (\{[\s\S]*?\n\});\n/);
-ok('level exams: both forms found in _worker.js', !!m && !!m2);
-if (m && m2) {
-  const F1 = vm.runInNewContext('(' + m[1] + ')'), F2 = vm.runInNewContext('(' + m2[1] + ')');
-  for (const [lv, E] of [...Object.entries(F1), ...Object.entries(F2).map(([k, v]) => [k + ' form 2', v])]) {
+const W = fs.readFileSync(path.join(PUB, '_worker.js'), 'utf8'), m = W.match(/\nconst EXAM = (\{[\s\S]*?\n\});\n/), m2 = W.match(/\nconst EXAM2 = (\{[\s\S]*?\n\});\n/), m3 = W.match(/\nconst EXAM3 = (\{[\s\S]*?\n\});\n/);
+ok('level exams: all three forms found in _worker.js', !!m && !!m2 && !!m3);
+if (m && m2 && m3) {
+  const F1 = vm.runInNewContext('(' + m[1] + ')'), F2 = vm.runInNewContext('(' + m2[1] + ')'), F3 = vm.runInNewContext('(' + m3[1] + ')');
+  for (const [lv, E] of [...Object.entries(F1), ...Object.entries(F2).map(([k, v]) => [k + ' form 2', v]), ...Object.entries(F3).map(([k, v]) => [k + ' form 3', v])]) {
     const H = E.h || [];
     ok(`level exam ${lv}: has listening clips`, H.length > 0, String(H.length));
     H.forEach((c, ci) => {

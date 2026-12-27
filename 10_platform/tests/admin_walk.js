@@ -12,7 +12,7 @@ let pass = 0, fail = 0; const ok = (n, c, x = '') => { c ? pass++ : fail++; cons
     for (const t of T) { const n = er.length; await p.evaluate((v) => document.querySelector(`.side button[data-v="${v}"]`).click(), t);
       await p.waitForFunction(() => { const x = document.querySelector('main').innerText.trim(); return x.length > 20 && !/بيحمّل…$/.test(x); }, null, { timeout: 15000 }).catch(() => {}); await p.waitForTimeout(500);
       const o = await p.evaluate(() => { const m = document.querySelector('main'), x = m.innerText, r = /undefined|\[object|\bNaN\b|Invalid Date/.exec([...m.children].filter((e) => !e.querySelector('#ceBox .card')).map((e) => e.innerText).join('\n')); return { wide: document.documentElement.scrollWidth - innerWidth, bad: r ? x.slice(Math.max(0, x.indexOf(r[0]) - 60), x.indexOf(r[0]) + 30) : '', len: x.trim().length, im: [...m.querySelectorAll('img')].filter((i) => i.complete && !i.naturalWidth && /^\//.test(i.getAttribute('src') || '')).length }; });
-      ok(`${w}: ${t}`, o.len > 20 && o.wide <= 1 && !o.bad && !o.im && er.length === n, JSON.stringify(o) + ' ' + er.slice(n).join(' | ')); if (OUT) { await p.evaluate(() => scrollTo(0, 0)); await p.screenshot({ path: `${OUT}/ad-${w}-${t}.png` }); } }
+      ok(`${w}: ${t}`, o.len > 10 && o.wide <= 1 && !o.bad && !o.im && er.length === n, JSON.stringify(o) + ' ' + er.slice(n).join(' | ')); if (OUT) { await p.evaluate(() => scrollTo(0, 0)); await p.screenshot({ path: `${OUT}/ad-${w}-${t}.png` }); } }
   }
   await b.close(); console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);
 })();

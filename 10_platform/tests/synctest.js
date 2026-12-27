@@ -36,6 +36,14 @@ const route = async (r) => { const q = r.request(); if (q.method() === 'GET') re
   await A.goto(B.replace(/band21\/$/, 'nothing-here')); const beacons = +(await A.evaluate(() => localStorage.getItem('__beacons'))) || 0; await A.close();
   console.log('5 leaving the page pushes at once:', puts > n2 || beacons > 0, '| beacons:', beacons);
   ok('leaving the page pushes at once (beacon)', puts > n2 || beacons > 0);
+  // the same note written on two devices (audit R-14): both texts stay, the earlier one can be put back
+  const T1 = 'Ich fahre morgen mit dem Zug nach Berlin.', T2 = 'Wir bleiben zu Hause und lernen zusammen.';
+  server = { data: { notes: { 3: T1 }, _t: 5000 }, updated: 5000 };
+  const C = await device({ notes: { 3: T2 }, _t: 9000 }); await C.goto(B); await C.waitForTimeout(1500);
+  ok('two texts for one note: the newer one stands, the earlier one is kept', server.data.notes[3] === T2 && !!server.data.old && server.data.old[3][0] === T1);
+  for (const x of ['speak']) { await C.goto(B + '#k3/' + x); await C.waitForTimeout(400); if (await C.locator('#notes').count()) break; }
+  await C.waitForTimeout(300); ok('the earlier text is offered under the note', await C.locator('.egOld').count() === 1);
+  if (await C.locator('.egOld').count()) { await C.locator('.egOld summary').click(); await C.locator('.egOld button').click(); ok('one tap puts it back, the other one is kept', await C.inputValue('#notes') === T1 && (await state(C)).old[3][0] === T2); }
   console.log('6 notice text:', await Bd.evaluate(() => document.body.innerHTML.includes('synced to your licence') || 'only on progress page'));
   ok('no JS errors', errs.length === 0);
   console.log('JS ERRORS:', errs.join(' | ') || 'none'); console.log(`${pass} passed, ${fail} failed`); await b.close(); process.exit(fail ? 1 : 0);
