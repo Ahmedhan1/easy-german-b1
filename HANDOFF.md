@@ -3,7 +3,17 @@
 Branch `claude/modest-newton-xiq6q4` (from `improve/platform-qa` @ 0876ce8d). Head: see `git log -1`. main holds the released state (fast-forward, 26 Dec night).
 The original Codex workspace was not available; all work was rebuilt from 0876ce8d.
 
-## State 2026-12-27, last release (read this first): marks that mean something
+## State 2026-12-27 evening, last release (read this first): the full audit
+- **Live:** website Pages `7d4c08c1` = 9d179282 (rollback `19d7e888` = db537ba1, before the audit `3c5196fc` = 28666ef5). Books unchanged: Worker `6349d9a2`, Pages `73217c69`. 42 plan PDFs and 42 trainer PDFs renewed in R2. main = head of this branch.
+- **Tests:** `qa/README.md`. One command: `node qa/run.mjs regression --lane DIR=URL …`; long tests run in parts (`--parts 5,6` repeats some). Do nothing heavy beside it: the local server stops answering and tests fail for no reason.
+- **Report:** `python3 qa/report/build.py OUT --shots DIR --meta meta.json`; open points R-01 to R-20 in `qa/report/data/open.py`; findings D12-90 to 111 in `docs/qa/QA_2026-12.md`.
+- **`package.json`** must stay in `10_platform` and `05_digital/scale`: wrangler takes the nearest one as its project and would lose the database.
+- **`env` in the Worker** is inherited inside a request: `Object.create(env, …)`, never `{...env}`.
+- **Admin password:** a change ends all older admin sign-ins (`admin_hash.at`).
+- After a content change also rebuild the trainer PDFs, not only the plans.
+- Not verified: signed-in pages on the live site, load above 250 learners at once, a real phone, 217 video questions, real e-mail.
+
+## State 2026-12-27, the release before: marks that mean something
 - **Live:** website Pages `3c5196fc` = 28666ef5 (rollback `7327fd84` = e75f6644; not `ff934cb3`, it has old heads). Books unchanged: Worker `6349d9a2`, Pages `73217c69`. 84 plan PDFs renewed in R2 `plans/`. main = head of this branch.
 - **Mock exam:** the number is reading + listening only. `P.mock["B1@2"]` = best result by the computer, `"B1:a"` = last one; `"B1#2"` and `"B1"` are from before and contain ticks of the student.
 - **Order of options:** `optMix` (`assets/site.js`) and `optOrder` (Worker). Never show a bank in its own order; `tests/optorder.js`.

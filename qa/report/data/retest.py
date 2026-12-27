@@ -12,7 +12,7 @@ HIST = [
 (9, "Artificially inflated vocabulary and coherence scores", P, "Numbers outside 0–100 are asked again; short or copied text gets no score.", "marking", "The scale was never compared with papers marked by two teachers."),
 (10, "Copied model answers receiving independent achievement credit", V, "A copy is recognised; it gets no score and the trainer decides.", "marking", ""),
 (11, "Missing German punctuation corrections", P, "Comma rules for subordinate clauses, checked on 103,992 texts without a false hit in the model answers.", "marking", "Other punctuation (colon, quotation marks, infinitive groups) is left to the AI and the trainer."),
-(12, "Ambiguous examination questions", V, "All closed questions solved without the key; 13 more items corrected in this audit.", "testwise evidence exams_audit", "217 questions on videos were read but not compared with the videos."),
+(12, "Ambiguous examination questions", V, "Closed questions of grammar, tests, placement and level exams solved without the key; 13 more items corrected in this audit.", "testwise evidence exams_audit", "217 questions on videos were read but not compared with the videos."),
 (13, "Repeated examination forms", P, "Two forms per level with own recordings, four practice exams per level without a shared text.", "exam_forms", "A third try repeats a form."),
 (14, "Incorrect official passing-rule descriptions", V, "One sentence was still wrong and one listening rule too; both corrected in this audit against goethe.de.", "exams_audit", "Rules change: read again every quarter."),
 (15, "Practice examination scores without productive evidence", V, "The number comes from reading and listening only; writing and speaking are shown as «not marked yet».", "learn2 exam_forms", ""),
