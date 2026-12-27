@@ -10,8 +10,8 @@ const root = resolve(import.meta.dirname, "src/web");
 const existingSite = resolve(import.meta.dirname, "../10_platform/public");
 const localWorker = "http://127.0.0.1:8790";
 
-const BASE =
-  /node_modules\/(?:react|react-dom|scheduler|lucide-react)\/|src\/shared|web\/lib\/(?:language|first-language|plural|whatsapp|api)\.|web\/components\/whatsapp-mark|shop\/(?:cart|shop-api)\./;
+const REACT = /node_modules\/(?:react|react-dom|scheduler)\//;
+const BASE = /src\/shared|web\/lib\/(?:language|first-language|plural|whatsapp|api)\.|shop\/(?:cart|shop-api)\./;
 
 /** The new pages use the font files of the existing site under the same address, so a visitor loads them once. */
 const sharedFonts = (): Plugin => ({
@@ -46,13 +46,15 @@ export default defineConfig({
     manifest: true,
     rollupOptions: {
       preserveEntrySignatures: "exports-only", // app.js calls show() of the new views
-      // what every page needs is in two files, each page adds its own; the student app only needs the first
+      // what several pages need is loaded once; what only one page or one view of the student app needs stays with it
       output: {
         codeSplitting: {
           groups: [
-            { name: "base", test: BASE, priority: 1 },
-            { name: "site", test: /node_modules|web\/(?:components|lib|routes\/__root)|routeTree/ },
+            { name: "react", test: REACT, priority: 3 },
+            { name: "base", test: BASE, priority: 2 },
+            { name: "app-parts", test: /web\/app\//, minShareCount: 3 },
             { name: "shop-parts", test: /features\/shop/, minShareCount: 2 },
+            { name: "icons", test: /node_modules\/lucide-react/, minShareCount: 2 },
           ],
         },
       },

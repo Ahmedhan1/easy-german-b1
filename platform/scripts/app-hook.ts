@@ -43,9 +43,9 @@ const HOOK = `
       }),
     };
     moved = (k, old, isLocked = false) => async (...a) => {
-      let app;
-      try { app = await import("__APP_VIEWS__"); } catch { return old.apply(views, a); }
-      return app.show(k, host, isLocked, a);
+      let app, draw;
+      try { app = await import("__APP_VIEWS__"); draw = await app.open(k, isLocked); } catch { return old.apply(views, a); }
+      return app.show(draw, host, a);
     };
     if (!CHILD) {
       for (const k of ["shop", "stats", "plan", "mybooks", "placement", "msgs", "files", "certs", "rank", "alerts", "fix", "hw", "exam", "sess", "germany", "watch", "acct"]) if (views[k]) views[k] = moved(k, views[k]);

@@ -1,27 +1,6 @@
 import { type ReactNode, StrictMode } from "react";
 import { flushSync } from "react-dom";
 import { createRoot, type Root } from "react-dom/client";
-import { BooksPage } from "../features/books/books-page";
-import { loadBooks } from "../features/books/load-books";
-import { DayPage, loadDay } from "../features/day/day-page";
-import { ExamPage, loadExam } from "../features/exam/exam-page";
-import { HomeworkPage, loadHomework } from "../features/homework/homework-page";
-import { LivePage, loadLessons } from "../features/live/live-page";
-import { CorrectionPage, loadWork } from "../features/notes/correction-page";
-import { loadNotices, NoticesPage } from "../features/notes/notices-page";
-import { OverviewPage } from "../features/overview/overview-page";
-import { loadPlan, PlanPage } from "../features/plan/plan-page";
-import { AccountPage } from "../features/student/account";
-import { CertificatesPage } from "../features/student/certificates";
-import { FilesPage, loadFiles } from "../features/student/files";
-import { GermanyPage, loadGermany } from "../features/student/germany";
-import { loadMessages, MessagesPage } from "../features/student/messages";
-import { loadPlacement, PlacementResult } from "../features/student/placement-result";
-import { ProfilePage } from "../features/student/profile";
-import { loadRanking, RankingPage } from "../features/student/ranking";
-import { loadVideos, VideosPage } from "../features/student/videos";
-import { LockedSection } from "../features/subscribe/locked-section";
-import { SubscribePage } from "../features/subscribe/subscribe-page";
 import { LanguageProvider } from "../lib/language";
 import css from "./app.css?inline";
 import type { AppHost } from "./host";
@@ -55,47 +34,133 @@ function mount(view: HTMLElement, content: ReactNode) {
   left.observe(view, { childList: true });
 }
 
-const notices = async (host: AppHost) => <NoticesPage host={host} loaded={await loadNotices(host)} />;
+/** Draws a view; the address is #name or #name/level/lesson, and `place` is what follows the name. */
+type Draw = (host: AppHost, place: (string | undefined)[]) => ReactNode | Promise<ReactNode>;
 
-/** Every view loads first and is shown then: a lost connection is reported by the app, as for the views that have not moved. */
-const VIEWS: Record<string, (host: AppHost, place: (string | undefined)[]) => ReactNode | Promise<ReactNode>> = {
-  home: async (host) => {
-    const day = await loadDay(host);
-    return day === null ? <OverviewPage host={host} /> : <DayPage host={host} start={day} />;
-  },
-  stats: (host) => <OverviewPage host={host} />,
-  plan: async (host, [volume, day]) => <PlanPage host={host} start={await loadPlan(host, volume, day)} />,
-  mybooks: async (host) => <BooksPage loaded={await loadBooks(host)} />,
-  shop: (host) => <SubscribePage host={host} />,
-  placement: async (host) => <PlacementResult host={host} placement={await loadPlacement(host)} />,
-  msgs: async (host) => {
-    const loaded = await loadMessages(host);
-    return <MessagesPage host={host} loaded={loaded} asked={host.takeQuestion()} />;
-  },
-  files: async (host) => <FilesPage host={host} data={await loadFiles(host)} />,
-  certs: (host) => <CertificatesPage host={host} />,
-  germany: async (host) => <GermanyPage host={host} guide={await loadGermany()} />,
-  watch: async (host, [level]) => <VideosPage host={host} topics={await loadVideos(host)} start={level} />,
-  acct: (host) => <AccountPage host={host} />,
-  profile: (host, [first]) => <ProfilePage host={host} first={first === "first"} />,
-  hw: async (host, [wanted]) => (
-    <HomeworkPage host={host} loaded={await loadHomework(host, host.language)} wanted={wanted} />
-  ),
-  exam: async (host) => <ExamPage host={host} loaded={await loadExam(host)} />,
-  sess: async (host) => <LivePage host={host} loaded={await loadLessons(host)} />,
-  alerts: notices,
-  fix: async (host, [kind, id]) =>
-    kind && id ? (
-      <CorrectionPage host={host} kind={kind} id={id} work={await loadWork(host, kind, id)} />
-    ) : (
-      notices(host)
-    ),
-  rank: async (host) => <RankingPage ranking={await loadRanking(host)} />,
+const notices = async (): Promise<Draw> => {
+  const { loadNotices, NoticesPage } = await import("../features/notes/notices-page");
+  return async (host) => <NoticesPage host={host} loaded={await loadNotices(host)} />;
 };
 
-/** Shows a view that has moved; the address is #name or #name/level/lesson, and `place` is what follows the name. */
-export async function show(name: string, host: AppHost, locked: boolean, place: (string | undefined)[]) {
-  const view = VIEWS[name];
-  const content = locked || !view ? <LockedSection host={host} lock={host.lockOf(name)} /> : await view(host, place);
-  mount(host.view, content);
+/**
+ * Every view is a file of its own, loaded when it is opened. It asks the server first and is shown then: a lost
+ * connection is reported by the app, as for the views that have not moved.
+ */
+const VIEWS: Record<string, () => Promise<Draw>> = {
+  home: async () => {
+    const { DayPage, loadDay } = await import("../features/day/day-page");
+    return async (host) => {
+      const day = await loadDay(host);
+      if (day !== null) return <DayPage host={host} start={day} />;
+      const { OverviewPage } = await import("../features/overview/overview-page");
+      return <OverviewPage host={host} />;
+    };
+  },
+  stats: async () => {
+    const { OverviewPage } = await import("../features/overview/overview-page");
+    return (host) => <OverviewPage host={host} />;
+  },
+  plan: async () => {
+    const { loadPlan, PlanPage } = await import("../features/plan/plan-page");
+    return async (host, [volume, day]) => <PlanPage host={host} start={await loadPlan(host, volume, day)} />;
+  },
+  mybooks: async () => {
+    const [{ BooksPage }, { loadBooks }] = await Promise.all([
+      import("../features/books/books-page"),
+      import("../features/books/load-books"),
+    ]);
+    return async (host) => <BooksPage loaded={await loadBooks(host)} />;
+  },
+  shop: async () => {
+    const { SubscribePage } = await import("../features/subscribe/subscribe-page");
+    return (host) => <SubscribePage host={host} />;
+  },
+  placement: async () => {
+    const { loadPlacement, PlacementResult } = await import("../features/student/placement-result");
+    return async (host) => <PlacementResult host={host} placement={await loadPlacement(host)} />;
+  },
+  msgs: async () => {
+    const { loadMessages, MessagesPage } = await import("../features/student/messages");
+    return async (host) => {
+      const loaded = await loadMessages(host);
+      return <MessagesPage host={host} loaded={loaded} asked={host.takeQuestion()} />;
+    };
+  },
+  files: async () => {
+    const { FilesPage, loadFiles } = await import("../features/student/files");
+    return async (host) => <FilesPage host={host} data={await loadFiles(host)} />;
+  },
+  certs: async () => {
+    const { CertificatesPage } = await import("../features/student/certificates");
+    return (host) => <CertificatesPage host={host} />;
+  },
+  germany: async () => {
+    const { GermanyPage, loadGermany } = await import("../features/student/germany");
+    return async (host) => <GermanyPage host={host} guide={await loadGermany()} />;
+  },
+  watch: async () => {
+    const { loadVideos, VideosPage } = await import("../features/student/videos");
+    return async (host, [level]) => <VideosPage host={host} topics={await loadVideos(host)} start={level} />;
+  },
+  acct: async () => {
+    const { AccountPage } = await import("../features/student/account");
+    return (host) => <AccountPage host={host} />;
+  },
+  profile: async () => {
+    const { ProfilePage } = await import("../features/student/profile");
+    return (host, [first]) => <ProfilePage host={host} first={first === "first"} />;
+  },
+  hw: async () => {
+    const { HomeworkPage, loadHomework } = await import("../features/homework/homework-page");
+    return async (host, [wanted]) => (
+      <HomeworkPage host={host} loaded={await loadHomework(host, host.language)} wanted={wanted} />
+    );
+  },
+  exam: async () => {
+    const { ExamPage, loadExam } = await import("../features/exam/exam-page");
+    return async (host) => <ExamPage host={host} loaded={await loadExam(host)} />;
+  },
+  sess: async () => {
+    const { LivePage, loadLessons } = await import("../features/live/live-page");
+    return async (host) => <LivePage host={host} loaded={await loadLessons(host)} />;
+  },
+  alerts: notices,
+  fix: async () => {
+    const { CorrectionPage, loadWork } = await import("../features/notes/correction-page");
+    return async (host, [kind, id]) =>
+      kind && id ? (
+        <CorrectionPage host={host} kind={kind} id={id} work={await loadWork(host, kind, id)} />
+      ) : (
+        (await notices())(host, [])
+      );
+  },
+  rank: async () => {
+    const { loadRanking, RankingPage } = await import("../features/student/ranking");
+    return async (host) => <RankingPage ranking={await loadRanking(host)} />;
+  },
+};
+
+/** Loads the file of a view that has moved, or of the page that stands in for a locked one. */
+export async function open(name: string, locked: boolean): Promise<Draw> {
+  const view = locked ? undefined : VIEWS[name];
+  if (view) return view();
+  const { LockedSection } = await import("../features/subscribe/locked-section");
+  return (host) => <LockedSection host={host} lock={host.lockOf(name)} />;
+}
+
+let waiting = true;
+
+/** The other views follow once the first one is there and the browser is idle, so that they open at once and without a connection. */
+function fetchTheRest() {
+  waiting = false;
+  const later = window.requestIdleCallback ?? ((work: () => void) => setTimeout(work, 1000));
+  setTimeout(
+    () => later(() => Promise.allSettled([...Object.values(VIEWS).map((load) => load()), open("", true)])),
+    4000,
+  );
+}
+
+export async function show(draw: Draw, host: AppHost, place: (string | undefined)[]) {
+  mount(host.view, await draw(host, place));
+  if (waiting) fetchTheRest();
 }

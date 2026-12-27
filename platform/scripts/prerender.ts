@@ -93,6 +93,11 @@ const script = setAppViews(readFileSync(join(TARGET, "app/app.js"), "utf8"), app
 writeFileSync(join(TARGET, "app/app.js"), script);
 const version = createHash("sha256").update(script).digest("hex").slice(0, 10);
 const appPage = readFileSync(join(TARGET, "app/index.html"), "utf8");
-const stamped = appPage.replace(/"app\.js\?v=\w+"/, `"app.js?v=${version}"`);
-if (stamped === appPage) throw new Error("app/index.html: the version of app.js was not found");
+const early = [...filesOf("app/app-views.tsx"), ...filesOf("features/day/day-page.tsx")];
+// the plan of the day is what most students see first: its files are asked for while the app itself is still loading
+const preloads = [...new Set(early)].map((name) => `<link rel="modulepreload" crossorigin href="/${name}">`).join("");
+const stamped = appPage
+  .replace(/"app\.js\?v=\w+"/, `"app.js?v=${version}"`)
+  .replace("</head>", () => `${preloads}</head>`);
+if (!stamped.includes(version) || !stamped.includes(preloads)) throw new Error("app/index.html: unexpected HTML");
 writeFileSync(join(TARGET, "app/index.html"), stamped);

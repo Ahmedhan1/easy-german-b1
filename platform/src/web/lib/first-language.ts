@@ -37,3 +37,12 @@ export function firstLanguage(): Language {
   if (ARABIC_PLACES.test(zone)) return "ar";
   return german || GERMAN_PLACES.test(zone) ? "de" : "en";
 }
+
+let start: Language | undefined;
+
+/** The language a page begins with. It is kept, because the first render comes a moment later and another tab may have changed the choice. */
+export const decideLanguage = (): Language => {
+  start = chosenLanguage() ?? firstLanguage();
+  return start;
+};
+export const startLanguage = (): Language => start ?? chosenLanguage() ?? firstLanguage();

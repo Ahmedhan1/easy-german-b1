@@ -1,6 +1,6 @@
 import { createContext, type ReactNode, use, useLayoutEffect, useState } from "react";
 import { LANGUAGES, type Language, type Localized } from "../../shared/languages";
-import { chosenLanguage, firstLanguage, STORAGE_KEY } from "./first-language";
+import { chosenLanguage, STORAGE_KEY, startLanguage } from "./first-language";
 
 export type { Language, Localized };
 
@@ -15,7 +15,7 @@ function store(language: Language) {
 function initialLanguage(): Language {
   const chosen = chosenLanguage();
   if (chosen) store(chosen);
-  return chosen ?? firstLanguage();
+  return startLanguage();
 }
 
 interface LanguageValue {

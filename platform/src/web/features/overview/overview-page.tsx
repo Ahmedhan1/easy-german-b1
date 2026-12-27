@@ -69,7 +69,7 @@ function Figures({ host }: { host: AppHost }) {
   const texts = useTexts(OVERVIEW_TEXTS);
   const { points, streak, rank } = host.standing;
   return (
-    <div className="grid grid-cols-4 gap-3.5 max-[900px]:grid-cols-2">
+    <div className="kp grid grid-cols-4 gap-3.5 max-[900px]:grid-cols-2">
       <Figure label={texts.level} details={<German>{(host.enrollment?.levels ?? []).join(" → ")}</German>}>
         {host.fullLevel}
       </Figure>
