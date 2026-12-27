@@ -1,7 +1,7 @@
 base https://dabei-load-test.pages.dev
-# run 3: a busy database is asked once more as a whole, never in single questions; lighter trainer lists
+# run 4: course files are read once per server instance, ready text is joined instead of written again (half of the computing time)
 step 1
-step 100
 step 250
 step 250 10
 step 500 10
+step 1000 60

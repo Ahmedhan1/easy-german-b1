@@ -19,5 +19,5 @@ jobs:
           curl -fsS -o /dev/null "$B/api/config" || { echo "::error::the copy does not exist at the moment"; exit 1; }
           sed -n 's/^step //p' qa/perf/cloud-plan.txt | head -12 | while read -r V SPREAD; do
             ./k6 run -q --no-usage-report -e BASE="$B" -e V="$V" -e SPREAD="${SPREAD:-0}" qa/perf/cloud.k6.js > out.txt 2> err.txt || true
-            R=$(grep '^RESULT' out.txt || tail -c 300 err.txt | tr '\n' ' '); echo "::notice title=load $V $SPREAD::$R $(grep -o 'NOT OK[^"\\]*' err.txt | sort | uniq -c | head -4 | tr '\n' '|')"; sleep 5
+            R=$(grep '^RESULT' out.txt || tail -c 300 err.txt | tr '\n' ' '); echo "::notice title=load $V $SPREAD::$R $(grep -oE '(NOT OK|PLACED)[^"\\]*' err.txt | sort | uniq -c | head -4 | tr '\n' '|')"; sleep 5
           done

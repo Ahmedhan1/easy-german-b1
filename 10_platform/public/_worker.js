@@ -44,7 +44,7 @@ const oneRead = (env) => {
   /** @param {any} st @param {string} q @param {string} key @returns {any} */
   const wrap = (st, q, key) => { const sel = /^\s*SELECT\b/i.test(q);
     const all = async () => { const m = SET1.exec(key), s = m && C.get(SETS); if (m && s) return { success: true, meta: {}, results: ((await s).results || []).filter((/** @type {any} */ x) => x.key === m[1]).map((/** @type {any} */ x) => ({ value: x.value })) };   // one setting, when all of them are read anyway
-      let p = C.get(key); if (!p) { p = send(st); C.set(key, p); p.catch(() => { if (C.get(key) === p) C.delete(key); }); } return structuredClone(await p); };
+      let p = C.get(key); if (!p) { p = send(st); C.set(key, p); p.catch(() => { if (C.get(key) === p) C.delete(key); }); } const x = await p; return { ...x, results: (x.results || []).map((/** @type {any} */ y) => ({ ...y })) }; };   // rows are flat: everybody gets own ones
     const w = { bind: (/** @type {any[]} */ ...a) => wrap(st.bind(...a), q, q + "\u0000" + JSON.stringify(a)),
       all: () => (sel ? all() : write(() => st.all(), [tableOf(q)])), run: () => (sel ? all() : write(() => st.run(), [tableOf(q)])), raw: (/** @type {any} */ o) => (sel ? st.raw(o) : write(() => st.raw(o), [tableOf(q)])),
       first: async (/** @type {string|undefined} */ c) => { if (!sel) return write(() => (c === undefined ? st.first() : st.first(c)), [tableOf(q)]); const r = ((await all()).results || [])[0]; return r === undefined ? null : c === undefined ? r : r[c] === undefined ? null : r[c]; } };
@@ -61,8 +61,9 @@ const cookies = (req) => Object.fromEntries((req.headers.get("Cookie") || "").sp
 const LANGS = ["ar", "en", "de"];
 const lang = (v) => (LANGS.includes(v) ? v : "ar");
 
+const HK = /** @type {Map<string, Promise<CryptoKey>>} */ (new Map());   // the key is prepared once
 async function hmac(secret, msg) {
-  const k = await crypto.subtle.importKey("raw", enc.encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const k = await (HK.get(secret) || (HK.size > 20 && HK.clear(), HK.set(secret, crypto.subtle.importKey("raw", enc.encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"])), HK.get(secret)));
   return b64u(await crypto.subtle.sign("HMAC", k, enc.encode(msg)));
 }
 function safeEq(a, b) { if (a.length !== b.length) return false; let r = 0; for (let i = 0; i < a.length; i++) r |= a.charCodeAt(i) ^ b.charCodeAt(i); return r === 0; }
@@ -1171,16 +1172,16 @@ async function api(req, env, ctx, p) {
   // request instead of six. Each part runs through its normal handler with this request's cookie.
   if (p === "/api/me" && req.method === "GET" && new URL(req.url).searchParams.get("pre") === "1") {
     env = oneRead(env); const wc = new URL(req.url).searchParams.get("c") === "1"; env.WARM = (/** @type {number} */ id) => Promise.all([workKinds(env, { id }), wc ? getPackages(env) : null]);   // read once for everybody below
-    const get = async (/** @type {string} */ path) => { try { const u = new URL(path, req.url), x = await (path === "/api/config" ? api(new Request(u, { headers: req.headers, cf: req.cf }), env, ctx, path) : studentApi(new Request(u, { headers: req.headers }), env, u.pathname, ctx)); return x && x.status === 200 ? [path, await x.json()] : null; } catch { return null; } };
+    const get = async (/** @type {string} */ path) => { try { const u = new URL(path, req.url), x = await (path === "/api/config" ? api(new Request(u, { headers: req.headers, cf: req.cf }), env, ctx, path) : studentApi(new Request(u, { headers: req.headers }), env, u.pathname, ctx)); return x && x.status === 200 ? [path, await x.text()] : null; } catch { return null; } };   // ready text: it is not read and written a second time
     const ql = new URL(req.url).searchParams.get("l"), first = ql ? ["/api/me/learn", "/api/me/continue", "/api/me/assignments", "/api/me/day?l=" + lang(ql)].map((x) => /** @type {[string, Promise<any>]} */ ([x, get(x)])) : [];   // asked at the same time as the account itself
     const r = await studentApi(req, env, p, ctx); if (!r || r.status !== 200) return r;
-    const me = await r.json(), lv = me.level ? String(me.level).slice(0, 2).toUpperCase() : "";
+    const own = await r.text(), me = JSON.parse(own), lv = me.level ? String(me.level).slice(0, 2).toUpperCase() : "";
     if (!me.ok) return json(me);
     const paths = ["/api/me/learn", ...(me.enrollment ? ["/api/me/continue", "/api/me/assignments", "/api/me/day?l=" + lang(new URL(req.url).searchParams.get("l") || me.user.lang), ...(CWEEKS[lv] ? ["/api/me/course?lv=" + lv] : [])] : [])];
     const sp = new URL(req.url).searchParams; if (sp.get("c") === "1") paths.push("/api/config");
     if (sp.get("v") === "1") { const m = meter(env, "activity_visit").catch(() => {}); if (ctx && ctx.waitUntil) ctx.waitUntil(m); }
-    me.pre = Object.fromEntries((await Promise.all(paths.map((x) => (first.find((f) => f[0] === x) || [x, get(x)])[1]))).flatMap((x) => (x ? [x] : [])));
-    return json(me, 200, { "Cache-Control": "no-store" });
+    const parts = (await Promise.all(paths.map((x) => (first.find((f) => f[0] === x) || [x, get(x)])[1]))).flatMap((x) => (x ? [JSON.stringify(x[0]) + ":" + x[1]] : []));
+    return new Response(own.slice(0, -1) + ',"pre":{' + parts.join(",") + "}}", { status: 200, headers: { "Content-Type": "application/json; charset=utf-8", ...H, "Cache-Control": "no-store" } });
   }
   if (p.startsWith("/api/auth/") || p === "/api/me" || p.startsWith("/api/me/") || p === "/api/cert" || p === "/api/placement") {
     if (req.method !== "GET" && p !== "/api/me/learn" && p !== "/api/me/course/check") return studentApi(req, env, p, ctx);
@@ -1823,6 +1824,16 @@ async function trialOf(env, u) {
 // the sections for work open with the level they are made for; whoever has worked there before keeps them open, and the package «hire» is that course itself
 const SEC_FROM = /** @type {Record<string, string>} */ ({ beruf: "A2", interview: "B1", hire: "B1" });
 /** @param {Env} env @param {any} u @param {any} e the enrolment @param {string[]} sec @returns {Promise<{ sec: string[], secAt?: Record<string, string> }>} */
+/** One file of the course (public/learn/lv/<level>/<section>.json) as text and, when somebody asks, read. The files change only with a new version of
+ * the site, so an instance keeps the last ones (at most 6 MB of text) instead of reading the same 600 KB again for every learner; what is handed out is
+ * never changed (courseFilter makes copies). @typedef {{ txt: string, obj: () => any }} LevelFile */
+const LVF = { size: 0, m: /** @type {Map<string, Promise<LevelFile | null>>} */ (new Map()), n: /** @type {Map<string, number>} */ (new Map()) };
+/** @param {Env} env @param {string} b @param {string} n @returns {Promise<LevelFile | null>} */
+const levelFile = (env, b, n) => { const k = b + "/" + n, hit = LVF.m.get(k); if (hit) { LVF.m.delete(k); LVF.m.set(k, hit); return hit; }
+  const p = env.ASSETS.fetch(new Request(`https://assets.local/learn/lv/${k}.json`)).then(async (/** @type {Response} */ r) => { if (!r.ok) return null; const txt = await r.text(); let o = /** @type {any} */ (null);
+    LVF.n.set(k, txt.length); LVF.size += txt.length; for (const x of LVF.m.keys()) { if (LVF.size <= 6e6) break; if (x !== k && LVF.n.has(x)) { LVF.size -= LVF.n.get(x) || 0; LVF.n.delete(x); LVF.m.delete(x); } }
+    return { txt, obj: () => (o = o || JSON.parse(txt)) }; });
+  LVF.m.set(k, p); p.then((/** @type {any} */ x) => { if (!x) LVF.m.delete(k); }, () => LVF.m.delete(k)); return p; };
 /** the later sections this student has already worked in @param {Env} env @param {any} u */
 const workKinds = (env, u) => env.DB.prepare("SELECT k FROM student_work WHERE user_id = ?1 AND k IN ('beruf','interview','hire') UNION SELECT 'hire' FROM submissions s JOIN assignments a ON a.id = s.assignment_id WHERE s.user_id = ?1 AND a.level = 'HIRE'").bind(u.id).all();
 async function secByLevel(env, u, e, sec) {
@@ -1932,7 +1943,7 @@ const PLANF = /** @type {Map<string, any>} */ (new Map());
 async function planFile(env, v, l) {
   const k = `${v}.${["ar", "en", "de"].includes(l) ? l : "ar"}`, hit = PLANF.get(k); if (hit) return hit;
   const r = await env.ASSETS.fetch(new Request(`https://assets.local/learn/daily/${k}.json`)).catch(() => null), D = r && r.ok ? await r.json().catch(() => null) : null;
-  if (D) { if (PLANF.size > 9) PLANF.delete(/** @type {string} */ (PLANF.keys().next().value)); PLANF.set(k, D); }
+  if (D) { if (PLANF.size > 23) PLANF.delete(/** @type {string} */ (PLANF.keys().next().value)); PLANF.set(k, D); }
   return D;
 }
 /** everything the days of these students depend on, in a fixed number of queries. us = [{ id, lic_key, package }] @param {Env} env @param {any[]} us @returns {Promise<Map<number, any>>} */
@@ -6542,15 +6553,14 @@ export default {
       const filtered = (/** @type {string} */ b, /** @type {string} */ n) => !E.all && mayRead(E, b, n) && CWEEKS[b] && ["grammar", "reading", "listening", "fun", "speaking", "writing", "exams"].includes(n), any = want.some((b) => names.some((n) => filtered(b, n)));
       const u = any ? await userSession(db, req).catch(() => null) : null, SM = /** @type {Record<string, Promise<any>>} */ ({});
       const one = (/** @type {string} */ n) => Promise.all(want.map(async (b) => {
-        if (!mayRead(E, b, n)) return {};
-        const r = await env.ASSETS.fetch(new Request(new URL("/learn/lv/" + b + "/" + n + ".json", req.url)));
-        if (!r.ok) return {};
-        if (!filtered(b, n)) return r.json();
+        if (!mayRead(E, b, n)) return "{}";
+        const F = await levelFile(env, b, n); if (!F) return "{}";
+        if (!filtered(b, n)) return F.txt;
         const S = u ? await (SM[b] = SM[b] || calm(() => courseState(db, u, b, E)).catch(() => null)) : null;
-        return S ? courseFilter(n, await r.json(), S, String(env.SECRET) + "|" + u.id) : {};
-      }));
-      const out = names.length === 1 ? await one(names[0]) : Object.fromEntries(await Promise.all(names.map(async (n) => [n, await one(n)])));
-      return new Response(JSON.stringify(out), { status: 200, headers: { "Content-Type": "application/json; charset=utf-8",
+        return S ? JSON.stringify(await courseFilter(n, F.obj(), S, String(env.SECRET) + "|" + u.id)) : "{}";
+      })).then((x) => "[" + x.join(",") + "]");
+      const out = names.length === 1 ? await one(names[0]) : "{" + (await Promise.all(names.map(async (n) => JSON.stringify(n) + ":" + await one(n)))).join(",") + "}";
+      return new Response(out, { status: 200, headers: { "Content-Type": "application/json; charset=utf-8",
         ...(any ? { "Cache-Control": "private, no-store" } : { "Cache-Control": "private, max-age=600", Vary: "Cookie" }) } });
     }
     const lvm = p.match(/^\/learn\/lv\/(common|trial|teaser|paid|A1|A2|B1|B2|C1)\/([\w-]+)\.(?:json|pdf)$/);
