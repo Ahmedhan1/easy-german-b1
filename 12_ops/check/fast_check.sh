@@ -36,7 +36,7 @@ booksconf() { python3 "$PLAT/tests/books_config.py"; }
 plain() { (cd "$PLAT" && env -u BASE node "tests/$1" > /tmp/fast_plain.log 2>&1) || { grep FAIL /tmp/fast_plain.log | head -10; return 1; }; }   # tests that read files only
 for t in heads.js optorder.js exam_gate.js marking.js; do step "files: ${t%.*}" plain "$t"; done
 academic() { (cd "$ROOT" && node "qa/$1") > /tmp/fast_plain.log 2>&1 || { grep -E "FAIL|not found|failed|out of date" /tmp/fast_plain.log | head -10; return 1; }; }
-for t in academic/testwise.mjs academic/evidence.mjs; do step "academic: $(basename ${t%.*})" academic "$t"; done
+for t in academic/testwise.mjs academic/evidence.mjs journeys/register.mjs; do step "academic: $(basename ${t%.*})" academic "$t"; done
 registry() { node "$ROOT/qa/registry.mjs" --check; }
 step "every test is in qa/registry.json" registry
 step "unit: arcade_r2_sync" arcsync
