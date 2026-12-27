@@ -134,7 +134,7 @@ const DEFAULT_SETTINGS = {
     kids: { trial: false, pkgs: ["kids", "kids_pro", "komplett"] } } },
 };
 const PUBLIC_KEYS = ["links", "brand", "currency", "phones", "wa_buy", "wa_ask", "flash", "hero", "stats", "faqs", "testimonials", "jobs", "travel", "builder", "trial"];
-const ADMIN_KEYS = [...PUBLIC_KEYS, "ai", "signature", "alerts", "access", "arcade", "plan_access", "reading"];
+const ADMIN_KEYS = [...PUBLIC_KEYS, "ai", "signature", "alerts", "access", "arcade", "plan_access", "reading", "rules"];
 
 const P = (id, category, name, tagline, price_old, price_new, duration, features, extra = {}) => ({ id, category, name, tagline, price_old, price_new, duration, features, highlight: 0, coming_soon: 0, badge: "", ...extra });
 const DEFAULT_PACKAGES = [
@@ -153,7 +153,7 @@ const DEFAULT_PACKAGES = [
   P("komplett", "bundle", "Komplett A1 → C1", tri("الرحلة كلها حتى C1", "The whole journey to C1", "Die ganze Reise bis C1"), 16000, 9999, tri("12 شهر", "12 months", "12 Monate"),
     tri(["كل المستويات A1 → C1 (23 كتابًا تفاعليًا + محتوى C1 كامل)", "ترينر خاص + جلسة محادثة أسبوعية", "امتحان وشهادة لكل مستوى", "تحضير امتحان B1 وB2 الرسمي", "دعم العمل والسفر"], ["All levels A1 → C1 (23 interactive books + full C1 content)", "Personal trainer + weekly speaking", "Exam and certificate for every level", "Official B1 and B2 exam prep", "Job and relocation support"], ["Alle Niveaus A1 → C1 (23 interaktive Bücher + kompletter C1-Inhalt)", "Trainer + wöchentliche Sprechstunden", "Prüfung und Zertifikat je Niveau", "Vorbereitung B1- und B2-Prüfung", "Job- und Umzugshilfe"]), { badge: tri("أوفر سعر", "Best value", "Bester Preis") }),
   P("exam", "special", "Prüfungstraining", tri("تحضير امتحان B1 أو B2 الرسمي", "Official B1 or B2 exam prep", "Vorbereitung B1- oder B2-Prüfung"), 2500, 1699, tri("6 أسابيع", "6 weeks", "6 Wochen"),
-    tri(["4 امتحانات تجريبية كاملة بوقت", "تصحيح كتابة وكلام (فوري + ترينر)", "استراتيجيات كل جزء في الامتحان", "محاكاة الامتحان الشفهي"], ["4 full timed mock exams", "Writing and speaking correction (instant + trainer)", "Strategies for every exam part", "Oral exam simulation"], ["4 komplette Modelltests mit Zeit", "Korrektur Schreiben & Sprechen (sofort + Trainer)", "Strategien für jeden Prüfungsteil", "Simulation der mündlichen Prüfung"])),
+    tri(["4 امتحانات تجريبية بوقت محدد، بالأجزاء الأربعة", "تصحيح كتابة وكلام (فوري + ترينر)", "استراتيجيات كل جزء في الامتحان", "محاكاة الامتحان الشفهي"], ["4 timed mock exams with all four parts", "Writing and speaking correction (instant + trainer)", "Strategies for every exam part", "Oral exam simulation"], ["4 Modelltests mit Zeit und allen vier Teilen", "Korrektur Schreiben & Sprechen (sofort + Trainer)", "Strategien für jeden Prüfungsteil", "Simulation der mündlichen Prüfung"])),
   P("club", "special", "Speaking Club", tri("تكلّم ألماني كل أسبوع", "Speak German every week", "Jede Woche Deutsch sprechen"), 900, 599, tri("شهريًا", "monthly", "monatlich"),
     tri(["4 جلسات جماعية في الشهر", "مواضيع حسب مستواك", "تصحيح ونصائح بعد كل جلسة"], ["4 group sessions per month", "Topics for your level", "Feedback after every session"], ["4 Gruppensitzungen pro Monat", "Themen nach Niveau", "Feedback nach jeder Sitzung"])),
   P("private", "special", "1:1 Privat", tri("10 حصص خاصة مع ترينر", "10 private lessons", "10 Einzelstunden"), 5000, 3500, tri("على راحتك", "flexible", "flexibel"),
@@ -522,6 +522,74 @@ async function capacity(env, fresh) {
   ];
 }
 // at most one alarm per metric per day: admin overview banner + email to the alert address
+// how well the school runs right now: everything that waits too long or went wrong, counted in the database (admin overview, «جودة التشغيل»)
+/** @param {Env} env */
+async function quality(env) {
+  const DB = env.DB, one = (/** @type {string} */ sql, /** @type {any[]} */ ...a) => /** @type {Promise<any>} */ (DB.prepare(sql).bind(...a).first().catch(() => null)), d1 = new Date(Date.now() - 864e5).toISOString(), hrs = (/** @type {any} */ at) => (at ? Math.max(0, Math.round((Date.now() - Date.parse(at)) / 36e5)) : 0);
+  const [hw, ms, ex, er, ml, ck, cl, od, ce, bf] = await Promise.all([
+    one(`SELECT COUNT(*) n, MIN(s.created) t FROM submissions s JOIN assignments a ON a.id = s.assignment_id JOIN users u ON u.id = s.user_id WHERE s.status = 'submitted' AND ${LATEST} AND u.role = 'student'`),
+    one("SELECT COUNT(*) n, MIN(m.created) t FROM messages m JOIN users u ON u.id = m.user_id WHERE m.sender = 'student' AND m.seen = 0 AND u.role = 'student'"), one("SELECT COUNT(*) n, MIN(created) t FROM exams WHERE passed = 2"),
+    one("SELECT COUNT(*) n, MAX(at) t FROM service_state WHERE k LIKE 'err:%' AND at > ?1", d1), one("SELECT COUNT(*) n, SUM(status = 'failed') bad FROM mail_log WHERE created > ?1", d1), one("SELECT at t FROM service_state WHERE k = 'tick'"), one("SELECT at t FROM service_state WHERE k = 'clean'"),
+    one("SELECT (SELECT COUNT(*) FROM enrollments WHERE user_id NOT IN (SELECT id FROM users)) + (SELECT COUNT(*) FROM submissions WHERE assignment_id NOT IN (SELECT id FROM assignments)) + (SELECT COUNT(*) FROM (SELECT 1 FROM enrollments WHERE status = 'active' GROUP BY user_id HAVING COUNT(*) > 1)) n"),
+    one("SELECT value v FROM settings WHERE key = 'client_errors'"), bookSyncFails(env).catch(() => [])]);
+  let ceN = 0; try { ceN = ce ? JSON.parse(ce.v).filter((/** @type {any} */ x) => x.at > d1).length : 0; } catch {}
+  const it = (/** @type {string} */ k, /** @type {number} */ n, /** @type {number} */ h, /** @type {boolean} */ bad) => ({ k, n, h, ok: !bad });
+  const items = [it("hw", hw ? hw.n : 0, hrs(hw && hw.t), hrs(hw && hw.t) > 48), it("msg", ms ? ms.n : 0, hrs(ms && ms.t), hrs(ms && ms.t) > 48), it("exam", ex ? ex.n : 0, hrs(ex && ex.t), hrs(ex && ex.t) > 72), it("err", er ? er.n : 0, 0, !!(er && er.n)), it("ce", ceN, 0, ceN > 0), it("mail", int(ml && ml.bad), 0, int(ml && ml.bad) > 0),
+    it("books", bf.length, 0, bf.length > 0), it("data", od ? od.n : 0, 0, !!(od && od.n)), it("tick", 0, ck ? hrs(ck.t) : -1, !ck || hrs(ck.t) > 1), it("clean", 0, cl ? hrs(cl.t) : -1, !cl || hrs(cl.t) > 72)];
+  return { ok: true, at: now(), good: items.filter((x) => x.ok).length, items, mails: ml ? ml.n : 0 };
+}
+const TECH = ["err", "books", "data", "tick", "clean", "mail"];   // what only the technician can mend; the rest waits for people
+/** the state for a watcher outside the site (.github/workflows/live-watch.yml, daily; GitHub mails the owner when it is red): names of the red points only, no numbers and
+ * nothing about people. Counted at most every ten minutes @param {Env} env */
+async function statusOf(env) {
+  const r = /** @type {any} */ (await env.DB.prepare("SELECT v, at FROM service_state WHERE k = 'watch'").first());
+  if (r && Date.now() - Date.parse(r.at) < 6e5) { try { return JSON.parse(r.v); } catch {} }
+  const o = { ok: true, at: now(), red: (await quality(env)).items.filter((x) => !x.ok && TECH.includes(x.k)).map((x) => x.k) }; o.ok = !o.red.length;
+  await env.DB.prepare("INSERT INTO service_state (k, v, at) VALUES ('watch', ?1, ?2) ON CONFLICT(k) DO UPDATE SET v = excluded.v, at = excluded.at").bind(JSON.stringify(o), o.at).run().catch(() => {});
+  return o;
+}
+const QNAME = /** @type {Record<string, string>} */ ({ hw: "واجبات مستنية تصحيح أكتر من يومين", msg: "رسايل طلاب ماتقرتش من أكتر من يومين", exam: "امتحانات مستنية تصحيح أكتر من 3 أيام", err: "أعطال في السيرفر آخر 24 ساعة", ce: "أخطاء في متصفحات المستخدمين", mail: "إيميلات ماوصلتش", books: "طلاب كتبهم ماتفتحتش", data: "سجلات بيانات مش سليمة", tick: "المهام التلقائية واقفة", clean: "تنضيف الملفات القديمة واقف" });
+/** once a day, when something is red: one mail with everything that waits or went wrong @param {Env} env */
+async function qualityMail(env) {
+  const s = /** @type {any} */ (await getSettings(env)), to = (s.alerts || {}).email, k = "alarm:quality:" + today();
+  if (!to || !mailProvider(env) || await env.DB.prepare("SELECT 1 FROM hits WHERE k = ?1").bind(k).first()) return false;
+  const red = (await quality(env)).items.filter((x) => !x.ok); if (!red.length) return false;
+  const L = red.map((x) => `${QNAME[x.k] || x.k}${x.n ? ": " + x.n : ""}`);
+  const sent = await sendMail(env, to, "alarm", { subject: `⚠️ dabei Deutsch: ${red.length} حاجة محتاجة متابعة`, text: L.join("\n") + `\n\nلوحة الإدارة: ${SITE}/admin/`, html: `<div dir="rtl" style="font-family:Tahoma,Arial;line-height:1.8"><h3>⚠️ محتاج متابعة</h3><ul>${L.map((x) => `<li>${x}</li>`).join("")}</ul><p><a href="${SITE}/admin/">افتح لوحة الإدارة</a></p></div>` });
+  if (sent) await env.DB.prepare("INSERT INTO hits (k, n, exp) VALUES (?1, 1, ?2) ON CONFLICT(k) DO NOTHING").bind(k, Math.floor(Date.now() / 1000) + 2 * 86400).run();
+  return !!sent;
+}
+// Results of official exams (Goethe, telc, …), told by the students: do people who pass here pass there too? (audit R-19; migrations/0026_official_results.sql)
+const OFF_SQL = "CREATE TABLE IF NOT EXISTS official_results (user_id INTEGER NOT NULL, level TEXT NOT NULL, inst TEXT NOT NULL, day TEXT NOT NULL, score INTEGER, passed INTEGER NOT NULL, at TEXT NOT NULL, PRIMARY KEY (user_id, level, day))";
+const OFF_INST = ["goethe", "telc", "oesd", "testdaf", "other"], OFF_LV = ["A1", "A2", "B1", "B2", "C1"];
+/** @param {Env} env @param {any} u @param {any} b  what the student sends (null: only read) @param {boolean} preview */
+async function officialMe(env, u, b, preview) {
+  const DB = env.DB, all = () => DB.prepare("SELECT level, inst, day, score, passed FROM official_results WHERE user_id = ?1 ORDER BY day DESC").bind(u.id).all(), noTable = (/** @type {any} */ e) => /no such table/i.test(String(e));
+  if (b) {
+    if (preview) return json({ ok: false }, 403);
+    const lv = String(b.level || "").toUpperCase(), day = String(b.day || ""), sc = b.score === "" || b.score == null ? null : Number(b.score);
+    if (!OFF_LV.includes(lv) || !/^\d{4}-\d\d-\d\d$/.test(day) || !(Date.parse(day) <= Date.now() + 864e5) || Date.parse(day) < Date.parse("2015-01-01")) return json({ ok: false, error: "date" }, 400);
+    await DB.prepare(OFF_SQL).run();
+    if (b.del) await DB.prepare("DELETE FROM official_results WHERE user_id = ?1 AND level = ?2 AND day = ?3").bind(u.id, lv, day).run();
+    else {
+      if (!OFF_INST.includes(b.inst) || (sc !== null && !(Number.isInteger(sc) && sc >= 0 && sc <= 100)) || typeof b.passed !== "boolean") return json({ ok: false, error: "fields" }, 400);
+      if (/** @type {any} */ (await DB.prepare("SELECT COUNT(*) n FROM official_results WHERE user_id = ?1").bind(u.id).first()).n >= 30) return json({ ok: false, error: "many" }, 400);
+      await DB.prepare("INSERT INTO official_results (user_id, level, inst, day, score, passed, at) VALUES (?1,?2,?3,?4,?5,?6,?7) ON CONFLICT(user_id, level, day) DO UPDATE SET inst = excluded.inst, score = excluded.score, passed = excluded.passed, at = excluded.at").bind(u.id, lv, b.inst, day, sc, b.passed ? 1 : 0, now()).run();
+    }
+  }
+  const r = await all().catch((e) => { if (noTable(e)) return { results: [] }; throw e; });
+  return json({ ok: true, items: r.results }, 200, { "Cache-Control": "no-store" });
+}
+/** per level: how many told us, how many passed there, and the same people's best level exam here @param {Env} env */
+async function officialAll(env) {
+  const r = await env.DB.prepare(`SELECT o.level, o.inst, o.day, o.score, o.passed, u.id uid, u.name, (SELECT MAX(e.score) FROM exams e WHERE e.user_id = o.user_id AND e.level = o.level AND substr(e.created, 1, 10) <= o.day) here,
+    (SELECT MAX(e.passed = 1) FROM exams e WHERE e.user_id = o.user_id AND e.level = o.level AND substr(e.created, 1, 10) <= o.day) hp FROM official_results o JOIN users u ON u.id = o.user_id AND u.role = 'student' ORDER BY o.day DESC LIMIT 2000`).all()
+    .catch((/** @type {any} */ e) => { if (/no such table/i.test(String(e))) return { results: [] }; throw e; });
+  const L = /** @type {any[]} */ (r.results || []), avg = (/** @type {any[]} */ x) => (x.length ? Math.round(x.reduce((a, b) => a + b, 0) / x.length) : null);
+  const levels = OFF_LV.map((lv) => { const X = L.filter((x) => x.level === lv), both = X.filter((x) => x.score != null && x.here != null), ph = X.filter((x) => x.hp === 1);
+    return { level: lv, n: X.length, passed: X.filter((x) => x.passed).length, both: both.length, there: avg(both.map((x) => x.score)), here: avg(both.map((x) => x.here)), hp: ph.length, hpp: ph.filter((x) => x.passed).length }; }).filter((x) => x.n);
+  return { ok: true, levels, items: L.slice(0, 200) };
+}
 /** @param {Env} env */
 async function checkAlarms(env, caps) {
   const s = await getSettings(env), to = (s.alerts || {}).email, hot = caps.filter((c) => c.pct >= 80);
@@ -1154,6 +1222,8 @@ async function adminSession(env, req) {
 /** @param {Env} env @param {number} at */
 async function adminCookie(env, at) { const exp = String(at + 7 * 864e5); return `dda=${exp}.${await hmac(env.SECRET, "admin:" + exp)}; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=${7 * 86400}`; }
 async function adminHash(env) { const r = await env.DB.prepare("SELECT value FROM settings WHERE key = 'admin_hash'").first(); return r ? JSON.parse(r.value) : null; }
+/** the password of the admin: the one set in the panel, else the first one from the secrets. Way out for a forgotten one: delete the row admin_hash of the table settings, the first one works again @param {Env} env @param {string} pw */
+const adminPwOk = async (env, pw) => { const h = await adminHash(env); return h ? safeEq(await pbkdf2(pw, h.salt), h.hash) : !!env.ADMIN_PASSWORD && safeEq(await hmac(env.SECRET, pw), await hmac(env.SECRET, env.ADMIN_PASSWORD)); };
 
 // ---------- handlers ----------
 async function api(req, env, ctx, p) {
@@ -1376,6 +1446,7 @@ async function api(req, env, ctx, p) {
   }
 
   // ----- admin -----
+  if (p === "/api/status" && Mth === "GET") return json(await statusOf(env), 200, { "Cache-Control": "public, max-age=300" });
   if (p === "/api/admin/login" && Mth === "POST") {
     // ten wrong tries in 15 minutes per address; a right login does not count (a training centre shares one address)
     const alKey = "al:" + ip + ":" + Math.floor(Date.now() / 900e3), al = /** @type {any} */ (await env.DB.prepare("SELECT n FROM hits WHERE k = ?1").bind(alKey).first());
@@ -1392,9 +1463,7 @@ async function api(req, env, ctx, p) {
       const pl = `${Date.now() + 7 * 864e5}.trainer.${t.id}`;
       return json({ ok: true, role: "trainer" }, 200, { "Set-Cookie": `dda=${pl}.${await hmac(env.SECRET, "admin:" + pl)}; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=${7 * 86400}` });
     }
-    const h = await adminHash(env);
-    const ok = h ? safeEq(await pbkdf2(pw, h.salt), h.hash) : !!env.ADMIN_PASSWORD && safeEq(await hmac(env.SECRET, pw), await hmac(env.SECRET, env.ADMIN_PASSWORD));
-    if (!ok) { await failed(); return json({ ok: false, error: "كلمة المرور خطأ." }, 403); }
+    if (!(await adminPwOk(env, pw))) { await failed(); return json({ ok: false, error: "كلمة المرور خطأ." }, 403); }
     return json({ ok: true }, 200, { "Set-Cookie": await adminCookie(env, Date.now()) });
   }
   if (p.startsWith("/api/admin/")) {
@@ -1404,7 +1473,7 @@ async function api(req, env, ctx, p) {
     const DB = env.DB;
     if (p.startsWith("/api/admin/shop/")) return staff.can("shop") ? adminShop(req, env, p, staff) : json({ ok: false, error: "متجر الـ PDF يحتاج صلاحية من الأدمن." }, 403);
     const extra = await staffApi(req, env, p, staff); if (extra) return extra;
-    const ROUTE_PERM = { overview: "overview", capacity: "overview", quality: "overview", "client-errors": "overview", questions: "questions", slots: "slots", leads: "slots", packages: "packages" };
+    const ROUTE_PERM = { overview: "overview", capacity: "overview", quality: "overview", official: "overview", "client-errors": "overview", questions: "questions", slots: "slots", leads: "slots", packages: "packages" };
     if (staff.role !== "admin" && p !== "/api/admin/logout" && !staff.can(ROUTE_PERM[p.slice(11)] || "-")) return json({ ok: false, error: "غير مسموح لك بهذه الصفحة. اطلب الصلاحية من الأدمن." }, 403);
     if (p === "/api/admin/logout") {   // also ends the preview («view as student») in this browser (audit #23)
       const r = json({ ok: true }, 200, { "Set-Cookie": "dda=; Path=/; Max-Age=0" }), su = await userSession(env, req).catch(() => null);
@@ -1414,26 +1483,17 @@ async function api(req, env, ctx, p) {
     if (p === "/api/admin/password" && Mth === "POST") {
       const b = await body(req, 2000), pw = String(b.password || "");
       if (pw.length < 10) return json({ ok: false, error: "يجب أن تكون كلمة المرور 10 حروف على الأقل." }, 400);
+      // the present password is asked too: an admin page left open is not enough to take the account over (audit R-20). Wrong tries count like at the sign-in
+      const alKey = "al:" + ip + ":" + Math.floor(Date.now() / 900e3), al = /** @type {any} */ (await DB.prepare("SELECT n FROM hits WHERE k = ?1").bind(alKey).first());
+      if (al && al.n >= 10) return json({ ok: false, error: "محاولات كثيرة، انتظر ربع ساعة." }, 429);
+      if (!(await adminPwOk(env, String(b.old || "")))) { await limited(env, "alf", 1e9, 3600); await limited(env, "al:" + ip, 1e9, 900); return json({ ok: false, error: "كلمة المرور الحالية غير صحيحة." }, 403); }
       const salt = crypto.randomUUID(), at = Date.now();   // every other admin sign-in ends; this browser gets a new one
       await DB.prepare("INSERT INTO settings (key, value) VALUES ('admin_hash', ?1) ON CONFLICT(key) DO UPDATE SET value = excluded.value").bind(JSON.stringify({ salt, hash: await pbkdf2(pw, salt), at })).run();
       return json({ ok: true }, 200, { "Set-Cookie": await adminCookie(env, at) });
     }
-    // how well the school runs right now: everything that waits too long or went wrong, counted in the database (admin overview, «جودة التشغيل»)
-    if (p === "/api/admin/quality" && Mth === "GET") {
-      const one = (/** @type {string} */ sql, /** @type {any[]} */ ...a) => /** @type {Promise<any>} */ (DB.prepare(sql).bind(...a).first().catch(() => null)), d1 = new Date(Date.now() - 864e5).toISOString(), hrs = (/** @type {any} */ at) => (at ? Math.max(0, Math.round((Date.now() - Date.parse(at)) / 36e5)) : 0);
-      const [hw, ms, ex, er, ml, ck, cl, od, ce, bf] = await Promise.all([
-        one(`SELECT COUNT(*) n, MIN(s.created) t FROM submissions s JOIN assignments a ON a.id = s.assignment_id JOIN users u ON u.id = s.user_id WHERE s.status = 'submitted' AND ${LATEST} AND u.role = 'student'`),
-        one("SELECT COUNT(*) n, MIN(m.created) t FROM messages m JOIN users u ON u.id = m.user_id WHERE m.sender = 'student' AND m.seen = 0 AND u.role = 'student'"), one("SELECT COUNT(*) n, MIN(created) t FROM exams WHERE passed = 2"),
-        one("SELECT COUNT(*) n, MAX(at) t FROM service_state WHERE k LIKE 'err:%' AND at > ?1", d1), one("SELECT COUNT(*) n, SUM(status = 'failed') bad FROM mail_log WHERE created > ?1", d1), one("SELECT at t FROM service_state WHERE k = 'tick'"), one("SELECT at t FROM service_state WHERE k = 'clean'"),
-        one("SELECT (SELECT COUNT(*) FROM enrollments WHERE user_id NOT IN (SELECT id FROM users)) + (SELECT COUNT(*) FROM submissions WHERE assignment_id NOT IN (SELECT id FROM assignments)) + (SELECT COUNT(*) FROM (SELECT 1 FROM enrollments WHERE status = 'active' GROUP BY user_id HAVING COUNT(*) > 1)) n"),
-        one("SELECT value v FROM settings WHERE key = 'client_errors'"), bookSyncFails(env).catch(() => [])]);
-      let ceN = 0; try { ceN = ce ? JSON.parse(ce.v).filter((/** @type {any} */ x) => x.at > d1).length : 0; } catch {}
-      const it = (/** @type {string} */ k, /** @type {number} */ n, /** @type {number} */ h, /** @type {boolean} */ bad) => ({ k, n, h, ok: !bad });
-      const items = [it("hw", hw ? hw.n : 0, hrs(hw && hw.t), hrs(hw && hw.t) > 48), it("msg", ms ? ms.n : 0, hrs(ms && ms.t), hrs(ms && ms.t) > 48), it("exam", ex ? ex.n : 0, hrs(ex && ex.t), hrs(ex && ex.t) > 72), it("err", er ? er.n : 0, 0, !!(er && er.n)), it("ce", ceN, 0, ceN > 0), it("mail", int(ml && ml.bad), 0, int(ml && ml.bad) > 0),
-        it("books", bf.length, 0, bf.length > 0), it("data", od ? od.n : 0, 0, !!(od && od.n)), it("tick", 0, ck ? hrs(ck.t) : -1, !ck || hrs(ck.t) > 1), it("clean", 0, cl ? hrs(cl.t) : -1, !cl || hrs(cl.t) > 72)];
-      return json({ ok: true, at: now(), good: items.filter((x) => x.ok).length, items, mails: ml ? ml.n : 0 }, 200, { "Cache-Control": "no-store" });
-    }
-    if (p === "/api/admin/capacity") { const caps = await capacity(env, true); const hot = await checkAlarms(env, caps); return json({ ok: true, caps, hot: hot.map((h) => h.key) }); }
+    if (p === "/api/admin/official" && Mth === "GET") return json(await officialAll(env), 200, { "Cache-Control": "no-store" });
+    if (p === "/api/admin/quality" && Mth === "GET") return json(await quality(env), 200, { "Cache-Control": "no-store" });
+    if (p === "/api/admin/capacity") { const caps = await capacity(env, true); const hot = await checkAlarms(env, caps); ctx.waitUntil(qualityMail(env).catch(() => {})); return json({ ok: true, caps, hot: hot.map((h) => h.key) }); }
     if (p === "/api/admin/overview") {
       const q = (/** @type {string} */ sql, /** @type {any[]} */ ...a) => /** @type {Promise<any>} */ (DB.prepare(sql).bind(...a).first());
       const day = new Date(Date.now() - 864e5).toISOString(), week = new Date(Date.now() - 7 * 864e5).toISOString(), today = new Date().toISOString().slice(0, 10);
@@ -1675,23 +1735,76 @@ const EXAM2 = {
     s: "Halten Sie einen Vortrag (ca. 3 Minuten): „Ständige Erreichbarkeit – Fortschritt oder Belastung?“ Gliedern Sie den Vortrag, nennen Sie Beispiele und schließen Sie mit einer begründeten Einschätzung.",
   },
 };
-/** what the writing and the speaking part of an exam have to deal with: [form 1, form 2] of w(riting) and s(peaking); each point needs a quote from the answer */
+// The third form (audit R-08): somebody who takes a level exam three times never sees a question again.
+const EXAM3 = {
+  A1: {
+    g: [["Meine Eltern ___ in Kairo.", ["wohnt", "wohnen", "wohnst"], 1], ["Hast du Geschwister? – Ja, ich habe ___ Bruder.", ["ein", "eine", "einen"], 2], ["___ ist dein Geburtstag? – Im Mai.", ["Wann", "Wo", "Wer"], 0], ["Nach dem Essen ___ wir einen Tee.", ["trinkt", "trinkst", "trinken"], 2],
+      ["Ich fahre jeden Tag ___ dem Bus zur Arbeit.", ["zu", "mit", "auf"], 1], ["Das ist Herr Weber und das ist ___ Frau.", ["sein", "seine", "seinen"], 1], ["Am Sonntag bin ich zu Hause. Ich arbeite ___.", ["nicht", "kein", "keine"], 0], ["___ Sie bitte das Formular aus!", ["Füllt", "Füllen", "Füll"], 1]],
+    r: { text: "Liebe Eltern,\nam Mittwoch machen wir mit der Klasse einen Ausflug in den Zoo. Wir treffen uns um halb neun vor der Schule und fahren mit dem Zug. Ihr Kind braucht feste Schuhe, ein Brot und etwas zu trinken. Der Ausflug kostet 8 Euro. Um 15 Uhr sind wir wieder an der Schule.\nViele Grüße\nAnna Koch",
+      items: [["Die Klasse fährt am Mittwoch in den Zoo.", ["richtig", "falsch"], 0], ["Die Kinder treffen sich am Bahnhof.", ["richtig", "falsch"], 1], ["Die Kinder brauchen etwas zu trinken.", ["richtig", "falsch"], 0], ["Wann kommt die Klasse zurück?", ["Um 8:30 Uhr", "Um 13 Uhr", "Um 15 Uhr"], 2]] },
+    h: [{ lines: [["A", "Guten Tag, Frau Salem, hier ist die Zahnarztpraxis Berger. Ihr Termin am Dienstag um zehn Uhr geht leider nicht. Können Sie am Mittwoch um elf Uhr kommen? Bitte rufen Sie uns an."]], items: [["Wer ruft an?", ["Eine Schule", "Eine Zahnarztpraxis", "Eine Freundin"], 1], ["Wann ist der neue Termin?", ["Am Dienstag um 10 Uhr", "Am Mittwoch um 10 Uhr", "Am Mittwoch um 11 Uhr"], 2]] },
+      { lines: [["A", "Entschuldigung, wo ist hier die Post?"], ["B", "Gehen Sie geradeaus und dann die zweite Straße links. Die Post ist neben der Bäckerei."], ["A", "Ist das weit?"], ["B", "Nein, nur fünf Minuten zu Fuß."]], items: [["Wo ist die Post?", ["Neben der Bäckerei", "Neben dem Bahnhof", "Neben der Schule"], 0], ["Wie lange geht man zu Fuß?", ["2 Minuten", "5 Minuten", "15 Minuten"], 1]] }],
+    w: "Sie möchten eine Freundin zum Essen einladen. Schreiben Sie ihr eine kurze Nachricht: An welchem Tag und um wie viel Uhr? Was kochen Sie? (ca. 30 Wörter)",
+    s: "Erzählen Sie vom Einkaufen und Essen: Wo kaufen Sie ein? Was essen und trinken Sie gern? Was essen Sie zum Frühstück?",
+  },
+  A2: {
+    g: [["Wir haben uns im Urlaub gut ___.", ["erholt", "erholen", "erholte"], 0], ["Er kommt heute nicht, ___ er keine Zeit hat.", ["denn", "weil", "deshalb"], 1], ["Das Kleid gefällt ___ sehr. Ich nehme es.", ["mich", "ich", "mir"], 2], ["Das Bild hängt an ___ Wand.", ["die", "der", "den"], 1],
+      ["Von allen Städten gefällt mir Wien ___.", ["am besten", "besser", "gut"], 0], ["Wir warten schon seit zwanzig Minuten ___ den Bus.", ["auf", "an", "für"], 0], ["___ ich ein Kind war, hatten wir einen Hund.", ["Wenn", "Als", "Wann"], 1], ["Es ist kalt. Du ___ eine warme Jacke anziehen.", ["sollte", "solltet", "solltest"], 2]],
+    r: { text: "Hallo zusammen,\nunser Sportverein sucht neue Mitglieder! Jeden Dienstag und Donnerstag spielen wir von 18 bis 20 Uhr Volleyball in der Halle am Stadtpark. Sie müssen nicht gut spielen können, bei uns lernen auch Anfänger schnell. Die ersten zwei Male sind kostenlos, danach zahlt man 12 Euro im Monat. Bringen Sie bitte Sportschuhe für die Halle mit. In den Schulferien ist kein Training.\nBis bald!\nMarkus Lange",
+      items: [["Man kann zweimal pro Woche trainieren.", ["richtig", "falsch"], 0], ["Nur gute Spieler dürfen mitmachen.", ["richtig", "falsch"], 1], ["Auch in den Schulferien gibt es Training.", ["richtig", "falsch"], 1], ["Was kostet das erste Training?", ["2 Euro", "12 Euro", "Nichts"], 2]] },
+    h: [{ lines: [["A", "Hallo Nadia, hier ist Paul. Ich stehe noch im Stau und komme erst um halb acht. Geh bitte schon ins Restaurant, ich habe einen Tisch am Fenster reserviert. Bis gleich!"]], items: [["Warum kommt Paul später?", ["Er hat den Bus verpasst.", "Er muss länger arbeiten.", "Er steht im Stau."], 2], ["Was soll Nadia tun?", ["Schon ins Restaurant gehen", "Vor dem Restaurant warten", "Einen Tisch reservieren"], 0]] },
+      { lines: [["A", "Guten Tag, ich habe diese Kaffeemaschine letzte Woche gekauft, aber sie funktioniert nicht."], ["B", "Das tut mir leid. Haben Sie die Rechnung dabei?"], ["A", "Ja, hier. Kann ich mein Geld zurückbekommen?"], ["B", "Natürlich. Oder möchten Sie lieber ein neues Gerät?"], ["A", "Nein danke, lieber das Geld."]], items: [["Was ist das Problem?", ["Die Maschine war zu teuer.", "Die Maschine ist kaputt.", "Die Rechnung fehlt."], 1], ["Was möchte die Person?", ["Ihr Geld zurück", "Eine neue Maschine", "Eine Reparatur"], 0]] }],
+    w: "Sie sind in eine neue Wohnung umgezogen. Schreiben Sie einem Freund: Wie ist die Wohnung? Wer hat Ihnen beim Umzug geholfen? Wann kann er Sie besuchen? (ca. 50 Wörter)",
+    s: "Erzählen Sie von einem Fest in Ihrer Familie: Was haben Sie gefeiert? Wer war da? Was haben Sie gegessen und gemacht?",
+  },
+  B1: {
+    g: [["Das ist der Nachbar, ___ uns beim Umzug geholfen hat.", ["der", "den", "dem"], 0], ["___ Sie mir bitte sagen, wie ich zum Rathaus komme?", ["Konnten", "Könnten", "Gekonnt"], 1], ["Die Rechnung ___ schon gestern bezahlt.", ["wurde", "würde", "worden"], 0], ["Ich habe vergessen, die Tür ___.", ["abschließen", "abgeschlossen", "abzuschließen"], 2],
+      ["Er ist erkältet. ___ geht er heute schwimmen.", ["Obwohl", "Trotzdem", "Weil"], 1], ["Sie arbeitet in einem Büro ___ der Nähe des Bahnhofs.", ["in", "an", "bei"], 0], ["Viele Leute ärgern sich ___ die lauten Autos.", ["auf", "über", "für"], 1], ["Das ist das Auto ___ Chefs.", ["meinem", "meinen", "meines"], 2]],
+    r: { text: "Immer mehr Menschen kaufen ihre Lebensmittel direkt beim Bauernhof. Manche Höfe haben einen eigenen Laden, andere stellen Automaten auf, an denen man rund um die Uhr Eier, Milch oder Kartoffeln bekommt. Die Kunden schätzen vor allem, dass sie wissen, woher die Produkte kommen. Für die Landwirte lohnt es sich ebenfalls: Weil kein Händler dazwischen ist, bleibt ihnen mehr vom Verkaufspreis. Allerdings liegen viele Höfe weit außerhalb der Städte. Wer für ein paar Eier zwanzig Kilometer mit dem Auto fährt, tut der Umwelt damit keinen Gefallen. Einige Höfe liefern ihre Waren deshalb einmal in der Woche in die Stadt.",
+      items: [["An den Automaten kann man auch nachts einkaufen.", ["richtig", "falsch"], 0], ["Was ist den Kunden besonders wichtig?", ["Dass die Produkte billiger sind", "Dass sie die Herkunft kennen", "Dass der Hof in der Nähe liegt"], 1], ["Warum bleibt den Landwirten mehr Geld?", ["Weil sie höhere Preise verlangen", "Weil sie mehr Produkte anbieten", "Weil kein Händler mitverdient"], 2], ["Was machen einige Höfe für Kunden in der Stadt?", ["Sie bringen die Waren dorthin.", "Sie eröffnen dort neue Läden.", "Sie bezahlen ihnen die Fahrt."], 0]] },
+    h: [{ lines: [["A", "Liebe Hörerinnen und Hörer, am kommenden Samstag öffnet das neue Schwimmbad im Stadtteil Nord. Zur Eröffnung ist der Eintritt für alle frei. Ab Sonntag zahlen Erwachsene fünf Euro, Kinder unter sechs Jahren kommen weiterhin kostenlos hinein."]], items: [["Was kostet der Eintritt am Samstag?", ["Fünf Euro", "Nichts", "Das wird nicht gesagt."], 1], ["Für wen ist der Eintritt auch später kostenlos?", ["Für Kinder unter sechs", "Für alle Familien", "Für Leute aus dem Stadtteil"], 0]] },
+      { lines: [["A", "Stimmt es, dass du jetzt eine Weiterbildung machst?"], ["B", "Ja, abends, zweimal in der Woche. Ich möchte später in der Buchhaltung arbeiten."], ["A", "Ist das nicht zu viel neben dem Job?"], ["B", "Manchmal schon. Aber meine Firma bezahlt den Kurs, und an diesen Abenden passt meine Mutter auf die Kinder auf."]], items: [["Was möchte die Person später machen?", ["In der Buchhaltung arbeiten", "Eine eigene Firma gründen", "Abends unterrichten"], 0], ["Wer bezahlt den Kurs?", ["Die Person selbst", "Die Mutter", "Die Firma"], 2]] }],
+    w: "In einem Forum wird diskutiert: „Sollten Geschäfte auch am Sonntag geöffnet sein?“ Schreiben Sie Ihre Meinung mit Gründen und einem Beispiel. (ca. 80 Wörter)",
+    s: "Sie möchten mit einer Nachbarin ein Sommerfest für Ihr Haus organisieren. Machen Sie Vorschläge: Wann und wo feiern Sie? Wer bringt was mit? Was machen Sie mit den Kindern? Begründen Sie.",
+  },
+  B2: {
+    g: [["Weder der Chef ___ die Kollegin wusste davon.", ["oder", "noch", "und"], 1], ["Die ___ Preise machen vielen Familien Sorgen.", ["gestiegene", "steigende", "steigenden"], 2], ["Ohne deine Hilfe ___ ich den Zug sicher verpasst.", ["würde", "hätte", "wäre"], 1], ["Er soll die Unterlagen so schnell wie möglich ___.", ["einreichen", "einzureichen", "eingereicht"], 0],
+      ["Das Konzert findet nur statt, ___ genügend Karten verkauft werden.", ["trotzdem", "sodass", "sofern"], 2], ["Der Erfolg des Projekts hängt ___ der Finanzierung ab.", ["von", "an", "mit"], 0], ["Die Sitzung, an ___ alle teilnahmen, dauerte drei Stunden.", ["die", "der", "deren"], 1], ["Das Formular ist bis Montag ___.", ["auszufüllen", "ausfüllen", "ausfüllend"], 0]],
+    r: { text: "Viele Städte pflanzen inzwischen Bäume, begrünen Dächer und entfernen Asphalt. Der Grund sind die zunehmend heißen Sommer: Beton und Asphalt speichern die Wärme, sodass es in dicht bebauten Vierteln nachts deutlich wärmer bleibt als im Umland. Bäume spenden nicht nur Schatten, sondern kühlen die Luft auch, indem sie Wasser verdunsten. Fachleute geben allerdings zu bedenken, dass ein junger Baum diese Wirkung erst nach Jahrzehnten voll entfalte. Wichtiger als jede Neupflanzung sei es daher, alte Bäume zu erhalten. Gerade das scheitere jedoch oft daran, dass unter den Straßen Leitungen verlaufen und niemand auf Parkplätze verzichten will.",
+      items: [["In dicht bebauten Vierteln kühlt es nachts stärker ab als im Umland.", ["richtig", "falsch"], 1], ["Wie kühlen Bäume laut Text die Luft?", ["Sie halten den Wind ab.", "Sie verdunsten Wasser.", "Sie speichern die Wärme."], 1], ["Was ist laut den Fachleuten am wichtigsten?", ["Alte Bäume zu erhalten", "Möglichst viele junge Bäume zu pflanzen", "Dächer zu begrünen"], 0], ["Was macht den Schutz alter Bäume schwierig?", ["Die Kosten für das Wasser", "Die Meinung der Anwohner", "Leitungen und Parkplätze"], 2]] },
+    h: [{ lines: [["A", "Die Stadtbibliothek verzichtet ab Januar auf Mahngebühren. Wer Bücher zu spät zurückbringt, muss künftig nichts mehr zahlen, kann aber so lange nichts Neues ausleihen. Die Leitung hofft, dass dadurch wieder mehr Familien mit geringem Einkommen die Bibliothek nutzen. Kritiker befürchten längere Wartezeiten bei beliebten Titeln."]], items: [["Was gilt künftig, wenn man ein Buch zu spät zurückbringt?", ["Man zahlt eine höhere Gebühr.", "Man verliert seinen Ausweis.", "Man kann vorerst nichts ausleihen."], 2], ["Was befürchten die Kritiker?", ["Dass man länger auf Bücher warten muss", "Dass weniger Familien kommen", "Dass die Bibliothek schließt"], 0]] },
+      { lines: [["A", "Unser Sohn will nach dem Abitur erst einmal ein Jahr ins Ausland. Ich finde, er verliert damit nur Zeit."], ["B", "Das würde ich nicht so sehen. Viele wissen danach viel genauer, was sie studieren wollen."], ["A", "Und wer bezahlt das Ganze?"], ["B", "Unsere Tochter hat damals vor Ort gearbeitet. Wir haben nur den Flug übernommen."]], items: [["Welche Meinung hat die erste Person?", ["Das Auslandsjahr ist verlorene Zeit.", "Das Auslandsjahr ist zu gefährlich.", "Das Auslandsjahr hilft bei der Studienwahl."], 0], ["Womit hat die Tochter ihren Aufenthalt vor allem bezahlt?", ["Mit einem Stipendium", "Mit eigener Arbeit", "Mit einem Kredit"], 1]] }],
+    w: "Ihre Gemeinde möchte die Bibliothek schließen, um Geld zu sparen. Schreiben Sie einen Leserbrief an die Lokalzeitung: Nehmen Sie Stellung, nennen Sie Vor- und Nachteile und machen Sie einen eigenen Vorschlag. (ca. 150 Wörter)",
+    s: "Halten Sie einen kurzen Vortrag (ca. 2 Minuten): „Sollten Hausaufgaben an Schulen abgeschafft werden?“ Nennen Sie Argumente und Ihre Meinung.",
+  },
+  C1: {
+    g: [["___ der Tatsache, dass die Zahlen sinken, sind neue Maßnahmen nötig.", ["Angesichts", "Zwecks", "Mittels"], 0], ["Der Vorschlag stieß ___ breite Zustimmung.", ["an", "auf", "gegen"], 1], ["Die Ergebnisse sind nicht ohne Weiteres auf andere Länder ___.", ["übertragend", "zu übertragend", "übertragbar"], 2], ["Er tat, als ___ ihn die Kritik nicht berührt.", ["hätte", "hat", "wäre"], 0],
+      ["Die Sitzung wurde vertagt, ___ nicht alle Mitglieder anwesend waren.", ["da", "sodass", "obschon"], 0], ["Bei der Planung muss man auch die Kosten in ___ ziehen.", ["Kauf", "Betracht", "Kraft"], 1], ["Das neue Gesetz betrifft alle, ___ Einkommen unter dieser Grenze liegt.", ["deren", "dessen", "denen"], 0], ["Hier ___ es sich um einen Irrtum handeln, ganz sicher ist das aber nicht.", ["darf", "durfte", "dürfte"], 2]],
+    r: { text: "Dass Straßennamen geändert werden, sorgt vielerorts für Streit. Befürworter argumentieren, eine Straße nach jemandem zu benennen sei eine Ehrung; wer diese Ehrung nach heutigem Wissen nicht verdiene, dürfe sie auch wieder verlieren. Gegner wenden ein, mit dem Namen verschwinde zugleich ein Stück Geschichte aus dem Alltag. Einige Städte gehen daher einen Mittelweg: Sie behalten das Schild, ergänzen es jedoch um eine Tafel, die über die Person aufklärt. Ob solche Tafeln überhaupt gelesen werden, ist allerdings kaum untersucht. Für die Anwohner stehen ohnehin meist praktische Fragen im Vordergrund, etwa der Aufwand, neue Papiere zu beantragen.",
+      items: [["Für die Befürworter ist es eine Ehrung, eine Straße nach jemandem zu benennen.", ["richtig", "falsch"], 0], ["Was wenden die Gegner ein?", ["Die Kosten seien zu hoch.", "Geschichte verschwinde aus dem Alltag.", "Straßen seien schwerer zu finden."], 1], ["Worin besteht der Mittelweg?", ["Der Name bleibt und wird erklärt.", "Die Straße bekommt zwei Namen.", "Die Anwohner stimmen darüber ab."], 0], ["Was steht im Text über die Wirkung der Tafeln?", ["Sie ist eindeutig belegt.", "Sie ist enttäuschend.", "Man weiß darüber wenig."], 2]] },
+    h: [{ lines: [["B", "Guten Abend. Wenn wir über Einsamkeit reden, denken viele an ältere Menschen. Befragungen zeigen jedoch, dass sich auch viele junge Erwachsene einsam fühlen, häufig nach einem Umzug. Ratgeber empfehlen dann, mehr auszugehen. Ich halte das für zu einfach. Was hilft, sind regelmäßige Anlässe, bei denen man immer wieder dieselben Leute trifft."]], items: [["Wann fühlen sich junge Erwachsene laut dem Vortrag häufig einsam?", ["Nach einem Umzug", "Bei viel Stress im Beruf", "Während einer Krankheit"], 0], ["Was hält der Redner für hilfreich?", ["Häufiger auszugehen", "Ratgeber zu lesen", "Regelmäßige Treffen mit denselben Menschen"], 2]] },
+      { lines: [["A", "Wir überlegen, in der Firma nur noch Bewerbungen ohne Foto und Namen anzunehmen. Dann zählt allein die Qualifikation."], ["B", "Im ersten Schritt ja. Spätestens im Gespräch sieht man die Leute aber doch."], ["A", "Immerhin werden dann mehr Menschen überhaupt eingeladen."], ["B", "Da gebe ich dir recht. Nur sollten wir die Gespräche ebenfalls verändern und zum Beispiel allen die gleichen Fragen stellen."]], items: [["Was spricht laut der ersten Person für das Verfahren?", ["Es geht schneller.", "Mehr Menschen bekommen eine Einladung.", "Es kostet weniger."], 1], ["Was schlägt die zweite Person vor?", ["Allen die gleichen Fragen zu stellen", "Auf Gespräche ganz zu verzichten", "Fotos doch wieder zu verlangen"], 0]] }],
+    w: "In einem Forum wird diskutiert: „Sollte der Staat festlegen, wie viel Zucker Lebensmittel enthalten dürfen?“ Schreiben Sie einen Beitrag: Erläutern Sie das Problem, wägen Sie Argumente ab, beziehen Sie sich auf Ihr Land und begründen Sie Ihre Position. (ca. 230 Wörter)",
+    s: "Halten Sie einen Vortrag (ca. 3 Minuten): „Reisen in ferne Länder – Bereicherung oder Belastung für die Umwelt?“ Gliedern Sie den Vortrag, nennen Sie Beispiele und schließen Sie mit einer begründeten Einschätzung.",
+  },
+};
+/** what the writing and the speaking part of an exam have to deal with: [form 1, form 2, form 3] of w(riting) and s(peaking); each point needs a quote from the answer */
 const EXAM_POINTS = /** @type {Record<string, { w: string[][], s: string[][] }>} */ ({
-  A1: { w: [["Was hat die Person? (Krankheit)", "Wann kommt sie wieder?"], ["Wann treffen sie sich?", "Wo treffen sie sich?", "Was soll der Freund mitbringen?"]], s: [["Sich vorstellen", "Wann aufstehen?", "Vormittag und Abend"], ["Familie", "Wohnung und Zimmer", "Wochenende zusammen"]] },
-  A2: { w: [["Wer war da?", "Was haben sie gemacht?", "Das schönste Geschenk"], ["Was hatte die Person? (Krankheit)", "Was hat sie zu Hause gemacht?", "Eine Bitte an die Freundin"]], s: [["Wo hat die Person als Kind gewohnt?", "Was hat sie gern gemacht?"], ["Wohin und mit wem?", "Was hat die Person dort gemacht?", "Was hat ihr gefallen?"]] },
-  B1: { w: [["Eigene Meinung zum ehrenamtlichen Jahr", "Gründe", "Ein Beispiel"], ["Eigene Meinung zum Handy für Kinder", "Gründe", "Ein Beispiel"]], s: [["Vorschläge für das Geschenk", "Wer kümmert sich um was?", "Begründung"], ["Wohin geht der Ausflug?", "Wie kommt man dorthin?", "Wer kümmert sich um das Essen?", "Begründung"]] },
-  B2: { w: [["Stellung zur autofreien Innenstadt", "Ein Vorteil", "Ein Nachteil", "Eigener Vorschlag"], ["Stellung zum kostenlosen Mittagessen an Schulen", "Ein Vorteil", "Ein Nachteil", "Eigener Vorschlag"]], s: [["Argumente zur bezahlten Weiterbildung", "Eigene Meinung"], ["Argumente zum kostenlosen Nahverkehr", "Eigene Meinung"]] },
-  C1: { w: [["Erläuterung des Problems (Reparaturcafés, neue Geräte)", "Argumente dafür und dagegen", "Bezug zum eigenen Land", "Begründete Position"], ["Erläuterung des Problems (kostenlose Museen, Sparen)", "Argumente dafür und dagegen", "Bezug zum eigenen Land", "Begründete Position"]], s: [["Gliederung oder Einleitung", "Ein Beispiel zum lebenslangen Lernen", "Begründete Einschätzung"], ["Gliederung oder Einleitung", "Ein Beispiel zur ständigen Erreichbarkeit", "Begründete Einschätzung"]] },
+  A1: { w: [["Was hat die Person? (Krankheit)", "Wann kommt sie wieder?"], ["Wann treffen sie sich?", "Wo treffen sie sich?", "Was soll der Freund mitbringen?"], ["An welchem Tag?", "Um wie viel Uhr?", "Was wird gekocht?"]], s: [["Sich vorstellen", "Wann aufstehen?", "Vormittag und Abend"], ["Familie", "Wohnung und Zimmer", "Wochenende zusammen"], ["Wo einkaufen?", "Was isst und trinkt die Person gern?", "Frühstück"]] },
+  A2: { w: [["Wer war da?", "Was haben sie gemacht?", "Das schönste Geschenk"], ["Was hatte die Person? (Krankheit)", "Was hat sie zu Hause gemacht?", "Eine Bitte an die Freundin"], ["Wie ist die Wohnung?", "Wer hat beim Umzug geholfen?", "Wann kann der Freund kommen?"]], s: [["Wo hat die Person als Kind gewohnt?", "Was hat sie gern gemacht?"], ["Wohin und mit wem?", "Was hat die Person dort gemacht?", "Was hat ihr gefallen?"], ["Welches Fest?", "Wer war da?", "Was haben sie gegessen und gemacht?"]] },
+  B1: { w: [["Eigene Meinung zum ehrenamtlichen Jahr", "Gründe", "Ein Beispiel"], ["Eigene Meinung zum Handy für Kinder", "Gründe", "Ein Beispiel"], ["Eigene Meinung zu Geschäften am Sonntag", "Gründe", "Ein Beispiel"]], s: [["Vorschläge für das Geschenk", "Wer kümmert sich um was?", "Begründung"], ["Wohin geht der Ausflug?", "Wie kommt man dorthin?", "Wer kümmert sich um das Essen?", "Begründung"], ["Wann und wo ist das Fest?", "Wer bringt was mit?", "Etwas für die Kinder", "Begründung"]] },
+  B2: { w: [["Stellung zur autofreien Innenstadt", "Ein Vorteil", "Ein Nachteil", "Eigener Vorschlag"], ["Stellung zum kostenlosen Mittagessen an Schulen", "Ein Vorteil", "Ein Nachteil", "Eigener Vorschlag"], ["Stellung zur Schließung der Bibliothek", "Ein Vorteil", "Ein Nachteil", "Eigener Vorschlag"]], s: [["Argumente zur bezahlten Weiterbildung", "Eigene Meinung"], ["Argumente zum kostenlosen Nahverkehr", "Eigene Meinung"], ["Argumente zu Hausaufgaben", "Eigene Meinung"]] },
+  C1: { w: [["Erläuterung des Problems (Reparaturcafés, neue Geräte)", "Argumente dafür und dagegen", "Bezug zum eigenen Land", "Begründete Position"], ["Erläuterung des Problems (kostenlose Museen, Sparen)", "Argumente dafür und dagegen", "Bezug zum eigenen Land", "Begründete Position"], ["Erläuterung des Problems (Zucker in Lebensmitteln, Vorgaben des Staates)", "Argumente dafür und dagegen", "Bezug zum eigenen Land", "Begründete Position"]], s: [["Gliederung oder Einleitung", "Ein Beispiel zum lebenslangen Lernen", "Begründete Einschätzung"], ["Gliederung oder Einleitung", "Ein Beispiel zur ständigen Erreichbarkeit", "Begründete Einschätzung"], ["Gliederung oder Einleitung", "Ein Beispiel zu Reisen in ferne Länder", "Begründete Einschätzung"]] },
 });
 /** @param {string} lv @param {number} form @param {"w"|"s"} k */
-const examRef = (lv, form, k) => { const n = k === "w" ? +((/ca\. (\d+) Wörter/.exec(examForm(lv, form).w) || [])[1] || 0) : 0; return { points: EXAM_POINTS[lv][k][form % 2], ...(n ? { words: [Math.round(n * 0.8), Math.round(n * 1.5)] } : {}) }; };
-/** the questions of one attempt @param {string} lv @param {number} [form] 0 or 1 */
-const examForm = (lv, form = 0) => /** @type {any} */ (form % 2 ? EXAM2 : EXAM)[lv];
-/** first exam: form 1, the repetition: form 2, and so on @param {D1Database} DB @param {any} att */
+const examRef = (lv, form, k) => { const n = k === "w" ? +((/ca\. (\d+) Wörter/.exec(examForm(lv, form).w) || [])[1] || 0) : 0; return { points: EXAM_POINTS[lv][k][form % 3], ...(n ? { words: [Math.round(n * 0.8), Math.round(n * 1.5)] } : {}) }; };
+/** the questions of one attempt @param {string} lv @param {number} [form] 0, 1 or 2 */
+const examForm = (lv, form = 0) => /** @type {any} */ ([EXAM, EXAM2, EXAM3][form % 3])[lv];
+/** first exam: form 1, the repetition: form 2, then form 3, then from the start again @param {D1Database} DB @param {any} att */
 async function formOf(DB, att) {
   if (!att) return 0;
   const r = /** @type {any} */ (await DB.prepare("SELECT (SELECT COUNT(*) FROM exam_attempts WHERE user_id = ?1 AND level = ?2 AND id < ?3 AND submitted IS NOT NULL AND COALESCE(exam_id, -1) <> 0) a, (SELECT COUNT(*) FROM exams WHERE user_id = ?1 AND level = ?2) e").bind(att.user_id, att.level, att.id).first());
-  return Math.max(r.a, r.e) % 2;
+  return Math.max(r.a, r.e) % 3;
 }
 const DEFAULT_ASSIGNMENTS = {
   A1: [["Ich stelle mich vor", "Schreiben Sie 5–6 Sätze über sich: Name, Herkunft, Wohnort, Sprachen, Hobbys. Nehmen Sie den Text danach als Sprachnachricht auf."], ["Mein Tag", "Beschreiben Sie Ihren Tagesablauf mit Uhrzeiten (mindestens 6 Sätze). Sprechen Sie ihn danach laut."], ["Einkaufen", "Schreiben Sie einen Einkaufszettel für ein Abendessen mit Freunden und einen kurzen Dialog im Supermarkt."]],
@@ -2823,7 +2936,7 @@ async function studentFile(env, u) {
     const m = /^([ABC][12])#(\d)$/.exec(w.item || ""); w.t = m ? `Probeprüfung ${m[1]} · ${m[2]}` : T[w.item] || w.item; }
   const nt = /** @type {Record<string, any[]>} */ ({}); await noteTables(DB); for (const n of await q("SELECT * FROM work_notes WHERE user_id = ?1 ORDER BY id")) (nt[n.src + "/" + n.src_id] = nt[n.src + "/" + n.src_id] || []).push(noteRow(n));
   for (const c of cycles) for (const x of c.les) x[4] = T[x[1]] || x[1];
-  return { user: { id: u.id, name: u.name }, cycles, notes: nt, books, work, subs: subs.map((x) => ({ ...x, text: bookTxt(x.text, x.ref), ai: aiView(x.ai, x.text, "ar") })), exams: ex.map((x) => ({ ...x, detail: J(x.detail) })), reading: rd, words: { bank, saved: (vc[0] || {}).n || 0, known: (vc[0] || {}).k || 0, course: Object.keys(L.words || {}).length } };
+  return { user: { id: u.id, name: u.name }, cycles, notes: nt, books, work, subs: subs.map((x) => ({ ...x, text: bookTxt(x.text, x.ref), ai: aiView(x.ai, x.text, "ar") })), exams: ex.map((x) => ({ ...x, detail: J(x.detail) })), official: await q("SELECT level, inst, day, score, passed FROM official_results WHERE user_id = ?1 ORDER BY day DESC"), reading: rd, words: { bank, saved: (vc[0] || {}).n || 0, known: (vc[0] || {}).k || 0, course: Object.keys(L.words || {}).length } };
 }
 // one student's days: every try, saved change, homework, session, exam and message, newest first
 /** @param {D1Database} DB @param {any} u @param {string} from */
@@ -3940,13 +4053,15 @@ async function examStatus(env, uid, level) {
   await courseTables(env); const as = (await assignmentsFor(env, level)).filter((/** @type {any} */ a) => a.required);
   // the same rule as the course page (courseState): normally a hand-in counts; with COURSE_FINAL_GRADES the last hand-in must be reviewed and good enough
   const lastQ = () => env.DB.prepare(`SELECT * FROM exams WHERE user_id = ?1 AND level = ?2 AND created > ${SINCE("?1", "?2")} ORDER BY id DESC LIMIT 1`).bind(uid, level).first(); soon(env, lastQ);
+  // «rules.exam_review» (admin, settings): the owner may ask that the trainer has seen every homework first; off = handing it in is enough
+  let seen = false; try { seen = !!JSON.parse(/** @type {any} */ (await env.DB.prepare("SELECT value FROM settings WHERE key = 'rules'").first()).value).exam_review; } catch {}
   const strict = env.COURSE_FINAL_GRADES === "1", lastS = new Map((await env.DB.prepare(`SELECT id, assignment_id, status, grade, ai FROM submissions WHERE user_id = ?1 AND created > ${SINCE("?1", "?2")} ORDER BY id`).bind(uid, level).all()).results.map((/** @type {any} */ x) => [x.assignment_id, x]));
-  const done = [...lastS.values()].filter((x) => (strict ? hwMark(x, true).st === "pass" : x.status !== "redo")).map((x) => x.assignment_id);
-  const open = as.filter((a) => !done.includes(a.id)).length;
+  const done = [...lastS.values()].filter((x) => (strict ? hwMark(x, true).st === "pass" : seen ? x.status === "reviewed" : x.status !== "redo")).map((x) => x.assignment_id);
+  const open = as.filter((a) => !done.includes(a.id)).length, unseen = seen ? as.filter((/** @type {any} */ a) => !done.includes(a.id) && lastS.has(a.id) && lastS.get(a.id).status !== "redo").length : 0;
   const last = /** @type {any} */ (await lastQ());
   const pending = !!(last && last.passed === 2), passed = !!(last && last.passed === 1);
   const wait = last && last.passed === 0 ? Math.max(0, Date.parse(last.created) + 3 * 864e5 - Date.now()) : 0;
-  return { open, total: as.length, eligible: open === 0 && !wait && !pending && !passed, passed, pending, wait_ms: wait, last_score: last && !pending ? last.score : null, ...(passed ? { weak: weakOf(last.detail) } : {}) };
+  return { open, total: as.length, ...(unseen ? { unseen } : {}), eligible: open === 0 && !wait && !pending && !passed, passed, pending, wait_ms: wait, last_score: last && !pending ? last.score : null, ...(passed ? { weak: weakOf(last.detail) } : {}) };
 }
 /** the chosen option of a question: a whole number of one of its options, or -1. Nothing, null, "" and " " are no answer (as numbers they would all be 0, the first option)
  * @param {any} v @param {number} n */
@@ -4802,7 +4917,7 @@ async function studentApi(req, env, p, ctx) {
   }
   async function gradeExam(att) {
     const lv = level, late = !!(att && Date.now() > Date.parse(att.deadline) + EXAM_GRACE_MS);
-    const b = await body(req, 40000), form = att ? await formOf(DB, att) : int(new URL(req.url).searchParams.get("form")) % 2, E = examForm(lv, form), A = b.answers || {};
+    const b = await body(req, 40000), form = att ? await formOf(DB, att) : int(new URL(req.url).searchParams.get("form")) % 3, E = examForm(lv, form), A = b.answers || {};
     const mcItems = [...E.g.map((x, i) => ["g" + i, x[2], x[1].length]), ...E.r.items.map((x, i) => ["r" + i, x[2], x[1].length]), ...E.h.flatMap((c, ci) => c.items.map((x, i) => [`h${ci}_${i}`, x[2], x[1].length]))];
     const parts = { Grammatik: [0, 0], Lesen: [0, 0], Hören: [0, 0] };
     for (const [k, a, n] of mcItems) { const part = k[0] === "g" ? "Grammatik" : k[0] === "r" ? "Lesen" : "Hören"; parts[part][1]++; if (pickOf(A[k], n) === a) parts[part][0]++; }
@@ -4934,6 +5049,7 @@ async function studentApi(req, env, p, ctx) {
     const r = (await DB.prepare(`SELECT f.id, f.level, f.title, f.size, COALESCE(d.n,0) used FROM files f LEFT JOIN downloads d ON d.file_id = f.id AND d.user_id = ?1 WHERE f.level IN (${lvls.map(() => "?").join(",")}) ORDER BY f.level, f.id`).bind(u.id, ...lvls).all()).results;
     return json({ ok: true, files: r, max: 50 });
   }
+  if (p === "/api/me/official") return officialMe(env, u, Mth === "POST" ? await body(req, 1000) : null, isPreview);
   if (p === "/api/me/file") {
     const id = int(new URL(req.url).searchParams.get("id")), f = await DB.prepare("SELECT * FROM files WHERE id = ?1").bind(id).first();
     if (!f || !JSON.parse(enr.levels).includes(f.level)) return json({ ok: false }, 404);
@@ -6596,7 +6712,7 @@ export default {
     if (req.method === "OPTIONS") return bo ? new Response(null, { status: 204, headers: corsH(bo, { "Access-Control-Allow-Methods": "GET, POST", "Access-Control-Allow-Headers": "Content-Type", "Access-Control-Max-Age": "600" }) }) : new Response(null, { status: 403 });
     if (bo) { const r = await api(req, env, ctx, p).catch((/** @type {any} */ e) => oops(req, env, ctx, p, e, dbFault(e) ? 503 : errCode(e))), h = new Headers(r.headers); for (const [k, v] of Object.entries(corsH(bo, {}))) h.set(k, v); return new Response(r.body, { status: r.status, headers: h }); }
     if (Math.random() < 0.1) ctx.waitUntil(meter(env, "req", 10).catch(() => {}));
-    if (Math.random() < 0.005) ctx.waitUntil(capacity(env).then((c) => checkAlarms(env, c)).catch(() => {}));
+    if (Math.random() < 0.005) ctx.waitUntil(capacity(env).then((c) => checkAlarms(env, c)).then(() => qualityMail(env)).catch(() => {}));
     // a short fault of the database is tried once more where that is harmless (reading, saving the progress: it is joined, not added); it is
     // counted, and the person reads what to do instead of «bad request»
     const again = req.method === "GET" ? req : p === "/api/me/learn" ? req.clone() : null;

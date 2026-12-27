@@ -1,0 +1,27 @@
+# Live watch (audit R-18): once a day the live site is looked at from outside. No secrets, nothing is changed. /api/status names only what is
+# technically red (err server errors, books, data, tick scheduled jobs, clean, mail) – no numbers, nothing about people.
+# When a step fails, GitHub mails the owner of the repository, also when the site itself is down and could not send a mail.
+name: Live watch
+on:
+  schedule:
+    - cron: "41 5 * * *"   # daily 05:41 UTC; takes effect once this file is on the default branch
+  workflow_dispatch:
+permissions: { contents: read }
+concurrency: { group: live-watch, cancel-in-progress: true }
+jobs:
+  watch:
+    if: github.repository == 'ahmedhan1/easy-german-b1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Pages and state of the live site
+        run: |
+          bad=0
+          get() { curl -s -o "$2" -w '%{http_code}' --retry 3 --retry-delay 20 --max-time 30 "$1"; }
+          for p in / /app/ /en/ /grammar/ https://books.dabeideutsch.com/; do
+            case $p in http*) u=$p;; *) u=https://dabeideutsch.com$p;; esac
+            c=$(get "$u" /dev/null); echo "$c $u"; [ "$c" = 200 ] || bad=1; done
+          c=$(get https://dabeideutsch.com/api/status s.json); echo "$c /api/status"; cat s.json; echo
+          [ "$c" = 200 ] || bad=1
+          python3 -c "import json,sys; s=json.load(open('s.json')); print('red:', s['red'] or 'nothing'); sys.exit(0 if s['ok'] else 1)" || bad=1
+          exit $bad
