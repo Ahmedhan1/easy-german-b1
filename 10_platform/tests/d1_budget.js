@@ -10,7 +10,9 @@ const call = async (base, u, d, c) => { const r = await fetch(base + u, { method
 (async () => {
   const ts = String(Date.now()).slice(-8), email = `bud${ts}@example.com`, S = (await call(L, '/api/auth/register', { first_name: 'Bud', last_name: 'Get', phone: '010' + ts, email, password: 'secret123', country: 'Egypt', city: 'Cairo', dob: '2000-01-01', gender: 'f', terms: true, consent: true })).c, A = (await call(L, '/api/admin/login', { password: 'local-test-pass-123' })).c;
   const uid = sql(`SELECT id FROM users WHERE email='${email}'`)[0].id; await call(L, '/api/admin/students', { id: uid, action: 'enroll', levels: ['A1', 'A2'], package: 'komplett', months: 12, sessions: 48, course_gate: true }, A);
-  let log = ''; const w = spawn('npx', ['wrangler@4.176.0', 'pages', 'dev', '--port', '8794', '--ip', '127.0.0.1', '--persist-to', path.join(ROOT, '.wrangler/state'), ...BIND, '--binding', 'D1_METER=1', '--binding', 'AI_MOCK=1'], { cwd: ROOT, detached: true, stdio: ['ignore', 'pipe', 'pipe'] }); w.stdout.on('data', (d) => (log += d)); w.stderr.on('data', (d) => (log += d));
+  let log = ''; const w = process.env.SITE === 'platform'
+    ? spawn('bun', ['scripts/start-local.ts'], { cwd: path.join(ROOT, '../platform'), detached: true, stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env, PORT: '8794', D1_METER: '1' } })
+    : spawn('npx', ['wrangler@4.176.0', 'pages', 'dev', '--port', '8794', '--ip', '127.0.0.1', '--persist-to', path.join(ROOT, '.wrangler/state'), ...BIND, '--binding', 'D1_METER=1', '--binding', 'AI_MOCK=1'], { cwd: ROOT, detached: true, stdio: ['ignore', 'pipe', 'pipe'] }); w.stdout.on('data', (d) => (log += d)); w.stderr.on('data', (d) => (log += d));
   try {
     for (let i = 0; i < 80; i++) { if (await fetch(B + '/robots.txt').then((r) => r.ok, () => false)) break; await new Promise((r) => setTimeout(r, 500)); }
     const count = async (u, c) => { await new Promise((r) => setTimeout(r, 400)); log = ''; const r = await call(B, u, null, c); await new Promise((q) => setTimeout(q, 700)); return { r, n: (log.match(/\[meter\] \S+ d1(?:raw|exec)? /g) || []).length, req: (log.match(/\[meter\] \S+ req /g) || []).length }; };

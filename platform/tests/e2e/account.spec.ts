@@ -198,6 +198,20 @@ test("a student registers, signs out, and signs in again with another spelling o
   expect(await callApi(page, "GET", "/api/me")).toBe(200);
 });
 
+test("many requests at the same moment are all answered", async ({ page }) => {
+  await register(page, newPhone());
+  await page.waitForURL((url) => url.pathname === "/app/");
+  const statuses = await page.evaluate(() =>
+    Promise.all(
+      Array.from({ length: 40 }, async (_, n) => {
+        const path = ["/api/me", "/api/me?pre=1&l=en", "/api/me/day", "/api/config"][n % 4] ?? "";
+        return (await fetch(path, { signal: AbortSignal.timeout(20_000) })).status;
+      }),
+    ),
+  );
+  expect(statuses).toEqual(Array.from({ length: 40 }, () => 200));
+});
+
 test("a parent account opens the family area", async ({ page }) => {
   await register(page, newPhone(), "/account/?lang=en&as=parent");
   await page.waitForURL((url) => url.pathname === "/parent/");

@@ -89,7 +89,7 @@ async function browser(H) {
   const b = await chromium.launch();
   for (const [name, opt] of [['desktop', { viewport: { width: 1366, height: 900 } }], ['phone', { ...devices['Pixel 7'] }]]) {
     const ctx = await b.newContext({ ...opt, locale: 'ar-EG' });
-    await ctx.addCookies(H.c.split('; ').map((p) => { const [kk, ...vv] = p.split('='); return { name: kk, value: vv.join('='), url: L }; }));
+    await ctx.addCookies(require('./fixture').browserCookies(H.c, L));
     await ctx.route(/youtube\.com|youtube-nocookie\.com|ytimg\.com/, (r) => r.request().url().includes('iframe_api')
       ? r.fulfill({ contentType: 'text/javascript', body: 'window.YT={Player:function(el,o){this.t=o.playerVars.start;var s=this;setInterval(function(){s.t+=0.25},250);this.getCurrentTime=function(){return s.t};this.seekTo=function(x){s.t=x};this.playVideo=function(){};this.getPlaybackRate=function(){return 1};this.setPlaybackRate=function(){};this.destroy=function(){};this.loadModule=function(){};this.setOption=function(){}}};setTimeout(function(){window.onYouTubeIframeAPIReady&&window.onYouTubeIframeAPIReady()},10);' })
       : r.fulfill({ status: 200, contentType: 'text/html', body: '<html></html>' }));

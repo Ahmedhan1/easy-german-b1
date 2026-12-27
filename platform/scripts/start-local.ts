@@ -29,7 +29,7 @@ const staging = Bun.JSONC.parse(readFileSync(join(ROOT, "wrangler.jsonc"), "utf8
   vars: Record<string, string>;
 };
 
-const configPath = join(ROOT, ".wrangler/local.json");
+const configPath = join(ROOT, `.wrangler/local-${PORT}.json`);
 mkdirSync(join(ROOT, ".wrangler"), { recursive: true });
 writeFileSync(
   configPath,
@@ -53,6 +53,8 @@ writeFileSync(
       ...secrets,
       LEGACY_COOKIES: staging.vars.LEGACY_COOKIES,
       PASSWORD_ITERATIONS: staging.vars.PASSWORD_ITERATIONS,
+      // prints every database query, for tests/d1_budget.js
+      ...(process.env.D1_METER ? { D1_METER: process.env.D1_METER } : {}),
       PUBLIC_ORIGIN: `http://127.0.0.1:${PORT}`,
     },
   }),

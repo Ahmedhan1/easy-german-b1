@@ -4,6 +4,8 @@ const __P = require('path'); const { execSync } = require('child_process');
 const ROOT = __P.resolve(__dirname, '..');
 const STUDENT = { login: process.env.ST_LOGIN || 'nour1795978591827@example.com', password: process.env.ST_PW || 'secret123' };
 const sql = (q) => JSON.parse(execSync(`npx wrangler@4.176.0 d1 execute dabei --local --json --command "${q.replace(/"/g, '\\"')}"`, { cwd: ROOT, stdio: ['ignore', 'pipe', 'ignore'] }).toString())[0].results;
+/** a Cookie header, or a list of name=value, as Playwright cookies; a «__Secure-» cookie needs the flag, which Playwright refuses together with an http address */
+const browserCookies = (header, base) => [].concat(header).flatMap((x) => x.split('; ')).map((x) => { const i = x.indexOf('='), c = { name: x.slice(0, i), value: x.slice(i + 1) }; return c.name.startsWith('__Secure-') ? { ...c, domain: new URL(base).hostname, path: '/', secure: true } : { ...c, url: base }; });
 const cookieOf = (r) => (r.headers.get('set-cookie') || '').split(';')[0];
 const call = async (L, path, body, cookie, method) => { const r = await fetch(L + path, { method: method || (body ? 'POST' : 'GET'), headers: { 'content-type': 'application/json', ...(cookie ? { Cookie: cookie } : {}) }, body: body ? JSON.stringify(body) : undefined, redirect: 'manual' });
   let j = {}; try { j = await r.json(); } catch {} return { r, j }; };
@@ -66,4 +68,4 @@ async function trainerWithStudent(L) {
   const a = sql("SELECT id FROM assignments WHERE level = 'A1' AND kind = 'text' ORDER BY id LIMIT 1")[0]; if (a) sql(`INSERT INTO submissions (user_id,assignment_id,created,text,late,status) VALUES (${id},${a.id},datetime('now'),'Ich heiße Lina und ich wohne in Kairo. Ich lerne Deutsch.',0,'pending')`);
   return { login, password, id: tid, student: id };
 }
-module.exports = { trainerWithStudent, fast, doneDays, STUDENT, ensureStudent, enrolEmail, sql };
+module.exports = { browserCookies, trainerWithStudent, fast, doneDays, STUDENT, ensureStudent, enrolEmail, sql };

@@ -7,7 +7,10 @@ on:
     branches: ["claude/sleepy-heisenberg-506qp9"]
   workflow_dispatch:
 permissions: { contents: read }
-concurrency: { group: platform-regression, cancel-in-progress: true }
+concurrency:
+  # an ordinary push starts nothing here and must not stop a run in progress
+  group: platform-regression-${{ (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[regression')) && 'run' || github.run_id }}
+  cancel-in-progress: true
 jobs:
   suites:
     if: >-

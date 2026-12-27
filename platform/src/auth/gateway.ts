@@ -33,10 +33,15 @@ function parseCookies(header: string | null): Map<string, string> {
 
 const sessionCookie = (realm: Realm) => `__Secure-dabei-${realm}.session_token`;
 
+/**
+ * Better Auth is started once per Worker instance: starting it takes several times the CPU time of reading a session.
+ * Only finished instances are kept, because a request must never wait for a promise of another request.
+ */
+const started = new WeakMap<D1Database, Map<Realm, Auth>>();
+
 /** Translates between Better Auth sessions (what the browser holds) and the cookies the existing Worker understands. */
 export class AuthGateway {
   readonly db: Database;
-  private readonly instances = new Map<Realm, Auth>();
 
   constructor(
     private readonly env: AuthEnv,
@@ -45,11 +50,13 @@ export class AuthGateway {
     this.db = createDatabase(env.DB);
   }
 
-  private auth(realm: Realm): Auth {
-    const existing = this.instances.get(realm);
+  private async auth(realm: Realm): Promise<Auth> {
+    const kept = started.get(this.env.DB) ?? new Map<Realm, Auth>();
+    const existing = kept.get(realm);
     if (existing) return existing;
     const created = createAuth(this.db, realm, this.env.SECRET, this.origin);
-    this.instances.set(realm, created);
+    await created.$context;
+    started.set(this.env.DB, kept.set(realm, created));
     return created;
   }
 
@@ -57,7 +64,7 @@ export class AuthGateway {
   async open(session: LegacySession): Promise<string[]> {
     if (!(await syncIdentity(this.db, session.identity))) return [];
     await this.db.delete(authSession).where(lt(authSession.expiresAt, new Date()));
-    const response = await this.auth(session.realm).api.openSession({
+    const response = await (await this.auth(session.realm)).api.openSession({
       body: { identity: session.identity, issuedAt: session.issuedAt },
       headers: new Headers(),
       asResponse: true,
@@ -77,7 +84,7 @@ export class AuthGateway {
     for (const realm of realms) {
       const { cookie } = REALMS[realm];
       if (cookies.has(sessionCookie(realm))) {
-        const result = await this.auth(realm).api.getSession({ headers: request.headers, returnHeaders: true });
+        const result = await (await this.auth(realm)).api.getSession({ headers: request.headers, returnHeaders: true });
         setCookies.push(...result.headers.getSetCookie());
         const session = result.response?.session;
         if (session?.realm === realm) {
@@ -120,12 +127,12 @@ export class AuthGateway {
 
   private async close(realm: Realm, request: Request): Promise<string[]> {
     if (!parseCookies(request.headers.get("Cookie")).has(sessionCookie(realm))) return [];
-    const response = await this.auth(realm).api.signOut({ headers: request.headers, asResponse: true });
+    const response = await (await this.auth(realm)).api.signOut({ headers: request.headers, asResponse: true });
     return response.headers.getSetCookie();
   }
 
   async closeEverywhere(request: Request): Promise<void> {
-    const result = await this.auth("student").api.getSession({ headers: request.headers });
-    if (result) await this.auth("student").api.closeAllSessions({ body: { identity: result.user.id } });
+    const result = await (await this.auth("student")).api.getSession({ headers: request.headers });
+    if (result) await (await this.auth("student")).api.closeAllSessions({ body: { identity: result.user.id } });
   }
 }

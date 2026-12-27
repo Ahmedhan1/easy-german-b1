@@ -106,7 +106,7 @@ const SOCIAL = [
   ["tiktok", "TikTok", /^https:\/\/(www\.)?tiktok\.com\/@/],
   ["youtube", "YouTube", /^https:\/\/(www\.)?youtube\.com\//],
 ] as const;
-const LINK = "block py-[3px] hover:text-white";
+const LINK = "block py-[3px] hover:text-white max-[900px]:flex max-[900px]:min-h-11 max-[900px]:items-center";
 
 const Heading = ({ children }: { children: ReactNode }) => (
   <p className="mb-3 text-[15px] font-bold text-white not-first:mt-3.5">{children}</p>
@@ -120,7 +120,7 @@ function Phones({ phones, message }: { phones: Phone[] | undefined; message: str
       target="_blank"
       rel="noopener"
       dir="ltr"
-      className="block py-[3px] font-latin hover:text-white max-[900px]:flex max-[900px]:min-h-11 max-[900px]:items-center rtl:text-end"
+      className={`font-latin rtl:text-end ${LINK}`}
     >
       {number}
     </a>
