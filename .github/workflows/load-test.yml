@@ -1,0 +1,23 @@
+# Load test against a SEPARATE copy in the cloud (project «dabei-load-test», own database, made-up people). Never the live site.
+# The copy is made by hand for the test and deleted afterwards; without it the job says so and stops. At most about 9,000 requests a run,
+# because the free daily quota of the account is shared with the live site. Starts only when the plan file changes.
+name: Load test (separate copy)
+on:
+  push: { paths: ["qa/perf/cloud-plan.txt"] }
+permissions: { contents: read }
+concurrency: { group: load-test, cancel-in-progress: false }
+jobs:
+  load:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+      - run: curl -fsSL https://github.com/grafana/k6/releases/download/v1.4.2/k6-v1.4.2-linux-amd64.tar.gz | tar xz --strip-components=1
+      - name: Steps
+        run: |
+          B=$(sed -n 's/^base //p' qa/perf/cloud-plan.txt)
+          curl -fsS -o /dev/null "$B/api/config" || { echo "::error::the copy does not exist at the moment"; exit 1; }
+          sed -n 's/^step //p' qa/perf/cloud-plan.txt | head -12 | while read -r V SPREAD; do
+            ./k6 run -q --no-usage-report -e BASE="$B" -e V="$V" -e SPREAD="${SPREAD:-0}" qa/perf/cloud.k6.js > out.txt 2> err.txt || true
+            R=$(grep '^RESULT' out.txt || tail -c 300 err.txt | tr '\n' ' '); echo "::notice title=load $V $SPREAD::$R $(grep -o 'NOT OK[^"\\]*' err.txt | sort | uniq -c | head -4 | tr '\n' '|')"; sleep 5
+          done
