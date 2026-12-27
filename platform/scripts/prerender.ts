@@ -3,11 +3,13 @@
  * it) before any script has run. React then takes over what is there, including text that was typed in the meantime.
  * Visitors who get another language or another view see nothing of it (`hidden`).
  */
+import { createHash } from "node:crypto";
 import { readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { createMemoryHistory, createRouter, RouterProvider } from "@tanstack/react-router";
 import { createElement } from "react";
 import { renderToString } from "react-dom/server";
+import { setAppViews } from "./app-hook";
 import { PAGES } from "./pages";
 
 const TARGET = join(import.meta.dir, "../dist");
@@ -82,3 +84,14 @@ for (const page of PAGES) {
   writeFileSync(file, result);
   console.log(`${page} ${(html.length / 1024).toFixed(1)} -> ${(result.length / 1024).toFixed(1)} KiB`);
 }
+
+// the student app learns the address of its new views, and browsers that this is another version of app.js
+const appViews = manifest["app/app-views.tsx"]?.file;
+if (!appViews) throw new Error("the new views of the student app are missing in the build");
+const script = setAppViews(readFileSync(join(TARGET, "app/app.js"), "utf8"), appViews);
+writeFileSync(join(TARGET, "app/app.js"), script);
+const version = createHash("sha256").update(script).digest("hex").slice(0, 10);
+const appPage = readFileSync(join(TARGET, "app/index.html"), "utf8");
+const stamped = appPage.replace(/"app\.js\?v=\w+"/, `"app.js?v=${version}"`);
+if (stamped === appPage) throw new Error("app/index.html: the version of app.js was not found");
+writeFileSync(join(TARGET, "app/index.html"), stamped);

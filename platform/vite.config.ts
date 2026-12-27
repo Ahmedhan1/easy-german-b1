@@ -10,6 +10,9 @@ const root = resolve(import.meta.dirname, "src/web");
 const existingSite = resolve(import.meta.dirname, "../10_platform/public");
 const localWorker = "http://127.0.0.1:8790";
 
+const BASE =
+  /node_modules\/(?:react|react-dom|scheduler|lucide-react)\/|src\/shared|web\/lib\/(?:language|first-language|plural|whatsapp|api)\.|web\/components\/whatsapp-mark|shop\/(?:cart|shop-api)\./;
+
 /** The new pages use the font files of the existing site under the same address, so a visitor loads them once. */
 const sharedFonts = (): Plugin => ({
   name: "shared-fonts",
@@ -42,16 +45,18 @@ export default defineConfig({
     assetsDir: "build",
     manifest: true,
     rollupOptions: {
-      // what every page needs is one file, each page adds its own
+      preserveEntrySignatures: "exports-only", // app.js calls show() of the new views
+      // what every page needs is in two files, each page adds its own; the student app only needs the first
       output: {
         codeSplitting: {
           groups: [
+            { name: "base", test: BASE, priority: 1 },
             { name: "site", test: /node_modules|web\/(?:components|lib|routes\/__root)|routeTree/ },
             { name: "shop-parts", test: /features\/shop/, minShareCount: 2 },
           ],
         },
       },
-      input: PAGES.map((page) => resolve(root, `.${page}index.html`)),
+      input: [...PAGES.map((page) => resolve(root, `.${page}index.html`)), resolve(root, "app/app-views.tsx")],
     },
   },
   server: { proxy: Object.fromEntries(["/api", "/assets", "/app", "/favicon"].map((path) => [path, localWorker])) },

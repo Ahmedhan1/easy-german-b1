@@ -1,0 +1,17 @@
+/*
+ * For the new views inside the existing student app: only the utilities they use, stronger than the app's own style sheet,
+ * and without Tailwind's reset, which would change the views that have not moved yet.
+ */
+@layer theme, utilities;
+@import "tailwindcss/theme" layer(theme);
+@import "../theme.css";
+@import "tailwindcss/utilities" layer(utilities) source(none) important;
+@source "../features/subscribe";
+@source ".";
+
+/* the app's own shades */
+@theme {
+  --color-gold: #f5b700;
+  --color-muted: #56607a;
+  --color-line: #e1e6ef;
+}

@@ -29,6 +29,7 @@ type Placed = { ok: true; order: Order };
 export const getCatalog = (language: Language) => call<Catalog>("catalog", language);
 export const getOrders = (language: Language) => call<MyOrders>("orders", language);
 export const placeOrder = (language: Language, order: object) => send<Placed>("order", language, order);
+export const requestPackage = (language: Language, request: object) => send<Placed>("package", language, request);
 export const cancelOrder = (language: Language, id: string) => send<{ ok: true }>("cancel", language, { id });
 export const reportTransfer = (language: Language, id: string) =>
   send<{ ok: true }>("transfer", language, { id, confirm: true });
@@ -49,7 +50,8 @@ export const signInPath = (path: string) => `/account/?next=${encodeURIComponent
 export const orderPath = (id: string) => `/shop/orders/?id=${encodeURIComponent(id)}`;
 export const pdfPath = (band: number, language: Language) => `/api/shop/pdf?band=${band}&lang=${language}`;
 
-const codeOf = (currency: Localized | undefined) => (typeof currency === "object" ? currency.en : currency) || "EGP";
+export const codeOf = (currency: Localized | undefined) =>
+  (typeof currency === "object" ? currency.en : currency) || "EGP";
 /** Customers outside Egypt pay in their currency by bank transfer or transfer app. */
 export const currencyCode = (catalog: Catalog) => codeOf(catalog.currency);
 export const paysAbroad = (catalog: Catalog) => currencyCode(catalog) !== "EGP";

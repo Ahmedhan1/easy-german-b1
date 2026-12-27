@@ -3,7 +3,8 @@
  *
  *   1. the existing site (10_platform/public) without the media library, the Worker and the pages written anew here
  *   2. its scripts and styles minified; names that other files use are kept
- *   3. the fonts of the public reading pages asked for early
+ *   3. app.js of the student app ready for the views written anew (app-hook.ts)
+ *   4. the fonts of the public reading pages asked for early
  *
  * `vite build` then adds the new pages. With --staging the copy tells search engines to stay away.
  */
@@ -11,6 +12,7 @@ import { cpSync, readdirSync, readFileSync, realpathSync, rmSync, writeFileSync 
 import { join, relative } from "node:path";
 import { transform } from "esbuild";
 import { isMediaPath } from "../src/edge/media-paths";
+import { withAppHook } from "./app-hook";
 import { PAGES } from "./pages";
 
 // a link would be copied as a link, and the steps below would then change the originals
@@ -53,7 +55,7 @@ await Promise.all(
     .map(async (name) => {
       const path = join(TARGET, name);
       const code = readFileSync(path, "utf8");
-      const result = await transform(code, {
+      const result = await transform(name === join("app", "app.js") ? withAppHook(code) : code, {
         loader: name.endsWith(".css") ? "css" : "js",
         minify: true,
         charset: "utf8",
