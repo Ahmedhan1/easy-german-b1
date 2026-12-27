@@ -41,7 +41,7 @@ def ar_text(s):
     s = re.sub("; ?(?=[\u0621-\u064a])", "؛ ", MARK.sub("", s)); out, i = [], 0
     for m in LAT.finditer(s):
         a, b = m.span(); run = s[a:b]
-        while run and run[-1] in ".,)(!?" and not (run[-1] == ")" and run.count("(") >= run.count(")") and "(" in run) and not (run[-1] in ".!?" and " " in run and run.count("(") == run.count(")")): run = run[:-1]
+        while run and run[-1] in ".,)(!?" and not (run[-1] == ")" and run.count("(") >= run.count(")") and "(" in run) and not (run[-1] in ".!?" and " " in run and run.count("(") == run.count(")") and not re.match("[a-zäöüß(-]", run)): run = run[:-1]
         while run and run[0] == "(" and run.count("(") > run.count(")"): a += 1; run = run[1:]
         run = run.rstrip()
         if not re.search("[A-Za-zÄÖÜäöüß]", run): continue

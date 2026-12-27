@@ -69,7 +69,7 @@ const COVER = () => { const r = []; for (const e of document.querySelectorAll('#
   e.scrollIntoView({ block: 'center', inline: 'center', behavior: 'instant' }); const b = e.getClientRects()[0]; if (!b || b.width < 2) continue; const h = document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2);
   if (h && h !== e && !e.contains(h) && !h.contains(e)) r.push((e.innerText || e.id || e.className || e.tagName).slice(0, 30) + ' under ' + h.tagName + '#' + h.id + '.' + h.className); if (r.length > 2) break; } window.scrollTo(0, 0); return r; };
 const STATE = () => { const s = history.state || {}; return JSON.stringify([s.v, s.lv, s.id]); };
-const SNAP = () => [location.href, Math.round(scrollY / 20), document.body.innerHTML.replace(/ data-eb="\d+"/g, ''), [...document.querySelectorAll('input,select,textarea')].map((e) => e.value + e.checked).join(), [...document.querySelectorAll('details')].map((e) => +e.open).join(''), window.__fx.length, [...document.querySelectorAll('audio,video')].map((e) => e.paused).join()].join('~');
+const SNAP = () => [location.href, /^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName) ? document.activeElement.id : '', Math.round(scrollY / 20), document.body.innerHTML.replace(/ data-eb="\d+"/g, ''), [...document.querySelectorAll('input,select,textarea')].map((e) => e.value + e.checked).join(), [...document.querySelectorAll('details')].map((e) => +e.open).join(''), window.__fx.length, [...document.querySelectorAll('audio,video')].map((e) => e.paused).join()].join('~');
 
 (async () => {
   const ck = await account(), b = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required', '--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream'] });
@@ -134,7 +134,8 @@ const SNAP = () => [location.href, Math.round(scrollY / 20), document.body.inner
           if (x.tag === 'TEXTAREA' || (x.tag === 'INPUT' && /^(text|search|email|tel|password|number|date)$/.test(x.type)) || x.type === 'textarea') { const val = x.type === 'date' ? '1990-01-01' : x.type === 'number' ? '3' : 'Ich lerne Deutsch'; const got = await el.fill(val, { timeout: 2000 }).then(() => el.inputValue()).catch((e) => e.message.split('\n')[0]); log(got === val ? 'ok' : 'dead', name, what + ' typed ' + got.slice(0, 40)); dirty = true; continue; }
           if (x.tag === 'SELECT') { const o = await el.evaluate((s) => [...s.options].filter((o) => !o.disabled && o.value !== s.value).map((o) => o.value)); if (!o.length) { log('ok', name, 'one choice ' + what); continue; } await el.selectOption(o[0]).catch(() => {}); await settle(); flush(name); log('ok', name, 'selected ' + what); dirty = true; continue; }
           const href = x.href || ''; if (x.tag === 'A' && href && href[0] !== '#') {
-            if (/^\//.test(href) && !/^\/api\/me\/books/.test(href)) { const r = await fetch(new URL(href, L), { headers: { cookie: ck.join('; ') }, redirect: 'manual' }); log(r.status < 400 ? 'ok' : 'badlink', name, what + ' ' + href.split('?')[0] + ' ' + r.status); }
+            if (/^\//.test(href) && !/^\/api\/me\/books/.test(href)) { const r = await fetch(new URL(href, L), { headers: { cookie: ck.join('; ') }, redirect: 'manual' }); const noFile = r.status === 404 && /plan-pdf/.test(href);   // the plan files lie in the live bucket, a local copy has none
+              log(noFile ? 'not_checked' : r.status < 400 ? 'ok' : 'badlink', name, what + ' ' + href.split('?')[0] + ' ' + r.status); }
             else log('ok', name, what + ' -> ' + href.slice(0, 60)); continue; }
           await el.scrollIntoViewIfNeeded({ timeout: 1500 }).catch(() => {});
           const before = await p.evaluate(SNAP), r0 = reqs, d0 = dl, g0 = dlg, k0 = await p.evaluate(STATE);
@@ -149,7 +150,7 @@ const SNAP = () => [location.href, Math.round(scrollY / 20), document.body.inner
           if (!changed) { log(x.cur || idle ? 'ok' : 'dead', name, (x.cur ? 'already chosen ' : idle ? 'stop with nothing playing ' : 'nothing happens ') + what); continue; }
           log('ok', name, 'tap ' + what); dirty = true;
           const k1 = await p.evaluate(STATE).catch(() => k0);
-          for (const [k, w] of await p.evaluate(CHECKS, LANG === 'ar').catch(() => [])) if (k !== 'empty') log(k, name + ' after ' + what, w);
+          for (const [k, w] of p.url().startsWith(L) ? await p.evaluate(CHECKS, LANG === 'ar').catch(() => []) : []) if (k !== 'empty') log(k, name + ' after ' + what, w);
           if (path.clicks.length < DEPTH && x.tag !== 'INPUT' && !/ddBack/.test(x.sig)) {
             const id = k1 !== k0 ? k1 : null;
             if (id && !seenPage.has(id) && (JSON.parse(id)[0] === JSON.parse(k0)[0] || /^(dict|vocab|maga|book|words|speak)$/.test(JSON.parse(id)[0])) && sub < 14) { seenPage.add(id); sub++; queue.push({ v, clicks: path.clicks.concat({ sig: x.sig, nth, label: (x.text || x.sig.split('|')[2] || x.tag).slice(0, 18) }) }); }

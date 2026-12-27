@@ -34,7 +34,7 @@ for t in assetstamp.mjs aikeys_unit.mjs cf_unit.mjs publicsync.mjs audio_refs.mj
 arcsync() { (cd "$PLAT" && python3 tests/arcade_r2_sync_test.py > /tmp/fast_arcsync.log 2>&1) || { tail -20 /tmp/fast_arcsync.log; return 1; }; }
 booksconf() { python3 "$PLAT/tests/books_config.py"; }
 plain() { (cd "$PLAT" && env -u BASE node "tests/$1" > /tmp/fast_plain.log 2>&1) || { grep FAIL /tmp/fast_plain.log | head -10; return 1; }; }   # tests that read files only
-for t in heads.js optorder.js exam_gate.js marking.js; do step "files: ${t%.*}" plain "$t"; done
+for t in heads.js mixtext.mjs optorder.js exam_gate.js marking.js; do step "files: ${t%.*}" plain "$t"; done
 academic() { (cd "$ROOT" && node "qa/$1") > /tmp/fast_plain.log 2>&1 || { grep -E "FAIL|not found|failed|out of date" /tmp/fast_plain.log | head -10; return 1; }; }
 for t in academic/testwise.mjs academic/evidence.mjs journeys/register.mjs; do step "academic: $(basename ${t%.*})" academic "$t"; done
 registry() { node "$ROOT/qa/registry.mjs" --check; }
