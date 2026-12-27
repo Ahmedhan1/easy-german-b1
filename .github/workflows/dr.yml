@@ -72,7 +72,7 @@ jobs:
         run: |
           node 12_ops/dr/dr.mjs restore-prep ${{ inputs.force_restore && '--force' || '' }}
           if [ -f "$OUT/restore.skip" ]; then echo "restore skipped (row limit)"; exit 0; fi
-          npx --yes wrangler@4 d1 execute dabei --remote --file "$OUT/restore.sql" -c "$OUT/wrangler.d1.toml" -y > "$OUT/restore.log" 2>&1 || { tail -5 "$OUT/restore.log" | grep -v INSERT; exit 1; }
+          npx --yes wrangler@4.176.0 d1 execute dabei --remote --file "$OUT/restore.sql" -c "$OUT/wrangler.d1.toml" -y > "$OUT/restore.log" 2>&1 || { tail -5 "$OUT/restore.log" | grep -v INSERT; exit 1; }
           grep -E "Executed|rows|✅|🌀" "$OUT/restore.log" | grep -v INSERT | tail -3 || true
           rm -f "$OUT/restore.sql"
       - name: Live commit of production
@@ -103,8 +103,8 @@ jobs:
         working-directory: live/10_platform
         env: { CLOUDFLARE_API_TOKEN: "${{ secrets.CF_BACKUP_API_TOKEN }}", CLOUDFLARE_ACCOUNT_ID: "${{ secrets.CF_BACKUP_ACCOUNT_ID }}" }
         run: |
-          npx --yes wrangler@4 pages secret list --project-name dabei-standby 2>/dev/null | grep -q "SECRET" || { openssl rand -hex 32 | npx --yes wrangler@4 pages secret put SECRET --project-name dabei-standby >/dev/null && echo "standby SECRET set (new random value, never shown)"; }
-          npx --yes wrangler@4 pages deploy --project-name dabei-standby --branch main --commit-hash "${{ steps.live.outputs.sha }}" --commit-dirty=true 2>&1 | grep -vi "token" | tail -4
+          npx --yes wrangler@4.176.0 pages secret list --project-name dabei-standby 2>/dev/null | grep -q "SECRET" || { openssl rand -hex 32 | npx --yes wrangler@4.176.0 pages secret put SECRET --project-name dabei-standby >/dev/null && echo "standby SECRET set (new random value, never shown)"; }
+          npx --yes wrangler@4.176.0 pages deploy --project-name dabei-standby --branch main --commit-hash "${{ steps.live.outputs.sha }}" --commit-dirty=true 2>&1 | grep -vi "token" | tail -4
       - name: Standby books (Worker dabei-books-standby on workers.dev)
         if: steps.p.outputs.standby == 'true'
         continue-on-error: true   # the workers.dev subdomain of a new account must be chosen once in the dashboard
@@ -113,9 +113,9 @@ jobs:
         run: |
           pip install -q requests
           CLOUDFLARE_API_TOKEN="$PRIMARY" CLOUDFLARE_ACCOUNT_ID=4679bb21f13d7a85e83c68ea96972c34 python stage_from_kv.py | tail -2
-          npx --yes wrangler@4 deploy -c wrangler.standby.toml 2>&1 | grep -E "Uploaded|Deployed|workers.dev|Version ID|ERROR|error" | grep -vi token | head -8
-          have=$(npx --yes wrangler@4 secret list --name dabei-books-standby 2>/dev/null || true)
-          for s in SECRET ADMIN_PASSWORD; do echo "$have" | grep -q "\"$s\"" || { openssl rand -hex 32 | npx --yes wrangler@4 secret put "$s" --name dabei-books-standby >/dev/null && echo "standby books $s set (new random value, never shown)"; }; done
+          npx --yes wrangler@4.176.0 deploy -c wrangler.standby.toml 2>&1 | grep -E "Uploaded|Deployed|workers.dev|Version ID|ERROR|error" | grep -vi token | head -8
+          have=$(npx --yes wrangler@4.176.0 secret list --name dabei-books-standby 2>/dev/null || true)
+          for s in SECRET ADMIN_PASSWORD; do echo "$have" | grep -q "\"$s\"" || { openssl rand -hex 32 | npx --yes wrangler@4.176.0 secret put "$s" --name dabei-books-standby >/dev/null && echo "standby books $s set (new random value, never shown)"; }; done
           rm -rf dist
       - name: Standby checks (database = dump, uploads complete, pages answer)
         if: steps.p.outputs.standby == 'true'

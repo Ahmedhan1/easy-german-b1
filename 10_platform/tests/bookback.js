@@ -4,7 +4,7 @@ const { chromium, devices } = require('playwright'), { execSync } = require('chi
 const BK = process.env.BOOKS_BASE || 'http://127.0.0.1:8797'; let pass = 0, fail = 0; const ok = (n, c, x = '') => { c ? pass++ : fail++; console.log((c ? 'PASS ' : 'FAIL ') + n + (x ? ' — ' + x : '')); };
 (async () => { const K = 'BACK-TEST-LF22-' + String(Date.now()).slice(-4), f = path.join(os.tmpdir(), 'lic_back.json'), id = /binding = "LIC",\s+id = "([^"]+)"/.exec(fs.readFileSync(path.join(__dirname, '../../05_digital/scale/wrangler.toml'), 'utf8'))[1];
   fs.writeFileSync(f, JSON.stringify({ key: K, name: 'Back Test', email: '', note: 'local test', books: [1, 2], maxDevices: 5, expires: null, active: true, created: new Date().toISOString(), devices: [] }));
-  execSync(`npx wrangler@4 kv key put --local --persist-to .wrangler/state --namespace-id ${id} "lic:${K}" --path ${f}`, { stdio: 'ignore', cwd: path.join(__dirname, '..') });
+  execSync(`npx wrangler@4.176.0 kv key put --local --persist-to .wrangler/state --namespace-id ${id} "lic:${K}" --path ${f}`, { stdio: 'ignore', cwd: path.join(__dirname, '..') });
   const b = await chromium.launch(), errs = [];
   for (const [n, o] of [['desktop', { viewport: { width: 1280, height: 800 } }], ['phone', devices['Pixel 7']]]) { const c = await b.newContext(o), p = await c.newPage(); p.on('pageerror', (e) => e.message === 'gis is not defined' || errs.push(e.message));
     await p.goto(BK + '/?lang=ar'); await p.fill('#k', K); await p.click('#f button'); await p.waitForSelector('.lvgrid', { timeout: 15000 });

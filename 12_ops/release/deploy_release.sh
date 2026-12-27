@@ -1,7 +1,7 @@
 #!/bin/bash
 # Release the tested commit to production: books Worker first (verified), then the books Pages mirror, the Arcade
 # media, and the website. Stops at the first failure. Never prints or stores a credential: wrangler uses the login
-# of this machine (`npx wrangler@4 login`).
+# of this machine (`npx wrangler@4.176.0 login`).
 #
 #   bash 12_ops/release/deploy_release.sh <release-sha> [--dry-run]
 #
@@ -23,7 +23,7 @@ export CLOUDFLARE_ACCOUNT_ID="$ACCOUNT"
 LOG="$REPO/12_ops/release/deploy_$(date -u +%Y%m%dT%H%M%SZ).log"
 say() { echo "[$(date -u +%H:%M:%S)] $*" | tee -a "$LOG"; }
 die() { say "STOP: $*"; exit 1; }
-W() { npx --yes wrangler@4 "$@"; }
+W() { npx --yes wrangler@4.176.0 "$@"; }
 R() { local i; for i in 1 2 3 4 5; do W "$@" 2>/dev/null && return 0; sleep $((i * 15)); done; return 1; }   # read-only calls: retry when the API throttles (code 971)
 
 say "release ${SHA} (dry run: $DRY); log $LOG"
@@ -31,7 +31,7 @@ say "release ${SHA} (dry run: $DRY); log $LOG"
 for t in git python3 node npx curl; do command -v $t >/dev/null || die "$t is missing"; done
 node -e 'process.exit(+process.versions.node.split(".")[0] >= 18 ? 0 : 1)' || die "Node 18 or newer is needed"
 python3 -c 'import requests' 2>/dev/null || die "python3 module requests is missing (pip install requests)"
-(cd "$REPO/05_digital/scale" && R deployments list --name easygerman-a1 --json >/dev/null) || die "wrangler cannot read the account (not logged in, or no access): run npx wrangler@4 login"
+(cd "$REPO/05_digital/scale" && R deployments list --name easygerman-a1 --json >/dev/null) || die "wrangler cannot read the account (not logged in, or no access): run npx wrangler@4.176.0 login"
 
 # ---- the exact tested code ----
 cd "$REPO"; git fetch -q origin "$BRANCH"

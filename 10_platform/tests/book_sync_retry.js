@@ -5,7 +5,7 @@
 const { chromium } = require('playwright'); const { execSync } = require('child_process'); const path = require('path');
 const L = process.env.BASE || 'http://127.0.0.1:8788', ROOT = path.resolve(__dirname, '..');
 if (!['localhost', '127.0.0.1'].includes(new URL(L).hostname)) throw Error('Local mock only');
-const sql = (q) => JSON.parse(execSync(`npx wrangler@4 d1 execute dabei --local --json --command "${q.replace(/"/g, '\\"')}"`, { cwd: ROOT, stdio: ['ignore', 'pipe', 'ignore'] }).toString())[0].results;
+const sql = (q) => JSON.parse(execSync(`npx wrangler@4.176.0 d1 execute dabei --local --json --command "${q.replace(/"/g, '\\"')}"`, { cwd: ROOT, stdio: ['ignore', 'pipe', 'ignore'] }).toString())[0].results;
 let pass = 0, fail = 0; const ok = (n, c, x = '') => { c ? pass++ : fail++; console.log((c ? 'PASS ' : 'FAIL ') + n + (x ? ' — ' + x : '')); };
 (async () => {
   sql("DELETE FROM hits"); sql("INSERT OR REPLACE INTO settings (key, value) VALUES ('test_book_sync_fail', '1')");

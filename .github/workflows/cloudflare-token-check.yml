@@ -29,7 +29,7 @@ jobs:
           echo "::notice::token status: $st"; [ "$st" = active ] || { echo "::error::token is not active ($st)"; exit 1; }
       - name: Read access to every deploy target
         run: |
-          rc=0; W="npx --yes wrangler@4"
+          rc=0; W="npx --yes wrangler@4.176.0"
           chk() { local name="$1"; shift; if out=$("$@" 2>&1); then echo "::notice::OK   $name"; else rc=1; echo "::error::FAIL $name: $(tail -2 <<<"$out" | tr '\n' ' ' | cut -c1-200)"; fi; }
           chk "Workers: books Worker easygerman-a1 (deployments)" bash -c "cd 05_digital/scale && $W deployments list --name easygerman-a1 --json | python3 -c 'import json,sys; assert json.load(sys.stdin)'"
           for p in dabeideutsch easydeutsch; do chk "Pages: $p (deployments)" bash -c "$W pages deployment list --project-name $p --environment production --json | python3 -c 'import json,sys; assert json.load(sys.stdin)'"; done

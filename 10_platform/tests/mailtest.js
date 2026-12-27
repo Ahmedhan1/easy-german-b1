@@ -2,7 +2,7 @@
 const __P = require('path'), __OS = require('os'), __FX = __P.join(__dirname, 'fixtures'), __OUT = process.env.OUT || __OS.tmpdir();
 const { chromium } = require('playwright'); const { execSync } = require('child_process');
 const L = (process.env.BASE || 'http://127.0.0.1:8788'), ROOT = __P.resolve(__dirname, '..');
-const sql = (q) => JSON.parse(execSync(`npx wrangler@4 d1 execute dabei --local --json --command "${q.replace(/"/g, '\\"')}"`, { cwd: ROOT, stdio: ['ignore', 'pipe', 'ignore'] }).toString())[0].results;
+const sql = (q) => JSON.parse(execSync(`npx wrangler@4.176.0 d1 execute dabei --local --json --command "${q.replace(/"/g, '\\"')}"`, { cwd: ROOT, stdio: ['ignore', 'pipe', 'ignore'] }).toString())[0].results;
 const lastMail = (to, kind) => (sql(`SELECT body FROM mail_log WHERE to_addr = '${to}' AND kind = '${kind}' ORDER BY id DESC LIMIT 1`)[0] || {}).body || '';
 let pass = 0, fail = 0; const ok = (n, c, x = '') => { c ? pass++ : fail++; console.log((c ? 'PASS ' : 'FAIL ') + n + (x ? ' — ' + x : '')); };
 (async () => {

@@ -39,10 +39,10 @@ jobs:
           {
             echo "### Production now (read-only, $(date -u +%FT%TZ))"
             echo "**Books Worker easygerman-a1** (latest deployment):"
-            (cd 05_digital/scale && npx --yes wrangler@4 deployments list --name easygerman-a1 --json) | python3 -c "import json,sys; d=json.load(sys.stdin)[-1]; print('- ' + d.get('created_on','?') + ' · ' + ', '.join(v['version_id'] + ' @ ' + str(v['percentage']) + ' %' for v in d['versions']))"
+            (cd 05_digital/scale && npx --yes wrangler@4.176.0 deployments list --name easygerman-a1 --json) | python3 -c "import json,sys; d=json.load(sys.stdin)[-1]; print('- ' + d.get('created_on','?') + ' · ' + ', '.join(v['version_id'] + ' @ ' + str(v['percentage']) + ' %' for v in d['versions']))"
             for p in dabeideutsch easydeutsch; do
               echo "**Pages $p** (last 3 production deployments, newest first):"
-              npx --yes wrangler@4 pages deployment list --project-name "$p" --environment production --json | python3 -c "import json,sys; [print('- ' + ' · '.join(str(x.get(k,'')) for k in ('Id','Source','Branch','Deployment','Status'))) for x in json.load(sys.stdin)[:3]]"
+              npx --yes wrangler@4.176.0 pages deployment list --project-name "$p" --environment production --json | python3 -c "import json,sys; [print('- ' + ' · '.join(str(x.get(k,'')) for k in ('Id','Source','Branch','Deployment','Status'))) for x in json.load(sys.stdin)[:3]]"
             done
           } | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Bucket compared with the files (read-only)

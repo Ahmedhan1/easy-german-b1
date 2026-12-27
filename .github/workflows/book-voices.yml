@@ -45,8 +45,8 @@ jobs:
         run: |
           cd "$RUNNER_TEMP/v"; bands=()
           for j in band*.json; do b="${j%.json}"; tar -czf "$RUNNER_TEMP/$b.tgz" "$j" $( [ -d "$b" ] && echo "$b" )
-            npx --yes wrangler@4 r2 object put "dabei-uploads/build/book-voice/$b.tgz" --file "$RUNNER_TEMP/$b.tgz" --content-type application/gzip --remote
+            npx --yes wrangler@4.176.0 r2 object put "dabei-uploads/build/book-voice/$b.tgz" --file "$RUNNER_TEMP/$b.tgz" --content-type application/gzip --remote
             bands+=("\"$b\""); rm "$RUNNER_TEMP/$b.tgz"; done
           echo "{\"bands\": [$(IFS=,; echo "${bands[*]}")], \"run\": \"${{ github.run_id }}\", \"sha\": \"${{ github.sha }}\"}" > "$RUNNER_TEMP/index.json"
-          npx --yes wrangler@4 r2 object put dabei-uploads/build/book-voice/index.json --file "$RUNNER_TEMP/index.json" --content-type application/json --remote
+          npx --yes wrangler@4.176.0 r2 object put dabei-uploads/build/book-voice/index.json --file "$RUNNER_TEMP/index.json" --content-type application/json --remote
           echo "stored ${#bands[@]} bands" >> "$GITHUB_STEP_SUMMARY"

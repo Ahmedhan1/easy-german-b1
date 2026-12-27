@@ -160,7 +160,7 @@ if __name__ == "__main__":
     elif cmd == "live":
         BOOKS_NS = "300c649da8424f6e86522549cb0b89f4"
         did = sys.argv[sys.argv.index("--drive-id") + 1] if "--drive-id" in sys.argv else BOOKS["MIB-P"]["drive_id"]
-        wr = ["npx", "--yes", "wrangler@4"]
+        wr = ["npx", "--yes", "wrangler@4.176.0"]
         with tempfile.TemporaryDirectory() as t:
             arc = os.path.join(t, "src.rar")
             subprocess.run(["curl", "-sL", "--fail", "-o", arc, f"https://drive.usercontent.google.com/download?id={did}&export=download&confirm=t"], check=True)

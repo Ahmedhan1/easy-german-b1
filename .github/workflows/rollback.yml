@@ -41,8 +41,8 @@ jobs:
             now=$(curl -s -H "$H" "$A/pages/projects/$1/deployments?env=production&per_page=1" | python3 -c "import json,sys; print((json.load(sys.stdin).get('result') or [{}])[0].get('id',''))")
             echo "  live now: $now"
           done
-          v=$(cd 05_digital/scale && npx --yes wrangler@4 versions view "${{ inputs.books }}" --name easygerman-a1 --json 2>/dev/null) && echo "$v" | python3 -c "import json,sys; d=json.load(sys.stdin); print('- OK books Worker version '+d.get('id','?')+' · created '+str((d.get('metadata') or {}).get('created_on','')))" || { echo "- MISSING books Worker version ${{ inputs.books }}"; rc=1; }
-          (cd 05_digital/scale && npx --yes wrangler@4 deployments list --name easygerman-a1 --json) | python3 -c "import json,sys; d=json.load(sys.stdin)[-1]; print('  books live now: ' + ', '.join(v['version_id'] + ' @ ' + str(v['percentage']) + ' %' for v in d['versions']))"
+          v=$(cd 05_digital/scale && npx --yes wrangler@4.176.0 versions view "${{ inputs.books }}" --name easygerman-a1 --json 2>/dev/null) && echo "$v" | python3 -c "import json,sys; d=json.load(sys.stdin); print('- OK books Worker version '+d.get('id','?')+' · created '+str((d.get('metadata') or {}).get('created_on','')))" || { echo "- MISSING books Worker version ${{ inputs.books }}"; rc=1; }
+          (cd 05_digital/scale && npx --yes wrangler@4.176.0 deployments list --name easygerman-a1 --json) | python3 -c "import json,sys; d=json.load(sys.stdin)[-1]; print('  books live now: ' + ', '.join(v['version_id'] + ' @ ' + str(v['percentage']) + ' %' for v in d['versions']))"
           exit $rc
           ) | tee -a "$GITHUB_STEP_SUMMARY"
           exit ${PIPESTATUS[0]}
@@ -56,5 +56,5 @@ jobs:
           # the main domain first when rolling back (it is the one students see), then the books mirror, then the books Worker
           if [[ "$C" == *,website,* ]]; then c=$(curl -s -o /dev/null -w '%{http_code}' -X POST -H "$H" "$A/pages/projects/dabeideutsch/deployments/${{ inputs.website }}/rollback"); echo "website → ${{ inputs.website }}: HTTP $c" | tee -a "$GITHUB_STEP_SUMMARY"; [ "$c" = 200 ] || rc=1; fi
           if [[ "$C" == *,easydeutsch,* ]]; then c=$(curl -s -o /dev/null -w '%{http_code}' -X POST -H "$H" "$A/pages/projects/easydeutsch/deployments/${{ inputs.easydeutsch }}/rollback"); echo "easydeutsch → ${{ inputs.easydeutsch }}: HTTP $c" | tee -a "$GITHUB_STEP_SUMMARY"; [ "$c" = 200 ] || rc=1; fi
-          if [[ "$C" == *,books,* ]]; then (cd 05_digital/scale && npx --yes wrangler@4 rollback "${{ inputs.books }}" --name easygerman-a1 --message "manual rollback (workflow Rollback production)" -y) && echo "books Worker → ${{ inputs.books }}: done" | tee -a "$GITHUB_STEP_SUMMARY" || rc=1; fi
+          if [[ "$C" == *,books,* ]]; then (cd 05_digital/scale && npx --yes wrangler@4.176.0 rollback "${{ inputs.books }}" --name easygerman-a1 --message "manual rollback (workflow Rollback production)" -y) && echo "books Worker → ${{ inputs.books }}: done" | tee -a "$GITHUB_STEP_SUMMARY" || rc=1; fi
           exit $rc

@@ -4,8 +4,8 @@
 const __P = require('path');
 const { chromium } = require('playwright'); const { execSync } = require('child_process');
 const L = process.env.BASE || 'http://127.0.0.1:8788', BK = (process.env.BOOKS_BASE || 'http://127.0.0.1:8797').replace(/\/$/, ''), PW = 'local-test-pass-123', ROOT = __P.resolve(__dirname, '..');
-const kv = (key) => { try { return JSON.parse(execSync(`npx wrangler@4 kv key get "${key}" --binding LIC --local`, { cwd: ROOT, stdio: ['ignore', 'pipe', 'ignore'] }).toString()); } catch { return null; } };
-const sql = (q) => JSON.parse(execSync(`npx wrangler@4 d1 execute dabei --local --json --command "${q.replace(/"/g, '\\"')}"`, { cwd: ROOT, stdio: ['ignore', 'pipe', 'ignore'] }).toString())[0].results;
+const kv = (key) => { try { return JSON.parse(execSync(`npx wrangler@4.176.0 kv key get "${key}" --binding LIC --local`, { cwd: ROOT, stdio: ['ignore', 'pipe', 'ignore'] }).toString()); } catch { return null; } };
+const sql = (q) => JSON.parse(execSync(`npx wrangler@4.176.0 d1 execute dabei --local --json --command "${q.replace(/"/g, '\\"')}"`, { cwd: ROOT, stdio: ['ignore', 'pipe', 'ignore'] }).toString())[0].results;
 let pass = 0, fail = 0; const ok = (name, cond, extra = '') => { cond ? pass++ : fail++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (extra ? ' — ' + extra : '')); };
 (async () => {
   const prev = sql("SELECT value FROM settings WHERE key = 'links'")[0];
@@ -55,7 +55,7 @@ let pass = 0, fail = 0; const ok = (name, cond, extra = '') => { cond ? pass++ :
     lic = kv('lic:' + key); ok('valid link on a 2nd browser → signed in (same machine = same device slot)', fp.url() === BK + '/a1' && lic.devices.length >= 1 && lic.devices.length <= 2, fp.url() + ' ' + lic.devices.length);
     ok('open redirect blocked (to=//evil)', !/evil/.test((await (await fetch(L + '/api/me/books?to=//evil.example', { redirect: 'manual', headers: { Cookie: await ck() } })).headers.get('location')) || ''));
     // «see it as this student»: the team opens the student's books without using one of the student's devices, reading only
-    const put = (o) => { require('fs').writeFileSync('/tmp/booksso_lic.json', JSON.stringify(o)); execSync(`npx wrangler@4 kv key put "lic:${key}" --path /tmp/booksso_lic.json --binding LIC --local`, { cwd: ROOT, stdio: 'ignore' }); };
+    const put = (o) => { require('fs').writeFileSync('/tmp/booksso_lic.json', JSON.stringify(o)); execSync(`npx wrangler@4.176.0 kv key put "lic:${key}" --path /tmp/booksso_lic.json --binding LIC --local`, { cwd: ROOT, stdio: 'ignore' }); };
     lic = kv('lic:' + key); const mine = lic.devices.slice(); put({ ...lic, devices: [1, 2, 3].map((n) => ({ id: 'full' + n, name: 'D' + n, first: new Date().toISOString(), last: new Date().toISOString() })) });
     const va = await api('viewas', { user: uid }); ok('the team opens the platform as this student', va.ok, JSON.stringify(va));
     const vp = await c.newPage(); await vp.goto(L + va.url); await vp.goto(L + '/api/me/books?to=/band1/'); await vp.waitForTimeout(2500);

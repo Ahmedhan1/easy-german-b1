@@ -3,7 +3,7 @@
 const __P = require('path'); const { execSync } = require('child_process');
 const ROOT = __P.resolve(__dirname, '..');
 const STUDENT = { login: process.env.ST_LOGIN || 'nour1795978591827@example.com', password: process.env.ST_PW || 'secret123' };
-const sql = (q) => JSON.parse(execSync(`npx wrangler@4 d1 execute dabei --local --json --command "${q.replace(/"/g, '\\"')}"`, { cwd: ROOT, stdio: ['ignore', 'pipe', 'ignore'] }).toString())[0].results;
+const sql = (q) => JSON.parse(execSync(`npx wrangler@4.176.0 d1 execute dabei --local --json --command "${q.replace(/"/g, '\\"')}"`, { cwd: ROOT, stdio: ['ignore', 'pipe', 'ignore'] }).toString())[0].results;
 const cookieOf = (r) => (r.headers.get('set-cookie') || '').split(';')[0];
 const call = async (L, path, body, cookie, method) => { const r = await fetch(L + path, { method: method || (body ? 'POST' : 'GET'), headers: { 'content-type': 'application/json', ...(cookie ? { Cookie: cookie } : {}) }, body: body ? JSON.stringify(body) : undefined, redirect: 'manual' });
   let j = {}; try { j = await r.json(); } catch {} return { r, j }; };

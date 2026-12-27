@@ -6,7 +6,7 @@
 const { chromium } = require('playwright'); const { execSync } = require('child_process'); const __P = require('path');
 const L = process.env.BASE || 'http://127.0.0.1:8788', ROOT = __P.resolve(__dirname, '..');
 const ADMIN_PW = process.env.ADMIN_PW || 'local-test-pass-123';
-const sql = (q) => JSON.parse(execSync(`npx wrangler@4 d1 execute dabei --local --json --command "${q.replace(/"/g, '\\"')}"`, { cwd: ROOT, stdio: ['ignore', 'pipe', 'ignore'] }).toString())[0].results;
+const sql = (q) => JSON.parse(execSync(`npx wrangler@4.176.0 d1 execute dabei --local --json --command "${q.replace(/"/g, '\\"')}"`, { cwd: ROOT, stdio: ['ignore', 'pipe', 'ignore'] }).toString())[0].results;
 let pass = 0, fail = 0; const ok = (n, c, x = '') => { c ? pass++ : fail++; console.log((c ? 'PASS ' : 'FAIL ') + n + (x ? ' — ' + x : '')); };
 const call = (pg, u, method = 'GET', data, type) => pg.evaluate(async ([u, method, data, type]) => {
   const body = data == null ? undefined : type ? new Blob([Uint8Array.from(atob(data), (c) => c.charCodeAt(0))], { type }) : JSON.stringify(data);

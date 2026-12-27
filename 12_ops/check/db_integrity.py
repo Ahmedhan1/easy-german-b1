@@ -50,7 +50,7 @@ CHECKS = [
 
 def run(sql, remote, plat=PLAT):
     if not sql.lstrip().upper().startswith("SELECT"): raise SystemExit("refused: only SELECT statements")
-    cmd = ["npx", "wrangler@4", "d1", "execute", "dabei", "--json", "--command", sql, "--remote" if remote else "--local"]
+    cmd = ["npx", "wrangler@4.176.0", "d1", "execute", "dabei", "--json", "--command", sql, "--remote" if remote else "--local"]
     r = subprocess.run(cmd, cwd=plat, capture_output=True, text=True)
     if r.returncode:
         msg = (r.stdout + r.stderr)

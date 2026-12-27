@@ -1,0 +1,33 @@
+{
+  "name": "dabei-deutsch-qa",
+  "private": true,
+  "description": "Quality checks of Dabei Deutsch. The site itself has no build step and no runtime packages.",
+  "scripts": {
+    "qa:list": "node qa/run.mjs all --list",
+    "qa:registry": "node qa/registry.mjs",
+    "qa:setup": "npm ci --prefix qa/tooling --ignore-scripts",
+    "qa:all": "node qa/run.mjs all",
+    "qa:smoke": "node qa/run.mjs smoke",
+    "qa:unit": "node qa/run.mjs unit",
+    "qa:integration": "node qa/run.mjs integration",
+    "qa:e2e": "node qa/run.mjs e2e",
+    "qa:academic": "node qa/run.mjs academic",
+    "qa:exams": "node qa/run.mjs exams",
+    "qa:homework": "node qa/run.mjs homework",
+    "qa:packages": "node qa/run.mjs packages",
+    "qa:audio": "node qa/run.mjs audio",
+    "qa:books": "node qa/run.mjs books",
+    "qa:mobile": "node qa/run.mjs mobile",
+    "qa:accessibility": "node qa/run.mjs accessibility",
+    "qa:visual": "node qa/run.mjs visual",
+    "qa:performance": "node qa/run.mjs performance",
+    "qa:regression": "node qa/run.mjs regression",
+    "qa:production-readiness": "node qa/run.mjs production-readiness",
+    "qa:kids": "node qa/run.mjs kids",
+    "qa:arcade": "node qa/run.mjs arcade",
+    "qa:resilience": "node qa/run.mjs resilience",
+    "qa:seo": "node qa/run.mjs seo",
+    "qa:engines": "node qa/run.mjs engines",
+    "qa:live": "node qa/run.mjs live"
+  }
+}

@@ -22,11 +22,11 @@ const NS = '17a4d70090de4f6ebdebd0bcf622b5d2', ST = path.join(ROOT, '.wrangler',
 const lic = (key, name) => ({ key: 'lic:' + key, value: JSON.stringify({ key, name, email: '', note: 'local test (bookwriting)', books: Array.from({ length: 40 }, (_, i) => i + 1), maxDevices: 10, expires: null, active: true, created: now, devices: [] }) });
 if (!LIVE) {
 const lf = path.join(os.tmpdir(), 'bookwriting_lic.json'); fs.writeFileSync(lf, JSON.stringify([lic(KA, 'Writer A'), lic(KB, 'Writer B')]));
-execSync(`npx wrangler@4 kv bulk put "${lf}" --namespace-id ${NS} --local --persist-to "${ST}"`, { cwd: ROOT, stdio: 'ignore' });
+execSync(`npx wrangler@4.176.0 kv bulk put "${lf}" --namespace-id ${NS} --local --persist-to "${ST}"`, { cwd: ROOT, stdio: 'ignore' });
 { // earlier runs from this address may have used up the failed-attempt budget (local data only)
-  const W = `npx wrangler@4 kv key %s --namespace-id ${NS} --local --persist-to "${ST}"`;
+  const W = `npx wrangler@4.176.0 kv key %s --namespace-id ${NS} --local --persist-to "${ST}"`;
   const rl = JSON.parse(execSync(W.replace('%s', 'list --prefix rl:'), { cwd: ROOT, stdio: ['ignore', 'pipe', 'ignore'] }).toString() || '[]');
-  if (rl.length) { const d = path.join(os.tmpdir(), 'bookwriting_rl.json'); fs.writeFileSync(d, JSON.stringify(rl.map((x) => x.name))); execSync(`npx wrangler@4 kv bulk delete "${d}" --force --namespace-id ${NS} --local --persist-to "${ST}"`, { cwd: ROOT, stdio: 'ignore' }); }
+  if (rl.length) { const d = path.join(os.tmpdir(), 'bookwriting_rl.json'); fs.writeFileSync(d, JSON.stringify(rl.map((x) => x.name))); execSync(`npx wrangler@4.176.0 kv bulk delete "${d}" --force --namespace-id ${NS} --local --persist-to "${ST}"`, { cwd: ROOT, stdio: 'ignore' }); }
 }
 }
 const IGN = /cover\.jpg|status of (40[134]|429)|ERR_FAILED|ERR_INTERNET_DISCONNECTED|Failed to fetch|youtube|ytimg|net::/i;

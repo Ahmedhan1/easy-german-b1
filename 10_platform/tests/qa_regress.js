@@ -3,8 +3,8 @@ const __P = require('path'), __OS = require('os'), __FX = __P.join(__dirname, 'f
 // Regression tests for the QA-report findings (run against the local copy).
 const { chromium } = require('playwright'); const { execSync } = require('child_process');
 const L = (process.env.BASE || 'http://127.0.0.1:8788'), PW = 'local-test-pass-123', ROOT = __P.resolve(__dirname, '..');
-const kv = (key) => { try { return JSON.parse(execSync(`npx wrangler@4 kv key get "${key}" --binding LIC --local`, { cwd: ROOT, stdio: ['ignore', 'pipe', 'ignore'] }).toString()); } catch { return null; } };
-const sql = (q) => JSON.parse(execSync(`npx wrangler@4 d1 execute dabei --local --json --command "${q}"`, { cwd: ROOT, stdio: ['ignore', 'pipe', 'ignore'] }).toString())[0].results;
+const kv = (key) => { try { return JSON.parse(execSync(`npx wrangler@4.176.0 kv key get "${key}" --binding LIC --local`, { cwd: ROOT, stdio: ['ignore', 'pipe', 'ignore'] }).toString()); } catch { return null; } };
+const sql = (q) => JSON.parse(execSync(`npx wrangler@4.176.0 d1 execute dabei --local --json --command "${q}"`, { cwd: ROOT, stdio: ['ignore', 'pipe', 'ignore'] }).toString())[0].results;
 let pass = 0, fail = 0; const ok = (name, cond, extra = '') => { cond ? pass++ : fail++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (extra ? ' — ' + extra : '')); };
 (async () => {
   const b = await chromium.launch(); const c = await b.newContext(); const p = await c.newPage(); const dialogs = [];

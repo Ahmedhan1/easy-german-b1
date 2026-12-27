@@ -5,7 +5,7 @@
 // Local copy only (site on :8788); synthetic accounts.
 const { chromium } = require('playwright'); const { execSync } = require('child_process'); const __P = require('path');
 const L = process.env.BASE || 'http://127.0.0.1:8788', ROOT = __P.resolve(__dirname, '..'), ADMIN_PW = process.env.ADMIN_PW || 'local-test-pass-123';
-const sql = (q) => JSON.parse(execSync(`npx wrangler@4 d1 execute dabei --local --json --command "${q.replace(/"/g, '\\"')}"`, { cwd: ROOT, stdio: ['ignore', 'pipe', 'ignore'] }).toString())[0].results;
+const sql = (q) => JSON.parse(execSync(`npx wrangler@4.176.0 d1 execute dabei --local --json --command "${q.replace(/"/g, '\\"')}"`, { cwd: ROOT, stdio: ['ignore', 'pipe', 'ignore'] }).toString())[0].results;
 let pass = 0, fail = 0; const ok = (n, c, x = '') => { c ? pass++ : fail++; console.log((c ? 'PASS ' : 'FAIL ') + n + (x ? ' — ' + x : '')); };
 let BR; const ctx = async () => { const c = await BR.newContext(); const pg = await c.newPage(); await pg.goto(L + '/robots.txt'); return {
   call: (u, method, data, type) => pg.evaluate(async ([u, method, data, type]) => { const body = data == null ? undefined : type ? new Uint8Array(data) : JSON.stringify(data);

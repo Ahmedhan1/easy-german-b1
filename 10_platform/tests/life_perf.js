@@ -54,6 +54,6 @@ const pct = (a, p) => { const s = [...a].sort((x, y) => x - y); return s[Math.mi
     console.log(`${k.padEnd(28)}${String(a.length).padStart(3)} ${out[k].p50.toFixed(1).padStart(7)} ${out[k].p95.toFixed(1).padStart(7)} ${out[k].max.toFixed(1).padStart(7)}  errors ${out[k].errors}`); }
   console.log(`episode bytes: pictures desktop ${(bytes.desk / 1024).toFixed(0)} KB, phone ${(bytes.phone / 1024).toFixed(0)} KB, voices ${(bytes.voice / 1024).toFixed(0)} KB (${voices.length} files)`);
   // the burst above fills the local rate-limit table; empty it so the next local test is not refused
-  try { require('child_process').execSync('npx wrangler@4 d1 execute dabei --local --command "DELETE FROM hits"', { cwd: ROOT, stdio: 'ignore' }); } catch {}
+  try { require('child_process').execSync('npx wrangler@4.176.0 d1 execute dabei --local --command "DELETE FROM hits"', { cwd: ROOT, stdio: 'ignore' }); } catch {}
   if (process.env.OUT) fs.writeFileSync(process.env.OUT, JSON.stringify({ base: B, rounds: ROUNDS, at: new Date().toISOString(), latency_ms: out, bytes }, null, 1));
 })().catch((e) => { console.error('life_perf failed:', e.message); process.exit(1); });

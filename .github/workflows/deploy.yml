@@ -60,9 +60,9 @@ jobs:
         id: prev
         env: { CLOUDFLARE_API_TOKEN: "${{ secrets.CLOUDFLARE_API_TOKEN }}" }
         run: |
-          w=$(cd 05_digital/scale && npx --yes wrangler@4 deployments list --name easygerman-a1 --json | python3 -c "import json,sys; d=json.load(sys.stdin)[-1]; print(max(d['versions'], key=lambda v: v['percentage'])['version_id'])")
-          s=$(npx --yes wrangler@4 pages deployment list --project-name dabeideutsch --environment production --json | python3 -c "import json,sys; print(json.load(sys.stdin)[0]['Id'])")
-          b=$(npx --yes wrangler@4 pages deployment list --project-name easydeutsch --environment production --json | python3 -c "import json,sys; print(json.load(sys.stdin)[0]['Id'])")
+          w=$(cd 05_digital/scale && npx --yes wrangler@4.176.0 deployments list --name easygerman-a1 --json | python3 -c "import json,sys; d=json.load(sys.stdin)[-1]; print(max(d['versions'], key=lambda v: v['percentage'])['version_id'])")
+          s=$(npx --yes wrangler@4.176.0 pages deployment list --project-name dabeideutsch --environment production --json | python3 -c "import json,sys; print(json.load(sys.stdin)[0]['Id'])")
+          b=$(npx --yes wrangler@4.176.0 pages deployment list --project-name easydeutsch --environment production --json | python3 -c "import json,sys; print(json.load(sys.stdin)[0]['Id'])")
           [ -n "$w" ] && [ -n "$s" ] && [ -n "$b" ] || { echo "::error::cannot read the live versions: no rollback path, nothing deployed"; exit 1; }
           echo "w=$w" >> "$GITHUB_OUTPUT"; echo "s=$s" >> "$GITHUB_OUTPUT"; echo "b=$b" >> "$GITHUB_OUTPUT"
           printf '### Live before this deploy (rollback targets)\n- Worker easygerman-a1: %s\n- Pages dabeideutsch: %s\n- Pages easydeutsch: %s\n' "$w" "$s" "$b" >> "$GITHUB_STEP_SUMMARY"
@@ -90,9 +90,9 @@ jobs:
         continue-on-error: true
         run: |
           d=05_digital/scale/dist/_dabei/v; mkdir -p "$d"
-          npx --yes wrangler@4 r2 object get dabei-uploads/build/book-voice/index.json --file "$RUNNER_TEMP/bv.json" --remote || { echo "no book voices stored yet"; exit 0; }
+          npx --yes wrangler@4.176.0 r2 object get dabei-uploads/build/book-voice/index.json --file "$RUNNER_TEMP/bv.json" --remote || { echo "no book voices stored yet"; exit 0; }
           for b in $(python3 -c "import json,sys; print(' '.join(json.load(open(sys.argv[1]))['bands']))" "$RUNNER_TEMP/bv.json"); do
-            npx --yes wrangler@4 r2 object get "dabei-uploads/build/book-voice/$b.tgz" --file "$RUNNER_TEMP/$b.tgz" --remote && tar -xzf "$RUNNER_TEMP/$b.tgz" -C "$d" && rm "$RUNNER_TEMP/$b.tgz"
+            npx --yes wrangler@4.176.0 r2 object get "dabei-uploads/build/book-voice/$b.tgz" --file "$RUNNER_TEMP/$b.tgz" --remote && tar -xzf "$RUNNER_TEMP/$b.tgz" -C "$d" && rm "$RUNNER_TEMP/$b.tgz"
           done
           echo "book voices: $(ls "$d" | wc -l) files" >> "$GITHUB_STEP_SUMMARY"
       - name: Books Worker
@@ -101,7 +101,7 @@ jobs:
         if: inputs.deploy == 'both' || inputs.deploy == 'books'
         working-directory: 05_digital/scale
         run: |
-          out=$(npx --yes wrangler@4 deploy 2>&1) || { echo "$out" | tail -20; exit 1; }
+          out=$(npx --yes wrangler@4.176.0 deploy 2>&1) || { echo "$out" | tail -20; exit 1; }
           echo "$out" | grep -E 'Uploaded|Deployed|Current Version ID'
           id=$(sed -n 's/.*Current Version ID: \([0-9a-f-]*\).*/\1/p' <<<"$out" | head -1); [ -n "$id" ] || { echo "::error::no Worker version reported"; exit 1; }
           echo "id=$id" >> "$GITHUB_OUTPUT"; echo "- Worker easygerman-a1 now: $id" >> "$GITHUB_STEP_SUMMARY"
@@ -115,7 +115,7 @@ jobs:
         working-directory: 05_digital/scale/pages
         run: |
           cp _worker.js _routes.json ../dist/
-          npx --yes wrangler@4 pages deploy ../dist --project-name easydeutsch --branch main --commit-hash "${{ steps.c.outputs.sha }}" --commit-dirty=true
+          npx --yes wrangler@4.176.0 pages deploy ../dist --project-name easydeutsch --branch main --commit-hash "${{ steps.c.outputs.sha }}" --commit-dirty=true
       - name: Website dabeideutsch.com
         env: { CLOUDFLARE_API_TOKEN: "${{ secrets.CLOUDFLARE_API_TOKEN }}" }
         if: inputs.deploy == 'both' || inputs.deploy == 'site'
@@ -125,7 +125,7 @@ jobs:
         # is added here and not in wrangler.toml, so that local `pages dev` and the CI tests run without a Cloudflare token.
         run: |
           grep -q '^\[ai\]' wrangler.toml || printf '\n[ai]\nbinding = "AI"\n' >> wrangler.toml
-          npx --yes wrangler@4 pages deploy --project-name dabeideutsch --branch main --commit-hash "${{ steps.c.outputs.sha }}" --commit-dirty=true
+          npx --yes wrangler@4.176.0 pages deploy --project-name dabeideutsch --branch main --commit-hash "${{ steps.c.outputs.sha }}" --commit-dirty=true
       - name: Live checks (read-only; every fixed defect by what production serves)
         if: inputs.deploy == 'both'
         env: { CLOUDFLARE_API_TOKEN: "${{ secrets.CLOUDFLARE_API_TOKEN }}" }
@@ -149,9 +149,9 @@ jobs:
         env: { CLOUDFLARE_API_TOKEN: "${{ secrets.CLOUDFLARE_API_TOKEN }}" }
         run: |
           A=accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects; rc=0
-          if [ "${{ steps.w.outcome }}" = success ]; then (cd 05_digital/scale && npx --yes wrangler@4 rollback "${{ steps.prev.outputs.w }}" --name easygerman-a1 --message "automatic rollback: release checks failed" -y) || rc=1; fi
+          if [ "${{ steps.w.outcome }}" = success ]; then (cd 05_digital/scale && npx --yes wrangler@4.176.0 rollback "${{ steps.prev.outputs.w }}" --name easygerman-a1 --message "automatic rollback: release checks failed" -y) || rc=1; fi
           for x in "dabeideutsch ${{ steps.prev.outputs.s }}" "easydeutsch ${{ steps.prev.outputs.b }}"; do set -- $x
-            now=$(npx --yes wrangler@4 pages deployment list --project-name "$1" --environment production --json | python3 -c "import json,sys; print(json.load(sys.stdin)[0]['Id'])")
+            now=$(npx --yes wrangler@4.176.0 pages deployment list --project-name "$1" --environment production --json | python3 -c "import json,sys; print(json.load(sys.stdin)[0]['Id'])")
             if [ "$now" != "$2" ]; then c=$(curl -s -o /dev/null -w '%{http_code}' -X POST -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "https://api.cloudflare.com/client/v4/$A/$1/deployments/$2/rollback"); echo "Pages $1 → $2: HTTP $c"; [ "$c" = 200 ] || rc=1; fi
           done
           echo "### Rolled back to the versions recorded before the deploy (exit $rc)" >> "$GITHUB_STEP_SUMMARY"; exit $rc

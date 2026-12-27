@@ -113,7 +113,7 @@ function http(base = BASE) {
 function sql(q) {
   if (ENV_NAME !== 'local') throw new Error('sql() is for the local copy only');
   const { execSync } = require('child_process');
-  return JSON.parse(execSync(`npx wrangler@4 d1 execute dabei --local --json --command "${q.replace(/"/g, '\\"')}"`, { cwd: path.join(ROOT, '10_platform'), stdio: ['ignore', 'pipe', 'ignore'] }).toString())[0].results;
+  return JSON.parse(execSync(`npx wrangler@4.176.0 d1 execute dabei --local --json --command "${q.replace(/"/g, '\\"')}"`, { cwd: path.join(ROOT, '10_platform'), stdio: ['ignore', 'pipe', 'ignore'] }).toString())[0].results;
 }
 const stamp = () => String(Date.now()).slice(-8) + Math.floor(Math.random() * 90 + 10);
 const ADMIN_PW = process.env.ADMIN_PW || 'local-test-pass-123';   // the local copy's .dev.vars value, never a real one

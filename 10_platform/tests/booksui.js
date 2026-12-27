@@ -11,12 +11,12 @@ const now = new Date().toISOString(), ts = String(Date.now()).slice(-4);
 const KEY1 = `UIAA-ONEB-OOK${ts[0]}-${ts.slice(1)}X`.slice(0, 19), KEYALL = `UIAL-LBOO-KS${ts.slice(0, 2)}-${ts.slice(2)}XY`.slice(0, 19);
 const lic = (key, books, max) => ({ key: 'lic:' + key, value: JSON.stringify({ key, name: 'UI Test', email: '', note: 'local test', books, maxDevices: max, expires: null, active: true, created: now, devices: [] }) });
 const f = path.join(os.tmpdir(), 'booksui_lic.json'); fs.writeFileSync(f, JSON.stringify([lic(KEY1, [1], 1), lic(KEYALL, Array.from({ length: 40 }, (_, i) => i + 1), 3)]));
-execSync(`npx wrangler@4 kv bulk put "${f}" --namespace-id 17a4d70090de4f6ebdebd0bcf622b5d2 --local --persist-to "${path.join(ROOT, '.wrangler', 'state')}"`, { cwd: ROOT, stdio: 'ignore' });
+execSync(`npx wrangler@4.176.0 kv bulk put "${f}" --namespace-id 17a4d70090de4f6ebdebd0bcf622b5d2 --local --persist-to "${path.join(ROOT, '.wrangler', 'state')}"`, { cwd: ROOT, stdio: 'ignore' });
 
 // earlier test runs from this address may have used up the failed-attempt budget: start clean (local data only)
-const clearRl = () => { const W = `npx wrangler@4 kv key %s --namespace-id 17a4d70090de4f6ebdebd0bcf622b5d2 --local --persist-to "${path.join(ROOT, '.wrangler', 'state')}"`;
+const clearRl = () => { const W = `npx wrangler@4.176.0 kv key %s --namespace-id 17a4d70090de4f6ebdebd0bcf622b5d2 --local --persist-to "${path.join(ROOT, '.wrangler', 'state')}"`;
   const rl = JSON.parse(execSync(W.replace('%s', 'list --prefix rl:'), { cwd: ROOT, stdio: ['ignore', 'pipe', 'ignore'] }).toString() || '[]');
-  if (rl.length) { const d = path.join(os.tmpdir(), 'booksui_rl.json'); fs.writeFileSync(d, JSON.stringify(rl.map((x) => x.name))); execSync(`npx wrangler@4 kv bulk delete "${d}" --force --namespace-id 17a4d70090de4f6ebdebd0bcf622b5d2 --local --persist-to "${path.join(ROOT, '.wrangler', 'state')}"`, { cwd: ROOT, stdio: 'ignore' }); } };
+  if (rl.length) { const d = path.join(os.tmpdir(), 'booksui_rl.json'); fs.writeFileSync(d, JSON.stringify(rl.map((x) => x.name))); execSync(`npx wrangler@4.176.0 kv bulk delete "${d}" --force --namespace-id 17a4d70090de4f6ebdebd0bcf622b5d2 --local --persist-to "${path.join(ROOT, '.wrangler', 'state')}"`, { cwd: ROOT, stdio: 'ignore' }); } };
 clearRl();
 (async () => {
   const b = await chromium.launch(), errs = [];

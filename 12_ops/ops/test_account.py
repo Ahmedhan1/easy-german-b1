@@ -19,7 +19,7 @@ FIRST, LAST = ("dabei", "Demo") if LABEL != "QA" else ("QA", "Test")
 assert "@" in EMAIL and ":" in HASH and len(HASH) > 40, "usage: test_account.py <email> <salt:hash>"
 LIC_NS = "17a4d70090de4f6ebdebd0bcf622b5d2"
 PLAT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "10_platform")
-WR = ["npx", "--yes", "wrangler@4"]
+WR = ["npx", "--yes", "wrangler@4.176.0"]
 WHERE = os.environ.get("WHERE", "--remote")   # WHERE=--local to try it on the local copy
 LEVELS = ["A1", "A2", "B1", "B2"]
 BANDS = [*range(1, 17), *range(21, 28)]

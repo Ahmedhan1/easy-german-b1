@@ -1,0 +1,12 @@
+// Can a learner who understands nothing pass by a pattern?   node qa/academic/testwise.mjs [-v]
+// 1 richtig/falsch balance per source and level, 2 the longest option is right more often than chance, 3 same option text twice, 4 the same question twice.
+import { bank } from './bank.mjs';
+const B = bank().filter((q) => q.a >= 0), T = {}; let bad = 0; const verdict = (c) => { if (!c) bad++; return c ? 'ok' : 'FAIL'; };
+for (const q of B) { const k = q.src + ' ' + q.lv, t = (T[k] ??= { source: k, n: 0, rf: 0, r: 0, mc: 0, longest: 0, expect: 0 }); t.n++; if (q.o[0] === 'richtig' && q.o.length === 2) { t.rf++; t.r += q.a === 0; continue; } const L = q.o.map((o) => o.length), m = Math.max(...L), top = L.filter((x) => x === m).length; t.mc++; t.expect += 1 / q.o.length; if (L[q.a] === m) t.longest += 1 / top; }
+const sum = (f) => Object.values(T).filter(f).reduce((a, t) => { for (const k of ['rf', 'r', 'mc', 'longest', 'expect']) a[k] = (a[k] || 0) + t[k]; return a; }, {});
+console.table(Object.values(T).map((t) => ({ source: t.source, n: t.n, 'richtig/falsch': t.rf ? `${t.r}/${t.rf - t.r}` : '', 'longest right %': t.mc ? Math.round(t.longest / t.mc * 100) : '', 'chance %': t.mc ? Math.round(t.expect / t.mc * 100) : '' })));
+for (const s of ['grammar', 'checkpoint', 'reading', 'listening', 'level-exam', 'placement', 'video']) { const a = sum((t) => t.source.startsWith(s + ' ')); const p = a.r / a.rf, l = a.longest / a.mc, e = a.expect / a.mc; console.log(`${s}: ${a.rf ? `true ${Math.round(p * 100)} % of ${a.rf} ${verdict(p >= 0.35 && p <= 0.65)}; ` : ''}longest option right ${Math.round(l * 100)} %, chance ${Math.round(e * 100)} % ${verdict(l <= e + 0.15)}`); }
+const dupO = B.filter((q) => new Set(q.o.map((x) => x.trim().toLowerCase())).size < q.o.length && !/richtig/.test(q.q)), seen = {}, dupQ = []; for (const q of B) { const k = (q.ctx ? q.ctx.slice(0, 60) : '') + q.q + [...q.o].sort().join('|'); if (seen[k]) dupQ.push([seen[k], q.id]); else seen[k] = q.id; }
+console.log(`options that differ only in capital letters: ${dupO.map((q) => q.id).join(', ') || 'none'}`); console.log(`same question and options twice: ${dupQ.map((x) => x.join(' = ')).join('; ') || 'none'} ${verdict(!dupQ.length)}`);
+if (process.argv.includes('-v')) for (const q of B.filter((q) => q.o.length === 2 && q.src === 'reading' && q.a === 1)) console.log(q.id, q.q);
+console.log(bad ? `${bad} failed` : '0 failed'); process.exit(bad ? 1 : 0);

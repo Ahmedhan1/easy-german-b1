@@ -5,7 +5,7 @@
 // the run closes with a final score of at least 90 (3 stars) and the best result is stored for the ranking.
 const { execSync } = require('child_process'); const path = require('path'), fs = require('fs');
 const L = process.env.BASE || 'http://127.0.0.1:8788', ROOT = path.resolve(__dirname, '..'), M = path.join(ROOT, 'arcade_media', 'lieordie');
-const sql = (q) => JSON.parse(execSync(`npx wrangler@4 d1 execute dabei --local --json --command "${q.replace(/"/g, '\\"')}"`, { cwd: ROOT, stdio: ['ignore', 'pipe', 'ignore'] }).toString())[0].result;
+const sql = (q) => JSON.parse(execSync(`npx wrangler@4.176.0 d1 execute dabei --local --json --command "${q.replace(/"/g, '\\"')}"`, { cwd: ROOT, stdio: ['ignore', 'pipe', 'ignore'] }).toString())[0].result;
 let pass = 0, fail = 0; const ok = (n, c, x = '') => { c ? pass++ : fail++; if (!c) console.log('FAIL ' + n + (x ? ' — ' + x : '')); };
 let jar = {}; const cookie = () => Object.entries(jar).map(([k, v]) => k + '=' + v).join('; ');
 const call = async (p, body, method) => {

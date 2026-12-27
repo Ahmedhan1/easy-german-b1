@@ -12,7 +12,7 @@ set -uo pipefail
 { # read the whole script before running it (safe if the file changes during the long run)
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"; PLAT="$ROOT/10_platform"; SCALE="$ROOT/05_digital/scale"
 REPORT="${REPORT_DIR:-$ROOT/12_ops/check/report}"; WORK="$(mktemp -d)"; STATE="$PLAT/.wrangler/state"
-ONLY=""; BOOKS=1; SHARD=""; HOLD=0; WR="npx --yes wrangler@4"
+ONLY=""; BOOKS=1; SHARD=""; HOLD=0; WR="npx --yes wrangler@4.176.0"
 while [ $# -gt 0 ]; do case "$1" in --only) ONLY="$2"; shift 2;; --no-books) BOOKS=0; shift;; --shard) SHARD="$2"; shift 2;; --hold) HOLD=1; shift;; *) echo "unknown option $1"; exit 2;; esac; done
 [ "$BOOKS" = 1 ] && [ -z "${CLOUDFLARE_API_TOKEN:-}" ] && { echo "CLOUDFLARE_API_TOKEN is needed for the book tests (or use --no-books)"; exit 2; }
 rm -rf "$REPORT"; mkdir -p "$REPORT/logs" "$REPORT/files"

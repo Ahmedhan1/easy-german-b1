@@ -9,7 +9,7 @@
 // it; points per chapter and in total match; each session ends completed.
 const { execSync } = require('child_process'); const path = require('path'), fs = require('fs');
 const B = process.env.BASE || 'http://127.0.0.1:8788', ROOT = path.resolve(__dirname, '..');
-const sql = (q) => JSON.parse(execSync(`npx wrangler@4 d1 execute dabei --local --json --command "${q.replace(/"/g, '\\"')}"`, { cwd: ROOT, stdio: ['ignore', 'pipe', 'ignore'] }).toString())[0].results;
+const sql = (q) => JSON.parse(execSync(`npx wrangler@4.176.0 d1 execute dabei --local --json --command "${q.replace(/"/g, '\\"')}"`, { cwd: ROOT, stdio: ['ignore', 'pipe', 'ignore'] }).toString())[0].results;
 const IDX = JSON.parse(fs.readFileSync(path.join(ROOT, 'arcade_media', 'last60', 'index.json'), 'utf8')).episodes.map((e) => e.id);
 const CHS = process.env.CH ? [process.env.CH] : IDX;
 const epf = (id) => JSON.parse(fs.readFileSync(path.join(ROOT, 'arcade_media', 'last60', id, 'episode.json'), 'utf8'));

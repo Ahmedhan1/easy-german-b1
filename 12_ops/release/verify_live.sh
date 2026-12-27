@@ -3,7 +3,7 @@
 #   bash 12_ops/release/verify_live.sh <full-sha> [--books-only] [--worker-version <id>]
 # --books-only     after the books Worker step: books checks only (the website is not deployed yet)
 # --worker-version the version id wrangler printed for the Worker deploy; checked to be live at 100 %
-# Needs: curl, python3, npx (wrangler@4 with a valid login, only to read the deployment lists).
+# Needs: curl, python3, npx (wrangler@4.176.0 with a valid login, only to read the deployment lists).
 # Exit code 0 only when every check passed.
 set -uo pipefail
 SHA="${1:?usage: verify_live.sh <full-sha> [--books-only] [--worker-version <id>]}"; shift
@@ -13,7 +13,7 @@ ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 SITE="${SITE:-https://dabeideutsch.com}" BOOKS="${BOOKS:-https://books.dabeideutsch.com}"   # overridable only to try the checks on a local copy
 pass=0; fail=0
 ok() { if [ "$2" = 1 ]; then pass=$((pass+1)); echo "PASS $1${3:+ — $3}"; else fail=$((fail+1)); echo "FAIL $1${3:+ — $3}"; fi; }
-R() { local i; for i in 1 2 3 4 5; do npx --yes wrangler@4 "$@" 2>/dev/null && return 0; sleep $((i * 15)); done; return 1; }   # read-only; retries when the API throttles
+R() { local i; for i in 1 2 3 4 5; do npx --yes wrangler@4.176.0 "$@" 2>/dev/null && return 0; sleep $((i * 15)); done; return 1; }   # read-only; retries when the API throttles
 yes_if() { "$@" >/dev/null 2>&1 && echo 1 || echo 0; }
 code() { curl -s -L -o /dev/null -w '%{http_code}' --max-time 25 "$1"; }
 get() { curl -s -L --max-time 25 ${BOOKS_COOKIE:+-b "$BOOKS_COOKIE"} "$1"; }   # BOOKS_COOKIE: local copy only (there the book apps need a licence)

@@ -18,7 +18,7 @@ set -uo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"; REPO="$(cd "$HERE/../.." && pwd)"; export CLOUDFLARE_ACCOUNT_ID=4679bb21f13d7a85e83c68ea96972c34
 PREV_WORKER=b72d7a74-87dc-46c6-a8bc-9a0925f64199; PREV_SITE_SHA=8505da8a4911f5def462f94aa6d9971936e6ac63
 [ -f "$HERE/rollback_ids.env" ] && . "$HERE/rollback_ids.env"
-W() { npx --yes wrangler@4 "$@"; }
+W() { npx --yes wrangler@4.176.0 "$@"; }
 rc=0
 echo "books Worker → $PREV_WORKER"
 (cd "$REPO/05_digital/scale" && W rollback "$PREV_WORKER" --name easygerman-a1 --message "rollback of release" -y 2>&1 | tail -2) || rc=1

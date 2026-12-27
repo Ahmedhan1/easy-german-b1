@@ -4,7 +4,7 @@
 // the number of bookings. Local copy only; the trigger and the slot are removed at the end.
 const { execSync } = require('child_process'); const __P = require('path');
 const L = process.env.BASE || 'http://127.0.0.1:8788', ROOT = __P.resolve(__dirname, '..');
-const sql = (q) => JSON.parse(execSync(`npx wrangler@4 d1 execute dabei --local --json --command "${q.replace(/"/g, '\\"')}"`, { cwd: ROOT, stdio: ['ignore', 'pipe', 'ignore'] }).toString())[0].results;
+const sql = (q) => JSON.parse(execSync(`npx wrangler@4.176.0 d1 execute dabei --local --json --command "${q.replace(/"/g, '\\"')}"`, { cwd: ROOT, stdio: ['ignore', 'pipe', 'ignore'] }).toString())[0].results;
 let pass = 0, fail = 0; const ok = (n, c, x = '') => { c ? pass++ : fail++; console.log((c ? 'PASS ' : 'FAIL ') + n + (x ? ' — ' + x : '')); };
 const book = (slot, name, i) => fetch(L + '/api/book', { method: 'POST', headers: { 'content-type': 'application/json', 'x-forwarded-for': '10.9.8.' + i }, body: JSON.stringify({ slot_id: slot, name, phone: '0109' + String(1000000 + i), note: 'test' }) }).then((r) => r.status);
 (async () => {

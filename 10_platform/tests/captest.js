@@ -2,7 +2,7 @@
 const __P = require('path'), __OS = require('os'), __FX = __P.join(__dirname, 'fixtures'), __OUT = process.env.OUT || __OS.tmpdir();
 const { chromium } = require('playwright'); const { execSync } = require('child_process');
 const L = (process.env.BASE || 'http://127.0.0.1:8788'), ROOT = __P.resolve(__dirname, '..');
-const sql = (q) => JSON.parse(execSync(`npx wrangler@4 d1 execute dabei --local --json --command "${q}"`, { cwd: ROOT, stdio: ['ignore', 'pipe', 'ignore'] }).toString())[0].results;
+const sql = (q) => JSON.parse(execSync(`npx wrangler@4.176.0 d1 execute dabei --local --json --command "${q}"`, { cwd: ROOT, stdio: ['ignore', 'pipe', 'ignore'] }).toString())[0].results;
 const { ensureStudent, STUDENT } = require('./fixture');
 const DAY = new Date().toISOString().slice(0, 10), TOK = `m:tok:${DAY}`;
 (async () => { await ensureStudent(L);
