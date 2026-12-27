@@ -104,3 +104,24 @@ Measured with `COUNT=1 MODE=st FROM=1 DAYS=1 node tests/daywalk.js` (phone, empt
 - D1 rows read with 1,000 students: home 221, home with the day loaded ahead 794, trainer's desk 1,306, admin overview 34,455, admin student list about 87,000 for 1,000 rows (the list now loads 300 at a time).
 - 1,000 + 300 people in the same second on one local server: every request answered, every hand-in stored once; the slowest page took 27 s there. Production spreads over many machines; this was not measured on production.
 - Rows written: about 5 per session and one per saved step. At 7,000 full days a day this also passes the free 100,000.
+
+## Update 2026-12-27: many learners at the same moment, measured in the cloud (R-03 closed)
+
+Measured on Cloudflare itself, from GitHub's network (k6), on a separate copy of the platform with its own database and 600 made-up people.
+Never on the live site. The copy was deleted afterwards. Every «learner» opens the app, loads the day pack and saves a step; every tenth is a trainer opening the desk.
+Times in ms, median / 95 % of the calls.
+
+| At the same moment | Home | Day pack | Save | Trainer desk | Failed |
+|---|---|---|---|---|---|
+| **Before** – 250 in the same second | 5,763 / 6,255 | 1,963 / 2,832 | 1,491 / 2,067 | 3,802 / 4,886 | 73 packs, 141 saves |
+| **Now** – 1 | 628 | 285 | 224 | 1,300 | 0 |
+| **Now** – 250 in the same second | 2,573 / 3,099 | 1,230 / 1,765 | 996 / 1,189 | 2,997 / 3,942 | 0 |
+| **Now** – 500 within 30 s | 256 / 448 | 243 / 361 | 227 / 326 | 1,089 / 1,463 | 0 |
+| **Now** – 1,000 within 60 s | 251 / 422 | 240 / 350 | 223 / 295 | 1,166 / 1,473 | 0 |
+
+What was slow: 2 MB of course data was parsed again by every fresh instance, the sign-in read the whole student table, the trainer desk read
+every student, and a page that got an error asked again at once and made the crowd bigger. Commit 6cd17e66.
+
+What this does not change: **the free plan stops at 100,000 calls a day.** A full study day takes about 19 calls in the app and up to 35 with the
+books, so the free plan carries about 2,800 to 5,200 full study days a day. For 7,000 a day the Workers Paid plan (USD 5 a month) is needed.
+It is bought by the owner in the Cloudflare dashboard; no code changes with it.

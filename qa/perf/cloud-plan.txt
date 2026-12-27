@@ -1,6 +1,5 @@
-base https://dabei-load-test.pages.dev
-# run 5: no request waits for a promise of another request; a busy database is never taken for an empty one
-step 1
-step 250
-step 500 30
-step 1000 60
+# No copy exists at the moment, so there is nothing to run. For a new measurement: make a separate Pages project with its own database
+# write its address here and push. Last results: docs/ops/CAPACITY_7000.md.
+# base https://<name of the copy>.pages.dev
+# step 250
+# step 500 30

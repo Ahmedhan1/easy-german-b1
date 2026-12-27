@@ -588,7 +588,15 @@ async function officialAll(env) {
   const L = /** @type {any[]} */ (r.results || []), avg = (/** @type {any[]} */ x) => (x.length ? Math.round(x.reduce((a, b) => a + b, 0) / x.length) : null);
   const levels = OFF_LV.map((lv) => { const X = L.filter((x) => x.level === lv), both = X.filter((x) => x.score != null && x.here != null), ph = X.filter((x) => x.hp === 1);
     return { level: lv, n: X.length, passed: X.filter((x) => x.passed).length, both: both.length, there: avg(both.map((x) => x.score)), here: avg(both.map((x) => x.here)), hp: ph.length, hpp: ph.filter((x) => x.passed).length }; }).filter((x) => x.n);
-  return { ok: true, levels, items: L.slice(0, 200) };
+  return { ok: true, levels, items: L.slice(0, 200), marks: await markCompare(env) };
+}
+/** the automatic mark beside the trainer's mark of the same hand-in, per level (audit R-04): nothing is changed by it, it shows whether the scale fits @param {Env} env */
+async function markCompare(env) {
+  const r = await env.DB.prepare(`SELECT a.level, s.grade, s.ai FROM submissions s JOIN assignments a ON a.id = s.assignment_id JOIN users u ON u.id = s.user_id AND u.role = 'student'
+    WHERE s.grade IS NOT NULL AND s.ai IS NOT NULL AND s.ai <> '' ORDER BY s.id DESC LIMIT 1000`).all();
+  const X = /** @type {any[]} */ (r.results || []).map((x) => ({ lv: x.level, t: +x.grade, a: aiMark(x.ai) })).filter((x) => x.a != null);
+  return OFF_LV.map((lv) => { const Y = /** @type {any[]} */ (X.filter((x) => x.lv === lv)), n = Y.length, D = Y.map((x) => x.t - x.a), c = (/** @type {(d: number) => boolean} */ f) => D.filter(f).length;
+    return { level: lv, n, same: c((d) => d === 0), near: c((d) => Math.abs(d) <= 10), far: c((d) => Math.abs(d) > 20), diff: n ? Math.round(D.reduce((x, y) => x + y, 0) / n) : 0, pass: Y.filter((x) => (x.t >= CPASS) === (x.a >= CPASS)).length }; }).filter((x) => x.n);
 }
 /** @param {Env} env */
 async function checkAlarms(env, caps) {
