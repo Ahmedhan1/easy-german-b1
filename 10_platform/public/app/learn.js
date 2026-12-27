@@ -111,7 +111,7 @@ window.DDLearn = (ctx) => {
     } return o; };
   // the server cannot build the pack (daily request limit): the same parts one by one as plain files
   // sections asked for in the same moment travel in one request
-  let PQ = null; const packs = (n, bs) => { if (!PQ) { const Q = PQ = { n: [], b: bs }; Q.p = Promise.resolve().then(() => { PQ = null; return fetch("/learn/pack/" + Q.n.join(",") + ".json?b=" + Q.b.join(",")); }).then((r) => (r.ok ? r.json() : Promise.reject(r.status))).then((j) => (Q.n.length > 1 ? j : { [Q.n[0]]: j })); }
+  let PQ = null; const packs = (n, bs) => { if (!PQ) { const Q = PQ = { n: [], b: bs }; Q.p = Promise.resolve().then(() => { PQ = null; const u = "/learn/pack/" + Q.n.join(",") + ".json?b=" + Q.b.join(","); return fetch(u).then((r) => r.status !== 503 ? r : new Promise((ok) => setTimeout(ok, 1000 + Math.random() * 3000)).then(() => fetch(u))); }).then((r) => (r.ok ? r.json() : Promise.reject(r.status))).then((j) => (Q.n.length > 1 ? j : { [Q.n[0]]: j })); }
     if (!PQ.n.includes(n)) PQ.n.push(n); return PQ.p.then((j) => j[n] || []); };
   const pack = (n, bs) => packs(n, bs)
     .catch((e) => (e === 403 ? [] : Promise.all(bs.map((b) => fetchJ("/learn/lv/" + b + "/" + n + ".json").catch(() => ({}))))));

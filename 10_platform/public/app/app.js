@@ -90,7 +90,8 @@
   let LEARN = null; const bye = () => (LEARN ? Promise.race([LEARN.kit.flush(), new Promise((r) => setTimeout(r, 3000))]).catch(() => {}) : Promise.resolve());
   const MEK = "dd_me", forget = () => { try { localStorage.removeItem(MEK); } catch {} };
   const early = window.__me && window.__me.l === lang ? window.__me.q : null; window.__me = null;   // asked for by the page head already
-  let ME = await api0("/api/me?pre=1&l=" + lang, early).catch(() => ({ down: true }));
+  const first = async (q) => { const x = await (q || fetch("/api/me?pre=1&l=" + lang)).catch(() => null); if (x && (x.status === 503 || x.status === 429)) return null; return x ? api0("", Promise.resolve(x)).catch(() => ({ down: true })) : { down: true }; };
+  let ME = await first(early); if (!ME) { await new Promise((r) => setTimeout(r, 1000 + Math.random() * 3000)); ME = await first() || { down: true }; }   // very busy this second: once more a moment later
   const PRE = ME.pre || {}; delete ME.pre; for (const k of MEMO_P) if (PRE[k]) MEMO.set(k, { at: Date.now(), q: Promise.resolve(PRE[k]) });   // came along with the account
   if (ME.ok) try { const { phone, email, birth_date, birth_place, city, lic_key, ...user } = ME.user; localStorage.setItem(MEK, JSON.stringify({ at: Date.now(), me: { ...ME, user, next_session: null } })); } catch {}
   else if (ME.down) { let K = null; try { K = JSON.parse(localStorage.getItem(MEK) || "null"); } catch {}

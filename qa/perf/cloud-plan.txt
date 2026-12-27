@@ -1,5 +1,8 @@
 base https://dabei-load-test.pages.dev
+# run 2: two trips to the database for the first page instead of ten, server next to the database
 step 1
+step 1
+step 20
 step 50
 step 100
 step 250
