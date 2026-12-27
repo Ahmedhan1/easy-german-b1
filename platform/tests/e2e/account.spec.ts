@@ -8,9 +8,30 @@ const PASSWORD = "e2e-secret-1";
 
 const newPhone = () => `011${String(Date.now()).slice(-4)}${String(Math.floor(Math.random() * 1e4)).padStart(4, "0")}`;
 
+let calls: string[] = [];
+
 /** Google and Cloudflare are not part of what is tested here. */
 test.beforeEach(async ({ context }) => {
   await context.route(/accounts\.google\.com|static\.cloudflareinsights\.com/, (route) => route.abort());
+  calls = [];
+  const start = Date.now();
+  const note = (text: string) => calls.push(`${String(Date.now() - start).padStart(6)} ms  ${text}`);
+  const isApi = (url: string) => new URL(url).pathname.startsWith("/api/");
+  context.on("request", (request) => isApi(request.url()) && note(`-> ${request.method()} ${request.url()}`));
+  context.on("response", (response) => isApi(response.url()) && note(`<- ${response.status()} ${response.url()}`));
+  context.on("page", (page) => page.on("framenavigated", (frame) => note(`   at ${frame.url()}`)));
+});
+
+/** What the browser asked and got, for a failure that only happens on another machine. */
+test.afterEach(async ({ page }, { status, expectedStatus }) => {
+  if (status === expectedStatus) return;
+  const message = page.isClosed()
+    ? ""
+    : await page
+        .locator("#m")
+        .textContent({ timeout: 1000 })
+        .catch(() => "");
+  console.log([...calls.slice(-40), `message on the page: ${message}`].join("\n"));
 });
 
 function collectErrors(page: Page): string[] {

@@ -1,5 +1,7 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { pbkdf2 } from "../../src/auth/crypto";
+import { AuthGateway } from "../../src/auth/gateway";
+import { signLegacyValue } from "../../src/auth/legacy-cookies";
 import edge from "../../src/edge/index";
 import { ORIGIN, startLocalEnvironment } from "./local-worker";
 
@@ -186,6 +188,8 @@ describe("sessions", () => {
     const [phone, laptop] = [await signIn(), await signIn()];
     expect((await phone.post("/api/auth/logout-all")).status).toBe(200);
     expect(await laptop.me()).toBeUndefined();
+    const open = await sql("SELECT COUNT(*) n FROM auth_session WHERE user_id = '1'").first<{ n: number }>();
+    expect(open?.n).toBe(0);
     await sql("UPDATE users SET signed_out = NULL WHERE id = 1").run();
   });
 
@@ -201,11 +205,26 @@ describe("sessions", () => {
     for (const name of [...browser.cookies.keys()]) if (name !== "dds") browser.cookies.delete(name);
     const before = await sql("SELECT COUNT(*) n FROM auth_session").first<{ n: number }>();
     expect((await browser.me())?.id).toBe(1);
+    const untouched = await sql("SELECT COUNT(*) n FROM auth_session").first<{ n: number }>();
+    expect(untouched?.n).toBe(before?.n);
     await browser.open("/api/config", {}, true);
     await browser.open("/api/config", {}, true);
     const after = await sql("SELECT COUNT(*) n FROM auth_session").first<{ n: number }>();
     expect((after?.n ?? 0) - (before?.n ?? 0)).toBe(1);
     expect((await browser.onlyNewSession().me())?.id).toBe(1);
+  });
+
+  it("does not turn a forged or expired old cookie into a session", async () => {
+    const past = { realm: "student", identity: "1", issuedAt: new Date(Date.now() - 181 * 86_400_000) } as const;
+    const valid = await signLegacyValue(local.env.SECRET, { ...past, issuedAt: new Date() });
+    const otherUser = valid.replace(/\.1\./, ".2.");
+    const badSignature = `${valid.slice(0, -4)}AAAA`;
+    for (const value of [otherUser, badSignature, await signLegacyValue(local.env.SECRET, past)]) {
+      const browser = new Browser();
+      browser.cookies.set("dds", value);
+      await browser.open("/api/config", {}, true);
+      expect([...browser.cookies.keys()], value).toEqual(["dds"]);
+    }
   });
 
   it("opens a new session for sign-ins the existing Worker handles (registration, trainer)", async () => {
@@ -229,6 +248,9 @@ describe("sessions", () => {
     const token = [...browser.cookies.values()][0] ?? "";
     browser.cookies.clear();
     browser.cookies.set("__Secure-dabei-staff.session_token", token);
+    const request = new Request(ORIGIN, { headers: { Cookie: `__Secure-dabei-staff.session_token=${token}` } });
+    const { request: translated } = await new AuthGateway(local.env, ORIGIN).incoming(request as never, false);
+    expect(translated.headers.get("Cookie")).not.toContain("dda=");
     expect((await browser.open("/api/admin/overview")).status).toBe(401);
   });
 });
