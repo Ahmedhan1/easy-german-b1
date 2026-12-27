@@ -283,5 +283,20 @@
   "fix": "Both deployed folders have their own package.json; the fast check stops when one is missing.",
   "test": "qa/registry.mjs --check (fast check)",
   "ev": "Directly reproduced"
+ },
+ {
+  "id": "D12-109",
+  "sev": "P3",
+  "title": "The first visit of the day could not publish the daily magazine",
+  "cat": "Backend",
+  "comp": "Daily magazine",
+  "levels": "A1–C1",
+  "pk": "all packages with reading",
+  "roles": "student",
+  "was": "The scheduled job publishes the topic of the day; when it has not run yet, the first visit should do it. In a fresh server process this visit failed without any message, so the reading page showed the articles of the days before (or the practice text) until the scheduled job ran. No data was lost.",
+  "cause": "The code copied the server settings with {...env}. Inside a request these are inherited, so the copy had no access to the files of the site. The error was swallowed by an empty catch.",
+  "fix": "The settings are inherited instead of copied; a failure is written to the server log.",
+  "test": "tests/magazine.js (T-161) on a freshly started server; tests/typecheck.mjs refuses any copy of env",
+  "ev": "Directly reproduced"
  }
 ]

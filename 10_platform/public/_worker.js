@@ -3677,7 +3677,8 @@ const magKey = (t) => t.toLowerCase().replace(/ä/g, "ae").replace(/ö/g, "oe").
  * @param {Env} env @param {any} D @param {string} by @param {string} at */
 async function magRow(env, D, by, at) {
   const own = new Map(); for (const g of D.gloss || []) for (const s of g.s) own.set(String(s), { l: g.l, p: g.g ? "Nomen" : "", g: g.g || "", pl: "", inf: "", sep: "", ar: g.ar, en: g.en, src: by === "ai" ? "ai" : "lex", k: 1, ...(g.au ? { au: g.au } : {}) });
-  const A = await rdAnalyze(/** @type {any} */ ({ ...env, AI_MOCK: "1" }), {}, D.paras, D.lv), at0 = new Map();   // no model call here
+  // Object.create, not {...env}: inside a request env inherits its bindings, so a copy has none of them (found 27 Dec 2026)
+  const A = await rdAnalyze(Object.create(env, { AI_MOCK: { value: "1" } }), {}, D.paras, D.lv), at0 = new Map();   // no model call here
   for (const row of A.paras) for (const x of row) { if (!Array.isArray(x)) continue; const g = own.get(x[0]) || own.get(x[0][0].toLowerCase() + x[0].slice(1)); if (!g) continue;
     if (!at0.has(g)) { const lx = A.words[x[1]]; if (lx && lx.l === g.l) { g.pl = lx.pl || ""; g.inf = lx.inf || ""; g.sep = lx.sep || ""; g.p = lx.p || g.p; } at0.set(g, A.words.length); A.words.push(g); } x[1] = at0.get(g); }
   const pack = { k: D.key, ar: D.ar || "", sum_ar: D.sum_ar || "", gram: D.gram || null, talk: D.talk || "", audio: D.audio || [], key: (D.gloss || []).map((/** @type {any} */ g) => ({ l: g.l, g: g.g || "", ar: g.ar, en: g.en, au: g.au || "" })), ai: by === "ai" ? 1 : 0 };
@@ -4073,7 +4074,7 @@ async function studentApi(req, env, p, ctx) {
       if (cfg.daily && ctx && ctx.waitUntil && !(await DB.prepare("SELECT 1 FROM reading_runs WHERE day = ?1 AND (finished IS NOT NULL OR started > ?2)").bind(now().slice(0, 10), new Date(Date.now() - 120e3).toISOString()).first().catch(() => null))) ctx.waitUntil(rdRun(env, false).catch(() => {}));
       const loadLive = async () => (await DB.prepare("SELECT id, lv, cat, title, summary, img, alt, minutes, published_at, src, status, topic, json_extract(pack,'$.ar') ar, json_array_length(pack,'$.audio') au FROM reading_articles WHERE status = 'published' AND published_at > ?1 AND (COALESCE(by,'') <> 'practice' OR published_at >= ?2) ORDER BY published_at DESC, lv LIMIT 90").bind(rdSince(cfg.days),today()).all()).results || [];
       // the magazine is published by the cron; a visit before it (or a cron that is down) does it here
-      if (cfg.mag !== false && !(await DB.prepare("SELECT 1 FROM magazine_days WHERE day = ?1").bind(today()).first().catch(() => 1))) await magPublish(env).catch(() => {});
+      if (cfg.mag !== false && !(await DB.prepare("SELECT 1 FROM magazine_days WHERE day = ?1").bind(today()).first().catch(() => 1))) await magPublish(env).catch((e) => console.error("magazine", String((e && e.message) || e).slice(0, 200)));
       let live = await loadLive();
       // Editorial articles take precedence if a draft was published later in the day.
       const editorial = live.filter((/** @type {{id:number}} */ a) => a.id > 0);

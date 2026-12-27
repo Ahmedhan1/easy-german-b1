@@ -18,10 +18,10 @@ def w(p, t):
 
 # ── results: the newest result of every test
 RES = {}
-for f in sorted(glob.glob(Q + "/results/*.json"), key=os.path.getmtime):
-    d = J(f)
-    if isinstance(d, dict) and d.get("run") and isinstance(d.get("tests"), list):
-        for r in d["tests"]: RES[r["id"]] = {**r, "at": d["at"], "commit": d["commit"][:8]}
+def began(d): return datetime.datetime.fromisoformat(d["at"].replace("Z", "+00:00")).timestamp() - d.get("seconds", 0)
+RUNS = [d for d in map(J, glob.glob(Q + "/results/*.json")) if isinstance(d, dict) and d.get("run") and isinstance(d.get("tests"), list)]
+for d in sorted(RUNS, key=began):   # by start time: a repeat of single tests started during the full run counts after it
+    for r in d["tests"]: RES[r["id"]] = {**r, "at": d["at"], "commit": d["commit"][:8]}
 REG = J(Q + "/registry.json"); REG = REG if isinstance(REG, list) else REG["tests"]
 name = lambda t: re.sub(r"\.\w+$", "", os.path.basename(t["file"]))
 BY = {}
@@ -35,7 +35,7 @@ nchecks = sum((checks(RES[t["id"]]["last"]) or (1, 0))[0] for t in T["passed"])
 
 # ── issues
 def md(x): return re.sub(r"`([^`]*)`", r"\1", x).replace("**", "").strip()
-ISS = []
+ISS = []; NEW = {n["id"] for n in J(H + "/data/new_issues.json")}
 doc = open(ROOT + "/docs/qa/QA_2026-12.md", encoding="utf-8").read()
 CAT = [("exam|mock|passed|Goethe|answer", "Examinations"), ("mark|comma|German wrong|AI ", "AI grading"), ("book|Book", "Interactive books"), ("[Tt]rainer", "Trainer area"), ("[Aa]dmin", "Admin area"), ("plan|day|Day", "Daily plans"), ("package|Package", "Packages"), ("child|parent", "Parents and children"), ("phone|px|wide|icon|line|title|contrast|Arabic", "Interface"), ("slow|quer|load", "Performance")]
 def cat(t): return next((c for p, c in CAT if re.search(p, t)), "Platform")
@@ -45,7 +45,7 @@ def roles(t):
 def add(**k): ISS.append(k)
 for ln in doc.split("\n"):
     c = [md(x) for x in ln.strip().strip("|").split(" | ")] if ln.startswith("| D12-") else None
-    if not c: continue
+    if not c or re.match(r"D12-\d+", c[0])[0] in NEW: continue
     if len(c) >= 6:
         i, p, was, cause, fix, test = c[0], c[1], c[2], c[3], c[4], c[5]; p = {"feature": "P4", "test": "P3", "–": "P3"}.get(p, p)
         if i == "D12-42": p = "P2"
@@ -205,10 +205,17 @@ def xlsx(path, sheets):
         for row in s.iter_rows(min_row=2):
             for c in row: c.alignment = Alignment(wrap_text=True, vertical="top")
     wb.save(os.path.join(OUT, path))
-IH = ["Issue ID", "Title", "Severity", "Category", "Confidence (evidence class)", "Status", "Roles", "Packages", "Levels", "Component", "Found", "Actual behaviour before", "Root cause", "Expected behaviour / acceptance", "Solution", "Regression test", "Before the fix", "After the fix", "Remaining risk"]
+NR = "not recorded"
+IMP = {"P0": "Work, money or a result could be lost or wrong", "P1": "Wrong result, wrong content or a blocked step", "P2": "Confusing or misleading, work goes on", "P3": "Small fault, no wrong result", "P4": "Improvement"}
+ACA = {"Examinations": "Result or question could mislead about the level", "AI grading": "Feedback or mark could be wrong", "Interactive books": "Practice in the book affected", "Daily plans": "Order, amount or goal of study affected"}
+BUS = {"P0": "Trust, refunds", "P1": "Complaints, support time", "P2": "Support questions", "P3": "Impression", "P4": "None now"}
+def pick(x, pairs): return next((v for p, v in pairs if re.search(p, x["was"] + " " + x["title"])), NR)
+IH = ["Issue ID", "Title", "Severity", "Category", "Confidence (evidence class)", "Current status", "Account type", "Package", "Level", "Day or lesson", "Feature", "Device", "Language", "Page or screen", "Source file and code location", "Database component", "Preconditions", "Steps to reproduce", "Test input", "Expected behaviour", "Actual behaviour", "User impact", "Academic impact", "Business impact", "Frequency", "Root cause", "Screenshot", "Logs", "Recommended solution", "Implemented solution", "Acceptance criteria", "Regression test", "Before-fix result", "After-fix result", "Remaining risk", "Effort", "Found"]
 def irow(x):
-    tn = tests_of(x["test"]); fixed = x["status"] == "Fixed"
-    return [x["id"], x["title"], x["sev"], x["cat"], x["ev"], x["status"], x["roles"], x["pk"], x["levels"], x["comp"], x["found"], x["was"], x["cause"], x.get("todo") or "The named test passes and the behaviour under «Actual» no longer occurs.", x["fix"] if x["fix"] != "–" else x.get("todo", "–"), x["test"], "fails or no test existed" if fixed else "–", ("; ".join(f"{n}: {stat(BY[n])}" for n in tn) or "checked by hand, see the QA log") if fixed else "–", x.get("effort", "") and f"open, effort {x['effort']}" or "none known"]
+    tn = tests_of(x["test"]); fixed = x["status"] == "Fixed"; f = x["fix"] + " " + x["cause"] + " " + x["was"]
+    src = ", ".join(dict.fromkeys(re.findall(r"[\w/.-]+\.(?:js|mjs|py|html|json|css|sh|yml)\b", f))) or (("see the commits in 37-CODE-CHANGES or docs/qa") if fixed else "–")
+    logs = ", ".join(f"35-TEST-EVIDENCE/logs/{BY[n]['id']}_{n}.txt" for n in tn) or NR
+    return [x["id"], x["title"], x["sev"], x["cat"], x["ev"], x["status"], x["roles"], x["pk"], x["levels"], (re.findall(r"\b[Dd]ay \d+", f) or [NR])[0], x["comp"], pick(x, [("phone|px|280|320", "phone"), ("[Dd]esktop|computer", "computer")]), pick(x, [("Arabic|«", "Arabic (others not excluded)"), ("English", "English"), ("German", "German")]), pick(x, [("[Mm]ock", "Mock exam"), ("[Ll]evel exam", "Level exam"), ("[Hh]omework", "Homework"), ("[Bb]ook", "Books"), ("[Tt]rainer", "Trainer area"), ("[Aa]dmin", "Admin area"), ("[Ss]ign-in|account page", "Sign-in"), ("guide", "Exam guide"), ("plan|day", "My day and plan")]), src, NR, "Made-up account with the package and level named here" if x["ev"] == "Directly reproduced" else NR, ("Run the regression test on the state before the fix, or follow «Actual behaviour»" if tn else "Follow «Actual behaviour»"), "In the regression test" if tn else NR, "The opposite of «Actual behaviour»: " + (x["fix"] if fixed else x.get("todo", "see status")), x["was"], IMP[x["sev"]], ACA.get(x["cat"], "None known"), BUS[x["sev"]], NR, x["cause"], "34-SCREENSHOTS/BEFORE/students_before.jpg" if "students" in x["was"].lower() and "table" in x["was"].lower() else NR, logs, x.get("todo") or x["fix"], x["fix"] if fixed else "none yet", ("The regression test passes and the described behaviour no longer occurs." if tn else "The described behaviour no longer occurs."), x["test"], "failed or no test existed" if fixed else "–", ("; ".join(f"{n}: {stat(BY[n])}" for n in tn) or "checked by hand, see docs/qa/QA_2026-12.md") if fixed else "–", "open" if x in OPEN else "none known", x.get("effort", "done"), x["found"]]
 xlsx("04-ALL-ISSUES.xlsx", [("All issues", IH, [irow(x) for x in ALL])]); fixed = [x for x in ISS if x["status"] == "Fixed"]
 xlsx("05-FIXED-ISSUES.xlsx", [("Fixed", IH, [irow(x) for x in fixed])])
 rem = OPEN + [x for x in ISS if x["status"].startswith(("Open", "Kept"))]

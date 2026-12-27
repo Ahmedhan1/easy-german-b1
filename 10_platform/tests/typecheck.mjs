@@ -25,4 +25,7 @@ const base = errs(run());
 ok('worker: 0 type errors (checkJs, Workers types)', base.length === 0, base.slice(0, 5).map((l) => l.replace(/^.*_worker\.js/, '_worker.js')).join(' | '));
 const SE = errs(run(true)), cfgErr = SE.filter((l) => /error TS(2688|6053|5\d{3})/.test(l)), strict = SE.length, limit = +readFileSync(join(TC, 'strict_baseline.txt'), 'utf8').trim();
 ok(`worker: strict-mode errors do not grow (${strict} ≤ ${limit})`, strict <= limit && !cfgErr.length, cfgErr.length ? 'configuration error: ' + cfgErr[0] : strict < limit ? `lower tools/typecheck/strict_baseline.txt to ${strict}` : '');
+// inside a request env inherits its bindings (Object.create): a copy with {...env} loses all of them (27 Dec 2026, magazine)
+const copies = readFileSync(join(ROOT, 'public/_worker.js'), 'utf8').split('\n').map((l, i) => [i + 1, l]).filter(([, l]) => /\{\s*\.\.\.env\b|Object\.assign\(\{\},\s*env\b/.test(l.replace(/\/\/.*$/, '')) && !/ops\(env\.LIC/.test(l));
+ok('worker: env is never copied with a spread', !copies.length, copies.map(([n]) => 'line ' + n).join(', '));
 console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);
