@@ -1,5 +1,6 @@
 import type { Language, Localized } from "../../shared/languages";
 import type { Catalog } from "../../shop/types";
+import type { Notice } from "../features/notes/notes";
 import type { Certificate } from "../features/student/certificates";
 
 /** A course package as the settings (/api/config) list it. */
@@ -80,6 +81,16 @@ export interface AppHost {
   catalog: () => Promise<Catalog | { ok: false } | null>;
   /** Reads from the server like the rest of the app: shared answers, the way back to the sign-in, the page for a lost connection. */
   load: <T>(path: string) => Promise<T>;
+  /** The same, without the answers of the last half minute. */
+  loadFresh: <T>(path: string) => Promise<T>;
+  /** The list behind the bell. */
+  notices: { list: () => Notice[]; refresh: () => Promise<boolean>; seen: (notice: Notice) => void };
+  /** Opens the messages with a question about one place. */
+  ask: (question: PlaceQuestion) => void;
+  /** The card of the daily plan, for accounts without the plan of the day. */
+  drawDayPlan: (place: HTMLElement | null) => void;
+  /** The student can open this section of the app. */
+  hasSection: (section: string) => boolean;
   certificates: Certificate[];
   trainer: { name?: string | null; phone?: string | null } | null;
   /** The start of the next live session. */

@@ -23,7 +23,8 @@ function SettingsForm({ host }: { host: AppHost }) {
   const [email, setEmail] = useState({ address: user.email ?? "", confirmed: Boolean(user.email_verified) });
   const [message, setMessage] = useState<{ text: string; error?: boolean }>();
   const form = useRef<HTMLFormElement>(null);
-  const field = (name: string) => form.current?.elements.namedItem(name) as HTMLInputElement;
+  // the student may have left the page before the answer arrives
+  const field = (name: string) => form.current?.elements.namedItem(name) as HTMLInputElement | undefined;
 
   const save = onSubmit(async ({ password, current, email: address = "", ...rest }) => {
     // the server asks for the current password only for a new e-mail address or password
@@ -37,10 +38,9 @@ function SettingsForm({ host }: { host: AppHost }) {
       language,
     );
     setMessage({ text: result.ok ? texts.saved : (result.error ?? ""), error: !result.ok });
-    if (result.code === "current") field("current").focus();
+    if (result.code === "current") field("current")?.focus();
     if (!result.ok) return;
-    field("password").value = "";
-    field("current").value = "";
+    for (const input of [field("password"), field("current")]) if (input) input.value = "";
     if (address !== email.address) setEmail({ address, confirmed: false });
     if (rest.lang !== language) host.setLanguage(rest.lang as Language);
   });

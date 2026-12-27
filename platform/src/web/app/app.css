@@ -11,6 +11,7 @@
 @source "../features/homework";
 @source "../features/exam";
 @source "../features/live";
+@source "../features/notes";
 @source "../components/whatsapp-mark.tsx";
 @source ".";
 

@@ -17,6 +17,9 @@ const HOOK = `
       load: (path) => DD.on(api(path)), get certificates() { return ME.certificates || []; }, trainer: ME.trainer || null,
       nextSession: ME.next_session ? ME.next_session.starts_at : null, hasSessions: !!(ME.enrollment && ME.enrollment.sessions_total),
       hasDayPlan: !!DAY, assistant: !!C.ai, openPlace: (p) => place(p), takeQuestion: () => { const q = ASK; ASK = null; return q || null; },
+      ask: (question) => { ASK = question; go("msgs"); }, loadFresh: (path) => { api.drop(); return DD.on(api(path)); },
+      notices: NFX, drawDayPlan: (place) => { if (place && !DAY) DP.today(place); },
+      hasSection: (k) => k === "plan" ? DP.on : tabs.some((t) => t[0] === k && !t[2]) || (k === "book" && canLearn && !KID),
       messagesSeen: () => { NFX.msgsSeen(); ME.unread = 0; for (const id of ["#unread", "#unreadB"]) if ($(id)) $(id).textContent = ""; },
       refresh: async () => { ME = await api("/api/me"); }, speak: (lines, rate, onEnd) => DSpeak.speak(lines, rate, { onEnd }),
       opensLevel: (l) => !!(ENT.all || (ENT.levels || []).includes(l) || (ENT.trial && l === "A1")),
@@ -38,7 +41,7 @@ const HOOK = `
       return app.show(k, host, isLocked, a);
     };
     if (!CHILD) {
-      for (const k of ["shop", "placement", "msgs", "files", "certs", "rank", "hw", "exam", "sess", "germany", "watch", "acct"]) if (views[k]) views[k] = moved(k, views[k]);
+      for (const k of ["shop", "placement", "msgs", "files", "certs", "rank", "alerts", "fix", "hw", "exam", "sess", "germany", "watch", "acct"]) if (views[k]) views[k] = moved(k, views[k]);
       for (const k of locked) views[k] = moved(k, views[k], true);
     }
   }
@@ -53,14 +56,20 @@ const PROFILE_HOOK = `  const profileForm = (block) => {
   const oldProfileForm = (block) => {
 `;
 
+/** The bell above every page stays in notes.js; the new page of notifications reads and changes the same list. */
+const BELL = "  return { msgsSeen, alerts, fix,";
+const BELL_HOOK = "  return { list: () => N, refresh, seen, msgsSeen, alerts, fix,";
+
 function replaceOnce(code: string, place: string, by: string): string {
   const parts = code.split(place);
-  if (parts.length !== 2) throw new Error(`app.js: this place for the new views was not found: ${place}`);
+  if (parts.length !== 2) throw new Error(`This place for the new views was not found: ${place}`);
   return parts.join(by);
 }
 
 export const withAppHook = (code: string): string =>
   replaceOnce(replaceOnce(code, ANCHOR, HOOK + ANCHOR), PROFILE, PROFILE_HOOK);
+
+export const withBellHook = (code: string): string => replaceOnce(code, BELL, BELL_HOOK);
 
 export const setAppViews = (code: string, file: string): string => {
   if (!code.includes("__APP_VIEWS__")) throw new Error("app.js: the hook is missing");

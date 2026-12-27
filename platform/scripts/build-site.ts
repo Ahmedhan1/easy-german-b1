@@ -12,7 +12,7 @@ import { cpSync, readdirSync, readFileSync, realpathSync, rmSync, writeFileSync 
 import { join, relative } from "node:path";
 import { transform } from "esbuild";
 import { isMediaPath } from "../src/edge/media-paths";
-import { withAppHook } from "./app-hook";
+import { withAppHook, withBellHook } from "./app-hook";
 import { PAGES } from "./pages";
 
 // a link would be copied as a link, and the steps below would then change the originals
@@ -49,6 +49,10 @@ cpSync(SOURCE, TARGET, {
   },
 });
 
+const HOOKS: Record<string, (code: string) => string> = {
+  [join("app", "app.js")]: withAppHook,
+  [join("app", "notes.js")]: withBellHook,
+};
 let before = 0;
 let after = 0;
 const files = readdirSync(TARGET, { recursive: true, encoding: "utf8" });
@@ -58,7 +62,7 @@ await Promise.all(
     .map(async (name) => {
       const path = join(TARGET, name);
       const code = readFileSync(path, "utf8");
-      const result = await transform(name === join("app", "app.js") ? withAppHook(code) : code, {
+      const result = await transform(HOOKS[name]?.(code) ?? code, {
         loader: name.endsWith(".css") ? "css" : "js",
         minify: true,
         charset: "utf8",

@@ -4,6 +4,8 @@ import { createRoot, type Root } from "react-dom/client";
 import { ExamPage, loadExam } from "../features/exam/exam-page";
 import { HomeworkPage, loadHomework } from "../features/homework/homework-page";
 import { LivePage, loadLessons } from "../features/live/live-page";
+import { CorrectionPage, loadWork } from "../features/notes/correction-page";
+import { loadNotices, NoticesPage } from "../features/notes/notices-page";
 import { AccountPage } from "../features/student/account";
 import { CertificatesPage } from "../features/student/certificates";
 import { FilesPage, loadFiles } from "../features/student/files";
@@ -48,6 +50,8 @@ function mount(view: HTMLElement, content: ReactNode) {
   left.observe(view, { childList: true });
 }
 
+const notices = async (host: AppHost) => <NoticesPage host={host} loaded={await loadNotices(host)} />;
+
 /** Every view loads first and is shown then: a lost connection is reported by the app, as for the views that have not moved. */
 const VIEWS: Record<string, (host: AppHost, place: (string | undefined)[]) => ReactNode | Promise<ReactNode>> = {
   shop: (host) => <SubscribePage host={host} />,
@@ -67,6 +71,13 @@ const VIEWS: Record<string, (host: AppHost, place: (string | undefined)[]) => Re
   ),
   exam: async (host) => <ExamPage host={host} loaded={await loadExam(host)} />,
   sess: async (host) => <LivePage host={host} loaded={await loadLessons(host)} />,
+  alerts: notices,
+  fix: async (host, [kind, id]) =>
+    kind && id ? (
+      <CorrectionPage host={host} kind={kind} id={id} work={await loadWork(host, kind, id)} />
+    ) : (
+      notices(host)
+    ),
   rank: async (host) => <RankingPage ranking={await loadRanking(host)} />,
 };
 

@@ -68,6 +68,7 @@ const WITH_SUBSCRIPTION = {
   hw: "#hw-now .hwr",
   exam: ".exst",
   sess: "#sessNone, #sessInfo",
+  alerts: "#alL",
   files: 'a[href="/shop/orders/"]',
   certs: "#offF",
   rank: "ol",
