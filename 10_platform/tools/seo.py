@@ -3,9 +3,12 @@
 - Replaces everything between <!--seo--> and <!--/seo--> (or inserts it after <meta charset>) on public pages.
 - Fills empty data-i18n elements with the Arabic text from assets/i18n.js, so the HTML has real content
   before JavaScript runs (the i18n script still swaps it for English/German).
-Run: python3 tools/seo.py
+RETIRED, see below: the pages carry newer heads than this file.
 """
-import json, os, re, subprocess
+import json, os, re, subprocess, sys
+
+# 27 Dec 2026: the texts below are older than the pages (level B2 instead of C1, no /en/ and /de/). A run put them back on the live home page once.
+if "--old-texts" not in sys.argv: sys.exit("seo.py is retired: the heads of these pages are edited in the pages themselves. Public pages: tools/public_pages.py")
 
 ROOT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "public")
 D = "https://dabeideutsch.com"

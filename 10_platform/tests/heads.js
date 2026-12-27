@@ -1,0 +1,7 @@
+// Run from 10_platform: node tests/heads.js  (no server)
+// The heads of the hand-written public pages: written by an old tool once (home page «A1 to B2», links to /?lang=en). Here they are read from the files before every release.
+const fs = require('fs'), R = (f) => fs.readFileSync('public/' + f, 'utf8'); let pass = 0, fail = 0; const ok = (n, c, x = '') => { c ? pass++ : fail++; if (!c) console.log('FAIL ' + n + ' — ' + x); };
+for (const f of ['index.html', 'account/index.html', 'contact.html', 'privacy.html', 'test/index.html', 'verify/index.html']) { const s = R(f), t = (/<title>([^<]*)/.exec(s) || [])[1] || '', d = (/name="description" content="([^"]*)/.exec(s) || [])[1] || '';
+  ok(f + ': title and description', t.length > 10 && d.length > 20, t + ' | ' + d); ok(f + ': standard Arabic', !/(اتعلّم|معانا|ابعت|عشان|اتأكد|نختارلك|اعمل حسابك| لـ B2)/.test(t + d), t + ' | ' + d); ok(f + ': one title, one description', (s.match(/<title>/g) || []).length === 1 && (s.match(/name="description"/g) || []).length === 1); }
+const h = R('index.html'), head = h.slice(0, h.indexOf('</head>')); ok('home: A1 to C1', /C1/.test((/<title>([^<]*)/.exec(h) || [])[1]) && !/B2/.test((/<title>([^<]*)/.exec(h) || [])[1])); for (const l of ['en', 'de']) ok('home: language link ' + l, head.includes(`hreflang="${l}" href="https://dabeideutsch.com/${l}/"`));
+console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);
