@@ -463,5 +463,20 @@
   "fix": "The present password is needed.",
   "test": "tests/api_rest.js (T-241)",
   "ev": "Directly reproduced"
+ },
+ {
+  "id": "D12-121",
+  "sev": "P2",
+  "title": "Three pictures showed a person with a third hand",
+  "cat": "Content",
+  "comp": "Pictures",
+  "levels": "all",
+  "pk": "all",
+  "roles": "visitor, student",
+  "was": "Reported by the owner: the student on the sign-in page had three hands. The search through all other pictures found the same fault in a picture of the children's book (counting) and in one that no page used, and a spoon that went through a glass.",
+  "cause": "Drawn pictures were checked for topic and decency, not for anatomy.",
+  "fix": "New picture for the sign-in page, the third arm and the spoon removed, the unused picture deleted. About 1,450 pictures of the platform and the books were looked at on contact sheets.",
+  "test": "visual check of every picture on contact sheets",
+  "ev": "Directly reproduced"
  }
 ]
