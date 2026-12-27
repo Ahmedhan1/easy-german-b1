@@ -22,7 +22,7 @@ Q mc | Wann ist das Sprachcafé? | jeden Montag ; *jeden Mittwoch ; jeden Freita
 Q rf | Nadia war beim ersten Besuch im Sprachcafé ganz ruhig. | f | كانت متوترة لأن لغتها الألمانية ليست جيدة بعد. | She was nervous because her German was not good yet.
 Q mc | Was möchte Johanna machen? | in Tunesien arbeiten ; *ein Jahr in Marseille leben ; Arabisch studieren | «… möchte ein Jahr in Marseille leben». | «… ein Jahr in Marseille leben».
 Q rf | Nadia und Johanna trinken beide Kaffee ohne Zucker. | r | «… beide trinken ihren Kaffee ohne Zucker». | «… ohne Zucker».
-Q mc | Was ist ein Tandem? | eine Reise zu zweit ; *zwei Personen helfen sich mit Sprachen ; ein Sprachkurs | نادية تساعد يوهانا في الفرنسية، ويوهانا تساعدها في الألمانية. | They help each other learn their languages.
+Q mc | Was ist ein Tandem? | eine Reise zu zweit mit einem alten Fahrrad ; *zwei Personen helfen sich mit Sprachen ; ein Sprachkurs | نادية تساعد يوهانا في الفرنسية، ويوهانا تساعدها في الألمانية. | They help each other learn their languages.
 Q rf | Im Schwarzwald haben sie in einem Hotel geschlafen. | f | ناموا في كوخ صغير (Hütte). | They slept in a small hut.
 Q order | Nadia war oft allein. ; Lea hat sie ins Sprachcafé eingeladen. ; Nadia hat Johanna kennengelernt. ; Die beiden sind in den Schwarzwald gefahren. | الوحدة، الدعوة للكافيه، التعارف، الرحلة. | Alone, invitation, meeting Johanna, the trip.
 V Freund ; allein ; Kollegin ; einladen ; nervös ; freundlich ; geduldig ; kennenlernen ; gemeinsam ; wandern ; Zuhause
@@ -119,7 +119,7 @@ Der Job ist gut für mein Deutsch. Ich spreche jeden Tag mit vielen Menschen und
 Q mc | Was studiert Samir? | Medizin ; *Maschinenbau ; Informatik | «… studiere seit einem Jahr Maschinenbau in Aachen». | «… Maschinenbau …».
 Q mc | Wie viel kostet sein Zimmer? | 320 Euro ; *420 Euro ; 633 Euro | «… kostet 420 Euro im Monat». | «… 420 Euro …».
 Q rf | Drei Cafés haben auf seine Bewerbung geantwortet. | f | مقهى واحد فقط ردّ. | Only one café answered.
-Q mc | Warum hat die Chefin Samir einen Probetag gegeben? | Er spricht sehr gut Deutsch. ; *Er hat schon in einem Restaurant gearbeitet. ; Er ist ihr Nachbar. | أعجبتها خبرته في مطعم بالقاهرة. | His restaurant experience in Cairo.
+Q mc | Warum hat die Chefin Samir einen Probetag gegeben? | Er spricht sehr gut Deutsch und auch Englisch. ; *Er hat schon in einem Restaurant gearbeitet. ; Er ist ihr Nachbar. | أعجبتها خبرته في مطعم بالقاهرة. | His restaurant experience in Cairo.
 Q mc | Wann arbeitet Samir? | jeden Abend ; *am Samstag und am Sonntag ; von Montag bis Freitag | «… immer am Samstag und am Sonntag». | «… Samstag und … Sonntag».
 Q rf | Am Anfang war die Arbeit stressig. | r | «Am Anfang war das stressig …». | «Am Anfang war das stressig».
 Q mc | Was macht Samir, wenn er einen Gast nicht versteht? | Er ruft die Chefin. ; *Er fragt nach. ; Er spricht Englisch. | «… frage ich jetzt einfach nach». | «… frage ich … nach».
@@ -179,10 +179,10 @@ Was ist Ihre Meinung? Schreiben Sie uns!
 
 Tipp: Wenn Sie online einkaufen, kaufen Sie nur bei bekannten Shops. Prüfen Sie das Impressum und bezahlen Sie nicht im Voraus an unbekannte Verkäufer. Leider gibt es im Internet auch Betrüger.
 ---
-Q mc | Warum kauft Marco online? | Er wohnt auf dem Land. ; *Es ist einfacher und schneller. ; Er hat kein Auto. | «Das ist einfacher und schneller». | «… einfacher und schneller».
+Q mc | Warum kauft Marco online? | Er wohnt auf dem Land ohne Geschäfte. ; *Es ist einfacher und schneller. ; Er hat kein Auto. | «Das ist einfacher und schneller». | «… einfacher und schneller».
 Q rf | Marco muss für die Rücksendung bezahlen. | f | يعيد الأشياء مجانًا (kostenlos). | He sends things back for free.
 Q mc | Warum kauft Brigitte Kleidung lieber im Geschäft? | Die Verkäufer sind nett. ; *Jede Marke hat andere Größen. ; Es ist billiger. | «… weil jede Marke andere Größen hat». | «… jede Marke … andere Größen».
-Q mc | Was ist laut Brigitte schlecht für die Umwelt? | die Geschäfte ; *die vielen Pakete und Lieferwagen ; das Internet | «… die vielen Pakete schlecht für die Umwelt sind». | «… die vielen Pakete …».
+Q mc | Was ist laut Brigitte schlecht für die Umwelt? | die vielen Geschäfte in der Innenstadt ; *die vielen Pakete und Lieferwagen ; das Internet | «… die vielen Pakete schlecht für die Umwelt sind». | «… die vielen Pakete …».
 Q rf | Brigitte hat Angst, dass kleine Läden schließen. | r | «… schließen die kleinen Läden in unserer Straße». | «… schließen die kleinen Läden …».
 Q mc | Was ist ein Tipp für sicheres Online-Shopping? | immer im Voraus bezahlen ; *nur bei bekannten Shops kaufen ; viele Pakete bestellen | «… kaufen Sie nur bei bekannten Shops». | «… nur bei bekannten Shops».
 Q order | Einleitung zum Thema ; Marcos Meinung ; Brigittes Meinung ; ein Tipp für Käufer | مقدمة، رأي ماركو، رأي بريجيته، نصيحة. | Intro, Marco, Brigitte, a tip.
@@ -273,7 +273,7 @@ Leyla fragt: „Könnte ich auch online Überweisungen machen?“ – „Natürl
 Nach 40 Minuten ist alles fertig. Leyla unterschreibt den Vertrag und bekommt ihre IBAN sofort. Am nächsten Tag schickt sie die Nummer an ihren Arbeitgeber. Ende des Monats kommt ihr erstes Gehalt. Leyla freut sich!
 ---
 Q mc | Warum braucht Leyla ein Konto? | Sie möchte ein Auto kaufen. ; *Ihr Arbeitgeber möchte ihre IBAN. ; Sie möchte sparen. | «Ihr Arbeitgeber möchte ihre Kontonummer, die IBAN, haben». | «… möchte ihre Kontonummer …».
-Q mc | Was macht Leyla in Hannover? | ein Studium ; *eine Ausbildung als Pflegefachfrau ; einen Sprachkurs | «Sie macht eine Ausbildung als Pflegefachfrau». | «… Ausbildung als Pflegefachfrau».
+Q mc | Was macht Leyla in Hannover? | ein Studium ; *eine Ausbildung als Pflegefachfrau ; einen Sprachkurs für den Beruf als Lehrerin | «Sie macht eine Ausbildung als Pflegefachfrau». | «… Ausbildung als Pflegefachfrau».
 Q rf | Leyla hat nicht genug Dokumente mitgebracht. | f | المستشار قال: «Sehr gut, das reicht». | The adviser says that is enough.
 Q mc | Wie viel kostet das Konto für Leyla? | vier Euro im Monat ; *nichts ; zehn Euro im Jahr | «Für Azubis und Studenten ist es aber kostenlos». | «… kostenlos».
 Q rf | Die Karte und die PIN kommen im selben Brief. | f | يأتيان في رسالتين مختلفتين. | They come in two different letters.
@@ -306,7 +306,7 @@ Jetzt ist es viel ruhiger. Und letzte Woche haben die Kinder ein Bild für Frau 
 Q mc | Wann ist meistens Ruhezeit? | von 20 bis 8 Uhr ; *von 22 bis 6 Uhr ; von 12 bis 14 Uhr | «… meistens von 22 Uhr bis 6 Uhr». | «… von 22 Uhr bis 6 Uhr».
 Q mc | Warum ärgert sich Frau Vogel? | Die Nachbarn rauchen. ; *Die Kinder sind abends laut. ; Die Familie parkt falsch. | الأطفال يلعبون ويجرون حتى وقت متأخر. | The children are loud late in the evening.
 Q rf | Frau Vogel hat zuerst an die Hausverwaltung geschrieben. | f | نصحتها صديقتها أن تكلّم العائلة أولًا، وهذا ما فعلته. | She talked to the family first.
-Q mc | Wie hat Frau Osei reagiert? | Sie war böse. ; *Sie war überrascht und hat sich entschuldigt. ; Sie hat die Tür geschlossen. | «Oh, das tut mir leid! Das wussten wir nicht». | «… das tut mir leid …».
+Q mc | Wie hat Frau Osei reagiert? | Sie war böse. ; *Sie war überrascht und hat sich entschuldigt. ; Sie war böse und hat sofort die Tür geschlossen. | «Oh, das tut mir leid! Das wussten wir nicht». | «… das tut mir leid …».
 Q rf | Die Familie hat einen Teppich gekauft. | r | «… die Familie hat einen dicken Teppich gekauft». | «… einen dicken Teppich gekauft».
 Q mc | Was haben die Kinder für Frau Vogel gemacht? | einen Kuchen ; *ein Bild ; einen Brief | «… haben die Kinder ein Bild für Frau Vogel gemalt». | «… ein Bild … gemalt».
 Q order | Informationen über die Hausordnung ; Das Problem mit den Kindern ; Das Gespräch an der Tür ; Die Lösung | قوانين المبنى، المشكلة، الحديث عند الباب، الحل. | House rules, problem, talk, solution.

@@ -137,7 +137,7 @@ Dann sagt die Ärztin: „Guten Tag, Herr Haddad. Was fehlt Ihnen?“ Er antwort
 „Sie haben eine Grippe“, sagt die Ärztin. „Bleiben Sie drei Tage im Bett. Trinken Sie viel Tee und Wasser. Nehmen Sie diese Tabletten dreimal am Tag nach dem Essen.“ Herr Haddad bekommt ein Rezept und eine Krankmeldung für seine Firma. Danach geht er zur Apotheke und kauft die Tabletten.
 ---
 Q mc | Was hat Herr Haddad? | Bauchschmerzen ; *Kopfschmerzen und Fieber ; Rückenschmerzen | «Er hat seit gestern Kopfschmerzen und Fieber». | «… Kopfschmerzen und Fieber».
-Q mc | Was muss er mitbringen? | seinen Pass ; *seine Versichertenkarte ; ein Foto | «Bringen Sie bitte Ihre Versichertenkarte mit». | «… Ihre Versichertenkarte …».
+Q mc | Was muss er mitbringen? | seinen Pass ; *seine Versichertenkarte ; ein Foto und seinen Pass | «Bringen Sie bitte Ihre Versichertenkarte mit». | «… Ihre Versichertenkarte …».
 Q rf | Im Wartezimmer ist niemand. | f | كان يجلس هناك ستة أشخاص. | Six people are already sitting there.
 Q mc | Wie lange soll er im Bett bleiben? | einen Tag ; *drei Tage ; eine Woche | «Bleiben Sie drei Tage im Bett». | «… drei Tage im Bett».
 Q mc | Wie oft soll er die Tabletten nehmen? | einmal am Tag ; zweimal am Tag ; *dreimal am Tag | «dreimal am Tag nach dem Essen». | «dreimal am Tag …».
@@ -228,7 +228,7 @@ In Deutschland leben auch viele Muslime. Sie feiern das Zuckerfest am Ende von R
 Q mc | Wann ist Silvester? | am 24. Dezember ; *am 31. Dezember ; am 1. Januar | «Silvester, am 31. Dezember». | «… am 31. Dezember».
 Q mc | Was suchen die Kinder an Ostern? | Geschenke ; *bunte Eier ; Kekse | «Die Kinder suchen bunte Eier im Garten». | «… bunte Eier …».
 Q rf | Sankt Martin ist im November. | r | «Das Fest ist am 11. November.» | «… am 11. November.»
-Q mc | Was trinkt man auf dem Weihnachtsmarkt? | Limonade ; *heißen Kakao oder Kinderpunsch ; Eistee | «Dort trinkt man heißen Kakao oder Kinderpunsch». | «… heißen Kakao oder Kinderpunsch».
+Q mc | Was trinkt man auf dem Weihnachtsmarkt? | kalte Limonade oder Tee mit Eis ; *heißen Kakao oder Kinderpunsch ; Eistee | «Dort trinkt man heißen Kakao oder Kinderpunsch». | «… heißen Kakao oder Kinderpunsch».
 Q rf | Heiligabend ist am 25. Dezember. | f | Heiligabend يوم 24 ديسمبر. | It is on 24 December.
 Q mc | Was bekommen Yasmins Nachbarn? | Geld ; Blumen ; *Kekse | «Meine deutschen Nachbarn bekommen auch Kekse von uns». | «… Kekse von uns».
 Q order | Silvester ; Ostern ; Sankt Martin ; Weihnachten | النص يسير مع ترتيب السنة: رأس السنة، ثم عيد الفصح، ثم عيد القديس مارتن في نوفمبر، ثم عيد الميلاد. | The text follows the year.

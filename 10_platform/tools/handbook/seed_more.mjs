@@ -3,7 +3,7 @@
 import { execFileSync } from "node:child_process"; import { writeFileSync } from "node:fs";
 const L = process.env.BASE || "http://127.0.0.1:8790", STATE = process.env.STATE, D = new URL("../../", import.meta.url).pathname;
 if (!/^http:\/\/127\.0\.0\.1:/.test(L) || !STATE) throw new Error("local site and STATE only");
-const sql = (q) => { const f = STATE + "/q.sql"; writeFileSync(f, q); return JSON.parse(execFileSync("npx", ["wrangler@4", "d1", "execute", "dabei", "--local", "--persist-to", STATE, "--json", "--file", f], { cwd: D, stdio: ["ignore", "pipe", "ignore"] }).toString()); };
+const sql = (q) => { const f = STATE + "/q.sql"; writeFileSync(f, q); return JSON.parse(execFileSync("npx", ["wrangler@4.176.0", "d1", "execute", "dabei", "--local", "--persist-to", STATE, "--json", "--file", f], { cwd: D, stdio: ["ignore", "pipe", "ignore"] }).toString()); };
 const call = async (p, b, c) => { const r = await fetch(L + p, { method: b ? "POST" : "GET", headers: { "content-type": "application/json", ...(c ? { Cookie: c } : {}) }, body: b ? JSON.stringify(b) : undefined }); return { c: (r.headers.get("set-cookie") || "").split(";")[0], j: await r.json().catch(() => ({})) }; };
 const iso = (t) => new Date(t).toISOString(), now = Date.now(), room = "https://meet.google.com/abc-defg-hij";
 const lena = sql("SELECT id FROM users WHERE email = 'lena@example.com'")[0].results[0].id, sara = sql("SELECT id FROM users WHERE email = 'sara@example.com'")[0].results[0].id;

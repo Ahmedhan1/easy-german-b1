@@ -24,7 +24,7 @@ def build(columns):
 
 def main():
     def execute(*args):
-        return subprocess.check_output(['npx','--yes','wrangler@4','d1','execute','dabei',
+        return subprocess.check_output(['npx','--yes','wrangler@4.176.0','d1','execute','dabei',
                                         '--local','--json',*args],cwd=ROOT,text=True)
     execute('--file','schema.sql')
     query = """SELECT m.name AS t, p.name AS c FROM sqlite_schema m,

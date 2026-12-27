@@ -9,7 +9,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 MODE="${1:---local}"; EXTRA_S=""; [ "$MODE" = "--local" ] && EXTRA_S="--persist-to ${PERSIST:-.wrangler/state}"
-W() { npx --yes wrangler@4 "$@" "$MODE" ${EXTRA_S:-} > /dev/null 2>&1; }
+W() { npx --yes wrangler@4.176.0 "$@" "$MODE" ${EXTRA_S:-} > /dev/null 2>&1; }
 T=$(mktemp -d); trap 'rm -rf "$T"' EXIT
 W r2 object get dabei-uploads/arcade/manifest.json --file "$T/old.json" || echo '{}' > "$T/old.json"
 python3 - "$T" <<'EOF'

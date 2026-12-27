@@ -18,7 +18,7 @@ window.BANK = {
       { q: "___ du mir bitte helfen?", o: ["Kannst", "Kann", "Können", "Könnt"], a: 0, topic: "Modalverben" },
     ],
     A2: [
-      { q: "Gestern ___ ich ins Kino gegangen.", o: ["habe", "bin", "war"], a: 1, topic: "Perfekt (haben/sein)" },
+      { q: "Gestern ___ ich ins Kino gegangen.", o: ["habe", "bin", "hat"], a: 1, topic: "Perfekt (haben/sein)" },
       { q: "Ich kann nicht kommen, ___ ich krank bin.", o: ["denn", "deshalb", "weil"], a: 2, topic: "Nebensätze (weil/dass)" },
       { q: "Kannst du ___ bitte helfen?", o: ["mir", "mich", "ich"], a: 0, topic: "Dativ" },
       { q: "Das Buch liegt ___ Tisch.", o: ["auf den", "auf dem", "auf der"], a: 1, topic: "Wechselpräpositionen" },
@@ -39,7 +39,7 @@ window.BANK = {
       { q: "Ich habe leider vergessen, die Tür ___.", o: ["abschließen", "zu abschließen", "abzuschließen"], a: 2, topic: "Infinitiv mit zu" },
       { q: "___ des schlechten Wetters fand das Konzert statt.", o: ["Trotz", "Wegen", "Obwohl"], a: 0, topic: "Genitiv-Präpositionen" },
       { q: "Je mehr du übst, ___ besser sprichst du.", o: ["als", "desto", "so"], a: 1, topic: "je … desto" },
-      { q: "Er tut so, als ___ er alles wüsste.", o: ["ob", "wenn", "dass"], a: 0, topic: "als ob" },
+      { q: "Er tut so, als ___ er alles wüsste.", o: ["ob", "weil", "dass"], a: 0, topic: "als ob" },
       { q: "Ich möchte mich um die Stelle als Pflegekraft ___.", o: ["bewerben", "anmelden", "vorstellen"], a: 0, topic: "Wortschatz Beruf" },
       { q: "Ich freue mich schon jetzt ___ den Urlaub im nächsten Sommer.", o: ["auf", "über", "an", "für"], a: 0, topic: "Verben mit Präpositionen" },
       { q: "Nachdem er das Studium ___, fand er sofort eine Stelle.", o: ["beendet hatte", "beendet hat", "beenden wird", "beendet"], a: 0, topic: "Plusquamperfekt" },

@@ -472,7 +472,7 @@
     "items": [
      ["Ich ___ heute keine Zeit.", ["habe", "hat", "bin"], 0, {"ar": "نقول Zeit haben، ومع ich: ich habe Zeit.", "en": "We say Zeit haben; with ich: ich habe."}],
      ["Wo ist der Bahnhof? – Gehen Sie hier ___.", ["geradeaus", "gestern", "gern"], 0, {"ar": "geradeaus تعني «إلى الأمام مباشرة»، وهي وصف للطريق.", "en": "geradeaus means “straight ahead” and tells the way."}],
-     ["Sie ___ jeden Tag um sieben Uhr auf.", ["steht", "stehe", "stehen"], 0, {"ar": "«jeden Tag … auf» من aufstehen، و sie هنا مفرد: sie steht auf.", "en": "From aufstehen; sie is one person here: sie steht auf."}],
+     ["Sie ___ jeden Tag um sieben Uhr auf.", ["steht", "stehe", "stehst"], 0, {"ar": "«jeden Tag … auf» من aufstehen، و sie هنا مفرد: sie steht auf.", "en": "From aufstehen; sie is one person here: sie steht auf."}],
      ["Ich möchte ___ Zimmer reservieren.", ["ein", "einen", "eine"], 0, {"ar": "كلمة Zimmer محايدة (das Zimmer)، فنقول ein Zimmer.", "en": "Zimmer is neuter (das Zimmer): ein Zimmer."}],
      ["Wie viel ___ das? – Drei Euro.", ["kostet", "kosten", "kaufen"], 0, {"ar": "das مفرد، فنقول: Wie viel kostet das?", "en": "das is singular: Wie viel kostet das?"}],
      ["Ich fahre ___ dem Bus.", ["mit", "von", "zu"], 0, {"ar": "مع وسائل النقل نستخدم mit + Dativ: mit dem Bus.", "en": "With means of transport: mit + dative, mit dem Bus."}],
@@ -491,8 +491,8 @@
      ["Das ist ___ Tasche.", ["meine", "mein", "meinen"], 0, {"ar": "كلمة Tasche مؤنّثة (die Tasche)، فنقول meine Tasche.", "en": "Tasche is feminine (die Tasche): meine Tasche."}],
      ["Ich habe ___ Bruder.", ["einen", "ein", "eine"], 0, {"ar": "Bruder مذكّر ومفعول به: einen Bruder.", "en": "Bruder is masculine and the object: einen Bruder."}],
      ["Wir ___ am Sonntag ins Kino.", ["gehen", "geht", "gehst"], 0, {"ar": "مع wir يأتي الفعل مثل المصدر: wir gehen.", "en": "With wir the verb looks like the infinitive: wir gehen."}],
-     ["___ wohnst du? – In Kairo.", ["Wo", "Wer", "Was"], 0, {"ar": "الجواب مكان (in Kairo)، فنسأل بـ Wo.", "en": "The answer is a place (in Kairo), so we ask Wo."}],
-     ["Der Kurs beginnt ___ neun Uhr.", ["um", "am", "im"], 0, {"ar": "مع الساعة نستخدم um: um neun Uhr.", "en": "With clock times: um neun Uhr."}],
+     ["___ arbeitest du? – In einer Schule.", ["Wo", "Wer", "Was"], 0, {"ar": "الجواب مكان (in einer Schule)، فنسأل بـ Wo.", "en": "The answer is a place (in einer Schule), so we ask Wo."}],
+     ["Der Film beginnt ___ acht Uhr.", ["um", "am", "im"], 0, {"ar": "مع الساعة نستخدم um: um acht Uhr.", "en": "With clock times: um acht Uhr."}],
      ["Ich trinke ___ Kaffee, ich trinke Tee.", ["keinen", "nicht", "kein"], 0, {"ar": "ننفي الاسم بـ kein، و Kaffee مذكّر في Akkusativ: keinen Kaffee.", "en": "Nouns are negated with kein; masculine accusative: keinen Kaffee."}],
      ["___ Sie bitte langsam!", ["Sprechen", "Sprichst", "Spricht"], 0, {"ar": "الأمر مع Sie: الفعل مثل المصدر ثم Sie: Sprechen Sie!", "en": "Imperative with Sie: infinitive form + Sie: Sprechen Sie!"}],
      ["Im Sommer fahre ich ___ Deutschland.", ["nach", "in", "zu"], 0, {"ar": "مع البلاد التي بلا أداة نستخدم nach: nach Deutschland.", "en": "With countries without an article: nach Deutschland."}]
@@ -559,7 +559,7 @@
      ["Ich gehe früh schlafen, um morgen fit ___.", ["zu sein", "sein", "bin"], 0, {"ar": "um … zu + المصدر: um fit zu sein.", "en": "um … zu + infinitive: um fit zu sein."}],
      ["Das Haus ___ 1990 gebaut.", ["wurde", "wird", "hat"], 0, {"ar": "Passiv في الماضي: wurde + gebaut.", "en": "Passive in the past: wurde + gebaut."}],
      ["Wenn ich mehr Zeit ___, würde ich reisen.", ["hätte", "habe", "hatte"], 0, {"ar": "شرط غير حقيقي في الحاضر: Konjunktiv II، وهو hätte.", "en": "An unreal condition in the present: Konjunktiv II, hätte."}],
-     ["Nachdem er gegessen ___, ging er spazieren.", ["hatte", "hat", "war"], 0, {"ar": "nachdem مع حدث أسبق: Plusquamperfekt، وهو gegessen hatte.", "en": "nachdem with the earlier action: Plusquamperfekt, gegessen hatte."}],
+     ["Nachdem sie den Brief gelesen ___, rief sie ihre Schwester an.", ["hatte", "hat", "war"], 0, {"ar": "nachdem مع حدث أسبق: Plusquamperfekt، وهو gelesen hatte.", "en": "nachdem with the earlier action: Plusquamperfekt, gelesen hatte."}],
      ["Ich freue mich schon ___ das nächste Wochenende.", ["auf", "über", "für"], 0, {"ar": "الفرح بشيء قادم: sich freuen auf.", "en": "Looking forward to something: sich freuen auf."}],
      ["Trotz ___ Regens sind wir spazieren gegangen.", ["des", "dem", "den"], 0, {"ar": "trotz يأخذ Genitiv: trotz des Regens.", "en": "trotz takes the genitive: trotz des Regens."}],
      ["Je mehr man übt, ___ besser spricht man.", ["desto", "als", "wie"], 0, {"ar": "التركيب ثابت: je … desto.", "en": "A fixed pair: je … desto."}],
@@ -577,7 +577,7 @@
      ["Ich habe keine Lust, heute ___.", ["zu kochen", "kochen", "koche"], 0, {"ar": "بعد keine Lust haben نستخدم zu + المصدر.", "en": "keine Lust haben is followed by zu + infinitive."}],
      ["Er tut so, ___ er alles wüsste.", ["als ob", "ob", "wie"], 0, {"ar": "als ob تصف شيئًا غير حقيقي، ومعها Konjunktiv II.", "en": "als ob describes something unreal and takes Konjunktiv II."}],
      ["Die Prüfung muss bis Freitag angemeldet ___.", ["werden", "wird", "worden"], 0, {"ar": "Passiv مع فعل مساعد: muss … angemeldet werden.", "en": "Passive with a modal: muss … angemeldet werden."}],
-     ["Ich bin ___ meinen Fehler sehr ärgerlich.", ["über", "auf", "an"], 0, {"ar": "نقول ärgerlich über + Akkusativ.", "en": "The adjective goes with über: ärgerlich über."}],
+     ["Ich ärgere mich ___ meinen Fehler.", ["über", "auf", "an"], 0, {"ar": "نقول sich ärgern über + Akkusativ.", "en": "The verb goes with über: sich ärgern über."}],
      ["Wegen ___ Streiks fahren keine Züge.", ["des", "dem", "der"], 0, {"ar": "wegen يأخذ Genitiv: wegen des Streiks.", "en": "wegen takes the genitive: wegen des Streiks."}],
      ["Statt zu lernen, ___ er den ganzen Tag fern.", ["sah", "sehen", "gesehen"], 0, {"ar": "بعد statt … zu يأتي الفعل المصرّف مباشرة: sah er … fern.", "en": "After statt … zu the conjugated verb follows: sah er … fern."}]
     ]
@@ -592,7 +592,7 @@
      ["Sie sieht aus, ___ sie die ganze Nacht nicht geschlafen hätte.", ["als ob", "ob", "wenn"], 0, {"ar": "als ob مع Konjunktiv II لشيء يبدو كذلك فقط.", "en": "als ob + Konjunktiv II for something that only seems so."}],
      ["Ich erinnere mich gern ___ meine Schulzeit.", ["an", "auf", "über"], 0, {"ar": "نقول sich erinnern an + Akkusativ.", "en": "The verb goes with an: sich erinnern an + accusative."}],
      ["Nachdem er gegessen ___, ging er schlafen.", ["hatte", "hat", "war"], 0, {"ar": "الأكل حدث أولًا: Plusquamperfekt، وهو gegessen hatte.", "en": "Eating came first: Plusquamperfekt, gegessen hatte."}],
-     ["Je mehr du übst, ___ besser sprichst du.", ["desto", "als", "so"], 0, {"ar": "التركيب ثابت: je … desto.", "en": "A fixed pair: je … desto."}],
+     ["Je früher wir losfahren, ___ schneller sind wir da.", ["desto", "als", "so"], 0, {"ar": "التركيب ثابت: je … desto.", "en": "A fixed pair: je … desto."}],
      ["Das ist der Mann, ___ Auto gestohlen wurde.", ["dessen", "dem", "den"], 0, {"ar": "السيارة ملك الرجل، فنستخدم dessen (Genitiv مذكّر).", "en": "The car belongs to the man: dessen (masculine genitive)."}],
      ["Wenn ich Zeit ___, würde ich dich besuchen.", ["hätte", "habe", "hatte"], 0, {"ar": "شرط غير حقيقي مع würde: hätte.", "en": "An unreal condition with würde: hätte."}],
      ["Statt zu arbeiten, ___ er den ganzen Tag fern.", ["sah", "sieht er", "gesehen"], 0, {"ar": "بعد statt … zu يأتي الفعل المصرّف مباشرة: sah er … fern.", "en": "After statt … zu the conjugated verb follows: sah er … fern."}]
@@ -626,7 +626,7 @@
      ["Er hat zu wenig gespart, ___ er sich keinen Urlaub leisten kann.", ["sodass", "obwohl", "damit"], 0, {"ar": "sodass تذكر النتيجة: ادّخر قليلًا، فلا يستطيع السفر.", "en": "sodass gives the result: he saved too little, so he cannot afford a holiday."}],
      ["Einerseits ist Homeoffice praktisch, ___ fehlt der Kontakt.", ["andererseits", "außerdem", "deshalb"], 0, {"ar": "التركيب ثابت: einerseits … andererseits.", "en": "A fixed pair: einerseits … andererseits."}],
      ["Die Ergebnisse ___ in der nächsten Sitzung vorgestellt.", ["werden", "wird", "wurden worden"], 0, {"ar": "die Ergebnisse جمع، و Passiv هنا: werden vorgestellt.", "en": "die Ergebnisse is plural; passive: werden vorgestellt."}],
-     ["Sie hat sich ___ die Stelle beworben.", ["um", "für", "auf"], 0, {"ar": "نقول sich bewerben um eine Stelle.", "en": "The verb goes with um: sich bewerben um eine Stelle."}],
+     ["Sie hat sich ___ die Stelle beworben.", ["um", "von", "an"], 0, {"ar": "نقول sich bewerben um eine Stelle.", "en": "The verb goes with um: sich bewerben um eine Stelle."}],
      ["Im Gegensatz ___ seinem Bruder ist er sehr ruhig.", ["zu", "von", "mit"], 0, {"ar": "عبارة ثابتة: im Gegensatz zu + Dativ.", "en": "A fixed phrase: im Gegensatz zu + dative."}],
      ["Angesichts ___ Lage müssen wir handeln.", ["der", "die", "dem"], 0, {"ar": "angesichts يأخذ Genitiv، و Lage مؤنّثة: angesichts der Lage.", "en": "angesichts takes the genitive; Lage is feminine: angesichts der Lage."}],
      ["Er gab zu, den Fehler ___ zu haben.", ["gemacht", "machen", "gemachten"], 0, {"ar": "الخطأ حدث من قبل: Partizip II + zu haben.", "en": "The mistake happened earlier: past participle + zu haben."}]
@@ -687,7 +687,7 @@
     "t": "Zwischentest C1 · 3",
     "items": [
      ["Dem Bericht ___ gab es keine Verletzten.", ["zufolge", "laut", "wegen"], 0, {"ar": "zufolge يأتي بعد الاسم مع Dativ: dem Bericht zufolge.", "en": "zufolge follows the noun in the dative: dem Bericht zufolge."}],
-     ["Die Forscher berichten, sie ___ eine neue Methode entwickelt. (indirekte Rede)", ["hätten", "haben", "habe"], 0, {"ar": "الصيغة haben تشبه المضارع العادي، فنستخدم hätten في الكلام المنقول.", "en": "Konjunktiv I would look like the normal haben, so reported speech uses hätten."}],
+     ["Die Forscher berichten, sie ___ eine neue Methode entwickelt. (indirekte Rede)", ["hätten", "hat", "habe"], 0, {"ar": "الصيغة haben تشبه المضارع العادي، فنستخدم hätten في الكلام المنقول.", "en": "Konjunktiv I would look like the normal haben, so reported speech uses hätten."}],
      ["Ich habe es ___ gestern gezeigt.", ["ihr", "sie", "ihnen es"], 0, {"ar": "الضمير es يأتي قبل Dativ: es ihr.", "en": "The pronoun es stands before the dative: es ihr."}],
      ["Das Ergebnis ist kaum ___.", ["vorhersehbar", "vorhersehlich", "vorherzusehen bar"], 0, {"ar": "نهاية -bar تعني «يمكن»: vorhersehbar، أي يمكن توقعه.", "en": "The ending -bar means “can be”: vorhersehbar."}],
      ["Die Kollegin, ___ Projekt ausgezeichnet wurde, hält einen Vortrag.", ["deren", "dessen", "der"], 0, {"ar": "المشروع يخص الزميلة، فنستخدم deren (Genitiv مؤنّث).", "en": "The project belongs to the colleague (feminine): deren."}],
