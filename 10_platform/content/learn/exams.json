@@ -6,9 +6,9 @@
  },
  "general": [
   {
-   "ar": "النجاح: 60% في كل جزء (Modul) في جوته من A2؛ وفي A1 والـ telc يوجد حد أدنى للمكتوب والشفوي.",
-   "en": "Pass mark: 60% per module at Goethe from A2; at A1 and telc there is a minimum for the written and the oral part.",
-   "de": "Bestehen: 60 % pro Modul bei Goethe ab A2; bei A1 und telc gibt es eine Mindestpunktzahl für den schriftlichen und den mündlichen Teil."
+   "ar": "النجاح في جوته: 60 من 100. من B1 يُحسب كل جزء (Modul) وحده؛ وفي A1 وA2 تُجمع الأجزاء، وفي A2 تحتاج 45 على الأقل في الكتابي و15 في الشفهي. وفي telc حد أدنى للكتابي وللشفهي.",
+   "en": "Pass mark at Goethe: 60 out of 100. From B1 every module counts on its own; at A1 and A2 the parts are added up, and A2 needs at least 45 in the written part and 15 in the oral part. telc has a minimum for the written and for the oral part.",
+   "de": "Bestehen bei Goethe: 60 von 100. Ab B1 zählt jedes Modul für sich; bei A1 und A2 werden die Teile addiert, bei A2 brauchst du mindestens 45 Punkte schriftlich und 15 mündlich. Bei telc gibt es eine Mindestpunktzahl für den schriftlichen und den mündlichen Teil."
   },
   {
    "ar": "اقرأ المطلوب في كل جزء أولًا، ثم النص. في الاستماع اقرأ الأسئلة قبل أن يبدأ التسجيل.",
@@ -317,9 +317,9 @@
       "Teil 4: Vortrag – Antwort wählen"
      ],
      "tip": {
-      "ar": "في جزء 2–4 تسمع مرة واحدة فقط. اقرأ الأسئلة جيدًا قبلها.",
-      "en": "Parts 2–4 are played only once – read the questions carefully beforehand.",
-      "de": "Teil 2–4 hörst du nur einmal – Fragen vorher genau lesen."
+      "ar": "تسمع الجزأين 1 و3 مرة واحدة فقط، والجزأين 2 و4 مرتين. اقرأ الأسئلة جيدًا قبل كل جزء.",
+      "en": "Parts 1 and 3 are played once, parts 2 and 4 twice – read the questions carefully before each part.",
+      "de": "Teil 1 und 3 hörst du nur einmal, Teil 2 und 4 zweimal – Fragen vor jedem Teil genau lesen."
      }
     },
     {
@@ -385,9 +385,9 @@
      "m": "Lesen",
      "min": 65,
      "teile": [
-      "längere Sach- und Fachtexte – Detailfragen",
-      "Meinungen und Kommentare – Aussagen zuordnen",
-      "Text mit Lücken – Wörter oder Sätze einsetzen"
+      "Teil 1: Text mit Lücken – passende Wörter wählen",
+      "Teil 2: Artikel – Antwort wählen",
+      "Teil 3: Text – fehlende Sätze einsetzen", "Teil 4: Meinungen in Texten – Aussagen zuordnen"
      ],
      "tip": {
       "ar": "اقرأ أولًا الجملة الأولى من كل فقرة لتعرف بنية النص، ثم ابحث عن التفاصيل. وانتبه إلى الكلمات التي تنفي أو تقيّد المعنى (kaum, lediglich, nicht unbedingt).",
@@ -399,8 +399,8 @@
      "m": "Hören",
      "min": 40,
      "teile": [
-      "Gespräch oder Interview – Antworten wählen",
-      "Vortrag oder Radiobeitrag – Notizen und Antworten"
+      "Teil 1: Podcast – Aussagen zuordnen (einmal gehört)", "Teil 2: Interview – Antworten wählen (zweimal gehört)",
+      "Teil 3: Diskussion in Abschnitten – Antworten wählen (einmal gehört)", "Teil 4: Vortrag – Antworten wählen (zweimal gehört)"
      ],
      "tip": {
       "ar": "دوّن كلمات مفتاحية فقط أثناء الاستماع، لا جملًا كاملة. وغالبًا ما تعبّر الإجابة الصحيحة عن المعنى المسموع بكلمات أخرى.",
@@ -423,7 +423,7 @@
     },
     {
      "m": "Sprechen",
-     "min": 15,
+     "min": 20,
      "teile": [
       "Teil 1: Vortrag (ca. 4 Min.) zu einem Thema, danach Fragen",
       "Teil 2: Diskussion mit Partner – Standpunkte vertreten und einen Kompromiss finden"
