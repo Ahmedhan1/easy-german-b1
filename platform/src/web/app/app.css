@@ -10,6 +10,7 @@
 @source "../features/student";
 @source "../features/homework";
 @source "../features/exam";
+@source "../features/live";
 @source "../components/whatsapp-mark.tsx";
 @source ".";
 

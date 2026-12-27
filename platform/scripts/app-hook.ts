@@ -38,7 +38,7 @@ const HOOK = `
       return app.show(k, host, isLocked, a);
     };
     if (!CHILD) {
-      for (const k of ["shop", "placement", "msgs", "files", "certs", "rank", "hw", "exam", "germany", "watch", "acct"]) if (views[k]) views[k] = moved(k, views[k]);
+      for (const k of ["shop", "placement", "msgs", "files", "certs", "rank", "hw", "exam", "sess", "germany", "watch", "acct"]) if (views[k]) views[k] = moved(k, views[k]);
       for (const k of locked) views[k] = moved(k, views[k], true);
     }
   }

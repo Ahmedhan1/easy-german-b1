@@ -67,6 +67,7 @@ const WITH_SUBSCRIPTION = {
   watch: "[data-glv=A1]",
   hw: "#hw-now .hwr",
   exam: ".exst",
+  sess: "#sessNone, #sessInfo",
   files: 'a[href="/shop/orders/"]',
   certs: "#offF",
   rank: "ol",

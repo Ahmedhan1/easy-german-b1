@@ -147,7 +147,9 @@ for t in $TESTS; do
   if [ $code -ne 124 ] && judge "$rule" "$lf"; then PASS=$((PASS+1)); res="PASS"; else FAIL=$((FAIL+1)); res="FAIL"; [ $code -eq 124 ] && res="FAIL (timeout)"; fi
   last="$(grep -E 'passed, [0-9]+ failed|NO FAILURES|NO ISSUES|JS ERRORS|checked [0-9]+' "$lf" | tail -2 | tr '\n' ' ' | tr '|' '/' | cut -c1-160)"
   ROWS+="| $short | $res | ${secs}s | $last |"$'\n'; log "  -> $res ($last)"
-  [ "$res" != PASS ] && { echo; echo "---- $short (last lines) ----"; grep -E 'FAIL|ERROR|Error|issue|overflow|MISSING|RAW|CSP|arabic' "$lf" | head -30 || tail -30 "$lf"; echo; }
+  [ "$res" != PASS ] && { echo; echo "---- $short (last lines) ----"; grep -E 'FAIL|ERROR|Error|issue|overflow|MISSING|RAW|CSP|arabic' "$lf" | head -30 || tail -30 "$lf"
+    echo "---- $short (end of its log) ----"; tail -25 "$lf" | cut -c1-600
+    echo "---- site server (last lines) ----"; tail -15 "$REPORT/logs/server_site.log" | cut -c1-300; echo; }
 done
 
 # ---- 4. report ---------------------------------------------------------------------------------------

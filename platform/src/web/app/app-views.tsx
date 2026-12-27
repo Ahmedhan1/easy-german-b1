@@ -3,6 +3,7 @@ import { flushSync } from "react-dom";
 import { createRoot, type Root } from "react-dom/client";
 import { ExamPage, loadExam } from "../features/exam/exam-page";
 import { HomeworkPage, loadHomework } from "../features/homework/homework-page";
+import { LivePage, loadLessons } from "../features/live/live-page";
 import { AccountPage } from "../features/student/account";
 import { CertificatesPage } from "../features/student/certificates";
 import { FilesPage, loadFiles } from "../features/student/files";
@@ -65,6 +66,7 @@ const VIEWS: Record<string, (host: AppHost, place: (string | undefined)[]) => Re
     <HomeworkPage host={host} loaded={await loadHomework(host, host.language)} wanted={wanted} />
   ),
   exam: async (host) => <ExamPage host={host} loaded={await loadExam(host)} />,
+  sess: async (host) => <LivePage host={host} loaded={await loadLessons(host)} />,
   rank: async (host) => <RankingPage ranking={await loadRanking(host)} />,
 };
 
