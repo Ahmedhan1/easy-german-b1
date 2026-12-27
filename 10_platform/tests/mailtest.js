@@ -6,6 +6,8 @@ const sql = (q) => JSON.parse(execSync(`npx wrangler@4.176.0 d1 execute dabei --
 const lastMail = (to, kind) => (sql(`SELECT body FROM mail_log WHERE to_addr = '${to}' AND kind = '${kind}' ORDER BY id DESC LIMIT 1`)[0] || {}).body || '';
 let pass = 0, fail = 0; const ok = (n, c, x = '') => { c ? pass++ : fail++; console.log((c ? 'PASS ' : 'FAIL ') + n + (x ? ' — ' + x : '')); };
 (async () => {
+  // the server stops sending at 95 e-mails a day (tested in its own right): a long local run may have used them up, so its rows get an old date
+  sql("UPDATE mail_log SET created = '2000-01-01T00:00:00Z' WHERE created >= date('now', '-1 day')");
   const b = await chromium.launch(); const ts = String(Date.now()).slice(-7), email = `mail${ts}@example.com`;
   const c1 = await b.newContext(), p1 = await c1.newPage(); const errs = []; p1.on('pageerror', (e) => e.message === 'gis is not defined' || errs.push(e.message));
   await p1.addInitScript(() => { localStorage.setItem('dd_lang', 'ar'); });
