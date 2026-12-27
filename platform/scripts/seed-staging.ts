@@ -6,10 +6,12 @@
  *
  * Made-up people only. The address is fixed, so this can never reach production.
  */
+import { env } from "node:process";
+
 const SITE = "https://dabei-staging.gymio-lic.workers.dev";
 /** Accepted by Cloudflare's public test secret, which only staging uses. */
 const BOT_CHECK = "XXXX.DUMMY.TOKEN.XXXX";
-const { STAGING_ADMIN_PASSWORD, DEMO_PASSWORD } = process.env;
+const { STAGING_ADMIN_PASSWORD, DEMO_PASSWORD } = env;
 if (!STAGING_ADMIN_PASSWORD || !DEMO_PASSWORD) throw new Error("STAGING_ADMIN_PASSWORD and DEMO_PASSWORD are needed");
 
 interface Answer {
