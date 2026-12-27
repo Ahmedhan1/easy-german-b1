@@ -65,7 +65,6 @@ Time Travel restores the database to a minute of the last days. It also undoes e
 
 ## Not migrated yet
 
-These parts run inside the new Worker as the existing JavaScript, unchanged: the student app, the admin and trainer area, the
-arcade, shop and checkout, parents' area, public pages and the whole API except signing in. The order that carries the least
-risk: public pages, shop, parents' area, student app, admin. Each one moves the way the account pages did: same address, same element
-ids, the existing suites run against both.
+The list is in [MIGRATION.md](MIGRATION.md). These parts run inside the new Worker as the existing JavaScript, unchanged. The order that
+carries the least risk: lessons, interview simulator and Train to Hire, admin, arcade, and last the rest of the API. Each one moves the way
+the student app's pages did: same address, same element ids, the existing suites run against both.

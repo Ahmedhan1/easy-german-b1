@@ -3,44 +3,62 @@
 Staging: <https://dabei-staging.gymio-lic.workers.dev>. It has its own Worker, database, licence store and buckets. Production is unchanged.
 Going live and going back: [ROLLOUT.md](ROLLOUT.md).
 
-## What was done
+## State of each area
 
-| Area                                                                                           | State                                                                          |
-| ---------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
-| New Worker (strict TypeScript) in front of everything                                          | done                                                                           |
-| Accounts: sign-in, sessions, roles on Better Auth and Drizzle, same D1                         | done                                                                           |
-| Pages `/account/`, `/account/reset/`, `/verify/` with React, TanStack Router, Tailwind, Lucide | done                                                                           |
-| Voices and large PDFs in R2, outside Git deployments                                           | done                                                                           |
-| Bun, Vite, Biome, Knip, Vitest, Playwright, incremental CI                                     | done for `platform/`                                                           |
-| Student app, admin, arcade, shop, parents' area, public pages, remaining API                   | **not migrated**: the existing JavaScript runs unchanged inside the new Worker |
+| Area | State |
+| --- | --- |
+| Worker in front of everything (strict TypeScript) | done |
+| Accounts: sign-in, sessions, roles, passwords on Better Auth and Drizzle, same D1 | done |
+| `/account/`, `/account/reset/`, `/verify/` | done |
+| Shop, checkout, orders: pages and the student-facing `/api/shop/*` | done |
+| Placement test `/test/`, parents' area `/parent/` | pages done, their API is the existing one |
+| Student app: day, overview, daily plan, my books, homework, level exam, live lessons, messages, notices and corrections, files, certificates, ranking, videos, Germany guide, placement result, account, profile, subscribing, locked sections | pages done, their API is the existing one |
+| Voices and large PDFs in R2, outside Git deployments | done |
+| Bun, Vite, Biome, Knip, Vitest, Playwright, incremental CI | done for `platform/` |
+| Student app: learning path, lessons (grammar, reading, listening, writing, speaking, words, videos, mock exam), interview simulator, Train to Hire, kids' course, C1 book, daily reading, welcome tour | **not migrated** |
+| Admin and trainer area, trial page, arcade, public pages, rest of the API | **not migrated** |
+
+What is not migrated is the existing JavaScript. It runs unchanged behind the new Worker; roughly 1.3 MB of source in the browser and 0.9 MB
+on the server. Each part can be moved and undone on its own.
+
+## How a part moves
+
+A new view takes the place of the old one inside the running app (`scripts/app-hook.ts`). It keeps the address, the texts, the look and
+the ids and classes the existing suites use. If its script cannot be loaded, the old view is shown. Accounts of children keep the old views.
 
 Existing passwords keep working. At the next sign-in the hash is renewed in the new table; the old one is left as it was. Existing
 sessions become new ones at the next page view. A read-only check of the 13 production accounts found nothing that would not migrate
 (no address used twice, no unknown password format).
 
-## Found on the way
-
-- **Requests could hang or fail with a 500** when two arrived at once in one Worker instance (a promise of one request awaited in
-  another). Production has this fault too. The fix is in this branch and in `claude/modest-newton-xiq6q4`, not yet live.
-- **The preview environment of the Pages project uses the production database and uploads.** Nothing was deployed there. No branch
-  preview should be until its bindings are changed.
-- **Production is on the Workers Free plan** (10 ms CPU per request) and was stopped by that limit 91 times on 27 December, some of it probably during a load test that day.
-- **This repository is public**, although comments in the workflows call it private.
-
 ## Before and after
 
-|                                         | Before                            | After                                                |
-| --------------------------------------- | --------------------------------- | ---------------------------------------------------- |
-| Files in one deployment                 | 19,637 (limit 20,000)             | 2,268                                                |
-| Size of one deployment                  | 417 MB                            | 84 MB                                                |
-| Scripts and styles of the existing site | 1,991 KiB                         | 1,607 KiB (minified)                                 |
-| Push to running copy                    | 131–228 min for the full pipeline | 37 s to the staging copy; tests after it about 1 min |
-| Runner time of one full check           | 463–470 min (4 shares)            | see "Tests" (8 shares, without the book suites)      |
-| Local Arcade upload in the test setup   | one process per file              | one process, 5,870 files in 16 s                     |
+|                                         | Before                               | After                                                      |
+| --------------------------------------- | ------------------------------------ | ---------------------------------------------------------- |
+| Files in one deployment                 | 19,686 (limit 20,000)                | about 2,300                                                |
+| Size of one deployment                  | 398 MB                               | 78 MB                                                      |
+| Push to running copy                    | 131–228 min for the full pipeline    | 37 s to the staging copy, about 2 min with the tests after |
+| Runner time of one full check           | 463–470 min (4 shares)               | about 270 min (8 shares, 25–38 min each)                   |
+| First byte, median                      | `/` 78 ms, `/account/` 93 ms, `/app/` 85 ms, `/api/config` 400 ms | 57 ms, 60 ms, 59 ms, 98 ms    |
+| Database queries for the first app request | 46                                | 39                                                         |
 
-Account page on a slow phone (4× slower processor, 1.6 Mbit/s, median of 5, empty cache):
+The first byte compares production with staging, which has almost no traffic. The check takes less runner time because the book suites are
+not part of it on GitHub (their data is not in the repository); they were run locally.
 
-|                 | Old    | New    |
+Slow phone (4× slower processor, 1.6 Mbit/s, 150 ms, empty cache, median of 5; both sites behind the same HTTP/2 proxy with the same compression):
+
+| Student app            | Old               | New               |
+| ---------------------- | ----------------- | ----------------- |
+| Day is there           | 3.07 s            | 3.08 s            |
+| Largest content        | 3.74 s            | 3.76 s            |
+| Transferred            | 879 KB            | 877 KB            |
+| Day again, from cache  | 0.57 s            | 0.62 s            |
+| Plan, opened directly  | 4.19 s            | 4.61 s            |
+| Books, opened directly | 4.21 s            | 4.61 s            |
+
+The first version of the new views needed 7.1 s here. Now every view is a file of its own, the day is asked for early, and the interview
+simulator, Train to Hire, the kids' course and the C1 book are loaded when they are opened. That pays for React.
+
+| Account page    | Old    | New    |
 | --------------- | ------ | ------ |
 | First content   | 0.68 s | 0.65 s |
 | Largest content | 2.07 s | 2.21 s |
@@ -48,28 +66,58 @@ Account page on a slow phone (4× slower processor, 1.6 Mbit/s, median of 5, emp
 | Layout shift    | 0.096  | 0.055  |
 | Transferred     | 372 KB | 478 KB |
 
-React and the router are about 110 KB compressed, more than the whole script of the old page. The page is therefore part of the HTML.
-Fields can be used at once, and a form sent before the script has arrived is sent when it is there. **The new stack does not make these
-pages lighter.** The gains are in deployments, maintenance and safety.
+The account page is part of the HTML: fields can be used at once, and a form sent before the script has arrived is sent when it is there.
+**The new stack does not make pages lighter.** The gains are in deployments, runner time, the way back and maintenance.
 
 CPU time of `/api/me` on staging, 60 requests each, mixed:
 
-|                                                            | Median | 75 %  | Over 10 ms |
-| ---------------------------------------------------------- | ------ | ----- | ---------- |
-| Old cookie                                                 | 6 ms   | 8 ms  | 10 of 60   |
-| New session, remembered (the usual case)                   | 7 ms   | 9 ms  | 11 of 60   |
-| New session, read from the database (once in five minutes) | 11 ms  | 18 ms | 36 of 60   |
-| Sign-in with 100,000 rounds                                | 49 ms  | 61 ms | 8 of 8     |
-
-Cloudflare tolerates short peaks, and none of these requests failed. The sign-in is still the reason to decide about the plan first.
+|                                                            | Median | 75 %  |
+| ---------------------------------------------------------- | ------ | ----- |
+| No session                                                 | 0 ms   | 1 ms  |
+| Old cookie                                                 | 6 ms   | 8 ms  |
+| New session, remembered (the usual case)                   | 7 ms   | 9 ms  |
+| New session, read from the database (once in five minutes) | 11 ms  | 18 ms |
+| Sign-in with 100,000 rounds                                | 49 ms  | 61 ms |
 
 Costs: R2 holds about 0.33 GB more, inside the free 10 GB. The database gets four small tables and about ten written rows per sign-in.
-Nothing measured here lowers the monthly bill. The savings are runner time and the room under the file limit.
+**Nothing measured here lowers the monthly bill**; production is on the free plan. The sign-in is the reason to decide about the plan first
+(see "Limits" in ROLLOUT.md).
 
-## Tests
+## Checks
 
-TESTS
+- Media library complete: 17,423 files compared by MD5 with the originals, 17,415 recordings decoded, 400 samples fetched over HTTP. The PDFs open on staging.
+- Backup: the daily restore into the standby account was checked, and Time Travel is available.
+- `bun run check`: types, Biome, Knip, unit tests. Browser tests: 84.
+- The existing suites run against the new site in `Platform regression`. Their results are in its runs on GitHub.
+- The 14 book suites pass locally against the new site.
+- Further suites outside the standard check were run against the old and the new site with the same data and gave the same results. Those that
+  fail do so on both: they need publishers' books or settings that are only in production.
+
+### Causes of failing suites
+
+| Suites | Cause |
+| --- | --- |
+| audit35, examattempt, family | Test only. The local server closes a connection that was quiet for 15 s; the suites stop their process for longer and then use it. `suite_setup.cjs` gives every request its own connection. |
+| clickall | React error 418: the language changed in another tab between loading and the first render. Fixed in `main.tsx`. |
+| pagesweep | Needed 1,163–1,199 s of the 1,200 s allowed, also before. Split into five parts. |
+| qa_regress, e2e3 | A class they look for was missing in the new overview. Restored. |
+
+To run suites locally: `SITE=platform bash 12_ops/check/full_check.sh --only "<suites>"`; the book suites need the contents of the books
+store in the local cache.
+
+## Found on the way
+
+- **Requests could hang or fail with a 500** when two arrived at once in one Worker instance (a promise of one request awaited in
+  another). `main` has the fix by now, and so does this branch.
+- **The preview environment of the Pages project uses the production database and uploads.** Nothing was deployed there. No branch
+  preview should be until its bindings are changed.
+- **Production was stopped by the CPU limit of the free plan** 91 times on 27 December, some of it probably during a load test that day.
+- **This repository is public**, although comments in the workflows call it private.
+- The placement test in production loses a recording after a reload (its security policy blocks `fetch("data:")`). Fixed in the new page.
+- After signing in from the link of an order, production does not lead to that order (it expects 8 characters, order numbers have 6).
+  Fixed in the new page.
+- Some tables and columns existed in production but in no migration. Added as 0027 and 0028.
 
 ## Next parts
 
-See "Not migrated yet" in ROLLOUT.md. Each part is one branch, one staging deployment and one run of the existing suites.
+Lessons, then the interview simulator and Train to Hire, the admin area, the arcade, and last the remaining API, each compared old against new.
