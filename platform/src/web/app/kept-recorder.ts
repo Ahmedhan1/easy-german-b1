@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 /**
  * The recorder of the student app (speak.js). The views that have moved use the same one as the others: only one microphone
@@ -22,7 +22,11 @@ type Report = (state: "rec" | "done", seconds: number, address?: string) => void
 
 declare global {
   interface Window {
-    DRec?: ((report: Report, key: string) => LegacyRecorder) & { store: (task: "keys") => Promise<string[]> };
+    DRec?: ((report: Report, key?: string) => LegacyRecorder) & {
+      store: (task: "keys") => Promise<string[]>;
+      /** The speech recognition that is running. */
+      sr?: { abort: () => void };
+    };
   }
 }
 
@@ -120,4 +124,27 @@ export function useKeptRecorder(key: string, onDone?: (seconds: number) => void)
     await new Promise((resolve) => setTimeout(resolve, 400));
   };
   return { recording, toggle, upload, forget, stop, storedOnDevice };
+}
+
+/** A recorder for one page: what it records is not kept on the device. */
+export function usePageRecorder(onDone: (recording: Blob, seconds: number) => void) {
+  const [recording, setRecording] = useState<Recording>(NONE);
+  const recorder = useRef<LegacyRecorder>(undefined);
+  const latest = useRef(onDone);
+  useEffect(() => {
+    latest.current = onDone;
+  });
+  const toggle = async () => {
+    recorder.current ??= window.DRec?.((state, seconds, address) => {
+      setRecording(({ address: last }) => ({
+        state: state === "rec" ? "recording" : "done",
+        seconds,
+        ...((address ?? last) && { address: address ?? last }),
+      }));
+      const blob = recorder.current?.blob;
+      if (state === "done" && blob) latest.current(blob, seconds);
+    });
+    await recorder.current?.toggle().catch(() => setRecording({ state: "refused", seconds: 0 }));
+  };
+  return { recording, toggle };
 }

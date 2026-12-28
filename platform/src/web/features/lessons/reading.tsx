@@ -3,15 +3,9 @@ import { memo, useEffect, useRef, useState } from "react";
 import { AppButton, AppCard, CardTitle, ViewTitle } from "../../app/ui";
 import { useLanguage, useTexts } from "../../lib/language";
 import { German, Pill } from "../student/parts";
-import {
-  countOf,
-  type Dictionary,
-  type LessonKeeper,
-  type ListedText,
-  type PhotoCredit,
-  type ReadingText,
-} from "./lessons";
+import { countOf, type Dictionary, type LessonKeeper, type ListedText, type ReadingText } from "./lessons";
 import { BackTo, Drawn, GoTo } from "./parts";
+import { Credit, loadCredit, type PhotoCredit } from "./photo-credit";
 import { Done, LISTS, ListIntro, StopMark, useReading } from "./practice-parts";
 import { Quiz } from "./quiz";
 import { LESSON_TEXTS } from "./texts";
@@ -22,7 +16,7 @@ interface LoadedReading {
   texts: ListedText[];
   dictionary: Dictionary;
   text?: ReadingText;
-  credits: Record<string, PhotoCredit>;
+  credit: PhotoCredit | undefined;
 }
 
 declare module "react" {
@@ -34,15 +28,6 @@ declare module "react" {
   }
 }
 
-const COMMONS = /^de\/(.+)\.webp$/;
-let credits: Promise<Record<string, PhotoCredit>> | undefined;
-const loadCredits = () => {
-  credits ??= fetch("/learn/img/de/credits.json")
-    .then((response) => response.json() as Promise<Record<string, PhotoCredit>>)
-    .catch(() => ({}));
-  return credits;
-};
-
 export async function loadReading(
   keeper: LessonKeeper,
   wantedLevel: string | undefined,
@@ -53,8 +38,7 @@ export async function loadReading(
   const { texts, ...dictionary } = await keeper.contents<{ texts: ListedText[] } & Dictionary>("reading");
   const wanted = texts.find((one) => one.id === id);
   const text = wanted?.lock ? undefined : wanted;
-  const photo = text && COMMONS.test(text.img ?? "");
-  return { level, texts, dictionary, ...(text ? { text } : {}), credits: photo ? await loadCredits() : {} };
+  return { level, texts, dictionary, ...(text ? { text } : {}), credit: await loadCredit(text?.img) };
 }
 
 export const ReadingPage = ({ keeper, loaded }: { keeper: LessonKeeper; loaded: LoadedReading }) =>
@@ -174,8 +158,6 @@ const Sentence = memo(function Sentence({
   );
 });
 
-const CREDIT_LINK = "text-muted";
-
 function Lesson({ keeper, loaded, text }: { keeper: LessonKeeper; loaded: LoadedReading; text: ReadingText }) {
   const { level, dictionary } = loaded;
   const { language } = useLanguage();
@@ -193,7 +175,6 @@ function Lesson({ keeper, loaded, text }: { keeper: LessonKeeper; loaded: Loaded
       (text.paras ?? []).map((paragraph) => ["N", paragraph]),
       rate,
     );
-  const credit = loaded.credits[COMMONS.exec(text.img ?? "")?.[1] ?? ""];
   const meaning = (arabic: string, english: string) => (language === "ar" ? arabic : english);
   return (
     <>
@@ -211,19 +192,7 @@ function Lesson({ keeper, loaded, text }: { keeper: LessonKeeper; loaded: Loaded
             className="mb-3.5 block aspect-9/4 w-full rounded-[10px] bg-[#eef2f8] object-cover"
           />
         )}
-        {credit && (
-          <p className="-mt-2 mb-2.5 text-[12px] text-muted">
-            {texts.read.photoBy}:{" "}
-            <a href={credit.page} target="_blank" rel="noopener" className={CREDIT_LINK}>
-              {credit.author}
-            </a>
-            ,{" "}
-            <a href={credit.licence_url} target="_blank" rel="noopener" className={CREDIT_LINK}>
-              {credit.licence}
-            </a>{" "}
-            · Wikimedia Commons
-          </p>
-        )}
+        {loaded.credit && <Credit credit={loaded.credit} />}
         <p className="mt-0 flex flex-wrap items-center gap-2 text-muted">
           {language !== "de" && <span>{text[language] ?? text.en}</span>}
           <Pill>{text.lv}</Pill>

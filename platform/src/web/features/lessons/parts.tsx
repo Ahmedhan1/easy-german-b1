@@ -80,14 +80,15 @@ export function LevelBar({ keeper, level, view }: { keeper: LessonKeeper; level:
               {name}
             </button>
           ) : (
-            <span
+            <button
               key={name}
+              type="button"
+              disabled
               title={texts.locked}
-              className="inline-flex items-center gap-1 px-3.5 py-[9px] text-[14px] font-semibold text-muted max-[900px]:min-h-11"
+              className="inline-flex items-center gap-1 border-0 bg-transparent px-3.5 py-[9px] text-[14px] font-semibold text-muted max-[900px]:min-h-11"
             >
-              <Lock aria-hidden className="size-3.5" /> {name}
-              <span className="sr-only">{texts.locked}</span>
-            </span>
+              <Lock aria-hidden className="size-3.5" /> {name} <span className="sr-only">{texts.locked}</span>
+            </button>
           ),
         )}
         {levels.some(({ open }) => !open) && (

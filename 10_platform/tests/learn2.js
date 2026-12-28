@@ -68,7 +68,7 @@ const LV = ['A1', 'A2', 'B1', 'B2'];
     await p.evaluate(() => { const b = document.createElement('button'); b.dataset.lgo = JSON.stringify(['speak', 'A1', 's-a1-vorstellen']); document.body.appendChild(b); b.click(); }); await p.waitForSelector('#spMp');
     voices.length = 0; await p.click('#spMp'); await p.waitForTimeout(1500);
     ok(lg + ': speaking model answer plays a recorded voice', voices.some((v) => /200$/.test(v)), voices.join(','));
-    await p.click('#spMx'); ok(lg + ': model text shown', await p.$eval('#spMl', (e) => e.style.display === 'block'));
+    await p.click('#spMx'); ok(lg + ': model text shown', await p.$eval('#spMl', (e) => getComputedStyle(e).display === 'block'));
     if (await p.$('#spSr')) { await p.click('#spSr'); await p.waitForTimeout(300); ok(lg + ': speech check lists the key words used', (await p.$$eval('#spSo .chip', (x) => x.filter((c) => /✓/.test(c.textContent)).length)) >= 3); }
     await p.$$eval('.spCk', (x) => x.forEach((c) => (c.checked = true))); const dn = await p.$('#spDn'); if (dn) await dn.click();
     // a homework unit is handed in by recording (tests/hw_in_lesson.js): no button that only marks it on the device

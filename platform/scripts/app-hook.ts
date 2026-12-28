@@ -120,13 +120,15 @@ const LESSONS_HOOK = `  const keeper = {
     bookBox: (id, lv) => DD.on(gramBook(id, lv)), picture: (id) => "/learn/img/gen/" + (practiceArt[id] || id) + ".webp",
     orderOf: (questions, name) => optMix(questions, name), shuffled: (parts, name) => shuffle(parts, hash(name)), lockText,
     passed: (lv, r) => { if (r.course && ctx.pre) ctx.pre["/api/me/course?lv=" + encodeURIComponent(lv)] = r.course; cRefresh(lv); },
-    keepAnswers: (p, score, q) => work(p.k, p.lv, p.id, score, { q }), ready: () => DD.on(ready), sayParts: (parts, rate, on) => speak(parts, rate, on), stopSpeaking: hush, sentencesOf: split, practiceSentences: sents, voicesOf: cast,
+    keepAnswers: (p, score, q) => work(p.k, p.lv, p.id, score, { q }), keepText: (p, task, text) => work(p.k, p.lv, p.id, null, { task, text }),
+    courseReady: (lv) => DD.on(cState(lv).catch(() => null)), homeworkOf: (p) => hwOf(p.lv, p.k, p.id) || undefined, isDone: (p) => doneU(p.lv, p.k, p.id), homeworkState: hwState,
+    handIn: (p, homework, answer, box, onEnd) => void handIn(p.lv, p.k, homework, answer, box, onEnd), ready: () => DD.on(ready), sayParts: (parts, rate, on) => speak(parts, rate, on), stopSpeaking: hush, sentencesOf: split, practiceSentences: sents, voicesOf: cast,
     canSay: (s) => !!(window.DSpeak && DSpeak.has(s)) || (window.speechSynthesis ? speechSynthesis.getVoices() : []).some((v) => /^de/i.test(v.lang)),
-    videoBox: (x, words) => lvid(x, words), isSaved: (w) => !!(P.words || {})[w], saveWords: saveAll, savedWords: myWords, openWord: sheet,
+    videoBox: (x, words, phrases) => lvid(x, words, phrases), isSaved: (w) => !!(P.words || {})[w], saveWords: saveAll, savedWords: myWords, openWord: sheet,
     explainLock: (lv, id) => { const x = cLock(["read", lv, id]); if (x) cAsk(x); }, nextStep: (p) => (window.DDNext ? DDNext(p.k, p.lv, p.id) : ""),
   };
   // the contents are asked for together with the script of the page, not after it
-  for (const [k, ...files] of [["gram", "grammar", "reading"], ["read", "reading"], ["hear", "listening"], ["dict", "reading"]]) {
+  for (const [k, ...files] of [["gram", "grammar", "reading"], ["read", "reading"], ["hear", "listening"], ["dict", "reading"], ["speak", "reading", "speaking"]]) {
     const old = views[k];
     let app, draw;
     views[k] = async (...a) => {

@@ -109,12 +109,29 @@ export interface Dictionary {
   lex: [word: string, grammar: string, arabic: string, english: string][];
 }
 
-/** Where a photo from Wikimedia Commons comes from. */
-export interface PhotoCredit {
-  page: string;
-  author: string;
-  licence: string;
-  licence_url: string;
+/** A speaking task in the format of an exam. */
+export interface SpeakingTask extends Pick<Lesson, "id" | "lv">, WithVideos {
+  title: string;
+  kind: string;
+  exam: string;
+  t: { de: string; ar?: string; en: string };
+  img?: string;
+  /** Points to prepare, and useful phrases. */
+  prep: string[];
+  phr: Word[];
+  /** The model answer: who speaks, and the lines. */
+  who: Record<string, string>;
+  lines: [speaker: string, text: string][];
+  /** Key words of a good answer. */
+  need: string[];
+  check: string[];
+  ck?: Partial<Record<Language, string[]>>;
+}
+
+/** A lesson that is a homework of this student, as the server sees it. */
+interface LessonHomework {
+  id: string;
+  st: "todo" | "wait" | "low" | "redo" | "pass";
 }
 
 export interface Dialogue extends Lesson, WithVideos {
@@ -129,7 +146,7 @@ export interface Dialogue extends Lesson, WithVideos {
   q: [question: string, options: string[], right?: number, why?: Explained][];
 }
 
-export type LessonKind = "gram" | "read" | "hear" | "dict" | "voc" | "test" | "fun";
+export type LessonKind = "gram" | "read" | "hear" | "dict" | "speak" | "voc" | "test" | "fun";
 
 /** Which lesson a quiz belongs to. */
 export interface LessonPlace {
@@ -183,9 +200,9 @@ export interface LessonKeeper {
   /** The sentences of a text that are short enough to be written or repeated; at most eight. */
   practiceSentences: (text: ReadingText) => string[];
   /** The lines of a dialogue with the voices that speak them. */
-  voicesOf: (dialogue: Dialogue) => [speaker: string, text: string][];
+  voicesOf: (dialogue: Pick<Dialogue, "lv" | "lines">) => [speaker: string, text: string][];
   /** The videos of a lesson with their questions, as HTML. */
-  videoBox: (lesson: WithVideos, words: Word[]) => string;
+  videoBox: (lesson: WithVideos, words: Word[], phrases?: Word[]) => string;
   /** The student's words: is it one of them, add these (how many were new), and the list as HTML. */
   isSaved: (word: string) => boolean;
   saveWords: (words: Word[]) => number;
@@ -207,6 +224,24 @@ export interface LessonKeeper {
   lockText: (lock: unknown) => string;
   /** Puts what was answered into the student's file, where the trainer can read it: question, answer, right, solution. */
   keepAnswers: (place: LessonPlace, score: number, answers: [string, string, boolean, string][]) => void;
+  /** The same for a free text or speech. */
+  keepText: (place: LessonPlace, task: string, text: string) => void;
+  /** The course of a level has arrived: what is open, and which lessons are homework. */
+  courseReady: (level: string) => Promise<unknown>;
+  /** Undefined for staff, a trial and extra lessons, which have nothing to hand in. */
+  homeworkOf: (place: LessonPlace) => LessonHomework | undefined;
+  /** A homework is done when the server has it, any other lesson when it was practised. */
+  isDone: (place: LessonPlace) => boolean;
+  /** What became of a homework that was handed in, as HTML. */
+  homeworkState: (level: string, homework: LessonHomework) => string;
+  /** Sends a homework once and shows in the box how it goes; it can be sent again from there when the connection fails. */
+  handIn: (
+    place: LessonPlace,
+    homework: LessonHomework,
+    answer: { text?: string; blob?: Blob; type?: string },
+    box: HTMLElement,
+    onEnd: (sent: boolean, homework?: LessonHomework) => void,
+  ) => void;
   /** The way to the next step of the plan of the day, as HTML; empty outside of it. */
   nextStep: (place: LessonPlace) => string;
 }

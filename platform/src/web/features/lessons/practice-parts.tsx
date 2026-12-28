@@ -34,6 +34,18 @@ export const Done = ({ score }: { score: number | undefined }) =>
 
 export const LISTS = "grid g2 grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] gap-3.5";
 
+/** The picture on top of a card of a list. */
+export const CARD_PICTURE =
+  "-mx-5 -mt-5 mb-3 aspect-video h-auto w-[calc(100%+40px)] max-w-none rounded-t-[14px] object-top max-[900px]:-mx-4 max-[900px]:-mt-4 max-[900px]:w-[calc(100%+32px)]";
+
+/** The colours of the speakers in a dialogue. */
+export const SPEAKERS: Record<string, string> = {
+  A: "text-[#b4561e]",
+  C: "text-[#7a3ea8]",
+  D: "text-[#1e7a4f]",
+  N: "text-muted",
+};
+
 /** A lesson of a list without a picture. A text of a later week of the course is shown closed. */
 export function PlainLessonCard({
   title,
@@ -192,10 +204,12 @@ export function useSentences(keeper: LessonKeeper, kind: LessonKind, level: stri
 
 export const Finished = ({
   children,
+  note,
   actions,
   heading,
 }: {
   children: ReactNode;
+  note?: string | undefined;
   actions: ReactNode;
   heading: React.Ref<HTMLHeadingElement>;
 }) => (
@@ -209,6 +223,7 @@ export const Finished = ({
     <h3 ref={heading} tabIndex={-1} className="my-3 text-[17px] font-bold outline-none">
       {children}
     </h3>
+    {note && <p className="text-[14px] text-muted">{note}</p>}
     <div className="flex flex-wrap justify-center gap-2">{actions}</div>
   </AppCard>
 );

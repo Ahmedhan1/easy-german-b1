@@ -1,11 +1,11 @@
 import { Eye, Volume2 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { AppButton, AppCard, ViewTitle } from "../../app/ui";
+import { AppButton, ViewTitle } from "../../app/ui";
 import { useTexts } from "../../lib/language";
 import { compareWords } from "./compare-words";
 import type { LessonKeeper, ListedText, ReadingText } from "./lessons";
-import { BackTo, GoTo } from "./parts";
-import { Bar, Comparison, Finished, LISTS, ListIntro, PlainLessonCard, useSentences } from "./practice-parts";
+import { Comparison, LISTS, ListIntro, PlainLessonCard } from "./practice-parts";
+import { SentenceLesson, type StepProps } from "./sentence-lesson";
 import { LESSON_TEXTS } from "./texts";
 import { PRACTICE_TEXTS } from "./texts-practice";
 
@@ -30,7 +30,18 @@ export async function loadDictation(
 
 export function DictationPage({ keeper, loaded }: { keeper: LessonKeeper; loaded: LoadedDictation }) {
   const texts = useTexts(PRACTICE_TEXTS);
-  if (loaded.text) return <Lesson keeper={keeper} level={loaded.level} text={loaded.text} />;
+  if (loaded.text)
+    return (
+      <SentenceLesson
+        keeper={keeper}
+        kind="dict"
+        level={loaded.level}
+        text={loaded.text}
+        title={texts.dict.title}
+        Step={Step}
+        finished={texts.dict.finished}
+      />
+    );
   return (
     <>
       <ViewTitle>{texts.dict.title}</ViewTitle>
@@ -53,107 +64,7 @@ export function DictationPage({ keeper, loaded }: { keeper: LessonKeeper; loaded
   );
 }
 
-function Lesson({ keeper, level, text }: { keeper: LessonKeeper; level: string; text: ReadingText }) {
-  const lessons = useTexts(LESSON_TEXTS);
-  const texts = useTexts(PRACTICE_TEXTS);
-  const [round, setRound] = useState(0);
-  const [sentences] = useState(() => keeper.practiceSentences(text));
-  const back = <BackTo to={["dict", level]} />;
-  return (
-    <Round
-      key={round}
-      keeper={keeper}
-      level={level}
-      text={text}
-      sentences={sentences}
-      again={
-        <AppButton variant="soft" onClick={() => setRound(round + 1)}>
-          {lessons.quiz.again}
-        </AppButton>
-      }
-      back={back}
-      title={texts.dict.title}
-    />
-  );
-}
-
-function Round({
-  keeper,
-  level,
-  text,
-  sentences,
-  again,
-  back,
-  title,
-}: {
-  keeper: LessonKeeper;
-  level: string;
-  text: ReadingText;
-  sentences: string[];
-  again: React.ReactNode;
-  back: React.ReactNode;
-  title: string;
-}) {
-  const texts = useTexts(PRACTICE_TEXTS);
-  const { at, total, heading, keep, next } = useSentences(keeper, "dict", level, text.id, sentences.length);
-  const german = (
-    <span lang="de" className="de">
-      {text.title}
-    </span>
-  );
-  if (total !== undefined)
-    return (
-      <>
-        <ViewTitle action={back}>{german}</ViewTitle>
-        <Finished
-          heading={heading}
-          actions={
-            <>
-              {again}
-              <GoTo to={["read", level, text.id]} variant="navy">
-                {texts.read.title}
-              </GoTo>
-            </>
-          }
-        >
-          {texts.dict.finished(total)}
-        </Finished>
-      </>
-    );
-  return (
-    <>
-      <ViewTitle action={back}>
-        {title} · {german}
-      </ViewTitle>
-      <AppCard className="max-w-[760px]">
-        <p className="mt-0 text-muted">{texts.sentence(at + 1, sentences.length)}</p>
-        <Bar percent={Math.round((at / sentences.length) * 100)} label={title} />
-        <Step
-          key={at}
-          keeper={keeper}
-          sentence={sentences[at] ?? ""}
-          last={at + 1 >= sentences.length}
-          onChecked={keep}
-          onNext={next}
-        />
-      </AppCard>
-    </>
-  );
-}
-
-function Step({
-  keeper,
-  sentence,
-  last,
-  onChecked,
-  onNext,
-}: {
-  keeper: LessonKeeper;
-  sentence: string;
-  last: boolean;
-  onChecked: (sentence: string, given: string, score: number, right: boolean) => void;
-  onNext: () => void;
-}) {
+function Step({ keeper, sentence, last, onChecked, onNext }: StepProps) {
   const lessons = useTexts(LESSON_TEXTS);
   const texts = useTexts(PRACTICE_TEXTS);
   const [shown, setShown] = useState(false);

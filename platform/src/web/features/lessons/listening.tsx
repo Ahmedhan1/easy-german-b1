@@ -5,7 +5,17 @@ import { useLanguage, useTexts } from "../../lib/language";
 import { Pill } from "../student/parts";
 import { countOf, type Dialogue, type Explained, type LessonKeeper, type ListedDialogue } from "./lessons";
 import { BackTo, Drawn, GoTo, Picture } from "./parts";
-import { Done, LISTS, ListIntro, SaveWords, StopMark, useReading, WordGrid } from "./practice-parts";
+import {
+  CARD_PICTURE,
+  Done,
+  LISTS,
+  ListIntro,
+  SaveWords,
+  SPEAKERS,
+  StopMark,
+  useReading,
+  WordGrid,
+} from "./practice-parts";
 import { Quiz } from "./quiz";
 import { LESSON_TEXTS } from "./texts";
 import { PRACTICE_TEXTS } from "./texts-practice";
@@ -55,10 +65,7 @@ function DialogueList({ keeper, loaded }: { keeper: LessonKeeper; loaded: Loaded
               key={dialogue.id}
               className="pc *:flex-none [&:not([hidden])]:flex flex-col flex-nowrap items-start"
             >
-              <Picture
-                src={keeper.picture(dialogue.id)}
-                className="-mx-5 -mt-5 mb-3 aspect-video h-auto w-[calc(100%+40px)] max-w-none rounded-t-[14px] object-top max-[900px]:-mx-4 max-[900px]:-mt-4 max-[900px]:w-[calc(100%+32px)]"
-              />
+              <Picture src={keeper.picture(dialogue.id)} className={CARD_PICTURE} />
               <h3
                 lang="de"
                 dir="ltr"
@@ -86,12 +93,6 @@ function DialogueList({ keeper, loaded }: { keeper: LessonKeeper; loaded: Loaded
   );
 }
 
-const SPEAKERS: Record<string, string> = {
-  A: "text-[#b4561e]",
-  C: "text-[#7a3ea8]",
-  D: "text-[#1e7a4f]",
-  N: "text-muted",
-};
 const SPEEDS = [0.7, 0.85, 1, 1.15];
 
 function Lesson({ keeper, level, dialogue }: { keeper: LessonKeeper; level: string; dialogue: Dialogue }) {
