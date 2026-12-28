@@ -2,11 +2,11 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vites
 import { signLegacyValue } from "../../src/auth/legacy-cookies";
 import { createDatabase } from "../../src/db/client";
 import edge from "../../src/edge/index";
-import { dueParentMail } from "../../src/progress/parent-mail";
+import { dueParentMail } from "../../src/family/weekly";
 import { ago } from "../../src/shared/values";
 import { startMemoryEnvironment } from "./local-worker";
 
-/** The weekly report to parents: found by one query, written and sent by the existing Worker. */
+/** The weekly report to parents: found by one query, sent after the answer of another request. */
 const HOUR_MS = 3_600_000;
 const DAY_MS = 24 * HOUR_MS;
 const local = startMemoryEnvironment();

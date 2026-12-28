@@ -6,6 +6,7 @@ import { bodyOf, languageOf, type StudentApi } from "../api/context";
 import { courseIndex } from "../course/lessons";
 import type { Database } from "../db/client";
 import { activity, learnProgress } from "../db/schema";
+import { sendParentMail } from "../family/weekly";
 import { dayAnswer } from "../plan/day";
 import { evidenceQueries } from "../plan/evidence";
 import { anything, integer } from "../shared/fields";
@@ -15,7 +16,6 @@ import type { Texts } from "../shared/texts";
 import { parseJson } from "../shared/values";
 import { booksInProgress, booksQuery } from "./books";
 import { changesIn, mergeProgress, type Progress, restartsOf, savedParts, summaryOf, withoutOldMarks } from "./merge";
-import { sendParentMail } from "./parent-mail";
 
 const MAX_BODY = 1_200_000;
 const MAX_SAVED = 900_000;

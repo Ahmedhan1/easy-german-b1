@@ -10,6 +10,8 @@ import { checkAnswers, course, wordQuiz } from "../course/routes";
 import { handInWork } from "../course/work";
 import { officialExams, saveOfficialExam } from "../exams/official";
 import { exam, sendExam } from "../exams/routes";
+import { parentsAccess } from "../family/parents";
+import { changeFamily, family } from "../family/routes";
 import { download, fileList, planAsPdf } from "../files/routes";
 import { sendBookWork, sendShadowing, shadowing } from "../homework/extra-work";
 import { hireWork, sendHireWork } from "../homework/hire";
@@ -65,6 +67,9 @@ export const studentRoutes = new Hono<StudentApi>()
   .post("/profile", ...signedIn, changeProfile)
   .post("/verify-email", ...signedIn, askToVerify)
   .post("/preview-level", ...signedIn, previewLevel)
+  .get("/family", ...signedIn, family)
+  .post("/family", ...signedIn, changeFamily)
+  .post("/parent", ...signedIn, parentsAccess)
   .get("/day", ...signedIn, day)
   .post("/task", ...signedIn, finishTask)
   .get("/bookday", upkeep, silentWithoutAccount, requireSession, dayOfBook)

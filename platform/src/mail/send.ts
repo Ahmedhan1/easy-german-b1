@@ -24,6 +24,10 @@ interface Letter extends Mail {
   from: string;
 }
 
+const ENTITIES: Record<string, string> = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" };
+/** Text inside the HTML of a mail. */
+export const escapeHtml = (value: string) => value.replace(/[&<>"]/g, (sign) => ENTITIES[sign] ?? sign);
+
 const SENDER = "dabei Deutsch";
 /** Our own account; its number is no secret. */
 const ACCOUNT_ID = "4679bb21f13d7a85e83c68ea96972c34";

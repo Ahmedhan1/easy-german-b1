@@ -1,4 +1,8 @@
+import { sql } from "drizzle-orm";
+import type { Database } from "../db/client";
+import { packages2 } from "../db/schema";
 import type { Localized } from "../shared/languages";
+import { parseJson } from "../shared/values";
 
 const LEVELS = ["A1", "A2", "B1", "B2", "C1"];
 
@@ -98,6 +102,19 @@ function fromSaved(id: string, saved: SavedPackage): Package {
       manual: own.manual == null ? usual.manual : Boolean(own.manual),
     },
   };
+}
+
+/** The names of all packages; `name` is JSON, because it can be a text or one text per language. */
+export const packageNamesQuery = (db: Database) =>
+  db
+    .select({ id: packages2.id, active: packages2.active, name: sql<string>`${packages2.data} -> '$.name'`.as("name") })
+    .from(packages2);
+
+/** What a package is called on the page; empty when it is no longer sold. */
+export function packageName(id: string | null, rows: Awaited<ReturnType<typeof packageNamesQuery>>): Localized {
+  if (!rows.length) return DEFAULTS.find((item) => item.id === id)?.name ?? "";
+  const row = rows.find((candidate) => candidate.id === id && candidate.active === 1);
+  return parseJson<Localized>(row?.name) ?? "";
 }
 
 /** The package with this id, if it can be bought now. `rows` is the whole table packages2. */

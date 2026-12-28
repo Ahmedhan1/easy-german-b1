@@ -10,11 +10,12 @@ import {
   Printer,
 } from "lucide-react";
 import type { ReactNode } from "react";
+import { UNIT_NAMES } from "../../../shared/kids-units";
 import { fullDateAndTime, mediumDate } from "../../lib/dates";
 import { useLanguage, useTexts } from "../../lib/language";
 import type { ChildReport } from "./family-api";
 import { Action, Box, German, Hero, Hint, Row, Rows } from "./parts";
-import { REPORT_TEXTS, UNIT_NAMES } from "./texts";
+import { REPORT_TEXTS } from "./texts";
 
 const UNIT_COUNT = Object.keys(UNIT_NAMES).length;
 const GOOD_WEEK = 4;

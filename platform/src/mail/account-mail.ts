@@ -6,7 +6,7 @@ import { emailTokens } from "../db/schema";
 import type { Language } from "../shared/languages";
 import { hexNumber } from "../shared/random";
 import { timestamp } from "../shared/values";
-import { canSendMail, isAllowanceUsed, type Mail, type MailEnv, sendMail, sentTodayQuery } from "./send";
+import { canSendMail, escapeHtml, isAllowanceUsed, type Mail, type MailEnv, sendMail, sentTodayQuery } from "./send";
 
 type Kind = "verify" | "reset";
 interface KindTexts {
@@ -66,9 +66,6 @@ const TEXTS: Record<Language, LetterTexts> = {
     copyLink: "Falls der Button nicht funktioniert, kopiere diesen Link:",
   },
 };
-
-const ENTITIES: Record<string, string> = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" };
-const escapeHtml = (value: string) => value.replace(/[&<>"]/g, (sign) => ENTITIES[sign] ?? sign);
 
 /** Mail programs read neither classes nor style sheets, so the styles stand in the tags. */
 function accountMail(language: Language, kind: Kind, name: string, link: string): Mail {

@@ -2,6 +2,7 @@ import { Hono } from "hono";
 import { HTTPException } from "hono/http-exception";
 import { sendPlacement } from "../account/placement";
 import { chapterFile } from "../arcade/media";
+import { readReport } from "../family/parents";
 import { shopApi } from "../shop/api";
 import { type Api, prepare, requireSession, upkeep } from "./context";
 import { existingWorker } from "./existing-worker";
@@ -15,6 +16,7 @@ const moved = new Hono<Api>()
   .all("/api/shop/*", (c) => shopApi(c.req.raw, c.env, c.var.cookies))
   .get("/arcade/media/:game/:chapter/:file", chapterFile)
   .post("/api/placement", upkeep, requireSession, sendPlacement)
+  .post("/api/parent", upkeep, readReport)
   .route("/api/me", studentRoutes);
 
 const app = new Hono<Api>()
