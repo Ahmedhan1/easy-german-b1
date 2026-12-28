@@ -1,6 +1,7 @@
 import { answerApi } from "../api/app";
 import type { Env } from "../api/context";
 import { AuthGateway } from "../auth/gateway";
+import { readableForBooks } from "./books-origin";
 import { keptBuildFile } from "./build-files";
 import { answerFailure } from "./failures";
 import { keepSettings, keptSettings } from "./kept-settings";
@@ -57,6 +58,9 @@ const site = {
 
 /** Without this, a moment without the database would answer the scripts with Cloudflare's own error page in HTML. */
 export default {
-  fetch: (request, env, ctx) =>
-    site.fetch(request, env, ctx).catch((error) => answerFailure(error, new URL(request.url).pathname, env.DB, ctx)),
+  async fetch(request, env, ctx) {
+    const { pathname } = new URL(request.url);
+    const response = await site.fetch(request, env, ctx).catch((error) => answerFailure(error, pathname, env.DB, ctx));
+    return readableForBooks(request, response);
+  },
 } satisfies ExportedHandler<Env>;
