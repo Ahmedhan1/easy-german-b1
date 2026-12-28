@@ -15,7 +15,7 @@ let pass = 0, fail = 0; const ok = (n, c, x = '') => { c ? pass++ : fail++; cons
   const page = async (ck, vp) => { const c = await b.newContext({ viewport: vp, locale: 'ar', ...(vp.width < 500 ? { hasTouch: true, isMobile: true } : {}) }), i = ck.indexOf('='); await c.addCookies([{ name: ck.slice(0, i), value: ck.slice(i + 1), url: L }]); await c.addInitScript(() => { try { localStorage.setItem('dd_test_skip', String(Date.now())); } catch (e) {} }); const p = await c.newPage(); p.on('pageerror', (e) => errs.push(e.message)); return p; };
   // ---- the student asks: the assistant, then a question the page answers by itself
   const s = await page(S.c, { width: 1200, height: 850 }); await s.goto(L + '/app/?lang=ar'); await s.waitForSelector('#coachBtn', { state: 'attached', timeout: 20000 });
-  await s.click('#coachBtn'); ok('the chat says that the trainer can read it', /مدرّبك يستطيع قراءة/.test(await s.textContent('#coach .foot')));
+  await s.click('#coachBtn'); ok('the line under the chat speaks only of automatic answers', (await s.textContent('#coach .foot')).trim() === 'ردود آلية فورية وقد تخطئ أحيانًا.');
   const ask = async (q) => { const n = await s.locator('#coachMsgs .row.a .m').count(); await s.fill('#coachIn', q); await s.keyboard.press('Enter'); await s.waitForFunction((n) => !document.querySelector('#typing') && document.querySelectorAll('#coachMsgs .row.a .m').length > n, n); };
   const Q1 = 'ما الفرق بين weil و denn؟ <b id="xss">x</b>', Q2 = 'أين أجد القواعد؟'; await ask(Q1); await ask(Q2);
   const rows = () => F.sql(`SELECT q, a FROM coach_chat WHERE user_id = ${S.id} ORDER BY id`); let R = []; for (let i = 0; i < 20 && R.length < 2; i++) { R = rows(); if (R.length < 2) await s.waitForTimeout(250); }

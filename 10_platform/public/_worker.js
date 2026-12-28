@@ -2584,7 +2584,7 @@ async function workTable(DB) { if (!workReady) { await setUp(DB, "work", workTab
 async function workTable0(DB) {
   await DB.batch([DB.prepare("CREATE TABLE IF NOT EXISTS student_work (id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER NOT NULL, at TEXT NOT NULL, k TEXT NOT NULL, lv TEXT, item TEXT, score INTEGER, data TEXT NOT NULL)"), DB.prepare("CREATE INDEX IF NOT EXISTS student_work_user ON student_work(user_id, at)")]); workReady = true; }
 // what a student asks the chat assistant and what it answers (a = NULL: no answer came). The team reads it when it looks at the
-// platform as this student; the chat itself tells the student so. Best effort, kept for 400 days.
+// platform as this student (said on the privacy page). Best effort, kept for 400 days.
 let chatReady = false;
 /** @param {D1Database} DB */
 async function chatTable(DB) { if (!chatReady) { await setUp(DB, "chat", chatTable0, DB); chatReady = true; } }

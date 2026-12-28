@@ -232,11 +232,11 @@ window.DD = (() => {
     document.documentElement.classList.add("has-coach");
     if (!document.querySelector('link[href="/assets/coach.css"]')) document.head.insertAdjacentHTML("beforeend", '<link rel="stylesheet" href="/assets/coach.css">');
     const CX = {
-      ar: { sub: "أونلاين · يرد بالعربي والإنجليزي والألماني", foot: "ردود آلية فورية وقد تخطئ أحيانًا. مدرّبك يستطيع قراءة هذه المحادثة.", err: "حصلت مشكلة في الاتصال، جرّب مرة أخرى.",
+      ar: { sub: "أونلاين · يرد بالعربي والإنجليزي والألماني", foot: "ردود آلية فورية وقد تخطئ أحيانًا.", err: "حصلت مشكلة في الاتصال، جرّب مرة أخرى.",
         chips: ["صحّح لي: Ich habe gestern ins Kino gegangen.", "ما الفرق بين haben و sein في الماضي؟", "اشرحلي Akkusativ ببساطة", "كيف أقول «أريد أن أحجز موعدًا» بالألماني؟"] },
-      en: { sub: "Online · replies in English, Arabic or German", foot: "Automated instant answers can make mistakes. Your trainer can read this chat.", err: "Connection problem – please try again.",
+      en: { sub: "Online · replies in English, Arabic or German", foot: "Automated instant answers can make mistakes.", err: "Connection problem – please try again.",
         chips: ["Correct me: Ich habe gestern ins Kino gegangen.", "haben or sein in the past tense?", "Explain the Akkusativ simply", "How do I say “I'd like to book an appointment”?"] },
-      de: { sub: "Online · antwortet auf Deutsch, Englisch oder Arabisch", foot: "Automatische Sofortantworten können sich irren. Dein Trainer kann diesen Chat lesen.", err: "Verbindungsproblem – bitte nochmal.",
+      de: { sub: "Online · antwortet auf Deutsch, Englisch oder Arabisch", foot: "Automatische Sofortantworten können sich irren.", err: "Verbindungsproblem – bitte nochmal.",
         chips: ["Korrigier mich: Ich habe gestern ins Kino gegangen.", "Perfekt mit haben oder sein?", "Erklär mir den Akkusativ einfach", "Wie sage ich „Ich möchte einen Termin buchen“?"] },
     }[lang] || {};
     const SEND = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
