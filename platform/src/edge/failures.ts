@@ -8,7 +8,7 @@ export function answerFailure(error: unknown, path: string, d1: D1Database, ctx:
   const status = error instanceof BadInput ? error.status : 503;
   const why = String(error instanceof Error ? (error.cause ?? error.message) : error).slice(0, 200);
   const ref = crypto.randomUUID().slice(0, 6);
-  console.error("api", path, ref, why);
+  console.error("failure", path, ref, why);
   if (status === 503) {
     const kept = {
       k: `err:${path.slice(0, 60)}`,

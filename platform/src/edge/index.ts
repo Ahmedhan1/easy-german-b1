@@ -38,7 +38,7 @@ function withCookies(response: Response, setCookies: string[], origin: string): 
   return result;
 }
 
-export default {
+const site = {
   async fetch(request, env, ctx) {
     const { pathname } = new URL(request.url);
     // recorded voices are public; a PDF of the media library goes through the Worker, which checks the subscription
@@ -54,13 +54,17 @@ export default {
     if (pathname === "/api/auth/logout-all" && request.method === "POST") await gateway.closeEverywhere(request);
     // the team looks at the platform as a student (cookie "ddv"): that belongs to the admin area, which is not moved yet
     if (pathname.startsWith("/api/shop/") && !incoming.cookies.has("ddv")) {
-      const answer = await shopApi(incoming.request, env, incoming.cookies).catch((error) =>
-        answerFailure(error, pathname, env.DB, ctx),
-      );
+      const answer = await shopApi(incoming.request, env, incoming.cookies);
       return withCookies(answer, incoming.setCookies, env.PUBLIC_ORIGIN);
     }
     const response = await legacy.fetch(incoming.request, { ...env, ASSETS: withMedia(env.ASSETS, env.MEDIA) }, ctx);
     const outgoing = await gateway.outgoing(request, response.headers.getSetCookie());
     return withCookies(response, [...incoming.setCookies, ...outgoing], env.PUBLIC_ORIGIN);
   },
+} satisfies ExportedHandler<Env>;
+
+/** Without this, a moment without the database would answer the scripts with Cloudflare's own error page in HTML. */
+export default {
+  fetch: (request, env, ctx) =>
+    site.fetch(request, env, ctx).catch((error) => answerFailure(error, new URL(request.url).pathname, env.DB, ctx)),
 } satisfies ExportedHandler<Env>;

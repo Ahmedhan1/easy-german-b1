@@ -105,7 +105,7 @@ Costs: R2 holds about 0.33 GB more, inside the free 10 GB. The database gets fou
 
 - Media library complete: 17,423 files compared by MD5 with the originals, 17,415 recordings decoded, 400 samples fetched over HTTP. The PDFs open on staging.
 - Backup: the daily restore into the standby account was checked, and Time Travel is available.
-- `bun run check`: types, Biome, Knip, 330 unit tests.
+- `bun run check`: types, Biome, Knip, 332 unit tests.
 - The existing suites run against the new site in `Platform regression`. Commit `9a13825ae`: all 147 suites passed (run 52205492087).
 - A suite can pass while it checks less, because it no longer finds what it looks for. The number of checks of every suite was compared
   between the runs; `levellocks` had lost three and has them again.
@@ -129,6 +129,10 @@ Costs: R2 holds about 0.33 GB more, inside the free 10 GB. The database gets fou
 | practice, first_day          | Two class names were missing in the new interview practice and on the new page of the kids' course. Restored.                                                                                |
 | market_plan → e2e_platform   | `market_plan` took back the published reading articles and left them so; the browser test after it found none. It puts them back now.                                                        |
 | arcade_active                | The suite guesses, and about once in forty runs all guesses were wrong. It now compares the bonus with its right answers.                                                                    |
+| adminmobile                  | Needs a student in the list and was the first suite of its share, on an empty database. It makes its own now.                                                                                |
+| e2e3, e2e4                   | They stand in for the bot check with an empty answer. The new form then offers "try again", and the suites pressed that button instead of "sign in".                                         |
+| reading                      | `wrangler d1 execute` answered "internal error" once while the server was writing. A question (never a change) is asked again now.                                                           |
+| e2e_platform                 | The trainer's book is not in the repository, so 404 is right there; the test expects it. An API call was once answered in HTML: see "Found on the way".                                      |
 | everybutton, kids            | Not reproduced: both pass locally. The report showed no finding; it now shows the lines and the end of the log.                                                                              |
 
 To run suites locally: `SITE=platform bash 12_ops/check/full_check.sh --only "<suites>"`; the book suites need the contents of the books
@@ -141,6 +145,8 @@ store in the local cache.
 - On the start page the line for a day that was missed was yellow on pink and hardly readable (contrast 1.2). Fixed.
 - **Requests could hang or fail with a 500** when two arrived at once in one Worker instance (a promise of one request awaited in
   another). `main` has the fix by now, and so does this branch.
+- **A moment without the database was answered with Cloudflare's error page** by the new session layer, which the scripts of the pages cannot
+  read. Every failure is now JSON with a number that is also in the log, and nobody loses the session over it (`tests/unit/failures.test.ts`).
 - **The preview environment of the Pages project uses the production database and uploads.** Nothing was deployed there. No branch
   preview should be until its bindings are changed.
 - **Production was stopped by the CPU limit of the free plan** 91 times on 27 December, some of it probably during a load test that day.

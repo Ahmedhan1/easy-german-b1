@@ -13,6 +13,14 @@ globalThis.fetch = (url, options = {}) => {
   headers.set('connection', 'close');
   return request(url, { ...options, headers });
 };
+// The suites look into the database file with wrangler while the server writes to it. Now and then that ends in «internal error»
+// although nothing is wrong; a question (SELECT) is asked again then, up to three times. Anything that writes is never repeated.
+const child = require('child_process'), exec = child.execSync;
+child.execSync = (command, options) => {
+  for (let left = /d1 execute .*--command "\s*SELECT\b/is.test(command) ? 3 : 0; ; left--) {
+    try { return exec(command, options); } catch (error) { if (!left || !/internal error/.test(String(error.stdout))) throw error; }
+  }
+};
 let pw; try { pw = require(require.resolve('playwright', { paths: [process.cwd(), ...(require('module').globalPaths || [])] })); } catch { return; }
 const fit = (c) => (c.url && c.name.startsWith('__Secure-') ? { ...c, url: undefined, domain: new URL(c.url).hostname, path: '/', secure: true } : c);
 const after = (o, name, change) => { const f = o[name].bind(o); o[name] = async (...a) => change(await f(...a)); };

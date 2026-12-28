@@ -50,6 +50,10 @@ test.beforeEach(async ({ page }) => {
   );
 });
 
+/** The trainer's book is not in the repository: where it was not uploaded, 404 is the right answer, and the views have to live with it. */
+const withoutMissingBook = (errors: string[]) =>
+  errors.filter((error) => !/status of 404 .*\/api\/admin\/trainer-book$/.test(error));
+
 async function open(page: Page, view: string) {
   await expect(page.locator("#ui")).toBeVisible();
   // on a phone the menu is folded away
@@ -65,7 +69,7 @@ test("admin area: every view, without an error, too wide a line or an accessibil
     await expect(page.locator("#view > div").locator(sign).first(), view).toBeAttached();
     await expectSoundView(page);
   }
-  expect(errors).toEqual([]);
+  expect(withoutMissingBook(errors)).toEqual([]);
 });
 
 test("admin area: sign in, and out again; the page stays Arabic", async ({ page, context }) => {
@@ -148,7 +152,7 @@ test("admin area: every tab of daily reading", async ({ page }) => {
     await expect(page.locator(`[data-rt=${tab}]`)).toHaveAttribute("aria-selected", "true");
     await expectSoundView(page);
   }
-  expect(errors).toEqual([]);
+  expect(withoutMissingBook(errors)).toEqual([]);
 });
 
 test("admin area: every tab of a student, reached by its address, and Back", async ({ page }) => {
@@ -177,7 +181,7 @@ test("admin area: every tab of a student, reached by its address, and Back", asy
   await page.locator("#fwO").click();
   await expect(page.locator("#fwR")).toContainText(student.name);
   await expectSoundView(page);
-  expect(errors).toEqual([]);
+  expect(withoutMissingBook(errors)).toEqual([]);
 });
 
 test("admin area: a time for calls is a time in Cairo, also in summer", async ({ page }) => {

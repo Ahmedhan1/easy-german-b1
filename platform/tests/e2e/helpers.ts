@@ -91,7 +91,9 @@ export const callApi = (page: Page, path: string, data?: object) =>
   page.evaluate(
     async ([address, body]) => {
       const response = await fetch(address, body ? { method: "POST", body } : {});
-      return { status: response.status, body: await response.json() };
+      const text = await response.text();
+      if (!/^[[{]/.test(text)) throw new Error(`${address}: ${response.status} ${text.slice(0, 500)}`);
+      return { status: response.status, body: JSON.parse(text) };
     },
     [path, data && JSON.stringify(data)] as const,
   );

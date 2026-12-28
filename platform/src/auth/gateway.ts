@@ -125,7 +125,8 @@ export class AuthGateway {
         changed = true;
       } else if (adopt && cookies.has(cookie)) {
         const legacy = await readLegacyValue(this.env.SECRET, realm, cookies.get(cookie) ?? "");
-        if (legacy) setCookies.push(...(await this.open(legacy)));
+        // the old cookie is enough for this request; the new session can also begin with the next one
+        if (legacy) setCookies.push(...(await this.open(legacy).catch(() => [])));
       }
     }
     if (!changed) return { request, cookies, setCookies };
