@@ -218,7 +218,12 @@ function Overview({ keeper, level, exams }: { keeper: LessonKeeper; level: strin
             <ul className="m-0 list-none p-0">
               {format.official.map(({ t, u }) => (
                 <li key={u} className="my-1.5">
-                  <a href={u} target="_blank" rel="noopener" className="inline-flex items-center gap-1.5 text-navy">
+                  <a
+                    href={u}
+                    target="_blank"
+                    rel="noopener"
+                    className="inline-flex items-center gap-1.5 text-navy max-[900px]:min-h-11"
+                  >
                     <German>{t}</German> <ExternalLink aria-hidden className="size-4 flex-none" />
                   </a>
                 </li>

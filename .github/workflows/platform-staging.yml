@@ -6,7 +6,7 @@
 name: Platform staging
 on:
   push:
-    branches: ["claude/sleepy-heisenberg-506qp9"]
+    branches: ["claude/sleepy-heisenberg-506qp9", "claude/ecstatic-albattani-fnxsgm"]
     paths:
       - "platform/**"
       - "!platform/docs/**"

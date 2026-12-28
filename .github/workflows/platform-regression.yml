@@ -4,7 +4,7 @@
 name: Platform regression
 on:
   push:
-    branches: ["claude/sleepy-heisenberg-506qp9"]
+    branches: ["claude/sleepy-heisenberg-506qp9", "claude/ecstatic-albattani-fnxsgm"]
   workflow_dispatch:
 permissions: { contents: read }
 concurrency:

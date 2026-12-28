@@ -1,0 +1,36 @@
+# Recovery and handover
+
+For the next person or agent: read this first, then [MIGRATION.md](MIGRATION.md) (state of every area) and [ROLLOUT.md](ROLLOUT.md) (going live, going back).
+
+## Where the work is
+
+| What                          | Where                                                                                                                                    |
+| ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| Migration, first agent        | `claude/sleepy-heisenberg-506qp9`, last commit `768345ff0` (28 December 2026, 03:49 UTC): 40 commits ahead of `main`, none behind        |
+| Continuation                  | `claude/ecstatic-albattani-fnxsgm`, started from that commit by fast-forward                                                             |
+| `claude/modest-newton-xiq6q4` | identical to `main` (`db406ce7e`). Nothing is left to recover from it                                                                    |
+| Production                    | Pages project `dabeideutsch`, deployment `79518d25`, commit `29ed8e7d0`. `main` has one later commit, with documents and test tools only |
+| Staging                       | Worker `dabei-staging`; every push of the continuation branch that touches `platform/` or the site deploys to it                         |
+
+**Checkpoint to go back to:** `768345ff0`.
+
+## Checked again on 28 December 2026, not taken over from the reports
+
+| Claim                               | Result                                                                                                                       | How                                                                     |
+| ----------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| Concurrency fix                     | on `main` **and in production** (`6cd17e66b` is an ancestor of the deployed commit)                                          | `git merge-base --is-ancestor`                                          |
+|                                     | the error is reproduced with the Worker before the fix, and gone with today's                                                | `tests/unit/concurrency.test.ts`                                        |
+| Better Auth shared between requests | safe: kept only after its start has finished                                                                                 | reading `src/auth/gateway.ts`, same test                                |
+| "10,500 of 15,370 files uploaded"   | out of date: the upload is complete                                                                                          |                                                                         |
+| Media in R2                         | 17,423 files = 17,415 recordings + 8 PDFs, 335,488,958 bytes, all identical to Git. (17,366 was the count of an earlier day) | MD5 of every file against the bucket, both lists reduced to one SHA-256 |
+| Media bucket not public             | no r2.dev address, no domain                                                                                                 | Cloudflare API                                                          |
+| Staging separate from production    | own D1, KV and upload bucket. Shared by intention: `dabei-media`, which the Worker only reads                                | bindings of the deployed Worker                                         |
+| Lint, types, Knip, unit tests       | pass (130 of 130)                                                                                                            | run locally on `768345ff0`                                              |
+| Full regression                     | `2b62547fc` passed completely. `02fd89a24`: 7 of 8 shares; `ds_sweep` found a link 27 px high in the exam training (fixed)   | GitHub Actions                                                          |
+| Secrets in the repository           | none found; the matches are examples and test values                                                                         | pattern search over the tracked files, not over the history             |
+
+## Open for the owner
+
+1. **The repository is public.** Everything in it, course content included, can be read by anybody.
+2. **The preview environment of the Pages project `dabeideutsch` is bound to the production database and uploads.** Do not deploy a branch preview.
+3. **Workers plan.** On the Free plan (10 ms CPU) a sign-in with 100,000 PBKDF2 rounds is over the limit. See "Limits" in ROLLOUT.md.
