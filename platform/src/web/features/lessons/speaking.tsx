@@ -6,18 +6,20 @@ import { AppButton, AppCard, appButton, CardTitle, ViewTitle } from "../../app/u
 import { useLanguage, useTexts } from "../../lib/language";
 import { German, Pill } from "../student/parts";
 import { compareWords } from "./compare-words";
-import { useHandIn } from "./hand-in";
+import { Problem, useHandIn } from "./hand-in";
 import type { LessonKeeper, ListedText, ReadingText, SpeakingTask } from "./lessons";
-import { BackTo, Drawn, GoTo, Picture } from "./parts";
+import { BackTo, Drawn } from "./parts";
 import { Credit, loadCredit, type PhotoCredit } from "./photo-credit";
 import {
-  CARD_PICTURE,
+  CHIP,
+  CheckBoxes,
   Comparison,
   LISTS,
   ListIntro,
   PlainLessonCard,
   SPEAKERS,
   StopMark,
+  TaskCard,
   useReading,
 } from "./practice-parts";
 import { SentenceLesson, type StepProps } from "./sentence-lesson";
@@ -99,28 +101,21 @@ function SpeakingList({
         {tasks
           .filter((task) => task.lv === level)
           .map((task) => (
-            <AppCard key={task.id} className="pc *:flex-none [&:not([hidden])]:flex flex-col flex-nowrap items-start">
-              <Picture src={task.img ? `/learn/img/${task.img}` : keeper.picture(task.id)} className={CARD_PICTURE} />
-              <span className="flex flex-wrap items-center gap-1.5">
-                <Pill>{texts.kinds[task.kind] ?? task.kind}</Pill>
-                {keeper.isDone({ k: "speak", lv: level, id: task.id }) && (
-                  <span className="rounded-md bg-[#e8f7ee] px-2 py-0.5 text-[13px]/[1.6] font-semibold text-navy">
-                    ✓<span className="sr-only">{practice.done}</span>
-                  </span>
-                )}
-              </span>
+            <TaskCard
+              key={task.id}
+              picture={task.img ? `/learn/img/${task.img}` : keeper.picture(task.id)}
+              tags={<Pill>{texts.kinds[task.kind] ?? task.kind}</Pill>}
+              done={keeper.isDone({ k: "speak", lv: level, id: task.id })}
+              to={["speak", level, task.id]}
+              action={texts.open}
+            >
               <h3 lang="de" dir="ltr" className="de mt-2 mb-1 font-latin text-[17px] font-bold">
                 {task.title}
               </h3>
               <p className="mt-0 mb-2 text-[14px] text-muted">
                 <German>{task.exam}</German>
               </p>
-              <span className="mt-auto">
-                <GoTo to={["speak", level, task.id]} variant="soft">
-                  {texts.open}
-                </GoTo>
-              </span>
-            </AppCard>
+            </TaskCard>
           ))}
       </div>
       <h3 className={HEADING}>{texts.repeat}</h3>
@@ -310,7 +305,6 @@ function Task({
   );
 }
 
-const CHIP = "chip m-0 rounded-full border border-solid border-line bg-[#f6f8fc] px-2.5 py-[5px] text-[14px]";
 const CELL = "border-0 border-b border-solid border-line px-1.5 py-1.5 align-middle";
 
 function Phrases({ keeper, task }: { keeper: LessonKeeper; task: SpeakingTask }) {
@@ -417,7 +411,7 @@ function YourTurn({
   };
   const { recording, toggle } = usePageRecorder((blob, seconds) => {
     if (!handIn.open) return practised();
-    if (seconds < 4 || blob.size < 1000) return handIn.setProblem(homework.tooShort);
+    if (seconds < 4 || blob.size < 1000) return handIn.setNote(<Problem>{homework.tooShort}</Problem>);
     handIn.send({ blob });
   });
   const { listening, start, stop } = useSpeechRecognition("speech", (heard = "") => {
@@ -554,12 +548,7 @@ function SelfCheck({ keeper, task, isHomework }: { keeper: LessonKeeper; task: S
     <AppCard>
       <CardTitle>{texts.check}</CardTitle>
       <div ref={list}>
-        {task.check.map((point, number) => (
-          <label key={point} className="my-1 flex items-center gap-2 max-[900px]:min-h-9">
-            <input type="checkbox" className="spCk size-4.5 flex-none accent-navy" />
-            <span dir="auto">{task.ck?.[language]?.[number] ?? point}</span>
-          </label>
-        ))}
+        <CheckBoxes points={task.check.map((point, number) => task.ck?.[language]?.[number] ?? point)} />
       </div>
       {!isHomework && (
         <div className="mt-2.5">

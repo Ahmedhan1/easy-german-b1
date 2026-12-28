@@ -5,18 +5,18 @@ Going live and going back: [ROLLOUT.md](ROLLOUT.md).
 
 ## State of each area
 
-| Area                                                                                                                                                                                                                                                                                                                  | State                                     |
-| --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------- |
-| Worker in front of everything (strict TypeScript)                                                                                                                                                                                                                                                                     | done                                      |
-| Accounts: sign-in, sessions, roles, passwords on Better Auth and Drizzle, same D1                                                                                                                                                                                                                                     | done                                      |
-| `/account/`, `/account/reset/`, `/verify/`                                                                                                                                                                                                                                                                            | done                                      |
-| Shop, checkout, orders: pages and the student-facing `/api/shop/*`                                                                                                                                                                                                                                                    | done                                      |
-| Placement test `/test/`, parents' area `/parent/`                                                                                                                                                                                                                                                                     | pages done, their API is the existing one |
-| Student app: day, overview, daily plan, my books, homework, level exam, live lessons, messages, notices and corrections, files, certificates, ranking, videos, Germany guide, placement result, account, profile, subscribing, locked sections; lessons: grammar, reading, listening, dictation, speaking, with their exercises and the hand-in of a spoken homework | pages done, their API is the existing one |
-| Voices and large PDFs in R2, outside Git deployments                                                                                                                                                                                                                                                                  | done                                      |
-| Bun, Vite, Biome, Knip, Vitest, Playwright, incremental CI                                                                                                                                                                                                                                                            | done for `platform/`                      |
-| Student app: learning path, the other lessons (writing, words, fun, job German, mock exam), interview simulator, Train to Hire, kids' course, C1 book, daily reading, welcome tour                                                                                                                          | **not migrated**                          |
-| Admin and trainer area, trial page, arcade, public pages, rest of the API                                                                                                                                                                                                                                             | **not migrated**                          |
+| Area                                                                                                                                                                                                                                                                                                                                                                     | State                                     |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------- |
+| Worker in front of everything (strict TypeScript)                                                                                                                                                                                                                                                                                                                        | done                                      |
+| Accounts: sign-in, sessions, roles, passwords on Better Auth and Drizzle, same D1                                                                                                                                                                                                                                                                                        | done                                      |
+| `/account/`, `/account/reset/`, `/verify/`                                                                                                                                                                                                                                                                                                                               | done                                      |
+| Shop, checkout, orders: pages and the student-facing `/api/shop/*`                                                                                                                                                                                                                                                                                                       | done                                      |
+| Placement test `/test/`, parents' area `/parent/`                                                                                                                                                                                                                                                                                                                        | pages done, their API is the existing one |
+| Student app: day, overview, daily plan, my books, homework, level exam, live lessons, messages, notices and corrections, files, certificates, ranking, videos, Germany guide, placement result, account, profile, subscribing, locked sections; lessons: grammar, reading, listening, dictation, speaking, writing, with their exercises and the hand-in of the homework | pages done, their API is the existing one |
+| Voices and large PDFs in R2, outside Git deployments                                                                                                                                                                                                                                                                                                                     | done                                      |
+| Bun, Vite, Biome, Knip, Vitest, Playwright, incremental CI                                                                                                                                                                                                                                                                                                               | done for `platform/`                      |
+| Student app: learning path, the other lessons (words, fun, job German, mock exam), interview simulator, Train to Hire, kids' course, C1 book, daily reading, welcome tour                                                                                                                                                                                                | **not migrated**                          |
+| Admin and trainer area, trial page, arcade, public pages, rest of the API                                                                                                                                                                                                                                                                                                | **not migrated**                          |
 
 What is not migrated is the existing JavaScript. It runs unchanged behind the new Worker; roughly 1.3 MB of source in the browser and 0.9 MB
 on the server. Each part can be moved and undone on its own.
@@ -48,13 +48,15 @@ Slow phone (4× slower processor, 1.6 Mbit/s, 150 ms, empty cache, median of 5; 
 
 | Student app                       | Old    | New    |
 | --------------------------------- | ------ | ------ |
-| Day is there                      | 3.07 s | 3.12 s |
-| Day again, from cache             | 0.53 s | 0.62 s |
-| Plan, opened directly             | 4.15 s | 4.24 s |
-| Books, opened directly            | 4.16 s | 4.29 s |
-| Reading text, opened directly     | 5.59 s | 5.60 s |
-| Grammar list, opened directly     | 6.59 s | 6.60 s |
-| Listening lesson, opened directly | 4.26 s | 4.66 s |
+| Day is there                      | 3.07 s | 3.09 s |
+| Day again, from cache             | 0.56 s | 0.61 s |
+| Plan, opened directly             | 4.15 s | 4.20 s |
+| Books, opened directly            | 4.13 s | 4.29 s |
+| Reading text, opened directly     | 5.60 s | 5.60 s |
+| Grammar list, opened directly     | 6.59 s | 6.45 s |
+| Listening lesson, opened directly | 4.24 s | 4.65 s |
+| Speaking task, opened directly    | 5.69 s | 5.83 s |
+| Writing task, opened directly     | 3.35 s | 3.47 s |
 
 The new views are not faster to open than the old ones; they are level or slightly behind, the listening lesson by 0.4 s. A page asks for
 its script and its contents at the same moment, and the scripts of the page that is opened are preloaded.
@@ -91,8 +93,10 @@ Costs: R2 holds about 0.33 GB more, inside the free 10 GB. The database gets fou
 
 - Media library complete: 17,423 files compared by MD5 with the originals, 17,415 recordings decoded, 400 samples fetched over HTTP. The PDFs open on staging.
 - Backup: the daily restore into the standby account was checked, and Time Travel is available.
-- `bun run check`: types, Biome, Knip, unit tests. Browser tests: 86.
-- The existing suites run against the new site in `Platform regression`. Their results are in its runs on GitHub.
+- `bun run check`: types, Biome, Knip, unit tests. Browser tests: 88.
+- The existing suites run against the new site in `Platform regression`. Commit `9a13825ae`: all 147 suites passed (run 52205492087).
+- A suite can pass while it checks less, because it no longer finds what it looks for. The number of checks of every suite was compared
+  between the runs; `levellocks` had lost three and has them again.
 - The 14 book suites pass locally against the new site.
 - Further suites outside the standard check were run against the old and the new site with the same data and gave the same results. Those that
   fail do so on both: they need publishers' books or settings that are only in production.

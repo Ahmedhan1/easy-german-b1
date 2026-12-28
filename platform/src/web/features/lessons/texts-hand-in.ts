@@ -9,6 +9,11 @@ export const HAND_IN_TEXTS = {
     noMicrophone:
       "الميكروفون لا يعمل. اسمح للموقع باستخدام الميكروفون (العلامة بجانب العنوان) ثم جرّب مرة أخرى، أو أرسل ملفًا صوتيًا من هاتفك.",
     sendFile: "أرسل تسجيلًا من الهاتف",
+    writeHint: "اكتب إجابتك ثم اضغط «سلّم الواجب». التصحيح يظهر هنا، ولا تحتاج إلى أي خطوة أخرى.",
+    handIn: "سلّم الواجب",
+    handInAgain: "سلّم نسخة جديدة",
+    tooLittle: "اكتب جملتين على الأقل، ثم سلّم.",
+    unfinished: "في نصك تعبير لم تكمله بعد. اكتب كلماتك مكان النقاط (…) ثم أرسل.",
   },
   en: {
     homework: "Homework",
@@ -20,6 +25,11 @@ export const HAND_IN_TEXTS = {
     noMicrophone:
       "The microphone does not work. Allow it for this site (the sign next to the address) and try again, or send an audio file from your phone.",
     sendFile: "Send a recording from your phone",
+    writeHint: "Write your answer, then press “Hand in”. The marking appears right here. Nothing else to do.",
+    handIn: "Hand in",
+    handInAgain: "Hand in a new version",
+    tooLittle: "Write at least two sentences, then hand in.",
+    unfinished: "One phrase in your text is not finished. Write your own words in place of the dots (…), then send.",
   },
   de: {
     homework: "Hausaufgabe",
@@ -31,5 +41,12 @@ export const HAND_IN_TEXTS = {
     noMicrophone:
       "Das Mikrofon funktioniert nicht. Erlaube es für diese Seite (Zeichen neben der Adresse) und versuch es noch einmal, oder schick eine Audiodatei vom Handy.",
     sendFile: "Aufnahme vom Handy schicken",
+    writeHint:
+      "Schreib deine Antwort und tippe auf „Abgeben“. Die Bewertung erscheint gleich hier. Mehr musst du nicht tun.",
+    handIn: "Abgeben",
+    handInAgain: "Neue Version abgeben",
+    tooLittle: "Schreib mindestens zwei Sätze und gib dann ab.",
+    unfinished:
+      "Ein Ausdruck in deinem Text ist noch offen. Schreib deine Wörter an die Stelle der Punkte (…) und sende dann.",
   },
 };

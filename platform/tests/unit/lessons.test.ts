@@ -1,4 +1,5 @@
 import { describe, expect, test } from "vitest";
+import { checkWriting, countWords } from "../../src/web/features/lessons/check-writing";
 import { compareWords } from "../../src/web/features/lessons/compare-words";
 import { findPassage, germanRuns, markedWords, transformations } from "../../src/web/features/lessons/german-runs";
 import { answerForServer, countOf, isRight, type Question } from "../../src/web/features/lessons/lessons";
@@ -88,5 +89,29 @@ describe("questions", () => {
   test("a lesson that opens later knows how many questions it has", () => {
     expect(countOf({ cnt: { q: 6 } }, "q")).toBe(6);
     expect(countOf({ q: [1, 2] } as { cnt?: undefined }, "q")).toBe(2);
+  });
+});
+
+describe("the check while writing", () => {
+  const task = { lv: "A1", words: [5, 40] as [number, number], model: "Liebe Frau Wagner,\nes tut mir leid." };
+  const failed = (text: string, other = task) =>
+    checkWriting(text, other).flatMap(({ what, ok }) => (ok ? [] : [what]));
+  test("a complete letter has no open point", () => {
+    expect(failed("Liebe Frau Wagner,\nich bin krank und komme nicht. Bis Montag!\nViele Grüße\nLina")).toEqual([]);
+  });
+  test("an empty text has every point open", () => {
+    expect(failed("")).toEqual(["length", "greeting", "closing", "connectors", "capitals"]);
+  });
+  test("a sentence that starts small is found, and a text that is no letter needs no greeting", () => {
+    expect(failed("Ich wohne hier und arbeite viel. ich mag das.", { ...task, model: "Ich finde, dass" })).toEqual([
+      "capitals",
+    ]);
+  });
+  test("higher levels need more connectors", () => {
+    const text = "Ich komme nicht, weil ich krank bin.";
+    expect(failed(text, { ...task, lv: "B2", model: "" })).toEqual(["connectors"]);
+  });
+  test("a word with a hyphen is one word", () => {
+    expect(countWords("Ich schreibe eine E-Mail.")).toBe(4);
   });
 });

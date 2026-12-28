@@ -6,7 +6,7 @@ import { German, Pill } from "../student/parts";
 import { countOf, type Dictionary, type LessonKeeper, type ListedText, type ReadingText } from "./lessons";
 import { BackTo, Drawn, GoTo } from "./parts";
 import { Credit, loadCredit, type PhotoCredit } from "./photo-credit";
-import { Done, LISTS, ListIntro, StopMark, useReading } from "./practice-parts";
+import { Done, LISTS, ListIntro, Pairs, StopMark, useReading } from "./practice-parts";
 import { Quiz } from "./quiz";
 import { LESSON_TEXTS } from "./texts";
 import { PRACTICE_TEXTS } from "./texts-practice";
@@ -283,23 +283,3 @@ function Lesson({ keeper, loaded, text }: { keeper: LessonKeeper; loaded: Loaded
     </>
   );
 }
-
-/** German words or phrases beside their meaning. */
-const Pairs = ({ pairs }: { pairs: { german: string; grammar?: string; meaning: string }[] }) => (
-  <table className="vtab w-full border-collapse text-[15px]">
-    <tbody>
-      {pairs.map(({ german, grammar, meaning }) => (
-        <tr key={german}>
-          <td
-            lang="de"
-            dir="ltr"
-            className="border-0 border-b border-solid border-line px-1.5 py-3 text-left align-top font-latin font-bold wrap-break-word"
-          >
-            {german} {grammar && <span className="text-[13px] font-normal text-muted">{grammar}</span>}
-          </td>
-          <td className="border-0 border-b border-solid border-line px-1.5 py-3 align-top">{meaning}</td>
-        </tr>
-      ))}
-    </tbody>
-  </table>
-);

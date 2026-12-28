@@ -128,6 +128,25 @@ export interface SpeakingTask extends Pick<Lesson, "id" | "lv">, WithVideos {
   ck?: Partial<Record<Language, string[]>>;
 }
 
+/** A writing task in the format of an exam. */
+export interface WritingTask extends Pick<Lesson, "id" | "lv">, WithVideos {
+  t: string;
+  /** Its short name. */
+  n?: Record<Language, string>;
+  ar: string;
+  exam: string;
+  img?: string;
+  min: number;
+  words: [least: number, most: number];
+  points: string[];
+  voc?: Word[];
+  /** Phrases to put into the text; "…" stands for words of one's own. */
+  red: string[];
+  model: string;
+  check: string[];
+  ck?: Partial<Record<Language, string[]>>;
+}
+
 /** A lesson that is a homework of this student, as the server sees it. */
 interface LessonHomework {
   id: string;
@@ -146,7 +165,7 @@ export interface Dialogue extends Lesson, WithVideos {
   q: [question: string, options: string[], right?: number, why?: Explained][];
 }
 
-export type LessonKind = "gram" | "read" | "hear" | "dict" | "speak" | "voc" | "test" | "fun";
+export type LessonKind = "gram" | "read" | "hear" | "dict" | "speak" | "write" | "voc" | "test" | "fun";
 
 /** Which lesson a quiz belongs to. */
 export interface LessonPlace {
@@ -202,7 +221,7 @@ export interface LessonKeeper {
   /** The lines of a dialogue with the voices that speak them. */
   voicesOf: (dialogue: Pick<Dialogue, "lv" | "lines">) => [speaker: string, text: string][];
   /** The videos of a lesson with their questions, as HTML. */
-  videoBox: (lesson: WithVideos, words: Word[], phrases?: Word[]) => string;
+  videoBox: (lesson: WithVideos, words: Word[], phrases?: string[][]) => string;
   /** The student's words: is it one of them, add these (how many were new), and the list as HTML. */
   isSaved: (word: string) => boolean;
   saveWords: (words: Word[]) => number;
@@ -242,6 +261,10 @@ export interface LessonKeeper {
     box: HTMLElement,
     onEnd: (sent: boolean, homework?: LessonHomework) => void,
   ) => void;
+  /** Texts can be corrected at once. */
+  corrects: boolean;
+  /** Where the draft of a text is kept in this browser, for each account. */
+  draftKey: (name: string) => string;
   /** The way to the next step of the plan of the day, as HTML; empty outside of it. */
   nextStep: (place: LessonPlace) => string;
 }

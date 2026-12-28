@@ -4,7 +4,7 @@ import { AppCard } from "../../app/ui";
 import { useLanguage, useTexts } from "../../lib/language";
 import type { ComparedWord } from "./compare-words";
 import type { LessonKeeper, LessonKind, Word } from "./lessons";
-import { GoTo, LevelBar, type Place } from "./parts";
+import { GoTo, LevelBar, Picture, type Place } from "./parts";
 import { PRACTICE_TEXTS } from "./texts-practice";
 
 /** The heading of a list of lessons: what it is for, and the levels. */
@@ -250,3 +250,74 @@ export function useReading(keeper: LessonKeeper) {
 }
 
 export const StopMark = () => <span aria-hidden className="size-2.5 rounded-[2px] bg-current" />;
+
+export const CHIP = "chip m-0 rounded-full border border-solid border-line bg-[#f6f8fc] px-2.5 py-[5px] text-[14px]";
+
+/** A speaking or writing task in a list. */
+export function TaskCard({
+  picture,
+  tags,
+  done,
+  best,
+  to,
+  action,
+  children,
+}: {
+  picture: string;
+  tags: ReactNode;
+  done: boolean;
+  best?: string | undefined;
+  to: Place;
+  action: string;
+  children: ReactNode;
+}) {
+  const texts = useTexts(PRACTICE_TEXTS);
+  return (
+    <AppCard className="pc *:flex-none [&:not([hidden])]:flex flex-col flex-nowrap items-start">
+      <Picture src={picture} className={CARD_PICTURE} />
+      <span className="flex flex-wrap items-center gap-1.5">
+        {tags}
+        {done && (
+          <span className="rounded-md bg-[#e8f7ee] px-2 py-0.5 text-[13px]/[1.6] font-semibold text-navy">
+            ✓ {best ?? <span className="sr-only">{texts.done}</span>}
+          </span>
+        )}
+      </span>
+      {children}
+      <span className="mt-auto">
+        <GoTo to={to} variant="soft">
+          {action}
+        </GoTo>
+      </span>
+    </AppCard>
+  );
+}
+
+/** Points the student ticks alone; nobody else reads them. */
+export const CheckBoxes = ({ points }: { points: string[] }) =>
+  points.map((point) => (
+    <label key={point} className="my-1 flex items-center gap-2 max-[900px]:min-h-9">
+      <input type="checkbox" className="spCk size-4.5 flex-none accent-navy" />
+      <span dir="auto">{point}</span>
+    </label>
+  ));
+
+/** German words or phrases beside their meaning. */
+export const Pairs = ({ pairs }: { pairs: { german: string; grammar?: string; meaning: string }[] }) => (
+  <table className="vtab w-full border-collapse text-[15px]">
+    <tbody>
+      {pairs.map(({ german, grammar, meaning }) => (
+        <tr key={german}>
+          <td
+            lang="de"
+            dir="ltr"
+            className="border-0 border-b border-solid border-line px-1.5 py-3 text-left align-top font-latin font-bold wrap-break-word"
+          >
+            {german} {grammar && <span className="text-[13px] font-normal text-muted">{grammar}</span>}
+          </td>
+          <td className="border-0 border-b border-solid border-line px-1.5 py-3 align-top">{meaning}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+);

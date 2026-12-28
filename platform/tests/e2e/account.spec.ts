@@ -202,3 +202,14 @@ test("a recorded voice plays and can be sought", async ({ page }) => {
   );
   expect(duration).toBeGreaterThan(0);
 });
+
+test("a missing file is not remembered: a script asked for during a release is there a moment later", async ({
+  request,
+}) => {
+  for (const address of ["/build/not-there.js", "/nothing-here/"]) {
+    const answer = await request.get(address);
+    expect(answer.status()).toBe(404);
+    expect(answer.headers()["cache-control"]).toBe("no-store");
+    expect(await answer.text()).toContain("404");
+  }
+});

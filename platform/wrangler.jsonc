@@ -13,7 +13,8 @@
     "directory": "./dist",
     "binding": "ASSETS",
     "html_handling": "auto-trailing-slash",
-    "not_found_handling": "404-page",
+    // a missing file goes to the Worker: the page for it must not be kept for a year like the scripts of /build/
+    "not_found_handling": "none",
     // the addresses of 10_platform/public/_routes.json, plus the recorded voices
     "run_worker_first": [
       "/api/*",
