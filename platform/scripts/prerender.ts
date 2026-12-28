@@ -115,6 +115,7 @@ const FIRST_PAGES: Record<string, string[]> = {
   write: ["features/lessons/writing.tsx"],
   words: ["features/lessons/words.tsx"],
   fun: ["features/lessons/films.tsx"],
+  prep: ["features/lessons/exam-training.tsx"],
 };
 const common = filesOf("app/app-views.tsx");
 const firstFiles = Object.fromEntries(

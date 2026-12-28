@@ -71,7 +71,7 @@ let pass = 0, fail = 0; const ok = (n, c, x = '') => { c ? pass++ : fail++; cons
       await p.click('#mkDone'); await p.waitForSelector('#mkConf:not([hidden])'); await p.click('#mkYes'); await p.waitForSelector('#mkNew', { timeout: 10000 });
       const res = await p.textContent('#view');
       ok(`${tag}: result: total and per module`, /\d+%/.test(res) && ['Lesen', 'Hören', 'Schreiben'].every((m) => res.includes(m)));
-      ok(`${tag}: review lists every question with the right answer`, (await p.$$('#view .card div[style*="border-top"]')).length >= nL);
+      ok(`${tag}: review lists every question with the right answer`, (await p.$$('#view .card div[style*="border-top"], #view [data-review]')).length >= nL);
       if (process.env.SHOT) { await p.evaluate(() => scrollTo(0, 0)); await p.screenshot({ path: `${process.env.SHOT}/mock_${tag}.png` }); }
       await p.check('[data-chk="w0"]'); await p.waitForTimeout(300);
       ok(`${tag}: a tick is kept and shown at once as part of the checklist`, (await p.evaluate(() => JSON.parse(localStorage.getItem(Object.keys(localStorage).find((k) => k.startsWith('dd_mock_B1')))).chk.w0)) === true && /1\s(of|من)\s\d/.test(await p.textContent('[data-ck="Schreiben"]')), await p.textContent('[data-ck="Schreiben"]'));

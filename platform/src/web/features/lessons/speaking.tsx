@@ -15,6 +15,7 @@ import {
   CHIP,
   CheckBoxes,
   Comparison,
+  HEADING,
   LISTS,
   ListIntro,
   PlainLessonCard,
@@ -81,8 +82,6 @@ export function SpeakingPage({ keeper, loaded }: { keeper: LessonKeeper; loaded:
     );
   return <SpeakingList keeper={keeper} loaded={loaded} />;
 }
-
-const HEADING = "mt-0 mb-2 text-[17px] font-bold";
 
 function SpeakingList({
   keeper,

@@ -121,6 +121,8 @@ const LESSONS = {
   "fun/A1": ".tcard",
   "fun/A1/nico-a1-1": "#vsNow",
   "fun/A1/pl-a1-1": "[data-plpart]",
+  "prep/A1": "#mockCard",
+  "prep/A1/a1-t1": ".qz",
 };
 
 /** Asks from within the page: outside it, Playwright does not send the secure cookies to a local address. */
@@ -379,5 +381,58 @@ test("a film stops and asks; the words are learned with cards and by typing", as
   await expect(page.locator("#wFb")).toContainText("✗");
   await page.locator("#wIn").press("Enter");
   await expect(page.locator("#view bdi").filter({ hasText: "2 / 16" })).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test("a mock exam: answers and time stay after a reload, a module closes on time, the result", async ({
+  page,
+  browser,
+  baseURL,
+}) => {
+  const password = process.env.E2E_ADMIN_PASSWORD;
+  test.skip(!password, "only an administrator can enrol a student: set E2E_ADMIN_PASSWORD");
+  await enrol(page, browser, baseURL, String(password));
+  const errors = collectErrors(page);
+  await page.clock.install();
+  await page.goto("/app/?lang=en#prep/A1");
+  await page.locator("[data-mock='2']").click();
+  const questions = page.locator(".qz");
+  const chosen = page.locator(".qz [aria-pressed=true]");
+  for (const question of await questions.all()) await question.locator("[data-mo]").first().click();
+  const answers = await questions.count();
+  await expectSoundView(page);
+  await page.reload();
+  await expect(chosen).toHaveCount(answers);
+  // 15 minutes for reading, then the exam goes on by itself; the reading module can still be read
+  await page.clock.fastForward("16:00");
+  await expect(page.locator("[data-mplay]")).toHaveCount(2);
+  await page.locator("[data-mmod=Lesen]").first().click();
+  await expect(chosen).toHaveCount(answers);
+  await expect(questions.locator("[data-mo]").first()).toBeDisabled();
+  await expect(page.locator("#view")).toContainText("Time is up for this module");
+
+  await page.locator("[data-mmod=Schreiben]").first().click();
+  await page.locator("#mkW").fill("Hallo Lina, ich komme am Samstag.");
+  await expect(page.locator("#mkWc")).toContainText("6 words");
+  await expectSoundView(page);
+  await page.locator("[data-mmod=Sprechen]").first().click();
+  await page.locator("[data-chk=s0]").check();
+  await expectSoundView(page);
+  await page.locator("#mkDone").click();
+  await expect(page.locator("#mkYes")).toBeFocused();
+  await page.locator("#mkYes").click();
+  const result = page.locator("#view .center");
+  await expect(result).toContainText("audio played: 0 of 2");
+  await expect(result).toContainText("no recording");
+  await expect(page.locator("[data-review]").first()).toBeVisible();
+  await expectSoundView(page);
+  await page.locator("#mkNext").click();
+  await expect(page.locator("#view h2")).toContainText("Mock exam 3");
+  await expect(chosen).toHaveCount(0);
+  await page.reload();
+  await expect(page.locator("#view h2")).toContainText("Mock exam 3");
+  await page.goto("/app/?lang=en&n=list#prep/A1");
+  await expect(page.locator("[data-mock='2']")).toContainText("Best result");
+  await expect(page.locator("[data-mock='3']")).toContainText("Continue the exam");
   expect(errors).toEqual([]);
 });

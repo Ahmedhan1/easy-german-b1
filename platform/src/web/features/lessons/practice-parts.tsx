@@ -32,6 +32,9 @@ export const Done = ({ score }: { score: number | undefined }) =>
     <span className="rounded-md bg-[#e8f7ee] px-2 py-0.5 text-[13px]/[1.6] font-semibold text-navy">✓ {score}%</span>
   );
 
+/** A heading between the cards of a page. */
+export const HEADING = "mt-0 mb-2 text-[17px] font-bold";
+
 export const LISTS = "grid g2 grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] gap-3.5";
 
 /** The picture on top of a card of a list. */

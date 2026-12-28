@@ -6,6 +6,19 @@ import { questionsFor } from "../../src/web/features/lessons/film-questions";
 import { findPassage, germanRuns, markedWords, transformations } from "../../src/web/features/lessons/german-runs";
 import { answerForServer, countOf, isRight, type Question } from "../../src/web/features/lessons/lessons";
 import {
+  answersOf,
+  contentsFor,
+  enter,
+  examOf,
+  isWorkedOn,
+  type MockContents,
+  type Module,
+  moveOn,
+  newSheet,
+  resultOf,
+  wantedMock,
+} from "../../src/web/features/lessons/mock-exam";
+import {
   ankiFile,
   checkTyped,
   type DeckWord,
@@ -188,5 +201,70 @@ describe("films", () => {
     expect(questionsFor(100, [], [], [["Ich finde …"]], "en").map(({ german }) => german)).toEqual(
       Array(3).fill("Ich finde …"),
     );
+  });
+});
+
+describe("mock exams", () => {
+  const lesson = (id: string, lv = "A1") => ({ id, lv });
+  const contents = {
+    texts: [1, 2, 3, 4, 5, 6, 7, 8].map((n) => ({
+      ...lesson(`t${n}`),
+      q: [
+        { t: "mc", q: "Wer?", o: ["Ali", "Mona"], a: 1 },
+        { t: "order", o: ["a", "b"] },
+        { t: "rf", q: "Er ist da.", a: 0 },
+      ],
+    })),
+    dialogues: [1, 2, 3, 4, 5, 6, 7, 8].map((n) => ({ ...lesson(`d${n}`), q: [["Wo?", ["Hier", "Dort"], 0]] })),
+    writing: [1, 2, 3, 4].map((n) => ({ ...lesson(`w${n}`), t: "Schreib!", words: [20, 40] })),
+    speaking: [1, 2, 3].map((n) => ({ ...lesson(`s${n}`), t: { de: "Sprich!", en: "Speak!" } })),
+  } as unknown as MockContents;
+
+  test("the four exams of a level share no text and no writing task", () => {
+    const sheets = [1, 2, 3, 4].map((number) => newSheet("A1", number, contents, "seed").items);
+    const used = sheets.flatMap(({ r, h, w }) => [...r, ...h, w]);
+    expect(used).toHaveLength(20);
+    expect(new Set(used).size).toBe(20);
+  });
+
+  test("only open lessons whose answers are here can be part of an exam", () => {
+    const [first, second, ...others] = contents.texts;
+    const texts = [{ ...first, lock: 1 }, { ...second, kx: 1 }, ...others] as MockContents["texts"];
+    expect(contentsFor("A1", { ...contents, texts }).texts).toHaveLength(6);
+    expect(contentsFor("B1", contents).writing).toEqual([]);
+  });
+
+  test("the result counts reading and listening only, and needs every dialogue to be heard", () => {
+    const sheet = newSheet("A1", 1, contents, "seed");
+    const exam = examOf(sheet, contents);
+    if (!exam) throw new Error("no exam");
+    expect(exam.questions.map(({ key }) => key)).toEqual(["r:t1:0", "r:t1:2", "r:t2:0", "r:t2:2", "h:d1:0", "h:d2:0"]);
+    expect(resultOf(sheet, exam)).toEqual({ parts: { Lesen: 0, Hören: 0 }, total: 0, reached: false });
+    expect(isWorkedOn(sheet, exam)).toBe(false);
+    const ans = { "r:t1:0": 1, "r:t1:2": 0, "r:t2:0": 0, "r:t2:2": 0, "h:d1:0": 0, "h:d2:0": 0 };
+    expect(resultOf({ ...sheet, ans, plays: { d1: 2 } }, exam)).toMatchObject({ total: 88, reached: false });
+    expect(resultOf({ ...sheet, ans, plays: { d1: 2, d2: 1 } }, exam).reached).toBe(true);
+    expect(isWorkedOn({ ...sheet, ans }, exam)).toBe(true);
+    expect(answersOf({ ...sheet, ans: { "r:t1:0": 0 } }, exam).q[0]).toEqual(["Lesen: Wer?", "Ali", false, "Mona"]);
+  });
+
+  test("when the time of a module is over the exam goes on, and stays at the last one", () => {
+    const modules: Module[] = ["Lesen", "Hören"];
+    const sheet = enter(newSheet("A1", 1, contents, "seed"), "Lesen", 0);
+    expect(sheet.end.Lesen).toBe(15 * 60_000);
+    expect(moveOn(sheet, modules, 1000)).toBe(sheet);
+    const later = moveOn(sheet, modules, 15 * 60_000);
+    expect(later).toMatchObject({ mod: "Hören", end: { Hören: 25 * 60_000 } });
+    expect(moveOn(later, modules, 26 * 60_000).mod).toBe("Hören");
+    // opening a module again does not give new time
+    expect(enter(later, "Lesen", 20 * 60_000).end.Lesen).toBe(15 * 60_000);
+  });
+
+  test("a link without a number opens the running exam, else the first open one", () => {
+    const sheet = (done: boolean, started = true) => ({ ...newSheet("A1", 1, contents, "seed"), done, started });
+    expect(wantedMock([null, null, null, null])).toBe(1);
+    expect(wantedMock([sheet(true), null, sheet(false), null])).toBe(3);
+    expect(wantedMock([sheet(true), null, null, null])).toBe(2);
+    expect(wantedMock([sheet(true), sheet(true), sheet(true), sheet(true)])).toBe(1);
   });
 });

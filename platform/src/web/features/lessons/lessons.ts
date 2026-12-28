@@ -1,4 +1,5 @@
 import type { Language } from "../../../shared/languages";
+import type { MockAnswers } from "./mock-exam";
 import type { DeckWord, NewWord } from "./vocabulary";
 
 export type Explained = Partial<Record<Language, string>>;
@@ -279,6 +280,10 @@ export interface LessonKeeper {
     box: HTMLElement,
     onEnd: (sent: boolean, homework?: LessonHomework) => void,
   ) => void;
+  /** The best result of a mock exam. An old one contains points the students gave themselves. */
+  bestMock: (level: string, number: number) => { v: number; old?: 1 } | null;
+  /** Keeps the result of a mock exam; one that was worked on is a done step of the plan. */
+  mockDone: (level: string, number: number, score: number, workedOn: boolean, answers: MockAnswers) => void;
   /** Texts can be corrected at once. */
   corrects: boolean;
   /** Where the draft of a text is kept in this browser, for each account. */

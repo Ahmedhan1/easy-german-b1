@@ -21,9 +21,10 @@ interface Marks {
   keys: Checked["keys"];
 }
 
-const OPTION =
+export const OPTION =
   "o my-1.5 block min-h-12 w-full cursor-pointer rounded-[10px] border border-solid px-3.5 py-2.5 text-start font-latin text-[16px] text-ink";
-const look = (chosen: boolean, mark: "ok" | "no" | "") => {
+/** How an answer looks: chosen, right or wrong. */
+export const optionLook = (chosen: boolean, mark: "ok" | "no" | "") => {
   if (mark === "ok") return "ok border-2 border-[#1f8a56] bg-[#eff9f3]";
   if (mark === "no") return "no border-2 border-[#c8323f] bg-[#fff3f3]";
   return chosen ? "border-navy bg-[#f4f6fb] shadow-[inset_0_0_0_1px_var(--color-navy)]" : "border-[#c6cfdd] bg-white";
@@ -71,7 +72,7 @@ function Choices({ order, ...shown }: Shown & { order: number[] }) {
         dir="ltr"
         data-k={option.number}
         aria-pressed={chosen}
-        className={`${OPTION} ${chosen ? "sel" : ""} ${look(chosen, mark)}`}
+        className={`${OPTION} ${chosen ? "sel" : ""} ${optionLook(chosen, mark)}`}
         onClick={() => !marked && onAnswer(() => option.number)}
       >
         {option.text}
@@ -94,7 +95,7 @@ function Ordering({ parts, ...shown }: Shown & { parts: [string, number][] }) {
         lang="de"
         dir="ltr"
         data-k={number}
-        className={`o cursor-pointer rounded-[10px] border border-solid font-latin text-[16px] text-ink ${part} ${look(false, mark)}`}
+        className={`o cursor-pointer rounded-[10px] border border-solid font-latin text-[16px] text-ink ${part} ${optionLook(false, mark)}`}
         onClick={() => {
           if (marked) return;
           onAnswer((now) => {

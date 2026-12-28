@@ -122,6 +122,11 @@ const LESSONS_HOOK = `  const keeper = {
     passed: (lv, r) => { if (r.course && ctx.pre) ctx.pre["/api/me/course?lv=" + encodeURIComponent(lv)] = r.course; cRefresh(lv); },
     keepAnswers: (p, score, q) => work(p.k, p.lv, p.id, score, { q }), keepText: (p, task, text) => work(p.k, p.lv, p.id, null, { task, text }),
     courseReady: (lv) => DD.on(cState(lv).catch(() => null)), homeworkOf: (p) => hwOf(p.lv, p.k, p.id) || undefined, isDone: (p) => doneU(p.lv, p.k, p.id), homeworkState: hwState,
+    bestMock: mockBest,
+    mockDone: (lv, no, score, real, answers) => {
+      P.mock = P.mock || {}; P.mock[lv + ":a"] = score; setBest(lv, no, score); P.mock[lv + ":n"] = +(P.mock[lv + ":n"] || 0) + 1; if (real && P.mock[lv] == null) P.mock[lv] = score;
+      tick(); save(); flush(); if (real) dispatchEvent(new CustomEvent("dd:done", { detail: { k: "mock", id: lv, v: 1 } })); work("mock", lv, lv + "#" + no, score, answers);
+    },
     corrects: !!C.ai, draftKey: dkey,
     handIn: (p, homework, answer, box, onEnd) => void handIn(p.lv, p.k, homework, answer, box, onEnd), ready: () => DD.on(ready), sayParts: (parts, rate, on) => speak(parts, rate, on), stopSpeaking: hush, sentencesOf: split, practiceSentences: sents, voicesOf: cast,
     canSay: (s) => !!(window.DSpeak && DSpeak.has(s)) || (window.speechSynthesis ? speechSynthesis.getVoices() : []).some((v) => /^de/i.test(v.lang)),
@@ -138,7 +143,7 @@ const LESSONS_HOOK = `  const keeper = {
     explainLock: (lv, id) => { const x = cLock(["read", lv, id]); if (x) cAsk(x); }, nextStep: (p) => (window.DDNext ? DDNext(p.k, p.lv, p.id) : ""),
   };
   // the contents are asked for together with the script of the page, not after it
-  for (const [k, ...files] of [["gram", "grammar", "reading"], ["read", "reading"], ["hear", "listening"], ["dict", "reading"], ["speak", "reading", "speaking"], ["write", "writing"], ["words"], ["fun", "fun"]]) {
+  for (const [k, ...files] of [["gram", "grammar", "reading"], ["read", "reading"], ["hear", "listening"], ["dict", "reading"], ["speak", "reading", "speaking"], ["write", "writing"], ["words"], ["fun", "fun"], ["prep", "exams"]]) {
     const old = views[k];
     let app, draw;
     views[k] = async (...a) => {
