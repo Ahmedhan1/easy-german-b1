@@ -103,3 +103,5 @@ CREATE INDEX IF NOT EXISTS users_role ON users(role, status);
 CREATE INDEX IF NOT EXISTS msg_unseen ON messages(user_id) WHERE sender = 'student' AND seen = 0;
 CREATE INDEX IF NOT EXISTS sub_time ON submissions(user_id, created);
 CREATE TABLE IF NOT EXISTS official_results (user_id INTEGER NOT NULL, level TEXT NOT NULL, inst TEXT NOT NULL, day TEXT NOT NULL, score INTEGER, passed INTEGER NOT NULL, at TEXT NOT NULL, PRIMARY KEY (user_id, level, day));
+CREATE TABLE IF NOT EXISTS coach_chat (id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER NOT NULL, at TEXT NOT NULL, q TEXT NOT NULL, a TEXT);
+CREATE INDEX IF NOT EXISTS coach_chat_user ON coach_chat(user_id, at);

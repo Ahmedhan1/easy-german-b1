@@ -1412,17 +1412,19 @@ async function api(req, env, ctx, p) {
         return json({ ok: true, ai: out });
       }
       if (p === "/api/ai/chat") {
-        if (!cfg.chat) return json({ ok: false, error: msg(req, "ai") }, 503);
-        if ((await tokenPct(env, cfg)) >= 0.9) return json({ ok: false, error: msg(req, "busy") }, 503);
-        if (await limited(env, "ac:" + ip, 150, 86400) || !(await aiBudget(env, cfg))) return json({ ok: false, error: msg(req, "many") }, 429);
         const turns = (b.messages || []).slice(-10).map((m) => ({ role: m.role === "assistant" ? "assistant" : "user", content: str(m.content, 1500) })).filter((m) => m.content);
         if (!turns.length || turns[turns.length - 1].role !== "user") return json({ ok: false }, 400);
+        // every question of a student is kept for the trainer, also one that got no answer
+        const lastQ = turns[turns.length - 1].content, who = await userSession(env, req), keep = (/** @type {string|null} */ a) => saveChat(env.DB, who, lastQ, a);
+        if (!cfg.chat) { await keep(null); return json({ ok: false, error: msg(req, "ai") }, 503); }
+        if ((await tokenPct(env, cfg)) >= 0.9) { await keep(null); return json({ ok: false, error: msg(req, "busy") }, 503); }
+        if (await limited(env, "ac:" + ip, 150, 86400) || !(await aiBudget(env, cfg))) { await keep(null); return json({ ok: false, error: msg(req, "many") }, 429); }
         // reply in the language of the learner's question (Arabic script -> Arabic), not the UI language
-        const lastQ = turns[turns.length - 1].content, qL = /[\u0600-\u06FF]/.test(lastQ) ? "ar" : L;
+        const qL = /[\u0600-\u06FF]/.test(lastQ) ? "ar" : L;
         // sections and progress the page sends for a signed-in student: short, plain text only
         const cx = b.ctx && typeof b.ctx === "object" ? { sec: (Array.isArray(b.ctx.sec) ? b.ctx.sec : []).filter((/** @type {any} */ k) => /^[a-z]{2,10}$/.test(String(k))).slice(0, 30).join(", "), lv: /^[ABC][12]$/.test(b.ctx.lv) ? b.ctx.lv : "", next: str(b.ctx.next, 140).replace(/[\r\n`{}\[\]]/g, " "), here: str(b.ctx.here, 160).replace(/[\r\n`{}\[\]]/g, " "), weak: str(b.ctx.weak, 200).replace(/[\r\n`{}\[\]]/g, " ") } : null;
-        const r = await llm(env, cfg, CHAT_SYS(qL, cx), turns, false);
-        return json({ ok: true, reply: r.text, provider: r.provider });
+        let r; try { r = await llm(env, cfg, CHAT_SYS(qL, cx), turns, false); } catch (e) { await keep(null); throw e; }
+        await keep(r.text); return json({ ok: true, reply: r.text, provider: r.provider });
       }
     } catch (e) { return json({ ok: false, error: msg(req, "ai") }, 502); }
   }
@@ -2581,6 +2583,22 @@ async function workTable(DB) { if (!workReady) { await setUp(DB, "work", workTab
 /** @param {D1Database} DB */
 async function workTable0(DB) {
   await DB.batch([DB.prepare("CREATE TABLE IF NOT EXISTS student_work (id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER NOT NULL, at TEXT NOT NULL, k TEXT NOT NULL, lv TEXT, item TEXT, score INTEGER, data TEXT NOT NULL)"), DB.prepare("CREATE INDEX IF NOT EXISTS student_work_user ON student_work(user_id, at)")]); workReady = true; }
+// what a student asks the chat assistant and what it answers (a = NULL: no answer came). The team reads it when it looks at the
+// platform as this student; the chat itself tells the student so. Best effort, kept for 400 days.
+let chatReady = false;
+/** @param {D1Database} DB */
+async function chatTable(DB) { if (!chatReady) { await setUp(DB, "chat", chatTable0, DB); chatReady = true; } }
+/** @param {D1Database} DB */
+async function chatTable0(DB) {
+  await DB.batch([DB.prepare("CREATE TABLE IF NOT EXISTS coach_chat (id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER NOT NULL, at TEXT NOT NULL, q TEXT NOT NULL, a TEXT)"), DB.prepare("CREATE INDEX IF NOT EXISTS coach_chat_user ON coach_chat(user_id, at)")]); chatReady = true; }
+/** @param {D1Database} DB @param {any} u @param {string} q @param {string|null} a */
+async function saveChat(DB, u, q, a) {
+  if (!u || u.role !== "student" || u._view || !q) return;
+  try { await chatTable(DB); const t = Date.now();   // at most 400 a day and student
+    await DB.prepare("INSERT INTO coach_chat (user_id, at, q, a) SELECT ?1,?2,?3,?4 WHERE (SELECT COUNT(*) FROM coach_chat WHERE user_id = ?1 AND at > ?5) < 400").bind(u.id, new Date(t).toISOString(), q, a ? str(a, 6000) : null, new Date(t - 864e5).toISOString()).run();
+    if (Math.random() < 0.01) await DB.prepare("DELETE FROM coach_chat WHERE at < ?1").bind(new Date(t - 400 * 864e5).toISOString()).run();
+  } catch {}
+}
 // ---------- the trainer's comment on one exact place of a student's work, and the student's notifications ----------
 let noteReady = false;
 /** @param {D1Database} DB */
@@ -4651,6 +4669,12 @@ async function studentApi(req, env, p, ctx) {
   // the voice of a message, for the student it belongs to; the first answer of the AI
   if (p === "/api/me/msg-audio") { await noteTables(DB); const m = /** @type {any} */ (await DB.prepare("SELECT audio_key FROM messages WHERE id = ?1 AND user_id = ?2").bind(int(new URL(req.url).searchParams.get("id")), u.id).first()); return noteVoice(env, m ? m.audio_key : ""); }
   if (p === "/api/me/messages/ai" && Mth === "POST") { await noteTables(DB); return aiFirst(env, req, u, int((await body(req, 1000)).id)); }
+  // the chat with the assistant: POST keeps a question that the page answered by itself, GET shows the conversation, newest page first
+  if (p === "/api/me/coach") {
+    if (Mth === "POST") { const b = await body(req, 20000); await saveChat(DB, u, str(b.q, 1500), str(b.a, 6000)); return json({ ok: true }); }
+    await chatTable(DB); const r = /** @type {any[]} */ ((await DB.prepare("SELECT id, at, q, a FROM coach_chat WHERE user_id = ?1 AND id < ?2 ORDER BY id DESC LIMIT 51").bind(u.id, int(new URL(req.url).searchParams.get("before")) || 1e15).all()).results || []);
+    return json({ ok: true, more: r.length > 50, items: r.slice(0, 50).reverse() }, 200, { "Cache-Control": "private, no-store" });
+  }
   if (p === "/api/me/messages") {
     await noteTables(DB);
     if (Mth === "POST") {

@@ -3,6 +3,11 @@
 Branch `claude/modest-newton-xiq6q4` (from `improve/platform-qa` @ 0876ce8d). Head: see `git log -1`. main holds the released state (fast-forward, 26 Dec night).
 The original Codex workspace was not available; all work was rebuilt from 0876ce8d.
 
+## State 2026-12-28: the trainer reads the student's chat with the assistant (on main, NOT released yet)
+- Table `coach_chat` (made by the Worker on first use, `migrations/0027`): every question to the chat assistant with its answer, `a` NULL = no answer came. Kept for 400 days, goes with the account.
+- Shown only in «see as this student»: button «رسائله للمساعد» in the yellow bar (`kit.log` in `coach()` of `site.js`, `GET /api/me/coach`). Test: `tests/coach_log.js`.
+- Chats from before the release were never stored and cannot be shown. The chat and the privacy page tell the student that the trainer can read it.
+
 ## State 2026-12-27 night, last release (read this first): the 20 open points
 - **Live:** website Pages `79518d25` = 29ed8e7d (rollback `42611ecc` = ef1d49ed; before this work `7d4c08c1` = 9d179282). Books Worker `50c7bb97` (rollback `6349d9a2`), Pages `easydeutsch` `c5d6fa53` (rollback `73217c69`). main = head of this branch.
 - **Open points:** 12 closed completely, the rest wait for the owner or for people: `qa/report/data/open.py` (OPEN and CLOSED). Owner: Workers Paid before about 2,500 active students a day (R-03), live test account (R-05), real phones (R-06), private repository (R-15), branch protection (R-16), e-mail key (R-17). Trainers mark as usual (R-04).

@@ -46,6 +46,8 @@ body:has(#coachBtn) main,body:has(#coachBtn) #view{padding-bottom:96px}
 .coach .chips button{font:500 13.5px/1.35 inherit;background:#fff;color:#26355A;border:1.5px solid #C6CFDD;border-radius:999px;padding:7px 12px;cursor:pointer;text-align:start;unicode-bidi:plaintext}
 .coach .chips button:hover{background:#EEF1F7;border-color:#9AA6BD}
 
+.coach .when{margin:4px 0 -4px;text-align:center;font-size:12px;color:#5B6478}
+
 .coach form{display:flex;gap:8px;align-items:flex-end;padding:12px;border-top:1px solid #E6E9F0;background:#fff;flex:none}
 .coach textarea{flex:1;font:400 15.5px/1.5 inherit;color:#141B2D;background:#F5F6FB;border:1.5px solid #E2E5EE;border-radius:14px;padding:10px 13px;resize:none;max-height:120px;min-height:44px;outline:none;unicode-bidi:plaintext}
 .coach textarea::placeholder{color:#6B7385}
