@@ -24,6 +24,23 @@ function withRetry(html: string): string {
   return result;
 }
 
+/**
+ * Everything can be read and filled in before the scripts are there. An inline script waits for the style sheets above it,
+ * so what it asks for does not share a slow connection with them, and the page is seen earlier.
+ */
+function scriptsLater(html: string, files: string[]): { head: string; late: string } {
+  const tags =
+    /<script type="module"[^>]* src="([^"]+)"><\/script>\s*|<link rel="modulepreload"[^>]* href="([^"]+)">\s*/g;
+  const found = [...html.matchAll(tags)];
+  // the last script is the page itself and imports the others
+  const entry = found.findLast(([, script]) => script)?.[1];
+  if (!entry) throw new Error("a page has no script");
+  const addresses = [...found.map(([, script, link]) => script ?? link), ...files.map((file) => `/${file}`)];
+  const all = [...new Set(addresses)].filter((address) => address !== entry);
+  const code = `(d=>{const a=(t,p)=>d.head.append(Object.assign(d.createElement(t),p));a("script",{type:"module",crossOrigin:"",src:${JSON.stringify(entry)},onerror(){${RETRY}}});for(const href of ${JSON.stringify(all)})a("link",{rel:"modulepreload",crossOrigin:"",fetchPriority:"low",href})})(document)`;
+  return { head: html.replaceAll(tags, ""), late: `<script>${code}</script>` };
+}
+
 // what the pages read from the browser while they start
 const emptyStorage = { getItem: () => null, setItem: () => {}, removeItem: () => {} };
 Object.assign(globalThis, {
@@ -86,17 +103,10 @@ for (const [page, name] of Object.entries(PAGES)) {
 
   const file = join(TARGET, name);
   const html = readFileSync(file, "utf8");
-  const preloads = [...routeFiles(page)]
-    .filter((script) => !html.includes(script))
-    .map((script) => `<link rel="modulepreload" crossorigin href="/${script}">`)
-    .join("");
-  // everything can be read and filled in before the scripts are there, so pictures and fonts go first
-  const complete = html.replace('<script type="module"', () => `${preloads}<script type="module"`);
-  const result = complete
-    .replaceAll('<link rel="modulepreload" ', '<link rel="modulepreload" fetchpriority="low" ')
-    .replace('<div id="root"></div>', () => `${before}<div id="root">${markup}</div>${behind}`);
+  const { head, late } = scriptsLater(html, [...routeFiles(page)]);
+  const result = head.replace('<div id="root"></div>', () => `${before}<div id="root">${markup}</div>${behind}${late}`);
   if (!result.includes(markup)) throw new Error(`${page}: unexpected HTML`);
-  writeFileSync(file, withRetry(result));
+  writeFileSync(file, result);
   console.log(`${page} ${(html.length / 1024).toFixed(1)} -> ${(result.length / 1024).toFixed(1)} KiB`);
 }
 

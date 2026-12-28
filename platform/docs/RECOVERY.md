@@ -1,6 +1,6 @@
 # Recovery and handover
 
-For the next person or agent: read this first, then [MIGRATION.md](MIGRATION.md) (state of every area) and [ROLLOUT.md](ROLLOUT.md) (going live, going back).
+For the next person or agent: read this first, then [MIGRATION.md](MIGRATION.md) (state of every area), [VERIFICATION.md](VERIFICATION.md) (results) and [ROLLOUT.md](ROLLOUT.md) (going live, going back).
 
 ## Where the work is
 
@@ -11,6 +11,8 @@ For the next person or agent: read this first, then [MIGRATION.md](MIGRATION.md)
 | `claude/modest-newton-xiq6q4` | identical to `main` (`db406ce7e`). Nothing is left to recover from it                                                                    |
 | Production                    | Pages project `dabeideutsch`, deployment `79518d25`, commit `29ed8e7d0`. `main` has one later commit, with documents and test tools only |
 | Staging                       | Worker `dabei-staging`; every push of the continuation branch that touches `platform/` or the site deploys to it                         |
+
+`main` got three more commits on 28 December (chat of the student for the trainer, no notice about slow saving). They are merged here (`ceb0f164c`).
 
 **Checkpoint to go back to:** `768345ff0`.
 

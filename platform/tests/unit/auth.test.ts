@@ -1,4 +1,5 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
+import legacy from "../../../10_platform/public/_worker.js";
 import { pbkdf2 } from "../../src/auth/crypto";
 import { AuthGateway } from "../../src/auth/gateway";
 import { signLegacyValue } from "../../src/auth/legacy-cookies";
@@ -295,6 +296,34 @@ describe("sessions", () => {
     const { request: translated } = await new AuthGateway(local.env, ORIGIN).incoming(request as never, false);
     expect(translated.headers.get("Cookie")).not.toContain("dda=");
     expect((await browser.open("/api/admin/overview")).status).toBe(401);
+  });
+});
+
+describe("the way back to the existing site", () => {
+  /** Asks the existing Worker alone, as after the domain has been moved back. */
+  const askOld = async (path: string, browser: Browser, body?: object) => {
+    const Cookie = [...browser.cookies].map(([name, value]) => `${name}=${value}`).join("; ");
+    const headers = { Cookie, Origin: ORIGIN, "Content-Type": "application/json" };
+    const request = new Request(ORIGIN + path, {
+      method: body ? "POST" : "GET",
+      headers,
+      ...(body && { body: JSON.stringify(body) }),
+    });
+    return (await legacy.fetch(request as never, local.env as never, local.ctx as never)) as unknown as Response;
+  };
+
+  it("whoever signed in on the new site is signed in there as well", async () => {
+    const browser = new Browser();
+    await browser.post("/api/auth/login", { login: "sara@example.com", password: "old-password" });
+    expect(await (await askOld("/api/me", browser)).json()).toMatchObject({ ok: true, user: { id: 1 } });
+  });
+
+  it("the same password opens the account there, although the new site has strengthened it", async () => {
+    const answer = await askOld("/api/auth/login", new Browser(), {
+      login: "sara@example.com",
+      password: "old-password",
+    });
+    expect(answer.status).toBe(200);
   });
 });
 

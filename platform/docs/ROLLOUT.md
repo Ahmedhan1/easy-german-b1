@@ -17,7 +17,8 @@ The Pages project stays in place with its last deployment. That is the way back.
 
 1. The owner has reviewed the staging copy and agreed in writing.
 2. `Platform staging` and `Platform regression` are green for the exact commit.
-3. The daily backup (`dr.yml`) of that day is green. It restores the dump into the standby account and compares every table.
+3. The daily backup (`dr.yml`) of that day is green. It restores the dump and compares every table **on Sundays only**: start it by hand with
+   `standby` for the day of the release. Its schedule reads the tool from the branch `claude/modest-newton-xiq6q4`, so do not delete that branch.
 4. Note a Time Travel bookmark: `wrangler d1 time-travel info dabei`.
 5. `bun run media:check` reports no missing file.
 6. Decide the plan of the account (see "Limits").
@@ -43,7 +44,15 @@ Moving the domain back to the Pages project is enough. No data has to be restore
 - The old site does not read the `auth_*` tables. They can stay.
 
 A single bad release of the Worker is undone with `wrangler rollback`.
-Time Travel restores the database to a minute of the last days. It also undoes everything customers did since, so it is only for damaged data.
+
+What has been tried:
+
+- On staging, 28 December: back to an older version and forward again. Each took seconds; all five roles could sign in, and sessions
+  from before stayed open in both directions.
+- `tests/unit/auth.test.ts`, "the way back to the existing site": a sign-in from the new site is accepted by the existing Worker alone, and so is
+  the password after it has been strengthened.
+- **Not tried:** moving the domain itself. That needs production.
+  Time Travel restores the database to a minute of the last days. It also undoes everything customers did since, so it is only for damaged data.
 
 ## After a quiet month
 
@@ -58,6 +67,8 @@ Time Travel restores the database to a minute of the last days. It also undoes e
   production already reached that limit 91 times on one day. Either take the Workers Paid plan, or set `PASSWORD_ITERATIONS` to 20000.
 - **Queries.** The Free plan allows 50 D1 queries per request. `tests/d1_budget.js` checks the heaviest screens (46 at most). The
   very first signed-in request after a release checks the tables as well and needed 61: open one yourself before moving the domain.
+- **Students at the same time.** 1,000 within half a minute work without a failure; at 3,000 the database refuses requests ("D1 DB is
+  overloaded"). See [VERIFICATION.md](VERIFICATION.md).
 - **Voices.** On Pages they are free static files. Behind the Worker each play that is not in the browser's cache is one Worker
   request and one R2 read. A domain of its own on the bucket (`media.dabeideutsch.com`) removes the Worker request.
 - **Sessions** are read from the database at most every five minutes per browser. Signing out on all devices and a changed password
@@ -65,6 +76,4 @@ Time Travel restores the database to a minute of the last days. It also undoes e
 
 ## Not migrated yet
 
-The list is in [MIGRATION.md](MIGRATION.md). What remains, the public
-pages and most of the API, runs inside the new Worker as the existing JavaScript, unchanged. Each part moves the way the student app's pages did:
-same address, same element ids, the existing suites run against both.
+The list is in [MIGRATION.md](MIGRATION.md): most of the API and the frame of the student app run as the existing JavaScript, unchanged.
