@@ -8,6 +8,7 @@
 @import "tailwindcss/utilities" layer(utilities) source(none) important;
 @source "../features/subscribe";
 @source "../features/student";
+@source "../features/hire";
 @source "../features/homework";
 @source "../features/exam";
 @source "../features/c1-book";

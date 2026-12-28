@@ -165,6 +165,10 @@ const VIEWS: Record<string, () => Promise<Draw>> = {
     const { KidsPage, loadKids } = await import("../features/kids/kids-page");
     return async (host, place) => <KidsPage host={host} loaded={await loadKids(host)} place={place} />;
   },
+  hire: async () => {
+    const { HirePage, loadHire } = await import("../features/hire/hire-page");
+    return async (host, place) => <HirePage host={host} loaded={await loadHire(host, place)} place={place} />;
+  },
   rank: async () => {
     const { loadRanking, RankingPage } = await import("../features/student/ranking");
     return async (host) => <RankingPage ranking={await loadRanking(host)} />;

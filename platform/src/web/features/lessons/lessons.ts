@@ -1,5 +1,6 @@
 import type { Language } from "../../../shared/languages";
 import type { BookProgress, ChapterProgress } from "../c1-book/book";
+import type { HireProgress, UnitProgress as HireUnitProgress } from "../hire/hire";
 import type { KidsProgress, UnitProgress } from "../kids/kids";
 import type { LearningPath } from "../path/path";
 import type { MockAnswers } from "./mock-exam";
@@ -171,7 +172,7 @@ export interface Dialogue extends Lesson, WithVideos {
 }
 
 export type LessonKind =
-  "gram" | "read" | "hear" | "dict" | "speak" | "write" | "voc" | "test" | "fun" | "beruf" | "book" | "kids";
+  "gram" | "read" | "hear" | "dict" | "speak" | "write" | "voc" | "test" | "fun" | "beruf" | "book" | "kids" | "hire";
 
 /** Which lesson a quiz belongs to. */
 export interface LessonPlace {
@@ -296,6 +297,11 @@ export interface LessonKeeper {
   /** The progress in the kids' course, and a unit of it with a new result, which also counts for the day. */
   kidsProgress: () => KidsProgress;
   keepUnit: (unit: string, progress: UnitProgress) => void;
+  /** The progress in Train to Hire, and a unit of it; `counts`: a step has a result, which also counts for the day. */
+  hireProgress: () => HireProgress;
+  keepHire: (unit: string, progress: HireUnitProgress, counts: boolean) => void;
+  /** The part (0 to 1) of the recording that has been played; undefined while none plays. */
+  playedPart: () => number | undefined;
   /** The days in a row on which something was learned. */
   dayStreak: () => number;
   /** What stands in the place of German for work while the subscription does not contain it, as HTML. */

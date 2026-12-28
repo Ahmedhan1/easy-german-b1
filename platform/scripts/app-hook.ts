@@ -53,7 +53,7 @@ const HOOK = `
     };
     childHome = views.kids = moved("kids", views.kids);
     if (!CHILD) {
-      for (const k of ["shop", "stats", "plan", "mybooks", "placement", "msgs", "files", "certs", "rank", "alerts", "fix", "hw", "exam", "sess", "germany", "watch", "acct", "mag", "maga", "vocab", "book"]) if (views[k]) views[k] = moved(k, views[k]);
+      for (const k of ["shop", "stats", "plan", "mybooks", "placement", "msgs", "files", "certs", "rank", "alerts", "fix", "hw", "exam", "sess", "germany", "watch", "acct", "mag", "maga", "vocab", "book", "hire"]) if (views[k]) views[k] = moved(k, views[k]);
       overview = views.stats;
       for (const k of locked) views[k] = moved(k, views[k], true);
     }
@@ -153,6 +153,9 @@ const LESSONS_HOOK = `  const keeper = {
     keepChapter: (n, chapter) => { P.book = keeper.bookProgress(); P.book[n] = chapter; tick(); save(); dispatchEvent(new CustomEvent("dd:done", { detail: { k: "book", id: n } })); },
     kidsProgress: () => ({ ...(P.kids && typeof P.kids === "object" ? P.kids : {}) }), dayStreak: () => streak(),
     keepUnit: (id, unit) => { P.kids = keeper.kidsProgress(); P.kids[id] = unit; tick(); save(); },
+    hireProgress: () => ({ ...(P.hire && typeof P.hire === "object" ? P.hire : {}) }),
+    keepHire: (id, unit, counts) => { P.hire = keeper.hireProgress(); P.hire[id] = unit; if (counts) tick(); save(); },
+    playedPart: () => { const a = window.DSpeak && DSpeak.el; return a && !a.paused && a.duration > 0 ? a.currentTime / a.duration : undefined; },
     handIn: (p, homework, answer, box, onEnd) => void handIn(p.lv, p.k, homework, answer, box, onEnd), ready: () => DD.on(ready), sayParts: (parts, rate, on) => speak(parts, rate, on), stopSpeaking: hush, sentencesOf: split, practiceSentences: sents, voicesOf: cast,
     canSay: (s) => !!(window.DSpeak && DSpeak.has(s)) || (window.speechSynthesis ? speechSynthesis.getVoices() : []).some((v) => /^de/i.test(v.lang)),
     addWords: (words) => { P.words = P.words || {}; let n = 0; for (const [de, ...entry] of words) if (!P.words[de]) { P.words[de] = entry; n++; } if (n) save(); return n; },
@@ -165,7 +168,7 @@ const LESSONS_HOOK = `  const keeper = {
       return r.ok && (r.items || []).length ? { questions: r.items, place: { lv, k: "voc", id, version: r.quiz_version } } : null;
     },
     isSaved: (w) => !!(P.words || {})[w], saveWords: saveAll, savedWords: myWords, openWord: sheet,
-    explainLock: (lv, id) => { const x = cLock(["read", lv, id]); if (x) cAsk(x); }, nextStep: (p) => (window.DDNext ? DDNext(p.k, p.lv, p.id) : ""),
+    explainLock: (lv, id) => { const x = cLock(["read", lv, id]); if (x) cAsk(x); }, nextStep: (p) => (p.k !== "hire" && window.DDNext ? DDNext(p.k, p.lv, p.id) : ""),
   };
   // the contents are asked for together with the script of the page, not after it
   for (const [k, ...files] of [["learn"], ["gram", "grammar", "reading"], ["read", "reading"], ["hear", "listening"], ["dict", "reading"], ["speak", "reading", "speaking"], ["write", "writing"], ["words"], ["fun", "fun"], ["prep", "exams"], ["beruf", "beruf"]]) {

@@ -153,6 +153,24 @@ const WORK = {
   "beruf/pflege/b-pf-bericht": "#btA",
 };
 
+/** Train to Hire: the map and the thirteen steps of a unit. */
+const HIRE = {
+  hire: ".hz-hero",
+  "hire/b1-01": "[data-hst=start][aria-current]",
+  "hire/b1-01/video": "#hzTx [data-li]",
+  "hire/b1-01/words": "#hzSA",
+  "hire/b1-01/dialog": "#hzP",
+  "hire/b1-01/phrases": "[data-hsay]",
+  "hire/b1-01/grammar": "table",
+  "hire/b1-01/translate": "[data-ti]",
+  "hire/b1-01/dict": "[data-dsay]",
+  "hire/b1-01/shadow": "[data-self]",
+  "hire/b1-01/role": "#hzSg",
+  "hire/b1-01/write": "#hzWt",
+  "hire/b1-01/speak": "#hzRc",
+  "hire/b1-01/test": ".qz",
+};
+
 /** Asks from within the page: outside it, Playwright does not send the secure cookies to a local address. */
 const callApi = (page: Page, path: string, data?: object) =>
   page.evaluate(
@@ -164,14 +182,21 @@ const callApi = (page: Page, path: string, data?: object) =>
   );
 
 /** A new student with a subscription for one level, signed in on `page`. */
-async function enrol(page: Page, browser: Browser, baseURL: string | undefined, password: string, level = "A1") {
+async function enrol(
+  page: Page,
+  browser: Browser,
+  baseURL: string | undefined,
+  password: string,
+  level = "A1",
+  plan = level,
+) {
   await register(page, newPhone());
   await page.waitForURL(/\/app\//);
   const { body: me } = await callApi(page, "/api/me");
   const admin = await browser.newPage({ baseURL });
   await admin.goto("/robots.txt");
   expect((await callApi(admin, "/api/admin/login", { password })).body).toMatchObject({ ok: true });
-  const enrolment = { id: me.user.id, action: "enroll", levels: [level], package: level.toLowerCase(), months: 1 };
+  const enrolment = { id: me.user.id, action: "enroll", levels: [level], package: plan.toLowerCase(), months: 1 };
   expect((await callApi(admin, "/api/admin/students", enrolment)).body).toMatchObject({ ok: true });
   await admin.close();
 }
@@ -308,7 +333,69 @@ for (const language of LANGUAGES) {
     await expectViews(page, language, BOOK_AND_KIDS);
     expect(errors).toEqual([]);
   });
+
+  test(`student app in ${language}: Train to Hire`, async ({ page, browser, baseURL }) => {
+    const password = process.env.E2E_ADMIN_PASSWORD;
+    test.skip(!password, "only an administrator can enrol a student: set E2E_ADMIN_PASSWORD");
+    await fakePlayer(page);
+    await page.route("https://www.youtube.com/iframe_api", (route) => route.abort());
+    await enrol(page, browser, baseURL, String(password), "B1", "hire");
+    const errors = collectErrors(page);
+    await expectViews(page, language, HIRE);
+    expect(errors.filter((error) => !error.includes("net::ERR_FAILED"))).toEqual([]);
+  });
 }
+
+test("Train to Hire: the call, the text for the trainer, and the same text again when it comes back", async ({
+  page,
+  browser,
+  baseURL,
+}) => {
+  const password = process.env.E2E_ADMIN_PASSWORD;
+  test.skip(!password, "only an administrator can enrol a student: set E2E_ADMIN_PASSWORD");
+  await enrol(page, browser, baseURL, String(password), "B1", "hire");
+  await page.goto("/app/?lang=en&n=1#hire/b1-01/role");
+  const next = page.locator("#hzSg");
+  await next.click();
+  // the student's own lines can be uncovered
+  await page.locator("[data-show]").click();
+  await expect(page.locator("#hzSb")).toContainText("Hier ist Yasmin Adel.");
+  // on to the end; the other lines go on by themselves when they have been said
+  await expect(async () => {
+    if (await next.isVisible()) await next.click({ timeout: 500 });
+    await expect(next).toBeHidden({ timeout: 100 });
+  }).toPass({ intervals: [50], timeout: 20_000 });
+  await expect(page.locator("#hzSb")).toContainText("The call is over");
+  await expect(page.locator("[data-hst=role]")).toHaveClass(/ ok/);
+
+  await page.locator("[data-hst=write]").click();
+  const text = page.locator("#hzWt");
+  await text.fill("Sehr geehrte Frau Krüger, vielen Dank.");
+  await page.locator("#hzWs").click();
+  await expect(page.locator("#hzS")).toContainText("Write at least 48 words");
+  // what was written is still there after a reload
+  const letter = "Sehr geehrte Frau Krüger, vielen Dank für Ihren Anruf. ".repeat(6);
+  await text.fill(letter);
+  await page.reload();
+  await expect(text).toHaveValue(letter);
+  await page.locator("#hzWs").click();
+  await expect(page.locator("#hzS")).toContainText("Sent to the trainer");
+  await expect(page.locator("#hzS")).toContainText("Model");
+  await expect(text).toHaveCount(0);
+
+  await page.route("**/api/me/hire", (route) =>
+    route.fulfill({
+      json: {
+        ok: true,
+        next: null,
+        items: [{ unit: "b1-01", part: "w", status: "redo", feedback: "Bitte den Termin nennen." }],
+      },
+    }),
+  );
+  await page.reload();
+  await expect(page.locator("#hzS")).toContainText("Bitte den Termin nennen.");
+  await expect(text).toBeVisible();
+});
 
 test("German for work: the pages, a dialogue with its questions, and a text with the wanted words", async ({
   page,
