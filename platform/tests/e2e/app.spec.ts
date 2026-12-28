@@ -3,11 +3,12 @@ import type { Browser, Page } from "@playwright/test";
 import { collectErrors, expect, LANGUAGES, newPhone, PASSWORD, register, test } from "./helpers";
 
 /** Nothing wider than the screen, no accessibility violation. */
-async function expectSoundView(page: Page) {
+const expectSoundView = (page: Page) => expectSound(page, "#view");
+async function expectSound(page: Page, part: string) {
   const address = page.url();
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), address).toBeLessThanOrEqual(0);
   const { violations } = await new AxeBuilder({ page })
-    .include("#view")
+    .include(part)
     .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
     .analyze();
   expect(
@@ -183,6 +184,8 @@ async function fakePlayer(page: Page) {
 }
 
 async function expectViews(page: Page, language: string, views: Record<string, string>) {
+  // a dozen pages in one test, each with a full accessibility check
+  test.slow();
   for (const [name, sign] of Object.entries(views)) {
     await page.goto(`/app/?lang=${language}&n=${encodeURIComponent(name)}#${name}`);
     await expect(page.locator(`#view > div ${sign}`).first(), name).toBeAttached();
@@ -202,12 +205,66 @@ for (const language of LANGUAGES) {
     expect(errors).toEqual([]);
   });
 
+  test(`student app in ${language}: the welcome of a new account and the tour of the menu`, async ({ page }) => {
+    await register(page, newPhone());
+    await page.waitForURL(/\/app\//);
+    const errors = collectErrors(page);
+    await page.goto(`/app/?lang=${language}&welcome=1&n=1#home`);
+    const welcome = page.locator("#welc");
+    const note = page.locator("#wtip");
+    await expect(welcome.locator("[data-wg]")).toHaveCount(6);
+    await expect(welcome.locator("[data-wn]")).toBeDisabled();
+    await welcome.locator("[data-wg=care]").click();
+    await expectSound(page, "#welc");
+    await welcome.locator("[data-wn]").click();
+    await welcome.locator("[data-wl=know]").click();
+    await expectSound(page, "#welc");
+    await welcome.locator("[data-wn]").click();
+    await expect(page.locator("button.wspot")).toHaveCount(1);
+    await expectSound(page, "#wtip");
+    await note.locator("[data-tn]").click();
+    await note.locator("[data-tb]").click();
+    await note.locator("[data-ts]").click();
+    await expect(page.locator("#welc, #wtip, .wspot")).toHaveCount(0);
+    await page.goto(`/app/?lang=${language}&welcome=1&n=2#acct`);
+    await expect(page.locator("#famA")).toBeVisible();
+    await expect(welcome).toHaveCount(0);
+    await page.locator("#tourAgain").click();
+    await expect(welcome.locator("[data-wg=care]")).toHaveAttribute("aria-pressed", "true");
+    await page.keyboard.press("Escape");
+    await expect(welcome).toHaveCount(0);
+    expect(errors).toEqual([]);
+  });
+
   test(`student app in ${language}: the views of a subscriber`, async ({ page, browser, baseURL }) => {
     const password = process.env.E2E_ADMIN_PASSWORD;
     test.skip(!password, "only an administrator can enrol a student: set E2E_ADMIN_PASSWORD");
     await enrol(page, browser, baseURL, String(password));
     const errors = collectErrors(page);
     await expectViews(page, language, WITH_SUBSCRIPTION);
+    expect(errors).toEqual([]);
+  });
+
+  test(`student app in ${language}: the daily reading and the saved words`, async ({ page, browser, baseURL }) => {
+    const password = process.env.E2E_ADMIN_PASSWORD;
+    test.skip(!password, "only an administrator can enrol a student: set E2E_ADMIN_PASSWORD");
+    await enrol(page, browser, baseURL, String(password));
+    const errors = collectErrors(page);
+    const view = page.locator("#view > div");
+    await page.goto(`/app/?lang=${language}&n=1#mag`);
+    await expect(view.locator("#mgHero")).toBeVisible();
+    await expectSoundView(page);
+    await view.locator("[data-rid]").first().click();
+    await expect(view.locator("#rdText")).toBeVisible();
+    await expect(view.locator("#rdQuiz .rdq").first()).toBeVisible();
+    await expectSoundView(page);
+    await view.locator("#mgSave").click();
+    await expect(view.locator("#mgSave")).toBeDisabled();
+    await view.locator(`[data-go="mag"], [data-lgo='["mag"]']`).first().click();
+    await expect(view.locator("#rdList")).toBeVisible();
+    await page.goto(`/app/?lang=${language}&n=2#vocab`);
+    await expect(view.locator("#vcList [data-vid]").first()).toBeVisible();
+    await expectSoundView(page);
     expect(errors).toEqual([]);
   });
 

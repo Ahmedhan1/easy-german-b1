@@ -105,7 +105,8 @@ test("a page whose script is missing for a moment recovers by itself", async ({ 
     refused++ < 2 ? route.fulfill({ status: 404, body: "" }) : route.continue(),
   );
   await page.goto("/account/?lang=de");
-  await expect(page.locator("h1")).toHaveText(TITLES.de);
+  // it waits one second before the first new try and two before the second
+  await expect(page.locator("h1")).toHaveText(TITLES.de, { timeout: 15_000 });
 });
 
 test("a student registers, signs out, and signs in again with another spelling of the number", async ({

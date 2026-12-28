@@ -1,6 +1,7 @@
 import legacy from "../../../10_platform/public/_worker.js";
 import { type AuthEnv, AuthGateway } from "../auth/gateway";
 import { type ShopEnv, shopApi } from "../shop/api";
+import { keptBuildFile } from "./build-files";
 import { answerFailure } from "./failures";
 import { serveMedia, withMedia } from "./media";
 import { isMediaPath } from "./media-paths";
@@ -42,6 +43,8 @@ export default {
     const { pathname } = new URL(request.url);
     // recorded voices are public; a PDF of the media library goes through the Worker, which checks the subscription
     if (pathname.startsWith("/voice/") && isMediaPath(pathname)) return serveMedia(request, env.MEDIA);
+    const kept = await keptBuildFile(request, env.UPLOADS);
+    if (kept) return kept;
 
     const gateway = new AuthGateway(env, env.PUBLIC_ORIGIN);
     if (pathname === "/api/auth/login" && request.method === "POST") {

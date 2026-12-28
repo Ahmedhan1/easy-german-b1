@@ -36,6 +36,8 @@ const VARIANTS = {
   navy: "border-0 bg-navy text-white hover:bg-navy-hover",
   gold: "border-0 bg-gold text-deep hover:bg-gold-hover",
   soft: "border border-solid border-[#c6cfdd] bg-white text-navy hover:bg-soft",
+  /** The quiet button outside the page area: in windows that lie above it. */
+  filled: "border border-transparent bg-[#eef1f7] text-ink hover:bg-soft",
   danger: "border border-solid border-[#c6cfdd] bg-white text-danger hover:bg-soft",
   whatsapp: "border-0 bg-[#15803d] text-white",
 };

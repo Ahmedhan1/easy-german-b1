@@ -78,7 +78,7 @@ const J = { 'content-type': 'application/json' };
       await pw.goto(L + '/app/?lang=en&welcome=1#home'); await pw.waitForTimeout(1200);
       ok(`${tag} #61 welcome is shown once per account`, !(await pw.$('#welc')));
       await pw.goto(L + '/app/?lang=en&welcome=1#acct'); await pw.waitForSelector('#tourAgain'); await pw.click('#tourAgain');
-      ok(`${tag} #61 the tour can be opened again from the account page`, !!(await pw.$('#welc [data-wg]')));
+      ok(`${tag} #61 the tour can be opened again from the account page`, !!(await pw.waitForSelector('#welc [data-wg]', { timeout: 5000 }).catch(() => null)));
       await pw.evaluate((id) => localStorage.removeItem('dd_welc_u' + id), idb);   // the next device size starts fresh
       await cw.close();
     }

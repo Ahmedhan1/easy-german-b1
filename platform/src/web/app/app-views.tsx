@@ -2,6 +2,7 @@ import { type ReactNode, StrictMode } from "react";
 import { flushSync } from "react-dom";
 import { createRoot, type Root } from "react-dom/client";
 import type { LessonKeeper } from "../features/lessons/lessons";
+import type { Tour } from "../features/welcome/welcome-tour";
 import { LanguageProvider } from "../lib/language";
 import css from "./app.css?inline";
 import type { AppHost } from "./host";
@@ -135,6 +136,27 @@ const VIEWS: Record<string, () => Promise<Draw>> = {
         (await notices())(host, [])
       );
   },
+  mag: async () => {
+    const [{ ReadingListPage }, { loadReadingList }] = await Promise.all([
+      import("../features/daily-reading/list-page"),
+      import("../features/daily-reading/load-articles"),
+    ]);
+    return async (host) => <ReadingListPage host={host} list={await loadReadingList(host)} />;
+  },
+  maga: async () => {
+    const [{ ArticlePage }, { loadArticle }] = await Promise.all([
+      import("../features/daily-reading/article-page"),
+      import("../features/daily-reading/load-articles"),
+    ]);
+    return async (host, [, id]) => <ArticlePage host={host} article={(await loadArticle(host, id)).a} />;
+  },
+  vocab: async () => {
+    const [{ SavedWordsPage }, { loadSavedWords }] = await Promise.all([
+      import("../features/daily-reading/saved-words-page"),
+      import("../features/daily-reading/load-articles"),
+    ]);
+    return async (host) => <SavedWordsPage host={host} loaded={await loadSavedWords(host)} />;
+  },
   rank: async () => {
     const { loadRanking, RankingPage } = await import("../features/student/ranking");
     return async (host) => <RankingPage ranking={await loadRanking(host)} />;
@@ -216,6 +238,25 @@ export async function open(name: string, locked: boolean): Promise<Draw> {
   if (view) return view();
   const { LockedSection } = await import("../features/subscribe/locked-section");
   return (host) => <LockedSection host={host} lock={host.lockOf(name)} />;
+}
+
+/** The welcome of a new account lies above the page, so it has a place of its own. */
+export async function showTour(tour: Tour) {
+  const { WelcomeTour } = await import("../features/welcome/welcome-tour");
+  const box = document.createElement("div");
+  document.body.append(box);
+  const root = createRoot(box);
+  const close = () => {
+    root.unmount();
+    box.remove();
+  };
+  root.render(
+    <StrictMode>
+      <LanguageProvider>
+        <WelcomeTour tour={tour} onClose={close} />
+      </LanguageProvider>
+    </StrictMode>,
+  );
 }
 
 let waiting = true;

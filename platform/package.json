@@ -17,7 +17,7 @@
     "check": "bun run lint && bun run typecheck && bun run unused && bun run test",
     "db:generate": "drizzle-kit generate",
     "db:migrate:staging": "wrangler d1 migrations apply DB --remote",
-    "deploy:staging": "wrangler deploy",
+    "deploy:staging": "bun scripts/keep-build.ts && wrangler deploy",
     "media:sync": "bun scripts/sync-media.ts",
     "media:check": "bun scripts/sync-media.ts --check"
   },

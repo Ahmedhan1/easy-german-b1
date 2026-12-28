@@ -97,6 +97,9 @@ export interface AppHost {
   refresh: () => Promise<void>;
   /** Plays a German dialogue; leaving the view ends it. */
   speak: (lines: [speaker: string, text: string][], rate: number, onEnd: () => void) => void;
+  /** There is a recording of this word or sentence. */
+  isRecorded: (german: string) => boolean;
+  stopSpeaking: () => void;
   /** The package of the running subscription. */
   currentPackage: string;
   /** For a parent. */

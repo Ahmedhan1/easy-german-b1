@@ -29,6 +29,7 @@ const HOOK = `
       hasSection: (k) => k === "plan" ? DP.on : tabs.some((t) => t[0] === k && !t[2]) || (k === "book" && canLearn && !KID),
       messagesSeen: () => { NFX.msgsSeen(); ME.unread = 0; for (const id of ["#unread", "#unreadB"]) if ($(id)) $(id).textContent = ""; },
       refresh: async () => { ME = await api("/api/me"); }, speak: (lines, rate, onEnd) => DSpeak.speak(lines, rate, { onEnd }),
+      isRecorded: (german) => !!(window.DSpeak && DSpeak.has(german)), stopSpeaking: () => { if (window.DSpeak) DSpeak.stop(); },
       opensLevel: (l) => !!(ENT.all || (ENT.levels || []).includes(l) || (ENT.trial && l === "A1")),
       setLanguage: (l) => I18N.set(l), showTour: () => { if (window.__ddWel) window.__ddWel.show(); },
       signOut: async (everywhere) => {
@@ -51,7 +52,7 @@ const HOOK = `
       };
     };
     if (!CHILD) {
-      for (const k of ["shop", "stats", "plan", "mybooks", "placement", "msgs", "files", "certs", "rank", "alerts", "fix", "hw", "exam", "sess", "germany", "watch", "acct"]) if (views[k]) views[k] = moved(k, views[k]);
+      for (const k of ["shop", "stats", "plan", "mybooks", "placement", "msgs", "files", "certs", "rank", "alerts", "fix", "hw", "exam", "sess", "germany", "watch", "acct", "mag", "maga", "vocab"]) if (views[k]) views[k] = moved(k, views[k]);
       overview = views.stats;
       for (const k of locked) views[k] = moved(k, views[k], true);
     }
@@ -70,6 +71,13 @@ const PROFILE_HOOK = `  const profileForm = (block) => {
 /** The start page of a student with a plan of the day. */
 const HOME = "await TD.home();";
 const HOME_HOOK = `await (CHILD ? TD.home() : moved("home", () => TD.home())());`;
+/** The welcome of a new account and the tour of the menu; the old one stands in when the new one cannot be loaded. */
+const WELCOME = "window.__ddWel = WEL;";
+const WELCOME_HOOK = `if (WEL) {
+    const old = WEL.show;
+    WEL.show = () => import("__APP_VIEWS__").then((m) => m.showTour({ account: ME.user.id, name: (ME.user.first_name || ME.user.name || "").split(" ")[0], open: (view) => go(view) })).catch(old);
+  }
+  window.__ddWel = WEL;`;
 /** Without a plan of the day the overview is the start page. It is called directly: the app shows one view at a time, and a view that waits for another one would never end. */
 const START = "views.home = stats;";
 const START_HOOK = "let overview = stats; views.home = (...a) => overview(...a);";
@@ -168,6 +176,7 @@ export const withAppHook = (code: string): string =>
     [PROFILE, PROFILE_HOOK],
     [HOME, HOME_HOOK],
     [START, START_HOOK],
+    [WELCOME, WELCOME_HOOK],
   ].reduce((done, [place = "", by = ""]) => replaceOnce(done, place, by), code);
 
 export const withBellHook = (code: string): string => replaceOnce(code, BELL, BELL_HOOK);
@@ -180,5 +189,5 @@ export const withDayHook = (code: string): string => replaceOnce(code, DAY, DAY_
 
 export const setAppViews = (code: string, file: string): string => {
   if (!code.includes("__APP_VIEWS__")) throw new Error("The hook for the new views is missing");
-  return code.replace("__APP_VIEWS__", `/${file}`);
+  return code.replaceAll("__APP_VIEWS__", `/${file}`);
 };
