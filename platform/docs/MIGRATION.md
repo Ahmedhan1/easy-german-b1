@@ -15,7 +15,9 @@ Going live and going back: [ROLLOUT.md](ROLLOUT.md).
 | Student app: day, overview, daily plan, my books, homework, level exam, live lessons, messages, notices and corrections, files, certificates, ranking, videos, Germany guide, placement result, account, profile, subscribing, locked sections; the learning path with the course week by week; lessons: grammar, reading, listening, dictation, speaking, writing, with their videos, exercises and the hand-in of the homework; vocabulary trainer; daily reading with the saved words; the welcome of a new account and the tour of the menu; exam training with the periodic tests and the four mock exams per level; job German; series; the interactive C1 book; the kids' course; Train to Hire; the interview simulator | pages done, their API is the existing one |
 | Voices and large PDFs in R2, outside Git deployments                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            | done                                      |
 | Bun, Vite, Biome, Knip, Vitest, Playwright, incremental CI                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | done for `platform/`                      |
-| Admin and trainer area, trial page, arcade, public pages, rest of the API                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       | **not migrated**                          |
+| Admin area, 16 of 26 views: overview, questions, times for calls, packages, plan builder, settings, placement tests, AI, videos, signature, inbox, homework, files, keys, trainers, own account                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 | React, behind the old menu                |
+| Admin area, still old: students, tests to correct, shop, calendar, groups, trainer's desk and student page, reading, follow-up, notes, book                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | **not migrated**                          |
+| Arcade, public pages, rest of the API                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           | **not migrated**                          |
 
 What is not migrated is the existing JavaScript. It runs unchanged behind the new Worker; roughly 1.3 MB of source in the browser and 0.9 MB
 on the server. Each part can be moved and undone on its own.
@@ -103,13 +105,15 @@ Costs: R2 holds about 0.33 GB more, inside the free 10 GB. The database gets fou
 
 - Media library complete: 17,423 files compared by MD5 with the originals, 17,415 recordings decoded, 400 samples fetched over HTTP. The PDFs open on staging.
 - Backup: the daily restore into the standby account was checked, and Time Travel is available.
-- `bun run check`: types, Biome, Knip, 192 unit tests.
+- `bun run check`: types, Biome, Knip, 224 unit tests.
 - The existing suites run against the new site in `Platform regression`. Commit `9a13825ae`: all 147 suites passed (run 52205492087).
 - A suite can pass while it checks less, because it no longer finds what it looks for. The number of checks of every suite was compared
   between the runs; `levellocks` had lost three and has them again.
 - **The check started only 147 of the 235 suites.** 53 of the others pass without the books server and are part of it since 28 December
   (`full_check.sh`, 61 entries, as two long ones run in shares). The rest needs the books server, a downloaded voice model or the live sites, is a
   helper, or only measures.
+- First run of the enlarged check (run 52258597357, commit `7591e9c4e`): 206 of 212 entries passed. The causes of the six are in the table below.
+  A regression of this branch was among them, found only because the check is larger now.
 - The 14 book suites pass locally against the new site.
 - Further suites outside the standard check were run against the old and the new site with the same data and gave the same results. Those that
   fail do so on both: they need publishers' books or settings that are only in production.
@@ -122,6 +126,10 @@ Costs: R2 holds about 0.33 GB more, inside the free 10 GB. The database gets fou
 | clickall                     | React error 418: the language changed in another tab between loading and the first render. Fixed in `main.tsx`.                                                                              |
 | pagesweep                    | Needed 1,163–1,199 s of the 1,200 s allowed, also before. Split into five parts.                                                                                                             |
 | qa_regress, e2e3             | A class they look for was missing in the new overview. Restored.                                                                                                                             |
+| practice, first_day          | Two class names were missing in the new interview practice and on the new page of the kids' course. Restored.                                                                                |
+| market_plan → e2e_platform   | `market_plan` took back the published reading articles and left them so; the browser test after it found none. It puts them back now.                                                        |
+| arcade_active                | The suite guesses, and about once in forty runs all guesses were wrong. It now compares the bonus with its right answers.                                                                    |
+| everybutton, kids            | Not reproduced: both pass locally. The report showed no finding; it now shows the lines and the end of the log.                                                                              |
 
 To run suites locally: `SITE=platform bash 12_ops/check/full_check.sh --only "<suites>"`; the book suites need the contents of the books
 store in the local cache.
@@ -145,6 +153,17 @@ store in the local cache.
 
 - `kids_all` reports the preview pictures of YouTube as missing when the machine cannot reach YouTube. Everything else in the 30 units passes.
 
+- **An hour lost in summer**: the admin area saved and showed the times for calls and the end of a sale at a fixed +02:00. Egypt has summer
+  time again since 2023, so both were an hour off from the end of April to the end of October. The new views calculate with Cairo's time.
+  Times saved in summer with the old view keep their moment.
+
+## Decisions on the way
+
+- The admin page carried its whole script inside (170 KB, loaded again at every visit). The script is a file with a hash now and stays in the
+  browser's cache; the page itself is 11 KB (4 instead of 59 KB on the wire).
+- The trial page `/trial/` is generated from the reader of the books site (`10_platform/tools/build_trial.py`). It stays with the books site and
+  is not migrated here.
+
 ## Next parts
 
-The admin and trainer area, the trial page, the arcade, and last the remaining API, each compared old against new.
+The remaining views of the admin and trainer area, the arcade, the public pages, and last the remaining API, each compared old against new.

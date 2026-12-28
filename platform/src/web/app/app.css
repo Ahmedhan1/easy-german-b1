@@ -5,6 +5,7 @@
 @layer theme, utilities;
 @import "tailwindcss/theme" layer(theme);
 @import "../theme.css";
+@import "./shades.css";
 @import "tailwindcss/utilities" layer(utilities) source(none) important;
 @source "../features/subscribe";
 @source "../features/student";
@@ -26,13 +27,6 @@
 @source "../features/welcome";
 @source "../components/whatsapp-mark.tsx";
 @source ".";
-
-/* the app's own shades */
-@theme {
-  --color-gold: #f5b700;
-  --color-muted: #56607a;
-  --color-line: #e1e6ef;
-}
 
 /* the room of the interview simulator lies in two columns on a wide screen and has little space on a low one */
 @custom-variant wide (@media (min-width: 900px) and (min-height: 520px));

@@ -4,7 +4,8 @@
  *   1. the existing site (10_platform/public) without the media library, the Worker and the pages written anew here
  *   2. its scripts and styles minified; names that other files use are kept
  *   3. app.js of the student app ready for the views written anew (app-hook.ts), its rarely opened parts loaded later
- *   4. the fonts of the public reading pages asked for early
+ *   4. the script of the admin page as a file, ready for its views written anew (admin-hook.ts)
+ *   5. the fonts of the public reading pages asked for early
  *
  * `vite build` then adds the new pages. With --staging the copy tells search engines to stay away.
  */
@@ -12,6 +13,7 @@ import { cpSync, readdirSync, readFileSync, realpathSync, rmSync, writeFileSync 
 import { join, relative } from "node:path";
 import { transform } from "esbuild";
 import { isMediaPath } from "../src/edge/media-paths";
+import { withAdminHook } from "./admin-hook";
 import { withAppHook, withBellHook, withDayHook, withLessonsHook, withPlanHook } from "./app-hook";
 import { withLaterScripts } from "./later-scripts";
 import { PAGES } from "./pages";
@@ -56,6 +58,12 @@ const read = (name: string) => readFileSync(appFile(name), "utf8");
 const app = withLaterScripts(read("index.html"), read("app.js"), read);
 writeFileSync(appFile("index.html"), app.html);
 writeFileSync(appFile("app.js"), app.code);
+
+// the script of the admin page stands in its HTML; as a file it is minified, and prerender.ts gives it an address that can be kept
+const adminPage = join(TARGET, "admin/index.html");
+const admin = withAdminHook(readFileSync(adminPage, "utf8"));
+writeFileSync(adminPage, admin.html);
+writeFileSync(join(TARGET, "admin/main.js"), admin.code);
 
 const HOOKS: Record<string, (code: string) => string> = {
   [join("app", "app.js")]: withAppHook,

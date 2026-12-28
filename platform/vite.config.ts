@@ -11,7 +11,8 @@ const existingSite = resolve(import.meta.dirname, "../10_platform/public");
 const localWorker = "http://127.0.0.1:8790";
 
 const REACT = /node_modules\/(?:react|react-dom|scheduler)\//;
-const BASE = /src\/shared|web\/lib\/(?:language|first-language|plural|whatsapp|api)\.|shop\/(?:cart|shop-api)\./;
+const BASE =
+  /src\/shared|web\/lib\/(?:language|first-language|mount|phone|plural|whatsapp|api)\.|shop\/(?:cart|shop-api)\./;
 
 /** The new pages use the font files of the existing site under the same address, so a visitor loads them once. */
 const sharedFonts = (): Plugin => ({
@@ -45,7 +46,7 @@ export default defineConfig({
     assetsDir: "build",
     manifest: true,
     rollupOptions: {
-      preserveEntrySignatures: "exports-only", // app.js calls show() of the new views
+      preserveEntrySignatures: "exports-only", // app.js and the admin page call show() of the new views
       // what several pages need is loaded once; what only one page or one view of the student app needs stays with it
       output: {
         codeSplitting: {
@@ -58,7 +59,11 @@ export default defineConfig({
           ],
         },
       },
-      input: [...PAGES.map((page) => resolve(root, `.${page}index.html`)), resolve(root, "app/app-views.tsx")],
+      input: [
+        ...PAGES.map((page) => resolve(root, `.${page}index.html`)),
+        resolve(root, "app/app-views.tsx"),
+        resolve(root, "admin/admin-views.tsx"),
+      ],
     },
   },
   server: { proxy: Object.fromEntries(["/api", "/assets", "/app", "/favicon"].map((path) => [path, localWorker])) },

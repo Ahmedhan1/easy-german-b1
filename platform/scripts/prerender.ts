@@ -9,6 +9,7 @@ import { join } from "node:path";
 import { createMemoryHistory, createRouter, RouterProvider } from "@tanstack/react-router";
 import { createElement } from "react";
 import { renderToString } from "react-dom/server";
+import { setAdminViews } from "./admin-hook";
 import { setAppViews } from "./app-hook";
 import { PAGES } from "./pages";
 
@@ -132,3 +133,16 @@ const preloads =
 const complete = appPage.replace("<script", () => `${preloads}<script`);
 if (!complete.includes(preloads)) throw new Error("app/index.html: unexpected HTML");
 writeFileSync(join(TARGET, "app/index.html"), complete);
+
+const adminViews = manifest["admin/admin-views.tsx"]?.file;
+if (!adminViews) throw new Error("the new views of the admin page are missing in the build");
+const adminScript = join(TARGET, "admin/main.js");
+const adminCode = setAdminViews(readFileSync(adminScript, "utf8"), adminViews);
+// everything under /admin/ is asked for each time; a name with a hash can be kept
+const adminFile = `build/admin-${createHash("sha256").update(adminCode).digest("hex").slice(0, 10)}.js`;
+writeFileSync(join(TARGET, adminFile), adminCode);
+rmSync(adminScript);
+const adminPage = join(TARGET, "admin/index.html");
+const adminHtml = readFileSync(adminPage, "utf8");
+if (!adminHtml.includes('src="main.js"')) throw new Error("admin/index.html: its script was not found");
+writeFileSync(adminPage, adminHtml.replace('src="main.js"', `src="/${adminFile}"`));

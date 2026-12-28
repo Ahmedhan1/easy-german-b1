@@ -69,3 +69,28 @@ export async function expectSoundPage(page: Page, address: string, language: Lan
     address,
   ).toEqual([]);
 }
+
+/** Nothing wider than the screen, no accessibility violation. */
+export const expectSoundView = (page: Page) => expectSound(page, "#view");
+export async function expectSound(page: Page, part: string) {
+  const address = page.url();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), address).toBeLessThanOrEqual(0);
+  const { violations } = await new AxeBuilder({ page })
+    .include(part)
+    .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
+    .analyze();
+  expect(
+    violations.map(({ id, nodes }) => `${id}: ${nodes[0]?.html}`),
+    address,
+  ).toEqual([]);
+}
+
+/** Asks from within the page: outside it, Playwright does not send the secure cookies to a local address. */
+export const callApi = (page: Page, path: string, data?: object) =>
+  page.evaluate(
+    async ([address, body]) => {
+      const response = await fetch(address, body ? { method: "POST", body } : {});
+      return { status: response.status, body: await response.json() };
+    },
+    [path, data && JSON.stringify(data)] as const,
+  );

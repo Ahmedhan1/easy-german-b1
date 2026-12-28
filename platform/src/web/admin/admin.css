@@ -1,0 +1,10 @@
+/* for the new views inside the existing admin page, like app/app.css for the student app */
+@layer theme, utilities;
+@import "tailwindcss/theme" layer(theme);
+@import "../theme.css";
+@import "../app/shades.css";
+@import "tailwindcss/utilities" layer(utilities) source(none) important;
+@source "../features/admin";
+@source "../features/student/parts.tsx";
+@source "../app/ui.tsx";
+@source ".";

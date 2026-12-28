@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { AppButton, appButton, appInput } from "../../app/ui";
+import { appButton, appInput } from "../../app/ui";
 import { useTexts } from "../../lib/language";
 import type { LessonKeeper } from "../lessons/lessons";
 import { German, Pill } from "../student/parts";
@@ -163,15 +163,16 @@ export function Practice({
         <button type="button" className={`ivCheck ${appButton("navy")}`} onClick={() => setReviewed(true)}>
           {texts.check}
         </button>
-        <AppButton
-          variant="soft"
+        <button
+          type="button"
+          className={`ivNext ${appButton("soft")}`}
           onClick={() => {
             show((number + 1) % track.q.length);
             field.current?.focus();
           }}
         >
           {texts.next}
-        </AppButton>
+        </button>
       </div>
       <div role="status">
         {reviewed && (

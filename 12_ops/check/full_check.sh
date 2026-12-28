@@ -173,7 +173,7 @@ done
 { echo "# Full check: $PASS passed, $FAIL failed"; echo; echo "$(date -u '+%Y-%m-%d %H:%M UTC') · commit $(git -C "$ROOT" rev-parse --short HEAD 2>/dev/null)"; echo
   echo "| Test | Result | Time | Last lines |"; echo "|---|---|---|---|"; printf '%s' "$ROWS"
   [ -f "$REPORT/logs/coverage.md" ] && { echo; echo "## Explanations per book (Arabic / German)"; echo; cat "$REPORT/logs/coverage.md"; }
-  if [ "$FAIL" -gt 0 ]; then echo; echo "## Details of the failed tests"; for f in "$REPORT"/logs/*.log; do s="$(basename "$f" .log)"; if grep -q "| $s | FAIL" <<<"$ROWS"; then echo; echo "### $s"; echo '```'; grep -E 'FAIL|ERROR|Error|: ' "$f" | grep -v '^OK' | head -40; echo '```'; fi; done; fi
+  if [ "$FAIL" -gt 0 ]; then echo; echo "## Details of the failed tests"; for f in "$REPORT"/logs/*.log; do s="$(basename "$f" .log)"; if grep -q "| $s | FAIL" <<<"$ROWS"; then echo; echo "### $s"; echo '```'; grep -E 'FAIL|ERROR|Error|: | \| ' "$f" | grep -v '^OK' | head -40; echo '…'; tail -15 "$f"; echo '```'; fi; done; fi
 } > "$REPORT/summary.md"
 [ -n "${GITHUB_STEP_SUMMARY:-}" ] && cat "$REPORT/summary.md" >> "$GITHUB_STEP_SUMMARY"
 cat "$REPORT/summary.md"

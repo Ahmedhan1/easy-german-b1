@@ -1,0 +1,130 @@
+import type { ReactNode } from "react";
+import type { AiSettings } from "../features/admin/ai";
+import type { Builder } from "../features/admin/builder";
+import type { LevelFile } from "../features/admin/files";
+import type { Films } from "../features/admin/films";
+import type { Homework } from "../features/admin/homework";
+import type { Conversation } from "../features/admin/inbox";
+import type { Keys } from "../features/admin/keys";
+import type { Overview } from "../features/admin/overview";
+import type { Package } from "../features/admin/packages";
+import { type Placement, reviewOf } from "../features/admin/placement";
+import type { Plan } from "../features/admin/plan-sections";
+import type { Question } from "../features/admin/questions";
+import type { Settings } from "../features/admin/settings";
+import type { Signature } from "../features/admin/signature";
+import type { Slots } from "../features/admin/slots";
+import type { Member } from "../features/admin/team";
+import { addStyles, mount } from "../lib/mount";
+import css from "./admin.css?inline";
+import type { AdminHost } from "./host";
+
+/** Reads what the view shows first, so that the page never flashes empty. */
+type Draw = (host: AdminHost, place: string[]) => Promise<ReactNode>;
+
+/** The views written anew, by the names of the admin page. The others are still its own (scripts/admin-hook.ts). */
+const VIEWS: Record<string, () => Promise<Draw>> = {
+  overview: async () => {
+    const { OverviewPage, showCounts } = await import("../features/admin/overview");
+    return async (host) => {
+      const overview = await host.load<Overview>("overview");
+      showCounts(host, overview);
+      return <OverviewPage host={host} overview={overview} />;
+    };
+  },
+  questions: async () => {
+    const { QuestionsPage } = await import("../features/admin/questions");
+    return async (host) => <QuestionsPage host={host} questions={await host.load<Question[]>("questions")} />;
+  },
+  slots: async () => {
+    const { SlotsPage } = await import("../features/admin/slots");
+    return async (host) => <SlotsPage host={host} start={await host.load<Slots>("slots")} />;
+  },
+  packages: async () => {
+    const { PackagesPage } = await import("../features/admin/packages");
+    return async (host) => <PackagesPage host={host} start={await host.load<Package[]>("packages")} />;
+  },
+  builder: async () => {
+    const { BuilderPage } = await import("../features/admin/builder");
+    return async (host) => {
+      const { builder } = await host.load<{ builder: Builder }>("settings");
+      return <BuilderPage host={host} start={builder} />;
+    };
+  },
+  ai: async () => {
+    const { AiPage } = await import("../features/admin/ai");
+    return async (host) => {
+      const [{ ai }, keys] = await Promise.all([host.load<{ ai: AiSettings }>("settings"), host.load<Keys>("ai-keys")]);
+      return <AiPage host={host} start={ai} keys={keys} />;
+    };
+  },
+  keys: async () => {
+    const { KeysPage } = await import("../features/admin/keys");
+    return async (host) => <KeysPage host={host} start={await host.load<Keys>("ai-keys")} />;
+  },
+  videos: async () => {
+    const { FilmsPage } = await import("../features/admin/films");
+    return async (host) => <FilmsPage host={host} start={await host.load<Films>("videos")} />;
+  },
+  signature: async () => {
+    const { SignaturePage } = await import("../features/admin/signature");
+    return async (host) => {
+      const { signature } = await host.load<{ signature?: Signature }>("settings");
+      return <SignaturePage host={host} signature={signature ?? {}} />;
+    };
+  },
+  inbox: async () => {
+    const { InboxPage } = await import("../features/admin/inbox");
+    return async (host) => {
+      const conversations = await host.load<Conversation[]>("messages");
+      host.count(
+        "cIn",
+        conversations.reduce((sum, { unread }) => sum + (unread ?? 0), 0),
+      );
+      return <InboxPage host={host} conversations={conversations} />;
+    };
+  },
+  assign: async () => {
+    const { HomeworkPage } = await import("../features/admin/homework");
+    return async (host, [level = "A1"]) => {
+      const homework = await host.load<Homework[]>(`assignments?level=${level}`);
+      return <HomeworkPage key={level} host={host} level={level} start={homework} />;
+    };
+  },
+  settings: async () => {
+    const { SettingsPage } = await import("../features/admin/settings-page");
+    return async (host) => {
+      const [settings, plans] = await Promise.all([host.load<Settings>("settings"), host.load<Plan[]>("packages")]);
+      return <SettingsPage host={host} start={settings} plans={plans} />;
+    };
+  },
+  placements: async () => {
+    const { PlacementsPage } = await import("../features/admin/placements");
+    return async (host) => {
+      const placements = await host.load<Placement[]>("placements");
+      host.count("cLeads", placements.filter((one) => reviewOf(one) === "pending").length);
+      return <PlacementsPage host={host} placements={placements} />;
+    };
+  },
+  files: async () => {
+    const { FilesPage } = await import("../features/admin/files");
+    return async (host) => <FilesPage host={host} start={await host.load<LevelFile[]>("files")} />;
+  },
+  trainers: async () => {
+    const { TeamPage } = await import("../features/admin/team");
+    return async (host) => <TeamPage host={host} start={await host.load<Member[]>("trainers")} />;
+  },
+  account: async () => {
+    const { AccountPage } = await import("../features/admin/account");
+    return async (host) => <AccountPage host={host} />;
+  },
+};
+
+addStyles(css);
+
+/** The code of a view; it fails when that cannot be loaded, and the page then shows its own. */
+export const open = (name: string): Promise<Draw> => VIEWS[name]?.() ?? Promise.reject(new Error(`no view ${name}`));
+
+export async function show(draw: Draw, host: AdminHost, place: (string | number)[]) {
+  mount(host.view, await draw(host, place.map(String)));
+}

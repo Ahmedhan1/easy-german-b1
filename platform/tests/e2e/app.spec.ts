@@ -1,21 +1,16 @@
-import AxeBuilder from "@axe-core/playwright";
 import type { Browser, Page } from "@playwright/test";
-import { collectErrors, expect, LANGUAGES, newPhone, PASSWORD, register, test } from "./helpers";
-
-/** Nothing wider than the screen, no accessibility violation. */
-const expectSoundView = (page: Page) => expectSound(page, "#view");
-async function expectSound(page: Page, part: string) {
-  const address = page.url();
-  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), address).toBeLessThanOrEqual(0);
-  const { violations } = await new AxeBuilder({ page })
-    .include(part)
-    .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
-    .analyze();
-  expect(
-    violations.map(({ id, nodes }) => `${id}: ${nodes[0]?.html}`),
-    address,
-  ).toEqual([]);
-}
+import {
+  callApi,
+  collectErrors,
+  expect,
+  expectSound,
+  expectSoundView,
+  LANGUAGES,
+  newPhone,
+  PASSWORD,
+  register,
+  test,
+} from "./helpers";
 
 test("student app: a locked section, the packages, the PDF books and a package order", async ({ page }) => {
   await register(page, newPhone());
@@ -176,16 +171,6 @@ const INTERVIEW = {
   "interview/g:callcenter": "[data-ivck]",
   "interview/visum": "#ivGo[disabled]",
 };
-
-/** Asks from within the page: outside it, Playwright does not send the secure cookies to a local address. */
-const callApi = (page: Page, path: string, data?: object) =>
-  page.evaluate(
-    async ([address, body]) => {
-      const response = await fetch(address, body ? { method: "POST", body } : {});
-      return { status: response.status, body: await response.json() };
-    },
-    [path, data && JSON.stringify(data)] as const,
-  );
 
 /** A new student with a subscription for one level, signed in on `page`. */
 async function enrol(

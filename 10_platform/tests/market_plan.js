@@ -13,7 +13,7 @@ if(!['127.0.0.1','localhost'].includes(new URL(baseURL).hostname)) throw Error('
   const shot=async(p,name)=>{if(process.env.OUT)await p.screenshot({path:process.env.OUT+'/'+name+'.png'});};
   const api=(p,url,data,method)=>p.evaluate(([u,d,m])=>fetch('/api/'+u,{method:m||(d?'POST':'GET'),headers:{'Content-Type':'application/json'},body:d?JSON.stringify(d):undefined}).then(r=>r.json()),[url,data,method]);
   const set=body=>api(a,'admin/settings',body,'PUT');
-  let saved;
+  let saved, published=[];
   try {
     await a.goto('/admin/'); await a.fill('#pw',process.env.ADMIN_PW||'local-test-pass-123');await a.click('#lf button');
     await a.waitForSelector('#activityToday');saved=await api(a,'admin/settings');
@@ -26,6 +26,7 @@ if(!['127.0.0.1','localhost'].includes(new URL(baseURL).hostname)) throw Error('
     assert(!(await api(a,'admin/settings')).plan_access.sections.write.pkgs.includes('pro'));
     assert.equal((await api(a,'admin/settings')).arcade.plan_tier.pro,'top');
     console.log('PASS mobile settings, named plan split, persistence');
+    published=(require('./fixture').sql("SELECT id FROM reading_articles WHERE status = 'published'")||[]).map(r=>r.id);
     require('./fixture').sql("UPDATE reading_articles SET status = 'archived' WHERE id > 0");
     await set({reading:{enabled:true,who:'enrolled',daily:false,practice:true,mag:false}});
     await s.goto('/test/?lang=ar');await s.click('#follow summary');await s.fill('#callback [name=name]','Demo QA');await s.fill('#callback [name=phone]','0107'+ts);
@@ -77,6 +78,8 @@ if(!['127.0.0.1','localhost'].includes(new URL(baseURL).hostname)) throw Error('
     assert.deepEqual(errors,[]);console.log('PASS no JS errors');
   }finally{
     if(saved)await set({plan_access:saved.plan_access,reading:saved.reading||{enabled:true},arcade:saved.arcade});
+    // the suites after this one read them
+    if(published.length)require('./fixture').sql(`UPDATE reading_articles SET status = 'published' WHERE id IN (${published.join()})`);
     await browser.close();
   }
 })().catch(e=>{console.error(e);process.exitCode=1;});

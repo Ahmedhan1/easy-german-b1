@@ -14,12 +14,12 @@ let pass = 0, fail = 0; const ok = (n, c, x = '') => { c ? pass++ : fail++; cons
     ok(`${name}: hub: three stories and four action games`, (await p.$$('#gS .game')).length === 3 && (await p.$$('#gA .game')).length === 4 && (await p.isVisible('[data-life]')) && (await p.isVisible('[data-l60]'))); await shot('hub'); ok(`${name}: hub fits`, await side());
     const ar = await p.innerText('#main'); ok(`${name}: hub in clear Arabic`, !/دلوقتي|عشان|بتاع|مفيش|النهارده/.test(ar));
     await p.click('[data-lod]'); await p.waitForSelector('.ltile'); await shot('map'); await p.click(`.ltile[data-s="${STAGE}"]`); await p.waitForSelector('.lstage');
-    const did = { gap: 0, hear: 0, torch: 0, swipe: 0, die: 0 }, t0 = Date.now(); let asked = 0;
+    const did = { right: 0, gap: 0, hear: 0, torch: 0, swipe: 0, die: 0 }, t0 = Date.now(); let asked = 0;
     while (Date.now() - t0 < 230000) {
       if (await seen('.lscore')) break;
       if (await seen('.lintro button')) { did.fresh = 1; await shot('intro'); await p.click('.lintro button'); continue; }
       if (await seen('.act-ask')) { const hear = await seen('.act-ask .act-w'), k = hear ? 'hear' : 'gap'; if (!did[k]++) { await shot(k); ok(`${name}: ${k}: three different choices`, new Set(await p.$$eval('.act-b', (e) => e.map((x) => x.textContent))).size === 3); }
-        await p.click('.act-b >> nth=' + (asked++ % 3)); if (did[k] === 1) await shot(k + '_done'); await p.click('[data-an]'); continue; }
+        await p.click('.act-b >> nth=' + (asked++ % 3)); if (!(await seen('.act-b.bad'))) did.right++; if (did[k] === 1) await shot(k + '_done'); await p.click('[data-an]'); continue; }
       if (await seen('.act-s')) { did.torch++; await p.mouse.move(300, 300); await shot('torch'); const n = (await p.$$('.act-i')).length; await p.focus('.act-i >> nth=0'); await p.keyboard.press('Enter'); ok(`${name}: torch: found by hand`, /^1 /.test(await p.innerText('.act-c'))); await p.click('[data-all]'); await shot('torch_all'); ok(`${name}: torch: all ${n} pieces`, (await p.$$('.act-tray span')).length === n); await p.click('[data-sgo]'); continue; }
       const step = await p.evaluate(() => [...document.querySelectorAll('.lsteps i')].findIndex((e) => e.classList.contains('on'))), k = KEY.steps[step];
       if (await seen('.lres [data-n]')) { await p.click('.lres [data-n]'); continue; }
@@ -39,7 +39,7 @@ let pass = 0, fail = 0; const ok = (n, c, x = '') => { c ? pass++ : fail++; cons
       await p.evaluate(() => document.activeElement && document.activeElement.blur()); await p.keyboard.press(' '); await p.waitForTimeout(120);
     }
     ok(`${name}: stage played to the score`, await seen('.lscore'), Math.round((Date.now() - t0) / 1000) + ' s'); await p.waitForTimeout(1500); await shot('score');
-    ok(`${name}: the player acted: missing words, listening, torch, cards`, !did.fresh || (did.gap >= 2 && did.hear >= 1 && did.torch === 1 && did.swipe >= 3), JSON.stringify(did)); ok(`${name}: focus seconds counted`, /\+\d/.test(await p.textContent('#lfoc'))); await p.click('.lscore [data-m]').catch(() => {});
+    ok(`${name}: the player acted: missing words, listening, torch, cards`, !did.fresh || (did.gap >= 2 && did.hear >= 1 && did.torch === 1 && did.swipe >= 3), JSON.stringify(did)); /* the choices are shuffled: now and then all the guesses are wrong, and then nothing may be counted */ ok(`${name}: focus seconds counted`, /\+\d/.test(await p.textContent('#lfoc')) === (did.right > 0) || (!did.right && !did.fresh), `${did.right} right answers`); await p.click('.lscore [data-m]').catch(() => {});
     // German Life: one missing word in the first scenes
     await p.goto(B + '/arcade/'); await p.waitForSelector('[data-life]'); await p.evaluate(() => fetch('/api/me/arcade/life/reset', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{"game":"germanlife"}' })); await p.click('[data-life]'); await p.waitForSelector('.gep'); await shot('life'); ok(`${name}: German Life: 35 episodes`, (await p.$$('.gep')).length === 35); await p.click('.gep >> nth=0'); await p.waitForSelector('.gstage');
     let g = 0; const t1 = Date.now(); while (Date.now() - t1 < 60000 && !g) { if (await seen('.act-ask')) { g++; await shot('life_gap'); await p.click('.act-b >> nth=0'); await p.click('[data-an]'); break; } const go = await p.$('.gpanel [data-go], .gstage .gactions .abtn, .gpanel .abtn'); if (go && (await go.isVisible())) await go.click().catch(() => {}); await p.waitForTimeout(150); }

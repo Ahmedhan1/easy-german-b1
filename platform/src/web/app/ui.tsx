@@ -58,7 +58,7 @@ export const AppButton = ({
 );
 
 export const appInput =
-  "w-full rounded-xl border border-solid border-line bg-white px-3.5 py-3 text-[16px] text-ink focus:border-navy focus:shadow-field focus:outline-none";
+  "w-full rounded-xl border border-solid border-line bg-white px-3.5 py-3 text-[16px] leading-[1.7] text-ink focus:border-navy focus:shadow-field focus:outline-none";
 
 export const AppField = ({ id, label, ...input }: { id: string; label: ReactNode } & ComponentProps<"input">) => (
   <div>

@@ -1,40 +1,13 @@
 import { type ReactNode, StrictMode } from "react";
-import { flushSync } from "react-dom";
-import { createRoot, type Root } from "react-dom/client";
+import { createRoot } from "react-dom/client";
 import type { LessonKeeper } from "../features/lessons/lessons";
 import type { Tour } from "../features/welcome/welcome-tour";
 import { LanguageProvider } from "../lib/language";
+import { addStyles, mount } from "../lib/mount";
 import css from "./app.css?inline";
 import type { AppHost } from "./host";
 
-const style = document.createElement("style");
-style.textContent = css;
-document.head.append(style);
-
-let current: { root: Root; box: HTMLElement } | undefined;
-
-function mount(view: HTMLElement, content: ReactNode) {
-  current?.root.unmount();
-  const box = document.createElement("div");
-  view.replaceChildren(box);
-  const root = createRoot(box);
-  current = { root, box };
-  flushSync(() =>
-    root.render(
-      <StrictMode>
-        <LanguageProvider>{content}</LanguageProvider>
-      </StrictMode>,
-    ),
-  );
-  // the app replaces the content of the view when it shows the next one
-  const left = new MutationObserver(() => {
-    if (box.isConnected) return;
-    left.disconnect();
-    root.unmount();
-    if (current?.box === box) current = undefined;
-  });
-  left.observe(view, { childList: true });
-}
+addStyles(css);
 
 /** Draws a view; the address is #name or #name/level/lesson, and `place` is what follows the name. */
 type Draw = (host: AppHost, place: (string | undefined)[]) => ReactNode | Promise<ReactNode>;

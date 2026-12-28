@@ -144,15 +144,12 @@ function Welcome({
       />
       <div className="flex flex-col items-start justify-center gap-3 p-[26px] max-[760px]:p-4.5">
         <h2 className={`text-[clamp(24px,3.4vw,34px)] ${HEADING}`}>{texts.welcome(name)}</h2>
-        <div className="flex flex-wrap gap-2">
+        <div className="kq-chips flex flex-wrap gap-2">
           <span className={`bg-[#fff3cc] text-[#6b4b00] ${CHIP}`}>
             ⭐ {stars} {texts.stars}
           </span>
           <span className={`bg-kid-sky text-kid-navy ${CHIP}`}>
-            🏁{" "}
-            <bdi dir="ltr">
-              {finished} / {count}
-            </bdi>
+            🏁 <bdi dir="ltr">{`${finished} / ${count}`}</bdi>
           </span>
           {days > 0 && <span className={`bg-kid-sky text-kid-navy ${CHIP}`}>🔥 {texts.days(days)}</span>}
         </div>
