@@ -8,10 +8,12 @@ interface Recording {
   audio: Blob;
   /** Its media type, such as audio/webm. */
   type: string;
+  /** Names and words that are likely to be heard. */
+  hint?: string;
 }
 type Hear = (assistant: Assistant, recording: Recording, errors: string[]) => Promise<string | null>;
 
-const askGroq: Hear = async ({ env, config, keys }, { audio, type }, errors) => {
+const askGroq: Hear = async ({ env, config, keys }, { audio, type, hint }, errors) => {
   if (!keys.groq.length) return null;
   for (const model of listOf(config.whisper_model || "whisper-large-v3-turbo")) {
     const response = await withKeys({ keys: keys.groq, label: `whisper ${model}`, errors }, (key) => {
@@ -20,6 +22,7 @@ const askGroq: Hear = async ({ env, config, keys }, { audio, type }, errors) => 
       form.append("model", model);
       form.append("language", "de");
       form.append("response_format", "json");
+      if (hint) form.append("prompt", hint);
       const headers = { Authorization: `Bearer ${key}` };
       return fetch(`${groqAddress(env)}/openai/v1/audio/transcriptions`, { method: "POST", headers, body: form });
     });
@@ -54,7 +57,12 @@ const askWorkersAi: Hear = async ({ env, db, config }, recording, errors) => {
     return null;
   }
   try {
-    const input = { audio: await base64(recording.audio), language: "de", task: "transcribe" };
+    const input = {
+      audio: await base64(recording.audio),
+      language: "de",
+      task: "transcribe",
+      ...(recording.hint && { initial_prompt: recording.hint }),
+    };
     const answer: { text?: unknown } = await env.AI.run(WORKERS_AI_MODEL, input);
     if (typeof answer?.text === "string") return answer.text.trim();
     errors.push("cf stt empty");
@@ -77,7 +85,7 @@ const askGeminiModel: Hear = async ({ config, keys }, { audio, type }, errors) =
 };
 
 /** What was said in a German recording; throws when nobody can tell. */
-async function transcribe(assistant: Assistant, recording: Recording): Promise<string> {
+export async function transcribe(assistant: Assistant, recording: Recording): Promise<string> {
   if (assistant.env.AI_MOCK) return MOCK_TRANSCRIPT;
   const errors: string[] = [];
   for (const hear of [askGroq, askWorkersAi, askGeminiModel]) {

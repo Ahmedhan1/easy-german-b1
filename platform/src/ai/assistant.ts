@@ -88,7 +88,19 @@ const RATES: Record<string, Rate> = {
 };
 const MILLION = 1_000_000;
 /** A token is at least this many letters long. */
-const LETTERS_PER_TOKEN = 3;
+export const LETTERS_PER_TOKEN = 3;
+export const lettersIn = ({ system, turns }: Pick<Question, "system" | "turns">) =>
+  turns.reduce((sum, { content }) => sum + content.length, system.length);
+
+/** The chosen model of Workers AI and what it costs, in neurons. */
+export function workersModel({ cf_model = "" }: AiConfig) {
+  const model = RATES[cf_model] ? cf_model : DEFAULT_MODEL;
+  const rate = RATES[model] as Rate;
+  return {
+    model,
+    costOf: (input: number, output: number) => (input * rate.input + output * rate.output) / MILLION,
+  };
+}
 
 interface WorkersAiAnswer extends Omit<ChatAnswer, "usage"> {
   response?: unknown;
@@ -107,11 +119,8 @@ const isUsable = (text: string, { json }: Question) => Boolean(json ? objectIn(t
 
 const askWorkersAi: Ask = async ({ env, db, config }, question, errors) => {
   if (!env.AI) return null;
-  const wanted = config.cf_model ?? "";
-  const model = RATES[wanted] ? wanted : DEFAULT_MODEL;
-  const rate = RATES[model] as Rate;
-  const letters = question.turns.reduce((sum, { content }) => sum + content.length, question.system.length);
-  const costOf = (input: number, output: number) => (input * rate.input + output * rate.output) / MILLION;
+  const { model, costOf } = workersModel(config);
+  const letters = lettersIn(question);
   const reserved = Math.ceil(costOf(letters / LETTERS_PER_TOKEN, MAX_ANSWER_TOKENS));
   if (!(await reserveNeurons(db, config.cf_neurons, reserved))) {
     errors.push("cf: free neurons used up today");

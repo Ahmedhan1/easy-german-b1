@@ -4,6 +4,7 @@ import { sendPlacement } from "../account/placement";
 import { openTrial, signInForTrial, trialStatus } from "../account/trial";
 import { assessPlacement, chat, checkHomework } from "../ai/routes";
 import { chapterFile } from "../arcade/media";
+import { certificate } from "../exams/certificate";
 import { readReport } from "../family/parents";
 import { shopApi } from "../shop/api";
 import { siteConfig } from "../site/config";
@@ -25,6 +26,7 @@ const moved = new Hono<Api>()
   .post("/api/parent", upkeep, readReport)
   .get("/trial/book-data.js", upkeep, signInForTrial, requireSession, openTrial)
   .get("/api/trial/status", upkeep, trialStatus)
+  .get("/api/cert", upkeep, certificate)
   .post("/api/ai/assess", upkeep, assessPlacement)
   .post("/api/ai/homework", upkeep, checkHomework)
   .post("/api/ai/chat", upkeep, chat)

@@ -4,6 +4,7 @@ import * as z from "zod";
 import { type Api, languageOf } from "../api/context";
 import type { Student } from "../auth/student";
 import { hits } from "../db/schema";
+import { ANSWER_LANGUAGE } from "../marking/prompts";
 import { keepQuestion } from "../messages/coach";
 import { anything, text } from "../shared/fields";
 import { cleanText, failure, json } from "../shared/http";
@@ -26,11 +27,6 @@ const BUSY: Texts = {
   ar: "الأسئلة السريعة مغلقة اليوم بسبب الضغط. أرسل سؤالك للترينر من «الترينر» في لوحتك وسيرد عليك.",
   en: "Quick questions are paused for today because of high demand. Send your question to your trainer from “Trainer” in your dashboard.",
   de: "Schnelle Fragen sind heute wegen hoher Nachfrage pausiert. Schick deine Frage über „Trainer“ in deinem Bereich an deinen Trainer.",
-};
-const LANGUAGE_NAMES: Texts = {
-  ar: "clear, simple modern Arabic that every Arab learner understands (no Egyptian slang, not stiff)",
-  en: "English",
-  de: "German (simple)",
 };
 
 const turn = z.object({ role: anything, content: text(QUESTION) }).catch({ role: "user", content: "" });
@@ -57,7 +53,7 @@ const instructions = (
   language: Language,
   page: Page | null | undefined,
 ) => `You are "dabei Coach", the AI German tutor of dabei Deutsch, for Arabic-speaking learners (levels A1–C1).
-Answer in ${LANGUAGE_NAMES[language]} (this is the language the learner wrote in); put German examples in German. Be short, clear and friendly.
+Answer in ${ANSWER_LANGUAGE[language]} (this is the language the learner wrote in); put German examples in German. Be short, clear and friendly.
 Format: plain text for a chat bubble. No Markdown tables, no headings (#), no code blocks, no horizontal rules. Use short paragraphs, "•" bullets for lists, and **bold** only for the key German words. At most about 120 words unless the learner asks for more.
 Correct German sentences the learner writes and explain the rule simply. Only help with learning German, studying, exams (Goethe/telc/ÖSD) and life in Germany.
 For prices, payment or subscriptions, tell them to contact the sales team on WhatsApp. Never invent facts about the company; never claim to be human.${

@@ -1,10 +1,8 @@
-import { eq } from "drizzle-orm";
 import type { Context } from "hono";
 import { trialOfVisitor } from "../access/trial";
 import { type Api, languageOf, visitorOf } from "../api/context";
-import { ADMIN_PASSWORD_SETTING, staffSession } from "../auth/staff";
+import { isSignedInTeam } from "../auth/staff";
 import { signedInStudent } from "../auth/student";
-import { settings, users } from "../db/schema";
 import { serveObject } from "../edge/media";
 import { failure, json } from "../shared/http";
 import { isLimited } from "../shared/rate-limit";
@@ -45,22 +43,14 @@ export async function uploadRecording(c: Context<Api>) {
   return json({ ok: true, key });
 }
 
-async function isTeam(c: Context<Api>) {
-  const { db, cookies } = c.var;
-  const session = await staffSession(c.env.SECRET, cookies);
-  if (!session) return false;
-  const [[trainer], [password]] = await db.batch([
-    db.select().from(users).where(eq(users.id, session.userId)),
-    db.select().from(settings).where(eq(settings.key, ADMIN_PASSWORD_SETTING)),
-  ]);
-  return session.check(trainer, password?.value) !== null;
-}
-
 /** The voice of a text of the reading magazine, for students and the team. */
 export async function magazineVoice(c: Context<Api>) {
   const file = c.req.param("file") ?? "";
   if (!/^[a-z0-9-]+-[ABC][12]-\d{1,2}-[0-9a-f]{8}\.mp3$/.test(file)) return json({ ok: false }, 404);
-  if (!(await signedInStudent(c.var.db, c.env.SECRET, c.var.cookies)) && !(await isTeam(c)))
+  if (
+    !(await signedInStudent(c.var.db, c.env.SECRET, c.var.cookies)) &&
+    !(await isSignedInTeam(c.var.db, c.env.SECRET, c.var.cookies))
+  )
     return json({ ok: false }, 401);
   const voice = { key: `mag/${file}`, type: "audio/mpeg", cacheControl: "private, max-age=604800" };
   return serveObject(c.req.raw, c.env.UPLOADS, voice);

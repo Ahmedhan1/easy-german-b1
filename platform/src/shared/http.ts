@@ -56,3 +56,29 @@ export const pdf = (file: R2ObjectBody, name: string, disposition: "attachment" 
       ...SECURITY_HEADERS,
     },
   });
+
+/** An answer in pieces: `work` sends one event after the other, also when it goes on after this function has returned. */
+export function eventStream(
+  ctx: Pick<ExecutionContext, "waitUntil">,
+  work: (send: (event: object) => Promise<void>) => Promise<void>,
+): Response {
+  const { readable, writable } = new TransformStream<Uint8Array, Uint8Array>();
+  const writer = writable.getWriter();
+  const encoder = new TextEncoder();
+  const send = (event: object) => writer.write(encoder.encode(`data: ${JSON.stringify(event)}\n\n`));
+  const ignore = () => undefined;
+  // when the browser has gone, writing fails and the work ends
+  ctx.waitUntil(
+    work(send)
+      .then(() => writer.close())
+      .catch(ignore),
+  );
+  return new Response(readable, {
+    headers: {
+      "Content-Type": "text/event-stream; charset=utf-8",
+      "Cache-Control": "no-store",
+      "X-Accel-Buffering": "no",
+      ...SECURITY_HEADERS,
+    },
+  });
+}

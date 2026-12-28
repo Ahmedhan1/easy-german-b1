@@ -5,12 +5,16 @@ interface InterviewQuestion {
   de: string;
   why: { en: string };
   outline?: string[];
+  /** Words an answer needs. */
+  kw?: string[];
 }
-interface InterviewTrack {
+export interface InterviewTrack {
   id: string;
   /** The level the interview is made for. */
   lv: string;
   de: string;
+  /** The name in the lists. */
+  t?: unknown;
   iv?: { voice: string };
   q: InterviewQuestion[];
 }

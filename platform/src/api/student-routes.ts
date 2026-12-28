@@ -18,6 +18,7 @@ import { hireWork, sendHireWork } from "../homework/hire";
 import { homework } from "../homework/list";
 import { handIn } from "../homework/submit";
 import { interviewAnswer } from "../interview/answer";
+import { liveInterview } from "../interview/live";
 import { chatHistory, saveChat } from "../messages/coach";
 import { messageList, messageVoice, sendMessage } from "../messages/student-messages";
 import { noteDone, notes, noteVoice, noticeList, noticeSeen } from "../notes/student-notes";
@@ -37,6 +38,7 @@ const signedIn = [upkeep, requireSession] as const;
 export const studentRoutes = new Hono<StudentApi>()
   .get("/", ...signedIn, overview)
   .route("/arcade", arcade)
+  .route("/ivchat", liveInterview)
   .get("/course", ...signedIn, course)
   .get("/course/voc", ...signedIn, wordQuiz)
   .post("/course/check", ...signedIn, checkAnswers)

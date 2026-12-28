@@ -1,4 +1,6 @@
-import type { users } from "../db/schema";
+import { eq } from "drizzle-orm";
+import type { Database } from "../db/client";
+import { settings, users } from "../db/schema";
 import { parseJson } from "../shared/values";
 import { ADMIN_ID, REALMS, readLegacyValue } from "./legacy-cookies";
 
@@ -33,4 +35,15 @@ export async function staffSession(secret: string, cookies: Map<string, string>)
       return trainer.pwChanged && issuedAt < Date.parse(trainer.pwChanged) ? null : { role: "trainer", userId };
     },
   };
+}
+
+/** Whether somebody of the team is signed in to the admin area in this browser. */
+export async function isSignedInTeam(db: Database, secret: string, cookies: Map<string, string>): Promise<boolean> {
+  const session = await staffSession(secret, cookies);
+  if (!session) return false;
+  const [[trainer], [password]] = await db.batch([
+    db.select().from(users).where(eq(users.id, session.userId)),
+    db.select().from(settings).where(eq(settings.key, ADMIN_PASSWORD_SETTING)),
+  ]);
+  return session.check(trainer, password?.value) !== null;
 }

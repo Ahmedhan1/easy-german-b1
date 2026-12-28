@@ -14,6 +14,8 @@ export interface AiConfig {
   openrouter_model?: string;
   gemini_model?: string;
   whisper_model?: string;
+  /** The models of the live interview, the fastest first. */
+  live_model?: string;
   cf_model?: string;
   /** How much of the free daily allowance of Workers AI may be used. */
   cf_neurons?: number;
