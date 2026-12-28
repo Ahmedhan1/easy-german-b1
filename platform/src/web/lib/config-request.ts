@@ -20,9 +20,10 @@ export const keepConfig = (config: SiteConfig) =>
 
 const today = () => new Date().toISOString().slice(0, 10);
 
+/** The team in the admin area is no visitor. */
 export function newVisit(): boolean {
   try {
-    return !isCrawler() && sessionStorage.getItem(VISIT_KEY) !== today();
+    return !location.pathname.startsWith("/admin/") && !isCrawler() && sessionStorage.getItem(VISIT_KEY) !== today();
   } catch {
     return false;
   }

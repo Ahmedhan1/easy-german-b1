@@ -1,4 +1,4 @@
-/* for the new views inside the existing admin page, like app/app.css for the student app */
+/* the admin area; the base (colours of the cards, icon font, focus) comes from the style sheets it shares with the student app */
 @layer theme, utilities;
 @import "tailwindcss/theme" layer(theme);
 @import "../theme.css";
@@ -10,4 +10,6 @@
 @source "../features/books/shelf.tsx";
 @source "../features/books/current-book.tsx";
 @source "../app/ui.tsx";
+@source "../components/turnstile.tsx";
+@source "../components/button.tsx";
 @source ".";

@@ -95,7 +95,7 @@ export const Check = ({ children, ...input }: { children: ReactNode } & Componen
 
 /** The line that opens a <details>. On a phone the page makes it a flex box, so what is in it has to be one piece. */
 export const Summary = ({ quiet, children }: { quiet?: boolean; children: ReactNode }) => (
-  <summary className={`cursor-pointer ${quiet ? `${SMALL} text-muted` : "min-h-8"}`}>
+  <summary className={`cursor-pointer ${quiet ? `${SMALL} text-muted` : "min-h-8 max-[900px]:min-h-11"}`}>
     <span>{children}</span>
   </summary>
 );
@@ -132,7 +132,7 @@ export function Table({
   return (
     <table
       id={id}
-      className="t w-full border-collapse overflow-hidden rounded-[14px] bg-white text-[14.5px] max-[700px]:block max-[700px]:overflow-visible max-[700px]:bg-transparent"
+      className="t w-full border-collapse overflow-hidden rounded-[14px] bg-white text-[14.5px] max-[860px]:block max-[860px]:overflow-x-auto max-[700px]:overflow-visible max-[700px]:bg-transparent"
     >
       <thead className="max-[700px]:hidden">
         <tr>

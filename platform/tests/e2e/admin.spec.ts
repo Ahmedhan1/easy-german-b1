@@ -1,5 +1,14 @@
 import type { Page } from "@playwright/test";
-import { callApi, collectErrors, expect, expectSoundView, newPhone, test } from "./helpers";
+import {
+  callApi,
+  collectErrors,
+  expect,
+  expectSoundPage,
+  expectSoundView,
+  newPhone,
+  test,
+  waitForBotCheck,
+} from "./helpers";
 
 /** The views written anew, each with something only it shows. */
 const VIEWS = {
@@ -59,13 +68,72 @@ test("admin area: every view, without an error, too wide a line or an accessibil
   expect(errors).toEqual([]);
 });
 
-test("admin area: the old view stands in when the new one cannot be loaded", async ({ page }) => {
-  await page.route("**/build/admin-views*", (route) => route.abort());
+test("admin area: sign in, and out again; the page stays Arabic", async ({ page, context }) => {
+  const errors = collectErrors(page);
+  await context.clearCookies();
+  await page.evaluate(() => localStorage.setItem("dd_lang", "en"));
   await page.goto("/admin/");
-  await expect(page.locator("#view > h2")).toHaveText("نظرة عامة");
-  // the desk has no old view any more
-  await open(page, "desk");
-  await expect(page.locator("#view")).toContainText("حدّث الصفحة");
+  await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
+  await expect(page.locator("h1")).toBeVisible();
+  await expect(page.locator("#ui")).toHaveCount(0);
+  await expectSoundPage(page, "/admin/", "ar");
+  await page.locator("#pw").fill("wrong");
+  await page.locator("#lf [type=submit]").click();
+  await expect(page.locator("#lm")).toHaveText("كلمة المرور خطأ.");
+  await waitForBotCheck(page, "#lts");
+  await page.locator("#pw").fill(password ?? "");
+  await page.locator("#lf [type=submit]").click();
+  await expect(page.locator(".kpi").first()).toBeVisible();
+  await open(page, "account");
+  await page.locator("#lo").click();
+  await expect(page.locator("#lf")).toBeVisible();
+  // the wrong password was refused with 403
+  expect(errors.filter((error) => !error.includes("status of 403"))).toEqual([]);
+});
+
+test("admin area: a session that ends brings back the sign-in", async ({ page, context }) => {
+  await page.goto("/admin/");
+  await expect(page.locator(".kpi").first()).toBeVisible();
+  await context.clearCookies();
+  await open(page, "questions");
+  await expect(page.locator("#lf")).toBeVisible();
+});
+
+test("admin area: a view that cannot be loaded says so, and the others go on", async ({ page }) => {
+  await page.route("**/build/questions-*", (route) => route.abort());
+  await page.goto("/admin/");
+  await expect(page.locator(".kpi").first()).toBeVisible();
+  await open(page, "questions");
+  await expect(page.locator("#view")).toContainText("الصفحة دي محمّلتش");
+  await open(page, "slots");
+  await expect(page.locator("#times")).toBeVisible();
+});
+
+test("admin area: only the view asked for last is shown", async ({ page }) => {
+  await page.route("**/api/admin/questions", async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, 1500));
+    await route.continue();
+  });
+  await page.goto("/admin/");
+  await open(page, "questions");
+  const slow = page.waitForResponse("**/api/admin/questions");
+  await open(page, "slots");
+  await expect(page.locator("#times")).toBeVisible();
+  await slow;
+  await page.waitForTimeout(300);
+  await expect(page.locator("#times")).toBeVisible();
+});
+
+test("admin area: a question can be answered with the keyboard", async ({ page }) => {
+  await page.goto("/admin/");
+  await open(page, "account");
+  await open(page, "students");
+  const erase = page.locator("#stT [data-del]").first();
+  await erase.dispatchEvent("click");
+  await expect(page.locator("#dlgI")).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(page.locator("#dlg")).toHaveCount(0);
+  await expect(page.locator("#stT")).toBeVisible();
 });
 
 test("admin area: every tab of daily reading", async ({ page }) => {

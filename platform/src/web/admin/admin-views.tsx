@@ -27,11 +27,10 @@ import type { Slots } from "../features/admin/slots";
 import type { StudentList } from "../features/admin/students";
 import type { Member } from "../features/admin/team";
 import type { Times } from "../features/admin/times";
-import { addStyles, mount } from "../lib/mount";
-import css from "./admin.css?inline";
 import type { AdminHost } from "./host";
+import type { ViewName } from "./menu";
 
-/** Reads what the view shows first, so that the page never flashes empty. */
+/** Reads what the view shows first, so that the page never flashes empty. `place` is a part of the view, such as one student. */
 type Draw = (host: AdminHost, place: string[]) => Promise<ReactNode>;
 
 /** The server does not show it to this person, or it does not exist. */
@@ -42,8 +41,7 @@ async function loaded<T extends object>(answer: Promise<T>): Promise<T> {
   return data;
 }
 
-/** The views written anew, by the names of the admin page. The others are still its own (scripts/admin-hook.ts). */
-const VIEWS: Record<string, () => Promise<Draw>> = {
+const VIEWS: Record<ViewName, () => Promise<Draw>> = {
   overview: async () => {
     const { OverviewPage, showCounts } = await import("../features/admin/overview");
     return async (host) => {
@@ -209,15 +207,11 @@ const VIEWS: Record<string, () => Promise<Draw>> = {
   },
 };
 
-addStyles(css);
-
-/** The code of a view; it fails when that cannot be loaded, and the page then shows its own. */
-export const open = (name: string): Promise<Draw> => VIEWS[name]?.() ?? Promise.reject(new Error(`no view ${name}`));
-
-export async function show(draw: Draw, host: AdminHost, place: (string | number)[]) {
-  const page = await draw(host, place.filter((part) => part != null).map(String)).catch((error: unknown) => {
+/** The code of a view, then what it shows. */
+export async function draw(name: ViewName, host: AdminHost, place: string[]): Promise<ReactNode> {
+  const page = await VIEWS[name]();
+  return page(host, place).catch((error: unknown) => {
     if (error instanceof Refused) return <p className="msg err">✗ {error.message}</p>;
     throw error;
   });
-  mount(host.view, page);
 }

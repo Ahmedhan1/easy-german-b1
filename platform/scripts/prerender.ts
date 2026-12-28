@@ -10,7 +10,6 @@ import { createMemoryHistory, createRouter, RouterProvider } from "@tanstack/rea
 import { createElement } from "react";
 import { renderToString } from "react-dom/server";
 import { buildKey } from "../src/edge/build-files";
-import { setAdminViews } from "./admin-hook";
 import { setAppViews } from "./app-hook";
 import { PAGES } from "./pages";
 
@@ -18,6 +17,11 @@ const TARGET = join(import.meta.dir, "../dist");
 
 /** During a deployment a new file can be missing for a moment: ask again instead of leaving a page that does nothing. */
 const RETRY = `let n=9;try{n=+sessionStorage.dd_retry||0;sessionStorage.dd_retry=n+1}catch{}if(n<4)setTimeout(()=>location.reload(),1000*(n+1))`;
+function withRetry(html: string): string {
+  const result = html.replaceAll('<script type="module"', () => `<script type="module" onerror='${RETRY}'`);
+  if (result === html) throw new Error("a page has no script");
+  return result;
+}
 
 // what the pages read from the browser while they start
 const emptyStorage = { getItem: () => null, setItem: () => {}, removeItem: () => {} };
@@ -81,10 +85,9 @@ for (const page of PAGES) {
     .join("");
   const result = html
     .replace('<div id="root"></div>', () => `${before}<div id="root">${markup}</div>${behind}`)
-    .replace('<script type="module"', () => `${preloads}<script type="module"`)
-    .replaceAll('<script type="module"', () => `<script type="module" onerror='${RETRY}'`);
-  if (!result.includes(markup) || !result.includes("onerror=")) throw new Error(`${page}: unexpected HTML`);
-  writeFileSync(file, result);
+    .replace('<script type="module"', () => `${preloads}<script type="module"`);
+  if (!result.includes(markup)) throw new Error(`${page}: unexpected HTML`);
+  writeFileSync(file, withRetry(result));
   console.log(`${page} ${(html.length / 1024).toFixed(1)} -> ${(result.length / 1024).toFixed(1)} KiB`);
 }
 
@@ -135,18 +138,10 @@ const complete = appPage.replace("<script", () => `${preloads}<script`);
 if (!complete.includes(preloads)) throw new Error("app/index.html: unexpected HTML");
 writeFileSync(join(TARGET, "app/index.html"), complete);
 
-const adminViews = manifest["admin/admin-views.tsx"]?.file;
-if (!adminViews) throw new Error("the new views of the admin page are missing in the build");
-const adminScript = join(TARGET, "admin/main.js");
-const adminCode = setAdminViews(readFileSync(adminScript, "utf8"), adminViews);
-// everything under /admin/ is asked for each time; a name with a hash can be kept
-const adminFile = `build/admin-${createHash("sha256").update(adminCode).digest("hex").slice(0, 8)}.js`;
-writeFileSync(join(TARGET, adminFile), adminCode);
-rmSync(adminScript);
+// nothing of the admin area can be shown before somebody has signed in
 const adminPage = join(TARGET, "admin/index.html");
-const adminHtml = readFileSync(adminPage, "utf8");
-if (!adminHtml.includes('src="main.js"')) throw new Error("admin/index.html: its script was not found");
-writeFileSync(adminPage, adminHtml.replace('src="main.js"', `src="/${adminFile}"`));
+const adminHtml = readFileSync(adminPage, "utf8").replace('<div id="root"></div>', (root) => before + root);
+writeFileSync(adminPage, withRetry(adminHtml));
 
 // after a deployment the Worker still serves these from the bucket, for pages that are open; it knows them by their names
 for (const name of readdirSync(join(TARGET, "build")))

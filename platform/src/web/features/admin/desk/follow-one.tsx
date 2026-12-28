@@ -5,7 +5,6 @@ import { whatsappLink } from "../../../lib/whatsapp";
 import { dayName, hourOf } from "../cairo";
 import { Cell, SMALL, Summary, Table, TableRow } from "../kit";
 import { Loaded } from "../loaded";
-import { usePrintable } from "../print";
 import { ago, counted } from "./count";
 import {
   eventName,
@@ -187,7 +186,6 @@ function Report({
   onDays: (days: number) => void;
   onFile: () => void;
 }) {
-  usePrintable();
   const [isPrinting, setPrinting] = useState(false);
   const { user, pkg, level, end, course } = followed;
   const figures = followUp(followed, days);

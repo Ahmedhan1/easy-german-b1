@@ -15,11 +15,10 @@ Going live and going back: [ROLLOUT.md](ROLLOUT.md).
 | Student app: day, overview, daily plan, my books, homework, level exam, live lessons, messages, notices and corrections, files, certificates, ranking, videos, Germany guide, placement result, account, profile, subscribing, locked sections; the learning path with the course week by week; lessons: grammar, reading, listening, dictation, speaking, writing, with their videos, exercises and the hand-in of the homework; vocabulary trainer; daily reading with the saved words; the welcome of a new account and the tour of the menu; exam training with the periodic tests and the four mock exams per level; job German; series; the interactive C1 book; the kids' course; Train to Hire; the interview simulator | pages done, their API is the existing one |
 | Voices and large PDFs in R2, outside Git deployments                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            | done                                      |
 | Bun, Vite, Biome, Knip, Vitest, Playwright, incremental CI                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | done for `platform/`                      |
-| Admin area, all 29 views: live lessons with their recording, daily reading, the trainer's desk, the page of a student with its seven tabs, follow-up, the student's file, books, trainer's book, overview, calendar, shop, correction queue, students, questions, times for calls, packages, plan builder, settings, placement tests, AI, videos, signature, inbox, homework, files, keys, trainers, own account                                                                                                                                                                                                                                                                                                                | React, behind the old menu                |
-| Admin area: the frame around the views (sign-in, menu, dialogs)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 | **not migrated**                          |
+| Admin area with its frame (sign-in, menu, dialogs) and all 29 views: live lessons with their recording, daily reading, the trainer's desk, the page of a student with its seven tabs, follow-up, the student's file, books, trainer's book, overview, calendar, shop, correction queue, students, questions, times for calls, packages, plan builder, settings, placement tests, AI, videos, signature, inbox, homework, files, keys, trainers, own account                                                                                                                                                                                                                                                                     | React, behind the old menu                |
 | Arcade, public pages, rest of the API                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           | **not migrated**                          |
 
-What is not migrated is the existing JavaScript. It runs unchanged behind the new Worker; roughly 1.3 MB of source in the browser and 0.9 MB
+What is not migrated is the existing JavaScript. It runs unchanged behind the new Worker; roughly 1.5 MB of source in the browser (1.0 MB of it the student app, whose views have been replaced and stay as a fallback) and 0.9 MB
 on the server. Each part can be moved and undone on its own.
 
 ## How a part moves
@@ -105,7 +104,7 @@ Costs: R2 holds about 0.33 GB more, inside the free 10 GB. The database gets fou
 
 - Media library complete: 17,423 files compared by MD5 with the originals, 17,415 recordings decoded, 400 samples fetched over HTTP. The PDFs open on staging.
 - Backup: the daily restore into the standby account was checked, and Time Travel is available.
-- `bun run check`: types, Biome, Knip, 285 unit tests.
+- `bun run check`: types, Biome, Knip, 295 unit tests.
 - The existing suites run against the new site in `Platform regression`. Commit `9a13825ae`: all 147 suites passed (run 52205492087).
 - A suite can pass while it checks less, because it no longer finds what it looks for. The number of checks of every suite was compared
   between the runs; `levellocks` had lost three and has them again.
@@ -159,11 +158,15 @@ store in the local cache.
 
 ## Decisions on the way
 
-- The admin page carried its whole script inside (170 KB, loaded again at every visit). The script is a file with a hash now and stays in the
-  browser's cache; the page itself is 11 KB (4 instead of 59 KB on the wire).
+- The admin area is a page of its own now and loads nothing of the old scripts: 293 instead of 485 KB of JavaScript for the first view, each
+  further view when it is opened. A view that breaks or cannot be loaded says so and leaves the menu working. It shares the style sheets of
+  the student app (cards, icon font), so both keep one look.
+- The admin area is written in Arabic. A trainer who had chosen English for the site got it from left to right; that is fixed.
+- `uifixes` checked that the old page names fields that somebody puts into it. It checks the real list of students now, and found 187 fields
+  without a name in the old page (not in the new one).
 - The trial page `/trial/` is generated from the reader of the books site (`10_platform/tools/build_trial.py`). It stays with the books site and
   is not migrated here.
 
 ## Next parts
 
-The remaining views of the admin and trainer area, the arcade, the public pages, and last the remaining API, each compared old against new.
+The arcade, the public pages, and last the remaining API, each compared old against new.

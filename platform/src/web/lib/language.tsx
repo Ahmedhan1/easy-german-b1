@@ -27,8 +27,10 @@ interface LanguageValue {
 
 const LanguageContext = createContext<LanguageValue | null>(null);
 
-export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [language, select] = useState(initialLanguage);
+/** `only` is for pages written in one language, whatever the visitor chose for the others. */
+export function LanguageProvider({ only, children }: { only?: Language; children: ReactNode }) {
+  const [chosen, select] = useState(initialLanguage);
+  const language = only ?? chosen;
   useLayoutEffect(() => {
     document.documentElement.lang = language;
     document.documentElement.dir = language === "ar" ? "rtl" : "ltr";

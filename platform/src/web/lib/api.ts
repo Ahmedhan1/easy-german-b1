@@ -1,11 +1,7 @@
+import type { ApiResult } from "./api-result";
 import type { Language } from "./language";
 
-export interface ApiResult {
-  ok: boolean;
-  error?: string;
-  code?: string;
-  family?: string;
-}
+export type { ApiResult };
 
 const NETWORK_ERROR: Record<Language, string> = {
   ar: "حصل خطأ، جرّب مرة أخرى.",

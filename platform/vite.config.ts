@@ -14,14 +14,16 @@ const REACT = /node_modules\/(?:react|react-dom|scheduler)\//;
 const BASE =
   /src\/shared|web\/lib\/(?:language|first-language|mount|phone|plural|whatsapp|api)\.|shop\/(?:cart|shop-api)\./;
 
-/** The new pages use the font files of the existing site under the same address, so a visitor loads them once. */
-const sharedFonts = (): Plugin => ({
-  name: "shared-fonts",
+/** `%STYLESHEET:name%` in a page: a style sheet of the existing site under the same address, so a visitor loads it once. */
+const sharedStyles = (): Plugin => ({
+  name: "shared-styles",
   transformIndexHtml(html) {
-    const page = readFileSync(resolve(existingSite, "index.html"), "utf8");
-    const stylesheet = /\/assets\/fonts\/main\.css\?v=\w+/.exec(page)?.[0];
-    if (!stylesheet) throw new Error("the font stylesheet of the existing site was not found");
-    return html.replace("%FONT_STYLESHEET%", stylesheet);
+    const app = readFileSync(resolve(existingSite, "app/index.html"), "utf8");
+    return html.replace(/%STYLESHEET:([\w/]+)%/g, (_, name: string) => {
+      const [address] = new RegExp(`/assets/${name}\\.css\\?v=\\w+`).exec(app) ?? [];
+      if (!address) throw new Error(`the style sheet ${name} of the existing site was not found`);
+      return address;
+    });
   },
 });
 
@@ -30,7 +32,7 @@ export default defineConfig({
   publicDir: false,
   appType: "mpa",
   plugins: [
-    sharedFonts(),
+    sharedStyles(),
     tanstackRouter({
       target: "react",
       autoCodeSplitting: true,
@@ -46,7 +48,7 @@ export default defineConfig({
     assetsDir: "build",
     manifest: true,
     rollupOptions: {
-      preserveEntrySignatures: "exports-only", // app.js and the admin page call show() of the new views
+      preserveEntrySignatures: "exports-only", // app.js calls show() of the new views
       // what several pages need is loaded once; what only one page or one view of the student app needs stays with it
       output: {
         codeSplitting: {
@@ -62,7 +64,7 @@ export default defineConfig({
       input: [
         ...PAGES.map((page) => resolve(root, `.${page}index.html`)),
         resolve(root, "app/app-views.tsx"),
-        resolve(root, "admin/admin-views.tsx"),
+        resolve(root, "admin/index.html"),
       ],
     },
   },

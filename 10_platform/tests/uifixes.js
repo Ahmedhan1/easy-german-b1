@@ -1,7 +1,7 @@
 // Run from 10_platform: BASE=http://127.0.0.1:8788 node tests/uifixes.js  (see tests/README.md)
 // Regression tests for defects found by the end-to-end audit:
 //   UI-15   «Add words» buttons: only for levels the student can load, and every click says what happened
-//   PERF-04 admin: naming the fields of a long list must not freeze the page (it scanned the whole page per field)
+//   PERF-04 admin: the list of students, whose fields all have names, must not freeze the page
 const { chromium } = require('playwright');
 const L = process.env.BASE || 'http://127.0.0.1:8788', PW = 'local-test-pass-123';
 let pass = 0, fail = 0; const ok = (name, cond, extra = '') => { cond ? pass++ : fail++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (extra ? ' — ' + extra : '')); };
@@ -43,15 +43,13 @@ let pass = 0, fail = 0; const ok = (name, cond, extra = '') => { cond ? pass++ :
     await sp.unroute('**/api/me/verify-email');
     // ---- PERF-04 ----
     await a.click('.side button[data-v="students"]'); await a.waitForSelector('#stT');
-    const ms = await a.evaluate(async () => {
-      const box = document.createElement('div'); let h = '';
-      for (let i = 0; i < 1500; i++) h += `<label class="f">Feld ${i}</label><input class="f"><label class="small"><input type="checkbox"> x</label><select class="f"><option>1</option></select>`;
-      const t = performance.now(); box.innerHTML = h; document.querySelector('#view').appendChild(box);
-      await new Promise((r) => setTimeout(r, 0)); await new Promise((r) => requestAnimationFrame(() => setTimeout(r, 0)));
-      const dt = performance.now() - t, named = [...box.querySelectorAll('input.f')].filter((f) => f.getAttribute('aria-label') === f.previousElementSibling.textContent).length; box.remove(); return [Math.round(dt), named];
-    });
-    ok('admin: 4,500 new fields are named in under 1.5 s (no freeze)', ms[0] < 1500, `${ms[0]} ms`);
-    ok('admin: every new field gets the name of its label', ms[1] === 1500, `${ms[1]} of 1500`);
+    // the whole list, opened again: drawn without a freeze, and a screen reader knows every field of it
+    await a.click('.side button[data-v="account"]'); await a.waitForSelector('#np');
+    const longest = await a.evaluate(async () => { let max = 0; const o = new PerformanceObserver((l) => { for (const e of l.getEntries()) max = Math.max(max, e.duration); }); o.observe({ type: 'longtask' });
+      document.querySelector('.side button[data-v="students"]').click(); while (!document.querySelector('#stT')) await new Promise((r) => setTimeout(r, 50)); await new Promise((r) => setTimeout(r, 800)); o.disconnect(); return Math.round(max); });
+    ok('admin: the list of students is drawn without a freeze (no task over 1.5 s)', longest < 1500, `${longest} ms`);
+    const un = await a.evaluate(() => [...document.querySelectorAll('#view input:not([type=hidden]), #view select, #view textarea')].filter((f) => !(f.labels && f.labels.length) && !f.getAttribute('aria-label') && !f.getAttribute('aria-labelledby') && !f.placeholder && !f.title).map((f) => f.outerHTML.slice(0, 90)));
+    ok('admin: every field of the list has a name', !un.length, `${un.length}: ${un.slice(0, 3).join(' ')}`);
   } catch (e) { ok('test ran to the end', false, String(e.message).slice(0, 200)); }
   await b.close(); console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);
 })();

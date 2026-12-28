@@ -1,5 +1,6 @@
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import type { AdminHost } from "../../../admin/host";
+import type { ViewName } from "../../../admin/menu";
 import { AppButton, type AppButtonVariant } from "../../../app/ui";
 import { SpeakingFeedback, WritingFeedback } from "../../student/feedback";
 import { German, Pill } from "../../student/parts";
@@ -477,7 +478,7 @@ export function StudentFilePage({ host, file }: FileProps) {
     ["read", reading.length, "📰 مقالات"],
     ["words", allWords, "🔤 كلمات محفوظة"],
   ];
-  const ways: [id: string, view: string, variant: AppButtonVariant, name: string][] = [
+  const ways: [id: string, view: ViewName, variant: AppButtonVariant, name: string][] = [
     ["fwB", "follow", "soft", "→ كل الطلاب"],
     ["fwO", "followOne", "navy", "📈 المتابعة والتقرير"],
   ];

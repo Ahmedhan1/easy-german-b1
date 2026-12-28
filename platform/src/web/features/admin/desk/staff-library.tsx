@@ -3,6 +3,7 @@ import { AppButton, appButton } from "../../../app/ui";
 import type { Library } from "../../books/books";
 import { AllBooks, type ShelfLinks } from "../../books/shelf";
 import { SMALL, Summary } from "../kit";
+import { openPreview } from "../open-as-student";
 import { CARD } from "./follow-one";
 
 export interface StaffLibrary extends Library {
@@ -44,17 +45,6 @@ function Files({ files }: { files: StaffLibrary["files"] }) {
       ))}
     </div>
   );
-}
-
-/** Opens a page with the preview account of the team. The window has to open at once, before the answer. */
-async function openPreview(host: AdminHost, address: string) {
-  const opened = window.open("about:blank", "_blank");
-  const { ok, error } = await host.send("preview");
-  if (!ok) {
-    opened?.close();
-    host.notify(`✗ ${error ?? "الصفحة مفتحتش. جرّب تاني."}`, false);
-  } else if (opened) opened.location = address;
-  else location.href = address;
 }
 
 /** Every book of every level, and the team's own files. */

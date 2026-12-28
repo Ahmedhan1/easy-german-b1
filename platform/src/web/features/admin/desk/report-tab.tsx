@@ -5,7 +5,6 @@ import { German } from "../../student/parts";
 import { dayAndMonth, shortMoment } from "../cairo";
 import { SMALL } from "../kit";
 import { Loaded } from "../loaded";
-import { usePrintable } from "../print";
 import { counted } from "./count";
 import { Block, Line, Mixed, Muted, Nothing, NumberTile, NumberTiles, Tag, toneOfScore, WrongRight } from "./parts";
 import type { Tab } from "./student";
@@ -47,7 +46,6 @@ const Entry = ({ children }: { children: ReactNode }) => (
 );
 
 function WeekReport({ week, page }: { week: Week; page: TabProps }) {
-  usePrintable();
   const { day, done, session } = week;
   const tiles: [tab: Tab, name: string, value: string | number][] = [
     ["day", "أيام ذاكرها", `${week.days} من 7`],
