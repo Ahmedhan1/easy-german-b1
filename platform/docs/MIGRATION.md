@@ -46,14 +46,18 @@ not part of it on GitHub (their data is not in the repository); they were run lo
 
 Slow phone (4× slower processor, 1.6 Mbit/s, 150 ms, empty cache, median of 5; both sites behind the same HTTP/2 proxy with the same compression):
 
-| Student app            | Old    | New    |
-| ---------------------- | ------ | ------ |
-| Day is there           | 3.07 s | 3.08 s |
-| Largest content        | 3.74 s | 3.76 s |
-| Transferred            | 879 KB | 877 KB |
-| Day again, from cache  | 0.57 s | 0.62 s |
-| Plan, opened directly  | 4.19 s | 4.61 s |
-| Books, opened directly | 4.21 s | 4.61 s |
+| Student app                       | Old    | New    |
+| --------------------------------- | ------ | ------ |
+| Day is there                      | 3.07 s | 3.12 s |
+| Day again, from cache             | 0.53 s | 0.62 s |
+| Plan, opened directly             | 4.15 s | 4.24 s |
+| Books, opened directly            | 4.16 s | 4.29 s |
+| Reading text, opened directly     | 5.59 s | 5.60 s |
+| Grammar list, opened directly     | 6.59 s | 6.60 s |
+| Listening lesson, opened directly | 4.26 s | 4.66 s |
+
+The new views are not faster to open than the old ones; they are level or slightly behind, the listening lesson by 0.4 s. A page asks for
+its script and its contents at the same moment, and the scripts of the page that is opened are preloaded.
 
 The first version of the new views needed 7.1 s here. Now every view is a file of its own, the day is asked for early, and the interview
 simulator, Train to Hire, the kids' course and the C1 book are loaded when they are opened. That pays for React.
@@ -87,7 +91,7 @@ Costs: R2 holds about 0.33 GB more, inside the free 10 GB. The database gets fou
 
 - Media library complete: 17,423 files compared by MD5 with the originals, 17,415 recordings decoded, 400 samples fetched over HTTP. The PDFs open on staging.
 - Backup: the daily restore into the standby account was checked, and Time Travel is available.
-- `bun run check`: types, Biome, Knip, unit tests. Browser tests: 84.
+- `bun run check`: types, Biome, Knip, unit tests. Browser tests: 86.
 - The existing suites run against the new site in `Platform regression`. Their results are in its runs on GitHub.
 - The 14 book suites pass locally against the new site.
 - Further suites outside the standard check were run against the old and the new site with the same data and gave the same results. Those that

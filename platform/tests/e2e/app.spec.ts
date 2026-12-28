@@ -228,7 +228,10 @@ test("student app: account settings, a new password and the profile", async ({ p
   await expect(page.locator("#cpLat")).toContainText("Arabic script");
   await page.locator("#cpFirst").fill("Mona");
   await page.locator("#cpCity").fill("Cairo");
+  // the app changes its address and starts again: going on before it has would collide with that
+  const restarted = page.waitForEvent("load");
   await page.locator("#cpf button[type=submit]").click();
+  await restarted;
   await page.waitForURL(/#home/);
   await page.goto("/app/?lang=en&n=2#acct");
   await expect(page.locator("#view")).toContainText("Mona Test");

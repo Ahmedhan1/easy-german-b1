@@ -125,10 +125,12 @@ const LESSONS_HOOK = `  const keeper = {
     videoBox: (x, words) => lvid(x, words), isSaved: (w) => !!(P.words || {})[w], saveWords: saveAll, savedWords: myWords, openWord: sheet,
     explainLock: (lv, id) => { const x = cLock(["read", lv, id]); if (x) cAsk(x); }, nextStep: (p) => (window.DDNext ? DDNext(p.k, p.lv, p.id) : ""),
   };
-  for (const k of ["gram", "read", "hear", "dict"]) {
+  // the contents are asked for together with the script of the page, not after it
+  for (const [k, ...files] of [["gram", "grammar", "reading"], ["read", "reading"], ["hear", "listening"], ["dict", "reading"]]) {
     const old = views[k];
     let app, draw;
     views[k] = async (...a) => {
+      ask(...files);
       if (!draw) draw = await DD.on(import("__APP_VIEWS__").then((m) => (app = m).openLesson(k)).catch(() => null));
       if (!draw) return old.apply(views, a);
       css(); V.onclick = null; return app.showLesson((...x) => DD.on(draw(...x)), V, keeper, a);

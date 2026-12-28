@@ -99,9 +99,30 @@ for (const name of ["app.js", "learn.js"]) {
   if (!stamped.includes(version)) throw new Error(`app/index.html: ${name} was not found`);
   appPage = stamped;
 }
-const early = [...filesOf("app/app-views.tsx"), ...filesOf("features/day/day-page.tsx")];
-// the plan of the day is what most students see first: its files are asked for while the app itself is still loading
-const preloads = [...new Set(early)].map((name) => `<link rel="modulepreload" crossorigin href="/${name}">`).join("");
-const complete = appPage.replace("</head>", () => `${preloads}</head>`);
+// the files of the first page are asked for while the app itself is still loading; most students start with their day
+const FIRST_PAGES: Record<string, string[]> = {
+  home: ["features/day/day-page.tsx"],
+  plan: ["features/plan/plan-page.tsx"],
+  mybooks: ["features/books/books-page.tsx", "features/books/load-books.ts"],
+  hw: ["features/homework/homework-page.tsx"],
+  msgs: ["features/student/messages.tsx"],
+  sess: ["features/live/live-page.tsx"],
+  gram: ["features/lessons/grammar.tsx"],
+  read: ["features/lessons/reading.tsx"],
+  hear: ["features/lessons/listening.tsx"],
+  dict: ["features/lessons/dictation.tsx"],
+};
+const common = filesOf("app/app-views.tsx");
+const firstFiles = Object.fromEntries(
+  Object.entries(FIRST_PAGES).map(([view, names]) => {
+    const files = new Set(names.flatMap((name) => [...filesOf(name)]));
+    return [view, [...files].filter((file) => !common.has(file)).map((file) => file.replace("build/", ""))];
+  }),
+);
+const preloads =
+  [...common].map((name) => `<link rel="modulepreload" crossorigin href="/${name}">`).join("") +
+  `<script>(f=>{for(const n of f[location.hash.slice(1).split("/")[0]||"home"]||[])document.head.append(Object.assign(document.createElement("link"),{rel:"modulepreload",crossOrigin:"",href:"/build/"+n}))})(${JSON.stringify(firstFiles)})</script>`;
+// before the first script of the page, which would hold it up
+const complete = appPage.replace("<script", () => `${preloads}<script`);
 if (!complete.includes(preloads)) throw new Error("app/index.html: unexpected HTML");
 writeFileSync(join(TARGET, "app/index.html"), complete);
