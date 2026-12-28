@@ -20,6 +20,7 @@ const VIEWS = {
   trainers: "#tadd",
   account: "#cp",
   students: "#stT",
+  queue: ".pkE, #view p",
 };
 
 const password = process.env.E2E_ADMIN_PASSWORD;

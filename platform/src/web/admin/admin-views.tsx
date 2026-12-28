@@ -10,6 +10,7 @@ import type { Overview } from "../features/admin/overview";
 import { type Placement, reviewOf } from "../features/admin/placement";
 import type { Package } from "../features/admin/plan-text";
 import type { Question } from "../features/admin/questions";
+import type { Queue } from "../features/admin/queue";
 import type { Settings } from "../features/admin/settings";
 import type { Signature } from "../features/admin/signature";
 import type { Slots } from "../features/admin/slots";
@@ -117,6 +118,10 @@ const VIEWS: Record<string, () => Promise<Draw>> = {
   students: async () => {
     const { NEWEST, StudentsPage, studentsPath } = await import("../features/admin/students-page");
     return async (host) => <StudentsPage host={host} start={await host.load<StudentList>(studentsPath(NEWEST))} />;
+  },
+  queue: async () => {
+    const { QueuePage } = await import("../features/admin/queue-page");
+    return async (host) => <QueuePage host={host} start={await host.load<Queue>("queue")} />;
   },
   account: async () => {
     const { AccountPage } = await import("../features/admin/account");
