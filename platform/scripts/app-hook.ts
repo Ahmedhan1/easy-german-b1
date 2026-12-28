@@ -1,7 +1,7 @@
 /**
  * Lets new React views take the place of views of the existing student app (10_platform/public/app/app.js), one at a time.
  * The code below is put into the built copy of app.js, right before the app wraps its views, so it can use the names of
- * that scope. When the new script cannot be loaded, the old view is shown. Accounts of children keep the old views.
+ * that scope. When the new script cannot be loaded, the old view is shown. Accounts of children keep the old views, except the kids' course.
  */
 const ANCHOR = "  // one page at a time: views load in order and only the last one asked for is shown";
 const HOOK = `
@@ -25,7 +25,7 @@ const HOOK = `
       get examHomework() { return { open: +(ME.exam || {}).open || 0, total: +(ME.exam || {}).total || 0 }; },
       hasBooks: !!ME.user.lic_key, hasMagazine: !!DR, sendsMail: !!C.mail, opens: (k) => !secOff(k), sectionName: (k) => String(lab(k) || k).replace(/<[^>]*>/g, ""),
       drawToday: async (place) => { const card = await DL.todayCard().catch(() => ""); if (place.isConnected) place.innerHTML = card || \`<button type="button" class="btn navy" data-go="learn">\${DL.labels.learn}</button>\`; },
-      notices: NFX, plan: DP.keeper, bookInApp: async () => { await DL.kit.ready; return DDMyBooks.extra(); }, say: (german) => DL.kit.speak(german, 0.9),
+      notices: NFX, plan: DP.keeper, lessons: DL.kit.keeper, bookInApp: async () => { await DL.kit.ready; return DDMyBooks.extra(); }, say: (german) => DL.kit.speak(german, 0.9),
       hasSection: (k) => k === "plan" ? DP.on : tabs.some((t) => t[0] === k && !t[2]) || (k === "book" && canLearn && !KID),
       messagesSeen: () => { NFX.msgsSeen(); ME.unread = 0; for (const id of ["#unread", "#unreadB"]) if ($(id)) $(id).textContent = ""; },
       refresh: async () => { ME = await api("/api/me"); }, speak: (lines, rate, onEnd) => DSpeak.speak(lines, rate, { onEnd }),
@@ -51,8 +51,9 @@ const HOOK = `
         return draw ? app.show((...x) => DD.on(draw(...x)), host, a) : old.apply(views, a);
       };
     };
+    childHome = views.kids = moved("kids", views.kids);
     if (!CHILD) {
-      for (const k of ["shop", "stats", "plan", "mybooks", "placement", "msgs", "files", "certs", "rank", "alerts", "fix", "hw", "exam", "sess", "germany", "watch", "acct", "mag", "maga", "vocab"]) if (views[k]) views[k] = moved(k, views[k]);
+      for (const k of ["shop", "stats", "plan", "mybooks", "placement", "msgs", "files", "certs", "rank", "alerts", "fix", "hw", "exam", "sess", "germany", "watch", "acct", "mag", "maga", "vocab", "book"]) if (views[k]) views[k] = moved(k, views[k]);
       overview = views.stats;
       for (const k of locked) views[k] = moved(k, views[k], true);
     }
@@ -148,6 +149,10 @@ const LESSONS_HOOK = `  const keeper = {
       tick(); save(); flush(); if (real) dispatchEvent(new CustomEvent("dd:done", { detail: { k: "mock", id: lv, v: 1 } })); work("mock", lv, lv + "#" + no, score, answers);
     },
     corrects: !!C.ai, draftKey: dkey,
+    bookProgress: () => ({ ...(P.book && typeof P.book === "object" ? P.book : {}) }),
+    keepChapter: (n, chapter) => { P.book = keeper.bookProgress(); P.book[n] = chapter; tick(); save(); dispatchEvent(new CustomEvent("dd:done", { detail: { k: "book", id: n } })); },
+    kidsProgress: () => ({ ...(P.kids && typeof P.kids === "object" ? P.kids : {}) }), dayStreak: () => streak(),
+    keepUnit: (id, unit) => { P.kids = keeper.kidsProgress(); P.kids[id] = unit; tick(); save(); },
     handIn: (p, homework, answer, box, onEnd) => void handIn(p.lv, p.k, homework, answer, box, onEnd), ready: () => DD.on(ready), sayParts: (parts, rate, on) => speak(parts, rate, on), stopSpeaking: hush, sentencesOf: split, practiceSentences: sents, voicesOf: cast,
     canSay: (s) => !!(window.DSpeak && DSpeak.has(s)) || (window.speechSynthesis ? speechSynthesis.getVoices() : []).some((v) => /^de/i.test(v.lang)),
     addWords: (words) => { P.words = P.words || {}; let n = 0; for (const [de, ...entry] of words) if (!P.words[de]) { P.words[de] = entry; n++; } if (n) save(); return n; },
@@ -175,6 +180,10 @@ const LESSONS_HOOK = `  const keeper = {
   }
 `;
 
+/** The views outside learn.js that work with lessons get the same keeper. */
+const KIT = "guide, kit: { dkey,";
+const KIT_HOOK = "guide, kit: { keeper, dkey,";
+
 function replaceOnce(code: string, place: string, by: string): string {
   const parts = code.split(place);
   if (parts.length !== 2) throw new Error(`This place for the new views was not found: ${place}`);
@@ -194,7 +203,8 @@ export const withBellHook = (code: string): string => replaceOnce(code, BELL, BE
 
 export const withPlanHook = (code: string): string => replaceOnce(code, PLAN, PLAN_HOOK);
 
-export const withLessonsHook = (code: string): string => replaceOnce(code, LESSONS, LESSONS_HOOK + LESSONS);
+export const withLessonsHook = (code: string): string =>
+  replaceOnce(replaceOnce(code, LESSONS, LESSONS_HOOK + LESSONS), KIT, KIT_HOOK);
 
 export const withDayHook = (code: string): string => replaceOnce(code, DAY, DAY_HOOK);
 

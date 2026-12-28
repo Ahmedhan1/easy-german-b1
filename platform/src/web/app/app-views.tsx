@@ -157,6 +157,14 @@ const VIEWS: Record<string, () => Promise<Draw>> = {
     ]);
     return async (host) => <SavedWordsPage host={host} loaded={await loadSavedWords(host)} />;
   },
+  book: async () => {
+    const { BookPage, loadBook } = await import("../features/c1-book/book-page");
+    return async (host, place) => <BookPage host={host} loaded={await loadBook(host)} place={place} />;
+  },
+  kids: async () => {
+    const { KidsPage, loadKids } = await import("../features/kids/kids-page");
+    return async (host, place) => <KidsPage host={host} loaded={await loadKids(host)} place={place} />;
+  },
   rank: async () => {
     const { loadRanking, RankingPage } = await import("../features/student/ranking");
     return async (host) => <RankingPage ranking={await loadRanking(host)} />;

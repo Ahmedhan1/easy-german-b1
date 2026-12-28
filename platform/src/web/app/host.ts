@@ -2,6 +2,7 @@ import type { Language, Localized } from "../../shared/languages";
 import type { Catalog } from "../../shop/types";
 import type { BookState } from "../features/books/books";
 import type { DayKeeper } from "../features/day/day";
+import type { LessonKeeper } from "../features/lessons/lessons";
 import type { NextBooking } from "../features/live/lessons";
 import type { Notice } from "../features/notes/notes";
 import type { Access, Enrollment } from "../features/overview/overview";
@@ -118,6 +119,8 @@ export interface AppHost {
   /** Opens the messages with a question about one place. */
   ask: (question: PlaceQuestion) => void;
   plan: PlanKeeper;
+  /** The contents and the progress of the lessons. */
+  lessons: LessonKeeper;
   /** The progress in the C1 book, which is part of the app; empty before it is begun. */
   bookInApp: () => Promise<BookState[]>;
   /** Says a German word or sentence. */

@@ -409,7 +409,7 @@ function DayHead({ plan, name }: { plan: DayPlan; name: string }) {
           {texts.day(n, N)}: <bdi>{day.title}</bdi>
         </h2>
         <span
-          className={`st inline-flex items-center gap-1 text-[14px] font-medium ${behind > 0 ? "late text-[#ffd67a]" : "text-[#dce3f5]"}`}
+          className={`st inline-flex items-center gap-1 text-[14px] font-medium ${behind > 0 ? "late bg-transparent text-[#ffd67a]" : "text-[#dce3f5]"}`}
         >
           {behind > 0 ? texts.late(behind) : behind < 0 ? texts.ahead(-behind) : texts.onTime}
           {behind <= 0 && <Check aria-hidden className="size-4" />}

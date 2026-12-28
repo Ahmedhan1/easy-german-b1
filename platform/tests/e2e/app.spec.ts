@@ -127,6 +127,24 @@ const LESSONS = {
   "prep/A1/a1-t1": ".qz",
 };
 
+/** The interactive C1 book, and the kids' course, of which everyone may try the first unit. */
+const BOOK_AND_KIDS = {
+  book: ".cb-l [data-lgo]",
+  "book/1/text": "[data-cbp=text][aria-current]",
+  "book/1/words": "[data-cbp=words][aria-current]",
+  "book/1/gram": "[data-cbp=gram][aria-current]",
+  "book/1/ex": "[data-cbp=ex][aria-current]",
+  "book/1/speak": "#cbM",
+  kids: ".kd-hero",
+  "kids/k1-familie": ".kq-top",
+  "kids/k1-hallo/words": "[data-kst=listen]",
+  "kids/k1-hallo/story": "[data-kst=read] .qz",
+  "kids/k1-hallo/play": "[data-kst=riddle]",
+  "kids/k1-hallo/write": "#kdI",
+  "kids/k1-hallo/talk": "#kdOk",
+  "kids/k1-hallo/video": "[data-vn]",
+};
+
 /** German for work, which opens with A2. */
 const WORK = {
   beruf: ".pc",
@@ -262,7 +280,8 @@ for (const language of LANGUAGES) {
     await view.locator("#mgSave").click();
     await expect(view.locator("#mgSave")).toBeDisabled();
     await view.locator(`[data-go="mag"], [data-lgo='["mag"]']`).first().click();
-    await expect(view.locator("#rdList")).toBeVisible();
+    // the list of older articles stays away on the first day of a new database
+    await expect(view.locator("#mgHero")).toBeVisible();
     await page.goto(`/app/?lang=${language}&n=2#vocab`);
     await expect(view.locator("#vcList [data-vid]").first()).toBeVisible();
     await expectSoundView(page);
@@ -276,6 +295,17 @@ for (const language of LANGUAGES) {
     await enrol(page, browser, baseURL, String(password));
     const errors = collectErrors(page);
     await expectViews(page, language, LESSONS);
+    expect(errors).toEqual([]);
+  });
+
+  test(`student app in ${language}: the C1 book and the kids' course`, async ({ page, browser, baseURL }) => {
+    const password = process.env.E2E_ADMIN_PASSWORD;
+    test.skip(!password, "only an administrator can enrol a student: set E2E_ADMIN_PASSWORD");
+    test.slow();
+    await fakePlayer(page);
+    await enrol(page, browser, baseURL, String(password), "C1");
+    const errors = collectErrors(page);
+    await expectViews(page, language, BOOK_AND_KIDS);
     expect(errors).toEqual([]);
   });
 }

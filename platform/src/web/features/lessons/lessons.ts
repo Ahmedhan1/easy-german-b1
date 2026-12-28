@@ -1,4 +1,6 @@
 import type { Language } from "../../../shared/languages";
+import type { BookProgress, ChapterProgress } from "../c1-book/book";
+import type { KidsProgress, UnitProgress } from "../kids/kids";
 import type { LearningPath } from "../path/path";
 import type { MockAnswers } from "./mock-exam";
 import type { DeckWord, NewWord } from "./vocabulary";
@@ -168,7 +170,8 @@ export interface Dialogue extends Lesson, WithVideos {
   q: [question: string, options: string[], right?: number, why?: Explained][];
 }
 
-export type LessonKind = "gram" | "read" | "hear" | "dict" | "speak" | "write" | "voc" | "test" | "fun" | "beruf";
+export type LessonKind =
+  "gram" | "read" | "hear" | "dict" | "speak" | "write" | "voc" | "test" | "fun" | "beruf" | "book" | "kids";
 
 /** Which lesson a quiz belongs to. */
 export interface LessonPlace {
@@ -220,7 +223,7 @@ export interface LessonKeeper {
   sayParts: (
     parts: [speaker: string, text: string][],
     rate: number,
-    on: { onPart: (sentence: number) => void; onEnd: () => void },
+    on?: { onPart: (sentence: number) => void; onEnd: () => void },
   ) => void;
   stopSpeaking: () => void;
   /** There is a recording or a German voice for this sentence. */
@@ -287,6 +290,14 @@ export interface LessonKeeper {
   bestMock: (level: string, number: number) => { v: number; old?: 1 } | null;
   /** Keeps the result of a mock exam; one that was worked on is a done step of the plan. */
   mockDone: (level: string, number: number, score: number, workedOn: boolean, answers: MockAnswers) => void;
+  /** The progress in the C1 book, and a chapter of it with a new result, which also counts for the day. */
+  bookProgress: () => BookProgress;
+  keepChapter: (chapter: number, progress: ChapterProgress) => void;
+  /** The progress in the kids' course, and a unit of it with a new result, which also counts for the day. */
+  kidsProgress: () => KidsProgress;
+  keepUnit: (unit: string, progress: UnitProgress) => void;
+  /** The days in a row on which something was learned. */
+  dayStreak: () => number;
   /** What stands in the place of German for work while the subscription does not contain it, as HTML. */
   workLocked: () => string;
   /** Texts can be corrected at once. */

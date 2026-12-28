@@ -6,7 +6,7 @@
 const PARTS = {
   interview: { create: "DDInterview", files: ["avatar/photo.js", "interview.js"] },
   hire: { create: "DDHire", files: ["hire.js"] },
-  kids: { create: "DDKids", files: ["kids.js"] },
+  kids: { create: "DDKids", files: ["kids.js"], style: "kids.css" },
   book: { create: "DDC1Book", files: ["c1book.js"] },
 } as const;
 const LANGUAGES = ["ar", "en", "de"] as const;
@@ -51,9 +51,18 @@ function replaceOnce(code: string, place: string | RegExp, by: string): string {
 /** @param read reads a script of the student app as it is in the repository */
 export function withLaterScripts(page: string, app: string, read: (file: string) => string) {
   const addresses: Record<string, string[]> = {};
+  const styles: Record<string, string> = {};
   const labels: Record<string, Record<string, Labels>> = {};
   let html = page;
-  for (const [name, { create, files }] of Object.entries(PARTS)) {
+  for (const [name, { create, files, ...part }] of Object.entries(PARTS)) {
+    if ("style" in part) {
+      const tag = new RegExp(
+        `<link rel="stylesheet" href="([^"]*/${part.style.replace(".", "\\.")}\\?v=\\w+)">\\n?`,
+      ).exec(html);
+      if (!tag?.[1]) throw new Error(`app/index.html: ${part.style} was not found`);
+      html = html.replace(tag[0], "");
+      styles[name] = tag[1];
+    }
     addresses[name] = files.map((file) => {
       const tag = new RegExp(`<script src="(${file.replace(".", "\\.")}\\?v=\\w+)"></script>\\n?`).exec(html);
       if (!tag?.[1]) throw new Error(`app/index.html: ${file} was not found`);
@@ -66,10 +75,14 @@ export function withLaterScripts(page: string, app: string, read: (file: string)
 
   let code = app;
   const later = `
-  const PARTS = ${JSON.stringify(addresses)}, PART_LABELS = ${JSON.stringify(labels)}, PART = {};
+  const PARTS = ${JSON.stringify(addresses)}, STYLES = ${JSON.stringify(styles)}, PART_LABELS = ${JSON.stringify(labels)}, PART = {};
+  // the start page of a child; it is called directly, because the app shows one view at a time
+  let childHome = () => DD.on(DK.load()).then((x) => x.view());
   const script = (src) => new Promise((ok, no) => { const s = document.createElement("script"); s.src = src; s.async = false; s.onload = ok; s.onerror = () => { s.remove(); no(new TypeError("Failed to fetch " + src)); }; document.head.append(s); });
+  // without its look a part can still be used
+  const sheet = (href) => new Promise((ok) => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = href; l.onload = l.onerror = ok; document.head.append(l); });
   // a part that could not be loaded is asked for again the next time
-  const part = (name, create) => PART[name] || (PART[name] = Promise.all(PARTS[name].map(script)).then(create).catch((e) => { PART[name] = null; throw e; }));
+  const part = (name, create) => PART[name] || (PART[name] = Promise.all([STYLES[name] && sheet(STYLES[name]), ...PARTS[name].map(script)]).then(create).catch((e) => { PART[name] = null; throw e; }));
 `;
   const creations: [string, keyof typeof PARTS][] = [
     ["DI", "interview"],
@@ -92,11 +105,7 @@ export function withLaterScripts(page: string, app: string, read: (file: string)
   code = replaceOnce(code, "DH.view(id, step);", "DD.on(DH.load()).then((x) => x.view(id, step));");
   code = replaceOnce(code, "DK.view(id, step);", "DD.on(DK.load()).then((x) => x.view(id, step));");
   code = replaceOnce(code, "DC.view(n, pg);", "DD.on(DC.load()).then((x) => x.view(n, pg));");
-  code = replaceOnce(
-    code,
-    "views.home = () => DK.view();",
-    "views.home = () => DD.on(DK.load()).then((x) => x.view());",
-  );
+  code = replaceOnce(code, "views.home = () => DK.view();", "views.home = () => childHome();");
   const card = 'V.insertAdjacentHTML("beforeend", DK.parentCard())';
   code = replaceOnce(code, card, `await DK.load().then((x) => ${card.replace("DK.", "x.")}, () => {});`);
   // the list of the books shows the C1 book of a student who has the level or has begun it
