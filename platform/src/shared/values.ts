@@ -17,3 +17,5 @@ export function parseJson<T>(text: string | null | undefined): T | null {
 
 export const timestamp = () => new Date().toISOString();
 export const today = () => timestamp().slice(0, 10);
+/** The moment so many milliseconds before now, as it is stored. */
+export const ago = (milliseconds: number) => new Date(Date.now() - milliseconds).toISOString();

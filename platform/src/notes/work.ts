@@ -39,7 +39,7 @@ export function bookPageOf(ref: unknown): string {
 const LAST_OWN_BOOK = 99;
 
 /** Older hand-ins of our own books counted the exercises without the two videos before them. */
-function homeworkText(text: string | null, ref: unknown): string {
+export function homeworkText(text: string | null, ref: unknown): string {
   const written = text ?? "";
   const isOwnBook = Array.isArray(ref) && ref[0] === "book" && toInteger(ref[1]) <= LAST_OWN_BOOK;
   if (!isOwnBook || /^■ /m.test(written)) return written;

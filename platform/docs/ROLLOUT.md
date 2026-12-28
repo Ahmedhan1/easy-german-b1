@@ -28,7 +28,7 @@ The Pages project stays in place with its last deployment. That is the way back.
 1. Add a production configuration: the bindings of `10_platform/wrangler.toml` including `AI`, the variables of `wrangler.jsonc`
    without the test keys, `PUBLIC_ORIGIN=https://dabeideutsch.com`, `LEGACY_COOKIES=keep`. Leave out `STANDBY`, `MAIL_MOCK` and `AI_MOCK`.
 2. Set the same secrets as the Pages project. `SECRET` must be identical, otherwise everybody is signed out.
-3. Apply `migrations/` to `dabei`. Both files only add tables and indexes, and can be tried on a restored copy first.
+3. Apply `migrations/` to `dabei`. The three files only add tables and indexes, and can be tried on a restored copy first.
 4. Deploy to a `workers.dev` address and run the read-only live checks against it (`12_ops/release/verify_live.sh`).
 5. Open the start page, `/account/` and one signed-in page there. The first request after a release checks the tables once
    and needs more database queries than later ones.

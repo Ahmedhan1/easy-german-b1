@@ -15,6 +15,7 @@ import type { Texts } from "../shared/texts";
 import { parseJson } from "../shared/values";
 import { booksInProgress, booksQuery } from "./books";
 import { changesIn, mergeProgress, type Progress, restartsOf, savedParts, summaryOf, withoutOldMarks } from "./merge";
+import { sendParentMail } from "./parent-mail";
 
 const MAX_BODY = 1_200_000;
 const MAX_SAVED = 900_000;
@@ -22,32 +23,25 @@ const DAY_MS = 86_400_000;
 const KEEP_ACTIVITY_DAYS = 400;
 const CLEAN_UP_SHARE = 0.01;
 
-/**
- * The weekly mail to parents still belongs to the existing Worker, which looks for due mails when somebody opens the app.
- * So it still answers this request now and then, as often as it looks (every ten minutes).
- */
-const PARENT_MAIL_MS = 600_000;
-let lastParentMail = 0;
+export const savedProgressQuery = (db: Database, userId: number) =>
+  db
+    .select({
+      data: sql<string>`CASE WHEN json_valid(${learnProgress.data}) THEN ${learnProgress.data} ELSE '{}' END`.as(
+        "data",
+      ),
+      updated: learnProgress.updated,
+    })
+    .from(learnProgress)
+    .where(eq(learnProgress.userId, userId));
 
-/** The saved progress. It is passed on as it is stored: reading a large one costs a phone's worth of time. */
+/** The answer as text: the saved progress is passed on as it is stored, because reading a large one takes time. */
+export const savedProgressText = ([saved]: Awaited<ReturnType<typeof savedProgressQuery>>) =>
+  `{"ok":true,"data":${saved?.data ?? "{}"},"updated":${saved?.updated ?? 0}}`;
+
 export async function savedProgress(c: Context<StudentApi>) {
-  if (Date.now() - lastParentMail > PARENT_MAIL_MS) {
-    lastParentMail = Date.now();
-    return c.notFound();
-  }
-  const { db, session } = c.var;
-  const { rows } = await accountVisit(
-    c,
-    db
-      .select({
-        data: sql<string>`CASE WHEN json_valid(${learnProgress.data}) THEN ${learnProgress.data} ELSE '{}' END`,
-        updated: learnProgress.updated,
-      })
-      .from(learnProgress)
-      .where(eq(learnProgress.userId, session.userId)),
-  );
-  const [[saved]] = rows;
-  return readyJson(`{"ok":true,"data":${saved?.data ?? "{}"},"updated":${saved?.updated ?? 0}}`);
+  sendParentMail(c);
+  const { rows } = await accountVisit(c, savedProgressQuery(c.var.db, c.var.session.userId));
+  return readyJson(savedProgressText(rows[0]));
 }
 
 const TRY_AGAIN: Texts = {

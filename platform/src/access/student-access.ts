@@ -18,6 +18,8 @@ export interface StudentAccess {
   paid: boolean;
   levels: readonly Level[];
   sections: readonly Section[];
+  /** When the free days of an account without a subscription end or ended; null when it never had any. */
+  trialUntil: number | null;
 }
 
 /**
@@ -44,8 +46,8 @@ interface AccessRows {
 export const settingReader = (rows: readonly (typeof settings.$inferSelect)[]) => (key: string) =>
   rows.find((row) => row.key === key)?.value;
 
-const EVERYTHING: StudentAccess = { all: true, paid: true, levels: LEVELS, sections: SECTIONS };
-const NOTHING: StudentAccess = { all: false, paid: false, levels: [], sections: [] };
+const EVERYTHING: StudentAccess = { all: true, paid: true, levels: LEVELS, sections: SECTIONS, trialUntil: null };
+const NOTHING: StudentAccess = { all: false, paid: false, levels: [], sections: [], trialUntil: null };
 
 export async function accessOf(
   student: Student,
@@ -57,9 +59,10 @@ export async function accessOf(
     if (hasEnded(subscription.end, setting(ACCESS_SETTING))) return NOTHING;
     const levels = parseJson<unknown[]>(subscription.levels)?.filter(isLevel) ?? [];
     const sections = packageSections(setting(PLAN_SETTING), subscription.package);
-    return { all: false, paid: true, levels, sections };
+    return { ...NOTHING, paid: true, levels, sections };
   }
   const until = trial ? Date.parse(trial.until ?? "") : await trialOfVisitor(secret, cookies);
-  if (!until || until <= Date.now()) return NOTHING;
-  return { ...NOTHING, sections: trialSections(setting(PLAN_SETTING)) };
+  if (!until) return NOTHING;
+  if (until <= Date.now()) return { ...NOTHING, trialUntil: until };
+  return { ...NOTHING, trialUntil: until, sections: trialSections(setting(PLAN_SETTING)) };
 }

@@ -2,7 +2,7 @@ import { and, asc, eq, gt, isNotNull, sql } from "drizzle-orm";
 import { packageSections } from "../access/sections";
 import { type CourseIndex, courseIndex, courseWeeks } from "../course/lessons";
 import { restartedAt } from "../course/state";
-import type { Database } from "../db/client";
+import type { Database, RowsOf } from "../db/client";
 import {
   assignments,
   bookings,
@@ -143,8 +143,7 @@ export const evidenceQueries = (db: Database, id: number) =>
     db.select().from(stepOk).where(eq(stepOk.userId, id)),
   ] as const;
 
-type Rows<T extends readonly PromiseLike<unknown>[]> = { readonly [K in keyof T]: Awaited<T[K]> };
-export type EvidenceRows = Rows<ReturnType<typeof evidenceQueries>>;
+export type EvidenceRows = RowsOf<ReturnType<typeof evidenceQueries>>;
 
 const record = <T = unknown>(text: string | null) => parseJson<Record<string, T>>(text) ?? {};
 

@@ -1,7 +1,9 @@
 import { Hono } from "hono";
+import { overview } from "../account/overview";
 import { arcade } from "../arcade/routes";
 import { checkAnswers, course, wordQuiz } from "../course/routes";
 import { handInWork } from "../course/work";
+import { homework } from "../homework/list";
 import { chatHistory, saveChat } from "../messages/coach";
 import { messageList, messageVoice, sendMessage } from "../messages/student-messages";
 import { noteDone, notes, noteVoice, noticeList, noticeSeen } from "../notes/student-notes";
@@ -18,10 +20,12 @@ const signedIn = [upkeep, requireSession] as const;
 
 /** /api/me: what the app of the student asks for. An address that is missing here is not moved yet. */
 export const studentRoutes = new Hono<StudentApi>()
+  .get("/", ...signedIn, overview)
   .route("/arcade", arcade)
   .get("/course", ...signedIn, course)
   .get("/course/voc", ...signedIn, wordQuiz)
   .post("/course/check", ...signedIn, checkAnswers)
+  .get("/assignments", ...signedIn, homework)
   .get("/day", ...signedIn, day)
   .post("/task", ...signedIn, finishTask)
   .get("/bookday", upkeep, silentWithoutAccount, requireSession, dayOfBook)

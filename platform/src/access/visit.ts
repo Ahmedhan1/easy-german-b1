@@ -2,6 +2,7 @@ import type { BatchItem, BatchResponse } from "drizzle-orm/batch";
 import type { Context } from "hono";
 import { type StudentApi, studentOf } from "../api/context";
 import { refuse } from "../api/refuse";
+import { ACCESS_SETTING, hasEnded } from "../shared/subscription";
 import { accessOf, accessQueries, settingReader } from "./student-access";
 
 type Query = BatchItem<"sqlite">;
@@ -33,5 +34,14 @@ export async function studentVisit<const Queries extends readonly Query[]>(
   const setting = settingReader(settingRows);
   const access = await accessOf(student, { setting, subscription, trial }, { secret: c.env.SECRET, cookies });
   // TypeScript loses the types of the queries behind the first four
-  return { student, access, setting, subscription, rows: rows as unknown as BatchResponse<Queries> };
+  return { student, access, setting, subscription, trial, rows: rows as unknown as BatchResponse<Queries> };
+}
+
+type Visit = Pick<Awaited<ReturnType<typeof studentVisit>>, "student" | "subscription" | "setting">;
+
+/** Why the paid parts (homework, exams, sessions) are closed for this account; null when they are open. */
+export function subscriptionRefusal({ student, subscription, setting }: Visit) {
+  if (!subscription || student.status !== "active") return { ok: false, error: "inactive" };
+  const isOver = student.role !== "preview" && hasEnded(subscription.end, setting(ACCESS_SETTING));
+  return isOver ? { ok: false, error: "inactive", expired: subscription.end } : null;
 }

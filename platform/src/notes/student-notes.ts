@@ -31,11 +31,11 @@ export const noticesQuery = (db: Database, userId: number) =>
     .orderBy(desc(notices.id))
     .limit(NOTICES_SHOWN);
 
-const noticeRows = (rows: Awaited<ReturnType<typeof noticesQuery>>) =>
+export const noticeRows = (rows: Awaited<ReturnType<typeof noticesQuery>>) =>
   rows.map((row) => ({ ...row, d: parseJson(row.d) ?? {} }));
 
 /** Messages of the team that the student has not opened yet. */
-const unreadQuery = (db: Database, userId: number) =>
+export const unreadQuery = (db: Database, userId: number) =>
   db
     .select({ n: sql<number>`COUNT(*)` })
     .from(messages)

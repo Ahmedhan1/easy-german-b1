@@ -1,4 +1,4 @@
-import { and, asc, eq, type SQLWrapper, sql } from "drizzle-orm";
+import { and, asc, eq, type SQL, type SQLWrapper, sql } from "drizzle-orm";
 import type { Section } from "../access/sections";
 import type { Database } from "../db/client";
 import { assignments, courseOverride, courseProgress, submissions } from "../db/schema";
@@ -15,7 +15,7 @@ export const restartedAt = (user: SQLWrapper | number, level: SQLWrapper | strin
   sql<string>`COALESCE((SELECT MAX(cc.since) FROM course_cycles cc WHERE cc.user_id = ${user} AND cc.level = ${level}), '')`;
 
 /** What the state of a course is worked out from. */
-export const courseQueries = (db: Database, userId: number, level: Level) =>
+export const courseQueries = (db: Database, userId: number, level: Level | SQL) =>
   [
     db
       .select({

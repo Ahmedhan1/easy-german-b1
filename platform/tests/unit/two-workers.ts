@@ -2,6 +2,7 @@ import { afterAll, beforeAll, beforeEach, expect } from "vitest";
 import legacy from "../../../10_platform/public/_worker.js";
 import { signLegacyValue } from "../../src/auth/legacy-cookies";
 import edge from "../../src/edge/index";
+import { parseJson } from "../../src/shared/values";
 import { startLocalEnvironment, startMemoryEnvironment } from "./local-worker";
 
 /**
@@ -158,7 +159,8 @@ function neutral(value: unknown): unknown {
     );
   }
   if (typeof value !== "string") return value;
-  if (/^[[{]/.test(value)) return neutral(JSON.parse(value));
+  const column = /^[[{]/.test(value) ? parseJson<object>(value) : null;
+  if (column) return neutral(column);
   return value.replace(/^r[\da-f]{20}$/, "<run>").replace(/\d{4}-\d\d-\d\dT[\d:.]+Z/g, "<time>");
 }
 

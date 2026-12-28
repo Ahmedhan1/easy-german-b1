@@ -23,6 +23,8 @@ export interface Env extends AuthEnv, ShopEnv {
   PASSWORD_ITERATIONS: string;
   /** "1": only homework the trainer has graded well enough counts for the course. */
   COURSE_FINAL_GRADES?: string;
+  /** "0": the browser does not number its hand-ins. */
+  HOMEWORK_RECEIPTS?: string;
   /** How long a Worker keeps the public settings; without it, the database is asked every time. */
   SETTINGS_MAX_AGE_MS?: string;
 }

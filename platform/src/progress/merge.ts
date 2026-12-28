@@ -114,7 +114,7 @@ const LONGEST_RUN = 401;
 const dayBefore = (day: string) => new Date(Date.parse(day) - DAY_MS).toISOString().slice(0, 10);
 
 /** Days of study in a row up to today or yesterday. */
-function streakOf(isStudied: (day: string) => boolean): number {
+export function streakOf(isStudied: (day: string) => boolean): number {
   let day = isStudied(today()) ? today() : dayBefore(today());
   let length = 0;
   for (; isStudied(day) && length < LONGEST_RUN; day = dayBefore(day)) length++;

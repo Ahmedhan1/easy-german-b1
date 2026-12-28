@@ -17,7 +17,7 @@ const SHOWN = 10;
 /** Test accounts are left out of the list, so more are read than shown. */
 const CANDIDATES = 40;
 
-const currentMonth = () => today().slice(0, 7);
+export const currentMonth = () => today().slice(0, 7);
 
 interface KeptSums {
   m: string;
@@ -25,10 +25,13 @@ interface KeptSums {
   s: [number, number][];
 }
 
-const keptSumsQuery = (db: Database) => db.select().from(serviceState).where(eq(serviceState.k, STATE_KEY));
+export const keptSumsQuery = (db: Database) => db.select().from(serviceState).where(eq(serviceState.k, STATE_KEY));
 
 /** The sums of this month, from the row of keptSumsQuery() if it is recent enough. */
-async function monthSums(db: Database, row: typeof serviceState.$inferSelect | undefined): Promise<KeptSums["s"]> {
+export async function monthSums(
+  db: Database,
+  row: typeof serviceState.$inferSelect | undefined,
+): Promise<KeptSums["s"]> {
   const month = currentMonth();
   const kept = parseJson<KeptSums>(row?.v);
   if (kept?.m === month && Date.now() - Date.parse(row?.at ?? "") <= KEPT_MS) return kept.s;
@@ -46,7 +49,7 @@ async function monthSums(db: Database, row: typeof serviceState.$inferSelect | u
   return sums;
 }
 
-const rankOf = (sums: KeptSums["s"], userId: number, own: number) =>
+export const rankOf = (sums: KeptSums["s"], userId: number, own: number) =>
   1 + sums.filter(([user, sum]) => user !== userId && sum > own).length;
 
 type Person = Pick<typeof users.$inferSelect, "id" | "name" | "email" | "firstName" | "lastName" | "note">;

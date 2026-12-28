@@ -9,7 +9,7 @@ import { bodyOf, type StudentApi } from "../api/context";
 import { refuse } from "../api/refuse";
 import type { Student } from "../auth/student";
 import { type courseOverride, courseProgress, courseTries, type enrollments } from "../db/schema";
-import { evidenceOf, evidenceQueries } from "../plan/evidence";
+import { type EvidenceRows, evidenceOf, evidenceQueries } from "../plan/evidence";
 import { openedByPlan } from "../plan/position";
 import { anything, text } from "../shared/fields";
 import { cleanText, failure, isLanguage, json } from "../shared/http";
@@ -33,22 +33,24 @@ import { type CourseState, courseQueries, courseState, findLesson } from "./stat
 import { answerRows, saveWork } from "./work";
 
 type Subscription = typeof enrollments.$inferSelect;
-interface Learner {
+export interface Learner {
   student: Student;
   access: StudentAccess;
   subscription: Subscription | undefined;
   setting: (key: string) => string | undefined;
 }
-type CourseRows = Pick<Parameters<typeof courseState>[1], "progress" | "handedIn"> & {
+export type CourseRows = Pick<Parameters<typeof courseState>[1], "progress" | "handedIn"> & {
   overrides: (typeof courseOverride.$inferSelect)[];
 };
 
 /** The course of a student from the rows of courseQueries(). */
-async function courseOf(
+export async function courseOf(
   c: Context<StudentApi>,
   { student, access, subscription, setting }: Learner,
   level: Level,
   { progress, overrides, handedIn }: CourseRows,
+  /** What the plan of the days is worked out from, when it was read anyway. */
+  evidence?: EvidenceRows,
 ): Promise<CourseState> {
   const { db } = c.var;
   const assets = c.env.ASSETS;
@@ -65,10 +67,23 @@ async function courseOf(
   };
   return courseState(rules, { progress, override: overrides[0], handedIn }, async () => {
     if (!subscription) return new Set();
-    const rows = await db.batch(evidenceQueries(db, student.id));
+    const rows = evidence ?? (await db.batch(evidenceQueries(db, student.id)));
     const placement = { packageName, planSetting: setting(PLAN_SETTING), isPreview: false };
     return openedByPlan(assets, subscription, await evidenceOf(assets, rows, placement), level);
   });
+}
+
+/** The course of a student for another part of the API. */
+export async function courseFor(c: Context<StudentApi>, learner: Learner, level: Level): Promise<CourseState> {
+  const [progress, overrides, handedIn] = await c.var.db.batch(courseQueries(c.var.db, learner.student.id, level));
+  return courseOf(c, learner, level, { progress, overrides, handedIn });
+}
+
+/** Why this course is closed for an account; empty when it is open. */
+export function courseRefusal({ access, subscription }: Pick<Learner, "access" | "subscription">, level: Level) {
+  if (access.all) return "";
+  if (!access.levels.includes(level)) return "level";
+  return isForChildren(subscription?.package ?? null) ? "kids" : "";
 }
 
 const TRIES = 10;
@@ -95,11 +110,12 @@ async function courseVisit(c: Context<StudentApi>, wanted: string, { kind, id }:
   };
   const asked = isLevel(wanted) ? wanted : LEVELS[0];
   const { rows, ...learner } = await studentVisit(c, { queries: queriesFor(asked) });
-  const { access, subscription } = learner;
+  const { subscription } = learner;
   // without a level the current one is meant
   const level = wanted || subscription?.currentLevel || "";
-  if (!isLevel(level) || !(access.all || access.levels.includes(level))) return refuse("level", 403);
-  if (!access.all && isForChildren(subscription?.package ?? null)) return refuse("kids", 403);
+  if (!isLevel(level)) return refuse("level", 403);
+  const refusal = courseRefusal(learner, level);
+  if (refusal) return refuse(refusal, 403);
   const [progress, overrides, handedIn, [tries]] = level === asked ? rows : await db.batch(queriesFor(level));
   const courseRows = { progress, overrides, handedIn };
   return { learner, level, tries, courseRows, state: await courseOf(c, learner, level, courseRows) };
