@@ -12,10 +12,10 @@ export const RULES_SETTING = "rules";
 
 const DAY_MS = 86_400_000;
 const WAIT_DAYS = 3;
-const FAILED = 0;
-const PASSED = 1;
+export const FAILED = 0;
+export const PASSED = 1;
 /** Handed in; the trainer still marks the speaking part. */
-const PENDING = 2;
+export const PENDING = 2;
 
 /** What decides whether a student may take the exam of the current level. */
 export function examQueries(db: Database, userId: number) {
@@ -69,6 +69,7 @@ export function examStanding(
   const open = missing.length;
   const isPassed = last?.passed === PASSED;
   const pending = last?.passed === PENDING;
+  const result = parseJson<{ detail?: Marks }>(last?.detail);
   const endOfWait = last?.passed === FAILED ? Date.parse(last.created) + WAIT_DAYS * DAY_MS : 0;
   const wait = Math.max(0, endOfWait - Date.now());
   return {
@@ -80,11 +81,12 @@ export function examStanding(
     pending,
     wait_ms: wait,
     last_score: last && !pending ? last.score : null,
-    ...(isPassed && { weak: weakParts(last.detail) }),
+    ...(isPassed && { weak: result ? weakParts(result.detail) : [] }),
     ...(isPreview && { eligible: true, open: 0, wait_ms: 0, pending: false, passed: false, last_score: null }),
   };
 }
 
+type Marks = Record<string, unknown>;
 const PARTS = ["Lesen", "Hören", "Schreiben", "Sprechen"];
 const OFFICIAL_PASS_MARK = 60;
 
@@ -92,7 +94,5 @@ const OFFICIAL_PASS_MARK = 60;
  * Our exam asks for 60 on average, the official ones ask for 60 in every part: a part below that says that a student who
  * passed here is not ready there.
  */
-function weakParts(detail: string | null): string[] {
-  const exam = parseJson<{ detail?: Record<string, unknown> }>(detail);
-  return exam ? PARTS.filter((part) => !(Number(exam.detail?.[part]) >= OFFICIAL_PASS_MARK)) : [];
-}
+export const weakParts = (marks: Marks | undefined): string[] =>
+  PARTS.filter((part) => !(Number(marks?.[part]) >= OFFICIAL_PASS_MARK));

@@ -61,18 +61,19 @@ const forbid = (answer: object): never => {
 };
 
 /** The running subscription; ends the request when there is none. */
-export function requireSubscription(visit: Visit): typeof enrollments.$inferSelect {
+export function requireSubscription(visit: Visit, { evenEnded = false } = {}): typeof enrollments.$inferSelect {
   const refusal = subscriptionRefusal(visit);
+  if (evenEnded && refusal?.expired && visit.subscription) return visit.subscription;
   return refusal || !visit.subscription ? forbid(refusal ?? {}) : visit.subscription;
 }
 
 /** The same for somebody who hands in or books something: before its first day, a subscription takes nothing. */
-export function subscriptionInUse(c: Context<StudentApi>, visit: Visit): typeof enrollments.$inferSelect {
+export function subscriptionInUse(c: Context<StudentApi>, visit: Visit, more = {}): typeof enrollments.$inferSelect {
   const { student, subscription } = visit;
   const isWaiting = student.status === "active" && student.role !== "preview";
   if (subscription && isWaiting && Date.parse(subscription.start) > Date.now()) {
     const error = STARTS_LATER[languageOf(c, student.lang)].replace("{d}", subscription.start.slice(0, 10));
     return forbid({ ok: false, starts: subscription.start, error });
   }
-  return requireSubscription(visit);
+  return requireSubscription(visit, more);
 }

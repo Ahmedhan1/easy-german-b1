@@ -4,6 +4,7 @@ import { createDatabase, type Database } from "../db/client";
 import { enrollments, familyLinks, familyOrders, packages2, pdfGrants, shopOrders, users } from "../db/schema";
 import { cleanText, failure, isLanguage, json, readBody, SECURITY_HEADERS } from "../shared/http";
 import type { Language, Localized } from "../shared/languages";
+import { secretLetters } from "../shared/random";
 import { isLimited } from "../shared/rate-limit";
 import { transferAccount } from "./bank";
 import { bookOf } from "./books";
@@ -45,10 +46,7 @@ const RECEIPT_TYPES: Record<string, string> = {
   "image/heic": "heic",
   "application/pdf": "pdf",
 };
-const ORDER_LETTERS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-
-const newOrderId = () =>
-  `DD${[...crypto.getRandomValues(new Uint8Array(6))].map((byte) => ORDER_LETTERS[byte % 32]).join("")}`;
+const newOrderId = () => `DD${secretLetters(6)}`;
 const now = () => new Date().toISOString();
 const sum = (prices: number[]) => prices.reduce((total, price) => total + Math.round(price * 100), 0) / 100;
 

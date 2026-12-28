@@ -70,7 +70,13 @@ export function memoryBucket(): R2Bucket {
   };
   const get = async (key: string) => {
     const stored = files.get(key);
-    return stored ? { json: async () => JSON.parse(stored.file.toString()) as unknown } : null;
+    if (!stored) return null;
+    const { file, options } = stored;
+    return {
+      ...{ key, customMetadata: options?.customMetadata, httpMetadata: options?.httpMetadata },
+      json: async () => JSON.parse(file.toString()) as unknown,
+      blob: async () => new Blob([file as Uint8Array<ArrayBuffer>]),
+    };
   };
   const put = async (key: string, file: Uint8Array | string, options?: R2PutOptions) =>
     void files.set(key, { file, options });

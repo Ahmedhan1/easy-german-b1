@@ -3,6 +3,7 @@ import { overview } from "../account/overview";
 import { arcade } from "../arcade/routes";
 import { checkAnswers, course, wordQuiz } from "../course/routes";
 import { handInWork } from "../course/work";
+import { exam, sendExam } from "../exams/routes";
 import { hireWork, sendBookWork, sendHireWork, sendShadowing, shadowing } from "../homework/extra-work";
 import { homework } from "../homework/list";
 import { handIn } from "../homework/submit";
@@ -36,6 +37,8 @@ export const studentRoutes = new Hono<StudentApi>()
   .get("/hire", ...signedIn, hireWork)
   .post("/hire", ...signedIn, sendHireWork)
   .post("/interview", ...signedIn, interviewAnswer)
+  .get("/exam", ...signedIn, exam)
+  .post("/exam", ...signedIn, sendExam)
   .get("/day", ...signedIn, day)
   .post("/task", ...signedIn, finishTask)
   .get("/bookday", upkeep, silentWithoutAccount, requireSession, dayOfBook)

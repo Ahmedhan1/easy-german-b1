@@ -1,12 +1,4 @@
-/** FNV-1a: a number from a text. */
-function hashOf(text: string): number {
-  let hash = 2_166_136_261;
-  for (let index = 0; index < text.length; index++) {
-    hash ^= text.charCodeAt(index);
-    hash = Math.imul(hash, 16_777_619);
-  }
-  return hash >>> 0;
-}
+import { hashOf } from "../shared/random";
 
 /** Always the same order for the same seed; nobody can work it out in the browser when the seed holds the secret. */
 export function shuffled<T>(items: readonly T[], seed: string): T[] {

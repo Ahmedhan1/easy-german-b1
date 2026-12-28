@@ -52,6 +52,9 @@ export class Side {
   get uploads() {
     return this.local.env.UPLOADS;
   }
+  get database() {
+    return this.local.env.DB;
+  }
   /** Bindings on top of the usual ones, for the next requests. */
   bindings: Json = {};
   stop = () => this.local.stop();
@@ -137,6 +140,14 @@ export const current = () => sides.current;
 export const old = () => sides.old;
 export const onBoth = (action: (side: Side) => Promise<unknown>) =>
   Promise.all([action(sides.old), action(sides.current)]);
+/** Uploads the same recording of a student to both sides. */
+export const addRecording = (key: string, user = PAYING) =>
+  onBoth((side) =>
+    side.uploads.put(key, new Uint8Array(4000), {
+      httpMetadata: { contentType: "audio/webm" },
+      customMetadata: { user: String(user), who: `u${user}` },
+    }),
+  );
 /** The same change of the data on both sides. */
 export const change = (query: string, ...values: unknown[]) => onBoth((side) => side.sql(query, ...values).run());
 export const saveSetting = (key: string, value: unknown) =>
@@ -155,6 +166,7 @@ function neutral(value: unknown): unknown {
     return Object.fromEntries(
       entries.map(([key, inner]) => {
         if (key === "updated" && Math.abs(Date.now() - Number(inner)) < 60_000) return [key, "<now>"];
+        if (["started", "deadline", "now"].includes(key) && Number(inner) > 1e12) return [key, "<moment>"];
         if (key === "wait_ms") return [key, Number(inner) > 0];
         return [key, key === "id" && typeof inner === "number" ? 0 : neutral(inner)];
       }),
@@ -163,7 +175,10 @@ function neutral(value: unknown): unknown {
   if (typeof value !== "string") return value;
   const column = /^[[{]/.test(value) ? parseJson<object>(value) : null;
   if (column) return neutral(column);
-  return value.replace(/^r[\da-f]{20}$/, "<run>").replace(/\d{4}-\d\d-\d\dT[\d:.]+Z/g, "<time>");
+  return value
+    .replace(/^r[\da-f]{20}$/, "<run>")
+    .replace(/^DD-([ABC][12])-\w{5}-\w{5}$/, "<certificate $1>")
+    .replace(/\d{4}-\d\d-\d\dT[\d:.]+Z/g, "<time>");
 }
 
 async function readAnswer(response: Response) {

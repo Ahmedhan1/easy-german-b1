@@ -1,3 +1,4 @@
+import { hashOf, randomNumbers } from "../../shared/random";
 import { clamp, toInteger } from "../../shared/values";
 import type { Condition, ConditionalEffects, Effects, Episode, Life, LifeStart, StoryGame } from "./types";
 
@@ -8,24 +9,6 @@ const DAY_PARTS = 4;
 const MAX_FEELING = 100;
 const MAX_RELATION = 10;
 const FEELINGS = ["energy", "stress", "confidence"] as const;
-
-/** FNV-1a. */
-function hash(text: string): number {
-  let value = 2166136261;
-  for (const letter of text) value = Math.imul(value ^ letter.charCodeAt(0), 16777619);
-  return value >>> 0;
-}
-
-/** Reproducible random numbers: the same player gets the same surprises, on every device and in every test. */
-function randomNumbers(start: number): () => number {
-  let seed = start;
-  return () => {
-    seed = (seed + 0x6d2b79f5) >>> 0;
-    let value = Math.imul(seed ^ (seed >>> 15), seed | 1);
-    value ^= value + Math.imul(value ^ (value >>> 7), value | 61);
-    return ((value ^ (value >>> 14)) >>> 0) / 2 ** 32;
-  };
-}
 
 interface Beginning {
   userId: number;
@@ -38,7 +21,7 @@ export function newLife({ userId, game, start = {}, level }: Beginning): Life {
   const isCase = game === "last60";
   return {
     v: 1,
-    seed: hash(`${isCase ? "l60" : "bygl"}:${userId}`),
+    seed: hashOf(`${isCase ? "l60" : "bygl"}:${userId}`),
     pts: 0,
     day: start.day || 1,
     block: start.block ?? 0,
@@ -66,7 +49,7 @@ export function newLife({ userId, game, start = {}, level }: Beginning): Life {
 
 /** Which surprises of an episode happen in this life. */
 export function surprises(life: Life, { id, events = [] }: Episode): Record<string, boolean> {
-  const next = randomNumbers(life.seed ^ hash(id));
+  const next = randomNumbers(life.seed ^ hashOf(id));
   return Object.fromEntries(events.map((event) => [event.id, next() < event.p]));
 }
 

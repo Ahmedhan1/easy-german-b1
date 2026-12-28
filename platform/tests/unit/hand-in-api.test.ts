@@ -1,10 +1,11 @@
-import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { beforeEach, describe, expect, it } from "vitest";
+import { describe, expect, it } from "vitest";
 import { SITE } from "./local-worker";
+import { asked, expectSameQuestions, useScriptedModel } from "./scripted-model";
 import { ago, LEVELS, prepareCourse, randomNumbers, STUDY_TABLES, subscribe } from "./study";
 import {
+  addRecording,
   ask,
   both,
   type Call,
@@ -13,7 +14,6 @@ import {
   current,
   EVERYBODY,
   type Json,
-  old,
   onBoth,
   PAYING,
   PREVIEW,
@@ -22,134 +22,7 @@ import {
 
 /** Handing in homework: refusals, marks, points and what is stored are the same as with the existing Worker. */
 compareWorkers({ tables: [...STUDY_TABLES, "points"], prepare: prepareCourse });
-
-type Pick = <T>(list: readonly T[]) => T;
-/** The same question gets the same answer from both sides, so another prompt would show as another result. */
-function numbersFor(question: string): { random: () => number; pick: Pick } {
-  const random = randomNumbers(createHash("sha256").update(question).digest().readUInt32LE());
-  return { random, pick: (list) => list[Math.floor(random() * list.length)] as never };
-}
-
-interface Message {
-  role: string;
-  content: string;
-}
-const wordsOf = (text: string) => text.split(/\s+/).filter(Boolean);
-const countLines = (part: string | undefined) => (part?.match(/^\d+\. /gm) ?? []).length;
-
-function marker(question: string, { random, pick }: ReturnType<typeof numbersFor>) {
-  const written = question.split(/\n(?:Transcript|Learner text):\n/)[1] ?? "";
-  const words = wordsOf(written.split("\n\n(")[0] ?? "");
-  const piece = (length: number) => {
-    const start = Math.floor(random() * Math.max(1, words.length - length));
-    return words.slice(start, start + length).join(" ");
-  };
-  const points = countLines(/\nPoints:\n((?:\d+\. .*\n?)+)/.exec(question)?.[1]);
-  const quotes = () => [
-    piece(5),
-    piece(5),
-    piece(9),
-    piece(2),
-    "",
-    null,
-    false,
-    "nie geschrieben",
-    piece(6).replace("e", "en"),
-  ];
-  const correction = () => {
-    const original = piece(1 + Math.floor(random() * 4));
-    const other = [
-      original.replace("e", "a"),
-      original,
-      `${original} ja`,
-      original.toLowerCase(),
-      "[Name]",
-      original.split(" ").reverse().join(" "),
-    ];
-    return { original, corrected: pick(other), explanation: pick(["Regel", "klingt besser", ""]) };
-  };
-  const isBad = random() < 0.15;
-  return {
-    ...(random() < 0.95 ? {} : { german: false }),
-    cefr: pick(["A1", "B2", "C2", "?"]),
-    points: Array.from({ length: isBad ? points + 1 : points }, () => (random() < 0.8 ? piece(6) : pick(quotes()))),
-    vocabulary: pick([88, "75", 95, 60, isBad ? 5 : 92]),
-    coherence: pick([90, 70, 66.6]),
-    fluency: pick([80, 45, isBad ? "viel" : 71]),
-    corrections: Array.from({ length: Math.floor(random() * 5) }, correction),
-  };
-}
-
-function checker(question: string, { random, pick }: ReturnType<typeof numbersFor>) {
-  const corrections = countLines(/\nCorrections:\n([\s\S]*?)\n\nClaims:/.exec(question)?.[1]);
-  const claims = countLines(/\nClaims:\n([\s\S]*)$/.exec(question)?.[1]);
-  const isShort = random() < 0.15;
-  const verdict = () => pick([{ ok: true, why: "Neue Regel" }, { ok: true, why: "" }, { ok: false }, true, false]);
-  const proof = () =>
-    pick([{ ok: true, says: "etwas" }, { ok: true, says: "mehr" }, { ok: true, says: " " }, { ok: false }, false]);
-  return {
-    ...(random() < 0.9 ? { about: random() < 0.9 } : {}),
-    k: Array.from({ length: isShort ? corrections + 1 : corrections }, verdict),
-    p: Array.from({ length: isShort ? 0 : claims }, random() < 0.05 ? () => true : proof),
-  };
-}
-
-function recruiter(_: string, { random, pick }: ReturnType<typeof numbersFor>) {
-  const fix = () =>
-    pick([
-      { original: "komme aus", corrected: "stamme aus" },
-      { original: "x", corrected: 5 },
-      { original: "nie", corrected: "y" },
-      null,
-    ]);
-  return {
-    ...{
-      score: pick([70, 101.4, 64.5, "70", null]),
-      content: 55,
-      german: pick([60, "x"]),
-      politeness: -3,
-      cefr: "B1+",
-    },
-    ...{ verdict: "strong", summary: "Gut. ", tips: ["eins", 2, "drei", "vier", "fünf"], better: pick(["Besser", 7]) },
-    corrections: pick<unknown>(["keine", Array.from({ length: Math.floor(random() * 6) }, fix)]),
-  };
-}
-
-const TRANSCRIPT =
-  "Guten Tag ich heiße Mona und ich komme aus Kairo ich lerne Deutsch weil ich in Deutschland arbeiten will";
-const asked: string[][] = [[], []];
-/** Workers AI with answers of its own. */
-const languageModel = (log: string[]) => ({
-  AI: {
-    run: async (model: string, { messages }: { messages?: Message[] }) => {
-      if (!messages) return { text: TRANSCRIPT };
-      // asked again only for the points, the existing Worker counts the corrections that are left and not those it lists
-      const question = messages
-        .map(({ role, content }) => `${role}: ${content}`)
-        .join("\n")
-        .replace(/«k» must have exactly \d+ entries/, "«k» must have exactly … entries");
-      log.push(`${model}\n${question}`);
-      const numbers = numbersFor(question);
-      const isCheck = messages[0]?.content.includes("strict German proofreader");
-      const isRecruiter = messages[0]?.content.includes("German recruiter");
-      const role = isRecruiter ? recruiter : isCheck ? checker : marker;
-      const answer = JSON.stringify(role(messages[1]?.content ?? "", numbers));
-      const form = numbers.random();
-      if (form < 0.05) return { response: "" };
-      if (form < 0.1) return { response: "kein JSON" };
-      if (form < 0.4) return { response: `Hier: ${answer}` };
-      return form < 0.7 ? { choices: [{ message: { content: answer } }] } : { response: JSON.parse(answer) as object };
-    },
-  },
-});
-
-beforeEach(() => {
-  for (const [index, side] of [old(), current()].entries()) {
-    const log = asked[index] as string[];
-    log.length = 0;
-    side.bindings = languageModel(log);
-  }
-});
+useScriptedModel();
 
 interface Task {
   id: string;
@@ -185,13 +58,6 @@ const send = (assignment: number, body: Json = {}, user = PAYING, call: Call = {
     body: { assignment_id: assignment, lang: "de", request_id: requestId(), ...body },
     ...call,
   });
-const addRecording = (key: string, user = PAYING) =>
-  onBoth((side) =>
-    side.uploads.put(key, new Uint8Array(4000), {
-      httpMetadata: { contentType: "audio/webm" },
-      customMetadata: { user: String(user), who: `u${user}` },
-    }),
-  );
 
 describe("handing in a homework", () => {
   it("marks texts of every kind the same way, with the same questions to the model", async () => {
@@ -220,7 +86,7 @@ describe("handing in a homework", () => {
         }
       }
     }
-    expect(asked[1]).toEqual(asked[0]);
+    expectSameQuestions();
     expect(marked).toBeGreaterThan(50);
     expect(asked[0]?.length).toBeGreaterThan(100);
   });
@@ -228,18 +94,22 @@ describe("handing in a homework", () => {
   it("marks recordings", async () => {
     await subscribe("komplett", LEVELS, "A1", 40, 12);
     await openAll("A1", "B1");
+    let marked = 0;
     for (const level of ["A1", "B1"]) {
       await ask(`/api/me/course?lv=${level}`, { user: PREVIEW });
       const homework = (await homeworkOf(level)).filter(({ ref }) => ref[0] === "speak");
       for (const { id } of homework.slice(0, 6)) {
         const key = `hw/${level}-${id}.webm`;
         await addRecording(key);
-        await send(id, { audio_key: key });
+        const { status, body } = await send(id, { audio_key: key });
+        expect(status, JSON.stringify(body)).toBe(200);
+        if ((body.ai as Json | null)?.speaking) marked++;
         await send(id, { audio_key: key, request_id: undefined });
         await send(id, { audio_key: key, text: "Ich heiße Mona und wohne in Kairo." });
       }
     }
-    expect(asked[1]).toEqual(asked[0]);
+    expect(marked).toBeGreaterThan(6);
+    expectSameQuestions();
   });
 
   it("refuses what cannot be handed in", async () => {
@@ -439,11 +309,15 @@ describe("work for the trainers outside the list", () => {
       await send(first, user);
     }
     await subscribe("komplett", LEVELS, "B1", 5);
+    const statuses: number[] = [];
     for (const { id, q } of bank) {
       for (const [index, question] of q.slice(0, 5).entries()) {
-        await send({ track: id, q: question.id, follow: index % 2 ? "example" : "" });
+        const { status } = await send({ track: id, q: question.id, follow: index % 2 ? "example" : "" });
+        statuses.push(status);
       }
     }
+    expect(statuses.filter((status) => status === 200).length).toBeGreaterThan(statuses.length / 3);
+    expect(statuses).not.toContain(403);
     await send({ ...first, consent: "" });
     await send({ ...first, audio_key: "hw/iv2.webm" });
     await send({ track: "x", q: "y" });
@@ -453,6 +327,6 @@ describe("work for the trainers outside the list", () => {
     await subscribe("komplett", LEVELS, "B1", 5);
     await send(first);
     await change("DELETE FROM settings WHERE key = 'ai'");
-    expect(asked[1]).toEqual(asked[0]);
+    expectSameQuestions();
   });
 });

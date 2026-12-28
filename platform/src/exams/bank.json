@@ -1,0 +1,1966 @@
+{
+  "A1": [
+    {
+      "grammar": [
+        {
+          "q": "Wir ___ heute Abend ins Kino.",
+          "o": ["gehen", "geht", "gehst"],
+          "a": 0
+        },
+        {
+          "q": "Das ist ___ Handy. Es ist ganz neu.",
+          "o": ["mein", "meine", "meinen"],
+          "a": 0
+        },
+        {
+          "q": "Ich kaufe ___ Apfel.",
+          "o": ["ein", "einen", "eine"],
+          "a": 1
+        },
+        {
+          "q": "___ kostet das? – Drei Euro.",
+          "o": ["Wie viel", "Wie", "Wann"],
+          "a": 0
+        },
+        {
+          "q": "Am Montag ___ ich nicht arbeiten.",
+          "o": ["muss", "musst", "müssen"],
+          "a": 0
+        },
+        {
+          "q": "Er ___ jeden Morgen Kaffee.",
+          "o": ["trinke", "trinkt", "trinken"],
+          "a": 1
+        },
+        {
+          "q": "Meine Wohnung ist ___ dem Bahnhof.",
+          "o": ["neben", "um", "nach"],
+          "a": 0
+        },
+        {
+          "q": "Ich ___ 25 Jahre alt.",
+          "o": ["habe", "bin", "ist"],
+          "a": 1
+        }
+      ],
+      "reading": {
+        "text": "Liebe Frau Schmidt,\nich kann morgen leider nicht zum Kurs kommen. Mein Sohn ist krank und ich muss mit ihm zum Arzt. Am Donnerstag bin ich wieder da. Können Sie mir bitte die Hausaufgaben per E-Mail schicken?\nViele Grüße\nFatima",
+        "items": [
+          {
+            "q": "Fatima kommt morgen zum Kurs.",
+            "o": ["richtig", "falsch"],
+            "a": 1
+          },
+          {
+            "q": "Ihr Sohn ist krank.",
+            "o": ["richtig", "falsch"],
+            "a": 0
+          },
+          {
+            "q": "Am Donnerstag kommt Fatima wieder.",
+            "o": ["richtig", "falsch"],
+            "a": 0
+          },
+          {
+            "q": "Was möchte Fatima?",
+            "o": ["Die Hausaufgaben per E-Mail.", "Einen Arzttermin.", "Einen neuen Kurs."],
+            "a": 0
+          }
+        ]
+      },
+      "listening": [
+        {
+          "lines": [
+            [
+              "A",
+              "Hallo, hier ist Tom. Ich bin im Supermarkt. Brauchen wir Milch? Ich kaufe Brot und Käse. Bis gleich!"
+            ]
+          ],
+          "items": [
+            {
+              "q": "Wo ist Tom?",
+              "o": ["Im Supermarkt", "Zu Hause", "Bei der Arbeit"],
+              "a": 0
+            },
+            {
+              "q": "Was kauft Tom?",
+              "o": ["Milch und Eier", "Brot und Käse", "Obst"],
+              "a": 1
+            }
+          ]
+        },
+        {
+          "lines": [
+            [
+              "A",
+              "Die Bibliothek ist von Montag bis Freitag von neun bis achtzehn Uhr geöffnet. Am Samstag schließen wir schon um vierzehn Uhr."
+            ]
+          ],
+          "items": [
+            {
+              "q": "Bis wann ist die Bibliothek am Freitag offen?",
+              "o": ["14 Uhr", "18 Uhr", "19 Uhr"],
+              "a": 1
+            },
+            {
+              "q": "Was ist am Samstag anders?",
+              "o": ["Sie ist geschlossen.", "Sie schließt um 14 Uhr.", "Sie öffnet um 14 Uhr."],
+              "a": 1
+            }
+          ]
+        }
+      ],
+      "writing": {
+        "task": "Sie sind krank und können nicht zur Arbeit kommen. Schreiben Sie Ihrer Chefin eine kurze E-Mail: Was haben Sie? Wann kommen Sie wieder? (ca. 30 Wörter)",
+        "points": ["Was hat die Person? (Krankheit)", "Wann kommt sie wieder?"]
+      },
+      "speaking": {
+        "task": "Stellen Sie sich vor und erzählen Sie von Ihrem Tag: Wann stehen Sie auf? Was machen Sie am Vormittag und am Abend?",
+        "points": ["Sich vorstellen", "Wann aufstehen?", "Vormittag und Abend"]
+      }
+    },
+    {
+      "grammar": [
+        {
+          "q": "___ du heute Zeit?",
+          "o": ["Hast", "Habt", "Hat"],
+          "a": 0
+        },
+        {
+          "q": "Das ist ___ Schwester. Sie heißt Mona.",
+          "o": ["mein", "meine", "meinen"],
+          "a": 1
+        },
+        {
+          "q": "Ich möchte ___ Kaffee, bitte.",
+          "o": ["eine", "ein", "einen"],
+          "a": 2
+        },
+        {
+          "q": "___ kommst du? – Aus Ägypten.",
+          "o": ["Woher", "Wohin", "Wo"],
+          "a": 0
+        },
+        {
+          "q": "Wir ___ am Sonntag lange schlafen.",
+          "o": ["kann", "können", "könnt"],
+          "a": 1
+        },
+        {
+          "q": "Der Kurs beginnt ___ neun Uhr.",
+          "o": ["um", "am", "im"],
+          "a": 0
+        },
+        {
+          "q": "Der Wecker klingelt und ich stehe sofort ___.",
+          "o": ["ein", "ab", "auf"],
+          "a": 2
+        },
+        {
+          "q": "Der Film ist langweilig. Ich finde ihn ___ gut.",
+          "o": ["kein", "nicht", "nichts"],
+          "a": 1
+        }
+      ],
+      "reading": {
+        "text": "Hallo Karim,\nam Samstag habe ich Geburtstag. Ich mache eine kleine Feier bei mir zu Hause. Wir fangen um 16 Uhr an. Es gibt Kuchen und Saft, und am Abend grillen wir im Garten. Kannst du bitte einen Salat mitbringen? Du kannst mit dem Bus Nummer 12 kommen, die Haltestelle ist vor meinem Haus.\nBis Samstag!\nLisa",
+        "items": [
+          {
+            "q": "Die Feier ist in einem Restaurant.",
+            "o": ["richtig", "falsch"],
+            "a": 1
+          },
+          {
+            "q": "Die Feier beginnt am Nachmittag.",
+            "o": ["richtig", "falsch"],
+            "a": 0
+          },
+          {
+            "q": "Karim soll einen Salat mitbringen.",
+            "o": ["richtig", "falsch"],
+            "a": 0
+          },
+          {
+            "q": "Wie kann Karim zu Lisa kommen?",
+            "o": ["Mit dem Zug", "Mit dem Bus", "Mit der U-Bahn"],
+            "a": 1
+          }
+        ]
+      },
+      "listening": [
+        {
+          "lines": [
+            [
+              "A",
+              "Guten Tag, hier ist die Sprachschule Müller. Ihr Kurs ist heute nicht im Raum drei. Bitte kommen Sie in den Raum sieben im zweiten Stock."
+            ]
+          ],
+          "items": [
+            {
+              "q": "Wer spricht?",
+              "o": ["Eine Arztpraxis", "Eine Sprachschule", "Ein Hotel"],
+              "a": 1
+            },
+            {
+              "q": "Wo ist der Kurs heute?",
+              "o": ["In Raum 2", "In Raum 3", "In Raum 7"],
+              "a": 2
+            }
+          ]
+        },
+        {
+          "lines": [
+            ["A", "Guten Tag, was kostet dieser Pullover?"],
+            ["B", "Der blaue kostet dreißig Euro, der rote nur zwanzig."],
+            ["A", "Gut, dann nehme ich den roten. Haben Sie ihn auch in Größe M?"],
+            ["B", "Ja, hier bitte."]
+          ],
+          "items": [
+            {
+              "q": "Was kostet der rote Pullover?",
+              "o": ["20 Euro", "30 Euro", "50 Euro"],
+              "a": 0
+            },
+            {
+              "q": "Welchen Pullover kauft die Person?",
+              "o": ["Den blauen", "Den roten", "Keinen"],
+              "a": 1
+            }
+          ]
+        }
+      ],
+      "writing": {
+        "task": "Sie möchten am Samstag mit einem Freund Fußball spielen. Schreiben Sie ihm eine kurze Nachricht: Wann und wo treffen Sie sich? Was soll er mitbringen? (ca. 30 Wörter)",
+        "points": ["Wann treffen sie sich?", "Wo treffen sie sich?", "Was soll der Freund mitbringen?"]
+      },
+      "speaking": {
+        "task": "Erzählen Sie von Ihrer Familie und Ihrer Wohnung: Wer gehört zu Ihrer Familie? Wie viele Zimmer hat Ihre Wohnung? Was machen Sie am Wochenende zusammen?",
+        "points": ["Familie", "Wohnung und Zimmer", "Wochenende zusammen"]
+      }
+    },
+    {
+      "grammar": [
+        {
+          "q": "Meine Eltern ___ in Kairo.",
+          "o": ["wohnt", "wohnen", "wohnst"],
+          "a": 1
+        },
+        {
+          "q": "Hast du Geschwister? – Ja, ich habe ___ Bruder.",
+          "o": ["ein", "eine", "einen"],
+          "a": 2
+        },
+        {
+          "q": "___ ist dein Geburtstag? – Im Mai.",
+          "o": ["Wann", "Wo", "Wer"],
+          "a": 0
+        },
+        {
+          "q": "Nach dem Essen ___ wir einen Tee.",
+          "o": ["trinkt", "trinkst", "trinken"],
+          "a": 2
+        },
+        {
+          "q": "Ich fahre jeden Tag ___ dem Bus zur Arbeit.",
+          "o": ["zu", "mit", "auf"],
+          "a": 1
+        },
+        {
+          "q": "Das ist Herr Weber und das ist ___ Frau.",
+          "o": ["sein", "seine", "seinen"],
+          "a": 1
+        },
+        {
+          "q": "Am Sonntag bin ich zu Hause. Ich arbeite ___.",
+          "o": ["nicht", "kein", "keine"],
+          "a": 0
+        },
+        {
+          "q": "___ Sie bitte das Formular aus!",
+          "o": ["Füllt", "Füllen", "Füll"],
+          "a": 1
+        }
+      ],
+      "reading": {
+        "text": "Liebe Eltern,\nam Mittwoch machen wir mit der Klasse einen Ausflug in den Zoo. Wir treffen uns um halb neun vor der Schule und fahren mit dem Zug. Ihr Kind braucht feste Schuhe, ein Brot und etwas zu trinken. Der Ausflug kostet 8 Euro. Um 15 Uhr sind wir wieder an der Schule.\nViele Grüße\nAnna Koch",
+        "items": [
+          {
+            "q": "Die Klasse fährt am Mittwoch in den Zoo.",
+            "o": ["richtig", "falsch"],
+            "a": 0
+          },
+          {
+            "q": "Die Kinder treffen sich am Bahnhof.",
+            "o": ["richtig", "falsch"],
+            "a": 1
+          },
+          {
+            "q": "Die Kinder brauchen etwas zu trinken.",
+            "o": ["richtig", "falsch"],
+            "a": 0
+          },
+          {
+            "q": "Wann kommt die Klasse zurück?",
+            "o": ["Um 8:30 Uhr", "Um 13 Uhr", "Um 15 Uhr"],
+            "a": 2
+          }
+        ]
+      },
+      "listening": [
+        {
+          "lines": [
+            [
+              "A",
+              "Guten Tag, Frau Salem, hier ist die Zahnarztpraxis Berger. Ihr Termin am Dienstag um zehn Uhr geht leider nicht. Können Sie am Mittwoch um elf Uhr kommen? Bitte rufen Sie uns an."
+            ]
+          ],
+          "items": [
+            {
+              "q": "Wer ruft an?",
+              "o": ["Eine Schule", "Eine Zahnarztpraxis", "Eine Freundin"],
+              "a": 1
+            },
+            {
+              "q": "Wann ist der neue Termin?",
+              "o": ["Am Dienstag um 10 Uhr", "Am Mittwoch um 10 Uhr", "Am Mittwoch um 11 Uhr"],
+              "a": 2
+            }
+          ]
+        },
+        {
+          "lines": [
+            ["A", "Entschuldigung, wo ist hier die Post?"],
+            ["B", "Gehen Sie geradeaus und dann die zweite Straße links. Die Post ist neben der Bäckerei."],
+            ["A", "Ist das weit?"],
+            ["B", "Nein, nur fünf Minuten zu Fuß."]
+          ],
+          "items": [
+            {
+              "q": "Wo ist die Post?",
+              "o": ["Neben der Bäckerei", "Neben dem Bahnhof", "Neben der Schule"],
+              "a": 0
+            },
+            {
+              "q": "Wie lange geht man zu Fuß?",
+              "o": ["2 Minuten", "5 Minuten", "15 Minuten"],
+              "a": 1
+            }
+          ]
+        }
+      ],
+      "writing": {
+        "task": "Sie möchten eine Freundin zum Essen einladen. Schreiben Sie ihr eine kurze Nachricht: An welchem Tag und um wie viel Uhr? Was kochen Sie? (ca. 30 Wörter)",
+        "points": ["An welchem Tag?", "Um wie viel Uhr?", "Was wird gekocht?"]
+      },
+      "speaking": {
+        "task": "Erzählen Sie vom Einkaufen und Essen: Wo kaufen Sie ein? Was essen und trinken Sie gern? Was essen Sie zum Frühstück?",
+        "points": ["Wo einkaufen?", "Was isst und trinkt die Person gern?", "Frühstück"]
+      }
+    }
+  ],
+  "A2": [
+    {
+      "grammar": [
+        {
+          "q": "Ich habe gestern meine Oma ___.",
+          "o": ["besucht", "besuchen", "besuchte"],
+          "a": 0
+        },
+        {
+          "q": "Wenn ich Zeit habe, ___ Sport.",
+          "o": ["mache ich", "ich mache", "machen ich"],
+          "a": 0
+        },
+        {
+          "q": "Ich gebe ___ Freund das Buch.",
+          "o": ["meinen", "meinem", "mein"],
+          "a": 1
+        },
+        {
+          "q": "Sie wohnt seit drei Jahren ___ Berlin.",
+          "o": ["nach", "in", "zu"],
+          "a": 1
+        },
+        {
+          "q": "Das Wetter ist heute ___ als gestern.",
+          "o": ["gut", "besser", "am besten"],
+          "a": 1
+        },
+        {
+          "q": "Ich interessiere mich sehr ___ Musik.",
+          "o": ["für", "an", "über"],
+          "a": 0
+        },
+        {
+          "q": "Kannst du mir sagen, ___ du morgen kommst?",
+          "o": ["dass", "ob", "als"],
+          "a": 1
+        },
+        {
+          "q": "Früher ___ wir auf dem Land.",
+          "o": ["wohnten", "wohnen", "gewohnt"],
+          "a": 0
+        }
+      ],
+      "reading": {
+        "text": "Hallo Sami,\nendlich habe ich eine neue Wohnung gefunden! Sie ist größer als die alte und hat sogar einen kleinen Garten. Leider ist sie weiter weg von meiner Arbeit, deshalb fahre ich jetzt mit dem Zug. Am 15. Mai ziehe ich um. Kannst du mir helfen? Ich brauche jemanden mit einem Auto. Danach lade ich dich zum Essen ein!\nLiebe Grüße\nJonas",
+        "items": [
+          {
+            "q": "Die neue Wohnung ist kleiner als die alte.",
+            "o": ["richtig", "falsch"],
+            "a": 1
+          },
+          {
+            "q": "Jonas fährt jetzt mit dem Zug zur Arbeit.",
+            "o": ["richtig", "falsch"],
+            "a": 0
+          },
+          {
+            "q": "Jonas zieht im Mai um.",
+            "o": ["richtig", "falsch"],
+            "a": 0
+          },
+          {
+            "q": "Warum schreibt Jonas an Sami?",
+            "o": ["Er sucht eine Wohnung.", "Er braucht Hilfe mit einem Auto.", "Er möchte einen Garten kaufen."],
+            "a": 1
+          }
+        ]
+      },
+      "listening": [
+        {
+          "lines": [
+            [
+              "A",
+              "Liebe Kundinnen und Kunden, heute sind alle Getränke zwanzig Prozent billiger. Das Angebot gilt nur bis achtzehn Uhr."
+            ]
+          ],
+          "items": [
+            {
+              "q": "Was ist heute billiger?",
+              "o": ["Obst", "Getränke", "Brot"],
+              "a": 1
+            },
+            {
+              "q": "Bis wann gilt das Angebot?",
+              "o": ["Bis 18 Uhr", "Bis 20 Uhr", "Den ganzen Tag"],
+              "a": 0
+            }
+          ]
+        },
+        {
+          "lines": [
+            ["A", "Praxis Weber, guten Tag."],
+            ["B", "Guten Tag, ich brauche einen Termin. Ich habe seit drei Tagen Halsschmerzen."],
+            ["A", "Können Sie morgen um neun Uhr kommen?"],
+            ["B", "Morgen früh arbeite ich. Geht es auch am Nachmittag?"],
+            ["A", "Ja, um fünfzehn Uhr dreißig."]
+          ],
+          "items": [
+            {
+              "q": "Was hat die Person?",
+              "o": ["Kopfschmerzen", "Halsschmerzen", "Fieber"],
+              "a": 1
+            },
+            {
+              "q": "Wann ist der Termin?",
+              "o": ["Morgen um 9 Uhr", "Morgen um 15:30 Uhr", "Heute um 15:30 Uhr"],
+              "a": 1
+            }
+          ]
+        }
+      ],
+      "writing": {
+        "task": "Sie haben am Wochenende Geburtstag gefeiert. Schreiben Sie einer Freundin, die nicht kommen konnte: Wer war da? Was haben Sie gemacht? Was war Ihr schönstes Geschenk? (ca. 50 Wörter)",
+        "points": ["Wer war da?", "Was haben sie gemacht?", "Das schönste Geschenk"]
+      },
+      "speaking": {
+        "task": "Erzählen Sie: Wie war Ihre Kindheit? Wo haben Sie gewohnt, was haben Sie gern gemacht?",
+        "points": ["Wo hat die Person als Kind gewohnt?", "Was hat sie gern gemacht?"]
+      }
+    },
+    {
+      "grammar": [
+        {
+          "q": "Gestern ___ wir mit dem Zug nach Köln gefahren.",
+          "o": ["haben", "sind", "werden"],
+          "a": 1
+        },
+        {
+          "q": "Ich bleibe heute zu Hause, weil ich müde ___.",
+          "o": ["bin", "bist", "sein"],
+          "a": 0
+        },
+        {
+          "q": "Das Geschenk ist für ___ Bruder.",
+          "o": ["meinem", "mein", "meinen"],
+          "a": 2
+        },
+        {
+          "q": "Ich stelle die Blumen auf ___ Tisch.",
+          "o": ["dem", "den", "der"],
+          "a": 1
+        },
+        {
+          "q": "Im Sommer ist es in Kairo ___ als in Hamburg.",
+          "o": ["warm", "am wärmsten", "wärmer"],
+          "a": 2
+        },
+        {
+          "q": "Ich freue mich schon ___ das Wochenende.",
+          "o": ["auf", "an", "mit"],
+          "a": 0
+        },
+        {
+          "q": "Weißt du, ___ der Film anfängt? – Um acht.",
+          "o": ["wann", "wenn", "als"],
+          "a": 0
+        },
+        {
+          "q": "Als Kind ___ ich nicht allein in die Stadt fahren. Meine Eltern haben es verboten.",
+          "o": ["darf", "durfte", "gedurft"],
+          "a": 1
+        }
+      ],
+      "reading": {
+        "text": "Liebe Nachbarinnen und Nachbarn,\nam Freitag, dem 12. Juni, wird in unserem Haus die Heizung repariert. Deshalb gibt es von 8 bis 14 Uhr kein warmes Wasser. Die Handwerker müssen auch kurz in jede Wohnung. Wenn Sie an diesem Tag nicht zu Hause sind, geben Sie Ihren Schlüssel bitte bis Donnerstagabend bei mir ab. Haben Sie Fragen? Sie erreichen mich jeden Tag bis 18 Uhr am Telefon.\nMit freundlichen Grüßen\nPeter Brandt, Hausmeister",
+        "items": [
+          {
+            "q": "Am Freitag gibt es den ganzen Tag kein warmes Wasser.",
+            "o": ["richtig", "falsch"],
+            "a": 1
+          },
+          {
+            "q": "Die Handwerker kommen in alle Wohnungen.",
+            "o": ["richtig", "falsch"],
+            "a": 0
+          },
+          {
+            "q": "Man kann Herrn Brandt auch um 20 Uhr anrufen.",
+            "o": ["richtig", "falsch"],
+            "a": 1
+          },
+          {
+            "q": "Was soll man tun, wenn man am Freitag nicht da ist?",
+            "o": ["Herrn Brandt den Schlüssel geben", "Einen neuen Termin machen", "Die Heizung selbst ausschalten"],
+            "a": 0
+          }
+        ]
+      },
+      "listening": [
+        {
+          "lines": [
+            [
+              "A",
+              "Achtung an Gleis vier: Der Zug nach München hat heute dreißig Minuten Verspätung. Bitte achten Sie auf die Anzeige."
+            ]
+          ],
+          "items": [
+            {
+              "q": "Wohin fährt der Zug?",
+              "o": ["Nach Berlin", "Nach Köln", "Nach München"],
+              "a": 2
+            },
+            {
+              "q": "Was ist das Problem?",
+              "o": ["Der Zug kommt später.", "Der Zug fährt von einem anderen Gleis.", "Der Zug fällt aus."],
+              "a": 0
+            }
+          ]
+        },
+        {
+          "lines": [
+            ["A", "Und, wie war euer Urlaub an der Ostsee?"],
+            ["B", "Schön, aber das Wetter war leider schlecht. Es hat fast jeden Tag geregnet."],
+            ["A", "Oh, das tut mir leid. Was habt ihr dann gemacht?"],
+            ["B", "Wir haben viele Museen besucht und jeden Abend zusammen gekocht."]
+          ],
+          "items": [
+            {
+              "q": "Wie war das Wetter?",
+              "o": ["Es war heiß.", "Es hat oft geregnet.", "Es hat geschneit."],
+              "a": 1
+            },
+            {
+              "q": "Was haben sie im Urlaub gemacht?",
+              "o": ["Sie haben Museen besucht.", "Sie sind viel geschwommen.", "Sie sind früher nach Hause gefahren."],
+              "a": 0
+            }
+          ]
+        }
+      ],
+      "writing": {
+        "task": "Sie waren letzte Woche krank und konnten nicht zum Deutschkurs kommen. Schreiben Sie einer Freundin aus dem Kurs: Was hatten Sie? Was haben Sie zu Hause gemacht? Worum bitten Sie sie? (ca. 50 Wörter)",
+        "points": ["Was hatte die Person? (Krankheit)", "Was hat sie zu Hause gemacht?", "Eine Bitte an die Freundin"]
+      },
+      "speaking": {
+        "task": "Erzählen Sie von Ihrer letzten Reise: Wohin sind Sie gefahren? Mit wem? Was haben Sie dort gemacht und was hat Ihnen gefallen?",
+        "points": ["Wohin und mit wem?", "Was hat die Person dort gemacht?", "Was hat ihr gefallen?"]
+      }
+    },
+    {
+      "grammar": [
+        {
+          "q": "Wir haben uns im Urlaub gut ___.",
+          "o": ["erholt", "erholen", "erholte"],
+          "a": 0
+        },
+        {
+          "q": "Er kommt heute nicht, ___ er keine Zeit hat.",
+          "o": ["denn", "weil", "deshalb"],
+          "a": 1
+        },
+        {
+          "q": "Das Kleid gefällt ___ sehr. Ich nehme es.",
+          "o": ["mich", "ich", "mir"],
+          "a": 2
+        },
+        {
+          "q": "Das Bild hängt an ___ Wand.",
+          "o": ["die", "der", "den"],
+          "a": 1
+        },
+        {
+          "q": "Von allen Städten gefällt mir Wien ___.",
+          "o": ["am besten", "besser", "gut"],
+          "a": 0
+        },
+        {
+          "q": "Wir warten schon seit zwanzig Minuten ___ den Bus.",
+          "o": ["auf", "an", "für"],
+          "a": 0
+        },
+        {
+          "q": "___ ich ein Kind war, hatten wir einen Hund.",
+          "o": ["Wenn", "Als", "Wann"],
+          "a": 1
+        },
+        {
+          "q": "Es ist kalt. Du ___ eine warme Jacke anziehen.",
+          "o": ["sollte", "solltet", "solltest"],
+          "a": 2
+        }
+      ],
+      "reading": {
+        "text": "Hallo zusammen,\nunser Sportverein sucht neue Mitglieder! Jeden Dienstag und Donnerstag spielen wir von 18 bis 20 Uhr Volleyball in der Halle am Stadtpark. Sie müssen nicht gut spielen können, bei uns lernen auch Anfänger schnell. Die ersten zwei Male sind kostenlos, danach zahlt man 12 Euro im Monat. Bringen Sie bitte Sportschuhe für die Halle mit. In den Schulferien ist kein Training.\nBis bald!\nMarkus Lange",
+        "items": [
+          {
+            "q": "Man kann zweimal pro Woche trainieren.",
+            "o": ["richtig", "falsch"],
+            "a": 0
+          },
+          {
+            "q": "Nur gute Spieler dürfen mitmachen.",
+            "o": ["richtig", "falsch"],
+            "a": 1
+          },
+          {
+            "q": "Auch in den Schulferien gibt es Training.",
+            "o": ["richtig", "falsch"],
+            "a": 1
+          },
+          {
+            "q": "Was kostet das erste Training?",
+            "o": ["2 Euro", "12 Euro", "Nichts"],
+            "a": 2
+          }
+        ]
+      },
+      "listening": [
+        {
+          "lines": [
+            [
+              "A",
+              "Hallo Nadia, hier ist Paul. Ich stehe noch im Stau und komme erst um halb acht. Geh bitte schon ins Restaurant, ich habe einen Tisch am Fenster reserviert. Bis gleich!"
+            ]
+          ],
+          "items": [
+            {
+              "q": "Warum kommt Paul später?",
+              "o": ["Er hat den Bus verpasst.", "Er muss länger arbeiten.", "Er steht im Stau."],
+              "a": 2
+            },
+            {
+              "q": "Was soll Nadia tun?",
+              "o": ["Schon ins Restaurant gehen", "Vor dem Restaurant warten", "Einen Tisch reservieren"],
+              "a": 0
+            }
+          ]
+        },
+        {
+          "lines": [
+            ["A", "Guten Tag, ich habe diese Kaffeemaschine letzte Woche gekauft, aber sie funktioniert nicht."],
+            ["B", "Das tut mir leid. Haben Sie die Rechnung dabei?"],
+            ["A", "Ja, hier. Kann ich mein Geld zurückbekommen?"],
+            ["B", "Natürlich. Oder möchten Sie lieber ein neues Gerät?"],
+            ["A", "Nein danke, lieber das Geld."]
+          ],
+          "items": [
+            {
+              "q": "Was ist das Problem?",
+              "o": ["Die Maschine war zu teuer.", "Die Maschine ist kaputt.", "Die Rechnung fehlt."],
+              "a": 1
+            },
+            {
+              "q": "Was möchte die Person?",
+              "o": ["Ihr Geld zurück", "Eine neue Maschine", "Eine Reparatur"],
+              "a": 0
+            }
+          ]
+        }
+      ],
+      "writing": {
+        "task": "Sie sind in eine neue Wohnung umgezogen. Schreiben Sie einem Freund: Wie ist die Wohnung? Wer hat Ihnen beim Umzug geholfen? Wann kann er Sie besuchen? (ca. 50 Wörter)",
+        "points": ["Wie ist die Wohnung?", "Wer hat beim Umzug geholfen?", "Wann kann der Freund kommen?"]
+      },
+      "speaking": {
+        "task": "Erzählen Sie von einem Fest in Ihrer Familie: Was haben Sie gefeiert? Wer war da? Was haben Sie gegessen und gemacht?",
+        "points": ["Welches Fest?", "Wer war da?", "Was haben sie gegessen und gemacht?"]
+      }
+    }
+  ],
+  "B1": [
+    {
+      "grammar": [
+        {
+          "q": "Das Buch, ___ ich gerade lese, ist sehr spannend.",
+          "o": ["das", "den", "dem"],
+          "a": 0
+        },
+        {
+          "q": "Ich würde gern mitkommen, aber ich muss heute arbeiten und ___ leider keine Zeit.",
+          "o": ["hätte", "habe", "hatte"],
+          "a": 1
+        },
+        {
+          "q": "Nachdem er gegessen ___, ging er spazieren.",
+          "o": ["hat", "war", "hatte"],
+          "a": 2
+        },
+        {
+          "q": "Das Haus muss dringend ___ werden.",
+          "o": ["renoviert", "renovieren", "renovierte"],
+          "a": 0
+        },
+        {
+          "q": "Statt zu arbeiten, ___ er den ganzen Tag.",
+          "o": ["schlief", "schlafen", "geschlafen"],
+          "a": 0
+        },
+        {
+          "q": "(formell, geschrieben) Während ___ Urlaubs habe ich viel gelesen.",
+          "o": ["dem", "des", "den"],
+          "a": 1
+        },
+        {
+          "q": "Sie spricht so leise, ___ man sie kaum versteht.",
+          "o": ["damit", "weil", "dass"],
+          "a": 2
+        },
+        {
+          "q": "Ich gewöhne mich langsam ___ das Wetter hier.",
+          "o": ["an", "auf", "mit"],
+          "a": 0
+        }
+      ],
+      "reading": {
+        "text": "Immer mehr Menschen in Deutschland engagieren sich ehrenamtlich – sie arbeiten also ohne Bezahlung für andere. Besonders beliebt sind Sportvereine, die Hilfe für ältere Menschen und Projekte für Geflüchtete. Viele Ehrenamtliche sagen, dass sie dadurch neue Freunde finden und sich weniger allein fühlen. Für Zugewanderte ist ein Ehrenamt außerdem eine gute Möglichkeit, die Sprache im Alltag zu üben. Kritisch wird es allerdings, wenn Ehrenamtliche Aufgaben übernehmen, für die eigentlich bezahlte Fachkräfte nötig wären.",
+        "items": [
+          {
+            "q": "Ehrenamtliche bekommen für ihre Arbeit Geld.",
+            "o": ["richtig", "falsch"],
+            "a": 1
+          },
+          {
+            "q": "Was sagen viele Ehrenamtliche?",
+            "o": ["Sie finden neue Freunde.", "Sie verdienen besser.", "Sie haben weniger Freizeit."],
+            "a": 0
+          },
+          {
+            "q": "Warum ist ein Ehrenamt für Zugewanderte gut?",
+            "o": [
+              "Sie bekommen schneller ein Visum.",
+              "Sie können im Alltag Deutsch üben.",
+              "Sie müssen keinen Kurs besuchen."
+            ],
+            "a": 1
+          },
+          {
+            "q": "Was wird kritisiert?",
+            "o": [
+              "Dass es zu wenige Vereine gibt.",
+              "Dass Ehrenamtliche manchmal bezahlte Fachkräfte ersetzen.",
+              "Dass ältere Menschen keine Hilfe wollen."
+            ],
+            "a": 1
+          }
+        ]
+      },
+      "listening": [
+        {
+          "lines": [
+            [
+              "A",
+              "Liebe Fahrgäste, wegen Bauarbeiten fährt die S-Bahn zwischen Hauptbahnhof und Flughafen am Wochenende nicht. Bitte nutzen Sie die Ersatzbusse vor dem Bahnhof. Die Fahrt dauert etwa zwanzig Minuten länger."
+            ]
+          ],
+          "items": [
+            {
+              "q": "Warum fährt die S-Bahn nicht?",
+              "o": ["Wegen eines Streiks", "Wegen Bauarbeiten", "Wegen des Wetters"],
+              "a": 1
+            },
+            {
+              "q": "Was sollen die Fahrgäste tun?",
+              "o": ["Ein Taxi nehmen", "Die Ersatzbusse nutzen", "Am Montag fahren"],
+              "a": 1
+            }
+          ]
+        },
+        {
+          "lines": [
+            ["A", "Wie findest du eigentlich dein neues Team?"],
+            [
+              "B",
+              "Die Kollegen sind total nett. Nur die Besprechungen sind mir zu lang – manchmal sitzen wir zwei Stunden zusammen, ohne etwas zu entscheiden."
+            ],
+            ["A", "Hast du das schon deinem Chef gesagt?"],
+            ["B", "Noch nicht, aber nächste Woche haben wir ein Feedbackgespräch. Da spreche ich es an."]
+          ],
+          "items": [
+            {
+              "q": "Was stört die Person?",
+              "o": ["Die Kollegen", "Die langen Besprechungen", "Das Gehalt"],
+              "a": 1
+            },
+            {
+              "q": "Was plant sie?",
+              "o": ["Sie kündigt.", "Sie spricht im Feedbackgespräch darüber.", "Sie wechselt das Team."],
+              "a": 1
+            }
+          ]
+        }
+      ],
+      "writing": {
+        "task": "In einem Forum wird diskutiert: „Sollte jeder Jugendliche ein Jahr ehrenamtlich arbeiten?“ Schreiben Sie Ihre Meinung mit Gründen und einem Beispiel. (ca. 80 Wörter)",
+        "points": ["Eigene Meinung zum ehrenamtlichen Jahr", "Gründe", "Ein Beispiel"]
+      },
+      "speaking": {
+        "task": "Sie möchten mit einer Kollegin ein Abschiedsgeschenk für Ihren Chef organisieren. Machen Sie Vorschläge: Was schenken Sie? Wer kümmert sich um was? Begründen Sie.",
+        "points": ["Vorschläge für das Geschenk", "Wer kümmert sich um was?", "Begründung"]
+      }
+    },
+    {
+      "grammar": [
+        {
+          "q": "Das ist die Kollegin, mit ___ ich das Projekt gemacht habe.",
+          "o": ["der", "die", "den"],
+          "a": 0
+        },
+        {
+          "q": "Wenn ich mehr Geld ___, würde ich eine Weltreise machen.",
+          "o": ["habe", "hätte", "hatte"],
+          "a": 1
+        },
+        {
+          "q": "Bevor sie zur Arbeit ging, ___ sie schon Sport gemacht.",
+          "o": ["hat", "hatte", "war"],
+          "a": 1
+        },
+        {
+          "q": "In diesem Gebäude ___ gerade neue Büros gebaut.",
+          "o": ["wird", "werden", "worden"],
+          "a": 1
+        },
+        {
+          "q": "Je länger ich hier wohne, ___ besser gefällt mir die Stadt.",
+          "o": ["desto", "als", "so"],
+          "a": 0
+        },
+        {
+          "q": "___ des schlechten Wetters fand das Konzert draußen statt.",
+          "o": ["Obwohl", "Trotzdem", "Trotz"],
+          "a": 2
+        },
+        {
+          "q": "Er lernt jeden Tag, ___ die Prüfung zu bestehen.",
+          "o": ["damit", "um", "dass"],
+          "a": 1
+        },
+        {
+          "q": "Kannst du dich noch ___ unseren ersten Lehrer erinnern?",
+          "o": ["auf", "über", "an"],
+          "a": 2
+        }
+      ],
+      "reading": {
+        "text": "Viele Städte in Deutschland haben inzwischen sogenannte Bibliotheken der Dinge. Dort kann man keine Bücher, sondern Gegenstände ausleihen, zum Beispiel Bohrmaschinen, Zelte oder Nähmaschinen. Die Idee dahinter ist einfach: Viele Geräte braucht man nur ein- oder zweimal im Jahr, und trotzdem kauft sie fast jeder Haushalt. Wer leiht statt kauft, spart Geld und Platz und schont die Umwelt. Meistens zahlt man nur einen kleinen Jahresbeitrag. Schwierig ist allerdings, dass viele dieser Projekte von Freiwilligen geführt werden und deshalb nur an wenigen Stunden in der Woche geöffnet sind.",
+        "items": [
+          {
+            "q": "In einer Bibliothek der Dinge leiht man vor allem Bücher aus.",
+            "o": ["richtig", "falsch"],
+            "a": 1
+          },
+          {
+            "q": "Welcher Vorteil wird genannt?",
+            "o": [
+              "Man bekommt immer die neuesten Geräte.",
+              "Man spart Geld und Platz.",
+              "Man lernt, Geräte zu reparieren."
+            ],
+            "a": 1
+          },
+          {
+            "q": "Was bezahlt man meistens?",
+            "o": ["Einen kleinen Beitrag im Jahr", "Eine Gebühr für jedes Gerät", "Gar nichts"],
+            "a": 0
+          },
+          {
+            "q": "Was ist ein Problem?",
+            "o": ["Die Geräte sind oft kaputt.", "Es gibt zu wenige Kunden.", "Die Öffnungszeiten sind kurz."],
+            "a": 2
+          }
+        ]
+      },
+      "listening": [
+        {
+          "lines": [
+            [
+              "A",
+              "Und nun zum Wetter: Heute bleibt es im Süden sonnig und trocken bei bis zu achtundzwanzig Grad. Im Norden ziehen am Nachmittag Wolken auf, und am Abend kann es dort kräftige Gewitter geben. Morgen wird es im ganzen Land kühler."
+            ]
+          ],
+          "items": [
+            {
+              "q": "Wo kann es am Abend Gewitter geben?",
+              "o": ["Im Süden", "Im Norden", "Im ganzen Land"],
+              "a": 1
+            },
+            {
+              "q": "Wie wird das Wetter morgen?",
+              "o": ["Es wird wärmer.", "Es bleibt gleich.", "Es wird kühler."],
+              "a": 2
+            }
+          ]
+        },
+        {
+          "lines": [
+            ["A", "Du fährst jetzt mit dem Fahrrad zur Arbeit? Das sind doch zwölf Kilometer!"],
+            ["B", "Ja, seit zwei Monaten. Am Anfang war es anstrengend, aber inzwischen fühle ich mich viel fitter."],
+            ["A", "Und wenn es regnet?"],
+            ["B", "Dann nehme ich die Straßenbahn. Das Auto habe ich verkauft, das war mir einfach zu teuer."]
+          ],
+          "items": [
+            {
+              "q": "Wie fühlt sich die Person jetzt?",
+              "o": ["Fitter als vorher", "Oft müde", "Gestresst"],
+              "a": 0
+            },
+            {
+              "q": "Warum hat sie das Auto verkauft?",
+              "o": ["Weil es kaputt war.", "Weil sie umgezogen ist.", "Weil es zu viel gekostet hat."],
+              "a": 2
+            }
+          ]
+        }
+      ],
+      "writing": {
+        "task": "In einem Forum wird diskutiert: „Sollten Kinder unter zwölf Jahren ein eigenes Handy haben?“ Schreiben Sie Ihre Meinung mit Gründen und einem Beispiel. (ca. 80 Wörter)",
+        "points": ["Eigene Meinung zum Handy für Kinder", "Gründe", "Ein Beispiel"]
+      },
+      "speaking": {
+        "task": "Sie möchten mit einem Kollegen einen Ausflug für Ihren Deutschkurs planen. Machen Sie Vorschläge: Wohin fahren Sie? Wie kommen Sie dorthin? Wer kümmert sich um das Essen? Begründen Sie.",
+        "points": ["Wohin geht der Ausflug?", "Wie kommt man dorthin?", "Wer kümmert sich um das Essen?", "Begründung"]
+      }
+    },
+    {
+      "grammar": [
+        {
+          "q": "Das ist der Nachbar, ___ uns beim Umzug geholfen hat.",
+          "o": ["der", "den", "dem"],
+          "a": 0
+        },
+        {
+          "q": "___ Sie mir bitte sagen, wie ich zum Rathaus komme?",
+          "o": ["Konnten", "Könnten", "Gekonnt"],
+          "a": 1
+        },
+        {
+          "q": "Die Rechnung ___ schon gestern bezahlt.",
+          "o": ["wurde", "würde", "worden"],
+          "a": 0
+        },
+        {
+          "q": "Ich habe vergessen, die Tür ___.",
+          "o": ["abschließen", "abgeschlossen", "abzuschließen"],
+          "a": 2
+        },
+        {
+          "q": "Er ist erkältet. ___ geht er heute schwimmen.",
+          "o": ["Obwohl", "Trotzdem", "Weil"],
+          "a": 1
+        },
+        {
+          "q": "Sie arbeitet in einem Büro ___ der Nähe des Bahnhofs.",
+          "o": ["in", "an", "bei"],
+          "a": 0
+        },
+        {
+          "q": "Viele Leute ärgern sich ___ die lauten Autos.",
+          "o": ["auf", "über", "für"],
+          "a": 1
+        },
+        {
+          "q": "Das ist das Auto ___ Chefs.",
+          "o": ["meinem", "meinen", "meines"],
+          "a": 2
+        }
+      ],
+      "reading": {
+        "text": "Immer mehr Menschen kaufen ihre Lebensmittel direkt beim Bauernhof. Manche Höfe haben einen eigenen Laden, andere stellen Automaten auf, an denen man rund um die Uhr Eier, Milch oder Kartoffeln bekommt. Die Kunden schätzen vor allem, dass sie wissen, woher die Produkte kommen. Für die Landwirte lohnt es sich ebenfalls: Weil kein Händler dazwischen ist, bleibt ihnen mehr vom Verkaufspreis. Allerdings liegen viele Höfe weit außerhalb der Städte. Wer für ein paar Eier zwanzig Kilometer mit dem Auto fährt, tut der Umwelt damit keinen Gefallen. Einige Höfe liefern ihre Waren deshalb einmal in der Woche in die Stadt.",
+        "items": [
+          {
+            "q": "An den Automaten kann man auch nachts einkaufen.",
+            "o": ["richtig", "falsch"],
+            "a": 0
+          },
+          {
+            "q": "Was ist den Kunden besonders wichtig?",
+            "o": ["Dass die Produkte billiger sind", "Dass sie die Herkunft kennen", "Dass der Hof in der Nähe liegt"],
+            "a": 1
+          },
+          {
+            "q": "Warum bleibt den Landwirten mehr Geld?",
+            "o": [
+              "Weil sie höhere Preise verlangen",
+              "Weil sie mehr Produkte anbieten",
+              "Weil kein Händler mitverdient"
+            ],
+            "a": 2
+          },
+          {
+            "q": "Was machen einige Höfe für Kunden in der Stadt?",
+            "o": ["Sie bringen die Waren dorthin.", "Sie eröffnen dort neue Läden.", "Sie bezahlen ihnen die Fahrt."],
+            "a": 0
+          }
+        ]
+      },
+      "listening": [
+        {
+          "lines": [
+            [
+              "A",
+              "Liebe Hörerinnen und Hörer, am kommenden Samstag öffnet das neue Schwimmbad im Stadtteil Nord. Zur Eröffnung ist der Eintritt für alle frei. Ab Sonntag zahlen Erwachsene fünf Euro, Kinder unter sechs Jahren kommen weiterhin kostenlos hinein."
+            ]
+          ],
+          "items": [
+            {
+              "q": "Was kostet der Eintritt am Samstag?",
+              "o": ["Fünf Euro", "Nichts", "Das wird nicht gesagt."],
+              "a": 1
+            },
+            {
+              "q": "Für wen ist der Eintritt auch später kostenlos?",
+              "o": ["Für Kinder unter sechs", "Für alle Familien", "Für Leute aus dem Stadtteil"],
+              "a": 0
+            }
+          ]
+        },
+        {
+          "lines": [
+            ["A", "Stimmt es, dass du jetzt eine Weiterbildung machst?"],
+            ["B", "Ja, abends, zweimal in der Woche. Ich möchte später in der Buchhaltung arbeiten."],
+            ["A", "Ist das nicht zu viel neben dem Job?"],
+            [
+              "B",
+              "Manchmal schon. Aber meine Firma bezahlt den Kurs, und an diesen Abenden passt meine Mutter auf die Kinder auf."
+            ]
+          ],
+          "items": [
+            {
+              "q": "Was möchte die Person später machen?",
+              "o": ["In der Buchhaltung arbeiten", "Eine eigene Firma gründen", "Abends unterrichten"],
+              "a": 0
+            },
+            {
+              "q": "Wer bezahlt den Kurs?",
+              "o": ["Die Person selbst", "Die Mutter", "Die Firma"],
+              "a": 2
+            }
+          ]
+        }
+      ],
+      "writing": {
+        "task": "In einem Forum wird diskutiert: „Sollten Geschäfte auch am Sonntag geöffnet sein?“ Schreiben Sie Ihre Meinung mit Gründen und einem Beispiel. (ca. 80 Wörter)",
+        "points": ["Eigene Meinung zu Geschäften am Sonntag", "Gründe", "Ein Beispiel"]
+      },
+      "speaking": {
+        "task": "Sie möchten mit einer Nachbarin ein Sommerfest für Ihr Haus organisieren. Machen Sie Vorschläge: Wann und wo feiern Sie? Wer bringt was mit? Was machen Sie mit den Kindern? Begründen Sie.",
+        "points": ["Wann und wo ist das Fest?", "Wer bringt was mit?", "Etwas für die Kinder", "Begründung"]
+      }
+    }
+  ],
+  "B2": [
+    {
+      "grammar": [
+        {
+          "q": "Kaum ___ er angekommen, klingelte das Telefon.",
+          "o": ["war", "hatte", "ist"],
+          "a": 0
+        },
+        {
+          "q": "Die Ergebnisse ___ noch überprüft werden.",
+          "o": ["muss", "müssen", "müsse"],
+          "a": 1
+        },
+        {
+          "q": "Es ist noch unklar, ___ die Firma die Kosten übernimmt.",
+          "o": ["insofern", "inwieweit", "indem"],
+          "a": 1
+        },
+        {
+          "q": "Teilnehmende, ___ Anmeldung fehlt, werden nicht zugelassen.",
+          "o": ["deren", "dessen", "die"],
+          "a": 0
+        },
+        {
+          "q": "Er hätte bestanden, ___ er mehr gelernt hätte.",
+          "o": ["als", "ob", "wenn"],
+          "a": 2
+        },
+        {
+          "q": "Das Geld war knapp, aber man gab nicht auf: ___ der hohen Kosten wurde das Projekt fortgesetzt.",
+          "o": ["Aufgrund", "Ungeachtet", "Infolge"],
+          "a": 1
+        },
+        {
+          "q": "Die Regierung sieht sich gezwungen, die Steuern ___.",
+          "o": ["erhöhen", "zu erhöhen", "erhöht"],
+          "a": 1
+        },
+        {
+          "q": "Sie sagte, sie ___ leider keine Zeit. (Konjunktiv I)",
+          "o": ["hat", "habe", "hätte gehabt"],
+          "a": 1
+        }
+      ],
+      "reading": {
+        "text": "Künstliche Intelligenz verändert die Arbeitswelt schneller als erwartet. Routineaufgaben wie das Sortieren von Daten oder das Schreiben einfacher Berichte übernehmen zunehmend Programme. Fachleute warnen jedoch davor, daraus voreilig auf massenhafte Arbeitslosigkeit zu schließen. Historisch hätten technische Umbrüche zwar Berufe verdrängt, zugleich aber neue geschaffen. Entscheidend sei, ob Beschäftigte rechtzeitig weitergebildet würden. Hier sehen viele die Unternehmen in der Pflicht, denn gerade kleinere Betriebe investierten bislang kaum in die Qualifizierung ihrer Mitarbeitenden.",
+        "items": [
+          {
+            "q": "Laut Text übernehmen Programme vor allem Routineaufgaben.",
+            "o": ["richtig", "falsch"],
+            "a": 0
+          },
+          {
+            "q": "Wovor warnen die Fachleute?",
+            "o": [
+              "Vor zu viel Weiterbildung",
+              "Vor vorschnellen Schlüssen über Arbeitslosigkeit",
+              "Vor dem Einsatz von KI in Behörden"
+            ],
+            "a": 1
+          },
+          {
+            "q": "Was war laut Text historisch der Fall?",
+            "o": [
+              "Technik hat nur Arbeitsplätze vernichtet.",
+              "Es sind auch neue Berufe entstanden.",
+              "Es gab keine Veränderungen."
+            ],
+            "a": 1
+          },
+          {
+            "q": "Wen sehen viele in der Verantwortung?",
+            "o": ["Die Schulen", "Die Unternehmen", "Die Beschäftigten allein"],
+            "a": 1
+          }
+        ]
+      },
+      "listening": [
+        {
+          "lines": [
+            [
+              "A",
+              "Die Stadt plant, die Innenstadt ab dem kommenden Jahr weitgehend autofrei zu machen. Anwohnerinnen und Anwohner sowie Lieferdienste sollen weiterhin zufahren dürfen. Während Umweltverbände den Plan begrüßen, befürchten einige Geschäftsleute sinkende Umsätze."
+            ]
+          ],
+          "items": [
+            {
+              "q": "Wer darf weiterhin in die Innenstadt fahren?",
+              "o": ["Alle Autofahrer", "Anwohner und Lieferdienste", "Nur Busse"],
+              "a": 1
+            },
+            {
+              "q": "Wie reagieren einige Geschäftsleute?",
+              "o": ["Sie sind begeistert.", "Sie befürchten weniger Umsatz.", "Sie wollen umziehen."],
+              "a": 1
+            }
+          ]
+        },
+        {
+          "lines": [
+            ["A", "Ich halte Homeoffice auf Dauer für problematisch – der informelle Austausch geht verloren."],
+            [
+              "B",
+              "Das sehe ich differenzierter. Für konzentrierte Arbeit ist es ideal; man muss eben bewusst Gelegenheiten für Begegnungen schaffen."
+            ],
+            ["A", "Und wie soll das konkret aussehen?"],
+            ["B", "Zum Beispiel feste Teamtage im Büro, an denen Workshops stattfinden."]
+          ],
+          "items": [
+            {
+              "q": "Welche Position vertritt die zweite Person?",
+              "o": ["Sie lehnt Homeoffice ab.", "Sie sieht Vor- und Nachteile.", "Sie will nur noch im Büro arbeiten."],
+              "a": 1
+            },
+            {
+              "q": "Was schlägt sie vor?",
+              "o": ["Feste Teamtage im Büro", "Mehr Videokonferenzen", "Kürzere Arbeitszeiten"],
+              "a": 0
+            }
+          ]
+        }
+      ],
+      "writing": {
+        "task": "Ihre Stadt möchte die Innenstadt autofrei machen. Schreiben Sie einen Leserbrief an die Lokalzeitung: Nehmen Sie Stellung, nennen Sie Vor- und Nachteile und machen Sie einen eigenen Vorschlag. (ca. 150 Wörter)",
+        "points": ["Stellung zur autofreien Innenstadt", "Ein Vorteil", "Ein Nachteil", "Eigener Vorschlag"]
+      },
+      "speaking": {
+        "task": "Halten Sie einen kurzen Vortrag (ca. 2 Minuten): „Sollten Unternehmen ihren Mitarbeitenden Weiterbildung bezahlen müssen?“ Nennen Sie Argumente und Ihre Meinung.",
+        "points": ["Argumente zur bezahlten Weiterbildung", "Eigene Meinung"]
+      }
+    },
+    {
+      "grammar": [
+        {
+          "q": "Nicht nur die Preise, ___ auch die Löhne sind gestiegen.",
+          "o": ["aber", "sondern", "und"],
+          "a": 1
+        },
+        {
+          "q": "Der Vertrag muss bis Freitag ___ werden.",
+          "o": ["unterschreiben", "unterschrieben", "unterschreibt"],
+          "a": 1
+        },
+        {
+          "q": "Sie tut so, als ___ sie nichts gehört. (Konjunktiv II)",
+          "o": ["hätte", "hat", "wäre"],
+          "a": 0
+        },
+        {
+          "q": "Das ist ein Problem, ___ Lösung viel Zeit kostet.",
+          "o": ["deren", "dessen", "das"],
+          "a": 1
+        },
+        {
+          "q": "___ sie viel geübt hatte, war sie vor der Prüfung nervös.",
+          "o": ["Obwohl", "Trotzdem", "Dennoch"],
+          "a": 0
+        },
+        {
+          "q": "Die Frage lässt sich nicht einfach ___.",
+          "o": ["beantwortet", "zu beantworten", "beantworten"],
+          "a": 2
+        },
+        {
+          "q": "Er ist ___ angewiesen, dass ihm jemand hilft.",
+          "o": ["daran", "darauf", "damit"],
+          "a": 1
+        },
+        {
+          "q": "Er sagte, er ___ gestern krank gewesen. (Konjunktiv I)",
+          "o": ["sei", "ist", "war"],
+          "a": 0
+        }
+      ],
+      "reading": {
+        "text": "Immer mehr Betriebe erproben die Vier-Tage-Woche. Die Beschäftigten arbeiten dabei weniger Stunden, erhalten aber den vollen Lohn. Erste Pilotprojekte zeigen, dass die Produktivität in vielen Büros gleich bleibt, weil Besprechungen gekürzt und Abläufe vereinfacht werden. Auch die Zahl der Krankheitstage gehe mitunter zurück, heißt es in einem Bericht. Skeptisch äußern sich dagegen Vertreter von Branchen, in denen rund um die Uhr jemand anwesend sein muss, etwa in der Pflege. Dort lasse sich die gleiche Leistung nicht in kürzerer Zeit erbringen; man müsste also zusätzliches Personal einstellen, das schon heute fehlt.",
+        "items": [
+          {
+            "q": "Bei der beschriebenen Vier-Tage-Woche verdienen die Beschäftigten weniger.",
+            "o": ["richtig", "falsch"],
+            "a": 1
+          },
+          {
+            "q": "Warum bleibt die Produktivität in vielen Büros gleich?",
+            "o": [
+              "Weil die Beschäftigten pro Tag länger arbeiten.",
+              "Weil mehr Personal eingestellt wurde.",
+              "Weil Besprechungen kürzer und Abläufe einfacher wurden."
+            ],
+            "a": 2
+          },
+          {
+            "q": "Was steht im Text über die Krankheitstage?",
+            "o": ["Sie nehmen manchmal ab.", "Sie nehmen immer zu.", "Sie wurden nicht untersucht."],
+            "a": 0
+          },
+          {
+            "q": "Welches Problem gibt es in der Pflege?",
+            "o": [
+              "Die Löhne sind zu hoch.",
+              "Es wäre mehr Personal nötig, das jedoch fehlt.",
+              "Die Beschäftigten lehnen das Modell ab."
+            ],
+            "a": 1
+          }
+        ]
+      },
+      "listening": [
+        {
+          "lines": [
+            [
+              "A",
+              "Die Universität baut ihr Angebot an Onlineseminaren aus. Ab dem Wintersemester kann ein Drittel aller Veranstaltungen von zu Hause aus besucht werden. Die Studierendenvertretung begrüßt das, weist aber darauf hin, dass nicht alle über einen ruhigen Arbeitsplatz verfügen, und fordert zusätzliche Lernräume auf dem Campus."
+            ]
+          ],
+          "items": [
+            {
+              "q": "Was ändert sich ab dem Wintersemester?",
+              "o": [
+                "Alle Seminare finden online statt.",
+                "Ein Teil der Veranstaltungen wird online angeboten.",
+                "Die Studiengebühren steigen."
+              ],
+              "a": 1
+            },
+            {
+              "q": "Was fordert die Studierendenvertretung?",
+              "o": ["Mehr Lernräume", "Neue Computer", "Kürzere Semester"],
+              "a": 0
+            }
+          ]
+        },
+        {
+          "lines": [
+            ["A", "Ich kaufe Kleidung nur noch gebraucht. Die Modeindustrie verbraucht einfach zu viel Wasser."],
+            [
+              "B",
+              "Das finde ich lobenswert, aber ob es wirklich etwas bewirkt, bezweifle ich. Entscheidend wäre, dass die Hersteller strengere Vorgaben bekommen."
+            ],
+            ["A", "Das eine schließt das andere doch nicht aus."],
+            ["B", "Stimmt. Ich würde nur ungern die ganze Verantwortung auf die Kunden abwälzen."]
+          ],
+          "items": [
+            {
+              "q": "Was hält die zweite Person für entscheidend?",
+              "o": [
+                "Strengere Regeln für die Hersteller",
+                "Höhere Preise für Kleidung",
+                "Mehr Läden für gebrauchte Kleidung"
+              ],
+              "a": 0
+            },
+            {
+              "q": "Was möchte sie vermeiden?",
+              "o": [
+                "Dass gebrauchte Kleidung teurer wird",
+                "Dass es weniger Hersteller gibt",
+                "Dass allein die Kunden verantwortlich sind"
+              ],
+              "a": 2
+            }
+          ]
+        }
+      ],
+      "writing": {
+        "task": "Ihre Stadt überlegt, an allen Schulen kostenloses Mittagessen anzubieten. Schreiben Sie einen Leserbrief an die Lokalzeitung: Nehmen Sie Stellung, nennen Sie Vor- und Nachteile und machen Sie einen eigenen Vorschlag. (ca. 150 Wörter)",
+        "points": [
+          "Stellung zum kostenlosen Mittagessen an Schulen",
+          "Ein Vorteil",
+          "Ein Nachteil",
+          "Eigener Vorschlag"
+        ]
+      },
+      "speaking": {
+        "task": "Halten Sie einen kurzen Vortrag (ca. 2 Minuten): „Sollte der öffentliche Nahverkehr für alle kostenlos sein?“ Nennen Sie Argumente und Ihre Meinung.",
+        "points": ["Argumente zum kostenlosen Nahverkehr", "Eigene Meinung"]
+      }
+    },
+    {
+      "grammar": [
+        {
+          "q": "Weder der Chef ___ die Kollegin wusste davon.",
+          "o": ["oder", "noch", "und"],
+          "a": 1
+        },
+        {
+          "q": "Die ___ Preise machen vielen Familien Sorgen.",
+          "o": ["gestiegene", "steigende", "steigenden"],
+          "a": 2
+        },
+        {
+          "q": "Ohne deine Hilfe ___ ich den Zug sicher verpasst.",
+          "o": ["würde", "hätte", "wäre"],
+          "a": 1
+        },
+        {
+          "q": "Er soll die Unterlagen so schnell wie möglich ___.",
+          "o": ["einreichen", "einzureichen", "eingereicht"],
+          "a": 0
+        },
+        {
+          "q": "Das Konzert findet nur statt, ___ genügend Karten verkauft werden.",
+          "o": ["trotzdem", "sodass", "sofern"],
+          "a": 2
+        },
+        {
+          "q": "Der Erfolg des Projekts hängt ___ der Finanzierung ab.",
+          "o": ["von", "an", "mit"],
+          "a": 0
+        },
+        {
+          "q": "Die Sitzung, an ___ alle teilnahmen, dauerte drei Stunden.",
+          "o": ["die", "der", "deren"],
+          "a": 1
+        },
+        {
+          "q": "Das Formular ist bis Montag ___.",
+          "o": ["auszufüllen", "ausfüllen", "ausfüllend"],
+          "a": 0
+        }
+      ],
+      "reading": {
+        "text": "Viele Städte pflanzen inzwischen Bäume, begrünen Dächer und entfernen Asphalt. Der Grund sind die zunehmend heißen Sommer: Beton und Asphalt speichern die Wärme, sodass es in dicht bebauten Vierteln nachts deutlich wärmer bleibt als im Umland. Bäume spenden nicht nur Schatten, sondern kühlen die Luft auch, indem sie Wasser verdunsten. Fachleute geben allerdings zu bedenken, dass ein junger Baum diese Wirkung erst nach Jahrzehnten voll entfalte. Wichtiger als jede Neupflanzung sei es daher, alte Bäume zu erhalten. Gerade das scheitere jedoch oft daran, dass unter den Straßen Leitungen verlaufen und niemand auf Parkplätze verzichten will.",
+        "items": [
+          {
+            "q": "In dicht bebauten Vierteln kühlt es nachts stärker ab als im Umland.",
+            "o": ["richtig", "falsch"],
+            "a": 1
+          },
+          {
+            "q": "Wie kühlen Bäume laut Text die Luft?",
+            "o": ["Sie halten den Wind ab.", "Sie verdunsten Wasser.", "Sie speichern die Wärme."],
+            "a": 1
+          },
+          {
+            "q": "Was ist laut den Fachleuten am wichtigsten?",
+            "o": ["Alte Bäume zu erhalten", "Möglichst viele junge Bäume zu pflanzen", "Dächer zu begrünen"],
+            "a": 0
+          },
+          {
+            "q": "Was macht den Schutz alter Bäume schwierig?",
+            "o": ["Die Kosten für das Wasser", "Die Meinung der Anwohner", "Leitungen und Parkplätze"],
+            "a": 2
+          }
+        ]
+      },
+      "listening": [
+        {
+          "lines": [
+            [
+              "A",
+              "Die Stadtbibliothek verzichtet ab Januar auf Mahngebühren. Wer Bücher zu spät zurückbringt, muss künftig nichts mehr zahlen, kann aber so lange nichts Neues ausleihen. Die Leitung hofft, dass dadurch wieder mehr Familien mit geringem Einkommen die Bibliothek nutzen. Kritiker befürchten längere Wartezeiten bei beliebten Titeln."
+            ]
+          ],
+          "items": [
+            {
+              "q": "Was gilt künftig, wenn man ein Buch zu spät zurückbringt?",
+              "o": [
+                "Man zahlt eine höhere Gebühr.",
+                "Man verliert seinen Ausweis.",
+                "Man kann vorerst nichts ausleihen."
+              ],
+              "a": 2
+            },
+            {
+              "q": "Was befürchten die Kritiker?",
+              "o": [
+                "Dass man länger auf Bücher warten muss",
+                "Dass weniger Familien kommen",
+                "Dass die Bibliothek schließt"
+              ],
+              "a": 0
+            }
+          ]
+        },
+        {
+          "lines": [
+            [
+              "A",
+              "Unser Sohn will nach dem Abitur erst einmal ein Jahr ins Ausland. Ich finde, er verliert damit nur Zeit."
+            ],
+            ["B", "Das würde ich nicht so sehen. Viele wissen danach viel genauer, was sie studieren wollen."],
+            ["A", "Und wer bezahlt das Ganze?"],
+            ["B", "Unsere Tochter hat damals vor Ort gearbeitet. Wir haben nur den Flug übernommen."]
+          ],
+          "items": [
+            {
+              "q": "Welche Meinung hat die erste Person?",
+              "o": [
+                "Das Auslandsjahr ist verlorene Zeit.",
+                "Das Auslandsjahr ist zu gefährlich.",
+                "Das Auslandsjahr hilft bei der Studienwahl."
+              ],
+              "a": 0
+            },
+            {
+              "q": "Womit hat die Tochter ihren Aufenthalt vor allem bezahlt?",
+              "o": ["Mit einem Stipendium", "Mit eigener Arbeit", "Mit einem Kredit"],
+              "a": 1
+            }
+          ]
+        }
+      ],
+      "writing": {
+        "task": "Ihre Gemeinde möchte die Bibliothek schließen, um Geld zu sparen. Schreiben Sie einen Leserbrief an die Lokalzeitung: Nehmen Sie Stellung, nennen Sie Vor- und Nachteile und machen Sie einen eigenen Vorschlag. (ca. 150 Wörter)",
+        "points": ["Stellung zur Schließung der Bibliothek", "Ein Vorteil", "Ein Nachteil", "Eigener Vorschlag"]
+      },
+      "speaking": {
+        "task": "Halten Sie einen kurzen Vortrag (ca. 2 Minuten): „Sollten Hausaufgaben an Schulen abgeschafft werden?“ Nennen Sie Argumente und Ihre Meinung.",
+        "points": ["Argumente zu Hausaufgaben", "Eigene Meinung"]
+      }
+    }
+  ],
+  "C1": [
+    {
+      "grammar": [
+        {
+          "q": "Eigentlich fehlte das Geld, und doch: ___ der angespannten Haushaltslage wurde das Projekt bewilligt.",
+          "o": ["Ungeachtet", "Aufgrund", "Zwecks"],
+          "a": 0
+        },
+        {
+          "q": "Die bis Ende Mai ___ Anträge liegen bereits vor; mit der Arbeit daran beginnen wir morgen.",
+          "o": ["bearbeiteten", "zu bearbeitenden", "bearbeitende"],
+          "a": 1
+        },
+        {
+          "q": "Der Sprecher betonte, man ___ an einer Lösung. (indirekte Rede, Konjunktiv I)",
+          "o": ["arbeite", "arbeitet", "hätte gearbeitet"],
+          "a": 0
+        },
+        {
+          "q": "Die Mieten steigen weiter, ___ die Einkommen stagnieren.",
+          "o": ["zumal", "wohingegen", "sodass"],
+          "a": 1
+        },
+        {
+          "q": "Er ___ den Fehler bemerkt haben – so behauptet er jedenfalls.",
+          "o": ["soll", "will", "muss"],
+          "a": 1
+        },
+        {
+          "q": "Wir hätten das Problem früher erkennen ___.",
+          "o": ["müssen", "gemusst", "zu müssen"],
+          "a": 0
+        },
+        {
+          "q": "Die neue Regelung tritt im Herbst in ___.",
+          "o": ["Kraft", "Betracht", "Anspruch"],
+          "a": 0
+        },
+        {
+          "q": "Er hat die Prüfung bestanden, ___ niemand gerechnet hatte.",
+          "o": ["was", "womit", "worauf"],
+          "a": 1
+        }
+      ],
+      "reading": {
+        "text": "Lange galt Mehrsprachigkeit bei Kindern als Belastung. Inzwischen zeichnet die Forschung ein differenzierteres Bild: Wer mit zwei Sprachen aufwächst, mischt zwar anfangs Wörter, beherrscht aber in der Regel beide Systeme. Umstritten bleibt, ob Zweisprachigkeit allgemeine geistige Fähigkeiten fördert; frühere Befunde ließen sich in größeren Studien nicht immer bestätigen. Relativ gut belegt sei hingegen, dass sich Symptome einer Demenz bei lebenslang Zweisprachigen im Durchschnitt später zeigten; dass die Zweisprachigkeit selbst davor schütze, folge daraus nicht. Fachleute raten Familien jedenfalls, die Herkunftssprache keinesfalls aus Sorge vor Nachteilen aufzugeben.",
+        "items": [
+          {
+            "q": "Das Mischen von Wörtern ist laut Text ein Zeichen dafür, dass Kinder keine Sprache richtig lernen.",
+            "o": ["richtig", "falsch"],
+            "a": 1
+          },
+          {
+            "q": "Was gilt für mögliche geistige Vorteile der Zweisprachigkeit?",
+            "o": ["Sie sind eindeutig bewiesen.", "Sie sind umstritten.", "Es gibt keine Studien."],
+            "a": 1
+          },
+          {
+            "q": "Was ist laut Text relativ gut belegt?",
+            "o": [
+              "Demenzsymptome zeigen sich später.",
+              "Zweisprachige lernen schneller lesen.",
+              "Zweisprachigkeit verhindert Krankheiten."
+            ],
+            "a": 0
+          },
+          {
+            "q": "Was raten Fachleute?",
+            "o": [
+              "Nur noch Deutsch zu sprechen",
+              "Die Herkunftssprache nicht aufzugeben",
+              "Erst in der Schule eine zweite Sprache zu lernen"
+            ],
+            "a": 1
+          }
+        ]
+      },
+      "listening": [
+        {
+          "lines": [
+            [
+              "B",
+              "Meine Damen und Herren, das größte Missverständnis beim Lernen ist das wiederholte Lesen. Es erzeugt ein Gefühl der Vertrautheit, das trügt. Wirksamer ist es, das Buch zu schließen und sich selbst abzufragen. Außerdem sollten Wiederholungen über mehrere Tage verteilt werden, statt alles an einem Abend zu lernen."
+            ]
+          ],
+          "items": [
+            {
+              "q": "Was hält der Redner für ein Missverständnis?",
+              "o": ["Selbsttests", "Wiederholtes Lesen", "Verteiltes Lernen"],
+              "a": 1
+            },
+            {
+              "q": "Was empfiehlt er?",
+              "o": [
+                "Sich selbst abzufragen und Wiederholungen zu verteilen",
+                "Alles an einem Abend zu lernen",
+                "Mehr zu markieren"
+              ],
+              "a": 0
+            }
+          ]
+        },
+        {
+          "lines": [
+            [
+              "A",
+              "Ein generelles Handyverbot an Schulen halte ich für überfällig. Die Konzentration im Unterricht hat bei uns spürbar zugenommen."
+            ],
+            [
+              "B",
+              "Kurzfristig mag das stimmen. Aber wenn wir die Geräte nur wegsperren, lernen Jugendliche nie, verantwortungsvoll damit umzugehen."
+            ],
+            ["A", "Medienbildung findet bei uns trotzdem statt, nur eben mit schuleigenen Tablets."],
+            [
+              "B",
+              "Dann schlage ich vor, die Regeln gemeinsam mit den Schülern zu entwickeln. Solche Regeln werden erfahrungsgemäß eher eingehalten."
+            ]
+          ],
+          "items": [
+            {
+              "q": "Welches Argument bringt die zweite Person gegen ein Verbot?",
+              "o": [
+                "Die Geräte sind zu teuer.",
+                "Jugendliche lernen keinen verantwortungsvollen Umgang.",
+                "Die Lehrkräfte brauchen Handys."
+              ],
+              "a": 1
+            },
+            {
+              "q": "Was schlägt sie vor?",
+              "o": [
+                "Regeln gemeinsam mit den Schülern zu entwickeln",
+                "Das Verbot sofort aufzuheben",
+                "Tablets abzuschaffen"
+              ],
+              "a": 0
+            }
+          ]
+        }
+      ],
+      "writing": {
+        "task": "In einem Forum wird diskutiert: „Sollte jede Stadt Reparaturcafés fördern, statt neue Geräte zu subventionieren?“ Schreiben Sie einen Beitrag: Erläutern Sie das Problem, wägen Sie Argumente ab, beziehen Sie sich auf Ihr Land und begründen Sie Ihre Position. (ca. 230 Wörter)",
+        "points": [
+          "Erläuterung des Problems (Reparaturcafés, neue Geräte)",
+          "Argumente dafür und dagegen",
+          "Bezug zum eigenen Land",
+          "Begründete Position"
+        ]
+      },
+      "speaking": {
+        "task": "Halten Sie einen Vortrag (ca. 3 Minuten): „Lebenslanges Lernen – Pflicht oder Chance?“ Gliedern Sie den Vortrag, nennen Sie Beispiele und schließen Sie mit einer begründeten Einschätzung.",
+        "points": ["Gliederung oder Einleitung", "Ein Beispiel zum lebenslangen Lernen", "Begründete Einschätzung"]
+      }
+    },
+    {
+      "grammar": [
+        {
+          "q": "Genau deshalb entschied man sich für ihn: ___ seiner langjährigen Erfahrung bekam er die Stelle.",
+          "o": ["Trotz", "Dank", "Mangels"],
+          "a": 1
+        },
+        {
+          "q": "Die gestern ___ Studie sorgt für Diskussionen.",
+          "o": ["veröffentlichende", "zu veröffentlichende", "veröffentlichte"],
+          "a": 2
+        },
+        {
+          "q": "Ich habe es nur gehört: Die Kosten ___ im nächsten Jahr sinken.",
+          "o": ["sollen", "wollen", "mögen"],
+          "a": 0
+        },
+        {
+          "q": "Der Antrag wurde abgelehnt, ___ alle Unterlagen vollständig waren.",
+          "o": ["sofern", "obgleich", "zumal"],
+          "a": 1
+        },
+        {
+          "q": "Sie hat sich nicht gemeldet, ___ ich schließe, dass sie kein Interesse hat.",
+          "o": ["woraus", "worauf", "wodurch"],
+          "a": 0
+        },
+        {
+          "q": "So ein Fehler hätte nicht passieren ___.",
+          "o": ["gedurft", "zu dürfen", "dürfen"],
+          "a": 2
+        },
+        {
+          "q": "Die Stadt stellt den Vereinen kostenlose Räume zur ___.",
+          "o": ["Verfügung", "Verwendung", "Geltung"],
+          "a": 0
+        },
+        {
+          "q": "Die Frist wird nicht verlängert, es ___ denn, alle Beteiligten stimmen zu.",
+          "o": ["wäre", "sei", "ist"],
+          "a": 1
+        }
+      ],
+      "reading": {
+        "text": "Wer sich viel vornimmt, schafft oft weniger als geplant: Dass Menschen die Dauer eigener Vorhaben häufig unterschätzen, ist in der Psychologie als Planungsfehlschluss bekannt. Bemerkenswert daran ist, dass Erfahrung allein kaum davor schützt. Selbst wer weiß, dass frühere Projekte länger gedauert haben, hält das aktuelle leicht für eine Ausnahme. Bei den Vorhaben anderer fällt die Einschätzung hingegen oft realistischer aus. Fachleute empfehlen daher, nicht vom idealen Ablauf auszugehen, sondern sich an der tatsächlichen Dauer vergleichbarer Projekte zu orientieren. Ob feste Zwischentermine zusätzlich nützen, wird unterschiedlich beurteilt: Sie schaffen zwar Verbindlichkeit, können aber auch dazu verleiten, nur das Messbare zu erledigen.",
+        "items": [
+          {
+            "q": "Wer Erfahrung mit ähnlichen Projekten hat, plant laut Text automatisch realistischer.",
+            "o": ["richtig", "falsch"],
+            "a": 1
+          },
+          {
+            "q": "Wie schätzen Menschen laut Text die Vorhaben anderer ein?",
+            "o": [
+              "Oft realistischer als die eigenen",
+              "Noch optimistischer als die eigenen",
+              "Genauso wie die eigenen"
+            ],
+            "a": 0
+          },
+          {
+            "q": "Was empfehlen Fachleute?",
+            "o": [
+              "Vom besten Fall auszugehen",
+              "Weniger Projekte gleichzeitig zu beginnen",
+              "Die Dauer ähnlicher Projekte als Maßstab zu nehmen"
+            ],
+            "a": 2
+          },
+          {
+            "q": "Wie werden feste Zwischentermine beurteilt?",
+            "o": ["Als eindeutig nützlich", "Unterschiedlich", "Als wirkungslos"],
+            "a": 1
+          }
+        ]
+      },
+      "listening": [
+        {
+          "lines": [
+            [
+              "B",
+              "Sehr geehrte Damen und Herren, wer über die Zukunft der Innenstädte spricht, denkt meist zuerst an den Handel. Das greift jedoch zu kurz. Menschen kommen nicht nur zum Einkaufen ins Zentrum, sondern auch, um andere zu treffen. Statt leere Geschäfte mit immer neuen Rabatten zu retten, sollten wir sie für Werkstätten, Bibliotheken und Wohnungen öffnen."
+            ]
+          ],
+          "items": [
+            {
+              "q": "Was kritisiert der Redner?",
+              "o": [
+                "Dass man nur an den Handel denkt",
+                "Dass es zu viele Wohnungen gibt",
+                "Dass niemand mehr einkauft"
+              ],
+              "a": 0
+            },
+            {
+              "q": "Was schlägt er für leere Geschäfte vor?",
+              "o": ["Höhere Rabatte", "Eine andere Nutzung", "Den Abriss"],
+              "a": 1
+            }
+          ]
+        },
+        {
+          "lines": [
+            [
+              "A",
+              "Unser Verlag will künftig alle Texte zuerst maschinell übersetzen lassen. Das spart enorm viel Zeit."
+            ],
+            [
+              "B",
+              "Bei Gebrauchsanweisungen leuchtet mir das ein. Bei Literatur geht dabei aber genau das verloren, was einen Text ausmacht."
+            ],
+            ["A", "Eine Fachkraft überarbeitet das Ergebnis doch anschließend."],
+            [
+              "B",
+              "Das Überarbeiten dauert oft länger als eine gute Übersetzung von Anfang an. Ich plädiere dafür, je nach Textsorte zu entscheiden."
+            ]
+          ],
+          "items": [
+            {
+              "q": "Welche Haltung hat die zweite Person?",
+              "o": [
+                "Sie lehnt maschinelle Übersetzung grundsätzlich ab.",
+                "Sie ist uneingeschränkt dafür.",
+                "Sie hält sie nur für bestimmte Texte für geeignet."
+              ],
+              "a": 2
+            },
+            {
+              "q": "Was sagt sie über das Überarbeiten?",
+              "o": [
+                "Es dauert oft länger, als gleich gut zu übersetzen.",
+                "Es fehlen dafür die Fachkräfte.",
+                "Es verbessert den Text in jedem Fall."
+              ],
+              "a": 0
+            }
+          ]
+        }
+      ],
+      "writing": {
+        "task": "In einem Forum wird diskutiert: „Sollten Museen für alle kostenlos sein, auch wenn dafür an anderer Stelle gespart werden muss?“ Schreiben Sie einen Beitrag: Erläutern Sie das Problem, wägen Sie Argumente ab, beziehen Sie sich auf Ihr Land und begründen Sie Ihre Position. (ca. 230 Wörter)",
+        "points": [
+          "Erläuterung des Problems (kostenlose Museen, Sparen)",
+          "Argumente dafür und dagegen",
+          "Bezug zum eigenen Land",
+          "Begründete Position"
+        ]
+      },
+      "speaking": {
+        "task": "Halten Sie einen Vortrag (ca. 3 Minuten): „Ständige Erreichbarkeit – Fortschritt oder Belastung?“ Gliedern Sie den Vortrag, nennen Sie Beispiele und schließen Sie mit einer begründeten Einschätzung.",
+        "points": ["Gliederung oder Einleitung", "Ein Beispiel zur ständigen Erreichbarkeit", "Begründete Einschätzung"]
+      }
+    },
+    {
+      "grammar": [
+        {
+          "q": "___ der Tatsache, dass die Zahlen sinken, sind neue Maßnahmen nötig.",
+          "o": ["Angesichts", "Zwecks", "Mittels"],
+          "a": 0
+        },
+        {
+          "q": "Der Vorschlag stieß ___ breite Zustimmung.",
+          "o": ["an", "auf", "gegen"],
+          "a": 1
+        },
+        {
+          "q": "Die Ergebnisse sind nicht ohne Weiteres auf andere Länder ___.",
+          "o": ["übertragend", "zu übertragend", "übertragbar"],
+          "a": 2
+        },
+        {
+          "q": "Er tat, als ___ ihn die Kritik nicht berührt.",
+          "o": ["hätte", "hat", "wäre"],
+          "a": 0
+        },
+        {
+          "q": "Die Sitzung wurde vertagt, ___ nicht alle Mitglieder anwesend waren.",
+          "o": ["da", "sodass", "obschon"],
+          "a": 0
+        },
+        {
+          "q": "Bei der Planung muss man auch die Kosten in ___ ziehen.",
+          "o": ["Kauf", "Betracht", "Kraft"],
+          "a": 1
+        },
+        {
+          "q": "Das neue Gesetz betrifft alle, ___ Einkommen unter dieser Grenze liegt.",
+          "o": ["deren", "dessen", "denen"],
+          "a": 0
+        },
+        {
+          "q": "Hier ___ es sich um einen Irrtum handeln, ganz sicher ist das aber nicht.",
+          "o": ["darf", "durfte", "dürfte"],
+          "a": 2
+        }
+      ],
+      "reading": {
+        "text": "Dass Straßennamen geändert werden, sorgt vielerorts für Streit. Befürworter argumentieren, eine Straße nach jemandem zu benennen sei eine Ehrung; wer diese Ehrung nach heutigem Wissen nicht verdiene, dürfe sie auch wieder verlieren. Gegner wenden ein, mit dem Namen verschwinde zugleich ein Stück Geschichte aus dem Alltag. Einige Städte gehen daher einen Mittelweg: Sie behalten das Schild, ergänzen es jedoch um eine Tafel, die über die Person aufklärt. Ob solche Tafeln überhaupt gelesen werden, ist allerdings kaum untersucht. Für die Anwohner stehen ohnehin meist praktische Fragen im Vordergrund, etwa der Aufwand, neue Papiere zu beantragen.",
+        "items": [
+          {
+            "q": "Für die Befürworter ist es eine Ehrung, eine Straße nach jemandem zu benennen.",
+            "o": ["richtig", "falsch"],
+            "a": 0
+          },
+          {
+            "q": "Was wenden die Gegner ein?",
+            "o": [
+              "Die Kosten seien zu hoch.",
+              "Geschichte verschwinde aus dem Alltag.",
+              "Straßen seien schwerer zu finden."
+            ],
+            "a": 1
+          },
+          {
+            "q": "Worin besteht der Mittelweg?",
+            "o": [
+              "Der Name bleibt und wird erklärt.",
+              "Die Straße bekommt zwei Namen.",
+              "Die Anwohner stimmen darüber ab."
+            ],
+            "a": 0
+          },
+          {
+            "q": "Was steht im Text über die Wirkung der Tafeln?",
+            "o": ["Sie ist eindeutig belegt.", "Sie ist enttäuschend.", "Man weiß darüber wenig."],
+            "a": 2
+          }
+        ]
+      },
+      "listening": [
+        {
+          "lines": [
+            [
+              "B",
+              "Guten Abend. Wenn wir über Einsamkeit reden, denken viele an ältere Menschen. Befragungen zeigen jedoch, dass sich auch viele junge Erwachsene einsam fühlen, häufig nach einem Umzug. Ratgeber empfehlen dann, mehr auszugehen. Ich halte das für zu einfach. Was hilft, sind regelmäßige Anlässe, bei denen man immer wieder dieselben Leute trifft."
+            ]
+          ],
+          "items": [
+            {
+              "q": "Wann fühlen sich junge Erwachsene laut dem Vortrag häufig einsam?",
+              "o": ["Nach einem Umzug", "Bei viel Stress im Beruf", "Während einer Krankheit"],
+              "a": 0
+            },
+            {
+              "q": "Was hält der Redner für hilfreich?",
+              "o": ["Häufiger auszugehen", "Ratgeber zu lesen", "Regelmäßige Treffen mit denselben Menschen"],
+              "a": 2
+            }
+          ]
+        },
+        {
+          "lines": [
+            [
+              "A",
+              "Wir überlegen, in der Firma nur noch Bewerbungen ohne Foto und Namen anzunehmen. Dann zählt allein die Qualifikation."
+            ],
+            ["B", "Im ersten Schritt ja. Spätestens im Gespräch sieht man die Leute aber doch."],
+            ["A", "Immerhin werden dann mehr Menschen überhaupt eingeladen."],
+            [
+              "B",
+              "Da gebe ich dir recht. Nur sollten wir die Gespräche ebenfalls verändern und zum Beispiel allen die gleichen Fragen stellen."
+            ]
+          ],
+          "items": [
+            {
+              "q": "Was spricht laut der ersten Person für das Verfahren?",
+              "o": ["Es geht schneller.", "Mehr Menschen bekommen eine Einladung.", "Es kostet weniger."],
+              "a": 1
+            },
+            {
+              "q": "Was schlägt die zweite Person vor?",
+              "o": [
+                "Allen die gleichen Fragen zu stellen",
+                "Auf Gespräche ganz zu verzichten",
+                "Fotos doch wieder zu verlangen"
+              ],
+              "a": 0
+            }
+          ]
+        }
+      ],
+      "writing": {
+        "task": "In einem Forum wird diskutiert: „Sollte der Staat festlegen, wie viel Zucker Lebensmittel enthalten dürfen?“ Schreiben Sie einen Beitrag: Erläutern Sie das Problem, wägen Sie Argumente ab, beziehen Sie sich auf Ihr Land und begründen Sie Ihre Position. (ca. 230 Wörter)",
+        "points": [
+          "Erläuterung des Problems (Zucker in Lebensmitteln, Vorgaben des Staates)",
+          "Argumente dafür und dagegen",
+          "Bezug zum eigenen Land",
+          "Begründete Position"
+        ]
+      },
+      "speaking": {
+        "task": "Halten Sie einen Vortrag (ca. 3 Minuten): „Reisen in ferne Länder – Bereicherung oder Belastung für die Umwelt?“ Gliedern Sie den Vortrag, nennen Sie Beispiele und schließen Sie mit einer begründeten Einschätzung.",
+        "points": ["Gliederung oder Einleitung", "Ein Beispiel zu Reisen in ferne Länder", "Begründete Einschätzung"]
+      }
+    }
+  ]
+}
