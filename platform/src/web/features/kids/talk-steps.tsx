@@ -1,7 +1,8 @@
 import { Check, Mic } from "lucide-react";
 import { useRef, useState } from "react";
-import { canListen, useSpeechRecognition } from "../../app/speech-recognition";
+import { useSpeechRecognition } from "../../app/speech-recognition";
 import { useLanguage, useTexts } from "../../lib/language";
+import { canListen } from "../../lib/speech-recognition";
 import { compareWords } from "../lessons/compare-words";
 import { type KidsSentence, meaningOf } from "./kids";
 import { KidButton, ListenButton, Right, ScenePicture, type StepProps, TWO } from "./parts";

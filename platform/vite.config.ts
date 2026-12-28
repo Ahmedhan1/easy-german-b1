@@ -18,7 +18,7 @@ const BASE =
 const sharedStyles = (): Plugin => ({
   name: "shared-styles",
   transformIndexHtml(html) {
-    const pages = ["app", "arcade"]
+    const pages = ["app", "arcade", "cert"]
       .map((page) => readFileSync(resolve(existingSite, page, "index.html"), "utf8"))
       .join();
     return html.replace(/%STYLESHEET:([\w/]+)%/g, (_, name: string) => {
@@ -68,6 +68,7 @@ export default defineConfig({
         ...Object.values(PAGES).map((file) => resolve(root, file)),
         resolve(root, "app/app-views.tsx"),
         resolve(root, "admin/index.html"),
+        resolve(root, "cert/index.html"),
         ...["site.css", "content.css", "main.tsx"].map((name) => resolve(root, "content", name)),
         resolve(root, "arcade/index.html"),
         resolve(root, "arcade/sternpost/index.html"),

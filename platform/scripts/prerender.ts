@@ -11,7 +11,7 @@ import { createElement } from "react";
 import { renderToString } from "react-dom/server";
 import { buildKey } from "../src/edge/build-files";
 import { setAppViews } from "./app-hook";
-import { articleWriter, isArticle } from "./articles";
+import { articleWriter, isArticle, withoutOwnScripts } from "./articles";
 import { PAGES } from "./pages";
 
 const TARGET = join(import.meta.dir, "../dist");
@@ -154,7 +154,7 @@ let articles = 0;
 for (const name of readdirSync(TARGET, { recursive: true, encoding: "utf8" })) {
   if (!name.endsWith(".html")) continue;
   const file = join(TARGET, name);
-  const html = readFileSync(file, "utf8");
+  const html = withoutOwnScripts(readFileSync(file, "utf8"));
   if (!isArticle(html)) continue;
   writeFileSync(file, withRetry(asArticle(html)));
   articles++;

@@ -1,31 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-
-/** The part of the Web Speech API that is used here; TypeScript does not know it, and Chrome has it under an older name. */
-interface Recognition {
-  lang: string;
-  continuous: boolean;
-  interimResults: boolean;
-  maxAlternatives: number;
-  onresult: (event: {
-    resultIndex?: number;
-    results: ArrayLike<ArrayLike<{ transcript: string }> & { isFinal?: boolean }>;
-  }) => void;
-  onerror: () => void;
-  onend: () => void;
-  start: () => void;
-  stop: () => void;
-  abort: () => void;
-}
-
-declare global {
-  interface Window {
-    SpeechRecognition?: new () => Recognition;
-    webkitSpeechRecognition?: new () => Recognition;
-  }
-}
-
-const recognition = () => window.SpeechRecognition ?? window.webkitSpeechRecognition;
-export const canListen = () => Boolean(recognition());
+import { type Recognition, recognition } from "../lib/speech-recognition";
 
 /**
  * Writes down spoken German. "sentence" ends by itself, "speech" goes on until it is stopped. `guesses` is everything the

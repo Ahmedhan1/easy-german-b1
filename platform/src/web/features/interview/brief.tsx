@@ -1,8 +1,8 @@
 import { Check, UserCheck, Video } from "lucide-react";
 import { useState } from "react";
-import { canListen } from "../../app/speech-recognition";
 import { AppButton, AppCard, CardTitle, ViewTitle } from "../../app/ui";
 import { useLanguage, useTexts } from "../../lib/language";
+import { canListen } from "../../lib/speech-recognition";
 import type { LessonKeeper } from "../lessons/lessons";
 import { German } from "../student/parts";
 import type { Manner } from "./conversation";

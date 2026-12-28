@@ -1,9 +1,10 @@
 import { ArrowDown, Mic, Square, Volume2 } from "lucide-react";
 import { useRef, useState } from "react";
 import { canRecord, usePageRecorder } from "../../app/kept-recorder";
-import { canListen, useSpeechRecognition } from "../../app/speech-recognition";
+import { useSpeechRecognition } from "../../app/speech-recognition";
 import { AppButton, AppCard, appButton, CardTitle, ViewTitle } from "../../app/ui";
 import { useLanguage, useTexts } from "../../lib/language";
+import { canListen } from "../../lib/speech-recognition";
 import { German, Pill } from "../student/parts";
 import { compareWords } from "./compare-words";
 import { Problem, useHandIn } from "./hand-in";

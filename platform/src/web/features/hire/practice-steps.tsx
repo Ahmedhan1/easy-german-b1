@@ -1,8 +1,9 @@
 import { Mic, Phone, Volume2 } from "lucide-react";
 import { type ReactNode, useEffect, useId, useRef, useState } from "react";
-import { canListen, useSpeechRecognition } from "../../app/speech-recognition";
+import { useSpeechRecognition } from "../../app/speech-recognition";
 import { AppButton, AppCard, appInput } from "../../app/ui";
 import { useLanguage, useTexts } from "../../lib/language";
+import { canListen } from "../../lib/speech-recognition";
 import { compareWords } from "../lessons/compare-words";
 import type { LessonKeeper } from "../lessons/lessons";
 import { Comparison } from "../lessons/practice-parts";

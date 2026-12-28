@@ -1,0 +1,11 @@
+@import "tailwindcss" source(none);
+@import "../theme.css";
+@source "./";
+
+@theme {
+  --font-sans: Inter, sans-serif;
+  --font-heading: Oswald, sans-serif;
+  --font-serif: "Source Serif 4", serif;
+  --font-display: "Playfair Display", serif;
+  --font-signature: "Great Vibes", "Brush Script MT", cursive;
+}

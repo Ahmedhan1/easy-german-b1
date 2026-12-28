@@ -41,7 +41,15 @@ interface ConfigValue {
 const ConfigContext = createContext<ConfigValue>({ config: null, knownOffer: undefined });
 
 /** The header and the footer of an article are two trees; the settings are asked for once. */
-let loading: Promise<SiteConfig> | undefined;
+const loading = new Map<boolean, Promise<SiteConfig>>();
+function configOf(isWithoutPrices: boolean): Promise<SiteConfig> {
+  // a form in an article needs all settings: what its header has just asked for is not asked for twice
+  const before = isWithoutPrices ? undefined : loading.get(true);
+  const config =
+    loading.get(isWithoutPrices) ?? (before ? before.then(() => loadConfig(false)) : loadConfig(isWithoutPrices));
+  loading.set(isWithoutPrices, config);
+  return config;
+}
 
 interface SiteConfigProviderProps {
   /** The page shows only phone numbers and the offer: settings of the last hours will do, and a search engine needs none. */
@@ -55,8 +63,7 @@ export function SiteConfigProvider({ isWithoutPrices = false, children }: SiteCo
   useLayoutEffect(() => setKnownOffer(knownConfig()?.flash), []);
   useEffect(() => {
     if (isWithoutPrices && isCrawler()) return;
-    loading ??= loadConfig(isWithoutPrices);
-    void loading.then(setConfig);
+    void configOf(isWithoutPrices).then(setConfig);
   }, [isWithoutPrices]);
   return <ConfigContext value={{ config, knownOffer }}>{children}</ConfigContext>;
 }

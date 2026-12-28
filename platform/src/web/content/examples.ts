@@ -8,7 +8,7 @@ export function listenToExamples() {
     playing = undefined;
   }
   document.addEventListener("click", ({ target }) => {
-    const button = (target as Element).closest<HTMLElement>(".say");
+    const button = (target as Element).closest<HTMLElement>(".say[data-v]");
     if (!button) return;
     const isSame = button === playing;
     stop();

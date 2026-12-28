@@ -9,6 +9,8 @@
 @source "../components/site-header.tsx";
 @source "../components/site-footer.tsx";
 @source "../components/button.tsx";
+@source "../components/turnstile.tsx";
+@source "./job-forms.tsx";
 @source "../components/whatsapp-mark.tsx";
 
 /* Tailwind's reset, for the header and the footer only */
@@ -17,23 +19,23 @@
   body {
     padding-top: 0;
   }
-  :is(#top, #bottom) :is(*, ::before, ::after) {
+  :is(#top, #bottom, .frame) :is(*, ::before, ::after) {
     box-sizing: border-box;
     min-height: 0;
     margin: 0;
     padding: 0;
     border: 0 solid;
   }
-  :is(#top, #bottom) :is(a, button) {
+  :is(#top, #bottom, .frame) :is(a, button) {
     background: none;
     color: inherit;
     font: inherit;
     text-decoration: none;
   }
-  :is(#top, #bottom) ul {
+  :is(#top, #bottom, .frame) ul {
     list-style: none;
   }
-  :is(#top, #bottom) :is(img, svg) {
+  :is(#top, #bottom, .frame) :is(img, svg) {
     display: block;
     vertical-align: middle;
   }

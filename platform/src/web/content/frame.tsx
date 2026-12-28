@@ -34,7 +34,7 @@ function LanguageNote() {
     >
       <Globe aria-hidden className="size-4.5" />
       <span>{texts.note}</span>
-      <a href={hasSummary ? "#english" : "/"} className="font-bold underline">
+      <a href={hasSummary ? "#english" : "/"} className="inline-flex items-center font-bold underline max-sm:min-h-11">
         {hasSummary ? texts.summary : texts.home}
       </a>
     </div>
@@ -55,12 +55,18 @@ function useLinksInOwnLanguage() {
   }, [language, preferred]);
 }
 
-function Frame({ page, children }: { page: Language; children: ReactNode }) {
+interface FrameProps {
+  page: Language;
+  /** Settings of the last hours will do. */
+  isWithoutPrices?: boolean;
+  children: ReactNode;
+}
+export function Frame({ page, isWithoutPrices = true, children }: FrameProps) {
   const leaveFor = (language: Language) => location.assign(twinOf(page, language) ?? "/");
   return (
     <StrictMode>
       <LanguageProvider only={page} leaveFor={leaveFor}>
-        <SiteConfigProvider isWithoutPrices>{children}</SiteConfigProvider>
+        <SiteConfigProvider isWithoutPrices={isWithoutPrices}>{children}</SiteConfigProvider>
       </LanguageProvider>
     </StrictMode>
   );

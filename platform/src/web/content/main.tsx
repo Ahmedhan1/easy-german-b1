@@ -16,4 +16,7 @@ if (!top || !bottom) throw new Error("the page has no place for its header and f
 hydrateRoot(top, <PageTop page={page} />);
 hydrateRoot(bottom, <PageBottom page={page} />);
 listenToExamples();
+// two courses have more to do than to be read
+if (document.querySelector(".ph")) void import("./pronunciation").then((course) => course.startPronunciation(page));
+if (document.getElementById("tf")) void import("./job-forms").then((forms) => forms.startJobForms(page));
 forget(() => sessionStorage, "dd_retry");
