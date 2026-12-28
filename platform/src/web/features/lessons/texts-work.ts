@@ -1,0 +1,73 @@
+import { arabicCount } from "../../lib/plural";
+
+/** The texts of German for work. */
+export const WORK_TEXTS = {
+  ar: {
+    title: "Ausbildung والعمل",
+    about:
+      "تعلّم ألمانية المهنة التي تريد العمل بها: التمريض، ومساعد الطبيب، وتقنية المعلومات، والفنادق، والمطبخ، والمتاجر، والمخازن، والسيارات. لكل مهنة حوارات بصوت طبيعي، وأهم الكلمات، وجمل العمل، واختبار كلمات، وفيديوهات رسمية، ومعلومات عن الـ Ausbildung نفسها.",
+    way: "الطريق إلى الـ Ausbildung خطوة بخطوة (التأشيرة، والأوراق، والعقد)",
+    openGuide: "افتح دليل ألمانيا",
+    start: "ابدأ",
+    task: "المطلوب",
+    useWords: "استخدم هذه الكلمات",
+    facts: "الـ Ausbildung باختصار",
+    factsNote: "الأرقام للاسترشاد فقط (ديسمبر 2026) وتختلف حسب الولاية والشركة. المرجع الرسمي هو المصادر أدناه.",
+    careBook: "كتاب Menschen im Beruf – Pflege B1 في مكتبة B1",
+    dialogues: "حوارات من العمل",
+    tasks: "تمرين كتابة",
+    videos: "فيديوهات رسمية عن المهنة",
+    keyWords: "أهم الكلمات والجمل",
+    phrases: "جمل تُقال في العمل",
+    sources: "مصادر رسمية",
+    wordTest: "اختبار الكلمات",
+    wordCount: "عدد الكلمات",
+    dialoguesCount: (n: number) => arabicCount(n, "حوار واحد", "حواران", "حوارات", "حوارًا"),
+  },
+  en: {
+    title: "Ausbildung & work",
+    about:
+      "Learn the German of the job you want: nursing, medical assistant, IT, hotels, kitchen, retail, warehouse and cars. Every job has dialogues with natural voices, key words, phrases for work, a word test, official videos and facts about the Ausbildung itself.",
+    way: "The way to an Ausbildung step by step (visa, documents, contract)",
+    openGuide: "Open the Germany guide",
+    start: "Start",
+    task: "Task",
+    useWords: "Use these words",
+    facts: "The Ausbildung in short",
+    factsNote:
+      "Figures are for orientation (December 2026) and differ by state and employer. The official sources below are binding.",
+    careBook: "The book Menschen im Beruf – Pflege B1 in the B1 library",
+    dialogues: "Dialogues from work",
+    tasks: "Writing task",
+    videos: "Official videos about the job",
+    keyWords: "Key words and phrases",
+    phrases: "Phrases you use at work",
+    sources: "Official sources",
+    wordTest: "Word test",
+    wordCount: "Word count",
+    dialoguesCount: (n: number) => `${n} dialogues`,
+  },
+  de: {
+    title: "Ausbildung & Beruf",
+    about:
+      "Lerne das Deutsch für deinen Wunschberuf: Pflege, MFA, IT, Hotel, Küche, Handel, Lager und Kfz. Zu jedem Beruf gibt es Dialoge mit natürlichen Stimmen, wichtige Wörter, Sätze für den Arbeitsalltag, einen Wortschatztest, offizielle Videos und Infos zur Ausbildung.",
+    way: "Der Weg zur Ausbildung Schritt für Schritt (Visum, Unterlagen, Vertrag)",
+    openGuide: "Deutschland-Guide öffnen",
+    start: "Los",
+    task: "Aufgabe",
+    useWords: "Diese Wörter sollen vorkommen",
+    facts: "Die Ausbildung kurz",
+    factsNote:
+      "Die Zahlen dienen der Orientierung (Dezember 2026) und unterscheiden sich je nach Bundesland und Betrieb. Verbindlich sind die offiziellen Quellen unten.",
+    careBook: "Das Buch Menschen im Beruf – Pflege B1 in der B1-Bibliothek",
+    dialogues: "Dialoge aus dem Beruf",
+    tasks: "Schreibaufgabe",
+    videos: "Offizielle Videos zum Beruf",
+    keyWords: "Wichtige Wörter und Sätze",
+    phrases: "Sätze für den Arbeitsalltag",
+    sources: "Offizielle Quellen",
+    wordTest: "Wortschatztest",
+    wordCount: "Wortzahl",
+    dialoguesCount: (n: number) => `${n} Dialoge`,
+  },
+};

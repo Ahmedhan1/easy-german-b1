@@ -167,7 +167,7 @@ export interface Dialogue extends Lesson, WithVideos {
   q: [question: string, options: string[], right?: number, why?: Explained][];
 }
 
-export type LessonKind = "gram" | "read" | "hear" | "dict" | "speak" | "write" | "voc" | "test" | "fun";
+export type LessonKind = "gram" | "read" | "hear" | "dict" | "speak" | "write" | "voc" | "test" | "fun" | "beruf";
 
 /** Which lesson a quiz belongs to. */
 export interface LessonPlace {
@@ -284,6 +284,8 @@ export interface LessonKeeper {
   bestMock: (level: string, number: number) => { v: number; old?: 1 } | null;
   /** Keeps the result of a mock exam; one that was worked on is a done step of the plan. */
   mockDone: (level: string, number: number, score: number, workedOn: boolean, answers: MockAnswers) => void;
+  /** What stands in the place of German for work while the subscription does not contain it, as HTML. */
+  workLocked: () => string;
   /** Texts can be corrected at once. */
   corrects: boolean;
   /** Where the draft of a text is kept in this browser, for each account. */

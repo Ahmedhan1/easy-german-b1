@@ -125,6 +125,14 @@ const LESSONS = {
   "prep/A1/a1-t1": ".qz",
 };
 
+/** German for work, which opens with A2. */
+const WORK = {
+  beruf: ".pc",
+  "beruf/pflege": "table.tb",
+  "beruf/pflege/b-pf-aufnahme": "#hP",
+  "beruf/pflege/b-pf-bericht": "#btA",
+};
+
 /** Asks from within the page: outside it, Playwright does not send the secure cookies to a local address. */
 const callApi = (page: Page, path: string, data?: object) =>
   page.evaluate(
@@ -135,15 +143,15 @@ const callApi = (page: Page, path: string, data?: object) =>
     [path, data && JSON.stringify(data)] as const,
   );
 
-/** A new student with a subscription for A1, signed in on `page`. */
-async function enrol(page: Page, browser: Browser, baseURL: string | undefined, password: string) {
+/** A new student with a subscription for one level, signed in on `page`. */
+async function enrol(page: Page, browser: Browser, baseURL: string | undefined, password: string, level = "A1") {
   await register(page, newPhone());
   await page.waitForURL(/\/app\//);
   const { body: me } = await callApi(page, "/api/me");
   const admin = await browser.newPage({ baseURL });
   await admin.goto("/robots.txt");
   expect((await callApi(admin, "/api/admin/login", { password })).body).toMatchObject({ ok: true });
-  const enrolment = { id: me.user.id, action: "enroll", levels: ["A1"], package: "a1", months: 1 };
+  const enrolment = { id: me.user.id, action: "enroll", levels: [level], package: level.toLowerCase(), months: 1 };
   expect((await callApi(admin, "/api/admin/students", enrolment)).body).toMatchObject({ ok: true });
   await admin.close();
 }
@@ -213,6 +221,40 @@ for (const language of LANGUAGES) {
     expect(errors).toEqual([]);
   });
 }
+
+test("German for work: the pages, a dialogue with its questions, and a text with the wanted words", async ({
+  page,
+  browser,
+  baseURL,
+}) => {
+  const password = process.env.E2E_ADMIN_PASSWORD;
+  test.skip(!password, "only an administrator can enrol a student: set E2E_ADMIN_PASSWORD");
+  await enrol(page, browser, baseURL, String(password), "B1");
+  const errors = collectErrors(page);
+  for (const language of ["ar", "de"]) await expectViews(page, language, WORK);
+  await page.goto("/app/?lang=en#beruf");
+  await page.locator(".pc", { hasText: "Nursing" }).locator("[data-lgo]").click();
+  await expect(page.locator(".qz")).toHaveCount(10);
+  await page.locator("[data-saveall]").click();
+  await expect(page.locator("#saR")).toContainText("words saved");
+  await page.locator("[data-lgo*=b-pf-aufnahme]").click();
+  for (const question of await page.locator(".qz").all())
+    await question.locator(`.o[data-k="${await question.getAttribute("data-a")}"]`).click();
+  await page.locator("[data-qcheck]").click();
+  await expect(page.locator(".qres")).toContainText("✓");
+  await page.goBack();
+  await expect(page.locator(".card", { hasText: "Die Aufnahme auf Station" }).first()).toContainText("✓ 100%");
+  await page.locator("[data-lgo*=b-pf-bericht]").click();
+  const wanted = ["Uhr", "Sturz", "Hüfte", "Blutdruck", "Puls", "Ärztin", "informiert"];
+  await page.locator("#btA").fill(`${wanted.join(" ")}. ${"Herr Schmidt ist gefallen. ".repeat(9)}`);
+  await expect(page.locator("#btN")).toContainText("✓ informiert");
+  await page.locator("#btM").click();
+  await expect(page.locator("#btMod")).toBeVisible();
+  await page.locator("#btTr").click();
+  await expect(page.locator("#btR")).toContainText("Sent");
+  await expectSoundView(page);
+  expect(errors).toEqual([]);
+});
 
 test("student app: the level exam of the preview account, and a homework that is handed in", async ({
   page,

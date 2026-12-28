@@ -171,6 +171,10 @@ const LESSONS: Record<string, () => Promise<DrawLesson>> = {
       <ExamTrainingPage keeper={keeper} loaded={await loadExamTraining(keeper, level, id)} />
     );
   },
+  beruf: async () => {
+    const { loadWork, WorkPage } = await import("../features/lessons/work");
+    return async (keeper, [field, id]) => <WorkPage keeper={keeper} loaded={await loadWork(keeper, field, id)} />;
+  },
   speak: async () => {
     const { loadSpeaking, SpeakingPage } = await import("../features/lessons/speaking");
     return async (keeper, [level, id]) => (

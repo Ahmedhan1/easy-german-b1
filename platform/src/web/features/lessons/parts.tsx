@@ -138,6 +138,7 @@ export const Say = ({ text, keeper }: { text: string; keeper: LessonKeeper }) =>
   return (
     <button
       type="button"
+      data-say={text}
       aria-label={`${texts.listen}: ${text}`}
       onClick={() => keeper.say(text, 0.9)}
       className="gsay grid size-10 flex-none cursor-pointer place-items-center rounded-[10px] border-0 bg-[#eef2fa] text-navy hover:bg-[#dfe6f4]"
@@ -159,7 +160,7 @@ export function Picture({ src, className }: { src: string; className: string }) 
       height={512}
       loading="lazy"
       decoding="async"
-      className={`cpic object-cover ${className}`}
+      className={`object-cover ${className}`}
       onError={() => setMissing(true)}
     />
   );

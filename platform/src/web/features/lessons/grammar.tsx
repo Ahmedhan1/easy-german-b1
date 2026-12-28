@@ -16,8 +16,10 @@ import {
   type ReadingText,
 } from "./lessons";
 import { BackTo, Drawn, Explanation, GoTo, LevelBar, Picture, Say } from "./parts";
+import { CARD_PICTURE } from "./practice-parts";
 import { Quiz } from "./quiz";
 import { LESSON_TEXTS } from "./texts";
+import { YouTubeVideo } from "./youtube-video";
 
 export interface LoadedGrammar {
   level: string;
@@ -65,10 +67,7 @@ function TopicCard({ keeper, topic, tag }: { keeper: LessonKeeper; topic: Listed
   const videos = countOf(topic, "v");
   return (
     <AppCard className="pc *:flex-none [&:not([hidden])]:flex flex-col flex-nowrap">
-      <Picture
-        src={keeper.picture(topic.xt ?? topic.id)}
-        className="-mx-5 -mt-5 mb-3 aspect-video h-auto w-[calc(100%+40px)] object-top max-w-none rounded-t-[14px] max-[900px]:-mx-4 max-[900px]:-mt-4 max-[900px]:w-[calc(100%+32px)]"
-      />
+      <Picture src={keeper.picture(topic.xt ?? topic.id)} className={CARD_PICTURE} />
       <span className="flex flex-wrap gap-1.5">
         <Pill>{tag}</Pill>
         {score !== undefined && <Score value={score} />}
@@ -318,48 +317,6 @@ function Mistakes({ mistakes }: { mistakes: GrammarTopic["x"] }) {
   );
 }
 
-function Video({ video }: { video: GrammarTopic["v"][number] }) {
-  const [playing, play] = useState(false);
-  const look = "block aspect-video w-full rounded-[10px] border-0";
-  return (
-    <div>
-      {playing ? (
-        <iframe
-          className={`ytbox ${look}`}
-          src={`https://www.youtube-nocookie.com/embed/${video.y}?autoplay=1&rel=0&playsinline=1&cc_load_policy=1&cc_lang_pref=de&hl=de`}
-          title={video.t}
-          allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-          allowFullScreen
-        />
-      ) : (
-        <button
-          type="button"
-          aria-label={`▶ ${video.t}`}
-          onClick={() => play(true)}
-          className={`gvp relative cursor-pointer overflow-hidden bg-[#111] p-0 text-white ${look}`}
-        >
-          <img
-            src={`https://i.ytimg.com/vi/${video.y}/mqdefault.jpg`}
-            alt=""
-            loading="lazy"
-            className="absolute inset-0 size-full object-cover"
-          />
-          <Play aria-hidden className="relative mx-auto size-8 fill-current" />
-        </button>
-      )}
-      <p className="mt-1.5 mb-0 text-[14px]">
-        <German>
-          <b>{video.t}</b>
-          <br />
-          <span className="text-muted">
-            {video.ch} · {video.d}
-          </span>
-        </German>
-      </p>
-    </div>
-  );
-}
-
 const Marked = ({ text }: { text: string }) =>
   markedWords(text).map((piece, index) =>
     piece.marked ? (
@@ -487,7 +444,7 @@ function Lesson({
       <AppCard>
         <Picture
           src={keeper.picture(topic.xt ?? topic.id)}
-          className="m-0 mb-3.5 aspect-9/5 h-auto w-full rounded-[14px]"
+          className="cpic m-0 mb-3.5 aspect-9/5 h-auto w-full rounded-[14px]"
         />
         <CardTitle>{texts.idea}</CardTitle>
         <p className="m-0 text-[1.06em] leading-[1.95]">
@@ -503,7 +460,7 @@ function Lesson({
           <CardTitle>{texts.onVideo}</CardTitle>
           <div className={CARDS}>
             {topic.v.map((video) => (
-              <Video key={video.y} video={video} />
+              <YouTubeVideo key={video.y} id={video.y} title={video.t} details={`${video.ch} · ${video.d}`} />
             ))}
           </div>
         </AppCard>

@@ -122,6 +122,7 @@ const LESSONS_HOOK = `  const keeper = {
     passed: (lv, r) => { if (r.course && ctx.pre) ctx.pre["/api/me/course?lv=" + encodeURIComponent(lv)] = r.course; cRefresh(lv); },
     keepAnswers: (p, score, q) => work(p.k, p.lv, p.id, score, { q }), keepText: (p, task, text) => work(p.k, p.lv, p.id, null, { task, text }),
     courseReady: (lv) => DD.on(cState(lv).catch(() => null)), homeworkOf: (p) => hwOf(p.lv, p.k, p.id) || undefined, isDone: (p) => doneU(p.lv, p.k, p.id), homeworkState: hwState,
+    workLocked: () => (!ENT.all && !ENT.paid && !(ENT.sec || []).includes("beruf") ? lockCard({ t: KX.lock, x: KX.paidOnly, start: !ENT.trial }) : ""),
     bestMock: mockBest,
     mockDone: (lv, no, score, real, answers) => {
       P.mock = P.mock || {}; P.mock[lv + ":a"] = score; setBest(lv, no, score); P.mock[lv + ":n"] = +(P.mock[lv + ":n"] || 0) + 1; if (real && P.mock[lv] == null) P.mock[lv] = score;
@@ -143,11 +144,11 @@ const LESSONS_HOOK = `  const keeper = {
     explainLock: (lv, id) => { const x = cLock(["read", lv, id]); if (x) cAsk(x); }, nextStep: (p) => (window.DDNext ? DDNext(p.k, p.lv, p.id) : ""),
   };
   // the contents are asked for together with the script of the page, not after it
-  for (const [k, ...files] of [["gram", "grammar", "reading"], ["read", "reading"], ["hear", "listening"], ["dict", "reading"], ["speak", "reading", "speaking"], ["write", "writing"], ["words"], ["fun", "fun"], ["prep", "exams"]]) {
+  for (const [k, ...files] of [["gram", "grammar", "reading"], ["read", "reading"], ["hear", "listening"], ["dict", "reading"], ["speak", "reading", "speaking"], ["write", "writing"], ["words"], ["fun", "fun"], ["prep", "exams"], ["beruf", "beruf"]]) {
     const old = views[k];
     let app, draw;
     views[k] = async (...a) => {
-      ask(...files);
+      if (k !== "beruf" || !keeper.workLocked()) ask(...files);
       if (!draw) draw = await DD.on(import("__APP_VIEWS__").then((m) => (app = m).openLesson(k)).catch(() => null));
       if (!draw) return old.apply(views, a);
       css(); V.onclick = null; return app.showLesson((...x) => DD.on(draw(...x)), V, keeper, a);

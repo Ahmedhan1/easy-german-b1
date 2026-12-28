@@ -4,7 +4,7 @@ import { compareWords } from "../../src/web/features/lessons/compare-words";
 import { levelsOf, partBefore, partsOf, playlistAddress } from "../../src/web/features/lessons/film-address";
 import { questionsFor } from "../../src/web/features/lessons/film-questions";
 import { findPassage, germanRuns, markedWords, transformations } from "../../src/web/features/lessons/german-runs";
-import { answerForServer, countOf, isRight, type Question } from "../../src/web/features/lessons/lessons";
+import { answerForServer, countOf, isRight, type Question, type Word } from "../../src/web/features/lessons/lessons";
 import {
   answersOf,
   contentsFor,
@@ -26,6 +26,7 @@ import {
   newWords,
   withGap,
 } from "../../src/web/features/lessons/vocabulary";
+import { usedWords, wordQuestions } from "../../src/web/features/lessons/work-words";
 
 const marks = (wanted: string, given: string, spoken?: boolean) =>
   compareWords(wanted, given, spoken).words.map(({ is }) => is);
@@ -266,5 +267,25 @@ describe("mock exams", () => {
     expect(wantedMock([sheet(true), null, sheet(false), null])).toBe(3);
     expect(wantedMock([sheet(true), null, null, null])).toBe(2);
     expect(wantedMock([sheet(true), sheet(true), sheet(true), sheet(true)])).toBe(1);
+  });
+});
+
+describe("German for work", () => {
+  const words: Word[] = ["eins", "zwei", "drei", "vier", "fünf", "sechs", "sieben", "acht"].map((german) => [
+    german,
+    `ar-${german}`,
+    german === "acht" ? "en-drei" : `en-${german}`,
+  ]);
+
+  test("each word is asked with the meanings of two others, never twice the same one", () => {
+    const questions = wordQuestions(words, ([, , english]) => english);
+    expect(questions[0]).toEqual({ t: "mc", q: "eins", o: ["en-eins", "en-vier", "en-drei"], a: 0 });
+    // "drei" and "acht" mean the same here: a question with both would have two right answers
+    expect(questions.every(({ o = [] }) => new Set(o).size === 3)).toBe(true);
+    expect(wordQuestions(words, ([, arabic]) => arabic)).toHaveLength(8);
+  });
+
+  test("the wanted words of a text are found in capitals and inside of longer words", () => {
+    expect(usedWords(["Urlaub", "weil", "passt"], "Ein Urlaubsantrag, WEIL ich reise")).toEqual(["Urlaub", "weil"]);
   });
 });

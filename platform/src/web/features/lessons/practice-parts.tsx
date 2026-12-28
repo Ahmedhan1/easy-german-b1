@@ -39,7 +39,7 @@ export const LISTS = "grid g2 grid-cols-[repeat(auto-fit,minmax(min(100%,300px),
 
 /** The picture on top of a card of a list. */
 export const CARD_PICTURE =
-  "-mx-5 -mt-5 mb-3 aspect-video h-auto w-[calc(100%+40px)] max-w-none rounded-t-[14px] object-top max-[900px]:-mx-4 max-[900px]:-mt-4 max-[900px]:w-[calc(100%+32px)]";
+  "cpic -mx-5 -mt-5 mb-3 aspect-video h-auto w-[calc(100%+40px)] max-w-none rounded-t-[14px] object-top max-[900px]:-mx-4 max-[900px]:-mt-4 max-[900px]:w-[calc(100%+32px)]";
 
 /** The colours of the speakers in a dialogue. */
 export const SPEAKERS: Record<string, string> = {
@@ -80,7 +80,7 @@ export function PlainLessonCard({
   );
 }
 
-const ARTICLES: Record<string, string> = { der: "text-[#2563eb]", die: "text-[#dc2626]", das: "text-[#16a34a]" };
+const ARTICLES: Record<string, string> = { der: "text-[#2563eb]", die: "text-[#dc2626]", das: "text-[#15803d]" };
 
 /** Words with their meaning; the article has the colour it has everywhere in the course. */
 export function WordGrid({ keeper, words }: { keeper: LessonKeeper; words: Word[] }) {
@@ -97,6 +97,7 @@ export function WordGrid({ keeper, words }: { keeper: LessonKeeper; words: Word[
           >
             <button
               type="button"
+              data-say={german}
               aria-label={`${texts.say}: ${german}`}
               onClick={() => keeper.say(german, 0.9)}
               className="wcs grid size-[34px] min-h-0 flex-none cursor-pointer place-items-center rounded-full border-0 bg-[#eef1f6] p-0 text-navy hover:bg-gold"
