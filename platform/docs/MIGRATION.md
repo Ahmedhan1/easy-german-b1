@@ -145,7 +145,7 @@ Costs: R2 holds about 0.33 GB more, inside the free 10 GB. The database gets fou
 | e2e3, e2e4                   | They stand in for the bot check with an empty answer. The new form then offers "try again", and the suites pressed that button instead of "sign in".                                         |
 | reading                      | `wrangler d1 execute` answered "internal error" once while the server was writing. A question (never a change) is asked again now.                                                           |
 | e2e_platform                 | The trainer's book is not in the repository, so 404 is right there; the test expects it. An API call was once answered in HTML: see "Found on the way".                                      |
-| kids                         | The question of a video stood behind the menu bar of the phone. Fixed; see VERIFICATION.md. |
+| kids                         | The question of a video stood behind the menu bar of the phone. Fixed; see VERIFICATION.md.                                                                                                  |
 | everybutton                  | Not reproduced: it passes locally and in the runs since. The report now shows the lines and the end of the log.                                                                              |
 
 To run suites locally: `SITE=platform bash 12_ops/check/full_check.sh --only "<suites>"`; the book suites need the contents of the books
