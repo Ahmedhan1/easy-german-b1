@@ -6,6 +6,8 @@
     "src/web/arcade/main.tsx!",
     "src/web/arcade/*/main.tsx!",
     "src/web/hold-forms.ts!",
+    "src/web/content/right-version.ts!",
+    "src/web/content/frames.tsx!",
     "src/web/inline.ts!",
     "scripts/*.ts"
   ],

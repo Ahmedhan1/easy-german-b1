@@ -11,6 +11,7 @@ import { createElement } from "react";
 import { renderToString } from "react-dom/server";
 import { buildKey } from "../src/edge/build-files";
 import { setAppViews } from "./app-hook";
+import { articleWriter, isArticle } from "./articles";
 import { PAGES } from "./pages";
 
 const TARGET = join(import.meta.dir, "../dist");
@@ -57,6 +58,11 @@ const MANIFEST = join(TARGET, ".vite");
 const manifest = JSON.parse(readFileSync(join(MANIFEST, "manifest.json"), "utf8")) as Record<string, Chunk>;
 rmSync(MANIFEST, { recursive: true });
 
+const fileOf = (name: string) => {
+  const chunk = manifest[name];
+  if (!chunk) throw new Error(`${name} is missing in the build`);
+  return chunk.file;
+};
 function filesOf(name: string, files = new Set<string>()): Set<string> {
   const chunk = manifest[name];
   if (!chunk) throw new Error(`${name} is missing in the build`);
@@ -137,6 +143,22 @@ const preloads =
 const complete = appPage.replace("<script", () => `${preloads}<script`);
 if (!complete.includes(preloads)) throw new Error("app/index.html: unexpected HTML");
 writeFileSync(join(TARGET, "app/index.html"), complete);
+
+// the articles keep their HTML and get the header and the footer of the site
+// a page of the browser, checked with its own tsconfig
+const FRAMES: string = "../src/web/content/frames";
+const { frames } = await import(FRAMES);
+const asArticle = await articleWriter(frames, fileOf, filesOf, inlineScript);
+let articles = 0;
+for (const name of readdirSync(TARGET, { recursive: true, encoding: "utf8" })) {
+  if (!name.endsWith(".html")) continue;
+  const file = join(TARGET, name);
+  const html = readFileSync(file, "utf8");
+  if (!isArticle(html)) continue;
+  writeFileSync(file, withRetry(asArticle(html)));
+  articles++;
+}
+console.log(`${articles} articles`);
 
 // nothing of the admin area and of the arcade can be shown before somebody has signed in
 for (const page of ["admin", "arcade", "arcade/sternpost", "arcade/kurier", "arcade/drache", "arcade/krone"]) {

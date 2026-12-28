@@ -1,4 +1,4 @@
-import { createRootRoute, Outlet, useMatches } from "@tanstack/react-router";
+import { createRootRoute, Outlet, useLocation, useMatches } from "@tanstack/react-router";
 import { OfferBar } from "../components/offer-bar";
 import { SiteFooter } from "../components/site-footer";
 import { SiteHeader } from "../components/site-header";
@@ -14,6 +14,7 @@ declare module "@tanstack/react-router" {
 
 function Layout() {
   const { language } = useLanguage();
+  const { pathname } = useLocation();
   const font = language === "ar" ? "font-arabic" : "font-latin";
   if (useMatches().some((match) => match.staticData.standalone)) {
     return (
@@ -25,7 +26,7 @@ function Layout() {
   return (
     <div className={font}>
       <OfferBar />
-      <SiteHeader />
+      <SiteHeader at={pathname} />
       <main id="main">
         <Outlet />
       </main>

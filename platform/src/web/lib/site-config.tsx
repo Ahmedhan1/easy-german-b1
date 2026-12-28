@@ -1,6 +1,7 @@
 import { createContext, type ReactNode, use, useEffect, useLayoutEffect, useState } from "react";
 import { get, post } from "./api";
 import { CONFIG_PATH, freshConfig, keepConfig, newVisit, visitCounted } from "./config-request";
+import { isCrawler } from "./first-language";
 import type { Localized } from "./language";
 import { read, write } from "./storage";
 
@@ -30,10 +31,10 @@ const OFFER_KEY = "dd_cfg";
 
 const knownConfig = () => read<SiteConfig>(() => localStorage, OFFER_KEY);
 
-async function loadConfig(): Promise<SiteConfig> {
+async function loadConfig(isWithoutPrices: boolean): Promise<SiteConfig> {
   const visit = newVisit();
   if (visit) visitCounted();
-  const fresh = freshConfig();
+  const fresh = freshConfig(isWithoutPrices);
   if (fresh) {
     if (visit) void post("/api/activity", { stage: "visit" }, "ar");
     return fresh;
@@ -54,14 +55,24 @@ interface ConfigValue {
 
 const ConfigContext = createContext<ConfigValue>({ config: null, knownOffer: undefined });
 
-export function SiteConfigProvider({ children }: { children: ReactNode }) {
+/** The header and the footer of an article are two trees; the settings are asked for once. */
+let loading: Promise<SiteConfig> | undefined;
+
+interface SiteConfigProviderProps {
+  /** The page shows only phone numbers and the offer: settings of the last hours will do, and a search engine needs none. */
+  isWithoutPrices?: boolean;
+  children: ReactNode;
+}
+export function SiteConfigProvider({ isWithoutPrices = false, children }: SiteConfigProviderProps) {
   const [config, setConfig] = useState<SiteConfig | null>(null);
   const [knownOffer, setKnownOffer] = useState<Offer | null>();
   // not as the initial state: the first view has to be the one in the HTML (scripts/prerender.ts)
   useLayoutEffect(() => setKnownOffer(knownConfig()?.flash), []);
   useEffect(() => {
-    void loadConfig().then(setConfig);
-  }, []);
+    if (isWithoutPrices && isCrawler()) return;
+    loading ??= loadConfig(isWithoutPrices);
+    void loading.then(setConfig);
+  }, [isWithoutPrices]);
   return <ConfigContext value={{ config, knownOffer }}>{children}</ConfigContext>;
 }
 

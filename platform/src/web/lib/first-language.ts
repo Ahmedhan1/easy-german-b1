@@ -40,9 +40,9 @@ export function firstLanguage(): Language {
 
 let start: Language | undefined;
 
-/** The language a page begins with. It is kept, because the first render comes a moment later and another tab may have changed the choice. */
-export const decideLanguage = (): Language => {
-  start = chosenLanguage() ?? firstLanguage();
+/** The language a page begins with; a page written in one language is read in it until the visitor chooses another one. It is kept, because the first render comes a moment later and another tab may have changed the choice. */
+export const decideLanguage = (ofPage?: Language): Language => {
+  start = chosenLanguage() ?? ofPage ?? firstLanguage();
   return start;
 };
 export const startLanguage = (): Language => start ?? chosenLanguage() ?? firstLanguage();

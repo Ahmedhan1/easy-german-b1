@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { localizedPath, useLanguage, useTexts } from "../lib/language";
-import { type Phone, useSiteConfig } from "../lib/site-config";
+import { type Phone, type SiteConfig, useSiteConfig } from "../lib/site-config";
 import { questionText, whatsappLink } from "../lib/whatsapp";
 import { WhatsAppMark } from "./whatsapp-mark";
 
@@ -126,18 +126,20 @@ function Phones({ phones, message }: { phones: Phone[] | undefined; message: str
   ));
 }
 
-export function SiteFooter() {
+/** `start` is shown until the settings have arrived. */
+export function SiteFooter({ start }: { start?: SiteConfig }) {
   const texts = useTexts(TEXTS);
-  const { language, localize } = useLanguage();
-  const { config } = useSiteConfig();
+  const { language, preferred, localize } = useLanguage();
+  const { config: current } = useSiteConfig();
+  const config = current ?? start;
   if (!config) return null;
   const { phones = {}, links = {} } = config;
-  const message = questionText(localize(config.wa_ask), language);
+  const message = current ? questionText(localize(current.wa_ask), language) : "";
   const social = SOCIAL.filter(([key, , allowed]) => allowed.test(links[key] ?? ""));
   const sales = phones.sales?.find((phone) => phone.whatsapp) ?? phones.sales?.[0];
   const list = (paths: readonly string[], labels: readonly string[]) =>
     paths.map((path, index) => (
-      <a key={path} href={localizedPath(path, language)}>
+      <a key={path} href={localizedPath(path, preferred)}>
         {labels[index]}
       </a>
     ));

@@ -1,0 +1,40 @@
+@import "../../../../10_platform/public/assets/landing.css" layer(article);
+@import "../../../../10_platform/public/assets/ds.css" layer(article);
+@import "../../../../10_platform/public/assets/pub.css" layer(article);
+@import "tailwindcss/theme" layer(theme);
+@import "../theme.css";
+@import "tailwindcss/utilities" layer(utilities) source(none);
+@source "./frame.tsx";
+@source "../components/offer-bar.tsx";
+@source "../components/site-header.tsx";
+@source "../components/site-footer.tsx";
+@source "../components/button.tsx";
+@source "../components/whatsapp-mark.tsx";
+
+/* Tailwind's reset, for the header and the footer only */
+@layer frame {
+  /* room for the header, which used to be added by a script */
+  body {
+    padding-top: 0;
+  }
+  :is(#top, #bottom) :is(*, ::before, ::after) {
+    box-sizing: border-box;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    border: 0 solid;
+  }
+  :is(#top, #bottom) :is(a, button) {
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-decoration: none;
+  }
+  :is(#top, #bottom) ul {
+    list-style: none;
+  }
+  :is(#top, #bottom) :is(img, svg) {
+    display: block;
+    vertical-align: middle;
+  }
+}

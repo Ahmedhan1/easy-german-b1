@@ -1,4 +1,3 @@
-import { useLocation } from "@tanstack/react-router";
 import { Globe, Menu, UserCheck } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { LANGUAGE_NAMES, LANGUAGES } from "../../shared/languages";
@@ -83,10 +82,10 @@ function LanguageMenu() {
   );
 }
 
-export function SiteHeader() {
+/** `at` is the address of the page, for the link that leads to it. */
+export function SiteHeader({ at = "" }: { at?: string }) {
   const texts = useTexts(TEXTS);
-  const { language } = useLanguage();
-  const { pathname } = useLocation();
+  const { preferred } = useLanguage();
   const [open, setOpen] = useState(false);
   return (
     <header className="sticky top-0 z-50 border-b border-line bg-white/88 backdrop-blur-md backdrop-saturate-140">
@@ -111,8 +110,8 @@ export function SiteHeader() {
           {LINKS.map((href, index) => (
             <a
               key={href}
-              href={localizedPath(href, language)}
-              aria-current={pathname.startsWith(href) ? "page" : undefined}
+              href={localizedPath(href, preferred)}
+              aria-current={at.startsWith(href) ? "page" : undefined}
               className="rounded-[9px] px-2.5 py-2 text-[15px] font-medium whitespace-nowrap text-muted hover:bg-soft hover:text-ink aria-[current=page]:bg-soft aria-[current=page]:text-ink min-[1180px]:max-[1500px]:ltr:px-1.5 min-[1180px]:max-[1500px]:ltr:text-sm"
             >
               {texts.links[index]}

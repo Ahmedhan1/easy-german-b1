@@ -12,7 +12,7 @@ const localWorker = "http://127.0.0.1:8790";
 
 const REACT = /node_modules\/(?:react|react-dom|scheduler)\//;
 const BASE =
-  /src\/shared|web\/lib\/(?:language|first-language|mount|phone|plural|whatsapp|api)\.|shop\/(?:cart|shop-api)\./;
+  /src\/shared|web\/lib\/(?:language|first-language|mount|phone|plural|whatsapp|api|storage|telemetry)\.|components\/(?:button|whatsapp-mark)\.|shop\/(?:cart|shop-api)\./;
 
 /** `%STYLESHEET:name%` in a page: a style sheet of the existing site under the same address, so a visitor loads it once. */
 const sharedStyles = (): Plugin => ({
@@ -68,6 +68,7 @@ export default defineConfig({
         ...PAGES.map((page) => resolve(root, `.${page}index.html`)),
         resolve(root, "app/app-views.tsx"),
         resolve(root, "admin/index.html"),
+        ...["site.css", "content.css", "main.tsx"].map((name) => resolve(root, "content", name)),
         resolve(root, "arcade/index.html"),
         resolve(root, "arcade/sternpost/index.html"),
         resolve(root, "arcade/kurier/index.html"),

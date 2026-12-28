@@ -1,0 +1,7 @@
+/*
+ * The articles (grammar, exams, guides, courses) are HTML with the class names of the existing style sheets. These lie in a
+ * layer of their own, so that the utilities of the header and the footer are stronger. A style of the page itself stands
+ * between this file and content.css, in the same layer (scripts/articles.ts).
+ */
+@layer article, frame, theme, utilities;
+@import "../../../../10_platform/public/assets/site.css" layer(article);
