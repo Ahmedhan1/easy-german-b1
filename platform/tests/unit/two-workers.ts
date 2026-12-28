@@ -76,11 +76,14 @@ export class Side {
       staff && `dda=${await signLegacyValue(SECRET, { realm: "staff", identity: staff, issuedAt })}`,
       headers.Cookie,
     ];
-    const text = typeof body === "string" ? body : JSON.stringify(body);
+    const isFile = body instanceof Uint8Array;
+    const text = typeof body === "string" || isFile ? body : JSON.stringify(body);
     const request = new Request(`http://localhost${path}`, {
       method: body === undefined ? "GET" : "POST",
       headers: { "Content-Type": "application/json", ...headers, Cookie: cookies.filter(Boolean).join("; ") },
-      ...(body === undefined ? {} : { body: this.rewrite(text) }),
+      ...(body === undefined
+        ? {}
+        : { body: typeof text === "string" ? this.rewrite(text) : (text as Uint8Array<ArrayBuffer>) }),
     });
     const ctx = {
       waitUntil: (work: Promise<unknown>) => void this.after.push(work),

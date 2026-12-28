@@ -8,6 +8,7 @@ import { secretLetters } from "../shared/random";
 import { isLimited } from "../shared/rate-limit";
 import { transferAccount } from "./bank";
 import { bookFileName, bookOf } from "./books";
+import { countryOf } from "./country";
 import { type Market, marketOf } from "./money";
 import { daysText, orderView, type StoredItem } from "./order-view";
 import { excludeEachOther, findPackage, isForChildren } from "./packages";
@@ -53,12 +54,6 @@ const sum = (prices: number[]) => prices.reduce((total, price) => total + Math.r
 function inLanguage(text: Localized, language: Language): string {
   if (typeof text === "string") return text;
   return text[language] || text.en || text.ar || "";
-}
-
-function countryOf(request: Request, env: ShopEnv): string {
-  const local = env.AI_MOCK === "1" && ["localhost", "127.0.0.1"].includes(new URL(request.url).hostname);
-  if (local) return (request.headers.get("X-Test-Market") ?? "EG").toUpperCase();
-  return String(request.cf?.country ?? "").toUpperCase();
 }
 
 /** The buyer's own orders, and those a parent placed for a child. */

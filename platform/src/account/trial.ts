@@ -1,9 +1,10 @@
 import { and, eq, isNull, sql } from "drizzle-orm";
 import type { Context } from "hono";
+import { createMiddleware } from "hono/factory";
 import { entitlementsOf, lateWorkQuery } from "../access/entitlements";
-import { TRIAL_SETTING, trialCookie, trialLength, trialQuery } from "../access/trial";
+import { TRIAL_SETTING, trialCookie, trialLength, trialOfVisitor, trialQuery } from "../access/trial";
 import { studentVisit } from "../access/visit";
-import { languageOf, type StudentApi } from "../api/context";
+import { type Api, languageOf, type StudentApi } from "../api/context";
 import { trialLicence } from "../books/licences";
 import { leads, users } from "../db/schema";
 import { isLanguage, json } from "../shared/http";
@@ -25,6 +26,37 @@ async function entitledVisit(c: Context<StudentApi>) {
   const { access, subscription, setting, student } = visit;
   const account = { access, subscription, setting, isActive: student.status === "active" };
   return { ...visit, ent: entitlementsOf(account, rows[0]) };
+}
+
+/** Signs in or registers first, then comes back to the address of the free chapter. */
+const SIGN_IN = "/account/?trial=1&next=%2Ftrial%2F";
+const goTo = (address: string) =>
+  new Response(`location.replace(${JSON.stringify(address)});`, {
+    headers: {
+      "Content-Type": "application/javascript; charset=utf-8",
+      "Cache-Control": "private, no-store",
+      "X-Content-Type-Options": "nosniff",
+    },
+  });
+export const signInForTrial = createMiddleware<StudentApi>(async (c, next) => {
+  await next();
+  if (c.res.status !== 401) return;
+  c.res = undefined;
+  c.res = goTo(SIGN_IN);
+});
+/** The page of the free chapter from before the app: it starts the trial and opens it there. */
+export async function openTrial(c: Context<StudentApi>) {
+  const started = await startTrial(c);
+  const page = goTo(started.ok ? "/app/#learn" : "/app/#home");
+  for (const cookie of started.headers.getSetCookie()) page.headers.append("Set-Cookie", cookie);
+  return page;
+}
+
+/** Whether this browser has free days, for visitors without an account too. */
+export async function trialStatus(c: Context<Api>) {
+  const until = await trialOfVisitor(c.env.SECRET, c.var.cookies);
+  const isActive = until !== null && until > Date.now();
+  return json({ active: isActive, until: isActive ? until : null });
 }
 
 /** The free chapter: once for each account and phone number, on every device. */

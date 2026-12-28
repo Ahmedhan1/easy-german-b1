@@ -30,13 +30,21 @@ const SHORTEST_TEXT = 10;
 const DEFAULT_LEVEL = "A2";
 
 const record = anything.transform((value) => (value && typeof value === "object" ? value : {}));
+/** The random number of a test run in a browser. */
+export const runId = anything.transform((value) =>
+  typeof value === "string" && /^[\w-]{8,40}$/.test(value) ? value : "",
+);
+/** What the test found out, as the page sends it. */
+export const testResult = {
+  ...{ goal: text(80), level: text(10), scores: record, detail: record, writing: text(4000), package: text(40) },
+  speaking_key: anything.transform((key) => (typeof key === "string" && /^tests\/[\w.-]+$/.test(key) ? key : null)),
+};
 const testSchema = z.object({
   /** The run of the test in this browser. */
-  sid: anything.transform((value) => (typeof value === "string" && /^[\w-]{8,40}$/.test(value) ? value : "")),
-  ...{ goal: text(80), level: text(10), scores: record, detail: record, writing: text(4000), package: text(40) },
+  sid: runId,
+  ...testResult,
   /** The two tasks as they were shown. */
   ...{ task: text(600), speak_task: text(400) },
-  speaking_key: anything.transform((key) => (typeof key === "string" && /^tests\/[\w.-]+$/.test(key) ? key : null)),
   lang: anything,
 });
 type Test = z.output<typeof testSchema>;
@@ -103,8 +111,8 @@ export async function sendPlacement(c: Context<StudentApi>) {
   return answer;
 }
 
-/** The run of the test in this browser now belongs to an account. */
-const linkRun = (db: Database, sid: string, leadId: number, userId: number) =>
+/** The run of the test in this browser now belongs to a registration. */
+export const linkRun = (db: Database, sid: string, leadId: number, userId: number | null) =>
   db
     .insert(placementRuns)
     .values({ at: timestamp(), sid, leadId, userId })

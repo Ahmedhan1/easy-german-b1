@@ -1,4 +1,3 @@
-import { sql } from "drizzle-orm";
 import type { Context } from "hono";
 import { createMiddleware } from "hono/factory";
 import type * as z from "zod";
@@ -7,13 +6,11 @@ import type { AuthEnv } from "../auth/gateway";
 import { noteVisit } from "../auth/last-seen";
 import { type Student, type StudentSession, studentSession } from "../auth/student";
 import { createDatabase, type Database } from "../db/client";
-import { hits } from "../db/schema";
 import type { MailEnv } from "../mail/send";
 import { parseCookies } from "../shared/cookies";
 import { BadInput, failure, isLanguage, json, readBody } from "../shared/http";
 import type { Language } from "../shared/languages";
-import { forgetOldUses } from "../shared/rate-limit";
-import { today } from "../shared/values";
+import { addToTotal, forgetOldUses } from "../shared/rate-limit";
 import type { ShopEnv } from "../shop/api";
 
 export interface Env extends AuthEnv, ShopEnv, AiEnv, MailEnv {
@@ -27,6 +24,8 @@ export interface Env extends AuthEnv, ShopEnv, AiEnv, MailEnv {
   COURSE_FINAL_GRADES?: string;
   /** "0": the browser does not number its hand-ins. */
   HOMEWORK_RECEIPTS?: string;
+  /** Secret of Cloudflare Turnstile; without it (tests) nobody is asked. */
+  TURNSTILE_SECRET?: string;
   /** How long a Worker keeps the public settings; without it, the database is asked every time. */
   SETTINGS_MAX_AGE_MS?: string;
 }
@@ -50,18 +49,13 @@ export const prepare = createMiddleware<Api>(async (c, next) => {
 
 const COUNTED_SHARE = 0.1;
 const CLEAN_UP_SHARE = 0.02;
-const KEEP_COUNT_SECONDS = 40 * 86_400;
 
 /** The admin area shows how much of the free plan a day uses: every tenth request is counted, for ten. */
 export const upkeep = createMiddleware<Api>(async (c, next) => {
   const { db } = c.var;
   const ignore = () => undefined;
   if (Math.random() < COUNTED_SHARE) {
-    const requests = 1 / COUNTED_SHARE;
-    const count = db
-      .insert(hits)
-      .values({ k: `m:req:${today()}`, n: requests, exp: Math.floor(Date.now() / 1000) + KEEP_COUNT_SECONDS })
-      .onConflictDoUpdate({ target: hits.k, set: { n: sql`${hits.n} + ${requests}` } });
+    const count = addToTotal(db, "req", 1 / COUNTED_SHARE);
     c.executionCtx.waitUntil(count.then(ignore, ignore));
   }
   if (Math.random() < CLEAN_UP_SHARE) c.executionCtx.waitUntil(forgetOldUses(db).then(ignore, ignore));
@@ -96,6 +90,9 @@ export function languageOf(c: Context, preferred?: string | null): Language {
   const wanted = c.req.query("lang") || preferred || (c.req.header("Accept-Language") ?? "").slice(0, 2);
   return isLanguage(wanted) ? wanted : "ar";
 }
+
+/** Where a request comes from, to limit what visitors without an account may do. */
+export const visitorOf = (c: Context) => c.req.header("CF-Connecting-IP") ?? "0";
 
 /** The fields of a JSON request; throws BadInput when it is too large or not JSON. */
 export const bodyOf = async <T extends z.ZodType>(c: Context, maxLength: number, schema: T): Promise<z.output<T>> => {

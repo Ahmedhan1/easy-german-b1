@@ -90,7 +90,11 @@ export function memoryBucket(): R2Bucket {
     const { file, options } = stored;
     return {
       ...{ key, customMetadata: options?.customMetadata, httpMetadata: options?.httpMetadata },
-      ...{ size: file.length, body: file },
+      ...{ size: file.length, body: file, httpEtag: `"${key}"` },
+      writeHttpMetadata: (headers: Headers) => {
+        const type = (options?.httpMetadata as R2HTTPMetadata | undefined)?.contentType;
+        if (type) headers.set("Content-Type", type);
+      },
       text: async () => file.toString(),
       json: async () => JSON.parse(file.toString()) as unknown,
       blob: async () => new Blob([file as Uint8Array<ArrayBuffer>]),

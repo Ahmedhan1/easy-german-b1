@@ -1,9 +1,13 @@
 import { Hono } from "hono";
 import { HTTPException } from "hono/http-exception";
 import { sendPlacement } from "../account/placement";
+import { openTrial, signInForTrial, trialStatus } from "../account/trial";
 import { chapterFile } from "../arcade/media";
 import { readReport } from "../family/parents";
 import { shopApi } from "../shop/api";
+import { countActivity, countPlacementRun, reportError } from "../visitors/activity";
+import { askQuestion, bookCall, freeCalls, register } from "../visitors/forms";
+import { magazineVoice, uploadRecording } from "../visitors/recordings";
 import { type Api, prepare, requireSession, upkeep } from "./context";
 import { existingWorker } from "./existing-worker";
 import { studentRoutes } from "./student-routes";
@@ -17,6 +21,17 @@ const moved = new Hono<Api>()
   .get("/arcade/media/:game/:chapter/:file", chapterFile)
   .post("/api/placement", upkeep, requireSession, sendPlacement)
   .post("/api/parent", upkeep, readReport)
+  .get("/trial/book-data.js", upkeep, signInForTrial, requireSession, openTrial)
+  .get("/api/trial/status", upkeep, trialStatus)
+  .post("/api/activity", upkeep, countActivity)
+  .post("/api/placement/run", upkeep, countPlacementRun)
+  .post("/api/client-error", upkeep, reportError)
+  .post("/api/lead", upkeep, register)
+  .post("/api/question", upkeep, askQuestion)
+  .get("/api/slots", upkeep, freeCalls)
+  .post("/api/book", upkeep, bookCall)
+  .post("/api/upload", upkeep, uploadRecording)
+  .get("/api/mag/:file", upkeep, magazineVoice)
   .route("/api/me", studentRoutes);
 
 const app = new Hono<Api>()
