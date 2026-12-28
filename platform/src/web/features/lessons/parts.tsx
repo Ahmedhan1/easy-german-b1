@@ -74,7 +74,7 @@ export function LevelBar({ keeper, level, view }: { keeper: LessonKeeper; level:
               type="button"
               data-lv={name}
               aria-pressed={name === level}
-              className={appButton(name === level ? "navy" : "soft")}
+              className={name === level ? `gold ${appButton("navy")}` : appButton("soft")}
               onClick={() => keeper.chooseLevel(name, view)}
             >
               {name}

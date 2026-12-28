@@ -120,7 +120,7 @@ export function SaveWords({ keeper, words }: { keeper: LessonKeeper; words: Word
       >
         {texts.saveAll}
       </button>
-      <span role="status" className="text-[14px] text-muted">
+      <span id="saR" role="status" className="text-[14px] text-muted">
         {saved !== undefined && `✓ ${texts.saved(saved)}`}
       </span>
     </p>
