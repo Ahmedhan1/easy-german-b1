@@ -41,7 +41,7 @@ function Permissions({
   };
   return (
     <div
-      ref={(box) => box?.scrollIntoView({ behavior: "smooth", block: "center" })}
+      ref={(box) => void box?.scrollIntoView({ behavior: "smooth", block: "center" })}
       id="pbox"
       className="mt-3.5 rounded-[14px] border border-solid border-gold bg-white p-5"
     >

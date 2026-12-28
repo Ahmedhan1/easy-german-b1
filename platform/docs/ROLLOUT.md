@@ -65,6 +65,6 @@ Time Travel restores the database to a minute of the last days. It also undoes e
 
 ## Not migrated yet
 
-The list is in [MIGRATION.md](MIGRATION.md). These parts run inside the new Worker as the existing JavaScript, unchanged. The order that
-carries the least risk: lessons, interview simulator and Train to Hire, admin, arcade, and last the rest of the API. Each one moves the way
-the student app's pages did: same address, same element ids, the existing suites run against both.
+The list is in [MIGRATION.md](MIGRATION.md). What remains, the public
+pages and most of the API, runs inside the new Worker as the existing JavaScript, unchanged. Each part moves the way the student app's pages did:
+same address, same element ids, the existing suites run against both.

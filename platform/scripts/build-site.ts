@@ -27,8 +27,14 @@ const NOT_COPIED = new Set([
   "/arcade/index.html",
   ...["flight.css", "flight.js", "index.html", "letters.js", "sky.webp"].map((name) => `/arcade/sternpost/${name}`),
   ...["index.html", "kurier.css", "kurier.js", "words.json"].map((name) => `/arcade/kurier/${name}`),
-  // three.mjs and fjord.webp are also used by "Der Krone nach"
-  ...["chronicle.js", "game.css", "game.js", "index.html", "world.js"].map((name) => `/arcade/drache/${name}`),
+  "/arcade/sfx.js",
+  ...["chronicle.js", "game.css", "game.js", "index.html", "three.mjs", "world.js"].map(
+    (name) => `/arcade/drache/${name}`,
+  ),
+  ...["coast", "frontier", "isles", "kingdom", "models", "sky", "storm", "valley"].map(
+    (name) => `/arcade/krone/${name}.js`,
+  ),
+  ...["index.html", "kingdom.css"].map((name) => `/arcade/krone/${name}`),
   "/shop/covers.js",
   "/shop/flow.css",
   "/shop/flow.js",
