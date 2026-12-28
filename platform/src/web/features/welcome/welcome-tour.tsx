@@ -147,7 +147,8 @@ export function WelcomeTour({ tour, onClose }: { tour: Tour; onClose: () => void
     if (goal) writeText(() => localStorage, goalKey, goal);
     onClose();
   }, [goal, goalKey, onClose, tour.account]);
-  useEffect(() => {
+  // before the window is drawn: whoever sees it can close it
+  useLayoutEffect(() => {
     const onKey = ({ key }: KeyboardEvent) => key === "Escape" && close();
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);

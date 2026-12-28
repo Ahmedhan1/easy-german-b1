@@ -14,10 +14,11 @@ globalThis.fetch = (url, options = {}) => {
   return request(url, { ...options, headers });
 };
 // The suites look into the database file with wrangler while the server writes to it. Now and then that ends in «internal error»
-// although nothing is wrong; a question (SELECT) is asked again then, up to three times. Anything that writes is never repeated.
+// although nothing is wrong; a question (SELECT) or a DELETE, which does the same when it runs twice, is sent again then,
+// up to three times. Anything else that writes is never repeated.
 const child = require('child_process'), exec = child.execSync;
 child.execSync = (command, options) => {
-  for (let left = /d1 execute .*--command "\s*SELECT\b/is.test(command) ? 3 : 0; ; left--) {
+  for (let left = /d1 execute .*--command "\s*(SELECT|DELETE)\b/is.test(command) ? 3 : 0; ; left--) {
     try { return exec(command, options); } catch (error) { if (!left || !/internal error/.test(String(error.stdout))) throw error; }
   }
 };
