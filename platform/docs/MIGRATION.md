@@ -94,13 +94,7 @@ its script and its contents at the same moment, and the scripts of the page that
 The first version of the new views needed 7.1 s here. Now every view is a file of its own, the day is asked for early, and the interview
 simulator, Train to Hire, the kids' course and the C1 book are loaded when they are opened. That pays for React.
 
-| Account page    | Old    | New    |
-| --------------- | ------ | ------ |
-| First content   | 0.68 s | 0.65 s |
-| Largest content | 2.07 s | 2.21 s |
-| Script ready    | 0.72 s | 2.89 s |
-| Layout shift    | 0.096  | 0.055  |
-| Transferred     | 372 KB | 478 KB |
+The public pages and the account page are measured in [VERIFICATION.md](VERIFICATION.md).
 
 The account page is part of the HTML: fields can be used at once, and a form sent before the script has arrived is sent when it is there.
 **The new stack does not make pages lighter.** The gains are in deployments, runner time, the way back and maintenance.
@@ -151,7 +145,8 @@ Costs: R2 holds about 0.33 GB more, inside the free 10 GB. The database gets fou
 | e2e3, e2e4                   | They stand in for the bot check with an empty answer. The new form then offers "try again", and the suites pressed that button instead of "sign in".                                         |
 | reading                      | `wrangler d1 execute` answered "internal error" once while the server was writing. A question (never a change) is asked again now.                                                           |
 | e2e_platform                 | The trainer's book is not in the repository, so 404 is right there; the test expects it. An API call was once answered in HTML: see "Found on the way".                                      |
-| everybutton, kids            | Not reproduced: both pass locally. The report showed no finding; it now shows the lines and the end of the log.                                                                              |
+| kids                         | The question of a video stood behind the menu bar of the phone. Fixed; see VERIFICATION.md. |
+| everybutton                  | Not reproduced: it passes locally and in the runs since. The report now shows the lines and the end of the log.                                                                              |
 
 To run suites locally: `SITE=platform bash 12_ops/check/full_check.sh --only "<suites>"`; the book suites need the contents of the books
 store in the local cache.

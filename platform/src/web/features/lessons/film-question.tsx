@@ -57,7 +57,7 @@ export function FilmQuestion({
     return wrong.includes(text) ? "bad line-through" : "";
   };
   return (
-    <div ref={box} className="lv-a bg-[#fff8e1] px-4 py-3.5 text-center">
+    <div ref={box} className="lv-a scroll-mb-24 bg-[#fff8e1] px-4 py-3.5 text-center">
       <p className="mt-0 mb-1.5 text-[0.85em] text-[#5b4a12]">{texts.question(film.at + 1, count)}</p>
       {children}
       {options ? (

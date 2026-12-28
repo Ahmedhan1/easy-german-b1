@@ -99,7 +99,8 @@ export function LessonVideo({
           src={playerAddress(id, autoplay)}
         />
       </div>
-      <div ref={question} role="status">
+      {/* the margin keeps the answers above the menu bar of the phone */}
+      <div ref={question} role="status" className="scroll-mb-24">
         {open && word && (
           <div className="kq-ask grid grid-cols-[auto_minmax(0,1fr)] items-center gap-4 rounded-b-[22px] bg-[#fff8e1] p-4 max-[760px]:grid-cols-1 max-[760px]:gap-2.5 max-[760px]:p-3">
             <p className="col-span-full m-0 text-center text-[20px] font-extrabold">{texts.video.stop}</p>

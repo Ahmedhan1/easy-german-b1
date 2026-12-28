@@ -358,7 +358,7 @@ function Answer({
       {/* nothing written yet and the model answer is open: no open points above a right answer */}
       {(text.trim() !== "" || !modelShown) && <Checklist task={task} text={text} />}
       {modelShown && (
-        <div ref={model} id="wtMod" className="mt-3 rounded-[14px] border border-solid border-line p-4">
+        <div ref={model} id="wtMod" className="mt-3 scroll-mb-24 rounded-[14px] border border-solid border-line p-4">
           <CardTitle>{texts.model}</CardTitle>
           <p className="mt-0 font-semibold text-success">✓ {texts.modelNote}</p>
           <p lang="de" dir="ltr" className="de m-0 text-left font-latin leading-[1.7] whitespace-pre-wrap">

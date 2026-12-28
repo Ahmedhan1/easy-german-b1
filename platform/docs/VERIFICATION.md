@@ -7,12 +7,15 @@ Measured on 28 December 2026 unless stated otherwise. Production was only read. 
 | What                                           | Result                                                                                                    |
 | ---------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
 | Types, Biome, Knip, unit tests                 | pass, 372 unit tests                                                                                      |
-| Full regression, run 52329481008 (`cc6ce1832`) | 209 of 212 entries. The other three are explained below and fixed                                         |
-| Full regression of the final code, run @RUN@   | @RESULT@                                                                                                  |
+| Full regression, run 52329481008 (`cc6ce1832`)       | 209 of 212 entries. The other three are explained below and fixed                                                         |
+| Full regression, run 52342027559 (`1ce57f082`)       | 211 of 212 entries. The other one (`kids`) is explained below and fixed                                                   |
+| Full regression of the last code                     | started with the commit of this report; see the runs of `Platform regression`                                             |
 | 14 book suites                                 | passed locally earlier in this migration; not repeated at the end, because the books site was not changed |
 
-The three from run 52329481008:
+What the four were:
 
+- `kids`: **a real fault, also in production.** When a video of the kids' course stopped for a question, the pictures to choose from stood behind the menu bar of the phone.
+  The report of the first run had listed this suite as "not reproduced". Fixed, also for the questions in films; the suite now measures it.
 - `e2e_platform` (tour of a new account): **a real, small fault.** The window listened for the Escape key only after it had been drawn. Fixed.
 - `offline_ui`: the test looked for an old `<input type="button">` on the contact page; the new page has a `<button>`. Test changed, the check stays.
 - `interview`: the local database command answered "internal error" once, before the test had begun. A `DELETE` is now sent again, as a `SELECT` was already.
@@ -22,7 +25,7 @@ The findings named in the brief:
 | Finding                                                                   | Result                                                                                                            |
 | ------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
 | Shared promise, hanging requests                                          | reproduced with the old Worker, fixed, permanent test (`concurrency.test.ts`). The fix is in production already   |
-| Seeding of the arcade in the check                                        | one process instead of thousands. A share takes 39–50 min instead of about 117, with 212 instead of 147 entries   |
+| Seeding of the arcade in the check                                        | one process instead of thousands. A share takes 39–50 min instead of about 117 (8 shares now, 4 before), with 212 instead of 147 entries   |
 | Old pages asking for deleted scripts                                      | files of three earlier deployments still answer 200 on staging, an invented name 404                              |
 | 91 requests over the CPU limit                                            | 27 December, production, some of them probably during a load test. In the 23 hours looked at on 28 December: none |
 | Four suites that failed on both sides, `publicsync`, `/shop/`, SQLite 503 | explained in [MIGRATION.md](MIGRATION.md), "Causes of failing suites". `publicsync` needs `rsync` on the machine  |
@@ -54,19 +57,22 @@ k6 is in the repository (`qa/perf`) but was not run here: installing it was not 
 
 ## Speed on a slow phone
 
-4× slower processor, 1.6 Mbit/s, 150 ms, empty cache, median of 3, against the two real sites. Single runs differ by some tenths of a second.
+4× slower processor, 1.6 Mbit/s, 150 ms, empty cache, median of 5, against the two real sites. Single runs differ by some tenths of a second.
 
 | Page          | First content, old → new | Largest content, old → new | Layout shift, old → new | Script, old → new |
 | ------------- | ------------------------ | -------------------------- | ----------------------- | ----------------- |
-| Home          | 1.01 → **1.57 s**        | 1.42 → **2.02 s**          | 0.055 → 0.001           | 40 → 186 KB       |
-| Account       | 1.08 → 1.34 s            | 2.37 → 1.60 s              | 0.105 → 0.000           | 143 → 167 KB      |
-| Shop          | 0.99 → 1.12 s            | 0.99 → 1.12 s              | 0.233 → 0.206           | 40 → 167 KB       |
-| Pronunciation | 0.96 → 0.84 s            | 1.22 → 0.84 s              | 0.066 → 0.012           | 43 → 124 KB       |
-| Article       | 0.94 → 0.94 s            | 1.03 → 0.94 s              | 0.429 → 0.364           | 39 → 112 KB       |
-| Placement     | 1.07 → 1.08 s            | 1.07 → 1.08 s              | 0.067 → 0.048           | 76 → 187 KB       |
+| Home          | 1.01 → 1.15 s            | 1.29 → 1.21 s              | 0.055 → 0.001           | 40 → 186 KB       |
+| Account       | 0.83 → 0.98 s            | 2.11 → 1.00 s              | 0.105 → 0.000           | 143 → 167 KB      |
+| Shop          | 0.88 → 0.95 s            | 0.88 → 0.95 s              | 0.233 → 0.206           | 40 → 167 KB       |
+| Placement     | 0.95 → 0.82 s            | 0.95 → 0.82 s              | 0.067 → 0.048           | 76 → 187 KB       |
+| Pronunciation | 0.97 → 0.81 s            | 1.14 → 0.81 s              | 0.066 → 0.012           | 43 → 124 KB       |
+| Article       | 1.02 → 1.06 s            | 1.25 → 1.06 s              | 0.428 → 0.369           | 39 → 112 KB       |
 
-**The new pages carry more script, and the home page appears about half a second later than the old one.** They move less while loading. The student app is level with the
-old one ([MIGRATION.md](MIGRATION.md)). The large shift on articles is the line above the title, which breaks until the font is there, on both sites.
+An hour earlier the new home page still needed 1.42 s for the first and 2.03 s for the largest content. Its scripts shared the connection with the style sheet and the photo.
+Now they start when the style sheet is there (`scriptsLater` in `scripts/prerender.ts`).
+
+**The new pages carry more script than the old ones**: they are seen as early, but on a slow phone it takes longer until all of it has arrived. The student app is level with the old one
+([MIGRATION.md](MIGRATION.md)). The large shift on articles is the line above the title, which breaks until the font is there, on both sites.
 
 ## Media
 
