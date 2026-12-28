@@ -21,6 +21,7 @@ const MOVED = [
   "account",
   "students",
   "queue",
+  "shop",
 ];
 const ANCHOR = "  { let q = Promise.resolve(), last = 0;";
 const HOOK = `

@@ -6,12 +6,14 @@ import type { Films } from "../features/admin/films";
 import type { Homework } from "../features/admin/homework";
 import type { Conversation } from "../features/admin/inbox";
 import type { Keys } from "../features/admin/keys";
+import type { Orders } from "../features/admin/orders";
 import type { Overview } from "../features/admin/overview";
 import { type Placement, reviewOf } from "../features/admin/placement";
 import type { Package } from "../features/admin/plan-text";
 import type { Question } from "../features/admin/questions";
 import type { Queue } from "../features/admin/queue";
 import type { Settings } from "../features/admin/settings";
+import type { ShopSettings } from "../features/admin/shop-settings";
 import type { Signature } from "../features/admin/signature";
 import type { Slots } from "../features/admin/slots";
 import type { StudentList } from "../features/admin/students";
@@ -122,6 +124,16 @@ const VIEWS: Record<string, () => Promise<Draw>> = {
   queue: async () => {
     const { QueuePage } = await import("../features/admin/queue-page");
     return async (host) => <QueuePage host={host} start={await host.load<Queue>("queue")} />;
+  },
+  shop: async () => {
+    const { ordersPath, ShopPage } = await import("../features/admin/shop-page");
+    return async (host, [only]) => {
+      const [orders, settings] = await Promise.all([
+        host.load<Orders>(ordersPath(only)),
+        host.load<ShopSettings>("shop/settings"),
+      ]);
+      return <ShopPage key={only} host={host} start={orders} settings={settings} only={only} />;
+    };
   },
   account: async () => {
     const { AccountPage } = await import("../features/admin/account");

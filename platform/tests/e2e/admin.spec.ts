@@ -20,6 +20,7 @@ const VIEWS = {
   trainers: "#tadd",
   account: "#cp",
   students: "#stT",
+  shop: "#olist",
   queue: ".pkE, #view p",
 };
 
@@ -149,4 +150,32 @@ test("admin area: students are found, given a subscription, archived and deleted
   await expect(page.locator("#dlg")).toContainText("اشتراك شغال");
   await page.locator("#dlgY").click();
   await expect(row).toHaveCount(0);
+});
+
+test("admin area: shop prices are saved as they were typed", async ({ page }) => {
+  await page.goto("/admin/");
+  await open(page, "shop");
+  const showRates = async () => {
+    await page.locator('[data-stab="pay"]').click();
+    await page.locator("#st_pay summary").click();
+  };
+  await showRates();
+  const rate = page.locator('[data-fx="BHD"]');
+  const before = await rate.inputValue();
+  await rate.fill("");
+  await rate.pressSequentially("0.377");
+  await expect(rate).toHaveValue("0.377");
+  await page.locator('[data-stab="prices"]').click();
+  await expectSoundView(page);
+  await showRates();
+  await expect(rate).toHaveValue("0.377");
+  await expectSoundView(page);
+  const sent = page.waitForRequest((request) => request.method() === "PUT");
+  await page.locator("#ssv").click();
+  const { shop } = (await sent).postDataJSON();
+  expect(shop.fx.rates.BHD).toBe(0.377);
+  await expect(page.locator("#ssm")).toContainText("اتحفظ ✓");
+  await rate.fill(before);
+  await page.locator("#ssv").click();
+  await expect(page.locator("#ssm")).toContainText("اتحفظ ✓");
 });

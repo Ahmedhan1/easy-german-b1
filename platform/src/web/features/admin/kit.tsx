@@ -32,6 +32,23 @@ export function Field({ label, german, id, className, ...input }: Labelled & Com
   );
 }
 
+/** A number while it is typed ("0." on the way to 0.376); an empty field is 0. */
+export const NumberField = ({
+  value,
+  onNumber,
+  ...field
+}: { value: number | null | undefined; onNumber: (value: number) => void } & Omit<
+  ComponentProps<typeof Field>,
+  "type" | "value" | "defaultValue" | "onChange"
+>) => (
+  <Field
+    type="number"
+    {...field}
+    defaultValue={value || ""}
+    onChange={({ target }) => onNumber(Number(target.value))}
+  />
+);
+
 export function TextField({ label, german, id, ...input }: Labelled & ComponentProps<"textarea">) {
   const own = useId();
   return (
@@ -230,10 +247,11 @@ export function SaveButton({
 export function useLoaded<T>(host: AdminHost, path: string, start: T) {
   const [data, setData] = useState(start);
   const last = useRef(0);
-  const refresh = async () => {
+  /** From the same address, or from another one, such as with a filter. */
+  const refresh = async (from = path) => {
     const own = ++last.current;
     // a lost connection was reported; what is there stays
-    const next = await host.load<T>(path).catch(() => undefined);
+    const next = await host.load<T>(from).catch(() => undefined);
     if (next !== undefined && own === last.current) setData(next);
   };
   return [data, refresh] as const;
