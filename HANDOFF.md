@@ -7,6 +7,7 @@ The original Codex workspace was not available; all work was rebuilt from 0876ce
 - Table `coach_chat` (made by the Worker on first use, `migrations/0027`): every question to the chat assistant with its answer, `a` NULL = no answer came. Kept for 400 days, goes with the account.
 - Shown only in «see as this student»: button «رسائله للمساعد» in the yellow bar (`kit.log` in `coach()` of `site.js`, `GET /api/me/coach`). Test: `tests/coach_log.js`.
 - Chats from before the release were never stored and cannot be shown. The privacy page says that the trainer can read it; the owner did not want that line under the chat itself.
+- «Saving takes longer than usual» is gone (owner); only the line «no internet» is left. It came mostly from «see as this student»: `POST /api/me/learn` was refused there with 403 and tried again; now it is answered and nothing is stored. Test: `tests/save_quiet.js`.
 
 ## State 2026-12-27 night, last release (read this first): the 20 open points
 - **Live:** website Pages `79518d25` = 29ed8e7d (rollback `42611ecc` = ef1d49ed; before this work `7d4c08c1` = 9d179282). Books Worker `50c7bb97` (rollback `6349d9a2`), Pages `easydeutsch` `c5d6fa53` (rollback `73217c69`). main = head of this branch.

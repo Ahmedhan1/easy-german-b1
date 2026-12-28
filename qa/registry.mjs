@@ -17,7 +17,7 @@ const G = {
   accessibility: 'a11y contrast screenreader', visual: 'uiux audit2 ds_sweep squeezed langmix langsw lang_crawl pagesweep tour probe_overflow crawl_app',
   performance: 'cls d1_budget captest query_plans life_perf', kids: 'kids kids_all family parent_weekly',
   arcade: 'arcade_api arcade_admin arcade_play arcade_active arcade_r2_sync_test sternpost drache chronicle krone kurier_play lod_play lod_all lod_content life_api life_play life_perf l60_play l60_chapters ' + fs.readdirSync(T).filter((f) => /^life_s\d/.test(f)).map((f) => f.replace('.js', '')).join(' '),
-  resilience: 'outage offline_ui save_retry book_sync_retry leave_fast', seo: 'seo bots heads', engines: 'webkit_walk',
+  resilience: 'outage offline_ui save_retry save_quiet book_sync_retry leave_fast', seo: 'seo bots heads', engines: 'webkit_walk',
   smoke: 'heads optorder exam_gate marking typecheck books_unit roles entitlements mastery homework levelexam plan_access learn2 admin_walk daily' };
 const LIVE = new Set(['live_smoke', 'live_account']), HELPER = new Set(['fixture', 'bootstrap_local', 'life_load.k6']);
 const fc = fs.readFileSync(Q + '/../12_ops/check/full_check.sh', 'utf8'), rd = fs.readFileSync(T + 'README.md', 'utf8');

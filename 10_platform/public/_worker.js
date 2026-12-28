@@ -1237,7 +1237,8 @@ const adminPwOk = async (env, pw) => { const h = await adminHash(env); return h 
 async function api(req, env, ctx, p) {
   const ip = req.headers.get("CF-Connecting-IP") || "0", Mth = req.method; if (Mth !== "GET" && p !== "/api/me/learn") OVERDUE.clear();
   // looking at the platform as a student: nothing is ever written to the student's account
-  if (!["GET", "HEAD"].includes(Mth) && !p.startsWith("/api/admin/") && !p.startsWith("/api/auth/") && await viewOf(env, req)) return json({ ok: false, error: "👀 أنت تشاهد منصة الطالب: القراءة فقط.", view: true }, 403);
+  // (saving the progress is answered further down without storing anything: refused, the page would try again and again)
+  if (!["GET", "HEAD"].includes(Mth) && p !== "/api/me/learn" && !p.startsWith("/api/admin/") && !p.startsWith("/api/auth/") && await viewOf(env, req)) return json({ ok: false, error: "👀 أنت تشاهد منصة الطالب: القراءة فقط.", view: true }, 403);
 
   if (p === "/trial/book-data.js") {
     const js = (b, x = {}) => new Response(b, { headers: { "Content-Type": "application/javascript; charset=utf-8", "Cache-Control": "private, no-store", "X-Content-Type-Options": "nosniff", ...x } });
