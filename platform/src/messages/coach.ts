@@ -3,6 +3,8 @@ import type { Context } from "hono";
 import * as z from "zod";
 import { accountVisit } from "../access/visit";
 import { bodyOf, type StudentApi } from "../api/context";
+import type { Student } from "../auth/student";
+import type { Database } from "../db/client";
 import { coachChat } from "../db/schema";
 import { text } from "../shared/fields";
 import { json } from "../shared/http";
@@ -15,26 +17,29 @@ const KEPT_DAYS = 400;
 const CLEAN_UP_SHARE = 0.01;
 const PAGE = 50;
 
+/** Keeps a question for the trainer, also one that got no answer. */
+export async function keepQuestion(db: Database, student: Student, question: string, answer: string | null) {
+  if (student.role !== "student" || !question) return;
+  const dayAgo = new Date(Date.now() - DAY).toISOString();
+  const mine = eq(coachChat.userId, student.id);
+  await db
+    .insert(coachChat)
+    .select(
+      sql`SELECT NULL, ${student.id}, ${timestamp()}, ${question}, ${answer} WHERE (SELECT COUNT(*) FROM ${coachChat} WHERE ${mine} AND ${coachChat.at} > ${dayAgo}) < ${PER_DAY}`,
+    );
+  if (Math.random() < CLEAN_UP_SHARE) {
+    const oldest = new Date(Date.now() - KEPT_DAYS * DAY).toISOString();
+    await db.delete(coachChat).where(lt(coachChat.at, oldest));
+  }
+}
+
 const chatSchema = z.object({ q: text(1500), a: text(6000) });
 
-/** Keeps a question that the page answered by itself. */
+/** A question that the page answered by itself. */
 export async function saveChat(c: Context<StudentApi>) {
-  const { db } = c.var;
   const { q, a } = await bodyOf(c, 20_000, chatSchema);
   const { student } = await accountVisit(c);
-  if (student.role === "student" && q) {
-    const dayAgo = new Date(Date.now() - DAY).toISOString();
-    const mine = eq(coachChat.userId, student.id);
-    await db
-      .insert(coachChat)
-      .select(
-        sql`SELECT NULL, ${student.id}, ${timestamp()}, ${q}, ${a || null} WHERE (SELECT COUNT(*) FROM ${coachChat} WHERE ${mine} AND ${coachChat.at} > ${dayAgo}) < ${PER_DAY}`,
-      );
-    if (Math.random() < CLEAN_UP_SHARE) {
-      const oldest = new Date(Date.now() - KEPT_DAYS * DAY).toISOString();
-      c.executionCtx.waitUntil(db.delete(coachChat).where(lt(coachChat.at, oldest)));
-    }
-  }
+  await keepQuestion(c.var.db, student, q, a || null);
   return json({ ok: true });
 }
 

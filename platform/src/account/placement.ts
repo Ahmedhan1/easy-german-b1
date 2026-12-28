@@ -3,13 +3,12 @@ import type { Context } from "hono";
 import * as z from "zod";
 import { TRIAL_SETTING, trialCookie, trialLength } from "../access/trial";
 import { accountVisit, studentVisit } from "../access/visit";
-import { type Assistant, assistantOf, isAvailable } from "../ai/assistant";
+import { assistantOf, isAvailable } from "../ai/assistant";
 import { AI_SETTINGS } from "../ai/config";
-import { transcribe } from "../ai/speech";
 import { bodyOf, languageOf, type StudentApi } from "../api/context";
 import type { Database } from "../db/client";
 import { leads, placementRuns } from "../db/schema";
-import { markSpeaking, markWriting } from "../marking/mark";
+import { opinionOf, storeOpinion } from "../marking/placement-test";
 import { anything, text } from "../shared/fields";
 import { failure, isLanguage, json } from "../shared/http";
 import { countUse } from "../shared/rate-limit";
@@ -26,8 +25,6 @@ const STILL_IN_REVIEW: Texts = {
 
 const DAY_SECONDS = 86_400;
 const TESTS_PER_DAY = 12;
-const SHORTEST_TEXT = 10;
-const DEFAULT_LEVEL = "A2";
 
 const record = anything.transform((value) => (value && typeof value === "object" ? value : {}));
 /** The random number of a test run in a browser. */
@@ -47,7 +44,6 @@ const testSchema = z.object({
   ...{ task: text(600), speak_task: text(400) },
   lang: anything,
 });
-type Test = z.output<typeof testSchema>;
 
 /** The result of the placement test goes to a trainer, one at a time. */
 export async function sendPlacement(c: Context<StudentApi>) {
@@ -100,8 +96,7 @@ export async function sendPlacement(c: Context<StudentApi>) {
   const assistant = assistantOf(c, setting);
   if (isAvailable(assistant)) {
     const mark = async () => {
-      const ai = await markForTrainer(assistant, c.env.UPLOADS, test);
-      if (ai) await db.update(leads).set({ ai }).where(eq(leads.id, stored.id));
+      await storeOpinion(db, stored.id, await opinionOf(assistant, c.env.UPLOADS, { ...test, language: "ar" }));
     };
     c.executionCtx.waitUntil(mark());
   }
@@ -120,26 +115,6 @@ export const linkRun = (db: Database, sid: string, leadId: number, userId: numbe
       target: placementRuns.sid,
       set: { leadId, userId: sql`COALESCE(excluded.user_id, ${placementRuns.userId})` },
     });
-
-/** A first opinion about the text and the recording, for the trainer who decides. */
-async function markForTrainer(assistant: Assistant, uploads: R2Bucket, test: Test): Promise<string | null> {
-  const common = { language: "ar", level: test.level || DEFAULT_LEVEL, school: null } as const;
-  const writing = async () =>
-    test.writing.length > SHORTEST_TEXT
-      ? markWriting(assistant, { ...common, task: test.task, text: test.writing })
-      : undefined;
-  const speaking = async () => {
-    const recording = test.speaking_key ? await uploads.get(test.speaking_key) : null;
-    if (!recording) return undefined;
-    const type = recording.httpMetadata?.contentType || "audio/webm";
-    const said = await transcribe(assistant, { audio: await recording.blob(), type });
-    return markSpeaking(assistant, { ...common, task: test.speak_task, text: said });
-  };
-  const unmarked = () => undefined;
-  const [ofText, ofVoice] = await Promise.all([writing().catch(unmarked), speaking().catch(unmarked)]);
-  if (!ofText && !ofVoice) return null;
-  return JSON.stringify({ ...(ofText && { writing: ofText }), ...(ofVoice && { speaking: ofVoice }) }).slice(0, 30_000);
-}
 
 /** The last placement test of an account; the result once a trainer has released it. */
 export async function placementResult(c: Context<StudentApi>) {

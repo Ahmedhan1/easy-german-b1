@@ -5,14 +5,14 @@ import { studentVisit, subscriptionInUse } from "../access/visit";
 import { countAiUse } from "../ai/allowance";
 import { ask, assistantOf, dailyUses, isAvailable, objectIn } from "../ai/assistant";
 import { AI_SETTINGS } from "../ai/config";
-import { transcribe } from "../ai/speech";
+import { transcribeFile } from "../ai/speech";
 import { bodyOf, languageOf, type StudentApi } from "../api/context";
 import { saveWork } from "../course/work";
 import { isRecordingOf, recordingKey } from "../homework/recordings";
 import { anything, text } from "../shared/fields";
 import { cleanText, failure, isLanguage, json } from "../shared/http";
 import { countUse } from "../shared/rate-limit";
-import { type Texts, TOO_MANY } from "../shared/texts";
+import { NOT_AVAILABLE, type Texts, TOO_MANY } from "../shared/texts";
 import { clamp } from "../shared/values";
 import { interviewBank } from "./bank";
 import { recruiterPrompt } from "./prompts";
@@ -20,12 +20,6 @@ import { recruiterPrompt } from "./prompts";
 const DAY_SECONDS = 86_400;
 const PER_DAY = 300;
 const CONSENT = "interview-audio-v1";
-
-const NOT_AVAILABLE: Texts = {
-  ar: "التصحيح الفوري غير متاح الآن، جرّب بعد قليل، والترينر سيراجع معك.",
-  en: "Instant feedback isn't available right now – try again shortly; your trainer will review it.",
-  de: "Die Sofortkorrektur ist gerade nicht verfügbar – bitte gleich nochmal; dein Trainer prüft nach.",
-};
 
 const answerSchema = z.object({
   audio_key: recordingKey,
@@ -75,8 +69,7 @@ export async function interviewAnswer(c: Context<StudentApi>) {
   if (body.consent !== CONSENT) return failure("consent", 403);
 
   try {
-    const type = recording.httpMetadata?.contentType || "audio/webm";
-    const said = await transcribe(assistant, { audio: await recording.blob(), type });
+    const said = await transcribeFile(assistant, recording);
     if (!said.trim()) return json({ ok: true, ai: { skipped: true } });
     const follow = track.iv && bank.live?.follow?.[track.iv.voice]?.[body.follow];
     const content = [

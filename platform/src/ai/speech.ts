@@ -4,7 +4,7 @@ import { listOf } from "./config";
 import { MOCK_TRANSCRIPT } from "./mock";
 import { askGemini, type GeminiAnswer, geminiText, withKeys } from "./providers";
 
-export interface Recording {
+interface Recording {
   audio: Blob;
   /** Its media type, such as audio/webm. */
   type: string;
@@ -77,7 +77,7 @@ const askGeminiModel: Hear = async ({ config, keys }, { audio, type }, errors) =
 };
 
 /** What was said in a German recording; throws when nobody can tell. */
-export async function transcribe(assistant: Assistant, recording: Recording): Promise<string> {
+async function transcribe(assistant: Assistant, recording: Recording): Promise<string> {
   if (assistant.env.AI_MOCK) return MOCK_TRANSCRIPT;
   const errors: string[] = [];
   for (const hear of [askGroq, askWorkersAi, askGeminiModel]) {
@@ -86,3 +86,7 @@ export async function transcribe(assistant: Assistant, recording: Recording): Pr
   }
   throw new Error(`no speech-to-text provider: ${errors.join("; ")}`);
 }
+
+/** What was said in a stored recording. */
+export const transcribeFile = async (assistant: Assistant, file: R2ObjectBody) =>
+  transcribe(assistant, { audio: await file.blob(), type: file.httpMetadata?.contentType || "audio/webm" });

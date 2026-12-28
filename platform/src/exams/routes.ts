@@ -4,7 +4,7 @@ import * as z from "zod";
 import { studentVisit, subscriptionInUse } from "../access/visit";
 import { type Assistant, assistantOf, isAvailable } from "../ai/assistant";
 import { AI_SETTINGS } from "../ai/config";
-import { transcribe } from "../ai/speech";
+import { transcribeFile } from "../ai/speech";
 import { bodyOf, languageOf, type StudentApi } from "../api/context";
 import { assignmentsOf } from "../course/assignments";
 import type { Database } from "../db/client";
@@ -246,8 +246,7 @@ async function openParts(assistant: Assistant, { body, recording, form, level }:
   };
   const speaking = async () => {
     if (!recording) return undefined;
-    const type = recording.httpMetadata?.contentType || "audio/webm";
-    const said = await transcribe(assistant, { audio: await recording.blob(), type });
+    const said = await transcribeFile(assistant, recording);
     const { task: topic, points: parts } = form.speaking;
     return markSpeaking(assistant, { language, task: topic, level, text: said, school: { points: parts } });
   };

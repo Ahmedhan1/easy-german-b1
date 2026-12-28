@@ -14,3 +14,17 @@ export const NOTHING_TO_SEND: Texts = {
   en: "Write or record something first.",
   de: "Bitte zuerst etwas schreiben oder aufnehmen.",
 };
+
+/** The language models do not answer. */
+export const NOT_AVAILABLE: Texts = {
+  ar: "التصحيح الفوري غير متاح الآن، جرّب بعد قليل، والترينر سيراجع معك.",
+  en: "Instant feedback isn't available right now – try again shortly; your trainer will review it.",
+  de: "Die Sofortkorrektur ist gerade nicht verfügbar – bitte gleich nochmal; dein Trainer prüft nach.",
+};
+
+/** Only for students and visitors in their free days. */
+export const NO_TRIAL: Texts = {
+  ar: "يجب أن تأخذ اختبار المستوى الأول حتى تفتح الفصل المجاني.",
+  en: "Take the placement test first to unlock the free chapter.",
+  de: "Mach zuerst den Einstufungstest, um das Gratis-Kapitel freizuschalten.",
+};

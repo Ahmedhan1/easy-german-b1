@@ -5,7 +5,7 @@ import { studentVisit, subscriptionInUse } from "../access/visit";
 import { countAiUse } from "../ai/allowance";
 import { type Assistant, assistantOf, dailyUses, isAvailable } from "../ai/assistant";
 import { AI_SETTINGS } from "../ai/config";
-import { transcribe } from "../ai/speech";
+import { transcribeFile } from "../ai/speech";
 import { bodyOf, languageOf, type StudentApi } from "../api/context";
 import { sha256 } from "../auth/crypto";
 import { courseOf, openedLessons } from "../course/routes";
@@ -132,8 +132,7 @@ async function review(assistant: Assistant, { language, assignment, text: writte
       : markWriting(assistant, { language, task, level, text: written, school: school ?? { model } });
   const speaking = async () => {
     if (!recording) return undefined;
-    const type = recording.httpMetadata?.contentType || "audio/webm";
-    const said = await transcribe(assistant, { audio: await recording.blob(), type });
+    const said = await transcribeFile(assistant, recording);
     return markSpeaking(assistant, { language, task, level, text: said, school });
   };
   const [ofText, ofVoice] = await Promise.all([writing().catch(failed), speaking().catch(failed)]);

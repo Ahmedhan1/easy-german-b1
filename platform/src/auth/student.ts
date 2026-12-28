@@ -31,3 +31,9 @@ export async function studentSession(db: Database, secret: string, cookies: Map<
     },
   };
 }
+
+/** The account of this browser, for what visitors may do too. */
+export async function signedInStudent(db: Database, secret: string, cookies: Map<string, string>) {
+  const session = await studentSession(db, secret, cookies);
+  return session?.check(await session.query) ?? null;
+}

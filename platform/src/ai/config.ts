@@ -19,6 +19,8 @@ export interface AiConfig {
   cf_neurons?: number;
   /** The most uses a day, all students together. */
   daily_cap?: number;
+  /** Whether the Coach answers questions. */
+  chat?: boolean;
 }
 
 const DEFAULTS = {
@@ -29,6 +31,7 @@ const DEFAULTS = {
   gemini_model: "gemini-3.8-flash,gemini-flash-latest,gemini-3.5-flash",
   whisper_model: "whisper-large-v3-turbo,whisper-large-v3",
   daily_cap: 3000,
+  chat: true,
 } satisfies AiConfig;
 
 /** Saved settings may still name a model that is switched off, or a single one from before there were lists. */

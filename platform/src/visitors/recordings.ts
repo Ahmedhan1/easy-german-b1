@@ -3,18 +3,13 @@ import type { Context } from "hono";
 import { trialOfVisitor } from "../access/trial";
 import { type Api, languageOf, visitorOf } from "../api/context";
 import { ADMIN_PASSWORD_SETTING, staffSession } from "../auth/staff";
-import { studentSession } from "../auth/student";
+import { signedInStudent } from "../auth/student";
 import { settings, users } from "../db/schema";
 import { serveObject } from "../edge/media";
 import { failure, json } from "../shared/http";
 import { isLimited } from "../shared/rate-limit";
-import { type Texts, TOO_MANY } from "../shared/texts";
+import { NO_TRIAL, TOO_MANY } from "../shared/texts";
 
-const NO_TRIAL: Texts = {
-  ar: "يجب أن تأخذ اختبار المستوى الأول حتى تفتح الفصل المجاني.",
-  en: "Take the placement test first to unlock the free chapter.",
-  de: "Mach zuerst den Einstufungstest, um das Gratis-Kapitel freizuschalten.",
-};
 const HOUR = 3600;
 const RECORDINGS_PER_HOUR = 60;
 const BYTES = { min: 1000, max: 3e6 };
@@ -22,18 +17,13 @@ const BYTES = { min: 1000, max: 3e6 };
 const FOLDERS: Record<string, string> = { hw: "hw", msg: "msgs" };
 const PLACEMENT = "tests";
 
-async function signedInStudent(c: Context<Api>) {
-  const session = await studentSession(c.var.db, c.env.SECRET, c.var.cookies);
-  return session?.check(await session.query);
-}
-
 /** A recorded voice, stored before the form it belongs to is sent. Never anonymous: that would fill the store. */
 export async function uploadRecording(c: Context<Api>) {
   const asked = c.req.query("kind") ?? "";
   const kind = Object.hasOwn(FOLDERS, asked) ? (FOLDERS[asked] ?? PLACEMENT) : PLACEMENT;
   const language = languageOf(c);
   const visitor = visitorOf(c);
-  const student = await signedInStudent(c);
+  const student = await signedInStudent(c.var.db, c.env.SECRET, c.var.cookies);
   if (!student) {
     const until = kind === "hw" ? await trialOfVisitor(c.env.SECRET, c.var.cookies) : null;
     if (!until || until <= Date.now()) return failure(NO_TRIAL[language], 403);
@@ -70,7 +60,8 @@ async function isTeam(c: Context<Api>) {
 export async function magazineVoice(c: Context<Api>) {
   const file = c.req.param("file") ?? "";
   if (!/^[a-z0-9-]+-[ABC][12]-\d{1,2}-[0-9a-f]{8}\.mp3$/.test(file)) return json({ ok: false }, 404);
-  if (!(await signedInStudent(c)) && !(await isTeam(c))) return json({ ok: false }, 401);
+  if (!(await signedInStudent(c.var.db, c.env.SECRET, c.var.cookies)) && !(await isTeam(c)))
+    return json({ ok: false }, 401);
   const voice = { key: `mag/${file}`, type: "audio/mpeg", cacheControl: "private, max-age=604800" };
   return serveObject(c.req.raw, c.env.UPLOADS, voice);
 }
