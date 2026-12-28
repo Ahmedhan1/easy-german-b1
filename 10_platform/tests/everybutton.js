@@ -79,7 +79,8 @@ const SNAP = () => [location.href, /^(INPUT|TEXTAREA|SELECT)$/.test((document.ac
   await c.route(/youtube|google|gstatic/, (r) => r.abort());
   const p = await c.newPage(); let errs = [], reqs = 0, dl = 0, dlg = 0;
   p.on('pageerror', (e) => errs.push(e.message)); p.on('request', (r) => { if (/\/(api|content)\//.test(r.url()) || r.method() !== 'GET') reqs++; }); p.on('download', () => dl++); p.on('dialog', (d) => { dlg++; d.dismiss().catch(() => {}); }); p.on('popup', (x) => x.close().catch(() => {}));
-  p.on('response', (r) => { if (r.status() >= 500 || (r.status() === 404 && r.url().startsWith(L))) errs.push('HTTP ' + r.status() + ' ' + r.url().replace(L, '')); });
+  // the recordings of the daily text lie in the live bucket, a local copy has none (magazine.js allows for that too)
+  p.on('response', (r) => { if (r.status() >= 500 || (r.status() === 404 && r.url().startsWith(L) && !/\/api\/mag\/[\w-]+\.mp3$/.test(r.url()))) errs.push('HTTP ' + r.status() + ' ' + r.url().replace(L, '')); });
   const flush = (page) => { for (const e of errs.filter((x) => !/solveSimpleChallenge|gis is not defined/.test(x))) log('pageerror', page, e); errs = []; };
   const settle = async (ms = 250) => { await p.waitForFunction(() => !document.querySelector('#view > [aria-busy], #view [aria-busy=true]'), null, { timeout: 6000 }).catch(() => {}); await p.waitForTimeout(ms); };
   let n = 0;

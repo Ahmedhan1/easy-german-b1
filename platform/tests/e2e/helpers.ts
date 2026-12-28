@@ -33,7 +33,8 @@ export function collectErrors(page: Page): string[] {
   page.on("pageerror", (error) => errors.push(error.message));
   page.on("console", (message) => {
     // a visitor who is not signed in gets 401 from /api/me; blocked third parties are reported as ERR_…
-    if (message.type() === "error" && !/status of 401|net::ERR_/.test(message.text())) errors.push(message.text());
+    if (message.type() === "error" && !/status of 401|net::ERR_/.test(message.text()))
+      errors.push(`${message.text()} ${message.location().url}`);
   });
   return errors;
 }
