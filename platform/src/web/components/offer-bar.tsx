@@ -42,10 +42,10 @@ export function OfferBar() {
   const { localize } = useLanguage();
   const { config, knownOffer } = useSiteConfig();
   const offer = config ? config.flash : knownOffer;
+  // a first visit keeps this height free, so the page does not move when the offer arrives
   const frame =
-    "flex flex-wrap items-center justify-center gap-3 bg-deep px-3.5 py-1.5 text-[13px] font-semibold text-[#fff4cf] max-[560px]:gap-x-2.5 max-[560px]:gap-y-1.5";
-  // a first visit keeps the usual height free, so the page does not jump when the offer arrives
-  if (offer === undefined && !config) return <div className={`${frame} min-h-[41px]`} />;
+    "flex min-h-[41px] flex-wrap items-center justify-center gap-3 bg-deep px-3.5 py-1.5 text-[13px] font-semibold text-[#fff4cf] max-[560px]:gap-x-2.5 max-[560px]:gap-y-1.5";
+  if (offer === undefined && !config) return <div className={frame} />;
   const until = offer?.ends_at ? Date.parse(offer.ends_at) : null;
   if (!offer?.active || (until && until < Date.now())) return <div id="flash" hidden />;
   return (
