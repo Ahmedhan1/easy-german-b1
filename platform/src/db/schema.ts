@@ -135,6 +135,12 @@ export const bookProgress = sqliteTable("book_progress", {
 	primaryKey({ columns: [table.licKey, table.band], name: "book_progress_lic_key_band_pk"})
 ]);
 
+export const bookSyncFail = sqliteTable("book_sync_fail", {
+	userId: integer("user_id").primaryKey(),
+	at: text().notNull(),
+	error: text(),
+});
+
 export const bookings = sqliteTable("bookings", {
 	id: integer().primaryKey({ autoIncrement: true }),
 	slotId: integer("slot_id").notNull(),
@@ -167,6 +173,17 @@ export const certificates = sqliteTable("certificates", {
 },
 (table) => [
 	index("cert_user").on(table.userId),
+]);
+
+export const coachChat = sqliteTable("coach_chat", {
+	id: integer().primaryKey({ autoIncrement: true }),
+	userId: integer("user_id").notNull(),
+	at: text().notNull(),
+	q: text().notNull(),
+	a: text(),
+},
+(table) => [
+	index("coach_chat_user").on(table.userId, table.at),
 ]);
 
 export const courseCycles = sqliteTable("course_cycles", {
@@ -512,6 +529,19 @@ export const notices = sqliteTable("notices", {
 	index("notices_user").on(table.userId, table.id),
 ]);
 
+export const officialResults = sqliteTable("official_results", {
+	userId: integer("user_id").notNull(),
+	level: text().notNull(),
+	inst: text().notNull(),
+	day: text().notNull(),
+	score: integer(),
+	passed: integer().notNull(),
+	at: text().notNull(),
+},
+(table) => [
+	primaryKey({ columns: [table.userId, table.level, table.day], name: "official_results_user_id_level_day_pk"})
+]);
+
 export const packages = sqliteTable("packages", {
 	id: text().primaryKey(),
 	sort: integer().default(0),
@@ -530,6 +560,27 @@ export const packages2 = sqliteTable("packages2", {
 	sort: integer().default(0),
 	data: text().notNull(),
 	active: integer().default(1),
+});
+
+export const parentLinks = sqliteTable("parent_links", {
+	userId: integer("user_id").primaryKey(),
+	hash: text().notNull(),
+	created: text().notNull(),
+});
+
+export const parentMail = sqliteTable("parent_mail", {
+	userId: integer("user_id").primaryKey(),
+	mail: text().notNull(),
+	lang: text().notNull(),
+	ok: integer().default(0).notNull(),
+	sent: text(),
+	created: text().notNull(),
+});
+
+export const parentNotes = sqliteTable("parent_notes", {
+	userId: integer("user_id").primaryKey(),
+	note: text().notNull(),
+	at: text().notNull(),
 });
 
 export const pdfGrants = sqliteTable("pdf_grants", {

@@ -1,13 +1,8 @@
 import type { Language } from "../shared/languages";
-
-type Texts = Record<Language, string>;
+import { type Texts, TOO_MANY } from "../shared/texts";
 
 const TEXTS = {
-  tooMany: {
-    ar: "محاولات كثيرة، جرّب بعد قليل.",
-    en: "Too many attempts, please try again later.",
-    de: "Zu viele Versuche – bitte später erneut.",
-  },
+  tooMany: TOO_MANY,
   paused: { ar: "المتجر متوقف مؤقتًا.", en: "The shop is paused.", de: "Der Shop ist pausiert." },
   priceChanged: {
     ar: "السعر تغيّر. حدّث الصفحة وراجع الإجمالي.",

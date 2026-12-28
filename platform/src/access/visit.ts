@@ -6,6 +6,18 @@ import { accessOf, accessQueries, settingReader } from "./student-access";
 
 type Query = BatchItem<"sqlite">;
 
+/** The signed-in student and the rows of `queries`, for what every account may do. */
+export async function accountVisit<const Queries extends readonly Query[]>(
+  c: Context<StudentApi>,
+  ...queries: Queries
+) {
+  const { db, session } = c.var;
+  const [accounts, ...rows] = await db.batch([session.query, ...queries]);
+  const student = studentOf(c, accounts) ?? refuse("login", 401);
+  // TypeScript loses the types of the queries behind the first one
+  return { student, rows: rows as unknown as BatchResponse<Queries> };
+}
+
 /**
  * The signed-in student, what they may open, and the rows of `queries`: all from one batch, because every separate query
  * costs its own way to the database.

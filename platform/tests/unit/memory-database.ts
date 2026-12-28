@@ -50,13 +50,18 @@ export function memoryDatabase(schema: string[]): D1Database {
   return { prepare, batch } as unknown as D1Database;
 }
 
-/** A bucket that only holds and gives back whole files. */
+/** A bucket that holds whole files with what is known about them. */
 export function memoryBucket(): R2Bucket {
-  const files = new Map<string, Uint8Array | string>();
-  const get = async (key: string) => {
-    const file = files.get(key);
-    return file === undefined ? null : { json: async () => JSON.parse(file.toString()) as unknown };
+  const files = new Map<string, { file: Uint8Array | string; options?: R2PutOptions | undefined }>();
+  const head = async (key: string) => {
+    const stored = files.get(key);
+    return stored ? { key, customMetadata: stored.options?.customMetadata } : null;
   };
-  const put = async (key: string, file: Uint8Array | string) => void files.set(key, file);
-  return { get, put } as unknown as R2Bucket;
+  const get = async (key: string) => {
+    const stored = files.get(key);
+    return stored ? { json: async () => JSON.parse(stored.file.toString()) as unknown } : null;
+  };
+  const put = async (key: string, file: Uint8Array | string, options?: R2PutOptions) =>
+    void files.set(key, { file, options });
+  return { get, head, put } as unknown as R2Bucket;
 }

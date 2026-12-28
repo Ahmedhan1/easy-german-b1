@@ -52,7 +52,7 @@ export async function startLocalEnvironment() {
     migrate: async () => {
       for (const migration of migrations) await run(migration);
     },
-    backfill: () => run(migrations.at(-1) ?? ""),
+    backfill: () => run(migrations.find((sql) => sql.includes("INSERT")) ?? ""),
     stop: () => proxy.dispose(),
   };
 }

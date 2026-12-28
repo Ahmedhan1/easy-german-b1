@@ -15,6 +15,13 @@
       "when": 1798387568576,
       "tag": "0001_backfill_identities",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1798490000000,
+      "tag": "0002_tables_created_on_use",
+      "breakpoints": true
     }
   ]
 }

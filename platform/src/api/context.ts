@@ -8,7 +8,8 @@ import { type Student, type StudentSession, studentSession } from "../auth/stude
 import { createDatabase, type Database } from "../db/client";
 import { hits } from "../db/schema";
 import { parseCookies } from "../shared/cookies";
-import { BadInput, failure, readBody } from "../shared/http";
+import { BadInput, failure, isLanguage, readBody } from "../shared/http";
+import type { Language } from "../shared/languages";
 import { forgetOldUses } from "../shared/rate-limit";
 import { today } from "../shared/values";
 import type { ShopEnv } from "../shop/api";
@@ -76,6 +77,12 @@ export function studentOf(c: Context<StudentApi>, rows: readonly Student[]): Stu
   const student = c.var.session.check(rows);
   if (student) noteVisit(c.var.db, c.executionCtx, student);
   return student;
+}
+
+/** The language a page asks for, or that of the browser. */
+export function languageOf(c: Context, preferred?: string | null): Language {
+  const wanted = c.req.query("lang") || preferred || (c.req.header("Accept-Language") ?? "").slice(0, 2);
+  return isLanguage(wanted) ? wanted : "ar";
 }
 
 /** The fields of a JSON request; throws BadInput when it is too large or not JSON. */

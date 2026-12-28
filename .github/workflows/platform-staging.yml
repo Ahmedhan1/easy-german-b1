@@ -49,6 +49,11 @@ jobs:
       - name: Biome, types, Knip, unit and integration tests
         run: bun run check
       - run: bun run build:staging
+      - name: New tables and indexes of the staging database
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: 4679bb21f13d7a85e83c68ea96972c34
+        run: bun run db:migrate:staging
       - name: Deploy to staging
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}

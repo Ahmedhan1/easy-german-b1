@@ -7,10 +7,16 @@ interface Served {
   cacheControl: string;
   /** When the type stored with the file is not to be trusted. */
   type?: string;
+  /** For a file that was stored without a type. */
+  defaultType?: string;
 }
 
 /** Serves one file of a bucket: whole, as a byte range (seeking in audio), or 304 when unchanged. */
-export async function serveObject(request: Request, bucket: R2Bucket, { key, cacheControl, type }: Served) {
+export async function serveObject(
+  request: Request,
+  bucket: R2Bucket,
+  { key, cacheControl, type, defaultType }: Served,
+) {
   if (request.method !== "GET" && request.method !== "HEAD") return new Response(null, { status: 405 });
   const object: R2Object | R2ObjectBody | null =
     request.method === "HEAD"
@@ -27,6 +33,7 @@ export async function serveObject(request: Request, bucket: R2Bucket, { key, cac
   object.writeHttpMetadata(headers);
   headers.set("Cache-Control", cacheControl);
   if (type) headers.set("Content-Type", type);
+  else if (defaultType && !headers.has("Content-Type")) headers.set("Content-Type", defaultType);
   if (request.method === "HEAD") {
     headers.set("Content-Length", String(object.size));
     return new Response(null, { headers });

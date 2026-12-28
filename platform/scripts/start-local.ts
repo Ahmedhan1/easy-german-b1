@@ -77,7 +77,7 @@ if (!(await local.env.MEDIA.list({ limit: 1 })).objects.length) {
     }
   }
 }
-// both migrations can run again at any time
+// all of them can run again at any time, except the first
 for (const name of readdirSync(join(ROOT, "migrations"))
   .filter((file) => file.endsWith(".sql"))
   .sort()) {
