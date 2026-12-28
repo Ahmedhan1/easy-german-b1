@@ -7,7 +7,7 @@ import { constantTimeEqual, pbkdf2 } from "./crypto";
  * An existing password is upgraded at its next successful sign-in; nobody has to choose a new one.
  */
 const PREFIX = "pbkdf2-sha256";
-const LEGACY_ITERATIONS = 20_000;
+export const LEGACY_ITERATIONS = 20_000;
 
 export async function hashPassword(password: string, iterations: number): Promise<string> {
   const salt = crypto.randomUUID();

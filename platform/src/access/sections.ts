@@ -28,7 +28,7 @@ interface Rule {
 export const PLAN_SETTING = "plan_access";
 
 const EVERY_PACKAGE: Rule = { trial: true, pkgs: "*" };
-const DEFAULT_RULES: Record<Section, Rule> = {
+export const DEFAULT_RULES: Record<Section, Rule> = {
   gram: EVERY_PACKAGE,
   read: EVERY_PACKAGE,
   hear: EVERY_PACKAGE,

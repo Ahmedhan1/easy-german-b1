@@ -84,17 +84,21 @@ const fromSaved = (id: string, saved: SavedPackage): Package => ({
 export const packagesQuery = (db: Database) => db.select().from(packages2).orderBy(asc(packages2.sort));
 type PackageRow = Awaited<ReturnType<typeof packagesQuery>>[number];
 
+const usualPackages = (): SoldPackage[] =>
+  DEFAULTS.map(({ intro: _, ...item }) => ({ ...item, active: 1, ent: entitlementOf(item.id, item.ent) }));
+/** Every package as it is stored, also those that are not sold now. */
+export const allPackages = (rows: PackageRow[]): SoldPackage[] =>
+  rows.length
+    ? rows.map(({ id, data, active }) => {
+        const saved = JSON.parse(data) as SavedPackage;
+        return { ...saved, id, active, ent: entitlementOf(id, saved.ent) };
+      })
+    : usualPackages();
+
 /** Everything on sale, in the order of the page. */
 export function packagesOnSale(rows: PackageRow[]): SoldPackage[] {
-  if (!rows.length) {
-    return DEFAULTS.map(({ intro: _, ...item }) => ({ ...item, active: 1, ent: entitlementOf(item.id, item.ent) }));
-  }
-  const sold = rows
-    .filter(({ active }) => active === 1)
-    .map(({ id, data, active }) => {
-      const saved = JSON.parse(data) as SavedPackage;
-      return { ...saved, id, active, ent: entitlementOf(id, saved.ent) };
-    });
+  const sold = allPackages(rows).filter(({ active }) => active === 1);
+  if (!rows.length) return sold;
   // C1 came after the first packages were saved, so its row is the last one; it belongs to the other levels, behind B2
   const place = (name: string) => sold.findIndex(({ id }) => id === name);
   if (place("b2") >= 0 && place("c1") > place("b2") + 1) {

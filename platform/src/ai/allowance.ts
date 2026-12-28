@@ -27,10 +27,14 @@ export const countTokens = (db: Database, tokens: number) =>
  */
 const MOST_NEURONS = 9_500;
 const NEURONS = 8_000;
-const neuronsKey = () => `cfn:${today()}`;
+export const neuronsKey = () => `cfn:${today()}`;
+
+/** How many of them may be used, from the settings. */
+export const allowedNeurons = (limit: number | undefined) =>
+  Math.min(MOST_NEURONS, Math.max(0, Number(limit ?? NEURONS) || 0));
 
 export async function reserveNeurons(db: Database, limit: number | undefined, neurons: number): Promise<boolean> {
-  const allowed = Math.min(MOST_NEURONS, Math.max(0, Number(limit ?? NEURONS) || 0));
+  const allowed = allowedNeurons(limit);
   if (!allowed) return false;
   const wanted = Math.ceil(neurons);
   const [row] = await db

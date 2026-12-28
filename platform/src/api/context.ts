@@ -1,6 +1,7 @@
 import type { Context } from "hono";
 import { createMiddleware } from "hono/factory";
 import type * as z from "zod";
+import { checkAlarms } from "../admin/alarms";
 import type { AiEnv } from "../ai/config";
 import type { AuthEnv } from "../auth/gateway";
 import { noteVisit } from "../auth/last-seen";
@@ -30,6 +31,11 @@ export interface Env extends AuthEnv, ShopEnv, AiEnv, MailEnv {
   TURNSTILE_SITEKEY?: string;
   /** For signing in with Google. */
   GOOGLE_CLIENT_ID?: string;
+  /** The first password of the admin area; one that was set there replaces it. */
+  ADMIN_PASSWORD?: string;
+  /** "1" on an own server, which tells about its disk. */
+  SELF_HOSTED?: string;
+  HOST?: Fetcher;
   /** How long a Worker keeps the public settings; without it, the database is asked every time. */
   SETTINGS_MAX_AGE_MS?: string;
 }
@@ -53,6 +59,7 @@ export const prepare = createMiddleware<Api>(async (c, next) => {
 
 const COUNTED_SHARE = 0.1;
 const CLEAN_UP_SHARE = 0.02;
+const ALARM_SHARE = 0.005;
 
 /** The admin area shows how much of the free plan a day uses: every tenth request is counted, for ten. */
 export const upkeep = createMiddleware<Api>(async (c, next) => {
@@ -63,6 +70,7 @@ export const upkeep = createMiddleware<Api>(async (c, next) => {
     c.executionCtx.waitUntil(count.then(ignore, ignore));
   }
   if (Math.random() < CLEAN_UP_SHARE) c.executionCtx.waitUntil(forgetOldUses(db).then(ignore, ignore));
+  if (Math.random() < ALARM_SHARE) c.executionCtx.waitUntil(checkAlarms(c).then(ignore, ignore));
   await next();
 });
 

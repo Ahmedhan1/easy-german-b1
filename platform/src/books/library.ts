@@ -74,13 +74,14 @@ export async function bookPdf(c: Context<StudentApi>) {
   return file ? pdf(file, bookFileName(book), "inline") : failure(PREPARING[language], 404);
 }
 
-const VIDEOS_SETTING = "videos";
-interface Topic {
+export const VIDEOS_SETTING = "videos";
+export const VIDEOS_FILE = "/app/videos.json";
+export interface Topic {
   id: string;
   level: string;
   vids: unknown[];
 }
-interface Topics {
+export interface Topics {
   topics?: Topic[];
 }
 
@@ -89,7 +90,7 @@ export async function videos(c: Context<StudentApi>) {
   const { access, setting } = await studentVisit(c, { settings: [VIDEOS_SETTING], queries: [] });
   const sample = isOnTrial(access) ? await contentFile<Topics>(c.env.ASSETS, "/learn/lv/trial/videos.json") : null;
   const ofTrial = new Set(sample?.topics?.map(({ id }) => id));
-  const list = await contentFile<Topics>(c.env.ASSETS, "/app/videos.json");
+  const list = await contentFile<Topics>(c.env.ASSETS, VIDEOS_FILE);
   const changed = parseJson<Record<string, unknown>>(setting(VIDEOS_SETTING)) ?? {};
   const isOpen = ({ id, level }: Topic) => access.all || access.levels.some((own) => own === level) || ofTrial.has(id);
   const topics = (list?.topics ?? [])

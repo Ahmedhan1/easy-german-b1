@@ -23,7 +23,7 @@ import defaults from "./defaults.json";
 
 /** Contents of the pages that the team edits, each a row of the settings; until then the defaults. */
 type PublicKey = keyof typeof defaults;
-const PUBLIC_KEYS = Object.keys(defaults) as PublicKey[];
+export const PUBLIC_KEYS = Object.keys(defaults) as PublicKey[];
 const SHOP_SETTING = "shop";
 const KEYS = [...PUBLIC_KEYS, ...AI_SETTINGS, SHOP_SETTING, PLAN_SETTING, ARCADE_SETTING, READING_SETTING];
 const HOUR = 3600;
@@ -49,7 +49,7 @@ interface Builder {
 export const configQueries = (db: Database) =>
   [db.select().from(settings).where(inArray(settings.key, KEYS)), packagesQuery(db)] as const;
 
-const priceIn = (price: (pounds: number) => number, pounds: unknown) =>
+export const priceIn = (price: (pounds: number) => number, pounds: unknown) =>
   Number(pounds) > 0 ? price(Number(pounds)) : 0;
 
 /** The contents that are different outside Egypt. */

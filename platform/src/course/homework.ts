@@ -24,7 +24,7 @@ const SPEAKING_PARTS = ["fluency", "grammar", "vocabulary", "task"];
 const numbers = (values: unknown[]) => values.map(Number).filter(Number.isFinite);
 
 /** The mark of the assistant: the lower one of writing and speaking. */
-function assistantMark(review: string | null): number | null {
+export function assistantMark(review: string | null): number | null {
   const { writing, speaking } = parseJson<AssistantReview>(review) ?? {};
   // the sample answer handed in as it stands says nothing about the learner
   if (writing?.copied) return null;

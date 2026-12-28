@@ -27,6 +27,8 @@ export interface Call {
   user?: number;
   staff?: string;
   body?: unknown;
+  /** Without it a request with a body is sent with POST. */
+  method?: string;
   headers?: Record<string, string>;
 }
 type Local = Awaited<ReturnType<typeof startLocalEnvironment>> | ReturnType<typeof startMemoryEnvironment>;
@@ -68,7 +70,7 @@ export class Side {
   stop = () => this.local.stop();
   sql = (query: string, ...values: unknown[]) => this.local.env.DB.prepare(query).bind(...values);
 
-  async send(path: string, { user, staff, body, headers = {} }: Call = {}): Promise<Response> {
+  async send(path: string, { user, staff, body, method, headers = {} }: Call = {}): Promise<Response> {
     const { SECRET } = this.local.env;
     const issuedAt = new Date();
     const cookies = [
@@ -79,7 +81,7 @@ export class Side {
     const isFile = body instanceof Uint8Array;
     const text = typeof body === "string" || isFile ? body : JSON.stringify(body);
     const request = new Request(`http://localhost${path}`, {
-      method: body === undefined ? "GET" : "POST",
+      method: method ?? (body === undefined ? "GET" : "POST"),
       headers: { "Content-Type": "application/json", ...headers, Cookie: cookies.filter(Boolean).join("; ") },
       ...(body === undefined
         ? {}

@@ -2,6 +2,9 @@ import { Hono } from "hono";
 import { HTTPException } from "hono/http-exception";
 import { sendPlacement } from "../account/placement";
 import { openTrial, signInForTrial, trialStatus } from "../account/trial";
+import { serviceStatus } from "../admin/quality";
+import { adminRoutes } from "../admin/routes";
+import { signInStaff } from "../admin/sign-in";
 import { assessPlacement, chat, checkHomework } from "../ai/routes";
 import { chapterFile } from "../arcade/media";
 import { certificate } from "../exams/certificate";
@@ -40,6 +43,9 @@ const moved = new Hono<Api>()
   .post("/api/book", upkeep, bookCall)
   .post("/api/upload", upkeep, uploadRecording)
   .get("/api/mag/:file", upkeep, magazineVoice)
+  .get("/api/status", upkeep, serviceStatus)
+  .post("/api/admin/login", upkeep, signInStaff)
+  .route("/api/admin", adminRoutes)
   .route("/api/me", studentRoutes);
 
 const app = new Hono<Api>()

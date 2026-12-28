@@ -102,5 +102,9 @@ export function memoryBucket(): R2Bucket {
   };
   const put = async (key: string, file: Uint8Array | string, options?: R2PutOptions) =>
     void files.set(key, { file, options });
-  return { get, head, put } as unknown as R2Bucket;
+  const list = async () => ({
+    objects: [...files].map(([key, { file }]) => ({ key, size: file.length })),
+    truncated: false,
+  });
+  return { get, head, put, list } as unknown as R2Bucket;
 }

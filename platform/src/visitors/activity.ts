@@ -17,7 +17,7 @@ const RUNS_PER_DAY = 300;
 const ERRORS_PER_HOUR = 20;
 const ERRORS_KEPT = 100;
 /** The settings row with the last errors, which the admin area shows. */
-const ERRORS_SETTING = "client_errors";
+export const ERRORS_SETTING = "client_errors";
 
 const activitySchema = z.object({ stage: z.enum(["visit", "start", "finish"]).nullable().catch(null) });
 /** Totals only: how many visits a day, how many placement tests begun and finished. Nothing about the visitor. */

@@ -11,6 +11,7 @@ import { anything, integer, text } from "../shared/fields";
 import { failure, isLanguage, json } from "../shared/http";
 import { isLimited } from "../shared/rate-limit";
 import { type Texts, TOO_MANY } from "../shared/texts";
+import { isPerson } from "../shared/turnstile";
 import { timestamp } from "../shared/values";
 
 /** The forms of the public pages: everybody may send them, so Turnstile checks that a person does. */
@@ -38,7 +39,6 @@ const HOUR = 3600;
 const SHORTEST_PHONE = 8;
 const SHORTEST_QUESTION = 5;
 const CALLS_SHOWN = 60;
-const VERIFY_URL = "https://challenges.cloudflare.com/turnstile/v0/siteverify";
 
 const contact = {
   name: text(80),
@@ -51,20 +51,6 @@ const contact = {
   /** The answer of Turnstile in the browser. */
   ts: anything.transform((value) => (typeof value === "string" ? value : "")),
 };
-
-async function isPerson(env: Api["Bindings"], visitor: string, token: string) {
-  if (!env.TURNSTILE_SECRET) return true;
-  const form = new FormData();
-  form.append("secret", env.TURNSTILE_SECRET);
-  form.append("response", token);
-  form.append("remoteip", visitor);
-  try {
-    const response = await fetch(VERIFY_URL, { method: "POST", body: form });
-    return Boolean(((await response.json()) as { success?: boolean }).success);
-  } catch {
-    return false;
-  }
-}
 
 /** The fields of a form; ends the request when there are too many or no person sends it. */
 async function formOf<T extends z.ZodType<{ ts: string }>>(
