@@ -25,6 +25,14 @@ interface OpenStep {
   [more: string]: unknown;
 }
 
+interface Situation {
+  evidence: Evidence;
+  sessionsBefore: number;
+  wantedDay?: number;
+  /** Which steps of every day are done as well: "1011". */
+  withSteps?: boolean;
+}
+
 /**
  * One student in one volume: the day they are at, or `wantedDay`.
  *
@@ -35,7 +43,7 @@ interface OpenStep {
 function positionIn(
   name: string,
   volume: PlanVolume,
-  { evidence, sessionsBefore, wantedDay = 0 }: { evidence: Evidence; sessionsBefore: number; wantedDay?: number },
+  { evidence, sessionsBefore, wantedDay = 0, withSteps = false }: Situation,
 ) {
   const days = volume.d;
   const length = days.length;
@@ -95,6 +103,7 @@ function positionIn(
   const open = course ? openSteps() : null;
   return {
     v: name,
+    ...(withSteps && { each: results.map((day) => day.map(Number).join("")) }),
     sofar: stepsSoFar(),
     thru: isThrough,
     ...(open && (open.length > 0 || shown.kind === "final" || !position)
@@ -115,7 +124,7 @@ function positionIn(
       d: isDayDone[index] ? 1 : 0,
       ...(!isDayDone[index] && day.n <= far && day.tasks.some((step) => steps.isSeenDone(step, day)) && { h: 1 }),
     })),
-    day: { ...shown, tasks: shown.tasks.map(shownStep) },
+    day: { ...shown, tasks: shownSteps(steps, evidence, shown) },
   };
 
   /**
@@ -156,23 +165,27 @@ function positionIn(
       });
     });
   }
+}
 
-  function shownStep(step: PlanStep, index: number) {
+/** The steps of a day as the pages show them. */
+export function shownSteps(steps: Steps, evidence: Evidence, day: PlanDay) {
+  return day.tasks.map((step, index) => {
     const { p, ...rest } = step;
-    const allowedBy = steps.allowedBy(shown, index);
+    const allowedBy = steps.allowedBy(day, index);
+    const isBook = steps.isBook(step) && !step.o;
     return {
       ...rest,
-      ...(p && !isRepetition(step) && { p }),
+      ...(p && !steps.isRepetition(step) && { p }),
       i: index,
-      q: stepKey(shown, index),
-      ...(!step.o && isBook(step) && { pr: bookProgressOf(evidence, step) }),
-      ok: isOk(shownIndex, index),
-      auto: steps.isSeenDone(step, shown),
+      q: stepKey(day, index),
+      ...(isBook && { pr: bookProgressOf(evidence, step) }),
+      ok: steps.isDone(day, index, step),
+      auto: steps.isSeenDone(step, day),
       ...(allowedBy !== undefined && { giv: allowedBy }),
       man: steps.isTickedByHand(step),
-      must: isRequiredLesson(step) || (isBook(step) && !step.o),
+      must: steps.isRequiredLesson(step) || isBook,
     };
-  }
+  });
 }
 type PositionInVolume = Omit<ReturnType<typeof positionIn>, "open" | "openN"> & { open?: OpenStep[]; openN?: number };
 
@@ -182,7 +195,11 @@ const REAL_WORK = 5;
 const dayNumber = (since: number) => Math.floor((Date.now() - since) / DAY_MS) + 1;
 const sum = (numbers: number[]) => numbers.reduce((total, number) => total + number, 0);
 
-interface Owner extends PlanOwner {
+/** The live sessions of the volumes before this one. */
+export const sessionsBefore = (volumes: string[], name: string) =>
+  sum(volumes.slice(0, volumes.indexOf(name)).map(volumeSessions));
+
+export interface Owner extends PlanOwner {
   currentLevel: string | null;
   start: string;
 }
@@ -193,7 +210,7 @@ export async function planPosition(
   owner: Owner,
   evidence: Evidence,
   language: Language,
-  wanted: { volume?: string | undefined; day?: number } = {},
+  wanted: { volume?: string | undefined; day?: number; withSteps?: boolean } = {},
 ) {
   const volumes = volumesOf(owner);
   const currentLevel = (owner.currentLevel ?? "").slice(0, 2).toUpperCase();
@@ -229,8 +246,10 @@ export async function planPosition(
 
   async function positionOf(name: string, wantedDay?: number): Promise<PositionInVolume | null> {
     const volume = await loadVolume(assets, name, language);
-    const sessionsBefore = sum(volumes.slice(0, volumes.indexOf(name)).map(volumeSessions));
-    return volume && positionIn(name, volume, { evidence, sessionsBefore, ...(wantedDay && { wantedDay }) });
+    if (!volume) return null;
+    const { withSteps = false } = wanted;
+    const before = sessionsBefore(volumes, name);
+    return positionIn(name, volume, { evidence, sessionsBefore: before, wantedDay: wantedDay ?? 0, withSteps });
   }
 
   async function wantedPosition() {

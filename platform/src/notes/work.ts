@@ -4,7 +4,7 @@ import type { Database } from "../db/client";
 import { assignments, bookProgress, exams, studentWork, submissions } from "../db/schema";
 import { bookLicence } from "../shared/book-licence";
 import { parseJson, toInteger } from "../shared/values";
-import { bookOf, PUBLISHER_BOOKS } from "../shop/books";
+import { bookExerciseNumber, bookOf, PUBLISHER_BOOKS } from "../shop/books";
 
 /** Something a student wrote or said that a trainer can comment on. */
 export interface Work {
@@ -143,12 +143,6 @@ interface BookData {
   ex?: Record<string, { got: number; max: number } | undefined>;
 }
 
-/** e1 stands for exercise 3 of a chapter: its two videos come first. */
-function exerciseNumber(id: string): number {
-  const [, kind, number] = /^([ew])(\d+)$/.exec(id) ?? [];
-  return number ? Number(number) + (kind === "e" ? 2 : 0) : 0;
-}
-
 /** The words of a sorted exercise are saved as rows of three. */
 const sortedWords = (value: string) =>
   (parseJson<unknown[][]>(value) ?? [])
@@ -174,7 +168,7 @@ async function findBookAnswer(db: Database, student: Student, id: string): Promi
 
   const [chapter = "", part = "", question = ""] = place.split(":");
   const isOwn = band <= LAST_OWN_BOOK;
-  const exercise = isOwn ? exerciseNumber(part) : 0;
+  const exercise = isOwn ? bookExerciseNumber(part) : 0;
   const page = /^\d+$/.test(part) ? part : "";
   const folder = part.startsWith("w") ? "video" : "practice";
   const path = isOwn

@@ -4,12 +4,15 @@ import { freeModels, tryAssistant } from "./assistant";
 import { auditLog } from "./audit";
 import { answerQuestion, changeLead, changeSlots, leadList, questionList, slotList } from "./contacts";
 import * as corrections from "./corrections";
+import { desk, studentPage } from "./desk";
 import { examList, markExam } from "./exams";
+import { follow } from "./follow";
 import * as library from "./library";
 import * as materials from "./materials";
 import { conversations, writeToStudent } from "./messages";
 import { capacity, overview, quality } from "./overview";
 import { placementList, placementRunList, reviewPlacement } from "./placements";
+import { allowStep, changeTask, closeSession, studentProgress } from "./plan-changes";
 import { homeworkQueue, markHomework } from "./queue";
 import { examResults } from "./results";
 import { changePassword, signOutStaff } from "./sign-in";
@@ -75,6 +78,13 @@ export const adminRoutes = new Hono<AdminApi>()
   .post("/exams", ...forTeam, markExam)
   .get("/assignments", ...forTeam, materials.assignmentList)
   .post("/assignments", ...allowed("assign", "تعديل الواجبات يحتاج صلاحية من الأدمن."), materials.saveAssignment)
+  .get("/follow", ...forTeam, follow)
+  .get("/desk", ...forTeam, desk)
+  .get("/student", ...forTeam, studentPage)
+  .get("/progress", ...forTeam, studentProgress)
+  .post("/step", ...forTeam, allowStep)
+  .post("/task", ...forTeam, changeTask)
+  .post("/session-close", ...forTeam, closeSession)
   .get("/files", ...allowed("files"), materials.teamFileList)
   .post("/files", ...allowed("files"), materials.addFile)
   .delete("/files", ...allowed("files"), materials.removeFile);

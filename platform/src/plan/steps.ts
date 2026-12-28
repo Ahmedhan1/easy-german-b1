@@ -8,13 +8,13 @@ const isCourse = (volume: string) => /^[abc]\d-\d|^exam-/.test(volume);
 const isLevelCourse = (volume: string) => /^[abc]\d-\d/.test(volume);
 
 /** The chapter of one of our own books that a step opens. */
-function chapterOf(step: PlanStep): { band: number; chapter: string } | null {
+export function chapterOf(step: PlanStep): { band: number; chapter: string } | null {
   const [, band, chapter] = /band(\d+)\/#k(\d+)/.exec(step.u ?? "") ?? [];
   return band && chapter ? { band: Number(band), chapter } : null;
 }
 
 /** How much of a chapter is done, with the numbers of the missing exercises. */
-function chapterState({ books, bookExercises }: Evidence, band: number, chapter: string) {
+export function chapterState({ books, bookExercises }: Evidence, band: number, chapter: string) {
   const needed = (bookExercises[band]?.[chapter] ?? "")
     .split(" ")
     .filter(Boolean)

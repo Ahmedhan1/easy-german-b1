@@ -43,7 +43,7 @@ async function evidenceFor(assets: Fetcher, visit: Visit, packageName: string | 
   return evidenceOf(assets, rows, { packageName, planSetting: visit.setting(PLAN_SETTING), isPreview });
 }
 
-const taskRow = (task: typeof studentTasks.$inferSelect) => ({
+export const taskRow = (task: typeof studentTasks.$inferSelect) => ({
   id: task.id,
   at: task.created,
   by: task.byName ?? "",
@@ -57,7 +57,7 @@ const taskRow = (task: typeof studentTasks.$inferSelect) => ({
 });
 
 /** What the trainer sent back (`redo`), what waits for the trainer, what came back graded. */
-function homeworkCounts(homework: HomeworkEvidence[]) {
+export function homeworkCounts(homework: HomeworkEvidence[]) {
   const isShadowing = (row: HomeworkEvidence) => row.src === "shadow";
   const graded = homework.filter((row) => !isShadowing(row));
   return {

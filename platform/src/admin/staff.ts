@@ -35,6 +35,8 @@ export interface Member {
   role: "admin" | "trainer";
   /** 0 for the shared administrator login. */
   userId: number;
+  /** What a student reads under a task or a step this member set. */
+  name: string;
   permissions: readonly Permission[];
   can: (permission: Permission) => boolean;
 }
@@ -65,7 +67,8 @@ const requireMember = createMiddleware<AdminApi>(async (c, next) => {
   const isAdmin = staff.role === "admin";
   const allowed = parseJson<Record<string, string[]>>(setting(PERMISSIONS_SETTING))?.[userId] ?? USUAL;
   const permissions = isAdmin ? (Object.keys(PERMISSIONS) as Permission[]) : allowed.filter(isPermission);
-  c.set("member", { ...staff, permissions, can: (permission) => isAdmin || permissions.includes(permission) });
+  const name = isAdmin ? "الإدارة" : (trainer?.name ?? "");
+  c.set("member", { ...staff, name, permissions, can: (permission) => isAdmin || permissions.includes(permission) });
   await next();
 });
 

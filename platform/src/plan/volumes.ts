@@ -49,6 +49,10 @@ const EXISTING = new Set([
   ...["club-a1", "club-a2", "club-b1", "club-b2", "club-c1"],
 ]);
 
+/** Whether there is such a volume, whoever it belongs to. */
+export const isVolume = (name: unknown): name is string =>
+  typeof name === "string" && (EXISTING.has(name) || ["career", "kids", "kids-pro"].includes(name));
+
 export interface PlanOwner {
   package: string | null;
   levels: string | readonly string[] | null;

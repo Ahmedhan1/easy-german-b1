@@ -180,6 +180,8 @@ export function neutral(value: unknown): unknown {
     const entries = Object.entries(value).filter(
       ([key]) => !(BY_NATURE.includes(key) && !(key === "ref" && typeof value === "object" && "kind" in value)),
     );
+    // a step of the plan: the old server leaves out "ok" where the new one says that it is not done
+    if ("k" in value && "t" in value && !("ok" in value)) entries.push(["ok", false]);
     return Object.fromEntries(
       entries.map(([key, inner]) => {
         if (key === "updated" && Math.abs(Date.now() - Number(inner)) < 60_000) return [key, "<now>"];

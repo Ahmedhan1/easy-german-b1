@@ -8,6 +8,7 @@ import { studentVisit } from "../access/visit";
 import { bodyOf, type StudentApi } from "../api/context";
 import { refuse } from "../api/refuse";
 import type { Student } from "../auth/student";
+import type { Database } from "../db/client";
 import { type courseOverride, courseProgress, courseTries, type enrollments } from "../db/schema";
 import { type EvidenceRows, evidenceOf, evidenceQueries } from "../plan/evidence";
 import { openedByPlan } from "../plan/position";
@@ -43,9 +44,15 @@ export type CourseRows = Pick<Parameters<typeof courseState>[1], "progress" | "h
   overrides: (typeof courseOverride.$inferSelect)[];
 };
 
+/** What the course needs of a request, whoever sent it: the student or somebody of the team. */
+interface CourseContext {
+  var: { db: Database };
+  env: { ASSETS: Fetcher; COURSE_FINAL_GRADES?: string };
+}
+
 /** The course of a student from the rows of courseQueries(). */
 export async function courseOf(
-  c: Context<StudentApi>,
+  c: CourseContext,
   { student, access, subscription, setting }: Learner,
   level: Level,
   { progress, overrides, handedIn }: CourseRows,
@@ -73,7 +80,7 @@ export async function courseOf(
 
 /** The lessons of a level that the plan of the days has opened, whatever the course says. */
 export async function openedLessons(
-  c: Context<StudentApi>,
+  c: CourseContext,
   { student, access, subscription, setting }: Learner,
   level: Level,
   evidence?: EvidenceRows,

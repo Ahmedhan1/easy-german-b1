@@ -32,6 +32,12 @@ export const BOOKS = ROWS.map(([band, code, title, ch]) => ({ band, code, title,
 export type Book = (typeof BOOKS)[number];
 export const bookOf = (band: number): Book | undefined => BOOKS.find((book) => book.band === band);
 
+/** The number an exercise carries in the book: e1 stands for exercise 3 of a chapter, its two videos come first. */
+export function bookExerciseNumber(id: string): number {
+  const [, kind, number] = /^([ew])(\d+)$/.exec(id) ?? [];
+  return number ? Number(number) + (kind === "e" ? 2 : 0) : 0;
+}
+
 export const bookFileName = ({ code, title }: Book) =>
   `dabei-Deutsch_${code}_${title.replace(/[^\w]+/g, "-")}.pdf`.replace(/-+/g, "-");
 
