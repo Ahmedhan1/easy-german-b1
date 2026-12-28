@@ -1,0 +1,86 @@
+import { sql } from "drizzle-orm";
+import type { Context } from "hono";
+import { createMiddleware } from "hono/factory";
+import type * as z from "zod";
+import type { AuthEnv } from "../auth/gateway";
+import { noteVisit } from "../auth/last-seen";
+import { type Student, type StudentSession, studentSession } from "../auth/student";
+import { createDatabase, type Database } from "../db/client";
+import { hits } from "../db/schema";
+import { parseCookies } from "../shared/cookies";
+import { BadInput, failure, readBody } from "../shared/http";
+import { forgetOldUses } from "../shared/rate-limit";
+import { today } from "../shared/values";
+import type { ShopEnv } from "../shop/api";
+
+export interface Env extends AuthEnv, ShopEnv {
+  ASSETS: Fetcher;
+  MEDIA: R2Bucket;
+  LIC: KVNamespace;
+  /** Address of this deployment. The existing Worker redirects to the production address in a few places. */
+  PUBLIC_ORIGIN: string;
+  PASSWORD_ITERATIONS: string;
+  /** How long a Worker keeps the public settings; without it, the database is asked every time. */
+  SETTINGS_MAX_AGE_MS?: string;
+}
+
+/** What every route of the API works with. */
+export interface Api {
+  Bindings: Env;
+  Variables: { db: Database; cookies: Map<string, string> };
+}
+/** What the routes of a student work with; the account itself is checked by studentOf(). */
+export interface StudentApi {
+  Bindings: Env;
+  Variables: Api["Variables"] & { session: StudentSession };
+}
+
+export const prepare = createMiddleware<Api>(async (c, next) => {
+  c.set("db", createDatabase(c.env.DB));
+  c.set("cookies", parseCookies(c.req.header("Cookie") ?? null));
+  await next();
+});
+
+const COUNTED_SHARE = 0.1;
+const CLEAN_UP_SHARE = 0.02;
+const KEEP_COUNT_SECONDS = 40 * 86_400;
+
+/** The admin area shows how much of the free plan a day uses: every tenth request is counted, for ten. */
+export const upkeep = createMiddleware<Api>(async (c, next) => {
+  const { db } = c.var;
+  const ignore = () => undefined;
+  if (Math.random() < COUNTED_SHARE) {
+    const requests = 1 / COUNTED_SHARE;
+    const count = db
+      .insert(hits)
+      .values({ k: `m:req:${today()}`, n: requests, exp: Math.floor(Date.now() / 1000) + KEEP_COUNT_SECONDS })
+      .onConflictDoUpdate({ target: hits.k, set: { n: sql`${hits.n} + ${requests}` } });
+    c.executionCtx.waitUntil(count.then(ignore, ignore));
+  }
+  if (Math.random() < CLEAN_UP_SHARE) c.executionCtx.waitUntil(forgetOldUses(db).then(ignore, ignore));
+  await next();
+});
+
+export const signedOut = () => failure("login", 401);
+
+/** Lets only requests with a genuine session cookie through. */
+export const requireSession = createMiddleware<StudentApi>(async (c, next) => {
+  const session = await studentSession(c.var.db, c.env.SECRET, c.var.cookies);
+  if (!session) return signedOut();
+  c.set("session", session);
+  await next();
+});
+
+/** The account of the session, from the rows of `session.query`; null when it may no longer be used. */
+export function studentOf(c: Context<StudentApi>, rows: readonly Student[]): Student | null {
+  const student = c.var.session.check(rows);
+  if (student) noteVisit(c.var.db, c.executionCtx, student);
+  return student;
+}
+
+/** The fields of a JSON request; throws BadInput when it is too large or not JSON. */
+export const bodyOf = async <T extends z.ZodType>(c: Context, maxLength: number, schema: T): Promise<z.output<T>> => {
+  const result = schema.safeParse(await readBody(c.req.raw, maxLength));
+  if (!result.success) throw new BadInput("wrong fields");
+  return result.data;
+};

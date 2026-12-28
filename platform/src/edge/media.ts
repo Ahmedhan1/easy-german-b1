@@ -2,15 +2,21 @@ import { isMediaPath } from "./media-paths";
 
 const CACHE_CONTROL = "public, max-age=604800";
 
-/** Serves one file of the media library from R2: whole, as a byte range (seeking in audio), or 304 when unchanged. */
-export async function serveMedia(request: Request, bucket: R2Bucket, cacheControl = CACHE_CONTROL): Promise<Response> {
+interface Served {
+  key: string;
+  cacheControl: string;
+  /** When the type stored with the file is not to be trusted. */
+  type?: string;
+}
+
+/** Serves one file of a bucket: whole, as a byte range (seeking in audio), or 304 when unchanged. */
+export async function serveObject(request: Request, bucket: R2Bucket, { key, cacheControl, type }: Served) {
   if (request.method !== "GET" && request.method !== "HEAD") return new Response(null, { status: 405 });
-  const key = new URL(request.url).pathname.slice(1);
   const object: R2Object | R2ObjectBody | null =
     request.method === "HEAD"
       ? await bucket.head(key)
       : await bucket.get(key, { onlyIf: request.headers, range: request.headers });
-  if (!object) return new Response("Not found", { status: 404, headers: { "Cache-Control": "no-store" } });
+  if (!object) return new Response("not found", { status: 404, headers: { "Cache-Control": "no-store" } });
 
   const headers = new Headers({
     "Accept-Ranges": "bytes",
@@ -20,6 +26,7 @@ export async function serveMedia(request: Request, bucket: R2Bucket, cacheContro
   });
   object.writeHttpMetadata(headers);
   headers.set("Cache-Control", cacheControl);
+  if (type) headers.set("Content-Type", type);
   if (request.method === "HEAD") {
     headers.set("Content-Length", String(object.size));
     return new Response(null, { headers });
@@ -27,6 +34,11 @@ export async function serveMedia(request: Request, bucket: R2Bucket, cacheContro
   // without a body: the browser's copy is still current
   const { body } = object as R2ObjectBody;
   if (!body) return new Response(null, { status: 304, headers });
+  const from = /^bytes=(\d+)-/.exec(request.headers.get("Range") ?? "")?.[1];
+  if (from && Number(from) >= object.size) {
+    await body.cancel();
+    return new Response(null, { status: 416, headers: { "Content-Range": `bytes */${object.size}` } });
+  }
   if (request.headers.has("Range") && object.range && "offset" in object.range) {
     const offset = object.range.offset ?? 0;
     const length = object.range.length ?? object.size - offset;
@@ -37,6 +49,10 @@ export async function serveMedia(request: Request, bucket: R2Bucket, cacheContro
   headers.set("Content-Length", String(object.size));
   return new Response(body, { headers });
 }
+
+/** Serves the file of the media library that belongs to the address. */
+export const serveMedia = (request: Request, bucket: R2Bucket, cacheControl = CACHE_CONTROL): Promise<Response> =>
+  serveObject(request, bucket, { key: new URL(request.url).pathname.slice(1), cacheControl });
 
 /** The page for a wrong address. It is never kept: during a release a script can be missing for a moment. */
 async function missing(request: Request, assets: Fetcher): Promise<Response> {

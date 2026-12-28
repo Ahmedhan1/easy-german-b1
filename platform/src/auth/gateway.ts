@@ -3,6 +3,7 @@ import { lt } from "drizzle-orm";
 import { authSession } from "../db/auth-schema";
 import type { Database } from "../db/client";
 import { createDatabase } from "../db/client";
+import { parseCookies } from "../shared/cookies";
 import { type Auth, createAuth } from "./auth";
 import { syncIdentity } from "./identities";
 import {
@@ -29,15 +30,6 @@ interface Incoming {
 }
 
 const realms = Object.keys(REALMS) as Realm[];
-
-function parseCookies(header: string | null): Map<string, string> {
-  const cookies = new Map<string, string>();
-  for (const part of (header ?? "").split(";")) {
-    const at = part.indexOf("=");
-    if (at > 0) cookies.set(part.slice(0, at).trim(), part.slice(at + 1).trim());
-  }
-  return cookies;
-}
 
 const sessionCookie = (realm: Realm) => `__Secure-dabei-${realm}.session_token`;
 

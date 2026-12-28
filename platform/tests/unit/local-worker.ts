@@ -2,12 +2,34 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { getPlatformProxy } from "wrangler";
 import type edge from "../../src/edge/index";
+import { memoryBucket, memoryDatabase } from "./memory-database";
 
 type Env = Parameters<typeof edge.fetch>[1];
 
 const ROOT = join(import.meta.dirname, "../..");
 const SECRET = "unit-test-secret-of-at-least-24-characters";
 export const ORIGIN = "https://staging.test";
+
+const baseline = () => readFileSync(join(ROOT, "db/baseline.sql"), "utf8");
+const migrationFiles = () =>
+  readdirSync(join(ROOT, "migrations"))
+    .filter((name) => name.endsWith(".sql"))
+    .sort()
+    .map((name) => readFileSync(join(ROOT, "migrations", name), "utf8"));
+
+/** The bindings a Worker needs for its API, all of them in memory. */
+export const startMemoryEnvironment = () => ({
+  env: {
+    DB: memoryDatabase([baseline(), ...migrationFiles()]),
+    UPLOADS: memoryBucket(),
+    SECRET,
+    PUBLIC_ORIGIN: ORIGIN,
+    PASSWORD_ITERATIONS: "30000",
+    LEGACY_COOKIES: "keep",
+  },
+  ctx: { waitUntil: () => undefined, passThroughOnException: () => undefined },
+  stop: async () => undefined,
+});
 
 const statements = (sql: string) =>
   sql
@@ -22,11 +44,8 @@ export async function startLocalEnvironment() {
   const run = async (sql: string) => {
     await env.DB.batch(statements(sql).map((statement) => env.DB.prepare(statement)));
   };
-  await run(readFileSync(join(ROOT, "db/baseline.sql"), "utf8"));
-  const migrations = readdirSync(join(ROOT, "migrations"))
-    .filter((name) => name.endsWith(".sql"))
-    .sort()
-    .map((name) => readFileSync(join(ROOT, "migrations", name), "utf8"));
+  await run(baseline());
+  const migrations = migrationFiles();
   return {
     env,
     ctx: proxy.ctx as unknown as ExecutionContext,

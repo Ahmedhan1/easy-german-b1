@@ -16,6 +16,22 @@ For the next person or agent: read this first, then [MIGRATION.md](MIGRATION.md)
 
 **Checkpoint to go back to:** `768345ff0`.
 
+## Second brief: the server, on the Free plan (from 28 December 2026, 19:00 UTC)
+
+Decisions of the owner: move the whole server, beginning with the arcade; stay on Cloudflare's Free plan without any new cost; cut preview and
+staging off from production; make the repository private once everything that depends on it is known to go on working.
+
+| Step                         | State                                                                                                                                                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Arcade API and chapter files | moved: `src/arcade`, `src/api`. Unit tests play all 69 episodes against the old and the new server and compare answers and data. One step of a story: 4 ways to the database instead of 16; one file: 1 instead of 9                                         |
+| Preview of the Pages project | has the staging database, uploads and licence store since 28 December 19:20 UTC; production compared before and after, unchanged. `10_platform/wrangler.toml` says the same. There were no preview deployments. Its secrets are still copies of production's |
+| Private repository           | **not switched.** On GitHub Free a private repository gets $12 of Actions a month (about 2,000 Linux minutes) and 500 MB of artifacts; then runs stop, the daily backup included. One full regression needs 351 minutes, and 4 GB of artifacts are stored    |
+| Next                         | the rules of a subscription (`entitlements` in `_worker.js`), then daily reading and vocabulary, public forms, notes and messages, the student's start (`/api/me`), exams, shop administration, admin area                                                   |
+
+How a group moves: write `src/<group>/`, add it to `src/api/app.ts`, compare with `tests/unit/arcade-local.ts` as the example (old and new Worker side by
+side, in memory: `tests/unit/memory-database.ts`), then run the existing suites of the group. Suites that change the same settings must run one after
+the other.
+
 ## Checked again on 28 December 2026, not taken over from the reports
 
 | Claim                               | Result                                                                                                                                                                                                     | How                                                                     |

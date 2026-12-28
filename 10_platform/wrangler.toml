@@ -22,3 +22,21 @@ id = "17a4d70090de4f6ebdebd0bcf622b5d2"
 [vars]
 GOOGLE_CLIENT_ID = "1034143294736-ln0nfrhtbf9eblevo8j7l9c67njveo13.apps.googleusercontent.com"
 TURNSTILE_SITEKEY = "0x4AAAAAAGYcaAV00RiRTjKf"
+
+# A preview (any branch but main) gets the resources of staging, never those of production. Nothing is inherited from above.
+[env.preview.vars]
+GOOGLE_CLIENT_ID = ""
+TURNSTILE_SITEKEY = "1x00000000000000000000AA"
+
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "dabei-staging"
+database_id = "900b6de8-6dac-4a9f-86d8-b1a2bc0cfa1c"
+
+[[env.preview.r2_buckets]]
+binding = "UPLOADS"
+bucket_name = "dabei-staging-uploads"
+
+[[env.preview.kv_namespaces]]
+binding = "LIC"
+id = "0b19f07910984886a965ff08790c3c5f"

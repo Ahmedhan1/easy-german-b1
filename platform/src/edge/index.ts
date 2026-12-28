@@ -1,23 +1,12 @@
-import legacy from "../../../10_platform/public/_worker.js";
-import { type AuthEnv, AuthGateway } from "../auth/gateway";
-import { type ShopEnv, shopApi } from "../shop/api";
+import { answerApi } from "../api/app";
+import type { Env } from "../api/context";
+import { AuthGateway } from "../auth/gateway";
 import { keptBuildFile } from "./build-files";
 import { answerFailure } from "./failures";
 import { keepSettings, keptSettings } from "./kept-settings";
-import { serveMedia, withMedia } from "./media";
+import { serveMedia } from "./media";
 import { isMediaPath } from "./media-paths";
 import { signIn } from "./sign-in";
-
-interface Env extends AuthEnv, ShopEnv {
-  ASSETS: Fetcher;
-  MEDIA: R2Bucket;
-  LIC: KVNamespace;
-  /** Address of this deployment. The existing Worker redirects to the production address in a few places. */
-  PUBLIC_ORIGIN: string;
-  PASSWORD_ITERATIONS: string;
-  /** How long a Worker keeps the public settings; without it, the database is asked every time. */
-  SETTINGS_MAX_AGE_MS?: string;
-}
 
 const PRODUCTION_ORIGIN = "https://dabeideutsch.com";
 
@@ -59,12 +48,7 @@ const site = {
     }
     const incoming = await gateway.incoming(request, request.method === "GET" && ADOPTING_PATHS.has(pathname));
     if (pathname === "/api/auth/logout-all" && request.method === "POST") await gateway.closeEverywhere(request);
-    // the team looks at the platform as a student (cookie "ddv"): that belongs to the admin area, which is not moved yet
-    if (pathname.startsWith("/api/shop/") && !incoming.cookies.has("ddv")) {
-      const answer = await shopApi(incoming.request, env, incoming.cookies);
-      return withCookies(answer, incoming.setCookies, env.PUBLIC_ORIGIN);
-    }
-    const response = await legacy.fetch(incoming.request, { ...env, ASSETS: withMedia(env.ASSETS, env.MEDIA) }, ctx);
+    const response = await answerApi(incoming.request, env, ctx);
     await keepSettings(request, url, response, maxAge);
     const outgoing = await gateway.outgoing(request, response.headers.getSetCookie());
     return withCookies(response, [...incoming.setCookies, ...outgoing], env.PUBLIC_ORIGIN);

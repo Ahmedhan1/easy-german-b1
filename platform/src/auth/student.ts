@@ -5,6 +5,8 @@ import { REALMS, readLegacyValue } from "./legacy-cookies";
 
 export type Student = typeof users.$inferSelect;
 
+export type StudentSession = NonNullable<Awaited<ReturnType<typeof studentSession>>>;
+
 /**
  * The signed-in student of a request that came through AuthGateway.incoming(). Prepared as a query, so that it can run in
  * one batch with whatever the caller reads besides it.

@@ -23,7 +23,7 @@ the page talks to the old Worker code, which runs unchanged behind the new Worke
 | Interview simulator, Train to Hire                                                   | React                                                                                | existing API                                                                                        | `interview.test`, `hire.test`, `interview`, `hire`            |
 | Live lessons, messages, files, chat assistant                                        | React; the chat window itself is old code                                            | existing API                                                                                        | `live.test`, `liverec`, `coach_log`                           |
 | Certificates and `/verify/`                                                          | React                                                                                | existing API                                                                                        | `certificate.test`, `e2e4`                                    |
-| Arcade: hub and all games                                                            | React; drawings keep their style sheets                                              | existing API                                                                                        | `arcade*.test`, `drache`, `krone`, `kurier_play`, `life_play` |
+| Arcade: hub and all games                                                            | React; drawings keep their style sheets                                              | **new API** (`src/arcade`)                                                                          | `arcade*.test`, `drache`, `krone`, `kurier_play`, `life_play` |
 | Shop, checkout, orders                                                               | React                                                                                | student side new (Drizzle, Zod); team side existing API                                             | `shop.test`, `cart.test`, `shop.spec`, `shop`, `plan_orders`  |
 | Parents' area, placement test                                                        | React                                                                                | existing API                                                                                        | `family.spec`, `placement.spec`                               |
 | Admin area, all 29 views                                                             | React                                                                                | existing API                                                                                        | `admin-*.test`, `admin.spec`, `desk`, `adminmobile`           |
@@ -199,5 +199,6 @@ store in the local cache.
 
 ## Next parts
 
-The remaining API, one group of addresses after the other, each compared old against new. The arcade is the most self-contained group and a good
+The API moves to Hono (`src/api/app.ts`), one group of addresses after the other, each compared old against new. What is not moved yet falls through to
+the existing Worker. The arcade is the most self-contained group and a good
 first one; access, payments and marking come last, because a mistake there costs customers most.

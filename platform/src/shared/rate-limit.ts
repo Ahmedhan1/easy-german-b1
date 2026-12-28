@@ -4,14 +4,21 @@ import { hits } from "../db/schema";
 
 const CLEAN_UP_SHARE = 0.02;
 
-/** Counts one use of `name` and tells whether more than `max` were made in the current window. */
-export async function isLimited(db: Database, name: string, max: number, windowSeconds: number): Promise<boolean> {
+/** Counts one use of `name` in the current window. As a query, so that it can run in a batch with other statements. */
+export const countUse = (db: Database, name: string, windowSeconds: number) => {
   const now = Math.floor(Date.now() / 1000);
-  const [row] = await db
+  return db
     .insert(hits)
     .values({ k: `${name}:${Math.floor(now / windowSeconds)}`, n: 1, exp: now + windowSeconds })
     .onConflictDoUpdate({ target: hits.k, set: { n: sql`${hits.n} + 1` } })
     .returning({ uses: hits.n });
-  if (Math.random() < CLEAN_UP_SHARE) await db.delete(hits).where(lt(hits.exp, now));
+};
+
+export const forgetOldUses = (db: Database) => db.delete(hits).where(lt(hits.exp, Math.floor(Date.now() / 1000)));
+
+/** Counts one use of `name` and tells whether more than `max` were made in the current window. */
+export async function isLimited(db: Database, name: string, max: number, windowSeconds: number): Promise<boolean> {
+  const [row] = await countUse(db, name, windowSeconds);
+  if (Math.random() < CLEAN_UP_SHARE) await forgetOldUses(db);
   return (row?.uses ?? 0) > max;
 }
