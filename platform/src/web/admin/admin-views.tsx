@@ -18,6 +18,7 @@ import type { Signature } from "../features/admin/signature";
 import type { Slots } from "../features/admin/slots";
 import type { StudentList } from "../features/admin/students";
 import type { Member } from "../features/admin/team";
+import type { Times } from "../features/admin/times";
 import { addStyles, mount } from "../lib/mount";
 import css from "./admin.css?inline";
 import type { AdminHost } from "./host";
@@ -134,6 +135,10 @@ const VIEWS: Record<string, () => Promise<Draw>> = {
       ]);
       return <ShopPage key={only} host={host} start={orders} settings={settings} only={only} />;
     };
+  },
+  times: async () => {
+    const { TimesPage, timesPath } = await import("../features/admin/times-page");
+    return async (host) => <TimesPage host={host} start={await host.load<Times>(timesPath())} />;
   },
   account: async () => {
     const { AccountPage } = await import("../features/admin/account");

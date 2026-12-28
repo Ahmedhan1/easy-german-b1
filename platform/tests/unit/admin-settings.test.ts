@@ -1,8 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { cairoClock, cairoMoment } from "../../src/web/features/admin/cairo";
+import { cairoClock, cairoMoment, dayName, hourName, hourOf } from "../../src/web/features/admin/cairo";
 import { fullRules, isOpen, TRIAL, withAccess, withDefaults } from "../../src/web/features/admin/plan-access";
 import { changedSettings, type Settings } from "../../src/web/features/admin/settings";
 import { checkedLinks, FAQS, STATS, TESTIMONIALS } from "../../src/web/features/admin/settings-text";
+import { byDay, type Slot } from "../../src/web/features/admin/times";
 
 const PLANS = ["a1", "b1", "pro"];
 
@@ -81,4 +82,27 @@ it("shows the end of an offer as it was entered, in summer and in winter", () =>
   ] as const)
     expect(cairoClock(cairoMoment(day, time)?.toISOString())).toBe(`${day}T${time}`);
   expect(cairoClock("")).toBe("");
+});
+
+describe("days and hours in Cairo", () => {
+  it("puts a session late in the evening on the day of Cairo, also in summer", () => {
+    const slot = (id: number, starts_at: string) => ({ id, starts_at }) as Slot;
+    const days = byDay([
+      slot(1, "2027-01-31T21:30:00Z"),
+      slot(2, "2027-01-31T22:30:00Z"),
+      slot(3, "2027-07-01T20:59:00Z"),
+      slot(4, "2027-07-01T21:00:00Z"),
+    ]);
+    expect(days.map(([day, slots]) => [day, slots.map(({ id }) => id)])).toEqual([
+      ["2027-01-31", [1]],
+      ["2027-02-01", [2]],
+      ["2027-07-01", [3]],
+      ["2027-07-02", [4]],
+    ]);
+  });
+  it("names a day and an hour without moving them", () => {
+    expect(dayName("2027-01-31")).toContain("31 يناير");
+    expect(hourName("19:00")).toMatch(/^7:00/);
+    expect(hourOf("2027-07-01T16:00:00Z")).toMatch(/^7:00/);
+  });
 });

@@ -61,7 +61,7 @@ export const POSSIBLE: Record<"approve" | "info" | "reject", OrderStatus[]> = {
 };
 
 export const subscriptionOf = ({ items }: Order) => items.find(({ t }) => t === "p");
-export const isAbroad = ({ currency }: Order) => !!currency && currency !== "EGP";
+const isAbroad = ({ currency }: Order) => !!currency && currency !== "EGP";
 export const currencyOf = (order: Order) => (isAbroad(order) ? order.currency : "ج.م");
 
 const METHODS: Record<string, string> = { instapay: "InstaPay", wallet: "محفظة" };

@@ -1,7 +1,7 @@
 import type { Language } from "../../../shared/languages";
 
 type Names = Partial<Record<Language, string>>;
-export interface Bundle {
+interface Bundle {
   id: string;
   name?: Names;
   price: number;
@@ -12,7 +12,7 @@ export interface Bundle {
   /** Shown as the best offer. */
   best?: boolean;
 }
-export interface Shop {
+interface Shop {
   active?: boolean;
   price_book: number;
   dl_per_day: number;

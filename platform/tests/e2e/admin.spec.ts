@@ -21,6 +21,7 @@ const VIEWS = {
   account: "#cp",
   students: "#stT",
   shop: "#olist",
+  times: "#tmH",
   queue: ".pkE, #view p",
 };
 
