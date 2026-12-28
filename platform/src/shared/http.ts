@@ -10,6 +10,12 @@ export const SECURITY_HEADERS = {
 export const json = (value: unknown, status = 200) =>
   Response.json(value, { status, headers: { "Cache-Control": "no-store", ...SECURITY_HEADERS } });
 
+/** An answer whose text is ready: saved JSON is passed on without reading it. */
+export const readyJson = (text: string) =>
+  new Response(text, {
+    headers: { "Content-Type": "application/json", "Cache-Control": "no-store", ...SECURITY_HEADERS },
+  });
+
 export const failure = (error: string, status: number) => json({ ok: false, error }, status);
 
 export const isLanguage = (value: string | null): value is Language => LANGUAGES.includes(value as Language);

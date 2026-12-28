@@ -8,7 +8,7 @@ import { type Student, type StudentSession, studentSession } from "../auth/stude
 import { createDatabase, type Database } from "../db/client";
 import { hits } from "../db/schema";
 import { parseCookies } from "../shared/cookies";
-import { BadInput, failure, isLanguage, readBody } from "../shared/http";
+import { BadInput, failure, isLanguage, json, readBody } from "../shared/http";
 import type { Language } from "../shared/languages";
 import { forgetOldUses } from "../shared/rate-limit";
 import { today } from "../shared/values";
@@ -21,6 +21,8 @@ export interface Env extends AuthEnv, ShopEnv {
   /** Address of this deployment. The existing Worker redirects to the production address in a few places. */
   PUBLIC_ORIGIN: string;
   PASSWORD_ITERATIONS: string;
+  /** "1": only homework the trainer has graded well enough counts for the course. */
+  COURSE_FINAL_GRADES?: string;
   /** How long a Worker keeps the public settings; without it, the database is asked every time. */
   SETTINGS_MAX_AGE_MS?: string;
 }
@@ -70,6 +72,12 @@ export const requireSession = createMiddleware<StudentApi>(async (c, next) => {
   if (!session) return signedOut();
   c.set("session", session);
   await next();
+});
+
+/** The books ask on every page: a reader without an account is no error there. */
+export const silentWithoutAccount = createMiddleware<StudentApi>(async (c, next) => {
+  await next();
+  if (c.res.status === 401) c.res = json({ ok: false });
 });
 
 /** The account of the session, from the rows of `session.query`; null when it may no longer be used. */

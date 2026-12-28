@@ -21,6 +21,16 @@ class Statement {
     return { success: true, results, meta: { changes: this.changes() - rowsBefore } };
   }
 
+  /** D1 returns the rows of a batch by the names of their columns, and Drizzle reads them by place: one would be lost. */
+  refuseEqualNames() {
+    const names = this.database
+      .prepare(this.query)
+      .columns()
+      .map(({ name }) => name);
+    const twice = names.find((name, index) => names.indexOf(name) !== index);
+    if (twice) throw new Error(`Two columns named ${twice} in a batch: ${this.query}`);
+  }
+
   private changes = () => Number(this.database.prepare("SELECT total_changes() AS n").get()?.n);
 
   all = async () => this.execute();
@@ -36,6 +46,7 @@ export function memoryDatabase(schema: string[]): D1Database {
   const database = new DatabaseSync(":memory:", { enableForeignKeyConstraints: false });
   for (const sql of schema) database.exec(sql);
   const batch = async (statements: Statement[]) => {
+    for (const statement of statements) statement.refuseEqualNames();
     database.exec("BEGIN");
     try {
       const results = statements.map((statement) => statement.execute());

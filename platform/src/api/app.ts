@@ -2,6 +2,7 @@ import { Hono } from "hono";
 import { HTTPException } from "hono/http-exception";
 import legacy from "../../../10_platform/public/_worker.js";
 import { chapterFile } from "../arcade/media";
+import { forgetAssignments } from "../course/assignments";
 import { withMedia } from "../edge/media";
 import { shopApi } from "../shop/api";
 import { type Api, prepare, upkeep } from "./context";
@@ -11,8 +12,10 @@ import { studentRoutes } from "./student-routes";
 const VIEW_COOKIE = "ddv";
 
 /** What is not moved yet answers as before. */
-const existingWorker = (request: Request, env: Api["Bindings"], ctx: Pick<ExecutionContext, "waitUntil">) =>
-  legacy.fetch(request, { ...env, ASSETS: withMedia(env.ASSETS, env.MEDIA) }, ctx as ExecutionContext);
+const existingWorker = (request: Request, env: Api["Bindings"], ctx: Pick<ExecutionContext, "waitUntil">) => {
+  if (request.method !== "GET" && new URL(request.url).pathname.startsWith("/api/admin/")) forgetAssignments();
+  return legacy.fetch(request, { ...env, ASSETS: withMedia(env.ASSETS, env.MEDIA) }, ctx as ExecutionContext);
+};
 
 const moved = new Hono<Api>()
   .use("/api/shop/*", upkeep)

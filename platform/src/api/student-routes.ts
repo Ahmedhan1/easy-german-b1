@@ -1,19 +1,36 @@
 import { Hono } from "hono";
 import { arcade } from "../arcade/routes";
+import { checkAnswers, course, wordQuiz } from "../course/routes";
+import { handInWork } from "../course/work";
 import { chatHistory, saveChat } from "../messages/coach";
 import { messageList, messageVoice, sendMessage } from "../messages/student-messages";
 import { noteDone, notes, noteVoice, noticeList, noticeSeen } from "../notes/student-notes";
+import { day, dayOfBook, finishTask, tickInBook } from "../plan/day";
+import { readOn, wordBank } from "../progress/books";
+import { savedProgress, saveProgress } from "../progress/learn";
 import { leaderboard } from "../progress/ranking";
 import { experience, readingList } from "../reading/list";
 import { finishArticle, readArticle, reportWord } from "../reading/one";
 import { deleteWord, reviewWord, saveWord, wordList } from "../reading/words";
-import { requireSession, type StudentApi, upkeep } from "./context";
+import { requireSession, type StudentApi, silentWithoutAccount, upkeep } from "./context";
 
 const signedIn = [upkeep, requireSession] as const;
 
 /** /api/me: what the app of the student asks for. An address that is missing here is not moved yet. */
 export const studentRoutes = new Hono<StudentApi>()
   .route("/arcade", arcade)
+  .get("/course", ...signedIn, course)
+  .get("/course/voc", ...signedIn, wordQuiz)
+  .post("/course/check", ...signedIn, checkAnswers)
+  .get("/day", ...signedIn, day)
+  .post("/task", ...signedIn, finishTask)
+  .get("/bookday", upkeep, silentWithoutAccount, requireSession, dayOfBook)
+  .post("/bookday", ...signedIn, tickInBook)
+  .get("/continue", ...signedIn, readOn)
+  .get("/words", ...signedIn, wordBank)
+  .post("/work", ...signedIn, handInWork)
+  .get("/learn", ...signedIn, savedProgress)
+  .post("/learn", ...signedIn, saveProgress)
   .get("/reading", ...signedIn, readingList)
   .get("/reading/a", ...signedIn, readArticle)
   .post("/reading/done", ...signedIn, finishArticle)

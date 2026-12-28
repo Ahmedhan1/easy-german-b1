@@ -150,7 +150,11 @@ function neutral(value: unknown): unknown {
       ([key]) => !(BY_NATURE.includes(key) && !(key === "ref" && typeof value === "object" && "kind" in value)),
     );
     return Object.fromEntries(
-      entries.map(([key, inner]) => [key, key === "id" && typeof inner === "number" ? 0 : neutral(inner)]),
+      entries.map(([key, inner]) => {
+        if (key === "updated" && Math.abs(Date.now() - Number(inner)) < 60_000) return [key, "<now>"];
+        if (key === "wait_ms") return [key, Number(inner) > 0];
+        return [key, key === "id" && typeof inner === "number" ? 0 : neutral(inner)];
+      }),
     );
   }
   if (typeof value !== "string") return value;

@@ -33,5 +33,5 @@ export async function studentVisit<const Queries extends readonly Query[]>(
   const setting = settingReader(settingRows);
   const access = await accessOf(student, { setting, subscription, trial }, { secret: c.env.SECRET, cookies });
   // TypeScript loses the types of the queries behind the first four
-  return { student, access, setting, rows: rows as unknown as BatchResponse<Queries> };
+  return { student, access, setting, subscription, rows: rows as unknown as BatchResponse<Queries> };
 }

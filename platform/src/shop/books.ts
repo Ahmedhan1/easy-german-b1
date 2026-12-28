@@ -1,4 +1,5 @@
 import type { Localized } from "../shared/languages";
+import type { Level } from "../shared/levels";
 
 /** band, code, title, chapters */
 const ROWS: [number, string, string, number][] = [
@@ -32,17 +33,17 @@ export type Book = (typeof BOOKS)[number];
 export const bookOf = (band: number): Book | undefined => BOOKS.find((book) => book.band === band);
 
 /** The course books of other publishers, by their number on the books site. */
-export const PUBLISHER_BOOKS: Record<number, { code: string; title: string }> = {
-  101: { code: "NW-A1", title: "Netzwerk neu A1 · Kursbuch" },
-  102: { code: "NWU-A1", title: "Netzwerk neu A1 · Übungsbuch" },
-  103: { code: "FIT-A1", title: "Fit fürs Goethe-Zertifikat A1" },
-  104: { code: "NW-A2", title: "Netzwerk neu A2 · Kursbuch" },
-  105: { code: "NWU-A2", title: "Netzwerk neu A2 · Übungsbuch" },
-  106: { code: "PT-A2", title: "Prüfungstraining Goethe-Zertifikat A2" },
-  107: { code: "SP-B1", title: "Spektrum Deutsch B1+" },
-  108: { code: "ZB1", title: "Zertifikat B1 neu · 15 Übungsprüfungen" },
-  109: { code: "MIB-P", title: "Menschen im Beruf · Pflege B1" },
-  110: { code: "SP-B2", title: "Spektrum Deutsch B2" },
+export const PUBLISHER_BOOKS: Record<number, { code: string; level: Level; title: string }> = {
+  101: { code: "NW-A1", level: "A1", title: "Netzwerk neu A1 · Kursbuch" },
+  102: { code: "NWU-A1", level: "A1", title: "Netzwerk neu A1 · Übungsbuch" },
+  103: { code: "FIT-A1", level: "A1", title: "Fit fürs Goethe-Zertifikat A1" },
+  104: { code: "NW-A2", level: "A2", title: "Netzwerk neu A2 · Kursbuch" },
+  105: { code: "NWU-A2", level: "A2", title: "Netzwerk neu A2 · Übungsbuch" },
+  106: { code: "PT-A2", level: "A2", title: "Prüfungstraining Goethe-Zertifikat A2" },
+  107: { code: "SP-B1", level: "B1", title: "Spektrum Deutsch B1+" },
+  108: { code: "ZB1", level: "B1", title: "Zertifikat B1 neu · 15 Übungsprüfungen" },
+  109: { code: "MIB-P", level: "B1", title: "Menschen im Beruf · Pflege B1" },
+  110: { code: "SP-B2", level: "B2", title: "Spektrum Deutsch B2" },
 };
 
 const bandsOf = (level: string) => BOOKS.filter((book) => book.level === level).map((book) => book.band);

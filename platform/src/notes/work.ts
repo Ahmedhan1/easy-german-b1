@@ -2,6 +2,7 @@ import { and, eq } from "drizzle-orm";
 import type { Student } from "../auth/student";
 import type { Database } from "../db/client";
 import { assignments, bookProgress, exams, studentWork, submissions } from "../db/schema";
+import { bookLicence } from "../shared/book-licence";
 import { parseJson, toInteger } from "../shared/values";
 import { bookOf, PUBLISHER_BOOKS } from "../shop/books";
 
@@ -25,17 +26,10 @@ export interface Work {
   book?: string;
 }
 
-/** The licence number of an account the way the books write it: groups of four. */
-const bookLicence = (key: string) =>
-  key
-    .toUpperCase()
-    .replace(/[^A-Z0-9]/g, "")
-    .replace(/(.{4})(?=.)/g, "$1-");
-
 const bookLink = (path: string) => `/api/me/books?to=${encodeURIComponent(path)}`;
 
 /** The page of a book that a homework belongs to; `ref` is ["book", number, page, unit]. */
-function pageOfHomework(ref: unknown): string {
+export function bookPageOf(ref: unknown): string {
   if (!Array.isArray(ref) || ref[0] !== "book") return "";
   const [, book, place, unit] = ref as [string, unknown, string, string | undefined];
   const page = /^(\d+)-\d+$/.exec(place)?.[1];
@@ -78,7 +72,7 @@ async function findHomework(db: Database, student: Student, id: number): Promise
     status: work.status,
     feedback: work.feedback ?? "",
     asg: ["shadow", "book", "hire"].includes(source) ? null : work.assignmentId,
-    ...(source === "book" && { book: bookLink(pageOfHomework(ref)) }),
+    ...(source === "book" && { book: bookLink(bookPageOf(ref)) }),
     go: isHire ? ["hire", place[0]] : isPlace ? place : null,
   };
 }

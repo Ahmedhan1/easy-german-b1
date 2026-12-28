@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { getPlatformProxy } from "wrangler";
 import type edge from "../../src/edge/index";
@@ -7,6 +7,7 @@ import { memoryBucket, memoryDatabase } from "./memory-database";
 type Env = Parameters<typeof edge.fetch>[1];
 
 const ROOT = join(import.meta.dirname, "../..");
+const SITE = join(ROOT, "../10_platform/public");
 const SECRET = "unit-test-secret-of-at-least-24-characters";
 export const ORIGIN = "https://staging.test";
 
@@ -17,9 +18,18 @@ const migrationFiles = () =>
     .sort()
     .map((name) => readFileSync(join(ROOT, "migrations", name), "utf8"));
 
+/** The static files of the site. */
+const siteFiles = {
+  fetch: async (request: Request) => {
+    const file = join(SITE, new URL(request.url).pathname);
+    return existsSync(file) ? new Response(readFileSync(file)) : new Response(null, { status: 404 });
+  },
+} as unknown as Fetcher;
+
 /** The bindings a Worker needs for its API, all of them in memory. */
 export const startMemoryEnvironment = () => ({
   env: {
+    ASSETS: siteFiles,
     DB: memoryDatabase([baseline(), ...migrationFiles()]),
     UPLOADS: memoryBucket(),
     SECRET,
