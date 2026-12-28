@@ -4,13 +4,13 @@ Measured on 28 December 2026 unless stated otherwise. Production was only read. 
 
 ## Tests
 
-| What                                           | Result                                                                                                    |
-| ---------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
-| Types, Biome, Knip, unit tests                 | pass, 372 unit tests                                                                                      |
-| Full regression, run 52329481008 (`cc6ce1832`) | 209 of 212 entries. The other three are explained below and fixed                                         |
-| Full regression, run 52342027559 (`1ce57f082`) | 211 of 212 entries. The other one (`kids`) is explained below and fixed                                   |
-| Full regression of the last code               | started with the commit of this report; see the runs of `Platform regression`                             |
-| 14 book suites                                 | passed locally earlier in this migration; not repeated at the end, because the books site was not changed |
+| What                                                            | Result                                                                                                    |
+| --------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| Types, Biome, Knip, unit tests                                  | pass, 372 unit tests                                                                                      |
+| Full regression, run 52329481008 (`cc6ce1832`)                  | 209 of 212 entries. The other three are explained below and fixed                                         |
+| Full regression, run 52342027559 (`1ce57f082`)                  | 213 of 214 entries. The other one (`kids`) is explained below and fixed                                   |
+| Full regression of the last code, run 52352436944 (`fc2c8a7a1`) | **all 214 entries passed**. Only documents were changed after it                                          |
+| 14 book suites                                                  | passed locally earlier in this migration; not repeated at the end, because the books site was not changed |
 
 What the four were:
 
@@ -25,7 +25,7 @@ The findings named in the brief:
 | Finding                                                                   | Result                                                                                                                                   |
 | ------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
 | Shared promise, hanging requests                                          | reproduced with the old Worker, fixed, permanent test (`concurrency.test.ts`). The fix is in production already                          |
-| Seeding of the arcade in the check                                        | one process instead of thousands. A share takes 39–50 min instead of about 117 (8 shares now, 4 before), with 212 instead of 147 entries |
+| Seeding of the arcade in the check                                        | one process instead of thousands. A share takes 39–50 min instead of about 117 (8 shares now, 4 before), with 214 instead of 147 entries |
 | Old pages asking for deleted scripts                                      | files of three earlier deployments still answer 200 on staging, an invented name 404                                                     |
 | 91 requests over the CPU limit                                            | 27 December, production, some of them probably during a load test. In the 23 hours looked at on 28 December: none                        |
 | Four suites that failed on both sides, `publicsync`, `/shop/`, SQLite 503 | explained in [MIGRATION.md](MIGRATION.md), "Causes of failing suites". `publicsync` needs `rsync` on the machine                         |

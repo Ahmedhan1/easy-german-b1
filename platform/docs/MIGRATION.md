@@ -65,7 +65,7 @@ a build is 1.5 MB.
 | Files in one deployment                    | 19,686 (limit 20,000)                                             | 2,424                                                      |
 | Size of one deployment                     | 398 MB                                                            | 84 MB                                                      |
 | Push to running copy                       | 131–228 min for the full pipeline                                 | 37 s to the staging copy, about 2 min with the tests after |
-| Runner time of one full check              | 463–470 min for 147 suites (4 shares)                             | 369 min for 212 entries (8 shares, 39–50 min each)         |
+| Runner time of one full check              | 463–470 min for 147 suites (4 shares)                             | 351 min for 214 entries (8 shares, 40–51 min each)         |
 | First byte, median                         | `/` 78 ms, `/account/` 93 ms, `/app/` 85 ms, `/api/config` 400 ms | 57 ms, 60 ms, 59 ms, 98 ms                                 |
 | Database queries for the first app request | 46                                                                | 39                                                         |
 
