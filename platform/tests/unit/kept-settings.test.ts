@@ -1,10 +1,12 @@
-import { afterAll, beforeAll, expect, it } from "vitest";
+import { afterAll, beforeAll, expect, it, vi } from "vitest";
 import edge from "../../src/edge/index";
 import { ORIGIN, startLocalEnvironment } from "./local-worker";
 
 let local: Awaited<ReturnType<typeof startLocalEnvironment>>;
 let queries = 0;
 beforeAll(async () => {
+  // one request in 200 also checks the capacity after its answer, and reads the settings for that
+  vi.spyOn(Math, "random").mockReturnValue(0.5);
   local = await startLocalEnvironment();
   await local.migrate();
 });
