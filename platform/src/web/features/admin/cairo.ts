@@ -11,6 +11,14 @@ export function cairoMoment(day: string, time: string): Date | undefined {
   return new Date(clock - ahead(clock - ahead(clock)));
 }
 
+/** The moments on a day for times such as "10:00, 18:30", and the first one that is no time. */
+export function cairoMoments(day: string, times: string): { moments: Date[]; wrong?: string } {
+  const wanted = times.split(/[,،\s]+/).filter(Boolean);
+  const moments = wanted.map((time) => cairoMoment(day, time));
+  const wrong = wanted.find((_, place) => !moments[place]);
+  return { moments: moments.filter((moment) => moment !== undefined), ...(wrong && { wrong }) };
+}
+
 /** What a date and time field shows for a moment: the clock in Cairo. */
 export const cairoClock = (iso: string | undefined): string =>
   iso ? new Date(Date.parse(iso) + ahead(Date.parse(iso))).toISOString().slice(0, 16) : "";

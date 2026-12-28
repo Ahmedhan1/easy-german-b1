@@ -88,7 +88,7 @@ export function ChoiceField({ label, id, ...select }: Labelled & ComponentProps<
 
 export const Check = ({ children, ...input }: { children: ReactNode } & ComponentProps<"input">) => (
   <label className="inline-flex min-h-8 cursor-pointer items-center gap-2">
-    <input type="checkbox" {...input} className="size-4.5 flex-none" />
+    <input type="checkbox" {...input} className="size-4.5 flex-none max-[900px]:size-6" />
     <span>{children}</span>
   </label>
 );
@@ -98,6 +98,23 @@ export const Summary = ({ quiet, children }: { quiet?: boolean; children: ReactN
   <summary className={`cursor-pointer ${quiet ? `${SMALL} text-muted` : "min-h-8"}`}>
     <span>{children}</span>
   </summary>
+);
+
+/** A card that is folded away until it is needed. */
+export const FoldCard = ({
+  title,
+  children,
+  ...details
+}: { title: ReactNode } & Omit<ComponentProps<"details">, "className" | "title">) => (
+  <details
+    {...details}
+    className="card my-3.5 rounded-[14px] bg-white p-5 shadow-[0_1px_2px_rgb(16_24_40/.05)] max-[900px]:p-4"
+  >
+    <Summary>
+      <b>{title}</b>
+    </Summary>
+    {children}
+  </details>
 );
 
 /** On a phone every row is a card, and every cell says what it is. */

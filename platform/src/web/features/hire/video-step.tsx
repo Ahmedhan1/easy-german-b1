@@ -211,7 +211,7 @@ function VideoWithTranscript({ video }: { video: Unit["video"] }) {
               id="hzF"
               checked={follows}
               onChange={({ target }) => setFollows(target.checked)}
-              className="size-4.5 accent-navy"
+              className="size-4.5 accent-navy max-[900px]:size-6"
             />
             {texts.video.follow}
           </label>

@@ -4,7 +4,7 @@ import { AppButton, AppCard, appButton } from "../../app/ui";
 import { onSubmit } from "../../lib/form";
 import { whatsappLink } from "../../lib/whatsapp";
 import { German } from "../student/parts";
-import { cairoMoment } from "./cairo";
+import { cairoMoments } from "./cairo";
 import { Cell, cairoTime, Field, type Note, Notice, noteOf, Table, TableRow, TWO, useLoaded } from "./kit";
 
 export interface Slots {
@@ -16,16 +16,14 @@ export function SlotsPage({ host, start }: { host: AdminHost; start: Slots }) {
   const [{ slots, bookings }, refresh] = useLoaded(host, "slots", start);
   const [note, setNote] = useState<Note>();
   const add = async ({ day = "", times = "", minutes }: Record<string, string>) => {
-    const wanted = times.split(/[,،\s]+/).filter(Boolean);
-    const moments = wanted.map((time) => cairoMoment(day, time));
-    const wrong = wanted.find((_, place) => !moments[place]);
-    if (!day || !wanted.length || wrong)
+    const { moments, wrong } = cairoMoments(day, times);
+    if (!day || !moments.length || wrong)
       return setNote({
         good: false,
         text: wrong && day ? `✗ الوقت ده مش مظبوط: ${wrong}` : "✗ اختار اليوم واكتب الأوقات",
       });
     const result = await host.send<{ added?: number }>("slots", {
-      starts: moments.map((moment) => moment?.toISOString()),
+      starts: moments,
       minutes: Number(minutes),
     });
     setNote(noteOf(result, `اتضاف ${result.added} ✓`));

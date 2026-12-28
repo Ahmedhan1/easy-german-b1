@@ -27,6 +27,8 @@ const VIEWS = {
   follow: "#fwT",
   books: "[data-mbf]",
   tbook: "[data-tp], .card",
+  groups: "#roomC",
+  reading: "#mgNow",
 };
 
 const password = process.env.E2E_ADMIN_PASSWORD;
@@ -64,6 +66,21 @@ test("admin area: the old view stands in when the new one cannot be loaded", asy
   // the desk has no old view any more
   await open(page, "desk");
   await expect(page.locator("#view")).toContainText("حدّث الصفحة");
+});
+
+test("admin area: every tab of daily reading", async ({ page }) => {
+  test.slow();
+  const errors = collectErrors(page);
+  await page.goto("/admin/");
+  await open(page, "reading");
+  const signs = { mag: "#mgNow", list: "#rdT", edit: "#reX", briefs: "#rbRun", reports: "table.t", set: "#rsE" };
+  for (const [tab, sign] of Object.entries(signs)) {
+    await page.locator(`[data-rt=${tab}]`).click();
+    await expect(page.locator(sign).first(), tab).toBeVisible();
+    await expect(page.locator(`[data-rt=${tab}]`)).toHaveAttribute("aria-selected", "true");
+    await expectSoundView(page);
+  }
+  expect(errors).toEqual([]);
 });
 
 test("admin area: every tab of a student, reached by its address, and Back", async ({ page }) => {

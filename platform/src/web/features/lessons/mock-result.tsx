@@ -36,7 +36,7 @@ export const TickList = ({ prefix, points, ticked, onTick }: TickListProps) =>
           data-chk={name}
           checked={ticked[name] ?? false}
           onChange={(event) => onTick(name, event.target.checked)}
-          className="size-4.5 flex-none accent-navy"
+          className="size-4.5 flex-none accent-navy max-[900px]:size-6"
         />
         <German>{point}</German>
       </label>

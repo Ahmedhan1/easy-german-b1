@@ -304,7 +304,7 @@ export function TaskCard({
 export const CheckBoxes = ({ points }: { points: string[] }) =>
   points.map((point) => (
     <label key={point} className="my-1 flex items-center gap-2 max-[900px]:min-h-9">
-      <input type="checkbox" className="spCk size-4.5 flex-none accent-navy" />
+      <input type="checkbox" className="spCk size-4.5 flex-none accent-navy max-[900px]:size-6" />
       <span dir="auto">{point}</span>
     </label>
   ));

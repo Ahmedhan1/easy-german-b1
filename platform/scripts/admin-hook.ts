@@ -30,9 +30,21 @@ const MOVED = [
   "followOne",
   "books",
   "tbook",
+  "groups",
+  "reading",
 ];
 /** Their old code (follow.js, desk.js …) is not loaded any more. */
-const WITHOUT_OLD_VIEW = ["times.js", "desk.js", "notes.js", "book.js", "follow.js", "/app/mybooks.js"];
+const WITHOUT_OLD_VIEW = [
+  "times.js",
+  "desk.js",
+  "notes.js",
+  "book.js",
+  "follow.js",
+  "live.js",
+  "liverec.js",
+  "reading.js",
+  "/app/mybooks.js",
+];
 /** The student whose page is open is part of the address: a reload and the Back button return to the same tab. */
 const OLD_DESK = /^ {2}const DK = window\.DDDesk \?.*$/m;
 const DESK = `

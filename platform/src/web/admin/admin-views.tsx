@@ -12,12 +12,14 @@ import type { Films } from "../features/admin/films";
 import type { Homework } from "../features/admin/homework";
 import type { Conversation } from "../features/admin/inbox";
 import type { Keys } from "../features/admin/keys";
+import type { LiveSessions } from "../features/admin/live/live";
 import type { Orders } from "../features/admin/orders";
 import type { Overview } from "../features/admin/overview";
 import { type Placement, reviewOf } from "../features/admin/placement";
 import type { Package } from "../features/admin/plan-text";
 import type { Question } from "../features/admin/questions";
 import type { Queue } from "../features/admin/queue";
+import type { ArticleList } from "../features/admin/reading/reading";
 import type { Settings } from "../features/admin/settings";
 import type { ShopSettings } from "../features/admin/shop-settings";
 import type { Signature } from "../features/admin/signature";
@@ -188,6 +190,18 @@ const VIEWS: Record<string, () => Promise<Draw>> = {
   tbook: async () => {
     const { TrainerBookPage } = await import("../features/admin/desk/trainer-book-page");
     return async (host, place) => <TrainerBookPage book={await host.load<TrainerBook>("trainer-book")} place={place} />;
+  },
+  groups: async () => {
+    const { LivePage } = await import("../features/admin/live/live-page");
+    return async (host) => <LivePage host={host} start={await host.load<LiveSessions>("sessions")} />;
+  },
+  reading: async () => {
+    const { ReadingPage } = await import("../features/admin/reading/reading-page");
+    // the drafts are few; what is needed of the answer are the categories
+    return async (host) => {
+      const { cats } = await loaded(host.load<ArticleList>("reading?status=draft"));
+      return <ReadingPage host={host} categories={cats} />;
+    };
   },
   account: async () => {
     const { AccountPage } = await import("../features/admin/account");
