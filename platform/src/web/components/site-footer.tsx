@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { localizedPath, useLanguage, useTexts } from "../lib/language";
-import { type Phone, type SiteConfig, useSiteConfig } from "../lib/site-config";
+import { type Phone, type SiteConfig, salesPhone, useSiteConfig } from "../lib/site-config";
 import { questionText, whatsappLink } from "../lib/whatsapp";
 import { WhatsAppMark } from "./whatsapp-mark";
 
@@ -136,7 +136,7 @@ export function SiteFooter({ start }: { start?: SiteConfig }) {
   const { phones = {}, links = {} } = config;
   const message = current ? questionText(localize(current.wa_ask), language) : "";
   const social = SOCIAL.filter(([key, , allowed]) => allowed.test(links[key] ?? ""));
-  const sales = phones.sales?.find((phone) => phone.whatsapp) ?? phones.sales?.[0];
+  const sales = salesPhone(config);
   const list = (paths: readonly string[], labels: readonly string[]) =>
     paths.map((path, index) => (
       <a key={path} href={localizedPath(path, preferred)}>

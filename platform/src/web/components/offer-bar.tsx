@@ -9,7 +9,7 @@ const UNITS = {
   de: ["Tage", "Std", "Min", "Sek"],
 };
 
-function Countdown({ until }: { until: number }) {
+export function Countdown({ until, className = "bg-black/28" }: { until: number; className?: string }) {
   const units = useTexts(UNITS);
   const [now, setNow] = useState(Date.now);
   useEffect(() => {
@@ -28,7 +28,7 @@ function Countdown({ until }: { until: number }) {
       {parts.map((value, index) => (
         <span
           key={units[index]}
-          className="min-w-[46px] rounded-lg bg-black/28 px-2 py-1 text-center font-latin text-[15px]/[1.1] font-bold text-white"
+          className={`min-w-[46px] rounded-lg px-2 py-1 text-center font-latin text-[15px]/[1.1] font-bold text-white ${className}`}
         >
           {String(value).padStart(2, "0")}
           <small className="mt-0.5 block text-xs font-medium opacity-70">{units[index]}</small>

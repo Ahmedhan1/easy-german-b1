@@ -110,14 +110,14 @@ const J = { 'content-type': 'application/json' };
     const me = await p3.evaluate(() => fetch('/api/me').then((r) => r.status));
     ok('#23 «Exit preview» ends the preview session and goes back to the admin', me === 401, me);
     await c3.close();
-    // #31 the package tabs of the home page switch the cards; #53 links to Arabic-only pages are marked in English
+    // #31 the package tabs of the home page switch the cards; #53 its links lead to the English pages
     const c4 = await b.newContext({ viewport: { width: 390, height: 844 }, locale: 'en' }), p4 = await c4.newPage(); p4.on('pageerror', (e) => e.message === 'gis is not defined' || errs.push(e.message));
     await p4.goto(L + '/?lang=en'); await p4.waitForSelector('#cats button', { timeout: 15000 });
     const cats = await p4.$$eval('#cats button', (x) => x.map((e) => e.dataset.c));
     let switched = true; for (const k of cats) { await p4.click(`#cats button[data-c="${k}"]`); await p4.waitForTimeout(250); const on = await p4.$eval(`#cats button[data-c="${k}"]`, (e) => e.getAttribute('aria-pressed')); if (on !== 'true') switched = false; }
     ok('#31 every package tab switches (aria-pressed follows the click)', switched && cats.length >= 2, cats.join(','));
-    const ar = await p4.$$eval('a[data-arpg]', (x) => x.length);
-    ok('#53 links to Arabic-only pages say «Arabic page» on the English site', ar > 0, String(ar));
+    const own = await p4.$$eval('a[href^="/en/"]', (x) => x.length), arab = await p4.$$eval('a[href]', (x) => x.map((e) => e.getAttribute('href')).filter((h) => /^\/(grammar|exam|guide|courses|about|german-|goethe-telc|ausbildung-germany|learn-german)/.test(h)));
+    ok('#53 on the English site no link leads to an Arabic guide or course page', own > 5 && !arab.length, own + ' ' + arab.join(' '));
     await c4.close();
     ok('no JS errors / browser dialogs', !errs.length, errs.slice(0, 5).join(' | '));
   } finally { await b.close(); }

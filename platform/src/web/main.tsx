@@ -7,7 +7,7 @@ import { reportError } from "./lib/telemetry";
 import { routeTree } from "./routeTree.gen";
 import "./styles.css";
 
-const router = createRouter({ routeTree, trailingSlash: "always" });
+const router = createRouter({ routeTree, trailingSlash: "preserve" });
 
 declare module "@tanstack/react-router" {
   interface Register {

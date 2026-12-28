@@ -71,23 +71,24 @@ function filesOf(name: string, files = new Set<string>()): Set<string> {
   return files;
 }
 const routeFiles = (page: string) => {
-  const route = `routes${page.slice(0, -1)}`;
+  if (page === "/404") return []; // it is part of the frame
+  const route = `routes${page.replace(/\/$/, "")}`;
   const names = [`${route}.tsx`, `${route}/index.tsx`].map((file) => `${file}?tsr-split=component`);
   return filesOf(names.find((name) => name in manifest) ?? page);
 };
 
-for (const page of PAGES) {
+for (const [page, name] of Object.entries(PAGES)) {
   const history = createMemoryHistory({ initialEntries: [page] });
-  const router = createRouter({ routeTree, history, trailingSlash: "always" });
+  const router = createRouter({ routeTree, history, trailingSlash: "preserve" });
   await router.load();
   const markup = renderToString(createElement(RouterProvider, { router }));
   if (!/<h1[\s>]/.test(markup)) throw new Error(`${page} was not rendered`);
 
-  const file = join(TARGET, page, "index.html");
+  const file = join(TARGET, name);
   const html = readFileSync(file, "utf8");
   const preloads = [...routeFiles(page)]
-    .filter((name) => !html.includes(name))
-    .map((name) => `<link rel="modulepreload" crossorigin href="/${name}">`)
+    .filter((script) => !html.includes(script))
+    .map((script) => `<link rel="modulepreload" crossorigin href="/${script}">`)
     .join("");
   const result = html
     .replace('<div id="root"></div>', () => `${before}<div id="root">${markup}</div>${behind}`)

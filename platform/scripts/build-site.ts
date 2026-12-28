@@ -41,7 +41,7 @@ const NOT_COPIED = new Set([
   "/test/bank.js",
   "/test/score.js",
   "/test/test.js",
-  ...PAGES.map((page) => `${page}index.html`),
+  ...Object.values(PAGES).map((file) => `/${file}`),
 ]);
 
 const NEW_FILES_HEADERS = `

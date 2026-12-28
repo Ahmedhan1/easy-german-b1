@@ -1,4 +1,5 @@
 import { createRootRoute, Outlet, useLocation, useMatches } from "@tanstack/react-router";
+import { NotFound } from "../components/not-found";
 import { OfferBar } from "../components/offer-bar";
 import { SiteFooter } from "../components/site-footer";
 import { SiteHeader } from "../components/site-header";
@@ -36,6 +37,7 @@ function Layout() {
 }
 
 export const Route = createRootRoute({
+  notFoundComponent: NotFound,
   component: () => (
     <LanguageProvider>
       <SiteConfigProvider>

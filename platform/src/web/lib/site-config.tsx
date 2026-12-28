@@ -1,30 +1,15 @@
 import { createContext, type ReactNode, use, useEffect, useLayoutEffect, useState } from "react";
 import { get, post } from "./api";
 import { CONFIG_PATH, freshConfig, keepConfig, newVisit, visitCounted } from "./config-request";
+import type { Offer, Phone, SiteConfig } from "./config-types";
 import { isCrawler } from "./first-language";
-import type { Localized } from "./language";
 import { read, write } from "./storage";
 
-export interface Phone {
-  number: string;
-  whatsapp?: boolean;
-}
+export type * from "./config-types";
 
-interface Offer {
-  active?: boolean;
-  ends_at?: string;
-  label?: Localized;
-  note?: Localized;
-}
-
-export interface SiteConfig {
-  phones?: Partial<Record<"sales" | "support" | "trainer", Phone[]>>;
-  wa_ask?: Localized;
-  flash?: Offer | null;
-  links?: Record<string, string>;
-  google?: string;
-  turnstile?: string;
-}
+/** Where questions about a course go. */
+export const salesPhone = ({ phones }: SiteConfig): Phone | undefined =>
+  phones?.sales?.find((phone) => phone.whatsapp) ?? phones?.sales?.[0];
 
 /** The last known offer, for the first paint of the next page. */
 const OFFER_KEY = "dd_cfg";

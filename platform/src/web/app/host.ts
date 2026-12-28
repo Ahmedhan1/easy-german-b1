@@ -8,29 +8,7 @@ import type { Notice } from "../features/notes/notes";
 import type { Access, Enrollment } from "../features/overview/overview";
 import type { PlanKeeper } from "../features/plan/volume";
 import type { Certificate } from "../features/student/certificates";
-
-/** A course package as the settings (/api/config) list it. */
-export interface CoursePackage {
-  id: string;
-  name: Localized;
-  tagline?: Localized;
-  badge?: Localized;
-  duration?: Localized;
-  features?: Partial<Record<"ar" | "en" | "de", string[]>>;
-  price_new: number;
-  price_old?: number;
-  highlight?: unknown;
-  active?: unknown;
-  coming_soon?: unknown;
-  ent?: {
-    levels?: string[];
-    pick?: string[] | null;
-    months?: number;
-    sessions?: number;
-    trainer?: boolean;
-    manual?: boolean;
-  };
-}
+import type { CoursePackage } from "../lib/site-config";
 
 /** A section the student cannot open yet. */
 export interface Lock {

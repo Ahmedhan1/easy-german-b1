@@ -9,6 +9,8 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as IndexRouteImport } from './routes/index'
+import { Route as ContactRouteImport } from './routes/contact'
 import { Route as ParentRouteImport } from './routes/parent'
 import { Route as TestRouteImport } from './routes/test'
 import { Route as VerifyRouteImport } from './routes/verify'
@@ -18,6 +20,16 @@ import { Route as ShopIndexRouteImport } from './routes/shop/index'
 import { Route as ShopCheckoutRouteImport } from './routes/shop/checkout'
 import { Route as ShopOrdersRouteImport } from './routes/shop/orders'
 
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ParentRoute = ParentRouteImport.update({
   id: '/parent',
   path: '/parent',
@@ -60,6 +72,8 @@ const ShopOrdersRoute = ShopOrdersRouteImport.update({
 } as any)
 
 export interface FileRoutesByFullPath {
+  '/': typeof IndexRoute
+  '/contact': typeof ContactRoute
   '/parent': typeof ParentRoute
   '/test': typeof TestRoute
   '/verify': typeof VerifyRoute
@@ -70,6 +84,8 @@ export interface FileRoutesByFullPath {
   '/shop/': typeof ShopIndexRoute
 }
 export interface FileRoutesByTo {
+  '/': typeof IndexRoute
+  '/contact': typeof ContactRoute
   '/parent': typeof ParentRoute
   '/test': typeof TestRoute
   '/verify': typeof VerifyRoute
@@ -81,6 +97,8 @@ export interface FileRoutesByTo {
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
+  '/': typeof IndexRoute
+  '/contact': typeof ContactRoute
   '/parent': typeof ParentRoute
   '/test': typeof TestRoute
   '/verify': typeof VerifyRoute
@@ -93,6 +111,8 @@ export interface FileRoutesById {
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
+    | '/'
+    | '/contact'
     | '/parent'
     | '/test'
     | '/verify'
@@ -103,6 +123,8 @@ export interface FileRouteTypes {
     | '/shop/'
   fileRoutesByTo: FileRoutesByTo
   to:
+    | '/'
+    | '/contact'
     | '/parent'
     | '/test'
     | '/verify'
@@ -113,6 +135,8 @@ export interface FileRouteTypes {
     | '/shop'
   id:
     | '__root__'
+    | '/'
+    | '/contact'
     | '/parent'
     | '/test'
     | '/verify'
@@ -124,6 +148,8 @@ export interface FileRouteTypes {
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
+  IndexRoute: typeof IndexRoute
+  ContactRoute: typeof ContactRoute
   ParentRoute: typeof ParentRoute
   TestRoute: typeof TestRoute
   VerifyRoute: typeof VerifyRoute
@@ -136,6 +162,20 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/parent': {
       id: '/parent'
       path: '/parent'
@@ -196,6 +236,8 @@ declare module '@tanstack/react-router' {
 }
 
 const rootRouteChildren: RootRouteChildren = {
+  IndexRoute: IndexRoute,
+  ContactRoute: ContactRoute,
   ParentRoute: ParentRoute,
   TestRoute: TestRoute,
   VerifyRoute: VerifyRoute,

@@ -65,7 +65,7 @@ export default defineConfig({
         },
       },
       input: [
-        ...PAGES.map((page) => resolve(root, `.${page}index.html`)),
+        ...Object.values(PAGES).map((file) => resolve(root, file)),
         resolve(root, "app/app-views.tsx"),
         resolve(root, "admin/index.html"),
         ...["site.css", "content.css", "main.tsx"].map((name) => resolve(root, "content", name)),

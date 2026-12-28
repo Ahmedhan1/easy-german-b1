@@ -1,10 +1,11 @@
 import { Check } from "lucide-react";
 import { useState } from "react";
 import { type Localized, localized } from "../../../shared/languages";
-import type { AppHost, CoursePackage } from "../../app/host";
+import type { AppHost } from "../../app/host";
 import { AppButton, appInput, CardTitle } from "../../app/ui";
 import { WhatsAppMark } from "../../components/whatsapp-mark";
 import { useLanguage, useTexts } from "../../lib/language";
+import type { CoursePackage } from "../../lib/site-config";
 import { whatsappLink } from "../../lib/whatsapp";
 import { codeOf, orderPath, requestPackage } from "../shop/shop-api";
 import { keepFromApp } from "./keep-from-app";
