@@ -18,14 +18,18 @@ export const subscriptionQuery = (db: Database, userId: number) =>
     .orderBy(desc(enrollments.id))
     .limit(1);
 
-/** The last moment of the days of grace after the end date; null before that date, or when the team set no limit. */
-export function graceUntil(end: string | null, access: string | undefined): number | null {
+/** The last moment of a subscription with its days of grace; null when it has no end or the team set no limit. */
+export function lastMoment(end: string | null, access: string | undefined): number | null {
   const endsAt = Date.parse(end ?? "");
-  if (!(endsAt < Date.now())) return null;
+  if (Number.isNaN(endsAt)) return null;
   const saved = parseJson<{ enforce_end?: boolean; grace_days?: unknown }>(access);
   const graceDays = Math.max(0, toInteger(saved?.grace_days, DEFAULT_GRACE_DAYS));
   return saved?.enforce_end === false ? null : endsAt + graceDays * DAY;
 }
+
+/** The same once the end date has passed; null before. */
+export const graceUntil = (end: string | null, access: string | undefined): number | null =>
+  Date.parse(end ?? "") < Date.now() ? lastMoment(end, access) : null;
 
 /** The level the student is at; the first one of the subscription when none is set. */
 export const currentLevelOf = ({

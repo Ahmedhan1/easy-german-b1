@@ -138,7 +138,7 @@ export class Side {
 let sides: { old: Side; current: Side };
 export const current = () => sides.current;
 export const old = () => sides.old;
-export const onBoth = (action: (side: Side) => Promise<unknown>) =>
+export const onBoth = <Result>(action: (side: Side) => Promise<Result>) =>
   Promise.all([action(sides.old), action(sides.current)]);
 /** Uploads the same recording of a student to both sides. */
 export const addRecording = (key: string, user = PAYING) =>

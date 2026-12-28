@@ -3,8 +3,11 @@ import { overview } from "../account/overview";
 import { arcade } from "../arcade/routes";
 import { checkAnswers, course, wordQuiz } from "../course/routes";
 import { handInWork } from "../course/work";
+import { officialExams, saveOfficialExam } from "../exams/official";
 import { exam, sendExam } from "../exams/routes";
-import { hireWork, sendBookWork, sendHireWork, sendShadowing, shadowing } from "../homework/extra-work";
+import { download, fileList, planAsPdf } from "../files/routes";
+import { sendBookWork, sendShadowing, shadowing } from "../homework/extra-work";
+import { hireWork, sendHireWork } from "../homework/hire";
 import { homework } from "../homework/list";
 import { handIn } from "../homework/submit";
 import { interviewAnswer } from "../interview/answer";
@@ -18,6 +21,7 @@ import { leaderboard } from "../progress/ranking";
 import { experience, readingList } from "../reading/list";
 import { finishArticle, readArticle, reportWord } from "../reading/one";
 import { deleteWord, reviewWord, saveWord, wordList } from "../reading/words";
+import { changeSession, joinSession, sessions } from "../sessions/routes";
 import { requireSession, type StudentApi, silentWithoutAccount, upkeep } from "./context";
 
 const signedIn = [upkeep, requireSession] as const;
@@ -39,6 +43,14 @@ export const studentRoutes = new Hono<StudentApi>()
   .post("/interview", ...signedIn, interviewAnswer)
   .get("/exam", ...signedIn, exam)
   .post("/exam", ...signedIn, sendExam)
+  .get("/sessions", ...signedIn, sessions)
+  .post("/sessions", ...signedIn, changeSession)
+  .post("/sessions/join", ...signedIn, joinSession)
+  .get("/files", ...signedIn, fileList)
+  .get("/file", ...signedIn, download)
+  .get("/plan-pdf", ...signedIn, planAsPdf)
+  .get("/official", ...signedIn, officialExams)
+  .post("/official", ...signedIn, saveOfficialExam)
   .get("/day", ...signedIn, day)
   .post("/task", ...signedIn, finishTask)
   .get("/bookday", upkeep, silentWithoutAccount, requireSession, dayOfBook)

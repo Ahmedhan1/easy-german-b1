@@ -192,6 +192,14 @@ describe("the exam of a level", () => {
     await end(-30);
   });
 
+  it("shows the exam before the first day of a subscription, and begins none", async () => {
+    await subscribe("a1", ["A1"], "A1", -3);
+    await allowExam("A1");
+    expect((await ask(EXAM, { user: PAYING })).status).toBe(200);
+    expect((await start()).status).toBe(403);
+    await subscribe("a1", ["A1"], "A1", 40);
+  });
+
   it("begins one exam and takes one hand-in, whatever arrives at the same moment", async () => {
     await subscribe("a1", ["A1", "A2"], "A1", 60);
     await allowExam("A1");

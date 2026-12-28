@@ -19,12 +19,12 @@ import {
   liveRooms,
   notices,
   points,
-  sessionLog,
   slots,
   users,
 } from "../db/schema";
 import { examQueries, examStanding, RULES_SETTING } from "../exams/standing";
 import { noticeRows, noticesQuery, unreadQuery } from "../notes/student-notes";
+import { sessionsUsedQuery } from "../plan/sessions";
 import { volumesOf } from "../plan/volumes";
 import { streakOf } from "../progress/merge";
 import { currentMonth, keptSumsQuery, monthSums, rankOf } from "../progress/ranking";
@@ -122,21 +122,6 @@ export const overviewQueries = (db: Database, userId: number, team: Team) => {
     ...examQueries(db, userId),
   ] as const;
 };
-
-/** Live sessions the student has booked since the subscription began, and those a trainer closed without a booking. */
-const sessionsUsedQuery = (db: Database, userId: number) =>
-  db
-    .select({
-      n: sql<number>`(SELECT COUNT(*) FROM ${bookings} b JOIN ${slots} s ON s.id = b.slot_id
-          WHERE b.user_id = enrollments.user_id AND s.kind = 'session' AND b.status = 'booked'
-          AND s.starts_at >= enrollments.start)
-        + (SELECT COUNT(*) FROM ${sessionLog} l
-          WHERE l.user_id = enrollments.user_id AND l.slot_id IS NULL AND l.at >= enrollments.start)`.as("n"),
-    })
-    .from(enrollments)
-    .where(and(eq(enrollments.userId, userId), eq(enrollments.status, "active")))
-    .orderBy(desc(enrollments.id))
-    .limit(1);
 
 type Rows = RowsOf<ReturnType<typeof overviewQueries>>;
 
