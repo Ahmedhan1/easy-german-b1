@@ -17,7 +17,7 @@ export interface TaskText {
   src?: string | undefined;
 }
 
-const MAX_CORRECTIONS = 8;
+export const MAX_CORRECTIONS = 8;
 /** An explanation about taste, politeness or a nicer word: no mistake. */
 const ABOUT_STYLE =
   /أكثر (رسمية|لباقة|شيوعًا|شيوعا|دقة|طبيعية|تهذيب)|رسمية أعلى|يُ?فضَّ?ل|الأفضل أن|صحيح لكن|حسب الأسلوب|لا تحتاج إلى تصحيح|more (formal|polite|natural|common)|sounds better|höflicher|natürlicher|klingt besser|besserer Stil/i;

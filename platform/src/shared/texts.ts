@@ -8,3 +8,9 @@ export const TOO_MANY: Texts = {
   en: "Too many attempts, please try again later.",
   de: "Zu viele Versuche – bitte später erneut.",
 };
+
+export const NOTHING_TO_SEND: Texts = {
+  ar: "اكتب أو سجّل شيء الأول.",
+  en: "Write or record something first.",
+  de: "Bitte zuerst etwas schreiben oder aufnehmen.",
+};

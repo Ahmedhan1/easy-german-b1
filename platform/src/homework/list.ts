@@ -1,6 +1,6 @@
-import { and, asc, count, desc, eq, min, sql } from "drizzle-orm";
+import { and, asc, count, desc, eq, min, type SQL, sql } from "drizzle-orm";
 import type { Context } from "hono";
-import { studentVisit, subscriptionRefusal } from "../access/visit";
+import { requireSubscription, studentVisit } from "../access/visit";
 import type { StudentApi } from "../api/context";
 import { type Assignment, assignmentsOf } from "../course/assignments";
 import { PASS_MARK } from "../course/homework";
@@ -15,18 +15,31 @@ import {
 } from "../course/state";
 import type { Database, RowsOf } from "../db/client";
 import { assignments, courseCycles, courseTries, type enrollments, submissions, workNotes } from "../db/schema";
+import { shownReview } from "../marking/review";
 import { bookPageOf, homeworkText } from "../notes/work";
 import { isLanguage, json } from "../shared/http";
 import { isLevel, type Level } from "../shared/levels";
 import { storedRow } from "../shared/stored-row";
 import { currentLevelOf, currentLevelQuery } from "../shared/subscription";
 import { parseJson } from "../shared/values";
-import { shownReview } from "./review";
 
 const DAY_MS = 86_400_000;
 const WEEK_MS = 7 * DAY_MS;
 const BOOK_WORK_SHOWN = 60;
 const HISTORY_TEXT = 600;
+
+/** The first exercise of a level since it was started, or started again. */
+export const firstTryQuery = (db: Database, userId: number, level: SQL) =>
+  db
+    .select({ first: min(courseTries.created).as("first") })
+    .from(courseTries)
+    .where(
+      and(
+        eq(courseTries.userId, userId),
+        eq(courseTries.level, level),
+        sql`${courseTries.created} > ${restartedAt(userId, level)}`,
+      ),
+    );
 
 /** The homework of the level a student is at: what is handed in, corrected and noted. */
 export const homeworkQueries = (db: Database, userId: number) => {
@@ -74,22 +87,13 @@ export const homeworkQueries = (db: Database, userId: number) => {
       )
       .orderBy(desc(submissions.id))
       .limit(BOOK_WORK_SHOWN),
-    db
-      .select({ first: min(courseTries.created).as("first") })
-      .from(courseTries)
-      .where(
-        and(
-          eq(courseTries.userId, userId),
-          eq(courseTries.level, level),
-          sql`${courseTries.created} > ${restartedAt(userId, level)}`,
-        ),
-      ),
+    firstTryQuery(db, userId, level),
   ] as const;
 };
 type Rows = RowsOf<ReturnType<typeof homeworkQueries>>;
 
 /** From when the weeks of a level count: the first level from the start of the plan, a later one from its first exercise. */
-function levelStart(
+export function levelStart(
   { start, levels }: typeof enrollments.$inferSelect,
   level: Level,
   first: string | null | undefined,
@@ -104,6 +108,23 @@ function isSolvedInLesson(course: CourseState, level: Level, ref: unknown[] | nu
   const [kind, ofLevel, id] = ref ?? [];
   if (!ref || isHomeworkKind(String(kind)) || ofLevel !== level) return false;
   return findLesson(course, String(kind), String(id))?.st === "pass";
+}
+
+interface Place {
+  item: CourseItem;
+  /** Why it is closed: the lesson before it is not done, or its week is not open yet. */
+  lock: CourseItem["lock"] | { r: "week"; w: number } | null;
+}
+/** Where each homework stands in the course. */
+export function homeworkPlaces({ weeks }: CourseState): Map<number, Place> {
+  const places = new Map<number, Place>();
+  for (const { w, open, items, extra } of weeks) {
+    for (const item of [...items, ...extra]) {
+      if (!item.asg || places.has(item.asg)) continue;
+      places.set(item.asg, { item, lock: open ? (item.lock ?? null) : { r: "week", w: w - 1 } });
+    }
+  }
+  return places;
 }
 
 export function homeworkList(
@@ -124,17 +145,7 @@ export function homeworkList(
     const ref = parseJson<unknown>(text);
     return Array.isArray(ref) ? (ref as unknown[]) : null;
   };
-  const places = new Map<number, { item: CourseItem; week: CourseState["weeks"][number] }>();
-  for (const week of course.weeks) {
-    for (const item of [...week.items, ...week.extra]) {
-      if (item.asg && !places.has(item.asg)) places.set(item.asg, { item, week });
-    }
-  }
-  const lockOf = (id: number) => {
-    const place = places.get(id);
-    if (!course.gate || !place) return null;
-    return place.week.open ? (place.item.lock ?? null) : { r: "week", w: place.week.w - 1 };
-  };
+  const places = homeworkPlaces(course);
   const markOf = (id: number) => {
     const item = places.get(id)?.item;
     return item ? { st: item.st, g: item.g ?? null, by: item.by || null } : null;
@@ -162,7 +173,7 @@ export function homeworkList(
       ref,
       due: new Date(due).toISOString(),
       status: last ? last.status : isSolved ? "done" : openStatus,
-      lock: lockOf(id),
+      lock: course.gate ? (places.get(id)?.lock ?? null) : null,
       mark: markOf(id),
       model: last && last.status !== "redo" ? model || null : null,
       has_model: Boolean(model),
@@ -210,9 +221,7 @@ export async function homework(c: Context<StudentApi>) {
   const level = currentLevelQuery(session.userId);
   const queries = [...courseQueries(db, session.userId, level), ...homeworkQueries(db, session.userId)] as const;
   const { rows, ...visit } = await studentVisit(c, { queries });
-  const refusal = subscriptionRefusal(visit);
-  const { subscription } = visit;
-  if (refusal || !subscription) return json(refusal, 403);
+  const subscription = requireSubscription(visit);
   const [progress, overrides, handedIn, ...own] = rows;
   const wanted = currentLevelOf(subscription);
   if (!isLevel(wanted)) return json({ ok: false, error: "level" }, 403);

@@ -3,7 +3,10 @@ import { overview } from "../account/overview";
 import { arcade } from "../arcade/routes";
 import { checkAnswers, course, wordQuiz } from "../course/routes";
 import { handInWork } from "../course/work";
+import { hireWork, sendBookWork, sendHireWork, sendShadowing, shadowing } from "../homework/extra-work";
 import { homework } from "../homework/list";
+import { handIn } from "../homework/submit";
+import { interviewAnswer } from "../interview/answer";
 import { chatHistory, saveChat } from "../messages/coach";
 import { messageList, messageVoice, sendMessage } from "../messages/student-messages";
 import { noteDone, notes, noteVoice, noticeList, noticeSeen } from "../notes/student-notes";
@@ -26,6 +29,13 @@ export const studentRoutes = new Hono<StudentApi>()
   .get("/course/voc", ...signedIn, wordQuiz)
   .post("/course/check", ...signedIn, checkAnswers)
   .get("/assignments", ...signedIn, homework)
+  .post("/submit", ...signedIn, handIn)
+  .get("/shadow", ...signedIn, shadowing)
+  .post("/shadow", ...signedIn, sendShadowing)
+  .post("/bookwork", ...signedIn, sendBookWork)
+  .get("/hire", ...signedIn, hireWork)
+  .post("/hire", ...signedIn, sendHireWork)
+  .post("/interview", ...signedIn, interviewAnswer)
   .get("/day", ...signedIn, day)
   .post("/task", ...signedIn, finishTask)
   .get("/bookday", upkeep, silentWithoutAccount, requireSession, dayOfBook)

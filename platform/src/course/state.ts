@@ -111,7 +111,7 @@ export interface CourseWeek {
 export const isHomeworkKind = (kind: string) => kind === "speak" || kind === "write";
 /** Exam training and the speaking club are practice: every lesson is open, marks still count. */
 const isFreeChoice = (packageName: string | null) => /^(exam|club)\b/i.test(packageName ?? "");
-const lessonKey = (kind: string, id: string) => `${kind}|${id}`;
+export const lessonKey = (kind: string, id: string) => `${kind}|${id}`;
 
 /** The state of a course: every lesson with its mark or why it is locked, every week, and the next step. */
 export async function courseState(

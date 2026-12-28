@@ -7,7 +7,7 @@ import { memoryBucket, memoryDatabase } from "./memory-database";
 type Env = Parameters<typeof edge.fetch>[1];
 
 const ROOT = join(import.meta.dirname, "../..");
-const SITE = join(ROOT, "../10_platform/public");
+export const SITE = join(ROOT, "../10_platform/public");
 const SECRET = "unit-test-secret-of-at-least-24-characters";
 export const ORIGIN = "https://staging.test";
 

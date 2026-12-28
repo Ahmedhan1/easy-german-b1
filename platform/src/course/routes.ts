@@ -65,12 +65,25 @@ export async function courseOf(
     sections: access.sections,
     needsTrainer: c.env.COURSE_FINAL_GRADES === "1",
   };
-  return courseState(rules, { progress, override: overrides[0], handedIn }, async () => {
-    if (!subscription) return new Set();
-    const rows = evidence ?? (await db.batch(evidenceQueries(db, student.id)));
-    const placement = { packageName, planSetting: setting(PLAN_SETTING), isPreview: false };
-    return openedByPlan(assets, subscription, await evidenceOf(assets, rows, placement), level);
-  });
+  const learner = { student, access, subscription, setting };
+  return courseState(rules, { progress, override: overrides[0], handedIn }, () =>
+    openedLessons(c, learner, level, evidence),
+  );
+}
+
+/** The lessons of a level that the plan of the days has opened, whatever the course says. */
+export async function openedLessons(
+  c: Context<StudentApi>,
+  { student, access, subscription, setting }: Learner,
+  level: Level,
+  evidence?: EvidenceRows,
+): Promise<ReadonlySet<string>> {
+  if (!subscription) return new Set();
+  const { db } = c.var;
+  const rows = evidence ?? (await db.batch(evidenceQueries(db, student.id)));
+  const packageName = access.all ? null : subscription.package;
+  const placement = { packageName, planSetting: setting(PLAN_SETTING), isPreview: false };
+  return openedByPlan(c.env.ASSETS, subscription, await evidenceOf(c.env.ASSETS, rows, placement), level);
 }
 
 /** The course of a student for another part of the API. */

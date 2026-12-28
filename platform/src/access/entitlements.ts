@@ -65,7 +65,7 @@ export function entitlementsOf({ access, subscription, setting, isActive }: Acco
       ...(grace !== null && { grace: new Date(grace).toISOString() }),
     };
   }
-  const nothing = { all, paid, levels: [], sec: [] };
+  const nothing = { all, paid, levels: [], sec: [] as readonly Section[] };
   if (isActive && subscription) {
     // nothing is deleted: renewing opens the same account again
     const was = parseJson<unknown[]>(subscription.levels)?.filter(isLevel) ?? [];

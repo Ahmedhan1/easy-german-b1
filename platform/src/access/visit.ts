@@ -1,8 +1,12 @@
 import type { BatchItem, BatchResponse } from "drizzle-orm/batch";
 import type { Context } from "hono";
-import { type StudentApi, studentOf } from "../api/context";
+import { HTTPException } from "hono/http-exception";
+import { languageOf, type StudentApi, studentOf } from "../api/context";
 import { refuse } from "../api/refuse";
+import type { enrollments } from "../db/schema";
+import { json } from "../shared/http";
 import { ACCESS_SETTING, hasEnded } from "../shared/subscription";
+import type { Texts } from "../shared/texts";
 import { accessOf, accessQueries, settingReader } from "./student-access";
 
 type Query = BatchItem<"sqlite">;
@@ -44,4 +48,31 @@ export function subscriptionRefusal({ student, subscription, setting }: Visit) {
   if (!subscription || student.status !== "active") return { ok: false, error: "inactive" };
   const isOver = student.role !== "preview" && hasEnded(subscription.end, setting(ACCESS_SETTING));
   return isOver ? { ok: false, error: "inactive", expired: subscription.end } : null;
+}
+
+const STARTS_LATER: Texts = {
+  ar: "اشتراكك يبدأ يوم {d}. تستطيع التسليم والحجز من هذا اليوم.",
+  en: "Your subscription starts on {d}. You can hand in and book from that day.",
+  de: "Dein Abo beginnt am {d}. Ab diesem Tag kannst du abgeben und buchen.",
+};
+
+const forbid = (answer: object): never => {
+  throw new HTTPException(403, { res: json(answer, 403) });
+};
+
+/** The running subscription; ends the request when there is none. */
+export function requireSubscription(visit: Visit): typeof enrollments.$inferSelect {
+  const refusal = subscriptionRefusal(visit);
+  return refusal || !visit.subscription ? forbid(refusal ?? {}) : visit.subscription;
+}
+
+/** The same for somebody who hands in or books something: before its first day, a subscription takes nothing. */
+export function subscriptionInUse(c: Context<StudentApi>, visit: Visit): typeof enrollments.$inferSelect {
+  const { student, subscription } = visit;
+  const isWaiting = student.status === "active" && student.role !== "preview";
+  if (subscription && isWaiting && Date.parse(subscription.start) > Date.now()) {
+    const error = STARTS_LATER[languageOf(c, student.lang)].replace("{d}", subscription.start.slice(0, 10));
+    return forbid({ ok: false, starts: subscription.start, error });
+  }
+  return requireSubscription(visit);
 }

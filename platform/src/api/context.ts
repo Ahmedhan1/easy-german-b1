@@ -2,6 +2,7 @@ import { sql } from "drizzle-orm";
 import type { Context } from "hono";
 import { createMiddleware } from "hono/factory";
 import type * as z from "zod";
+import type { AiEnv } from "../ai/config";
 import type { AuthEnv } from "../auth/gateway";
 import { noteVisit } from "../auth/last-seen";
 import { type Student, type StudentSession, studentSession } from "../auth/student";
@@ -14,7 +15,7 @@ import { forgetOldUses } from "../shared/rate-limit";
 import { today } from "../shared/values";
 import type { ShopEnv } from "../shop/api";
 
-export interface Env extends AuthEnv, ShopEnv {
+export interface Env extends AuthEnv, ShopEnv, AiEnv {
   ASSETS: Fetcher;
   MEDIA: R2Bucket;
   LIC: KVNamespace;

@@ -1,6 +1,7 @@
 import type { Language } from "../shared/languages";
 import { parseJson } from "../shared/values";
 import { type Correction, isSmallFix, realMistakes, withCorrections } from "./corrections";
+import { summaryOf } from "./summary";
 
 /** What the assistant said about a hand-in, as it is stored: writing, speaking or both. */
 interface Part {
@@ -10,21 +11,6 @@ interface Part {
   transcript?: unknown;
   [field: string]: unknown;
 }
-
-const ARABIC_FEW = 11;
-const mistakesFound: Record<Language, (count: number) => string> = {
-  ar: (count) => {
-    if (!count) return "لا توجد أخطاء لغوية. أحسنت!";
-    if (count === 1) return "يوجد خطأ لغوي واحد، وتصحيحه بالأسفل.";
-    if (count === 2) return "يوجد خطآن لغويان، وتصحيحهما بالأسفل.";
-    return count < ARABIC_FEW
-      ? `يوجد ${count} أخطاء لغوية، وتصحيحها بالأسفل.`
-      : `يوجد ${count} خطأ لغويًا، وتصحيحها بالأسفل.`;
-  },
-  en: (count) =>
-    count ? `${count} language mistake${count > 1 ? "s" : ""}, corrected below.` : "No language mistakes. Well done!",
-  de: (count) => (count ? `${count} Sprachfehler, unten korrigiert.` : "Keine Sprachfehler. Sehr gut!"),
-};
 
 interface Shown {
   text: string;
@@ -40,7 +26,7 @@ function cleaned(part: Part, text: string, isSpeech: boolean, { language, model 
   return {
     ...rest,
     corrections,
-    summary: mistakesFound[language](corrections.length),
+    summary: summaryOf(language, { mistakes: corrections.length }),
     ...(corrections.length > 0 && !isSpeech && { improved_text: withCorrections(text, corrections) }),
   };
 }

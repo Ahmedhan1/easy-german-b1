@@ -52,6 +52,8 @@ export class Side {
   get uploads() {
     return this.local.env.UPLOADS;
   }
+  /** Bindings on top of the usual ones, for the next requests. */
+  bindings: Json = {};
   stop = () => this.local.stop();
   sql = (query: string, ...values: unknown[]) => this.local.env.DB.prepare(query).bind(...values);
 
@@ -69,7 +71,7 @@ export class Side {
       headers: { "Content-Type": "application/json", ...headers, Cookie: cookies.filter(Boolean).join("; ") },
       ...(body === undefined ? {} : { body: this.rewrite(text) }),
     });
-    const response = await this.worker.fetch(request, this.local.env, this.local.ctx);
+    const response = await this.worker.fetch(request, { ...this.local.env, ...this.bindings }, this.local.ctx);
     if (response.ok && response.headers.get("Content-Type")?.includes("json")) {
       this.onAnswer(path, (await response.clone().json()) as Json);
     }

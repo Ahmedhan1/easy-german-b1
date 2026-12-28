@@ -125,11 +125,16 @@ const countOf = (value: unknown) => Object.keys(fieldsOf(value)).length;
 const countSet = (value: unknown) => Object.values(fieldsOf(value)).filter(Boolean).length;
 const isDone = (value: unknown) => Boolean(fieldsOf(value).done);
 
+/** The units of Train to Hire whose exercises are done. */
+export const finishedUnits = (progress: Progress) =>
+  Object.entries(fieldsOf(progress.hire)).flatMap(([unit, result]) =>
+    /^(b1|b2|c1)-\d\d$/.test(unit) && isDone(result) ? [unit] : [],
+  );
+
 /** The numbers the team sees in its lists, saved next to the progress. */
 export function summaryOf(progress: Progress) {
   const marks = Object.values(fieldsOf(progress.test)).filter((mark) => typeof mark === "number");
   const days = fieldsOf(progress.days);
-  const units = Object.entries(fieldsOf(progress.hire));
   return {
     read: countOf(progress.read),
     tests: marks.length,
@@ -143,7 +148,7 @@ export function summaryOf(progress: Progress) {
     beruf: countOf(progress.beruf),
     gram: countOf(progress.gram),
     voc: countOf(progress.voc),
-    hire: units.filter(([unit, result]) => /^(b1|b2|c1)-\d\d$/.test(unit) && isDone(result)).length,
+    hire: finishedUnits(progress).length,
     kids: Object.values(fieldsOf(progress.kids)).filter(isDone).length,
     streak: streakOf((day) => Boolean(days[day])),
     last: Object.keys(days).sort().at(-1) ?? null,
