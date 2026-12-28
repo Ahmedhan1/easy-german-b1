@@ -26,6 +26,10 @@ export interface Env extends AuthEnv, ShopEnv, AiEnv, MailEnv {
   HOMEWORK_RECEIPTS?: string;
   /** Secret of Cloudflare Turnstile; without it (tests) nobody is asked. */
   TURNSTILE_SECRET?: string;
+  /** Its public key, for the forms. */
+  TURNSTILE_SITEKEY?: string;
+  /** For signing in with Google. */
+  GOOGLE_CLIENT_ID?: string;
   /** How long a Worker keeps the public settings; without it, the database is asked every time. */
   SETTINGS_MAX_AGE_MS?: string;
 }

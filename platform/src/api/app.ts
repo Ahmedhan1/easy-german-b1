@@ -5,6 +5,7 @@ import { openTrial, signInForTrial, trialStatus } from "../account/trial";
 import { chapterFile } from "../arcade/media";
 import { readReport } from "../family/parents";
 import { shopApi } from "../shop/api";
+import { siteConfig } from "../site/config";
 import { countActivity, countPlacementRun, reportError } from "../visitors/activity";
 import { askQuestion, bookCall, freeCalls, register } from "../visitors/forms";
 import { magazineVoice, uploadRecording } from "../visitors/recordings";
@@ -23,6 +24,7 @@ const moved = new Hono<Api>()
   .post("/api/parent", upkeep, readReport)
   .get("/trial/book-data.js", upkeep, signInForTrial, requireSession, openTrial)
   .get("/api/trial/status", upkeep, trialStatus)
+  .get("/api/config", upkeep, siteConfig)
   .post("/api/activity", upkeep, countActivity)
   .post("/api/placement/run", upkeep, countPlacementRun)
   .post("/api/client-error", upkeep, reportError)

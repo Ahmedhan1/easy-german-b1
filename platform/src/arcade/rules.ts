@@ -10,6 +10,9 @@ interface Tier {
   daily: number;
 }
 
+/** The settings row of the games. */
+export const ARCADE_SETTING = "arcade";
+
 export interface ArcadeRules {
   enabled: boolean;
   staff_only: boolean;

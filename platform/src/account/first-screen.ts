@@ -2,7 +2,6 @@ import { sql } from "drizzle-orm";
 import type { Context } from "hono";
 import { studentVisit, subscriptionRefusal } from "../access/visit";
 import type { StudentApi } from "../api/context";
-import { existingWorker } from "../api/existing-worker";
 import { assignmentsOf } from "../course/assignments";
 import { courseOf, courseRefusal } from "../course/routes";
 import { courseQueries } from "../course/state";
@@ -18,6 +17,7 @@ import { isLanguage, readyJson } from "../shared/http";
 import { isLevel } from "../shared/levels";
 import { currentLevelOf, currentLevelQuery } from "../shared/subscription";
 import { today } from "../shared/values";
+import { configOf, configQueries } from "../site/config";
 import { OVERVIEW_SETTINGS, overviewAnswer, overviewQueries, teamSession } from "./overview";
 
 const KEEP_COUNT_SECONDS = 40 * 86_400;
@@ -41,16 +41,15 @@ export async function firstScreen(c: Context<StudentApi>) {
     evidenceQueries(db, userId),
     courseQueries(db, userId, currentLevelQuery(userId)),
     homeworkQueries(db, userId),
+    configQueries(db),
   ] as const;
   const { rows, ...visit } = await studentVisit(c, { settings: OVERVIEW_SETTINGS, queries: read.flat() });
-  const [overviewRows, progressRows, evidence, courseRows, homeworkRows] = inGroups(read, rows);
+  const [overviewRows, progressRows, evidence, courseRows, homeworkRows, configRows] = inGroups(read, rows);
   const [saved, books] = progressRows;
 
   const url = new URL(c.req.url);
   const asked = url.searchParams;
   if (asked.get("v") === "1") c.executionCtx.waitUntil(countVisit(db).then(ignore, ignore));
-  const ofExistingWorker = (path: string) =>
-    existingWorker(new Request(new URL(path, url).href, c.req.raw), c.env, c.executionCtx);
   sendParentMail(c);
 
   const { student, subscription } = visit;
@@ -58,7 +57,6 @@ export async function firstScreen(c: Context<StudentApi>) {
   const add = (path: string, answer: unknown) => {
     pre[path] = JSON.stringify(answer);
   };
-  const settingsOfSite = asked.get("c") === "1" ? ofExistingWorker("/api/config") : null;
   const own = await overviewAnswer(c, visit, overviewRows, team);
   if (subscription) {
     const wanted = asked.get("l") || student.lang;
@@ -79,8 +77,7 @@ export async function firstScreen(c: Context<StudentApi>) {
       }
     }
   }
-  const siteAnswer = await settingsOfSite;
-  if (siteAnswer?.ok) pre["/api/config"] = await siteAnswer.text();
+  if (asked.get("c") === "1") add("/api/config", configOf(c, configRows));
   // the parts are ready text, so that nothing is read and written twice
   const parts = Object.entries(pre).map(([path, answer]) => `${JSON.stringify(path)}:${answer}`);
   return readyJson(`${JSON.stringify(own).slice(0, -1)},"pre":{${parts.join(",")}}}`);

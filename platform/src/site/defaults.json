@@ -1,0 +1,279 @@
+{
+  "links": {
+    "books": "https://books.dabeideutsch.com/"
+  },
+  "brand": {
+    "name": "dabei Deutsch"
+  },
+  "currency": {
+    "ar": "ج.م",
+    "en": "EGP",
+    "de": "EGP"
+  },
+  "phones": {
+    "sales": [
+      {
+        "label": "مبيعات",
+        "number": "01011876425",
+        "whatsapp": true
+      },
+      {
+        "label": "مبيعات",
+        "number": "01128783233",
+        "whatsapp": false
+      }
+    ],
+    "support": [
+      {
+        "label": "دعم فني",
+        "number": "01228275295",
+        "whatsapp": true
+      }
+    ],
+    "trainer": [
+      {
+        "label": "الترينر",
+        "number": "01128783233",
+        "whatsapp": true
+      }
+    ]
+  },
+  "wa_buy": {
+    "ar": "أهلًا، أريد أن أشترك في: {package} ({price}).\nالاسم: {name}\nنتيجة اختبار المستوى: {level}",
+    "en": "Hello, I would like to subscribe to: {package} ({price}).\nName: {name}\nPlacement result: {level}",
+    "de": "Hallo, ich möchte buchen: {package} ({price}).\nName: {name}\nEinstufung: {level}"
+  },
+  "wa_ask": {
+    "ar": "أهلاً، عندي سؤال عن كورسات dabei Deutsch.",
+    "en": "Hello, I have a question about dabei Deutsch courses.",
+    "de": "Hallo, ich habe eine Frage zu den Kursen von dabei Deutsch."
+  },
+  "flash": {
+    "active": true,
+    "label": {
+      "ar": "عرض الافتتاح",
+      "en": "Launch offer",
+      "de": "Eröffnungsangebot"
+    },
+    "ends_at": "",
+    "note": {
+      "ar": "هذه الأسعار لأول 100 مشترك",
+      "en": "These prices are for the first 100 students",
+      "de": "Diese Preise gelten für die ersten 100 Teilnehmenden"
+    }
+  },
+  "hero": {
+    "title": {
+      "ar": "تعلّم ألماني بجد… وأكمل حتى تصل",
+      "en": "Learn German for real… and keep going until you make it",
+      "de": "Deutsch lernen – richtig. Und dranbleiben, bis du es schaffst"
+    },
+    "sub": {
+      "ar": "دروس مبنية على فيديوهات حقيقية من ألمانيا، ترينرز يتابعونك 24 ساعة، واجبات بتصحيح فوري، جلسة محادثة كل أسبوع، محاكاة مقابلات، وامتحانات بنظام جوته وtelc وشهادة.",
+      "en": "Lessons built on real videos from Germany, trainers who follow you 24/7, homework with instant feedback, weekly speaking sessions, interview simulations, Goethe/telc-style exams and a certificate.",
+      "de": "Lektionen mit echten Videos aus Deutschland, Trainer, die dich rund um die Uhr begleiten, Hausaufgaben mit Sofortkorrektur, wöchentliche Sprechstunden, Interview-Simulationen, Prüfungen im Goethe-/telc-Format und Zertifikat."
+    }
+  },
+  "stats": [
+    {
+      "n": "217",
+      "t": {
+        "ar": "درس فيديو تفاعلي",
+        "en": "interactive video lessons",
+        "de": "interaktive Video-Lektionen"
+      }
+    },
+    {
+      "n": "27",
+      "t": {
+        "ar": "كتابًا من A1 إلى C1 وللأطفال",
+        "en": "books from A1 to C1 and for children",
+        "de": "Bücher von A1 bis C1 und für Kinder"
+      }
+    },
+    {
+      "n": "12",
+      "t": {
+        "ar": "جلسة محادثة في باقة الـ3 شهور",
+        "en": "speaking sessions in a 3-month package",
+        "de": "Sprechstunden im 3-Monats-Paket"
+      }
+    },
+    {
+      "n": "24/7",
+      "t": {
+        "ar": "ترينرز للمشتركين",
+        "en": "trainers for subscribers",
+        "de": "Trainer für Abonnenten"
+      }
+    }
+  ],
+  "faqs": [
+    {
+      "q": {
+        "ar": "من أين أبدأ لو كنت لا أعرف مستواي؟",
+        "en": "Where do I start if I don't know my level?",
+        "de": "Wo fange ich an, wenn ich mein Niveau nicht kenne?"
+      },
+      "a": {
+        "ar": "خذ اختبار تحديد المستوى المجاني. سيظهر لك مستواك في كل مهارة، ومن أين تبدأ، والباقة المناسبة، وأيضًا يمكنك أن تجرّب أول وحدة A1.1 مجانًا.",
+        "en": "Take the free placement test. You get your level per skill, where to start, the right package – and you can try the first unit (A1.1) for free.",
+        "de": "Mach den kostenlosen Einstufungstest. Du bekommst dein Niveau pro Fertigkeit, deinen Startpunkt, das passende Paket – und du kannst die erste Einheit (A1.1) gratis testen."
+      }
+    },
+    {
+      "q": {
+        "ar": "الشهادة معتمدة؟",
+        "en": "Is the certificate official?",
+        "de": "Ist das Zertifikat offiziell?"
+      },
+      "a": {
+        "ar": "الشهادة صادرة من dabei Deutsch برقم تحقق أونلاين، وتثبت أنك أنهيت المستوى ونجحت في امتحانه. الامتحانات الرسمية (جوته / telc / ÖSD) تُجرى في مراكزها، ونحن نجهزك لها بنفس الشكل.",
+        "en": "It is issued by dabei Deutsch with an online verification ID and proves you completed and passed the level. Official exams (Goethe / telc / ÖSD) are taken at their centres – we prepare you in exactly that format.",
+        "de": "Es wird von dabei Deutsch mit Online-Prüfnummer ausgestellt und bestätigt Abschluss und bestandene Prüfung. Offizielle Prüfungen (Goethe / telc / ÖSD) legst du in deren Zentren ab – wir bereiten dich im gleichen Format vor."
+      }
+    },
+    {
+      "q": {
+        "ar": "من يصحح الواجبات؟",
+        "en": "Who corrects my homework?",
+        "de": "Wer korrigiert meine Hausaufgaben?"
+      },
+      "a": {
+        "ar": "الواجب يُصحَّح فورًا مع شرح كل خطأ، والترينر الخاص بك يراجع ويتابع معك.",
+        "en": "Homework is corrected instantly with every mistake explained, and your trainer reviews it and follows up.",
+        "de": "Hausaufgaben werden sofort korrigiert, jeder Fehler wird erklärt, und dein Trainer prüft nach und begleitet dich."
+      }
+    },
+    {
+      "q": {
+        "ar": "كيف أدفع؟",
+        "en": "How do I pay?",
+        "de": "Wie bezahle ich?"
+      },
+      "a": {
+        "ar": "اختر الباقة من حسابك واضغط «اشترك»، وحوّل المبلغ بـ InstaPay وارفع صورة الإيصال. فريقنا يراجع التحويل ويفعّل اشتراكك، ويمكنك أن تتابع حالة الطلب من حسابك. لو عندك سؤال تواصل معنا على واتساب.",
+        "en": "Choose a package in your account and press subscribe, pay by InstaPay and upload the receipt. Our team checks the transfer and activates your subscription – you can follow the status in your account. Questions? Message us on WhatsApp.",
+        "de": "Paket in deinem Konto wählen, auf Buchen tippen, per InstaPay bezahlen und den Beleg hochladen. Unser Team prüft die Überweisung und schaltet dein Abo frei – den Status siehst du in deinem Konto. Fragen? Schreib uns auf WhatsApp."
+      }
+    },
+    {
+      "q": {
+        "ar": "هل يوجد C1؟",
+        "en": "Is there C1?",
+        "de": "Gibt es C1?"
+      },
+      "a": {
+        "ar": "نعم. مستوى C1 متاح كاملًا: كتاب من 12 وحدة مع الحلول، ونصوص وتدريبات استماع وكتابة ومحادثة، وتحضير لامتحان C1 بشكل جوته وtelc. تجده في باقة C1 وفي الباقة الكاملة.",
+        "en": "Yes. C1 is available in full: a 12-unit book with answers, reading, listening, writing and speaking practice, and preparation for the C1 exam in Goethe and telc format. You find it in the C1 package and in the complete package.",
+        "de": "Ja. C1 ist komplett verfügbar: ein Buch mit 12 Kapiteln und Lösungen, Aufgaben zum Lesen, Hören, Schreiben und Sprechen sowie Prüfungstraining im Format Goethe und telc C1. Du findest es im C1-Paket und im Komplettpaket."
+      }
+    },
+    {
+      "q": {
+        "ar": "هل يوجد كورس للأطفال؟",
+        "en": "Is there a course for children?",
+        "de": "Gibt es einen Kurs für Kinder?"
+      },
+      "a": {
+        "ar": "نعم، من 5 إلى 15 سنة: 30 وحدة لمستويي A1 وA2 بكلمات مصوّرة وألعاب وقصص بصوت ألماني، وكتب تمارين بثلاث نسخ: ألماني–عربي، وألماني–إنجليزي، وألماني–ألماني. ويفتح ولي الأمر تقرير التقدّم من رابط خاص، ويمكن أن يصله تقرير أسبوعي بالبريد الإلكتروني.",
+        "en": "Yes, for ages 5 to 15: 30 units at A1 and A2 with picture words, games and stories with German voices, plus activity books in three editions: German–Arabic, German–English and German only. Parents open a progress report through a private link and can get a weekly report by e-mail.",
+        "de": "Ja, von 5 bis 15 Jahren: 30 Einheiten auf A1 und A2 mit Bildwörtern, Spielen und Geschichten, dazu Übungshefte in drei Ausgaben: Deutsch–Arabisch, Deutsch–Englisch und nur Deutsch. Eltern öffnen den Lernbericht über einen privaten Link und bekommen auf Wunsch einen Wochenbericht per E-Mail."
+      }
+    }
+  ],
+  "testimonials": [],
+  "jobs": {
+    "title": {
+      "ar": "فرص عمل",
+      "en": "Job opportunities",
+      "de": "Jobchancen"
+    },
+    "text": {
+      "ar": "نساعدك أن تجهّز السيرة الذاتية وخطاب الدافع بالألماني، وتتدرب على مقابلات العمل، ونرسل لك فرص من شركائنا عندما تصل للمستوى المطلوب.",
+      "en": "We help you prepare your German CV and cover letter, train job interviews, and share openings from our partners once you reach the required level.",
+      "de": "Wir helfen bei Lebenslauf und Anschreiben auf Deutsch, trainieren Vorstellungsgespräche und teilen Stellen unserer Partner, sobald du das Niveau erreichst."
+    }
+  },
+  "travel": {
+    "title": {
+      "ar": "السفر والجالية العربية",
+      "en": "Moving to Germany & Arab community",
+      "de": "Ankommen in Deutschland & arabische Community"
+    },
+    "text": {
+      "ar": "خطوات التأشيرة والأوراق، أول أيامك في ألمانيا (Anmeldung، حساب بنك، تأمين)، والتواصل مع الجالية العربية هناك.",
+      "en": "Visa steps and paperwork, your first days in Germany (Anmeldung, bank account, insurance), and contact with the Arab community there.",
+      "de": "Visum und Unterlagen, die ersten Tage in Deutschland (Anmeldung, Konto, Versicherung) und Kontakt zur arabischen Community vor Ort."
+    }
+  },
+  "builder": {
+    "levels": {
+      "A1": 999,
+      "A2": 1199,
+      "B1": 1599,
+      "B2": 1799
+    },
+    "addons": [
+      {
+        "id": "trainer",
+        "per_level": true,
+        "price": 1200,
+        "name": {
+          "ar": "ترينر خاص يتابعك ويصحح",
+          "en": "Personal trainer & corrections",
+          "de": "Persönlicher Trainer & Korrekturen"
+        }
+      },
+      {
+        "id": "speaking",
+        "per_level": true,
+        "price": 900,
+        "name": {
+          "ar": "12 جلسة محادثة على 3 شهور (جلسة كل أسبوع)",
+          "en": "12 speaking sessions over 3 months (one a week)",
+          "de": "12 Sprechstunden in 3 Monaten (eine pro Woche)"
+        }
+      },
+      {
+        "id": "exam",
+        "per_level": false,
+        "price": 1200,
+        "name": {
+          "ar": "تحضير امتحان جوته / telc",
+          "en": "Goethe / telc exam preparation",
+          "de": "Prüfungsvorbereitung Goethe / telc"
+        }
+      },
+      {
+        "id": "career",
+        "per_level": false,
+        "price": 900,
+        "name": {
+          "ar": "CV ومقابلات عمل بالألماني",
+          "en": "German CV & job interviews",
+          "de": "Lebenslauf & Vorstellungsgespräch"
+        }
+      },
+      {
+        "id": "travel",
+        "per_level": false,
+        "price": 700,
+        "name": {
+          "ar": "مساعدة السفر والأوراق",
+          "en": "Moving & paperwork support",
+          "de": "Hilfe bei Umzug & Unterlagen"
+        }
+      }
+    ],
+    "discounts": {
+      "2": 10,
+      "3": 15,
+      "4": 20
+    }
+  },
+  "trial": {
+    "hours": 24,
+    "book": "A1.1"
+  }
+}

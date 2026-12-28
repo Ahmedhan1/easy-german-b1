@@ -3,7 +3,7 @@ import type { Context } from "hono";
 import { entitlementsOf, lateWorkQuery } from "../access/entitlements";
 import { studentVisit } from "../access/visit";
 import type { StudentApi } from "../api/context";
-import { type ArcadeRules, rulesOf } from "../arcade/rules";
+import { ARCADE_SETTING, type ArcadeRules, rulesOf } from "../arcade/rules";
 import { ADMIN_PASSWORD_SETTING, staffSession } from "../auth/staff";
 import { assignmentsOf } from "../course/assignments";
 import { courseFor, type Learner } from "../course/routes";
@@ -38,7 +38,6 @@ import { isForChildren } from "../shop/packages";
 import { firstScreen } from "./first-screen";
 import { ownProfile } from "./profile";
 
-const ARCADE_SETTING = "arcade";
 const NOBODY = -1;
 /** The room of a live session opens an hour before it. */
 const ROOM_OPENS_MS = 3_600_000;

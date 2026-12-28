@@ -18,7 +18,7 @@ const ask = async (path: string, { method = "GET", maxAge = "60000", country = "
     get(target, name) {
       if (name === "prepare")
         return (query: string) => {
-          if (/FROM settings/.test(query)) queries++;
+          if (/from "?settings/i.test(query)) queries++;
           return target.prepare(query);
         };
       const value = Reflect.get(target, name);

@@ -1,9 +1,12 @@
-import { sql } from "drizzle-orm";
+import { asc, sql } from "drizzle-orm";
 import type { Database } from "../db/client";
 import { packages2 } from "../db/schema";
-import type { Localized } from "../shared/languages";
-import { parseJson } from "../shared/values";
+import type { Language, Localized } from "../shared/languages";
+import { parseJson, toInteger } from "../shared/values";
 
+import defaultPackages from "./default-packages.json";
+
+const USUAL_MONTHS = 3;
 const LEVELS = ["A1", "A2", "B1", "B2", "C1"];
 
 /** What a subscription gives: fixed levels or one the student picks; `manual`: the team decides when approving. */
@@ -24,84 +27,80 @@ export interface Package {
   gives: Entitlement;
 }
 
-const gives = (levels: string[], months: number, extra: Partial<Entitlement> = {}): Entitlement => ({
-  levels,
-  pick: null,
-  months,
-  sessions: 0,
-  trainer: false,
-  manual: false,
-  ...extra,
-});
-const ANY_LEVEL = { pick: ["A1", "A2", "B1", "B2"], sessions: 12, trainer: true };
-
-/** Sold until the team saves its own list in the admin area (table packages2). */
-const DEFAULTS: Package[] = [
-  { id: "a1", name: "A1 · Start", price: 999, gives: gives(["A1"], 2) },
-  { id: "a2", name: "A2 · Alltag", price: 1199, gives: gives(["A2"], 3) },
-  { id: "b1", name: "B1 · Selbstständig", price: 1599, gives: gives(["B1"], 3) },
-  { id: "b2", name: "B2 · Profi", price: 1799, gives: gives(["B2"], 3) },
-  { id: "c1", name: "C1 · Fachsprache", price: 1999, gives: gives(["C1"], 3) },
-  { id: "pro", name: "Pro + Trainer", price: 2999, gives: gives([], 3, ANY_LEVEL) },
-  {
-    id: "ziel",
-    name: "Ziel Deutschland",
-    price: 7999,
-    gives: gives(["A1", "A2", "B1"], 9, { sessions: 36, trainer: true }),
-  },
-  { id: "komplett", name: "Komplett A1 → C1", price: 9999, gives: gives(LEVELS, 12, { sessions: 48, trainer: true }) },
-  {
-    id: "exam",
-    name: "Prüfungstraining",
-    price: 1699,
-    gives: gives([], 2, { pick: ["B1", "B2"], sessions: 4, trainer: true }),
-  },
-  { id: "club", name: "Speaking Club", price: 599, gives: gives([], 1, { sessions: 4, manual: true }) },
-  {
-    id: "private",
-    name: "1:1 Privat",
-    price: 3500,
-    gives: gives([], 3, { sessions: 10, trainer: true, manual: true }),
-  },
-  { id: "kids", name: "Kinder A1 + A2", price: 1499, gives: gives(["A1", "A2"], 6) },
-  {
-    id: "kids_pro",
-    name: "Kinder + Trainer",
-    price: 3499,
-    gives: gives(["A1", "A2"], 6, { sessions: 12, trainer: true }),
-  },
-];
-
-/** A row of packages2 as the admin area writes it. */
+type Texts = Partial<Record<Language, string>>;
+/** A package as the admin area writes it (packages2.data); the pages get it with `ent` completed. */
 interface SavedPackage {
   name?: Localized;
+  category?: string;
+  tagline?: Localized;
+  /** One sentence instead of our own. */
+  intro?: Texts;
+  features?: Partial<Record<Language, string[]>>;
+  /** Added to what the platform says about the package itself. */
+  extras?: Partial<Record<Language, string[]>>;
+  duration?: Localized;
   price_new?: unknown;
+  price_old?: unknown;
   coming_soon?: unknown;
   ent?: Partial<Record<keyof Entitlement, unknown>>;
 }
+export interface SoldPackage extends SavedPackage {
+  id: string;
+  active: number | null;
+  ent: Entitlement;
+}
+
+/** Sold until the team saves its own list in the admin area. */
+const DEFAULTS: (SavedPackage & { id: string })[] = defaultPackages;
+/** What each of our packages is for, in a sentence. */
+export const PLAN_INTROS: Record<string, Texts> = Object.fromEntries(
+  DEFAULTS.flatMap(({ id, intro }) => (intro ? [[id, intro]] : [])),
+);
 
 const levelList = (value: unknown): string[] | null =>
   Array.isArray(value) ? value.filter((level) => LEVELS.includes(level)) : null;
 
-function fromSaved(id: string, saved: SavedPackage): Package {
-  const usual = DEFAULTS.find((item) => item.id === id)?.gives ?? gives([], 3, { manual: true });
-  const own = saved.ent ?? {};
-  let levels = levelList(own.levels);
+/** What a package opens: as saved, the rest as usual for a package of this name. */
+function entitlementOf(id: string, saved: SavedPackage["ent"]): Entitlement {
+  const usual: SavedPackage["ent"] = DEFAULTS.find((item) => item.id === id)?.ent ?? { manual: true };
+  const own = saved ?? {};
   // sold as A1 → C1: a list saved before C1 existed never closes it
-  if (levels && id === "komplett") levels = LEVELS;
+  const levels = levelList(own.levels) && id === "komplett" ? LEVELS : levelList(own.levels);
+  const months = Number(own.months) > 0 ? Number(own.months) : Number(usual.months ?? USUAL_MONTHS);
   return {
-    id,
-    name: saved.name ?? id,
-    price: Number(saved.price_new) || 0,
-    gives: {
-      levels: levels ?? usual.levels,
-      pick: levelList(own.pick) ?? usual.pick,
-      months: Math.max(1, Number(own.months) > 0 ? Number(own.months) : usual.months),
-      sessions: Math.max(0, Math.round(Number(own.sessions ?? usual.sessions)) || 0),
-      trainer: own.trainer == null ? usual.trainer : Boolean(own.trainer),
-      manual: own.manual == null ? usual.manual : Boolean(own.manual),
-    },
+    levels: levels ?? levelList(usual.levels) ?? [],
+    pick: levelList(own.pick) ?? levelList(usual.pick),
+    months: Math.max(1, months),
+    sessions: Math.max(0, toInteger(own.sessions, toInteger(usual.sessions))),
+    trainer: Boolean(own.trainer ?? usual.trainer),
+    manual: Boolean(own.manual ?? usual.manual),
   };
+}
+const fromSaved = (id: string, saved: SavedPackage): Package => ({
+  ...{ id, name: saved.name ?? id, price: Number(saved.price_new) || 0 },
+  gives: entitlementOf(id, saved.ent),
+});
+
+export const packagesQuery = (db: Database) => db.select().from(packages2).orderBy(asc(packages2.sort));
+type PackageRow = Awaited<ReturnType<typeof packagesQuery>>[number];
+
+/** Everything on sale, in the order of the page. */
+export function packagesOnSale(rows: PackageRow[]): SoldPackage[] {
+  if (!rows.length) {
+    return DEFAULTS.map(({ intro: _, ...item }) => ({ ...item, active: 1, ent: entitlementOf(item.id, item.ent) }));
+  }
+  const sold = rows
+    .filter(({ active }) => active === 1)
+    .map(({ id, data, active }) => {
+      const saved = JSON.parse(data) as SavedPackage;
+      return { ...saved, id, active, ent: entitlementOf(id, saved.ent) };
+    });
+  // C1 came after the first packages were saved, so its row is the last one; it belongs to the other levels, behind B2
+  const place = (name: string) => sold.findIndex(({ id }) => id === name);
+  if (place("b2") >= 0 && place("c1") > place("b2") + 1) {
+    sold.splice(place("b2") + 1, 0, ...sold.splice(place("c1"), 1));
+  }
+  return sold;
 }
 
 /** The names of all packages; `name` is JSON, because it can be a text or one text per language. */
@@ -120,7 +119,10 @@ export function packageName(id: string | null, rows: Awaited<ReturnType<typeof p
 /** The package with this id, if it can be bought now. `rows` is the whole table packages2. */
 export function findPackage(id: string, rows: { id: string; data: string; active: number | null }[]) {
   const row = rows.find((candidate) => candidate.id === id);
-  if (!rows.length) return DEFAULTS.find((item) => item.id === id);
+  if (!rows.length) {
+    const usual = DEFAULTS.find((item) => item.id === id);
+    return usual && fromSaved(id, usual);
+  }
   if (row?.active !== 1) return;
   const saved = JSON.parse(row.data) as SavedPackage;
   const found = fromSaved(id, saved);

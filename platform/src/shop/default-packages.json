@@ -1,0 +1,679 @@
+[
+  {
+    "id": "a1",
+    "category": "level",
+    "name": "A1 · Start",
+    "tagline": {
+      "ar": "من الصفر لأول جملة",
+      "en": "From zero to your first conversations",
+      "de": "Von null zu den ersten Gesprächen"
+    },
+    "price_old": 1500,
+    "price_new": 999,
+    "duration": {
+      "ar": "شهرين",
+      "en": "2 months",
+      "de": "2 Monate"
+    },
+    "features": {
+      "ar": [
+        "5 كتب A1 تفاعلية (فيديو + تفريغ + تمارين)",
+        "فلاش كاردز واستوديو شادوينج",
+        "واجباتك تُصحَّح فورًا",
+        "امتحان A1 بنظام Start Deutsch 1",
+        "شهادة إتمام برقم تحقق"
+      ],
+      "en": [
+        "5 interactive A1 books (video, transcript, exercises)",
+        "Flashcards & shadowing studio",
+        "Homework corrected instantly",
+        "A1 exam in Start Deutsch 1 format",
+        "Completion certificate with verification ID"
+      ],
+      "de": [
+        "5 interaktive A1-Bücher (Video, Transkript, Übungen)",
+        "Karteikarten & Shadowing-Studio",
+        "Hausaufgaben sofort korrigiert",
+        "A1-Prüfung im Format Start Deutsch 1",
+        "Zertifikat mit Prüfnummer"
+      ]
+    },
+    "highlight": 0,
+    "coming_soon": 0,
+    "badge": "",
+    "ent": {
+      "levels": ["A1"],
+      "months": 2,
+      "sessions": 0
+    },
+    "intro": {
+      "ar": "من الصفر لأول محادثات: التعريف بالنفس، طلب الاحتياجات، الأرقام والمواعيد، ورسائل قصيرة سهلة.",
+      "en": "From zero to first conversations: introducing yourself, asking for what you need, numbers, times and short simple messages.",
+      "de": "Von null zu den ersten Gesprächen: sich vorstellen, nach Dingen fragen, Zahlen, Uhrzeiten und kurze einfache Nachrichten."
+    }
+  },
+  {
+    "id": "a2",
+    "category": "level",
+    "name": "A2 · Alltag",
+    "tagline": {
+      "ar": "تتعامل في الحياة اليومية",
+      "en": "Handle everyday life",
+      "de": "Den Alltag meistern"
+    },
+    "price_old": 1800,
+    "price_new": 1199,
+    "duration": {
+      "ar": "3 شهور",
+      "en": "3 months",
+      "de": "3 Monate"
+    },
+    "features": {
+      "ar": [
+        "6 كتب A2 تفاعلية",
+        "فلاش كاردز واستوديو شادوينج",
+        "واجبات بتصحيح فوري",
+        "امتحان A2 بنظام جوته",
+        "شهادة إتمام برقم تحقق"
+      ],
+      "en": [
+        "6 interactive A2 books",
+        "Flashcards & shadowing studio",
+        "Homework with instant feedback",
+        "A2 exam in Goethe format",
+        "Completion certificate"
+      ],
+      "de": [
+        "6 interaktive A2-Bücher",
+        "Karteikarten & Shadowing-Studio",
+        "Hausaufgaben mit Sofortkorrektur",
+        "A2-Prüfung im Goethe-Format",
+        "Zertifikat"
+      ]
+    },
+    "highlight": 0,
+    "coming_soon": 0,
+    "badge": "",
+    "ent": {
+      "levels": ["A2"],
+      "months": 3,
+      "sessions": 0
+    },
+    "intro": {
+      "ar": "الحياة اليومية بثقة: السكن، التسوّق، المواصلات، الطبيب والعمل، مع رسائل قصيرة عادية وإلكترونية.",
+      "en": "Everyday life with confidence: housing, shopping, transport, the doctor and work, plus short messages and emails.",
+      "de": "Sicher im Alltag: Wohnen, Einkaufen, Verkehr, Arztbesuch und Arbeit, dazu kurze Nachrichten und E-Mails."
+    }
+  },
+  {
+    "id": "b1",
+    "category": "level",
+    "name": "B1 · Selbstständig",
+    "tagline": {
+      "ar": "المستوى المطلوب للسفر والعمل",
+      "en": "The level for visas and jobs",
+      "de": "Das Niveau für Visum und Job"
+    },
+    "price_old": 2400,
+    "price_new": 1599,
+    "duration": {
+      "ar": "3 شهور",
+      "en": "3 months",
+      "de": "3 Monate"
+    },
+    "features": {
+      "ar": [
+        "7 كتب B1 تفاعلية",
+        "شادوينج وفلاش كاردز",
+        "تصحيح فوري للكتابة والكلام + مراجعة الترينر",
+        "امتحان B1 بنظام جوته وtelc",
+        "شهادة إتمام برقم تحقق"
+      ],
+      "en": [
+        "7 interactive B1 books",
+        "Shadowing & flashcards",
+        "Instant feedback on writing and speaking + trainer review",
+        "B1 exam in Goethe/telc format",
+        "Completion certificate"
+      ],
+      "de": [
+        "7 interaktive B1-Bücher",
+        "Shadowing & Karteikarten",
+        "Sofortkorrektur für Schreiben und Sprechen + Trainer",
+        "B1-Prüfung im Goethe-/telc-Format",
+        "Zertifikat"
+      ]
+    },
+    "highlight": 0,
+    "coming_soon": 0,
+    "badge": {
+      "ar": "الأكثر طلبًا للسفر",
+      "en": "Top for moving abroad",
+      "de": "Beliebt fürs Ausland"
+    },
+    "ent": {
+      "levels": ["B1"],
+      "months": 3,
+      "sessions": 0
+    },
+    "intro": {
+      "ar": "الاستقلالية في الكلام والكتابة: التعبير عن الرأي، حكاية التجارب، ومراسلات العمل والحياة. المستوى المطلوب غالبًا للسفر والعمل.",
+      "en": "Independent speaking and writing: giving opinions, telling experiences, handling private and work correspondence. Often the level required for visas and jobs.",
+      "de": "Selbstständig sprechen und schreiben: Meinungen begründen, Erlebnisse erzählen, private und berufliche Korrespondenz. Oft das Niveau für Visum und Job."
+    }
+  },
+  {
+    "id": "b2",
+    "category": "level",
+    "name": "B2 · Profi",
+    "tagline": {
+      "ar": "للدراسة والعمل الاحترافي",
+      "en": "For university and professional work",
+      "de": "Für Studium und Beruf"
+    },
+    "price_old": 2700,
+    "price_new": 1799,
+    "duration": {
+      "ar": "3 شهور",
+      "en": "3 months",
+      "de": "3 Monate"
+    },
+    "features": {
+      "ar": [
+        "5 كتب B2 تفاعلية",
+        "نقاشات ومواضيع متقدمة",
+        "تصحيح متقدم للكتابة الرسمية",
+        "امتحان B2 بنظام جوته وtelc",
+        "شهادة إتمام برقم تحقق"
+      ],
+      "en": [
+        "5 interactive B2 books",
+        "Advanced discussions and topics",
+        "Advanced correction of formal writing",
+        "B2 exam in Goethe/telc format",
+        "Completion certificate"
+      ],
+      "de": [
+        "5 interaktive B2-Bücher",
+        "Anspruchsvolle Diskussionen und Themen",
+        "Korrektur formeller Texte",
+        "B2-Prüfung im Goethe-/telc-Format",
+        "Zertifikat"
+      ]
+    },
+    "highlight": 0,
+    "coming_soon": 0,
+    "badge": "",
+    "ent": {
+      "levels": ["B2"],
+      "months": 3,
+      "sessions": 0
+    },
+    "intro": {
+      "ar": "ألماني للدراسة والعمل الاحترافي: نقاش موضوعات معقّدة، تلخيص نصوص، وكتابة رسمية بحجج واضحة.",
+      "en": "German for study and professional work: discussing complex topics, summarising texts and formal writing with clear arguments.",
+      "de": "Deutsch für Studium und Beruf: komplexe Themen diskutieren, Texte zusammenfassen und formell mit klaren Argumenten schreiben."
+    }
+  },
+  {
+    "id": "pro",
+    "category": "bundle",
+    "name": "Pro + Trainer",
+    "tagline": {
+      "ar": "مستوى كامل مع ترينر خاص ومتابعة",
+      "en": "One full level with a personal trainer",
+      "de": "Ein Niveau mit persönlichem Trainer"
+    },
+    "price_old": 4500,
+    "price_new": 2999,
+    "duration": {
+      "ar": "3 شهور",
+      "en": "3 months",
+      "de": "3 Monate"
+    },
+    "features": {
+      "ar": [
+        "كل مميزات باقة المستوى",
+        "ترينر خاص يتابعك ويصحح بنفسه",
+        "12 جلسة محادثة أسبوعية",
+        "شادوينج مع تقييم الترينر",
+        "رسائل مباشرة مع الترينر",
+        "امتحان المستوى + شهادة"
+      ],
+      "en": [
+        "Everything in the level package",
+        "Personal trainer who follows up and corrects",
+        "12 weekly speaking sessions",
+        "Shadowing reviewed by your trainer",
+        "Direct messages with your trainer",
+        "Level exam + certificate"
+      ],
+      "de": [
+        "Alles aus dem Niveau-Paket",
+        "Persönlicher Trainer mit Korrekturen",
+        "12 wöchentliche Sprechstunden",
+        "Shadowing mit Trainer-Feedback",
+        "Direktnachrichten mit dem Trainer",
+        "Niveau-Prüfung + Zertifikat"
+      ]
+    },
+    "highlight": 1,
+    "coming_soon": 0,
+    "badge": {
+      "ar": "الأكثر طلبًا",
+      "en": "Most popular",
+      "de": "Am beliebtesten"
+    },
+    "ent": {
+      "pick": ["A1", "A2", "B1", "B2"],
+      "months": 3,
+      "sessions": 12,
+      "trainer": 1
+    },
+    "intro": {
+      "ar": "مستوى كامل يتم اختياره من A1 إلى B2، مع مدرّب شخصي يتابع ويصحّح، وجلسات كلام مباشرة.",
+      "en": "One full level of your choice (A1–B2) with a personal trainer who follows up and corrects, plus live speaking sessions.",
+      "de": "Eine Stufe deiner Wahl (A1–B2) mit persönlicher Betreuung, Korrekturen und Live-Sprechterminen."
+    }
+  },
+  {
+    "id": "ziel",
+    "category": "bundle",
+    "name": "Ziel Deutschland",
+    "tagline": {
+      "ar": "من الصفر إلى B1 · امتحان وسفر وعمل",
+      "en": "Zero to B1 · exam, visa and job",
+      "de": "Von null bis B1 · Prüfung, Visum, Job"
+    },
+    "price_old": 12000,
+    "price_new": 7999,
+    "duration": {
+      "ar": "6–9 شهور",
+      "en": "6–9 months",
+      "de": "6–9 Monate"
+    },
+    "features": {
+      "ar": [
+        "A1 + A2 + B1 كاملين مع ترينر",
+        "جلسة محادثة أسبوعية طول الكورس",
+        "تحضير جوته / telc / ÖSD (Modelltests)",
+        "CV وخطاب دافع وتدريب مقابلات",
+        "مساعدة في خطوات السفر والأوراق",
+        "ربطك بالجالية العربية وفرص العمل"
+      ],
+      "en": [
+        "A1 + A2 + B1 complete with trainer",
+        "Weekly speaking sessions throughout",
+        "Goethe / telc / ÖSD prep (mock tests)",
+        "CV, cover letter and interview training",
+        "Help with visa steps and paperwork",
+        "Arab community contacts and job openings"
+      ],
+      "de": [
+        "A1 + A2 + B1 komplett mit Trainer",
+        "Wöchentliche Sprechstunden",
+        "Vorbereitung Goethe / telc / ÖSD (Modelltests)",
+        "Lebenslauf, Anschreiben, Interviewtraining",
+        "Hilfe bei Visum und Unterlagen",
+        "Community-Kontakte und Jobangebote"
+      ]
+    },
+    "highlight": 0,
+    "coming_soon": 0,
+    "badge": "",
+    "ent": {
+      "levels": ["A1", "A2", "B1"],
+      "months": 9,
+      "sessions": 36,
+      "trainer": 1
+    },
+    "intro": {
+      "ar": "مسار ألمانيا من الصفر إلى B1 (A1 + A2 + B1) مع مدرّب شخصي وجلسات كلام طول المدة، وتحضير للامتحان والمقابلات.",
+      "en": "The Germany path from zero to B1 (A1 + A2 + B1) with a personal trainer, speaking sessions throughout, and exam and interview preparation.",
+      "de": "Der Weg nach Deutschland von null bis B1 (A1 + A2 + B1) mit persönlicher Betreuung, Sprechterminen über die ganze Zeit sowie Prüfungs- und Bewerbungsvorbereitung."
+    }
+  },
+  {
+    "id": "komplett",
+    "category": "bundle",
+    "name": "Komplett A1 → C1",
+    "tagline": {
+      "ar": "الرحلة كلها حتى C1",
+      "en": "The whole journey to C1",
+      "de": "Die ganze Reise bis C1"
+    },
+    "price_old": 16000,
+    "price_new": 9999,
+    "duration": {
+      "ar": "12 شهر",
+      "en": "12 months",
+      "de": "12 Monate"
+    },
+    "features": {
+      "ar": [
+        "كل المستويات A1 → C1 (23 كتابًا تفاعليًا + محتوى C1 كامل)",
+        "ترينر خاص + جلسة محادثة أسبوعية",
+        "امتحان وشهادة لكل مستوى",
+        "تحضير امتحان B1 وB2 الرسمي",
+        "دعم العمل والسفر"
+      ],
+      "en": [
+        "All levels A1 → C1 (23 interactive books + full C1 content)",
+        "Personal trainer + weekly speaking",
+        "Exam and certificate for every level",
+        "Official B1 and B2 exam prep",
+        "Job and relocation support"
+      ],
+      "de": [
+        "Alle Niveaus A1 → C1 (23 interaktive Bücher + kompletter C1-Inhalt)",
+        "Trainer + wöchentliche Sprechstunden",
+        "Prüfung und Zertifikat je Niveau",
+        "Vorbereitung B1- und B2-Prüfung",
+        "Job- und Umzugshilfe"
+      ]
+    },
+    "highlight": 0,
+    "coming_soon": 0,
+    "badge": {
+      "ar": "أوفر سعر",
+      "en": "Best value",
+      "de": "Bester Preis"
+    },
+    "ent": {
+      "levels": ["A1", "A2", "B1", "B2", "C1"],
+      "months": 12,
+      "sessions": 48,
+      "trainer": 1
+    },
+    "intro": {
+      "ar": "كل المنصة في اشتراك واحد: المستويات من A1 إلى C1، مع مدرّب شخصي وجلسات محادثة، وكورس الأطفال، والألعاب، ومحاكي المقابلات، وامتحان وشهادة لكل مستوى.",
+      "en": "The whole platform in one subscription: levels A1 to C1 with a personal trainer and speaking sessions, the kids' course, the games, the interview simulator, and an exam and certificate for every level.",
+      "de": "Die ganze Plattform in einem Abo: A1 bis C1 mit persönlicher Betreuung und Sprechterminen, Kinderkurs, Spiele, Bewerbungssimulator sowie Prüfung und Zertifikat pro Stufe."
+    }
+  },
+  {
+    "id": "exam",
+    "category": "special",
+    "name": "Prüfungstraining",
+    "tagline": {
+      "ar": "تحضير امتحان B1 أو B2 الرسمي",
+      "en": "Official B1 or B2 exam prep",
+      "de": "Vorbereitung B1- oder B2-Prüfung"
+    },
+    "price_old": 2500,
+    "price_new": 1699,
+    "duration": {
+      "ar": "6 أسابيع",
+      "en": "6 weeks",
+      "de": "6 Wochen"
+    },
+    "features": {
+      "ar": [
+        "4 امتحانات تجريبية بوقت محدد، بالأجزاء الأربعة",
+        "تصحيح كتابة وكلام (فوري + ترينر)",
+        "استراتيجيات كل جزء في الامتحان",
+        "محاكاة الامتحان الشفهي"
+      ],
+      "en": [
+        "4 timed mock exams with all four parts",
+        "Writing and speaking correction (instant + trainer)",
+        "Strategies for every exam part",
+        "Oral exam simulation"
+      ],
+      "de": [
+        "4 Modelltests mit Zeit und allen vier Teilen",
+        "Korrektur Schreiben & Sprechen (sofort + Trainer)",
+        "Strategien für jeden Prüfungsteil",
+        "Simulation der mündlichen Prüfung"
+      ]
+    },
+    "highlight": 0,
+    "coming_soon": 0,
+    "badge": "",
+    "ent": {
+      "pick": ["B1", "B2"],
+      "months": 2,
+      "sessions": 4,
+      "trainer": 1
+    },
+    "intro": {
+      "ar": "تحضير مركّز لامتحان B1 أو B2 الرسمي: نماذج امتحانات بوقت، تصحيح الكتابة والكلام، وجلسات مع المدرّب. رسوم الامتحان الرسمي غير مشمولة.",
+      "en": "Focused preparation for the official B1 or B2 exam: timed model tests, writing and speaking corrections, and trainer sessions. Official exam fees are not included.",
+      "de": "Gezielte Vorbereitung auf die offizielle B1- oder B2-Prüfung: Modelltests auf Zeit, Korrekturen beim Schreiben und Sprechen, Termine mit der Betreuung. Prüfungsgebühren nicht enthalten."
+    }
+  },
+  {
+    "id": "club",
+    "category": "special",
+    "name": "Speaking Club",
+    "tagline": {
+      "ar": "تكلّم ألماني كل أسبوع",
+      "en": "Speak German every week",
+      "de": "Jede Woche Deutsch sprechen"
+    },
+    "price_old": 900,
+    "price_new": 599,
+    "duration": {
+      "ar": "شهريًا",
+      "en": "monthly",
+      "de": "monatlich"
+    },
+    "features": {
+      "ar": ["4 جلسات جماعية في الشهر", "مواضيع حسب مستواك", "تصحيح ونصائح بعد كل جلسة"],
+      "en": ["4 group sessions per month", "Topics for your level", "Feedback after every session"],
+      "de": ["4 Gruppensitzungen pro Monat", "Themen nach Niveau", "Feedback nach jeder Sitzung"]
+    },
+    "highlight": 0,
+    "coming_soon": 0,
+    "badge": "",
+    "ent": {
+      "manual": 1,
+      "months": 1,
+      "sessions": 4
+    },
+    "intro": {
+      "ar": "محادثة جماعية كل أسبوع في مواقف حقيقية، مع نصائح وتصحيح بعد كل جلسة. المستوى يُحدَّد مع الفريق.",
+      "en": "Weekly group conversation in real situations, with tips and corrections after every session. Your level is agreed with our team.",
+      "de": "Wöchentliche Gesprächsrunden in echten Situationen, mit Tipps und Korrekturen nach jedem Termin. Das Niveau wird mit unserem Team abgestimmt."
+    }
+  },
+  {
+    "id": "private",
+    "category": "special",
+    "name": "1:1 Privat",
+    "tagline": {
+      "ar": "10 حصص خاصة مع ترينر",
+      "en": "10 private lessons",
+      "de": "10 Einzelstunden"
+    },
+    "price_old": 5000,
+    "price_new": 3500,
+    "duration": {
+      "ar": "على راحتك",
+      "en": "flexible",
+      "de": "flexibel"
+    },
+    "features": {
+      "ar": ["10 حصص فردية (45 دقيقة)", "خطة خاصة بك", "مواعيد مرنة"],
+      "en": ["10 one-to-one lessons (45 min)", "A plan made for you", "Flexible times"],
+      "de": ["10 Einzelstunden (45 Min.)", "Individueller Plan", "Flexible Termine"]
+    },
+    "highlight": 0,
+    "coming_soon": 0,
+    "badge": "",
+    "ent": {
+      "manual": 1,
+      "months": 3,
+      "sessions": 10,
+      "trainer": 1
+    },
+    "intro": {
+      "ar": "حصص فردية مع مدرّب حسب الهدف: العمل، الدراسة، الامتحان أو المقابلة، بمواعيد مرنة.",
+      "en": "One-to-one lessons with a trainer, built around your goal: work, study, an exam or an interview, at flexible times.",
+      "de": "Einzelunterricht mit Betreuung nach deinem Ziel: Beruf, Studium, Prüfung oder Vorstellungsgespräch, zu flexiblen Zeiten."
+    }
+  },
+  {
+    "id": "kids",
+    "category": "kids",
+    "name": "Kinder A1 + A2",
+    "tagline": {
+      "ar": "كورس الأطفال من 5 إلى 15 سنة",
+      "en": "The kids' course for ages 5 to 15",
+      "de": "Der Kinderkurs von 5 bis 15 Jahren"
+    },
+    "price_old": 2200,
+    "price_new": 1499,
+    "duration": {
+      "ar": "6 شهور",
+      "en": "6 months",
+      "de": "6 Monate"
+    },
+    "features": {
+      "ar": [
+        "30 وحدة للأطفال (A1 وA2) بكلمات مصوّرة وصوت ألماني",
+        "ألعاب: استمع واختر، الذاكرة، تكوين الجمل، وكتابة الكلمات",
+        "24 قصة قصيرة بشخصيات لينا وعمر مع الترجمة",
+        "تدريب نطق بالميكروفون ونجوم مع كل خطوة",
+        "6 كتب PDF للتلوين والتمارين: A1 وA2 بثلاث نسخ (ألماني–عربي، ألماني–إنجليزي، ألماني–ألماني)",
+        "240 لغزًا مصوّرًا وقافية ومعلومة عن ألمانيا في كل وحدة",
+        "صفحة متابعة لولي الأمر وتقرير أسبوعي على البريد الإلكتروني",
+        "محتوى آمن للأطفال فقط، بدون إعلانات"
+      ],
+      "en": [
+        "30 units for children (A1 and A2) with picture words and German voices",
+        "Games: listen and choose, memory, sentence building and spelling",
+        "24 short stories with Lina and Omar, with translation",
+        "Pronunciation practice with the microphone and stars for every step",
+        "6 PDF activity books: A1 and A2 in three editions (German–Arabic, German–English, German only)",
+        "240 picture riddles, plus a rhyme and a fact about Germany in every unit",
+        "A page for parents and a weekly report by e-mail",
+        "Child-safe content only, no advertising"
+      ],
+      "de": [
+        "30 Einheiten für Kinder (A1 und A2) mit Bildwörtern und deutschen Stimmen",
+        "Spiele: Hören und wählen, Memory, Sätze bauen, Wörter schreiben",
+        "24 kurze Geschichten mit Lina und Omar",
+        "Aussprachetraining mit Mikrofon und Sterne für jeden Schritt",
+        "6 Übungshefte als PDF: A1 und A2 in drei Ausgaben (Deutsch–Arabisch, Deutsch–Englisch, nur Deutsch)",
+        "240 Bilderrätsel, dazu ein Reim und ein Fakt über Deutschland in jeder Einheit",
+        "Elternseite und Wochenbericht per E-Mail",
+        "Nur kindgerechte Inhalte, ohne Werbung"
+      ]
+    },
+    "highlight": 0,
+    "coming_soon": 0,
+    "badge": "",
+    "ent": {
+      "levels": ["A1", "A2"],
+      "months": 6,
+      "sessions": 0
+    }
+  },
+  {
+    "id": "kids_pro",
+    "category": "kids",
+    "name": "Kinder + Trainer",
+    "tagline": {
+      "ar": "كورس الأطفال مع مدرّب خاص وجلسات مباشرة",
+      "en": "The kids' course with a personal trainer and live sessions",
+      "de": "Der Kinderkurs mit Trainer und Live-Terminen"
+    },
+    "price_old": 5200,
+    "price_new": 3499,
+    "duration": {
+      "ar": "6 شهور",
+      "en": "6 months",
+      "de": "6 Monate"
+    },
+    "features": {
+      "ar": [
+        "كل ما في باقة الأطفال",
+        "مدرّب خاص يتابع الطفل ويتواصل مع ولي الأمر",
+        "12 جلسة مباشرة مناسبة لعمر الطفل",
+        "رسائل مباشرة مع المدرّب داخل المنصة",
+        "رسالة من المدرّب لولي الأمر داخل التقرير الأسبوعي"
+      ],
+      "en": [
+        "Everything in the kids' package",
+        "A personal trainer who follows your child and stays in touch with you",
+        "12 live sessions suited to your child's age",
+        "Direct messages with the trainer on the platform",
+        "A note from the trainer to parents in the weekly report"
+      ],
+      "de": [
+        "Alles aus dem Kinderpaket",
+        "Persönliche Betreuung mit Kontakt zu den Eltern",
+        "12 Live-Termine passend zum Alter",
+        "Direkte Nachrichten an die Betreuung",
+        "Nachricht der Betreuung an die Eltern im Wochenbericht"
+      ]
+    },
+    "highlight": 0,
+    "coming_soon": 0,
+    "badge": {
+      "ar": "مع مدرّب",
+      "en": "With a trainer",
+      "de": "Mit Trainer"
+    },
+    "ent": {
+      "levels": ["A1", "A2"],
+      "months": 6,
+      "sessions": 12,
+      "trainer": 1
+    }
+  },
+  {
+    "id": "c1",
+    "category": "level",
+    "name": "C1 · Fachsprache",
+    "tagline": {
+      "ar": "للدراسة الجامعية والعمل باحتراف",
+      "en": "For university and professional work",
+      "de": "Für Studium und Beruf"
+    },
+    "price_old": 2999,
+    "price_new": 1999,
+    "duration": {
+      "ar": "3 شهور",
+      "en": "3 months",
+      "de": "3 Monate"
+    },
+    "features": {
+      "ar": [
+        "16 موضوعًا في القواعد المتقدمة مع تمارين مصحَّحة",
+        "18 نصًا للقراءة و25 تدريب استماع بصوت ألماني طبيعي",
+        "كتابا C1.1 وC1.2 (PDF): 12 وحدة مصوّرة مع الحلول، و12 مهمة كتابة و12 موقف محادثة بنماذج إجابة",
+        "تحضير امتحان C1 (جوته وtelc) مع 3 اختبارات تجريبية",
+        "امتحان المستوى + شهادة إتمام برقم تحقق"
+      ],
+      "en": [
+        "16 advanced grammar topics with marked exercises",
+        "18 reading texts and 25 listening tasks with natural German voices",
+        "Two illustrated C1 books (PDF) with 12 units and answers, 12 writing tasks and 12 speaking situations with model answers",
+        "C1 exam prep (Goethe and telc) with 3 practice tests",
+        "Level exam + certificate with a verification number"
+      ],
+      "de": [
+        "16 Grammatikthemen mit korrigierten Übungen",
+        "18 Lesetexte und 25 Hörübungen mit natürlichen Stimmen",
+        "Zwei bebilderte C1-Bücher (PDF) mit 12 Kapiteln und Lösungen, 12 Schreibaufgaben und 12 Sprechsituationen mit Musterlösungen",
+        "C1-Prüfungstraining (Goethe und telc) mit 3 Übungstests",
+        "Abschlusstest + Zertifikat mit Prüfnummer"
+      ]
+    },
+    "highlight": 0,
+    "coming_soon": 0,
+    "badge": "",
+    "ent": {
+      "levels": ["C1"],
+      "months": 3,
+      "sessions": 0
+    },
+    "intro": {
+      "ar": "الألمانية للجامعة والمهن المتخصصة: فهم النصوص الأكاديمية والمحاضرات، والكتابة الرسمية المتماسكة، والنقاش والعرض بثقة.",
+      "en": "German for university and specialist professions: academic texts and lectures, coherent formal writing, confident discussion and presentation.",
+      "de": "Deutsch für Studium und Fachberufe: anspruchsvolle Texte und Vorträge verstehen, zusammenhängend formell schreiben, sicher diskutieren und präsentieren."
+    }
+  }
+]
