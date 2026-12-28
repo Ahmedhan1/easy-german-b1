@@ -8,18 +8,18 @@ import { transcribeFile } from "../ai/speech";
 import { bodyOf, languageOf, type StudentApi } from "../api/context";
 import { assignmentsOf } from "../course/assignments";
 import type { Database } from "../db/client";
-import { certificates, enrollments, examAttempts, exams, points, users } from "../db/schema";
+import { examAttempts, exams } from "../db/schema";
 import { isRecordingOf, recordingKey } from "../homework/recordings";
 import { markSpeaking, markWriting } from "../marking/mark";
 import { anything, text } from "../shared/fields";
 import { failure, isLanguage, json } from "../shared/http";
 import type { Language } from "../shared/languages";
-import { isLevel, type Level } from "../shared/levels";
-import { secretLetters } from "../shared/random";
+import type { Level } from "../shared/levels";
 import { currentLevelOf, currentLevelQuery } from "../shared/subscription";
 import type { Texts } from "../shared/texts";
-import { parseJson, timestamp, toInteger } from "../shared/values";
+import { timestamp, toInteger } from "../shared/values";
 import { isForChildren } from "../shop/packages";
+import { average, certificateNumber, type Detail, passQueries, resultOf } from "./pass";
 import { choiceMarks, type ExamForm, examForm, FORMS, hasExam, shownExam } from "./questions";
 import { examQueries, examStanding, FAILED, PASSED, PENDING, RULES_SETTING, weakParts } from "./standing";
 
@@ -29,11 +29,8 @@ const EXAM_MS = 60 * MINUTE_MS;
 const GRACE_MS = 10 * MINUTE_MS;
 /** So long an exam may be on its way through the marking before a new one can begin. */
 const MARKING_MS = 3 * MINUTE_MS;
-const POINTS = 50;
 const MAX_BODY = 40_000;
 const SHORTEST = 10;
-const PASS_ON_AVERAGE = 60;
-const PASS_IN_EACH_PART = 40;
 
 const BEING_MARKED: Texts = {
   ar: "امتحانك وصلنا ويجري تصحيحه الآن. انتظر دقيقة ثم حدّث الصفحة.",
@@ -194,7 +191,7 @@ export async function sendExam(c: Context<StudentApi>) {
   try {
     const result = await grade(assistant, work);
     const { detail, ai, score, passed, isPending } = result;
-    const cert = passed === PASSED ? `DD-${level}-${secretLetters(5)}-${secretLetters(5)}` : null;
+    const cert = passed === PASSED ? certificateNumber(level) : null;
     const store = [
       db
         .insert(exams)
@@ -229,7 +226,6 @@ interface ExamWork {
   level: Level;
   isLate: boolean;
 }
-type Detail = Record<string, number>;
 
 /** What the assistant says about the text and the recording; a part it could not mark is left to the trainer. */
 async function openParts(assistant: Assistant, { body, recording, form, level }: ExamWork) {
@@ -255,7 +251,6 @@ async function openParts(assistant: Assistant, { body, recording, form, level }:
 }
 
 type Review = Readonly<Record<string, unknown>>;
-const average = (marks: number[]) => Math.round(marks.reduce((sum, mark) => sum + mark, 0) / marks.length);
 /** The average of the marks for these parts; null when one is missing, because half a mark is none. */
 function markOf(review: Review | undefined, parts: readonly string[]): number | null {
   const marks = parts.map((part) => ((review?.[part] ?? "") === "" ? Number.NaN : Number(review?.[part])));
@@ -278,43 +273,7 @@ async function grade(assistant: Assistant, work: ExamWork) {
     else if (mark === null) isPending = true;
     else detail[part] = mark;
   }
-  const marks = Object.values(detail);
-  const score = average(marks);
-  const isPassed = score >= PASS_ON_AVERAGE && marks.every((mark) => mark >= PASS_IN_EACH_PART);
+  const { score, isPassed } = resultOf(detail);
   const passed = isPending ? PENDING : isPassed && !isLate ? PASSED : FAILED;
   return { detail, ai, score, passed, isPending };
-}
-
-interface Pass {
-  cert: string;
-  student: typeof users.$inferSelect;
-  subscription: typeof enrollments.$inferSelect;
-  level: Level;
-  score: number;
-  detail: Detail;
-}
-/** The certificate, the points and the next level of the plan: all or nothing, together with the result. */
-function passQueries(db: Database, { cert, student, subscription, level, score, detail }: Pass) {
-  const at = timestamp();
-  const [firstName = "", ...others] = student.name.split(" ");
-  const ofTwentyFive = Object.fromEntries(
-    Object.entries(detail).map(([part, mark]) => [part, Math.round(mark * 25) / 100]),
-  );
-  const levels = parseJson<unknown[]>(subscription.levels) ?? [];
-  const next = levels[levels.indexOf(level) + 1];
-  return [
-    db.insert(certificates).values({
-      ...{ id: cert, userId: student.id, level, name: student.name, score, issued: at, type: "exam" },
-      detail: JSON.stringify({ points: ofTwentyFive, exam_date: at, place: "Online" }),
-      firstName: student.firstName || firstName,
-      lastName: student.lastName || others.join(" "),
-      birthDate: student.birthDate || null,
-      birthPlace: student.birthPlace || null,
-    }),
-    db.insert(points).select(sql`
-      SELECT NULL, id, ${at}, ${POINTS}, ${`exam ${level}`} FROM ${users} WHERE id = ${student.id} AND role = 'student'`),
-    ...(isLevel(next) && subscription.currentLevel === level
-      ? [db.update(enrollments).set({ currentLevel: next }).where(eq(enrollments.id, subscription.id))]
-      : []),
-  ] as const;
 }

@@ -63,7 +63,7 @@ export async function noticeSeen(c: Context<StudentApi>) {
   return json({ ok: true });
 }
 
-const noteRow = (note: typeof workNotes.$inferSelect) => ({
+export const noteRow = (note: typeof workNotes.$inferSelect) => ({
   id: note.id,
   at: note.created,
   by: note.byRole,
@@ -166,6 +166,6 @@ export async function noteVoice(c: Context<StudentApi>) {
       .where(and(eq(workNotes.id, toInteger(id)), eq(workNotes.userId, session.userId))),
   );
   const [[note]] = rows;
-  if (note) return voice(c, note.audioKey);
-  return voice(c, (await findWork(db, student, src, sid))?.audio);
+  if (note) return voice(c.req.raw, c.env.UPLOADS, note.audioKey);
+  return voice(c.req.raw, c.env.UPLOADS, (await findWork(db, student, src, sid))?.audio);
 }

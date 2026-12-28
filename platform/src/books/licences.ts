@@ -101,3 +101,10 @@ export async function syncBooks(db: Database, store: KVNamespace, student: Holde
     return { ok: false, key: student.licKey };
   }
 }
+
+/** Closes or opens the books of an account together with the account. Keys that were sold on the books site stay. */
+export async function setBooksActive(store: KVNamespace, key: string | null, active: boolean): Promise<void> {
+  const licence = key ? parseJson<Licence>(await store.get(address(key))) : null;
+  if (!licence?.note?.startsWith(OURS) || licence.active === active) return;
+  await store.put(address(licence.key), JSON.stringify({ ...licence, active }));
+}

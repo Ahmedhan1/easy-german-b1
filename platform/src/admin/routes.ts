@@ -1,11 +1,23 @@
 import { Hono } from "hono";
+import { addKeys, keyList, removeKey, switchKey } from "./ai-keys";
 import { freeModels, tryAssistant } from "./assistant";
+import { auditLog } from "./audit";
 import { answerQuestion, changeLead, changeSlots, leadList, questionList, slotList } from "./contacts";
+import * as corrections from "./corrections";
+import { examList, markExam } from "./exams";
+import * as library from "./library";
+import * as materials from "./materials";
+import { conversations, writeToStudent } from "./messages";
 import { capacity, overview, quality } from "./overview";
+import { placementList, placementRunList, reviewPlacement } from "./placements";
+import { homeworkQueue, markHomework } from "./queue";
 import { examResults } from "./results";
 import { changePassword, signOutStaff } from "./sign-in";
 import * as site from "./site";
-import { type AdminApi, allowed, forAdmin, forTeam } from "./staff";
+import { type AdminApi, allowed, forAdmin, forTeam, whoAmI } from "./staff";
+import { changeTrainer, trainerList } from "./trainers";
+
+const forPlacements = allowed("placements", "مراجعة اختبار المستوى تحتاج صلاحية من الأدمن.");
 
 /** /api/admin: what the team works with. An address that is missing here is not moved yet. */
 export const adminRoutes = new Hono<AdminApi>()
@@ -31,4 +43,38 @@ export const adminRoutes = new Hono<AdminApi>()
   .get("/slots", ...allowed("slots"), slotList)
   .post("/slots", ...allowed("slots"), changeSlots)
   .get("/openrouter-free", ...forAdmin, freeModels)
-  .post("/ai-test", ...forAdmin, tryAssistant);
+  .post("/ai-test", ...forAdmin, tryAssistant)
+  .get("/whoami", ...forTeam, whoAmI)
+  .get("/ai-keys", ...forTeam, keyList)
+  .post("/ai-keys", ...forTeam, addKeys)
+  .patch("/ai-keys", ...forTeam, switchKey)
+  .delete("/ai-keys", ...forTeam, removeKey)
+  .get("/file", ...forTeam, library.studentRecording)
+  .get("/hwfile", ...forTeam, library.studentRecording)
+  .get("/library", ...forTeam, library.teamLibrary)
+  .get("/trainer-book", ...forTeam, library.trainerBook)
+  .get("/plan-pdf", ...forTeam, library.planForTeam)
+  .get("/staff-file", ...forTeam, library.teamFile)
+  .get("/book-pdf", ...forTeam, library.bookForTeam)
+  .get("/placement-runs", ...forPlacements, placementRunList)
+  .get("/placements", ...forPlacements, placementList)
+  .post("/placements", ...forPlacements, reviewPlacement)
+  .get("/audit", ...forAdmin, auditLog)
+  .get("/trainers", ...forAdmin, trainerList)
+  .post("/trainers", ...forAdmin, changeTrainer)
+  .get("/notes", ...forTeam, corrections.correctionList)
+  .post("/notes", ...forTeam, corrections.correct)
+  .get("/note-audio", ...forTeam, corrections.correctionVoice)
+  .post("/note-audio", ...forTeam, corrections.uploadCorrection)
+  .get("/msg-audio", ...forTeam, corrections.voiceOfMessage)
+  .get("/messages", ...forTeam, conversations)
+  .post("/messages", ...forTeam, writeToStudent)
+  .get("/queue", ...forTeam, homeworkQueue)
+  .post("/queue", ...forTeam, markHomework)
+  .get("/exams", ...forTeam, examList)
+  .post("/exams", ...forTeam, markExam)
+  .get("/assignments", ...forTeam, materials.assignmentList)
+  .post("/assignments", ...allowed("assign", "تعديل الواجبات يحتاج صلاحية من الأدمن."), materials.saveAssignment)
+  .get("/files", ...allowed("files"), materials.teamFileList)
+  .post("/files", ...allowed("files"), materials.addFile)
+  .delete("/files", ...allowed("files"), materials.removeFile);

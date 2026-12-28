@@ -1,13 +1,14 @@
 import { eq, inArray } from "drizzle-orm";
+import type { Context } from "hono";
 import { createMiddleware } from "hono/factory";
 import { type Api, upkeep } from "../api/context";
 import { ADMIN_PASSWORD_SETTING, staffSession } from "../auth/staff";
 import { settings, users } from "../db/schema";
-import { failure } from "../shared/http";
+import { failure, json } from "../shared/http";
 import { parseJson } from "../shared/values";
 
 /** What the admin can allow a trainer; never the settings, the keys, the trainers, the signature or the password. */
-const PERMISSIONS = {
+export const PERMISSIONS = {
   assign_students: "توزيع الطلاب على الترينرز (ويرى كل الطلاب)",
   all_students: "يرى كل الطلاب وواجباتهم ورسائلهم وامتحاناتهم، ليس طلابه فقط",
   manage_students: "تفعيل وإيقاف الطلاب، وتغيير المستوى وكلمة المرور والملاحظات",
@@ -24,13 +25,13 @@ const PERMISSIONS = {
   staff_only: "مساعد إدارة، لا ترينر: لا يظهر في اختيار الترينر للطلاب",
 };
 export type Permission = keyof typeof PERMISSIONS;
-const isPermission = (name: string): name is Permission => Object.hasOwn(PERMISSIONS, name);
+export const isPermission = (name: string): name is Permission => Object.hasOwn(PERMISSIONS, name);
 
 /** The settings row with the permissions of every trainer: id → names. */
 export const PERMISSIONS_SETTING = "trainer_perms";
-const USUAL: readonly Permission[] = ["placements"];
+export const USUAL: readonly Permission[] = ["placements"];
 
-interface Member {
+export interface Member {
   role: "admin" | "trainer";
   /** 0 for the shared administrator login. */
   userId: number;
@@ -71,11 +72,17 @@ const requireMember = createMiddleware<AdminApi>(async (c, next) => {
 export const forTeam = [upkeep, requireMember] as const;
 
 /** Lets the admin through, and trainers with this permission. */
-const requirePermission = (permission?: Permission) =>
+const requirePermission = (permission?: Permission, refusal = NOT_ALLOWED) =>
   createMiddleware<AdminApi>(async (c, next) => {
     const { role, can } = c.var.member;
-    if (role !== "admin" && !(permission && can(permission))) return failure(NOT_ALLOWED, 403);
+    if (role !== "admin" && !(permission && can(permission))) return failure(refusal, 403);
     await next();
   });
-export const allowed = (permission: Permission) => [...forTeam, requirePermission(permission)] as const;
+export const allowed = (permission: Permission, refusal?: string) =>
+  [...forTeam, requirePermission(permission, refusal)] as const;
 export const forAdmin = [...forTeam, requirePermission()] as const;
+
+/** Who is signed in, and what they may do: the admin area shows only that. */
+export function whoAmI({ var: { member } }: Context<AdminApi>) {
+  return json({ ok: true, role: member.role, uid: member.userId, perms: member.permissions });
+}

@@ -73,10 +73,15 @@ export interface AiEnv extends KeySecrets {
 export type SavedKeys = Partial<Record<Provider, { key: string; on?: boolean }[]>>;
 export type ApiKeys = Record<Provider, string[]>;
 
+/** The keys that were set as secrets of the Worker. */
+export function secretKeys(env: AiEnv, provider: Provider): string[] {
+  const secret = SECRETS[provider];
+  return [env[secret], ...NUMBERED.map((number) => env[`${secret}_${number}`])].flatMap(listOf);
+}
+
 export function apiKeys(env: AiEnv, saved: SavedKeys | null): ApiKeys {
   const keysOf = (provider: Provider) => {
-    const secret = SECRETS[provider];
-    const own = [env[secret], ...NUMBERED.map((number) => env[`${secret}_${number}`])].flatMap(listOf);
+    const own = secretKeys(env, provider);
     const rows = saved?.[provider];
     const added = (Array.isArray(rows) ? rows : []).filter(({ on }) => on !== false).map(({ key }) => key);
     return [...new Set([...own, ...added])];

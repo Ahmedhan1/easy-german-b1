@@ -197,7 +197,7 @@ export function neutral(value: unknown): unknown {
     .replace(/^r[\da-f]{20}$/, "<run>")
     .replace(/\b([\da-f]{64}|[\da-f]{48})\b/g, "<token>")
     .replace(/^([A-Z2-9]{4}-){3}[A-Z2-9]{4}$/, "<licence>")
-    .replace(/^DD-([ABC][12])-\w{5}-\w{5}$/, "<certificate $1>")
+    .replace(/^DD-([ABC][12]|PT)-\w{5}-\w{5}$/, "<certificate $1>")
     .replace(/\d{4}-\d\d-\d\dT[\d:.]+Z/g, "<time>");
 }
 

@@ -9,10 +9,10 @@ const isRefusedKey = (status: number) => status === 401 || status === 403;
 
 /** Until when a key rests in this Worker: a minute over its limit, an hour when it is refused. */
 const restingUntil = new Map<string, number>();
+export const isRested = (key: string) => (restingUntil.get(key) ?? 0) < Date.now();
 
 /** Rested keys first, beginning anywhere among them, so that all keys get their share. */
 function inTurn(keys: readonly string[]): string[] {
-  const isRested = (key: string) => (restingUntil.get(key) ?? 0) < Date.now();
   const rested = keys.filter(isRested);
   const first = Math.floor(Math.random() * rested.length);
   return [...rested.slice(first), ...rested.slice(0, first), ...keys.filter((key) => !isRested(key))];

@@ -94,7 +94,7 @@ type Rows = RowsOf<ReturnType<typeof homeworkQueries>>;
 
 /** From when the weeks of a level count: the first level from the start of the plan, a later one from its first exercise. */
 export function levelStart(
-  { start, levels }: typeof enrollments.$inferSelect,
+  { start, levels }: Pick<typeof enrollments.$inferSelect, "start" | "levels">,
   level: Level,
   first: string | null | undefined,
 ) {

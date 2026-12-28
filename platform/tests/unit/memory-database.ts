@@ -100,11 +100,17 @@ export function memoryBucket(): R2Bucket {
       blob: async () => new Blob([file as Uint8Array<ArrayBuffer>]),
     };
   };
-  const put = async (key: string, file: Uint8Array | string, options?: R2PutOptions) =>
-    void files.set(key, { file, options });
-  const list = async () => ({
-    objects: [...files].map(([key, { file }]) => ({ key, size: file.length })),
+  const put = async (key: string, sent: Uint8Array | string | ReadableStream, options?: R2PutOptions) => {
+    const file = sent instanceof ReadableStream ? new Uint8Array(await new Response(sent).arrayBuffer()) : sent;
+    files.set(key, { file, options });
+    return { key, size: file.length };
+  };
+  const list = async ({ prefix = "" }: R2ListOptions = {}) => ({
+    objects: [...files]
+      .filter(([key]) => key.startsWith(prefix))
+      .map(([key, { file }]) => ({ key, size: file.length })),
     truncated: false,
   });
-  return { get, head, put, list } as unknown as R2Bucket;
+  const remove = async (key: string) => void files.delete(key);
+  return { get, head, put, list, delete: remove } as unknown as R2Bucket;
 }

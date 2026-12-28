@@ -6,13 +6,14 @@ import { languageOf, type StudentApi } from "../api/context";
 import { countFinished, finishedChaptersQuery } from "../progress/books";
 import { contentFile } from "../shared/content";
 import { failure, json, pdf } from "../shared/http";
+import type { Language } from "../shared/languages";
 import { LEVELS } from "../shared/levels";
 import { isLimited } from "../shared/rate-limit";
 import type { Texts } from "../shared/texts";
 import { parseJson, toInteger } from "../shared/values";
-import { BOOKS, bookFileName, bookOf, PUBLISHER_SHELF } from "../shop/books";
+import { BOOKS, type Book, bookFileName, bookOf, PUBLISHER_SHELF } from "../shop/books";
 import { isForChildren } from "../shop/packages";
-import { readManifest } from "../shop/settings";
+import { type Manifest, readManifest } from "../shop/settings";
 
 const DAY_SECONDS = 86_400;
 const DOWNLOADS_PER_DAY = 8;
@@ -26,6 +27,27 @@ const PREPARING: Texts = {
   en: "The file is being prepared, please try again later.",
   de: "Die Datei wird vorbereitet, bitte später erneut versuchen.",
 };
+
+interface Reader {
+  levels: readonly string[];
+  isTrial?: boolean;
+  /** Finished chapters of each book. */
+  done?: ReadonlyMap<number, number>;
+}
+/** Our books and those of the publishers for these levels; the free trial shows the first one. */
+export const shelves = (manifest: Manifest, { levels, isTrial = false, done }: Reader) => ({
+  pubs: isTrial ? [] : PUBLISHER_SHELF.filter(({ level }) => levels.includes(level)),
+  books: BOOKS.filter(({ band, level }) => (isTrial ? band === 1 : levels.includes(level))).map((book) => {
+    const file = manifest.get(book.band);
+    return {
+      ...book,
+      done: Math.min(book.ch, done?.get(book.band) ?? 0),
+      pdf: !isTrial && Boolean(file),
+      pages: file?.pages ?? null,
+      mb: file ? Math.round(file.bytes / 1e5) / 10 : null,
+    };
+  }),
+});
 
 /** «My books»: every book of the levels of the account, interactive and as PDF. */
 export async function library(c: Context<StudentApi>) {
@@ -41,23 +63,12 @@ export async function library(c: Context<StudentApi>) {
   const { sec } = entitlementsOf({ access, subscription, setting, isActive: student.status === "active" }, worked);
   const levels: readonly string[] = isChild ? [] : access.all ? LEVELS : access.levels;
   const done = new Map(finished.map(({ band, done: chapters }) => [band, countFinished(chapters)]));
-  const isShown = ({ band, level }: { band: number; level: string }) => (isTrial ? band === 1 : levels.includes(level));
   return json({
     ok: true,
     trial: isTrial,
     levels,
     kids: access.all || isChild || (access.paid && sec.includes("kids")),
-    pubs: isTrial ? [] : PUBLISHER_SHELF.filter(({ level }) => levels.includes(level)),
-    books: BOOKS.filter(isShown).map((book) => {
-      const file = manifest.get(book.band);
-      return {
-        ...book,
-        done: Math.min(book.ch, done.get(book.band) ?? 0),
-        pdf: !isTrial && Boolean(file),
-        pages: file?.pages ?? null,
-        mb: file ? Math.round(file.bytes / 1e5) / 10 : null,
-      };
-    }),
+    ...shelves(manifest, { levels, isTrial, done }),
   });
 }
 
@@ -70,7 +81,11 @@ export async function bookPdf(c: Context<StudentApi>) {
   const language = languageOf(c);
   const name = `pdl:${student.id}:${book.band}`;
   if (await isLimited(c.var.db, name, DOWNLOADS_PER_DAY, DAY_SECONDS)) return failure(DAILY_LIMIT[language], 429);
-  const file = await c.env.UPLOADS.get(`pdf/band${book.band}.pdf`);
+  return sendBook(c.env.UPLOADS, book, language);
+}
+
+export async function sendBook(uploads: R2Bucket, book: Book, language: Language) {
+  const file = await uploads.get(`pdf/band${book.band}.pdf`);
   return file ? pdf(file, bookFileName(book), "inline") : failure(PREPARING[language], 404);
 }
 

@@ -83,8 +83,11 @@ export async function planAsPdf(c: Context<StudentApi>) {
   const volume = c.req.query("v") ?? "";
   const isOwn = visit.access.paid && volumesOf(subscription).includes(volume);
   if (visit.student.role !== "preview" && !isOwn) return failure("plan", 403);
-  const language = c.req.query("l") || visit.student.lang || "ar";
+  return sendPlan(c.env.UPLOADS, volume, c.req.query("l") || visit.student.lang || "ar");
+}
+
+export async function sendPlan(uploads: R2Bucket, volume: string, language: string) {
   const isPlan = /^[a-z][a-z\d-]{1,12}$/.test(volume) && isLanguage(language);
-  const file = isPlan ? await c.env.UPLOADS.get(`plans/${volume}.${language}.pdf`) : null;
+  const file = isPlan ? await uploads.get(`plans/${volume}.${language}.pdf`) : null;
   return file ? pdf(file, `dabei-Deutsch-${volume}-${language}.pdf`) : failure("not found", 404);
 }
