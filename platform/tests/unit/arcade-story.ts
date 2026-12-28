@@ -1,17 +1,6 @@
 import { expect, it } from "vitest";
-import {
-  ask,
-  both,
-  change,
-  compareData,
-  type Json,
-  newKey,
-  PAYING,
-  PREVIEW,
-  readJson,
-  setUpArcade,
-  start,
-} from "./arcade-local";
+import { newKey, readJson, setUpArcade, start } from "./arcade-local";
+import { ask, both, change, compareData, type Json, PAYING, PREVIEW } from "./two-workers";
 
 interface Option {
   id: string;

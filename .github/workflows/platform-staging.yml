@@ -14,6 +14,7 @@ on:
       - "!10_platform/public/voice/**"
       - "10_platform/schema.sql"
       - "10_platform/migrations/**"
+      - "10_platform/arcade_media/**.json"
       - ".github/workflows/platform-staging.yml"
   workflow_dispatch:
 permissions: { contents: read }
@@ -36,6 +37,7 @@ jobs:
             /10_platform/migrations/
             /10_platform/content/magazine/bank.json
             /10_platform/tools/mag_load.py
+            /10_platform/arcade_media/**/*.json
             !/10_platform/public/voice/
             !/10_platform/public/learn/lv/**/*.pdf
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020  # v4

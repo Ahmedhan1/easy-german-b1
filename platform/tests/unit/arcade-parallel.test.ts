@@ -1,20 +1,6 @@
 import { expect, it } from "vitest";
-import {
-  both,
-  current,
-  EVERYBODY,
-  type Json,
-  newKey,
-  OPEN,
-  old,
-  PAYING,
-  PREVIEW,
-  saveRules,
-  setUpArcade,
-  start,
-  startBody,
-  TRAINER,
-} from "./arcade-local";
+import { newKey, OPEN, saveRules, setUpArcade, start, startBody } from "./arcade-local";
+import { both, current, EVERYBODY, type Json, old, PAYING, PREVIEW, TRAINER } from "./two-workers";
 
 /** What needs the real local database and bucket: requests at the same moment, and files. */
 setUpArcade();

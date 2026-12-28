@@ -1,8 +1,10 @@
 import { Hono } from "hono";
+import { HTTPException } from "hono/http-exception";
 import legacy from "../../../10_platform/public/_worker.js";
 import { chapterFile } from "../arcade/media";
 import { arcade } from "../arcade/routes";
 import { withMedia } from "../edge/media";
+import { reading } from "../reading/routes";
 import { shopApi } from "../shop/api";
 import { type Api, prepare, upkeep } from "./context";
 
@@ -18,7 +20,8 @@ const moved = new Hono<Api>()
   .use("/api/me/arcade/*", upkeep)
   .all("/api/shop/*", (c) => shopApi(c.req.raw, c.env, c.var.cookies))
   .get("/arcade/media/:game/:chapter/:file", chapterFile)
-  .route("/api/me/arcade", arcade);
+  .route("/api/me/arcade", arcade)
+  .route("/api/me", reading);
 
 const app = new Hono<Api>()
   .use(prepare)
@@ -30,6 +33,7 @@ const app = new Hono<Api>()
   .route("/", moved)
   .notFound((c) => existingWorker(c.req.raw, c.env, c.executionCtx))
   .onError((error) => {
+    if (error instanceof HTTPException) return error.getResponse();
     throw error;
   });
 

@@ -1,22 +1,6 @@
 import { describe, expect, it } from "vitest";
-import {
-  both,
-  change,
-  ENDED,
-  EVERYBODY,
-  type Json,
-  LAST_RUN,
-  NEWCOMER,
-  OPEN,
-  PAYING,
-  PREVIEW,
-  readJson,
-  saveProgress,
-  saveRules,
-  setUpArcade,
-  start,
-  TRAINER,
-} from "./arcade-local";
+import { LAST_RUN, OPEN, readJson, saveProgress, saveRules, setUpArcade, start } from "./arcade-local";
+import { both, change, ENDED, EVERYBODY, type Json, NEWCOMER, PAYING, PREVIEW, TRAINER } from "./two-workers";
 
 setUpArcade({ inMemory: true });
 

@@ -1,0 +1,25 @@
+import type { BatchItem, BatchResponse } from "drizzle-orm/batch";
+import type { Context } from "hono";
+import { type StudentApi, studentOf } from "../api/context";
+import { refuse } from "../api/refuse";
+import { accessOf, accessQueries, settingReader } from "./student-access";
+
+type Query = BatchItem<"sqlite">;
+
+/**
+ * The signed-in student, what they may open, and the rows of `queries`: all from one batch, because every separate query
+ * costs its own way to the database.
+ */
+export async function studentVisit<const Queries extends readonly Query[]>(
+  c: Context<StudentApi>,
+  { settings = [], queries }: { settings?: readonly string[]; queries: Queries },
+) {
+  const { db, session, cookies } = c.var;
+  const first = accessQueries(db, session, settings);
+  const [accounts, settingRows, [subscription], [trial], ...rows] = await db.batch([...first, ...queries]);
+  const student = studentOf(c, accounts) ?? refuse("login", 401);
+  const setting = settingReader(settingRows);
+  const access = await accessOf(student, { setting, subscription, trial }, { secret: c.env.SECRET, cookies });
+  // TypeScript loses the types of the queries behind the first four
+  return { student, access, setting, rows: rows as unknown as BatchResponse<Queries> };
+}

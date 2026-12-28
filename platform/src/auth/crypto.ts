@@ -7,10 +7,19 @@ function base64Url(buffer: ArrayBuffer): string {
     .replace(/=+$/, "");
 }
 
+/** The key of the last secret, ready to use: every request checks at least one signature. */
+let signingKey: { secret: string; key: CryptoKey } | undefined;
+
+async function signingKeyOf(secret: string): Promise<CryptoKey> {
+  if (signingKey?.secret === secret) return signingKey.key;
+  const algorithm = { name: "HMAC", hash: "SHA-256" };
+  const key = await crypto.subtle.importKey("raw", encoder.encode(secret), algorithm, false, ["sign"]);
+  signingKey = { secret, key };
+  return key;
+}
+
 export async function hmac(secret: string, message: string): Promise<string> {
-  const key = await crypto.subtle.importKey("raw", encoder.encode(secret), { name: "HMAC", hash: "SHA-256" }, false, [
-    "sign",
-  ]);
+  const key = await signingKeyOf(secret);
   return base64Url(await crypto.subtle.sign("HMAC", key, encoder.encode(message)));
 }
 
