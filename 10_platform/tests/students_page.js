@@ -16,7 +16,7 @@ const call = async (u, b, c, raw) => { const r = await fetch(L + u, { method: b 
   const b = await chromium.launch(), errs = [];
   try {
     const c = await b.newContext({ viewport: { width: 1366, height: 900 } }), p = await c.newPage(); p.on('pageerror', (e) => e.message === 'gis is not defined' || errs.push(e.message));
-    await p.goto(L + '/admin/'); await p.fill('#pw', 'local-test-pass-123'); await p.click('#lf button'); await p.waitForSelector('.kpi');
+    await p.goto(L + '/admin/'); await p.fill('#pw', 'local-test-pass-123'); await p.click('#lf button:not(#lts button)'); await p.waitForSelector('.kpi');
     const list = async () => { await p.click('.side [data-v="students"]'); await p.waitForSelector('#stT'); await p.fill('#flt', email); }, row = `#stT tr:has([data-sfile="${id}"])`;
     for (const round of [1, 2]) {   // the second time the list is drawn again on the same page
       await list(); await p.click(`${row} [data-desk1]`); await p.waitForSelector('#dkV', { timeout: 15000 }).catch(() => {}); ok(`round ${round}: «صفحته» opens the page of the student`, await p.locator('#dkV').count() === 1 && (await p.innerText('#view, #V, main').catch(() => p.innerText('body'))).includes('Damit1'));

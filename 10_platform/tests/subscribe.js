@@ -37,7 +37,7 @@ let pass = 0, fail = 0; const ok = (n, c, x = '') => { c ? pass++ : fail++; cons
     ok('second subscription request refused while one is checked', dup === 409, String(dup));
     // the team
     const A = await b.newContext({ viewport: { width: 1366, height: 900 } }), ap = await A.newPage(); ap.on('pageerror', (e) => e.message === 'gis is not defined' || errs.push('admin: ' + e.message));
-    await ap.goto(L + '/admin/'); await ap.fill('#pw', 'local-test-pass-123'); await ap.click('#lf button'); await ap.waitForSelector('.kpi');
+    await ap.goto(L + '/admin/'); await ap.fill('#pw', 'local-test-pass-123'); await ap.click('#lf button:not(#lts button)'); await ap.waitForSelector('.kpi');
     await ap.goto(L + '/admin/#order=' + oid.id); await ap.reload(); await ap.waitForSelector(`#o_${oid.id}`, { timeout: 15000 });
     ok('admin sees the subscription with levels / months / sessions', /اشتراك/.test(await ap.textContent(`#o_${oid.id}`)) && (await ap.$eval(`[data-pmo="${oid.id}"]`, (e) => e.value)) === '3');
     ap.once('dialog', (d) => d.accept('الإيصال مش واضح'));

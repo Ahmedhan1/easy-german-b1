@@ -102,7 +102,7 @@ const J = { 'content-type': 'application/json' };
     await c2.close();
     // #23 preview mode: exit button ends it, admin logout ends it too
     const c3 = await b.newContext({ viewport: { width: 1280, height: 800 } }), p3 = await c3.newPage(); p3.on('pageerror', (e) => e.message === 'gis is not defined' || errs.push(e.message));
-    await p3.goto(L + '/admin/'); await p3.fill('#pw', PW); await p3.click('#lf button'); await p3.waitForSelector('.kpi', { timeout: 15000 });
+    await p3.goto(L + '/admin/'); await p3.fill('#pw', PW); await p3.click('#lf button:not(#lts button)'); await p3.waitForSelector('.kpi', { timeout: 15000 });
     const pv = await p3.evaluate(() => fetch('/api/admin/preview', { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}' }).then((r) => r.json()));
     ok('#23 admin opens the preview', pv.ok, JSON.stringify(pv).slice(0, 100));
     await p3.goto(L + '/app/#home'); await p3.waitForSelector('#pvExit', { timeout: 15000 });

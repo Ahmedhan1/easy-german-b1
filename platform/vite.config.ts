@@ -70,6 +70,7 @@ export default defineConfig({
         resolve(root, "arcade/index.html"),
         resolve(root, "arcade/sternpost/index.html"),
         resolve(root, "arcade/kurier/index.html"),
+        resolve(root, "arcade/drache/index.html"),
       ],
     },
   },

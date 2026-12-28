@@ -14,7 +14,7 @@ let pass = 0, fail = 0; const ok = (n, c, x = '') => { c ? pass++ : fail++; cons
       const c = await b.newContext({ viewport: vp }); const p = await c.newPage(); p.on('pageerror', (e) => { if (!/gis is not defined/.test(e.message)) errs.push(`${dev}: ${e.message}`); });
       // the stub: a recording "plays" for 600 ms; every call is counted
       await c.addInitScript(() => { const t = setInterval(() => { if (window.DSpeak && !window.DSpeak.__stub) { window.__plays = []; window.DSpeak.speak = (lines, r, o = {}) => { window.__plays.push(lines[0][1].slice(0, 20)); setTimeout(() => o.onEnd && o.onEnd(), 600); }; window.DSpeak.__stub = 1; clearInterval(t); } }, 20); });
-      await p.goto(L + '/admin/'); await p.fill('#pw', PW); await p.click('#lf button'); await p.waitForSelector('.kpi', { timeout: 20000 });
+      await p.goto(L + '/admin/'); await p.fill('#pw', PW); await p.click('#lf button:not(#lts button)'); await p.waitForSelector('.kpi', { timeout: 20000 });
       const pv = await p.evaluate(async () => { const j = (u, b) => fetch(u, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(b) }).then((r) => r.json()); const a = await j('/api/admin/preview', {}); const l = await j('/api/me/preview-level', { level: 'A1' }); return a.ok && l.ok; });
       ok(`${dev}: preview account on A1`, pv);
       const uid = await p.evaluate(() => fetch('/api/me').then((r) => r.json()).then((j) => j.user.id)); const XK = `dd_lexam_u${uid}_A1`;

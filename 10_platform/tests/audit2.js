@@ -46,7 +46,7 @@ await openTab(p, v); await p.waitForTimeout(900); });
   }
   // admin: every view (Arabic UI)
   const ca = await b.newContext({ viewport: { width: 1366, height: 860 } }); await ca.addInitScript(INIT);
-  const pa = await ca.newPage(); await pa.goto(L + '/admin/'); await pa.waitForSelector('#pw', { state: 'visible' }); await pa.fill('#pw', ADMIN_PW); await pa.click('#lf button'); await pa.waitForSelector('.kpi', { timeout: 20000 });
+  const pa = await ca.newPage(); await pa.goto(L + '/admin/'); await pa.waitForSelector('#pw', { state: 'visible' }); await pa.fill('#pw', ADMIN_PW); await pa.click('#lf button:not(#lts button)'); await pa.waitForSelector('.kpi', { timeout: 20000 });
   const views = await pa.$$eval('.side button[data-v]', (e) => e.map((x) => x.dataset.v)); await pa.close();
   for (const v of PART && PART !== 'admin' ? [] : views) await visit(ca, `admin#${v}`, 'ar', async (p) => { await p.goto(L + '/admin/'); await p.waitForSelector('.kpi'); await p.click(`.side button[data-v="${v}"]`); await p.waitForTimeout(1200); });
   await ca.close(); await b.close();

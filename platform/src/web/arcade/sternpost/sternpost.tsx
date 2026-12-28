@@ -3,6 +3,7 @@ import { useLanguage, useTexts } from "../../lib/language";
 import { read } from "../../lib/storage";
 import { ArcadeOnly } from "../game-page";
 import { Synth } from "../synth";
+import { utcDay } from "../today";
 import { Flight } from "./flight";
 import { PORTS } from "./letters";
 import {
@@ -19,7 +20,6 @@ import {
   shuffle,
   stampsOf,
   type Trip,
-  utcDay,
 } from "./route";
 import { Telegram } from "./telegram";
 import { STAR_TEXTS } from "./texts";

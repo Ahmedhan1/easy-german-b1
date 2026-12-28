@@ -1,4 +1,8 @@
 import { describe, expect, test } from "vitest";
+import { afterStage, checkedCampaign, isOpen, rankOfFlight, stageOf } from "../../src/web/arcade/drache/campaign";
+import { Flight, type FlightEvent, type Plan } from "../../src/web/arcade/drache/flight";
+import { followLight, newGrid, turned } from "../../src/web/arcade/drache/light";
+import { MISSIONS } from "../../src/web/arcade/drache/missions";
 import {
   afterRide,
   isUnlocked,
@@ -151,5 +155,104 @@ describe("Sternpost", () => {
     expect(stampsOf(after.medals["0"])).toEqual([true, true, true]);
     expect(countStamps(after)).toBe(3);
     expect(arrive(log, { ...planTrip("review", [3]), points: 50 })).toBe(log);
+  });
+});
+
+describe("Drachenflug", () => {
+  /** Flies to the end: through rings, crystals and the gate that `pick` names. */
+  function flyThrough(plan: Plan, pick: (answer: string, wrong: string) => string) {
+    const events: FlightEvent[] = [];
+    let isOver = false;
+    const flight = new Flight(plan, (event) => {
+      events.push(event);
+      if (event.is === "end") isOver = true;
+    });
+    flight.begin();
+    for (let time = 0; !isOver && time < LONG_ENOUGH_S; time += FRAME_S) {
+      const last = events.at(-1);
+      if (last?.is === "powers") flight.goOnWith(flight.realm);
+      const answer = flight.mission?.answer ?? "";
+      const wrong = flight.things.find(({ name }) => name && name !== answer)?.name ?? "";
+      if (flight.isAtGates) flight.takeGate(flight.things.findIndex(({ name }) => name === pick(answer, wrong)));
+      else {
+        const next = flight.things.find(({ kind }) => kind === (flight.kind === "crystals" ? "crystal" : "ring"));
+        if (next) flight.steer(next.x, next.y);
+        if (flight.things.some(({ kind, z }) => kind === "mine" && z > -20)) flight.fire();
+        if (flight.things.some(({ kind, z }) => kind === "mine" && z > -6)) flight.raiseShield();
+      }
+      flight.step(FRAME_S);
+    }
+    return { flight, events };
+  }
+  const right = (answer: string) => answer;
+  const stageFlight = (index: number, hero: number, way = -1) => ({ stage: stageOf(index), hero, way, stars: 0 });
+
+  test("three choices of a power and nine right gates bring the rider home", () => {
+    const { flight, events } = flyThrough({ pace: "normal", seed: 5 }, right);
+    expect(events.at(-1)).toEqual({ is: "end", isWon: true });
+    expect(events.filter(({ is }) => is === "powers")).toHaveLength(2);
+    expect(flight.mistakes).toEqual([]);
+    expect(events.filter((event) => event.is === "answered" && event.isRight)).toHaveLength(9);
+  });
+  test("a wrong gate costs a heart and is shown at the end with its answer", () => {
+    const { flight, events } = flyThrough({ pace: "normal", seed: 5 }, (_, wrong) => wrong);
+    expect(events.at(-1)).toEqual({ is: "end", isWon: false });
+    expect(flight.hearts).toBe(0);
+    expect(flight.mistakes[0]).toMatch(/^Finde .+ → .$/);
+  });
+  test("the daily flight brings the same calls to everybody", () => {
+    const calls = () =>
+      flyThrough({ pace: "daily", seed: 20261228 }, right).events.flatMap((event) =>
+        event.is === "answered" ? [event.line] : [],
+      );
+    expect(calls()).toEqual(calls());
+  });
+  test("every stage in the air can be won, a boss on both ways", () => {
+    for (let index = 0; index < 18; index++) {
+      const { kind } = stageOf(index);
+      if (kind === "riddle" || kind === "light") continue;
+      for (const way of kind === "boss" ? [0, 1] : [-1]) {
+        const hero = kind === "mines" ? 1 : kind === "boss" ? 2 : 0;
+        expect(flyThrough(stageFlight(index, hero, way), right).events.at(-1), `stage ${index + 1}`).toEqual({
+          is: "end",
+          isWon: true,
+        });
+      }
+    }
+  });
+  test("every call has one answer; wrong words are never the answer", () => {
+    for (const { answer, wrong = [] } of MISSIONS.flat()) expect(wrong).not.toContain(answer);
+    expect(MISSIONS.map((realm) => realm.length)).toEqual([8, 8, 8]);
+  });
+  test("the light gets through only when every tile of its way is turned right", () => {
+    for (const realm of [0, 1, 2]) {
+      const grid = newGrid(realm);
+      expect(followLight(grid).isThrough).toBe(false);
+      for (const tile of grid.path)
+        for (let turns = 0; turns < 4 && !isRight(grid, tile); turns++)
+          grid.tiles[tile] = turned(grid.tiles[tile] ?? [0, 0]);
+      expect(followLight(grid)).toEqual({ lit: new Set(grid.path), isThrough: true });
+    }
+  });
+  /** Whether the light gets as far as this tile and past it. */
+  function isRight(grid: ReturnType<typeof newGrid>, tile: number) {
+    const { lit, isThrough } = followLight(grid);
+    const next = grid.path[grid.path.indexOf(tile) + 1];
+    return next === undefined ? isThrough : lit.has(tile) && lit.has(next);
+  }
+  test("a stage opens the next one, stars are never lost, a lost stage changes nothing", () => {
+    const fresh = checkedCampaign("broken", null);
+    expect([isOpen(fresh, 0), isOpen(fresh, 1)]).toEqual([true, false]);
+    const once = afterStage(fresh, stageOf(0), 3, -1);
+    expect(isOpen(once, 1)).toBe(true);
+    expect(afterStage(once, stageOf(0), 1, -1).stars[0]).toBe(3);
+    expect(afterStage(once, stageOf(5), 0, 1)).toEqual(once);
+    expect(afterStage(once, stageOf(5), 1, 1).ways).toEqual([1, -1, -1]);
+  });
+  test("a way without a won boss is not believed", () => {
+    expect(checkedCampaign(Array(18).fill(0), [1, 1, 1]).ways).toEqual([-1, -1, -1]);
+  });
+  test("three stars need four hearts and no mistake", () => {
+    expect([rankOfFlight(1, 0), rankOfFlight(3, 0), rankOfFlight(4, 1), rankOfFlight(4, 0)]).toEqual([1, 2, 2, 3]);
   });
 });

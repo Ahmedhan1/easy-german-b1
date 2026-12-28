@@ -20,7 +20,7 @@ let pass = 0, fail = 0; const ok = (n, c, x = '') => { c ? pass++ : fail++; cons
     ok('subscription order created (EGP, test only)', ord.ok && ord.order.total === 2999, JSON.stringify(ord).slice(0, 160));
     const id = ord.order.id, uid = sql(`SELECT id FROM users WHERE email = '${email}'`)[0].id;
     const A = await b.newContext({ viewport: { width: 1366, height: 900 } }), ap = await A.newPage(); ap.on('pageerror', (e) => e.message === 'gis is not defined' || errs.push('admin: ' + e.message));
-    await ap.goto(L + '/admin/'); await ap.fill('#pw', 'local-test-pass-123'); await ap.click('#lf button'); await ap.waitForSelector('.kpi');
+    await ap.goto(L + '/admin/'); await ap.fill('#pw', 'local-test-pass-123'); await ap.click('#lf button:not(#lts button)'); await ap.waitForSelector('.kpi');
     const aapi = (u, d) => ap.evaluate(([u, d]) => fetch('/api/admin/' + u, d ? { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(d) } : {}).then(async (r) => ({ status: r.status, ...(await r.json()) })), [u, d]);
     const r1 = await aapi('shop/order', { id, action: 'approve', levels: ['B1'], months: 3, sessions: 12 });
     ok('confirmed payment enrols even when the books site fails, and says so', r1.ok && r1.books_ok === false, JSON.stringify(r1).slice(0, 160));

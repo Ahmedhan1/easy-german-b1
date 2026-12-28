@@ -9,7 +9,7 @@ let pass = 0, fail = 0; const ok = (name, cond, extra = '') => { cond ? pass++ :
   const b = await chromium.launch();
   try {
     const a = await (await b.newContext()).newPage();
-    await a.goto(L + '/admin/'); await a.waitForSelector('#pw', { state: 'visible' }); await a.fill('#pw', PW); await a.click('#lf button'); await a.waitForSelector('.kpi');
+    await a.goto(L + '/admin/'); await a.waitForSelector('#pw', { state: 'visible' }); await a.fill('#pw', PW); await a.click('#lf button:not(#lts button)'); await a.waitForSelector('.kpi');
     // ---- UI-15 ----
     const sp = await (await b.newContext()).newPage(); await sp.goto(L + '/account/'); const ts = String(Date.now()).slice(-7), errs = [];
     const reg = await sp.evaluate((ts) => fetch('/api/auth/register', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ first_name: 'Wort', last_name: 'Start', phone: '0105' + ts, email: 'uifix' + ts + '@example.com', password: 'secret123', lang: 'en' }) }).then((r) => r.json()), ts);

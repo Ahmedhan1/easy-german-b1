@@ -23,7 +23,7 @@ const sec = (t) => { const [m, s] = String(t).split(':').map(Number); return m *
       await p.fill('#fR [name=first_name]', 'Hana'); await p.fill('#fR [name=last_name]', 'Samir'); await p.fill('#fR [name=phone]', '0106' + ts.slice(-7)); await p.fill('#fR [name=email]', em); await p.fill('#fR [name=password]', 'secret123');
       await p.click('#bR'); await p.waitForURL(/\/app\//, { timeout: 20000 });
       const uid = sql(`SELECT id FROM users WHERE email = '${em}'`)[0].id;
-      const A = await c.newPage(); await A.goto(L + '/admin/'); await A.fill('#pw', process.env.ADMIN_PW || 'local-test-pass-123'); await A.click('#lf button'); await A.waitForSelector('.kpi', { timeout: 20000 });
+      const A = await c.newPage(); await A.goto(L + '/admin/'); await A.fill('#pw', process.env.ADMIN_PW || 'local-test-pass-123'); await A.click('#lf button:not(#lts button)'); await A.waitForSelector('.kpi', { timeout: 20000 });
       await A.evaluate((uid) => fetch('/api/admin/students', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id: uid, action: 'enroll', levels: ['A1'], package: 'test', months: 1, sessions: 0, trainer_id: '' }) }).then((x) => x.json()), uid);
       await A.close();
       await p.evaluate(() => fetch('/api/me/assignments'));

@@ -1,3 +1,4 @@
+import { utcDay } from "../today";
 import { PORTS } from "./letters";
 
 /** The rules of the game, apart from the screen. */
@@ -26,9 +27,6 @@ export const MESSAGES: Message[] = PORTS.flatMap(({ letters }, port) =>
   })),
 );
 export const messageOf = (id: number) => MESSAGES[id] as Message;
-
-/** The daily flight changes at midnight UTC, for everybody at once. */
-export const utcDay = (date = new Date()) => date.toISOString().slice(0, 10);
 
 /** The same row of numbers for the same day. */
 function dailyRandom(day: string): Random {

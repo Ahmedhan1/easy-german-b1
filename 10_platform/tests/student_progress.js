@@ -34,7 +34,7 @@ const ratio = (sel) => { const e = document.querySelector(sel); if (!e) return 0
   t('after the last exercise the way on is offered', (await p.locator('#ddBar [data-dd=next]').count()) === 1, await p.locator('#ddBar').innerText());
   d = await day(1); t('the chapter counts now', d.day.tasks.find((x) => x.k === 'book').ok === true, d.day.tasks.find((x) => x.k === 'book'));
   // the trainer
-  const q = await ctx({ viewport: { width: 1280, height: 900 } }); await q.goto(L + '/admin/'); await q.fill('#em', T.login); await q.fill('#pw', T.password); await q.click('#lf button'); await q.waitForSelector('.dkC, .dkG', { timeout: 20000 });
+  const q = await ctx({ viewport: { width: 1280, height: 900 } }); await q.goto(L + '/admin/'); await q.fill('#em', T.login); await q.fill('#pw', T.password); await q.click('#lf button:not(#lts button)'); await q.waitForSelector('.dkC, .dkG', { timeout: 20000 });
   await q.goto('about:blank'); await q.goto(`${L}/admin/#st/${uid}/prog`); await q.waitForSelector('.dkT', { timeout: 20000 }); let txt = await q.locator('#dkV').innerText();
   t('the trainer reads where the student stands', /اليوم 5 من/.test(txt) && /سابق الجدول بيوم واحد/.test(txt) && !/متأخر/.test(txt) && !/undefined|NaN|\[object/.test(txt), txt.slice(0, 400));
   const row = (s) => q.locator('.dkT', { hasText: s }).first(), lesson = q.locator(`.dkT[data-key^="1/"]`, { hasText: 'عملها مرتين' }).first(); t('tries with the first and the best result', /أول مرة 50%، أحسن مرة 100%/.test(await lesson.innerText()), await lesson.innerText());

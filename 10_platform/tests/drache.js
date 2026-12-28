@@ -7,7 +7,7 @@ assert(["localhost","127.0.0.1"].includes(new URL(baseURL).hostname));
 const p=await browser.newPage({baseURL,viewport:{width:390,height:844},hasTouch:true,isMobile:true,deviceScaleFactor:1});
 await p.route('**/*',r=>new URL(r.request().url()).origin===baseURL?r.continue():r.abort());
 p.setDefaultTimeout(6000);
-await p.goto('/admin/');await p.fill('#pw','local-test-pass-123');await p.click('#lf button');await p.waitForSelector('.kpi');
+await p.goto('/admin/');await p.fill('#pw','local-test-pass-123');await p.click('#lf button:not(#lts button)');await p.waitForSelector('.kpi');
 assert.equal(await p.evaluate(()=>fetch('/api/admin/preview',{method:'POST'}).then(r=>r.status)),200);
 const errs=[];
 p.on("pageerror",e=>errs.push(e.message));

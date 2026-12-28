@@ -28,11 +28,11 @@ const call = (p, u, m, d) => p.evaluate(async ([u, m, d]) => { const r = await f
     await call(s, '/api/me/messages', 'POST', { body: 'سؤال عن الواجب' }); await s.context().close(); }
   for (const dev of ['desk', 'mob']) {
     // admin: every page
-    const a = await page(b, dev, `admin/${dev}`); await a.goto(L + '/admin/'); await a.fill('#pw', ADMIN_PW); await a.click('#lf button'); await a.waitForSelector('.kpi');
+    const a = await page(b, dev, `admin/${dev}`); await a.goto(L + '/admin/'); await a.fill('#pw', ADMIN_PW); await a.click('#lf button:not(#lts button)'); await a.waitForSelector('.kpi');
     for (const v of await a.$$eval('.side button[data-v]', (x) => x.map((y) => y.dataset.v))) { await go(a, `.side button[data-v="${v}"]`); await a.waitForTimeout(1200); await shot(a, `admin_${dev}_${v}`); }
     await a.context().close();
     // trainer
-    const t = await page(b, dev, `trainer/${dev}`); await t.goto(L + '/admin/'); await t.fill('#em', tEmail); await t.fill('#pw', 'trainerpass123'); await t.click('#lf button'); await t.waitForSelector('.side button[data-v]', { state: 'attached' }); await t.waitForTimeout(800);
+    const t = await page(b, dev, `trainer/${dev}`); await t.goto(L + '/admin/'); await t.fill('#em', tEmail); await t.fill('#pw', 'trainerpass123'); await t.click('#lf button:not(#lts button)'); await t.waitForSelector('.side button[data-v]', { state: 'attached' }); await t.waitForTimeout(800);
     for (const v of await t.$$eval('.side button[data-v]', (x) => x.map((y) => y.dataset.v))) { await go(t, `.side button[data-v="${v}"]`); await t.waitForTimeout(1200); await shot(t, `trainer_${dev}_${v}`); }
     await t.context().close();
     // students

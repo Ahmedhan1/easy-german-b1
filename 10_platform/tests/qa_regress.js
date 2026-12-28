@@ -9,7 +9,7 @@ let pass = 0, fail = 0; const ok = (name, cond, extra = '') => { cond ? pass++ :
 (async () => {
   const b = await chromium.launch(); const c = await b.newContext(); const p = await c.newPage(); const dialogs = [];
   p.on('dialog', (d) => { dialogs.push(d.message()); d.dismiss(); }); const perr = []; p.on('pageerror', (e) => e.message === 'gis is not defined' || perr.push(String(e.message).slice(0, 160)));
-  await p.goto(L + '/admin/'); await p.waitForSelector('#pw', { state: 'visible' }); await p.fill('#pw', PW); await p.click('#lf button'); await p.waitForSelector('.kpi');
+  await p.goto(L + '/admin/'); await p.waitForSelector('#pw', { state: 'visible' }); await p.fill('#pw', PW); await p.click('#lf button:not(#lts button)'); await p.waitForSelector('.kpi');
   const api = (path, body, m) => p.evaluate(([path, body, m]) => fetch('/api/admin/' + path, { method: m || (body ? 'POST' : 'GET'), headers: { 'content-type': 'application/json' }, body: body ? JSON.stringify(body) : undefined }).then((r) => r.json()), [path, body, m]);
   // a fresh student
   const ts = String(Date.now()).slice(-7), sc = await b.newContext(), sp = await sc.newPage(); await sp.goto(L + '/account/');

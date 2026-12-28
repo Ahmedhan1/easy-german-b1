@@ -139,7 +139,7 @@ if (!complete.includes(preloads)) throw new Error("app/index.html: unexpected HT
 writeFileSync(join(TARGET, "app/index.html"), complete);
 
 // nothing of the admin area and of the arcade can be shown before somebody has signed in
-for (const page of ["admin", "arcade", "arcade/sternpost", "arcade/kurier"]) {
+for (const page of ["admin", "arcade", "arcade/sternpost", "arcade/kurier", "arcade/drache"]) {
   const file = join(TARGET, page, "index.html");
   const html = readFileSync(file, "utf8").replace('<div id="root"></div>', (root) => before + root);
   writeFileSync(file, withRetry(html));

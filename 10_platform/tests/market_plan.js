@@ -15,7 +15,7 @@ if(!['127.0.0.1','localhost'].includes(new URL(baseURL).hostname)) throw Error('
   const set=body=>api(a,'admin/settings',body,'PUT');
   let saved, published=[];
   try {
-    await a.goto('/admin/'); await a.fill('#pw',process.env.ADMIN_PW||'local-test-pass-123');await a.click('#lf button');
+    await a.goto('/admin/'); await a.fill('#pw',process.env.ADMIN_PW||'local-test-pass-123');await a.click('#lf button:not(#lts button)');
     await a.waitForSelector('#activityToday');saved=await api(a,'admin/settings');
     await a.click('[data-v=settings]');await a.waitForSelector('#paPlan');
     await a.selectOption('#paPlan','pro'); assert.equal(await a.isChecked('[data-sec=interview]'),true);
