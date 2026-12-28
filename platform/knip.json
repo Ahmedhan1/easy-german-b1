@@ -3,6 +3,8 @@
   "entry": [
     "src/web/main.tsx!",
     "src/web/admin/main.tsx!",
+    "src/web/arcade/main.tsx!",
+    "src/web/arcade/*/main.tsx!",
     "src/web/hold-forms.ts!",
     "src/web/inline.ts!",
     "scripts/*.ts"

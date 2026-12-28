@@ -1,9 +1,10 @@
-/** The scripts and styles of /build/ that a deploy has replaced, or not yet brought here (scripts/keep-build.ts). */
+/** The scripts, styles and pictures of /build/ that a deploy has replaced, or not yet brought here (scripts/keep-build.ts). */
 export const BUILD_TYPES: Record<string, string> = {
   js: "text/javascript; charset=utf-8",
   css: "text/css; charset=utf-8",
+  webp: "image/webp",
 };
-const BUILD_FILE = /^\/(build\/[\w-]+-[\w-]{8}\.(?:js|css))$/;
+const BUILD_FILE = /^\/(build\/[\w-]+-[\w-]{8}\.(?:js|css|webp))$/;
 
 export const buildKey = (pathname: string): string | undefined => BUILD_FILE.exec(pathname)?.[1];
 

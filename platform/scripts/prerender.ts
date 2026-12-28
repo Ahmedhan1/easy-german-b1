@@ -138,10 +138,12 @@ const complete = appPage.replace("<script", () => `${preloads}<script`);
 if (!complete.includes(preloads)) throw new Error("app/index.html: unexpected HTML");
 writeFileSync(join(TARGET, "app/index.html"), complete);
 
-// nothing of the admin area can be shown before somebody has signed in
-const adminPage = join(TARGET, "admin/index.html");
-const adminHtml = readFileSync(adminPage, "utf8").replace('<div id="root"></div>', (root) => before + root);
-writeFileSync(adminPage, withRetry(adminHtml));
+// nothing of the admin area and of the arcade can be shown before somebody has signed in
+for (const page of ["admin", "arcade", "arcade/sternpost", "arcade/kurier"]) {
+  const file = join(TARGET, page, "index.html");
+  const html = readFileSync(file, "utf8").replace('<div id="root"></div>', (root) => before + root);
+  writeFileSync(file, withRetry(html));
+}
 
 // after a deployment the Worker still serves these from the bucket, for pages that are open; it knows them by their names
 for (const name of readdirSync(join(TARGET, "build")))

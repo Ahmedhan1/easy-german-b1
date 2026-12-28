@@ -67,25 +67,6 @@ const shot = (p, name) => process.env.SHOTS && p.screenshot({ path: process.env.
     assert.deepEqual(uploads,[]);
     assert(await p.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth));
     console.log('PASS private rehearsal advice, separate drafts and phone width');
-    await p.goto(base+'/arcade/');
-    await p.waitForFunction(()=>typeof window.arcadeRecall === 'function');
-    await p.evaluate(()=>{
-      const host=document.body.prepend.bind(document.body), div=document.createElement('section');
-      div.id='testReview'; host(div);
-      window.arcadeRecall(div,['eins','zwei','drei'].map((de,i)=>({de,en:String(i+1)})));
-    });
-    const review=p.locator('#testReview'), prompt=review.locator('[role=status]');
-    await review.locator('summary').click();
-    const first=await prompt.textContent();
-    for(let i=0;i<4;i++){
-      const word=await prompt.textContent();
-      if(i===3)assert.equal(word,first);
-      const value={eins:1,zwei:2,drei:3}[word];
-      await review.getByRole('button',{name:String(i ? value : value%3+1),exact:true}).click();
-      await review.locator('button').click();
-    }
-    assert.match(await prompt.textContent(),/^2\/3/);
-    console.log('PASS incorrect word repeats and first-try score is preserved');
     await p.evaluate(()=>localStorage.setItem('dd_kurier_v1',JSON.stringify({repair:{'der Tisch':2}})));
     await p.goto(base+'/arcade/kurier/');
     await p.click('#repair');

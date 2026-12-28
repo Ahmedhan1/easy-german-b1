@@ -71,6 +71,12 @@ let fails = 0, passes = 0; const ok = (c, m) => { if (c) { passes++; console.log
     for (let i = 0; i < 5; i++) await nx();      // pa_depart, m_run, m_null, pa_glitch, m_end
     await p.waitForSelector('.deb', { timeout: 15000 }); await shot('11_debrief');
     ok(/RE|Wie bitte/.test(await p.textContent('.deb')), `${name}: debrief with phrases`);
+    // the memory round of the debrief: a wrong word comes again at the end, the score counts first tries
+    const words = await p.evaluate(() => fetch('/arcade/media/last60/c1/chapter.json').then((r) => r.json()).then((ch) => Object.fromEntries(ch.glossary.map((g) => [g.de, [g.ar, g.en]]))));
+    const recall = p.locator('.recall'), prompt = recall.locator('[role=status]'), choice = recall.locator('.choices button'); await recall.locator('summary').click();
+    const firstWord = await prompt.textContent(); let turns = 0, again = false;
+    for (; words[await prompt.textContent()]; turns++) { const w = await prompt.textContent(), all = await choice.allTextContents(), right = all.findIndex((x) => words[w].includes(x)); again = turns > 0 && w === firstWord; await choice.nth(turns ? right : (right + 1) % 3).click(); await choice.first().click(); }
+    const score = await prompt.textContent(); ok(again && score.startsWith(`${turns - 2}/${turns - 1} `), `${name}: memory round repeats the wrong word at the end and counts first tries (${score})`);
     const st = await p.evaluate(() => fetch('/api/me/arcade').then((r) => r.json())); const last = st.arcade.runs[0];
     ok(last.status === 'completed' && last.state.choice === 'run' && last.state.tries === 4 && last.state.hints === 1, `${name}: run stored as completed with choice/tries/hints (${last.status}, ${last.state.choice}, ${last.state.tries}, ${last.state.hints})`);
     ok(TW.seen.length > 0 && !TW.hits.length, `${name}: toasts never cover a control (PQ-21; ${TW.seen.length} shown) ${TW.hits.slice(0, 3).join(' | ')}`);

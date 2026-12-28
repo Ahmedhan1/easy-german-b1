@@ -1,10 +1,11 @@
-// Run from 10_platform: node tests/adminmobile.js  (needs the site on :8788)
+// Run from 10_platform: node tests/adminmobile.js  (needs the site on :8788; makes its own student)
 // Audit #45/#44/#30: the admin panel works from a phone – one menu button opens the sections as big buttons, every table
 // becomes labelled cards (nothing cut off, no sideways scrolling), menu names are not duplicated. Desktop keeps the side menu.
 const { chromium, devices } = require('playwright');
 const L = process.env.BASE || 'http://127.0.0.1:8788', PW = process.env.ADMIN_PW || 'local-test-pass-123';
 let pass = 0, fail = 0; const ok = (name, cond, extra = '') => { cond ? pass++ : fail++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (extra ? ' — ' + extra : '')); };
 (async () => {
+  await require('./fixture').ensureStudent(L);   // the students table needs somebody in it, also when this test is the first of its run
   const b = await chromium.launch(), errs = [];
   try {
     for (const [tag, opt] of [['phone', devices['Pixel 7']], ['desktop', { viewport: { width: 1366, height: 860 } }]]) {

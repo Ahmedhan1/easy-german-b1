@@ -1,0 +1,10 @@
+/*
+ * The arcade. Its style sheet and those of the stories are the ones the games always had: scenes with camera moves,
+ * light and paper are drawn there. New parts use the utilities.
+ */
+@layer theme, utilities;
+@import "tailwindcss/theme" layer(theme);
+@import "../../../../10_platform/public/arcade/arcade.css";
+@import "../../../../10_platform/public/arcade/active.css";
+@import "tailwindcss/utilities" layer(utilities) source(none) important;
+@source ".";

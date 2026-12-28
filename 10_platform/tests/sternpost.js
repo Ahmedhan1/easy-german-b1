@@ -6,6 +6,8 @@ const path='/arcade/sternpost/?lang=';
 (async()=>{
  const browser=await chromium.launch();
  const errors=[];
+ const {PORTS}=await import('../../platform/src/web/arcade/sternpost/letters.ts');
+ const answerTo=gap=>PORTS.flatMap(port=>port.letters).find(letter=>letter.gap===gap).answer;
  try{
  const p=await browser.newPage({baseURL,viewport:{width:1280,height:860}});
  p.setDefaultTimeout(7500);
@@ -35,12 +37,8 @@ const path='/arcade/sternpost/?lang=';
  await p.goto(path+'ar');await p.waitForSelector('.poster');await shot('arabic');
  await click('review');await shot('review');
  const right=async()=>{
-   const i=await p.evaluate(async()=>{
-     const {atlas}=await import('/arcade/sternpost/letters.js');
-     const gap=document.querySelector('h1').textContent;
-     const row=atlas.flatMap(a=>a[5]).find(a=>a[0]===gap);
-     return [...document.querySelectorAll('.answers b')].findIndex(b=>b.textContent===row[1]);
-   });
+   const answer=answerTo(await p.textContent('h1'));
+   const i=(await p.locator('.answers b').allTextContents()).indexOf(answer);
    assert(i>=0);await click('pick'+i);await fit();await click('next');
  };
  while(await p.locator('.answers').count())await right();
@@ -50,10 +48,7 @@ const path='/arcade/sternpost/?lang=';
    await click('port'+j);
    for(let i=0;i<6;i++){
      const gap=await p.innerText('h1');
-     const word=await p.evaluate(async()=>{
-       const {atlas}=await import('/arcade/sternpost/letters.js');
-       return atlas.flatMap(a=>a[5]).find(a=>a[0]===document.querySelector('h1').textContent)[1];
-     });
+     const word=answerTo(await p.textContent('h1'));
      lines.set(await p.innerText('.panel p'),gap.replace('…',word));
      await right();
    }

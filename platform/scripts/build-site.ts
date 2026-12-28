@@ -22,6 +22,11 @@ const TARGET = join(import.meta.dir, "../dist");
 const NOT_COPIED = new Set([
   "/_worker.js",
   "/_routes.json",
+  ...["active", "arcade", "fx", "life", "lod", "recall"].map((name) => `/arcade/${name}.js`),
+  ...["active", "arcade", "life", "lod"].map((name) => `/arcade/${name}.css`),
+  "/arcade/index.html",
+  ...["flight.css", "flight.js", "index.html", "letters.js", "sky.webp"].map((name) => `/arcade/sternpost/${name}`),
+  ...["index.html", "kurier.css", "kurier.js", "words.json"].map((name) => `/arcade/kurier/${name}`),
   "/shop/covers.js",
   "/shop/flow.css",
   "/shop/flow.js",

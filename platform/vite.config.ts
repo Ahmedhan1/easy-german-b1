@@ -18,9 +18,11 @@ const BASE =
 const sharedStyles = (): Plugin => ({
   name: "shared-styles",
   transformIndexHtml(html) {
-    const app = readFileSync(resolve(existingSite, "app/index.html"), "utf8");
+    const pages = ["app", "arcade"]
+      .map((page) => readFileSync(resolve(existingSite, page, "index.html"), "utf8"))
+      .join();
     return html.replace(/%STYLESHEET:([\w/]+)%/g, (_, name: string) => {
-      const [address] = new RegExp(`/assets/${name}\\.css\\?v=\\w+`).exec(app) ?? [];
+      const [address] = new RegExp(`/assets/${name}\\.css\\?v=\\w+`).exec(pages) ?? [];
       if (!address) throw new Error(`the style sheet ${name} of the existing site was not found`);
       return address;
     });
@@ -65,6 +67,9 @@ export default defineConfig({
         ...PAGES.map((page) => resolve(root, `.${page}index.html`)),
         resolve(root, "app/app-views.tsx"),
         resolve(root, "admin/index.html"),
+        resolve(root, "arcade/index.html"),
+        resolve(root, "arcade/sternpost/index.html"),
+        resolve(root, "arcade/kurier/index.html"),
       ],
     },
   },

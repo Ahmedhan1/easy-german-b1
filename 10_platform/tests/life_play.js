@@ -14,7 +14,7 @@ let fails = 0, passes = 0; const ok = (c, m) => { if (c) { passes++; console.log
 (async () => {
   const b = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] });
   for (const [name, opt] of [['desktop', { viewport: { width: 1366, height: 820 }, locale: 'en-US' }], ['mobile', { ...devices['Pixel 7'], locale: 'ar-EG', reducedMotion: 'reduce' }]]) {
-    const c = await b.newContext(opt), p = await c.newPage(), errs = [], mp3 = []; await c.addInitScript(() => localStorage.setItem('arc_asks', '0')); // the quick tasks have their own test: arcade_active.js
+    const c = await b.newContext(opt), p = await c.newPage(), errs = [], mp3 = []; await c.addInitScript(() => localStorage.setItem('arc_asks', '0')); await c.addInitScript(() => { const Audio = window.AudioContext; window.AudioContext = class extends Audio { constructor(...given) { super(...given); window.__sound = this; } }; }); // the quick tasks have their own test: arcade_active.js
     p.on('request', (r) => { if (/\/v_[0-9a-f]+\.mp3/.test(r.url())) mp3.push(r.url()); });
     p.on('pageerror', (e) => e.message === 'gis is not defined' || errs.push(e.message));
     p.on('console', (m) => { if (m.type() === 'error' && !/^https:\/\/challenges\.cloudflare\.com\//.test((m.location() || {}).url || '') && !/Failed to load resource|play\(\)|NotAllowedError|NotSupportedError|AbortError/.test(m.text())) errs.push(m.text()); });
@@ -151,7 +151,7 @@ let fails = 0, passes = 0; const ok = (c, m) => { if (c) { passes++; console.log
       }
     }
     // leaving the tab or the app silences the ambience; coming back brings it back
-    const snd = await p.evaluate(async () => { const st = window.__lifeSound, w = () => new Promise((r) => setTimeout(r, 300)), hide = (h) => { Object.defineProperty(document, 'hidden', { configurable: true, get: () => h }); document.dispatchEvent(new Event('visibilitychange')); };
+    const snd = await p.evaluate(async () => { const st = () => (window.__sound ? window.__sound.state : 'none'), w = () => new Promise((r) => setTimeout(r, 300)), hide = (h) => { Object.defineProperty(document, 'hidden', { configurable: true, get: () => h }); document.dispatchEvent(new Event('visibilitychange')); };
       const s0 = st(); hide(true); await w(); const s1 = st(); hide(false); await w(); return [s0, s1, st()]; });
     ok(snd[0] === 'running' && snd[1] === 'suspended' && snd[2] === 'running', `${name}: sound pauses in the background and comes back ${snd.join(' → ')}`);
     ok(!errs.length, `${name}: no script errors ${errs.slice(0, 3).join(' | ')}`);
