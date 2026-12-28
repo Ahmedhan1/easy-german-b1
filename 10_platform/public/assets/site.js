@@ -232,11 +232,11 @@ window.DD = (() => {
     document.documentElement.classList.add("has-coach");
     if (!document.querySelector('link[href="/assets/coach.css"]')) document.head.insertAdjacentHTML("beforeend", '<link rel="stylesheet" href="/assets/coach.css">');
     const CX = {
-      ar: { sub: "أونلاين · يرد بالعربي والإنجليزي والألماني", foot: "ردود آلية فورية وقد تخطئ أحيانًا – الترينر الخاص بك يراجع معك.", err: "حصلت مشكلة في الاتصال، جرّب مرة أخرى.",
+      ar: { sub: "أونلاين · يرد بالعربي والإنجليزي والألماني", foot: "ردود آلية فورية وقد تخطئ أحيانًا.", err: "حصلت مشكلة في الاتصال، جرّب مرة أخرى.",
         chips: ["صحّح لي: Ich habe gestern ins Kino gegangen.", "ما الفرق بين haben و sein في الماضي؟", "اشرحلي Akkusativ ببساطة", "كيف أقول «أريد أن أحجز موعدًا» بالألماني؟"] },
-      en: { sub: "Online · replies in English, Arabic or German", foot: "Automated instant answers can make mistakes – your trainer reviews with you.", err: "Connection problem – please try again.",
+      en: { sub: "Online · replies in English, Arabic or German", foot: "Automated instant answers can make mistakes.", err: "Connection problem – please try again.",
         chips: ["Correct me: Ich habe gestern ins Kino gegangen.", "haben or sein in the past tense?", "Explain the Akkusativ simply", "How do I say “I'd like to book an appointment”?"] },
-      de: { sub: "Online · antwortet auf Deutsch, Englisch oder Arabisch", foot: "Automatische Sofortantworten können sich irren – dein Trainer prüft mit dir.", err: "Verbindungsproblem – bitte nochmal.",
+      de: { sub: "Online · antwortet auf Deutsch, Englisch oder Arabisch", foot: "Automatische Sofortantworten können sich irren.", err: "Verbindungsproblem – bitte nochmal.",
         chips: ["Korrigier mich: Ich habe gestern ins Kino gegangen.", "Perfekt mit haben oder sein?", "Erklär mir den Akkusativ einfach", "Wie sage ich „Ich möchte einen Termin buchen“?"] },
     }[lang] || {};
     const SEND = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
@@ -276,17 +276,31 @@ window.DD = (() => {
     const split = (t) => { const a = []; const x = String(t || "").replace(/\[\[\s*go:\s*([a-z]+)\s*\]\]/gi, (_, k) => { k = k.toLowerCase(); if (SEC[k] && !a.some((y) => y[0][0] === k)) a.push([[k], SEC[k]]); return ""; }); return [x.trim(), a.slice(0, 3)]; };
     const bub = (t, a) => { const [x, b] = split(t); return row("a", fmtMsg(x) + acts(a || b)); };
     const quick = kit && GX ? `<div class="chips quick" id="coachQ">${Object.values(GX.q).map((c) => `<button type="button" dir="auto">${esc(c)}</button>`).join("")}</div>` : "";
-    let hist = []; try { hist = JSON.parse(sessionStorage.getItem("dd_coach") || "[]"); } catch {}
-    document.body.insertAdjacentHTML("beforeend", `<button class="coach-btn" id="coachBtn" type="button" aria-label="${esc(t("tr_coach"))}"><span class="av">${icon("robot")}</span><span class="lbl">${t("tr_coach")}</span></button>
-      <div class="coach${lang === "ar" ? " rtl" : ""}" id="coach" role="dialog" aria-label="${esc(t("coach_title"))}"><header><span class="av">${icon("robot")}</span><div class="tt"><b>${t("coach_title")}</b><small><i></i>${esc(CX.sub || "")}</small></div><button id="coachX" type="button" aria-label="Close">${icon("x")}</button></header>
-      <div class="msgs" id="coachMsgs" aria-live="polite">${row("a", fmtMsg(t("coach_hello")))}<div class="chips" id="coachChips">${(CX.chips || []).map((c) => `<button type="button" dir="auto">${esc(c)}</button>`).join("")}</div>
-      ${hist.map((m) => m.role === "user" ? row("u", fmtMsg(m.content)) : bub(m.content, m.a)).join("")}</div>${quick}
-      <form id="coachF"><textarea id="coachIn" rows="1" dir="auto" placeholder="${esc(kit && GX ? GX.place : t("coach_ph"))}" maxlength="1200" aria-label="${esc(t("coach_ph"))}"></textarea><button type="submit" aria-label="${esc(t("coach_send"))}">${SEND}</button></form><div class="foot">${esc(CX.foot || "")}</div></div>`);
+    // kit.log: the team looks at the platform as this student and reads the whole conversation; nothing can be sent
+    const LOG = kit && kit.log, name = LOG ? "محادثات الطالب مع المساعد" : t("tr_coach");
+    let hist = []; if (!LOG) try { hist = JSON.parse(sessionStorage.getItem("dd_coach") || "[]"); } catch {}
+    document.body.insertAdjacentHTML("beforeend", `<button class="coach-btn" id="coachBtn" type="button" aria-label="${esc(name)}"><span class="av">${icon("robot")}</span><span class="lbl">${esc(name)}</span></button>
+      <div class="coach${lang === "ar" ? " rtl" : ""}" id="coach" role="dialog" aria-label="${esc(t("coach_title"))}"><header><span class="av">${icon("robot")}</span><div class="tt"><b>${LOG ? esc(name) : t("coach_title")}</b><small>${LOG ? "للقراءة فقط" : `<i></i>${esc(CX.sub || "")}`}</small></div><button id="coachX" type="button" aria-label="Close">${icon("x")}</button></header>
+      <div class="msgs" id="coachMsgs" aria-live="polite">${LOG ? "" : `${row("a", fmtMsg(t("coach_hello")))}<div class="chips" id="coachChips">${(CX.chips || []).map((c) => `<button type="button" dir="auto">${esc(c)}</button>`).join("")}</div>`}
+      ${hist.map((m) => m.role === "user" ? row("u", fmtMsg(m.content)) : bub(m.content, m.a)).join("")}</div>${LOG ? "</div>" : `${quick}
+      <form id="coachF"><textarea id="coachIn" rows="1" dir="auto" placeholder="${esc(kit && GX ? GX.place : t("coach_ph"))}" maxlength="1200" aria-label="${esc(t("coach_ph"))}"></textarea><button type="submit" aria-label="${esc(t("coach_send"))}">${SEND}</button></form><div class="foot">${esc(CX.foot || "")}</div></div>`}`);
     const box = $("#coachMsgs"), inp = $("#coachIn"), btn = $("#coachF button"), panel = $("#coach"), fab = $("#coachBtn");
     if (hist.length) $("#coachChips").remove();
-    const open = (o) => { panel.classList.toggle("open", o); fab.classList.toggle("hide", o); if (o) { box.scrollTop = 1e6; setTimeout(() => inp.focus(), 50); } };
+    const open = (o) => { panel.classList.toggle("open", o); fab.classList.toggle("hide", o); if (o) { box.scrollTop = 1e6; setTimeout(() => (inp || $("#coachX")).focus(), 50); if (LOG && !box.childElementCount) older(); } };
     fab.onclick = () => open(true); $("#coachX").onclick = () => open(false);
     document.addEventListener("keydown", (e) => { if (e.key === "Escape" && panel.classList.contains("open")) open(false); });
+    // one page of the conversation, older ones above it on demand; the time stands over every question (Cairo)
+    let first = 0; const older = async () => {
+      $("#coachOld")?.remove(); box.insertAdjacentHTML("afterbegin", `<p class="when" id="coachLd">جارٍ التحميل…</p>`);
+      const r = await kit.log(first).catch(() => null), ok = r && r.ok, end = !first; $("#coachLd").remove(); const was = box.scrollHeight;
+      const when = (x) => new Date(x).toLocaleString("ar-EG-u-nu-latn", { dateStyle: "medium", timeStyle: "short", timeZone: "Africa/Cairo" });
+      const L = ok ? r.items : []; if (L.length) first = L[0].id;
+      box.insertAdjacentHTML("afterbegin", (!ok || r.more ? `<div class="chips" id="coachOld"><button type="button">${ok ? "رسائل أقدم" : "لم تُفتح المحادثة. جرّب مرة أخرى"}</button></div>` : "")
+        + (ok && end && !L.length ? `<p class="when">لا توجد رسائل محفوظة من هذا الطالب للمساعد حتى الآن.</p>` : "")
+        + L.map((m) => `<p class="when">${esc(when(m.at))}</p>` + row("u", fmtMsg(m.q)) + (m.a ? row("a", fmtMsg(split(m.a)[0])) : row("a", "لم يصله رد على هذا السؤال", "err"))).join(""));
+      const b = $("#coachOld button"); if (b) b.onclick = older; box.scrollTo({ top: end ? 1e6 : box.scrollHeight - was, behavior: "instant" });
+    };
+    if (LOG) return;
     const grow = () => { inp.style.height = "auto"; inp.style.height = Math.min(120, inp.scrollHeight) + "px"; };
     inp.addEventListener("input", grow);
     inp.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); $("#coachF").requestSubmit(); } });
@@ -301,7 +315,7 @@ window.DD = (() => {
       const r = own ? {} : await (async () => { const g = kit ? await kit.guide().catch(() => null) : null;
         return post("/api/ai/chat", { messages: hist.slice(-12).map((m) => ({ role: m.role, content: m.content })), ctx: kit ? { sec: Object.keys(SEC), lv: g ? g.lv : "", next: g && g.next ? g.next.st + " – " + g.next.t : "", weak: g ? g.rec.map((x) => x.t).join("; ") : "", here: kit.here ? kit.here() : "" } : undefined }); })().catch(() => ({}));
       $("#typing")?.remove(); btn.disabled = false;
-      if (own) { hist.push({ role: "assistant", content: own[0], a: own[1] }); box.insertAdjacentHTML("beforeend", bub(own[0], own[1])); }
+      if (own) { if (kit.keep) kit.keep(v, own[0]); hist.push({ role: "assistant", content: own[0], a: own[1] }); box.insertAdjacentHTML("beforeend", bub(own[0], own[1])); }
       else if (r.ok) { hist.push({ role: "assistant", content: r.reply }); box.insertAdjacentHTML("beforeend", bub(r.reply) + toTr(v)); }
       else { hist.pop(); box.insertAdjacentHTML("beforeend", row("a", esc(r.error || CX.err || t("coach_off")), "err") + toTr(v)); }
       try { sessionStorage.setItem("dd_coach", JSON.stringify(hist.slice(-20))); } catch {}

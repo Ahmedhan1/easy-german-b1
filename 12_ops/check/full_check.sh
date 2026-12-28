@@ -101,7 +101,7 @@ TESTS+=" plan_locks.js|15|0|count hw_in_lesson.js|5|0|count account_recovery.js|
 bots.js|5|0|count c1book.js|10|0|count cf_unit.mjs|1|0|count coach_guide.js|5|0|count crawl_app.js|10|0|count everybutton.js|15|0|exit exam_forms.js|5|0|count exam_gate.js|1|0|count
 first_day.js|5|0|count gram_extra.js|5|0|count handin_bar.js|5|0|exit heads.js|1|0|count homework_receipts.js|5|0|exit indexnow_unit.mjs|1|0|count interview_local.js|5|0|exit kids.js|10|0|count
 kids_all.js@1/5|20|0|exit kids_all.js@2/5|20|0|exit kids_all.js@3/5|20|0|exit kids_all.js@4/5|20|0|exit kids_all.js@5/5|20|0|exit learn_images.mjs|1|0|count leave_fast.js|15|0|count lesson_videos.js|5|0|count
-liverec.js|5|0|count market_plan.js|5|0|exit marking.js|5|0|count migrations_replay.mjs|2|0|count mini_lesson.js|5|0|exit mixtext.mjs|1|0|count offline_ui.js|5|0|exit optorder.js|2|0|count
+liverec.js|5|0|count market_plan.js|5|0|exit marking.js|5|0|count migrations_replay.mjs|2|0|count coach_log.js|5|0|count save_quiet.js|5|0|count mini_lesson.js|5|0|exit mixtext.mjs|1|0|count offline_ui.js|5|0|exit optorder.js|2|0|count
 parent_weekly.js|5|0|exit placed.js|5|0|count plan_counts.mjs|2|0|exit plan_day_one.js|10|0|count plan_full.js|2|0|count practice.js|5|0|exit query_plans.mjs|2|0|count quiz_marking.mjs|2|0|exit
 quiz_version.js|5|0|exit reading_collect.mjs|2|0|exit rec_leave.js|5|0|count social.js|5|0|count speech_controls.js|5|0|exit speech_fallback.mjs|2|0|exit squeezed.js|5|0|count trainer_progress.js|5|0|count
 uiux.js@1/5|40|0|count uiux.js@2/5|40|0|count uiux.js@3/5|40|0|count uiux.js@4/5|40|0|count uiux.js@5/5|40|0|count"

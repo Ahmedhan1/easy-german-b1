@@ -24,11 +24,12 @@ export function Cover({ band, alt = "", className }: { band: number; alt?: strin
   const [missing, setMissing] = useState(false);
   return (
     <img
+      // before the address: Safari and Firefox start loading as soon as they know that
+      loading="lazy"
       src={missing ? drawnCover(band) : `/shop/img/c${band}.webp`}
       data-fallback={missing ? "local" : undefined}
       onError={() => setMissing(true)}
       alt={alt}
-      loading="lazy"
       className={`object-cover ${className}`}
     />
   );
