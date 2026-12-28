@@ -1,4 +1,5 @@
 import type { Language } from "../../../shared/languages";
+import type { LearningPath } from "../path/path";
 import type { MockAnswers } from "./mock-exam";
 import type { DeckWord, NewWord } from "./vocabulary";
 
@@ -199,6 +200,8 @@ export interface WordsQuiz {
 
 /** What learn.js hands over: the contents, the progress and the course around the lessons stay there. */
 export interface LessonKeeper {
+  /** The course of a level week by week, its lessons by skill, and what comes next. */
+  learningPath: (level: string | undefined) => Promise<LearningPath>;
   /** A file of contents, with the parts this account may read. */
   contents: <T>(name: string) => Promise<T>;
   /** Asked for together, the files travel in one request. */

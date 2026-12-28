@@ -18,6 +18,7 @@
 @source "../features/live";
 @source "../features/notes";
 @source "../features/overview";
+@source "../features/path";
 @source "../features/welcome";
 @source "../components/whatsapp-mark.tsx";
 @source ".";

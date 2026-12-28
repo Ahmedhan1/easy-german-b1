@@ -167,6 +167,10 @@ type DrawLesson = (keeper: LessonKeeper, place: (string | undefined)[]) => Promi
 
 /** The lessons. They are called by learn.js, which adds the place in the course and its locks around them. */
 const LESSONS: Record<string, () => Promise<DrawLesson>> = {
+  learn: async () => {
+    const { PathPage } = await import("../features/path/path-page");
+    return async (keeper, [level]) => <PathPage keeper={keeper} path={await keeper.learningPath(level)} />;
+  },
   gram: async () => {
     const { GrammarPage, loadGrammar } = await import("../features/lessons/grammar");
     return async (keeper, [level, id]) => <GrammarPage keeper={keeper} loaded={await loadGrammar(keeper, level, id)} />;

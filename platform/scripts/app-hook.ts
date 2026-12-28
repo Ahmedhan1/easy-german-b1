@@ -123,6 +123,17 @@ const BELL_HOOK = "  return { list: () => N, refresh, seen, msgsSeen, alerts, fi
 /** The lessons: contents, progress and the course around them stay in learn.js, which shows the new pages in the place of its own. */
 const LESSONS = "  // every lesson of a course level shows where it sits in the course";
 const LESSONS_HOOK = `  const keeper = {
+    learningPath: async (wanted) => {
+      const level = myLv(wanted), c = canCourse(level) ? await DD.on(course(level, true).catch(() => null)) : null, g = P.goal || 3;
+      const [p, hw, B] = await Promise.all([DD.on(plan(level)), c && DD.on(api("/api/me/assignments").catch(() => null)), DD.on(bookState(level).catch(() => null))]);
+      return {
+        level, previous: LV[LV.indexOf(level) - 1], skills: p.steps, percent: p.pct, next: p.next, advice: p.rec, homework: (hw && hw.items) || [],
+        course: c && { weeks: c.M, percent: c.pct, current: c.cur, next: c.next, inOrder: !!c.gate, waiting: c.waiting || null },
+        books: B && { map: B.M, states: B.items }, isTrial: !!(ENT.trial && !ENT.paid && !ENT.all),
+        saved: Object.entries(P.bm || {}).filter(([k, v]) => v && k.startsWith(level + "|")).sort((a, b) => b[1].at - a[1].at).map(([, v]) => ({ t: v.t, go: v.go })),
+        today: { goal: g, done: Math.min(g, (P.days || {})[today()] || 0), streak: streak(), due: deck().filter(isDue).length },
+      };
+    },
     contents: (n) => DD.on(data(n)), announce: ask, levelOf: myLv, best: (k, id) => (P[k] || {})[id], mark, say: (german, rate) => speak(german, rate),
     levels: () => LV.map((name) => ({ name, open: canSee(name) })), levelNote: levelGate, chooseLevel: (lv, view) => { views[view](lv); try { const s = history.state; if (s && s.v === view) history.replaceState({ ...s, lv: lv || null, id: null, p: null }, ""); } catch {} },
     bookBox: (id, lv) => DD.on(gramBook(id, lv)), picture: (id) => "/learn/img/gen/" + (practiceArt[id] || id) + ".webp",
@@ -152,7 +163,7 @@ const LESSONS_HOOK = `  const keeper = {
     explainLock: (lv, id) => { const x = cLock(["read", lv, id]); if (x) cAsk(x); }, nextStep: (p) => (window.DDNext ? DDNext(p.k, p.lv, p.id) : ""),
   };
   // the contents are asked for together with the script of the page, not after it
-  for (const [k, ...files] of [["gram", "grammar", "reading"], ["read", "reading"], ["hear", "listening"], ["dict", "reading"], ["speak", "reading", "speaking"], ["write", "writing"], ["words"], ["fun", "fun"], ["prep", "exams"], ["beruf", "beruf"]]) {
+  for (const [k, ...files] of [["learn"], ["gram", "grammar", "reading"], ["read", "reading"], ["hear", "listening"], ["dict", "reading"], ["speak", "reading", "speaking"], ["write", "writing"], ["words"], ["fun", "fun"], ["prep", "exams"], ["beruf", "beruf"]]) {
     const old = views[k];
     let app, draw;
     views[k] = async (...a) => {

@@ -1,13 +1,15 @@
 import type { PlanStep, PlanVolume } from "../plan/volume";
 
 /** A book: the number of its volume, or the interactive C1 book, which is part of the app. */
-type BookId = number | "C1";
+export type BookId = number | "C1";
 
 /** How far the student is in one book; `kap` 0 = a publisher's book, which has units instead of chapters. */
 export interface BookState {
   band: BookId;
   kap: number;
   done: number;
+  /** The numbers of the finished chapters. */
+  dk?: number[];
 }
 type PublisherBook = [code: string, title: string, publisher: string, address: string];
 /** All books by level, with their chapters (public/app/bookmap.json). */
@@ -21,6 +23,12 @@ export interface BookMap {
 const COVERS = "https://books.dabeideutsch.com/_dabei/covers";
 export const publisherCover = (code: string) => `${COVERS}/${code}.webp`;
 export const inBooks = (to: string) => `/api/me/books?to=${encodeURIComponent(to)}`;
+
+/** Where a chapter opens: on the book site, or for the C1 book in the app. */
+export const chapterAddress = (book: BookId, chapter: number): { href: string; place?: (string | number)[] } =>
+  book === "C1"
+    ? { href: `#book/${chapter}`, place: ["book", chapter] }
+    : { href: inBooks(`/band${book}/#k${chapter}`) };
 
 interface OpenBook {
   title: string;
@@ -58,9 +66,7 @@ export function currentBook(books: BookMap, level: string, states: BookState[], 
     const cover = id === "C1" ? "/learn/img/books/c1-1.webp" : publisherCover(`EG-${id}`);
     if (!chapter) return { code, title, cover, href: inBooks(`/band${id}/`) };
     const at = { number: chapter, title: chaptersOf(id)[chapter - 1]?.[0] ?? "" };
-    return id === "C1"
-      ? { code, title, cover, href: `#book/${chapter}`, place: ["book", chapter], chapter: at }
-      : { code, title, cover, href: inBooks(`/band${id}/#k${chapter}`), chapter: at };
+    return { code, title, cover, ...chapterAddress(id, chapter), chapter: at };
   };
   const openPublisher = ([code, title, , address]: PublisherBook): OpenBook => ({
     title,

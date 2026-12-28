@@ -113,6 +113,7 @@ const WITH_SUBSCRIPTION = {
   rank: "ol",
 };
 const LESSONS = {
+  "learn/A1": "#cPro [data-lgo], #cPro [data-go]",
   "gram/A1": "[data-lgo*=gram]",
   "read/A1": ".tcard",
   "hear/A1": ".pc",

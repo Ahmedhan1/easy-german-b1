@@ -96,7 +96,7 @@ export function LevelBar({
               type="button"
               disabled
               title={texts.locked}
-              className="inline-flex items-center gap-1 border-0 bg-transparent px-3.5 py-[9px] text-[14px] font-semibold text-muted max-[900px]:min-h-11"
+              className="lvlock inline-flex items-center gap-1 border-0 bg-transparent px-3.5 py-[9px] text-[14px] font-semibold text-muted max-[900px]:min-h-11"
             >
               <Lock aria-hidden className="size-3.5" /> {name} <span className="sr-only">{texts.locked}</span>
             </button>
