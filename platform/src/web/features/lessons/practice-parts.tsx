@@ -119,7 +119,7 @@ export function WordGrid({ keeper, words }: { keeper: LessonKeeper; words: Word[
   );
 }
 
-export function SaveWords({ keeper, words }: { keeper: LessonKeeper; words: Word[] }) {
+export function SaveWords({ keeper, words, onSaved }: { keeper: LessonKeeper; words: Word[]; onSaved?: () => void }) {
   const texts = useTexts(PRACTICE_TEXTS);
   const [saved, setSaved] = useState<number>();
   return (
@@ -128,7 +128,10 @@ export function SaveWords({ keeper, words }: { keeper: LessonKeeper; words: Word
         type="button"
         data-saveall=""
         className="cursor-pointer rounded-[10px] border-0 bg-gold px-3.5 py-[9px] text-[14px] font-semibold text-deep hover:bg-gold-hover max-[900px]:min-h-11"
-        onClick={() => setSaved(keeper.saveWords(words))}
+        onClick={() => {
+          setSaved(keeper.saveWords(words));
+          onSaved?.();
+        }}
       >
         {texts.saveAll}
       </button>
@@ -216,7 +219,7 @@ export const Finished = ({
   <AppCard className="fc mx-auto max-w-[560px] text-center">
     <span
       aria-hidden
-      className="mx-auto grid size-14 place-items-center rounded-full bg-[#e8f7ee] text-[26px] text-[#1e7a4f]"
+      className="done-ic mx-auto mt-0 mb-0 grid size-14 place-items-center rounded-full bg-[#e8f7ee] text-[26px]/none text-[#1e7a4f]"
     >
       ✓
     </span>

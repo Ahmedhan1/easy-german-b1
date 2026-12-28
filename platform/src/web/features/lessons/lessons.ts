@@ -1,4 +1,5 @@
 import type { Language } from "../../../shared/languages";
+import type { DeckWord, NewWord } from "./vocabulary";
 
 export type Explained = Partial<Record<Language, string>>;
 
@@ -78,7 +79,7 @@ interface Lesson {
 }
 
 /** A lesson that can bring videos: their address, title and length. */
-interface WithVideos {
+export interface WithVideos {
   vid?: [id: string, title: string, seconds: number][];
   t?: unknown;
   title?: string;
@@ -190,6 +191,11 @@ export interface Checked {
   course?: unknown;
 }
 
+export interface WordsQuiz {
+  questions: Question[];
+  place: LessonPlace;
+}
+
 /** What learn.js hands over: the contents, the progress and the course around the lessons stay there. */
 export interface LessonKeeper {
   /** A file of contents, with the parts this account may read. */
@@ -220,11 +226,23 @@ export interface LessonKeeper {
   practiceSentences: (text: ReadingText) => string[];
   /** The lines of a dialogue with the voices that speak them. */
   voicesOf: (dialogue: Pick<Dialogue, "lv" | "lines">) => [speaker: string, text: string][];
-  /** The videos of a lesson with their questions, as HTML. */
-  videoBox: (lesson: WithVideos, words: Word[], phrases?: string[][]) => string;
   /** The student's words: is it one of them, add these (how many were new), and the list as HTML. */
   isSaved: (word: string) => boolean;
   saveWords: (words: Word[]) => number;
+  addWords: (words: NewWord[]) => number;
+  /** Saves a word, or takes it out of the list again; true when it is in the list now. */
+  toggleWord: (word: Word) => boolean;
+  deck: () => DeckWord[];
+  /** Known: the word comes back later than the last time. Not known: at once. */
+  gradeWord: (word: string, known: boolean) => void;
+  /** The end of a repetition counts for the day; the words of a reading text count as practised. */
+  wordsReviewed: (text?: string) => void;
+  /** The picture of a word as HTML, for the words that have one. */
+  wordPicture: (german: string, english: string) => string;
+  /** The course runs for this level: the server marks its lessons. */
+  runsCourse: (level: string) => boolean;
+  /** The questions about the words of a text; null when the course does not ask for them (any more). */
+  wordsQuiz: (level: string, text: string) => Promise<WordsQuiz | null>;
   savedWords: (dictionary: Dictionary) => string;
   /** Shows the entry of a tapped word. */
   openWord: (dictionary: Dictionary, entry: number, word: HTMLElement) => void;

@@ -3,8 +3,9 @@ import { useRef, useState } from "react";
 import { AppButton, AppCard, CardTitle, ViewTitle } from "../../app/ui";
 import { useLanguage, useTexts } from "../../lib/language";
 import { Pill } from "../student/parts";
+import { LessonVideo } from "./lesson-video";
 import { countOf, type Dialogue, type Explained, type LessonKeeper, type ListedDialogue } from "./lessons";
-import { BackTo, Drawn, GoTo, Picture } from "./parts";
+import { BackTo, GoTo, Picture } from "./parts";
 import {
   CARD_PICTURE,
   Done,
@@ -120,7 +121,7 @@ function Lesson({ keeper, level, dialogue }: { keeper: LessonKeeper; level: stri
           {dialogue.t}
         </span>
       </ViewTitle>
-      <Drawn html={keeper.videoBox(dialogue, dialogue.words)} />
+      <LessonVideo keeper={keeper} lesson={dialogue} words={dialogue.words} />
       <div className="grid items-start gap-3.5 min-[901px]:grid-cols-2">
         <div className="grid gap-3.5">
           <AppCard>

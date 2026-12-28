@@ -1,8 +1,18 @@
 import { describe, expect, test } from "vitest";
 import { checkWriting, countWords } from "../../src/web/features/lessons/check-writing";
 import { compareWords } from "../../src/web/features/lessons/compare-words";
+import { levelsOf, partBefore, partsOf, playlistAddress } from "../../src/web/features/lessons/film-address";
+import { questionsFor } from "../../src/web/features/lessons/film-questions";
 import { findPassage, germanRuns, markedWords, transformations } from "../../src/web/features/lessons/german-runs";
 import { answerForServer, countOf, isRight, type Question } from "../../src/web/features/lessons/lessons";
+import {
+  ankiFile,
+  checkTyped,
+  type DeckWord,
+  type NewWord,
+  newWords,
+  withGap,
+} from "../../src/web/features/lessons/vocabulary";
 
 const marks = (wanted: string, given: string, spoken?: boolean) =>
   compareWords(wanted, given, spoken).words.map(({ is }) => is);
@@ -113,5 +123,70 @@ describe("the check while writing", () => {
   });
   test("a word with a hyphen is one word", () => {
     expect(countWords("Ich schreibe eine E-Mail.")).toBe(4);
+  });
+});
+
+describe("the vocabulary trainer", () => {
+  const word = (de: string, g = ""): DeckWord => ({ de, g, ar: "حقيبة", en: "bag", s: { b: 0, d: 0 } });
+  test("a typed word is right without umlauts, with or without its article", () => {
+    const key = word("Schlüssel", "der Schlüssel, die Schlüssel");
+    expect(checkTyped(key, "der Schlüssel")).toEqual({ right: true, solution: "der Schlüssel" });
+    expect(checkTyped(key, " Schluessel. ")).toEqual({ right: true, solution: "der Schlüssel", hint: "capitals" });
+    expect(checkTyped(key, "Schlüssel")).toEqual({ right: true, solution: "der Schlüssel", hint: "article" });
+    expect(checkTyped(key, "die Schlüssel").right).toBe(false);
+    expect(checkTyped(word("Guten Morgen!"), "Guten Morgen")).toEqual({ right: true, solution: "Guten Morgen!" });
+  });
+  test("the entry does not give the word away", () => {
+    expect(withGap(word("Tasche", "die Tasche, die Taschen"))).toBe("die …, die …n");
+  });
+  test("new words come once, and only those that are not in the list", () => {
+    const pool = ["a", "b", "a", "c", "d"].map((de): NewWord => [de, "", "", ""]);
+    expect(newWords(pool, (de) => de === "b", 2).map(([de]) => de)).toEqual(["a", "c"]);
+  });
+  test("the file for Anki has one line for each word", () => {
+    const lines = ankiFile([word("Tasche", "die Tasche\tdie Taschen")])
+      .trim()
+      .split("\n");
+    expect(lines[0]).toBe("#separator:tab");
+    expect(lines.at(-1)).toBe("Tasche\tحقيبة – bag\tdie Tasche die Taschen");
+  });
+});
+
+describe("films", () => {
+  test("a playlist runs in parts of 50, and belongs to every level of its range", () => {
+    const vids = Array.from({ length: 120 }, (_, number) => `v${number}`);
+    expect(partsOf(vids).map((part) => part.length)).toEqual([50, 50, 20]);
+    expect(playlistAddress({ vids }, 1)).toMatch(/embed\/v50\?playlist=v50,.*,v99$/);
+    expect(levelsOf({ lv: "B2", range: "B2–C1" })).toEqual(["B2", "C1"]);
+    expect(levelsOf({ lv: "A1" })).toEqual(["A1"]);
+  });
+  test("a part is heard again from the last stop, but not more than 25 seconds", () => {
+    expect([0, 1, 2].map((at) => partBefore([10, 30, 90], at))).toEqual([0, 10, 65]);
+  });
+  test("the questions: about what was said, else about words, else something to say", () => {
+    const heard = questionsFor(
+      100,
+      [
+        [5, "g", ["Haus", "Auto", "Hund"], "Das … ist groß."],
+        [20, "s", ["Ja.", "Nein.", "Gut."], "Ja."],
+      ],
+      [],
+      [],
+      "ar",
+    );
+    expect(heard.map(({ second, kind, german }) => [second, kind, german])).toEqual([
+      [5, "gap", "Das … ist groß."],
+      [20, "sentence", undefined],
+    ]);
+    expect(heard[0]?.options?.find(({ right }) => right)?.text).toBe("Haus");
+    const words = ["a", "b", "c"].map((de): [string, string, string] => [de, `ar ${de}`, `en ${de}`]);
+    for (const { kind, german, options } of questionsFor(100, [], words, [], "en")) {
+      expect(kind).toBe("meaning");
+      expect(options).toHaveLength(3);
+      expect(options?.find(({ right }) => right)?.text).toBe(`en ${german}`);
+    }
+    expect(questionsFor(100, [], [], [["Ich finde …"]], "en").map(({ german }) => german)).toEqual(
+      Array(3).fill("Ich finde …"),
+    );
   });
 });

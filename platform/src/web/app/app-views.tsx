@@ -157,6 +157,14 @@ const LESSONS: Record<string, () => Promise<DrawLesson>> = {
     const { loadWriting, WritingPage } = await import("../features/lessons/writing");
     return async (keeper, [level, id]) => <WritingPage keeper={keeper} loaded={await loadWriting(keeper, level, id)} />;
   },
+  words: async () => {
+    const { loadWords, WordsPage } = await import("../features/lessons/words");
+    return async (keeper, [level, mode]) => <WordsPage keeper={keeper} loaded={await loadWords(keeper, level, mode)} />;
+  },
+  fun: async () => {
+    const { FilmsPage, loadFilms } = await import("../features/lessons/films");
+    return async (keeper, [level, id]) => <FilmsPage keeper={keeper} loaded={await loadFilms(keeper, level, id)} />;
+  },
   speak: async () => {
     const { loadSpeaking, SpeakingPage } = await import("../features/lessons/speaking");
     return async (keeper, [level, id]) => (

@@ -3,6 +3,7 @@ import { memo, useEffect, useRef, useState } from "react";
 import { AppButton, AppCard, CardTitle, ViewTitle } from "../../app/ui";
 import { useLanguage, useTexts } from "../../lib/language";
 import { German, Pill } from "../student/parts";
+import { LessonVideo } from "./lesson-video";
 import { countOf, type Dictionary, type LessonKeeper, type ListedText, type ReadingText } from "./lessons";
 import { BackTo, Drawn, GoTo } from "./parts";
 import { Credit, loadCredit, type PhotoCredit } from "./photo-credit";
@@ -183,7 +184,7 @@ function Lesson({ keeper, loaded, text }: { keeper: LessonKeeper; loaded: Loaded
           {text.title}
         </span>
       </ViewTitle>
-      <Drawn html={keeper.videoBox(text, text.vw ?? [])} />
+      <LessonVideo keeper={keeper} lesson={text} words={text.vw ?? []} />
       <AppCard className="max-w-[860px]">
         {text.img && (
           <img

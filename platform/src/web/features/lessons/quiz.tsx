@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from "react";
+import { type Ref, useImperativeHandle, useMemo, useRef, useState } from "react";
 import { appButton } from "../../app/ui";
 import { useLanguage, useTexts } from "../../lib/language";
 import {
@@ -194,8 +194,16 @@ interface QuizProps {
   place: LessonPlace;
   byServer: boolean;
   keeper: LessonKeeper;
-  /** After marking: the score in percent. */
-  onScore: (score: number) => void;
+  /** After marking: the score in percent, and whether that is enough. */
+  onScore: (score: number, pass: boolean) => void;
+  /** For a film that asks the same questions while it runs. */
+  ref?: Ref<QuizHandle>;
+}
+
+export interface QuizHandle {
+  /** Chooses an answer by its text. */
+  choose: (question: number, option: string) => void;
+  handIn: () => void;
 }
 
 interface Result {
@@ -206,7 +214,7 @@ interface Result {
 }
 
 /** The questions of a lesson. Lessons of a running course are marked by the server; the others here. */
-export function Quiz({ name, questions, place, byServer, keeper, onScore }: QuizProps) {
+export function Quiz({ name, questions, place, byServer, keeper, onScore, ref }: QuizProps) {
   const { language } = useLanguage();
   const texts = useTexts(LESSON_TEXTS).quiz;
   const [answers, setAnswers] = useState<Record<number, Answer>>({});
@@ -237,7 +245,7 @@ export function Quiz({ name, questions, place, byServer, keeper, onScore }: Quiz
   function finish(right: boolean[], keys: Checked["keys"], shown: Result, score: number) {
     setMarks({ right, keys });
     setResult(shown);
-    onScore(score);
+    onScore(score, !!shown.pass);
     const { k, lv, id } = place;
     dispatchEvent(new CustomEvent("dd:quiz", { detail: { k, lv, id, score, pass: shown.pass } }));
   }
@@ -327,6 +335,18 @@ export function Quiz({ name, questions, place, byServer, keeper, onScore }: Quiz
     setResult({ text: texts.first });
     box.current?.querySelector(".qz")?.scrollIntoView({ block: "center", behavior: "smooth" });
   }
+
+  useImperativeHandle(ref, () => ({
+    choose: (number, text) => {
+      const question = questions[number];
+      const option = question?.o?.findIndex((_, place) => optionText(question, place) === text) ?? -1;
+      if (option >= 0 && !marks) setAnswers((before) => ({ ...before, [number]: option }));
+    },
+    handIn: () => {
+      if (!marks && !checking) check();
+      box.current?.querySelector("[data-qcheck]")?.scrollIntoView({ block: "center", behavior: "smooth" });
+    },
+  }));
 
   return (
     <div ref={box} id={`qz-${name}`} data-srv={byServer ? 1 : undefined}>

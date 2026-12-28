@@ -111,6 +111,17 @@ const WITH_SUBSCRIPTION = {
   certs: "#offF",
   rank: "ol",
 };
+const LESSONS = {
+  "gram/A1": "[data-lgo*=gram]",
+  "read/A1": ".tcard",
+  "hear/A1": ".pc",
+  "speak/A1": ".pc",
+  "write/A1": ".pc",
+  "words/A1": "[data-starter=A1]",
+  "fun/A1": ".tcard",
+  "fun/A1/nico-a1-1": "#vsNow",
+  "fun/A1/pl-a1-1": "[data-plpart]",
+};
 
 /** Asks from within the page: outside it, Playwright does not send the secure cookies to a local address. */
 const callApi = (page: Page, path: string, data?: object) =>
@@ -135,9 +146,35 @@ async function enrol(page: Page, browser: Browser, baseURL: string | undefined, 
   await admin.close();
 }
 
+/** Stands in for YouTube: a player that runs nine seconds at a time and obeys the same messages. */
+async function fakePlayer(page: Page) {
+  await page.route("https://i.ytimg.com/**", (route) =>
+    route.fulfill({ contentType: "image/svg+xml", body: '<svg xmlns="http://www.w3.org/2000/svg"/>' }),
+  );
+  const player = `<title>Film</title><script>
+    let time = 0, playing = false, heard = false;
+    addEventListener("message", ({ data }) => {
+      const { event, func, args } = JSON.parse(data);
+      if (event === "listening") heard = true;
+      if (func === "pauseVideo") playing = false;
+      if (func === "playVideo") playing = true;
+      if (func === "seekTo") time = args[0];
+    });
+    addEventListener("click", () => { playing = true; });
+    setInterval(() => {
+      if (playing) time += 9;
+      document.body.textContent = playing ? "plays" : "stands still";
+      if (heard) parent.postMessage(JSON.stringify({ info: { currentTime: time, playerState: playing ? 1 : 2 } }), "*");
+    }, 100);
+  </script><body>`;
+  await page.route("https://www.youtube-nocookie.com/**", (route) =>
+    route.fulfill({ contentType: "text/html", body: player }),
+  );
+}
+
 async function expectViews(page: Page, language: string, views: Record<string, string>) {
   for (const [name, sign] of Object.entries(views)) {
-    await page.goto(`/app/?lang=${language}&n=${name}#${name}`);
+    await page.goto(`/app/?lang=${language}&n=${encodeURIComponent(name)}#${name}`);
     await expect(page.locator(`#view > div ${sign}`).first(), name).toBeAttached();
     await expectSoundView(page);
   }
@@ -161,6 +198,16 @@ for (const language of LANGUAGES) {
     await enrol(page, browser, baseURL, String(password));
     const errors = collectErrors(page);
     await expectViews(page, language, WITH_SUBSCRIPTION);
+    expect(errors).toEqual([]);
+  });
+
+  test(`student app in ${language}: the lessons`, async ({ page, browser, baseURL }) => {
+    const password = process.env.E2E_ADMIN_PASSWORD;
+    test.skip(!password, "only an administrator can enrol a student: set E2E_ADMIN_PASSWORD");
+    await fakePlayer(page);
+    await enrol(page, browser, baseURL, String(password));
+    const errors = collectErrors(page);
+    await expectViews(page, language, LESSONS);
     expect(errors).toEqual([]);
   });
 }
@@ -278,4 +325,59 @@ test("student app: a message with a topic, a voice message, and a question that 
   await page.locator("#mvR").click();
   await page.locator("#mvS").click();
   await expect(page.locator("#chat .me audio")).toBeAttached();
+});
+
+test("a film stops and asks; the words are learned with cards and by typing", async ({ page, browser, baseURL }) => {
+  const password = process.env.E2E_ADMIN_PASSWORD;
+  test.skip(!password, "only an administrator can enrol a student: set E2E_ADMIN_PASSWORD");
+  await fakePlayer(page);
+  await enrol(page, browser, baseURL, String(password));
+  const errors = collectErrors(page);
+  await page.goto("/app/?lang=en#fun/A1/nico-a1-1");
+  const film = page.frameLocator("#ytF").locator("body");
+  await film.click();
+  const question = page.locator("#vsQ");
+  await expect(question).toContainText("Question 1 of 4");
+  await expect(film).toHaveText("stands still");
+  await question.getByRole("button", { name: "Tschüss!" }).click();
+  await expect(question).toContainText("Not this one");
+  await question.getByRole("button", { name: "Hear this part again" }).click();
+  await expect(film).toHaveText("plays");
+  for (const answer of ["Guten Morgen!", "Wie geht es Ihnen?", "Hallo! und Hi!", "die Tasche"]) {
+    await question.getByRole("button", { name: answer }).click({ timeout: 10_000 });
+    await question.getByRole("button", { name: "Go on with the video" }).click();
+  }
+  await question.getByRole("button", { name: "Hand in your answers" }).click();
+  await expect(page.locator(".qres")).toContainText("4");
+  await page.locator("[data-saveall]").click();
+  await expect(page.locator("[data-svw]").first()).toHaveAttribute("aria-pressed", "true");
+
+  // the five words of the film: known, except the first one, which comes again at the end
+  await page.goto("/app/?lang=en&n=cards#words/A1/cards");
+  const word = page.locator(".fc .de1");
+  const first = await word.textContent();
+  await page.keyboard.press("Space");
+  await page.locator("#wNo").click();
+  for (let card = 0; card < 4; card++) {
+    await expect(word).not.toHaveText(String(first));
+    await page.keyboard.press("Space");
+    await expect(page.locator("#wM")).toBeVisible();
+    await page.keyboard.press("ArrowRight");
+  }
+  await expect(word).toHaveText(String(first));
+  await page.locator("#wShow").click();
+  await page.locator("#wOk").click();
+  await expect(page.locator("#view .fc")).toContainText("5 of 6 correct");
+
+  await page.goto("/app/?lang=en&n=words#words/A1");
+  await expect(page.locator("#view table.tb tr")).toHaveCount(5);
+  await page.locator("[data-starter=A1]").click();
+  await expect(page.locator("#view [role=status]")).toContainText("15 words added");
+  await page.locator('[data-lgo*="type"]').click();
+  await page.locator("#wIn").fill("wrong");
+  await page.locator("#wIn").press("Enter");
+  await expect(page.locator("#wFb")).toContainText("✗");
+  await page.locator("#wIn").press("Enter");
+  await expect(page.locator("#view bdi").filter({ hasText: "2 / 16" })).toBeVisible();
+  expect(errors).toEqual([]);
 });

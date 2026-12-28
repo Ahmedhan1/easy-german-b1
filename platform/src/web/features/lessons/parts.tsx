@@ -1,5 +1,5 @@
 import { ChevronLeft, ChevronRight, Lock, Volume2 } from "lucide-react";
-import { type ReactNode, useLayoutEffect, useRef, useState } from "react";
+import { type ComponentProps, useLayoutEffect, useRef, useState } from "react";
 import { type AppButtonVariant, appButton } from "../../app/ui";
 import { useLanguage, useTexts } from "../../lib/language";
 import { germanRuns } from "./german-runs";
@@ -20,15 +20,15 @@ export const GoTo = ({
   variant = "gold",
   arrow = true,
   children,
+  ...props
 }: {
   to: Place;
   variant?: AppButtonVariant;
   arrow?: boolean;
-  children: ReactNode;
-}) => {
+} & Omit<ComponentProps<"button">, "className">) => {
   const Arrow = useLanguage().language === "ar" ? ChevronLeft : ChevronRight;
   return (
-    <button type="button" data-lgo={JSON.stringify(to)} className={lessonButton(variant)}>
+    <button type="button" {...props} data-lgo={JSON.stringify(to)} className={lessonButton(variant)}>
       {children}
       {arrow && <Arrow aria-hidden className="size-4 flex-none" />}
     </button>
@@ -60,14 +60,25 @@ export function Drawn({ html, className }: { html: string; className?: string })
 }
 
 /** The levels to choose from; those outside the subscription are locked. */
-export function LevelBar({ keeper, level, view }: { keeper: LessonKeeper; level: string; view: string }) {
+export function LevelBar({
+  keeper,
+  level,
+  view,
+  all,
+}: {
+  keeper: LessonKeeper;
+  level: string;
+  view: string;
+  /** The name of the choice "every level", where there is one. */
+  all?: string;
+}) {
   const texts = useTexts(LESSON_TEXTS).levels;
   const levels = keeper.levels();
   return (
     <>
       <fieldset className="m-0 mb-3.5 flex flex-wrap items-center gap-1.5 border-0 p-0">
         <legend className="sr-only">{texts.level}</legend>
-        {levels.map(({ name, open }) =>
+        {[...(all ? [{ name: "", open: true }] : []), ...levels].map(({ name, open }) =>
           open ? (
             <button
               key={name}
@@ -77,7 +88,7 @@ export function LevelBar({ keeper, level, view }: { keeper: LessonKeeper; level:
               className={name === level ? `gold ${appButton("navy")}` : appButton("soft")}
               onClick={() => keeper.chooseLevel(name, view)}
             >
-              {name}
+              {name || all}
             </button>
           ) : (
             <button
@@ -97,7 +108,7 @@ export function LevelBar({ keeper, level, view }: { keeper: LessonKeeper; level:
           </a>
         )}
       </fieldset>
-      <Drawn html={keeper.levelNote(level)} />
+      {level && <Drawn html={keeper.levelNote(level)} />}
     </>
   );
 }

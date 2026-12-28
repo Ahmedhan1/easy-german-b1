@@ -9,8 +9,9 @@ import type { WritingFeedbackData } from "../student/feedback-data";
 import { German, Pill } from "../student/parts";
 import { checkWriting, countWords, isLetter } from "./check-writing";
 import { Problem, useHandIn } from "./hand-in";
+import { LessonVideo } from "./lesson-video";
 import type { Explained, LessonKeeper, WritingTask } from "./lessons";
-import { BackTo, Drawn } from "./parts";
+import { BackTo } from "./parts";
 import { CHIP, CheckBoxes, LISTS, ListIntro, Pairs, TaskCard } from "./practice-parts";
 import { HAND_IN_TEXTS } from "./texts-hand-in";
 import { PRACTICE_TEXTS } from "./texts-practice";
@@ -120,13 +121,7 @@ function Task({ keeper, level, task }: { keeper: LessonKeeper; level: string; ta
       <ViewTitle action={<BackTo to={["write", level]} />}>
         <span dir="auto">{task.n?.[language] ?? task.exam}</span>
       </ViewTitle>
-      <Drawn
-        html={keeper.videoBox(
-          task,
-          task.voc ?? [],
-          task.red.map((phrase) => [phrase]),
-        )}
-      />
+      <LessonVideo keeper={keeper} lesson={task} words={task.voc ?? []} phrases={task.red.map((phrase) => [phrase])} />
       <div className="wt grid items-start gap-3.5 min-[901px]:grid-cols-2">
         <div className="grid min-w-0 gap-3">
           <AppCard>

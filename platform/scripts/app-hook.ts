@@ -125,11 +125,20 @@ const LESSONS_HOOK = `  const keeper = {
     corrects: !!C.ai, draftKey: dkey,
     handIn: (p, homework, answer, box, onEnd) => void handIn(p.lv, p.k, homework, answer, box, onEnd), ready: () => DD.on(ready), sayParts: (parts, rate, on) => speak(parts, rate, on), stopSpeaking: hush, sentencesOf: split, practiceSentences: sents, voicesOf: cast,
     canSay: (s) => !!(window.DSpeak && DSpeak.has(s)) || (window.speechSynthesis ? speechSynthesis.getVoices() : []).some((v) => /^de/i.test(v.lang)),
-    videoBox: (x, words, phrases) => lvid(x, words, phrases), isSaved: (w) => !!(P.words || {})[w], saveWords: saveAll, savedWords: myWords, openWord: sheet,
+    addWords: (words) => { P.words = P.words || {}; let n = 0; for (const [de, ...entry] of words) if (!P.words[de]) { P.words[de] = entry; n++; } if (n) save(); return n; },
+    toggleWord: ([de, ar, en]) => { P.words = P.words || {}; P.words[de] = P.words[de] ? 0 : ["", ar, en]; save(); return !!P.words[de]; }, deck,
+    gradeWord: (de, ok) => { const s = { ...((P.srs = P.srs || {})[de] || {}) }; s.b = ok ? Math.min(6, (s.b || 0) + 1) : 0; s.d = Date.now() + IV[s.b]; s.t = Date.now(); P.srs[de] = s; save(); },
+    wordsReviewed: (text) => { tick(); if (text && !got("voc", text)) mark("voc", text); save(); }, wordPicture: wpic, runsCourse: (lv) => !!cOn(lv),
+    wordsQuiz: async (lv, id) => {
+      const S = await cState(lv, true).catch(() => null), x = S && courseItemC(S, "voc", id); if (!x || x.st === "pass" || x.lock) return null;
+      const r = await fetch(\`/api/me/course/voc?lv=\${encodeURIComponent(lv)}&id=\${encodeURIComponent(id)}&lang=\${lang}\`).then((y) => y.json()).catch(() => ({}));
+      return r.ok && (r.items || []).length ? { questions: r.items, place: { lv, k: "voc", id, version: r.quiz_version } } : null;
+    },
+    isSaved: (w) => !!(P.words || {})[w], saveWords: saveAll, savedWords: myWords, openWord: sheet,
     explainLock: (lv, id) => { const x = cLock(["read", lv, id]); if (x) cAsk(x); }, nextStep: (p) => (window.DDNext ? DDNext(p.k, p.lv, p.id) : ""),
   };
   // the contents are asked for together with the script of the page, not after it
-  for (const [k, ...files] of [["gram", "grammar", "reading"], ["read", "reading"], ["hear", "listening"], ["dict", "reading"], ["speak", "reading", "speaking"], ["write", "writing"]]) {
+  for (const [k, ...files] of [["gram", "grammar", "reading"], ["read", "reading"], ["hear", "listening"], ["dict", "reading"], ["speak", "reading", "speaking"], ["write", "writing"], ["words"], ["fun", "fun"]]) {
     const old = views[k];
     let app, draw;
     views[k] = async (...a) => {

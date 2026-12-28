@@ -7,8 +7,9 @@ import { useLanguage, useTexts } from "../../lib/language";
 import { German, Pill } from "../student/parts";
 import { compareWords } from "./compare-words";
 import { Problem, useHandIn } from "./hand-in";
+import { LessonVideo } from "./lesson-video";
 import type { LessonKeeper, ListedText, ReadingText, SpeakingTask } from "./lessons";
-import { BackTo, Drawn } from "./parts";
+import { BackTo } from "./parts";
 import { Credit, loadCredit, type PhotoCredit } from "./photo-credit";
 import {
   CHIP,
@@ -243,7 +244,7 @@ function Task({
           {task.title}
         </span>
       </ViewTitle>
-      <Drawn html={keeper.videoBox(task, [], task.phr)} />
+      <LessonVideo keeper={keeper} lesson={task} phrases={task.phr} />
       <div className="wt grid items-start gap-3.5 min-[901px]:grid-cols-2">
         <div className="grid min-w-0 gap-3">
           <AppCard>
