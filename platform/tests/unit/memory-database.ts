@@ -61,6 +61,22 @@ export function memoryDatabase(schema: string[]): D1Database {
   return { prepare, batch } as unknown as D1Database;
 }
 
+/** A key-value store; `writes` counts what the free plan counts. */
+export function memoryStore() {
+  const values = new Map<string, string>();
+  const store = {
+    values,
+    writes: 0,
+    get: async (key: string) => values.get(key) ?? null,
+    put: async (key: string, value: string) => {
+      store.writes++;
+      values.set(key, value);
+    },
+    delete: async (key: string) => void values.delete(key),
+  };
+  return store;
+}
+
 /** A bucket that holds whole files with what is known about them. */
 export function memoryBucket(): R2Bucket {
   const files = new Map<string, { file: Uint8Array | string; options?: R2PutOptions | undefined }>();
@@ -74,6 +90,8 @@ export function memoryBucket(): R2Bucket {
     const { file, options } = stored;
     return {
       ...{ key, customMetadata: options?.customMetadata, httpMetadata: options?.httpMetadata },
+      ...{ size: file.length, body: file },
+      text: async () => file.toString(),
       json: async () => JSON.parse(file.toString()) as unknown,
       blob: async () => new Blob([file as Uint8Array<ArrayBuffer>]),
     };

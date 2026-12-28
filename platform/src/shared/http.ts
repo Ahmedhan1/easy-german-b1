@@ -1,7 +1,7 @@
 import type { Language } from "./languages";
 import { LANGUAGES } from "./languages";
 
-export const SECURITY_HEADERS = {
+const SECURITY_HEADERS = {
   "X-Content-Type-Options": "nosniff",
   "Referrer-Policy": "strict-origin-when-cross-origin",
   "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
@@ -44,3 +44,15 @@ export async function readBody(request: Request, maxLength: number): Promise<Rec
 
 export const cleanText = (value: unknown, maxLength: number): string =>
   typeof value === "string" || typeof value === "number" ? String(value).trim().slice(0, maxLength) : "";
+
+/** A PDF from the private store; nothing on the way may keep a copy. */
+export const pdf = (file: R2ObjectBody, name: string, disposition: "attachment" | "inline" = "attachment") =>
+  new Response(file.body, {
+    headers: {
+      "Content-Type": "application/pdf",
+      "Content-Length": String(file.size),
+      "Content-Disposition": `${disposition}; filename="${name}"`,
+      "Cache-Control": "private, no-store",
+      ...SECURITY_HEADERS,
+    },
+  });

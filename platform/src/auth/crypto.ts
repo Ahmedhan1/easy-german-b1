@@ -1,6 +1,6 @@
 const encoder = new TextEncoder();
 
-function base64Url(buffer: ArrayBuffer): string {
+export function base64Url(buffer: ArrayBuffer | Uint8Array): string {
   return btoa(String.fromCharCode(...new Uint8Array(buffer)))
     .replace(/\+/g, "-")
     .replace(/\//g, "_")

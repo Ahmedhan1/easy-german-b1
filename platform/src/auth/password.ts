@@ -14,6 +14,15 @@ export async function hashPassword(password: string, iterations: number): Promis
   return [PREFIX, iterations, salt, await pbkdf2(password, salt, iterations)].join("$");
 }
 
+/**
+ * The format of `users.pass`, which the existing Worker still has to read after a rollback. The stronger hash is made from
+ * it at the next sign-in.
+ */
+export async function hashForAccount(password: string): Promise<string> {
+  const salt = crypto.randomUUID();
+  return `${salt}:${await pbkdf2(password, salt, LEGACY_ITERATIONS)}`;
+}
+
 export async function verifyPassword(password: string, stored: string): Promise<boolean> {
   const upgraded = stored.startsWith(`${PREFIX}$`);
   const [salt, hash, iterations] = upgraded

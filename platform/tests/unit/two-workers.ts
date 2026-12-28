@@ -4,6 +4,7 @@ import { signLegacyValue } from "../../src/auth/legacy-cookies";
 import edge from "../../src/edge/index";
 import { parseJson } from "../../src/shared/values";
 import { startLocalEnvironment, startMemoryEnvironment } from "./local-worker";
+import type { memoryStore } from "./memory-database";
 
 /**
  * A moved part of the API has to answer like the existing Worker. Both get an environment of their own with the same
@@ -52,11 +53,18 @@ export class Side {
   get uploads() {
     return this.local.env.UPLOADS;
   }
+  /** The licences of the books site. */
+  get licences() {
+    return this.local.env.LIC as unknown as ReturnType<typeof memoryStore>;
+  }
   get database() {
     return this.local.env.DB;
   }
   /** Bindings on top of the usual ones, for the next requests. */
   bindings: Json = {};
+  /** What the Worker still does after its answer. */
+  private after: Promise<unknown>[] = [];
+  settled = async () => void (await Promise.allSettled(this.after.splice(0)));
   stop = () => this.local.stop();
   sql = (query: string, ...values: unknown[]) => this.local.env.DB.prepare(query).bind(...values);
 
@@ -74,7 +82,11 @@ export class Side {
       headers: { "Content-Type": "application/json", ...headers, Cookie: cookies.filter(Boolean).join("; ") },
       ...(body === undefined ? {} : { body: this.rewrite(text) }),
     });
-    const response = await this.worker.fetch(request, { ...this.local.env, ...this.bindings }, this.local.ctx);
+    const ctx = {
+      waitUntil: (work: Promise<unknown>) => void this.after.push(work),
+      passThroughOnException: () => undefined,
+    };
+    const response = await this.worker.fetch(request, { ...this.local.env, ...this.bindings }, ctx);
     if (response.ok && response.headers.get("Content-Type")?.includes("json")) {
       this.onAnswer(path, (await response.clone().json()) as Json);
     }
@@ -157,7 +169,7 @@ export const saveSetting = (key: string, value: unknown) =>
 const BY_NATURE = ["t0", "secs", "week_secs", "ref"];
 
 /** Without what differs by nature: random names of runs, times and row numbers. JSON columns are read. */
-function neutral(value: unknown): unknown {
+export function neutral(value: unknown): unknown {
   if (Array.isArray(value)) return value.map(neutral);
   if (value && typeof value === "object") {
     const entries = Object.entries(value).filter(
@@ -166,7 +178,8 @@ function neutral(value: unknown): unknown {
     return Object.fromEntries(
       entries.map(([key, inner]) => {
         if (key === "updated" && Math.abs(Date.now() - Number(inner)) < 60_000) return [key, "<now>"];
-        if (["started", "deadline", "now"].includes(key) && Number(inner) > 1e12) return [key, "<moment>"];
+        if (["started", "deadline", "now", "until", "trial_until"].includes(key) && Number(inner) > 1e12)
+          return [key, "<moment>"];
         if (key === "wait_ms") return [key, Number(inner) > 0];
         return [key, key === "id" && typeof inner === "number" ? 0 : neutral(inner)];
       }),
@@ -177,6 +190,8 @@ function neutral(value: unknown): unknown {
   if (column) return neutral(column);
   return value
     .replace(/^r[\da-f]{20}$/, "<run>")
+    .replace(/\b([\da-f]{64}|[\da-f]{48})\b/g, "<token>")
+    .replace(/^([A-Z2-9]{4}-){3}[A-Z2-9]{4}$/, "<licence>")
     .replace(/^DD-([ABC][12])-\w{5}-\w{5}$/, "<certificate $1>")
     .replace(/\d{4}-\d\d-\d\dT[\d:.]+Z/g, "<time>");
 }

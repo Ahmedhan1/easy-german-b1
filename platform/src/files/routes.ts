@@ -4,7 +4,7 @@ import { requireSubscription, studentVisit } from "../access/visit";
 import type { StudentApi } from "../api/context";
 import { downloads, enrollments, files } from "../db/schema";
 import { volumesOf } from "../plan/volumes";
-import { failure, isLanguage, json } from "../shared/http";
+import { failure, isLanguage, json, pdf } from "../shared/http";
 import type { Texts } from "../shared/texts";
 import { timestamp, toInteger } from "../shared/values";
 
@@ -41,17 +41,6 @@ export async function fileList(c: Context<StudentApi>) {
   return json({ ok: true, files: rows[0], max: MOST_DOWNLOADS });
 }
 
-const pdf = (file: R2ObjectBody, name: string) =>
-  new Response(file.body, {
-    headers: {
-      "Content-Type": "application/pdf",
-      "Content-Length": String(file.size),
-      "Content-Disposition": `attachment; filename="${name}.pdf"`,
-      "Cache-Control": "private, no-store",
-      "X-Content-Type-Options": "nosniff",
-    },
-  });
-
 export async function download(c: Context<StudentApi>) {
   const { db, session } = c.var;
   const { userId } = session;
@@ -84,7 +73,7 @@ export async function download(c: Context<StudentApi>) {
     .returning({ n: downloads.n });
   if (!counted.length) return tooOften();
   const title = wanted.title.replace(/[^\w\-. ]+/g, "_").slice(0, 60) || "file";
-  return pdf(file, `${title} - ${name.replace(/[^\w ]+/g, "")}`);
+  return pdf(file, `${title} - ${name.replace(/[^\w ]+/g, "")}.pdf`);
 }
 
 /** The plan of the days on paper, with boxes to tick: only the volumes of the subscription. */
@@ -97,5 +86,5 @@ export async function planAsPdf(c: Context<StudentApi>) {
   const language = c.req.query("l") || visit.student.lang || "ar";
   const isPlan = /^[a-z][a-z\d-]{1,12}$/.test(volume) && isLanguage(language);
   const file = isPlan ? await c.env.UPLOADS.get(`plans/${volume}.${language}.pdf`) : null;
-  return file ? pdf(file, `dabei-Deutsch-${volume}-${language}`) : failure("not found", 404);
+  return file ? pdf(file, `dabei-Deutsch-${volume}-${language}.pdf`) : failure("not found", 404);
 }

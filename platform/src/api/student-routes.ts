@@ -1,6 +1,11 @@
 import { Hono } from "hono";
 import { overview } from "../account/overview";
+import { placementResult } from "../account/placement";
+import { askToVerify, changeProfile, previewLevel } from "../account/settings";
+import { startTrial } from "../account/trial";
 import { arcade } from "../arcade/routes";
+import { bookPdf, library, videos } from "../books/library";
+import { openBooksSite } from "../books/sign-on";
 import { checkAnswers, course, wordQuiz } from "../course/routes";
 import { handInWork } from "../course/work";
 import { officialExams, saveOfficialExam } from "../exams/official";
@@ -51,6 +56,15 @@ export const studentRoutes = new Hono<StudentApi>()
   .get("/plan-pdf", ...signedIn, planAsPdf)
   .get("/official", ...signedIn, officialExams)
   .post("/official", ...signedIn, saveOfficialExam)
+  .get("/library", ...signedIn, library)
+  .get("/book-pdf", ...signedIn, bookPdf)
+  .get("/videos", ...signedIn, videos)
+  .get("/books", ...signedIn, openBooksSite)
+  .post("/trial", ...signedIn, startTrial)
+  .get("/placement", ...signedIn, placementResult)
+  .post("/profile", ...signedIn, changeProfile)
+  .post("/verify-email", ...signedIn, askToVerify)
+  .post("/preview-level", ...signedIn, previewLevel)
   .get("/day", ...signedIn, day)
   .post("/task", ...signedIn, finishTask)
   .get("/bookday", upkeep, silentWithoutAccount, requireSession, dayOfBook)

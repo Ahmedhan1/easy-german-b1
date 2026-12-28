@@ -32,21 +32,38 @@ export const BOOKS = ROWS.map(([band, code, title, ch]) => ({ band, code, title,
 export type Book = (typeof BOOKS)[number];
 export const bookOf = (band: number): Book | undefined => BOOKS.find((book) => book.band === band);
 
-/** The course books of other publishers, by their number on the books site. */
-export const PUBLISHER_BOOKS: Record<number, { code: string; level: Level; title: string }> = {
-  101: { code: "NW-A1", level: "A1", title: "Netzwerk neu A1 · Kursbuch" },
-  102: { code: "NWU-A1", level: "A1", title: "Netzwerk neu A1 · Übungsbuch" },
-  103: { code: "FIT-A1", level: "A1", title: "Fit fürs Goethe-Zertifikat A1" },
-  104: { code: "NW-A2", level: "A2", title: "Netzwerk neu A2 · Kursbuch" },
-  105: { code: "NWU-A2", level: "A2", title: "Netzwerk neu A2 · Übungsbuch" },
-  106: { code: "PT-A2", level: "A2", title: "Prüfungstraining Goethe-Zertifikat A2" },
-  107: { code: "SP-B1", level: "B1", title: "Spektrum Deutsch B1+" },
-  108: { code: "ZB1", level: "B1", title: "Zertifikat B1 neu · 15 Übungsprüfungen" },
-  109: { code: "MIB-P", level: "B1", title: "Menschen im Beruf · Pflege B1" },
-  110: { code: "SP-B2", level: "B2", title: "Spektrum Deutsch B2" },
-};
+export const bookFileName = ({ code, title }: Book) =>
+  `dabei-Deutsch_${code}_${title.replace(/[^\w]+/g, "-")}.pdf`.replace(/-+/g, "-");
 
-const bandsOf = (level: string) => BOOKS.filter((book) => book.level === level).map((book) => book.band);
+/** The course books of other publishers. Those of the Schubert publishing house without a number open by their code. */
+const COURSE_BOOKS: [code: string, band: number, level: Level, title: string, publisher: string][] = [
+  ["NW-A1", 101, "A1", "Netzwerk neu A1 · Kursbuch", "Klett"],
+  ["NWU-A1", 102, "A1", "Netzwerk neu A1 · Übungsbuch", "Klett"],
+  ["FIT-A1", 103, "A1", "Fit fürs Goethe-Zertifikat A1", "Hueber"],
+  ["BEG-A1", 0, "A1", "Begegnungen A1+", "Schubert"],
+  ["NW-A2", 104, "A2", "Netzwerk neu A2 · Kursbuch", "Klett"],
+  ["NWU-A2", 105, "A2", "Netzwerk neu A2 · Übungsbuch", "Klett"],
+  ["PT-A2", 106, "A2", "Prüfungstraining Goethe-Zertifikat A2", "Cornelsen"],
+  ["BEG-A2", 0, "A2", "Begegnungen A2+", "Schubert"],
+  ["SP-B1", 107, "B1", "Spektrum Deutsch B1+", "Schubert"],
+  ["ZB1", 108, "B1", "Zertifikat B1 neu · 15 Übungsprüfungen", "Hueber"],
+  ["MIB-P", 109, "B1", "Menschen im Beruf · Pflege B1", "Hueber"],
+  ["BEG-B1", 0, "B1", "Begegnungen B1+", "Schubert"],
+  ["SP-B2", 110, "B2", "Spektrum Deutsch B2", "Schubert"],
+  ["ERK-B2", 0, "B2", "Erkundungen B2", "Schubert"],
+];
+
+/** The same by their number on the books site. */
+export const PUBLISHER_BOOKS: Record<number, { code: string; level: Level; title: string }> = Object.fromEntries(
+  COURSE_BOOKS.filter(([, band]) => band).map(([code, band, level, title]) => [band, { code, level, title }]),
+);
+/** The same as the library of a student shows them. */
+export const PUBLISHER_SHELF = COURSE_BOOKS.map(([code, band, level, title, pub]) => ({
+  ...{ code, level, title, pub },
+  to: band ? `/band${band}/` : `/buch/${code.toLowerCase()}`,
+}));
+
+export const bandsOf = (level: string) => BOOKS.filter((book) => book.level === level).map((book) => book.band);
 
 export interface SavedBundle {
   id: string;

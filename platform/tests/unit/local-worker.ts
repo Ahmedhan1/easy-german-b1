@@ -2,7 +2,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { getPlatformProxy } from "wrangler";
 import type edge from "../../src/edge/index";
-import { memoryBucket, memoryDatabase } from "./memory-database";
+import { memoryBucket, memoryDatabase, memoryStore } from "./memory-database";
 
 type Env = Parameters<typeof edge.fetch>[1];
 
@@ -32,6 +32,7 @@ export const startMemoryEnvironment = () => ({
     ASSETS: siteFiles,
     DB: memoryDatabase([baseline(), ...migrationFiles()]),
     UPLOADS: memoryBucket(),
+    LIC: memoryStore() as unknown as KVNamespace,
     SECRET,
     PUBLIC_ORIGIN: ORIGIN,
     PASSWORD_ITERATIONS: "30000",

@@ -2,12 +2,12 @@ import { and, desc, eq, inArray, ne, type SQL, sql } from "drizzle-orm";
 import { type Student, studentSession } from "../auth/student";
 import { createDatabase, type Database } from "../db/client";
 import { enrollments, familyLinks, familyOrders, packages2, pdfGrants, shopOrders, users } from "../db/schema";
-import { cleanText, failure, isLanguage, json, readBody, SECURITY_HEADERS } from "../shared/http";
+import { cleanText, failure, isLanguage, json, pdf, readBody } from "../shared/http";
 import type { Language, Localized } from "../shared/languages";
 import { secretLetters } from "../shared/random";
 import { isLimited } from "../shared/rate-limit";
 import { transferAccount } from "./bank";
-import { bookOf } from "./books";
+import { bookFileName, bookOf } from "./books";
 import { type Market, marketOf } from "./money";
 import { daysText, orderView, type StoredItem } from "./order-view";
 import { excludeEachOther, findPackage, isForChildren } from "./packages";
@@ -377,16 +377,7 @@ async function downloadBook({ query, env, db, user, site, fail }: Visit): Promis
     .update(pdfGrants)
     .set({ downloads: sql`${pdfGrants.downloads} + 1`, lastDl: now() })
     .where(mine);
-  const name = `dabei-Deutsch_${book.code}_${book.title.replace(/[^\w]+/g, "-")}.pdf`.replace(/-+/g, "-");
-  return new Response(file.body, {
-    headers: {
-      "Content-Type": "application/pdf",
-      "Content-Length": String(file.size),
-      "Content-Disposition": `attachment; filename="${name}"`,
-      "Cache-Control": "private, no-store",
-      ...SECURITY_HEADERS,
-    },
-  });
+  return pdf(file, bookFileName(book));
 }
 
 const ROUTES: Record<string, (visit: Visit) => Promise<Response>> = {

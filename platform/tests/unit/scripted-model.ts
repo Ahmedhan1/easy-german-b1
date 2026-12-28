@@ -130,7 +130,7 @@ export const useScriptedModel = () =>
     for (const [index, side] of [old(), current()].entries()) {
       const log = asked[index] as string[];
       log.length = 0;
-      side.bindings = languageModel(log);
+      side.bindings = { ...side.bindings, ...languageModel(log) };
     }
   });
 

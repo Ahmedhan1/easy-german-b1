@@ -25,3 +25,7 @@ const LETTERS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 /** Letters nobody can guess, for numbers people read and type. */
 export const secretLetters = (length: number) =>
   Array.from(crypto.getRandomValues(new Uint8Array(length)), (byte) => LETTERS[byte % LETTERS.length]).join("");
+
+/** The same as hexadecimal digits, two for each byte. */
+export const hexNumber = (bytes: number) =>
+  Array.from(crypto.getRandomValues(new Uint8Array(bytes)), (byte) => byte.toString(16).padStart(2, "0")).join("");

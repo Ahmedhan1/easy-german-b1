@@ -8,6 +8,7 @@ import { noteVisit } from "../auth/last-seen";
 import { type Student, type StudentSession, studentSession } from "../auth/student";
 import { createDatabase, type Database } from "../db/client";
 import { hits } from "../db/schema";
+import type { MailEnv } from "../mail/send";
 import { parseCookies } from "../shared/cookies";
 import { BadInput, failure, isLanguage, json, readBody } from "../shared/http";
 import type { Language } from "../shared/languages";
@@ -15,7 +16,7 @@ import { forgetOldUses } from "../shared/rate-limit";
 import { today } from "../shared/values";
 import type { ShopEnv } from "../shop/api";
 
-export interface Env extends AuthEnv, ShopEnv, AiEnv {
+export interface Env extends AuthEnv, ShopEnv, AiEnv, MailEnv {
   ASSETS: Fetcher;
   MEDIA: R2Bucket;
   LIC: KVNamespace;

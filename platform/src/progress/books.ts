@@ -30,6 +30,14 @@ export const booksQuery = (db: Database, userId: number) =>
     .where(and(eq(bookProgress.licKey, licenceOfUser(userId)), gt(bookProgress.band, 0)))
     .orderBy(desc(bookProgress.updated))
     .limit(BOOKS_SHOWN);
+/** The chapters of our own books and whether they are finished. */
+export const finishedChaptersQuery = (db: Database, userId: number) =>
+  db
+    .select({ band: bookProgress.band, done: part("done", "$.done") })
+    .from(bookProgress)
+    .where(and(eq(bookProgress.licKey, licenceOfUser(userId)), gt(bookProgress.band, 0)));
+export const countFinished = (done: string | null) => Object.values(record(done)).filter(Boolean).length;
+
 type BookRow = Awaited<ReturnType<typeof booksQuery>>[number];
 
 function placeIn({ band, updated, opened, done, answers, pages }: BookRow) {

@@ -1,6 +1,6 @@
 const arabicDigit = /[\u0660-\u0669\u06F0-\u06F9]/g;
 
-const normalisePhone = (value: string): string =>
+export const normalisePhone = (value: string): string =>
   value
     .trim()
     .slice(0, 30)

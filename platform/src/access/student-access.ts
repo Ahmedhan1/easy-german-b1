@@ -22,6 +22,9 @@ export interface StudentAccess {
   trialUntil: number | null;
 }
 
+export const isOnTrial = ({ paid, trialUntil }: StudentAccess) =>
+  !paid && trialUntil !== null && trialUntil > Date.now();
+
 /**
  * What the rules need, as queries for the first batch of a route: `db.batch([...accessQueries(…), …])`.
  * `settingKeys` are the settings the route itself wants from the same query.
