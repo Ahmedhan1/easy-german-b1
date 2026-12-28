@@ -90,9 +90,11 @@ for (const [page, name] of Object.entries(PAGES)) {
     .filter((script) => !html.includes(script))
     .map((script) => `<link rel="modulepreload" crossorigin href="/${script}">`)
     .join("");
-  const result = html
-    .replace('<div id="root"></div>', () => `${before}<div id="root">${markup}</div>${behind}`)
-    .replace('<script type="module"', () => `${preloads}<script type="module"`);
+  // everything can be read and filled in before the scripts are there, so pictures and fonts go first
+  const complete = html.replace('<script type="module"', () => `${preloads}<script type="module"`);
+  const result = complete
+    .replaceAll('<link rel="modulepreload" ', '<link rel="modulepreload" fetchpriority="low" ')
+    .replace('<div id="root"></div>', () => `${before}<div id="root">${markup}</div>${behind}`);
   if (!result.includes(markup)) throw new Error(`${page}: unexpected HTML`);
   writeFileSync(file, withRetry(result));
   console.log(`${page} ${(html.length / 1024).toFixed(1)} -> ${(result.length / 1024).toFixed(1)} KiB`);
