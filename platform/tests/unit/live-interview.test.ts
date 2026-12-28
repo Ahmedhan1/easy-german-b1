@@ -23,7 +23,10 @@ compareWorkers({
     });
   },
 });
-afterEach(() => vi.unstubAllGlobals());
+afterEach(() => {
+  vi.unstubAllGlobals();
+  vi.restoreAllMocks();
+});
 
 const history = [
   { r: "iv", t: "Guten Tag! Bitte stellen Sie sich vor.", cut: true },
@@ -115,6 +118,10 @@ describe("the live interview", () => {
   it("goes on to the next model and then to Workers AI", async () => {
     const service = stubServices((_, body) => new Response("", { status: body.includes("120b") ? 500 : 400 }));
     const body = { track: "callcenter", history };
+    // the old server takes an answer that begins within the same millisecond for none, so the clock always goes on
+    const clock = Date.now;
+    let ticks = 0;
+    vi.spyOn(Date, "now").mockImplementation(() => clock() + ticks++);
     expect((await service.ask("/api/me/ivchat/turn", { user: PREVIEW, body })).text).toContain('"error":"ai"');
     await onBoth(async (side) => {
       const run = async () =>

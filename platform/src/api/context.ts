@@ -23,6 +23,8 @@ export interface Env extends AuthEnv, ShopEnv, AiEnv, MailEnv {
   PASSWORD_ITERATIONS: string;
   /** "1": only homework the trainer has graded well enough counts for the course. */
   COURSE_FINAL_GRADES?: string;
+  /** Local tests only, together with AI_MOCK: a student enrolled by the team finds every lesson open. */
+  COURSE_TEST_EXEMPT?: string;
   /** "0": the browser does not number its hand-ins. */
   HOMEWORK_RECEIPTS?: string;
   /** Secret of Cloudflare Turnstile; without it (tests) nobody is asked. */

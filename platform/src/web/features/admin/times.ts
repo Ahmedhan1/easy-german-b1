@@ -1,4 +1,4 @@
-import { cairoDay } from "./cairo";
+import { cairoDay } from "../../../shared/cairo";
 
 /** A session somebody booked, or can book. */
 export interface Slot {

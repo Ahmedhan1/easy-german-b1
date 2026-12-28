@@ -1,10 +1,10 @@
 import { type ReactNode, useEffect, useRef, useState } from "react";
+import { shortMoment } from "../../../../shared/cairo";
 import type { AdminHost } from "../../../admin/host";
 import type { ViewName } from "../../../admin/menu";
 import { AppButton, type AppButtonVariant } from "../../../app/ui";
 import { SpeakingFeedback, WritingFeedback } from "../../student/feedback";
 import { German, Pill } from "../../student/parts";
-import { shortMoment } from "../cairo";
 import { Cell, SMALL, Table, TableRow, WRITTEN } from "../kit";
 import { openAsStudent } from "../open-as-student";
 import { WorkNotes } from "../work-notes";

@@ -2,6 +2,12 @@
 const ahead = (moment: number) =>
   Date.parse(`${new Date(moment).toLocaleString("sv-SE", { timeZone: "Africa/Cairo" }).replace(" ", "T")}Z`) - moment;
 
+/** The same in minutes, at noon of a day. */
+export const minutesAhead = (day: string) => ahead(Date.parse(`${day}T12:00:00Z`)) / 60_000;
+/** So many days after a day. */
+export const dayAfter = (day: string, days: number) =>
+  new Date(Date.parse(`${day}T00:00:00Z`) + days * 86_400_000).toISOString().slice(0, 10);
+
 /** The moment a clock in Cairo shows this time ("9", "9:30", "18:00"); undefined when that is no time. */
 export function cairoMoment(day: string, time: string): Date | undefined {
   const [, hour = "?", minute = "00"] = /^(\d{1,2})(?::(\d{1,2}))?$/.exec(time) ?? [];

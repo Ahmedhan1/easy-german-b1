@@ -1,8 +1,8 @@
 import { type ReactNode, useState } from "react";
+import { cairoClock, cairoMoment } from "../../../shared/cairo";
 import type { Language } from "../../../shared/languages";
 import type { AdminHost } from "../../admin/host";
 import { AppButton, AppCard, appInput } from "../../app/ui";
-import { cairoClock, cairoMoment } from "./cairo";
 import { CleaningRules } from "./cleaning";
 import { type Texts, textIn, withText } from "./content";
 import { Check, Field, type Note, Notice, noteOf, SaveBar, SMALL, TextField, TWO, useContentLanguage } from "./kit";

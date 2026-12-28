@@ -2,12 +2,14 @@ import { Hono } from "hono";
 import { addKeys, keyList, removeKey, switchKey } from "./ai-keys";
 import { freeModels, tryAssistant } from "./assistant";
 import { auditLog } from "./audit";
+import { changeCleaning, cleaningState } from "./clean-up";
 import { answerQuestion, changeLead, changeSlots, leadList, questionList, slotList } from "./contacts";
 import * as corrections from "./corrections";
 import { desk, studentPage } from "./desk";
 import { examList, markExam } from "./exams";
 import { follow } from "./follow";
 import * as library from "./library";
+import { changeSessions, sessionList } from "./live-sessions";
 import * as materials from "./materials";
 import { conversations, writeToStudent } from "./messages";
 import { capacity, overview, quality } from "./overview";
@@ -17,8 +19,14 @@ import { homeworkQueue, markHomework } from "./queue";
 import { examResults } from "./results";
 import { changePassword, signOutStaff } from "./sign-in";
 import * as site from "./site";
-import { type AdminApi, allowed, forAdmin, forTeam, whoAmI } from "./staff";
+import { type AdminApi, allowed, forAdmin, forTeam, onlyAdmin, whoAmI } from "./staff";
+import { changeStudent } from "./student-actions";
+import { courseOfStudent, decideOnCourse } from "./student-course";
+import { exportStudents, studentList } from "./student-list";
+import { bookForStudent } from "./student-sessions";
+import { changeTimes, trainerTimes } from "./times";
 import { changeTrainer, trainerList } from "./trainers";
+import { weekOfStudent } from "./week";
 
 const forPlacements = allowed("placements", "مراجعة اختبار المستوى تحتاج صلاحية من الأدمن.");
 
@@ -78,6 +86,11 @@ export const adminRoutes = new Hono<AdminApi>()
   .post("/exams", ...forTeam, markExam)
   .get("/assignments", ...forTeam, materials.assignmentList)
   .post("/assignments", ...allowed("assign", "تعديل الواجبات يحتاج صلاحية من الأدمن."), materials.saveAssignment)
+  .get("/students", ...forTeam, studentList)
+  .post("/students", ...forTeam, changeStudent)
+  .get("/students/export", ...allowed("export", "التصدير يحتاج صلاحية «تصدير بيانات الطلاب»."), exportStudents)
+  .get("/course", ...forTeam, courseOfStudent)
+  .post("/course", ...onlyAdmin("هذه صلاحية الأدمن فقط"), decideOnCourse)
   .get("/follow", ...forTeam, follow)
   .get("/desk", ...forTeam, desk)
   .get("/student", ...forTeam, studentPage)
@@ -85,6 +98,14 @@ export const adminRoutes = new Hono<AdminApi>()
   .post("/step", ...forTeam, allowStep)
   .post("/task", ...forTeam, changeTask)
   .post("/session-close", ...forTeam, closeSession)
+  .get("/sessions", ...forTeam, sessionList)
+  .post("/sessions", ...forTeam, changeSessions)
+  .get("/times", ...forTeam, trainerTimes)
+  .post("/times", ...forTeam, changeTimes)
+  .post("/book", ...forTeam, bookForStudent)
+  .get("/week", ...forTeam, weekOfStudent)
+  .get("/clean", ...forAdmin, cleaningState)
+  .post("/clean", ...forAdmin, changeCleaning)
   .get("/files", ...allowed("files"), materials.teamFileList)
   .post("/files", ...allowed("files"), materials.addFile)
   .delete("/files", ...allowed("files"), materials.removeFile);

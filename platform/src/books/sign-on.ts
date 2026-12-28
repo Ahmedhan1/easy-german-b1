@@ -72,7 +72,11 @@ export async function openBooksSite(c: Context<StudentApi>) {
   if (grace !== null && access.paid && subscription) {
     // a key from before the books followed the days of grace gets the right date
     const levels = isForChildren(subscription.package) ? [] : access.levels;
-    await syncBooks(c.var.db, c.env.LIC, student, { levels, until: new Date(grace).toISOString(), hasEnd: true });
+    await syncBooks({ db: c.var.db, env: c.env }, student, {
+      levels,
+      until: new Date(grace).toISOString(),
+      hasEnd: true,
+    });
   }
   const token = await linkToken(c.env.LIC, student.licKey, student.name);
   const query = `t=${encodeURIComponent(token)}&to=${encodeURIComponent(page)}`;

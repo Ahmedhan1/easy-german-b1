@@ -1,9 +1,9 @@
 import { Trash2 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { shortMoment } from "../../../../shared/cairo";
 import { AppButton, appButton, appInput } from "../../../app/ui";
 import { stepIcon } from "../../day/step-icons";
 import { loadVolume, type PlanStep, type PlanVolume } from "../../plan/volume";
-import { shortMoment } from "../cairo";
 import { ChoiceField, SMALL } from "../kit";
 import { Booking } from "./booking";
 import { counted } from "./count";

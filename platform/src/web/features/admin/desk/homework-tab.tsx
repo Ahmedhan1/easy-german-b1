@@ -1,10 +1,10 @@
 import { type ReactNode, useRef, useState } from "react";
+import { dayAndMonth, shortMoment } from "../../../../shared/cairo";
 import type { AdminHost } from "../../../admin/host";
 import { AppButton, appInput } from "../../../app/ui";
 import { stepIcon } from "../../day/step-icons";
 import { German } from "../../student/parts";
 import { BookLinks } from "../book-links";
-import { dayAndMonth, shortMoment } from "../cairo";
 import { SMALL, Summary } from "../kit";
 import { MachineBox } from "../machine-marks";
 import { GOOD_GRADE, gradeOf, SHORTEST_REQUEST } from "../queue";

@@ -1,7 +1,7 @@
 import { Trash2 } from "lucide-react";
+import { dayAndMonth, shortMoment } from "../../../../shared/cairo";
 import { AppButton } from "../../../app/ui";
 import { stepIcon } from "../../day/step-icons";
-import { dayAndMonth, shortMoment } from "../cairo";
 import { SMALL } from "../kit";
 import { Block, Line, Muted, NumberTile, NumberTiles, Tag } from "./parts";
 import { achievementsOf, addressOf, bookProgressText, type PlanDay, type Task } from "./student";

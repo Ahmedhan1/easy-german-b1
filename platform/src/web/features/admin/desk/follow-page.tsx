@@ -1,7 +1,7 @@
 import { useState } from "react";
+import { dayName, shortMoment } from "../../../../shared/cairo";
 import type { AdminHost } from "../../../admin/host";
 import { AppButton, appInput } from "../../../app/ui";
-import { dayName, shortMoment } from "../cairo";
 import { Cell, SMALL, Table, TableRow } from "../kit";
 import { ago, counted } from "./count";
 import {

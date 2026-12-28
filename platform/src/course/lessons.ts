@@ -3,7 +3,7 @@ import { contentFile } from "../shared/content";
 import type { Level } from "../shared/levels";
 
 /** How many weeks the course of a level has. */
-const COURSE_WEEKS: Record<Level, number> = { A1: 8, A2: 12, B1: 12, B2: 12, C1: 12 };
+export const COURSE_WEEKS: Record<Level, number> = { A1: 8, A2: 12, B1: 12, B2: 12, C1: 12 };
 
 /** The order of the lessons inside a week. */
 const ORDER = { gram: 1, voc: 2, read: 3, hear: 4, fun: 5, dict: 6, speak: 7, write: 8, test: 12, mock: 13, exam: 14 };

@@ -1,4 +1,4 @@
-import { cairoMoments } from "../cairo";
+import { cairoMoments } from "../../../../shared/cairo";
 
 export interface LiveSession {
   id: number;

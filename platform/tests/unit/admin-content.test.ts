@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { cairoMoment } from "../../src/web/features/admin/cairo";
+import { cairoMoment } from "../../src/shared/cairo";
 import { linesOf, movedUp, textIn, withText } from "../../src/web/features/admin/content";
 
 describe("a time in Cairo", () => {

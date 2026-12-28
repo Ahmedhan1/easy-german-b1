@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
-import { cairoMoments } from "../../src/web/features/admin/cairo";
+import { cairoMoments } from "../../src/shared/cairo";
 import { DriveUpload } from "../../src/web/features/admin/live/drive-upload";
 import {
   hasRoom,

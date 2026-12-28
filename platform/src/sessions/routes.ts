@@ -20,6 +20,7 @@ import { isLevel, type Level } from "../shared/levels";
 import { ACCESS_SETTING, currentLevelOf, currentLevelQuery, lastMoment } from "../shared/subscription";
 import type { Texts } from "../shared/texts";
 import { timestamp, toInteger } from "../shared/values";
+import { slotEnd } from "./calendar";
 import { isRoomOpen, roomAddress } from "./room";
 import { bookedSessionsQuery, gateAnswer, type WeekGate, weekGate, weeksOfSessions } from "./weeks";
 
@@ -341,9 +342,6 @@ async function bookingRefusal(
   return planned?.isOpen ? null : { ...gate, week: gate.week || wanted };
 }
 
-const endOf = (slot: string) =>
-  sql.raw(`strftime('%Y-%m-%dT%H:%M:%fZ', ${slot}.starts_at, '+' || COALESCE(${slot}.minutes, 45) || ' minutes')`);
-
 /** One batch decides: the place is free, the package has a session left, and the student has nothing else at that time. */
 async function book(
   c: Context<StudentApi>,
@@ -368,7 +366,7 @@ async function book(
           AND (s.only_user IS NULL OR s.only_user = ${id})
           AND (s.own IS NULL OR ${trainer} = 0 OR s.host = ${trainer})
           AND NOT EXISTS (SELECT 1 FROM ${bookings} b CROSS JOIN ${slots} o ON o.id = b.slot_id
-            WHERE b.user_id = ${id} AND b.status = 'booked' AND o.starts_at < ${endOf("s")} AND ${endOf("o")} > s.starts_at)
+            WHERE b.user_id = ${id} AND b.status = 'booked' AND o.starts_at < ${slotEnd("s")} AND ${slotEnd("o")} > s.starts_at)
           AND NOT EXISTS (SELECT 1 FROM ${bookings} b
             WHERE b.slot_id = s.id AND b.user_id = ${id} AND b.status = 'booked')
           AND (SELECT COUNT(*) FROM ${bookings} b JOIN ${slots} o ON o.id = b.slot_id

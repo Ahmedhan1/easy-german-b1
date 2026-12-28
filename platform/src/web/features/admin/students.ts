@@ -1,4 +1,5 @@
-import { cairoDay } from "./cairo";
+import { cairoDay } from "../../../shared/cairo";
+import { digitsOf, folded } from "../../../shared/search";
 import { LEVELS } from "./content";
 import type { Package } from "./plan-text";
 import type { Row } from "./xlsx";
@@ -79,25 +80,13 @@ const parsed = <T>(text: string | null | undefined): T | undefined => {
 };
 export const levelsOf = ({ levels }: Pick<Student, "levels">) => parsed<string[]>(levels) ?? [];
 
-/** أحمد = احمد, ة = ه, ى = ي, ٠١٢ = 012. The server does the same with its search. */
-export const folded = (text: string): string =>
-  text
-    .toLowerCase()
-    .replace(/[أإآ]/g, "ا")
-    .replace(/ى/g, "ي")
-    .replace(/ة/g, "ه")
-    .replace(/[\u064B-\u0652\u0640]/g, "")
-    .replace(/[٠-٩]/g, (digit) => String(digit.charCodeAt(0) - 1632))
-    .replace(/\s+/g, " ")
-    .trim();
-
 /** A number is found with or without +20, 0 and spaces. */
 export function matcher(search: string): (student: Pick<Student, "name" | "phone" | "email">) => boolean {
   const wanted = folded(search);
-  const digits = /^[\d\s+()-]{5,}$/.test(wanted) ? wanted.replace(/\D/g, "").replace(/^0+/, "").slice(-9) : "";
+  const digits = digitsOf(wanted);
   return (student) => {
     const text = searchText(student);
-    return folded(text).includes(wanted) || (digits.length > 4 && text.replace(/\D/g, "").includes(digits));
+    return folded(text).includes(wanted) || (digits !== "" && text.replace(/\D/g, "").includes(digits));
   };
 }
 export const searchText = ({ name, phone, email }: Pick<Student, "name" | "phone" | "email">) =>

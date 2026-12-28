@@ -1,8 +1,8 @@
 import { type ComponentProps, type ReactNode, useState } from "react";
+import { cairoDay, cairoMoment, dayAndHour, dayName, hourName, hourOf } from "../../../shared/cairo";
 import type { AdminHost } from "../../admin/host";
 import { AppButton } from "../../app/ui";
 import { onSubmit } from "../../lib/form";
-import { cairoDay, cairoMoment, dayAndHour, dayName, hourName, hourOf } from "./cairo";
 import { LEVELS } from "./content";
 import { ChoiceField, Field, useLoaded } from "./kit";
 import { byDay, LENGTH_CHOICES, type Slot, type Times, USUAL_LENGTH, WEEK, WEEKDAYS } from "./times";

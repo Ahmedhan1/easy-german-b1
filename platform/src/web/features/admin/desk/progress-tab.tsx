@@ -1,8 +1,8 @@
 import { useState } from "react";
+import { shortMoment } from "../../../../shared/cairo";
 import { AppButton } from "../../../app/ui";
 import { stepIcon } from "../../day/step-icons";
 import { German } from "../../student/parts";
-import { shortMoment } from "../cairo";
 import { ChoiceField, SMALL } from "../kit";
 import { Loaded } from "../loaded";
 import { counted } from "./count";

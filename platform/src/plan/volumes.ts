@@ -10,6 +10,8 @@ export interface PlanStep {
   s?: string;
   /** The lesson of the course: level, kind, id. */
   p?: [level: string, kind: string, id: string];
+  /** Minutes. */
+  m?: number;
   /** An extra step. */
   o?: number;
   /** Pages of a course book; with a fourth number their questions belong to it. */
@@ -30,7 +32,10 @@ export interface PlanDay {
   goal: string;
   min: number;
   tasks: PlanStep[];
-  live?: { n: number };
+  /** The live session of the day, with its topic. */
+  live?: { n: number; t?: string };
+  /** What is practised aloud, with example questions. */
+  say?: { t?: string; q?: string[] };
 }
 export interface PlanVolume {
   d: PlanDay[];

@@ -60,11 +60,10 @@ export function mergeProgress(before: Progress, sent: Progress): Progress {
 const PARTS_OF_LEVEL = ["gram", "voc", "read", "dict", "hear", "speak", "write", "fun", "test", "mock"];
 const PARTS_OF_COURSE = [...PARTS_OF_LEVEL, "kids", "book", "plan"];
 
-/** Whether an entry of the progress belongs to a level; the children's course goes with the A levels. */
-function belongsTo(index: CourseIndex, level: string) {
+/** Whether an entry of the progress belongs to a level; usually the children's course goes with the A levels. */
+function belongsTo(index: CourseIndex, level: string, withKids = level.startsWith("A")) {
   const inName = new RegExp(`(^|[-./])${level}([-./#]|$)`, "i");
   const videos = new Set((index.fun?.items ?? []).filter((video) => video.lv === level).map((video) => video.id));
-  const withKids = level.startsWith("A");
   return (part: string, id: string) => {
     if (part === "kids") return withKids;
     if (part === "book") return level === "C1";
@@ -88,6 +87,22 @@ export function withoutOldMarks(sent: Progress, restarts: Restarts, known: unkno
     return [part, Object.fromEntries(Object.entries(value).filter(([id]) => !isOld.some((test) => test(part, id))))];
   });
   return Object.fromEntries(cleaned);
+}
+
+/** Splits the progress for a new start of a level: what stays, and the marks and ticks of that level. */
+export function takeLevel(progress: Progress, index: CourseIndex, level: Level, withKids: boolean) {
+  const isOfLevel = belongsTo(index, level, withKids);
+  const kept = { ...progress };
+  const taken: Progress = {};
+  for (const part of PARTS_OF_COURSE) {
+    const { old = [], rest = [] } = Object.groupBy(Object.entries(fieldsOf(progress[part])), ([id]) =>
+      isOfLevel(part, id) ? "old" : "rest",
+    );
+    if (!old.length) continue;
+    taken[part] = Object.fromEntries(old);
+    kept[part] = Object.fromEntries(rest);
+  }
+  return { kept, taken };
 }
 
 const RECORDED = [...PARTS_OF_LEVEL, "beruf", "hire", "kids", "book"];

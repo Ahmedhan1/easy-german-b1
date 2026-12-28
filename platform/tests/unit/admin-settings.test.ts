@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { cairoClock, cairoMoment, dayName, hourName, hourOf } from "../../src/web/features/admin/cairo";
+import { cairoClock, cairoMoment, dayName, hourName, hourOf } from "../../src/shared/cairo";
 import { fullRules, isOpen, TRIAL, withAccess, withDefaults } from "../../src/web/features/admin/plan-access";
 import { changedSettings, type Settings } from "../../src/web/features/admin/settings";
 import { checkedLinks, FAQS, STATS, TESTIMONIALS } from "../../src/web/features/admin/settings-text";

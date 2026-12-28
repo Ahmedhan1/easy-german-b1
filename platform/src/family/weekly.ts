@@ -69,28 +69,33 @@ async function sendReport(db: Database, env: StudentApi["Bindings"], { userId, m
   const isParent = eq(parentMail.userId, userId);
   // the stamp first: two visits at the same moment never send the report twice
   const [stamped] = await stamp(timestamp()).where(and(isParent, isDue())).returning({ userId: parentMail.userId });
-  if (!stamped) return;
+  if (!stamped) return false;
   const [names, ...rows] = await db.batch([packageNamesQuery(db), ...reportQueries(db, userId)]);
   const report = reportOf(rows, names);
-  if (!report) return;
+  if (!report) return false;
   const letter = weeklyMail(isLanguage(lang) ? lang : "ar", report, await reportAddress(env, userId, mail));
   // a report that was not delivered is due again, after a while
-  if (!(await sendMail(db, env, mail, "parent", letter))) await stamp(sent).where(isParent);
+  const isSent = await sendMail(db, env, mail, "parent", letter);
+  if (!isSent) await stamp(sent).where(isParent);
+  return isSent;
 }
 
-async function sendDue({ var: { db }, env }: Context<StudentApi>) {
-  if (!canSendMail(env)) return;
+/** Sends the reports that are due now; returns how many went out. */
+export async function sendDueReports(db: Database, env: StudentApi["Bindings"]): Promise<number> {
+  lastCheck = Date.now();
+  if (!canSendMail(env)) return 0;
   const due = await dueParentMail(db);
-  if (!due.length) return;
+  if (!due.length) return 0;
   const [today] = await sentTodayQuery(db);
-  if ((today?.n ?? 0) > MAILS_PER_DAY) return;
-  for (const one of due) await sendReport(db, env, one);
+  if ((today?.n ?? 0) > MAILS_PER_DAY) return 0;
+  let count = 0;
+  for (const one of due) if (await sendReport(db, env, one)) count++;
+  return count;
 }
 
 /** Reports to parents go out when somebody opens the app: looked for after the answer, every ten minutes at most. */
 export function sendParentMail(c: Context<StudentApi>) {
   if (Date.now() - lastCheck <= CHECK_EVERY_MS) return;
-  lastCheck = Date.now();
   // a failed look is repeated in ten minutes and never changes the answer
-  c.executionCtx.waitUntil(sendDue(c).catch(() => undefined));
+  c.executionCtx.waitUntil(sendDueReports(c.var.db, c.env).catch(() => undefined));
 }

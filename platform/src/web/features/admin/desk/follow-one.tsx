@@ -1,8 +1,8 @@
 import { useState } from "react";
+import { dayName, hourOf } from "../../../../shared/cairo";
 import type { AdminHost } from "../../../admin/host";
 import { AppButton, appButton } from "../../../app/ui";
 import { whatsappLink } from "../../../lib/whatsapp";
-import { dayName, hourOf } from "../cairo";
 import { Cell, SMALL, Summary, Table, TableRow } from "../kit";
 import { Loaded } from "../loaded";
 import { ago, counted } from "./count";

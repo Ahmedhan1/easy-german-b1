@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
+import { dayAndMonth, shortMoment } from "../../../../shared/cairo";
 import type { AdminHost } from "../../../admin/host";
 import { AppButton, appInput } from "../../../app/ui";
 import { stepIcon } from "../../day/step-icons";
 import { German } from "../../student/parts";
-import { dayAndMonth, shortMoment } from "../cairo";
 import { openAsStudent } from "../open-as-student";
 import { ago, counted } from "./count";
 import { byUrgency, type Desk, type DeskStudent, GROUPS, type Group, nextStep } from "./desk";

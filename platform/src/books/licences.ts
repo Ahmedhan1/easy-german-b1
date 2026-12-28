@@ -1,7 +1,7 @@
 import { eq } from "drizzle-orm";
 import type { Student } from "../auth/student";
 import type { Database } from "../db/client";
-import { bookSyncFail } from "../db/schema";
+import { bookSyncFail, settings } from "../db/schema";
 import { secretLetters } from "../shared/random";
 import { parseJson, timestamp } from "../shared/values";
 import { bandsOf } from "../shop/books";
@@ -85,11 +85,23 @@ async function openBooks(store: KVNamespace, student: Holder, { levels, until, h
   return licence.key;
 }
 
+interface Services {
+  db: Database;
+  env: { LIC: KVNamespace; AI_MOCK?: string };
+}
+/** Local tests only: a row in the settings stands for a books site that does not answer. */
+async function failForTests({ db, env }: Services) {
+  if (env.AI_MOCK !== "1") return;
+  const [wanted] = await db.select().from(settings).where(eq(settings.key, "test_book_sync_fail"));
+  if (wanted) throw new Error("simulated books-site failure");
+}
+
 /** Like openBooks(); a failure is noted for the team, who can repeat it, and never stops the student. */
-export async function syncBooks(db: Database, store: KVNamespace, student: Holder, opened: Opened) {
+export async function syncBooks({ db, env }: Services, student: Holder, opened: Opened) {
   const ofStudent = eq(bookSyncFail.userId, student.id);
   try {
-    const key = await openBooks(store, student, opened);
+    await failForTests({ db, env });
+    const key = await openBooks(env.LIC, student, opened);
     await db.delete(bookSyncFail).where(ofStudent);
     return { ok: true, key };
   } catch (cause) {
@@ -107,4 +119,11 @@ export async function setBooksActive(store: KVNamespace, key: string | null, act
   const licence = key ? parseJson<Licence>(await store.get(address(key))) : null;
   if (!licence?.note?.startsWith(OURS) || licence.active === active) return;
   await store.put(address(licence.key), JSON.stringify({ ...licence, active }));
+}
+
+/** Removes the key of a deleted account; a key that was sold on the books site stays. */
+export async function deleteLicence(store: KVNamespace, key: string, userId: number): Promise<void> {
+  const { note = "" } = parseJson<Licence>(await store.get(address(key))) ?? {};
+  const own = `${OURS}user:${userId}`;
+  if (note === own || note.startsWith(`${own}:`)) await store.delete(address(key));
 }

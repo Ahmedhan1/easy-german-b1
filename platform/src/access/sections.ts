@@ -54,6 +54,9 @@ function rulesOf(setting: string | undefined): [Section, Rule][] {
   });
 }
 
+/** The rules as the team sees them when it picks a package for a student. */
+export const planRules = (setting: string | undefined) => Object.fromEntries(rulesOf(setting));
+
 const openFor = (setting: string | undefined, isOpen: (rule: Rule) => boolean) =>
   rulesOf(setting)
     .filter(([, rule]) => isOpen(rule))

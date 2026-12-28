@@ -1,9 +1,9 @@
 import { Mic, Square } from "lucide-react";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { shortMoment } from "../../../../shared/cairo";
 import { AppButton, appInput } from "../../../app/ui";
 import { onSubmit } from "../../../lib/form";
 import { useRecorder } from "../../../lib/use-recorder";
-import { shortMoment } from "../cairo";
 import { SMALL } from "../kit";
 import { uploadVoice } from "../voice";
 import { Tag } from "./parts";

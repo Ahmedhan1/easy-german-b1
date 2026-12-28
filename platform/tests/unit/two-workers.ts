@@ -16,7 +16,7 @@ export const NEWCOMER = 3;
 export const CHILD = 4;
 export const ENDED = 5;
 export const TRAINER = 6;
-const BLOCKED = 7;
+export const BLOCKED = 7;
 /** Without a subscription, in the free days after the placement test. */
 export const ON_TRIAL = 8;
 export const EVERYBODY = [PAYING, PREVIEW, NEWCOMER, CHILD, ENDED, TRAINER, BLOCKED, ON_TRIAL];

@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
+import { folded } from "../../src/shared/search";
 import {
   canChoose,
   type Exported,
-  folded,
   isOfKind,
   learnedText,
   lengthInDays,

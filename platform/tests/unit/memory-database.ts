@@ -79,7 +79,7 @@ export function memoryStore() {
 
 /** A bucket that holds whole files with what is known about them. */
 export function memoryBucket(): R2Bucket {
-  const files = new Map<string, { file: Uint8Array | string; options?: R2PutOptions | undefined }>();
+  const files = new Map<string, { file: Uint8Array | string; options?: R2PutOptions | undefined; uploaded: Date }>();
   const head = async (key: string) => {
     const stored = files.get(key);
     return stored ? { key, customMetadata: stored.options?.customMetadata } : null;
@@ -102,15 +102,21 @@ export function memoryBucket(): R2Bucket {
   };
   const put = async (key: string, sent: Uint8Array | string | ReadableStream, options?: R2PutOptions) => {
     const file = sent instanceof ReadableStream ? new Uint8Array(await new Response(sent).arrayBuffer()) : sent;
-    files.set(key, { file, options });
+    files.set(key, { file, options, uploaded: new Date() });
     return { key, size: file.length };
   };
-  const list = async ({ prefix = "" }: R2ListOptions = {}) => ({
-    objects: [...files]
-      .filter(([key]) => key.startsWith(prefix))
-      .map(([key, { file }]) => ({ key, size: file.length })),
-    truncated: false,
-  });
-  const remove = async (key: string) => void files.delete(key);
+  const list = async ({ prefix = "", limit = 1000, cursor = "0" }: R2ListOptions = {}) => {
+    const found = [...files].filter(([key]) => key.startsWith(prefix)).sort(([one], [other]) => (one < other ? -1 : 1));
+    const end = Number(cursor) + limit;
+    return {
+      objects: found
+        .slice(Number(cursor), end)
+        .map(([key, { file, uploaded }]) => ({ key, size: file.length, uploaded })),
+      ...(found.length > end ? { truncated: true, cursor: String(end) } : { truncated: false }),
+    };
+  };
+  const remove = async (keys: string | string[]) => {
+    for (const key of [keys].flat()) files.delete(key);
+  };
   return { get, head, put, list, delete: remove } as unknown as R2Bucket;
 }

@@ -1,8 +1,8 @@
 import { Printer } from "lucide-react";
 import type { ReactNode } from "react";
+import { dayAndMonth, shortMoment } from "../../../../shared/cairo";
 import { AppButton } from "../../../app/ui";
 import { German } from "../../student/parts";
-import { dayAndMonth, shortMoment } from "../cairo";
 import { SMALL } from "../kit";
 import { Loaded } from "../loaded";
 import { counted } from "./count";

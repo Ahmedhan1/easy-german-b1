@@ -1,10 +1,10 @@
 import { useState } from "react";
+import { cairoMoments } from "../../../shared/cairo";
 import type { AdminHost } from "../../admin/host";
 import { AppButton, AppCard, appButton } from "../../app/ui";
 import { onSubmit } from "../../lib/form";
 import { whatsappLink } from "../../lib/whatsapp";
 import { German } from "../student/parts";
-import { cairoMoments } from "./cairo";
 import { Cell, cairoTime, Field, type Note, Notice, noteOf, Table, TableRow, TWO, useLoaded } from "./kit";
 
 export interface Slots {

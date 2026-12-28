@@ -83,7 +83,8 @@ const requirePermission = (permission?: Permission, refusal = NOT_ALLOWED) =>
   });
 export const allowed = (permission: Permission, refusal?: string) =>
   [...forTeam, requirePermission(permission, refusal)] as const;
-export const forAdmin = [...forTeam, requirePermission()] as const;
+export const onlyAdmin = (refusal?: string) => [...forTeam, requirePermission(undefined, refusal)] as const;
+export const forAdmin = onlyAdmin();
 
 /** Who is signed in, and what they may do: the admin area shows only that. */
 export function whoAmI({ var: { member } }: Context<AdminApi>) {
