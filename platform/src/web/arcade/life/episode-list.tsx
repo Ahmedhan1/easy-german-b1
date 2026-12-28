@@ -94,7 +94,11 @@ export default function EpisodeList({ game, onLeave }: { game: StoryGame; onLeav
     setStarting(id);
     const answer = await startSession(game, id);
     setStarting(undefined);
-    if (answer.ok) return setPlaying(id);
+    if (answer.ok) {
+      // the list behind the episode is seen again before the server has told what changed
+      if (!isOpen) setList({ ...current, runs: [...current.runs, { chapter: id }] });
+      return setPlaying(id);
+    }
     const reasons: Record<string, string> = { mission: texts.missionFirst, limit: texts.limit };
     messages.notify(reasons[answer.error ?? ""] ?? texts.error, true);
     void load();

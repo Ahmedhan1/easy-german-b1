@@ -110,6 +110,7 @@ const fits = (p) => p.evaluate(() => { const vw = visualViewport.width; const sm
     // leaving the app (another tab, a phone call): the ride pauses by itself and waits in the pause menu
     await pp.waitForFunction(() => __kurier.state().screen === 'ride', null, { timeout: 8000 });
     await pp.evaluate(() => { Object.defineProperty(document, 'hidden', { configurable: true, get: () => true }); document.dispatchEvent(new Event('visibilitychange')); });
+    await pp.waitForSelector('#kover:not([hidden])', { timeout: 2000 }).catch(() => {});   // drawn with the next frame
     const hid = await pp.evaluate(() => ({ s: __kurier.state().screen, menu: !document.getElementById('kover').hidden }));
     await pp.evaluate(() => { Object.defineProperty(document, 'hidden', { configurable: true, get: () => false }); document.dispatchEvent(new Event('visibilitychange')); });
     const back = await pp.evaluate(() => __kurier.state().screen);
