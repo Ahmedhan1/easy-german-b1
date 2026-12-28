@@ -42,10 +42,13 @@ const HOOK = `
         about: DL.labels[(k === "watch" ? "kompass" : k) + "X"] || "", mayTry: !canLearn && !ENT.used,
       }),
     };
-    moved = (k, old, isLocked = false) => async (...a) => {
+    moved = (k, old, isLocked = false) => {
       let app, draw;
-      try { app = await import("__APP_VIEWS__"); draw = await app.open(k, isLocked); } catch { return old.apply(views, a); }
-      return app.show(draw, host, a);
+      return async (...a) => {
+        // DD.on: a student who opens another page meanwhile does not wait for the script of this one
+        if (!draw) draw = await DD.on(import("__APP_VIEWS__").then((m) => (app = m).open(k, isLocked)).catch(() => null));
+        return draw ? app.show((...x) => DD.on(draw(...x)), host, a) : old.apply(views, a);
+      };
     };
     if (!CHILD) {
       for (const k of ["shop", "stats", "plan", "mybooks", "placement", "msgs", "files", "certs", "rank", "alerts", "fix", "hw", "exam", "sess", "germany", "watch", "acct"]) if (views[k]) views[k] = moved(k, views[k]);
@@ -109,6 +112,30 @@ const PLAN_HOOK = `  const state = (v, D, n) => ({ volume: v, n, days: D.d, fini
 const BELL = "  return { msgsSeen, alerts, fix,";
 const BELL_HOOK = "  return { list: () => N, refresh, seen, msgsSeen, alerts, fix,";
 
+/** The lessons: contents, progress and the course around them stay in learn.js, which shows the new pages in the place of its own. */
+const LESSONS = "  // every lesson of a course level shows where it sits in the course";
+const LESSONS_HOOK = `  const keeper = {
+    contents: (n) => DD.on(data(n)), announce: ask, levelOf: myLv, best: (k, id) => (P[k] || {})[id], mark, say: (german, rate) => speak(german, rate),
+    levels: () => LV.map((name) => ({ name, open: canSee(name) })), levelNote: levelGate, chooseLevel: (lv, view) => { views[view](lv); try { const s = history.state; if (s && s.v === view) history.replaceState({ ...s, lv: lv || null, id: null, p: null }, ""); } catch {} },
+    bookBox: (id, lv) => DD.on(gramBook(id, lv)), picture: (id) => "/learn/img/gen/" + (practiceArt[id] || id) + ".webp",
+    orderOf: (questions, name) => optMix(questions, name), shuffled: (parts, name) => shuffle(parts, hash(name)), lockText,
+    passed: (lv, r) => { if (r.course && ctx.pre) ctx.pre["/api/me/course?lv=" + encodeURIComponent(lv)] = r.course; cRefresh(lv); },
+    keepAnswers: (p, score, q) => work(p.k, p.lv, p.id, score, { q }), ready: () => DD.on(ready), sayParts: (parts, rate, on) => speak(parts, rate, on), stopSpeaking: hush, sentencesOf: split, practiceSentences: sents, voicesOf: cast,
+    canSay: (s) => !!(window.DSpeak && DSpeak.has(s)) || (window.speechSynthesis ? speechSynthesis.getVoices() : []).some((v) => /^de/i.test(v.lang)),
+    videoBox: (x, words) => lvid(x, words), isSaved: (w) => !!(P.words || {})[w], saveWords: saveAll, savedWords: myWords, openWord: sheet,
+    explainLock: (lv, id) => { const x = cLock(["read", lv, id]); if (x) cAsk(x); }, nextStep: (p) => (window.DDNext ? DDNext(p.k, p.lv, p.id) : ""),
+  };
+  for (const k of ["gram", "read", "hear", "dict"]) {
+    const old = views[k];
+    let app, draw;
+    views[k] = async (...a) => {
+      if (!draw) draw = await DD.on(import("__APP_VIEWS__").then((m) => (app = m).openLesson(k)).catch(() => null));
+      if (!draw) return old.apply(views, a);
+      css(); V.onclick = null; return app.showLesson((...x) => DD.on(draw(...x)), V, keeper, a);
+    };
+  }
+`;
+
 function replaceOnce(code: string, place: string, by: string): string {
   const parts = code.split(place);
   if (parts.length !== 2) throw new Error(`This place for the new views was not found: ${place}`);
@@ -127,9 +154,11 @@ export const withBellHook = (code: string): string => replaceOnce(code, BELL, BE
 
 export const withPlanHook = (code: string): string => replaceOnce(code, PLAN, PLAN_HOOK);
 
+export const withLessonsHook = (code: string): string => replaceOnce(code, LESSONS, LESSONS_HOOK + LESSONS);
+
 export const withDayHook = (code: string): string => replaceOnce(code, DAY, DAY_HOOK);
 
 export const setAppViews = (code: string, file: string): string => {
-  if (!code.includes("__APP_VIEWS__")) throw new Error("app.js: the hook is missing");
+  if (!code.includes("__APP_VIEWS__")) throw new Error("The hook for the new views is missing");
   return code.replace("__APP_VIEWS__", `/${file}`);
 };

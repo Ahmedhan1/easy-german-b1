@@ -86,18 +86,22 @@ for (const page of PAGES) {
   console.log(`${page} ${(html.length / 1024).toFixed(1)} -> ${(result.length / 1024).toFixed(1)} KiB`);
 }
 
-// the student app learns the address of its new views, and browsers that this is another version of app.js
+// the student app learns the address of its new views, and browsers that these are other versions of its scripts
 const appViews = manifest["app/app-views.tsx"]?.file;
 if (!appViews) throw new Error("the new views of the student app are missing in the build");
-const script = setAppViews(readFileSync(join(TARGET, "app/app.js"), "utf8"), appViews);
-writeFileSync(join(TARGET, "app/app.js"), script);
-const version = createHash("sha256").update(script).digest("hex").slice(0, 10);
-const appPage = readFileSync(join(TARGET, "app/index.html"), "utf8");
+let appPage = readFileSync(join(TARGET, "app/index.html"), "utf8");
+for (const name of ["app.js", "learn.js"]) {
+  const path = join(TARGET, "app", name);
+  const script = setAppViews(readFileSync(path, "utf8"), appViews);
+  writeFileSync(path, script);
+  const version = createHash("sha256").update(script).digest("hex").slice(0, 10);
+  const stamped = appPage.replace(new RegExp(`"${name.replace(".", "\\.")}\\?v=\\w+"`), `"${name}?v=${version}"`);
+  if (!stamped.includes(version)) throw new Error(`app/index.html: ${name} was not found`);
+  appPage = stamped;
+}
 const early = [...filesOf("app/app-views.tsx"), ...filesOf("features/day/day-page.tsx")];
 // the plan of the day is what most students see first: its files are asked for while the app itself is still loading
 const preloads = [...new Set(early)].map((name) => `<link rel="modulepreload" crossorigin href="/${name}">`).join("");
-const stamped = appPage
-  .replace(/"app\.js\?v=\w+"/, `"app.js?v=${version}"`)
-  .replace("</head>", () => `${preloads}</head>`);
-if (!stamped.includes(version) || !stamped.includes(preloads)) throw new Error("app/index.html: unexpected HTML");
-writeFileSync(join(TARGET, "app/index.html"), stamped);
+const complete = appPage.replace("</head>", () => `${preloads}</head>`);
+if (!complete.includes(preloads)) throw new Error("app/index.html: unexpected HTML");
+writeFileSync(join(TARGET, "app/index.html"), complete);

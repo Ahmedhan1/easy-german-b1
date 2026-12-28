@@ -12,7 +12,7 @@ import { cpSync, readdirSync, readFileSync, realpathSync, rmSync, writeFileSync 
 import { join, relative } from "node:path";
 import { transform } from "esbuild";
 import { isMediaPath } from "../src/edge/media-paths";
-import { withAppHook, withBellHook, withDayHook, withPlanHook } from "./app-hook";
+import { withAppHook, withBellHook, withDayHook, withLessonsHook, withPlanHook } from "./app-hook";
 import { withLaterScripts } from "./later-scripts";
 import { PAGES } from "./pages";
 
@@ -62,6 +62,7 @@ const HOOKS: Record<string, (code: string) => string> = {
   [join("app", "notes.js")]: withBellHook,
   [join("app", "today.js")]: withDayHook,
   [join("app", "daily.js")]: withPlanHook,
+  [join("app", "learn.js")]: withLessonsHook,
 };
 let before = 0;
 let after = 0;

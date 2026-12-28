@@ -5,18 +5,18 @@ Going live and going back: [ROLLOUT.md](ROLLOUT.md).
 
 ## State of each area
 
-| Area | State |
-| --- | --- |
-| Worker in front of everything (strict TypeScript) | done |
-| Accounts: sign-in, sessions, roles, passwords on Better Auth and Drizzle, same D1 | done |
-| `/account/`, `/account/reset/`, `/verify/` | done |
-| Shop, checkout, orders: pages and the student-facing `/api/shop/*` | done |
-| Placement test `/test/`, parents' area `/parent/` | pages done, their API is the existing one |
-| Student app: day, overview, daily plan, my books, homework, level exam, live lessons, messages, notices and corrections, files, certificates, ranking, videos, Germany guide, placement result, account, profile, subscribing, locked sections | pages done, their API is the existing one |
-| Voices and large PDFs in R2, outside Git deployments | done |
-| Bun, Vite, Biome, Knip, Vitest, Playwright, incremental CI | done for `platform/` |
-| Student app: learning path, lessons (grammar, reading, listening, writing, speaking, words, videos, mock exam), interview simulator, Train to Hire, kids' course, C1 book, daily reading, welcome tour | **not migrated** |
-| Admin and trainer area, trial page, arcade, public pages, rest of the API | **not migrated** |
+| Area                                                                                                                                                                                                                                                                                                                  | State                                     |
+| --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------- |
+| Worker in front of everything (strict TypeScript)                                                                                                                                                                                                                                                                     | done                                      |
+| Accounts: sign-in, sessions, roles, passwords on Better Auth and Drizzle, same D1                                                                                                                                                                                                                                     | done                                      |
+| `/account/`, `/account/reset/`, `/verify/`                                                                                                                                                                                                                                                                            | done                                      |
+| Shop, checkout, orders: pages and the student-facing `/api/shop/*`                                                                                                                                                                                                                                                    | done                                      |
+| Placement test `/test/`, parents' area `/parent/`                                                                                                                                                                                                                                                                     | pages done, their API is the existing one |
+| Student app: day, overview, daily plan, my books, homework, level exam, live lessons, messages, notices and corrections, files, certificates, ranking, videos, Germany guide, placement result, account, profile, subscribing, locked sections; lessons: grammar, reading, listening, dictation, with their exercises | pages done, their API is the existing one |
+| Voices and large PDFs in R2, outside Git deployments                                                                                                                                                                                                                                                                  | done                                      |
+| Bun, Vite, Biome, Knip, Vitest, Playwright, incremental CI                                                                                                                                                                                                                                                            | done for `platform/`                      |
+| Student app: learning path, the other lessons (writing, speaking, words, fun, job German, mock exam), interview simulator, Train to Hire, kids' course, C1 book, daily reading, welcome tour                                                                                                                          | **not migrated**                          |
+| Admin and trainer area, trial page, arcade, public pages, rest of the API                                                                                                                                                                                                                                             | **not migrated**                          |
 
 What is not migrated is the existing JavaScript. It runs unchanged behind the new Worker; roughly 1.3 MB of source in the browser and 0.9 MB
 on the server. Each part can be moved and undone on its own.
@@ -32,28 +32,28 @@ sessions become new ones at the next page view. A read-only check of the 13 prod
 
 ## Before and after
 
-|                                         | Before                               | After                                                      |
-| --------------------------------------- | ------------------------------------ | ---------------------------------------------------------- |
-| Files in one deployment                 | 19,686 (limit 20,000)                | about 2,300                                                |
-| Size of one deployment                  | 398 MB                               | 78 MB                                                      |
-| Push to running copy                    | 131–228 min for the full pipeline    | 37 s to the staging copy, about 2 min with the tests after |
-| Runner time of one full check           | 463–470 min (4 shares)               | about 270 min (8 shares, 25–38 min each)                   |
-| First byte, median                      | `/` 78 ms, `/account/` 93 ms, `/app/` 85 ms, `/api/config` 400 ms | 57 ms, 60 ms, 59 ms, 98 ms    |
-| Database queries for the first app request | 46                                | 39                                                         |
+|                                            | Before                                                            | After                                                      |
+| ------------------------------------------ | ----------------------------------------------------------------- | ---------------------------------------------------------- |
+| Files in one deployment                    | 19,686 (limit 20,000)                                             | about 2,300                                                |
+| Size of one deployment                     | 398 MB                                                            | 78 MB                                                      |
+| Push to running copy                       | 131–228 min for the full pipeline                                 | 37 s to the staging copy, about 2 min with the tests after |
+| Runner time of one full check              | 463–470 min (4 shares)                                            | about 270 min (8 shares, 25–38 min each)                   |
+| First byte, median                         | `/` 78 ms, `/account/` 93 ms, `/app/` 85 ms, `/api/config` 400 ms | 57 ms, 60 ms, 59 ms, 98 ms                                 |
+| Database queries for the first app request | 46                                                                | 39                                                         |
 
 The first byte compares production with staging, which has almost no traffic. The check takes less runner time because the book suites are
 not part of it on GitHub (their data is not in the repository); they were run locally.
 
 Slow phone (4× slower processor, 1.6 Mbit/s, 150 ms, empty cache, median of 5; both sites behind the same HTTP/2 proxy with the same compression):
 
-| Student app            | Old               | New               |
-| ---------------------- | ----------------- | ----------------- |
-| Day is there           | 3.07 s            | 3.08 s            |
-| Largest content        | 3.74 s            | 3.76 s            |
-| Transferred            | 879 KB            | 877 KB            |
-| Day again, from cache  | 0.57 s            | 0.62 s            |
-| Plan, opened directly  | 4.19 s            | 4.61 s            |
-| Books, opened directly | 4.21 s            | 4.61 s            |
+| Student app            | Old    | New    |
+| ---------------------- | ------ | ------ |
+| Day is there           | 3.07 s | 3.08 s |
+| Largest content        | 3.74 s | 3.76 s |
+| Transferred            | 879 KB | 877 KB |
+| Day again, from cache  | 0.57 s | 0.62 s |
+| Plan, opened directly  | 4.19 s | 4.61 s |
+| Books, opened directly | 4.21 s | 4.61 s |
 
 The first version of the new views needed 7.1 s here. Now every view is a file of its own, the day is asked for early, and the interview
 simulator, Train to Hire, the kids' course and the C1 book are loaded when they are opened. That pays for React.
@@ -95,12 +95,12 @@ Costs: R2 holds about 0.33 GB more, inside the free 10 GB. The database gets fou
 
 ### Causes of failing suites
 
-| Suites | Cause |
-| --- | --- |
+| Suites                       | Cause                                                                                                                                                                                        |
+| ---------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | audit35, examattempt, family | Test only. The local server closes a connection that was quiet for 15 s; the suites stop their process for longer and then use it. `suite_setup.cjs` gives every request its own connection. |
-| clickall | React error 418: the language changed in another tab between loading and the first render. Fixed in `main.tsx`. |
-| pagesweep | Needed 1,163–1,199 s of the 1,200 s allowed, also before. Split into five parts. |
-| qa_regress, e2e3 | A class they look for was missing in the new overview. Restored. |
+| clickall                     | React error 418: the language changed in another tab between loading and the first render. Fixed in `main.tsx`.                                                                              |
+| pagesweep                    | Needed 1,163–1,199 s of the 1,200 s allowed, also before. Split into five parts.                                                                                                             |
+| qa_regress, e2e3             | A class they look for was missing in the new overview. Restored.                                                                                                                             |
 
 To run suites locally: `SITE=platform bash 12_ops/check/full_check.sh --only "<suites>"`; the book suites need the contents of the books
 store in the local cache.
@@ -116,8 +116,9 @@ store in the local cache.
 - The placement test in production loses a recording after a reload (its security policy blocks `fetch("data:")`). Fixed in the new page.
 - After signing in from the link of an order, production does not lead to that order (it expects 8 characters, order numbers have 6).
   Fixed in the new page.
+- The Arabic hint in the exercises named a button that does not exist («تحقّق»; the button says «صحّح»). Fixed in the new exercises.
 - Some tables and columns existed in production but in no migration. Added as 0027 and 0028.
 
 ## Next parts
 
-Lessons, then the interview simulator and Train to Hire, the admin area, the arcade, and last the remaining API, each compared old against new.
+The other lessons, then the interview simulator and Train to Hire, the admin area, the arcade, and last the remaining API, each compared old against new.

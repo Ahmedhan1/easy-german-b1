@@ -1,6 +1,7 @@
 import { type ReactNode, StrictMode } from "react";
 import { flushSync } from "react-dom";
 import { createRoot, type Root } from "react-dom/client";
+import type { LessonKeeper } from "../features/lessons/lessons";
 import { LanguageProvider } from "../lib/language";
 import css from "./app.css?inline";
 import type { AppHost } from "./host";
@@ -140,6 +141,47 @@ const VIEWS: Record<string, () => Promise<Draw>> = {
   },
 };
 
+type DrawLesson = (keeper: LessonKeeper, place: (string | undefined)[]) => Promise<ReactNode>;
+
+/** The lessons. They are called by learn.js, which adds the place in the course and its locks around them. */
+const LESSONS: Record<string, () => Promise<DrawLesson>> = {
+  gram: async () => {
+    const { GrammarPage, loadGrammar } = await import("../features/lessons/grammar");
+    return async (keeper, [level, id]) => <GrammarPage keeper={keeper} loaded={await loadGrammar(keeper, level, id)} />;
+  },
+  read: async () => {
+    const { loadReading, ReadingPage } = await import("../features/lessons/reading");
+    return async (keeper, [level, id]) => <ReadingPage keeper={keeper} loaded={await loadReading(keeper, level, id)} />;
+  },
+  hear: async () => {
+    const { ListeningPage, loadListening } = await import("../features/lessons/listening");
+    return async (keeper, [level, id]) => (
+      <ListeningPage keeper={keeper} loaded={await loadListening(keeper, level, id)} />
+    );
+  },
+  dict: async () => {
+    const { DictationPage, loadDictation } = await import("../features/lessons/dictation");
+    return async (keeper, [level, id]) => (
+      <DictationPage keeper={keeper} loaded={await loadDictation(keeper, level, id)} />
+    );
+  },
+};
+
+export async function openLesson(name: string): Promise<DrawLesson> {
+  const lesson = LESSONS[name];
+  if (!lesson) throw new Error(`No such lesson: ${name}`);
+  return lesson();
+}
+
+export async function showLesson(
+  draw: DrawLesson,
+  view: HTMLElement,
+  keeper: LessonKeeper,
+  place: (string | undefined)[],
+) {
+  mount(view, await draw(keeper, place));
+}
+
 /** Loads the file of a view that has moved, or of the page that stands in for a locked one. */
 export async function open(name: string, locked: boolean): Promise<Draw> {
   const view = locked ? undefined : VIEWS[name];
@@ -155,7 +197,14 @@ function fetchTheRest() {
   waiting = false;
   const later = window.requestIdleCallback ?? ((work: () => void) => setTimeout(work, 1000));
   setTimeout(
-    () => later(() => Promise.allSettled([...Object.values(VIEWS).map((load) => load()), open("", true)])),
+    () =>
+      later(() =>
+        Promise.allSettled([
+          ...Object.values(VIEWS).map((load) => load()),
+          ...Object.values(LESSONS).map((load) => load()),
+          open("", true),
+        ]),
+      ),
     4000,
   );
 }

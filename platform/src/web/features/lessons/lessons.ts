@@ -1,0 +1,236 @@
+import type { Language } from "../../../shared/languages";
+
+export type Explained = Partial<Record<Language, string>>;
+
+export interface Question {
+  /** Without a kind: one answer out of several. "rf": right or wrong. "order": bring the parts into order. */
+  t?: "mc" | "rf" | "order";
+  q?: string;
+  /** The options; "rf" has none, because they are always the same two. */
+  o?: (string | [text: string, number: number])[];
+  /** The number of the right answer; missing when the server marks the lesson. */
+  a?: number;
+  x?: Explained;
+  /** A sentence out of its words, with its meaning. */
+  w?: number;
+  m?: { ar: string; en: string };
+}
+
+export interface GrammarTopic {
+  id: string;
+  lv: string;
+  de: string;
+  en: string;
+  ar?: string;
+  /** Example sentences: statement, negative, question; "–" stands for none. */
+  f: string[][];
+  /** Their translations: [Arabic, English]. */
+  e?: [string, string][][];
+  lb?: string[];
+  /** Typical mistakes: wrong, right, why (Arabic, English, German). */
+  x: [string, string, string, string, string?][];
+  q: Question[];
+  /** The rule in detail, in short, and step by step. */
+  r: Explained;
+  a?: Explained;
+  s?: Explained[];
+  t?: { h: Cell[]; r: Cell[][] };
+  v: { y: string; ch: string; t: string; d: string }[];
+  /** Passages out of texts; id is the reading text. */
+  pl?: { id?: string; t: string; p: string }[];
+  /** An extra exercise for this topic, outside the weeks of the course. */
+  xt?: string;
+  /** The server marks the exercise. */
+  kx?: unknown;
+  quiz_version?: string;
+}
+export type Cell = string | [ar: string, en: string, de?: string];
+
+/**
+ * A lesson in a list. Of one the course opens later the server sends the title only, and how many questions, lines or
+ * videos it has.
+ */
+type Listed<T, Title extends keyof T> =
+  | (T & { lock?: undefined; cnt?: undefined })
+  | (Pick<T, Title> & { [Rest in Exclude<keyof T, Title>]?: undefined } & {
+      lock: 1;
+      cnt?: Record<string, number>;
+    });
+export type ListedTopic = Listed<GrammarTopic, "id" | "lv" | "de" | "ar" | "en" | "xt">;
+export type ListedDialogue = Listed<Dialogue, "id" | "lv" | "t" | "kind">;
+export type ListedText = Listed<ReadingText, "id" | "lv" | "title" | "ar" | "en" | "de" | "img" | "min" | "words">;
+
+/** How many questions, lines or videos a lesson has. */
+export const countOf = (lesson: { cnt?: Record<string, number> | undefined }, what: string): number => {
+  const list = (lesson as Record<string, unknown>)[what];
+  return lesson.cnt?.[what] ?? (Array.isArray(list) ? list.length : 0);
+};
+
+/** A German word or phrase with its meaning in Arabic and English. */
+export type Word = [german: string, arabic: string, english: string];
+
+interface Lesson {
+  id: string;
+  lv: string;
+  /** The server marks the exercise. */
+  kx?: unknown;
+  quiz_version?: string;
+}
+
+/** A lesson that can bring videos: their address, title and length. */
+interface WithVideos {
+  vid?: [id: string, title: string, seconds: number][];
+  t?: unknown;
+  title?: string;
+}
+
+export interface ReadingText extends Lesson, WithVideos {
+  title: string;
+  ar?: string;
+  en: string;
+  de?: string;
+  img?: string;
+  min: number;
+  words: number;
+  paras?: string[];
+  q: Question[];
+  /** The key words, as numbers of the dictionary. */
+  voc?: number[];
+  /** Words for the video. */
+  vw?: Word[];
+  /** Useful phrases. */
+  ex?: Word[];
+  gram?: string;
+}
+
+/** Every word of the reading texts: the entry of each form, and the entries. */
+export interface Dictionary {
+  forms: Record<string, number>;
+  lex: [word: string, grammar: string, arabic: string, english: string][];
+}
+
+/** Where a photo from Wikimedia Commons comes from. */
+export interface PhotoCredit {
+  page: string;
+  author: string;
+  licence: string;
+  licence_url: string;
+}
+
+export interface Dialogue extends Lesson, WithVideos {
+  t: string;
+  kind?: string;
+  /** The situation, and what to think about before listening. */
+  sit: Explained;
+  pre?: Explained;
+  who: Record<string, string>;
+  lines: [speaker: string, text: string][];
+  words: Word[];
+  q: [question: string, options: string[], right?: number, why?: Explained][];
+}
+
+export type LessonKind = "gram" | "read" | "hear" | "dict" | "voc" | "test" | "fun";
+
+/** Which lesson a quiz belongs to. */
+export interface LessonPlace {
+  k: LessonKind;
+  lv: string;
+  id: string;
+  version?: string;
+}
+
+export interface Checked {
+  ok?: boolean;
+  error?: string;
+  wait_ms?: number;
+  lock?: unknown;
+  res?: boolean[];
+  keys?: ({ a: string | number | string[]; x?: Explained } | null)[];
+  pass?: boolean;
+  score?: number;
+  right?: number;
+  n?: number;
+  next?: { k: string; go: (string | null)[] };
+  course?: unknown;
+}
+
+/** What learn.js hands over: the contents, the progress and the course around the lessons stay there. */
+export interface LessonKeeper {
+  /** A file of contents, with the parts this account may read. */
+  contents: <T>(name: string) => Promise<T>;
+  /** Asked for together, the files travel in one request. */
+  announce: (...names: string[]) => void;
+  levelOf: (level: string | undefined) => string;
+  best: (kind: LessonKind, id: string) => number | undefined;
+  /** The progress of the account has arrived from the server (or takes too long). */
+  ready: () => Promise<unknown>;
+  /** Keeps a result and tells the rest of the app. */
+  mark: (kind: LessonKind, id: string, score: number) => void;
+  say: (german: string, rate?: number) => void;
+  /** The levels, and which of them this account may open. */
+  levels: () => { name: string; open: boolean }[];
+  /** What a trial sees above its level, as HTML; empty for a subscription. */
+  levelNote: (level: string) => string;
+  sayParts: (
+    parts: [speaker: string, text: string][],
+    rate: number,
+    on: { onPart: (sentence: number) => void; onEnd: () => void },
+  ) => void;
+  stopSpeaking: () => void;
+  /** There is a recording or a German voice for this sentence. */
+  canSay: (sentence: string) => boolean;
+  sentencesOf: (text: string) => string[];
+  /** The sentences of a text that are short enough to be written or repeated; at most eight. */
+  practiceSentences: (text: ReadingText) => string[];
+  /** The lines of a dialogue with the voices that speak them. */
+  voicesOf: (dialogue: Dialogue) => [speaker: string, text: string][];
+  /** The videos of a lesson with their questions, as HTML. */
+  videoBox: (lesson: WithVideos, words: Word[]) => string;
+  /** The student's words: is it one of them, add these (how many were new), and the list as HTML. */
+  isSaved: (word: string) => boolean;
+  saveWords: (words: Word[]) => number;
+  savedWords: (dictionary: Dictionary) => string;
+  /** Shows the entry of a tapped word. */
+  openWord: (dictionary: Dictionary, entry: number, word: HTMLElement) => void;
+  /** Says when the course opens this text. */
+  explainLock: (level: string, text: string) => void;
+  chooseLevel: (level: string, view: string) => void;
+  /** The chapters of the interactive books about a grammar topic, as HTML. */
+  bookBox: (topic: string, level: string) => Promise<string>;
+  /** The picture of a lesson; some borrow one of the same level. */
+  picture: (id: string) => string;
+  /** The places of the answers: the right ones spread evenly, the same for the same name. */
+  orderOf: (questions: { o: unknown[]; a?: number | undefined }[], name: string) => number[][];
+  shuffled: (parts: string[], name: string) => [text: string, number: number][];
+  /** The course has moved on after a passed lesson. */
+  passed: (level: string, result: Checked) => void;
+  lockText: (lock: unknown) => string;
+  /** Puts what was answered into the student's file, where the trainer can read it: question, answer, right, solution. */
+  keepAnswers: (place: LessonPlace, score: number, answers: [string, string, boolean, string][]) => void;
+  /** The way to the next step of the plan of the day, as HTML; empty outside of it. */
+  nextStep: (place: LessonPlace) => string;
+}
+
+/** The answer to one question: the number of an option, or the numbers of the parts in the chosen order. */
+export type Answer = number | number[] | undefined;
+
+export const isAnswered = (answer: Answer): boolean =>
+  Array.isArray(answer) ? answer.length > 0 : answer !== undefined;
+
+export const optionText = (question: Question, number: number): string => {
+  const option = question.o?.[number];
+  return Array.isArray(option) ? option[0] : (option ?? "");
+};
+
+export function isRight(question: Question, answer: Answer): boolean {
+  if (question.t !== "order") return answer === question.a;
+  const texts = Array.isArray(answer) ? answer.map((number) => optionText(question, number)) : [];
+  return texts.length === question.o?.length && texts.every((text, place) => text === optionText(question, place));
+}
+
+/** What the server wants to know: the texts, because the places differ from page to page. */
+export function answerForServer(question: Question, answer: Answer): string[] | string | number | null {
+  if (question.t === "order") return Array.isArray(answer) ? answer.map((number) => optionText(question, number)) : [];
+  if (typeof answer !== "number") return null;
+  return question.t === "rf" ? answer : optionText(question, answer);
+}

@@ -62,7 +62,8 @@ export function Turnstile({ id, handle }: { id: string; handle: RefObject<Turnst
 
   return (
     <div id={id} className="mt-2.5">
-      <div ref={box} />
+      {/* the widget is 65 px high: it must not push a button away while it is being pressed */}
+      <div ref={box} className={sitekey && !failed ? "min-h-[65px]" : ""} />
       {failed && (
         <>
           <p role="status" className="my-4">

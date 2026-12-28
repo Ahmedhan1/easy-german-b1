@@ -55,6 +55,40 @@ test("student app: the old view stands in when the new one cannot be loaded", as
   await expect(page.locator("#view .pks [data-pk=pro] [data-pkbuy]")).toBeVisible();
 });
 
+test("student app: a page that was left while its script was loading does not hold up the next one", async ({
+  page,
+}) => {
+  await register(page, newPhone());
+  await page.waitForURL(/\/app\//);
+  let deliver = () => {};
+  const left = new Promise<void>((resolve) => {
+    deliver = resolve;
+  });
+  await page.route("**/build/messages*.js", async (route) => {
+    await left;
+    await route.continue();
+  });
+  await page.goto("/app/?lang=en&n=1#germany");
+  await expect(page.locator("#de-visa")).toBeVisible();
+  const open = (view: string) =>
+    page.evaluate((name) => {
+      const button = document.createElement("button");
+      button.dataset.go = name;
+      document.body.append(button);
+      button.click();
+      button.remove();
+    }, view);
+  const late = page.waitForResponse("**/build/messages*.js");
+  await open("msgs");
+  await open("acct");
+  await expect(page.locator("#famA")).toBeVisible();
+  deliver();
+  await (await late).finished();
+  await page.waitForTimeout(1500);
+  await expect(page.locator("#famA")).toBeVisible();
+  await expect(page.locator("#chatWho")).toHaveCount(0);
+});
+
 /** What the first screen of each view shows. */
 const FIRST_LOOK = {
   placement: 'a[href="/test/"]',

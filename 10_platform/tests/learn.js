@@ -167,7 +167,7 @@ const DS = (() => { const w = {}; new Function('window', 'document', 'Audio', 'f
     { const got = []; const on = (r) => { if (/\/voice\/f[0-9a-f]{8}\.mp3/.test(r.url())) got.push(r.status()); }; p.on('response', on);
       await p.click('#hP'); await p.waitForTimeout(1500); p.off('response', on);
       ok(lg + ': listening: the dialogue plays (woman’s voice), the line is marked', got.length > 0 && !!(await p.$('#hTx .sn.cur')), got.join(',')); await p.click('#hX'); }
-    await p.click('#hT'); ok(lg + ': listening: transcript opens after the first listen', await p.$eval('#hTx', (e) => e.style.display === 'block'));
+    await p.click('#hT'); ok(lg + ': listening: transcript opens after the first listen', await p.$eval('#hTx', (e) => getComputedStyle(e).display === 'block'));
     await p.click('[data-saveall]'); ok(lg + ': listening: all words saved at once', /\d/.test(await p.$eval('#saR', (e) => e.textContent)));
     { const hq = await p.$$('.qz'); for (const q of hq) await (await q.$$('.o'))[0].click(); await p.click('[data-qcheck]'); await p.waitForTimeout(200);
       ok(lg + ': listening questions are scored', hq.length >= 3 && /\d/.test(await p.$eval('.qres', (e) => e.textContent))); }
