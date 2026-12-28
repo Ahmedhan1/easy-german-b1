@@ -18,13 +18,17 @@ export const cairoClock = (iso: string | undefined): string =>
 /** The day in Cairo, as 2027-01-31. */
 export const cairoDay = (iso: string | null | undefined): string => cairoClock(iso ?? undefined).slice(0, 10);
 
-const inCairo = (parts: Intl.DateTimeFormatOptions) => (iso: string) =>
-  new Date(iso).toLocaleString("ar-EG-u-nu-latn", { timeZone: "Africa/Cairo", ...parts });
+const inCairo = (parts: Intl.DateTimeFormatOptions) => (time: string | number) =>
+  new Date(time).toLocaleString("ar-EG-u-nu-latn", { timeZone: "Africa/Cairo", ...parts });
 const DAY = { weekday: "long", day: "numeric", month: "long" } as const;
 const HOUR = { hour: "numeric", minute: "2-digit" } as const;
 /** "الخميس، 31 ديسمبر في 7:00 م" */
 export const dayAndHour = inCairo({ ...DAY, ...HOUR });
 export const hourOf = inCairo(HOUR);
+/** "31 ديسمبر" */
+export const dayAndMonth = inCairo({ day: "numeric", month: "long" });
+/** "الخميس، 31 ديسمبر في 7:00 م", in a tighter form. */
+export const shortMoment = inCairo({ weekday: "short", day: "numeric", month: "short", ...HOUR });
 
 /** A day such as "2027-01-31", or an hour such as "19:00", in words: no time zone is involved. */
 const inWords = (iso: string, parts: Intl.DateTimeFormatOptions) =>

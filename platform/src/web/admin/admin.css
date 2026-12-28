@@ -6,5 +6,8 @@
 @import "tailwindcss/utilities" layer(utilities) source(none) important;
 @source "../features/admin";
 @source "../features/student/parts.tsx";
+@source "../features/student/feedback.tsx";
+@source "../features/books/shelf.tsx";
+@source "../features/books/current-book.tsx";
 @source "../app/ui.tsx";
 @source ".";

@@ -6246,7 +6246,7 @@ async function arcadeApi(req, env, p, Mth, u) {
   // the admin's preview account only: start the life again (testing); a student's life is never deleted
   if (p === "/api/me/arcade/life/reset" && Mth === "POST") {
     if (u.role !== "preview") return json({ ok: false, error: "preview account only" }, 403);   // never a real student's life
-    await lifeTables(env);
+    await arcadeTables(env); await lifeTables(env);   // both: on a new database nothing has asked for the runs yet
     let rb = /** @type {any} */ ({}); try { rb = await body(req, 200); } catch {}
     const g = lifeGame(rb && rb.game), TB = LIFE_TB[g];
     await DB.batch([DB.prepare(`DELETE FROM ${TB.st} WHERE user_id = ?1`).bind(u.id), DB.prepare(`DELETE FROM ${TB.log} WHERE user_id = ?1`).bind(u.id),

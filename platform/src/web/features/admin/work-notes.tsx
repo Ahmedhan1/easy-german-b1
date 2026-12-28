@@ -6,7 +6,7 @@ import { cutText, minuteAndSecond, type Tone } from "../notes/notes";
 import { German } from "../student/parts";
 import { SMALL } from "./kit";
 import { NoteForm, type WorkId } from "./note-form";
-import { type Place, placeInText, type StaffNote } from "./work-place";
+import { type AnsweredQuestion, type Place, placeInText, type StaffNote } from "./work-place";
 
 const HIGHLIGHT_TIME = 1800;
 const TONES: Record<Tone, string> = {
@@ -151,19 +151,56 @@ function NoteBox({
   );
 }
 
+const Questions = ({ questions, onChoose }: { questions: AnsweredQuestion[]; onChoose: (place: Place) => void }) => (
+  <ol className="fwQ m-0 list-none p-0">
+    {questions.map(([question, answer, isRight, right], a) => (
+      <li key={a} className="border-0 border-b border-dashed border-line py-2">
+        <span className="ntQ float-end">
+          <AppButton
+            variant="soft"
+            data-ntq={a}
+            title="علّق على السؤال ده"
+            aria-label={`علّق على السؤال ${a + 1}`}
+            onClick={() => onChoose({ part: "q", a, b: 0, quote: question })}
+          >
+            <MessageCircle aria-hidden className="size-4" />
+          </AppButton>
+        </span>
+        <b dir="ltr" lang="de">
+          {a + 1}. {question}
+        </b>
+        <br />
+        <span className={isRight ? "g text-[#0a7a3d]" : "r text-[#b42318]"}>
+          {isRight ? "✅" : "❌"} إجابته: <German>{answer || "لم يجب"}</German>
+        </span>
+        {!isRight && (
+          <>
+            <br />
+            <span className="g text-[#0a7a3d]">
+              الصحيح: <German>{right}</German>
+            </span>
+          </>
+        )}
+      </li>
+    ))}
+  </ol>
+);
+
 /** A piece of work of a student, with comments on exact places; the notice of the student opens this place. */
 export function WorkNotes({
   host,
   work,
+  questions,
   text,
   audio,
   notes: start,
 }: {
   host: AdminHost;
   work: WorkId;
-  text?: string;
+  questions?: AnsweredQuestion[] | undefined;
+  text?: string | undefined;
   /** The address of the recording. */
-  audio?: string;
+  audio?: string | undefined;
   notes: StaffNote[] | undefined;
 }) {
   const [notes, setNotes] = useState(start ?? []);
@@ -190,6 +227,7 @@ export function WorkNotes({
   }
   return (
     <div ref={box} data-ntw={`${work.user}/${work.src}/${work.id}`}>
+      {questions && <Questions questions={questions} onChoose={setPlace} />}
       {text && <StudentText text={text} notes={notes} onChoose={setPlace} onOpen={setActive} />}
       {audio && (
         // biome-ignore lint/a11y/useMediaCaption: the student's own recording

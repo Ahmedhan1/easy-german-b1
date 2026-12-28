@@ -1,6 +1,12 @@
 import type { ReactNode } from "react";
 import type { AiSettings } from "../features/admin/ai";
 import type { Builder } from "../features/admin/builder";
+import type { Desk } from "../features/admin/desk/desk";
+import type { FollowList } from "../features/admin/desk/follow";
+import type { StaffLibrary } from "../features/admin/desk/staff-library";
+import type { Student } from "../features/admin/desk/student";
+import type { StudentFile } from "../features/admin/desk/student-file";
+import type { TrainerBook } from "../features/admin/desk/trainer-book";
 import type { LevelFile } from "../features/admin/files";
 import type { Films } from "../features/admin/films";
 import type { Homework } from "../features/admin/homework";
@@ -25,6 +31,14 @@ import type { AdminHost } from "./host";
 
 /** Reads what the view shows first, so that the page never flashes empty. */
 type Draw = (host: AdminHost, place: string[]) => Promise<ReactNode>;
+
+/** The server does not show it to this person, or it does not exist. */
+class Refused extends Error {}
+async function loaded<T extends object>(answer: Promise<T>): Promise<T> {
+  const data: T & { ok?: boolean; error?: string } = await answer;
+  if (data.ok === false) throw new Refused(data.error || "الصفحة ما حمّلتش. جرّب تاني.");
+  return data;
+}
 
 /** The views written anew, by the names of the admin page. The others are still its own (scripts/admin-hook.ts). */
 const VIEWS: Record<string, () => Promise<Draw>> = {
@@ -140,6 +154,41 @@ const VIEWS: Record<string, () => Promise<Draw>> = {
     const { TimesPage, timesPath } = await import("../features/admin/times-page");
     return async (host) => <TimesPage host={host} start={await host.load<Times>(timesPath())} />;
   },
+  desk: async () => {
+    const { DeskPage } = await import("../features/admin/desk/desk-page");
+    return async (host) => <DeskPage host={host} start={await loaded(host.load<Desk>("desk"))} />;
+  },
+  student: async () => {
+    const { StudentPage } = await import("../features/admin/desk/student-page");
+    return async (host, [id, tab]) => {
+      const student = await loaded(host.load<Student>(`student?id=${id}`));
+      return <StudentPage key={id} host={host} start={student} tab={tab} />;
+    };
+  },
+  studentFile: async () => {
+    const { StudentFilePage } = await import("../features/admin/desk/student-file-page");
+    return async (host, [id]) => (
+      <StudentFilePage host={host} file={await loaded(host.load<StudentFile>(`follow?user=${id}&file=1`))} />
+    );
+  },
+  follow: async () => {
+    const { FollowPage } = await import("../features/admin/desk/follow-page");
+    return async (host) => <FollowPage host={host} list={await loaded(host.load<FollowList>("follow?days=14"))} />;
+  },
+  followOne: async () => {
+    const { FollowOne } = await import("../features/admin/desk/follow-one");
+    return async (host, [id]) => (
+      <FollowOne host={host} user={Number(id)} onFile={() => host.open("studentFile", Number(id))} />
+    );
+  },
+  books: async () => {
+    const { StaffLibraryPage } = await import("../features/admin/desk/staff-library");
+    return async (host) => <StaffLibraryPage host={host} library={await host.load<StaffLibrary>("library")} />;
+  },
+  tbook: async () => {
+    const { TrainerBookPage } = await import("../features/admin/desk/trainer-book-page");
+    return async (host, place) => <TrainerBookPage book={await host.load<TrainerBook>("trainer-book")} place={place} />;
+  },
   account: async () => {
     const { AccountPage } = await import("../features/admin/account");
     return async (host) => <AccountPage host={host} />;
@@ -152,5 +201,9 @@ addStyles(css);
 export const open = (name: string): Promise<Draw> => VIEWS[name]?.() ?? Promise.reject(new Error(`no view ${name}`));
 
 export async function show(draw: Draw, host: AdminHost, place: (string | number)[]) {
-  mount(host.view, await draw(host, place.map(String)));
+  const page = await draw(host, place.filter((part) => part != null).map(String)).catch((error: unknown) => {
+    if (error instanceof Refused) return <p className="msg err">✗ {error.message}</p>;
+    throw error;
+  });
+  mount(host.view, page);
 }

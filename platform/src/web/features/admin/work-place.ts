@@ -7,6 +7,9 @@ export interface StaffNote extends Note {
 /** What a comment is about: a part of the text, a second of the recording, a question, or the whole work. */
 export type Place = Pick<Note, "part" | "a" | "b" | "quote">;
 
+/** One answered question: the question, the answer, whether it was right, and what is right. */
+export type AnsweredQuestion = [question: string, answer: string, isRight: unknown, right?: string];
+
 const LETTER = /[\p{L}\p{M}\d'’-]/u;
 
 /** The marked part without the spaces around it; without a part, the word at this point. */

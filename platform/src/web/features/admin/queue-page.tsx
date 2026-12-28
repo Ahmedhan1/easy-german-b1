@@ -128,7 +128,7 @@ function HandInCard({ host, handIn, onDone }: { host: AdminHost; handIn: HandIn;
         .filter(Boolean)
         .join(" · ")}
     >
-      <BookLinks user={user_id} reference={handIn.ref} text={text} />
+      <BookLinks host={host} user={user_id} reference={handIn.ref} text={text} />
       <div className="mt-1.5">
         <WorkNotes
           host={host}

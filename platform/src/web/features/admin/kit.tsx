@@ -93,6 +93,13 @@ export const Check = ({ children, ...input }: { children: ReactNode } & Componen
   </label>
 );
 
+/** The line that opens a <details>. On a phone the page makes it a flex box, so what is in it has to be one piece. */
+export const Summary = ({ quiet, children }: { quiet?: boolean; children: ReactNode }) => (
+  <summary className={`cursor-pointer ${quiet ? `${SMALL} text-muted` : "min-h-8"}`}>
+    <span>{children}</span>
+  </summary>
+);
+
 /** On a phone every row is a card, and every cell says what it is. */
 export function Table({
   id,

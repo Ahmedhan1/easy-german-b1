@@ -403,6 +403,8 @@ test("interview simulator: the pages, a whole interview with its report, and lea
   await page.goBack();
   await expect(page.locator("#ivRoom")).toHaveCount(0);
   await expect(page.locator("body")).not.toHaveCSS("overflow", "hidden");
+  // the questions may be on their way once more: their answer belongs to nobody then
+  await page.unrouteAll({ behavior: "ignoreErrors" });
 });
 
 test("Train to Hire: the call, the text for the trainer, and the same text again when it comes back", async ({

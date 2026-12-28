@@ -23,6 +23,10 @@ const VIEWS = {
   shop: "#olist",
   times: "#tmH",
   queue: ".pkE, #view p",
+  desk: ".dkG",
+  follow: "#fwT",
+  books: "[data-mbf]",
+  tbook: "[data-tp], .card",
 };
 
 const password = process.env.E2E_ADMIN_PASSWORD;
@@ -57,6 +61,38 @@ test("admin area: the old view stands in when the new one cannot be loaded", asy
   await page.route("**/build/admin-views*", (route) => route.abort());
   await page.goto("/admin/");
   await expect(page.locator("#view > h2")).toHaveText("نظرة عامة");
+  // the desk has no old view any more
+  await open(page, "desk");
+  await expect(page.locator("#view")).toContainText("حدّث الصفحة");
+});
+
+test("admin area: every tab of a student, reached by its address, and Back", async ({ page }) => {
+  test.slow();
+  const errors = collectErrors(page);
+  const { body } = await callApi(page, "/api/admin/desk");
+  const [student] = body.students;
+  test.skip(!student, "there is no student with a subscription");
+  const tabs = ["day", "prog", "hw", "rep", "ses", "msg", "file"];
+  for (const tab of tabs) {
+    await page.goto(`/admin/?${tab}#st/${student.id}/${tab}`);
+    await expect(page.locator("#dkV .dkB:not([hidden])").first(), tab).toBeVisible();
+    await expect(page.locator(`#dkH [data-t="${tab}"]`)).toHaveAttribute("aria-selected", "true");
+    await expectSoundView(page);
+  }
+  await page.locator("#dkH [data-t=hw]").click();
+  await page.locator("#dkH [data-t=day]").click();
+  await expect(page).toHaveURL(/\/day$/);
+  await page.goBack();
+  await expect(page.locator("#dkH [data-t=hw]")).toHaveAttribute("aria-selected", "true");
+  // the whole file and the follow-up
+  await page.locator("#dkH [data-t=file]").click();
+  await page.locator("[data-x=f]").click();
+  await expect(page.locator("#fs-books")).toBeVisible();
+  await expectSoundView(page);
+  await page.locator("#fwO").click();
+  await expect(page.locator("#fwR")).toContainText(student.name);
+  await expectSoundView(page);
+  expect(errors).toEqual([]);
 });
 
 test("admin area: a time for calls is a time in Cairo, also in summer", async ({ page }) => {
