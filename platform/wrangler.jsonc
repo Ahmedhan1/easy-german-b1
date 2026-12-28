@@ -47,6 +47,7 @@
     "PUBLIC_ORIGIN": "https://dabei-staging.gymio-lic.workers.dev",
     "LEGACY_COOKIES": "keep",
     "PASSWORD_ITERATIONS": "100000",
+    "SETTINGS_MAX_AGE_MS": "10000",
     // no real mail, AI provider or anti-bot account is used on staging: fixed answers and Cloudflare's public test keys
     "MAIL_MOCK": "1",
     "AI_MOCK": "1",

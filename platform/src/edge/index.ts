@@ -3,6 +3,7 @@ import { type AuthEnv, AuthGateway } from "../auth/gateway";
 import { type ShopEnv, shopApi } from "../shop/api";
 import { keptBuildFile } from "./build-files";
 import { answerFailure } from "./failures";
+import { keepSettings, keptSettings } from "./kept-settings";
 import { serveMedia, withMedia } from "./media";
 import { isMediaPath } from "./media-paths";
 import { signIn } from "./sign-in";
@@ -14,6 +15,8 @@ interface Env extends AuthEnv, ShopEnv {
   /** Address of this deployment. The existing Worker redirects to the production address in a few places. */
   PUBLIC_ORIGIN: string;
   PASSWORD_ITERATIONS: string;
+  /** How long a Worker keeps the public settings; without it, the database is asked every time. */
+  SETTINGS_MAX_AGE_MS?: string;
 }
 
 const PRODUCTION_ORIGIN = "https://dabeideutsch.com";
@@ -40,7 +43,11 @@ function withCookies(response: Response, setCookies: string[], origin: string): 
 
 const site = {
   async fetch(request, env, ctx) {
-    const { pathname } = new URL(request.url);
+    const url = new URL(request.url);
+    const { pathname } = url;
+    const maxAge = Number(env.SETTINGS_MAX_AGE_MS ?? 0);
+    const settings = keptSettings(request, url, maxAge);
+    if (settings) return settings;
     // recorded voices are public; a PDF of the media library goes through the Worker, which checks the subscription
     if (pathname.startsWith("/voice/") && isMediaPath(pathname)) return serveMedia(request, env.MEDIA);
     const kept = await keptBuildFile(request, env.UPLOADS);
@@ -58,6 +65,7 @@ const site = {
       return withCookies(answer, incoming.setCookies, env.PUBLIC_ORIGIN);
     }
     const response = await legacy.fetch(incoming.request, { ...env, ASSETS: withMedia(env.ASSETS, env.MEDIA) }, ctx);
+    await keepSettings(request, url, response, maxAge);
     const outgoing = await gateway.outgoing(request, response.headers.getSetCookie());
     return withCookies(response, [...incoming.setCookies, ...outgoing], env.PUBLIC_ORIGIN);
   },
