@@ -7,6 +7,7 @@ import { adminRoutes } from "../admin/routes";
 import { signInStaff } from "../admin/sign-in";
 import { assessPlacement, chat, checkHomework } from "../ai/routes";
 import { chapterFile } from "../arcade/media";
+import { VIEW_COOKIE } from "../auth/view";
 import { certificate } from "../exams/certificate";
 import { readReport } from "../family/parents";
 import { shopApi } from "../shop/api";
@@ -17,9 +18,6 @@ import { magazineVoice, uploadRecording } from "../visitors/recordings";
 import { type Api, prepare, requireSession, upkeep } from "./context";
 import { existingWorker } from "./existing-worker";
 import { studentRoutes } from "./student-routes";
-
-/** The cookie with which the team looks at the platform as one of the students. */
-const VIEW_COOKIE = "ddv";
 
 const moved = new Hono<Api>()
   .use("/api/shop/*", upkeep)
@@ -51,7 +49,7 @@ const moved = new Hono<Api>()
 const app = new Hono<Api>()
   .use(prepare)
   .use(async (c, next) => {
-    // that view belongs to the admin area, which is not moved yet
+    // the team looks at the platform as one of the students: that view is not moved yet
     if (c.var.cookies.has(VIEW_COOKIE)) return existingWorker(c.req.raw, c.env, c.executionCtx);
     await next();
   })

@@ -11,6 +11,7 @@ import { lastMoment } from "../shared/subscription";
 import { timestamp } from "../shared/values";
 import { bandsOf } from "../shop/books";
 import { daysOf, isForChildren } from "../shop/packages";
+import { joinPlans } from "./join";
 import { newStart } from "./new-start";
 
 interface Services {
@@ -27,6 +28,13 @@ export interface Subscription {
   /** The levels begin at the first day again; the old work is put aside. */
   isNewStart: boolean;
   by: string;
+}
+interface Situation {
+  before: Before;
+  passed: { level: string | null }[];
+  accessSetting?: string | undefined;
+  /** Of a paid order: what runs now, which it must not take away. */
+  running?: Parameters<typeof joinPlans>[0];
 }
 
 const DAY_MS = 86_400_000;
@@ -75,31 +83,46 @@ async function moveBooks(db: Database, from: string, to: string, levels: readonl
     .onConflictDoNothing();
 }
 
-/** Starts a subscription in place of the running one, opens its books and tells the student. */
-export async function enrol(
-  { db, env }: Services,
-  student: Student,
-  wanted: Subscription,
-  { before, passed, accessSetting }: { before: Before; passed: { level: string | null }[]; accessSetting?: string },
-) {
-  const { levels, start, end, trainerId, by } = wanted;
+/**
+ * Starts a subscription in place of the running one, or joins a paid order with it; opens its books and tells the
+ * student.
+ */
+export async function enrol({ db, env }: Services, student: Student, wanted: Subscription, situation: Situation) {
+  const { before, passed, accessSetting, running } = situation;
+  const { start, trainerId, by } = wanted;
   const { id: userId, licKey } = student;
   const isChild = isForChildren(wanted.package);
   const again =
     wanted.isNewStart && before
-      ? await newStart(db, env.ASSETS, { userId, licKey, levels, isChild, by })
+      ? await newStart(db, env.ASSETS, { userId, licKey, levels: wanted.levels, isChild, by })
       : { levels: [], changes: [] as const };
   const isAgain = again.levels.length > 0;
+  const length = Date.parse(wanted.end) - Date.parse(start);
+  const joined = running ? joinPlans(running, { ...wanted, length }, passed) : null;
+  const { levels, end, sessions } = joined ?? wanted;
+  const firstLevel = isAgain ? again.levels[0] : undefined;
+  const isActive = and(eq(enrollments.userId, userId), eq(enrollments.status, "active"));
+  const row = { levels: JSON.stringify(levels), end, sessionsTotal: sessions };
+  const subscription = joined?.goesOn
+    ? ([
+        db
+          .update(enrollments)
+          .set({ ...row, ...(firstLevel && { currentLevel: firstLevel }) })
+          .where(eq(enrollments.id, joined.goesOn)),
+      ] as const)
+    : ([
+        db.update(enrollments).set({ status: "ended" }).where(isActive),
+        db.insert(enrollments).values({
+          ...{ userId, created: timestamp(), package: wanted.package, start, ...row },
+          currentLevel: isAgain
+            ? joined
+              ? firstLevel
+              : levels[0]
+            : (joined?.currentLevel ?? levelToGoOn(levels, before, passed)),
+        }),
+      ] as const);
   await db.batch([
-    db
-      .update(enrollments)
-      .set({ status: "ended" })
-      .where(and(eq(enrollments.userId, userId), eq(enrollments.status, "active"))),
-    db.insert(enrollments).values({
-      ...{ userId, created: timestamp(), package: wanted.package, levels: JSON.stringify(levels), start, end },
-      currentLevel: isAgain ? levels[0] : levelToGoOn(levels, before, passed),
-      sessionsTotal: wanted.sessions,
-    }),
+    ...subscription,
     db.update(users).set({ status: "active", trainerId }).where(eq(users.id, userId)),
     ...noticeQueries(db, userId, { kind: "active", ref: "enr", detail: { t: levels.join(" + ") }, go: "#home" }),
     ...again.changes,
@@ -118,7 +141,7 @@ export async function enrol(
     await moveBooks(db, oldKey, books.key, again.levels).catch(ignore);
     await setBooksActive(env.LIC, oldKey, false).catch(ignore);
   }
-  return { key: books.key, isBooksOk: books.ok, again: again.levels };
+  return { key: books.key, isBooksOk: books.ok, again: again.levels, levels, end };
 }
 
 /** Local tests only: the older suites open any lesson, so a student they enrol gets what the admin can also grant. */

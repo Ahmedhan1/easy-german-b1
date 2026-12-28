@@ -3,7 +3,7 @@ import type { Database } from "../db/client";
 import { settings } from "../db/schema";
 import type { Localized } from "../shared/languages";
 import { BOOKS, DEFAULT_BUNDLES, type SavedBundle } from "./books";
-import type { ExchangeSettings } from "./money";
+import { type ExchangeSettings, MARGIN_PERCENT, POUNDS_PER_DOLLAR } from "./money";
 
 const BOOK_PRICE = 85;
 
@@ -34,12 +34,14 @@ export interface SiteSettings {
   salesPhones: Phone[];
 }
 
-const DEFAULT_SHOP: ShopSettings = {
+export const DEFAULT_SHOP: ShopSettings = {
   active: true,
   price_book: BOOK_PRICE,
   books: {},
-  bundles: DEFAULT_BUNDLES,
+  bundles: DEFAULT_BUNDLES.map((bundle) => ({ ...bundle, active: true })),
   instapay: { handle: "", phone: "", link: "", name: "" },
+  apps: { name: "", phone: "", how: "" },
+  fx: { egp: POUNDS_PER_DOLLAR, pct: MARGIN_PERCENT, rates: {} },
   whatsapp: "",
   dl_per_day: 8,
   note: { ar: "", en: "", de: "" },

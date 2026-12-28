@@ -17,6 +17,8 @@ import { placementList, placementRunList, reviewPlacement } from "./placements";
 import { allowStep, changeTask, closeSession, studentProgress } from "./plan-changes";
 import { homeworkQueue, markHomework } from "./queue";
 import { examResults } from "./results";
+import { decideOnOrder, orderList, receipt } from "./shop-orders";
+import { saveShopSettings, shopSettings } from "./shop-settings";
 import { changePassword, signOutStaff } from "./sign-in";
 import * as site from "./site";
 import { type AdminApi, allowed, forAdmin, forTeam, onlyAdmin, whoAmI } from "./staff";
@@ -26,8 +28,10 @@ import { exportStudents, studentList } from "./student-list";
 import { bookForStudent } from "./student-sessions";
 import { changeTimes, trainerTimes } from "./times";
 import { changeTrainer, trainerList } from "./trainers";
+import { openPreview, viewAsStudent } from "./views";
 import { weekOfStudent } from "./week";
 
+const forShop = allowed("shop", "متجر الـ PDF يحتاج صلاحية من الأدمن.");
 const forPlacements = allowed("placements", "مراجعة اختبار المستوى تحتاج صلاحية من الأدمن.");
 
 /** /api/admin: what the team works with. An address that is missing here is not moved yet. */
@@ -106,6 +110,13 @@ export const adminRoutes = new Hono<AdminApi>()
   .get("/week", ...forTeam, weekOfStudent)
   .get("/clean", ...forAdmin, cleaningState)
   .post("/clean", ...forAdmin, changeCleaning)
+  .post("/viewas", ...forTeam, viewAsStudent)
+  .post("/preview", ...forTeam, openPreview)
+  .get("/shop/settings", ...forShop, shopSettings)
+  .put("/shop/settings", ...forAdmin, saveShopSettings)
+  .get("/shop/orders", ...forShop, orderList)
+  .get("/shop/receipt", ...forShop, receipt)
+  .post("/shop/order", ...forShop, decideOnOrder)
   .get("/files", ...allowed("files"), materials.teamFileList)
   .post("/files", ...allowed("files"), materials.addFile)
   .delete("/files", ...allowed("files"), materials.removeFile);

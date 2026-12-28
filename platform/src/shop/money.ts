@@ -10,8 +10,8 @@ export interface ExchangeSettings {
   plan?: Record<string, unknown[]>;
 }
 
-const POUNDS_PER_DOLLAR = 54.3;
-const MARGIN_PERCENT = 15;
+export const POUNDS_PER_DOLLAR = 54.3;
+export const MARGIN_PERCENT = 15;
 const PER_DOLLAR: Record<string, number> = {
   USD: 1,
   SAR: 3.75,
@@ -83,10 +83,21 @@ function within(value: unknown, low: number, high: number, usual: number): numbe
 }
 const near = (value: unknown, usual: number) => within(value, usual / 5, usual * 5, usual);
 
+const poundsPerDollar = (settings: ExchangeSettings | undefined) => within(settings?.egp, 10, 1000, POUNDS_PER_DOLLAR);
+const marginOf = (settings: ExchangeSettings | undefined) => within(settings?.pct, 0, 100, MARGIN_PERCENT);
+
 export function rateOf(settings: ExchangeSettings | undefined, code: string): number {
   const usual = PER_DOLLAR[code] ?? 1;
   return code === "USD" ? 1 : near(settings?.rates?.[code], usual);
 }
+
+/** All rates as the shop uses them: what was typed in by hand, where it is sane. */
+export const exchangeRates = (settings: ExchangeSettings | undefined) => ({
+  egp: poundsPerDollar(settings),
+  pct: marginOf(settings),
+  rates: Object.fromEntries(Object.keys(PER_DOLLAR).map((code) => [code, rateOf(settings, code)])),
+  plan: Object.fromEntries(Object.keys(PLAN_PRICES).map((code) => [code, planPrices(settings, code)])),
+});
 
 function planPrices(settings: ExchangeSettings | undefined, code: string): PlanPrices | undefined {
   const usual = PLAN_PRICES[code];
@@ -124,9 +135,7 @@ export function marketOf(country: string, settings: ExchangeSettings | undefined
   // the Emirates pay the same numbers as Saudi Arabia
   const priced = currency === "AED" ? "SAR" : currency;
   const step = STEPS[priced] ?? USUAL_STEPS;
-  const perPound =
-    (rateOf(settings, priced) * (1 + within(settings?.pct, 0, 100, MARGIN_PERCENT) / 100)) /
-    within(settings?.egp, 10, 1000, POUNDS_PER_DOLLAR);
+  const perPound = (rateOf(settings, priced) * (1 + marginOf(settings) / 100)) / poundsPerDollar(settings);
   const converted = (pounds: number, unit: number) =>
     pounds > 0 ? Math.max(unit, Math.round(Math.ceil((pounds * perPound) / unit - TINY) * unit * 100) / 100) : 0;
   const ownPrices = ARAB_IN_DOLLARS.includes(country) && country !== "KW" ? undefined : planPrices(settings, priced);

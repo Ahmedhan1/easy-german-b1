@@ -63,22 +63,28 @@ interface Opened {
   /** The last moment the books open; null for a subscription without an end. */
   until: string | null;
   hasEnd: boolean;
+  /** On how many devices they may be read. */
+  devices?: number;
 }
 /**
  * The key of a student opens exactly the books of the levels they have now. It is only written when something in it
  * changes: the free plan allows a thousand writes a day.
  */
-async function openBooks(store: KVNamespace, student: Holder, { levels, until, hasEnd }: Opened): Promise<string> {
+export async function openBooks(
+  store: KVNamespace,
+  student: Holder,
+  { levels, until, hasEnd, devices = DEVICES }: Opened,
+): Promise<string> {
   const books = [...new Set(levels.flatMap(bandsOf))];
   const note = `${OURS}user:${student.id}`;
   const stored = student.licKey ? await store.get(address(student.licKey)) : null;
   const licence = parseJson<Licence>(stored);
   if (!licence?.note?.startsWith(OURS)) {
-    return newLicence(store, student, { note, books, maxDevices: DEVICES, expires: until });
+    return newLicence(store, student, { note, books, maxDevices: devices, expires: until });
   }
   const renewed = JSON.stringify({
     ...licence,
-    ...{ books, note, maxDevices: Math.max(licence.maxDevices || DEVICES, DEVICES) },
+    ...{ books, note, maxDevices: Math.max(licence.maxDevices || DEVICES, devices) },
     ...{ expires: hasEnd ? until : licence.expires, active: true },
   });
   if (renewed !== stored) await store.put(address(licence.key), renewed);
