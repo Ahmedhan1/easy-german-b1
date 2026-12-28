@@ -224,7 +224,7 @@ export interface LessonKeeper {
   sayParts: (
     parts: [speaker: string, text: string][],
     rate: number,
-    on?: { onPart: (sentence: number) => void; onEnd: () => void },
+    on?: { onPart: (number: number, sentence: string) => void; onEnd: () => void },
   ) => void;
   stopSpeaking: () => void;
   /** There is a recording or a German voice for this sentence. */
@@ -302,6 +302,8 @@ export interface LessonKeeper {
   keepHire: (unit: string, progress: HireUnitProgress, counts: boolean) => void;
   /** The part (0 to 1) of the recording that has been played; undefined while none plays. */
   playedPart: () => number | undefined;
+  /** The name of the recording of a sentence. */
+  recordingOf: (speaker: string, sentence: string) => string;
   /** The days in a row on which something was learned. */
   dayStreak: () => number;
   /** What stands in the place of German for work while the subscription does not contain it, as HTML. */

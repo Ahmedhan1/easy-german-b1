@@ -169,6 +169,13 @@ const VIEWS: Record<string, () => Promise<Draw>> = {
     const { HirePage, loadHire } = await import("../features/hire/hire-page");
     return async (host, place) => <HirePage host={host} loaded={await loadHire(host, place)} place={place} />;
   },
+  interview: async () => {
+    const [{ InterviewPage }, { loadBank }] = await Promise.all([
+      import("../features/interview/interview-page"),
+      import("../features/interview/interview"),
+    ]);
+    return async (host, [id]) => <InterviewPage host={host} bank={await loadBank()} place={id} />;
+  },
   rank: async () => {
     const { loadRanking, RankingPage } = await import("../features/student/ranking");
     return async (host) => <RankingPage ranking={await loadRanking(host)} />;

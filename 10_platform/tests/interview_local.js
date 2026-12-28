@@ -1,7 +1,7 @@
 const {chromium} = require('playwright');
 const assert = require('node:assert/strict');
 const {openTab} = require('./_nav');
-const base = process.env.BASE || 'http://127.0.0.1:8794';
+const base = process.env.BASE || 'http://127.0.0.1:8788';
 assert(['localhost','127.0.0.1'].includes(new URL(base).hostname));
 (async()=>{
   const browser = await chromium.launch({args:['--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream']});

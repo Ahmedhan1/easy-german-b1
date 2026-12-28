@@ -17,6 +17,7 @@
 @source "../features/books";
 @source "../features/plan";
 @source "../features/kids";
+@source "../features/interview";
 @source "../features/lessons";
 @source "../features/live";
 @source "../features/notes";
@@ -31,6 +32,43 @@
   --color-gold: #f5b700;
   --color-muted: #56607a;
   --color-line: #e1e6ef;
+}
+
+/* the room of the interview simulator lies in two columns on a wide screen and has little space on a low one */
+@custom-variant wide (@media (min-width: 900px) and (min-height: 520px));
+@custom-variant low (@media (max-height: 650px));
+
+@theme {
+  --animate-talk: talk 0.26s ease-in-out infinite alternate;
+  --animate-nod: nod 2.6s ease-in-out infinite;
+  --animate-blink: blink 4.2s infinite;
+  @keyframes talk {
+    from {
+      transform: scaleY(0.2);
+    }
+    to {
+      transform: scaleY(0.95);
+    }
+  }
+  @keyframes nod {
+    70%,
+    88% {
+      transform: translateY(5px);
+    }
+    60%,
+    80% {
+      transform: none;
+    }
+  }
+  @keyframes blink {
+    93%,
+    97% {
+      transform: none;
+    }
+    95% {
+      transform: scaleY(0.08);
+    }
+  }
 }
 
 /* the kids' course: its own colours and round letters (Baloo Bhaijaan 2, SIL OFL 1.1) */

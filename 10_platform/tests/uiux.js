@@ -1,9 +1,9 @@
-// Run from 10_platform: node tests/uiux.js [student|trainer|admin|public] [ar|de]   (site on :8788; axe-core as in a11y.js)
+// Run from 10_platform: node tests/uiux.js [student|trainer|admin|public] [ar|de], or one of the five shares with PART=1/5 …   (site on :8788; axe-core as in a11y.js)
 // Every page of the student app, the trainer area and the public site on small and large screens (320, 390, 768, 1280 px; 320 px
 // is also a 1280 px screen zoomed to 400 %): nothing scrolls sideways, no control leaves the screen or lies under another one,
 // every control is at least 24 × 24 px (WCAG 2.2), no text is cut off, and axe-core finds nothing serious.
 const { chromium } = require('playwright'); const fs = require('fs'); const { enrolEmail, sql } = require('./fixture'); const { appReady } = require('./_nav');
-const L = process.env.BASE || 'http://127.0.0.1:8788', part = process.argv[2] || 'all', langs = process.argv[3] ? [process.argv[3]] : ['ar', 'de'], WD = (process.env.WIDTHS || '320,390,768,1280').split(',').map(Number);
+const L = process.env.BASE || 'http://127.0.0.1:8788', [part = 'all', LG] = process.env.PART ? ['student ar', 'student de', 'trainer', 'admin', 'public'][parseInt(process.env.PART) - 1].split(' ') : process.argv.slice(2), langs = LG ? [LG] : ['ar', 'de'], WD = (process.env.WIDTHS || '320,390,768,1280').split(',').map(Number);
 let AXE = null; for (const f of [process.env.AXE, '/opt/qa/node_modules/axe-core/axe.min.js', (() => { try { return require.resolve('axe-core/axe.min.js'); } catch { return null; } })()]) { if (!AXE && f) try { AXE = fs.readFileSync(f, 'utf8'); } catch {} }
 if (!AXE) { console.log('FAIL axe-core not found (npm i axe-core)'); console.log('0 passed, 1 failed'); process.exit(1); }
 let pass = 0, fail = 0; const ok = (n, c, x = '') => { c ? pass++ : fail++; if (!c) console.log('FAIL ' + n + ' — ' + x); };

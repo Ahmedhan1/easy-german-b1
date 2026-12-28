@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const { chromium } = require('playwright');
 const { enrolEmail, sql } = require('./fixture');
 const { openTab } = require('./_nav');
-const base = process.env.BASE || 'http://127.0.0.1:8794';
+const base = process.env.BASE || 'http://127.0.0.1:8788';
 assert(['127.0.0.1', 'localhost'].includes(new URL(base).hostname));
 (async () => {
   const b = await chromium.launch();

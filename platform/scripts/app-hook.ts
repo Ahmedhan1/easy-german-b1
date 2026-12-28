@@ -53,7 +53,7 @@ const HOOK = `
     };
     childHome = views.kids = moved("kids", views.kids);
     if (!CHILD) {
-      for (const k of ["shop", "stats", "plan", "mybooks", "placement", "msgs", "files", "certs", "rank", "alerts", "fix", "hw", "exam", "sess", "germany", "watch", "acct", "mag", "maga", "vocab", "book", "hire"]) if (views[k]) views[k] = moved(k, views[k]);
+      for (const k of ["shop", "stats", "plan", "mybooks", "placement", "msgs", "files", "certs", "rank", "alerts", "fix", "hw", "exam", "sess", "germany", "watch", "acct", "mag", "maga", "vocab", "book", "hire", "interview"]) if (views[k]) views[k] = moved(k, views[k]);
       overview = views.stats;
       for (const k of locked) views[k] = moved(k, views[k], true);
     }
@@ -155,6 +155,7 @@ const LESSONS_HOOK = `  const keeper = {
     keepUnit: (id, unit) => { P.kids = keeper.kidsProgress(); P.kids[id] = unit; tick(); save(); },
     hireProgress: () => ({ ...(P.hire && typeof P.hire === "object" ? P.hire : {}) }),
     keepHire: (id, unit, counts) => { P.hire = keeper.hireProgress(); P.hire[id] = unit; if (counts) tick(); save(); },
+    recordingOf: (who, t) => (window.DSpeak ? DSpeak.key(DSpeak.VO[who] || "h", t) : ""),
     playedPart: () => { const a = window.DSpeak && DSpeak.el; return a && !a.paused && a.duration > 0 ? a.currentTime / a.duration : undefined; },
     handIn: (p, homework, answer, box, onEnd) => void handIn(p.lv, p.k, homework, answer, box, onEnd), ready: () => DD.on(ready), sayParts: (parts, rate, on) => speak(parts, rate, on), stopSpeaking: hush, sentencesOf: split, practiceSentences: sents, voicesOf: cast,
     canSay: (s) => !!(window.DSpeak && DSpeak.has(s)) || (window.speechSynthesis ? speechSynthesis.getVoices() : []).some((v) => /^de/i.test(v.lang)),

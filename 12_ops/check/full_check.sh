@@ -88,16 +88,26 @@ fi
 if [ "$HOLD" = 1 ]; then log "servers ready (site :8788; books :8797 and static :8799 unless --no-books); --hold: waiting until stopped"; touch "$REPORT/READY"; while :; do sleep 3600 & wait $!; done; fi
 
 # ---- 3. tests: name | minutes | needs books | pass rule -------------------------------------------
-# rules: count = "N passed, 0 failed"; nf = NO FAILURES; ni = NO ISSUES; js = "JS ERRORS: none"; ok = only OK lines
+# rules: count = "N passed, 0 failed"; nf = NO FAILURES; ni = NO ISSUES; js = "JS ERRORS: none"; ok = only OK lines;
+#        exit = exit code 0 and no FAIL line, for suites without a count
 TESTS="notes.js|5|0|count book_two_devices.mjs|2|0|count official_result.js|5|0|count screenreader.js|10|0|count daily.js|5|0|count  trainer_book.js|10|0|count student_file.js|5|0|count aikeys_unit.mjs|3|0|count assetstamp.mjs|1|0|count publicsync.mjs|2|0|count audio_refs.mjs|2|0|count books_clean.mjs|2|0|count levellocks.js|10|0|count audit97b.js|15|1|count books_lang.js|5|1|count flow97c.js|15|1|count adminmobile.js|10|0|count audit97.js|15|0|count mobile.js|15|0|count langmix.js|10|0|count mockexam.js|10|0|count plancard.js|10|0|count cls.js|5|0|count a11y.js|10|0|count typecheck.mjs|5|0|count levelexam.js|10|0|count homework.js|10|0|count books_unit.mjs|3|0|count entitlements.js|10|0|count subscribe.js|10|0|count adminstudents.js|10|0|count trialui.js|10|1|count roles.js|20|0|count perms.js|20|0|count keys.js|10|0|count
 qa_regress.js|15|0|count uifixes.js|10|0|count sessions.js|5|0|count hw_integrity.js|5|0|count booking_atomic.js|5|0|count examattempt.js|10|0|count onboarding.js|10|0|count examui.js|10|0|count mailtest.js|15|0|count e2e3.js|20|0|js e2e4.js|20|0|js trial.js|10|0|js coach.js|10|0|js
 critical.js|5|0|count d1_budget.js|5|0|count icons.mjs|5|0|count access.js|5|0|count desk.js|5|0|count students_page.js|5|0|count family.js|5|0|count times.js|5|0|count renew.js|5|0|count audit35.js|5|0|count save_retry.js|5|0|count outage.js|5|0|count placement_keep.js|5|0|count placement_runs.js|5|0|count admin_walk.js|5|0|count langsw.js|10|0|ok learn.js|10|0|count learn2.js|15|0|count course.js|5|0|count mastery.js|5|0|count reading.js|5|0|count reading_pipeline.js|5|0|count placement_score.js|5|0|count shop.js|10|0|count seo.js|5|0|count captest.js|15|0|js clickall.js@1/10|20|0|nf clickall.js@2/10|20|0|nf clickall.js@3/10|20|0|nf clickall.js@4/10|20|0|nf clickall.js@5/10|20|0|nf clickall.js@6/10|20|0|nf clickall.js@7/10|20|0|nf clickall.js@8/10|20|0|nf clickall.js@9/10|20|0|nf clickall.js@10/10|20|0|nf tour.js|20|0|nf audit2.js|60|0|ni
 arcade_api.js|10|0|count arcade_admin.js|5|0|count arcade_play.js|15|0|count sternpost.js|5|0|count drache.js|10|0|count chronicle.js|5|0|count krone.js|5|0|count lod_play.js|20|0|count lod_all.js|10|0|count lod_content.js|2|0|count life_api.js|10|0|count life_s01e02.js|10|0|count life_s01e03.js|10|0|count life_s01e04.js|10|0|count life_s01e05.js|10|0|count life_s02e01.js|10|0|count life_s02e02.js|10|0|count life_s02e03.js|10|0|count life_s02e04.js|10|0|count life_s02e05.js|10|0|count life_s03e01.js|10|0|count life_s03e02.js|10|0|count life_s03e03.js|10|0|count life_s03e04.js|10|0|count life_s03e05.js|10|0|count life_s04e01.js|10|0|count life_s04e02.js|10|0|count life_s04e03.js|10|0|count life_s04e04.js|10|0|count life_s04e05.js|10|0|count life_s05e01.js|10|0|count life_s05e02.js|10|0|count life_s05e03.js|10|0|count life_s05e04.js|10|0|count life_s05e05.js|10|0|count life_s06e01.js|10|0|count life_s06e02.js|10|0|count life_s06e03.js|10|0|count life_s06e04.js|10|0|count life_s06e05.js|10|0|count life_s07e01.js|10|0|count life_s07e02.js|10|0|count life_s07e03.js|10|0|count life_s07e04.js|10|0|count life_s07e05.js|10|0|count life_play.js|15|0|count l60_chapters.js|25|0|count l60_play.js|15|0|count mobile_app.js|8|0|count appnav.js|10|0|count plan_access.js|10|0|count hire.js|10|0|count interview.js|10|0|count interview_perm.js|5|0|count interview_live.js|30|0|count kurier_play.js|15|0|count ds_sweep.js|15|0|count admin_pq.js|10|0|count public_pq.js|5|0|count lang_crawl.js|20|0|count
 apisweep.js|10|1|count pagesweep.js@1/5|20|0|count pagesweep.js@2/5|20|0|count pagesweep.js@3/5|20|0|count pagesweep.js@4/5|20|0|count pagesweep.js@5/5|20|0|count synctest.js|5|1|count booksso.js|15|1|count bookvideos.js|15|1|count  bookshadow.js|10|1|count continue.js|15|1|count words.js|15|1|count kursbuch.js|10|1|count booksui.js|15|1|count bookwriting.js|20|1|count"
 TESTS+=" magazine.js|5|0|count"
+# until December 2026 these were only ever started by hand
+TESTS+=" plan_locks.js|15|0|count hw_in_lesson.js|5|0|count account_recovery.js|5|0|count api_rest.js|5|0|count arcade_active.js|10|0|count backspot.js|5|0|count book_sync_retry.js|5|0|count bookanswers.js|2|0|count
+bots.js|5|0|count c1book.js|10|0|count cf_unit.mjs|1|0|count coach_guide.js|5|0|count crawl_app.js|10|0|count everybutton.js|15|0|exit exam_forms.js|5|0|count exam_gate.js|1|0|count
+first_day.js|5|0|count gram_extra.js|5|0|count handin_bar.js|5|0|exit heads.js|1|0|count homework_receipts.js|5|0|exit indexnow_unit.mjs|1|0|count interview_local.js|5|0|exit kids.js|10|0|count
+kids_all.js@1/5|20|0|exit kids_all.js@2/5|20|0|exit kids_all.js@3/5|20|0|exit kids_all.js@4/5|20|0|exit kids_all.js@5/5|20|0|exit learn_images.mjs|1|0|count leave_fast.js|15|0|count lesson_videos.js|5|0|count
+liverec.js|5|0|count market_plan.js|5|0|exit marking.js|5|0|count migrations_replay.mjs|2|0|count mini_lesson.js|5|0|exit mixtext.mjs|1|0|count offline_ui.js|5|0|exit optorder.js|2|0|count
+parent_weekly.js|5|0|exit placed.js|5|0|count plan_counts.mjs|2|0|exit plan_day_one.js|10|0|count plan_full.js|2|0|count practice.js|5|0|exit query_plans.mjs|2|0|count quiz_marking.mjs|2|0|exit
+quiz_version.js|5|0|exit reading_collect.mjs|2|0|exit rec_leave.js|5|0|count social.js|5|0|count speech_controls.js|5|0|exit speech_fallback.mjs|2|0|exit squeezed.js|5|0|count trainer_progress.js|5|0|count
+uiux.js@1/5|40|0|count uiux.js@2/5|40|0|count uiux.js@3/5|40|0|count uiux.js@4/5|40|0|count uiux.js@5/5|40|0|count"
 # the browser tests of the new platform itself, which only exist there
 [ "${SITE:-pages}" = platform ] && TESTS+=" e2e_platform.mjs@1/3|10|0|count e2e_platform.mjs@2/3|10|0|count e2e_platform.mjs@3/3|10|0|count"
-judge() { local rule="$1" f="$2"
+judge() { local rule="$1" f="$2" code="$3"
   grep -q '^NEW SITE NOT TESTED' "$f" && return 1   # suite_setup.cjs: a script of the new site was missing, the old view was shown
   case "$rule" in
     count) grep -Eq '^[0-9]+ passed, 0 failed' "$f" ;;
@@ -105,6 +115,7 @@ judge() { local rule="$1" f="$2"
     ni) grep -q 'NO ISSUES' "$f" ;;
     js) grep -q 'JS ERRORS: none' "$f" ;;
     ok) grep -q 'OK' "$f" && ! grep -q 'FAIL' "$f" ;;
+    exit) [ "$code" -eq 0 ] && [ -s "$f" ] && ! grep -Eq '^(FAIL|CRASH)' "$f" ;;
   esac; }
 # the local copy keeps its mail log between runs; a second run on the same day would hit the server's daily mail cap
 # (LIMITS.mail_day, a production safeguard) and fail mailtest for that reason alone – start each run with today's local log empty
@@ -113,7 +124,7 @@ judge() { local rule="$1" f="$2"
 (cd "$PLAT" && $WR d1 execute dabei --local --command "DELETE FROM mail_log WHERE created >= strftime('%Y-%m-%d','now'); UPDATE settings SET value = json_set(value, '\$.enabled', json('true')) WHERE key = 'ai'" >/dev/null 2>&1)
 # --shard i/N: the tests are shared out by their measured time (12_ops/check/durations.tsv, longest first onto the
 # shard with the least work so far), so parallel CI jobs end at about the same time; all shards together = all tests.
-# A test written name.js@i/N runs with PART=i/N (that test does only its i-th share; clickall and pagesweep are split this way).
+# A test written name.js@i/N runs with PART=i/N (that test does only its i-th share; clickall, pagesweep, kids_all and uiux are split this way).
 SHARD_SEL=""
 if [ -n "$SHARD" ]; then
   SHARD_SEL="$(python3 - "$SHARD" "$ROOT/12_ops/check/durations.tsv" $TESTS <<'PY'
@@ -150,7 +161,7 @@ for t in $TESTS; do
   args=(node); [[ "$name" == *.mjs ]] && args+=(--no-warnings)
   (cd "$PLAT" && PART="$part" OUT="$REPORT/files" timeout "${mins}m" "${args[@]}" "tests/$name" >"$lf" 2>&1); code=$?
   secs=$(( $(date +%s) - start_s ))
-  if [ $code -ne 124 ] && judge "$rule" "$lf"; then PASS=$((PASS+1)); res="PASS"; else FAIL=$((FAIL+1)); res="FAIL"; [ $code -eq 124 ] && res="FAIL (timeout)"; fi
+  if [ $code -ne 124 ] && judge "$rule" "$lf" $code; then PASS=$((PASS+1)); res="PASS"; else FAIL=$((FAIL+1)); res="FAIL"; [ $code -eq 124 ] && res="FAIL (timeout)"; fi
   last="$(grep -E 'passed, [0-9]+ failed|NO FAILURES|NO ISSUES|JS ERRORS|checked [0-9]+' "$lf" | tail -2 | tr '\n' ' ' | tr '|' '/' | cut -c1-160)"
   ROWS+="| $short | $res | ${secs}s | $last |"$'\n'; log "  -> $res ($last)"
   [ "$res" != PASS ] && { echo; echo "---- $short (last lines) ----"; grep -E 'FAIL|ERROR|Error|issue|overflow|MISSING|RAW|CSP|arabic' "$lf" | head -30 || tail -30 "$lf"

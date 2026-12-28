@@ -87,3 +87,58 @@ export function useSpeechRecognition(
   };
   return { listening, failed, start, stop: () => running.current?.stop() };
 }
+
+/**
+ * Writes down German speech while it goes on, also over pauses. Undefined when the browser cannot do it.
+ * `onWords` gets what is certain and what may still change.
+ */
+export function writeSpeech(onWords: (certain: string, last: string) => void) {
+  const Recognition = recognition();
+  if (!Recognition) return;
+  const current = new Recognition();
+  let said = "";
+  let going = true;
+  let failed = false;
+  let end = () => {};
+  const ended = new Promise<void>((resolve) => {
+    end = resolve;
+  });
+  Object.assign(current, { lang: "de-DE", continuous: true, interimResults: true, maxAlternatives: 1 });
+  current.onresult = ({ resultIndex = 0, results }) => {
+    let last = "";
+    for (const result of Array.from(results).slice(resultIndex)) {
+      const words = result[0]?.transcript ?? "";
+      if (result.isFinal) said = `${said} ${words.trim()}`.trim();
+      else last += words;
+    }
+    onWords(said, last.trim());
+  };
+  current.onerror = () => {
+    failed = true;
+  };
+  current.onend = () => {
+    // Chrome ends after a pause: it listens until it is stopped
+    if (going && !failed)
+      try {
+        return current.start();
+      } catch {
+        // it does not want to go on
+      }
+    end();
+  };
+  try {
+    current.start();
+  } catch {
+    return;
+  }
+  return {
+    worked: () => !failed,
+    /** What was said; the browser needs a moment for the last words. */
+    stop: async () => {
+      going = false;
+      current.stop();
+      await Promise.race([ended, new Promise((resolve) => setTimeout(resolve, 1200))]);
+      return said;
+    },
+  };
+}

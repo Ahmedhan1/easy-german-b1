@@ -171,6 +171,12 @@ const HIRE = {
   "hire/b1-01/test": ".qz",
 };
 
+const INTERVIEW = {
+  interview: "img[src*=avatar]",
+  "interview/g:callcenter": "[data-ivck]",
+  "interview/visum": "#ivGo[disabled]",
+};
+
 /** Asks from within the page: outside it, Playwright does not send the secure cookies to a local address. */
 const callApi = (page: Page, path: string, data?: object) =>
   page.evaluate(
@@ -345,6 +351,74 @@ for (const language of LANGUAGES) {
     expect(errors.filter((error) => !error.includes("net::ERR_FAILED"))).toEqual([]);
   });
 }
+
+test("interview simulator: the pages, a whole interview with its report, and leaving in the middle", async ({
+  page,
+  browser,
+  baseURL,
+}) => {
+  const password = process.env.E2E_ADMIN_PASSWORD;
+  test.skip(!password, "only an administrator can enrol a student: set E2E_ADMIN_PASSWORD");
+  await enrol(page, browser, baseURL, String(password), "B1", "pro");
+  const errors = collectErrors(page);
+  for (const language of LANGUAGES) await expectViews(page, language, INTERVIEW);
+  expect(errors).toEqual([]);
+
+  // one question, and an assessment without the outside service
+  await page.route("**/learn/lv/paid/interview.json*", async (route) => {
+    const response = await route.fetch();
+    const bank = await response.json();
+    for (const track of bank.tracks) track.q = track.q.slice(0, 1);
+    await route.fulfill({ response, json: bank });
+  });
+  const asked: Record<string, unknown>[] = [];
+  await page.route("**/api/upload*", (route) => route.fulfill({ json: { ok: true, key: "hw/1/answer.webm" } }));
+  await page.route("**/api/me/interview?*", (route) => {
+    asked.push(route.request().postDataJSON());
+    return route.fulfill({
+      json: { ok: true, ai: { score: 82, transcript: "Ich möchte arbeiten, weil es mir gefällt.", content: 80 } },
+    });
+  });
+  await page.goto("/app/?lang=en&n=interview#interview/visum");
+  const enter = async () => {
+    await page.locator("#ivDress").check();
+    await page.locator("#ivCam").click();
+    await page.locator("#ivGo").click();
+    await expect(page.locator("#ivRoom")).toBeVisible();
+  };
+  await page.locator("#ivSendAudio").check();
+  await enter();
+  await expectSoundView(page);
+  await expect(async () => {
+    for (const button of ["#ivSkip", "#ivHear"])
+      if (await page.locator(button).isVisible()) await page.locator(button).click({ timeout: 500 });
+    // an answer of a moment counts as none
+    if (/ [2-9]s /.test((await page.locator("#ivSt").allInnerTexts()).join()))
+      await page.locator("#ivDone").click({ timeout: 500 });
+    await expect(page.locator("#ivSum")).toBeVisible({ timeout: 300 });
+  }).toPass({ intervals: [100], timeout: 45_000 });
+  await expect(page.locator(".ivScore")).toHaveText("82/100");
+  await expect(page.locator("#ivCoverage")).toContainText("1 / 1");
+  await expect(page.locator("#ivLog")).toContainText("Ich möchte arbeiten, weil es mir gefällt.");
+  await expect(page.locator("#ivRoom")).toHaveCount(0);
+  await expectSoundView(page);
+  expect(asked[0]).toMatchObject({ track: "visum", consent: "interview-audio-v1" });
+  // on paper only the report is left
+  await page.emulateMedia({ media: "print" });
+  await expect(page.locator("#ivComp")).toBeVisible();
+  await expect(page.locator("#ivPrint")).toBeHidden();
+  await expect(page.locator("#view h1, #view h2").first()).toBeHidden();
+  await page.emulateMedia({ media: "screen" });
+  await page.locator("[data-ivgo]", { hasText: "Another interview" }).click();
+  await expect(page.locator("#view .card", { has: page.locator("[src*=visum]") })).toContainText("82/100");
+
+  // "back" in the middle closes the room, and the page can be scrolled again
+  await page.locator(`[data-ivgo='["interview","visum"]']`).click();
+  await enter();
+  await page.goBack();
+  await expect(page.locator("#ivRoom")).toHaveCount(0);
+  await expect(page.locator("body")).not.toHaveCSS("overflow", "hidden");
+});
 
 test("Train to Hire: the call, the text for the trainer, and the same text again when it comes back", async ({
   page,
