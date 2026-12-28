@@ -1,5 +1,7 @@
 import type { Language } from "../../../shared/languages";
 
+export const LEVELS = ["A1", "A2", "B1", "B2", "C1"];
+
 /** A text of the site, or a list of them, in the languages it was written in; a text alone is Arabic. */
 export type Texts<T> = T | Partial<Record<Language, T>> | null;
 

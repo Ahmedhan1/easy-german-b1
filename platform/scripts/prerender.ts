@@ -4,11 +4,12 @@
  * Visitors who get another language or another view see nothing of it (`hidden`).
  */
 import { createHash } from "node:crypto";
-import { readFileSync, rmSync, writeFileSync } from "node:fs";
+import { readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { createMemoryHistory, createRouter, RouterProvider } from "@tanstack/react-router";
 import { createElement } from "react";
 import { renderToString } from "react-dom/server";
+import { buildKey } from "../src/edge/build-files";
 import { setAdminViews } from "./admin-hook";
 import { setAppViews } from "./app-hook";
 import { PAGES } from "./pages";
@@ -139,10 +140,14 @@ if (!adminViews) throw new Error("the new views of the admin page are missing in
 const adminScript = join(TARGET, "admin/main.js");
 const adminCode = setAdminViews(readFileSync(adminScript, "utf8"), adminViews);
 // everything under /admin/ is asked for each time; a name with a hash can be kept
-const adminFile = `build/admin-${createHash("sha256").update(adminCode).digest("hex").slice(0, 10)}.js`;
+const adminFile = `build/admin-${createHash("sha256").update(adminCode).digest("hex").slice(0, 8)}.js`;
 writeFileSync(join(TARGET, adminFile), adminCode);
 rmSync(adminScript);
 const adminPage = join(TARGET, "admin/index.html");
 const adminHtml = readFileSync(adminPage, "utf8");
 if (!adminHtml.includes('src="main.js"')) throw new Error("admin/index.html: its script was not found");
 writeFileSync(adminPage, adminHtml.replace('src="main.js"', `src="/${adminFile}"`));
+
+// after a deployment the Worker still serves these from the bucket, for pages that are open; it knows them by their names
+for (const name of readdirSync(join(TARGET, "build")))
+  if (!buildKey(`/build/${name}`)) throw new Error(`${name}: the Worker would not serve this name`);

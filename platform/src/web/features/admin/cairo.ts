@@ -14,3 +14,6 @@ export function cairoMoment(day: string, time: string): Date | undefined {
 /** What a date and time field shows for a moment: the clock in Cairo. */
 export const cairoClock = (iso: string | undefined): string =>
   iso ? new Date(Date.parse(iso) + ahead(Date.parse(iso))).toISOString().slice(0, 16) : "";
+
+/** The day in Cairo, as 2027-01-31. */
+export const cairoDay = (iso: string | null | undefined): string => cairoClock(iso ?? undefined).slice(0, 10);

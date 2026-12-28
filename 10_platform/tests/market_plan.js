@@ -40,7 +40,7 @@ if(!['127.0.0.1','localhost'].includes(new URL(baseURL).hostname)) throw Error('
     const invalid={id,action:'enroll',catalog:true,package:'pro',levels:['A1','B1']};
     assert(!(await api(s,'admin/students',invalid)).ok);assert(!(await api(a,'admin/students',invalid)).ok);
     await a.click('#mMenu');await a.click('[data-v=students]');await a.fill('#flt',email);
-    const row=a.locator('#stT tr').filter({has:a.locator('[data-plan="'+id+'"]')});
+    const row=a.locator('#stT tr').filter({has:a.locator('[data-sfile="'+id+'"]')});
     await row.locator('summary').first().click();await row.locator('[data-plan]').selectOption('pro');
     await row.locator('[data-lv][value=A2]').check();assert.equal(await row.locator('[data-se]').inputValue(),'12');
     await row.locator('[data-plan]').scrollIntoViewIfNeeded();await shot(a,'activate');

@@ -14,6 +14,8 @@ export interface AdminHost {
   /** A short note at the bottom of the page. */
   notify: (text: string, good?: boolean) => void;
   ask: (question: string) => Promise<boolean>;
+  /** Asks for a text; empty or null when nothing was given. */
+  askText: (question: string, type?: "text" | "password") => Promise<string | null>;
   /** Opens another view of the admin page. */
   open: (view: string, ...place: (string | number)[]) => void;
   /** Not a trainer or an assistant. */

@@ -1,5 +1,5 @@
 import type { Page } from "@playwright/test";
-import { callApi, collectErrors, expect, expectSoundView, test } from "./helpers";
+import { callApi, collectErrors, expect, expectSoundView, newPhone, test } from "./helpers";
 
 /** The views written anew, each with something only it shows. */
 const VIEWS = {
@@ -19,6 +19,7 @@ const VIEWS = {
   keys: "#kKeys",
   trainers: "#tadd",
   account: "#cp",
+  students: "#stT",
 };
 
 const password = process.env.E2E_ADMIN_PASSWORD;
@@ -99,4 +100,52 @@ test("admin area: settings send only what was changed", async ({ page }) => {
   expect(sent).toHaveLength(1);
   expect(Object.keys(sent[0] ?? {})).toEqual(["flash"]);
   expect(sent[0]?.flash).toMatchObject({ ends_at: "2027-07-15T20:59:00.000Z", label: { de: "Sommeraktion" } });
+});
+
+test("admin area: students are found, given a subscription, archived and deleted", async ({ page }) => {
+  const phone = newPhone();
+  const name = `Mona Probe ${phone.slice(-4)}`;
+  await page.goto("/admin/");
+  await open(page, "students");
+  await page.locator("#newStu summary").click();
+  await page.locator("#nsF [name=first_name]").fill("Mona");
+  await page.locator("#nsF [name=last_name]").fill(`Probe ${phone.slice(-4)}`);
+  await page.locator("#nsF [name=phone]").fill(phone);
+  await page.locator("#nsF [type=submit]").click();
+  await expect(page.locator("#nsPw")).toHaveText(/^\w{10}$/);
+
+  // the number as somebody would copy it from WhatsApp
+  await page.locator("#flt").fill(`+20 ${phone.slice(1, 4)} ${phone.slice(4)}`);
+  const row = page.locator("#stT tr:not(.hide)", { hasText: name });
+  await expect(row).toHaveCount(1);
+  await expect(page.locator("#stT tr:not(.hide) b", { hasText: "Mona Probe" }).first()).toBeVisible();
+  await row.locator("summary.btn").click();
+  await row.locator("[data-plan]").selectOption("pro");
+  await expect(row.locator("[data-until]")).toContainText("90 يوم");
+  await expect(row.locator('[data-lv][value="C1"]')).toBeDisabled();
+  await row.locator('[data-lv][value="A2"]').check();
+  await expectSoundView(page);
+  await row.locator("[data-enroll]").click();
+  // the search stays, the form is closed
+  await expect(row).toContainText("✅ شغال");
+  await expect(row.locator("[data-enroll]")).toHaveCount(0);
+  await expect(row).toContainText("الحالي: A2");
+  await row.locator("[data-course]").click();
+  await expect(row.locator('.crsCard[data-lv="A2"] tr[data-w]').first()).toBeVisible();
+  await expectSoundView(page);
+
+  await row.locator("summary.btn").click();
+  await row.locator("[data-arc]").click();
+  await page.locator("#dlgY").click();
+  await expect(row).toHaveCount(0);
+  await page.locator('[data-arch="1"]').click();
+  await expect(page.locator("#view h2")).toContainText("أرشيف الطلاب");
+  await page.locator("#flt").fill(phone);
+  await expect(row).toContainText("في الأرشيف");
+  await row.locator("[data-del]").click();
+  await page.locator("#dlgI").fill("حذف");
+  await page.locator("#dlgY").click();
+  await expect(page.locator("#dlg")).toContainText("اشتراك شغال");
+  await page.locator("#dlgY").click();
+  await expect(row).toHaveCount(0);
 });

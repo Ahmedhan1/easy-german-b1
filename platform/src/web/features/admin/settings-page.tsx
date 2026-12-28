@@ -6,7 +6,8 @@ import { cairoClock, cairoMoment } from "./cairo";
 import { CleaningRules } from "./cleaning";
 import { type Texts, textIn, withText } from "./content";
 import { Check, Field, type Note, Notice, noteOf, SaveBar, SMALL, TextField, TWO, useContentLanguage } from "./kit";
-import { type Plan, PlanSections } from "./plan-sections";
+import { PlanSections } from "./plan-sections";
+import type { Package } from "./plan-text";
 import { changedSettings, type Phone, type PhoneList, type Settings, type Tier } from "./settings";
 import {
   checkedLinks,
@@ -190,7 +191,7 @@ function readyToSend(settings: Settings, saved: Settings): { ready: Settings; le
 const within = (value: string, least: number, most: number) =>
   Math.min(most, Math.max(least, Math.round(Number(value))));
 
-export function SettingsPage({ host, start, plans }: { host: AdminHost; start: Settings; plans: Plan[] }) {
+export function SettingsPage({ host, start, plans }: { host: AdminHost; start: Settings; plans: Package[] }) {
   const [settings, setSettings] = useState(start);
   /** As it was read or saved last. */
   const [saved, setSaved] = useState(start);

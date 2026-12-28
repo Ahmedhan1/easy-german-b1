@@ -3,8 +3,9 @@ import type { AdminHost } from "../../admin/host";
 import { AppButton, appButton, appInput } from "../../app/ui";
 import { whatsappLink } from "../../lib/whatsapp";
 import { German } from "../student/parts";
-import { downloadTable } from "./download";
-import { Address, Choices, cairoTime, LEVELS, MACHINE, SMALL, TWO, WRITTEN } from "./kit";
+import { LEVELS } from "./content";
+import { downloadTable, today } from "./download";
+import { Address, Choices, cairoTime, MACHINE, SMALL, TWO, WRITTEN } from "./kit";
 import { nameOf, type Placement, placementTable, reviewOf, SKILLS, STATUSES, startPoints } from "./placement";
 import { PlacementRuns } from "./placement-runs";
 
@@ -316,7 +317,9 @@ export function PlacementsPage({ host, placements }: { host: AdminHost; placemen
           <AppButton
             variant="gold"
             id="xls"
-            onClick={() => downloadTable(placementTable(placements), "اختبار المستوى", "dabei-deutsch-placement")}
+            onClick={() =>
+              downloadTable(placementTable(placements), "اختبار المستوى", `dabei-deutsch-placement-${today()}`)
+            }
           >
             ⬇️ تصدير Excel
           </AppButton>

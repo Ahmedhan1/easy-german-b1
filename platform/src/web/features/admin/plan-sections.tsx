@@ -1,10 +1,9 @@
 import { useState } from "react";
 import type { AdminHost } from "../../admin/host";
 import { AppButton } from "../../app/ui";
-import { textIn } from "./content";
 import { ChoiceField, SMALL } from "./kit";
-import type { Package } from "./packages";
 import { fullRules, isOpen, type Rules, SECTIONS, TRIAL, withAccess, withDefaults } from "./plan-access";
+import { type Package, planName, planText } from "./plan-text";
 import type { Settings, Tier } from "./settings";
 
 const GAMES: Record<string, string> = { last60: "Last 60", lieordie: "Lie or Die", germanlife: "German Life" };
@@ -14,24 +13,6 @@ const TIERS: [Tier, string][] = [
   ["top", "متقدم"],
 ];
 
-interface Entitlement {
-  pick?: string[];
-  levels?: string[];
-  months?: number;
-  sessions?: number;
-  trainer?: unknown;
-}
-export type Plan = Package & { ent?: Entitlement };
-const planText = ({ pick, levels = [], months, sessions, trainer }: Entitlement) =>
-  [
-    pick ? `مستوى واحد من ${pick.join(" / ")}` : levels.join(" + ") || "المستويات باختيار الإدارة",
-    `${months} شهر`,
-    `${sessions} جلسة`,
-    trainer ? "يشمل متابعة مدرّب" : "بدون متابعة مدرّب تلقائية",
-  ].join(" · ");
-const planName = ({ id, name }: Plan) =>
-  textIn(name, "ar") || textIn(name, "en") || (typeof name === "string" && name) || id;
-
 /** Which sections of the student app every package opens. */
 export function PlanSections({
   host,
@@ -40,7 +21,7 @@ export function PlanSections({
   onChange,
 }: {
   host: AdminHost;
-  plans: Plan[];
+  plans: Package[];
   settings: Settings;
   onChange: (part: Partial<Settings>, note?: string) => void;
 }) {

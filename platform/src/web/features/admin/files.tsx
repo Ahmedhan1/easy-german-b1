@@ -2,7 +2,8 @@ import { useRef, useState } from "react";
 import type { AdminHost } from "../../admin/host";
 import { AppButton, AppCard } from "../../app/ui";
 import type { ApiResult } from "../../lib/api";
-import { Cell, ChoiceField, Field, LEVELS, type Note, Notice, noteOf, Table, TableRow, THREE, useLoaded } from "./kit";
+import { LEVELS } from "./content";
+import { Cell, ChoiceField, Field, type Note, Notice, noteOf, Table, TableRow, THREE, useLoaded } from "./kit";
 
 export interface LevelFile {
   id: number;

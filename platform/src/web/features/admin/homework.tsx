@@ -2,7 +2,8 @@ import { useState } from "react";
 import type { AdminHost } from "../../admin/host";
 import { AppButton, appInput } from "../../app/ui";
 import { German, Pill } from "../student/parts";
-import { Check, Choices, Field, LEVELS, SaveButton, Switch, TextField, useLoaded } from "./kit";
+import { LEVELS } from "./content";
+import { Check, Choices, Field, SaveButton, Switch, TextField, useLoaded } from "./kit";
 
 export interface Homework {
   id: number;

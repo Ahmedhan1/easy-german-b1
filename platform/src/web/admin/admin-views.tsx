@@ -7,13 +7,13 @@ import type { Homework } from "../features/admin/homework";
 import type { Conversation } from "../features/admin/inbox";
 import type { Keys } from "../features/admin/keys";
 import type { Overview } from "../features/admin/overview";
-import type { Package } from "../features/admin/packages";
 import { type Placement, reviewOf } from "../features/admin/placement";
-import type { Plan } from "../features/admin/plan-sections";
+import type { Package } from "../features/admin/plan-text";
 import type { Question } from "../features/admin/questions";
 import type { Settings } from "../features/admin/settings";
 import type { Signature } from "../features/admin/signature";
 import type { Slots } from "../features/admin/slots";
+import type { StudentList } from "../features/admin/students";
 import type { Member } from "../features/admin/team";
 import { addStyles, mount } from "../lib/mount";
 import css from "./admin.css?inline";
@@ -94,7 +94,7 @@ const VIEWS: Record<string, () => Promise<Draw>> = {
   settings: async () => {
     const { SettingsPage } = await import("../features/admin/settings-page");
     return async (host) => {
-      const [settings, plans] = await Promise.all([host.load<Settings>("settings"), host.load<Plan[]>("packages")]);
+      const [settings, plans] = await Promise.all([host.load<Settings>("settings"), host.load<Package[]>("packages")]);
       return <SettingsPage host={host} start={settings} plans={plans} />;
     };
   },
@@ -113,6 +113,10 @@ const VIEWS: Record<string, () => Promise<Draw>> = {
   trainers: async () => {
     const { TeamPage } = await import("../features/admin/team");
     return async (host) => <TeamPage host={host} start={await host.load<Member[]>("trainers")} />;
+  },
+  students: async () => {
+    const { NEWEST, StudentsPage, studentsPath } = await import("../features/admin/students-page");
+    return async (host) => <StudentsPage host={host} start={await host.load<StudentList>(studentsPath(NEWEST))} />;
   },
   account: async () => {
     const { AccountPage } = await import("../features/admin/account");

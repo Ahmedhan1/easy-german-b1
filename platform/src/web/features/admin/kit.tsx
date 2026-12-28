@@ -13,8 +13,6 @@ export const MACHINE = "aimini mt-1.5 rounded-[10px] border border-solid border-
 export const TWO = "grid grid-cols-2 gap-3 max-[860px]:grid-cols-1 *:min-w-0";
 export const THREE = "grid grid-cols-3 gap-3 max-[860px]:grid-cols-1 *:min-w-0";
 
-export const LEVELS = ["A1", "A2", "B1", "B2", "C1"];
-
 const LABEL = "mt-3.5 mb-1.5 block text-[14.5px] font-semibold";
 type Labelled = { label: ReactNode; german?: boolean };
 const lookOf = (german: boolean | undefined, className = "") =>
@@ -79,9 +77,22 @@ export const Check = ({ children, ...input }: { children: ReactNode } & Componen
 );
 
 /** On a phone every row is a card, and every cell says what it is. */
-export function Table({ head, empty, children }: { head: string[]; empty: string; children: ReactNode[] }) {
+export function Table({
+  id,
+  head,
+  empty,
+  children,
+}: {
+  id?: string;
+  head: string[];
+  empty: string;
+  children: ReactNode[];
+}) {
   return (
-    <table className="t w-full border-collapse overflow-hidden rounded-[14px] bg-white text-[14.5px] max-[700px]:block max-[700px]:overflow-visible max-[700px]:bg-transparent">
+    <table
+      id={id}
+      className="t w-full border-collapse overflow-hidden rounded-[14px] bg-white text-[14.5px] max-[700px]:block max-[700px]:overflow-visible max-[700px]:bg-transparent"
+    >
       <thead className="max-[700px]:hidden">
         <tr>
           {head.map((name, place) => (
@@ -108,15 +119,38 @@ export function Table({ head, empty, children }: { head: string[]; empty: string
     </table>
   );
 }
-export const TableRow = ({ children }: { children: ReactNode }) => (
-  <tr className="max-[700px]:mb-2.5 max-[700px]:block max-[700px]:rounded-[14px] max-[700px]:border max-[700px]:border-solid max-[700px]:border-line max-[700px]:bg-white max-[700px]:py-1.5">
+/** A hidden row keeps what was typed in it. */
+export const TableRow = ({ hidden, children, ...row }: Omit<ComponentProps<"tr">, "className">) => (
+  <tr
+    {...row}
+    className={
+      hidden
+        ? "hide hidden"
+        : "max-[700px]:mb-2.5 max-[700px]:block max-[700px]:rounded-[14px] max-[700px]:border max-[700px]:border-solid max-[700px]:border-line max-[700px]:bg-white max-[700px]:py-1.5"
+    }
+  >
     {children}
   </tr>
 );
-export const Cell = ({ label = "", german, children }: { label?: string; german?: boolean; children?: ReactNode }) => (
+const NAMED =
+  "max-[700px]:before:font-main max-[700px]:before:text-[12.5px] max-[700px]:before:font-semibold max-[700px]:before:text-muted max-[700px]:before:content-[attr(data-label)]";
+const BESIDE =
+  "max-[700px]:ps-[calc(34%+16px)] max-[700px]:before:absolute max-[700px]:before:start-3 max-[700px]:before:w-[32%]";
+/** `wide`: on a phone the name stands above, because the content needs the whole width. */
+export const Cell = ({
+  label = "",
+  german,
+  wide,
+  children,
+}: {
+  label?: string;
+  german?: boolean;
+  wide?: boolean;
+  children?: ReactNode;
+}) => (
   <td
     data-label={label}
-    className={`border-0 border-b border-solid border-line p-2.5 text-start align-top wrap-break-word max-[700px]:wrap-anywhere max-[700px]:relative max-[700px]:block max-[700px]:min-h-9 max-[700px]:empty:hidden max-[700px]:border-0 max-[700px]:px-3 max-[700px]:py-1.5 ${german ? "de font-latin" : ""} ${label ? "max-[700px]:ps-[calc(34%+16px)] max-[700px]:before:absolute max-[700px]:before:start-3 max-[700px]:before:w-[32%] max-[700px]:before:font-main max-[700px]:before:text-[12.5px] max-[700px]:before:font-semibold max-[700px]:before:text-muted max-[700px]:before:content-[attr(data-label)]" : ""}`}
+    className={`border-0 border-b border-solid border-line p-2.5 text-start align-top wrap-break-word max-[700px]:wrap-anywhere max-[700px]:relative max-[700px]:block max-[700px]:min-h-9 max-[700px]:empty:hidden max-[700px]:border-0 max-[700px]:px-3 max-[700px]:py-1.5 ${german ? "de font-latin" : ""} ${label && NAMED} ${label && (wide ? "max-[700px]:before:mb-1.5 max-[700px]:before:block" : BESIDE)}`}
   >
     {children}
   </td>

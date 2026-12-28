@@ -19,13 +19,14 @@ const MOVED = [
   "keys",
   "trainers",
   "account",
+  "students",
 ];
 const ANCHOR = "  { let q = Promise.resolve(), last = 0;";
 const HOOK = `
   {
     let app;
     const host = {
-      view: V, notify, ask, may: CAN, get isAdmin() { return ROLE === "admin"; },
+      view: V, notify, ask, askText, may: CAN, get isAdmin() { return ROLE === "admin"; },
       load: (path) => api(path), send: (path, body, method = "POST") => api(path, { method, body }).catch(() => ({ ok: false })),
       open: (k, ...a) => void views[k](...a).catch(() => {}),
       count: (id, n) => { if ($("#" + id)) $("#" + id).textContent = n || ""; },

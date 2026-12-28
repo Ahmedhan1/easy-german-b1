@@ -30,7 +30,7 @@ let pass = 0, fail = 0; const ok = (n, c, x = '') => { c ? pass++ : fail++; cons
     ok('second confirmation of the same order changes nothing', r2.ok && r2.already && sql(`SELECT COUNT(*) n FROM enrollments WHERE user_id = ${uid}`)[0].n === 1);
     const ov = await aapi('overview');
     ok('overview names the books-site failure', (ov.ready || []).some((x) => /لم تُفتح على موقع الكتب/.test(x.text)));
-    await ap.click('button[data-v=students]'); await ap.waitForSelector(`[data-resync="${uid}"]`, { state: 'attached', timeout: 15000 });
+    await ap.click('button[data-v=students]'); await ap.click(`#stT tr:has([data-sfile="${uid}"]) summary.btn`); await ap.waitForSelector(`[data-resync="${uid}"]`, { state: 'attached', timeout: 15000 });
     ok('student row shows the retry button', true);
     const rf = await aapi('students', { id: uid, action: 'resync_books' });
     ok('retry while the books site is still down: refused, visible error, nothing extended', !rf.ok && rf.status === 502 && sql(`SELECT end FROM enrollments WHERE user_id = ${uid}`)[0].end === e1[0].end);

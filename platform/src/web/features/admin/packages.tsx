@@ -2,7 +2,7 @@ import { useState } from "react";
 import type { Language } from "../../../shared/languages";
 import type { AdminHost } from "../../admin/host";
 import { AppButton } from "../../app/ui";
-import { linesOf, movedUp, type Texts, textIn, withText } from "./content";
+import { linesOf, movedUp, textIn, withText } from "./content";
 import {
   Check,
   ChoiceField,
@@ -15,25 +15,8 @@ import {
   THREE,
   useContentLanguage,
 } from "./kit";
+import type { Package } from "./plan-text";
 
-export interface Package {
-  id: string;
-  category?: string;
-  name?: Texts<string>;
-  intro?: Texts<string>;
-  badge?: Texts<string>;
-  extras?: Texts<string[]>;
-  price_old: number;
-  price_new: number;
-  highlight: unknown;
-  coming_soon: unknown;
-  active: unknown;
-  ent?: { months?: number };
-  /** Worked out by the server: the prices abroad, and what the package opens. */
-  usd?: number;
-  sar?: number;
-  preview?: Partial<Record<Language, string[]>>;
-}
 /** A package with a number of its own: its id can be edited, too. */
 type Entry = Package & { key: number; repriced?: boolean };
 
