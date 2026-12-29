@@ -42,6 +42,8 @@ export interface PlanVolume {
 
 const volumes = new Map<string, Promise<PlanVolume>>();
 export function loadVolume(volume: string, language: Language): Promise<PlanVolume> {
+  // an account without a course has no volume: nothing to ask the server for
+  if (!volume) return Promise.reject(new Error("no plan"));
   const address = `/learn/daily/${volume}.${language}.json`;
   const known = volumes.get(address);
   if (known) return known;

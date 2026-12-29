@@ -119,7 +119,7 @@ export function StepBar({
           <Back aria-hidden className="size-4 flex-none" /> {texts.day}
         </span>
       </button>
-      <b className="min-w-0 flex-[1_1_130px] text-[15px] max-[561px]:flex-[1_1_60px] max-[561px]:text-center max-[561px]:text-[14px] max-[561px]:whitespace-nowrap">
+      <b className="min-w-0 flex-[1_1_130px] text-[15px] max-[561px]:flex-[1_1_auto] max-[561px]:text-center max-[561px]:text-[14px] max-[561px]:whitespace-nowrap">
         {texts.step(required.indexOf(step) + 1, required.length)}
       </b>
       {ask}

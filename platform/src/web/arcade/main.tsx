@@ -29,9 +29,9 @@ function Arcade() {
   return (
     <>
       <a className="skip" href="#main">
-        Skip
+        {texts.skip}
       </a>
-      <header className="atop">
+      <header className="atop max-[421px]:gap-2 max-[421px]:px-3">
         <a className="back" href="/app/#back" id="back" aria-label={texts.back}>
           {language === "ar" ? "→" : "←"} {texts.back}
         </a>

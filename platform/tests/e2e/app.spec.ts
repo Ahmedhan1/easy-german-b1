@@ -241,10 +241,16 @@ for (const language of LANGUAGES) {
     await register(page, newPhone());
     await page.waitForURL(/\/app\//);
     const errors = collectErrors(page);
+    const missing: string[] = [];
+    page.on("response", (response) => response.status() === 404 && missing.push(response.url()));
     await expectViews(page, language, FIRST_LOOK);
+    expect(missing).toEqual([]);
     await page.locator('#view [data-go="profile"]').click();
     await expect(page.locator("#view #cpf")).toBeVisible();
     await expectSoundView(page);
+    await page.goto(`/arcade/?lang=${language}`);
+    await expect(page.locator("#lsw")).toBeVisible();
+    await expectSound(page, "header");
     expect(errors).toEqual([]);
   });
 
@@ -309,6 +315,19 @@ for (const language of LANGUAGES) {
     await page.goto(`/app/?lang=${language}&n=2#vocab`);
     await expect(view.locator("#vcList [data-vid]").first()).toBeVisible();
     await expectSoundView(page);
+    // a word that is saved while reading stands below the reading lessons, with a way to repeat it
+    await page.goto(`/app/?lang=${language}&n=3#read/A1`);
+    await view.locator(".tcard").first().click();
+    await view.locator("w").first().click();
+    await page.locator("#wsV").click();
+    await page.keyboard.press("Escape");
+    await page.goto(`/app/?lang=${language}&n=4#read/A1`);
+    const words = view.locator("details", { has: page.locator("table") }).last();
+    await words.locator("summary").click();
+    await expect(words.locator("tr").first()).toBeVisible();
+    await expectSoundView(page);
+    await view.locator(`[data-lgo='["words"]']`).last().click();
+    await expect(page).toHaveURL(/#words/);
     expect(errors).toEqual([]);
   });
 

@@ -32,9 +32,12 @@ export function collectErrors(page: Page): string[] {
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   page.on("console", (message) => {
+    const { url } = message.location();
+    // all tests together count more visits than one address may have on staging: the counter then refuses, and only it
+    if (/status of 429/.test(message.text()) && new URL(url).pathname === "/api/activity") return;
     // a visitor who is not signed in gets 401 from /api/me; blocked third parties are reported as ERR_…
     if (message.type() === "error" && !/status of 401|net::ERR_/.test(message.text()))
-      errors.push(`${message.text()} ${message.location().url}`);
+      errors.push(`${message.text()} ${url}`);
   });
   return errors;
 }

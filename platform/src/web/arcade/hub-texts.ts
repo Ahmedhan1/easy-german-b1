@@ -4,6 +4,7 @@ import type { SessionTexts } from "./session";
 interface HubTexts extends SessionTexts {
   title: string;
   intro: string;
+  skip: string;
   back: string;
   closed: string;
   closedText: string;
@@ -41,6 +42,7 @@ export const HUB_TEXTS: Record<Language, HubTexts> = {
   ar: {
     title: "ألعاب بالألماني",
     intro: "تتعلّم الألمانية وأنت تلعب، ومكانك محفوظ دائمًا.",
+    skip: "إلى المحتوى",
     back: "المنصة",
     closed: "الألعاب غير متاحة بعد.",
     closedText: "ستُفتح قريبًا للمشتركين.",
@@ -81,6 +83,7 @@ export const HUB_TEXTS: Record<Language, HubTexts> = {
   en: {
     title: "Games in German",
     intro: "Interactive stories: learn German while you play. Every session saves your place.",
+    skip: "Skip to the content",
     back: "Platform",
     closed: "The arcade is not open yet.",
     closedText: "It opens for subscribers soon.",
@@ -122,6 +125,7 @@ export const HUB_TEXTS: Record<Language, HubTexts> = {
   de: {
     title: "Spiele auf Deutsch",
     intro: "Interaktive Geschichten: Deutsch lernen beim Spielen. Jede Sitzung speichert deinen Stand.",
+    skip: "Zum Inhalt",
     back: "Plattform",
     closed: "Die Arcade ist noch nicht geöffnet.",
     closedText: "Bald für alle mit Abo.",

@@ -119,28 +119,34 @@ export function SavedWords({ keeper }: { keeper: LessonKeeper }) {
   const words = keeper.deck();
   if (!words.length) return null;
   return (
-    <details className="card mt-3.5 rounded-[14px] bg-white p-5 shadow-[0_1px_2px_rgb(16_24_40/.05)] max-[901px]:p-4">
-      <summary className="cursor-pointer">
-        <b className="inline-flex items-center gap-1.5">
-          <Star aria-hidden className="size-4 flex-none" /> {texts.own} ({words.length})
-        </b>{" "}
-        <button type="button" data-lgo='["words"]' className={`ms-2 ${appButton("gold")}`}>
-          {texts.review}
-        </button>
-      </summary>
-      <table className="mt-2 w-full border-collapse">
-        <tbody>
-          {words.map(({ de, g, ar, en }) => (
-            <tr key={de}>
-              <td lang="de" dir="ltr" className="border-0 border-b border-solid border-line p-2 text-left font-latin">
-                <b>{de}</b>
-                <small className="block text-muted">{g}</small>
-              </td>
-              <td className="border-0 border-b border-solid border-line p-2">{language === "ar" ? ar : en}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </details>
+    <div className="card relative mt-3.5 rounded-[14px] bg-white p-5 shadow-[0_1px_2px_rgb(16_24_40/.05)] max-[901px]:p-4">
+      <details>
+        <summary className="flex min-h-11 cursor-pointer items-center pe-36 before:me-1.5 before:text-muted before:content-['＋'] in-open:before:content-['－']">
+          <b className="inline-flex items-center gap-1.5">
+            <Star aria-hidden className="size-4 flex-none" /> {texts.own} ({words.length})
+          </b>
+        </summary>
+        <table className="mt-2 w-full border-collapse">
+          <tbody>
+            {words.map(({ de, g, ar, en }) => (
+              <tr key={de}>
+                <td lang="de" dir="ltr" className="border-0 border-b border-solid border-line p-2 text-left font-latin">
+                  <b>{de}</b>
+                  <small className="block text-muted">{g}</small>
+                </td>
+                <td className="border-0 border-b border-solid border-line p-2">{language === "ar" ? ar : en}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </details>
+      <button
+        type="button"
+        data-lgo='["words"]'
+        className={`absolute end-5 top-5 max-[901px]:end-4 max-[901px]:top-4 ${appButton("gold")}`}
+      >
+        {texts.review}
+      </button>
+    </div>
   );
 }
