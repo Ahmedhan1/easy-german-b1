@@ -35,6 +35,8 @@ grep -q '^GOOGLE_MOCK=' "$PLAT/.dev.vars" || echo 'GOOGLE_MOCK=1' >> "$PLAT/.dev
 # the older suites open any lesson: students they enrol get the documented exemption; the mastery tests (course*.js, mastery.js)
 # enrol with course_gate and run under the real 80 % rules. Only honoured together with AI_MOCK, never in production.
 grep -q '^COURSE_TEST_EXEMPT=' "$PLAT/.dev.vars" || echo 'COURSE_TEST_EXEMPT=1' >> "$PLAT/.dev.vars"
+# an invented bank account, so that buyers abroad can be tested up to the transfer (global_checkout.js, api_rest.js)
+grep -q '^USD_BANK_JSON=' "$PLAT/.dev.vars" || echo 'USD_BANK_JSON={"bank":"Test Bank","beneficiary":"Test Person","swift":"TESTEGCX","account":"1234567890123","iban":"EG270000000000001234567890123"}' >> "$PLAT/.dev.vars"
 [ -f "$SCALE/.dev.vars" ] || printf 'SECRET=local-only-secret-at-least-24-characters-long\nADMIN_PASSWORD=local-test-pass-123\nMAIN_URL=http://127.0.0.1:8788\nCANONICAL_HOST=\n' > "$SCALE/.dev.vars"
 log "database: schema + migrations"
 python3 "$PLAT/tools/bootstrap_local.py" >>"$REPORT/logs/setup.log" 2>&1 || { log "Local D1 setup failed"; exit 1; }
@@ -99,7 +101,7 @@ TESTS+=" magazine.js|5|0|count"
 # until December 2026 these were only ever started by hand
 TESTS+=" plan_locks.js|15|0|count hw_in_lesson.js|5|0|count account_recovery.js|5|0|count api_rest.js|5|0|count arcade_active.js|10|0|count backspot.js|5|0|count book_sync_retry.js|5|0|count bookanswers.js|2|0|count
 bots.js|5|0|count c1book.js|10|0|count cf_unit.mjs|1|0|count coach_guide.js|5|0|count crawl_app.js|10|0|count everybutton.js|15|0|exit exam_forms.js|5|0|count exam_gate.js|1|0|count
-first_day.js|5|0|count gram_extra.js|5|0|count handin_bar.js|5|0|exit heads.js|1|0|count homework_receipts.js|5|0|exit indexnow_unit.mjs|1|0|count interview_local.js|5|0|exit kids.js|10|0|count
+first_day.js|5|0|count global_checkout.js|5|0|exit gram_extra.js|5|0|count handin_bar.js|5|0|exit heads.js|1|0|count homework_receipts.js|5|0|exit indexnow_unit.mjs|1|0|count interview_local.js|5|0|exit kids.js|10|0|count
 kids_all.js@1/5|20|0|exit kids_all.js@2/5|20|0|exit kids_all.js@3/5|20|0|exit kids_all.js@4/5|20|0|exit kids_all.js@5/5|20|0|exit learn_images.mjs|1|0|count leave_fast.js|15|0|count lesson_videos.js|5|0|count
 liverec.js|5|0|count market_plan.js|5|0|exit marking.js|5|0|count migrations_replay.mjs|2|0|count coach_log.js|5|0|count save_quiet.js|5|0|count mini_lesson.js|5|0|exit mixtext.mjs|1|0|count offline_ui.js|5|0|exit optorder.js|2|0|count
 parent_weekly.js|5|0|exit placed.js|5|0|count plan_counts.mjs|2|0|exit plan_day_one.js|10|0|count plan_full.js|2|0|count practice.js|5|0|exit query_plans.mjs|2|0|count quiz_marking.mjs|2|0|exit

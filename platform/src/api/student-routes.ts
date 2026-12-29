@@ -28,6 +28,7 @@ import { savedProgress, saveProgress } from "../progress/learn";
 import { leaderboard } from "../progress/ranking";
 import { experience, readingList } from "../reading/list";
 import { finishArticle, readArticle, reportWord } from "../reading/one";
+import { answerQuestion } from "../reading/talk";
 import { deleteWord, reviewWord, saveWord, wordList } from "../reading/words";
 import { changeSession, joinSession, sessions } from "../sessions/routes";
 import { requireSession, type StudentApi, silentWithoutAccount, upkeep } from "./context";
@@ -84,6 +85,7 @@ export const studentRoutes = new Hono<StudentApi>()
   .get("/reading", ...signedIn, readingList)
   .get("/reading/a", ...signedIn, readArticle)
   .post("/reading/done", ...signedIn, finishArticle)
+  .post("/reading/talk", ...signedIn, answerQuestion)
   .post("/reading/report", ...signedIn, reportWord)
   .get("/vocab", ...signedIn, wordList)
   .post("/vocab", ...signedIn, saveWord)

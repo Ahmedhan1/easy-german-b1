@@ -12,6 +12,7 @@
 @source "../components/turnstile.tsx";
 @source "./job-forms.tsx";
 @source "../components/whatsapp-mark.tsx";
+@source "../../magazine/pages.ts";
 
 /* Tailwind's reset, for the header and the footer only */
 @layer frame {

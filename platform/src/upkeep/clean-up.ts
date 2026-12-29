@@ -2,7 +2,8 @@ import { and, eq, inArray, isNotNull, isNull, lt, ne, notInArray, or, sql } from
 import type { Database } from "../db/client";
 import { availOff, hits, messages, notices, serviceState, settings, slots } from "../db/schema";
 import { cairoDay } from "../shared/cairo";
-import { ago, clamp, parseJson, timestamp, toInteger } from "../shared/values";
+import { ago, clamp, parseJson, toInteger } from "../shared/values";
+import { saveState, turnQuery } from "./state";
 
 /**
  * Once a day what nobody needs any more goes, in small portions: voice messages that were heard, uploads that no record
@@ -34,39 +35,17 @@ interface Result {
   bytes: number;
   rows: number;
 }
-const saveState = (db: Database, k: string, v: string) => {
-  const row = { v, at: timestamp() };
-  return db
-    .insert(serviceState)
-    .values({ k, ...row })
-    .onConflictDoUpdate({ target: serviceState.k, set: row });
-};
-
 /** Runs once a day, or at once when an administrator asks for it. Returns null when there was nothing to do yet. */
 export async function cleanUp(db: Database, uploads: R2Bucket, { atOnce = false } = {}): Promise<Result | null> {
   const [setting] = await db.select().from(settings).where(eq(settings.key, RETENTION_SETTING));
   const days = savedDays(setting?.value);
-  if (!days || !(atOnce || (await isDue(db)))) return null;
+  if (!days || !(atOnce || (await turnQuery(db, "clean", DAY_MS, "{}")).length)) return null;
   const before = ago(days * DAY_MS);
   const voice = await removeVoices(db, uploads, before);
   const { files, bytes } = await removeFiles(db, uploads, before);
   const result = { days, voice, files, bytes, rows: await removeRows(db, before) };
   await saveState(db, "clean", JSON.stringify(result));
   return result;
-}
-
-/** Whoever moves the time forward does the work: two timers never do it together. */
-async function isDue(db: Database): Promise<boolean> {
-  const taken = await db
-    .insert(serviceState)
-    .values({ k: "clean", v: "{}", at: timestamp() })
-    .onConflictDoUpdate({
-      target: serviceState.k,
-      set: { at: sql`excluded.at` },
-      setWhere: lt(serviceState.at, ago(DAY_MS)),
-    })
-    .returning({ k: serviceState.k });
-  return taken.length > 0;
 }
 
 /** The sound of messages somebody has heard; the message itself stays. */

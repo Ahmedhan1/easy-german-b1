@@ -155,7 +155,7 @@ async function busyStudent() {
   );
   const slot = "INSERT INTO slots (id, kind, title, starts_at, minutes) VALUES (?, ?, ?, ?, 60)";
   const booking = "INSERT INTO bookings (id, slot_id, user_id, created, status, attended) VALUES (?, ?, ?, ?, ?, ?)";
-  await change(slot, 1, "session", "Gestern", at(-30));
+  await change(slot, 1, "session", "Gestern", at(-31));
   await change(slot, 2, "session", "Morgen", at(30));
   await change(slot, 3, "session", "Früher", at(-24 * 9));
   await change(booking, 1, 1, PAYING, at(-60), "booked", 0);

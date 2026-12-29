@@ -12,10 +12,17 @@ const DEFAULT_RULES = {
   days: 7,
   /** Percent of right answers that finish an article. */
   pass: 60,
-  /** The pipeline that writes articles every day. */
+  /** The pipeline that writes articles every day: how many, … */
   daily: false,
+  target: 5,
+  /** … published straight away when they pass every check, … */
+  auto: false,
+  /** … from pages of the day when the team left too few briefs. */
+  collect: true,
   /** The magazine that publishes a topic of its bank every day. */
   mag: true,
+  /** Whether the language model fills that bank. */
+  mag_ai: true,
   /** A practice text on days without an article. */
   practice: true,
 };

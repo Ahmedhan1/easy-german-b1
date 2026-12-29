@@ -9,8 +9,10 @@ import { assessPlacement, chat, checkHomework } from "../ai/routes";
 import { chapterFile } from "../arcade/media";
 import { certificate } from "../exams/certificate";
 import { readReport } from "../family/parents";
+import { magazineFacts, magazinePages, magazineSitemap } from "../magazine/pages";
 import { shopApi } from "../shop/api";
 import { siteConfig } from "../site/config";
+import { cronTick } from "../upkeep/cron";
 import { countActivity, countPlacementRun, reportError } from "../visitors/activity";
 import { askQuestion, bookCall, freeCalls, register } from "../visitors/forms";
 import { magazineVoice, uploadRecording } from "../visitors/recordings";
@@ -23,6 +25,9 @@ const moved = new Hono<Api>()
   .use("/api/shop/*", upkeep)
   .all("/api/shop/*", (c) => shopApi(c.req.raw, c.env, c.var.cookies))
   .get("/arcade/media/:game/:chapter/:file", chapterFile)
+  .get("/magazin/*", magazinePages)
+  .get("/llms-full.txt", magazineFacts)
+  .get("/sitemap-magazin.xml", magazineSitemap)
   .post("/api/placement", upkeep, requireSession, sendPlacement)
   .post("/api/parent", upkeep, readReport)
   .get("/trial/book-data.js", upkeep, signInForTrial, requireSession, openTrial)
@@ -42,6 +47,7 @@ const moved = new Hono<Api>()
   .post("/api/upload", upkeep, uploadRecording)
   .get("/api/mag/:file", upkeep, magazineVoice)
   .get("/api/status", upkeep, serviceStatus)
+  .post("/api/cron/tick", upkeep, cronTick)
   .post("/api/admin/login", upkeep, signInStaff)
   .route("/api/admin", adminRoutes)
   .route("/api/me", studentRoutes);

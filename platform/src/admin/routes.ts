@@ -16,6 +16,8 @@ import { capacity, overview, quality } from "./overview";
 import { placementList, placementRunList, reviewPlacement } from "./placements";
 import { allowStep, changeTask, closeSession, studentProgress } from "./plan-changes";
 import { homeworkQueue, markHomework } from "./queue";
+import { reading } from "./reading";
+import { changeReading } from "./reading-changes";
 import { examResults } from "./results";
 import { decideOnOrder, orderList, receipt } from "./shop-orders";
 import { saveShopSettings, shopSettings } from "./shop-settings";
@@ -33,6 +35,8 @@ import { weekOfStudent } from "./week";
 
 const forShop = allowed("shop", "متجر الـ PDF يحتاج صلاحية من الأدمن.");
 const forPlacements = allowed("placements", "مراجعة اختبار المستوى تحتاج صلاحية من الأدمن.");
+
+const forAdminOnly = onlyAdmin("هذه صلاحية الأدمن فقط");
 
 /** /api/admin: what the team works with. An address that is missing here is not moved yet. */
 export const adminRoutes = new Hono<AdminApi>()
@@ -94,7 +98,9 @@ export const adminRoutes = new Hono<AdminApi>()
   .post("/students", ...forTeam, changeStudent)
   .get("/students/export", ...allowed("export", "التصدير يحتاج صلاحية «تصدير بيانات الطلاب»."), exportStudents)
   .get("/course", ...forTeam, courseOfStudent)
-  .post("/course", ...onlyAdmin("هذه صلاحية الأدمن فقط"), decideOnCourse)
+  .post("/course", ...forAdminOnly, decideOnCourse)
+  .get("/reading", ...forAdminOnly, reading)
+  .post("/reading", ...forAdminOnly, changeReading)
   .get("/follow", ...forTeam, follow)
   .get("/desk", ...forTeam, desk)
   .get("/student", ...forTeam, studentPage)

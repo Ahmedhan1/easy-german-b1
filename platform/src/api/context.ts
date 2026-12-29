@@ -38,6 +38,8 @@ export interface Env extends AuthEnv, ShopEnv, AiEnv, MailEnv {
   /** "1" on an own server, which tells about its disk. */
   SELF_HOSTED?: string;
   HOST?: Fetcher;
+  /** "1" on a copy of the platform: it tells no search engine about its pages. */
+  STANDBY?: string;
   /** How long a Worker keeps the public settings; without it, the database is asked every time. */
   SETTINGS_MAX_AGE_MS?: string;
 }

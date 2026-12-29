@@ -12,6 +12,20 @@ export interface Word {
   l: string;
   k?: unknown;
 }
+/** The same as the word analysis makes it: article, plural, infinitive, separable prefix, meanings, and who gave them. */
+export interface WordRecord extends Word {
+  p: string;
+  g: string;
+  pl: string;
+  inf: string;
+  sep: string;
+  ar: string;
+  en: string;
+  /** "lex", "ai", or empty without a meaning. */
+  src: string;
+  /** Its own recording. */
+  au?: string;
+}
 export interface Question {
   q: string;
   o: string[];
@@ -38,7 +52,7 @@ export const paragraphsOf = ({ paras }: Pick<Article, "paras">) => JSON.parse(pa
 export const wordsOf = ({ words }: Pick<Article, "words">) => JSON.parse(words || "[]") as Word[];
 export const questionsOf = ({ quiz }: Pick<Article, "quiz">) => JSON.parse(quiz || "[]") as Question[];
 
-const CATEGORIES = [
+export const CATEGORIES = [
   "Wissenschaft",
   "Technologie",
   "KI",
@@ -69,10 +83,13 @@ const fileName = (category: string) =>
     .replace(/[üäöß]/g, (letter) => LATIN[letter] ?? letter)
     .replace(/[^a-z]+/g, "-");
 
+export const practicePhoto = (day: number) =>
+  `/learn/img/rd/practice-${PRACTICE_PLACES[day % PRACTICE_PLACES.length]}.webp`;
+
 /** Its own photo, the place of a practice text, or the photo of its category. */
 function photoOf({ id, img, cat }: Pick<Article, "id" | "img" | "cat">): string {
   if (id < 0 && (!img || img === "/assets/study.svg")) {
-    return `/learn/img/rd/practice-${PRACTICE_PLACES[-id % PRACTICE_PLACES.length]}.webp`;
+    return practicePhoto(-id);
   }
   return img || `/learn/img/rd/${fileName(cat && CATEGORIES.includes(cat) ? cat : "Gesellschaft")}.webp`;
 }

@@ -3,16 +3,18 @@ import type { Context } from "hono";
 import type { StudentApi } from "../api/context";
 import type { Database } from "../db/client";
 import { magazineDays, readingArticles, readingProgress, readingRuns, xpEvents } from "../db/schema";
+import { publishTopic } from "../magazine/publish";
 import { json } from "../shared/http";
 import { today } from "../shared/values";
 import { cardOf, isPublished, openSince, PRACTICE } from "./article";
+import { RUN_MS, writeToday } from "./daily-run";
 import { streakOf, streakQuery } from "./experience";
+import { addPracticeText } from "./practice";
 import { readerVisit } from "./visit";
+import { workshopOf } from "./workshop";
 
 const MOST_ARTICLES = 90;
 const LONGEST_HISTORY = 100;
-/** A run of the pipeline that has not finished after this time was cut off. */
-const RUN_MS = 120_000;
 
 const cardColumns = {
   id: readingArticles.id,
@@ -83,13 +85,22 @@ export async function readingList(c: Context<StudentApi>) {
       .where(eq(xpEvents.userId, session.userId)),
   );
   const [published, run, opened, days, [earned]] = rows;
-  // the part that publishes the texts of a day is not moved yet
-  if ((rules.daily && !run.length) || (rules.mag && !published.length)) return c.notFound();
-  const open = await openArticles(db, rules.days);
+  if (rules.daily && !run.length) {
+    const work = workshopOf(c).then((workshop) => writeToday(workshop, false));
+    c.executionCtx.waitUntil(work.catch((error: unknown) => console.error("daily reading", error)));
+  }
+  // the cron publishes the magazine; whoever comes before it, or while it is down, does it here
+  if (rules.mag && !published.length) {
+    await publishTopic(db, c.env.ASSETS).catch((error: unknown) => console.error("magazine", error));
+  }
+  let open = await openArticles(db, rules.days);
   // a practice text has a negative number; it only stands in for a day without an article
   const editorial = open.filter(({ id }) => id > 0);
+  if (!open.length && rules.practice) {
+    await addPracticeText(db);
+    open = await openArticles(db, rules.days);
+  }
   const items = editorial.length || !rules.practice ? editorial : open;
-  if (!items.length && rules.practice) return c.notFound();
   const progress = new Map(opened.map((one) => [one.id, one]));
   return json({
     ok: true,
