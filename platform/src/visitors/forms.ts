@@ -3,23 +3,16 @@ import type { Context } from "hono";
 import * as z from "zod";
 import { TRIAL_SETTING, trialCookie, trialLength } from "../access/trial";
 import { linkRun, runId, testResult } from "../account/placement";
-import { type Api, bodyOf, languageOf, visitorOf } from "../api/context";
-import { refuse } from "../api/refuse";
+import { type Api, languageOf } from "../api/context";
+import { publicForm, turnstileField } from "../api/public-form";
 import { hmac } from "../auth/crypto";
 import { bookings, leads, questions, settings, slots } from "../db/schema";
 import { anything, integer, text } from "../shared/fields";
 import { failure, isLanguage, json } from "../shared/http";
-import { isLimited } from "../shared/rate-limit";
-import { type Texts, TOO_MANY } from "../shared/texts";
-import { isPerson } from "../shared/turnstile";
+import type { Texts } from "../shared/texts";
 import { timestamp } from "../shared/values";
 
 /** The forms of the public pages: everybody may send them, so Turnstile checks that a person does. */
-const NO_PERSON: Texts = {
-  ar: "تحقق الأمان فشل، حدّث الصفحة وجرّب مرة أخرى.",
-  en: "Security check failed – reload and try again.",
-  de: "Sicherheitsprüfung fehlgeschlagen – Seite neu laden.",
-};
 const NO_CONTACT: Texts = {
   ar: "اكتب الاسم ورقم هاتف صحيح.",
   en: "Please enter your name and a valid mobile number.",
@@ -48,27 +41,14 @@ const contact = {
       .slice(0, 30)
       .replace(/[^\d+]/g, ""),
   ),
-  /** The answer of Turnstile in the browser. */
-  ts: anything.transform((value) => (typeof value === "string" ? value : "")),
+  ts: turnstileField,
 };
-
-/** The fields of a form; ends the request when there are too many or no person sends it. */
-async function formOf<T extends z.ZodType<{ ts: string }>>(
-  c: Context<Api>,
-  { limit, uses, maxLength, schema }: { limit: string; uses: number; maxLength: number; schema: T },
-): Promise<z.output<T>> {
-  const visitor = visitorOf(c);
-  const language = languageOf(c);
-  if (await isLimited(c.var.db, `${limit}:${visitor}`, uses, HOUR)) refuse(TOO_MANY[language], 429);
-  const form = await bodyOf(c, maxLength, schema);
-  return (await isPerson(c.env, visitor, form.ts)) ? form : refuse(NO_PERSON[language], 403);
-}
 
 const leadSchema = z.object({ ...contact, ...testResult, email: text(120), sid: runId, lang: anything });
 /** The registration at the end of the placement test, without an account. It begins the free days of the phone number. */
 export async function register(c: Context<Api>) {
   const { db } = c.var;
-  const form = await formOf(c, { limit: "lead", uses: 40, maxLength: 200_000, schema: leadSchema });
+  const form = await publicForm(c, { limit: "lead", uses: 40, seconds: HOUR, maxLength: 200_000, schema: leadSchema });
   const { name, phone } = form;
   if (name.length < 2 || phone.length < SHORTEST_PHONE) return failure(NO_CONTACT[languageOf(c)], 400);
   const [[trial], [earlier]] = await db.batch([
@@ -104,7 +84,7 @@ export async function register(c: Context<Api>) {
 
 const questionSchema = z.object({ ...contact, topic: text(60), message: text(3000) });
 export async function askQuestion(c: Context<Api>) {
-  const form = await formOf(c, { limit: "q", uses: 25, maxLength: 20_000, schema: questionSchema });
+  const form = await publicForm(c, { limit: "q", uses: 25, seconds: HOUR, maxLength: 20_000, schema: questionSchema });
   const { name, phone, topic, message } = form;
   if (message.length < SHORTEST_QUESTION || phone.length < SHORTEST_PHONE) {
     return failure(NO_QUESTION[languageOf(c)], 400);
@@ -128,7 +108,7 @@ export async function freeCalls(c: Context<Api>) {
 const callSchema = z.object({ ...contact, slot_id: integer(), note: text(500) });
 export async function bookCall(c: Context<Api>) {
   const { db } = c.var;
-  const form = await formOf(c, { limit: "b", uses: 15, maxLength: 20_000, schema: callSchema });
+  const form = await publicForm(c, { limit: "b", uses: 15, seconds: HOUR, maxLength: 20_000, schema: callSchema });
   const { slot_id: slotId, name, phone, note } = form;
   const language = languageOf(c);
   if (name.length < 2 || phone.length < SHORTEST_PHONE) return failure(NO_CONTACT[language], 400);

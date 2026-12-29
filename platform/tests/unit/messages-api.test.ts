@@ -8,6 +8,7 @@ import {
   EVERYBODY,
   NEWCOMER,
   ON_TRIAL,
+  onBoth,
   PAYING,
   PREVIEW,
   saveSetting,
@@ -54,6 +55,39 @@ describe("messages", () => {
     await both("/api/me/messages");
     await get("messages?band=3");
     await get("messages?band=30");
+  });
+
+  it("get a first answer of the assistant, once", async () => {
+    await onBoth(async (side) => (side.bindings = { AI_MOCK: "1" }));
+    const texts: [string, string | null, string | null][] = [
+      ["Was heißt [Haus]?", null, null],
+      ["كيف أكتب رسالة؟", "Übung {3} `x`", "hw"],
+      ["Das Video lädt nicht", null, "tech"],
+      ["Kann ich die Stunde verschieben?", null, "sess"],
+      ["?", null, null],
+      ["Und jetzt?", null, null],
+    ];
+    await change("DELETE FROM sqlite_sequence WHERE name = 'messages'");
+    for (const [body, q, topic] of texts)
+      await change(
+        "INSERT INTO messages (user_id, created, sender, body, q, topic) VALUES (?,?,'student',?,?,?)",
+        ...[PAYING, ago(1), body, q, topic],
+      );
+    for (const id of [1, 2, 3, 4, 5, 1, 99, 0]) await post("messages/ai", { id });
+    await post("messages/ai", { id: 1 }, NEWCOMER);
+    await post("messages/ai", {});
+    await saveSetting("ai", { enabled: true, chat: false });
+    expect((await post("messages/ai", { id: 6 })).body).toEqual({ ok: true, reply: null });
+    await change("DELETE FROM settings WHERE key = 'ai'");
+    await change(
+      "INSERT OR REPLACE INTO hits (k, n, exp) VALUES (?, 40, 99999999999)",
+      `am:${PAYING}:${Math.floor(Date.now() / 86_400_000)}`,
+    );
+    expect((await post("messages/ai", { id: 6 })).body).toEqual({ ok: true, reply: null });
+    await change("DELETE FROM hits");
+    expect((await post("messages/ai", { id: 6 })).body.reply).toMatchObject({ sender: "ai", re: 6 });
+    await both("/api/me/messages/ai", { body: { id: 1 } });
+    await onBoth(async (side) => (side.bindings = {}));
   });
 
   it("count as read when they are shown, in a book only those of the book", async () => {

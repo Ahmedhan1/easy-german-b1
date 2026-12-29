@@ -34,6 +34,26 @@ describe("requests of the books site", () => {
     }
   });
 
+  it("may ask before they send something, nobody else", async () => {
+    const names = [
+      ...HEADERS,
+      "Access-Control-Allow-Methods",
+      "Access-Control-Allow-Headers",
+      "Access-Control-Max-Age",
+    ];
+    for (const path of [...PATHS, "/api/me", "/api/shop/order", "/api/x"]) {
+      for (const origin of ["http://localhost", "https://example.com"]) {
+        const [expected, result] = await Promise.all(
+          [old(), current()].map(async (side) => {
+            const response = await side.send(path, { method: "OPTIONS", headers: { Origin: origin } });
+            return [response.status, ...names.map((name) => response.headers.get(name))];
+          }),
+        );
+        expect(result, `${path} ${origin}`).toEqual(expected);
+      }
+    }
+  });
+
   it("no other site and no other address gets them", async () => {
     for (const origin of ["https://example.com", "https://books.localhost.example.com", "null", "x"]) {
       expect((await headersOf(current(), "/api/me/messages", origin, PAYING))[1], origin).toBeNull();

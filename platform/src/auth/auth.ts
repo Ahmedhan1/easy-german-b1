@@ -38,13 +38,6 @@ const trustedSignIn = (realm: Realm) => ({
         return ctx.json({ ok: true });
       },
     ),
-    closeAllSessions: createAuthEndpoint.serverOnly(
-      { method: "POST", body: z.object({ identity: z.string() }) },
-      async (ctx) => {
-        await ctx.context.internalAdapter.deleteUserSessions(ctx.body.identity);
-        return ctx.json({ ok: true });
-      },
-    ),
   },
 });
 

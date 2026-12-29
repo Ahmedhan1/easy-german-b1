@@ -1,5 +1,5 @@
+import { optionOrders } from "../course/shuffle";
 import { isLevel, type Level } from "../shared/levels";
-import { hashOf, randomNumbers } from "../shared/random";
 import bank from "./bank.json";
 
 interface Question {
@@ -25,34 +25,6 @@ export const FORMS = 3;
 /** The questions with their answers: they stay on the server. */
 export const examForm = (level: Level, form: number) => (bank as Record<Level, ExamForm[]>)[level][form] as ExamForm;
 export const hasExam = (level: string | null | undefined): level is Level => isLevel(level) && level in bank;
-
-/**
- * The order in which the options are shown. The right answers are spread evenly over the places; the bank keeps most of
- * them in the first one. «Richtig / Falsch» stays as it is.
- */
-function optionOrders(questions: readonly Question[], seed: string): number[][] {
-  const random = randomNumbers(hashOf(seed));
-  const mixed = (length: number) => {
-    const places = Array.from({ length }, (_, index) => index);
-    for (let last = length - 1; last > 0; last--) {
-      const other = Math.floor(random() * (last + 1));
-      [places[last], places[other]] = [places[other] as number, places[last] as number];
-    }
-    return places;
-  };
-  /** The places the right answers still get, for each number of options. */
-  const free = new Map<number, number[]>();
-  return questions.map(({ o: { length }, a }) => {
-    if (length < 3) return Array.from({ length }, (_, index) => index);
-    const order = mixed(length);
-    const places = free.get(length)?.length ? (free.get(length) as number[]) : mixed(length);
-    const place = places.pop() as number;
-    free.set(length, places);
-    order[order.indexOf(a)] = order[place] as number;
-    order[place] = a;
-    return order;
-  });
-}
 
 /**
  * The questions without the answers. `s` is the order of the options; their numbers stay those of the bank, so that a saved

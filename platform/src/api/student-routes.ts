@@ -20,6 +20,7 @@ import { handIn } from "../homework/submit";
 import { interviewAnswer } from "../interview/answer";
 import { liveInterview } from "../interview/live";
 import { chatHistory, saveChat } from "../messages/coach";
+import { firstAnswer } from "../messages/first-answer";
 import { messageList, messageVoice, sendMessage } from "../messages/student-messages";
 import { noteDone, notes, noteVoice, noticeList, noticeSeen } from "../notes/student-notes";
 import { day, dayOfBook, finishTask, tickInBook } from "../plan/day";
@@ -100,6 +101,7 @@ export const studentRoutes = new Hono<StudentApi>()
   .get("/note-audio", ...signedIn, noteVoice)
   .get("/messages", ...signedIn, messageList)
   .post("/messages", ...signedIn, sendMessage)
+  .post("/messages/ai", ...signedIn, firstAnswer)
   .get("/msg-audio", ...signedIn, messageVoice)
   .get("/coach", ...signedIn, chatHistory)
   .post("/coach", ...signedIn, saveChat);

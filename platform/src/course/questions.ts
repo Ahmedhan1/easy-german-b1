@@ -36,9 +36,9 @@ interface Order {
 }
 export type Question = Choice | TrueOrFalse | Order;
 /** Most files hold a choice as a list: question, options, place of the right answer, explanation. */
-type StoredQuestion = Question | [string, string[], number, Explanation?];
+export type StoredQuestion = Question | [string, string[], number, Explanation?];
 
-const questionsOf = (stored: StoredQuestion[] | undefined): Question[] =>
+export const questionsOf = (stored: StoredQuestion[] | undefined): Question[] =>
   (stored ?? []).map((question) => {
     if (!Array.isArray(question)) return question;
     const [q, o, a, x] = question;

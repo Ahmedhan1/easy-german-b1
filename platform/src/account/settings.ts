@@ -5,7 +5,7 @@ import { accountVisit } from "../access/visit";
 import { bodyOf, type StudentApi } from "../api/context";
 import { legacySetCookie } from "../auth/legacy-cookies";
 import { hashForAccount, verifyPassword } from "../auth/password";
-import { normaliseEmail, normalisePhone, phoneForms } from "../auth/phone";
+import { phoneForms } from "../auth/phone";
 import type { Student } from "../auth/student";
 import { enrollments, users } from "../db/schema";
 import { sendVerification } from "../mail/account-mail";
@@ -18,6 +18,17 @@ import { isLimited } from "../shared/rate-limit";
 import { subscriptionQuery } from "../shared/subscription";
 import { type Texts, TOO_MANY } from "../shared/texts";
 import { timestamp } from "../shared/values";
+import {
+  emailField,
+  INCOMPLETE,
+  isDay,
+  isEmail,
+  passwordField,
+  phoneField,
+  SHORTEST_PASSWORD,
+  SHORTEST_PHONE,
+  TAKEN,
+} from "./fields";
 
 const WRONG_PASSWORD: Texts = {
   ar: "اكتب كلمة المرور الحالية بشكل صحيح لتغيير كلمة المرور أو البريد الإلكتروني.",
@@ -29,23 +40,10 @@ const WRONG_EMAIL: Texts = {
   en: "This email address is not valid.",
   de: "Diese E-Mail-Adresse ist ungültig.",
 };
-const TAKEN: Texts = {
-  ar: "الرقم أو هذا البريد الإلكتروني عليه حساب من قبل. سجّل دخول.",
-  en: "This number or email already has an account – please log in.",
-  de: "Für diese Nummer oder E-Mail gibt es schon ein Konto – bitte einloggen.",
-};
-const INCOMPLETE: Texts = {
-  ar: "اكتب الاسم، ورقم هاتف صحيح، وكلمة مرور 8 حروف على الأقل.",
-  en: "Enter your name, a valid mobile number and a password of at least 8 characters.",
-  de: "Bitte Name, gültige Handynummer und ein Passwort mit mindestens 8 Zeichen eingeben.",
-};
-
 const QUARTER_HOUR = 900;
 const HOUR = 3600;
 const GUESSES = 10;
 const VERIFY_MAILS = 3;
-const SHORTEST_PASSWORD = 8;
-const SHORTEST_PHONE = 8;
 
 const languageOfAccount = ({ lang }: Student): Language => (isLanguage(lang) ? lang : "ar");
 
@@ -53,17 +51,17 @@ const languageOfAccount = ({ lang }: Student): Language => (isLanguage(lang) ? l
 const optional = (maxLength: number) =>
   anything.transform((value) => (value === undefined ? undefined : cleanText(value, maxLength) || null));
 const profileSchema = z.object({
-  phone: anything.transform((value) => normalisePhone(String(value ?? ""))),
-  email: anything.transform((value) => normaliseEmail(String(value ?? ""))),
-  password: anything.transform((value) => (value ? String(value) : "")),
-  current: anything.transform((value) => String(value || "")),
+  phone: phoneField,
+  email: emailField,
+  password: passwordField,
+  current: passwordField,
   lang: anything,
   /** The names and the other personal details are sent as well. */
   profile: anything,
   ...{ first_name: text(50), last_name: text(50) },
   birth_date: anything.transform((value) => {
     if (value === undefined) return undefined;
-    return /^\d{4}-\d{2}-\d{2}$/.test(String(value)) ? String(value) : null;
+    return isDay(value) ? String(value) : null;
   }),
   ...{ birth_place: optional(60), country: optional(60), city: optional(60) },
 });
@@ -92,7 +90,7 @@ export async function changeProfile(c: Context<StudentApi>) {
       return json({ ok: false, error: WRONG_PASSWORD[language], code: "current" }, 403);
     }
   }
-  if (isNewEmail && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(body.email)) return failure(WRONG_EMAIL[language], 400);
+  if (isNewEmail && !isEmail(body.email)) return failure(WRONG_EMAIL[language], 400);
   if ((isNewEmail && emailOwner) || (isNewPhone && phoneOwner)) return failure(TAKEN[language], 409);
   if (body.password && body.password.length < SHORTEST_PASSWORD) return failure(INCOMPLETE[language], 400);
   const { first_name: firstName, last_name: lastName } = body;

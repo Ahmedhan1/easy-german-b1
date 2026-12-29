@@ -1,5 +1,3 @@
-import { isMediaPath } from "./media-paths";
-
 const CACHE_CONTROL = "public, max-age=604800";
 
 interface Served {
@@ -60,25 +58,3 @@ export async function serveObject(
 /** Serves the file of the media library that belongs to the address. */
 export const serveMedia = (request: Request, bucket: R2Bucket, cacheControl = CACHE_CONTROL): Promise<Response> =>
   serveObject(request, bucket, { key: new URL(request.url).pathname.slice(1), cacheControl });
-
-/** The page for a wrong address. It is never kept: during a release a script can be missing for a moment. */
-async function missing(request: Request, assets: Fetcher): Promise<Response> {
-  const page = await assets.fetch(new Request(new URL("/404", request.url).href, { method: request.method }));
-  const headers = new Headers(page.headers);
-  headers.set("Cache-Control", "no-store");
-  headers.delete("ETag");
-  return new Response(page.body, { status: 404, headers });
-}
-
-/**
- * The asset binding the existing Worker sees. Files that moved to R2 are read from there, after the Worker has checked
- * that the student may open them; everything else is a normal static asset.
- */
-export const withMedia = (assets: Fetcher, bucket: R2Bucket): Pick<Fetcher, "fetch"> => ({
-  fetch: async (input: Request | string | URL, init?: RequestInit) => {
-    const request = input instanceof Request && !init ? input : new Request(input as string, init);
-    if (isMediaPath(new URL(request.url).pathname)) return serveMedia(request, bucket, "private, no-store");
-    const response = await assets.fetch(request);
-    return response.status === 404 ? missing(request, assets) : response;
-  },
-});

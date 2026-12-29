@@ -12,9 +12,11 @@ import { type Cookies, parseCookies } from "../shared/cookies";
 import { BadInput, failure, isLanguage, json, readBody } from "../shared/http";
 import type { Language } from "../shared/languages";
 import { addToTotal, forgetOldUses } from "../shared/rate-limit";
-import type { ShopEnv } from "../shop/api";
 
-export interface Env extends AuthEnv, ShopEnv, AiEnv, MailEnv {
+export interface Env extends AuthEnv, AiEnv, MailEnv {
+  UPLOADS: R2Bucket;
+  /** JSON with the account for transfers from abroad. */
+  USD_BANK_JSON?: string;
   ASSETS: Fetcher;
   MEDIA: R2Bucket;
   LIC: KVNamespace;
@@ -33,6 +35,8 @@ export interface Env extends AuthEnv, ShopEnv, AiEnv, MailEnv {
   TURNSTILE_SITEKEY?: string;
   /** For signing in with Google. */
   GOOGLE_CLIENT_ID?: string;
+  /** "1" in local tests: no question goes to Google. */
+  GOOGLE_MOCK?: string;
   /** The first password of the admin area; one that was set there replaces it. */
   ADMIN_PASSWORD?: string;
   /** "1" on an own server, which tells about its disk. */

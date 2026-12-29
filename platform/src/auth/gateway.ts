@@ -152,9 +152,4 @@ export class AuthGateway {
     const response = await (await this.auth(realm)).api.signOut({ headers: request.headers, asResponse: true });
     return response.headers.getSetCookie();
   }
-
-  async closeEverywhere(request: Request): Promise<void> {
-    const result = await (await this.auth("student")).api.getSession({ headers: request.headers });
-    if (result) await (await this.auth("student")).api.closeAllSessions({ body: { identity: result.user.id } });
-  }
 }

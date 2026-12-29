@@ -20,3 +20,24 @@ export async function contentFile<T>(assets: Fetcher, path: string): Promise<T |
     return null;
   }
 }
+
+/** Files that are passed on as they are. By size, because a few of them are large. */
+const KEPT_LETTERS = 3_000_000;
+const texts = new Map<string, string>();
+let letters = 0;
+
+export async function contentText(assets: Fetcher, path: string): Promise<string | null> {
+  const known = texts.get(path);
+  if (known) return known;
+  const response = await assets.fetch(new Request(`https://assets.local${path}`));
+  if (!response.ok) return null;
+  const file = await response.text();
+  if (!texts.has(path)) letters += file.length;
+  texts.set(path, file);
+  for (const [oldest, { length }] of texts) {
+    if (letters <= KEPT_LETTERS || oldest === path) break;
+    texts.delete(oldest);
+    letters -= length;
+  }
+  return file;
+}

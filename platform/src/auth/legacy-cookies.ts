@@ -53,6 +53,6 @@ export async function readLegacyValue(secret: string, realm: Realm, value: strin
 
 export async function legacySetCookie(secret: string, session: LegacySession): Promise<string> {
   const { cookie, lifetime, sameSite } = REALMS[session.realm];
-  const maxAge = Math.floor((session.issuedAt.getTime() + lifetime - Date.now()) / 1000);
+  const maxAge = Math.round((session.issuedAt.getTime() + lifetime - Date.now()) / 1000);
   return `${cookie}=${await signLegacyValue(secret, session)}; Path=/; HttpOnly; Secure; SameSite=${sameSite}; Max-Age=${maxAge}`;
 }

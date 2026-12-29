@@ -100,16 +100,32 @@ async function newToken(db: Database, userId: number, kind: Kind, email: string,
 }
 
 const VERIFY_LIFETIME_MS = 3 * 86_400_000;
+const RESET_LIFETIME_MS = 3_600_000;
+type Receiver = Pick<Student, "id" | "email" | "firstName" | "name">;
+type SiteEnv = MailEnv & { PUBLIC_ORIGIN: string };
 
 /** Asks an account to confirm its email address; false when no mail went out. */
 export async function sendVerification(
   db: Database,
-  env: MailEnv & { PUBLIC_ORIGIN: string },
-  { id, email, emailVerified, firstName, name }: Pick<Student, "id" | "email" | "emailVerified" | "firstName" | "name">,
+  env: SiteEnv,
+  { id, email, emailVerified, firstName, name }: Receiver & Pick<Student, "emailVerified">,
   language: Language,
 ): Promise<boolean> {
   if (!email || emailVerified || !canSendMail(env) || isAllowanceUsed(await sentTodayQuery(db))) return false;
   const token = await newToken(db, id, "verify", email, VERIFY_LIFETIME_MS);
   const link = `${env.PUBLIC_ORIGIN}/api/auth/verify?t=${token}`;
   return sendMail(db, env, email, "verify", accountMail(language, "verify", firstName || name, link));
+}
+
+/** Sends the link with which an account chooses a new password. */
+export async function sendPasswordLink(
+  db: Database,
+  env: SiteEnv,
+  { id, email, firstName, name }: Receiver,
+  language: Language,
+): Promise<boolean> {
+  if (!email) return false;
+  const token = await newToken(db, id, "reset", email, RESET_LIFETIME_MS);
+  const link = `${env.PUBLIC_ORIGIN}/account/reset/?t=${token}`;
+  return sendMail(db, env, email, "reset", accountMail(language, "reset", firstName || name, link));
 }

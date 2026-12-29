@@ -1,9 +1,12 @@
 import { and, desc, eq, inArray, ne, type SQL, sql } from "drizzle-orm";
+import { type Context, Hono } from "hono";
+import * as z from "zod";
+import { type Api, bodyOf, type Env, signedOut, upkeep } from "../api/context";
 import { type Student, studentSession } from "../auth/student";
-import { createDatabase, type Database } from "../db/client";
+import type { Database } from "../db/client";
 import { enrollments, familyLinks, familyOrders, packages2, pdfGrants, shopOrders, users } from "../db/schema";
-import type { Cookies } from "../shared/cookies";
-import { cleanText, failure, isLanguage, json, pdf, readBody } from "../shared/http";
+import { anything, text } from "../shared/fields";
+import { cleanText, failure, isLanguage, json, pdf } from "../shared/http";
 import type { Language, Localized } from "../shared/languages";
 import { secretLetters } from "../shared/random";
 import { isLimited } from "../shared/rate-limit";
@@ -25,16 +28,6 @@ import {
 import { type MessageName, message } from "./texts";
 import type { Order } from "./types";
 
-export interface ShopEnv {
-  DB: D1Database;
-  UPLOADS: R2Bucket;
-  SECRET: string;
-  /** JSON with the account for transfers from abroad. */
-  USD_BANK_JSON?: string;
-  /** "1" on a developer's machine only. */
-  AI_MOCK?: string;
-}
-
 const HOUR = 3600;
 const DAY = 86_400;
 const ORDERS_SHOWN = 50;
@@ -48,6 +41,14 @@ const RECEIPT_TYPES: Record<string, string> = {
   "image/heic": "heic",
   "application/pdf": "pdf",
 };
+const quote = z.object({ currency: anything, total: anything }).optional().catch(undefined);
+/** What every order says about its buyer. */
+const buyer = { name: text(80), phone: text(30), method: anything, note: text(500), quote };
+const booksSchema = z.object({ ...buyer, items: anything });
+const packageSchema = z.object({ ...buyer, id: text(40), level: text(2), child: anything });
+const transferSchema = z.object({ id: text(20), confirm: anything });
+const cancelSchema = z.object({ id: text(20) });
+
 const newOrderId = () => `DD${secretLetters(6)}`;
 const now = () => new Date().toISOString();
 const sum = (prices: number[]) => prices.reduce((total, price) => total + Math.round(price * 100), 0) / 100;
@@ -65,9 +66,8 @@ const grantsQuery = (db: Database, userId: number) => db.select().from(pdfGrants
 
 /** Everything a signed-in route works with. */
 interface Visit {
-  request: Request;
-  query: URLSearchParams;
-  env: ShopEnv;
+  c: Context<Api>;
+  env: Env;
   db: Database;
   language: Language;
   user: Student;
@@ -108,13 +108,10 @@ async function listOrders({ db, env, user, view }: Visit): Promise<Response> {
 }
 
 /** The price the buyer saw has to be the price of today. */
-function isOutdated(quote: unknown, market: Market, total: number): boolean {
-  if (typeof quote !== "object" || quote === null) return false;
-  const { currency, total: seen } = quote as { currency?: unknown; total?: unknown };
-  return currency !== market.currency || seen !== total;
-}
+const isOutdated = (seen: z.output<typeof quote>, market: Market, total: number): boolean =>
+  seen !== undefined && (seen.currency !== market.currency || seen.total !== total);
 
-const phoneOf = (value: unknown, user: Student) => cleanText(value, 30).replace(/[^\d+]/g, "") || user.phone || "";
+const phoneOf = (value: string, user: Student) => value.replace(/[^\d+]/g, "") || user.phone || "";
 
 function paymentMethod(value: unknown, market: Market): string {
   if (market.labels) return "whatsapp";
@@ -159,10 +156,10 @@ function linesOf(wanted: unknown, shop: ReturnType<typeof catalogOf>, owned: Set
 }
 
 async function orderBooks(visit: Visit): Promise<Response> {
-  const { request, env, db, language, user, site, market, view, fail } = visit;
+  const { c, env, db, language, user, site, market, view, fail } = visit;
   if (site.shop.active === false) return fail("paused", 403);
   if (await isLimited(db, `so:${user.id}`, 12, HOUR)) return fail("tooMany", 429);
-  const body = await readBody(request, 8000);
+  const body = await bodyOf(c, 8000, booksSchema);
   const [manifest, grants] = await Promise.all([readManifest(env.UPLOADS), grantsQuery(db, user.id)]);
   const owned = new Set(grants.map((grant) => grant.band));
   const items = linesOf(body.items, catalogOf(site.shop, manifest), owned, language).map((item) => ({
@@ -182,7 +179,7 @@ async function orderBooks(visit: Visit): Promise<Response> {
     id: newOrderId(),
     created: now(),
     userId: user.id,
-    name: cleanText(body.name, 80) || user.name,
+    name: body.name || user.name,
     phone,
     email: user.email ?? "",
     items: JSON.stringify(items),
@@ -190,7 +187,7 @@ async function orderBooks(visit: Visit): Promise<Response> {
     total,
     currency: market.currency,
     method: paymentMethod(body.method, market),
-    note: cleanText(body.note, 500),
+    note: body.note,
   });
   return json({ ok: true, order: view(order) });
 }
@@ -230,15 +227,15 @@ const planAndRequest = (db: Database, userId: number) =>
 
 /** A subscription: request, receipt, approval by the team, which opens the levels. */
 async function orderPackage(visit: Visit): Promise<Response> {
-  const { request, db, language, user, market, view, fail } = visit;
+  const { c, db, language, user, market, view, fail } = visit;
   if (await isLimited(db, `so:${user.id}`, 12, HOUR)) return fail("tooMany", 429);
-  const body = await readBody(request, 4000);
-  const wanted = findPackage(cleanText(body.id, 40), await db.select().from(packages2));
+  const body = await bodyOf(c, 4000, packageSchema);
+  const wanted = findPackage(body.id, await db.select().from(packages2));
   if (!wanted) return fail("noPackage", 400);
   const price = market.planPrice(wanted.price);
   if (isOutdated(body.quote, market, price)) return fail("priceChanged", 409);
   const { pick, months, sessions, trainer, manual } = wanted.gives;
-  const level = cleanText(body.level, 2);
+  const { level } = body;
   if (pick && !pick.includes(level)) {
     return json({ ok: false, error: message("chooseLevel", language), pick }, 400);
   }
@@ -275,7 +272,7 @@ async function orderPackage(visit: Visit): Promise<Response> {
       id: newOrderId(),
       created: now(),
       userId: owner.id,
-      name: child ? `${child.name} · ولي الأمر: ${user.name}`.slice(0, 80) : cleanText(body.name, 80) || user.name,
+      name: child ? `${child.name} · ولي الأمر: ${user.name}`.slice(0, 80) : body.name || user.name,
       phone,
       email: user.email ?? "",
       items: JSON.stringify([item]),
@@ -283,7 +280,7 @@ async function orderPackage(visit: Visit): Promise<Response> {
       total: price,
       currency: market.currency,
       method: market.labels || body.method === "whatsapp" ? "whatsapp" : "instapay",
-      note: cleanText(body.note, 500),
+      note: body.note,
     },
     child && user.id,
   );
@@ -291,9 +288,9 @@ async function orderPackage(visit: Visit): Promise<Response> {
 }
 
 /** "I have transferred the money": puts the order before the team. It grants nothing and proves nothing. */
-async function reportTransfer({ request, env, db, user }: Visit): Promise<Response> {
-  if (!request.headers.get("Content-Type")?.startsWith("application/json")) return json({ ok: false }, 415);
-  const body = await readBody(request, 400);
+async function reportTransfer({ c, env, db, user }: Visit): Promise<Response> {
+  if (!c.req.header("Content-Type")?.startsWith("application/json")) return json({ ok: false }, 415);
+  const body = await bodyOf(c, 400, transferSchema);
   if (body.confirm !== true || !transferAccount(env.USD_BANK_JSON)) return json({ ok: false }, 400);
   const changed = await db
     .update(shopOrders)
@@ -305,7 +302,7 @@ async function reportTransfer({ request, env, db, user }: Visit): Promise<Respon
     })
     .where(
       and(
-        eq(shopOrders.id, cleanText(body.id, 20)),
+        eq(shopOrders.id, body.id),
         belongsTo(user.id),
         ne(shopOrders.currency, "EGP"),
         inArray(shopOrders.status, ["awaiting_payment", "info", "rejected"]),
@@ -315,21 +312,21 @@ async function reportTransfer({ request, env, db, user }: Visit): Promise<Respon
   return json({ ok: changed.length > 0 }, changed.length ? 200 : 409);
 }
 
-async function receiveReceipt({ request, query, env, db, user, view, fail }: Visit): Promise<Response> {
+async function receiveReceipt({ c, env, db, user, view, fail }: Visit): Promise<Response> {
   if (await isLimited(db, `sr:${user.id}`, 20, HOUR)) return fail("tooMany", 429);
   const [order] = await db
     .select()
     .from(shopOrders)
-    .where(and(eq(shopOrders.id, cleanText(query.get("id"), 20)), belongsTo(user.id)));
+    .where(and(eq(shopOrders.id, cleanText(c.req.query("id"), 20)), belongsTo(user.id)));
   if (!order || !["awaiting_payment", "review", "rejected", "info"].includes(order.status)) {
     return failure("order", 404);
   }
-  const type = request.headers.get("Content-Type")?.split(";")[0] ?? "";
+  const type = c.req.header("Content-Type")?.split(";")[0] ?? "";
   const extension = RECEIPT_TYPES[type];
   if (!extension) return fail("fileType", 415);
   // a file that says it is too large is not even read
-  if (Number(request.headers.get("Content-Length")) > RECEIPT_BYTES.max) return fail("fileSize", 413);
-  const file = await request.arrayBuffer();
+  if (Number(c.req.header("Content-Length")) > RECEIPT_BYTES.max) return fail("fileSize", 413);
+  const file = await c.req.arrayBuffer();
   if (file.byteLength > RECEIPT_BYTES.max || file.byteLength < RECEIPT_BYTES.min) return fail("fileSize", 413);
 
   const key = `receipts/${order.id}/${Date.now()}.${extension}`;
@@ -341,7 +338,7 @@ async function receiveReceipt({ request, query, env, db, user, view, fail }: Vis
     .update(shopOrders)
     .set({
       receiptKey: key,
-      payerRef: cleanText(query.get("ref"), 80) || order.payerRef,
+      payerRef: cleanText(c.req.query("ref"), 80) || order.payerRef,
       paidAt: now(),
       status: "review",
     })
@@ -350,19 +347,17 @@ async function receiveReceipt({ request, query, env, db, user, view, fail }: Vis
   return json({ ok: true, order: view(saved ?? order) });
 }
 
-async function cancelOrder({ request, db, user }: Visit): Promise<Response> {
-  const body = await readBody(request, 500);
+async function cancelOrder({ c, db, user }: Visit): Promise<Response> {
+  const body = await bodyOf(c, 500, cancelSchema);
   await db
     .update(shopOrders)
     .set({ status: "cancelled" })
-    .where(
-      and(eq(shopOrders.id, cleanText(body.id, 20)), belongsTo(user.id), eq(shopOrders.status, "awaiting_payment")),
-    );
+    .where(and(eq(shopOrders.id, body.id), belongsTo(user.id), eq(shopOrders.status, "awaiting_payment")));
   return json({ ok: true });
 }
 
-async function downloadBook({ query, env, db, user, site, fail }: Visit): Promise<Response> {
-  const book = bookOf(Number(query.get("band")));
+async function downloadBook({ c, env, db, user, site, fail }: Visit): Promise<Response> {
+  const book = bookOf(Number(c.req.query("band")));
   const mine = book && and(eq(pdfGrants.userId, user.id), eq(pdfGrants.band, book.band));
   if (!book || !mine || !(await db.select().from(pdfGrants).where(mine)).length) return failure("not yours", 403);
   const perDay = Math.max(1, Math.round(Number(site.shop.dl_per_day)) || 8);
@@ -375,16 +370,6 @@ async function downloadBook({ query, env, db, user, site, fail }: Visit): Promis
     .where(mine);
   return pdf(file, bookFileName(book));
 }
-
-const ROUTES: Record<string, (visit: Visit) => Promise<Response>> = {
-  "GET /api/shop/orders": listOrders,
-  "POST /api/shop/order": orderBooks,
-  "POST /api/shop/package": orderPackage,
-  "POST /api/shop/transfer": reportTransfer,
-  "POST /api/shop/receipt": receiveReceipt,
-  "POST /api/shop/cancel": cancelOrder,
-  "GET /api/shop/pdf": downloadBook,
-};
 
 function catalog(site: SiteSettings, market: Market, manifest: Manifest, user: Student | null, owned: number[]) {
   const { shop } = site;
@@ -408,41 +393,54 @@ function catalog(site: SiteSettings, market: Market, manifest: Manifest, user: S
   });
 }
 
-/** /api/shop/*: books, bundles and subscriptions, from the catalog to the download. */
-export async function shopApi(request: Request, env: ShopEnv, cookies: Cookies): Promise<Response> {
-  const { pathname, searchParams: query } = new URL(request.url);
-  const db = createDatabase(env.DB);
-  const route = ROUTES[`${request.method} ${pathname}`];
-  const isCatalog = request.method === "GET" && pathname === "/api/shop/catalog";
-  if (!route && !isCatalog) return json({ ok: false }, 404);
-
-  const session = await studentSession(db, env.SECRET, cookies);
-  if (!session && route) return failure("login", 401);
+/** The buyer, if there is one, with the shop as the team has set it up, from one batch. */
+async function shopVisit(c: Context<Api>) {
+  const { db, cookies } = c.var;
+  const session = await studentSession(db, c.env.SECRET, cookies);
   const [settingRows, userRows, grants] = session
     ? await db.batch([settingsQuery(db), session.query, grantsQuery(db, session.userId)])
     : ([await settingsQuery(db), [], []] as const);
-  const user = session?.check(userRows) ?? null;
   const site = parseSettings(settingRows);
-  const market = marketOf(countryOf(request, env), site.shop.fx);
-  if (!route) {
-    const owned = user ? grants.map((grant) => grant.band) : [];
-    return catalog(site, market, await readManifest(env.UPLOADS), user, owned);
-  }
-  if (!user) return failure("login", 401);
+  const user = session?.check(userRows) ?? null;
+  return { site, user, grants, market: marketOf(countryOf(c.req.raw, c.env), site.shop.fx) };
+}
 
-  const asked = query.get("lang");
+async function showCatalog(c: Context<Api>): Promise<Response> {
+  const { site, market, user, grants } = await shopVisit(c);
+  const owned = user ? grants.map((grant) => grant.band) : [];
+  return catalog(site, market, await readManifest(c.env.UPLOADS), user, owned);
+}
+
+/** A route for buyers with an account. */
+const forBuyers = (route: (visit: Visit) => Promise<Response>) => async (c: Context<Api>) => {
+  const { env } = c;
+  const { db, cookies } = c.var;
+  // without a session nothing is asked of the database
+  if (!(await studentSession(db, env.SECRET, cookies))) return signedOut();
+  const { site, market, user } = await shopVisit(c);
+  if (!user) return signedOut();
+  const asked = c.req.query("lang") ?? "";
   const language = isLanguage(asked) ? asked : "ar";
   const account = transferAccount(env.USD_BANK_JSON);
   return route({
-    request,
-    query,
-    env,
-    db,
-    language,
-    user,
-    site,
-    market,
+    ...{ c, env, db, language, user, site, market },
     view: (order, child) => orderView(order, { site, account, language, child }),
     fail: (name, status) => failure(message(name, language), status),
   });
-}
+};
+
+/** /api/shop/*: books, bundles and subscriptions, from the catalog to the download. */
+export const shopRoutes = new Hono<Api>()
+  .use(upkeep)
+  .get("/catalog", showCatalog)
+  .get("/orders", forBuyers(listOrders))
+  .post("/order", forBuyers(orderBooks))
+  .post("/package", forBuyers(orderPackage))
+  .post("/transfer", forBuyers(reportTransfer))
+  .post("/receipt", forBuyers(receiveReceipt))
+  .post("/cancel", forBuyers(cancelOrder))
+  .get("/pdf", forBuyers(downloadBook))
+  .all(
+    "*",
+    forBuyers(async () => json({ ok: false }, 404)),
+  );

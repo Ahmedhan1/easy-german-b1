@@ -1,5 +1,5 @@
 import * as z from "zod";
-import { cleanText } from "./http";
+import { cleanText, isLanguage } from "./http";
 import { toInteger } from "./values";
 
 /** A field that is checked where it is used. */
@@ -10,6 +10,12 @@ export const text = (maxLength: number) => anything.transform((value) => cleanTe
 
 /** A whole number; `fallback` when it is missing or no number. */
 export const integer = (fallback = 0) => anything.transform((value) => toInteger(value, fallback));
+
+/** The language of the page that sends the form, when it is one of ours. */
+export const languageField = anything.transform((value) => {
+  const language = String(value);
+  return isLanguage(language) ? language : undefined;
+});
 
 export const flag = anything.transform((value) => Boolean(value));
 

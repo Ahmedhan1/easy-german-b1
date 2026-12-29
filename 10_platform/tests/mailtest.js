@@ -6,6 +6,7 @@ const sql = (q) => JSON.parse(execSync(`npx wrangler@4.176.0 d1 execute dabei --
 const lastMail = (to, kind) => (sql(`SELECT body FROM mail_log WHERE to_addr = '${to}' AND kind = '${kind}' ORDER BY id DESC LIMIT 1`)[0] || {}).body || '';
 // a mail leads to the site that sent it: the real address, or the one under test
 const VERIFY = new RegExp(`(?:https://dabeideutsch\\.com|${L.replace(/[.]/g, '\\.')})(/api/auth/verify\\?t=[a-f0-9]{64})`);
+const RESET = new RegExp(`(?:https://dabeideutsch\\.com|${L.replace(/[.]/g, '\\.')})(/account/reset/\\?t=[a-f0-9]{64})`);
 let pass = 0, fail = 0; const ok = (n, c, x = '') => { c ? pass++ : fail++; console.log((c ? 'PASS ' : 'FAIL ') + n + (x ? ' — ' + x : '')); };
 (async () => {
   // the server stops sending at 95 e-mails a day (tested in its own right): a long local run may have used them up, so its rows get an old date
@@ -35,7 +36,7 @@ let pass = 0, fail = 0; const ok = (n, c, x = '') => { c ? pass++ : fail++; cons
   const c3 = await b.newContext(), p3 = await c3.newPage(); p3.on('pageerror', (e) => e.message === 'gis is not defined' || errs.push(e.message)); await p3.addInitScript(() => { localStorage.setItem('dd_lang', 'ar'); });
   await p3.goto(L + '/account/'); await p3.click('#fgLink'); await p3.fill('#fF [name=login]', email); await p3.click('#fgB'); await p3.waitForTimeout(1000);
   ok('forgot form answers', /سيصلك رابط/.test(await p3.$eval('#m', (e) => e.textContent)));
-  const rm = lastMail(email, 'reset'), rlink = (rm.match(/https:\/\/dabeideutsch\.com(\/account\/reset\/\?t=[a-f0-9]{64})/) || [])[1];
+  const rm = lastMail(email, 'reset'), rlink = (rm.match(RESET) || [])[1];
   ok('reset email sent with a link', !!rlink);
   const n0 = sql(`SELECT COUNT(*) n FROM mail_log WHERE to_addr = 'nobody${ts}@example.com'`)[0].n;
   await p3.fill('#fF [name=login]', `nobody${ts}@example.com`); await p3.click('#fgB'); await p3.waitForTimeout(800);

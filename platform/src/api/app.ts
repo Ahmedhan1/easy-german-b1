@@ -1,29 +1,34 @@
 import { Hono } from "hono";
 import { HTTPException } from "hono/http-exception";
 import { sendPlacement } from "../account/placement";
+import { authRoutes } from "../account/routes";
 import { openTrial, signInForTrial, trialStatus } from "../account/trial";
 import { serviceStatus } from "../admin/quality";
 import { adminRoutes } from "../admin/routes";
 import { signInStaff } from "../admin/sign-in";
+import { forTeam } from "../admin/staff";
 import { assessPlacement, chat, checkHomework } from "../ai/routes";
 import { chapterFile } from "../arcade/media";
+import { contentRoutes } from "../content/routes";
+import { staticFile } from "../content/static";
 import { certificate } from "../exams/certificate";
 import { readReport } from "../family/parents";
 import { magazineFacts, magazinePages, magazineSitemap } from "../magazine/pages";
-import { shopApi } from "../shop/api";
+import { failure } from "../shared/http";
+import { shopRoutes } from "../shop/routes";
 import { siteConfig } from "../site/config";
 import { cronTick } from "../upkeep/cron";
 import { countActivity, countPlacementRun, reportError } from "../visitors/activity";
 import { askQuestion, bookCall, freeCalls, register } from "../visitors/forms";
 import { magazineVoice, uploadRecording } from "../visitors/recordings";
 import { type Api, prepare, requireSession, upkeep } from "./context";
-import { existingWorker } from "./existing-worker";
 import { studentRoutes } from "./student-routes";
 import { teamView } from "./team-view";
 
+const ANY = ["GET", "POST", "PUT", "DELETE"];
+const unknownAddress = () => failure("not found", 404);
+
 const moved = new Hono<Api>()
-  .use("/api/shop/*", upkeep)
-  .all("/api/shop/*", (c) => shopApi(c.req.raw, c.env, c.var.cookies))
   .get("/arcade/media/:game/:chapter/:file", chapterFile)
   .get("/magazin/*", magazinePages)
   .get("/llms-full.txt", magazineFacts)
@@ -49,14 +54,20 @@ const moved = new Hono<Api>()
   .get("/api/status", upkeep, serviceStatus)
   .post("/api/cron/tick", upkeep, cronTick)
   .post("/api/admin/login", upkeep, signInStaff)
+  .route("/api/auth", authRoutes)
   .route("/api/admin", adminRoutes)
-  .route("/api/me", studentRoutes);
+  .route("/api/me", studentRoutes)
+  .route("/api/shop", shopRoutes)
+  // a wrong address behind the sign-in: somebody who is signed out hears that first
+  .on(ANY, ["/api/me/*", "/api/auth/*", "/api/cert"], requireSession, unknownAddress)
+  .on(ANY, "/api/admin/*", ...forTeam, unknownAddress)
+  .route("/", contentRoutes);
 
 const app = new Hono<Api>()
   .use(prepare)
   .use(teamView)
   .route("/", moved)
-  .notFound((c) => existingWorker(c.req.raw, c.env, c.executionCtx))
+  .notFound((c) => (c.req.path.startsWith("/api/") ? unknownAddress() : staticFile(c)))
   .onError((error) => {
     if (error instanceof HTTPException) return error.getResponse();
     throw error;

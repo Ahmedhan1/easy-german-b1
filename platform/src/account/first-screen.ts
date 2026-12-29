@@ -5,7 +5,7 @@ import type { StudentApi } from "../api/context";
 import { assignmentsOf } from "../course/assignments";
 import { courseOf, courseRefusal } from "../course/routes";
 import { courseQueries } from "../course/state";
-import type { Database, RowsOf } from "../db/client";
+import { type Database, inGroups } from "../db/client";
 import { hits } from "../db/schema";
 import { sendParentMail } from "../family/weekly";
 import { homeworkList, homeworkQueries, usesReceipts } from "../homework/list";
@@ -84,10 +84,3 @@ export async function firstScreen(c: Context<StudentApi>) {
 }
 
 const ignore = () => undefined;
-type Groups<T extends readonly (readonly unknown[])[]> = { readonly [K in keyof T]: RowsOf<T[K]> };
-
-/** The rows of one batch in the groups of queries they were asked for. */
-function inGroups<const T extends readonly (readonly unknown[])[]>(queries: T, rows: readonly unknown[]): Groups<T> {
-  const ends = queries.map((_, index) => queries.slice(0, index + 1).flat().length);
-  return ends.map((end, index) => rows.slice(ends[index - 1] ?? 0, end)) as unknown as Groups<T>;
-}

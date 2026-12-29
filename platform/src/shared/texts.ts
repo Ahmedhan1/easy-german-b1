@@ -28,3 +28,9 @@ export const NO_TRIAL: Texts = {
   en: "Take the placement test first to unlock the free chapter.",
   de: "Mach zuerst den Einstufungstest, um das Gratis-Kapitel freizuschalten.",
 };
+
+export const WRONG_SIGN_IN: Texts = {
+  ar: "البيانات خطأ. جرّب مرة أخرى.",
+  en: "Wrong login details – try again.",
+  de: "Falsche Zugangsdaten – bitte erneut.",
+};

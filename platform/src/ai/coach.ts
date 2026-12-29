@@ -17,7 +17,7 @@ const TURNS = 10;
 const QUESTION = 1500;
 const ANSWER = 6000;
 /** From this share of the day's tokens on, what is left is for homework. */
-const FULL = 0.9;
+export const FULL = 0.9;
 
 const BUSY: Texts = {
   ar: "الأسئلة السريعة مغلقة اليوم بسبب الضغط. أرسل سؤالك للترينر من «الترينر» في لوحتك وسيرد عليك.",
@@ -27,7 +27,7 @@ const BUSY: Texts = {
 
 const turn = z.object({ role: anything, content: text(QUESTION) }).catch({ role: "user", content: "" });
 /** What a page tells about the learner: short, plain text only, because it becomes a part of the instructions. */
-const plain = (maxLength: number) => text(maxLength).transform((value) => value.replace(/[\r\n`{}[\]]/g, " "));
+export const plain = (maxLength: number) => text(maxLength).transform((value) => value.replace(/[\r\n`{}[\]]/g, " "));
 const pageSchema = z.object({
   /** The parts of the platform a button may open. */
   sec: anything.transform((names) =>
@@ -45,7 +45,7 @@ export const chatFields = {
 };
 type Page = z.output<typeof pageSchema>;
 
-const instructions = (
+export const instructions = (
   language: Language,
   page: Page | null | undefined,
 ) => `You are "dabei Coach", the AI German tutor of dabei Deutsch, for Arabic-speaking learners (levels A1–C1).

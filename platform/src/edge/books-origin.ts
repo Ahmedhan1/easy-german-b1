@@ -19,10 +19,27 @@ function booksOrigin(request: Request): string | null {
   return isLocal ? origin : null;
 }
 
-/** Lets the books site read the answer. Its first question (OPTIONS) is answered by the existing Worker. */
+const originFor = (request: Request) => (PATHS.has(new URL(request.url).pathname) ? booksOrigin(request) : null);
+
+/** The question of a browser before it sends something from another site: only the books site may. */
+export function answerPreflight(request: Request): Response {
+  const isAllowed = originFor(request) !== null;
+  return new Response(null, {
+    status: isAllowed ? 204 : 403,
+    headers: isAllowed
+      ? {
+          "Access-Control-Allow-Methods": "GET, POST",
+          "Access-Control-Allow-Headers": "Content-Type",
+          "Access-Control-Max-Age": "600",
+        }
+      : {},
+  });
+}
+
+/** Lets the books site read the answer. */
 export function readableForBooks(request: Request, response: Response): Response {
-  const origin = PATHS.has(new URL(request.url).pathname) ? booksOrigin(request) : null;
-  if (!origin || request.method === "OPTIONS") return response;
+  const origin = originFor(request);
+  if (!origin) return response;
   const result = new Response(response.body, response);
   result.headers.set("Access-Control-Allow-Origin", origin);
   result.headers.set("Access-Control-Allow-Credentials", "true");

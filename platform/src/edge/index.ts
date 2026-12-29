@@ -1,13 +1,12 @@
 import { answerApi } from "../api/app";
 import type { Env } from "../api/context";
 import { AuthGateway } from "../auth/gateway";
-import { readableForBooks } from "./books-origin";
+import { answerPreflight, readableForBooks } from "./books-origin";
 import { keptBuildFile } from "./build-files";
 import { answerFailure } from "./failures";
 import { keepSettings, keptSettings } from "./kept-settings";
 import { serveMedia } from "./media";
 import { isMediaPath } from "./media-paths";
-import { signIn } from "./sign-in";
 
 const PRODUCTION_ORIGIN = "https://dabeideutsch.com";
 
@@ -43,12 +42,10 @@ const site = {
     const kept = await keptBuildFile(request, env.UPLOADS);
     if (kept) return kept;
 
+    if (request.method === "OPTIONS" && pathname.startsWith("/api/")) return answerPreflight(request);
+
     const gateway = new AuthGateway(env, env.PUBLIC_ORIGIN);
-    if (pathname === "/api/auth/login" && request.method === "POST") {
-      return signIn(request, gateway, Number(env.PASSWORD_ITERATIONS));
-    }
     const incoming = await gateway.incoming(request, request.method === "GET" && ADOPTING_PATHS.has(pathname));
-    if (pathname === "/api/auth/logout-all" && request.method === "POST") await gateway.closeEverywhere(request);
     const response = await answerApi(incoming.request, env, ctx);
     await keepSettings(request, url, response, maxAge);
     const outgoing = await gateway.outgoing(request, response.headers.getSetCookie());
