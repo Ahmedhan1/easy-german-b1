@@ -105,6 +105,9 @@ export async function speak(lines: Lines, rate = 1, { onPart, onEnd }: Following
   stopSpeaking();
   const mine = turn;
   const audio = thePlayer();
+  // whoever takes over the voice (the browser tests do: 12_ops/check/voice_of_the_app.js) calls onEnd in its place
+  const detail = { lines, rate, onEnd };
+  if (!dispatchEvent(new CustomEvent("dd:speak", { cancelable: true, detail }))) return;
   const names = await loadRecordings();
   const parts = lines.flatMap(([name, text]) => {
     const speaker = name as Speaker;

@@ -1,8 +1,9 @@
 import { ChevronLeft, ChevronRight, Lock, Volume2 } from "lucide-react";
-import { type ComponentProps, useState } from "react";
+import { type ComponentProps, type ReactNode, useState } from "react";
 import { type AppButtonVariant, appButton } from "../../app/ui";
 import { useLanguage, useTexts } from "../../lib/language";
 import { germanRuns } from "./german-runs";
+import { LockOnPicture, LockSign, useLockLook } from "./lesson-locks";
 import type { LessonKeeper } from "./lessons";
 import { LevelNoteCard } from "./level-note";
 import { LESSON_TEXTS } from "./texts";
@@ -11,7 +12,7 @@ import { LESSON_TEXTS } from "./texts";
 export type Place = (string | null | undefined)[];
 
 /**
- * today.js recognises the buttons to other lessons by their classes, and closes those of later days.
+ * The classes "btn soft" and so on are what the browser tests know the buttons by.
  */
 const lessonButton = (variant: AppButtonVariant) => `btn ${variant} ${appButton(variant)} [&[hidden]]:hidden`;
 
@@ -28,13 +29,38 @@ export const GoTo = ({
   arrow?: boolean;
 } & Omit<ComponentProps<"button">, "className">) => {
   const Arrow = useLanguage().language === "ar" ? ChevronLeft : ChevronRight;
+  const { lock, className, title } = useLockLook(to);
+  const isLater = lock?.by === "plan";
   return (
-    <button type="button" {...props} data-lgo={JSON.stringify(to)} className={lessonButton(variant)}>
-      {children}
-      {arrow && <Arrow aria-hidden className="size-4 flex-none" />}
+    <button
+      type="button"
+      {...props}
+      data-lgo={JSON.stringify(to)}
+      className={`${className} ${lessonButton(variant)}`}
+      {...(lock && { title })}
+    >
+      {lock && <LockSign lock={lock} />}
+      {isLater ? title : children}
+      {arrow && !isLater && <Arrow aria-hidden className="size-4 flex-none" />}
     </button>
   );
 };
+
+/** A lesson as a card with a picture; the whole card opens it. */
+export function PictureCard({ to, className = "", children }: { to: Place; className?: string; children: ReactNode }) {
+  const { lock, className: closed, title } = useLockLook(to);
+  return (
+    <button
+      type="button"
+      data-lgo={JSON.stringify(to)}
+      className={`card tcard ${closed} relative cursor-pointer overflow-hidden rounded-[14px] border border-solid border-transparent bg-white p-0 text-start text-ink shadow-[0_1px_2px_rgb(16_24_40/.05)] hover:border-[#c6cfdd] focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-[#2f6feb] ${className}`}
+      {...(lock && { title })}
+    >
+      {lock && <LockOnPicture lock={lock} />}
+      {children}
+    </button>
+  );
+}
 
 /** The way back to the list. While a step of the day is open, there is one way back: to the day. */
 export const BackTo = ({ to }: { to: Place }) => {

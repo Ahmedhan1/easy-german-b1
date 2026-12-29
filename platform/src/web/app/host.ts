@@ -6,6 +6,7 @@ import type { LessonKeeper } from "../features/lessons/lessons";
 import type { NextBooking } from "../features/live/lessons";
 import type { Notice } from "../features/notes/notes";
 import type { Access, Enrollment } from "../features/overview/overview";
+import type { Today } from "../features/overview/today";
 import type { PlanKeeper } from "../features/plan/volume";
 import type { Certificate } from "../features/student/certificates";
 import type { CoursePackage } from "../lib/site-config";
@@ -29,9 +30,8 @@ export interface PlaceQuestion {
   t?: string;
 }
 
-/** What the existing student app hands over (scripts/app-hook.ts). */
+/** What the pages know about the student, and what they ask of the app around them (frame/student-app.ts). */
 export interface AppHost {
-  view: HTMLElement;
   config: { packages?: CoursePackage[]; currency?: Localized };
   user: Partial<
     Record<
@@ -63,8 +63,8 @@ export interface AppHost {
   /** The subscription includes this section. */
   opens: (section: string) => boolean;
   sectionName: (section: string) => string;
-  /** The card of the next lesson, which the existing app draws. */
-  drawToday: (place: HTMLElement) => void;
+  /** The next lesson, for the card on the start page. */
+  today: () => Promise<Today>;
   /** The level reached in the course or in the placement test. */
   level: string;
   /** Lessons of this level are open: the subscription, the free trial or a preview has it. */
@@ -81,7 +81,11 @@ export interface AppHost {
   stopSpeaking: () => void;
   /** The package of the running subscription. */
   currentPackage: string;
-  /** For a parent. */
+  /** An account a parent made; it signs in with this name. */
+  isChild: boolean;
+  login: string;
+  /** Follows children, or wants to. */
+  isParent: boolean;
   family: { id: number; name: string }[];
   salesNumber: string;
   /** The first message to the sales team, with the account's details. */
@@ -125,7 +129,7 @@ export interface AppHost {
   messagesSeen: () => void;
   /** The question the student came with; it is asked once. */
   takeQuestion: () => PlaceQuestion | null;
-  openPlace: (place: string) => void;
+  openPlace: (place: string | string[]) => void;
   setLanguage: (language: Language) => void;
   /** The welcome tour with the choice of a goal. */
   showTour: () => void;

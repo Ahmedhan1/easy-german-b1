@@ -7,7 +7,7 @@ import type { ProgressStore } from "./progress";
 import type { Server } from "./server";
 
 /** The interactive C1 book as one of the books: where the student goes on, and which chapters are done. */
-export function bookInApp(progress: BookProgress, chapters: number): BookState[] {
+function bookInApp(progress: BookProgress, chapters: number): BookState[] {
   const begun = Object.entries(progress).filter(
     ([number, chapter]) => Number(number) > 0 && Object.keys(chapter?.st ?? {}).length > 0,
   );
@@ -16,7 +16,7 @@ export function bookInApp(progress: BookProgress, chapters: number): BookState[]
   return [{ band: "C1", kap: chapterToGoOn(progress, chapters), done: finished.length, dk: finished }];
 }
 
-export interface BooksOfLevel {
+interface BooksOfLevel {
   map: BookMap;
   states: BookState[];
 }

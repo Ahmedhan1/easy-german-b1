@@ -3,16 +3,17 @@
   "entry": [
     "src/web/main.tsx!",
     "src/web/admin/main.tsx!",
+    "src/web/app/main.tsx!",
+    "src/web/frame/early.ts!",
     "src/web/arcade/main.tsx!",
     "src/web/arcade/*/main.tsx!",
     "src/web/cert/main.tsx!",
+    "src/web/lab/interview/main.tsx!",
+    "src/web/lab/interview/piper-worker.ts!",
     "src/web/hold-forms.ts!",
     "src/web/content/right-version.ts!",
     "src/web/content/frames.tsx!",
     "src/web/inline.ts!",
-    "src/web/frame/*.ts!",
-    "src/web/lib/recorder.ts!",
-    "src/web/lib/speech.ts!",
     "scripts/*.ts"
   ],
   "ignore": ["src/web/routeTree.gen.ts"]

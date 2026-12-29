@@ -3,6 +3,7 @@ import { AppCard, appButton, CardTitle, ViewTitle } from "../../app/ui";
 import { useLanguage, useTexts } from "../../lib/language";
 import { read } from "../../lib/storage";
 import { German, Pill } from "../student/parts";
+import { LessonCards } from "./lesson-locks";
 import { countOf, type Explained, type LessonKeeper, type Question } from "./lessons";
 import {
   MINUTES,
@@ -196,8 +197,8 @@ function Overview({ keeper, level, exams }: { keeper: LessonKeeper; level: strin
           <h3 className={`${HEADING} mt-4.5 flex items-center gap-1.5`}>
             <Target aria-hidden className="size-5" /> {texts.tests}
           </h3>
-          <div className={LISTS}>
-            {(exams.tests[level] ?? []).map((test) => (
+          <LessonCards className={LISTS} lessons={exams.tests[level] ?? []} placeOf={({ id }) => ["prep", level, id]}>
+            {(test) => (
               <AppCard key={test.id}>
                 <CardTitle>
                   <German>{test.t}</German>
@@ -208,8 +209,8 @@ function Overview({ keeper, level, exams }: { keeper: LessonKeeper; level: strin
                 </p>
                 <GoTo to={["prep", level, test.id]}>{texts.startTest}</GoTo>
               </AppCard>
-            ))}
-          </div>
+            )}
+          </LessonCards>
 
           <h3 className={`${HEADING} mt-4.5 flex items-center gap-1.5`}>
             <Globe aria-hidden className="size-5" /> {texts.official}

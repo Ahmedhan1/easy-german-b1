@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { setRecognition } from "../lib/recorder";
 import { type Recognition, recognition } from "../lib/speech-recognition";
 
 /**
@@ -49,7 +50,7 @@ export function useSpeechRecognition(
     };
     running.current = current;
     // the app ends it when the student opens another page
-    if (window.DRec) window.DRec.sr = current;
+    setRecognition(current);
     try {
       current.start();
       setListening(true);

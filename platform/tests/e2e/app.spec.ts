@@ -43,12 +43,17 @@ test("student app: a locked section, the packages, the PDF books and a package o
   expect(errors).toEqual([]);
 });
 
-test("student app: the old view stands in when the new one cannot be loaded", async ({ page }) => {
+test("student app: a page whose script does not arrive says so, and opens at the second try", async ({ page }) => {
   await register(page, newPhone());
   await page.waitForURL(/\/app\//);
-  await page.route("**/build/app-views*", (route) => route.abort());
+  await page.route("**/build/subscribe-page*", (route) => route.abort());
   await page.goto("/app/?lang=en&n=1#shop");
-  await expect(page.locator("#view .pks [data-pk=pro] [data-pkbuy]")).toBeVisible();
+  const problem = page.locator("#view [data-crash]");
+  await expect(problem).toContainText("Your progress is saved");
+  await expect(page.locator("#nav")).toBeVisible();
+  await page.unroute("**/build/subscribe-page*");
+  await problem.getByRole("button", { name: "Open it again" }).click();
+  await expect(page.locator("#view [data-pk=pro] [data-pkbuy]")).toBeVisible();
 });
 
 test("student app: a page that was left while its script was loading does not hold up the next one", async ({
@@ -223,7 +228,7 @@ async function expectViews(page: Page, language: string, views: Record<string, s
   test.slow();
   for (const [name, sign] of Object.entries(views)) {
     await page.goto(`/app/?lang=${language}&n=${encodeURIComponent(name)}#${name}`);
-    await expect(page.locator(`#view > div ${sign}`).first(), name).toBeAttached();
+    await expect(page.locator(`#view ${sign}`).first(), name).toBeAttached();
     await expectSoundView(page);
   }
 }
@@ -235,7 +240,7 @@ for (const language of LANGUAGES) {
     const errors = collectErrors(page);
     await expectViews(page, language, FIRST_LOOK);
     await page.locator('#view [data-go="profile"]').click();
-    await expect(page.locator("#view > div #cpf")).toBeVisible();
+    await expect(page.locator("#view #cpf")).toBeVisible();
     await expectSoundView(page);
     expect(errors).toEqual([]);
   });
@@ -285,7 +290,7 @@ for (const language of LANGUAGES) {
     test.skip(!password, "only an administrator can enrol a student: set E2E_ADMIN_PASSWORD");
     await enrol(page, browser, baseURL, String(password));
     const errors = collectErrors(page);
-    const view = page.locator("#view > div");
+    const view = page.locator("#view");
     await page.goto(`/app/?lang=${language}&n=1#mag`);
     await expect(view.locator("#mgHero")).toBeVisible();
     await expectSoundView(page);

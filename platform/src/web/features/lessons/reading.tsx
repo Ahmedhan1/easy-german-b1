@@ -5,7 +5,7 @@ import { useLanguage, useTexts } from "../../lib/language";
 import { German, Pill } from "../student/parts";
 import { LessonVideo } from "./lesson-video";
 import { countOf, type Dictionary, type LessonKeeper, type ListedText, type ReadingText } from "./lessons";
-import { BackTo, GoTo } from "./parts";
+import { BackTo, GoTo, PictureCard } from "./parts";
 import { Credit, loadCredit, type PhotoCredit } from "./photo-credit";
 import { Done, LISTS, ListIntro, Pairs, StopMark, useReading } from "./practice-parts";
 import { Quiz } from "./quiz";
@@ -62,12 +62,7 @@ function TextList({ keeper, loaded }: { keeper: LessonKeeper; loaded: LoadedRead
         {loaded.texts
           .filter((text) => text.lv === loaded.level)
           .map((text) => (
-            <button
-              key={text.id}
-              type="button"
-              data-lgo={JSON.stringify(["read", loaded.level, text.id])}
-              className="card tcard cursor-pointer overflow-hidden rounded-[14px] border border-solid border-transparent bg-white p-0 text-start text-ink shadow-[0_1px_2px_rgb(16_24_40/.05)] hover:border-[#c6cfdd] focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-[#2f6feb]"
-            >
+            <PictureCard key={text.id} to={["read", loaded.level, text.id]}>
               {text.img && (
                 <img
                   src={`/learn/img/${text.img}`}
@@ -90,7 +85,7 @@ function TextList({ keeper, loaded }: { keeper: LessonKeeper; loaded: LoadedRead
                   <Done score={keeper.best("read", text.id)} />
                 </span>
               </span>
-            </button>
+            </PictureCard>
           ))}
       </div>
       <SavedWords keeper={keeper} />

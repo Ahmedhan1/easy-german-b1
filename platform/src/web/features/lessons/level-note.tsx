@@ -1,8 +1,7 @@
 import { ChevronLeft, ChevronRight, Lock, Star } from "lucide-react";
-import { useState } from "react";
-import { AppButton, AppCard, appButton, CardTitle } from "../../app/ui";
-import { post } from "../../lib/api";
+import { AppCard, appButton, CardTitle } from "../../app/ui";
 import { useLanguage, useTexts } from "../../lib/language";
+import { StartTrial } from "../subscribe/start-trial";
 import type { LevelNote } from "./lessons";
 
 const TEXTS = {
@@ -58,10 +57,7 @@ const ToShop = ({ look, children }: { look: "gold" | "soft"; children: string })
 
 /** Why a level or a section is not (completely) open, and the way to open it. */
 export function LevelNoteCard({ note }: { note: LevelNote }) {
-  const { language } = useLanguage();
   const texts = useTexts(TEXTS);
-  const [busy, setBusy] = useState(false);
-  const [problem, setProblem] = useState("");
   if (note.kind === "sample")
     return (
       <AppCard className="mb-3.5 border border-dashed border-gold bg-[#fffbea]">
@@ -79,13 +75,6 @@ export function LevelNoteCard({ note }: { note: LevelNote }) {
     none: texts.none,
     work: texts.work,
   }[note.kind];
-  async function startTrial() {
-    setBusy(true);
-    const result = await post("/api/me/trial", {}, language);
-    if (result.ok) return location.reload();
-    setBusy(false);
-    setProblem(result.error || "✗");
-  }
   return (
     <AppCard className="lockc mb-3.5 border-2 border-gold bg-[#fffbea]">
       <CardTitle>
@@ -93,18 +82,9 @@ export function LevelNoteCard({ note }: { note: LevelNote }) {
       </CardTitle>
       <p className="text-muted">{why}</p>
       <div className="flex flex-wrap gap-2">
-        {mayTry && (
-          <AppButton variant="gold" data-trialstart="" disabled={busy} onClick={() => void startTrial()}>
-            {texts.start}
-          </AppButton>
-        )}
+        {mayTry && <StartTrial variant="gold">{texts.start}</StartTrial>}
         <ToShop look={mayTry ? "soft" : "gold"}>{texts.packages}</ToShop>
       </div>
-      {problem && (
-        <p role="alert" className="mb-0 font-semibold text-danger">
-          {problem}
-        </p>
-      )}
     </AppCard>
   );
 }

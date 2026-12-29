@@ -8,6 +8,7 @@ import { canListen } from "../../lib/speech-recognition";
 import { German, Pill } from "../student/parts";
 import { compareWords } from "./compare-words";
 import { Problem, useHandIn } from "./hand-in";
+import { LessonCards } from "./lesson-locks";
 import { LessonVideo } from "./lesson-video";
 import type { LessonKeeper, ListedText, ReadingText, SpeakingTask } from "./lessons";
 import { BackTo } from "./parts";
@@ -98,43 +99,47 @@ function SpeakingList({
       <ViewTitle>{practice.speak.title}</ViewTitle>
       <ListIntro keeper={keeper} level={level} view="speak" about={texts.about} />
       <h3 className={HEADING}>{texts.tasks}</h3>
-      <div className={`${LISTS} mb-4.5`}>
-        {tasks
-          .filter((task) => task.lv === level)
-          .map((task) => (
-            <TaskCard
-              key={task.id}
-              picture={task.img ? `/learn/img/${task.img}` : keeper.picture(task.id)}
-              tags={<Pill>{texts.kinds[task.kind] ?? task.kind}</Pill>}
-              done={keeper.isDone({ k: "speak", lv: level, id: task.id })}
-              to={["speak", level, task.id]}
-              action={texts.open}
-            >
-              <h3 lang="de" dir="ltr" className="de mt-2 mb-1 font-latin text-[17px] font-bold">
-                {task.title}
-              </h3>
-              <p className="mt-0 mb-2 text-[14px] text-muted">
-                <German>{task.exam}</German>
-              </p>
-            </TaskCard>
-          ))}
-      </div>
+      <LessonCards
+        className={`${LISTS} mb-4.5`}
+        lessons={tasks.filter((task) => task.lv === level)}
+        placeOf={(task) => ["speak", level, task.id]}
+      >
+        {(task) => (
+          <TaskCard
+            key={task.id}
+            picture={task.img ? `/learn/img/${task.img}` : keeper.picture(task.id)}
+            tags={<Pill>{texts.kinds[task.kind] ?? task.kind}</Pill>}
+            done={keeper.isDone({ k: "speak", lv: level, id: task.id })}
+            to={["speak", level, task.id]}
+            action={texts.open}
+          >
+            <h3 lang="de" dir="ltr" className="de mt-2 mb-1 font-latin text-[17px] font-bold">
+              {task.title}
+            </h3>
+            <p className="mt-0 mb-2 text-[14px] text-muted">
+              <German>{task.exam}</German>
+            </p>
+          </TaskCard>
+        )}
+      </LessonCards>
       <h3 className={HEADING}>{texts.repeat}</h3>
       <p className="mt-0 mb-3 max-w-[68ch] text-muted">{texts.aboutRepeating}</p>
-      <div className={LISTS}>
-        {listed
-          .filter((text) => text.lv === level)
-          .map((text) => (
-            <PlainLessonCard
-              key={text.id}
-              title={text.title}
-              details={text.lock ? "" : practice.sentences(keeper.practiceSentences(text).length)}
-              score={keeper.best("speak", text.id)}
-              locked={!!text.lock}
-              to={[text.lock ? "read" : "speak", level, text.id]}
-            />
-          ))}
-      </div>
+      <LessonCards
+        className={LISTS}
+        lessons={listed.filter((text) => text.lv === level)}
+        placeOf={(text) => [text.lock ? "read" : "speak", level, text.id]}
+      >
+        {(text) => (
+          <PlainLessonCard
+            key={text.id}
+            title={text.title}
+            details={text.lock ? "" : practice.sentences(keeper.practiceSentences(text).length)}
+            score={keeper.best("speak", text.id)}
+            locked={!!text.lock}
+            to={[text.lock ? "read" : "speak", level, text.id]}
+          />
+        )}
+      </LessonCards>
     </>
   );
 }

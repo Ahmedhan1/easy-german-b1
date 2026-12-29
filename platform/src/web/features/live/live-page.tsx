@@ -222,7 +222,7 @@ export function LivePage({ host, loaded }: { host: AppHost; loaded: Lessons }) {
     setBusy(false);
     if (!result.ok) return setError(result.error || texts.errors.other);
     await reload();
-    host.view.scrollIntoView({ block: "start" });
+    document.querySelector("#view")?.scrollIntoView({ block: "start" });
   };
   const join = useJoin();
   const actions: LessonActions = {

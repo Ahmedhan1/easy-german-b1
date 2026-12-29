@@ -4,6 +4,7 @@ import { AppButton } from "../../app/ui";
 import { useLanguage, useTexts } from "../../lib/language";
 import { readText, writeText } from "../../lib/storage";
 import { GOALS, type Goal, STARTS, type Start, type Stop, WELCOME_TEXTS } from "./texts";
+import { welcomeKey } from "./welcome";
 
 export interface Tour {
   account: number;
@@ -143,7 +144,7 @@ export function WelcomeTour({ tour, onClose }: { tour: Tour; onClose: () => void
   const box = useRef<HTMLDivElement>(null);
 
   const close = useCallback(() => {
-    writeText(() => localStorage, `dd_welc_u${tour.account}`, "1");
+    writeText(() => localStorage, welcomeKey(tour.account), "1");
     if (goal) writeText(() => localStorage, goalKey, goal);
     onClose();
   }, [goal, goalKey, onClose, tour.account]);

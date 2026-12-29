@@ -5,6 +5,7 @@ import { WhatsAppMark } from "../../components/whatsapp-mark";
 import { useTexts } from "../../lib/language";
 import { whatsappLink } from "../../lib/whatsapp";
 import { PackageCards } from "./package-cards";
+import { StartTrial } from "./start-trial";
 import { SUBSCRIBE_TEXTS } from "./texts";
 
 /** What a section is that the student cannot open yet, and how it opens; never its content. */
@@ -45,11 +46,7 @@ export function LockedSection({ host, lock }: { host: AppHost; lock: Lock }) {
                 <WhatsAppMark className="size-5" />
                 {lock.reason === "plan" ? texts.upgrade : texts.subscribe}
               </a>
-              {lock.mayTry && (
-                <AppButton variant="soft" data-trialstart>
-                  {texts.tryFree}
-                </AppButton>
-              )}
+              {lock.mayTry && <StartTrial variant="soft">{texts.tryFree}</StartTrial>}
             </div>
           )}
         </div>

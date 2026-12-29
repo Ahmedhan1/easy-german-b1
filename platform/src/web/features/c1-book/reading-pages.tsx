@@ -4,7 +4,7 @@ import { AppButton } from "../../app/ui";
 import { useLanguage, useTexts } from "../../lib/language";
 import { GoTo } from "../lessons/parts";
 import { Quiz } from "../lessons/quiz";
-import { YouTubeVideo } from "../lessons/youtube-video";
+import { YouTubeVideo } from "../lessons/video-player";
 import { German } from "../student/parts";
 import { GERMAN, Hint, Meaning, type PageProps, Part, PartTitle, Sentences, useListening } from "./parts";
 import { BOOK_TEXTS } from "./texts";

@@ -1,6 +1,6 @@
 /*
- * For the new views inside the existing student app: only the utilities they use, stronger than the app's own style sheet,
- * and without Tailwind's reset, which would change the views that have not moved yet.
+ * The student app: only the utilities it uses, stronger than the style sheets the app still shares with the admin area
+ * (site, ds, polish), and without Tailwind's reset, which would work against them.
  */
 @layer theme, utilities;
 @import "tailwindcss/theme" layer(theme);
@@ -13,6 +13,8 @@
 @source "../features/homework";
 @source "../features/exam";
 @source "../features/c1-book";
+@source "../features/coach";
+@source "../features/family";
 @source "../features/daily-reading";
 @source "../features/day";
 @source "../features/books";
@@ -26,6 +28,7 @@
 @source "../features/path";
 @source "../features/welcome";
 @source "../components/whatsapp-mark.tsx";
+@source "../frame";
 @source ".";
 
 /* the room of the interview simulator lies in two columns on a wide screen and has little space on a low one */
@@ -36,12 +39,21 @@
   --animate-talk: talk 0.26s ease-in-out infinite alternate;
   --animate-nod: nod 2.6s ease-in-out infinite;
   --animate-blink: blink 4.2s infinite;
+  --animate-pass: pass 1.1s ease-in-out infinite;
   @keyframes talk {
     from {
       transform: scaleY(0.2);
     }
     to {
       transform: scaleY(0.95);
+    }
+  }
+  @keyframes pass {
+    from {
+      transform: translateX(-100%);
+    }
+    to {
+      transform: translateX(350%);
     }
   }
   @keyframes nod {

@@ -3,17 +3,15 @@
  *
  *   1. the existing site (10_platform/public) without the media library, the Worker, the admin area and the pages written anew here
  *   2. its scripts and styles minified; names that other files use are kept
- *   3. app.js of the student app ready for the views written anew (app-hook.ts), its rarely opened parts loaded later
- *   4. the fonts of the public reading pages asked for early
+ *   3. the fonts of the public reading pages asked for early
+ *   4. the worker of the interview lab, and the page that leads old links to the free chapter on
  *
  * `vite build` then adds the new pages. With --staging the copy tells search engines to stay away.
  */
-import { cpSync, readdirSync, readFileSync, realpathSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, mkdirSync, readdirSync, readFileSync, realpathSync, rmSync, writeFileSync } from "node:fs";
 import { join, relative } from "node:path";
 import { transform } from "esbuild";
 import { isMediaPath } from "../src/edge/media-paths";
-import { withAppHook, withBellHook, withDayHook, withLessonsHook, withPlanHook } from "./app-hook";
-import { withLaterScripts } from "./later-scripts";
 import { PAGES } from "./pages";
 
 // a link would be copied as a link, and the steps below would then change the originals
@@ -25,6 +23,12 @@ const NOT_COPIED = new Set([
   ...["active", "arcade", "fx", "life", "lod", "recall"].map((name) => `/arcade/${name}.js`),
   ...["active", "arcade", "life", "lod"].map((name) => `/arcade/${name}.css`),
   "/arcade/index.html",
+  "/app/index.html",
+  "/app/kids.css",
+  ...["app", "c1book", "daily", "hire", "interview", "ivlive", "kids", "learn", "live", "mybooks", "notes"].map(
+    (name) => `/app/${name}.js`,
+  ),
+  ...["reading", "today", "welcome"].map((name) => `/app/${name}.js`),
   ...["flight.css", "flight.js", "index.html", "letters.js", "sky.webp"].map((name) => `/arcade/sternpost/${name}`),
   ...["index.html", "kurier.css", "kurier.js", "words.json"].map((name) => `/arcade/kurier/${name}`),
   "/arcade/sfx.js",
@@ -35,7 +39,15 @@ const NOT_COPIED = new Set([
     (name) => `/arcade/krone/${name}.js`,
   ),
   ...["index.html", "kingdom.css"].map((name) => `/arcade/krone/${name}`),
+  "/app/avatar/photo.js",
   "/cert/index.html",
+  ...["interview/index.html", "interview/lab.css", "interview/lab.js", "piper.js", "piper-worker.js"].map(
+    (name) => `/lab/${name}`,
+  ),
+  "/parent/family.js",
+  "/test/speak.js",
+  "/trial",
+  ...["coach.css", "i18n.js", "site.js", "trialbar.js"].map((name) => `/assets/${name}`),
   "/assets/vendor/qrcode.min.js",
   ...["home.css", "landing.css", "mini-lesson.js", "pub.css", "pub.js"].map((name) => `/assets/${name}`),
   "/shop/covers.js",
@@ -66,20 +78,6 @@ cpSync(SOURCE, TARGET, {
   },
 });
 
-// before the hooks, which add code of their own to app.js
-const appFile = (name: string) => join(TARGET, "app", name);
-const read = (name: string) => readFileSync(appFile(name), "utf8");
-const app = withLaterScripts(read("index.html"), read("app.js"), read);
-writeFileSync(appFile("index.html"), app.html);
-writeFileSync(appFile("app.js"), app.code);
-
-const HOOKS: Record<string, (code: string) => string> = {
-  [join("app", "app.js")]: withAppHook,
-  [join("app", "notes.js")]: withBellHook,
-  [join("app", "today.js")]: withDayHook,
-  [join("app", "daily.js")]: withPlanHook,
-  [join("app", "learn.js")]: withLessonsHook,
-};
 let before = 0;
 let after = 0;
 const files = readdirSync(TARGET, { recursive: true, encoding: "utf8" });
@@ -89,7 +87,7 @@ await Promise.all(
     .map(async (name) => {
       const path = join(TARGET, name);
       const code = readFileSync(path, "utf8");
-      const result = await transform(HOOKS[name]?.(code) ?? code, {
+      const result = await transform(code, {
         loader: name.endsWith(".css") ? "css" : "js",
         minify: true,
         charset: "utf8",
@@ -116,6 +114,22 @@ for (const name of files.filter((file) => file.endsWith(".html"))) {
     html.replace('<link rel="stylesheet"', () => `${fonts}<link rel="stylesheet"`),
   );
 }
+
+// the voice of the interview lab runs in a classic worker, next to the files it loads
+const [worker] = (
+  await Bun.build({
+    entrypoints: [join(import.meta.dir, "../src/web/lab/interview/piper-worker.ts")],
+    ...{ format: "iife", minify: true, target: "browser" },
+  })
+).outputs;
+if (!worker) throw new Error("the voice of the lab was not built");
+mkdirSync(join(TARGET, "lab"), { recursive: true });
+writeFileSync(join(TARGET, "lab/piper-worker.js"), await worker.text());
+
+// older posts still link to the free chapter; the Worker leads its visitors on to the trial in the app
+const trial = readFileSync(join(import.meta.dir, "../src/web/trial.html"));
+mkdirSync(join(TARGET, "trial"), { recursive: true });
+for (const name of ["index", "shadowing", "homework"]) writeFileSync(join(TARGET, `trial/${name}.html`), trial);
 
 const headers = readFileSync(join(SOURCE, "_headers"), "utf8") + NEW_FILES_HEADERS;
 const staging = process.argv.includes("--staging");

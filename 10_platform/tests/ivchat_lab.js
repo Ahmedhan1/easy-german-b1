@@ -10,11 +10,13 @@
 // What is a stand-in here (labelled): the microphone (recorded Piper «ramona» clips, not a person), the transcript
 // (the test tells the mock server what the clip says: X-Mock-Transcript – real Whisper is measured separately), and
 // the interviewer's words (AI_MOCK scripted reply that still uses the conversation). Needs public/lab/piper/
-// (tools/piper_web.sh). Run from 10_platform with the site on :8788. SHOTS=dir for screenshots, WAV=dir for her audio.
+// (tools/piper_web.sh); without it the voice of the device speaks, here a silent stand-in that takes as long as a person,
+// and only the measurements of her sound are left out. The desktop still asks for Piper and has to go on without it. Run from 10_platform with the site on :8788. SHOTS=dir for screenshots, WAV=dir for her audio.
 const { chromium, devices } = require('playwright'); const fs = require('fs'); const __P = require('path');
 const L = process.env.BASE || 'http://127.0.0.1:8788', SH = process.env.SHOTS, WAV = process.env.WAV;
 const FX = __P.join(__dirname, 'fixtures/ivchat'), ANS = JSON.parse(fs.readFileSync(__P.join(FX, 'answers.json'), 'utf8')), CLIP = {};
 for (const k of Object.keys(ANS)) CLIP[k] = fs.readFileSync(__P.join(FX, k + '.mp3')).toString('base64');
+const PIPER = fs.existsSync(__P.join(__dirname, '../public/lab/piper/kerstin.onnx.json'));
 let pass = 0, fail = 0; const ok = (n, c, x = '') => { c ? pass++ : fail++; console.log((c ? 'PASS ' : 'FAIL ') + n + (x ? ' — ' + x : '')); };
 
 // stand-in microphone: a quiet room (low noise) plus whatever clip the test plays
@@ -26,6 +28,10 @@ const MIC = () => {
   navigator.mediaDevices.getUserMedia = async () => { setup(); await ac.resume(); return new MediaStream(dest.stream.getAudioTracks().map((t) => t.clone())); };
   window.__play = async (b64) => { const bin = Uint8Array.from(atob(b64), (ch) => ch.charCodeAt(0)), buf = await ac.decodeAudioData(bin.buffer); const s = ac.createBufferSource(); s.buffer = buf; s.connect(dest);
     window.__playAt = performance.now(); s.start(); return buf.duration; };
+};
+const DEVICE_VOICE = () => {
+  let timer = 0; window.SpeechSynthesisUtterance = class { constructor(text) { this.text = text; } };
+  Object.defineProperty(window, 'speechSynthesis', { value: { getVoices: () => [{ lang: 'de-DE', name: 'Anna' }], cancel: () => clearTimeout(timer), speak: (u) => { timer = setTimeout(() => u.onend(), 400 + u.text.length * 55); } } });
 };
 const wavFile = (pcm, rate) => { const n = pcm.length, b = Buffer.alloc(44 + n * 2); b.write('RIFF', 0); b.writeUInt32LE(36 + n * 2, 4); b.write('WAVEfmt ', 8); b.writeUInt32LE(16, 16); b.writeUInt16LE(1, 20); b.writeUInt16LE(1, 22); b.writeUInt32LE(rate, 24); b.writeUInt32LE(rate * 2, 28); b.writeUInt16LE(2, 32); b.writeUInt16LE(16, 34); b.write('data', 36); b.writeUInt32LE(n * 2, 40); for (let i = 0; i < n; i++) b.writeInt16LE(Math.max(-32768, Math.min(32767, Math.round(pcm[i] * 32767))), 44 + i * 2); return b; };
 
@@ -48,16 +54,17 @@ async function account(b) {
 
     for (const dev of ['Pixel 7', 'Desktop']) {
       const c = await b.newContext(dev === 'Desktop' ? { viewport: { width: 1280, height: 860 } } : devices['Pixel 7']); await c.addCookies(acc.student);
-      const p = await c.newPage(), errs = []; p.on('pageerror', (e) => e.message === 'gis is not defined' || errs.push(e.message)); p.on('console', (m) => { if (m.type() === 'error') errs.push(m.text()); });
-      await p.addInitScript(MIC);
+      const p = await c.newPage(), errs = []; p.on('pageerror', (e) => e.message === 'gis is not defined' || errs.push(e.message)); p.on('console', (m) => { if (m.type() === 'error' && !(!PIPER && /404/.test(m.text()))) errs.push(m.text()); });
+      await p.addInitScript(MIC); if (!PIPER) await p.addInitScript(DEVICE_VOICE);
       await p.goto(L + '/admin/'); await p.evaluate(() => fetch('/api/admin/login', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ password: 'local-test-pass-123' }) }));
       // labelled stand-in: the mock server is told what the clip says (URL-encoded); the WAV upload itself is real
       let said = '', uploads = []; const turns = [], stts = [];
       await p.route('**/api/me/ivchat/stt?*', (rt) => { stts.push(rt.request().url()); uploads.push(rt.request().postDataBuffer() ? rt.request().postDataBuffer().length : 0); rt.continue({ headers: { ...rt.request().headers(), 'x-mock-transcript': encodeURIComponent(said) } }); });
       p.on('request', (r) => { if (r.url().includes('/api/me/ivchat/turn')) { try { turns.push(JSON.parse(r.postData())); } catch {} } });
       await p.goto(L + '/lab/interview/'); await p.waitForFunction(() => document.getElementById('ltrack').options.length > 0);
+      if (!PIPER) await p.route('**/lab/piper/**', (r) => r.fulfill({ status: 404 }));
       errs.length = 0;   // only errors of the lab itself (the admin page above answers 401 before the login)
-      await p.selectOption('#ltrack', 'callcenter'); await p.selectOption('#llevel', 'B1');
+      await p.selectOption('#ltrack', 'callcenter'); await p.selectOption('#llevel', 'B1'); if (!PIPER && dev === 'Pixel 7') { await p.click('.ladv summary'); await p.selectOption('#lvoice', 'browser'); }
       if (dev === 'Pixel 7') {
         const lay = await p.evaluate(() => ({ over: document.documentElement.scrollWidth - document.documentElement.clientWidth, small: [...document.querySelectorAll('button,select,a')].filter((e) => e.offsetParent && e.getBoundingClientRect().height < 44).map((e) => e.id || e.textContent.trim().slice(0, 20)) }));
         ok(`${dev}: setup fits the screen, controls ≥ 44 px`, lay.over <= 0 && !lay.small.length, JSON.stringify(lay));
@@ -72,21 +79,21 @@ async function account(b) {
       st.out = await peak(1000);
       const gap = await p.evaluate(() => new Promise((ok) => { let last = performance.now(), worst = 0; const t = setInterval(() => { const n = performance.now(); worst = Math.max(worst, n - last); last = n; }, 20); setTimeout(() => { clearInterval(t); ok(Math.round(worst)); }, 2500); }));
       ok(`${dev}: the page keeps listening while her next sentences are synthesised (longest main-thread gap ${gap} ms)`, gap < 150, String(gap));
-      ok(`${dev} 1: Frau Schulz speaks German with the in-browser Piper voice`, st.voice === 'piper' && /Frau Schulz|Guten Tag/.test(st.sub) && st.out > 0.01, JSON.stringify(st));
+      ok(`${dev} 1: Frau Schulz speaks German (${st.voice})`, st.voice === (PIPER ? 'piper' : 'browser') && /Frau Schulz|Guten Tag/.test(st.sub) && (!PIPER || st.out > 0.01), JSON.stringify(st));
       if (SH) await p.screenshot({ path: `${SH}/lab_speaking_${dev === 'Desktop' ? 'desktop' : 'phone'}.png` });
       await p.waitForFunction(() => window.__lab.state === 'listening' && window.__lab.hist.length === 1, null, { timeout: 60000 });
       // the student answers; she reacts with the next question
       said = ANS.a1; await p.evaluate((x) => window.__play(x), CLIP.a1);
       // 2. she is talking (sound is coming out): the student interrupts her with a question
       // her level is read in the same moment as the condition (a second read can fall into the gap between two words)
-      const before = await (await p.waitForFunction(() => { const L = window.__lab; return L.state === 'speaking' && L.hist.length === 2 && L.outRms > 0.02 && { out: L.outRms, sub: document.getElementById('lsub').textContent }; }, null, { timeout: 60000, polling: 10 })).jsonValue();
+      const before = await (await p.waitForFunction(() => { const L = window.__lab; return L.state === 'speaking' && L.hist.length === 2 && (L.outRms > 0.02 || L.voice === 'browser') && { out: L.outRms, sub: document.getElementById('lsub').textContent }; }, null, { timeout: 60000, polling: 10 })).jsonValue();
       said = ANS.q1; await p.evaluate((x) => window.__play(x), CLIP.q1);
       await p.waitForFunction(() => window.__lab.events.some((e) => e.k === 'interrupt'), null, { timeout: 5000 });
       const it = await p.evaluate(() => { const e = window.__lab.events.find((x) => x.k === 'interrupt'); return { stopMs: e.stopMs, wasPlaying: e.wasPlaying, afterPlay: Math.round(e.t - window.__playAt), state: window.__lab.state }; });
       await p.waitForTimeout(150);
       const outAfter = await p.evaluate(() => window.__lab.outRms);
       // 3. she stops at once
-      ok(`${dev} 2–3: interrupted while speaking, her voice stops (onset→stop ${it.stopMs} ms, clip start→stop ${it.afterPlay} ms)`, before.out > 0.01 && it.wasPlaying && it.stopMs <= 450 && outAfter < 0.003 && it.state === 'listening', JSON.stringify({ ...it, before, outAfter }));
+      ok(`${dev} 2–3: interrupted while speaking, her voice stops (onset→stop ${it.stopMs} ms, clip start→stop ${it.afterPlay} ms)`, (!PIPER || before.out > 0.01) && it.wasPlaying && it.stopMs <= 450 && outAfter < 0.003 && it.state === 'listening', JSON.stringify({ ...it, before, outAfter }));
       // 4. the question is recorded and transcribed; 5. her answer uses the conversation
       await p.waitForFunction(() => window.__lab.hist.length >= 5, null, { timeout: 60000 });   // her answer enters the history once it has been spoken
       const h = await p.evaluate(() => window.__lab.hist.map((x) => ({ r: x.r, t: x.t, cut: !!x.cut })));
@@ -107,7 +114,7 @@ async function account(b) {
       if (SH) await p.screenshot({ path: `${SH}/lab_room_${dev === 'Desktop' ? 'desktop' : 'phone'}.png`, fullPage: true });
       const m = await p.evaluate(() => window.__lab.turns.map((t) => ({ n: t.n, vad: Math.round(t.vad), stt: Math.round(t.stt), llm: t.llm && Math.round(t.llm), tts: t.tts && Math.round(t.tts), m2e: t.m2e && Math.round(t.m2e), barge: t.barge && Math.round(t.barge) })));
       console.log('TIMES ' + dev + ' ' + JSON.stringify(m));
-      ok(`${dev}: every turn measured (VAD end, STT, first text, first voice, mouth→ear)`, m.length >= 3 && m.slice(0, 3).every((t) => t.vad > 0 && t.stt >= 0 && t.llm > 0 && t.tts > 0 && t.m2e > 0), JSON.stringify(m));
+      ok(`${dev}: every turn measured (VAD end, STT, first text, first voice, mouth→ear)`, m.length >= 3 && m.slice(0, 3).every((t) => t.vad > 0 && t.stt >= 0 && t.llm > 0 && (PIPER ? t.tts > 0 : t.tts >= 0) && t.m2e > 0), JSON.stringify(m));
       await p.click('#lend');
       await p.waitForFunction(() => window.__lab.report, null, { timeout: 30000 });
       const rep = await p.evaluate(() => ({ ok: window.__lab.report.ok, html: document.getElementById('lreport').innerText, over: document.documentElement.scrollWidth - document.documentElement.clientWidth }));

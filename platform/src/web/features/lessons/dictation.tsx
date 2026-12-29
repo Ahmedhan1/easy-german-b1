@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { AppButton, ViewTitle } from "../../app/ui";
 import { useTexts } from "../../lib/language";
 import { compareWords } from "./compare-words";
+import { LessonCards } from "./lesson-locks";
 import type { LessonKeeper, ListedText, ReadingText } from "./lessons";
 import { Comparison, LISTS, ListIntro, PlainLessonCard } from "./practice-parts";
 import { SentenceLesson, type StepProps } from "./sentence-lesson";
@@ -46,20 +47,22 @@ export function DictationPage({ keeper, loaded }: { keeper: LessonKeeper; loaded
     <>
       <ViewTitle>{texts.dict.title}</ViewTitle>
       <ListIntro keeper={keeper} level={loaded.level} view="dict" about={texts.dict.about} />
-      <div className={LISTS}>
-        {loaded.texts
-          .filter((text) => text.lv === loaded.level)
-          .map((text) => (
-            <PlainLessonCard
-              key={text.id}
-              title={text.title}
-              details={text.lock ? "" : texts.sentences(keeper.practiceSentences(text).length)}
-              score={keeper.best("dict", text.id)}
-              locked={!!text.lock}
-              to={[text.lock ? "read" : "dict", loaded.level, text.id]}
-            />
-          ))}
-      </div>
+      <LessonCards
+        className={LISTS}
+        lessons={loaded.texts.filter((text) => text.lv === loaded.level)}
+        placeOf={(text) => [text.lock ? "read" : "dict", loaded.level, text.id]}
+      >
+        {(text) => (
+          <PlainLessonCard
+            key={text.id}
+            title={text.title}
+            details={text.lock ? "" : texts.sentences(keeper.practiceSentences(text).length)}
+            score={keeper.best("dict", text.id)}
+            locked={!!text.lock}
+            to={[text.lock ? "read" : "dict", loaded.level, text.id]}
+          />
+        )}
+      </LessonCards>
     </>
   );
 }

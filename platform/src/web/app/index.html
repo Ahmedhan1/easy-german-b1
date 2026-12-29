@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>منطقة الطالب – dabei Deutsch</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#0B1222" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-96x96.png" type="image/png" sizes="96x96" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <!--early-->
+    <link rel="stylesheet" href="%STYLESHEET:fonts/main%" />
+    <link rel="stylesheet" href="%STYLESHEET:site%" />
+    <link rel="stylesheet" href="%STYLESHEET:ds%" />
+    <link rel="stylesheet" href="%STYLESHEET:polish%" />
+  </head>
+  <body>
+    <div id="root">
+      <!-- how the app looks while it starts -->
+      <div class="shell grid min-h-screen gap-0 grid-cols-[250px_minmax(0,1fr)] max-[900px]:grid-cols-[minmax(0,1fr)] max-[900px]:grid-rows-[56px_1fr]">
+        <div class="bg-deep"></div>
+        <main class="main w-full max-w-[1150px] min-w-0 p-6.5 max-[900px]:p-3.5" id="view">
+          <div aria-busy="true">
+            <span class="skel mb-4 block h-11 max-w-80"></span>
+            <span class="skel mb-3.5 block h-30"></span>
+            <span class="skel block h-55"></span>
+          </div>
+        </main>
+      </div>
+    </div>
+    <script type="module" src="/app/main.tsx"></script>
+  </body>
+</html>

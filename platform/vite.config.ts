@@ -50,7 +50,6 @@ export default defineConfig({
     assetsDir: "build",
     manifest: true,
     rollupOptions: {
-      preserveEntrySignatures: "exports-only", // app.js calls show() of the new views
       // what several pages need is loaded once; what only one page or one view of the student app needs stays with it
       output: {
         codeSplitting: {
@@ -66,9 +65,10 @@ export default defineConfig({
       },
       input: [
         ...Object.values(PAGES).map((file) => resolve(root, file)),
-        resolve(root, "app/app-views.tsx"),
+        resolve(root, "app/index.html"),
         resolve(root, "admin/index.html"),
         resolve(root, "cert/index.html"),
+        resolve(root, "lab/interview/index.html"),
         ...["site.css", "content.css", "main.tsx"].map((name) => resolve(root, "content", name)),
         resolve(root, "arcade/index.html"),
         resolve(root, "arcade/sternpost/index.html"),

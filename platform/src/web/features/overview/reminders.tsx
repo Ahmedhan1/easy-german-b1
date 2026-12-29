@@ -9,6 +9,7 @@ import { useLanguage, useTexts } from "../../lib/language";
 import { readText, writeText } from "../../lib/storage";
 import { whatsappLink } from "../../lib/whatsapp";
 import { German } from "../student/parts";
+import { StartTrial } from "../subscribe/start-trial";
 import { mayHaveOfficialResult, trialState } from "./overview";
 import { OVERVIEW_TEXTS } from "./texts";
 
@@ -162,9 +163,9 @@ export function TrialCard({ host }: { host: AppHost }) {
       <AppCard id="trialC" className="mb-3.5">
         <CardTitle>{texts.offer}</CardTitle>
         <p className={TEXT}>{texts.offerText(host.trialLength)}</p>
-        <AppButton variant="gold" data-trialstart>
+        <StartTrial variant="gold">
           <Play aria-hidden className="size-4" /> {texts.begin}
-        </AppButton>
+        </StartTrial>
       </AppCard>
     );
   return (

@@ -28,9 +28,13 @@ child.execSync = (command, options) => {
 let pw; try { pw = require(require.resolve('playwright', { paths: [process.cwd(), ...(require('module').globalPaths || [])] })); } catch { return; }
 const fit = (c) => (c.url && c.name.startsWith('__Secure-') ? { ...c, url: undefined, domain: new URL(c.url).hostname, path: '/', secure: true } : c);
 const after = (o, name, change) => { const f = o[name].bind(o); o[name] = async (...a) => change(await f(...a)); };
-// When a script of the new site is missing, the student app shows its old view, and a suite would pass without having seen the new one.
+// A script of the new site that is missing would leave a page half drawn, which a suite might not notice.
 const lost = new Set();
+// The suites know the voice of the student app as DSpeak: what is recorded, the player, and a stand-in that says nothing.
+const { readFileSync } = require('fs'), { join } = require('path');
+const VOICE = `(${readFileSync(join(__dirname, 'voice_of_the_app.js'), 'utf8').replace(/^\/\/.*$/gm, '').trim().replace(/;$/, '')})((window) => {${readFileSync(join(__dirname, '../../10_platform/public/test/speak.js'), 'utf8')}\n})`;
 const inContext = (c) => {
+  c.addInitScript({ content: VOICE }).catch(() => {});
   c.on('response', (r) => { if (r.status() >= 400 && /\/build\//.test(r.url()) && !lost.has(r.url())) { lost.add(r.url()); console.log(`NEW SITE NOT TESTED: ${r.status()} ${r.url()}`); } });
   const add = c.addCookies.bind(c); c.addCookies = (list) => add(list.map(fit));
   for (const name of ['get', 'post', 'fetch']) {

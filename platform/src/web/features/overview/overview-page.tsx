@@ -1,6 +1,5 @@
 import { Award, CalendarDays, Flame, Sparkles } from "lucide-react";
 import type { ReactNode } from "react";
-import { AppDrawn } from "../../app/app-drawn";
 import type { AppHost } from "../../app/host";
 import { AppButton, AppCard, CardTitle, ViewTitle } from "../../app/ui";
 import { weekdayAndTime } from "../../lib/dates";
@@ -24,6 +23,7 @@ import {
 import { GrammarCompass, MyWords } from "./study-cards";
 import { OVERVIEW_TEXTS } from "./texts";
 import { ThisWeek } from "./this-week";
+import { TodayCard } from "./today-card";
 
 const GRID = "mt-3.5 grid grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] gap-3.5";
 
@@ -42,7 +42,7 @@ function Visitor({ host }: { host: AppHost }) {
       {host.canLearn && (
         <>
           {!!access.trial && <MyCurrentBook host={host} />}
-          <AppDrawn id="todaySlot" height="min-h-[180px]" draw={host.drawToday} />
+          <TodayCard host={host} />
         </>
       )}
       {!access.expired && <NoSubscription host={host} />}
@@ -170,7 +170,7 @@ function Student({ host }: { host: AppHost }) {
       <CertificateDetails host={host} />
       <PlacementReminder host={host} />
       <Figures host={host} />
-      {isStart && <AppDrawn id="todaySlot" height="min-h-[180px]" draw={host.drawToday} />}
+      {isStart && <TodayCard host={host} />}
       {host.hasMagazine && (
         <div className="my-3">
           <AppButton variant="soft" data-go="mag">

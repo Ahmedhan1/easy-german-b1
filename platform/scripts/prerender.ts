@@ -3,14 +3,12 @@
  * it) before any script has run. React then takes over what is there, including text that was typed in the meantime.
  * Visitors who get another language or another view see nothing of it (`hidden`).
  */
-import { createHash } from "node:crypto";
 import { readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { createMemoryHistory, createRouter, RouterProvider } from "@tanstack/react-router";
 import { createElement } from "react";
 import { renderToString } from "react-dom/server";
 import { buildKey } from "../src/edge/build-files";
-import { setAppViews } from "./app-hook";
 import { articleWriter, isArticle, withoutOwnScripts } from "./articles";
 import { PAGES } from "./pages";
 
@@ -110,19 +108,6 @@ for (const [page, name] of Object.entries(PAGES)) {
   console.log(`${page} ${(html.length / 1024).toFixed(1)} -> ${(result.length / 1024).toFixed(1)} KiB`);
 }
 
-// the student app learns the address of its new views, and browsers that these are other versions of its scripts
-const appViews = manifest["app/app-views.tsx"]?.file;
-if (!appViews) throw new Error("the new views of the student app are missing in the build");
-let appPage = readFileSync(join(TARGET, "app/index.html"), "utf8");
-for (const name of ["app.js", "learn.js"]) {
-  const path = join(TARGET, "app", name);
-  const script = setAppViews(readFileSync(path, "utf8"), appViews);
-  writeFileSync(path, script);
-  const version = createHash("sha256").update(script).digest("hex").slice(0, 10);
-  const stamped = appPage.replace(new RegExp(`"${name.replace(".", "\\.")}\\?v=\\w+"`), `"${name}?v=${version}"`);
-  if (!stamped.includes(version)) throw new Error(`app/index.html: ${name} was not found`);
-  appPage = stamped;
-}
 // the files of the first page are asked for while the app itself is still loading; most students start with their day
 const FIRST_PAGES: Record<string, string[]> = {
   home: ["features/day/day-page.tsx"],
@@ -142,20 +127,21 @@ const FIRST_PAGES: Record<string, string[]> = {
   prep: ["features/lessons/exam-training.tsx"],
   beruf: ["features/lessons/work.tsx"],
 };
-const common = filesOf("app/app-views.tsx");
+const common = filesOf("app/index.html");
 const firstFiles = Object.fromEntries(
   Object.entries(FIRST_PAGES).map(([view, names]) => {
     const files = new Set(names.flatMap((name) => [...filesOf(name)]));
     return [view, [...files].filter((file) => !common.has(file)).map((file) => file.replace("build/", ""))];
   }),
 );
-const preloads =
-  [...common].map((name) => `<link rel="modulepreload" crossorigin href="/${name}">`).join("") +
-  `<script>(f=>{for(const n of f[location.hash.slice(1).split("/")[0]||"home"]||[])document.head.append(Object.assign(document.createElement("link"),{rel:"modulepreload",crossOrigin:"",href:"/build/"+n}))})(${JSON.stringify(firstFiles)})</script>`;
-// before the first script of the page, which would hold it up
-const complete = appPage.replace("<script", () => `${preloads}<script`);
-if (!complete.includes(preloads)) throw new Error("app/index.html: unexpected HTML");
-writeFileSync(join(TARGET, "app/index.html"), complete);
+const later = `<script>(f=>{for(const n of f[location.hash.slice(1).split("/")[0]||"home"]||[])document.head.append(Object.assign(document.createElement("link"),{rel:"modulepreload",crossOrigin:"",href:"/build/"+n}))})(${JSON.stringify(firstFiles)})</script>`;
+const appFile = join(TARGET, "app/index.html");
+// the account is asked for before anything else, in front of the style sheets, which would hold the script up
+const early = await inlineScript("frame/early.ts");
+const appPage = readFileSync(appFile, "utf8");
+const complete = appPage.replace("<!--early-->", () => before + early + later);
+if (complete === appPage) throw new Error("app/index.html: unexpected HTML");
+writeFileSync(appFile, withRetry(complete));
 
 // the articles keep their HTML and get the header and the footer of the site
 // a page of the browser, checked with its own tsconfig

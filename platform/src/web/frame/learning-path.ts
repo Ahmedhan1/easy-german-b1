@@ -123,10 +123,11 @@ export function createPathStore(options: PathOptions): PathStore {
   };
 }
 
+/** The lessons with a bookmark, the newest first. */
 const savedLessons = (saved: Record<string, SavedLesson | 0> = {}, level: string) =>
   Object.entries(saved)
     .flatMap(([key, lesson]) => (lesson && key.startsWith(`${level}|`) ? [lesson] : []))
-    .sort((one, other) => one.at - other.at)
+    .sort((one, other) => other.at - one.at)
     .map(({ t, go }) => ({ t, go }));
 
 export function todayOf(progress: ProgressStore) {

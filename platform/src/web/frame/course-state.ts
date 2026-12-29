@@ -30,7 +30,7 @@ export interface CourseState {
 
 const LESSON_VIEWS = ["gram", "read", "hear", "write", "speak", "dict", "fun"];
 /** Which lesson of the course an address of the app means: ["words", "A1", "t:x"] is the vocabulary of text x. */
-export function lessonAt([view, level, id]: Go): { k: string; id: string } | null {
+function lessonAt([view, level, id]: Go): { k: string; id: string } | null {
   if (!view || !level || id == null) return null;
   if (view === "words") return id.startsWith("t:") ? { k: "voc", id: id.slice(2) } : null;
   if (view === "prep") return id === "mock" ? { k: "mock", id: level } : { k: "test", id };

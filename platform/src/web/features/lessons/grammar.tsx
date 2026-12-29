@@ -5,6 +5,7 @@ import { useLanguage, useTexts } from "../../lib/language";
 import { German, Pill } from "../student/parts";
 import { findPassage, markedWords, transformations } from "./german-runs";
 import { InTheBook } from "./in-the-book";
+import { LessonCards } from "./lesson-locks";
 import {
   type Cell,
   type ChapterLink,
@@ -21,7 +22,7 @@ import { BackTo, Explanation, GoTo, LevelBar, Picture, Say } from "./parts";
 import { CARD_PICTURE } from "./practice-parts";
 import { Quiz } from "./quiz";
 import { LESSON_TEXTS } from "./texts";
-import { YouTubeVideo } from "./youtube-video";
+import { YouTubeVideo } from "./video-player";
 
 export interface LoadedGrammar {
   level: string;
@@ -66,6 +67,8 @@ export const GrammarPage = ({ keeper, loaded }: { keeper: LessonKeeper; loaded: 
     />
   );
 
+const placeOf = ({ lv, id }: ListedTopic) => ["gram", lv, id];
+
 function TopicCard({ keeper, topic, tag }: { keeper: LessonKeeper; topic: ListedTopic; tag: ReactNode }) {
   const { language } = useLanguage();
   const all = useTexts(LESSON_TEXTS);
@@ -97,7 +100,7 @@ function TopicCard({ keeper, topic, tag }: { keeper: LessonKeeper; topic: Listed
         )}
       </p>
       <span className="mt-auto pt-1.5">
-        <GoTo to={["gram", topic.lv, topic.id]} variant="soft">
+        <GoTo to={placeOf(topic)} variant="soft">
           {all.open}
         </GoTo>
       </span>
@@ -142,11 +145,9 @@ function TopicList({ keeper, level, topics }: { keeper: LessonKeeper; level: str
           </div>
         </AppCard>
       )}
-      <div className={CARDS}>
-        {main.map((topic, index) => (
-          <TopicCard key={topic.id} keeper={keeper} topic={topic} tag={index + 1} />
-        ))}
-      </div>
+      <LessonCards className={CARDS} lessons={main} placeOf={placeOf}>
+        {(topic, index) => <TopicCard key={topic.id} keeper={keeper} topic={topic} tag={index + 1} />}
+      </LessonCards>
       {extra.length > 0 && (
         <details id="gMoreD" className="mt-4.5">
           <summary className="card cursor-pointer list-inside rounded-[14px] bg-white p-5 max-[900px]:p-4">
@@ -155,11 +156,9 @@ function TopicList({ keeper, level, topics }: { keeper: LessonKeeper; level: str
             </b>
             <span className="mt-1 block text-[14px] text-muted">{texts.extra.about}</span>
           </summary>
-          <div id="gMore" className={`mt-3 ${CARDS}`}>
-            {extra.map((topic) => (
-              <TopicCard key={topic.id} keeper={keeper} topic={topic} tag={texts.extra.tag} />
-            ))}
-          </div>
+          <LessonCards id="gMore" className={`mt-3 ${CARDS}`} lessons={extra} placeOf={placeOf}>
+            {(topic) => <TopicCard key={topic.id} keeper={keeper} topic={topic} tag={texts.extra.tag} />}
+          </LessonCards>
         </details>
       )}
     </>

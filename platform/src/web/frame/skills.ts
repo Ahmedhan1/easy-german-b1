@@ -19,7 +19,7 @@ export interface SkillFiles {
   grammar: { topics: (Titled & { de: string; xt?: string })[] };
 }
 
-export interface SkillTexts {
+interface SkillTexts {
   [name: string]: unknown;
   recLow: (skill: string, percent: number) => string;
   recGap: (skill: string) => string;

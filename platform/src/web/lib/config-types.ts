@@ -69,4 +69,8 @@ export interface SiteConfig {
   links?: Record<string, string>;
   google?: string;
   turnstile?: string;
+  /** The AI assistant is switched on; the site can send e-mails. */
+  ai?: unknown;
+  mail?: unknown;
+  trial?: { hours?: number };
 }

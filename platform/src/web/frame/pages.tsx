@@ -1,14 +1,13 @@
-import { type ReactNode, StrictMode } from "react";
-import { createRoot } from "react-dom/client";
+import type { ReactNode } from "react";
+import type { AppHost } from "../app/host";
+import { AskParents, ChildAccount, FamilyCard } from "../features/family/in-app";
 import type { LessonKeeper } from "../features/lessons/lessons";
 import { LockedTitles } from "../features/lessons/level-note";
-import type { Tour } from "../features/welcome/welcome-tour";
-import { LanguageProvider } from "../lib/language";
-import { addStyles, mount } from "../lib/mount";
-import css from "./app.css?inline";
-import type { AppHost } from "./host";
-
-addStyles(css);
+import { LockedLesson } from "./course-bar";
+import { lockedAt } from "./course-state";
+import type { Place } from "./day-rules";
+import { whileOpen } from "./open-view";
+import type { StudentApp } from "./student-app";
 
 /** Draws a view; the address is #name or #name/level/lesson, and `place` is what follows the name. */
 type Draw = (host: AppHost, place: (string | undefined)[]) => ReactNode | Promise<ReactNode>;
@@ -18,10 +17,7 @@ const notices = async (): Promise<Draw> => {
   return async (host) => <NoticesPage host={host} loaded={await loadNotices(host)} />;
 };
 
-/**
- * Every view is a file of its own, loaded when it is opened. It asks the server first and is shown then: a lost
- * connection is reported by the app, as for the views that have not moved.
- */
+/** Every view is a file of its own, loaded when it is opened. It asks the server first and is shown then. */
 const VIEWS: Record<string, () => Promise<Draw>> = {
   home: async () => {
     const { DayPage, loadDay } = await import("../features/day/day-page");
@@ -158,7 +154,7 @@ const VIEWS: Record<string, () => Promise<Draw>> = {
 
 type DrawLesson = (keeper: LessonKeeper, place: (string | undefined)[]) => Promise<ReactNode>;
 
-/** The lessons. They are called by learn.js, which adds the place in the course and its locks around them. */
+/** The lessons; the place in the course and its locks come around them. */
 const LESSONS: Record<string, () => Promise<DrawLesson>> = {
   learn: async () => {
     const { PathPage } = await import("../features/path/path-page");
@@ -214,80 +210,84 @@ const LESSONS: Record<string, () => Promise<DrawLesson>> = {
   },
 };
 
-export async function openLesson(name: string): Promise<DrawLesson> {
-  const lesson = LESSONS[name];
-  if (!lesson) throw new Error(`No such lesson: ${name}`);
-  return lesson();
-}
+/** The files of contents a lesson reads, so that they travel in one request. */
+const FILES: Record<string, string[]> = {
+  gram: ["grammar", "reading"],
+  read: ["reading"],
+  hear: ["listening"],
+  dict: ["reading"],
+  speak: ["reading", "speaking"],
+  write: ["writing"],
+  fun: ["fun"],
+  prep: ["exams"],
+};
 
-export async function showLesson(
-  name: string,
-  draw: DrawLesson,
-  view: HTMLElement,
-  keeper: LessonKeeper,
-  place: (string | undefined)[],
-) {
-  const [level, id] = place;
+const ownPlace = ({ lv, id }: Place) => [lv ?? undefined, id ?? undefined];
+
+async function drawLesson(app: StudentApp, load: () => Promise<DrawLesson>, place: Place): Promise<ReactNode> {
+  const { lessons, rights, courses, contents } = app;
+  const { v, lv, id } = place;
+  const level = rights.levelOf(lv);
+  if (v !== "beruf" || !lessons.workLocked()) contents.announce(...(v === "beruf" ? ["beruf"] : (FILES[v] ?? [])));
+  const loading = load();
+  if (id != null && app.runsCourse(level)) {
+    const state = await whileOpen(courses.load(level, true).catch(() => null));
+    const closed = state && lockedAt(state, [v, level, id]);
+    if (closed) return <LockedLesson level={level} lesson={closed} state={state} />;
+  }
+  const draw = await whileOpen(loading);
   const [page, titles] = await Promise.all([
-    draw(keeper, place),
-    id === undefined ? keeper.lockedTitles(name, level) : [],
+    draw(lessons, ownPlace(place)),
+    id == null ? lessons.lockedTitles(v, lv ?? undefined) : [],
   ]);
-  mount(
-    view,
+  return (
     <>
       {page}
       {titles.length > 0 && <LockedTitles titles={titles} />}
-    </>,
+    </>
   );
 }
 
-/** Loads the file of a view that has moved, or of the page that stands in for a locked one. */
-export async function open(name: string, locked: boolean): Promise<Draw> {
-  const view = locked ? undefined : VIEWS[name];
-  if (view) return view();
-  const { LockedSection } = await import("../features/subscribe/locked-section");
-  return (host) => <LockedSection host={host} lock={host.lockOf(name)} />;
+const lockedSection = async () => (await import("../features/subscribe/locked-section")).LockedSection;
+
+/** The start page depends on the account: the kids' course, the plan of the day, or how things stand. */
+function startPage({ menu }: StudentApp) {
+  if (menu.isForKids) return "kids";
+  return menu.isDaily ? "home" : "stats";
 }
 
-/** The welcome of a new account lies above the page, so it has a place of its own. */
-export async function showTour(tour: Tour) {
-  const { WelcomeTour } = await import("../features/welcome/welcome-tour");
-  const box = document.createElement("div");
-  document.body.append(box);
-  const root = createRoot(box);
-  const close = () => {
-    root.unmount();
-    box.remove();
-  };
-  root.render(
-    <StrictMode>
-      <LanguageProvider>
-        <WelcomeTour tour={tour} onClose={close} />
-      </LanguageProvider>
-    </StrictMode>,
+export const isLessonView = (view: string) => view in LESSONS;
+
+/** Everything of a page, ready to be shown. */
+export async function drawPage(app: StudentApp, place: Place): Promise<ReactNode> {
+  const { host } = app;
+  const { v } = place;
+  if (app.isClosed(v)) {
+    const LockedSection = await whileOpen(lockedSection());
+    return <LockedSection host={host} lock={host.lockOf(v)} />;
+  }
+  const lesson = LESSONS[v];
+  if (lesson) return drawLesson(app, lesson, place);
+  if (app.isChild && v === "shop") return <AskParents />;
+  if (app.isChild && v === "acct") return <ChildAccount host={host} />;
+  const isStart = v === "home";
+  const view = VIEWS[isStart ? startPage(app) : v];
+  if (!view) throw new Error(`No such page: ${v}`);
+  const draw = await whileOpen(view());
+  const page = await draw(host, isStart ? [] : ownPlace(place));
+  if (!isStart || !app.isParent) return page;
+  return (
+    <>
+      <FamilyCard host={host} />
+      {page}
+    </>
   );
 }
 
-let waiting = true;
-
-/** The other views follow once the first one is there and the browser is idle, so that they open at once and without a connection. */
-function fetchTheRest() {
-  waiting = false;
+const IDLE = 4000;
+/** The other pages follow once the first one is there and the browser is idle, so that they open at once and without a connection. */
+export function fetchTheRest() {
   const later = window.requestIdleCallback ?? ((work: () => void) => setTimeout(work, 1000));
-  setTimeout(
-    () =>
-      later(() =>
-        Promise.allSettled([
-          ...Object.values(VIEWS).map((load) => load()),
-          ...Object.values(LESSONS).map((load) => load()),
-          open("", true),
-        ]),
-      ),
-    4000,
-  );
-}
-
-export async function show(draw: Draw, host: AppHost, place: (string | undefined)[]) {
-  mount(host.view, await draw(host, place));
-  if (waiting) fetchTheRest();
+  const all = [...Object.values(VIEWS), ...Object.values(LESSONS), lockedSection];
+  setTimeout(() => later(() => void Promise.allSettled(all.map((load) => load()))), IDLE);
 }

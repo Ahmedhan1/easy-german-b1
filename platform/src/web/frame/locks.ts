@@ -19,8 +19,8 @@ export type LessonLock =
   | { by: "order"; first: Target };
 
 export interface Locks {
-  /** What is known at the moment. */
-  at: (go: Go) => LessonLock | null;
+  /** Why this place is closed, as far as it is known; the reason that counts comes first. */
+  at: (go: Go) => LessonLock[];
   /** Loads what decides about this place; null when it is known already. */
   prepare: (go: Go) => Promise<unknown> | null;
   /** Something has opened or closed. */
@@ -32,7 +32,7 @@ export interface Locks {
 
 const SKILLS = new Set(["gram", "read", "hear", "write", "speak", "dict", "fun"]);
 /** The skill and the lesson behind an address, as the progress names them. */
-export function skillAt([view, , id]: Go): [kind: string, id: string] | null {
+function skillAt([view, , id]: Go): [kind: string, id: string] | null {
   if (!view || id == null) return null;
   if (view === "words") return id.startsWith("t:") ? ["voc", id.slice(2)] : null;
   if (view === "prep") return ["test", id];
@@ -97,9 +97,9 @@ export function createLocks(options: LockOptions): Locks {
   return {
     at: (go) => {
       const [view, level, id] = go;
-      if (!view || !level || id == null) return null;
+      if (!view || !level || id == null) return [];
       const lock = day.lockOf(go as (string | null)[]);
-      return lock ? { by: "plan", lock } : (orderLock(go) ?? courseLock(go));
+      return [lock && { by: "plan" as const, lock }, orderLock(go), courseLock(go)].filter((one) => one !== null);
     },
     prepare: (go) => {
       const [view, level, id] = go;

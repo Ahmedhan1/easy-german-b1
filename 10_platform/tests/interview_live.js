@@ -87,6 +87,8 @@ async function student(p, script, log) {
 
     // ---------------------------------------------------------------- C. the rules
     const c0 = await b.newContext(); await c0.addCookies(cookies(P.c)); const p0 = await c0.newPage(); await p0.goto(L + '/app/'); await appReady(p0);
+    // the new app keeps its rules to itself; the same answers are measured in platform/tests/unit/interview.test.ts
+    if (await p0.evaluate(() => !!window.DDIvLive)) {
     const R = await p0.evaluate(() => { const V = window.DDIvLive, S = () => ({ fu: 0, maxFu: 3, asked: new Set(), scores: [] });
       const q = (de, x) => ({ id: 'x', de, kw: ['Vertrag'], ...(x || {}) }), m = (t, sec) => V.measure(t, q(''), { speechMs: sec * 1000, latencyMs: 900 });
       const long = 'Ich arbeite seit zwei Jahren im Team und das macht mir viel Spaß, weil die Kollegen nett sind und ich viel lerne, deshalb bleibe ich gern dort und möchte weiter wachsen, zum Beispiel mit einer Schulung.';
@@ -117,6 +119,7 @@ async function student(p, script, log) {
     ok('rules: no follow-up on «nofu» questions, none past the limit, none after a complete answer', R.nofu === 'go' && R.limit === 'go' && R.good === 'go', [R.nofu, R.limit, R.good].join());
     ok('rules: two weak answers → hard questions left out, slower questions; not after one answer', R.weak.skipHard && R.weak.rate < 1 && !R.early.skipHard, JSON.stringify(R.weak));
     ok('rules: measures words, linking words, reasons, hesitation words, key points, response time', R.stats.words === 14 && R.stats.links === 1 && R.stats.reason && R.stats.fillers === 2 && R.stats.kwShare === 1 && R.stats.latencyMs === 1200 && R.stats.wpm === 140, JSON.stringify(R.stats));
+    }
     await c0.close();
 
     // ---------------------------------------------------------------- A. visa interview with live words

@@ -19,6 +19,7 @@ import {
 import type { ReactNode } from "react";
 import { AppButton, AppCard } from "../../app/ui";
 import { useLanguage, useTexts } from "../../lib/language";
+import { useLockLook } from "../lessons/lesson-locks";
 import type { LessonKeeper } from "../lessons/lessons";
 import { GoTo } from "../lessons/parts";
 import { German, Pill } from "../student/parts";
@@ -66,7 +67,7 @@ function useStepState() {
 }
 
 /** What is still missing before the next week opens. */
-function Missing({ week }: { week: CourseWeek | undefined }) {
+export function MissingSteps({ week }: { week: Pick<CourseWeek, "w" | "wdone" | "miss"> | undefined }) {
   const { course, lock } = useTexts(PATH_TEXTS);
   const stateOf = useStepState();
   if (!week || week.wdone) return null;
@@ -99,14 +100,15 @@ function LessonRow({ keeper, lesson, inOrder }: { keeper: LessonKeeper; lesson: 
   const stateOf = useStepState();
   const Icon = ICONS[lesson.k] ?? Check;
   const { done, st } = lesson;
+  const { lock: closed, className: marks, title: reason } = useLockLook(lesson.go);
   const showsState = inOrder && lesson.k !== "exam" && (lesson.asg || (!done && lesson.best != null));
   return (
     <li>
       <button
         type="button"
-        className={`${ROW} cursor-pointer hover:bg-soft ${done ? "ok" : ""} ${lesson.lock ? "clk" : ""}`}
+        className={`${ROW} cursor-pointer hover:bg-soft ${done ? "ok" : ""} ${lesson.lock ? "clk" : ""} ${marks}`}
         data-lgo={JSON.stringify(lesson.go)}
-        title={lesson.lock ? keeper.lockText(lesson.lock) : undefined}
+        title={reason ?? (lesson.lock ? keeper.lockText(lesson.lock) : undefined)}
       >
         <span
           aria-hidden
@@ -114,7 +116,7 @@ function LessonRow({ keeper, lesson, inOrder }: { keeper: LessonKeeper; lesson: 
         >
           {done ? (
             <Check className="size-4" strokeWidth={3} />
-          ) : lesson.lock ? (
+          ) : lesson.lock || closed ? (
             <Lock className="size-4" />
           ) : (
             <Icon className="size-[18px]" />
@@ -140,7 +142,11 @@ function LessonRow({ keeper, lesson, inOrder }: { keeper: LessonKeeper; lesson: 
             </small>
           )}
         </span>
-        {done ? <span className="sr-only">✓</span> : lesson.lock && <span className="sr-only">{lock.lesson}</span>}
+        {done ? (
+          <span className="sr-only">✓</span>
+        ) : (
+          (lesson.lock || closed) && <span className="sr-only">{lock.lesson}</span>
+        )}
       </button>
     </li>
   );
@@ -257,7 +263,7 @@ function Week({
         </>
       }
     >
-      {course.inOrder && week.open && allDone && week.extra.length > 0 && <Missing week={week} />}
+      {course.inOrder && week.open && allDone && week.extra.length > 0 && <MissingSteps week={week} />}
       <BookRow books={path.books} level={path.level} week={w} weeks={course.weeks.length} />
       <ol className={`${LIST} mt-3`}>{items.filter((lesson) => !isExtra(lesson)).map(row)}</ol>
       {extra.length > 0 && (
@@ -370,7 +376,7 @@ function NextStep({ course }: { course: Course }) {
         <p id="cWait" className="mt-3 mb-2 flex gap-1.5">
           <Hourglass aria-hidden className="mt-1 size-4.5 flex-none" /> {lock.waiting(waiting.w)}
         </p>
-        <Missing week={course.weeks[waiting.w - 1]} />
+        <MissingSteps week={course.weeks[waiting.w - 1]} />
         <AppButton variant="soft" data-go="hw">
           {texts.toHomework} {arrow}
         </AppButton>

@@ -7,7 +7,7 @@ import { AT_ONCE, levelsOf, PLAYER, partsOf, playlistAddress } from "./film-addr
 import { command, listen, useFilmQuestions } from "./film-player";
 import { FilmDone, FilmQuestion, type Verdict } from "./film-question";
 import type { Checked, Explained, LessonKeeper, LessonPlace, Word } from "./lessons";
-import { BackTo, GoTo, LevelBar } from "./parts";
+import { BackTo, GoTo, LevelBar, PictureCard } from "./parts";
 import { SaveWords } from "./practice-parts";
 import { Quiz, type QuizHandle } from "./quiz";
 import { FILM_TEXTS } from "./texts-films";
@@ -99,11 +99,7 @@ function FilmCard({
 }) {
   const texts = useTexts(PRACTICE_TEXTS);
   return (
-    <button
-      type="button"
-      data-lgo={JSON.stringify(["fun", ...to])}
-      className={`card tcard ${className} [&:not([hidden])]:flex cursor-pointer flex-col overflow-hidden rounded-[14px] border border-solid border-transparent bg-white p-0 text-start text-[16px] text-ink shadow-[0_1px_2px_rgb(16_24_40/.05)] hover:border-[#c6cfdd] focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-[#2f6feb]`}
-    >
+    <PictureCard to={["fun", ...to]} className={`${className} [&:not([hidden])]:flex flex-col text-[16px]`}>
       {picture ? (
         <img
           src={`https://i.ytimg.com/vi/${encodeURIComponent(picture)}/mqdefault.jpg`}
@@ -130,7 +126,7 @@ function FilmCard({
         </span>
         {children}
       </span>
-    </button>
+    </PictureCard>
   );
 }
 

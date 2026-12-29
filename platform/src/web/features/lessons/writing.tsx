@@ -9,6 +9,7 @@ import type { WritingFeedbackData } from "../student/feedback-data";
 import { German, Pill } from "../student/parts";
 import { checkWriting, countWords, isLetter } from "./check-writing";
 import { Problem, useHandIn } from "./hand-in";
+import { LessonCards } from "./lesson-locks";
 import { LessonVideo } from "./lesson-video";
 import type { Explained, LessonKeeper, WritingTask } from "./lessons";
 import { BackTo } from "./parts";
@@ -64,44 +65,46 @@ function WritingList({ keeper, loaded: { level, steps, tasks } }: { keeper: Less
           ))}
         </ol>
       </AppCard>
-      <div className={LISTS}>
-        {tasks
-          .filter((task) => task.lv === level)
-          .map((task) => {
-            const best = keeper.best("write", task.id) ?? 0;
-            return (
-              <TaskCard
-                key={task.id}
-                picture={task.img ? `/learn/img/${task.img}` : keeper.picture(task.id)}
-                tags={
-                  <>
-                    <Pill>
-                      <German>{task.exam}</German>
-                    </Pill>
-                    <Pill>
-                      {task.words[0]}–{practice.words(task.words[1])}
-                    </Pill>
-                    <Pill>{practice.minutes(task.min)}</Pill>
-                  </>
-                }
-                done={keeper.isDone({ k: "write", lv: level, id: task.id })}
-                best={best > 1 ? `${texts.best}: ${best}` : undefined}
-                to={["write", level, task.id]}
-                action={texts.open}
-              >
-                {task.n && (
-                  <h3 dir="auto" className="mt-2.5 mb-0 text-[17px] font-bold">
-                    {task.n[language]}
-                  </h3>
-                )}
-                <p lang="de" dir="ltr" className="de mt-2.5 mb-1.5 w-full text-left font-latin">
-                  {task.t}
-                </p>
-                {language === "ar" && <p className="mt-0 text-muted">{task.ar}</p>}
-              </TaskCard>
-            );
-          })}
-      </div>
+      <LessonCards
+        className={LISTS}
+        lessons={tasks.filter((task) => task.lv === level)}
+        placeOf={(task) => ["write", level, task.id]}
+      >
+        {(task) => {
+          const best = keeper.best("write", task.id) ?? 0;
+          return (
+            <TaskCard
+              key={task.id}
+              picture={task.img ? `/learn/img/${task.img}` : keeper.picture(task.id)}
+              tags={
+                <>
+                  <Pill>
+                    <German>{task.exam}</German>
+                  </Pill>
+                  <Pill>
+                    {task.words[0]}–{practice.words(task.words[1])}
+                  </Pill>
+                  <Pill>{practice.minutes(task.min)}</Pill>
+                </>
+              }
+              done={keeper.isDone({ k: "write", lv: level, id: task.id })}
+              best={best > 1 ? `${texts.best}: ${best}` : undefined}
+              to={["write", level, task.id]}
+              action={texts.open}
+            >
+              {task.n && (
+                <h3 dir="auto" className="mt-2.5 mb-0 text-[17px] font-bold">
+                  {task.n[language]}
+                </h3>
+              )}
+              <p lang="de" dir="ltr" className="de mt-2.5 mb-1.5 w-full text-left font-latin">
+                {task.t}
+              </p>
+              {language === "ar" && <p className="mt-0 text-muted">{task.ar}</p>}
+            </TaskCard>
+          );
+        }}
+      </LessonCards>
     </>
   );
 }

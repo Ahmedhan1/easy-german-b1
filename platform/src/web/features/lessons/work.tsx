@@ -35,8 +35,8 @@ import { Quiz } from "./quiz";
 import { PRACTICE_TEXTS } from "./texts-practice";
 import { WORK_TEXTS } from "./texts-work";
 import { WRITING_TEXTS } from "./texts-writing";
+import { YouTubeVideo } from "./video-player";
 import { usedWords, wordQuestions } from "./work-words";
-import { YouTubeVideo } from "./youtube-video";
 
 interface WorkTask {
   id: string;
