@@ -51,7 +51,7 @@ What was changed: the public settings (`/api/config`) were read from the databas
 (`src/edge/kept-settings.ts`). At 3,000 students their failures went from 82 to 12, but the run was stopped both times. A changed setting can take
 ten seconds to be seen everywhere.
 
-What would move the limit further: fewer queries for `/api/me` (39 at the first request of the app) and D1 read replicas. Both concern the existing API.
+What would move the limit further: D1 read replicas. They are not used: they need another way of asking the database everywhere.
 
 k6 is in the repository (`qa/perf`) but was not run here: installing it was not permitted in this environment.
 
