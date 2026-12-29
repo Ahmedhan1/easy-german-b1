@@ -1,4 +1,4 @@
-import { asc, eq } from "drizzle-orm";
+import { asc, eq, getTableColumns } from "drizzle-orm";
 import type { Database } from "../db/client";
 import { assignments } from "../db/schema";
 import { contentFile } from "../shared/content";
@@ -45,15 +45,17 @@ async function addPlanned(db: Database, assets: Fetcher, level: Level, rows: rea
     const required = homework.required ? 1 : 0;
     return { level, sort, title, task, kind, dueDays: 7 * week, week, skill, model, ref, required, src: "plan" };
   });
-  const [columns] = missing;
-  if (!columns) return false;
-  const rowsAtOnce = Math.floor(D1_PARAMETERS / Object.keys(columns).length);
-  for (let start = 0; start < missing.length; start += rowsAtOnce) {
-    await db
+  if (!missing.length) return false;
+  // Drizzle also sends a value for the columns that are not mentioned here
+  const rowsAtOnce = Math.floor(D1_PARAMETERS / Object.keys(getTableColumns(assignments)).length);
+  const inserts = Array.from({ length: Math.ceil(missing.length / rowsAtOnce) }, (_, part) =>
+    db
       .insert(assignments)
-      .values(missing.slice(start, start + rowsAtOnce))
-      .onConflictDoNothing();
-  }
+      .values(missing.slice(part * rowsAtOnce, (part + 1) * rowsAtOnce))
+      .onConflictDoNothing(),
+  );
+  // one batch: a request may only send 50 queries
+  await db.batch(inserts as [(typeof inserts)[number]]);
   return true;
 }
 

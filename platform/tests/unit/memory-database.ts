@@ -1,5 +1,8 @@
 import { DatabaseSync, type SQLInputValue } from "node:sqlite";
 
+/** What D1 allows in one query; SQLite itself would take more. */
+const MOST_PARAMETERS = 100;
+
 /**
  * D1 without the emulator: the same SQLite in this process, about a hundred times faster. For tests with thousands of
  * requests one after the other; what depends on parallel requests is tested with the real local D1.
@@ -14,6 +17,7 @@ class Statement {
   bind = (...values: SQLInputValue[]) => new Statement(this.database, this.query, values);
 
   execute(asArrays = false) {
+    if (this.values.length > MOST_PARAMETERS) throw new Error(`D1_ERROR: too many SQL variables: ${this.query}`);
     const statement = this.database.prepare(this.query);
     statement.setReturnArrays(asArrays);
     const rowsBefore = this.changes();

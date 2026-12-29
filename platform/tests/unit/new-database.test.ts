@@ -13,9 +13,8 @@ const migrationsIn = (folder: string) =>
     .sort()
     .map((name) => join(ROOT, folder, name));
 
-/** The existing Worker creates these on first use; the new code does not read them yet. */
-const MADE_BY_THE_WORKER =
-  /^(arcade_(best|daily|runs|trial)|l60_(log|state)|life_(log|state)|packages|placement_runs)$/;
+/** The packages from before `packages2`; nothing reads them any more. */
+const UNUSED = "packages";
 
 /** A database made only from the files in Git, as a new installation or a restore gets it. */
 function newDatabase() {
@@ -45,7 +44,7 @@ test("a new database has every table and column the typed schema reads", () => {
     .filter((table) => table instanceof SQLiteTable)
     .flatMap((table) => {
       const { name, columns } = getTableConfig(table);
-      if (MADE_BY_THE_WORKER.test(name)) return [];
+      if (name === UNUSED) return [];
       const existing = database.prepare(`SELECT name FROM pragma_table_info('${name}')`).all();
       return columns
         .filter((column) => !existing.some((found) => found.name === column.name))
