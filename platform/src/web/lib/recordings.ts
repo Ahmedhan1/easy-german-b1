@@ -1,12 +1,28 @@
 /** Which recording belongs to a German sentence: the rules of tools/voice_build.py, which makes the recordings (keep both in step). */
-/** A = woman, B = man */
-export type Speaker = "A" | "B";
-const VOICES: Record<Speaker, string> = { A: "f", B: "h" };
+const VOICES = {
+  /** A woman and a man, the narrator, and a second pair. */
+  A: "f",
+  B: "h",
+  N: "h",
+  C: "s",
+  D: "n",
+  /** The woman and the man of C1; the girl and the boy of the kids' course. */
+  W: "w",
+  M: "m",
+  G: "g",
+  O: "b",
+};
+export type Speaker = keyof typeof VOICES;
+/** These lie on the host of the books: one site may only have 20,000 files. */
+const FAR_VOICES = "wmgb";
+export const isFar = (recording: string) => FAR_VOICES.includes(recording.charAt(0));
+
+const tidy = (text: string) => text.replace(/\s+/g, " ").trim();
 const ABBREVIATION =
   /^(?:[A-Za-zÄÖÜäöü]|\d+|usw|bzw|ca|Dr|Nr|Str|Hr|Fr|Prof|etc|ggf|evtl|inkl|vgl|Tel|Mio|Mrd|St|Std|Min|Jh|Abs|bspw|zzgl|Mo|Di|Mi|Do|Sa)$/;
 
 export function sentences(text: string): string[] {
-  const clean = text.replace(/\s+/g, " ").trim();
+  const clean = tidy(text);
   const found: string[] = [];
   let start = 0;
   for (const match of clean.matchAll(/[.!?…]+["“”»«)']*(?= |$)/g)) {
@@ -22,9 +38,9 @@ export function sentences(text: string): string[] {
 
 /** FNV-1a over the code points, as the files are named. */
 export function recordingName(speaker: Speaker, sentence: string): string {
-  const voice = VOICES[speaker];
+  const voice = VOICES[speaker] ?? "h";
   let hash = 0x811c9dc5;
-  for (const character of `${voice}|${sentence}`) {
+  for (const character of `${voice}|${tidy(sentence)}`) {
     hash ^= character.codePointAt(0) ?? 0;
     hash = Math.imul(hash, 16777619) >>> 0;
   }

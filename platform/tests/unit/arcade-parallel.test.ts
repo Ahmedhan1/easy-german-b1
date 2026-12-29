@@ -71,6 +71,41 @@ it.each([
   expect(data[`${table}_state`]).toMatchObject([{ ver: data[`${table}_log`]?.length }]);
 });
 
+it("knows its own action again when the other request began the life in between", async () => {
+  await start(PREVIEW, "germanlife", "s01e01");
+  const side = current();
+  const act = () =>
+    side.send("/api/me/arcade/life/act", {
+      user: PREVIEW,
+      body: { game: "germanlife", ep: "s01e01", act: "next", idem },
+    });
+  const idem = newKey();
+  const { database } = side;
+  let faster: Response | undefined;
+  const prepare = (query: string) => {
+    const statement = database.prepare(query);
+    if (!/^insert into "life_state"/i.test(query)) return statement;
+    const bind = (...values: unknown[]) => {
+      const bound = statement.bind(...values);
+      const run = async () => {
+        side.bindings = {};
+        faster = await act();
+        return bound.run();
+      };
+      return { run, all: run, raw: run };
+    };
+    return { bind };
+  };
+  side.bindings = { DB: { prepare, batch: database.batch.bind(database) } };
+  const slower = await act().finally(() => {
+    side.bindings = {};
+  });
+  expect(faster?.status).toBe(200);
+  expect(slower.status).toBe(200);
+  expect(await slower.json()).toMatchObject({ repeat: true, ver: 1 });
+  expect((await side.data()).life_log).toHaveLength(1);
+});
+
 it("leaves the view of the team as a student to the existing Worker", async () => {
   await both("/api/me/arcade", { user: PAYING, headers: { Cookie: "ddv=broken" } });
 });

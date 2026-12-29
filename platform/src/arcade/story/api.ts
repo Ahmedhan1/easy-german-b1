@@ -210,6 +210,8 @@ export async function act(c: Context<StudentApi>): Promise<Response> {
     if (!run) return failure("session", 409);
     const before = saved ?? (await beginLife({ db, uploads, name, userId, level }, episode));
     if (!before) break;
+    // begun and played by another request since the log was read: this very action may be in it now
+    if (!saved && before.ver) continue;
     const life = structuredClone(before.life);
     const { refused, beat, outcome } = play(life, episode, { name: action, id, at, late: late === true });
     if (refused) return json({ ok: false, error: refused, beat, state: life, ver: before.ver }, 409);
