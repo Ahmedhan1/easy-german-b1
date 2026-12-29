@@ -69,16 +69,15 @@ async function beginLife({ db, uploads, name, userId, level }: Player, fallback?
 
 /** GET /api/me/arcade/life: the episodes and the player's life. */
 export async function storyOverview(c: Context<StudentApi>): Promise<Response> {
-  const visit = await enter(c, { day: studentDay(c.req.query("day")) });
-  if (!visit) return signedOut();
-  const { access, student } = visit;
-  if (!access.open) return json({ ok: true, open: false });
-  const { db } = c.var;
+  const { db, session } = c.var;
   const name = storyGame(c.req.query("game"));
-  const [all, [lives, openRuns]] = await Promise.all([
-    episodesOf(c.env.UPLOADS, name),
-    db.batch([lifeQuery(db, name, student.id), openRunsQuery(db, student.id, name)]),
-  ]);
+  const queries = [lifeQuery(db, name, session.userId), openRunsQuery(db, session.userId, name)] as const;
+  const visit = await enter(c, { day: studentDay(c.req.query("day")), queries });
+  if (!visit) return signedOut();
+  const { access } = visit;
+  if (!access.open) return json({ ok: true, open: false });
+  const [lives, openRuns] = visit.rows;
+  const all = await episodesOf(c.env.UPLOADS, name);
   const saved = savedLife(lives);
   const episodes = all.filter(({ id }) => access.staff || access.released[name]?.includes(id));
   const isDone = (id: string | undefined) => Boolean(id && saved?.life.ep[id]?.done);
@@ -176,9 +175,21 @@ async function savePlayed(db: Database, played: PlayedAction): Promise<boolean> 
  */
 export async function act(c: Context<StudentApi>): Promise<Response> {
   const body = await gameBody(c, 2000, actionFields);
-  const visit = await enter(c, { limit: { name: "arcl", max: 400, seconds: 600 } });
+  const { db, session } = c.var;
+  const { userId } = session;
+  const { log } = TABLES[body?.game ?? "germanlife"];
+  // read together: when this action is not in the log yet, it is not part of the life read here either
+  const played = [
+    db
+      .select({ id: log.id })
+      .from(log)
+      .where(and(eq(log.userId, userId), eq(log.idem, body?.idem ?? ""))),
+    openRunsQuery(db, userId, body?.game ?? "", body?.ep ?? ""),
+    lifeQuery(db, body?.game ?? "germanlife", userId),
+  ] as const;
+  const visit = await enter(c, { limit: { name: "arcl", max: 400, seconds: 600 }, queries: played });
   if (!visit) return signedOut();
-  const { access, student, limited } = visit;
+  const { access, limited } = visit;
   if (limited) return failure("rate", 429);
   if (!body) return failure("too large", 413);
   const { game: name, idem, ep, at, level, late } = body;
@@ -190,20 +201,9 @@ export async function act(c: Context<StudentApi>): Promise<Response> {
   const episode = await readEpisode(uploads, name, ep);
   if (!episode) return failure("episode", 404);
 
-  const { db } = c.var;
-  const userId = student.id;
   const id = action === "answer" ? body.id : body.id.slice(0, 30);
-  const { log } = TABLES[name];
   for (let attempt = 0; attempt < ATTEMPTS; attempt++) {
-    // read together: when this action is not in the log yet, it is not part of the life read here either
-    const [seen, [run], lives] = await db.batch([
-      db
-        .select({ id: log.id })
-        .from(log)
-        .where(and(eq(log.userId, userId), eq(log.idem, idem))),
-      openRunsQuery(db, userId, name, ep),
-      lifeQuery(db, name, userId),
-    ]);
+    const [seen, [run], lives] = attempt ? await db.batch(played) : visit.rows;
     const saved = savedLife(lives);
     if (seen.length) return json({ ok: true, repeat: true, state: saved?.life ?? null, ver: saved?.ver ?? 0 });
     // the task and the allowance of the day were checked when the run began

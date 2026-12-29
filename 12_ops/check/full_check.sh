@@ -169,7 +169,9 @@ for t in $TESTS; do
   [ "$res" != PASS ] && { echo; echo "---- $short (last lines) ----"; grep -E 'FAIL|ERROR|Error|issue|overflow|MISSING|RAW|CSP|arabic' "$lf" | head -30 || tail -30 "$lf"
     echo "---- $short (end of its log) ----"; tail -25 "$lf" | cut -c1-600
     echo "---- site server (errors) ----"; grep -nE ' 50[0-9] |rror' "$REPORT/logs/server_site.log" | tail -15 | cut -c1-300
-    echo "---- site server (last lines) ----"; tail -15 "$REPORT/logs/server_site.log" | cut -c1-300; echo; }
+    echo "---- site server (last lines) ----"; tail -15 "$REPORT/logs/server_site.log" | cut -c1-300
+    # emptied before every suite: a high number here is the reason for an answer 429
+    echo "---- counters over 20 ----"; node --no-warnings -e 'const r = require(process.argv[1]).run("SELECT k, n FROM hits WHERE n > 20 ORDER BY n DESC LIMIT 10"); console.log(r ? JSON.stringify(r[0].results) : "not readable")' "$ROOT/12_ops/check/local_db.cjs"; echo; }
 done
 
 # ---- 4. report ---------------------------------------------------------------------------------------

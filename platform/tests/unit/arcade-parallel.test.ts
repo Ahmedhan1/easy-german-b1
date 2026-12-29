@@ -153,6 +153,53 @@ it("knows its own action again when the other request began the life in between"
   expect((await side.data()).life_log).toHaveLength(1);
 });
 
+it("goes to the database twice for a step of a game: once to read, once to save", async () => {
+  await start(PREVIEW, "germanlife", "s01e01");
+  const side = current();
+  const { database } = side;
+  const act = () =>
+    side.send("/api/me/arcade/life/act", {
+      user: PREVIEW,
+      body: { game: "germanlife", ep: "s01e01", act: "next", idem: newKey() },
+    });
+  // the first step also begins the life
+  await act();
+  let batches = 0;
+  const single: string[] = [];
+  const counted = (query: string, statement: D1PreparedStatement): D1PreparedStatement =>
+    new Proxy(statement, {
+      get(target, name) {
+        if (name === "bind") return (...values: unknown[]) => counted(query, target.bind(...values));
+        if (name === "all" || name === "run" || name === "raw" || name === "first") single.push(query);
+        const value = Reflect.get(target, name);
+        return typeof value === "function" ? value.bind(target) : value;
+      },
+    });
+  const originals = new Map<D1PreparedStatement, D1PreparedStatement>();
+  const prepare = (query: string) => {
+    const bind = (...values: unknown[]) => {
+      const bound = database.prepare(query).bind(...values);
+      const shown = counted(query, bound);
+      originals.set(shown, bound);
+      return shown;
+    };
+    return { bind };
+  };
+  const batch = (statements: D1PreparedStatement[]) => {
+    batches++;
+    return database.batch(statements.map((statement) => originals.get(statement) ?? statement));
+  };
+  side.bindings = { DB: { prepare, batch } };
+  // what a tenth of the requests write for the numbers of the admin area is left out
+  const random = vi.spyOn(Math, "random").mockReturnValue(0.99);
+  const answer = await act().finally(() => {
+    side.bindings = {};
+    random.mockRestore();
+  });
+  expect(answer.status).toBe(200);
+  expect([batches, single.filter((query) => !/auth_/.test(query))]).toEqual([2, []]);
+});
+
 it("leaves the view of the team as a student to the existing Worker", async () => {
   await both("/api/me/arcade", { user: PAYING, headers: { Cookie: "ddv=broken" } });
 });

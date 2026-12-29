@@ -164,8 +164,10 @@ store in the local cache.
   another). `main` has the fix by now, and so does this branch.
 - **A moment without the database was answered with Cloudflare's error page** by the new session layer, which the scripts of the pages cannot
   read. Every failure is now JSON with a number that is also in the log, and nobody loses the session over it (`tests/unit/failures.test.ts`).
-- **The preview environment of the Pages project uses the production database and uploads.** Nothing was deployed there. No branch
-  preview should be until its bindings are changed.
+- **Previews of the Pages projects reached production data.** Both are cut off since 29 December: `dabeideutsch` has the staging database, store and
+  bucket; `easydeutsch` lost its binding to the live books Worker, so a preview there shows the static files only. Production's settings were compared before
+  and after and are the same. No preview was ever deployed. **Still open:** the preview of `dabeideutsch` holds secrets under production's names (`SECRET`,
+  `ADMIN_PASSWORD`, `TURNSTILE_SECRET`, keys of the AI services). Their values cannot be read back, so they were not deleted; replace or remove them by hand.
 - **Production was stopped by the CPU limit of the free plan** 91 times on 27 December, some of it probably during a load test that day.
 - **This repository is public**, although comments in the workflows call it private.
 - The placement test in production loses a recording after a reload (its security policy blocks `fetch("data:")`). Fixed in the new page.
@@ -188,8 +190,16 @@ store in the local cache.
 - The admin area is written in Arabic. A trainer who had chosen English for the site got it from left to right; that is fixed.
 - `uifixes` checked that the old page names fields that somebody puts into it. It checks the real list of students now, and found 187 fields
   without a name in the old page (not in the new one).
+- **Voices of a game chapter come as one file** (`src/web/arcade/chapter-voices.ts`) instead of one request per line, and a chapter opens once per quarter of an
+  hour with a signed pass (`src/arcade/chapter-pass.ts`), so its pictures and voices need no database. Texts and steps are checked every time.
+- **The paid PDFs lie in a bucket of their own** (`dabei-papers`, no public address), so that the voices can get a public address later. The originals are still in
+  `dabei-media` too and have to leave it before that.
+- **Public pages have their own styles** (68 instead of 184 KB; the old sheet held the classes of the whole app). `tests/unit/style-sources.test.ts` fails when a page
+  uses a component its style sheet does not read.
+- The student app and the admin area keep the shared sheets `site`, `ds` and `polish` (53 KB). They are the second exception from "Tailwind only": every view
+  leans on them, and the look has to stay.
 - The games keep their old style sheets (`arcade.css`, `lod.css`, `life.css`, `flight.css`, `kurier.css`, `kingdom.css`): about 90 KB of drawings, scenes and
-  animations. Writing them again as Tailwind classes would change how a finished game looks and moves and gain nothing. This is the one
+  animations. Writing them again as Tailwind classes would change how a finished game looks and moves and gain nothing. This is the first
   exception from "Tailwind only". What was added is Tailwind.
 - The rules of the games are kept apart from their screens and tested on their own (`tests/unit/arcade*.test.ts`). The street of Kiez-Kurier can be
   ridden there from beginning to end without a picture.

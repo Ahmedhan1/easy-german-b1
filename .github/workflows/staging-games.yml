@@ -6,7 +6,10 @@ on:
   push:
     branches: ["claude/ecstatic-albattani-fnxsgm"]
 permissions: { contents: read }
-concurrency: { group: staging-games, cancel-in-progress: false }
+concurrency:
+  # an ordinary push must not wait here
+  group: staging-games-${{ contains(github.event.head_commit.message, '[staging games]') && 'run' || github.run_id }}
+  cancel-in-progress: false
 defaults: { run: { working-directory: platform } }
 jobs:
   games:

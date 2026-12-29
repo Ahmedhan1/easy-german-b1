@@ -1,7 +1,8 @@
 import { and, eq, inArray } from "drizzle-orm";
+import type { BatchItem, BatchResponse } from "drizzle-orm/batch";
 import type { Sessions } from "../auth/sessions";
 import { ADMIN_PASSWORD_SETTING, staffSession } from "../auth/staff";
-import { type Student, studentSession } from "../auth/student";
+import { studentSession } from "../auth/student";
 import type { Database } from "../db/client";
 import { arcadeDaily, arcadeTrial, learnProgress, settings, users } from "../db/schema";
 import { ACCESS_SETTING, hasEnded, subscriptionQuery } from "../shared/subscription";
@@ -32,6 +33,8 @@ export interface Access {
   reason: string;
 }
 
+type Query = BatchItem<"sqlite">;
+
 const STAFF_SESSIONS = 99;
 const NOBODY = -1;
 
@@ -61,16 +64,16 @@ function lockReason(trial: Trial | null, ended: boolean): string {
 /**
  * The student behind a request and what they may play; `student` is null for a member of the team without a student
  * account, `accounts` is the row it comes from. Everything is read in one batch: the games ask with every step, and each separate query costs its own way to
- * the database.
+ * the database. That is also why a route hands in its own `queries`; their `rows` come back in the same order.
  */
-export async function readAccess(
+export async function readAccess<const Queries extends readonly Query[] = []>(
   db: Database,
-  { sessions, day }: { sessions: Sessions; day: string },
-): Promise<{ student: Student | null; accounts: Student[]; access: Access; rules: ArcadeRules }> {
+  { sessions, day, queries }: { sessions: Sessions; day: string; queries?: Queries },
+) {
   const session = studentSession(db, sessions);
   const team = staffSession(sessions);
   const userId = session?.userId ?? NOBODY;
-  const [settingRows, userRows, subscriptions, trials, days, progress] = await db.batch([
+  const [settingRows, userRows, subscriptions, trials, days, progress, ...rows] = await db.batch([
     db
       .select()
       .from(settings)
@@ -86,6 +89,7 @@ export async function readAccess(
       .from(arcadeDaily)
       .where(and(eq(arcadeDaily.userId, userId), eq(arcadeDaily.day, day))),
     db.select({ data: learnProgress.data }).from(learnProgress).where(eq(learnProgress.userId, userId)),
+    ...(queries ?? []),
   ]);
   const setting = (key: string) => settingRows.find((row) => row.key === key)?.value;
   const rules = rulesOf(parseJson<Partial<ArcadeRules>>(setting("arcade")));
@@ -112,7 +116,8 @@ export async function readAccess(
     paid: false,
     reason: "",
   };
-  const answer = { student, accounts, access, rules };
+  // TypeScript loses the types of the queries behind the first six
+  const answer = { student, accounts, access, rules, rows: rows as unknown as BatchResponse<Queries> };
   if (!access.open) access.reason = "closed";
   else if (staff) {
     const mission = { done: true, n: 0, goal: 0 };

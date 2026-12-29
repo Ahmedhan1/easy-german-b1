@@ -80,11 +80,21 @@ interface Asked {
 class Student {
   constructor(
     readonly number: number,
-    readonly cookie: string,
+    cookies: string,
     readonly answers: Answers,
-  ) {}
-  /** The pass for the files of a chapter, which the browser sends to that chapter only. */
-  private pass = "";
+  ) {
+    this.keep(cookies.split("; "));
+  }
+  /** Kept as a browser does. Without the renewed session every request would read it from the database again. */
+  private readonly cookies = new Map<string, string>();
+  private keep(pairs: string[]) {
+    for (const pair of pairs) this.cookies.set(pair.split("=")[0] ?? "", pair);
+  }
+  /** The pass for the files of a chapter is sent to that chapter only. */
+  private cookieFor(path: string) {
+    const isFile = path.startsWith("/arcade/media/");
+    return [...this.cookies].flatMap(([name, pair]) => (name === "ddg" && !isFile ? [] : pair)).join("; ");
+  }
   async ask(name: string, path: string, { body, recording, fine = [] }: Asked = {}): Promise<Json> {
     if (stopped) return {};
     if (++used > BUDGET) {
@@ -92,15 +102,18 @@ class Student {
       return {};
     }
     const start = performance.now();
-    const Cookie = path.startsWith("/arcade/media/") ? `${this.cookie}; ${this.pass}` : this.cookie;
-    const headers = { Cookie, Origin: SITE, "Content-Type": recording?.type ?? "application/json" };
+    const headers = {
+      Cookie: this.cookieFor(path),
+      Origin: SITE,
+      "Content-Type": recording?.type ?? "application/json",
+    };
     const init: RequestInit = { headers, signal: AbortSignal.timeout(20_000) };
     if (body ?? recording) Object.assign(init, { method: "POST", body: recording ?? JSON.stringify(body) });
     let answer: Json = {};
     const status = await fetch(SITE + path, init)
       .then(async (response) => {
         const text = await response.text();
-        this.pass = cookiesOf(response).find((pair) => pair.startsWith("ddg=")) ?? this.pass;
+        this.keep(cookiesOf(response));
         if (response.headers.get("Content-Type")?.includes("json")) answer = JSON.parse(text) as Json;
         return response.status;
       })
