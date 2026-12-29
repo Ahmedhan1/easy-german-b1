@@ -10,7 +10,7 @@ from watch_b import B
 FUN = os.path.join(HERE, "..", "content", "learn", "fun.json")
 SEC = {"nico-a1-1": 97, "nico-a1-2": 111, "nico-a1-3": 88, "nico-a1-4": 109, "nico-a1-5": 84, "nico-a1-6": 62, "nico-a1-7": 114, "nico-a1-8": 104, "nico-a1-9": 110, "nico-a1-10": 106, "nico-a1-11": 119, "nico-a1-12": 136, "nico-a2-1": 76, "nico-a2-2": 104,
        "dlab-schule": 313, "dlab-wohnen": 287, "dlab-muell": 293, "maus-muecke": 302, "maus-hund": 361, "nico-b1-1": 114, "job-lebenslauf": 149, "job-gespraech": 127, "job-erster-tag": 195, "job-anschreiben": 202, "job-smalltalk": 188,
-       "maus-iss": 757, "nico-b1-geld": 114, "easy-arbeit": 838, "dw-viertagewoche": 235, "dw-homeoffice": 219, "dw-nahverkehr": 189, "dw-berufsabschluss": 179, "dw-plastik": 143, "dw-rhein": 267, "dw-stress": 242,
+       "maus-iss": 757, "nico-b1-geld": 127, "easy-arbeit": 838, "dw-viertagewoche": 235, "dw-homeoffice": 219, "dw-nahverkehr": 189, "dw-berufsabschluss": 179, "dw-plastik": 143, "dw-rhein": 267, "dw-stress": 242,
        "dw-algorithmen": 96, "dw-filterblase": 100, "dw-ethik": 134, "dw-faul": 135, "dw-reisen": 141, "dw-lifi": 254, "dw-fischerei": 303, "dw-permafrost": 239}
 T = {"nico-a1-1": "Folge 1: Hallo!", "nico-a1-2": "Folge 2: Kein Problem!", "nico-a1-3": "Folge 3: Tschüss!", "nico-a1-4": "Folge 4: Von A bis Z", "nico-a1-5": "Folge 5: Ich heiße Emma", "nico-a1-6": "Folge 6: Das ist Nico",
      "nico-a1-7": "Folge 7: Woher kommst du?", "nico-a1-8": "Folge 8: Nico hat ein Problem", "nico-a1-9": "Folge 9: Zahlen von 1 bis 100", "nico-a1-10": "Folge 10: Wichtige Nummern", "nico-a1-11": "Folge 11: Adressen", "nico-a1-12": "Folge 12: Auf dem Amt",

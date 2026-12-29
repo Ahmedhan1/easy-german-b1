@@ -30,9 +30,12 @@ export function FilmQuestion({
   const [wrong, setWrong] = useState<string[]>([]);
   const [right, setRight] = useState<{ text: string; why?: string | undefined }>();
   const [busy, setBusy] = useState(false);
-  // with braces: scrollIntoView returns a promise in new browsers, which is not a way to clean up
   useEffect(() => {
-    box.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    // a film that filled the screen has just been told to leave it: the page has its places only after that
+    const showAll = () => void box.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    showAll();
+    document.addEventListener("fullscreenchange", showAll);
+    return () => document.removeEventListener("fullscreenchange", showAll);
   }, []);
   const goOn = useRef(film.goOn);
   goOn.current = film.goOn;

@@ -678,6 +678,51 @@ test("a film asks about a scene only once it has been seen", async ({ page, brow
   await expect(film).toHaveText("stands still");
 });
 
+test("the question of a film on a small phone: whole on the screen, out of full screen, answered once", async ({
+  page,
+  browser,
+  baseURL,
+}) => {
+  const password = process.env.E2E_ADMIN_PASSWORD;
+  test.skip(!password, "only an administrator can enrol a student: set E2E_ADMIN_PASSWORD");
+  await enrol(page, browser, baseURL, String(password));
+  await fakePlayer(page);
+  const long = "Wir bedauern sehr, dass Sie wegen der Verspätung so lange auf uns warten mussten";
+  await page.route(/\/app\/vq\/[\w-]{11}\.json/, (route) =>
+    route.fulfill({ json: [40, 80].map((at, n) => [at, "s", [0, 1, 2].map((one) => `${long} ${n}${one}.`)]) }),
+  );
+  await page.setViewportSize({ width: 360, height: 640 });
+  await page.goto("/app/?lang=ar#hear/A1/h-a1-cafe");
+  const box = page.locator("#lvid");
+  await box.locator("iframe").scrollIntoViewIfNeeded();
+  const film = page.frameLocator("#lvid iframe").locator("body");
+  await expect(film).toHaveAttribute("data-heard");
+  // the viewer has made the film as large as the screen
+  await film.evaluate((body) =>
+    body.addEventListener("click", () => void document.documentElement.requestFullscreen(), { once: true }),
+  );
+  await film.click();
+  await expect.poll(() => page.evaluate(() => !!document.fullscreenElement)).toBe(true);
+  await film.evaluate(() => Object.assign(globalThis, { at: 31 }));
+  const question = box.locator(".lv-a");
+  await expect(question).toBeVisible();
+  await expect.poll(() => page.evaluate(() => !!document.fullscreenElement)).toBe(false);
+  for (const part of await question.locator("button").all()) {
+    await expect(part).toBeInViewport({ ratio: 1 });
+    // nothing lies over it, not the menu at the bottom either
+    const isOnTop = (button: Element) => {
+      const { x, y, width, height } = button.getBoundingClientRect();
+      return button.contains(document.elementFromPoint(x + width / 2, y + height - 2));
+    };
+    await expect.poll(() => part.evaluate(isOnTop)).toBe(true);
+  }
+  // two quick taps on the answer are one answer: the second question has not been skipped
+  await question.getByText(`${long} 00.`).dblclick();
+  await expect(film).toHaveText("plays");
+  await expect(question).toContainText(`${long} 10.`, { timeout: 15_000 });
+  await expect(film).toHaveText("stands still");
+});
+
 test("a film stops and asks; the words are learned with cards and by typing", async ({ page, browser, baseURL }) => {
   const password = process.env.E2E_ADMIN_PASSWORD;
   test.skip(!password, "only an administrator can enrol a student: set E2E_ADMIN_PASSWORD");

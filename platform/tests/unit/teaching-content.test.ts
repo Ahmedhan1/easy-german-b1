@@ -260,3 +260,57 @@ describe("teaching content", () => {
     }
   });
 });
+
+/** From the model papers of the Goethe-Institut (adults; C1: the modular exam since 2024), read in December 2026. */
+const OFFICIAL_MINUTES: Record<string, Record<string, [minutes: number, parts: number]>> = {
+  A1: { Hören: [20, 3], Lesen: [25, 3], Schreiben: [20, 2], Sprechen: [15, 3] },
+  A2: { Lesen: [30, 4], Hören: [30, 4], Schreiben: [30, 2], Sprechen: [15, 3] },
+  B1: { Lesen: [65, 5], Hören: [40, 4], Schreiben: [60, 3], Sprechen: [15, 3] },
+  B2: { Lesen: [65, 5], Hören: [40, 4], Schreiben: [75, 2], Sprechen: [15, 2] },
+  C1: { Lesen: [65, 4], Hören: [40, 4], Schreiben: [75, 2], Sprechen: [20, 2] },
+};
+
+describe("the exam guides", () => {
+  type Part = { m: string; min: number; teile: string[]; tip: Record<string, string> };
+  const levels = read("exams.json").levels as Record<string, { parts: Part[] }>;
+  const part = (level: string, name: string) => levels[level]?.parts.find((one) => one.m === name) as Part;
+
+  it("give the times and the number of parts of the official papers", () => {
+    for (const [level, modules] of Object.entries(OFFICIAL_MINUTES)) {
+      const ours = levels[level]?.parts.map(({ m, min, teile }) => [m, [min, teile.length]]);
+      expect(Object.fromEntries(ours ?? []), level).toEqual(modules);
+    }
+  });
+
+  it("have the sentences for the gaps in part 2 at B2 and in part 3 at C1, and the hint names the same part", () => {
+    expect(part("B2", "Lesen").teile[1]).toContain("in Lücken einsetzen");
+    expect(part("C1", "Lesen").teile[2]).toContain("Sätze einsetzen");
+    const { de, en, ar } = part("B2", "Lesen").tip;
+    expect([de, en, ar].map((hint) => /\d/.exec(hint ?? "")?.[0])).toEqual(["2", "2", "2"]);
+  });
+
+  it("ask for a talk of four minutes at B2 and five at C1", () => {
+    expect(part("B2", "Sprechen").teile[0]).toContain("ca. 4 Min.");
+    expect(part("C1", "Sprechen").teile[0]).toContain("ca. 5 Min.");
+  });
+});
+
+describe("films", () => {
+  type Row = [id: string, title: string, seconds: number];
+  const isRow = (one: unknown): one is Row => Array.isArray(one) && typeof one[0] === "string";
+  const twice = (ids: string[]) => ids.filter((id, at) => ids.indexOf(id) !== at);
+
+  it("are not shown twice in one lesson or one list", () => {
+    const pages = { listening: "items", reading: "texts", writing: "tasks", speaking: "units" };
+    const lessons = Object.entries(pages).flatMap(
+      ([name, list]) => read(`${name}.json`)[list] as { id: string; vid?: unknown[] }[],
+    );
+    const lists = read("fun.json").playlists as { id: string; vids?: string[] }[];
+    expect(lessons.length).toBeGreaterThan(200);
+    const repeated = [
+      ...lessons.map(({ id, vid = [] }) => [id, twice(vid.filter(isRow).map(([film]) => film))] as const),
+      ...lists.map(({ id, vids = [] }) => [id, twice(vids)] as const),
+    ].filter(([, films]) => films.length);
+    expect(repeated).toEqual([]);
+  });
+});

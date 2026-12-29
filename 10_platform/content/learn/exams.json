@@ -296,15 +296,15 @@
      "min": 65,
      "teile": [
       "Teil 1: Meinungen/Erfahrungen – Personen zuordnen",
-      "Teil 2: Zeitungsartikel – Antwort wählen",
-      "Teil 3: Text – Sätze in Lücken einsetzen",
+      "Teil 2: Artikel – Sätze in Lücken einsetzen",
+      "Teil 3: Zeitungsartikel – Antwort wählen",
       "Teil 4: Leserbriefe – Aussagen zuordnen",
       "Teil 5: Regeln/Anleitung – Überschriften zuordnen"
      ],
      "tip": {
-      "ar": "في جزء 3 (الجمل الناقصة): انظر إلى الكلمات التي تربط (dies, deshalb, jedoch) قبل الفراغ وبعده.",
-      "en": "Part 3 (gapped sentences): look at linking words (dies, deshalb, jedoch) before and after the gap.",
-      "de": "Teil 3: Achte auf Verweiswörter (dies, deshalb, jedoch) vor und nach der Lücke."
+      "ar": "في جزء 2 (الجمل الناقصة): انظر إلى الكلمات التي تربط (dies, deshalb, jedoch) قبل الفراغ وبعده.",
+      "en": "Part 2 (gapped sentences): look at linking words (dies, deshalb, jedoch) before and after the gap.",
+      "de": "Teil 2: Achte auf Verweiswörter (dies, deshalb, jedoch) vor und nach der Lücke."
      }
     },
     {
@@ -387,7 +387,7 @@
      "teile": [
       "Teil 1: Text mit Lücken – passende Wörter wählen",
       "Teil 2: Artikel – Antwort wählen",
-      "Teil 3: Text – fehlende Sätze einsetzen", "Teil 4: Meinungen in Texten – Aussagen zuordnen"
+      "Teil 3: Text – fehlende Sätze einsetzen", "Teil 4: Meinungen in Texten – Aussagen zuordnen (zwei passen nicht)"
      ],
      "tip": {
       "ar": "اقرأ أولًا الجملة الأولى من كل فقرة لتعرف بنية النص، ثم ابحث عن التفاصيل. وانتبه إلى الكلمات التي تنفي أو تقيّد المعنى (kaum, lediglich, nicht unbedingt).",
@@ -425,7 +425,7 @@
      "m": "Sprechen",
      "min": 20,
      "teile": [
-      "Teil 1: Vortrag (ca. 4 Min.) zu einem Thema, danach Fragen",
+      "Teil 1: Vortrag (ca. 5 Min.) – Thema aus zwei wählen, danach Fragen",
       "Teil 2: Diskussion mit Partner – Standpunkte vertreten und einen Kompromiss finden"
      ],
      "tip": {
