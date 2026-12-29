@@ -42,7 +42,7 @@ r: Bitten | Könnten Sie das bitte buchstabieren? | هل يمكنك أن تته�
 r: Bitten | Können Sie die Nummer bitte langsam wiederholen? | هل يمكنك أن تعيد الرقم ببطء؟
 r: Buchstabieren | H wie Heinrich, A wie Anton, N wie Nordpol, Y wie Ypsilon. | H مثل Heinrich، A مثل Anton …
 r: Kontrolle | Ich wiederhole: 0 1 7 0 – 3 2 2 – 4 5 6 7. Ist das richtig? | أعيد: … هل هذا صحيح؟
-r: Kontrolle | Habe ich das richtig notiert: …? | كتبتها صح: …؟
+r: Kontrolle | Habe ich das richtig notiert: …? | هل كتبت ذلك صحيحًا: …؟
 r: Korrigieren | Nicht ganz: Nicht B wie Berta, sondern P wie Paula. | ليس بالضبط: ليس B، بل P.
 r: Korrigieren | Entschuldigung, ich habe mich vertan. Richtig ist … | آسف، أخطأت. الصحيح …
 r: Datum | Am ersten März / am 1. 3. | يوم 1 مارس
@@ -87,7 +87,7 @@ gq: Der Termin ist am ___ Juni. (3.) | dritten ; dritte ; dreiten | am + Dativ �
 gq: Heute ist der ___ Mai. (1.) | erste ; ersten ; einste | der + Nominativ → erste.
 gq: „Halb drei“ bedeutet ___ Uhr. | 2:30 ; 3:30 ; 3:00 | halb drei = الثانية والنصف (نصف ساعة قبل الثالثة).
 gq: 16:15 Uhr = ___ vier. | Viertel nach ; Viertel vor ; halb | 4 وربع.
-gq: Mein Geburtstag ist am ___ Juli. (7.) | siebten ; siebenten ; sieben | 7. → siebte / am siebten.
+gq: Mein Geburtstag ist am ___ Juli. (7.) | siebten ; siebte ; sieben | 7. → siebte / am siebten.
 gq: 47 = ___ | siebenundvierzig ; vierzigsieben ; vierundsiebzig | الآحاد أولًا: sieben-und-vierzig.
 gq: Die Rechnung kommt am ___ jedes Monats. (20.) | zwanzigsten ; zwanzigten ; zwanzig | من 20 ‎-ste → am zwanzigsten.
 gq: 15:45 Uhr = ___ vier. | Viertel vor ; Viertel nach ; halb | ربع ساعة قبل 4.
@@ -105,7 +105,7 @@ rf: Karim wiederholt die E-Mail-Adresse zur Kontrolle. | r | هذا هو الم�
 rf: Die Bestätigung kommt per Post. | f | سيصل التأكيد على الإيميل الجديد.
 
 tr: هل يمكنك أن تتهجّى اسم العائلة من فضلك؟ | Könnten Sie bitte Ihren Nachnamen buchstabieren?
-tr: بعيد الرقم للتأكيد. | Ich wiederhole die Nummer zur Kontrolle.
+tr: أعيد الرقم للتأكيد. | Ich wiederhole die Nummer zur Kontrolle.
 tr: الموعد يوم 3 يونيو الساعة الثانية والنصف. | Der Termin ist am dritten Juni um halb drei.
 tr: الإيميل كله حروف صغيرة. | Die E-Mail-Adresse ist ganz klein geschrieben.
 tr: آسف، أخطأت. الصحيح P وليس B. | Entschuldigung, ich habe mich vertan. Richtig ist P, nicht B.

@@ -41,11 +41,11 @@ w: die Kennzahl, -en / KPI | مؤشر الأداء | key figure | Die wichtigste
 r: Hilfe anbieten | Soll ich die Rückrufe übernehmen? Dann kannst du dich auf die Tickets konzentrieren. | هل أتولى أنا معاودة الاتصال؟ حتى تركّز أنت على التذاكر.
 r: Einspringen | Ich kann morgen für Mona einspringen, wenn jemand meine Spätschicht am Freitag übernimmt. | أستطيع أن أحل محل منى غدًا، إذا أخذ أحد وردية المساء مني يوم الجمعة.
 r: Überlastung | Ehrlich gesagt habe ich mich diese Woche etwas übernommen. | بصراحة، حمّلت نفسي فوق طاقتي هذا الأسبوع.
-r: Vorschlag | Mein Vorschlag wäre, dass wir die E-Mails aufteilen. | اقتراحي إننا نقسم الإيميلات.
+r: Vorschlag | Mein Vorschlag wäre, dass wir die E-Mails aufteilen. | أقترح أن نقسم الإيميلات.
 r: Nein sagen | Das würde ich gern machen, aber heute schaffe ich es leider nicht. Morgen Vormittag ginge es. | كنت أودّ القيام بذلك، لكن الوقت لا يسعني اليوم للأسف. يمكن غدًا صباحًا.
 r: Abstimmen | Bevor ich dem Kunden antworte, stimme ich mich kurz mit der Technik ab. | قبل أن أرد على العميل، سأنسّق بسرعة مع القسم الفني.
 r: Freigabe | Könnten Sie das bitte noch absegnen, bevor ich es rausschicke? | هل يمكن أن توافقي على هذا قبل أن أرسله؟
-r: Eskalieren | Diesen Fall müssen wir nach oben eskalieren, weil er über meine Befugnis geht. | يجب أن نصعّد هذه الحالة، لأنها أكبر من صلاحياتي.
+r: Eskalieren | Diesen Fall müssen wir nach oben eskalieren, weil er über meine Befugnis hinausgeht. | يجب أن نصعّد هذه الحالة، لأنها أكبر من صلاحياتي.
 r: Info | Ich setze dich in cc, damit du auf dem gleichen Stand bist. | سأضعك في نسخة حتى تكون على علم.
 
 who: A | Frau Brandt, Teamleitung | السيدة برانت، قائدة الفريق
@@ -62,7 +62,7 @@ A: Danke, dass du das offen sagst. Das ist mir lieber, als wenn du still Überst
 B: Mein Vorschlag wäre, dass ich heute Vormittag nur Tickets bearbeite und nachmittags wieder ans Telefon gehe. | أقترح أن أعمل اليوم صباحًا على التذاكر فقط، وأرجع بعد الظهر إلى الهاتف.
 A: Das geht, wenn Lisa bis 14 Uhr die Rückrufe macht. Ab 14 Uhr übernimmt dann Karim das Telefon. Passt das für euch beide? | هذا ممكن، إذا تولّت ليزا معاودة الاتصال حتى الساعة 2. ومن الساعة 2 يتولى كريم الهاتف. هل يناسبكما ذلك؟
 C: Passt. | مناسب.
-B: Passt. Und noch etwas: Es gibt einen Fall, bei dem ich nicht weiterkomme. Ein Kunde, dem wir zweimal falsch berechnet haben, möchte 200 Euro Entschädigung. | يناسبني. وشيء آخر: عندي حالة لا أعرف كيف أتصرف فيها. حُسب المبلغ على عميل خطأً مرتين، ويريد تعويضًا 200 يورو.
+B: Passt. Und noch etwas: Es gibt einen Fall, bei dem ich nicht weiterkomme. Ein Kunde, dem wir zweimal zu viel berechnet haben, möchte 200 Euro Entschädigung. | يناسبني. وشيء آخر: عندي حالة لا أعرف كيف أتصرف فيها. حُسب المبلغ على عميل خطأً مرتين، ويريد تعويضًا 200 يورو.
 A: 200 Euro liegen über deiner Befugnis. Das musst du nach oben eskalieren. Schick mir den Fall und setz die Buchhaltung in cc. | الـ 200 يورو أكثر من صلاحياتك. يجب أن تصعّد الموضوع. أرسل لي الحالة وضع الحسابات في نسخة.
 B: Mache ich. Könnten Sie die Lösung dann bis morgen absegnen? Der Kunde wartet schon lange. | حاضر. هل يمكن أن توافقي على الحل حتى غدًا؟ العميل ينتظر منذ مدة.
 A: Ja. Wenn die Fakten stimmen, regeln wir das unbürokratisch. Ich gebe dir bis morgen um zehn grünes Licht oder rufe ihn selbst an. | نعم. إذا كانت الحقائق صحيحة، سنحلها ببساطة. أعطيك الضوء الأخضر حتى غدًا الساعة 10 أو أكلّمه أنا بنفسي.
@@ -82,7 +82,7 @@ gt: Dativ | dem | der | dem | denen
 gt: Genitiv | dessen | deren | dessen | deren
 gx: Ich habe noch 40 Tickets, von denen zehn über drei Tage alt sind. | عندي 40 تذكرة، منها 10 أكثر من 3 أيام.
 gx: Es gibt einen Fall, bei dem ich nicht weiterkomme. | توجد حالة لا أعرف كيف أتصرف فيها.
-gx: Ein Kunde, dem wir zweimal falsch berechnet haben, möchte eine Entschädigung. | عميل أخطأنا في فاتورته مرتين ويريد تعويضًا.
+gx: Ein Kunde, dem wir zweimal zu viel berechnet haben, möchte eine Entschädigung. | عميل أخطأنا في فاتورته مرتين ويريد تعويضًا.
 gq: Das ist der Kunde, ___ ich gestern angerufen habe. | den ; dem ; der | anrufen + Akk. → den.
 gq: Die Kollegin, ___ ich geholfen habe, heißt Lisa. | der ; die ; denen | helfen + Dat., مؤنث → der.
 gq: Das ist die Schulung, zu ___ ich angemeldet bin. | der ; die ; dem | zu + Dat., مؤنث → der.
@@ -106,7 +106,7 @@ rf: Frau Brandt sucht die Urlaubsvertretung bis Freitag. | f | حتى الأرب
 
 tr: من يستطيع أن ينوب عن منى اليوم؟ | Wer kann heute für Mona einspringen?
 tr: بصراحة، حمّلت نفسي فوق طاقتي هذا الأسبوع. | Ehrlich gesagt habe ich mich diese Woche übernommen.
-tr: اقتراحي إننا نقسم الإيميلات. | Mein Vorschlag wäre, dass wir die E-Mails aufteilen.
+tr: أقترح أن نقسم الإيميلات. | Mein Vorschlag wäre, dass wir die E-Mails aufteilen.
 tr: يجب تصعيد هذه الحالة. | Diesen Fall müssen wir nach oben eskalieren.
 tr: سأضعك في نسخة حتى تكون على علم. | Ich setze dich in cc, damit du auf dem gleichen Stand bist.
 tr: توجد حالة لا أعرف كيف أتصرف فيها. | Es gibt einen Fall, bei dem ich nicht weiterkomme.
@@ -120,7 +120,7 @@ role: B | Agent/in | Sie haben heute einen Arzttermin um 16 Uhr, den Sie schon v
 write: Schreiben Sie nach dem Meeting eine kurze E-Mail an Frau Brandt (Buchhaltung in cc): Fall mit 200 Euro Entschädigung zusammenfassen, Fakten, Ihre Empfehlung, Bitte um Freigabe bis morgen. Benutzen Sie mindestens drei Relativsätze. | اكتب بعد الاجتماع إيميلًا قصيرًا للسيدة برانت (والحسابات في نسخة): لخّص حالة التعويض بـ 200 يورو، الحقائق، توصيتك، واطلب الموافقة حتى غدًا. استخدم 3 جمل وصل على الأقل. | 90 | 140
 model: Betreff: Eskalation Ticket 60117 – Entschädigung 200 Euro (Freigabe bis morgen 10 Uhr)
 model: Guten Tag Frau Brandt,
-model: wie heute im Meeting besprochen, schicke ich Ihnen den Fall von Herrn Peters, dem wir im Januar und Februar falsch berechnet haben.
+model: wie heute im Meeting besprochen, schicke ich Ihnen den Fall von Herrn Peters, dem wir im Januar und Februar zu viel berechnet haben.
 model: Die Beträge, die zu viel abgebucht wurden, haben wir bereits erstattet. Herr Peters, dessen Vertrag seit acht Jahren läuft, verlangt zusätzlich 200 Euro für den Aufwand.
 model: Meine Empfehlung wäre eine Gutschrift von 100 Euro und ein kostenloser Monat, was ungefähr seinem Anspruch entspricht. Die Unterlagen, auf die ich mich beziehe, finden Sie im Anhang.
 model: Könnten Sie die Lösung bitte bis morgen um 10 Uhr absegnen? Die Buchhaltung habe ich in cc gesetzt.

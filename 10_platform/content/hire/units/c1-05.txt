@@ -40,7 +40,7 @@ w: es wäre besser gewesen | كان الأفضل | it would have been better | E
 
 r: Ankündigen | Ich würde dir gern ein Feedback zu dem Gespräch von gestern geben. Passt es dir jetzt? | أودّ أن أعطيك ملاحظات عن مكالمة أمس. هل الوقت مناسب الآن؟
 r: Lob | Sehr gut fand ich, wie ruhig du am Anfang geblieben bist. | أعجبني جدًا كيف بقيت هادئًا في البداية.
-r: Ich-Botschaft | Mir ist aufgefallen, dass du dem Kunden dreimal ins Wort gefallen bist. | لاحظت إنك قاطعت العميل 3 مرات.
+r: Ich-Botschaft | Mir ist aufgefallen, dass du dem Kunden dreimal ins Wort gefallen bist. | لاحظت أنك قاطعت العميل 3 مرات.
 r: Vorschlag | Ich schlage vor, dass du ihn ausreden lässt und dann kurz zusammenfasst. | أقترح أن تتركه يكمل كلامه ثم تلخّص بسرعة.
 r: Rückblick | Es wäre besser gewesen, wenn du die Lösung zuerst bestätigt hättest. | كان الأفضل أن تؤكّد الحل أولًا.
 r: Annehmen | Danke, das ist hilfreich. Darf ich kurz nachfragen, was du genau meinst? | شكرًا، هذا مفيد. هل يمكن أن أسأل ماذا تقصد بالضبط؟
@@ -57,7 +57,7 @@ A: Das verstehe ich, musst du aber nicht sein. Ich fange mit etwas Positivem an:
 B: Oh, das wusste ich nicht. Das freut mich. | أوه، لم أكن أعرف. هذا يفرحني.
 A: Beim Gespräch mit Frau Weiß ist mir allerdings etwas aufgefallen. Sie hat ihre Rechnung nicht verstanden, und du hast ihr in zwei Minuten alle Positionen erklärt – sehr schnell und mit vielen Fachwörtern. | لكن في مكالمة السيدة فايس لاحظت شيئًا. هي لم تفهم الفاتورة، وأنت شرحت لها كل البنود في دقيقتين، بسرعة كبيرة وبمصطلحات كثيرة.
 B: Ja, aber ich wollte die Bearbeitungszeit niedrig halten, weil wir an dem Tag so viele Anrufe hatten. | نعم، لكني أردت أن أقلل وقت المكالمة لأن المكالمات كانت كثيرة في ذلك اليوم.
-A: Das kann ich nachvollziehen. Am Ende hat sie aber zweimal zurückgerufen. Insgesamt hat es also länger gedauert. | هذا مفهوم. لكن في النهاية اتصلت مرتين أخريين. أي أن الأمر أخذ في المجموع وقتًا أطول.
+A: Das kann ich nachvollziehen. Am Ende hat sie aber noch zweimal angerufen. Insgesamt hat es also länger gedauert. | هذا مفهوم. لكن في النهاية اتصلت مرتين أخريين. أي أن الأمر أخذ في المجموع وقتًا أطول.
 B: Stimmt … daran habe ich nicht gedacht. Was hätte ich besser machen sollen? | صحيح … لم أفكر في ذلك. ماذا كان الأفضل أن أفعل؟
 A: Es wäre besser gewesen, wenn du sie zuerst gefragt hättest, welche Zahl sie genau nicht versteht. Dann hättest du nur diesen Punkt einfach erklären können. | كان الأفضل أن تسألها أولًا أي رقم بالضبط لا تفهمه. عندها كنت ستشرح هذه النقطة فقط ببساطة.
 B: Da haben Sie recht. Ich hätte früher nachfragen sollen, statt alles zu erklären. | معكِ حق. كان يجب أن أسأل قبل ذلك بدل أن أشرح كل شيء.
@@ -94,7 +94,7 @@ mist: Ja, aber das war nicht meine Schuld, weil … | Danke, das ist hilfreich. 
 
 q: Was lobt Frau Hartmann zuerst? | Omars Begrüßung und seinen freundlichen Ton ; seine Geschwindigkeit ; seine Fachwörter | البداية الإيجابية.
 q: Was war das Problem im Gespräch mit Frau Weiß? | zu schnell, zu viele Fachwörter, alles erklärt statt nachzufragen ; er war unhöflich ; er hat aufgelegt | الشرح السريع.
-q: Warum war Omars Strategie am Ende nicht effizient? | Die Kundin hat zweimal zurückgerufen. ; Er hat Überstunden gemacht. ; Der Chef war böse. | مكالمتان إضافيتان.
+q: Warum war Omars Strategie am Ende nicht effizient? | Die Kundin hat noch zweimal angerufen. ; Er hat Überstunden gemacht. ; Der Chef war böse. | مكالمتان إضافيتان.
 q: Wie reagiert Omar auf die Kritik? | Er nimmt sie an, fragt nach und möchte die Aufnahme hören. ; Er wird wütend. ; Er schweigt. | تقبّل محترف.
 q: Was ist Omars Ziel? | bei Rechnungsfragen zuerst nachfragen und Kunden ausreden lassen ; schneller sprechen ; mehr verkaufen | الهدف.
 rf: Omar hatte 85 Prozent im Monitoring. | f | 78%.
@@ -102,7 +102,7 @@ rf: Frau Hartmann schließt mit einem ehrlichen Lob. | r | Sandwich.
 rf: Omar rechtfertigt sich am Anfang ein bisschen. | r | „Ja, aber ich wollte …“
 
 tr: أودّ أن أعطيك ملاحظات عن مكالمة أمس. | Ich würde dir gern ein Feedback zu dem Gespräch von gestern geben.
-tr: لاحظت إنك قاطعت العميل مرتين. | Mir ist aufgefallen, dass du dem Kunden zweimal ins Wort gefallen bist.
+tr: لاحظت أنك قاطعت العميل مرتين. | Mir ist aufgefallen, dass du dem Kunden zweimal ins Wort gefallen bist.
 tr: كان الأفضل أن تسأل أولًا. | Es wäre besser gewesen, wenn du zuerst gefragt hättest.
 tr: معك حق. كان يجب أن أسأل قبل ذلك. | Da hast du recht. Ich hätte früher nachfragen sollen.
 tr: هل يمكن أن أسأل ماذا تقصد بالضبط؟ | Darf ich nachfragen, was du genau meinst?
@@ -119,7 +119,7 @@ model: Betreff: Zusammenfassung unseres Coachings vom 18. April
 model: Hallo Omar,
 model: danke noch einmal für das offene Gespräch heute. Hier die wichtigsten Punkte:
 model: Stärken: Deine Begrüßung und dein freundlicher Ton kommen bei Kunden sehr gut an – zwei Kunden haben dich in der Umfrage sogar namentlich gelobt. Außerdem nimmst du Feedback professionell an.
-model: Entwicklungsfelder: Im Gespräch mit Frau Weiß hättest du zuerst nachfragen können, welche Position unklar ist. Dann hättest du nicht die ganze Rechnung erklären müssen, und sie wäre wahrscheinlich nicht zweimal zurückgerufen. Außerdem bist du ihr zweimal ins Wort gefallen; es wäre besser gewesen, sie ausreden zu lassen.
+model: Entwicklungsfelder: Im Gespräch mit Frau Weiß hättest du zuerst nachfragen können, welche Position unklar ist. Dann hättest du nicht die ganze Rechnung erklären müssen, und sie hätte wahrscheinlich nicht noch zweimal angerufen. Außerdem bist du ihr zweimal ins Wort gefallen; es wäre besser gewesen, sie ausreden zu lassen.
 model: Ziele bis zum nächsten Monitoring: bei Rechnungsfragen immer zuerst die konkrete Frage klären, Kunden ausreden lassen, Bewertung 85 Prozent. Unser nächstes Coaching ist am 16. Mai um 14 Uhr.
 model: Insgesamt bist du auf einem sehr guten Weg. Viele Grüße Katrin Hartmann
 speak: Denken Sie an eine Situation, die Sie heute anders machen würden (Arbeit, Studium, Alltag). Sprechen Sie 60 Sekunden: was passiert ist, was Sie hätten tun sollen, was dann anders gewesen wäre, was Sie gelernt haben. | فكّر في موقف كنت ستتصرف فيه بشكل مختلف لو عاد (عمل، دراسة، حياة). تكلم 60 ثانية: ماذا حدث، ماذا كان يجب أن تفعل، ما الذي كان سيتغير، وماذا تعلمت. | 60

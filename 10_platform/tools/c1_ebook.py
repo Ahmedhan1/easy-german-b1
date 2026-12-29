@@ -21,6 +21,10 @@ def parse():
     return out
 
 
+# word of the gap -> a word of the same chapter that would fit there just as well, so it is not offered
+FITS = {"Reparierbarkeit": "Umweltbelastung", "Auslaufmodell": "Notwendigkeit", "Aufteilung": "Umgestaltung"}
+
+
 def gaps(t, LEX):
     """Sentences of the text with one word of the chapter missing: [before, word, after, three other words of the chapter]."""
     sents = [s for p in t["paras"] for s in re.split(r"(?<=[.!?])\s+(?=[A-ZÄÖÜ„])", p)]; found, used = [], set()
@@ -32,7 +36,7 @@ def gaps(t, LEX):
             if m and i not in used and 30 < len(s) < 230: used.add(i); found.append([s[:m.start()], m[0], s[m.end():]]); break
     out = []
     for n, (a, w, b) in enumerate(found):
-        rest = [x[1] for x in found[n + 1:] + found[:n] if x[1].lower() != w.lower()]; same = [x for x in rest if x[0].isupper() == w[0].isupper()]
+        rest = [x[1] for x in found[n + 1:] + found[:n] if x[1].lower() != w.lower() and x[1] != FITS.get(w)]; same = [x for x in rest if x[0].isupper() == w[0].isupper()]
         out.append([a, w, b, list(dict.fromkeys(same + rest))[:3]])
     return out[:7]
 

@@ -618,7 +618,7 @@
    "lv": "A1",
    "kind": "planen",
    "title": "Zusammen etwas planen",
-   "exam": "Format: telc A1 · Sprechen (Gespräch)",
+   "exam": "Gespräch (A1)",
    "t": {
     "de": "Planen Sie mit einem Freund den Samstag: Wohin? Wann? Was bringen Sie mit?",
     "ar": "خطّط مع صديقك ليوم السبت: أين تذهبان، متى، وماذا تحضران.",
@@ -633,7 +633,7 @@
    "phr": [
     [
      "Wollen wir … ?",
-     "نـ…؟",
+     "هل … معًا؟",
      "Shall we …?"
     ],
     [
@@ -1184,7 +1184,7 @@
    "img": "gen/s-a2-wegbeschreibung.webp",
    "need": [
     "geradeaus",
-    "links"
+    "ampel"
    ]
   },
   {
@@ -1258,7 +1258,7 @@
    "img": "de/schule.webp",
    "need": [
     "als",
-    "mehr"
+    "land"
    ]
   },
   {
@@ -1526,7 +1526,7 @@
    ],
    "img": "gen/s-b1-planen.webp",
    "need": [
-    "vorschlag",
+    "schlage",
     "kümmere"
    ]
   },
@@ -1535,7 +1535,7 @@
    "lv": "B1",
    "kind": "diskutieren",
    "title": "Über ein Thema diskutieren",
-   "exam": "Format: Goethe B1 · Sprechen Teil 3 (Rückfragen)",
+   "exam": "Format: telc B1 · Sprechen Teil 2 (Über ein Thema sprechen)",
    "t": {
     "de": "Diskutieren Sie: „Sollten Kinder ein eigenes Smartphone haben?“ Nennen Sie Argumente, reagieren Sie auf Ihren Partner und stellen Sie Rückfragen.",
     "ar": "ناقش: «هل يجب أن يكون لدى الأطفال هاتف محمول؟» قدّم حججًا، وردّ على زميلك، واطرح أسئلة.",
@@ -2935,7 +2935,7 @@
    ],
    "img": "gen/s-c1-diskussion.webp",
    "need": [
-    "widersprechen",
+    "anders",
     "berechtigter",
     "einigen"
    ]
@@ -2945,7 +2945,7 @@
    "lv": "C1",
    "kind": "bild",
    "title": "Grafik beschreiben und deuten",
-   "exam": "Format: telc C1 · Mündlicher Ausdruck (Grafik)",
+   "exam": "Grafikbeschreibung (C1)",
    "t": {
     "de": "Beschreiben Sie eine Grafik: „Wie Beschäftigte in Deutschland zur Arbeit kommen“ (Auto 68 %, Bus und Bahn 14 %, Fahrrad 9 %, zu Fuß 7 %, Sonstiges 2 %). Nennen Sie die wichtigsten Aussagen, mögliche Gründe und vergleichen Sie mit Ihrem Land.",
     "ar": "صف رسمًا بيانيًا عن وسائل تنقّل الموظفين إلى العمل في ألمانيا: أهم الأرقام، والأسباب المحتملة، والمقارنة ببلدك.",
@@ -3592,7 +3592,7 @@
    "need": [
     "anbieten",
     "verantwortung",
-    "vereinbarung"
+    "halte"
    ]
   },
   {
@@ -3790,7 +3790,7 @@
    "need": [
     "aufgefallen",
     "nachvollziehen",
-    "vereinbaren"
+    "woran"
    ]
   },
   {
@@ -3884,8 +3884,8 @@
    "img": "gen/s-c1-fachgespraech.webp",
    "need": [
     "herausforderung",
-    "entwicklung",
-    "vereinfacht"
+    "vereinfacht",
+    "zeichnet"
    ]
   }
  ]

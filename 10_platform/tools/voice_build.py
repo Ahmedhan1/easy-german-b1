@@ -10,7 +10,8 @@ Voices (all cleared for commercial use; run offline – nothing is generated whi
   cover commercial use, and ramona-low was misheard in 13 % of its sentences (docs/qa/AUDIO_DEFECT_REPORT.md, AU-02): replaced 2026-12.
 
   python3 tools/voice_build.py            record what is missing, delete what is no longer used, write public/learn/voice.json (the list of recordings)
-  python3 tools/voice_build.py --list     only count what would be recorded
+  python3 tools/voice_build.py --list     only count and name what would be recorded
+  python3 tools/voice_build.py --tidy     without recording: keep a recording whose text only got other quotation marks, delete the unused ones, list only what exists
   python3 tools/voice_build.py --qa       also let Whisper write down every recorded sentence and list the ones that differ
   python3 tools/voice_build.py --fix      listen again to the flagged ones with a larger model, record the unclear ones again
 
@@ -304,11 +305,22 @@ def fix(want):
         if x["r"] < 0.85: print(f'  {x["k"]} {x["r"]}  {x["t"]}\n           heard: {x["h"]}')
 
 
+def tidy(want, have, todo):
+    for k, (v, t) in todo.items():   # the same words with another closing mark: the recording stays right
+        old = next((o for o in (key(v, t.replace("“", '"')), key(v, t.replace("“", "”"))) if o in have and o not in want), None)
+        if old: os.rename(mp3_of(old), mp3_of(k)); have.discard(old); have.add(k); print("   kept", k, t)
+    for k in have - set(want): os.remove(mp3_of(k))
+    here = sorted(k for k in want if k in have)
+    json.dump(here, open(os.path.join(PUB, "learn", "voice.json"), "w"), separators=(",", ":"))
+    print(f"voices: {len(here)} of {len(want)} recorded")
+
+
 def main():
     want = items(); have = {f[:-4] for d in (OUT, FAR) if os.path.isdir(d) for f in os.listdir(d) if f.endswith(".mp3")}
     todo = {k: v for k, v in want.items() if k not in have}
     print(f"{len(want)} recordings (" + ", ".join(f"{sum(1 for x, _ in want.values() if x == v)} {MODEL[v]}" for v in MODEL) + f"), {len(todo)} to record, {len(have - set(want))} unused")
-    if "--list" in sys.argv: return
+    if "--list" in sys.argv: return [print("  ", k, t) for k, (_, t) in sorted(todo.items(), key=lambda x: x[1])]
+    if "--tidy" in sys.argv: return tidy(want, have, todo)
     if "--checked" in sys.argv: return checked(todo)   # several at once with SHARD; then run once more without it
     if todo: record(todo)
     for k in have - set(want): os.remove(mp3_of(k))

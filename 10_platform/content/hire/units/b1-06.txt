@@ -50,7 +50,7 @@ r: Verstehen | Könnten Sie das bitte noch einmal etwas langsamer sagen? | هل 
 
 who: A | Omar Galal, Kundenservice Stadtbank | عمر جلال، خدمة عملاء Stadtbank
 who: B | Herr Schröder, Kunde | السيد شرودر، عميل
-sit: Herr Schröder ist umgezogen und möchte seine neue Adresse ändern. Omar muss zuerst die Identität prüfen und dann eine Kollegin fragen. | السيد شرودر انتقل ويريد تغيير عنوانه. يجب على عمر أن يتأكد من هويته أولًا ثم يسأل زميلته.
+sit: Herr Schröder ist umgezogen und möchte seine Adresse ändern. Omar muss zuerst die Identität prüfen und dann eine Kollegin fragen. | السيد شرودر انتقل ويريد تغيير عنوانه. يجب على عمر أن يتأكد من هويته أولًا ثم يسأل زميلته.
 A: Stadtbank Kundenservice, Omar Galal, guten Morgen. Wie kann ich Ihnen helfen? | خدمة عملاء Stadtbank، عمر جلال، صباح الخير. كيف أستطيع أن أساعدك؟
 B: Morgen. Ich bin umgezogen und will meine Adresse ändern. | صباح النور. انتقلت إلى سكن جديد وأريد أن أغيّر عنواني.
 A: Sehr gern. Aus Datenschutzgründen muss ich zuerst Ihre Identität prüfen. Könnten Sie mir bitte Ihren Namen und Ihr Geburtsdatum nennen? | بكل سرور. لحماية البيانات يجب أن أتأكد من هويتك أولًا. هل يمكن أن تقول لي اسمك وتاريخ ميلادك؟
@@ -95,7 +95,7 @@ mist: Ich will Ihre Kundennummer. | Ich hätte gern Ihre Kundennummer. | „Ich 
 mist: Warten Sie! | Könnten Sie bitte einen Moment warten? | الأمر بدون bitte يبدو وقحًا على الهاتف.
 
 q: Warum ruft Herr Schröder an? | Er möchte seine Adresse ändern. ; Er möchte ein Konto eröffnen. ; Seine Karte ist weg. | انتقل ويريد تغيير العنوان.
-q: Was fragt Omar zuerst? | Name und Geburtsdatum ; die neue Adresse ; die E-Mail | للتأكد من الهوية.
+q: Was möchte Omar zuerst wissen? | Name und Geburtsdatum ; die neue Adresse ; die E-Mail | للتأكد من الهوية.
 q: Warum legt Omar den Kunden in die Warteschleife? | Er fragt eine Kollegin wegen der Kreditkarte. ; Er macht Pause. ; Das System ist kaputt. | يوجد عنوان آخر لبطاقة الائتمان.
 q: Wie bekommt Herr Schröder die Bestätigung? | per Brief und per E-Mail ; nur per SMS ; gar nicht | جواب + إيميل.
 q: Wie findet Herr Schröder Omar am Ende? | sehr freundlich ; zu langsam ; unhöflich | „Sie waren sehr freundlich“.

@@ -137,7 +137,7 @@ Dann sagt die Ärztin: „Guten Tag, Herr Haddad. Was fehlt Ihnen?“ Er antwort
 „Sie haben eine Grippe“, sagt die Ärztin. „Bleiben Sie drei Tage im Bett. Trinken Sie viel Tee und Wasser. Nehmen Sie diese Tabletten dreimal am Tag nach dem Essen.“ Herr Haddad bekommt ein Rezept und eine Krankmeldung für seine Firma. Danach geht er zur Apotheke und kauft die Tabletten.
 ---
 Q mc | Was hat Herr Haddad? | Bauchschmerzen ; *Kopfschmerzen und Fieber ; Rückenschmerzen | «Er hat seit gestern Kopfschmerzen und Fieber». | «… Kopfschmerzen und Fieber».
-Q mc | Was muss er mitbringen? | seinen Pass ; *seine Versichertenkarte ; ein Foto und seinen Pass | «Bringen Sie bitte Ihre Versichertenkarte mit». | «… Ihre Versichertenkarte …».
+Q mc | Was muss er mitbringen? | seinen Pass ; *seine Versichertenkarte ; ein Foto | «Bringen Sie bitte Ihre Versichertenkarte mit». | «… Ihre Versichertenkarte …».
 Q rf | Im Wartezimmer ist niemand. | f | كان يجلس هناك ستة أشخاص. | Six people are already sitting there.
 Q mc | Wie lange soll er im Bett bleiben? | einen Tag ; *drei Tage ; eine Woche | «Bleiben Sie drei Tage im Bett». | «… drei Tage im Bett».
 Q mc | Wie oft soll er die Tabletten nehmen? | einmal am Tag ; zweimal am Tag ; *dreimal am Tag | «dreimal am Tag nach dem Essen». | «dreimal am Tag …».
@@ -215,7 +215,7 @@ img gen/a1-feste.webp
 min 4
 gram Ordinalzahlen und Datum: am 24. Dezember
 ---
-In Deutschland gibt es viele Feste. Das erste Fest im Jahr ist Silvester, am 31. Dezember. Um Mitternacht gibt es ein Feuerwerk, und alle sagen: „Frohes neues Jahr!“
+In Deutschland gibt es viele Feste. Am 31. Dezember ist Silvester. Um Mitternacht beginnt das neue Jahr. Es gibt ein Feuerwerk, und alle sagen: „Frohes neues Jahr!“
 
 Im Frühling feiern viele Familien Ostern. Die Kinder suchen bunte Eier im Garten. Es gibt auch Osterhasen aus Schokolade. Am Ostermontag haben die meisten Leute frei.
 
@@ -330,7 +330,7 @@ Q mc | Warum feiert Hana? | Sie hat eine neue Wohnung. ; *Sie hat Geburtstag. ; 
 Q mc | Wann beginnt die Party? | um 17 Uhr ; *um 19 Uhr ; um 21 Uhr | «Die Party beginnt um 19 Uhr». | «… um 19 Uhr».
 Q rf | Hana kocht Pizza. | f | ستطبخ كشري وفلافل. | She is cooking koshari and falafel.
 Q mc | Was soll Tom mitbringen? | Kuchen ; *Getränke ; Musik | «Kannst du bitte Getränke mitbringen?» | «… Getränke mitbringen?»
-Q rf | Tom kommt mit seiner Schwester. | r | سأل: «Kann meine Schwester Lisa auch kommen?» | He asks if his sister may come.
+Q rf | Tom möchte seine Schwester mitbringen. | r | سأل: «Kann meine Schwester Lisa auch kommen?» | He asks if his sister may come.
 Q mc | Warum kommt Tom später? | Er hat keinen Bus. ; *Er arbeitet bis sieben Uhr. ; Er kauft ein Geschenk. | «Am Samstag arbeite ich bis sieben Uhr». | «… arbeite ich bis sieben Uhr».
 Q order | Hana lädt Tom ein. ; Sie sagt, was sie kocht. ; Sie bittet um eine Antwort. ; Tom antwortet. | الدعوة، الأكل، طلب الرد، ثم رد توم. | Invitation, food, asking for an answer, Tom's reply.
 V Geburtstag ; feiern ; einladen ; Party ; Getränk ; mitbringen ; Einladung ; später

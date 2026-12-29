@@ -21,7 +21,7 @@ w: die Hygiene | النظافة | hygiene
 w: das Haltbarkeitsdatum | تاريخ الصلاحية | best-before date
 w: der Kühlschrank | الثلاجة | fridge
 p: Zweimal Schnitzel, einmal ohne Pommes! | 2 شنيتزل، أحدهما من دون بطاطس! | Two schnitzels, one without fries!
-p: Ist da Nüsse drin? Der Gast hat eine Allergie. | هل فيه مكسرات؟ الضيف لديه حساسية. | Are there nuts in it? The guest has an allergy.
+p: Sind da Nüsse drin? Der Gast hat eine Allergie. | هل فيه مكسرات؟ الضيف لديه حساسية. | Are there nuts in it? The guest has an allergy.
 p: Achtung, heiß! | انتبه، ساخن! | Careful, hot!
 
 @unit b-ko-allergie | B1 | Eine Allergie in der Küche
@@ -145,7 +145,7 @@ w: innerhalb von | خلال | within
 w: der Werktag, -e | يوم عمل | working day
 w: der Gutschein, -e | القسيمة | voucher
 w: der Mangel | العيب | defect
-q: Warum bringt Frau Wolf die Jacke zurück? | Sie ist zu klein. | Sie hat einen Mangel. | Die Farbe gefällt ihm nicht. | «Sie ist mir leider zu klein.» | It is too small.
+q: Warum bringt Frau Wolf die Jacke zurück? | Sie ist zu klein. | Sie hat einen Mangel. | Die Farbe gefällt ihr nicht. | «Sie ist mir leider zu klein.» | It is too small.
 q: Wie lange kann man in diesem Geschäft umtauschen? | 14 Tage | 9 Tage | 3 Werktage | «innerhalb von vierzehn Tagen umtauschen» | 14 days.
 q: Was bekommt man bei Umtausch ohne Mangel? | einen Gutschein oder neue Ware | das Geld zurück | nichts | «nur einen Gutschein oder eine neue Ware» | A voucher or new goods.
 
@@ -209,7 +209,7 @@ A: Du scannst zuerst den Auftrag. Dann zeigt dir der Scanner den Lagerplatz, zum
 B: Und dann nehme ich die Ware aus dem Regal?
 A: Genau. Aber du scannst immer auch den Artikel. So sieht das System, ob es der richtige ist.
 B: Was mache ich, wenn das Fach leer ist?
-A: Dann drückst du auf „Fehlmenge" und sagst mir Bescheid.
+A: Dann drückst du auf „Fehlmenge“ und sagst mir Bescheid.
 B: Okay. Und wohin bringe ich die fertigen Pakete?
 A: Zur Packstation am Tor zwei. Und denk an die Sicherheitsschuhe und die Warnweste!
 B: Habe ich an. Wie viele Aufträge schaffe ich pro Stunde?
@@ -221,7 +221,7 @@ w: der Gang, Gänge | الممر | aisle
 w: die Fehlmenge | كمية ناقصة | shortage
 w: die Warnweste | السترة العاكسة | high-visibility vest
 q: Was scannt Daniel zuerst? | den Auftrag | den Artikel | das Paket | «Du scannst zuerst den Auftrag.» | The order.
-q: Was macht Daniel, wenn das Fach leer ist? | Er drückt auf „Fehlmenge" und sagt Bescheid. | Er nimmt einen anderen Artikel. | Er wartet eine Stunde. | «Dann drückst du auf „Fehlmenge" und sagst mir Bescheid.» | He presses "shortage" and tells her.
+q: Was macht Daniel, wenn das Fach leer ist? | Er drückt auf „Fehlmenge“ und sagt Bescheid. | Er nimmt einen anderen Artikel. | Er wartet eine Stunde. | «Dann drückst du auf „Fehlmenge“ und sagst mir Bescheid.» | He presses "shortage" and tells her.
 q: Was ist am Anfang wichtiger? | Genauigkeit | Tempo | Pausen | «Genauigkeit ist wichtiger als Tempo.» | Accuracy.
 
 @field kfz | car | B1 | Kfz-Mechatroniker/in | ميكانيكا وكهرباء السيارات (Kfz-Mechatroniker) | Car mechatronics technician
@@ -234,7 +234,7 @@ link: BERUFENET – Kfz-Mechatroniker/in (Bundesagentur für Arbeit) | https://w
 vid: fpRE1TmnLeo | Ausbildung in der Automobilbranche? | Bundesagentur für Arbeit
 w: die Werkstatt, -stätten | الورشة | workshop
 w: die Inspektion, -en | الصيانة الدورية | service
-w: der Reifen, - | الإطارات | tyre
+w: der Reifen, - | إطار السيارة | tyre
 w: die Bremse, -n | الفرامل | brake
 w: der Ölwechsel | تغيير الزيت | oil change
 w: die Fehlermeldung, -en | رسالة عطل | error message
@@ -296,5 +296,5 @@ w: der Bremsbelag, -beläge | بطانة المكابح | brake pad
 w: abgenutzt | مستهلك | worn
 w: die Erlaubnis | الإذن | permission
 q: Was hat die Werkstatt schon gemacht? | die Inspektion und den Ölwechsel | neue Bremsbeläge | nichts | «Wir haben die Inspektion gemacht und das Öl gewechselt.» | The service and the oil change.
-q: Warum hat die Werkstatt die Bremsbeläge noch nicht gewechselt? | Sie hatte keine Erlaubnis vom Kunden. | Sie hatte keine Teile. | Die Bremsen waren in Ordnung. | «ohne Ihre Erlaubnis machen wir das nicht» | They had no permission from the customer.
+q: Warum hat die Werkstatt die Bremsbeläge noch nicht gewechselt? | Sie hatte keine Erlaubnis von der Kundin. | Sie hatte keine Teile. | Die Bremsen waren in Ordnung. | «ohne Ihre Erlaubnis machen wir das nicht» | They had no permission from the customer.
 q: Wann holt Frau Schulz das Auto ab? | morgen um elf | heute um fünfzehn Uhr | übermorgen | «dann komme ich morgen um elf» | Tomorrow at eleven.

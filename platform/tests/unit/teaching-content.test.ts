@@ -21,11 +21,24 @@ const CORRECTED = [
   "Ich trinke keinen Kaffee, ___ ich trinke gern Tee.",
   "seit Montag früh",
   "ماذا يبحث",
+  "Das erste Fest im Jahr ist Silvester",
+  "1.000 Freiwilligen Feuerwehren",
+  "Seit 2024 wird die Krankschreibung",
+  "eine Stunde Zeitverschiebung",
+  "einen Helm anziehen",
+  "jemandem etwas lehren",
+  "Ist da Nüsse drin",
+  "falsch berechnet haben",
+  "Was sieht die Lampe",
+  "wäre wahrscheinlich nicht zweimal zurückgerufen",
+  "dran geblieben",
+  "zehn Jahre aufzubewahren",
+  "zehn Jahre aufbewahren",
 ];
 
 describe("teaching content", () => {
   it("does not bring back a corrected sentence", () => {
-    const files = readdirSync(LEARN).filter((file) => file.endsWith(".json"));
+    const files = readdirSync(LEARN, { recursive: true, encoding: "utf8" }).filter((file) => file.endsWith(".json"));
     expect(files.length).toBeGreaterThan(5);
     for (const file of files) {
       const text = readFileSync(join(LEARN, file), "utf8");
@@ -39,6 +52,32 @@ describe("teaching content", () => {
       expect(new Set(o).size, `${topic}: ${q}`).toBe(o.length);
       expect(o[a ?? -1], `${topic}: ${q}`).toBeTruthy();
     }
+  });
+
+  it("offers no reading answer that another answer already contains", () => {
+    // „ein Foto und seinen Pass“ next to „seinen Pass“: both are wrong for the same reason, so only one choice is left
+    const small = new Set(
+      "der die das den dem ein eine einen und oder zu in im am an mit auf es sie er ist sind".split(" "),
+    );
+    const words = (text: string) => (text.toLowerCase().match(/[\p{L}\d]+/gu) ?? []).filter((word) => !small.has(word));
+    const texts = read("reading.json").texts as { id: string; q: { o?: string[] }[] }[];
+    for (const text of texts)
+      for (const { o = [] } of text.q)
+        for (const [i, long] of o.entries())
+          for (const [j, short] of o.entries()) {
+            const inside = words(short);
+            if (i === j || long.split(" ").length < 4 || !inside.length) continue;
+            const all = words(long);
+            expect(
+              inside.every((word) => all.includes(word)),
+              `${text.id}: ${long} / ${short}`,
+            ).toBe(false);
+          }
+  });
+
+  it("closes a German quotation with the German mark", () => {
+    for (const text of read("reading.json").texts as { id: string; paras: string[] }[])
+      for (const paragraph of text.paras) expect(paragraph, text.id).not.toMatch(/„[^“”"„]*["”]/);
   });
 
   it("names the indirect speech where the plain verb would fit as well", () => {
@@ -66,5 +105,49 @@ describe("teaching content", () => {
     ];
     for (const { topic, t, o } of exercises)
       if (t === "order") for (const rule of two) expect(rule.test(o.join(" ")), `${topic}: ${o.join(" ")}`).toBe(false);
+  });
+
+  it("translates words that an automatic replacement had spoilt", () => {
+    // "مية" is dialect for both water and hundred: numbers had become water
+    const entries = read("lv/common/reading.json").lex as [string, string, string, string][];
+    for (const [word, wrong] of [
+      ["hundert", "ماء"],
+      ["Prozent", "الماء"],
+      ["ständig", "مستقيم"],
+      ["messen", "يجرّب"],
+    ] as const) {
+      const [entry] = entries.filter(([lemma]) => lemma === word);
+      expect(entry, word).toBeTruthy();
+      expect(entry?.[2], word).not.toContain(wrong);
+    }
+  });
+
+  it("asks a speaker only for words that the model answer uses", () => {
+    const units = read("speaking.json").units as { id: string; need: string[]; lines: [string, string][] }[];
+    for (const { id, need, lines } of units)
+      for (const word of need) expect(lines.join(" ").toLowerCase(), id).toContain(word.toLowerCase());
+  });
+
+  it("asks an applicant only for words that the model answer uses", () => {
+    const { tracks } = read("lv/paid/interview.json") as {
+      tracks: { q: { id: string; kw: string[]; model: string }[] }[];
+    };
+    for (const { id, kw, model } of tracks.flatMap(({ q }) => q))
+      for (const word of kw) expect(model.toLowerCase(), id).toContain(word.toLowerCase());
+  });
+
+  it("does not write an Arabic word twice in a row", () => {
+    const files = readdirSync(LEARN, { recursive: true, encoding: "utf8" }).filter((file) => file.endsWith(".json"));
+    for (const file of files) {
+      const text = readFileSync(join(LEARN, file), "utf8");
+      const twice = [...text.matchAll(/(?<![\p{L}\p{M}])([\p{Script=Arabic}]{3,}) \1(?![\p{L}\p{M}])/gu)].map(
+        ([, word]) => word,
+      );
+      // "جملة جملة", "اثنين اثنين": sentence by sentence, two by two
+      expect(
+        twice.filter((word) => word !== "جملة" && word !== "اثنين"),
+        file,
+      ).toEqual([]);
+    }
   });
 });
