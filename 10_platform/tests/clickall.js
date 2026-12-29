@@ -2,7 +2,7 @@
 // desktop and mobile. Fails on JS errors, server errors (5xx), the red error note, and buttons whose
 // click changes nothing at all (no request, no DOM change, no navigation, no dialog).
 // Run from 10_platform against the local copy: node tests/clickall.js   (BASE=… to change the address)
-const { chromium } = require('playwright'); const { appReady, openTab, tabs } = require('./_nav');
+const { chromium } = require('playwright'); const { appReady, openTab, tabs } = require('./_nav'); const { quiet, watchRequests } = require('./_quiet');
 const L = process.env.BASE || 'http://127.0.0.1:8788';
 const ADMIN_PW = process.env.ADMIN_PW || 'local-test-pass-123';
 const { STUDENT, ensureStudent, trainerWithStudent } = require('./fixture');
@@ -14,6 +14,7 @@ let fails = [], notes = [], clicks = 0, dead = [], log = []; const T0 = Date.now
 const [PI, PN] = (process.env.PART || '1/1').split('/').map(Number); let UNIT = -1; const mine = () => (++UNIT % PN) === PI - 1;
 
 async function watch(page, tag) {
+  watchRequests(page);
   page.on('pageerror', (e) => { if (!/Turnstile|^(gis|solveSimpleChallenge) is not defined$/.test(e.message)) fails.push(`${tag} JS: ${e.message.slice(0, 160)}`); });   // Turnstile cannot reach Cloudflare from a sandbox
   page.on('console', (m) => { const t = m.text(); if (m.type() === 'error' && !/Failed to load resource|401|data:,|GSI_LOGGER|challenges\.cloudflare|accounts\.google|Content Security Policy|Permissions policy violation|favicon|%c/.test(t)) fails.push(`${tag} console: ${t.slice(0, 160)}`); });
   page.on('response', (r) => { if (!r.url().startsWith(L)) return; if (r.status() >= 500) fails.push(`${tag} ${r.status()} ${r.url().replace(L, '')}`); else if (r.status() >= 400 && r.status() !== 401) notes.push(`${tag} ${r.status()} ${r.request().method()} ${r.url().replace(L, '').split('?')[0]} (refused with a message – check it is expected)`); });
@@ -32,7 +33,7 @@ async function clickAll(page, tag, container, reopen) {
     const before = await page.evaluate(() => document.body.innerHTML.length + '|' + location.href);
     let reqs = 0; const onReq = (r) => { if (r.url().startsWith(L)) reqs++; }; page.on('request', onReq);
     try { await b.click({ timeout: 3000 }); clicks++; } catch (e) { page.off('request', onReq); continue; }
-    await page.waitForTimeout(700);
+    await quiet(page, 700, before);
     page.off('request', onReq);
     const after = await page.evaluate(() => document.body.innerHTML.length + '|' + location.href).catch(() => 'nav');
     const toast = await page.locator('[role=alert]').filter({ hasText: /مشكلة|went wrong|schiefgelaufen/ }).count().catch(() => 0);
@@ -59,7 +60,7 @@ const turn = (w) => (WHO ? WHO === w : mine());
     const views = await a.$$eval('.side button[data-v]', (bs) => bs.map((x) => [x.dataset.v, x.textContent.trim()]));
     for (const [v, name] of sl(views)) {
       console.log(`progress admin/${dev}/${v} · ${clicks} clicks · ${Math.round((Date.now() - T0) / 1000)}s`);
-      const open = async () => { await a.click(`.side button[data-v="${v}"]`, { force: true }).catch(async () => a.evaluate((v) => document.querySelector(`.side button[data-v="${v}"]`).click(), v)); await a.waitForTimeout(900); };
+      const open = async () => { await a.click(`.side button[data-v="${v}"]`, { force: true }).catch(async () => a.evaluate((v) => document.querySelector(`.side button[data-v="${v}"]`).click(), v)); await quiet(a, 900); };
       await open(); await a.waitForFunction(() => { const x = document.querySelector('#view').innerText.trim(); return x.length >= 15 && !/بيحمّل…$/.test(x); }, null, { timeout: 12000 }).catch(() => {});
       const txt = (await a.locator('#view').innerText().catch(() => '')).trim();
       if (txt.length < 15 || /بيحمّل…$/.test(txt)) fails.push(`admin/${dev} view "${name}" stayed empty`);
@@ -76,7 +77,7 @@ const turn = (w) => (WHO ? WHO === w : mine());
       if (tv.some(([v]) => ['trainers', 'settings', 'ai', 'account', 'files'].includes(v))) fails.push(`trainer/${dev} sees admin-only pages`);
       for (const [v, name] of sl(tv)) {
         console.log(`progress trainer/${dev}/${v} · ${clicks} clicks · ${Math.round((Date.now() - T0) / 1000)}s`);
-        const open = async () => { await t.evaluate((v) => document.querySelector(`.side button[data-v="${v}"]`).click(), v).catch(() => {}); await t.waitForTimeout(900); };
+        const open = async () => { await t.evaluate((v) => document.querySelector(`.side button[data-v="${v}"]`).click(), v).catch(() => {}); await quiet(t, 900); };
         await open(); await t.waitForFunction(() => { const x = document.querySelector('#view').innerText.trim(); return x.length >= 15 && !/بيحمّل…$/.test(x); }, null, { timeout: 12000 }).catch(() => {});
         const txt = (await t.locator('#view').innerText().catch(() => '')).trim();
         if (txt.length < 15 || /بيحمّل…$/.test(txt)) fails.push(`trainer/${dev} view "${name}" stayed empty`);
@@ -101,7 +102,7 @@ const turn = (w) => (WHO ? WHO === w : mine());
         console.log(`progress app/${dev}/${lg}/${v} · ${clicks} clicks · ${Math.round((Date.now() - T0) / 1000)}s`);
         // a homework button leads into the books (another site): come back first, or every later click would find nothing (found 26 Dec 2026)
         const open = async () => { if (!s.url().startsWith(L + '/app/')) { await s.goto(L + '/app/'); await s.waitForSelector('#nav button[data-v]', { state: 'attached', timeout: 20000 }); }
-          await openTab(s, v, { timeout: 8000 }).catch((e) => fails.push(`app/${dev}/${lg} tab "${v}" did not open: ${e.message.slice(0, 80)}`)); await s.waitForTimeout(900); };
+          await openTab(s, v, { timeout: 8000 }).catch((e) => fails.push(`app/${dev}/${lg} tab "${v}" did not open: ${e.message.slice(0, 80)}`)); await quiet(s, 900); };
         await open();
         const txt = (await s.locator('#view').innerText().catch(() => '')).trim();
         if (txt.length < 15) fails.push(`app/${dev}/${lg} tab "${name}" stayed empty`);
