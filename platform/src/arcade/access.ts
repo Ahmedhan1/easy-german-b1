@@ -3,6 +3,7 @@ import { ADMIN_PASSWORD_SETTING, staffSession } from "../auth/staff";
 import { type Student, studentSession } from "../auth/student";
 import type { Database } from "../db/client";
 import { arcadeDaily, arcadeTrial, learnProgress, settings, users } from "../db/schema";
+import type { Cookies } from "../shared/cookies";
 import { ACCESS_SETTING, hasEnded, subscriptionQuery } from "../shared/subscription";
 import { parseJson, toInteger } from "../shared/values";
 import { isForChildren } from "../shop/packages";
@@ -64,7 +65,7 @@ function lockReason(trial: Trial | null, ended: boolean): string {
  */
 export async function readAccess(
   db: Database,
-  { secret, cookies, day }: { secret: string; cookies: Map<string, string>; day: string },
+  { secret, cookies, day }: { secret: string; cookies: Cookies; day: string },
 ): Promise<{ student: Student | null; accounts: Student[]; access: Access; rules: ArcadeRules }> {
   const [session, team] = await Promise.all([studentSession(db, secret, cookies), staffSession(secret, cookies)]);
   const userId = session?.userId ?? NOBODY;

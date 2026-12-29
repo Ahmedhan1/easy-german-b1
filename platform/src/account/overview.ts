@@ -214,6 +214,7 @@ export async function overviewAnswer(c: Context<StudentApi>, visit: OverviewVisi
     reading: mayRead(readingRules(setting(READING_SETTING)), access),
     trial: trial ? Date.parse(trial.until ?? "") : null,
     placement: placementOf(tests),
+    ...(c.var.cookies.viewed && { view: true }),
     user: {
       ...ownProfile(student),
       // a child has no phone or e-mail and is never asked for them

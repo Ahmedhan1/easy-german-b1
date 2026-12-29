@@ -35,12 +35,17 @@ async function sharedSecret(store: KVNamespace): Promise<string> {
   return secret;
 }
 
-/** Encrypted, so that an old link in a history never shows the key. */
-async function linkToken(store: KVNamespace, key: string, name: string): Promise<string> {
+/** Encrypted, so that an old link in a history never shows the key. `v`: the books are only looked at. */
+async function linkToken(store: KVNamespace, key: string, name: string, isViewed: boolean): Promise<string> {
   const digest = await crypto.subtle.digest("SHA-256", encoder.encode(`sso-aes:${await sharedSecret(store)}`));
   const cipher = await crypto.subtle.importKey("raw", digest, "AES-GCM", false, ["encrypt"]);
   const iv = crypto.getRandomValues(new Uint8Array(12));
-  const content = JSON.stringify({ k: key, n: name.slice(0, 40), e: Date.now() + LINK_LIFETIME_MS });
+  const content = JSON.stringify({
+    k: key,
+    n: name.slice(0, 40),
+    e: Date.now() + LINK_LIFETIME_MS,
+    ...(isViewed && { v: 1 }),
+  });
   const encrypted = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, cipher, encoder.encode(content));
   return `${base64Url(iv)}.${base64Url(encrypted)}`;
 }
@@ -68,8 +73,9 @@ export async function openBooksSite(c: Context<StudentApi>) {
   const language = isLanguage(lang) ? lang : undefined;
   if (!student.licKey || !(access.paid || isOnTrial(access))) return redirect(pageAddress(site, page, language));
 
+  const isViewed = Boolean(c.var.cookies.viewed);
   const grace = subscription && !access.all ? graceUntil(subscription.end, setting(ACCESS_SETTING)) : null;
-  if (grace !== null && access.paid && subscription) {
+  if (!isViewed && grace !== null && access.paid && subscription) {
     // a key from before the books followed the days of grace gets the right date
     const levels = isForChildren(subscription.package) ? [] : access.levels;
     await syncBooks({ db: c.var.db, env: c.env }, student, {
@@ -78,7 +84,7 @@ export async function openBooksSite(c: Context<StudentApi>) {
       hasEnd: true,
     });
   }
-  const token = await linkToken(c.env.LIC, student.licKey, student.name);
+  const token = await linkToken(c.env.LIC, student.licKey, student.name, isViewed);
   const query = `t=${encodeURIComponent(token)}&to=${encodeURIComponent(page)}`;
   return redirect(`${site}/sso?${query}${language ? `&lang=${language}` : ""}`);
 }

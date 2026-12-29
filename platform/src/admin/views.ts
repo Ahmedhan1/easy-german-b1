@@ -3,7 +3,7 @@ import type { Context } from "hono";
 import * as z from "zod";
 import { bodyOf } from "../api/context";
 import { legacySetCookie } from "../auth/legacy-cookies";
-import { noViewCookie, viewCookie } from "../auth/view";
+import { noViewCookie, viewCookie, viewerOf } from "../auth/view";
 import { openBooks } from "../books/licences";
 import { enrollments, settings, users } from "../db/schema";
 import { anything, integer } from "../shared/fields";
@@ -33,7 +33,7 @@ export async function viewAsStudent(c: Context<AdminApi>) {
   const place = placeOf(go);
   const url = place?.startsWith("/") ? `/api/me/books?to=${encodeURIComponent(place)}` : `/app/${place || "#home"}`;
   const answer = json({ ok: true, url });
-  answer.headers.append("Set-Cookie", await viewCookie(c.env.SECRET, member, user));
+  answer.headers.append("Set-Cookie", await viewCookie(c.env.SECRET, viewerOf(member), user));
   return answer;
 }
 

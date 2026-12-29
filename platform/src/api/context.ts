@@ -8,7 +8,7 @@ import { noteVisit } from "../auth/last-seen";
 import { type Student, type StudentSession, studentSession } from "../auth/student";
 import { createDatabase, type Database } from "../db/client";
 import type { MailEnv } from "../mail/send";
-import { parseCookies } from "../shared/cookies";
+import { type Cookies, parseCookies } from "../shared/cookies";
 import { BadInput, failure, isLanguage, json, readBody } from "../shared/http";
 import type { Language } from "../shared/languages";
 import { addToTotal, forgetOldUses } from "../shared/rate-limit";
@@ -45,7 +45,7 @@ export interface Env extends AuthEnv, ShopEnv, AiEnv, MailEnv {
 /** What every route of the API works with. */
 export interface Api {
   Bindings: Env;
-  Variables: { db: Database; cookies: Map<string, string> };
+  Variables: { db: Database; cookies: Cookies };
 }
 /** What the routes of a student work with; the account itself is checked by studentOf(). */
 export interface StudentApi {

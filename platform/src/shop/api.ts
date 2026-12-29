@@ -2,6 +2,7 @@ import { and, desc, eq, inArray, ne, type SQL, sql } from "drizzle-orm";
 import { type Student, studentSession } from "../auth/student";
 import { createDatabase, type Database } from "../db/client";
 import { enrollments, familyLinks, familyOrders, packages2, pdfGrants, shopOrders, users } from "../db/schema";
+import type { Cookies } from "../shared/cookies";
 import { cleanText, failure, isLanguage, json, pdf, readBody } from "../shared/http";
 import type { Language, Localized } from "../shared/languages";
 import { secretLetters } from "../shared/random";
@@ -408,7 +409,7 @@ function catalog(site: SiteSettings, market: Market, manifest: Manifest, user: S
 }
 
 /** /api/shop/*: books, bundles and subscriptions, from the catalog to the download. */
-export async function shopApi(request: Request, env: ShopEnv, cookies: Map<string, string>): Promise<Response> {
+export async function shopApi(request: Request, env: ShopEnv, cookies: Cookies): Promise<Response> {
   const { pathname, searchParams: query } = new URL(request.url);
   const db = createDatabase(env.DB);
   const route = ROUTES[`${request.method} ${pathname}`];

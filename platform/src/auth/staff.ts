@@ -37,13 +37,15 @@ export async function staffSession(secret: string, cookies: Map<string, string>)
   };
 }
 
-/** Whether somebody of the team is signed in to the admin area in this browser. */
-export async function isSignedInTeam(db: Database, secret: string, cookies: Map<string, string>): Promise<boolean> {
+/** Who of the team is signed in to the admin area in this browser. */
+export async function signedInTeam(db: Database, secret: string, cookies: Map<string, string>): Promise<Staff | null> {
   const session = await staffSession(secret, cookies);
-  if (!session) return false;
+  if (!session) return null;
   const [[trainer], [password]] = await db.batch([
     db.select().from(users).where(eq(users.id, session.userId)),
     db.select().from(settings).where(eq(settings.key, ADMIN_PASSWORD_SETTING)),
   ]);
-  return session.check(trainer, password?.value) !== null;
+  return session.check(trainer, password?.value);
 }
+export const isSignedInTeam = async (db: Database, secret: string, cookies: Map<string, string>) =>
+  (await signedInTeam(db, secret, cookies)) !== null;

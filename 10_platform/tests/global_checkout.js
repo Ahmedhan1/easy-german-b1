@@ -1,6 +1,6 @@
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
-const baseURL=process.env.BASE || 'http://127.0.0.1:8824';
+const baseURL=process.env.BASE || 'http://127.0.0.1:8788';
 if (!['localhost','127.0.0.1'].includes(new URL(baseURL).hostname)) throw Error('Local mock only');
 (async()=>{
   const browser=await chromium.launch(),errors=[];
@@ -52,7 +52,7 @@ if (!['localhost','127.0.0.1'].includes(new URL(baseURL).hostname)) throw Error(
       assert.equal(await nums(A),await nums(S),'Emirates = Saudi Arabia in every price');assert(!/KWD|د\.ك/.test(JSON.stringify([await api(S,'config'),await api(S,'shop/catalog')])));await S.close();await A.close();}
     console.log('PASS Emirates and Saudi Arabia show the same numbers for plans, builder, add-ons and books');
     console.log('PASS each Arab country sees its own currency and Arabic, 15 % above Egypt');
-    await g.click('#langsw > button');await g.click('#langsw a[data-l=ar]');await g.waitForSelector('html[lang=ar]');await g.goto('/shop/');await g.waitForSelector('#hPr:has-text("دولار")');assert.equal(await readLang(g),'ar');
+    await g.click('#langsw > button');await g.click('#langsw [data-l=ar]');await g.waitForSelector('html[lang=ar]');await g.goto('/shop/');await g.waitForSelector('#hPr:has-text("دولار")');assert.equal(await readLang(g),'ar');
     console.log('PASS Egypt Arabic, Germany German, Canada English, Arabic choice persists with USD');
     const register=async x=>{
       const ts=String(Date.now()).slice(-7);

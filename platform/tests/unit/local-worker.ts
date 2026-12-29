@@ -8,7 +8,7 @@ type Env = Parameters<typeof edge.fetch>[1];
 
 const ROOT = join(import.meta.dirname, "../..");
 export const SITE = join(ROOT, "../10_platform/public");
-const SECRET = "unit-test-secret-of-at-least-24-characters";
+export const SECRET = "unit-test-secret-of-at-least-24-characters";
 export const ORIGIN = "https://staging.test";
 
 const baseline = () => readFileSync(join(ROOT, "db/baseline.sql"), "utf8");
