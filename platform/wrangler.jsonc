@@ -27,7 +27,8 @@
       "/llms-full.txt",
       "/voice/*",
       "!/learn/img/*",
-      "!/learn/voice.json"
+      "!/learn/voice.json",
+      "!/learn/daily/*"
     ]
   },
   "d1_databases": [

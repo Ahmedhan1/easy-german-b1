@@ -7,6 +7,7 @@ import { canSendMail, sendMail, sentTodayQuery } from "../mail/send";
 import { isLanguage } from "../shared/http";
 import { ago, timestamp } from "../shared/values";
 import { packageNamesQuery } from "../shop/packages";
+import { turnQuery } from "../upkeep/state";
 import { reportOf, reportQueries } from "./report";
 import { reportAddress, weeklyMail } from "./report-mail";
 
@@ -96,6 +97,13 @@ export async function sendDueReports(db: Database, env: StudentApi["Bindings"]):
 /** Reports to parents go out when somebody opens the app: looked for after the answer, every ten minutes at most. */
 export function sendParentMail(c: Context<StudentApi>) {
   if (Date.now() - lastCheck <= CHECK_EVERY_MS) return;
+  lastCheck = Date.now();
+  const { db } = c.var;
+  const look = async () => {
+    // many Workers run at the same time: one of them looks
+    const [turn] = await turnQuery(db, "parent_mail", CHECK_EVERY_MS);
+    if (turn) await sendDueReports(db, c.env);
+  };
   // a failed look is repeated in ten minutes and never changes the answer
-  c.executionCtx.waitUntil(sendDueReports(c.var.db, c.env).catch(() => undefined));
+  c.executionCtx.waitUntil(look().catch(() => undefined));
 }

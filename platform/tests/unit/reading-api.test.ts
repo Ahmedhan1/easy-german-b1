@@ -200,6 +200,11 @@ describe("the words of a student", () => {
   it("are listed, searched and repeated in growing distances", async () => {
     await save({ all: 1 });
     await save({ pi: 0, ti: 3 });
+    // stored within the same millisecond they would have no order
+    await change(
+      `UPDATE user_vocab SET created = '2026-12-01T10:00:0' || length(lemma) % 10 || '.000Z',
+        due = '2026-12-01T10:00:0' || length(lemma) % 10 || '.000Z'`,
+    );
     const filters = [
       "",
       "?q=kurs",

@@ -1,4 +1,5 @@
 /** The existing database, generated from db/baseline.sql with drizzle-kit; tests/unit/schema.test.ts keeps both in step. */
+import { sql } from "drizzle-orm";
 import { index, integer, primaryKey, real, sqliteTable, text, uniqueIndex } from "drizzle-orm/sqlite-core";
 
 export const activity = sqliteTable("activity", {
@@ -575,7 +576,10 @@ export const parentMail = sqliteTable("parent_mail", {
 	ok: integer().default(0).notNull(),
 	sent: text(),
 	created: text().notNull(),
-});
+},
+(table) => [
+	index("parent_mail_due").on(table.sent).where(sql`ok = 1`),
+]);
 
 export const parentNotes = sqliteTable("parent_notes", {
 	userId: integer("user_id").primaryKey(),

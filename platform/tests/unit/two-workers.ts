@@ -1,4 +1,4 @@
-import { afterAll, beforeAll, beforeEach, expect } from "vitest";
+import { afterAll, beforeAll, beforeEach, expect, vi } from "vitest";
 import legacy from "../../../10_platform/public/_worker.js";
 import { signLegacyValue } from "../../src/auth/legacy-cookies";
 import edge from "../../src/edge/index";
@@ -251,6 +251,8 @@ export function compareWorkers({ tables, inMemory = true, prepare, beforeEachTes
   }, 60_000);
   afterAll(() => onBoth((side) => side.stop()));
   beforeEach(async () => {
+    // both Workers tidy up with some of their requests, chosen by chance: not in the middle of a comparison
+    vi.spyOn(Math, "random").mockReturnValue(0.5);
     await onBoth((side) => side.clear());
     await beforeEachTest?.();
   });
