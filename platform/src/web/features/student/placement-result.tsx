@@ -82,7 +82,7 @@ export function PlacementResult({ host, placement }: { host: AppHost; placement:
       >
         {texts.title}
       </ViewTitle>
-      <div className="kp grid grid-cols-4 gap-3.5 max-[900px]:grid-cols-2">
+      <div className="kp grid grid-cols-4 gap-3.5 max-[901px]:grid-cols-2">
         <Fact label={texts.level} value={final.level || placement.level} />
         <Fact label={texts.from} value={final.start ?? ""} />
         <Fact label={texts.total} value={`${final.total ?? "-"}/100`} />

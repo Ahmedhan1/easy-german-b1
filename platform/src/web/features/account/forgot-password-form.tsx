@@ -36,7 +36,7 @@ export function ForgotPasswordForm({
         {texts.forgotSend}
       </Button>
       <p className="mt-2.5 text-sm">
-        <button id="fgBack" type="button" onClick={onBack} className="cursor-pointer underline max-[900px]:min-h-11">
+        <button id="fgBack" type="button" onClick={onBack} className="cursor-pointer underline max-[901px]:min-h-11">
           {texts.forgotBack}
         </button>
       </p>

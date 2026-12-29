@@ -143,7 +143,7 @@ export function OrderCard({
   }
   const button = (action: Action) => ({ "data-sa": action, "data-id": id, disabled: busy });
   return (
-    <section id={`o_${id}`} className={`card mb-2.5 rounded-[14px] border border-solid p-5 max-[900px]:p-4 ${look}`}>
+    <section id={`o_${id}`} className={`card mb-2.5 rounded-[14px] border border-solid p-5 max-[901px]:p-4 ${look}`}>
       <div className="flex flex-wrap items-center justify-between gap-2.5">
         <div>
           <b>

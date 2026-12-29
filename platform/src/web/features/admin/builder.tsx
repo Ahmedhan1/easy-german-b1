@@ -38,7 +38,7 @@ export function BuilderPage({ host, start }: { host: AdminHost; start: Builder }
       {languageBar}
       <AppCard>
         <b>سعر كل مستوى</b>
-        <div className="grid grid-cols-4 gap-3 max-[860px]:grid-cols-2">
+        <div className="grid grid-cols-4 gap-3 max-[861px]:grid-cols-2">
           {Object.entries(levels).map(([level, price]) => (
             <Field
               key={level}
@@ -54,7 +54,7 @@ export function BuilderPage({ host, start }: { host: AdminHost; start: Builder }
       <AppCard className="mt-3">
         <b>الإضافات</b>
         {addons.map((addon) => (
-          <div key={addon.id} className="grid grid-cols-[2fr_1fr_1fr_auto] items-end gap-3 max-[860px]:grid-cols-1">
+          <div key={addon.id} className="grid grid-cols-[2fr_1fr_1fr_auto] items-end gap-3 max-[861px]:grid-cols-1">
             <Field
               label="الاسم"
               german={language !== "ar"}

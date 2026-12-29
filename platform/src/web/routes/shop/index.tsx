@@ -28,9 +28,9 @@ function Hero({ lowest, currency }: { lowest: number | null; currency: string })
       <img
         src="/assets/photo/shop.webp"
         alt=""
-        className="absolute end-0 top-0 h-full w-[48%] object-cover object-[50%_45%] max-[940px]:hidden"
+        className="absolute end-0 top-0 h-full w-[48%] object-cover object-[50%_45%] max-[941px]:hidden"
       />
-      <div className="absolute inset-0 bg-linear-105 from-deep from-36% via-navy/91 via-65% to-navy/25 max-[940px]:hidden rtl:bg-linear-255" />
+      <div className="absolute inset-0 bg-linear-105 from-deep from-36% via-navy/91 via-65% to-navy/25 max-[941px]:hidden rtl:bg-linear-255" />
       <div className="relative mx-auto max-w-[1200px] px-[22px]">
         <h1 id="hT" className="mt-0 mb-2.5 text-[clamp(26px,4.4vw,42px)]/tight font-bold tracking-[-0.01em]">
           {texts.title}
@@ -130,7 +130,7 @@ function Shop({ catalog }: { catalog: Catalog }) {
         </div>
         <div
           id="books"
-          className="grid grid-cols-[repeat(auto-fill,minmax(180px,1fr))] gap-3.5 max-[640px]:grid-cols-2 max-[640px]:gap-2.5"
+          className="grid grid-cols-[repeat(auto-fill,minmax(180px,1fr))] gap-3.5 max-[641px]:grid-cols-2 max-[641px]:gap-2.5"
         >
           <BookList {...list} level={level} />
         </div>
@@ -140,7 +140,7 @@ function Shop({ catalog }: { catalog: Catalog }) {
           type="button"
           id="cartBtn"
           onClick={() => setOpen(true)}
-          className="fixed end-[18px] bottom-[18px] z-60 flex cursor-pointer items-center gap-2 rounded-full bg-deep px-[18px] py-3 text-base font-bold text-white shadow-[0_12px_30px_rgb(11_18_34/.35)] max-[640px]:end-3.5 max-[640px]:bottom-3.5 max-[640px]:px-3.5 max-[640px]:py-2.5"
+          className="fixed end-[18px] bottom-[18px] z-60 flex cursor-pointer items-center gap-2 rounded-full bg-deep px-[18px] py-3 text-base font-bold text-white shadow-[0_12px_30px_rgb(11_18_34/.35)] max-[641px]:end-3.5 max-[641px]:bottom-3.5 max-[641px]:px-3.5 max-[641px]:py-2.5"
         >
           <ShoppingCart aria-hidden className="size-[22px]" /> {texts.cart}{" "}
           <span className="grid h-6 min-w-6 place-items-center rounded-full bg-[#f5b700] text-[14px] text-deep">
@@ -199,7 +199,7 @@ function ShopPage() {
           <div id="faq">
             {texts.faq.map(([question = "", answer = ""]) => (
               <details key={question} className="mb-2 rounded-xl border border-line bg-white px-3.5 py-3">
-                <summary className="cursor-pointer font-bold max-[900px]:min-h-11 max-[900px]:content-center">
+                <summary className="cursor-pointer font-bold max-[901px]:min-h-11 max-[901px]:content-center">
                   {question}
                 </summary>
                 <p className="my-4">{abroad && /InstaPay/i.test(answer) ? abroadAnswer : answer}</p>

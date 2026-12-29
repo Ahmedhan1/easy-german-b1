@@ -67,7 +67,7 @@ function Timeline({ order }: { order: Order }) {
             <li
               key={step}
               aria-current={active ? "step" : undefined}
-              className={`flex flex-col items-center gap-1 text-center text-[13.5px] max-[900px]:text-xs ${done ? "done text-[#0a7a45]" : active ? "text-deep" : "text-[#5d6678]"}`}
+              className={`flex flex-col items-center gap-1 text-center text-[13.5px] max-[901px]:text-xs ${done ? "done text-[#0a7a45]" : active ? "text-deep" : "text-[#5d6678]"}`}
             >
               <span
                 className={`grid size-[34px] place-items-center rounded-full border-3 border-white font-extrabold ${dot}`}
@@ -75,7 +75,7 @@ function Timeline({ order }: { order: Order }) {
                 {done ? "✓" : index + 1}
               </span>
               <b>{index === 1 && order.abroad && order.status === "review" ? abroad.timeline : step}</b>
-              <small className="min-h-[1.2em] text-[#5d6678] max-[900px]:text-[11px]">
+              <small className="min-h-[1.2em] text-[#5d6678] max-[901px]:text-[11px]">
                 {dateAndTime(dates[index] ?? null, language)}
               </small>
             </li>
@@ -185,7 +185,7 @@ export function OrderDetail({ order, mine, instapay, showToast, reload, onCancel
           <WhatsAppMark className="size-[19px]" /> WhatsApp
         </a>
       </div>
-      <a href="/shop/orders/" className="text-[14px] underline max-[900px]:min-h-11 max-[900px]:content-center">
+      <a href="/shop/orders/" className="text-[14px] underline max-[901px]:min-h-11 max-[901px]:content-center">
         {texts.all}
       </a>
     </>

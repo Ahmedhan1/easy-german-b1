@@ -53,7 +53,7 @@ const PartCard = ({
   about?: string;
   children: ReactNode;
 }) => (
-  <AppCard id={`setC-${part}`} className="mb-3 scroll-mt-16 max-[860px]:scroll-mt-32">
+  <AppCard id={`setC-${part}`} className="mb-3 scroll-mt-16 max-[861px]:scroll-mt-32">
     <b>
       {PARTS[part]} {more}
     </b>
@@ -67,7 +67,7 @@ const JumpBar = ({ parts }: { parts: Part[] }) => (
   <nav
     id="setNav"
     aria-label="أقسام الإعدادات"
-    className="sticky top-0 z-5 mb-2.5 flex gap-1.5 overflow-x-auto bg-[#eef1f7] py-2 *:flex-none *:whitespace-nowrap max-[860px]:top-16"
+    className="sticky top-0 z-5 mb-2.5 flex gap-1.5 overflow-x-auto bg-[#eef1f7] py-2 *:flex-none *:whitespace-nowrap max-[861px]:top-16"
   >
     <AppButton variant="soft" onClick={() => jump("paCard")}>
       صلاحيات الباقات
@@ -120,7 +120,7 @@ function Phones({ list, phones, onChange }: { list: PhoneList; phones: Phone[]; 
         {phones.map((phone, place) => (
           <div
             key={place}
-            className="phr mt-2 grid grid-cols-[1fr_2fr_auto_auto] items-center gap-3 max-[640px]:grid-cols-1"
+            className="phr mt-2 grid grid-cols-[1fr_2fr_auto_auto] items-center gap-3 max-[641px]:grid-cols-1"
           >
             <input
               aria-label="الوصف"

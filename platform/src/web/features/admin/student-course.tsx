@@ -96,7 +96,7 @@ export function StudentCourse({ host, id }: { host: AdminHost; id: number }) {
         <AppCard
           key={course.lv}
           data-lv={course.lv}
-          className="crsCard my-1.5 min-w-[min(320px,100%)] p-2.5 max-[900px]:p-2.5"
+          className="crsCard my-1.5 min-w-[min(320px,100%)] p-2.5 max-[901px]:p-2.5"
         >
           <b className="font-latin">{course.lv}</b> · {course.pct}% من المستوى كله ({course.done}/{course.total} درس) ·
           الأسبوع الحالي {course.cur} من {course.n}

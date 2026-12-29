@@ -119,7 +119,7 @@ function ResetPage() {
         <p className="mt-2 text-sm">
           <Link
             to="/account/"
-            className="underline max-[900px]:inline-flex max-[900px]:min-h-11 max-[900px]:items-center"
+            className="underline max-[901px]:inline-flex max-[901px]:min-h-11 max-[901px]:items-center"
           >
             {texts.back}
           </Link>

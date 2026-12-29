@@ -19,7 +19,7 @@ export function PhoneCards({ dark = false }: { dark?: boolean }) {
   const { config } = useSiteConfig();
   const small = "size-[19px]";
   return (
-    <div id="phones" className="grid grid-cols-3 gap-5 max-[1020px]:grid-cols-2 max-[640px]:grid-cols-1">
+    <div id="phones" className="grid grid-cols-3 gap-5 max-[1021px]:grid-cols-2 max-[641px]:grid-cols-1">
       {GROUPS.map(([group, Icon]) => (
         <section
           key={group}

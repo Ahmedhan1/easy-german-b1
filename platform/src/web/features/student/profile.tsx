@@ -41,7 +41,7 @@ export function ProfilePage({ host, first }: { host: AppHost; first: boolean }) 
         </h2>
         <p className="text-muted">{first ? texts.firstIntro : texts.intro}</p>
         <form id="cpf" method="post" onSubmit={save}>
-          <div className="grid grid-cols-2 gap-x-3 max-[700px]:grid-cols-1">
+          <div className="grid grid-cols-2 gap-x-3 max-[701px]:grid-cols-1">
             <AppField
               id="cpFirst"
               name="first_name"

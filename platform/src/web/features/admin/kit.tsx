@@ -10,8 +10,8 @@ export const WRITTEN =
   "wtext max-h-40 overflow-auto rounded-lg bg-[#f6f7fb] p-2 text-left font-latin text-[13.5px] whitespace-pre-wrap [direction:ltr]";
 /** What the automatic correction says. */
 export const MACHINE = "aimini mt-1.5 rounded-[10px] border border-solid border-[#dcd6ff] bg-[#f7f5ff] p-2 text-[13px]";
-export const TWO = "grid grid-cols-2 gap-3 max-[860px]:grid-cols-1 *:min-w-0";
-export const THREE = "grid grid-cols-3 gap-3 max-[860px]:grid-cols-1 *:min-w-0";
+export const TWO = "grid grid-cols-2 gap-3 max-[861px]:grid-cols-1 *:min-w-0";
+export const THREE = "grid grid-cols-3 gap-3 max-[861px]:grid-cols-1 *:min-w-0";
 
 const LABEL = "mt-3.5 mb-1.5 block text-[14.5px] font-semibold";
 type Labelled = { label: ReactNode; german?: boolean };
@@ -88,14 +88,14 @@ export function ChoiceField({ label, id, ...select }: Labelled & ComponentProps<
 
 export const Check = ({ children, ...input }: { children: ReactNode } & ComponentProps<"input">) => (
   <label className="inline-flex min-h-8 cursor-pointer items-center gap-2">
-    <input type="checkbox" {...input} className="size-4.5 flex-none max-[900px]:size-6" />
+    <input type="checkbox" {...input} className="size-4.5 flex-none max-[901px]:size-6" />
     <span>{children}</span>
   </label>
 );
 
 /** The line that opens a <details>. On a phone the page makes it a flex box, so what is in it has to be one piece. */
 export const Summary = ({ quiet, children }: { quiet?: boolean; children: ReactNode }) => (
-  <summary className={`cursor-pointer ${quiet ? `${SMALL} text-muted` : "min-h-8 max-[900px]:min-h-11"}`}>
+  <summary className={`cursor-pointer ${quiet ? `${SMALL} text-muted` : "min-h-8 max-[901px]:min-h-11"}`}>
     <span>{children}</span>
   </summary>
 );
@@ -108,7 +108,7 @@ export const FoldCard = ({
 }: { title: ReactNode } & Omit<ComponentProps<"details">, "className" | "title">) => (
   <details
     {...details}
-    className="card my-3.5 rounded-[14px] bg-white p-5 shadow-[0_1px_2px_rgb(16_24_40/.05)] max-[900px]:p-4"
+    className="card my-3.5 rounded-[14px] bg-white p-5 shadow-[0_1px_2px_rgb(16_24_40/.05)] max-[901px]:p-4"
   >
     <Summary>
       <b>{title}</b>
@@ -132,9 +132,9 @@ export function Table({
   return (
     <table
       id={id}
-      className="t w-full border-collapse overflow-hidden rounded-[14px] bg-white text-[14.5px] max-[860px]:block max-[860px]:overflow-x-auto max-[700px]:overflow-visible max-[700px]:bg-transparent"
+      className="t w-full border-collapse overflow-hidden rounded-[14px] bg-white text-[14.5px] max-[861px]:block max-[861px]:overflow-x-auto max-[701px]:overflow-visible max-[701px]:bg-transparent"
     >
-      <thead className="max-[700px]:hidden">
+      <thead className="max-[701px]:hidden">
         <tr>
           {head.map((name, place) => (
             <th
@@ -146,7 +146,7 @@ export function Table({
           ))}
         </tr>
       </thead>
-      <tbody className="max-[700px]:block">
+      <tbody className="max-[701px]:block">
         {children.length ? (
           children
         ) : (
@@ -167,16 +167,16 @@ export const TableRow = ({ hidden, children, ...row }: Omit<ComponentProps<"tr">
     className={
       hidden
         ? "hide hidden"
-        : "max-[700px]:mb-2.5 max-[700px]:block max-[700px]:rounded-[14px] max-[700px]:border max-[700px]:border-solid max-[700px]:border-line max-[700px]:bg-white max-[700px]:py-1.5"
+        : "max-[701px]:mb-2.5 max-[701px]:block max-[701px]:rounded-[14px] max-[701px]:border max-[701px]:border-solid max-[701px]:border-line max-[701px]:bg-white max-[701px]:py-1.5"
     }
   >
     {children}
   </tr>
 );
 const NAMED =
-  "max-[700px]:before:font-main max-[700px]:before:text-[12.5px] max-[700px]:before:font-semibold max-[700px]:before:text-muted max-[700px]:before:content-[attr(data-label)]";
+  "max-[701px]:before:font-main max-[701px]:before:text-[12.5px] max-[701px]:before:font-semibold max-[701px]:before:text-muted max-[701px]:before:content-[attr(data-label)]";
 const BESIDE =
-  "max-[700px]:ps-[calc(34%+16px)] max-[700px]:before:absolute max-[700px]:before:start-3 max-[700px]:before:w-[32%]";
+  "max-[701px]:ps-[calc(34%+16px)] max-[701px]:before:absolute max-[701px]:before:start-3 max-[701px]:before:w-[32%]";
 /** `wide`: on a phone the name stands above, because the content needs the whole width. */
 export const Cell = ({
   label = "",
@@ -191,7 +191,7 @@ export const Cell = ({
 }) => (
   <td
     data-label={label}
-    className={`border-0 border-b border-solid border-line p-2.5 text-start align-top wrap-break-word max-[700px]:wrap-anywhere max-[700px]:relative max-[700px]:block max-[700px]:min-h-9 max-[700px]:empty:hidden max-[700px]:border-0 max-[700px]:px-3 max-[700px]:py-1.5 ${german ? "de font-latin" : ""} ${label && NAMED} ${label && (wide ? "max-[700px]:before:mb-1.5 max-[700px]:before:block" : BESIDE)}`}
+    className={`border-0 border-b border-solid border-line p-2.5 text-start align-top wrap-break-word max-[701px]:wrap-anywhere max-[701px]:relative max-[701px]:block max-[701px]:min-h-9 max-[701px]:empty:hidden max-[701px]:border-0 max-[701px]:px-3 max-[701px]:py-1.5 ${german ? "de font-latin" : ""} ${label && NAMED} ${label && (wide ? "max-[701px]:before:mb-1.5 max-[701px]:before:block" : BESIDE)}`}
   >
     {children}
   </td>

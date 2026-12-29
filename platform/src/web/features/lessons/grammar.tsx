@@ -150,7 +150,7 @@ function TopicList({ keeper, level, topics }: { keeper: LessonKeeper; level: str
       </LessonCards>
       {extra.length > 0 && (
         <details id="gMoreD" className="mt-4.5">
-          <summary className="card cursor-pointer list-inside rounded-[14px] bg-white p-5 max-[900px]:p-4">
+          <summary className="card cursor-pointer list-inside rounded-[14px] bg-white p-5 max-[901px]:p-4">
             <b>
               {texts.extra.title} ({extra.length})
             </b>
@@ -177,7 +177,7 @@ function RuleTable({ table }: { table: NonNullable<GrammarTopic["t"]> }) {
   const { language } = useLanguage();
   const isArabic = (cell: Cell) => /[\u0621-\u064a]/.test(Array.isArray(cell) ? cell[language === "ar" ? 0 : 1] : cell);
   const space =
-    "min-w-21 px-3 py-2.5 text-start align-top leading-[1.6] max-[560px]:min-w-18 max-[560px]:px-2 max-[560px]:py-[9px] max-[560px]:text-[.94em]";
+    "min-w-21 px-3 py-2.5 text-start align-top leading-[1.6] max-[561px]:min-w-18 max-[561px]:px-2 max-[561px]:py-[9px] max-[561px]:text-[.94em]";
   return (
     <AppCard className="mt-3">
       <CardTitle>{texts.table}</CardTitle>
@@ -374,7 +374,7 @@ function Passage({
             data-pl=""
             aria-expanded={open}
             onClick={() => show(!open)}
-            className="cursor-pointer rounded-[10px] border border-solid border-[#c6cfdd] bg-white px-3.5 py-[9px] text-[14px] font-semibold text-navy max-[900px]:min-h-11"
+            className="cursor-pointer rounded-[10px] border border-solid border-[#c6cfdd] bg-white px-3.5 py-[9px] text-[14px] font-semibold text-navy max-[901px]:min-h-11"
           >
             {open ? texts.closeText : texts.wholeText}
           </button>

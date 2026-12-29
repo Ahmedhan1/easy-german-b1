@@ -20,7 +20,7 @@ function ContactPage() {
         <p className="mx-auto max-w-[720px] text-[18.5px] text-muted">{texts.lead}</p>
       </div>
       <PhoneCards />
-      <div className="mt-[22px] grid grid-cols-2 items-start gap-5 max-[640px]:grid-cols-1">
+      <div className="mt-[22px] grid grid-cols-2 items-start gap-5 max-[641px]:grid-cols-1">
         <AskQuestion />
         <BookCall />
       </div>

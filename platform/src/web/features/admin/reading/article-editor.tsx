@@ -33,7 +33,7 @@ function Question({
             <input
               type="radio"
               name={`qa${place}`}
-              className="qa size-4.5 flex-none max-[900px]:size-6"
+              className="qa size-4.5 flex-none max-[901px]:size-6"
               checked={question.a === number}
               onChange={() => change({ a: number })}
               aria-label={`الإجابة الصح ${number + 1}`}

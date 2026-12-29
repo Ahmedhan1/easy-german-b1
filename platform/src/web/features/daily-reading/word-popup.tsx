@@ -97,7 +97,7 @@ export function WordPopup({
       ref={box}
       role="dialog"
       aria-label={tapped.text}
-      className="fixed z-60 box-border w-[min(360px,calc(100vw-24px))] rounded-2xl border border-solid border-[#e5e7eb] bg-white px-4 py-3.5 shadow-[0_12px_40px_rgb(2_6_23/.22)] max-[700px]:inset-x-0 max-[700px]:bottom-0 max-[700px]:w-auto max-[700px]:rounded-b-none max-[700px]:pb-[calc(14px+env(safe-area-inset-bottom))]"
+      className="fixed z-60 box-border w-[min(360px,calc(100vw-24px))] rounded-2xl border border-solid border-[#e5e7eb] bg-white px-4 py-3.5 shadow-[0_12px_40px_rgb(2_6_23/.22)] max-[701px]:inset-x-0 max-[701px]:bottom-0 max-[701px]:w-auto max-[701px]:rounded-b-none max-[701px]:pb-[calc(14px+env(safe-area-inset-bottom))]"
     >
       <div className="flex items-start justify-between gap-2">
         <h4 lang="de" dir="ltr" className="de m-0 mb-1 font-latin text-[20px]">

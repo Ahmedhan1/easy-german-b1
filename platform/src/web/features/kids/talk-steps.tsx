@@ -47,7 +47,7 @@ function Sentence({
     start();
   }
   return (
-    <div className="grid grid-cols-[150px_minmax(0,1fr)] items-center gap-4.5 border-0 border-t-2 border-solid border-kid-line py-3.5 first-of-type:border-t-0 max-[760px]:grid-cols-[96px_minmax(0,1fr)] max-[760px]:gap-3">
+    <div className="grid grid-cols-[150px_minmax(0,1fr)] items-center gap-4.5 border-0 border-t-2 border-solid border-kid-line py-3.5 first-of-type:border-t-0 max-[761px]:grid-cols-[96px_minmax(0,1fr)] max-[761px]:gap-3">
       <ScenePicture src={picture} />
       <div>
         <p lang="de" dir="ltr" className="m-0 text-left text-[21px] font-extrabold">

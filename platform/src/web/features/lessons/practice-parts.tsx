@@ -39,7 +39,7 @@ export const LISTS = "grid g2 grid-cols-[repeat(auto-fit,minmax(min(100%,300px),
 
 /** The picture on top of a card of a list. */
 export const CARD_PICTURE =
-  "cpic -mx-5 -mt-5 mb-3 aspect-video h-auto w-[calc(100%+40px)] max-w-none rounded-t-[14px] object-top max-[900px]:-mx-4 max-[900px]:-mt-4 max-[900px]:w-[calc(100%+32px)]";
+  "cpic -mx-5 -mt-5 mb-3 aspect-video h-auto w-[calc(100%+40px)] max-w-none rounded-t-[14px] object-top max-[901px]:-mx-4 max-[901px]:-mt-4 max-[901px]:w-[calc(100%+32px)]";
 
 /** The colours of the speakers in a dialogue. */
 export const SPEAKERS: Record<string, string> = {
@@ -131,7 +131,7 @@ export function SaveWords({ keeper, words, onSaved }: { keeper: LessonKeeper; wo
       <button
         type="button"
         data-saveall=""
-        className="cursor-pointer rounded-[10px] border-0 bg-gold px-3.5 py-[9px] text-[14px] font-semibold text-deep hover:bg-gold-hover max-[900px]:min-h-11"
+        className="cursor-pointer rounded-[10px] border-0 bg-gold px-3.5 py-[9px] text-[14px] font-semibold text-deep hover:bg-gold-hover max-[901px]:min-h-11"
         onClick={() => {
           setSaved(keeper.saveWords(words));
           onSaved?.();
@@ -303,8 +303,8 @@ export function TaskCard({
 /** Points the student ticks alone; nobody else reads them. */
 export const CheckBoxes = ({ points }: { points: string[] }) =>
   points.map((point) => (
-    <label key={point} className="my-1 flex items-center gap-2 max-[900px]:min-h-9">
-      <input type="checkbox" className="spCk size-4.5 flex-none accent-navy max-[900px]:size-6" />
+    <label key={point} className="my-1 flex items-center gap-2 max-[901px]:min-h-9">
+      <input type="checkbox" className="spCk size-4.5 flex-none accent-navy max-[901px]:size-6" />
       <span dir="auto">{point}</span>
     </label>
   ));

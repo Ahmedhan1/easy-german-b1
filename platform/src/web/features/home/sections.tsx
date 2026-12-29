@@ -26,7 +26,7 @@ import { COURSE_LEVELS } from "./packages";
 import { HOME_TEXTS } from "./texts";
 
 const wrap = "mx-auto max-w-[1200px] px-[22px]";
-const threeColumns = "grid grid-cols-3 gap-5 max-[1020px]:grid-cols-2 max-[640px]:grid-cols-1";
+const threeColumns = "grid grid-cols-3 gap-5 max-[1021px]:grid-cols-2 max-[641px]:grid-cols-1";
 const card = "block min-w-0 rounded-[18px] border border-[#e1e6ef] bg-white p-[26px]";
 /** The flat gold button of the home page. */
 export const goldButton = (className = "") =>
@@ -94,7 +94,7 @@ export function Levels() {
     <section id="levels" className="py-24">
       <div className={wrap}>
         <SectionHead {...texts.levels} />
-        <div className="grid grid-cols-5 gap-3.5 max-[1020px]:grid-cols-2 max-[560px]:grid-cols-1">
+        <div className="grid grid-cols-5 gap-3.5 max-[1021px]:grid-cols-2 max-[561px]:grid-cols-1">
           {texts.levelList.map(({ name, text }, index) => (
             <a
               key={name}
@@ -110,7 +110,7 @@ export function Levels() {
             </a>
           ))}
         </div>
-        <ol className="mt-14 grid grid-cols-4 gap-5 max-[1020px]:grid-cols-2 max-[640px]:grid-cols-1">
+        <ol className="mt-14 grid grid-cols-4 gap-5 max-[1021px]:grid-cols-2 max-[641px]:grid-cols-1">
           {texts.steps.map(({ title, text }, index) => (
             <li key={title}>
               <span
@@ -209,7 +209,7 @@ export function JobsAndTravel() {
   ] as const;
   return (
     <section id="extra" className="py-24">
-      <div className={`${wrap} grid grid-cols-2 gap-5 max-[640px]:grid-cols-1`}>
+      <div className={`${wrap} grid grid-cols-2 gap-5 max-[641px]:grid-cols-1`}>
         {sections.map(
           ([icon, content], index) =>
             content && (
@@ -262,7 +262,7 @@ export function Questions() {
               key={localize(q)}
               className="group mb-2.5 rounded-[14px] border border-line bg-white px-[22px] py-[18px]"
             >
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-3 font-semibold max-[900px]:min-h-11">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-3 font-semibold max-[901px]:min-h-11">
                 {localize(q)}
                 <span aria-hidden className="text-[22px]/none text-muted">
                   <span className="group-open:hidden">+</span>

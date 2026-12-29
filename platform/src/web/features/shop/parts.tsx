@@ -43,9 +43,9 @@ export const PageLoading = () => (
 );
 
 export const TwoColumns = ({ children, aside }: { children: ReactNode; aside: ReactNode }) => (
-  <div className="grid grid-cols-[minmax(0,1fr)_340px] items-start gap-[18px] max-[900px]:grid-cols-1">
+  <div className="grid grid-cols-[minmax(0,1fr)_340px] items-start gap-[18px] max-[901px]:grid-cols-1">
     <div className="grid min-w-0 gap-3.5">{children}</div>
-    <aside className="sum sticky top-21 grid gap-2.5 rounded-[20px] border border-line bg-white p-[26px] shadow-card max-[900px]:static">
+    <aside className="sum sticky top-21 grid gap-2.5 rounded-[20px] border border-line bg-white p-[26px] shadow-card max-[901px]:static">
       {aside}
     </aside>
   </div>
@@ -95,7 +95,7 @@ export function Stepper({ current }: { current: number }) {
           <li
             key={step}
             aria-current={active ? "step" : undefined}
-            className={`flex flex-1 items-center gap-2 pe-2.5 text-[14px] font-semibold not-last:after:h-0.5 not-last:after:flex-1 not-last:after:rounded-sm max-[900px]:gap-1 ${active ? "max-[900px]:text-[13px]" : "max-[900px]:text-[0px]"} ${done ? "text-[#0a7a45] after:bg-[#9ed9b8]" : `after:bg-line ${active ? "text-deep" : "text-[#5d6678]"}`}`}
+            className={`flex flex-1 items-center gap-2 pe-2.5 text-[14px] font-semibold not-last:after:h-0.5 not-last:after:flex-1 not-last:after:rounded-sm max-[901px]:gap-1 ${active ? "max-[901px]:text-[13px]" : "max-[901px]:text-[0px]"} ${done ? "text-[#0a7a45] after:bg-[#9ed9b8]" : `after:bg-line ${active ? "text-deep" : "text-[#5d6678]"}`}`}
           >
             <span
               className={`grid size-7 flex-none place-items-center rounded-full text-[13px] font-extrabold ${done ? "bg-[#e9f8f0]" : active ? "bg-deep text-white shadow-[0_0_0_4px_rgb(245_183_0/.35)]" : "bg-[#eef1f7]"}`}

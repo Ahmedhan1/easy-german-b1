@@ -102,10 +102,10 @@ export function LessonVideo({
       {/* the margin keeps the answers above the menu bar of the phone */}
       <div ref={question} role="status" className="scroll-mb-24">
         {open && word && (
-          <div className="kq-ask grid grid-cols-[auto_minmax(0,1fr)] items-center gap-4 rounded-b-[22px] bg-[#fff8e1] p-4 max-[760px]:grid-cols-1 max-[760px]:gap-2.5 max-[760px]:p-3">
+          <div className="kq-ask grid grid-cols-[auto_minmax(0,1fr)] items-center gap-4 rounded-b-[22px] bg-[#fff8e1] p-4 max-[761px]:grid-cols-1 max-[761px]:gap-2.5 max-[761px]:p-3">
             <p className="col-span-full m-0 text-center text-[20px] font-extrabold">{texts.video.stop}</p>
             <EarButton onClick={() => say(0.7)} />
-            <div className="grid max-w-[560px] grid-cols-3 gap-3 max-[760px]:gap-2">
+            <div className="grid max-w-[560px] grid-cols-3 gap-3 max-[761px]:gap-2">
               <PictureChoice
                 choices={choices}
                 right={word}
@@ -211,7 +211,7 @@ export function VideoStep({ unit, keeper, onScore, start }: StepProps & { start?
       <h4 className={`mt-[22px]! mb-3! text-[20px] ${HEADING}`}>{texts.video.all}</h4>
       <nav
         aria-label={texts.video.all}
-        className="grid grid-cols-[repeat(auto-fill,minmax(170px,1fr))] gap-3.5 max-[760px]:grid-cols-2"
+        className="grid grid-cols-[repeat(auto-fill,minmax(170px,1fr))] gap-3.5 max-[761px]:grid-cols-2"
       >
         {unit.v.map(([address, , title], number) => (
           <button

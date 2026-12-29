@@ -9,7 +9,7 @@ interface FieldProps extends Omit<ComponentProps<"input">, "className"> {
 }
 
 export const inputClass =
-  "w-full rounded-xl border-[1.5px] border-line bg-white px-3.5 py-3 text-[16px] text-ink transition placeholder:text-[#757575] focus:border-navy focus:shadow-field focus:outline-none max-[900px]:min-h-11";
+  "w-full rounded-xl border-[1.5px] border-line bg-white px-3.5 py-3 text-[16px] text-ink transition placeholder:text-[#757575] focus:border-navy focus:shadow-field focus:outline-none max-[901px]:min-h-11";
 
 export function Field({ id, label, hint, latin, ...input }: FieldProps) {
   return (

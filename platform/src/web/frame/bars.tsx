@@ -19,13 +19,13 @@ export function PreviewBar({ app }: { app: StudentApp }) {
     setBusy(false);
     app.notify("لم يتغيّر المستوى، جرّب مرة أخرى.");
   };
-  const compact = "max-[900px]:min-w-11 max-[900px]:justify-center";
-  const wide = "pvx max-[900px]:hidden";
+  const compact = "max-[901px]:min-w-11 max-[901px]:justify-center";
+  const wide = "pvx max-[901px]:hidden";
   return (
     <div
       id="pvBar"
       dir="rtl"
-      className="card mx-[clamp(14px,2vw,26px)] mt-4 flex max-w-[1098px] flex-wrap items-center justify-between gap-2.5 rounded-[14px] border-2 border-dashed border-gold bg-[#fffbea] p-5 max-[900px]:mt-2.5 max-[900px]:flex-nowrap max-[900px]:px-3 max-[900px]:py-1.5 max-[900px]:text-[14px]"
+      className="card mx-[clamp(14px,2vw,26px)] mt-4 flex max-w-[1098px] flex-wrap items-center justify-between gap-2.5 rounded-[14px] border-2 border-dashed border-gold bg-[#fffbea] p-5 max-[901px]:mt-2.5 max-[901px]:flex-nowrap max-[901px]:px-3 max-[901px]:py-1.5 max-[901px]:text-[14px]"
     >
       <span>
         👀 <b>وضع المعاينة</b>
@@ -34,7 +34,7 @@ export function PreviewBar({ app }: { app: StudentApp }) {
           يوجد شهادات ولا حجز حقيقي.
         </span>
       </span>
-      <span className="flex flex-wrap items-center gap-2 max-[900px]:flex-nowrap">
+      <span className="flex flex-wrap items-center gap-2 max-[901px]:flex-nowrap">
         <label className={`text-[14px] ${wide}`} htmlFor="pvLv">
           المستوى
         </label>

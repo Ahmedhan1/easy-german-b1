@@ -117,7 +117,7 @@ function BookCard({ book, catalog, cart, currency, onToggle }: ListProps & { boo
         </bdi>
         <span
           lang="de"
-          className="min-h-[2.7em] font-latin text-[14.5px]/[1.35] font-semibold max-[640px]:text-[13.5px]"
+          className="min-h-[2.7em] font-latin text-[14.5px]/[1.35] font-semibold max-[641px]:text-[13.5px]"
         >
           {book.title}
         </span>

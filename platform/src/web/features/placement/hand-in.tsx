@@ -55,7 +55,7 @@ function RegisterForCertificate({ busy, onRegister }: RegisterProps) {
     <>
       <p className="mb-2">{texts.whyRegister}</p>
       <form id="rf" method="post" onSubmit={onSubmit((fields) => onRegister(fields, check.current))}>
-        <div className="grid grid-cols-2 gap-x-3 max-[560px]:grid-cols-1">
+        <div className="grid grid-cols-2 gap-x-3 max-[561px]:grid-cols-1">
           <Field
             id="pFirst"
             label={texts.firstName}

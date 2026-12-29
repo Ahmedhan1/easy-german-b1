@@ -178,7 +178,7 @@ function Task({ keeper, level, task }: { keeper: LessonKeeper; level: string; ta
                   lang="de"
                   dir="ltr"
                   data-red={phrase}
-                  className={`${CHIP} cursor-pointer text-start font-latin text-ink hover:border-navy max-[900px]:min-h-10`}
+                  className={`${CHIP} cursor-pointer text-start font-latin text-ink hover:border-navy max-[901px]:min-h-10`}
                   onClick={() => field.current && change(insertPhrase(field.current, phrase))}
                 >
                   {phrase}

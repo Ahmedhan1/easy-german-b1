@@ -118,7 +118,7 @@ export function StoryStep({ unit, keeper, onScore }: StepProps) {
         translated={translated}
         onTranslate={() => setTranslated(!translated)}
       />
-      <div dir="ltr" className="grid grid-cols-3 gap-4.5 max-[760px]:grid-cols-1">
+      <div dir="ltr" className="grid grid-cols-3 gap-4.5 max-[761px]:grid-cols-1">
         {panels.map((panel, number) => (
           <div key={number} className="overflow-hidden rounded-3xl bg-kid-sky pb-3">
             <ScenePicture src={unit.c[number] ?? ""} height={600} className="rounded-none!" />

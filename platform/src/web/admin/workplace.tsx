@@ -82,7 +82,7 @@ export function Workplace({ staff, api, messages }: { staff: Staff; api: AdminAp
       />
       <main
         id="view"
-        className="mainA ms-60 p-6.5 max-[860px]:m-0 max-[860px]:p-3.5 print:m-0 print:p-0 [&_fieldset]:min-w-0"
+        className="mainA ms-60 p-6.5 max-[861px]:m-0 max-[861px]:p-3.5 print:m-0 print:p-0 [&_fieldset]:min-w-0"
       >
         {shown ? (
           <div key={shown.id}>

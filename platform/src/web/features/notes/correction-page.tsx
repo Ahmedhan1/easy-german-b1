@@ -127,7 +127,7 @@ function NoteCard({ note, number, work, isActive, isBusy, onListen, onDone, onAs
         )}
       </h4>
       {(wrong || right) && (
-        <div className="grid grid-cols-2 gap-2 max-[520px]:grid-cols-1">
+        <div className="grid grid-cols-2 gap-2 max-[521px]:grid-cols-1">
           {wrong && (
             <Side label={isRight ? texts.yourAnswer : texts.wrong} look="r bg-[#fff1f3]">
               <German

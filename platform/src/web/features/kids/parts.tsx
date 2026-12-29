@@ -167,7 +167,7 @@ export const ScenePicture = ({
   />
 );
 
-export const TWO = "grid grid-cols-[minmax(0,340px)_minmax(0,1fr)] items-center gap-[22px] max-[760px]:grid-cols-1";
+export const TWO = "grid grid-cols-[minmax(0,340px)_minmax(0,1fr)] items-center gap-[22px] max-[761px]:grid-cols-1";
 export const SIDE_BY_SIDE = "grid grid-cols-[repeat(auto-fit,minmax(min(260px,100%),1fr))] gap-4.5";
 
 export const Tip = ({
@@ -207,7 +207,7 @@ export const Icon = ({ name, className }: { name: keyof typeof ICONS; className:
 );
 
 export const BOX =
-  "mt-0 mb-6 max-w-none rounded-[30px] bg-white p-6 shadow-[0_6px_0_var(--color-kid-line)] max-[760px]:rounded-[26px] max-[760px]:px-3.5 max-[760px]:py-4";
+  "mt-0 mb-6 max-w-none rounded-[30px] bg-white p-6 shadow-[0_6px_0_var(--color-kid-line)] max-[761px]:rounded-[26px] max-[761px]:px-3.5 max-[761px]:py-4";
 
 /** Runs something a moment later, unless the child has left the page. */
 export function useLater() {

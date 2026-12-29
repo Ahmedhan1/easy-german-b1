@@ -81,7 +81,7 @@ export function CourseBar({
       hidden={isStep}
       className="cnav mb-3 [&:not([hidden])]:flex flex-wrap items-center gap-x-2 gap-y-1.5 rounded-xl border border-solid border-line bg-white px-2.5 py-2"
     >
-      <span className="cpos min-w-0 flex-[1_1_180px] text-[14px] text-muted *:text-ink max-[640px]:basis-full">
+      <span className="cpos min-w-0 flex-[1_1_180px] text-[14px] text-muted *:text-ink max-[641px]:basis-full">
         <b>{texts.of(level)}</b> · {number ? texts.place(lesson.w, number.at, number.of) : texts.extra(lesson.w)}
       </span>
       {before && (
@@ -96,7 +96,7 @@ export function CourseBar({
       )}
       <GoTo to={["learn", level]} variant="soft" arrow={false}>
         <Menu aria-hidden className="size-4 flex-none" />{" "}
-        <span className="cl max-[640px]:sr-only">{texts.outline}</span>
+        <span className="cl max-[641px]:sr-only">{texts.outline}</span>
       </GoTo>
       <Bookmark key={address} level={level} lesson={lesson} progress={progress} />
     </nav>
@@ -129,7 +129,7 @@ function Bookmark({
       }}
     >
       <Star aria-hidden className={`size-4 flex-none ${isSaved ? "fill-current" : ""}`} />
-      <span className="cl max-[640px]:sr-only">{label}</span>
+      <span className="cl max-[641px]:sr-only">{label}</span>
     </AppButton>
   );
 }

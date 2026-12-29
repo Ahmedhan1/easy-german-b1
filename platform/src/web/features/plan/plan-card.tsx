@@ -22,7 +22,7 @@ export function PlanCard({ host }: { host: AppHost }) {
   return (
     <AppCard
       id="dpToday"
-      className="my-3.5 grid grid-cols-[92px_1fr_auto] items-center gap-3.5 max-[560px]:grid-cols-[72px_1fr]"
+      className="my-3.5 grid grid-cols-[92px_1fr_auto] items-center gap-3.5 max-[561px]:grid-cols-[72px_1fr]"
     >
       <img src={`/${day.img}`} alt="" className="aspect-square w-full rounded-[14px] object-cover" />
       <div>
@@ -34,7 +34,7 @@ export function PlanCard({ host }: { host: AppHost }) {
         </h3>
         <span className="text-muted">{time(...minutesOf(day))}</span>
       </div>
-      <div className="max-[560px]:col-span-full *:w-full">
+      <div className="max-[561px]:col-span-full *:w-full">
         <AppButton variant="gold" data-go="plan">
           {texts.start}
         </AppButton>

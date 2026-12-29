@@ -163,9 +163,9 @@ export function SpellStep({ unit, keeper, onScore, onMessage }: StepProps) {
       <Bar done={at} all={words.length} />
       <form
         onSubmit={check}
-        className="mx-auto my-0 grid max-w-[640px] grid-cols-[minmax(0,220px)_minmax(0,1fr)] items-center gap-[22px] max-[760px]:grid-cols-1 max-[760px]:text-center"
+        className="mx-auto my-0 grid max-w-[640px] grid-cols-[minmax(0,220px)_minmax(0,1fr)] items-center gap-[22px] max-[761px]:grid-cols-1 max-[761px]:text-center"
       >
-        <div className="w-full overflow-hidden rounded-[22px] border-3 border-solid border-kid-line shadow-[0_5px_0_var(--color-kid-line)] max-[760px]:mx-auto max-[760px]:max-w-[220px]">
+        <div className="w-full overflow-hidden rounded-[22px] border-3 border-solid border-kid-line shadow-[0_5px_0_var(--color-kid-line)] max-[761px]:mx-auto max-[761px]:max-w-[220px]">
           <WordPicture word={word} />
         </div>
         <div>

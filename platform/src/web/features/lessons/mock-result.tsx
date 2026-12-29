@@ -30,13 +30,13 @@ export const TickList = ({ prefix, points, ticked, onTick }: TickListProps) =>
   points.map((point, index) => {
     const name = `${prefix}${index}`;
     return (
-      <label key={name} className="flex items-center gap-2 py-1 max-[900px]:min-h-9">
+      <label key={name} className="flex items-center gap-2 py-1 max-[901px]:min-h-9">
         <input
           type="checkbox"
           data-chk={name}
           checked={ticked[name] ?? false}
           onChange={(event) => onTick(name, event.target.checked)}
-          className="size-4.5 flex-none accent-navy max-[900px]:size-6"
+          className="size-4.5 flex-none accent-navy max-[901px]:size-6"
         />
         <German>{point}</German>
       </label>
@@ -137,7 +137,7 @@ export function MockResult({ sheet, exam, heading, onTick, onAgain, next, onNext
         <p className="mt-0 text-[14px] text-muted">{texts.selfHow}</p>
         <TickList prefix="w" points={writing.check} ticked={sheet.chk} onTick={onTick} />
         <details className="mt-2">
-          <summary className="cursor-pointer max-[900px]:py-2">{texts.model}</summary>
+          <summary className="cursor-pointer max-[901px]:py-2">{texts.model}</summary>
           <p lang="de" dir="ltr" className="de mt-1.5 mb-0 text-left font-latin whitespace-pre-wrap">
             {writing.model}
           </p>

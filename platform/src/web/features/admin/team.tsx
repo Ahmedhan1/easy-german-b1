@@ -230,7 +230,7 @@ export function TeamPage({ host, start }: { host: AdminHost; start: Member[] }) 
             <Cell label="طلاب">{member.students}</Cell>
             <Cell label="الحالة">{member.status === "active" ? "✅ شغال" : "⛔ موقوف"}</Cell>
             <Cell>
-              <div className="flex gap-1 max-[700px]:flex-wrap">
+              <div className="flex gap-1 max-[701px]:flex-wrap">
                 <AppButton
                   variant="soft"
                   data-tedit={member.id}

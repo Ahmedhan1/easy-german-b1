@@ -77,7 +77,7 @@ function FamilyRow({ app, chosen }: { app: StudentApp; chosen: string }) {
 const Loading = () => (
   <div
     aria-busy="true"
-    className="card flex items-center gap-2.5 rounded-[14px] bg-white p-5 text-muted max-[900px]:p-4"
+    className="card flex items-center gap-2.5 rounded-[14px] bg-white p-5 text-muted max-[901px]:p-4"
   >
     <span
       aria-hidden

@@ -119,7 +119,7 @@ export function SavedWords({ keeper }: { keeper: LessonKeeper }) {
   const words = keeper.deck();
   if (!words.length) return null;
   return (
-    <details className="card mt-3.5 rounded-[14px] bg-white p-5 shadow-[0_1px_2px_rgb(16_24_40/.05)] max-[900px]:p-4">
+    <details className="card mt-3.5 rounded-[14px] bg-white p-5 shadow-[0_1px_2px_rgb(16_24_40/.05)] max-[901px]:p-4">
       <summary className="cursor-pointer">
         <b className="inline-flex items-center gap-1.5">
           <Star aria-hidden className="size-4 flex-none" /> {texts.own} ({words.length})

@@ -245,12 +245,12 @@ export function Assistant({ isOpen, onToggle, loadPast, ...chat }: AssistantProp
         aria-expanded={isOpen}
         hidden={isOpen}
         onClick={() => onToggle(true)}
-        className="coach-btn mt-2.5 flex-none cursor-pointer items-center justify-start gap-2.5 rounded-full border-0 bg-navy py-1.5 ps-1.5 pe-3.5 text-[15px]/[1.2] font-semibold text-white max-[900px]:order-1 max-[900px]:m-0 max-[900px]:min-h-11 max-[900px]:py-1 max-[900px]:ps-1 max-[900px]:pe-1 [&:not([hidden])]:flex"
+        className="coach-btn mt-2.5 flex-none cursor-pointer items-center justify-start gap-2.5 rounded-full border-0 bg-navy py-1.5 ps-1.5 pe-3.5 text-[15px]/[1.2] font-semibold text-white max-[901px]:order-1 max-[901px]:m-0 max-[901px]:min-h-11 max-[901px]:py-1 max-[901px]:ps-1 max-[901px]:pe-1 [&:not([hidden])]:flex"
       >
         <span className="av relative grid size-9 flex-none place-items-center rounded-full bg-white text-navy after:absolute after:inset-e-0 after:bottom-0 after:size-2.5 after:rounded-full after:border-2 after:border-solid after:border-navy after:bg-[#22c55e] after:content-['']">
           <Bot aria-hidden className="size-5" />
         </span>
-        <span className="lbl max-[900px]:hidden">{name}</span>
+        <span className="lbl max-[901px]:hidden">{name}</span>
       </button>
       {wasOpen &&
         createPortal(
@@ -259,7 +259,7 @@ export function Assistant({ isOpen, onToggle, loadPast, ...chat }: AssistantProp
             role="dialog"
             aria-label={texts.title}
             hidden={!isOpen}
-            className={`coach fixed inset-e-5 bottom-5 z-[1003] h-[min(620px,calc(100vh-40px))] w-[min(410px,calc(100vw-32px))] flex-col overflow-hidden rounded-[22px] bg-white text-start text-[15px]/[1.6] text-ink scheme-light shadow-[0_30px_80px_rgb(11_18_34/.35),0_0_0_1px_rgb(11_18_34/.06)] max-[520px]:inset-0 max-[520px]:h-dvh max-[520px]:w-full max-[520px]:rounded-none print:hidden [&:not([hidden])]:flex ${isOpen ? "open" : ""}`}
+            className={`coach fixed inset-e-5 bottom-5 z-[1003] h-[min(620px,calc(100vh-40px))] w-[min(410px,calc(100vw-32px))] flex-col overflow-hidden rounded-[22px] bg-white text-start text-[15px]/[1.6] text-ink scheme-light shadow-[0_30px_80px_rgb(11_18_34/.35),0_0_0_1px_rgb(11_18_34/.06)] max-[521px]:inset-0 max-[521px]:h-dvh max-[521px]:w-full max-[521px]:rounded-none print:hidden [&:not([hidden])]:flex ${isOpen ? "open" : ""}`}
           >
             <header className="flex flex-none items-center gap-3 bg-navy py-3.5 ps-4 pe-3.5 text-white">
               <span className="grid size-[42px] flex-none place-items-center rounded-full border-[1.5px] border-solid border-white/35 bg-white/16">

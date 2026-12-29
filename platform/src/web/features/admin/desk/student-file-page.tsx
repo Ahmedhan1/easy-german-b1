@@ -104,7 +104,7 @@ function ChapterExercises({ host, file, book, chapter }: FileProps & { book: Ope
             title="افتح التمرين بإجاباته"
             data-op={`/api/me/books?to=${go}`}
             onClick={() => void openAsStudent(host, file.user.id, go)}
-            className={`cursor-pointer border-0 max-[900px]:min-h-11 ${look}`}
+            className={`cursor-pointer border-0 max-[901px]:min-h-11 ${look}`}
           >
             تمرين {number}: {points}
           </button>

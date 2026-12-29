@@ -1,4 +1,4 @@
-import { existsSync, readFileSync, statSync } from "node:fs";
+import { existsSync, globSync, readFileSync, statSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
 import { expect, it } from "vitest";
 
@@ -40,4 +40,19 @@ it.each([
     .filter((file) => /className=/.test(readFileSync(file, "utf8")))
     .map((file) => relative(WEB, file));
   expect(forgotten).toEqual([]);
+});
+
+/**
+ * `max-[900px]` of Tailwind means narrower than 900 pixels. The rules of the old site, and the sheets that are still shared,
+ * mean 900 and narrower: a window of exactly that width would get half of each. So it is written `max-[901px]`.
+ */
+it("ends its rules for narrow windows at the same pixel as the old site", () => {
+  const files = globSync("**/*.{ts,tsx,css}", { cwd: WEB });
+  const found = files.flatMap((file) =>
+    [...readFileSync(join(WEB, file), "utf8").matchAll(/max-\[(\d+)px\]/g)]
+      .filter(([, width]) => Number(width) % 10 === 0)
+      .map(([rule]) => `${file}: ${rule}`),
+  );
+  expect(files.length).toBeGreaterThan(100);
+  expect(found).toEqual([]);
 });

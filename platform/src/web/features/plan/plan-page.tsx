@@ -65,7 +65,7 @@ function Step({
   const Icon = stepIcon(step.k);
   return (
     <li
-      className={`dpT mb-2.5 grid grid-cols-[44px_1fr_auto] items-center gap-2.5 rounded-[14px] border bg-white p-3 max-[560px]:grid-cols-[44px_1fr] ${step.o ? "border-dashed border-line" : "border-solid border-transparent"} ${isDone ? "ok" : ""}`}
+      className={`dpT mb-2.5 grid grid-cols-[44px_1fr_auto] items-center gap-2.5 rounded-[14px] border bg-white p-3 max-[561px]:grid-cols-[44px_1fr] ${step.o ? "border-dashed border-line" : "border-solid border-transparent"} ${isDone ? "ok" : ""}`}
     >
       <button
         type="button"
@@ -94,7 +94,7 @@ function Step({
           </p>
         )}
       </div>
-      <div className="max-[560px]:col-span-full max-[560px]:*:w-full max-[560px]:has-[.plock]:*:justify-start">
+      <div className="max-[561px]:col-span-full max-[561px]:*:w-full max-[561px]:has-[.plock]:*:justify-start">
         <OpenStep step={step} isMain={!isDone} />
       </div>
     </li>

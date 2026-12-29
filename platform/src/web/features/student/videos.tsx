@@ -89,7 +89,7 @@ function TopicVideos({ topic, number }: { topic: Topic; number: number }) {
           </span>
         </Pill>
       </summary>
-      <div className="grid grid-cols-2 gap-4 px-5 pb-[18px] max-[700px]:grid-cols-1">
+      <div className="grid grid-cols-2 gap-4 px-5 pb-[18px] max-[701px]:grid-cols-1">
         {videos.map((video) => (
           <VideoCard key={video.id} video={video} />
         ))}
@@ -127,7 +127,7 @@ export function VideosPage({ host, topics, start }: { host: AppHost; topics: Top
                   title={open ? undefined : texts.locked}
                   aria-pressed={open ? name === level : undefined}
                   onClick={() => setLevel(name)}
-                  className={`inline-flex min-h-9 max-[900px]:min-h-11 cursor-pointer items-center gap-1 rounded-[9px] border-0 px-3.5 py-[7px] font-latin text-[14px] font-bold disabled:cursor-not-allowed ${
+                  className={`inline-flex min-h-9 max-[901px]:min-h-11 cursor-pointer items-center gap-1 rounded-[9px] border-0 px-3.5 py-[7px] font-latin text-[14px] font-bold disabled:cursor-not-allowed ${
                     name === level
                       ? "bg-white text-navy shadow-[0_1px_4px_rgb(15_22_38/.12)]"
                       : "bg-transparent text-muted"

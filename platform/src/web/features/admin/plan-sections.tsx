@@ -38,7 +38,7 @@ export function PlanSections({
   return (
     <div
       id="paCard"
-      className="card mb-6 scroll-mt-16 rounded-[14px] border border-t-5 border-solid border-transparent border-t-[#097366] bg-white p-5 max-[860px]:scroll-mt-32 max-[900px]:p-4"
+      className="card mb-6 scroll-mt-16 rounded-[14px] border border-t-5 border-solid border-transparent border-t-[#097366] bg-white p-5 max-[861px]:scroll-mt-32 max-[901px]:p-4"
     >
       <div className="flex items-baseline justify-between gap-3">
         <div>

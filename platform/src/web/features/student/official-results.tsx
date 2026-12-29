@@ -85,7 +85,7 @@ export function OfficialResults({ level }: { level: string }) {
           ref={form}
           id="offF"
           noValidate
-          className="mt-3 grid grid-cols-2 gap-4 max-[700px]:grid-cols-1"
+          className="mt-3 grid grid-cols-2 gap-4 max-[701px]:grid-cols-1"
           onSubmit={onSubmit(async (fields) => {
             if (!fields.passed) return setMessage(texts.choose);
             await send({ ...fields, passed: fields.passed === "1" }, texts.saved);

@@ -193,7 +193,7 @@ function UnitTop({ unit, step: current, open }: { unit: Unit; step: StepName; op
               data-hst={step}
               data-lgo={JSON.stringify(["hire", unit.id, step])}
               aria-current={step === current ? "step" : undefined}
-              className={`inline-flex min-h-10 flex-none cursor-pointer items-center gap-1.5 rounded-full border border-solid px-3 py-[7px] text-[14px] max-[900px]:min-h-11 ${step === current ? "on border-navy bg-navy text-white" : "border-line bg-white text-ink"} ${done ? "ok" : ""}`}
+              className={`inline-flex min-h-10 flex-none cursor-pointer items-center gap-1.5 rounded-full border border-solid px-3 py-[7px] text-[14px] max-[901px]:min-h-11 ${step === current ? "on border-navy bg-navy text-white" : "border-line bg-white text-ink"} ${done ? "ok" : ""}`}
             >
               <Icon aria-hidden className="size-4" /> {texts.steps[step]}
               {done && <b className={step === current ? "text-[#7ce0a8]" : "text-[#1f7a4d]"}>✓</b>}

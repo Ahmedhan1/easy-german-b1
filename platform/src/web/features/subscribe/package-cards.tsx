@@ -142,7 +142,7 @@ function PackageCard({ host, offer, choice }: { host: AppHost; offer: CoursePack
       ref={(element) => {
         if (choice) element?.scrollIntoView({ block: choice.child ? "center" : "start" });
       }}
-      className={`pk relative flex flex-col rounded-[14px] bg-white p-[18px] max-[700px]:flex-[0_0_78%] max-[700px]:snap-center ${
+      className={`pk relative flex flex-col rounded-[14px] bg-white p-[18px] max-[701px]:flex-[0_0_78%] max-[701px]:snap-center ${
         offer.highlight ? "border-2 border-gold shadow-[0_10px_26px_rgb(245_183_0/.16)]" : "border border-line"
       }`}
     >
@@ -216,7 +216,7 @@ export function PackageCards({ host, choice }: { host: AppHost; choice?: Choice 
   return (
     <>
       <CardTitle>{texts.packages}</CardTitle>
-      <div className="pkg grid grid-cols-[repeat(auto-fill,minmax(230px,1fr))] gap-3.5 max-[700px]:-mx-1 max-[700px]:flex max-[700px]:snap-x max-[700px]:snap-mandatory max-[700px]:overflow-x-auto max-[700px]:px-0.5 max-[700px]:pt-3 max-[700px]:pb-3">
+      <div className="pkg grid grid-cols-[repeat(auto-fill,minmax(230px,1fr))] gap-3.5 max-[701px]:-mx-1 max-[701px]:flex max-[701px]:snap-x max-[701px]:snap-mandatory max-[701px]:overflow-x-auto max-[701px]:px-0.5 max-[701px]:pt-3 max-[701px]:pb-3">
         {offers.map((offer) => (
           <PackageCard key={offer.id} host={host} offer={offer} choice={choice?.plan === offer.id ? choice : null} />
         ))}

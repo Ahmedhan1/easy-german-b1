@@ -50,7 +50,7 @@ export function RegisterForm({ hidden, kind, onKind, onResult }: RegisterFormPro
           {texts.parentIntro}
         </p>
       )}
-      <div className="grid grid-cols-2 gap-x-3 max-[520px]:grid-cols-1">
+      <div className="grid grid-cols-2 gap-x-3 max-[521px]:grid-cols-1">
         <Field
           id="rFirstI"
           label={texts.firstName}

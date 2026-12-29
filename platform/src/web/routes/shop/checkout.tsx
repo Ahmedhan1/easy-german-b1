@@ -103,7 +103,7 @@ function PaymentChoice({ abroad }: { abroad: boolean }) {
   return (
     <>
       <input type="hidden" name="method" value="whatsapp" />
-      <div className="my-3.5 grid grid-cols-2 gap-2.5 max-[420px]:grid-cols-1">
+      <div className="my-3.5 grid grid-cols-2 gap-2.5 max-[421px]:grid-cols-1">
         {ways.map(({ icon: Icon, title, hint }) => (
           <div key={title} className="flex min-w-0 items-center gap-2.5 rounded-[14px] border-2 border-line p-3">
             <Icon aria-hidden className="size-[22px] flex-none" />
@@ -130,7 +130,7 @@ function AccountSection({ catalog }: { catalog: Catalog }) {
             type="button"
             id="notMe"
             onClick={() => void signOutFor(HERE)}
-            className="cursor-pointer underline max-[900px]:min-h-11"
+            className="cursor-pointer underline max-[901px]:min-h-11"
           >
             {texts.notMe}
           </button>
@@ -226,7 +226,7 @@ function Checkout({ catalog }: { catalog: Catalog }) {
           );
         })}
       </ul>
-      <a href="/shop/" className="text-[14px] underline max-[900px]:min-h-11 max-[900px]:content-center">
+      <a href="/shop/" className="text-[14px] underline max-[901px]:min-h-11 max-[901px]:content-center">
         {texts.back}
       </a>
     </>
@@ -238,7 +238,7 @@ function Checkout({ catalog }: { catalog: Catalog }) {
         <AccountSection catalog={catalog} />
         <form id="cf" hidden={!user} onSubmit={place} className="grid gap-3.5">
           <Section badge={<NumberBadge>2</NumberBadge>} title={texts.contact}>
-            <div className="grid grid-cols-2 gap-2.5 max-[900px]:grid-cols-1">
+            <div className="grid grid-cols-2 gap-2.5 max-[901px]:grid-cols-1">
               <label className={LABEL}>
                 {texts.name}
                 <input name="name" required autoComplete="name" defaultValue={user?.name} className={INPUT} />
@@ -280,7 +280,7 @@ function Checkout({ catalog }: { catalog: Catalog }) {
                         aria-label={`${texts.remove} ${nameOf(item)}`}
                         data-rm={`${item.t}:${item.id}`}
                         onClick={() => remove(item)}
-                        className="min-h-6 cursor-pointer text-[13.5px] text-[#2a4bd7] max-[900px]:min-h-11"
+                        className="min-h-6 cursor-pointer text-[13.5px] text-[#2a4bd7] max-[901px]:min-h-11"
                       >
                         {texts.remove}
                       </button>

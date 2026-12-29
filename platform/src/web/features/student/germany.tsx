@@ -196,7 +196,7 @@ function StepCard({ step, guide, host, ticks, onTick }: StepCardProps) {
   return (
     <details
       id={`de-${step.id}`}
-      className="mb-3 rounded-[14px] bg-white p-5 wrap-anywhere shadow-[0_1px_2px_rgb(16_24_40/.05)] max-[900px]:p-4"
+      className="mb-3 rounded-[14px] bg-white p-5 wrap-anywhere shadow-[0_1px_2px_rgb(16_24_40/.05)] max-[901px]:p-4"
     >
       <summary className="flex cursor-pointer list-none flex-wrap items-center justify-between gap-x-2.5 gap-y-1.5">
         <b className="flex items-center gap-2 text-[18px]">
@@ -316,7 +316,7 @@ export function GermanyPage({ host, guide }: { host: AppHost; guide: Guide }) {
         {texts.title}
       </ViewTitle>
       <p className="text-muted">{texts.intro}</p>
-      <div role="tablist" className="mb-3.5 grid grid-cols-3 gap-4 max-[900px]:grid-cols-1">
+      <div role="tablist" className="mb-3.5 grid grid-cols-3 gap-4 max-[901px]:grid-cols-1">
         {guide.phases.map((item, index) => {
           const steps = stepsOf(item.id);
           const done = steps.filter(isDone).length;

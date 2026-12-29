@@ -42,7 +42,7 @@ export function Builder({ config }: { config: SiteConfig }) {
   };
   const row = "flex justify-between gap-3 py-1.5 text-[15px] text-muted";
   return (
-    <div className="grid grid-cols-[1.3fr_0.9fr] items-start gap-[22px] max-[900px]:grid-cols-1">
+    <div className="grid grid-cols-[1.3fr_0.9fr] items-start gap-[22px] max-[901px]:grid-cols-1">
       <Card className="min-w-0">
         <h3 className="mb-[0.5em] text-[19px]/[1.25] font-bold">{texts.title}</h3>
         <p className="mb-[1em] text-muted">{texts.lead}</p>
@@ -100,7 +100,7 @@ export function Builder({ config }: { config: SiteConfig }) {
           ))}
         </fieldset>
       </Card>
-      <Card id="sum" aria-live="polite" className="sticky top-[90px] max-[900px]:static">
+      <Card id="sum" aria-live="polite" className="sticky top-[90px] max-[901px]:static">
         <h3 className="mb-[0.5em] text-[19px]/[1.25] font-bold">{texts.total}</h3>
         <p className={row}>
           <span>{texts.levels}</span>

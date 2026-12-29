@@ -240,7 +240,7 @@ export function TestStep(props: StepProps) {
                   <button
                     type="button"
                     data-lgo={JSON.stringify(["hire", unit.id, step])}
-                    className="cursor-pointer border-0 bg-transparent p-0 text-navy underline max-[900px]:min-h-11"
+                    className="cursor-pointer border-0 bg-transparent p-0 text-navy underline max-[901px]:min-h-11"
                   >
                     {texts.steps[step]}
                   </button>

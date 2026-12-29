@@ -75,11 +75,11 @@ function Books({ catalog, single }: { catalog: Catalog; single: boolean }) {
         </a>
       </div>
       <h4 className="mt-4 mb-2.5 font-bold">{texts.bundles}</h4>
-      <div className="grid grid-cols-[repeat(auto-fill,minmax(190px,1fr))] gap-3 max-[700px]:-mx-1 max-[700px]:flex max-[700px]:snap-x max-[700px]:snap-mandatory max-[700px]:overflow-x-auto max-[700px]:px-0.5 max-[700px]:pt-1 max-[700px]:pb-3">
+      <div className="grid grid-cols-[repeat(auto-fill,minmax(190px,1fr))] gap-3 max-[701px]:-mx-1 max-[701px]:flex max-[701px]:snap-x max-[701px]:snap-mandatory max-[701px]:overflow-x-auto max-[701px]:px-0.5 max-[701px]:pt-1 max-[701px]:pb-3">
         {catalog.bundles.map((bundle) => (
           <article
             key={bundle.id}
-            className="sb flex flex-col gap-1.5 rounded-[14px] border border-line p-3.5 max-[700px]:flex-[0_0_62%] max-[700px]:snap-center"
+            className="sb flex flex-col gap-1.5 rounded-[14px] border border-line p-3.5 max-[701px]:flex-[0_0_62%] max-[701px]:snap-center"
           >
             <h4 className="m-0 text-[15px] font-bold">{localize(bundle.name)}</h4>
             <p className="mt-0 mb-[13.6px] text-[13.6px] text-muted">{texts.books(bundle.bands.length)}</p>

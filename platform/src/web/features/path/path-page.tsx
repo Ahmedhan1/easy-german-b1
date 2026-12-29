@@ -86,7 +86,7 @@ function PronunciationCourse() {
       href={`${language === "ar" ? "" : "/en"}/aussprache/`}
       target="_blank"
       rel="noopener"
-      className="card mb-3.5 flex items-center gap-3 rounded-[14px] bg-white p-5 text-ink no-underline shadow-[0_1px_2px_rgb(16_24_40/.05)] max-[900px]:p-4"
+      className="card mb-3.5 flex items-center gap-3 rounded-[14px] bg-white p-5 text-ink no-underline shadow-[0_1px_2px_rgb(16_24_40/.05)] max-[901px]:p-4"
     >
       <Mic aria-hidden className="size-6 flex-none" />
       <span>
@@ -120,7 +120,7 @@ function Skill({
   return (
     <Fold
       open={isOpen}
-      className={`${FOLD_CARD} lw px-5 py-4 max-[900px]:px-4 ${allDone ? "ok" : ""} ${isCurrent ? "cur" : ""}`}
+      className={`${FOLD_CARD} lw px-5 py-4 max-[901px]:px-4 ${allDone ? "ok" : ""} ${isCurrent ? "cur" : ""}`}
       summary={
         <>
           <Badge tone={allDone ? "done" : isCurrent ? "current" : "plain"}>
@@ -177,7 +177,7 @@ function Skill({
         </div>
         {lock.length > 0 && (
           <p className="mt-2.5 mb-0 text-[13.6px]">
-            <a href="#shop" data-go="shop" className="max-[900px]:leading-11">
+            <a href="#shop" data-go="shop" className="max-[901px]:leading-11">
               {texts.trial.more(lock.length)} – {texts.trial.subscribe} {arrow}
             </a>
           </p>

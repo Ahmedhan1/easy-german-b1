@@ -8,7 +8,7 @@ import type { StudentApp } from "./student-app";
 
 /* wide screens: a column beside the page; up to 900 px: a slim bar on top, five places at the bottom, the rest in a sheet */
 const ENTRY =
-  "mb-0.5 flex w-full cursor-pointer items-center gap-2.5 rounded-[10px] border-0 px-3 py-2.5 text-start text-[15px] leading-[normal] font-medium hover:bg-white/8 hover:text-white max-[900px]:m-0 max-[900px]:min-h-12 max-[900px]:min-w-0 max-[900px]:px-2.5 max-[900px]:py-2 max-[900px]:text-[14.5px] max-[900px]:leading-tight max-[900px]:wrap-break-word max-[900px]:whitespace-normal max-[900px]:hyphens-auto";
+  "mb-0.5 flex w-full cursor-pointer items-center gap-2.5 rounded-[10px] border-0 px-3 py-2.5 text-start text-[15px] leading-[normal] font-medium hover:bg-white/8 hover:text-white max-[901px]:m-0 max-[901px]:min-h-12 max-[901px]:min-w-0 max-[901px]:px-2.5 max-[901px]:py-2 max-[901px]:text-[14.5px] max-[901px]:leading-tight max-[901px]:wrap-break-word max-[901px]:whitespace-normal max-[901px]:hyphens-auto";
 const LOOK = {
   chosen: "on bg-white/8 text-white",
   open: "bg-transparent text-[#aeb8d0]",
@@ -16,8 +16,8 @@ const LOOK = {
 };
 const BADGE = "b rounded-full bg-danger px-[7px] text-[12px]/[1.6] text-white empty:hidden";
 const LINK =
-  "arcl mt-1 flex flex-none items-center gap-2.5 rounded-[10px] border border-solid border-transparent px-3 py-2.5 text-[15px] leading-[normal] font-semibold whitespace-nowrap text-[#ffd34d] no-underline hover:bg-[rgb(242_183_5/.12)] max-[900px]:col-span-full max-[900px]:mt-1 max-[900px]:min-h-12";
-const GRID = "max-[900px]:grid max-[900px]:grid-cols-[repeat(2,minmax(0,1fr))] max-[900px]:gap-1.5";
+  "arcl mt-1 flex flex-none items-center gap-2.5 rounded-[10px] border border-solid border-transparent px-3 py-2.5 text-[15px] leading-[normal] font-semibold whitespace-nowrap text-[#ffd34d] no-underline hover:bg-[rgb(242_183_5/.12)] max-[901px]:col-span-full max-[901px]:mt-1 max-[901px]:min-h-12";
+const GRID = "max-[901px]:grid max-[901px]:grid-cols-[repeat(2,minmax(0,1fr))] max-[901px]:gap-1.5";
 const LANGUAGES = [
   ["ar", "ع"],
   ["en", "EN"],
@@ -85,7 +85,7 @@ function Group({ app, group, chosen }: { app: StudentApp; group: MenuGroup; chos
   if (!group.isFolded)
     return (
       <>
-        <div className="ng mx-3 mt-3 mb-1 text-[11px] leading-[normal] font-bold tracking-[.08em] text-[#8a96b0] uppercase first:mt-0 max-[900px]:col-span-full max-[900px]:mx-1 max-[900px]:mt-2.5 max-[900px]:mb-0.5">
+        <div className="ng mx-3 mt-3 mb-1 text-[11px] leading-[normal] font-bold tracking-[.08em] text-[#8a96b0] uppercase first:mt-0 max-[901px]:col-span-full max-[901px]:mx-1 max-[901px]:mt-2.5 max-[901px]:mb-0.5">
           {texts.groups[group.title]}
         </div>
         {entries}
@@ -94,9 +94,9 @@ function Group({ app, group, chosen }: { app: StudentApp; group: MenuGroup; chos
   return (
     <details
       ref={box}
-      className="ngd group mt-1.5 border-0 border-t border-solid border-white/12 pt-1.5 max-[900px]:col-span-full"
+      className="ngd group mt-1.5 border-0 border-t border-solid border-white/12 pt-1.5 max-[901px]:col-span-full"
     >
-      <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between rounded-[10px] px-3 py-1 text-[14.5px] leading-[normal] font-semibold text-[#c9d3ee] hover:bg-white/6 max-[900px]:min-h-12 [&::-webkit-details-marker]:hidden after:ms-2 after:size-2 after:rotate-45 after:border-0 after:border-r-2 after:border-b-2 after:border-solid after:border-current after:content-[''] group-open:after:-rotate-135">
+      <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between rounded-[10px] px-3 py-1 text-[14.5px] leading-[normal] font-semibold text-[#c9d3ee] hover:bg-white/6 max-[901px]:min-h-12 [&::-webkit-details-marker]:hidden after:ms-2 after:size-2 after:rotate-45 after:border-0 after:border-r-2 after:border-b-2 after:border-solid after:border-current after:content-[''] group-open:after:-rotate-135">
         {texts.groups[group.title]}
       </summary>
       <div className={`ngi flex flex-col ${GRID}`}>{entries}</div>
@@ -124,10 +124,10 @@ function PlanChip({ app }: { app: StudentApp }) {
       title={text}
       dir="auto"
       onClick={() => app.navigation.open({ v: target })}
-      className={`mb-0.5 block min-h-8 w-full max-w-[46vw] cursor-pointer truncate rounded-[10px] border-0 bg-gold/14 px-3 py-[5px] text-start text-[13px] leading-[normal] font-bold text-[#ffd67a] max-[900px]:mb-0 max-[900px]:w-auto max-[900px]:min-w-0 max-[900px]:flex-[0_1_auto] max-[480px]:px-[9px] max-[480px]:text-[12px] max-[470px]:hidden`}
+      className={`mb-0.5 block min-h-8 w-full max-w-[46vw] cursor-pointer truncate rounded-[10px] border-0 bg-gold/14 px-3 py-[5px] text-start text-[13px] leading-[normal] font-bold text-[#ffd67a] max-[901px]:mb-0 max-[901px]:w-auto max-[901px]:min-w-0 max-[901px]:flex-[0_1_auto] max-[481px]:px-[9px] max-[481px]:text-[12px] max-[471px]:hidden`}
     >
       <PlanMark app={app} /> {start}
-      {rest && <span className="plr max-[480px]:hidden">{rest}</span>}
+      {rest && <span className="plr max-[481px]:hidden">{rest}</span>}
     </button>
   );
 }
@@ -143,10 +143,10 @@ function BellButton({ app }: { app: StudentApp }) {
       title={label}
       aria-label={label}
       onClick={() => app.navigation.open({ v: "alerts" })}
-      className="relative mx-2 mb-3 flex min-h-11 flex-none cursor-pointer items-center justify-center gap-2.5 rounded-xl border border-solid border-white/18 bg-transparent p-0 text-[14px] leading-[normal] font-semibold text-white hover:bg-white/8 max-[900px]:m-0 max-[900px]:w-11"
+      className="relative mx-2 mb-3 flex min-h-11 flex-none cursor-pointer items-center justify-center gap-2.5 rounded-xl border border-solid border-white/18 bg-transparent p-0 text-[14px] leading-[normal] font-semibold text-white hover:bg-white/8 max-[901px]:m-0 max-[901px]:w-11"
     >
       <Bell aria-hidden className="size-[19px]" />
-      <span className="max-[900px]:hidden">{texts.bell}</span>
+      <span className="max-[901px]:hidden">{texts.bell}</span>
       {open > 0 && (
         <span
           aria-hidden
@@ -165,7 +165,7 @@ function LanguageSwitch({ app }: { app: StudentApp }) {
     <div
       role="group"
       aria-label="Language"
-      className="lsw mx-2 mb-3.5 flex gap-1 max-[900px]:m-0 max-[900px]:ms-auto max-[900px]:flex-none max-[480px]:gap-[3px]"
+      className="lsw mx-2 mb-3.5 flex gap-1 max-[901px]:m-0 max-[901px]:ms-auto max-[901px]:flex-none max-[481px]:gap-[3px]"
     >
       {LANGUAGES.map(([name, label]) => (
         <button
@@ -175,7 +175,7 @@ function LanguageSwitch({ app }: { app: StudentApp }) {
           lang={name}
           aria-pressed={name === language}
           onClick={() => name !== language && app.changeLanguage(name)}
-          className={`m-0 flex flex-1 cursor-pointer items-center justify-center rounded-[10px] border border-solid border-transparent px-2 py-1.5 text-[13px] leading-[normal] font-semibold max-[900px]:min-h-11 max-[900px]:min-w-11 max-[900px]:flex-none max-[900px]:py-0 max-[900px]:text-[14px] max-[480px]:px-[5px] max-[480px]:text-[13px] ${name === language ? "on bg-white/14 text-white" : "bg-transparent text-[#aeb8d0] hover:bg-white/8 hover:text-white"}`}
+          className={`m-0 flex flex-1 cursor-pointer items-center justify-center rounded-[10px] border border-solid border-transparent px-2 py-1.5 text-[13px] leading-[normal] font-semibold max-[901px]:min-h-11 max-[901px]:min-w-11 max-[901px]:flex-none max-[901px]:py-0 max-[901px]:text-[14px] max-[481px]:px-[5px] max-[481px]:text-[13px] ${name === language ? "on bg-white/14 text-white" : "bg-transparent text-[#aeb8d0] hover:bg-white/8 hover:text-white"}`}
         >
           {label}
         </button>
@@ -202,7 +202,7 @@ function BottomBar({ app, chosen }: { app: StudentApp; chosen: string }) {
     <nav
       id="bnav"
       aria-label={texts.main}
-      className="bnav fixed inset-x-0 bottom-0 z-[1002] hidden grid-cols-[repeat(5,minmax(0,1fr))] border-0 border-t border-solid border-white/10 bg-deep px-1 pt-1 pb-[calc(4px+env(safe-area-inset-bottom))] max-[900px]:grid print:hidden"
+      className="bnav fixed inset-x-0 bottom-0 z-[1002] hidden grid-cols-[repeat(5,minmax(0,1fr))] border-0 border-t border-solid border-white/10 bg-deep px-1 pt-1 pb-[calc(4px+env(safe-area-inset-bottom))] max-[901px]:grid print:hidden"
     >
       {menu.bar.map((place) => {
         const Icon = place === "home" && menu.isDaily ? DAY_ICON : PLACE_ICONS[place];
@@ -272,19 +272,19 @@ export function SideMenu({
       ref={nav}
       id="nav"
       onKeyDown={onKeyDown}
-      className={`nav sticky top-0 flex h-screen flex-col overflow-auto bg-deep px-3 py-[18px] text-white print:hidden max-[900px]:z-50 max-[900px]:h-auto max-[900px]:min-h-14 max-[900px]:min-w-0 max-[900px]:flex-row max-[900px]:flex-nowrap max-[900px]:items-center max-[900px]:gap-2 max-[900px]:self-start max-[900px]:overflow-visible max-[900px]:px-2.5 max-[900px]:py-1.5 max-[480px]:gap-1.5 max-[480px]:px-2 ${hasBack ? "min-[901px]:pb-[84px] max-[900px]:pe-[116px] max-[380px]:pe-[62px]" : ""} ${isOpen ? "mopen" : ""}`}
+      className={`nav sticky top-0 flex h-screen flex-col overflow-auto bg-deep px-3 py-[18px] text-white print:hidden max-[901px]:z-50 max-[901px]:h-auto max-[901px]:min-h-14 max-[901px]:min-w-0 max-[901px]:flex-row max-[901px]:flex-nowrap max-[901px]:items-center max-[901px]:gap-2 max-[901px]:self-start max-[901px]:overflow-visible max-[901px]:px-2.5 max-[901px]:py-1.5 max-[481px]:gap-1.5 max-[481px]:px-2 ${hasBack ? "min-[901px]:pb-[84px] max-[901px]:pe-[116px] max-[381px]:pe-[62px]" : ""} ${isOpen ? "mopen" : ""}`}
     >
       <a
         href="/"
         aria-label="dabei Deutsch"
-        className={`max-[900px]:min-h-11 max-[900px]:flex-none max-[900px]:items-center max-[360px]:hidden ${hasBack ? "max-[900px]:hidden" : "max-[900px]:flex"}`}
+        className={`max-[901px]:min-h-11 max-[901px]:flex-none max-[901px]:items-center max-[361px]:hidden ${hasBack ? "max-[901px]:hidden" : "max-[901px]:flex"}`}
       >
         <img
           src="/assets/logo-dark.svg"
           alt="dabei Deutsch"
           width="147"
           height="38"
-          className="mx-2 mb-5 h-[38px] w-auto max-[900px]:m-0 max-[900px]:h-7 max-[900px]:flex-none max-[480px]:h-[22px]"
+          className="mx-2 mb-5 h-[38px] w-auto max-[901px]:m-0 max-[901px]:h-7 max-[901px]:flex-none max-[481px]:h-[22px]"
         />
       </a>
       <PlanChip app={app} />
@@ -296,9 +296,9 @@ export function SideMenu({
           id="navSheet"
           role="group"
           aria-label={texts.menu}
-          className={`navtabs flex flex-col ${GRID} max-[900px]:fixed max-[900px]:inset-x-0 max-[900px]:bottom-0 max-[900px]:z-[1001] max-[900px]:max-h-[min(80vh,680px)] max-[900px]:content-start max-[900px]:overflow-auto max-[900px]:scroll-pt-2 max-[900px]:scroll-pb-[calc(86px+env(safe-area-inset-bottom))] max-[900px]:rounded-t-[18px] max-[900px]:gap-1.5 max-[900px]:bg-deep max-[900px]:px-3 max-[900px]:pt-1.5 max-[900px]:pb-[calc(86px+env(safe-area-inset-bottom))] max-[900px]:shadow-[0_-12px_40px_rgb(0_0_0/.35)] max-[900px]:transition-[translate,visibility] max-[900px]:duration-220 ${isOpen ? "" : "max-[900px]:invisible max-[900px]:translate-y-[105%]"}`}
+          className={`navtabs flex flex-col ${GRID} max-[901px]:fixed max-[901px]:inset-x-0 max-[901px]:bottom-0 max-[901px]:z-[1001] max-[901px]:max-h-[min(80vh,680px)] max-[901px]:content-start max-[901px]:overflow-auto max-[901px]:scroll-pt-2 max-[901px]:scroll-pb-[calc(86px+env(safe-area-inset-bottom))] max-[901px]:rounded-t-[18px] max-[901px]:gap-1.5 max-[901px]:bg-deep max-[901px]:px-3 max-[901px]:pt-1.5 max-[901px]:pb-[calc(86px+env(safe-area-inset-bottom))] max-[901px]:shadow-[0_-12px_40px_rgb(0_0_0/.35)] max-[901px]:transition-[translate,visibility] max-[901px]:duration-220 ${isOpen ? "" : "max-[901px]:invisible max-[901px]:translate-y-[105%]"}`}
         >
-          <div className="mhead sticky -top-1.5 z-1 col-span-full hidden items-center justify-between bg-deep pt-2 pb-1 max-[900px]:flex">
+          <div className="mhead sticky -top-1.5 z-1 col-span-full hidden items-center justify-between bg-deep pt-2 pb-1 max-[901px]:flex">
             <b className="font-latin text-[17px] font-extrabold text-white">
               {texts.menu}
               <small className="ms-2.5 font-bold text-[#f6c453]">
@@ -332,14 +332,14 @@ export function SideMenu({
             type="button"
             data-logout=""
             onClick={() => app.host.signOut(false)}
-            className={`mout ${ENTRY} hidden bg-transparent text-[#fca5a5] max-[900px]:col-span-full max-[900px]:mt-2 max-[900px]:flex`}
+            className={`mout ${ENTRY} hidden bg-transparent text-[#fca5a5] max-[901px]:col-span-full max-[901px]:mt-2 max-[901px]:flex`}
           >
             <LogOut aria-hidden className="size-5 flex-none" /> {texts.signOut}
           </button>
         </div>
       )}
       {children}
-      <div className="foot mt-auto border-0 border-t border-solid border-white/8 pt-3.5 text-[13px] text-[#8c97b2] max-[900px]:hidden">
+      <div className="foot mt-auto border-0 border-t border-solid border-white/8 pt-3.5 text-[13px] text-[#8c97b2] max-[901px]:hidden">
         <span className="un">{account.user.name}</span>
         <br />
         <button
@@ -358,7 +358,7 @@ export function SideMenu({
           data-mclose=""
           aria-label={texts.close}
           onClick={close}
-          className="nscrim fixed inset-0 z-[1000] hidden cursor-default border-0 bg-[rgb(11_18_34/.55)] max-[900px]:block"
+          className="nscrim fixed inset-0 z-[1000] hidden cursor-default border-0 bg-[rgb(11_18_34/.55)] max-[901px]:block"
         />
       )}
       {!isBlocked && <BottomBar app={app} chosen={chosen} />}

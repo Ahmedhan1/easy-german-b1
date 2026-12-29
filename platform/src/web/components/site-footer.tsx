@@ -119,7 +119,7 @@ function Phones({ phones, message }: { phones: Phone[] | undefined; message: str
       target="_blank"
       rel="noopener"
       dir="ltr"
-      className="font-latin max-[900px]:flex! max-[900px]:min-h-11 max-[900px]:items-center rtl:text-end"
+      className="font-latin max-[901px]:flex! max-[901px]:min-h-11 max-[901px]:items-center rtl:text-end"
     >
       {number}
     </a>
@@ -147,7 +147,7 @@ export function SiteFooter({ start }: { start?: SiteConfig }) {
     <>
       <footer className="bg-footer pt-14 pb-7 text-[14.5px] text-on-footer [&_a]:block [&_a]:py-[3px] [&_a:hover]:text-white">
         <div className="mx-auto max-w-[1200px] px-[22px]">
-          <div className="grid grid-cols-[1.5fr_repeat(4,1fr)] gap-7 max-[800px]:grid-cols-2">
+          <div className="grid grid-cols-[1.5fr_repeat(4,1fr)] gap-7 max-[801px]:grid-cols-2">
             <div>
               <img src="/assets/logo-dark.svg" alt="dabei Deutsch" className="mb-3 h-10" />
               <p className="my-4">{texts.tagline}</p>
@@ -200,9 +200,9 @@ export function SiteFooter({ start }: { start?: SiteConfig }) {
           target="_blank"
           rel="noopener"
           aria-label="WhatsApp"
-          className="fixed end-5 bottom-5 z-60 grid  size-[58px] place-items-center rounded-full bg-whatsapp text-white shadow-fab max-[640px]:end-3.5 max-[640px]:bottom-3.5 in-[body:has(#cartBtn)]:bottom-[84px]! max-[640px]:size-[46px] max-[640px]:in-[body:has(input:focus)]:hidden"
+          className="fixed end-5 bottom-5 z-60 grid  size-[58px] place-items-center rounded-full bg-whatsapp text-white shadow-fab max-[641px]:end-3.5 max-[641px]:bottom-3.5 in-[body:has(#cartBtn)]:bottom-[84px]! max-[641px]:size-[46px] max-[641px]:in-[body:has(input:focus)]:hidden"
         >
-          <WhatsAppMark className="size-[30px] max-[640px]:size-6" />
+          <WhatsAppMark className="size-[30px] max-[641px]:size-6" />
         </a>
       )}
     </>

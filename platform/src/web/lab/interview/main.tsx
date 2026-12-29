@@ -120,12 +120,12 @@ function Preparation({ lab, onCall }: { lab: Lab | undefined; onCall: (call: Cal
   return (
     <section
       id="lsetup"
-      className={`${CARD} grid grid-cols-[minmax(0,220px)_minmax(0,1fr)] items-start gap-5 max-[640px]:grid-cols-1`}
+      className={`${CARD} grid grid-cols-[minmax(0,220px)_minmax(0,1fr)] items-start gap-5 max-[641px]:grid-cols-1`}
     >
       <div
         id="lpre"
         aria-hidden
-        className="aspect-4/5 overflow-hidden rounded-2xl bg-[#0e1629] shadow-[0_10px_30px_rgb(0_0_0/.35)] max-[640px]:mx-auto max-[640px]:w-[150px]"
+        className="aspect-4/5 overflow-hidden rounded-2xl bg-[#0e1629] shadow-[0_10px_30px_rgb(0_0_0/.35)] max-[641px]:mx-auto max-[641px]:w-[150px]"
       >
         {track && <img src={`/app/avatar/${faceOf(track.id)}.webp`} alt="" className="size-full object-cover" />}
       </div>

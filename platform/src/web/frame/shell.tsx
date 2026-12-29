@@ -144,12 +144,12 @@ function BackButton({ app, from, isHidden }: { app: StudentApp; from: string; is
       hidden={isMenuOpen || isHidden}
       aria-label={from ? `${texts.back}: ${from}` : texts.back}
       onClick={app.navigation.back}
-      className="fixed z-60 max-w-[216px] cursor-pointer items-center justify-center gap-2 rounded-full border border-solid border-white/35 bg-deep text-[15px] leading-normal font-semibold text-white hover:bg-navy focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-gold min-[901px]:inset-s-3 min-[901px]:bottom-3 min-[901px]:min-h-12 min-[901px]:w-[216px] min-[901px]:px-3.5 min-[901px]:py-2 min-[901px]:shadow-[0_0_0_14px_var(--color-deep)] max-[900px]:inset-e-2.5 max-[900px]:top-[7px] max-[900px]:z-51 max-[900px]:min-h-11 max-[900px]:min-w-11 max-[900px]:max-w-[44vw] max-[900px]:px-3 max-[900px]:py-1 max-[380px]:w-11 max-[380px]:p-1 print:hidden [&:not([hidden])]:inline-flex"
+      className="fixed z-60 max-w-[216px] cursor-pointer items-center justify-center gap-2 rounded-full border border-solid border-white/35 bg-deep text-[15px] leading-normal font-semibold text-white hover:bg-navy focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-gold min-[901px]:inset-s-3 min-[901px]:bottom-3 min-[901px]:min-h-12 min-[901px]:w-[216px] min-[901px]:px-3.5 min-[901px]:py-2 min-[901px]:shadow-[0_0_0_14px_var(--color-deep)] max-[901px]:inset-e-2.5 max-[901px]:top-[7px] max-[901px]:z-51 max-[901px]:min-h-11 max-[901px]:min-w-11 max-[901px]:max-w-[44vw] max-[901px]:px-3 max-[901px]:py-1 max-[381px]:w-11 max-[381px]:p-1 print:hidden [&:not([hidden])]:inline-flex"
     >
       <span aria-hidden className="text-[19px] text-gold">
         {language === "ar" ? "→" : "←"}
       </span>
-      <b className="max-[380px]:hidden">{texts.back}</b>
+      <b className="max-[381px]:hidden">{texts.back}</b>
     </button>
   );
 }
@@ -238,7 +238,7 @@ export function Shell({ app }: { app: StudentApp }) {
     <>
       {account.view && <ViewAsBar app={app} onChat={() => setChatOpen(true)} />}
       {isOffline && <WithoutServerBar />}
-      <div className="shell grid min-h-screen gap-0 grid-cols-[250px_minmax(0,1fr)] max-[900px]:grid-cols-[minmax(0,1fr)] max-[900px]:grid-rows-[auto_1fr]">
+      <div className="shell grid min-h-screen gap-0 grid-cols-[250px_minmax(0,1fr)] max-[901px]:grid-cols-[minmax(0,1fr)] max-[901px]:grid-rows-[auto_1fr]">
         <SideMenu app={app} chosen={isStep ? "home" : chosen} hasBack={hasBack} isBlocked={isBlocked}>
           {(isActive || account.view) && (
             <Assistant
@@ -260,7 +260,7 @@ export function Shell({ app }: { app: StudentApp }) {
           <main
             ref={view}
             id="view"
-            className={`main w-full max-w-[1150px] min-w-0 p-6.5 pb-24 max-[900px]:p-3.5 max-[900px]:pb-[calc(96px+env(safe-area-inset-bottom))]`}
+            className={`main w-full max-w-[1150px] min-w-0 p-6.5 pb-24 max-[901px]:p-3.5 max-[901px]:pb-[calc(96px+env(safe-area-inset-bottom))]`}
           >
             <Page app={app} />
           </main>

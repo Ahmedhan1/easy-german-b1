@@ -54,7 +54,7 @@ function Exercises({ task, see }: { task: ProgressTask; see: TabProps["see"] }) 
             title="افتح التمرين ده بإجاباته"
             data-ple={address}
             onClick={() => see(address)}
-            className={`cursor-pointer border-0 max-[900px]:min-h-11 ${look}`}
+            className={`cursor-pointer border-0 max-[901px]:min-h-11 ${look}`}
           >
             {text}
           </button>

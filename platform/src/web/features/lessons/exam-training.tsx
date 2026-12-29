@@ -223,7 +223,7 @@ function Overview({ keeper, level, exams }: { keeper: LessonKeeper; level: strin
                     href={u}
                     target="_blank"
                     rel="noopener"
-                    className="inline-flex items-center gap-1.5 text-navy max-[900px]:min-h-11"
+                    className="inline-flex items-center gap-1.5 text-navy max-[901px]:min-h-11"
                   >
                     <German>{t}</German> <ExternalLink aria-hidden className="size-4 flex-none" />
                   </a>

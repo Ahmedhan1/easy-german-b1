@@ -9,10 +9,10 @@ const VARIANTS = {
 };
 const SIZES = {
   normal: "rounded-xl px-[22px] py-[13px] text-base",
-  small: "rounded-[10px] px-3.5 py-2 text-sm max-[900px]:py-1.5",
+  small: "rounded-[10px] px-3.5 py-2 text-sm max-[901px]:py-1.5",
 };
 const BASE =
-  "inline-flex cursor-pointer items-center justify-center gap-2 whitespace-nowrap border-0 font-semibold leading-tight no-underline transition hover:-translate-y-px focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#2f6feb] disabled:pointer-events-none disabled:opacity-50 max-[900px]:min-h-11 max-[400px]:whitespace-normal";
+  "inline-flex cursor-pointer items-center justify-center gap-2 whitespace-nowrap border-0 font-semibold leading-tight no-underline transition hover:-translate-y-px focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#2f6feb] disabled:pointer-events-none disabled:opacity-50 max-[901px]:min-h-11 max-[401px]:whitespace-normal";
 
 export type ButtonStyle = { variant: keyof typeof VARIANTS; size?: keyof typeof SIZES; className?: string };
 

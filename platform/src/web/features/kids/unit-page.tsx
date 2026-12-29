@@ -44,12 +44,12 @@ function UnitTop({ unit }: { unit: UnitOutline }) {
   const { language } = useLanguage();
   const Back = language === "ar" ? ArrowRight : ArrowLeft;
   return (
-    <div className="kq-top mb-3.5 flex items-center gap-3 max-[900px]:sticky max-[900px]:top-14 max-[900px]:z-20 max-[900px]:-mx-3.5 max-[900px]:mb-2.5 max-[900px]:bg-[#f2f4f8] max-[900px]:px-3.5 max-[900px]:py-2">
+    <div className="kq-top mb-3.5 flex items-center gap-3 max-[901px]:sticky max-[901px]:top-14 max-[901px]:z-20 max-[901px]:-mx-3.5 max-[901px]:mb-2.5 max-[901px]:bg-[#f2f4f8] max-[901px]:px-3.5 max-[901px]:py-2">
       <button
         type="button"
         aria-label={texts.map}
         data-lgo={JSON.stringify(["kids"])}
-        className={`grid size-13 flex-none cursor-pointer place-items-center rounded-[18px] border-2 border-solid border-kid-line bg-white p-0 text-kid-blue shadow-[0_4px_0_var(--color-kid-line)] max-[900px]:size-[46px] ${FOCUS}`}
+        className={`grid size-13 flex-none cursor-pointer place-items-center rounded-[18px] border-2 border-solid border-kid-line bg-white p-0 text-kid-blue shadow-[0_4px_0_var(--color-kid-line)] max-[901px]:size-[46px] ${FOCUS}`}
       >
         <Back aria-hidden className="size-6" strokeWidth={3} />
       </button>
@@ -57,11 +57,11 @@ function UnitTop({ unit }: { unit: UnitOutline }) {
         <h2
           lang="de"
           dir="ltr"
-          className={`text-[clamp(23px,4.6vw,34px)] wrap-anywhere max-[900px]:text-[21px] rtl:text-right ${HEADING}`}
+          className={`text-[clamp(23px,4.6vw,34px)] wrap-anywhere max-[901px]:text-[21px] rtl:text-right ${HEADING}`}
         >
           {unit.t.de}
         </h2>
-        <small className="block text-[16px] text-kid-slate max-[900px]:text-[14px]">
+        <small className="block text-[16px] text-kid-slate max-[901px]:text-[14px]">
           {texts.unit} {unit.n}
           {language !== "de" && ` · ${unit.t[language]}`}
         </small>
@@ -106,14 +106,14 @@ function StepBox({
   children: ReactNode;
 }) {
   return (
-    <section data-kst={step} className={`${BOX} max-[900px]:scroll-mt-[130px] ${done ? "ok" : ""}`}>
+    <section data-kst={step} className={`${BOX} max-[901px]:scroll-mt-[130px] ${done ? "ok" : ""}`}>
       <header className="mb-4.5 flex items-center gap-3.5">
         <Icon
           name={icon}
-          className="size-14 flex-none rounded-[18px] bg-kid-sky p-[9px] max-[760px]:size-12 max-[760px]:p-[7px]"
+          className="size-14 flex-none rounded-[18px] bg-kid-sky p-[9px] max-[761px]:size-12 max-[761px]:p-[7px]"
         />
         <div>
-          <h3 className={`text-[23px] max-[760px]:text-[21px] ${HEADING}`}>{title}</h3>
+          <h3 className={`text-[23px] max-[761px]:text-[21px] ${HEADING}`}>{title}</h3>
           <p className="m-0 text-[17px] leading-[1.35] text-kid-slate">{about}</p>
         </div>
         {done && <span className="ms-auto text-[26px]">⭐</span>}
@@ -209,7 +209,7 @@ export function UnitPage({
   return (
     <>
       <UnitTop unit={unit} />
-      <nav aria-label={`${texts.unit} ${unit.n}`} className="mb-5 grid grid-cols-6 gap-2 max-[760px]:grid-cols-3">
+      <nav aria-label={`${texts.unit} ${unit.n}`} className="mb-5 grid grid-cols-6 gap-2 max-[761px]:grid-cols-3">
         {PAGE_NAMES.map((name) => (
           <button
             key={name}
@@ -217,7 +217,7 @@ export function UnitPage({
             data-pg={name}
             data-lgo={JSON.stringify(["kids", unit.id, name])}
             aria-current={name === page ? "page" : undefined}
-            className={`relative flex min-h-[84px] cursor-pointer flex-col items-center justify-center gap-1 rounded-[20px] border-0 px-1 py-2 font-kid text-[16px] leading-[1.15] font-bold max-[760px]:min-h-[76px] ${FOCUS} ${name === page ? "bg-kid-blue text-white shadow-[0_5px_0_var(--color-kid-navy)]" : "bg-white text-kid-ink shadow-[0_5px_0_var(--color-kid-line)]"}`}
+            className={`relative flex min-h-[84px] cursor-pointer flex-col items-center justify-center gap-1 rounded-[20px] border-0 px-1 py-2 font-kid text-[16px] leading-[1.15] font-bold max-[761px]:min-h-[76px] ${FOCUS} ${name === page ? "bg-kid-blue text-white shadow-[0_5px_0_var(--color-kid-navy)]" : "bg-white text-kid-ink shadow-[0_5px_0_var(--color-kid-line)]"}`}
           >
             <Icon name={name} className="size-9" />
             {texts.pages[name]}
@@ -232,7 +232,7 @@ export function UnitPage({
       <div ref={body} id="kdBody">
         {boxes}
       </div>
-      <div className="mt-1.5 mb-7.5 flex flex-wrap justify-between gap-3 max-[760px]:*:flex-1">
+      <div className="mt-1.5 mb-7.5 flex flex-wrap justify-between gap-3 max-[761px]:*:flex-1">
         <KidButton look="light" to={["kids"]}>
           {texts.map}
         </KidButton>

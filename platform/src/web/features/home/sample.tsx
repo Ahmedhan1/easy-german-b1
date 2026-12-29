@@ -75,7 +75,7 @@ export function Sample() {
       data-started={started || undefined}
       onFocus={start}
       onPointerDown={start}
-      className="sample relative isolate min-w-0 pb-[54px] max-[700px]:pb-[78px]"
+      className="sample relative isolate min-w-0 pb-[54px] max-[701px]:pb-[78px]"
     >
       <img
         src="/assets/photo/home.webp"
@@ -88,18 +88,18 @@ export function Sample() {
       <span
         dir="ltr"
         lang="de"
-        className="absolute top-5 left-5 rounded-[10px] bg-[#0b1222df] px-4 py-2.5 font-latin text-[13px] font-bold tracking-[0.14em] text-white max-[700px]:top-3 max-[700px]:left-3 max-[700px]:text-xs"
+        className="absolute top-5 left-5 rounded-[10px] bg-[#0b1222df] px-4 py-2.5 font-latin text-[13px] font-bold tracking-[0.14em] text-white max-[701px]:top-3 max-[701px]:left-3 max-[701px]:text-xs"
       >
         HÖREN · A1
       </span>
-      <figcaption className="absolute inset-x-[5%] bottom-0 grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3.5 rounded-[20px] bg-white px-[19px] py-4 leading-[1.4] shadow-[0_18px_38px_#1e2a441c,0_2px_3px_#1e2a4412] max-[700px]:inset-x-[3%] max-[700px]:gap-2.5 max-[700px]:p-3 max-[700px]:pe-7">
+      <figcaption className="absolute inset-x-[5%] bottom-0 grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3.5 rounded-[20px] bg-white px-[19px] py-4 leading-[1.4] shadow-[0_18px_38px_#1e2a441c,0_2px_3px_#1e2a4412] max-[701px]:inset-x-[3%] max-[701px]:gap-2.5 max-[701px]:p-3 max-[701px]:pe-7">
         <button
           type="button"
           id="samplePlay"
           aria-label={isPlaying ? texts.stop : texts.play}
           aria-pressed={isPlaying}
           onClick={play}
-          className={`${ROUND} size-[54px] bg-navy text-white aria-pressed:bg-[#2c3b60] max-[700px]:size-11`}
+          className={`${ROUND} size-[54px] bg-navy text-white aria-pressed:bg-[#2c3b60] max-[701px]:size-11`}
         >
           {isPlaying ? (
             <Square aria-hidden className="size-[22px] fill-current" />
@@ -111,7 +111,7 @@ export function Sample() {
           <small dir="ltr" className="block font-latin text-xs font-bold tracking-widest text-[#8a5e00]">
             BERLIN / 0{index + 1} — 03
           </small>
-          <b id="sampleText" lang="de" dir="ltr" className="my-1 block text-lg max-[700px]:text-[15px]">
+          <b id="sampleText" lang="de" dir="ltr" className="my-1 block text-lg max-[701px]:text-[15px]">
             {sentence?.german}
           </b>
           <span className="text-sm text-[#56607a]">{meaning}</span>

@@ -39,7 +39,7 @@ function LateStudents({ students, open }: { students: LateStudent[]; open: boole
     <details
       id="qLate"
       open={open}
-      className="card my-3.5 rounded-[14px] border border-solid border-[#f5c2c9] bg-white p-5 max-[900px]:p-4"
+      className="card my-3.5 rounded-[14px] border border-solid border-[#f5c2c9] bg-white p-5 max-[901px]:p-4"
     >
       <summary className="flex min-h-11 cursor-pointer items-center">
         <b>⚠️ طلاب متأخرين في الواجبات ({students.length})</b>
@@ -147,7 +147,7 @@ function HandInCard({ host, handIn, onDone }: { host: AdminHost; handIn: HandIn;
         </details>
       )}
       <MachineBox marks={ai} spoken={SPOKEN} />
-      <div className="mt-2 grid grid-cols-[120px_1fr_auto] items-center gap-3 max-[860px]:grid-cols-1">
+      <div className="mt-2 grid grid-cols-[120px_1fr_auto] items-center gap-3 max-[861px]:grid-cols-1">
         <input
           type="number"
           min="0"
@@ -210,7 +210,7 @@ function ExamMarks({ host, exam, onMarked }: { host: AdminHost; exam: LevelExam;
     await onMarked();
   }
   return (
-    <div className="mt-2 grid grid-cols-[110px_110px_1fr_auto] items-center gap-3 max-[860px]:grid-cols-1">
+    <div className="mt-2 grid grid-cols-[110px_110px_1fr_auto] items-center gap-3 max-[861px]:grid-cols-1">
       <input
         type="number"
         min="0"

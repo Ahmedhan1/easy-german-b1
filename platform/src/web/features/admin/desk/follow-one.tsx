@@ -23,7 +23,7 @@ import {
 import { nextSession, type TrainerBook } from "./trainer-book";
 import { NextSessionCard } from "./trainer-book-page";
 
-export const CARD = "card rounded-[14px] bg-white p-5 max-[900px]:p-4 print:break-inside-avoid";
+export const CARD = "card rounded-[14px] bg-white p-5 max-[901px]:p-4 print:break-inside-avoid";
 const KIDS_UNITS = 24;
 const FIRST_OPEN = 12;
 const FIRST_LATE = 6;
@@ -252,7 +252,7 @@ function Report({
         ))}
       </div>
       <NextBookSession host={host} followed={followed} />
-      <div className="grid grid-cols-2 gap-3.5 max-[800px]:grid-cols-1">
+      <div className="grid grid-cols-2 gap-3.5 max-[801px]:grid-cols-1">
         <div className={CARD}>
           <h3 className="mt-0">✅ عمل إيه النهارده</h3>
           {today.length ? (

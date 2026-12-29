@@ -117,7 +117,7 @@ const LOOKS = {
     name: "ok",
     box: `gap-x-5 pt-2.5 pb-0.5 ${LINE}`,
     dot: "top-3 border-[#e3f2ea] bg-[#e3f2ea] text-[#146340]",
-    about: "flex-[1_1_200px] max-[560px]:flex-[1_1_100%]",
+    about: "flex-[1_1_200px] max-[561px]:flex-[1_1_100%]",
     title: "text-[16px] font-medium text-muted",
     button:
       "min-h-11 cursor-pointer border-0 bg-transparent px-0 py-[9px] text-[14px] font-medium text-navy underline decoration-[#c6cfdd] underline-offset-5 disabled:opacity-50",
@@ -140,7 +140,7 @@ const LOOKS = {
   },
 };
 const NOW_BUTTON =
-  "min-h-[50px] min-w-[150px] text-[16px] max-[900px]:min-h-[50px] max-[560px]:w-full max-[560px]:flex-auto";
+  "min-h-[50px] min-w-[150px] text-[16px] max-[901px]:min-h-[50px] max-[561px]:w-full max-[561px]:flex-auto";
 
 interface StepProps {
   step: DayStep;
@@ -392,12 +392,12 @@ function DayHead({ plan, name }: { plan: DayPlan; name: string }) {
   return (
     <section
       id="tdHead"
-      className="mb-3 grid grid-cols-[96px_1fr] items-center gap-x-3.5 gap-y-3 rounded-[14px] bg-navy p-4 text-white max-[560px]:grid-cols-[72px_1fr]"
+      className="mb-3 grid grid-cols-[96px_1fr] items-center gap-x-3.5 gap-y-3 rounded-[14px] bg-navy p-4 text-white max-[561px]:grid-cols-[72px_1fr]"
     >
       <img
         src={`/${day.img}`}
         alt=""
-        className="size-24 rounded-[10px] object-cover max-[560px]:size-[72px]"
+        className="size-24 rounded-[10px] object-cover max-[561px]:size-[72px]"
         width={96}
         height={96}
       />

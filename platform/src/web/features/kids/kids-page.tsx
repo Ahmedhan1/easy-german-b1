@@ -77,7 +77,7 @@ function UnitCard({
       <span className="absolute start-2.5 top-2.5 grid h-10 min-w-10 place-items-center rounded-[14px] bg-white px-2 text-[20px] font-extrabold text-kid-blue shadow-[0_3px_0_#0002]">
         {locked ? <Lock role="img" aria-label={texts.locked} className="size-5" /> : unit.n}
       </span>
-      <German className="px-2.5 pt-3 text-[20px] leading-[1.2] font-extrabold wrap-anywhere max-[760px]:text-[18px]">
+      <German className="px-2.5 pt-3 text-[20px] leading-[1.2] font-extrabold wrap-anywhere max-[761px]:text-[18px]">
         {unit.t.de}
       </German>
       <small className="px-2.5 text-[16px] text-kid-slate">
@@ -134,15 +134,15 @@ function Welcome({
 }) {
   const texts = useTexts(KIDS_TEXTS);
   return (
-    <section className="kd-hero mb-[26px] grid max-w-none grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] overflow-hidden rounded-[32px] bg-white p-0 shadow-[0_6px_0_var(--color-kid-line)] max-[760px]:grid-cols-1">
+    <section className="kd-hero mb-[26px] grid max-w-none grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] overflow-hidden rounded-[32px] bg-white p-0 shadow-[0_6px_0_var(--color-kid-line)] max-[761px]:grid-cols-1">
       <img
         src={unit.img}
         alt=""
         width={800}
         height={600}
-        className="block h-full min-h-[270px] w-full object-cover max-[760px]:aspect-16/10 max-[760px]:h-auto max-[760px]:min-h-0"
+        className="block h-full min-h-[270px] w-full object-cover max-[761px]:aspect-16/10 max-[761px]:h-auto max-[761px]:min-h-0"
       />
-      <div className="flex flex-col items-start justify-center gap-3 p-[26px] max-[760px]:p-4.5">
+      <div className="flex flex-col items-start justify-center gap-3 p-[26px] max-[761px]:p-4.5">
         <h2 className={`text-[clamp(24px,3.4vw,34px)] ${HEADING}`}>{texts.welcome(name)}</h2>
         <div className="kq-chips flex flex-wrap gap-2">
           <span className={`bg-[#fff3cc] text-[#6b4b00] ${CHIP}`}>
@@ -245,7 +245,7 @@ function UnitMap({
               />
             )}
           </div>
-          <div className="grid grid-cols-[repeat(auto-fill,minmax(215px,1fr))] gap-5 max-[760px]:grid-cols-2 max-[760px]:gap-3.5">
+          <div className="grid grid-cols-[repeat(auto-fill,minmax(215px,1fr))] gap-5 max-[761px]:grid-cols-2 max-[761px]:gap-3.5">
             {units.map(
               (unit, number) =>
                 unit.lv === level && (

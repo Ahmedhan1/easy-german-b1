@@ -17,7 +17,7 @@ const VIEWS = [
 const DOTS = ["bg-[#ff6159]", "bg-[#ffbd2e]", "bg-[#28c840]"];
 
 export const tabClass =
-  "flex cursor-pointer items-center gap-1.5 rounded-[10px] border-0 bg-transparent px-4 py-2 text-[15px] font-semibold text-muted aria-pressed:bg-white aria-pressed:text-ink aria-pressed:shadow-card max-[900px]:min-h-11";
+  "flex cursor-pointer items-center gap-1.5 rounded-[10px] border-0 bg-transparent px-4 py-2 text-[15px] font-semibold text-muted aria-pressed:bg-white aria-pressed:text-ink aria-pressed:shadow-card max-[901px]:min-h-11";
 export const tabsClass = "mx-auto mb-[34px] flex w-fit flex-wrap justify-center gap-1.5 rounded-[14px] bg-soft p-1.5";
 
 function Picture({ name, label }: { name: string; label: string }) {
@@ -78,7 +78,7 @@ export function Tour() {
           ))}
         </div>
         {view && (
-          <div className="grid grid-cols-[0.9fr_1.1fr] items-center gap-12 max-[900px]:grid-cols-1">
+          <div className="grid grid-cols-[0.9fr_1.1fr] items-center gap-12 max-[901px]:grid-cols-1">
             <div className="min-w-0">
               <h3 className="text-[26px]/[1.25] font-bold">{view.title}</h3>
               <ul className="mt-3.5 mb-[22px]">

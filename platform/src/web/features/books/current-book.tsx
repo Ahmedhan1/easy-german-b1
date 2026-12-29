@@ -47,7 +47,7 @@ export function CurrentBookCard({
   const { book, isNew, done, chapters, others, shelf } = current;
   return (
     <AppCard id="contC" aria-label={texts.label} className="my-3.5">
-      <div className="flex items-start gap-4 max-[520px]:gap-3">
+      <div className="flex items-start gap-4 max-[521px]:gap-3">
         <a {...placeOf(book)} tabIndex={-1}>
           <img
             src={book.cover}
@@ -55,14 +55,14 @@ export function CurrentBookCard({
             width={112}
             height={159}
             decoding="async"
-            className="block h-[159px] w-28 rounded-lg bg-[#e9ecf4] object-cover shadow-[0_8px_22px_rgb(20_30_60/.25)] max-[520px]:h-[131px] max-[520px]:w-[92px]"
+            className="block h-[159px] w-28 rounded-lg bg-[#e9ecf4] object-cover shadow-[0_8px_22px_rgb(20_30_60/.25)] max-[521px]:h-[131px] max-[521px]:w-[92px]"
           />
         </a>
         <div className="flex min-w-0 flex-1 flex-col gap-1.5">
           <span className="flex items-center gap-1.5 text-[14px] font-bold text-[#8a5a00]">
             <BookOpen aria-hidden className="size-[18px]" /> {texts.label}
           </span>
-          <h3 className="m-0 text-[20px]/[1.4] text-[#1d3f94] max-[520px]:text-[18px]">
+          <h3 className="m-0 text-[20px]/[1.4] text-[#1d3f94] max-[521px]:text-[18px]">
             <BookName book={book} />
           </h3>
           {book.chapter && (
@@ -80,7 +80,7 @@ export function CurrentBookCard({
               </small>
             </>
           )}
-          <div className="mt-1 flex flex-wrap gap-2 max-[520px]:*:flex-auto">
+          <div className="mt-1 flex flex-wrap gap-2 max-[521px]:*:flex-auto">
             <a {...placeOf(book)} className={`btn gold ${appButton("gold")}`}>
               {isNew ? texts.start : texts.goOn}
             </a>

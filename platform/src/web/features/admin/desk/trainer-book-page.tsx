@@ -161,7 +161,7 @@ export function TrainerBookPage({ book, place }: { book: TrainerBook; place: str
           </AppButton>
         ))}
       </fieldset>
-      <div className="card mb-3 flex flex-wrap items-center gap-2 rounded-[14px] bg-white p-5 max-[900px]:p-4">
+      <div className="card mb-3 flex flex-wrap items-center gap-2 rounded-[14px] bg-white p-5 max-[901px]:p-4">
         <b>الكتاب كامل:</b>
         <BothFiles book={book} name={open.name} volume={volume} language={language} />
         <File href={planFile(volume)} variant="soft">

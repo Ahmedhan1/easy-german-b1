@@ -237,7 +237,7 @@ function PaymentFromAbroad(props: PaymentProps) {
         </div>
         {pay && (
           <>
-            <div role="tablist" className="my-3.5 grid grid-cols-2 gap-2.5 max-[420px]:grid-cols-1">
+            <div role="tablist" className="my-3.5 grid grid-cols-2 gap-2.5 max-[421px]:grid-cols-1">
               {ways.map(({ id, icon: Icon, title, hint }) => (
                 <button
                   key={id}

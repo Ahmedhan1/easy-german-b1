@@ -205,13 +205,13 @@ function VideoWithTranscript({ video }: { video: Unit["video"] }) {
           )}
         </div>
         <div className="my-2 flex flex-wrap items-center gap-1.5 text-[14px]">
-          <label className="inline-flex items-center gap-1.5 max-[900px]:min-h-11">
+          <label className="inline-flex items-center gap-1.5 max-[901px]:min-h-11">
             <input
               type="checkbox"
               id="hzF"
               checked={follows}
               onChange={({ target }) => setFollows(target.checked)}
-              className="size-4.5 accent-navy max-[900px]:size-6"
+              className="size-4.5 accent-navy max-[901px]:size-6"
             />
             {texts.video.follow}
           </label>

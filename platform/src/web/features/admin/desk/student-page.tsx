@@ -85,7 +85,7 @@ function Header({ host, student, tab, open }: Pick<TabProps, "host" | "student" 
   return (
     <header
       id="dkH"
-      className="sticky top-0 z-20 mb-3.5 rounded-[18px] bg-[#1e2a44] px-4 py-3 text-white max-[860px]:static print:hidden"
+      className="sticky top-0 z-20 mb-3.5 rounded-[18px] bg-[#1e2a44] px-4 py-3 text-white max-[861px]:static print:hidden"
     >
       <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
         <button
@@ -118,7 +118,7 @@ function Header({ host, student, tab, open }: Pick<TabProps, "host" | "student" 
           </a>
         )}
       </div>
-      <div role="tablist" className="tb mt-2 flex gap-1.5 overflow-x-auto [scrollbar-width:none] max-[860px]:flex-wrap">
+      <div role="tablist" className="tb mt-2 flex gap-1.5 overflow-x-auto [scrollbar-width:none] max-[861px]:flex-wrap">
         {TABS.map((name) => {
           const isOpen = name === tab;
           return (
@@ -129,7 +129,7 @@ function Header({ host, student, tab, open }: Pick<TabProps, "host" | "student" 
               aria-selected={isOpen}
               data-t={name}
               onClick={() => open(name)}
-              className={`min-h-11 flex-none cursor-pointer rounded-xl border-0 px-4 py-2 text-[15px] font-bold max-[860px]:flex-auto max-[860px]:px-3 ${isOpen ? "on bg-gold text-[#1d1400]" : "bg-[#2c3b60] text-[#dde5fa]"}`}
+              className={`min-h-11 flex-none cursor-pointer rounded-xl border-0 px-4 py-2 text-[15px] font-bold max-[861px]:flex-auto max-[861px]:px-3 ${isOpen ? "on bg-gold text-[#1d1400]" : "bg-[#2c3b60] text-[#dde5fa]"}`}
             >
               {NAMES[name]}
               {!!counts[name] && (

@@ -298,7 +298,7 @@ function AboutCourse({ path, course }: { path: LearningPath; course: Course }) {
       arrow={false}
       gap="gap-1.5"
       open={course.percent === 0}
-      className={`${FOLD_CARD} cov p-5 max-[900px]:p-4`}
+      className={`${FOLD_CARD} cov p-5 max-[901px]:p-4`}
       summary={
         <b className="flex items-center gap-1.5">
           <GraduationCap aria-hidden className="size-5" /> {texts.about}

@@ -114,7 +114,7 @@ export function Practice({
     setReviewed(false);
   };
   return (
-    <details className="card ivDrill my-3.5 rounded-[14px] border-0 border-s-4 border-solid border-gold bg-white p-5 shadow-[0_1px_2px_rgb(16_24_40/.05)] max-[900px]:p-4 print:hidden">
+    <details className="card ivDrill my-3.5 rounded-[14px] border-0 border-s-4 border-solid border-gold bg-white p-5 shadow-[0_1px_2px_rgb(16_24_40/.05)] max-[901px]:p-4 print:hidden">
       <summary className="cursor-pointer py-2 font-bold">{recommended ? texts.recommended : texts.title}</summary>
       <p className="text-muted">{texts.about}</p>
       <select

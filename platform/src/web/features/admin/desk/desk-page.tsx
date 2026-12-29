@@ -206,7 +206,7 @@ export function DeskPage({ host, start }: { host: AdminHost; start: Desk }) {
           </div>
         )}
       </fieldset>
-      <div className="dkG grid grid-cols-[repeat(auto-fill,minmax(330px,1fr))] gap-3.5 max-[860px]:grid-cols-1">
+      <div className="dkG grid grid-cols-[repeat(auto-fill,minmax(330px,1fr))] gap-3.5 max-[861px]:grid-cols-1">
         {shown.map((student) => (
           <StudentCard key={student.id} host={host} student={student} />
         ))}

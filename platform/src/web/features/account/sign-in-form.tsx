@@ -41,7 +41,7 @@ export function SignInForm({ hidden, onResult, onForgot, resetUnavailable }: Sig
         {texts.signIn}
       </Button>
       <p className="mt-2.5 text-sm">
-        <button id="fgLink" type="button" onClick={onForgot} className="cursor-pointer underline max-[900px]:min-h-11">
+        <button id="fgLink" type="button" onClick={onForgot} className="cursor-pointer underline max-[901px]:min-h-11">
           {texts.forgotLink}
         </button>
       </p>

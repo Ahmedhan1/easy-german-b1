@@ -88,7 +88,7 @@ function TopicOfTheDay({ topic, level }: { topic: Topic; level: string }) {
       type="button"
       id="mgHero"
       {...opens(article)}
-      className="group relative mb-[22px] block min-h-[340px] w-full cursor-pointer overflow-hidden rounded-[22px] border-0 bg-[#0b1222] p-0 text-start text-[16px]/[1.6] text-white after:absolute after:inset-0 after:bg-linear-to-b after:from-[#0b1222]/5 after:from-20% after:to-[#0b1222]/90 after:to-78% focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-gold max-[600px]:min-h-[420px]"
+      className="group relative mb-[22px] block min-h-[340px] w-full cursor-pointer overflow-hidden rounded-[22px] border-0 bg-[#0b1222] p-0 text-start text-[16px]/[1.6] text-white after:absolute after:inset-0 after:bg-linear-to-b after:from-[#0b1222]/5 after:from-20% after:to-[#0b1222]/90 after:to-78% focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-gold max-[601px]:min-h-[420px]"
     >
       <img
         src={article.img}
@@ -96,7 +96,7 @@ function TopicOfTheDay({ topic, level }: { topic: Topic; level: string }) {
         fetchPriority="high"
         className="absolute inset-0 size-full object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-103"
       />
-      <div className="absolute inset-x-0 bottom-0 z-1 flex flex-col gap-2 px-[22px] pt-5 pb-[22px] max-[600px]:p-4">
+      <div className="absolute inset-x-0 bottom-0 z-1 flex flex-col gap-2 px-[22px] pt-5 pb-[22px] max-[601px]:p-4">
         <span className="self-start rounded-full bg-gold px-3 py-1 text-[13.6px] font-bold text-[#0b1222]">
           {texts.today}
         </span>

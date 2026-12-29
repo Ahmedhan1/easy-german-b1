@@ -163,7 +163,7 @@ function OneQuestion({
   const why = answerKey?.x ?? question.x;
   return (
     <div
-      className={`qz card mb-2.5 rounded-[14px] border-solid bg-white p-5 max-[900px]:p-4 ${right === undefined ? "" : "done"}`}
+      className={`qz card mb-2.5 rounded-[14px] border-solid bg-white p-5 max-[901px]:p-4 ${right === undefined ? "" : "done"}`}
       data-order={ordering ? 1 : undefined}
       data-rf={question.t === "rf" ? 1 : undefined}
       data-a={ordering || byServer ? undefined : question.a}

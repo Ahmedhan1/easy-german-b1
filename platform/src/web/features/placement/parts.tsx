@@ -142,7 +142,7 @@ export function QuestionForm({ questions, numbered, onAnswers }: QuestionFormPro
                 key={option}
                 className="flex cursor-pointer items-center gap-2 rounded-xl border-2 border-line bg-white px-3.5 py-[9px] font-latin text-[17px] has-checked:border-gold has-checked:bg-[#fff6d6] has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-[#2f6feb]"
               >
-                <input type="radio" name={`q${index}`} value={option} className="accent-navy max-[900px]:size-6" />
+                <input type="radio" name={`q${index}`} value={option} className="accent-navy max-[901px]:size-6" />
                 {question.o[option]}
               </label>
             ))}

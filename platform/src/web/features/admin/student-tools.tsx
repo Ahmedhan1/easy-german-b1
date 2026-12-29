@@ -26,7 +26,7 @@ export function NewStudent({ host, onCreated }: { host: AdminHost; onCreated: ()
   return (
     <details
       id="newStu"
-      className="card mb-2.5 rounded-[14px] border border-solid border-transparent bg-white p-5 max-[900px]:p-4"
+      className="card mb-2.5 rounded-[14px] border border-solid border-transparent bg-white p-5 max-[901px]:p-4"
     >
       <summary className="cursor-pointer font-bold">➕ إنشاء حساب طالب (بيع يدوي أو تجربة)</summary>
       <p className={`text-muted ${SMALL}`}>

@@ -115,14 +115,14 @@ export function LevelBar({
               type="button"
               disabled
               title={texts.locked}
-              className="lvlock inline-flex items-center gap-1 border-0 bg-transparent px-3.5 py-[9px] text-[14px] font-semibold text-muted max-[900px]:min-h-11"
+              className="lvlock inline-flex items-center gap-1 border-0 bg-transparent px-3.5 py-[9px] text-[14px] font-semibold text-muted max-[901px]:min-h-11"
             >
               <Lock aria-hidden className="size-3.5" /> {name} <span className="sr-only">{texts.locked}</span>
             </button>
           ),
         )}
         {levels.some(({ open }) => !open) && (
-          <a href="#shop" data-go="shop" className="px-1 text-[14px] text-navy max-[900px]:leading-11">
+          <a href="#shop" data-go="shop" className="px-1 text-[14px] text-navy max-[901px]:leading-11">
             {texts.packages}
           </a>
         )}

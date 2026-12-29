@@ -95,7 +95,7 @@ export function StepBar({
       className={`btn as inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-[10px] border border-solid px-3.5 py-[9px] text-[14px] font-semibold ${isStep ? "border-[#6b7ba6] bg-transparent text-white" : "border-[#c9d3e4] bg-white text-[#23408e]"}`}
     >
       <MessageCircle aria-hidden className="size-4 flex-none" />
-      <span className={isStep ? "max-[560px]:sr-only" : ""}>{texts.ask}</span>
+      <span className={isStep ? "max-[561px]:sr-only" : ""}>{texts.ask}</span>
     </button>
   );
   if (!isStep)
@@ -111,15 +111,15 @@ export function StepBar({
     <nav
       id="stepBar"
       aria-label={texts.day}
-      className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-2 rounded-2xl bg-navy px-3.5 py-2 text-white min-[421px]:max-[560px]:flex-nowrap max-[560px]:gap-2 max-[560px]:px-3"
+      className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-2 rounded-2xl bg-navy px-3.5 py-2 text-white min-[421px]:max-[561px]:flex-nowrap max-[561px]:gap-2 max-[561px]:px-3"
     >
       <button type="button" data-home="" onClick={steps.back} className={`${LINK} text-white`}>
-        <span className="max-[560px]:hidden">{texts.back}</span>
-        <span className="hidden items-center gap-1 max-[560px]:inline-flex">
+        <span className="max-[561px]:hidden">{texts.back}</span>
+        <span className="hidden items-center gap-1 max-[561px]:inline-flex">
           <Back aria-hidden className="size-4 flex-none" /> {texts.day}
         </span>
       </button>
-      <b className="min-w-0 flex-[1_1_130px] text-[15px] max-[560px]:flex-[1_1_60px] max-[560px]:text-center max-[560px]:text-[14px] max-[560px]:whitespace-nowrap">
+      <b className="min-w-0 flex-[1_1_130px] text-[15px] max-[561px]:flex-[1_1_60px] max-[561px]:text-center max-[561px]:text-[14px] max-[561px]:whitespace-nowrap">
         {texts.step(required.indexOf(step) + 1, required.length)}
       </b>
       {ask}
@@ -165,9 +165,9 @@ export function StepEnd({
     <section
       id="stepEnd"
       data-v={view}
-      className={`card mt-4.5 flex flex-wrap items-center gap-x-3.5 gap-y-2.5 rounded-[14px] border-2 border-solid p-5 max-[900px]:p-4 ${isPassed ? "ok border-[#1b7353] bg-[#f3fbf6]" : "border-gold bg-white"} *:[button]:min-h-12 max-[560px]:*:[button]:flex-[1_1_100%] max-[560px]:*:[button]:whitespace-normal`}
+      className={`card mt-4.5 flex flex-wrap items-center gap-x-3.5 gap-y-2.5 rounded-[14px] border-2 border-solid p-5 max-[901px]:p-4 ${isPassed ? "ok border-[#1b7353] bg-[#f3fbf6]" : "border-gold bg-white"} *:[button]:min-h-12 max-[561px]:*:[button]:flex-[1_1_100%] max-[561px]:*:[button]:whitespace-normal`}
     >
-      <div className="b min-w-0 flex-[1_1_220px] leading-[1.7] wrap-anywhere max-[560px]:basis-full">{words}</div>
+      <div className="b min-w-0 flex-[1_1_220px] leading-[1.7] wrap-anywhere max-[561px]:basis-full">{words}</div>
       {actions}
     </section>
   );

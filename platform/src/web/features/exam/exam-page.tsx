@@ -109,7 +109,7 @@ function Result({ result }: { result: ExamResult }) {
         <div className={`font-latin text-[64px]/[1.2] font-black ${result.passed ? "text-success" : "text-danger"}`}>
           {result.score}%
         </div>
-        <dl className="mt-3.5 mb-0 grid grid-cols-3 gap-4 text-start max-[900px]:grid-cols-1">
+        <dl className="mt-3.5 mb-0 grid grid-cols-3 gap-4 text-start max-[901px]:grid-cols-1">
           {Object.entries(result.detail).map(([part, percent]) => (
             <div key={part} className="rounded-[14px] border border-solid border-line p-4">
               <dt className="text-[13.6px]">

@@ -221,13 +221,13 @@ function ChapterPage({
   const [Back, Next] = language === "ar" ? [ChevronRight, ChevronLeft] : [ChevronLeft, ChevronRight];
   return (
     <>
-      <header className="cb-h mb-3 flex items-center gap-3.5 overflow-hidden rounded-2xl bg-navy text-white max-[560px]:flex-col max-[560px]:items-stretch">
+      <header className="cb-h mb-3 flex items-center gap-3.5 overflow-hidden rounded-2xl bg-navy text-white max-[561px]:flex-col max-[561px]:items-stretch">
         <img
           src={chapter.img}
           alt=""
           width={560}
           height={280}
-          className="min-h-[120px] w-[34%] max-w-[280px] self-stretch object-cover max-[560px]:h-[150px] max-[560px]:w-full max-[560px]:max-w-none"
+          className="min-h-[120px] w-[34%] max-w-[280px] self-stretch object-cover max-[561px]:h-[150px] max-[561px]:w-full max-[561px]:max-w-none"
         />
         <div className="min-w-0 flex-1 px-4 py-3.5">
           <small className="text-[13.6px] text-[#d9e1f5]">
@@ -258,7 +258,7 @@ function ChapterPage({
           </>
         )}
       </div>
-      <div className="mt-4.5 mb-6.5 flex flex-wrap justify-between gap-2 max-[560px]:*:flex-auto">
+      <div className="mt-4.5 mb-6.5 flex flex-wrap justify-between gap-2 max-[561px]:*:flex-auto">
         {before ? (
           <GoTo to={["book", String(number), before]} variant="soft" arrow={false}>
             <Back aria-hidden className="size-4 flex-none" /> {texts.pages[before]}

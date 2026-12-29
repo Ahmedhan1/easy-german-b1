@@ -23,6 +23,8 @@ const SITE = isStaging
   : `http://127.0.0.1:${process.env.PORT ?? "8788"}`;
 /** Requests that reach the Worker, for one start of this script. */
 const BUDGET = isStaging ? Number(process.env.BUDGET ?? 10_000) : Number.POSITIVE_INFINITY;
+/** Recordings never ask the database, but are half of all requests: without them the allowance of a day reaches further. */
+const WITHOUT_RECORDINGS = process.env.RECORDINGS === "0";
 /** Signed-in students (a list of cookies), so that a second run does not register them again. */
 const ACCOUNTS_FILE = process.env.ACCOUNTS;
 const ACCOUNTS = mode === "cost" ? 1 : Number(process.env.STUDENTS ?? (isStaging ? 20 : 100));
@@ -127,6 +129,7 @@ class Student {
     return answer;
   }
   async listen(count: number) {
+    if (WITHOUT_RECORDINGS) return;
     for (let index = 0; index < count; index++) {
       const name = RECORDINGS[(this.number * 7 + index) % RECORDINGS.length];
       await this.ask("recording", `/voice/${name}.mp3`);

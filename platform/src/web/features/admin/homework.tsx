@@ -49,7 +49,7 @@ function HomeworkBox({ host, homework }: { host: AdminHost; homework: Homework }
   }
   return (
     <div className={`${BOX} ${saved.active ? "" : "opacity-60"}`}>
-      <div className="grid grid-cols-[2fr_80px_90px_80px] gap-3 max-[860px]:grid-cols-1">
+      <div className="grid grid-cols-[2fr_80px_90px_80px] gap-3 max-[861px]:grid-cols-1">
         <Field
           label={<>العنوان {homework.src === "plan" && <Pill>من خطة الأسابيع</Pill>}</>}
           german

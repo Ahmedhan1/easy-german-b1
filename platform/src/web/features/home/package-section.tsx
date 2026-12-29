@@ -51,7 +51,7 @@ function Offers({ config }: { config: SiteConfig }) {
         })}
       </div>
       {category !== "builder" && (
-        <div id="pkGrid" className="grid grid-cols-3 gap-5 max-[1020px]:grid-cols-2 max-[640px]:grid-cols-1">
+        <div id="pkGrid" className="grid grid-cols-3 gap-5 max-[1021px]:grid-cols-2 max-[641px]:grid-cols-1">
           {shown.map((offer) => (
             <PackageCard key={offer.id} config={config} offer={offer} foundFor={found?.level} />
           ))}

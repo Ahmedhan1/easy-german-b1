@@ -263,7 +263,7 @@ function Running({ keeper, name, sheet, exam, heading, officialMinutes, onChange
       >
         {texts.title} {heading}
       </ViewTitle>
-      <div className="card sticky top-0 z-5 mb-1 flex flex-wrap gap-1.5 rounded-none bg-[#f4f6fa] px-0 py-1.5 shadow-none max-[900px]:top-[58px]">
+      <div className="card sticky top-0 z-5 mb-1 flex flex-wrap gap-1.5 rounded-none bg-[#f4f6fa] px-0 py-1.5 shadow-none max-[901px]:top-[58px]">
         {modules.map((one) => {
           const Icon = ICONS[one];
           const left = unanswered(one);
@@ -518,7 +518,7 @@ interface MockQuestionCardProps {
 const MockQuestionCard = ({ question, number, order, chosen, disabled, onChoose }: MockQuestionCardProps) => (
   <fieldset
     data-q={question.key}
-    className="qz m-0 mb-2.5 min-w-0 rounded-[14px] border border-solid border-line bg-white p-5 max-[900px]:p-4"
+    className="qz m-0 mb-2.5 min-w-0 rounded-[14px] border border-solid border-line bg-white p-5 max-[901px]:p-4"
   >
     <legend dir="ltr" lang="de" className="float-left mb-2 w-full p-0 text-left font-latin text-[17px] font-semibold">
       {number}. {question.q}

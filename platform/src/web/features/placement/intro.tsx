@@ -130,7 +130,7 @@ export function Intro({ onStart, onKept }: IntroProps) {
         {texts.title}
       </h1>
       <p className="mb-4 text-muted">{texts.intro}</p>
-      <ul className="my-4 grid grid-cols-4 gap-5 max-[900px]:grid-cols-2 max-[560px]:grid-cols-1">
+      <ul className="my-4 grid grid-cols-4 gap-5 max-[901px]:grid-cols-2 max-[561px]:grid-cols-1">
         {ICONS.map((Icon, index) => (
           <li
             key={texts.parts[index]}

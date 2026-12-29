@@ -28,7 +28,7 @@ export function WordsStep({ unit, keeper, onScore }: StepProps) {
     if (now.size === unit.w.length) onScore(100);
   }
   return (
-    <div className="grid grid-cols-5 gap-3.5 max-[760px]:grid-cols-2">
+    <div className="grid grid-cols-5 gap-3.5 max-[761px]:grid-cols-2">
       {unit.w.map((word, number) => (
         <button
           key={word[0]}
@@ -126,7 +126,7 @@ export function ListenStep({ unit, keeper, onScore, onMessage, riddles }: StepPr
           </p>
         )}
       </div>
-      <div className="grid grid-cols-4 gap-3.5 max-[760px]:grid-cols-2">
+      <div className="grid grid-cols-4 gap-3.5 max-[761px]:grid-cols-2">
         <PictureChoice
           choices={choices}
           right={word}
@@ -179,7 +179,7 @@ export function MemoryStep({ unit, keeper, onScore }: StepProps) {
   }
 
   return (
-    <div className="mx-auto grid max-w-[680px] grid-cols-4 gap-3 max-[760px]:grid-cols-3 max-[760px]:gap-[9px]">
+    <div className="mx-auto grid max-w-[680px] grid-cols-4 gap-3 max-[761px]:grid-cols-3 max-[761px]:gap-[9px]">
       {cards.map(({ word, written }, number) => {
         const isFound = found.has(word);
         const isShown = isFound || open.includes(number);

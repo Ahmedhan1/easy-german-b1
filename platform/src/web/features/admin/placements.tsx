@@ -179,7 +179,7 @@ function PlacementCard({
           ) : (
             <div className={`text-muted ${SMALL}`}>تقييم الـ AI بيتجهز…</div>
           )}
-          <div className="mt-2 grid grid-cols-4 gap-3 max-[860px]:grid-cols-2">
+          <div className="mt-2 grid grid-cols-4 gap-3 max-[861px]:grid-cols-2">
             {SKILLS.map((skill) => (
               <label key={skill} className={caption}>
                 <German>{skill} /25</German>

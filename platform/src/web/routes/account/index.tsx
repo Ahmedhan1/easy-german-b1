@@ -81,8 +81,8 @@ function AccountPage() {
   );
 
   return (
-    <div className="grid min-h-[calc(100vh-70px)] grid-cols-2 max-[860px]:grid-cols-1 max-[860px]:content-start">
-      <div className="relative flex flex-col justify-center overflow-hidden bg-[linear-gradient(#0a273bef,#103441c4),url(/assets/photo/student.webp)] bg-cover bg-center px-12 py-[60px] text-white before:absolute before:inset-0 before:bg-[radial-gradient(600px_300px_at_80%_0,rgb(242_183_5/0.18),transparent_60%)] max-[860px]:row-start-2 max-[860px]:px-[22px] max-[860px]:py-7">
+    <div className="grid min-h-[calc(100vh-70px)] grid-cols-2 max-[861px]:grid-cols-1 max-[861px]:content-start">
+      <div className="relative flex flex-col justify-center overflow-hidden bg-[linear-gradient(#0a273bef,#103441c4),url(/assets/photo/student.webp)] bg-cover bg-center px-12 py-[60px] text-white before:absolute before:inset-0 before:bg-[radial-gradient(600px_300px_at_80%_0,rgb(242_183_5/0.18),transparent_60%)] max-[861px]:row-start-2 max-[861px]:px-[22px] max-[861px]:py-7">
         <img src="/assets/logo-dark.svg" alt="" className="relative mb-[26px] h-11 max-w-full self-start" />
         <h1 className="relative mb-[.5em] text-[clamp(28px,3.4vw,42px)]/tight font-bold tracking-[-0.01em] text-balance">
           {texts.title}
@@ -96,9 +96,9 @@ function AccountPage() {
           ))}
         </ul>
       </div>
-      <div className="grid grid-cols-[minmax(0,1fr)] place-items-center bg-sand px-5 py-10 max-[860px]:px-4 max-[860px]:py-6">
+      <div className="grid grid-cols-[minmax(0,1fr)] place-items-center bg-sand px-5 py-10 max-[861px]:px-4 max-[861px]:py-6">
         <div className="w-[min(440px,100%)] rounded-[20px] border border-line bg-white p-[26px] shadow-card">
-          <div className="mb-[18px] flex rounded-xl bg-soft p-[5px] max-[860px]:min-h-[54px]">
+          <div className="mb-[18px] flex rounded-xl bg-soft p-[5px] max-[861px]:min-h-[54px]">
             {tab("tL", "sign-in", texts.signInTab)}
             {tab("tR", "register", texts.registerTab)}
           </div>

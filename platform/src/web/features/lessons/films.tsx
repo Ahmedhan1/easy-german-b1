@@ -502,7 +502,7 @@ function FilmWords({ keeper, words }: { keeper: LessonKeeper; words: Word[] }) {
                 type="button"
                 aria-label={`${texts.listen}: ${german}`}
                 onClick={() => keeper.say(german, 0.85)}
-                className="grid size-10 flex-none cursor-pointer place-items-center rounded-[10px] border-0 bg-[#eef2fa] text-navy hover:bg-[#dfe6f4] max-[900px]:size-11"
+                className="grid size-10 flex-none cursor-pointer place-items-center rounded-[10px] border-0 bg-[#eef2fa] text-navy hover:bg-[#dfe6f4] max-[901px]:size-11"
               >
                 <Volume2 aria-hidden className="size-4.5" />
               </button>

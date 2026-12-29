@@ -33,7 +33,7 @@ const Part = ({ number, name, children }: { number: number; name: string; childr
   <AppCard
     id={`teil${number}`}
     tabIndex={-1}
-    className="mt-3 scroll-mt-[72px] focus:outline-none max-[900px]:scroll-mt-[174px]"
+    className="mt-3 scroll-mt-[72px] focus:outline-none max-[901px]:scroll-mt-[174px]"
   >
     <h3 className="mt-0 mb-2 text-[13.6px] font-bold text-muted">
       <German>
@@ -225,7 +225,7 @@ export function ExamRun({ host, exam, attempt, onResult, onClosed }: ExamRunProp
       </ViewTitle>
       <section
         aria-label={texts.parts}
-        className="exbar sticky top-0 z-20 mb-3 flex flex-wrap items-center gap-x-3.5 gap-y-1.5 rounded-xl border border-solid border-line bg-white px-3 py-2 shadow-[0_4px_14px_rgb(11_18_34/.08)] max-[900px]:top-[58px]"
+        className="exbar sticky top-0 z-20 mb-3 flex flex-wrap items-center gap-x-3.5 gap-y-1.5 rounded-xl border border-solid border-line bg-white px-3 py-2 shadow-[0_4px_14px_rgb(11_18_34/.08)] max-[901px]:top-[58px]"
       >
         <span className="inline-flex items-center gap-1.5 font-latin text-[18px] font-bold">
           <Clock aria-hidden className="size-5" /> <b id="clk">{clock(end - now)}</b>
