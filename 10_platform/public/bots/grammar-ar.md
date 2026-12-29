@@ -146,7 +146,7 @@ Examples: Ich habe Zeit. Das ist teuer. Er kommt heute.
 ## كيف أكوّن صيغة الأمر في الألمانية؟
 Level A1 · Der Imperativ · https://dabeideutsch.com/grammar/a1-imperativ/
 
-مع du خذ صيغة du واحذف -st والضمير: Komm! ومع ihr استخدم صيغة ihr دون الضمير: Kommt! ومع Sie ضع الفعل أولًا ثم Sie: Kommen Sie! وكلمة bitte تجعل الطلب مؤدبًا.
+مع du خذ صيغة du واحذف -st والضمير: Komm! وإذا تحوّلت a إلى ä يعود الحرف a: du fährst لكن Fahr! ومع ihr استخدم صيغة ihr دون الضمير: Kommt! ومع Sie ضع الفعل أولًا ثم Sie: Kommen Sie! وكلمة bitte تجعل الطلب مؤدبًا.
 
 | المصدر | du | ihr | Sie |
 |---|---|---|---|
@@ -885,7 +885,7 @@ Level C1 · Redewiedergabe: Konjunktiv I, laut, zufolge · https://dabeideutsch.
 | nach Angaben + Genitiv | Nach Angaben der Polizei wurde niemand verletzt. |
 | sollen | Der Film soll sehr gut sein. |
 
-Examples: Der Minister sagte, die Lage sei stabil. Laut Polizei habe es keine Verletzten gegeben. Die Firma soll Mitarbeiter entlassen haben.
+Examples: Der Minister sagte, die Lage sei stabil. Laut Polizei gab es keine Verletzten. Die Firma soll Mitarbeiter entlassen haben.
 
 ## ما معنى soll وwill عند نقل الكلام؟
 Level C1 · Subjektive Modalverben und Futur II · https://dabeideutsch.com/grammar/c1-modal-vermutung/

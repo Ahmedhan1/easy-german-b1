@@ -67,7 +67,7 @@ export const GRAMMAR: Record<Level, GrammarItem[]> = {
       a: 0,
       topic: "Präteritum Modalverben",
     },
-    { q: "Weißt du, ___ der Zug ankommt?", o: ["dass", "wann", "denn"], a: 1, topic: "Indirekte Fragen" },
+    { q: "Weißt du, ___ der Zug ankommt?", o: ["wenn", "wann", "denn"], a: 1, topic: "Indirekte Fragen" },
     {
       q: "Ich muss zum Arzt. Ich habe um drei Uhr einen ___.",
       o: ["Termin", "Zeit", "Stunde"],
@@ -185,7 +185,7 @@ export const GRAMMAR: Record<Level, GrammarItem[]> = {
       topic: "Partizipialattribute",
     },
     {
-      q: "Der Zeuge behauptet, er ___ zur Tatzeit zu Hause gewesen.",
+      q: "Der Zeuge behauptet, er ___ zur Tatzeit zu Hause gewesen. (indirekte Rede)",
       o: ["ist", "sei", "wäre gewesen"],
       a: 1,
       topic: "Konjunktiv I (indirekte Rede)",

@@ -1,6 +1,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { GRAMMAR as PLACEMENT } from "../../src/web/features/placement/bank";
 
 const LEARN = join(import.meta.dirname, "../../../10_platform/public/learn");
 const read = (file: string) => JSON.parse(readFileSync(join(LEARN, file), "utf8"));
@@ -34,6 +35,9 @@ const CORRECTED = [
   "dran geblieben",
   "zehn Jahre aufzubewahren",
   "zehn Jahre aufbewahren",
+  "Bewegung mit wäre, alles andere mit hätte",
+  "الحركة مع wäre، والباقي مع hätte",
+  "الوظيفة التي أسعدت الجميع",
 ];
 
 describe("teaching content", () => {
@@ -149,5 +153,51 @@ describe("teaching content", () => {
         file,
       ).toEqual([]);
     }
+  });
+
+  it("does not offer dass next to a question word that fits as well", () => {
+    // "Weißt du, dass der Zug kommt?" is as right as "Weißt du, wann der Zug kommt?"
+    const two = (question: string, options: readonly string[]) =>
+      /^(Weißt du|Wissen Sie|Hast du gehört|Sie weiß|Er weiß), ___/.test(question) &&
+      options.includes("dass") &&
+      options.some((word) => /^(ob|wann|wo|wer|wie|was|warum|woher|wohin)$/.test(word));
+    const lists: { question: string; options: string[] }[] = [];
+    const collect = (value: unknown): void => {
+      if (Array.isArray(value)) {
+        const [question, options] = value;
+        if (typeof question === "string" && Array.isArray(options)) lists.push({ question, options });
+        for (const part of value) collect(part);
+      } else if (value && typeof value === "object") {
+        const { q, o } = value as { q?: unknown; o?: unknown };
+        if (typeof q === "string" && Array.isArray(o)) lists.push({ question: q, options: o });
+        for (const part of Object.values(value)) collect(part);
+      }
+    };
+    for (const file of ["grammar.json", "exams.json", "lv/paid/hire.json"]) collect(read(file));
+    collect(PLACEMENT);
+    expect(lists.length).toBeGreaterThan(800);
+    for (const { question, options } of lists) expect(two(question, options), question).toBe(false);
+  });
+
+  it("does not ask for a long talk and a short recording at once", () => {
+    const plan = read("hwplan.json") as Record<string, { skill: string; task: string }[]>;
+    for (const { skill, task } of Object.values(plan).flat())
+      if (skill === "sprechen" && task.includes("(1–2 Minuten)"))
+        expect(task.replace("(1–2 Minuten)", "").replace("(من دقيقة إلى دقيقتين)", "")).not.toMatch(
+          /Min\.|Minute|دقيقت|دقيقة|دقائق/,
+        );
+  });
+
+  it("explains the films in German where German is asked for", () => {
+    const { series, playlists } = read("fun.json") as Record<string, { x: { de: string; en: string } }[]>;
+    for (const { x } of [...(series ?? []), ...(playlists ?? [])]) expect(x.de).not.toBe(x.en);
+  });
+
+  it("does not show the broken Arabic of an old automatic conversion on the public pages", () => {
+    const site = join(LEARN, "..");
+    const pages = readdirSync(site, { recursive: true, encoding: "utf8" }).filter((file) => file.endsWith(".html"));
+    expect(pages.length).toBeGreaterThan(200);
+    const broken = /يقول ما؟|تحتاج مستوى كم|يمشي كيف|له B2 بالذات|لأنهي مستوى|في قد ما|الخاصة بـ مهنتك/;
+    for (const page of pages) expect(broken.test(readFileSync(join(site, page), "utf8")), page).toBe(false);
   });
 });

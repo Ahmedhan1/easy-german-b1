@@ -32,5 +32,14 @@ for a in out:
         for s in g["s"]:
             if s.lower() not in lw: bad.append((n, "gloss not in text", s))
     a["words"] = len(w)
+# the recording names tools/mag_voice.py wrote into bank.json stay as long as the sentence is the same
+try: old = {(a["key"], a["lv"]): a for a in json.load(open(R + "/bank.json", encoding="utf-8"))}
+except FileNotFoundError: old = {}
+for a in out:
+    o = old.get((a["key"], a["lv"]), {})
+    if o.get("audio") and o["paras"] == a["paras"]: a["audio"] = o["audio"]
+    au = {g["l"]: g["au"] for g in o.get("gloss", []) if g.get("au")}
+    for g in a["gloss"]:
+        if g["l"] in au: g["au"] = au[g["l"]]
 for b in bad: print("✗", *b)
 print(len(out), "articles", len({a["key"] for a in out}), "topics", sum(a["words"] for a in out), "words"); json.dump(out, open(R + "/bank.json", "w", encoding="utf-8"), ensure_ascii=False, indent=0); sys.exit(bool(bad))

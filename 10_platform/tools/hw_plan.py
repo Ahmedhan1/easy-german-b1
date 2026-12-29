@@ -9,11 +9,15 @@ The file is staff-only over HTTP (/learn/*.json is gated in _worker.js); the API
 items to the «assignments» table once per level (marked src='plan'), next to the assignments the team wrote. Writing and
 speaking are «required» (they count for the level exam and the trainer reviews them); reading/listening are practice.
 """
-import json, os
+import json, os, re
 B = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'public', 'learn')
 ld = lambda n: json.load(open(os.path.join(B, n + '.json'), encoding='utf-8'))
 R, H, W, S = ld('reading')['texts'], ld('listening')['items'], ld('writing')['tasks'], ld('speaking')['units']
 WEEKS = {'A1': 8, 'A2': 12, 'B1': 12, 'B2': 12, 'C1': 12}   # = package length (a1: 2 months, a2/b1/b2: 3 months)
+def speak(de, ar):
+    # a task that names its own length (a talk of 4 minutes) must not ask for 1–2 minutes as well
+    own = re.search(r'Min\.|Minute|دقيقت|دقيقة|دقائق', de + ar)
+    return de + ' Nehmen Sie Ihre Antwort auf' + ('' if own else ' (1–2 Minuten)') + '. / ' + ar + ' سجّل إجابتك' + ('' if own else ' (من دقيقة إلى دقيقتين)') + '.'
 out = {}
 for lv, n in WEEKS.items():
     r = [x for x in R if x['lv'] == lv]; h = [x for x in H if x['lv'] == lv]; w = [x for x in W if x['lv'] == lv]; s = [x for x in S if x['lv'] == lv and x.get('t')]
@@ -40,7 +44,7 @@ for lv, n in WEEKS.items():
             t = s[i]
             items.append({'week': wk, 'skill': 'sprechen', 'kind': 'audio', 'required': 1, 'ref': ['speak', lv, t['id']],
                           'title': f"Sprechen · {t['title']}",
-                          'task': t['t']['de'] + ' Nehmen Sie Ihre Antwort auf (1–2 Minuten). / ' + t['t']['ar'] + ' سجّل إجابتك (من دقيقة إلى دقيقتين).',
+                          'task': speak(t['t']['de'], t['t']['ar']),
                           'model': '\n'.join(f"{t['who'].get(a, a)}: {x}" for a, x in t.get('lines', []))})
         if wk == n:
             # An extra reading case, with automatic checking in the exam trainer.

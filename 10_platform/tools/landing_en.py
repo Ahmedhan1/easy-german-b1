@@ -6,8 +6,8 @@ EMB = "Rules change from time to time, so always check the website of the German
 
 UI = {  # fixed texts of the page template
   "ar": {"test": "اختبر مستواك مجانًا", "packages": "شاهد الباقات والأسعار", "learn_h": "ماذا ستتعلّم؟", "exam_h": "الامتحان والشهادة", "dur": "المدة:",
-         "who_h": "مناسب لك لو…", "how_h": "كيف تدرس معنا؟",
-         "how": "دروس من فيديوهات حقيقية بتفريغ متزامن، مفردات وقواعد مشروحة بالعربي، واجب بعد كل درس يُصحَّح فورًا، وامتحان وشهادة في آخر كل مستوى. جلسات المحادثة ومتابعة الترينر حسب الباقة.",
+         "who_h": "مناسب لك إذا كنت…", "how_h": "كيف تدرس معنا؟",
+         "how": "دروس من فيديوهات حقيقية بنص متزامن، مفردات وقواعد مشروحة بالعربي، واجب بعد كل درس يُصحَّح فورًا، وامتحان وشهادة في آخر كل مستوى. جلسات المحادثة ومتابعة الترينر حسب الباقة.",
          "tour": "جولة في المنصة", "start": "ابدأ بالاختبار المجاني", "faq_h": "أسئلة شائعة", "rel_h": "صفحات تهمك", "rel_test": "اختبار تحديد المستوى المجاني",
          "src_h": "مصادر رسمية", "src_note": "هذه المعلومات للتوجيه فقط وتتغيّر؛ المرجع الرسمي هو السفارة الألمانية والجهات الألمانية والمصرية المختصة.",
          "about": "تعلم اللغة الألمانية والسفر لألمانيا", "locale": "ar_EG", "other": "English", "other_note": "This page in English"},
@@ -16,7 +16,7 @@ UI = {  # fixed texts of the page template
          "how": "Lessons built on real videos with synchronised transcripts, vocabulary and grammar explained in Arabic and English, homework with instant feedback and an end-of-level exam and certificate. Speaking sessions and individual coaching depend on your plan.",
          "tour": "Tour the platform", "start": "Start with the free test", "faq_h": "Frequently asked questions", "rel_h": "Related pages", "rel_test": "Free placement test",
          "src_h": "Official sources", "src_note": "This information is for guidance only and changes over time; the official reference is the German Embassy and the competent German and Egyptian authorities.",
-         "about": "Learning German and moving to Germany", "locale": "en_US", "other": "العربية", "other_note": "هذه الصفحة بالعربي"},
+         "about": "Learning German and moving to Germany", "locale": "en_US", "other": "العربية", "other_note": "هذه الصفحة بالعربية"},
 }
 
 EN = {
@@ -65,7 +65,7 @@ EN = {
   "goethe-telc": {"title": "Online Goethe, telc and ÖSD Exam Preparation (A1–B2) | dabei Deutsch",
    "desc": "Online preparation for the Goethe-Zertifikat, telc and ÖSD exams: practice exams in the same format and timing, instant correction of writing and speaking, a trainer, and strategies for every part.",
    "h1": "Goethe, telc and ÖSD Exam Preparation – Walk Into the Exam Ready", "lead": "The official exam is not only about language; it is also about time and strategy. Our practice exams have the same parts as Goethe, telc and ÖSD: Lesen, Hören, Schreiben, Sprechen, and we correct your writing and speaking in detail.",
-   "learn": ["The format of every exam part and the time allowed", "Reading and listening strategies (you may only listen twice)", "Writing letters and essays the way examiners expect", "Oral exam simulation with a trainer", "Instant correction plus trainer feedback", "A results certificate with details for every skill"],
+   "learn": ["The format of every exam part and the time allowed", "Reading and listening strategies (some recordings are played only once)", "Writing letters and essays the way examiners expect", "Oral exam simulation with a trainer", "Instant correction plus trainer feedback", "A results certificate with details for every skill"],
    "exam": "The Prüfungstraining plan: 4 timed practice exams with all four parts, correction of writing and speaking, and an oral exam simulation, for B1 or B2. Practice for the A1 and A2 exams is part of the course of that level.",
    "who": ["You have an official exam date coming up", "You failed one part and need to strengthen it", "You want to know your real level before paying the exam fee"], "dur": "6 weeks",
    "faq": [("Are your exams exactly like the official ones?", "Same parts, timing and question types, but the questions are our own originals, not copied from official exams."), ("Do you register me for the official exam?", "We help you choose the centre and the date; registration takes place at Goethe, telc or ÖSD centres.")]},
@@ -77,7 +77,7 @@ EN = {
    "who": ["You want an Ausbildung or a job in Germany", "Nursing and health professions (continuing to B2)", "You want to move while understanding every step"], "dur": "6–9 months",
    "faq": [("Do you provide jobs?", "We help you prepare your application and practise interviews, and we send you opportunities from our partners once you reach the required level."), ("How do I start?", "Take the free placement test and contact us on WhatsApp so we can make a plan for you.")]},
   "german-online-egypt": {"title": "The Best Online German Course in Egypt – Priced in Egyptian Pounds | dabei Deutsch",
-   "desc": "Online German course in Egypt from A1 to B2, priced in Egyptian pounds: interactive books, Egyptian trainers, weekly speaking sessions, interview simulations, Goethe-style exams and a certificate. Free placement test.",
+   "desc": "Online German course in Egypt from A1 to C1, priced in Egyptian pounds: interactive books, Egyptian trainers, weekly speaking sessions, interview simulations, Goethe-style exams and a certificate. Free placement test.",
    "h1": "Online German Course in Egypt – From Home, in Egyptian Pounds", "lead": "No need to go to an institute or waste time commuting. dabei Deutsch is a complete platform for learning German online from anywhere in Egypt, with prices in Egyptian pounds, easy payment and real follow-up from a trainer.",
    "learn": ["All levels from A1 to C1 (23 interactive books, 217 video lessons and two C1 books)", "Explanations in Arabic and examples from real life", "Homework after every lesson, corrected instantly", "A weekly speaking session with a trainer", "Follow-up on WhatsApp and technical support", "Exams and a certificate for every level"],
    "exam": "Every level ends with an exam in the Goethe and telc format and a certificate with a verification number that you can put on your CV.",
@@ -208,7 +208,7 @@ EN = {
            ("Is there an age limit?", "In general there is no official maximum age in the law, but companies prefer young people, and the visa has its own requirements. " + EMB)]},
   "guide/german-job-ads": {"title": "How to Read a German Job Ad (Stellenanzeige): Words and Abbreviations | dabei Deutsch",
    "desc": "Read and understand any German job ad: (m/w/d), Vollzeit, unbefristet, Ihre Aufgaben, Ihr Profil, Wir bieten, recognition (Anerkennung) and the Opportunity Card (Chancenkarte), with a complete translated example.",
-   "h1": "How to Read a German Job Ad", "lead": "German job ads follow a fixed order and use recurring words. Learn these 30 words and you will understand any ad in a minute and know whether it suits you.",
+   "h1": "How to Read a German Job Ad", "lead": "German job ads follow a fixed order and use recurring words. Learn these words and you will understand any ad in a minute and know whether it suits you.",
    "learn_h": "The order of an ad",
    "learn": ["Wir sind… / Über uns: the company introduces itself", "Stellenbezeichnung: the job title, followed by (m/w/d) = male / female / diverse",
              "Ihre Aufgaben: the tasks you will do", "Ihr Profil: what is required of you (qualification, experience, language)",

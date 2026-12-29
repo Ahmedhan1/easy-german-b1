@@ -146,7 +146,7 @@ Examples: Ich habe Zeit. Das ist teuer. Er kommt heute.
 ## How do you form the imperative in German?
 Level A1 · Der Imperativ · https://dabeideutsch.com/en/grammar/a1-imperativ/
 
-For du take the du-form without -st and without the pronoun: Komm! For ihr use the ihr-form without the pronoun: Kommt! For Sie put the verb first: Kommen Sie! bitte makes it polite.
+For du take the du-form without -st and without the pronoun: Komm! If a became ä, the a comes back: du fährst, but Fahr! For ihr use the ihr-form without the pronoun: Kommt! For Sie put the verb first: Kommen Sie! bitte makes it polite.
 
 | Infinitive | du | ihr | Sie |
 |---|---|---|---|
@@ -885,7 +885,7 @@ With Konjunktiv I (er sei, er habe), with laut + dative, zufolge after the noun 
 | nach Angaben + Genitiv | Nach Angaben der Polizei wurde niemand verletzt. |
 | sollen | Der Film soll sehr gut sein. |
 
-Examples: Der Minister sagte, die Lage sei stabil. Laut Polizei habe es keine Verletzten gegeben. Die Firma soll Mitarbeiter entlassen haben.
+Examples: Der Minister sagte, die Lage sei stabil. Laut Polizei gab es keine Verletzten. Die Firma soll Mitarbeiter entlassen haben.
 
 ## What do soll and will mean when reporting claims?
 Level C1 · Subjektive Modalverben und Futur II · https://dabeideutsch.com/en/grammar/c1-modal-vermutung/
