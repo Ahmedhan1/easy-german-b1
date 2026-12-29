@@ -35,8 +35,8 @@ jobs:
             /10_platform/public/
             /10_platform/schema.sql
             /10_platform/migrations/
-            /10_platform/content/magazine/bank.json
-            /10_platform/tools/mag_load.py
+            /10_platform/content/
+            /10_platform/tools/
             /10_platform/arcade_media/**/*.json
             !/10_platform/public/voice/
             !/10_platform/public/learn/lv/**/*.pdf
