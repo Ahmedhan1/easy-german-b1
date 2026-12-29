@@ -395,8 +395,8 @@ function catalog(site: SiteSettings, market: Market, manifest: Manifest, user: S
 
 /** The buyer, if there is one, with the shop as the team has set it up, from one batch. */
 async function shopVisit(c: Context<Api>) {
-  const { db, cookies } = c.var;
-  const session = await studentSession(db, c.env.SECRET, cookies);
+  const { db, sessions } = c.var;
+  const session = studentSession(db, sessions);
   const [settingRows, userRows, grants] = session
     ? await db.batch([settingsQuery(db), session.query, grantsQuery(db, session.userId)])
     : ([await settingsQuery(db), [], []] as const);
@@ -414,9 +414,9 @@ async function showCatalog(c: Context<Api>): Promise<Response> {
 /** A route for buyers with an account. */
 const forBuyers = (route: (visit: Visit) => Promise<Response>) => async (c: Context<Api>) => {
   const { env } = c;
-  const { db, cookies } = c.var;
+  const { db, sessions } = c.var;
   // without a session nothing is asked of the database
-  if (!(await studentSession(db, env.SECRET, cookies))) return signedOut();
+  if (!studentSession(db, sessions)) return signedOut();
   const { site, market, user } = await shopVisit(c);
   if (!user) return signedOut();
   const asked = c.req.query("lang") ?? "";

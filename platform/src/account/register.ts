@@ -5,7 +5,7 @@ import { type Api, languageOf } from "../api/context";
 import { publicForm, turnstileField } from "../api/public-form";
 import { hashForAccount } from "../auth/password";
 import { phoneForms } from "../auth/phone";
-import { signedInAnswer } from "../auth/student-cookie";
+import { signedInAnswer } from "../auth/sessions";
 import type { Database } from "../db/client";
 import { familyAccounts, users } from "../db/schema";
 import { sendVerification } from "../mail/account-mail";
@@ -68,7 +68,7 @@ export async function registerAccount(c: Context<Api>) {
   };
   const [[added]] = await db.batch([
     // the same form twice at the same moment makes one account
-    db.insert(users).values(account).onConflictDoNothing().returning({ id: users.id }),
+    db.insert(users).values(account).onConflictDoNothing().returning(),
     ...(isParent ? [newestIsParent(db)] : []),
   ]);
   if (!added) return failure(TAKEN[language], 409);
@@ -77,5 +77,5 @@ export async function registerAccount(c: Context<Api>) {
     const mail = sendVerification(db, c.env, newcomer, lang);
     c.executionCtx.waitUntil(mail.catch(() => undefined));
   }
-  return signedInAnswer(c.env.SECRET, added.id, { ok: true, ...(isParent && { family: PARENT }) });
+  return signedInAnswer(c, added, { ok: true, ...(isParent && { family: PARENT }) });
 }

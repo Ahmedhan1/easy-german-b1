@@ -1,16 +1,15 @@
 import { constantTimeEqual, hmac } from "./crypto";
 
 /**
- * The signed cookies of the existing Worker. It still authorises every request it handles through them, so the edge
- * translates in both directions: a Better Auth session becomes such a cookie on the way in, and a cookie the Worker
- * hands out (registration, Google, password reset, admin sign-in …) becomes a Better Auth session on the way out.
+ * The signed cookies of the site before Better Auth. A browser that still holds one stays signed in and gets a session of
+ * Better Auth for it; while LEGACY_COOKIES is "keep", they are also handed out next to it, for the way back.
  *
  *   student  dds = <expires>.<user id>.<signature>
  *   staff    dda = <expires>[.trainer.<user id>].<signature>
  */
 export type Realm = "student" | "staff";
 
-export interface LegacySession {
+export interface Session {
   realm: Realm;
   /** `users.id` as text, or ADMIN_ID for the shared administrator login. */
   identity: string;
@@ -25,8 +24,8 @@ export const REALMS = {
   staff: { cookie: "dda", lifetime: 7 * DAY, sameSite: "Strict", scope: "admin" },
 } as const;
 
-/** The expiry carries the time of sign-in: the Worker compares it with the last password change. */
-export async function signLegacyValue(secret: string, session: LegacySession): Promise<string> {
+/** The expiry carries the time of sign-in: it is compared with the last password change. */
+export async function signLegacyValue(secret: string, session: Session): Promise<string> {
   const { lifetime, scope } = REALMS[session.realm];
   const expires = String(session.issuedAt.getTime() + lifetime);
   const payload =
@@ -39,7 +38,7 @@ export async function signLegacyValue(secret: string, session: LegacySession): P
   return `${payload}.${await hmac(secret, `${scope}:${signed}`)}`;
 }
 
-export async function readLegacyValue(secret: string, realm: Realm, value: string): Promise<LegacySession | null> {
+export async function readLegacyValue(secret: string, realm: Realm, value: string): Promise<Session | null> {
   const parts = value.split(".");
   const signature = parts.pop() ?? "";
   const expires = Number(parts[0]);
@@ -51,7 +50,7 @@ export async function readLegacyValue(secret: string, realm: Realm, value: strin
   return identity ? { realm, identity, issuedAt: new Date(expires - lifetime) } : null;
 }
 
-export async function legacySetCookie(secret: string, session: LegacySession): Promise<string> {
+export async function legacySetCookie(secret: string, session: Session): Promise<string> {
   const { cookie, lifetime, sameSite } = REALMS[session.realm];
   const maxAge = Math.round((session.issuedAt.getTime() + lifetime - Date.now()) / 1000);
   return `${cookie}=${await signLegacyValue(secret, session)}; Path=/; HttpOnly; Secure; SameSite=${sameSite}; Max-Age=${maxAge}`;

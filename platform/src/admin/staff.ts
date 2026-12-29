@@ -50,8 +50,8 @@ const NOT_ALLOWED = "غير مسموح لك بهذه الصفحة. اطلب ال
 
 /** Lets only signed-in members of the team through. */
 const requireMember = createMiddleware<AdminApi>(async (c, next) => {
-  const { db, cookies } = c.var;
-  const session = await staffSession(c.env.SECRET, cookies);
+  const { db, sessions } = c.var;
+  const session = staffSession(sessions);
   if (!session) return failure("login", 401);
   const { userId } = session;
   const [[trainer], rows] = await db.batch([

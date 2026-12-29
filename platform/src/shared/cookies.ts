@@ -1,7 +1,4 @@
-export interface Cookies extends Map<string, string> {
-  /** The student as whom a member of the team looks at the platform; set after checking, never sent by the browser. */
-  viewed?: number;
-}
+export type Cookies = Map<string, string>;
 
 export function parseCookies(header: string | null): Cookies {
   const cookies: Cookies = new Map<string, string>();

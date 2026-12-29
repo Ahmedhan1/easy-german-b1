@@ -1,12 +1,11 @@
 import { eq } from "drizzle-orm";
 import type { Database } from "../db/client";
 import { users } from "../db/schema";
-import type { Cookies } from "../shared/cookies";
-import { REALMS, readLegacyValue } from "./legacy-cookies";
+import type { Sessions } from "./sessions";
 
 export type Student = typeof users.$inferSelect;
 
-export type StudentSession = NonNullable<Awaited<ReturnType<typeof studentSession>>>;
+export type StudentSession = NonNullable<ReturnType<typeof studentSession>>;
 
 const accountQuery = (db: Database, userId: number) => db.select().from(users).where(eq(users.id, userId));
 
@@ -18,13 +17,11 @@ const viewedStudent = (db: Database, userId: number) => ({
 });
 
 /**
- * The signed-in student of a request that came through AuthGateway.incoming(). Prepared as a query, so that it can run in
- * one batch with whatever the caller reads besides it.
+ * The signed-in student of a request. Prepared as a query, so that it can run in one batch with whatever the caller
+ * reads besides it.
  */
-export async function studentSession(db: Database, secret: string, cookies: Cookies) {
-  if (cookies.viewed) return viewedStudent(db, cookies.viewed);
-  const value = cookies.get(REALMS.student.cookie);
-  const session = value ? await readLegacyValue(secret, "student", value) : null;
+export function studentSession(db: Database, { viewed, student: session }: Sessions) {
+  if (viewed) return viewedStudent(db, viewed);
   if (!session) return null;
   const issuedAt = session.issuedAt.getTime();
   const userId = Number(session.identity);
@@ -44,7 +41,7 @@ export async function studentSession(db: Database, secret: string, cookies: Cook
 }
 
 /** The account of this browser, for what visitors may do too. */
-export async function signedInStudent(db: Database, secret: string, cookies: Cookies) {
-  const session = await studentSession(db, secret, cookies);
+export async function signedInStudent(db: Database, sessions: Sessions) {
+  const session = studentSession(db, sessions);
   return session?.check(await session.query) ?? null;
 }

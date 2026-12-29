@@ -17,14 +17,12 @@ const trustedSignIn = (realm: Realm) => ({
   id: "trusted-sign-in",
   endpoints: {
     openSession: createAuthEndpoint.serverOnly(
-      { method: "POST", body: z.object({ identity: z.string(), issuedAt: z.date() }) },
+      { method: "POST", body: z.object({ user: z.custom<AuthUser>(), issuedAt: z.date() }) },
       async (ctx) => {
-        const { identity, issuedAt } = ctx.body;
-        const user = await ctx.context.internalAdapter.findUserById(identity);
-        if (!user) throw ctx.error("NOT_FOUND");
+        const { user, issuedAt } = ctx.body;
         // the sign-in time is kept, so «signed in before the last password change» still ends a session
         const session = await ctx.context.internalAdapter.createSession(
-          identity,
+          user.id,
           false,
           {
             realm,
@@ -79,4 +77,5 @@ export function createAuth(db: Database, realm: Realm, secret: string, origin: s
   });
 }
 
+export type AuthUser = typeof authSchema.authUser.$inferSelect;
 export type Auth = ReturnType<typeof createAuth>;

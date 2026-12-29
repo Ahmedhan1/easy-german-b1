@@ -9,6 +9,7 @@ import { signInStaff } from "../admin/sign-in";
 import { forTeam } from "../admin/staff";
 import { assessPlacement, chat, checkHomework } from "../ai/routes";
 import { chapterFile } from "../arcade/media";
+import { readSessions } from "../auth/sessions";
 import { contentRoutes } from "../content/routes";
 import { staticFile } from "../content/static";
 import { certificate } from "../exams/certificate";
@@ -65,6 +66,7 @@ const moved = new Hono<Api>()
 
 const app = new Hono<Api>()
   .use(prepare)
+  .use(readSessions)
   .use(teamView)
   .route("/", moved)
   .notFound((c) => (c.req.path.startsWith("/api/") ? unknownAddress() : staticFile(c)))

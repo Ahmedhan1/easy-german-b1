@@ -1,7 +1,6 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import legacy from "../../../10_platform/public/_worker.js";
 import { pbkdf2 } from "../../src/auth/crypto";
-import { AuthGateway } from "../../src/auth/gateway";
 import { signLegacyValue } from "../../src/auth/legacy-cookies";
 import edge from "../../src/edge/index";
 import { ORIGIN, startLocalEnvironment } from "./local-worker";
@@ -292,9 +291,6 @@ describe("sessions", () => {
     const token = [...browser.cookies.values()][0] ?? "";
     browser.cookies.clear();
     browser.cookies.set("__Secure-dabei-staff.session_token", token);
-    const request = new Request(ORIGIN, { headers: { Cookie: `__Secure-dabei-staff.session_token=${token}` } });
-    const { request: translated } = await new AuthGateway(local.env, ORIGIN).incoming(request as never, false);
-    expect(translated.headers.get("Cookie")).not.toContain("dda=");
     expect((await browser.open("/api/admin/overview")).status).toBe(401);
   });
 });

@@ -3,8 +3,8 @@ import type { Context } from "hono";
 import * as z from "zod";
 import { type Api, bodyOf, languageOf, visitorOf } from "../api/context";
 import { type Candidate, candidatesQuery, isChildName, isPasswordOf } from "../auth/identities";
+import { signedInAnswer, signedOutAnswer } from "../auth/sessions";
 import { signedInStudent } from "../auth/student";
-import { signedInAnswer, signedOutAnswer } from "../auth/student-cookie";
 import { authSession } from "../db/auth-schema";
 import { users } from "../db/schema";
 import { languageField, text } from "../shared/fields";
@@ -50,19 +50,19 @@ export async function signIn(c: Context<Api>) {
     return failure(WRONG_SIGN_IN[language], 403);
   }
   const { user, family } = found;
-  return signedInAnswer(c.env.SECRET, user.id, { ok: true, ...(family && { family }) });
+  return signedInAnswer(c, user, { ok: true, ...(family && { family }) });
 }
 
-export const signOut = () => signedOutAnswer();
+export const signOut = (c: Context<Api>) => signedOutAnswer(c);
 
 /** POST /api/auth/logout-all: every session of the account ends, also with a copied cookie. */
 export async function signOutEverywhere(c: Context<Api>) {
   const { db } = c.var;
-  const student = await signedInStudent(db, c.env.SECRET, c.var.cookies);
+  const student = await signedInStudent(db, c.var.sessions);
   if (!student) return json({ ok: false }, 401);
   await db.batch([
     db.update(users).set({ signedOut: timestamp() }).where(eq(users.id, student.id)),
     db.delete(authSession).where(eq(authSession.userId, String(student.id))),
   ]);
-  return signedOutAnswer();
+  return signedOutAnswer(c);
 }

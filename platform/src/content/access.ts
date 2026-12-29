@@ -59,12 +59,12 @@ export interface Reader {
 
 /** Who asks for content, with everything about them from one batch; `wanted` are the levels whose course is needed. */
 export async function readerOf(c: Context<Api>, wanted: readonly string[]): Promise<Reader> {
-  const { db, cookies } = c.var;
+  const { db, cookies, sessions } = c.var;
   const nobody = { isSignedIn: false, course: async () => null };
-  if (!cookies.viewed && (await isSignedInTeam(db, c.env.SECRET, cookies))) {
+  if (!sessions.viewed && (await isSignedInTeam(db, sessions))) {
     return { ...nobody, entitlement: EVERYTHING };
   }
-  const session = await studentSession(db, c.env.SECRET, cookies);
+  const session = studentSession(db, sessions);
   if (session) {
     const levels = wanted.filter(isLevel);
     const read = [

@@ -21,7 +21,7 @@ export async function uploadRecording(c: Context<Api>) {
   const kind = Object.hasOwn(FOLDERS, asked) ? (FOLDERS[asked] ?? PLACEMENT) : PLACEMENT;
   const language = languageOf(c);
   const visitor = visitorOf(c);
-  const student = await signedInStudent(c.var.db, c.env.SECRET, c.var.cookies);
+  const student = await signedInStudent(c.var.db, c.var.sessions);
   if (!student) {
     const until = kind === "hw" ? await trialOfVisitor(c.env.SECRET, c.var.cookies) : null;
     if (!until || until <= Date.now()) return failure(NO_TRIAL[language], 403);
@@ -47,10 +47,7 @@ export async function uploadRecording(c: Context<Api>) {
 export async function magazineVoice(c: Context<Api>) {
   const file = c.req.param("file") ?? "";
   if (!/^[a-z0-9-]+-[ABC][12]-\d{1,2}-[0-9a-f]{8}\.mp3$/.test(file)) return json({ ok: false }, 404);
-  if (
-    !(await signedInStudent(c.var.db, c.env.SECRET, c.var.cookies)) &&
-    !(await isSignedInTeam(c.var.db, c.env.SECRET, c.var.cookies))
-  )
+  if (!(await signedInStudent(c.var.db, c.var.sessions)) && !(await isSignedInTeam(c.var.db, c.var.sessions)))
     return json({ ok: false }, 401);
   const voice = { key: `mag/${file}`, type: "audio/mpeg", cacheControl: "private, max-age=604800" };
   return serveObject(c.req.raw, c.env.UPLOADS, voice);

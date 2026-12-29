@@ -2,7 +2,8 @@ import { eq } from "drizzle-orm";
 import type { Database } from "../db/client";
 import { settings, users } from "../db/schema";
 import { parseJson } from "../shared/values";
-import { ADMIN_ID, REALMS, readLegacyValue } from "./legacy-cookies";
+import { ADMIN_ID } from "./legacy-cookies";
+import type { Sessions } from "./sessions";
 
 /** The settings row with the changed admin password and the time of the change. */
 export const ADMIN_PASSWORD_SETTING = "admin_hash";
@@ -17,9 +18,7 @@ interface Staff {
  * The signed-in member of the team. `check` decides with the row of `userId` in the table users and the settings row
  * ADMIN_PASSWORD_SETTING, which the caller reads together with whatever else it needs.
  */
-export async function staffSession(secret: string, cookies: Map<string, string>) {
-  const value = cookies.get(REALMS.staff.cookie);
-  const session = value ? await readLegacyValue(secret, "staff", value) : null;
+export function staffSession({ staff: session }: Sessions) {
   if (!session) return null;
   const issuedAt = session.issuedAt.getTime();
   const userId = session.identity === ADMIN_ID ? 0 : Number(session.identity);
@@ -38,8 +37,8 @@ export async function staffSession(secret: string, cookies: Map<string, string>)
 }
 
 /** Who of the team is signed in to the admin area in this browser. */
-export async function signedInTeam(db: Database, secret: string, cookies: Map<string, string>): Promise<Staff | null> {
-  const session = await staffSession(secret, cookies);
+export async function signedInTeam(db: Database, sessions: Sessions): Promise<Staff | null> {
+  const session = staffSession(sessions);
   if (!session) return null;
   const [[trainer], [password]] = await db.batch([
     db.select().from(users).where(eq(users.id, session.userId)),
@@ -47,5 +46,4 @@ export async function signedInTeam(db: Database, secret: string, cookies: Map<st
   ]);
   return session.check(trainer, password?.value);
 }
-export const isSignedInTeam = async (db: Database, secret: string, cookies: Map<string, string>) =>
-  (await signedInTeam(db, secret, cookies)) !== null;
+export const isSignedInTeam = async (db: Database, sessions: Sessions) => (await signedInTeam(db, sessions)) !== null;

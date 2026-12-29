@@ -1,34 +1,11 @@
 import { answerApi } from "../api/app";
 import type { Env } from "../api/context";
-import { AuthGateway } from "../auth/gateway";
 import { answerPreflight, readableForBooks } from "./books-origin";
 import { keptBuildFile } from "./build-files";
 import { answerFailure } from "./failures";
 import { keepSettings, keptSettings } from "./kept-settings";
 import { serveMedia } from "./media";
 import { isMediaPath } from "./media-paths";
-
-const PRODUCTION_ORIGIN = "https://dabeideutsch.com";
-
-/**
- * The pages are plain files, so an old cookie is adopted with the request every signed-in page starts with. Only with
- * that one: parallel API calls would each open a session.
- */
-const ADOPTING_PATHS = new Set(["/api/me", "/api/admin/whoami"]);
-
-function withCookies(response: Response, setCookies: string[], origin: string): Response {
-  const location = response.headers.get("Location");
-  const moved =
-    origin !== PRODUCTION_ORIGIN && location?.startsWith(`${PRODUCTION_ORIGIN}/`)
-      ? origin + location.slice(PRODUCTION_ORIGIN.length)
-      : null;
-  if (!moved && !setCookies.length && !response.headers.has("Set-Cookie")) return response;
-  const result = new Response(response.body, response);
-  if (moved) result.headers.set("Location", moved);
-  result.headers.delete("Set-Cookie");
-  for (const cookie of setCookies) result.headers.append("Set-Cookie", cookie);
-  return result;
-}
 
 const site = {
   async fetch(request, env, ctx) {
@@ -44,12 +21,9 @@ const site = {
 
     if (request.method === "OPTIONS" && pathname.startsWith("/api/")) return answerPreflight(request);
 
-    const gateway = new AuthGateway(env, env.PUBLIC_ORIGIN);
-    const incoming = await gateway.incoming(request, request.method === "GET" && ADOPTING_PATHS.has(pathname));
-    const response = await answerApi(incoming.request, env, ctx);
+    const response = await answerApi(request, env, ctx);
     await keepSettings(request, url, response, maxAge);
-    const outgoing = await gateway.outgoing(request, response.headers.getSetCookie());
-    return withCookies(response, [...incoming.setCookies, ...outgoing], env.PUBLIC_ORIGIN);
+    return response;
   },
 } satisfies ExportedHandler<Env>;
 

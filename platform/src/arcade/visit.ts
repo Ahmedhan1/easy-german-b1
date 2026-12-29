@@ -20,10 +20,10 @@ interface Visit {
 
 /** The student of a request with what they may play; null when the session is no longer valid. */
 export async function enter(c: Context<StudentApi>, { day = today(), limit }: Entry): Promise<Visit | null> {
-  const { db, cookies, session } = c.var;
+  const { db, sessions, session } = c.var;
   const { userId } = session;
   const [{ accounts, access, rules }, uses] = await Promise.all([
-    readAccess(db, { secret: c.env.SECRET, cookies, day }),
+    readAccess(db, { sessions, day }),
     limit ? countUse(db, `${limit.name}:${userId}`, limit.seconds) : [],
   ]);
   const student = studentOf(c, accounts);

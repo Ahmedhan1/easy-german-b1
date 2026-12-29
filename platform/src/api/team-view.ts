@@ -21,12 +21,12 @@ const isFromAdminArea = (referer: string | undefined) =>
  * database in which nothing can be changed; whatever would change something is refused.
  */
 export const teamView = createMiddleware<Api>(async (c, next) => {
-  const { cookies, db } = c.var;
+  const { cookies, db, sessions } = c.var;
   const { path, method } = c.req;
   const cookie = cookies.get(VIEW_COOKIE);
   if (!cookie || isOwnPlace(path) || (path !== BOOKS && isFromAdminArea(c.req.header("Referer")))) return next();
   const view = await readView(c.env.SECRET, cookie);
-  const member = view && (await signedInTeam(db, c.env.SECRET, cookies));
+  const member = view && (await signedInTeam(db, sessions));
   if (!member || viewerOf(member) !== view.viewer) return next();
 
   if (method !== "GET" && method !== "HEAD") {
@@ -34,7 +34,7 @@ export const teamView = createMiddleware<Api>(async (c, next) => {
       ? json({ ok: true, updated: Date.now() })
       : json({ ok: false, error: READ_ONLY, view: true }, 403);
   }
-  cookies.viewed = view.student;
+  sessions.viewed = view.student;
   const database = readOnly(c.env.DB);
   c.env = { ...c.env, DB: database };
   c.set("db", createDatabase(database));

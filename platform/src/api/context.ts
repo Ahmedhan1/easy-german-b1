@@ -3,8 +3,8 @@ import { createMiddleware } from "hono/factory";
 import type * as z from "zod";
 import { checkAlarms } from "../admin/alarms";
 import type { AiEnv } from "../ai/config";
-import type { AuthEnv } from "../auth/gateway";
 import { noteVisit } from "../auth/last-seen";
+import type { Sessions } from "../auth/sessions";
 import { type Student, type StudentSession, studentSession } from "../auth/student";
 import { createDatabase, type Database } from "../db/client";
 import type { MailEnv } from "../mail/send";
@@ -13,14 +13,18 @@ import { BadInput, failure, isLanguage, json, readBody } from "../shared/http";
 import type { Language } from "../shared/languages";
 import { addToTotal, forgetOldUses } from "../shared/rate-limit";
 
-export interface Env extends AuthEnv, AiEnv, MailEnv {
+export interface Env extends AiEnv, MailEnv {
+  DB: D1Database;
+  SECRET: string;
+  /** "keep": the cookie of the old site is still handed out next to the new one, so a way back signs nobody out. */
+  LEGACY_COOKIES: "keep" | "drop";
   UPLOADS: R2Bucket;
   /** JSON with the account for transfers from abroad. */
   USD_BANK_JSON?: string;
   ASSETS: Fetcher;
   MEDIA: R2Bucket;
   LIC: KVNamespace;
-  /** Address of this deployment. The existing Worker redirects to the production address in a few places. */
+  /** Address of this deployment, for the links in mails. */
   PUBLIC_ORIGIN: string;
   PASSWORD_ITERATIONS: string;
   /** "1": only homework the trainer has graded well enough counts for the course. */
@@ -51,7 +55,7 @@ export interface Env extends AuthEnv, AiEnv, MailEnv {
 /** What every route of the API works with. */
 export interface Api {
   Bindings: Env;
-  Variables: { db: Database; cookies: Cookies };
+  Variables: { db: Database; cookies: Cookies; sessions: Sessions };
 }
 /** What the routes of a student work with; the account itself is checked by studentOf(). */
 export interface StudentApi {
@@ -86,7 +90,7 @@ export const signedOut = () => failure("login", 401);
 
 /** Lets only requests with a genuine session cookie through. */
 export const requireSession = createMiddleware<StudentApi>(async (c, next) => {
-  const session = await studentSession(c.var.db, c.env.SECRET, c.var.cookies);
+  const session = studentSession(c.var.db, c.var.sessions);
   if (!session) return signedOut();
   c.set("session", session);
   await next();

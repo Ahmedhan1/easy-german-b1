@@ -73,8 +73,8 @@ export async function assessPlacement(c: Context<Api>) {
 
 /** Who may ask the assistant without being a visitor of the placement test. */
 async function learnerOf(c: Context<Api>) {
-  const { db, cookies } = c.var;
-  const student = await signedInStudent(db, c.env.SECRET, cookies);
+  const { db, cookies, sessions } = c.var;
+  const student = await signedInStudent(db, sessions);
   const until = student ? null : await trialOfVisitor(c.env.SECRET, cookies);
   return { student, mayAsk: Boolean(student) || (until ?? 0) > Date.now() };
 }

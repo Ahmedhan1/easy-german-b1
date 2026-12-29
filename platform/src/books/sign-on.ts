@@ -73,7 +73,7 @@ export async function openBooksSite(c: Context<StudentApi>) {
   const language = isLanguage(lang) ? lang : undefined;
   if (!student.licKey || !(access.paid || isOnTrial(access))) return redirect(pageAddress(site, page, language));
 
-  const isViewed = Boolean(c.var.cookies.viewed);
+  const isViewed = Boolean(c.var.sessions.viewed);
   const grace = subscription && !access.all ? graceUntil(subscription.end, setting(ACCESS_SETTING)) : null;
   if (!isViewed && grace !== null && access.paid && subscription) {
     // a key from before the books followed the days of grace gets the right date

@@ -6,7 +6,7 @@ import { limitedForm, publicForm, turnstileField } from "../api/public-form";
 import { sha256 } from "../auth/crypto";
 import { hashForAccount } from "../auth/password";
 import { normaliseEmail, phoneForms } from "../auth/phone";
-import { signedInAnswer } from "../auth/student-cookie";
+import { signedInAnswer } from "../auth/sessions";
 import { emailTokens, users } from "../db/schema";
 import { sendPasswordLink } from "../mail/account-mail";
 import { canSendMail } from "../mail/send";
@@ -99,5 +99,5 @@ export async function choosePassword(c: Context<Api>) {
       .where(and(eq(emailTokens.userId, link.userId), eq(emailTokens.kind, "reset"), isNull(emailTokens.used)))
       .returning({ hash: emailTokens.hash }),
   ]);
-  return used.length ? signedInAnswer(c.env.SECRET, link.userId, { ok: true }) : expired();
+  return used.length ? signedInAnswer(c, link.userId, { ok: true }) : expired();
 }

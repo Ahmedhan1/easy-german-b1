@@ -2,7 +2,7 @@ import { and, asc, eq, sql } from "drizzle-orm";
 import type { Context } from "hono";
 import * as z from "zod";
 import { bodyOf } from "../api/context";
-import { legacySetCookie } from "../auth/legacy-cookies";
+import { openSession, withCookies } from "../auth/sessions";
 import { noViewCookie, viewCookie, viewerOf } from "../auth/view";
 import { openBooks } from "../books/licences";
 import { enrollments, settings, users } from "../db/schema";
@@ -97,10 +97,7 @@ export async function openPreview(c: Context<AdminApi>) {
       })
       .where(eq(users.id, added.id)),
   ]);
-  const answer = json({ ok: true, url: "/app/" });
-  const session = { realm: "student", identity: String(added.id), issuedAt: new Date() } as const;
-  answer.headers.append("Set-Cookie", await legacySetCookie(env.SECRET, session));
   // no student is being looked at any more
-  answer.headers.append("Set-Cookie", noViewCookie);
-  return answer;
+  const cookies = [...(await openSession(c, "student", added.id)), noViewCookie];
+  return withCookies(json({ ok: true, url: "/app/" }), cookies);
 }

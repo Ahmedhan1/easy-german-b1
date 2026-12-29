@@ -34,7 +34,7 @@ const countVisit = (db: Database) =>
 export async function firstScreen(c: Context<StudentApi>) {
   const { db, session } = c.var;
   const { userId } = session;
-  const team = await teamSession(c);
+  const team = teamSession(c);
   const read = [
     overviewQueries(db, userId, team),
     [savedProgressQuery(db, userId), booksQuery(db, userId)],

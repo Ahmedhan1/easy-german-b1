@@ -3,9 +3,9 @@ import type { Context } from "hono";
 import * as z from "zod";
 import { accountVisit } from "../access/visit";
 import { bodyOf, type StudentApi } from "../api/context";
-import { legacySetCookie } from "../auth/legacy-cookies";
 import { hashForAccount, verifyPassword } from "../auth/password";
 import { phoneForms } from "../auth/phone";
+import { openSession, withCookies } from "../auth/sessions";
 import type { Student } from "../auth/student";
 import { enrollments, users } from "../db/schema";
 import { sendVerification } from "../mail/account-mail";
@@ -113,13 +113,9 @@ export async function changeProfile(c: Context<StudentApi>) {
     const changed = { ...student, email: body.email, emailVerified: 0 };
     c.executionCtx.waitUntil(sendVerification(db, c.env, changed, language).catch(() => undefined));
   }
-  const answer = json({ ok: true });
-  if (body.password) {
-    // every session from before the change has ended; this browser stays signed in
-    const renewed = { realm: "student", identity: String(student.id), issuedAt: new Date() } as const;
-    answer.headers.append("Set-Cookie", await legacySetCookie(c.env.SECRET, renewed));
-  }
-  return answer;
+  // every session from before the change of the password has ended; this browser stays signed in
+  const renewed = body.password ? await openSession(c, "student", student.id) : [];
+  return withCookies(json({ ok: true }), renewed);
 }
 
 /** Sends the mail with which an account confirms its address once more. */

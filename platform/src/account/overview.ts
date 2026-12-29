@@ -159,12 +159,12 @@ const planNotice = (userId: number, ref: string) =>
 export const OVERVIEW_SETTINGS = [ARCADE_SETTING, ADMIN_PASSWORD_SETTING, READING_SETTING, RULES_SETTING];
 
 /** The member of the team who is signed in beside the student, not checked yet. */
-export const teamSession = (c: Context<StudentApi>) => staffSession(c.env.SECRET, c.var.cookies);
-type Team = Awaited<ReturnType<typeof teamSession>>;
+export const teamSession = (c: Context<StudentApi>) => staffSession(c.var.sessions);
+type Team = ReturnType<typeof teamSession>;
 
 export async function overview(c: Context<StudentApi>) {
   if (c.req.query("pre") === "1") return firstScreen(c);
-  const team = await teamSession(c);
+  const team = teamSession(c);
   const queries = overviewQueries(c.var.db, c.var.session.userId, team);
   const { rows, ...visit } = await studentVisit(c, { settings: OVERVIEW_SETTINGS, queries });
   return json(await overviewAnswer(c, visit, rows, team));
@@ -214,7 +214,7 @@ export async function overviewAnswer(c: Context<StudentApi>, visit: OverviewVisi
     reading: mayRead(readingRules(setting(READING_SETTING)), access),
     trial: trial ? Date.parse(trial.until ?? "") : null,
     placement: placementOf(tests),
-    ...(c.var.cookies.viewed && { view: true }),
+    ...(c.var.sessions.viewed && { view: true }),
     user: {
       ...ownProfile(student),
       // a child has no phone or e-mail and is never asked for them

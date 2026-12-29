@@ -4,8 +4,10 @@ import * as z from "zod";
 import { type Api, bodyOf, visitorOf } from "../api/context";
 import { refuse } from "../api/refuse";
 import { constantTimeEqual, hmac, pbkdf2 } from "../auth/crypto";
-import { ADMIN_ID, legacySetCookie, REALMS } from "../auth/legacy-cookies";
+import type { Account } from "../auth/identities";
+import { ADMIN_ID } from "../auth/legacy-cookies";
 import { LEGACY_ITERATIONS, verifyPassword } from "../auth/password";
+import { closeSession, openSession, withCookies } from "../auth/sessions";
 import { ADMIN_PASSWORD_SETTING } from "../auth/staff";
 import { signedInStudent } from "../auth/student";
 import type { Database } from "../db/client";
@@ -60,11 +62,12 @@ async function isAdminPassword(db: Database, env: Api["Bindings"], password: str
   return constantTimeEqual(await hmac(env.SECRET, password), await hmac(env.SECRET, env.ADMIN_PASSWORD));
 }
 
-async function signedIn(secret: string, identity: string, answer: object, issuedAt = new Date()) {
-  const response = json(answer);
-  response.headers.append("Set-Cookie", await legacySetCookie(secret, { realm: "staff", identity, issuedAt }));
-  return response;
-}
+const signedIn = async (
+  c: Parameters<typeof openSession>[0],
+  account: Account,
+  answer: object,
+  issuedAt = new Date(),
+) => withCookies(json(answer), await openSession(c, "staff", account, issuedAt));
 
 const NO_PERSON = "تحقق الأمان فشل، حدّث الصفحة وجرّب مرة أخرى.";
 const password = anything.transform((value) => String(value || ""));
@@ -75,7 +78,7 @@ export async function signInStaff(c: Context<Api>) {
   if (!(await isPerson(c.env, visitorOf(c), ts))) return failure(NO_PERSON, 403);
   if (!email) {
     const isRight = await limitedCheck(db, visitorOf(c), () => isAdminPassword(db, c.env, tried));
-    return isRight ? signedIn(c.env.SECRET, ADMIN_ID, { ok: true }) : failure("كلمة المرور خطأ.", 403);
+    return isRight ? signedIn(c, ADMIN_ID, { ok: true }) : failure("كلمة المرور خطأ.", 403);
   }
   const isTrainer = and(eq(users.role, "trainer"), eq(users.status, "active"), eq(users.email, email.toLowerCase()));
   const [trainer] = await db.select().from(users).where(isTrainer).limit(1);
@@ -85,7 +88,7 @@ export async function signInStaff(c: Context<Api>) {
     async () => Boolean(trainer) && verifyPassword(tried, trainer?.pass ?? ""),
   );
   if (!isRight || !trainer) return failure("بيانات الدخول غير صحيحة. حاول مرة أخرى.", 403);
-  return signedIn(c.env.SECRET, String(trainer.id), { ok: true, role: "trainer" });
+  return signedIn(c, trainer, { ok: true, role: "trainer" });
 }
 
 const passwordSchema = z.object({ password, old: password });
@@ -104,15 +107,13 @@ export async function changePassword(c: Context<AdminApi>) {
     .insert(settings)
     .values({ key: ADMIN_PASSWORD_SETTING, value })
     .onConflictDoUpdate({ target: settings.key, set: { value } });
-  return signedIn(c.env.SECRET, ADMIN_ID, { ok: true }, issuedAt);
+  return signedIn(c, ADMIN_ID, { ok: true }, issuedAt);
 }
 
 /** Ends the sign-in, and with it the look at the platform as a student with the account made for that. */
 export async function signOutStaff(c: Context<AdminApi>) {
-  const response = json({ ok: true });
-  const end = (cookie: string) => response.headers.append("Set-Cookie", `${cookie}=; Path=/; Max-Age=0`);
-  end(REALMS.staff.cookie);
-  const student = await signedInStudent(c.var.db, c.env.SECRET, c.var.cookies);
-  if (student?.role === "preview") end(REALMS.student.cookie);
-  return response;
+  const cookies = await closeSession(c, "staff");
+  const student = await signedInStudent(c.var.db, c.var.sessions);
+  if (student?.role === "preview") cookies.push(...(await closeSession(c, "student")));
+  return withCookies(json({ ok: true }), cookies);
 }

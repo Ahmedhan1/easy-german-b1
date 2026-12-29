@@ -1,5 +1,5 @@
-import { and, eq, inArray, ne, or, sql } from "drizzle-orm";
-import { authAccount, authUser } from "../db/auth-schema";
+import { and, eq, inArray, lt, ne, or, sql } from "drizzle-orm";
+import { authAccount, authSession, authUser } from "../db/auth-schema";
 import type { Database } from "../db/client";
 import { familyAccounts, users } from "../db/schema";
 import { ADMIN_ID } from "./legacy-cookies";
@@ -10,19 +10,25 @@ import { normaliseEmail, phoneForms } from "./phone";
 export const isChildName = (login: string) => /^(?=.*[a-z])[a-z0-9._-]{4,24}$/.test(login.trim().toLowerCase());
 const placeholderEmail = (id: string) => `${id === ADMIN_ID ? id : `user-${id}`}@accounts.invalid`;
 
-/** Creates or refreshes the Better Auth identity of an account. Returns false when the account no longer exists. */
-export async function syncIdentity(db: Database, id: string): Promise<boolean> {
-  const user = id === ADMIN_ID ? null : await db.query.users.findFirst({ where: eq(users.id, Number(id)) });
-  if (user === undefined) return false;
+/** An account of the platform, its number, or the shared administrator login. */
+export type Account = typeof users.$inferSelect | number | typeof ADMIN_ID;
+
+/** Creates or refreshes the Better Auth identity of an account; null when the account no longer exists. */
+export async function saveIdentity(db: Database, account: Account): Promise<typeof authUser.$inferSelect | null> {
+  const user = typeof account === "number" ? await db.query.users.findFirst({ where: eq(users.id, account) }) : account;
+  if (!user) return null;
   const now = new Date();
+  const known = user === ADMIN_ID ? null : user;
+  const id = known ? String(known.id) : ADMIN_ID;
   const identity = {
-    name: user?.name ?? "Admin",
-    email: normaliseEmail(user?.email ?? "") || placeholderEmail(id),
-    emailVerified: !!user?.emailVerified,
-    role: user?.role ?? "admin",
+    name: known?.name ?? "Admin",
+    email: normaliseEmail(known?.email ?? "") || placeholderEmail(id),
+    emailVerified: !!known?.emailVerified,
+    role: known?.role ?? "admin",
     updatedAt: now,
   };
-  await db.batch([
+  const google = known?.googleSub;
+  const [, [saved]] = await db.batch([
     // an address that moved from one account to another must not block its new owner
     db
       .update(authUser)
@@ -30,25 +36,23 @@ export async function syncIdentity(db: Database, id: string): Promise<boolean> {
       .where(and(eq(authUser.email, identity.email), ne(authUser.id, id))),
     db
       .insert(authUser)
-      .values({ id, createdAt: user ? new Date(user.created) : now, ...identity })
-      .onConflictDoUpdate({ target: authUser.id, set: identity }),
-    ...(user?.googleSub
+      .values({ id, createdAt: known ? new Date(known.created) : now, ...identity })
+      .onConflictDoUpdate({ target: authUser.id, set: identity })
+      .returning(),
+    db.delete(authSession).where(lt(authSession.expiresAt, now)),
+    ...(google
       ? [
           db
             .insert(authAccount)
             .values({
-              id: `google-${id}`,
-              accountId: user.googleSub,
-              providerId: "google",
-              userId: id,
-              createdAt: now,
-              updatedAt: now,
+              ...{ id: `google-${id}`, accountId: google, providerId: "google", userId: id },
+              ...{ createdAt: now, updatedAt: now },
             })
             .onConflictDoNothing(),
         ]
       : []),
   ]);
-  return true;
+  return saved ?? null;
 }
 
 /**
@@ -88,8 +92,8 @@ export function candidatesQuery(db: Database, login: string) {
 export type Candidate = Awaited<ReturnType<typeof candidatesQuery>>[number];
 
 /**
- * Checks a password against the Better Auth credential. `users.pass` stays the reference while the existing Worker can
- * still change passwords: when it differs from the value the credential was made from, the credential is made again.
+ * Checks a password against the Better Auth credential. `users.pass` stays the reference, because the
+ * site before this one can read it after a way back: when it differs from the value the credential was made from, the credential is made again.
  */
 export async function isPasswordOf(
   db: Database,
@@ -108,7 +112,7 @@ export async function isPasswordOf(
       sourcePassword: user.pass,
       updatedAt: now,
     };
-    await syncIdentity(db, id);
+    await saveIdentity(db, user);
     await db
       .insert(authAccount)
       .values({

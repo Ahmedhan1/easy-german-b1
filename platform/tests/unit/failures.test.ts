@@ -1,6 +1,8 @@
 import { afterAll, beforeAll, expect, it } from "vitest";
-import { AuthGateway } from "../../src/auth/gateway";
+import type { Env } from "../../src/api/context";
 import { REALMS, signLegacyValue } from "../../src/auth/legacy-cookies";
+import { openSession } from "../../src/auth/sessions";
+import { createDatabase } from "../../src/db/client";
 import edge from "../../src/edge/index";
 import { ORIGIN, startLocalEnvironment } from "./local-worker";
 
@@ -34,7 +36,8 @@ const ask = async (path: string, cookie: string) =>
   )) as unknown as Response;
 
 it("a session that cannot be read is answered with JSON and a number for the log, not with a page", async () => {
-  const opened = await new AuthGateway(local.env, ORIGIN).open({ ...SARA, issuedAt: new Date() });
+  const visit = { env: local.env as unknown as Env, var: { db: createDatabase(local.env.DB) } };
+  const opened = await openSession(visit, "student", 7);
   const token = opened.find((cookie) => cookie.includes(".session_token="))?.split(";")[0] ?? "";
   const answer = await ask("/api/me", token);
   expect(answer.headers.getSetCookie()).toEqual([]);

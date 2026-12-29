@@ -73,10 +73,10 @@ async function talkOf(c: Context<StudentApi>) {
 
 /** Lets the team and the preview account in. */
 async function teamVisit(c: Context<StudentApi>): Promise<Visit> {
-  const { db, cookies } = c.var;
+  const { db, sessions } = c.var;
   const settingsQuery = db.select().from(settings).where(inArray(settings.key, AI_SETTINGS));
   const { student, rows } = await accountVisit(c, settingsQuery);
-  const isTeam = student.role === "preview" || (await isSignedInTeam(db, c.env.SECRET, cookies));
+  const isTeam = student.role === "preview" || (await isSignedInTeam(db, sessions));
   if (!isTeam) refuse("preview", 403);
   return { student, assistant: assistantOf(c, settingReader(rows[0])) };
 }

@@ -3,7 +3,7 @@ import type { Context } from "hono";
 import * as z from "zod";
 import { type Api, languageOf } from "../api/context";
 import { limitedForm } from "../api/public-form";
-import { signedInAnswer } from "../auth/student-cookie";
+import { signedInAnswer } from "../auth/sessions";
 import { familyAccounts, users } from "../db/schema";
 import { anything, languageField, text } from "../shared/fields";
 import { failure, json } from "../shared/http";
@@ -68,11 +68,11 @@ export async function signInWithGoogle(c: Context<Api>) {
       ...{ firstName: google.given_name || null, lastName: google.family_name || null },
     };
     const [[added]] = await db.batch([
-      db.insert(users).values(account).returning({ id: users.id }),
+      db.insert(users).values(account).returning(),
       ...(isParent ? [newestIsParent(db)] : []),
     ]);
     if (!added) return wrong();
-    return signedInAnswer(c.env.SECRET, added.id, { ok: true, needPhone: true, ...(isParent && { family: "parent" }) });
+    return signedInAnswer(c, added, { ok: true, needPhone: true, ...(isParent && { family: "parent" }) });
   }
 
   const { user, family } = found;
@@ -86,5 +86,5 @@ export async function signInWithGoogle(c: Context<Api>) {
     ...(!user.emailVerified && user.email === email && { emailVerified: 1 }),
   };
   if (Object.keys(changes).length) await db.update(users).set(changes).where(eq(users.id, user.id));
-  return signedInAnswer(c.env.SECRET, user.id, { ok: true, needPhone: !user.phone, ...(family && { family }) });
+  return signedInAnswer(c, { ...user, ...changes }, { ok: true, needPhone: !user.phone, ...(family && { family }) });
 }
