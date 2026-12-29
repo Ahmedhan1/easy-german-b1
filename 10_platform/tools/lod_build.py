@@ -24,6 +24,8 @@ Script format (one statement per line, '#' = comment):
   Dialogue line anywhere:      'WHO: de || ar || en'   (WHO = cast key below; N = narrator, ME = Mara)
 """
 import random, hashlib, json, os, re, subprocess, sys, tempfile
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import pronounce   # words and numbers the voices read wrongly
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC, OUT = os.path.join(ROOT, "content", "arcade", "lieordie"), os.path.join(ROOT, "arcade_media", "lieordie")
@@ -128,54 +130,51 @@ def parse(path):
 SAY = [(r"\bK\. ?E\.", "Ka Eh"), (r"\bKataloge", "Kata-loge"), (r"\bTresor", "Tre-sor"), (r"„|“", ""), (r"\bDr\.", "Doktor"), (r"€", " Euro"), (r"…", ", "), (r"\bOverride", "Ower-reid"), (r"\bKontoänderung", "Konto-Änderung"), (r"\bFeb\.", "Februar"), (r"\bSiegelprotokoll", "Siegel-Protokoll"), (r"\bK\. Eber", "Konrad Eber")]   # how Piper should say it; the caption keeps the text
 
 
-ONES = "null eins zwei drei vier fünf sechs sieben acht neun zehn elf zwölf dreizehn vierzehn fünfzehn sechzehn siebzehn achtzehn neunzehn".split()
-TENS = {2: "zwanzig", 3: "dreißig", 4: "vierzig", 5: "fünfzig", 6: "sechzig", 7: "siebzig", 8: "achtzig", 9: "neunzig"}
-def de_num(n):
-    n = int(n)
-    if n < 20: return ONES[n]
-    if n < 100:
-        t, o = divmod(n, 10)
-        return TENS[t] if not o else ("ein" if o == 1 else ONES[o]) + "und" + TENS[t]
-    big, unit = (1000, "tausend") if n >= 1000 else (100, "hundert")
-    h, r = divmod(n, big)
-    return ("ein" if h == 1 else de_num(h)) + unit + (de_num(r) if r else "")
+de_num = pronounce.number
 def de_time(m):   # 19:36 Uhr -> neunzehn Uhr sechsunddreißig; 06:12:05 -> sechs Uhr zwölf und fünf Sekunden
     h, mi, sec = int(m.group(1)), int(m.group(2)), m.group(3)
-    s = de_num(h) + " Uhr" + ("" if mi == 0 else " " + de_num(mi))
+    s = ("ein" if h == 1 else de_num(h)) + " Uhr" + ("" if mi == 0 else " " + de_num(mi))
     if sec and int(sec[1:]): s += " und " + de_num(sec[1:]) + " Sekunden"
     return s
 
 
-MONTHS = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"]
-
-
-def de_date(m):   # "28.02." -> "achtundzwanzigsten Februar"
-    d, mo = int(m.group(1)), int(m.group(2))
-    if not (1 <= d <= 31 and 1 <= mo <= 12): return m.group(0)
-    o = {1: "ersten", 3: "dritten", 7: "siebten", 8: "achten"}.get(d) or de_num(d) + ("ten" if d < 20 else "sten")
-    return f"{o} {MONTHS[mo - 1]}"
-
-
 def speak(text):
     text = re.sub(r"\b(\d{1,2}):(\d{2})(:\d{2})?(?: Uhr)?", de_time, text)
-    text = re.sub(r"\b(\d{1,2})\.(\d{2})\.(?!\d)", de_date, text)
-    text = re.sub(r"\b(\d{1,2})\. (" + "|".join(MONTHS) + r")\b", lambda m: de_date(re.match(r"(\d+)\.(\d+)", f"{m.group(1)}.{MONTHS.index(m.group(2)) + 1}")), text)
+    text = re.sub(r"\b4\.12\b", "vier zwölf", text)   # the room of the case, not the fourth of December
+    text = pronounce.numbers(text)   # dates, prices, years
     for a, b in SAY: text = re.sub(a, b, text)
     return text
 
 
+_ST = {}
+def exact(model, spk, speed, text, wav):
+    """Words the voice would read wrongly (content/voice_words.json) are given to it as sounds, sentence by sentence."""
+    import wave
+    from piper_tts import PiperVoice, SynthesisConfig
+    if model not in _ST: _ST[model] = PiperVoice.load(model)
+    v = _ST[model]; cfg = SynthesisConfig(speaker_id=spk, length_scale=speed)
+    with wave.open(wav, "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(v.config.sample_rate)
+        for s in re.split(r"(?<=[.!?…]) +(?=[A-ZÄÖÜ«])", text):
+            for c in v.synthesize(pronounce.apply(v, s), syn_config=cfg): w.writeframes(c.audio_int16_bytes)
+            w.writeframes(b"\0\0" * int(v.config.sample_rate * 0.15))
+
+
 def voice_file(out, who, text):
     text = speak(text)
-    c = CAST[who]; h = hashlib.sha1(json.dumps([c, text], ensure_ascii=False).encode()).hexdigest()[:12]
+    c = CAST[who]; sounds = [pronounce.WORDS[w] for w in pronounce.words(text)]
+    h = hashlib.sha1(json.dumps([c, text] + ([sounds] if sounds else []), ensure_ascii=False).encode()).hexdigest()[:12]
     f = f"v_{h}.mp3"; p = os.path.join(out, f)
     if not os.path.exists(p):
         model = os.path.join(V1 if "mls" in c["model"] else V2, c["model"] + ".onnx")
         with tempfile.TemporaryDirectory() as td:
             raw = os.path.join(td, "a.wav"); fx = os.path.join(td, "b.wav")
-            cmd = ["/opt/tts/bin/piper", "-m", model, "-f", raw, "--length-scale", str(c.get("speed", 1.0)), "--sentence-silence", "0.15"]
-            if c.get("spk") is not None: cmd += ["-s", str(c["spk"])]
-            r = subprocess.run(cmd, input=text.encode(), capture_output=True)
-            if r.returncode or not os.path.exists(raw): sys.exit(f"piper failed for {who}: {r.stderr.decode()[-300:]}")
+            if sounds: exact(model, c.get("spk"), c.get("speed", 1.0), text, raw)
+            else:
+                cmd = ["/opt/tts/bin/piper", "-m", model, "-f", raw, "--length-scale", str(c.get("speed", 1.0)), "--sentence-silence", "0.15"]
+                if c.get("spk") is not None: cmd += ["-s", str(c["spk"])]
+                r = subprocess.run(cmd, input=text.encode(), capture_output=True)
+                if r.returncode or not os.path.exists(raw): sys.exit(f"piper failed for {who}: {r.stderr.decode()[-300:]}")
             chain = ["sox", raw, fx, "gain", "-4", "highpass", "70"]
             if c.get("pitch"): chain += ["pitch", str(c["pitch"])]
             chain += c.get("eq", [])
@@ -260,7 +259,7 @@ def qa_check(out, audio):
         if f not in cache:
             a = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", os.path.join(out, f), "-ar", "16000", "-ac", "1", "-f", "f32le", "-"], capture_output=True).stdout, np.float32)
             cache[f] = " ".join(x.text for x in _W.transcribe(a, language="de", beam_size=5)[0])
-        want, got = norm(re.sub(r"\b(\d{1,2})\.(\d{2})\.(?!\d)", lambda m: f"{int(m.group(1))} {MONTHS[int(m.group(2)) - 1]}" if 1 <= int(m.group(2)) <= 12 else m.group(0), re.sub(r"\b(\d{1,2}):(\d{2})(:\d{2})?(?: Uhr)?", de_time, ln["de"]))), set(norm(cache[f])); miss = [w for w in want if w not in got]
+        want, got = norm(re.sub(r"\b(\d{1,2})\.(\d{2})\.(?!\d)", lambda m: f"{int(m.group(1))} {pronounce.MONTHS[int(m.group(2)) - 1]}" if 1 <= int(m.group(2)) <= 12 else m.group(0), re.sub(r"\b(\d{1,2}):(\d{2})(:\d{2})?(?: Uhr)?", de_time, ln["de"]))), set(norm(cache[f])); miss = [w for w in want if w not in got]
         sc = round(1 - len(miss) / max(1, len(want)), 2)
         if sc < 0.8: bad.append((f, sc, cache[f]))
     json.dump({k: v for k, v in cache.items() if k in audio}, open(cache_p, "w"), ensure_ascii=False)

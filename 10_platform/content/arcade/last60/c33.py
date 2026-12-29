@@ -19,7 +19,7 @@ EP = chapter(
      T("Die Notiz", "الملاحظة", "The note"), T("Die Nachricht", "الرسالة", "The message")],
     [
         shot("brief", 0, I(1, "A"), [
-            L("N", "Der Technikraum, zwei Uhr nachmittags. Am Tisch: Jonas, Lena, Adrian, Eva. Die Kommission hört über Lautsprecher zu. Mira steht.", "أوضة الفنيين، الساعة اتنين الضهر. على الترابيزة: جوناس، ولينا، وأدريان، وإيفا. واللجنة سامعة من السماعة. وميرا واقفة.", "The technical room, two in the afternoon. At the table: Jonas, Lena, Adrian, Eva. The commission listens over a loudspeaker. Mira stands."),
+            L("N", "Der Technikraum, zwei Uhr nachmittags. Am Tisch: Jonas, Lena, Adrian, Eva. Die Kommission hört über Lautsprecher zu. Mira steht.", "أوضة الفنيين، الساعة اتنين الضهر. على الترابيزة: يوناس، ولينا، وأدريان، وإيفا. واللجنة سامعة من السماعة. وميرا واقفة.", "The technical room, two in the afternoon. At the table: Jonas, Lena, Adrian, Eva. The commission listens over a loudspeaker. Mira stands."),
         ]),
         shot("plan", 0, I(1, "B"), [
             L("MIRA", "Drei Schritte. Erstens: die Zeit. Zweitens: der Stecker. Drittens: die Stimme. Wenn ein Schritt nicht hält, hören wir auf.", "تلات خطوات. أولًا: الوقت. تانيًا: الفيشة. تالتًا: الصوت. لو خطوة ماصمدتش، هنوقف.", "Three steps. First: the time. Second: the connector. Third: the voice. If one step doesn't hold, we stop."),
@@ -35,7 +35,7 @@ EP = chapter(
         ], T("es handelt sich um = es ist / es geht um", "es handelt sich um = ده / الموضوع عن", "es handelt sich um = it is / it's about"),
             T("es handelt sich um", "es handelt sich um", "es handelt sich um"), "es_handelt_sich",
             fx={"learn": learn(("Es handelt sich um …", "الموضوع عبارة عن …", "It is a matter of …"),)}),
-        explore("sim", 1, I(2, "A"), L("N", "Am Simulator. Jonas startet die Wiedergabe in echter Zeit. Sieh dir an, was passiert.", "عند المحاكي. جوناس بيشغّل الإعادة بالوقت الحقيقي. بص إيه اللي بيحصل.", "At the simulator. Jonas starts the playback in real time. Look at what happens."), [
+        explore("sim", 1, I(2, "A"), L("N", "Am Simulator. Jonas startet die Wiedergabe in echter Zeit. Sieh dir an, was passiert.", "عند المحاكي. يوناس بيشغّل الإعادة بالوقت الحقيقي. بص إيه اللي بيحصل.", "At the simulator. Jonas starts the playback in real time. Look at what happens."), [
             spot("console", 30, 50, 40, 30, T("Das Pult", "لوحة التحكم", "The console"), I(2, "B"), [
                 L("MIRA", "Dreiundzwanzig Uhr vierzig. Der Test startet – über Leitung B. Ich stecke Armins Stecker ein. Einundvierzig: Ich ziehe ihn. Der Test stoppt.", "إحداشر وأربعين. التجربة بتبدأ – من الخط B. بدخّل فيشة أرمين. واحد وأربعين: بشدّها. التجربة بتقف.", "Twenty-three forty. The test starts – via line B. I plug in Armin's connector. Forty-one: I pull it. The test stops."),
             ], fx={"check": {"sim": "done"}}),
@@ -109,7 +109,7 @@ EP = chapter(
             L("ELIAS", "Ich habe gesehen, dass ihr die Lücke gefunden habt. Ich weiß, wer sie gemacht hat. Morgen, fünf Uhr früh, im alten Stellwerk. Elias.", "شفت إنكم لقيتوا الفجوة. أنا عارف مين اللي عملها. بكرة، الساعة خمسة الفجر، في كابينة الإشارات القديمة. إلياس.", "I saw that you found the gap. I know who made it. Tomorrow, five in the morning, in the old signal box. Elias."),
         ], [
             {"id": "alone", "de": "Allein hingehen – so wie er es will", "ar": "تروح لوحدها – زي ما هو عايز", "en": "Go alone – as he wants", "fx": {"flags": {"c33_alone": True}, "rel": {"elias": 1}, "stress": 1}},
-            {"id": "jonas", "de": "Mit Jonas – er wartet draußen", "ar": "مع جوناس – يستنى برّه", "en": "With Jonas – he waits outside", "fx": {"flags": {"c33_jonas": True}, "rel": {"jonas": 1}}},
+            {"id": "jonas", "de": "Mit Jonas – er wartet draußen", "ar": "مع يوناس – يستنى برّه", "en": "With Jonas – he waits outside", "fx": {"flags": {"c33_jonas": True}, "rel": {"jonas": 1}}},
             {"id": "comm", "de": "Der Kommission Bescheid geben", "ar": "تبلّغ اللجنة", "en": "Inform the commission", "fx": {"flags": {"c33_comm": True}, "confidence": 1}},
         ], "jonas"),
         shot("end", 4, I(5, "D"), [

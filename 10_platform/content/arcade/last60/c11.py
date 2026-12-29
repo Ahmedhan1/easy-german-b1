@@ -25,7 +25,7 @@ EP = chapter(
             L("MIRA", "Der Dienstplan von der Nacht mit Zug siebzehn? Wie haben Sie den bekommen?", "جدول ورديات ليلة قطر سبعتاشر؟ جبتيه إزاي؟", "The roster from the night of train seventeen? How did you get it?"),
             L("LENA", "Das Bauamt bekam damals von jeder Abteilung eine Kopie. Niemand erinnerte sich daran. Außer mir.", "مكتب البناء كان بياخد نسخة من كل قسم ساعتها. محدش افتكر ده. غيري.", "Back then the building office received a copy from every department. Nobody remembered that. Except me."),
         ], hot=spot("binder", 50, 62, 30, 24, T("Der Ordner", "الملف", "The binder"), I(1, "C"), [
-            L("N", "Ein Ordner mit Gummiband. Hunderte Seiten. Auf dem Rücken nur ein Jahr.", "ملف بأستك. مية صفحة. على ضهره سنة بس.", "A binder with an elastic band. Hundreds of pages. Only a year on the spine."),
+            L("N", "Ein Ordner mit Gummiband. Hunderte Seiten. Auf dem Rücken nur ein Jahr.", "ملف بأستك. مئات الصفحات. على ضهره سنة بس.", "A binder with an elastic band. Hundreds of pages. Only a year on the spine."),
         ], fx={"clues": ["roster_copy"]})),
         quiz("q_prat", 0, I(1, "D"), [
             L("LENA", "In dieser Nacht arbeiteten fünf Leute im Bahnhof. Die Sprecherin hieß laut Plan … M. Hartwig.", "في الليلة دي كان فيه خمس أشخاص شغالين في المحطة. المذيعة حسب الجدول كان اسمها … M. Hartwig.", "That night five people worked in the station. According to the roster the announcer was called … M. Hartwig."),

@@ -20,7 +20,9 @@ Needs:  python3 -m venv /opt/tts && /opt/tts/bin/pip install piper-tts faster-wh
         Supertonic downloads its model (huggingface.co/Supertone/supertonic-3) on first use.
 The player is public/test/speak.js (DSpeak); split() and key() there must stay the same as here.
 """
-import json, os, re, shutil, subprocess, sys, tempfile, wave
+import hashlib, json, os, re, shutil, subprocess, sys, tempfile, wave
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import pronounce   # words and numbers the voices read wrongly
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PUB, OUT = os.path.join(ROOT, "public"), os.path.join(ROOT, "public", "voice")
@@ -66,20 +68,20 @@ def _num(n):
 def _tel(m): return " ".join(_D[int(c)] for c in m[1]) + ", " + ", ".join(("null " + _D[int(p[1])] if len(p) == 2 and p[0] == "0" else _num(int(p))) for p in m[2].split())
 
 
-def spoken(t):
+def spoken(t, plain=False):
     """What the voice reads (the key stays the written text): abbreviations and times written out."""
     # After a sentence split an entire part may consist of parenthesised alternatives.
     if re.fullmatch(r"\([^()]+\)", t):
         t = t[1:-1].replace(" / ", " oder ")
     t = re.sub(r"\b(0\d{2,3})((?: \d{1,2}){3,6})\b", _tel, t)   # a phone number: the code digit by digit, then pair by pair
     r = [(r"\s*\+ ?Akk(?:usativ|\.)?", " mit Akkusativ"), (r"\s*\+ ?Dat(?:iv|\.)?", ", mit Daatief"), (r"\s*\+ ?Gen(?:itiv|\.)?", " mit Genitiv"), (r"^/\s*", ""), (r"\bTel\.", "Telefon"), (r"\bRückr\.", "Rückruf"),
-         (r",\s*-[a-zäöüß]*(?=\s|$|,)", ""), (r",\s*-(?=\s|$)", ""), (r"\s*\([^)]*\)", ""), (r"\s+/\s+", ", "), (r"\b([A-Za-zÄÖÜäöüß]+)/([A-Za-zÄÖÜäöüß]+)\b", r"\1 oder \2"),   # word lists: "die Mücke, -n", "stechen (sticht, …)", "Teilzeit / Vollzeit"
+         (r",\s*[-⸚][a-zäöüß]*(?=\s|$|,)", ""), (r",\s*-(?=\s|$)", ""), (r"\s*\([^)]*\)", ""), (r"\s+/\s+", ", "), (r"\b([A-Za-zÄÖÜäöüß]+)/([A-Za-zÄÖÜäöüß]+)\b", r"\1 oder \2"),   # word lists: "die Mücke, -n", "stechen (sticht, …)", "Teilzeit / Vollzeit"
          (r"\bz\. ?B\.", "zum Beispiel"), (r"\bd\. ?h\.", "das heißt"), (r"\bu\. ?a\.", "unter anderem"), (r"\busw\.", "und so weiter"), (r"\bbzw\.", "beziehungsweise"),
          (r"\bca\.", "circa"), (r"\bNr\.", "Nummer"), (r"\bDr\.", "Doktor"), (r"\bStr\.", "Straße"), (r"\bevtl\.", "eventuell"), (r"\bggf\.", "gegebenenfalls"),
          (r"\b(\d{1,2}):(\d{2}) Uhr", lambda m: f"{int(m[1])} Uhr {int(m[2])}" if int(m[2]) else f"{int(m[1])} Uhr"), (r"\b(\d{1,2}):(\d{2})\b", lambda m: f"{int(m[1])} Uhr {int(m[2])}" if int(m[2]) else f"{int(m[1])} Uhr"),
          (r"(\d)\s?€", r"\1 Euro"), (r"€\s?(\d+)", r"\1 Euro"), (r"(\d)\s?%", r"\1 Prozent"), (r"„|“|”|»|«", ""), (r"–", ","), (r"\s+", " ")]
     for a, b in r: t = re.sub(a, b, t)
-    return t.strip()
+    return t.strip() if plain else pronounce.numbers(t.strip())
 
 
 # ---------------------------------------------------------------- what the platform reads aloud
@@ -176,6 +178,23 @@ def items():
     return want
 
 
+# ---------------------------------------------------------------- what each recording was read from
+# The name of a recording comes from the written text. When only the reading changes (a word in content/voice_words.json, a rule
+# for numbers), the name stays: this list remembers how such a sentence was read, so main() records it again.
+READ = os.path.join(SRC, "voice_read.txt")   # "key hash", one line per recording that is not read as espeak would
+def mark(v, t):
+    s = spoken(t); w = [pronounce.WORDS[x] for x in pronounce.words(s)] if v in "fh" else []
+    return hashlib.sha1(json.dumps([s, w], ensure_ascii=False).encode()).hexdigest()[:8] if w or s != spoken(t, plain=True) else ""
+
+
+def marks(): return dict(l.split(" ") for l in open(READ, encoding="utf-8").read().splitlines() if l) if os.path.exists(READ) else {}
+def remember(k, v, t):
+    with open(READ, "a", encoding="utf-8") as f: f.write(f"{k} {mark(v, t) or '-'}\n")
+def write_marks(want):
+    m = marks(); rows = sorted(f"{k} {h}" for k, h in m.items() if k in want and h != "-")
+    open(READ, "w", encoding="utf-8").write("\n".join(rows) + "\n")
+
+
 # ---------------------------------------------------------------- the two engines
 _ST = {}
 C1 = {"A": "W", "B": "M"}                              # the same swaps are made by learn.js (cast)
@@ -198,7 +217,7 @@ def synth(v, text, wav, slow=1.0):
     if MODEL[v] not in _ST: _ST[MODEL[v]] = PiperVoice.load(os.path.join(VOICES, MODEL[v] + ".onnx"))
     base = 1.05 if v == "f" else 1.0
     cfg = SynthesisConfig(length_scale=base * slow, noise_scale=0.6 if slow == 1.0 else 0.5, noise_w_scale=0.7 if slow == 1.0 else 0.6)
-    with wave.open(wav, "wb") as w: _ST[MODEL[v]].synthesize_wav(text, w, syn_config=cfg)
+    with wave.open(wav, "wb") as w: _ST[MODEL[v]].synthesize_wav(pronounce.apply(_ST[MODEL[v]], text), w, syn_config=cfg)
 
 
 def to_mp3(wav, mp3):
@@ -211,7 +230,7 @@ def record(todo):
     tmp = tempfile.mkdtemp()
     for n, (k, (v, t)) in enumerate(sorted(todo.items()), 1):
         wav = os.path.join(tmp, k + ".wav")
-        synth(v, spoken(t), wav); to_mp3(wav, mp3_of(k)); os.remove(wav)
+        synth(v, spoken(t), wav); to_mp3(wav, mp3_of(k)); os.remove(wav); remember(k, v, t)
         if n % 100 == 0: print(f"  {n}/{len(todo)}", flush=True)
 
 
@@ -232,7 +251,7 @@ def checked(todo):
             r = difflib.SequenceMatcher(None, norm(t), norm(h)).ratio()
             if r > best[0]: best = (r, h, cand)
             if r >= 0.93: break
-        shutil.copy(best[2], mp3_of(k))
+        shutil.copy(best[2], mp3_of(k)); remember(k, v, t)
         if best[0] < 0.85: open(os.environ.get("QA_OUT", os.path.join(ROOT, "voice_qa.jsonl")), "a", encoding="utf-8").write(json.dumps({"k": k, "v": v, "t": t, "h": best[1], "r": round(best[0], 3)}, ensure_ascii=False) + "\n")
         if n % 25 == 0: print(f"  {n}", flush=True)
 
@@ -306,23 +325,25 @@ def fix(want):
 
 
 def tidy(want, have, todo):
-    for k, (v, t) in todo.items():   # the same words with another closing mark: the recording stays right
+    for k, (v, t) in [x for x in todo.items() if x[0] not in have]:   # the same words with another closing mark: the recording stays right
         old = next((o for o in (key(v, t.replace("“", '"')), key(v, t.replace("“", "”"))) if o in have and o not in want), None)
         if old: os.rename(mp3_of(old), mp3_of(k)); have.discard(old); have.add(k); print("   kept", k, t)
     for k in have - set(want): os.remove(mp3_of(k))
-    here = sorted(k for k in want if k in have)
+    here = sorted(k for k in want if k in have); write_marks(want)
     json.dump(here, open(os.path.join(PUB, "learn", "voice.json"), "w"), separators=(",", ":"))
     print(f"voices: {len(here)} of {len(want)} recorded")
 
 
 def main():
     want = items(); have = {f[:-4] for d in (OUT, FAR) if os.path.isdir(d) for f in os.listdir(d) if f.endswith(".mp3")}
-    todo = {k: v for k, v in want.items() if k not in have}
-    print(f"{len(want)} recordings (" + ", ".join(f"{sum(1 for x, _ in want.values() if x == v)} {MODEL[v]}" for v in MODEL) + f"), {len(todo)} to record, {len(have - set(want))} unused")
+    was = marks(); old = {k for k, (v, t) in want.items() if k in have and mark(v, t) != was.get(k, "-").strip("-")}   # read differently since then
+    todo = {k: v for k, v in want.items() if k not in have or k in old}
+    print(f"{len(want)} recordings (" + ", ".join(f"{sum(1 for x, _ in want.values() if x == v)} {MODEL[v]}" for v in MODEL) + f"), {len(todo)} to record ({len(old)} of them again), {len(have - set(want))} unused")
     if "--list" in sys.argv: return [print("  ", k, t) for k, (_, t) in sorted(todo.items(), key=lambda x: x[1])]
     if "--tidy" in sys.argv: return tidy(want, have, todo)
     if "--checked" in sys.argv: return checked(todo)   # several at once with SHARD; then run once more without it
     if todo: record(todo)
+    write_marks(want)
     for k in have - set(want): os.remove(mp3_of(k))
     json.dump(sorted(want), open(os.path.join(PUB, "learn", "voice.json"), "w"), separators=(",", ":"))
     size = sum(os.path.getsize(mp3_of(k)) for k in want)

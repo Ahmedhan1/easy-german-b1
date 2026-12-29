@@ -90,7 +90,7 @@ why t6: Im Dienstbuch steht: Sehtest in Ordnung. Birgit hat das falsch im Kopf. 
 
 @cine
 shot sc05b cam=left
-YUSUF: Noch etwas. Das Signal S7 hat um 6:11:58 Uhr eine Störung gemeldet. Vierzehn Sekunden vor dem Zug. || شيء آخر. الإشارة S7 أبلغت عن عطل الساعة 6:11:58. قبل القطار بأربع عشرة ثانية. || One more thing. Signal S7 reported a fault at 6:11:58. Fourteen seconds before the train.
+YUSUF: Noch etwas. Das Signal S7 hat um 6:11:58 Uhr eine Störung gemeldet. Sieben Sekunden vor dem Zug. || شيء آخر. الإشارة S7 أبلغت عن عطل الساعة 6:11:58. قبل القطار بسبع ثوانٍ. || One more thing. Signal S7 reported a fault at 6:11:58. Seven seconds before the train.
 shot sc05c cam=push fx=flicker
 N: Jonas' Skizze. Ein Pfeil. Ein Kreuz über dem Signal. Daneben: „Gelb – dann plötzlich Rot?“ || رسم يوناس. سهم. علامة × فوق الإشارة. وبجانبها: "أصفر – ثم فجأة أحمر؟" || Jonas's sketch. An arrow. A cross over the signal. Next to it: "Amber – then suddenly red?"
 shot sc05d cam=pull fx=pulse
@@ -106,7 +106,7 @@ why: Eine Lüge bleibt eine Lüge. Aber sie beweist nichts über das Signal. Die
 hint: Trenne zwei Fragen: das Handy und das Signal. || افصل بين سؤالين: الهاتف والإشارة. || Separate two questions: the phone and the signal.
 
 @debrief
-reveal: Jonas hat gelogen, weil er Angst um seinen Job hatte. Aber er hat im Halt telefoniert, nicht beim Fahren. Und das Signal S7 hatte eine Störung – vierzehn Sekunden vor dem Zug. || يوناس كذب لأنه خاف على وظيفته. لكنه تكلم في الهاتف أثناء التوقف، لا أثناء القيادة. والإشارة S7 كان بها عطل – قبل القطار بأربع عشرة ثانية. || Jonas lied because he was afraid for his job. But he phoned during the stop, not while driving. And signal S7 had a fault – fourteen seconds before the train.
+reveal: Jonas hat gelogen, weil er Angst um seinen Job hatte. Aber er hat im Halt telefoniert, nicht beim Fahren. Und das Signal S7 hatte eine Störung – sieben Sekunden vor dem Zug. || يوناس كذب لأنه خاف على وظيفته. لكنه تكلم في الهاتف أثناء التوقف، لا أثناء القيادة. والإشارة S7 كان بها عطل – قبل القطار بسبع ثوانٍ. || Jonas lied because he was afraid for his job. But he phoned during the stop, not while driving. And signal S7 had a fault – seven seconds before the train.
 phrase: Ich habe kein Handy benutzt. || لم أستخدم الهاتف. || I didn't use a phone.
 phrase: Darum bin ich langsam gefahren. || لذلك سرتُ ببطء. || That's why I drove slowly.
 phrase: Ich weiß es nicht mehr. || لا أتذكر. || I don't remember any more.
