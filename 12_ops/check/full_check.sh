@@ -158,7 +158,7 @@ for t in $TESTS; do
   if [ -n "$SHARD" ] && ! [[ " $SHARD_SEL " == *" $short "* ]]; then continue; fi
   if [ -n "$ONLY" ] && ! [[ " $ONLY " == *" $short "* || " $ONLY " == *" $base "* ]]; then continue; fi
   if [ "$needb" = 1 ] && [ "$BOOKS" = 0 ]; then ROWS+="| $short | skipped (--no-books) | |"$'\n'; continue; fi
-  (cd "$PLAT" && $WR d1 execute dabei --local --command "DELETE FROM hits" >/dev/null 2>&1)
+  node --no-warnings "$ROOT/12_ops/check/local_db.cjs" "DELETE FROM hits" 2>/dev/null || (cd "$PLAT" && $WR d1 execute dabei --local --command "DELETE FROM hits" >/dev/null 2>&1)
   log "test $short (max ${mins} min)"; start_s=$(date +%s); lf="$REPORT/logs/$short.log"
   args=(node); [[ "$name" == *.mjs ]] && args+=(--no-warnings)
   (cd "$PLAT" && PART="$part" OUT="$REPORT/files" timeout "${mins}m" "${args[@]}" "tests/$name" >"$lf" 2>&1); code=$?

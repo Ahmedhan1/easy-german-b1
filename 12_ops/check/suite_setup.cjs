@@ -16,8 +16,11 @@ globalThis.fetch = (url, options = {}) => {
 // The suites look into the database file with wrangler while the server writes to it. Now and then that ends in «internal error»
 // although nothing is wrong; a question (SELECT) or a DELETE, which does the same when it runs twice, is sent again then,
 // up to three times. Anything else that writes is never repeated.
-const child = require('child_process'), exec = child.execSync;
+// Statements for the local database go straight into its file (local_db.cjs); wrangler gets what does not work there.
+const child = require('child_process'), exec = child.execSync, local = require('./local_db.cjs');
 child.execSync = (command, options) => {
+  const direct = local.answer(command);
+  if (direct !== null) return options?.encoding && options.encoding !== 'buffer' ? direct : Buffer.from(direct);
   for (let left = /d1 execute .*--command "\s*(SELECT|DELETE)\b/is.test(command) ? 3 : 0; ; left--) {
     try { return exec(command, options); } catch (error) { if (!left || !/internal error/.test(String(error.stdout))) throw error; }
   }
