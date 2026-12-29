@@ -7,6 +7,8 @@
 @source "../features/admin";
 @source "../features/student/parts.tsx";
 @source "../features/student/feedback.tsx";
+@source "../features/student/certificates.tsx";
+@source "../features/student/official-results.tsx";
 @source "../features/books/shelf.tsx";
 @source "../features/books/current-book.tsx";
 @source "../app/ui.tsx";

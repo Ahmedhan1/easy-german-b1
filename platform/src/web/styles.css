@@ -1,2 +1,18 @@
-@import "tailwindcss" source(".");
+/* The public pages: only what they import, so that nobody waits for the classes of the app (tests/unit/style-sources.test.ts). */
+@import "tailwindcss" source(none);
 @import "./theme.css";
+@source "./*.html";
+@source "./account";
+@source "./parent";
+@source "./shop";
+@source "./test";
+@source "./verify";
+@source "./components";
+@source "./lib";
+@source "./routes";
+@source "./features/account";
+@source "./features/contact";
+@source "./features/family";
+@source "./features/home";
+@source "./features/placement";
+@source "./features/shop";
