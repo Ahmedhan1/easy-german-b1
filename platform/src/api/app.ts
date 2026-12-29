@@ -75,6 +75,9 @@ const app = new Hono<Api>()
     throw error;
   });
 
+// Hono builds its table of addresses with the first match: while the Worker starts, not while the first student waits
+app.router.match("GET", "/api/config");
+
 const ATTEMPTS = 4;
 const isBusy = (error: unknown) =>
   /D1_|SQLITE|database|network connection lost|storage|timed? ?out|overloaded|reset/i.test(String(error));

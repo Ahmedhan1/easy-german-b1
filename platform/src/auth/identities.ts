@@ -15,7 +15,7 @@ export type Account = typeof users.$inferSelect | number | typeof ADMIN_ID;
 
 /** Creates or refreshes the Better Auth identity of an account; null when the account no longer exists. */
 export async function saveIdentity(db: Database, account: Account): Promise<typeof authUser.$inferSelect | null> {
-  const user = typeof account === "number" ? await db.query.users.findFirst({ where: eq(users.id, account) }) : account;
+  const [user] = typeof account === "number" ? await db.select().from(users).where(eq(users.id, account)) : [account];
   if (!user) return null;
   const now = new Date();
   const known = user === ADMIN_ID ? null : user;

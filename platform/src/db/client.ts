@@ -1,8 +1,7 @@
 import { drizzle } from "drizzle-orm/d1";
-import * as auth from "./auth-schema";
-import * as app from "./schema";
 
-export const createDatabase = (d1: D1Database) => drizzle(d1, { schema: { ...app, ...auth } });
+/** Without the schema: `db.query` would need it, and preparing it costs every cold start two milliseconds. */
+export const createDatabase = (d1: D1Database) => drizzle(d1);
 
 export type Database = ReturnType<typeof createDatabase>;
 

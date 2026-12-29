@@ -22,7 +22,7 @@ jobs:
       fail-fast: false
       matrix:
         site: ${{ fromJSON(contains(github.event.head_commit.message, '[regression-both]') && '["platform","pages"]' || '["platform"]') }}
-        shard: [1, 2, 3, 4, 5, 6, 7, 8]
+        shard: [1, 2, 3, 4]   # every further one repeats about four minutes of setup
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
         with:
@@ -42,9 +42,12 @@ jobs:
       - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830  # v4
         with: { path: ~/.cache/ms-playwright, key: "pw-1.63.0-${{ runner.os }}" }
       - run: sudo apt-get install -y -q libpango-1.0-0 libpangoft2-1.0-0 libharfbuzz-subset0 >/dev/null && pip install -q requests python-docx jinja2 qrcode pillow pypdf pikepdf weasyprint && npm i --no-save playwright@1.63.0 axe-core@4.14.1 && npx playwright install --with-deps chromium
-      - name: Suites (share ${{ matrix.shard }} of 8)
+      - name: Suites (share ${{ matrix.shard }} of 4)
         env: { SITE: "${{ matrix.site }}", AXE: "${{ github.workspace }}/node_modules/axe-core/axe.min.js" }
-        run: bash 12_ops/check/full_check.sh --no-books --shard ${{ matrix.shard }}/8
+        run: bash 12_ops/check/full_check.sh --no-books --shard ${{ matrix.shard }}/4
+      # pictures only help to understand a failure; the logs say what was tested and how long it took
+      - if: success()
+        run: find 12_ops/check/report/files -type f ! -name '*.tsv' -delete
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4
         if: always()
-        with: { name: "regression-${{ matrix.site }}-${{ matrix.shard }}", path: 12_ops/check/report, retention-days: 14 }
+        with: { name: "regression-${{ matrix.site }}-${{ matrix.shard }}", path: 12_ops/check/report, retention-days: 5 }

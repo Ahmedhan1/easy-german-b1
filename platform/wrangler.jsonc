@@ -6,6 +6,9 @@
   "main": "src/edge/index.ts",
   "compatibility_date": "2025-06-01",
   "compatibility_flags": ["nodejs_compat"],
+  // a smaller Worker starts faster; the source maps keep the errors in the logs readable
+  "minify": true,
+  "upload_source_maps": true,
   "workers_dev": true,
   "preview_urls": false,
   "observability": { "enabled": true },
