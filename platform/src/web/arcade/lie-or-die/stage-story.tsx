@@ -1,4 +1,5 @@
 import type { Language } from "../../../shared/languages";
+import { ChapterVoices, recordingsIn } from "../chapter-voices";
 import { Checkpoint } from "../checkpoint";
 import type { Messages } from "../messages";
 import { GapTask, HearingTask, hasQuickTasks } from "../quick-task";
@@ -74,6 +75,7 @@ export class StageStory {
   result: StageResult | undefined;
   readonly #judged: NonNullable<StageJudged["steps"]>;
   readonly #voice = new Voice();
+  readonly #recordings: ChapterVoices;
   readonly #taps = new Taps();
   readonly #checkpoint: Checkpoint<StageProgress>;
   readonly #lines: Line[];
@@ -93,6 +95,7 @@ export class StageStory {
     this.progress.ver = Math.max(this.progress.ver, run.ver);
     this.#judged = run.srv?.steps ?? {};
     this.result = run.srv?.final;
+    this.#recordings = new ChapterVoices(open.folder, recordingsIn(open.stage));
     this.#lines = spokenLines(open.stage);
     this.#germanLines = this.#lines.map(({ de }) => de);
     this.status = new Store<StageStatus>({
@@ -108,6 +111,7 @@ export class StageStory {
       send: (save) => ask("/api/me/arcade/save", save),
     });
     const { signal } = this.#end;
+    signal.addEventListener("abort", () => this.#recordings.close());
     const { preferences } = open;
     const setVolumes = () => {
       const { vol, mus } = preferences.value;
@@ -187,7 +191,7 @@ export class StageStory {
   async #speak(file: string | undefined) {
     if (!file) return;
     stageSounds.isSpeaking = true;
-    await this.#voice.play(this.open.folder + file);
+    await this.#voice.play(this.#recordings.address(file));
     stageSounds.isSpeaking = false;
   }
   async #say(line: Line, pause: number) {

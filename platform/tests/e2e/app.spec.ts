@@ -479,6 +479,8 @@ test("German for work: the pages, a dialogue with its questions, and a text with
   await page.locator("[data-saveall]").click();
   await expect(page.locator("#saR")).toContainText("words saved");
   await page.locator("[data-lgo*=b-pf-aufnahme]").click();
+  // the page before stays until the lesson is here, and it has questions, too
+  await expect(page.locator("[data-lgo*=b-pf-aufnahme]")).toHaveCount(0);
   for (const question of await page.locator(".qz").all())
     await question.locator(`.o[data-k="${await question.getAttribute("data-a")}"]`).click();
   await page.locator("[data-qcheck]").click();

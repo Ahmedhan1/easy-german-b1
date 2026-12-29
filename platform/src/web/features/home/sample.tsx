@@ -1,6 +1,7 @@
 import { ArrowRight, Play, Square } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useLanguage, useTexts } from "../../lib/language";
+import { playFirst, recordingAddresses } from "../../lib/recording-player";
 
 const TEXTS = {
   ar: { play: "اسمع الجملة", stop: "وقف الصوت", next: "الجملة التالية", failed: "الصوت غير متاح الآن" },
@@ -54,7 +55,7 @@ export function Sample() {
     if (isPlaying) return stop();
     setFailed(false);
     setProgress(0);
-    const sound = new Audio(`/voice/${sentence?.voice}.mp3`);
+    const sound = new Audio();
     const isCurrent = () => audio.current === sound;
     const fail = () => {
       if (!isCurrent()) return;
@@ -64,8 +65,7 @@ export function Sample() {
     audio.current = sound;
     sound.ontimeupdate = () => isCurrent() && sound.duration && setProgress(sound.currentTime / sound.duration);
     sound.onended = () => isCurrent() && stop();
-    sound.onerror = fail;
-    sound.play().catch(fail);
+    playFirst(sound, recordingAddresses(sentence?.voice ?? "")).catch(fail);
   }
   const start = () => setStarted(true);
   const meaning = failed ? texts.failed : language !== "de" && sentence?.[language];

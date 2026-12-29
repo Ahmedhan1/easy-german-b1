@@ -8,7 +8,7 @@ import { adminRoutes } from "../admin/routes";
 import { signInStaff } from "../admin/sign-in";
 import { forTeam } from "../admin/staff";
 import { assessPlacement, chat, checkHomework } from "../ai/routes";
-import { chapterFile } from "../arcade/media";
+import { chapterFile, chapterVoices } from "../arcade/media";
 import { readSessions } from "../auth/sessions";
 import { contentRoutes } from "../content/routes";
 import { staticFile } from "../content/static";
@@ -30,6 +30,7 @@ const ANY = ["GET", "POST", "PUT", "DELETE"];
 const unknownAddress = () => failure("not found", 404);
 
 const moved = new Hono<Api>()
+  .get("/arcade/media/:game/:chapter/voices", chapterVoices)
   .get("/arcade/media/:game/:chapter/:file", chapterFile)
   .get("/magazin/*", magazinePages)
   .get("/llms-full.txt", magazineFacts)

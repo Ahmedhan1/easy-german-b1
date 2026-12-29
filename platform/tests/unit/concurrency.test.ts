@@ -63,7 +63,7 @@ const options = (instance: number) =>
     d1Databases: ["DB"],
     d1Persist: join(state, "d1"),
     kvNamespaces: ["LIC"],
-    r2Buckets: ["UPLOADS", "MEDIA"],
+    r2Buckets: ["UPLOADS", "MEDIA", "PAPERS"],
     serviceBindings: { ASSETS: () => new Response("{}", { status: 404 }) as never },
     bindings: {
       INSTANCE: String(instance),

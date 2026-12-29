@@ -341,7 +341,7 @@ describe("media", () => {
   });
 
   it("keeps a paid PDF closed to visitors", async () => {
-    await local.env.MEDIA.put("learn/lv/paid/kids-a1.pdf", "pdf");
+    await local.env.PAPERS.put("learn/lv/paid/kids-a1.pdf", "pdf");
     expect((await new Browser().open("/learn/lv/paid/kids-a1.pdf")).status).toBe(403);
   });
 });

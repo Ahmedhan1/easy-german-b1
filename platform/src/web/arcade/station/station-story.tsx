@@ -1,3 +1,4 @@
+import { ChapterVoices } from "../chapter-voices";
 import { Checkpoint } from "../checkpoint";
 import { feedback } from "../effects";
 import { Script, Stopped } from "../script";
@@ -42,6 +43,7 @@ export class StationStory {
   readonly script = new Script();
   readonly progress: Progress;
   readonly #voice = new Voice();
+  #recordings: ChapterVoices | undefined;
   readonly #sounds: StationSounds;
   readonly #checkpoint: Checkpoint<Progress>;
   readonly #folder: string;
@@ -96,6 +98,7 @@ export class StationStory {
   stop() {
     this.script.stop();
     this.#voice.stop();
+    this.#recordings?.close();
     this.#sounds.stop();
     this.#unsubscribe();
     removeEventListener("pagehide", this.#onPageHide);
@@ -110,12 +113,23 @@ export class StationStory {
     return this.progress.lv ?? "a";
   }
 
+  /** Every level has recordings of its own, and the level is chosen at the beginning. */
+  #address(file: string) {
+    this.#recordings ??= new ChapterVoices(
+      this.#folder,
+      Object.entries(this.chapter.audio).flatMap(([id, { file: name }]) =>
+        id.endsWith(`:${this.#level}`) ? name : [],
+      ),
+    );
+    return this.#recordings.address(file);
+  }
+
   /** Shows a line with its voice, until the player goes on or (`isAuto`) until it was heard. */
   async #say(id: string, isAuto = false) {
     const line = this.chapter.lines[id];
     if (!line) throw new Error(`the chapter has no line ${id}`);
     const file = this.chapter.audio[`${id}:${this.#level}`]?.file;
-    const speak = () => (file ? this.#voice.play(this.#folder + file) : this.script.pause(1400));
+    const speak = () => (file ? this.#voice.play(this.#address(file)) : this.script.pause(1400));
     const heard = speak();
     await this.script.show("box", (done) => {
       if (isAuto) void heard.then(() => setTimeout(done, 350), done);

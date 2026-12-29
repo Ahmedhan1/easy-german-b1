@@ -132,8 +132,11 @@ mkdirSync(join(TARGET, "trial"), { recursive: true });
 for (const name of ["index", "shadowing", "homework"]) writeFileSync(join(TARGET, `trial/${name}.html`), trial);
 
 const headers = readFileSync(join(SOURCE, "_headers"), "utf8") + NEW_FILES_HEADERS;
+const voiceHost = process.env.VITE_VOICE_HOST;
+const withVoices = (rules: string) =>
+  voiceHost ? rules.replace(/(media-src|connect-src) 'self'/g, `$& ${new URL(voiceHost).origin}`) : rules;
 const staging = process.argv.includes("--staging");
-writeFileSync(join(TARGET, "_headers"), staging ? headers + NO_INDEX_HEADERS : headers);
+writeFileSync(join(TARGET, "_headers"), withVoices(staging ? headers + NO_INDEX_HEADERS : headers));
 if (staging) writeFileSync(join(TARGET, "robots.txt"), "User-agent: *\nDisallow: /\n");
 
 const kib = (bytes: number) => `${Math.round(bytes / 1024)} KiB`;

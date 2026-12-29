@@ -29,7 +29,8 @@ const stamp = () => String(Date.now()).slice(-7) + Math.floor(Math.random() * 90
       ok(`${dev}: the mobile field says why it is needed`, ((await p.textContent('#rPh, #rPhoneI-hint')) || '').length > 20);
       const ts = stamp(), em = `onb${ts}@example.com`;
       await p.fill('#fR [name=first_name]', 'Lina'); await p.fill('#fR [name=last_name]', 'Fathy'); await p.fill('#fR [name=phone]', '0103' + ts.slice(-7)); await p.fill('#fR [name=email]', em); await p.fill('#fR [name=password]', 'secret123');
-      await p.click('#bR'); await p.waitForURL(/\/app\//, { timeout: 20000 }); await appReady(p, { timeout: 20000 });
+      const said = []; p.on('response', async (r) => { if (/auth\/register/.test(r.url())) said.push(r.status(), (await r.text().catch(() => '')).slice(0, 200)); });
+      await p.click('#bR'); await p.waitForURL(/\/app\//, { timeout: 20000 }).catch(async (e) => { throw new Error(`${e.message}: the server said ${said.join(' ') || 'nothing'}, the page «${(await p.innerText('main')).slice(0, 400)}»`); }); await appReady(p, { timeout: 20000 });
       ok(`${dev}: after registering the dashboard opens at once (no extra form)`, !(await p.$('#cpf')));
       // ---- profile page: certificate details optional, saved, and not erased by the short form
       await p.evaluate(() => { location.hash = '#profile'; }); await p.waitForSelector('#cpf [name=birth_date]');

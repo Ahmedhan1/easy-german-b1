@@ -48,6 +48,7 @@ writeFileSync(
     r2_buckets: [
       { binding: "UPLOADS", bucket_name: "dabei-uploads" },
       { binding: "MEDIA", bucket_name: "dabei-media" },
+      { binding: "PAPERS", bucket_name: "dabei-papers" },
     ],
     vars: {
       ...siteConfig.vars,
@@ -59,17 +60,20 @@ writeFileSync(
   }),
 );
 
-const local = await getPlatformProxy<{ MEDIA: R2Bucket; DB: D1Database }>({
+const local = await getPlatformProxy<{ MEDIA: R2Bucket; PAPERS: R2Bucket; DB: D1Database }>({
   configPath,
   persist: { path: join(STATE, "v3") },
 });
-if (!(await local.env.MEDIA.list({ limit: 1 })).objects.length) {
-  const root = join(SITE, "public");
-  for (const folder of ["voice", "learn/lv"]) {
+for (const [bucket, folder] of [
+  [local.env.MEDIA, "voice"],
+  [local.env.PAPERS, "learn/lv"],
+] as const) {
+  if (!(await bucket.list({ limit: 1 })).objects.length) {
+    const root = join(SITE, "public");
     for (const name of readdirSync(join(root, folder), { recursive: true, encoding: "utf8" })) {
       const key = relative(root, join(root, folder, name));
       if (isMediaPath(`/${key}`)) {
-        await local.env.MEDIA.put(key, readFileSync(join(root, key)), {
+        await bucket.put(key, readFileSync(join(root, key)), {
           httpMetadata: { contentType: key.endsWith(".pdf") ? "application/pdf" : "audio/mpeg" },
         });
       }

@@ -1,7 +1,8 @@
+import { ChapterVoices, recordingsIn } from "../chapter-voices";
 import type { Messages } from "../messages";
 import { hasQuickTasks } from "../quick-task";
 import { type Gap, gapIn } from "../quick-task-words";
-import { ask, askOnce, NoConnection, newKey } from "../server";
+import { ask, askOnce, mediaFolder, NoConnection, newKey } from "../server";
 import { Store } from "../store";
 import { Voice } from "../voice";
 import {
@@ -52,6 +53,7 @@ const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 export class EpisodeStory {
   readonly status: Store<EpisodeStatus>;
   readonly #voice = new Voice();
+  readonly #recordings: ChapterVoices;
   readonly #germanLines: string[];
   readonly #prepared = new Set<string>();
   readonly #stopVolume: () => void;
@@ -66,6 +68,7 @@ export class EpisodeStory {
     private readonly tell: { notify: Messages["notify"]; error: string; onSessionOver: () => void },
   ) {
     const { beats } = open.episode;
+    this.#recordings = new ChapterVoices(mediaFolder(open.game, open.episode.id), recordingsIn(beats));
     this.#germanLines = beats.flatMap((beat) => ("lines" in beat ? beat.lines.map(({ de }) => de) : []));
     this.status = new Store<EpisodeStatus>({
       life,
@@ -86,17 +89,15 @@ export class EpisodeStory {
     this.#isLeft = true;
     this.#stopVolume();
     this.#voice.stop();
+    this.#recordings.close();
     lifeSounds.ambience(undefined);
   }
 
   speak(audio: string | undefined) {
-    if (audio) void this.#voice.play(this.address(audio), speedFor(this.status.value.life));
+    if (audio) void this.#voice.play(this.#recordings.address(audio), speedFor(this.status.value.life));
   }
   silence() {
     this.#voice.stop();
-  }
-  private address(file: string) {
-    return `/arcade/media/${this.open.game}/${this.open.episode.id}/${file}`;
   }
 
   /** Shows the beat the server is at. */

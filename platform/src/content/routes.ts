@@ -82,7 +82,7 @@ async function levelFile(c: Context<Api>) {
   }
   const { path } = c.req;
   const response = isMediaPath(path)
-    ? await serveMedia(c.req.raw, c.env.MEDIA, KEPT_HERE["Cache-Control"])
+    ? await serveMedia(c.req.raw, c.env.PAPERS, KEPT_HERE["Cache-Control"])
     : await staticFile(c);
   return response.ok ? withHeaders(response, KEPT_HERE) : response;
 }

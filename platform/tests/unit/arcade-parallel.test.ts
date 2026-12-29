@@ -26,6 +26,22 @@ it("opens the files of a chapter only for those who may play it", async () => {
     expect(await headersOf(current(), name)).toEqual(await headersOf(old(), name));
   }
 });
+
+it("sends several spoken lines in one answer, to those who may play the chapter", async () => {
+  const ask = (names: string, user?: number) =>
+    current().send(`/arcade/media/last60/c1/voices?f=${names}`, user ? { user } : {});
+  const single = await (await current().send("/arcade/media/last60/c1/voice.mp3", { user: PAYING })).text();
+  const answer = await ask("voice.mp3,missing.mp3,voice.mp3", PAYING);
+  expect(answer.headers.get("X-Sizes")).toBe(`${single.length},0,${single.length}`);
+  expect(answer.headers.get("Cache-Control")).toBe("private, max-age=86400");
+  expect(await answer.text()).toBe(single + single);
+  for (const user of [...EVERYBODY, undefined]) {
+    const alone = await current().send("/arcade/media/last60/c1/voice.mp3", user ? { user } : {});
+    expect((await ask("voice.mp3", user)).status).toBe(alone.status);
+  }
+  for (const names of ["", "key.json", "../c02/voice.mp3", "a.mp3,key.json", Array(17).fill("voice.mp3").join()])
+    expect((await ask(names, PAYING)).status).toBe(404);
+});
 it("takes no more sessions than a day has, also at the same moment", async () => {
   await saveRules({ ...OPEN, tiers: { entry: { daily: 2 } } });
   const chapters = ["c1", "c02", "c03", "c04", "c05", "c06"];

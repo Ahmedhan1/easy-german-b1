@@ -32,7 +32,7 @@ The findings named in the brief:
 
 ## Students at the same time
 
-On staging, with `scripts/load-staging.ts`: everybody arrives within 30 seconds, opens the app, a lesson and a recording, and saves progress. The
+On staging, with `scripts/load.ts`: everybody arrives within 30 seconds, opens the app, a lesson and a recording, and saves progress. The
 script stops at 2 % failures, at answers over 5 s, or when its budget of requests is used. 20 synthetic accounts were shared by everybody, so many
 wrote to the same rows; real students would not. One machine sent everything, so slow answers at 3,000 are partly its own.
 

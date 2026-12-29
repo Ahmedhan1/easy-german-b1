@@ -45,7 +45,8 @@
   "kv_namespaces": [{ "binding": "LIC", "id": "0b19f07910984886a965ff08790c3c5f" }],
   "r2_buckets": [
     { "binding": "UPLOADS", "bucket_name": "dabei-staging-uploads" },
-    { "binding": "MEDIA", "bucket_name": "dabei-media" }
+    { "binding": "MEDIA", "bucket_name": "dabei-media" },
+    { "binding": "PAPERS", "bucket_name": "dabei-papers" }
   ],
   "vars": {
     "PUBLIC_ORIGIN": "https://dabei-staging.gymio-lic.workers.dev",

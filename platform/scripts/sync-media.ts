@@ -10,7 +10,7 @@
 import { createHash } from "node:crypto";
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
-import { isMediaPath, MEDIA_BUCKET } from "../src/edge/media-paths";
+import { bucketOf, isMediaPath, MEDIA_BUCKET, PAPERS_BUCKET } from "../src/edge/media-paths";
 import { listObjects, putObject } from "./r2";
 
 const ROOT = join(import.meta.dir, "../../10_platform/public");
@@ -27,7 +27,7 @@ function localFiles(): string[] {
   );
 }
 
-const remote = await listObjects(MEDIA_BUCKET);
+const remote = new Map([...(await listObjects(MEDIA_BUCKET)), ...(await listObjects(PAPERS_BUCKET))]);
 const local = localFiles();
 const pending = local.filter(
   (key) =>
@@ -36,9 +36,7 @@ const pending = local.filter(
       .update(readFileSync(join(ROOT, key)))
       .digest("hex"),
 );
-console.log(
-  `${local.length} media files, ${local.length - pending.length} already in ${MEDIA_BUCKET}, ${pending.length} to send`,
-);
+console.log(`${local.length} media files, ${local.length - pending.length} already in R2, ${pending.length} to send`);
 
 if (process.argv.includes("--check")) process.exit(pending.length ? 1 : 0);
 
@@ -47,7 +45,7 @@ await Promise.all(
   Array.from({ length: PARALLEL }, async () => {
     for (let key = pending.pop(); key; key = pending.pop()) {
       const type = CONTENT_TYPES[key.split(".").pop() ?? ""] ?? "application/octet-stream";
-      await putObject(MEDIA_BUCKET, key, readFileSync(join(ROOT, key)), type);
+      await putObject(bucketOf(key), key, readFileSync(join(ROOT, key)), type);
       if (++sent % 500 === 0) console.log(`${new Date().toISOString()} ${sent} sent`);
     }
   }),

@@ -23,6 +23,7 @@ export interface Env extends AiEnv, MailEnv {
   USD_BANK_JSON?: string;
   ASSETS: Fetcher;
   MEDIA: R2Bucket;
+  PAPERS: R2Bucket;
   LIC: KVNamespace;
   /** Address of this deployment, for the links in mails. */
   PUBLIC_ORIGIN: string;

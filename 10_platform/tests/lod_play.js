@@ -43,7 +43,7 @@ const ok = (c, m) => { if (c) { passes++; console.log('PASS', m); } else { fails
       const play = HTMLMediaElement.prototype.play;
       HTMLMediaElement.prototype.play = function(...args) {
         if (this.tagName === 'AUDIO') this.addEventListener('timeupdate', () => {
-          if (this.currentSrc.includes('/lieordie/') && /\/v_[^/]+\.mp3/.test(this.currentSrc) && this.currentTime > .08 && !this.muted && this.volume > 0 && !this.paused)
+          if ((/\/lieordie\/.*\/v_[^/]+\.mp3/.test(this.currentSrc) || this.currentSrc.startsWith('blob:')) && this.duration > .3 && this.currentTime > .08 && !this.muted && this.volume > 0 && !this.paused)
             window.__stageAudioPlayed = true;
         }, {signal: AbortSignal.timeout(8000)});
         return play.apply(this,args);

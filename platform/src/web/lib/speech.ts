@@ -1,3 +1,4 @@
+import { playFirst, recordingAddresses } from "./recording-player";
 import { isFar, recordingName, type Speaker, sentences } from "./recordings";
 
 /**
@@ -9,7 +10,7 @@ const SLOWEST = 0.7;
 const FAR_HOST = /^(127\.0\.0\.1|localhost)$/.test(location.hostname)
   ? `http://${location.hostname}:8797/_dabei`
   : "https://books.dabeideutsch.com/_dabei";
-const address = (name: string) => `${isFar(name) ? FAR_HOST : ""}/voice/${name}.mp3`;
+const addresses = (name: string) => (isFar(name) ? [`${FAR_HOST}/voice/${name}.mp3`] : recordingAddresses(name));
 
 let recordings: Promise<Set<string>> | undefined;
 let known: Set<string> | undefined;
@@ -63,11 +64,15 @@ export const playedPart = () =>
 const playRecording = (audio: HTMLAudioElement, name: string, rate: number) =>
   new Promise<boolean>((resolve) => {
     audio.onended = () => resolve(true);
-    audio.onerror = () => resolve(false);
-    audio.src = address(name);
-    audio.playbackRate = Math.max(SLOWEST, Math.min(1, rate));
+    // loading another address would set the speed back to the default one
+    audio.defaultPlaybackRate = Math.max(SLOWEST, Math.min(1, rate));
     audio.preservesPitch = true;
-    audio.play().catch(() => resolve(false));
+    playFirst(audio, addresses(name)).then(
+      () => {
+        audio.onerror = () => resolve(false);
+      },
+      () => resolve(false),
+    );
   });
 
 const PITCH: Partial<Record<Speaker, number>> = { G: 1.5, O: 1.35, C: 0.92, D: 0.92 };
@@ -122,7 +127,8 @@ export async function speak(lines: Lines, rate = 1, { onPart, onEnd }: Following
     const next = parts[index + 1];
     const nextName = next && recordingName(next.speaker, next.sentence);
     const isKnown = names.has(name);
-    if (isKnown && nextName && names.has(nextName)) void fetch(address(nextName)).catch(() => undefined);
+    if (isKnown && nextName && names.has(nextName))
+      void fetch(addresses(nextName)[0] ?? "", { mode: "no-cors" }).catch(() => undefined);
     if (isKnown && (await playRecording(audio, name, rate))) await pause(next?.speaker === speaker ? 180 : 320);
     else if (mine === turn) await readAloud(speaker, sentence, rate);
   }
