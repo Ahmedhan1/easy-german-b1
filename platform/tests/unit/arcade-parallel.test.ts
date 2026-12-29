@@ -1,6 +1,7 @@
-import { expect, it } from "vitest";
+import { expect, it, vi } from "vitest";
+import { signLegacyValue } from "../../src/auth/legacy-cookies";
 import { newKey, OPEN, saveRules, setUpArcade, start, startBody } from "./arcade-local";
-import { both, current, EVERYBODY, type Json, old, PAYING, PREVIEW, TRAINER } from "./two-workers";
+import { both, change, current, EVERYBODY, type Json, NEWCOMER, old, PAYING, PREVIEW, TRAINER } from "./two-workers";
 
 /** What needs the real local database and bucket: requests at the same moment, and files. */
 setUpArcade();
@@ -42,6 +43,36 @@ it("sends several spoken lines in one answer, to those who may play the chapter"
   for (const names of ["", "key.json", "../c02/voice.mp3", "a.mp3,key.json", Array(17).fill("voice.mp3").join()])
     expect((await ask(names, PAYING)).status).toBe(404);
 });
+
+it("looks up the account once for the pictures and voices of a chapter", async () => {
+  const issuedAt = new Date();
+  const session = async (user: number) =>
+    `dds=${await signLegacyValue(current().secret, { realm: "student", identity: String(user), issuedAt })}`;
+  const paying = await session(PAYING);
+  const status = async (file: string, Cookie: string) =>
+    (await current().send(`/arcade/media/${file}`, { headers: { Cookie } })).status;
+  const first = await current().send("/arcade/media/last60/c1/voice.mp3", { headers: { Cookie: paying } });
+  const set = first.headers.getSetCookie().find((line) => line.startsWith("ddg=")) ?? "";
+  expect(set).toMatch(/; Path=\/arcade\/media\/last60\/c1\/; HttpOnly; Secure; SameSite=Lax; Max-Age=900$/);
+  const pass = set.split(";")[0] ?? "";
+  // the subscription ends now: what the pass opens stays open for its few minutes
+  await change("UPDATE users SET status = 'paused' WHERE id = ?", PAYING);
+  expect(await status("last60/c1/voice.mp3", paying)).toBe(403);
+  expect(await status("last60/c1/voice.mp3", `${paying}; ${pass}`)).toBe(200);
+  expect(await status("last60/c1/voices?f=voice.mp3", `${paying}; ${pass}`)).toBe(200);
+  // not the texts, another chapter, another account, nobody, or a pass somebody changed
+  expect(await status("last60/c1/chapter.json", `${paying}; ${pass}`)).toBe(403);
+  expect(await status("last60/c02/voice.mp3", `${paying}; ${pass}`)).toBe(403);
+  expect(await status("last60/c1/voice.mp3", `${await session(NEWCOMER)}; ${pass}`)).toBe(403);
+  expect(await status("last60/c1/voice.mp3", pass)).toBe(403);
+  const [until = "", signature = ""] = pass.slice("ddg=".length).split(".");
+  expect(await status("last60/c1/voice.mp3", `${paying}; ddg=${Number(until) + 1}.${signature}`)).toBe(403);
+  const now = vi.spyOn(Date, "now").mockReturnValue(Number(until) + 1);
+  expect(await status("last60/c1/voice.mp3", `${paying}; ${pass}`)).toBe(403);
+  now.mockRestore();
+  await change("UPDATE users SET status = 'active' WHERE id = ?", PAYING);
+});
+
 it("takes no more sessions than a day has, also at the same moment", async () => {
   await saveRules({ ...OPEN, tiers: { entry: { daily: 2 } } });
   const chapters = ["c1", "c02", "c03", "c04", "c05", "c06"];

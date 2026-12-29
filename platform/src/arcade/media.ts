@@ -5,6 +5,7 @@ import { serveObject } from "../edge/media";
 import { failure } from "../shared/http";
 import { today } from "../shared/values";
 import { admission, readAccess } from "./access";
+import { hasPass, passFor } from "./chapter-pass";
 
 const KEPT_A_DAY = "private, max-age=86400";
 const TYPES: Record<string, string> = {
@@ -16,14 +17,24 @@ const TYPES: Record<string, string> = {
 
 type ChapterPath = "/arcade/media/:game/:chapter/:file" | "/arcade/media/:game/:chapter/voices";
 
-/** Files of a chapter are for accounts that may open it. */
-async function mayOpen(c: Context<Api, ChapterPath>): Promise<boolean> {
+/**
+ * Files of a chapter are for accounts that may open it. `usesPass`: a lookup of the last minutes is enough, which is so for
+ * pictures and voices, not for the texts.
+ */
+async function forPlayers(
+  c: Context<Api, ChapterPath>,
+  { usesPass, send }: { usesPass: boolean; send: () => Promise<Response> },
+): Promise<Response> {
   const { db, sessions } = c.var;
-  if (!sessions.viewed && !sessions.student && !sessions.staff) return false;
-  const visit = await readAccess(db, { sessions, day: today() });
-  if (!visit || !admission(visit.access, c.req.param("game"), c.req.param("chapter"))) return false;
-  if (visit.student) noteVisit(db, c.executionCtx, visit.student);
-  return true;
+  if (!sessions.viewed && !sessions.student && !sessions.staff) return failure("locked", 403);
+  const chapter = c.req.param();
+  if (usesPass && (await hasPass(c, chapter))) return send();
+  const { access, student } = await readAccess(db, { sessions, day: today() });
+  if (!admission(access, chapter.game, chapter.chapter)) return failure("locked", 403);
+  if (student) noteVisit(db, c.executionCtx, student);
+  const response = await send();
+  response.headers.append("Set-Cookie", await passFor(c, chapter));
+  return response;
 }
 
 const MAX_VOICES = 16;
@@ -35,19 +46,21 @@ export async function chapterVoices(c: Context<Api, "/arcade/media/:game/:chapte
   const names = (c.req.query("f") ?? "").split(",");
   if (names.length > MAX_VOICES || !names.every((name) => /^[\w-]+\.mp3$/.test(name)))
     return new Response("not found", { status: 404 });
-  if (!(await mayOpen(c))) return failure("locked", 403);
   const { game, chapter } = c.req.param();
-  const files = await Promise.all(
-    names.map(async (name) => (await c.env.UPLOADS.get(`arcade/${game}/${chapter}/${name}`))?.arrayBuffer()),
-  );
-  return new Response(new Blob(files.filter((file) => file !== undefined)), {
-    headers: {
-      "Content-Type": "application/octet-stream",
-      "Cache-Control": KEPT_A_DAY,
-      "X-Content-Type-Options": "nosniff",
-      "X-Sizes": files.map((file) => file?.byteLength ?? 0).join(","),
-    },
-  });
+  const send = async () => {
+    const files = await Promise.all(
+      names.map(async (name) => (await c.env.UPLOADS.get(`arcade/${game}/${chapter}/${name}`))?.arrayBuffer()),
+    );
+    return new Response(new Blob(files.filter((file) => file !== undefined)), {
+      headers: {
+        "Content-Type": "application/octet-stream",
+        "Cache-Control": KEPT_A_DAY,
+        "X-Content-Type-Options": "nosniff",
+        "X-Sizes": files.map((file) => file?.byteLength ?? 0).join(","),
+      },
+    });
+  };
+  return forPlayers(c, { usesPass: true, send });
 }
 
 /** GET /arcade/media/<game>/<chapter>/<file>: from the private bucket, for accounts that may open the chapter. */
@@ -55,11 +68,13 @@ export async function chapterFile(c: Context<Api, "/arcade/media/:game/:chapter/
   const { game, chapter, file } = c.req.param();
   // key.json holds the answers: only the server reads it
   if (!/^[\w.-]+$/.test(file) || /^key/i.test(file)) return new Response("not found", { status: 404 });
-  if (!(await mayOpen(c))) return failure("locked", 403);
   const extension = file.split(".").pop() ?? "";
-  return serveObject(c.req.raw, c.env.UPLOADS, {
-    key: `arcade/${game}/${chapter}/${file}`,
-    cacheControl: extension === "json" ? "private, no-store" : KEPT_A_DAY,
-    type: TYPES[extension] ?? "application/octet-stream",
-  });
+  const isText = extension === "json";
+  const send = () =>
+    serveObject(c.req.raw, c.env.UPLOADS, {
+      key: `arcade/${game}/${chapter}/${file}`,
+      cacheControl: isText ? "private, no-store" : KEPT_A_DAY,
+      type: TYPES[extension] ?? "application/octet-stream",
+    });
+  return forPlayers(c, { usesPass: !isText, send });
 }

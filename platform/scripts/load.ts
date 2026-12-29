@@ -10,7 +10,8 @@
  * written rows). So a run on staging has a budget, and every run stops at the first sign of trouble. There is no way to
  * point this at production.
  */
-import { readFileSync, writeFileSync } from "node:fs";
+import { Database } from "bun:sqlite";
+import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { setTimeout as pause } from "node:timers/promises";
 
@@ -31,6 +32,7 @@ const MAX_P95_MS = 5000;
 /** Too early to judge by shares. */
 const MIN_ANSWERS = 100;
 const BOT_CHECK = "XXXX.DUMMY.TOKEN.XXXX";
+const LOCAL_DATA = join(import.meta.dir, "../../10_platform/.wrangler/state/v3/d1/miniflare-D1DatabaseObject");
 const PUBLIC = join(import.meta.dir, "../../10_platform/public/learn");
 const readJson = <T>(file: string) => JSON.parse(readFileSync(join(PUBLIC, file), "utf8")) as T;
 
@@ -43,6 +45,8 @@ const percentile = (values: number[], share: number) =>
 class Answers {
   readonly times = new Map<string, number[]>();
   readonly failures = new Map<string, number>();
+  /** Answers that are no failure, although nothing was given: they cost less than the real thing. */
+  readonly refused = new Map<string, number>();
   readonly latest: number[] = [];
   add(name: string, milliseconds: number, failure?: string) {
     const list = this.times.get(name) ?? [];
@@ -79,6 +83,8 @@ class Student {
     readonly cookie: string,
     readonly answers: Answers,
   ) {}
+  /** The pass for the files of a chapter, which the browser sends to that chapter only. */
+  private pass = "";
   async ask(name: string, path: string, { body, recording, fine = [] }: Asked = {}): Promise<Json> {
     if (stopped) return {};
     if (++used > BUDGET) {
@@ -86,18 +92,24 @@ class Student {
       return {};
     }
     const start = performance.now();
-    const headers = { Cookie: this.cookie, Origin: SITE, "Content-Type": recording?.type ?? "application/json" };
+    const Cookie = path.startsWith("/arcade/media/") ? `${this.cookie}; ${this.pass}` : this.cookie;
+    const headers = { Cookie, Origin: SITE, "Content-Type": recording?.type ?? "application/json" };
     const init: RequestInit = { headers, signal: AbortSignal.timeout(20_000) };
     if (body ?? recording) Object.assign(init, { method: "POST", body: recording ?? JSON.stringify(body) });
     let answer: Json = {};
     const status = await fetch(SITE + path, init)
       .then(async (response) => {
         const text = await response.text();
+        this.pass = cookiesOf(response).find((pair) => pair.startsWith("ddg=")) ?? this.pass;
         if (response.headers.get("Content-Type")?.includes("json")) answer = JSON.parse(text) as Json;
         return response.status;
       })
       .catch((error: Error) => error.name);
     const isGood = status === 200 || fine.includes(Number(status));
+    if (isGood && status !== 200) {
+      const refusal = `${name}: ${status}`;
+      this.answers.refused.set(refusal, (this.answers.refused.get(refusal) ?? 0) + 1);
+    }
     this.answers.add(name, performance.now() - start, isGood ? undefined : `${name}: ${status}`);
     return answer;
   }
@@ -232,12 +244,31 @@ const cookiesOf = (response: Response) =>
     .getSetCookie()
     .map((line) => line.split(";")[0] ?? "")
     .filter((pair) => !pair.endsWith("="));
-const send = (path: string, body: object, Cookie = "") =>
+const send = (path: string, body: object, Cookie = "", method = "POST") =>
   fetch(SITE + path, {
-    method: "POST",
+    method,
     headers: { "Content-Type": "application/json", Origin: SITE, Cookie },
     body: JSON.stringify(body),
   });
+
+/** What only a local copy allows: writing straight into its database. The exam opens when every homework is handed in. */
+let localDatabase: Database | undefined;
+function openLocalDatabase(): Database {
+  localDatabase ??= readdirSync(LOCAL_DATA)
+    .filter((file) => /^[0-9a-f]{64}\.sqlite$/.test(file))
+    .map((file) => new Database(join(LOCAL_DATA, file)))
+    .find((database) => database.query("SELECT 1 FROM sqlite_master WHERE name = 'assignments'").get());
+  if (!localDatabase) throw new Error("no local database");
+  localDatabase.run("PRAGMA busy_timeout = 8000");
+  return localDatabase;
+}
+function allowExam(userId: number) {
+  openLocalDatabase().run(
+    `INSERT INTO submissions (user_id, assignment_id, created, text, status, grade)
+     SELECT ?, id, ?, 'x', 'reviewed', 90 FROM assignments WHERE level = 'A1' AND active = 1 AND required = 1`,
+    [userId, new Date(Date.now() - 86_400_000).toISOString()],
+  );
+}
 
 /** Made-up people: subscribers on a local copy, with the free trial on staging. */
 async function newStudents(count: number): Promise<string[]> {
@@ -246,10 +277,15 @@ async function newStudents(count: number): Promise<string[]> {
   if (!isStaging) {
     const answer = await send("/api/admin/login", { password: process.env.ADMIN_PW ?? "local-test-pass-123" });
     admin = cookiesOf(answer).join("; ");
+    const arcade = { enabled: true, staff_only: false };
+    const opened = await send("/api/admin/settings", { arcade }, admin, "PUT");
+    if (!opened.ok) throw new Error(`opening the games: ${opened.status}`);
   }
   const students: string[] = [];
   for (let number = 0; number < count; number++) {
     const phone = `010${String(Date.now()).slice(-5)}${String(number).padStart(3, "0")}`;
+    // from one address only a few people may register in an hour
+    if (!isStaging) openLocalDatabase().run("DELETE FROM hits");
     const person = { first_name: "Load", last_name: "Test", phone, password: key(), ts: BOT_CHECK };
     const response = await send("/api/auth/register", person);
     if (!response.ok) throw new Error(`registration: ${response.status} ${await response.text()}`);
@@ -261,9 +297,17 @@ async function newStudents(count: number): Promise<string[]> {
     } else {
       const me = await fetch(`${SITE}/api/me`, { headers: { Cookie: cookie } });
       const { user } = (await me.json()) as { user: { id: number } };
-      const enrol = { id: user.id, action: "enroll", levels: ["A1"], package: "test", months: 6, sessions: 0 };
+      const enrol = {
+        id: user.id,
+        action: "enroll",
+        levels: ["A1", "A2", "B1", "B2"],
+        package: "komplett",
+        months: 6,
+        sessions: 0,
+      };
       const enrolled = await send("/api/admin/students", enrol, admin);
       if (!enrolled.ok) throw new Error(`enrolment: ${enrolled.status} ${await enrolled.text()}`);
+      allowExam(user.id);
     }
     students.push(cookie);
   }
@@ -294,6 +338,9 @@ async function visit(student: Student) {
   }
 }
 
+const listOf = (counts: Map<string, number>) =>
+  [...counts].map(([name, count]) => `${name} × ${count}`).join(", ") || "none";
+
 async function measureCost(log: string) {
   const [cookie = ""] = await newStudents(1);
   const student = new Student(1, cookie, new Answers());
@@ -321,7 +368,8 @@ async function measureCost(log: string) {
     }
     console.log(`| ${name} | ${used - asked} | ${Object.values(counted).join(" | ")} |`);
   }
-  console.log([...student.answers.failures].join("\n"));
+  const { failures, refused } = student.answers;
+  console.log(`\nfailures: ${listOf(failures)}\nrefused: ${listOf(refused)}`);
 }
 
 async function carry(steps: number[]) {
@@ -343,8 +391,7 @@ async function carry(steps: number[]) {
       const [median, slow, slowest] = [0.5, 0.95, 0.99].map((share) => percentile(times, share));
       console.log(`  ${name.padEnd(20)} ${times.length} × median ${median} ms, 95 % ${slow} ms, 99 % ${slowest} ms`);
     }
-    const failures = [...answers.failures].map(([name, count]) => `${name} × ${count}`).join(", ");
-    console.log(`  failures: ${failures || "none"}`);
+    console.log(`  failures: ${listOf(answers.failures)}\n  refused: ${listOf(answers.refused)}`);
   }
   console.log(`\n${used} requests to the Worker. ${stopped ? `Stopped: ${stopped}` : "Not stopped."}`);
 }

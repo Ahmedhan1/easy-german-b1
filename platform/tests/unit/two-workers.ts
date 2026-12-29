@@ -59,6 +59,9 @@ export class Side {
   get licences() {
     return this.local.env.LIC as unknown as ReturnType<typeof memoryStore>;
   }
+  get secret() {
+    return this.local.env.SECRET;
+  }
   get database() {
     return this.local.env.DB;
   }
