@@ -204,18 +204,21 @@ async function fakePlayer(page: Page) {
   );
   const player = `<title>Film</title><script>
     let time = 0, playing = false, heard = false;
+    var at, over = false; // a test sends the film to a second, or to its end
     addEventListener("message", ({ data }) => {
       const { event, func, args } = JSON.parse(data);
-      if (event === "listening") heard = true;
+      if (event === "listening") { heard = true; document.body.dataset.heard = ""; }
       if (func === "pauseVideo") playing = false;
       if (func === "playVideo") playing = true;
       if (func === "seekTo") time = args[0];
     });
     addEventListener("click", () => { playing = true; });
     setInterval(() => {
-      if (playing) time += 9;
+      if (at !== undefined) { time = at; at = undefined; }
+      else if (playing) time += 9;
+      if (over) playing = false;
       document.body.textContent = playing ? "plays" : "stands still";
-      if (heard) parent.postMessage(JSON.stringify({ info: { currentTime: time, playerState: playing ? 1 : 2 } }), "*");
+      if (heard) parent.postMessage(JSON.stringify({ info: { currentTime: time, playerState: over ? 0 : playing ? 1 : 2 } }), "*");
     }, 100);
   </script><body>`;
   await page.route("https://www.youtube-nocookie.com/**", (route) =>
@@ -612,6 +615,48 @@ test("student app: a message with a topic, a voice message, and a question that 
   await page.locator("#mvR").click();
   await page.locator("#mvS").click();
   await expect(page.locator("#chat .me audio")).toBeAttached();
+});
+
+test("a film asks about a scene only once it has been seen", async ({ page, browser, baseURL }) => {
+  const password = process.env.E2E_ADMIN_PASSWORD;
+  test.skip(!password, "only an administrator can enrol a student: set E2E_ADMIN_PASSWORD");
+  await enrol(page, browser, baseURL, String(password));
+  await fakePlayer(page);
+  // the player of the test goes where it is told: a jump of the viewer, a slow network, the end
+  const STOPS = [40, 80, 120];
+  await page.route(/\/app\/vq\/[\w-]{11}\.json/, (route) =>
+    route.fulfill({ json: STOPS.map((second, n) => [second, "w", [`Wort${n}`, `Falsch${n}`, `Anders${n}`]]) }),
+  );
+  await page.goto("/app/?lang=en#hear/A1/h-a1-cafe");
+  const box = page.locator("#lvid");
+  await box.scrollIntoViewIfNeeded();
+  const film = page.frameLocator("#lvid iframe").locator("body");
+  await expect(film).toHaveText("stands still");
+  await expect(box.locator("[data-lvw]")).toContainText("3 times");
+  const goTo = (second: number) => film.evaluate((_, to) => Object.assign(globalThis, { at: to }), second);
+  const question = box.locator(".lv-o");
+  const answer = (n: number) => question.getByText(`Wort${n}`, { exact: true }).click();
+
+  // two scenes are jumped over: no question about them in the middle of the film
+  await expect(film).toHaveAttribute("data-heard");
+  await film.click();
+  await goTo(85);
+  await expect(question).toContainText("Wort2");
+  await expect(film).toHaveText("stands still");
+  // back to the part: the question comes again only after the scene, and not twice
+  await box.locator("[data-lvr]").click();
+  await expect(question).toHaveCount(0);
+  await expect(question).toContainText("Wort2");
+  await answer(2);
+  await expect(film).toHaveText("plays");
+  // at the end the two others, one after the other, and the film does not begin again
+  await film.evaluate(() => Object.assign(globalThis, { over: true }));
+  await expect(question).toContainText("Wort0");
+  await answer(0);
+  await expect(question).toContainText("Wort1");
+  await answer(1);
+  await expect(box.locator(".lv-ok")).toBeVisible();
+  await expect(film).toHaveText("stands still");
 });
 
 test("a film stops and asks; the words are learned with cards and by typing", async ({ page, browser, baseURL }) => {

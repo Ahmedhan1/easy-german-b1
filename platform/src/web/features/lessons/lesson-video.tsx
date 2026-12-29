@@ -3,9 +3,9 @@ import { useEffect, useRef, useState } from "react";
 import { AppButton, AppCard, appButton } from "../../app/ui";
 import { useLanguage, useTexts } from "../../lib/language";
 import { PLAYER } from "./film-address";
-import { useFilmQuestions } from "./film-player";
+import { fullScreenOption, useFilmQuestions } from "./film-player";
 import { FilmDone, FilmQuestion } from "./film-question";
-import { type Asked, type Heard, questionsFor } from "./film-questions";
+import { type Asked, afterFilm, type Heard, questionsFor } from "./film-questions";
 import type { LessonKeeper, WithVideos, Word } from "./lessons";
 import { FILM_TEXTS } from "./texts-films";
 
@@ -113,6 +113,7 @@ function OneFilm({
     frame,
     questions.map(({ second }) => second),
     keeper.stopSpeaking,
+    afterFilm(questions),
   );
   const question = questions[film.at];
   const done = questions.length > 0 && !question;
@@ -140,7 +141,7 @@ function OneFilm({
           allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
           allowFullScreen
           referrerPolicy="strict-origin-when-cross-origin"
-          src={`${PLAYER}/embed/${encodeURIComponent(id)}?${play ? "autoplay=1&" : ""}rel=0&playsinline=1&iv_load_policy=3&cc_load_policy=1&cc_lang_pref=de&hl=de&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`}
+          src={`${PLAYER}/embed/${encodeURIComponent(id)}?${play ? "autoplay=1&" : ""}rel=0&playsinline=1&iv_load_policy=3&cc_load_policy=1&cc_lang_pref=de&hl=de&enablejsapi=1&origin=${encodeURIComponent(location.origin)}${fullScreenOption()}`}
           className="block aspect-video w-full border-0"
         />
         <div className="lv-q" data-n={film.at}>
@@ -164,7 +165,9 @@ function OneFilm({
         </b>
         <span className="text-[14px] text-muted">
           {Math.floor(seconds / 60)}:{String(seconds % 60).padStart(2, "0")} ·{" "}
-          <span data-lvw="">{questions.length > 0 && texts.stops(questions.length)}</span>
+          <span data-lvw="">
+            {questions.length > 0 && (afterFilm(questions) ? texts.after : texts.stops)(questions.length)}
+          </span>
         </span>
         {!done && (
           <span className="ms-auto">

@@ -26,6 +26,7 @@ def events(i):
     o = []
     for e in json.loads(d["body"]).get("events", []):
         t = re.sub(r"\s+", " ", "".join(s.get("utf8", "") for s in e.get("segs", [])).replace("\n", " ")).strip()
+        t = re.sub(r"\s+", " ", re.sub(r"\[[^\]]*\]|\([^)]*\)|♪", " ", t)).strip()   # «[Musik]» tells what is heard, nobody says it
         if t: o.append([e["tStartMs"] / 1000, (e["tStartMs"] + e.get("dDurationMs", 0)) / 1000, t])
     for a, b in zip(o, o[1:]): a[1] = min(a[1], b[0]) if b[0] > a[0] else a[1]   # automatic subtitles overlap
     return ("asr" if d["kind"] == "asr" else "manual"), o
@@ -43,27 +44,28 @@ for k, o in EV.values():
 
 
 def sentences(o):
-    """[end second, sentence] – the end is worked out from the place of the full stop inside its subtitle"""
+    """[end second, sentence] – never earlier than the end of the subtitle: where in it the full stop is spoken nobody knows"""
     out, buf = [], ""
     for a, b, t in o:
         if re.match(r"^[*(\[♪]", t): buf = ""; continue
         pos = 0
         for m in re.finditer(r"[.!?…]+(?=\s|$)", t):
             buf += t[pos:m.end()]; pos = m.end(); s = re.sub(r"\[[^\]]*\]|\([^)]*\)", "", buf); s = re.sub(r"^[\s–—-]+", "", s).strip(); s = re.sub(r"\s+", " ", s); buf = ""
-            if s: out.append((a + (b - a) * m.end() / len(t), s))
+            if s: out.append((b, s))
         buf += t[pos:] + " "
     return out
 
 
 def good(s, lo=4, hi=12):
     w = W.findall(s)
-    return lo <= len(w) <= hi and 18 <= len(s) <= 90 and re.match(r"^[A-ZÄÖÜ]", s) and s[-1] in ".!?" and "…" not in s and "..." not in s and not re.search(r"[–—:;\"„“»«/*]|\d{3}|\s-\s", s) and not NO.search(s) and all(x.lower() in known for x in w) and not re.match(r"^(Ja|Nein|Okay|Ok|Äh|Ähm|Hm|Mhm|Genau|Also)\b", s)
+    return lo <= len(w) <= hi and 18 <= len(s) <= 90 and re.match(r"^[A-ZÄÖÜ]", s) and s[-1] in ".!?" and "…" not in s and "..." not in s and not re.search(r"[–—:;\"„“»«/*]|\d{3}|\s-\s", s) and not NO.search(s) and all(x.lower() in known for x in w) and not re.search(r"\b(z\.\s?B|bzw|usw|St|Dr|Nr|Str|II+|\d+)\.$|\s[.?!]$|\b(\w+) \2\b", s) and not re.match(r"^(Ja|Nein|Okay|Ok|Äh|Ähm|Hm|Mhm|Genau|Also)\b", s)
 
 
 norm = lambda s: " ".join(W.findall(s.lower()))
 POOL = collections.defaultdict(list)
 for i, (k, o) in EV.items():
     if k == "manual": POOL[LV[i]] += [s for _, s in sentences(o) if good(s)]
+VERBS = {"Laden", "Hören", "Essen", "Leben", "Verhalten", "Suche", "Schreiben", "Treffen", "Reisen", "Reise", "Frage"}   # automatic subtitles write everything small: «wir laden» is no «Laden»
 LEXN = [e for e in LEX if re.match(r"^(der|die|das) ", str(e[1])) and re.match(r"^[A-ZÄÖÜ][a-zäöüß]{4,13}$", e[0]) and not NO.search(e[0])]
 
 
@@ -93,7 +95,7 @@ def build(i):
                     if q: break
             if q: break
         if not q:   # a word of our word list that was just said
-            E = [(b, z) for a, b, tx in o for z in LEXN if near(t, w)((b, 0)) and z[0] not in used and f" {z[0].lower()} " in f" {norm(tx)} "]
+            E = [(b, z) for a, b, tx in o for z in LEXN if near(t, w)((b, 0)) and z[0] not in used and (f" {z[0].lower()} " in f" {norm(tx)} " if k == "manual" and re.search(rf"\b{z[0]}\b", tx) else k != "manual" and z[0] not in VERBS and f" {z[0].lower()} " in f" {norm(tx)} ")]
             E.sort(key=lambda x: (abs(x[0] - t), x[1][0]))
             if E:
                 b, z = E[0]; P = [y[0] for y in LEXN if y[0].lower()[:5] not in full and abs(len(y[0]) - len(z[0])) <= 2 and y[1][:3] == z[1][:3] and y[0] != z[0]]; P = sorted(set(P)); R.shuffle(P); q = [round(b + 1.2, 1), "w", [z[0], *P[:2]]]; used.add(z[0])

@@ -37,7 +37,7 @@ A = [
      (58, "Die Frau im Auto sagt „Moment bitte“. Sie muss noch …", ["tanken.", "schlafen.", "essen."], "تقول: Ich muss noch kurz tanken، أي تملأ الوقود.", "She says: Ich muss noch kurz tanken – fill up the car.")]),
  dict(id="nico-a1-6", s="nico", lv="A1", yt="fZr-eVZ3YOs",
   words=[("suchen", "يبحث عن", "to look for"), ("die Tasche, -n", "الحقيبة", "bag"), ("Keine Ahnung!", "لا أعرف!", "No idea!"), ("hier", "هنا", "here"), ("Komm!", "تعال!", "Come on!")],
-  task=("ماذا يبحث Nico؟ وأين؟ اكتب جملتين.", "What is Nico looking for, and where? Write two sentences.", "Was sucht Nico und wo? Schreib zwei Sätze."),
+  task=("عمّ يبحث Nico؟ وأين؟ اكتب جملتين.", "What is Nico looking for, and where? Write two sentences.", "Was sucht Nico und wo? Schreib zwei Sätze."),
   q=[(25, "Nico sucht …", ["seine Tasche.", "sein Telefon.", "seine Tante."], "تقول Lisa: Nico sucht seine Tasche.", "Lisa says: Nico sucht seine Tasche."),
      (33, "Ist die Tasche in diesem Taxi?", ["Nein, sie ist nicht im Taxi.", "Ja, sie ist im Taxi.", "Ja, der Fahrer hat sie dort."], "السائق يقول: Die Tasche ist nicht im Taxi.", "The driver says: Die Tasche ist nicht im Taxi."),
      (40, "„Keine Ahnung.“ bedeutet:", ["Ich weiß es nicht.", "Ich habe keine Zeit.", "Das ist richtig."], "Keine Ahnung تعني: لا أعرف.", "Keine Ahnung means: I don't know."),

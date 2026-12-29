@@ -58,7 +58,7 @@ export function FilmQuestion({
   };
   return (
     <div ref={box} className="lv-a scroll-mb-24 bg-[#fff8e1] px-4 py-3.5 text-center">
-      <p className="mt-0 mb-1.5 text-[0.85em] text-[#5b4a12]">{texts.question(film.at + 1, count)}</p>
+      <p className="mt-0 mb-1.5 text-[0.85em] text-[#5b4a12]">{texts.question(film.answered + 1, count)}</p>
       {children}
       {options ? (
         <div className="lv-o flex flex-wrap justify-center gap-2">
@@ -95,7 +95,7 @@ export function FilmQuestion({
           {texts.goOn}
         </AppButton>
       )}
-      {!right && (
+      {!right && film.hearAgain && (
         <AppButton variant="soft" data-lvr="" onClick={film.hearAgain}>
           <Volume2 aria-hidden className="size-4" /> {texts.hearAgain}
         </AppButton>

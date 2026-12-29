@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useTexts } from "../../lib/language";
 import { PLAYER } from "../lessons/film-address";
-import { useFilmQuestions } from "../lessons/film-player";
+import { fullScreenOption, useFilmQuestions } from "../lessons/film-player";
 import { choicesFor, type KidsVideo, type KidsWord, mixedWords, secondsOf } from "./kids";
 import {
   type CardState,
@@ -17,13 +17,16 @@ import {
 } from "./parts";
 import { KIDS_TEXTS } from "./texts";
 
-/** Where a video stops, as parts of its length. */
-const STOPS = [0.28, 0.55, 0.82];
+/** The questions after a video. */
+const QUESTIONS = 3;
 
 const playerAddress = (id: string, autoplay: boolean) =>
-  `${PLAYER}/embed/${encodeURIComponent(id)}?${autoplay ? "autoplay=1&" : ""}rel=0&playsinline=1&iv_load_policy=3&hl=de&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`;
+  `${PLAYER}/embed/${encodeURIComponent(id)}?${autoplay ? "autoplay=1&" : ""}rel=0&playsinline=1&iv_load_policy=3&hl=de&enablejsapi=1&origin=${encodeURIComponent(location.origin)}${fullScreenOption()}`;
 
-/** A video inside the lesson. It stops three times for a question about the words of the unit. */
+/**
+ * A video inside the lesson, then three questions about the words of the unit. It does not stop for them: nobody has
+ * noted what is said or seen in it, and a question in the middle would seem to be about that.
+ */
 export function LessonVideo({
   unit,
   keeper,
@@ -37,8 +40,9 @@ export function LessonVideo({
   const question = useRef<HTMLDivElement>(null);
   const film = useFilmQuestions(
     frame,
-    STOPS.map((part) => part * secondsOf(length)),
+    Array.from({ length: QUESTIONS }, () => secondsOf(length) - 1),
     keeper.stopSpeaking,
+    true,
   );
   const { at, open } = film;
   const word = useMemo(() => mixedWords(keeper, unit.w, id)[at], [keeper, unit, id, at]);
@@ -55,11 +59,11 @@ export function LessonVideo({
   const ask = useRef(say);
   ask.current = say;
   useEffect(() => {
-    if (!open) return;
+    if (!open || !word) return;
     question.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
     const timer = setTimeout(() => ask.current(0.8), 350);
     return () => clearTimeout(timer);
-  }, [open]);
+  }, [open, word]);
 
   function choose(chosen: KidsWord) {
     if (!word || tapped?.state === "right") return;
@@ -78,7 +82,7 @@ export function LessonVideo({
       setMissed(false);
       setPraised(word);
       film.goOn();
-      if (at + 1 === STOPS.length) onScore(Math.max(40, (score / STOPS.length) * 100));
+      if (at + 1 === QUESTIONS) onScore(Math.max(40, (score / QUESTIONS) * 100));
     });
   }
 
@@ -119,11 +123,11 @@ export function LessonVideo({
         {!open && praised && (
           <p className="m-0 bg-[#e6f6ec] p-3 text-center text-[19px] font-extrabold text-[#14643a]">
             {texts.good} <German>{praised[0]}</German>{" "}
-            {at === STOPS.length && (
+            {at === QUESTIONS && (
               <>
                 ·{" "}
                 <bdi dir="ltr">
-                  {right} / {STOPS.length}
+                  {right} / {QUESTIONS}
                 </bdi>{" "}
                 ⭐
               </>
@@ -133,7 +137,7 @@ export function LessonVideo({
       </div>
       <div className="flex flex-wrap items-center justify-between gap-2.5 px-4.5 py-3 text-white">
         <German className="text-[20px] font-bold">{title}</German>
-        {at < STOPS.length && (
+        {at < QUESTIONS && (
           <KidButton size="small" data-now="" onClick={film.ask}>
             {texts.video.askNow}
           </KidButton>

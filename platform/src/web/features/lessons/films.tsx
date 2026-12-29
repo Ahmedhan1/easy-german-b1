@@ -4,7 +4,7 @@ import { AppButton, AppCard, appButton, CardTitle, ViewTitle } from "../../app/u
 import { useLanguage, useTexts } from "../../lib/language";
 import { German, Pill } from "../student/parts";
 import { AT_ONCE, levelsOf, PLAYER, partsOf, playlistAddress } from "./film-address";
-import { command, listen, useFilmQuestions } from "./film-player";
+import { command, fullScreenOption, listen, useFilmQuestions } from "./film-player";
 import { FilmDone, FilmQuestion, type Verdict } from "./film-question";
 import type { Checked, Explained, LessonKeeper, LessonPlace, Word } from "./lessons";
 import { BackTo, GoTo, LevelBar, PictureCard } from "./parts";
@@ -241,7 +241,7 @@ function Player({
           ref={frame}
           id="ytF"
           title={title}
-          src={`${address}${address.includes("?") ? "&" : "?"}rel=0&playsinline=1&cc_load_policy=1&cc_lang_pref=de&hl=de&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`}
+          src={`${address}${address.includes("?") ? "&" : "?"}rel=0&playsinline=1&cc_load_policy=1&cc_lang_pref=de&hl=de&enablejsapi=1&origin=${encodeURIComponent(location.origin)}${children ? fullScreenOption() : ""}`}
           allow="encrypted-media; picture-in-picture; fullscreen"
           allowFullScreen
           className="ytbox rounded-none"
