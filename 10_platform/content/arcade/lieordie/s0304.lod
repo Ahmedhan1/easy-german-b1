@@ -80,12 +80,12 @@ stmt t3 PHONE: Stadtverwaltung hier. Aus Zimmer 4.12 hat niemand etwas bestellt.
 stmt t4 NINA: Die Kopie vom Vortrag kam mit der Post, in diesem Paket. || نسخة المحاضرة وصلت بالبريد، في هذا الطرد. || The copy of the lecture came by post, in this package.
 stmt t5 LUKAS: Den Umschlag auf dem Regal habe ich selbst hingelegt. || الظرف الموجود على الرف وضعته أنا بنفسي. || I put the envelope on the shelf myself.
 stmt t6 YUSUF: Im Besucherbuch steht die Unterschrift K. E. || في دفتر الزوار يوجد التوقيع K. E. || The visitors' book has the signature K. E.
-answer t1=WAHR, t2=WAHR, t3=LUEGE, t4=IRRTUM, t5=IRRTUM, t6=WAHR
+answer t1=WAHR, t2=WAHR, t3=LUEGE, t4=IRRTUM, t5=LUEGE, t6=WAHR
 why t1: Gezählt vor drei Zeugen. || عُدّت أمام ثلاثة شهود. || Counted in front of three witnesses.
 why t2: Das steht auf dem Bestellschein. || هذا مكتوب في إيصال الطلب. || That's on the order form.
 why t3: Der Bestellschein nennt Zimmer 4.12. Der Anrufer will die Spur löschen – bewusst. || إيصال الطلب يذكر الغرفة 4.12. المتصل يريد محو الأثر – عن قصد. || The order form names room 4.12. The caller wants to erase the trail – on purpose.
 why t4: Im Paket ist nur der Bestellschein. Die Kopie ging als Datei per E-Mail. Nina verwechselt das. || في الطرد إيصال الطلب فقط. النسخة أُرسلت كملف بالبريد الإلكتروني. نينا تخلط بين الأمرين. || The package only contains the order form. The copy went as a file by e-mail. Nina mixes that up.
-why t5: Lukas hat gesagt: Den habe ich nicht dort hingelegt. Wer ihm das zuschreibt, irrt sich. || لوكاس قال: لم أضعه هناك. من ينسب ذلك إليه مخطئ. || Lukas said: I didn't put it there. Whoever attributes it to him is mistaken.
+why t5: Lukas hat gesagt: Den habe ich nicht dort hingelegt. Er weiß, was er getan hat – wer ihm das Gegenteil in den Mund legt, lügt. || لوكاس قال: لم أضعه هناك. وهو يعرف ما فعله – ومن ينسب إليه العكس يكذب. || Lukas said: I didn't put it there. He knows what he did – whoever puts the opposite in his mouth is lying.
 why t6: Freitag, 16:40 Uhr: K. E. || الجمعة، 16:40: K. E. || Friday, 4:40 pm: K. E.
 
 @cine

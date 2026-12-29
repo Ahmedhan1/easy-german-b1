@@ -131,7 +131,7 @@ EP = {
               "مش لازم. بس لو جيتي، هنفضل مع بعض.", "You don't have to. But if you come, we'll stay together.",
               reply=[L("AMIRA", "Das hilft. Dann komme ich – mit dir an meiner Seite.", "ده بيفرق. يبقى هاجي – وإنت جنبي.", "That helps. Then I'll come – with you by my side.")],
               fx={"rel": {"amira": 1}, "flags": {"amira_comes": True},
-                  "learn": [{"de": "Du musst nicht.", "ar": "مش لازم.", "en": "You don't have to."}, {"de": "zusammen bleiben", "ar": "يفضلوا مع بعض", "en": "to stay together"}]}),
+                  "learn": [{"de": "Du musst nicht.", "ar": "مش لازم.", "en": "You don't have to."}, {"de": "zusammenbleiben", "ar": "يفضلوا مع بعض", "en": "to stay together"}]}),
             O("ask", "Was genau ist schwierig für dich?", "Was genau ist für dich schwierig an solchen Abenden?",
               "إيه بالظبط الصعب عليكي؟", "What exactly is difficult for you?",
               reply=[L("AMIRA", "Der Anfang. Wenn ich allein reinkomme und alle schauen.", "البداية. لما أدخل لوحدي والكل يبص عليا.", "The beginning. When I come in alone and everyone looks.")],

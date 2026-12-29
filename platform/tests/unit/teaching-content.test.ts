@@ -200,4 +200,53 @@ describe("teaching content", () => {
     const broken = /يقول ما؟|تحتاج مستوى كم|يمشي كيف|له B2 بالذات|لأنهي مستوى|في قد ما|الخاصة بـ مهنتك/;
     for (const page of pages) expect(broken.test(readFileSync(join(site, page), "utf8")), page).toBe(false);
   });
+
+  it("keeps the stories of the games right, with a recording for every spoken line", () => {
+    const GAMES = join(import.meta.dirname, "../../../10_platform/arcade_media");
+    const corrected = [
+      "Das Dienstbuch sagt 0,0",
+      "Dieselben Ziffern, andere Reihenfolge",
+      "Lies die Ziffern rückwärts",
+      "Ein Geständnis ist das nicht",
+      "drei Tage nach dem Abtransport",
+      "Donnerstag Nachmittag",
+      "zusammen bleiben",
+      "Einen Alarm quittieren, ohne",
+    ];
+    const recordings = (value: unknown): string[] => {
+      if (typeof value === "string") return /^v_[0-9a-f]+\.mp3$/.test(value) ? [value] : [];
+      return value && typeof value === "object" ? Object.values(value).flatMap(recordings) : [];
+    };
+    const stories = readdirSync(GAMES, { recursive: true, encoding: "utf8" }).filter((file) =>
+      /(stage|key|episode|chapter)\.json$/.test(file),
+    );
+    expect(stories.length).toBeGreaterThan(100);
+    for (const file of stories) {
+      const text = readFileSync(join(GAMES, file), "utf8");
+      for (const sentence of corrected) expect(text.includes(sentence), `${file}: ${sentence}`).toBe(false);
+      const folder = new Set(readdirSync(join(GAMES, file, "..")));
+      for (const name of recordings(JSON.parse(text))) expect(folder.has(name), `${file}: ${name}`).toBe(true);
+    }
+  });
+
+  it("does not call it a mistake when somebody contradicts what they know about themselves", () => {
+    // lieordie: the wrong sentence is put into the mouth of the person who said the opposite, so it is a lie
+    const key = (stage: string, step: string) =>
+      JSON.parse(
+        readFileSync(
+          join(import.meta.dirname, "../../../10_platform/arcade_media/lieordie", stage, "key.json"),
+          "utf8",
+        ),
+      ).steps[step];
+    for (const [stage, statement] of [
+      ["s0304", "t5"],
+      ["s0401", "t4"],
+      ["s0403", "t6"],
+    ] as const) {
+      const rhythm = Array.from({ length: 12 }, (_, step) => key(stage, `${step}`)).find(
+        (step) => step?.type === "rhythm",
+      );
+      expect(rhythm.answers[statement], stage).toBe("LUEGE");
+    }
+  });
 });

@@ -29,8 +29,8 @@ card b sc01c | Aussage von Jonas || إفادة يوناس || Jonas's statement
 card c sc01b | Notiz von Birgit || ملاحظة بيرغيت || Birgit's note
 > „Hartmann war am Montag müde.“ || "هارتمان كان متعبًا يوم الاثنين." || "Hartmann was tired on Monday."
 answer a
-why: Das Dienstbuch ist ein Beleg mit Uhrzeit: Bremsprobe in Ordnung, Sehtest in Ordnung, elf Stunden Ruhe. Jonas' eigene Aussage ist kein Beleg. || دفتر الخدمة دليل عليه وقت: الفرامل سليمة، النظر سليم، إحدى عشرة ساعة راحة. إفادة يوناس نفسه ليست دليلًا. || The duty book is evidence with a time: brakes OK, alcohol 0.0, eleven hours of rest. Jonas's own statement isn't evidence.
-hint: Eine Person kann viel sagen. Was hat ein Gerät gemessen? || الشخص يمكن أن يقول الكثير. ماذا قاس الجهاز؟ || A person can say a lot. What did a device measure?
+why: Das Dienstbuch ist ein Beleg mit Uhrzeit: Bremsprobe in Ordnung, Sehtest in Ordnung, elf Stunden Ruhe. Jonas' eigene Aussage ist kein Beleg. || دفتر الخدمة دليل عليه وقت: الفرامل سليمة، النظر سليم، إحدى عشرة ساعة راحة. إفادة يوناس نفسه ليست دليلًا. || The duty book is evidence with a time: brakes OK, eye test OK, eleven hours of rest. Jonas's own statement isn't evidence.
+hint: Eine Person kann viel sagen. Was wurde vor der Fahrt geprüft und aufgeschrieben? || الشخص يمكن أن يقول الكثير. ما الذي فُحص وكُتب قبل الرحلة؟ || A person can say a lot. What was checked and written down before the trip?
 
 @interview JONAS sc03d sc03a
 ME: Herr Hartmann, ich habe Ihre Aussage gelesen. || سيد هارتمان، قرأتُ إفادتك. || Mr Hartmann, I've read your statement.
@@ -86,7 +86,7 @@ why t2: 6:09 Uhr liegt im Halt von 6:08 bis 6:10 Uhr. || 6:09 تقع داخل ا
 why t3: Birgit glaubt das, aber der Zug hat beim Anruf gestanden. Sie irrt sich. || بيرغيت تظن ذلك، لكن القطار كان واقفًا وقت المكالمة. هي مخطئة. || Birgit thinks so, but the train was standing during the call. She is mistaken.
 why t4: Das Dienstbuch: Ruhezeit elf Stunden. || دفتر الخدمة: فترة الراحة إحدى عشرة ساعة. || The duty book: rest period eleven hours.
 why t5: Das passt zu seinem Funkspruch und zu seinem Tempo. || هذا يتطابق مع رسالته اللاسلكية وسرعته. || That fits his radio message and his speed.
-why t6: Das Dienstbuch sagt 0,0. Birgit hat das falsch im Kopf. || دفتر الخدمة يقول 0.0. بيرغيت تتذكر خطأ. || The duty book says 0.0. Birgit remembers it wrong.
+why t6: Im Dienstbuch steht: Sehtest in Ordnung. Birgit hat das falsch im Kopf. || في دفتر الخدمة مكتوب: اختبار النظر سليم. بيرغيت تتذكر خطأ. || The duty book says: eye test OK. Birgit remembers it wrong.
 
 @cine
 shot sc05b cam=left

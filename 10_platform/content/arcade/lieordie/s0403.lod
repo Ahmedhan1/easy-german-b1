@@ -83,13 +83,13 @@ stmt t3 DANIEL: Meine Unterschrift sieht jedes Mal etwas anders aus. || توقي
 stmt t4 PHONE: Stabsstelle hier. Der Antrag wurde ordnungsgemäß im Kulturamt eingetragen. || هنا الوحدة. الطلب سُجّل وفق الأصول في مكتب الثقافة. || The Office here. The request was duly entered at the culture office.
 stmt t5 NORA: Die Originale der Förderanträge liegen bei der Stabsstelle. || أصول طلبات التمويل موجودة عند الوحدة. || The originals of the grant applications are at the Office.
 stmt t6 DANIEL: Die Unterschrift auf dem Antrag ist eine echte, neue Unterschrift von mir. || التوقيع على الطلب توقيع حقيقي وجديد مني. || The signature on the request is a real, new signature of mine.
-answer t1=WAHR, t2=IRRTUM, t3=WAHR, t4=LUEGE, t5=WAHR, t6=IRRTUM
+answer t1=WAHR, t2=IRRTUM, t3=WAHR, t4=LUEGE, t5=WAHR, t6=LUEGE
 why t1: Das steht im Merkblatt. || هذا مكتوب في النشرة. || That's on the information sheet.
 why t2: Der Umschlag zeigt Hauspost aus dem vierten Stock. Sabine erinnert sich falsch. || الظرف يُظهر بريدًا داخليًا من الطابق الرابع. زابينه تتذكر بشكل خاطئ. || The envelope shows internal mail from the fourth floor. Sabine remembers it wrongly.
 why t3: Das zeigen seine drei Unterschriften von heute. || هذا ما تُظهره توقيعاته الثلاثة اليوم. || His three signatures from today show that.
 why t4: Nora hat nachgesehen: kein Eintrag im Eingangsbuch. Der Anrufer weiß das. || نورا راجعت: لا قيد في دفتر الوارد. والمتصل يعرف ذلك. || Nora checked: no entry in the incoming-post book. The caller knows that.
 why t5: Das hat Nora erklärt. || هذا ما شرحته نورا. || Nora explained that.
-why t6: Die Linien liegen genau über der alten Unterschrift – sie ist kopiert. Wer das glaubt, irrt sich. || الخطوط تقع تمامًا فوق التوقيع القديم – إنه منسوخ. من يصدّق ذلك مخطئ. || The lines lie exactly over the old signature – it's copied. Whoever believes this is mistaken.
+why t6: Die Linien liegen genau über der alten Unterschrift – sie ist kopiert. Daniel weiß, dass er nichts Neues unterschrieben hat. || الخطوط تقع تمامًا فوق التوقيع القديم – إنه منسوخ. ودانيال يعرف أنه لم يوقّع شيئًا جديدًا. || The lines lie exactly over the old signature – it's copied. Daniel knows that he signed nothing new.
 
 @cine
 shot sc05b cam=left
