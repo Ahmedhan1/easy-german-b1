@@ -26,7 +26,8 @@ The Pages project stays in place with its last deployment. That is the way back.
 
 ## Going live
 
-1. Add a production configuration: the bindings of `10_platform/wrangler.toml` including `AI`, the variables of `wrangler.jsonc`
+1. Add a production configuration: the bindings of `10_platform/wrangler.toml` including `AI`, the two buckets the old site does not have
+   (`MEDIA` = `dabei-media`, `PAPERS` = `dabei-papers`; both are filled), the variables of `wrangler.jsonc`
    without the test keys, `PUBLIC_ORIGIN=https://dabeideutsch.com`, `LEGACY_COOKIES=keep`. Leave out `STANDBY`, `MAIL_MOCK` and `AI_MOCK`.
 2. Set the same secrets as the Pages project. `SECRET` must be identical, otherwise everybody is signed out.
 3. Apply `migrations/` to `dabei`. The files only add tables and indexes, and can be tried on a restored copy first.
@@ -72,8 +73,9 @@ What has been tried:
   none was stopped, although one in ten used more than 10 ms, but Cloudflare does not promise that. Google sign-in does not need this time.
 - **Queries.** The Free plan allows 50 D1 queries per request. `tests/d1_budget.js` checks the heaviest screens (46 at most). The
   very first signed-in request after a release checks the tables as well and needed 61: open one yourself before moving the domain.
-- **Students at the same time.** 1,000 within half a minute work without a failure; at 3,000 the database refuses requests ("D1 DB is
-  overloaded"). See [VERIFICATION.md](VERIFICATION.md).
+- **Students at the same time.** 500 who arrive within half a minute and really work ran without a failure; at 1,000 the database refused requests ("D1 DB is
+  overloaded"). Written rows end the day first, at about 2,700 visits for production, staging and books together. See [VERIFICATION.md](VERIFICATION.md).
+- **No load tests on the days of the move.** Staging uses the same daily allowance as production.
 - **Voices.** On Pages they are free static files. Behind the Worker each play that is not in the browser's cache is one Worker
   request and one R2 read. An address of their own removes the Worker request: step 8 above. The games send up to 12 spoken lines in one answer.
 - **Sessions** are read from the database at most every five minutes per browser. Signing out on all devices and a changed password

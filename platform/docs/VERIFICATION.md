@@ -1,18 +1,19 @@
 # Verification report
 
-Measured on 28 December 2026 unless stated otherwise. Production was only read. "Not checked" at the end is as important as the rest.
+Measured on 28 and 29 December 2026. Production was only read. "Not checked" at the end is as important as the rest.
 
 ## Tests
 
-| What                                                            | Result                                                                                                    |
-| --------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
-| Types, Biome, Knip, unit tests                                  | pass, 372 unit tests                                                                                      |
-| Full regression, run 52329481008 (`cc6ce1832`)                  | 209 of 212 entries. The other three are explained below and fixed                                         |
-| Full regression, run 52342027559 (`1ce57f082`)                  | 213 of 214 entries. The other one (`kids`) is explained below and fixed                                   |
-| Full regression of the last code, run 52352436944 (`fc2c8a7a1`) | **all 214 entries passed**. Only documents were changed after it                                          |
-| 14 book suites                                                  | passed locally earlier in this migration; not repeated at the end, because the books site was not changed |
+| What                                                                                 | Result                                                                                                                                                                                                                                              |
+| ------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Types, Biome, Knip, unit tests                                                       | pass, 786 unit tests. Most of them send the same request to the old and the new server and compare answer and database                                                                                                                              |
+| Browser tests against staging, with axe                                              | 112 of 112, after every deployment                                                                                                                                                                                                                  |
+| Full regression before the server was moved, run 52352436944                         | all 214 entries                                                                                                                                                                                                                                     |
+| Full regression with the new server and the new frame, run 52504981861 (`52bf3ca0c`) | 214 of 216. `e2e_platform`: the test looked for the questions while the next page was loading, corrected. `market_plan`: one answer 429 although the counters had been emptied; not explained, the report now shows the counters when a suite fails |
+| Full regression of the last code                                                     | @@LAST@@                                                                                                                                                                                                                                            |
+| 14 book suites                                                                       | passed locally before the server was moved. The books site was not changed                                                                                                                                                                          |
 
-What the four were:
+What the first runs found:
 
 - `kids`: **a real fault, also in production.** When a video of the kids' course stopped for a question, the pictures to choose from stood behind the menu bar of the phone.
   The report of the first run had listed this suite as "not reproduced". Fixed, also for the questions in films; the suite now measures it.
@@ -22,57 +23,97 @@ What the four were:
 
 The findings named in the brief:
 
-| Finding                                                                   | Result                                                                                                                                   |
-| ------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| Shared promise, hanging requests                                          | reproduced with the old Worker, fixed, permanent test (`concurrency.test.ts`). The fix is in production already                          |
-| Seeding of the arcade in the check                                        | one process instead of thousands. A share takes 39–50 min instead of about 117 (8 shares now, 4 before), with 214 instead of 147 entries |
-| Old pages asking for deleted scripts                                      | files of three earlier deployments still answer 200 on staging, an invented name 404                                                     |
-| 91 requests over the CPU limit                                            | 27 December, production, some of them probably during a load test. In the 23 hours looked at on 28 December: none                        |
-| Four suites that failed on both sides, `publicsync`, `/shop/`, SQLite 503 | explained in [MIGRATION.md](MIGRATION.md), "Causes of failing suites". `publicsync` needs `rsync` on the machine                         |
+| Finding                                                                   | Result                                                                                                            |
+| ------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| Shared promise, hanging requests                                          | reproduced with the old Worker, fixed, permanent test (`concurrency.test.ts`). The fix is in production already   |
+| Seeding of the arcade in the check                                        | one process instead of thousands. Runner time of a full check: see "Runner time" below                            |
+| Old pages asking for deleted scripts                                      | files of three earlier deployments still answer 200 on staging, an invented name 404                              |
+| 91 requests over the CPU limit                                            | 27 December, production, some of them probably during a load test. In the 23 hours looked at on 28 December: none |
+| Four suites that failed on both sides, `publicsync`, `/shop/`, SQLite 503 | explained in [MIGRATION.md](MIGRATION.md), "Causes of failing suites". `publicsync` needs `rsync` on the machine  |
 
 ## Students at the same time
 
-On staging, with `scripts/load.ts`: everybody arrives within 30 seconds, opens the app, a lesson and a recording, and saves progress. The
-script stops at 2 % failures, at answers over 5 s, or when its budget of requests is used. 20 synthetic accounts were shared by everybody, so many
-wrote to the same rows; real students would not. One machine sent everything, so slow answers at 3,000 are partly its own.
+On staging, with `scripts/load.ts`. Everybody arrives within 30 seconds. Every student opens the app; then a part of them each does a listening lesson
+with its recordings, words, an episode of a game, the daily text and the level exam. 200 made-up accounts with a subscription. The script stops at 2 %
+failures, at answers over 5 s or when its budget of requests is used. Answers of the language models are not part of it (homework marking and the interview were measured locally).
 
-| Students | Requests               | Failures                                  | Slowest 5 % of the answers | Verdict                   |
-| -------- | ---------------------- | ----------------------------------------- | -------------------------- | ------------------------- |
-| 100      | 700                    | 0                                         | up to 0.40 s               | fine                      |
-| 500      | 3,500 (95 per second)  | 0                                         | up to 0.20 s               | fine                      |
-| 1,000    | 7,000 (186 per second) | 2 (first run), 0 (after the change below) | up to 0.28 s               | fine                      |
-| 3,000    | stopped after 4,562    | 251 (5.5 %), all 503                      | 2–5 s                      | **too many**              |
-| 5,000    | not run                |                                           |                            | not justified after 3,000 |
+| Students within 30 s         | Requests                    | Failures                        | Typical answer (median) | 95 % of the answers | Verdict                   |
+| ---------------------------- | --------------------------- | ------------------------------- | ----------------------- | ------------------- | ------------------------- |
+| 100                          | 2,800 (41 per second)       | 0                               | 74–194 ms               |                     | fine                      |
+| 500, before the change below | 12,354 (185 per second)     | 115 (0.9 %), all 503 within 3 s | 56–155 ms               | under 0.43 s        | at the limit              |
+| 500, 20 accounts             | 11,010 (160 per second)     | 0                               | 52–156 ms               | under 0.37 s        | fine                      |
+| **500, 180 accounts**        | **12,202 (179 per second)** | **0**                           | **55–148 ms**           | **under 0.31 s**    | **fine**                  |
+| 1,000, without recordings    | stopped after 1,503         | 37 (2.5 %), all 503             | 57–212 ms               | up to 1.6 s         | **too many**              |
+| 3,000 and 5,000              | not run                     |                                 |                         |                     | not justified after 1,000 |
 
-The limit is the database: "D1 DB is overloaded. Too many resources consumed within a 10 second window." One D1 database works through one query after the
-other. The app tries again by itself, and progress is kept in the browser until it is stored.
+**500 students who arrive within half a minute and really work is the highest number that was shown to run clean.** An earlier version of this report said 1,000: that run only opened
+the app, a lesson and a recording.
 
-What was changed: the public settings (`/api/config`) were read from the database for every visitor. A Worker now keeps them for ten seconds
-(`src/edge/kept-settings.ts`). At 3,000 students their failures went from 82 to 12, but the run was stopped both times. A changed setting can take
-ten seconds to be seen everywhere.
+The limit is the database, not the Worker: "D1 DB is overloaded. Too many resources consumed within a 10 second window." One D1 database works
+through one request after the other. No single query is slow (0.05–0.2 ms each); the number of trips counts. What was changed for that:
 
-What would move the limit further: D1 read replicas. They are not used: they need another way of asking the database everywhere.
+- a step of a game goes to the database twice instead of four times (a unit test holds it there);
+- the public settings and the homework of a level are kept in the Worker for ten and sixty seconds;
+- the student app reads its first screen in few batches.
+
+The browser keeps progress until it is stored and sends it again, so a refused request delays it and does not lose it.
+
+What one visit costs, measured locally with a meter in front of the database:
+
+| Activity                             | Worker requests | Rows read | Rows written | R2 reads |
+| ------------------------------------ | --------------- | --------- | ------------ | -------- |
+| Open the app                         | 1               | 411       | 1            | 0        |
+| A listening lesson                   | 10              | 332       | 10           | 0        |
+| My words                             | 12              | 21        | 1            | 0        |
+| Homework                             | 2               | 395       | 17           | 0        |
+| An episode of a game                 | 58              | 1,370     | 146          | 114      |
+| The daily text                       | 10              | 47        | 3            | 0        |
+| An answer in the interview simulator | 3               | 93        | 2            | 1        |
+| The level exam                       | 3               | 192       | 11           | 0        |
+
+A visit of the mix above is about 25 requests and 37 written rows. The Free plan allows, **for production, staging and the books together**, each day:
+
+|                 | Allowed   | Enough for (calculated, not tested)            | Production on a normal day now |
+| --------------- | --------- | ---------------------------------------------- | ------------------------------ |
+| Written rows    | 100,000   | **about 2,700 visits: this limit comes first** | about 2,300                    |
+| Worker requests | 100,000   | about 4,000 visits                             | about 4,200                    |
+| Read rows       | 5,000,000 | about 5,000 visits                             | about 95,000                   |
+
+The episode of a game writes four times as much as everything else together. If the limit comes near, that is the place to save.
 
 k6 is in the repository (`qa/perf`) but was not run here: installing it was not permitted in this environment.
 
 ## Speed on a slow phone
 
-4× slower processor, 1.6 Mbit/s, 150 ms, empty cache, median of 5, against the two real sites. Single runs differ by some tenths of a second.
+4× slower processor, 1.6 Mbit/s, 150 ms, empty cache.
 
-| Page          | First content, old → new | Largest content, old → new | Layout shift, old → new | Script, old → new |
-| ------------- | ------------------------ | -------------------------- | ----------------------- | ----------------- |
-| Home          | 1.01 → 1.15 s            | 1.29 → 1.21 s              | 0.055 → 0.001           | 40 → 186 KB       |
-| Account       | 0.83 → 0.98 s            | 2.11 → 1.00 s              | 0.105 → 0.000           | 143 → 167 KB      |
-| Shop          | 0.88 → 0.95 s            | 0.88 → 0.95 s              | 0.233 → 0.206           | 40 → 167 KB       |
-| Placement     | 0.95 → 0.82 s            | 0.95 → 0.82 s              | 0.067 → 0.048           | 76 → 187 KB       |
-| Pronunciation | 0.97 → 0.81 s            | 1.14 → 0.81 s              | 0.066 → 0.012           | 43 → 124 KB       |
-| Article       | 1.02 → 1.06 s            | 1.25 → 1.06 s              | 0.428 → 0.369           | 39 → 112 KB       |
+Public pages, production against staging, median of 5 (29 December; the last two rows 28 December):
 
-An hour earlier the new home page still needed 1.42 s for the first and 2.03 s for the largest content. Its scripts shared the connection with the style sheet and the photo.
-Now they start when the style sheet is there (`scriptsLater` in `scripts/prerender.ts`).
+| Page          | First content, old → new | Largest content, old → new | Layout shift, old → new | Script, old → new | Everything, old → new |
+| ------------- | ------------------------ | -------------------------- | ----------------------- | ----------------- | --------------------- |
+| Home          | 1.00 → 0.97 s            | 1.36 → 1.00 s              | 0.055 → 0.001           | 40 → 190 KB       | 462 → 560 KB          |
+| Account       | 0.84 → 0.81 s            | 2.09 → 0.85 s              | 0.105 → 0.000           | 143 → 169 KB      | 656 → 514 KB          |
+| Shop          | 0.98 → 0.75 s            | 0.98 → 0.75 s              | 0.239 → 0.206           | 40 → 169 KB       | 755 → 841 KB          |
+| Placement     | 0.93 → 0.74 s            | 0.93 → 0.74 s              | 0.067 → 0.049           | 76 → 191 KB       | 507 → 483 KB          |
+| Pronunciation | 0.97 → 0.81 s            | 1.14 → 0.81 s              | 0.066 → 0.012           | 43 → 124 KB       |                       |
+| Article       | 1.02 → 1.06 s            | 1.25 → 1.06 s              | 0.428 → 0.369           | 39 → 112 KB       |                       |
 
-**The new pages carry more script than the old ones**: they are seen as early, but on a slow phone it takes longer until all of it has arrived. The student app is level with the old one
-([MIGRATION.md](MIGRATION.md)). The large shift on articles is the line above the title, which breaks until the font is there, on both sites.
+Student app, old site and new one on the same computer behind the same HTTP/2 front, median of 3 (29 December). Time until the contents of the view are there:
+
+| Opened directly | Old    | New    | Everything loaded, old → new |
+| --------------- | ------ | ------ | ---------------------------- |
+| Day             | 2.89 s | 2.78 s | 787 → 571 KB                 |
+| Plan            | 4.18 s | 3.63 s | 882 → 650 KB                 |
+| Reading         | 5.26 s | 4.61 s | 877 → 726 KB                 |
+| Grammar         | 5.50 s | 4.88 s | 950 → 975 KB                 |
+| Speaking        | 5.33 s | 4.74 s | 1,032 → 905 KB               |
+| Writing         | 3.18 s | 2.78 s | 906 → 395 KB                 |
+
+The app loads about 200 KB of script instead of 336 KB. **The public pages carry more script than before** (React); they are seen earlier, but on a slow phone it takes
+longer until all of it has arrived. The large shift on articles is the line above the title, which breaks until the font is there, on both sites.
+
+First byte, median of 11 from this environment: `/` 89 → 45 ms, `/account/` 79 → 49 ms, `/app/` 82 → 44 ms, `/shop/` 84 → 52 ms, `/api/config` 438 → 65 ms.
+Staging has almost no other visitors, production has some.
 
 ## Media
 
@@ -108,7 +149,9 @@ The administrator is not in the table: the password of staging belongs to its ow
 - `bun audit`: one moderate finding, an old `esbuild` inside a development tool. It concerns its development server, which is not used, and nothing of it is delivered.
 - **Four password hashes were read by mistake.** A query that was meant to count formats returned four salted hashes of production accounts into the
   transcript of the agent's session. They were not stored or sent anywhere else. Treat that transcript as confidential.
-- For the owner: the repository is public, and Pages previews use the production database. See [RECOVERY.md](RECOVERY.md).
+- Previews of both Pages projects no longer reach production data. The preview of `dabeideutsch` still holds copies of production's keys: see [RECOVERY.md](RECOVERY.md).
+- The paid PDFs lie in a bucket of their own (`dabei-papers`), so that the recordings can get a public address without them.
+- For the load tests the counter for registrations was raised for the address of the test machine, on staging only, and removed afterwards.
 
 ## Accessibility
 
@@ -117,13 +160,27 @@ also check the size of buttons, names of fields and contrast. No test with a rea
 
 ## Costs
 
-- One visit of a student costs 6 Worker requests here. 1,000 visits: 6,000 requests, about 1,240 written and 11,300 read rows.
-- The Free plan allows 100,000 requests and 100,000 written rows a day, **for production and staging together**. That is about 16,000 such visits.
-- On Pages the recordings were free static files. Behind the Worker each one that is not in the browser's cache counts as a request.
-- **Nothing here lowers the monthly bill**, which is zero on the Free plan. What is saved is runner time and the size of deployments.
+- **The bill stays zero.** Nothing paid was switched on, no account was added.
+- R2 holds about 3.4 GB of the free 10 GB, copies for staging included.
+- On Pages the recordings were free static files. Behind the Worker each one that is not in the browser's cache counts as a request. An address of their own takes them out of
+  that allowance: step 8 of "Going live" in [ROLLOUT.md](ROLLOUT.md).
+
+### Processor time of the Worker
+
+During the run with 500 students: median 1.4 ms, 90 % under 8 ms, 99 % under 35 ms; none of 11,911 requests was stopped. The Free plan allows 10 ms. Cloudflare lets single requests
+go over it, but does not promise to. A sign-in needs about 49 ms because of the password hashing, which was not weakened. In production the limit was hit 91 times on 27 December, never on the days before and after.
+
+### Runner time
+
+| Full check                                    | Shares | Runner minutes | Entries |
+| --------------------------------------------- | ------ | -------------- | ------- |
+| Original                                      | 4      | 463–470        | 147     |
+| End of the first part                         | 8      | 351            | 214     |
+| One database for all suites                   | 4      | 235            | 216     |
+| Two groups of suites side by side on a runner | 2      | @@MIN@@        | 216     |
 
 ## Not checked
 
 - Moving the domain, real payments, real mail, Google sign-in and the AI services: staging uses test keys and fixed answers for them.
 - Safari and Firefox with the new pages; the browser tests use Chromium.
-- Several thousand _different_ accounts at the same time.
+- More than 180 different accounts at the same time, and a whole day at the limits of the Free plan. The visits per day above are calculated.

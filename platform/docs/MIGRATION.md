@@ -64,64 +64,33 @@ a build is 1.5 MB.
 
 ## Before and after
 
-|                                            | Before                                                            | After                                                      |
-| ------------------------------------------ | ----------------------------------------------------------------- | ---------------------------------------------------------- |
-| Files in one deployment                    | 19,686 (limit 20,000)                                             | 2,424                                                      |
-| Size of one deployment                     | 398 MB                                                            | 84 MB                                                      |
-| Push to running copy                       | 131–228 min for the full pipeline                                 | 37 s to the staging copy, about 2 min with the tests after |
-| Runner time of one full check              | 463–470 min for 147 suites (4 shares)                             | 351 min for 214 entries (8 shares, 40–51 min each)         |
-| First byte, median                         | `/` 78 ms, `/account/` 93 ms, `/app/` 85 ms, `/api/config` 400 ms | 57 ms, 60 ms, 59 ms, 98 ms                                 |
-| Database queries for the first app request | 46                                                                | 39                                                         |
+"Taken over" is the state the first agent left (`768345ff0`), "now" the state of 29 December 2026.
 
-The first byte compares production with staging, which has almost no traffic. The check takes less runner time because the book suites are
-not part of it on GitHub (their data is not in the repository); they were run locally.
+|                                                     | Original                                 | Taken over                         | Now                                                 |
+| --------------------------------------------------- | ---------------------------------------- | ---------------------------------- | --------------------------------------------------- |
+| Old JavaScript delivered to the browser             | 63 files, 2.6 MB, libraries included     | 58 files, 2.1 MB                   | **none** (`confetti.js`, 10 KB, is a library)       |
+| Old JavaScript in the server                        | 893 KB                                   | 893 KB behind the new Worker       | **none**; the new one is 1.4 MB, 462 KB packed      |
+| Files in one deployment                             | 19,686 (limit 20,000)                    | 2,349                              | 2,386                                               |
+| Size of one deployment                              | 418 MB                                   | 82 MB                              | 84 MB                                               |
+| Push to running copy                                | 131–228 min for the full pipeline        | not measured                       | about 5 min to the staging copy, its tests included |
+| Runner time of one full check                       | 463–470 min, 147 suites                  | not measured separately            | @@MIN@@ min, 216 entries                            |
+| Unit tests                                          | none                                     | 130                                | 786                                                 |
+| Script of the student app, first view, packed       | 336 KB                                   | not measured                       | 205 KB                                              |
+| First byte of the home page / `/api/config`, median | 89 / 438 ms                              |                                    | 45 / 65 ms                                          |
+| Processor time, median / 99 %                       | 0.4–8 ms / 34–99 ms (production, by day) |                                    | 1.4 / 35 ms (with 500 students)                     |
+| Database trips for a step of a game                 | not measured                             | 4 (28 December, first new version) | 2                                                   |
+| Monthly bill                                        | 0                                        | 0                                  | 0                                                   |
 
-Slow phone (4× slower processor, 1.6 Mbit/s, 150 ms, empty cache, median of 5; both sites behind the same HTTP/2 proxy with the same compression):
+Loading times on a slow phone, the load tests, the cost of a visit and the limits of the Free plan are in [VERIFICATION.md](VERIFICATION.md).
 
-| Student app                       | Old    | New    |
-| --------------------------------- | ------ | ------ |
-| Day is there                      | 3.07 s | 3.09 s |
-| Day again, from cache             | 0.56 s | 0.61 s |
-| Plan, opened directly             | 4.15 s | 4.20 s |
-| Books, opened directly            | 4.13 s | 4.29 s |
-| Reading text, opened directly     | 5.60 s | 5.60 s |
-| Grammar list, opened directly     | 6.59 s | 6.45 s |
-| Listening lesson, opened directly | 4.36 s | 4.23 s |
-| Speaking task, opened directly    | 5.69 s | 5.83 s |
-| Writing task, opened directly     | 3.35 s | 3.47 s |
-| My words, opened directly         | 5.84 s | 5.76 s |
-| A film, opened directly           | 3.39 s | 3.61 s |
-
-The new views are not faster to open than the old ones; they are level or slightly behind, the listening lesson by 0.4 s. A page asks for
-its script and its contents at the same moment, and the scripts of the page that is opened are preloaded.
-
-The first version of the new views needed 7.1 s here. Now every view is a file of its own, the day is asked for early, and the interview
-simulator, Train to Hire, the kids' course and the C1 book are loaded when they are opened. That pays for React.
-
-The public pages and the account page are measured in [VERIFICATION.md](VERIFICATION.md).
-
-The account page is part of the HTML: fields can be used at once, and a form sent before the script has arrived is sent when it is there.
-**The new stack does not make pages lighter.** The gains are in deployments, runner time, the way back and maintenance.
-
-CPU time of `/api/me` on staging, 60 requests each, mixed:
-
-|                                                            | Median | 75 %  |
-| ---------------------------------------------------------- | ------ | ----- |
-| No session                                                 | 0 ms   | 1 ms  |
-| Old cookie                                                 | 6 ms   | 8 ms  |
-| New session, remembered (the usual case)                   | 7 ms   | 9 ms  |
-| New session, read from the database (once in five minutes) | 11 ms  | 18 ms |
-| Sign-in with 100,000 rounds                                | 49 ms  | 61 ms |
-
-Costs: R2 holds about 0.33 GB more, inside the free 10 GB. The database gets four small tables and about ten written rows per sign-in.
-**Nothing measured here lowers the monthly bill**; production is on the free plan. The sign-in is the reason to decide about the plan first
-(see "Limits" in ROLLOUT.md).
+The full check does not contain the book suites on GitHub (their data is not in the repository); they were run locally.
+The old Worker and its scripts are still in `10_platform/`: as the way back, and for the unit tests that compare the two servers.
 
 ## Checks
 
 - Media library complete: 17,423 files compared by MD5 with the originals, 17,415 recordings decoded, 400 samples fetched over HTTP. The PDFs open on staging.
 - Backup: made every day. **The trial restore runs on Sundays only**; the one of 27 December matched in all 66 tables (884 rows). Time Travel is available.
-- `bun run check`: types, Biome, Knip, 372 unit tests.
+- `bun run check`: types, Biome, Knip, 786 unit tests.
 - The existing suites run against the new site in `Platform regression`. Commit `9a13825ae`: all 147 suites passed (run 52205492087).
 - A suite can pass while it checks less, because it no longer finds what it looks for. The number of checks of every suite was compared
   between the runs; `levellocks` had lost three and has them again.

@@ -29,7 +29,7 @@ const NOT_COPIED = new Set([
     (name) => `/app/${name}.js`,
   ),
   ...["reading", "today", "welcome"].map((name) => `/app/${name}.js`),
-  ...["flight.css", "flight.js", "index.html", "letters.js", "sky.webp"].map((name) => `/arcade/sternpost/${name}`),
+  ...["flight.css", "flight.js", "index.html", "letters.js"].map((name) => `/arcade/sternpost/${name}`),
   ...["index.html", "kurier.css", "kurier.js", "words.json"].map((name) => `/arcade/kurier/${name}`),
   "/arcade/sfx.js",
   ...["chronicle.js", "game.css", "game.js", "index.html", "three.mjs", "world.js"].map(
