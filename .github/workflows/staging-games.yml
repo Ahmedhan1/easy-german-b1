@@ -1,6 +1,7 @@
 # The pictures, voices and texts of the games, from the repository into the upload bucket of STAGING (dabei-staging-uploads).
 # Only when a commit asks for it with [staging games]. The first time takes most of an hour, because Cloudflare allows 1,200
 # API calls in five minutes; afterwards only what has changed is sent. Production has its own tool (arcade-media.yml).
+# With [staging voices] the recorded voices of the lessons go into dabei-media, which only staging reads until the new site is live.
 name: Games for staging
 on:
   push:
@@ -8,12 +9,12 @@ on:
 permissions: { contents: read }
 concurrency:
   # an ordinary push must not wait here
-  group: staging-games-${{ contains(github.event.head_commit.message, '[staging games]') && 'run' || github.run_id }}
+  group: staging-games-${{ contains(github.event.head_commit.message, '[staging ') && 'run' || github.run_id }}
   cancel-in-progress: false
 defaults: { run: { working-directory: platform } }
 jobs:
   games:
-    if: github.repository == 'ahmedhan1/easy-german-b1' && contains(github.event.head_commit.message, '[staging games]')
+    if: github.repository == 'ahmedhan1/easy-german-b1' && (contains(github.event.head_commit.message, '[staging games]') || contains(github.event.head_commit.message, '[staging voices]'))
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
@@ -23,10 +24,14 @@ jobs:
           sparse-checkout: |
             platform
             10_platform/arcade_media
+            10_platform/public/voice
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020  # v4
         with: { node-version: "22" }
       - run: npm install --global bun@1.4.5
       - env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: 4679bb21f13d7a85e83c68ea96972c34
-        run: bun scripts/sync-media.ts --staging-games
+        run: |
+          ${{ contains(github.event.head_commit.message, '[staging games]') }} && bun scripts/sync-media.ts --staging-games
+          ${{ contains(github.event.head_commit.message, '[staging voices]') }} && bun scripts/sync-media.ts --voices
+          true

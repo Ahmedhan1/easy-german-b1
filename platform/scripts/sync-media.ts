@@ -4,6 +4,7 @@
  *
  *   bun scripts/sync-media.ts            upload what is missing or different
  *   bun scripts/sync-media.ts --check    only compare; exit code 1 when something is missing
+ *   bun scripts/sync-media.ts --voices   only the recorded voices, where the PDFs are not at hand
  *   … --staging-games                    the pictures, voices and texts of the games, into the bucket of staging only
  *
  * The bucket's MD5 (etag) decides what is sent, so an unchanged library costs a handful of list calls and an
@@ -35,7 +36,7 @@ const filesIn = (folder: string) =>
   readdirSync(folder, { recursive: true, encoding: "utf8" }).filter((name) => statSync(join(folder, name)).isFile());
 
 const library = (): MediaFile[] =>
-  ["voice", "learn/lv"].flatMap((folder) =>
+  (process.argv.includes("--voices") ? ["voice"] : ["voice", "learn/lv"]).flatMap((folder) =>
     filesIn(join(SITE, "public", folder))
       .map((name) => `${folder}/${name}`)
       .filter((key) => isMediaPath(`/${key}`))
