@@ -101,6 +101,8 @@ export class Side {
     return response;
   }
 
+  asBefore = (data: Record<string, Json[]>): Record<string, Json[]> => data;
+
   async data(): Promise<Record<string, Json[]>> {
     const { tables } = this;
     const results = await this.local.env.DB.batch<Json>(tables.map((table) => this.sql(`SELECT * FROM ${table}`)));
@@ -214,7 +216,7 @@ async function readAnswer(response: Response) {
 }
 
 export async function compareData() {
-  expect(neutral(await sides.current.data())).toEqual(neutral(await sides.old.data()));
+  expect(neutral(sides.current.asBefore(await sides.current.data()))).toEqual(neutral(await sides.old.data()));
 }
 
 /** Sends the request to both and compares the answers. */
@@ -238,18 +240,21 @@ interface Comparison {
   tables: readonly string[];
   /** Without the emulator: for many requests one after the other. */
   inMemory?: boolean;
+  /** Turns what the new Worker stores in another form into that of the old one, for the comparison. */
+  asBefore?: Side["asBefore"];
   /** Once for every side. */
   prepare?: (side: Side) => Promise<unknown>;
   beforeEachTest?: () => Promise<unknown>;
 }
 
-export function compareWorkers({ tables, inMemory = true, prepare, beforeEachTest }: Comparison) {
+export function compareWorkers({ tables, inMemory = true, asBefore, prepare, beforeEachTest }: Comparison) {
   beforeAll(async () => {
     const [previous, moved] = await Promise.all([
       Side.start(legacy, inMemory, tables),
       Side.start(edge, inMemory, tables),
     ]);
     sides = { old: previous, current: moved };
+    if (asBefore) moved.asBefore = asBefore;
     if (prepare) await onBoth(prepare);
   }, 60_000);
   afterAll(() => onBoth((side) => side.stop()));

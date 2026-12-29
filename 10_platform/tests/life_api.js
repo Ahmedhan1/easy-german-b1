@@ -141,8 +141,7 @@ const beatAt = (st) => EP.beats[st.ep.s01e01.i];
   for (const s of ['keys', 'door']) await act('inspect', s, { at: 'explore' });
   h = await life(); while (!['decide', 'talk'].includes(beatAt(h.state).kind) || beatAt(h.state).id !== 'decide') {
     const b = beatAt(h.state); if (b.kind === 'talk') await act('say', b.opts.find((o) => !o.keep).id, { at: b.id }); else await act('next', '', { at: b.id }); h = await life(); }
-  const st = h.state; st.money = 5000;
-  sql(`UPDATE life_state SET state = '${JSON.stringify(st).replace(/'/g, "''")}', ver = ver + 1 WHERE user_id = ${pid}`);
+  sql(`UPDATE life_state SET state = json_set(state, '$.money', 5000), ver = ver + 1 WHERE user_id = ${pid}`);
   const poor = await act('decide', 'locksmith', { at: 'decide' });
   ok('cannot afford the locksmith: refused, money unchanged', poor.j.error === 'money' && poor.j.state.money === 5000);
   ok('…but another way is open (recovery)', (await act('decide', 'yard', { at: 'decide' })).j.ok);
@@ -151,8 +150,8 @@ const beatAt = (st) => EP.beats[st.ep.s01e01.i];
   const pr = await A('/api/me/arcade/life/prefs', { level: 'B1.2', tr: false, speed: 0.9 });
   ok('prefs: level, translation and speed saved with the life', pr.j.ok && pr.j.state.level === 'B1.2' && pr.j.state.prefs.tr === false && pr.j.state.prefs.speed === 0.9);
   ok('prefs: unknown level ignored', (await A('/api/me/arcade/life/prefs', { level: 'C2' })).j.state.level === 'B1.2');
-  // audit log: every accepted action is written down
-  const n = sql(`SELECT COUNT(*) AS n FROM life_log WHERE user_id = ${pid}`)[0].n;
+  // audit log: every accepted action is written down — first with the life, at the end of an episode all together in the log
+  const n = sql(`SELECT (SELECT COUNT(*) FROM life_log l, json_each(l.delta) WHERE l.user_id = s.user_id) + json_array_length(s.state, '$.trail.steps') AS n FROM life_state s WHERE s.user_id = ${pid}`)[0].n;
   ok('audit log has the accepted actions', n >= 10, n);
 
   // students: closed by default; switched on → only the top package opens this game

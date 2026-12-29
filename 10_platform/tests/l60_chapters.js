@@ -151,7 +151,8 @@ const idem = () => 'k' + Math.random().toString(36).slice(2) + Date.now().toStri
     ok(`${CH}: session completed`, runs.length && runs[0].status === 'completed', JSON.stringify(runs));
   }
   ok('every path was played (wrong+hint, reveal, type, order, late default, chosen, explore, close-up)', Object.values(seen).every(Boolean) || CHS.length < 2, JSON.stringify(seen));
-  const logs = sql(`SELECT COUNT(*) AS n FROM l60_log WHERE user_id = '${uid}'`)[0].n;
+  // the steps of a chapter stand together in one row
+  const logs = sql(`SELECT COUNT(*) AS n FROM l60_log l, json_each(l.delta) WHERE l.user_id = '${uid}'`)[0].n;
   ok('every action is in the last60 log', logs > 15 * CHS.length, logs);
   ok('nothing written to the German Life log for these chapters', sql(`SELECT COUNT(*) AS n FROM life_log WHERE user_id = '${uid}' AND ep LIKE 'c%'`)[0].n === 0);
   const H1 = (await A('/api/me/arcade/life?game=germanlife')).j;

@@ -1,6 +1,6 @@
 import { expect, it, vi } from "vitest";
 import { signLegacyValue } from "../../src/auth/legacy-cookies";
-import { newKey, OPEN, saveRules, setUpArcade, start, startBody } from "./arcade-local";
+import { newKey, OPEN, saveRules, setUpArcade, start, startBody, unfoldSteps } from "./arcade-local";
 import { both, change, current, EVERYBODY, type Json, NEWCOMER, old, PAYING, PREVIEW, TRAINER } from "./two-workers";
 
 /** What needs the real local database and bucket: requests at the same moment, and files. */
@@ -113,7 +113,7 @@ it.each([
     current().send("/api/me/arcade/life/act", { user: PREVIEW, body: { ...body, idem: newKey(), level: "x" } }),
   );
   await Promise.all(other);
-  const data = await current().data();
+  const data = unfoldSteps(await current().data());
   const table = game === "last60" ? "l60" : "life";
   expect(data[`${table}_state`]).toMatchObject([{ ver: data[`${table}_log`]?.length }]);
 });
@@ -150,7 +150,45 @@ it("knows its own action again when the other request began the life in between"
   expect(faster?.status).toBe(200);
   expect(slower.status).toBe(200);
   expect(await slower.json()).toMatchObject({ repeat: true, ver: 1 });
-  expect((await side.data()).life_log).toHaveLength(1);
+  expect(unfoldSteps(await side.data()).life_log).toHaveLength(1);
+});
+
+it("writes one row for a step of a story, and the steps of an episode into the log together", async () => {
+  await start(PREVIEW, "germanlife", "s01e01");
+  const body = { game: "germanlife", ep: "s01e01" };
+  const send = (more: Json) =>
+    current().send("/api/me/arcade/life/act", { user: PREVIEW, body: { ...body, ...more, idem: newKey() } });
+  await send({ act: "next" });
+  const { life_log, life_state } = await current().data();
+  expect(life_log).toEqual([]);
+  // seventy steps that are refused or accepted: at the latest with the sixtieth accepted one the log gets them
+  const { trail } = JSON.parse(String(life_state?.[0]?.state)) as { trail: { steps: Json[] } };
+  const many = { steps: Array.from({ length: 59 }, (_, k) => ({ ...trail.steps[0], k: `k${k}` })), window: 1, uses: 9 };
+  const save = (value: object) =>
+    change("UPDATE life_state SET state = json_set(state, '$.trail', json(?))", JSON.stringify(value));
+  await save(many);
+  const last = await (await send({ act: "next" })).json();
+  expect(last).toMatchObject({ ok: true });
+  expect((last as { state: Json }).state.trail).toBeUndefined();
+  expect((await current().data()).life_log).toMatchObject([{ act: "steps:60" }]);
+  expect(unfoldSteps(await current().data()).life_log).toHaveLength(60);
+});
+
+it("lets nobody play faster than a person can, and still knows a repeated step", async () => {
+  await start(PREVIEW, "germanlife", "s01e01");
+  const idem = newKey();
+  const send = (key: string) =>
+    current().send("/api/me/arcade/life/act", {
+      user: PREVIEW,
+      body: { game: "germanlife", ep: "s01e01", act: "next", idem: key },
+    });
+  expect((await send(idem)).status).toBe(200);
+  const window = Math.floor(Date.now() / 600_000);
+  await change("UPDATE life_state SET state = json_set(state, '$.trail.uses', 400, '$.trail.window', ?)", window);
+  expect((await send(newKey())).status).toBe(429);
+  expect(await (await send(idem)).json()).toMatchObject({ repeat: true });
+  await change("UPDATE life_state SET state = json_set(state, '$.trail.window', ?)", window - 1);
+  expect((await send(newKey())).status).toBe(200);
 });
 
 it("goes to the database twice for a step of a game: once to read, once to save", async () => {
@@ -197,7 +235,8 @@ it("goes to the database twice for a step of a game: once to read, once to save"
     random.mockRestore();
   });
   expect(answer.status).toBe(200);
-  expect([batches, single.filter((query) => !/auth_/.test(query))]).toEqual([2, []]);
+  const saves = single.filter((query) => !/auth_/.test(query));
+  expect([batches, saves]).toEqual([1, [expect.stringMatching(/^update "life_state"/)]]);
 });
 
 it("leaves the view of the team as a student to the existing Worker", async () => {

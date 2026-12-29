@@ -14,17 +14,19 @@ afterAll(() => local.stop());
 
 const ask = async (path: string, { method = "GET", maxAge = "60000", country = "EG" } = {}) => {
   const db = local.env.DB as unknown as D1Database;
-  const DB = new Proxy(db, {
-    get(target, name) {
-      if (name === "prepare")
-        return (query: string) => {
-          if (/from "?settings/i.test(query)) queries++;
-          return target.prepare(query);
-        };
-      const value = Reflect.get(target, name);
-      return typeof value === "function" ? value.bind(target) : value;
-    },
-  });
+  const counted = <T extends Pick<D1Database, "prepare">>(database: T): T =>
+    new Proxy(database, { get: (target, name) => read(target as unknown as D1Database, name) });
+  const read = (target: D1Database, name: string | symbol) => {
+    if (name === "withSession") return (start: string) => counted(target.withSession(start));
+    if (name === "prepare")
+      return (query: string) => {
+        if (/from "?settings/i.test(query)) queries++;
+        return target.prepare(query);
+      };
+    const value = Reflect.get(target, name);
+    return typeof value === "function" ? value.bind(target) : value;
+  };
+  const DB = counted(db);
   const request = new Request(ORIGIN + path, { method });
   Object.defineProperty(request, "cf", { value: { country } });
   const env = { ...local.env, DB, SETTINGS_MAX_AGE_MS: maxAge };

@@ -35,6 +35,36 @@ async function prepare(side: Side) {
   await side.uploads.put("arcade/last60/c1/chapter.json", "{}");
 }
 
+interface Step {
+  k: string;
+  ep: string;
+  beat: string;
+  act: string;
+  delta: Json;
+  at: string;
+}
+/**
+ * The old server writes a row for every step of a story; the new one keeps them with the life and writes them together
+ * (src/arcade/story/trail.ts). Unfolded, they have to be the same steps in the same order.
+ */
+export function unfoldSteps(data: Record<string, Json[]>): Record<string, Json[]> {
+  const unfolded = { ...data };
+  for (const game of ["life", "l60"]) {
+    const rowsOf = (user: unknown, steps: Step[]) =>
+      steps.map(({ k, delta, ...step }) => ({ id: 0, user_id: user, idem: k, ...step, delta: JSON.stringify(delta) }));
+    const logged = (data[`${game}_log`] ?? []).flatMap((row) =>
+      rowsOf(row.user_id, JSON.parse(String(row.delta)) as Step[]),
+    );
+    const lives = (data[`${game}_state`] ?? []).map((row) => {
+      const { trail, ...life } = JSON.parse(String(row.state)) as Json & { trail?: { steps: Step[] } };
+      logged.push(...rowsOf(row.user_id, trail?.steps ?? []));
+      return { ...row, state: JSON.stringify(life) };
+    });
+    Object.assign(unfolded, { [`${game}_log`]: logged, [`${game}_state`]: lives });
+  }
+  return unfolded;
+}
+
 let keys = 0;
 export const newKey = () => `test-key-${++keys}`;
 export const startBody = (game: string, chapter: string, more: Json = {}) => ({
@@ -60,6 +90,7 @@ export const setUpArcade = ({ inMemory = false } = {}) =>
   compareWorkers({
     tables: TABLES,
     inMemory,
+    asBefore: unfoldSteps,
     prepare,
     beforeEachTest: async () => {
       await change("DELETE FROM learn_progress");

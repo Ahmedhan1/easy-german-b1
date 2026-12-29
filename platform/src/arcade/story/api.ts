@@ -15,6 +15,7 @@ import { gameBody, openRunsQuery } from "../runs";
 import { enter } from "../visit";
 import { difference, isLevel, newLife } from "./life";
 import { ACTIONS, play } from "./play";
+import { fromStored, isTooFast, stored, type Trail, wasPlayed, withStep } from "./trail";
 import type { Episode, Life, StoryGame } from "./types";
 
 const ATTEMPTS = 3;
@@ -39,14 +40,15 @@ const readEpisode = async (uploads: R2Bucket, name: StoryGame, id: string) =>
 interface SavedLife {
   ver: number;
   life: Life;
+  trail: Trail;
 }
 const lifeQuery = (db: Database, name: StoryGame, userId: number) => {
   const { state } = TABLES[name];
   return db.select({ ver: state.ver, state: state.state }).from(state).where(eq(state.userId, userId));
 };
 function savedLife([row]: { ver: number; state: string }[]): SavedLife | null {
-  const life = parseJson<Life>(row?.state);
-  return row && life ? { ver: row.ver, life } : null;
+  const saved = fromStored(parseJson<Life>(row?.state));
+  return row && saved ? { ver: row.ver, ...saved } : null;
 }
 
 interface Player {
@@ -122,7 +124,7 @@ interface PlayedAction {
   idem: string;
   episode: string;
   beat: string;
-  /** for the log, such as "decide:b" */
+  /** such as "decide:b" */
   act: string;
   before: SavedLife;
   life: Life;
@@ -132,31 +134,34 @@ interface PlayedAction {
 }
 
 /**
- * Writes the new life together with the log entry that marks the action as done. Everything depends on the version the
- * life was read in: when another request was faster, nothing at all is written and the action is played again.
+ * Writes the new life together with the step that marks the action as done. Everything depends on the version the life was
+ * read in: when another request was faster, nothing at all is written and the action is played again.
  */
 async function savePlayed(db: Database, played: PlayedAction): Promise<boolean> {
-  const { name, userId, idem, before, completes } = played;
+  const { name, userId, idem, before, episode, completes } = played;
   const { state, log } = TABLES[name];
   const at = timestamp();
   const mine = and(eq(state.userId, userId), eq(state.ver, before.ver));
   const unchanged = sql`EXISTS (SELECT 1 FROM ${state} WHERE ${mine})`;
+  const step = { k: idem, ep: episode, beat: played.beat, act: played.act, delta: played.changes, at };
+  const { trail, toLog } = withStep(before.trail, step, Boolean(completes));
+  const save = db
+    .update(state)
+    .set({ state: stored(played.life, trail), ver: before.ver + 1, updated: at })
+    .where(mine)
+    .returning({ ver: state.ver });
+  if (!toLog.length) return (await save).length > 0;
   const entry = db
     .insert(log)
     // in the order of the columns of the table
     .select(
-      sql`SELECT NULL, ${userId}, ${idem}, ${played.episode}, ${played.beat}, ${played.act}, ${JSON.stringify(played.changes)}, ${at} WHERE ${unchanged}`,
+      sql`SELECT NULL, ${userId}, ${idem}, ${episode}, ${played.beat}, ${`steps:${toLog.length}`}, ${JSON.stringify(toLog)}, ${at} WHERE ${unchanged}`,
     );
-  const save = db
-    .update(state)
-    .set({ state: JSON.stringify(played.life), ver: before.ver + 1, updated: at })
-    .where(mine)
-    .returning({ ver: state.ver });
   if (!completes) {
     const [, saved] = await db.batch([entry, save]);
     return saved.length > 0;
   }
-  const reason = `arcade ${name} ${played.episode}`;
+  const reason = `arcade ${name} ${episode}`;
   const [, , , saved] = await db.batch([
     entry,
     db
@@ -177,20 +182,13 @@ export async function act(c: Context<StudentApi>): Promise<Response> {
   const body = await gameBody(c, 2000, actionFields);
   const { db, session } = c.var;
   const { userId } = session;
-  const { log } = TABLES[body?.game ?? "germanlife"];
-  // read together: when this action is not in the log yet, it is not part of the life read here either
   const played = [
-    db
-      .select({ id: log.id })
-      .from(log)
-      .where(and(eq(log.userId, userId), eq(log.idem, body?.idem ?? ""))),
     openRunsQuery(db, userId, body?.game ?? "", body?.ep ?? ""),
     lifeQuery(db, body?.game ?? "germanlife", userId),
   ] as const;
-  const visit = await enter(c, { limit: { name: "arcl", max: 400, seconds: 600 }, queries: played });
+  const visit = await enter(c, { queries: played });
   if (!visit) return signedOut();
-  const { access, limited } = visit;
-  if (limited) return failure("rate", 429);
+  const { access } = visit;
   if (!body) return failure("too large", 413);
   const { game: name, idem, ep, at, level, late } = body;
   if (!isActionKey(idem)) return failure("idem", 400);
@@ -203,14 +201,17 @@ export async function act(c: Context<StudentApi>): Promise<Response> {
 
   const id = action === "answer" ? body.id : body.id.slice(0, 30);
   for (let attempt = 0; attempt < ATTEMPTS; attempt++) {
-    const [seen, [run], lives] = attempt ? await db.batch(played) : visit.rows;
+    const [[run], lives] = attempt ? await db.batch(played) : visit.rows;
     const saved = savedLife(lives);
-    if (seen.length) return json({ ok: true, repeat: true, state: saved?.life ?? null, ver: saved?.ver ?? 0 });
+    if (saved && wasPlayed(saved.trail, idem)) {
+      return json({ ok: true, repeat: true, state: saved.life, ver: saved.ver });
+    }
+    if (saved && isTooFast(saved.trail)) return failure("rate", 429);
     // the task and the allowance of the day were checked when the run began
     if (!run) return failure("session", 409);
     const before = saved ?? (await beginLife({ db, uploads, name, userId, level }, episode));
     if (!before) break;
-    // begun and played by another request since the log was read: this very action may be in it now
+    // begun and played by another request in the meantime: this very action may be part of it now
     if (!saved && before.ver) continue;
     const life = structuredClone(before.life);
     const { refused, beat, outcome } = play(life, episode, { name: action, id, at, late: late === true });
@@ -250,14 +251,14 @@ export async function savePreferences(c: Context<StudentApi>): Promise<Response>
   for (let attempt = 0; attempt < ATTEMPTS; attempt++) {
     const saved = savedLife(await lifeQuery(db, name, student.id)) ?? (await beginLife(player));
     if (!saved) break;
-    const { life, ver } = saved;
+    const { life, trail, ver } = saved;
     if (isLevel(level)) life.level = level;
     if (typeof tr === "boolean") life.prefs.tr = tr;
     const speed = SPEEDS.find((known) => known === Number(body.speed));
     if (speed) life.prefs.speed = speed;
     const written = await db
       .update(state)
-      .set({ state: JSON.stringify(life), ver: ver + 1, updated: timestamp() })
+      .set({ state: stored(life, trail), ver: ver + 1, updated: timestamp() })
       .where(and(eq(state.userId, student.id), eq(state.ver, ver)))
       .returning({ ver: state.ver });
     if (written.length) return json({ ok: true, state: life, ver: ver + 1 });

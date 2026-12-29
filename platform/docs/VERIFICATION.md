@@ -60,16 +60,16 @@ The browser keeps progress until it is stored and sends it again, so a refused r
 
 What one visit costs, measured locally with a meter in front of the database:
 
-| Activity                             | Worker requests | Rows read | Rows written | R2 reads |
-| ------------------------------------ | --------------- | --------- | ------------ | -------- |
-| Open the app                         | 1               | 411       | 1            | 0        |
-| A listening lesson                   | 10              | 332       | 10           | 0        |
-| My words                             | 12              | 21        | 1            | 0        |
-| Homework                             | 2               | 395       | 17           | 0        |
-| An episode of a game                 | 58              | 1,370     | 146          | 114      |
-| The daily text                       | 10              | 47        | 3            | 0        |
-| An answer in the interview simulator | 3               | 93        | 2            | 1        |
-| The level exam                       | 3               | 192       | 11           | 0        |
+| Activity                                               | Worker requests | Rows read | Rows written | R2 reads |
+| ------------------------------------------------------ | --------------- | --------- | ------------ | -------- |
+| Open the app                                           | 1               | 411       | 1            | 0        |
+| A listening lesson                                     | 10              | 327       | 10           | 0        |
+| My words                                               | 12              | 21        | 1            | 0        |
+| Homework                                               | 2               | 395       | 17           | 0        |
+| An episode of a game (before: 1,370 read, 146 written) | 58              | 585       | 47           | 114      |
+| The daily text                                         | 10              | 47        | 3            | 0        |
+| An answer in the interview simulator                   | 3               | 93        | 2            | 1        |
+| The level exam                                         | 3               | 192       | 11           | 0        |
 
 A visit of the mix above is about 25 requests and 37 written rows. The Free plan allows, **for production, staging and the books together**, each day:
 
@@ -79,8 +79,17 @@ A visit of the mix above is about 25 requests and 37 written rows. The Free plan
 | Worker requests | 100,000   | about 4,000 visits                             | about 4,200                    |
 | Read rows       | 5,000,000 | about 5,000 visits                             | about 95,000                   |
 
-The episode of a game writes most. What it writes is needed: the log that makes a repeated step harmless, the saved game, and the counter against abuse. Saving there would mean
-giving up one of them, or a change to a table of production.
+The steps of an episode used to write a row each into a log, a counter and two indexes. They now stand with the saved game, in the one row that every step writes
+anyway, and go to the log together when the episode ends (or after sixty steps): `src/arcade/story/trail.ts`. A repeated step is still recognised, nobody can play faster
+than before, and no step is missing in the log; the unit tests unfold the log and compare it step by step with the one of the old server.
+
+When the database refuses a query because too many ask at once, the Worker asks again up to four times after a short random wait (`src/db/patient.ts`). This is safe for
+changes too, because a refused query was not carried out. After any other failure only requests that just read are repeated.
+
+Reads may be answered by copies of the database (D1 read replication, no extra cost; switched on for the staging database only). A bookmark in a cookie makes sure that
+nobody sees a state older than their own last change; the team always works on the newest state (`src/db/replicas.ts`). Without replication everything works as before.
+
+**These three changes are not measured under load yet**: the table of students above is from before.
 
 k6 is in the repository (`qa/perf`) but was not run here: installing it was not permitted in this environment.
 

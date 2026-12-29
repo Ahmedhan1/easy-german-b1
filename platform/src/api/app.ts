@@ -12,6 +12,7 @@ import { chapterFile, chapterVoices } from "../arcade/media";
 import { readSessions } from "../auth/sessions";
 import { contentRoutes } from "../content/routes";
 import { staticFile } from "../content/static";
+import { wasRefused } from "../db/patient";
 import { certificate } from "../exams/certificate";
 import { readReport } from "../family/parents";
 import { magazineFacts, magazinePages, magazineSitemap } from "../magazine/pages";
@@ -81,14 +82,14 @@ app.router.match("GET", "/api/config");
 
 const ATTEMPTS = 4;
 const isBusy = (error: unknown) =>
-  /D1_|SQLITE|database|network connection lost|storage|timed? ?out|overloaded|reset/i.test(String(error));
+  /D1_|SQLITE|database|network connection lost|storage|timed? ?out|reset/i.test(String(error));
 /** Up to half a second first, then up to about one and three seconds: not everybody asks again at the same moment. */
 const pause = (attempt: number) =>
   new Promise((resolve) => setTimeout(resolve, 150 + Math.random() * 350 * 3 ** attempt));
 
 /**
- * Every address of the API. With many students in the same second the database refuses some of the queries; what only
- * reads is then asked again a little later.
+ * Every address of the API. A query the database refuses is asked again by itself (db/patient.ts). After any other failure
+ * of the database only a request that just reads is answered from the beginning.
  */
 export async function answerApi(request: Request, env: Api["Bindings"], ctx: ExecutionContext): Promise<Response> {
   for (let attempt = 1; ; attempt++) {
@@ -96,7 +97,7 @@ export async function answerApi(request: Request, env: Api["Bindings"], ctx: Exe
       return await app.fetch(request, env, ctx);
     } catch (error) {
       const cause = error instanceof Error ? (error.cause ?? error) : error;
-      if (request.method !== "GET" || attempt === ATTEMPTS || !isBusy(cause)) throw error;
+      if (request.method !== "GET" || attempt === ATTEMPTS || wasRefused(error) || !isBusy(cause)) throw error;
       await pause(attempt - 1);
     }
   }

@@ -37,8 +37,7 @@ writeFileSync(
     ...staging,
     $schema: undefined,
     name: "dabei-local",
-    // counts every database query, for tests/d1_budget.js
-    main: join(ROOT, process.env.D1_METER ? "scripts/metered-worker.ts" : "src/edge/index.ts"),
+    main: join(ROOT, "scripts/local-worker.ts"),
     workers_dev: false,
     assets: { ...staging.assets, directory: join(ROOT, "dist") },
     d1_databases: [
@@ -53,6 +52,8 @@ writeFileSync(
     vars: {
       ...siteConfig.vars,
       ...secrets,
+      // counts every database query, for tests/d1_budget.js
+      ...(process.env.D1_METER ? { D1_METER: "1" } : {}),
       LEGACY_COOKIES: staging.vars.LEGACY_COOKIES,
       PASSWORD_ITERATIONS: staging.vars.PASSWORD_ITERATIONS,
       PUBLIC_ORIGIN: `http://127.0.0.1:${PORT}`,

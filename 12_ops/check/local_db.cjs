@@ -25,10 +25,29 @@ function statements(sql) {
   }
   return [...list, sql.slice(from)].map((one) => one.trim()).filter(Boolean);
 }
+// The running server carries the statements out itself (platform/scripts/local-worker.ts): a second process that writes into a
+// file the server has open can lose its changes, which made suites fail now and then (market_plan: counters that had been
+// emptied were full again). The file is used only when no such server answers. undefined: no server; null: it refused.
+const DOOR = `http://127.0.0.1:${process.env.LOCAL_DB_PORT || 8788}/__local/sql`;
+function askServer(all) {
+  const { status, stdout } = require('child_process').spawnSync('curl', ['-s', '-m', '30', '--noproxy', '*', '-w', '\n%{http_code}', '-H', 'Content-Type: application/json',
+    '--data-binary', '@-', DOOR], { input: JSON.stringify(all), maxBuffer: 1 << 28 });
+  if (status === 7) return undefined;   // nobody listens
+  const text = String(stdout), cut = text.lastIndexOf('\n'), code = text.slice(cut + 1);
+  if (code === '200') { try { return JSON.parse(text.slice(0, cut)); } catch { return undefined; } }
+  return code === '400' ? null : undefined;
+}
+// The steps of the stories are counted with the life of a student, everything else in «hits»: whoever empties the counters
+// means both.
+const STEP_COUNTERS = ['life_state', 'l60_state'].map((table) => `UPDATE ${table} SET state = json_remove(state, '$.trail.uses') WHERE json_extract(state, '$.trail.uses') > 0`);
 function run(sql) {
-  const base = open(), all = statements(sql);
+  let all = statements(sql);
+  if (all.length === 1 && /^delete from hits$/i.test(all[0])) all = [...all, ...STEP_COUNTERS];
+  const base = open();
   // triggers contain semicolons, a pragma or a transaction of its own does not belong into this one, comments could hide a quote
   if (!base || !all.length || all.some((one) => !/^(select|insert|update|delete|replace|with)\b/i.test(one)) || /--|\/\*/.test(sql)) return null;
+  const answered = askServer(all);
+  if (answered !== undefined) return answered;
   const isWriting = all.some((one) => !/^select\b/i.test(one));
   base.exec(isWriting ? 'BEGIN IMMEDIATE' : 'BEGIN');
   try {

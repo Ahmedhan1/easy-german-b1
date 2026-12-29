@@ -1,6 +1,6 @@
 import { expect, it } from "vitest";
 import { newKey, readJson, setUpArcade, start } from "./arcade-local";
-import { ask, both, change, compareData, type Json, PAYING, PREVIEW } from "./two-workers";
+import { ask, both, change, compareData, current, type Json, PAYING, PREVIEW } from "./two-workers";
 
 interface Option {
   id: string;
@@ -88,7 +88,10 @@ export const testStory = (game: string) => {
       }
       expect(state.ep?.[ep]?.done, ep).toBe(true);
       await compareData();
+      // a new day for both: the old server counts the steps in a table, the new one with the life
       await change("DELETE FROM hits");
+      const lives = game === "last60" ? "l60_state" : "life_state";
+      await current().sql(`UPDATE ${lives} SET state = json_set(state, '$.trail.window', 0)`).run();
     }
     await both(`/api/me/arcade/life?game=${game}`, { user: PREVIEW });
     await both("/api/me/arcade/life/reset", { user: PREVIEW, body: { game } });
