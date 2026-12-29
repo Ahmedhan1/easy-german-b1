@@ -1,14 +1,15 @@
 import { Hand, Ruler, Volume2 } from "lucide-react";
-import { memo, useEffect, useRef, useState } from "react";
+import { memo, useCallback, useEffect, useRef, useState } from "react";
 import { AppButton, AppCard, CardTitle, ViewTitle } from "../../app/ui";
 import { useLanguage, useTexts } from "../../lib/language";
 import { German, Pill } from "../student/parts";
 import { LessonVideo } from "./lesson-video";
 import { countOf, type Dictionary, type LessonKeeper, type ListedText, type ReadingText } from "./lessons";
-import { BackTo, Drawn, GoTo } from "./parts";
+import { BackTo, GoTo } from "./parts";
 import { Credit, loadCredit, type PhotoCredit } from "./photo-credit";
 import { Done, LISTS, ListIntro, Pairs, StopMark, useReading } from "./practice-parts";
 import { Quiz } from "./quiz";
+import { SavedWords, type TappedWord, WordSheet } from "./saved-words";
 import { LESSON_TEXTS } from "./texts";
 import { PRACTICE_TEXTS } from "./texts-practice";
 
@@ -23,8 +24,8 @@ interface LoadedReading {
 declare module "react" {
   namespace JSX {
     interface IntrinsicElements {
-      /** A word of a text that can be tapped (the existing word card looks for this element). */
-      w: { key?: React.Key; "data-k": number; className?: string; children: string };
+      /** A word of a text that can be tapped (the browser tests look for this element). */
+      w: { key?: React.Key; "data-k": number; "data-at": number; className?: string; children: string };
     }
   }
 }
@@ -92,7 +93,7 @@ function TextList({ keeper, loaded }: { keeper: LessonKeeper; loaded: LoadedRead
             </button>
           ))}
       </div>
-      <Drawn html={keeper.savedWords(loaded.dictionary)} />
+      <SavedWords keeper={keeper} />
     </>
   );
 }
@@ -104,10 +105,13 @@ function TappableWords({
   sentence,
   dictionary,
   isSaved,
+  open,
 }: {
   sentence: string;
   dictionary: Dictionary;
   isSaved: (word: string) => boolean;
+  /** Where the word stands that somebody has tapped. */
+  open: number | undefined;
 }) {
   const pieces = [];
   let done = 0;
@@ -120,7 +124,8 @@ function TappableWords({
       <w
         key={match.index}
         data-k={entry}
-        className={`cursor-pointer rounded px-px ${isSaved(dictionary.lex[entry]?.[0] ?? "") ? "sv" : ""}`}
+        data-at={match.index}
+        className={`cursor-pointer rounded border-0 border-solid border-gold px-px hover:bg-[#ffe9a8] ${isSaved(dictionary.lex[entry]?.[0] ?? "") ? "sv border-b-2" : ""} ${match.index === open ? "on bg-[#ffe9a8]" : ""}`}
       >
         {word}
       </w>,
@@ -137,9 +142,13 @@ const Sentence = memo(function Sentence({
   current,
   dictionary,
   keeper,
+  open,
 }: {
   text: string;
   current: boolean;
+  open: number | undefined;
+  /** Changes when a word was saved. */
+  saved: number;
   dictionary: Dictionary;
   keeper: LessonKeeper;
 }) {
@@ -148,7 +157,7 @@ const Sentence = memo(function Sentence({
     if (current && box.current && box.current.getBoundingClientRect().bottom > innerHeight - 80)
       box.current.scrollIntoView({ block: "center", behavior: "smooth" });
   }, [current]);
-  const words = <TappableWords sentence={text} dictionary={dictionary} isSaved={keeper.isSaved} />;
+  const words = <TappableWords sentence={text} dictionary={dictionary} isSaved={keeper.isSaved} open={open} />;
   return (
     <span
       ref={box}
@@ -171,6 +180,9 @@ function Lesson({ keeper, loaded, text }: { keeper: LessonKeeper; loaded: Loaded
     );
   });
   const [place] = useState(() => ({ k: "read" as const, lv: text.lv, id: text.id, version: text.quiz_version }));
+  const [tapped, setTapped] = useState<TappedWord & { sentence: number; at: number }>();
+  const [saved, setSaved] = useState(0);
+  const closeWord = useCallback(() => setTapped(undefined), []);
   const readAloud = (rate: number) =>
     read(
       (text.paras ?? []).map((paragraph) => ["N", paragraph]),
@@ -179,6 +191,15 @@ function Lesson({ keeper, loaded, text }: { keeper: LessonKeeper; loaded: Loaded
   const meaning = (arabic: string, english: string) => (language === "ar" ? arabic : english);
   return (
     <>
+      {tapped && (
+        <WordSheet
+          key={`${tapped.sentence}/${tapped.at}`}
+          keeper={keeper}
+          tapped={tapped}
+          onSaved={() => setSaved((times) => times + 1)}
+          onClose={closeWord}
+        />
+      )}
       <ViewTitle action={<BackTo to={["read", level]} />}>
         <span lang="de" className="de">
           {text.title}
@@ -226,14 +247,24 @@ function Lesson({ keeper, loaded, text }: { keeper: LessonKeeper; loaded: Loaded
           className="rd text-left font-latin text-[19px] leading-[1.95]"
           onClick={(event) => {
             const word = (event.target as Element).closest<HTMLElement>("w");
-            if (word) keeper.openWord(dictionary, Number(word.dataset.k), word);
+            const entry = word && dictionary.lex[Number(word.dataset.k)];
+            if (!entry) return;
+            const sentence = Number(word.closest<HTMLElement>("[data-sentence]")?.dataset.sentence);
+            setTapped({ entry, text: word.textContent, sentence, at: Number(word.dataset.at) });
           }}
         >
           {paragraphs.map((sentences) => (
             <p key={sentences[0]?.number} className="mt-0 mb-3.5">
               {sentences.map(({ sentence, number }) => (
-                <span key={number}>
-                  <Sentence text={sentence} current={number === current} dictionary={dictionary} keeper={keeper} />{" "}
+                <span key={number} data-sentence={number}>
+                  <Sentence
+                    text={sentence}
+                    current={number === current}
+                    dictionary={dictionary}
+                    keeper={keeper}
+                    open={tapped?.sentence === number ? tapped.at : undefined}
+                    saved={saved}
+                  />{" "}
                 </span>
               ))}
             </p>

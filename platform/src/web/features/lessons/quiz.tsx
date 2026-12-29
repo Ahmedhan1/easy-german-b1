@@ -9,11 +9,13 @@ import {
   isRight,
   type LessonKeeper,
   type LessonPlace,
+  type NextStep,
   optionText,
   type Question,
 } from "./lessons";
 import { reloadOnce } from "./new-version";
-import { Drawn, GoTo } from "./parts";
+import { NextStepButton } from "./next-step";
+import { GoTo } from "./parts";
 import { LESSON_TEXTS } from "./texts";
 
 interface Marks {
@@ -211,7 +213,7 @@ interface Result {
   text: string;
   /** Unset while the answers are not marked. */
   pass?: boolean;
-  next?: { html: string } | Checked["next"];
+  next?: { step: NextStep } | Checked["next"];
 }
 
 /** The questions of a lesson. Lessons of a running course are marked by the server; the others here. */
@@ -274,11 +276,11 @@ export function Quiz({ name, questions, place, byServer, keeper, onScore, ref }:
         return [asked ?? texts.order, text(answers[index]), right[index] ?? false, text(all)];
       }),
     );
-    const html = score >= 80 ? keeper.nextStep(place) : "";
+    const step = score >= 80 ? keeper.nextStep(place) : null;
     finish(
       right,
       undefined,
-      { text: `${pass ? "✓" : "✗"} ${texts.result(good, questions.length)}`, pass, next: html ? { html } : undefined },
+      { text: `${pass ? "✓" : "✗"} ${texts.result(good, questions.length)}`, pass, next: step ? { step } : undefined },
       score,
     );
   }
@@ -311,15 +313,15 @@ export function Quiz({ name, questions, place, byServer, keeper, onScore, ref }:
     const pass = !!checked.pass;
     const score = checked.score ?? 0;
     if (pass) keeper.passed(place.lv, checked);
-    const html = pass ? keeper.nextStep(place) : "";
-    const passed = html ? texts.passed(score) : texts.unlocked(score);
+    const step = pass ? keeper.nextStep(place) : null;
+    const passed = step ? texts.passed(score) : texts.unlocked(score);
     finish(
       questions.map((_, index) => !!checked.res?.[index]),
       checked.keys,
       {
         text: `${pass ? "✓" : "✗"} ${texts.result(checked.right ?? 0, checked.n ?? 0)} · ${pass ? passed : texts.failed(score)}`,
         pass,
-        next: html ? { html } : pass ? checked.next : undefined,
+        next: step ? { step } : pass ? checked.next : undefined,
       },
       score,
     );
@@ -382,7 +384,7 @@ export function Quiz({ name, questions, place, byServer, keeper, onScore, ref }:
         </b>
         {result?.next && (
           <span className="cnext">
-            <NextStep next={result.next} />
+            <WayOn next={result.next} />
           </span>
         )}
       </div>
@@ -390,9 +392,9 @@ export function Quiz({ name, questions, place, byServer, keeper, onScore, ref }:
   );
 }
 
-function NextStep({ next }: { next: NonNullable<Result["next"]> }) {
+function WayOn({ next }: { next: NonNullable<Result["next"]> }) {
   const texts = useTexts(LESSON_TEXTS).quiz;
-  if ("html" in next) return <Drawn html={next.html} />;
+  if ("step" in next) return <NextStepButton step={next.step} />;
   if (next.k === "hw")
     return (
       <button type="button" data-go="hw" className={appButton("gold")}>

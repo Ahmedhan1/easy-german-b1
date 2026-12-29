@@ -12,7 +12,7 @@ import {
 } from "./books";
 
 let map: Promise<BookMap> | undefined;
-function loadMap(): Promise<BookMap> {
+export function loadBookMap(): Promise<BookMap> {
   map ??= fetch("/app/bookmap.json").then((response) => {
     if (!response.ok) throw new Error(`bookmap ${response.status}`);
     return response.json() as Promise<BookMap>;
@@ -29,7 +29,7 @@ export const studyLevel = (host: AppHost): string =>
 
 export async function loadCurrentBook(host: AppHost, level: string, isTrial: boolean): Promise<CurrentBook | null> {
   const [books, saved, inApp] = await Promise.all([
-    loadMap(),
+    loadBookMap(),
     isTrial ? { items: [] } : host.load<{ items?: BookState[] }>("/api/me/continue").catch(() => ({ items: [] })),
     host.bookInApp(),
   ]);

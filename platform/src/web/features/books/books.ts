@@ -18,6 +18,8 @@ export interface BookMap {
   b: Record<string, [code: string, title: string] | undefined>;
   pub: Record<string, PublisherBook[] | undefined>;
   ch: Record<string, [title: string, ...unknown[]][] | undefined>;
+  /** The chapters about a grammar topic. */
+  gram: Record<string, [book: BookId, chapter: number][] | undefined>;
 }
 
 const COVERS = "https://books.dabeideutsch.com/_dabei/covers";

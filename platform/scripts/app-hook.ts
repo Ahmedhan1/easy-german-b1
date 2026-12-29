@@ -86,6 +86,12 @@ const START_HOOK = "let overview = stats; views.home = (...a) => overview(...a);
 const DAY = "  return { home, bar, nextBtn,";
 const DAY_HOOK = `  const openLeftOver = (t) => { const u = at(t); if (u) location.href = u; else if (t.go.length > 1) X.lgo(...t.go); else X.go(t.go[0]); };
   const keeper = { load: () => X.on(load()), tick, open: goto, openLeftOver, cameBack: () => { const b = back; back = false; return b; } };
+  nextBtn.data = (v, lv, id) => {
+    if (!X.on0) return null;
+    const t = find({ v, lv, id });
+    if (!t || t.o) return { label: "day", go: async () => toDay() };
+    return { label: must().some((z) => z !== t && !z.ok) ? "next" : "last", go: async () => { if (D && D.day) await next(D.day.tasks.find((z) => z.i === t.i)); } };
+  };
   return { keeper, home, bar, nextBtn,`;
 
 /** What is ticked in the plan stays in daily.js, because it depends on what the lessons know. */
@@ -136,13 +142,21 @@ const LESSONS_HOOK = `  const keeper = {
       };
     },
     contents: (n) => DD.on(data(n)), announce: ask, levelOf: myLv, best: (k, id) => (P[k] || {})[id], mark, say: (german, rate) => speak(german, rate),
-    levels: () => LV.map((name) => ({ name, open: canSee(name) })), levelNote: levelGate, chooseLevel: (lv, view) => { views[view](lv); try { const s = history.state; if (s && s.v === view) history.replaceState({ ...s, lv: lv || null, id: null, p: null }, ""); } catch {} },
-    bookBox: (id, lv) => DD.on(gramBook(id, lv)), picture: (id) => "/learn/img/gen/" + (practiceArt[id] || id) + ".webp",
+    levels: () => LV.map((name) => ({ name, open: canSee(name) })), levelNote: (lv) => isOpen(lv) ? null : trialA1(lv) ? { kind: "sample" } : ENT.paid ? { kind: "level", open: ENT.levels || [] } : { kind: ENT.trial ? "trial" : "none" }, chooseLevel: (lv, view) => { views[view](lv); try { const s = history.state; if (s && s.v === view) history.replaceState({ ...s, lv: lv || null, id: null, p: null }, ""); } catch {} },
+    bookChapters: (id, lv) => DD.on((async () => {
+      const B = await bookState(lv).catch(() => null), all = (B && B.M.gram[id]) || [], list = (trialA1("A1") && !ENT.paid ? all.filter(([b, k]) => b === 1 && k <= 2) : all).slice(0, 4);
+      const C = list.length && window.DDCh ? await DDCh().catch(() => null) : null;
+      return list.map(([b, k]) => {
+        const isDone = B.done(b, k), day = C ? C.c[b + "/" + k] : 0;
+        return { title: B.M.ch[b][k - 1][0], code: B.M.b[b][0], chapter: k, isDone, ...(!isDone && C && day > C.pos ? { opensOn: day } : {}), ...(b === "C1" ? { href: "#book/" + k, place: ["book", k] } : { href: "/api/me/books?to=" + encodeURIComponent("/band" + b + "/#k" + k) }) };
+      });
+    })()), picture: (id) => "/learn/img/gen/" + (practiceArt[id] || id) + ".webp",
     orderOf: (questions, name) => optMix(questions, name), shuffled: (parts, name) => shuffle(parts, hash(name)), lockText,
     passed: (lv, r) => { if (r.course && ctx.pre) ctx.pre["/api/me/course?lv=" + encodeURIComponent(lv)] = r.course; cRefresh(lv); },
     keepAnswers: (p, score, q) => work(p.k, p.lv, p.id, score, { q }), keepText: (p, task, text) => work(p.k, p.lv, p.id, null, { task, text }),
-    courseReady: (lv) => DD.on(cState(lv).catch(() => null)), homeworkOf: (p) => hwOf(p.lv, p.k, p.id) || undefined, isDone: (p) => doneU(p.lv, p.k, p.id), homeworkState: hwState,
-    workLocked: () => (!ENT.all && !ENT.paid && !(ENT.sec || []).includes("beruf") ? lockCard({ t: KX.lock, x: KX.paidOnly, start: !ENT.trial }) : ""),
+    courseReady: (lv) => DD.on(cState(lv).catch(() => null)), homeworkOf: (p) => hwOf(p.lv, p.k, p.id) || undefined, isDone: (p) => doneU(p.lv, p.k, p.id), lessonAfter: (lv, it) => { const n = hwNext(lv, it); return n ? (n.k === "hw" ? "hw" : n.go) : null; },
+    lockedTitles: async (view, lv) => (trialA1(myLv(lv)) && (await teaser())[view === "prep" ? "test" : view]) || [],
+    workLocked: () => (!ENT.all && !ENT.paid && !(ENT.sec || []).includes("beruf") ? { kind: "work", mayTry: !ENT.trial } : null),
     bestMock: mockBest,
     mockDone: (lv, no, score, real, answers) => {
       P.mock = P.mock || {}; P.mock[lv + ":a"] = score; setBest(lv, no, score); P.mock[lv + ":n"] = +(P.mock[lv + ":n"] || 0) + 1; if (real && P.mock[lv] == null) P.mock[lv] = score;
@@ -157,19 +171,33 @@ const LESSONS_HOOK = `  const keeper = {
     keepHire: (id, unit, counts) => { P.hire = keeper.hireProgress(); P.hire[id] = unit; if (counts) tick(); save(); },
     recordingOf: (who, t) => (window.DSpeak ? DSpeak.key(DSpeak.VO[who] || "h", t) : ""),
     playedPart: () => { const a = window.DSpeak && DSpeak.el; return a && !a.paused && a.duration > 0 ? a.currentTime / a.duration : undefined; },
-    handIn: (p, homework, answer, box, onEnd) => void handIn(p.lv, p.k, homework, answer, box, onEnd), ready: () => DD.on(ready), sayParts: (parts, rate, on) => speak(parts, rate, on), stopSpeaking: hush, sentencesOf: split, practiceSentences: sents, voicesOf: cast,
+    handIn: async (p, it, job, onStep) => {
+      job.job = job.job || uuid();
+      if (job.blob && !job.key) {
+        onStep("upload");
+        const u = await fetch("/api/upload?kind=hw", { method: "POST", headers: { "Content-Type": job.type || job.blob.type || "audio/webm" }, body: job.blob }).then((x) => x.json()).catch(() => ({}));
+        if (!u.key) return { ok: false, problem: ["unsupported", "size"].includes(u.error) ? "type" : "failed" };
+        job.key = u.key;
+      }
+      onStep("marking");
+      const res = await DD.post("/api/me/submit", { assignment_id: it.asg, text: job.text || "", audio_key: job.key || null, request_id: job.job }).catch(() => ({}));
+      if (!res.ok) { const reason = /\\s/.test(res.error || "") ? res.error : res.error === "locked" ? lockText(res.lock) : ""; return { ok: false, problem: "failed", ...(reason && { reason }) }; }
+      const S = await cRefresh(p.lv).catch(() => null), now = (S && hwOf(p.lv, p.k, it.id)) || { ...it, st: "wait" };
+      mark(p.k, it.id, now.g || 1);
+      return { ok: true, homework: now, feedback: res.ai || null };
+    }, ready: () => DD.on(ready), sayParts: (parts, rate, on) => speak(parts, rate, on), stopSpeaking: hush, sentencesOf: split, practiceSentences: sents, voicesOf: cast,
     canSay: (s) => !!(window.DSpeak && DSpeak.has(s)) || (window.speechSynthesis ? speechSynthesis.getVoices() : []).some((v) => /^de/i.test(v.lang)),
     addWords: (words) => { P.words = P.words || {}; let n = 0; for (const [de, ...entry] of words) if (!P.words[de]) { P.words[de] = entry; n++; } if (n) save(); return n; },
-    toggleWord: ([de, ar, en]) => { P.words = P.words || {}; P.words[de] = P.words[de] ? 0 : ["", ar, en]; save(); return !!P.words[de]; }, deck,
+    toggleWord: ([de, ar, en], g = "") => { P.words = P.words || {}; P.words[de] = P.words[de] ? 0 : [g, ar, en]; save(); return !!P.words[de]; }, deck,
     gradeWord: (de, ok) => { const s = { ...((P.srs = P.srs || {})[de] || {}) }; s.b = ok ? Math.min(6, (s.b || 0) + 1) : 0; s.d = Date.now() + IV[s.b]; s.t = Date.now(); P.srs[de] = s; save(); },
-    wordsReviewed: (text) => { tick(); if (text && !got("voc", text)) mark("voc", text); save(); }, wordPicture: wpic, runsCourse: (lv) => !!cOn(lv),
+    wordsReviewed: (text) => { tick(); if (text && !got("voc", text)) mark("voc", text); save(); }, wordPicture: (de, en) => (/src="([^"]+)"/.exec(wpic(de, en)) || [])[1], runsCourse: (lv) => !!cOn(lv),
     wordsQuiz: async (lv, id) => {
       const S = await cState(lv, true).catch(() => null), x = S && courseItemC(S, "voc", id); if (!x || x.st === "pass" || x.lock) return null;
       const r = await fetch(\`/api/me/course/voc?lv=\${encodeURIComponent(lv)}&id=\${encodeURIComponent(id)}&lang=\${lang}\`).then((y) => y.json()).catch(() => ({}));
       return r.ok && (r.items || []).length ? { questions: r.items, place: { lv, k: "voc", id, version: r.quiz_version } } : null;
     },
-    isSaved: (w) => !!(P.words || {})[w], saveWords: saveAll, savedWords: myWords, openWord: sheet,
-    explainLock: (lv, id) => { const x = cLock(["read", lv, id]); if (x) cAsk(x); }, nextStep: (p) => (p.k !== "hire" && window.DDNext ? DDNext(p.k, p.lv, p.id) : ""),
+    isSaved: (w) => !!(P.words || {})[w], saveWords: saveAll,
+    explainLock: (lv, id) => { const x = cLock(["read", lv, id]); if (x) cAsk(x); }, nextStep: (p) => (p.k !== "hire" && window.DDNext && DDNext.data ? DDNext.data(p.k, p.lv, p.id) : null),
   };
   // the contents are asked for together with the script of the page, not after it
   for (const [k, ...files] of [["learn"], ["gram", "grammar", "reading"], ["read", "reading"], ["hear", "listening"], ["dict", "reading"], ["speak", "reading", "speaking"], ["write", "writing"], ["words"], ["fun", "fun"], ["prep", "exams"], ["beruf", "beruf"]]) {
@@ -179,7 +207,7 @@ const LESSONS_HOOK = `  const keeper = {
       if (k !== "beruf" || !keeper.workLocked()) ask(...files);
       if (!draw) draw = await DD.on(import("__APP_VIEWS__").then((m) => (app = m).openLesson(k)).catch(() => null));
       if (!draw) return old.apply(views, a);
-      css(); V.onclick = null; return app.showLesson((...x) => DD.on(draw(...x)), V, keeper, a);
+      css(); V.onclick = null; return app.showLesson(k, (...x) => DD.on(draw(...x)), V, keeper, a);
     };
   }
 `;

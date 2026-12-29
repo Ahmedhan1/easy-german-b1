@@ -38,6 +38,8 @@ export interface ProgressStore {
   ready: Promise<unknown>;
   synced: Promise<void>;
   daysInARow: () => number;
+  /** How many exercises count for today. */
+  doneToday: () => number;
   /** Where something is kept in this browser for this account. */
   keyOf: (name: string) => string;
   /** A word comes back after this repetition, later each time it was known. */
@@ -170,6 +172,7 @@ export function openProgress({ account, language, server, first, showOffline }: 
     synced,
     ready: Promise.race([synced, new Promise((resolve) => setTimeout(resolve, WAIT_FOR_SERVER))]),
     daysInARow: () => daysInARow(data.days),
+    doneToday: () => data.days?.[dayName()] ?? 0,
     keyOf: (name) => ownKey(name, suffix, key),
     grade: (word, known) => {
       const words = part(data, "srs");

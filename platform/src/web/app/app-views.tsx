@@ -1,6 +1,7 @@
 import { type ReactNode, StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import type { LessonKeeper } from "../features/lessons/lessons";
+import { LockedTitles } from "../features/lessons/level-note";
 import type { Tour } from "../features/welcome/welcome-tour";
 import { LanguageProvider } from "../lib/language";
 import { addStyles, mount } from "../lib/mount";
@@ -220,12 +221,24 @@ export async function openLesson(name: string): Promise<DrawLesson> {
 }
 
 export async function showLesson(
+  name: string,
   draw: DrawLesson,
   view: HTMLElement,
   keeper: LessonKeeper,
   place: (string | undefined)[],
 ) {
-  mount(view, await draw(keeper, place));
+  const [level, id] = place;
+  const [page, titles] = await Promise.all([
+    draw(keeper, place),
+    id === undefined ? keeper.lockedTitles(name, level) : [],
+  ]);
+  mount(
+    view,
+    <>
+      {page}
+      {titles.length > 0 && <LockedTitles titles={titles} />}
+    </>,
+  );
 }
 
 /** Loads the file of a view that has moved, or of the page that stands in for a locked one. */

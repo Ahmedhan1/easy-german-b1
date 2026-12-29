@@ -4,8 +4,10 @@ import { AppButton, AppCard, CardTitle, ViewTitle } from "../../app/ui";
 import { useLanguage, useTexts } from "../../lib/language";
 import { German, Pill } from "../student/parts";
 import { findPassage, markedWords, transformations } from "./german-runs";
+import { InTheBook } from "./in-the-book";
 import {
   type Cell,
+  type ChapterLink,
   countOf,
   type Explained,
   type GrammarTopic,
@@ -15,7 +17,7 @@ import {
   type ListedTopic,
   type ReadingText,
 } from "./lessons";
-import { BackTo, Drawn, Explanation, GoTo, LevelBar, Picture, Say } from "./parts";
+import { BackTo, Explanation, GoTo, LevelBar, Picture, Say } from "./parts";
 import { CARD_PICTURE } from "./practice-parts";
 import { Quiz } from "./quiz";
 import { LESSON_TEXTS } from "./texts";
@@ -25,7 +27,7 @@ export interface LoadedGrammar {
   level: string;
   topics: ListedTopic[];
   /** The open topic, with the texts its passages come from and its chapters in the interactive books. */
-  open?: { topic: GrammarTopic; texts: ListedText[]; bookBox: string };
+  open?: { topic: GrammarTopic; texts: ListedText[]; chapters: ChapterLink[] };
 }
 
 export async function loadGrammar(
@@ -41,7 +43,11 @@ export async function loadGrammar(
   ]);
   const topic = topics.find((one) => one.id === id);
   if (!topic || topic.lock) return { level, topics };
-  return { level, topics, open: { topic, texts, bookBox: await keeper.bookBox(topic.id, topic.lv).catch(() => "") } };
+  return {
+    level,
+    topics,
+    open: { topic, texts, chapters: await keeper.bookChapters(topic.id, topic.lv).catch(() => []) },
+  };
 }
 
 const useExplained = () => {
@@ -413,7 +419,7 @@ function Lesson({
   topics,
   topic,
   texts: readingTexts,
-  bookBox,
+  chapters,
 }: { keeper: LessonKeeper; level: string; topics: ListedTopic[] } & NonNullable<LoadedGrammar["open"]>) {
   const texts = useTexts(LESSON_TEXTS).grammar;
   const { language } = useLanguage();
@@ -479,7 +485,7 @@ function Lesson({
           ))}
         </AppCard>
       )}
-      <Drawn html={bookBox} />
+      {chapters.length > 0 && <InTheBook chapters={chapters} />}
       <h3 className="mt-5.5 mb-2 text-[17px] font-bold">{texts.exercises}</h3>
       <Quiz
         name={`g-${topic.id}`}

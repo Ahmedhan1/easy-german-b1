@@ -3,6 +3,7 @@ import type { BookProgress, ChapterProgress } from "../c1-book/book";
 import type { HireProgress, UnitProgress as HireUnitProgress } from "../hire/hire";
 import type { KidsProgress, UnitProgress } from "../kids/kids";
 import type { LearningPath } from "../path/path";
+import type { SpeakingFeedbackData, WritingFeedbackData } from "../student/feedback-data";
 import type { MockAnswers } from "./mock-exam";
 import type { DeckWord, NewWord } from "./vocabulary";
 
@@ -154,9 +155,58 @@ export interface WritingTask extends Pick<Lesson, "id" | "lv">, WithVideos {
 }
 
 /** A lesson that is a homework of this student, as the server sees it. */
-interface LessonHomework {
+export interface LessonHomework {
+  k: string;
   id: string;
   st: "todo" | "wait" | "low" | "redo" | "pass";
+  /** The mark in percent. */
+  g?: number | null;
+  /** Its number on the server. */
+  asg?: unknown;
+}
+
+/** An answer on its way; the upload and the number of the job are kept for a second attempt. */
+export interface HandInAnswer {
+  text?: string;
+  blob?: Blob;
+  type?: string;
+  key?: string;
+  job?: string;
+}
+interface Feedback {
+  writing?: WritingFeedbackData | null;
+  speaking?: SpeakingFeedbackData | null;
+}
+type HandedIn =
+  | { ok: true; homework: LessonHomework; feedback: Feedback | null }
+  /** "type": the file cannot be used. Otherwise it can be sent again, and `reason` says more when the server does. */
+  | { ok: false; problem: "type" | "failed"; reason?: string };
+
+/** Why something is not open: outside the subscription, or only a sample of it during the trial. */
+export type LevelNote =
+  | { kind: "sample" }
+  | { kind: "level"; open: string[] }
+  | { kind: "trial" }
+  | { kind: "none" }
+  | { kind: "work"; mayTry: boolean };
+
+/** A chapter of an interactive book. */
+export interface ChapterLink {
+  title: string;
+  /** The volume it is in. */
+  code: string;
+  chapter: number;
+  href: string;
+  place?: (string | number)[];
+  isDone: boolean;
+  /** The day of the plan on which it opens. */
+  opensOn?: number;
+}
+
+export interface NextStep {
+  label: "day" | "next" | "last";
+  /** Goes there; ends when the way is known. */
+  go: () => Promise<void>;
 }
 
 export interface Dialogue extends Lesson, WithVideos {
@@ -219,8 +269,8 @@ export interface LessonKeeper {
   say: (german: string, rate?: number) => void;
   /** The levels, and which of them this account may open. */
   levels: () => { name: string; open: boolean }[];
-  /** What a trial sees above its level, as HTML; empty for a subscription. */
-  levelNote: (level: string) => string;
+  /** Why this level is not (completely) open; null with a subscription that has it. */
+  levelNote: (level: string) => LevelNote | null;
   sayParts: (
     parts: [speaker: string, text: string][],
     rate: number,
@@ -234,31 +284,28 @@ export interface LessonKeeper {
   practiceSentences: (text: ReadingText) => string[];
   /** The lines of a dialogue with the voices that speak them. */
   voicesOf: (dialogue: Pick<Dialogue, "lv" | "lines">) => [speaker: string, text: string][];
-  /** The student's words: is it one of them, add these (how many were new), and the list as HTML. */
+  /** The student's words: is it one of them, and add these (how many were new). */
   isSaved: (word: string) => boolean;
   saveWords: (words: Word[]) => number;
   addWords: (words: NewWord[]) => number;
   /** Saves a word, or takes it out of the list again; true when it is in the list now. */
-  toggleWord: (word: Word) => boolean;
+  toggleWord: (word: Word, grammar?: string) => boolean;
   deck: () => DeckWord[];
   /** Known: the word comes back later than the last time. Not known: at once. */
   gradeWord: (word: string, known: boolean) => void;
   /** The end of a repetition counts for the day; the words of a reading text count as practised. */
   wordsReviewed: (text?: string) => void;
-  /** The picture of a word as HTML, for the words that have one. */
-  wordPicture: (german: string, english: string) => string;
+  /** The picture of a word, for the words that have one. */
+  wordPicture: (german: string, english: string) => string | undefined;
   /** The course runs for this level: the server marks its lessons. */
   runsCourse: (level: string) => boolean;
   /** The questions about the words of a text; null when the course does not ask for them (any more). */
   wordsQuiz: (level: string, text: string) => Promise<WordsQuiz | null>;
-  savedWords: (dictionary: Dictionary) => string;
-  /** Shows the entry of a tapped word. */
-  openWord: (dictionary: Dictionary, entry: number, word: HTMLElement) => void;
   /** Says when the course opens this text. */
   explainLock: (level: string, text: string) => void;
   chooseLevel: (level: string, view: string) => void;
-  /** The chapters of the interactive books about a grammar topic, as HTML. */
-  bookBox: (topic: string, level: string) => Promise<string>;
+  /** The chapters of the interactive books about a grammar topic. */
+  bookChapters: (topic: string, level: string) => Promise<ChapterLink[]>;
   /** The picture of a lesson; some borrow one of the same level. */
   picture: (id: string) => string;
   /** The places of the answers: the right ones spread evenly, the same for the same name. */
@@ -277,16 +324,15 @@ export interface LessonKeeper {
   homeworkOf: (place: LessonPlace) => LessonHomework | undefined;
   /** A homework is done when the server has it, any other lesson when it was practised. */
   isDone: (place: LessonPlace) => boolean;
-  /** What became of a homework that was handed in, as HTML. */
-  homeworkState: (level: string, homework: LessonHomework) => string;
-  /** Sends a homework once and shows in the box how it goes; it can be sent again from there when the connection fails. */
+  /** Hands a homework in. The same answer sent again after a lost connection counts once. */
   handIn: (
     place: LessonPlace,
     homework: LessonHomework,
-    answer: { text?: string; blob?: Blob; type?: string },
-    box: HTMLElement,
-    onEnd: (sent: boolean, homework?: LessonHomework) => void,
-  ) => void;
+    answer: HandInAnswer,
+    onStep: (step: "upload" | "marking") => void,
+  ) => Promise<HandedIn>;
+  /** The lesson after a homework; "hw": the homework page, null: back to the path. */
+  lessonAfter: (level: string, homework: LessonHomework) => (string | null)[] | "hw" | null;
   /** The best result of a mock exam. An old one contains points the students gave themselves. */
   bestMock: (level: string, number: number) => { v: number; old?: 1 } | null;
   /** Keeps the result of a mock exam; one that was worked on is a done step of the plan. */
@@ -306,14 +352,16 @@ export interface LessonKeeper {
   recordingOf: (speaker: string, sentence: string) => string;
   /** The days in a row on which something was learned. */
   dayStreak: () => number;
-  /** What stands in the place of German for work while the subscription does not contain it, as HTML. */
-  workLocked: () => string;
+  /** The titles of the lessons of a list that a trial does not have; empty for everybody else. */
+  lockedTitles: (view: string, level: string | undefined) => Promise<string[]>;
+  /** The subscription does not contain German for work. */
+  workLocked: () => LevelNote | null;
   /** Texts can be corrected at once. */
   corrects: boolean;
   /** Where the draft of a text is kept in this browser, for each account. */
   draftKey: (name: string) => string;
-  /** The way to the next step of the plan of the day, as HTML; empty outside of it. */
-  nextStep: (place: LessonPlace) => string;
+  /** The way on in the plan of the day; null without one. */
+  nextStep: (place: LessonPlace) => NextStep | null;
 }
 
 /** The answer to one question: the number of an option, or the numbers of the parts in the chosen order. */

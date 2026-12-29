@@ -5,6 +5,7 @@ import { calendarDay, type PlanDay, volumeLevel } from "../../src/web/features/p
 const MAP: BookMap = {
   lv: { A1: [1, 2], C1: ["C1"] },
   b: { 1: ["A1.1", "Erste Schritte"], 2: ["A1.2", "Alltag"], C1: ["C1", "Interaktiv"] },
+  gram: {},
   pub: { A1: [["NW-A1", "Netzwerk", "Klett", "/band101/"]] },
   ch: { 1: [["Hallo!"], ["Tschüss!"]], 2: [["Morgen"]], C1: [["Arbeit"], ["Stadt"]] },
 };

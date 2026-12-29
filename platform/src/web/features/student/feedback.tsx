@@ -6,7 +6,7 @@ import { German } from "./parts";
 import { FEEDBACK_TEXTS } from "./texts";
 
 const Box = ({ title, children }: { title: ReactNode; children: ReactNode }) => (
-  <section className="mt-3.5 rounded-[14px] border border-solid border-line bg-white p-[18px]">
+  <section className="aibox mt-3.5 rounded-[14px] border border-solid border-line bg-white p-[18px]">
     <h4 className="mt-0 mb-2 flex items-center gap-2 text-[16px] font-bold text-navy">{title}</h4>
     {children}
   </section>

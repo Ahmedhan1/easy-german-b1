@@ -5,7 +5,7 @@ import { useLanguage, useTexts } from "../../lib/language";
 import { Pill } from "../student/parts";
 import type { Film } from "./films";
 import type { Dictionary, LessonKeeper, ReadingText, WordsQuiz } from "./lessons";
-import { BackTo, Drawn, GoTo } from "./parts";
+import { BackTo, GoTo } from "./parts";
 import { Finished } from "./practice-parts";
 import { Quiz } from "./quiz";
 import { WORDS_TEXTS } from "./texts-words";
@@ -386,8 +386,16 @@ interface CardProps {
 const CARD = "fc mx-auto max-w-[560px] px-[18px] py-[26px] text-center";
 
 const WordPicture = ({ keeper, word }: Pick<CardProps, "keeper" | "word">) => {
-  const html = keeper.wordPicture(word.de, word.en);
-  return html && <Drawn html={html} />;
+  const picture = keeper.wordPicture(word.de, word.en);
+  return (
+    picture && (
+      <img
+        src={picture}
+        alt=""
+        className="wpic mx-auto mb-3 block aspect-4/3 w-full max-w-[280px] rounded-[14px] bg-[#eef2f8] object-cover"
+      />
+    )
+  );
 };
 
 const Grammar = ({ children }: { children: ReactNode }) => (

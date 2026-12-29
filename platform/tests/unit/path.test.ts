@@ -8,6 +8,7 @@ const map = {
     string,
     [string, string]
   >,
+  gram: {},
   pub: {},
   ch: { 1: chapters(5), 2: chapters(5), C1: chapters(12) },
 };

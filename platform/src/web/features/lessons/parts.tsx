@@ -1,9 +1,10 @@
 import { ChevronLeft, ChevronRight, Lock, Volume2 } from "lucide-react";
-import { type ComponentProps, useLayoutEffect, useRef, useState } from "react";
+import { type ComponentProps, useState } from "react";
 import { type AppButtonVariant, appButton } from "../../app/ui";
 import { useLanguage, useTexts } from "../../lib/language";
 import { germanRuns } from "./german-runs";
 import type { LessonKeeper } from "./lessons";
+import { LevelNoteCard } from "./level-note";
 import { LESSON_TEXTS } from "./texts";
 
 /** A place in the app: view, level, lesson. */
@@ -50,15 +51,6 @@ export const BackTo = ({ to }: { to: Place }) => {
   );
 };
 
-/** A part of the page the existing app still draws. */
-export function Drawn({ html, className }: { html: string; className?: string }) {
-  const place = useRef<HTMLDivElement>(null);
-  useLayoutEffect(() => {
-    if (place.current) place.current.innerHTML = html;
-  }, [html]);
-  return <div ref={place} className={className} />;
-}
-
 /** The levels to choose from; those outside the subscription are locked. */
 export function LevelBar({
   keeper,
@@ -74,6 +66,7 @@ export function LevelBar({
 }) {
   const texts = useTexts(LESSON_TEXTS).levels;
   const levels = keeper.levels();
+  const note = level ? keeper.levelNote(level) : null;
   return (
     <>
       <fieldset className="m-0 mb-3.5 flex flex-wrap items-center gap-1.5 border-0 p-0">
@@ -108,7 +101,7 @@ export function LevelBar({
           </a>
         )}
       </fieldset>
-      {level && <Drawn html={keeper.levelNote(level)} />}
+      {note && <LevelNoteCard note={note} />}
     </>
   );
 }

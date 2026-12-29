@@ -27,8 +27,9 @@ import { readText, writeText } from "../../lib/storage";
 import { German, Pill } from "../student/parts";
 import { countWords } from "./check-writing";
 import { DialogueLesson } from "./dialogue-lesson";
-import type { Dialogue, Explained, LessonKeeper, Question, Word } from "./lessons";
-import { BackTo, Drawn, GoTo, Picture, Say } from "./parts";
+import type { Dialogue, Explained, LessonKeeper, LevelNote, Question, Word } from "./lessons";
+import { LevelNoteCard } from "./level-note";
+import { BackTo, GoTo, Picture, Say } from "./parts";
 import { Bar, CARD_PICTURE, Done, LISTS, SaveWords, WordGrid } from "./practice-parts";
 import { Quiz } from "./quiz";
 import { PRACTICE_TEXTS } from "./texts-practice";
@@ -67,7 +68,7 @@ interface WorkField {
 
 interface LoadedWork {
   /** Set while the subscription does not contain this section. */
-  locked: string;
+  locked: LevelNote | null;
   fields: WorkField[];
   field?: WorkField;
   dialogue?: Dialogue;
@@ -118,7 +119,7 @@ export function WorkPage({ keeper, loaded }: { keeper: LessonKeeper; loaded: Loa
     return (
       <>
         <ViewTitle>{texts.title}</ViewTitle>
-        <Drawn html={locked} />
+        <LevelNoteCard note={locked} />
       </>
     );
   if (!field) return <Fields keeper={keeper} fields={loaded.fields} />;
