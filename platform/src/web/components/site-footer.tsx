@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
+import { salesPhone } from "../lib/config";
 import { localizedPath, useLanguage, useTexts } from "../lib/language";
-import { type Phone, type SiteConfig, salesPhone, useSiteConfig } from "../lib/site-config";
+import { type Phone, type SiteConfig, useSiteConfig } from "../lib/site-config";
 import { questionText, whatsappLink } from "../lib/whatsapp";
 import { WhatsAppMark } from "./whatsapp-mark";
 

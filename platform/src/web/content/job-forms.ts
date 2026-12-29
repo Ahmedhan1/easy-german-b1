@@ -1,9 +1,6 @@
-import { createRef } from "react";
-import { createRoot } from "react-dom/client";
 import type { Language } from "../../shared/languages";
-import { Turnstile, type TurnstileHandle } from "../components/turnstile";
+import type { TurnstileHandle } from "../components/turnstile";
 import { post } from "../lib/api";
-import { Frame } from "./frame";
 
 const SENT = {
   ar: ["وصلنا طلبك ✓ سنتواصل معك على واتساب قريبًا.", "وصلنا طلبكم ✓ سنتواصل معاكم خلال يوم عمل."],
@@ -21,14 +18,19 @@ function sendForm(id: string, box: string, answers: string[], topic: string, sen
   const place = document.getElementById(box);
   const message = form?.querySelector<HTMLElement>(".msg");
   if (!form || !place || !message) return;
-  const check = createRef<TurnstileHandle>();
-  place.removeAttribute("id"); // the check brings it along
-  place.className = "frame contents";
-  createRoot(place).render(
-    <Frame page={page} isWithoutPrices={false}>
-      <Turnstile id={box} handle={check} />
-    </Frame>,
+  let check: { current: TurnstileHandle | null } = { current: null };
+  // the check brings 1.8 MB along: only for whoever comes to the form, not for everybody who reads the page
+  const nearForm = new IntersectionObserver(
+    (entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      nearForm.disconnect();
+      void import("./bot-check").then(({ showBotCheck }) => {
+        check = showBotCheck(place, box, page);
+      });
+    },
+    { rootMargin: "600px" },
   );
+  nearForm.observe(form);
   const label = (name: string) => form.querySelector(`label[for="${id}_${name === "email" ? "mail" : name}"]`);
 
   form.addEventListener("submit", async (event) => {

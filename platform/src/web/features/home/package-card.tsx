@@ -1,7 +1,8 @@
 import { Check, Clock, GraduationCap, Lock } from "lucide-react";
 import { buttonClass } from "../../components/button";
+import { salesPhone } from "../../lib/config";
 import { useLanguage, useTexts } from "../../lib/language";
-import { type CoursePackage, type SiteConfig, salesPhone } from "../../lib/site-config";
+import type { CoursePackage, SiteConfig } from "../../lib/site-config";
 import { whatsappLink } from "../../lib/whatsapp";
 import { levelsOf, savingOf } from "./packages";
 import { PACKAGE_TEXTS } from "./texts-packages";

@@ -1,7 +1,7 @@
 /**
  * The articles of the site (grammar, exams, guides, courses, the magazine): written HTML that search engines and visitors
  * read without any script. The old pages got their header, their footer and a <main> from a script; here they are in the
- * HTML from the beginning, and React makes their menus work.
+ * HTML from the beginning, and React is loaded when a visitor opens a menu.
  */
 import type { Language } from "../src/shared/languages";
 
@@ -35,7 +35,7 @@ function replaced(html: string, pattern: RegExp | string, text: string): string 
 }
 
 /** The header and the footer for each language of an article (src/web/content/frames.tsx). */
-type Frames = Record<Language, { top: string; bottom: string }>;
+type Frames = Record<Language, { top: string; bottom: string; offer: string }>;
 
 export async function articleWriter(
   frames: Frames,
@@ -44,7 +44,7 @@ export async function articleWriter(
   inlineScript: (name: string) => Promise<string>,
 ) {
   const link = (name: string) => `<link rel="stylesheet" href="/${fileOf(name)}">`;
-  const main = "content/main.tsx";
+  const main = "content/main.ts";
   const preloads = [...filesOf(main)].filter((file) => file !== fileOf(main));
   // the text is there without them: pictures and fonts go first on a slow line
   const later = (tag: string) => tag.replace(" crossorigin", ' fetchpriority="low" crossorigin');
@@ -54,7 +54,7 @@ export async function articleWriter(
   const redirect = await inlineScript("content/right-version.ts");
   return function asArticle(html: string): string {
     const page = /data-force-lang="(\w+)"/.exec(html)?.[1] as Language;
-    const { top, bottom } = frames[page];
+    const { top, bottom, offer } = frames[page];
     let result = replaced(html, script("i18n"), redirect);
     result = replaced(result, styleSheet("site"), link("content/site.css"));
     if (!styleSheet("landing").test(html))
@@ -72,7 +72,11 @@ export async function articleWriter(
     if (others.length === 0) result = replaced(result, "</head>", `${link("content/content.css")}</head>`);
     const [open, close] = result.includes("<main") ? ["", ""] : ['<div id="main" role="main">', "</div>"];
     result = replaced(result, /(?<=<body[^>]*>)/, `<div id="top" class="contents">${top}</div>${open}`);
-    result = replaced(result, MOUNT, `${close}<div id="bottom" class="contents">${bottom}</div>${scripts}`);
+    result = replaced(
+      result,
+      MOUNT,
+      `${close}<div id="bottom" class="contents">${bottom}</div><template id="offer">${offer}</template>${scripts}`,
+    );
     // a wide table scrolls: also with the keyboard
     result = result.replaceAll('<div class="tw">', '<div class="tw" tabindex="0">');
     if (/\/assets\/(?:site|i18n|pub)\.js|\bDD\./.test(result))

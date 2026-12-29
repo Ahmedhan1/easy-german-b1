@@ -7,7 +7,11 @@ const PAGE = `<!doctype html>
 <style>.lh{color:#fff}</style><link rel="stylesheet" href="/assets/landing.css?v=1a"><link rel="stylesheet" href="/assets/ds.css?v=1a"><link rel="stylesheet" href="/assets/pub.css?v=1a">
 </head><body class="pubp"><h1>Der Akkusativ</h1><script src="/assets/pub.js?v=1a" defer></script><script src="/assets/site.js?v=1a"></script><script>DD.mount();</script></body></html>`;
 
-const frame = (name: string) => ({ top: `<header>${name}</header>`, bottom: `<footer>${name}</footer>` });
+const frame = (name: string) => ({
+  top: `<header>${name}</header>`,
+  bottom: `<footer>${name}</footer>`,
+  offer: `<p>${name}</p>`,
+});
 const writer = () =>
   articleWriter(
     { ar: frame("ar"), en: frame("en"), de: frame("de") },
@@ -20,6 +24,7 @@ test("an article gets the frame of its language and loses the old scripts and st
   const html = (await writer())(PAGE);
   expect(html).toContain('<header>ar</header></div><div id="main" role="main"><h1>Der Akkusativ</h1></div>');
   expect(html).toContain("<footer>ar</footer>");
+  expect(html).toContain('<template id="offer"><p>ar</p></template>');
   expect(html).toContain("<style>@layer article{.lh{color:#fff}}</style>");
   expect(html).toContain('{"@type":"Article"}');
   expect(html).not.toContain("/assets/");

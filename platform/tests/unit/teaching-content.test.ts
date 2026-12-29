@@ -1,5 +1,6 @@
+import { execFileSync } from "node:child_process";
 import { readdirSync, readFileSync } from "node:fs";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { GRAMMAR as PLACEMENT } from "../../src/web/features/placement/bank";
 
@@ -221,11 +222,20 @@ describe("teaching content", () => {
       /(stage|key|episode|chapter)\.json$/.test(file),
     );
     expect(stories.length).toBeGreaterThan(100);
+    // asked of git, because the workflow that delivers staging leaves the recordings of the games out of its checkout
+    const known = new Set(
+      execFileSync("git", ["ls-files", "--cached", "--others", "."], {
+        cwd: GAMES,
+        encoding: "utf8",
+        maxBuffer: 1 << 24,
+      }).split("\n"),
+    );
     for (const file of stories) {
       const text = readFileSync(join(GAMES, file), "utf8");
       for (const sentence of corrected) expect(text.includes(sentence), `${file}: ${sentence}`).toBe(false);
-      const folder = new Set(readdirSync(join(GAMES, file, "..")));
-      for (const name of recordings(JSON.parse(text))) expect(folder.has(name), `${file}: ${name}`).toBe(true);
+      const folder = dirname(file);
+      for (const name of recordings(JSON.parse(text)))
+        expect(known.has(`${folder}/${name}`), `${folder}/${name}`).toBe(true);
     }
   });
 
