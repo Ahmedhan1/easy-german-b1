@@ -121,8 +121,8 @@ and no exercise marks it as wrong.
 
 19,143 of 19,143 recordings of the lessons exist, and every spoken line of the games has one. The sentences changed in this
 round were recorded with the same voices. The length of all 22,954 lesson and game recordings was compared with their text: none is
-cut off. Speech recognition (Whisper) then listened to 18,291 of 19,143 lesson recordings and 3,811 of 3,811 lines of the games.
-Of 8,323 lesson sentences with four words or more it understood all but 65 well, of the game lines all but 18; what remains are names,
+cut off. Speech recognition (Whisper) then listened to 19,143 of 19,143 lesson recordings and 3,811 of 3,811 lines of the games.
+Of 8,887 lesson sentences with four words or more it understood all but 71 well, of the game lines all but 18; what remains are names,
 spelled letters and very short lines. Single words are a weak test for a recogniser ("Tee", "geht"); their sounds were checked in the table
 instead. A person has not listened to them.
 
