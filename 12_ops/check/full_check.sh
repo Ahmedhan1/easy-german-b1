@@ -155,6 +155,15 @@ PY
 )"
   log "shard $SHARD: $SHARD_SEL"
 fi
+# All suites come from one address, so the site's limits per address would stop them. In December 2026 the counters of earlier suites were
+# back after they had been emptied (market_plan then got an answer 429): read again, repeat, and note what was there.
+counters() { node --no-warnings -e 'const r = require(process.argv[1]).run("SELECT k, n FROM hits WHERE k NOT LIKE '"'m:%'"' ORDER BY n DESC LIMIT 4"); console.log(r ? r[0].results.map(({ k, n }) => k + "=" + n).join(" ") : "not readable")' "$ROOT/12_ops/check/local_db.cjs" 2>&1 | tail -1; }
+empty_counters() { local try before after=""; before="$(counters)"
+  for try in 1 2 3 4 5; do
+    node --no-warnings "$ROOT/12_ops/check/local_db.cjs" "DELETE FROM hits" 2>>"$REPORT/logs/counters.txt" || (cd "$PLAT" && $WR d1 execute dabei --local --command "DELETE FROM hits" >>"$REPORT/logs/counters.txt" 2>&1)
+    after="$(counters)"; [ -z "$after" ] && break; sleep 1
+  done
+  echo "$(date +%T) $1: $before | try $try: ${after:-empty} | $(ls -i "$STATE"/v3/d1/*/ 2>/dev/null | grep sqlite | grep -v metadata | awk '{print $1 substr($2, 61)}' | tr '\n' ' ')" >>"$REPORT/logs/counters.txt"; }
 PASS=0; FAIL=0; ROWS=""; IDX=-1
 for t in $TESTS; do
   IFS='|' read -r name mins needb rule <<<"$t"; part=""; [[ "$name" == *@* ]] && { part="${name#*@}"; name="${name%@*}"; }
@@ -162,7 +171,7 @@ for t in $TESTS; do
   if [ -n "$SHARD" ] && ! [[ " $SHARD_SEL " == *" $short "* ]]; then continue; fi
   if [ -n "$ONLY" ] && ! [[ " $ONLY " == *" $short "* || " $ONLY " == *" $base "* ]]; then continue; fi
   if [ "$needb" = 1 ] && [ "$BOOKS" = 0 ]; then ROWS+="| $short | skipped (--no-books) | |"$'\n'; continue; fi
-  node --no-warnings "$ROOT/12_ops/check/local_db.cjs" "DELETE FROM hits" 2>/dev/null || (cd "$PLAT" && $WR d1 execute dabei --local --command "DELETE FROM hits" >/dev/null 2>&1)
+  empty_counters "$short"
   log "test $short (max ${mins} min)"; start_s=$(date +%s); lf="$REPORT/logs/$short.log"
   args=(node); [[ "$name" == *.mjs ]] && args+=(--no-warnings)
   (cd "$PLAT" && PART="$part" OUT="$REPORT/files" timeout "${mins}m" "${args[@]}" "tests/$name" >"$lf" 2>&1); code=$?
@@ -178,6 +187,7 @@ for t in $TESTS; do
     echo "---- counters over 20 ----"; node --no-warnings -e 'const r = require(process.argv[1]).run("SELECT k, n FROM hits WHERE n > 20 ORDER BY n DESC LIMIT 10"); console.log(r ? JSON.stringify(r[0].results) : "not readable")' "$ROOT/12_ops/check/local_db.cjs"; echo; }
 done
 
+[ $FAIL -gt 0 ] && { echo "---- counters before each suite ----"; cut -c1-260 "$REPORT/logs/counters.txt"; }
 # ---- 4. report ---------------------------------------------------------------------------------------
 { echo "# Full check: $PASS passed, $FAIL failed"; echo; echo "$(date -u '+%Y-%m-%d %H:%M UTC') · commit $(git -C "$ROOT" rev-parse --short HEAD 2>/dev/null)"; echo
   echo "| Test | Result | Time | Last lines |"; echo "|---|---|---|---|"; printf '%s' "$ROWS"
