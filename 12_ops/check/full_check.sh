@@ -126,11 +126,14 @@ judge() { local rule="$1" f="$2" code="$3"
 (cd "$PLAT" && $WR d1 execute dabei --local --command "DELETE FROM mail_log WHERE created >= strftime('%Y-%m-%d','now'); UPDATE settings SET value = json_set(value, '\$.enabled', json('true')) WHERE key = 'ai'" >/dev/null 2>&1)
 # --shard i/N: the tests are shared out by their measured time (12_ops/check/durations.tsv, longest first onto the
 # shard with the least work so far), so parallel CI jobs end at about the same time; all shards together = all tests.
+# With TWO_LANES=1 (two_lanes.sh) the even shares run in a network without internet: whatever needs the pictures of YouTube, the script
+# of Turnstile, npm, or a browser that knows it is online stays in an odd share.
+NEEDS_INTERNET="typecheck kids kids_all market_plan save_quiet save_retry outage coach lesson_videos e2e3 e2e4 e2e_platform"
 # A test written name.js@i/N runs with PART=i/N (that test does only its i-th share; clickall, pagesweep, kids_all and uiux are split this way).
 SHARD_SEL=""
 if [ -n "$SHARD" ]; then
-  SHARD_SEL="$(python3 - "$SHARD" "$ROOT/12_ops/check/durations.tsv" $TESTS <<'PY'
-import sys
+  SHARD_SEL="$(NEEDS_INTERNET="$NEEDS_INTERNET" python3 - "$SHARD" "$ROOT/12_ops/check/durations.tsv" $TESTS <<'PY'
+import os, re, sys
 sh, durf, tests = sys.argv[1], sys.argv[2], sys.argv[3:]
 i, n = map(int, sh.split('/'))
 dur = {}
@@ -145,7 +148,8 @@ def short(t):
 names = [short(t) for t in tests]
 load = [0.0] * n; pick = {}
 for s in sorted(names, key=lambda x: -dur.get(x, 30)):
-    k = load.index(min(load)); load[k] += dur.get(s, 30); pick[s] = k
+    online = os.environ.get('TWO_LANES') and re.sub(r'_p\d+$', '', s) in os.environ['NEEDS_INTERNET'].split()
+    k = min(range(0, n, 2 if online else 1), key=load.__getitem__); load[k] += dur.get(s, 30); pick[s] = k
 print(' '.join(s for s in names if pick[s] == i - 1))
 PY
 )"
