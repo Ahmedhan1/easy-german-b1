@@ -73,7 +73,7 @@ a build is 1.5 MB.
 | Files in one deployment                             | 19,686 (limit 20,000)                    | 2,349                              | 2,386                                               |
 | Size of one deployment                              | 418 MB                                   | 82 MB                              | 84 MB                                               |
 | Push to running copy                                | 131–228 min for the full pipeline        | not measured                       | about 5 min to the staging copy, its tests included |
-| Runner time of one full check                       | 463–470 min, 147 suites                  | not measured separately            | being measured min, 216 entries                     |
+| Runner time of one full check                       | 463–470 min, 147 suites                  | not measured separately            | 143 min, 216 entries                                |
 | Unit tests                                          | none                                     | 130                                | 786                                                 |
 | Script of the student app, first view, packed       | 336 KB                                   | not measured                       | 205 KB                                              |
 | First byte of the home page / `/api/config`, median | 89 / 438 ms                              |                                    | 45 / 65 ms                                          |
