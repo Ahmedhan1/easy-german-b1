@@ -20,11 +20,11 @@ let pass = 0, fail = 0; const ok = (n, c, x = '') => { c ? pass++ : fail++; cons
       }
     }
     // slow script (CI runners, slow phones): the header comes from site.js after the page has painted. The content must not
-    // jump down when it arrives (CI: desktop /test/ 0.134 = main#app 0 → 112 px + late fonts). site.js held back 800 ms.
+    // jump down when it arrives (an element that was below the screen has an empty previousRect: it came up into view, it did not jump down) (CI: desktop /test/ 0.134 = main#app 0 → 112 px + late fonts). site.js held back 800 ms.
     for (const [u, lang] of [['/test/', 'ar'], ['/test/', 'en']]) {
       const c = await b.newContext({ viewport: { width: 1366, height: 900 } }), p = await c.newPage();
       await p.route(/\/assets\/site\.js|\/build\/main/, async (r) => { await new Promise((z) => setTimeout(z, 800)); r.continue(); });
-      await p.addInitScript((lg) => { localStorage.setItem('dd_lang', lg); window.__mv = []; new PerformanceObserver((l) => { for (const e of l.getEntries()) for (const s of e.sources || []) if (s.currentRect.y - s.previousRect.y > 40) window.__mv.push((s.node && s.node.tagName ? s.node.tagName.toLowerCase() + (s.node.id ? '#' + s.node.id : '') : '?') + ' ' + Math.round(s.previousRect.y) + '→' + Math.round(s.currentRect.y)); }).observe({ type: 'layout-shift', buffered: true }); }, lang);
+      await p.addInitScript((lg) => { localStorage.setItem('dd_lang', lg); window.__mv = []; new PerformanceObserver((l) => { for (const e of l.getEntries()) for (const s of e.sources || []) if (s.previousRect.height && s.currentRect.y - s.previousRect.y > 40) window.__mv.push((s.node && s.node.tagName ? s.node.tagName.toLowerCase() + (s.node.id ? '#' + s.node.id : '') : '?') + ' ' + Math.round(s.previousRect.y) + '→' + Math.round(s.currentRect.y)); }).observe({ type: 'layout-shift', buffered: true }); }, lang);
       await p.goto(L + u, { waitUntil: 'load' }); await p.waitForSelector('header'); await p.waitForTimeout(1500);
       const mv = await p.evaluate(() => window.__mv);
       ok(`slow script ${u} (${lang}): nothing jumps down when the header arrives`, !mv.length, mv.join(' | '));
