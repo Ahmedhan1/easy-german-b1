@@ -7,44 +7,48 @@ Test results, measurements, media, security: [VERIFICATION.md](VERIFICATION.md).
 
 ## State of each area
 
-"React" means: strict TypeScript, React and Tailwind, with the address, texts, stored values and look of the old page. "Existing API" means:
-the page talks to the old Worker code, which runs unchanged behind the new Worker.
+"React" means: strict TypeScript, React and Tailwind, with the address, texts, stored values and look of the old page. "New" on the server means:
+strict TypeScript with Hono, Drizzle and Zod, compared address by address with the old Worker in unit tests.
 
-| Area                                                                                 | Pages                                                                                | Server                                                                                              | Checked by                                                    |
-| ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
-| Sign-in, registration, password reset                                                | React                                                                                | sign-in, sessions and roles new (Better Auth, Drizzle); registration, reset and Google existing API | `auth.test`, `account.spec`, `onboarding`, `account_recovery` |
-| Student's day, overview, plan, path, ranking, notices, profile                       | React                                                                                | existing API                                                                                        | `app.spec`, `day.test`, `path.test`, `clickall`, `first_day`  |
-| Courses and lessons A1–C1: grammar, reading, listening, dictation, speaking, writing | React                                                                                | existing API                                                                                        | `lessons.test`, `app.spec`, `levellocks`, `lesson_videos`     |
-| Shadowing, voices, recordings                                                        | React                                                                                | voices new (R2, ranges); recordings existing API                                                    | `auth.test` (media), `speech_controls`, media comparison      |
-| Vocabulary, daily reading, films, job German, life in Germany                        | React                                                                                | existing API                                                                                        | `daily-reading.test`, `app.spec`, `reading`                   |
-| Interactive C1 book, kids' course                                                    | React                                                                                | existing API                                                                                        | `c1-book.test`, `kids.test`, `kids_all`                       |
-| The other interactive books (`books.dabeideutsch.com`)                               | separate site, not touched (as agreed)                                               | own Worker, not touched                                                                             | 14 book suites                                                |
-| Homework, exam training, level and mock exams                                        | React                                                                                | existing API                                                                                        | `exam.test`, `homework.test`, `examattempt`, `marking`        |
-| Interview simulator, Train to Hire                                                   | React                                                                                | existing API                                                                                        | `interview.test`, `hire.test`, `interview`, `hire`            |
-| Live lessons, messages, files, chat assistant                                        | React; the chat window itself is old code                                            | existing API                                                                                        | `live.test`, `liverec`, `coach_log`                           |
-| Certificates and `/verify/`                                                          | React                                                                                | existing API                                                                                        | `certificate.test`, `e2e4`                                    |
-| Arcade: hub and all games                                                            | React; drawings keep their style sheets                                              | **new API** (`src/arcade`)                                                                          | `arcade*.test`, `drache`, `krone`, `kurier_play`, `life_play` |
-| Shop, checkout, orders                                                               | React                                                                                | student side new (Drizzle, Zod); team side existing API                                             | `shop.test`, `cart.test`, `shop.spec`, `shop`, `plan_orders`  |
-| Parents' area, placement test                                                        | React                                                                                | existing API                                                                                        | `family.spec`, `placement.spec`                               |
-| Admin area, all 29 views                                                             | React                                                                                | existing API                                                                                        | `admin-*.test`, `admin.spec`, `desk`, `adminmobile`           |
-| Home, contact, 404, pronunciation course, job programme                              | React                                                                                | existing API                                                                                        | `public.spec`, `courses.spec`, `home.test`                    |
-| Articles: grammar, guide, magazine, dictionary (Arabic and English)                  | their HTML stays; header, footer, forms and exercises are React                      | existing API (magazine)                                                                             | `articles.spec`, `seo`, `public_pq`                           |
-| Accounts of children in the student app                                              | **old views**, except the kids' course                                               | existing API                                                                                        | `kids`, `family`                                              |
-| `/trial/`, `/lab/interview`                                                          | **old**: the first belongs to the books site, the second is a prototype for the team | existing API                                                                                        | `trial` suites                                                |
+| Area                                                                                 | Pages                                                                                         | Server                  | Checked by                                                            |
+| ------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------- | ----------------------- | --------------------------------------------------------------------- |
+| Sign-in, registration, password reset                                                | React                                                                                         | new (Better Auth)       | `auth.test`, `account.spec`, `onboarding`, `account_recovery`         |
+| Student's day, overview, plan, path, ranking, notices, profile                       | React                                                                                         | new                     | `app.spec`, `day.test`, `path.test`, `clickall`, `first_day`          |
+| Courses and lessons A1–C1: grammar, reading, listening, dictation, speaking, writing | React                                                                                         | new                     | `lessons.test`, `app.spec`, `levellocks`, `lesson_videos`             |
+| Shadowing, voices, recordings                                                        | React                                                                                         | new (R2, ranges)        | `auth.test` (media), `speech_controls`, media comparison              |
+| Vocabulary, daily reading, films, job German, life in Germany                        | React                                                                                         | new                     | `daily-reading.test`, `app.spec`, `reading`                           |
+| Interactive C1 book, kids' course                                                    | React                                                                                         | new                     | `c1-book.test`, `kids.test`, `kids_all`                               |
+| The other interactive books (`books.dabeideutsch.com`)                               | separate site, not touched (as agreed)                                                        | own Worker, not touched | 14 book suites                                                        |
+| Homework, exam training, level and mock exams                                        | React                                                                                         | new                     | `exam.test`, `homework.test`, `examattempt`, `marking`                |
+| Interview simulator, Train to Hire                                                   | React                                                                                         | new                     | `interview.test`, `hire.test`, `interview`, `hire`                    |
+| Live lessons, messages, files, chat assistant                                        | React                                                                                         | new                     | `live.test`, `liverec`, `coach_log`                                   |
+| Certificates and `/verify/`                                                          | React                                                                                         | new                     | `certificate.test`, `e2e4`                                            |
+| Arcade: hub and all games                                                            | React; drawings keep their style sheets                                                       | new                     | `arcade*.test`, `drache`, `krone`, `kurier_play`, `life_play`         |
+| Shop, checkout, orders                                                               | React                                                                                         | new                     | `shop.test`, `cart.test`, `shop.spec`, `shop`, `plan_orders`          |
+| Parents' area, placement test                                                        | React                                                                                         | new                     | `family.spec`, `placement.spec`                                       |
+| Admin area, all 29 views                                                             | React                                                                                         | new                     | `admin-*.test`, `admin.spec`, `desk`, `adminmobile`                   |
+| Home, contact, 404, pronunciation course, job programme                              | React                                                                                         | new                     | `public.spec`, `courses.spec`, `home.test`                            |
+| Articles: grammar, guide, magazine, dictionary (Arabic and English)                  | their HTML stays; header, footer, forms and exercises are React                               | new                     | `articles.spec`, `seo`, `public_pq`                                   |
+| Accounts of children in the student app                                              | React                                                                                         | new                     | `kids`, `family`, `frame.test`                                        |
+| `/lab/interview` (spoken interview, for the team)                                    | React                                                                                         | new                     | `ivchat_lab`, `interview-lab.test`                                    |
+| Frame of the student app: menu, bars, steps, saving, chat                            | React                                                                                         | new                     | `frame.test`, `steps.test`, `appnav`, `mobile`, `coach`, `offline_ui` |
+| `/trial/`                                                                            | one small page that leads old links on to the free trial in the app, as the server did before | new                     | `trial`                                                               |
 
-**What is not migrated:**
+**What is left:**
 
-- **Most of the server.** About 890 KB of JavaScript (`_worker.js`, some 170 addresses) hold the rules for access, prices, marking, live
-  lessons and the team. They run unchanged behind the new Worker. Moved so far: sign-in, sessions, roles, the student side of the shop, media.
-  Hono is not used: the new Worker has five addresses of its own, and a router pays off once more of the API moves.
-- **The frame of the student app** (menu, saving, children's accounts, and the old views as a fallback): about 1 MB of source in the browser.
+- **No handwritten JavaScript of the old site is delivered any more**, neither by the Worker nor to the browser. The only script not written here is
+  `confetti.js`, a library.
+- **Style sheets**: the student app and the admin area still share the four sheets of the old site (`site`, `ds`, `polish`, fonts); the games keep the
+  sheets with their drawings (see "Decisions"). Everything else is Tailwind.
+- **Contents** (texts of the lessons, exercises, 269 articles) are data and HTML, and stay as they are.
+- **The books site** (`books.dabeideutsch.com`) stays separate, as agreed.
 - **TanStack Query** is not used: the pages read each address once, and the app already has a store for the progress.
 
-## How a part moves
+## How a part was moved
 
-A new view takes the place of the old one inside the running app (`scripts/app-hook.ts`). It keeps the address, the texts, the look and
-the ids and classes the existing suites use. If its script cannot be loaded, the old view is shown. Accounts of children keep the old
-views, except the kids' course, which is the same for everyone.
+It keeps the address, the texts, the look and the ids and classes the existing suites use. The old sources stay in `10_platform/`: the unit tests compare
+the server with them, and production still runs them. Suites of the old site that listened to its voice player (`window.DSpeak`) find it in the new app
+through `12_ops/check/voice_of_the_app.js`; that is only for tests.
 
 Existing passwords keep working. At the next sign-in the hash is renewed in the new table; the old one is left as it was. Existing
 sessions become new ones at the next page view. A read-only check of the 13 production accounts found nothing that would not migrate
@@ -194,11 +198,6 @@ store in the local cache.
 - New browsers return a promise from `scrollTo` and `scrollIntoView`. `useEffect(() => x.scrollTo(0, 0))` then breaks the page, because React takes
   the promise for a function that cleans up. Write `void` or braces.
 - The arcade had scripts of its own for a warm-up of earlier words. The part of `practice` that called them directly moved to the unit tests.
-- The trial page `/trial/` is generated from the reader of the books site (`10_platform/tools/build_trial.py`). It stays with the books site and
-  is not migrated here.
-
-## Next parts
-
-The API moves to Hono (`src/api/app.ts`), one group of addresses after the other, each compared old against new. What is not moved yet falls through to
-the existing Worker. The arcade is the most self-contained group and a good
-first one; access, payments and marking come last, because a mistake there costs customers most.
+- `/trial/` showed the first chapter of a book once. For a while its server has only led visitors on to the trial in the app, so 2.8 MB of files nobody could see
+  left the build.
+- The file names of scripts must not contain "youtube": blockers of advertisements stop them, and a lesson with a film stayed empty.
