@@ -10,7 +10,7 @@ Measured on 28 and 29 December 2026. Production was only read. "Not checked" at 
 | Browser tests against staging, with axe                                              | 112 of 112, after every deployment                                                                                                                                                                                                                  |
 | Full regression before the server was moved, run 52352436944                         | all 214 entries                                                                                                                                                                                                                                     |
 | Full regression with the new server and the new frame, run 52504981861 (`52bf3ca0c`) | 214 of 216. `e2e_platform`: the test looked for the questions while the next page was loading, corrected. `market_plan`: one answer 429 although the counters had been emptied; not explained, the report now shows the counters when a suite fails |
-| Full regression of the last code                                                     | @@LAST@@                                                                                                                                                                                                                                            |
+| Full regression of the last code                                                     | still running when this was written (run 52517820593)                                                                                                                                                                                               |
 | 14 book suites                                                                       | passed locally before the server was moved. The books site was not changed                                                                                                                                                                          |
 
 What the first runs found:
@@ -79,7 +79,8 @@ A visit of the mix above is about 25 requests and 37 written rows. The Free plan
 | Worker requests | 100,000   | about 4,000 visits                             | about 4,200                    |
 | Read rows       | 5,000,000 | about 5,000 visits                             | about 95,000                   |
 
-The episode of a game writes four times as much as everything else together. If the limit comes near, that is the place to save.
+The episode of a game writes most. What it writes is needed: the log that makes a repeated step harmless, the saved game, and the counter against abuse. Saving there would mean
+giving up one of them, or a change to a table of production.
 
 k6 is in the repository (`qa/perf`) but was not run here: installing it was not permitted in this environment.
 
@@ -151,6 +152,7 @@ The administrator is not in the table: the password of staging belongs to its ow
   transcript of the agent's session. They were not stored or sent anywhere else. Treat that transcript as confidential.
 - Previews of both Pages projects no longer reach production data. The preview of `dabeideutsch` still holds copies of production's keys: see [RECOVERY.md](RECOVERY.md).
 - The paid PDFs lie in a bucket of their own (`dabei-papers`), so that the recordings can get a public address without them.
+- The whole history of the repository was searched for keys: none (23,212 versions of text files, all branches).
 - For the load tests the counter for registrations was raised for the address of the test machine, on staging only, and removed afterwards.
 
 ## Accessibility
@@ -177,7 +179,7 @@ go over it, but does not promise to. A sign-in needs about 49 ms because of the 
 | Original                                      | 4      | 463–470        | 147     |
 | End of the first part                         | 8      | 351            | 214     |
 | One database for all suites                   | 4      | 235            | 216     |
-| Two groups of suites side by side on a runner | 2      | @@MIN@@        | 216     |
+| Two groups of suites side by side on a runner | 2      | being measured | 216     |
 
 ## Not checked
 
