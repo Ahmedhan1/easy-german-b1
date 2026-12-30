@@ -35,8 +35,8 @@
 {
 "q": "Wo bringt Lea die Flaschen hin?",
 "o": [
-"zur Nachbarin",
-"nach Hause",
+"zu ihrer Nachbarin",
+"zurück nach Hause",
 "in den Supermarkt"
 ],
 "a": 2,
@@ -191,8 +191,8 @@
 "q": "Warum soll man die Flaschen nicht zusammendrücken?",
 "o": [
 "Der Automat kann das Zeichen nicht lesen.",
-"Die Flasche ist dann zu klein.",
-"Man bekommt nur 8 Cent."
+"Die Flasche ist dann zu klein für den Automaten.",
+"Man bekommt dann nur 8 Cent zurück."
 ],
 "a": 0,
 "x": "So steht es im dritten Absatz."
@@ -366,9 +366,9 @@
 {
 "q": "Welcher Irrtum ist weit verbreitet?",
 "o": [
-"Dosen haben kein Pfand.",
+"Für Dosen muss man gar kein Pfand bezahlen.",
 "Jede Pfandflasche wird wieder gefüllt.",
-"Glas kann man nicht benutzen."
+"Glas kann man nur einmal benutzen."
 ],
 "a": 1,
 "x": "Das stimmt nur für Mehrwegflaschen."
@@ -377,8 +377,8 @@
 "q": "Warum soll man Getränke aus der Region kaufen?",
 "o": [
 "Die Flaschen fahren keine langen Wege.",
-"Sie kosten weniger Pfand.",
-"Sie schmecken besser."
+"Man bezahlt für sie viel weniger Pfand.",
+"Getränke von dort schmecken immer besser."
 ],
 "a": 0,
 "x": "So steht es im letzten Absatz."
@@ -534,8 +534,8 @@
 "q": "Wovor warnen die Fachleute?",
 "o": [
 "vor einem einseitigen Bild der Sammler",
-"vor zu hohem Pfand",
-"vor kaputten Automaten"
+"vor einem viel zu hohen Pfand",
+"vor kaputten und schmutzigen Automaten"
 ],
 "a": 0,
 "x": "Neben Geld nennen viele auch andere Gründe."
@@ -543,8 +543,8 @@
 {
 "q": "Was ist ein Pfandring?",
 "o": [
-"ein Verein von Sammlern",
-"ein Bon für die Kasse",
+"ein Verein, in dem sich Sammler treffen",
+"ein Bon, den man an der Kasse abgibt",
 "eine Halterung für Flaschen außen am Eimer"
 ],
 "a": 2,
@@ -728,8 +728,8 @@
 {
 "q": "Unter welcher Bedingung wirken Anreize?",
 "o": [
-"wenn sie besonders hoch sind",
-"wenn sie heimlich gegeben werden",
+"wenn sie höher sind als überall sonst",
+"wenn niemand vorher etwas davon weiß",
 "wenn sie verständlich und leicht einzulösen sind"
 ],
 "a": 2,
@@ -914,8 +914,8 @@
 "q": "Wie geht es Omar am Abend?",
 "o": [
 "Er ist müde, aber glücklich.",
-"Er ist krank.",
-"Er ist traurig."
+"Er ist krank und müde.",
+"Er ist traurig und allein."
 ],
 "a": 0,
 "x": "Das sagt er seiner Mutter."
@@ -1047,9 +1047,9 @@
 {
 "q": "Wie lange dauert eine Ausbildung meistens?",
 "o": [
-"sechs Monate",
+"sechs bis neun Monate",
 "zwei bis dreieinhalb Jahre",
-"fünf Jahre"
+"fünf bis sechs Jahre"
 ],
 "a": 1,
 "x": "So steht es im ersten Absatz."
@@ -1058,8 +1058,8 @@
 "q": "Wo lernt man die Theorie?",
 "o": [
 "in der Berufsschule",
-"in der Firma",
-"zu Hause"
+"im Büro der Firma",
+"zu Hause am Laptop"
 ],
 "a": 0,
 "x": "In der Firma sammelt man Erfahrung."
@@ -1067,8 +1067,8 @@
 {
 "q": "Was passiert mit dem Geld der Azubis?",
 "o": [
-"Man bekommt es erst am Ende.",
-"Es ist jedes Jahr gleich.",
+"Man bekommt es erst am Ende der Ausbildung.",
+"Es ist jedes Jahr genau gleich viel.",
 "Es wird jedes Jahr ein bisschen mehr."
 ],
 "a": 2,
@@ -1077,9 +1077,9 @@
 {
 "q": "Was brauchen Menschen aus dem Ausland?",
 "o": [
-"ein Auto und Geld",
+"ein Auto und eigenes Geld",
 "einen Vertrag und gutes Deutsch",
-"ein Studium"
+"ein Studium in ihrer Heimat"
 ],
 "a": 1,
 "x": "Meistens braucht man B1."
@@ -1223,8 +1223,8 @@
 {
 "q": "Warum hat Nour ihr Studium abgebrochen?",
 "o": [
-"Das Studium war zu teuer.",
-"Ihre Eltern wollten es.",
+"Das Studium war zu teuer, und sie fand keinen Nebenjob.",
+"Ihre Eltern wollten, dass sie eine Ausbildung macht.",
 "Ihr fehlte die Praxis: Sie hatte nie einen Motor repariert."
 ],
 "a": 2,
@@ -1233,9 +1233,9 @@
 {
 "q": "Wann änderten die Eltern ihre Meinung?",
 "o": [
-"nach der Prüfung",
+"nach der letzten großen Prüfung",
 "nach dem Tag der offenen Tür",
-"nach drei Monaten"
+"nach den ersten drei Monaten"
 ],
 "a": 1,
 "x": "Der Vater durfte dort einen Roboterarm bewegen."
@@ -1244,8 +1244,8 @@
 "q": "Was war mit „dem Dreizehner“ gemeint?",
 "o": [
 "ein Schraubenschlüssel",
-"ein Kollege",
-"ein Raum"
+"ein neuer Kollege",
+"ein Raum im Keller"
 ],
 "a": 0,
 "x": "So nennt man in der Werkstatt den Schlüssel mit der Größe 13."
@@ -1253,8 +1253,8 @@
 {
 "q": "Was kann Nour nach der Ausbildung tun?",
 "o": [
-"nur im Betrieb bleiben",
-"sofort Professorin werden",
+"nur im Betrieb bleiben und auf eine Stelle warten",
+"ohne weitere Prüfung an der Universität unterrichten",
 "im Betrieb bleiben, den Meister machen oder studieren"
 ],
 "a": 2,
@@ -1399,8 +1399,8 @@
 "q": "Was bedeutet „Passungsproblem“?",
 "o": [
 "Freie Plätze und Interessen der Bewerber passen nicht zusammen.",
-"Es gibt zu wenige Schulen.",
-"Die Prüfungen sind zu schwer."
+"Es gibt in vielen Regionen zu wenige Berufsschulen.",
+"Die Prüfungen sind für viele Bewerber zu schwer."
 ],
 "a": 0,
 "x": "Die Stellen liegen oft in anderen Regionen oder Branchen."
@@ -1573,9 +1573,9 @@
 {
 "q": "Worin besteht die „Doppelmoral“?",
 "o": [
-"Man bezahlt Azubis zu gut.",
+"Man bezahlt Azubis gut, beschwert sich aber ständig über die Kosten.",
 "Man lobt die Ausbildung, wählt für die eigenen Kinder aber das Studium.",
-"Man exportiert zu viele Fachkräfte."
+"Man bildet Fachkräfte aus, schickt sie danach aber ins Ausland."
 ],
 "a": 1,
 "x": "So beginnt der Text."
@@ -1593,8 +1593,8 @@
 {
 "q": "Was kritisiert der Text am Wort „abgebrochen“?",
 "o": [
-"Es ist grammatisch falsch.",
-"Es wird zu selten benutzt.",
+"Es ist an dieser Stelle grammatisch falsch.",
+"Es wird in Lebensläufen zu selten benutzt.",
 "Es stellt eine Entscheidung als Scheitern dar."
 ],
 "a": 2,
@@ -1603,9 +1603,9 @@
 {
 "q": "Was fordert der Text?",
 "o": [
-"weniger Studierende",
+"strengere Regeln für Studierende",
 "Durchlässigkeit in beide Richtungen",
-"längere Festreden"
+"längere Reden bei jeder Feier"
 ],
 "a": 1,
 "x": "Und Anerkennung, die sich in Löhnen zeigt."
@@ -1778,8 +1778,8 @@
 "q": "Wie ist das kleine Stück Brot?",
 "o": [
 "dunkel und ein bisschen sauer",
-"hell und süß",
-"alt und hart"
+"hell und ziemlich süß",
+"alt und ganz trocken"
 ],
 "a": 0,
 "x": "Mina findet es interessant."
@@ -1787,8 +1787,8 @@
 {
 "q": "Was kauft Mina?",
 "o": [
-"nur Brötchen",
-"zwanzig Brote",
+"nur vier süße Brötchen",
+"zwei Brote und Kuchen",
 "ein Brot und vier Brötchen"
 ],
 "a": 2,
@@ -1963,8 +1963,8 @@
 "q": "Was ist bei Samira anders?",
 "o": [
 "Es gibt auch Foul und Olivenöl.",
-"Sie isst kein Brot.",
-"Sie isst nur mittags."
+"Sie isst zum Frühstück nie Brot.",
+"Sie isst erst am Mittag etwas."
 ],
 "a": 0,
 "x": "Das steht am Ende."
@@ -2107,9 +2107,9 @@
 {
 "q": "Was hat Jonas in der Bäckerei geändert?",
 "o": [
-"Er öffnet bis abends.",
+"Er lässt den Laden bis abends offen.",
 "Er verkauft viel weniger Produkte.",
-"Er hat mehr Mitarbeiter."
+"Er hat jetzt viel mehr Mitarbeiter."
 ],
 "a": 1,
 "x": "Heute sind es zwölf statt sechzig."
@@ -2127,8 +2127,8 @@
 {
 "q": "Warum braucht sein Brot 24 Stunden?",
 "o": [
-"Der Ofen ist alt.",
-"Er arbeitet allein.",
+"Der Ofen ist alt und wird langsam heiß.",
+"Er arbeitet nachts ganz allein.",
 "In dieser Zeit entsteht der Geschmack."
 ],
 "a": 2,
@@ -2282,8 +2282,8 @@
 {
 "q": "Warum gibt es so viele Brotsorten?",
 "o": [
-"Der Staat verlangte es.",
-"Sie kamen aus dem Ausland.",
+"Der Staat verlangte viele Sorten.",
+"Die meisten kamen aus dem Ausland.",
 "Jede Region entwickelte eigene Rezepte."
 ],
 "a": 2,
@@ -2292,9 +2292,9 @@
 {
 "q": "Was ist ein Grund für das Bäckereisterben?",
 "o": [
-"zu viele Nachfolger",
+"zu viele junge Nachfolger",
 "billige Brötchen in Supermärkten",
-"sinkende Energiepreise"
+"stark sinkende Energiepreise"
 ],
 "a": 1,
 "x": "Dazu kommen Kosten und Arbeitszeiten."
@@ -2303,8 +2303,8 @@
 "q": "Was verlieren Dörfer mit der Bäckerei noch?",
 "o": [
 "einen Ort, an dem man sich trifft",
-"eine Schule",
-"das Klima"
+"eine Schule, in die alle Kinder gehen",
+"einen Arzt, der auch abends kommt"
 ],
 "a": 0,
 "x": "Besonders ältere Menschen sind betroffen."
@@ -2479,9 +2479,9 @@
 {
 "q": "Was erleben viele bei der Rückkehr?",
 "o": [
-"Das Brot ist verboten.",
+"Das alte Lieblingsbrot ist inzwischen verboten.",
 "Das Brot schmeckt anders als in der Erinnerung.",
-"Niemand isst mehr Brot."
+"In der Familie isst niemand mehr Brot."
 ],
 "a": 1,
 "x": "Verändert hat sich womöglich derjenige, der kaut."
@@ -2490,8 +2490,8 @@
 "q": "Was ist für die Kinder am Ende selbstverständlich?",
 "o": [
 "beide Brote nebeneinander",
-"nur das Roggenbrot",
-"nur der Fladen"
+"nur das Roggenbrot aus der Bäckerei",
+"nur der Fladen der Großmutter"
 ],
 "a": 0,
 "x": "Keines davon ist ihnen fremd."
@@ -2643,9 +2643,9 @@
 {
 "q": "Was ist im Kühlschrank?",
 "o": [
-"Nudeln und Käse",
+"Nudeln und ein Stück Käse",
 "eine Zitrone und ein Joghurt",
-"nichts"
+"Milch und viel Gemüse"
 ],
 "a": 1,
 "x": "Karim hat Hunger."
@@ -2807,9 +2807,9 @@
 {
 "q": "Was ist am Sonntag erlaubt?",
 "o": [
-"Rasen mähen",
+"den Rasen mähen",
 "leise Hausarbeit",
-"bohren"
+"laut bohren"
 ],
 "a": 1,
 "x": "Laute Arbeiten sind nicht erlaubt."
@@ -2982,8 +2982,8 @@
 {
 "q": "Was ist Tareks Problem?",
 "o": [
-"Er hat am Samstag keine Kinder.",
-"Er arbeitet im Kaufhaus.",
+"Er muss am Samstag immer auf seine Kinder aufpassen.",
+"Er arbeitet im Kaufhaus und hat sonntags Dienst.",
 "Er kommt oft erst nach Hause, wenn die Läden schließen."
 ],
 "a": 2,
@@ -2992,9 +2992,9 @@
 {
 "q": "Welches Argument nennt Tarek?",
 "o": [
-"Sonntags ist alles billiger.",
+"Am Sonntag sind viele Sachen deutlich billiger.",
 "In Krankenhäusern wird auch sonntags gearbeitet.",
-"Kinder mögen Geschäfte."
+"Kinder gehen am Wochenende gern in Geschäfte."
 ],
 "a": 1,
 "x": "Jeder sollte selbst entscheiden dürfen."
@@ -3003,8 +3003,8 @@
 "q": "Welcher Kompromiss wird genannt?",
 "o": [
 "kleine Läden ohne Personal",
-"kürzere Samstage",
-"nur Online-Shops"
+"kürzere Zeiten am Samstag",
+"Verkauf nur über das Internet"
 ],
 "a": 0,
 "x": "Man öffnet die Tür mit einer Karte."
@@ -3158,8 +3158,8 @@
 "q": "Welches Argument nennen die Kritiker?",
 "o": [
 "Im Internet kann man rund um die Uhr bestellen.",
-"Der Sonntag ist zu laut.",
-"Familien brauchen mehr Geld."
+"Der Sonntag ist in den Städten schon jetzt zu laut.",
+"Familien brauchen am Wochenende mehr Geld."
 ],
 "a": 0,
 "x": "Außerdem arbeiten viele ohnehin am Wochenende."
@@ -3702,8 +3702,8 @@
 {
 "q": "Was soll man abends machen?",
 "o": [
-"neue Themen lernen",
-"lange am Handy lernen",
+"ein neues und schweres Thema lernen",
+"möglichst lange am Handy lernen",
 "kurz wiederholen, was man schon kennt"
 ],
 "a": 2,
@@ -3712,9 +3712,9 @@
 {
 "q": "Wie lange soll der Schlaf am Mittag sein?",
 "o": [
-"eine Stunde",
+"ungefähr eine Stunde",
 "höchstens zwanzig Minuten",
-"zwei Stunden"
+"mindestens zwei Stunden"
 ],
 "a": 1,
 "x": "Nicht länger als zwanzig Minuten."
@@ -3887,8 +3887,8 @@
 {
 "q": "Was sagt der Text über das Hörbuch?",
 "o": [
-"Es ist gefährlich.",
-"Es ersetzt den Kurs.",
+"Es ist für das Gedächtnis sogar gefährlich.",
+"Es ersetzt den Kurs und spart viel Zeit.",
 "Man darf es hören, aber nicht auf Wunder hoffen."
 ],
 "a": 2,
@@ -4033,8 +4033,8 @@
 "q": "Warum schlafen viele Jugendliche spät ein?",
 "o": [
 "Ihre innere Uhr verschiebt sich nach hinten.",
-"Sie haben zu viel Sport.",
-"Sie trinken zu viel Wasser."
+"Sie machen am Abend zu viel Sport.",
+"Sie trinken vor dem Schlafen zu viel Wasser."
 ],
 "a": 0,
 "x": "Melatonin wird abends später ausgeschüttet."
@@ -4063,8 +4063,8 @@
 "q": "Wozu dient die freiwillige erste Stunde?",
 "o": [
 "zum selbstständigen Arbeiten",
-"zum Schlafen",
-"für den Sportverein"
+"zum Schlafen im Klassenraum",
+"zum Training im Sportverein"
 ],
 "a": 0,
 "x": "Der eigentliche Unterricht beginnt später."
@@ -4219,8 +4219,8 @@
 "q": "Woher kommt die Gleichsetzung von früh und fleißig?",
 "o": [
 "aus der Arbeit nach Licht und Fabriksirene",
-"aus der modernen Forschung",
-"aus der Wissensarbeit"
+"aus der modernen Forschung über den Schlaf",
+"aus den festen Zeiten in großen Büros"
 ],
 "a": 0,
 "x": "Das dürfte historisch zu erklären sein."
@@ -4228,8 +4228,8 @@
 {
 "q": "Was ist „sozialer Jetlag“?",
 "o": [
-"eine lange Flugreise",
-"Streit im Büro",
+"die Müdigkeit nach einer Flugreise",
+"ein langer Streit im Büro",
 "ein Leben gegen die innere Uhr"
 ],
 "a": 2,
@@ -4587,8 +4587,8 @@
 "q": "Wann ist das Handy jetzt erlaubt?",
 "o": [
 "in der zweiten Pause",
-"im Unterricht",
-"nie"
+"nur im Unterricht",
+"vor der ersten Stunde"
 ],
 "a": 0,
 "x": "19 von 24 Schülern wollten diese Regel."
@@ -4731,9 +4731,9 @@
 {
 "q": "Worüber ist Herr Brandt besonders froh?",
 "o": [
-"Die Noten sind besser.",
+"Die Noten sind in allen Klassen viel besser.",
 "Es werden weniger peinliche Fotos verschickt.",
-"Er darf selbst filmen."
+"Er darf im Unterricht jetzt selbst filmen."
 ],
 "a": 1,
 "x": "Einige Schüler hätten darunter gelitten."
@@ -4751,8 +4751,8 @@
 {
 "q": "Warum ist die Mutter unsicher?",
 "o": [
-"Sie hat kein Handy.",
-"Sie arbeitet in der Schule.",
+"Sie hat selbst noch nie ein Handy benutzt.",
+"Sie arbeitet in derselben Schule.",
 "Sie möchte ihre Tochter im Notfall erreichen."
 ],
 "a": 2,
@@ -4906,8 +4906,8 @@
 {
 "q": "Was hat die Regierung in Schweden angekündigt?",
 "o": [
-"Tablets für alle Kinder",
-"das Ende der Schulpflicht",
+"neue Tablets für alle Schulkinder",
+"das Ende der allgemeinen Schulpflicht",
 "mehr Geld für gedruckte Schulbücher"
 ],
 "a": 2,
@@ -5083,8 +5083,8 @@
 "q": "Warum hält der Autor klare Grenzen für berechtigt?",
 "o": [
 "Die Anwendungen sind darauf ausgelegt, Aufmerksamkeit zu binden.",
-"Handys sind zu teuer.",
-"Lehrer wünschen sich mehr Technik."
+"Handys sind für viele Familien inzwischen viel zu teuer geworden.",
+"Lehrkräfte wünschen sich im Unterricht mehr moderne Technik."
 ],
 "a": 0,
 "x": "Von Kindern Widerstand zu erwarten sei naiv."
@@ -5092,8 +5092,8 @@
 {
 "q": "Was kritisiert er?",
 "o": [
-"dass es Umfragen gibt",
-"dass die Schule um 13 Uhr endet",
+"dass es zu dem Thema Umfragen gibt",
+"dass die Schule schon um 13 Uhr endet",
 "dass das Verbot als Lösung ausgegeben wird"
 ],
 "a": 2,
@@ -5102,9 +5102,9 @@
 {
 "q": "Welches Modell schlägt er vor?",
 "o": [
-"ein Verbot für alle bis 18",
+"ein vollständiges Verbot für alle, bis sie 18 sind",
 "enge Grenzen für Jüngere, mehr Verantwortung für Ältere",
-"gar keine Regeln"
+"gar keine Regeln, weder für Jüngere noch für Ältere"
 ],
 "a": 1,
 "x": "Dazwischen gehört Unterricht über Medien."
@@ -5430,8 +5430,8 @@
 {
 "q": "Wie viel Zeit soll man beim Umstieg planen?",
 "o": [
-"fünf Minuten",
-"eine Stunde",
+"höchstens fünf Minuten",
+"ungefähr eine ganze Stunde",
 "mindestens fünfzehn Minuten"
 ],
 "a": 2,
@@ -5451,8 +5451,8 @@
 "q": "Wann bekommt man Geld zurück?",
 "o": [
 "wenn man mehr als eine Stunde zu spät ankommt",
-"wenn der Zug voll ist",
-"wenn man keinen Platz hat"
+"wenn der Zug so voll ist, dass man stehen muss",
+"wenn man im Zug keinen Kaffee bekommt"
 ],
 "a": 0,
 "x": "Meistens ist es ein Teil vom Preis."
@@ -5460,8 +5460,8 @@
 {
 "q": "Warum soll man die Fahrkarte aufheben?",
 "o": [
-"Sie ist schön.",
-"Man bekommt einen Keks.",
+"Man bekommt dafür einen Kaffee.",
+"Man kann sie noch einmal benutzen.",
 "Man braucht sie für das Formular."
 ],
 "a": 2,
@@ -5625,9 +5625,9 @@
 {
 "q": "Was ist Miriams Trick?",
 "o": [
-"Sie sagt nichts.",
+"Sie sagt erst etwas, wenn jemand fragt.",
 "Sie erklärt ehrlich, was passiert ist.",
-"Sie verteilt Kekse."
+"Sie verteilt an alle ein paar Kekse."
 ],
 "a": 1,
 "x": "„Am schlimmsten ist Schweigen.“"
@@ -5790,9 +5790,9 @@
 {
 "q": "Was ist an der neuen Strategie anders?",
 "o": [
-"Es wird nur nachts gebaut.",
+"Gebaut wird nur noch in der Nacht.",
 "Strecken werden für Monate komplett gesperrt.",
-"Es wird nichts mehr repariert."
+"Kaputte Strecken werden nicht mehr repariert."
 ],
 "a": 1,
 "x": "Früher lief der Verkehr weiter."
@@ -5985,9 +5985,9 @@
 {
 "q": "Warum trifft die Verspätung „einen Nerv“?",
 "o": [
-"Die Fahrkarten sind zu billig.",
+"Die Fahrkarten sind im Vergleich zu früher zu billig geworden.",
 "Eine liebgewonnene Selbstbeschreibung stimmt nicht mehr.",
-"Der Bahnsteig ist zu voll."
+"Auf dem Bahnsteig ist für alle zu wenig Platz."
 ],
 "a": 1,
 "x": "Es geht nicht nur um die halbe Stunde."
@@ -5996,8 +5996,8 @@
 "q": "Was gilt in vielen Gesellschaften als unhöflich?",
 "o": [
 "ein Gespräch wegen der Uhr abzubrechen",
-"zu früh zu kommen",
-"auf dem Bahnsteig zu warten"
+"zu einem Treffen viel zu früh zu kommen",
+"auf dem Bahnsteig allein zu warten"
 ],
 "a": 0,
 "x": "Die Zeit gehört dort dem Menschen, der vor einem steht."
@@ -6323,9 +6323,9 @@
 {
 "q": "Wie kann man mit KI Dialoge üben?",
 "o": [
-"Man hört nur zu.",
+"Man hört nur zu und spricht selbst nicht.",
 "Man ist der Kunde, die KI ist die Verkäuferin.",
-"Man schreibt die Antworten ab."
+"Man schreibt die Antworten der KI ab."
 ],
 "a": 1,
 "x": "Das ist die zweite Idee."
@@ -6334,8 +6334,8 @@
 "q": "Was soll die KI nicht machen?",
 "o": [
 "die Hausaufgaben schreiben",
-"Fehler zeigen",
-"Wörter erklären"
+"schwierige Wörter erklären",
+"Fehler im Text zeigen"
 ],
 "a": 0,
 "x": "Sonst lernt man nichts."
@@ -6343,8 +6343,8 @@
 {
 "q": "Was ist ein Problem bei KI?",
 "o": [
-"Sie spricht kein Deutsch.",
-"Sie ist immer zu langsam.",
+"Sie versteht kein Wort Deutsch.",
+"Sie antwortet immer viel zu langsam.",
 "Sie macht Fehler und klingt sicher."
 ],
 "a": 2,
@@ -6519,8 +6519,8 @@
 "q": "Was passiert Yusuf im Test?",
 "o": [
 "Er sitzt lange vor dem leeren Blatt.",
-"Er ist als Erster fertig.",
-"Er benutzt sein Handy."
+"Er ist als Erster fertig und geht.",
+"Er benutzt heimlich sein Handy."
 ],
 "a": 0,
 "x": "Er weiß nicht mehr, was in der E-Mail stand."
@@ -6674,8 +6674,8 @@
 "q": "Was war das Problem im Text des Anwalts?",
 "o": [
 "Einige Urteile waren erfunden.",
-"Der Text war zu kurz.",
-"Das Datum fehlte."
+"Der Text war viel zu kurz.",
+"Datum und Name fehlten."
 ],
 "a": 0,
 "x": "Das KI-Programm hatte sie erfunden."
@@ -6683,8 +6683,8 @@
 {
 "q": "Wie arbeitet ein Sprachmodell?",
 "o": [
-"Es schlägt im Lexikon nach.",
-"Es fragt Fachleute.",
+"Es schlägt jedes Wort in einem Lexikon nach.",
+"Es schickt die Frage an Fachleute.",
 "Es berechnet das wahrscheinlich nächste Wort."
 ],
 "a": 2,
@@ -6693,9 +6693,9 @@
 {
 "q": "Warum sind Fehler schwer zu erkennen?",
 "o": [
-"Die Sätze sind zu kurz.",
+"Falsche Sätze sind immer sehr kurz.",
 "Falsche Sätze klingen genauso flüssig.",
-"Die Maschine zögert lange."
+"Die Maschine zögert vor Fehlern lange."
 ],
 "a": 1,
 "x": "Bei Menschen warnt uns das Zögern."
@@ -6859,8 +6859,8 @@
 "q": "Was ist der Kern der Unterscheidung?",
 "o": [
 "Ein Ergebnis hat man, eine Fähigkeit verändert einen.",
-"Ein Ergebnis ist immer besser.",
-"Fähigkeiten kosten kein Geld."
+"Ein Ergebnis ist wichtiger, eine Fähigkeit hilft selten.",
+"Ein Ergebnis kostet Geld, eine Fähigkeit bekommt man umsonst."
 ],
 "a": 0,
 "x": "Übung hinterlässt Spuren."
@@ -7052,9 +7052,9 @@
 {
 "q": "Was trägt Rami?",
 "o": [
-"Bücher",
+"Taschen mit alten Büchern",
 "Kisten mit Obst und Gemüse",
-"Tee"
+"Tassen mit heißem Tee"
 ],
 "a": 1,
 "x": "Die Tafel gibt Menschen Essen."
@@ -7072,8 +7072,8 @@
 {
 "q": "Was hat Rami jetzt?",
 "o": [
-"viel Geld",
-"ein Auto",
+"viel Geld und ein neues Auto",
+"eine Stelle in einer Firma",
 "neue Leute und neue Wörter"
 ],
 "a": 2,
@@ -7226,8 +7226,8 @@
 {
 "q": "Wer kommt in kleinen Orten oft bei einem Feuer?",
 "o": [
-"nur die Polizei",
-"niemand",
+"nur die Polizei aus der Stadt",
+"niemand, man muss warten",
 "Nachbarn, die geübt haben"
 ],
 "a": 2,
@@ -7236,9 +7236,9 @@
 {
 "q": "Was macht Nadia im Repair-Café?",
 "o": [
-"Sie kocht Kaffee.",
+"Sie kocht Kaffee und backt Kuchen.",
 "Sie repariert Lampen und Radios.",
-"Sie lernt Grammatik."
+"Sie lernt mit Gästen Grammatik."
 ],
 "a": 1,
 "x": "Jeden zweiten Mittwoch."
@@ -7247,8 +7247,8 @@
 "q": "Wo findet man ein Ehrenamt?",
 "o": [
 "bei der Freiwilligenagentur",
-"im Supermarkt",
-"bei der Bahn"
+"an der Kasse im Supermarkt",
+"bei der Deutschen Bahn"
 ],
 "a": 0,
 "x": "Viele Städte haben eine."
@@ -7421,9 +7421,9 @@
 {
 "q": "Warum versteht der Chef Bilals Ehrenamt gut?",
 "o": [
-"Er ist auch Feuerwehrmann.",
+"Er ist selbst seit Jahren Feuerwehrmann.",
 "Die Feuerwehr half ihm selbst im Keller.",
-"Er bekommt Geld dafür."
+"Er bekommt vom Staat Geld dafür."
 ],
 "a": 1,
 "x": "Letztes Jahr stand Wasser in seinem Keller."
@@ -7577,9 +7577,9 @@
 {
 "q": "Welche Aufgaben sind heute beliebt?",
 "o": [
-"Posten auf Lebenszeit",
+"Posten, die man sein Leben lang behält",
 "Aufgaben mit klarem Anfang und Ende",
-"Aufgaben mit viel Papier"
+"Aufgaben mit viel Papier und Sitzungen"
 ],
 "a": 1,
 "x": "Viele scheuen unbestimmte Verpflichtungen."
@@ -7597,8 +7597,8 @@
 {
 "q": "Wovor warnt der letzte Absatz?",
 "o": [
-"Es gibt zu viele Feste.",
-"Freiwillige arbeiten zu langsam.",
+"Im Dorf könnte es bald zu viele Feste geben.",
+"Freiwillige arbeiten langsamer als Angestellte.",
 "Freiwillige könnten staatliche Aufgaben ersetzen."
 ],
 "a": 2,
@@ -7762,8 +7762,8 @@
 {
 "q": "Was wird laut Text oft übersehen?",
 "o": [
-"wie teuer Hilfe ist",
-"dass niemand hilft",
+"wie viel Geld gute Hilfe kostet",
+"dass kaum noch jemand helfen will",
 "wie schwer es ist, Hilfe anzunehmen"
 ],
 "a": 2,
@@ -7936,7 +7936,7 @@
 {
 "q": "Was hat Nadia?",
 "o": [
-"Zahnschmerzen",
+"Zahnschmerzen und Husten",
 "Fieber und Kopfschmerzen",
 "einen kranken Arm"
 ],
@@ -8296,8 +8296,8 @@
 {
 "q": "Warum helfen Antibiotika meistens nicht?",
 "o": [
-"Sie sind zu teuer.",
-"Man nimmt sie zu spät.",
+"Sie sind für viele Leute zu teuer.",
+"Die meisten nehmen sie zu spät.",
 "Viren verursachen die Erkältung."
 ],
 "a": 2,
@@ -8306,9 +8306,9 @@
 {
 "q": "Was machte der Teamleiter?",
 "o": [
-"Er lobte ihn.",
+"Er lobte ihn vor allen Kollegen.",
 "Er schickte Ahmad nach Hause.",
-"Er rief den Arzt an."
+"Er rief sofort einen Arzt an."
 ],
 "a": 1,
 "x": "„Wir brauchen dich gesund.“"
@@ -8317,8 +8317,8 @@
 "q": "Wann soll man einen Hausarzt suchen?",
 "o": [
 "früh, bevor man krank ist",
-"erst bei Fieber",
-"nach einem Jahr"
+"erst, wenn man Fieber hat",
+"ein Jahr nach dem Umzug"
 ],
 "a": 0,
 "x": "Viele Praxen nehmen kaum neue Patienten auf."
@@ -8461,9 +8461,9 @@
 {
 "q": "Wie lange bekommt man bei Krankheit in der Regel vollen Lohn?",
 "o": [
-"drei Tage",
+"nur die ersten drei Tage",
 "bis zu sechs Wochen",
-"ein Jahr"
+"mindestens ein ganzes Jahr"
 ],
 "a": 1,
 "x": "Danach zahlt die Krankenkasse einen Teil."
@@ -8481,8 +8481,8 @@
 {
 "q": "Warum lohnt sich das für Betriebe nicht?",
 "o": [
-"Kranke bekommen mehr Lohn.",
-"Kranke brauchen neue Laptops.",
+"Kranke bekommen an diesen Tagen einen höheren Lohn.",
+"Kranke brauchen für die Arbeit zu Hause neue Laptops.",
 "Kranke machen mehr Fehler und stecken andere an."
 ],
 "a": 2,
@@ -8637,8 +8637,8 @@
 {
 "q": "Was kritisiert der Autor am ständigen Messen?",
 "o": [
-"Die Uhren sind ungenau.",
-"Bewegung ist ungesund.",
+"Die meisten Uhren messen sehr ungenau.",
+"Zu viel Bewegung ist ungesund.",
 "Krankheit erscheint dann als Versagen."
 ],
 "a": 2,
@@ -8647,9 +8647,9 @@
 {
 "q": "Welchen Nutzen räumt er ein?",
 "o": [
-"Uhren sind billig.",
+"Uhren sind heute billiger als ein Besuch beim Arzt.",
 "Manche entdecken eine Herzrhythmusstörung rechtzeitig.",
-"Man schläft ohne Zacken."
+"Wer eine Uhr trägt, schläft jede Nacht viel länger."
 ],
 "a": 1,
 "x": "Gegen Vorsorge hat er nichts."
@@ -8658,8 +8658,8 @@
 "q": "Was erfasst keine App?",
 "o": [
 "die Wohnung an der Durchgangsstraße",
-"die Schritte",
-"den Ruhepuls"
+"die Zahl der Schritte an einem Tag",
+"den Ruhepuls während der Nacht"
 ],
 "a": 0,
 "x": "Auch Einkommen und Zufall spielen eine Rolle."
@@ -8667,8 +8667,8 @@
 {
 "q": "Als was soll man die Uhr behandeln?",
 "o": [
-"als Arzt",
-"als Schmuck",
+"als Arzt, der alles entscheidet",
+"als Schmuck, den man gern zeigt",
 "als Messgerät, nicht als Gewissen"
 ],
 "a": 2,

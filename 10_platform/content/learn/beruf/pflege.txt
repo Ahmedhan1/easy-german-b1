@@ -129,7 +129,7 @@ w: niedrig | منخفض | low
 w: das Fieber | الحمّى | fever
 w: langsam aufstehen | ينهض ببطء | to get up slowly
 q: Was hatte Frau Schulz in der Nacht? | Ihr war schwindelig. | Sie hatte Fieber. | Sie hatte Bauchschmerzen. | «Mir war in der Nacht ein bisschen schwindelig.» | “Mir war in der Nacht ein bisschen schwindelig.”
-q: Wie ist der Blutdruck? | etwas niedrig | sehr hoch | normal | 105 على 65 «das ist etwas niedrig». | 105/65, “etwas niedrig”.
+q: Wie ist der Blutdruck? | etwas niedrig | viel zu hoch | ganz normal | 105 على 65 «das ist etwas niedrig». | 105/65, “etwas niedrig”.
 q: Was soll Frau Schulz tun? | langsam aufstehen und genug trinken | im Bett bleiben und nichts trinken | eine Tablette nehmen | «stehen Sie heute bitte langsam auf und trinken Sie genug» | “langsam aufstehen und genug trinken”
 
 @unit b-pf-schmerz | B1 | Schmerzen nach der Operation
@@ -154,8 +154,8 @@ w: das Schmerzmittel | مسكّن | painkiller
 w: das Kühlpack | كمّادة ثلج | cold pack
 w: nachfragen | يعاود السؤال ويتابع | to check back
 q: Wie stark sind die Schmerzen jetzt? | sieben | vier | zehn | «Ich würde sagen, sieben.» | “Ich würde sagen, sieben.”
-q: Wann tut es besonders weh? | wenn er das Bein bewegt | wenn er schläft | nach dem Essen | «besonders wenn ich das Bein bewege» | “besonders wenn ich das Bein bewege”
-q: Was macht die Pflegerin? | Sie bringt eine Tablette und ein Kühlpack. | Sie ruft sofort die Ärztin. | Sie gibt ihm eine Spritze. | «Ich hole die Tablette und lege Ihnen ein Kühlpack auf das Knie.» | She brings a tablet and a cold pack.
+q: Wann tut es besonders weh? | wenn er das Bein bewegt | wenn er lange schläft | direkt nach dem Essen | «besonders wenn ich das Bein bewege» | “besonders wenn ich das Bein bewege”
+q: Was macht die Pflegerin? | Sie bringt eine Tablette und ein Kühlpack. | Sie ruft sofort die Ärztin ins Zimmer. | Sie gibt ihm eine starke Spritze. | «Ich hole die Tablette und lege Ihnen ein Kühlpack auf das Knie.» | She brings a tablet and a cold pack.
 
 @unit b-pf-pflege | B1 | Hilfe bei der Körperpflege
 who: A=Pflegerin Mariam; B=Frau Wolf
@@ -208,7 +208,7 @@ w: das Bettgitter | سور السرير | bed rail
 w: der Feierabend | نهاية العمل | end of the working day
 q: Was muss Ahmed um vier Uhr machen? | nach den Schmerzen fragen | die Wunde verbinden | Herrn Becker etwas zu essen geben | «Bitte um vier noch einmal nachfragen.» | “Bitte um vier noch einmal nachfragen.”
 q: Was darf Herr Becker ab achtzehn Uhr? | Tee und Wasser trinken | normal essen | aufstehen und spazieren gehen | «Ab achtzehn Uhr Tee und Wasser, aber noch nichts essen.» | “Ab achtzehn Uhr Tee und Wasser.”
-q: Was hat das Team gegen den Sturz von Frau Wolf gemacht? | Bett tief gestellt und eine Sensormatte gelegt | das Bettgitter hochgemacht | ihr ein Schlafmittel gegeben | «Wir haben das Bett ganz tief gestellt und eine Sensormatte gelegt.» | Bed lowered and a sensor mat.
+q: Was hat das Team gegen den Sturz von Frau Wolf gemacht? | Bett tief gestellt und eine Sensormatte gelegt | das Bettgitter hochgemacht und die Tür geschlossen | ihr am Abend ein starkes Schlafmittel gegeben | «Wir haben das Bett ganz tief gestellt und eine Sensormatte gelegt.» | Bed lowered and a sensor mat.
 
 @unit b-pf-visite | B1 | Bei der Visite
 who: A=Dr. Neumann; B=Pfleger Omar
@@ -233,7 +233,7 @@ w: das Blutbild | صورة دم | blood count
 w: Blut abnehmen | يسحب دم | to take blood
 q: Was passiert mit der Infusion? | Sie wird heute abgesetzt. | Sie läuft weiter. | Sie bekommt eine zweite. | «Dann setzen wir die Infusion heute ab.» | “Dann setzen wir die Infusion heute ab.”
 q: Wie bekommt Frau Schulz die Blutdrucktablette ab morgen? | die halbe Dosis | die doppelte Dosis | gar nicht mehr | «aber nur die halbe Dosis» | “nur die halbe Dosis”
-q: Was bedeutet „nüchtern abnehmen“? | Blut abnehmen, bevor die Patientin isst | Blut am Abend abnehmen | Blut zweimal abnehmen | nüchtern = دون أكل. | nüchtern = before eating.
+q: Was bedeutet „nüchtern abnehmen“? | Blut abnehmen, bevor die Patientin isst | Blut abnehmen, wenn die Patientin schläft | Blut an einem Tag zweimal abnehmen | nüchtern = دون أكل. | nüchtern = before eating.
 
 @unit b-pf-sturz | B1 | Ein Sturz im Zimmer
 who: A=Pflegerin Lina; B=Herr Schmidt
@@ -282,7 +282,7 @@ w: die Besuchszeit | موعد الزيارة | visiting hours
 w: die Schweigepflichtentbindung | تصريح بالإفصاح عن المعلومات | release from confidentiality
 q: Warum gibt die Pflegerin keine Auskunft? | wegen des Datenschutzes | weil sie keine Zeit hat | weil die Operation noch läuft | «Es geht um den Datenschutz Ihres Vaters.» | “Es geht um den Datenschutz Ihres Vaters.”
 q: Was schlägt die Pflegerin vor? | Sie bringt dem Vater das Telefon. | Der Sohn soll morgen wieder anrufen. | Die Ärztin ruft zurück. | «Ich kann ihm aber gern das Telefon ans Bett bringen» | She brings the phone to the father.
-q: Wann darf die Pflegerin in Zukunft Auskunft geben? | wenn der Vater eine Entbindung von der Schweigepflicht unterschreibt | wenn der Sohn ins Krankenhaus kommt | nie | «Wenn Ihr Vater eine Schweigepflichtentbindung unterschreibt…» | After the father signs a release.
+q: Wann darf die Pflegerin in Zukunft Auskunft geben? | wenn der Vater eine Entbindung von der Schweigepflicht unterschreibt | wenn der Sohn selbst ins Krankenhaus kommt und seinen Ausweis zeigt | wenn die Ärztin am nächsten Morgen die Visite beendet hat | «Wenn Ihr Vater eine Schweigepflichtentbindung unterschreibt…» | After the father signs a release.
 
 @task b-pf-bericht | B1 | Pflegebericht schreiben
 t.ar: اكتب تقرير تمريض قصيرًا (5–7 جمل) عن Herr Schmidt بعد السقوط: الساعة، ماذا حدث، مكان الألم، العلامات الحيوية، ماذا فعلت، ومن أبلغت. يُكتب التقرير في ألمانيا بجمل قصيرة وموضوعية، بدون رأيك الشخصي.

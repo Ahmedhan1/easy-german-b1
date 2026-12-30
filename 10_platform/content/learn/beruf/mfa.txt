@@ -80,8 +80,8 @@ w: pieksen | يغرز الإبرة | to prick
 w: das Röhrchen | أنبوبة التحليل | tube
 w: auffällig | شيء غير طبيعي | abnormal
 q: Was hat Herr Okafor heute getrunken? | ein Glas Wasser | einen Kaffee | nichts | «nur ein Glas Wasser» | Only a glass of water.
-q: Warum soll er sich hinlegen? | Ihm wird bei Blut manchmal schlecht. | Er ist sehr müde. | Er hat Rückenschmerzen. | «Mir wird bei Blut manchmal schlecht.» | He sometimes feels faint at the sight of blood.
-q: Wann ruft die Ärztin an? | wenn der Befund auffällig ist | immer nach drei Tagen | morgen früh | «Die Ärztin ruft Sie an, wenn etwas auffällig ist.» | Only if something is abnormal.
+q: Warum soll er sich hinlegen? | Ihm wird bei Blut manchmal schlecht. | Er ist nach der Arbeit sehr müde. | Er hat starke Rückenschmerzen. | «Mir wird bei Blut manchmal schlecht.» | He sometimes feels faint at the sight of blood.
+q: Wann ruft die Ärztin an? | wenn der Befund auffällig ist | auf jeden Fall nach drei Tagen | gleich morgen früh um acht | «Die Ärztin ruft Sie an, wenn etwas auffällig ist.» | Only if something is abnormal.
 
 @unit b-mfa-rezept | B1 | Rezept und Überweisung am Empfang
 who: A=Frau Vogel (MFA); B=Herr Öztürk (Patient)
@@ -105,6 +105,6 @@ w: einlösen | يصرف | to redeem
 w: die Überweisung, -en | التحويل إلى طبيب آخر | referral
 w: gültig | ساري | valid
 w: das Quartal | ربع السنة | quarter
-q: Wo löst Herr Öztürk das E-Rezept ein? | in der Apotheke mit seiner Karte | am Empfang | beim Orthopäden | «Sie können es mit der Karte direkt in der Apotheke einlösen.» | At the pharmacy with his card.
-q: Wer macht den Termin beim Orthopäden? | Herr Öztürk selbst | Frau Vogel | die Ärztin | «Muss ich da selbst einen Termin machen?» – «Ja.» | He does it himself.
+q: Wo löst Herr Öztürk das E-Rezept ein? | in der Apotheke mit seiner Karte | am Empfang der Praxis | beim Orthopäden mit seinem Ausweis | «Sie können es mit der Karte direkt in der Apotheke einlösen.» | At the pharmacy with his card.
+q: Wer macht den Termin beim Orthopäden? | Herr Öztürk selbst | Frau Vogel am Empfang | die Ärztin selbst | «Muss ich da selbst einen Termin machen?» – «Ja.» | He does it himself.
 q: Bis wann ist die Überweisung gültig? | bis Ende März | eine Woche | ein Jahr | «Bis zum Ende des Quartals, also bis Ende März.» | Until the end of March.

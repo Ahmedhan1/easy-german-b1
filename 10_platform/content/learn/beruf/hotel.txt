@@ -51,7 +51,7 @@ w: der Stock | الدور | floor
 w: das Gepäck | الحقائب | luggage
 w: der Aufenthalt | الإقامة | stay
 q: Wie lange bleibt Herr Novak? | drei Nächte | eine Woche | eine Nacht | «für drei Nächte» | Three nights.
-q: Wo gibt es Frühstück? | im Restaurant im ersten Stock | auf dem Zimmer | im Erdgeschoss | «im Restaurant im ersten Stock» | In the restaurant on the first floor.
+q: Wo gibt es Frühstück? | im Restaurant im ersten Stock | auf dem Zimmer ab sieben Uhr | im Café im Erdgeschoss | «im Restaurant im ersten Stock» | In the restaurant on the first floor.
 q: Wo steht das WLAN-Passwort? | auf der Zimmerkarte | auf dem Meldeschein | an der Rezeption | «Das Passwort steht auf der Zimmerkarte.» | On the key card.
 
 @unit b-ho-beschwerde | B1 | Eine Beschwerde an der Rezeption
@@ -75,8 +75,8 @@ w: der Innenhof | الفناء الداخلي | courtyard
 w: ohne Aufpreis | بدون تكلفة إضافية | at no extra charge
 w: der Haustechniker | فنّي الصيانة | maintenance technician
 w: einladen | يدعو | to invite
-q: Warum konnte Herr Novak nicht schlafen? | Es war laut wegen einer Feier im Festsaal. | Das Bett war unbequem. | Er war krank. | «Mein Zimmer liegt direkt über dem Festsaal.» | The party in the function room below was loud.
-q: Was bietet die Rezeptionistin an? | ein ruhiges Zimmer ohne Aufpreis | Geld zurück | ein Frühstück im Zimmer | «ein ruhiges Zimmer zum Innenhof … ohne Aufpreis» | A quiet room at no extra cost.
+q: Warum konnte Herr Novak nicht schlafen? | Es war laut wegen einer Feier im Festsaal. | Das Bett war zu weich und unbequem. | Er war krank und hatte Fieber. | «Mein Zimmer liegt direkt über dem Festsaal.» | The party in the function room below was loud.
+q: Was bietet die Rezeptionistin an? | ein ruhiges Zimmer ohne Aufpreis | die Hälfte des Geldes zurück | ein Frühstück im Zimmer | «ein ruhiges Zimmer zum Innenhof … ohne Aufpreis» | A quiet room at no extra cost.
 q: Was macht der Haustechniker? | Er repariert die Klimaanlage. | Er macht die Musik leiser. | Er trägt das Gepäck. | الفنّي ذاهب إلى الغرفة القديمة بسبب التكييف. | He goes to the old room because of the air conditioning.
 
 @unit b-ho-fruehstueck | A2 | Am Frühstücksbuffet

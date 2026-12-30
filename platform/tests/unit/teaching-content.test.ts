@@ -63,6 +63,43 @@ describe("teaching content", () => {
     }
   });
 
+  it("does not give the right answer away by its length", () => {
+    // A right answer that is a third longer than every other one can be guessed without reading the question.
+    const banks = [
+      ["../../content/magazine/bank.json", 0.03],
+      ["beruf.json", 0.03],
+      ["reading.json", 0.12],
+      ["listening.json", 0.12],
+      ["exams.json", 0.12],
+      ["fun.json", 0.05],
+    ] as const;
+    for (const [file, most] of banks) {
+      const choices: [string[], number][] = [];
+      const collect = (value: unknown): void => {
+        if (Array.isArray(value)) {
+          const [, options, right] = value;
+          if (Array.isArray(options) && typeof right === "number") choices.push([options, right]);
+          value.forEach(collect);
+        } else if (value && typeof value === "object") {
+          const { o, a } = value as { o?: unknown; a?: unknown };
+          if (Array.isArray(o) && typeof a === "number") choices.push([o, a]);
+          Object.values(value).forEach(collect);
+        }
+      };
+      collect(read(file));
+      const words = choices.filter(
+        ([options]) => options.length > 1 && options.every((one) => typeof one === "string"),
+      );
+      const obvious = words.filter(([options, right]) => {
+        const others = options.filter((_, index) => index !== right).map((one) => one.length);
+        const length = options[right]?.length ?? 0;
+        return length > 12 && length > 1.3 * Math.max(...others);
+      });
+      expect(words.length, file).toBeGreaterThan(100);
+      expect(obvious.length / words.length, `${file}: ${obvious.length} of ${words.length}`).toBeLessThanOrEqual(most);
+    }
+  });
+
   it("offers no reading answer that another answer already contains", () => {
     // „ein Foto und seinen Pass“ next to „seinen Pass“: both are wrong for the same reason, so only one choice is left
     const small = new Set(

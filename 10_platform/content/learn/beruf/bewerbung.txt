@@ -51,7 +51,7 @@ w: der Helfer | مساعد | assistant, helper
 w: übersetzt | مترجم | translated
 w: ein Gespräch führen | يعمل مقابلة | to hold an interview
 q: Welches Zertifikat hat Mohamed? | B1 | B2 | A2 | «Ich habe das B1-Zertifikat vom Goethe-Institut» | B1.
-q: Welche Erfahrung hat er? | ein halbes Jahr als Helfer im Krankenhaus | zwei Jahre als Krankenpfleger | keine | «ich habe ein halbes Jahr in einem Krankenhaus in Kairo als Helfer gearbeitet» | Six months as a hospital assistant.
+q: Welche Erfahrung hat er? | ein halbes Jahr als Helfer im Krankenhaus | zwei Jahre als Krankenpfleger in einer Klinik | noch keine Erfahrung in diesem Beruf | «ich habe ein halbes Jahr in einem Krankenhaus in Kairo als Helfer gearbeitet» | Six months as a hospital assistant.
 q: Wie finden die Gespräche statt? | online per Video | im Klinikum in Deutschland | am Telefon | «Die Gespräche führen wir online per Video.» | Online by video.
 
 @unit b-bw-gespraech | B1 | Das Vorstellungsgespräch
@@ -79,9 +79,9 @@ w: die Einarbeitung | فترة التعلّم في البداية | induction
 w: das Wohnheim | سكن الطلاب / المتدربين | hall of residence
 w: die Praxisanleitung | المشرف/ة العملي/ة | practical instructor
 w: Bescheid bekommen | يصله رد | to get an answer
-q: Warum möchte Mohamed in der Pflege arbeiten? | Er arbeitet gern mit Menschen und möchte helfen. | Er verdient dort viel Geld. | Seine Eltern wollen das. | «Ich arbeite gern mit Menschen und möchte ihnen helfen» | He likes working with people and helping them.
+q: Warum möchte Mohamed in der Pflege arbeiten? | Er arbeitet gern mit Menschen und möchte helfen. | Er verdient dort mehr Geld als in seinem alten Beruf. | Seine Eltern arbeiten auch beide in der Pflege. | «Ich arbeite gern mit Menschen und möchte ihnen helfen» | He likes working with people and helping them.
 q: Wie viel kostet ein Zimmer im Wohnheim? | etwa 300 € im Monat | etwa 500 € im Monat | nichts | «das Zimmer kostet etwa dreihundert Euro im Monat» | About €300 a month.
-q: Wann bekommt Mohamed eine Antwort? | spätestens in zwei Wochen | morgen | in zwei Monaten | «Spätestens in zwei Wochen bekommen Sie Bescheid.» | Within two weeks at the latest.
+q: Wann bekommt Mohamed eine Antwort? | spätestens in zwei Wochen | schon morgen früh | frühestens in zwei Monaten | «Spätestens in zwei Wochen bekommen Sie Bescheid.» | Within two weeks at the latest.
 
 @task b-bw-anschreiben | B1 | Anschreiben für eine Ausbildung
 t.ar: اكتب خطاب تحفيز قصيرًا (Anschreiben) من 8 إلى 10 جمل لمستشفى في ألمانيا من أجل مكان Ausbildung تمريض: من أنت، وعلى ماذا تقدّم، ومتى، ولماذا التمريض، وخبرتك، ومستواك في الألمانية، وجملة في النهاية تطلب فيها مقابلة.

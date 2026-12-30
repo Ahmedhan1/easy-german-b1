@@ -164,7 +164,7 @@ Q rf | Teebeutel kommen in den Restmüll. | f | أكياس الشاي تذهب �
 Q mc | Warum darf man Glas nicht am Abend spät einwerfen? | Die Container sind dann voll. ; *Das Einwerfen ist laut. ; Dann kommt die Müllabfuhr. | «Weil das Einwerfen laut ist …». | «Weil das Einwerfen laut ist …».
 Q mc | Was ist Pfand? | ein Rabatt im Supermarkt ; *Geld, das man für leere Flaschen zurückbekommt ; eine Strafe, die man für falsch getrennten Müll zahlt | تدفعه عند الشراء ويعود إليك عندما تعيد الزجاجة. | You pay it when buying and get it back when returning the bottle.
 Q rf | Restmüll ist teurer als Papier oder Verpackungen. | r | «Außerdem kostet Restmüll mehr Geld …». | «Außerdem kostet Restmüll mehr Geld …».
-Q mc | Wo findet man, wann welche Tonne geleert wird? | im Supermarkt ; *im Abfallkalender der Stadt ; auf der Flasche | «… den Abfallkalender der Stadt lesen. Dort steht genau …». | «… den Abfallkalender der Stadt lesen. Dort steht genau …».
+Q mc | Wo findet man, wann welche Tonne geleert wird? | in jedem Supermarkt der Stadt ; *im Abfallkalender der Stadt ; auf dem Etikett der Flasche | «… den Abfallkalender der Stadt lesen. Dort steht genau …». | «… den Abfallkalender der Stadt lesen. Dort steht genau …».
 
 @text b2-homeoffice
 lv B2
@@ -210,12 +210,12 @@ Das Verfahren erfordert Geduld. Man muss Zeugnisse, Fächerübersichten und Nach
 
 Erfahrene Beraterinnen raten, sich frühzeitig zu informieren. Das offizielle Portal „Anerkennung in Deutschland“ bietet einen sogenannten Anerkennungs-Finder, der zeigt, welche Stelle für welchen Beruf und welchen Ort zuständig ist. Außerdem gibt es kostenlose Beratungsangebote, auch telefonisch. Vorsicht ist dagegen bei privaten Vermittlern geboten, die eine schnelle Anerkennung gegen hohe Gebühren versprechen: Über die Anerkennung entscheidet allein die zuständige deutsche Behörde.
 ---
-Q mc | Was ist ein reglementierter Beruf? | ein Beruf ohne Ausbildung ; *ein Beruf, für den man eine staatliche Erlaubnis braucht ; ein Beruf, den nur Deutsche ausüben dürfen | «Berufe, die man nur mit einer staatlichen Erlaubnis ausüben darf». | «jobs you may only do with state permission».
+Q mc | Was ist ein reglementierter Beruf? | ein Beruf, den man ganz ohne Ausbildung ausüben darf ; *ein Beruf, für den man eine staatliche Erlaubnis braucht ; ein Beruf, den nur deutsche Staatsbürger ausüben dürfen | «Berufe, die man nur mit einer staatlichen Erlaubnis ausüben darf». | «jobs you may only do with state permission».
 Q rf | Für nicht reglementierte Berufe ist die Anerkennung immer Pflicht. | f | ليست إجبارية (nicht vorgeschrieben)، لكنها قد تكون مفيدة. | Not compulsory (nicht vorgeschrieben), but can be useful.
 Q mc | Was passiert, wenn die Stelle wesentliche Unterschiede feststellt? | Der Abschluss wird abgelehnt. ; *Ein Bescheid beschreibt, was fehlt. ; Man muss die ganze Ausbildung wiederholen. | «… nicht abgelehnt, sondern es wird ein Bescheid erstellt, der die fehlenden Teile beschreibt». | «… not rejected; a notice describes the missing parts».
 Q mc | Wie kann man fehlende Teile ausgleichen? | nur durch ein vollständiges neues Studium an einer deutschen Hochschule ; *durch Berufserfahrung, eine Prüfung oder eine Anpassungsmaßnahme ; durch eine höhere Gebühr | «… durch Berufserfahrung, eine Kenntnisprüfung oder eine Anpassungsmaßnahme ausgleichen». | «… through work experience, an exam or an adaptation measure».
 Q rf | Man kann den Antrag oft schon aus dem Ausland stellen. | r | «… kann den Antrag in vielen Fällen bereits von dort aus stellen». | «… can often apply from abroad».
-Q mc | Wer entscheidet über die Anerkennung? | private Vermittler ; der Arbeitgeber ; *die zuständige deutsche Behörde | «Über die Anerkennung entscheidet allein die zuständige deutsche Behörde». | «Only the responsible German authority decides».
+Q mc | Wer entscheidet über die Anerkennung? | private Vermittler im Ausland ; der künftige Arbeitgeber ; *die zuständige deutsche Behörde | «Über die Anerkennung entscheidet allein die zuständige deutsche Behörde». | «Only the responsible German authority decides».
 Q mc | Was bedeutet hier „gleichwertig“? | *genauso viel wert ; billiger ; schwieriger | gleichwertig = بنفس القيمة/المستوى. | gleichwertig = of equal value.
 
 @text a1-markt
@@ -317,10 +317,10 @@ Q mc | Was braucht man laut Text bei der Wohnungssuche in Großstädten vor alle
 Q mc | Warum ist die Suche für Neuankömmlinge besonders schwierig? | Sie sprechen kein Deutsch und können deshalb keine einzige Anzeige verstehen. ; *Sie haben oft noch keine Gehaltsnachweise oder Bewertungen von Vermietern. ; Sie dürfen keine Wohnung mieten. | «da sie häufig noch keine Gehaltsnachweise oder Bewertungen früherer Vermieter vorlegen können». | «noch keine Gehaltsnachweise oder Bewertungen früherer Vermieter».
 Q rf | Ein Grund für den Mangel ist, dass zu wenig gebaut wird. | r | «Andererseits wird nicht genug gebaut». | «Andererseits wird nicht genug gebaut».
 Q mc | Warum braucht man heute mehr Wohnungen als früher? | Weil die Wohnungen größer sind. ; *Weil viele Menschen allein leben. ; Weil weniger gebaut wird. | «dass viele Menschen allein leben und daher mehr Wohnungen benötigt werden». | «viele Menschen allein leben und daher mehr Wohnungen benötigt werden».
-Q mc | Was machen viele Familien mit Kindern? | Sie ziehen in die Innenstadt. ; *Sie ziehen an den Stadtrand oder ins Umland. ; Sie wohnen in Wohngemeinschaften. | «ziehen deshalb häufig an den Stadtrand oder ins Umland». | «ziehen … an den Stadtrand oder ins Umland».
+Q mc | Was machen viele Familien mit Kindern? | Sie kaufen Wohnungen in der Innenstadt. ; *Sie ziehen an den Stadtrand oder ins Umland. ; Sie ziehen in große Wohngemeinschaften. | «ziehen deshalb häufig an den Stadtrand oder ins Umland». | «ziehen … an den Stadtrand oder ins Umland».
 Q rf | Alle sind sich einig, dass der Staat mehr Sozialwohnungen bauen soll. | f | توجد آراء مختلفة: البعض يريد أن تبني الدولة، والبعض يرى أن قواعد أقل أفضل. | Opinions differ: some want more state building, others want fewer rules.
 Q mc | Was empfiehlt der Text Neuankömmlingen? | nur in Großstädten suchen und dort möglichst schnell eine Wohnung kaufen ; *mit einer Wohngemeinschaft anfangen und auch in kleineren Städten suchen ; ein Haus kaufen | «Eine Wohngemeinschaft ist … die einfachste Lösung … auch in kleineren Städten zu suchen». | «Eine Wohngemeinschaft … auch in kleineren Städten zu suchen».
-Q mc | Was bedeutet „etwas in Kauf nehmen“ im Text? | etwas kaufen ; *einen Nachteil akzeptieren ; etwas verkaufen | «lange Arbeitswege in Kauf nehmen» = يقبل بعيب من أجل مصلحة أكبر. | «lange Arbeitswege in Kauf nehmen» = accept a disadvantage.
+Q mc | Was bedeutet „etwas in Kauf nehmen“ im Text? | etwas günstig einkaufen ; *einen Nachteil akzeptieren ; etwas teuer verkaufen | «lange Arbeitswege in Kauf nehmen» = يقبل بعيب من أجل مصلحة أكبر. | «lange Arbeitswege in Kauf nehmen» = accept a disadvantage.
 
 @text a1-geburtstag
 lv A1
@@ -341,7 +341,7 @@ Die Gäste essen, trinken und erzählen. Anna findet die Falafel super. „Kanns
 Um elf Uhr gehen die Gäste nach Hause. Yasmin ist müde, aber glücklich. Sie denkt: Berlin ist jetzt mein Zuhause.
 ---
 Q mc | Wie alt ist Yasmin heute? | 23 Jahre ; *30 Jahre ; 33 Jahre | «Sie ist jetzt dreißig Jahre alt». | «Sie ist jetzt dreißig Jahre alt».
-Q mc | Wo arbeitet Yasmin? | in einem Büro ; *in einer Bäckerei ; in einem Café | «Sie arbeitet in einer Bäckerei». | «Sie arbeitet in einer Bäckerei».
+Q mc | Wo arbeitet Yasmin? | in einem Büro im Zentrum ; *in einer Bäckerei ; in einem Café | «Sie arbeitet in einer Bäckerei». | «Sie arbeitet in einer Bäckerei».
 Q rf | Yasmin backt den Kuchen. | f | الجارة Frau Schmidt هي التي صنعت الكعكة. | The neighbour, Frau Schmidt, bakes the cake.
 Q mc | Was bringt Tarek mit? | Blumen ; Kuchen ; *ein Buch | «Tarek bringt ein Buch auf Deutsch». | «Tarek bringt ein Buch auf Deutsch».
 Q rf | Anna möchte das Rezept für die Falafel. | r | «Kannst du mir das Rezept geben?» | «Kannst du mir das Rezept geben?»
@@ -396,7 +396,7 @@ Q rf | Rania hat vorher noch nie in einem Büro gearbeitet. | f | عملت 6 س�
 Q mc | Wer ist Thomas? | Ranias Chef ; *ein Kollege, der ihr hilft ; ein Kunde aus Freiburg | Pate = زميل مسؤول يساعدها. | A colleague who helps her as a mentor (Pate).
 Q mc | Was ist in der Firma anders als in Ranias altem Job? | Die Pausen sind länger. ; *Fast alle duzen sich, auch die Chefin. ; Besprechungen dauern sehr lange. | «Fast alle duzen sich, auch die Chefin». | «Fast alle duzen sich, auch die Chefin».
 Q rf | Bei Fragen gehen die Kollegen meistens direkt ins Büro des anderen. | f | يكتبون رسالة قصيرة في Team-Chat بدل أن يذهبوا إلى المكتب. | They usually write a short message in the team chat.
-Q mc | Warum ist das Telefonieren schwer für Rania? | Das Telefon funktioniert nicht gut. ; *Die Kunden sprechen schnell und manchmal Dialekt. ; Sie darf kein Deutsch sprechen. | «Die Kunden sprechen schnell, manchmal mit badischem Dialekt». | Customers speak fast and sometimes in dialect.
+Q mc | Warum ist das Telefonieren schwer für Rania? | Das Telefon im Büro funktioniert nicht gut. ; *Die Kunden sprechen schnell und manchmal Dialekt. ; Sie darf am Telefon nur Englisch sprechen. | «Die Kunden sprechen schnell, manchmal mit badischem Dialekt». | Customers speak fast and sometimes in dialect.
 Q mc | Was rät Thomas ihr? | Sie soll nicht mehr telefonieren und nur E-Mails schreiben. ; *Sie soll nachfragen und am Ende alles wiederholen. ; Sie soll einen Telefonkurs machen. | «nicht schämen nachzufragen … die wichtigsten Informationen noch einmal wiederholen». | Ask again and repeat the key information at the end.
 Q rf | Frau Becker ist mit Ranias erster Woche zufrieden. | r | «Die Chefin war sehr zufrieden». | «Die Chefin war sehr zufrieden».
 

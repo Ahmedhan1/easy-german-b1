@@ -51,8 +51,8 @@ w: ins Ausland | للخارج | abroad
 w: günstiger | أرخص | cheaper
 w: gelten | يسري | to apply, be valid
 w: die Bestätigung | التأكيد | confirmation
-q: Warum ruft Herr Becker an? | Die Rechnung ist höher als sonst. | Sein Internet geht nicht. | Er will kündigen. | «Meine Rechnung ist diesen Monat viel höher als sonst.» | His bill is higher than usual.
-q: Was fragt Frau Hassan zuerst? | Kundennummer und Geburtsdatum | die Adresse | die Telefonnummer | التأكد من الهوية أولًا: «Kundennummer und Ihr Geburtsdatum» | Customer number and date of birth first.
+q: Warum ruft Herr Becker an? | Die Rechnung ist höher als sonst. | Sein Internet geht seit gestern nicht. | Er will seinen Vertrag kündigen. | «Meine Rechnung ist diesen Monat viel höher als sonst.» | His bill is higher than usual.
+q: Was fragt Frau Hassan zuerst? | Kundennummer und Geburtsdatum | Adresse und Telefonnummer | Name und E-Mail-Adresse | التأكد من الهوية أولًا: «Kundennummer und Ihr Geburtsdatum» | Customer number and date of birth first.
 q: Ab wann gilt die Auslandsoption? | ab dem nächsten Monat | sofort | ab nächster Woche | «Ab dem nächsten Monat.» | From next month.
 
 @unit b-cc-stoerung | B1 | Das Internet geht nicht
@@ -102,9 +102,9 @@ w: kostenlos | مجانًا | free of charge
 w: der Anschluss | الخط / التوصيلة | connection
 w: notieren | يسجّل | to note down
 w: schriftlich | مكتوب | in writing
-q: Warum ist Herr Wagner so verärgert? | Er musste lange warten und es gibt oft Probleme. | Die Rechnung ist falsch. | Er ist umgezogen. | «seit zwanzig Minuten in der Warteschleife» و«das dritte Mal in diesem Monat» | Long wait and repeated problems.
+q: Warum ist Herr Wagner so verärgert? | Er musste lange warten und es gibt oft Probleme. | Die Rechnung ist falsch und viel zu hoch. | Er ist umgezogen und hat noch kein Internet. | «seit zwanzig Minuten in der Warteschleife» و«das dritte Mal in diesem Monat» | Long wait and repeated problems.
 q: Wie lang ist die Kündigungsfrist? | ein Monat | drei Monate | eine Woche | «mit einem Monat Frist» | One month.
-q: Was möchte Herr Wagner am Ende? | das Angebot schriftlich per E-Mail | sofort kündigen | einen neuen Vertrag | «Aber bitte schicken Sie mir das schriftlich.» | The offer in writing.
+q: Was möchte Herr Wagner am Ende? | das Angebot schriftlich per E-Mail | die sofortige Kündigung per Post | einen neuen Vertrag mit neuem Gerät | «Aber bitte schicken Sie mir das schriftlich.» | The offer in writing.
 
 @task b-cc-notiz | B1 | Eine Gesprächsnotiz im System
 t.ar: اكتب ملاحظة قصيرة (4–5 جمل) في نظام العملاء عن مكالمة Herr Wagner: المشكلة، الطلب، العرض، وما اتفقتما عليه.

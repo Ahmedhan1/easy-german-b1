@@ -46,7 +46,7 @@ w: das Brett | لوح التقطيع | chopping board
 w: verwechseln | يخلط بين شيئين | to mix up
 q: Was hat die Dame an Tisch sieben? | eine Nussallergie | eine Sesamallergie | keine Allergie | «Eine Dame hat eine Nussallergie!» | A nut allergy.
 q: Was nimmt Malik statt der Cashewkerne? | Sesam | Erdnüsse | nichts | «Ich nehme stattdessen Sesam.» | Sesame.
-q: Wozu ist der rote Zettel? | damit niemand die Teller verwechselt | damit der Gast bezahlt | damit das Essen warm bleibt | «damit niemand die Teller verwechselt» | So nobody mixes up the plates.
+q: Wozu ist der rote Zettel? | damit niemand die Teller verwechselt | damit der Gast schneller bezahlt | damit das Essen warm bleibt | «damit niemand die Teller verwechselt» | So nobody mixes up the plates.
 
 @unit b-ko-misenplace | A2 | Mise en place am Morgen
 who: A=Frau Berger (Küchenchefin); B=Amir (Azubi)
@@ -119,9 +119,9 @@ w: rutschfest | لا ينزلق | non-slip
 w: das Regal | الرف | shelf
 w: anprobieren | يجرّب (الملابس) | to try on
 w: günstiger | أرخص | cheaper
-q: Warum braucht die Kundin bequeme Schuhe? | Sie steht bei der Arbeit den ganzen Tag. | Sie läuft einen Marathon. | Sie hat Rückenschmerzen. | «Ich stehe den ganzen Tag.» | She stands all day at work.
+q: Warum braucht die Kundin bequeme Schuhe? | Sie steht bei der Arbeit den ganzen Tag. | Sie läuft im Herbst einen Marathon. | Sie hat seit Wochen Rückenschmerzen. | «Ich stehe den ganzen Tag.» | She stands all day at work.
 q: Wo findet Yusuf Größe 39? | im Lager | im Regal | in einem anderen Geschäft | «Ich schaue gern im Lager nach.»، ثم وجده. | In the stockroom.
-q: Wie viel kosten die Schuhe diese Woche? | 20 % weniger als 79 € | 79 € | 59 € plus 20 % | «Neunundsiebzig Euro, diese Woche zwanzig Prozent günstiger.» | 20 % off €79.
+q: Wie viel kosten die Schuhe diese Woche? | 20 % weniger als 79 € | genau 79 € wie immer | 59 € und dazu 20 % | «Neunundsiebzig Euro, diese Woche zwanzig Prozent günstiger.» | 20 % off €79.
 
 @unit b-ha-umtausch | B1 | Umtausch an der Kasse
 who: A=Frau Wolf (Kundin); B=Lukas (Azubi)
@@ -147,7 +147,7 @@ w: der Gutschein, -e | القسيمة | voucher
 w: der Mangel | العيب | defect
 q: Warum bringt Frau Wolf die Jacke zurück? | Sie ist zu klein. | Sie hat einen Mangel. | Die Farbe gefällt ihr nicht. | «Sie ist mir leider zu klein.» | It is too small.
 q: Wie lange kann man in diesem Geschäft umtauschen? | 14 Tage | 9 Tage | 3 Werktage | «innerhalb von vierzehn Tagen umtauschen» | 14 days.
-q: Was bekommt man bei Umtausch ohne Mangel? | einen Gutschein oder neue Ware | das Geld zurück | nichts | «nur einen Gutschein oder eine neue Ware» | A voucher or new goods.
+q: Was bekommt man bei Umtausch ohne Mangel? | einen Gutschein oder neue Ware | immer das ganze Geld zurück | nichts, Umtausch ist verboten | «nur einen Gutschein oder eine neue Ware» | A voucher or new goods.
 
 @field logistik | truck | A2–B1 | Fachkraft für Lagerlogistik | المخازن واللوجستيات (Fachkraft für Lagerlogistik) | Warehouse logistics
 x.ar: Ausbildung مزدوجة 3 سنوات (أو سنتان لـ Fachlagerist). استلام البضاعة، وفحصها، وتخزينها، وتجهيز الطلبات، والشحن، وقيادة الـ Gabelstapler بعد التدريب. العمل عملي، والأمان فيه أهم شيء.
@@ -221,7 +221,7 @@ w: der Gang, Gänge | الممر | aisle
 w: die Fehlmenge | كمية ناقصة | shortage
 w: die Warnweste | السترة العاكسة | high-visibility vest
 q: Was scannt Daniel zuerst? | den Auftrag | den Artikel | das Paket | «Du scannst zuerst den Auftrag.» | The order.
-q: Was macht Daniel, wenn das Fach leer ist? | Er drückt auf „Fehlmenge“ und sagt Bescheid. | Er nimmt einen anderen Artikel. | Er wartet eine Stunde. | «Dann drückst du auf „Fehlmenge“ und sagst mir Bescheid.» | He presses "shortage" and tells her.
+q: Was macht Daniel, wenn das Fach leer ist? | Er drückt auf „Fehlmenge“ und sagt Bescheid. | Er nimmt einfach einen ähnlichen Artikel. | Er wartet eine Stunde und sucht weiter. | «Dann drückst du auf „Fehlmenge“ und sagst mir Bescheid.» | He presses "shortage" and tells her.
 q: Was ist am Anfang wichtiger? | Genauigkeit | Tempo | Pausen | «Genauigkeit ist wichtiger als Tempo.» | Accuracy.
 
 @field kfz | car | B1 | Kfz-Mechatroniker/in | ميكانيكا وكهرباء السيارات (Kfz-Mechatroniker) | Car mechatronics technician
@@ -271,7 +271,7 @@ w: der Auftrag | أمر العمل | work order
 w: voraussichtlich | غالبًا / متوقع | probably
 q: Was ist das Problem? | Die Bremsen quietschen. | Der Motor startet nicht. | Ein Reifen ist kaputt. | «Mein Auto macht beim Bremsen so ein komisches Quietschen.» | The brakes squeak.
 q: Wie viel kostet es, wenn auch die Scheiben kaputt sind? | ungefähr 400 € | ungefähr 200 € | 16 € | «eher vierhundert» | About €400.
-q: Was möchte die Kundin? | einen Anruf vor der Reparatur | ein Ersatzauto | sofort bezahlen | «Rufen Sie mich bitte an, bevor Sie etwas reparieren?» | A call before any repair.
+q: Was möchte die Kundin? | einen Anruf vor der Reparatur | ein Ersatzauto für eine Woche | die Rechnung sofort bezahlen | «Rufen Sie mich bitte an, bevor Sie etwas reparieren?» | A call before any repair.
 
 @unit b-kfz-anruf | A2 | Das Auto ist fertig
 who: A=Frau Schulz (Kundin); B=Kerem (Azubi)
@@ -295,6 +295,6 @@ w: die Inspektion | الصيانة الدورية | service
 w: der Bremsbelag, -beläge | بطانة المكابح | brake pad
 w: abgenutzt | مستهلك | worn
 w: die Erlaubnis | الإذن | permission
-q: Was hat die Werkstatt schon gemacht? | die Inspektion und den Ölwechsel | neue Bremsbeläge | nichts | «Wir haben die Inspektion gemacht und das Öl gewechselt.» | The service and the oil change.
-q: Warum hat die Werkstatt die Bremsbeläge noch nicht gewechselt? | Sie hatte keine Erlaubnis von der Kundin. | Sie hatte keine Teile. | Die Bremsen waren in Ordnung. | «ohne Ihre Erlaubnis machen wir das nicht» | They had no permission from the customer.
+q: Was hat die Werkstatt schon gemacht? | die Inspektion und den Ölwechsel | die Reparatur der Bremsen | noch nichts, das Auto wartet noch | «Wir haben die Inspektion gemacht und das Öl gewechselt.» | The service and the oil change.
+q: Warum hat die Werkstatt die Bremsbeläge noch nicht gewechselt? | Sie hatte keine Erlaubnis von der Kundin. | Die passenden Teile waren nicht im Lager. | Die Bremsen waren noch völlig in Ordnung. | «ohne Ihre Erlaubnis machen wir das nicht» | They had no permission from the customer.
 q: Wann holt Frau Schulz das Auto ab? | morgen um elf | heute um fünfzehn Uhr | übermorgen | «dann komme ich morgen um elf» | Tomorrow at eleven.

@@ -57,9 +57,9 @@ w: die Fehlermeldung | رسالة الخطأ | error message
 w: der Treiber | برنامج التشغيل | driver
 w: verfügbar | متاح | available
 w: die Fernwartung | الدعم عن بُعد | remote maintenance
-q: Seit wann hat Frau Berger das Problem? | seit dem Update heute Morgen | seit gestern Abend | seit einer Woche | «Seit heute Morgen, seit dem Update.» | Since this morning's update.
+q: Seit wann hat Frau Berger das Problem? | seit dem Update heute Morgen | seit gestern Abend um acht | seit ungefähr einer Woche | «Seit heute Morgen, seit dem Update.» | Since this morning's update.
 q: Was funktioniert nach dem Neustart? | Outlook | der Drucker | gar nichts | «Outlook geht jetzt, aber der Drucker immer noch nicht.» | Outlook works again.
-q: Wie löst Karim das Druckerproblem? | Er installiert den Treiber per Fernwartung. | Er bringt einen neuen Drucker. | Er schickt sie nach Hause. | «installiere ihn per Fernwartung» | By installing the driver remotely.
+q: Wie löst Karim das Druckerproblem? | Er installiert den Treiber per Fernwartung. | Er bringt ihr sofort einen neuen Drucker. | Er schickt sie für heute nach Hause. | «installiere ihn per Fernwartung» | By installing the driver remotely.
 
 @unit b-it-standup | B2 | Das Daily Stand-up im Team
 who: A=Lena (Teamleitung); B=Karim (Azubi IT)
@@ -84,6 +84,6 @@ w: blockieren | يوقف العمل | to block
 w: der Zugang | صلاحية الدخول | access
 w: klären | يحل / يوضّح | to sort out
 w: vorsichtshalber | احتياطي | to be on the safe side
-q: Was hat Karim gestern gemacht? | die Schnittstelle zum Lagersystem programmiert | Tests geschrieben | den Login-Fehler behoben | «Gestern habe ich die Schnittstelle zum Lagersystem fertig programmiert.» | He finished the interface.
+q: Was hat Karim gestern gemacht? | die Schnittstelle zum Lagersystem programmiert | mehrere Tests für die neue App geschrieben | den Fehler beim Login behoben | «Gestern habe ich die Schnittstelle zum Lagersystem fertig programmiert.» | He finished the interface.
 q: Was fehlt Karim? | der Zugang zur Testdatenbank | ein neuer Laptop | die Telefonnummer des Kunden | «ich habe noch keinen Zugang zur Testdatenbank» | Access to the test database.
 q: Welchen Termin nennt Lena dem Kunden? | Freitag | Donnerstag | Montag | «dann sage ich dem Kunden vorsichtshalber Freitag» | Friday, to be safe.
