@@ -3,7 +3,7 @@
  * existing test suites can compare both. The configuration is written to .wrangler/ on every start and is only meant for
  * `wrangler dev`: it must never be deployed, because the local database is stored under the id of the production one.
  */
-import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { join, relative } from "node:path";
 import { getPlatformProxy } from "wrangler";
 import { isMediaPath } from "../src/edge/media-paths";
@@ -69,16 +69,20 @@ for (const [bucket, folder] of [
   [local.env.MEDIA, "voice"],
   [local.env.PAPERS, "learn/lv"],
 ] as const) {
-  if (!(await bucket.list({ limit: 1 })).objects.length) {
-    const root = join(SITE, "public");
-    for (const name of readdirSync(join(root, folder), { recursive: true, encoding: "utf8" })) {
-      const key = relative(root, join(root, folder, name));
-      if (isMediaPath(`/${key}`)) {
-        await bucket.put(key, readFileSync(join(root, key)), {
-          httpMetadata: { contentType: key.endsWith(".pdf") ? "application/pdf" : "audio/mpeg" },
-        });
-      }
-    }
+  // only what is new or was recorded again
+  const sizes = new Map<string, number>();
+  let page: R2Objects | undefined;
+  do {
+    page = await bucket.list(page?.truncated ? { cursor: page.cursor } : {});
+    for (const { key, size } of page.objects) sizes.set(key, size);
+  } while (page.truncated);
+  const root = join(SITE, "public");
+  for (const name of readdirSync(join(root, folder), { recursive: true, encoding: "utf8" })) {
+    const key = relative(root, join(root, folder, name));
+    if (!isMediaPath(`/${key}`) || sizes.get(key) === statSync(join(root, key)).size) continue;
+    await bucket.put(key, readFileSync(join(root, key)), {
+      httpMetadata: { contentType: key.endsWith(".pdf") ? "application/pdf" : "audio/mpeg" },
+    });
   }
 }
 // all of them can run again at any time, except the first

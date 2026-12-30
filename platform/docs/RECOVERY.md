@@ -63,7 +63,7 @@ staging off from production; make the repository private once everything that de
 Every fault with its evidence and its test is in [QUALITY.md](QUALITY.md), the load tests are in [VERIFICATION.md](VERIFICATION.md).
 
 - Finished: all texts, questions and keys read; recordings compared with their text; walk through all roles; script size; capacity. Full regression on `a58fb74a3`: 216 of 216 (run 52703778472).
-- **Not finished, needs the owner:** 721 of 961 questions of the lesson videos and the 217 of the "Watch" films (one was compared) could not be compared with the film, because no transcript could
+- **Not finished, needs the owner:** 721 of 961 questions of the lesson videos and the 217 of the "Watch" films (one was compared; all were read) could not be compared with the film, because no transcript could
   be read here. 196 of those 235 lesson videos are by Deutsche Welle, whose site forbids automated reading without written permission. The 221 kids' videos were not watched.
 - Voices of the kinds w, m, g and b are files of the books site (`05_digital/scale/voice`): 10 new or changed ones reach students only when that site is published. Ask the owner first.
 - Content tools: `python3 tools/voice_build.py --list` in `10_platform` names recordings that must be made again. `[staging voices]` and `[staging games]` in a commit message send recordings to staging.
@@ -71,6 +71,17 @@ Every fault with its evidence and its test is in [QUALITY.md](QUALITY.md), the l
 How a group moves: write `src/<group>/`, add it to `src/api/app.ts`, compare with `compareWorkers` of `tests/unit/two-workers.ts` (old and new Worker side by
 side, in memory; `tests/unit/plan-api.test.ts` is an example), then run the existing suites of the group. Suites that change the same settings must run one after
 the other.
+
+## Fourth brief: educational audit and less load on the database (from 30 December 2026)
+
+What was corrected and added, with numbers, is in [QUALITY.md](QUALITY.md) ("Fourth brief"); the list of every teaching unit with its review state is `docs/content/inventory.json`, `books.json` and `films-compared.json`.
+
+- After any change of teaching content: read the changed unit again, then `bun run content:inventory` in `platform/`. Otherwise `content-inventory.test.ts` fails and names the unit.
+- Order of the content tools in `10_platform`: `learn_build.py`, `gram_places.py`, new recordings with `voice_build.py`, `landing.py`, `train_to_hire.py`, `public_pages.py`, `stamp_assets.py`, `sitemap_images.py`, `learn_split.py`.
+- Corrections of the books are in `05_digital/scale/tools_book_fixes.py`, `book_texts.json` and `book_grammar.json`. **They reach students only when the books site is published** (manual workflow, the owner decides).
+- The fourth short test of each level carries `xt`: it is extra practice and belongs to no week, so nobody's course gets longer.
+- Opening the app asks 6 statements instead of 43 (`src/db/pack.ts`). An episode of a game asks 231 instead of 292 (`readAccess(…, { isStep: true })`).
+- **Still not compared with the film:** 721 questions of 235 lesson videos (no transcript may be read here). 20 videos linked to grammar topics exist and may be embedded, but nobody has watched them.
 
 ## Checked again on 28 December 2026, not taken over from the reports
 

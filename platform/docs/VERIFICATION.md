@@ -75,6 +75,9 @@ through one request after the other. No single query is slow (0.05–0.2 ms each
 
 The browser keeps progress until it is stored and sends it again, so a refused request delays it and does not lose it.
 
+**Later on 30 December (not yet load-tested):** opening the app now asks 6 statements instead of 43, and an episode of a game 231 instead of 292, because a step no longer reads the saved
+progress and the sessions of the day again. A local copy cannot show what that is worth: it is one process on four cores and answers slowly from about a hundred students on.
+
 What one visit costs, measured locally with a meter in front of the database:
 
 | Activity                                               | Worker requests | Rows read | Rows written | R2 reads |
@@ -151,6 +154,9 @@ Staging has almost no other visitors, production has some.
   counts of other days.
 - 17,415 recordings were decoded, none is broken. Samples answer 206 for a range, and are kept by the browser for a week.
 - The 8 paid PDFs answer 403 without a subscription, on staging and in production. The bucket has no public address.
+
+Checked again on 30 December, 16:25 UTC, after the new recordings: 17,533 of 17,533 recordings of the platform are in the bucket and identical (MD5); 80 more there are earlier ones that no page asks for.
+The other 1,727 of the 19,260 names belong to files of the books site.
 
 ## Database and accounts
 
