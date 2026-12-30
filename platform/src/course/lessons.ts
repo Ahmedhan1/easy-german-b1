@@ -37,7 +37,8 @@ export interface CourseIndex {
   writing?: { tasks?: (Entry & { t: string; exam: string; optional?: boolean })[] };
   speaking?: { units?: (Entry & { title: string; t?: number })[] };
   fun?: { items?: (Entry & { t: string; opt?: number })[] };
-  exams?: { tests?: Record<string, { id: string; t: string; optional?: boolean }[]> };
+  /** `xt`: extra practice, in the library but in no week. */
+  exams?: { tests?: Record<string, { id: string; t: string; optional?: boolean; xt?: number }[]> };
 }
 
 export const courseIndex = async (assets: Fetcher): Promise<CourseIndex> =>
@@ -111,7 +112,7 @@ export function courseWeeks(index: CourseIndex, level: Level, sections?: readonl
   });
 
   if (!sections || sections.includes("prep")) {
-    const tests = index.exams?.tests?.[level] ?? [];
+    const tests = (index.exams?.tests?.[level] ?? []).filter((test) => !test.xt);
     const required = tests.filter((test) => !test.optional);
     required.forEach(({ id, t }, position) => {
       const week = Math.max(0, Math.round(((position + 1) * count) / required.length) - 1);

@@ -26,13 +26,34 @@ const withoutGaps = (text: string) =>
   JSON.stringify(JSON.parse(text), (_, value) =>
     Array.isArray(value) ? value.filter((entry) => entry?.t !== "gap") : value,
   );
+/** The old Worker reads the third person only where no further forms follow it: «er nimmt», not «er nimmt, nahm, …». */
+const withFirstForms = (text: string) =>
+  text.replace(/"(Verb: (?:er|sie|es|man) [^\s,"]+),[^"]*"/g, (_, first: string) => `"${first}"`);
+/** It would also put the extra tests of a level into the weeks (lessons.test.ts and teaching-content.test.ts). */
+const withoutExtraTests = (text: string) =>
+  JSON.stringify(JSON.parse(text), (key, value) =>
+    key === "tests"
+      ? Object.fromEntries(
+          Object.entries(value as Record<string, { xt?: number }[]>).map(([level, all]) => [
+            level,
+            all.filter((test) => !test.xt),
+          ]),
+        )
+      : value,
+  );
+/** What the old Worker cannot read is left out for both sides, so that everything else stays comparable. */
+const FOR_BOTH: [string, (text: string) => string][] = [
+  ["/grammar.json", withoutGaps],
+  ["/learn/reading.json", withFirstForms],
+  ["/learn/index.json", withoutExtraTests],
+];
 /** The static files of the site. */
 const siteFiles = {
   fetch: async (request: Request) => {
     const file = join(SITE, new URL(request.url).pathname);
     if (!existsSync(file)) return new Response(null, { status: 404 });
-    if (file.endsWith("/grammar.json")) return new Response(withoutGaps(readFileSync(file, "utf8")));
-    return new Response(readFileSync(file));
+    const change = FOR_BOTH.find(([name]) => file.endsWith(name))?.[1];
+    return new Response(change ? change(readFileSync(file, "utf8")) : readFileSync(file));
   },
 } as unknown as Fetcher;
 

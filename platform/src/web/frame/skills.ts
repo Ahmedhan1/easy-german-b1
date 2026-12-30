@@ -13,7 +13,7 @@ export interface SkillFiles {
   reading: { texts: (Titled & { title: string; voc?: number[]; cnt?: Record<string, number> })[] };
   writing: { tasks: (Titled & { exam: string })[] };
   fun: { items: (Titled & { t: string })[] };
-  exams: { tests: Record<string, { id: string; t: string }[] | undefined> };
+  exams: { tests: Record<string, { id: string; t: string; xt?: number }[] | undefined> };
   listening: { items: (Titled & { t: string })[] };
   speaking: { units: (Titled & { title: string })[] };
   grammar: { topics: (Titled & { de: string; xt?: string })[] };
@@ -102,7 +102,7 @@ export function skillsOf(level: string, files: SkillFiles, options: SkillOptions
       k: "test",
       t: say("tests"),
       x: say("testX"),
-      items: (files.exams.tests[level] ?? []).map(({ id, t }) => item("test", id, t, "prep")),
+      items: (files.exams.tests[level] ?? []).filter(({ xt }) => !xt).map(({ id, t }) => item("test", id, t, "prep")),
     },
     { k: "prep", t: say("prep"), x: say("prepX"), items: [], go: ["prep", level] },
   ];

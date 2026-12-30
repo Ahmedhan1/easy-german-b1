@@ -2,6 +2,7 @@ import { execFileSync } from "node:child_process";
 import { readdirSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { type CourseIndex, courseWeeks } from "../../src/course/lessons";
 import { GRAMMAR as PLACEMENT } from "../../src/web/features/placement/bank";
 
 const LEARN = join(import.meta.dirname, "../../../10_platform/public/learn");
@@ -359,6 +360,39 @@ describe("the exam guides", () => {
   it("ask for a talk of four minutes at B2 and five at C1", () => {
     expect(part("B2", "Sprechen").teile[0]).toContain("ca. 4 Min.");
     expect(part("C1", "Sprechen").teile[0]).toContain("ca. 5 Min.");
+  });
+});
+
+describe("the short tests of a level", () => {
+  type Test = { id: string; xt?: number; items: [string, string[], number, { ar: string; en: string }][] };
+  const tests = read("exams.json").tests as Record<string, Test[]>;
+
+  it("are four with ten questions, each with three answers and an explanation, and no question comes twice", () => {
+    for (const [level, all] of Object.entries(tests)) {
+      expect(
+        all.map((test) => test.items.length),
+        level,
+      ).toEqual([10, 10, 10, 10]);
+      for (const [question, options, , why] of all.flatMap((test) => test.items)) {
+        expect(new Set(options).size, question).toBe(3);
+        expect(why.ar && why.en, question).toBeTruthy();
+      }
+    }
+    const questions = Object.values(tests).flatMap((all) => all.flatMap((test) => test.items.map(([text]) => text)));
+    expect(questions.filter((text, at) => questions.indexOf(text) !== at)).toEqual([]);
+  });
+
+  it("the later one is extra practice: no week waits for it", () => {
+    for (const all of Object.values(tests))
+      expect(all.map((test) => Boolean(test.xt))).toEqual([false, false, false, true]);
+    const index = read("index.json") as CourseIndex;
+    for (const level of ["A1", "A2", "B1", "B2", "C1"] as const) {
+      const inWeeks = courseWeeks(index, level).flatMap((week) => week.filter(({ k }) => k === "test"));
+      expect(
+        inWeeks.map(({ t }) => t.slice(-1)),
+        level,
+      ).toEqual(["1", "2", "3"]);
+    }
   });
 });
 

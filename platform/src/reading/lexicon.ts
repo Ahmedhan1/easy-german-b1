@@ -11,7 +11,7 @@ export interface Lexicon {
 
 const NOUN = /^(der|die|das)(?:\/(?:der|die|das))? ([^,(]+?)(?:,\s*([^\s(]+))?(?:\s|\(|$)/;
 /** «Verb: er nimmt teil». */
-const VERB = /^Verb:\s*(?:er|sie|es|man)\s+(\S+)(?:\s+([a-zäöü]+))?(?:,|$)/;
+const VERB = /^Verb:\s*(?:er|sie|es|man)\s+([^\s,]+)(?:\s+([a-zäöü]+))?(?:,|$)/;
 /** «fängt an, fing an, …» beside an infinitive. */
 const VERB_FORMS = /^([a-zäöüß]+)(?:\s+([a-zäöü]+))?,/;
 const INFINITIVE = /^[a-zäöüß].*(en|ern|eln)$/;

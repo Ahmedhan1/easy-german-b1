@@ -9,7 +9,17 @@ import { oldLines } from "./old-app";
 const contents = (name: string) =>
   JSON.parse(readFileSync(new URL(`../../../10_platform/public/learn/${name}.json`, import.meta.url), "utf8"));
 const NAMES = ["reading", "writing", "fun", "exams", "listening", "speaking", "grammar"];
-const files = Object.fromEntries(NAMES.map((name) => [name, contents(name)])) as unknown as SkillFiles;
+const allFiles = Object.fromEntries(NAMES.map((name) => [name, contents(name)])) as unknown as SkillFiles;
+/** Without the extra tests of a level, which the old app did not know. */
+const files: SkillFiles = {
+  ...allFiles,
+  exams: {
+    ...allFiles.exams,
+    tests: Object.fromEntries(
+      Object.entries(allFiles.exams.tests).map(([level, all]) => [level, all?.filter(({ xt }) => !xt)]),
+    ),
+  },
+};
 
 type OldPlan = (
   level: string,
@@ -21,7 +31,7 @@ const oldPlan = (progress: Record<string, Record<string, number>>, due: number):
      const got = (k, id) => P[k] && P[k][id] != null, doneU = (lv, k, id) => got(k, id);
      const deck = () => Array(due).fill(0), trialA1 = () => false, teaser = async () => ({});
      ${oldLines("learn.js", "async function plan(lv)", "// ---- the course of a level")} return plan;`,
-  )(async (name: string) => contents(name), progress, due, STUDY_TEXTS.en);
+  )(async (name: string) => files[name as keyof SkillFiles], progress, due, STUDY_TEXTS.en);
 
 /** Without a result the old app leaves "done" undefined. */
 const bare = (value: unknown) =>
@@ -34,6 +44,14 @@ const named = (entry: unknown): unknown =>
       : entry;
 
 describe("the lessons of a level by skill", () => {
+  it("do not count the extra tests of a level", () => {
+    for (const level of ["A1", "A2", "B1", "B2", "C1"] as const) {
+      const listed = (from: SkillFiles) =>
+        skillsOf(level, from, options({}, 0)).map(({ k, items }) => [k, items.map(({ id }) => id)]);
+      expect(listed(allFiles)).toEqual(listed(files));
+    }
+  });
+
   it.each(["A1", "A2", "B1", "B2", "C1"])("are the same as in the old app, with the same advice: %s", async (level) => {
     const roll = randomNumbers(hashOf(level));
     for (const share of [0, 0.3, 0.9, 1]) {
