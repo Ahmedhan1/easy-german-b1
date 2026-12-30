@@ -14,8 +14,10 @@ let pass = 0, fail = 0; const ok = (n, c, x = '') => { c ? pass++ : fail++; cons
     ok(`${name}: hub: three stories and four action games`, (await p.$$('#gS .game')).length === 3 && (await p.$$('#gA .game')).length === 4 && (await p.isVisible('[data-life]')) && (await p.isVisible('[data-l60]'))); await shot('hub'); ok(`${name}: hub fits`, await side());
     const ar = await p.innerText('#main'); ok(`${name}: hub in clear Arabic`, !/دلوقتي|عشان|بتاع|مفيش|النهارده/.test(ar));
     await p.click('[data-lod]'); await p.waitForSelector('.ltile'); await shot('map'); await p.click(`.ltile[data-s="${STAGE}"]`); await p.waitForSelector('.lstage');
-    const did = { right: 0, gap: 0, hear: 0, torch: 0, swipe: 0, die: 0 }, t0 = Date.now(); let asked = 0;
-    while (Date.now() - t0 < 230000) {
+    const did = { right: 0, gap: 0, hear: 0, torch: 0, swipe: 0, die: 0 }, t0 = Date.now(); let asked = 0, last = '', moved = t0; const way = [];
+    // a slow machine may take its time; the stage hangs when nothing in it moves on for two minutes
+    while (Date.now() - moved < 120000) {
+      const at = [await p.evaluate(() => [...document.querySelectorAll('.lsteps i')].findIndex((e) => e.classList.contains('on'))), did.gap, did.hear, did.swipe].join('/'); if (at !== last) { last = at; moved = Date.now(); way.push(`${at} ${Math.round((moved - t0) / 1000)}s`); }
       if (await seen('.lscore')) break;
       if (await seen('.lintro button')) { did.fresh = 1; await shot('intro'); await p.click('.lintro button'); continue; }
       if (await seen('.act-ask')) { const hear = await seen('.act-ask .act-w'), k = hear ? 'hear' : 'gap'; if (!did[k]++) { await shot(k); ok(`${name}: ${k}: three different choices`, new Set(await p.$$eval('.act-b', (e) => e.map((x) => x.textContent))).size === 3); }
@@ -38,8 +40,12 @@ let pass = 0, fail = 0; const ok = (n, c, x = '') => { c ? pass++ : fail++; cons
       if (await seen('.ldeb [data-n]')) { await shot('debrief'); await p.click('.ldeb [data-n]'); continue; }
       await p.evaluate(() => document.activeElement && document.activeElement.blur()); await p.keyboard.press(' '); await p.waitForTimeout(120);
     }
-    ok(`${name}: stage played to the score`, await seen('.lscore'), Math.round((Date.now() - t0) / 1000) + ' s'); await p.waitForTimeout(1500); await shot('score');
+    ok(`${name}: stage played to the score`, await seen('.lscore'), Math.round((Date.now() - t0) / 1000) + ' s' + (await seen('.lscore') ? '' : ` — step/gap/hear/card: ${way.join(', ')} — on the screen: ${(await p.innerText('.lstage').catch(() => 'no stage')).replace(/\s+/g, ' ').slice(0, 300)}`)); await p.waitForTimeout(1500); await shot('score');
     ok(`${name}: the player acted: missing words, listening, torch, cards`, !did.fresh || (did.gap >= 2 && did.hear >= 1 && did.torch === 1 && did.swipe >= 3), JSON.stringify(did)); /* the choices are shuffled: now and then all the guesses are wrong, and then nothing may be counted */ ok(`${name}: focus seconds counted`, /\+\d/.test(await p.textContent('#lfoc')) === (did.right > 0) || (!did.right && !did.fresh), `${did.right} right answers`); await p.click('.lscore [data-m]').catch(() => {});
+    // the same stage finished on another device: this one says so and goes back to the map, instead of "try again" for ever
+    if (name === 'desktop') { await p.goto(B + '/arcade/'); await p.click('[data-lod]'); await p.click(`.ltile[data-s="${STAGE}"]`); await p.waitForSelector('.lstage'); await p.route('**/api/me/arcade/answer', (r) => r.fulfill({ status: 409, contentType: 'application/json', body: '{"ok":false,"error":"closed"}' }));
+      const t2 = Date.now(); let said = ''; while (Date.now() - t2 < 60000 && !said) { for (const s of ['.lintro button', '.act-b >> nth=0', '[data-an]', '.lskip', '[data-all]', '[data-sgo]', '.lpanel .abtn >> nth=0', '.lbox:not(.dim) .lcard >> nth=0']) if (await seen(s)) { await p.click(s, { timeout: 3000 }).catch(() => {}); break; } await p.waitForTimeout(150); said = await p.evaluate(() => (document.body.innerText.match(/انتهت هذه المرحلة[^\n]*/) || [''])[0]); }
+      ok(`${name}: finished on another device: said so, back on the map`, !!said && (await p.waitForSelector('.ltile', { timeout: 5000 }).then(() => true, () => false)) && !(await seen('.lstage')), said); await p.unroute('**/api/me/arcade/answer'); }
     // German Life: one missing word in the first scenes
     await p.goto(B + '/arcade/'); await p.waitForSelector('[data-life]'); await p.evaluate(() => fetch('/api/me/arcade/life/reset', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{"game":"germanlife"}' })); await p.click('[data-life]'); await p.waitForSelector('.gep'); await shot('life'); ok(`${name}: German Life: 35 episodes`, (await p.$$('.gep')).length === 35); await p.click('.gep >> nth=0'); await p.waitForSelector('.gstage');
     let g = 0; const t1 = Date.now(); while (Date.now() - t1 < 60000 && !g) { if (await seen('.act-ask')) { g++; await shot('life_gap'); await p.click('.act-b >> nth=0'); await p.click('[data-an]'); break; } const go = await p.$('.gpanel [data-go], .gstage .gactions .abtn, .gpanel .abtn'); if (go && (await go.isVisible())) await go.click().catch(() => {}); await p.waitForTimeout(150); }

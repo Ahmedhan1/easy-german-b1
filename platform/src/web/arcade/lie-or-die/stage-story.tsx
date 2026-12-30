@@ -73,6 +73,8 @@ export class StageStory {
   readonly status: Store<StageStatus>;
   readonly progress: StageProgress;
   result: StageResult | undefined;
+  /** The stage was finished or restarted elsewhere: no answer counts here any more. */
+  isClosed = false;
   readonly #judged: NonNullable<StageJudged["steps"]>;
   readonly #voice = new Voice();
   readonly #recordings: ChapterVoices;
@@ -243,7 +245,9 @@ export class StageStory {
   async #answer(step: number, answer: object): Promise<Judgement | undefined> {
     const judgement = await askOnce<Judgement>("/api/me/arcade/answer", { id: this.run.id, step, ...answer });
     if (!judgement.ok) {
-      this.notify(this.texts.error, true);
+      this.isClosed = judgement.error === "closed";
+      this.notify(this.isClosed ? this.texts.elsewhere : this.texts.error, true);
+      if (this.isClosed) this.script.stop();
       return undefined;
     }
     if (judgement.final) this.result = judgement.final;

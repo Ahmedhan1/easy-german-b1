@@ -90,6 +90,7 @@ function Player({ run, hasNext, onLeave }: { run: StageRun; hasNext: boolean; on
     const next = new StageStory(open, run, view, notify, texts, language);
     setStory(next);
     void next.play().then((isFinished) => {
+      if (next.isClosed) return onLeave(false);
       if (!isFinished) return;
       stageSounds.stop();
       if (!next.result) return onLeave(false);

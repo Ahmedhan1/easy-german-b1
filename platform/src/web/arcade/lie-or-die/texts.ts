@@ -62,6 +62,7 @@ interface StageTexts {
   leave: string;
   close: string;
   error: string;
+  elsewhere: string;
   uses: (left: number, daily: number) => string;
   yes: string;
   no: string;
@@ -151,6 +152,7 @@ export const STAGE_TEXTS: Record<Language, StageTexts> = {
     leave: "حفظ وخروج",
     close: "إغلاق",
     error: "حدثت مشكلة، حاول مرة أخرى.",
+    elsewhere: "انتهت هذه المرحلة أو بدأت من جديد في نافذة أو جهاز آخر.",
     uses: (left, daily) => `ستستخدم جلسة واحدة (بقي ${left} من ${daily} اليوم). هل نبدأ؟`,
     yes: "ابدأ",
     no: "لا",
@@ -239,6 +241,7 @@ export const STAGE_TEXTS: Record<Language, StageTexts> = {
     leave: "Save & exit",
     close: "Close",
     error: "Something went wrong, please try again.",
+    elsewhere: "This stage was finished or restarted in another window or on another device.",
     uses: (left, daily) => `This uses one session (${left} of ${daily} left today). Start?`,
     yes: "Start",
     no: "Not now",
@@ -327,6 +330,7 @@ export const STAGE_TEXTS: Record<Language, StageTexts> = {
     leave: "Speichern & raus",
     close: "Schließen",
     error: "Etwas ist schiefgelaufen, bitte nochmal.",
+    elsewhere: "Diese Etappe wurde in einem anderen Fenster oder auf einem anderen Gerät beendet oder neu begonnen.",
     uses: (left, daily) => `Das kostet eine Sitzung (noch ${left} von ${daily} heute). Starten?`,
     yes: "Los",
     no: "Später",
