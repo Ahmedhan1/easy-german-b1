@@ -1567,11 +1567,11 @@
    "instruction_en": "Choose the word that fits.",
    "items": [
     {
-     "q": "Es gibt eine ___ zwischen Stress und Schlaf.",
+     "q": "Stress stört den Schlaf, und schlechter Schlaf macht Stress. Es gibt eine ___.",
      "options": [
-      "überstehen",
+      "Verwandtschaft",
       "Wechselwirkung",
-      "Herzensmensch"
+      "Freundschaft"
      ],
      "answer": 1,
      "explain": "Wechselwirkung – interaction, mutual effect"
@@ -1580,17 +1580,17 @@
      "q": "Die ___ der Orange ist dick.",
      "options": [
       "Schale",
-      "ins",
-      "verurteilen"
+      "Schüssel",
+      "Rinde"
      ],
      "answer": 0,
      "explain": "Schale – shell, peel"
     },
     {
-     "q": "Er ___ sich sehr.",
+     "q": "Er lernt jeden Tag und fragt viel nach. Er ___ sich sehr.",
      "options": [
-      "verlassen",
-      "zu",
+      "langweilt",
+      "verspätet",
       "bemüht"
      ],
      "answer": 2,

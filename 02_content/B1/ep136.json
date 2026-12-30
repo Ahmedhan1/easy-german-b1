@@ -1763,7 +1763,8 @@
     {
      "q": "Sie ___ gute Stimmung. (verbreiten)",
      "answers": [
-      "verbreitet"
+      "verbreitet",
+      "verbreiten"
      ],
      "explain": "verbreiten – to spread"
     },
@@ -1834,8 +1835,8 @@
     {
      "q": "Komm, lass dich ___!",
      "options": [
-      "produktiv",
-      "Bedingung",
+      "verbreiten",
+      "sättigen",
       "umarmen"
      ],
      "answer": 2,
@@ -1844,18 +1845,18 @@
     {
      "q": "Das Kind ___ die Katze.",
      "options": [
-      "genügend",
+      "umarmt sich",
       "streichelt",
-      "Schwiegertochter"
+      "lohnt"
      ],
      "answer": 1,
      "explain": "streicheln – to stroke, to pet"
     },
     {
-     "q": "Das ___ sich nicht.",
+     "q": "Der Film ist langweilig, geh nicht hin! Das ___ sich nicht.",
      "options": [
-      "den",
-      "vor",
+      "streichelt",
+      "verbreitet",
       "lohnt"
      ],
      "answer": 2,

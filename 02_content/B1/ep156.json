@@ -1699,10 +1699,10 @@
    "instruction_en": "Choose the word that fits.",
    "items": [
     {
-     "q": "Die zwei Programme sind ___.",
+     "q": "Die zwei Programme arbeiten gut zusammen. Sie sind ___.",
      "options": [
-      "allgemein",
-      "verstecken",
+      "abergläubisch",
+      "ehrenamtlich",
       "kompatibel"
      ],
      "answer": 2,
@@ -1712,17 +1712,17 @@
      "q": "Die ___ ist am Montag geschlossen.",
      "options": [
       "Arztpraxis",
-      "beeinflussen",
-      "schließen"
+      "Persönlichkeit",
+      "Eigenschaft"
      ],
      "answer": 0,
      "explain": "Arztpraxis – doctor's surgery"
     },
     {
-     "q": "Seine ___ ist seltsam.",
+     "q": "Er spricht nie mit uns und lacht allein. Seine ___ ist seltsam.",
      "options": [
-      "skeptisch",
-      "beeinflussen",
+      "Arztpraxis",
+      "Haltestelle",
       "Verhaltensweise"
      ],
      "answer": 2,

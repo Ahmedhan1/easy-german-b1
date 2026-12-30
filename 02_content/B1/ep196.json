@@ -1678,30 +1678,30 @@
    "instruction_en": "Choose the word that fits.",
    "items": [
     {
-     "q": "Im ___ gibt es Kaffee.",
+     "q": "Im ___ gibt es Kaffee und warmes Essen.",
      "options": [
       "Speisewagen",
-      "in",
-      "Abstellgleis"
+      "Gleis",
+      "Schlafsack"
      ],
      "answer": 0,
      "explain": "Speisewagen – dining car"
     },
     {
-     "q": "Ich fühle mich hier ___.",
+     "q": "Nach zwei Jahren kenne ich hier jede Straße. Ich fühle mich ___.",
      "options": [
-      "Recherche",
+      "fremd",
       "heimisch",
-      "bereit"
+      "wackelig"
      ],
      "answer": 1,
      "explain": "heimisch – at home, native"
     },
     {
-     "q": "Die ___ ist schwer zu ertragen.",
+     "q": "Niemand weiß, wann der Zug weiterfährt. Die ___ ist schwer zu ertragen.",
      "options": [
-      "wackelig",
-      "beziehen",
+      "Gewissheit",
+      "Vorfreude",
       "Ungewissheit"
      ],
      "answer": 2,

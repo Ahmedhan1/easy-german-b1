@@ -1776,10 +1776,10 @@
    "instruction_en": "Choose the word that fits.",
    "items": [
     {
-     "q": "Im ___ darf man nicht parken.",
+     "q": "Hier steht ein Schild: Im ___ darf man nicht parken.",
      "options": [
-      "gesunde",
-      "Bürokratie",
+      "Rahmen",
+      "Schwimmbad",
       "Halteverbot"
      ],
      "answer": 2,
@@ -1789,18 +1789,18 @@
      "q": "Die Lehrerin ___ die Kinder.",
      "options": [
       "ermahnt",
-      "Allgemeinheit",
-      "befolgen"
+      "befolgt",
+      "genießt"
      ],
      "answer": 0,
      "explain": "ermahnen – to admonish, to remind"
     },
     {
-     "q": "Deutschland hat eine ___.",
+     "q": "Hier diskutiert man offen und hart, aber man bleibt fair. Deutschland hat eine ___.",
      "options": [
       "Streitkultur",
-      "Spielraum",
-      "Einstellung"
+      "Bürokratie",
+      "Allgemeinheit"
      ],
      "answer": 0,
      "explain": "Streitkultur – culture of debate"

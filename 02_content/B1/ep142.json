@@ -1446,7 +1446,8 @@
     {
      "q": "Sie ___ jeden Tag ein Foto. (posten)",
      "answers": [
-      "postet"
+      "postet",
+      "posten"
      ],
      "explain": "posten – to post (online)"
     }
@@ -1513,28 +1514,28 @@
      "q": "___, ich habe den Bus verpasst!",
      "options": [
       "Mist",
-      "vorstellen",
-      "betonen"
+      "Glückwunsch",
+      "Gern geschehen"
      ],
      "answer": 0,
      "explain": "Mist – damn, rubbish"
     },
     {
-     "q": "Das klingt ___.",
+     "q": "Dieses Wort passt besser in einen formellen Brief. Es klingt ___.",
      "options": [
-      "Leidenschaft",
-      "vorstellen",
+      "dümmer",
+      "langsamer",
       "eleganter"
      ],
      "answer": 2,
      "explain": "elegant – elegant"
     },
     {
-     "q": "Ich habe das Buch ___.",
+     "q": "Zwei Freunde haben mir dasselbe Buch geschenkt. Jetzt habe ich es ___.",
      "options": [
-      "wählen",
+      "einfach",
       "doppelt",
-      "Museum"
+      "selten"
      ],
      "answer": 1,
      "explain": "doppelt – double"

@@ -1534,31 +1534,31 @@
    "instruction_en": "Choose the word that fits.",
    "items": [
     {
-     "q": "Das ist ___ vom Wetter.",
+     "q": "Ob wir grillen, ist ___ vom Wetter.",
      "options": [
-      "Verantwortung",
       "verrückt",
+      "virtuell",
       "abhängig"
      ],
      "answer": 2,
      "explain": "abhängig von – dependent on"
     },
     {
-     "q": "Ich arbeite ___ an zwei Projekten.",
+     "q": "Ich arbeite ___ an zwei Projekten: vormittags am ersten, nachmittags am zweiten.",
      "options": [
-      "virtuell",
-      "Aufmerksamkeit",
+      "abhängig",
+      "nirgends",
       "parallel"
      ],
      "answer": 2,
      "explain": "parallel – in parallel"
     },
     {
-     "q": "Wir treffen uns ___.",
+     "q": "Wir treffen uns ___, also per Videoanruf.",
      "options": [
-      "Steigerung",
+      "persönlich",
       "virtuell",
-      "Verantwortung"
+      "draußen"
      ],
      "answer": 1,
      "explain": "virtuell – virtual"

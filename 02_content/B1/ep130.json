@@ -1667,7 +1667,8 @@
     {
      "q": "Sie ___ drei Sprachen. (beherrschen)",
      "answers": [
-      "beherrscht"
+      "beherrscht",
+      "beherrschen"
      ],
      "explain": "beherrschen – to master, to have a command of"
     },
@@ -1752,20 +1753,20 @@
    "instruction_en": "Choose the word that fits.",
    "items": [
     {
-     "q": "Das ist ein typisches ___.",
+     "q": "„Alle Deutschen sind pünktlich“ – das ist ein typisches ___.",
      "options": [
-      "Ordnung",
-      "Migrationshintergrund",
+      "Individuum",
+      "Talent",
       "Stereotyp"
      ],
      "answer": 2,
      "explain": "Stereotyp – stereotype"
     },
     {
-     "q": "Ihre ___ ist toll.",
+     "q": "Sie ist für alle da. Ihre ___ ist toll.",
      "options": [
-      "Migrationshintergrund",
-      "verfolgen",
+      "Unpünktlichkeit",
+      "Aufenthaltsgenehmigung",
       "Hilfsbereitschaft"
      ],
      "answer": 2,
@@ -1774,9 +1775,9 @@
     {
      "q": "Ich muss meine ___ verlängern.",
      "options": [
-      "zugutekommen",
+      "Hilfsbereitschaft",
       "Aufenthaltsgenehmigung",
-      "perfektionistisch"
+      "Mentalität"
      ],
      "answer": 1,
      "explain": "Aufenthaltsgenehmigung – residence permit"

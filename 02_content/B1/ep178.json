@@ -1781,28 +1781,28 @@
      "q": "Stress kann Kopfschmerzen ___.",
      "options": [
       "hervorrufen",
-      "Notdienst",
-      "Husten"
+      "einnehmen",
+      "beachten"
      ],
      "answer": 0,
      "explain": "hervorrufen – to cause"
     },
     {
-     "q": "Danke für die ___!",
+     "q": "Sie haben mir alles gut erklärt. Danke für die ___!",
      "options": [
-      "Pflaster",
-      "Salbe",
+      "Nebenwirkung",
+      "Verletzung",
       "Beratung"
      ],
      "answer": 2,
      "explain": "Beratung – advice, consultation"
     },
     {
-     "q": "Dieses Mittel ist ___.",
+     "q": "Für dieses Mittel brauchen Sie kein Rezept. Es ist ___.",
      "options": [
       "rezeptpflichtig",
       "freiverkäuflich",
-      "aufstoßen"
+      "verboten"
      ],
      "answer": 1,
      "explain": "freiverkäuflich – over-the-counter"

@@ -1659,17 +1659,17 @@
      "q": "Mit zehn ___ ist man durchgefallen.",
      "options": [
       "Fehlerpunkten",
-      "Voraussetzung",
-      "absolvieren"
+      "Führerscheinen",
+      "Fahrlehrern"
      ],
      "answer": 0,
      "explain": "Fehlerpunkt – penalty point"
     },
     {
-     "q": "Kannst du mir die E-Mail ___?",
+     "q": "Ich habe die E-Mail nicht bekommen. Kannst du sie mir ___?",
      "options": [
       "bestehen",
-      "umschreiben",
+      "absolvieren",
       "weiterleiten"
      ],
      "answer": 2,
@@ -1679,8 +1679,8 @@
      "q": "Sie hat ein Praktikum ___.",
      "options": [
       "absolviert",
-      "zum",
-      "Sehtest"
+      "durchgefallen",
+      "verpflichtet"
      ],
      "answer": 0,
      "explain": "absolvieren – to complete"

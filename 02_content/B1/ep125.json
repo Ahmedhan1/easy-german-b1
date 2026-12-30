@@ -1811,10 +1811,10 @@
    "instruction_en": "Choose the word that fits.",
    "items": [
     {
-     "q": "Die ___ im Verein ist toll.",
+     "q": "Im Verein helfen sich alle gegenseitig. Die ___ ist toll.",
      "options": [
-      "Sicherheit",
-      "anfangen",
+      "Veränderung",
+      "Entscheidung",
       "Gemeinschaft"
      ],
      "answer": 2,
@@ -1823,17 +1823,17 @@
     {
      "q": "Ich ___ deine Hilfe.",
      "options": [
-      "akzeptieren",
-      "planen",
+      "plane",
+      "rate",
       "schätze"
      ],
      "answer": 2,
      "explain": "schätzen – to appreciate, to value"
     },
     {
-     "q": "Sie ist immer sehr ___.",
+     "q": "Sie sagt immer bitte und danke. Sie ist sehr ___.",
      "options": [
-      "ehrlich",
+      "spontan",
       "selbstbestimmt",
       "höflich"
      ],

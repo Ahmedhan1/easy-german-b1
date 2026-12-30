@@ -1786,28 +1786,28 @@
     {
      "q": "Unser ___: Der Zug war schneller.",
      "options": [
-      "Tramper",
+      "Gepäck",
       "Fazit",
-      "Ladestation"
+      "Berufsverkehr"
      ],
      "answer": 1,
      "explain": "Fazit – conclusion"
     },
     {
-     "q": "Kannst du mich ___?",
+     "q": "Du fährst nach Köln? Kannst du mich ___?",
      "options": [
-      "einholen",
       "bezweifeln",
+      "aussteigen",
       "mitnehmen"
      ],
      "answer": 2,
      "explain": "mitnehmen – to take along, to give a lift"
     },
     {
-     "q": "Früher sind viele Studenten als ___ gereist.",
+     "q": "Früher standen viele Studenten an der Straße und reisten als ___.",
      "options": [
-      "vernünftig",
-      "sauer",
+      "Lokführer",
+      "Schaffner",
       "Tramper"
      ],
      "answer": 2,

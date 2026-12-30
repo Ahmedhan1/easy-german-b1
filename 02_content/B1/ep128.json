@@ -1724,8 +1724,8 @@
     {
      "q": "Die Bücher stehen im ___.",
      "options": [
-      "im",
-      "genervt",
+      "Pessimismus",
+      "Mülleimer",
       "Regal"
      ],
      "answer": 2,
@@ -1734,19 +1734,19 @@
     {
      "q": "___ von Zucker nehme ich Honig.",
      "options": [
-      "im",
-      "unnötig",
+      "Aufgrund",
+      "Trotz",
       "Anstelle"
      ],
      "answer": 2,
      "explain": "anstelle von – instead of"
     },
     {
-     "q": "Er ist ein großer ___.",
+     "q": "Er glaubt immer, dass alles schiefgeht. Er ist ein großer ___.",
      "options": [
       "Pessimist",
-      "Existenzminimum",
-      "vorangehen"
+      "Optimist",
+      "Künstler"
      ],
      "answer": 0,
      "explain": "Pessimist – pessimist"

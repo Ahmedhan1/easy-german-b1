@@ -1667,31 +1667,31 @@
    "instruction_en": "Choose the word that fits.",
    "items": [
     {
-     "q": "Wir wohnen am ___.",
+     "q": "Bis ins Zentrum brauchen wir 40 Minuten. Wir wohnen am ___.",
      "options": [
-      "quatschen",
-      "zusammenstellen",
+      "Marktplatz",
+      "Hauptbahnhof",
       "Stadtrand"
      ],
      "answer": 2,
      "explain": "Stadtrand – outskirts"
     },
     {
-     "q": "Viele Familien ziehen in den ___.",
+     "q": "Die Stadt ist zu teuer. Viele Familien ziehen in den ___ rund um Berlin.",
      "options": [
       "Speckgürtel",
-      "aussortieren",
-      "Urlaubserinnerung"
+      "Stadtkern",
+      "Kleiderschrank"
      ],
      "answer": 0,
      "explain": "Speckgürtel – commuter belt"
     },
     {
-     "q": "Wir ___ durch die Altstadt.",
+     "q": "Wir haben Zeit und schauen in die Schaufenster. Wir ___ durch die Altstadt.",
      "options": [
       "bummeln",
-      "Stadtrand",
-      "etwas"
+      "rasen",
+      "flüchten"
      ],
      "answer": 0,
      "explain": "bummeln – to stroll"

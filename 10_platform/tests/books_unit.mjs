@@ -154,6 +154,16 @@ ok("paid licence: the whole book (13 chapters, no trial mark)", js.includes("GEH
     const g = run(ex("gap", { q: "___ Joghurt", answers: ["der"], explain: "yoghurt" })), g2 = run(ex("gap", { q: "___ Tisch", answers: ["der"] })); ok("a noun with two genders accepts both, another noun does not", g.answers.join() === "der,das" && /der oder das Joghurt/.test(g.explain) && g2.answers.join() === "der");
     const bag = (x) => x.toLowerCase().replace(/[^a-zäöüßéè0-9 ]/g, "").split(/\s+/).filter(Boolean).sort().join(" "); ok("every other order uses the words of its sentence", Object.entries(BOOK_ORDERS).every(([k, v]) => v.length && v.every((x) => bag(x) === bag(k) && x.toLowerCase() !== k)), Object.entries(BOOK_ORDERS).filter(([k, v]) => v.some((x) => bag(x) !== bag(k))).map((x) => x[0]).join("; ")); }
   ok("a corrected word card fits the article in front of it", !BOOK_FIXES.some((x) => { const p = [].concat(...x.slice(1, -2)).flat(); return p[0] === "vocabulary" && p[2] === "de" && /^\S+e[rs] [A-ZÄÖÜ]/.test(x[x.length - 1]); }));
+  // the questions of the B1 books after the corrections
+  const B1 = fs.readdirSync(path.join(here, "../../02_content/B1")).filter((f) => /^ep\d+\.json$/.test(f)).map((f) => JSON.parse(fs.readFileSync(path.join(here, "../../02_content/B1", f), "utf8")));
+  const items = (want) => B1.flatMap((c) => c.exercises.filter(want).flatMap((e) => (e.items || []).map((x, i) => ({ ...x, at: `${c.episode}/${e.id}/${i}` })))), at = (l) => l.map((x) => x.at).join(" ");
+  // these six episodes are in no volume
+  const unused = new Set([139, 146, 161, 166, 173, 181]), choice = items((e) => e.type === "mc" && /Welches Wort passt/.test(e.title_de)).filter((x) => !unused.has(+x.at.split("/")[0])), small = /^(der|die|das|den|dem|ein|eine|in|im|an|am|auf|zu|zum|zur|mit|von|und|oder|mir|dir|ich|du|sie|er|es|wir|ihr|sich)$/i;
+  const odd = choice.filter((x) => new Set(x.options).size !== 3 || new Set(x.options.map((o) => /^[A-ZÄÖÜ]/.test(o))).size !== 1 || x.options.some((o) => small.test(o)) || x.q.split("___").length !== 2);
+  ok("which word fits: three different words of one kind, no little words that give the answer away", choice.length === 276 && !odd.length, choice.length + " " + at(odd));
+  const gaps = items((e) => e.type === "gap"), all = (x) => x.answers.flat();
+  const dash = gaps.filter((x) => all(x).includes("–") && !(all(x).includes("-") && all(x).includes(""))); ok("nothing belongs in the gap: every dash and an empty gap count", !dash.length, at(dash));
+  const they = gaps.filter((x) => /^Sie ___ [^(]*\([a-zäöüß]+n\)$/.test(x.q) && all(x).length < 2); ok("„Sie ___“ with nothing that tells she from they: both forms count", !they.length, at(they));
   ok("no correction twice for the same place", new Set(BOOK_FIXES.map((x) => x[0] + JSON.stringify(x[1]))).size === BOOK_FIXES.length); }
 fs.rmSync(tmp, { recursive: true, force: true });
 console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);

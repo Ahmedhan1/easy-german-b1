@@ -1521,14 +1521,16 @@
     {
      "q": "___ ich auch noch einen Termin für Freitag bekommen?",
      "answers": [
-      "Könnte"
+      "Könnte",
+      "Darf"
      ],
      "explain": "ich → könnte."
     },
     {
      "q": "___ ich Ihnen die Kosten zurückerstatten?",
      "answers": [
-      "Darf"
+      "Darf",
+      "Könnte"
      ],
      "explain": "Angebot → darf ich."
     }

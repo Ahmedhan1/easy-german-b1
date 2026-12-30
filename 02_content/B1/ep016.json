@@ -1615,19 +1615,19 @@
     {
      "q": "In unserem ___ leben vier Personen.",
      "options": [
-      "loswerden",
+      "Nahverkehr",
       "Haushalt",
-      "leistungsfähig"
+      "Mietwagen"
      ],
      "answer": 1,
      "explain": "Haushalt – household"
     },
     {
-     "q": "Der ___ in Berlin ist gut.",
+     "q": "Der ___ in Berlin ist gut: Alle fünf Minuten kommt eine Bahn.",
      "options": [
-      "leistungsfähig",
+      "Haushalt",
       "Nahverkehr",
-      "in"
+      "Verbrenner"
      ],
      "answer": 1,
      "explain": "Nahverkehr – local public transport"
@@ -1635,9 +1635,9 @@
     {
      "q": "Ab wann werden keine ___ mehr verkauft?",
      "options": [
-      "Übergangstechnologie",
+      "Bahnhöfe",
       "Verbrenner",
-      "Nahverkehr"
+      "Haushalte"
      ],
      "answer": 1,
      "explain": "Verbrenner – combustion-engine car"

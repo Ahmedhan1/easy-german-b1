@@ -1521,7 +1521,8 @@
     {
      "q": "Wenn du das Wort nicht kennst, ___ es! (umschreiben)",
      "answers": [
-      "umschreib"
+      "umschreib",
+      "umschreibe"
      ],
      "explain": "umschreiben – to paraphrase"
     },
@@ -1590,21 +1591,21 @@
    "instruction_en": "Choose the word that fits.",
    "items": [
     {
-     "q": "___ habe ich keine Fragen.",
+     "q": "Der Vertrag ist klar formuliert. ___ habe ich keine Fragen.",
      "options": [
       "Diesbezüglich",
-      "frustriert",
-      "Niveau"
+      "Entsprechend",
+      "Jedoch"
      ],
      "answer": 0,
      "explain": "diesbezüglich – in this regard"
     },
     {
-     "q": "Ich bin ___ zu helfen.",
+     "q": "Wer Hilfe braucht, kann mich anrufen. Ich bin ___ zu helfen.",
      "options": [
-      "anpassen",
+      "verschlossen",
       "gewillt",
-      "niedlich"
+      "gehemmt"
      ],
      "answer": 1,
      "explain": "gewillt – willing"
@@ -1612,8 +1613,8 @@
     {
      "q": "Er hat keine ___, Fremde anzusprechen.",
      "options": [
-      "verschlossen",
-      "mit",
+      "Betonungen",
+      "Niveaus",
       "Hemmungen"
      ],
      "answer": 2,

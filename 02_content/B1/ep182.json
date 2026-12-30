@@ -1758,7 +1758,7 @@
      "explain": "umtauschen – to exchange (goods)"
     },
     {
-     "q": "Sie haben am ___ geheiratet. (Standesamt)",
+     "q": "Sie haben auf dem ___ geheiratet. (Standesamt)",
      "answers": [
       "Standesamt"
      ],
@@ -1829,30 +1829,30 @@
    "instruction_en": "Choose the word that fits.",
    "items": [
     {
-     "q": "Die Hochzeit war ein großes ___.",
+     "q": "Alle Verwandten sind gekommen. Die Hochzeit war ein großes ___.",
      "options": [
       "Ereignis",
-      "Semesterferien",
-      "herstellen"
+      "Semester",
+      "Missgeschick"
      ],
      "answer": 0,
      "explain": "Ereignis – event"
     },
     {
-     "q": "Sie ___ kleine Kinder.",
+     "q": "Sie arbeitet in einer Kita. Sie ___ kleine Kinder.",
      "options": [
       "betreut",
-      "besichtigen",
-      "Aufstieg"
+      "verkauft",
+      "besichtigt"
      ],
      "answer": 0,
      "explain": "betreuen – to look after"
     },
     {
-     "q": "Mein Onkel ist ___.",
+     "q": "Meinem Onkel gehören zwei Restaurants. Er ist ___.",
      "options": [
-      "muttersprachlich",
-      "bedienen",
+      "Tierarzt",
+      "Standesbeamter",
       "Gastronom"
      ],
      "answer": 2,

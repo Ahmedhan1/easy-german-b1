@@ -1695,31 +1695,31 @@
    "instruction_en": "Choose the word that fits.",
    "items": [
     {
-     "q": "Fahr bitte ___!",
+     "q": "Hier spielen Kinder. Fahr bitte ___!",
      "options": [
-      "Strecke",
+      "rücksichtslos",
       "umsichtig",
-      "bequem"
+      "betrunken"
      ],
      "answer": 1,
      "explain": "umsichtig – careful, prudent"
     },
     {
-     "q": "Wer hat hier ___?",
+     "q": "An dieser Kreuzung gibt es keine Schilder. Wer hat hier ___?",
      "options": [
-      "Strecke",
+      "Führerschein",
       "Vorfahrt",
-      "meiden"
+      "Rücksichtnahme"
      ],
      "answer": 1,
      "explain": "Vorfahrt – right of way"
     },
     {
-     "q": "Lass dich nicht ___!",
+     "q": "Manche Autofahrer hupen gern. Lass dich nicht ___!",
      "options": [
       "einschüchtern",
-      "Führerschein",
-      "abwechselnd"
+      "üben",
+      "meiden"
      ],
      "answer": 0,
      "explain": "einschüchtern – to intimidate"

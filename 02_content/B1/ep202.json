@@ -1588,31 +1588,31 @@
    "instruction_en": "Choose the word that fits.",
    "items": [
     {
-     "q": "Ich muss das Erlebnis erst ___.",
+     "q": "Das war ein Schock. Ich muss das Erlebnis erst ___.",
      "options": [
-      "erstaunt",
-      "schweißgebadet",
+      "vermischen",
+      "schweben",
       "verarbeiten"
      ],
      "answer": 2,
      "explain": "verarbeiten – to process"
     },
     {
-     "q": "Das ___ arbeitet im Schlaf.",
+     "q": "Davon merken wir nichts: Im Schlaf arbeitet das ___ weiter.",
      "options": [
       "Unterbewusstsein",
-      "Fetzen",
-      "verarbeiten"
+      "Tageslicht",
+      "Gewissen"
      ],
      "answer": 0,
      "explain": "Unterbewusstsein – subconscious"
     },
     {
-     "q": "Er hat ___ Bücher gekauft.",
+     "q": "Er hat einfach irgendwelche Bücher gekauft, ganz ___.",
      "options": [
-      "verzwickt",
+      "gezielt",
       "wahllos",
-      "schweben"
+      "sorgfältig"
      ],
      "answer": 1,
      "explain": "wahllos – random, indiscriminate"

@@ -1643,30 +1643,30 @@
    "instruction_en": "Choose the word that fits.",
    "items": [
     {
-     "q": "Das finde ich ___.",
+     "q": "Er sagt mir ins Gesicht etwas Nettes und lästert dann über mich. Das ist ___.",
      "options": [
-      "verschieben",
+      "aufrichtig",
       "verlogen",
-      "Herzensprojekt"
+      "glaubwürdig"
      ],
      "answer": 1,
      "explain": "verlogen – dishonest, mendacious"
     },
     {
-     "q": "Gefällt dir der Film? – ___.",
+     "q": "Gefällt dir der Film? – ___. Der Anfang ist gut, das Ende nicht.",
      "options": [
       "Jein",
-      "hinnehmen",
-      "Arbeitsanweisung"
+      "Unbedingt",
+      "Überhaupt nicht"
      ],
      "answer": 0,
      "explain": "Jein – yes and no"
     },
     {
-     "q": "Ich habe gerade keine ___.",
+     "q": "Frag mich nächste Woche noch mal. Im Moment habe ich keine ___.",
      "options": [
-      "Ausrede",
-      "glaubwürdig",
+      "Ausreden",
+      "Pausen",
       "Kapazitäten"
      ],
      "answer": 2,

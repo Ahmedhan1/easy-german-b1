@@ -1517,30 +1517,30 @@
    "instruction_en": "Choose the word that fits.",
    "items": [
     {
-     "q": "Man muss sich mit der Situation ___.",
+     "q": "Ich kann es nicht ändern. Ich muss mich mit der Situation ___.",
      "options": [
-      "gespannt",
+      "aussprechen",
       "arrangieren",
-      "beitragen"
+      "übersetzen"
      ],
      "answer": 1,
      "explain": "sich arrangieren – to come to terms, to adapt"
     },
     {
-     "q": "Was kann schon ___?",
+     "q": "Hab keine Angst! Was kann schon ___?",
      "options": [
-      "pessimistisch",
-      "aussprechen",
+      "gelingen",
+      "beitragen",
       "schiefgehen"
      ],
      "answer": 2,
      "explain": "schiefgehen – to go wrong"
     },
     {
-     "q": "Sei nicht so ___!",
+     "q": "Sei nicht so ___! Es wird bestimmt alles gut.",
      "options": [
+      "optimistisch",
       "übersetzbar",
-      "Lieblingswort",
       "pessimistisch"
      ],
      "answer": 2,

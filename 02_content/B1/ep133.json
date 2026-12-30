@@ -1781,7 +1781,8 @@
     {
      "q": "Sie ___ ihre Kinder zweisprachig. (erziehen)",
      "answers": [
-      "erziehen"
+      "erziehen",
+      "erzieht"
      ],
      "explain": "erziehen – to raise, to bring up"
     },
@@ -1790,7 +1791,7 @@
      "answers": [
       "festgefahren"
      ],
-     "explain": "festgefahren – set in one's ways"
+     "explain": "festgefahren – deadlocked, stuck"
     }
    ]
   },
@@ -1849,31 +1850,31 @@
    "instruction_en": "Choose the word that fits.",
    "items": [
     {
-     "q": "Die Situation ist ___.",
+     "q": "So kann es nicht weitergehen. Die Situation ist ___.",
      "options": [
       "untragbar",
-      "weiterentwickeln",
-      "temperamentvoll"
+      "temperamentvoll",
+      "liebevoll"
      ],
      "answer": 0,
      "explain": "untragbar – unbearable, unacceptable"
     },
     {
-     "q": "Er hat gute ___.",
+     "q": "Er hält anderen immer die Tür auf. Er hat gute ___.",
      "options": [
       "Manieren",
-      "charmant",
-      "füreinander"
+      "Zuneigungen",
+      "Beziehungen"
      ],
      "answer": 0,
      "explain": "Manieren – manners"
     },
     {
-     "q": "Kinder brauchen viel ___.",
+     "q": "Kinder brauchen Eltern, die sie oft in den Arm nehmen. Sie brauchen viel ___.",
      "options": [
-      "Manieren",
+      "Streit",
       "Zuneigung",
-      "aushalten"
+      "Eifersucht"
      ],
      "answer": 1,
      "explain": "Zuneigung – affection"
@@ -1892,7 +1893,7 @@
      "q": "Was magst du an deinem Partner?"
     }
    ],
-   "model": "An meiner Partnerin mag ich vor allem ihren Humor und ihre Ehrlichkeit. Wir lachen jeden Tag zusammen, auch in schweren Zeiten. Außerdem ergänzen wir uns gut: Sie ist spontan, ich plane gern. Manchmal nervt es mich aber, dass sie beim Essen ständig aufs Handy schaut. Mein idealer Partner wäre ehrlich, loyal und neugierig auf die Welt. Untragbar wären für mich schlechte Manieren und fehlendes Vertrauen."
+   "model": "An meiner Partnerin mag ich vor allem ihren Humor und ihre Ehrlichkeit. Wir lachen jeden Tag zusammen, auch in schweren Zeiten. Außerdem ergänzen wir uns gut: Sie ist spontan, ich plane gern. Manchmal nervt es mich aber, dass sie beim Essen ständig aufs Handy schaut. Meine ideale Partnerin wäre ehrlich, loyal und neugierig auf die Welt. Untragbar wären für mich schlechte Manieren und fehlendes Vertrauen."
   }
  ],
  "speaking_mission": {

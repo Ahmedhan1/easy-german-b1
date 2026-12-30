@@ -1567,31 +1567,31 @@
    "instruction_en": "Choose the word that fits.",
    "items": [
     {
-     "q": "Sie ist ein ___ Mensch.",
+     "q": "Sie freut sich jeden Tag auf das Leben. Sie ist ein lebensfroher, ___ Mensch.",
      "options": [
-      "ablenken",
+      "hilfloser",
       "lebensbejahender",
-      "Wahrnehmung"
+      "einsamer"
      ],
      "answer": 1,
      "explain": "lebensbejahend – life-affirming"
     },
     {
-     "q": "Die Hitze ist ___.",
+     "q": "40 Grad in der Wohnung! Die Hitze ist ___.",
      "options": [
-      "äußern",
+      "angenehm",
       "unerträglich",
-      "hilflos"
+      "unfreiwillig"
      ],
      "answer": 1,
      "explain": "unerträglich – unbearable"
     },
     {
-     "q": "Die Umfrage ist nur eine ___.",
+     "q": "Morgen denken die Leute vielleicht anders. Die Umfrage ist nur eine ___.",
      "options": [
       "Momentaufnahme",
-      "Zustand",
-      "Hausgemeinschaft"
+      "Hausgemeinschaft",
+      "Ewigkeit"
      ],
      "answer": 0,
      "explain": "Momentaufnahme – snapshot"

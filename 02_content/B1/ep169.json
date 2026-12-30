@@ -1886,7 +1886,8 @@
     {
      "q": "Sie ___ ihr neues Album. (promoten)",
      "answers": [
-      "promotet"
+      "promotet",
+      "promoten"
      ],
      "explain": "promoten – to promote"
     },
@@ -1969,31 +1970,31 @@
    "instruction_en": "Choose the word that fits.",
    "items": [
     {
-     "q": "Ich habe heute ___.",
+     "q": "Mein Wecker hat nicht geklingelt. Ich habe heute ___.",
      "options": [
-      "vorhaben",
-      "Besichtigung",
+      "erkundet",
+      "promotet",
       "verschlafen"
      ],
      "answer": 2,
      "explain": "verschlafen – to sleep through; to oversleep"
     },
     {
-     "q": "Am Wochenende ___ ich mich.",
+     "q": "Die Woche war stressig. Am Wochenende ___ ich mich.",
      "options": [
-      "treiben",
-      "tapfer",
+      "erkunde",
+      "beeile",
       "erhole"
      ],
      "answer": 2,
      "explain": "sich erholen – to recover, to relax"
     },
     {
-     "q": "Am Freitag ist ___.",
+     "q": "Am Freitag treffe ich meine drei besten Freundinnen. Es ist ___.",
      "options": [
       "Mädelsrunde",
-      "in",
-      "derzeit"
+      "Männerabend",
+      "Betriebsfeier"
      ],
      "answer": 0,
      "explain": "Mädelsrunde – girls' get-together"

@@ -1213,8 +1213,8 @@
      "einen Kaffee trinken."
     ],
     [
-     "Ich vergesse,",
-     "dich anzurufen."
+     "Ich bitte dich,",
+     "mich anzurufen."
     ],
     [
      "Ich habe keine Lust darauf,",
@@ -1329,7 +1329,9 @@
     {
      "q": "Ich kann gut Deutsch ___ sprechen.",
      "answers": [
-      "–"
+      "–",
+      "-",
+      ""
      ],
      "explain": "Modalverb: kein zu."
     },
@@ -1343,7 +1345,9 @@
     {
      "q": "Ich gehe einen Kaffee ___ trinken.",
      "answers": [
-      "–"
+      "–",
+      "-",
+      ""
      ],
      "explain": "gehen + Infinitiv."
     },

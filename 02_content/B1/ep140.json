@@ -1900,28 +1900,28 @@
     {
      "q": "Im Altbau gibt es oft ___ an der Decke.",
      "options": [
-      "puristisch",
+      "Charme",
       "Stuck",
-      "hell"
+      "Teppich"
      ],
      "answer": 1,
      "explain": "Stuck – stucco (ceiling decoration)"
     },
     {
-     "q": "Die Wohnung hat einen guten ___.",
+     "q": "Die Zimmer sind groß und gut verteilt. Die Wohnung hat einen guten ___.",
      "options": [
       "Schnitt",
-      "Hochhaus",
-      "Studentenwohnheim"
+      "Kleiderschrank",
+      "Umzug"
      ],
      "answer": 0,
      "explain": "Schnitt – layout"
     },
     {
-     "q": "Das Zimmer ist ___ eingerichtet.",
+     "q": "Ein Bett, ein Stuhl, sonst nichts: Das Zimmer ist ___ eingerichtet.",
      "options": [
-      "Hochhaus",
-      "bequem",
+      "überladen",
+      "unordentlich",
       "puristisch"
      ],
      "answer": 2,

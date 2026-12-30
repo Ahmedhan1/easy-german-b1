@@ -1647,7 +1647,7 @@
      "explain": "Großkonzern – large corporation"
     },
     {
-     "q": "Sie ist in der ___. (Führungsebene)",
+     "q": "Sie arbeitet auf der ___. (Führungsebene)",
      "answers": [
       "Führungsebene"
      ],
@@ -1728,31 +1728,31 @@
    "instruction_en": "Choose the word that fits.",
    "items": [
     {
-     "q": "Wir müssen das Projekt ___.",
+     "q": "Der Termin ist bald. Wir müssen das Projekt ___.",
      "options": [
-      "beeindruckend",
+      "verschwenden",
       "vorantreiben",
-      "im"
+      "beeindrucken"
      ],
      "answer": 1,
      "explain": "vorantreiben – to push forward"
     },
     {
-     "q": "Nach der Schule war ich in einer ___.",
+     "q": "Nach der Schule wusste ich nicht, was ich wollte. Ich war in einer ___.",
      "options": [
-      "Lebensunterhalt",
+      "Führungsebene",
       "Findungsphase",
-      "im"
+      "Vorlesung"
      ],
      "answer": 1,
      "explain": "Findungsphase – phase of finding oneself"
     },
     {
-     "q": "___ keine Zeit!",
+     "q": "Beeil dich! ___ keine Zeit!",
      "options": [
-      "Vorlesung",
+      "Beeindrucke",
       "Verschwende",
-      "im"
+      "Plane"
      ],
      "answer": 1,
      "explain": "verschwenden – to waste"

@@ -1644,31 +1644,31 @@
    "instruction_en": "Choose the word that fits.",
    "items": [
     {
-     "q": "Das war ziemlich ___ von mir.",
+     "q": "Ich habe ihm alles geglaubt. Das war ziemlich ___ von mir.",
      "options": [
-      "Schimpfwort",
+      "mild",
       "naiv",
-      "falsch"
+      "erwachsen"
      ],
      "answer": 1,
      "explain": "naiv – naive"
     },
     {
-     "q": "Ich wollte dich nicht ___.",
+     "q": "Das war nicht nett von mir, Entschuldigung! Ich wollte dich nicht ___.",
      "options": [
-      "naiv",
+      "entspannen",
       "beleidigen",
-      "mild"
+      "ermutigen"
      ],
      "answer": 1,
      "explain": "beleidigen – to insult, to offend"
     },
     {
-     "q": "So ein ___!",
+     "q": "So ein ___! Er hat schon wieder den Schlüssel vergessen.",
      "options": [
       "Trottel",
-      "Schimpfwort",
-      "im"
+      "Engel",
+      "Genie"
      ],
      "answer": 0,
      "explain": "Trottel – twit, fool (mild)"

@@ -1743,30 +1743,30 @@
    "instruction_en": "Choose the word that fits.",
    "items": [
     {
-     "q": "Meine Arbeit ist ___.",
+     "q": "Ich helfe kranken Menschen. Meine Arbeit ist ___.",
      "options": [
       "sinnstiftend",
-      "basteln",
-      "ausleben"
+      "sinnlos",
+      "gesundheitsschädlich"
      ],
      "answer": 0,
      "explain": "sinnstiftend – meaningful"
     },
     {
-     "q": "Hier kann ich mich ___.",
+     "q": "Ich darf eigene Ideen ausprobieren. Hier kann ich mich ___.",
      "options": [
-      "verbinden",
+      "verirren",
       "entfalten",
-      "dudeln"
+      "langweilen"
      ],
      "answer": 1,
      "explain": "sich entfalten – to develop, to flourish"
     },
     {
-     "q": "Er liegt auf der ___.",
+     "q": "Er hatte einen schweren Unfall. Er liegt auf der ___.",
      "options": [
-      "zwingen",
-      "albern",
+      "Tanzfläche",
+      "Leidenschaft",
       "Intensivstation"
      ],
      "answer": 2,

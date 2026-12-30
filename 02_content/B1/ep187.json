@@ -1804,30 +1804,30 @@
    "instruction_en": "Choose the word that fits.",
    "items": [
     {
-     "q": "Wir ___ uns für Freitag.",
+     "q": "Wollen wir uns am Freitag treffen? – Ja, wir ___ uns für Freitag um acht.",
      "options": [
-      "entschließen",
+      "bereuen",
       "verabreden",
-      "Geld"
+      "entschließen"
      ],
      "answer": 1,
      "explain": "sich verabreden – to arrange to meet"
     },
     {
-     "q": "Der Besuch kam ___.",
+     "q": "Plötzlich standen sie vor der Tür. Der Besuch kam ___.",
      "options": [
       "unangekündigt",
-      "umwerfend",
-      "Geld"
+      "geplant",
+      "rechtzeitig"
      ],
      "answer": 0,
      "explain": "unangekündigt – unannounced"
     },
     {
-     "q": "Im Urlaub mache ich den ___.",
+     "q": "Ich will Fische unter Wasser sehen. Im Urlaub mache ich den ___.",
      "options": [
-      "selbstständig",
-      "ausgesprochen",
+      "Führerschein",
+      "Mietvertrag",
       "Tauchschein"
      ],
      "answer": 2,

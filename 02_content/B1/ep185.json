@@ -1798,7 +1798,8 @@
     {
      "q": "___ den Teig zehn Minuten. (kneten)",
      "answers": [
-      "Knete"
+      "Knete",
+      "Knetet"
      ],
      "explain": "kneten – to knead"
     },
@@ -1879,27 +1880,27 @@
      "options": [
       "Mohnkuchen",
       "Sauerteig",
-      "Schlange"
+      "Imbiss"
      ],
      "answer": 0,
      "explain": "Mohnkuchen – poppy-seed cake"
     },
     {
-     "q": "___ ist typisch für Süddeutschland.",
+     "q": "Brezeln und Laugenstangen: ___ ist typisch für Süddeutschland.",
      "options": [
-      "herzhaft",
+      "Schwarzbier",
       "Laugengebäck",
-      "Der"
+      "Labskaus"
      ],
      "answer": 1,
      "explain": "Laugengebäck – lye pastry (pretzel-type bakes)"
     },
     {
-     "q": "Ich frühstücke lieber ___.",
+     "q": "Marmelade mag ich nicht. Ich frühstücke lieber ___: Käse, Wurst und Ei.",
      "options": [
       "herzhaft",
-      "Kalorienbombe",
-      "absichtlich"
+      "süß",
+      "abends"
      ],
      "answer": 0,
      "explain": "herzhaft – savoury, hearty"
@@ -1918,7 +1919,7 @@
      "q": "Fünf deutsche Streetfoods"
     }
    ],
-   "model": "In meiner Heimatstadt Istanbul ist Simit sehr populär. Das ist ein runder Sesamkringel, ähnlich wie eine Brezel. Der Teig wird geformt, in Traubensaft getaucht und dann mit Sesam gebacken. Simit schmeckt knusprig und ein bisschen süß. Man kauft ihn an kleinen Ständen auf der Straße und isst ihn oft zum Frühstück mit Tee. Er ist günstig und macht satt."
+   "model": "In meiner Heimatstadt Istanbul ist Simit sehr populär. Das ist ein runder Sesamkringel, ähnlich wie eine Brezel. Der Teig wird geformt, in Traubensirup getaucht und dann mit Sesam gebacken. Simit schmeckt knusprig und ein bisschen süß. Man kauft ihn an kleinen Ständen auf der Straße und isst ihn oft zum Frühstück mit Tee. Er ist günstig und macht satt."
   }
  ],
  "speaking_mission": {

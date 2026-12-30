@@ -1861,11 +1861,11 @@
    "instruction_en": "Choose the word that fits.",
    "items": [
     {
-     "q": "Das ist reine ___.",
+     "q": "Du oder Sie? Dafür gibt es keine feste Regel, das ist reine ___.",
      "options": [
-      "auf",
+      "Sympathie",
       "Gefühlssache",
-      "sparsam"
+      "Beleidigung"
      ],
      "answer": 1,
      "explain": "Gefühlssache – matter of feeling"
@@ -1874,8 +1874,8 @@
      "q": "Sie hat es ___ verboten.",
      "options": [
       "explizit",
-      "steif",
-      "anpassen"
+      "sparsam",
+      "steif"
      ],
      "answer": 0,
      "explain": "explizit – explicit(ly)"
@@ -1884,8 +1884,8 @@
      "q": "Sie hat viel ___ für ihn.",
      "options": [
       "Sympathie",
-      "selbstverständlich",
-      "unangenehm"
+      "Gefühlssache",
+      "Beleidigung"
      ],
      "answer": 0,
      "explain": "Sympathie – liking, sympathy"

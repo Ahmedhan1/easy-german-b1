@@ -1778,30 +1778,30 @@
    "instruction_en": "Choose the word that fits.",
    "items": [
     {
-     "q": "Die ___ war zu groß.",
+     "q": "Er lebte in Kiel, sie in Wien. Die ___ war zu groß.",
      "options": [
-      "verliebt",
+      "Ewigkeit",
       "Entfernung",
-      "Ewigkeit"
+      "Liebe"
      ],
      "answer": 1,
      "explain": "Entfernung – distance"
     },
     {
-     "q": "Ich ___ dir.",
+     "q": "Du hast mich nie belogen. Ich ___ dir.",
      "options": [
-      "Geständnis",
-      "naiv",
+      "enttäusche",
+      "küsse",
       "vertraue"
      ],
      "answer": 2,
      "explain": "vertrauen – to trust"
     },
     {
-     "q": "Ich war damals sehr ___.",
+     "q": "Ich habe mit 15 geglaubt, wir bleiben für immer zusammen. Ich war sehr ___.",
      "options": [
-      "Kuss",
-      "für",
+      "erfahren",
+      "vorsichtig",
       "naiv"
      ],
      "answer": 2,

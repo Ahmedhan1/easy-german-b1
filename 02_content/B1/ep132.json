@@ -1797,30 +1797,30 @@
    "instruction_en": "Choose the word that fits.",
    "items": [
     {
-     "q": "___ es niemandem!",
+     "q": "Das ist ein Geheimnis. ___ es niemandem!",
      "options": [
-      "in",
+      "Räum",
       "Verrat",
-      "aufräumen"
+      "Wein"
      ],
      "answer": 1,
      "explain": "verraten – to reveal, to give away"
     },
     {
-     "q": "Er ___ etwas.",
+     "q": "Er sagt uns nicht die ganze Wahrheit. Er ___ etwas.",
      "options": [
-      "in",
-      "Hin",
+      "vermeidet",
+      "erlaubt",
       "verheimlicht"
      ],
      "answer": 2,
      "explain": "verheimlichen – to keep secret"
     },
     {
-     "q": "Ich ___ Streit.",
+     "q": "Ich mag keine Konflikte. Ich ___ Streit, so gut es geht.",
      "options": [
-      "heimlich",
-      "Pubertät",
+      "suche",
+      "beginne",
       "vermeide"
      ],
      "answer": 2,

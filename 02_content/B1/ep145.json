@@ -1341,7 +1341,7 @@
     ],
     [
      "auffallen",
-     "to notice"
+     "to be noticeable"
     ],
     [
      "verwechseln",
@@ -1634,29 +1634,29 @@
    "instruction_en": "Choose the word that fits.",
    "items": [
     {
-     "q": "Hier ist eine kurze ___.",
+     "q": "Das Wichtigste in drei Sätzen: Hier ist eine kurze ___.",
      "options": [
       "Zusammenfassung",
-      "Vergleich",
-      "Steigerung"
+      "Steigerung",
+      "Verwechslung"
      ],
      "answer": 0,
      "explain": "Zusammenfassung – summary"
     },
     {
-     "q": "Die zwei Bilder sind ___.",
+     "q": "Ich sehe keinen Unterschied. Die zwei Bilder sind ___.",
      "options": [
-      "Missverständnis",
-      "Bedeutung",
+      "unterschiedlich",
+      "minimalistisch",
       "identisch"
      ],
      "answer": 2,
      "explain": "identisch – identical"
     },
     {
-     "q": "Kannst du die Batterie ___?",
+     "q": "Die Batterie ist leer. Kannst du sie ___?",
      "options": [
-      "Pronomen",
+      "verwechseln",
       "ziehen",
       "austauschen"
      ],

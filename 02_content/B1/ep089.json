@@ -1457,14 +1457,16 @@
     {
      "q": "Kunst ___ für mich Leben.",
      "answers": [
-      "bedeutet"
+      "bedeutet",
+      "ist"
      ],
      "explain": "bedeuten."
     },
     {
      "q": "Kunst ___ für mich Freiheit.",
      "answers": [
-      "ist"
+      "ist",
+      "bedeutet"
      ],
      "explain": "sein."
     },
@@ -1610,7 +1612,7 @@
      "q": "Definition – Lieblingskunst – Empfehlung"
     }
    ],
-   "model": "Für mich ist Kunst alles, was ein Gefühl ausdrückt und eine Spur im Gedächtnis hinterlässt. Das kann ein Bild sein, ein Lied oder auch ein Film. Ich bin in Malerei nicht besonders bewandert, aber Musik ist mein Herzensthema: Ich spiele seit zehn Jahren Klavier. Klassische Musik ist für mich eine Bereicherung, besonders Beethoven. Moderne Kunst ist dagegen nicht so mein Ding. Wenn Sie nach Berlin kommen, empfehle ich Ihnen das Pergamonmuseum. Das Ischtar-Tor ist spektakulär. Und ich empfehle allen, selbst etwas auszuprobieren – malen, singen oder schreiben."
+   "model": "Für mich ist Kunst alles, was ein Gefühl ausdrückt und eine Spur im Gedächtnis hinterlässt. Das kann ein Bild sein, ein Lied oder auch ein Film. Ich bin in Malerei nicht besonders bewandert, aber Musik ist mein Herzensthema: Ich spiele seit zehn Jahren Klavier. Klassische Musik ist für mich eine Bereicherung, besonders Beethoven. Moderne Kunst ist dagegen nicht so mein Ding. Wenn Sie nach Berlin kommen, empfehle ich Ihnen das Neue Museum. Die Büste der Nofretete ist wunderschön. Und ich empfehle allen, selbst etwas auszuprobieren – malen, singen oder schreiben."
   }
  ],
  "speaking_mission": {

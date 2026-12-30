@@ -1655,30 +1655,30 @@
    "instruction_en": "Choose the word that fits.",
    "items": [
     {
-     "q": "Die Arbeit ___ mich.",
+     "q": "Ich helfe gern, das macht mich glücklich. Die Arbeit ___ mich.",
      "options": [
-      "Mitmensch",
+      "langweilt",
       "erfüllt",
-      "Verein"
+      "ermüdet"
      ],
      "answer": 1,
      "explain": "erfüllen – to fulfil"
     },
     {
-     "q": "Die Stadt hilft ___.",
+     "q": "Die Stadt hilft ___, die aus dem Krieg gekommen sind.",
      "options": [
       "Geflüchteten",
-      "ehrenamtlich",
-      "Rentnerin"
+      "Millionären",
+      "Touristen"
      ],
      "answer": 0,
      "explain": "Geflüchtete – refugee"
     },
     {
-     "q": "Der Bahnhof ist ___.",
+     "q": "Es gibt überall Aufzüge und keine Stufen. Der Bahnhof ist ___.",
      "options": [
-      "engagieren",
-      "zu",
+      "ehrenamtlich",
+      "zuvorkommend",
       "barrierefrei"
      ],
      "answer": 2,

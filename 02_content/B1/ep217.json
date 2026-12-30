@@ -1694,31 +1694,31 @@
    "instruction_en": "Choose the word that fits.",
    "items": [
     {
-     "q": "Auf der ___ findest du freie Plätze.",
+     "q": "Du suchst einen Ausbildungsplatz? Auf der ___ findest du freie Plätze.",
      "options": [
-      "warten",
+      "Autobahn",
       "Lehrstellenbörse",
-      "Mangel"
+      "Prüfung"
      ],
      "answer": 1,
      "explain": "Lehrstellenbörse – apprenticeship job board"
     },
     {
-     "q": "Er erklärt die ___.",
+     "q": "„Amortisation“, „Rendite“ … Er erklärt die ___.",
      "options": [
-      "Missverständnis",
-      "Altersbeschränkung",
+      "Altersgrenzen",
+      "Karrieren",
       "Fachbegriffe"
      ],
      "answer": 2,
      "explain": "Fachbegriff – technical term"
     },
     {
-     "q": "Die Sprache war die größte ___.",
+     "q": "Ich habe im Betrieb am Anfang wenig verstanden. Die Sprache war die größte ___.",
      "options": [
-      "einsteigen",
+      "Hilfe",
       "Hürde",
-      "warten"
+      "Branche"
      ],
      "answer": 1,
      "explain": "Hürde – hurdle, obstacle"

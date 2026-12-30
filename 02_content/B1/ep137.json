@@ -1881,20 +1881,20 @@
    "instruction_en": "Choose the word that fits.",
    "items": [
     {
-     "q": "Die Reise war sehr ___.",
+     "q": "Ich habe auf der Reise viel gelernt. Sie war sehr ___.",
      "options": [
       "bereichernd",
-      "fehlen",
-      "rausschmeißen"
+      "monoton",
+      "stupide"
      ],
      "answer": 0,
      "explain": "bereichernd – enriching"
     },
     {
-     "q": "Der neue Job ist eine ___.",
+     "q": "Der neue Job ist nicht leicht, aber spannend. Er ist eine ___.",
      "options": [
-      "stupide",
-      "sinnlos",
+      "Behinderung",
+      "Zeitverschwendung",
       "Herausforderung"
      ],
      "answer": 2,
@@ -1903,8 +1903,8 @@
     {
      "q": "Sie hat ___ für Musik.",
      "options": [
-      "Herausforderung",
-      "Choleriker",
+      "Trinkgeld",
+      "Durchschnitt",
       "Talent"
      ],
      "answer": 2,

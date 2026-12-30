@@ -1598,21 +1598,21 @@
    "instruction_en": "Choose the word that fits.",
    "items": [
     {
-     "q": "Sei nicht so ___!",
+     "q": "Sei nicht so ___, er hat sich doch entschuldigt!",
      "options": [
       "nachtragend",
-      "Schallplatte",
-      "Brieffreundin"
+      "frisch",
+      "niedergeschlagen"
      ],
      "answer": 0,
      "explain": "nachtragend – resentful, unforgiving"
     },
     {
-     "q": "Mein Opa ist ein ___.",
+     "q": "Mein Opa sieht in allem etwas Gutes. Er ist ein ___.",
      "options": [
-      "frische",
+      "Brieffreund",
       "Grundoptimist",
-      "zulassen"
+      "Langschläfer"
      ],
      "answer": 1,
      "explain": "Grundoptimist – born optimist"
@@ -1621,8 +1621,8 @@
      "q": "Nach der Absage war er ___.",
      "options": [
       "niedergeschlagen",
-      "aufpäppeln",
-      "Taube"
+      "frisch",
+      "unternehmungslustig"
      ],
      "answer": 0,
      "explain": "niedergeschlagen – dejected, down"

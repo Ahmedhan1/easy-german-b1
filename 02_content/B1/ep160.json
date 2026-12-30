@@ -1720,31 +1720,31 @@
    "instruction_en": "Choose the word that fits.",
    "items": [
     {
-     "q": "Der ___ ist in Deutschland stark.",
+     "q": "Der Vermieter darf nicht einfach kündigen. Der ___ ist in Deutschland stark.",
      "options": [
       "Mieterschutz",
       "Besichtigungstermin",
-      "Genossenschaft"
+      "Umzug"
      ],
      "answer": 0,
      "explain": "Mieterschutz – tenant protection"
     },
     {
-     "q": "Wir wohnen in einer ___.",
+     "q": "Das Haus gehört allen Mitgliedern gemeinsam. Wir wohnen in einer ___.",
      "options": [
       "Genossenschaft",
-      "Besichtigungstermin",
-      "Hausverwaltung"
+      "Müllabfuhr",
+      "Miete"
      ],
      "answer": 0,
      "explain": "Genossenschaft – cooperative"
     },
     {
-     "q": "Es ___ von der Decke.",
+     "q": "Das Dach ist undicht. Es ___ von der Decke.",
      "options": [
       "tropft",
-      "anfallen",
-      "Miete"
+      "heizt",
+      "kündigt"
      ],
      "answer": 0,
      "explain": "tropfen – to drip"

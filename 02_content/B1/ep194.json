@@ -1950,9 +1950,9 @@
    "instruction_en": "Choose the word that fits.",
    "items": [
     {
-     "q": "Ich sammle ___.",
+     "q": "Aus jeder Stadt bringe ich eine kleine Glaskugel mit. Ich sammle ___.",
      "options": [
-      "mampfen",
+      "Rathäuser",
       "Wahrzeichen",
       "Schneekugeln"
      ],
@@ -1960,21 +1960,21 @@
      "explain": "Schneekugel – snow globe"
     },
     {
-     "q": "Die Deko ist total ___.",
+     "q": "Rosa Herzen und goldene Engel überall: Die Deko ist total ___.",
      "options": [
       "kitschig",
-      "Konditorei",
-      "bewohnt"
+      "schlicht",
+      "elegant"
      ],
      "answer": 0,
      "explain": "kitschig – kitschy, tacky"
     },
     {
-     "q": "Der ___ ist teuer.",
+     "q": "Hier will jeder ein Haus bauen. Der ___ ist teuer.",
      "options": [
       "Kram",
       "Baugrund",
-      "gezwungenermaßen"
+      "Dom"
      ],
      "answer": 1,
      "explain": "Baugrund – building land"

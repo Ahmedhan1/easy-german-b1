@@ -1375,14 +1375,14 @@
      "t": 809
     },
     {
-     "q": "___ wollte ich Arzt werden. (ursprünglich)",
+     "q": "Meine Urgroßeltern kamen ___ aus Polen. (ursprünglich)",
      "answers": [
-      "Ursprünglich"
+      "ursprünglich"
      ],
      "explain": "ursprünglich – original(ly)"
     },
     {
-     "q": "Er ist ein ___ Mensch. (gesellig)",
+     "q": "Es war ein ___ Abend mit vielen Freunden. (gesellig)",
      "answers": [
       "geselliger"
      ],
@@ -1486,31 +1486,31 @@
    "instruction_en": "Choose the word that fits.",
    "items": [
     {
-     "q": "Sie ___ drei Sprachen.",
+     "q": "Sie kann Deutsch, Türkisch und Englisch. Sie ___ drei Sprachen.",
      "options": [
-      "in",
+      "spendet",
       "beherrscht",
-      "Bescheid"
+      "bittet"
      ],
      "answer": 1,
      "explain": "beherrschen – to master"
     },
     {
-     "q": "Wir suchen ___ Wohnungen.",
+     "q": "Die Mieten sind zu hoch. Wir brauchen mehr ___ Wohnungen.",
      "options": [
       "bezahlbare",
-      "Rücksicht",
-      "Sorgen"
+      "gesellige",
+      "ursprüngliche"
      ],
      "answer": 0,
      "explain": "bezahlbar – affordable"
     },
     {
-     "q": "Ich gebe ___ in Mathe.",
+     "q": "Meine Schülerin schreibt bald eine Mathearbeit. Ich gebe ihr ___.",
      "options": [
-      "beherrschen",
+      "Rücksicht",
       "Nachhilfe",
-      "Frage"
+      "Sorgen"
      ],
      "answer": 1,
      "explain": "Nachhilfe – tutoring"

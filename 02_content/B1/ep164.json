@@ -1529,11 +1529,11 @@
    "instruction_en": "Choose the word that fits.",
    "items": [
     {
-     "q": "Ich habe morgen einen ___.",
+     "q": "Ich habe morgen um neun einen ___ beim Zahnarzt.",
      "options": [
       "Arzttermin",
-      "Schritt",
-      "zum"
+      "Fragesatz",
+      "Schritt"
      ],
      "answer": 0,
      "explain": "Arzttermin – doctor's appointment"
@@ -1541,19 +1541,19 @@
     {
      "q": "Ein ___ endet mit einem Fragezeichen.",
      "options": [
-      "stören",
-      "ausweichen",
+      "Hauptsatz",
+      "Buchstabe",
       "Fragesatz"
      ],
      "answer": 2,
      "explain": "Fragesatz – interrogative sentence"
     },
     {
-     "q": "Sie ___ jedes Wort.",
+     "q": "Sie spricht jedes Wort laut und deutlich. Sie ___ jedes Wort.",
      "options": [
       "betont",
-      "Rezept",
-      "Fragesatz"
+      "flüstert",
+      "vergisst"
      ],
      "answer": 0,
      "explain": "betonen – to emphasize"

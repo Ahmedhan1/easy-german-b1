@@ -1706,31 +1706,31 @@
    "instruction_en": "Choose the word that fits.",
    "items": [
     {
-     "q": "Im Urlaub bin ich nicht ___.",
+     "q": "Ich lese im Urlaub keine E-Mails. Ich bin nicht ___.",
      "options": [
       "erreichbar",
-      "am",
-      "Durchschnitt"
+      "ausgelastet",
+      "schwanger"
      ],
      "answer": 0,
      "explain": "erreichbar – reachable, available"
     },
     {
-     "q": "Die Fahrt war ziemlich ___.",
+     "q": "Erst eine Panne, dann ein Sturm: Die Fahrt war ziemlich ___.",
      "options": [
-      "Durchschnitt",
+      "bequem",
       "abenteuerlich",
-      "Leidenschaft"
+      "gewöhnlich"
      ],
      "answer": 1,
      "explain": "abenteuerlich – adventurous"
     },
     {
-     "q": "Sie ist im fünften Monat ___.",
+     "q": "Sie bekommt ein Kind. Sie ist im fünften Monat ___.",
      "options": [
-      "verteilen",
+      "berufstätig",
       "schwanger",
-      "Mutterschutz"
+      "erreichbar"
      ],
      "answer": 1,
      "explain": "schwanger – pregnant"

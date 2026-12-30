@@ -1581,10 +1581,10 @@
    "instruction_en": "Choose the word that fits.",
    "items": [
     {
-     "q": "Die Sprache war die größte ___.",
+     "q": "Ich konnte am Anfang kein Wort verstehen. Die Sprache war die größte ___.",
      "options": [
-      "selbstsicher",
       "Etappe",
+      "Komfortzone",
       "Hürde"
      ],
      "answer": 2,
@@ -1593,19 +1593,19 @@
     {
      "q": "Vor dem Laufen ___ ich mich.",
      "options": [
-      "vornehmen",
-      "mittelalterlich",
+      "plage",
+      "verletze",
       "dehne"
      ],
      "answer": 2,
      "explain": "sich dehnen – to stretch"
     },
     {
-     "q": "Mein ___ ist leer.",
+     "q": "Mein Handy ist aus. Der ___ ist leer.",
      "options": [
-      "selbstsicher",
+      "Muskel",
       "Akku",
-      "plagen"
+      "Helm"
      ],
      "answer": 1,
      "explain": "Akku – battery (rechargeable)"

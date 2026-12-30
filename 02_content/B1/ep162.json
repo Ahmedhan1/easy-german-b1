@@ -1662,31 +1662,31 @@
    "instruction_en": "Choose the word that fits.",
    "items": [
     {
-     "q": "Das Café ist ein ___.",
+     "q": "Das Café kennt fast niemand, aber es ist wunderbar. Es ist ein ___.",
      "options": [
-      "günstig",
-      "genussvoll",
+      "Widerspruch",
+      "Kopfsteinpflaster",
       "Geheimtipp"
      ],
      "answer": 2,
      "explain": "Geheimtipp – insider tip"
     },
     {
-     "q": "Das ist ein ___!",
+     "q": "Erst sagst du Ja, dann sagst du Nein. Das ist ein ___!",
      "options": [
       "Widerspruch",
-      "Kopfsteinpflaster",
-      "heile"
+      "Geheimtipp",
+      "Vorteil"
      ],
      "answer": 0,
      "explain": "Widerspruch – contradiction"
     },
     {
-     "q": "Die Stadt ist ___ beim Klimaschutz.",
+     "q": "Hier fahren schon seit Jahren nur Elektrobusse. Die Stadt ist ___ beim Klimaschutz.",
      "options": [
-      "eingeschränkt",
+      "Gegner",
       "Vorreiter",
-      "ins"
+      "Nachzügler"
      ],
      "answer": 1,
      "explain": "Vorreiter – pioneer, trailblazer"

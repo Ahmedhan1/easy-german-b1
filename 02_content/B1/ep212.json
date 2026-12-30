@@ -1168,31 +1168,31 @@
    "instruction_en": "Choose the word that fits.",
    "items": [
     {
-     "q": "Das war eine nette ___.",
+     "q": "Er hat mir Blumen mitgebracht. Das war eine nette ___.",
      "options": [
-      "Ausrufewort",
+      "Stimmung",
       "Geste",
-      "Gegenargument"
+      "Beleidigung"
      ],
      "answer": 1,
      "explain": "Geste – gesture"
     },
     {
-     "q": "Hast du ein ___?",
+     "q": "Du bist nicht meiner Meinung? Hast du ein ___?",
      "options": [
-      "relativieren",
+      "Beispiel",
       "Gegenargument",
-      "Stimmung"
+      "Ausrufezeichen"
      ],
      "answer": 1,
      "explain": "Gegenargument – counter-argument"
     },
     {
-     "q": "Er ___ seine Kritik.",
+     "q": "„Na ja, so schlimm war es nicht.“ Er ___ seine Kritik.",
      "options": [
-      "dazwischen",
+      "verstärkt",
       "relativiert",
-      "Stimmung"
+      "wiederholt"
      ],
      "answer": 1,
      "explain": "relativieren – to put into perspective, to qualify"

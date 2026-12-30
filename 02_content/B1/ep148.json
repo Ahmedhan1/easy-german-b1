@@ -1409,29 +1409,29 @@
     {
      "q": "Ich ___ immer die beiden Wörter.",
      "options": [
-      "verlassen",
-      "austauschen",
+      "verlasse",
+      "schließe",
       "verwechsle"
      ],
      "answer": 2,
      "explain": "verwechseln – to mix up, to confuse"
     },
     {
-     "q": "Kann ich mir dein Fahrrad ___?",
+     "q": "Mein Fahrrad ist kaputt. Kann ich mir dein Fahrrad ___?",
      "options": [
-      "trennbar",
+      "ausgeben",
       "ausleihen",
-      "ausgeben"
+      "ausgehen"
      ],
      "answer": 1,
      "explain": "ausleihen – to borrow; to lend"
     },
     {
-     "q": "___ des Wetters bleiben wir zu Hause.",
+     "q": "___ des schlechten Wetters bleiben wir zu Hause.",
      "options": [
-      "ausschließen",
+      "Trotz",
       "Aufgrund",
-      "ausfallen"
+      "Statt"
      ],
      "answer": 1,
      "explain": "aufgrund – due to"

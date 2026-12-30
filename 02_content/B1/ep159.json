@@ -1302,21 +1302,21 @@
    "instruction_en": "Choose the word that fits.",
    "items": [
     {
-     "q": "Der ___ ist perfekt.",
+     "q": "Jetzt haben alle Zeit. Der ___ ist perfekt.",
      "options": [
       "Zeitpunkt",
-      "Einkaufsliste",
-      "einsetzen"
+      "Ort",
+      "Lärm"
      ],
      "answer": 0,
      "explain": "Zeitpunkt – point in time"
     },
     {
-     "q": "Der ___ von der Baustelle nervt.",
+     "q": "Es ist so laut! Der ___ von der Baustelle nervt.",
      "options": [
-      "gleichzeitig",
+      "Pürierstab",
       "Lärm",
-      "Reihenfolge"
+      "Geruch"
      ],
      "answer": 1,
      "explain": "Lärm – noise"
@@ -1324,8 +1324,8 @@
     {
      "q": "Mit dem ___ mache ich Suppe.",
      "options": [
-      "auf",
-      "putzen",
+      "Staubsauger",
+      "Wasserkocher",
       "Pürierstab"
      ],
      "answer": 2,

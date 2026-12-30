@@ -1663,11 +1663,11 @@
    "instruction_en": "Choose the word that fits.",
    "items": [
     {
-     "q": "Viele ___ leben in Berlin.",
+     "q": "Viele ___ leben in Berlin. Sie sind woanders geboren.",
      "options": [
-      "über",
+      "Einheimische",
       "Zugezogene",
-      "unabhängig"
+      "Haustiere"
      ],
      "answer": 1,
      "explain": "Zugezogene – newcomer (to a place)"
@@ -1676,17 +1676,17 @@
      "q": "Zur ___ gehören Eltern und Kinder.",
      "options": [
       "Kernfamilie",
-      "geprägt",
-      "pflegen"
+      "Nachbarschaft",
+      "Fernbeziehung"
      ],
      "answer": 0,
      "explain": "Kernfamilie – nuclear family"
     },
     {
-     "q": "Familie hat bei uns einen hohen ___.",
+     "q": "Familie ist uns sehr wichtig. Sie hat bei uns einen hohen ___.",
      "options": [
-      "über",
-      "aufwachsen",
+      "Kontakt",
+      "Besuch",
       "Stellenwert"
      ],
      "answer": 2,

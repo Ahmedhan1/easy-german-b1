@@ -1507,30 +1507,30 @@
    "instruction_en": "Choose the word that fits.",
    "items": [
     {
-     "q": "Nicken bedeutet ___.",
+     "q": "Nicken bedeutet in Deutschland ___.",
      "options": [
-      "Einrichtungsgeschäft",
+      "Ablehnung",
       "Zustimmung",
-      "formell"
+      "Einladung"
      ],
      "answer": 1,
      "explain": "Zustimmung – agreement"
     },
     {
-     "q": "Kannst du das kurz ___?",
+     "q": "Der Text ist lang. Kannst du ihn in zwei Sätzen ___?",
      "options": [
       "zusammenfassen",
-      "überhaupt",
-      "Einrichtungsgeschäft"
+      "verneinen",
+      "verstärken"
      ],
      "answer": 0,
      "explain": "zusammenfassen – to summarise"
     },
     {
-     "q": "Das ist ___ teuer.",
+     "q": "1.000 Euro für eine Tasche? Das ist ___ teuer.",
      "options": [
-      "verstärken",
-      "überhaupt",
+      "gar nicht",
+      "kaum",
       "wahnsinnig"
      ],
      "answer": 2,

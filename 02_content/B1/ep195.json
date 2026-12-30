@@ -1897,11 +1897,11 @@
    "instruction_en": "Choose the word that fits.",
    "items": [
     {
-     "q": "Hier erlebt man die Natur ___.",
+     "q": "Die Tiere laufen direkt an einem vorbei. Hier erlebt man die Natur ___.",
      "options": [
-      "Klausur",
+      "virtuell",
       "hautnah",
-      "den"
+      "theoretisch"
      ],
      "answer": 1,
      "explain": "hautnah – at close quarters"
@@ -1909,19 +1909,19 @@
     {
      "q": "Auf dem Reichstag ist eine ___.",
      "options": [
-      "regelmäßig",
+      "Schallplatte",
       "Glaskuppel",
-      "anspruchsvoll"
+      "Seilbahn"
      ],
      "answer": 1,
      "explain": "Glaskuppel – glass dome"
     },
     {
-     "q": "Rom ist sehr ___.",
+     "q": "Überall sieht man über 2000 Jahre alte Gebäude. Rom ist sehr ___.",
      "options": [
       "geschichtsreich",
-      "die",
-      "Schallplatte"
+      "modern",
+      "jung"
      ],
      "answer": 0,
      "explain": "geschichtsreich – steeped in history"

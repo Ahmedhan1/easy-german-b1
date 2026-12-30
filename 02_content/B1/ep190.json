@@ -1654,31 +1654,31 @@
    "instruction_en": "Choose the word that fits.",
    "items": [
     {
-     "q": "Das Haus wirkt ___.",
+     "q": "Nachts knarrt es, und niemand wohnt dort. Das Haus wirkt ___.",
      "options": [
-      "vorkommen",
+      "gemütlich",
       "gespenstisch",
-      "Drang"
+      "einladend"
      ],
      "answer": 1,
      "explain": "gespenstisch – eerie, ghostly"
     },
     {
-     "q": "Der Zug fährt unter dem ___.",
+     "q": "Von Frankreich nach England fährt der Zug unter dem ___.",
      "options": [
       "Ärmelkanal",
-      "abdriften",
-      "Diät"
+      "Bodensee",
+      "Schwarzwald"
      ],
      "answer": 0,
      "explain": "Ärmelkanal – English Channel"
     },
     {
-     "q": "Ich habe den ___, zu reisen.",
+     "q": "Ich halte es zu Hause nicht aus. Ich habe den ___ zu reisen.",
      "options": [
-      "mieten",
+      "Zwischenstopp",
       "Drang",
-      "Zwischenstopp"
+      "Rastplatz"
      ],
      "answer": 1,
      "explain": "Drang – urge"

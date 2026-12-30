@@ -1669,30 +1669,30 @@
    "instruction_en": "Choose the word that fits.",
    "items": [
     {
-     "q": "Das ist eine klare ___.",
+     "q": "Er hat deutlich Nein gesagt. Das ist eine klare ___.",
      "options": [
-      "verlassen",
+      "Wärmflasche",
       "Aussage",
-      "ankommen"
+      "Endung"
      ],
      "answer": 1,
      "explain": "Aussage – statement"
     },
     {
-     "q": "Farben sind eine gute ___.",
+     "q": "Mit Farben kann ich mir Artikel besser merken. Sie sind eine gute ___.",
      "options": [
       "Gedächtnishilfe",
-      "spezialisieren",
-      "distanzieren"
+      "Aussage",
+      "Präposition"
      ],
      "answer": 0,
      "explain": "Gedächtnishilfe – memory aid"
     },
     {
-     "q": "Im Winter brauche ich eine ___.",
+     "q": "Mir ist immer kalt. Im Winter brauche ich eine ___.",
      "options": [
-      "beschränken",
-      "verzichten",
+      "Sonnencreme",
+      "Gedächtnishilfe",
       "Wärmflasche"
      ],
      "answer": 2,

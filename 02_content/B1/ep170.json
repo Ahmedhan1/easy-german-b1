@@ -1922,31 +1922,31 @@
    "instruction_en": "Choose the word that fits.",
    "items": [
     {
-     "q": "Mein Name steht auf dem ___.",
+     "q": "Der Postbote findet mich leicht: Mein Name steht auf dem ___.",
      "options": [
-      "Spitzname",
+      "Spitznamen",
       "Klingelschild",
-      "Missverständnis"
+      "Stadtplan"
      ],
      "answer": 1,
      "explain": "Klingelschild – doorbell nameplate"
     },
     {
-     "q": "Das war ein ___.",
+     "q": "Ich habe „Dienstag“ gesagt, er hat „Donnerstag“ verstanden. Das war ein ___.",
      "options": [
-      "sauer",
+      "Kompliment",
       "Missverständnis",
-      "Gnade"
+      "Klingelschild"
      ],
      "answer": 1,
      "explain": "Missverständnis – misunderstanding"
     },
     {
-     "q": "Im Isländischen gibt es ___.",
+     "q": "Im Isländischen gibt es ___: Jónsdóttir heißt „Tochter von Jón“.",
      "options": [
-      "Bedeutung",
+      "Klingelschilder",
       "Vatersnamen",
-      "gestanden"
+      "Kosenamen"
      ],
      "answer": 1,
      "explain": "Vatersname – patronymic"

@@ -1732,7 +1732,7 @@
    "instruction_en": "Fill the gap.",
    "items": [
     {
-     "q": "„Anfangen“ ist ein ___ Verb. (trennbares)",
+     "q": "„Anfangen“ ist ein ___ Verb. (trennbar)",
      "answers": [
       "trennbares"
      ],
@@ -1819,31 +1819,31 @@
    "instruction_en": "Choose the word that fits.",
    "items": [
     {
-     "q": "Wir haben uns auf Englisch ___.",
+     "q": "Ich kann kein Polnisch, er kein Deutsch. Wir haben uns auf Englisch ___.",
      "options": [
       "verständigt",
-      "opfern",
-      "Grundvoraussetzung"
+      "geopfert",
+      "bestückt"
      ],
      "answer": 0,
      "explain": "sich verständigen – to communicate, to make oneself understood"
     },
     {
-     "q": "Er ___ sich für die Familie.",
+     "q": "Er schläft kaum und tut alles für seine Kinder. Er ___ sich für die Familie.",
      "options": [
-      "Mir",
+      "versteckt",
       "opfert",
-      "etwas"
+      "verspätet"
      ],
      "answer": 1,
      "explain": "sich opfern – to sacrifice oneself"
     },
     {
-     "q": "Sie hat ein gutes ___.",
+     "q": "Sie merkt sofort, was richtig klingt. Sie hat ein gutes ___.",
      "options": [
       "Sprachgefühl",
-      "bestücken",
-      "zurückgreifen"
+      "Schmerzgefühl",
+      "Übergewicht"
      ],
      "answer": 0,
      "explain": "Sprachgefühl – feel for the language"

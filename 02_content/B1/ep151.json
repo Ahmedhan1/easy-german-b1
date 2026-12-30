@@ -1445,7 +1445,9 @@
     {
      "q": "___ die Ruhe! (bewahren)",
      "answers": [
-      "Bewahre"
+      "Bewahre",
+      "Bewahr",
+      "Bewahrt"
      ],
      "explain": "bewahren – to keep, to preserve"
     },
@@ -1529,30 +1531,30 @@
    "instruction_en": "Choose the word that fits.",
    "items": [
     {
-     "q": "Sie zeigt viel ___.",
+     "q": "Wenn es anderen schlecht geht, tröstet sie sie. Sie zeigt viel ___.",
      "options": [
       "Mitgefühl",
-      "Ehrlichkeit",
-      "Hilfsbereitschaft"
+      "Ungeduld",
+      "Sturheit"
      ],
      "answer": 0,
      "explain": "Mitgefühl – compassion"
     },
     {
-     "q": "Ich ___ dir.",
+     "q": "Dir kann ich alles erzählen. Ich ___ dir.",
      "options": [
       "vertraue",
-      "kontaktfreudig",
-      "stur"
+      "bewahre",
+      "beherrsche"
      ],
      "answer": 0,
      "explain": "vertrauen – to trust"
     },
     {
-     "q": "___ ist mir wichtig.",
+     "q": "Ich mag keine Lügen. ___ ist mir wichtig.",
      "options": [
-      "angeben",
-      "unbeherrscht",
+      "Sturheit",
+      "Verschlossenheit",
       "Ehrlichkeit"
      ],
      "answer": 2,

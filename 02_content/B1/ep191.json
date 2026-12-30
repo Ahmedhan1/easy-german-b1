@@ -1749,31 +1749,31 @@
    "instruction_en": "Choose the word that fits.",
    "items": [
     {
-     "q": "Das Restaurant ist ___.",
+     "q": "Ein Mittagessen kostet nur acht Euro. Das Restaurant ist ___.",
      "options": [
       "preiswert",
-      "Durchgangszimmer",
-      "uniform"
+      "touristisch",
+      "überteuert"
      ],
      "answer": 0,
      "explain": "preiswert – inexpensive"
     },
     {
-     "q": "Die Häuser sehen ___ aus.",
+     "q": "Man kann sie kaum unterscheiden. Die Häuser sehen ___ aus.",
      "options": [
-      "Durchgangszimmer",
-      "Seitenflügel",
+      "bunt",
+      "unterschiedlich",
       "uniform"
      ],
      "answer": 2,
      "explain": "uniform – uniform, all the same"
     },
     {
-     "q": "Das einzige ___ ist der Preis.",
+     "q": "Die Wohnung ist schön und ruhig. Das einzige ___ ist der hohe Preis.",
      "options": [
       "Manko",
-      "zuschlagen",
-      "Altbauwohnung"
+      "Highlight",
+      "Zimmer"
      ],
      "answer": 0,
      "explain": "Manko – drawback"

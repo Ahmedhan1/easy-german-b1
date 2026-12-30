@@ -1886,11 +1886,11 @@
    "instruction_en": "Choose the word that fits.",
    "items": [
     {
-     "q": "Sie sah ___ zu Boden.",
+     "q": "Der Fehler war ihr peinlich. Sie sah ___ zu Boden.",
      "options": [
       "beschämt",
-      "ausfallen",
-      "Auftraggeber"
+      "stolz",
+      "begeistert"
      ],
      "answer": 0,
      "explain": "beschämt – ashamed"
@@ -1898,9 +1898,9 @@
     {
      "q": "Man sollte Arbeit und Privates nicht ___.",
      "options": [
-      "ausfallen",
+      "abgeben",
       "vermischen",
-      "stehen"
+      "ausfallen"
      ],
      "answer": 1,
      "explain": "vermischen – to mix"
@@ -1908,7 +1908,7 @@
     {
      "q": "Bis Freitag müsst ihr die Arbeit ___.",
      "options": [
-      "stehen",
+      "vermischen",
       "ausbaden",
       "abgeben"
      ],
@@ -1929,7 +1929,7 @@
      "q": "Ausreden finden"
     }
    ],
-   "model": "Liebe Frau Schneider, leider werde ich heute etwa 30 Minuten später kommen, denn meine S-Bahn ist wegen einer Störung ausgefallen. Es tut mir wirklich leid. Ich bin pünktlich losgefahren, aber ich konnte nichts dafür. Die Präsentation für das Meeting habe ich gestern Abend fertig gemacht und Ihnen gerade per E-Mail geschickt, damit Sie schon mal hineinschauen können. Ich gebe mir Mühe, dass es nicht wieder vorkommt. Viele Grüße, Tarek Hassan"
+   "model": "Liebe Frau Schneider, leider werde ich heute etwa 30 Minuten später kommen, denn meine S-Bahn ist wegen einer Störung ausgefallen. Es tut mir wirklich leid. Ich bin pünktlich losgefahren und kann leider nichts dafür. Die Präsentation für das Meeting habe ich gestern Abend fertig gemacht und Ihnen gerade per E-Mail geschickt, damit Sie schon mal hineinschauen können. Ich gebe mir Mühe, dass es nicht wieder vorkommt. Viele Grüße, Tarek Hassan"
   }
  ],
  "speaking_mission": {

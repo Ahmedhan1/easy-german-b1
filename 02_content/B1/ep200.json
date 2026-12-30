@@ -1622,31 +1622,31 @@
    "instruction_en": "Choose the word that fits.",
    "items": [
     {
-     "q": "Mein Job ist ___.",
+     "q": "Jeden Tag mache ich etwas anderes. Mein Job ist ___.",
      "options": [
-      "Matsch",
-      "Minderheit",
+      "eintönig",
+      "wetterfühlig",
       "abwechslungsreich"
      ],
      "answer": 2,
      "explain": "abwechslungsreich – varied"
     },
     {
-     "q": "Der Dieb ist ___.",
+     "q": "Die Polizei kam zu spät. Der Dieb ist ___.",
      "options": [
       "entkommen",
-      "wetterfühlig",
-      "neigen"
+      "gefangen",
+      "geschmolzen"
      ],
      "answer": 0,
      "explain": "entkommen – to escape"
     },
     {
-     "q": "Ich mag den ___ der Großstadt.",
+     "q": "Ich brauche viele Menschen um mich. Ich mag den ___ der Großstadt.",
      "options": [
-      "schmelzen",
+      "Hochnebel",
       "Trubel",
-      "abwechslungsreich"
+      "Winterschlaf"
      ],
      "answer": 1,
      "explain": "Trubel – hustle and bustle"

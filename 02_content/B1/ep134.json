@@ -1743,19 +1743,19 @@
     {
      "q": "Ich bin mit meiner Arbeit ___.",
      "options": [
-      "netto",
+      "angemessen",
       "zufrieden",
-      "angeben"
+      "reich"
      ],
      "answer": 1,
      "explain": "zufrieden – satisfied"
     },
     {
-     "q": "Sie lebt sehr ___.",
+     "q": "Sie braucht nicht viel Geld und kauft fast nie etwas Neues. Sie lebt sehr ___.",
      "options": [
       "genügsam",
-      "Tarifvertrag",
-      "Luft"
+      "verschwenderisch",
+      "angemessen"
      ],
      "answer": 0,
      "explain": "genügsam – modest, undemanding"
@@ -1763,9 +1763,9 @@
     {
      "q": "Der Preis ist ___.",
      "options": [
-      "Gehalt",
+      "genügsam",
       "angemessen",
-      "kündigen"
+      "zufrieden"
      ],
      "answer": 1,
      "explain": "angemessen – appropriate, adequate"

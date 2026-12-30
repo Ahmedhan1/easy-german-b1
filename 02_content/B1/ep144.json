@@ -1495,21 +1495,21 @@
    "instruction_en": "Choose the word that fits.",
    "items": [
     {
-     "q": "___ möchte ich danke sagen.",
+     "q": "Das war mein Vortrag. ___ möchte ich danke sagen.",
      "options": [
-      "beantworten",
+      "Anfangs",
       "Abschließend",
-      "gelten"
+      "Zuerst"
      ],
      "answer": 1,
      "explain": "abschließend – finally, to conclude"
     },
     {
-     "q": "Ich möchte ___, dass …",
+     "q": "Ich möchte noch einmal ___, dass die Prüfung wichtig ist.",
      "options": [
-      "entspannt",
+      "beinhalten",
       "betonen",
-      "Ausnahme"
+      "gelten"
      ],
      "answer": 1,
      "explain": "betonen – to emphasise"
@@ -1517,9 +1517,9 @@
     {
      "q": "Keine Regel ohne ___.",
      "options": [
-      "beinhalten",
+      "Begründung",
       "Ausnahme",
-      "abschließend"
+      "Angabe"
      ],
      "answer": 1,
      "explain": "Ausnahme – exception"

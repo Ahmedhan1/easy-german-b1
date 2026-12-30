@@ -1738,8 +1738,8 @@
      "q": "Magst du salziges ___?",
      "options": [
       "Lakritz",
-      "runterschrauben",
-      "schuldig"
+      "Schokolade",
+      "Marmelade"
      ],
      "answer": 0,
      "explain": "Lakritz – liquorice"
@@ -1748,18 +1748,18 @@
      "q": "Du musst dich nicht ___.",
      "options": [
       "schämen",
-      "Prokrastination",
-      "produktiv"
+      "achten",
+      "erreichen"
      ],
      "answer": 0,
      "explain": "sich schämen – to be ashamed"
     },
     {
-     "q": "___ ist mein größtes Problem.",
+     "q": "Ich schiebe immer alles auf: ___ ist mein größtes Problem.",
      "options": [
       "Prokrastination",
-      "erreichen",
-      "achten"
+      "Produktivität",
+      "Pünktlichkeit"
      ],
      "answer": 0,
      "explain": "Prokrastination – procrastination"
