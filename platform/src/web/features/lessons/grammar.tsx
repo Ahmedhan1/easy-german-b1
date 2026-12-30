@@ -503,7 +503,12 @@ function Lesson({
           <CardTitle>{texts.onVideo}</CardTitle>
           <div className={CARDS}>
             {topic.v.map((video) => (
-              <YouTubeVideo key={video.y} id={video.y} title={video.t} details={`${video.ch} · ${video.d}`} />
+              <YouTubeVideo
+                key={video.y}
+                id={video.y}
+                title={video.t}
+                details={[video.ch, video.d].filter(Boolean).join(" · ")}
+              />
             ))}
           </div>
         </AppCard>

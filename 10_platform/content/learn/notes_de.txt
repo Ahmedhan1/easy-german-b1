@@ -1922,3 +1922,238 @@ c0.0|1. Zeit
 c1.0|2. Grund
 c2.0|3. Art und Weise
 c3.0|4. Ort
+# a1-w-fragen
+r|Eine W-Frage beginnt mit dem Fragewort, dann kommt das Verb auf Position 2, dann das Subjekt: Wo wohnst du? Eine Frage, auf die man mit ja oder nein antwortet, beginnt mit dem Verb: Wohnst du in Kairo? Für Orte gibt es drei Fragewörter: wo, wohin und woher.
+a|Die wichtigsten sind wer, was, wo, woher, wohin, wann, wie und warum. Direkt danach steht das Verb: Wann kommst du?
+s0|Überlege: Wonach fragst du? Person → wer, Sache → was, Ort → wo, Zeit → wann, Grund → warum.
+s1|Beginne die Frage mit dem Fragewort.
+s2|Stelle das konjugierte Verb direkt dahinter, dann das Subjekt: Wann kommst du?
+s3|Ist die Antwort ja oder nein, brauchst du kein Fragewort. Beginne mit dem Verb: Kommst du heute?
+x0|Nach dem Fragewort steht das Verb, dann das Subjekt.
+x1|Nach der Herkunft fragt man mit woher.
+x2|Nach dem Namen fragt man mit wie oder mit Wie heißt du?
+q0|Die Antwort steht mit aus, also Herkunft: woher.
+q1|Die Antwort ist eine Uhrzeit: wann.
+q2|Bewegung zu einem Ort: wohin.
+q3|Man fragt nach Personen: wer.
+q4|Nach dem Alter fragt man mit Wie alt …?
+q5|Das Verb steht auf Position 2, direkt nach warum.
+h0|Fragewort
+h1|Fragt nach
+h2|Frage
+h3|Antwort
+c0.1|Person
+c1.1|Sache oder Handlung
+c2.1|Ort
+c3.1|Herkunft
+c4.1|Richtung
+c5.1|Zeit
+c6.1|Art und Weise
+c7.1|Grund
+# a1-datum
+r|Beim Datum benutzt man Ordnungszahlen. Von 2 bis 19 steht -te: der zweite, der zehnte. Ab 20 steht -ste: der zwanzigste. Vier sind unregelmäßig: der erste, der dritte, der siebte, der achte. Auf die Frage Wann? sagt man am und ergänzt ein -n: am dritten Mai.
+a|Das Datum von heute: Heute ist der dritte Mai. Ein Termin: am dritten Mai. Man schreibt 3. Mai mit Punkt; der Punkt zeigt die Ordnungszahl.
+s0|Sagst du, welcher Tag heute ist, oder wann etwas passiert?
+s1|Bilde die Ordnungszahl: bis 19 → -te, ab 20 → -ste. Lerne erste, dritte, siebte, achte auswendig.
+s2|Das Datum von heute mit der: Heute ist der vierte Juni.
+s3|Einen Termin mit am und -n: Ich komme am vierten Juni.
+x0|Beim Datum steht die Ordnungszahl, nicht drei.
+x1|Nach Heute ist steht der, ohne -n.
+x2|Die Jahreszahl steht ohne Präposition oder mit im Jahr 1998.
+q0|Nach Heute ist der steht erste, eine besondere Form.
+q1|Nach am steht -n, die Form ist unregelmäßig: dritten.
+q2|Ab 20 steht -ste, nach am noch ein -n.
+q3|Vor einem Tag steht am.
+q4|Vor einem Monat ohne Tag steht im.
+q5|Tag und Monat liest man als Ordnungszahlen.
+h0|Zahl
+# a1-du-sie
+r|Im Deutschen gibt es drei Anreden: du für eine Person, die man gut kennt (Freunde, Familie, Kinder), ihr für mehrere Personen, die man duzt, und Sie für Fremde, bei Behörden und oft bei der Arbeit, für eine oder mehrere Personen. Bei Sie endet das Verb auf -en, und Sie schreibt man immer groß: Woher kommen Sie?
+a|Sag du zu Freunden, zur Familie und zu Kindern und Sie zu Erwachsenen, die du nicht kennst: im Geschäft, beim Arzt und im Amt. Wenn du nicht sicher bist, beginne mit Sie.
+s0|Frag dich: Kenne ich die Person gut oder ist es ein Kind? Ja → du. Nein → Sie.
+s1|Sprichst du mit mehreren Freunden? Sag ihr. Bei Fremden bleibt es Sie, auch für eine Gruppe.
+s2|Konjugiere das Verb: du kommst, ihr kommt, Sie kommen.
+s3|Passe auch den Possessivartikel an: dein, euer, Ihr.
+x0|Bei Herr und Frau steht Sie, im Dativ Ihnen.
+x1|Bei Sie endet das Verb auf -en, auch bei einer Person.
+x2|Bei der formellen Anrede schreibt man Ihr groß; ihr mit kleinem i bezieht sich auf andere Personen.
+q0|Zu Sie gehört haben.
+q1|Zu ihr gehört habt.
+q2|Die Situation ist formell: Ihr, großgeschrieben.
+q3|Kinder duzt man, und es ist ein Kind.
+q4|helfen steht mit dem Dativ: Sie → Ihnen.
+q5|dir gehört zu du, also kennt man die Person.
+h0|Anrede
+h1|Für wen?
+h2|Beispiel
+h3|Possessivartikel
+c0.1|eine Person, die man gut kennt
+c1.1|mehrere Personen, die man gut kennt
+c2.1|formell, eine oder mehrere Personen
+# a2-untrennbar
+r|Die Präfixe be-, ge-, er-, ver-, zer-, ent-, emp- und miss- trennt man nie, und sie sind nicht betont: Ich verstehe dich. Im Perfekt steht kein ge-: Ich habe dich verstanden. Präfixe wie an-, auf-, aus-, ein-, mit- und vor- trennt man, sie sind betont: Der Zug kommt an. Im Perfekt steht ge in der Mitte: angekommen.
+a|Sieh dir das Präfix an: be-, ge-, er-, ver-, zer-, ent-, emp- und miss- trennt man nie. Und höre auf die Betonung: Liegt sie auf dem Präfix, trennt man das Verb (ankommen); liegt sie auf dem Stamm, nicht (bekommen).
+s0|Sieh dir den Anfang an: Ist es eines der acht Präfixe be-, ge-, er-, ver-, zer-, ent-, emp-, miss-?
+s1|Ja → Das Verb bleibt ganz: Ich besuche meine Oma.
+s2|Im Perfekt steht kein ge-: besucht, verloren, erzählt.
+s3|Nein → Das Präfix steht am Ende, im Perfekt steht ge in der Mitte: eingekauft.
+x0|Bei ver- steht kein ge-.
+x1|Das Präfix be- trennt man nie.
+x2|Bei trennbaren Verben steht ge zwischen Präfix und Stamm.
+q0|Nach be- steht kein ge-; die Form ist wie der Infinitiv.
+q1|er- trennt man nie.
+q2|ab- ist trennbar: ab + ge + holt.
+q3|ver- ohne ge-, unregelmäßige Form: verloren.
+q4|mit ist betont, also trennbar: Ich komme mit.
+q5|In gefallen ist ge- ein untrennbares Präfix.
+h0|Verb
+h1|Typ
+h2|Präsens
+c0.1|untrennbar
+c1.1|untrennbar
+c2.1|untrennbar
+c3.1|trennbar
+c4.1|trennbar
+c5.1|trennbar
+# a2-faelle
+r|Der Fall zeigt die Rolle des Nomens. Nominativ für das Subjekt (wer?): Der Mann schläft. Akkusativ für das direkte Objekt (wen? was?): Ich sehe den Mann. Dativ für die Person, die etwas bekommt (wem?): Ich gebe dem Mann das Buch. Auch Präpositionen bestimmen den Fall: für, ohne, durch, gegen, um mit Akkusativ; mit, nach, aus, zu, von, bei, seit mit Dativ.
+a|Frag: Wer tut etwas? → Nominativ (der). Wen oder was? → Akkusativ (den). Wem? → Dativ (dem). Steht eine Präposition davor, bestimmt sie den Fall.
+s0|Such zuerst eine Präposition. Sie bestimmt den Fall: für → Akkusativ, mit → Dativ.
+s1|Wenn nicht, nimm das Verb und frag: Wer tut das? Das ist das Subjekt im Nominativ.
+s2|Das direkte Objekt steht im Akkusativ; die Person, die etwas bekommt oder der man etwas sagt, im Dativ.
+s3|Achte auf Verben mit Dativ wie helfen, danken, gefallen und gehören.
+x0|Die Person, die etwas bekommt, steht im Dativ: dem.
+x1|Das Subjekt steht immer im Nominativ: der.
+x2|Nach sein, werden und bleiben steht der Nominativ, nicht der Akkusativ.
+q0|Die Schwester bekommt das Geschenk: Dativ feminin → meiner.
+q1|Direktes Objekt, maskulin: den.
+q2|Das Subjekt: der.
+q3|für steht mit dem Akkusativ.
+q4|mit steht mit dem Dativ: das → dem.
+q5|gefallen steht mit dem Dativ: dem Kunden.
+h0|Fall
+h1|Maskulin
+h2|Neutral
+h3|Feminin
+h4|Plural
+# b1-werden
+r|werden hat drei Aufgaben. Allein mit Nomen oder Adjektiv beschreibt es eine Veränderung: Es wird kalt. Mit einem Infinitiv am Satzende drückt es Zukunft oder eine Vermutung aus: Es wird morgen regnen. Mit einem Partizip II am Satzende bildet es das Passiv: Das Haus wird gebaut. Im Perfekt heißt es geworden als Vollverb, aber worden im Passiv.
+a|Sieh dir das Satzende an: kein weiteres Verb → Veränderung (Er wird Arzt). Infinitiv → Zukunft (Er wird kommen). Partizip II → Passiv (Er wird operiert).
+s0|Such die Form von werden: ich werde, du wirst, er wird, wir werden, ihr werdet, sie werden.
+s1|Sieh ans Satzende: Steht dort noch ein Verb?
+s2|Nein → Veränderung. Infinitiv → Zukunft oder Vermutung. Partizip II → Passiv.
+s3|Im Perfekt steht sein: geworden bei einer Veränderung, worden nach einem Partizip.
+x0|Nach einem Modalverb steht der Infinitiv werden.
+x1|Im Passiv steht worden, ohne ge-.
+x2|werden bildet das Perfekt mit sein, denn es beschreibt eine Veränderung.
+q0|Das Subjekt steht im Plural: werden.
+q1|Passiv Perfekt: worden.
+q2|Veränderung im Perfekt: geworden.
+q3|Am Ende steht ein Partizip II: gesperrt.
+q4|Eine Vermutung über die Vergangenheit.
+q5|Passiv Präteritum im Plural: wurden.
+h0|Aufgabe
+h1|Satzende
+h2|Präsens
+h3|Perfekt
+c0.0|Veränderung
+c0.1|kein weiteres Verb
+c1.0|Zukunft
+c2.0|Passiv
+# b1-nicht
+r|Verneint man den ganzen Satz, steht nicht weit hinten, nach einem bestimmten Objekt und nach der Zeit: Ich kenne den Mann nicht. Es steht aber vor dem zweiten Teil des Verbs (Ich habe ihn nicht gesehen), vor einem Adjektiv (Das ist nicht teuer) und vor einer Angabe mit Präposition oder Ort (Er wohnt nicht in Bonn). Verneint man nur ein Wort, steht nicht direkt davor: Nicht ich habe angerufen, sondern Ali.
+a|Am Ende, außer es gibt einen zweiten Verbteil, ein Adjektiv oder eine Angabe mit Präposition; dann steht es davor: Ich verstehe das nicht. Ich habe das nicht verstanden. Er ist nicht müde.
+s0|Steht ein Nomen ohne Artikel oder mit ein da? Nimm kein, nicht nicht: Ich habe kein Auto.
+s1|Verneinst du nur ein Wort? Stelle nicht davor und ergänze sondern.
+s2|Sonst beginne am Satzende: Gibt es einen zweiten Verbteil, ein Adjektiv oder eine Angabe mit Präposition? Stelle nicht davor.
+s3|Gibt es nichts davon, ist nicht das letzte Wort: Ich verstehe dich nicht.
+x0|nicht steht nie vor dem konjugierten Verb.
+x1|nicht steht vor dem Partizip am Satzende.
+x2|Bei einem Nomen ohne Artikel steht kein.
+q0|Vor dem Partizip.
+q1|Der ganze Satz ist verneint: am Ende, nach der Zeit.
+q2|Vor der Angabe mit Präposition.
+q3|Nach nicht folgt bei einer Korrektur sondern.
+q4|Vor dem trennbaren Präfix.
+q5|Nomen ohne Artikel, maskulin im Akkusativ: keinen.
+h0|Position von nicht
+h1|Beispiel
+c0.0|am Ende, nach dem Objekt
+c1.0|vor Partizip oder Infinitiv
+c2.0|vor dem trennbaren Präfix
+c3.0|vor dem Adjektiv
+c4.0|vor der Präposition
+c5.0|vor einem einzelnen Wort
+# b1-praeteritum-stark
+r|Starke Verben ändern den Vokal, und ich und er/sie/es haben keine Endung: gehen → ich ging, er ging. Die anderen Formen: du gingst, wir gingen, ihr gingt, sie gingen. Gemischte Verben ändern den Vokal und haben zusätzlich te: denken → dachte, bringen → brachte, kennen → kannte. Diese Zeitform findet man in Geschichten, Nachrichten und Berichten.
+a|Nimm die unregelmäßige Form (kam) und ergänze: ich –, du -st, er –, wir -en, ihr -t, sie -en. Bei ich und er steht keine Endung: ich kam, er kam.
+s0|Lerne jedes Verb mit drei Formen: gehen – ging – gegangen.
+s1|Ist das Subjekt ich oder er/sie/es? Nimm die Form, wie sie ist: ich ging, sie ging.
+s2|Bei wir und sie steht -en: wir gingen. Bei gemischten Verben -n: wir dachten.
+s3|Im Gespräch nimm das Perfekt: Ich bin gegangen; in einer geschriebenen Geschichte das Präteritum: Sie ging.
+x0|Starkes Verb: Der Vokal ändert sich, es steht kein te.
+x1|Starke Verben haben bei er/sie/es keine Endung.
+x2|Gemischtes Verb: denken → dachte.
+q0|Bei er keine Endung: kam.
+q1|Plural: fand + en.
+q2|Gemischtes Verb: wissen → wusste.
+q3|halten → hielt.
+q4|Gemischtes Verb: kannte + n.
+q5|ei → ie → ie.
+h0|Infinitiv
+h1|Beispiel im Präsens
+c0.1|er geht
+c1.1|er kommt
+c2.1|er findet
+c3.1|er schreibt
+c4.1|er nimmt
+c5.1|er fährt
+c6.1|er denkt
+c7.1|er bringt
+c8.1|er weiß
+# b2-es
+r|Das Wort es hat drei Aufgaben. Es ist ein Pronomen für ein neutrales Nomen oder eine ganze Aussage: Das Buch ist gut. Ich lese es gern. Es ist ein festes Subjekt ohne Bedeutung bei Wetter, Zeit und Ausdrücken wie es gibt und es geht um: Es regnet. Und es hält den Platz für einen folgenden Satz mit dass oder zu frei: Es ist wichtig, dass du kommst. Steht dieser Satz vorn, fällt es weg: Dass du kommst, ist wichtig.
+a|es bleibt immer bei Wetter, es gibt und es geht um: Heute regnet es. Es fällt weg, wenn es nur den ersten Platz füllt und etwas anderes vor dem Verb steht: Es wurde viel gelacht → Gestern wurde viel gelacht.
+s0|Kannst du es durch ein neutrales Nomen ersetzen? Dann ist es ein Pronomen.
+s1|Geht es um Wetter oder einen festen Ausdruck (es gibt, es geht um, es handelt sich um)? Dann bleibt es immer.
+s2|Folgt ein Satz mit dass, ob oder zu? Dann ist es sein Platzhalter.
+s3|Stelle den Nebensatz nach vorn und lass es weg: Zu warten ist schwer.
+x0|Beim Wetter lässt man es nie weg.
+x1|es gibt funktioniert nicht ohne es.
+x2|Steht der Nebensatz vorn, fällt es weg.
+q0|Der Ausdruck ist fest: es geht um.
+q1|Gestern steht auf Position 1, also fällt es weg.
+q2|es ist Platzhalter für den dass-Satz.
+q3|Das eigentliche Subjekt steht im Plural: drei Fragen → sind.
+q4|Hier steht es für das Kind.
+q5|Steht der Infinitiv mit zu vorn, fällt es weg.
+h0|Aufgabe
+h1|Beispiel
+h2|Mit etwas anderem am Anfang
+c0.0|Pronomen
+c1.0|festes Subjekt
+c2.0|für einen Nebensatz
+c3.0|füllt Position 1
+# b2-dessen-deren
+r|dessen und deren drücken im Relativsatz einen Besitz aus. dessen steht, wenn der Besitzer maskulin oder neutral ist, deren, wenn er feminin ist oder im Plural steht: der Mann, dessen Auto …; die Frau, deren Auto … Das Nomen danach hat keinen Artikel, und ein Adjektiv bekommt die Endung wie ohne Artikel: die Frau, deren neues Auto kaputt ist.
+a|Entscheidend ist der Besitzer vor dem Komma: der oder das → dessen, die oder Plural → deren: der Autor, dessen Bücher … und die Autorin, deren Bücher …
+s0|Beginne mit zwei Sätzen: Der Mann ist nett. Sein Hund bellt.
+s1|Such den Possessivartikel: sein → dessen, ihr → deren.
+s2|Stelle den Satz hinter das Nomen, das Verb ans Ende: Der Mann, dessen Hund bellt, ist nett.
+s3|Braucht man eine Präposition, steht sie davor: die Frau, mit deren Bruder ich arbeite.
+x0|Der Besitzer ist feminin: deren. Dass Auto neutral ist, spielt keine Rolle.
+x1|Nach dessen steht kein Artikel.
+x2|dessen ändert sich nach einer Präposition nicht.
+q0|Der Besitzer ist der Autor: dessen.
+q1|Der Besitzer ist die Firma: deren.
+q2|Der Besitzer das Kind ist neutral: dessen.
+q3|Es folgt ein Nomen (Hilfe), also Besitz: deren.
+q4|Das Adjektiv wie ohne Artikel: Akkusativ feminin → berühmte.
+q5|Der Besitzer ist die Stadt: deren, ohne ihre.
+h0|Besitzer
+h1|Wort
+h2|Beispiel
+c0.0|maskulin
+c1.0|neutral
+c2.0|feminin
+c3.0|Plural

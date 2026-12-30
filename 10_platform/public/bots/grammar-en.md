@@ -1288,3 +1288,157 @@ The usual order is time, reason, manner, place: Sie ist gestern mit dem Bus zur 
 | 4. Place | Wo? Wohin? | zur Arbeit |
 
 Examples: Sie ist gestern mit dem Bus zur Arbeit gefahren. Ich habe meiner Chefin den Bericht geschickt. Er hat ihn ihr gestern gegeben.
+
+## What are the German question words and where does the verb go?
+Level A1 · W-Fragen: wer, was, wo, woher, wohin, wann, wie, warum · https://dabeideutsch.com/en/grammar/a1-w-fragen/
+
+The most important ones are wer (who), was (what), wo (where), woher (where from), wohin (where to), wann (when), wie (how) and warum (why). The verb follows straight after: Wann kommst du?
+
+| Word | Asks about | Question | Answer |
+|---|---|---|---|
+| wer | a person | Wer ist das? | Das ist Mona. |
+| was | a thing or an action | Was machst du? | Ich lerne. |
+| wo | a place | Wo wohnst du? | In Köln. |
+| woher | an origin | Woher kommst du? | Aus Ägypten. |
+| wohin | a direction | Wohin fährst du? | Nach Berlin. |
+| wann | a time | Wann beginnt der Kurs? | Um neun Uhr. |
+| wie | manner or quality | Wie geht es dir? | Gut, danke. |
+| warum | a reason | Warum lernst du Deutsch? | Für die Arbeit. |
+
+Examples: Ich wohne in Kairo. Sie kommt aus Ägypten. Wir fahren morgen nach Berlin.
+
+## How do I say the date in German?
+Level A1 · Das Datum: der erste, am dritten Mai · https://dabeideutsch.com/en/grammar/a1-datum/
+
+Today’s date: Heute ist der dritte Mai. When something happens: am dritten Mai. Write 3. Mai with a full stop after the number; it marks an ordinal number.
+
+| Number | Heute ist … | Wann? |
+|---|---|---|
+| 1. | der erste | am ersten |
+| 2. | der zweite | am zweiten |
+| 3. | der dritte | am dritten |
+| 7. | der siebte | am siebten |
+| 8. | der achte | am achten |
+| 12. | der zwölfte | am zwölften |
+| 20. | der zwanzigste | am zwanzigsten |
+| 31. | der einunddreißigste | am einunddreißigsten |
+
+Examples: Heute ist der erste März. Morgen ist der zwölfte Juli. Gestern war der dreißigste April.
+
+## When do I say du and when do I say Sie?
+Level A1 · Du, ihr oder Sie? · https://dabeideutsch.com/en/grammar/a1-du-sie/
+
+Say du to friends, family and children, and Sie to adults you do not know: in shops, at the doctor’s and at public offices. If you are not sure, start with Sie.
+
+| Word | Who? | Example | Possessive |
+|---|---|---|---|
+| du | one person you know well | Wie heißt du? | dein |
+| ihr | several people you know well | Wie heißt ihr? | euer |
+| Sie | formal, one person or more | Wie heißen Sie? | Ihr |
+
+Examples: Wo wohnst du? Ist das dein Auto? Kannst du mir helfen?
+
+## How do I know whether a German verb is separable?
+Level A2 · Trennbar oder untrennbar? besuchen, verstehen, ankommen · https://dabeideutsch.com/en/grammar/a2-untrennbar/
+
+Look at the prefix: be-, ge-, er-, ver-, zer-, ent-, emp- and miss- never separate. And listen for the stress: on the prefix it separates (ankommen), on the stem it does not (bekommen).
+
+| Verb | Type | Present | Perfekt |
+|---|---|---|---|
+| bekommen | inseparable | Ich bekomme Post. | Ich habe Post bekommen. |
+| erzählen | inseparable | Sie erzählt viel. | Sie hat viel erzählt. |
+| verlieren | inseparable | Er verliert den Schlüssel. | Er hat den Schlüssel verloren. |
+| ankommen | separable | Der Bus kommt an. | Der Bus ist angekommen. |
+| einkaufen | separable | Wir kaufen ein. | Wir haben eingekauft. |
+| mitbringen | separable | Ich bringe Kuchen mit. | Ich habe Kuchen mitgebracht. |
+
+Examples: Ich besuche heute meine Oma. Sie versteht die Frage nicht. Der Zug kommt um acht Uhr an.
+
+## How do I know whether to use nominative, accusative or dative?
+Level A2 · Welcher Fall? Nominativ, Akkusativ und Dativ im Überblick · https://dabeideutsch.com/en/grammar/a2-faelle/
+
+Ask: who does it? → nominative (der). Whom or what? → accusative (den). To whom? → dative (dem). If there is a preposition, the preposition decides.
+
+| Case | Masculine | Neuter | Feminine | Plural |
+|---|---|---|---|---|
+| Nominativ (wer?) | der / ein | das / ein | die / eine | die / – |
+| Akkusativ (wen?) | den / einen | das / ein | die / eine | die / – |
+| Dativ (wem?) | dem / einem | dem / einem | der / einer | den / – (+ n) |
+
+Examples: Der Nachbar ist nett. Die Kollegin kommt heute. Das Kind spielt im Garten.
+
+## What does werden mean?
+Level B1 · Das Verb werden: drei Aufgaben · https://dabeideutsch.com/en/grammar/b1-werden/
+
+Look at the end of the sentence: no other verb → become (Er wird Arzt). Infinitive → future (Er wird kommen). Past participle → passive (Er wird operiert).
+
+| Job | End of the sentence | Present | Perfect |
+|---|---|---|---|
+| become | no other verb | Sie wird Ärztin. | Sie ist Ärztin geworden. |
+| future | Infinitiv | Sie wird kommen. | – |
+| passive | Partizip II | Sie wird operiert. | Sie ist operiert worden. |
+
+Examples: Es wird langsam dunkel. Mein Bruder wird Koch. Die Mieten werden teurer.
+
+## Where do I put nicht in a German sentence?
+Level B1 · Wo steht nicht? · https://dabeideutsch.com/en/grammar/b1-nicht/
+
+At the end, unless there is a second verb part, an adjective or a phrase with a preposition; then it stands before it: Ich verstehe das nicht. Ich habe das nicht verstanden. Er ist nicht müde.
+
+| Position of nicht | Example |
+|---|---|
+| at the end, after the object | Ich finde den Schlüssel nicht. |
+| before a participle or infinitive | Ich kann heute nicht kommen. |
+| before a separable prefix | Er ruft mich nicht an. |
+| before an adjective | Das Zimmer ist nicht groß. |
+| before a preposition | Ich warte nicht auf dich. |
+| before a single word | Wir treffen uns nicht heute, sondern morgen. |
+
+Examples: Ich kaufe das Auto nicht. Sie besucht uns heute nicht. Er wartet nicht auf den Bus.
+
+## How do irregular verbs work in the simple past?
+Level B1 · Präteritum der unregelmäßigen Verben: ging, kam, dachte · https://dabeideutsch.com/en/grammar/b1-praeteritum-stark/
+
+Take the irregular form (kam) and add: ich –, du -st, er –, wir -en, ihr -t, sie -en. ich and er have no ending: ich kam, er kam.
+
+| Infinitive | Meaning | ich / er | wir / sie |
+|---|---|---|---|
+| gehen | go | ging | gingen |
+| kommen | come | kam | kamen |
+| finden | find | fand | fanden |
+| schreiben | write | schrieb | schrieben |
+| nehmen | take | nahm | nahmen |
+| fahren | go, drive | fuhr | fuhren |
+| denken | think | dachte | dachten |
+| bringen | bring | brachte | brachten |
+| wissen | know | wusste | wussten |
+
+Examples: Er findet eine Wohnung. Wir fahren ans Meer. Sie bringt Blumen mit.
+
+## When is es necessary and when does it disappear?
+Level B2 · Das Wort es: Subjekt, Objekt, Platzhalter · https://dabeideutsch.com/en/grammar/b2-es/
+
+es always stays with weather, es gibt and es geht um: Heute regnet es. It disappears when it only keeps the first place free and something else comes before the verb: Es wurde viel gelacht → Gestern wurde viel gelacht.
+
+| Job | Example | With something else in front |
+|---|---|---|
+| pronoun | Es liegt auf dem Tisch. (das Handy) | Auf dem Tisch liegt es. |
+| fixed subject | Es gibt hier viele Parks. | Hier gibt es viele Parks. |
+| for a clause | Es freut mich, dass du da bist. | Dass du da bist, freut mich. |
+| fills position 1 | Es wurde bis spät getanzt. | Bis spät wurde getanzt. |
+
+Examples: Es ist schade, dass du gehst. Es wird hier viel gebaut. Es stehen zwei Leute vor der Tür.
+
+## What is the difference between dessen and deren?
+Level B2 · Relativsätze mit dessen und deren · https://dabeideutsch.com/en/grammar/b2-dessen-deren/
+
+The owner before the comma decides: der or das → dessen, die or plural → deren: der Autor, dessen Bücher … and die Autorin, deren Bücher …
+
+| Owner | Word | Example |
+|---|---|---|
+| masculine | dessen | der Nachbar, dessen Hund bellt |
+| neuter | dessen | das Haus, dessen Dach kaputt ist |
+| feminine | deren | die Firma, deren Chef ich kenne |
+| plural | deren | die Leute, deren Kinder hier spielen |
+
+Examples: Der Student ist krank. Sein Laptop ist weg. Ich kenne eine Frau. Ihre Tochter lebt in Wien. Das sind die Nachbarn. Ihr Garten ist schön.

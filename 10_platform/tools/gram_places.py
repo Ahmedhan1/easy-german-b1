@@ -128,6 +128,16 @@ OV.update({   # the extra topics (content/learn/grammar_x.txt): short passages o
  "b2-adversativ": [("+Stadt und Land", "[[Während]] die Mieten in der Stadt weiter steigen, sind Wohnungen auf dem Land oft günstig. In der Stadt fährt alle fünf Minuten ein Bus, auf dem Land [[dagegen]] braucht man meist ein Auto. Viele Familien möchten umziehen, finden [[jedoch]] keine passende Schule.")],
  "b2-praep-grund": [("+Durchsage am Bahnhof", "[[Aufgrund einer Störung]] verspäten sich heute mehrere Züge. [[Infolge des Sturms]] liegen Bäume auf den Gleisen. [[Dank der schnellen Hilfe]] der Feuerwehr ist die Strecke bald wieder frei.")],
  "b2-satzstellung": [("+Die Reise", "Wir sind [[letzten Sommer]] [[wegen der Hitze]] [[mit dem Nachtzug]] [[in die Berge]] gefahren. Meine Schwester hat [[jeden Morgen]] [[am See]] Fotos gemacht und [[sie mir]] sofort geschickt.")],
+ "a1-w-fragen": [("+Im Kurs", "„[[Wie]] heißt du?“ – „Ich heiße Nour.“ – „[[Woher]] kommst du, Nour?“ – „Aus Damaskus.“ – „Und [[wo]] wohnst du jetzt?“ – „In Mainz. Und du? [[Was]] machst du hier?“")],
+ "a1-datum": [("+Eine Einladung", "Liebe Mona, [[am vierzehnten Juni]] werde ich dreißig! Wir feiern aber erst [[am zwanzigsten Juni]], das ist ein Samstag. Hast du Zeit? Bitte antworte bis zum [[ersten Juni]].")],
+ "a1-du-sie": [("+Der erste Arbeitstag", "„Guten Morgen, sind [[Sie]] Herr Nasser?“ – „Ja. Und wie heißen [[Sie]]?“ – „Ich bin Petra Lang. Aber hier sagen alle du. [[Du]] kannst Petra sagen. Trinkst [[du]] Kaffee?“")],
+ "a2-untrennbar": [("+Ein Missverständnis", "Omar hat seine Tante [[besucht]]. Sie hat ihm von früher [[erzählt]], aber er hat nicht alles [[verstanden]]. Um sieben ist auch sein Bruder [[angekommen]] und hat Kuchen [[mitgebracht]].")],
+ "a2-faelle": [("+Das Geschenk", "[[Der Großvater]] hat Geburtstag. Lina kauft [[einen Schal]]. Sie gibt [[dem Großvater]] [[den Schal]] am Nachmittag. [[Der Schal]] gefällt [[ihm]] sehr.")],
+ "b1-werden": [("+Unser Viertel", "Unser Viertel [[wird]] immer [[beliebter]]. Zurzeit [[werden]] hier zwei neue Häuser [[gebaut]], und nächstes Jahr [[wird]] auch eine Schule [[öffnen]]. Leider [[werden]] auch die Mieten [[teurer]].")],
+ "b1-nicht": [("+Der falsche Tag", "Ich habe Karim gestern [[nicht]] getroffen. Er ist [[nicht]] krank, er hat nur den Termin verwechselt. Wir wollten uns [[nicht]] am Dienstag treffen, [[sondern]] am Donnerstag. Ich verstehe ihn [[nicht]]!")],
+ "b1-praeteritum-stark": [("+Der alte Koffer", "Eines Morgens [[fand]] Jonas auf der Treppe einen Koffer. Er [[nahm]] ihn mit nach oben und [[dachte]] lange nach. Am Abend [[kam]] eine alte Frau. Sie [[wusste]] sofort, wem er [[gehörte]].")],
+ "b2-es": [("+Eine Diskussion", "In der Sitzung ging [[es]] um die Arbeitszeit. [[Es]] war klar, dass [[es]] keine einfache Lösung gibt. Trotzdem fanden [[es]] alle gut, offen zu sprechen. [[Es]] wurde bis spät diskutiert.")],
+ "b2-dessen-deren": [("+Ein Haus, viele Berufe", "Im zweiten Stock wohnt ein Koch, [[dessen]] Restaurant weit bekannt ist. Neben ihm lebt eine Übersetzerin, [[deren]] Kunden aus aller Welt kommen. Unten gibt es zwei Studenten, [[deren]] Musik man oft hört.")],
 })
 def marks(p, s):
     out = []

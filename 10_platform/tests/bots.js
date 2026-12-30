@@ -15,7 +15,7 @@ const text = (h) => h.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>
   const st = ['/robots.txt', '/llms.txt', '/sitemap.xml', '/bots/grammar-ar.md', '/bots/grammar-en.md', '/bots/guides-ar.md', '/bots/guides-en.md', '/assets/pub.js', '/assets/pub.css', '/voice/x.mp3', '/learn/img/gen/a1-artikel.webp'];
   ok('bot files, pictures and recordings are static too', !st.some(worker), st.filter(worker).join(' '));
   const open = locs.filter((p) => /class="pubp"/.test(fs.readFileSync(file(p), 'utf8')));
-  ok('open pages: 87 grammar topics in two languages, the lists, 11 guides in two languages, two home pages', open.length === 200, String(open.length));
+  ok('open pages: 97 grammar topics in two languages, the lists, 11 guides in two languages, two home pages', open.length === 220, String(open.length));
   const titles = {}, descs = {};
   for (const p of open) {
     const h = fs.readFileSync(file(p), 'utf8'), t = text(h.split('<body')[1]), probs = [], head = h.split('</head>')[0];

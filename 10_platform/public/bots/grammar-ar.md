@@ -1288,3 +1288,157 @@ Level B2 · Satzbau im Mittelfeld: Zeit, Grund, Art, Ort · https://dabeideutsch
 | 4. المكان | Wo? Wohin? | zur Arbeit |
 
 Examples: Sie ist gestern mit dem Bus zur Arbeit gefahren. Ich habe meiner Chefin den Bericht geschickt. Er hat ihn ihr gestern gegeben.
+
+## ما أدوات السؤال في الألمانية وأين يقف الفعل؟
+Level A1 · W-Fragen: wer, was, wo, woher, wohin, wann, wie, warum · https://dabeideutsch.com/grammar/a1-w-fragen/
+
+أهم الأدوات: wer (مَن)، وwas (ماذا)، وwo (أين)، وwoher (من أين)، وwohin (إلى أين)، وwann (متى)، وwie (كيف)، وwarum (لماذا). يأتي الفعل بعدها مباشرة: Wann kommst du?
+
+| الأداة | نسأل عن | سؤال | جواب |
+|---|---|---|---|
+| wer | شخص | Wer ist das? | Das ist Mona. |
+| was | شيء أو فعل | Was machst du? | Ich lerne. |
+| wo | مكان ثابت | Wo wohnst du? | In Köln. |
+| woher | الأصل | Woher kommst du? | Aus Ägypten. |
+| wohin | الاتجاه | Wohin fährst du? | Nach Berlin. |
+| wann | الزمن | Wann beginnt der Kurs? | Um neun Uhr. |
+| wie | الطريقة أو الصفة | Wie geht es dir? | Gut, danke. |
+| warum | السبب | Warum lernst du Deutsch? | Für die Arbeit. |
+
+Examples: Ich wohne in Kairo. Sie kommt aus Ägypten. Wir fahren morgen nach Berlin.
+
+## كيف أقول التاريخ بالألمانية؟
+Level A1 · Das Datum: der erste, am dritten Mai · https://dabeideutsch.com/grammar/a1-datum/
+
+اليوم: Heute ist der dritte Mai. والموعد: am dritten Mai. نكتب 3. Mai بنقطة بعد الرقم، والنقطة تعني أنه عدد ترتيبي.
+
+| العدد | Heute ist … | Wann? |
+|---|---|---|
+| 1. | der erste | am ersten |
+| 2. | der zweite | am zweiten |
+| 3. | der dritte | am dritten |
+| 7. | der siebte | am siebten |
+| 8. | der achte | am achten |
+| 12. | der zwölfte | am zwölften |
+| 20. | der zwanzigste | am zwanzigsten |
+| 31. | der einunddreißigste | am einunddreißigsten |
+
+Examples: Heute ist der erste März. Morgen ist der zwölfte Juli. Gestern war der dreißigste April.
+
+## متى أقول du ومتى أقول Sie؟
+Level A1 · Du, ihr oder Sie? · https://dabeideutsch.com/grammar/a1-du-sie/
+
+قل du للأصدقاء والعائلة والأطفال، وSie للكبار الذين لا تعرفهم: في المتجر وعند الطبيب وفي الدائرة الحكومية. إذا لم تكن متأكدًا فابدأ بـ Sie.
+
+| الكلمة | لمن؟ | مثال | الملكية |
+|---|---|---|---|
+| du | شخص تعرفه جيدًا | Wie heißt du? | dein |
+| ihr | أكثر من شخص تعرفهم | Wie heißt ihr? | euer |
+| Sie | رسمي، لشخص أو أكثر | Wie heißen Sie? | Ihr |
+
+Examples: Wo wohnst du? Ist das dein Auto? Kannst du mir helfen?
+
+## كيف أعرف هل الفعل الألماني منفصل أم لا؟
+Level A2 · Trennbar oder untrennbar? besuchen, verstehen, ankommen · https://dabeideutsch.com/grammar/a2-untrennbar/
+
+انظر إلى البادئة: be-, ge-, er-, ver-, zer-, ent-, emp-, miss- لا تنفصل. واستمع إلى النبر: إذا كان على البادئة فهي تنفصل: ankommen، وإذا كان على الجذر فلا: bekommen.
+
+| الفعل | النوع | المضارع | Perfekt |
+|---|---|---|---|
+| bekommen | لا ينفصل | Ich bekomme Post. | Ich habe Post bekommen. |
+| erzählen | لا ينفصل | Sie erzählt viel. | Sie hat viel erzählt. |
+| verlieren | لا ينفصل | Er verliert den Schlüssel. | Er hat den Schlüssel verloren. |
+| ankommen | ينفصل | Der Bus kommt an. | Der Bus ist angekommen. |
+| einkaufen | ينفصل | Wir kaufen ein. | Wir haben eingekauft. |
+| mitbringen | ينفصل | Ich bringe Kuchen mit. | Ich habe Kuchen mitgebracht. |
+
+Examples: Ich besuche heute meine Oma. Sie versteht die Frage nicht. Der Zug kommt um acht Uhr an.
+
+## كيف أعرف هل أستعمل Nominativ أم Akkusativ أم Dativ؟
+Level A2 · Welcher Fall? Nominativ, Akkusativ und Dativ im Überblick · https://dabeideutsch.com/grammar/a2-faelle/
+
+اسأل: من يفعل؟ ← Nominativ (der). من أو ماذا؟ ← Akkusativ (den). لمن؟ ← Dativ (dem). وإذا وُجد حرف جر فهو الذي يحدد الحالة.
+
+| الحالة | مذكر | محايد | مؤنث | جمع |
+|---|---|---|---|---|
+| Nominativ (wer?) | der / ein | das / ein | die / eine | die / – |
+| Akkusativ (wen?) | den / einen | das / ein | die / eine | die / – |
+| Dativ (wem?) | dem / einem | dem / einem | der / einer | den / – (+ n) |
+
+Examples: Der Nachbar ist nett. Die Kollegin kommt heute. Das Kind spielt im Garten.
+
+## ما معاني الفعل werden؟
+Level B1 · Das Verb werden: drei Aufgaben · https://dabeideutsch.com/grammar/b1-werden/
+
+انظر إلى آخر الجملة: لا فعل ← «يصبح» (Er wird Arzt). مصدر ← مستقبل (Er wird kommen). Partizip II ← مبني للمجهول (Er wird operiert).
+
+| الوظيفة | آخر الجملة | المضارع | Perfekt |
+|---|---|---|---|
+| يصبح | لا فعل آخر | Sie wird Ärztin. | Sie ist Ärztin geworden. |
+| مستقبل | Infinitiv | Sie wird kommen. | – |
+| مبني للمجهول | Partizip II | Sie wird operiert. | Sie ist operiert worden. |
+
+Examples: Es wird langsam dunkel. Mein Bruder wird Koch. Die Mieten werden teurer.
+
+## أين أضع nicht في الجملة الألمانية؟
+Level B1 · Wo steht nicht? · https://dabeideutsch.com/grammar/b1-nicht/
+
+في الآخر، إلا إذا وُجد جزء ثانٍ للفعل أو صفة أو عبارة بحرف جر، فتقف قبلها: Ich verstehe das nicht. Ich habe das nicht verstanden. Er ist nicht müde.
+
+| موقع nicht | مثال |
+|---|---|
+| آخر الجملة بعد المفعول | Ich finde den Schlüssel nicht. |
+| قبل Partizip أو المصدر | Ich kann heute nicht kommen. |
+| قبل البادئة المنفصلة | Er ruft mich nicht an. |
+| قبل الصفة | Das Zimmer ist nicht groß. |
+| قبل حرف الجر | Ich warte nicht auf dich. |
+| قبل كلمة واحدة | Wir treffen uns nicht heute, sondern morgen. |
+
+Examples: Ich kaufe das Auto nicht. Sie besucht uns heute nicht. Er wartet nicht auf den Bus.
+
+## كيف أصرّف الأفعال الشاذة في Präteritum؟
+Level B1 · Präteritum der unregelmäßigen Verben: ging, kam, dachte · https://dabeideutsch.com/grammar/b1-praeteritum-stark/
+
+خذ الشكل الشاذ (kam) وأضف: ich –, du -st, er –, wir -en, ihr -t, sie -en. ومع ich وer لا توجد نهاية: ich kam, er kam.
+
+| المصدر | المعنى | ich / er | wir / sie |
+|---|---|---|---|
+| gehen | يذهب | ging | gingen |
+| kommen | يأتي | kam | kamen |
+| finden | يجد | fand | fanden |
+| schreiben | يكتب | schrieb | schrieben |
+| nehmen | يأخذ | nahm | nahmen |
+| fahren | يسافر، يقود | fuhr | fuhren |
+| denken | يفكّر | dachte | dachten |
+| bringen | يُحضر | brachte | brachten |
+| wissen | يعرف | wusste | wussten |
+
+Examples: Er findet eine Wohnung. Wir fahren ans Meer. Sie bringt Blumen mit.
+
+## متى تكون es ضرورية ومتى تختفي؟
+Level B2 · Das Wort es: Subjekt, Objekt, Platzhalter · https://dabeideutsch.com/grammar/b2-es/
+
+تبقى es دائمًا مع الطقس وes gibt وes geht um: Heute regnet es. وتختفي إذا كانت تحجز فقط مكان جملة أو اسم وجاء شيء آخر قبل الفعل: Es wurde viel gelacht ← Gestern wurde viel gelacht.
+
+| الوظيفة | مثال | إذا بدأنا بشيء آخر |
+|---|---|---|
+| ضمير | Es liegt auf dem Tisch. (das Handy) | Auf dem Tisch liegt es. |
+| فاعل ثابت | Es gibt hier viele Parks. | Hier gibt es viele Parks. |
+| بدل جملة | Es freut mich, dass du da bist. | Dass du da bist, freut mich. |
+| حجز المكان الأول | Es wurde bis spät getanzt. | Bis spät wurde getanzt. |
+
+Examples: Es ist schade, dass du gehst. Es wird hier viel gebaut. Es stehen zwei Leute vor der Tür.
+
+## ما الفرق بين dessen وderen؟
+Level B2 · Relativsätze mit dessen und deren · https://dabeideutsch.com/grammar/b2-dessen-deren/
+
+الذي يحدد الكلمة هو المالك قبل الفاصلة: der أو das ← dessen، وdie أو الجمع ← deren: der Autor, dessen Bücher …، وdie Autorin, deren Bücher …
+
+| المالك | الكلمة | مثال |
+|---|---|---|
+| مذكر | dessen | der Nachbar, dessen Hund bellt |
+| محايد | dessen | das Haus, dessen Dach kaputt ist |
+| مؤنث | deren | die Firma, deren Chef ich kenne |
+| جمع | deren | die Leute, deren Kinder hier spielen |
+
+Examples: Der Student ist krank. Sein Laptop ist weg. Ich kenne eine Frau. Ihre Tochter lebt in Wien. Das sind die Nachbarn. Ihr Garten ist schön.
