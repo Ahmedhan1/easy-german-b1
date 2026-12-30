@@ -59,15 +59,14 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: 4679bb21f13d7a85e83c68ea96972c34
         run: bun run deploy:staging
-      - name: The articles of the daily reading, once (the database is the one of staging in wrangler.jsonc)
+      - name: The articles of the daily reading, when they changed (the database is the one of staging in wrangler.jsonc)
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: 4679bb21f13d7a85e83c68ea96972c34
         run: |
-          there=$(bunx wrangler d1 execute dabei-staging --remote --json --command "SELECT COUNT(*) n FROM magazine_bank" | jq '.[0].results[0].n')
-          echo "$there articles there"
-          if [ "$there" = 0 ]; then
-            python3 ../10_platform/tools/mag_load.py > "$RUNNER_TEMP/mag.sql"
+          python3 ../10_platform/tools/mag_load.py > "$RUNNER_TEMP/mag.sql"
+          bunx wrangler d1 execute dabei-staging --remote --json --command "SELECT key, lv, data FROM magazine_bank" > "$RUNNER_TEMP/mag.json"
+          if python3 ../10_platform/tools/mag_same.py "$RUNNER_TEMP/mag.json"; then echo "the articles are the same"; else
             bunx wrangler d1 execute dabei-staging --remote --yes --file "$RUNNER_TEMP/mag.sql"
           fi
       - name: The new version is served (for some seconds after a deploy the previous one still answers)
