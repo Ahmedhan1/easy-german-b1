@@ -148,6 +148,9 @@ export const BOOK_FIXES = [
   ["iU2aMi4bLNs", ["real_life", 0, "lines", 4, "text"], "Genau. Das kostet in der Prüfung Punkte.", "Vorsicht! Damit fällt man in der Prüfung durch."],
   ["iU2aMi4bLNs", ["real_life", 1, "lines", 3, "text"], "Absolutes Halteverbot. Lass uns lieber mit dem Fahrrad fahren – das darf sogar in beide Richtungen durch die Einbahnstraße.", "Absolutes Halteverbot. Lass uns lieber mit dem Fahrrad fahren – das darf hier sogar in beide Richtungen durch die Einbahnstraße."],
   ["fex6ZtZNoSE", ["real_life", 1, "lines", 3, "text"], "Gern, ich habe sowieso Hunger.", "Gern, ich habe sowieso Durst."],
+  ["SxDm2IxtUlY", ["vocabulary", 1, "de"], "öffentliche Verkehrsmittel", "öffentlichen Verkehrsmittel"],
+  ["nOAg4xyScmI", ["vocabulary", 13, "de"], "unbestimmter Artikel", "unbestimmte Artikel"],
+  ["qBdc_xMNRuE", ["vocabulary", 11, "de"], "trennbares Verb", "trennbare Verb"],
   ["nwssCpXoe-4", ["viewing_tasks", "second_watch", "items", 2, "answer"], 1, 0],
   ["bc3UYGFE8DI", ["vocabulary", "v02", "example_video", "t"], 36, 23],
   ["FR-9-KIeG_U", ["grammar", "g1", "examples_video", 0, "t"], 322, 354],
@@ -335,6 +338,14 @@ export const BOOK_FIXES = [
   ["sljM2IlDmFY", ["real_life", 0, "lines", 5, "text"], "Okay. Ab morgen fahre ich ruckzuck nur noch mit Licht!", "Okay. Das Licht ist ruckzuck repariert. Ab morgen fahre ich nur noch mit Licht!"],
   ["bpXxjhxQfBI", ["real_life", 0, "lines", 4, "text"], "Und für meine Locken? Die verheddern immer.", "Und für meine Locken? Die verheddern sich immer."],
   ["PkuuMLiItWQ", ["real_life", 0, "lines", 0, "text"], "Du glaubst nicht, was mir in Bali passiert ist.", "Du glaubst nicht, was mir auf Bali passiert ist."],
+  ["VTN-Qys9fCA", ["vocabulary", 21, "example_new"], "Ich habe Kopfschmerzen.", "Ich habe Bauchschmerzen."],
+  ["5LsSHezUUKQ", ["vocabulary", 25, "example_new"], "Meine Hose ist bequem.", "Meine Hose ist unbequem."],
+  ["SzfIlzLFmn0", ["vocabulary", 7, "example_new"], "Mein Auto hat eine andere Farbe als dein Auto.", "Das Wetter ist hier anders als bei uns."],
+  ["qYtsk5yH_nw", ["vocabulary", 2, "note"], "Not *Ich bin hungrig* in everyday speech – Germans usually say „Ich habe Hunger.“", "„Ich bin hungrig“ is also correct, but Germans usually say „Ich habe Hunger.“"],
+  ["HSqSs-gW92E", ["vocabulary", 6, "example_new"], "Ich mache einen Deutschkurs an der Volkshochschule.", "Ich mache einen Spanischkurs an der Volkshochschule."],
+  ["p6An29Pmln0", ["vocabulary", 6, "example_new"], "Mach die Sache nicht so kompliziert!", "Du verkomplizierst die Sache nur!"],
+  ["X09NKF5Suq0", ["vocabulary", 10, "de"], "schlechtes Gewissen", "schlechte Gewissen"],
+  ["dP27rNxH0H4", ["vocabulary", 15, "de"], "Allgemeine Geschäftsbedingungen (AGB)", "Allgemeinen Geschäftsbedingungen (AGB)"],
 ];
 // other correct orders of the word cards (book_orders.txt)
 export const BOOK_ORDERS = {
