@@ -81,6 +81,8 @@ What was corrected and added, with numbers, is in [QUALITY.md](QUALITY.md) ("Fou
 - Corrections of the books are in `05_digital/scale/tools_book_fixes.py`, `book_texts.json` and `book_grammar.json`. **They reach students only when the books site is published** (manual workflow, the owner decides).
 - The fourth short test of each level carries `xt`: it is extra practice and belongs to no week, so nobody's course gets longer.
 - Opening the app asks 6 statements instead of 43 (`src/db/pack.ts`). An episode of a game asks 231 instead of 292 (`readAccess(…, { isStep: true })`).
+- Full regression of this code: 217 of 217 (run 52804993743, `88a696aae`), and staging serves it.
+- Next: load test on staging after the reset of the free limits (00:00 UTC, 31 December), then the numbers in [VERIFICATION.md](VERIFICATION.md).
 - **Still not compared with the film:** 721 questions of 235 lesson videos (no transcript may be read here). 20 videos linked to grammar topics exist and may be embedded, but nobody has watched them.
 
 ## Checked again on 28 December 2026, not taken over from the reports

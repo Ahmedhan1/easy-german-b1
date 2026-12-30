@@ -3,7 +3,7 @@
  * homework, play an episode, read, answer in the interview simulator, listen, and save their progress.
  *
  *   bun scripts/load.ts cost <log file>            one student on a local copy with a meter (D1_METER=1 bun run start:local)
- *   bun scripts/load.ts local 100 [500 1000 …]     everybody within half a minute, on a local copy
+ *   bun scripts/load.ts local 100 [500 1000 …]     everybody within half a minute (or within ARRIVAL seconds), on a local copy
  *   bun scripts/load.ts staging 100 [500 1000 …]   the same on the staging copy, with a budget
  *
  * Staging and production share the daily limits of one Cloudflare account (Free plan: 100,000 requests of the Worker, 100,000
@@ -28,7 +28,8 @@ const WITHOUT_RECORDINGS = process.env.RECORDINGS === "0";
 /** Signed-in students (a list of cookies), so that a second run does not register them again. */
 const ACCOUNTS_FILE = process.env.ACCOUNTS;
 const ACCOUNTS = mode === "cost" ? 1 : Number(process.env.STUDENTS ?? (isStaging ? 20 : 100));
-const ARRIVAL_MS = 30_000;
+/** A rush by default; ARRIVAL=600 spreads the same students over ten minutes. */
+const ARRIVAL_MS = Number(process.env.ARRIVAL ?? 30) * 1000;
 const MAX_FAILURES = 0.02;
 const MAX_P95_MS = 5000;
 /** Too early to judge by shares. */
