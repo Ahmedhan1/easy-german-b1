@@ -34,9 +34,11 @@ The Pages project stays in place with its last deployment. That is the way back.
 4. Deploy to a `workers.dev` address and run the read-only live checks against it (`12_ops/release/verify_live.sh`).
 5. Open the start page, `/account/` and one signed-in page there. The first request after a release checks the tables once
    and needs more database queries than later ones.
-6. Move the domain `dabeideutsch.com` from the Pages project to the Worker.
-7. Watch errors, CPU time and sign-ins for a day.
-8. A week later, when nothing has to be taken back: give the recordings an address of their own. Connect `voice.dabeideutsch.com` to the bucket
+6. The corrected articles of the daily reading: copy `mag/ehrenamt-A2-2-b8d9635e.mp3` from the bucket `dabei-staging-uploads` to `dabei-uploads`,
+   then `python3 10_platform/tools/mag_load.py > mag.sql` and `wrangler d1 execute dabei --remote --file mag.sql`. Articles already published stay as they are.
+7. Move the domain `dabeideutsch.com` from the Pages project to the Worker.
+8. Watch errors, CPU time and sign-ins for a day.
+9. A week later, when nothing has to be taken back: give the recordings an address of their own. Connect `voice.dabeideutsch.com` to the bucket
    `dabei-media` (a new DNS entry; costs nothing), first make sure that no PDF is left in it, and build with
    `VITE_VOICE_HOST=https://voice.dabeideutsch.com`. A recording then costs no Worker request, about half of all requests. When the address does not
    answer, the page asks the Worker as before.
@@ -78,7 +80,7 @@ What has been tried:
   and books together. See [VERIFICATION.md](VERIFICATION.md).
 - **No load tests on the days of the move.** Staging uses the same daily allowance as production.
 - **Voices.** On Pages they are free static files. Behind the Worker each play that is not in the browser's cache is one Worker
-  request and one R2 read. An address of their own removes the Worker request: step 8 above. The games send up to 12 spoken lines in one answer.
+  request and one R2 read. An address of their own removes the Worker request: step 9 above. The games send up to 12 spoken lines in one answer.
 - **Sessions** are read from the database at most every five minutes per browser. Signing out on all devices and a changed password
   still take effect at once, because the account is read with every request.
 
