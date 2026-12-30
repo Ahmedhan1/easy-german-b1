@@ -2,6 +2,7 @@ import { getCookieCache } from "better-auth/cookies";
 import { createMiddleware } from "hono/factory";
 import type { Api, Env } from "../api/context";
 import { createDatabase, type Database } from "../db/client";
+import { patientDatabase } from "../db/patient";
 import { FORGET_BOOKMARK } from "../db/replicas";
 import type { Cookies } from "../shared/cookies";
 import { json } from "../shared/http";
@@ -28,7 +29,7 @@ async function authOf(env: Env, realm: Realm): Promise<Auth> {
   const kept = started.get(env.DB) ?? new Map<Realm, Auth>();
   const existing = kept.get(realm);
   if (existing) return existing;
-  const created = createAuth(createDatabase(env.DB), realm, env.SECRET, env.PUBLIC_ORIGIN);
+  const created = createAuth(createDatabase(patientDatabase(env.DB)), realm, env.SECRET, env.PUBLIC_ORIGIN);
   await created.$context;
   started.set(env.DB, kept.set(realm, created));
   return created;

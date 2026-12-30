@@ -28,10 +28,34 @@ const failing = (db: D1Database) =>
       };
     },
   });
-const ask = async (path: string, cookie: string) =>
+/** Too many ask in the same second: the first two attempts of every query about the sessions are refused. */
+function busy(db: D1Database) {
+  let refusals = 0;
+  const statementOf = (query: string, statement: D1PreparedStatement): D1PreparedStatement =>
+    new Proxy(statement, {
+      get(target, name) {
+        const method = Reflect.get(target, name);
+        if (name === "bind") return (...values: unknown[]) => statementOf(query, target.bind(...values));
+        if (typeof method !== "function" || !["all", "raw", "run", "first"].includes(String(name))) return method;
+        return async (...values: unknown[]) => {
+          if (/auth_/.test(query) && refusals++ < 2) throw new Error("D1_ERROR: D1 DB is overloaded. Requests queued.");
+          return method.apply(target, values);
+        };
+      },
+    });
+  return new Proxy(db, {
+    get(target, name) {
+      if (name === "prepare") return (query: string) => statementOf(query, target.prepare(query));
+      // these refusals are about single queries, so no session of the database is needed
+      if (name === "withSession") return;
+      return Reflect.get(target, name).bind?.(target) ?? Reflect.get(target, name);
+    },
+  });
+}
+const ask = async (path: string, cookie: string, database = failing) =>
   (await edge.fetch(
     new Request(ORIGIN + path, { headers: { Cookie: cookie } }) as never,
-    { ...local.env, DB: failing(local.env.DB as never) } as never,
+    { ...local.env, DB: database(local.env.DB as never) } as never,
     local.ctx as never,
   )) as unknown as Response;
 
@@ -44,6 +68,15 @@ it("a session that cannot be read is answered with JSON and a number for the log
   expect(answer.status).toBe(503);
   expect(answer.headers.get("Content-Type")).toContain("application/json");
   expect(await answer.json()).toMatchObject({ ok: false, ref: expect.stringMatching(/^\w{6}$/) });
+});
+
+it("a busy database is asked again who is signed in, instead of turning the visitor away", async () => {
+  const visit = { env: local.env as unknown as Env, var: { db: createDatabase(local.env.DB) } };
+  const opened = await openSession(visit, "student", 7);
+  const token = opened.find((cookie) => cookie.includes(".session_token="))?.split(";")[0] ?? "";
+  const answer = await ask("/api/me", token, busy);
+  expect(answer.status).toBe(200);
+  expect(await answer.json()).toMatchObject({ ok: true, user: { id: 7 } });
 });
 
 it("who still has the old cookie stays signed in, although no new session can begin", async () => {

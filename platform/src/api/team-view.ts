@@ -2,6 +2,7 @@ import { createMiddleware } from "hono/factory";
 import { signedInTeam } from "../auth/staff";
 import { readView, VIEW_COOKIE, viewerOf } from "../auth/view";
 import { createDatabase } from "../db/client";
+import { patientDatabase } from "../db/patient";
 import { readOnly } from "../db/read-only";
 import { json } from "../shared/http";
 import type { Api } from "./context";
@@ -35,7 +36,7 @@ export const teamView = createMiddleware<Api>(async (c, next) => {
       : json({ ok: false, error: READ_ONLY, view: true }, 403);
   }
   sessions.viewed = view.student;
-  const database = readOnly(c.env.DB);
+  const database = patientDatabase(readOnly(c.env.DB));
   c.env = { ...c.env, DB: database };
   c.set("db", createDatabase(database));
   await next();
