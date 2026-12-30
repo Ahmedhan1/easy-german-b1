@@ -194,7 +194,7 @@ also check the size of buttons, names of fields and contrast. No test with a rea
 - **The bill stays zero.** Nothing paid was switched on, no account was added.
 - R2 holds about 3.4 GB of the free 10 GB, copies for staging included.
 - On Pages the recordings were free static files. Behind the Worker each one that is not in the browser's cache counts as a request. An address of their own takes them out of
-  that allowance: step 8 of "Going live" in [ROLLOUT.md](ROLLOUT.md).
+  that allowance: step 9 of "Going live" in [ROLLOUT.md](ROLLOUT.md).
 
 ### Processor time of the Worker
 

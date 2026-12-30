@@ -131,10 +131,12 @@ KV_ONLY = [
     ("qBdc_xMNRuE", ("vocabulary", "v12", "de"), "trennbares Verb", "trennbare Verb"),
 ]
 
-# the rules of the grammar pages: every chapter that has the same text gets the same correction
-GRAMMAR = json.load(open(os.path.join(HERE, "book_grammar.json"), encoding="utf-8"))
-B1 += [(k, tuple(p), old, new) for k, p, old, new in GRAMMAR["B1"]]
-KV_ONLY += [(k, tuple(p), old, new) for k, p, old, new in GRAMMAR["KV_ONLY"]]
+# the rules of the grammar pages (every chapter that has the same text gets the same correction), and the pronunciation,
+# dialogues, quizzes and culture notes
+for name in ("book_grammar.json", "book_texts.json"):
+    more = json.load(open(os.path.join(HERE, name), encoding="utf-8"))
+    B1 += [(k, tuple(p), old, new) for k, p, old, new in more["B1"]]
+    KV_ONLY += [(k, tuple(p), old, new) for k, p, old, new in more["KV_ONLY"]]
 
 def bare(s): return re.sub(r"\s+", " ", re.sub(r"""[.!?,;:„“"'’]""", "", s.lower())).strip()
 
