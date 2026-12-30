@@ -18,6 +18,7 @@
     "db:generate": "drizzle-kit generate",
     "db:migrate:staging": "wrangler d1 migrations apply DB --remote",
     "deploy:staging": "bun scripts/keep-build.ts && wrangler deploy",
+    "content:inventory": "bun scripts/content-inventory.ts",
     "videos:check": "bun scripts/check-videos.ts",
     "media:sync": "bun scripts/sync-media.ts",
     "media:check": "bun scripts/sync-media.ts --check"
