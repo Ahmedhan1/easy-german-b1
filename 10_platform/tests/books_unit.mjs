@@ -154,5 +154,7 @@ ok("paid licence: the whole book (13 chapters, no trial mark)", js.includes("GEH
     const g = run(ex("gap", { q: "___ Joghurt", answers: ["der"], explain: "yoghurt" })), g2 = run(ex("gap", { q: "___ Tisch", answers: ["der"] })); ok("a noun with two genders accepts both, another noun does not", g.answers.join() === "der,das" && /der oder das Joghurt/.test(g.explain) && g2.answers.join() === "der");
     const bag = (x) => x.toLowerCase().replace(/[^a-zäöüßéè0-9 ]/g, "").split(/\s+/).filter(Boolean).sort().join(" "); ok("every other order uses the words of its sentence", Object.entries(BOOK_ORDERS).every(([k, v]) => v.length && v.every((x) => bag(x) === bag(k) && x.toLowerCase() !== k)), Object.entries(BOOK_ORDERS).filter(([k, v]) => v.some((x) => bag(x) !== bag(k))).map((x) => x[0]).join("; ")); }
   ok("no correction twice for the same place", new Set(BOOK_FIXES.map((x) => x[0] + JSON.stringify(x[1]))).size === BOOK_FIXES.length); }
+// a word card shows the article in front of the word: "das trennbares Verb" and "der der/die Bekannte" are wrong
+ok(!BOOK_FIXES.some(([, p, , neu]) => p[0] === 'vocabulary' && p[2] === 'de' && /^(\S+er|\S+es) [A-ZÄÖÜ]/.test(neu)), 'corrected word cards fit their article');
 fs.rmSync(tmp, { recursive: true, force: true });
 console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);
