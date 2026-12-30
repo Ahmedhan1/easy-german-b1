@@ -37,17 +37,33 @@ On staging, with `scripts/load.ts`. Everybody arrives within 30 seconds. Every s
 with its recordings, words, an episode of a game, the daily text and the level exam. 200 made-up accounts with a subscription. The script stops at 2 %
 failures, at answers over 5 s or when its budget of requests is used. Answers of the language models are not part of it (homework marking and the interview were measured locally).
 
-| Students within 30 s         | Requests                    | Failures                        | Typical answer (median) | 95 % of the answers | Verdict                   |
-| ---------------------------- | --------------------------- | ------------------------------- | ----------------------- | ------------------- | ------------------------- |
-| 100                          | 2,800 (41 per second)       | 0                               | 74–194 ms               |                     | fine                      |
-| 500, before the change below | 12,354 (185 per second)     | 115 (0.9 %), all 503 within 3 s | 56–155 ms               | under 0.43 s        | at the limit              |
-| 500, 20 accounts             | 11,010 (160 per second)     | 0                               | 52–156 ms               | under 0.37 s        | fine                      |
-| **500, 180 accounts**        | **12,202 (179 per second)** | **0**                           | **55–148 ms**           | **under 0.31 s**    | **fine**                  |
-| 1,000, without recordings    | stopped after 1,503         | 37 (2.5 %), all 503             | 57–212 ms               | up to 1.6 s         | **too many**              |
-| 3,000 and 5,000              | not run                     |                                 |                         |                     | not justified after 1,000 |
+| Students within 30 s         | Requests                    | Failures                        | Typical answer (median) | 95 % of the answers | Verdict      |
+| ---------------------------- | --------------------------- | ------------------------------- | ----------------------- | ------------------- | ------------ |
+| 100                          | 2,800 (41 per second)       | 0                               | 74–194 ms               |                     | fine         |
+| 500, before the change below | 12,354 (185 per second)     | 115 (0.9 %), all 503 within 3 s | 56–155 ms               | under 0.43 s        | at the limit |
+| 500, 20 accounts             | 11,010 (160 per second)     | 0                               | 52–156 ms               | under 0.37 s        | fine         |
+| **500, 180 accounts**        | **12,202 (179 per second)** | **0**                           | **55–148 ms**           | **under 0.31 s**    | **fine**     |
+| 1,000, without recordings    | stopped after 1,503         | 37 (2.5 %), all 503             | 57–212 ms               | up to 1.6 s         | **too many** |
 
-**500 students who arrive within half a minute and really work is the highest number that was shown to run clean.** An earlier version of this report said 1,000: that run only opened
-the app, a lesson and a recording.
+After the changes described below, on 30 December with the same script, without recordings (they never ask the database), 180 accounts:
+
+| Students within 30 s                                     | Requests                     | Failures     | Typical answer (median) | 95 % of the answers | Verdict                   |
+| -------------------------------------------------------- | ---------------------------- | ------------ | ----------------------- | ------------------- | ------------------------- |
+| 500, version of 29 December, 05:24 UTC                   | 6,434 (93 per second)        | 0            | 56–157 ms               | under 0.56 s        | fine                      |
+| **500, new version, 05:26 UTC**                          | **5,636 (84 per second)**    | **0**        | **53–165 ms**           | **under 0.44 s**    | **fine**                  |
+| 750, new version, 05:27 UTC                              | 9,981 (150 per second)       | 9 (0.09 %)   | 66–169 ms               | under 1.9 s         | at the limit              |
+| 750, with copies of the database                         | 10,440 (145 per second)      | 15 (0.14 %)  | 76–197 ms               | under 3.1 s         | copies do not help        |
+| 750, final version, 05:41 UTC                            | 9,954 (138 per second)       | 11 (0.11 %)  | 71–224 ms               | under 3.5 s         | at the limit              |
+| 1,000, final version, 05:42 UTC                          | stopped after 2,621          | 22 (0.8 %)   | 79–769 ms               | up to 8 s           | **too many**              |
+| 500, four runs from 04:23 to 04:40 UTC (two with copies) | stopped after 1,240 to 2,186 | 0.3 to 2.3 % | 53–1,725 ms             | up to 10 s          | **too many at that hour** |
+| more than 1,000                                          | not run                      |              |                         |                     | not justified             |
+
+**500 students who arrive within half a minute and really work is the highest number that was shown to run clean; 750 work with one refused request in a thousand. 1,000 was not
+reached.** An earlier version of this report said 1,000: that run only opened the app, a lesson and a recording.
+
+**The number is no promise.** Between 04:23 and 04:40 UTC on 30 December even 500 were too many: every query took almost twice as long (0.19 instead of 0.11 ms on average). 45 minutes later
+the version of the day before and the new one both ran clean, one right after the other. So it was the shared database service, not the new code.
+The accounts are shared by several students in these runs, so some hand-ins meet a daily limit (429) or a game that has moved on (409); with one account each a little more would be written.
 
 The limit is the database, not the Worker: "D1 DB is overloaded. Too many resources consumed within a 10 second window." One D1 database works
 through one request after the other. No single query is slow (0.05–0.2 ms each); the number of trips counts. What was changed for that:
@@ -67,17 +83,17 @@ What one visit costs, measured locally with a meter in front of the database:
 | My words                                               | 12              | 21        | 1            | 0        |
 | Homework                                               | 2               | 395       | 17           | 0        |
 | An episode of a game (before: 1,370 read, 146 written) | 58              | 585       | 47           | 114      |
-| The daily text                                         | 10              | 47        | 3            | 0        |
+| The daily text, first time on a day (later: 3 written) | 10              | 226       | 30           | 0        |
 | An answer in the interview simulator                   | 3               | 93        | 2            | 1        |
 | The level exam                                         | 3               | 192       | 11           | 0        |
 
-A visit of the mix above is about 25 requests and 37 written rows. The Free plan allows, **for production, staging and the books together**, each day:
+A visit of the mix above is about 25 requests and 29 written rows (37 before). The Free plan allows, **for production, staging and the books together**, each day:
 
-|                 | Allowed   | Enough for (calculated, not tested)            | Production on a normal day now |
-| --------------- | --------- | ---------------------------------------------- | ------------------------------ |
-| Written rows    | 100,000   | **about 2,700 visits: this limit comes first** | about 2,300                    |
-| Worker requests | 100,000   | about 4,000 visits                             | about 4,200                    |
-| Read rows       | 5,000,000 | about 5,000 visits                             | about 95,000                   |
+|                 | Allowed   | Enough for (calculated, not tested)                            | Production on a normal day now |
+| --------------- | --------- | -------------------------------------------------------------- | ------------------------------ |
+| Written rows    | 100,000   | **about 3,400 visits (before: 2,700): this limit comes first** | about 2,300                    |
+| Worker requests | 100,000   | about 4,000 visits                                             | about 4,200                    |
+| Read rows       | 5,000,000 | about 5,000 visits                                             | about 95,000                   |
 
 The steps of an episode used to write a row each into a log, a counter and two indexes. They now stand with the saved game, in the one row that every step writes
 anyway, and go to the log together when the episode ends (or after sixty steps): `src/arcade/story/trail.ts`. A repeated step is still recognised, nobody can play faster
@@ -86,10 +102,10 @@ than before, and no step is missing in the log; the unit tests unfold the log an
 When the database refuses a query because too many ask at once, the Worker asks again up to four times after a short random wait (`src/db/patient.ts`). This is safe for
 changes too, because a refused query was not carried out. After any other failure only requests that just read are repeated.
 
-Reads may be answered by copies of the database (D1 read replication, no extra cost; switched on for the staging database only). A bookmark in a cookie makes sure that
-nobody sees a state older than their own last change; the team always works on the newest state (`src/db/replicas.ts`). Without replication everything works as before.
+The check who is signed in asks again as well since 30 December; it went to the database on its own path and gave up at once. A unit test keeps it that way (`failures.test.ts`).
 
-**These three changes are not measured under load yet**: the table of students above is from before.
+Reading from copies of the database (D1 read replication) was tried and measured: 15 instead of 9 refused requests, no shorter waits. It is taken out again and switched off on staging.
+Asking the same query only once per trip would save nothing: there are no such queries. What would go further is a smaller first screen (43 queries when the app opens, half of the load of an arrival).
 
 k6 is in the repository (`qa/perf`) but was not run here: installing it was not permitted in this environment.
 
@@ -108,6 +124,9 @@ Public pages, production against staging, median of 5 (29 December; the last two
 | Pronunciation | 0.97 → 0.81 s            | 1.14 → 0.81 s              | 0.066 → 0.012           | 43 → 124 KB       |                       |
 | Article       | 1.02 → 1.06 s            | 1.25 → 1.06 s              | 0.428 → 0.369           | 39 → 112 KB       |                       |
 
+After that measurement the scripts of the public pages were reduced (29 December, compressed): home 145 KB, account 118, shop 125, placement 140, contact 128, articles 8 to 10 KB. The layout shift
+of an article went from 0.37 to 0.06, of the shop from 0.21 to 0.06.
+
 Student app, old site and new one on the same computer behind the same HTTP/2 front, median of 3 (29 December). Time until the contents of the view are there:
 
 | Opened directly | Old    | New    | Everything loaded, old → new |
@@ -120,7 +139,7 @@ Student app, old site and new one on the same computer behind the same HTTP/2 fr
 | Writing         | 3.18 s | 2.78 s | 906 → 395 KB                 |
 
 The app loads about 200 KB of script instead of 336 KB. **The public pages carry more script than before** (React); they are seen earlier, but on a slow phone it takes
-longer until all of it has arrived. The large shift on articles is the line above the title, which breaks until the font is there, on both sites.
+longer until all of it has arrived.
 
 First byte, median of 11 from this environment: `/` 89 → 45 ms, `/account/` 79 → 49 ms, `/app/` 82 → 44 ms, `/shop/` 84 → 52 ms, `/api/config` 438 → 65 ms.
 Staging has almost no other visitors, production has some.

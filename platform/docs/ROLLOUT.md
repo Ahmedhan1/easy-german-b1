@@ -73,8 +73,9 @@ What has been tried:
   none was stopped, although one in ten used more than 10 ms, but Cloudflare does not promise that. Google sign-in does not need this time.
 - **Queries.** The Free plan allows 50 D1 queries per request. `tests/d1_budget.js` checks the heaviest screens (46 at most). The
   very first signed-in request after a release checks the tables as well and needed 61: open one yourself before moving the domain.
-- **Students at the same time.** 500 who arrive within half a minute and really work ran without a failure; at 1,000 the database refused requests ("D1 DB is
-  overloaded"). Written rows end the day first, at about 2,700 visits for production, staging and books together. See [VERIFICATION.md](VERIFICATION.md).
+- **Students at the same time.** 500 who arrive within half a minute and really work ran without a failure, 750 with one refused request in a thousand, 1,000 were too many ("D1 DB is
+  overloaded"). In a slow quarter of an hour of the database service even 500 were too many. Written rows end the day first, at about 3,400 visits (calculated) for production, staging
+  and books together. See [VERIFICATION.md](VERIFICATION.md).
 - **No load tests on the days of the move.** Staging uses the same daily allowance as production.
 - **Voices.** On Pages they are free static files. Behind the Worker each play that is not in the browser's cache is one Worker
   request and one R2 read. An address of their own removes the Worker request: step 8 above. The games send up to 12 spoken lines in one answer.
