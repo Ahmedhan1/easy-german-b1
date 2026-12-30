@@ -9,16 +9,20 @@ export const newKey = () => crypto.randomUUID();
 /** From this number on the sessions are not counted for the student. */
 export const UNLIMITED = 50;
 
+/** A phone that changes its network can leave a request without an answer and without an error. */
+const PATIENCE = 20_000;
+
 export class NoConnection extends Error {}
 
 export async function ask<T, Extra = object>(path: string, body?: object): Promise<Answer<T, Extra>> {
+  const signal = AbortSignal.timeout(PATIENCE);
   let response: Response;
   try {
     response = await fetch(
       path,
       body
-        ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }
-        : { cache: "no-store" },
+        ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body), signal }
+        : { cache: "no-store", signal },
     );
   } catch {
     throw new NoConnection("no connection");
@@ -27,7 +31,10 @@ export async function ask<T, Extra = object>(path: string, body?: object): Promi
     location.replace(`/account/?next=${encodeURI(location.pathname)}`);
     throw new Error("signed out");
   }
-  const answer = (await response.json().catch(() => ({}))) as Answer<T, Extra>;
+  const answer = (await response.json().catch(() => {
+    if (signal.aborted) throw new NoConnection("no connection");
+    return {};
+  })) as Answer<T, Extra>;
   return answer.ok ? answer : { ...answer, ok: false, status: response.status };
 }
 

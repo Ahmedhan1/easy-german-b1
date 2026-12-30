@@ -9,6 +9,11 @@ const NETWORK_ERROR: Record<Language, string> = {
   de: "Fehler – bitte erneut versuchen.",
 };
 
+/** A phone that changes its network can leave a request without an answer and without an error: then it counts as lost. */
+const PATIENCE = 30_000;
+/** Corrections by the language model take their time. */
+const LONG_PATIENCE = 120_000;
+
 /** Tells the student app that something was saved, so that it asks the server again instead of showing kept answers. */
 const announceWrite = () => window.dispatchEvent(new Event("dd:write"));
 
@@ -18,6 +23,7 @@ export async function post<T = unknown>(path: string, body: object, language: La
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ lang: language, ...body }),
+      signal: AbortSignal.timeout(LONG_PATIENCE),
     });
     const result = (await response.json()) as ApiResult & T;
     announceWrite();
@@ -29,7 +35,7 @@ export async function post<T = unknown>(path: string, body: object, language: La
 
 export async function get<T>(path: string): Promise<T | null> {
   try {
-    return (await (await fetch(path)).json()) as T;
+    return (await (await fetch(path, { signal: AbortSignal.timeout(PATIENCE) })).json()) as T;
   } catch {
     return null;
   }
