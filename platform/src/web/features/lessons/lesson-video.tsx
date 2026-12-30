@@ -4,7 +4,7 @@ import { AppButton, AppCard, appButton } from "../../app/ui";
 import { useLanguage, useTexts } from "../../lib/language";
 import { PLAYER } from "./film-address";
 import { fullScreenOption, useFilmQuestions } from "./film-player";
-import { FilmDone, FilmQuestion } from "./film-question";
+import { FilmDone, FilmMissing, FilmQuestion } from "./film-question";
 import { type Asked, afterFilm, type Heard, questionsFor } from "./film-questions";
 import type { LessonKeeper, WithVideos, Word } from "./lessons";
 import { FILM_TEXTS } from "./texts-films";
@@ -144,6 +144,7 @@ function OneFilm({
           src={`${PLAYER}/embed/${encodeURIComponent(id)}?${play ? "autoplay=1&" : ""}rel=0&playsinline=1&iv_load_policy=3&cc_load_policy=1&cc_lang_pref=de&hl=de&enablejsapi=1&origin=${encodeURIComponent(location.origin)}${fullScreenOption()}`}
           className="block aspect-video w-full border-0"
         />
+        {film.isMissing && <FilmMissing />}
         <div className="lv-q" data-n={film.at}>
           {film.open && question && (
             <FilmQuestion
@@ -169,7 +170,7 @@ function OneFilm({
             {questions.length > 0 && (afterFilm(questions) ? texts.after : texts.stops)(questions.length)}
           </span>
         </span>
-        {!done && (
+        {!done && !film.isMissing && (
           <span className="ms-auto">
             <AppButton variant="navy" data-now="" onClick={film.ask}>
               {texts.askNow}

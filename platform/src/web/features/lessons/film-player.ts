@@ -13,14 +13,19 @@ const send = (frame: HTMLIFrameElement | null, message: object) =>
 export const command = (frame: HTMLIFrameElement | null, func: string, args: unknown[] = []) =>
   send(frame, { event: "command", func, args });
 
-export const listen = (frame: HTMLIFrameElement | null) =>
+export function listen(frame: HTMLIFrameElement | null) {
   send(frame, { event: "listening", id: 1, channel: "widget" });
+  // only then does the player say that a film was removed or may not be shown here
+  command(frame, "addEventListener", ["onError"]);
+}
 
 export interface FilmQuestions {
   /** The number of the question that is open or comes next; the number of questions when all are answered. */
   at: number;
   answered: number;
   open: boolean;
+  /** The player cannot show the film: it was removed, or it may not be embedded any more. */
+  isMissing: boolean;
   /** Asks the next question: about a scene, once it has been seen. */
   ask: () => void;
   /** Back to the part the question is about; missing when it is about no part. */
@@ -44,6 +49,7 @@ export function useFilmQuestions(
   onPlay: () => void,
   afterFilm = false,
 ): FilmQuestions {
+  const [isMissing, setMissing] = useState(false);
   const [shown, setShown] = useState<{ answered: number[]; open?: number | undefined }>({ answered: [] });
   // the messages arrive several times a second, also between two drawings
   const now = useRef({
@@ -79,7 +85,9 @@ export function useFilmQuestions(
       if (!frame.current || event.source !== frame.current.contentWindow || event.origin !== PLAYER) return;
       let info: { playerState?: number; currentTime?: number };
       try {
-        info = JSON.parse(event.data).info ?? {};
+        const message = JSON.parse(event.data);
+        if (message.event === "onError") return setMissing(true);
+        info = message.info ?? {};
       } catch {
         return;
       }
@@ -88,7 +96,10 @@ export function useFilmQuestions(
       if (info.playerState !== undefined) {
         now.current.playing = info.playerState === 1;
         if (info.playerState === 0) now.current.ended = true;
-        if (info.playerState === 1) now.current.ended = false;
+        if (info.playerState === 1) {
+          now.current.ended = false;
+          setMissing(false);
+        }
       }
       if (now.current.playing && !playing) onPlay();
       const time = info.currentTime ?? before;
@@ -121,6 +132,7 @@ export function useFilmQuestions(
     at,
     answered: shown.answered.length,
     open: shown.open !== undefined,
+    isMissing,
     ask: () => {
       const { open, answered, time, ended } = now.current;
       const [next] = left(answered);

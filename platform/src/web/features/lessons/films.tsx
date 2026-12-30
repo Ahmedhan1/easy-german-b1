@@ -5,7 +5,7 @@ import { useLanguage, useTexts } from "../../lib/language";
 import { German, Pill } from "../student/parts";
 import { AT_ONCE, levelsOf, PLAYER, partsOf, playlistAddress } from "./film-address";
 import { command, fullScreenOption, listen, useFilmQuestions } from "./film-player";
-import { FilmDone, FilmQuestion, type Verdict } from "./film-question";
+import { FilmDone, FilmMissing, FilmQuestion, type Verdict } from "./film-question";
 import type { Checked, Explained, LessonKeeper, LessonPlace, Word } from "./lessons";
 import { BackTo, GoTo, LevelBar, PictureCard } from "./parts";
 import { SaveWords } from "./practice-parts";
@@ -422,6 +422,7 @@ function FilmPage({ keeper, loaded, film }: { keeper: LessonKeeper; loaded: Load
       <div className="grid items-start gap-3.5 min-[901px]:grid-cols-2">
         <div>
           <Player frame={frame} address={`${PLAYER}/embed/${film.yt}`} title={film.t}>
+            {asking.isMissing && <FilmMissing />}
             {stops.length > 0 && (
               <div id="vsQ" className="lv-q" data-n={asking.at}>
                 {asking.open && open && (
@@ -451,7 +452,7 @@ function FilmPage({ keeper, loaded, film }: { keeper: LessonKeeper; loaded: Load
           {stops.length > 0 && (
             <div className="mt-2.5 mb-3.5 flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5">
               <span className="text-muted">{texts.stops(stops.length)}</span>
-              {asking.at < stops.length && (
+              {asking.at < stops.length && !asking.isMissing && (
                 <AppButton variant="navy" id="vsNow" onClick={asking.ask}>
                   {texts.askNow}
                 </AppButton>

@@ -198,19 +198,22 @@ async function enrol(
 }
 
 /** Stands in for YouTube: a player that runs nine seconds at a time and obeys the same messages. */
-async function fakePlayer(page: Page) {
+/** `isRemoved`: a film that is not there any more. As in the real player, only who asks for it is told. */
+async function fakePlayer(page: Page, isRemoved = false) {
   await page.route("https://i.ytimg.com/**", (route) =>
     route.fulfill({ contentType: "image/svg+xml", body: '<svg xmlns="http://www.w3.org/2000/svg"/>' }),
   );
   const player = `<title>Film</title><script>
     let time = 0, playing = false, heard = false;
     var at, over = false; // a test sends the film to a second, or to its end
+    const removed = ${isRemoved};
     addEventListener("message", ({ data }) => {
       const { event, func, args } = JSON.parse(data);
       if (event === "listening") { heard = true; document.body.dataset.heard = ""; }
       if (func === "pauseVideo") playing = false;
       if (func === "playVideo") playing = true;
       if (func === "seekTo") time = args[0];
+      if (removed && func === "addEventListener" && args[0] === "onError") parent.postMessage('{"event":"onError","info":150}', "*");
     });
     addEventListener("click", () => { playing = true; });
     setInterval(() => {
@@ -676,6 +679,18 @@ test("a film asks about a scene only once it has been seen", async ({ page, brow
   await answer(1);
   await expect(box.locator(".lv-ok")).toBeVisible();
   await expect(film).toHaveText("stands still");
+});
+
+test("a film that YouTube no longer shows says so, and asks nothing", async ({ page, browser, baseURL }) => {
+  const password = process.env.E2E_ADMIN_PASSWORD;
+  test.skip(!password, "only an administrator can enrol a student: set E2E_ADMIN_PASSWORD");
+  await enrol(page, browser, baseURL, String(password));
+  await fakePlayer(page, true);
+  await page.goto("/app/?lang=en#hear/A1/h-a1-cafe");
+  await page.locator("#lvid").scrollIntoViewIfNeeded();
+  await expect(page.locator("#lvid .film-missing")).toContainText("Carry on with the lesson");
+  await expect(page.locator("#lvid [data-now]")).toHaveCount(0);
+  await expectSound(page, "#lvid");
 });
 
 test("the question of a film on a small phone: whole on the screen, out of full screen, answered once", async ({

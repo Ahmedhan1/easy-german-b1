@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useTexts } from "../../lib/language";
 import { PLAYER } from "../lessons/film-address";
 import { fullScreenOption, useFilmQuestions } from "../lessons/film-player";
+import { FilmMissing } from "../lessons/film-question";
 import { choicesFor, type KidsVideo, type KidsWord, mixedWords, secondsOf } from "./kids";
 import {
   type CardState,
@@ -105,6 +106,7 @@ export function LessonVideo({
       </div>
       {/* the margin keeps the answers above the menu bar of the phone */}
       <div ref={question} role="status" className="scroll-mb-24">
+        {film.isMissing && <FilmMissing />}
         {open && word && (
           <div className="kq-ask grid grid-cols-[auto_minmax(0,1fr)] items-center gap-4 rounded-b-[22px] bg-[#fff8e1] p-4 max-[761px]:grid-cols-1 max-[761px]:gap-2.5 max-[761px]:p-3">
             <p className="col-span-full m-0 text-center text-[20px] font-extrabold">{texts.video.stop}</p>

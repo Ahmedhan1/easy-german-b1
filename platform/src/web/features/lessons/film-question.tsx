@@ -10,6 +10,16 @@ import { FILM_TEXTS } from "./texts-films";
 /** Right (with its reason), wrong, or "unmarked" when it could not be asked. */
 export type Verdict = { right: boolean; why?: string | undefined } | "unmarked";
 
+/** Under a film that the player cannot show. */
+export function FilmMissing() {
+  const texts = useTexts(FILM_TEXTS);
+  return (
+    <p role="status" className="film-missing m-0 bg-[#fff8e1] p-3.5 text-ink">
+      {texts.missing}
+    </p>
+  );
+}
+
 /** The question under a film that has stopped. */
 export function FilmQuestion({
   film,
