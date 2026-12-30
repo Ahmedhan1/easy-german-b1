@@ -37,11 +37,11 @@ interface Reader {
 /** The questions without their answers, and the version with which the answers have to be sent. */
 async function openQuestions(stored: StoredQuestion[], seed: string) {
   const questions = questionsOf(stored);
-  const choices = questions.map((question) => (question.t === "rf" || question.t === "order" ? {} : question));
+  const choices = questions.map((question) => (question.t === undefined || question.t === "mc" ? question : {}));
   const orders = optionOrders(choices, seed);
   const shown = questions.map((question, index) => {
     const bare = withoutAnswer(question, `${seed}|${index}`);
-    if (question.t === "rf") return bare;
+    if (question.t === "rf" || question.t === "gap") return bare;
     const order = orders[index] ?? [];
     const o = order.length ? order.map((place) => question.o[place]) : "o" in bare ? bare.o : [];
     return Array.isArray(stored[index]) ? [bare.q, o] : { ...bare, o };

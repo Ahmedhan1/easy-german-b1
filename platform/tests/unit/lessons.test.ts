@@ -3,7 +3,13 @@ import { checkWriting, countWords } from "../../src/web/features/lessons/check-w
 import { compareWords } from "../../src/web/features/lessons/compare-words";
 import { levelsOf, partBefore, partsOf, playlistAddress } from "../../src/web/features/lessons/film-address";
 import { questionsFor } from "../../src/web/features/lessons/film-questions";
-import { findPassage, germanRuns, markedWords, transformations } from "../../src/web/features/lessons/german-runs";
+import {
+  examplesApart,
+  findPassage,
+  germanRuns,
+  markedWords,
+  transformations,
+} from "../../src/web/features/lessons/german-runs";
 import { answerForServer, countOf, isRight, type Question, type Word } from "../../src/web/features/lessons/lessons";
 import {
   answersOf,
@@ -287,5 +293,24 @@ describe("German for work", () => {
 
   test("the wanted words of a text are found in capitals and inside of longer words", () => {
     expect(usedWords(["Urlaub", "weil", "passt"], "Ein Urlaubsantrag, WEIL ich reise")).toEqual(["Urlaub", "weil"]);
+  });
+});
+
+describe("German examples in an Arabic explanation", () => {
+  test("stand on lines of their own, whole and in their order", () => {
+    expect(examplesApart("بلا تغيير: das Mädchen – die Mädchen. والعكس: zwei Bücher، وليس zwei Buch.")).toEqual([
+      { text: "بلا تغيير:", example: false },
+      { text: "das Mädchen – die Mädchen.", example: true },
+      { text: "والعكس: zwei Bücher، وليس zwei Buch.", example: false },
+    ]);
+    expect(examplesApart("حوّل الظرف: Er reagierte schnell ← seine schnelle Reaktion.")[1]).toEqual({
+      text: "Er reagierte schnell → seine schnelle Reaktion.",
+      example: true,
+    });
+  });
+
+  test("stay in the line when an Arabic note belongs to them, and other languages stay as they are", () => {
+    for (const text of ["قارن: Ich hatte lange Zeit (ماضٍ) وغيره", "No ending: ich kann, er kann, wir können."])
+      expect(examplesApart(text)).toEqual([{ text, example: false }]);
   });
 });

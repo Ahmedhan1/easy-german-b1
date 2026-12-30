@@ -1,0 +1,439 @@
+# What a rule leaves open: exceptions and distinctions of every grammar topic (format: tools/learn_build.py gram_finer)
+# @ id
+# N Arabic | English | German        an exception or a distinction, with an example (two or more)
+# Y Arabic                          why speakers of Arabic get this wrong (shown in the Arabic interface)
+
+@ a1-praesens
+N إذا انتهى الجذر بـ s أو ß أو z نضيف مع du حرف t فقط: du heißt, du tanzt, du reist. | If the stem ends in s, ß or z, du only adds -t: du heißt, du tanzt, du reist. | Endet der Stamm auf s, ß oder z, bekommt du nur -t: du heißt, du tanzt, du reist.
+N أفعال ‎-eln‎ و‎-ern‎ لها مع wir وsie نهاية ‎-n‎ فقط، ومع ich تسقط e غالبًا من ‎-eln‎: wir lächeln, ich lächle, wir wandern. | Verbs in -eln and -ern only take -n with wir and sie, and ich usually drops the e of -eln: wir lächeln, ich lächle, wir wandern. | Verben auf -eln und -ern haben bei wir und sie nur -n, und bei ich fällt das e von -eln meist weg: wir lächeln, ich lächle, wir wandern.
+Y في العربية يكفي الفعل وحده (أسكنُ)، أما في الألمانية فالضمير إجباري: Ich wohne in Kairo، وليس Wohne in Kairo.
+
+@ a1-vokalwechsel
+N بعض الأفعال يتغير فيها أكثر من حرف العلة: nehmen ← du nimmst, er nimmt. | A few verbs change more than the vowel: nehmen → du nimmst, er nimmt. | Bei einigen Verben ändert sich mehr als der Vokal: nehmen → du nimmst, er nimmt.
+N ليست كل أفعال e تتغير: gehen ← er geht, leben ← er lebt, machen ← er macht. والفعل wissen خاص: ich weiß, du weißt, er weiß. | Not every verb with e or a changes: gehen → er geht, leben → er lebt, machen → er macht. wissen is special: ich weiß, du weißt, er weiß. | Nicht jedes Verb mit e oder a ändert sich: gehen → er geht, leben → er lebt, machen → er macht. wissen ist besonders: ich weiß, du weißt, er weiß.
+Y الفرق بين e وi يغيّر الكلمة في الألمانية، فانطق er spricht بكسرة قصيرة واضحة وer liest بياء طويلة.
+
+@ a1-sein-haben
+N نقول Ich habe Hunger / Durst / Angst / Zeit مع اسم، لكن Ich bin hungrig / müde / krank مع صفة. | A noun goes with haben: Ich habe Hunger / Durst / Angst / Zeit. An adjective goes with sein: Ich bin hungrig / müde / krank. | Mit einem Nomen steht haben: Ich habe Hunger / Durst / Angst / Zeit. Mit einem Adjektiv steht sein: Ich bin hungrig / müde / krank.
+N للحرارة والبرد انتبه: Mir ist kalt تعني «أشعر بالبرد»، أما Ich bin kalt فتصف الشخص بأنه بارد المشاعر. | Careful with hot and cold: Mir ist kalt means “I feel cold”; Ich bin kalt describes a cold character. | Vorsicht bei warm und kalt: Mir ist kalt = ich friere. Ich bin kalt beschreibt den Charakter.
+Y الجملة الاسمية العربية (أنا طالب) بلا فعل، أما الألمانية فتحتاج دائمًا إلى sein: Ich bin Student. وللمهنة لا نضع ein: Ich bin Arzt.
+
+@ a1-pronomen
+N الضمير يتبع جنس الكلمة الألمانية لا المعنى: der Tisch ← er, die Lampe ← sie, das Mädchen ← es. | A pronoun follows the grammatical gender: der Tisch → er, die Lampe → sie, das Mädchen → es. | Das Pronomen folgt dem Genus: der Tisch → er, die Lampe → sie, das Mädchen → es.
+N الكلمة sie لها ثلاثة معانٍ: هي، هم، وSie (حضرتك) بحرف كبير. الفعل يوضح: sie kommt = هي، sie kommen = هم. | sie has three meanings: she, they, and Sie (formal you) with a capital. The verb tells you: sie kommt = she, sie kommen = they. | sie hat drei Bedeutungen: eine Frau, mehrere Personen und Sie (Anrede, groß). Das Verb hilft: sie kommt (eine Frau), sie kommen (mehrere).
+Y في العربية يلتصق الضمير بالفعل (أفهمك)، وفي الألمانية هو كلمة مستقلة تتغير بحسب الحالة: Ich verstehe dich, لكن Ich helfe dir.
+
+@ a1-satzbau
+N الكلمات und وaber وoder وdenn لا تُحسب مكانًا: Ich bin müde, aber ich komme. | und, aber, oder and denn do not count as a position: Ich bin müde, aber ich komme. | und, aber, oder und denn zählen nicht als Position: Ich bin müde, aber ich komme.
+N كلمتا ja وnein بعدهما فاصلة ولا تُحسبان أيضًا: Nein, ich habe keine Zeit. | ja and nein are followed by a comma and do not count either: Nein, ich habe keine Zeit. | Nach ja und nein steht ein Komma, sie zählen auch nicht: Nein, ich habe keine Zeit.
+Y الجملة الفعلية العربية تبدأ بالفعل (ذهب أحمد)، أما الجملة الخبرية الألمانية فلا تبدأ به: Ahmed geht. إذا بدأت بالفعل صارت سؤالًا.
+
+@ a1-artikel
+N بلا أداة: المهن والجنسيات (Sie ist Ärztin) ومعظم البلاد والمدن (Ich komme aus Ägypten). | No article with jobs and nationalities (Sie ist Ärztin) and with most countries and cities (Ich komme aus Ägypten). | Kein Artikel steht bei Berufen und Nationalitäten (Sie ist Ärztin) und bei den meisten Ländern und Städten (Ich komme aus Ägypten).
+N أيام الأسبوع والشهور والفصول مذكرة: der Montag, der Mai, der Sommer. والأفعال إذا صارت أسماء فهي محايدة: das Essen. | Days, months and seasons are masculine: der Montag, der Mai, der Sommer. Verbs used as nouns are neuter: das Essen. | Tage, Monate und Jahreszeiten sind maskulin: der Montag, der Mai, der Sommer. Verben als Nomen sind neutral: das Essen.
+Y لا تنقل الجنس من العربية: الشمس مؤنثة في اللغتين (die Sonne)، لكن القمر مذكر (der Mond) والبيت محايد (das Haus). ولا يوجد «محايد» في العربية، فاحفظ الأداة مع الكلمة.
+
+@ a1-plural
+N مجموعات مفيدة: ‎-ung, -heit, -keit, -schaft‎ ← دائمًا ‎-en‎. و‎-chen‎ لا يتغير: das Mädchen – die Mädchen. و‎-in‎ ← ‎-innen‎: die Lehrerin – die Lehrerinnen. | Useful groups: -ung, -heit, -keit and -schaft always take -en. -chen does not change: das Mädchen – die Mädchen. -in becomes -innen: die Lehrerin – die Lehrerinnen. | Hilfreiche Gruppen: -ung, -heit, -keit und -schaft bekommen immer -en. -chen bleibt gleich: das Mädchen – die Mädchen. -in wird zu -innen: die Lehrerin – die Lehrerinnen.
+N كلمات لها جمع فقط: die Eltern, die Leute, die Ferien. وكلمات بلا جمع عادةً: das Obst, der Hunger, die Milch. | Some words exist only in the plural: die Eltern, die Leute, die Ferien. Others normally have no plural: das Obst, der Hunger, die Milch. | Manche Wörter gibt es nur im Plural: die Eltern, die Leute, die Ferien. Andere haben normalerweise keinen Plural: das Obst, der Hunger, die Milch.
+Y لا يوجد مثنى في الألمانية: zwei Bücher (كتابان). والاسم بعد كل عدد أكبر من واحد جمع، حتى بعد عشرين: zwanzig Bücher وليس zwanzig Buch.
+
+@ a1-possessiv
+N عند إضافة نهاية إلى euer تسقط e: euer Vater, لكن eure Mutter, eure Kinder. | When euer takes an ending it loses an e: euer Vater, but eure Mutter, eure Kinder. | Mit Endung verliert euer ein e: euer Vater, aber eure Mutter, eure Kinder.
+N مع الأسماء نضيف s بلا فاصلة عليا: Annas Bruder. وإذا انتهى الاسم بـ s نكتب فاصلة عليا فقط: Hans’ Bruder. | With names add -s without an apostrophe: Annas Bruder. A name ending in s only takes an apostrophe: Hans’ Bruder. | Bei Namen steht -s ohne Apostroph: Annas Bruder. Endet der Name auf s, steht nur ein Apostroph: Hans’ Bruder.
+Y في العربية تتغير الهاء بحسب المالك فقط (كتابه، كتابها). في الألمانية يحدد المالك الكلمة (sein / ihr) ويحدد الشيء المملوك النهاية: sein Bruder, seine Schwester.
+
+@ a1-negation
+N للرد بالإيجاب على سؤال منفي نقول doch وليس ja: Hast du kein Auto? – Doch, ich habe eins. | To contradict a negative question say doch, not ja: Hast du kein Auto? – Doch, ich habe eins. | Auf eine negative Frage antwortet man positiv mit doch, nicht mit ja: Hast du kein Auto? – Doch, ich habe eins.
+N موضع nicht: قبل الصفة وحرف الجر والمكان (Er wohnt nicht hier)، وبعد المفعول المعرّف (Ich kenne den Mann nicht)، وقبل الجزء الأخير من الفعل (Ich stehe nicht auf). | Position of nicht: before adjectives, prepositions and places (Er wohnt nicht hier), after a definite object (Ich kenne den Mann nicht), before the last part of the verb (Ich stehe nicht auf). | Position von nicht: vor Adjektiv, Präposition und Ort (Er wohnt nicht hier), nach einem bestimmten Objekt (Ich kenne den Mann nicht), vor dem letzten Verbteil (Ich stehe nicht auf).
+Y في العربية تأتي «لا» قبل الفعل (لا أعمل). في الألمانية تأتي nicht بعد الفعل المصرَّف: Ich arbeite nicht.
+
+@ a1-imperativ
+N الفعل sein شاذ: Sei leise! Seid leise! Seien Sie bitte leise! | sein is irregular: Sei leise! Seid leise! Seien Sie bitte leise! | sein ist unregelmäßig: Sei leise! Seid leise! Seien Sie bitte leise!
+N إذا انتهى الجذر بـ t أو d نضيف e: Arbeite nicht so viel! Warte bitte! والفعل المنفصل ينقسم: Ruf mich an! Mach die Tür zu! | Stems in t or d add -e: Arbeite nicht so viel! Warte bitte! Separable verbs split: Ruf mich an! Mach die Tür zu! | Stämme auf t oder d bekommen -e: Arbeite nicht so viel! Warte bitte! Trennbare Verben werden getrennt: Ruf mich an! Mach die Tür zu!
+Y في العربية لا يظهر ضمير مع الأمر أبدًا. في الألمانية يبقى Sie إجباريًا في الصيغة الرسمية: Kommen Sie bitte! وليس Kommen bitte!
+
+@ a1-akkusativ
+N ‏es gibt يأخذ Akkusativ دائمًا: Hier gibt es einen Supermarkt. | es gibt always takes the accusative: Hier gibt es einen Supermarkt. | es gibt steht immer mit dem Akkusativ: Hier gibt es einen Supermarkt.
+N بعد sein وheißen لا يأتي Akkusativ بل Nominativ: Das ist ein Tisch, لكن Ich kaufe einen Tisch. | After sein and heißen there is no accusative but the nominative: Das ist ein Tisch, but Ich kaufe einen Tisch. | Nach sein und heißen steht der Nominativ, nicht der Akkusativ: Das ist ein Tisch, aber: Ich kaufe einen Tisch.
+Y المفعول به المنصوب في العربية يظهر على آخر الاسم (كتابًا)، وفي الألمانية يظهر على الأداة: der ← den. الاسم نفسه لا يتغير عادةً.
+
+@ a1-modalverben
+N ‏möchten للطلب والرغبة الآن: Ich möchte einen Tee. وmögen للشيء الذي يعجبك عمومًا: Ich mag Tee. | möchten is for a wish now: Ich möchte einen Tee. mögen is for what you like in general: Ich mag Tee. | möchten ist ein Wunsch für jetzt: Ich möchte einen Tee. mögen sagt, was man allgemein gut findet: Ich mag Tee.
+N ‏müssen ضرورة، وsollen طلب من شخص آخر: Der Arzt sagt, ich soll viel trinken. | müssen is a necessity, sollen is what someone else wants: Der Arzt sagt, ich soll viel trinken. | müssen ist eine Notwendigkeit, sollen ist der Wunsch einer anderen Person: Der Arzt sagt, ich soll viel trinken.
+Y في العربية نقول «أريد أن أذهب» مع «أن». في الألمانية لا نضع شيئًا بين الفعلين ولا نضع zu: Ich will nach Hause gehen.
+
+@ a1-trennbar
+N البوادئ be-, ge-, er-, ver-, zer-, ent-, emp-, miss- لا تنفصل أبدًا: Ich verstehe dich. Er besucht mich. | The prefixes be-, ge-, er-, ver-, zer-, ent-, emp- and miss- never separate: Ich verstehe dich. Er besucht mich. | Die Vorsilben be-, ge-, er-, ver-, zer-, ent-, emp- und miss- werden nie getrennt: Ich verstehe dich. Er besucht mich.
+N في السؤال والأمر تبقى البادئة في الآخر: Wann stehst du auf? Ruf mich an! | In questions and commands the prefix also stays at the end: Wann stehst du auf? Ruf mich an! | Auch in Fragen und beim Imperativ steht die Vorsilbe am Ende: Wann stehst du auf? Ruf mich an!
+Y لا يوجد في العربية فعل ينقسم إلى جزأين في الجملة. اقرأ الجملة إلى آخرها قبل الترجمة: Ich mache das Fenster auf (أفتح) وIch mache das Fenster zu (أغلق).
+
+@ a1-dativ
+N مع المدن والبلاد بلا أداة لا نرى تغييرًا: aus Kairo, nach Berlin. ومع الأداة نراه: aus der Türkei, aus dem Irak. | With cities and countries without an article you see no change: aus Kairo, nach Berlin. With an article you do: aus der Türkei, aus dem Irak. | Bei Städten und Ländern ohne Artikel sieht man nichts: aus Kairo, nach Berlin. Mit Artikel sieht man den Dativ: aus der Türkei, aus dem Irak.
+N ‏aus أصلك أو خروجك من مكان مغلق، وvon من عند شخص أو من نقطة: Ich komme aus Syrien. Ich komme vom Arzt. | aus is for your origin or for leaving a closed place, von for coming from a person or a point: Ich komme aus Syrien. Ich komme vom Arzt. | aus nennt die Herkunft oder einen geschlossenen Raum, von eine Person oder einen Punkt: Ich komme aus Syrien. Ich komme vom Arzt.
+Y حروف الجر العربية تجرّ كلها، أما الألمانية فلكل حرف حالة: mit + Dativ لكن für + Akkusativ. احفظ الحرف مع حالته.
+
+@ a1-zahlen-zeit
+N عبارات خاصة: um Mitternacht, am Mittag, لكن zu Weihnachten أو an Weihnachten. | Special phrases: um Mitternacht, am Mittag, but zu Weihnachten or an Weihnachten. | Besondere Ausdrücke: um Mitternacht, am Mittag, aber zu Weihnachten oder an Weihnachten.
+N مع السنة لا نضع حرف جر: Ich bin 2001 geboren. ولا نقول in 2001 في الألمانية الفصيحة. | A year has no preposition: Ich bin 2001 geboren. In standard German you do not say in 2001. | Vor der Jahreszahl steht keine Präposition: Ich bin 2001 geboren. „in 2001“ ist kein Standarddeutsch.
+Y «الساعة الثالثة والنصف» ليست halb drei بل halb vier: الألماني ينظر إلى الساعة القادمة. والآحاد قبل العشرات كما في العربية: fünfundzwanzig.
+
+@ a1-hoeflich
+N بعد möchte يأتي الفعل بلا zu، وبعد hätte gern يأتي اسم فقط: Ich möchte zahlen. Ich hätte gern die Rechnung. | möchte can take a verb without zu; hätte gern only takes a noun: Ich möchte zahlen. Ich hätte gern die Rechnung. | Nach möchte kann ein Verb ohne zu stehen, nach hätte gern nur ein Nomen: Ich möchte zahlen. Ich hätte gern die Rechnung.
+N ‏gern بعد الفعل تعني أنك تحب فعل الشيء: Ich koche gern. أما Ich hätte gern فهو طلب. | gern after a verb means that you like doing it: Ich koche gern. Ich hätte gern is a request. | gern nach einem Verb bedeutet, dass man etwas mag: Ich koche gern. Ich hätte gern ist dagegen eine Bitte.
+Y «أريد» مهذبة في العربية، لكن Ich will تبدو حادة مع البائع أو الموظف. استعمل Ich möchte.
+
+@ a1-perfekt
+N بلا ge-: أفعال ‎-ieren‎ (studiert, telefoniert) وأفعال البوادئ غير المنفصلة (besucht, verstanden). | No ge- with verbs in -ieren (studiert, telefoniert) and with inseparable prefixes (besucht, verstanden). | Kein ge- haben Verben auf -ieren (studiert, telefoniert) und Verben mit untrennbarer Vorsilbe (besucht, verstanden).
+N ‏schwimmen وfahren وfliegen مع sein لأن فيها انتقالًا، لكن الرياضات بلا انتقال من مكان إلى مكان مع haben: Ich bin geschwommen. Ich habe getanzt. | schwimmen, fahren and fliegen take sein because you get somewhere; activities on the spot take haben: Ich bin geschwommen. Ich habe getanzt. | schwimmen, fahren und fliegen stehen mit sein, weil man sich fortbewegt; Tätigkeiten am Ort stehen mit haben: Ich bin geschwommen. Ich habe getanzt.
+Y الماضي العربي كلمة واحدة (أكلتُ)، والألماني كلمتان متباعدتان: Ich habe … gegessen. لا تنسَ haben أو sein.
+
+@ a2-nebensaetze
+N مع فعلين يأتي الفعل المصرَّف آخرًا: …, weil ich arbeiten muss. …, dass er gekommen ist. | With two verbs the conjugated one comes last: …, weil ich arbeiten muss. …, dass er gekommen ist. | Bei zwei Verben steht das konjugierte ganz am Ende: …, weil ich arbeiten muss. …, dass er gekommen ist.
+N الفعل المنفصل يعود كلمة واحدة في الآخر: …, weil der Zug um acht abfährt. | A separable verb is one word again at the end: …, weil der Zug um acht abfährt. | Ein trennbares Verb steht am Ende wieder zusammen: …, weil der Zug um acht abfährt.
+Y ‏denn وweil كلتاهما «لأن»، لكن الفعل بعد denn في مكانه وبعد weil في الآخر: denn ich bin krank / weil ich krank bin. ولا تخلط بين dass (أنّ) وdas (أداة أو ضمير).
+
+@ a2-temporal
+N ‏bis وab مع التواريخ بلا أداة: bis Freitag, ab 1. Mai. وbis مع مكان له أداة يحتاج zu: bis zum Bahnhof. | bis and ab stand without an article with days and dates: bis Freitag, ab 1. Mai. With a place that has an article bis needs zu: bis zum Bahnhof. | bis und ab stehen bei Tagen und Daten ohne Artikel: bis Freitag, ab 1. Mai. Bei Orten mit Artikel braucht bis noch zu: bis zum Bahnhof.
+N المدة المنتهية بلا حرف جر أو مع lang: Ich habe zwei Jahre (lang) in Köln gewohnt. | A finished period has no preposition, or lang after it: Ich habe zwei Jahre (lang) in Köln gewohnt. | Eine abgeschlossene Dauer steht ohne Präposition oder mit lang: Ich habe zwei Jahre (lang) in Köln gewohnt.
+Y «منذ» العربية تقابل كلمتين: «أسكن هنا منذ سنتين» = seit zwei Jahren، و«وصلت منذ سنتين» = vor zwei Jahren.
+
+@ a2-perfekt
+N ليست كل بادئة منفصلة أو غير منفصلة: übersetzen (يترجم) ← hat übersetzt, لكن umziehen (ينتقل) ← ist umgezogen. اسمع أين النبرة. | über-, um-, unter-, wieder- can be either: übersetzen (translate) → hat übersetzt, but umziehen (move house) → ist umgezogen. Listen for the stress. | über-, um-, unter- und wieder- können beides sein: übersetzen → hat übersetzt, aber umziehen → ist umgezogen. Achte auf die Betonung.
+N بعض الأفعال تجمع بين تغيّر الجذر و‎-t‎: bringen – gebracht, denken – gedacht, kennen – gekannt, wissen – gewusst. | Some verbs change the stem but end in -t: bringen – gebracht, denken – gedacht, kennen – gekannt, wissen – gewusst. | Einige Verben ändern den Stamm und haben trotzdem -t: bringen – gebracht, denken – gedacht, kennen – gekannt, wissen – gewusst.
+Y احفظ مع كل فعل haben أو sein كما تحفظ باب الفعل في العربية: er hat gefunden, er ist gegangen.
+
+@ a2-dativ
+N أفعال أخرى تخالف العربية: folgen, zuhören, glauben, vertrauen, fehlen. مثال: Ich höre dir zu. Du fehlst mir. | More dative verbs that differ from English: folgen, zuhören, glauben, vertrauen, fehlen. Ich höre dir zu. Du fehlst mir (I miss you). | Weitere Dativverben: folgen, zuhören, glauben, vertrauen, fehlen: Ich höre dir zu. Du fehlst mir.
+N جمع ‎-s‎ أو ‎-n‎ لا يأخذ n أخرى: mit den Autos, mit den Frauen. | Plurals in -s or -n take no extra n: mit den Autos, mit den Frauen. | Pluralformen auf -s oder -n bekommen kein weiteres n: mit den Autos, mit den Frauen.
+Y أفعال مثل «ساعد» و«شكر» و«أجاب» تأخذ مفعولًا به في العربية، لكن مقابلها الألماني يأخذ Dativ: Ich helfe ihm، وليس Ich helfe ihn.
+
+@ a2-praeteritum
+N ‏mögen ← mochte, وmöchte ليس لها ماضٍ خاص، فنقول wollte: Ich wollte einen Kaffee trinken. | mögen → mochte. möchte has no past of its own; use wollte: Ich wollte einen Kaffee trinken. | mögen → mochte. möchte hat keine eigene Vergangenheit, man nimmt wollte: Ich wollte einen Kaffee trinken.
+N ‏sollen وwollen بلا Umlaut أصلًا، فالماضي sollte وwollte. وanfangs: du warst, ihr wart. | sollen and wollen have no umlaut to lose: sollte, wollte. Do not mix up du warst and ihr wart. | sollen und wollen haben keinen Umlaut: sollte, wollte. Verwechsle nicht du warst und ihr wart.
+Y «كنت مريضًا» = Ich war krank. لا تترجم «كان» مع فعل آخر حرفيًا: «كنت أعمل» = Ich habe gearbeitet أو Ich arbeitete.
+
+@ a2-futur
+N ‏werden مع اسم أو صفة ليس مستقبلًا بل «يصبح»: Sie wird Ärztin. Es wird kalt. | werden with a noun or adjective is not the future but “become”: Sie wird Ärztin. Es wird kalt. | werden mit einem Nomen oder Adjektiv ist kein Futur, sondern eine Veränderung: Sie wird Ärztin. Es wird kalt.
+N ‏werden مع wohl أو sicher قد يدل على تخمين الآن: Er wird wohl im Stau stehen. | werden with wohl or sicher can express a guess about now: Er wird wohl im Stau stehen. | werden mit wohl oder sicher kann eine Vermutung über jetzt sein: Er wird wohl im Stau stehen.
+Y لا تضع werden مكان كل «سـ» أو «سوف»: مع كلمة زمن يكفي المضارع: Ich komme morgen.
+
+@ a2-wechselpraep
+N الحركة داخل المكان نفسه ليست Wohin: Die Kinder laufen im Park (داخله) لكن Die Kinder laufen in den Park (إليه). | Movement inside a place is not Wohin: Die Kinder laufen im Park (inside it), but Die Kinder laufen in den Park (into it). | Bewegung innerhalb eines Ortes ist nicht Wohin: Die Kinder laufen im Park (dort drin), aber: Die Kinder laufen in den Park (hinein).
+N مع الزمن تأخذ an وin وvor وzwischen حالة Dativ: in einer Woche, vor dem Essen, am Montag. | With time an, in, vor and zwischen take the dative: in einer Woche, vor dem Essen, am Montag. | Bei Zeitangaben stehen an, in, vor und zwischen mit dem Dativ: in einer Woche, vor dem Essen, am Montag.
+Y «على الحائط» ليست auf der Wand بل an der Wand: ‏auf للسطح الأفقي وan للعمودي.
+
+@ a2-praep-richtung
+N بلاد مع أداة: die Schweiz, die Türkei, die USA (جمع), der Libanon. مثال: Ich fliege in die USA. Ich lebe in den USA. وder Irak وder Iran بالأداة أو بدونها. | Countries with an article: die Schweiz, die Türkei, die USA (plural), der Libanon. Ich fliege in die USA. Ich lebe in den USA. der Irak and der Iran are used with or without it. | Länder mit Artikel: die Schweiz, die Türkei, die USA (Plural), der Libanon: Ich fliege in die USA. Ich lebe in den USA. Irak und Iran stehen mit oder ohne Artikel.
+N للبحر والجزر والجبال حروف خاصة: ans Meer, auf die Insel, in die Berge. | Sea, islands and mountains have their own: ans Meer, auf die Insel, in die Berge. | Meer, Inseln und Berge haben eigene Präpositionen: ans Meer, auf die Insel, in die Berge.
+Y «إلى» العربية كلمة واحدة لكل الأماكن، أما الألمانية فتختار بحسب المكان: nach Berlin, in die Schule, zum Arzt.
+
+@ a2-reflexiv
+N مع الجسم والملابس يأتي الشخص في Dativ: Ich putze mir die Zähne. Zieh dir eine Jacke an! | With body parts and clothes the person is dative: Ich putze mir die Zähne. Zieh dir eine Jacke an! | Bei Körperteilen und Kleidung steht die Person im Dativ: Ich putze mir die Zähne. Zieh dir eine Jacke an!
+N أفعال كثيرة تأتي بـ sich وبدونه بمعنى مختلف: Ich ziehe mich an (ألبس) / Ich ziehe das Kind an (أُلبس الطفل). | Many verbs work with and without sich: Ich ziehe mich an (I get dressed) / Ich ziehe das Kind an (I dress the child). | Viele Verben gibt es mit und ohne sich: Ich ziehe mich an. / Ich ziehe das Kind an.
+Y ليس كل فعل فيه sich يقابله «نفسه» في العربية: sich erinnern = يتذكّر، sich beeilen = يُسرع. احفظ sich جزءًا من الفعل.
+
+@ a2-verben-praep
+N ‏sich freuen auf للشيء القادم، وsich freuen über للشيء الحاصل: Ich freue mich auf den Urlaub. Ich freue mich über das Geschenk. | sich freuen auf looks ahead, sich freuen über is about something that is there: Ich freue mich auf den Urlaub. Ich freue mich über das Geschenk. | sich freuen auf: etwas kommt noch; sich freuen über: etwas ist schon da. Ich freue mich auf den Urlaub. Ich freue mich über das Geschenk.
+N نضيف r إذا بدأ حرف الجر بحرف علة: worauf, darüber, woran, لكن wofür, damit. | Add r when the preposition starts with a vowel: worauf, darüber, woran, but wofür, damit. | Beginnt die Präposition mit einem Vokal, steht ein r: worauf, darüber, woran, aber wofür, damit.
+Y حرف الجر لا يطابق العربية: «يخاف من» = Angst haben vor, «يهتم بـ» = sich interessieren für, «ينتظر» بلا حرف = warten auf.
+
+@ a2-komparation
+N صفات ‎-el‎ و‎-er‎ تفقد e: teuer – teurer, dunkel – dunkler. وhoch – höher – am höchsten، وnah – näher – am nächsten. | Adjectives in -el and -er drop an e: teuer – teurer, dunkel – dunkler. Also hoch – höher – am höchsten, nah – näher – am nächsten. | Adjektive auf -el und -er verlieren ein e: teuer – teurer, dunkel – dunkler. Und: hoch – höher – am höchsten, nah – näher – am nächsten.
+N بعد t وd وs وß وz وsch نضيف ‎-esten‎: am ältesten, am heißesten, am kürzesten. والاستثناء: am größten. | After t, d, s, ß, z and sch the ending is usually -esten: am ältesten, am heißesten, am kürzesten. Exception: am größten. | Nach t, d, s, ß, z und sch steht meist -esten: am ältesten, am heißesten, am kürzesten. Ausnahme: am größten.
+Y «أكثر جمالًا» لا تُترجم mehr schön. المقارنة نهاية على الصفة نفسها مهما كانت طويلة: schöner, interessanter.
+
+@ a2-adjektive
+N بعد dieser وjeder وwelcher وalle النهايات نفسها: dieser neue Tisch, alle neuen Tische. | dieser, jeder, welcher and alle work the same way: dieser neue Tisch, alle neuen Tische. | dieser, jeder, welcher und alle funktionieren genauso: dieser neue Tisch, alle neuen Tische.
+N ألوان مثل rosa وlila لا تتغير: das rosa Kleid. وhoch تصير hoh-: das hohe Haus. | Colours such as rosa and lila never change: das rosa Kleid. hoch becomes hoh-: das hohe Haus. | Farben wie rosa und lila ändern sich nicht: das rosa Kleid. hoch wird zu hoh-: das hohe Haus.
+Y في العربية تأتي الصفة بعد الاسم وتأخذ «الـ» (البيت الجديد). في الألمانية تأتي قبله، والأداة مرة واحدة: das neue Haus.
+
+@ a2-konjunktiv2
+N ‏sollte للنصيحة وkönnte للاقتراح: Du solltest schlafen. Wir könnten ins Kino gehen. | sollte gives advice, könnte makes a suggestion: Du solltest schlafen. Wir könnten ins Kino gehen. | sollte ist ein Rat, könnte ein Vorschlag: Du solltest schlafen. Wir könnten ins Kino gehen.
+N الفرق نقطتان: Ich hatte Zeit (ماضٍ: كان عندي) وIch hätte Zeit (لو). وكذلك konnte / könnte. | Two dots change the meaning: Ich hatte Zeit (I had) and Ich hätte Zeit (I would have). Likewise konnte / könnte. | Zwei Punkte ändern den Sinn: Ich hatte Zeit (Vergangenheit) und Ich hätte Zeit (irreal). Ebenso konnte / könnte.
+Y بعد «لو» العربية يأتي ماضٍ. في الألمانية يأتي Konjunktiv II في الجزأين: Wenn ich Geld hätte, würde ich reisen.
+
+@ a2-infinitiv-zu
+N بعد gehen وbleiben وlassen وhören وsehen لا نضع zu: Ich gehe einkaufen. Ich höre ihn singen. | No zu after gehen, bleiben, lassen, hören and sehen: Ich gehe einkaufen. Ich höre ihn singen. | Nach gehen, bleiben, lassen, hören und sehen steht kein zu: Ich gehe einkaufen. Ich höre ihn singen.
+N مع brauchen المنفي نضع zu في الكتابة: Du brauchst nicht zu kommen. | brauchen with a negation takes zu in writing: Du brauchst nicht zu kommen. | Nach brauchen mit Verneinung schreibt man zu: Du brauchst nicht zu kommen.
+Y ‏zu + Infinitiv تقابل «أن + المضارع»، لكن بلا فاعل: Ich versuche, pünktlich zu sein. إذا اختلف الفاعل نستعمل dass: Ich möchte, dass du kommst.
+
+@ b1-relativsaetze
+N في الجمع Dativ نقول denen، وفي Genitiv dessen / deren: die Kinder, denen ich helfe; der Mann, dessen Auto hier steht. | In the dative plural the pronoun is denen, in the genitive dessen / deren: die Kinder, denen ich helfe; der Mann, dessen Auto hier steht. | Im Dativ Plural heißt es denen, im Genitiv dessen / deren: die Kinder, denen ich helfe; der Mann, dessen Auto hier steht.
+N حرف الجر يأتي قبل الضمير دائمًا: die Firma, für die ich arbeite. وللمكان يمكن wo: die Stadt, in der / wo ich wohne. | The preposition always stands before the pronoun: die Firma, für die ich arbeite. For places wo is possible: die Stadt, in der / wo ich wohne. | Die Präposition steht immer vor dem Pronomen: die Firma, für die ich arbeite. Bei Orten geht auch wo: die Stadt, in der / wo ich wohne.
+Y في العربية يعود ضمير على الاسم: «الرجل الذي رأيته». في الألمانية لا نكرر الضمير: der Mann, den ich gesehen habe، وليس … den ich ihn gesehen habe. وبعد الاسم النكرة لا نحذف ضمير الوصل: ein Mann, der …
+
+@ b1-vergangenheit
+N الأفعال المختلطة تغيّر الجذر وتأخذ ‎-te‎: bringen – brachte, denken – dachte, kennen – kannte, wissen – wusste. | Mixed verbs change the stem and still take -te: bringen – brachte, denken – dachte, kennen – kannte, wissen – wusste. | Gemischte Verben ändern den Stamm und haben trotzdem -te: bringen – brachte, denken – dachte, kennen – kannte, wissen – wusste.
+N الأفعال الشاذة بلا نهاية مع ich وer: ich ging, er kam. وفي المحادثة يبقى Präteritum عاديًا مع sein وhaben والأفعال المساعدة وes gab. | Irregular verbs have no ending with ich and er: ich ging, er kam. In conversation the Präteritum stays normal with sein, haben, modal verbs and es gab. | Unregelmäßige Verben haben bei ich und er keine Endung: ich ging, er kam. Auch im Gespräch sagt man meist war, hatte, konnte, es gab.
+Y العربية لا تفرق بين ging وist gegangen، فالمعنى واحد (ذهب). الفرق بين الكلام والكتابة فقط.
+
+@ b1-passiv
+N الفاعل بالشخص مع von، والسبب أو الوسيلة مع durch: von der Polizei gestoppt; durch den Sturm zerstört. | The doer takes von, a cause or means takes durch: von der Polizei gestoppt; durch den Sturm zerstört. | Der Täter steht mit von, Ursache oder Mittel mit durch: von der Polizei gestoppt; durch den Sturm zerstört.
+N الأفعال مع Dativ تبقى معه في المجهول: Mir wurde geholfen، وليس Ich wurde geholfen. | Dative verbs keep the dative in the passive: Mir wurde geholfen, not Ich wurde geholfen. | Dativverben behalten im Passiv den Dativ: Mir wurde geholfen, nicht: Ich wurde geholfen.
+Y المبني للمجهول العربي كلمة واحدة (كُتِبَ)، والألماني كلمتان: wurde … geschrieben. وفي Perfekt نقول worden بلا ge-: ist geschrieben worden.
+
+@ b1-konnektoren
+N ‏trotzdem نتيجة غير متوقعة في جملة رئيسية، وobwohl السبب في جملة فرعية: Obwohl es regnet, gehen wir. = Es regnet, trotzdem gehen wir. | trotzdem introduces the unexpected result (main clause), obwohl the obstacle (subordinate clause): Obwohl es regnet, gehen wir. = Es regnet, trotzdem gehen wir. | trotzdem nennt die unerwartete Folge (Hauptsatz), obwohl den Gegengrund (Nebensatz): Obwohl es regnet, gehen wir. = Es regnet, trotzdem gehen wir.
+N ‏deshalb وdeswegen وdarum وdaher بالمعنى نفسه والترتيب نفسه، ويمكن أن تأتي بعد الفعل: Ich bleibe deshalb zu Hause. | deshalb, deswegen, darum and daher mean the same and behave the same; they can also follow the verb: Ich bleibe deshalb zu Hause. | deshalb, deswegen, darum und daher bedeuten dasselbe; sie können auch nach dem Verb stehen: Ich bleibe deshalb zu Hause.
+Y لا نجمع بين «مع أنّ … إلا أنّ» في الألمانية: Obwohl es regnet, gehe ich. ولا نقول Obwohl es regnet, aber ich gehe.
+
+@ b1-temporal
+N ‏bevor وnachdem وwährend مع جملة، أما vor وnach وwährend فمع اسم: bevor ich esse / vor dem Essen; nachdem ich gegessen habe / nach dem Essen. | bevor, nachdem and während take a clause; vor, nach and während take a noun: bevor ich esse / vor dem Essen; nachdem ich gegessen habe / nach dem Essen. | bevor, nachdem und während stehen mit einem Satz, vor, nach und während mit einem Nomen: bevor ich esse / vor dem Essen; nachdem ich gegessen habe / nach dem Essen.
+N ‏als لمرة واحدة في الماضي، وwenn للتكرار، وwann للسؤال فقط: Als ich ankam, … / Immer wenn ich ankam, … / Wann kommst du an? | als is for once in the past, wenn for repetition, wann only for questions: Als ich ankam, … / Immer wenn ich ankam, … / Wann kommst du an? | als: einmal in der Vergangenheit; wenn: mehrmals; wann: nur in Fragen: Als ich ankam, … / Immer wenn ich ankam, … / Wann kommst du an?
+Y «عندما» و«لمّا» و«كلما» لها كلمات مختلفة: als وwenn وimmer wenn. و«بعد أن» = nachdem مع زمن أسبق.
+
+@ b1-final-modal
+N ‏um … zu لا يأتي مع فاعل ولا مع فعل مساعد للرغبة: Ich spare, um zu reisen، وليس um reisen zu wollen. | um … zu has no subject of its own and no wollen: Ich spare, um zu reisen, not um reisen zu wollen. | um … zu hat kein eigenes Subjekt und steht nicht mit wollen: Ich spare, um zu reisen, nicht: um reisen zu wollen.
+N مع اسم نقول für وzu: Ich brauche das für die Arbeit. Zum Kochen brauche ich Öl. | With a noun use für or zu: Ich brauche das für die Arbeit. Zum Kochen brauche ich Öl. | Mit einem Nomen stehen für oder zu: Ich brauche das für die Arbeit. Zum Kochen brauche ich Öl.
+Y «لكي أعمل» فيها فعل مصرَّف، أما um … zu فالفعل بعدها مصدر بلا فاعل: um zu arbeiten، وليس um ich arbeite.
+
+@ b1-konjunktiv2
+N مع الأفعال المساعدة في الماضي مصدران في الآخر: Ich hätte früher kommen sollen. | With a modal verb the past has two infinitives at the end: Ich hätte früher kommen sollen. | Mit einem Modalverb stehen in der Vergangenheit zwei Infinitive am Ende: Ich hätte früher kommen sollen.
+N يمكن خلط الأزمنة: Wenn ich damals gelernt hätte (ماضٍ), hätte ich heute einen besseren Job (الآن). | Times can be mixed: Wenn ich damals gelernt hätte (past), hätte ich heute einen besseren Job (now). | Man kann die Zeiten mischen: Wenn ich damals gelernt hätte (früher), hätte ich heute einen besseren Job (jetzt).
+Y «لو كنتُ عرفتُ لجئتُ»: لا تترجم «كنت» بـ war، بل hätte + Partizip II: Wenn ich das gewusst hätte, wäre ich gekommen.
+
+@ b1-verben-praep
+N بعض الأفعال لها حرفان بمعنيين: sprechen mit (شخص) + über (موضوع); sich freuen auf / über; bestehen aus (يتكوّن من) / auf (يُصرّ على). | Some verbs take two prepositions with two meanings: sprechen mit (a person) + über (a topic); sich freuen auf / über; bestehen aus (consist of) / auf (insist on). | Manche Verben haben zwei Präpositionen mit verschiedener Bedeutung: sprechen mit (Person) + über (Thema); sich freuen auf / über; bestehen aus / auf.
+N ‏an وauf مع هذه الأفعال قد تأتي مع Akkusativ أو Dativ، فاحفظ الحالة: denken an + Akk., teilnehmen an + Dat. | With these verbs an can take either case, so learn it: denken an + accusative, teilnehmen an + dative. | an kann bei diesen Verben mit beiden Fällen stehen, lerne ihn mit: denken an + Akkusativ, teilnehmen an + Dativ.
+Y أمثلة مخالفة للعربية: يشارك في = teilnehmen an, يعتمد على = abhängen von, يحلم بـ = träumen von, يفكر في = denken an.
+
+@ b1-indirekte-fragen
+N مع فعل مساعد أو Perfekt يأتي المصرَّف آخرًا: …, wann er gekommen ist. …, ob ich hier parken darf. | With a modal verb or the Perfekt the conjugated verb is last: …, wann er gekommen ist. …, ob ich hier parken darf. | Mit Modalverb oder Perfekt steht das konjugierte Verb zuletzt: …, wann er gekommen ist. …, ob ich hier parken darf.
+N ‏ob = «هل / ما إذا»، وwenn = «إذا»: Ich weiß nicht, ob er kommt. Ich freue mich, wenn er kommt. | ob = whether, wenn = if/when: Ich weiß nicht, ob er kommt. Ich freue mich, wenn er kommt. | ob steht für eine Ja/Nein-Frage, wenn für eine Bedingung: Ich weiß nicht, ob er kommt. Ich freue mich, wenn er kommt.
+Y بعد «هل تعرف أين» يبقى الترتيب العربي كما هو. في الألمانية ينتقل الفعل إلى الآخر: Weißt du, wo er wohnt?
+
+@ b1-genitiv
+N الكلمات القصيرة تأخذ غالبًا ‎-es‎ وما ينتهي بـ s/ß/z/x يأخذها دائمًا: des Mannes, des Hauses. وأسماء N-Deklination تأخذ ‎-n‎: des Kollegen. | Short nouns often take -es, nouns in s, ß, z, x always do: des Mannes, des Hauses. Weak nouns take -n instead: des Kollegen. | Kurze Nomen haben oft -es, Nomen auf s, ß, z, x immer: des Mannes, des Hauses. Nomen der N-Deklination haben -n: des Kollegen.
+N في الجمع بلا أداة نستعمل von: die Eltern von zwei Kindern. وwegen مع ضمير: meinetwegen, deinetwegen. | Without an article in the plural use von: die Eltern von zwei Kindern. wegen with a pronoun: meinetwegen, deinetwegen. | Im Plural ohne Artikel steht von: die Eltern von zwei Kindern. wegen mit Pronomen: meinetwegen, deinetwegen.
+Y يشبه الإضافة العربية: das Auto des Vaters = سيارة الأب. لكن الاسم الأول يحتفظ بأداته في الألمانية: das Auto …
+
+@ b1-adjektive
+N في Genitiv بلا أداة للمذكر والمحايد النهاية ‎-en‎: trotz schlechten Wetters. | Without an article the masculine and neuter genitive takes -en: trotz schlechten Wetters. | Ohne Artikel steht im Genitiv Maskulin und Neutral -en: trotz schlechten Wetters.
+N بعد viele وeinige وwenige وzwei نهاية الجمع ‎-e‎، وبعد alle وkeine وmeine ‎-en‎: viele neue Bücher, alle neuen Bücher. | After viele, einige, wenige and zwei the plural ending is -e, after alle, keine and meine it is -en: viele neue Bücher, alle neuen Bücher. | Nach viele, einige, wenige und zwei steht im Plural -e, nach alle, keine und meine -en: viele neue Bücher, alle neuen Bücher.
+Y الصفة بعد الفعل لا تتغير في الألمانية، بخلاف العربية: Die Wohnung ist neu (الشقة جديدة)، بلا تأنيث.
+
+@ b1-n-deklination
+N كلمات قليلة تأخذ أيضًا s في Genitiv: der Name – des Namens, der Gedanke – des Gedankens, das Herz – des Herzens. | A few nouns also add s in the genitive: der Name – des Namens, der Gedanke – des Gedankens, das Herz – des Herzens. | Einige Nomen haben im Genitiv zusätzlich ein s: der Name – des Namens, der Gedanke – des Gedankens, das Herz – des Herzens.
+N ‏Herr: المفرد Herrn والجمع Herren. وليس كل مذكر ينتهي بـ ‎-e‎ من هذه المجموعة: der Käse – den Käse. | Herr: singular Herrn, plural Herren. Not every masculine noun in -e belongs here: der Käse – den Käse. | Herr: Singular Herrn, Plural Herren. Nicht jedes maskuline Nomen auf -e gehört dazu: der Käse – den Käse.
+Y في العربية تتغير حركة آخر الاسم في كل الأسماء. في الألمانية يتغير الاسم المفرد فقط في هذه المجموعة وفي Genitiv.
+
+@ b1-reflexiv-lassen
+N الشخص الذي يقوم بالعمل في Akkusativ أو مع von: Ich lasse den Mechaniker das Auto prüfen. Ich lasse das Auto von ihm prüfen. | The person who does the work is accusative or takes von: Ich lasse den Mechaniker das Auto prüfen. Ich lasse das Auto von ihm prüfen. | Wer die Arbeit macht, steht im Akkusativ oder mit von: Ich lasse den Mechaniker das Auto prüfen. Ich lasse das Auto von ihm prüfen.
+N في Perfekt: gelassen مع اسم فقط، وlassen مع فعل آخر: Ich habe den Schlüssel zu Hause gelassen. Ich habe mir die Haare schneiden lassen. | Perfekt: gelassen on its own, lassen with another verb: Ich habe den Schlüssel zu Hause gelassen. Ich habe mir die Haare schneiden lassen. | Perfekt: allein gelassen, mit einem zweiten Verb lassen: Ich habe den Schlüssel zu Hause gelassen. Ich habe mir die Haare schneiden lassen.
+Y «قصصتُ شعري عند الحلاق»: إذا قلت Ich habe meine Haare geschnitten فهم الألماني أنك قصصته بنفسك. قل: Ich habe mir die Haare schneiden lassen.
+
+@ b2-nominalisierung
+N الفاعل بعد الاسم في Genitiv أو مع durch إذا وُجد مفعول: die Abfahrt des Zuges; die Prüfung des Antrags durch das Amt. | The subject becomes a genitive, or durch if there is also an object: die Abfahrt des Zuges; die Prüfung des Antrags durch das Amt. | Das Subjekt steht im Genitiv, bei einem Objekt mit durch: die Abfahrt des Zuges; die Prüfung des Antrags durch das Amt.
+N الضمير يصير أداة ملكية، والظرف يصير صفة: Er reagierte schnell ← seine schnelle Reaktion. | A pronoun becomes a possessive and an adverb an adjective: Er reagierte schnell → seine schnelle Reaktion. | Ein Pronomen wird zum Possessivartikel, ein Adverb zum Adjektiv: Er reagierte schnell → seine schnelle Reaktion.
+Y يشبه المصدر العربي: «بعد وصوله» = nach seiner Ankunft. لكن اسم الفعل الألماني لا يُشتق دائمًا من الفعل بالقياس: ankommen ← die Ankunft.
+
+@ b2-partizip
+N ‏Partizip II من أفعال sein معناه فعلي لا مجهول: der angekommene Zug (الذي وصل). ومن أفعال haben المتعدية مجهول: das gekaufte Buch. | Partizip II of sein-verbs is active: der angekommene Zug (which has arrived). Of transitive haben-verbs it is passive: das gekaufte Buch. | Das Partizip II von sein-Verben ist aktiv: der angekommene Zug. Von transitiven haben-Verben ist es passiv: das gekaufte Buch.
+N لا نصنع نعتًا من Partizip II لأفعال لازمة مع haben: der Mann, der gearbeitet hat، وليس der gearbeitete Mann. | Intransitive haben-verbs do not form such an attribute: der Mann, der gearbeitet hat, not der gearbeitete Mann. | Von intransitiven haben-Verben bildet man kein Attribut: der Mann, der gearbeitet hat, nicht: der gearbeitete Mann.
+Y ‏Partizip I يشبه اسم الفاعل (das weinende Kind = الطفل الباكي) وPartizip II يشبه اسم المفعول (das reparierte Auto = السيارة المُصلَحة).
+
+@ b2-passiv
+N ليس لكل فعل صفة بـ ‎-bar‎: essbar, lösbar, machbar موجودة، لكن لا نقول kommbar. وبعضها له معنى خاص: wunderbar, kostbar. | Not every verb has an adjective in -bar: essbar, lösbar, machbar exist, kommbar does not. Some have their own meaning: wunderbar, kostbar. | Nicht jedes Verb hat ein Adjektiv auf -bar: essbar, lösbar, machbar gibt es, kommbar nicht. Manche haben eine eigene Bedeutung: wunderbar, kostbar.
+N في Perfekt مع فعل مساعد: hat repariert werden müssen، وفي الكلام والكتابة نفضّل musste repariert werden. | Perfekt with a modal is hat repariert werden müssen; people prefer musste repariert werden. | Das Perfekt mit Modalverb heißt hat repariert werden müssen; üblicher ist musste repariert werden.
+Y «يمكن حلّها» = Das lässt sich lösen. لا تنسَ sich، ولا تضع werden معها.
+
+@ b2-konditional
+N ‏es sei denn = «إلا إذا» وبعدها جملة رئيسية؛ ويمكن es sei denn, dass + الفعل آخرًا. | es sei denn = unless and is followed by a main clause; es sei denn, dass sends the verb to the end. | Nach es sei denn steht ein Hauptsatz; nach es sei denn, dass steht das Verb am Ende.
+N بلا wenn يمكن أن يبدأ الجزء الثاني بـ so أو dann: Regnet es, (so / dann) bleiben wir hier. | Without wenn the second part may start with so or dann: Regnet es, (so / dann) bleiben wir hier. | Ohne wenn kann der zweite Teil mit so oder dann beginnen: Regnet es, (so / dann) bleiben wir hier.
+Y ‏Sollten Sie Fragen haben ليس سؤالًا رغم بدء الجملة بالفعل؛ معناه «إذا كانت لديكم أسئلة».
+
+@ b2-konnektoren
+N مع weder … noch وsowohl … als auch وentweder … oder يتبع الفعل العدد: Sowohl er als auch sie kommen. Entweder er oder sie kommt. | Verb agreement: Sowohl er als auch sie kommen (plural), but Entweder er oder sie kommt (singular). | Verb: Sowohl er als auch sie kommen (Plural), aber: Entweder er oder sie kommt (Singular).
+N إذا ربطت weder … noch جملتين يأتي الفعل بعد كلٍّ منهما: Weder ruft er an, noch schreibt er. | When weder … noch joins two clauses the verb follows each part: Weder ruft er an, noch schreibt er. | Verbindet weder … noch zwei Sätze, folgt jeweils das Verb: Weder ruft er an, noch schreibt er.
+Y «لا … ولا» العربية فيها نفيان، وweder … noch تكفي وحدها: Ich habe weder Zeit noch Geld، بلا nicht أو kein.
+
+@ b2-vergleiche
+N بدون ob يأتي الفعل بعد als مباشرة: Er tut so, als wäre er krank. | Without ob the verb comes right after als: Er tut so, als wäre er krank. | Ohne ob steht das Verb direkt nach als: Er tut so, als wäre er krank.
+N في جزء je يأتي الفعل آخرًا، وdesto وumso بمعنى واحد. وفي العبارات القصيرة لا فعل: Je früher, desto besser. | In the je-part the verb is last; desto and umso mean the same. Short phrases need no verb: Je früher, desto besser. | Im je-Satz steht das Verb am Ende; desto und umso bedeuten dasselbe. Kurze Formeln brauchen kein Verb: Je früher, desto besser.
+Y «من» في المقارنة = als وليس von: Er ist größer als ich (أطول مني).
+
+@ b2-indirekte-rede
+N الأمر في الكلام المنقول مع sollen أو mögen: «Kommen Sie!» ← Er sagte, ich solle kommen. | A command becomes sollen or mögen: “Kommen Sie!” → Er sagte, ich solle kommen. | Eine Aufforderung steht mit sollen oder mögen: „Kommen Sie!“ → Er sagte, ich solle kommen.
+N زمن الجملة الأولى لا يغيّر الصيغة: Er sagt / sagte, er sei krank. فالماضي للكلام المنقول وحده sei … gewesen. | The tense of the first clause does not matter: Er sagt / sagte, er sei krank. Only what was past for the speaker is past: er sei krank gewesen. | Die Zeit des ersten Satzes ist egal: Er sagt / sagte, er sei krank. Nur was für den Sprecher schon vorbei war, steht in der Vergangenheit: er sei krank gewesen.
+Y بعد «قال إنّ» لا يوجد في العربية صيغة فعل خاصة. في الأخبار الألمانية تدل er sei / er habe على أن الكلام منقول.
+
+@ b2-funktionsverbgefuege
+N أحيانًا يتغير المعنى مع الفعل: zur Verfügung stehen (متاح) / zur Verfügung stellen (يُتيح); in Bewegung sein / in Bewegung setzen. | The verb can change the meaning: zur Verfügung stehen (be available) / zur Verfügung stellen (provide); in Bewegung sein / in Bewegung setzen. | Das Verb kann den Sinn ändern: zur Verfügung stehen / zur Verfügung stellen; in Bewegung sein / in Bewegung setzen.
+N النفي عادةً بـ nicht إذا كان مع حرف جر، وبـ kein إذا كان مع أداة ein: Das kommt nicht infrage. Er stellt keinen Antrag. | Negate with nicht when there is a preposition, with kein when there is ein: Das kommt nicht infrage. Er stellt keinen Antrag. | Mit Präposition verneint man mit nicht, mit ein durch kein: Das kommt nicht infrage. Er stellt keinen Antrag.
+Y «اتخذ قرارًا» = eine Entscheidung treffen، حرفيًا «يلتقي بقرار». لا تترجم الفعل العربي (nehmen) بل احفظ العبارة كاملة.
+
+@ b2-infinitiv
+N مع فعل منفصل تأتي zu في الوسط في المضارع، وقبل haben/sein في الماضي: anzurufen / angerufen zu haben. | With separable verbs zu is in the middle in the present and before haben/sein in the past: anzurufen / angerufen zu haben. | Bei trennbaren Verben steht zu im Präsens in der Mitte, im Perfekt vor haben/sein: anzurufen / angerufen zu haben.
+N الفاصلة إجبارية مع um/ohne/statt وبعد اسم أو كلمة مثل es وdarauf: Er hatte Angst, zu spät zu kommen. | A comma is compulsory with um/ohne/statt and after a noun or a word such as es or darauf: Er hatte Angst, zu spät zu kommen. | Das Komma ist Pflicht bei um/ohne/statt, nach einem Nomen und nach Wörtern wie es oder darauf: Er hatte Angst, zu spät zu kommen.
+Y «يسعدني أنني رأيتك» يمكن بـ zu لأن الفاعل واحد: Ich freue mich, dich gesehen zu haben. إذا اختلف الفاعل: …, dass du gekommen bist.
+
+@ b2-modal-vermutung
+N الفرق بين الواجب والتخمين يظهر من السياق: Er muss arbeiten (واجب) / Er muss im Büro sein, sein Auto steht da (تخمين). | Context separates duty from guess: Er muss arbeiten (duty) / Er muss im Büro sein, sein Auto steht da (guess). | Pflicht oder Vermutung zeigt der Zusammenhang: Er muss arbeiten (Pflicht) / Er muss im Büro sein, sein Auto steht da (Vermutung).
+N في الماضي يختلف الترتيب: Er hat warten müssen (واجب) / Er muss gewartet haben (تخمين). | In the past the form differs: Er hat warten müssen (duty) / Er muss gewartet haben (guess). | In der Vergangenheit ist die Form verschieden: Er hat warten müssen (Pflicht) / Er muss gewartet haben (Vermutung).
+Y «لا بد أنه نائم» = Er muss schlafen. و«لا يمكن أن يكون…» = kann nicht، وليس muss nicht.
+
+@ b2-partikeln-stil
+N ‏ja في الجملة ليست «نعم»، وdoch في الإجابة وحدها هي «بلى»: Das weißt du ja. / Kommst du nicht? – Doch! | ja inside a sentence does not mean yes, and doch on its own contradicts a negative question: Das weißt du ja. / Kommst du nicht? – Doch! | ja im Satz ist keine Antwort, und doch allein widerspricht einer negativen Frage: Das weißt du ja. / Kommst du nicht? – Doch!
+N ‏denn أداة ربط (لأن) في أول الجملة الثانية، وحرف نغمة داخل السؤال: Ich bleibe, denn ich bin müde. / Was machst du denn? | denn links a reason at the start of a clause, but softens a question in the middle: Ich bleibe, denn ich bin müde. / Was machst du denn? | denn verbindet am Satzanfang einen Grund, in der Frage macht es den Ton freundlich: Ich bleibe, denn ich bin müde. / Was machst du denn?
+Y تشبه كلمات العامية مثل «بقى» و«ما»: «تعالَ بقى» = Komm doch! لا تبحث عن ترجمة حرفية.
+
+@ c1-nominalisierung
+N ليس كل اسم أفضل: سلسلة أسماء Genitiv طويلة تُفقد الوضوح. حوّل واحدًا منها إلى جملة: die Prüfung der Einhaltung der Regeln ← man prüft, ob die Regeln eingehalten werden. | Not every noun improves a text: long chains of genitives become unclear. Turn one back into a clause: die Prüfung der Einhaltung der Regeln → man prüft, ob die Regeln eingehalten werden. | Nicht jedes Nomen hilft: Lange Genitivketten werden unklar. Löse eine auf: die Prüfung der Einhaltung der Regeln → man prüft, ob die Regeln eingehalten werden.
+N حرف الجر الثابت يبقى: sich auf etwas vorbereiten ← die Vorbereitung auf die Prüfung. | A fixed preposition stays: sich auf etwas vorbereiten → die Vorbereitung auf die Prüfung. | Eine feste Präposition bleibt: sich auf etwas vorbereiten → die Vorbereitung auf die Prüfung.
+Y العربية الفصحى تحب المصدر أيضًا («نظرًا لارتفاع الأسعار»)، فاستعمله جسرًا: angesichts steigender Preise.
+
+@ c1-partizip
+N عند التحويل إلى جملة وصل راقب الزمن والمبني للمجهول: das zu prüfende Dokument = das Dokument, das geprüft werden muss (أو kann). | When you turn it into a relative clause, watch tense and passive: das zu prüfende Dokument = das Dokument, das geprüft werden muss (or kann). | Achte beim Umformen auf Zeit und Passiv: das zu prüfende Dokument = das Dokument, das geprüft werden muss (oder kann).
+N مع الأفعال المنفصلة تدخل zu في الوسط: die einzureichenden Unterlagen. | With separable verbs zu goes in the middle: die einzureichenden Unterlagen. | Bei trennbaren Verben steht zu in der Mitte: die einzureichenden Unterlagen.
+Y في العربية يأتي الوصف كله بعد الاسم: «التكاليف التي ارتفعت بشدة». في الألمانية قد تفصل كلمات كثيرة بين die واسمها، فابحث عن الاسم أولًا.
+
+@ c1-passiv
+N ‏bekommen/kriegen-Passiv في الكلام: Ich bekam das Paket zugeschickt = Mir wurde das Paket zugeschickt. | There is also a passive with bekommen: Ich bekam das Paket zugeschickt = Mir wurde das Paket zugeschickt. | Es gibt auch ein Passiv mit bekommen: Ich bekam das Paket zugeschickt = Mir wurde das Paket zugeschickt.
+N ‏‎-lich‎ و‎-bar‎ قد تختلفان: unglaublich (لا يُصدَّق), unverzeihlich, unvermeidbar / unvermeidlich. | -lich and -bar both occur, learn them word by word: unglaublich, unverzeihlich, unvermeidbar / unvermeidlich. | -lich und -bar lernt man Wort für Wort: unglaublich, unverzeihlich, unvermeidbar / unvermeidlich.
+Y «يجب تقديم الطلب» = Der Antrag ist einzureichen. لا تترجم «يجب» بـ muss مع sein + zu معًا.
+
+@ c1-indirekte-rede
+N ‏laut قد تأتي مع اسم بلا أداة: laut Polizei, laut Gesetz. وnach Angaben der Polizei. | laut often stands with a noun without an article: laut Polizei, laut Gesetz. Also nach Angaben der Polizei. | laut steht oft mit einem Nomen ohne Artikel: laut Polizei, laut Gesetz. Auch: nach Angaben der Polizei.
+N بعد laut وzufolge لا نستعمل Konjunktiv I لأن المصدر مذكور: Laut Polizei ist niemand verletzt. | After laut and zufolge no Konjunktiv I is needed, the source is already named: Laut Polizei ist niemand verletzt. | Nach laut und zufolge braucht man keinen Konjunktiv I, die Quelle ist schon genannt: Laut Polizei ist niemand verletzt.
+Y «حسب التقرير» = dem Bericht zufolge: كلمة zufolge تأتي بعد الاسم، بعكس العربية.
+
+@ c1-modal-vermutung
+N ‏sollte في جملة شرط معناها «إذا حدث أن»: Sollte er anrufen, … وفي التخمين «من المفترض»: Das sollte reichen. | sollte in a condition means “if … happens to”: Sollte er anrufen, … As a guess it means “ought to”: Das sollte reichen. | sollte in einer Bedingung heißt „falls“: Sollte er anrufen, … Als Vermutung heißt es „eigentlich“: Das sollte reichen.
+N قارن: Sie soll gekündigt haben (يقال) / Sie sollte kündigen (نصيحة) / Sie hätte kündigen sollen (كان عليها ولم تفعل). | Compare: Sie soll gekündigt haben (people say) / Sie sollte kündigen (advice) / Sie hätte kündigen sollen (she should have but did not). | Vergleiche: Sie soll gekündigt haben (man sagt es) / Sie sollte kündigen (Rat) / Sie hätte kündigen sollen (sie hat es nicht getan).
+Y «يُقال إنه غني» = Er soll reich sein. و«يزعم أنه غني» = Er will reich sein.
+
+@ c1-konnektoren
+N ‏allerdings وjedoch يمكن أن يأتيا داخل الجملة، وzumal تضيف سببًا ثانيًا قويًا بعد سبب مذكور أو مفهوم. | allerdings and jedoch may stand inside the clause; zumal adds a strong further reason to one already given or understood. | allerdings und jedoch können im Satz stehen; zumal fügt einem genannten oder bekannten Grund einen weiteren wichtigen hinzu.
+N ‏da يأتي غالبًا في أول الجملة لسبب معروف، وweil لسبب جديد: Da es schon spät ist, gehen wir. | da often opens the sentence with a known reason, weil gives new information: Da es schon spät ist, gehen wir. | da steht oft am Satzanfang bei einem bekannten Grund, weil nennt einen neuen: Da es schon spät ist, gehen wir.
+Y «على الرغم من» مع اسم = trotz + Genitiv، ومع جملة = obwohl / obgleich. لا تقل trotz es regnet.
+
+@ c1-funktionsverbgefuege
+N بعض العبارات لها معنى مجهول: Anwendung finden = angewendet werden; in Vergessenheit geraten = vergessen werden. | Some phrases have a passive meaning: Anwendung finden = angewendet werden; in Vergessenheit geraten = vergessen werden. | Manche Verbindungen sind passivisch: Anwendung finden = angewendet werden; in Vergessenheit geraten = vergessen werden.
+N يمكن وصف الاسم بصفة إذا كانت العبارة تسمح: scharfe Kritik üben, eine wichtige Rolle spielen، لكن لا نقول in schnelle Kraft treten. | Some nouns allow an adjective: scharfe Kritik üben, eine wichtige Rolle spielen. Others do not: in Kraft treten stays as it is. | Manche Nomen erlauben ein Adjektiv: scharfe Kritik üben, eine wichtige Rolle spielen. Andere nicht: in Kraft treten bleibt unverändert.
+Y «يلعب دورًا» = eine Rolle spielen متطابقة، أما «يأخذ بعين الاعتبار» = in Betracht ziehen أو berücksichtigen، وليس nehmen.
+
+@ c1-genitiv
+N ‏trotz وwegen وwährend وstatt تُسمع مع Dativ في الكلام؛ في الاختبار اكتب Genitiv. وdank مع Genitiv أو Dativ. | trotz, wegen, während and statt are heard with the dative in speech; write the genitive in exams. dank takes either case. | trotz, wegen, während und statt hört man auch mit Dativ; in der Prüfung schreibt man den Genitiv. dank steht mit beiden Fällen.
+N بعض الحروف تأتي بعد الاسم: der Umwelt zuliebe (Dativ), der Einfachheit halber (Genitiv). | A few follow their noun: der Umwelt zuliebe (dative), der Einfachheit halber (genitive). | Einige stehen nach dem Nomen: der Umwelt zuliebe (Dativ), der Einfachheit halber (Genitiv).
+Y «بناءً على» و«نظرًا لـ» و«بخصوص» لها مقابلات ثابتة: aufgrund, angesichts, bezüglich / hinsichtlich.
+
+@ c1-konjunktiv2
+N في الجملة الفرعية يأتي hätte قبل المصدرين، وهو من المواضع القليلة التي لا يكون فيها الفعل المصرَّف آخرًا: …, weil ich das hätte wissen müssen. | In a subordinate clause hätte stands before the two infinitives, one of the few cases where the conjugated verb is not last: …, weil ich das hätte wissen müssen. | Im Nebensatz steht hätte vor den beiden Infinitiven – hier steht das konjugierte Verb ausnahmsweise nicht am Ende: …, weil ich das hätte wissen müssen.
+N الصيغ القديمة مثل käme, ginge, wüsste, ließe أجمل في الكتابة من würde: Es wäre gut, wenn er käme. | Short forms such as käme, ginge, wüsste, ließe are better style in writing than würde: Es wäre gut, wenn er käme. | Formen wie käme, ginge, wüsste, ließe sind schriftlich besser als würde: Es wäre gut, wenn er käme.
+Y «كان ينبغي أن أتصل» = Ich hätte anrufen sollen. أما Ich sollte anrufen فتعني «ينبغي أن أتصل» الآن.
+
+@ c1-satzstellung
+N في أول الجملة عنصر واحد فقط، وقد يكون طويلًا: Wegen des starken Schneefalls in den Bergen bleibt die Straße gesperrt. | Only one element stands before the verb, but it may be long: Wegen des starken Schneefalls in den Bergen bleibt die Straße gesperrt. | Vor dem Verb steht nur ein Satzglied, es darf aber lang sein: Wegen des starken Schneefalls in den Bergen bleibt die Straße gesperrt.
+N المعلومة المحددة قبل غير المحددة: Er hat den Brief gestern einem Freund gezeigt. لهذا قد يتقدم Akkusativ المعرّف. | Definite information comes before indefinite, so a definite accusative may come first: Er hat den Brief gestern einem Freund gezeigt. | Bestimmtes steht vor Unbestimmtem, deshalb kann ein bestimmter Akkusativ vorn stehen: Er hat den Brief gestern einem Freund gezeigt.
+Y العربية ترتّب الكلام بحرية بفضل الإعراب، والألمانية كذلك في بداية الجملة: Den Brief hat er nicht gelesen. (المفعول أولًا للتأكيد).
+
+@ c1-wortbildung
+N حروف وصل بين أجزاء الكلمة: Arbeit-s-platz, Straße-n-bahn, Kind-er-garten. لا قاعدة كاملة، لكن بعد ‎-ung, -heit, -keit, -schaft‎ تأتي s دائمًا: Wohnung-s-markt. | Linking letters join the parts: Arbeit-s-platz, Straße-n-bahn, Kind-er-garten. There is no complete rule, but -ung, -heit, -keit and -schaft always take s: Wohnung-s-markt. | Fugenelemente verbinden die Teile: Arbeit-s-platz, Straße-n-bahn, Kind-er-garten. Eine vollständige Regel gibt es nicht, aber nach -ung, -heit, -keit und -schaft steht immer s: Wohnung-s-markt.
+N أخطاء شائعة في المعنى: ‎-los‎ = بلا (kostenlos)، و‎-frei‎ = خالٍ من شيء غير مرغوب (zuckerfrei, barrierefrei). | Similar suffixes differ: -los = without (kostenlos), -frei = free of something unwanted (zuckerfrei, barrierefrei). | Ähnliche Suffixe unterscheiden sich: -los = ohne (kostenlos), -frei = ohne etwas Unerwünschtes (zuckerfrei, barrierefrei).
+Y العربية تشتق بالأوزان من جذر واحد (كتب، كاتب، مكتب)، والألمانية بإلصاق أجزاء: schreiben, die Beschreibung, beschreibbar. وفي الكلمة المركبة اقرأ من الآخر.
+
+@ c1-relativsaetze
+N بعد اسم محدد نستعمل der/die/das، وبعد جملة كاملة was: das Buch, das ich lese / Er liest viel, was ich gut finde. | After a noun use der/die/das, after a whole clause was: das Buch, das ich lese / Er liest viel, was ich gut finde. | Nach einem Nomen steht der/die/das, nach einem ganzen Satz was: das Buch, das ich lese / Er liest viel, was ich gut finde.
+N مع dessen وderen لا تأتي أداة بعدها، والصفة تأخذ نهاية بلا أداة: die Autorin, deren neues Buch … | No article follows dessen and deren, and the adjective takes the ending it has without an article: die Autorin, deren neues Buch … | Nach dessen und deren steht kein Artikel, das Adjektiv hat die Endung wie ohne Artikel: die Autorin, deren neues Buch …
+Y «الكاتب الذي كتبه مشهورة» فيها ضمير متصل، وفي الألمانية تحمل dessen / deren هذا المعنى: der Autor, dessen Bücher bekannt sind.
+
+@ c1-modalpartikeln
+N بعضها له استعمال آخر بنبرة: Hast du schon gegessen? (زمن) / Das wird schon klappen (طمأنة). | Some have another, stressed or literal use: Hast du schon gegessen? (time) / Das wird schon klappen (reassurance). | Manche haben auch eine andere Bedeutung: Hast du schon gegessen? (Zeit) / Das wird schon klappen (Beruhigung).
+N يمكن الجمع بترتيب ثابت: ja wohl, doch mal, denn eigentlich: Komm doch mal her! Was willst du denn eigentlich? | They combine in a fixed order: doch mal, denn eigentlich: Komm doch mal her! Was willst du denn eigentlich? | Man kann sie in fester Reihenfolge kombinieren: Komm doch mal her! Was willst du denn eigentlich?
+Y في رسالة رسمية احذفها كلها؛ أما في الاختبار الشفوي فاستعمال denn وja وdoch في مكانها يجعل كلامك طبيعيًا.
+
+@ c1-feste-praepositionen
+N الحرف قد يختلف بين الفعل والاسم والصفة: sich interessieren für / Interesse an / interessiert an. وstolz sein auf / der Stolz auf. | The preposition may differ within a family: sich interessieren für / Interesse an / interessiert an. But stolz sein auf / der Stolz auf. | Innerhalb einer Wortfamilie kann die Präposition wechseln: sich interessieren für / Interesse an / interessiert an. Aber: stolz sein auf / der Stolz auf.
+N بعض الأفعال تتعدى مباشرة ومرادفها يحتاج حرفًا: etwas bezweifeln / an etwas zweifeln; etwas beantworten / auf etwas antworten. | Some verbs take a direct object while their relative needs a preposition: etwas bezweifeln / an etwas zweifeln; etwas beantworten / auf etwas antworten. | Manche Verben haben ein direktes Objekt, das verwandte Verb eine Präposition: etwas bezweifeln / an etwas zweifeln; etwas beantworten / auf etwas antworten.
+Y «يعتمد على» له مقابلان: abhängen von (نتيجة) وsich verlassen auf (ثقة): Das hängt vom Wetter ab. Ich verlasse mich auf dich.
+
+@ c1-textkohaesion
+N ‏dabei وdamit وdadurch وdaraufhin ليست مترادفات: في أثناء ذلك، بذلك، بسبب ذلك، بعد ذلك مباشرة. | dabei (in doing so), damit (with that), dadurch (as a result) and daraufhin (thereupon) are not synonyms. | dabei (während dieser Handlung), damit (mit dieser Sache), dadurch (aus diesem Grund) und daraufhin (direkt danach) sind keine Synonyme.
+N راقب مرجع الضمير: إذا أمكن أن يعود على اسمين فكرر الاسم أو استعمل Letzterer: Der Chef sprach mit dem Kollegen. Letzterer war einverstanden. | Check what a pronoun refers to. If two nouns are possible, repeat the noun or use Letzterer: Der Chef sprach mit dem Kollegen. Letzterer war einverstanden. | Prüfe, worauf sich ein Pronomen bezieht. Sind zwei Nomen möglich, wiederhole das Nomen oder nimm Letzterer: Der Chef sprach mit dem Kollegen. Letzterer war einverstanden.
+Y العربية تبدأ جملًا كثيرة بـ «و» و«كما أن»، أما في الألمانية فتكرار und يضعف النص. استعمل zudem وaußerdem وfolglich.
+
+@ c1-modalsaetze
+N ‏dadurch, dass وindem متقاربتان، لكن dadurch, dass قد تذكر سببًا بلا قصد: Dadurch, dass es regnete, fiel das Spiel aus. | dadurch, dass and indem are close, but only dadurch, dass can name an unintended cause: Dadurch, dass es regnete, fiel das Spiel aus. | dadurch, dass und indem sind ähnlich, aber nur dadurch, dass kann eine unbeabsichtigte Ursache nennen: Dadurch, dass es regnete, fiel das Spiel aus.
+N ‏insofern … als تحدد جانبًا واحدًا: Der Plan ist insofern gut, als er Geld spart. | insofern … als limits a statement to one point: Der Plan ist insofern gut, als er Geld spart. | insofern … als begrenzt eine Aussage auf einen Punkt: Der Plan ist insofern gut, als er Geld spart.
+Y «دون أن يسلّم» = ohne zu grüßen مع فاعل واحد، و«دون أن يلاحظ أحد» = ohne dass es jemand merkte مع فاعلين.
+
+@ a1-und-aber-denn
+N بعد und لا نكرر الفاعل إذا كان نفسه: Ich koche und höre Musik. | After und you need not repeat the same subject: Ich koche und höre Musik. | Nach und muss man dasselbe Subjekt nicht wiederholen: Ich koche und höre Musik.
+N ‏sondern بعد النفي وليس aber: Ich trinke keinen Kaffee, sondern Tee. | After a negation use sondern (but rather), not aber: Ich trinke keinen Kaffee, sondern Tee. | Nach einer Verneinung, die man korrigiert, steht sondern, nicht aber: Ich trinke keinen Kaffee, sondern Tee.
+Y «لكن» العربية لها كلمتان: aber للتضاد العام، وsondern لتصحيح ما نفيته.
+
+@ a1-war-hatte
+N مع es gibt نقول es gab: Gestern gab es Suppe. | The past of es gibt is es gab: Gestern gab es Suppe. | Die Vergangenheit von es gibt ist es gab: Gestern gab es Suppe.
+N نسأل عن المكان بـ Wo warst du? وليس Wohin warst du? | Ask Wo warst du?, not Wohin warst du? | Man fragt Wo warst du?, nicht Wohin warst du?
+Y «كان عندي» = Ich hatte، و«كنتُ» = Ich war. لا تقل Ich war Zeit.
+
+@ a1-welcher-dieser
+N ‏Was für ein…? يسأل عن النوع، وWelcher…? عن اختيار من أشياء معروفة: Was für ein Auto möchten Sie? – Ein kleines. Welches Auto? – Das rote. | Was für ein …? asks about the kind, Welcher …? about a choice from known things: Was für ein Auto möchten Sie? – Ein kleines. Welches Auto? – Das rote. | Was für ein …? fragt nach der Art, Welcher …? nach einer Auswahl: Was für ein Auto möchten Sie? – Ein kleines. Welches Auto? – Das rote.
+N في Dativ النهايات مثل dem / der: mit welchem Bus, in dieser Straße. | In the dative the endings follow dem / der: mit welchem Bus, in dieser Straße. | Im Dativ sind die Endungen wie bei dem / der: mit welchem Bus, in dieser Straße.
+Y «هذا / هذه» لها شكلان في العربية، وdies- لها ثلاثة: dieser (مذكر), diese (مؤنث وجمع), dieses (محايد).
+
+@ a1-wo-dativ
+N مع الأماكن المعتادة نحفظ العبارة: in der Schule, auf der Arbeit أو bei der Arbeit, am Computer, zu Hause. | Learn fixed phrases for usual places: in der Schule, bei der Arbeit, am Computer, zu Hause. | Für bekannte Orte lernt man feste Ausdrücke: in der Schule, bei der Arbeit, am Computer, zu Hause.
+N ‏stehen وliegen وhängen وsitzen تصف الوضع: Die Flasche steht, das Buch liegt, das Bild hängt. | stehen, liegen, hängen and sitzen describe the position: Die Flasche steht, das Buch liegt, das Bild hängt. | stehen, liegen, hängen und sitzen beschreiben die Lage: Die Flasche steht, das Buch liegt, das Bild hängt.
+Y في العربية يكفي «الكتاب على الطاولة» بلا فعل. في الألمانية نحتاج إلى فعل: Das Buch liegt (أو ist) auf dem Tisch.
+
+@ a2-deshalb-trotzdem
+N يمكن أن تأتي الكلمتان بعد الفعل أيضًا: Ich nehme deshalb den Bus. Er kommt trotzdem. | Both can also follow the verb: Ich nehme deshalb den Bus. Er kommt trotzdem. | Beide können auch nach dem Verb stehen: Ich nehme deshalb den Bus. Er kommt trotzdem.
+N نفصل الجملتين بفاصلة أو نقطة: Es regnet. Deshalb bleibe ich hier. | Separate the sentences with a comma or a full stop: Es regnet. Deshalb bleibe ich hier. | Die Sätze trennt ein Komma oder ein Punkt: Es regnet. Deshalb bleibe ich hier.
+Y «لذلك» لا تغيّر ترتيب الجملة العربية، لكن deshalb تأخذ المكان الأول فيأتي الفعل بعدها ثم الفاعل: deshalb gehe ich.
+
+@ a2-adjektive-ein
+N يمكن حذف الاسم وتبقى نهاية الصفة: Welchen Mantel? – Den roten oder den schwarzen? | You can leave out the noun and keep the ending: Welchen Mantel? – Den roten oder den schwarzen? | Man kann das Nomen weglassen, die Endung bleibt: Welchen Mantel? – Den roten oder den schwarzen?
+N مع صفتين تأخذ كلتاهما النهاية نفسها: ein schönes, großes Zimmer. | Two adjectives take the same ending: ein schönes, großes Zimmer. | Zwei Adjektive haben dieselbe Endung: ein schönes, großes Zimmer.
+Y التنكير في العربية بالتنوين، وفي الألمانية بـ ein. ولأن ein لا يبيّن الجنس تبيّنه الصفة: ein neues Auto.
+
+@ a2-indirekte-fragen
+N علامة الترقيم تتبع الجزء الأول: Wissen Sie, wo er ist? لكن Ich weiß nicht, wo er ist. | The punctuation follows the first part: Wissen Sie, wo er ist? but Ich weiß nicht, wo er ist. | Das Satzzeichen richtet sich nach dem ersten Teil: Wissen Sie, wo er ist? Aber: Ich weiß nicht, wo er ist.
+N حرف الجر يبقى مع كلمة السؤال: Können Sie mir sagen, mit welchem Bus ich fahren muss? | A preposition stays with the question word: Können Sie mir sagen, mit welchem Bus ich fahren muss? | Eine Präposition bleibt beim Fragewort: Können Sie mir sagen, mit welchem Bus ich fahren muss?
+Y ‏«هل» داخل الجملة = ob. لا تستعمل wenn هنا: Wissen Sie, ob das Museum offen ist?
+
+@ a2-relativsaetze
+N جملة الوصل قد تأتي في الوسط بين فاصلتين: Die Frau, die dort steht, ist meine Lehrerin. | The relative clause can stand in the middle between two commas: Die Frau, die dort steht, ist meine Lehrerin. | Der Relativsatz kann in der Mitte zwischen zwei Kommas stehen: Die Frau, die dort steht, ist meine Lehrerin.
+N في الجمع الضمير die للفاعل والمفعول: die Leute, die hier wohnen; die Leute, die ich kenne. | In the plural the pronoun is die for subject and object: die Leute, die hier wohnen; die Leute, die ich kenne. | Im Plural heißt das Pronomen als Subjekt und als Objekt die: die Leute, die hier wohnen; die Leute, die ich kenne.
+Y «الرجل الذي أعرفه»: لا تترجم الهاء. نقول der Mann, den ich kenne، وليس den ich ihn kenne.
+
+@ a2-indefinit
+N في Akkusativ وDativ: jemanden / jemandem, einen / einem. مثال: Ich habe niemanden gesehen. | In the accusative and dative: jemanden / jemandem. Ich habe niemanden gesehen. | Im Akkusativ und Dativ: jemanden / jemandem. Ich habe niemanden gesehen.
+N بعد etwas وnichts تأتي الصفة بحرف كبير و‎-es‎: etwas Neues, nichts Besonderes. | After etwas and nichts an adjective is capitalised and takes -es: etwas Neues, nichts Besonderes. | Nach etwas und nichts schreibt man das Adjektiv groß und mit -es: etwas Neues, nichts Besonderes.
+Y «لم أرَ أحدًا» فيها نفي + «أحد»، وفي الألمانية النفي داخل الكلمة: Ich habe niemanden gesehen، بلا nicht.
+
+@ b1-indem-sodass
+N ‏sodass كلمة واحدة للنتيجة، ومع so + صفة نفصل: Es war so laut, dass ich nicht schlafen konnte. | sodass gives a result; with an adjective split it: Es war so laut, dass ich nicht schlafen konnte. | sodass nennt die Folge; mit einem Adjektiv trennt man: Es war so laut, dass ich nicht schlafen konnte.
+N ‏sodass (نتيجة) ليست damit (هدف): Er sprach laut, damit alle ihn hören / sodass alle ihn hörten. | sodass (result) is not damit (purpose): Er spricht laut, damit alle ihn hören (he wants it) / Er sprach laut, sodass alle ihn hörten (it happened). | sodass (Folge) ist nicht damit (Absicht): Er spricht laut, damit alle ihn hören. / Er sprach laut, sodass alle ihn hörten.
+Y «وإلا» = sonst وبعدها الفعل مباشرة: Beeil dich, sonst verpasst du den Bus.
+
+@ b1-adjektive-praep
+N أمثلة أخرى: abhängig von, bekannt für, froh über, neugierig auf, schuld an, überzeugt von. | More examples: abhängig von, bekannt für, froh über, neugierig auf, schuld an, überzeugt von. | Weitere Beispiele: abhängig von, bekannt für, froh über, neugierig auf, schuld an, überzeugt von.
+N قد يأتي حرف الجر قبل الصفة أو بعدها: Ich bin mit dem Ergebnis zufrieden / zufrieden mit dem Ergebnis. | The phrase can stand before or after the adjective: Ich bin mit dem Ergebnis zufrieden / zufrieden mit dem Ergebnis. | Die Gruppe kann vor oder nach dem Adjektiv stehen: Ich bin mit dem Ergebnis zufrieden / zufrieden mit dem Ergebnis.
+Y «فخور بـ» = stolz auf, «راضٍ عن» = zufrieden mit, «مسؤول عن» = verantwortlich für: الحرف لا يُترجم.
+
+@ b2-futur2
+N غالبًا يكفي Perfekt مع wohl في الكلام: Er hat wohl den Zug verpasst. وFutur II أكثر رسمية. | In speech the Perfekt with wohl is often enough: Er hat wohl den Zug verpasst. Futur II sounds more formal. | Im Gespräch reicht oft das Perfekt mit wohl: Er hat wohl den Zug verpasst. Das Futur II klingt formeller.
+N مع كلمة زمن مستقبلية وbis يدل على الانتهاء قبل وقت محدد: Bis 2030 wird man die Brücke gebaut haben. | With bis and a future time it means finished by then: Bis 2030 wird man die Brücke gebaut haben. | Mit bis und einer Zeit in der Zukunft heißt es: dann ist es fertig: Bis 2030 wird man die Brücke gebaut haben.
+Y ‏«يكون قد وصل» و«لا بد أنه وصل» كلتاهما: Er wird angekommen sein.
+
+@ b2-zustandspassiv
+N ليس كل sein + Partizip II مجهولًا: Er ist gekommen هو Perfekt. اختبره: هل فعله أحد به؟ | Not every sein + participle is a passive: Er ist gekommen is the Perfekt. Test: did somebody do it to it? | Nicht jedes sein + Partizip II ist ein Passiv: Er ist gekommen ist Perfekt. Probe: Hat es jemand gemacht?
+N في الماضي: war geöffnet (كانت مفتوحة) / wurde geöffnet (فُتحت) / war geöffnet worden (كانت قد فُتحت). | Past: war geöffnet (was open) / wurde geöffnet (was opened) / war geöffnet worden (had been opened). | Vergangenheit: war geöffnet (Zustand) / wurde geöffnet (Vorgang) / war geöffnet worden (Vorgang davor).
+Y «الباب مفتوح» = Die Tür ist geöffnet (اسم مفعول)، و«يُفتح الباب» = Die Tür wird geöffnet (فعل مجهول).
+
+@ b2-adversativ
+N ‏während لها معنيان: زمن (Während ich koche, hört sie Musik) وتضاد (Während er spart, gibt sie alles aus). | während has two meanings: time (Während ich koche, hört sie Musik) and contrast (Während er spart, gibt sie alles aus). | während hat zwei Bedeutungen: Zeit (Während ich koche, hört sie Musik) und Gegensatz (Während er spart, gibt sie alles aus).
+N ‏im Gegensatz zu + Dativ وanders als لاسم: Im Gegensatz zu ihrem Bruder spart sie. | With a noun use im Gegensatz zu + dative or anders als: Im Gegensatz zu ihrem Bruder spart sie. | Mit einem Nomen: im Gegensatz zu + Dativ oder anders als: Im Gegensatz zu ihrem Bruder spart sie.
+Y «أما … فـ» العربية أقرب ما يقابلها dagegen بعد الاسم: Sie reist gern, er dagegen bleibt zu Hause.
+
+@ b2-praep-grund
+N ‏aus وvor للأسباب الداخلية بلا أداة: aus Angst (بقصد: فعلته لأني خائف), vor Freude weinen (رد فعل لا إرادي). | For feelings use aus and vor without an article: aus Angst (a conscious motive), vor Freude weinen (a reaction you cannot control). | Bei Gefühlen stehen aus und vor ohne Artikel: aus Angst (bewusster Grund), vor Freude weinen (unwillkürliche Reaktion).
+N بلا أداة في الجمع: aufgrund von Bauarbeiten, infolge von Fehlern. | Without an article in the plural add von: aufgrund von Bauarbeiten, infolge von Fehlern. | Im Plural ohne Artikel steht von: aufgrund von Bauarbeiten, infolge von Fehlern.
+Y «بسبب» العربية محايدة، وdank إيجابية مثل «بفضل»: dank deiner Hilfe، لكن wegen des Staus.
+
+@ b2-satzstellung
+N حرف nicht يقف قبل الطريقة والمكان وبعد الزمن: Er fährt heute nicht mit dem Auto zur Arbeit. | nicht stands after time but before manner and place: Er fährt heute nicht mit dem Auto zur Arbeit. | nicht steht nach der Zeit, aber vor Art und Ort: Er fährt heute nicht mit dem Auto zur Arbeit.
+N الزمن العام قبل الدقيق: morgen um acht Uhr, am Montag im Büro. | General time before exact time: morgen um acht Uhr. | Die allgemeine Zeit steht vor der genauen: morgen um acht Uhr.
+Y في العربية يمكن أن يأتي المكان قبل الزمن بحرية: «سافرت إلى برلين أمس». في الألمانية الزمن أولًا: Ich bin gestern nach Berlin gefahren.

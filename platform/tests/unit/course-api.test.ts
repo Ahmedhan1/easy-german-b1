@@ -92,7 +92,8 @@ describe("marking on the server", () => {
   const questionsIn = (level: string, kind: keyof typeof FILES, id: string) => {
     const file = site(`lv/${level}/${FILES[kind]}.json`);
     const lesson = (file.topics ?? file.texts ?? file.items ?? file.tests?.[level])?.find((one) => one.id === id);
-    return (lesson?.q ?? lesson?.items) as (Json | unknown[])[];
+    const questions = (lesson?.q ?? lesson?.items) as (Json | unknown[])[];
+    return questions?.filter((question) => Array.isArray(question) || question.t !== "gap");
   };
   const rightAnswer = (question: Json | unknown[]) => {
     if (Array.isArray(question)) return (question[1] as string[])[question[2] as number];

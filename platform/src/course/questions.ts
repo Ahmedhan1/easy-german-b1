@@ -2,6 +2,7 @@ import { hmac } from "../auth/crypto";
 import { contentFile } from "../shared/content";
 import type { Language } from "../shared/languages";
 import type { Level } from "../shared/levels";
+import { isWrittenRight } from "../shared/typed-answer";
 import { shuffled } from "./shuffle";
 
 /** Lessons with questions that the server marks. */
@@ -34,7 +35,14 @@ interface Order {
   m?: { ar: string; en: string };
   x?: Explanation;
 }
-export type Question = Choice | TrueOrFalse | Order;
+/** A form to write into the gap; `o` are the accepted ones, the first is shown as the answer. */
+interface Gap {
+  t: "gap";
+  q: string;
+  o: string[];
+  x?: Explanation;
+}
+export type Question = Choice | TrueOrFalse | Order | Gap;
 /** Most files hold a choice as a list: question, options, place of the right answer, explanation. */
 export type StoredQuestion = Question | [string, string[], number, Explanation?];
 
@@ -115,14 +123,18 @@ function wordQuestions(words: Word[], id: string, language: Language): Question[
 
 /** What the browser gets of a question that is not passed yet: no answer, no explanation, the options in a secret order. */
 export function withoutAnswer(question: Question, seed: string) {
-  if (question.t === "rf") return { t: "rf", q: question.q };
+  if (question.t === "rf" || question.t === "gap") return { t: question.t, q: question.q };
   const { t = "mc", q, o } = question;
   const sentence = question.t === "order" && question.w ? { w: 1, m: question.m } : {};
   return { t, q, o: shuffled(o, seed), ...sentence };
 }
 
+const LONGEST_FORM = 100;
 export function isRight(question: Question, answer: unknown): boolean {
   if (question.t === "rf") return (answer === 0 || answer === 1) && answer === question.a;
+  if (question.t === "gap") {
+    return typeof answer === "string" && answer.length < LONGEST_FORM && isWrittenRight(question.q, question.o, answer);
+  }
   if (question.t !== "order") return typeof answer === "string" && answer === question.o[question.a];
   const { o } = question;
   return Array.isArray(answer) && answer.length === o.length && o.every((piece, index) => answer[index] === piece);
@@ -131,9 +143,14 @@ export function isRight(question: Question, answer: unknown): boolean {
 /** Changes with the questions, so that answers to an older version of them are not marked. */
 export const quizVersion = (seed: string, questions: Question[]) => hmac(seed, JSON.stringify(questions));
 
+const rightAnswer = (question: Question) => {
+  if (question.t === "order") return question.o;
+  if (question.t === "rf") return question.a;
+  return question.o[question.t === "gap" ? 0 : question.a];
+};
 /** The right answer, as the page shows it after a pass. */
 export const answerKey = (question: Question) => ({
-  a: question.t === "order" ? question.o : question.t === "rf" ? question.a : question.o[question.a],
+  a: rightAnswer(question),
   x: question.x ?? null,
 });
 
@@ -142,7 +159,7 @@ const joined = (question: Order, pieces: unknown[]) => pieces.join(question.w ? 
 const written = (question: Question, answer: unknown) => {
   if (question.t === "rf") return trueOrFalse(answer);
   if (Array.isArray(answer)) return question.t === "order" ? joined(question, answer) : answer.join(" / ");
-  return String(answer ?? "");
+  return String(answer ?? "").slice(0, LONGEST_FORM);
 };
 const titleOf = (question: Question, language: Language) => {
   if (question.t !== "order") return question.q;
@@ -160,5 +177,5 @@ export const answerForTrainer = (question: Question, answer: unknown, language: 
       ? joined(question, question.o)
       : question.t === "rf"
         ? trueOrFalse(question.a)
-        : (question.o[question.a] ?? ""),
+        : String(rightAnswer(question) ?? ""),
   ] as const;

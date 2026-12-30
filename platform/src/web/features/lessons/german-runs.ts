@@ -49,6 +49,32 @@ export function germanRuns(text: string): Run[] {
   return runs;
 }
 
+const betweenExamples = (text: string) => text.replace(/^[\s.،؛]+/, "").trim();
+const DIRECTION = /[\u200e\u200f]/g;
+/**
+ * Arabic text and the German examples in it. An example of several words after a colon gets a line of its own:
+ * inside a line of Arabic it would be broken in two and its halves change places.
+ */
+export function examplesApart(text: string): { text: string; example: boolean }[] {
+  if (!ARABIC.test(text)) return [{ text, example: false }];
+  const parts: { text: string; example: boolean }[] = [];
+  let done = 0;
+  const STRETCH = new RegExp(`(?<=: )[\\u200e\\u200f]?[-…„(${LETTER}][^\\u0600-\\u06ff]*`, "g");
+  for (const match of text.matchAll(STRETCH)) {
+    const german = match[0].replace(DIRECTION, "").replace(/[\s←(،,]+$/, "");
+    const next = text.slice(match.index + match[0].length - 1).trimStart();
+    const glossed = next.startsWith("(") || /^-.*\(/.test(german) || count(german, "(") !== count(german, ")");
+    const pair = german.split(" ← ");
+    if (glossed || german.length < 14 || pair.some((side) => side.split(" ").length < (pair.length > 1 ? 2 : 3)))
+      continue;
+    parts.push({ text: betweenExamples(text.slice(done, match.index)), example: false });
+    parts.push({ text: pair.join(" → "), example: true });
+    done = match.index + match[0].length;
+  }
+  parts.push({ text: betweenExamples(text.slice(done)), example: false });
+  return parts.filter((part) => part.text);
+}
+
 /** «long German sentence ← its new form» stands on a line of its own and is read from left to right. */
 export function transformations(text: string): (string | { from: string; to: string })[] {
   const parts: (string | { from: string; to: string })[] = [];

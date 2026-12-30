@@ -9,7 +9,7 @@ const K = new Function('return (() => {' + cut('const cHash = ', '\n') + '\n' + 
 const topShare = (qs, M) => { const c = {}; let n = 0; qs.forEach((q, i) => { if ((q.o || []).length < 3) return; const at = M[i].indexOf(q.a); c[at] = (c[at] || 0) + 1; n++; }); return n ? { n, max: Math.max(...Object.values(c)) / n } : { n: 0, max: 0 }; };
 const sane = (qs, M) => qs.every((q, i) => [...M[i]].sort((a, b) => a - b).join() === (q.o || []).map((_, k) => k).join());
 // 1. every lesson, in the browser's order and in the server's
-const lessons = []; const mc = (q) => ((q.t === 'rf' || q.t === 'order') ? { o: [] } : Array.isArray(q) ? { o: q[1], a: q[2] } : { o: q.o, a: q.a });
+const lessons = []; const mc = (q) => ((q.t === 'rf' || q.t === 'order' || q.t === 'gap') ? { o: [] } : Array.isArray(q) ? { o: q[1], a: q[2] } : { o: q.o, a: q.a });
 for (const lv of ['A1', 'A2', 'B1', 'B2', 'C1']) { for (const [f, k] of [['grammar', 'topics'], ['reading', 'texts'], ['listening', 'items'], ['exams', 'items'], ['fun', 'items']]) { let d; try { d = J(`lv/${lv}/${f}.json`); } catch { continue; } for (const x of f === 'exams' ? Object.values(d.tests).flat() : d[k]) if (Array.isArray(x.q) && x.q.length) lessons.push([lv, f, x.id, x.q.map(mc)]); } }
 for (const [f, d] of [['grammar', J('grammar.json').topics]]) for (const x of d) lessons.push(['all', f, x.id, x.q.map(mc)]);
 let bad = [], tot = {};

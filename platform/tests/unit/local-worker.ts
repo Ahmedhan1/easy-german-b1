@@ -18,11 +18,21 @@ const migrationFiles = () =>
     .sort()
     .map((name) => readFileSync(join(ROOT, "migrations", name), "utf8"));
 
+/**
+ * The old Worker does not know questions with a gap to fill in, so the comparison leaves them out of the lessons for
+ * both sides. How they are marked is tested in written-forms.test.ts and in the browser.
+ */
+const withoutGaps = (text: string) =>
+  JSON.stringify(JSON.parse(text), (_, value) =>
+    Array.isArray(value) ? value.filter((entry) => entry?.t !== "gap") : value,
+  );
 /** The static files of the site. */
 const siteFiles = {
   fetch: async (request: Request) => {
     const file = join(SITE, new URL(request.url).pathname);
-    return existsSync(file) ? new Response(readFileSync(file)) : new Response(null, { status: 404 });
+    if (!existsSync(file)) return new Response(null, { status: 404 });
+    if (file.endsWith("/grammar.json")) return new Response(withoutGaps(readFileSync(file, "utf8")));
+    return new Response(readFileSync(file));
   },
 } as unknown as Fetcher;
 

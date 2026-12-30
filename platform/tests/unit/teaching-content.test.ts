@@ -7,7 +7,7 @@ import { GRAMMAR as PLACEMENT } from "../../src/web/features/placement/bank";
 const LEARN = join(import.meta.dirname, "../../../10_platform/public/learn");
 const read = (file: string) => JSON.parse(readFileSync(join(LEARN, file), "utf8"));
 
-type Exercise = { t: "mc" | "order"; q?: string; o: string[]; a?: number; m?: Record<string, string> };
+type Exercise = { t: "mc" | "order" | "gap"; q?: string; o: string[]; a?: number; m?: Record<string, string> };
 type Topic = { id: string; q: Exercise[] };
 const topics = read("grammar.json").topics as Topic[];
 const exercises = topics.flatMap((topic) => topic.q.map((exercise) => ({ ...exercise, topic: topic.id })));
@@ -54,6 +54,10 @@ describe("teaching content", () => {
   it("gives every choice different options and one key", () => {
     for (const { topic, t, q, o, a } of exercises) {
       if (t === "order") continue;
+      if (t === "gap") {
+        expect(o.length, `${topic}: ${q}`).toBeGreaterThan(0);
+        continue;
+      }
       expect(new Set(o).size, `${topic}: ${q}`).toBe(o.length);
       expect(o[a ?? -1], `${topic}: ${q}`).toBeTruthy();
     }

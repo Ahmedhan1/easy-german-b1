@@ -3,7 +3,7 @@ import { type ReactNode, useRef, useState } from "react";
 import { AppButton, AppCard, CardTitle, ViewTitle } from "../../app/ui";
 import { useLanguage, useTexts } from "../../lib/language";
 import { German, Pill } from "../student/parts";
-import { findPassage, markedWords, transformations } from "./german-runs";
+import { examplesApart, findPassage, markedWords, transformations } from "./german-runs";
 import { InTheBook } from "./in-the-book";
 import { LessonCards } from "./lesson-locks";
 import {
@@ -55,6 +55,19 @@ const useExplained = () => {
   const { language } = useLanguage();
   return (text: Explained | undefined) => text?.[language] ?? text?.en ?? "";
 };
+
+const EXAMPLE = "de my-1 block rounded-[10px] px-3 py-1.5 text-left font-latin leading-[1.7]";
+/** An explanation; in Arabic its longer German examples stand on lines of their own. */
+const WithExamples = ({ text, onBlue }: { text: string; onBlue?: boolean }) =>
+  examplesApart(text).map((part, place) =>
+    part.example ? (
+      <span key={place} lang="de" dir="ltr" className={`${EXAMPLE} ${onBlue ? "bg-white" : "bg-[#f2f5fb]"}`}>
+        {part.text}
+      </span>
+    ) : (
+      <Explanation key={place} text={part.text} />
+    ),
+  );
 
 export const GrammarPage = ({ keeper, loaded }: { keeper: LessonKeeper; loaded: LoadedGrammar }) =>
   loaded.open ? (
@@ -255,7 +268,7 @@ function Steps({ steps, rule }: { steps: Explained[]; rule: Explained }) {
           {texts.rule}
         </summary>
         <p className="m-0 text-[1.06em] leading-[1.95]">
-          <Explanation text={explained(rule)} />
+          <WithExamples text={explained(rule)} />
         </p>
       </details>
     </AppCard>
@@ -318,6 +331,30 @@ function Mistakes({ mistakes }: { mistakes: GrammarTopic["x"] }) {
           <div className="text-[14px] text-muted">{{ ar: arabic, en: english, de: german ?? english }[language]}</div>
         </div>
       ))}
+    </AppCard>
+  );
+}
+
+function FinerPoints({ points, arabic }: { points: Explained[]; arabic: string | undefined }) {
+  const texts = useTexts(LESSON_TEXTS).grammar;
+  const { language } = useLanguage();
+  const explained = useExplained();
+  return (
+    <AppCard id="gFine" className="mt-3">
+      <CardTitle>{texts.finer}</CardTitle>
+      <ul className="m-0 ps-5">
+        {points.map((point) => (
+          <li key={point.en} className="py-1.5 leading-[1.95] wrap-anywhere marker:text-gold">
+            <WithExamples text={explained(point)} />
+          </li>
+        ))}
+      </ul>
+      {arabic && language === "ar" && (
+        <p className="mt-2 mb-0 rounded-[10px] bg-[#f2f5fb] px-3 py-2.5 leading-[1.95]">
+          <b className="block text-navy">{texts.arabic}</b>
+          <WithExamples text={arabic} onBlue />
+        </p>
+      )}
     </AppCard>
   );
 }
@@ -453,13 +490,14 @@ function Lesson({
         />
         <CardTitle>{texts.idea}</CardTitle>
         <p className="m-0 text-[1.06em] leading-[1.95]">
-          <Explanation text={explained(topic.a ?? topic.r)} />
+          <WithExamples text={explained(topic.a ?? topic.r)} />
         </p>
       </AppCard>
       {topic.t && <RuleTable table={topic.t} />}
       {topic.s && topic.s.length > 0 && <Steps steps={topic.s} rule={topic.r} />}
       <Examples keeper={keeper} topic={topic} />
       <Mistakes mistakes={topic.x} />
+      {topic.n && <FinerPoints points={topic.n} arabic={topic.y} />}
       {topic.v.length > 0 && (
         <AppCard className="mt-3">
           <CardTitle>{texts.onVideo}</CardTitle>

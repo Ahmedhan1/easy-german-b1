@@ -188,8 +188,36 @@ def read_grammar(texts):
         g["rd"] = [t["id"] for t in texts if t.get("gram") and rx.search(t["gram"])][:6]
     pos = {g["id"]: i for i, g in enumerate(out)}
     for g in out: assert "xt" not in g or (g["xt"] in pos and "xt" not in out[pos[g["xt"]]] and out[pos[g["xt"]]]["lv"] == g["lv"]), g["id"]
-    gram_steps(out); gram_de(out)
+    gram_steps(out); gram_de(out); gram_finer(out); gram_gaps(out)
     return out
+
+
+def gram_gaps(G):
+    """content/learn/gaps.txt: exercises in which the student writes the form (t gap; o: every accepted answer, the first one is shown)"""
+    BY = {g["id"]: g for g in G}; g = None
+    for n, ln in enumerate(open(os.path.join(SRC, "gaps.txt"), encoding="utf-8"), 1):
+        ln = ln.rstrip("\n"); w = f"gaps.txt:{n}"
+        if not ln.strip() or ln.startswith("#"): continue
+        tag, _, r = ln.partition(" "); p = [x.strip() for x in r.split(" | ")]
+        if tag == "@": g = BY[p[0]]; continue
+        assert tag == "G" and len(p) == 5 and p[0].count("___") == 1, w; o = [x.strip() for x in p[1].split(" ; ")]; assert all(o) and len(set(o)) == len(o), w
+        g["q"].append({"t": "gap", "q": p[0], "o": o, "x": {"ar": p[2], "en": p[3], "de": p[4]}})
+    for g in G: assert sum(q.get("t") == "gap" for q in g["q"]) >= 2, f'gaps.txt: {g["id"]}'
+
+
+def gram_finer(G):
+    """content/learn/finer_points.txt: what the rule leaves open (n: exceptions and distinctions, at least two per topic) and why
+    speakers of Arabic get it wrong (y). German endings such as -st keep their place in an Arabic line with a mark on both sides."""
+    BY = {g["id"]: g for g in G}; g = None
+    ends = lambda s: re.sub(r"(?<![\w\u200e-])(-[A-Za-zäöüß]+(?:, -[A-Za-zäöüß]+)*)(?![\w\u200e-])", "\u200e\\1\u200e", s)
+    for n, ln in enumerate(open(os.path.join(SRC, "finer_points.txt"), encoding="utf-8"), 1):
+        ln = ln.rstrip("\n"); w = f"finer_points.txt:{n}"
+        if not ln.strip() or ln.startswith("#"): continue
+        tag, _, r = ln.partition(" "); p = [x.strip() for x in r.split(" | ")]
+        if tag == "@": g = BY[p[0]]; assert "n" not in g, w; g["n"] = []; continue
+        if tag == "Y": assert len(p) == 1 and "y" not in g, w; g["y"] = ends(p[0]); continue
+        assert tag == "N" and len(p) == 3, w; g["n"].append({"ar": ends(p[0]), "en": p[1], "de": p[2]})
+    for g in G: assert len(g.get("n", [])) >= 2 and g.get("y"), f'finer_points.txt: {g["id"]} is incomplete'
 
 
 def gram_de(G):

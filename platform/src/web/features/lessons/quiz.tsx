@@ -159,6 +159,7 @@ function OneQuestion({
   const { language } = useLanguage();
   const texts = useTexts(LESSON_TEXTS).quiz;
   const ordering = question.t === "order";
+  const writing = question.t === "gap";
   const meaning = question.w !== undefined && question.m;
   const why = answerKey?.x ?? question.x;
   return (
@@ -166,6 +167,7 @@ function OneQuestion({
       className={`qz card mb-2.5 rounded-[14px] border-solid bg-white p-5 max-[901px]:p-4 ${right === undefined ? "" : "done"}`}
       data-order={ordering ? 1 : undefined}
       data-rf={question.t === "rf" ? 1 : undefined}
+      data-gap={writing ? 1 : undefined}
       data-a={ordering || byServer ? undefined : question.a}
     >
       <div
@@ -182,11 +184,50 @@ function OneQuestion({
           (question.q ?? texts.order)
         )}
       </div>
-      {ordering ? <Ordering parts={parts} {...shown} /> : <Choices order={order} {...shown} />}
+      {ordering && <Ordering parts={parts} {...shown} />}
+      {writing && <Writing {...shown} />}
+      {!ordering && !writing && <Choices order={order} {...shown} />}
       {right !== undefined && why && (
         <div className={`x mt-1 text-[14px] text-muted ${answerKey?.x ? "xs" : ""}`}>{why[language] ?? why.en}</div>
       )}
     </div>
+  );
+}
+
+/** The form is written, not chosen: no option gives it away. */
+function Writing(shown: Shown) {
+  const { question, answer, right, answerKey, onAnswer } = shown;
+  const texts = useTexts(LESSON_TEXTS).quiz;
+  const marked = right !== undefined;
+  const look = marked ? optionLook(true, right ? "ok" : "no") : "border-[#8b9bb5] bg-white focus:border-navy";
+  const solution = answerKey ? String(answerKey.a) : shown.byServer ? "" : optionText(question, 0);
+  return (
+    <>
+      <input
+        type="text"
+        lang="de"
+        dir="ltr"
+        aria-label={texts.write}
+        placeholder={texts.write}
+        autoComplete="off"
+        autoCorrect="off"
+        autoCapitalize="none"
+        spellCheck={false}
+        maxLength={60}
+        readOnly={marked}
+        value={typeof answer === "string" ? answer : ""}
+        onChange={(event) => {
+          const text = event.target.value;
+          onAnswer(() => text);
+        }}
+        className={`gapin my-1.5 block min-h-12 w-full max-w-90 rounded-[10px] border border-solid px-3.5 py-2.5 text-left font-latin text-[16px] text-ink ${look}`}
+      />
+      {marked && !right && solution && (
+        <div dir="ltr" className="gaps text-left font-latin">
+          ✓ <b lang="de">{solution}</b>
+        </div>
+      )}
+    </>
   );
 }
 
@@ -227,7 +268,7 @@ export function Quiz({ name, questions, place, byServer, keeper, onScore, ref }:
   const box = useRef<HTMLDivElement>(null);
   const layout = useMemo(() => {
     const choices = questions.map((question) =>
-      question.t === "rf" || question.t === "order"
+      question.t === "rf" || question.t === "order" || question.t === "gap"
         ? { o: [] }
         : { o: question.o ?? [], a: byServer ? undefined : question.a },
     );
@@ -263,14 +304,21 @@ export function Quiz({ name, questions, place, byServer, keeper, onScore, ref }:
       score,
       questions.map((question, index) => {
         const text = (answer: Answer) =>
-          Array.isArray(answer)
-            ? answer.map((number) => optionText(question, number)).join(" / ")
-            : answer === undefined
-              ? ""
-              : question.t === "rf"
-                ? (["Richtig", "Falsch"][answer] ?? "")
-                : optionText(question, answer);
-        const all = question.t === "order" ? question.o?.map((_, number) => number) : question.a;
+          typeof answer === "string"
+            ? answer
+            : Array.isArray(answer)
+              ? answer.map((number) => optionText(question, number)).join(" / ")
+              : answer === undefined
+                ? ""
+                : question.t === "rf"
+                  ? (["Richtig", "Falsch"][answer] ?? "")
+                  : optionText(question, answer);
+        const all =
+          question.t === "order"
+            ? question.o?.map((_, number) => number)
+            : question.t === "gap"
+              ? optionText(question, 0)
+              : question.a;
         const asked =
           question.m && question.w !== undefined ? (language === "ar" ? question.m.ar : question.m.en) : question.q;
         return [asked ?? texts.order, text(answers[index]), right[index] ?? false, text(all)];

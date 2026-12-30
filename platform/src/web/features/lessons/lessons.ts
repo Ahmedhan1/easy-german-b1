@@ -1,4 +1,5 @@
 import type { Language } from "../../../shared/languages";
+import { isWrittenRight } from "../../../shared/typed-answer";
 import type { BookProgress, ChapterProgress } from "../c1-book/book";
 import type { HireProgress, UnitProgress as HireUnitProgress } from "../hire/hire";
 import type { KidsProgress, UnitProgress } from "../kids/kids";
@@ -10,10 +11,10 @@ import type { DeckWord, NewWord } from "./vocabulary";
 export type Explained = Partial<Record<Language, string>>;
 
 export interface Question {
-  /** Without a kind: one answer out of several. "rf": right or wrong. "order": bring the parts into order. */
-  t?: "mc" | "rf" | "order";
+  /** Without a kind: one answer out of several. "rf": right or wrong. "order": bring the parts into order. "gap": write the form. */
+  t?: "mc" | "rf" | "order" | "gap";
   q?: string;
-  /** The options; "rf" has none, because they are always the same two. */
+  /** The options; "rf" has none, because they are always the same two. Of a gap: the accepted forms, unless the server marks it. */
   o?: (string | [text: string, number: number])[];
   /** The number of the right answer; missing when the server marks the lesson. */
   a?: number;
@@ -42,6 +43,9 @@ export interface GrammarTopic {
   a?: Explained;
   s?: Explained[];
   t?: { h: Cell[]; r: Cell[][] };
+  /** Exceptions and distinctions, and how Arabic differs (in Arabic only). */
+  n?: Explained[];
+  y?: string;
   v: { y: string; ch: string; t: string; d: string }[];
   /** Passages out of texts; id is the reading text. */
   pl?: { id?: string; t: string; p: string }[];
@@ -364,11 +368,11 @@ export interface LessonKeeper {
   nextStep: (place: LessonPlace) => NextStep | null;
 }
 
-/** The answer to one question: the number of an option, or the numbers of the parts in the chosen order. */
-export type Answer = number | number[] | undefined;
+/** The answer to one question: the number of an option, the numbers of the parts in the chosen order, or a written form. */
+export type Answer = number | number[] | string | undefined;
 
 export const isAnswered = (answer: Answer): boolean =>
-  Array.isArray(answer) ? answer.length > 0 : answer !== undefined;
+  typeof answer === "number" || (answer !== undefined && answer.length > 0);
 
 export const optionText = (question: Question, number: number): string => {
   const option = question.o?.[number];
@@ -376,6 +380,10 @@ export const optionText = (question: Question, number: number): string => {
 };
 
 export function isRight(question: Question, answer: Answer): boolean {
+  if (question.t === "gap") {
+    const forms = (question.o ?? []).map((_, number) => optionText(question, number));
+    return typeof answer === "string" && isWrittenRight(question.q ?? "", forms, answer);
+  }
   if (question.t !== "order") return answer === question.a;
   const texts = Array.isArray(answer) ? answer.map((number) => optionText(question, number)) : [];
   return texts.length === question.o?.length && texts.every((text, place) => text === optionText(question, place));
@@ -384,6 +392,7 @@ export function isRight(question: Question, answer: Answer): boolean {
 /** What the server wants to know: the texts, because the places differ from page to page. */
 export function answerForServer(question: Question, answer: Answer): string[] | string | number | null {
   if (question.t === "order") return Array.isArray(answer) ? answer.map((number) => optionText(question, number)) : [];
+  if (question.t === "gap") return typeof answer === "string" ? answer : null;
   if (typeof answer !== "number") return null;
   return question.t === "rf" ? answer : optionText(question, answer);
 }
