@@ -1,7 +1,8 @@
 import fs from 'fs';
+import { fixChapters, openAnswers, tellScenes } from '../../05_digital/scale/src/book-fixes.js';
 const src = fs.readFileSync(new URL('../../05_digital/scale/src/worker.js', import.meta.url),'utf8');
 const i = src.indexOf('var AD_UP'), j = src.indexOf('// the Grammar Compass of a level');
-const { cleanBook } = new Function(src.slice(i, j) + '; return { cleanBook };')();
+const { cleanBook } = new Function('fixChapters', 'openAnswers', 'tellScenes', src.slice(i, j) + '; return { cleanBook };')(fixChapters, openAnswers, tellScenes);
 const T = (t, text, flag) => ({ id: 's' + t, t, text, ...(flag ? { flag: 'unclear', note: 'x' } : {}) });
 const book = { edition: 'Pilot edition 0.9 (pre-QA)', chapters: [
   { kap: 8, title_de: 'Wie siehst du aus?', transcript: [T(0, 'Hallo!'), T(300, 'Dieses Video wird unterstützt von NordVPN (WERBUNG).'), T(320, 'Mit NordVPN surft ihr sicher.'), T(340, 'Zwischenzeile zum Angebot'), T(360, 'Code EASYGERMAN bei NordVPN.'), T(400, 'Zurück zum Thema', true), T(700, 'Für nur 5 Euro im Monat seid ihr dabei.'), T(900, 'Die Werbung ist vorbei, der Film geht weiter.')] },

@@ -168,6 +168,32 @@ describe("teaching content", () => {
     }
   });
 
+  it("gives the three forms of every verb and the plural of every noun", () => {
+    const entries = read("lv/common/reading.json").lex as [string, string, string, string][];
+    const forms = new Map<string, string>();
+    for (const [word, grammar] of entries) {
+      if (/^(Verb|Modalverb|Hilfsverb|trennbar)\b/.test(grammar))
+        expect(grammar, word).toMatch(/^Verb: (er|es|sie) \S.*, \S.*, (hat|ist|haben) \S+/);
+      if (grammar.startsWith("Verb: ")) forms.set(word, grammar.replace(/ \(.*/, ""));
+    }
+    // the ones that a rule gets wrong
+    for (const [verb, expected] of [
+      ["entscheiden", "Verb: er entscheidet, entschied, hat entschieden"],
+      ["zeichnen", "Verb: er zeichnet, zeichnete, hat gezeichnet"],
+      ["entstehen", "Verb: es entsteht, entstand, ist entstanden"],
+      ["aufwachen", "Verb: er wacht auf, wachte auf, ist aufgewacht"],
+      ["wohlfühlen", "Verb: er fühlt sich wohl, fühlte sich wohl, hat sich wohlgefühlt"],
+      ["anerkennen", "Verb: er erkennt an, erkannte an, hat anerkannt"],
+    ] as const)
+      expect(forms.get(verb)).toBe(expected);
+    // «(Sg.)»: used without a plural; names of places, months and people have neither
+    const bare = entries.filter(([word, grammar]) => {
+      const noun = /^(der|die|das) ([^ ,;(]+)/.exec(grammar);
+      return noun?.[2] === word && !/, |Pl|Sg\./.test(grammar.split(";")[0] ?? "");
+    });
+    expect(bare.length, bare.map(([word]) => word).join(", ")).toBeLessThanOrEqual(45);
+  });
+
   it("asks a speaker only for words that the model answer uses", () => {
     const units = read("speaking.json").units as { id: string; need: string[]; lines: [string, string][] }[];
     for (const { id, need, lines } of units)

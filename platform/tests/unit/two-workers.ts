@@ -193,6 +193,9 @@ export function neutral(value: unknown): unknown {
         if (["started", "deadline", "now", "until", "trial_until"].includes(key) && Number(inner) > 1e12)
           return [key, "<moment>"];
         if (key === "wait_ms") return [key, Number(inner) > 0];
+        // meanings of words: the new server asks for «sich fühlen», the old one for «fühlen», so the lists have two versions
+        if (key === "q" && typeof inner === "string") return [key, inner.replace(/^«sich /, "«")];
+        if (key === "quiz_version" && JSON.stringify(value).includes('"q":"«')) return [key, String(inner).length];
         return [key, key === "id" && typeof inner === "number" ? 0 : neutral(inner)];
       }),
     );

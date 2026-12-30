@@ -21,25 +21,25 @@
 +anmelden	angemeldet
 +sehen	gesehen
 +warm	wärmer
-bitten	bittet,bat,gebeten	Verb: er bittet, hat gebeten (um + Akk.)	يطلب (من شخص)	to ask (for)
+bitten	bittet,bat,gebeten	Verb: er bittet, bat, hat gebeten (um + Akk.)	يطلب (من شخص)	to ask (for)
 bitte	Bitte	Partikel	من فضلك	please
 Doktor	Doktors	der Doktor, -en (Dr.)	طبيب	doctor
-messen	misst,mess,maß,gemessen	Verb: er misst, hat gemessen	يقيس	to measure
-untersuchen	untersucht,untersuche,untersuchte	Verb: er untersucht, hat untersucht	يكشف على / يفحص	to examine
+messen	misst,mess,maß,gemessen	Verb: er misst, maß, hat gemessen	يقيس	to measure
+untersuchen	untersucht,untersuche,untersuchte	Verb: er untersucht, untersuchte, hat untersucht	يكشف على / يفحص	to examine
 eigen	eigene,eigenen,eigener,eigenes	Adjektiv	خاص به	own
-Dank	Danke	der Dank; vielen Dank	شكر	thanks
-fliegen	fliege,fliegt,flog,geflogen	Verb: er fliegt, ist geflogen	يطير / يسافر بالطائرة	to fly
+Dank	Danke	der Dank (Sg.; vielen Dank)	شكر	thanks
+fliegen	fliege,fliegt,flog,geflogen	Verb: er fliegt, flog, ist geflogen	يطير / يسافر بالطائرة	to fly
 bunt	bunte,bunten,bunter	Adjektiv	ملوّن	colourful
-schenken	schenkt,schenke,geschenkt	Verb: er schenkt, hat geschenkt	يهدي	to give (as a present)
-klingeln	klingelt,klingle,geklingelt	Verb: es klingelt, hat geklingelt	يرن / يضرب الجرس	to ring
-schneiden	schneidet,schneide,geschnitten	Verb: er schneidet, hat geschnitten	يقطّع	to cut
+schenken	schenkt,schenke,geschenkt	Verb: er schenkt, schenkte, hat geschenkt	يهدي	to give (as a present)
+klingeln	klingelt,klingle,geklingelt	Verb: es klingelt, klingelte, hat geklingelt	يرن / يضرب الجرس	to ring
+schneiden	schneidet,schneide,geschnitten	Verb: er schneidet, schnitt, hat geschnitten	يقطّع	to cut
 Ei	Eier	das Ei, -er	بيضة	egg
 Dialog	Dialoge	der Dialog, -e	حوار	dialogue
 unser	unsere,unseren,unserer,unserem,unseres,Unsere	Possessivartikel	لنا (ضمير ملكية)	our
-hoffen	hoffe,hofft,gehofft	Verb: er hofft, hat gehofft	يتمنى / يأمل	to hope
-laden	lade,lädt	Verb: einladen – ich lade ein	يدعو (einladen)	to invite (einladen)
-einladen	lädt ein	Verb: er lädt ein, hat eingeladen	يدعو	to invite
-ansehen	angesehen,sieht an	Verb: er sieht an, hat angesehen	يشاهد	to look at
+hoffen	hoffe,hofft,gehofft	Verb: er hofft, hoffte, hat gehofft (auf + Akk.)	يتمنى / يأمل	to hope
+laden	lade,lädt	Verb: er lädt ein, lud ein, hat eingeladen (einladen – ich lade ein)	يدعو (einladen)	to invite (einladen)
+einladen	lädt ein	Verb: er lädt ein, lud ein, hat eingeladen	يدعو	to invite
+ansehen	angesehen,sieht an	Verb: er sieht an, sah an, hat angesehen	يشاهد	to look at
 arabisch	arabischen,arabische,arabischer	Adjektiv	عربي	Arabic
 türkisch	türkischen,türkische,türkischer	Adjektiv	تركي	Turkish
 vietnamesisch	vietnamesisches,vietnamesische	Adjektiv	فيتنامي	Vietnamese
@@ -53,10 +53,10 @@ Süßigkeit	Süßigkeiten	die Süßigkeit, -en	حلويات	sweet
 Verwandte	Verwandten	der/die Verwandte, -n	قريب (من العائلة)	relative
 Fest	Feste	das Fest, -e	عيد / احتفال	festival, celebration
 Bauchschmerzen		die Bauchschmerzen (Pl.)	ألم في البطن	stomach ache
-Fieber		das Fieber	حمّى	fever
+Fieber		das Fieber (Sg.)	حمّى	fever
 gestern		Adverb	أمس	yesterday
 Grad		der Grad, -e	درجة	degree
-Grippe		die Grippe	إنفلونزا	flu
+Grippe		die Grippe, -n	إنفلونزا	flu
 Haddad		Name	حدّاد (اسم)	Haddad (name)
 Hals		der Hals, Hälse	رقبة / حلق	throat, neck
 Halsschmerzen		die Halsschmerzen (Pl.)	ألم في الحلق	sore throat
@@ -88,10 +88,10 @@ Monatskarte		die Monatskarte, -n	اشتراك شهري	monthly ticket
 Pasing		Stadtteil von München	بازينج (حي في ميونخ)	Pasing
 S-Bahn		die S-Bahn, -en	قطار المدينة	suburban train
 Sprachschule		die Sprachschule, -n	مدرسة لغات	language school
-Stadtmitte		die Stadtmitte	وسط المدينة	city centre
+Stadtmitte		die Stadtmitte, -n	وسط المدينة	city centre
 Zentrum		das Zentrum, Zentren	المركز / وسط المدينة	centre
 August		der August	أغسطس	August
-Fußball		der Fußball	كرة القدم	football
+Fußball		der Fußball (Sport, kein Pl.; der Ball: Fußbälle)	كرة القدم	football
 Hallo		Gruß	أهلًا	hello
 jung		Adjektiv	صغير السن	young
 Onkel		der Onkel, -	خال / عم	uncle
@@ -107,7 +107,7 @@ Garten		der Garten, Gärten	حديقة	garden
 Heiligabend		der Heiligabend	ليلة عيد الميلاد	Christmas Eve
 Januar		der Januar	يناير	January
 Kekse	Keks	der Keks, -e	بسكويت	biscuits
-Kinderpunsch		der Kinderpunsch	مشروب ساخن للأطفال	children's punch
+Kinderpunsch		der Kinderpunsch (Sg.)	مشروب ساخن للأطفال	children's punch
 Lebkuchen		der Lebkuchen, -	كعك الزنجبيل	gingerbread
 Lederhose		die Lederhose, -n	سروال جلدي بافاري	lederhosen
 Muslime	Muslim,Muslimin	der Muslim, -e	مسلمون	Muslims
@@ -120,7 +120,7 @@ Silvester		Silvester (ohne Artikel)	ليلة رأس السنة	New Year's Eve
 Weihnachten		Weihnachten (ohne Artikel)	عيد الميلاد	Christmas
 Weihnachtsmarkt		der Weihnachtsmarkt, -märkte	سوق عيد الميلاد	Christmas market
 Eistee		der Eistee, -s	شاي مثلّج	iced tea
-Kakao		der Kakao	كاكاو	cocoa, hot chocolate
+Kakao		der Kakao, -s	كاكاو	cocoa, hot chocolate
 Laternen	Laterne	die Laterne, -n	فانوس	lantern
 Lieder	Lied	das Lied, -er	أغنية	song
 Limonade		die Limonade, -n	ليمونادة / عصير فوار	lemonade
@@ -131,30 +131,30 @@ Zuckerfest		das Zuckerfest	عيد الفطر	Eid al-Fitr
 Akku		der Akku, -s	بطارية	battery
 Fahrkarte		die Fahrkarte, -n	تذكرة	ticket
 Lukas		Name	لوكاس (اسم)	Lukas (name)
-Musik		die Musik	موسيقى	music
+Musik		die Musik (Sg.)	موسيقى	music
 praktisch		Adjektiv	عملي	practical, handy
 Smartphone		das Smartphone, -s	هاتف ذكي	smartphone
 Test		der Test, -s	تجربة / اختبار	test
 Wecker		der Wecker, -	منبّه	alarm clock
 Einkaufsliste		die Einkaufsliste, -n	قائمة المشتريات	shopping list
 gesund	Gesundes,gesunde,gesunden	Adjektiv	صحي	healthy
-Hunger		der Hunger	جوع	hunger
+Hunger		der Hunger (Sg.)	جوع	hunger
 Kasse		die Kasse, -n	صندوق الدفع	till, checkout
 Kühlschrank		der Kühlschrank, -schränke	ثلاجة	fridge
-Milch		die Milch	حليب	milk
+Milch		die Milch (Sg.)	حليب	milk
 Nachtisch		der Nachtisch, -e	الحلوى بعد الطعام	dessert
 Nudeln	Nudel	die Nudel, -n	مكرونة	pasta, noodles
 Paprika		die Paprika, -s	فلفل حلو	pepper
 Pizza		die Pizza, Pizzen	بيتزا	pizza
 Saft		der Saft, Säfte	عصير	juice
-Schokolade		die Schokolade	شوكولاتة	chocolate
+Schokolade		die Schokolade, -n	شوكولاتة	chocolate
 Stück		das Stück, -e	قطعة	piece
 Tomatensoße		die Tomatensoße, -n	صلصة طماطم	tomato sauce
 A		A1, A2 (Niveau)	مستوى A	A (level)
-Brasilien		das Land	البرازيل	Brazil
+Brasilien		Land (ohne Artikel)	البرازيل	Brazil
 Daniel		Name	دانيال (اسم)	Daniel (name)
-Englisch		das Englisch	الإنجليزية	English
-Indien		das Land	الهند	India
+Englisch		das Englisch (Sg.)	الإنجليزية	English
+Indien		Land (ohne Artikel)	الهند	India
 Juli		der Juli	يوليو	July
 Juni		der Juni	يونيو	June
 Karteikarten	Karteikarte	die Karteikarte, -n	بطاقات مذاكرة	flashcards
@@ -166,7 +166,7 @@ Türkei		die Türkei	تركيا	Turkey
 Ukraine		die Ukraine	أوكرانيا	Ukraine
 vierzehn		Zahl	أربعة عشر	fourteen
 zweit		zu zweit	في ثنائيات	in pairs
-Donnerstag		der Donnerstag	الخميس	Thursday
+Donnerstag		der Donnerstag, -e	الخميس	Thursday
 Gartenstraße		Straßenname	شارع غارتن	Garden Street
 Kühlbox		die Kühlbox, -en	صندوق تبريد	cool box
 Lisa		Name	ليزا (اسم)	Lisa (name)
@@ -186,19 +186,19 @@ Verkäuferin		die Verkäuferin, -nen	بائعة	shop assistant (f)
 Assuan		Stadt in Ägypten	أسوان	Aswan
 Dezember		der Dezember	ديسمبر	December
 draußen		Adverb	في الخارج	outside
-Frühling		der Frühling	الربيع	spring
+Frühling		der Frühling, -e	الربيع	spring
 grün		Adjektiv	أخضر	green
 heiß		Adjektiv	حار جدًا	hot
-Herbst		der Herbst	الخريف	autumn
+Herbst		der Herbst, -e	الخريف	autumn
 Jahreszeit		die Jahreszeit, -en	فصل من فصول السنة	season
 kühl		Adjektiv	بارد قليلًا	cool
-Lieblingsjahreszeit		die Lieblingsjahreszeit	الفصل المفضّل	favourite season
+Lieblingsjahreszeit		die Lieblingsjahreszeit, -en	الفصل المفضّل	favourite season
 null		Zahl	صفر	zero
 Omars		Name (Genitiv)	لعمر (ملكية)	Omar's
 Regenschirm		der Regenschirm, -e	شمسية (للمطر)	umbrella
 regnerisch		Adjektiv	ممطر	rainy
 Schal		der Schal, -s	وشاح	scarf
-Schnee		der Schnee	ثلج	snow
+Schnee		der Schnee (Sg.)	ثلج	snow
 Sonnenbrille		die Sonnenbrille, -n	نظارة شمسية	sunglasses
 sonnig		Adjektiv	مشمس	sunny
 Temperatur		die Temperatur, -en	درجة الحرارة	temperature

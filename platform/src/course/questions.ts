@@ -103,9 +103,11 @@ const meaningsIn = (text: string) =>
 /** «flawless» and «perfect, flawless» are never offered side by side. */
 const sayTheSame = (first: string, second: string) =>
   first === second || meaningsIn(first).some((meaning) => meaningsIn(second).includes(meaning));
-/** The noun with its article, unless the second field is something else. */
-const shownWord = ([word, long]: Word) =>
-  /^(der|die|das|sich)\b/.test(long) || long.toLowerCase().startsWith(word.toLowerCase().slice(0, 4)) ? long : word;
+/** The noun with its article, the verb with its «sich», unless the second field is something else. */
+const shownWord = ([word, long]: Word) => {
+  if (/^Verb: \S+ \S+ sich\b/.test(long)) return word.startsWith("sich ") ? word : `sich ${word}`;
+  return /^(der|die|das)\b/.test(long) || long.toLowerCase().startsWith(word.toLowerCase().slice(0, 4)) ? long : word;
+};
 
 /** "What does it mean?" with the meanings of the other words as wrong answers. */
 function wordQuestions(words: Word[], id: string, language: Language): Question[] {
