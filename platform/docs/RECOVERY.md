@@ -62,7 +62,7 @@ staging off from production; make the repository private once everything that de
 
 Every fault with its evidence and its test is in [QUALITY.md](QUALITY.md), the load tests are in [VERIFICATION.md](VERIFICATION.md).
 
-- Finished: all texts, questions and keys read; recordings compared with their text; walk through all roles; script size; capacity.
+- Finished: all texts, questions and keys read; recordings compared with their text; walk through all roles; script size; capacity. Full regression on `a58fb74a3`: 216 of 216 (run 52703778472).
 - **Not finished, needs the owner:** 721 of 961 questions of the lesson videos and the 217 of the "Watch" films (one was compared) could not be compared with the film, because no transcript could
   be read here. 196 of those 235 lesson videos are by Deutsche Welle, whose site forbids automated reading without written permission. The 221 kids' videos were not watched.
 - Voices of the kinds w, m, g and b are files of the books site (`05_digital/scale/voice`): 10 new or changed ones reach students only when that site is published. Ask the owner first.
