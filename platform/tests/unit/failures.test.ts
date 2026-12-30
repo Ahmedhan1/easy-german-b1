@@ -46,8 +46,6 @@ function busy(db: D1Database) {
   return new Proxy(db, {
     get(target, name) {
       if (name === "prepare") return (query: string) => statementOf(query, target.prepare(query));
-      // these refusals are about single queries, so no session of the database is needed
-      if (name === "withSession") return;
       return Reflect.get(target, name).bind?.(target) ?? Reflect.get(target, name);
     },
   });

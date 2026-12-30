@@ -8,7 +8,6 @@ import type { Sessions } from "../auth/sessions";
 import { type Student, type StudentSession, studentSession } from "../auth/student";
 import { createDatabase, type Database } from "../db/client";
 import { patientDatabase } from "../db/patient";
-import { bookmarkIn, nearDatabase } from "../db/replicas";
 import type { MailEnv } from "../mail/send";
 import { type Cookies, parseCookies } from "../shared/cookies";
 import { BadInput, failure, isLanguage, json, readBody } from "../shared/http";
@@ -69,19 +68,8 @@ export interface StudentApi {
 export const prepare = createMiddleware<Api>(async (c, next) => {
   const cookies = parseCookies(c.req.header("Cookie") ?? null);
   c.set("cookies", cookies);
-  // the team works on what others change at the same time: always on the newest state
-  if (c.req.path.startsWith("/api/admin/")) {
-    c.set("db", createDatabase(patientDatabase(c.env.DB)));
-    return next();
-  }
-  const near = nearDatabase(c.env.DB, c.req.method, bookmarkIn(cookies));
-  c.set("db", createDatabase(patientDatabase(near.database)));
+  c.set("db", createDatabase(patientDatabase(c.env.DB)));
   await next();
-  // answers that every visitor gets, such as the settings, are kept and must not carry a cookie; a sign-out takes all away
-  const { method, path } = c.req;
-  const isPersonal = method === "GET" ? path.startsWith("/api/me") : !path.startsWith("/api/auth/logout");
-  const cookie = isPersonal && near.cookie();
-  if (cookie) c.header("Set-Cookie", cookie, { append: true });
 });
 
 const COUNTED_SHARE = 0.1;

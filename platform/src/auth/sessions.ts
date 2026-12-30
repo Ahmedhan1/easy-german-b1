@@ -3,7 +3,6 @@ import { createMiddleware } from "hono/factory";
 import type { Api, Env } from "../api/context";
 import { createDatabase, type Database } from "../db/client";
 import { patientDatabase } from "../db/patient";
-import { FORGET_BOOKMARK } from "../db/replicas";
 import type { Cookies } from "../shared/cookies";
 import { json } from "../shared/http";
 import { type Auth, createAuth } from "./auth";
@@ -86,7 +85,7 @@ export async function closeSession(
   { env, req, var: { cookies } }: { env: Env; req: { raw: Request }; var: { cookies: Cookies } },
   realm: Realm,
 ): Promise<string[]> {
-  const forgotten = [`${REALMS[realm].cookie}=; Path=/; Max-Age=0`, ...(realm === "student" ? [FORGET_BOOKMARK] : [])];
+  const forgotten = [`${REALMS[realm].cookie}=; Path=/; Max-Age=0`];
   if (!cookies.has(tokenCookie(realm))) return forgotten;
   const auth = await authOf(env, realm);
   const response = await auth.api.signOut({ headers: req.raw.headers, asResponse: true });

@@ -17,7 +17,6 @@ const ask = async (path: string, { method = "GET", maxAge = "60000", country = "
   const counted = <T extends Pick<D1Database, "prepare">>(database: T): T =>
     new Proxy(database, { get: (target, name) => read(target as unknown as D1Database, name) });
   const read = (target: D1Database, name: string | symbol) => {
-    if (name === "withSession") return (start: string) => counted(target.withSession(start));
     if (name === "prepare")
       return (query: string) => {
         if (/from "?settings/i.test(query)) queries++;
