@@ -29,7 +29,7 @@ async function forPlayers(
   if (!sessions.viewed && !sessions.student && !sessions.staff) return failure("locked", 403);
   const chapter = c.req.param();
   if (usesPass && (await hasPass(c, chapter))) return send();
-  const { access, student } = await readAccess(db, { sessions, day: today() });
+  const { access, student } = await readAccess(db, { sessions, day: today(), isStep: true });
   if (!admission(access, chapter.game, chapter.chapter)) return failure("locked", 403);
   if (student) noteVisit(db, c.executionCtx, student);
   const response = await send();

@@ -186,7 +186,7 @@ export async function act(c: Context<StudentApi>): Promise<Response> {
     openRunsQuery(db, userId, body?.game ?? "", body?.ep ?? ""),
     lifeQuery(db, body?.game ?? "germanlife", userId),
   ] as const;
-  const visit = await enter(c, { queries: played });
+  const visit = await enter(c, { queries: played, isStep: true });
   if (!visit) return signedOut();
   const { access } = visit;
   if (!body) return failure("too large", 413);

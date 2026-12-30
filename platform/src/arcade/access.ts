@@ -65,15 +65,26 @@ function lockReason(trial: Trial | null, ended: boolean): string {
  * The student behind a request and what they may play; `student` is null for a member of the team without a student
  * account, `accounts` is the row it comes from. Everything is read in one batch: the games ask with every step, and each separate query costs its own way to
  * the database. That is also why a route hands in its own `queries`; their `rows` come back in the same order.
+ *
+ * `isStep`: one step inside a chapter that is already open. The sessions of the day and the daily exercise were checked
+ * when it was opened, so they are not read again (`used` and `mission` say nothing then).
  */
 export async function readAccess<const Queries extends readonly Query[] = []>(
   db: Database,
-  { sessions, day, queries }: { sessions: Sessions; day: string; queries?: Queries },
+  { sessions, day, queries, isStep }: { sessions: Sessions; day: string; queries?: Queries; isStep?: boolean },
 ) {
   const session = studentSession(db, sessions);
   const team = staffSession(sessions);
   const userId = session?.userId ?? NOBODY;
-  const [settingRows, userRows, subscriptions, trials, days, progress, ...rows] = await db.batch([
+  const own = queries ?? [];
+  const ofToday = [
+    db
+      .select({ used: arcadeDaily.used })
+      .from(arcadeDaily)
+      .where(and(eq(arcadeDaily.userId, userId), eq(arcadeDaily.day, day))),
+    db.select({ data: learnProgress.data }).from(learnProgress).where(eq(learnProgress.userId, userId)),
+  ];
+  const [settingRows, userRows, subscriptions, trials, ...others] = await db.batch([
     db
       .select()
       .from(settings)
@@ -84,13 +95,12 @@ export async function readAccess<const Queries extends readonly Query[] = []>(
       .where(inArray(users.id, [userId, team?.userId ?? NOBODY])),
     subscriptionQuery(db, userId),
     db.select().from(arcadeTrial).where(eq(arcadeTrial.userId, userId)),
-    db
-      .select({ used: arcadeDaily.used })
-      .from(arcadeDaily)
-      .where(and(eq(arcadeDaily.userId, userId), eq(arcadeDaily.day, day))),
-    db.select({ data: learnProgress.data }).from(learnProgress).where(eq(learnProgress.userId, userId)),
-    ...(queries ?? []),
+    ...own,
+    ...(isStep ? [] : ofToday),
   ]);
+  // TypeScript loses the types of the queries behind the first four
+  const rows = others.slice(0, own.length) as unknown as BatchResponse<Queries>;
+  const [days, progress] = others.slice(own.length) as [{ used: number }[]?, { data: string }[]?];
   const setting = (key: string) => settingRows.find((row) => row.key === key)?.value;
   const rules = rulesOf(parseJson<Partial<ArcadeRules>>(setting("arcade")));
   const accounts = userRows.filter((row) => row.id === userId);
@@ -116,8 +126,7 @@ export async function readAccess<const Queries extends readonly Query[] = []>(
     paid: false,
     reason: "",
   };
-  // TypeScript loses the types of the queries behind the first six
-  const answer = { student, accounts, access, rules, rows: rows as unknown as BatchResponse<Queries> };
+  const answer = { student, accounts, access, rules, rows };
   if (!access.open) access.reason = "closed";
   else if (staff) {
     const mission = { done: true, n: 0, goal: 0 };
@@ -134,10 +143,10 @@ export async function readAccess<const Queries extends readonly Query[] = []>(
       // the story games are for adults
       access.games = isForChildren(plan) ? [] : games.filter(isGame);
       access.daily = Math.max(0, toInteger(daily, 2));
-      access.mission = missionOf(rules, day, progress[0]?.data);
+      access.mission = missionOf(rules, day, progress?.[0]?.data);
     }
     access.trial = trialOf(rules, trials[0], access.paid);
-    access.used = days[0]?.used ?? 0;
+    access.used = days?.[0]?.used ?? 0;
     if (!access.paid) access.reason = lockReason(access.trial, ended);
   }
   return answer;

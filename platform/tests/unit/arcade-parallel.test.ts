@@ -242,3 +242,24 @@ it("goes to the database twice for a step of a game: once to read, once to save"
 it("leaves the view of the team as a student to the existing Worker", async () => {
   await both("/api/me/arcade", { user: PAYING, headers: { Cookie: "ddv=broken" } });
 });
+
+it("a step of a story does not read the saved progress or the sessions of the day again", async () => {
+  const asked: string[] = [];
+  const DB = current().database as unknown as D1Database;
+  const prepare = (query: string) => {
+    asked.push(query);
+    return DB.prepare(query);
+  };
+  current().bindings = { DB: { prepare, batch: DB.batch.bind(DB) } };
+  const tablesFor = async (path: string, body?: Json) => {
+    asked.length = 0;
+    await current().send(path, { user: PAYING, ...(body && { body }) });
+    return ["learn_progress", "arcade_daily", "enrollments"].filter((table) =>
+      asked.some((query) => new RegExp(`from "${table}"`).test(query)),
+    );
+  };
+  expect(await tablesFor("/api/me/arcade")).toEqual(["learn_progress", "arcade_daily", "enrollments"]);
+  const step = { game: "germanlife", ep: "s01e01", act: "next", at: "b1", idem: newKey() };
+  expect(await tablesFor("/api/me/arcade/life/act", step)).toEqual(["enrollments"]);
+  current().bindings = {};
+});

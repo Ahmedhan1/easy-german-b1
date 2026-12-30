@@ -11,16 +11,18 @@ interface Entry<Queries> {
   limit?: { name: string; max: number; seconds: number };
   /** What the route itself reads; it travels with the rest. */
   queries?: Queries;
+  /** One step inside a chapter that is already open (see readAccess). */
+  isStep?: boolean;
 }
 
 /** The student of a request with what they may play; null when the session is no longer valid. */
 export async function enter<const Queries extends readonly BatchItem<"sqlite">[] = []>(
   c: Context<StudentApi>,
-  { day = today(), limit, queries }: Entry<Queries>,
+  { day = today(), limit, queries, isStep }: Entry<Queries>,
 ) {
   const { db, sessions, session } = c.var;
   const uses = limit ? [countUse(db, `${limit.name}:${session.userId}`, limit.seconds)] : [];
-  const all = await readAccess(db, { sessions, day, queries: [...(queries ?? []), ...uses] });
+  const all = await readAccess(db, { sessions, day, isStep, queries: [...(queries ?? []), ...uses] });
   const student = studentOf(c, all.accounts);
   if (!student) return null;
   const own = queries?.length ?? 0;
