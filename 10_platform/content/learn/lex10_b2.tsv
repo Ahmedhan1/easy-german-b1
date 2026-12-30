@@ -240,7 +240,7 @@ kritisch	Kritische	Adjektiv	نقدي	critical
 Krüger		Name	كروجر (اسم)	Krüger (name)
 Kultur	Kulturen	die Kultur, -en	ثقافة	culture
 Kölsch		das Kölsch (Dialekt aus Köln)	لهجة كولونيا	Kölsch (Cologne dialect)
-kurz	Kürzere,kürzere	Adjektiv	قصير	short
+kurz	Kürzere,kürzere	Adjektiv: kurz, kürzer, am kürzesten (Gegenteil: lang)	قصير	short
 Landwirt	Landwirte	der Landwirt, -e	فلاح	farmer
 Last	Lasten	die Last, -en	عبء	burden
 Lateinamerika		Lateinamerika	أمريكا اللاتينية	Latin America
@@ -305,7 +305,7 @@ Planungs		Planungs- und Genehmigungsverfahren	التخطيط	planning
 Plattform	Plattformen	die Plattform, -en	منصة	platform
 Politik		die Politik (Sg.)	السياسة	politics
 Position		die Position, -en	موقف	position
-positiv	Positive,Positives	Adjektiv	إيجابي	positive
+positiv	Positive,Positives	Adjektiv (Gegenteil: negativ)	إيجابي	positive
 Pranger		an den Pranger stellen	يفضح	to pillory
 Praxisanleiterin		die Praxisanleiterin, -nen	مدرّبة عملية	practical instructor
 Prinzip	Sandwich-Prinzip	das Prinzip, -ien	مبدأ	principle
@@ -415,7 +415,7 @@ Uni-Abschluss		der Uni-Abschluss, Uni-Abschlüsse	شهادة جامعية	univer
 Unrecht		zu Unrecht	ظلم / بغير حق	wrongly
 Unterbrechung	Unterbrechungen	die Unterbrechung, -en	مقاطعة	interruption
 Unterkunft		die Unterkunft, Unterkünfte	سكن	accommodation
-unterschiedlich	Unterschiedliche,unterschiedlicher	Adjektiv	مختلف	different
+unterschiedlich	Unterschiedliche,unterschiedlicher	Adjektiv (Gegenteil: gleich)	مختلف	different
 Unterstützung		die Unterstützung, -en	دعم	support
 Urlaubstag		der Urlaubstag, -e	يوم إجازة	day off
 Ursache	Ursachen	die Ursache, -n	سبب	cause
@@ -423,7 +423,7 @@ Ursula		Name	أورزولا (اسم)	Ursula (name)
 Utopie		die Utopie, -n	حلم بعيد	utopia
 Variante	Varianten	die Variante, -n	نوع / شكل	variant
 Venedig		Stadt in Italien	فينيسيا	Venice
-verantwortlich	Verantwortlich	Adjektiv	مسؤول	responsible
+verantwortlich	Verantwortlich	Adjektiv: verantwortlich für + Akk.	مسؤول	responsible
 Verbot		das Verbot, -e	منع	ban
 Verbraucher	Verbraucherinnen	der Verbraucher, -	مستهلك	consumer
 Verband	Verbände,Wohlfahrtsverbände	der Verband, Verbände	اتحاد / جمعية	association
@@ -483,7 +483,7 @@ Amt	Ämter,Ämtern	das Amt, Ämter	مصلحة حكومية	public office
 # part 2: verbs, adjectives, adverbs
 erfolgreich	Erfolgreiche,erfolgreiche	Adjektiv	ناجح	successful
 fossil	Fossile,fossile	Adjektiv	أحفوري	fossil
-freiwillig	Freiwilligen,freiwilligen	Adjektiv	تطوعي	voluntary
+freiwillig	Freiwilligen,freiwilligen	Adjektiv (Gegenteil: gezwungen)	تطوعي	voluntary
 gelingen	Gelungen,gelungen,Gelungene,gelingt	Verb: es gelingt, gelang, ist gelungen (+ Dativ)	ينجح	to succeed
 meinen	Gemeint,gemeint,meinte	Verb: er meint, meinte, hat gemeint	يقصد / يعتقد	to mean, to think
 medizinisch	Medizinisch	Adjektiv	طبي	medical
@@ -492,11 +492,11 @@ sozial	Soziale,soziale	Adjektiv	اجتماعي	social
 abhängen	abgehängt	Verb: er hängt ab, hängte ab, hat abgehängt (abgehängt werden)	يُترك في الخلف	to be left behind
 ablösen	abgelöst	Verb: er löst ab, löste ab, hat abgelöst	يحل محل	to replace
 abschalten	abgeschaltet	Verb: er schaltet ab, schaltete ab, hat abgeschaltet	يغلق / يطفئ	to switch off
-abhängig		Adjektiv	معتمد على	dependent
+abhängig		Adjektiv: abhängig von + Dat. (Gegenteil: unabhängig)	معتمد على	dependent
 abreisen		Verb: er reist ab, reiste ab, ist abgereist	يغادر	to leave
 absolvieren		Verb: er absolviert, absolvierte, hat absolviert	يجتاز	to complete
 abbauen	abzubauen	Verb: er baut ab, baute ab, hat abgebaut	يقلّل	to reduce
-aktiv	aktiven	Adjektiv	نشيط	active
+aktiv	aktiven	Adjektiv (Gegenteil: passiv)	نشيط	active
 aktuell	aktuelle	Adjektiv	الحالي	current
 altern	altert	Verb: es altert, alterte, ist gealtert	يكبر في السن	to age
 anderem		unter anderem	من ضمن أشياء أخرى	among other things
@@ -535,15 +535,15 @@ benennen	benannt	Verb: er benennt, benannte, hat benannt	يسمّي	to name
 benutzen	benutze	Verb: er benutzt, benutzte, hat benutzt	يستخدم	to use
 berichten	berichteten	Verb: er berichtet, berichtete, hat berichtet (über + Akk.)	يحكي / يبلّغ	to report
 berufsbezogen	berufsbezogenen,berufsbezogener	Adjektiv	مرتبط بالمهنة	job-related
-berühmt		Adjektiv	مشهور	famous
+berühmt		Adjektiv: berühmt für + Akk.	مشهور	famous
 beschleunigen	beschleunigt	Verb: er beschleunigt, beschleunigte, hat beschleunigt	يسرّع	to speed up
 beschränken		Verb: er beschränkt, beschränkte, hat beschränkt	يقيّد	to restrict
 besetzen		Verb: er besetzt, besetzte, hat besetzt	يشغل (مكان)	to fill
-gut	besserem,besseres	Adjektiv (besser)	جيد	good
+gut	besserem,besseres	Adjektiv: gut, besser, am besten (Gegenteil: schlecht)	جيد	good
 bestehen	bestandener	Verb: er besteht, bestand, hat bestanden (eine Prüfung bestehen)	ينجح	to pass
 betreffen		Verb: es betrifft, betraf, hat betroffen	يخص	to concern
 bewirken		Verb: er bewirkt, bewirkte, hat bewirkt	يحقق / يسبّب	to bring about
-bewusst	bewusster	Adjektiv	بوعي	conscious(ly)
+bewusst	bewusster	Adjektiv: sich einer Sache (Gen.) bewusst sein	بوعي	conscious(ly)
 bezahlbar	bezahlbarem,bezahlbaren	Adjektiv	في المتناول	affordable
 beziehen	bezogen	Verb: er bezieht, bezog, hat bezogen	يحصل على / يرتبط بـ	to receive; to relate
 bilden		Verb: er bildet, bildete, hat gebildet	يشكّل	to form
@@ -559,7 +559,7 @@ deutlich	deutliche	Adjektiv	واضح / بشكل ملحوظ	clear(ly)
 digital	digitalen	Adjektiv	رقمي	digital
 dreieinhalb		Zahl	ثلاثة ونصف	three and a half
 dual	duale,dualen	Adjektiv	مزدوج	dual
-dunkel	dunkler	Adjektiv	داكن / مظلم	dark
+dunkel	dunkler	Adjektiv: dunkel, dunkler, am dunkelsten (Gegenteil: hell)	داكن / مظلم	dark
 durchaus		Adverb	تمامًا / عادي جدًا	certainly
 durchlaufen		Verb: er durchläuft, durchlief, hat durchlaufen	يمر بـ	to go through
 durchs		durch + das	خلال	through the
@@ -568,7 +568,7 @@ ehrenamtlich	ehrenamtlicher	Adjektiv	تطوعي	voluntary
 ehrlich	ehrliche	Adjektiv	صريح	honest
 eigen	eigenem	Adjektiv	خاص	own
 eigentlich	eigentliche	Adjektiv	الحقيقي / في الحقيقة	actual(ly)
-einfach	einfachere	Adjektiv	بسيط	simple
+einfach	einfachere	Adjektiv: einfach, einfacher, am einfachsten (Gegenteil: schwierig)	بسيط	simple
 einführen	eingeführt,einzuführen	Verb: er führt ein, führte ein, hat eingeführt	يدخّل (نظام)	to introduce
 einsetzen	eingesetzt	Verb: er setzt sich ein, setzte sich ein, hat sich eingesetzt (für + Akk.)	يدافع عن / يبدأ	to stand up for; to set in
 einheitlich	einheitliche	Adjektiv	موحّد	uniform
@@ -578,7 +578,7 @@ einspringen		Verb: er springt ein, sprang ein, ist eingesprungen	يسد مكان
 emotional	emotionale	Adjektiv	عاطفي	emotional
 empfehlen	empfohlene	Verb: er empfiehlt, empfahl, hat empfohlen	ينصح	to recommend
 engagieren		Verb: er engagiert sich, engagierte sich, hat sich engagiert (für + Akk.)	يشارك / يتطوع	to get involved
-eng	engstem	Adjektiv	ضيق	narrow
+eng	engstem	Adjektiv: eng, enger, am engsten (Gegenteil: weit, breit)	ضيق	narrow
 entgegenwirken	entgegenzuwirken	Verb: er wirkt entgegen, wirkte entgegen, hat entgegengewirkt (+ Dativ)	يواجه	to counteract
 entlasten	entlastet	Verb: er entlastet, entlastete, hat entlastet	يخفف الحمل	to relieve
 entmutigen		Verb: er entmutigt, entmutigte, hat entmutigt	يحبط	to discourage
@@ -605,7 +605,7 @@ ausfallen	fielen	Verb: es fällt aus, fiel aus, ist ausgefallen (positiv ausfall
 fleischfrei	fleischfreie,fleischfreien	Adjektiv	من دون لحم	meat-free
 folgen	folgte	Verb: er folgt, folgte, ist gefolgt (+ Dativ)	يتبع	to follow
 fortsetzen	fortsetzt	Verb: er setzt fort, setzte fort, hat fortgesetzt	يكمّل	to continue
-freundlich	freundliches	Adjektiv	ودود	friendly
+freundlich	freundliches	Adjektiv (Gegenteil: unfreundlich)	ودود	friendly
 fünft	fünfte	Ordinalzahl	الخامس	fifth
 fürchten	fürchteten	Verb: er fürchtet, fürchtete, hat gefürchtet	يخاف	to fear
 füreinander		Adverb	لبعض	for each other
@@ -627,28 +627,28 @@ tun	getan	Verb: er tut, tat, hat getan	يعمل	to do
 wissen	gewusst	Verb: er weiß, wusste, hat gewusst	يعرف	to know
 gezielt		Adjektiv	مقصود / موجّه	targeted
 zählen	gezählt	Verb: er zählt, zählte, hat gezählt	يُعدّ / يُحسب	to count
-gleich	gleichem,gleichen	Adjektiv	نفس الـ	same
+gleich	gleichem,gleichen	Adjektiv (Gegenteil: verschieden, unterschiedlich)	نفس الـ	same
 gleichmäßig		Adjektiv	بانتظام	evenly
 grammatisch	grammatische	Adjektiv	نحوي	grammatical
-grob		Adjektiv	تقريبًا	roughly
+grob		Adjektiv: grob, gröber, am gröbsten (Gegenteil: fein)	تقريبًا	roughly
 grundlegend		Adjektiv	جذري	fundamental
 grundsätzlich		Adjektiv	من حيث المبدأ	in principle
-groß	größere	Adjektiv	كبير	big
+groß	größere	Adjektiv: groß, größer, am größten (Gegenteil: klein)	كبير	big
 halb	halben	Adjektiv	نصف	half
 handlungsfähig		Adjektiv	قادر على التصرف	able to act
 heftig	heftige	Adjektiv	شديد	fierce
 herrschen	herrscht	Verb: es herrscht, herrschte, hat geherrscht	يسود	to prevail
 hinter		Präposition	خلف	behind
 historisch	historischer	Adjektiv	تاريخي	historical
-hoch	hohem,hoher,höherem,höherer,höheres	Adjektiv	مرتفع	high
+hoch	hohem,hoher,höherem,höherer,höheres	Adjektiv: hoch, höher, am höchsten; vor dem Nomen „hoh-“: der hohe Preis (Gegenteil: niedrig)	مرتفع	high
 händeringend		Adverb	بيأس	desperately
 haben	hätten	Verb: er hat, hatte, hat gehabt	عنده	to have
-häufig	häufige	Adjektiv	متكرر	frequent
+häufig	häufige	Adjektiv: häufig, häufiger, am häufigsten (Gegenteil: selten)	متكرر	frequent
 hören	höre,hörendes	Verb: er hört, hörte, hat gehört	يسمع	to hear
 idealerweise		Adverb	في الأحسن	ideally
 identifizieren		Verb: er identifiziert sich, identifizierte sich, hat sich identifiziert (mit + Dat.)	يثبت هويته	to identify
 ihrerseits		Adverb	من ناحيتها	for her part
-indirekt	indirekte	Adjektiv	غير مباشر	indirect
+indirekt	indirekte	Adjektiv (Gegenteil: direkt)	غير مباشر	indirect
 individuell	individuelle	Adjektiv	فردي	individual
 interessieren	interessiert	Verb: er interessiert sich, interessierte sich, hat sich interessiert (für + Akk.)	يهتم بـ	to be interested
 international	internationalen	Adjektiv	دولي	international
@@ -664,7 +664,7 @@ konsequent	konsequente	Adjektiv	ثابت / حازم	consistent
 konstruktiv	konstruktives	Adjektiv	بنّاء	constructive
 konzentriert	konzentrierte	Adjektiv	مركّز	concentrated
 kritisieren	kritisierten	Verb: er kritisiert, kritisierte, hat kritisiert	ينتقد	to criticise
-kurzfristig	kurzfristige	Adjektiv	قصير المدى	short-term
+kurzfristig	kurzfristige	Adjektiv (Gegenteil: langfristig)	قصير المدى	short-term
 können	könne,könnten	Verb: er kann, konnte, hat gekonnt	يستطيع	can
 landen	landet	Verb: er landet, landete, ist gelandet	يصل / يهبط	to land
 lassen	lasse	Verb: er lässt, ließ, hat gelassen	يترك / يجعل	to let
@@ -675,7 +675,7 @@ lernen	lernte	Verb: er lernt, lernte, hat gelernt	يتعلم	to learn
 loben	lobt	Verb: er lobt, lobte, hat gelobt	يمدح	to praise
 lokal	lokalen	Adjektiv	محلي	local
 ländlich	ländlichen	Adjektiv	ريفي	rural
-lang	längere,längeren	Adjektiv	طويل	long
+lang	längere,längeren	Adjektiv: lang, länger, am längsten (Gegenteil: kurz)	طويل	long
 löschen		Verb: er löscht, löschte, hat gelöscht	يطفئ	to extinguish
 auslösen	löste	Verb: er löst aus, löste aus, hat ausgelöst	يسبّب	to trigger
 mahnen	mahnt	Verb: er mahnt, mahnte, hat gemahnt	يحذّر	to warn
@@ -693,7 +693,7 @@ nachdenklich		Adjektiv	متأمّل	thoughtful
 nachfragen	nachfragt	Verb: er fragt nach, fragte nach, hat nachgefragt (bei + Dat.)	يعاود السؤال	to ask
 nahezu		Adverb	تقريبًا	almost
 niederdeutsch	niederdeutschen	Adjektiv	من شمال ألمانيا	Low German
-niedrig	niedrige	Adjektiv	منخفض	low
+niedrig	niedrige	Adjektiv (Gegenteil: hoch)	منخفض	low
 nimmer		Adverb (süddeutsch: nicht mehr)	لم يعد	no more
 oberdeutsch	oberdeutschen	Adjektiv	من جنوب ألمانيا	Upper German
 ohnehin		Adverb	على أي حال	anyway
@@ -725,12 +725,12 @@ schier	schiere	Adjektiv	مجرد	sheer
 vorschlagen	schlagen	Verb: er schlägt vor, schlug vor, hat vorgeschlagen	يقترح	to suggest
 schlicht		Adverb	ببساطة	simply
 schmerzhaft		Adjektiv	مؤلم	painful(ly)
-schriftlich	schriftlichen	Adjektiv	مكتوب	written
+schriftlich	schriftlichen	Adjektiv (Gegenteil: mündlich)	مكتوب	written
 schätzen	schätze,schätzt	Verb: er schätzt, schätzte, hat geschätzt	يقدّر	to appreciate
 sechst	sechste	Ordinalzahl	السادس	sixth
 selbstironisch		Adjektiv	يسخر من نفسه	self-deprecating
 sensibel	sensibles	Adjektiv	حساس	sensitive
-sichtbar		Adjektiv	واضح / ظاهر	visible
+sichtbar		Adjektiv (Gegenteil: unsichtbar)	واضح / ظاهر	visible
 signalisieren	signalisiert	Verb: er signalisiert, signalisierte, hat signalisiert	يوصّل رسالة	to signal
 skeptisch		Adjektiv	متشكك	sceptical
 sodass		Konjunktion	بحيث	so that
@@ -755,7 +755,7 @@ unangemessen		Adjektiv	غير مناسب	inappropriate
 unbesetzt		Adjektiv	خالٍ	vacant
 unklar		Adjektiv	غير واضح	unclear
 unrealistisch		Adjektiv	غير واقعي	unrealistic
-unsicher	unsicheren	Adjektiv	غير مضمون	uncertain
+unsicher	unsicheren	Adjektiv (Gegenteil: sicher)	غير مضمون	uncertain
 untergehen		Verb: es geht unter, ging unter, ist untergegangen	يضيع	to get lost
 unterrichten		Verb: er unterrichtet, unterrichtete, hat unterrichtet	يدرّس	to teach
 unterstützen	unterstützt	Verb: er unterstützt, unterstützte, hat unterstützt	يدعم	to support
@@ -788,9 +788,9 @@ verweisen		Verb: er verweist, verwies, hat verwiesen (auf + Akk.)	يشير إل�
 verzweifelt		Adjektiv	يائس	desperate(ly)
 verzögern	verzögert	Verb: es verzögert sich, verzögerte sich, hat sich verzögert	يتأخر	to delay
 verändern		Verb: er verändert sich, veränderte sich, hat sich verändert	يتغيّر	to change
-viel	vieler	Adjektiv	كثير	many
+viel	vieler	Adjektiv: viel, mehr, am meisten (Gegenteil: wenig)	كثير	many
 viral	virales	Adjektiv	منتشر	viral
-voll	vollen,voller	Adjektiv	ممتلئ / كامل	full
+voll	vollen,voller	Adjektiv (Gegenteil: leer)	ممتلئ / كامل	full
 vollziehen	vollzogen	Verb: er vollzieht, vollzog, hat vollzogen	ينفّذ	to carry out
 vorab		Adverb	مقدّمًا	beforehand
 vorbereiten	vorbereitete	Verb: er bereitet vor, bereitete vor, hat vorbereitet (auf + Akk.)	يحضّر	to prepare
@@ -809,7 +809,7 @@ wehen	weht	Verb: er weht, wehte, hat geweht (der Wind weht)	يهب	to blow
 weiter	weiteren,weiteres	Adjektiv	آخر / إضافي	further
 weitgehend		Adverb	إلى حد كبير	largely
 wenden		Verb: er wendet ein, wandte ein, hat eingewandt (einwenden)	يعترض	to object
-wenig	wenigen	Adjektiv	قليل	few
+wenig	wenigen	Adjektiv: wenig, weniger, am wenigsten (Gegenteil: viel)	قليل	few
 widerstandsfähig	widerstandsfähiger	Adjektiv	صامد	resilient
 wiederholen	wiederholte	Verb: er wiederholt sich, wiederholte sich, hat sich wiederholt	يتكرر	to repeat
 wiederum		Adverb	من ناحيتهم	in turn
@@ -838,6 +838,6 @@ zusätzlich	zusätzliches	Adjektiv	إضافي	additional
 überschüssig	überschüssige	Adjektiv	زيادة	surplus
 übertragen		Verb: er überträgt, übertrug, hat übertragen	ينقل / يطبّق على	to transfer
 überwiegend		Adverb	في الغالب	mostly
-überzeugt		Adjektiv	مقتنع	convinced
+überzeugt		Adjektiv: überzeugt von + Dat.	مقتنع	convinced
 anfühlen	anfühlt,fühlt an	Verb: es fühlt sich an, fühlte sich an, hat sich angefühlt	يبدو (إحساسه)	to feel
 kulturübergreifend		Adjektiv	بين كل الثقافات	across cultures

@@ -216,7 +216,7 @@ Netzwerken	Netzwerk	das Netzwerk, -e	شبكة	network
 Notaufnahme	Notaufnahmen	die Notaufnahme, -n	الطوارئ في المستشفى	A&E, emergency room
 Noten	Note	die Note, -n	درجة	mark, grade
 Notfall	Notfälle	der Notfall, -fälle	حالة طوارئ	emergency
-nützlich	Nützliche,nützliche	Adjektiv	مفيد	useful
+nützlich	Nützliche,nützliche	Adjektiv (Gegenteil: nutzlos)	مفيد	useful
 Ordnung		in Ordnung	حسنًا / على ما يرام	order; okay
 Organisation		die Organisation, -en	منظمة	organisation
 Partys	Party	die Party, -s	حفلة	parties
@@ -323,7 +323,7 @@ angreifen	angegriffen	Verb: er greift an, griff an, hat angegriffen	يهاجم	t
 ans		an + das	إلى الـ	to the
 anschauen	schaut an	Verb: er schaut an, schaute an, hat angeschaut	ينظر إلى	to look at
 ansprechen	spricht an,angesprochen	Verb: er spricht an, sprach an, hat angesprochen	يفتح موضوع	to raise (a subject)
-arm	arme,armen	Adjektiv	فقير	poor
+arm	arme,armen	Adjektiv: arm, ärmer, am ärmsten (Gegenteil: reich)	فقير	poor
 aufnehmen	aufgenommen,nimmt auf	Verb: er nimmt auf, nahm auf, hat aufgenommen	يقبل (في مكان)	to admit
 aufstellen	aufzustellen,stellt auf	Verb: Regeln aufstellen	يضع (قواعد)	to set up
 ausschließen	ausgeschlossen	Verb: er schließt aus, schloss aus, hat ausgeschlossen	يستبعد	to exclude
@@ -333,7 +333,7 @@ auswählen	wählt aus	Verb: er wählt aus, wählte aus, hat ausgewählt	يختا
 außerhalb		Präposition + Gen.	في الخارج	outside of
 behalten	behält	Verb: er behält, behielt, hat behalten	يحتفظ بـ	to keep
 beliebten		beliebt	مشهور	popular
-bequem		Adjektiv	مريح	comfortable
+bequem		Adjektiv (Gegenteil: unbequem)	مريح	comfortable
 vorbereiten	bereitet vor	Verb: er bereitet sich vor	يحضّر	to prepare
 besprechen	bespricht	Verb: er bespricht	يناقش	to discuss
 betonen	betont	Verb: er betont, betonte, hat betont	يؤكّد	to stress
@@ -374,7 +374,7 @@ gestresst		Adjektiv	متوتر	stressed
 teilen	geteilt,teilt	Verb: er teilt, teilte, hat geteilt	يشارك / يقسم	to share
 wählen	gewählt	Verb: er wählt, wählte, hat gewählt	ينتخب / يختار	to choose, to elect
 giftig		Adjektiv	سام	poisonous
-groß	größte	Adjektiv	كبير	big
+groß	größte	Adjektiv: groß, größer, am größten (Gegenteil: klein)	كبير	big
 gründen		Verb: er gründet	يؤسّس	to found
 handyfreie	handyfrei	Adjektiv	بدون هاتف	phone-free
 herausfinden		Verb: er findet heraus, fand heraus, hat herausgefunden	يكتشف	to find out
@@ -387,11 +387,11 @@ investieren		Verb: er investiert, investierte, hat investiert	يستثمر	to in
 jemand		Pronomen	شخص ما	somebody
 klimaneutral		Adjektiv	محايد مناخيًا	climate-neutral
 knüpfen		Verb: er knüpft, knüpfte, hat geknüpft (Kontakte knüpfen)	يعمل (علاقات)	to make (contacts)
-krank	kranke	Adjektiv	مريض	ill
+krank	kranke	Adjektiv: krank, kränker, am kränksten (Gegenteil: gesund)	مريض	ill
 krankenversichert		Adjektiv	عنده تأمين صحي	health-insured
 kritisieren	kritisiert	Verb: er kritisiert, kritisierte, hat kritisiert	ينتقد	to criticise
 landen		Verb: es landet	ينتهي في / يهبط	to land, to end up
-langfristig	langfristigen	Adjektiv	طويل المدى	long-term
+langfristig	langfristigen	Adjektiv (Gegenteil: kurzfristig)	طويل المدى	long-term
 lebensgefährlich		Adjektiv	خطر على الحياة	life-threatening
 legen		Verb: er legt, legte, hat gelegt	يضع	to put
 lehnen		Verb: er lehnt sich, lehnte sich, hat sich gelehnt (an + Akk.)	يسند	to lean
@@ -405,8 +405,8 @@ nachts		Adverb	ليلًا	at night
 nutzen	nützt	Verb: er nutzt	يستفيد / يستخدم	to use
 nötig		Adjektiv	ضروري	necessary
 obwohl		Konjunktion	مع أنّ	although
-offen		Adjektiv	مفتوح / صريح	open
-optimistisch		Adjektiv	متفائل	optimistic
+offen		Adjektiv (Gegenteil: geschlossen, zu)	مفتوح / صريح	open
+optimistisch		Adjektiv (Gegenteil: pessimistisch)	متفائل	optimistic
 ordentlich		Adjektiv	منظّم	tidy
 organisieren		Verb: er organisiert, organisierte, hat organisiert	ينظّم	to organise
 paar		ein paar	بضعة / عدة	a few
@@ -435,13 +435,13 @@ ständig		Adjektiv	باستمرار / دائمًا	constantly
 tagelang		Adverb	أيام	for days
 total		Adverb	تمامًا	totally
 trainieren	trainiert	Verb: er trainiert, trainierte, hat trainiert	يدرّب / يتمرّن	to train, to coach
-trocken	trockener	Adjektiv	جاف	dry
+trocken	trockener	Adjektiv: trocken, trockener, am trockensten (Gegenteil: nass)	جاف	dry
 täglich		Adjektiv	يومي	daily
-unangenehm		Adjektiv	غير مريح / محرج	unpleasant
-unfreundlich		Adjektiv	غير ودود	unfriendly
-unmöglich		Adjektiv	مستحيل	impossible
+unangenehm		Adjektiv (Gegenteil: angenehm)	غير مريح / محرج	unpleasant
+unfreundlich		Adjektiv (Gegenteil: freundlich)	غير ودود	unfriendly
+unmöglich		Adjektiv (Gegenteil: möglich)	مستحيل	impossible
 unpünktlich		Adjektiv	غير ملتزم بالمواعيد	unpunctual
-unsicher		Adjektiv	غير متأكد	unsure
+unsicher		Adjektiv (Gegenteil: sicher)	غير متأكد	unsure
 unter		Präposition	تحت / أسفل	under
 unterwegs		Adverb	في الطريق	on the way
 verbieten		Verb: er verbietet	يمنع	to forbid
@@ -459,8 +459,8 @@ völlig	völlige	Adverb	تمامًا	completely
 wahrscheinlich		Adverb	غالبًا	probably
 waschen		Verb: er wäscht, wusch, hat gewaschen	يغسل	to wash
 weglegen		Verb: er legt weg, legte weg, hat weggelegt	يضع جانبًا	to put away
-weich	weichem	Adjektiv	طري	soft
-weit	weite	Adjektiv	بعيد	far
+weich	weichem	Adjektiv (Gegenteil: hart)	طري	soft
+weit	weite	Adjektiv: weit, weiter, am weitesten (Gegenteil: nah)	بعيد	far
 weiterführende		weiterführende Schule	المدرسة الإعدادية/الثانوية	secondary school
 weiterhin		Adverb	ما زال / رغم ذلك	still
 weiterspielen		Verb: er spielt weiter, spielte weiter, hat weitergespielt	يواصل اللعب	to keep playing
@@ -469,10 +469,10 @@ zeitnah		Adjektiv	بسرعة	promptly
 zerstören	zerstörte	Verb: er zerstört, zerstörte, hat zerstört	يدمّر	to destroy
 zuhören		Verb: er hört zu, hörte zu, hat zugehört (+ Dativ)	يسمع (باهتمام)	to listen
 Übergabe		die Übergabe, -n	تسليم الوردية	handover
-ähnlich	ähnliche	Adjektiv	شبه	similar
+ähnlich	ähnliche	Adjektiv: jemandem ähnlich (Dat.)	شبه	similar
 ärgern	ärgere	Verb: er ärgert sich, ärgerte sich, hat sich geärgert (über + Akk.)	يتضايق	to get annoyed
 ärztlich	ärztlichen	Adjektiv	طبي	medical
-öffentlich	öffentliche, öffentlicher, öffentlichen	Adjektiv	عام	public
+öffentlich	öffentliche, öffentlicher, öffentlichen	Adjektiv (Gegenteil: privat)	عام	public
 überfüllt		Adjektiv	مزدحم جدًا	overcrowded
 übernehmen		Verb: er übernimmt, übernahm, hat übernommen	يتحمّل	to take on
 überweisen	überweist	Verb: er überweist, überwies, hat überwiesen (an / auf + Akk.)	يحوّل	to refer, to transfer
