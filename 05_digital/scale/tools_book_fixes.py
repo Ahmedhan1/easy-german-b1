@@ -7,7 +7,7 @@
 The books in KV stay as they are: the Worker puts the corrections in when it hands a book out (src/book-fixes.js, cleanBook).
 Each correction names the film, the place in the chapter, the old value and the new one; where the old value is not found nothing changes.
 """
-import json, os, sys
+import json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, "..", "..")
 OUT = os.path.join(HERE, "src", "book-fixes.js")
 W2 = ("viewing_tasks", "second_watch", "items")
@@ -42,6 +42,8 @@ B1 = [(ep, (*ex(3), i, "t"), old, new) for ep, i, old, new in TIMES] + [(ep, (*W
     (53, (*ex(8), 1, "explain"), "wiegen – wog – gewogen.", "Gewicht: wiegen – wog – gewogen. (Ein Baby in den Schlaf wiegen: wiegte – gewiegt.)"),
     # the quotation did not contain the word that was asked
     (175, (*ex(2), 2, "q"), "Was bedeutet „aufteilen“ in diesem Satz? „dass wir da alle wohnen können“", "Was bedeutet „aufteilen“ in diesem Satz? „und teilt die Wohnung so auf“"),
+    (81, (*ex(7), 2, "words"), ["seit klein auf.", "Ich", "das Lied", "kenne"], ["von klein auf.", "Ich", "das Lied", "kenne"]),
+    (81, (*ex(7), 2, "answer"), "Ich kenne das Lied seit klein auf.", "Ich kenne das Lied von klein auf."),
     # explanations
     (50, (*ex(8), 0, "explain"), "von + Dativ = gesprochen.", "von + Dativ = gesprochen. Auch „der Schlüsselbund der Lehrerin“ (Genitiv) ist richtig; das schreibt man eher."),
     (50, (*ex(8), 1, "explain"), "von + Dativ.", "von + Dativ = gesprochen. Auch „das Training der Mannschaft“ (Genitiv) ist richtig; das schreibt man eher."),
@@ -54,7 +56,33 @@ KV_ONLY = [
     ("nwssCpXoe-4", (*W2, 2, "answer"), 1, 0),                                      # volume 6, chapter 23: the menu lists all allergens
     ("bc3UYGFE8DI", ("vocabulary", "v02", "example_video", "t"), 36, 23),            # volume 9, chapter 3: "Brötchen"
     ("FR-9-KIeG_U", ("grammar", "g1", "examples_video", 0, "t"), 322, 354),          # volume 12, chapter 15: the sentence with "das"
+    ("D91icSuPYQ4", (*W2, 2, "q"), "Welcher Tee ist im Angebot?", "Was ist mit dem Tee im Angebot?"),   # volume 1, chapter 6: the answers name the discount, not a tea
+    ("ICLSrYVSYzs", (*W2, 1, "q"), "Was steht immer nach einem langen Vokal?", "Was zeigt immer: Der Vokal davor ist lang?"),   # volume 11, chapter 10: long vowels also stand before other letters
+    # a second answer that is right as well
+    ("vb7QLpew5Bo", (*ex(5), 1, "answers"), ["dass"], ["dass", "wenn"]),             # "Es ist höflicher, wenn man klopft."
+    ("vb7QLpew5Bo", (*ex(5), 1, "explain"), "Information nach „Es ist höflicher“ → dass.", "Nach „Es ist höflicher“ steht dass. Auch wenn ist richtig: Es ist höflicher, wenn man klopft."),
+    ("2uFBU_gQGxk", (*ex(5), 1, "answers"), ["im"], ["im", "am"]),
+    ("2uFBU_gQGxk", (*ex(5), 1, "explain"), "der Kiosk → in + dem = im", "der Kiosk → in + dem = im. Auch am Kiosk ist richtig."),
+    ("cythVHoNxbA", (*ex(4), 1, "answers"), ["das"], ["das", "was"]),
+    ("cythVHoNxbA", (*ex(4), 1, "explain"), "etwas", "Nach etwas steht was oder das."),
+    ("FR-9-KIeG_U", (*ex(4), 0, "answers"), ["was"], ["was", "das"]),
+    ("FR-9-KIeG_U", (*ex(4), 0, "explain"), "nach etwas", "Nach etwas steht was; das hört und liest man auch."),
+    ("FR-9-KIeG_U", (*ex(4), 2, "answers"), ["was"], ["was", "das"]),
+    ("FR-9-KIeG_U", (*ex(4), 2, "explain"), "nach nichts", "Nach nichts steht was; das hört und liest man auch."),
+    ("CgLlfSpCJJE", (*ex(5), 2, "answers"), ["das"], ["das", "was"]),
+    ("CgLlfSpCJJE", (*ex(5), 2, "explain"), "Relativ", "Relativsatz: Nach etwas steht das oder was."),
+    ("ytmr2aU5HNY", (*ex(5), 1, "answers"), ["Deutschen"], ["Deutschen", "Deutsche"]),
+    ("ytmr2aU5HNY", (*ex(5), 1, "explain"), "wir Deutschen", "wir Deutschen; auch wir Deutsche ist richtig."),
+    # sentences that made no sense
+    ("paIiikWpnok", (*ex(4), 1, "q"), "Ich ___ 50 Gebühren zahlen. (müssen)", "Ich ___ viele Gebühren zahlen. (müssen)"),
+    ("_mS0EV3laEk", (*ex(8), 2, "q"), "___ der", "___ Bekannte (ein Mann)"),
+    ("hVH0waLVCyY", (*ex(8), 0, "q"), "___ mentale", "___ mentale Gesundheit"),
+    ("koU6EDBGSQQ", (*ex(8), 0, "q"), "___ der", "___ Zugezogene (ein Mann)"),
+    ("qh9g-cIRo2o", (*ex(8), 0, "q"), "___ der", "___ Obdachlose (ein Mann)"),
+    ("PkuuMLiItWQ", (*ex(8), 3, "q"), "___ der", "___ Vorgesetzte (ein Mann)"),
 ]
+
+def bare(s): return re.sub(r"\s+", " ", re.sub(r"""[.!?,;:„“"'’]""", "", s.lower())).strip()
 
 def step(o, k):
     if isinstance(o, dict): return o.get(k)
@@ -74,8 +102,11 @@ def main(check):
         o[path[-1]] = new
         ind = len(raw.split("\n")[1]) - len(raw.split("\n")[1].lstrip()) if "\n" in raw.strip() else None
         open(f, "w", encoding="utf-8").write(json.dumps(d, ensure_ascii=False, indent=ind) + ("\n" if raw.endswith("\n") else ""))
+    orders = {}
+    for l in open(os.path.join(HERE, "book_orders.txt"), encoding="utf-8"):
+        if " = " in l and not l.startswith("#"): a, b = l.strip().split(" = "); orders[bare(a)] = b.split(" | ")
     fixes += [[v, *path_out(p), old, new] for v, p, old, new in KV_ONLY]
-    js = "// written by tools_book_fixes.py – do not edit by hand. [film, path in the chapter, old value, new value]\nexport const BOOK_FIXES = [\n" + "".join("  " + json.dumps(x, ensure_ascii=False) + ",\n" for x in fixes) + "];\n" + APPLY
+    js = "// written by tools_book_fixes.py – do not edit by hand. [film, path in the chapter, old value, new value]\nexport const BOOK_FIXES = [\n" + "".join("  " + json.dumps(x, ensure_ascii=False) + ",\n" for x in fixes) + "];\n// other correct orders of the word cards (book_orders.txt)\nexport const BOOK_ORDERS = {\n" + "".join("  " + json.dumps(k, ensure_ascii=False) + ": " + json.dumps(v, ensure_ascii=False) + ",\n" for k, v in orders.items()) + "};\n" + APPLY
     if check:
         if not os.path.exists(OUT) or open(OUT, encoding="utf-8").read() != js: bad.append("src/book-fixes.js")
         if bad: sys.exit("out of date, run tools_book_fixes.py: " + ", ".join(bad))
@@ -94,6 +125,55 @@ export const fixChapters = (chapters, fixes = BOOK_FIXES) => {
       if (!c || film !== c.video_id) continue;
       const o = path.slice(0, -1).reduce(step, c), last = path[path.length - 1];
       if (o && same(o[last], old)) { o[last] = neu; n++; }
+    }
+  }
+  return n;
+};
+// the sentence of the film at that moment as the explanation: for the questions of the two viewings, which have none, and
+// for the statements whose explanation is only a time ("t 76")
+const SCENE = 170, mmss = (t) => Math.floor(t / 60) + ":" + String(t % 60).padStart(2, "0");
+export const tellScenes = (chapters) => {
+  let n = 0;
+  for (const c of chapters) {
+    const T = (c && Array.isArray(c.transcript) ? c.transcript : []).filter((x) => x && x.t != null);
+    if (!T.length) continue;
+    const scene = (t) => {
+      let i = 0, s = "";
+      while (i + 1 < T.length && +T[i + 1].t <= t) i++;
+      for (; i < T.length && (s.length < 60 || s.length + String(T[i].de || T[i].text || "").length <= SCENE); i++) s += (s && " ") + String(T[i].de || T[i].text || "").trim();
+      return s && "Im Film bei " + mmss(t) + ": „" + (s.length > 2 * SCENE ? s.slice(0, 2 * SCENE).replace(/\\s+\\S*$/, "") + " …" : s) + "“";
+    };
+    const tell = (x, t) => { const s = scene(+t); if (s) { x.explain = s; n++; } };
+    for (const k of ["first_watch", "second_watch"]) for (const x of (c.viewing_tasks && c.viewing_tasks[k] && c.viewing_tasks[k].items) || []) if (!x.explain && x.t != null) tell(x, x.t);
+    for (const e of c.exercises || []) for (const x of e.items || []) { const m = /^t (\\d+)$/.exec(x.explain || ""); if (m) tell(x, m[1]); }
+  }
+  return n;
+};
+// Word cards: a sign on the wrong card ("du?" in "Wofür interessierst du dich?") moves to where the answer has it. The places
+// of the cards stay, because the notebook keeps them. Then the other correct orders, and nouns with two genders.
+const bare = (s) => String(s).toLowerCase().replace(/[.!?,;:„“"'’]/g, "").replace(/\\s+/g, " ").trim();
+const TWO = { Paprika: "die", Joghurt: "das", Sakko: "der", Tattoo: "der", Keks: "das", Smalltalk: "das", Fremde: "die", Freiwillige: "die" };
+export const openAnswers = (chapters, orders = BOOK_ORDERS) => {
+  let n = 0;
+  for (const c of chapters) for (const e of (c && c.exercises) || []) for (const x of e.items || []) {
+    if (e.type === "order" && Array.isArray(x.words)) {
+      const ans = " " + String(x.answer) + " ", low = ans.toLowerCase();
+      if (x.words.some((w) => bare(w) && /[.!?,;:]$/.test(w) && !low.includes(" " + w.toLowerCase() + " "))) {
+        const used = [], neu = x.words.map((w) => {
+          const b = w.replace(/[.!?,;:]+$/, ""), k = b.toLowerCase();
+          for (let i = low.indexOf(" " + k); i >= 0; i = low.indexOf(" " + k, i + 1)) {
+            const m = /^[.!?,;:]*(?= )/.exec(ans.slice(i + 1 + k.length));
+            if (m && !used.includes(i)) { used.push(i); return b + m[0]; }
+          }
+          return null;
+        });
+        if (!neu.includes(null)) { x.words = neu; n++; }
+      }
+      const more = orders[bare(x.answer)];
+      if (more) { const have = [x.answer, ...(x.alt || [])].map(bare), add = more.filter((a) => !have.includes(bare(a))); if (add.length) { x.alt = [...(x.alt || []), ...add]; n++; } }
+    } else if (e.type === "gap") {
+      const m = /^___ (\\S+)$/.exec(x.q || ""), o = m && TWO[m[1]], a = o && [].concat(...x.answers);
+      if (o && !a.includes(o)) { x.explain = (x.explain ? x.explain + ". " : "") + "Richtig ist " + a[0] + " oder " + o + " " + m[1] + "."; x.answers = [a[0], o]; n++; }
     }
   }
   return n;

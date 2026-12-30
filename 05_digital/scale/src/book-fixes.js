@@ -44,6 +44,8 @@ export const BOOK_FIXES = [
   ["wtLgcx2jQb4", ["exercises", "8", "items", 1, "q"], "Präteritum von „wiegen“ (sie):", "Präteritum von „wiegen“ (Gewicht, sie):"],
   ["wtLgcx2jQb4", ["exercises", "8", "items", 1, "explain"], "wiegen – wog – gewogen.", "Gewicht: wiegen – wog – gewogen. (Ein Baby in den Schlaf wiegen: wiegte – gewiegt.)"],
   ["m9rk87XbqhY", ["exercises", "2", "items", 2, "q"], "Was bedeutet „aufteilen“ in diesem Satz? „dass wir da alle wohnen können“", "Was bedeutet „aufteilen“ in diesem Satz? „und teilt die Wohnung so auf“"],
+  ["loJO4wLCZIQ", ["exercises", "7", "items", 2, "words"], ["seit klein auf.", "Ich", "das Lied", "kenne"], ["von klein auf.", "Ich", "das Lied", "kenne"]],
+  ["loJO4wLCZIQ", ["exercises", "7", "items", 2, "answer"], "Ich kenne das Lied seit klein auf.", "Ich kenne das Lied von klein auf."],
   ["tdIarhdlFsU", ["exercises", "8", "items", 0, "explain"], "von + Dativ = gesprochen.", "von + Dativ = gesprochen. Auch „der Schlüsselbund der Lehrerin“ (Genitiv) ist richtig; das schreibt man eher."],
   ["tdIarhdlFsU", ["exercises", "8", "items", 1, "explain"], "von + Dativ.", "von + Dativ = gesprochen. Auch „das Training der Mannschaft“ (Genitiv) ist richtig; das schreibt man eher."],
   ["tdIarhdlFsU", ["exercises", "8", "items", 2, "explain"], "von + Name = gesprochen.", "von + Name = gesprochen. Auch „Camillas Flasche“ ist richtig; das schreibt man eher."],
@@ -52,7 +54,194 @@ export const BOOK_FIXES = [
   ["nwssCpXoe-4", ["viewing_tasks", "second_watch", "items", 2, "answer"], 1, 0],
   ["bc3UYGFE8DI", ["vocabulary", "v02", "example_video", "t"], 36, 23],
   ["FR-9-KIeG_U", ["grammar", "g1", "examples_video", 0, "t"], 322, 354],
+  ["D91icSuPYQ4", ["viewing_tasks", "second_watch", "items", 2, "q"], "Welcher Tee ist im Angebot?", "Was ist mit dem Tee im Angebot?"],
+  ["ICLSrYVSYzs", ["viewing_tasks", "second_watch", "items", 1, "q"], "Was steht immer nach einem langen Vokal?", "Was zeigt immer: Der Vokal davor ist lang?"],
+  ["vb7QLpew5Bo", ["exercises", "5", "items", 1, "answers"], ["dass"], ["dass", "wenn"]],
+  ["vb7QLpew5Bo", ["exercises", "5", "items", 1, "explain"], "Information nach „Es ist höflicher“ → dass.", "Nach „Es ist höflicher“ steht dass. Auch wenn ist richtig: Es ist höflicher, wenn man klopft."],
+  ["2uFBU_gQGxk", ["exercises", "5", "items", 1, "answers"], ["im"], ["im", "am"]],
+  ["2uFBU_gQGxk", ["exercises", "5", "items", 1, "explain"], "der Kiosk → in + dem = im", "der Kiosk → in + dem = im. Auch am Kiosk ist richtig."],
+  ["cythVHoNxbA", ["exercises", "4", "items", 1, "answers"], ["das"], ["das", "was"]],
+  ["cythVHoNxbA", ["exercises", "4", "items", 1, "explain"], "etwas", "Nach etwas steht was oder das."],
+  ["FR-9-KIeG_U", ["exercises", "4", "items", 0, "answers"], ["was"], ["was", "das"]],
+  ["FR-9-KIeG_U", ["exercises", "4", "items", 0, "explain"], "nach etwas", "Nach etwas steht was; das hört und liest man auch."],
+  ["FR-9-KIeG_U", ["exercises", "4", "items", 2, "answers"], ["was"], ["was", "das"]],
+  ["FR-9-KIeG_U", ["exercises", "4", "items", 2, "explain"], "nach nichts", "Nach nichts steht was; das hört und liest man auch."],
+  ["CgLlfSpCJJE", ["exercises", "5", "items", 2, "answers"], ["das"], ["das", "was"]],
+  ["CgLlfSpCJJE", ["exercises", "5", "items", 2, "explain"], "Relativ", "Relativsatz: Nach etwas steht das oder was."],
+  ["ytmr2aU5HNY", ["exercises", "5", "items", 1, "answers"], ["Deutschen"], ["Deutschen", "Deutsche"]],
+  ["ytmr2aU5HNY", ["exercises", "5", "items", 1, "explain"], "wir Deutschen", "wir Deutschen; auch wir Deutsche ist richtig."],
+  ["paIiikWpnok", ["exercises", "4", "items", 1, "q"], "Ich ___ 50 Gebühren zahlen. (müssen)", "Ich ___ viele Gebühren zahlen. (müssen)"],
+  ["_mS0EV3laEk", ["exercises", "8", "items", 2, "q"], "___ der", "___ Bekannte (ein Mann)"],
+  ["hVH0waLVCyY", ["exercises", "8", "items", 0, "q"], "___ mentale", "___ mentale Gesundheit"],
+  ["koU6EDBGSQQ", ["exercises", "8", "items", 0, "q"], "___ der", "___ Zugezogene (ein Mann)"],
+  ["qh9g-cIRo2o", ["exercises", "8", "items", 0, "q"], "___ der", "___ Obdachlose (ein Mann)"],
+  ["PkuuMLiItWQ", ["exercises", "8", "items", 3, "q"], "___ der", "___ Vorgesetzte (ein Mann)"],
 ];
+// other correct orders of the word cards (book_orders.txt)
+export const BOOK_ORDERS = {
+  "wie verbringst du deine abende normalerweise": ["Wie verbringst du normalerweise deine Abende"],
+  "ich kann gut mit kindern umgehen": ["Ich kann mit Kindern gut umgehen"],
+  "hast du in deutschland schon freunde gefunden": ["Hast du schon in Deutschland Freunde gefunden", "Hast du schon Freunde in Deutschland gefunden"],
+  "ich wohne seit fünf jahren in berlin": ["In Berlin wohne ich seit fünf Jahren", "Ich wohne in Berlin seit fünf Jahren"],
+  "ich wohne seit zwei jahren in berlin": ["In Berlin wohne ich seit zwei Jahren", "Ich wohne in Berlin seit zwei Jahren"],
+  "ich habe meiner mutter ein kompliment gemacht": ["Meiner Mutter habe ich ein Kompliment gemacht"],
+  "ich bin gespannt auf die antworten": ["Auf die Antworten bin ich gespannt"],
+  "man sollte zeit einplanen": ["Zeit sollte man einplanen"],
+  "das war mir sehr peinlich": ["Mir war das sehr peinlich"],
+  "das beschäftigt mich am meisten": ["Am meisten beschäftigt mich das"],
+  "diese anrufe gehen mir auf den keks": ["Mir gehen diese Anrufe auf den Keks"],
+  "statt fernzusehen lese ich ein buch": ["Ich lese ein Buch, statt fernzusehen"],
+  "mein traumwetter sind 20 grad und sonne": ["20 Grad und Sonne sind mein Traumwetter"],
+  "gesunde ernährung gehört auch dazu": ["Dazu gehört auch gesunde Ernährung", "Auch gesunde Ernährung gehört dazu"],
+  "die hausverwaltung kümmert sich um alles": ["Um alles kümmert sich die Hausverwaltung"],
+  "er behält sein gehalt für sich": ["Sein Gehalt behält er für sich"],
+  "man muss die deckel vorher abnehmen": ["Man muss vorher die Deckel abnehmen", "Vorher muss man die Deckel abnehmen", "Die Deckel muss man vorher abnehmen"],
+  "der müll wird jeden dienstag abgeholt": ["Jeden Dienstag wird der Müll abgeholt"],
+  "bitte den karton vorher zerkleinern": ["Bitte vorher den Karton zerkleinern", "Den Karton bitte vorher zerkleinern"],
+  "die kennen sich nicht untereinander": ["Die kennen sich untereinander nicht", "Untereinander kennen sich die nicht"],
+  "was unternimmst du gern mit freunden": ["Was unternimmst du mit Freunden gern"],
+  "er biegt nach rechts ab": ["Nach rechts biegt er ab"],
+  "die milch läuft in drei tagen ab": ["In drei Tagen läuft die Milch ab"],
+  "janusch hat den abwasch gemacht": ["Den Abwasch hat Janusch gemacht"],
+  "wir ziehen die pedale fest": ["Die Pedale ziehen wir fest"],
+  "mit dieser zange werden wir die bremsen einstellen": ["Die Bremsen werden wir mit dieser Zange einstellen"],
+  "ich pumpe die reifen auf": ["Die Reifen pumpe ich auf"],
+  "das hätten wir uns nie leisten können": ["Nie hätten wir uns das leisten können"],
+  "innerhalb des rings ist es teurer": ["Teurer ist es innerhalb des Rings"],
+  "lisa hat den schlüssel verloren": ["Den Schlüssel hat Lisa verloren"],
+  "ich biete pia einen kaugummi an": ["Pia biete ich einen Kaugummi an", "Einen Kaugummi biete ich Pia an"],
+  "pia roch an der blume": ["An der Blume roch Pia"],
+  "justina lehnt an der säule": ["An der Säule lehnt Justina"],
+  "justina versteckt sich hinter der pflanze": ["Hinter der Pflanze versteckt sich Justina"],
+  "der korb schwebt über dem mülleimer": ["Über dem Mülleimer schwebt der Korb"],
+  "mir fällt jetzt nichts ein": ["Jetzt fällt mir nichts ein"],
+  "im kindergarten habe ich meine beste freundin kennengelernt": ["Meine beste Freundin habe ich im Kindergarten kennengelernt"],
+  "wir erfüllen uns einen traum": ["Einen Traum erfüllen wir uns"],
+  "ich habe erst als aushilfe gearbeitet": ["Erst habe ich als Aushilfe gearbeitet"],
+  "sie will architektin werden": ["Architektin will sie werden"],
+  "mein größter wunsch wäre eine reise nach irland": ["Eine Reise nach Irland wäre mein größter Wunsch"],
+  "ich träume seit jahren von einer ausrüstung": ["Von einer Ausrüstung träume ich seit Jahren"],
+  "ich wünsche mir eine kamera": ["Eine Kamera wünsche ich mir"],
+  "ich lasse meine küche aufbauen": ["Meine Küche lasse ich aufbauen"],
+  "wir haben eine klausur bestanden": ["Eine Klausur haben wir bestanden"],
+  "ich bin mit dem fahrrad unterwegs": ["Mit dem Fahrrad bin ich unterwegs"],
+  "bali ist mein lieblingsort": ["Mein Lieblingsort ist Bali"],
+  "ich bin damit aufgewachsen": ["Damit bin ich aufgewachsen"],
+  "ich genieße das leben": ["Das Leben genieße ich"],
+  "ich fühle mich hier wohl": ["Hier fühle ich mich wohl"],
+  "hier muss keiner hungern": ["Keiner muss hier hungern", "Hungern muss hier keiner"],
+  "sie spricht fließend französisch": ["Sie spricht Französisch fließend", "Französisch spricht sie fließend"],
+  "mein spanisch ist leider verloren gegangen": ["Leider ist mein Spanisch verloren gegangen"],
+  "mit englisch kommt man ganz gut weit": ["Man kommt mit Englisch ganz gut weit"],
+  "das fällt mir schwer": ["Mir fällt das schwer"],
+  "ich kann mir die zeit frei einteilen": ["Die Zeit kann ich mir frei einteilen"],
+  "ich habe gleich feierabend": ["Gleich habe ich Feierabend"],
+  "sie hat ein auslandssemester in spanien gemacht": ["Sie hat in Spanien ein Auslandssemester gemacht", "In Spanien hat sie ein Auslandssemester gemacht", "Ein Auslandssemester hat sie in Spanien gemacht"],
+  "was gefällt ihnen am meisten an den usa": ["Was gefällt Ihnen an den USA am meisten"],
+  "viele deutsche haben vorurteile": ["Vorurteile haben viele Deutsche"],
+  "ich hätte das wissen sollen": ["Das hätte ich wissen sollen"],
+  "ich habe den unterschied gemerkt": ["Den Unterschied habe ich gemerkt"],
+  "ich habe schnell anschluss gefunden": ["Schnell habe ich Anschluss gefunden", "Anschluss habe ich schnell gefunden"],
+  "wir haben die usa einmal mit dem zug durchquert": ["Die USA haben wir einmal mit dem Zug durchquert"],
+  "wir haben 12 stunden aufenthalt in chicago": ["Wir haben in Chicago 12 Stunden Aufenthalt", "In Chicago haben wir 12 Stunden Aufenthalt"],
+  "ich tue dir den gefallen": ["Den Gefallen tue ich dir"],
+  "du machst große fortschritte": ["Große Fortschritte machst du"],
+  "das ist mir peinlich": ["Mir ist das peinlich"],
+  "beim arzt wird gesiezt": ["Gesiezt wird beim Arzt"],
+  "wie lernt man am besten eine fremdsprache": ["Wie lernt man eine Fremdsprache am besten"],
+  "ich habe mir deutsch selbst beigebracht": ["Deutsch habe ich mir selbst beigebracht"],
+  "ich übersetze texte ins italienische": ["Texte übersetze ich ins Italienische", "Ins Italienische übersetze ich Texte"],
+  "das ist mir zu mainstream": ["Mir ist das zu Mainstream"],
+  "ich poste da gar nichts mehr": ["Da poste ich gar nichts mehr"],
+  "ich lade die app herunter": ["Die App lade ich herunter"],
+  "ich mache schluss für heute": ["Ich mache für heute Schluss", "Für heute mache ich Schluss"],
+  "in sechs wochen ist bundestagswahl": ["Bundestagswahl ist in sechs Wochen"],
+  "er gibt immer seinen senf dazu": ["Immer gibt er seinen Senf dazu"],
+  "hier darf man nicht rauchen": ["Man darf hier nicht rauchen"],
+  "fast wäre ich gestolpert": ["Ich wäre fast gestolpert"],
+  "hier darfst du nicht reinfahren": ["Du darfst hier nicht reinfahren"],
+  "ich bin tatsächlich stecken geblieben": ["Tatsächlich bin ich stecken geblieben"],
+  "ich habe das konzert verpasst": ["Das Konzert habe ich verpasst"],
+  "wir verschieben den termin auf montag": ["Den Termin verschieben wir auf Montag", "Auf Montag verschieben wir den Termin"],
+  "heute gebe ich einen aus": ["Ich gebe heute einen aus"],
+  "ich mochte meinen beruf sehr": ["Meinen Beruf mochte ich sehr"],
+  "deutschland ist meine heimat": ["Meine Heimat ist Deutschland"],
+  "das kann man nicht pauschal sagen": ["Man kann das nicht pauschal sagen", "Pauschal sagen kann man das nicht"],
+  "wir sind immer mit den öffentlichen unterwegs": ["Mit den Öffentlichen sind wir immer unterwegs"],
+  "das macht mir spaß": ["Mir macht das Spaß"],
+  "ich hole mein fahrrad aus dem keller": ["Mein Fahrrad hole ich aus dem Keller", "Aus dem Keller hole ich mein Fahrrad"],
+  "ich habe ein buch geschenkt bekommen": ["Ein Buch habe ich geschenkt bekommen"],
+  "da gibt es eine bäckerei": ["Es gibt da eine Bäckerei", "Eine Bäckerei gibt es da"],
+  "ich würde die karten sperren lassen": ["Die Karten würde ich sperren lassen"],
+  "ich habe erzieherin gelernt": ["Erzieherin habe ich gelernt"],
+  "das hängt von der rechnung ab": ["Von der Rechnung hängt das ab"],
+  "wir würden gern bezahlen": ["Gern würden wir bezahlen"],
+  "ich fahre jeden tag mit dem fahrrad zur arbeit": ["Ich fahre mit dem Fahrrad jeden Tag zur Arbeit", "Ich fahre jeden Tag zur Arbeit mit dem Fahrrad"],
+  "ein junger mann hat uns mitgenommen": ["Uns hat ein junger Mann mitgenommen"],
+  "die bahn hat manchmal verspätung": ["Manchmal hat die Bahn Verspätung"],
+  "in berlin ist immer viel los": ["Immer ist in Berlin viel los"],
+  "berlin wurde in vier zonen geteilt": ["In vier Zonen wurde Berlin geteilt"],
+  "die fahrt hat eine stunde gedauert": ["Eine Stunde hat die Fahrt gedauert"],
+  "sonntags haben alle geschäfte geschlossen": ["Alle Geschäfte haben sonntags geschlossen"],
+  "jetzt wisst ihr bescheid": ["Ihr wisst jetzt Bescheid"],
+  "deutsche planen gern im voraus": ["Im Voraus planen Deutsche gern"],
+  "mit jedem tag komme ich der rente näher": ["Der Rente komme ich mit jedem Tag näher"],
+  "ich experimentiere gerne mit gemüse": ["Gerne experimentiere ich mit Gemüse", "Mit Gemüse experimentiere ich gerne"],
+  "beim essen sollte keiner aufstehen": ["Keiner sollte beim Essen aufstehen"],
+  "janusch entfernt sich von mir": ["Von mir entfernt sich Janusch"],
+  "er entdeckt eine flasche kaffee": ["Eine Flasche Kaffee entdeckt er"],
+  "janusch zerkleinert die walnüsse": ["Die Walnüsse zerkleinert Janusch"],
+  "janusch lässt die tasse fallen": ["Die Tasse lässt Janusch fallen"],
+  "manchmal streiten sich nachbarn über die mülltrennung": ["Nachbarn streiten sich manchmal über die Mülltrennung", "Über die Mülltrennung streiten sich manchmal Nachbarn"],
+  "die blaue tonne ist für papier zuständig": ["Für Papier ist die blaue Tonne zuständig"],
+  "hier kann die lüftung kontrolliert werden": ["Die Lüftung kann hier kontrolliert werden"],
+  "dann starten wir den wagen": ["Wir starten dann den Wagen", "Den Wagen starten wir dann"],
+  "wir biegen jetzt nach rechts ab": ["Jetzt biegen wir nach rechts ab"],
+  "heute abend sieht es hier super aus": ["Hier sieht es heute Abend super aus"],
+  "was hast du heute zum mittag gegessen": ["Was hast du zum Mittag heute gegessen"],
+  "ich möchte die hose in der umkleidekabine anprobieren": ["Ich möchte in der Umkleidekabine die Hose anprobieren"],
+  "ich studiere seit 40 jahren deutsch": ["Ich studiere Deutsch seit 40 Jahren"],
+  "hast du vielleicht eine leiter für mich": ["Hast du vielleicht für mich eine Leiter"],
+  "ich habe immer mein handy dabei": ["Ich habe mein Handy immer dabei"],
+  "mir fällt die antwort später ein": ["Mir fällt später die Antwort ein"],
+  "ich plane alle dinge im voraus": ["Ich plane im Voraus alle Dinge"],
+  "kochen sie das selber zu hause": ["Kochen Sie das zu Hause selber"],
+  "man kann die bücher online verlängern": ["Man kann online die Bücher verlängern"],
+  "sie ist immer für mich da": ["Sie ist für mich immer da"],
+  "hast du den kuchen schon probiert": ["Hast du schon den Kuchen probiert"],
+  "ich habe immer einen stift dabei": ["Ich habe einen Stift immer dabei"],
+  "ich möchte noch lange in berlin leben": ["Ich möchte in Berlin noch lange leben"],
+  "hélène kennt sich in paris gut aus": ["Hélène kennt sich gut aus in Paris"],
+  "ich lebe seit anderthalb jahren in mexiko": ["Ich lebe in Mexiko seit anderthalb Jahren"],
+  "neustrelitz liegt 100 km von berlin entfernt": ["Neustrelitz liegt 100 km entfernt von Berlin"],
+  "die leute hängen abends am späti ab": ["Die Leute hängen am Späti abends ab"],
+  "ich habe aus versehen wasser verschüttet": ["Ich habe Wasser aus Versehen verschüttet"],
+  "wir müssen hochdeutsch in der schule lernen": ["Wir müssen in der Schule Hochdeutsch lernen"],
+  "unser zug fährt jetzt ab": ["Jetzt fährt unser Zug ab"],
+  "der zug kommt um 14 uhr in münchen an": ["Der Zug kommt in München um 14 Uhr an", "Um 14 Uhr kommt der Zug in München an", "In München kommt der Zug um 14 Uhr an"],
+  "mitch fliegt für zwei wochen nach deutschland": ["Mitch fliegt nach Deutschland für zwei Wochen", "Für zwei Wochen fliegt Mitch nach Deutschland"],
+  "ich treffe mich gern mit freunden": ["Mit Freunden treffe ich mich gern"],
+  "wir sind mit dem zug nach münster gefahren": ["Wir sind nach Münster mit dem Zug gefahren", "Mit dem Zug sind wir nach Münster gefahren", "Nach Münster sind wir mit dem Zug gefahren"],
+  "ich hole mein kind vom spielplatz ab": ["Mein Kind hole ich vom Spielplatz ab", "Vom Spielplatz hole ich mein Kind ab"],
+  "ich freue mich auf das wochenende": ["Auf das Wochenende freue ich mich"],
+  "ich fahre mit meiner tochter ins kino": ["Mit meiner Tochter fahre ich ins Kino", "Ins Kino fahre ich mit meiner Tochter", "Ich fahre ins Kino mit meiner Tochter"],
+  "janusch steht vor dem baum": ["Vor dem Baum steht Janusch"],
+  "janusch sitzt auf der bank": ["Auf der Bank sitzt Janusch"],
+  "janusch liegt unter dem auto": ["Unter dem Auto liegt Janusch"],
+  "janusch steht zwischen den autos": ["Zwischen den Autos steht Janusch"],
+  "ich fahre mit dem scooter": ["Mit dem Scooter fahre ich"],
+  "ich bin bei meiner mutter": ["Bei meiner Mutter bin ich"],
+  "ich war mit dem fahrrad unterwegs": ["Mit dem Fahrrad war ich unterwegs"],
+  "ich bin stolz auf dich": ["Auf dich bin ich stolz"],
+  "ich rufe meine freundin an": ["Meine Freundin rufe ich an"],
+  "sie gehen immer zusammen": ["Zusammen gehen sie immer"],
+  "ich drücke dir die daumen": ["Dir drücke ich die Daumen"],
+  "mir tut der kopf weh": ["Der Kopf tut mir weh"],
+  "dem kind schmeckt das brot": ["Das Brot schmeckt dem Kind"],
+  "ihm gefällt der song nicht": ["Der Song gefällt ihm nicht"],
+  "uns fehlt heute zeit": ["Heute fehlt uns Zeit"],
+  "ich kenne das lied von klein auf": ["Das Lied kenne ich von klein auf", "Von klein auf kenne ich das Lied"],
+};
 
 const step = (o, k) => (o == null ? undefined : Array.isArray(o) && typeof k === "string" ? o.find((x) => x && (String(x.id) === k || String(x.id) === "e" + k)) : o[k]);
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
@@ -64,6 +253,55 @@ export const fixChapters = (chapters, fixes = BOOK_FIXES) => {
       if (!c || film !== c.video_id) continue;
       const o = path.slice(0, -1).reduce(step, c), last = path[path.length - 1];
       if (o && same(o[last], old)) { o[last] = neu; n++; }
+    }
+  }
+  return n;
+};
+// the sentence of the film at that moment as the explanation: for the questions of the two viewings, which have none, and
+// for the statements whose explanation is only a time ("t 76")
+const SCENE = 170, mmss = (t) => Math.floor(t / 60) + ":" + String(t % 60).padStart(2, "0");
+export const tellScenes = (chapters) => {
+  let n = 0;
+  for (const c of chapters) {
+    const T = (c && Array.isArray(c.transcript) ? c.transcript : []).filter((x) => x && x.t != null);
+    if (!T.length) continue;
+    const scene = (t) => {
+      let i = 0, s = "";
+      while (i + 1 < T.length && +T[i + 1].t <= t) i++;
+      for (; i < T.length && (s.length < 60 || s.length + String(T[i].de || T[i].text || "").length <= SCENE); i++) s += (s && " ") + String(T[i].de || T[i].text || "").trim();
+      return s && "Im Film bei " + mmss(t) + ": „" + (s.length > 2 * SCENE ? s.slice(0, 2 * SCENE).replace(/\s+\S*$/, "") + " …" : s) + "“";
+    };
+    const tell = (x, t) => { const s = scene(+t); if (s) { x.explain = s; n++; } };
+    for (const k of ["first_watch", "second_watch"]) for (const x of (c.viewing_tasks && c.viewing_tasks[k] && c.viewing_tasks[k].items) || []) if (!x.explain && x.t != null) tell(x, x.t);
+    for (const e of c.exercises || []) for (const x of e.items || []) { const m = /^t (\d+)$/.exec(x.explain || ""); if (m) tell(x, m[1]); }
+  }
+  return n;
+};
+// Word cards: a sign on the wrong card ("du?" in "Wofür interessierst du dich?") moves to where the answer has it. The places
+// of the cards stay, because the notebook keeps them. Then the other correct orders, and nouns with two genders.
+const bare = (s) => String(s).toLowerCase().replace(/[.!?,;:„“"'’]/g, "").replace(/\s+/g, " ").trim();
+const TWO = { Paprika: "die", Joghurt: "das", Sakko: "der", Tattoo: "der", Keks: "das", Smalltalk: "das", Fremde: "die", Freiwillige: "die" };
+export const openAnswers = (chapters, orders = BOOK_ORDERS) => {
+  let n = 0;
+  for (const c of chapters) for (const e of (c && c.exercises) || []) for (const x of e.items || []) {
+    if (e.type === "order" && Array.isArray(x.words)) {
+      const ans = " " + String(x.answer) + " ", low = ans.toLowerCase();
+      if (x.words.some((w) => bare(w) && /[.!?,;:]$/.test(w) && !low.includes(" " + w.toLowerCase() + " "))) {
+        const used = [], neu = x.words.map((w) => {
+          const b = w.replace(/[.!?,;:]+$/, ""), k = b.toLowerCase();
+          for (let i = low.indexOf(" " + k); i >= 0; i = low.indexOf(" " + k, i + 1)) {
+            const m = /^[.!?,;:]*(?= )/.exec(ans.slice(i + 1 + k.length));
+            if (m && !used.includes(i)) { used.push(i); return b + m[0]; }
+          }
+          return null;
+        });
+        if (!neu.includes(null)) { x.words = neu; n++; }
+      }
+      const more = orders[bare(x.answer)];
+      if (more) { const have = [x.answer, ...(x.alt || [])].map(bare), add = more.filter((a) => !have.includes(bare(a))); if (add.length) { x.alt = [...(x.alt || []), ...add]; n++; } }
+    } else if (e.type === "gap") {
+      const m = /^___ (\S+)$/.exec(x.q || ""), o = m && TWO[m[1]], a = o && [].concat(...x.answers);
+      if (o && !a.includes(o)) { x.explain = (x.explain ? x.explain + ". " : "") + "Richtig ist " + a[0] + " oder " + o + " " + m[1] + "."; x.answers = [a[0], o]; n++; }
     }
   }
   return n;

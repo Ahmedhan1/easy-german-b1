@@ -135,7 +135,7 @@ ok("paid licence: the whole book (13 chapters, no trial mark)", js.includes("GEH
   r = await a("1.04"); ok("no recording anywhere: 404", r.status === 404); r = await a("1.09"); ok("a track that is not printed in the book: 404", r.status === 404);
   const n = asked.length; r = await a("1.02", ""); ok("own recording: closed without a licence", r.status !== 200 || !(await r.text()).includes("own recording"), String(r.status)); ok("own recording: R2 not asked without a licence", asked.length === n); delete env.AUDIO; }
 // corrections of single questions (tools_book_fixes.py): the books in KV stay as they are, the student gets the corrected chapter
-{ const { BOOK_FIXES, fixChapters } = await import(pathToFileURL(path.join(tmp, "book-fixes.js")).href), { execFileSync } = await import("node:child_process");
+{ const { BOOK_FIXES, BOOK_ORDERS, fixChapters, openAnswers, tellScenes } = await import(pathToFileURL(path.join(tmp, "book-fixes.js")).href), { execFileSync } = await import("node:child_process");
   let out = ""; try { out = execFileSync("python3", [path.join(here, "../../05_digital/scale/tools_book_fixes.py"), "--check"], { encoding: "utf8" }); } catch (e) { out = String(e.stderr); }
   ok("the corrections are also in the source chapters (tools_book_fixes.py --check)", /corrections in place/.test(out), out.trim().slice(0, 200));
   const item = (n) => ({ q: "?", options: ["a", "b", "c"], answer: n, t: 5 }), film = "nwssCpXoe-4", mk = () => [{ video_id: film, viewing_tasks: { second_watch: { items: [item(0), item(0), item(1)] } } }, { video_id: "another film", viewing_tasks: { second_watch: { items: [item(0), item(0), item(1)] } } }];
@@ -143,6 +143,16 @@ ok("paid licence: the whole book (13 chapters, no trial mark)", js.includes("GEH
   ok("a second time nothing changes", fixChapters(c) === 0);
   const d = mk(); d[0].viewing_tasks.second_watch.items[2].answer = 2; ok("another value than the expected one stays", fixChapters(d) === 0 && d[0].viewing_tasks.second_watch.items[2].answer === 2);
   ok("a chapter without the place does not break the book", fixChapters([null, {}, { video_id: film }]) === 0);
+  { const S = (t, de) => ({ t, de }), long = "Dieses Haus hat zwei Stockwerke und einen sehr großen Garten hinter dem Haus.", T = { video_id: "x", transcript: [S(0, "Hallo."), S(76, long), S(90, "Tschüs.")], viewing_tasks: { first_watch: { items: [{ q: "?", t: 80 }, { q: "ohne Zeit" }] } }, exercises: [{ items: [{ q: "a", explain: "t 76" }, { q: "b", explain: "Im Film: zwei." }] }] };
+    ok("a question on the film is explained with the sentence of the film", tellScenes([T, null, {}]) === 2 && T.viewing_tasks.first_watch.items[0].explain.startsWith("Im Film bei 1:20: „" + long) && T.exercises[0].items[0].explain.includes("1:16"));
+    ok("without a time nothing is claimed, a written explanation stays", !T.viewing_tasks.first_watch.items[1].explain && T.exercises[0].items[1].explain === "Im Film: zwei."); }
+  { const it = (words, answer, alt) => ({ words, answer, alt }), ex = (type, ...items) => ({ type, items }), run = (...e) => { openAnswers([null, {}, { exercises: e }]); return e[0].items[0]; };
+    ok("a sign on the wrong word card moves to the right card, the cards keep their places", JSON.stringify(run(ex("order", it(["Wofür", "dich", "interessierst", "du?"], "Wofür interessierst du dich?"))).words) === '["Wofür","dich?","interessierst","du"]');
+    ok("the same word twice: each card gets its own sign", JSON.stringify(run(ex("order", it(["kommt", "Wenn ihr", "nach Wien,", "vorbei.", "kommt", "mal"], "Wenn ihr nach Wien kommt, kommt mal vorbei."))).words) === '["kommt,","Wenn ihr","nach Wien","vorbei.","kommt","mal"]');
+    ok("cards without signs stay as they are", run(ex("order", it(["ist", "was", "das", "?"], "Was ist das?"))).words.join("|") === "ist|was|das|?");
+    const a = run(ex("order", it(["Ich", "kann", "gut", "mit Kindern", "umgehen"], "Ich kann gut mit Kindern umgehen"))); ok("another correct order is accepted", a.alt.includes("Ich kann mit Kindern gut umgehen"));
+    const g = run(ex("gap", { q: "___ Joghurt", answers: ["der"], explain: "yoghurt" })), g2 = run(ex("gap", { q: "___ Tisch", answers: ["der"] })); ok("a noun with two genders accepts both, another noun does not", g.answers.join() === "der,das" && /der oder das Joghurt/.test(g.explain) && g2.answers.join() === "der");
+    const bag = (x) => x.toLowerCase().replace(/[^a-zäöüßéè0-9 ]/g, "").split(/\s+/).filter(Boolean).sort().join(" "); ok("every other order uses the words of its sentence", Object.entries(BOOK_ORDERS).every(([k, v]) => v.length && v.every((x) => bag(x) === bag(k) && x.toLowerCase() !== k)), Object.entries(BOOK_ORDERS).filter(([k, v]) => v.some((x) => bag(x) !== bag(k))).map((x) => x[0]).join("; ")); }
   ok("no correction twice for the same place", new Set(BOOK_FIXES.map((x) => x[0] + JSON.stringify(x[1]))).size === BOOK_FIXES.length); }
 fs.rmSync(tmp, { recursive: true, force: true });
 console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);
