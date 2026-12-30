@@ -166,6 +166,30 @@ MARK_FIX = [
      '  const EXDATA = new Map(); // choices mixed\n'),
 ]
 
+# The time buttons of the questions, words and grammar examples opened YouTube in a new window when the player was not on
+# the page (every tab but «Video»). They play on the page now (reader.js DabeiPlay); without the reader they go to the video tab.
+SCENES = [
+    ('else window.open(`https://www.youtube.com/watch?v=${ch.video_id}&t=${Math.floor(t)}s`, "_blank", "noopener");',
+     'else if (window.DabeiPlay) window.DabeiPlay(ch.video_id, t, from);\n    else { PENDING_SEEK = t; location.hash = `#k${ch.kap}/video`; }'),
+    ('function seek(ch, t) {', 'function seek(ch, t, from) {'),
+    ('$$(".jump", el).forEach(b => b.onclick = () => window.open(`https://www.youtube.com/watch?v=${ch.video_id}&t=${b.dataset.t}s`, "_blank", "noopener"));',
+     '$$(".jump", el).forEach(b => b.onclick = () => seek(ch, +b.dataset.t, b));'),
+    ('`<a href="https://www.youtube.com/watch?v=${ch.video_id}&t=${e.t}s" target="_blank" rel="noopener">▶ ${mmss(e.t)}</a>`',
+     '`<button class="btn sm sec jumpv" data-t="${e.t}">▶ ${mmss(e.t)}</button>`'),
+    ('b.onclick = e => { e.stopPropagation(); seek(ch, +b.dataset.t); }', 'b.onclick = e => { e.stopPropagation(); seek(ch, +b.dataset.t, b); }'),
+    # the program of the player did not arrive: the film itself still can, as a plain frame
+    ('setTimeout(() => { if (!player) $("#ytFallback") && ($("#ytFallback").hidden = false); }, 6000);',
+     'setTimeout(() => { if (player || !document.body.contains(host)) return; if ($("#ytFallback")) $("#ytFallback").hidden = false;\n'
+     '      host.innerHTML = `<iframe title="Video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0" src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(ch.video_id)}?start=${Math.floor(startAt || 0)}&autoplay=1&rel=0&playsinline=1&cc_lang_pref=de"></iframe>`; }, 6000);'),
+    ('The video player could not load. <a href="https://www.youtube.com/watch?v=${ch.video_id}" target="_blank" rel="noopener">Open the video on YouTube ↗</a>',
+     'The video plays without the moving transcript here: the full player did not load. Please reload the page to try again.'),
+]
+
+def patch_scenes(js: str) -> str:
+    for a, b in SCENES:
+        assert js.count(a) == 1, (a, js.count(a)); js = js.replace(a, b)
+    return js
+
 def patch_marks(js: str) -> str:
     for a, b in MARK_FIX:
         if b in js: continue
@@ -215,6 +239,7 @@ def patch(js: str) -> str:
     for a, b in START_FIX: js = js.replace(a, b)
     # a card taken off is kept as 0, so that the other devices and the server take it off too (they join entry by entry)
     for a, b in CARDS_OFF: js = js.replace(a, b)
+    js = patch_scenes(js)
     js = patch_marks(js)
     js = patch_tries(js)
     js = patch_answers(js)

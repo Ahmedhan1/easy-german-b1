@@ -74,3 +74,16 @@
 
 /* a long line in the transcript made the video tab 5 px wider than a phone */
 .player-wrap>*{min-width:0}
+
+/* a moment of the film, played on the page: over the top on a phone, in the corner on a wide screen */
+.dabei-yt{position:fixed;z-index:10000;top:0;left:0;right:0;background:#0f1b33;color:#fff;box-shadow:0 6px 24px rgba(0,0,0,.35)}
+.dabei-yt-film{position:relative;aspect-ratio:16/9;max-height:45vh;width:100%}
+.dabei-yt-film[hidden],.dabei-yt-no[hidden],.dabei-yt-bar [hidden]{display:none!important}
+.dabei-yt-film iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.dabei-yt-bar{display:flex;gap:8px;padding:6px 8px;align-items:center}
+.dabei-yt-bar button{min-height:44px;min-width:44px;border:1px solid rgba(255,255,255,.45);border-radius:10px;background:transparent;color:#fff;font:inherit;font-size:15px;padding:0 12px;cursor:pointer}
+.dabei-yt-bar button:focus-visible{outline:3px solid #ffd54d;outline-offset:1px}
+.dabei-yt-x{margin-inline-start:auto}
+.dabei-yt-no{margin:0;padding:14px;line-height:1.6;unicode-bidi:plaintext}.dabei-yt-no a{color:#ffd54d}
+@media (min-width:901px){.dabei-yt{top:auto;left:auto;right:16px;bottom:16px;width:460px;border-radius:14px;overflow:hidden}}
+@media print{.dabei-yt{display:none}}

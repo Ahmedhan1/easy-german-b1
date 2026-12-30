@@ -5,6 +5,7 @@ var __name = (target, value) => __defProp(target, "name", { value, configurable:
 import ADMIN_HTML from "./admin.html";
 import { page as shellPage, shellLang, T as ST, cover, LV_COL, EXTRA, extraTiles, extraShelf } from "./shell.js";
 import AV from "./assetv.js";
+import { BOOK_FIXES, fixChapters } from "./book-fixes.js";
 const dv = (f) => `/_dabei/${f}?v=${AV[f] || "0"}`;   // versioned reader files (DEP-02)
 var SESSION_DAYS = 365, REFRESH_DAYS = 30, IDLE_DAYS = 60, SELF_REMOVALS = 2;
 var enc = new TextEncoder();
@@ -420,6 +421,7 @@ var cleanBook = (js) => {
   try { d = JSON.parse(js.slice(a, b + 1)); } catch { return js; }
   if (!d || !Array.isArray(d.chapters)) return js;
   if (/pilot|pre-qa|\(pre/i.test(String(d.edition || ""))) d.edition = "dabei Deutsch";
+  fixChapters(d.chapters); // corrections of single questions and film positions (tools_book_fixes.py)
   const seen = {};
   for (const c of d.chapters) {
     const k = String(c.title_de || "").trim().toLowerCase();
@@ -936,7 +938,7 @@ async function handle(req, env) {
         let js = await assetText(env, `/band${n}/book-data.js`);
         if (!js) return new Response("Not found", { status: 404 });
         // the browser keeps its copy and asks whether it is still the right one (same text, same reader, same licence): 130 KB less per visit
-        const tag = `"${(await sha256hex([AV["patch_app.py"], isTrialLic(s.lic) ? 1 : 0, s.lic.name, s.dev.name, js].join("|"))).slice(0, 24)}"`, DH = { "Cache-Control": "private, no-cache", ETag: tag, ...H };
+        const tag = `"${(await sha256hex([AV["patch_app.py"], JSON.stringify(BOOK_FIXES), isTrialLic(s.lic) ? 1 : 0, s.lic.name, s.dev.name, js].join("|"))).slice(0, 24)}"`, DH = { "Cache-Control": "private, no-cache", ETag: tag, ...H };
         if ((req.headers.get("If-None-Match") || "").replace(/^W\//, "") === tag) return new Response(null, { status: 304, headers: DH });
         js = cleanBook(js);
         if (isTrialLic(s.lic)) js = trialBook(js);

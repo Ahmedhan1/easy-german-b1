@@ -3,7 +3,7 @@
 import fs from "node:fs"; import os from "node:os"; import path from "node:path"; import { fileURLToPath, pathToFileURL } from "node:url";
 const here = path.dirname(fileURLToPath(import.meta.url));
 const src = fs.readFileSync(path.join(here, "../../05_digital/scale/src/worker.js"), "utf8").replace(/^import ADMIN_HTML from .*$/m, 'const ADMIN_HTML = "<p>admin</p>";');
-const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "books-unit-")); fs.writeFileSync(path.join(tmp, "w.mjs"), src); fs.copyFileSync(path.join(here, "../../05_digital/scale/src/shell.js"), path.join(tmp, "shell.js")); fs.copyFileSync(path.join(here, "../../05_digital/scale/src/assetv.js"), path.join(tmp, "assetv.js"));
+const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "books-unit-")); fs.writeFileSync(path.join(tmp, "w.mjs"), src); fs.copyFileSync(path.join(here, "../../05_digital/scale/src/shell.js"), path.join(tmp, "shell.js")); fs.copyFileSync(path.join(here, "../../05_digital/scale/src/assetv.js"), path.join(tmp, "assetv.js")); fs.copyFileSync(path.join(here, "../../05_digital/scale/src/book-fixes.js"), path.join(tmp, "book-fixes.js"));
 const W = (await import(pathToFileURL(path.join(tmp, "w.mjs")).href)).default;
 const store = new Map(), kv = { get: async (k, o) => { const v = store.get(k); return v == null ? null : (o === "json" || (o && o.type === "json")) ? JSON.parse(v) : v; }, put: async (k, v) => { store.set(k, v); }, list: async ({ prefix }) => ({ keys: [...store.keys()].filter((k) => k.startsWith(prefix)).map((name) => ({ name })) }) };
 const env = { SECRET: "unit-test-secret-at-least-24-chars", ADMIN_PASSWORD: "x", LIC: kv, BOOKS: kv, CANONICAL_HOST: "books.dabeideutsch.com", MAIN_URL: "https://dabeideutsch.com" };
@@ -134,5 +134,15 @@ ok("paid licence: the whole book (13 chapters, no trial mark)", js.includes("GEH
   r = await a("1.03"); ok("publisher's recording comes first, R2 not asked", (await r.text()) === "publisher" && !asked.includes("book/NWU-A1/1.03.mp3"));
   r = await a("1.04"); ok("no recording anywhere: 404", r.status === 404); r = await a("1.09"); ok("a track that is not printed in the book: 404", r.status === 404);
   const n = asked.length; r = await a("1.02", ""); ok("own recording: closed without a licence", r.status !== 200 || !(await r.text()).includes("own recording"), String(r.status)); ok("own recording: R2 not asked without a licence", asked.length === n); delete env.AUDIO; }
+// corrections of single questions (tools_book_fixes.py): the books in KV stay as they are, the student gets the corrected chapter
+{ const { BOOK_FIXES, fixChapters } = await import(pathToFileURL(path.join(tmp, "book-fixes.js")).href), { execFileSync } = await import("node:child_process");
+  let out = ""; try { out = execFileSync("python3", [path.join(here, "../../05_digital/scale/tools_book_fixes.py"), "--check"], { encoding: "utf8" }); } catch (e) { out = String(e.stderr); }
+  ok("the corrections are also in the source chapters (tools_book_fixes.py --check)", /corrections in place/.test(out), out.trim().slice(0, 200));
+  const item = (n) => ({ q: "?", options: ["a", "b", "c"], answer: n, t: 5 }), film = "nwssCpXoe-4", mk = () => [{ video_id: film, viewing_tasks: { second_watch: { items: [item(0), item(0), item(1)] } } }, { video_id: "another film", viewing_tasks: { second_watch: { items: [item(0), item(0), item(1)] } } }];
+  const c = mk(); ok("a wrong key is corrected in its film only", fixChapters(c) === 1 && c[0].viewing_tasks.second_watch.items[2].answer === 0 && c[1].viewing_tasks.second_watch.items[2].answer === 1);
+  ok("a second time nothing changes", fixChapters(c) === 0);
+  const d = mk(); d[0].viewing_tasks.second_watch.items[2].answer = 2; ok("another value than the expected one stays", fixChapters(d) === 0 && d[0].viewing_tasks.second_watch.items[2].answer === 2);
+  ok("a chapter without the place does not break the book", fixChapters([null, {}, { video_id: film }]) === 0);
+  ok("no correction twice for the same place", new Set(BOOK_FIXES.map((x) => x[0] + JSON.stringify(x[1]))).size === BOOK_FIXES.length); }
 fs.rmSync(tmp, { recursive: true, force: true });
 console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);

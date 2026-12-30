@@ -9,7 +9,7 @@ export default {
  "kbq-110.js": "a811b55fc2",
  "kursbuch.css": "06e7a75350",
  "kursbuch.js": "987acc6ab3",
- "reader.css": "0316a27e59",
- "reader.js": "7ff5d3976d",
- "patch_app.py": "ddf74c4e69"
+ "reader.css": "858bc94d8f",
+ "reader.js": "4d14c866ef",
+ "patch_app.py": "cf42ed7fee"
 };

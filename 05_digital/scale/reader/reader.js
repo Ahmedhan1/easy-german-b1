@@ -692,30 +692,60 @@
     var sol = String(raw[0]);
     return { ok: ok, good: [ok], sol: sol, open: !ok && !!free && !!v[0] && gN(sol).split(" ").length > 2 && !STRICT.test(q) };
   } catch (e) { return null; } };
-  // ---------- scene links play here, not on YouTube (audit #65) ----------
-  function playHere(id, t) {
-    var old = $(".dabei-yt"); if (old) old.remove();
-    var m = document.createElement("div"); m.className = "dabei-yt"; m.setAttribute("role", "dialog"); m.setAttribute("aria-modal", "true");
-    m.innerHTML = '<div class="dabei-yt-in"><button type="button" class="dabei-yt-x" aria-label="close">✕</button><div style="position:relative;padding-top:56.25%"><iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + "?start=" + Math.max(0, Math.floor(t)) + '&autoplay=1&rel=0&playsinline=1&cc_lang_pref=de" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:10px" title="Video"></iframe></div></div>';
-    m.style.cssText = "position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.72);display:grid;place-items:center;padding:14px";
-    $(".dabei-yt-in", m).style.cssText = "width:min(960px,100%);position:relative";
-    $(".dabei-yt-x", m).style.cssText = "position:absolute;top:-44px;inset-inline-end:0;width:40px;height:40px;border-radius:50%;border:0;background:#fff;font-size:18px;cursor:pointer";
-    var close = function () { m.remove(); document.removeEventListener("keydown", esc2); };
-    var esc2 = function (e) { if (e.key === "Escape") close(); };
-    m.addEventListener("click", function (e) { if (e.target === m || e.target.classList.contains("dabei-yt-x")) close(); });
-    document.addEventListener("keydown", esc2); document.body.appendChild(m); $(".dabei-yt-x", m).focus();
+  // ---------- a moment of the film plays here, not on YouTube ----------
+  // Every time button of a book (questions, words, grammar examples) opens the film in a small window on the page and goes
+  // to that second. The page behind it stays as it is: the question can be read, and answers that are not checked yet are kept.
+  var YTH = "https://www.youtube-nocookie.com", PT = {
+    en: ["Video", "Close the video", "Again from ", "This video cannot be played here. The text of the scene is on the “Video & Transkript” page.", "Open it on YouTube (new window)", "5 seconds back"],
+    ar: ["الفيديو", "اقفل الفيديو", "تاني من ", "الفيديو ده مش بيشتغل هنا. كلام المشهد موجود في صفحة «Video & Transkript».", "افتحه على يوتيوب (نافذة جديدة)", "ارجع 5 ثواني"],
+    de: ["Video", "Video schließen", "Noch einmal ab ", "Dieses Video lässt sich hier nicht abspielen. Den Text der Szene finden Sie auf der Seite „Video & Transkript“.", "Auf YouTube öffnen (neues Fenster)", "5 Sekunden zurück"] };
+  var scene = null;
+  function sceneClose() { if (!scene) return; scene.box.remove(); window.removeEventListener("message", scene.hear); document.removeEventListener("keydown", scene.key); clearInterval(scene.ask); var f = scene.from; scene = null; if (f && document.body.contains(f)) try { f.focus({ preventScroll: true }); } catch (e) {} }
+  function sceneTell(m) { try { scene.frame.contentWindow.postMessage(JSON.stringify(m), YTH); } catch (e) {} }
+  function sceneGo(t) { scene.t = t; $(".dabei-yt-again", scene.box).textContent = "↺ " + (PT[lang] || PT.en)[2] + mm(t); if (!scene.alive) return; sceneTell({ event: "command", func: "seekTo", args: [t, true] }); sceneTell({ event: "command", func: "playVideo", args: [] }); }
+  var mm = function (t) { t = Math.floor(t); return Math.floor(t / 60) + ":" + String(t % 60).padStart(2, "0"); };
+  function playHere(id, t, from) {
+    t = Math.max(0, +t || 0); var L = PT[lang] || PT.en;
+    try { stopVideo(); window.DabeiSayStop && window.DabeiSayStop(); } catch (e) {}
+    if (scene && scene.id === id && !scene.dead) { scene.from = from || scene.from; if (scene.alive) sceneGo(t); else { scene.frame.src = sceneUrl(id, t); sceneGo(t); } return sceneShow(from); }
+    sceneClose();
+    var m = document.createElement("section"); m.className = "dabei-yt"; m.setAttribute("aria-label", L[0]); if (lang === "ar") m.dir = "rtl";
+    m.innerHTML = '<div class="dabei-yt-film"><iframe allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div><p class="dabei-yt-no" role="alert" hidden></p>' +
+      '<div class="dabei-yt-bar"><button type="button" class="dabei-yt-again"></button><button type="button" class="dabei-yt-back" aria-label="' + esc(L[5]) + '">⟲ 5 s</button><button type="button" class="dabei-yt-x" aria-label="' + esc(L[1]) + '">✕</button></div>';
+    var f = $("iframe", m); f.title = L[0]; f.src = sceneUrl(id, t);
+    scene = { id: id, t: t, box: m, frame: f, from: from, now: t, alive: false, dead: false };
+    scene.hear = function (e) {
+      if (!scene || e.source !== scene.frame.contentWindow || e.origin !== YTH) return;
+      var d; try { d = JSON.parse(e.data); } catch (x) { return; }
+      if (d.event === "onError" || (d.info && d.info.videoData && d.info.videoData.errorCode)) return sceneNo();
+      if (d.event) scene.alive = true;
+      if (d.info && typeof d.info.currentTime === "number") scene.now = d.info.currentTime;
+    };
+    scene.key = function (e) { if (e.key === "Escape") sceneClose(); };
+    window.addEventListener("message", scene.hear); document.addEventListener("keydown", scene.key);
+    scene.ask = setInterval(function () { sceneTell({ event: "listening", id: 1, channel: "widget" }); if (!scene.told && scene.alive) { scene.told = true; sceneTell({ event: "command", func: "addEventListener", args: ["onError"] }); } }, 500);
+    $(".dabei-yt-x", m).onclick = sceneClose;
+    $(".dabei-yt-again", m).onclick = function () { sceneGo(scene.t); };
+    $(".dabei-yt-back", m).onclick = function () { var t0 = scene.t; sceneGo(Math.max(0, scene.now - 5)); scene.t = t0; $(".dabei-yt-again", m).textContent = "↺ " + L[2] + mm(t0); };
+    document.body.appendChild(m); sceneGo(t); sceneShow(from);
   }
+  function sceneUrl(id, t) { return YTH + "/embed/" + encodeURIComponent(id) + "?start=" + Math.floor(t) + "&autoplay=1&rel=0&playsinline=1&cc_lang_pref=de&hl=de&enablejsapi=1&origin=" + encodeURIComponent(location.origin); }
+  // a film that was taken down or may not be shown on other pages: say so here, the way out is a choice and not a surprise
+  function sceneNo() { scene.dead = true; var L = PT[lang] || PT.en, p = $(".dabei-yt-no", scene.box); $(".dabei-yt-film", scene.box).hidden = true; $(".dabei-yt-again", scene.box).hidden = $(".dabei-yt-back", scene.box).hidden = true; p.hidden = false;
+    p.innerHTML = esc(L[3]) + ' <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=' + encodeURIComponent(scene.id) + "&amp;t=" + Math.floor(scene.t) + 's" data-out="1">' + esc(L[4]) + "</a>"; }
+  // on a phone the window lies over the top of the page: the pressed button and its question move below it
+  function sceneShow(from) { if (!from || !from.getBoundingClientRect) return; var it = from.closest(".item") || from, r = it.getBoundingClientRect(), w = scene.box.getBoundingClientRect();
+    if (r.right > w.left && r.left < w.right && r.top < w.bottom && r.bottom > w.top) window.scrollBy({ top: w.top <= 0 ? r.top - w.bottom - 12 : r.bottom - w.top + 12, behavior: "smooth" }); }
+  window.DabeiPlay = playHere;
   document.addEventListener("click", function (e) {
-    var el = e.target.closest && e.target.closest(".jump[data-t], a[href*='youtube.com/watch?v=']"); if (!el) return;
-    var m0 = (location.hash || "").match(/^#k(\d+)/), cur = m0 ? B.chapters.filter(function (c) { return String(c.kap) === m0[1]; })[0] : null, id = null, t = 0;
-    if (el.matches(".jump")) { id = cur && cur.video_id; t = +el.dataset.t || 0; }
-    else { var u; try { u = new URL(el.href); } catch (x) { return; } id = u.searchParams.get("v"); t = parseInt(u.searchParams.get("t") || "0", 10) || 0; }
-    if (!id) return;
-    e.preventDefault(); e.stopPropagation(); playHere(id, t);
+    var el = e.target.closest && e.target.closest("a[href*='youtube.com/watch?v=']"); if (!el || el.dataset.out) return;
+    var u; try { u = new URL(el.href); } catch (x) { return; }
+    var id = u.searchParams.get("v"); if (!id) return;
+    e.preventDefault(); e.stopPropagation(); playHere(id, parseInt(u.searchParams.get("t") || "0", 10) || 0, el);
   }, true);
 
   var pend = 0;
   new MutationObserver(function () { if (pend) return; pend = requestAnimationFrame(function () { pend = 0; try { wButton(); kbButton(); decorate(); mobileLayout(); } catch (e) {} }); }).observe(document.documentElement, { childList: true, subtree: true });
   // a new page or tab stops what is still speaking (the recorded sentences play on through a whole dialogue otherwise; QA BA-02)
-  window.addEventListener("hashchange", function () { stopVideo(); try { window.DabeiSayStop && window.DabeiSayStop(); window.speechSynthesis && speechSynthesis.cancel(); window.DSpeak && DSpeak.stop(); } catch (e) {} });
+  window.addEventListener("hashchange", function () { stopVideo(); sceneClose(); try { window.DabeiSayStop && window.DabeiSayStop(); window.speechSynthesis && speechSynthesis.cancel(); window.DSpeak && DSpeak.stop(); } catch (e) {} });
 })();
