@@ -3,6 +3,7 @@ import type { Context } from "hono";
 import { HTTPException } from "hono/http-exception";
 import { languageOf, type StudentApi, studentOf } from "../api/context";
 import { refuse } from "../api/refuse";
+import { packedRead } from "../db/pack";
 import type { enrollments } from "../db/schema";
 import { json } from "../shared/http";
 import { ACCESS_SETTING, hasEnded } from "../shared/subscription";
@@ -17,7 +18,7 @@ export async function accountVisit<const Queries extends readonly Query[]>(
   ...queries: Queries
 ) {
   const { db, session } = c.var;
-  const [accounts, ...rows] = await db.batch([session.query, ...queries]);
+  const [accounts, ...rows] = await packedRead(db, [session.query, ...queries]);
   const student = studentOf(c, accounts) ?? refuse("login", 401);
   // TypeScript loses the types of the queries behind the first one
   return { student, rows: rows as unknown as BatchResponse<Queries> };
@@ -33,7 +34,7 @@ export async function studentVisit<const Queries extends readonly Query[]>(
 ) {
   const { db, session, cookies } = c.var;
   const first = accessQueries(db, session, settings);
-  const [accounts, settingRows, [subscription], [trial], ...rows] = await db.batch([...first, ...queries]);
+  const [accounts, settingRows, [subscription], [trial], ...rows] = await packedRead(db, [...first, ...queries]);
   const student = studentOf(c, accounts) ?? refuse("login", 401);
   const setting = settingReader(settingRows);
   const access = await accessOf(student, { setting, subscription, trial }, { secret: c.env.SECRET, cookies });

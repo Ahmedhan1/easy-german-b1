@@ -3,6 +3,7 @@ import { packageSections } from "../access/sections";
 import { type CourseIndex, courseIndex, courseWeeks } from "../course/lessons";
 import { restartedAt } from "../course/state";
 import type { Database, RowsOf } from "../db/client";
+import { byItself } from "../db/pack";
 import {
   assignments,
   bookings,
@@ -120,10 +121,12 @@ const sessionsQuery = (db: Database, ids: Ids) =>
 /** Everything of one student, or of several: then evidenceRowsOf() has the rows of each. */
 export const evidenceQueries = (db: Database, ...ids: Ids) =>
   [
-    db
-      .select({ userId: learnProgress.userId, data: learnProgress.data })
-      .from(learnProgress)
-      .where(inArray(learnProgress.userId, ids)),
+    byItself(
+      db
+        .select({ userId: learnProgress.userId, data: learnProgress.data })
+        .from(learnProgress)
+        .where(inArray(learnProgress.userId, ids)),
+    ),
     db
       .select({
         userId: courseProgress.userId,
@@ -136,19 +139,21 @@ export const evidenceQueries = (db: Database, ...ids: Ids) =>
       .where(and(inArray(courseProgress.userId, ids), isNotNull(courseProgress.passed))),
     db.select().from(courseOverride).where(inArray(courseOverride.userId, ids)),
     homeworkQuery(db, ids),
-    db
-      .select({
-        userId: sql<number>`${users.id}`.as("user_id"),
-        band: bookProgress.band,
-        done: part("done", "$.done"),
-        pages: part("pages", "$.kb.d"),
-        marks: part("marks", "$.kb.q"),
-        exercises: part("exercises", "$.ex"),
-        at: part("at", "$.kb.at.p"),
-      })
-      .from(users)
-      .innerJoin(bookProgress, and(eq(bookProgress.licKey, savedLicence()), gt(bookProgress.band, 0)))
-      .where(inArray(users.id, ids)),
+    byItself(
+      db
+        .select({
+          userId: sql<number>`${users.id}`.as("user_id"),
+          band: bookProgress.band,
+          done: part("done", "$.done"),
+          pages: part("pages", "$.kb.d"),
+          marks: part("marks", "$.kb.q"),
+          exercises: part("exercises", "$.ex"),
+          at: part("at", "$.kb.at.p"),
+        })
+        .from(users)
+        .innerJoin(bookProgress, and(eq(bookProgress.licKey, savedLicence()), gt(bookProgress.band, 0)))
+        .where(inArray(users.id, ids)),
+    ),
     db.select().from(studentTasks).where(inArray(studentTasks.userId, ids)).orderBy(asc(studentTasks.id)),
     db
       .selectDistinct({ userId: exams.userId, level: exams.level })

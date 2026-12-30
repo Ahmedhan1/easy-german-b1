@@ -5,6 +5,7 @@ import { accountVisit, studentVisit } from "../access/visit";
 import { bodyOf, languageOf, type StudentApi } from "../api/context";
 import { courseIndex } from "../course/lessons";
 import type { Database } from "../db/client";
+import { byItself } from "../db/pack";
 import { activity, learnProgress } from "../db/schema";
 import { sendParentMail } from "../family/weekly";
 import { dayAnswer } from "../plan/day";
@@ -24,15 +25,17 @@ const KEEP_ACTIVITY_DAYS = 400;
 const CLEAN_UP_SHARE = 0.01;
 
 export const savedProgressQuery = (db: Database, userId: number) =>
-  db
-    .select({
-      data: sql<string>`CASE WHEN json_valid(${learnProgress.data}) THEN ${learnProgress.data} ELSE '{}' END`.as(
-        "data",
-      ),
-      updated: learnProgress.updated,
-    })
-    .from(learnProgress)
-    .where(eq(learnProgress.userId, userId));
+  byItself(
+    db
+      .select({
+        data: sql<string>`CASE WHEN json_valid(${learnProgress.data}) THEN ${learnProgress.data} ELSE '{}' END`.as(
+          "data",
+        ),
+        updated: learnProgress.updated,
+      })
+      .from(learnProgress)
+      .where(eq(learnProgress.userId, userId)),
+  );
 
 /** The answer as text: the saved progress is passed on as it is stored, because reading a large one takes time. */
 export const savedProgressText = ([saved]: Awaited<ReturnType<typeof savedProgressQuery>>) =>

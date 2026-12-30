@@ -110,6 +110,7 @@ KV_ONLY = [
     ("sljM2IlDmFY", (*ex(1)[:-1], "pairs", 1, 1), "speed camera", "to catch speeding on camera"),
     ("_mS0EV3laEk", (*ex(1)[:-1], "pairs", 1, 1), "Bayern", "Bayern / Österreich"),
     ("vb7QLpew5Bo", ("viewing_tasks", "first_watch", "items", 2, "q"), "How is the gesture for ‘good luck’ called in German?", "What is the gesture for ‘good luck’ called in German?"),
+    ("tj_YhY2RMxs", ("grammar", "g2", "pitfall"), "Not „Ich bin hungrig“ in everyday speech – Germans normally say „Ich habe Hunger“. And not „du habst“ / „er habt“: correct is du hast, er hat.", "Germans usually say „Ich habe Hunger“ („Ich bin hungrig“ is correct too, but less common). And not „du habst“ / „er habt“: correct is du hast, er hat."),
     # word cards: the noun must fit the article that stands in front of it
     ("wqw336j-F3E", ("vocabulary", "v28", "plural"), "die Steinmetze", "die Steinmetze(n)"),
     ("X09NKF5Suq0", ("vocabulary", "v11", "de"), "schlechtes Gewissen", "schlechte Gewissen"),
