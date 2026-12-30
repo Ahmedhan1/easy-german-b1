@@ -3,7 +3,7 @@
  * existing test suites can compare both. The configuration is written to .wrangler/ on every start and is only meant for
  * `wrangler dev`: it must never be deployed, because the local database is stored under the id of the production one.
  */
-import { mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { join, relative } from "node:path";
 import { getPlatformProxy } from "wrangler";
 import { isMediaPath } from "../src/edge/media-paths";
@@ -69,21 +69,22 @@ for (const [bucket, folder] of [
   [local.env.MEDIA, "voice"],
   [local.env.PAPERS, "learn/lv"],
 ] as const) {
-  // only what is new or was recorded again
-  const sizes = new Map<string, number>();
-  let page: R2Objects | undefined;
-  do {
-    page = await bucket.list(page?.truncated ? { cursor: page.cursor } : {});
-    for (const { key, size } of page.objects) sizes.set(key, size);
-  } while (page.truncated);
+  // only what is new or was recorded again; asking the local bucket for its list takes most of a minute
+  const listFile = join(STATE, `loaded-${folder.replace("/", "-")}.json`);
+  const known = existsSync(listFile) && (await bucket.list({ limit: 1 })).objects.length;
+  const sizes: Record<string, number> = known ? JSON.parse(readFileSync(listFile, "utf8")) : {};
   const root = join(SITE, "public");
   for (const name of readdirSync(join(root, folder), { recursive: true, encoding: "utf8" })) {
     const key = relative(root, join(root, folder, name));
-    if (!isMediaPath(`/${key}`) || sizes.get(key) === statSync(join(root, key)).size) continue;
+    if (!isMediaPath(`/${key}`)) continue;
+    const { size } = statSync(join(root, key));
+    if (sizes[key] === size) continue;
+    sizes[key] = size;
     await bucket.put(key, readFileSync(join(root, key)), {
       httpMetadata: { contentType: key.endsWith(".pdf") ? "application/pdf" : "audio/mpeg" },
     });
   }
+  writeFileSync(listFile, JSON.stringify(sizes));
 }
 // all of them can run again at any time, except the first
 for (const name of readdirSync(join(ROOT, "migrations"))

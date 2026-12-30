@@ -106,6 +106,8 @@ const sayTheSame = (first: string, second: string) =>
 /** The noun with its article, the verb with its «sich», unless the second field is something else. */
 const shownWord = ([word, long]: Word) => {
   if (/^Verb: \S+ \S+ sich\b/.test(long)) return word.startsWith("sich ") ? word : `sich ${word}`;
+  // «verbreiten» begins like the word «Verb»
+  if (/^(Verb|Adjektiv|Adverb)\b/.test(long)) return word;
   return /^(der|die|das)\b/.test(long) || long.toLowerCase().startsWith(word.toLowerCase().slice(0, 4)) ? long : word;
 };
 

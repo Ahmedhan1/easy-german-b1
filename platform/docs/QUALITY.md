@@ -183,6 +183,8 @@ change to the table or the rules `python3 tools/voice_build.py --list` names wha
 - `10_platform/tests/kids.js`, `10_platform/tests/lesson_videos.js`: numbers 6 and 7
 - `platform/tests/e2e/app.spec.ts`: numbers 41, 42, 44 and 49
 - `platform/tests/unit/teaching-content.test.ts`: numbers 9 to 16, 18, 20, 21, 23, 24, 26 to 30, 33, 34, 36, 37 and 45 to 47
+- `platform/tests/unit/word-questions.test.ts`: a question about "verbreiten" showed the whole dictionary entry instead of the word
+- `platform/tests/e2e/app.spec.ts`: a key pressed in the first moment of a word card was lost
 - `platform/tests/unit/lexicon.test.ts`: new texts of the team find every verb of the dictionary, whatever forms its entry shows
 - `platform/tests/unit/content-inventory.test.ts`: a unit that was changed and not read again
 - `10_platform/tests/books_unit.mjs`: the kinds of book faults above (options of one kind, no little words, dash and empty gap, she or they)

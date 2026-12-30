@@ -1,5 +1,5 @@
 import { Download, Hand, Plus, Volume2 } from "lucide-react";
-import { type FormEvent, type ReactNode, useEffect, useRef, useState } from "react";
+import { type FormEvent, type ReactNode, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { AppButton, AppCard, appInput, CardTitle, ViewTitle } from "../../app/ui";
 import { useLanguage, useTexts } from "../../lib/language";
 import { Pill } from "../student/parts";
@@ -416,8 +416,8 @@ function FlashCard({ keeper, word, onNext }: CardProps) {
     keeper.gradeWord(word.de, known);
     onNext(known);
   }
-  // space turns the card; → or 1: I knew it, ← or 2: not yet
-  useEffect(() => {
+  // space turns the card; → or 1: I knew it, ← or 2: not yet. Before the card is drawn, so that no key is lost
+  useLayoutEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if (event.target instanceof Element && event.target.closest("input,textarea,select")) return;
       if (!turned && event.key === " ") {

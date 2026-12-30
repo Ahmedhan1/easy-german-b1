@@ -764,10 +764,19 @@ test("a film stops and asks; the words are learned with cards and by typing", as
   await expect(page.locator("[data-svw]").first()).toHaveAttribute("aria-pressed", "true");
 
   // the five words of the film: known, except the first one, which comes again at the end
+  // a key counts from the moment the card is there
+  await page.addInitScript(() => {
+    if (!location.search.includes("n=cards")) return;
+    const seen = new MutationObserver(() => {
+      if (!document.querySelector(".fc .de1")) return;
+      seen.disconnect();
+      document.dispatchEvent(new KeyboardEvent("keydown", { key: " " }));
+    });
+    seen.observe(document, { childList: true, subtree: true });
+  });
   await page.goto("/app/?lang=en&n=cards#words/A1/cards");
   const word = page.locator(".fc .de1");
   const first = await word.textContent();
-  await page.keyboard.press("Space");
   await page.locator("#wNo").click();
   for (let card = 0; card < 4; card++) {
     await expect(word).not.toHaveText(String(first));

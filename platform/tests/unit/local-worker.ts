@@ -29,6 +29,9 @@ const withoutGaps = (text: string) =>
 /** The old Worker reads the third person only where no further forms follow it: «er nimmt», not «er nimmt, nahm, …». */
 const withFirstForms = (text: string) =>
   text.replace(/"(Verb: (?:er|sie|es|man) [^\s,"]+),[^"]*"/g, (_, first: string) => `"${first}"`);
+/** It shows the whole entry instead of a word that begins like «Verb» (word-questions.test.ts). */
+const withoutVerbMixUp = (text: string) =>
+  text.replace(/(\["verb[a-zäöüß]+",)"Verb: [^"]*"/g, (_, word: string) => `${word}""`);
 /** It would also put the extra tests of a level into the weeks (lessons.test.ts and teaching-content.test.ts). */
 const withoutExtraTests = (text: string) =>
   JSON.stringify(JSON.parse(text), (key, value) =>
@@ -45,6 +48,7 @@ const withoutExtraTests = (text: string) =>
 const FOR_BOTH: [string, (text: string) => string][] = [
   ["/grammar.json", withoutGaps],
   ["/learn/reading.json", withFirstForms],
+  ["/learn/lv/common/reading.json", withoutVerbMixUp],
   ["/learn/index.json", withoutExtraTests],
 ];
 /** The static files of the site. */
