@@ -3,6 +3,12 @@
 Branch `claude/modest-newton-xiq6q4` (from `improve/platform-qa` @ 0876ce8d). Head: see `git log -1`. main holds the released state (fast-forward, 26 Dec night).
 The original Codex workspace was not available; all work was rebuilt from 0876ce8d.
 
+## State 2026-12-31: academic review (branch `academic-review`, NOT released)
+- Read `docs/content/ACADEMIC_REPORT.md` first; reasons in `LEARNING_STRATEGY.md`, comparison in `COVERAGE_MATRIX.md`.
+- Build order: `learn_build`, **`gram_places`**, `learn_split`, `hire_build`, `hw_plan`, `c1_ebook`, `milestones/course_dump.mjs` (reads the weeks from `platform/src/course/lessons.ts`), `milestones/daily.py json`, `public_pages`, `stamp_assets`, `sitemap_images`; then `platform`: `bun run content:inventory` and `bunx biome check --write docs/content/inventory.json`.
+- `platform/scripts/plan-principles.ts` checks every daily plan against the learning rules (test `plan-principles`).
+- To rebuild at release: 66 plan PDFs, 36 trainer guides, 30 screen files, `web.json`; upload 46 new recordings. The site has 19,878 of 20,000 files.
+
 ## State 2026-12-28: the trainer reads the student's chat with the assistant (on main, NOT released yet)
 - Table `coach_chat` (made by the Worker on first use, `migrations/0027`): every question to the chat assistant with its answer, `a` NULL = no answer came. Kept for 400 days, goes with the account.
 - Shown only in «see as this student»: button «رسائله للمساعد» in the yellow bar (`kit.log` in `coach()` of `site.js`, `GET /api/me/coach`). Test: `tests/coach_log.js`.
