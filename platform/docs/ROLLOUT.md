@@ -36,7 +36,9 @@ on the working branch, one step after the other. Everything but `check` asks for
    - `TURNSTILE_SECRET`: Cloudflare, Turnstile, "dabei Deutsch", secret key.
    - `SECRET` is made by the workflow. Cloudflare shows the one of the old site to nobody, so **everybody signs in again once**. No password changes. On 31 December production had 14 accounts.
    - `GEMINI_API_KEY` and `GROQ_API_KEY` only if they are not saved in the admin area under the keys of the language models (production has saved keys there; look before opening).
-3. Open the start page, `/account/` and `/admin/` on that address and sign in. It works on the real database.
+     Also add `dabei-platform.gymio-lic.workers.dev` to the hostnames of the widget "dabei Deutsch" (Cloudflare, Turnstile): signing in to the admin area and registering need the bot check, and
+     on 31 December it was allowed on the present addresses only. Google sign-in works on `dabeideutsch.com` only and cannot be tried here.
+3. Open the start page, `/account/` and `/admin/` on that address and sign in. It works on the real database. **The sign-in to `/admin/` has to succeed before `open`**: it shows that both secrets are right.
 4. `open` puts a route `dabeideutsch.com/*` in front of the old site. No domain, DNS entry or certificate is moved. If a check of the live site fails, the route is taken away again by itself.
    Then it gives the regular work (topic of the day, reminders before a live lesson, cleaning) to the new Worker: one row of `service_state` changes its name. Until then the timer of the books
    site starts that work, but a Worker cannot reach a route on its own domain ([Cloudflare](https://developers.cloudflare.com/workers/configuration/compatibility-flags/#global-fetch-strictly-public)):

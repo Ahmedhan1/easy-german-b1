@@ -88,8 +88,15 @@ What was corrected and added, with numbers, is in [QUALITY.md](QUALITY.md) ("Fou
 ## Fifth request: processor time, and ready for the release (31 December 2026)
 
 - The API answers in Durable Objects (`src/edge/desk.ts`, class `Desk`, 8 of them, the same visitor always at the same one). Without one the Worker answers itself. Measured in [VERIFICATION.md](VERIFICATION.md).
-- Going live and back is one workflow with four steps, `Platform production`, and the file `platform/wrangler.production.jsonc`. **Never started yet**; `prepare` and `open` need the owner's word. See [ROLLOUT.md](ROLLOUT.md).
+- Going live and back is one workflow with four steps, `Platform production`, and the file `platform/wrangler.production.jsonc`. `check` ran on 31 December without a complaint (run 52920121678); the other three steps were **never started**: `prepare` and `open` need the owner's word. See [ROLLOUT.md](ROLLOUT.md).
 - `12_ops/release/verify_live.sh --site-only` checks the website without the books; tried against staging.
+- Found while preparing, all corrected on 31 December:
+  - The books site had never been tested next to the new platform. A signed-out reader who chose "sign in with your account" there got `{"ok":false}` instead of the page to sign in
+    (`signInFirst`, `tests/unit/signed-out.test.ts` compares every address of the student with the old Worker). `Check and deploy`, `scope: books`, now runs all 14 book suites next to both sites.
+  - The regular work (topic of the day, reminders, cleaning) would have gone on in the old site after going live, see `src/upkeep/cron.ts`. Tried on staging with a real timer.
+  - Buttons on the account page moved while Google and the bot check arrived, and a click could be lost: the reason why the suite `onboarding` failed now and then.
+  - A phone that lost its connection while sending was noted as an error of the site; the daily look at the live site would have raised a false alarm.
+  - The app said "Arabic, right to left" until the account had arrived, whatever the language was.
 
 ## Checked again on 28 December 2026, not taken over from the reports
 
