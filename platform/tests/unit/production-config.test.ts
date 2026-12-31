@@ -47,8 +47,13 @@ describe("the configuration of the live site", () => {
     expect(vars.LEGACY_COOKIES).toBe("keep");
   });
 
+  it("has the timer of the books site, which cannot reach a Worker on a route of the same domain", () => {
+    const books = readConfig({ config: join(ROOT, "../05_digital/scale/wrangler.toml") });
+    expect(books.triggers.crons).toHaveLength(1);
+    expect(production.triggers.crons).toEqual(books.triggers.crons);
+  });
+
   it("takes no visitor by itself", () => {
     expect([production.route, production.routes].filter(Boolean)).toEqual([]);
-    expect(production.triggers?.crons ?? []).toEqual([]);
   });
 });

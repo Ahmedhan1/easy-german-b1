@@ -1,4 +1,5 @@
 import type { Env } from "../api/context";
+import { ownTick } from "../upkeep/cron";
 import { answerPreflight, readableForBooks } from "./books-origin";
 import { keptBuildFile } from "./build-files";
 import { answerAtDesk } from "./desk";
@@ -35,5 +36,11 @@ export default {
     const { pathname } = new URL(request.url);
     const response = await site.fetch(request, env, ctx).catch((error) => answerFailure(error, pathname, env.DB, ctx));
     return readableForBooks(request, response);
+  },
+  async scheduled(_event, env, ctx) {
+    const request = await ownTick(env);
+    if (!request) return;
+    const response = await answerAtDesk(request, env, ctx);
+    if (!response.ok) throw new Error(`the regular work was refused: ${response.status} ${await response.text()}`);
   },
 } satisfies ExportedHandler<Env>;

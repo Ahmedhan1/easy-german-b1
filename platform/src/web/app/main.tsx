@@ -33,7 +33,12 @@ const container = document.getElementById("root");
 if (!container) throw new Error("#root is missing");
 document.dispatchEvent(new Event("page-ready")); // the page started: hold-forms.ts forgets the reloads it took
 
-const app = await start(startLanguage()).catch((error) => {
+const language = startLanguage();
+// said at once: the document is written in Arabic, and the account of the student may take seconds to arrive
+document.documentElement.lang = language;
+document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
+
+const app = await start(language).catch((error) => {
   reportError(error);
   return null;
 });

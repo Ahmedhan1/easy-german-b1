@@ -50,6 +50,8 @@
   // the free fallback for the live interview, as on the old site
   "ai": { "binding": "AI" },
   "durable_objects": { "bindings": [{ "name": "DESK", "class_name": "Desk" }] },
+  // the regular work (src/upkeep/cron.ts): does nothing until the step «open» of the release gives it to this Worker
+  "triggers": { "crons": ["*/10 * * * *"] },
   "migrations": [{ "tag": "desk", "new_sqlite_classes": ["Desk"] }],
   // SECRET, ADMIN_PASSWORD and TURNSTILE_SECRET are secrets of the Worker and never written down here
   "vars": {

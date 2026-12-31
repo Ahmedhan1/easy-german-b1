@@ -109,6 +109,14 @@ export const silentWithoutAccount = createMiddleware<StudentApi>(async (c, next)
   if (c.res.status === 401) c.res = json({ ok: false });
 });
 
+/** The books site leads here with a link («sign in with your account»): a person needs the page to sign in, not an error. */
+export const signInFirst = createMiddleware<StudentApi>(async (c, next) => {
+  await next();
+  if (c.res.status !== 401) return;
+  const headers = { Location: `/account/?next=${c.req.path}`, "Cache-Control": "no-store" };
+  c.res = new Response(null, { status: 302, headers });
+});
+
 /** The account of the session, from the rows of `session.query`; null when it may no longer be used. */
 export function studentOf(c: Context<StudentApi>, rows: readonly Student[]): Student | null {
   const student = c.var.session.check(rows);

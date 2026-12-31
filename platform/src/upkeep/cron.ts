@@ -1,7 +1,8 @@
-import { eq } from "drizzle-orm";
+import { eq, inArray } from "drizzle-orm";
 import type { Context } from "hono";
-import type { Api } from "../api/context";
+import type { Api, Env } from "../api/context";
 import { constantTimeEqual } from "../auth/crypto";
+import { createDatabase } from "../db/client";
 import { serviceState } from "../db/schema";
 import { publishTopic } from "../magazine/publish";
 import { fillBank } from "../magazine/write";
@@ -22,13 +23,33 @@ const LONGEST_REPORT = 2000;
 /** What went wrong, as the report of the run shows it: one part that fails does not stop the others. */
 const problem = (error: unknown) => (error instanceof Error ? error.message : String(error)).slice(0, 200);
 
-/** The timer of the books site calls this. The key lies only in the database, which both read. */
+/**
+ * One row in the database says who does this work. As `tick_key` it is read by the timer of the books site, which asks
+ * dabeideutsch.com. A Worker cannot ask an address of its own domain that lies on a route, it would reach the site behind
+ * it; so when this platform goes live there, the row gets the name `platform_tick_key`: the books site is silent then,
+ * the site behind the route does not know the name, and the platform has a timer of its own.
+ */
+const PLATFORM_KEY = "platform_tick_key";
+const ADDRESS = "/api/cron/tick";
+
+/** What the timer of this Worker sends; null while the work is done from the books site. */
+export async function ownTick(env: Env): Promise<Request | null> {
+  const [key] = await createDatabase(env.DB)
+    .select({ v: serviceState.v })
+    .from(serviceState)
+    .where(eq(serviceState.k, PLATFORM_KEY));
+  return key?.v ? new Request(env.PUBLIC_ORIGIN + ADDRESS, { method: "POST", headers: { "X-Tick": key.v } }) : null;
+}
+
 export async function cronTick(c: Context<Api>) {
   const {
     env,
     var: { db },
   } = c;
-  const [key] = await db.select({ v: serviceState.v }).from(serviceState).where(eq(serviceState.k, "tick_key"));
+  const [key] = await db
+    .select({ v: serviceState.v })
+    .from(serviceState)
+    .where(inArray(serviceState.k, ["tick_key", PLATFORM_KEY]));
   if (!key?.v || !constantTimeEqual(c.req.header("X-Tick") ?? "", key.v)) return json({ ok: false }, 403);
 
   const workshop = await workshopOf(c);

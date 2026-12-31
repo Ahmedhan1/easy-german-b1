@@ -32,7 +32,7 @@ import { finishArticle, readArticle, reportWord } from "../reading/one";
 import { answerQuestion } from "../reading/talk";
 import { deleteWord, reviewWord, saveWord, wordList } from "../reading/words";
 import { changeSession, joinSession, sessions } from "../sessions/routes";
-import { requireSession, type StudentApi, silentWithoutAccount, upkeep } from "./context";
+import { requireSession, type StudentApi, signInFirst, silentWithoutAccount, upkeep } from "./context";
 
 const signedIn = [upkeep, requireSession] as const;
 
@@ -65,7 +65,7 @@ export const studentRoutes = new Hono<StudentApi>()
   .get("/library", ...signedIn, library)
   .get("/book-pdf", ...signedIn, bookPdf)
   .get("/videos", ...signedIn, videos)
-  .get("/books", ...signedIn, openBooksSite)
+  .get("/books", upkeep, signInFirst, requireSession, openBooksSite)
   .post("/trial", ...signedIn, startTrial)
   .get("/placement", ...signedIn, placementResult)
   .post("/profile", ...signedIn, changeProfile)

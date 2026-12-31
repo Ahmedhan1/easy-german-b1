@@ -1,4 +1,6 @@
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
+import type { Env } from "../../src/api/context";
+import platform from "../../src/edge/index";
 import { addBank, useNetwork } from "./reading-local";
 import {
   ask,
@@ -10,6 +12,7 @@ import {
   current,
   type Json,
   neutral,
+  old,
   onBoth,
   PAYING,
   saveSetting,
@@ -56,6 +59,25 @@ it("works only for who knows the key", async () => {
   expect((await ask("/api/cron/tick", { headers: { "X-Tick": KEY } })).status).not.toBe(200);
   await change("DELETE FROM service_state WHERE k <> 'tables'");
   expect((await tick("")).status).toBe(403);
+});
+
+it("has a timer of its own from the moment the work is given to the platform", async () => {
+  const { database, secret } = current();
+  const env = { DB: database, SECRET: secret, PUBLIC_ORIGIN: "http://localhost", AI_MOCK: "1" } as unknown as Env;
+  const run = async () => {
+    const ctx = { waitUntil: () => undefined } as unknown as ExecutionContext;
+    await platform.scheduled({} as ScheduledController, env, ctx);
+    return (await current().sql("SELECT v FROM service_state WHERE k = 'tick'").all()).results.length;
+  };
+  // the books site still does it
+  expect(await run()).toBe(0);
+  await change("UPDATE service_state SET k = 'platform_tick_key' WHERE k = 'tick_key'");
+  expect(await run()).toBe(1);
+  // the site behind the route does not take part any more
+  await current().sql("DELETE FROM service_state WHERE k = 'tick'").run();
+  const request = { method: "POST", headers: { "X-Tick": KEY } };
+  expect((await old().send("/api/cron/tick", request)).status).toBe(403);
+  expect((await current().send("/api/cron/tick", request)).status).toBe(200);
 });
 
 it("does each kind of work when it is due", async () => {

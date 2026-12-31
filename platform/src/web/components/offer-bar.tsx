@@ -36,11 +36,9 @@ export function Countdown({ until, className = "bg-black/28" }: { until: number;
 const FRAME =
   "flex min-h-[41px] flex-wrap items-center justify-center gap-3 bg-deep px-3.5 py-1.5 text-[13px] font-semibold text-[#fff4cf] max-[561px]:gap-x-2.5 max-[561px]:gap-y-1.5";
 
-const KEPT = "min-h-[54.5px]! max-[561px]:min-h-[82.6px]!";
-
 /** An article fills in its text and its numbers without React (src/web/content/offer.ts). */
-export const Offer = ({ text, until, place = "" }: { text: string; until: number | null; place?: string }) => (
-  <div id="flash" className={`${FRAME} ${place}`}>
+export const Offer = ({ text, until }: { text: string; until: number | null }) => (
+  <div id="flash" className={FRAME}>
     <Flame aria-hidden className="size-[22px] flex-none" />
     <span data-offer-text className="min-w-0 max-w-[60ch] flex-[1_1_0] max-[561px]:flex-[1_1_220px]">
       {text}
@@ -52,11 +50,9 @@ export const Offer = ({ text, until, place = "" }: { text: string; until: number
 export function OfferBar() {
   const { localize } = useLanguage();
   const { config, knownOffer } = useSiteConfig();
-  // an offer without a countdown is lower than the place kept for it; on this first visit it fills that place
-  const [place] = useState(knownOffer === undefined ? KEPT : "");
   const offer = config ? config.flash : knownOffer;
-  if (offer === undefined && !config) return <div className={`${FRAME} ${KEPT}`} />;
+  if (offer === undefined && !config) return <div className={`${FRAME} min-h-[54.5px]! max-[561px]:min-h-[82.6px]!`} />;
   const until = endOf(offer);
   if (!isRunning(offer)) return <div id="flash" hidden />;
-  return <Offer text={`${localize(offer.label)} – ${localize(offer.note)}`} until={until} place={place} />;
+  return <Offer text={`${localize(offer.label)} – ${localize(offer.note)}`} until={until} />;
 }

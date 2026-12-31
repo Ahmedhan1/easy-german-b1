@@ -38,8 +38,10 @@ on the working branch, one step after the other. Everything but `check` asks for
    - `GEMINI_API_KEY` and `GROQ_API_KEY` only if they are not saved in the admin area under the keys of the language models (production has saved keys there; look before opening).
 3. Open the start page, `/account/` and `/admin/` on that address and sign in. It works on the real database.
 4. `open` puts a route `dabeideutsch.com/*` in front of the old site. No domain, DNS entry or certificate is moved. If a check of the live site fails, the route is taken away again by itself.
-   Then it loads the corrected articles of the daily reading; articles already published stay as they are. `www` goes on leading to `dabeideutsch.com` by a rule of the domain.
-5. Watch errors, processor time and sign-ins for a day.
+   Then it gives the regular work (topic of the day, reminders before a live lesson, cleaning) to the new Worker: one row of `service_state` changes its name. Until then the timer of the books
+   site starts that work, but a Worker cannot reach a route on its own domain ([Cloudflare](https://developers.cloudflare.com/workers/configuration/compatibility-flags/#global-fetch-strictly-public)):
+   it would have gone on starting it on the old site. `back` gives it back. Then it loads the corrected articles of the daily reading; articles already published stay as they are. `www` goes on leading to `dabeideutsch.com` by a rule of the domain.
+5. Watch errors, processor time and sign-ins for a day. After ten minutes the row `tick` in `service_state` has a new time.
 6. A week later, when nothing has to be taken back: give the recordings an address of their own. Connect `voice.dabeideutsch.com` to the bucket
    `dabei-media` (a new DNS entry; costs nothing), first make sure that no PDF is left in it, and build with
    `VITE_VOICE_HOST=https://voice.dabeideutsch.com`. A recording then costs no Worker request, about half of all requests. When the address does not

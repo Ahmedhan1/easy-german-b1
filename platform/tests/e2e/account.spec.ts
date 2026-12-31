@@ -220,7 +220,7 @@ for (const view of ["login", "register"]) {
     await page.setViewportSize({ width: 1280, height: 860 });
     const late = (ms: number) => new Promise((done) => setTimeout(done, ms));
     const real = await (await page.request.get("/api/config")).json();
-    const flash = { active: true, label: { en: "Offer" }, note: { en: "today" }, ends_at: "" };
+    const flash = { active: true, label: { en: "Offer" }, note: { en: "today" }, ends_at: "2099-01-01T00:00:00Z" };
     await page.route("**/api/config*", async (route) => {
       await late(400);
       await route.fulfill({ json: { ...real, flash, google: "test.apps.googleusercontent.com", turnstile: "1x0" } });

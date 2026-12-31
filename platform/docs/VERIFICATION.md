@@ -232,7 +232,8 @@ The Free plan allows a Worker 10 ms for a request. Measured on staging from the 
 
 The load was not the same (1,000 students before, 150 after), so the last column says little about speed; what counts is that this work now has 30 seconds. Only an upload still took more than 10 ms in
 the Worker (13 ms, one of four). With 150 students 2,477 requests ran without a failure; every role could sign in, and sessions from before stayed open. The 2,429 requests to the Durable Objects in the logs took
-222 seconds together, which makes about 1,200 of the 13,000 GB-s for 100,000 requests (calculated; Cloudflare's own count was not available yet).
+222 seconds together. Cloudflare's own count for the first 3,358 requests: 28.3 GB-s, so 100,000 requests need about 850 of the 13,000 GB-s of a day (calculated from it); no request failed at a desk
+(14 were left by the visitor before the answer: the tests of cancelled requests).
 
 **Correction.** Earlier versions of this page said that none of the requests to staging was stopped and that production hit the limit 91 times on 27 December. Both were wrong: on 30 December, 04:40 UTC, 9 requests to
 staging were stopped (`exceededCpu`, six of them opening the app), and the 91 of 27 December belong to a script without a name, probably a preview under test, not to the live site.

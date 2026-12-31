@@ -21,6 +21,10 @@ env:
   WORKER: dabei-platform
   WORKER_URL: https://dabei-platform.gymio-lic.workers.dev
   CONFIG: wrangler.production.jsonc
+  # who does the regular work (topic of the day, reminders): the name of one row says it, see platform/src/upkeep/cron.ts
+  DATABASE: efae6fd4-0a6c-4c20-abb7-06e98e42455d
+  BY_BOOKS: tick_key
+  BY_PLATFORM: platform_tick_key
 jobs:
   production:
     if: github.repository == 'ahmedhan1/easy-german-b1' && github.event_name == 'workflow_dispatch'
@@ -43,6 +47,9 @@ jobs:
           for id in $(api "" | jq -r --arg w "$WORKER" '.result[] | select(.script == $w) | .id'); do api "/$id" -X DELETE | jq -e .success; done
           [ "$(api "" | jq --arg w "$WORKER" '[.result[] | select(.script == $w)] | length')" = 0 ]
           echo "the old site answers again" >> "$GITHUB_STEP_SUMMARY"
+          curl -s -H "Authorization: Bearer $T" -H 'Content-Type: application/json' "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/d1/database/$DATABASE/query" \
+            -d "{\"sql\":\"UPDATE service_state SET k = '$BY_BOOKS' WHERE k = '$BY_PLATFORM'\"}" | jq -e .success
+          echo "the regular work is done from the books site again" >> "$GITHUB_STEP_SUMMARY"
 
       - name: This code passed the whole regression, and staging works with it
         if: inputs.step != 'back'
@@ -134,6 +141,9 @@ jobs:
           sleep 20
           curl -s https://dabeideutsch.com/account/ | grep -q "/build/" || back "the new pages did not arrive"
           bash ../12_ops/release/verify_live.sh "$GITHUB_SHA" --site-only || back "a check of the live site failed"
+          # the timer of the books site would go on reaching the old site behind the route
+          curl -s -H "Authorization: Bearer $T" -H 'Content-Type: application/json' "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/d1/database/$DATABASE/query" \
+            -d "{\"sql\":\"UPDATE service_state SET k = '$BY_PLATFORM' WHERE k = '$BY_BOOKS'\"}" | jq -e '.success and .result[0].meta.changes == 1' || back "the regular work could not be handed over"
           echo "live since $(date -u +%FT%TZ)" >> "$GITHUB_STEP_SUMMARY"
       # after the opening: the same rows serve both sites, and articles already published stay as they are
       - name: The corrected articles of the daily reading

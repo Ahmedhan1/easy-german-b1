@@ -43,6 +43,30 @@ test("student app: a locked section, the packages, the PDF books and a package o
   expect(errors).toEqual([]);
 });
 
+test("student app: it says its language before the account has arrived", async ({ page }) => {
+  await register(page, newPhone());
+  await page.waitForURL(/\/app\//);
+  await page.route(/\/api\/me(\?|$)/, () => undefined); // never answered
+  for (const [language, direction] of [
+    ["en", "ltr"],
+    ["ar", "rtl"],
+    ["de", "ltr"],
+  ] as const) {
+    await page.goto(`/app/?lang=${language}&n=${language}`);
+    const html = page.locator("html");
+    expect([await html.getAttribute("lang"), await html.getAttribute("dir")]).toEqual([language, direction]);
+  }
+});
+
+test("a reader of the books who is signed out gets the page to sign in, and then the books", async ({ page }) => {
+  const answer = await page.request.get("/api/me/books", { maxRedirects: 0 });
+  expect([answer.status(), answer.headers().location]).toEqual([302, "/account/?next=/api/me/books"]);
+  await page.route("https://books.dabeideutsch.com/**", (route) => route.abort()); // that far, and no further
+  const leaves = page.waitForRequest(/\/api\/me\/books$/);
+  await register(page, newPhone(), "/account/?lang=en&next=/api/me/books#register");
+  await leaves;
+});
+
 test("student app: a page whose script does not arrive says so, and opens at the second try", async ({ page }) => {
   await register(page, newPhone());
   await page.waitForURL(/\/app\//);
