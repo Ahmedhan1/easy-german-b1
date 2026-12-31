@@ -86,7 +86,8 @@ const statements = (sql: string) =>
 /** An empty in-memory copy of the bindings of the staging Worker, with the production table structure. */
 export async function startLocalEnvironment() {
   const proxy = await getPlatformProxy<Env>({ configPath: join(ROOT, "wrangler.jsonc"), persist: false });
-  const env = { ...proxy.env, SECRET, PUBLIC_ORIGIN: ORIGIN, PASSWORD_ITERATIONS: "30000" };
+  // no desks (edge/desk.ts): the API answers in this process, where the tests can watch it
+  const env = { ...proxy.env, DESK: undefined, SECRET, PUBLIC_ORIGIN: ORIGIN, PASSWORD_ITERATIONS: "30000" };
   const run = async (sql: string) => {
     await env.DB.batch(statements(sql).map((statement) => env.DB.prepare(statement)));
   };

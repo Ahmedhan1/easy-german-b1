@@ -1,11 +1,13 @@
-import { answerApi } from "../api/app";
 import type { Env } from "../api/context";
 import { answerPreflight, readableForBooks } from "./books-origin";
 import { keptBuildFile } from "./build-files";
+import { answerAtDesk } from "./desk";
 import { answerFailure } from "./failures";
 import { keepSettings, keptSettings } from "./kept-settings";
 import { serveMedia } from "./media";
 import { isMediaPath } from "./media-paths";
+
+export { Desk } from "./desk";
 
 const site = {
   async fetch(request, env, ctx) {
@@ -21,7 +23,7 @@ const site = {
 
     if (request.method === "OPTIONS" && pathname.startsWith("/api/")) return answerPreflight(request);
 
-    const response = await answerApi(request, env, ctx);
+    const response = await answerAtDesk(request, env, ctx);
     await keepSettings(request, url, response, maxAge);
     return response;
   },

@@ -49,6 +49,8 @@ writeFileSync(
       { binding: "MEDIA", bucket_name: "dabei-media" },
       { binding: "PAPERS", bucket_name: "dabei-papers" },
     ],
+    // the meter sees the queries of the Worker only
+    ...(process.env.D1_METER || process.env.NO_DESK ? { durable_objects: undefined, migrations: undefined } : {}),
     vars: {
       ...siteConfig.vars,
       ...secrets,

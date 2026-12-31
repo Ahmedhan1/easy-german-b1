@@ -8,6 +8,8 @@ import type { Env } from "../src/api/context";
 import worker from "../src/edge/index";
 import metered from "./metered-worker";
 
+export { Desk } from "../src/edge/index";
+
 export default {
   async fetch(request, env, ctx) {
     if (new URL(request.url).pathname !== "/__local/sql") {

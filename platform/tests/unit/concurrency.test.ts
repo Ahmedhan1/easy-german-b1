@@ -26,7 +26,7 @@ const DATABASE_DELAY = 15;
  * not in the local runtime.
  */
 const ENTRY = `
-  import edge from ${JSON.stringify(join(ROOT, "src/edge/index.ts"))};
+  import edge, { Desk as RealDesk } from ${JSON.stringify(join(ROOT, "src/edge/index.ts"))};
   const later = async (work) => { await new Promise((ok) => setTimeout(ok, ${DATABASE_DELAY})); return work(); };
   const real = new WeakMap();
   const statement = (inner) => {
@@ -41,12 +41,17 @@ const ENTRY = `
     batch: (list) => later(() => db.batch(list.map((one) => real.get(one) ?? one))),
     exec: (query) => later(() => db.exec(query)),
   };
+  const leaves = (request, answer) => {
+    const leave = Number(new URL(request.url).searchParams.get("leave"));
+    return leave ? Promise.race([answer, new Promise((ok) => setTimeout(() => ok(new Response("left")), leave))]) : answer;
+  };
+  // at a desk (src/edge/desk.ts) or, without one, in the Worker
+  export class Desk extends RealDesk {
+    constructor(state, env) { super(state, { ...env, DB: slow(env.DB) }); }
+    fetch(request) { return leaves(request, super.fetch(request)); }
+  }
   export default {
-    fetch: (request, env, ctx) => {
-      const answer = edge.fetch(request, { ...env, DB: slow(env.DB) }, ctx);
-      const leave = Number(new URL(request.url).searchParams.get("leave"));
-      return leave ? Promise.race([answer, new Promise((ok) => setTimeout(() => ok(new Response("left")), leave))]) : answer;
-    },
+    fetch: (request, env, ctx) => leaves(request, edge.fetch(request, { ...env, DB: slow(env.DB) }, ctx)),
   };
 `;
 
@@ -54,12 +59,13 @@ let worker: Miniflare;
 let script = "";
 const state = mkdtempSync(join(tmpdir(), "dabei-concurrency-"));
 
-const options = (instance: number) =>
+const options = (instance: number, withDesk: boolean) =>
   convertV4MiniflareOptions({
     modules: true,
     script,
     compatibilityDate: "2025-06-01",
     compatibilityFlags: ["nodejs_compat"],
+    ...(withDesk ? { durableObjects: { DESK: { className: "Desk", useSQLite: true } } } : {}),
     d1Databases: ["DB"],
     d1Persist: join(state, "d1"),
     kvNamespaces: ["LIC"],
@@ -99,7 +105,7 @@ beforeAll(async () => {
       : [],
   });
   script = bundle.outputFiles[0]?.text ?? "";
-  worker = new Miniflare(options(0));
+  worker = new Miniflare(options(0, false));
   const db = await worker.getD1Database("DB");
   const migrations = readdirSync(join(ROOT, "migrations"))
     .filter((name) => name.endsWith(".sql"))
@@ -136,12 +142,17 @@ async function newAccount(number: number): Promise<string> {
     .join("; ");
 }
 
-it("answers everybody although other browsers leave in the middle of their first requests", async () => {
+it.each([
+  { where: "in the Worker", withDesk: false },
+  { where: "at the desks", withDesk: true },
+])("answers everybody $where although other browsers leave in the middle of their first requests", async (setup) => {
+  await worker.setOptions(options(0, setup.withDesk));
   const cookies: string[] = [];
-  for (let number = 1; number <= ACCOUNTS; number++) cookies.push(await newAccount(number));
+  const first = setup.withDesk ? 100 : 1;
+  for (let number = first; number < first + ACCOUNTS; number++) cookies.push(await newAccount(number));
 
   for (let round = 1; round <= ROUNDS; round++) {
-    await worker.setOptions(options(round));
+    await worker.setOptions(options(round, setup.withDesk));
     await (await worker.getD1Database("DB")).prepare("DELETE FROM service_state WHERE k = 'tables'").run();
     // these open the page first and leave after 10 to 120 ms …
     const leaving = [10, 25, 45, 70, 95, 120].map(async (ms, index) =>

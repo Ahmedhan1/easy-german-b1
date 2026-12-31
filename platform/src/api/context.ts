@@ -52,6 +52,10 @@ export interface Env extends AiEnv, MailEnv {
   STANDBY?: string;
   /** How long a Worker keeps the public settings; without it, the database is asked every time. */
   SETTINGS_MAX_AGE_MS?: string;
+  /** Where the API answers (edge/desk.ts); without it, the Worker does everything itself. */
+  DESK?: DurableObjectNamespace;
+  /** Close to the database: every answer asks it several times. */
+  DESK_PLACE?: DurableObjectLocationHint;
 }
 
 /** What every route of the API works with. */

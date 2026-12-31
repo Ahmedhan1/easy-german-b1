@@ -48,7 +48,12 @@
     { "binding": "MEDIA", "bucket_name": "dabei-media" },
     { "binding": "PAPERS", "bucket_name": "dabei-papers" }
   ],
+  // the API answers in Durable Objects, which may use 30 seconds of processor time instead of 10 ms (src/edge/desk.ts)
+  "durable_objects": { "bindings": [{ "name": "DESK", "class_name": "Desk" }] },
+  "migrations": [{ "tag": "desk", "new_sqlite_classes": ["Desk"] }],
   "vars": {
+    // the database of staging lives in the east of North America, the one of production in western Europe ("weur")
+    "DESK_PLACE": "enam",
     "PUBLIC_ORIGIN": "https://dabei-staging.gymio-lic.workers.dev",
     "LEGACY_COOKIES": "keep",
     "PASSWORD_ITERATIONS": "100000",
