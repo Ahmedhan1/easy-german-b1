@@ -33,6 +33,7 @@ jobs:
           sparse-checkout: |
             /platform/
             /10_platform/wrangler.toml
+            /05_digital/scale/wrangler.toml
             /10_platform/public/
             /10_platform/schema.sql
             /10_platform/migrations/
