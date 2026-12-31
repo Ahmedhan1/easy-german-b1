@@ -89,7 +89,7 @@ export function createDayStore({ language, isOn, server, progress, open, onMoved
     progress.save();
     await sync();
   };
-  const follow = (step: Pick<OwnStep, "u" | "ok" | "pr" | "go">, beforeBook?: () => void) => {
+  const follow = (step: Pick<OwnStep, "u" | "l" | "ok" | "pr" | "go">, beforeBook?: () => void) => {
     const book = bookAddress(step, language);
     if (!book) return open(step.go ?? ["home"]);
     beforeBook?.();

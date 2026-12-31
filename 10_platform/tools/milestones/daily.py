@@ -88,7 +88,7 @@ TOPIC = [("التعارف وحياتي", "Getting to know each other", "Kennenle
 PLAY, JOBS = {}, {}
 for _p in json.loads((P.D.parents[1] / "public/learn/fun.json").read_text())["playlists"]: PLAY.setdefault(_p["lv"], []).append(_p)
 for _b in json.loads((P.D.parents[1] / "public/learn/beruf.json").read_text())["fields"]: JOBS.setdefault(_b["lv"][:2], []).append(_b)
-SOUNDS = [x["t"] for x in json.loads((P.D.parents[1] / "content/learn/phonetik.json").read_text(encoding="utf-8"))["lessons"]]
+SOUNDS = [dict(x["t"], id=x["id"]) for x in json.loads((P.D.parents[1] / "content/learn/phonetik.json").read_text(encoding="utf-8"))["lessons"]]
 def pages(vol, lang):
     """the days of one volume, ready for the page and for the PDF"""
     T = P.Lang(lang); t3 = lambda x: T(*x); tr = lambda ar, en: {"ar": ar, "en": en, "de": ""}[lang]
@@ -189,14 +189,14 @@ def pages(vol, lang):
                 if x.get("p") and x["p"][1] == "gram": day_.setdefault(x["p"][2], d["n"])
         if lv == "A1":
             for n_, (d, x) in enumerate(zip([d for d in out if d["kind"] == "study"], SOUNDS)):
-                d["tasks"].insert(1, dict(tk("mis", T(f"النطق {n_ + 1} من {len(SOUNDS)}: {x['ar']}", f"Pronunciation {n_ + 1} of {len(SOUNDS)}: {x['en']}", f"Aussprache {n_ + 1} von {len(SOUNDS)}: {x['de']}"), ["learn", "A1"], mins=10, opt=1, hw=T("افتح «دورة النطق المجانية» في أعلى صفحة مسارك. اسمع كل كلمة وكرّرها بصوت عالٍ، ثم سجّل صوتك وقارنه بالأصل.", "Open the free pronunciation course at the top of your path. Listen to every word, say it out loud, then record yourself and compare.", "Öffne oben auf deinem Lernweg den kostenlosen Aussprachekurs. Hör jedes Wort, sprich es laut nach, nimm dich auf und vergleiche.")), s=T("نطق", "Pronunciation", "Aussprache")))
+                d["tasks"].insert(1, dict(tk("mis", T(f"النطق {n_ + 1} من {len(SOUNDS)}: {x['ar']}", f"Pronunciation {n_ + 1} of {len(SOUNDS)}: {x['en']}", f"Aussprache {n_ + 1} von {len(SOUNDS)}: {x['de']}"), ["learn", "A1"], mins=10, opt=1, hw=T("اسمع كل كلمة وكرّرها بصوت عالٍ، ثم سجّل صوتك وقارنه بالأصل.", "Listen to every word, say it out loud, then record yourself and compare.", "Hör jedes Wort, sprich es laut nach, nimm dich auf und vergleiche.")), s=T("نطق", "Pronunciation", "Aussprache"), l=T("", "/en", "/en") + "/aussprache/#" + x["id"]))   # l: a page of the site outside the app
         more = [x for (k, l, _), x in IDX.items() if k == "gram" and l == lv and x.get("xt")]
         for kinds in (("free",), ("rev",)):
             for d in out:
                 x = next((x for x in more if d["kind"] in kinds and day_[x["xt"]] + 5 <= d["n"]), None)
                 if not x or any(y["k"] in ("test", "mock", "exam") for y in d["tasks"]): continue
                 more.remove(x); m_ = IDX["gram", lv, x["xt"]]
-                d["tasks"].append(dict(tk("mis", x["de"], ["gram", lv], sub=tr(x["ar"], x["en"]), mins=15, opt=1, hw=T(f"تجده تحت «تدريب إضافي» في آخر قائمة القواعد. يكمّل موضوع «{m_['ar']}».", f"You find it under “Extra practice” at the end of the grammar list. It goes with “{m_['en']}”.", f"Du findest es unter „Zusätzlich üben“ am Ende der Grammatikliste. Es gehört zu „{m_['de']}“.")), s=T("قواعد", "Grammar", "Grammatik")))
+                d["tasks"].append(dict(tk("mis", x["de"], ["gram", lv, x["id"]], sub=tr(x["ar"], x["en"]), mins=15, opt=1, hw=T(f"يكمّل موضوع «{m_['ar']}».", f"It goes with “{m_['en']}”.", f"Es gehört zu „{m_['de']}“.")), s=T("قواعد", "Grammar", "Grammatik")))
         for d in out:
             st = next((x for x in d["tasks"] if x["k"] == "rep" and d["kind"] == "rev"), None); old = [g_ for g_, n_ in day_.items() if 14 <= d["n"] - n_ <= 30]
             if st and old: x = IDX["gram", lv, min(old, key=lambda g_: abs(d["n"] - day_[g_] - 21))]; st["x"] = T(f"ثم أعد أسئلة موضوع من قبل ثلاثة أسابيع تقريبًا: {x['ar']}", f"Then repeat the questions of a topic from about three weeks ago: {x['en']}", f"Danach ein Thema, das du vor etwa drei Wochen gelernt hast: {x['de']}")

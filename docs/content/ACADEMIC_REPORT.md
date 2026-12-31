@@ -56,15 +56,10 @@ A student in the middle of a plan keeps all ticks. New second rounds and optiona
 
 ## 5. Proposals for the code
 
-1. **Report a film question.** `platform/src/web/features/lessons/film-question.tsx`: a small button under the options, "Something wrong
-   with this question?". It sends `post("/api/me/messages", { body: "Film <id>, question at <second> s: <sentence>", topic: "q" })` once
-   per question and thanks. `lesson-video.tsx` must hand the id of the film and the second down. Texts in `texts-films.ts`. Add one line
-   "Practice only: this does not count" to the first question.
-2. **Extra grammar straight from the plan.** `lessonDays` in `platform/src/web/frame/day-rules.ts` registers every address with three
-   parts and locks it until that day. Leave out steps with `k === "mis"`; then `daily.py` (`beside`) can link the topic itself and not
-   only the library, and the rule "in no plan file" of `tests/gram_extra.js` becomes "in no required step".
-3. **Pronunciation straight from the plan.** `bookAddress` in the same file treats every `u` as a page of the books. Allow a path that
-   starts with `/aussprache/`; then each of the 12 steps can open its own sound.
+1. **Report a film question. Done.** `film-question.tsx` (`DoubtQuestion`), `POST /api/me/film-report`; the administrator finds the
+   reports under «القراءة اليومية ← بلاغات الكلمات والفيديوهات».
+2. **Extra grammar straight from the plan. Done.** `lessonDays` leaves out steps with `k === "mis"`; `daily.py` (`beside`) links the topic.
+3. **Pronunciation straight from the plan. Done.** The 12 steps carry `l`, the path of their sound on `/aussprache/`.
 4. **Extra lessons for reading and listening.** `platform/src/course/lessons.ts` leaves out extra topics (`xt`) for grammar only. The same
    filter for `reading.texts` and `listening.items` would allow new lessons (music and film A2, earlier and later life A2, history B1)
    without moving the weeks of anyone.

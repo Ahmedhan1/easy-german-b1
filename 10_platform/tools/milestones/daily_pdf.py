@@ -30,7 +30,7 @@ JS = r"""const {chromium}=require('playwright'),fs=require('fs');(async()=>{cons
 const r=await p.evaluate(()=>{const mm=document.querySelector('.p').offsetHeight/230,H=[],st=document.createElement('style');let css='';for(const s of document.querySelectorAll('.p')){const i=s.querySelector('.in');if(!i)continue;const need=(i.offsetTop+i.offsetHeight)/mm+(s.classList.contains('day')?15:6),h=Math.max(200,Math.ceil(need/10)*10);H.push(h);s.style.height=h+'mm';s.style.page='h'+h;s.dataset.over=i.scrollWidth>i.clientWidth+2?1:0}for(const h of new Set(H))css+=`@page h${h}{size:118mm ${h}mm;margin:0}`;st.textContent=css;document.head.append(st);return{min:Math.min(...H),max:Math.max(...H),avg:Math.round(H.reduce((a,b)=>a+b,0)/H.length),wide:[...document.querySelectorAll('[data-over="1"]')].map(s=>s.id)}});console.log(j.out.split('/').pop(),'height',r.min,r.avg,r.max,'wide',r.wide.length,r.wide.slice(0,8).join(' '));
 await p.pdf({path:j.out,preferCSSPageSize:true,printBackground:true,tagged:false});await p.close()}await b.close()})().catch(e=>{console.error(e);process.exit(1)})"""
 def shot(p, w): return RD.U(p, w)
-def link(t): return t["u"] if t.get("u") else (APP + "#" + "/".join(t["go"]) if t.get("go") else "")
+def link(t): return t["u"] if t.get("u") else "https://dabeideutsch.com" + t["l"] if t.get("l") else (APP + "#" + "/".join(t["go"]) if t.get("go") else "")
 def cb(n): return f'<a class="cb" href="https://x.invalid/c/{n}"></a>'
 def tf(n): return f'<a class="tf" href="https://x.invalid/t/{n}"></a>'
 

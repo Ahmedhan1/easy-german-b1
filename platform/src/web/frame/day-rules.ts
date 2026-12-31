@@ -13,6 +13,8 @@ export const addressOf = ({ v, lv, id }: Place): string => [v, lv, id].filter((p
 
 /** A step as the server sends it, with what only the frame needs. */
 export interface OwnStep extends DayStep {
+  /** A page of the site outside the app: its path. */
+  l?: string;
   /** The lesson behind it: level, kind, number. */
   p?: [level: string, kind: string, id: string];
   /** The pages of the C1 book that belong to it. */
@@ -74,8 +76,9 @@ export function layTicksOver(day: OwnDay, ticks: Progress["plan"]): void {
   }
 }
 
-/** Where a step in a book opens: a chapter that is begun, at the first exercise that is still open. */
-export function bookAddress(step: Pick<DayStep, "u" | "ok" | "pr">, language: string): string {
+/** Where a step outside the app opens: a page of the site, or a book; a chapter that is begun, at the first exercise that is still open. */
+export function bookAddress(step: Pick<OwnStep, "u" | "l" | "ok" | "pr">, language: string): string {
+  if (step.l) return step.l;
   if (!step.u) return "";
   const { pathname, hash } = new URL(step.u);
   const open = !step.ok && step.pr?.n ? step.pr.miss?.[0] : undefined;
@@ -90,6 +93,7 @@ export interface LessonDays {
   chapters: Record<string, number>;
 }
 interface VolumeStep {
+  k: string;
   go?: string[];
   u?: string;
   p?: [string, string, string];
@@ -104,6 +108,8 @@ export function lessonDays(volume: PlanVolume): LessonDays {
   };
   for (const { n, tasks } of volume.d)
     for (const step of tasks as VolumeStep[]) {
+      // an extra beside the course is offered on this day, but open on every day
+      if (step.k === "mis") continue;
       if (!step.bp && step.go && step.go.length > 2) remember(step.go.join("/"), n);
       if (step.p) remember([step.p[1], step.p[0], step.p[2]].join("/"), n);
       const [, book, chapter] = /band(\d+)\/#k(\d+)/.exec(step.u ?? "") ?? [];

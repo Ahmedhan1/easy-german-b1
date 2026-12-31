@@ -1,5 +1,5 @@
 // Extra grammar topics (public/learn/grammar.json, field xt): in the library and linked with their main lesson, never in the weeks of the
-// course, in a plan or in a count.   node tests/gram_extra.js  (site on :8788)
+// course or in a count; a daily plan has them as optional steps.   node tests/gram_extra.js  (site on :8788)
 const { chromium } = require('playwright'), fs = require('fs'), path = require('path'), { enrolEmail } = require('./fixture');
 const L = process.env.BASE || 'http://127.0.0.1:8788', R = path.join(__dirname, '..'), J = (p) => JSON.parse(fs.readFileSync(path.join(R, p), 'utf8'));
 let ok = 0, bad = 0; const t = (n, c, x = '') => { c ? ok++ : bad++; console.log((c ? 'ok   ' : 'FAIL ') + n + (c ? '' : ' ' + JSON.stringify(x).slice(0, 500))); };
@@ -8,7 +8,10 @@ let ok = 0, bad = 0; const t = (n, c, x = '') => { c ? ok++ : bad++; console.log
   t('30 extra topics, each behind a topic of the course of its level', X.length === 30 && X.every((g) => G.some((b) => b.id === g.xt && !b.xt && b.lv === g.lv)), ids);
   t('each with rule, table, steps, translated examples, mistakes, 8+ questions and a passage', X.every((g) => g.a && g.t.r.length >= 2 && g.s.length >= 3 && g.e.length === g.f.length && g.x.length >= 3 && g.q.length >= 8 && g.pl.length), X.map((g) => [g.id, g.q.length]));
   t('… the right option is one of three, no option twice', X.every((g) => g.q.every((q) => q.t === 'order' || q.t === 'gap' || (q.o.length === 3 && new Set(q.o).size === 3 && q.a === 0))));
-  const plan = ['tools/milestones/course.json', 'public/learn/hwplan.json', ...fs.readdirSync(path.join(R, 'public/learn/daily')).map((f) => 'public/learn/daily/' + f)].filter((f) => fs.existsSync(path.join(R, f))); t(`in none of ${plan.length} plan files`, !plan.some((f) => { const s = fs.readFileSync(path.join(R, f), 'utf8'); return ids.some((i) => s.includes('"' + i + '"') || s.includes('/' + i + '"')); }));
+  // the weeks of the course do not know them; a daily plan offers them as steps that may be left out and count for nothing
+  const daily = fs.readdirSync(path.join(R, 'public/learn/daily')).map((f) => 'public/learn/daily/' + f), weeks = ['tools/milestones/course.json', 'public/learn/hwplan.json'].filter((f) => fs.existsSync(path.join(R, f)));
+  t(`in none of ${weeks.length} files of the weeks`, !weeks.some((f) => { const s = fs.readFileSync(path.join(R, f), 'utf8'); return ids.some((i) => s.includes('"' + i + '"') || s.includes('/' + i + '"')); }));
+  const there = daily.flatMap((f) => J(f).d.flatMap((d) => d.tasks.filter((x) => ids.includes((x.go || [])[2]) || ids.includes((x.p || [])[2])))); t(`in ${daily.length} daily plans only as optional steps that open the topic itself`, there.length > 0 && there.every((x) => x.k === 'mis' && x.o === 1 && !x.p), there.filter((x) => x.k !== 'mis' || !x.o || x.p).slice(0, 3));
   t('two public pages for every topic', ids.every((i) => ['', 'en/'].every((l) => fs.existsSync(path.join(R, `public/${l}grammar/${i}/index.html`)))));
   const b = await chromium.launch(), T = Date.now(), email = `gx${T}@example.com`; const c = await b.newContext({ viewport: { width: 390, height: 844 }, locale: 'ar' }), p = await c.newPage(), errs = []; p.on('pageerror', (e) => errs.push(e.message));
   const r = await c.request.post(L + '/api/auth/register', { data: { first_name: 'Test', last_name: 'Extra', phone: '0106' + String(T).slice(-7), email, password: 'secret123', country: 'Egypt', city: 'Cairo', birth_date: '2000-01-02', birth_place: 'Cairo', address: 'Str. 1' } }); if (!r.ok()) throw new Error(await r.text()); await enrolEmail(L, email, ['A1', 'A2']);
