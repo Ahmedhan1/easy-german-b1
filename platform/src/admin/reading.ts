@@ -1,4 +1,4 @@
-import { and, asc, desc, eq, gt, gte, lte, ne, type SQL, sql } from "drizzle-orm";
+import { and, asc, countDistinct, desc, eq, gt, gte, lte, max, ne, type SQL, sql } from "drizzle-orm";
 import type { Context } from "hono";
 import type { Database } from "../db/client";
 import {
@@ -123,10 +123,23 @@ async function openReports(db: Database) {
     .select({ id, ref, note, created, status, name: users.name })
     .from(reports)
     .innerJoin(users, eq(users.id, reports.userId))
-    .where(eq(status, "open"))
+    .where(and(eq(status, "open"), eq(reports.kind, "word")))
     .orderBy(desc(id))
     .limit(SHOWN);
   return json({ ok: true, reports: rows });
+}
+
+/** The questions of films that students doubt: each once, those that most students doubt first. */
+async function doubtedFilms(db: Database) {
+  const { id, ref, note, created, userId } = reports;
+  const rows = await db
+    .select({ id: max(id), ref, note, created: max(created), students: countDistinct(userId) })
+    .from(reports)
+    .where(and(eq(reports.status, "open"), eq(reports.kind, "film")))
+    .groupBy(ref)
+    .orderBy(desc(countDistinct(userId)), desc(max(id)))
+    .limit(SHOWN);
+  return json({ ok: true, films: rows });
 }
 
 async function articles(db: Database, { days, enabled }: ReadingRules, wanted: string) {
@@ -162,11 +175,12 @@ export async function reading(c: Context<AdminApi>) {
   const { db } = c.var;
   const [setting] = await db.select().from(settings).where(eq(settings.key, READING_SETTING));
   const rules = readingRules(setting?.value);
-  const { id, briefs, mag, magtext, reports: wantsReports, status } = c.req.query();
+  const { id, briefs, mag, magtext, reports: wantsReports, films, status } = c.req.query();
   if (id) return article(db, rules, toInteger(id));
   if (briefs) return pipeline(db, rules);
   if (mag) return magazine(db, rules);
   if (magtext) return topicTexts(db, cleanText(magtext, 60));
   if (wantsReports) return openReports(db);
+  if (films) return doubtedFilms(db);
   return articles(db, rules, status ?? "");
 }

@@ -1,4 +1,4 @@
-import { and, eq, sql } from "drizzle-orm";
+import { and, eq, inArray, sql } from "drizzle-orm";
 import type { Context } from "hono";
 import * as z from "zod";
 import { bodyOf } from "../api/context";
@@ -197,6 +197,19 @@ const ACTIONS: Record<string, Work> = {
         .set({ status: "done" })
         .where(and(eq(reports.id, id), eq(reports.kind, "word"))),
       log(c, "report", id),
+    ]);
+    return json({ ok: true });
+  },
+  /** Closes a doubted question of a film for all students who reported it. */
+  async film(c, { id }) {
+    const { db } = c.var;
+    const same = db.select({ ref: reports.ref }).from(reports).where(eq(reports.id, id));
+    await db.batch([
+      db
+        .update(reports)
+        .set({ status: "done" })
+        .where(and(eq(reports.status, "open"), eq(reports.kind, "film"), inArray(reports.ref, same))),
+      log(c, "film", id),
     ]);
     return json({ ok: true });
   },

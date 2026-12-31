@@ -31,17 +31,20 @@ daily text, the interview or the level exam. Production had 1,000 to 4,000 reque
 
 1. **Recordings cost nothing any more.** The page takes them from the Pages project of the old site, where they are static files: free, without a
    limit. When that address does not answer, the Worker serves them as before (`platform/scripts/voice-host.ts`).
-2. **The pages of the team read a part instead of everybody.** With 20,000 accounts one look at the follow-up read 8.7 million rows: more than a whole
-   day of the Free plan, and it took 10 seconds.
+2. **The pages of the team read a part instead of everybody.** With 20,000 accounts one look at the follow-up read 7.6 million rows: more than a whole
+   day of the Free plan, and it took 9 seconds. (The message of commit 11aafbcea names larger numbers: its test data were in the wrong order.)
 
    | Page | Rows read before | after |
    |---|---|---|
-   | Follow-up | 8,680,000 (9.8 s) | 184,000 (0.3 s) |
-   | Homework queue | 4,880,000 (1.9 s) | 367,000 (0.3 s) |
+   | Follow-up | 7,560,000 (9.3 s) | 184,000 (0.3 s) |
+   | Homework queue | 2,650,000 (2.2 s) | 367,000 (0.3 s) |
    | Today's work (`desk`), whole list | 667 requests, 55 million (calculated) | 10 requests, then a button |
-   | Quality, asked by the overview and the daily watch | 2,630,000 | 247,000; the watch only what a technician can mend |
+   | Quality, asked by the overview and the daily watch | 1,507,000 | 247,000; the watch only what a technician can mend |
    | List of the students | 1,440,000 | 81,000 |
-   | Overview | 1,520,000 | 400,000 |
+   | Overview, without the quality list | 400,000 | 400,000 (unchanged) |
+   | Official exams | 660,000 | 80,000 |
+   | Messages | 220,000 | 15,000 |
+   | Live sessions | 114,000 (5.9 MB) | 6,000 (0.2 MB) |
    | Leaderboard, for every student | 20,000 | under 100 (calculated) |
 
 3. The search for lost rows reads every hand-in, now once a day. The month's ranking is added up once an hour instead of every ten minutes when more

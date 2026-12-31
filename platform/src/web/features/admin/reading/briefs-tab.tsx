@@ -1,11 +1,12 @@
 import { useState } from "react";
 import type { AdminHost } from "../../../admin/host";
 import { AppButton } from "../../../app/ui";
+import { PLAYER } from "../../lessons/film-address";
 import { German } from "../../student/parts";
 import { Cell, cairoTime, Field, FoldCard, SMALL, Table, TableRow, TextField, TWO } from "../kit";
 import { Loaded } from "../loaded";
 import { Buttons, CategoryField, LevelField, SourceFields, sendReading, type TabProps } from "./parts";
-import type { Briefs, WordReport } from "./reading";
+import type { Briefs, DoubtedFilm, WordReport } from "./reading";
 
 const STATES: Record<string, string> = { new: "جديد", used: "اتعمل منه مقال", failed: "فشل", skipped: "اتساب" };
 const EMPTY = { lv: "A2", cat: "Gesellschaft", topic: "", facts: "", src: {} };
@@ -150,7 +151,7 @@ export const BriefsTab = ({ host, categories, go }: TabProps) => (
 
 const articleOf = ({ ref }: WordReport) => Number(ref.split(":")[0]);
 /** Words whose meaning a student thinks is wrong. */
-export const ReportsTab = ({ host, go }: TabProps) => (
+const WordReports = ({ host, go }: TabProps) => (
   <Loaded<{ reports: WordReport[] }> host={host} path="reading?reports=1">
     {({ reports }, refresh) => (
       <>
@@ -192,4 +193,75 @@ export const ReportsTab = ({ host, go }: TabProps) => (
       </>
     )}
   </Loaded>
+);
+
+const placeOf = ({ ref }: DoubtedFilm) => {
+  const [film = "", second = "0"] = ref.split(":");
+  return { film, second: Number(second) };
+};
+/** Questions of lesson films that do not fit what is said in the film, as students say; the film plays right here. */
+function FilmReports({ host }: Pick<TabProps, "host">) {
+  const [open, setOpen] = useState<string>();
+  return (
+    <Loaded<{ films: DoubtedFilm[] }> host={host} path="reading?films=1">
+      {({ films }, refresh) => (
+        <>
+          <h3>أسئلة الفيديوهات</h3>
+          <p className={`text-muted ${SMALL}`}>
+            الطالب بيبلغ لما سؤال ما يبقاش مطابق للكلام في الفيديو. اسمع المقطع هنا، ولو السؤال غلط ابعت رقم الفيديو
+            والثانية للي بيعدّل المحتوى، وبعدين اقفل البلاغ.
+          </p>
+          <Table head={["الفيديو", "السؤال", "طلاب", "التاريخ", ""]} empty="مفيش بلاغات مفتوحة.">
+            {films.map((report) => {
+              const { film, second } = placeOf(report);
+              return (
+                <TableRow key={report.ref}>
+                  <Cell label="الفيديو">
+                    <AppButton variant="soft" data-film={report.ref} onClick={() => setOpen(report.ref)}>
+                      <bdi>
+                        {film} · {second}s
+                      </bdi>
+                    </AppButton>
+                    {open === report.ref && (
+                      <iframe
+                        title={report.ref}
+                        allow="autoplay; encrypted-media; fullscreen"
+                        referrerPolicy="strict-origin-when-cross-origin"
+                        src={`${PLAYER}/embed/${film}?start=${Math.max(0, second - 20)}&rel=0&cc_load_policy=1&hl=de`}
+                        className="mt-2 block aspect-video w-full max-w-[360px] border-0"
+                      />
+                    )}
+                  </Cell>
+                  <Cell label="السؤال">
+                    <German>{report.note}</German>
+                  </Cell>
+                  <Cell label="طلاب">{report.students}</Cell>
+                  <Cell label="التاريخ">{cairoTime(report.created)}</Cell>
+                  <Cell>
+                    <AppButton
+                      variant="navy"
+                      data-fdone={report.id}
+                      onClick={async () => {
+                        await sendReading(host, { action: "film", id: report.id }, "تم ✓");
+                        await refresh();
+                      }}
+                    >
+                      اتحل
+                    </AppButton>
+                  </Cell>
+                </TableRow>
+              );
+            })}
+          </Table>
+        </>
+      )}
+    </Loaded>
+  );
+}
+
+export const ReportsTab = (props: TabProps) => (
+  <>
+    <WordReports {...props} />
+    <FilmReports host={props.host} />
+  </>
 );

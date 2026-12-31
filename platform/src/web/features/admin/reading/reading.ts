@@ -147,6 +147,15 @@ export interface WordReport {
   created: string;
 }
 
+export interface DoubtedFilm {
+  id: number;
+  /** The film and the second of the question: "dQw4w9WgXcQ:52". */
+  ref: string;
+  note: string | null;
+  students: number;
+  created: string;
+}
+
 /** The settings of the module; the server keeps more, which is sent back as it was. */
 export interface ReadingSettings {
   enabled: boolean;

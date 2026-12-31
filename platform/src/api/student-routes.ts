@@ -6,6 +6,7 @@ import { startTrial } from "../account/trial";
 import { arcade } from "../arcade/routes";
 import { bookPdf, library, videos } from "../books/library";
 import { openBooksSite } from "../books/sign-on";
+import { reportFilm } from "../course/film-report";
 import { checkAnswers, course, wordQuiz } from "../course/routes";
 import { handInWork } from "../course/work";
 import { officialExams, saveOfficialExam } from "../exams/official";
@@ -88,6 +89,7 @@ export const studentRoutes = new Hono<StudentApi>()
   .post("/reading/done", ...signedIn, finishArticle)
   .post("/reading/talk", ...signedIn, answerQuestion)
   .post("/reading/report", ...signedIn, reportWord)
+  .post("/film-report", ...signedIn, reportFilm)
   .get("/vocab", ...signedIn, wordList)
   .post("/vocab", ...signedIn, saveWord)
   .post("/vocab/review", ...signedIn, reviewWord)

@@ -10,7 +10,7 @@ import { SettingsTab } from "./settings-tab";
 const TITLES: Partial<Record<Tab, string>> = {
   edit: "مقال جديد",
   briefs: "الملخصات والتشغيل اليومي",
-  reports: "بلاغات الكلمات",
+  reports: "بلاغات الكلمات والفيديوهات",
   set: "إعدادات القراءة اليومية",
 };
 const PAGES = { mag: MagazineTab, list: ArticlesTab, briefs: BriefsTab, reports: ReportsTab, set: SettingsTab };

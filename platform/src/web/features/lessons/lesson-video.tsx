@@ -4,7 +4,7 @@ import { AppButton, AppCard, appButton } from "../../app/ui";
 import { useLanguage, useTexts } from "../../lib/language";
 import { PLAYER } from "./film-address";
 import { fullScreenOption, useFilmQuestions } from "./film-player";
-import { FilmDone, FilmMissing, FilmQuestion } from "./film-question";
+import { DoubtQuestion, FilmDone, FilmMissing, FilmQuestion } from "./film-question";
 import { type Asked, afterFilm, type Heard, questionsFor } from "./film-questions";
 import type { LessonKeeper, WithVideos, Word } from "./lessons";
 import { FILM_TEXTS } from "./texts-films";
@@ -153,6 +153,15 @@ function OneFilm({
               count={questions.length}
               {...(question.options ? { options: question.options } : {})}
               onAnswer={(option) => ({ right: !!option.right })}
+              below={
+                !afterFilm(questions) && (
+                  <DoubtQuestion
+                    film={id}
+                    second={question.second}
+                    note={question.german ?? question.options?.map(({ text }) => text).join(" / ") ?? ""}
+                  />
+                )
+              }
             >
               <Question keeper={keeper} question={question} />
             </FilmQuestion>

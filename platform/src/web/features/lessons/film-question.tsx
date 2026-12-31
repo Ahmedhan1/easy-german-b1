@@ -1,7 +1,8 @@
 import { Volume2 } from "lucide-react";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { AppButton, appButton } from "../../app/ui";
-import { useTexts } from "../../lib/language";
+import { post } from "../../lib/api";
+import { useLanguage, useTexts } from "../../lib/language";
 import type { FilmQuestions } from "./film-player";
 import type { FilmOption } from "./film-questions";
 import { Explanation } from "./parts";
@@ -20,6 +21,36 @@ export function FilmMissing() {
   );
 }
 
+/** For a question about what is said in the film: nobody compared all of them with it, so who hears it can say that one is wrong. */
+export function DoubtQuestion({ film, second, note }: { film: string; second: number; note: string }) {
+  const texts = useTexts(FILM_TEXTS);
+  const { language } = useLanguage();
+  const [answer, setAnswer] = useState("");
+  const [busy, setBusy] = useState(false);
+  async function report() {
+    setBusy(true);
+    const { ok, error } = await post("/api/me/film-report", { film, second: Math.round(second), note }, language);
+    setBusy(false);
+    setAnswer(ok ? texts.doubted : error || "✗");
+  }
+  return (
+    <p className="mt-2 mb-0 text-[13px] text-[#5b4a12]">
+      {texts.practice} <span role="status">{answer}</span>
+      {answer !== texts.doubted && (
+        <button
+          type="button"
+          data-lvd=""
+          disabled={busy}
+          onClick={report}
+          className="min-h-[32px] cursor-pointer border-0 bg-transparent p-1 text-[13px] text-[#5b4a12] underline"
+        >
+          {texts.doubt}
+        </button>
+      )}
+    </p>
+  );
+}
+
 /** The question under a film that has stopped. */
 export function FilmQuestion({
   film,
@@ -27,6 +58,7 @@ export function FilmQuestion({
   options,
   onAnswer,
   children,
+  below,
 }: {
   film: FilmQuestions;
   count: number;
@@ -34,6 +66,7 @@ export function FilmQuestion({
   options?: FilmOption[];
   onAnswer: (option: FilmOption) => Promise<Verdict> | Verdict;
   children: ReactNode;
+  below?: ReactNode;
 }) {
   const texts = useTexts(FILM_TEXTS);
   const box = useRef<HTMLDivElement>(null);
@@ -113,6 +146,7 @@ export function FilmQuestion({
           <Volume2 aria-hidden className="size-4" /> {texts.hearAgain}
         </AppButton>
       )}
+      {below}
     </div>
   );
 }

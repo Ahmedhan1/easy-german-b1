@@ -760,6 +760,10 @@ test("the question of a film on a small phone: whole on the screen, out of full 
   await expect(film).toHaveText("plays");
   await expect(question).toContainText(`${long} 10.`, { timeout: 15_000 });
   await expect(film).toHaveText("stands still");
+  // whoever hears something else in the film can say so, once for each question
+  await question.locator("[data-lvd]").click();
+  await expect(question.getByRole("status").filter({ hasText: "شكرًا" })).toBeVisible();
+  await expect(question.locator("[data-lvd]")).toHaveCount(0);
 });
 
 test("a film stops and asks; the words are learned with cards and by typing", async ({ page, browser, baseURL }) => {
