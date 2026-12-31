@@ -88,7 +88,8 @@ What was corrected and added, with numbers, is in [QUALITY.md](QUALITY.md) ("Fou
 ## Fifth request: processor time, and ready for the release (31 December 2026)
 
 - The API answers in Durable Objects (`src/edge/desk.ts`, class `Desk`, 8 of them, the same visitor always at the same one). Without one the Worker answers itself. Measured in [VERIFICATION.md](VERIFICATION.md).
-- Going live and back is one workflow with four steps, `Platform production`, and the file `platform/wrangler.production.jsonc`. `check` ran on 31 December without a complaint (run 52920121678); the other three steps were **never started**: `prepare` and `open` need the owner's word. See [ROLLOUT.md](ROLLOUT.md).
+- Going live and back is one workflow with four steps, `Platform production`, and the file `platform/wrangler.production.jsonc`. `check` ran on 31 December without a complaint (runs 52920121678 and, on the final code, 52930431311); the other three steps were **never started**: `prepare` and `open` need the owner's word. See [ROLLOUT.md](ROLLOUT.md).
+- Final code `4a2c4a996`: full regression 217 of 217 (run 52920751495), 14 book suites next to both sites (run 52920793997), staging serves it.
 - `12_ops/release/verify_live.sh --site-only` checks the website without the books; tried against staging.
 - Found while preparing, all corrected on 31 December:
   - The books site had never been tested next to the new platform. A signed-out reader who chose "sign in with your account" there got `{"ok":false}` instead of the page to sign in
