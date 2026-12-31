@@ -80,6 +80,14 @@ class X:
 de = lambda s: f'<bdi class="de" lang="de">{E(s)}</bdi>'
 UN = lambda lv: [v for (k, l, _), v in IDX.items() if k == "speak" and l == lv]
 
+ASK = {}
+def asked():
+    """question of a grammar topic -> its topics; the quick checks of the plan are taken from these questions"""
+    if not ASK:
+        for (k, l, i), v in IDX.items():
+            for q in [x for x in v.get("q") or [] if k == "gram" and "q" in x]: ASK.setdefault(q["q"], []).append((l, i))
+    return ASK
+
 def sessions(vol):
     """every session of a volume: course weeks since the last one, content, the days of the student's plan"""
     m = re.match(r"([abc][12])-(\d+)-(\d+)(p?)$", vol); days = DY.pages(vol, "en"); out = []
@@ -92,6 +100,9 @@ def sessions(vol):
             n = x["live"]["n"]; part = [y for y in days if prev < y["n"] <= x["n"]]; prev = x["n"]; key = {tuple(t["p"][1:]) for y in part for t in y["tasks"] if t.get("p") and not t.get("e")}; wks = sorted({y["w"] for y in part if y["kind"] == "study"} or {x["w"]}); w = wks[-1]
             items = [i for c in W for i in c["items"] if (i["k"], i["id"]) in key]; after = {tuple(t["p"][1:]) for y in days if prev < y["n"] <= prev + 7 and y["kind"] == "study" for t in y["tasks"] if t.get("p") and not t.get("e")}; nx = [i for c in W for i in c["items"] if (i["k"], i["id"]) in after][:4]
             s = pack(lv, items, n=n, of=S, weeks=wks, second=False, goal=GOAL[lv, w], days=(part[0]["n"], prev), next=nx)
+            # what the plan brings back in these days: tasks done a second time, and old grammar in the quick checks
+            s["round2"] = [IDX[tuple([t["p"][1], t["p"][0], t["p"][2]])] for y in part for t in y["tasks"] if t.get("r") and t.get("p")]
+            new = {g["id"] for g in s["gram"]}; s["old"] = [k for k in dict.fromkeys(g for y in part for q in y.get("quiz") or [] for g in asked().get(q["q"], [])[:1]) if k[1] not in new][:4]
             if not s["gram"]: s["gram"] = [IDX["gram", lv, i["id"]] for c in W[:w] for i in c["items"] if i["k"] == "gram"][-1:]
             if n == S:   # the last session is the spoken part of the exam: two tasks, one after the other
                 s["again"] = 0 if s["speak"] else 1; U = [x for x in UN(lv) if x not in s["speak"]]; s["speak"] = (s["speak"] + U[-2:])[:2]; s["last"] = 1
@@ -173,6 +184,8 @@ def guide_session(T, s, pk):
     A(f'<h2>{T("قبل الحصة: 15 دقيقة تحضير", "Before the session: 15 minutes of preparation")}</h2><div class="b tip"><ul style="list-style:none;padding:0;margin:0">' + "".join(f"<li>☐ {x}</li>" for x in prep) + "</ul></div>")
     done = [lk(x.get("title") or x.get("de") or x.get("t"), [k, lv, x["id"]]) for k in ("gram", "read", "hear", "speak") for x in s[k][:3] if isinstance(x.get("title") or x.get("de") or x.get("t"), str)]
     if done and not iv: A(f'<p><b>{T("دروس الطالب منذ آخر حصة", "The student’s lessons since the last session")}:</b> ' + " · ".join(done) + "</p>")
+    if s.get("old"): A(f'<p><b>{T("قواعد قديمة عادت في أسئلة خطته هذه الأيام", "Old grammar that came back in the plan’s quick checks")}:</b> ' + " · ".join(lk(gtitle(T, IDX["gram", l, i]), ["gram", l, i]) for l, i in s["old"]) + f'<br>{T("اطلب جملة واحدة من عنده لكل قاعدة، بدون شرح أولًا.", "Ask for one sentence of their own with each, without explaining first.")}</p>')
+    if s.get("round2"): A(f'<p><b>{T("مهام يعيدها للمرة الثانية", "Tasks done for the second time")}:</b> ' + " · ".join(lk(x.get("title") or cut(P.first(x["t"])), [k, lv, x["id"]]) for x in s["round2"] for k in ("speak" if x in UN(lv) else "write" if x.get("points") else "hear",)) + f'<br>{T("قارن بالمرة الأولى: ما الذي أصبح أفضل؟ قل له مثالًا واحدًا محددًا.", "Compare with the first time: what has improved? Name one specific example.")}</p>')
     if s["tests"]: A(f'<div class="b">📈 {T("في هذه الفترة اختبار: افتح نتيجته أولًا، وخذ الأخطاء منها.", "There is a test in this period: open its result first and take the mistakes from there.")}</div>')
     # the hour
     R = [("0–5", "0–4", T("ترحيب: اسأل عن أسبوعه، وافتح معه خطته اليومية وامدح شيئًا محددًا أنجزه.", "Welcome: ask about the week, open the daily plan together and praise one specific thing."), "Hallo! Wie war deine Woche? Was hast du auf Deutsch gemacht?" if lv in ("A1", "A2") else "Schön, Sie zu sehen! Was haben Sie diese Woche auf Deutsch gemacht?")]
