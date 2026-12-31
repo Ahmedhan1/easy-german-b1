@@ -1,8 +1,8 @@
-// the course weeks of every level exactly as the server builds them (courseMap in public/_worker.js) -> course.json; run from 10_platform
-import fs from "fs"; import os from "os"; import path from "path";
-const s = fs.readFileSync("public/_worker.js", "utf8"), cut = (a, b) => { const i = s.indexOf(a); return s.slice(i, s.indexOf(b, i)); };
-const f = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "cm-")), "cm.mjs");
-fs.writeFileSync(f, cut("const CWEEKS =", "let courseReady") + cut("function courseMap(", "// the mark of a homework hand-in") + "\nexport { courseMap, CWEEKS };");
-const { courseMap, CWEEKS } = await import(f), F = {};
-for (const n of ["grammar", "reading", "listening", "speaking", "writing", "fun", "exams"]) F[n] = JSON.parse(fs.readFileSync(`public/learn/${n}.json`));
-fs.writeFileSync("tools/milestones/course.json", JSON.stringify(Object.fromEntries(Object.keys(CWEEKS).map((l) => [l, courseMap(F, l, null).M]))));
+// the course weeks of every level exactly as the platform builds them (courseWeeks in platform/src/course/lessons.ts) -> course.json; run from 10_platform
+import fs from "fs"; import os from "os"; import path from "path"; import { stripTypeScriptTypes } from "module";
+const s = fs.readFileSync("../platform/src/course/lessons.ts", "utf8").replace(/^import .*$/gm, "").replace(/^export const courseIndex =[\s\S]*?;$/m, "");
+const order = "\nexport const RANK = (item) => ORDER[item.k] + (item.opt ? OPTIONAL_LATER : 0);\n";
+const f = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "cm-")), "cm.mjs"); fs.writeFileSync(f, stripTypeScriptTypes(s) + order);
+const { courseWeeks, COURSE_WEEKS, RANK } = await import(f), index = JSON.parse(fs.readFileSync("public/learn/index.json"));
+const week = (items, i) => ({ w: i + 1, items: items.map((x) => ({ ...x, r: RANK(x) })) });
+fs.writeFileSync("tools/milestones/course.json", JSON.stringify(Object.fromEntries(Object.keys(COURSE_WEEKS).map((l) => [l, courseWeeks(index, l).map(week)]))));
