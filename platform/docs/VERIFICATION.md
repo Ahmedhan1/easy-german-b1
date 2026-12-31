@@ -76,8 +76,23 @@ through one request after the other. No single query is slow (0.05–0.2 ms each
 
 The browser keeps progress until it is stored and sends it again, so a refused request delays it and does not lose it.
 
-**Later on 30 December (not yet load-tested):** opening the app now asks 6 statements instead of 43, and an episode of a game 231 instead of 292, because a step no longer reads the saved
-progress and the sessions of the day again. A local copy cannot show what that is worth: it is one process on four cores and answers slowly from about a hundred students on.
+**Since the fourth brief** opening the app asks 6 statements instead of 43, and an episode of a game 231 instead of 292, because a step no longer reads the saved progress and the sessions
+of the day again. Load test on staging right after the reset of the free limits, 31 December, 00:06 to 00:21 UTC, 180 accounts, 34,586 requests in all, no failure of the Worker itself:
+
+| Run                                               | Requests                               | Failures (all 503) | Opening the app: median / 95 % | Verdict      |
+| ------------------------------------------------- | -------------------------------------- | ------------------ | ------------------------------ | ------------ |
+| **500 within 30 s, with recordings**              | **7,000 (budget used after 48 s)**     | **0**              | **224 / 792 ms**               | **fine**     |
+| 750 within 30 s, without recordings               | 9,779                                  | 7 (0.07 %)         | 279 / 2,108 ms                 | at the limit |
+| 1,000 within 30 s                                 | stopped after 2,828                    | 39 (1.4 %)         | 262 / 5,053 ms                 | **too many** |
+| 1,000, version of the third brief (43 statements) | stopped after 2,181                    | 40 (1.8 %)         | 409 / 5,991 ms                 | too many     |
+| 1,000, new version                                | stopped after 2,652                    | 21 (0.8 %)         | 255 / 3,866 ms                 | too many     |
+| 1,000, version of the third brief                 | stopped after 2,605                    | 13 (0.5 %)         | 357 / 5,106 ms                 | too many     |
+| **600 spread over 5 minutes, without recordings** | **7,900 (25 per second, budget used)** | **0**              | **188 / 298 ms**               | **fine**     |
+
+What this shows: opening the app under load became faster (median 255 and 262 instead of 357 and 409 ms), so the packed reading stays. **It did not move the limit:** in two pairs of runs the share of
+refused requests differs more between two runs of the same version than between the versions. The packed statement is now the most expensive one (3.5 ms on average of the 5 minutes measured), and the number of
+trips per second stays what the database refuses. The remaining trips check on every request who is signed in and what they may open; keeping that answer in the Worker would mean that signing out, a
+blocked account or an ended subscription takes effect later, so it was not done.
 
 What one visit costs, measured locally with a meter in front of the database:
 
@@ -110,7 +125,7 @@ changes too, because a refused query was not carried out. After any other failur
 The check who is signed in asks again as well since 30 December; it went to the database on its own path and gave up at once. A unit test keeps it that way (`failures.test.ts`).
 
 Reading from copies of the database (D1 read replication) was tried and measured: 15 instead of 9 refused requests, no shorter waits. It is taken out again and switched off on staging.
-Asking the same query only once per trip would save nothing: there are no such queries. What would go further is a smaller first screen (43 queries when the app opens, half of the load of an arrival).
+Asking the same query only once per trip would save nothing: there are no such queries.
 
 k6 is in the repository (`qa/perf`) but was not run here: installing it was not permitted in this environment.
 

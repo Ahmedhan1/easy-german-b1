@@ -82,7 +82,7 @@ What was corrected and added, with numbers, is in [QUALITY.md](QUALITY.md) ("Fou
 - The fourth short test of each level carries `xt`: it is extra practice and belongs to no week, so nobody's course gets longer.
 - Opening the app asks 6 statements instead of 43 (`src/db/pack.ts`). An episode of a game asks 231 instead of 292 (`readAccess(…, { isStep: true })`).
 - Full regression of this code: 217 of 217 (run 52804993743, `88a696aae`), and staging serves it.
-- Next: load test on staging after the reset of the free limits (00:00 UTC, 31 December), then the numbers in [VERIFICATION.md](VERIFICATION.md).
+- Load test of 31 December: 500 within 30 s clean, 750 with 0.07 % refused, 1,000 too many; 600 over 5 minutes clean ([VERIFICATION.md](VERIFICATION.md)). About 34,600 of the 100,000 requests of 31 December are used: no further load test before the next reset.
 - **Still not compared with the film:** 721 questions of 235 lesson videos (no transcript may be read here). 20 videos linked to grammar topics exist and may be embedded, but nobody has watched them.
 
 ## Checked again on 28 December 2026, not taken over from the reports
