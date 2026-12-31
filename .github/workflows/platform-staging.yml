@@ -32,6 +32,7 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /platform/
+            /10_platform/wrangler.toml
             /10_platform/public/
             /10_platform/schema.sql
             /10_platform/migrations/

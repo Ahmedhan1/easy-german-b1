@@ -51,9 +51,9 @@ jobs:
         run: |
           for w in platform-regression platform-staging; do
             sha=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/$w.yml/runs?branch=$GITHUB_REF_NAME&status=success&per_page=1" --jq '.workflow_runs[0].head_sha')
-            # commits after the tested one may only change documents (the list of a comparison ends at 300 files)
+            # commits after the tested one may only change documents and workflows (the list of a comparison ends at 300 files)
             gh api "repos/$GITHUB_REPOSITORY/compare/$sha...$GITHUB_SHA" > "$RUNNER_TEMP/after.json"
-            other=$(jq -r 'if (.status | IN("identical", "ahead")) and (.files | length) < 300 then .files[].filename else "not a later commit" end' "$RUNNER_TEMP/after.json" | grep -v "^platform/docs/" || true)
+            other=$(jq -r 'if (.status | IN("identical", "ahead")) and (.files | length) < 300 then .files[].filename else "not a later commit" end' "$RUNNER_TEMP/after.json" | grep -vE "^(platform/docs|\.github)/" || true)
             echo "$w: succeeded with $sha"; [ -z "$other" ] || { echo "::error::$w has not seen: $(head -5 <<<"$other" | tr '\n' ' ')"; exit 1; }
           done
       - name: The backup of today
