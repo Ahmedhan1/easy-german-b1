@@ -44,10 +44,11 @@ on the working branch, one step after the other. Everything but `check` asks for
    site starts that work, but a Worker cannot reach a route on its own domain ([Cloudflare](https://developers.cloudflare.com/workers/configuration/compatibility-flags/#global-fetch-strictly-public)):
    it would have gone on starting it on the old site. `back` gives it back. Then it loads the corrected articles of the daily reading; articles already published stay as they are. `www` goes on leading to `dabeideutsch.com` by a rule of the domain.
 5. Watch errors, processor time and sign-ins for a day. After ten minutes the row `tick` in `service_state` has a new time.
-6. A week later, when nothing has to be taken back: give the recordings an address of their own. Connect `voice.dabeideutsch.com` to the bucket
-   `dabei-media` (a new DNS entry; costs nothing), first make sure that no PDF is left in it, and build with
-   `VITE_VOICE_HOST=https://voice.dabeideutsch.com`. A recording then costs no Worker request, about half of all requests. When the address does not
-   answer, the page asks the Worker as before.
+6. The recordings need no step of their own: the build asks (`scripts/voice-host.ts`) whether the old site on `dabeideutsch.pages.dev` serves them and
+   then takes them from there. They are static files of Cloudflare Pages: free, without a limit, and no request of the Worker, which saves about half of
+   all requests. When that address does not answer, for the build or later for one student, the Worker serves them as before. So the Pages project
+   `dabeideutsch` stays deployed, also when it is no longer needed as the way back. The bucket `dabei-media` gets no address of its own: it still holds
+   eight PDFs of paid levels.
 
 ## Going back
 
@@ -86,7 +87,8 @@ Going back: `wrangler rollback 50c7bb97-7520-47ca-b628-9a3831b04d1c --name easyg
 ## After a quiet month
 
 1. Set `LEGACY_COOKIES=drop`.
-2. Remove `/voice` and the large PDFs from Git, and the media steps from the old release workflow.
+2. Remove the large PDFs from Git, and the media steps from the old release workflow. `/voice` stays, and so does the Pages project: the recordings are
+   served from it.
 
 ## Limits
 
@@ -97,11 +99,11 @@ Going back: `wrangler rollback 50c7bb97-7520-47ca-b628-9a3831b04d1c --name easyg
   again, as before 31 December. Uploads, the chat with a language model and pictures always stay with the Worker.
 - **Queries.** The Free plan allows 50 D1 queries per request. `tests/d1_budget.js` checks the heaviest screens (35 at most). The first signed-in request after a release needs 14.
 - **Students at the same time.** 500 who arrive within half a minute and really work ran without a failure, 750 with one refused request in a thousand, 1,000 were too many ("D1 DB is
-  overloaded"). In a slow quarter of an hour of the database service even 500 were too many. Written rows end the day first, at about 3,400 visits (calculated) for production, staging
-  and books together. See [VERIFICATION.md](VERIFICATION.md).
+  overloaded"). In a slow quarter of an hour of the database service even 500 were too many. Written rows end the day first, at about 4,900 visits (calculated) for production, staging
+  and books together. See [VERIFICATION.md](VERIFICATION.md) and [CAPACITY_20000.md](../../docs/ops/CAPACITY_20000.md).
 - **No load tests on the days of the move.** Staging uses the same daily allowance as production.
-- **Voices.** On Pages they are free static files. Behind the Worker each play that is not in the browser's cache is one Worker
-  request and one R2 read. An address of their own removes the Worker request: step 6 above. The games send up to 12 spoken lines in one answer.
+- **Voices** come from the Pages project of the old site as free static files, see step 6 above; only when it does not answer each play is a request of
+  the Worker and an R2 read. The games send up to 12 spoken lines in one answer.
 - **Sessions** are read from the database at most every five minutes per browser. Signing out on all devices and a changed password
   still take effect at once, because the account is read with every request.
 

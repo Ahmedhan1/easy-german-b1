@@ -33,7 +33,7 @@ function WorkCard({ title, details, children }: { title: ReactNode; details: Rea
   );
 }
 
-function LateStudents({ students, open }: { students: LateStudent[]; open: boolean }) {
+function LateStudents({ students, checked, open }: { students: LateStudent[]; checked?: number; open: boolean }) {
   if (!students.length) return null;
   return (
     <details
@@ -44,6 +44,11 @@ function LateStudents({ students, open }: { students: LateStudent[]; open: boole
       <summary className="flex min-h-11 cursor-pointer items-center">
         <b>⚠️ طلاب متأخرين في الواجبات ({students.length})</b>
       </summary>
+      {checked && (
+        <p className={`${SMALL} my-1 text-muted`}>
+          المراجعة هنا على {checked} طالب بس: طلابك الأول وبعدهم أحدث المشتركين. كل ترينر بيشوف طلابه هو أولاً.
+        </p>
+      )}
       {students.map(({ id, name, phone, current_level, overdue }) => (
         <div
           key={id}
@@ -348,7 +353,7 @@ export function QueuePage({ host, start }: { host: AdminHost; start: Queue }) {
           {cairoTime(start.oldest)}
         </p>
       )}
-      <LateStudents students={start.overdue} open={!start.items.length} />
+      <LateStudents students={start.overdue} checked={start.checked} open={!start.items.length} />
       {items.length ? (
         items.map((handIn) => (
           <HandInCard

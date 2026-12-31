@@ -1,5 +1,4 @@
-import { and, eq, gt, inArray, like, notExists, or, type SQL, sql } from "drizzle-orm";
-import { alias } from "drizzle-orm/sqlite-core";
+import { and, eq, gt, inArray, like, type SQL, sql } from "drizzle-orm";
 import type { Context } from "hono";
 import type { Api } from "../api/context";
 import type { Database, RowsOf } from "../db/client";
@@ -15,8 +14,10 @@ import {
   submissions,
   users,
 } from "../db/schema";
+import { isLatestHandIn } from "../homework/waiting";
 import { json } from "../shared/http";
 import { ago, parseJson, timestamp, toInteger } from "../shared/values";
+import { saveState, turnQuery } from "../upkeep/state";
 import { ADMIN_ADDRESS, sendAlarms, type Task } from "./capacity";
 
 /** How well the school runs right now: everything that waits too long or went wrong. */
@@ -25,24 +26,6 @@ const DAY = 24 * HOUR;
 /** Hours after which something waits too long. */
 const PATIENCE = { homework: 48, messages: 48, exams: 72, tick: 1, clean: 72 };
 
-const newer = alias(submissions, "newer");
-/** Of a homework that was handed in again only the last hand-in waits; every shadowing recording is one of its own. */
-const isLatest = (db: Database) =>
-  or(
-    eq(assignments.src, "shadow"),
-    notExists(
-      db
-        .select({ one: sql`1` })
-        .from(newer)
-        .where(
-          and(
-            eq(newer.userId, submissions.userId),
-            eq(newer.assignmentId, submissions.assignmentId),
-            gt(newer.id, submissions.id),
-          ),
-        ),
-    ),
-  );
 const number = (value: SQL, name: string) => sql<number>`${value}`.as(name);
 const oldest = (column: SQL.Aliased | { name: string }) => sql<string | null>`MIN(${column})`.as("since");
 const HOW_MANY = sql`COUNT(*)`;
@@ -54,7 +37,7 @@ export const waitingHomeworkQuery = (db: Database) =>
     .from(submissions)
     .innerJoin(assignments, eq(assignments.id, submissions.assignmentId))
     .innerJoin(users, eq(users.id, submissions.userId))
-    .where(and(eq(submissions.status, "submitted"), eq(users.role, "student"), isLatest(db)));
+    .where(and(eq(submissions.status, "submitted"), eq(users.role, "student"), isLatestHandIn(db)));
 export const unreadMessagesQuery = (db: Database) =>
   db
     .select({ n: number(HOW_MANY, "n"), since: oldest(messages.created) })
@@ -62,7 +45,7 @@ export const unreadMessagesQuery = (db: Database) =>
     .innerJoin(users, eq(users.id, messages.userId))
     .where(and(eq(messages.sender, "student"), eq(messages.seen, 0), eq(users.role, "student")));
 
-const qualityQueries = (db: Database) =>
+const waitingQueries = (db: Database) =>
   [
     waitingHomeworkQuery(db),
     unreadMessagesQuery(db),
@@ -70,6 +53,9 @@ const qualityQueries = (db: Database) =>
       .select({ n: number(HOW_MANY, "n"), since: oldest(exams.created) })
       .from(exams)
       .where(eq(exams.passed, 2)),
+  ] as const;
+const technicalQueries = (db: Database) =>
+  [
     db
       .select({ n: number(HOW_MANY, "n") })
       .from(serviceState)
@@ -82,56 +68,87 @@ const qualityQueries = (db: Database) =>
       .select()
       .from(serviceState)
       .where(inArray(serviceState.k, ["tick", "clean"])),
-    // rows whose account or homework is gone, and accounts with two active subscriptions
-    db
-      .select({
-        n: number(
-          sql`COUNT(*) + (SELECT COUNT(*) FROM ${submissions} WHERE assignment_id NOT IN (SELECT id FROM ${assignments})) + (SELECT COUNT(*) FROM (SELECT 1 FROM ${enrollments} WHERE status = 'active' GROUP BY user_id HAVING COUNT(*) > 1))`,
-          "n",
-        ),
-      })
-      .from(enrollments)
-      .where(sql`${enrollments.userId} NOT IN (SELECT id FROM ${users})`),
     db.select().from(settings).where(eq(settings.key, "client_errors")),
     db.select({ n: number(HOW_MANY, "n") }).from(bookSyncFail),
   ] as const;
 
+/** Rows whose account or homework is gone, and accounts with two active subscriptions. */
+const orphansQuery = (db: Database) =>
+  db
+    .select({
+      n: number(
+        sql`COUNT(*) + (SELECT COUNT(*) FROM ${submissions} WHERE assignment_id NOT IN (SELECT id FROM ${assignments})) + (SELECT COUNT(*) FROM (SELECT 1 FROM ${enrollments} WHERE status = 'active' GROUP BY user_id HAVING COUNT(*) > 1))`,
+        "n",
+      ),
+    })
+    .from(enrollments)
+    .where(sql`${enrollments.userId} NOT IN (SELECT id FROM ${users})`);
+const ORPHANS_KEY = "orphans";
+/** From so many hand-ins on the search through all of them is done once a day. */
+const MANY_HAND_INS = 20_000;
+async function orphansOf(db: Database): Promise<number> {
+  const [[last], [kept]] = await db.batch([
+    db.select({ id: sql<number | null>`MAX(${submissions.id})`.as("id") }).from(submissions),
+    db.select().from(serviceState).where(eq(serviceState.k, ORPHANS_KEY)),
+  ]);
+  const isFresh = kept && Date.now() - Date.parse(kept.at ?? "") < DAY;
+  if (isFresh && (last?.id ?? 0) > MANY_HAND_INS) return toInteger(kept.v);
+  const [found] = await orphansQuery(db);
+  const n = found?.n ?? 0;
+  if ((last?.id ?? 0) > MANY_HAND_INS) await saveState(db, ORPHANS_KEY, String(n));
+  return n;
+}
+
 const hoursSince = (time: string | null | undefined) =>
   time ? Math.max(0, Math.round((Date.now() - Date.parse(time)) / HOUR)) : 0;
 
-function qualityOf(rows: RowsOf<ReturnType<typeof qualityQueries>>) {
-  const [[homework], [unread], [waitingExams], [faults], [mails], states, [orphans], [errors], [books]] = rows;
-  const list = parseJson<{ at?: string }[]>(errors?.value);
-  const inBrowsers = Array.isArray(list) ? list.filter(({ at }) => String(at) > ago(DAY)).length : 0;
-  const item = (k: string, n: number, h: number, isBad: boolean) => ({ k, n, h, ok: !isBad });
+const item = (k: string, n: number, h: number, isBad: boolean) => ({ k, n, h, ok: !isBad });
+
+function waitingItems([[homework], [unread], [waitingExams]]: RowsOf<ReturnType<typeof waitingQueries>>) {
   const waiting = (k: string, row: { n: number; since: string | null } | undefined, patience: number) => {
     const hours = hoursSince(row?.since);
     return item(k, row?.n ?? 0, hours, hours > patience);
   };
+  return [
+    waiting("hw", homework, PATIENCE.homework),
+    waiting("msg", unread, PATIENCE.messages),
+    waiting("exam", waitingExams, PATIENCE.exams),
+  ];
+}
+
+/** What only the technician can mend; the rest waits for people. */
+function technicalItems(rows: RowsOf<ReturnType<typeof technicalQueries>>, orphans: number) {
+  const [[faults], [mails], states, [errors], [books]] = rows;
+  const list = parseJson<{ at?: string }[]>(errors?.value);
+  const inBrowsers = Array.isArray(list) ? list.filter(({ at }) => String(at) > ago(DAY)).length : 0;
   const wrong = (k: string, n = 0) => item(k, n, 0, n > 0);
   const lately = (k: "tick" | "clean") => {
     const last = states.find((row) => row.k === k);
     const hours = last ? hoursSince(last.at) : -1;
     return item(k, 0, hours, !last || hours > PATIENCE[k]);
   };
-  const items = [
-    waiting("hw", homework, PATIENCE.homework),
-    waiting("msg", unread, PATIENCE.messages),
-    waiting("exam", waitingExams, PATIENCE.exams),
+  return [
     wrong("err", faults?.n),
     wrong("ce", inBrowsers),
     wrong("mail", toInteger(mails?.bad)),
     wrong("books", books?.n),
-    wrong("data", orphans?.n),
+    wrong("data", orphans),
     lately("tick"),
     lately("clean"),
   ];
+}
+export async function readQuality(db: Database) {
+  const [[homework, unread, waitingExams, ...technical], orphans] = await Promise.all([
+    db.batch([...waitingQueries(db), ...technicalQueries(db)]),
+    orphansOf(db),
+  ]);
+  const items = [...waitingItems([homework, unread, waitingExams]), ...technicalItems(technical, orphans)];
+  const [, [mails]] = technical;
   return { ok: true, at: timestamp(), good: items.filter(({ ok }) => ok).length, items, mails: mails?.n ?? 0 };
 }
-export const readQuality = async (db: Database) => qualityOf(await db.batch(qualityQueries(db)));
 
-/** What only the technician can mend; the rest waits for people. */
-const TECHNICAL = ["err", "books", "data", "tick", "clean", "mail"];
+/** Errors in the browsers of the students are looked at in the admin area; a watcher outside cannot do anything about them. */
+const NOT_WATCHED = "ce";
 const STATUS_KEY = "watch";
 const STATUS_FRESH_MS = 600_000;
 
@@ -145,8 +162,8 @@ export async function serviceStatus(c: Context<Api>) {
   const isFresh = kept && Date.now() - Date.parse(kept.at ?? "") < STATUS_FRESH_MS;
   let status = isFresh ? parseJson<object>(kept.v) : null;
   if (!status) {
-    const { items } = await readQuality(db);
-    const red = items.filter(({ k, ok }) => !ok && TECHNICAL.includes(k)).map(({ k }) => k);
+    const [rows, orphans] = await Promise.all([db.batch(technicalQueries(db)), orphansOf(db)]);
+    const red = technicalItems(rows, orphans).flatMap(({ k, ok }) => (ok || k === NOT_WATCHED ? [] : [k]));
     const at = timestamp();
     status = { ok: red.length === 0, at, red };
     const row = { v: JSON.stringify(status), at };
@@ -172,9 +189,12 @@ const NAMES: Record<string, string> = {
   tick: "المهام التلقائية واقفة",
   clean: "تنضيف الملفات القديمة واقف",
 };
-/** One mail a day with everything that waits or went wrong. */
+const ALARM_EVERY = 12 * HOUR;
+/** One mail a day with everything that waits or went wrong. Counting it reads thousands of rows, and it changes slowly. */
 export async function sendQualityAlarm(task: Task): Promise<void> {
-  const { items } = await readQuality(task.var.db);
+  const { db } = task.var;
+  if (!(await turnQuery(db, "alarm_quality", ALARM_EVERY)).length) return;
+  const { items } = await readQuality(db);
   const lines = items.filter(({ ok }) => !ok).map(({ k, n }) => `${NAMES[k] ?? k}${n ? `: ${n}` : ""}`);
   if (!lines.length) return;
   await sendAlarms(task, [

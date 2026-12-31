@@ -1,4 +1,4 @@
-import { and, asc, eq, gt, sql } from "drizzle-orm";
+import { and, asc, desc, eq, gt, lte, sql } from "drizzle-orm";
 import { alias } from "drizzle-orm/sqlite-core";
 import type { Context } from "hono";
 import * as z from "zod";
@@ -9,6 +9,7 @@ import { dayAndHour } from "../shared/cairo";
 import { anything, integer, text } from "../shared/fields";
 import { failure, json } from "../shared/http";
 import { isLevel } from "../shared/levels";
+import { isOneOf } from "../shared/one-of";
 import { storedRow } from "../shared/stored-row";
 import { ago, timestamp } from "../shared/values";
 import { auditEntry } from "./audit";
@@ -17,6 +18,11 @@ import type { AdminApi } from "./staff";
 /** The live sessions: the rooms, who comes, the note and the recording after it, new times and cancelled ones. */
 const HOUR_MS = 3_600_000;
 const SHOWN_MS = 14 * 24 * HOUR_MS;
+/** A session of today stays with the coming ones. */
+const TODAY_MS = 6 * HOUR_MS;
+/** The next and the last sessions, the own ones of a trainer first. */
+const COMING_SHOWN = 400;
+const PAST_SHOWN = 200;
 const POINTS_FOR_SESSION = 10;
 const MOST_AT_ONCE = 60;
 const LAST_WEEK = 12;
@@ -25,17 +31,12 @@ const roomKey = (host: number | null) => `room:${host ?? 0}`;
 export async function sessionList(c: Context<AdminApi>) {
   const { db, member } = c.var;
   const hosts = alias(users, "hosts");
-  const isShown = and(eq(slots.kind, "session"), gt(slots.startsAt, ago(SHOWN_MS)));
-  const [rooms, trainers, times, booked] = await db.batch([
-    db
-      .select({ k: serviceState.k, v: serviceState.v })
-      .from(serviceState)
-      .where(sql`${serviceState.k} LIKE 'room:%' AND ${serviceState.v} <> ''`),
-    db
-      .select({ id: users.id, name: users.name })
-      .from(users)
-      .where(and(eq(users.role, "trainer"), eq(users.status, "active")))
-      .orderBy(asc(users.name)),
+  const { userId } = member;
+  const isKind = eq(slots.kind, "session");
+  const turn = ago(TODAY_MS);
+  const isPast = and(isKind, gt(slots.startsAt, ago(SHOWN_MS)), lte(slots.startsAt, turn));
+  const ownOnesFirst = userId ? [desc(sql`(COALESCE(${slots.host}, 0) = ${userId})`)] : [];
+  const listed = () =>
     db
       .select({
         slot: slots,
@@ -46,21 +47,49 @@ export async function sessionList(c: Context<AdminApi>) {
       })
       .from(slots)
       .leftJoin(liveRooms, eq(liveRooms.slotId, slots.id))
-      .leftJoin(hosts, eq(hosts.id, slots.host))
-      .where(isShown)
-      .orderBy(asc(slots.startsAt)),
+      .leftJoin(hosts, eq(hosts.id, slots.host));
+  const [rooms, trainers, past, coming] = await db.batch([
     db
-      .select({
-        ...{ id: bookings.id, slot_id: bookings.slotId, user_id: bookings.userId, attended: bookings.attended },
-        ...{ name: users.name, phone: users.phone, joined: liveVisits.joined },
-      })
-      .from(slots)
-      .innerJoin(bookings, eq(bookings.slotId, slots.id))
-      .innerJoin(users, eq(users.id, bookings.userId))
-      .leftJoin(liveVisits, and(eq(liveVisits.slotId, bookings.slotId), eq(liveVisits.userId, bookings.userId)))
-      .where(and(isShown, eq(bookings.status, "booked")))
-      .orderBy(asc(slots.startsAt), asc(bookings.id)),
+      .select({ k: serviceState.k, v: serviceState.v })
+      .from(serviceState)
+      .where(sql`${serviceState.k} LIKE 'room:%' AND ${serviceState.v} <> ''`),
+    db
+      .select({ id: users.id, name: users.name })
+      .from(users)
+      .where(and(eq(users.role, "trainer"), eq(users.status, "active")))
+      .orderBy(asc(users.name)),
+    listed()
+      .where(isPast)
+      .orderBy(...ownOnesFirst, desc(slots.startsAt))
+      .limit(PAST_SHOWN),
+    listed()
+      .where(and(isKind, gt(slots.startsAt, turn)))
+      .orderBy(...ownOnesFirst, asc(slots.startsAt))
+      .limit(COMING_SHOWN + 1),
   ]);
+  const hasMore = coming.length > COMING_SHOWN;
+  const times = [...past, ...coming.slice(0, COMING_SHOWN)].sort(
+    ({ slot: one }, { slot: other }) => Date.parse(one.startsAt) - Date.parse(other.startsAt) || one.id - other.id,
+  );
+  const booked = await db
+    .select({
+      ...{ id: bookings.id, slot_id: bookings.slotId, user_id: bookings.userId, attended: bookings.attended },
+      ...{ name: users.name, phone: users.phone, joined: liveVisits.joined },
+    })
+    .from(slots)
+    .innerJoin(bookings, eq(bookings.slotId, slots.id))
+    .innerJoin(users, eq(users.id, bookings.userId))
+    .leftJoin(liveVisits, and(eq(liveVisits.slotId, bookings.slotId), eq(liveVisits.userId, bookings.userId)))
+    .where(
+      and(
+        isOneOf(
+          slots.id,
+          times.map(({ slot }) => slot.id),
+        ),
+        eq(bookings.status, "booked"),
+      ),
+    )
+    .orderBy(asc(slots.startsAt), asc(bookings.id));
   const roomOf = (id: number) => rooms.find(({ k }) => k === roomKey(id))?.v ?? "";
   return json({
     me: member.userId,
@@ -71,6 +100,7 @@ export async function sessionList(c: Context<AdminApi>) {
       ...{ started, note, rec_url: recUrl, host_name: hostName },
     })),
     bookings: booked,
+    ...(hasMore && { more: true }),
   });
 }
 

@@ -42,6 +42,27 @@ it("asks the address of the recordings first, and our server when it does not an
   await expect(playFirst(silent.audio, addresses)).rejects.toThrow("no sound");
 });
 
+it("leaves the other address alone after three recordings in a row that only our server had", async () => {
+  const { playFirst, recordingAddresses } = await load("https://voice.dabei.test");
+  const ours = (address: string) => address.startsWith("/");
+  const next = async (working: (address: string) => boolean) =>
+    playFirst(player(working).audio, recordingAddresses("f1"));
+  await next(ours);
+  await next(ours);
+  await next(() => true);
+  await next(ours);
+  await next(ours);
+  expect(recordingAddresses("f2")).toHaveLength(2);
+  await next(ours);
+  expect(recordingAddresses("f2")).toEqual(["/voice/f2.mp3"]);
+});
+
+it("goes on asking the other address when only one recording is missing everywhere", async () => {
+  const { playFirst, recordingAddresses } = await load("https://voice.dabei.test");
+  await expect(playFirst(player(() => false).audio, recordingAddresses("f1"))).rejects.toThrow("no sound");
+  expect(recordingAddresses("f2")).toHaveLength(2);
+});
+
 it("tries nothing else once something new is played, or when sound is not allowed", async () => {
   const { playFirst, recordingAddresses } = await load("https://voice.dabei.test");
   const replaced = player(

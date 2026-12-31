@@ -1,11 +1,9 @@
-import { and, asc, count, desc, eq, exists, gt, isNull, min, notExists, or, sql } from "drizzle-orm";
-import { alias } from "drizzle-orm/sqlite-core";
+import { and, asc, desc, eq, inArray, isNull, min, sql } from "drizzle-orm";
 import type { Context } from "hono";
 import * as z from "zod";
 import { bodyOf } from "../api/context";
 import { assignmentsOf } from "../course/assignments";
 import { restartedAt } from "../course/state";
-import type { Database } from "../db/client";
 import {
   assignments,
   courseTries,
@@ -18,6 +16,7 @@ import {
   workNotes,
 } from "../db/schema";
 import { levelStart } from "../homework/list";
+import { isLatestHandIn } from "../homework/waiting";
 import { shownReview } from "../marking/review";
 import { noticeQueries } from "../notes/notice";
 import { noteRow } from "../notes/student-notes";
@@ -25,43 +24,26 @@ import { homeworkText } from "../notes/work";
 import { anything, integer, text } from "../shared/fields";
 import { failure, json } from "../shared/http";
 import { isLevel, type Level } from "../shared/levels";
+import { isOneOf } from "../shared/one-of";
 import { storedRow } from "../shared/stored-row";
 import { clamp, parseJson, timestamp } from "../shared/values";
+import { ownFirst, runningStudents } from "./running-students";
 import type { AdminApi } from "./staff";
 import { studentsOf } from "./students";
 
 /** The homework that waits for a trainer. */
 const SHOWN = 200;
+/** So many students are looked through for late homework: the own ones first, then those with the newest subscription. */
+const STUDENTS_CHECKED = 500;
 const NOTES_READ = 1000;
 const MAX_BODY = 8000;
 const EXCELLENT = 90;
 const BONUS = 10;
 const DAY_MS = 86_400_000;
 
-const newer = alias(submissions, "newer");
-/** Handed in again: only the last version is marked. Every shadowing exercise counts for itself. */
-const isLatest = (db: Database) =>
-  or(
-    eq(assignments.src, "shadow"),
-    notExists(
-      db
-        .select({ one: sql`1` })
-        .from(newer)
-        .where(
-          and(
-            eq(newer.userId, submissions.userId),
-            eq(newer.assignmentId, submissions.assignmentId),
-            gt(newer.id, submissions.id),
-          ),
-        ),
-    ),
-  );
-
-/** Students whose required homework is late. */
+/** Students whose required homework is late; `checked` when there are more students than were looked through. */
 async function overdueHomework(c: Context<AdminApi>) {
   const { db, member } = c.var;
-  const isRunning = and(eq(enrollments.status, "active"), gt(enrollments.end, timestamp()));
-  const isActive = and(eq(users.status, "active"), studentsOf(member));
   const level = enrollments.currentLevel;
   const first = db
     .select({ first: min(courseTries.created).as("first") })
@@ -73,6 +55,15 @@ async function overdueHomework(c: Context<AdminApi>) {
         sql`${courseTries.created} > ${restartedAt(sql`${users.id}`, sql`${level}`)}`,
       ),
     );
+  const page = runningStudents(db, member, STUDENTS_CHECKED + 1);
+  const found = await db
+    .select({ id: enrollments.id, userId: enrollments.userId })
+    .from(enrollments)
+    .innerJoin(users, eq(users.id, enrollments.userId))
+    .where(inArray(enrollments.id, page))
+    .orderBy(...ownFirst(member));
+  const checked = found.slice(0, STUDENTS_CHECKED);
+  if (!checked.length) return { overdue: [] };
   const [students, handedIn] = await db.batch([
     db
       .select({
@@ -84,22 +75,24 @@ async function overdueHomework(c: Context<AdminApi>) {
         },
         ...{ start: enrollments.start, levels: enrollments.levels, currentLevel: level },
       })
-      .from(users)
-      .innerJoin(enrollments, and(eq(enrollments.userId, users.id), isRunning))
-      .where(isActive),
+      .from(enrollments)
+      .innerJoin(users, eq(users.id, enrollments.userId))
+      .where(
+        isOneOf(
+          enrollments.id,
+          checked.map(({ id }) => id),
+        ),
+      )
+      .orderBy(asc(users.id), asc(enrollments.id)),
     db
       .selectDistinct({ userId: submissions.userId, assignmentId: submissions.assignmentId })
       .from(submissions)
       .innerJoin(assignments, eq(assignments.id, submissions.assignmentId))
-      .innerJoin(users, eq(users.id, submissions.userId))
       .where(
         and(
-          isActive,
-          exists(
-            db
-              .select({ one: sql`1` })
-              .from(enrollments)
-              .where(and(eq(enrollments.userId, users.id), isRunning)),
+          isOneOf(
+            submissions.userId,
+            checked.map(({ userId }) => userId),
           ),
           sql`${submissions.created} > ${restartedAt(sql`${submissions.userId}`, sql`${assignments.level}`)}`,
         ),
@@ -109,30 +102,34 @@ async function overdueHomework(c: Context<AdminApi>) {
   const levels = [...new Set(students.map(({ currentLevel }) => currentLevel))].filter(isLevel);
   const homework = new Map<Level, Awaited<ReturnType<typeof assignmentsOf>>>();
   for (const one of levels) homework.set(one, await assignmentsOf(db, c.env.ASSETS, one));
-  return students.flatMap(({ id, name, phone, first: firstTry, currentLevel, start, levels: every }) => {
+  const overdue = students.flatMap(({ id, name, phone, first: firstTry, currentLevel, start, levels: every }) => {
     if (!isLevel(currentLevel)) return [];
     const from = levelStart({ start, levels: every }, currentLevel, firstTry);
     const late = (homework.get(currentLevel) ?? []).filter(
       (task) => task.required && !done.has(`${id}|${task.id}`) && from + (task.dueDays ?? 0) * DAY_MS < Date.now(),
     );
-    const overdue = late.map(({ title }) => title);
-    return late.length ? [{ id, name, phone, current_level: currentLevel, start, overdue }] : [];
+    const titles = late.map(({ title }) => title);
+    return late.length ? [{ id, name, phone, current_level: currentLevel, start, overdue: titles }] : [];
   });
+  return { overdue, ...(found.length > checked.length && { checked: checked.length }) };
 }
 
 export async function homeworkQueue(c: Context<AdminApi>) {
   const { db, member } = c.var;
-  const isWaiting = and(eq(submissions.status, "submitted"), isLatest(db), studentsOf(member));
+  const isWaiting = and(eq(submissions.status, "submitted"), isLatestHandIn(db), studentsOf(member));
   const work = { title: assignments.title, task: assignments.task, level: assignments.level };
   const triesBefore = sql<number>`(SELECT COUNT(*) FROM submissions p WHERE p.user_id = ${submissions.userId}
     AND p.assignment_id = ${submissions.assignmentId} AND p.id < ${submissions.id})`;
-  const [[rows, [waiting], notes], overdue] = await Promise.all([
+  const [[rows, notes], late] = await Promise.all([
     db.batch([
       db
         .select({
           row: submissions,
           ...{ ...work, model: assignments.model, week: assignments.week, skill: assignments.skill },
           ...{ ref: assignments.ref, name: users.name, phone: users.phone, tries: triesBefore.as("tries") },
+          // all that wait are counted on the way: they are read for the order anyway
+          ...{ waiting: sql<number>`COUNT(*) OVER ()`.as("waiting") },
+          ...{ oldest: sql<string>`MIN(${submissions.created}) OVER ()`.as("oldest") },
         })
         .from(submissions)
         .innerJoin(assignments, eq(assignments.id, submissions.assignmentId))
@@ -140,12 +137,6 @@ export async function homeworkQueue(c: Context<AdminApi>) {
         .where(isWaiting)
         .orderBy(desc(sql`COALESCE(${users.trainerId} = ${member.userId}, 0)`), asc(submissions.id))
         .limit(SHOWN),
-      db
-        .select({ n: count().as("n"), oldest: min(submissions.created).as("oldest") })
-        .from(submissions)
-        .innerJoin(assignments, eq(assignments.id, submissions.assignmentId))
-        .innerJoin(users, eq(users.id, submissions.userId))
-        .where(isWaiting),
       db
         .select({ note: workNotes })
         .from(workNotes)
@@ -158,16 +149,16 @@ export async function homeworkQueue(c: Context<AdminApi>) {
   ]);
   const notesOn = Map.groupBy(notes, ({ note }) => note.srcId);
   return json({
-    items: rows.map(({ row, ...rest }) => ({
+    items: rows.map(({ row, waiting: _, oldest: __, ...rest }) => ({
       ...storedRow(submissions, row),
       ...rest,
       text: homeworkText(row.text, parseJson<unknown>(rest.ref)),
       ai: shownReview(row.ai, { text: row.text ?? "", language: "ar", model: rest.model }),
       notes: (notesOn.get(String(row.id)) ?? []).map(({ note }) => noteRow(note)),
     })),
-    overdue,
-    total: waiting?.n ?? 0,
-    oldest: waiting?.oldest ?? null,
+    ...late,
+    total: rows[0]?.waiting ?? 0,
+    oldest: rows[0]?.oldest ?? null,
   });
 }
 

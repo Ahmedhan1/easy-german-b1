@@ -10,6 +10,8 @@ import type { AdminApi } from "./staff";
 const RESULTS_READ = 2000;
 const RESULTS_SHOWN = 200;
 const MARKS_READ = 1000;
+/** Among so many of the newest hand-ins: without a limit the search reads all of them when few were marked twice. */
+const HAND_INS_SEARCHED = 20_000;
 /** Points between two marks that still mean the same, and that mean something else. */
 const NEAR = 10;
 const FAR = 20;
@@ -40,7 +42,12 @@ export async function examResults(c: Context<AdminApi>) {
       .from(submissions)
       .innerJoin(assignments, eq(assignments.id, submissions.assignmentId))
       .innerJoin(users, and(eq(users.id, submissions.userId), eq(users.role, "student")))
-      .where(and(isNotNull(submissions.grade), isNotNull(submissions.ai), ne(submissions.ai, "")))
+      .where(
+        and(
+          sql`${submissions.id} > (SELECT COALESCE(MAX(id), 0) FROM submissions) - ${HAND_INS_SEARCHED}`,
+          ...[isNotNull(submissions.grade), isNotNull(submissions.ai), ne(submissions.ai, "")],
+        ),
+      )
       .orderBy(desc(submissions.id))
       .limit(MARKS_READ),
   ]);

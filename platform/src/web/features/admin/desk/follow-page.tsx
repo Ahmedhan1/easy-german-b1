@@ -10,9 +10,11 @@ import {
   byAbsence,
   type FollowedStudent,
   type FollowList,
+  followPath,
   lastDays,
   packageName,
 } from "./follow";
+import { MoreStudents } from "./more-students";
 
 const WEEK = 7;
 const BUSY = 4;
@@ -119,10 +121,24 @@ function StudentRow({ host, student, list }: { host: AdminHost; student: Followe
 let lastShown: Shown = "";
 
 /** Who studied today and who did not, with the last days of everyone. */
-export function FollowPage({ host, list }: { host: AdminHost; list: FollowList }) {
+export function FollowPage({ host, list: start }: { host: AdminHost; list: FollowList }) {
+  const [list, setList] = useState(start);
+  const [busy, setBusy] = useState(false);
   const [shown, setShown] = useState(lastShown);
   const [search, setSearch] = useState("");
   const students = byAbsence(list);
+  const { more } = list;
+  async function loadMore() {
+    setBusy(true);
+    try {
+      const next = await host.load<FollowList>(followPath(more));
+      setList((all) => ({ ...next, students: [...all.students, ...(next.students ?? [])] }));
+    } catch {
+      // the page has said what went wrong; the button stays
+    } finally {
+      setBusy(false);
+    }
+  }
   const isIn = (group: Shown) => (student: FollowedStudent) =>
     group === "" || (group === "grade" ? student.to_grade > 0 : activityOf(student, list.today) === group);
   const groups: [group: Shown, name: string][] = [
@@ -178,6 +194,7 @@ export function FollowPage({ host, list }: { host: AdminHost; list: FollowList }
           <StudentRow key={student.id} host={host} student={student} list={list} />
         ))}
       </Table>
+      {more && <MoreStudents shown={list.students.length} busy={busy} onMore={loadMore} />}
     </>
   );
 }

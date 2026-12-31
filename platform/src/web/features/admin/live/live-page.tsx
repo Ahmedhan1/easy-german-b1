@@ -148,6 +148,11 @@ export function LivePage({ host, start }: { host: AdminHost; start: LiveSessions
       {coming.map((session) => (
         <SessionCard key={session.id} session={session} {...shared} />
       ))}
+      {data.more && (
+        <p className={`${SMALL} text-muted`}>
+          ظاهر أقرب {coming.length} موعد، ومواعيدك إنت الأول. الباقي بيظهر لما ييجي وقته.
+        </p>
+      )}
       {!coming.length && <p className="text-muted">مفيش مواعيد جاية.</p>}
       {past.length > 0 && <h3 className="mt-[18px]">آخر أسبوعين</h3>}
       {past.map((session) => (

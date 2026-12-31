@@ -7,6 +7,7 @@ import { German } from "../../student/parts";
 import { openAsStudent } from "../open-as-student";
 import { ago, counted } from "./count";
 import { byUrgency, type Desk, type DeskStudent, GROUPS, type Group, nextStep } from "./desk";
+import { MoreStudents } from "./more-students";
 import { Tag } from "./parts";
 import { achievementsOf, paceOf } from "./student";
 
@@ -134,6 +135,9 @@ function StudentCard({ host, student }: { host: AdminHost; student: DeskStudent 
   );
 }
 
+/** So many students are loaded without being asked for: every part of the list is one more question to the server. */
+const CARDS_AT_ONCE = 300;
+
 /** The group that was chosen stays chosen when the trainer comes back from a student. */
 let lastGroup: Group = "";
 
@@ -142,23 +146,27 @@ export function DeskPage({ host, start }: { host: AdminHost; start: Desk }) {
   const [students, setStudents] = useState(start.students);
   const [group, setGroup] = useState(lastGroup);
   const [search, setSearch] = useState("");
-  // the first cards are on the screen; the rest follow without holding them up
+  const [following, setFollowing] = useState(start.more);
+  const [wantedCards, setWantedCards] = useState(CARDS_AT_ONCE);
+  // the first cards are on the screen; the rest of this part follow without holding them up
   useEffect(() => {
+    if (!following || following >= wantedCards) return;
     let isLeft = false;
-    async function loadRest() {
-      for (let more = start.more; more && !isLeft; ) {
-        const page = await host.load<Desk>(`desk?o=${more}`);
-        if (!isLeft) setStudents((all) => [...all, ...(page.students ?? [])]);
-        more = page.more;
-      }
-    }
-    loadRest().catch(() => {
-      // the lost connection was reported by the page
-    });
+    host
+      .load<Desk>(`desk?o=${following}`)
+      .then((page) => {
+        if (isLeft) return;
+        setStudents((all) => [...all, ...(page.students ?? [])]);
+        setFollowing(page.more);
+      })
+      .catch(() => {
+        // the lost connection was reported by the page
+        if (!isLeft) setWantedCards(following);
+      });
     return () => {
       isLeft = true;
     };
-  }, [host, start]);
+  }, [host, following, wantedCards]);
 
   const names = Object.keys(GROUPS) as Group[];
   const total = (key: "to_grade" | "unread") => students.reduce((sum, student) => sum + (student[key] || 0), 0);
@@ -216,6 +224,13 @@ export function DeskPage({ host, start }: { host: AdminHost; start: Desk }) {
           </p>
         )}
       </div>
+      {following && (
+        <MoreStudents
+          shown={students.length}
+          busy={following < wantedCards}
+          onMore={() => setWantedCards(following + CARDS_AT_ONCE)}
+        />
+      )}
     </>
   );
 }

@@ -1,5 +1,7 @@
 # Capacity: 7,000 daily active students on Cloudflare Free
 
+> Replaced by [CAPACITY_20000.md](CAPACITY_20000.md) for the new platform.
+
 Status: measured locally (wrangler pages dev, local D1, synthetic accounts) on commit 97db35d1.
 No production metrics were read. The Cloudflare dashboard numbers for the account must be checked before any decision.
 

@@ -1,4 +1,4 @@
-import { and, asc, desc, eq, gt, isNull, lt, lte, or, type SQL, sql } from "drizzle-orm";
+import { and, asc, desc, eq, gt, inArray, isNull, lt, lte, or, type SQL, sql } from "drizzle-orm";
 import { alias } from "drizzle-orm/sqlite-core";
 import type { Context } from "hono";
 import * as z from "zod";
@@ -29,6 +29,7 @@ const HOUR_MS = 3_600_000;
 const CANCEL_UNTIL_MS = 12 * HOUR_MS;
 const LINK_SHOWN_MS = HOUR_MS;
 const SLOTS_SHOWN = 40;
+const SLOTS_SEARCHED = 3000;
 /** Later than every session. */
 const NEVER = "9999";
 
@@ -210,33 +211,52 @@ async function freeSlots(
 ) {
   const trainer = toInteger(visit.student.trainerId);
   const host = alias(users, "host_user");
-  const found = await db
-    .select({
-      ...{ id: slots.id, starts_at: slots.startsAt, minutes: slots.minutes, title: slots.title },
-      ...{ capacity: slots.capacity, booked: slots.booked, level: slots.level, week: slots.week },
-      host_name: host.name,
-    })
-    .from(slots)
-    .leftJoin(host, eq(host.id, slots.host))
-    .where(
-      and(
-        eq(slots.kind, "session"),
-        gt(slots.startsAt, timestamp()),
-        lte(slots.startsAt, lastDayOf(visit, subscription)),
-        or(
-          isNull(slots.level),
-          eq(slots.level, ""),
-          eq(slots.level, level ?? ""),
-          withHire ? eq(slots.level, HIRE) : undefined,
+  const isComing = and(gt(slots.startsAt, timestamp()), lte(slots.startsAt, lastDayOf(visit, subscription)));
+  const free = (among: SQL | undefined) =>
+    db
+      .select({
+        ...{ id: slots.id, starts_at: slots.startsAt, minutes: slots.minutes, title: slots.title },
+        ...{ capacity: slots.capacity, booked: slots.booked, level: slots.level, week: slots.week },
+        host_name: host.name,
+      })
+      .from(slots)
+      .leftJoin(host, eq(host.id, slots.host))
+      .where(
+        and(
+          among,
+          isComing,
+          eq(slots.kind, "session"),
+          or(
+            isNull(slots.level),
+            eq(slots.level, ""),
+            eq(slots.level, level ?? ""),
+            withHire ? eq(slots.level, HIRE) : undefined,
+          ),
+          or(isNull(slots.onlyUser), eq(slots.onlyUser, visit.student.id)),
+          or(lt(slots.booked, slots.capacity), gt(slots.capacity, 1)),
         ),
-        or(isNull(slots.onlyUser), eq(slots.onlyUser, visit.student.id)),
+      )
+      .orderBy(asc(slots.startsAt))
+      .limit(SLOTS_SHOWN);
+  // most of the next times belong to other trainers and are taken: only so many of them are looked through
+  const next = db
+    .select({ id: slots.id })
+    .from(slots)
+    .where(isComing)
+    .orderBy(asc(slots.startsAt))
+    .limit(SLOTS_SEARCHED);
+  const [own, others] = await db.batch([
+    free(eq(slots.host, trainer)),
+    free(
+      and(
+        inArray(slots.id, next),
+        sql`${slots.host} IS NOT ${trainer}`,
         // places a trainer keeps for their own students
-        trainer ? or(isNull(slots.own), eq(slots.host, trainer)) : undefined,
-        or(lt(slots.booked, slots.capacity), gt(slots.capacity, 1)),
+        trainer ? isNull(slots.own) : undefined,
       ),
-    )
-    .orderBy(desc(sql`${slots.host} = ${trainer}`), asc(slots.startsAt))
-    .limit(SLOTS_SHOWN);
+    ),
+  ]);
+  const found = [...own, ...others].slice(0, SLOTS_SHOWN);
   return found.sort((one, other) => (one.starts_at < other.starts_at ? -1 : 1));
 }
 
