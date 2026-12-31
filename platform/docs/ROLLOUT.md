@@ -62,6 +62,18 @@ What has been tried:
 - **Not tried:** moving the domain itself. That needs production.
   Time Travel restores the database to a minute of the last days. It also undoes everything customers did since, so it is only for damaged data.
 
+## The books site (`easygerman-a1`), a release of its own
+
+Independent of the move above, before or after it. Until then the students' books still open YouTube for a time in the film and still have the faults listed in [QUALITY.md](QUALITY.md).
+
+1. What changes: the reader (times play inside the page) and the corrections in `05_digital/scale/src/book-fixes.js`. The Worker applies them when it hands out a chapter; the stored books in KV stay as
+   they are, and no licence, progress or past result is touched.
+2. The commit needs the status `full-check` (workflow `Check and deploy`). The platform regression runs the checks of the books that need no live data; the other book suites run only there.
+3. Run `Deploy validated commit` with `deploy: books` and `upload_i18n: false`. It notes the running version first and goes back to it by itself when the check of the live site fails.
+4. Open one chapter as a student: a time in a question plays inside the page, and a saved exercise is still there.
+
+Going back: `wrangler rollback 50c7bb97-7520-47ca-b628-9a3831b04d1c --name easygerman-a1` (the version of 27 December, in use on 31 December). Not tried, because that needs production.
+
 ## After a quiet month
 
 1. Set `LEGACY_COOKIES=drop`.
