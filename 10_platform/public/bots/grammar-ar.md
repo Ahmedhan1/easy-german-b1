@@ -1442,3 +1442,63 @@ Level B2 · Relativsätze mit dessen und deren · https://dabeideutsch.com/gramm
 | جمع | deren | die Leute, deren Kinder hier spielen |
 
 Examples: Der Student ist krank. Sein Laptop ist weg. Ich kenne eine Frau. Ihre Tochter lebt in Wien. Das sind die Nachbarn. Ihr Garten ist schön.
+
+## كيف أعرف أداة الاسم المركّب في الألمانية؟
+Level A1 · Zusammengesetzte Nomen: die Haustür · https://dabeideutsch.com/grammar/a1-komposita/
+
+انظر إلى الكلمة الأخيرة، فأداتها هي أداة الكلمة كلها: das Haus + die Tür ← die Haustür. والجمع أيضًا من الكلمة الأخيرة: die Haustüren. أما الكلمة الأولى فتوضّح المعنى فقط.
+
+| الكلمتان | الاسم المركّب | المعنى |
+|---|---|---|
+| das Haus + die Tür | die Haustür | باب البيت |
+| die Stadt + der Plan | der Stadtplan | خريطة المدينة |
+| der Apfel + der Saft | der Apfelsaft | عصير التفاح |
+| schlafen + das Zimmer | das Schlafzimmer | غرفة النوم |
+
+Examples: Die Haustür ist offen. Ich kaufe eine Fahrkarte. Der Deutschkurs beginnt um neun Uhr.
+
+## ما الفرق بين hin وher في الألمانية؟
+Level A2 · hin und her: rein, raus, rauf, runter · https://dabeideutsch.com/grammar/a2-hin-her/
+
+hin تعني بعيدًا عن المتكلم، وher تعني نحوه: Ich gehe hinein (أدخل من هنا إلى هناك)، Komm herein! (تعال إلى الداخل حيث أنا). في الكلام اليومي نقول rein للاتجاهين، ومثلها raus وrauf وrunter.
+
+| الاتجاه | بعيدًا عن المتكلم | نحو المتكلم | في الكلام اليومي |
+|---|---|---|---|
+| إلى الداخل | hinein | herein | rein |
+| إلى الخارج | hinaus | heraus | raus |
+| إلى أعلى | hinauf | herauf | rauf |
+| إلى أسفل | hinunter | herunter | runter |
+| إلى الجهة الأخرى | hinüber | herüber | rüber |
+
+Examples: Ich bringe den Müll raus. Er geht die Treppe hinunter. Sie kommt gleich herein.
+
+## ما معنى weder … noch وsowohl … als auch؟
+Level B1 · Zweiteilige Konnektoren: sowohl … als auch, weder … noch · https://dabeideutsch.com/grammar/b1-zweiteilig/
+
+sowohl … als auch تعني «هذا وذاك معًا»، وweder … noch تعني «لا هذا ولا ذاك»، وentweder … oder تعني «إما … وإما». نحفظ الجزأين معًا كعبارة واحدة: Ich habe weder Zeit noch Geld.
+
+| المعنى | الرابط | مثال |
+|---|---|---|
+| الاثنان معًا | sowohl … als auch | Er ist sowohl klug als auch fleißig. |
+| هذا وأكثر | nicht nur … sondern auch | Er ist nicht nur klug, sondern auch fleißig. |
+| لا هذا ولا ذاك | weder … noch | Er ist weder klug noch fleißig. |
+| واحد من اثنين | entweder … oder | Er kommt entweder heute oder morgen. |
+| ميزة وعيب | zwar … aber | Er ist zwar klug, aber faul. |
+
+Examples: Sie spricht nicht nur Arabisch, sondern auch Deutsch. Wir fahren entweder mit dem Bus oder mit dem Zug. Die Wohnung ist zwar klein, aber sehr hell.
+
+## كيف أفهم الكلمات الألمانية الجديدة من نهايتها؟
+Level B1 · Neue Wörter bauen: -ung, -heit, -los, -bar, un- · https://dabeideutsch.com/grammar/b1-wortfamilien/
+
+النهاية تخبرك بنوع الكلمة: -ung و-heit و-keit أسماء مؤنثة (die Einladung، die Gesundheit)، و-er للشخص (der Verkäufer)، و-los بمعنى «بلا» (arbeitslos)، و-bar بمعنى «يمكن فعله» (trinkbar). وun في البداية تعطي العكس.
+
+| الجزء | المعنى | مثال |
+|---|---|---|
+| -ung | اسم من فعل | einladen → die Einladung |
+| -heit / -keit | اسم من صفة | gesund → die Gesundheit |
+| -er / -erin | شخص | verkaufen → der Verkäufer |
+| -los | بلا | die Arbeit → arbeitslos |
+| -bar | يمكن فعله | trinken → trinkbar |
+| un- | العكس | freundlich → unfreundlich |
+
+Examples: Die Bewerbung ist schon fertig. Mein Bruder ist seit Mai arbeitslos. Das Wasser aus diesem Brunnen ist trinkbar.

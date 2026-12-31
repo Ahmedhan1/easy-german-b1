@@ -2157,3 +2157,104 @@ c0.0|maskulin
 c1.0|neutral
 c2.0|feminin
 c3.0|Plural
+
+# a1-komposita
+r|Ein zusammengesetztes Nomen besteht aus zwei oder mehr Wörtern, die man zusammenschreibt: das Haus + die Tür → die Haustür. Das letzte Wort ist die Basis: Von ihm kommen Artikel und Plural. Das erste Wort erklärt es nur genauer. Manchmal steht ein Buchstabe dazwischen: der Geburtstag, die Straßenbahn.
+a|Schau auf das letzte Wort: Sein Artikel gilt für das ganze Wort: das Haus + die Tür → die Haustür. Auch der Plural kommt vom letzten Wort: die Haustüren. Das erste Wort erklärt nur die Bedeutung.
+s0|Teile das lange Wort in seine Teile: Haustür = Haus + Tür.
+s1|Beginne am Ende. Was ist es? Eine Tür.
+s2|Nimm Artikel und Plural vom letzten Wort: die Tür, die Türen → die Haustür, die Haustüren.
+s3|Schreib alles zusammen, mit einem großen Buchstaben am Anfang.
+x0|Das letzte Wort ist die Tür, also: die.
+x1|Man schreibt das Wort zusammen.
+x2|Der Plural kommt vom letzten Wort: die Karten.
+q0|die Tasche steht am Ende: die Handtasche.
+q1|der Schrank → der Kühlschrank.
+q2|Das letzte Wort sagt, was es ist: ein Saft.
+q3|der Plan → der Stadtplan; nach suchen steht der Akkusativ: den.
+q4|Nach -ung steht ein s: die Wohnungstür.
+q5|das Buch → die Bücher, also: die Lehrbücher.
+h0|Die Wörter
+h1|Das neue Wort
+h2|Bedeutung
+c0.2|die Tür vom Haus
+c1.2|ein Plan von der Stadt
+c2.2|Saft aus Äpfeln
+c3.2|ein Zimmer zum Schlafen
+
+# a2-hin-her
+r|hin heißt: weg vom Sprecher. her heißt: zum Sprecher. Geh hin! Komm her! Damit nennt man die Richtung: hinein/herein, hinaus/heraus, hinauf/herauf, hinunter/herunter. In der Alltagssprache sagt man für beides rein, raus, rauf und runter. Diese Teile stehen am Satzende: Ich bringe den Müll raus.
+a|hin heißt weg vom Sprecher, her heißt zum Sprecher: Ich gehe hinein. Komm herein! In der Alltagssprache sagt man für beides rein, genauso raus, rauf und runter.
+s0|Wo ist der Sprecher? Stell dir den Ort vor: im Zimmer oder draußen, oben oder unten?
+s1|Zum Sprecher → her. Weg vom Sprecher → hin.
+s2|Füge die Richtung hinzu: ein, aus, auf, unter: herein, hinaus, hinauf, hinunter.
+s3|Stell diesen Teil ans Satzende: Er geht die Treppe hinunter. Mit Freunden sagst du runter.
+x0|Die Bewegung geht zum Sprecher: her.
+x1|raus steht am Satzende.
+x2|Mit her fragt man Wo … her? oder mit einem Wort: Woher kommst du?
+q0|Frage nach dem Ziel: Wo … hin = Wohin.
+q1|Frage nach der Herkunft: Wo … her = Woher.
+q2|Ich bin im Zimmer, sie kommt zu mir: herein.
+q3|Der vierte Stock ist oben: hinauf.
+q4|Von oben nach unten: runter.
+q5|Das Verb steht auf Position 2, raus am Ende.
+h0|Richtung
+h1|Weg vom Sprecher
+h2|Zum Sprecher
+h3|Alltagssprache
+c0.0|nach drinnen
+c1.0|nach draußen
+c2.0|nach oben
+c3.0|nach unten
+c4.0|auf die andere Seite
+
+# b1-zweiteilig
+r|Diese Konnektoren haben immer zwei Teile. Beides: sowohl … als auch oder nicht nur … sondern auch. Keins von beiden: weder … noch. Nur eins von zwei: entweder … oder. Ein Vorteil und ein Nachteil: zwar … aber. Sie verbinden Wörter oder Sätze. weder … noch ist schon negativ, deshalb steht kein nicht und kein kein.
+a|sowohl … als auch heißt: beides. weder … noch heißt: keins von beiden. entweder … oder heißt: nur eins von zwei. Lerne die zwei Teile zusammen: Ich habe weder Zeit noch Geld.
+s0|Frage: Stimmt beides, nur eins oder keins von beiden?
+s1|Wähle das Paar: beides → sowohl … als auch, eins → entweder … oder, keins → weder … noch.
+s2|Stell jeden Teil direkt vor die Wörter, zu denen er gehört: weder mit dem Bus noch mit dem Zug.
+s3|Vor sondern und aber steht ein Komma. Zwischen Wörtern steht vor oder, noch und als auch kein Komma.
+x0|Zu weder gehört noch.
+x1|Zu nicht nur gehört sondern auch.
+x2|weder ist schon negativ, also ohne kein.
+q0|Zu als auch gehört sowohl.
+q1|Erst ein Nachteil, dann ein Vorteil: zwar … aber.
+q2|Eins von zwei: entweder … oder.
+q3|Keins von beiden: weder … noch.
+q4|Nach nicht nur: sondern auch.
+q5|Ich spreche beide Sprachen: sowohl … als auch.
+h0|Bedeutung
+h1|Konnektor
+h2|Beispiel
+c0.0|beides
+c1.0|das und noch mehr
+c2.0|keins von beiden
+c3.0|eins von zwei
+c4.0|Vorteil und Nachteil
+
+# b1-wortfamilien
+r|Aus einem bekannten Wort werden viele neue. Immer feminin: Verb + -ung (einladen → die Einladung), Adjektiv + -heit oder -keit (gesund → die Gesundheit, möglich → die Möglichkeit). Personen: -er, feminin -erin (verkaufen → der Verkäufer, die Verkäuferin). Adjektive: -los = ohne (arbeitslos), -bar = man kann es tun (trinkbar), un- = das Gegenteil (unfreundlich).
+a|Die Endung zeigt dir, was für ein Wort es ist: -ung, -heit und -keit sind feminine Nomen (die Einladung, die Gesundheit), -er ist eine Person (der Verkäufer), -los heißt ohne (arbeitslos), -bar heißt: Man kann es tun (trinkbar). un- am Anfang macht das Gegenteil.
+s0|Such im neuen Wort ein Wort, das du kennst: Einladung → einladen.
+s1|Schau auf die Endung: -ung, -heit und -keit bilden feminine Nomen, -los und -bar bilden Adjektive.
+s2|Schau auf den Anfang: un- macht das Gegenteil.
+s3|Lerne jedes neue Wort mit seiner Familie: fahren, der Fahrer, die Fahrerin.
+x0|Hier braucht man ein Nomen: einladen → die Einladung.
+x1|Nomen auf -heit sind immer feminin.
+x2|Bei einer Frau steht -in am Ende.
+q0|Verb + -ung, immer feminin: die Prüfung.
+q1|Nach -lich steht -keit: die Möglichkeit.
+q2|Man kann sie lesen: lesbar.
+q3|Ohne Schlaf: schlaflos.
+q4|Das Gegenteil von freundlich ist unfreundlich.
+q5|fahren + -erin bei einer Frau: die Busfahrerin.
+h0|Teil
+h1|Bedeutung
+h2|Beispiel
+c0.1|Nomen aus einem Verb
+c1.1|Nomen aus einem Adjektiv
+c2.1|Person
+c3.1|ohne
+c4.1|man kann es tun
+c5.1|Gegenteil

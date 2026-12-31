@@ -1442,3 +1442,63 @@ The owner before the comma decides: der or das → dessen, die or plural → der
 | plural | deren | die Leute, deren Kinder hier spielen |
 
 Examples: Der Student ist krank. Sein Laptop ist weg. Ich kenne eine Frau. Ihre Tochter lebt in Wien. Das sind die Nachbarn. Ihr Garten ist schön.
+
+## How do I find the article of a German compound noun?
+Level A1 · Zusammengesetzte Nomen: die Haustür · https://dabeideutsch.com/en/grammar/a1-komposita/
+
+Look at the last word; its article is the article of the whole word: das Haus + die Tür → die Haustür. The plural comes from the last word too: die Haustüren. The first word only explains the meaning.
+
+| The two words | Compound | Meaning |
+|---|---|---|
+| das Haus + die Tür | die Haustür | front door |
+| die Stadt + der Plan | der Stadtplan | city map |
+| der Apfel + der Saft | der Apfelsaft | apple juice |
+| schlafen + das Zimmer | das Schlafzimmer | bedroom |
+
+Examples: Die Haustür ist offen. Ich kaufe eine Fahrkarte. Der Deutschkurs beginnt um neun Uhr.
+
+## What is the difference between hin and her in German?
+Level A2 · hin und her: rein, raus, rauf, runter · https://dabeideutsch.com/en/grammar/a2-hin-her/
+
+hin means away from the speaker, her means towards the speaker: Ich gehe hinein (I go in there), Komm herein! (come in, to where I am). In everyday speech rein is used for both, like raus, rauf and runter.
+
+| Direction | Away from the speaker | Towards the speaker | Everyday speech |
+|---|---|---|---|
+| in | hinein | herein | rein |
+| out | hinaus | heraus | raus |
+| up | hinauf | herauf | rauf |
+| down | hinunter | herunter | runter |
+| across | hinüber | herüber | rüber |
+
+Examples: Ich bringe den Müll raus. Er geht die Treppe hinunter. Sie kommt gleich herein.
+
+## What do weder … noch and sowohl … als auch mean?
+Level B1 · Zweiteilige Konnektoren: sowohl … als auch, weder … noch · https://dabeideutsch.com/en/grammar/b1-zweiteilig/
+
+sowohl … als auch means “both … and”, weder … noch means “neither … nor” and entweder … oder means “either … or”. Learn the two parts together as one unit: Ich habe weder Zeit noch Geld.
+
+| Meaning | Connector | Example |
+|---|---|---|
+| both | sowohl … als auch | Er ist sowohl klug als auch fleißig. |
+| this and more | nicht nur … sondern auch | Er ist nicht nur klug, sondern auch fleißig. |
+| neither | weder … noch | Er ist weder klug noch fleißig. |
+| one of two | entweder … oder | Er kommt entweder heute oder morgen. |
+| a plus and a minus | zwar … aber | Er ist zwar klug, aber faul. |
+
+Examples: Sie spricht nicht nur Arabisch, sondern auch Deutsch. Wir fahren entweder mit dem Bus oder mit dem Zug. Die Wohnung ist zwar klein, aber sehr hell.
+
+## How can I understand new German words from their endings?
+Level B1 · Neue Wörter bauen: -ung, -heit, -los, -bar, un- · https://dabeideutsch.com/en/grammar/b1-wortfamilien/
+
+The ending tells you the kind of word: -ung, -heit and -keit are feminine nouns (die Einladung, die Gesundheit), -er is a person (der Verkäufer), -los means without (arbeitslos), -bar means that it can be done (trinkbar). un- at the beginning gives the opposite.
+
+| Part | Meaning | Example |
+|---|---|---|
+| -ung | noun from a verb | einladen → die Einladung |
+| -heit / -keit | noun from an adjective | gesund → die Gesundheit |
+| -er / -erin | person | verkaufen → der Verkäufer |
+| -los | without | die Arbeit → arbeitslos |
+| -bar | can be done | trinken → trinkbar |
+| un- | the opposite | freundlich → unfreundlich |
+
+Examples: Die Bewerbung ist schon fertig. Mein Bruder ist seit Mai arbeitslos. Das Wasser aus diesem Brunnen ist trinkbar.

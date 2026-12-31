@@ -5,7 +5,7 @@ const L = process.env.BASE || 'http://127.0.0.1:8788', R = path.join(__dirname, 
 let ok = 0, bad = 0; const t = (n, c, x = '') => { c ? ok++ : bad++; console.log((c ? 'ok   ' : 'FAIL ') + n + (c ? '' : ' ' + JSON.stringify(x).slice(0, 500))); };
 (async () => {
   const G = J('public/learn/grammar.json').topics, X = G.filter((g) => g.xt), V = new Set(Object.keys(J('public/learn/voice.json').f || {})); const ids = X.map((g) => g.id);
-  t('26 extra topics, each behind a topic of the course of its level', X.length === 26 && X.every((g) => G.some((b) => b.id === g.xt && !b.xt && b.lv === g.lv)), ids);
+  t('30 extra topics, each behind a topic of the course of its level', X.length === 30 && X.every((g) => G.some((b) => b.id === g.xt && !b.xt && b.lv === g.lv)), ids);
   t('each with rule, table, steps, translated examples, mistakes, 8+ questions and a passage', X.every((g) => g.a && g.t.r.length >= 2 && g.s.length >= 3 && g.e.length === g.f.length && g.x.length >= 3 && g.q.length >= 8 && g.pl.length), X.map((g) => [g.id, g.q.length]));
   t('… the right option is one of three, no option twice', X.every((g) => g.q.every((q) => q.t === 'order' || q.t === 'gap' || (q.o.length === 3 && new Set(q.o).size === 3 && q.a === 0))));
   const plan = ['tools/milestones/course.json', 'public/learn/hwplan.json', ...fs.readdirSync(path.join(R, 'public/learn/daily')).map((f) => 'public/learn/daily/' + f)].filter((f) => fs.existsSync(path.join(R, f))); t(`in none of ${plan.length} plan files`, !plan.some((f) => { const s = fs.readFileSync(path.join(R, f), 'utf8'); return ids.some((i) => s.includes('"' + i + '"') || s.includes('/' + i + '"')); }));
@@ -20,7 +20,7 @@ let ok = 0, bad = 0; const t = (n, c, x = '') => { c ? ok++ : bad++; console.log
   const sc = await c.request.post(L + '/api/me/learn', { data: { k: 'gram', id: 'a2-relativsaetze', v: 90 } }).catch(() => null); const after = await co(); t('a finished extra topic changes no percentage', JSON.stringify(after.weeks || after) === JSON.stringify(before.weeks || before), sc && sc.status());
   // the notes of every topic exist in German too, and the German page shows them (audit R-13)
   const de = (g) => [g.r, g.a, ...g.s, ...g.q.filter((q) => q.x).map((q) => q.x)].every((o) => o.ar && o.en && o.de && !/[\u0600-\u06ff]/.test(o.de)) && g.x.every((x) => x.length === 5) && [...g.t.h, ...g.t.r.flat()].every((c) => !Array.isArray(c) || c.length === 3);
-  t('every topic has its notes in Arabic, English and German', G.length === 97 && G.every(de), G.filter((g) => !de(g)).map((g) => g.id));
+  t('every topic has its notes in Arabic, English and German', G.length === 101 && G.every(de), G.filter((g) => !de(g)).map((g) => g.id));
   const D = G.find((g) => g.id === 'a2-relativsaetze'); await p.goto(L + '/app/?lang=de#gram/A2/a2-relativsaetze'); await p.waitForFunction(() => /Schritt für Schritt/.test(document.querySelector('#view').textContent));
   const txt = (await p.textContent('#view')).replace(/\s+/g, ' '); t('the German page explains in German', [D.a.de, D.r.de, ...D.s.map((x) => x.de), ...D.x.map((x) => x[4]), D.t.r[0][0][2]].every((x) => txt.includes(x.replace(/\s+/g, ' '))) && ![D.a.en, D.r.en, ...D.s.map((x) => x.en), D.t.r[0][0][1]].some((x) => txt.includes(x)));
   t('no page error', !errs.length, errs); await b.close(); console.log(`\n${ok} passed, ${bad} failed`); process.exit(bad ? 1 : 0);
