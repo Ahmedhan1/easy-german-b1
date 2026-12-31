@@ -1,6 +1,6 @@
 # The new platform (platform/): checks, build and deploy to the isolated STAGING Worker «dabei-staging» (own database,
 # licence store and upload bucket, see platform/wrangler.jsonc), then the end-to-end tests against the deployed address.
-# Production is never touched: there is no production configuration in platform/.
+# Production is never touched: its configuration (wrangler.production.jsonc) is used by platform-production.yml only.
 # Runs only when something that ends up in this deploy has changed. Recorded voices and large PDFs are not checked out,
 # built or uploaded here: they live in R2 and have their own command (bun run media:sync).
 name: Platform staging

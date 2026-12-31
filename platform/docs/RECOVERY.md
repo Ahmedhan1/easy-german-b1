@@ -85,6 +85,12 @@ What was corrected and added, with numbers, is in [QUALITY.md](QUALITY.md) ("Fou
 - Load test of 31 December: 500 within 30 s clean, 750 with 0.07 % refused, 1,000 too many; 600 over 5 minutes clean ([VERIFICATION.md](VERIFICATION.md)). About 34,600 of the 100,000 requests of 31 December are used: no further load test before the next reset.
 - **Still not compared with the film:** 721 questions of 235 lesson videos (no transcript may be read here). 20 videos linked to grammar topics exist and may be embedded, but nobody has watched them.
 
+## Fifth request: processor time, and ready for the release (31 December 2026)
+
+- The API answers in Durable Objects (`src/edge/desk.ts`, class `Desk`, 8 of them, the same visitor always at the same one). Without one the Worker answers itself. Measured in [VERIFICATION.md](VERIFICATION.md).
+- Going live and back is one workflow with four steps, `Platform production`, and the file `platform/wrangler.production.jsonc`. **Never started yet**; `prepare` and `open` need the owner's word. See [ROLLOUT.md](ROLLOUT.md).
+- `12_ops/release/verify_live.sh --site-only` checks the website without the books; tried against staging.
+
 ## Checked again on 28 December 2026, not taken over from the reports
 
 | Claim                               | Result                                                                                                                                                                                                     | How                                                                     |
@@ -115,9 +121,9 @@ What was corrected and added, with numbers, is in [QUALITY.md](QUALITY.md) ("Fou
    - The regular runs need about 710 a month (backup, live watch, fast check, staging). A full check takes 143, so about 8 a month fit beside them (calculated). That is enough once the old pipeline is no longer used.
    - Before the switch: let the old artifacts expire (3.2 GB stored, 500 MB allowed; the last on 11 January 2027), and look at Settings → Collaborators, Deploy keys, Webhooks, which cannot be read from here.
    - Until then everything in it, course content included, can be read by anybody.
-2. **The public mirror `dabei-deutsch`** has two manual workflows that can put an old copy on the production projects. Disable them and delete their Cloudflare token.
-3. **Preview of the Pages project `dabeideutsch`**: data, uploads and licences are those of staging. It still holds copies of production's keys (`SECRET`, `ADMIN_PASSWORD`, `TURNSTILE_SECRET`,
-   `GEMINI_API_KEY`, `GROQ_API_KEY`). Their values cannot be read, so they were not touched: delete or replace them. The preview of `easydeutsch` has no way to the books Worker any more.
+2. **The public mirror `dabei-deutsch`**: its two manual workflows, which could put an old copy on production, are switched off since 31 December. Its secret `CLOUDFLARE_API_TOKEN` cannot be
+   deleted from here: delete it by hand (repository settings, Secrets and variables, Actions).
+3. **Preview of the Pages project `dabeideutsch`**: done on 31 December, the five copies of production's keys are deleted there.
 4. **Going live**: only with the owner's word, by [ROLLOUT.md](ROLLOUT.md).
 
 Decided: the Free plan stays. What that means is in "Limits" in ROLLOUT.md.

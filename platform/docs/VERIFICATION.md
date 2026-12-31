@@ -220,8 +220,22 @@ also check the size of buttons, names of fields and contrast. No test with a rea
 
 ### Processor time of the Worker
 
-During the run with 500 students: median 1.4 ms, 90 % under 8 ms, 99 % under 35 ms; none of 11,911 requests was stopped. The Free plan allows 10 ms. Cloudflare lets single requests
-go over it, but does not promise to. A sign-in needs about 49 ms because of the password hashing, which was not weakened. In production the limit was hit 91 times on 27 December, never on the days before and after.
+The Free plan allows a Worker 10 ms for a request. Measured on staging from the logs of Cloudflare, in milliseconds:
+
+| Request              | Worker, 31 December 00:06 (median / 99 %) | Worker, after 02:21 | Durable Object, after 02:21 |
+| -------------------- | ----------------------------------------- | ------------------- | --------------------------- |
+| Opening the app      | 19 / 126                                  | 1 / 2               | 7 / 34                      |
+| Sign-in              | 26 / 105 (30 December)                    | not in the logs     | 22 / 47                     |
+| Listening texts      | 6 / 47                                    | 1 / 2               | 6 / 20                      |
+| Checking an exercise | 6 / 46                                    | 1 / 2               | 5 / 23                      |
+| Saving progress      | 3 / 23                                    | 1 / 3               | 3 / 30                      |
+
+The load was not the same (1,000 students before, 150 after), so the last column says little about speed; what counts is that this work now has 30 seconds. Only an upload still took more than 10 ms in
+the Worker (13 ms, one of four). With 150 students 2,477 requests ran without a failure; every role could sign in, and sessions from before stayed open. The 2,429 requests to the Durable Objects in the logs took
+222 seconds together, which makes about 1,200 of the 13,000 GB-s for 100,000 requests (calculated; Cloudflare's own count was not available yet).
+
+**Correction.** Earlier versions of this page said that none of the requests to staging was stopped and that production hit the limit 91 times on 27 December. Both were wrong: on 30 December, 04:40 UTC, 9 requests to
+staging were stopped (`exceededCpu`, six of them opening the app), and the 91 of 27 December belong to a script without a name, probably a preview under test, not to the live site.
 
 ### Runner time
 

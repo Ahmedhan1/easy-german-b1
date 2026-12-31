@@ -4,13 +4,13 @@ Nothing here has been done. Production still runs the existing site only. Every 
 
 ## What changes in production
 
-| Part                     | Today                                | After going live                                                                                      |
-| ------------------------ | ------------------------------------ | ----------------------------------------------------------------------------------------------------- |
-| Website                  | Pages project `dabeideutsch`         | Worker `dabei-platform` (`platform/src/edge/index.ts`); no code of the old Worker is in it            |
-| Database                 | D1 `dabei`                           | the same database, plus the tables and indexes of `migrations/`; no existing column or row is changed |
-| Voices                   | in every deployment                  | R2 bucket `dabei-media`, uploaded once (`bun run media:sync`)                                         |
-| Large PDFs (paid)        | in every deployment                  | R2 bucket `dabei-papers`, which never gets an address of its own                                      |
-| Uploads, licences, books | R2 `dabei-uploads`, KV, books Worker | the same                                                                                              |
+| Part                     | Today                                | After going live                                                                                                            |
+| ------------------------ | ------------------------------------ | --------------------------------------------------------------------------------------------------------------------------- |
+| Website                  | Pages project `dabeideutsch`         | Worker `dabei-platform` (`platform/src/edge/index.ts`) with Durable Objects for the API; no code of the old Worker is in it |
+| Database                 | D1 `dabei`                           | the same database, plus the tables and indexes of `migrations/`; no existing column or row is changed                       |
+| Voices                   | in every deployment                  | R2 bucket `dabei-media`, uploaded once (`bun run media:sync`)                                                               |
+| Large PDFs (paid)        | in every deployment                  | R2 bucket `dabei-papers`, which never gets an address of its own                                                            |
+| Uploads, licences, books | R2 `dabei-uploads`, KV, books Worker | the same                                                                                                                    |
 
 The Pages project stays in place with its last deployment. That is the way back.
 
@@ -26,32 +26,34 @@ The Pages project stays in place with its last deployment. That is the way back.
 
 ## Going live
 
-1. Add a production configuration: the bindings of `10_platform/wrangler.toml` including `AI`, the two buckets the old site does not have
-   (`MEDIA` = `dabei-media`, `PAPERS` = `dabei-papers`; both are filled), the variables of `wrangler.jsonc`
-   without the test keys, `PUBLIC_ORIGIN=https://dabeideutsch.com`, `LEGACY_COOKIES=keep`. Leave out `STANDBY`, `MAIL_MOCK` and `AI_MOCK`.
-2. Set the same secrets as the Pages project. `SECRET` must be identical, otherwise everybody is signed out.
-3. Apply `migrations/` to `dabei`. The files only add tables and indexes, and can be tried on a restored copy first.
-4. Deploy to a `workers.dev` address and run the read-only live checks against it (`12_ops/release/verify_live.sh`).
-5. Open the start page, `/account/` and one signed-in page there. The first request after a release checks the tables once
-   and needs more database queries than later ones.
-6. The corrected articles of the daily reading: copy `mag/ehrenamt-A2-2-b8d9635e.mp3` from the bucket `dabei-staging-uploads` to `dabei-uploads`,
-   then `python3 10_platform/tools/mag_load.py > mag.sql` and `wrangler d1 execute dabei --remote --file mag.sql`. Articles already published stay as they are.
-7. Move the domain `dabeideutsch.com` from the Pages project to the Worker.
-8. Watch errors, CPU time and sign-ins for a day.
-9. A week later, when nothing has to be taken back: give the recordings an address of their own. Connect `voice.dabeideutsch.com` to the bucket
+Everything is in the workflow `Platform production` (`.github/workflows/platform-production.yml`) with the configuration `platform/wrangler.production.jsonc`. It is started by hand
+on the working branch, one step after the other. Everything but `check` asks for the words `GO LIVE`.
+
+1. `check` reads only: the regression, staging and the backup are green, the build is complete, the token may do what is needed. It can be started at any time.
+2. `prepare` adds the new tables and puts the Worker `dabei-platform` on its own address, `https://dabei-platform.gymio-lic.workers.dev`. Visitors see nothing of it.
+   The first time it stops and names the secrets that are missing. Enter them in Cloudflare (Workers, `dabei-platform`, Settings, Variables and Secrets) and start it again:
+   - `ADMIN_PASSWORD`: the password of the admin area. Production has none saved in its settings, so without this nobody gets in with the password alone.
+   - `TURNSTILE_SECRET`: Cloudflare, Turnstile, "dabei Deutsch", secret key.
+   - `SECRET` is made by the workflow. Cloudflare shows the one of the old site to nobody, so **everybody signs in again once**. No password changes. On 31 December production had 14 accounts.
+   - `GEMINI_API_KEY` and `GROQ_API_KEY` only if they are not saved in the admin area under the keys of the language models (production has saved keys there; look before opening).
+3. Open the start page, `/account/` and `/admin/` on that address and sign in. It works on the real database.
+4. `open` puts a route `dabeideutsch.com/*` in front of the old site. No domain, DNS entry or certificate is moved. If a check of the live site fails, the route is taken away again by itself.
+   Then it loads the corrected articles of the daily reading; articles already published stay as they are. `www` goes on leading to `dabeideutsch.com` by a rule of the domain.
+5. Watch errors, processor time and sign-ins for a day.
+6. A week later, when nothing has to be taken back: give the recordings an address of their own. Connect `voice.dabeideutsch.com` to the bucket
    `dabei-media` (a new DNS entry; costs nothing), first make sure that no PDF is left in it, and build with
    `VITE_VOICE_HOST=https://voice.dabeideutsch.com`. A recording then costs no Worker request, about half of all requests. When the address does not
    answer, the page asks the Worker as before.
 
 ## Going back
 
-Moving the domain back to the Pages project is enough. No data has to be restored:
+The step `back` takes the route away; the old site was there all the time and answers again. No data has to be restored:
 
-- `LEGACY_COOKIES=keep` hands out the old cookie next to the new one, so nobody is signed out.
+- Everybody signs in again once, because the two sites have different values of `SECRET`.
 - `users.pass` is still the reference for passwords. Changes made while the new site was live are in it.
 - The old site does not read the `auth_*` tables. They can stay.
 
-A single bad release of the Worker is undone with `wrangler rollback`.
+A single bad release of the Worker is undone with `wrangler rollback`, but not to a version from before the Durable Objects (31 December, 02:21 UTC on staging).
 
 What has been tried:
 
@@ -59,8 +61,10 @@ What has been tried:
   from before stayed open in both directions.
 - `tests/unit/auth.test.ts`, "the way back to the existing site": a sign-in from the new site is accepted by the existing Worker alone, and so is
   the password after it has been strengthened.
-- **Not tried:** moving the domain itself. That needs production.
-  Time Travel restores the database to a minute of the last days. It also undoes everything customers did since, so it is only for damaged data.
+- `migrations/` on an empty database with the structure of production (31 December): all five files run, and no existing table or index changes.
+- **Not tried:** the route itself. That needs production. Cloudflare describes it as the way to test a move from Pages
+  ([Migrate from Pages](https://developers.cloudflare.com/workers/static-assets/migration-guides/migrate-from-pages/)).
+- Time Travel restores the database to a minute of the last days. It also undoes everything customers did since, so it is only for damaged data.
 
 ## The books site (`easygerman-a1`), a release of its own
 
@@ -81,18 +85,18 @@ Going back: `wrangler rollback 50c7bb97-7520-47ca-b628-9a3831b04d1c --name easyg
 
 ## Limits
 
-- **Password hashing.** New hashes use 100,000 rounds (20,000 before). That costs CPU time at sign-in only. The Workers Free plan
-  allows 10 ms of CPU per request; this account is on the Free plan (December 2026), and
-  production already reached that limit 91 times on one day. The plan stays and the hashing is not weakened, so this risk remains: of about 75,000 requests to staging on 28 and 29 December
-  none was stopped, although one in ten used more than 10 ms, but Cloudflare does not promise that. Google sign-in does not need this time.
-- **Queries.** The Free plan allows 50 D1 queries per request. `tests/d1_budget.js` checks the heaviest screens (46 at most). The
-  very first signed-in request after a release checks the tables as well and needed 61: open one yourself before moving the domain.
+- **Processor time.** The Free plan allows a Worker 10 ms for a request, and more than sign-in needed more: opening the app took 19 ms (median), up to 221 ms under load. On 30 December
+  Cloudflare stopped 9 requests to staging for it. Since 31 December the API answers in Durable Objects (`src/edge/desk.ts`), which may use 30 seconds; Cloudflare recommends them for
+  this ([Workers limits](https://developers.cloudflare.com/workers/platform/limits/)). The Worker itself needs 1 to 4 ms. The password hashing was not weakened (100,000 rounds, 20,000 before).
+- **Durable Objects on the Free plan** allow 100,000 requests and 13,000 GB-s a day; a full day of requests needs about a tenth of the time. When they are used up nothing is charged: the Worker answers itself
+  again, as before 31 December. Uploads, the chat with a language model and pictures always stay with the Worker.
+- **Queries.** The Free plan allows 50 D1 queries per request. `tests/d1_budget.js` checks the heaviest screens (35 at most). The first signed-in request after a release needs 14.
 - **Students at the same time.** 500 who arrive within half a minute and really work ran without a failure, 750 with one refused request in a thousand, 1,000 were too many ("D1 DB is
   overloaded"). In a slow quarter of an hour of the database service even 500 were too many. Written rows end the day first, at about 3,400 visits (calculated) for production, staging
   and books together. See [VERIFICATION.md](VERIFICATION.md).
 - **No load tests on the days of the move.** Staging uses the same daily allowance as production.
 - **Voices.** On Pages they are free static files. Behind the Worker each play that is not in the browser's cache is one Worker
-  request and one R2 read. An address of their own removes the Worker request: step 9 above. The games send up to 12 spoken lines in one answer.
+  request and one R2 read. An address of their own removes the Worker request: step 6 above. The games send up to 12 spoken lines in one answer.
 - **Sessions** are read from the database at most every five minutes per browser. Signing out on all devices and a changed password
   still take effect at once, because the account is read with every request.
 

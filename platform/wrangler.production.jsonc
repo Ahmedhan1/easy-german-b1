@@ -1,0 +1,64 @@
+{
+  // The live site. Used only by .github/workflows/platform-production.yml, which is started by hand and asks for a typed
+  // confirmation (docs/ROLLOUT.md). Nothing here takes a visitor: that is the route the workflow adds as its last step.
+  // Differences to staging (wrangler.jsonc) are checked by tests/unit/production-config.test.ts.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "dabei-platform",
+  "main": "src/edge/index.ts",
+  "compatibility_date": "2025-06-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "minify": true,
+  "upload_source_maps": true,
+  // the address for the checks before the first visitor
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": { "enabled": true },
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "none",
+    "run_worker_first": [
+      "/api/*",
+      "/trial/book-data.js",
+      "/learn/*",
+      "/app/videos.json",
+      "/arcade/media/*",
+      "/magazin/*",
+      "/sitemap-magazin.xml",
+      "/llms-full.txt",
+      "/voice/*",
+      "!/learn/img/*",
+      "!/learn/voice.json",
+      "!/learn/daily/*"
+    ]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "dabei",
+      "database_id": "efae6fd4-0a6c-4c20-abb7-06e98e42455d",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "kv_namespaces": [{ "binding": "LIC", "id": "17a4d70090de4f6ebdebd0bcf622b5d2" }],
+  "r2_buckets": [
+    { "binding": "UPLOADS", "bucket_name": "dabei-uploads" },
+    { "binding": "MEDIA", "bucket_name": "dabei-media" },
+    { "binding": "PAPERS", "bucket_name": "dabei-papers" }
+  ],
+  // the free fallback for the live interview, as on the old site
+  "ai": { "binding": "AI" },
+  "durable_objects": { "bindings": [{ "name": "DESK", "class_name": "Desk" }] },
+  "migrations": [{ "tag": "desk", "new_sqlite_classes": ["Desk"] }],
+  // SECRET, ADMIN_PASSWORD and TURNSTILE_SECRET are secrets of the Worker and never written down here
+  "vars": {
+    "DESK_PLACE": "weur",
+    "PUBLIC_ORIGIN": "https://dabeideutsch.com",
+    "LEGACY_COOKIES": "keep",
+    "PASSWORD_ITERATIONS": "100000",
+    "SETTINGS_MAX_AGE_MS": "10000",
+    "GOOGLE_CLIENT_ID": "1034143294736-ln0nfrhtbf9eblevo8j7l9c67njveo13.apps.googleusercontent.com",
+    "TURNSTILE_SITEKEY": "0x4AAAAAAGYcaAV00RiRTjKf"
+  }
+}

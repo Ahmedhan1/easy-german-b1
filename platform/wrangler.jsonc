@@ -1,6 +1,6 @@
 {
   // The staging copy. It shares nothing with production: own Worker, database, licence store and upload bucket.
-  // There is deliberately no production configuration here; going live is a separate, approved step (docs/ROLLOUT.md).
+  // The live site has its own file, wrangler.production.jsonc; no command uses it unless it is named.
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "dabei-staging",
   "main": "src/edge/index.ts",

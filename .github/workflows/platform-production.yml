@@ -1,0 +1,146 @@
+# Going live with the new platform (platform/), and going back: platform/docs/ROLLOUT.md. Started by hand only, and only after
+# the owner has agreed. Everything but «check» asks for the typed words GO LIVE.
+#   check    reads only: is this commit tested, does it build, are the recordings, the backup and the permissions there
+#   prepare  new tables (nothing existing is changed) and the Worker dabei-platform on its own address; visitors see nothing of it
+#   open     a route puts the Worker in front of the old site; when a check of the live site fails, the route is taken away again
+#   back     takes the route away: the old site, which stays deployed all the time, answers again
+name: Platform production
+on:
+  push:   # only so that GitHub registers this workflow for «Run workflow» on this branch; the job never runs on a push
+    paths: [".github/workflows/platform-production.yml"]
+  workflow_dispatch:
+    inputs:
+      step: { description: "What to do", type: choice, options: [check, prepare, open, back], default: check }
+      confirm: { description: "For everything but «check»: GO LIVE", default: "" }
+permissions: { contents: read, actions: read }
+concurrency: { group: deploy-production, cancel-in-progress: false }
+defaults: { run: { working-directory: platform } }
+env:
+  CLOUDFLARE_ACCOUNT_ID: "4679bb21f13d7a85e83c68ea96972c34"
+  ZONE: d8120fbcf124412708469c2501b374a4
+  WORKER: dabei-platform
+  WORKER_URL: https://dabei-platform.gymio-lic.workers.dev
+  CONFIG: wrangler.production.jsonc
+jobs:
+  production:
+    if: github.repository == 'ahmedhan1/easy-german-b1' && github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: The owner's words
+        if: inputs.step != 'check'
+        working-directory: .
+        env: { CONFIRM: "${{ inputs.confirm }}" }
+        run: '[ "$CONFIRM" = "GO LIVE" ] || { echo "::error::type GO LIVE to confirm"; exit 1; }'
+
+      # the way back needs nothing else, so that it takes seconds
+      - name: Back to the old site
+        if: inputs.step == 'back'
+        working-directory: .
+        env: { T: "${{ secrets.CLOUDFLARE_API_TOKEN }}" }
+        run: |
+          api() { curl -s -H "Authorization: Bearer $T" "https://api.cloudflare.com/client/v4/zones/$ZONE/workers/routes$1" "${@:2}"; }
+          for id in $(api "" | jq -r --arg w "$WORKER" '.result[] | select(.script == $w) | .id'); do api "/$id" -X DELETE | jq -e .success; done
+          [ "$(api "" | jq --arg w "$WORKER" '[.result[] | select(.script == $w)] | length')" = 0 ]
+          echo "the old site answers again" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: This code passed the whole regression, and staging works with it
+        if: inputs.step != 'back'
+        working-directory: .
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          for w in platform-regression platform-staging; do
+            sha=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/$w.yml/runs?branch=$GITHUB_REF_NAME&status=success&per_page=1" --jq '.workflow_runs[0].head_sha')
+            # commits after the tested one may only change documents (the list of a comparison ends at 300 files)
+            gh api "repos/$GITHUB_REPOSITORY/compare/$sha...$GITHUB_SHA" > "$RUNNER_TEMP/after.json"
+            other=$(jq -r 'if (.status | IN("identical", "ahead")) and (.files | length) < 300 then .files[].filename else "not a later commit" end' "$RUNNER_TEMP/after.json" | grep -v "^platform/docs/" || true)
+            echo "$w: succeeded with $sha"; [ -z "$other" ] || { echo "::error::$w has not seen: $(head -5 <<<"$other" | tr '\n' ' ')"; exit 1; }
+          done
+      - name: The backup of today
+        if: inputs.step != 'back'
+        working-directory: .
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          at=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/dr.yml/runs?status=success&per_page=1" --jq '.workflow_runs[0].updated_at')
+          age=$(( ($(date +%s) - $(date -d "$at" +%s)) / 3600 )); echo "last successful backup: $at, $age hours ago"; [ "$age" -lt 30 ]
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+        if: inputs.step != 'back'
+        with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /platform/
+            /12_ops/release/
+            /10_platform/wrangler.toml
+            /10_platform/public/
+            /10_platform/schema.sql
+            /10_platform/migrations/
+            /10_platform/content/
+            /10_platform/tools/
+            /10_platform/arcade_media/**/*.json
+            !/10_platform/public/voice/
+            !/10_platform/public/learn/lv/**/*.pdf
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020  # v4
+        if: inputs.step != 'back'
+        with: { node-version: "22" }
+      - if: inputs.step != 'back'
+        run: npm install --global bun@1.4.5 && bun install --frozen-lockfile
+      - name: Build for the live address, without sending anything
+        if: inputs.step == 'check' || inputs.step == 'prepare'
+        run: |
+          bun run build
+          ! grep -qx "Disallow: /" dist/robots.txt || { echo "::error::this build tells search engines to stay away"; exit 1; }
+          bunx wrangler deploy --config "$CONFIG" --dry-run | tail -25
+      - name: What is there now (reads only)
+        if: inputs.step != 'back'
+        env: { CLOUDFLARE_API_TOKEN: "${{ secrets.CLOUDFLARE_API_TOKEN }}" }
+        run: |
+          echo "migrations still to apply:"; bunx wrangler d1 migrations list DB --remote --config "$CONFIG" | grep -E "\.sql|No migrations" || true
+          echo "way back for damaged data:"; bunx wrangler d1 time-travel info dabei --config "$CONFIG" | grep -i bookmark | tee -a "$GITHUB_STEP_SUMMARY"
+          curl -s -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "https://api.cloudflare.com/client/v4/zones/$ZONE/workers/routes" \
+            | jq -e 'if .success then "routes: \([.result[] | "\(.pattern) -> \(.script)"])" else error("the token of this repository cannot read routes") end'
+
+      - name: New tables and indexes
+        if: inputs.step == 'prepare'
+        env: { CLOUDFLARE_API_TOKEN: "${{ secrets.CLOUDFLARE_API_TOKEN }}" }
+        run: bunx wrangler d1 migrations apply DB --remote --config "$CONFIG"
+      - name: The Worker on its own address
+        if: inputs.step == 'prepare'
+        env: { CLOUDFLARE_API_TOKEN: "${{ secrets.CLOUDFLARE_API_TOKEN }}" }
+        run: |
+          bun scripts/keep-build.ts "$CONFIG"
+          bunx wrangler deploy --config "$CONFIG" | grep -vi token | tail -5
+          # nobody can read the old SECRET, so the Worker gets one of its own, once: everybody signs in again one time
+          bunx wrangler secret list --config "$CONFIG" | grep -q '"SECRET"' || openssl rand -hex 32 | bunx wrangler secret put SECRET --config "$CONFIG" > /dev/null
+      - name: Secrets of the Worker (names only)
+        if: inputs.step == 'prepare' || inputs.step == 'open'
+        env: { CLOUDFLARE_API_TOKEN: "${{ secrets.CLOUDFLARE_API_TOKEN }}" }
+        run: |
+          have=$(bunx wrangler secret list --config "$CONFIG"); miss=""
+          for name in SECRET ADMIN_PASSWORD TURNSTILE_SECRET; do grep -q "\"$name\"" <<<"$have" || miss="$miss $name"; done
+          [ -z "$miss" ] || { echo "::error::enter in Cloudflare, Worker $WORKER, Settings, Variables and Secrets:$miss"; exit 1; }
+      - name: Checks on its own address
+        if: inputs.step == 'prepare' || inputs.step == 'open'
+        run: SITE="$WORKER_URL" bash ../12_ops/release/verify_live.sh "$GITHUB_SHA" --site-only
+
+      - name: Open it to everybody, or not at all
+        if: inputs.step == 'open'
+        env: { T: "${{ secrets.CLOUDFLARE_API_TOKEN }}" }
+        run: |
+          api() { curl -s -H "Authorization: Bearer $T" "https://api.cloudflare.com/client/v4/zones/$ZONE/workers/routes$1" "${@:2}"; }
+          [ "$(api "" | jq --arg w "$WORKER" '[.result[] | select(.script == $w)] | length')" = 0 ] || { echo "it is open already"; exit 0; }
+          id=$(api "" -X POST -H 'Content-Type: application/json' -d "{\"pattern\":\"dabeideutsch.com/*\",\"script\":\"$WORKER\"}" | jq -er .result.id)
+          back() { api "/$id" -X DELETE | jq .success; echo "::error::$1; the old site answers again"; exit 1; }
+          sleep 20
+          curl -s https://dabeideutsch.com/account/ | grep -q "/build/" || back "the new pages did not arrive"
+          bash ../12_ops/release/verify_live.sh "$GITHUB_SHA" --site-only || back "a check of the live site failed"
+          echo "live since $(date -u +%FT%TZ)" >> "$GITHUB_STEP_SUMMARY"
+      # after the opening: the same rows serve both sites, and articles already published stay as they are
+      - name: The corrected articles of the daily reading
+        if: inputs.step == 'open'
+        env: { CLOUDFLARE_API_TOKEN: "${{ secrets.CLOUDFLARE_API_TOKEN }}" }
+        run: |
+          bunx wrangler r2 object get dabei-staging-uploads/mag/ehrenamt-A2-2-b8d9635e.mp3 --remote --file "$RUNNER_TEMP/a.mp3"
+          bunx wrangler r2 object put dabei-uploads/mag/ehrenamt-A2-2-b8d9635e.mp3 --remote --file "$RUNNER_TEMP/a.mp3" --content-type audio/mpeg
+          python3 ../10_platform/tools/mag_load.py > "$RUNNER_TEMP/mag.sql"
+          bunx wrangler d1 execute dabei --remote --yes --config "$CONFIG" --file "$RUNNER_TEMP/mag.sql"

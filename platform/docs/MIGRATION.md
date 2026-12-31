@@ -135,9 +135,10 @@ store in the local cache.
   read. Every failure is now JSON with a number that is also in the log, and nobody loses the session over it (`tests/unit/failures.test.ts`).
 - **Previews of the Pages projects reached production data.** Both are cut off since 29 December: `dabeideutsch` has the staging database, store and
   bucket; `easydeutsch` lost its binding to the live books Worker, so a preview there shows the static files only. Production's settings were compared before
-  and after and are the same. No preview was ever deployed. **Still open:** the preview of `dabeideutsch` holds secrets under production's names (`SECRET`,
-  `ADMIN_PASSWORD`, `TURNSTILE_SECRET`, keys of the AI services). Their values cannot be read back, so they were not deleted; replace or remove them by hand.
-- **Production was stopped by the CPU limit of the free plan** 91 times on 27 December, some of it probably during a load test that day.
+  and after and are the same. No preview was ever deployed. The copies of
+  production's keys in the preview of `dabeideutsch` were deleted on 31 December; production's own were compared by name and are all there.
+- **Requests stopped by the processor limit of the free plan:** 9 on staging on 30 December. Solved on 31 December: the API answers in Durable Objects (`src/edge/desk.ts`). The 91 of
+  27 December, once reported here for production, belong to a script without a name, probably a preview under test.
 - **This repository is public**, although comments in the workflows call it private.
 - The placement test in production loses a recording after a reload (its security policy blocks `fetch("data:")`). Fixed in the new page.
 - After signing in from the link of an order, production does not lead to that order (it expects 8 characters, order numbers have 6).
