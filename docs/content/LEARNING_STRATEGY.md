@@ -31,7 +31,7 @@ read before the number is used in public. `[own]` = counted in our own content b
 | -- | -- | -- | -- |
 | Council of Europe, CEFR; Companion Volume 2020 | A1, A2, B1, B2, C1, C2 with a Pre-A1; reception, production, interaction, mediation; a new scale for pronunciation | none | `[search]` [14] |
 | Goethe-Institut | A1–C2 | guide values up to the level, in units of 45 min: A1 80–200, A2 200–350, B1 350–650, B2 600–800, C1 800–1,000 (as noted in `qa/journeys/register.mjs`); a page of the institute in Poland: 150 / 300 / 450 / 600 / 750 / 900 | `[search]` [15] |
-| telc | Course book A1 in two half levels, grammar in order; B1+ Beruf handbook with lists of aims, topics, text kinds and grammar | not named in the two files | `[opened]` [16] |
+| telc | Course book A1 in two half levels, grammar in order; B1+ Beruf handbook with the CEFR scales for B1 and the tasks of the examination | not named in the two files | `[opened]` [16] |
 | ÖSD | A1–C2, B1 examination shared with Goethe | none found | – |
 | BAMF Integrationskurs (vhs and other schools) | language course 6 × 100 units to B1, then 100 units orientation; up to 900 + 100 for special courses | 600 units to B1; job German B2 400–500 units | `[search]` [17] |
 | Deutsche Welle, *Nicos Weg* | A1, A2, B1, a test at the end of each | none; the site was not read, because it forbids automated reading | `[search]` |
