@@ -26,14 +26,15 @@ import { eventQueries, eventsOf } from "../progress/events";
 import { savedLicence } from "../shared/book-licence";
 import { json } from "../shared/http";
 import { isLevel, type Level } from "../shared/levels";
+import { isOneOf } from "../shared/one-of";
 import { ACCESS_SETTING, currentLevelQuery, subscriptionQuery } from "../shared/subscription";
 import { parseJson, timestamp, toInteger } from "../shared/values";
 import { isForChildren } from "../shop/packages";
 import {
-  isRunning,
   nameOfTrainer,
   nextSession,
   ownFirst,
+  runningStudents,
   theirSubscription,
   unreadQuestions,
   waitingHomework,
@@ -63,13 +64,22 @@ const schoolDay = (time: number) => new Date(time + SCHOOL_OFFSET_MS).toISOStrin
 const dayIn = (column: SQL | typeof activity.at | typeof submissions.created) =>
   sql<string>`substr(datetime(${column}, '+3 hours'), 1, 10)`;
 
-/** Whose numbers are counted. */
-const theirIds = (db: Database, member: Member) =>
-  db.select({ id: users.id }).from(users).innerJoin(enrollments, theirSubscription).where(isRunning(member));
+/** The students on this part of the table, and whether more follow. */
+async function studentsShown(db: Database, member: Member, offset: number) {
+  const page = runningStudents(db, member, STUDENTS_SHOWN + 1, offset);
+  const found = await db
+    .select({ id: enrollments.userId })
+    .from(enrollments)
+    .innerJoin(users, eq(users.id, enrollments.userId))
+    .where(inArray(enrollments.id, page))
+    .orderBy(...ownFirst(member));
+  const ids = found.slice(0, STUDENTS_SHOWN).map(({ id }) => id);
+  return { ids, hasMore: found.length > ids.length };
+}
 
-function tableQueries(db: Database, member: Member, from: string) {
-  const ids = theirIds(db, member);
-  const isTheirs = inArray(users.id, ids);
+/** What is counted for these students only: with thousands of accounts counting everybody would use up the day's reading. */
+function tableQueries(db: Database, member: Member, ids: number[], from: string) {
+  const isTheirs = isOneOf(users.id, ids);
   const triedDay = dayIn(courseTries.created as unknown as SQL);
   const parts = sql.join(
     [...LESSON_PARTS, "kids"].map((part) => sql`${part}`),
@@ -93,9 +103,8 @@ function tableQueries(db: Database, member: Member, from: string) {
       })
       .from(users)
       .innerJoin(enrollments, theirSubscription)
-      .where(isRunning(member))
-      .orderBy(...ownFirst(member))
-      .limit(STUDENTS_SHOWN),
+      .where(isTheirs)
+      .orderBy(...ownFirst(member)),
     db
       .select({
         ...{ userId: courseTries.userId, d: triedDay.as("d"), n: count.as("n") },
@@ -103,7 +112,7 @@ function tableQueries(db: Database, member: Member, from: string) {
         t: sql<string>`MAX(${courseTries.created})`.as("t"),
       })
       .from(courseTries)
-      .where(and(gte(courseTries.created, from), inArray(courseTries.userId, ids)))
+      .where(and(gte(courseTries.created, from), isOneOf(courseTries.userId, ids)))
       .groupBy(courseTries.userId, triedDay),
     db
       .select({
@@ -112,7 +121,7 @@ function tableQueries(db: Database, member: Member, from: string) {
         t: sql<string>`MAX(${activity.at})`.as("t"),
       })
       .from(activity)
-      .where(and(gte(activity.at, from), inArray(activity.userId, ids)))
+      .where(and(gte(activity.at, from), isOneOf(activity.userId, ids)))
       .groupBy(activity.userId, dayIn(activity.at)),
     db
       .select({
@@ -120,7 +129,7 @@ function tableQueries(db: Database, member: Member, from: string) {
         t: sql<string>`MAX(${submissions.created})`.as("t"),
       })
       .from(submissions)
-      .where(and(gte(submissions.created, from), inArray(submissions.userId, ids)))
+      .where(and(gte(submissions.created, from), isOneOf(submissions.userId, ids)))
       .groupBy(submissions.userId, dayIn(submissions.created)),
     // the books: exercises solved per day
     db
@@ -150,19 +159,19 @@ function tableQueries(db: Database, member: Member, from: string) {
     db
       .select({ userId: courseProgress.userId, place: sql<string>`${courseProgress.k} || '/' || item`.as("place") })
       .from(courseProgress)
-      .where(and(isNotNull(courseProgress.passed), ne(courseProgress.k, "exam"), inArray(courseProgress.userId, ids)))
+      .where(and(isNotNull(courseProgress.passed), ne(courseProgress.k, "exam"), isOneOf(courseProgress.userId, ids)))
       .union(
         db
           .select({ userId: learnProgress.userId, place: sql<string>`j.key || '/' || i.key`.as("place") })
           .from(learnProgress)
           .innerJoin(sql`json_each(${learnProgress.data}) j`, sql`j.key IN (${parts})`)
           .innerJoin(sql`json_each(CASE WHEN j.type = 'object' THEN j.value ELSE '{}' END) i`, sql`1`)
-          .where(inArray(learnProgress.userId, ids)),
+          .where(isOneOf(learnProgress.userId, ids)),
       ),
     db
       .select({ userId: submissions.userId, n: countDistinct(submissions.assignmentId).as("n") })
       .from(submissions)
-      .where(inArray(submissions.userId, ids))
+      .where(isOneOf(submissions.userId, ids))
       .groupBy(submissions.userId),
   ] as const;
 }
@@ -185,8 +194,10 @@ interface Counted {
 async function everybody(c: Context<AdminApi>) {
   const { db, member } = c.var;
   const { days, from, today } = periodOf(c);
+  const offset = Math.max(0, toInteger(c.req.query("o")));
+  const { ids, hasMore } = await studentsShown(db, member, offset);
   const [found, tries, changes, handIns, exercises, books, lessons, homework] = await db.batch(
-    tableQueries(db, member, from),
+    tableQueries(db, member, ids, from),
   );
   const students = found.map((student) => ({
     ...student,
@@ -236,7 +247,7 @@ async function everybody(c: Context<AdminApi>) {
     const student = byId.get(userId);
     if (student) student.tot.hw = n;
   }
-  return json({ ok: true, days, from, today, students });
+  return json({ ok: true, days, from, today, students, ...(hasMore && { more: offset + STUDENTS_SHOWN }) });
 }
 
 const detailQueries = (db: Database, member: Member, id: number, from: string) => {

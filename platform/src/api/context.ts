@@ -76,11 +76,11 @@ export const prepare = createMiddleware<Api>(async (c, next) => {
   await next();
 });
 
-const COUNTED_SHARE = 0.1;
+const COUNTED_SHARE = 0.02;
 const CLEAN_UP_SHARE = 0.02;
 const ALARM_SHARE = 0.005;
 
-/** The admin area shows how much of the free plan a day uses: every tenth request is counted, for ten. */
+/** The admin area shows how much of the free plan a day uses: every fiftieth request is counted, for fifty. */
 export const upkeep = createMiddleware<Api>(async (c, next) => {
   const { db } = c.var;
   const ignore = () => undefined;

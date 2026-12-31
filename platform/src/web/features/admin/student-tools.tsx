@@ -113,12 +113,14 @@ export function StudentExport({ host }: { host: AdminHost }) {
   async function save() {
     setBusy(true);
     try {
-      const result = await host.load<{ ok: boolean; error?: string; rows: Exported[] }>(
+      const result = await host.load<{ ok: boolean; error?: string; rows: Exported[]; more?: boolean }>(
         `students/export?${new URLSearchParams({ from, to })}`,
       );
       if (!result.ok) return host.notify(`✗ ${result.error ?? "فشل"}`, false);
       await downloadTable(studentTable(result.rows), "Students", `dabei-students-${from || "all"}_${to || "all"}`);
-      host.notify(`✓ اتصدّر ${result.rows.length} طالب`, true);
+      const { rows, more } = result;
+      if (more) return host.notify(`⚠️ اتصدّر أحدث ${rows.length} طالب بس. صغّر الفترة وصدّر الباقي لوحده.`, false);
+      host.notify(`✓ اتصدّر ${rows.length} طالب`, true);
     } catch {
       // the page has said what went wrong
     } finally {

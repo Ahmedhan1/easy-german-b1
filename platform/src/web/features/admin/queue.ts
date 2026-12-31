@@ -34,6 +34,8 @@ export interface LateStudent {
 export interface Queue {
   items: HandIn[];
   overdue: LateStudent[];
+  /** So many students were looked through for late homework, when there are more. */
+  checked?: number;
   total: number;
   oldest: string | null;
 }

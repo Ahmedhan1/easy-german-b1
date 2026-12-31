@@ -33,6 +33,8 @@ export interface LiveSessions {
   hosts: { id: number; name: string; room: boolean }[];
   slots: LiveSession[];
   bookings: LiveBooking[];
+  /** There are more to come than the list holds. */
+  more?: boolean;
 }
 
 const MINUTE = 60_000;

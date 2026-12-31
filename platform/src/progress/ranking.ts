@@ -8,10 +8,12 @@ import { json } from "../shared/http";
 import { parseJson, timestamp, today } from "../shared/values";
 
 /**
- * The points of a month. Adding them up reads every point of every student, so the sums are kept for ten minutes and
- * shared by all; only the student's own number is always read fresh.
+ * The points of a month. Adding them up reads every point of every student, so the sums are kept for ten minutes, among
+ * many students for an hour, and shared by all; only the student's own number is always read fresh.
  */
 const KEPT_MS = 600_000;
+const KEPT_AMONG_MANY_MS = 6 * KEPT_MS;
+const MANY = 500;
 const STATE_KEY = "rank";
 const SHOWN = 10;
 /** Test accounts are left out of the list, so more are read than shown. */
@@ -34,7 +36,10 @@ export async function monthSums(
 ): Promise<KeptSums["s"]> {
   const month = currentMonth();
   const kept = parseJson<KeptSums>(row?.v);
-  if (kept?.m === month && Date.now() - Date.parse(row?.at ?? "") <= KEPT_MS) return kept.s;
+  if (kept?.m === month) {
+    const longest = kept.s.length > MANY ? KEPT_AMONG_MANY_MS : KEPT_MS;
+    if (Date.now() - Date.parse(row?.at ?? "") <= longest) return kept.s;
+  }
   const rows = await db
     .select({ userId: points.userId, sum: sql<number>`SUM(${points.pts})` })
     .from(points)
@@ -100,7 +105,8 @@ export async function leaderboard(c: Context<StudentApi>) {
               users.id,
               candidates.map(([user]) => user),
             ),
-            eq(users.role, "student"),
+            // the plus keeps the database from reading every student there is by their role
+            sql`+${users.role} = 'student'`,
           ),
         )
     : [];

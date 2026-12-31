@@ -74,7 +74,11 @@ export interface FollowList {
   error?: string;
   today: string;
   students: FollowedStudent[];
+  /** Where the next part begins, when there are more students. */
+  more?: number;
 }
+/** The table of the last two weeks, from this student on. */
+export const followPath = (offset = 0) => `follow?days=14${offset ? `&o=${offset}` : ""}`;
 export type Activity = "on" | "mid" | "off";
 const AWAY = 3;
 export function activityOf({ days, last }: FollowedStudent, today: string, now = Date.now()): Activity {

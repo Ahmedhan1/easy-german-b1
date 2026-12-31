@@ -24,11 +24,10 @@ import { storedRow } from "../shared/stored-row";
 import { subscriptionQuery } from "../shared/subscription";
 import { parseJson, toInteger } from "../shared/values";
 import {
-  isRunning,
   nameOfTrainer,
   nextSession,
   ownFirst,
-  theirSubscription,
+  runningStudents,
   unreadQuestions,
   waitingHomework,
 } from "./running-students";
@@ -45,14 +44,7 @@ const lastOf = (table: string, column: string) =>
 
 function studentsOnPage(db: Database, member: Member, offset: number) {
   // the page is chosen first, so that everything else is counted for its students only
-  const page = db
-    .select({ id: enrollments.id })
-    .from(users)
-    .innerJoin(enrollments, theirSubscription)
-    .where(isRunning(member))
-    .orderBy(...ownFirst(member))
-    .limit(ON_PAGE + 1)
-    .offset(offset);
+  const page = runningStudents(db, member, ON_PAGE + 1, offset);
   const hourAgo = new Date(Date.now() - HOUR_MS).toISOString();
   const closed = sql<number>`(SELECT COUNT(*) FROM session_log g
       WHERE g.user_id = ${users.id} AND g.slot_id IS NULL AND g.at >= ${enrollments.start})

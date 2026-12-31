@@ -172,8 +172,11 @@ const VIEWS: Record<ViewName, () => Promise<Draw>> = {
     );
   },
   follow: async () => {
-    const { FollowPage } = await import("../features/admin/desk/follow-page");
-    return async (host) => <FollowPage host={host} list={await loaded(host.load<FollowList>("follow?days=14"))} />;
+    const [{ FollowPage }, { followPath }] = await Promise.all([
+      import("../features/admin/desk/follow-page"),
+      import("../features/admin/desk/follow"),
+    ]);
+    return async (host) => <FollowPage host={host} list={await loaded(host.load<FollowList>(followPath()))} />;
   },
   followOne: async () => {
     const { FollowOne } = await import("../features/admin/desk/follow-one");

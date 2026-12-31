@@ -139,7 +139,7 @@ export async function overview(c: Context<AdminApi>) {
   });
 }
 
-/** How much of the free plans is used up. Whoever looks also sets off the alarms. */
+/** How much of the free plans is used up. Whoever looks also sets off the alarms that are due. */
 export async function capacity(c: Context<AdminApi>) {
   const caps = await capacityOf(c, true);
   const alarms = capacityAlarms(caps);

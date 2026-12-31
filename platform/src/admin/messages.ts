@@ -1,4 +1,4 @@
-import { and, asc, desc, eq, sql } from "drizzle-orm";
+import { and, asc, desc, eq, inArray, sql } from "drizzle-orm";
 import type { Context } from "hono";
 import * as z from "zod";
 import { bodyOf } from "../api/context";
@@ -12,10 +12,12 @@ import { storedRow } from "../shared/stored-row";
 import { timestamp, toInteger } from "../shared/values";
 import { nameOf } from "./audit";
 import type { AdminApi } from "./staff";
-import { mayWorkWith, notYours, studentsOf } from "./students";
+import { mayWorkWith, notYours, seesEverybody, studentsOf } from "./students";
 
 /** The conversations with the students. */
 const CONVERSATIONS_SHOWN = 200;
+/** Who sees every student finds the newest conversations among so many messages, instead of adding up all there are. */
+const MESSAGES_SEARCHED = 5000;
 const MAX_BODY = 5000;
 
 /** Everybody who has written, the newest first; with ?user= the whole conversation, which counts as read then. */
@@ -34,6 +36,11 @@ export async function conversations(c: Context<AdminApi>) {
     ]);
     return json(rows.map((row) => storedRow(messages, row)));
   }
+  const recent = db
+    .select({ userId: messages.userId })
+    .from(messages)
+    .orderBy(desc(messages.id))
+    .limit(MESSAGES_SEARCHED);
   const last = sql<string>`MAX(${messages.created})`.as("last");
   const isUnread = sql`${messages.sender} = 'student' AND ${messages.seen} = 0`;
   return json(
@@ -44,7 +51,7 @@ export async function conversations(c: Context<AdminApi>) {
       })
       .from(messages)
       .innerJoin(users, eq(users.id, messages.userId))
-      .where(studentsOf(member))
+      .where(and(studentsOf(member), seesEverybody(member) ? inArray(messages.userId, recent) : undefined))
       .groupBy(users.id)
       .orderBy(desc(last))
       .limit(CONVERSATIONS_SHOWN),

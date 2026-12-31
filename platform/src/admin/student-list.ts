@@ -72,6 +72,13 @@ export async function studentList(c: Context<AdminApi>) {
   const mayManage = member.can("manage_students");
   const isArchived = archived === "1" ? eq(users.status, "archived") : ne(users.status, "archived");
   const wanted = and(studentsOf(member), isArchived, matches(q));
+  // the page is chosen first, so that everything else is counted for its students only
+  const page = db
+    .select({ id: users.id })
+    .from(users)
+    .where(wanted)
+    .orderBy(desc(users.id))
+    .limit(clamp(toInteger(n, SHOWN.usual) || SHOWN.usual, SHOWN.least, SHOWN.most));
   const contact = mayManage ? sql` || ' ' || COALESCE(p.phone, p.email, '')` : sql``;
   const [[all], students, failed, trainers, saved, packages] = await db.batch([
     db
@@ -107,9 +114,8 @@ export async function studentList(c: Context<AdminApi>) {
       .from(users)
       .leftJoin(enrollments, newestSubscription)
       .leftJoin(familyAccounts, eq(familyAccounts.userId, users.id))
-      .where(wanted)
-      .orderBy(desc(users.id))
-      .limit(clamp(toInteger(n, SHOWN.usual) || SHOWN.usual, SHOWN.least, SHOWN.most)),
+      .where(inArray(users.id, page))
+      .orderBy(desc(users.id)),
     db.select({ userId: bookSyncFail.userId }).from(bookSyncFail),
     db
       .select({ id: users.id, name: users.name, phone: users.phone, email: users.email })
@@ -144,10 +150,22 @@ const DAY = /^\d{4}-\d{2}-\d{2}$/;
 export async function exportStudents(c: Context<AdminApi>) {
   const { db, member } = c.var;
   const { from = "", to = "" } = c.req.query();
+  const page = db
+    .select({ id: users.id })
+    .from(users)
+    .where(
+      and(
+        eq(users.role, "student"),
+        gte(users.created, DAY.test(from) ? from : "0000"),
+        lte(users.created, DAY.test(to) ? `${to}T99` : "9999"),
+      ),
+    )
+    .orderBy(desc(users.created), asc(users.status), asc(users.id))
+    .limit(EXPORTED + 1);
   const orders = sql`shop_orders WHERE user_id = ${users.id}`;
   const paid = (currency: string) =>
     sql<number>`(SELECT COALESCE(SUM(total), 0) FROM ${orders} AND status = 'approved' AND currency = ${currency})`;
-  const rows = await db
+  const found = await db
     .select({
       ...{ id: users.id, created: users.created, ...names, phone: users.phone, country: users.country },
       ...{ city: users.city, status: users.status, lastSeen: users.lastSeen, note: users.note, isTest: users.isTest },
@@ -174,18 +192,13 @@ export async function exportStudents(c: Context<AdminApi>) {
     })
     .from(users)
     .leftJoin(enrollments, newestSubscription)
-    .where(
-      and(
-        eq(users.role, "student"),
-        gte(users.created, DAY.test(from) ? from : "0000"),
-        lte(users.created, DAY.test(to) ? `${to}T99` : "9999"),
-      ),
-    )
-    .orderBy(desc(users.created))
-    .limit(EXPORTED);
+    .where(inArray(users.id, page))
+    .orderBy(desc(users.created), asc(users.status), asc(users.id));
+  const rows = found.slice(0, EXPORTED);
   await auditEntry(db, member, "export", "students", { n: rows.length, from, to });
   return json({
     ok: true,
+    ...(found.length > rows.length && { more: true }),
     rows: rows.map((row) => {
       const { firstName, lastName, lastSeen, isTest, subscription, trial, hwDone, examBest, ...rest } = row;
       const { booksUsed, lastOrder, paidTotal, paidUsd, paidOther, ...same } = rest;

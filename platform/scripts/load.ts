@@ -4,7 +4,7 @@
  *
  *   bun scripts/load.ts cost <log file>            one student on a local copy with a meter (D1_METER=1 bun run start:local)
  *   bun scripts/load.ts local 100 [500 1000 …]     everybody within half a minute (or within ARRIVAL seconds), on a local copy
- *   bun scripts/load.ts staging 100 [500 1000 …]   the same on the staging copy, with a budget
+ *   bun scripts/load.ts staging 100 [500 1000 …]   the same on the staging copy, with a budget; OWNER_AGREED=1
  *
  * Staging and production share the daily limits of one Cloudflare account (Free plan: 100,000 requests of the Worker, 100,000
  * written rows). So a run on staging has a budget, and every run stops at the first sign of trouble. There is no way to
@@ -18,11 +18,15 @@ import { setTimeout as pause } from "node:timers/promises";
 const [mode = "", ...rest] = process.argv.slice(2);
 if (!["cost", "local", "staging"].includes(mode)) throw new Error("say cost, local or staging");
 const isStaging = mode === "staging";
+// at the end of December such runs used up to 70 % of the requests and 88 % of the written rows of a day
+if (isStaging && process.env.OWNER_AGREED !== "1") {
+  throw new Error("staging uses the daily allowance of the live site: ask the owner, then start with OWNER_AGREED=1");
+}
 const SITE = isStaging
   ? "https://dabei-staging.gymio-lic.workers.dev"
   : `http://127.0.0.1:${process.env.PORT ?? "8788"}`;
 /** Requests that reach the Worker, for one start of this script. */
-const BUDGET = isStaging ? Number(process.env.BUDGET ?? 10_000) : Number.POSITIVE_INFINITY;
+const BUDGET = isStaging ? Number(process.env.BUDGET ?? 3000) : Number.POSITIVE_INFINITY;
 /** Recordings never ask the database, but are half of all requests: without them the allowance of a day reaches further. */
 const WITHOUT_RECORDINGS = process.env.RECORDINGS === "0";
 /** Signed-in students (a list of cookies), so that a second run does not register them again. */

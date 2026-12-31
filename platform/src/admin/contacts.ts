@@ -12,6 +12,7 @@ import type { AdminApi } from "./staff";
 /** Visitors who left something: registrations, questions, and the calls they booked. */
 const ROWS_SHOWN = 500;
 const BOOKINGS_SHOWN = 300;
+const SLOTS_SHOWN = 500;
 const SLOTS_AT_ONCE = 100;
 const CALL_MINUTES = 20;
 const DAY_MS = 86_400_000;
@@ -44,7 +45,8 @@ export async function slotList(c: Context<AdminApi>) {
       .select()
       .from(slots)
       .where(gt(slots.startsAt, ago(DAY_MS)))
-      .orderBy(asc(slots.startsAt)),
+      .orderBy(asc(slots.startsAt))
+      .limit(SLOTS_SHOWN),
     db
       .select({ ...getTableColumns(bookings), startsAt: slots.startsAt })
       .from(bookings)

@@ -1,7 +1,8 @@
-import { and, eq, inArray, isNotNull, isNull, lt, ne, notInArray, or, sql } from "drizzle-orm";
+import { and, eq, isNotNull, isNull, lt, ne, notInArray, or, sql } from "drizzle-orm";
 import type { Database } from "../db/client";
 import { availOff, hits, messages, notices, serviceState, settings, slots } from "../db/schema";
 import { cairoDay } from "../shared/cairo";
+import { isOneOf } from "../shared/one-of";
 import { ago, clamp, parseJson, toInteger } from "../shared/values";
 import { saveState, turnQuery } from "./state";
 
@@ -65,8 +66,8 @@ async function removeVoices(db: Database, uploads: R2Bucket, before: string): Pr
     .limit(VOICES_AT_ONCE);
   if (!heard.length) return 0;
   await uploads.delete(heard.flatMap(({ key }) => key ?? []));
-  const ids = sql`(SELECT value FROM json_each(${JSON.stringify(heard.map(({ id }) => id))}))`;
-  await db.update(messages).set({ audioKey: null, voiceGone: 1 }).where(inArray(messages.id, ids));
+  const ids = heard.map(({ id }) => id);
+  await db.update(messages).set({ audioKey: null, voiceGone: 1 }).where(isOneOf(messages.id, ids));
   return heard.length;
 }
 

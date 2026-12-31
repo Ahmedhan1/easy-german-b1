@@ -95,6 +95,8 @@ jobs:
       - name: Build for the live address, without sending anything
         if: inputs.step == 'check' || inputs.step == 'prepare'
         run: |
+          export VITE_VOICE_HOST=$(bun scripts/voice-host.ts)
+          echo "recordings from: ${VITE_VOICE_HOST:-the Worker itself}" | tee -a "$GITHUB_STEP_SUMMARY"
           bun run build
           ! grep -qx "Disallow: /" dist/robots.txt || { echo "::error::this build tells search engines to stay away"; exit 1; }
           bunx wrangler deploy --config "$CONFIG" --dry-run | tail -25
