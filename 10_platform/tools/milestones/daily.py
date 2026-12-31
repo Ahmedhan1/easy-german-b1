@@ -88,6 +88,7 @@ TOPIC = [("التعارف وحياتي", "Getting to know each other", "Kennenle
 PLAY, JOBS = {}, {}
 for _p in json.loads((P.D.parents[1] / "public/learn/fun.json").read_text())["playlists"]: PLAY.setdefault(_p["lv"], []).append(_p)
 for _b in json.loads((P.D.parents[1] / "public/learn/beruf.json").read_text())["fields"]: JOBS.setdefault(_b["lv"][:2], []).append(_b)
+SOUNDS = [x["t"] for x in json.loads((P.D.parents[1] / "content/learn/phonetik.json").read_text(encoding="utf-8"))["lessons"]]
 def pages(vol, lang):
     """the days of one volume, ready for the page and for the PDF"""
     T = P.Lang(lang); t3 = lambda x: T(*x); tr = lambda ar, en: {"ar": ar, "en": en, "de": ""}[lang]
@@ -125,15 +126,80 @@ def pages(vol, lang):
         x = IDX.get(("gram", lv, g["id"])); 
         if not x: return None
         m = x["x"][n % len(x["x"])]; return {"t": x["de"] if lang == "de" else (x["ar"] if lang == "ar" else x["en"]), "de": x["de"], "ok": [r[0] for r in x["f"]], "x": [m[0], m[1], tr(m[2], m[3])]}
-    def quiz(lv, g, a):
-        x = IDX.get(("gram", lv, g["id"])); o = []
-        for q in [y for y in ((x or {}).get("q") or []) if y.get("t") != "order"][a:a + 2]:
+    bank = lambda lv, id_: [y for y in (IDX.get(("gram", lv, id_)) or {}).get("q") or [] if not y.get("t") and len(y["o"]) == 3]
+    def quiz(lv, g, a, n=2):
+        o = []
+        for q in bank(lv, g["id"])[a:a + n]:
             # the bank keeps the right answer first; here it takes each place in turn (page and PDF print the options in this order)
             r = q["o"][q["a"]]; l = [y for y in q["o"] if y != r]
             if len(l) > 1: random.Random(q["q"]).shuffle(l); m = turn["quiz", len(l)] = turn.get(("quiz", len(l)), -1) + 1; per = random.Random(f"{vol}|{len(l)}|{m // (len(l) + 1)}").sample(range(len(l) + 1), len(l) + 1); l.insert(per[m % (len(l) + 1)], r)
             else: l = q["o"]
             o.append({"q": q["q"], "o": l, "a": r})
         return o
+    def recall(lv, before):
+        """spaced retrieval: every grammar topic comes back in the quick checks about 2, 7, 21 and 45 days after its lesson, and the topics of the
+        level before in the first weeks (the last ones first). One question each time, two old topics a day, never one that was not taught yet."""
+        of_ = {}   # question -> its topics (a few sentences stand in two topics)
+        for l, i in before + [(lv, i) for w in COURSE[lv] for i in w["items"] if i["k"] == "gram"]:
+            for q in bank(l, i["id"]): of_.setdefault(q["q"], []).append((l, i["id"]))
+        taught = {(l, i["id"]) for l, i in before}
+        used, due_, start = {}, [], min(4, len(out))   # due_: [day, topic, the pauses that follow]
+        for n_, (l, i) in enumerate(reversed(before)): due_.append([start + n_, (l, i["id"]), [30]])
+        for d in out:
+            now = {(x["p"][0], x["p"][2]) for x in d["tasks"] if x.get("p") and x["p"][1] == "gram"}
+            taught |= now if d["kind"] == "study" else set()
+            for q in d.get("quiz") or []:
+                for g_ in of_[q["q"]]:
+                    used.setdefault(g_, []).append(q["q"])
+                    if g_ in taught: now.add(g_)
+            for x in due_:   # asked already in the days after its lesson: the next time is a week after it
+                if x[1] in now and len(x[2]) == 3 and d["n"] > x[0] - 2: x[0], x[2] = x[0] + 5, x[2][1:]
+            if d["kind"] in ("study", "rev"):
+                for x in sorted((x for x in due_ if x[0] <= d["n"] and x[1] not in now), key=lambda x: x[0])[:2]:
+                    (l, id_), B = x[1], [q["q"] for q in bank(*x[1])]; U = used.setdefault(x[1], []); a = min(range(len(B)), key=lambda j: (U.count(B[j]), -j))   # a question of this topic that was asked least, from the end of its list
+                    d.setdefault("quiz", []).extend(quiz(l, {"id": id_}, a, 1)); U.append(B[a])
+                    if x[2]: x[0], x[2] = d["n"] + x[2][0], x[2][1:]
+                    else: due_.remove(x)
+            for x in d["tasks"]:
+                if d["kind"] == "study" and x.get("p") and x["p"][1] == "gram" and not any(y[1] == (x["p"][0], x["p"][2]) for y in due_): due_.append([d["n"] + 2, (x["p"][0], x["p"][2]), [5, 14, 24]])
+    def second(lv):
+        """no week without speaking and writing: where the course has no new task of a kind, an earlier one comes back for a second round.
+        A lesson that comes again is ticked by the student and holds nobody back (repetitionsOf in platform/src/plan/steps.ts)."""
+        TIP = {"speak": (T("الجولة الثانية: بلا ورقة", "Second round: without notes", "Zweite Runde: ohne Zettel"), T("سجّل الموقف مرة أخرى من الذاكرة، ثم اسمع تسجيلك الأول وقارن: ما الذي أصبح أسهل؟", "Record the situation again from memory, then listen to your first recording and compare: what has become easier?", "Nimm die Situation noch einmal frei auf, hör dann deine erste Aufnahme und vergleiche: Was geht jetzt leichter?")),
+               "hear": (T("الجولة الثانية: كرّر مع الصوت", "Second round: speak along", "Zweite Runde: mitsprechen"), T("شغّل التسجيل مرة أخرى دون النص وكرّر كل جملة بالنغمة نفسها. ثم أجب عن الأسئلة من جديد.", "Play the recording again without the text and repeat every sentence with the same melody. Then answer the questions once more.", "Hör die Aufnahme noch einmal ohne Text und sprich jeden Satz mit derselben Melodie nach. Beantworte dann die Fragen noch einmal.")),
+               "write": (T("الجولة الثانية: نص جديد من الذاكرة", "Second round: a new text from memory", "Zweite Runde: ein neuer Text aus dem Kopf"), T("اكتب المهمة من جديد دون أن تنظر إلى نصك الأول، واستخدم قاعدتين تعلمتهما بعده. ثم قارن بين النصين.", "Write the task again without looking at your first text and use two rules you have learnt since. Then compare the two.", "Schreib die Aufgabe neu, ohne den ersten Text anzusehen, und verwende zwei Regeln, die du seitdem gelernt hast. Vergleiche dann beide Texte."))}
+        for k in ("speak", "write", "hear"):
+            had = []
+            for a in range(0, len(out), 7):
+                B = out[a:a + 7]; now = [[d["n"], x["p"][2]] for d in B for x in d["tasks"] if x["k"] == k and not x.get("o")]
+                if now or len(B) < 7 or any(d["kind"] == "final" for d in B): had += now; continue
+                back = next((h for h in had if a + 1 - h[0] >= (3 if vol.startswith("exam-") else 10)), None)   # the one that was longest ago; in the month before the exam all of them are known
+                if not back: continue
+                other = {"speak": "write", "write": "speak", "hear": "mock"}[k]; days = [d for d in B if d["kind"] == "study" and d["min"] + MINS[k] <= 120 and not any(x["k"] == other for x in d["tasks"])] or [d for d in B if d["kind"] == "free" and d["min"] + MINS[k] <= 120]
+                if not days: continue
+                d = min(days, key=lambda d: d["min"]); i = next(i for w in COURSE[lv] for i in w["items"] if i["k"] == k and i["id"] == back[1]); had.remove(back); had.append([d["n"], back[1]])
+                x = item(lv, i); x["x"], x["h"] = TIP[k]; x["r"] = 1   # r: comes back on purpose
+                at = next((j for j, y in enumerate(d["tasks"]) if y["k"] == "sess"), len(d["tasks"])); d["tasks"].insert(at, x); d["min"] += x["m"]
+    def beside(lv):
+        """optional steps beside the lessons: in A1 the twelve lessons of the pronunciation course on the first twelve study days; the extra grammar
+        topics, which stand in no week, on a light day at least five days after their main topic; and on a review day a topic of three weeks ago"""
+        day_ = {}
+        for d in out:
+            for x in d["tasks"]:
+                if x.get("p") and x["p"][1] == "gram": day_.setdefault(x["p"][2], d["n"])
+        if lv == "A1":
+            for n_, (d, x) in enumerate(zip([d for d in out if d["kind"] == "study"], SOUNDS)):
+                d["tasks"].insert(1, dict(tk("mis", T(f"النطق {n_ + 1} من {len(SOUNDS)}: {x['ar']}", f"Pronunciation {n_ + 1} of {len(SOUNDS)}: {x['en']}", f"Aussprache {n_ + 1} von {len(SOUNDS)}: {x['de']}"), ["learn", "A1"], mins=10, opt=1, hw=T("افتح «دورة النطق المجانية» في أعلى صفحة مسارك. اسمع كل كلمة وكرّرها بصوت عالٍ، ثم سجّل صوتك وقارنه بالأصل.", "Open the free pronunciation course at the top of your path. Listen to every word, say it out loud, then record yourself and compare.", "Öffne oben auf deinem Lernweg den kostenlosen Aussprachekurs. Hör jedes Wort, sprich es laut nach, nimm dich auf und vergleiche.")), s=T("نطق", "Pronunciation", "Aussprache")))
+        more = [x for (k, l, _), x in IDX.items() if k == "gram" and l == lv and x.get("xt")]
+        for kinds in (("free",), ("rev",)):
+            for d in out:
+                x = next((x for x in more if d["kind"] in kinds and day_[x["xt"]] + 5 <= d["n"]), None)
+                if not x or any(y["k"] in ("test", "mock", "exam") for y in d["tasks"]): continue
+                more.remove(x); m_ = IDX["gram", lv, x["xt"]]
+                d["tasks"].append(dict(tk("mis", x["de"], ["gram", lv], sub=tr(x["ar"], x["en"]), mins=15, opt=1, hw=T(f"تجده تحت «تدريب إضافي» في آخر قائمة القواعد. يكمّل موضوع «{m_['ar']}».", f"You find it under “Extra practice” at the end of the grammar list. It goes with “{m_['en']}”.", f"Du findest es unter „Zusätzlich üben“ am Ende der Grammatikliste. Es gehört zu „{m_['de']}“.")), s=T("قواعد", "Grammar", "Grammatik")))
+        for d in out:
+            st = next((x for x in d["tasks"] if x["k"] == "rep" and d["kind"] == "rev"), None); old = [g_ for g_, n_ in day_.items() if 14 <= d["n"] - n_ <= 30]
+            if st and old: x = IDX["gram", lv, min(old, key=lambda g_: abs(d["n"] - day_[g_] - 21))]; st["x"] = T(f"ثم أعد أسئلة موضوع من قبل ثلاثة أسابيع تقريبًا: {x['ar']}", f"Then repeat the questions of a topic from about three weeks ago: {x['en']}", f"Danach ein Thema, das du vor etwa drei Wochen gelernt hast: {x['de']}")
     def say(lv, its):
         """the speaking task of the day comes from the main lesson of the day"""
         by = {i["k"]: i for i in its}
@@ -270,6 +336,7 @@ def pages(vol, lang):
                 if n_ % 7 == 0: rev(lv, w, st8["g"][-2:], GOAL[lv, w], session()); out[-1]["img"] = pic(lv, sp) or out[-1]["img"]; st8["g"] = []
                 elif end or (n_ % 7 == 6 and (n_ // 7 + 1) * F_ // R_ > st8["fr"]): st8["fr"] += 1; free(lv, w); out[-1]["img"] = pic(lv, st8["it"]) or out[-1]["img"]
                 else: return
+        tg = []   # the grammar topics taught so far
         def btask(c): return dict(tk("book", f"{c[1]} · Kapitel {c[2]}: {c[3]}", url=f"{P.BK}/band{c[0]}/#k{c[2]}", sub=tr(c[4], c[5])), bk=c[3], **({"xc": rest[toc.index(c)]} if rest.get(toc.index(c)) else {}))
         for wk in W:
             w, it = wk["w"], wk["items"]; of = lambda k, opt=False: [i for i in it if i["k"] == k and bool(i.get("opt")) == opt]; g = of("gram"); goal = GOAL[lv, w]; rd = of("read"); di = [i for i in of("dict", True) if i["id"] in {r["id"] for r in rd}][:1]
@@ -303,7 +370,7 @@ def pages(vol, lang):
             for j, (its, bk) in enumerate(G):
                 if not its and not bk: continue
                 k0 = next((k for k in ("speak", "write", "read", "hear", "gram") if any(i["k"] == k for i in its)), its[0]["k"] if its else "book")
-                own = words(lv, its) or ws[used:used + 6]; used += 0 if words(lv, its) else 6; gr = [i for i in its if i["k"] == "gram"] or (g[j % len(g):][:1] if g else [])
+                own = words(lv, its) or ws[used:used + 6]; used += 0 if words(lv, its) else 6; gr = [i for i in its if i["k"] == "gram"]; tg += gr; gr = gr or tg[-1 - j % min(2, len(tg)):][:1] if tg else []   # a day without new grammar: one of the last two topics that were taught
                 cn = can(lv, its, bk.get("bk") if bk else None); sy = say(lv, its) or (say(lv, gr) if gr else None)
                 extra = []
                 if lv in ("B2", "C1") and S == 10 and not priv and k0 == "speak":
@@ -327,7 +394,7 @@ def pages(vol, lang):
              "m": lambda: add("final", w, T("امتحان تجريبي كامل", "Full mock exam", "Komplette Probeprüfung"), T("أعرف درجتي الآن في كل جزء.", "I know my score in every part.", "Ich kenne mein Ergebnis in jedem Teil."), [item(lv, i) for i in mk], out=[T("كتبت درجة كل جزء، وعرفت أضعف جزء.", "I noted every score and know my weakest part.", "Alle Ergebnisse sind notiert; ich kenne den schwächsten Teil.")]),
              "f": lambda: add("final", w, T("علاج الأخطاء", "Repair day", "Fehler beheben"), T("أفهم كل خطأ وقعت فيه في الامتحان التجريبي.", "I understand every mistake of the mock exam.", "Ich verstehe jeden Fehler der Probeprüfung."), [tk("fix", T("تصحيحات الكتابة والكلام", "Writing and speaking corrections", "Korrekturen zu Schreiben und Sprechen"), ["alerts"]), tk("rep", T("تدريبات أضعف جزء", "Practice for your weakest part", "Übungen zum schwächsten Teil"), ["prep", lv])], out=[T("أعرف كيف أتجنب أكثر 3 أخطاء تكررت.", "I know how to avoid my 3 most frequent mistakes.", "Ich weiß, wie ich meine 3 häufigsten Fehler vermeide.")]),
              "s": lambda: add("final", w, T("كلام وكتابة تحت الوقت", "Speaking and writing, timed", "Sprechen und Schreiben auf Zeit"), T("أنهي الجزأين في وقتهما.", "Finish both parts in time.", "Beide Teile in der Zeit schaffen."), [item(lv, next(i for x in reversed(W) for i in x["items"] if i["k"] == "write")), item(lv, next(i for x in reversed(W) for i in x["items"] if i["k"] == "speak"))], out=[T("أنهيت الجزأين قبل انتهاء الوقت.", "I finished both parts before the time was up.", "Beide Teile waren rechtzeitig fertig.")]),
-             "x": lambda: add("final", w, T("يوم الامتحان", "Exam day", "Prüfungstag"), T(f"أنجح في امتحان {lv} وآخذ شهادتي.", f"Pass the {lv} exam and earn my certificate.", f"Die {lv}-Prüfung bestehen und das Zertifikat bekommen."), [item(lv, i) for i in xm], out=[T("سلّمت الامتحان كاملًا.", "I handed in the whole exam.", "Ich habe die ganze Prüfung abgegeben.")]),
+             "x": lambda: add("final", w, T("يوم الامتحان", "Exam day", "Prüfungstag"), T(f"أنجح في امتحان {lv} وآخذ شهادتي.", f"Pass the {lv} exam and earn my certificate.", f"Die {lv}-Prüfung bestehen und das Zertifikat bekommen."), ([] if fin > 3 else [tk("fix", T("أخطاء الامتحان التجريبي", "The mistakes of the mock exam", "Die Fehler der Probeprüfung"), ["prep", lv], opt=1, hw=T("عشر دقائق قبل الامتحان: اقرأ أسئلتك الخاطئة من الأمس وقل الإجابة الصحيحة بصوت عالٍ.", "Ten minutes before the exam: read yesterday's wrong answers and say the right ones out loud.", "Zehn Minuten vor der Prüfung: Lies deine Fehler von gestern und sprich die richtigen Antworten laut."))]) + [item(lv, i) for i in xm], out=[T("سلّمت الامتحان كاملًا.", "I handed in the whole exam.", "Ich habe die ganze Prüfung abgegeben.")]),
              "c": lambda: add("final", w, T("احتفل، ثم الخطوة التالية", "Celebrate, then the next step", "Feiern – und weiter"), T("شهادتك معك، والطريق مفتوح.", "The certificate is yours and the road is open.", "Das Zertifikat ist da, der Weg ist frei."), [tk("cert", T("حمّل شهادتك وشاركها", "Download and share your certificate", "Zertifikat herunterladen und teilen"), ["certs"], hw=""), tk("rep", T(f"افتح أول درس في {nx}", f"Open the first {nx} lesson", f"Die erste {nx}-Lektion öffnen") if nx else T("اقرأ مقالًا كل يوم حتى تحافظ على مستواك", "Read one article a day to keep your level", "Lies jeden Tag einen Artikel, damit dein Niveau bleibt"), ["learn", nx] if nx else ["mag"], hw=T("قل لنفسك أمام المرآة ثلاث جمل عن رحلتك حتى اليوم.", "Tell yourself three sentences about your journey so far.", "Sag dir drei Sätze über deinen Weg bis heute."), mins=20)], out=[T(f"أنهيت {lv} بالكامل. مبروك!", f"I have completed {lv}. Congratulations!", f"{lv} ist geschafft. Herzlichen Glückwunsch!")])}
         for k in {2: "mx", 3: "mxc", 4: "mfxc", 6: "gsmfxc"}[fin]: F[k]()
         if fin == 2: F_last = out[-1]; F_last["tasks"].append(tk("cert", T("حمّل شهادتك", "Download your certificate", "Zertifikat herunterladen"), ["certs"], hw="", opt=1))
@@ -351,10 +418,12 @@ def pages(vol, lang):
                 ks_ = [k for k in ("read", "hear", "write", "speak", "gram") if any(x["k"] == k for x in d["tasks"])][:2]
                 ks_ = (["talk", "mag"] if d["kind"] == "free" else ["mag"] if d["kind"] == "rev" else ks_ + ["mag"] * (2 - len(ks_)))
                 for k in ks_: m_, ti_, hw_ = DEEP[k]; d["tasks"].append(dict(tk("mis", ti_, ["mag"] if k == "mag" else None, mins=m_, hw=hw_, opt=1), s=T("تعميق", "Go deeper", "Vertiefung")))
+        LVS = ("A1", "A2", "B1", "B2", "C1"); second(lv); recall(lv, [(l, i) for l in LVS[:LVS.index(lv)][-1:] for w in COURSE[l] for i in w["items"] if i["k"] == "gram"]); beside(lv)
         for d in out:
-            # no day asks for more than two hours: what is over that stays in the plan, but the student may leave it out
+            # no day asks for more than two hours, and the first week starts gently, so that the habit grows: what is over that stays in the plan, but the student may leave it out
+            cap = 90 if d["n"] <= 3 else 105 if d["n"] <= 7 else 120
             for k_ in ("mis", "dict", "fun", "kb", "kb", "kb"):
-                if d["min"] <= 120 or any(x["k"] in ("mock", "exam") for x in d["tasks"]) and k_ != "kb": continue
+                if d["min"] <= cap or any(x["k"] in ("mock", "exam") for x in d["tasks"]) and k_ != "kb": continue
                 c_ = [x for x in d["tasks"] if x["k"] == k_ and not x.get("o")]
                 if c_: c_[-1]["o"] = 1; d["min"] -= c_[-1]["m"]
             # a day with this much to do is not a light day
@@ -403,6 +472,7 @@ def pages(vol, lang):
             for d in out:
                 for x in d["tasks"]:
                     if x["k"] == "mock" and x["go"][-1] == "mock": x["go"][-1] = "mock4"; x["t"] = f"Modelltest {lv} · 4"
+        second(lv)
         assert len(out) == 60, len(out); return out
 
     # ---------- speaking club: four topics in thirty days
