@@ -3,6 +3,8 @@
 #            jobs by measured test time (--shard i/N); the reports of all shards are kept as artifacts
 # 2. gate:   all shards passed → commit status «full-check» = success on this commit (a later release of the same
 #            commit can use "Deploy validated commit" directly, in minutes)
+#            «scope: books» tests only what the books need, next to the present website and next to the new platform
+#            (platform/), and writes the status «books-check», which is enough for a release of the books alone
 # 3. deploy: "Deploy validated commit" (deploy.yml): books (Worker + easydeutsch.pages.dev), website, search engines
 # Tier 1 = "Fast check" on every push; tier 3 = long media jobs on their own ("Book voices", PDFs below).
 # Needs the repository secret CLOUDFLARE_API_TOKEN (the same one the other deploy workflows use).
@@ -38,6 +40,11 @@ on:
         description: "Add the companion material (word list, transcripts, solutions) of the library books from the Drive to the live books (dabei:kb:/band109 only)"
         type: boolean
         default: false
+      scope:
+        description: "What to test: everything, or only the books (then only the books can be deployed)"
+        type: choice
+        options: [everything, books]
+        default: everything
 concurrency: { group: check-and-deploy, cancel-in-progress: false }
 permissions: { contents: read }   # only the gate job writes the commit status
 env:
@@ -54,7 +61,7 @@ jobs:
 
   check:
     needs: plan
-    if: github.repository == 'ahmedhan1/easy-german-b1' && inputs.tests != 'none'
+    if: github.repository == 'ahmedhan1/easy-german-b1' && inputs.tests != 'none' && inputs.scope != 'books'
     runs-on: ubuntu-latest
     timeout-minutes: 180   # each shard downloads the live books test data on its own (65–100 min in run 49184465111) + ~20 min tests
     strategy:
@@ -84,7 +91,7 @@ jobs:
   # every shard passed → this commit is validated; a failed or partial run never marks it
   gate:
     needs: check
-    if: always() && inputs.tests == ''
+    if: always() && inputs.tests == '' && inputs.scope != 'books'
     runs-on: ubuntu-latest
     permissions: { contents: read, statuses: write }
     steps:
@@ -95,6 +102,48 @@ jobs:
           gh api "repos/${{ github.repository }}/statuses/${{ github.sha }}" -f state="$st" -f context=full-check \
             -f description="full regression, ${{ inputs.shards }} shards: $st" -f target_url="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" > /dev/null
           echo "full-check: $st" >> "$GITHUB_STEP_SUMMARY"; [ "$ok" = true ]
+
+  # the books alone: every suite that opens them, next to the website they are used with today and next to the new platform
+  books:
+    if: github.repository == 'ahmedhan1/easy-german-b1' && inputs.scope == 'books' && inputs.tests == ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix: { site: [pages, platform] }
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020  # v4
+        with: { node-version: "22" }
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5
+        with: { python-version: "3.12" }
+      - if: matrix.site == 'platform'
+        run: npm install --global bun@1.4.5
+      - run: pip install -q requests
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830  # v4
+        with: { path: ~/.cache/ms-playwright, key: "pw-1.63.0-${{ runner.os }}" }
+      - run: npm i --no-save playwright@1.63.0 axe-core@4.14.1 && npx playwright install --with-deps chromium
+      - name: Books next to «${{ matrix.site }}» (on a local copy)
+        run: bash 12_ops/check/full_check.sh --books-only
+        env: { SITE: "${{ matrix.site }}", CLOUDFLARE_API_TOKEN: "${{ secrets.CLOUDFLARE_API_TOKEN }}" }
+      - name: Report
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4
+        with: { name: "books-report-${{ matrix.site }}", path: 12_ops/check/report, retention-days: 14 }
+
+  books_gate:
+    needs: books
+    if: always() && needs.books.result != 'skipped'
+    runs-on: ubuntu-latest
+    permissions: { contents: read, statuses: write }
+    steps:
+      - name: Commit status «books-check»
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          ok="${{ needs.books.result == 'success' }}"; st=$([ "$ok" = true ] && echo success || echo failure)
+          gh api "repos/${{ github.repository }}/statuses/${{ github.sha }}" -f state="$st" -f context=books-check \
+            -f description="books next to the website and the new platform: $st" -f target_url="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" > /dev/null
+          echo "books-check: $st" >> "$GITHUB_STEP_SUMMARY"; [ "$ok" = true ]
 
   # PDF edition of the 23 books: built on the runner from the live book data, uploaded to the PRIVATE bucket dabei-uploads
   # (pdf/band<N>.pdf + pdf/manifest.json). The files never go into git or into a public folder; the platform hands
@@ -154,9 +203,11 @@ jobs:
         run: python3 12_ops/ops/test_account.py $ACC
 
   deploy:
-    needs: gate
+    needs: [gate, books_gate]
     permissions: { contents: read, statuses: read }
-    if: needs.gate.result == 'success' && inputs.deploy != 'none' && inputs.tests == ''
+    if: >-
+      always() && inputs.deploy != 'none' && inputs.tests == '' &&
+      (needs.gate.result == 'success' || (needs.books_gate.result == 'success' && inputs.deploy == 'books'))
     uses: ./.github/workflows/deploy.yml
     # only the Cloudflare token is passed to the deploy (narrower than secrets: inherit)
     secrets: { CLOUDFLARE_API_TOKEN: "${{ secrets.CLOUDFLARE_API_TOKEN }}" }

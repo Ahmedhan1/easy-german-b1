@@ -116,9 +116,9 @@ function AccountPage() {
           <ForgotPasswordForm hidden={view !== "forgot"} onResult={afterForgot} onBack={() => show("sign-in")} />
           <RegisterForm hidden={view !== "register"} kind={kind} onKind={setKind} onResult={enter} />
           <Message notice={notice} />
-          {config?.google && (
+          {(!config || config.google) && (
             <GoogleSignIn
-              clientId={config.google}
+              clientId={config?.google}
               kind={view === "register" ? kind : ""}
               trial={isTrial}
               onResult={enter}

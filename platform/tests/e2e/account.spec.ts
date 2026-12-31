@@ -214,3 +214,48 @@ test("a missing file is not remembered: a script asked for during a release is t
     expect(await answer.text()).toContain("404");
   }
 });
+
+for (const view of ["login", "register"]) {
+  test(`the button of the ${view} form stays where it is while Google and the bot check arrive`, async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 860 });
+    const late = (ms: number) => new Promise((done) => setTimeout(done, ms));
+    const real = await (await page.request.get("/api/config")).json();
+    const flash = { active: true, label: { en: "Offer" }, note: { en: "today" }, ends_at: "" };
+    await page.route("**/api/config*", async (route) => {
+      await late(400);
+      await route.fulfill({ json: { ...real, flash, google: "test.apps.googleusercontent.com", turnstile: "1x0" } });
+    });
+    const adds = (height: number) => `(box) => {
+      const drawn = document.createElement("div");
+      drawn.style.height = "${height}px";
+      box.append(drawn);
+      return "id";
+    }`;
+    await page.route("https://challenges.cloudflare.com/**", async (route) => {
+      await late(500);
+      const body = `window.turnstile = { render: ${adds(65)}, getResponse: () => "", reset() {}, remove() {} }`;
+      await route.fulfill({ contentType: "text/javascript", body });
+    });
+    await page.route("https://accounts.google.com/**", async (route) => {
+      await late(500);
+      const body = `window.google = { accounts: { id: { initialize() {}, prompt() {}, renderButton: ${adds(44)} } } }`;
+      await route.fulfill({ contentType: "text/javascript", body });
+    });
+
+    await page.goto(`/account/?lang=en#${view}`, { waitUntil: "commit" });
+    const button = page.locator(view === "login" ? "#fL button[type=submit]" : "#bR");
+    await button.waitFor();
+    const places = new Set<number>();
+    const look = async () => places.add(Math.round((await button.boundingBox())?.y ?? -1));
+    await look();
+    await expect
+      .poll(async () => {
+        await look();
+        return page.locator("#gbox").evaluate((box) => getComputedStyle(box).visibility);
+      })
+      .toBe("visible");
+    await late(300);
+    await look();
+    expect(Math.max(...places) - Math.min(...places), [...places].join(" ")).toBeLessThanOrEqual(8);
+  });
+}

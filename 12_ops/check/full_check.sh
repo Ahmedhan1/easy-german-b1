@@ -3,6 +3,7 @@
 #   CLOUDFLARE_API_TOKEN=... bash 12_ops/check/full_check.sh            # everything
 #   bash 12_ops/check/full_check.sh --only "audit2 synctest"            # some tests
 #   bash 12_ops/check/full_check.sh --no-books                          # site tests only (no token needed)
+#   CLOUDFLARE_API_TOKEN=... bash 12_ops/check/full_check.sh --books-only   # only the suites that need the books (for a release of the books alone)
 #   bash 12_ops/check/full_check.sh --hold                             # set up, start the servers and keep them up (qa/run.sh)
 #   bash 12_ops/check/full_check.sh --shard 2/4                         # every 4th test from the 2nd (parallel CI jobs; all shards = all tests)
 #   SITE=platform bash 12_ops/check/full_check.sh --no-books            # the same tests against the new Worker (platform/)
@@ -13,8 +14,9 @@ set -uo pipefail
 { # read the whole script before running it (safe if the file changes during the long run)
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"; PLAT="$ROOT/10_platform"; SCALE="$ROOT/05_digital/scale"
 REPORT="${REPORT_DIR:-$ROOT/12_ops/check/report}"; WORK="$(mktemp -d)"; STATE="$PLAT/.wrangler/state"
-ONLY=""; BOOKS=1; SHARD=""; HOLD=0; WR="npx --yes wrangler@4.176.0"
-while [ $# -gt 0 ]; do case "$1" in --only) ONLY="$2"; shift 2;; --no-books) BOOKS=0; shift;; --shard) SHARD="$2"; shift 2;; --hold) HOLD=1; shift;; *) echo "unknown option $1"; exit 2;; esac; done
+ONLY=""; BOOKS=1; BOOKS_ONLY=0; SHARD=""; HOLD=0; WR="npx --yes wrangler@4.176.0"
+while [ $# -gt 0 ]; do case "$1" in --only) ONLY="$2"; shift 2;; --no-books) BOOKS=0; shift;; --books-only) BOOKS_ONLY=1; shift;; --shard) SHARD="$2"; shift 2;; --hold) HOLD=1; shift;; *) echo "unknown option $1"; exit 2;; esac; done
+[ "$BOOKS$BOOKS_ONLY" = 01 ] && { echo "--no-books and --books-only exclude each other"; exit 2; }
 [ "$BOOKS" = 1 ] && [ -z "${CLOUDFLARE_API_TOKEN:-}" ] && { echo "CLOUDFLARE_API_TOKEN is needed for the book tests (or use --no-books)"; exit 2; }
 rm -rf "$REPORT"; mkdir -p "$REPORT/logs" "$REPORT/files"
 PIDS=(); MADE_DIST=0
@@ -170,6 +172,7 @@ for t in $TESTS; do
   base="${name%.*}"; short="$base${part:+_p${part%/*}}"; IDX=$((IDX+1))
   if [ -n "$SHARD" ] && ! [[ " $SHARD_SEL " == *" $short "* ]]; then continue; fi
   if [ -n "$ONLY" ] && ! [[ " $ONLY " == *" $short "* || " $ONLY " == *" $base "* ]]; then continue; fi
+  if [ "$needb" = 0 ] && [ "$BOOKS_ONLY" = 1 ]; then continue; fi
   if [ "$needb" = 1 ] && [ "$BOOKS" = 0 ]; then ROWS+="| $short | skipped (--no-books) | |"$'\n'; continue; fi
   empty_counters "$short"
   log "test $short (max ${mins} min)"; start_s=$(date +%s); lf="$REPORT/logs/$short.log"

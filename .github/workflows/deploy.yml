@@ -48,8 +48,10 @@ jobs:
       - name: Only a commit that passed the full check
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
-          state=$(gh api "repos/${{ github.repository }}/commits/${{ steps.c.outputs.sha }}/statuses?per_page=100" --jq '[.[] | select(.context == "full-check")][0].state // "none"')
-          echo "full-check status of ${{ steps.c.outputs.sha }}: $state"
+          state_of() { gh api "repos/${{ github.repository }}/commits/${{ steps.c.outputs.sha }}/statuses?per_page=100" --jq "[.[] | select(.context == \"$1\")][0].state // \"none\""; }
+          state=$(state_of full-check); echo "full-check status of ${{ steps.c.outputs.sha }}: $state"
+          # the books alone need only their own check («Check and deploy», scope: books)
+          if [ "$state" != success ] && [ "${{ inputs.deploy }}" = books ]; then state=$(state_of books-check); echo "books-check status: $state"; fi
           [ "$state" = success ] || { echo "::error::This commit has not passed the full check (status: $state). Run «Check and deploy» first."; exit 1; }
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
         with: { ref: "${{ steps.c.outputs.sha }}" }

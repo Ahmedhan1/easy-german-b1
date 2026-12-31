@@ -72,7 +72,8 @@ Independent of the move above, before or after it. Until then the students' book
 
 1. What changes: the reader (times play inside the page) and the corrections in `05_digital/scale/src/book-fixes.js`. The Worker applies them when it hands out a chapter; the stored books in KV stay as
    they are, and no licence, progress or past result is touched.
-2. The commit needs the status `full-check` (workflow `Check and deploy`). The platform regression runs the checks of the books that need no live data; the other book suites run only there.
+2. The commit needs the status `books-check`: run `Check and deploy` with `scope: books` and `deploy: none`. It tests a copy of the live books next to the present website and next to the new platform.
+   (`full-check` also counts, but it includes every suite of the old website, which is being replaced and whose known faults make some of them fail.)
 3. Run `Deploy validated commit` with `deploy: books` and `upload_i18n: false`. It notes the running version first and goes back to it by itself when the check of the live site fails.
 4. Open one chapter as a student: a time in a question plays inside the page, and a saved exercise is still there.
 

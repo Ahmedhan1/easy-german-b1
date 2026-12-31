@@ -33,7 +33,8 @@ test("a question reaches the team", async ({ page }) => {
   await page.locator("#qf_phone").fill("01012345678");
   await page.locator("#qf_msg").fill("Which package fits A2?");
   await page.locator("#qf button[type=submit]").click();
-  await expect(page.locator("#qf [role=status]")).toContainText("Got it");
+  // where the bot check cannot be loaded, it reports that in a status line of its own
+  await expect(page.locator("#qf #m[role=status]")).toContainText("Got it");
 });
 
 test("a wrong address answers 404 and keeps the address", async ({ page }) => {

@@ -17,6 +17,7 @@ Deploy runs **only when every test passed**. At the end it opens dabeideutsch.co
 CLOUDFLARE_API_TOKEN=... bash 12_ops/check/full_check.sh                     # everything (about 1–2 hours)
 CLOUDFLARE_API_TOKEN=... bash 12_ops/check/full_check.sh --only "audit2 synctest"
 bash 12_ops/check/full_check.sh --no-books                                   # site tests only, no token
+CLOUDFLARE_API_TOKEN=... bash 12_ops/check/full_check.sh --books-only        # only the suites that need the books
 ```
 
 Needs Node 22, Python 3 with `requests`, and Playwright with Chromium.

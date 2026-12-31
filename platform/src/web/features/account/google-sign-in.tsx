@@ -24,7 +24,8 @@ declare global {
 }
 
 interface GoogleSignInProps {
-  clientId: string;
+  /** Not known yet: only the place of the button is kept, so that nothing moves when it arrives. */
+  clientId: string | undefined;
   /** What a new account is for; empty on the sign-in form. */
   kind: string;
   trial: boolean;
@@ -43,6 +44,7 @@ export function GoogleSignIn({ clientId, kind, trial, onResult }: GoogleSignInPr
   useEffect(() => {
     let current = true;
     const start = async () => {
+      if (!clientId) return;
       if (!window.google) await loadScript("https://accounts.google.com/gsi/client");
       if (!current) return;
       const google = window.google?.accounts?.id;
@@ -77,12 +79,12 @@ export function GoogleSignIn({ clientId, kind, trial, onResult }: GoogleSignInPr
 
   if (state === "failed")
     return (
-      <p id="gbox" role="status">
+      <p id="gbox" role="status" className="my-4 min-h-[65px]">
         {texts.googleFailed}
       </p>
     );
   return (
-    <div id="gbox" className={state === "loading" ? "invisible h-0 overflow-hidden" : ""}>
+    <div id="gbox" className={state === "loading" ? "invisible" : ""}>
       <div className="my-4 flex items-center gap-2.5 text-[13px] text-muted before:flex-1 before:border-t before:border-line after:flex-1 after:border-t after:border-line">
         {texts.or}
       </div>

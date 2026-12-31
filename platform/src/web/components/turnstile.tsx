@@ -31,7 +31,8 @@ export interface TurnstileHandle {
 /** The anti-bot check. Its script is about 1.8 MB, so it is loaded only where this component is shown. */
 export function Turnstile({ id, handle }: { id: string; handle: RefObject<TurnstileHandle | null> }) {
   const { language } = useLanguage();
-  const sitekey = useSiteConfig().config?.turnstile;
+  const { config } = useSiteConfig();
+  const sitekey = config?.turnstile;
   const texts = useTexts(TEXTS);
   const box = useRef<HTMLDivElement>(null);
   const widget = useRef<string | null>(null);
@@ -62,17 +63,17 @@ export function Turnstile({ id, handle }: { id: string; handle: RefObject<Turnst
 
   return (
     <div id={id} className="mt-2.5">
-      {/* the widget is 65 px high: it must not push a button away while it is being pressed */}
-      <div ref={box} className={sitekey && !failed ? "min-h-[65px]" : ""} />
+      {/* the widget is 65 px high; its place is kept from the start, or it would push a button away while it is being pressed */}
+      <div ref={box} className={(!config || sitekey) && !failed ? "min-h-[65px]" : ""} />
       {failed && (
-        <>
-          <p role="status" className="my-4">
+        <div className="flex min-h-[65px] flex-wrap items-center gap-x-3 gap-y-1">
+          <p role="status" className="m-0">
             {texts.failed}
           </p>
           <Button variant="soft" size="small" onClick={() => void start()}>
             {texts.retry}
           </Button>
-        </>
+        </div>
       )}
     </div>
   );
