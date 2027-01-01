@@ -225,7 +225,7 @@ Im Dezember gibt es in fast jeder Stadt einen Weihnachtsmarkt. Dort trinkt man h
 
 In Deutschland leben auch viele Muslime. Sie feiern das Zuckerfest am Ende von Ramadan. Yasmin aus Berlin erzählt: „Wir besuchen unsere Verwandten und essen viele Süßigkeiten. Meine deutschen Nachbarn bekommen auch Kekse von uns. Sie sagen dann: Schönes Fest!“
 ---
-Q mc | Wann ist Silvester? | am 24. Dezember ; *am 31. Dezember ; am 1. Januar | «Silvester, am 31. Dezember». | «… am 31. Dezember».
+Q mc | Wann ist Silvester? | am 24. Dezember ; *am 31. Dezember ; am 1. Januar | «Am 31. Dezember ist Silvester». | «Am 31. Dezember ist Silvester».
 Q mc | Was suchen die Kinder an Ostern? | Geschenke ; *bunte Eier ; Kekse | «Die Kinder suchen bunte Eier im Garten». | «… bunte Eier …».
 Q rf | Sankt Martin ist im November. | r | «Das Fest ist am 11. November.» | «… am 11. November.»
 Q mc | Was trinkt man auf dem Weihnachtsmarkt? | kalte Limonade oder Tee mit Eis ; *heißen Kakao oder Kinderpunsch ; Eistee | «Dort trinkt man heißen Kakao oder Kinderpunsch». | «… heißen Kakao oder Kinderpunsch».
@@ -252,7 +252,7 @@ In der ersten Woche haben wir eine Wohnung gesucht. Das war nicht leicht! Jetzt 
 
 Dann sind wir zum Bürgeramt gegangen. Dort haben wir uns angemeldet. Wir haben auch ein Konto bei einer Bank eröffnet. Für alles braucht man in Deutschland Papiere und Termine!
 
-In der zweiten Woche habe ich die Stadt angesehen. Ich bin mit dem Fahrrad an der Spree gefahren und habe das Brandenburger Tor gesehen. Berlin ist sehr groß und sehr international. In unserer Straße gibt es einen türkischen Bäcker, ein vietnamesisches Restaurant und einen arabischen Supermarkt.
+In der zweiten Woche habe ich mir die Stadt angesehen. Ich bin mit dem Fahrrad an der Spree gefahren und habe das Brandenburger Tor gesehen. Berlin ist sehr groß und sehr international. In unserer Straße gibt es einen türkischen Bäcker, ein vietnamesisches Restaurant und einen arabischen Supermarkt.
 
 Jetzt suche ich einen Deutschkurs. Ich möchte schnell Deutsch lernen und später als Erzieherin arbeiten. Meine Nachbarin Frau Klein ist sehr nett. Sie hat gesagt: „Wenn Sie Fragen haben, klingeln Sie einfach!“
 ---
@@ -262,7 +262,7 @@ Q rf | Die Wohnung hat drei Zimmer. | f | فيها غرفتان (zwei Zimmer). |
 Q mc | Wo haben sie sich angemeldet? | bei der Bank ; *beim Bürgeramt ; bei der Schule | «Dann sind wir zum Bürgeramt gegangen. Dort haben wir uns angemeldet». | «… zum Bürgeramt … angemeldet».
 Q rf | Fatma ist mit dem Fahrrad an der Spree gefahren. | r | «Ich bin mit dem Fahrrad an der Spree gefahren». | «… mit dem Fahrrad an der Spree …».
 Q mc | Was möchte Fatma später arbeiten? | als Ärztin ; *als Erzieherin ; als Verkäuferin | «… später als Erzieherin arbeiten». | «… als Erzieherin …».
-Q order | Sie haben eine Wohnung gesucht. ; Sie sind zum Bürgeramt gegangen. ; Fatma hat die Stadt angesehen. ; Jetzt sucht sie einen Deutschkurs. | الشقة، ثم البلدية، ثم تجوّلت في المدينة، والآن تبحث عن كورس. | Flat, registration office, sightseeing, now a course.
+Q order | Sie haben eine Wohnung gesucht. ; Sie sind zum Bürgeramt gegangen. ; Fatma hat sich die Stadt angesehen. ; Jetzt sucht sie einen Deutschkurs. | الشقة، ثم البلدية، ثم تجوّلت في المدينة، والآن تبحث عن كورس. | Flat, registration office, sightseeing, now a course.
 V Anfang ; Wohnung ; Zimmer ; Bürgeramt ; anmelden ; Konto ; Termin ; Fahrrad ; international ; Nachbarin
 E Am Anfang war alles neu. | في البداية كان كل شيء جديدًا. | At first everything was new.
 E Ein Konto eröffnen | يفتح حسابًا في البنك | to open a bank account
