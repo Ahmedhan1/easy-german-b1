@@ -43,3 +43,9 @@ test("a wrong address answers 404 and keeps the address", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   await expect(page).toHaveURL(/no-such-page\/deeper$/);
 });
+
+test("the language of a link is kept before the script of the page has arrived", async ({ page }) => {
+  await page.route("**/build/main-*.js", (route) => route.abort());
+  await page.goto("/?lang=en");
+  expect(await page.evaluate(() => localStorage.getItem("dd_lang"))).toBe("en");
+});
