@@ -3,7 +3,13 @@
 Branch `claude/modest-newton-xiq6q4` (from `improve/platform-qa` @ 0876ce8d). Head: see `git log -1`. main holds the released state (fast-forward, 26 Dec night).
 The original Codex workspace was not available; all work was rebuilt from 0876ce8d.
 
-## State 2026-12-31: academic review (branch `academic-review`, NOT released)
+## State 2027-01-01: branch `claude/kind-dirac-gart05` (new platform + 20,000 accounts + academic review, NOT released)
+- Holds `claude/ecstatic-albattani-fnxsgm` (6d479cd85) and everything below. Production and staging were not touched.
+- Capacity: `docs/ops/CAPACITY_20000.md`. The Pages project `dabeideutsch` must stay deployed: the recordings come from there.
+- Results: `platform/docs/VERIFICATION.md`, "Checks of 1 January 2027". Going live: `platform/docs/ROLLOUT.md`, every step needs the owner.
+- New: students report film questions that do not fit (`/api/me/film-report`; admin: القراءة اليومية ← بلاغات الكلمات والفيديوهات).
+
+## State 2026-12-31: academic review (part of the branch above)
 - Read `docs/content/ACADEMIC_REPORT.md` first; reasons in `LEARNING_STRATEGY.md`, comparison in `COVERAGE_MATRIX.md`.
 - Build order: `learn_build`, **`gram_places`**, `learn_split`, `hire_build`, `hw_plan`, `c1_ebook`, `milestones/course_dump.mjs` (reads the weeks from `platform/src/course/lessons.ts`), `milestones/daily.py json`, `public_pages`, `stamp_assets`, `sitemap_images`; then `platform`: `bun run content:inventory` and `bunx biome check --write docs/content/inventory.json`.
 - `platform/scripts/plan-principles.ts` checks every daily plan against the learning rules (test `plan-principles`).

@@ -16,6 +16,23 @@ Measured on 28 and 29 December 2026. Production was only read. "Not checked" at 
 | Full regression of the code prepared for the release                                 | **217 of 217** (run 52920751495, `4a2c4a996`, 31 December, 147 runner minutes), the code that staging serves; 217 of 217 also on `bed95fb8f` (run 52911710577). The run before them (52897404636, `14dab3432`) failed in `public_pq`: a change of mine made the offer bar too tall, taken back. An earlier one (52886767734) failed in `onboarding`: a button moved while the page loaded, corrected                                                                                                                                                                       |
 | 14 book suites                                                                       | **14 of 14 next to the present site and 14 of 14 next to the new platform** (run 52920793997, `4a2c4a996`, 31 December, nothing published). The first run next to the new platform (52897409417) had 12 of 14: the sign-in from the books and the language of the app, both corrected                                                                                                                                                                                                                                                                                      |
 
+### Checks of 1 January 2027 (branch `claude/kind-dirac-gart05`)
+
+Run on one machine against a local copy; nothing was sent to staging or production.
+
+| What | Result |
+| --- | --- |
+| Types, Biome, Knip, unit tests | pass, 909 of 909 |
+| Browser tests of the platform, desktop and phone, with axe | 198 of 198 on the last code (`37d16ef10`), those of the admin area and the subscribers included |
+| The suites of the old site against the new platform | 209 of 217 on `6fb1533fb` at the first try; the other eight passed afterwards on later commits, see below. The 217 were not repeated as a whole on the last code |
+| Book suites, with the live books read only | 17 of 17; `books_lang` only after a correction |
+| Films (`videos:check`) | 1,560 of 1,560: exist, play inside our pages, length right |
+
+The eight: `learn2` (**a real gap**: the four new grammar topics had no films; then the test waited too short for the first save), `trainer_progress` (the
+first days of the plan ask for less; expectation changed), `publicsync`, `typecheck`, `sessions`, `market_plan` (needed a part of the internet that
+was closed), `lod_play` and `e2e_platform` (passed when repeated without a change; not explained further, four suites ran at the same time).
+`books_lang` found **a real fault**: the language of a link was kept only when the script of the page had arrived.
+
 What the first runs found:
 
 - `kids`: **a real fault, also in production.** When a video of the kids' course stopped for a question, the pictures to choose from stood behind the menu bar of the phone.
