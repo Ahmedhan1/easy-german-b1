@@ -11,7 +11,7 @@ import { Problem, useHandIn } from "./hand-in";
 import { LessonCards } from "./lesson-locks";
 import { LessonVideo } from "./lesson-video";
 import type { LessonKeeper, ListedText, ReadingText, SpeakingTask } from "./lessons";
-import { BackTo } from "./parts";
+import { BackTo, type Place } from "./parts";
 import { Credit, loadCredit, type PhotoCredit } from "./photo-credit";
 import {
   CHIP,
@@ -226,16 +226,18 @@ function Step({ keeper, sentence, last, onChecked, onNext }: StepProps) {
 }
 
 /** A task in the format of an exam: prepare it, hear a model, speak, and hand it in when it is the homework. */
-function Task({
+export function Task({
   keeper,
   level,
   task,
   credit,
+  back = ["speak", level],
 }: {
   keeper: LessonKeeper;
   level: string;
   task: SpeakingTask;
-  credit: PhotoCredit | undefined;
+  credit?: PhotoCredit | undefined;
+  back?: Place;
 }) {
   const { language } = useLanguage();
   const texts = useTexts(SPEAKING_TEXTS);
@@ -244,7 +246,7 @@ function Task({
   const handIn = useHandIn(keeper, place);
   return (
     <>
-      <ViewTitle action={<BackTo to={["speak", level]} />}>
+      <ViewTitle action={<BackTo to={back} />}>
         <span lang="de" className="de">
           {task.title}
         </span>

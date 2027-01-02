@@ -27,7 +27,7 @@ import { readText, writeText } from "../../lib/storage";
 import { German, Pill } from "../student/parts";
 import { countWords } from "./check-writing";
 import { DialogueLesson } from "./dialogue-lesson";
-import type { Dialogue, Explained, LessonKeeper, LevelNote, Question, Word } from "./lessons";
+import type { Dialogue, Explained, LessonKeeper, LevelNote, Question, Word, WorkTask } from "./lessons";
 import { LevelNoteCard } from "./level-note";
 import { BackTo, GoTo, Picture, Say } from "./parts";
 import { Bar, CARD_PICTURE, Done, LISTS, SaveWords, WordGrid } from "./practice-parts";
@@ -36,17 +36,9 @@ import { PRACTICE_TEXTS } from "./texts-practice";
 import { WORK_TEXTS } from "./texts-work";
 import { WRITING_TEXTS } from "./texts-writing";
 import { YouTubeVideo } from "./video-player";
+import type { Way } from "./way";
+import { WayCard, WayPage } from "./way-page";
 import { usedWords, wordQuestions } from "./work-words";
-
-interface WorkTask {
-  id: string;
-  lv: string;
-  t: string;
-  task: Explained;
-  /** Words the text has to contain. */
-  need: string[];
-  model: string;
-}
 
 /** A field of work: nursing, IT, the way to a visa … */
 interface WorkField {
@@ -73,6 +65,9 @@ interface LoadedWork {
   field?: WorkField;
   dialogue?: Dialogue;
   task?: WorkTask;
+  way?: Way;
+  /** A unit of the way, or one of its exercises. */
+  step?: string;
 }
 
 export async function loadWork(
@@ -83,11 +78,19 @@ export async function loadWork(
   await keeper.ready();
   const locked = keeper.workLocked();
   if (locked) return { locked, fields: [] };
-  const { fields } = await keeper.contents<{ fields: WorkField[] }>("beruf");
+  const { fields, way } = await keeper.contents<{ fields: WorkField[]; way?: Way }>("beruf");
+  if (way && fieldId === "weg") return { locked, fields: [], way, ...(id && { step: id }) };
   const field = fields.find((one) => one.id === fieldId);
   const dialogue = field?.units.find((one) => one.id === id);
   const task = field?.tasks.find((one) => one.id === id);
-  return { locked, fields, ...(field && { field }), ...(dialogue && { dialogue }), ...(task && { task }) };
+  return {
+    locked,
+    fields,
+    ...(way && { way }),
+    ...(field && { field }),
+    ...(dialogue && { dialogue }),
+    ...(task && { task }),
+  };
 }
 
 const ICONS: Record<string, LucideIcon> = {
@@ -122,14 +125,16 @@ export function WorkPage({ keeper, loaded }: { keeper: LessonKeeper; loaded: Loa
         <LevelNoteCard note={locked} />
       </>
     );
-  if (!field) return <Fields keeper={keeper} fields={loaded.fields} />;
+  const { way, step } = loaded;
+  if (way && !loaded.fields.length) return <WayPage keeper={keeper} way={way} id={step} />;
+  if (!field) return <Fields keeper={keeper} fields={loaded.fields} way={way} />;
   const back = ["beruf", field.id];
   if (dialogue) return <DialogueLesson keeper={keeper} kind="beruf" dialogue={dialogue} back={back} />;
   if (task) return <WritingTask key={task.id} keeper={keeper} task={task} back={back} />;
   return <Field key={field.id} keeper={keeper} field={field} />;
 }
 
-function Fields({ keeper, fields }: { keeper: LessonKeeper; fields: WorkField[] }) {
+function Fields({ keeper, fields, way }: { keeper: LessonKeeper; fields: WorkField[]; way: Way | undefined }) {
   const { language } = useLanguage();
   const texts = useTexts(WORK_TEXTS);
   const practice = useTexts(PRACTICE_TEXTS);
@@ -137,6 +142,7 @@ function Fields({ keeper, fields }: { keeper: LessonKeeper; fields: WorkField[] 
     <>
       <ViewTitle>{texts.title}</ViewTitle>
       <p className="mt-0 mb-4 max-w-[68ch] text-[15px] text-muted">{texts.about}</p>
+      {way && <WayCard keeper={keeper} way={way} />}
       <AppCard className="mb-3.5 [&:not([hidden])]:flex flex-wrap items-center justify-between gap-2.5">
         <span>{texts.way}</span>
         <a href="#germany" data-go="germany" className={appButton("soft")}>
@@ -400,7 +406,7 @@ function Step({
 const ENOUGH_WORDS = 40;
 const SHORTEST = 20;
 
-function WritingTask({ keeper, task, back }: { keeper: LessonKeeper; task: WorkTask; back: string[] }) {
+export function WritingTask({ keeper, task, back }: { keeper: LessonKeeper; task: WorkTask; back: string[] }) {
   const { language } = useLanguage();
   const texts = useTexts(WORK_TEXTS);
   const writing = useTexts(WRITING_TEXTS);

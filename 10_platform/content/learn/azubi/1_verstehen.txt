@@ -118,6 +118,7 @@ p: Ich arbeite gern mit den Händen. | أحب العمل بيدي. | I like work
 p: Ich bleibe auch im Stress ruhig. | أبقى هادئًا حتى تحت الضغط. | I stay calm even under stress.
 p: Dieser Beruf passt zu mir, weil ich gern helfe. | هذه المهنة تناسبني لأني أحب المساعدة. | This occupation suits me because I like helping.
 p: Schichtdienst ist für mich kein Problem. | العمل بالورديات ليس مشكلة لي. | Shift work is no problem for me.
+fact: pflegestunden
 @tool match
 job: pflege | Pflegefachfrau / Pflegefachmann | التمريض | nursing | 3 | B1–B2 | people care shift body | pflege
 job: mfa | Medizinische Fachangestellte (MFA) | مساعد/ة الطبيب | medical assistant | 3 | B1–B2 | people care office | mfa
@@ -180,14 +181,16 @@ goal: Ich weiß, welcher Schritt am längsten dauert. | أعرف أي خطوة �
 info.de: Was du brauchst: (1) ein Schulzeugnis, zu dem der Beruf passt, meist zehn Jahre Schule oder mehr; (2) Deutsch, in der Regel B1; (3) einen Ausbildungsvertrag; (4) Gesundheit für den Beruf; (5) Geld zum Leben, das meistens aus der Vergütung kommt. Für die duale Ausbildung mit Vertrag gibt es keine allgemeine Altersgrenze. Nur das Visum zur Suche eines Platzes ist auf Menschen unter 35 beschränkt.
 info.ar: ما تحتاجه: (1) شهادة مدرسية تناسب المهنة، غالبًا عشر سنوات دراسة أو أكثر؛ (2) الألماني، في العادة ⁨B1⁩؛ (3) عقد Ausbildung؛ (4) صحة تناسب المهنة؛ (5) مال للمعيشة، ويأتي غالبًا من الراتب. لا يوجد حدّ عام للعمر في الـ Ausbildung المزدوجة مع عقد. تأشيرة البحث عن مكان فقط هي لمن هم أقل من 35 سنة.
 info.en: What you need: (1) a school certificate that fits the occupation, usually ten years of school or more; (2) German, as a rule B1; (3) a training contract; (4) health that fits the occupation; (5) money to live on, which mostly comes from your pay. There is no general age limit for a dual Ausbildung with a contract. Only the visa to look for a place is limited to people under 35.
-info.de: Plane rückwärts. Beginn: 1. September. Visum beantragen: spätestens im Mai oder Juni, sobald der Vertrag da ist. Vertrag: im Winter oder Frühling. Bewerbungen: ab August oder September des Jahres davor. B1: am besten vor den ersten Gesprächen. Von null bis B1 brauchst du bei etwa einer Stunde am Tag acht bis zehn Monate.
-info.ar: خطّط من النهاية إلى البداية. البداية: 1 سبتمبر. طلب التأشيرة: في مايو أو يونيو على أبعد تقدير، فور وصول العقد. العقد: في الشتاء أو الربيع. التقديم: من أغسطس أو سبتمبر من السنة السابقة. ⁨B1⁩: الأفضل قبل أول مقابلات. من الصفر إلى ⁨B1⁩ تحتاج من ثمانية إلى عشرة أشهر بنحو ساعة كل يوم.
-info.en: Plan backwards. Start: 1 September. Apply for the visa: in May or June at the latest, as soon as you have the contract. Contract: in winter or spring. Applications: from August or September of the year before. B1: best before the first interviews. From zero to B1 takes eight to ten months at about an hour a day.
+info.de: Plane rückwärts. Beginn: 1. September. Visum beantragen: spätestens im Mai oder Juni, sobald der Vertrag da ist. Vertrag: im Winter oder Frühling. Bewerbungen: ab August oder September des Jahres davor. B1: am besten vor den ersten Gesprächen. Von null bis B1 rechnen unsere Tagespläne mit ungefähr 420 Stunden: bei knapp zwei Stunden am Tag sind das etwa acht Monate, bei einer Stunde am Tag mehr als ein Jahr.
+info.ar: خطّط من النهاية إلى البداية. البداية: 1 سبتمبر. طلب التأشيرة: في مايو أو يونيو على أبعد تقدير، فور وصول العقد. العقد: في الشتاء أو الربيع. التقديم: من أغسطس أو سبتمبر من السنة السابقة. ⁨B1⁩: الأفضل قبل أول مقابلات. من الصفر إلى ⁨B1⁩ تحسب خططنا اليومية نحو 420 ساعة: أي حوالي ثمانية أشهر بأقل قليلًا من ساعتين يوميًا، وأكثر من سنة بساعة واحدة يوميًا.
+info.en: Plan backwards. Start: 1 September. Apply for the visa: in May or June at the latest, as soon as you have the contract. Contract: in winter or spring. Applications: from August or September of the year before. B1: best before the first interviews. From zero to B1 our daily plans allow about 420 hours: that is roughly eight months at just under two hours a day, and more than a year at one hour a day.
 info.de: Am längsten dauern die Sprache und die Papiere. Zeugnisse übersetzen, beglaubigen und legalisieren kann viele Wochen brauchen, und Termine bei Prüfungszentren und Botschaften sind oft weit im Voraus ausgebucht. Fang mit den Papieren an, sobald du A2 hast, nicht erst mit dem Vertrag.
 info.ar: أطول الخطوات هي اللغة والأوراق. ترجمة الشهادات وتوثيقها وتصديقها قد تأخذ أسابيع كثيرة، ومواعيد مراكز الامتحان والسفارات تمتلئ غالبًا قبلها بمدة طويلة. ابدأ في الأوراق عندما تصل إلى ⁨A2⁩، لا بعد العقد فقط.
 info.en: Language and papers take longest. Translating, certifying and legalising certificates can take many weeks, and appointments at exam centres and embassies are often booked up far ahead. Start with the papers as soon as you have A2, not only when you have the contract.
 fact: bewerbung1
 fact: deutschb1
+fact: goetheb1
+fact: telcb1
 fact: pflegezugang
 fact: assistenz
 w: die Voraussetzung, -en | الشرط | requirement

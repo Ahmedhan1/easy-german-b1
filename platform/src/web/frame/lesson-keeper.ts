@@ -171,6 +171,11 @@ export function createLessonKeeper(options: LessonKeeperOptions): LessonKeeper {
       progress.mark(kind, id, score);
     },
     wordsThisWeek: () => wordsThisWeek(data),
+    ticked: (point) => !!data.plan?.[point],
+    tick: (point, done) => {
+      part(data, "plan")[point] = done ? 1 : 0;
+      progress.save();
+    },
     say: (german, rate = NORMAL) => void speak([["N", german]], rate),
     sayParts: (parts, rate, on) => void speak(parts, rate, on),
     stopSpeaking,

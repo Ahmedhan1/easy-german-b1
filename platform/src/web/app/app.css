@@ -128,3 +128,14 @@
     display: none;
   }
 }
+/* The CV of the Ausbildung course prints alone. */
+@media print {
+  body:has(#cvSheet) :not(:has(#cvSheet), #cvSheet, #cvSheet *) {
+    display: none;
+  }
+  #cvSheet {
+    border: 0;
+    padding: 0;
+    box-shadow: none;
+  }
+}

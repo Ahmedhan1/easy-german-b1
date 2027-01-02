@@ -1,5 +1,5 @@
 {
- "reviewed": "2026-12-26",
+ "reviewed": "2027-01-02",
  "steps": [
   {
    "id": "visa",
@@ -57,6 +57,18 @@
       "لمّ الشمل مع الزوج/الزوجة",
       "Joining your spouse",
       "meist A1"
+     ],
+     [
+      "Au-pair",
+      "تعيش مع عائلة وتساعدها وتتعلّم الألمانية، حتى سنة",
+      "Live with a family, help them and learn German, up to a year",
+      "A1"
+     ],
+     [
+      "Freiwilligendienst (FSJ, BFD)",
+      "سنة تطوّع في مستشفى أو روضة أو مؤسسة اجتماعية",
+      "A voluntary year in a hospital, kindergarten or social service",
+      "je nach Botschaft und Träger, oft A1–A2"
      ],
      [
       "Sprachkurs",
@@ -693,7 +705,8 @@
     "ar": "السفارة أو القنصلية الألمانية في البلد الذي تعيش فيه",
     "en": "the German embassy or consulate in the country where you live",
     "de": "die deutsche Botschaft oder das Konsulat in dem Land, in dem du lebst"
-   }
+   },
+   "weg": 1
   },
   {
    "id": "papers",
@@ -944,6 +957,283 @@
    ],
    "phase": "before",
    "img": "muenchen",
+   "by": {
+    "ar": "السفارة أو القنصلية الألمانية في البلد الذي تعيش فيه",
+    "en": "the German embassy or consulate in the country where you live",
+    "de": "die deutsche Botschaft oder das Konsulat in dem Land, in dem du lebst"
+   }
+  },
+  {
+   "id": "aupair",
+   "icon": "users",
+   "level": "A1",
+   "t": {
+    "ar": "Au-pair: سنة مع عائلة ألمانية",
+    "en": "Au pair: a year with a German family",
+    "de": "Au-pair: ein Jahr in einer deutschen Familie"
+   },
+   "x": {
+    "ar": "تسكن مع عائلة وتساعدها في رعاية الأطفال وأعمال البيت الخفيفة، وتتعلّم اللغة وتتعرّف على الحياة في ألمانيا. هي تبادل ثقافي وليست وظيفة: لا راتب، بل مصروف 280 يورو في الشهر مع السكن والطعام والتأمين و70 يورو شهريًا لدورة اللغة. المساعدة لا تزيد على 6 ساعات في اليوم و30 ساعة في الأسبوع، ولك أربع أمسيات حرة على الأقل أسبوعيًا. يُسمح بها مرة واحدة فقط ولمدة سنة على الأكثر. (من مقتطفات صفحات وكالة العمل والسفارات، 2 يناير 2027)",
+    "en": "You live with a family, help with the children and light housework, learn the language and get to know life in Germany. It is a cultural exchange and not a job: no salary, but pocket money of €280 a month, with room, meals, insurance and €70 a month towards a language course. You help for no more than 6 hours a day and 30 hours a week, with at least four free evenings a week. It is allowed once only and for one year at most. (From search extracts of the Employment Agency's and the embassies' pages, 2 January 2027)",
+    "de": "Du wohnst bei einer Familie, hilfst mit den Kindern und bei leichter Hausarbeit, lernst die Sprache und das Leben in Deutschland kennen. Das ist ein Kulturaustausch und keine Arbeitsstelle: kein Gehalt, sondern 280 € Taschengeld im Monat, dazu Zimmer, Essen, Versicherung und 70 € im Monat für einen Sprachkurs. Du hilfst höchstens 6 Stunden am Tag und 30 in der Woche und hast mindestens vier freie Abende. Erlaubt ist es nur einmal und höchstens ein Jahr. (Aus Auszügen der Seiten von Arbeitsagentur und Botschaften, 2. Januar 2027)"
+   },
+   "table": {
+    "head": [
+     "Was",
+     "ar",
+     "en",
+     "Regel"
+    ],
+    "rows": [
+     [
+      "Alter beim Antrag",
+      "السن عند التقديم",
+      "age when applying",
+      "ab 18, bis 26 (Obergrenze bei der Botschaft prüfen)"
+     ],
+     [
+      "Deutsch",
+      "اللغة الألمانية",
+      "German",
+      "A1 mit Zertifikat"
+     ],
+     [
+      "Familie",
+      "العائلة",
+      "the family",
+      "Deutsch ist Familiensprache"
+     ],
+     [
+      "Dauer",
+      "المدة",
+      "length",
+      "höchstens 12 Monate, nur einmal"
+     ],
+     [
+      "Hilfe im Haus",
+      "المساعدة في البيت",
+      "help in the house",
+      "höchstens 6 Stunden am Tag, 30 in der Woche"
+     ]
+    ]
+   },
+   "words": [
+    [
+     "die Gastfamilie",
+     "العائلة المضيفة",
+     "host family"
+    ],
+    [
+     "das Taschengeld",
+     "المصروف",
+     "pocket money"
+    ],
+    [
+     "die Kinderbetreuung",
+     "رعاية الأطفال",
+     "childcare"
+    ],
+    [
+     "die leichte Hausarbeit",
+     "أعمال البيت الخفيفة",
+     "light housework"
+    ],
+    [
+     "der freie Tag",
+     "يوم الإجازة",
+     "day off"
+    ],
+    [
+     "der Au-pair-Vertrag",
+     "عقد Au-pair",
+     "au pair contract"
+    ]
+   ],
+   "dialog": [
+    [
+     "Gastmutter",
+     "Kannst du die Kinder um zwei Uhr vom Kindergarten abholen?",
+     "هل يمكنك أن تأخذي الأطفال من الروضة الساعة الثانية؟"
+    ],
+    [
+     "Au-pair",
+     "Ja, gern. Am Dienstag habe ich aber um drei Uhr Deutschkurs.",
+     "نعم بكل سرور. لكن يوم الثلاثاء عندي دورة ألماني الساعة الثالثة."
+    ],
+    [
+     "Gastmutter",
+     "Stimmt, dann hole ich sie am Dienstag selbst ab.",
+     "صحيح، إذن آخذهم أنا يوم الثلاثاء."
+    ]
+   ],
+   "check": {
+    "ar": [
+     "عندي شهادة A1",
+     "تكلّمت مع العائلة بالفيديو أكثر من مرة وعرفت مهامي وأوقات فراغي",
+     "عقد Au-pair موقّع، ومعه دعوة العائلة واستمارة السفارة",
+     "قرأت النشرة الحالية لسفارتي وعرفت حد السن",
+     "أعرف خطتي بعد السنة: لا تُمدَّد إقامة Au-pair"
+    ],
+    "en": [
+     "I have an A1 certificate",
+     "I talked to the family by video more than once and know my tasks and free time",
+     "The au pair contract is signed, with the family's invitation and the embassy's questionnaire",
+     "I have read my embassy's current leaflet and know the age limit",
+     "I know my plan after the year: an au pair stay is not extended"
+    ]
+   },
+   "tips": {
+    "ar": [
+     "لا تدفع لعائلة أبدًا، ولا ترسل لها صورة الجواز قبل أن تتكلّم معها بالفيديو.",
+     "إذا أردت البقاء بعدها فابدأ من الشهر الأول في الدراسة لـ B1 والبحث عن Ausbildung أو تطوّع."
+    ],
+    "en": [
+     "Never pay a family, and do not send a picture of your passport before you have talked by video.",
+     "If you want to stay afterwards, work on B1 from the first month and look for an Ausbildung or a voluntary year."
+    ]
+   },
+   "links": [
+    [
+     "Bundesagentur für Arbeit – Au-pair",
+     "https://www.arbeitsagentur.de/bildung/uebergangszeit/au-pair"
+    ],
+    [
+     "Merkblatt «Au-pair in deutschen Familien» (PDF)",
+     "https://www.arbeitsagentur.de/datei/au-pair-merkblatt_ba031460.pdf"
+    ],
+    [
+     "Familienportal des Bundes",
+     "https://familienportal.de/"
+    ]
+   ],
+   "phase": "before",
+   "by": {
+    "ar": "السفارة أو القنصلية الألمانية في البلد الذي تعيش فيه",
+    "en": "the German embassy or consulate in the country where you live",
+    "de": "die deutsche Botschaft oder das Konsulat in dem Land, in dem du lebst"
+   }
+  },
+  {
+   "id": "freiwillig",
+   "icon": "award",
+   "level": "A1–A2",
+   "t": {
+    "ar": "سنة تطوّع: FSJ وBFD",
+    "en": "A voluntary year: FSJ and BFD",
+    "de": "Ein freiwilliges Jahr: FSJ und BFD"
+   },
+   "x": {
+    "ar": "تعمل متطوّعًا من 6 إلى 18 شهرًا، وغالبًا 12، في مستشفى أو دار مسنّين أو روضة أو مؤسسة ثقافية، وتأخذ مصروفًا وتأمينًا اجتماعيًا وأيام تدريب، وغالبًا السكن والطعام. برنامج FSJ للشباب حتى 26 سنة، وبرنامج BFD بدون حد أعلى للسن بعد انتهاء التعليم الإلزامي. هو بداية ممتازة قبل Ausbildung في التمريض أو التربية: تجرّب المهنة وتتعلّم اللغة معًا. تحتاج قبل السفر اتفاقًا موقّعًا مع مؤسسة وتأشيرة من بلدك. (من مقتطفات صفحات رسمية، 2 يناير 2027. وكان قانون جديد لهذه البرامج مخططًا لسنة 2027، ولم نستطع تأكيد أنه بدأ.)",
+    "en": "You volunteer for 6 to 18 months, usually 12, in a hospital, old people's home, kindergarten or cultural organisation. You get pocket money, social insurance and seminar days, often with room and meals. The FSJ is for young people up to 26; the BFD has no upper age limit once compulsory schooling is finished. It is an excellent start before an Ausbildung in nursing or childcare: you try the work and learn the language together. Before you travel you need a signed agreement with an organisation and a visa from your country. (From search extracts of official pages, 2 January 2027. A new law for these services was planned for 2027; we could not confirm that it is in force.)",
+    "de": "Du arbeitest 6 bis 18 Monate, meistens 12, freiwillig in einem Krankenhaus, Altenheim, Kindergarten oder in der Kultur. Dafür bekommst du Taschengeld, Sozialversicherung und Seminartage, oft auch Zimmer und Essen. Das FSJ ist für junge Leute bis 26; der BFD hat nach der Schulpflicht keine obere Altersgrenze. Es ist ein sehr guter Anfang vor einer Ausbildung in Pflege oder Erziehung: Du probierst den Beruf aus und lernst dabei Deutsch. Vor der Reise brauchst du eine unterschriebene Vereinbarung mit einer Einsatzstelle und ein Visum aus deinem Land. (Aus Auszügen offizieller Seiten, 2. Januar 2027. Für 2027 war ein neues Gesetz geplant; ob es gilt, konnten wir nicht bestätigen.)"
+   },
+   "table": {
+    "head": [
+     "Was",
+     "ar",
+     "en",
+     "Regel"
+    ],
+    "rows": [
+     [
+      "Vereinbarung",
+      "اتفاق مع المؤسسة",
+      "agreement with the organisation",
+      "vor dem Visumantrag unterschrieben"
+     ],
+     [
+      "Deutsch",
+      "اللغة الألمانية",
+      "German",
+      "je nach Botschaft: A1-Zertifikat oder Bestätigung der Einsatzstelle"
+     ],
+     [
+      "Geld zum Leben",
+      "المال للمعيشة",
+      "money to live on",
+      "mit Zimmer und Essen: 302 € Taschengeld (Stand 2025)"
+     ],
+     [
+      "Alter FSJ / BFD",
+      "السن",
+      "age",
+      "bis 26 / ohne obere Grenze"
+     ]
+    ]
+   },
+   "words": [
+    [
+     "der Freiwilligendienst",
+     "الخدمة التطوعية",
+     "voluntary service"
+    ],
+    [
+     "die Einsatzstelle",
+     "مكان التطوّع",
+     "place of work"
+    ],
+    [
+     "der Träger",
+     "الجهة المنظِّمة",
+     "organisation in charge"
+    ],
+    [
+     "die Vereinbarung",
+     "الاتفاق",
+     "agreement"
+    ],
+    [
+     "das Seminar",
+     "أيام التدريب",
+     "seminar"
+    ],
+    [
+     "betreuen",
+     "يرعى",
+     "to look after"
+    ]
+   ],
+   "check": {
+    "ar": [
+     "كتبت إلى ثلاث جهات منظِّمة على الأقل وسألت: هل تقبلون متطوّعين من خارج الاتحاد الأوروبي؟",
+     "الاتفاق موقّع وفيه المصروف والسكن والطعام والتأمين",
+     "قرأت نشرة سفارتي وعرفت مستوى الألماني المطلوب",
+     "الأوراق غير الألمانية أو الإنجليزية مترجمة",
+     "أعرف ماذا أريد بعد السنة: Ausbildung أو دراسة أو العودة"
+    ],
+    "en": [
+     "I have written to at least three organisations and asked whether they take volunteers from outside the EU",
+     "The agreement is signed and names pocket money, room, meals and insurance",
+     "I have read my embassy's leaflet and know the level of German it asks for",
+     "Papers that are not in German or English are translated",
+     "I know what I want after the year: an Ausbildung, studies or going home"
+    ]
+   },
+   "tips": {
+    "ar": [
+     "من يتطوّع في مستشفى أو دار مسنّين يسهل عليه بعدها كثيرًا أن يجد Ausbildung في التمريض، لأن المكان يعرفه.",
+     "التطوّع مجاني لك: لا تدفع «رسوم وساطة» لأحد."
+    ],
+    "en": [
+     "Whoever volunteers in a hospital or old people's home finds a nursing Ausbildung much more easily afterwards, because the place knows them.",
+     "Volunteering costs you nothing: never pay anybody a placement fee."
+    ]
+   },
+   "links": [
+    [
+     "Bundesfreiwilligendienst",
+     "https://www.bundesfreiwilligendienst.de/"
+    ],
+    [
+     "Merkblatt Freiwilligendienst, Botschaft Jakarta, Juli 2026 (PDF)",
+     "https://jakarta.diplo.de/resource/blob/1891402/d1b0af1af62acd2038ab27fa591f68c1/merkblatt-freiwilligendienst-data.pdf"
+    ],
+    [
+     "Land Berlin – Visum und Aufenthalt für Freiwillige",
+     "https://service.berlin.de/dienstleistung/330848/"
+    ]
+   ],
+   "phase": "before",
    "by": {
     "ar": "السفارة أو القنصلية الألمانية في البلد الذي تعيش فيه",
     "en": "the German embassy or consulate in the country where you live",

@@ -227,6 +227,17 @@ export interface Dialogue extends Lesson, WithVideos {
   q: [question: string, options: string[], right?: number, why?: Explained][];
 }
 
+/** A writing task of the section about work. */
+export interface WorkTask {
+  id: string;
+  lv: string;
+  t: string;
+  task: Explained;
+  /** Words the text has to contain. */
+  need: string[];
+  model: string;
+}
+
 export type LessonKind =
   "gram" | "read" | "hear" | "dict" | "speak" | "write" | "voc" | "test" | "fun" | "beruf" | "book" | "kids" | "hire";
 
@@ -322,6 +333,9 @@ export interface LessonKeeper {
   /** The course has moved on after a passed lesson. */
   passed: (level: string, result: Checked) => void;
   lockText: (lock: unknown) => string;
+  /** A point of a check list the student ticked, and a change of it. It does not count as an exercise. */
+  ticked: (point: string) => boolean;
+  tick: (point: string, done: boolean) => void;
   /** Puts what was answered into the student's file, where the trainer can read it: question, answer, right, solution. */
   keepAnswers: (place: LessonPlace, score: number, answers: [string, string, boolean, string][]) => void;
   /** The same for a free text or speech. */

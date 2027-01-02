@@ -384,6 +384,9 @@ def read_beruf():
 
 
 VOICE = {"A": "C", "B": "D"}
+SAID = {"de": ["Ich habe ungefähr eine Minute gesprochen.", "Ich habe ein Beispiel aus meinem Leben genannt.", "Ich habe frei gesprochen und nicht abgelesen."],
+        "ar": ["تكلّمت حوالي دقيقة.", "ذكرت مثالًا من حياتي.", "تكلّمت من نفسي ولم أقرأ من ورقة."],
+        "en": ["I spoke for about a minute.", "I gave an example from my own life.", "I spoke freely and did not read aloud."]}
 def read_way():
     """content/learn/azubi/*.txt -> the course "Your way to an Ausbildung" (format: 1_verstehen.txt); stops on a malformed line."""
     d, where = os.path.join(SRC, "azubi"), ""
@@ -422,7 +425,7 @@ def read_way():
                 lv, t = row(ln[7:], 2); part = unit["write"] = {"id": id_ + "-w", "lv": lv, "t": t, "task": {}, "need": [], "model": ""}; continue
             if ln.startswith("@say "):
                 lv, t = row(ln[5:], 2)
-                part = unit["say"] = {"id": id_ + "-s", "lv": lv, "title": t, "kind": "monolog", "exam": lv, "t": {}, "prep": [], "phr": unit["p"], "who": {"A": "Beispiel"}, "lines": [], "need": []}; continue
+                part = unit["say"] = {"id": id_ + "-s", "lv": lv, "title": t, "kind": "praesentieren", "exam": lv, "t": {}, "prep": [], "phr": unit["p"], "who": {"A": "Beispiel"}, "lines": [], "need": [], "check": SAID["de"], "ck": SAID}; continue
             if ln.startswith("@tool "):
                 part = {"k": ln[6:].strip(), "rows": []}; unit["tools"].append(part)
                 if part["k"] not in ("match", "case", "ask", "cv", "plan"): sys.exit(f"{where}: unknown tool")

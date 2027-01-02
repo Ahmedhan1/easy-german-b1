@@ -3,6 +3,7 @@ import { AppCard, appButton, CardTitle, ViewTitle } from "../../app/ui";
 import { useLanguage, useTexts } from "../../lib/language";
 import { read } from "../../lib/storage";
 import { German, Pill } from "../student/parts";
+import { ExamFormats } from "./exam-format-cards";
 import { LessonCards } from "./lesson-locks";
 import { countOf, type Explained, type LessonKeeper, type Question } from "./lessons";
 import {
@@ -38,7 +39,6 @@ interface ExamFormat {
   exam: string;
   x: Explained;
   parts: { m: Module; min: number; teile: string[]; tip: Explained }[];
-  telc?: Explained;
   official: { t: string; u: string }[];
   /** The practice test in one of the books. */
   kb?: { band: number; t: string };
@@ -188,11 +188,7 @@ function Overview({ keeper, level, exams }: { keeper: LessonKeeper; level: strin
               </AppCard>
             ))}
           </div>
-          {format.telc && (
-            <AppCard className="mt-3">
-              <German className="font-bold">telc</German>: {inLanguage(format.telc)}
-            </AppCard>
-          )}
+          <ExamFormats level={level} />
 
           <h3 className={`${HEADING} mt-4.5 flex items-center gap-1.5`}>
             <Target aria-hidden className="size-5" /> {texts.tests}

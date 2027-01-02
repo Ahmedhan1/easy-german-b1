@@ -6,7 +6,7 @@ export const WORK_TEXTS = {
     title: "Ausbildung والعمل",
     about:
       "تعلّم ألمانية المهنة التي تريد العمل بها: التمريض، ومساعد الطبيب، وتقنية المعلومات، والفنادق، والمطبخ، والمتاجر، والمخازن، والسيارات. لكل مهنة حوارات بصوت طبيعي، وأهم الكلمات، وجمل العمل، واختبار كلمات، وفيديوهات رسمية، ومعلومات عن الـ Ausbildung نفسها.",
-    way: "الطريق إلى الـ Ausbildung خطوة بخطوة (التأشيرة، والأوراق، والعقد)",
+    way: "أو طريق آخر: دراسة، أو بطاقة الفرص، أو لمّ شمل، أو Au-pair، أو سنة تطوّع، وكل ما يخص الحياة في ألمانيا",
     openGuide: "افتح دليل ألمانيا",
     start: "ابدأ",
     task: "المطلوب",
@@ -28,7 +28,7 @@ export const WORK_TEXTS = {
     title: "Ausbildung & work",
     about:
       "Learn the German of the job you want: nursing, medical assistant, IT, hotels, kitchen, retail, warehouse and cars. Every job has dialogues with natural voices, key words, phrases for work, a word test, official videos and facts about the Ausbildung itself.",
-    way: "The way to an Ausbildung step by step (visa, documents, contract)",
+    way: "Or another way: studies, Opportunity Card, family reunion, au pair, a voluntary year, and everything about life in Germany",
     openGuide: "Open the Germany guide",
     start: "Start",
     task: "Task",
@@ -51,7 +51,7 @@ export const WORK_TEXTS = {
     title: "Ausbildung & Beruf",
     about:
       "Lerne das Deutsch für deinen Wunschberuf: Pflege, MFA, IT, Hotel, Küche, Handel, Lager und Kfz. Zu jedem Beruf gibt es Dialoge mit natürlichen Stimmen, wichtige Wörter, Sätze für den Arbeitsalltag, einen Wortschatztest, offizielle Videos und Infos zur Ausbildung.",
-    way: "Der Weg zur Ausbildung Schritt für Schritt (Visum, Unterlagen, Vertrag)",
+    way: "Oder ein anderer Weg: Studium, Chancenkarte, Familiennachzug, Au-pair, Freiwilligenjahr und alles zum Leben in Deutschland",
     openGuide: "Deutschland-Guide öffnen",
     start: "Los",
     task: "Aufgabe",

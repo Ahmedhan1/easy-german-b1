@@ -882,3 +882,65 @@ test("a mock exam: answers and time stay after a reload, a module closes on time
   await expect(page.locator("[data-mock='3']")).toContainText("Continue the exam");
   expect(errors).toEqual([]);
 });
+
+test("the way to an Ausbildung: from the page about work to a ticked list, the tools and the final check", async ({
+  page,
+}) => {
+  const password = process.env.E2E_ADMIN_PASSWORD ?? "";
+  test.skip(!password, "needs E2E_ADMIN_PASSWORD");
+  await page.goto("/robots.txt");
+  await callApi(page, "/api/admin/login", { password });
+  expect((await callApi(page, "/api/admin/preview", {})).body).toMatchObject({ ok: true });
+  const errors = collectErrors(page);
+  const view = page.locator("#view");
+
+  await page.goto("/app/?lang=en&n=1#beruf");
+  await view.locator("#wayCard button").click();
+  await expect(view.locator("[data-stage]")).toHaveCount(5);
+  await expect(view.locator("#wayReady [data-milestone]")).toHaveCount(3);
+  await expectSoundView(page);
+
+  await page.goto("/app/?lang=ar&n=2#beruf/weg/az-suche");
+  const fraud = view.locator("[data-case=bad]").first();
+  await fraud.getByRole("button", { name: "سليم" }).click();
+  await expect(fraud).toContainText("ليس كذلك");
+  const tick = view.locator('[data-tick="weg/az-suche/0"]');
+  await tick.setChecked(true);
+  await expect(view.locator("#wayFacts [data-state] a").first()).toHaveAttribute("href", /^https:/);
+  await expectSoundView(page);
+  await page.goto("/app/?lang=ar&n=3#beruf/weg/az-suche");
+  await expect(tick).toBeChecked();
+  await tick.setChecked(false);
+
+  await page.goto("/app/?lang=de&n=4#beruf/weg/az-beruf");
+  await view.locator("[data-tag=tech]").click();
+  await view.locator("[data-tag=logic]").click();
+  await expect(view.locator("[data-job=it]")).toBeVisible();
+
+  await page.goto("/app/?lang=en&n=5#beruf/weg/az-weg");
+  await expect(view.locator("#wayPlan [data-fit]")).toBeVisible();
+  await view.locator("#wayPlan select").first().selectOption("3");
+  await expect(view.locator("#wayPlan ol li")).toHaveCount(6);
+  await expectSoundView(page);
+
+  await page.goto("/app/?lang=en&n=6#beruf/weg/az-lebenslauf");
+  await view.locator("#cv-name").fill("Karim Adel");
+  await view.locator("[data-cv=work-time]").fill("06/2024 – heute");
+  await view.locator("[data-cv=school-time]").fill("09/2019 – 07/2022");
+  await expect(view.locator("#cvSheet")).toContainText("Karim Adel");
+  await expect(view.locator("#cvGaps")).toContainText("07/2022 – 06/2024");
+  await expectSoundView(page);
+
+  await page.goto("/app/?lang=en&n=8#beruf/weg/az-probe-d");
+  await expect(view.locator("#hP")).toBeVisible();
+  await page.goto("/app/?lang=en&n=9#beruf/weg/az-probe-w");
+  await expect(view.locator("#btA")).toBeVisible();
+  await page.goto("/app/?lang=en&n=10#beruf/weg/az-lebenslauf-s");
+  await expect(view.locator("#spMp")).toBeVisible();
+  await expectSoundView(page);
+
+  await page.goto("/app/?lang=en&n=11#prep/B1");
+  await expect(view.locator("#examFormats")).toContainText("Deutsch-Test für Zuwanderer");
+  await expectSoundView(page);
+  expect(errors).toEqual([]);
+});
