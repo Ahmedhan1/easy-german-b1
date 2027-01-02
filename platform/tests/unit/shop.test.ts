@@ -223,7 +223,7 @@ describe("shop: the same answers as the existing Worker", () => {
     expect((await both("/api/shop/package", { user: SARA, body: { id: "gone" } })).status).toBe(400);
     expect((await both("/api/shop/package", { user: PARENT, body: { id: "kids", child: SARA } })).status).toBe(403);
     expect((await both("/api/shop/package", { user: PARENT, body: { id: "kids", child: CHILD } })).status).toBe(200);
-    expect(await lastOrder()).toMatchObject({ user_id: CHILD, total: 1499 });
+    expect(await lastOrder()).toMatchObject({ user_id: CHILD, total: 1799 });
     await both("/api/shop/orders?lang=en", { user: PARENT });
     await both("/api/shop/orders?lang=en", { user: CHILD });
     await both("/api/shop/orders?lang=en", { user: OTHER });

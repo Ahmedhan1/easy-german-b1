@@ -44,7 +44,7 @@ type PlanPrices = [number, number, number];
  * three points, also above the last one. Why these numbers: docs/business/PRICING.md.
  */
 const PLAN_POUNDS: PlanPrices = [999, 2999, 9999];
-const PLAN_PRICES: Record<string, PlanPrices> = { SAR: [146, 299, 999], USD: [49, 86, 291] };
+export const PLAN_PRICES: Record<string, PlanPrices> = { SAR: [146, 299, 999], USD: [49, 86, 291] };
 
 const CURRENCY_OF: Record<string, string> = {
   SA: "SAR",

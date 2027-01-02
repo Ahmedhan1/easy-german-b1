@@ -44,7 +44,12 @@ on the working branch, one step after the other. Everything but `check` asks for
    site starts that work, but a Worker cannot reach a route on its own domain ([Cloudflare](https://developers.cloudflare.com/workers/configuration/compatibility-flags/#global-fetch-strictly-public)):
    it would have gone on starting it on the old site. `back` gives it back. Then it loads the corrected articles of the daily reading; articles already published stay as they are. `www` goes on leading to `dabeideutsch.com` by a rule of the domain.
 5. Watch errors, processor time and sign-ins for a day. After ten minutes the row `tick` in `service_state` has a new time.
-6. The recordings need no step of their own: the build asks (`scripts/voice-host.ts`) whether the old site on `dabeideutsch.pages.dev` serves them and
+6. The new packages and prices (`docs/business/PRICING.md`) come with the release, because production has no packages of its own. The prices of the
+   builder and some texts of the start page are rows of the settings: `bun scripts/price-change.ts <folder> <day>` writes `apply.sql` and `rollback.sql`.
+   With the word of the owner, and right after `open`: `wrangler d1 execute dabei --remote --file <folder>/apply.sql`. Without it the builder keeps the
+   prices of 2026 and a package put together costs less than the ready one. The same way `rollback.sql` takes it back. The step `back` above brings
+   the old prices of the packages back by itself, but not the rows: run `rollback.sql` then, too.
+7. The recordings need no step of their own: the build asks (`scripts/voice-host.ts`) whether the old site on `dabeideutsch.pages.dev` serves them and
    then takes them from there. They are static files of Cloudflare Pages: free, without a limit, and no request of the Worker, which saves about half of
    all requests. When that address does not answer, for the build or later for one student, the Worker serves them as before. So the Pages project
    `dabeideutsch` stays deployed, also when it is no longer needed as the way back. The bucket `dabei-media` gets no address of its own: it still holds
