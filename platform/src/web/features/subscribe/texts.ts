@@ -44,6 +44,9 @@ export const SUBSCRIBE_TEXTS = {
     forWhom: "الاشتراك لمن؟",
     forMe: "لي أنا",
     renew: "جدّد اشتراكك",
+    renewalPrice: (percent: number, full: string) => `سعر التجديد بخصم ${percent}%، وبدون الخصم ${full}`,
+    renewalNote: (percent: number, days: number) =>
+      `خصم ${percent}% عند تجديد نفس الباقة، أو الانتقال بين مستويات الدراسة الذاتية، حتى ${days} يومًا بعد نهاية الاشتراك. يُحسب تلقائيًا، وأيضًا لباقات أطفالك.`,
     howToPay: "عرض طرق الدفع",
     back: "ارجع إلى يومي",
   },
@@ -89,6 +92,9 @@ export const SUBSCRIBE_TEXTS = {
     forWhom: "Who is the subscription for?",
     forMe: "For me",
     renew: "Renew",
+    renewalPrice: (percent: number, full: string) => `Renewal price, ${percent}% off the usual ${full}`,
+    renewalNote: (percent: number, days: number) =>
+      `${percent}% off when you renew the same package, or move between self-study levels, up to ${days} days after your subscription ends. It is taken off by itself, for your children's packages too.`,
     howToPay: "See how to pay",
     back: "Back to my day",
   },
@@ -136,6 +142,10 @@ export const SUBSCRIBE_TEXTS = {
     forWhom: "Für wen ist das Abo?",
     forMe: "Für mich",
     renew: "Verlängern",
+    renewalPrice: (percent: number, full: string) =>
+      `Preis für die Verlängerung, ${percent} % unter dem normalen Preis von ${full}`,
+    renewalNote: (percent: number, days: number) =>
+      `${percent} % weniger, wenn du dasselbe Paket verlängerst oder zwischen den Selbstlern-Stufen wechselst, bis ${days} Tage nach dem Ende deines Abos. Das wird automatisch abgezogen, auch bei den Paketen deiner Kinder.`,
     howToPay: "Zahlungswege anzeigen",
     back: "Zurück zu meinem Tag",
   },

@@ -1,6 +1,7 @@
 import { DatabaseSync } from "node:sqlite";
 import { describe, expect, test } from "vitest";
 import { priceChange } from "../../scripts/price-change";
+import { MOST_RENEWAL_PERCENT, RENEWAL_PERCENT, renewalPrice } from "../../src/shared/renewal";
 import packages from "../../src/shop/default-packages.json";
 import { exchangeRates, marketOf } from "../../src/shop/money";
 import defaults from "../../src/site/defaults.json";
@@ -59,6 +60,15 @@ describe.each(COUNTRIES)("the prices in %s", (country) => {
     for (const { id, ent } of packages) {
       const cost = (ent.sessions ?? 0) * SESSION + (WEEKS[id] ?? 0) * HOMEWORK_WEEK;
       expect(inPounds(price(id)), id).toBeGreaterThanOrEqual(cost * FLOOR);
+    }
+  });
+
+  test("do so for a renewal as well, with the largest discount the team can set", () => {
+    for (const percent of [RENEWAL_PERCENT, MOST_RENEWAL_PERCENT]) {
+      for (const { id, ent } of packages) {
+        const cost = (ent.sessions ?? 0) * SESSION + (WEEKS[id] ?? 0) * HOMEWORK_WEEK;
+        expect(inPounds(renewalPrice(price(id), percent)), id).toBeGreaterThanOrEqual(cost * FLOOR);
+      }
     }
   });
 
@@ -121,14 +131,24 @@ test("the prices of the packages with a trainer in every currency", () => {
     BH: [60, 162, 226, 72],
     OM: [62, 165, 231, 73],
     KW: [159, 429, 599, 189],
-    JO: [113, 305, 425, 135],
-    IQ: [209_000, 562_000, 785_000, 248_000],
-    LY: [1040, 2805, 3915, 1235],
-    TN: [490, 1315, 1835, 580],
-    DZ: [21_500, 58_000, 80_900, 25_600],
-    MA: [1465, 3950, 5515, 1740],
+    JO: [99, 264, 370, 120],
+    IQ: [183_000, 487_000, 682_000, 221_000],
+    LY: [910, 2425, 3400, 1100],
+    TN: [430, 1140, 1595, 515],
+    DZ: [18_900, 50_100, 70_300, 22_800],
+    MA: [1285, 3415, 4790, 1550],
     SY: [159, 429, 599, 189],
   });
+});
+
+test.each(["JO", "IQ", "LY", "TN", "DZ", "MA"])("%s pays the middle between Egypt and the dollar list", (country) => {
+  const { price, inPounds } = shopIn(country);
+  for (const { id, price_new, prices } of packages) {
+    const middle = (price_new + prices.USD * 54.3) / 2;
+    expect(inPounds(price(id)) / middle, id).toBeGreaterThanOrEqual(1 - 1e-9);
+    // rounded up to a round number of the currency, never far
+    expect(inPounds(price(id)) / middle, id).toBeLessThan(1.07);
+  }
 });
 
 test("no package names an old price, one is highlighted, and no offer runs", () => {

@@ -34,22 +34,49 @@ Countries without a currency of their own in the shop (Syria, Lebanon, Yemen, Ku
 
 | Package | QAR | BHD | OMR | JOD | IQD | LYD | TND | DZD | MAD |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| a1 | 255 | 26 | 27 | 49 | 91,000 | 455 | 215 | 9,400 | 635 |
-| a2 | 290 | 30 | 31 | 57 | 104,000 | 520 | 245 | 10,700 | 730 |
-| b1 | 325 | 34 | 35 | 64 | 117,000 | 585 | 275 | 12,100 | 820 |
-| b2 | 365 | 38 | 39 | 71 | 130,000 | 650 | 305 | 13,400 | 915 |
-| c1 | 400 | 41 | 42 | 78 | 143,000 | 715 | 335 | 14,800 | 1,005 |
-| pro | 580 | 60 | 62 | 113 | 209,000 | 1,040 | 490 | 21,500 | 1,465 |
-| ziel | 1,565 | 162 | 165 | 305 | 562,000 | 2,805 | 1,315 | 58,000 | 3,950 |
-| komplett | 2,185 | 226 | 231 | 425 | 785,000 | 3,915 | 1,835 | 80,900 | 5,515 |
-| kids | 310 | 32 | 33 | 61 | 112,000 | 560 | 265 | 11,500 | 785 |
-| kids_pro | 690 | 72 | 73 | 135 | 248,000 | 1,235 | 580 | 25,600 | 1,740 |
-| exam | 325 | 34 | 35 | 64 | 117,000 | 585 | 275 | 12,100 | 820 |
-| club | 180 | 19 | 19 | 35 | 65,000 | 320 | 150 | 6,700 | 455 |
-| private | 620 | 64 | 65 | 120 | 222,000 | 1,105 | 520 | 22,900 | 1,555 |
+| a1 | 255 | 26 | 27 | 35 | 64,000 | 320 | 150 | 6,600 | 445 |
+| a2 | 290 | 30 | 31 | 40 | 74,000 | 370 | 175 | 7,600 | 520 |
+| b1 | 325 | 34 | 35 | 47 | 87,000 | 430 | 205 | 8,900 | 605 |
+| b2 | 365 | 38 | 39 | 53 | 97,000 | 480 | 225 | 10,000 | 680 |
+| c1 | 400 | 41 | 42 | 59 | 108,000 | 540 | 255 | 11,100 | 760 |
+| pro | 580 | 60 | 62 | 99 | 183,000 | 910 | 430 | 18,900 | 1,285 |
+| ziel | 1,565 | 162 | 165 | 264 | 487,000 | 2,425 | 1,140 | 50,100 | 3,415 |
+| komplett | 2,185 | 226 | 231 | 370 | 682,000 | 3,400 | 1,595 | 70,300 | 4,790 |
+| kids | 310 | 32 | 33 | 45 | 83,000 | 410 | 195 | 8,500 | 580 |
+| kids_pro | 690 | 72 | 73 | 120 | 221,000 | 1,100 | 515 | 22,800 | 1,550 |
+| exam | 325 | 34 | 35 | 52 | 95,000 | 475 | 225 | 9,800 | 665 |
+| club | 180 | 19 | 19 | 26 | 48,000 | 240 | 115 | 5,000 | 340 |
+| private | 620 | 64 | 65 | 100 | 184,000 | 915 | 430 | 18,900 | 1,290 |
 
-Arab countries without a fixed price of their own were cheaper than the dollar list until now. They now pay the dollar price, so there the rise is larger
-than in Egypt. If that is too much for Iraq, Jordan, Libya, Tunisia, Algeria or Morocco, the owner has to decide on a lower price; the code would need a small addition.
+**Jordan, Iraq, Libya, Tunisia, Algeria and Morocco pay the middle** between the price in Egypt (at the rate of the shop settings) and the dollar price (decision
+of the owner, 2 January 2027; `MIDDLE_PRICE` in `platform/src/shop/money.ts`). The parts of the builder follow the same rule. Every other country
+without a fixed price pays the dollar price.
+
+### Renewals
+
+Who renews pays today's price **less 10 %** (decision of the owner, 2 January 2027). Code: `platform/src/shared/renewal.ts`.
+
+- It counts for the same package again, and for a move between the single levels without a trainer (`a1` to `c1`).
+- It counts while the last subscription runs and up to 30 days after its end. A parent gets it when the child's package is renewed.
+- It does not count for a change to another package, so nobody buys a small package to get a large one cheaper.
+- The server takes it off by itself, the order names it, and the student sees both prices on the subscribe page.
+- The team changes the percentage in the admin area (shop, payment), 15 % at most: above that a package with a trainer falls below his costs plus 30 %.
+
+| Package | New | Renewal, EGP | Renewal, USD |
+| --- | --- | --- | --- |
+| a1 | 1,499 | 1,350 | 63 |
+| a2 | 1,799 | 1,620 | 72 |
+| b1 | 2,299 | 2,070 | 81 |
+| b2 | 2,599 | 2,340 | 90 |
+| c1 | 2,999 | 2,700 | 99 |
+| pro | 6,499 | 5,850 | 144 |
+| ziel | 16,999 | 15,300 | 387 |
+| komplett | 23,999 | 21,600 | 540 |
+| kids | 2,199 | 1,980 | 77 |
+| kids_pro | 7,999 | 7,200 | 171 |
+| exam | 2,999 | 2,700 | 81 |
+| club | 1,299 | 1,170 | 45 |
+| private | 5,999 | 5,400 | 153 |
 
 ### Build your own package
 
@@ -150,7 +177,5 @@ Production has no packages of its own, so the new packages come with the release
 
 ## For the owner to decide
 
-1. Do students who renew pay the old price once more? The code asks the new price.
-2. Are the sessions always with one student? We count them so, but only `private` promises it on the page; `club` is a group.
-3. Is the dollar price right for the poorer Arab countries?
-4. Payment in parts for `komplett` and `ziel`?
+1. Are the sessions always with one student? We count them so, but only `private` promises it on the page; `club` is a group.
+2. Payment in parts for `komplett` and `ziel`?

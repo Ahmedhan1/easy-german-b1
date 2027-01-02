@@ -1,7 +1,7 @@
 import type { BrowserContext } from "@playwright/test";
 import packages from "../../src/shop/default-packages.json" with { type: "json" };
 import { marketOf } from "../../src/shop/money";
-import { collectErrors, expect, expectSoundView, newPhone, register, test } from "./helpers";
+import { callApi, collectErrors, expect, expectSoundView, newPhone, register, test } from "./helpers";
 
 /** One country for every currency; in Syria the prices are in dollars, in Arabic. */
 const MARKETS = ["EG", "US", "SA", "AE", "QA", "BH", "OM", "JO", "IQ", "LY", "TN", "DZ", "MA"];
@@ -79,4 +79,32 @@ test("the button of a package leads through the account to its order", async ({ 
   await register(page, newPhone(), "/account/?plan=komplett&lang=en#register");
   await page.waitForURL(/\/app\/.*plan=komplett/);
   await expect(page.locator("#view [data-pk=komplett] [data-pkgo]")).toBeVisible();
+});
+
+test("who renews sees and pays the price less the discount", async ({ page, context, browser, baseURL }) => {
+  const password = process.env.E2E_ADMIN_PASSWORD;
+  test.skip(!password, "only an administrator can enrol a student: set E2E_ADMIN_PASSWORD");
+  await visitFrom(context, "EG");
+  await register(page, newPhone());
+  await page.waitForURL(/\/app\//);
+  const { body: me } = await callApi(page, "/api/me");
+  const admin = await browser.newPage({ baseURL: baseURL ?? "" });
+  await admin.goto("/robots.txt");
+  expect((await callApi(admin, "/api/admin/login", { password })).body).toMatchObject({ ok: true });
+  const enrolment = { id: me.user.id, action: "enroll", levels: ["A1"], package: "pro", months: 1 };
+  expect((await callApi(admin, "/api/admin/students", enrolment)).body).toMatchObject({ ok: true });
+  await admin.close();
+
+  await page.goto("/app/?lang=ar&n=1#shop");
+  const card = page.locator("#view [data-pk=pro]");
+  await expect(card.locator(".pkp")).toHaveText("5,850 ج.م");
+  await expect(card.locator("[data-renewal]")).toContainText("6,499 ج.م");
+  await expect(page.locator("#view [data-renewal]")).toHaveCount(1);
+  await expect(page.locator("#view [data-pk=komplett] .pkp")).toHaveText("23,999 ج.م");
+  await expectSoundView(page);
+  await card.locator("[data-pkbuy]").click();
+  await card.locator("[data-pkgo]").click();
+  await page.waitForURL(/\/shop\/orders\/\?id=/);
+  await expect(page.locator("body")).toContainText("5,850");
+  await expect(page.locator("body")).toContainText("خصم التجديد 10%");
 });

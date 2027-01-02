@@ -55,6 +55,8 @@ interface Section {
 export interface SiteConfig {
   currency?: Localized;
   packages?: CoursePackage[];
+  /** What a renewal costs less, in percent. */
+  renewal?: number;
   builder?: BuilderPrices;
   wa_buy?: Localized;
   hero?: { title?: Localized; sub?: Localized };

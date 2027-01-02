@@ -1,6 +1,7 @@
 import { Check } from "lucide-react";
 import { useState } from "react";
 import { type Localized, localized } from "../../../shared/languages";
+import { isRenewal, RENEWAL_DAYS, renewalPrice } from "../../../shared/renewal";
 import type { AppHost } from "../../app/host";
 import { AppButton, appInput, CardTitle } from "../../app/ui";
 import { WhatsAppMark } from "../../components/whatsapp-mark";
@@ -40,7 +41,14 @@ function useContents({ ent = {} }: CoursePackage): string[] {
   ].filter((line) => typeof line === "string" && line !== "") as string[];
 }
 
-function RequestForm({ host, offer, choice }: { host: AppHost; offer: CoursePackage; choice: Choice | null }) {
+interface RequestFormProps {
+  host: AppHost;
+  offer: CoursePackage;
+  choice: Choice | null;
+  /** What the student pays for an own subscription; a child's is worked out by the server. */
+  price: number;
+}
+function RequestForm({ host, offer, choice, price }: RequestFormProps) {
   const { language } = useLanguage();
   const texts = useTexts(SUBSCRIBE_TEXTS);
   const [busy, setBusy] = useState(false);
@@ -56,7 +64,7 @@ function RequestForm({ host, offer, choice }: { host: AppHost; offer: CoursePack
       level: form.get("level") ?? "",
       phone: form.get("phone"),
       child: form.get("child") || undefined,
-      quote: { currency, total: offer.price_new },
+      quote: { currency, total: form.get("child") ? offer.price_new : price },
     });
     if (result.ok) {
       location.href = `${orderPath(result.order.id)}&new=1`;
@@ -147,6 +155,10 @@ function PackageCard({ host, offer, choice, basics, hasBasicsBeside, isWide }: P
   const own = features.filter((feature) => isWide || !basics.includes(feature));
   const common = hasBasicsBeside ? [] : features.filter((feature) => !own.includes(feature));
   const running = host.currentPackage === offer.id;
+  const { last, percent } = host.renewal;
+  const renews = percent > 0 && isRenewal(last, offer.id);
+  const price = renews ? renewalPrice(offer.price_new, percent) : offer.price_new;
+  const currencyName = text(host.config.currency) || "EGP";
   const list = "mt-2 mb-3.5 list-none p-0 text-sm";
   const line = "relative break-inside-avoid py-1 ps-5";
   const tick = <Check aria-hidden className="absolute start-0 top-2 size-3.5 stroke-[3] text-success" />;
@@ -171,13 +183,20 @@ function PackageCard({ host, offer, choice, basics, hasBasicsBeside, isWide }: P
       <p className="mt-0 mb-2.5 text-[14px] text-muted">{text(offer.tagline)}</p>
       <div className="pkp my-1 flex flex-wrap items-baseline gap-2">
         <b className={`font-latin leading-[normal] font-extrabold text-navy ${isWide ? "text-[34px]" : "text-[24px]"}`}>
-          {amount(offer.price_new)} {text(host.config.currency) || "EGP"}
+          {amount(price)} {currencyName}
         </b>
-        {(offer.price_old ?? 0) > offer.price_new && <s className="text-muted">{amount(offer.price_old ?? 0)}</s>}
+        {!renews && (offer.price_old ?? 0) > offer.price_new && (
+          <s className="text-muted">{amount(offer.price_old ?? 0)}</s>
+        )}
       </div>
+      {renews && (
+        <p data-renewal className="mt-0 mb-1 text-[13.6px] font-semibold text-success">
+          {texts.renewalPrice(percent, `${amount(offer.price_new)} ${currencyName}`)}
+        </p>
+      )}
       {duration && <p className="m-0 text-[13.6px] text-muted">{duration}</p>}
       <div className="mb-2 [&_p]:my-1">
-        <PriceNotes config={host.config} offer={offer} />
+        <PriceNotes config={host.config} offer={{ ...offer, price_new: price }} />
       </div>
       {!(duration && features.length) && (
         <ul className={list}>
@@ -231,7 +250,7 @@ function PackageCard({ host, offer, choice, basics, hasBasicsBeside, isWide }: P
       >
         {running ? texts.renew : texts.choose}
       </AppButton>
-      {open && <RequestForm host={host} offer={offer} choice={choice} />}
+      {open && <RequestForm host={host} offer={offer} choice={choice} price={price} />}
       <a
         href={whatsappLink(host.salesNumber, `${host.salesMessage} — ${name}`)}
         target="_blank"
@@ -250,12 +269,14 @@ export function PackageCards({ host, choice }: { host: AppHost; choice?: Choice 
   const { language } = useLanguage();
   const texts = useTexts(SUBSCRIBE_TEXTS);
   const { groups, inEvery } = useTexts(PACKAGE_TEXTS);
+  const { percent } = host.renewal;
   const offers = (host.config.packages ?? []).filter((offer) => offer.active !== 0 && !offer.coming_soon);
   if (!offers.length) return null;
   const basics = sharedFeatures(inCategory(offers, "level"), language);
   return (
     <>
       <CardTitle>{texts.packages}</CardTitle>
+      {percent > 0 && <p className="mt-0 mb-3 text-sm text-muted">{texts.renewalNote(percent, RENEWAL_DAYS)}</p>}
       {categoriesOf(offers).map((category) => {
         if (category === "builder") return null;
         const hasBasicsBeside = category === "level" && basics.length > 0;

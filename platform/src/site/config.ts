@@ -105,6 +105,7 @@ export function configOf(c: ConfigContext, [rows, packages]: RowsOf<ReturnType<t
       price_old: priceIn(market.planPrice, plan.price_old),
       prices: undefined,
     })),
+    renewal: market.renewal,
     turnstile: env.TURNSTILE_SITEKEY ?? "",
     google: env.GOOGLE_CLIENT_ID ?? "",
     mail: canSendMail(env),

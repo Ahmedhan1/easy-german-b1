@@ -33,6 +33,8 @@ export interface PlaceQuestion {
 /** What the pages know about the student, and what they ask of the app around them (frame/student-app.ts). */
 export interface AppHost {
   config: { packages?: CoursePackage[]; currency?: Localized };
+  /** The newest subscription, also when it has ended, and what its renewal costs less, in percent. */
+  renewal: { last: Enrollment | null; percent: number };
   user: Partial<
     Record<
       "phone" | "email" | "first_name" | "last_name" | "country" | "city" | "birth_date" | "birth_place",

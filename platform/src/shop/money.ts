@@ -1,4 +1,5 @@
 import type { Language } from "../shared/languages";
+import { MOST_RENEWAL_PERCENT, RENEWAL_PERCENT } from "../shared/renewal";
 
 type Labels = Record<Language, string>;
 
@@ -8,6 +9,8 @@ export interface ExchangeSettings {
   pct?: unknown;
   rates?: Record<string, unknown>;
   plan?: Record<string, unknown[]>;
+  /** What a renewal costs less, in percent. */
+  renewal?: unknown;
 }
 
 export const POUNDS_PER_DOLLAR = 54.3;
@@ -61,6 +64,8 @@ const CURRENCY_OF: Record<string, string> = {
 };
 /** Arab countries whose own currency moves too much to be used here: prices in dollars. */
 const ARAB_IN_DOLLARS = ["KW", "SY", "LB", "PS", "YE", "SD", "MR", "SO", "DJ", "KM"];
+/** They pay the middle between the price in Egypt and the one in dollars (the owner, 2 January 2027). */
+const MIDDLE_PRICE = ["JO", "IQ", "LY", "TN", "DZ", "MA"];
 const ARABIC_NAMES: Record<string, string> = {
   EGP: "ج.م",
   USD: "دولار",
@@ -91,6 +96,9 @@ const near = (value: unknown, usual: number) => within(value, usual / 5, usual *
 const poundsPerDollar = (settings: ExchangeSettings | undefined) => within(settings?.egp, 10, 1000, POUNDS_PER_DOLLAR);
 const marginOf = (settings: ExchangeSettings | undefined) => within(settings?.pct, 0, 100, MARGIN_PERCENT);
 
+const renewalOf = (settings: ExchangeSettings | undefined) =>
+  within(settings?.renewal ?? undefined, 0, MOST_RENEWAL_PERCENT, RENEWAL_PERCENT);
+
 export function rateOf(settings: ExchangeSettings | undefined, code: string): number {
   const usual = PER_DOLLAR[code] ?? 1;
   return code === "USD" ? 1 : near(settings?.rates?.[code], usual);
@@ -100,6 +108,7 @@ export function rateOf(settings: ExchangeSettings | undefined, code: string): nu
 export const exchangeRates = (settings: ExchangeSettings | undefined) => ({
   egp: poundsPerDollar(settings),
   pct: marginOf(settings),
+  renewal: renewalOf(settings),
   rates: Object.fromEntries(Object.keys(PER_DOLLAR).map((code) => [code, rateOf(settings, code)])),
   plan: Object.fromEntries(Object.keys(PLAN_PRICES).map((code) => [code, planPrices(settings, code)])),
 });
@@ -130,12 +139,16 @@ export interface Market {
   bookPrice: (pounds: number) => number;
   /** `own`: the prices abroad that belong to this package. */
   planPrice: (pounds: number, own?: OwnPrices) => number;
+  /** What a renewal costs less, in percent. */
+  renewal: number;
 }
 
 /** The currency and prices for the country a request comes from. */
 export function marketOf(country: string, settings: ExchangeSettings | undefined): Market {
   const abroad = /^[A-Z]{2}$/.test(country) && !["EG", "XX"].includes(country);
-  if (!abroad) return { currency: "EGP", labels: null, bookPrice: (pounds) => pounds, planPrice: (pounds) => pounds };
+  const renewal = renewalOf(settings);
+  if (!abroad)
+    return { currency: "EGP", labels: null, bookPrice: (pounds) => pounds, planPrice: (pounds) => pounds, renewal };
 
   const currency = CURRENCY_OF[country] ?? "USD";
   // the Emirates pay the same numbers as Saudi Arabia
@@ -149,7 +162,11 @@ export function marketOf(country: string, settings: ExchangeSettings | undefined
     if (!(pounds > 0)) return 0;
     const fixed = own[priced];
     if (fixed) return fixed;
-    if (own.USD) return Math.ceil((own.USD * rateOf(settings, priced)) / step.plan - TINY) * step.plan;
+    if (own.USD) {
+      const egyptian = pounds / poundsPerDollar(settings);
+      const dollars = MIDDLE_PRICE.includes(country) ? (Math.min(egyptian, own.USD) + own.USD) / 2 : own.USD;
+      return Math.ceil((dollars * rateOf(settings, priced)) / step.plan - TINY) * step.plan;
+    }
     return ownLine ? onPlanLine(pounds, ownLine, step.plan) : converted(pounds, step.plan);
   };
   return {
@@ -157,5 +174,6 @@ export function marketOf(country: string, settings: ExchangeSettings | undefined
     labels: currencyLabels(currency),
     bookPrice: (pounds) => converted(pounds, step.book),
     planPrice,
+    renewal,
   };
 }
