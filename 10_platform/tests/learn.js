@@ -212,7 +212,7 @@ const DS = (() => { const w = {}; new Function('window', 'document', 'Audio', 'f
     ok('beruf: writing task finds every required word', (await p.$$('[data-need]')).length === T.need.length);
     await p.goto(L + '/app/#germany'); await p.waitForSelector('[data-ph]'); await p.click('[data-ph=before]'); await p.click('#de-azubiweg summary');
     await p.click('#de-azubiweg [data-gov=beruf]');
-    ok('Germany → Ausbildung centre link works', !!(await p.waitForSelector('[data-lgo*="pflege"]', { timeout: 8000 }).catch(() => null)));
+    ok('Germany → Ausbildung course link works', !!(await p.waitForSelector('[data-stage]', { timeout: 8000 }).catch(() => null)));
     await c.close(); }
   ok('no JS errors', !errs.length, errs.slice(0, 3).join(' | '));
   await b.close();
