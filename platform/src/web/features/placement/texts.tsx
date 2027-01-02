@@ -339,8 +339,8 @@ export const PLACEMENT_TEXTS = {
     lead: (
       <>
         Ergebnis und Zertifikat sind bereit zur Prüfung. Eine <b>Trainerin</b> oder ein Trainer hört deine Aufnahme,
-        prüft deinen Text und schickt dir <b>Bericht und Zertifikat</b> in dein Konto und per WhatsApp – innerhalb von
-        24 Stunden.
+        prüft deinen Text und schickt dir <b>Bericht und Zertifikat</b> in dein Konto und per WhatsApp, sobald die
+        Prüfung fertig ist.
       </>
     ) as ReactNode,
   },

@@ -43,8 +43,8 @@ B: Natürlich. Geben Sie mir bitte eine Kopie vom Pass.
 A: Hier, bitte. Bekomme ich das Original heute wieder mit?
 B: Ja, ich mache nur einen Scan. Das Original geben Sie nie aus der Hand.
 q: Was fehlt auf der Geburtsurkunde? | ein Stempel | das Datum | der Name | «… hat noch keinen Stempel vom Außenministerium.» | The stamp of the Foreign Ministry is missing. | «… hat noch keinen Stempel vom Außenministerium.»
-q: Warum übersetzt Herr Fathy sie noch nicht? | Der Stempel muss in der Übersetzung stehen. | Er hat keine Zeit. | Mona hat kein Geld dabei. | الختم يجب أن يظهر في الترجمة أيضًا، فالتوثيق أولًا. | The stamp has to appear in the translation too, so certification comes first. | Der Stempel muss auch in der Übersetzung stehen.
-q: Warum gibt Mona eine Kopie vom Pass ab? | Der Name soll gleich geschrieben sein. | Sie möchte einen neuen Pass. | Sie fliegt am Donnerstag. | حتى يُكتب الاسم كما في الجواز تمامًا. | So that the name is spelled exactly as in the passport. | Damit der Name genau wie im Pass geschrieben wird.
+q: Warum übersetzt Herr Fathy sie noch nicht? | Der Stempel muss in der Übersetzung stehen. | Er hat in dieser Woche keine Zeit. | Mona hat heute kein Geld dabei. | الختم يجب أن يظهر في الترجمة أيضًا، فالتوثيق أولًا. | The stamp has to appear in the translation too, so certification comes first. | Der Stempel muss auch in der Übersetzung stehen.
+q: Warum gibt Mona eine Kopie vom Pass ab? | Der Name soll gleich geschrieben sein. | Sie möchte einen neuen Pass bekommen. | Sie fliegt schon am Donnerstag. | حتى يُكتب الاسم كما في الجواز تمامًا. | So that the name is spelled exactly as in the passport. | Damit der Name genau wie im Pass geschrieben wird.
 @write A2 | Eine Anfrage an den Übersetzer
 t.de: Schreib einem Übersetzer: Welche Papiere hast du? Was sollen sie dort machen? Bis wann brauchst du sie? Frag nach dem Preis.
 t.ar: اكتب إلى مترجم: ما الأوراق التي عندك؟ ماذا تريد منه؟ متى تحتاجها؟ واسأل عن السعر.
@@ -90,7 +90,7 @@ p: Nach der Ausbildung möchte ich als Fachkraft im Betrieb arbeiten. | بعد �
 text: Hana hat ihren Vertrag am 3. April bekommen. Am selben Tag hat sie das Merkblatt der Botschaft geladen und jede Zeile abgehakt. Ein Punkt fehlte: der Nachweis über die Wohnung. Ihr Betrieb hat ihr eine Bestätigung für das Personalzimmer geschickt.
 text: Zum Termin am 28. April ist sie mit allen Originalen und je zwei Kopien gekommen, in der Reihenfolge des Merkblatts. Am Schalter hat man sie gefragt, warum sie diesen Beruf lernt und wer ihre Kosten bezahlt. Sie hat ruhig mit zwei kurzen Sätzen geantwortet.
 text: Ihr Freund Samir hatte den gleichen Betrieb. Er hat eine alte Liste aus einer Facebook-Gruppe benutzt. Drei Papiere fehlten, und er musste auf einen neuen Termin warten.
-q: Welches Papier fehlte Hana zuerst? | der Nachweis über die Wohnung | der Vertrag | das Deutschzertifikat | «Ein Punkt fehlte: der Nachweis über die Wohnung.» | The proof of housing was missing. | «Ein Punkt fehlte: der Nachweis über die Wohnung.»
+q: Welches Papier fehlte Hana zuerst? | der Nachweis über die Wohnung | der Vertrag mit dem Betrieb | das Zertifikat über Deutsch B1 | «Ein Punkt fehlte: der Nachweis über die Wohnung.» | The proof of housing was missing. | «Ein Punkt fehlte: der Nachweis über die Wohnung.»
 q: Wie hat sie ihre Papiere sortiert? | wie im Merkblatt | nach dem Alphabet | nach dem Datum | «in der Reihenfolge des Merkblatts» | In the order of the leaflet. | «in der Reihenfolge des Merkblatts»
 q: Was war Samirs Fehler? | Er hat eine alte Liste benutzt. | Er hatte keinen Betrieb. | Er hat zu viele Papiere gebracht. | استخدم قائمة قديمة من مجموعة على فيسبوك بدل النشرة الرسمية. | He used an old list from a Facebook group instead of the official leaflet. | Er hat eine alte Liste aus einer Facebook-Gruppe benutzt.
 @say B1 | Am Schalter
@@ -139,10 +139,10 @@ p: Wann wird die Vergütung überwiesen? | متى يُحوَّل الراتب؟ 
 text: Yusuf bekommt im zweiten Jahr 1.150 Euro brutto. Auf seinem Konto sind davon etwa 920 Euro. Sein Zimmer in einer WG kostet 390 Euro mit Nebenkosten. Für Essen braucht er ungefähr 230 Euro, für das Ticket 67 Euro und für Handy und Internet 25 Euro.
 text: Den Rundfunkbeitrag teilen sich die drei Leute in der WG. Nach allen festen Kosten bleiben ihm rund 200 Euro. Davon spart er jeden Monat 80 Euro für den Flug nach Hause.
 text: «Im ersten Monat war es eng», sagt er. «Die Kaution, das Bett und die ersten drei Wochen ohne Geld. Zum Glück hatte ich 1.500 Euro gespart.»
-q: Warum sind nur 920 Euro auf dem Konto? | Die Sozialversicherung wird abgezogen. | Er hat zu wenig gearbeitet. | Er bezahlt die Schule. | 1150 قبل الخصم (brutto)، وتُخصم التأمينات الاجتماعية فيبقى 920 (netto). | Social insurance is deducted from the gross pay. | Vom Bruttolohn gehen die Beiträge zur Sozialversicherung ab.
+q: Warum sind nur 920 Euro auf dem Konto? | Die Sozialversicherung wird abgezogen. | Er hat zu wenige Stunden gearbeitet. | Er bezahlt davon die Berufsschule. | 1150 قبل الخصم (brutto)، وتُخصم التأمينات الاجتماعية فيبقى 920 (netto). | Social insurance is deducted from the gross pay. | Vom Bruttolohn gehen die Beiträge zur Sozialversicherung ab.
 q: Wie viel kosten Zimmer und Essen zusammen? | 620 Euro | 390 Euro | 710 Euro | 390 + 230 = 620. | 390 + 230 = 620. | 390 + 230 = 620.
-q: Warum war der erste Monat schwer? | Er hatte hohe Kosten und noch keine Vergütung. | Er war krank. | Er hatte keine Wohnung. | التأمين والسرير وثلاثة أسابيع بلا راتب. | Deposit, bed and three weeks without pay. | Kaution, Bett und drei Wochen ohne Geld.
-q: Die Zahlen in diesem Text sind … | ein Beispiel; die Miete ist je nach Stadt sehr verschieden. | für alle Städte gleich. | vom Staat festgelegt. | هذه أرقام مثال، والإيجار يختلف كثيرًا حسب المدينة. | They are an example; rents differ a lot from town to town. | Das ist ein Beispiel. Die Miete ist in jeder Stadt anders.
+q: Warum war der erste Monat schwer? | Er hatte hohe Kosten und noch keine Vergütung. | Er war krank und konnte nicht arbeiten. | Er hatte keine Wohnung und kein Zimmer. | التأمين والسرير وثلاثة أسابيع بلا راتب. | Deposit, bed and three weeks without pay. | Kaution, Bett und drei Wochen ohne Geld.
+q: Die Zahlen in diesem Text sind … | ein Beispiel; die Miete ist je nach Stadt sehr verschieden. | für alle Städte in Deutschland gleich hoch. | vom Staat für alle Azubis festgelegt. | هذه أرقام مثال، والإيجار يختلف كثيرًا حسب المدينة. | They are an example; rents differ a lot from town to town. | Das ist ein Beispiel. Die Miete ist in jeder Stadt anders.
 @say B1 | Mein Geldplan
 t.de: Erkläre in einer Minute, wie viel du bekommst, was du jeden Monat bezahlst und wie du die ersten Wochen schaffst.
 t.ar: اشرح في دقيقة كم ستأخذ، وماذا تدفع كل شهر، وكيف تدبّر الأسابيع الأولى.

@@ -92,7 +92,7 @@ Before the facts are advertised as checked, somebody with free internet access s
 | Examination | Times and marks | State | Source |
 |---|---|---|---|
 | Goethe A1 | 20/25/20/15 min; 100 points, pass 60, all parts taken | seen | goethe.de |
-| Goethe A2 | 30/30/30/15 min; pass 60 of 100; a minimum for each part is not confirmed | seen | goethe.de |
+| Goethe A2 | 30/30/30/15 min; pass 60 of 100; at least 45 of 75 written and 15 of 25 spoken | seen | goethe.de, Durchführungsbestimmungen A2 |
 | Goethe/ÖSD B1 | 65/40/60/15 min; 60 of 100 in each module | seen | osd.at, rules of October 2023 |
 | Goethe B2 | 65/40/75/15 min; 60 of 100 in each module | seen | goethe.de, Cairo |
 | Goethe C1 | 65/40/75/20 min; 60 of 100 in each module | seen | goethe.de, Cairo |

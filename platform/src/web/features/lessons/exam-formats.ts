@@ -87,13 +87,13 @@ export const EXAM_FORMATS: ExamFormat[] = [
       ["Sprechen", 15],
     ],
     marks: {
-      ar: "من 100 نقطة وتنجح من 60. هل يوجد أيضًا حد أدنى للتحريري وللشفهي؟ لم نستطع تأكيد ذلك، فاسأل مركز الامتحان.",
-      en: "100 points, passed from 60. Whether there is also a minimum for the written and the spoken part we could not confirm: ask the exam centre.",
-      de: "100 Punkte, bestanden ab 60. Ob es zusätzlich eine Mindestzahl für den schriftlichen und den mündlichen Teil gibt, konnten wir nicht bestätigen: Frag das Prüfungszentrum.",
+      ar: "من 100 نقطة وتنجح من 60، بشرط 45 نقطة على الأقل في التحريري (من 75) و15 في الشفهي (من 25). غير ذلك يُعاد الامتحان كله.",
+      en: "100 points, passed from 60, with at least 45 of 75 in the written part and 15 of 25 in the spoken part. Otherwise you take the whole exam again.",
+      de: "100 Punkte, bestanden ab 60, davon mindestens 45 von 75 schriftlich und 15 von 25 mündlich. Sonst wiederholst du die ganze Prüfung.",
     },
     state: "seen",
-    source: "Goethe-Institut: Prüfungsübersicht",
-    address: "https://www.goethe.de/resources/files/pdf216/pruefungsuebersicht_ohne-gebuehren-v1.pdf",
+    source: "Goethe-Institut: Durchführungsbestimmungen A2",
+    address: "https://www.goethe.de/pro/relaunch/prf/sr/Durchfuehrungsbestimmungen_A2.pdf",
   },
   {
     name: "Deutsch-Test für Zuwanderer (DTZ)",
