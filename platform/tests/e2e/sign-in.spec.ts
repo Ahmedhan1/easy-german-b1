@@ -168,6 +168,7 @@ test("the team sees who cannot get in, and sends the link to the number of the a
   const waiting = async () => JSON.stringify((await callApi(page, "/api/admin/sign-in-links")).body);
   await expect.poll(waiting).toContain(phone);
   await page.goto("/admin/");
+  await expect(page.locator(".kpi").first()).toBeVisible();
   // on a phone the menu is folded away
   await page.locator('.side button[data-v="students"]').dispatchEvent("click");
   const row = page.locator("#asks li", { hasText: phone });
