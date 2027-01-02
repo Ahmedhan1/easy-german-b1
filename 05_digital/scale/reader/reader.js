@@ -316,6 +316,19 @@
       var a = I[e.textContent.trim()] || INS[e.textContent.trim()]; if (a) { e.textContent = a; e.dir = "rtl"; e.lang = "ar"; e.style.fontStyle = "normal"; }
     });
   }
+  // The right option stands first in most books, so the options of a question are shown in another order: always the same one for the
+  // same question. data-j, by which the answer is checked, stays with its button. "Both" and "none of them" stay last.
+  function uiMix() {
+    $$(".opts").forEach(function (g) {
+      if (g.dataset.mx) return; g.dataset.mx = "1";
+      var L = $$(".opt", g); if (L.length < 2 || !L.every(function (b) { return /^[a-f]\) /.test(b.textContent); })) return;
+      var h = 2166136261, q = g.parentNode.textContent;
+      for (var i = 0; i < q.length; i++) h = Math.imul(h ^ q.charCodeAt(i), 16777619) >>> 0;
+      var n = L.length - (/^.\) (beide|both|none of)\b/i.test(L[L.length - 1].textContent) ? 1 : 0);
+      for (i = n - 1; i > 0; i--) { h = Math.imul(h ^ (h >>> 15), 2246822519) >>> 0; var j = h % (i + 1), x = L[i]; L[i] = L[j]; L[j] = x; }
+      L.forEach(function (b, i) { b.textContent = "abcdef"[i] + b.textContent.slice(1); g.appendChild(b); });
+    });
+  }
   // «match» and «choose the meaning»: the meanings in Arabic. The value that is checked stays the original one; an exercise is only
   // changed when every choice has its own Arabic meaning
   function uiAnswers() {
@@ -351,7 +364,7 @@
     });
   }
   function decorate() {
-    try { uiLabels(); uiNotes(); uiIns(); uiAnswers(); var tb = $("#tabBody"); if (tb) mixDir(tb); } catch (e) {}
+    try { uiMix(); uiLabels(); uiNotes(); uiIns(); uiAnswers(); var tb = $("#tabBody"); if (tb) mixDir(tb); } catch (e) {}
     var h = here(), body = $("#tabBody");
     if (!h || !body) return;
     var ch = h.ch, i = B.chapters.indexOf(ch), ti = TABS.indexOf(h.tab);
