@@ -32,11 +32,14 @@ interface GoogleSignInProps {
   onResult: (result: ApiResult) => void;
 }
 
+/** Google refuses to sign anybody in inside the browser of another app. */
+const isInsideApp = () => /FBAN|FBAV|FB_IAB|Instagram|TikTok|musical_ly|Snapchat|; wv\)/.test(navigator.userAgent);
+
 export function GoogleSignIn({ clientId, kind, trial, onResult }: GoogleSignInProps) {
   const texts = useTexts(ACCOUNT_TEXTS);
   const { language } = useLanguage();
   const box = useRef<HTMLDivElement>(null);
-  const [state, setState] = useState<"loading" | "ready" | "failed">("loading");
+  const [state, setState] = useState<"loading" | "ready" | "failed" | "inside app">("loading");
   const signIn = useEffectEvent(async (credential: string) =>
     onResult(await post("/api/auth/google", { credential, kind }, language)),
   );
@@ -45,6 +48,7 @@ export function GoogleSignIn({ clientId, kind, trial, onResult }: GoogleSignInPr
     let current = true;
     const start = async () => {
       if (!clientId) return;
+      if (isInsideApp()) return setState("inside app");
       if (!window.google) await loadScript("https://accounts.google.com/gsi/client");
       if (!current) return;
       const google = window.google?.accounts?.id;
@@ -77,18 +81,17 @@ export function GoogleSignIn({ clientId, kind, trial, onResult }: GoogleSignInPr
     };
   }, [clientId, language, trial]);
 
-  if (state === "failed")
-    return (
-      <p id="gbox" role="status" className="my-4 min-h-[65px]">
-        {texts.googleFailed}
-      </p>
-    );
+  // it stands above the forms: its height is the same in every state, or it would push a button away
+  const text = state === "failed" ? texts.googleFailed : state === "inside app" ? texts.googleNotHere : "";
   return (
-    <div id="gbox" className={state === "loading" ? "invisible" : ""}>
-      <div className="my-4 flex items-center gap-2.5 text-[13px] text-muted before:flex-1 before:border-t before:border-line after:flex-1 after:border-t after:border-line">
+    <div id="gbox" role={text ? "status" : undefined} className={state === "loading" ? "invisible" : ""}>
+      <div className="flex min-h-11 items-center justify-center">
+        {text && <p className="m-0 text-[13.5px]/[1.5] text-muted">{text}</p>}
+        <div ref={box} hidden={!!text} className="flex max-w-full justify-center overflow-hidden" />
+      </div>
+      <div className="mt-3 flex items-center gap-2.5 text-[13px] text-muted before:flex-1 before:border-t before:border-line after:flex-1 after:border-t after:border-line">
         {texts.or}
       </div>
-      <div ref={box} className="flex min-h-11 max-w-full justify-center overflow-hidden" />
     </div>
   );
 }

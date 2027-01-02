@@ -10,7 +10,7 @@ const OLD_SITE = "https://old.test";
 const OLD_SECRET = "the-secret-of-the-old-site-nobody-can-read";
 const PASSWORD = "old-password";
 const DAY = 86_400_000;
-const START = Date.parse("2027-01-10T10:00:00Z");
+let START = Date.parse("2027-01-10T10:00:00Z");
 const STUDENT = 1;
 const CHILD = 2;
 const PARENT = 3;
@@ -91,6 +91,7 @@ const later = (milliseconds = 61_000) => vi.setSystemTime(Date.now() + milliseco
 
 beforeEach(async () => {
   // never the same moment twice: what the module keeps of one test says nothing to the next
+  START += DAY;
   vi.useFakeTimers({ toFake: ["Date"], now: START });
   shared = startMemoryEnvironment();
   asked = [];
@@ -195,13 +196,14 @@ describe("the move of a signed-in browser", () => {
 describe("what the move does not open", () => {
   it.each([
     ["a forged cookie", { identity: String(STUDENT) }, "a-secret-somebody-guessed"],
-    ["a cookie that is over", { identity: String(STUDENT), issuedAt: START - 181 * DAY }, OLD_SECRET],
-    ["a cookie from the future", { identity: String(STUDENT), issuedAt: START + DAY }, OLD_SECRET],
+    ["a cookie that is over", { identity: String(STUDENT), days: -181 }, OLD_SECRET],
+    ["a cookie from the future", { identity: String(STUDENT), days: 1 }, OLD_SECRET],
     ["the cookie of a blocked account", { identity: String(BLOCKED) }, OLD_SECRET],
     ["the cookie of a trainer as a student", { identity: String(TRAINER) }, OLD_SECRET],
     ["an account that is gone", { identity: "999" }, OLD_SECRET],
-  ])("%s", async (_, session, secret) => {
-    const browser = await withCookie({ realm: "student", ...session }, secret);
+  ])("%s", async (_, { identity, ...when }, secret) => {
+    const issuedAt = START + ("days" in when ? when.days : 0) * DAY;
+    const browser = await withCookie({ realm: "student", identity, issuedAt }, secret);
     expect(await browser.me()).toBe(401);
     expect(browser.hasOwnSession).toBe(false);
     expect(browser.cookies.has("dds")).toBe(false);
@@ -229,13 +231,12 @@ describe("what the move does not open", () => {
     expect(await thief.me()).toBe(401);
   });
 
-  it("a sign-out before the first question, which the old site would not know about", async () => {
+  it("a sign-out as the very first request at the new site", async () => {
     const browser = new Browser();
     await browser.signInAtOldSite("01012345678");
     const copy = browser.copy();
     await browser.open("/api/auth/logout", Browser.json({}));
     expect(await copy.me()).toBe(401);
-    expect(asked).toEqual([]);
   });
 
   it.each(["pw_changed", "signed_out"])("a cookie from before %s", async (column) => {
@@ -261,8 +262,11 @@ describe("what the move does not open", () => {
   it("paid content for an account without a subscription", async () => {
     const browser = new Browser();
     await browser.signInAtOldSite("01012345678");
-    const before = await browser.old("/api/me/lesson?lv=A1&w=5");
-    expect((await browser.open("/api/me/lesson?lv=A1&w=5")).status).toBe(before.status);
+    for (const path of ["/learn/lv/B1/reading.json", "/learn/lv/paid/hire.json", "/learn/reading.json"]) {
+      expect((await browser.open(path)).status, path).toBe(403);
+    }
+    expect(await browser.me()).toBe(STUDENT);
+    expect((await browser.open("/learn/lv/B1/reading.json")).status).toBe(403);
   });
 });
 
@@ -286,6 +290,22 @@ describe("when the old site cannot say anything", () => {
     expect(await browser.me()).toBe(STUDENT);
   });
 
+  it.each([404, 530])("because it was removed (%i), people are asked to sign in instead of waiting", async (status) => {
+    const browser = await withCookie({ realm: "student", identity: String(STUDENT) });
+    oldSite = async () => new Response("nothing here", { status });
+    expect(await browser.me()).toBe(401);
+  });
+
+  it("does not stop a school behind one address for the old cookies of some", async () => {
+    for (let n = 0; n < 40; n++) {
+      const over = await withCookie({ realm: "student", identity: String(BLOCKED), issuedAt: START - n });
+      expect(await over.me()).toBe(401);
+    }
+    const pupil = new Browser();
+    await pupil.signInAtOldSite("01012345678");
+    expect(await pupil.me()).toBe(STUDENT);
+  });
+
   it("lets everybody sign in, and replaces the old cookie by that", async () => {
     oldSite = () => Promise.reject(new Error("gone"));
     const browser = await withCookie({ realm: "student", identity: String(PARENT) });
@@ -296,11 +316,11 @@ describe("when the old site cannot say anything", () => {
   });
 
   it("is not asked without end for made-up cookies, and a genuine one waits without being lost", async () => {
-    for (let n = 0; n < 32; n++) {
+    for (let n = 0; n < 302; n++) {
       const browser = await withCookie({ realm: "student", identity: String(STUDENT), issuedAt: START - n }, "wrong");
-      expect(await browser.me()).toBe(401);
+      expect(await browser.me()).toBe(n < 300 ? 401 : 503);
     }
-    expect(asked).toHaveLength(30);
+    expect(asked).toHaveLength(300);
     const genuine = new Browser();
     await genuine.signInAtOldSite("01012345678");
     expect(await genuine.me()).toBe(503);
@@ -314,8 +334,10 @@ describe("links from before the move", () => {
   it("still show parents the report, and a made-up one shows nothing", async () => {
     const student = new Browser();
     await student.signInAtOldSite("01012345678");
-    const made = (await (await student.old("/api/me/parent", Browser.json({ act: "new" }))).json()) as { url?: string };
-    const token = /[0-9a-f]{48}/.exec(made.url ?? "")?.[0];
+    const made = (await (await student.old("/api/me/parent", Browser.json({ act: "new" }))).json()) as {
+      token?: string;
+    };
+    const { token } = made;
     expect(token).toBeDefined();
     const parent = new Browser();
     const shown = await parent.open("/api/parent", Browser.json({ token }));

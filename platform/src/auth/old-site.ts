@@ -20,8 +20,14 @@ interface OldSite {
 
 const PATIENCE_MS = 6000;
 const QUARTER_HOUR = 900;
-/** Cookies the old site does not know, from one address. After that it is not asked any more: each costs a request. */
-const WRONG_COOKIES = 30;
+/**
+ * Cookies the old site does not know, from one address: each costs a request to it. An old cookie that is over counts
+ * once, because the browser forgets it then, and genuine ones never count: a school behind one address stays far below.
+ * Above the limit nobody is signed out. Whoever comes with a genuine cookie in that quarter of an hour waits.
+ */
+const WRONG_COOKIES = 300;
+/** No site is there any more (404, 410; 530: no such address). The old cookies are useless then: people sign in. */
+const GONE = [404, 410, 530];
 
 /** Sends a request to the old site; undefined when there is none or it does not answer. */
 export async function askOldSite({ OLD_SITE }: OldSite, path: string, init: RequestInit = {}) {
@@ -35,7 +41,7 @@ export async function askOldSite({ OLD_SITE }: OldSite, path: string, init: Requ
 
 type Word =
   | { kind: "genuine"; session: Session }
-  /** Forged, over, or ended by the person or the team; the browser may `forget` it when that is certain. */
+  /** Forged, over, or ended by the person or the team; the browser is to `forget` it when that is certain. */
   | { kind: "refused"; forget: boolean }
   /** Nobody can say at the moment: the browser keeps the cookie and asks again. */
   | { kind: "unknown" };
@@ -81,7 +87,7 @@ export async function vouchedFor(
   if (spent.length) return { kind: "refused", forget: true };
   const kept = known.get(mark);
   if (kept && kept.until > Date.now()) return { kind: "genuine", session: kept.session };
-  if ((wrong?.uses ?? 0) >= WRONG_COOKIES) return { kind: "refused", forget: false };
+  if ((wrong?.uses ?? 0) >= WRONG_COOKIES) return { kind: "unknown" };
 
   const { path, identityIn } = QUESTIONS[realm];
   const headers = { Cookie: `${REALMS[realm].cookie}=${value}`, Accept: "application/json" };
@@ -92,6 +98,7 @@ export async function vouchedFor(
     known.set(mark, { session: claim.session, until: Date.now() + KEEP_MS });
     return { kind: "genuine", session: claim.session };
   }
+  if (response && GONE.includes(response.status)) return { kind: "refused", forget: false };
   // only a clear «not signed in» of the old site counts; a fault or an answer of somebody else says nothing
   if (response?.status !== 401) return { kind: "unknown" };
   await countUse(db, limit, QUARTER_HOUR);

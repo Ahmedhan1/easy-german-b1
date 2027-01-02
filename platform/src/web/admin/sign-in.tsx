@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
 import { AppCard, AppField, appButton } from "../app/ui";
+import { PasswordField } from "../components/password-field";
 import { Turnstile, type TurnstileHandle } from "../components/turnstile";
 import { post } from "../lib/api";
 import { onSubmit } from "../lib/form";
@@ -39,7 +40,7 @@ export function SignIn({ onSignedIn }: { onSignedIn: () => void }) {
                 </>
               }
             />
-            <AppField id="pw" name="password" type="password" autoComplete="current-password" label="الباسورد" />
+            <PasswordField id="pw" name="password" autoComplete="current-password" label="الباسورد" />
             <Turnstile id="lts" handle={check} />
             <button type="submit" disabled={isBusy} className={`mt-3 w-full ${appButton("navy")}`}>
               دخول

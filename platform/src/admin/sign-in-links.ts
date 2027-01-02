@@ -4,7 +4,6 @@ import * as z from "zod";
 import { answerAsk, newLink, openAsks, receiver } from "../account/sign-in-links";
 import { bodyOf } from "../api/context";
 import { users } from "../db/schema";
-import { noticeQueries } from "../notes/notice";
 import { flag, integer } from "../shared/fields";
 import { failure, isLanguage, json } from "../shared/http";
 import { countUse } from "../shared/rate-limit";
@@ -15,7 +14,8 @@ import { notYours } from "./students";
 /**
  * Somebody cannot get in and has no mail: the team makes a link for one use and sends it by WhatsApp to the number of the
  * account. Whoever may change the accounts can do it for everybody, a trainer for the own students. A link opens the
- * whole account, so each one stands in the log and the student is told about it.
+ * whole account, so each one stands in the log, and the student is told when one was
+ * used (account/mail-links.ts). It never opens an account of the team.
  */
 const SHOWN = 50;
 const DAY = 86_400;
@@ -66,7 +66,6 @@ export async function makeSignInLink(c: Context<AdminApi>) {
     ...queries,
     answerAsk(db, user),
     auditEntry(db, member, "sign_in_link", `user:${user}`, { name: student.name }),
-    ...noticeQueries(db, user, { kind: "link", ref: "link", detail: {}, go: "#acc" }),
   ]);
   const { lang, phone, firstName, name } = student;
   const language = lang && isLanguage(lang) ? lang : "ar";

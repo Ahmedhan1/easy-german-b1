@@ -7,9 +7,11 @@ import { isChildName } from "../auth/identities";
 import { hashForAccount } from "../auth/password";
 import { cleanLogin, normaliseEmail, phoneForms } from "../auth/phone";
 import { signedInAnswer } from "../auth/sessions";
+import type { Database } from "../db/client";
 import { emailTokens, familyAccounts, users } from "../db/schema";
 import { sendPasswordLink } from "../mail/account-mail";
 import { canSendMail } from "../mail/send";
+import { noticeQueries } from "../notes/notice";
 import { languageField, text } from "../shared/fields";
 import { failure, json } from "../shared/http";
 import type { Language } from "../shared/languages";
@@ -84,6 +86,10 @@ async function help(c: Context<Api>, student: typeof users.$inferSelect, languag
   await askTeam(db, student.id);
 }
 
+/** The student can see that somebody came in with a link of the team, also when it was somebody else. */
+const toldOf = (db: Database, { kind, userId }: typeof emailTokens.$inferSelect) =>
+  kind === "link" ? noticeQueries(db, userId, { kind: "link", ref: "link", detail: {}, go: "#acct" }) : [];
+
 const resetSchema = z.object({ t: passwordField, password: passwordField, lang: languageField });
 const expired = () => json({ ok: false, code: "expired" }, 400);
 /** Whoever opens the link of a mail has the address; the team sends its links without one. */
@@ -106,6 +112,7 @@ export async function choosePassword(c: Context<Api>) {
       // of two requests with the same link only one changes something
       .where(inArray(users.id, db.select({ id: emailTokens.userId }).from(emailTokens).where(isOpen))),
     endLinks(db, link.userId),
+    ...toldOf(db, link),
   ]);
   return used.length ? signedInAnswer(c, link.userId, { ok: true }) : expired();
 }
@@ -130,6 +137,7 @@ export async function enterWithLink(c: Context<Api>) {
       .returning(),
     db.select({ kind: familyAccounts.kind }).from(familyAccounts).where(eq(familyAccounts.userId, link.userId)),
     endLinks(db, link.userId),
+    ...toldOf(db, link),
   ]);
   return user ? signedInAnswer(c, user, { ok: true, ...(family && { family: family.kind }) }) : expired();
 }
