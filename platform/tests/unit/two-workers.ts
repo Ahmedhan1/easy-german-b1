@@ -175,8 +175,8 @@ export const change = (query: string, ...values: unknown[]) => onBoth((side) => 
 export const saveSetting = (key: string, value: unknown) =>
   change("INSERT OR REPLACE INTO settings (key, value) VALUES (?, ?)", key, JSON.stringify(value));
 
-/** The reference of a failure is random as well. */
-const BY_NATURE = ["t0", "secs", "week_secs", "ref"];
+/** The reference of a failure is random as well; only the new server knows a discount for renewals. */
+const BY_NATURE = ["t0", "secs", "week_secs", "ref", "renewal"];
 
 /** Without what differs by nature: random names of runs, times and row numbers. JSON columns are read. */
 export function neutral(value: unknown): unknown {

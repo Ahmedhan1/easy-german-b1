@@ -67,7 +67,7 @@ export const PACKAGE_TEXTS = {
       },
       {
         q: "لديّ اشتراك الآن، هل يتغيّر شيء؟",
-        a: "لا. ما اشتريته يبقى كما هو: المدة والمستويات والجلسات.",
+        a: "لا. ما اشتريته يبقى كما هو: المدة والمستويات والجلسات. وعند التجديد تدفع السعر الحالي مع خصم تجديد تراه في حسابك.",
       },
     ],
     finder: {
@@ -164,7 +164,7 @@ export const PACKAGE_TEXTS = {
       },
       {
         q: "I already have a subscription. Does anything change?",
-        a: "No. What you bought stays as it is: time, levels and sessions.",
+        a: "No. What you bought stays as it is: time, levels and sessions. When you renew, you pay the current price less a renewal discount shown in your account.",
       },
     ],
     finder: {
@@ -264,7 +264,7 @@ export const PACKAGE_TEXTS = {
       },
       {
         q: "Ich habe schon ein Abo. Ändert sich etwas?",
-        a: "Nein. Was du gekauft hast, bleibt: Zeit, Stufen und Termine.",
+        a: "Nein. Was du gekauft hast, bleibt: Zeit, Stufen und Termine. Beim Verlängern zahlst du den aktuellen Preis abzüglich eines Rabatts, den du in deinem Konto siehst.",
       },
     ],
     finder: {

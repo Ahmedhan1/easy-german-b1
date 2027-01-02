@@ -10,11 +10,12 @@ import { cleanText, failure, isLanguage, json, pdf } from "../shared/http";
 import type { Language, Localized } from "../shared/languages";
 import { secretLetters } from "../shared/random";
 import { isLimited } from "../shared/rate-limit";
+import { isRenewal, renewalPrice } from "../shared/renewal";
 import { transferAccount } from "./bank";
 import { bookFileName, bookOf } from "./books";
 import { countryOf } from "./country";
 import { type Market, marketOf } from "./money";
-import { daysText, orderView, type StoredItem } from "./order-view";
+import { orderView, planTitle, type StoredItem } from "./order-view";
 import { excludeEachOther, findPackage, isForChildren } from "./packages";
 import {
   catalogOf,
@@ -232,8 +233,6 @@ async function orderPackage(visit: Visit): Promise<Response> {
   const body = await bodyOf(c, 4000, packageSchema);
   const wanted = findPackage(body.id, await db.select().from(packages2));
   if (!wanted) return fail("noPackage", 400);
-  const price = market.planPrice(wanted.price, wanted.prices);
-  if (isOutdated(body.quote, market, price)) return fail("priceChanged", 409);
   const { pick, months, sessions, trainer, manual } = wanted.gives;
   const { level } = body;
   if (pick && !pick.includes(level)) {
@@ -246,6 +245,13 @@ async function orderPackage(visit: Visit): Promise<Response> {
   if (body.child && !child) return failure("child", 403);
   const owner = child ?? user;
   const [[plan], [waiting]] = await planAndRequest(db, owner.id);
+  // the page cannot know what a child had before: whoever saw the full price gets the discount all the same
+  const fullPrice = market.planPrice(wanted.price, wanted.prices);
+  const off = isRenewal(plan, wanted.id) ? market.renewal : 0;
+  const price = renewalPrice(fullPrice, off);
+  if (isOutdated(body.quote, market, price) && isOutdated(body.quote, market, fullPrice)) {
+    return fail("priceChanged", 409);
+  }
   if (plan?.end && Date.parse(plan.end) > Date.now() && excludeEachOther(plan.package, wanted.id)) {
     return fail(isForChildren(wanted.id) ? "childNeedsAccount" : "childAccount", 409);
   }
@@ -258,7 +264,8 @@ async function orderPackage(visit: Visit): Promise<Response> {
     t: "p",
     id: wanted.id,
     label,
-    title: [label, levels.join(" + "), daysText(months, language)].filter(Boolean).join(" · "),
+    title: planTitle({ label, levels, months, off }, language),
+    ...(off > 0 && { off }),
     price,
     levels,
     months,

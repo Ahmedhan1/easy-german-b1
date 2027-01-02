@@ -1,3 +1,4 @@
+import { MOST_RENEWAL_PERCENT, RENEWAL_DAYS } from "../../../shared/renewal";
 import { AppCard } from "../../app/ui";
 import { Field, NumberField, SMALL, THREE, TWO } from "./kit";
 import type { Exchange, ShopDraft } from "./shop-settings";
@@ -93,6 +94,19 @@ export function ShopPayment({
     <div id="st_pay">
       <AppCard className="mb-3.5">
         <PricesAbroad fx={fx} onChange={(part) => onChange({ fx: { ...fx, ...part } })} />
+        <h3 className={HEADING}>خصم التجديد</h3>
+        <p className={`${SMALL} text-muted`}>
+          بيتحسب لوحده من السعر الحالي لما الطالب يجدد نفس الباقة، أو ينقل من مستوى لمستوى في الدراسة الذاتية، لحد{" "}
+          {RENEWAL_DAYS} يوم بعد نهاية اشتراكه. أقصى نسبة {MOST_RENEWAL_PERCENT}% عشان الباقة تفضل مغطية أجر المدرب.
+        </p>
+        <NumberField
+          label="الخصم (%)"
+          min="0"
+          max={String(MOST_RENEWAL_PERCENT)}
+          id="fxr"
+          value={fx.renewal}
+          onNumber={(renewal) => onChange({ fx: { ...fx, renewal } })}
+        />
         <h3 className={HEADING}>المستلم في Taptap Send وتطبيقات التحويل</h3>
         <p className={`${SMALL} text-muted`}>
           فاضي = العميل بيطلب البيانات منك على واتساب. البيانات دي بتظهر للعميل المسجّل بعد ما يعمل طلب بس.

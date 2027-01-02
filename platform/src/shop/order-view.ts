@@ -22,6 +22,8 @@ export type StoredItem =
       sessions: number;
       trainer: boolean;
       manual: boolean;
+      /** Percent off for a renewal. */
+      off?: number;
     };
 
 const MESSAGE = {
@@ -101,6 +103,19 @@ export function daysText(months: number, language: Language): string {
   return `${days} ${rest > 2 && rest < 11 ? "أيام" : "يومًا"}`;
 }
 
+const RENEWAL: Record<Language, string> = { ar: "خصم التجديد", en: "renewal discount", de: "Verlängerungsrabatt" };
+interface PlanTitle {
+  label: string;
+  levels: string[];
+  months: number;
+  /** Percent off for a renewal. */
+  off?: number | undefined;
+}
+export const planTitle = ({ label, levels, months, off }: PlanTitle, language: Language): string =>
+  [label, levels.join(" + "), daysText(months, language), off ? `${RENEWAL[language]} ${off}%` : ""]
+    .filter(Boolean)
+    .join(" · ");
+
 /** The order as a WhatsApp message to the team. */
 function orderMessage(order: OrderRow, items: StoredItem[], unit: string, language: Language): string {
   const text = MESSAGE[language];
@@ -143,7 +158,7 @@ export function orderView(order: OrderRow, { site, account, language, child }: V
     item.t === "p" && item.label
       ? {
           ...item,
-          title: [item.label, item.levels.join(" + "), daysText(item.months, language)].filter(Boolean).join(" · "),
+          title: planTitle({ ...item, label: item.label }, language),
         }
       : item,
   );

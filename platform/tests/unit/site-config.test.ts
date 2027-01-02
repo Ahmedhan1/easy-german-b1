@@ -10,7 +10,8 @@ compareWorkers({
     }),
 });
 
-const COUNTRIES = ["EG", "XX", "", "SA", "AE", "QA", "KW", "JO", "SY", "IQ", "DE", "AT", "US", "GB", "MA"];
+/** Without Jordan, Iraq, Libya, Tunisia, Algeria and Morocco: they have new prices of their own (prices.test.ts). */
+const COUNTRIES = ["EG", "XX", "", "SA", "AE", "QA", "KW", "BH", "SY", "OM", "DE", "AT", "US", "GB"];
 const configIn = (country: string) => ask("/api/config", { headers: { "X-Test-Market": country } });
 const inEveryCountry = async () => {
   for (const country of COUNTRIES) expect((await configIn(country)).status).toBe(200);
@@ -109,6 +110,6 @@ it("comes with the first screen of the student app", async () => {
     };
     return pre["/api/config"];
   });
-  expect(after).toEqual(before);
+  expect(after).toEqual({ ...before, renewal: 10 });
   expect(after?.packages).toHaveLength(13);
 });
