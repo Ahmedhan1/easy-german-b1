@@ -2,7 +2,9 @@ import { constantTimeEqual, hmac } from "./crypto";
 
 /**
  * The signed cookies of the site before Better Auth. A browser that still holds one stays signed in and gets a session of
- * Better Auth for it; while LEGACY_COOKIES is "keep", they are also handed out next to it, for the way back.
+ * Better Auth for it. A cookie this deployment has signed itself is read here; one the old site signed with its own secret
+ * is shown to that site once (old-site.ts). While LEGACY_COOKIES is "keep", they are also handed out next to the new
+ * session, for a way back to a site with the same secret.
  *
  *   student  dds = <expires>.<user id>.<signature>
  *   staff    dda = <expires>[.trainer.<user id>].<signature>
@@ -38,17 +40,37 @@ export async function signLegacyValue(secret: string, session: Session): Promise
   return `${payload}.${await hmac(secret, `${scope}:${signed}`)}`;
 }
 
-export async function readLegacyValue(secret: string, realm: Realm, value: string): Promise<Session | null> {
+/** Clocks differ a little; a cookie from further in the future was not made by either site. */
+const CLOCK_MS = 300_000;
+
+/** What a cookie claims, before anybody has checked its signature; null when it cannot be one or is over. */
+export function claimOf(realm: Realm, value: string): Claim | null {
   const parts = value.split(".");
   const signature = parts.pop() ?? "";
   const expires = Number(parts[0]);
-  const { lifetime, scope } = REALMS[realm];
-  const signed = parts.join(realm === "student" ? ":" : ".");
-  if (!expires || expires < Date.now()) return null;
-  if (!constantTimeEqual(await hmac(secret, `${scope}:${signed}`), signature)) return null;
-  const identity = realm === "student" ? parts[1] : parts.length === 1 ? ADMIN_ID : parts[2];
-  return identity ? { realm, identity, issuedAt: new Date(expires - lifetime) } : null;
+  const issued = expires - REALMS[realm].lifetime;
+  if (!signature || !(expires > Date.now()) || issued > Date.now() + CLOCK_MS) return null;
+  const isAdmin = realm === "staff" && parts.length === 1;
+  const identity = realm === "student" ? parts[1] : parts[2];
+  const isWhole = isAdmin || (/^\d+$/.test(identity ?? "") && parts.length === (realm === "student" ? 2 : 3));
+  if (!isWhole) return null;
+  const session = { realm, identity: isAdmin ? ADMIN_ID : String(identity), issuedAt: new Date(issued) };
+  return { session, signed: parts.join(realm === "student" ? ":" : "."), signature };
 }
+interface Claim {
+  session: Session;
+  signed: string;
+  signature: string;
+}
+
+export async function readLegacyValue(secret: string, realm: Realm, value: string): Promise<Session | null> {
+  const claim = claimOf(realm, value);
+  if (!claim) return null;
+  const genuine = await hmac(secret, `${REALMS[realm].scope}:${claim.signed}`);
+  return constantTimeEqual(genuine, claim.signature) ? claim.session : null;
+}
+
+export const forgetLegacyCookie = (realm: Realm) => `${REALMS[realm].cookie}=; Path=/; Max-Age=0`;
 
 export async function legacySetCookie(secret: string, session: Session): Promise<string> {
   const { cookie, lifetime, sameSite } = REALMS[session.realm];

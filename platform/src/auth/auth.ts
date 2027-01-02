@@ -8,6 +8,7 @@ import type { Database } from "../db/client";
 import { REALMS, type Realm } from "./legacy-cookies";
 
 const SECONDS = 1000;
+const RENEW_AFTER_SECONDS = 30 * 86_400;
 
 /**
  * Opens a session for an identity that has already been proven. Server-only: it has no URL, so it can be called from
@@ -62,7 +63,9 @@ export function createAuth(db: Database, realm: Realm, secret: string, origin: s
     session: {
       additionalFields: { realm: { type: "string", required: true, input: false } },
       expiresIn: REALMS[realm].lifetime / SECONDS,
-      disableSessionRefresh: true,
+      // whoever comes back stays signed in: the session of a student begins anew once a month, that of the team never
+      updateAge: RENEW_AFTER_SECONDS,
+      disableSessionRefresh: realm === "staff",
       // the session is read from the database at most every five minutes per browser
       cookieCache: { enabled: true, maxAge: 300 },
     },

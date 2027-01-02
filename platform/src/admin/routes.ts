@@ -22,6 +22,7 @@ import { examResults } from "./results";
 import { decideOnOrder, orderList, receipt } from "./shop-orders";
 import { saveShopSettings, shopSettings } from "./shop-settings";
 import { changePassword, signOutStaff } from "./sign-in";
+import { makeSignInLink, signInAsks } from "./sign-in-links";
 import * as site from "./site";
 import { type AdminApi, allowed, forAdmin, forTeam, onlyAdmin, whoAmI } from "./staff";
 import { changeStudent } from "./student-actions";
@@ -96,6 +97,8 @@ export const adminRoutes = new Hono<AdminApi>()
   .post("/assignments", ...allowed("assign", "تعديل الواجبات يحتاج صلاحية من الأدمن."), materials.saveAssignment)
   .get("/students", ...forTeam, studentList)
   .post("/students", ...forTeam, changeStudent)
+  .get("/sign-in-links", ...forTeam, signInAsks)
+  .post("/sign-in-links", ...forTeam, makeSignInLink)
   .get("/students/export", ...allowed("export", "التصدير يحتاج صلاحية «تصدير بيانات الطلاب»."), exportStudents)
   .get("/course", ...forTeam, courseOfStudent)
   .post("/course", ...forAdminOnly, decideOnCourse)

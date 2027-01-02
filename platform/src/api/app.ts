@@ -24,6 +24,7 @@ import { countActivity, countPlacementRun, reportError } from "../visitors/activ
 import { askQuestion, bookCall, freeCalls, register } from "../visitors/forms";
 import { magazineVoice, uploadRecording } from "../visitors/recordings";
 import { type Api, prepare, requireSession, upkeep } from "./context";
+import { sameSiteOnly } from "./same-site";
 import { studentRoutes } from "./student-routes";
 import { teamView } from "./team-view";
 
@@ -67,6 +68,7 @@ const moved = new Hono<Api>()
   .route("/", contentRoutes);
 
 const app = new Hono<Api>()
+  .use(sameSiteOnly)
   .use(prepare)
   .use(readSessions)
   .use(teamView)

@@ -1,37 +1,30 @@
-import { and, desc, eq, gt, inArray, isNull, or, sql } from "drizzle-orm";
+import { and, desc, eq, inArray, or, sql } from "drizzle-orm";
 import type { Context } from "hono";
 import * as z from "zod";
 import { type Api, languageOf } from "../api/context";
 import { limitedForm, publicForm, turnstileField } from "../api/public-form";
-import { sha256 } from "../auth/crypto";
+import { isChildName } from "../auth/identities";
 import { hashForAccount } from "../auth/password";
-import { normaliseEmail, phoneForms } from "../auth/phone";
+import { cleanLogin, normaliseEmail, phoneForms } from "../auth/phone";
 import { signedInAnswer } from "../auth/sessions";
-import { emailTokens, users } from "../db/schema";
+import { emailTokens, familyAccounts, users } from "../db/schema";
 import { sendPasswordLink } from "../mail/account-mail";
 import { canSendMail } from "../mail/send";
 import { languageField, text } from "../shared/fields";
 import { failure, json } from "../shared/http";
+import type { Language } from "../shared/languages";
 import { isLimited } from "../shared/rate-limit";
 import { timestamp } from "../shared/values";
 import { INCOMPLETE, passwordField, SHORTEST_PASSWORD } from "./fields";
+import { askTeam, endLinks, isOpenEntrance, isOpenVerification } from "./sign-in-links";
 
 const HOUR = 3600;
 const MAILS_PER_HOUR = 3;
 
-/** The link of a mail while it still counts; the database only knows the hash of its secret. */
-const openLink = async (secret: string, kind: "verify" | "reset") =>
-  and(
-    eq(emailTokens.hash, /^[a-f0-9]{64}$/.test(secret) ? await sha256(secret) : ""),
-    eq(emailTokens.kind, kind),
-    isNull(emailTokens.used),
-    gt(emailTokens.expires, timestamp()),
-  );
-
 /** GET /api/auth/verify: the link with which somebody confirms an address. */
 export async function confirmEmail(c: Context<Api>) {
   const { db } = c.var;
-  const isOpen = await openLink(c.req.query("t") ?? "", "verify");
+  const isOpen = await isOpenVerification(c.req.query("t") ?? "");
   // an address that was changed since stays unconfirmed
   const owner = db
     .select({ id: emailTokens.userId })
@@ -45,59 +38,98 @@ export async function confirmEmail(c: Context<Api>) {
 }
 
 const forgotSchema = z.object({ login: text(120), lang: languageField, ts: turnstileField });
-/** POST /api/auth/forgot: the answer is the same without such an account, so that nobody can look for accounts. */
+/**
+ * POST /api/auth/forgot: a link by mail where the account has an address that is reached, otherwise the team sees who
+ * waits and sends a link by WhatsApp. The answer is the same without such an account, so that nobody can look for
+ * accounts.
+ */
 export async function askForPassword(c: Context<Api>) {
   const { db } = c.var;
   const rules = { limit: "fg", uses: 10, seconds: HOUR, maxLength: 2000 };
-  const { login, lang } = await publicForm(c, { ...rules, schema: forgotSchema });
-  if (!canSendMail(c.env)) return json({ ok: false, code: "nomail" }, 503);
-  if (!login) return json({ ok: true });
+  const { login: typed, lang } = await publicForm(c, { ...rules, schema: forgotSchema });
+  const login = cleanLogin(typed);
+  const answer = () => json({ ok: true, mail: canSendMail(c.env) });
+  if (!login) return answer();
   const email = normaliseEmail(login);
   const phones = phoneForms(login);
+  const children = db
+    .select({ id: familyAccounts.userId })
+    .from(familyAccounts)
+    .where(and(eq(familyAccounts.login, email), eq(familyAccounts.kind, "child")));
+  const isMeant = isChildName(login)
+    ? inArray(users.id, children)
+    : or(eq(users.email, email), phones.length ? inArray(users.phone, phones) : undefined);
   const [student] = await db
     .select()
     .from(users)
-    .where(
-      and(
-        // the plus keeps the database from reading every student instead of looking the address up
-        sql`+${users.role} = 'student'`,
-        or(eq(users.email, email), phones.length ? inArray(users.phone, phones) : undefined),
-      ),
-    )
+    // the plus keeps the database from reading every student instead of looking the address up
+    .where(and(sql`+${users.role} = 'student'`, isMeant))
     .orderBy(desc(eq(users.email, email)), desc(eq(users.phone, phones[0] ?? "")), users.id)
     .limit(1);
-  if (student?.email && !(await isLimited(db, `fgu:${student.id}`, MAILS_PER_HOUR, HOUR))) {
-    c.executionCtx.waitUntil(sendPasswordLink(db, c.env, student, lang ?? "ar"));
+  if (student && !["blocked", "archived"].includes(student.status ?? "")) {
+    // after the answer, so that its time does not tell either
+    c.executionCtx.waitUntil(
+      help(c, student, lang ?? "ar").catch((error) => console.error("no help to sign in", error)),
+    );
   }
-  return json({ ok: true });
+  return answer();
+}
+
+async function help(c: Context<Api>, student: typeof users.$inferSelect, language: Language) {
+  const { db } = c.var;
+  if (student.email && canSendMail(c.env)) {
+    if (await isLimited(db, `fgu:${student.id}`, MAILS_PER_HOUR, HOUR)) return;
+    if (await sendPasswordLink(db, c.env, student, language)) return;
+  }
+  await askTeam(db, student.id);
 }
 
 const resetSchema = z.object({ t: passwordField, password: passwordField, lang: languageField });
-/** POST /api/auth/reset: a new password with the link of the mail. Every session from before ends. */
+const expired = () => json({ ok: false, code: "expired" }, 400);
+/** Whoever opens the link of a mail has the address; the team sends its links without one. */
+const confirmed = (email: string | null) =>
+  sql`CASE WHEN ${users.email} = ${email} THEN 1 ELSE ${users.emailVerified} END`;
+
+/** POST /api/auth/reset: a new password with a link. Every session from before ends. */
 export async function choosePassword(c: Context<Api>) {
   const { db } = c.var;
   const rules = { limit: "rs", uses: 20, seconds: HOUR, maxLength: 2000 };
   const { t: secret, password, lang } = await limitedForm(c, { ...rules, schema: resetSchema });
   if (password.length < SHORTEST_PASSWORD) return failure(INCOMPLETE[languageOf(c, lang)], 400);
-  const isOpen = await openLink(secret, "reset");
-  const expired = () => json({ ok: false, code: "expired" }, 400);
+  const isOpen = await isOpenEntrance(secret);
   const [link] = await db.select().from(emailTokens).where(isOpen);
   if (!link) return expired();
-  const changed = timestamp();
   const [, used] = await db.batch([
     db
       .update(users)
-      .set({
-        ...{ pass: await hashForAccount(password), pwChanged: changed },
-        emailVerified: sql`CASE WHEN ${users.email} = ${link.email} THEN 1 ELSE ${users.emailVerified} END`,
-      })
+      .set({ pass: await hashForAccount(password), pwChanged: timestamp(), emailVerified: confirmed(link.email) })
       // of two requests with the same link only one changes something
       .where(inArray(users.id, db.select({ id: emailTokens.userId }).from(emailTokens).where(isOpen))),
-    db
-      .update(emailTokens)
-      .set({ used: changed })
-      .where(and(eq(emailTokens.userId, link.userId), eq(emailTokens.kind, "reset"), isNull(emailTokens.used)))
-      .returning({ hash: emailTokens.hash }),
+    endLinks(db, link.userId),
   ]);
   return used.length ? signedInAnswer(c, link.userId, { ok: true }) : expired();
+}
+
+/** POST /api/auth/enter: the same link opens the account and leaves the password, and every other session, as they are. */
+export async function enterWithLink(c: Context<Api>) {
+  const { db } = c.var;
+  const rules = { limit: "en", uses: 60, seconds: HOUR, maxLength: 2000 };
+  const { t: secret } = await limitedForm(c, { ...rules, schema: resetSchema });
+  // whoever takes the link away is the one it signs in
+  const [link] = await db
+    .update(emailTokens)
+    .set({ used: timestamp() })
+    .where(await isOpenEntrance(secret))
+    .returning();
+  if (!link) return expired();
+  const [[user], [family]] = await db.batch([
+    db
+      .update(users)
+      .set({ emailVerified: confirmed(link.email) })
+      .where(eq(users.id, link.userId))
+      .returning(),
+    db.select({ kind: familyAccounts.kind }).from(familyAccounts).where(eq(familyAccounts.userId, link.userId)),
+    endLinks(db, link.userId),
+  ]);
+  return user ? signedInAnswer(c, user, { ok: true, ...(family && { family: family.kind }) }) : expired();
 }
