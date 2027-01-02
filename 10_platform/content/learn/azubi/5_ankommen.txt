@@ -1,0 +1,108 @@
+# Stage 5: first weeks, vocational school. Format: see 1_verstehen.txt
+
+@stage 5 | B1 | Ankommen und durchhalten | الوصول والاستمرار | Arrive and keep going
+@unit az-ankommen | B1 | Wohnung und die ersten Wochen | السكن والأسابيع الأولى | Housing and the first weeks | b-vi-anmeldung
+goal: Ich suche ein Zimmer, ohne betrogen zu werden. | أبحث عن غرفة بدون أن يُحتال عليّ. | I look for a room without being cheated.
+goal: Ich kenne die Wege der ersten zwei Wochen. | أعرف مشاوير أول أسبوعين. | I know the errands of the first two weeks.
+info.de: Frag zuerst deinen Betrieb nach einem Zimmer: Krankenhäuser, Hotels und große Firmen haben oft Personalzimmer. Sonst helfen Wohnheime für Auszubildende (Azubiwohnheim, Jugendwohnen), WG-Zimmer und Zimmer zur Untermiete. Überweise nie eine Kaution für eine Wohnung, die weder du noch eine Person deines Vertrauens gesehen hat und für die es keinen Vertrag gibt.
+info.ar: اسأل شركتك أولًا عن غرفة، فعند المستشفيات والفنادق والشركات الكبيرة غالبًا غرف للعاملين. وإلا فهناك سكن المتدرّبين (Azubiwohnheim وJugendwohnen)، وغرف السكن المشترك، والغرف من الباطن. لا تحوّل أبدًا مبلغ تأمين لسكن لم تره أنت ولا شخص تثق به وليس له عقد.
+info.en: Ask your company for a room first: hospitals, hotels and large firms often have staff rooms. Otherwise there are hostels for trainees (Azubiwohnheim, Jugendwohnen), rooms in shared flats and sublets. Never transfer a deposit for a flat that neither you nor someone you trust has seen and that has no contract.
+info.de: Die Wege der ersten zwei Wochen: (1) Wohnungsgeberbestätigung vom Vermieter holen. (2) Im Bürgeramt anmelden. (3) Krankenkasse wählen und dem Betrieb sagen. (4) Bankkonto öffnen. (5) Steuer-ID weitergeben, sie kommt nach der Anmeldung per Post. (6) Termin bei der Ausländerbehörde buchen, bevor das Visum endet. Nimm zu jedem Termin Pass, Vertrag und Anmeldung mit.
+info.ar: مشاوير أول أسبوعين: (1) خذ من المؤجّر ورقة Wohnungsgeberbestätigung. (2) سجّل عنوانك في Bürgeramt. (3) اختر التأمين الصحي وأبلغ الشركة. (4) افتح حسابًا في البنك. (5) أعطِ الشركة الرقم الضريبي Steuer-ID الذي يصل بالبريد بعد التسجيل. (6) احجز موعدًا في مكتب الأجانب قبل انتهاء التأشيرة. وخذ إلى كل موعد الجواز والعقد وورقة التسجيل.
+info.en: The errands of the first two weeks: (1) Get the landlord's confirmation (Wohnungsgeberbestätigung). (2) Register at the Bürgeramt. (3) Choose a health insurer and tell your company. (4) Open a bank account. (5) Pass on your tax ID, which comes by post after registration. (6) Book an appointment at the foreigners' office before the visa ends. Take passport, contract and registration to every appointment.
+fact: anmeldung
+fact: kaution
+fact: rundfunk
+fact: dticket
+w: der Vermieter, - | المؤجّر | landlord
+w: die Wohnungsgeberbestätigung, -en | تأكيد السكن من المؤجّر | landlord's confirmation
+w: das Wohnheim, -e | سكن جماعي | hostel, hall of residence
+w: die Krankenkasse, -n | شركة التأمين الصحي | health insurer
+w: die Nebenkosten (Pl.) | التكاليف الإضافية | extra costs
+w: besichtigen | يعاين | to view
+w: einziehen | ينتقل إلى السكن | to move in
+p: Ist das Zimmer noch frei, und kann ich es per Video sehen? | هل الغرفة متاحة، وهل أراها بالفيديو؟ | Is the room still free and can I see it by video?
+p: Ich brauche eine Wohnungsgeberbestätigung für die Anmeldung. | أحتاج تأكيد السكن من أجل التسجيل. | I need a landlord's confirmation for my registration.
+p: Ich möchte einen Termin für meinen Aufenthaltstitel. | أريد موعدًا من أجل الإقامة. | I would like an appointment for my residence permit.
+@read Salmas erste zwei Wochen
+text: Montag: Salma zieht in ein Zimmer im Azubiwohnheim ein. Der Hausmeister gibt ihr den Schlüssel und die Wohnungsgeberbestätigung. Mittwoch: Im Bürgeramt meldet sie sich an. Das dauert zehn Minuten, weil sie den Termin schon aus Kairo online gebucht hat.
+text: Donnerstag: Sie öffnet ein Konto und ruft eine Krankenkasse an. Die Kasse schickt die Bescheinigung direkt an den Betrieb. In der zweiten Woche kommt der Brief mit der Steuer-ID. Sie gibt die Nummer in der Personalabteilung ab.
+text: Nur einen Fehler macht sie: Sie ruft die Ausländerbehörde erst nach vier Wochen an. Der nächste freie Termin ist spät, aber noch bevor ihr Visum endet. «Das hätte ich am ersten Tag machen sollen», sagt sie.
+q: Warum ging es im Bürgeramt so schnell? | Sie hatte vorher einen Termin gebucht. | Sie hatte keinen Pass dabei. | Der Hausmeister war dabei. | «weil sie den Termin schon aus Kairo online gebucht hat» | Because she had already booked the appointment online from Cairo. | «weil sie den Termin schon aus Kairo online gebucht hat»
+q: Was kommt per Brief? | die Steuer-ID | der Schlüssel | das Visum | «der Brief mit der Steuer-ID» | The tax ID. | «der Brief mit der Steuer-ID»
+q: Was würde Salma heute anders machen? | den Termin bei der Ausländerbehörde sofort buchen | in einer WG wohnen | das Konto später öffnen | «Das hätte ich am ersten Tag machen sollen» أي الاتصال بمكتب الأجانب. | Call the foreigners' office on the first day. | «Das hätte ich am ersten Tag machen sollen»: bei der Ausländerbehörde anrufen.
+@tool case
+case: Ein Vermieter ist «gerade im Ausland». Der Schlüssel kommt per Post, sobald du 900 Euro überwiesen hast. | bad | مؤجّر «في الخارج حاليًا»، وسيرسل المفتاح بالبريد بعد أن تحوّل 900 يورو. | A landlord is "abroad at the moment". The key comes by post once you have transferred 900 euros. | من أشهر حيل الاحتيال. لا معاينة ولا عقد، إذن لا مال. | One of the best-known tricks. No viewing and no contract means no money. | Einer der bekanntesten Tricks. Keine Besichtigung und kein Vertrag heißt: kein Geld.
+case: Das Azubiwohnheim schickt dir einen Mietvertrag. Die Kaution ist zwei Monatsmieten hoch und du bezahlst sie in drei Raten. | ok | يرسل لك سكن المتدرّبين عقد إيجار. التأمين إيجار شهرين وتدفعه على ثلاثة أقساط. | The trainees' hostel sends you a lease. The deposit is two months' rent and you pay it in three instalments. | سليم: التأمين ثلاثة أشهر من الإيجار الصافي على الأكثر، ويجوز دفعه على ثلاثة أقساط شهرية (⁨§ 551 BGB⁩). | Fine: at most three months' net rent, and it may be paid in three monthly instalments (§ 551 BGB). | In Ordnung: höchstens drei Kaltmieten, und man darf in drei Monatsraten zahlen (§ 551 BGB).
+@write B1 | Eine Anfrage für ein Zimmer
+t.de: Schreib an ein Azubiwohnheim: Wer bist du, ab wann brauchst du ein Zimmer, was möchtest du wissen (Preis, Kaution, Möbel)? Bitte um eine Besichtigung per Video.
+t.ar: اكتب إلى سكن للمتدرّبين: من أنت، ومنذ متى تحتاج غرفة، وماذا تريد أن تعرف (السعر، والتأمين، والأثاث)؟ واطلب معاينة بالفيديو.
+t.en: Write to a trainees' hostel: who are you, from when do you need a room, what would you like to know (price, deposit, furniture)? Ask for a viewing by video.
+words: 50–100
+need: Ausbildung; Zimmer; Kaution; Grüßen
+model: Sehr geehrte Damen und Herren, ich heiße Salma Hassan, bin 20 Jahre alt und beginne am 1. September eine Ausbildung als Hotelfachfrau in Konstanz. Dafür suche ich ab dem 25. August ein Zimmer. Wie hoch sind die Miete mit Nebenkosten und die Kaution? Ist das Zimmer möbliert? Ich wohne noch in Kairo. Könnten wir das Zimmer vielleicht per Video besichtigen? Meinen Vertrag schicke ich gern mit. Mit freundlichen Grüßen Salma Hassan
+check: Ich habe ein Zimmer mit Vertrag oder eine Zusage vom Betrieb. | عندي غرفة بعقد أو وعد مكتوب من الشركة. | I have a room with a contract or a promise from the company.
+check: Der Termin für die Anmeldung ist gebucht. | موعد تسجيل العنوان محجوز. | The appointment for registration is booked.
+check: Ich weiß, wann mein Visum endet und wann ich zur Ausländerbehörde gehe. | أعرف متى تنتهي تأشيرتي ومتى أذهب إلى مكتب الأجانب. | I know when my visa ends and when I go to the foreigners' office.
+see: beruf/visum/b-vi-anmeldung | Dialog: Die Anmeldung | حوار: تسجيل العنوان | Dialogue: registering your address
+see: beruf/azubi/b-az-ersttag | Dialog: Der erste Tag im Betrieb | حوار: أول يوم في الشركة | Dialogue: the first day at work
+
+@unit az-schule | B2 | Berufsschule, Berichtsheft, Prüfung | المدرسة المهنية ودفتر التقارير والامتحان | Vocational school, report book, exam | b-az-berufsschule
+goal: Ich verstehe Arbeitsanweisungen und Prüfungsfragen. | أفهم تعليمات العمل وأسئلة الامتحان. | I understand instructions and exam questions.
+goal: Ich schreibe jede Woche einen guten Bericht. | أكتب كل أسبوع تقريرًا جيدًا. | I write a good report every week.
+goal: Ich hole mir früh Hilfe. | أطلب المساعدة مبكرًا. | I get help early.
+info.de: Schuldeutsch ist anders als Alltagsdeutsch: lange Nomen (die Arbeitssicherheit), Passiv (wird geprüft) und Verben, die genau sagen, was du tun sollst. «Nennen» heißt: nur aufzählen. «Beschreiben»: sagen, wie etwas ist oder abläuft. «Erklären»: sagen, warum. «Begründen»: deine Entscheidung mit Gründen stützen. «Vergleichen»: Gemeinsames und Unterschiede.
+info.ar: ألمانية المدرسة تختلف عن ألمانية الحياة اليومية: أسماء طويلة (die Arbeitssicherheit)، ومبني للمجهول (wird geprüft)، وأفعال تحدّد المطلوب بدقة. «Nennen»: اذكر فقط. «Beschreiben»: قل كيف يكون الشيء أو كيف يسير. «Erklären»: قل لماذا. «Begründen»: ادعم قرارك بأسباب. «Vergleichen»: المشترك والمختلف.
+info.en: School German differs from everyday German: long nouns (die Arbeitssicherheit), the passive (wird geprüft) and verbs that say exactly what you must do. "Nennen": just list. "Beschreiben": say what something is like or how it runs. "Erklären": say why. "Begründen": support your decision with reasons. "Vergleichen": what is the same and what differs.
+info.de: Das Berichtsheft schreibst du jede Woche: was du gemacht hast, mit welchem Material oder Gerät, was du gelernt hast und was das Thema in der Schule war. Ohne Berichtsheft keine Zulassung zur Abschlussprüfung. Schreib am Freitag, nicht erst nach drei Monaten.
+info.ar: تكتب دفتر التقارير كل أسبوع: ماذا عملت، وبأي مادة أو جهاز، وماذا تعلّمت، وما موضوع المدرسة. بدون دفتر التقارير لا تُقبل في الامتحان النهائي. اكتبه يوم الجمعة، لا بعد ثلاثة أشهر.
+info.en: You write the report book every week: what you did, with which material or device, what you learned and what the topic was at school. Without a report book you are not admitted to the final exam. Write it on Friday, not after three months.
+info.de: Wenn es in der Schule schwer wird, sag es in den ersten Wochen. Mit «Assistierter Ausbildung» (AsA) bekommst du Nachhilfe, Deutsch für den Beruf und Hilfe bei Problemen; die Bundesagentur für Arbeit bezahlt. Die Abschlussprüfung kann man zweimal wiederholen.
+info.ar: إذا صعبت المدرسة فقل ذلك في الأسابيع الأولى. مع «Assistierte Ausbildung» (AsA) تحصل على دروس تقوية وألمانية للمهنة ومساعدة في المشكلات، وتدفعها وكالة العمل. ويمكن إعادة الامتحان النهائي مرتين.
+info.en: If school gets hard, say so in the first weeks. With "Assistierte Ausbildung" (AsA) you get extra lessons, German for your occupation and help with problems; the Federal Employment Agency pays. The final exam may be repeated twice.
+fact: berichtsheft
+fact: asa
+fact: krank
+fact: abbruch
+fact: danach18
+w: nennen | يذكر | to name, list
+w: beschreiben | يصف | to describe
+w: erklären | يشرح السبب | to explain
+w: begründen | يعلّل | to give reasons for
+w: vergleichen | يقارن | to compare
+w: die Zulassung, -en | القبول في الامتحان | admission
+w: das Lernfeld, -er | وحدة التعلّم | learning field
+w: die Arbeitssicherheit | سلامة العمل | safety at work
+w: der Nachhilfeunterricht | دروس التقوية | extra lessons
+p: Können Sie das bitte an die Tafel schreiben? | هل يمكنك كتابة ذلك على السبورة؟ | Could you write that on the board, please?
+p: Ich habe die Aufgabe verstanden, aber das Wort «Lagerung» kenne ich nicht. | فهمت السؤال، لكني لا أعرف كلمة Lagerung. | I understood the task, but I do not know the word "Lagerung".
+p: In dieser Woche wurde ich im Lager eingesetzt. | عملت هذا الأسبوع في المخزن. | This week I worked in the warehouse.
+@read Eine Seite aus der Berufsschule: Erste Hilfe am Arbeitsplatz
+text: Jeder Betrieb muss dafür sorgen, dass bei einem Unfall schnell geholfen werden kann. Dazu gehören Verbandskästen, die jederzeit erreichbar sind, und Mitarbeiter, die als Ersthelfer ausgebildet wurden. Jede Verletzung, auch eine kleine, wird im Verbandbuch notiert.
+text: Bei einem Notfall gilt: Zuerst wird die Unfallstelle gesichert, damit niemand sonst verletzt wird. Danach wird der Notruf 112 gewählt. Am Telefon werden folgende Fragen beantwortet: Wo ist es passiert? Was ist passiert? Wie viele Personen sind verletzt? Welche Verletzungen gibt es? Erst wenn die Leitstelle es sagt, wird aufgelegt.
+text: Ein Arbeitsunfall muss dem Arbeitgeber sofort gemeldet werden. Passiert ein Unfall auf dem direkten Weg zur Arbeit, spricht man von einem Wegeunfall; auch dafür ist die gesetzliche Unfallversicherung zuständig.
+q: «Nennen Sie zwei Dinge, die jeder Betrieb für die Erste Hilfe braucht.» Welche Antwort passt? | Verbandskästen und ausgebildete Ersthelfer | weil ein Unfall passieren kann | Zuerst ruft man 112 an. | «Nennen» = اذكر فقط. لا أسباب ولا خطوات. | «Nennen» means just list: no reasons, no steps. | «Nennen» heißt nur aufzählen: keine Gründe, kein Ablauf.
+q: «Begründen Sie, warum zuerst die Unfallstelle gesichert wird.» Welche Antwort passt? | Damit sich niemand sonst verletzt. | Mit einem Warndreieck. | Danach ruft man 112 an. | «Begründen» يطلب السبب: «damit niemand sonst verletzt wird». | «Begründen» asks for the reason: so that nobody else is hurt. | «Begründen» fragt nach dem Grund: «damit niemand sonst verletzt wird».
+q: Wann legt man beim Notruf auf? | wenn die Leitstelle es sagt | nach der ersten Frage | wenn der Arzt kommt | «Erst wenn die Leitstelle es sagt, wird aufgelegt.» | Only when the control centre says so. | «Erst wenn die Leitstelle es sagt, wird aufgelegt.»
+q: Was ist ein Wegeunfall? | ein Unfall auf dem direkten Weg zur Arbeit | ein Unfall im Lager | ein Unfall im Urlaub | «auf dem direkten Weg zur Arbeit» | An accident on the direct way to work. | «auf dem direkten Weg zur Arbeit»
+@write B2 | Ein Wochenbericht
+t.de: Schreib deinen Bericht für eine Woche in einem Beruf, den du kennst: zwei Tätigkeiten im Betrieb, ein Thema in der Schule, etwas Neues, das du gelernt hast. Benutze einmal das Passiv.
+t.ar: اكتب تقريرك عن أسبوع في مهنة تعرفها: عملان في الشركة، وموضوع في المدرسة، وشيء جديد تعلّمته. واستخدم المبني للمجهول مرة.
+t.en: Write your report for one week in an occupation you know: two tasks at the company, one topic at school, something new you learned. Use the passive once.
+words: 70–120
+need: wurde; Berufsschule; gelernt
+model: Montag bis Mittwoch habe ich im Lager gearbeitet. Am Montag wurde neue Ware geliefert. Ich habe die Anzahl mit dem Lieferschein verglichen und zwei beschädigte Kartons gemeldet. Danach habe ich die Ware gescannt und in die Regale geräumt. Am Donnerstag und Freitag war ich in der Berufsschule. Das Thema war Arbeitssicherheit: Wie hebt man schwere Lasten richtig? Ich habe gelernt, dass man in die Knie geht und den Rücken gerade hält. Im Betrieb habe ich das am Freitagnachmittag gleich geübt.
+@say B2 | Hilfe holen, bevor es zu spät ist
+t.de: Du verstehst im Fach «Wirtschaft» nur die Hälfte. Sprich mit deiner Ausbilderin: Was ist das Problem, was hast du schon versucht, worum bittest du?
+t.ar: في مادة «Wirtschaft» تفهم النصف فقط. تكلّم مع مدرّبتك: ما المشكلة، ماذا جرّبت، وماذا تطلب؟
+t.en: In the subject "Wirtschaft" you understand only half. Talk to your trainer: what is the problem, what have you tried already, what are you asking for?
+need: verstehe; versucht; könnte
+voice: B
+model: Frau Lorenz, haben Sie kurz Zeit? In der Berufsschule komme ich gut mit, nur in Wirtschaft verstehe ich viele Fachwörter nicht. Ich habe schon versucht, mit einer Wortliste zu lernen, aber das reicht nicht. Die Lehrerin hat mir von der Assistierten Ausbildung erzählt. Könnte ich damit einmal in der Woche Nachhilfe bekommen? Vielleicht könnten wir zusammen bei der Agentur für Arbeit anrufen.
+check: Ich kenne den Unterschied zwischen nennen, erklären und begründen. | أعرف الفرق بين nennen وerklären وbegründen. | I know the difference between nennen, erklären and begründen.
+check: Ich kann einen Wochenbericht ohne Hilfe schreiben. | أستطيع كتابة تقرير أسبوعي بدون مساعدة. | I can write a weekly report without help.
+check: Ich weiß, wen ich bei Problemen frage. | أعرف من أسأل عند وجود مشكلة. | I know whom to ask when there is a problem.
+see: beruf/azubi/b-az-berufsschule | Dialog: In der Berufsschule | حوار: في المدرسة المهنية | Dialogue: at vocational school
+see: beruf/azubi/b-az-berichtsheft | Dialog: Das Berichtsheft | حوار: دفتر التقارير | Dialogue: the report book
+see: beruf/azubi/b-az-krank | Dialog: Krankmeldung | حوار: الإبلاغ عن المرض | Dialogue: reporting sick
+see: beruf/azubi/b-az-konflikt | Dialog: Ein Gespräch über ein Problem | حوار: حديث عن مشكلة | Dialogue: talking about a problem

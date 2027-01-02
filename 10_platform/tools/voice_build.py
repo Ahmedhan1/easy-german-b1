@@ -115,7 +115,15 @@ def items():
             for de, *_ in u["phr"]: add("N", de)
     B = os.path.join(PUB, "learn", "beruf.json")   # Ausbildung centre: work dialogues, key words, phrases
     if os.path.exists(B):
-        for f in json.load(open(B, encoding="utf-8"))["fields"]:
+        B = json.load(open(B, encoding="utf-8"))
+        for u in B["way"]["units"]:   # the way to an Ausbildung: words, phrases, dialogue, model answer, interview questions
+            for de, *_ in u["w"]: word(de)
+            for de, *_ in u["p"]: add("N", de)
+            for x in (u.get("talk"), u.get("say")):
+                for who, txt in (x or {}).get("lines", []): add(who, txt)
+            for t in u["tools"]:
+                for r in t["rows"] if t["k"] == "ask" else []: add("C", r["t"]["de"]); add("D", r["model"])
+        for f in B["fields"]:
             for de, *_ in f["w"] + [w for u in f["units"] for w in u["words"]]: word(de)
             for de, *_ in f["p"]: add("N", de)
             for u in f["units"]:

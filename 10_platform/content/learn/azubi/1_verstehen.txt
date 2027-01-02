@@ -6,8 +6,10 @@
 # @read German title ; text: one paragraph ; q: as above
 # @write level | German title ; t.de/ar/en ; words: least–most ; need: a; b ; model: one paragraph
 # @say level | German title ; t.de/ar/en ; need: … ; model: …
-#   check: de | ar | en ; see: kind/field/id | de | ar | en
-# @tool name ; its lines follow (job, case, ask)
+#   voice: B (a man speaks the model answer; otherwise a woman)
+#   check: de | ar | en ; see: kind/field/id | de | ar | en ; link: title | address
+# @tool name ; its lines follow: match = job: field id | de | ar | en | years | level | tags | field of content/learn/beruf ;
+#   case = de | ok or bad | ar | en | why ar | why en | why de ; ask = question | ar | en | model answer | tip ar | tip en | tip de ; cv and plan have no lines
 # The first answer of a question is the right one; the platform mixes them.
 
 @stage 1 | A2 | Verstehen und entscheiden | افهم وقرّر | Understand and decide
@@ -81,6 +83,7 @@ t.de: Sprich eine Minute: Wer bist du, welche Ausbildung möchtest du machen und
 t.ar: تكلّم دقيقة: من أنت، وأي Ausbildung تريد، ولماذا تناسبك؟
 t.en: Speak for one minute: who are you, which Ausbildung would you like to do and why does it suit you?
 need: Ich heiße; Ausbildung; weil
+voice: B
 model: Ich heiße Karim und komme aus Alexandria. Ich bin 22 Jahre alt und habe Abitur. Ich möchte eine Ausbildung als Elektroniker machen, weil ich gern mit den Händen arbeite und Technik mag. Zu Hause repariere ich oft Lampen und Steckdosen für meine Familie. Die Ausbildung dauert dreieinhalb Jahre. Danach möchte ich als Fachkraft arbeiten.
 check: Ich kenne den Unterschied zwischen dual und schulisch. | أعرف الفرق بين المزدوجة والمدرسية. | I know the difference between dual and school-based.
 check: Ich weiß, dass ich im Betrieb arbeite und in der Schule lerne. | أعرف أني أعمل في الشركة وأتعلّم في المدرسة. | I know that I work in the company and learn at school.
@@ -121,7 +124,7 @@ job: mfa | Medizinische Fachangestellte (MFA) | مساعد/ة الطبيب | med
 job: hotel | Hotelfachfrau / Hotelfachmann | الفندقة | hotel specialist | 3 | B1 | people lang shift | hotel
 job: koch | Köchin / Koch | الطبخ | cook | 3 | A2–B1 | hands shift body | koch
 job: elektro | Elektroniker/in | الكهرباء | electronics technician | 3,5 | B1 | hands tech body | elektro
-job: mecha | Mechatroniker/in | الميكاترونكس | mechatronics technician | 3,5 | B1 | hands tech logic | mechatronik
+job: mecha | Mechatroniker/in | الميكاترونكس | mechatronics technician | 3,5 | B1 | hands tech logic | elektro
 job: kfz | Kfz-Mechatroniker/in | ميكانيكا السيارات | car mechatronics technician | 3,5 | B1 | hands tech body | kfz
 job: it | Fachinformatiker/in | تقنية المعلومات | IT specialist | 3 | B1–B2 | tech logic office | it
 job: handel | Kaufleute im Einzelhandel / Verkäufer/in | البيع في المتاجر | retail sales | 3 (Verkäufer/in: 2) | B1 | people body | handel
@@ -203,6 +206,7 @@ p: Die Ausbildung beginnt am ersten September. | تبدأ الـ Ausbildung في
 p: Ich mache im Februar die B1-Prüfung. | سأؤدي امتحان B1 في فبراير. | I am taking the B1 exam in February.
 p: Bis wann kann ich mich bewerben? | حتى متى أستطيع أن أقدّم؟ | Until when can I apply?
 p: Meine Zeugnisse lasse ich gerade übersetzen. | شهاداتي الآن عند المترجم. | I am having my certificates translated at the moment.
+@tool plan
 @dialog
 who: A=Nour (lernt B1); B=Tarek (ihr Lehrer)
 sit.de: Nour möchte im September eine Ausbildung beginnen. Ihr Lehrer rechnet mit ihr den Zeitplan aus.

@@ -1,0 +1,153 @@
+# Stage 4: papers, visa, money. Format: see 1_verstehen.txt
+
+@stage 4 | B1 | Papiere, Visum und Geld | الأوراق والتأشيرة والمال | Papers, visa and money
+@unit az-papiere | A2 | Papiere vorbereiten | تجهيز الأوراق | Preparing your papers | b-vi-nachreichen
+goal: Ich weiß, welche Papiere ich brauche und in welcher Reihenfolge. | أعرف الأوراق التي أحتاجها وترتيبها. | I know which papers I need and in which order.
+goal: Ich kann beim Übersetzer und im Amt das Richtige sagen. | أعرف ماذا أقول عند المترجم وفي المكتب. | I can say the right thing at the translator's and at the office.
+info.de: Die Reihenfolge ist wichtig: (1) das Original besorgen, zum Beispiel Geburtsurkunde und Schulzeugnis; (2) im eigenen Land beglaubigen lassen, in Ägypten beim zuständigen Ministerium und beim Außenministerium; (3) legalisieren lassen, wenn die Botschaft das verlangt; (4) von einem anerkannten Übersetzer ins Deutsche übersetzen lassen. Wer zuerst übersetzt, bezahlt oft zweimal, weil die Stempel in der Übersetzung fehlen. Frag vorher die Stelle, die das Papier bekommt.
+info.ar: الترتيب مهم: (1) استخرج الأصل، مثل شهادة الميلاد والشهادة المدرسية؛ (2) وثّقه في بلدك، وفي مصر عند الوزارة المختصة ثم وزارة الخارجية؛ (3) صدّقه إذا طلبت السفارة ذلك؛ (4) ترجمه إلى الألمانية عند مترجم معتمد. من يترجم أولًا يدفع مرتين غالبًا، لأن الأختام لا تظهر في الترجمة. واسأل أولًا الجهة التي ستستلم الورقة.
+info.en: The order matters: (1) get the original, for example birth certificate and school certificate; (2) have it certified in your own country, in Egypt by the ministry responsible and the Foreign Ministry; (3) have it legalised if the embassy asks for it; (4) have it translated into German by a recognised translator. Whoever translates first often pays twice, because the stamps are missing from the translation. Ask the office that receives the paper beforehand.
+info.de: Lege drei Ordner an: Originale (sie bleiben bei dir), Kopien auf Papier und Scans als PDF. Dein Name muss überall gleich geschrieben sein wie im Pass. Eine einzige andere Schreibweise kann Wochen kosten.
+info.ar: اعمل ثلاثة ملفات: الأصول (تبقى معك)، ونسخ ورقية، ونسخ PDF. يجب أن يكون اسمك مكتوبًا في كل الأوراق كما في جواز السفر. اختلاف حرف واحد قد يكلّفك أسابيع.
+info.en: Make three folders: originals (they stay with you), paper copies and PDF scans. Your name must be spelled everywhere as in your passport. One single different spelling can cost weeks.
+info.de: Muss dein Schulabschluss anerkannt werden? Für die duale Ausbildung entscheidet meistens der Betrieb selbst, ob ihm dein Zeugnis reicht. Für Pflege und andere geregelte Ausbildungen prüft eine Behörde des Bundeslandes, ob dein Zeugnis gleichwertig ist. Frag die Schule, welche Stelle zuständig ist.
+info.ar: هل يجب الاعتراف بشهادتك المدرسية؟ في الـ Ausbildung المزدوجة تقرّر الشركة غالبًا بنفسها هل تكفيها شهادتك. أما التمريض والمسارات المنظَّمة فتفحص جهة في الولاية هل شهادتك معادلة. اسأل المدرسة عن الجهة المختصة.
+info.en: Does your school certificate have to be recognised? For a dual Ausbildung the company usually decides itself whether your certificate is enough. For nursing and other regulated training an authority of the federal state checks whether it is equivalent. Ask the school which office is responsible.
+fact: legalisation
+fact: zab
+fact: pflegezugang
+w: die Geburtsurkunde, -n | شهادة الميلاد | birth certificate
+w: beglaubigen | يوثّق | to certify
+w: der Stempel, - | الختم | stamp
+w: das Original, -e | الأصل | original
+w: der Reisepass, ⸚e | جواز السفر | passport
+w: gültig | ساري | valid
+w: die Übersetzung, -en | الترجمة | translation
+w: die Behörde, -n | الجهة الحكومية | authority
+p: Ich brauche eine beglaubigte Übersetzung ins Deutsche. | أحتاج ترجمة معتمدة إلى الألمانية. | I need a certified translation into German.
+p: Wann kann ich die Übersetzung abholen? | متى أستلم الترجمة؟ | When can I pick up the translation?
+p: Mein Name steht im Pass mit «y», nicht mit «i». | اسمي في الجواز بحرف y وليس i. | My name has a "y" in the passport, not an "i".
+@dialog
+who: A=Mona (möchte eine Ausbildung machen); B=Herr Fathy (Übersetzer)
+sit.de: Mona bringt ihre Papiere zu einem Übersetzer. Sie spricht zur Übung Deutsch mit ihm.
+sit.ar: منى تأخذ أوراقها إلى مترجم، وتتكلّم معه بالألمانية للتدريب.
+sit.en: Mona takes her papers to a translator. She speaks German with him for practice.
+A: Guten Tag. Ich möchte mein Schulzeugnis und meine Geburtsurkunde übersetzen lassen.
+B: Gern. Sind die Papiere schon beglaubigt?
+A: Das Zeugnis ja. Die Geburtsurkunde hat noch keinen Stempel vom Außenministerium.
+B: Dann warten wir mit der Geburtsurkunde. Der Stempel muss auch in der Übersetzung stehen.
+A: Ach so, das wusste ich nicht. Wie lange brauchen Sie für das Zeugnis?
+B: Drei Arbeitstage. Am Donnerstag können Sie es abholen.
+A: Gut. Bitte schreiben Sie meinen Namen genau wie im Pass: Youssef mit «Y».
+B: Natürlich. Geben Sie mir bitte eine Kopie vom Pass.
+A: Hier, bitte. Bekomme ich das Original heute wieder mit?
+B: Ja, ich mache nur einen Scan. Das Original geben Sie nie aus der Hand.
+q: Was fehlt auf der Geburtsurkunde? | ein Stempel | das Datum | der Name | «… hat noch keinen Stempel vom Außenministerium.» | The stamp of the Foreign Ministry is missing. | «… hat noch keinen Stempel vom Außenministerium.»
+q: Warum übersetzt Herr Fathy sie noch nicht? | Der Stempel muss in der Übersetzung stehen. | Er hat keine Zeit. | Mona hat kein Geld dabei. | الختم يجب أن يظهر في الترجمة أيضًا، فالتوثيق أولًا. | The stamp has to appear in the translation too, so certification comes first. | Der Stempel muss auch in der Übersetzung stehen.
+q: Warum gibt Mona eine Kopie vom Pass ab? | Der Name soll gleich geschrieben sein. | Sie möchte einen neuen Pass. | Sie fliegt am Donnerstag. | حتى يُكتب الاسم كما في الجواز تمامًا. | So that the name is spelled exactly as in the passport. | Damit der Name genau wie im Pass geschrieben wird.
+@write A2 | Eine Anfrage an den Übersetzer
+t.de: Schreib einem Übersetzer: Welche Papiere hast du? Was sollen sie dort machen? Bis wann brauchst du sie? Frag nach dem Preis.
+t.ar: اكتب إلى مترجم: ما الأوراق التي عندك؟ ماذا تريد منه؟ متى تحتاجها؟ واسأل عن السعر.
+t.en: Write to a translator: which papers do you have? What should they do? By when do you need them? Ask for the price.
+words: 40–80
+need: übersetzen; brauche; kostet
+model: Sehr geehrte Damen und Herren, ich möchte mein Schulzeugnis und meine Geburtsurkunde ins Deutsche übersetzen lassen. Beide Papiere sind schon beglaubigt. Ich brauche die Übersetzung bis zum 20. März für mein Visum. Wie viel kostet sie, und wie lange dauert es? Im Anhang finden Sie Scans und eine Kopie von meinem Pass. Mit freundlichen Grüßen Mona Youssef
+check: Mein Pass ist noch lange genug gültig, auch nach dem Beginn. | جواز سفري ساري لمدة كافية بعد بداية التدريب أيضًا. | My passport is valid long enough, also after the start.
+check: Mein Name ist in allen Papieren gleich geschrieben. | اسمي مكتوب بالشكل نفسه في كل الأوراق. | My name is spelled the same in all papers.
+check: Originale, Kopien und Scans liegen getrennt. | الأصول والنسخ وملفات PDF منفصلة. | Originals, copies and scans are kept apart.
+see: beruf/visum/b-vi-nachreichen | Dialog: Ein Dokument fehlt | حوار: ورقة ناقصة | Dialogue: a document is missing
+
+@unit az-visum | B1 | Das Visum Schritt für Schritt | التأشيرة خطوة بخطوة | The visa step by step | b-vi-schalter
+goal: Ich kenne die Schritte vom Vertrag bis zur Einreise. | أعرف الخطوات من العقد إلى السفر. | I know the steps from the contract to entering Germany.
+goal: Ich erkläre am Schalter ruhig, was ich vorhabe. | أشرح عند الشباك بهدوء ماذا أنوي. | I explain calmly at the counter what I plan to do.
+info.de: Die Schritte: (1) Vertrag unterschrieben. (2) Aktuelles Merkblatt deiner Botschaft herunterladen; nur diese Liste zählt. (3) Antrag ausfüllen, online oder auf Papier, wie es das Merkblatt sagt. (4) Termin buchen, beim Dienstleister oder in der Botschaft. (5) Mit allen Papieren hingehen, Fingerabdrücke und Foto. (6) Die Botschaft fragt die Bundesagentur für Arbeit und oft die Ausländerbehörde. (7) Visum abholen und jede Angabe prüfen. (8) Einreisen, anmelden, den Aufenthaltstitel beantragen.
+info.ar: الخطوات: (1) توقيع العقد. (2) تنزيل النشرة الحالية من موقع سفارتك، فهذه القائمة وحدها هي المعتمدة. (3) تعبئة الطلب، عبر الإنترنت أو على ورق كما تقول النشرة. (4) حجز موعد عند شركة الخدمات أو في السفارة. (5) الذهاب بكل الأوراق، والبصمات والصورة. (6) تسأل السفارة وكالة العمل الألمانية وغالبًا مكتب الأجانب. (7) استلام التأشيرة ومراجعة كل بيان فيها. (8) السفر، ثم تسجيل العنوان، ثم طلب الإقامة.
+info.en: The steps: (1) contract signed. (2) Download your embassy's current leaflet; only that list counts. (3) Fill in the application, online or on paper as the leaflet says. (4) Book an appointment, at the service provider or the embassy. (5) Go with all papers; fingerprints and photo. (6) The embassy asks the Federal Employment Agency and often the foreigners' office. (7) Collect the visa and check every detail. (8) Enter Germany, register, apply for the residence permit.
+info.de: Meistens gehören in die Mappe: Pass, Antrag, Fotos, Ausbildungsvertrag, Lebenslauf, ein kurzes Motivationsschreiben, Schulzeugnis, Deutschzertifikat, Nachweis über Geld und Wohnung, Krankenversicherung für die Reise. Die genaue Liste ist je nach Land anders. Gib nie ein falsches oder unvollständiges Papier ab: Sag offen, was fehlt und wann es kommt.
+info.ar: يحتوي الملف غالبًا على: الجواز، والطلب، والصور، وعقد الـ Ausbildung، والسيرة الذاتية، وخطاب دافع قصير، والشهادة المدرسية، وشهادة الألماني، وإثبات المال والسكن، وتأمين صحي للسفر. القائمة الدقيقة تختلف حسب البلد. لا تقدّم أبدًا ورقة غير صحيحة، وقل بصراحة ما الناقص ومتى يصل.
+info.en: The folder usually contains: passport, application, photos, training contract, CV, a short motivation letter, school certificate, German certificate, proof of money and housing, health insurance for the journey. The exact list differs by country. Never hand in a false paper: say openly what is missing and when it will come.
+info.de: Kommt eine Ablehnung, lies den Grund genau. Man kann einen neuen, besseren Antrag stellen oder gegen den Bescheid klagen; die Frist steht im Brief. Flug und Wohnung buchst du erst fest, wenn das Visum im Pass ist.
+info.ar: إذا جاء رفض فاقرأ السبب بدقة. يمكنك تقديم طلب جديد أفضل أو رفع دعوى ضد القرار، والمهلة مكتوبة في الخطاب. لا تحجز الطيران والسكن حجزًا نهائيًا إلا بعد أن تكون التأشيرة في الجواز.
+info.en: If you are refused, read the reason carefully. You can make a new and better application or take the decision to court; the deadline is in the letter. Book flight and flat firmly only when the visa is in your passport.
+fact: deutschb1
+fact: visumgebuehr
+fact: zustimmung
+fact: fachkraeftev
+fact: platzsuche
+fact: neben20
+w: das Merkblatt, ⸚er | النشرة الرسمية | leaflet
+w: der Antrag, ⸚e | الطلب | application
+w: der Termin, -e | الموعد | appointment
+w: der Nachweis, -e | الإثبات | proof
+w: die Zustimmung, -en | الموافقة | approval
+w: die Ablehnung, -en | الرفض | refusal
+w: einreisen | يدخل البلد | to enter the country
+w: vollständig | كامل | complete
+p: Meine Unterlagen sind vollständig. | أوراقي كاملة. | My documents are complete.
+p: Das Original meines Zeugnisses habe ich dabei. | أصل شهادتي معي. | I have the original of my certificate with me.
+p: Nach der Ausbildung möchte ich als Fachkraft im Betrieb arbeiten. | بعد الـ Ausbildung أريد أن أعمل متخصصًا في الشركة. | After the training I would like to work in the company as a skilled worker.
+@read Warum Hanas Antrag schnell fertig war
+text: Hana hat ihren Vertrag am 3. April bekommen. Am selben Tag hat sie das Merkblatt der Botschaft geladen und jede Zeile abgehakt. Ein Punkt fehlte: der Nachweis über die Wohnung. Ihr Betrieb hat ihr eine Bestätigung für das Personalzimmer geschickt.
+text: Zum Termin am 28. April ist sie mit allen Originalen und je zwei Kopien gekommen, in der Reihenfolge des Merkblatts. Am Schalter hat man sie gefragt, warum sie diesen Beruf lernt und wer ihre Kosten bezahlt. Sie hat ruhig mit zwei kurzen Sätzen geantwortet.
+text: Ihr Freund Samir hatte den gleichen Betrieb. Er hat eine alte Liste aus einer Facebook-Gruppe benutzt. Drei Papiere fehlten, und er musste auf einen neuen Termin warten.
+q: Welches Papier fehlte Hana zuerst? | der Nachweis über die Wohnung | der Vertrag | das Deutschzertifikat | «Ein Punkt fehlte: der Nachweis über die Wohnung.» | The proof of housing was missing. | «Ein Punkt fehlte: der Nachweis über die Wohnung.»
+q: Wie hat sie ihre Papiere sortiert? | wie im Merkblatt | nach dem Alphabet | nach dem Datum | «in der Reihenfolge des Merkblatts» | In the order of the leaflet. | «in der Reihenfolge des Merkblatts»
+q: Was war Samirs Fehler? | Er hat eine alte Liste benutzt. | Er hatte keinen Betrieb. | Er hat zu viele Papiere gebracht. | استخدم قائمة قديمة من مجموعة على فيسبوك بدل النشرة الرسمية. | He used an old list from a Facebook group instead of the official leaflet. | Er hat eine alte Liste aus einer Facebook-Gruppe benutzt.
+@say B1 | Am Schalter
+t.de: «Was möchten Sie in Deutschland machen, und was kommt danach?» Antworte in einer Minute: Beruf, Betrieb, Dauer, Geld, Plan nach der Prüfung.
+t.ar: «Was möchten Sie in Deutschland machen, und was kommt danach?» أجب في دقيقة: المهنة، والشركة، والمدة، والمال، والخطة بعد الامتحان.
+t.en: "Was möchten Sie in Deutschland machen, und was kommt danach?" Answer in one minute: occupation, company, length, money, plan after the exam.
+need: Ausbildung; Vergütung; danach
+model: Ich möchte eine Ausbildung zur Pflegefachfrau im Klinikum Kassel machen. Sie beginnt am ersten September und dauert drei Jahre. Das Klinikum zahlt mir jeden Monat eine Vergütung, davon kann ich leben. Ein Zimmer habe ich im Wohnheim des Klinikums. Deutsch habe ich bis B2 gelernt. Nach der Prüfung möchte ich dort als Fachkraft arbeiten, und danach vielleicht eine Weiterbildung machen.
+check: Ich habe das aktuelle Merkblatt meiner Botschaft, nicht eine Liste von anderen. | عندي النشرة الحالية من سفارتي، لا قائمة من آخرين. | I have my embassy's current leaflet, not somebody else's list.
+check: Alle Papiere sind in der Reihenfolge des Merkblatts sortiert. | كل الأوراق مرتّبة كما في النشرة. | All papers are sorted in the order of the leaflet.
+check: Ich kann in zwei Sätzen sagen, wer meine Kosten bezahlt. | أستطيع أن أقول في جملتين من يدفع تكاليفي. | I can say in two sentences who pays my costs.
+see: beruf/visum/b-vi-schalter | Dialog: Am Schalter der Botschaft | حوار: عند شباك السفارة | Dialogue: at the embassy counter
+see: interview/visum | Interview-Simulator: Gespräch in der Botschaft | محاكي المقابلات: مقابلة السفارة | Interview simulator: embassy interview
+link: Botschaft Kairo: Merkblatt Ausbildung (PDF, Stand August 2026) | https://kairo.diplo.de/resource/blob/2696788/06a131acd8f3decec65eed258466fa73/260818-aufnahme-einer-ausbildung-oder-ausbildungsplatzsuche-deu-data.pdf
+link: Auslandsportal des Auswärtigen Amts | https://digital.diplo.de/visa
+
+@unit az-geld | B1 | Geld und Kosten | المال والتكاليف | Money and costs | b-az-abrechnung
+goal: Ich weiß, was vom Bruttolohn übrig bleibt. | أعرف كم يبقى من الراتب بعد الخصومات. | I know what is left of my gross pay.
+goal: Ich habe einen Plan für die ersten zwei Monate. | عندي خطة للشهرين الأولين. | I have a plan for the first two months.
+info.de: Vor der Reise bezahlst du vieles selbst: Deutschkurs und Prüfung, Übersetzungen und Beglaubigungen, Visum und Service, Flug. Schreib jede Ausgabe mit dem echten Preis in eine Liste. Für das Visum musst du zeigen, dass dein Leben bezahlt ist: durch die Vergütung oder, wenn sie nicht reicht, zum Beispiel durch ein Sperrkonto für die Differenz.
+info.ar: قبل السفر تدفع أشياء كثيرة بنفسك: الدورة والامتحان، والترجمة والتوثيق، والتأشيرة والخدمة، والطيران. اكتب كل مصروف بسعره الحقيقي في قائمة. وللتأشيرة يجب أن تثبت أن معيشتك مضمونة: بالراتب، أو إذا لم يكفِ فمثلًا بحساب مغلق (Sperrkonto) للفرق.
+info.en: Before you travel you pay for many things yourself: German course and exam, translations and certifications, visa and service, flight. Write every expense with its real price in a list. For the visa you must show that your living costs are covered: by your pay or, if that is not enough, for example by a blocked account for the difference.
+info.de: Die Vergütung kommt am Ende des Monats. Du brauchst also Geld für die ersten vier bis sechs Wochen: Miete, Kaution, Essen, Fahrkarte, Bettwäsche. Vom Bruttolohn gehen Beiträge für Kranken-, Pflege-, Renten- und Arbeitslosenversicherung ab. Bei einer kleinen Vergütung sind das etwa 20 Prozent; Lohnsteuer kommt meist erst bei höherem Einkommen dazu.
+info.ar: يصل الراتب في نهاية الشهر. لذلك تحتاج مالًا لأول أربعة إلى ستة أسابيع: الإيجار، والتأمين، والطعام، وتذكرة المواصلات، والفراش. ويُخصم من الراتب الإجمالي تأمين الصحة والرعاية والمعاش والبطالة، وهو حوالي 20 في المئة في الراتب الصغير. أما ضريبة الدخل فتأتي غالبًا عند دخل أعلى.
+info.en: Your pay comes at the end of the month. So you need money for the first four to six weeks: rent, deposit, food, ticket, bedding. From your gross pay, contributions for health, care, pension and unemployment insurance are deducted. With small pay that is about 20 per cent; income tax usually only comes with higher income.
+fact: mindest27
+fact: schnitt
+fact: lebensdual
+fact: lebensschule
+fact: lebens27
+fact: bab
+fact: kaution
+fact: dticket
+fact: rundfunk
+w: die Ausgabe, -n | المصروف | expense
+w: die Miete, -n | الإيجار | rent
+w: die Kaution, -en | مبلغ التأمين | deposit
+w: das Sperrkonto, -konten | الحساب المغلق | blocked account
+w: überweisen | يحوّل | to transfer
+w: sparen | يدّخر | to save
+w: abziehen | يخصم | to deduct
+p: Wie hoch ist die Miete mit Nebenkosten? | كم الإيجار مع التكاليف الإضافية؟ | How much is the rent including extra costs?
+p: Wann wird die Vergütung überwiesen? | متى يُحوَّل الراتب؟ | When is the pay transferred?
+@read Yusufs Monat
+text: Yusuf bekommt im zweiten Jahr 1.150 Euro brutto. Auf seinem Konto sind davon etwa 920 Euro. Sein Zimmer in einer WG kostet 390 Euro mit Nebenkosten. Für Essen braucht er ungefähr 230 Euro, für das Ticket 67 Euro und für Handy und Internet 25 Euro.
+text: Den Rundfunkbeitrag teilen sich die drei Leute in der WG. Nach allen festen Kosten bleiben ihm rund 200 Euro. Davon spart er jeden Monat 80 Euro für den Flug nach Hause.
+text: «Im ersten Monat war es eng», sagt er. «Die Kaution, das Bett und die ersten drei Wochen ohne Geld. Zum Glück hatte ich 1.500 Euro gespart.»
+q: Warum sind nur 920 Euro auf dem Konto? | Die Sozialversicherung wird abgezogen. | Er hat zu wenig gearbeitet. | Er bezahlt die Schule. | 1150 قبل الخصم (brutto)، وتُخصم التأمينات الاجتماعية فيبقى 920 (netto). | Social insurance is deducted from the gross pay. | Vom Bruttolohn gehen die Beiträge zur Sozialversicherung ab.
+q: Wie viel kosten Zimmer und Essen zusammen? | 620 Euro | 390 Euro | 710 Euro | 390 + 230 = 620. | 390 + 230 = 620. | 390 + 230 = 620.
+q: Warum war der erste Monat schwer? | Er hatte hohe Kosten und noch keine Vergütung. | Er war krank. | Er hatte keine Wohnung. | التأمين والسرير وثلاثة أسابيع بلا راتب. | Deposit, bed and three weeks without pay. | Kaution, Bett und drei Wochen ohne Geld.
+q: Die Zahlen in diesem Text sind … | ein Beispiel; die Miete ist je nach Stadt sehr verschieden. | für alle Städte gleich. | vom Staat festgelegt. | هذه أرقام مثال، والإيجار يختلف كثيرًا حسب المدينة. | They are an example; rents differ a lot from town to town. | Das ist ein Beispiel. Die Miete ist in jeder Stadt anders.
+@say B1 | Mein Geldplan
+t.de: Erkläre in einer Minute, wie viel du bekommst, was du jeden Monat bezahlst und wie du die ersten Wochen schaffst.
+t.ar: اشرح في دقيقة كم ستأخذ، وماذا تدفع كل شهر، وكيف تدبّر الأسابيع الأولى.
+t.en: Explain in one minute how much you get, what you pay every month and how you manage the first weeks.
+need: Monat; Miete; gespart
+model: Im ersten Jahr bekomme ich etwa tausend Euro brutto im Monat, netto sind das ungefähr achthundert. Die Miete für mein Zimmer ist dreihundertfünfzig Euro. Dazu kommen Essen, Fahrkarte und Handy. Für den Anfang habe ich eintausendfünfhundert Euro gespart, weil die erste Vergütung erst am Ende des Monats kommt. So schaffe ich auch die Kaution.
+check: Ich habe eine Liste mit allen Kosten vor der Reise. | عندي قائمة بكل التكاليف قبل السفر. | I have a list of all costs before the journey.
+check: Ich habe Geld für die ersten sechs Wochen. | عندي مال لأول ستة أسابيع. | I have money for the first six weeks.
+see: beruf/azubi/b-az-abrechnung | Dialog: Die Gehaltsabrechnung verstehen | حوار: فهم كشف الراتب | Dialogue: understanding the payslip

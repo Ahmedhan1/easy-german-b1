@@ -4,6 +4,7 @@
   content/learn/reading.txt + content/learn/lex.tsv  ->  public/learn/reading.json
   content/learn/*.json (exams, writing, fun, listening, speaking)         ->  checked and copied to public/learn/
   content/learn/beruf/*.txt (Ausbildung centre, format in pflege.txt) ->  public/learn/beruf.json
+  content/learn/azubi/*.txt (the course "Your way to an Ausbildung")  ->  "way" in public/learn/beruf.json
 
   python3 tools/learn_build.py            build; stops if a word of a reading text has no dictionary entry
   python3 tools/learn_build.py --missing  only list the words that still need an entry in lex.tsv
@@ -152,7 +153,7 @@ def main():
     assert list(WT) == ["A1", "A2", "B1", "B2", "C1"] and min(map(len, WT.values())) >= 6, {k: len(v) for k, v in WT.items()}
     json.dump(WT, open(os.path.join(OUT, "..", "app", "watch.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     print("grammar.json ok:", len(G), "topics,", sum(len(g["q"]) for g in G), "exercises,", sum(len(g["v"]) for g in G), "videos,", sum(1 for g in G if not g["v"]), "without video")
-    B = read_beruf(); json.dump(B, open(os.path.join(OUT, "beruf.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    B = read_beruf(); B["way"] = read_way(); json.dump(B, open(os.path.join(OUT, "beruf.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     print("beruf.json ok:", len(B["fields"]), "fields,", sum(len(f["units"]) for f in B["fields"]), "dialogues,", sum(len(f["w"]) for f in B["fields"]), "words")
 
 
@@ -380,6 +381,97 @@ def read_beruf():
     ids = [u["id"] for f in fields for u in f["units"] + f["tasks"]]
     assert len(ids) == len(set(ids)), "duplicate unit id"
     return {"fields": fields}
+
+
+VOICE = {"A": "C", "B": "D"}
+def read_way():
+    """content/learn/azubi/*.txt -> the course "Your way to an Ausbildung" (format: 1_verstehen.txt); stops on a malformed line."""
+    d, where = os.path.join(SRC, "azubi"), ""
+    def row(text, k):
+        p = [x.strip() for x in text.split(" | ")]
+        if len(p) != k or not all(p): sys.exit(f"{where}: {k} parts expected: {text}")
+        return p
+    tri = lambda de, ar, en: {"de": de, "ar": ar, "en": en}
+    facts = {}
+    for n, ln in enumerate(open(os.path.join(d, "facts.txt"), encoding="utf-8"), 1):
+        if not ln.strip() or ln.startswith("#"): continue
+        where = f"facts.txt:{n}"
+        id_, state, date, de, ar, en, src, url = row(ln.strip(), 8)
+        if state not in ("open", "seen", "open-question") or not re.match(r"\d{4}-\d\d-\d\d$", date) or not url.startswith("https://") or id_ in facts:
+            sys.exit(f"{where}: state, date, address or name")
+        facts[id_] = {"s": state, "d": date, "t": tri(de, ar, en), "src": src, "url": url}
+    stages, units, unit, part = [], [], None, None
+    for fn in sorted(os.listdir(d)):
+        if fn == "facts.txt" or not fn.endswith(".txt"): continue
+        for n, ln in enumerate(open(os.path.join(d, fn), encoding="utf-8"), 1):
+            ln = ln.strip()
+            if not ln or ln.startswith("#"): continue
+            where = f"{fn}:{n}"
+            if ln.startswith("@stage "):
+                _, lv, de, ar, en = row(ln[7:], 5); stages.append({"lv": lv, "t": tri(de, ar, en), "units": []}); continue
+            if ln.startswith("@unit "):
+                id_, lv, de, ar, en, img = row(ln[6:], 6)
+                unit = part = {"id": id_, "lv": lv, "t": tri(de, ar, en), "img": img, "goals": [], "info": {"de": [], "ar": [], "en": []}, "facts": [],
+                               "w": [], "p": [], "checks": [], "see": [], "links": [], "tools": []}
+                units.append(unit); stages[-1]["units"].append(id_); continue
+            if ln == "@dialog":
+                part = unit["talk"] = {"id": id_ + "-d", "lv": unit["lv"], "t": unit["t"]["de"], "who": {}, "sit": {}, "lines": [], "words": unit["w"], "q": []}; continue
+            if ln.startswith("@read "):
+                part = unit["read"] = {"id": id_ + "-r", "t": ln[6:].strip(), "text": [], "q": []}; continue
+            if ln.startswith("@write "):
+                lv, t = row(ln[7:], 2); part = unit["write"] = {"id": id_ + "-w", "lv": lv, "t": t, "task": {}, "need": [], "model": ""}; continue
+            if ln.startswith("@say "):
+                lv, t = row(ln[5:], 2)
+                part = unit["say"] = {"id": id_ + "-s", "lv": lv, "title": t, "kind": "monolog", "exam": lv, "t": {}, "prep": [], "phr": unit["p"], "who": {"A": "Beispiel"}, "lines": [], "need": []}; continue
+            if ln.startswith("@tool "):
+                part = {"k": ln[6:].strip(), "rows": []}; unit["tools"].append(part)
+                if part["k"] not in ("match", "case", "ask", "cv", "plan"): sys.exit(f"{where}: unknown tool")
+                continue
+            k, _, v = ln.partition(":"); v = v.strip()
+            if k == "goal": unit["goals"].append(tri(*row(v, 3)))
+            elif k == "check": unit["checks"].append(tri(*row(v, 3)))
+            elif k.startswith("info.") and k[5:] in ("de", "ar", "en"): unit["info"][k[5:]].append(v)
+            elif k == "fact":
+                if v not in facts: sys.exit(f"{where}: no such fact: {v}")
+                unit["facts"].append(v)
+            elif k in ("w", "p"): unit[k].append(row(v, 3))
+            elif k == "see": to, *t = row(v, 4); unit["see"].append({"to": to.split("/"), "t": tri(*t)})
+            elif k == "link": unit["links"].append(row(v, 2))
+            elif k == "who": part["who"] = dict(x.strip().split("=", 1) for x in v.split(";"))
+            elif k.startswith("sit.") or (k == "t.de" and "task" in part) or (k.startswith("t.") and ("task" in part or "t" in part)):
+                (part["sit"] if k.startswith("sit.") else part["task"] if "task" in part else part["t"])[k.split(".")[1]] = v
+            elif k in ("A", "B"): part["lines"].append([k, v])
+            elif k == "text": part["text"].append(v)
+            elif k == "q":
+                q, a, b, c, ar, en, de = row(v, 7); part["q"].append([q, [a, b, c], 0, tri(de, ar, en)])
+            elif k == "words": part["words"] = [int(x) for x in v.split("–")]
+            elif k == "need": part["need"] = [x.strip() for x in v.split(";")]
+            elif k == "voice": part["who"] = {v: "Beispiel"}
+            elif k == "model":
+                if "lines" in part: part["lines"] = [[next(iter(part["who"])), v]]; part["prep"] = part["need"]
+                else: part["model"] = v
+            elif k == "job": i, de, ar, en, years, lv, tags, f = row(v, 8); part["rows"].append({"id": i, "t": tri(de, ar, en), "years": years, "lv": lv, "tags": tags.split(), "f": f})
+            elif k == "case":
+                de, ok, ar, en, xa, xe, xd = row(v, 7)
+                if ok not in ("ok", "bad"): sys.exit(f"{where}: ok or bad")
+                part["rows"].append({"t": tri(de, ar, en), "ok": ok == "ok", "x": tri(xd, xa, xe)})
+            elif k == "ask": q, ar, en, model, xa, xe, xd = row(v, 7); part["rows"].append({"t": tri(q, ar, en), "model": model, "x": tri(xd, xa, xe)})
+            else: sys.exit(f"{where}: unknown line: {ln}")
+    for u in units:
+        i = u["info"]
+        assert len(i["de"]) == len(i["ar"]) == len(i["en"]) >= 2 and len(u["goals"]) >= 2 and len(u["checks"]) >= 2 and len(u["w"]) >= 5, u["id"]
+        for x in (u.get("talk"), u.get("read")):
+            if x: assert len(x["q"]) >= 3 and all(len(set(q[1])) == 3 for q in x["q"]), x["id"]
+        for x in (u.get("write"), u.get("say")):
+            if x:
+                t, model = x.get("task") or x["t"], x.get("model") or x["lines"][0][1]
+                assert set(t) == {"de", "ar", "en"} and all(w.lower() in model.lower() for w in x["need"]), x["id"] + ": the model must contain every required word"
+            if x and "words" in x: assert x["words"][0] <= len(x["model"].split()) <= x["words"][1] + 10, f'{x["id"]}: the model has {len(x["model"].split())} words'
+        for x in (u.get("talk"), u.get("say")):   # spoken by the second woman and man, whose recordings lie on the books host (one site holds 20,000 files)
+            if x:
+                x["who"] = {VOICE[k]: v for k, v in x["who"].items()}
+                x["lines"] = [[VOICE[k], v] for k, v in x["lines"]]
+    return {"stages": stages, "units": units, "facts": facts}
 
 
 if __name__ == "__main__":
