@@ -143,6 +143,9 @@ for name in ("book_grammar.json", "book_texts.json"):
 views = json.load(open(os.path.join(HERE, "book_views.json"), encoding="utf-8"))
 B1 += [(int(ep), (*W2, int(i), "t"), None, t) for ep, when in views["B1"].items() for i, t in when.items()]
 KV_ONLY += [(film, (*W2, int(i), "t"), None, t) for film, when in views["KV_ONLY"].items() for i, t in when.items()]
+# the first viewing asks what the film is about. Where one line proves the answer, it is shown as the explanation; "at" and not "t", so that
+# no button leads to it before the answer
+KV_ONLY += [(film, ("viewing_tasks", "first_watch", "items", int(i), "at"), None, t) for film, when in views["FIRST"].items() for i, t in when.items()]
 
 def bare(s): return re.sub(r"\s+", " ", re.sub(r"""[.!?,;:„“"'’]""", "", s.lower())).strip()
 
@@ -206,7 +209,7 @@ export const tellScenes = (chapters) => {
       return s && "Im Film bei " + mmss(t) + ": „" + (s.length > 2 * SCENE ? s.slice(0, 2 * SCENE).replace(/\\s+\\S*$/, "") + " …" : s) + "“";
     };
     const tell = (x, t) => { const s = scene(+t); if (s) { x.explain = s; n++; } };
-    for (const k of ["first_watch", "second_watch"]) for (const x of (c.viewing_tasks && c.viewing_tasks[k] && c.viewing_tasks[k].items) || []) if (!x.explain && x.t != null) tell(x, x.t);
+    for (const k of ["first_watch", "second_watch"]) for (const x of (c.viewing_tasks && c.viewing_tasks[k] && c.viewing_tasks[k].items) || []) if (!x.explain && (x.t ?? x.at) != null) tell(x, x.t ?? x.at);
     for (const e of c.exercises || []) for (const x of e.items || []) { const m = /^t (\\d+)$/.exec(x.explain || ""); if (m) tell(x, m[1]); }
   }
   return n;
