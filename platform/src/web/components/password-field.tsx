@@ -51,7 +51,7 @@ export function PasswordField({ hint, ...field }: Omit<ComponentProps<typeof Fie
           aria-controls={field.id}
           aria-pressed={isShown}
           onClick={() => setShown(!isShown)}
-          className="inline-flex min-h-11 cursor-pointer items-center gap-1.5 px-3 text-[14px] font-semibold text-navy"
+          className="inline-flex min-h-11 cursor-pointer items-center gap-1.5 border-0 bg-transparent px-3 text-[14px] font-semibold text-navy"
         >
           <Icon aria-hidden className="size-4.5" />
           <span>
