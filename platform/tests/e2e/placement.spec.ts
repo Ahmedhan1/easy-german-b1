@@ -64,7 +64,7 @@ test("the whole test: audio, writing, a recording, and the result goes to the tr
   const upload = page.waitForResponse((response) => response.url().includes("/api/upload"));
   await form.getByRole("button", { name: "Send to trainer" }).click();
   expect((await upload).ok()).toBe(true);
-  await expect(page.locator("#app h1")).toContainText("Sent to the certified trainer", { timeout: 20_000 });
+  await expect(page.locator("#app h1")).toContainText("Sent to a trainer", { timeout: 20_000 });
 
   await page.goto("/test/?lang=en");
   await expect(page.locator("#plPend")).toBeVisible();
