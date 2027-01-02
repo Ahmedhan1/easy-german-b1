@@ -25,7 +25,7 @@ Schmidt		Name	شميت (اسم عائلة)	Schmidt (surname)
 singen		Verb: er singt, sang, hat gesungen	يغني	to sing
 Syrien		(das) Syrien	سوريا	Syria
 Tarek		Name	طارق	Tarek (man's name)
-wünschen	wünscht	wünschen, wünscht, hat gewünscht	يتمنى	to wish
+wünschen	wünscht	Verb: er wünscht, wünschte, hat gewünscht	يتمنى	to wish
 Yasmin		Name	ياسمين	Yasmin (woman's name)
 Zuhause		das Zuhause (Sg.)	البيت / الوطن	home
 zwölfte			الثاني عشر	twelfth
@@ -49,7 +49,7 @@ Nürnberg			نورنبرغ	Nuremberg
 Platz		der Platz, die Plätze	المكان / الكرسي	place, seat
 pünktlich			في الموعد	punctual, on time
 reservieren	reserviert	Verb: er reserviert, reservierte, hat reserviert	يحجز	to reserve
-sehen	sieht	sehen, sieht, hat gesehen	يرى	to see
+sehen	sieht	Verb: er sieht, sah, hat gesehen	يرى	to see
 Sitzplatz		der Sitzplatz, die Sitzplätze	المقعد (في القطار)	seat
 Student		der Student, -en	الطالب (جامعة)	student
 U-Bahn		die U-Bahn, -en	المترو	underground
@@ -85,7 +85,7 @@ Lippe	Lippen	die Lippe, -n	الشفة	lip
 manches			بعض الأشياء	some things
 Mittagspause		die Mittagspause, -n	استراحة الغداء	lunch break
 Montagmorgen		der Montagmorgen, -	صباح الاثنين	Monday morning
-nachfragen	nachzufragen	nachfragen, fragt nach, hat nachgefragt	يعاود السؤال / يستفسر	to ask again
+nachfragen	nachzufragen	Verb: er fragt nach, fragte nach, hat nachgefragt (bei + Dat.)	يعاود السؤال / يستفسر	to ask again
 Nachricht		die Nachricht, -en	الرسالة / الخبر	message, news
 Pate		der Pate, -n	المرشد / الراعي	mentor, godparent
 Rania	Ranias	Name	رانيا	Rania (woman's name)
@@ -98,7 +98,7 @@ statt		+ Genitiv / statt … zu	بدل	instead of
 Team-Chat		der Team-Chat, -s	محادثة الفريق	team chat
 Telefonkurs		der Telefonkurs, -e	دورة مكالمات	telephone course
 Thomas		Name	توماس	Thomas (man's name)
-verbringen		verbringen, verbringt, hat verbracht	يقضي (وقتًا)	to spend (time)
+verbringen		Verb: er verbringt, verbrachte, hat verbracht	يقضي (وقتًا)	to spend (time)
 wohlfühlen	wohlfühle	Verb: er fühlt sich wohl, fühlte sich wohl, hat sich wohlgefühlt	يشعر بالراحة	to feel comfortable
 zufrieden			راضٍ	satisfied
 Zugangskarte		die Zugangskarte, -n	بطاقة الدخول	access card
@@ -123,15 +123,15 @@ einteilen		Verb: er teilt ein, teilte ein, hat eingeteilt	يقسّم / ينظّ�
 empfinden		Verb: er empfindet, empfand, hat empfunden	يشعر / يرى	to feel, to perceive
 entschuldigen	entschuldigen,entschuldigt	Verb: er entschuldigt sich, entschuldigte sich, hat sich entschuldigt (für + Akk., bei + Dat.)	يعتذر	to apologise
 erreichen	erreicht	Verb: er erreicht, erreichte, hat erreicht	يصل إلى	to reach
-erscheinen		erscheinen, erscheint, ist erschienen	يحضر / يظهر	to appear
+erscheinen		Verb: er erscheint, erschien, ist erschienen	يحضر / يظهر	to appear
 erwarten	erwartet	Verb: er erwartet, erwartete, hat erwartet	يتوقع	to expect
 Fahrplan		der Fahrplan, die Fahrpläne	جدول المواعيد	timetable
 Fernverkehr		der Fernverkehr (Sg.)	قطارات المسافات الطويلة	long-distance transport
-flexibel	Flexibles		مرن	flexible
-führen		führen, führt, hat geführt	يؤدي إلى / يقود	to lead
+flexibel	Flexibles	Adjektiv	مرن	flexible
+führen		Verb: er führt, führte, hat geführt	يؤدي إلى / يقود	to lead
 Geschenk	Geschenke	das Geschenk, -e	الهدية	present
 Gesellschaft		die Gesellschaft, -en	المجتمع	society
-gesellschaftlich	gesellschaftliche		اجتماعي	social
+gesellschaftlich	gesellschaftliche	Adjektiv	اجتماعي	social
 Hauptaussage		die Hauptaussage, -n	الفكرة الأساسية	main message
 hierzulande			هنا في هذا البلد	in this country
 höflich			مؤدب	polite
@@ -162,9 +162,9 @@ Symbol		das Symbol, -e	الرمز	symbol
 tatsächlich	Tatsächlich		فعلًا	actually, indeed
 Terminkalender		der Terminkalender, -	الأجندة	diary, calendar
 Termintreue		die Termintreue (Sg.)	الالتزام بالمواعيد	keeping to schedules
-tun		tun, tut, hat getan	يعمل	to do
+tun		Verb: er tut, tat, hat getan	يعمل	to do
 Umgang		der Umgang (Sg.)	التعامل	handling, dealing with
-umgekehrt	Umgekehrt		والعكس	conversely
+umgekehrt	Umgekehrt	Adjektiv	والعكس	conversely
 unausgesprochen	unausgesprochenen		غير معلن / ضمني	unspoken
 ungefähr			تقريبًا	approximately
 unhöflich			قليل الذوق	impolite
@@ -173,8 +173,8 @@ unwichtig			غير مهم	unimportant
 vereinbart	vereinbarten		متفق عليه	agreed
 Vereinbarung		die Vereinbarung, -en	الاتفاق	agreement
 Verkehrsmittel		das Verkehrsmittel, -	وسيلة المواصلات	means of transport
-verlieren	verloren	verlieren, verliert, hat verloren	يخسر	to lose
-vermeiden		vermeiden, vermeidet, hat vermieden	يتجنّب	to avoid
+verlieren	verloren	Verb: er verliert, verlor, hat verloren	يخسر	to lose
+vermeiden		Verb: er vermeidet, vermied, hat vermieden	يتجنّب	to avoid
 vielmehr			بالأحرى	rather
 Vorstellungsgespräch		das Vorstellungsgespräch, -e	مقابلة العمل	job interview
 wegen		+ Genitiv	بسبب	because of

@@ -5,7 +5,7 @@ import { useLanguage, useTexts } from "../../lib/language";
 import { PLAYER } from "./film-address";
 import { fullScreenOption, useFilmQuestions } from "./film-player";
 import { DoubtQuestion, FilmDone, FilmMissing, FilmQuestion } from "./film-question";
-import { type Asked, afterFilm, type Heard, questionsFor } from "./film-questions";
+import { type Asked, afterFilm, type Heard, questionsFor, type WatchTask, watchTaskFor } from "./film-questions";
 import type { LessonKeeper, WithVideos, Word } from "./lessons";
 import { FILM_TEXTS } from "./texts-films";
 
@@ -24,6 +24,12 @@ async function heardIn(film: string): Promise<Heard[]> {
   return (await json<Heard[]>(`/app/vq/${encodeURIComponent(film)}.json`)) ?? [];
 }
 
+let watchTasks: Promise<Record<string, WatchTask[]> | null> | undefined;
+const taskFor = async (level: string, lesson: string, film: number) => {
+  watchTasks ??= json("/app/watch.json");
+  return watchTaskFor((await watchTasks)?.[level.slice(0, 2)] ?? [], lesson, film);
+};
+
 /** The videos of a lesson: three pictures to guess from, then the film, which stops and asks. */
 export function LessonVideo({
   keeper,
@@ -32,14 +38,14 @@ export function LessonVideo({
   phrases = [],
 }: {
   keeper: LessonKeeper;
-  lesson: WithVideos;
+  lesson: WithVideos & { id: string; lv: string };
   words?: Word[];
   phrases?: string[][];
 }) {
   const { language } = useLanguage();
   const texts = useTexts(FILM_TEXTS);
   const [chosen, setChosen] = useState({ number: 0, play: false });
-  const [asked, setAsked] = useState<{ film: string; questions: Asked[] }>();
+  const [asked, setAsked] = useState<{ film: string; questions: Asked[]; task?: WatchTask | undefined }>();
   const films = lesson.vid ?? [];
   const film = films[chosen.number];
   const [id, , seconds] = film ?? [];
@@ -47,15 +53,17 @@ export function LessonVideo({
   useEffect(() => {
     if (!id || !seconds) return;
     let left = false;
-    heardIn(id).then(
-      (heard) => left || setAsked({ film: id, questions: questionsFor(seconds, heard, words, phrases, language) }),
-    );
+    heardIn(id).then(async (heard) => {
+      const task = heard.length ? undefined : await taskFor(lesson.lv, lesson.id, chosen.number);
+      if (!left) setAsked({ film: id, task, questions: questionsFor(seconds, heard, words, phrases, language) });
+    });
     return () => {
       left = true;
     };
   }, [id]);
   if (!film) return null;
   const questions = asked?.film === id ? asked?.questions : undefined;
+  const task = asked?.film === id ? asked?.task : undefined;
   const name = typeof lesson.t === "string" && lesson.t.length < 60 ? lesson.t : (lesson.title ?? "");
   return (
     <AppCard id="lvid" data-q={questions?.[0]?.kind} aria-label={texts.lesson} className="lvid mb-3.5 max-w-[860px]">
@@ -82,6 +90,17 @@ export function LessonVideo({
         )}
       </div>
       <p className="mt-1.5 mb-2.5 text-muted">{texts.guess}</p>
+      {task && (
+        <div data-watch="" className="mb-2.5 rounded-xl bg-[#fff8e1] p-3.5 text-ink">
+          <p className="m-0">
+            <b>{texts.watchTask}</b> {task[language]}
+          </p>
+          <details className="mt-1.5 text-[14px]">
+            <summary className="cursor-pointer py-1 font-bold">{texts.checkAlone}</summary>
+            <p className="mt-1 mb-0">{task.ck[language]}</p>
+          </details>
+        </div>
+      )}
       <OneFilm
         key={film[0]}
         keeper={keeper}

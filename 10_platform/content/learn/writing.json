@@ -439,7 +439,7 @@
     25,
     40
    ],
-   "t": "Ihre Familie besucht Sie nächste Woche. Schreiben Sie Ihrem Chef, Herrn Lang, eine E-Mail: Sie möchten zwei Tage frei nehmen.",
+   "t": "Ihre Familie besucht Sie nächste Woche. Schreiben Sie Ihrem Chef, Herrn Lang, eine E-Mail: Sie möchten zwei Tage freinehmen.",
    "points": [
     "Wer kommt und wann?",
     "Welche Tage möchten Sie frei haben?",
@@ -449,7 +449,7 @@
    "red": [
     "Sehr geehrter Herr Lang,",
     "nächste Woche kommt meine …",
-    "Ich möchte am … und … frei nehmen.",
+    "Ich möchte am … und … freinehmen.",
     "Ist das möglich?",
     "Vielen Dank!",
     "Mit freundlichen Grüßen"
@@ -460,10 +460,10 @@
     "Verb auf Position 2",
     "Gruß und Name am Ende"
    ],
-   "model": "Sehr geehrter Herr Lang,\nnächste Woche kommen meine Eltern aus Marokko. Ich möchte am Donnerstag und Freitag frei nehmen. Ist das möglich? Am Montag bin ich wieder da.\nVielen Dank!\nMit freundlichen Grüßen\nYoussef Amrani",
+   "model": "Sehr geehrter Herr Lang,\nnächste Woche kommen meine Eltern aus Marokko. Ich möchte am Donnerstag und Freitag freinehmen. Ist das möglich? Am Montag bin ich wieder da.\nVielen Dank!\nMit freundlichen Grüßen\nYoussef Amrani",
    "voc": [
     [
-     "frei nehmen",
+     "freinehmen",
      "يأخذ إجازة",
      "to take time off"
     ],
@@ -1653,7 +1653,7 @@
     "Bezug zur Anzeige",
     "Eintritt, Gehalt, Schlussformel"
    ],
-   "model": "Bewerbung als Teamleitung Lager – Ihre Anzeige vom 2. Oktober auf stepstone.de\n\nSehr geehrte Frau Hartmann,\nmit großem Interesse habe ich Ihre Anzeige gelesen. Derzeit bin ich als stellvertretender Schichtleiter bei der Firma Transnord in Bremen tätig. Zu meinen Aufgaben gehören die Einsatzplanung von zwölf Mitarbeitenden, die Kontrolle der Wareneingänge und die Einarbeitung neuer Kollegen.\nIn den letzten zwei Jahren habe ich die Fehlerquote bei der Kommissionierung durch klare Abläufe um fast 30 Prozent gesenkt. Dabei konnte ich unter Beweis stellen, dass ich auch in stressigen Phasen ruhig bleibe und ein Team motivieren kann. Einen Staplerschein sowie gute Kenntnisse in SAP bringe ich mit.\nIch bin überzeugt, dass ich mit meiner Erfahrung gut zu Ihrem wachsenden Unternehmen passe. Ich könnte zum 1. Januar beginnen; meine Gehaltsvorstellung liegt bei 46.000 Euro brutto im Jahr.\nÜber die Einladung zu einem persönlichen Gespräch freue ich mich sehr.\nMit freundlichen Grüßen\nMehmet Aksoy",
+   "model": "Bewerbung als Teamleitung Lager – Ihre Anzeige vom 2. Oktober auf stepstone.de\n\nSehr geehrte Frau Hartmann,\nmit großem Interesse habe ich Ihre Anzeige gelesen. Derzeit bin ich als stellvertretender Schichtleiter bei der Firma Transnord in Bremen tätig. Zu meinen Aufgaben gehören die Einsatzplanung von zwölf Mitarbeitenden, die Kontrolle aller Wareneingänge sowie die sorgfältige Einarbeitung neuer Kollegen.\nIn den letzten zwei Jahren habe ich die Fehlerquote bei der Kommissionierung durch klare Abläufe um fast 30 Prozent gesenkt. Dabei konnte ich unter Beweis stellen, dass ich auch in stressigen Phasen ruhig bleibe und ein Team motivieren kann. Einen Staplerschein sowie gute Kenntnisse in SAP bringe ich mit.\nIch bin überzeugt, dass ich mit meiner Erfahrung gut zu Ihrem wachsenden Unternehmen passe. Ich könnte bereits zum 1. Januar beginnen; meine Gehaltsvorstellung liegt bei 46.000 Euro brutto im Jahr.\nÜber die Einladung zu einem persönlichen Gespräch freue ich mich sehr.\nMit freundlichen Grüßen\nMehmet Aksoy",
    "voc": [
     [
      "das Anschreiben",
@@ -2093,14 +2093,14 @@
     220,
     260
    ],
-   "t": "Eine Umfrage zeigt: 62 % der Befragten lesen Nachrichten hauptsächlich in sozialen Netzwerken, 2015 waren es 25 %. Schreiben Sie für das Forum einer Bildungsplattform einen Beitrag zum Thema „Woher beziehen wir unsere Informationen?“.",
+   "t": "Angenommen, eine Umfrage zeigt (erfundene Zahlen zum Üben): 62 % der Befragten lesen Nachrichten hauptsächlich in sozialen Netzwerken, 2015 waren es 25 %. Schreiben Sie für das Forum einer Bildungsplattform einen Beitrag zum Thema „Woher beziehen wir unsere Informationen?“.",
    "points": [
     "Beschreiben Sie die Entwicklung und mögliche Gründe.",
     "Erläutern Sie die Folgen für die Meinungsbildung.",
     "Vergleichen Sie mit der Situation in Ihrem Land.",
     "Schlagen Sie vor, wie man Medienkompetenz fördern kann."
    ],
-   "ar": "اكتب مشاركة (نحو 230 كلمة) عن استطلاع يُظهر أنّ 62٪ يقرؤون الأخبار عبر وسائل التواصل الاجتماعي: صف التطور وأسبابه المحتملة، وأثره في تكوين الرأي، وقارن ببلدك، واقترح سبلًا لتعزيز الوعي الإعلامي.",
+   "ar": "اكتب مشاركة (نحو 230 كلمة) عن استطلاع (أرقامه متخيَّلة للتدريب) يُظهر أنّ 62٪ يقرؤون الأخبار عبر وسائل التواصل الاجتماعي: صف التطور وأسبابه المحتملة، وأثره في تكوين الرأي، وقارن ببلدك، واقترح سبلًا لتعزيز الوعي الإعلامي.",
    "red": [
     "Aus der Umfrage geht hervor, dass …",
     "Der Anteil hat sich mehr als verdoppelt.",

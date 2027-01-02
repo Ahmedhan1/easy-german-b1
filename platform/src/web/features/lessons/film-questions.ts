@@ -11,6 +11,17 @@ export interface FilmOption {
 /** A question about what is said in the film: when, which kind, the options with the right one first, the sentence. */
 export type Heard = [second: number, kind: "s" | "g" | "w", options: string[], sentence: string];
 
+type Texts = Record<"de" | "ar" | "en", string>;
+
+/** Something to look for in a film whose spoken text nobody could prove, and how the learner checks it alone. */
+export type WatchTask = Texts & { ck: Texts };
+
+/** One task for each film of a lesson: always the same one, and a different one for the next film. */
+export function watchTaskFor(tasks: WatchTask[], lesson: string, film: number): WatchTask | undefined {
+  const start = [...lesson].reduce((sum, letter) => (sum * 31 + letter.charCodeAt(0)) % 9973, 7);
+  return tasks[(start + film) % tasks.length];
+}
+
 /** Is it about no scene of the film? */
 export const afterFilm = (questions: Asked[]) => questions.some(({ kind }) => kind === "meaning" || kind === "say");
 
