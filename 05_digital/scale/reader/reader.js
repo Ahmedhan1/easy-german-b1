@@ -307,7 +307,8 @@
     });
   }
   // the line under the German instruction of an exercise: Arabic when we have it, nothing for a German reader
-  var INS = { "Which word fits which sentence? Put it in the right form.": "أي كلمة تناسب كل جملة؟ اكتبها بالصيغة الصحيحة." };   // instructions written by the Worker (wordBanks)
+  var INS = { "Which word fits which sentence? Put it in the right form.": "أي كلمة تناسب كل جملة؟ اكتبها بالصيغة الصحيحة.",
+    "Which word is missing? All sentences are from the film.": "أي كلمة ناقصة؟ كل الجمل من الفيلم." };   // instructions written by the Worker (wordBanks, filmGaps)
   function uiIns() {
     if (lang === "en") return; var I = (X && X.ar && X.ar.i) || {};
     $$(".ins-en").forEach(function (e) {

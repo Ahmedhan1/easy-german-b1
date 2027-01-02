@@ -1010,6 +1010,10 @@ export const BOOK_FIXES = [
   ["aRlakaPVrEw", ["exercises", "7", "items", 0, "answer"], "2 – 4 – 1 – 5 – 3", "(2) Hallo, Cari! (4) Wie geht’s? (1) Gut, danke. Und dir? (5) Auch gut. Okay, tschüss! (3) Tschüss!"],
   ["aRlakaPVrEw", ["exercises", "7", "instruction_en"], "Put the phone call in the right order. Write the numbers of the lines.", "Put the phone call in the right order."],
   ["NPbYXYcYCuk", ["viewing_tasks", "second_watch", "items", 3, "q"], "Which sentence is a marriage proposal?", "Which sentence says that a man asks a woman to marry him?"],
+  ["5KRGa7khY7o", ["viewing_tasks", "second_watch", "items", 3, "t"], 185, 176],
+  ["mkCg2_eK4Ko", ["viewing_tasks", "second_watch", "items", 1, "t"], 368, 365],
+  ["nOAg4xyScmI", ["viewing_tasks", "second_watch", "items", 0, "t"], 21, 261],
+  ["EM52x7e6auU", ["viewing_tasks", "second_watch", "items", 4, "t"], 244, 546],
   ["F0CFFJLQUcM", ["viewing_tasks", "second_watch", "items", 0, "t"], null, 0],
   ["F0CFFJLQUcM", ["viewing_tasks", "second_watch", "items", 1, "t"], null, 81],
   ["2EPS9xaTquI", ["viewing_tasks", "second_watch", "items", 0, "t"], null, 234],
@@ -1548,7 +1552,7 @@ export const fixChapters = (chapters, fixes = BOOK_FIXES) => {
 };
 // the sentence of the film at that moment as the explanation: for the questions of the two viewings, which have none, and
 // for the statements whose explanation is only a time ("t 76")
-const SCENE = 170, mmss = (t) => Math.floor(t / 60) + ":" + String(t % 60).padStart(2, "0");
+const SCENE = 210, mmss = (t) => Math.floor(t / 60) + ":" + String(t % 60).padStart(2, "0");
 export const tellScenes = (chapters) => {
   let n = 0;
   for (const c of chapters) {
@@ -1556,8 +1560,8 @@ export const tellScenes = (chapters) => {
     if (!T.length) continue;
     const scene = (t) => {
       let i = 0, s = "";
-      while (i + 1 < T.length && +T[i + 1].t <= t) i++;
-      for (; i < T.length && (s.length < 60 || s.length + String(T[i].de || T[i].text || "").length <= SCENE); i++) s += (s && " ") + String(T[i].de || T[i].text || "").trim();
+      while (i + 1 < T.length && +T[i + 1].t <= t) i++; while (i && +T[i - 1].t === +T[i].t) i--; // several lines may share one time
+      for (; i < T.length && (s.length < 90 || s.length + String(T[i].de || T[i].text || "").length <= SCENE); i++) s += (s && " ") + String(T[i].de || T[i].text || "").trim();
       return s && "Im Film bei " + mmss(t) + ": „" + (s.length > 2 * SCENE ? s.slice(0, 2 * SCENE).replace(/\s+\S*$/, "") + " …" : s) + "“";
     };
     const tell = (x, t) => { const s = scene(+t); if (s) { x.explain = s; n++; } };
@@ -1586,6 +1590,31 @@ export const wordBanks = (chapters) => {
     e.instruction_de = "Welches Wort passt in welchen Satz? Ergänzen Sie es in der richtigen Form.";
     e.instruction_en = "Which word fits which sentence? Put it in the right form."; // the Arabic line is in reader.js (INS)
     n++;
+  }
+  return n;
+};
+// "Wörter aus dem Video" of the B1 books: a piece such as "22 ___" cannot be solved. The gap now stands in its whole sentence of the
+// film, and the words of the exercise stand above it.
+export const filmGaps = (chapters) => {
+  let n = 0;
+  for (const c of chapters) {
+    const S = (Array.isArray(c && c.transcript) ? c.transcript : []).flatMap((x) => (String(x.text || "").match(/[^.!?…]+[.!?…]*[“"']?/g) || []).map((s) => [+x.t || 0, s.trim()]));
+    for (const e of (c && c.exercises) || []) {
+      if (e.type !== "gap" || e.wordbank || !/^(Noch einmal: )?Wörter aus dem Video$/.test(e.title_de || "")) continue;
+      const word = (x) => String([].concat((x.answers || [])[0])[0] || "");
+      if ((e.items || []).length < 3 || !e.items.every((x) => word(x) && String(x.q).split("___").length === 2)) continue;
+      e.items = e.items.map((x) => {
+        const piece = x.q.replace("___", word(x)).replace(/[.!?…]+$/, "").trim(), at = x.q.indexOf("___");
+        const near = S.filter(([, s]) => s.includes(piece) && s.length <= 170).sort((a, b) => Math.abs(a[0] - (x.t || 0)) - Math.abs(b[0] - (x.t || 0)))[0];
+        if (!near) return x;
+        const i = near[1].indexOf(piece) + at, q = near[1].slice(0, i) + "___" + near[1].slice(i + word(x).length);
+        return q.replace("___", word(x)) === near[1] && q.length > x.q.length ? { ...x, q } : x;
+      });
+      e.wordbank = [...new Set(e.items.map(word))].sort((a, b) => a.localeCompare(b, "de"));
+      e.instruction_de = "Welches Wort fehlt? Alle Sätze sind aus dem Film.";
+      e.instruction_en = "Which word is missing? All sentences are from the film."; // the Arabic line is in reader.js (INS)
+      n++;
+    }
   }
   return n;
 };
