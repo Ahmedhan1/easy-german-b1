@@ -88,7 +88,7 @@ const J = { 'content-type': 'application/json' };
     const pp = await pc.newPage(); await pp.goto(L + '/?lang=en'); const w1 = await pp.waitForSelector('#wl', { timeout: 8000 }).then(() => true).catch(() => false);
     if (w1) await pp.click('#wl .x');
     await pp.reload(); await pp.waitForTimeout(4000); ok('#78 welcome shown on the first visit only', w1 && !(await pp.$('#wl')));
-    const imgs = await pp.$$eval('img[src*="/assets/shots/"]', (x) => x.map((i) => i.getAttribute('src')));
+    const imgs = await pp.$$eval('img[src*="/assets/views/"]', (x) => x.map((i) => i.getAttribute('src')));
     ok('#55 English page uses the English pictures', imgs.length && imgs.filter((s) => !/cert/.test(s)).every((s) => /\.en\.webp$/.test(s)), imgs.join(' '));
     await pc.close();
 
