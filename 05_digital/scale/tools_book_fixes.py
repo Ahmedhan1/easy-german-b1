@@ -138,6 +138,12 @@ for name in ("book_grammar.json", "book_texts.json"):
     B1 += [(k, tuple(p), old, new) for k, p, old, new in more["B1"]]
     KV_ONLY += [(k, tuple(p), old, new) for k, p, old, new in more["KV_ONLY"]]
 
+# the second viewing of the A2 and B2 books had no moment in the film: book_views.json says where the answer is heard
+# ({film or episode: {question: second}}); tellScenes then shows that sentence as the explanation
+views = json.load(open(os.path.join(HERE, "book_views.json"), encoding="utf-8"))
+B1 += [(int(ep), (*W2, int(i), "t"), None, t) for ep, when in views["B1"].items() for i, t in when.items()]
+KV_ONLY += [(film, (*W2, int(i), "t"), None, t) for film, when in views["KV_ONLY"].items() for i, t in when.items()]
+
 def bare(s): return re.sub(r"\s+", " ", re.sub(r"""[.!?,;:„“"'’]""", "", s.lower())).strip()
 
 def step(o, k):
@@ -150,7 +156,7 @@ def main(check):
     for ep, path, old, new in B1:
         f = os.path.join(ROOT, "02_content", "B1", f"ep{ep:03}.json"); raw = open(f, encoding="utf-8").read(); d = json.loads(raw); o = d
         for k in path[:-1]: o = step(o, k)
-        now = o[path[-1]]
+        now = o.get(path[-1]) if isinstance(o, dict) else o[path[-1]]
         fixes.append([d["video_id"], *path_out(path), old, new])
         if now == new: continue
         if now != old: sys.exit(f"ep{ep:03} {path}: found {now!r}, expected {old!r}")
@@ -172,7 +178,7 @@ def main(check):
 path_out = lambda p: [list(p)]
 APPLY = """
 const step = (o, k) => (o == null ? undefined : Array.isArray(o) && typeof k === "string" ? o.find((x) => x && (String(x.id) === k || String(x.id) === "e" + k)) : o[k]);
-const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+const same = (a, b) => JSON.stringify(a ?? null) === JSON.stringify(b ?? null); // a field that is missing counts as null
 // puts the corrections into the chapters of one book; a value that is not the expected old one stays as it is
 export const fixChapters = (chapters, fixes = BOOK_FIXES) => {
   let n = 0;
@@ -207,6 +213,27 @@ export const tellScenes = (chapters) => {
 };
 // Word cards: a sign on the wrong card ("du?" in "Wofür interessierst du dich?") moves to where the answer has it. The places
 // of the cards stay, because the notebook keeps them. Then the other correct orders, and nouns with two genders.
+// "Wörter in neuen Sätzen": the word stood in brackets behind the sentence, so the answer could be copied. Now the words stand
+// together above the exercise, in the order of the alphabet, and the student finds the sentence for each. The answers stay.
+export const wordBanks = (chapters) => {
+  let n = 0;
+  for (const c of chapters) for (const e of (c && c.exercises) || []) {
+    if (e.type !== "gap" || e.wordbank || !String(e.title_de || "").startsWith("Wörter in neuen")) continue;
+    const bank = [], items = (e.items || []).map((x) => {
+      const m = / *\\(([^():;]+)\\)$/.exec(x.q || ""); // "(Mann; zu: die Architektin)" is a real hint and stays
+      if (!m) return x;
+      bank.push(m[1].trim());
+      return { ...x, q: x.q.slice(0, m.index) };
+    });
+    if (bank.length < 3) continue;
+    e.items = items;
+    e.wordbank = bank.sort((a, b) => a.localeCompare(b, "de"));
+    e.instruction_de = "Welches Wort passt in welchen Satz? Ergänzen Sie es in der richtigen Form.";
+    e.instruction_en = "Which word fits which sentence? Put it in the right form."; // the Arabic line is in reader.js (INS)
+    n++;
+  }
+  return n;
+};
 const bare = (s) => String(s).toLowerCase().replace(/[.!?,;:„“"'’]/g, "").replace(/\\s+/g, " ").trim();
 const TWO = { Paprika: "die", Joghurt: "das", Sakko: "der", Tattoo: "der", Keks: "das", Smalltalk: "das", Fremde: "die", Freiwillige: "die" };
 export const openAnswers = (chapters, orders = BOOK_ORDERS) => {

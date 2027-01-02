@@ -1796,14 +1796,14 @@
    "instruction_en": "Fill the gap.",
    "items": [
     {
-     "q": "Das ist eine ___ Arbeit. (stupide)",
+     "q": "Das ist eine ___ Arbeit. Man muss dabei nie nachdenken. (stupide)",
      "answers": [
       "stupide"
      ],
      "explain": "stupide – mindless, dull"
     },
     {
-     "q": "Die Arbeit am Fließband ist ___. (monoton)",
+     "q": "Die Arbeit am Fließband ist ___: Jeden Tag ist alles gleich. (monoton)",
      "answers": [
       "monoton"
      ],
@@ -1817,7 +1817,7 @@
      "explain": "eklig – disgusting"
     },
     {
-     "q": "Das ist eine ___ Diskussion. (sinnlos)",
+     "q": "Das ist eine ___ Diskussion. Wir finden so keine Lösung. (sinnlos)",
      "answers": [
       "sinnlose"
      ],
