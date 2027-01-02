@@ -35,11 +35,16 @@ const STEPS: Record<string, { book: number; plan: number }> = {
   DZD: { book: 10, plan: 100 },
 };
 const USUAL_STEPS = { book: 1, plan: 5 };
+/** The Gulf pays the Saudi price of a plan in its own currency (the Emirates even the same number, Kuwait dollars). */
+const GULF = ["QAR", "BHD", "OMR"];
 
 type PlanPrices = [number, number, number];
-/** The owner's own plan prices at three Egyptian prices; the other plans lie on the line between them. */
+/**
+ * What a plan costs abroad that costs 999, 2,999 or 9,999 pounds in Egypt; every other plan lies on the line through these
+ * three points, also above the last one. Why these numbers: docs/business/PRICING.md.
+ */
 const PLAN_POUNDS: PlanPrices = [999, 2999, 9999];
-const PLAN_PRICES: Record<string, PlanPrices> = { SAR: [99, 260, 830], USD: [45, 75, 240] };
+const PLAN_PRICES: Record<string, PlanPrices> = { SAR: [146, 299, 999], USD: [49, 86, 291] };
 
 const CURRENCY_OF: Record<string, string> = {
   SA: "SAR",
@@ -138,12 +143,18 @@ export function marketOf(country: string, settings: ExchangeSettings | undefined
   const perPound = (rateOf(settings, priced) * (1 + marginOf(settings) / 100)) / poundsPerDollar(settings);
   const converted = (pounds: number, unit: number) =>
     pounds > 0 ? Math.max(unit, Math.round(Math.ceil((pounds * perPound) / unit - TINY) * unit * 100) / 100) : 0;
-  const ownPrices = ARAB_IN_DOLLARS.includes(country) && country !== "KW" ? undefined : planPrices(settings, priced);
+  const inGulf = GULF.includes(currency);
+  const perRiyal = inGulf ? rateOf(settings, currency) / rateOf(settings, "SAR") : 1;
+  const ownPrices =
+    ARAB_IN_DOLLARS.includes(country) && country !== "KW" ? undefined : planPrices(settings, inGulf ? "SAR" : priced);
+  const ownPrice = (pounds: number, prices: PlanPrices) => {
+    const price = onPlanLine(pounds, prices, inGulf ? USUAL_STEPS.plan : step.plan);
+    return inGulf ? Math.max(step.plan, Math.round((price * perRiyal) / step.plan) * step.plan) : price;
+  };
   return {
     currency,
     labels: currencyLabels(currency),
     bookPrice: (pounds) => converted(pounds, step.book),
-    planPrice: (pounds) =>
-      ownPrices && pounds > 0 ? onPlanLine(pounds, ownPrices, step.plan) : converted(pounds, step.plan),
+    planPrice: (pounds) => (ownPrices && pounds > 0 ? ownPrice(pounds, ownPrices) : converted(pounds, step.plan)),
   };
 }

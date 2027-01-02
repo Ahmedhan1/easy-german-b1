@@ -2,7 +2,8 @@ import { AppCard } from "../../app/ui";
 import { Field, NumberField, SMALL, THREE, TWO } from "./kit";
 import type { Exchange, ShopDraft } from "./shop-settings";
 
-const PLANS = ["A1", "Pro", "الكبيرة"];
+/** The three Egyptian prices a price abroad is given for (src/shop/money.ts). */
+const PLANS = ["999 ج.م", "2,999 ج.م", "9,999 ج.م"];
 const HEADING = "mt-4 mb-1 text-[17px] font-bold";
 
 function PricesAbroad({ fx, onChange }: { fx: Exchange; onChange: (part: Partial<Exchange>) => void }) {
@@ -32,8 +33,9 @@ function PricesAbroad({ fx, onChange }: { fx: Exchange; onChange: (part: Partial
       </div>
       <h4 className="mt-3 mb-1">أسعار الباقات برة مصر</h4>
       <p className={`${SMALL} text-muted`}>
-        ثلاثة أسعار لكل عملة: A1 ثم Pro ثم الكبيرة. باقي الباقات تتحسب بينهم. الإمارات بتاخد نفس أرقام السعودية بالظبط
-        في كل حاجة. النسبة وسعر الدولار فوق للكتب والإضافات وباقي العملات.
+        تلات نقط لكل عملة: كام سعر الباقة برة لو سعرها في مصر 999 أو 2,999 أو 9,999 ج.م. كل باقة تانية سعرها على الخط
+        بين النقط دي أو بعدها. الإمارات بتاخد نفس أرقام السعودية، وقطر والبحرين وعُمان نفس القيمة بعملتهم. النسبة وسعر
+        الدولار فوق للكتب والإضافات وباقي العملات.
       </p>
       {Object.entries(fx.plan).map(([currency, prices]) => (
         <div key={currency} className={THREE}>
