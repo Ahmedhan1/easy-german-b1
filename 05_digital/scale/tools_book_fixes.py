@@ -138,6 +138,15 @@ for name in ("book_grammar.json", "book_texts.json"):
     B1 += [(k, tuple(p), old, new) for k, p, old, new in more["B1"]]
     KV_ONLY += [(k, tuple(p), old, new) for k, p, old, new in more["KV_ONLY"]]
 
+# the second viewing of the A2 and B2 books had no moment in the film: book_views.json says where the answer is heard
+# ({film or episode: {question: second}}); tellScenes then shows that sentence as the explanation
+views = json.load(open(os.path.join(HERE, "book_views.json"), encoding="utf-8"))
+B1 += [(int(ep), (*W2, int(i), "t"), None, t) for ep, when in views["B1"].items() for i, t in when.items()]
+KV_ONLY += [(film, (*W2, int(i), "t"), None, t) for film, when in views["KV_ONLY"].items() for i, t in when.items()]
+# the first viewing asks what the film is about. Where one line proves the answer, it is shown as the explanation; "at" and not "t", so that
+# no button leads to it before the answer
+KV_ONLY += [(film, ("viewing_tasks", "first_watch", "items", int(i), "at"), None, t) for film, when in views["FIRST"].items() for i, t in when.items()]
+
 def bare(s): return re.sub(r"\s+", " ", re.sub(r"""[.!?,;:„“"'’]""", "", s.lower())).strip()
 
 def step(o, k):
@@ -150,7 +159,7 @@ def main(check):
     for ep, path, old, new in B1:
         f = os.path.join(ROOT, "02_content", "B1", f"ep{ep:03}.json"); raw = open(f, encoding="utf-8").read(); d = json.loads(raw); o = d
         for k in path[:-1]: o = step(o, k)
-        now = o[path[-1]]
+        now = o.get(path[-1]) if isinstance(o, dict) else o[path[-1]]
         fixes.append([d["video_id"], *path_out(path), old, new])
         if now == new: continue
         if now != old: sys.exit(f"ep{ep:03} {path}: found {now!r}, expected {old!r}")
@@ -172,7 +181,7 @@ def main(check):
 path_out = lambda p: [list(p)]
 APPLY = """
 const step = (o, k) => (o == null ? undefined : Array.isArray(o) && typeof k === "string" ? o.find((x) => x && (String(x.id) === k || String(x.id) === "e" + k)) : o[k]);
-const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+const same = (a, b) => JSON.stringify(a ?? null) === JSON.stringify(b ?? null); // a field that is missing counts as null
 // puts the corrections into the chapters of one book; a value that is not the expected old one stays as it is
 export const fixChapters = (chapters, fixes = BOOK_FIXES) => {
   let n = 0;
@@ -187,7 +196,7 @@ export const fixChapters = (chapters, fixes = BOOK_FIXES) => {
 };
 // the sentence of the film at that moment as the explanation: for the questions of the two viewings, which have none, and
 // for the statements whose explanation is only a time ("t 76")
-const SCENE = 170, mmss = (t) => Math.floor(t / 60) + ":" + String(t % 60).padStart(2, "0");
+const SCENE = 210, mmss = (t) => Math.floor(t / 60) + ":" + String(t % 60).padStart(2, "0");
 export const tellScenes = (chapters) => {
   let n = 0;
   for (const c of chapters) {
@@ -195,18 +204,64 @@ export const tellScenes = (chapters) => {
     if (!T.length) continue;
     const scene = (t) => {
       let i = 0, s = "";
-      while (i + 1 < T.length && +T[i + 1].t <= t) i++;
-      for (; i < T.length && (s.length < 60 || s.length + String(T[i].de || T[i].text || "").length <= SCENE); i++) s += (s && " ") + String(T[i].de || T[i].text || "").trim();
+      while (i + 1 < T.length && +T[i + 1].t <= t) i++; while (i && +T[i - 1].t === +T[i].t) i--; // several lines may share one time
+      for (; i < T.length && (s.length < 90 || s.length + String(T[i].de || T[i].text || "").length <= SCENE); i++) s += (s && " ") + String(T[i].de || T[i].text || "").trim();
       return s && "Im Film bei " + mmss(t) + ": „" + (s.length > 2 * SCENE ? s.slice(0, 2 * SCENE).replace(/\\s+\\S*$/, "") + " …" : s) + "“";
     };
     const tell = (x, t) => { const s = scene(+t); if (s) { x.explain = s; n++; } };
-    for (const k of ["first_watch", "second_watch"]) for (const x of (c.viewing_tasks && c.viewing_tasks[k] && c.viewing_tasks[k].items) || []) if (!x.explain && x.t != null) tell(x, x.t);
+    for (const k of ["first_watch", "second_watch"]) for (const x of (c.viewing_tasks && c.viewing_tasks[k] && c.viewing_tasks[k].items) || []) if (!x.explain && (x.t ?? x.at) != null) tell(x, x.t ?? x.at);
     for (const e of c.exercises || []) for (const x of e.items || []) { const m = /^t (\\d+)$/.exec(x.explain || ""); if (m) tell(x, m[1]); }
   }
   return n;
 };
 // Word cards: a sign on the wrong card ("du?" in "Wofür interessierst du dich?") moves to where the answer has it. The places
 // of the cards stay, because the notebook keeps them. Then the other correct orders, and nouns with two genders.
+// "Wörter in neuen Sätzen": the word stood in brackets behind the sentence, so the answer could be copied. Now the words stand
+// together above the exercise, in the order of the alphabet, and the student finds the sentence for each. The answers stay.
+export const wordBanks = (chapters) => {
+  let n = 0;
+  for (const c of chapters) for (const e of (c && c.exercises) || []) {
+    if (e.type !== "gap" || e.wordbank || !String(e.title_de || "").startsWith("Wörter in neuen")) continue;
+    const bank = [], items = (e.items || []).map((x) => {
+      const m = / *\\(([^():;]+)\\)$/.exec(x.q || ""); // "(Mann; zu: die Architektin)" is a real hint and stays
+      if (!m) return x;
+      bank.push(m[1].trim());
+      return { ...x, q: x.q.slice(0, m.index) };
+    });
+    if (bank.length < 3) continue;
+    e.items = items;
+    e.wordbank = bank.sort((a, b) => a.localeCompare(b, "de"));
+    e.instruction_de = "Welches Wort passt in welchen Satz? Ergänzen Sie es in der richtigen Form.";
+    e.instruction_en = "Which word fits which sentence? Put it in the right form."; // the Arabic line is in reader.js (INS)
+    n++;
+  }
+  return n;
+};
+// "Wörter aus dem Video" of the B1 books: a piece such as "22 ___" cannot be solved. The gap now stands in its whole sentence of the
+// film, and the words of the exercise stand above it.
+export const filmGaps = (chapters) => {
+  let n = 0;
+  for (const c of chapters) {
+    const S = (Array.isArray(c && c.transcript) ? c.transcript : []).flatMap((x) => (String(x.text || "").match(/[^.!?…]+[.!?…]*[“"']?/g) || []).map((s) => [+x.t || 0, s.trim()]));
+    for (const e of (c && c.exercises) || []) {
+      if (e.type !== "gap" || e.wordbank || !/^(Noch einmal: )?Wörter aus dem Video$/.test(e.title_de || "")) continue;
+      const word = (x) => String([].concat((x.answers || [])[0])[0] || "");
+      if ((e.items || []).length < 3 || !e.items.every((x) => word(x) && String(x.q).split("___").length === 2)) continue;
+      e.items = e.items.map((x) => {
+        const piece = x.q.replace("___", word(x)).replace(/[.!?…]+$/, "").trim(), at = x.q.indexOf("___");
+        const near = S.filter(([, s]) => s.includes(piece) && s.length <= 170).sort((a, b) => Math.abs(a[0] - (x.t || 0)) - Math.abs(b[0] - (x.t || 0)))[0];
+        if (!near) return x;
+        const i = near[1].indexOf(piece) + at, q = near[1].slice(0, i) + "___" + near[1].slice(i + word(x).length);
+        return q.replace("___", word(x)) === near[1] && q.length > x.q.length ? { ...x, q } : x;
+      });
+      e.wordbank = [...new Set(e.items.map(word))].sort((a, b) => a.localeCompare(b, "de"));
+      e.instruction_de = "Welches Wort fehlt? Alle Sätze sind aus dem Film.";
+      e.instruction_en = "Which word is missing? All sentences are from the film."; // the Arabic line is in reader.js (INS)
+      n++;
+    }
+  }
+  return n;
+};
 const bare = (s) => String(s).toLowerCase().replace(/[.!?,;:„“"'’]/g, "").replace(/\\s+/g, " ").trim();
 const TWO = { Paprika: "die", Joghurt: "das", Sakko: "der", Tattoo: "der", Keks: "das", Smalltalk: "das", Fremde: "die", Freiwillige: "die" };
 export const openAnswers = (chapters, orders = BOOK_ORDERS) => {

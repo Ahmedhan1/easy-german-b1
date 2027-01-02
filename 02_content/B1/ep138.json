@@ -1688,7 +1688,7 @@
    "instruction_en": "Fill the gap.",
    "items": [
     {
-     "q": "Sie arbeitet sehr ___. (eigenständig)",
+     "q": "Sie arbeitet sehr ___ und braucht keine Hilfe vom Chef. (eigenständig)",
      "answers": [
       "eigenständig"
      ],
@@ -1709,7 +1709,7 @@
      "explain": "schlagartig – suddenly"
     },
     {
-     "q": "Sie ist sehr ___. (selbstbewusst)",
+     "q": "Sie ist sehr ___ und spricht gern vor vielen Leuten. (selbstbewusst)",
      "answers": [
       "selbstbewusst"
      ],

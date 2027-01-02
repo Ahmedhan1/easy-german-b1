@@ -84,6 +84,6 @@
 .dabei-yt-bar button{min-height:44px;min-width:44px;border:1px solid rgba(255,255,255,.45);border-radius:10px;background:transparent;color:#fff;font:inherit;font-size:15px;padding:0 12px;cursor:pointer}
 .dabei-yt-bar button:focus-visible{outline:3px solid #ffd54d;outline-offset:1px}
 .dabei-yt-x{margin-inline-start:auto}
-.dabei-yt-no{margin:0;padding:14px;line-height:1.6;unicode-bidi:plaintext}.dabei-yt-no a{color:#ffd54d}
+.dabei-yt-no{margin:0;padding:14px;line-height:1.6;unicode-bidi:plaintext}.dabei-yt-no button{min-height:44px;padding:6px 16px;border:1px solid #ffd54d;border-radius:10px;background:transparent;color:#ffd54d;font:inherit;cursor:pointer}
 @media (min-width:901px){.dabei-yt{top:auto;left:auto;right:16px;bottom:16px;width:460px;border-radius:14px;overflow:hidden}}
 @media print{.dabei-yt{display:none}}

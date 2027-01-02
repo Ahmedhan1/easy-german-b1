@@ -7,7 +7,7 @@ import { join } from "node:path";
 
 const SITE = join(import.meta.dir, "../../10_platform/public");
 const PAGES = [
-  ...["app/videos.json", "learn/lv/paid/kids.json", "learn/lv/paid/hire.json"],
+  ...["app/videos.json", "learn/lv/C1/book.json", "learn/lv/paid/kids.json", "learn/lv/paid/hire.json"],
   ...["grammar", "fun", "listening", "reading", "writing", "speaking", "beruf"].map((name) => `learn/${name}.json`),
 ];
 const AT_ONCE = 5;

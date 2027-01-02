@@ -1635,14 +1635,14 @@
    "instruction_en": "Fill the gap.",
    "items": [
     {
-     "q": "Die ___ ist kaputt. (Heizung)",
+     "q": "In der Wohnung ist es kalt. Die ___ ist kaputt. (Heizung)",
      "answers": [
       "Heizung"
      ],
      "explain": "Heizung – heating"
     },
     {
-     "q": "Die ___ kommt am Montag. (Müllabfuhr)",
+     "q": "Stell die Tonne raus! Die ___ kommt am Montag. (Müllabfuhr)",
      "answers": [
       "Müllabfuhr"
      ],
@@ -1656,7 +1656,7 @@
      "explain": "Warteliste – waiting list"
     },
     {
-     "q": "Rufen Sie die ___ an! (Hausverwaltung)",
+     "q": "Im Treppenhaus ist kein Licht. Rufen Sie die ___ an! (Hausverwaltung)",
      "answers": [
       "Hausverwaltung"
      ],

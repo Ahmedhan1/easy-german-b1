@@ -175,6 +175,7 @@ def items():
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import c1_ebook   # the interactive C1 book
     for x in c1_ebook.spoken(): add("N", x)
+    for who, x in c1_ebook.spoken_lines(): add(who, x)
     X = os.path.join(SRC, "voice_extra.txt")   # single phrases the app reads that are not in the files above (found by the click-every-speaker audit)
     if os.path.exists(X):
         for line in open(X, encoding="utf-8"):

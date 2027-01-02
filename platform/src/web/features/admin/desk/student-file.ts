@@ -166,7 +166,11 @@ const LESSONS: Record<string, string> = {
 };
 /** The page of the app an exercise belongs to. */
 export function lessonOf({ k, item, lv }: FiledWork): string | undefined {
-  if (k === "book") return `#book/${item.replace("-", "/").replace(/memo|write$/, "speak")}`;
+  if (k === "book")
+    return `#book/${item
+      .replace("-", "/")
+      .replace(/memo|write$/, "speak")
+      .replace(/exam$/, "ex")}`;
   if (k === "kids") return `#kids/${item.replace(/-read$/, "/read")}`;
   return LESSONS[k] && lv ? `#${LESSONS[k]}/${lv}/${item}` : undefined;
 }

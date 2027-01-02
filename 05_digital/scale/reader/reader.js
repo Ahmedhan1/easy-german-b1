@@ -307,12 +307,14 @@
     });
   }
   // the line under the German instruction of an exercise: Arabic when we have it, nothing for a German reader
+  var INS = { "Which word fits which sentence? Put it in the right form.": "أي كلمة تناسب كل جملة؟ اكتبها بالصيغة الصحيحة.",
+    "Which word is missing? All sentences are from the film.": "أي كلمة ناقصة؟ كل الجمل من الفيلم." };   // instructions written by the Worker (wordBanks, filmGaps)
   function uiIns() {
     if (lang === "en") return; var I = (X && X.ar && X.ar.i) || {};
     $$(".ins-en").forEach(function (e) {
       if (e.dataset.di) return; e.dataset.di = "1";
       if (lang === "de") { if (e.previousElementSibling && e.previousElementSibling.classList.contains("ins")) e.hidden = true; return; }
-      var a = I[e.textContent.trim()]; if (a) { e.textContent = a; e.dir = "rtl"; e.lang = "ar"; e.style.fontStyle = "normal"; }
+      var a = I[e.textContent.trim()] || INS[e.textContent.trim()]; if (a) { e.textContent = a; e.dir = "rtl"; e.lang = "ar"; e.style.fontStyle = "normal"; }
     });
   }
   // «match» and «choose the meaning»: the meanings in Arabic. The value that is checked stays the original one; an exercise is only
@@ -696,9 +698,9 @@
   // Every time button of a book (questions, words, grammar examples) opens the film in a small window on the page and goes
   // to that second. The page behind it stays as it is: the question can be read, and answers that are not checked yet are kept.
   var YTH = "https://www.youtube-nocookie.com", PT = {
-    en: ["Video", "Close the video", "Again from ", "This video cannot be played here. The text of the scene is on the “Video & Transkript” page.", "Open it on YouTube (new window)", "5 seconds back"],
-    ar: ["الفيديو", "اقفل الفيديو", "تاني من ", "الفيديو ده مش بيشتغل هنا. كلام المشهد موجود في صفحة «Video & Transkript».", "افتحه على يوتيوب (نافذة جديدة)", "ارجع 5 ثواني"],
-    de: ["Video", "Video schließen", "Noch einmal ab ", "Dieses Video lässt sich hier nicht abspielen. Den Text der Szene finden Sie auf der Seite „Video & Transkript“.", "Auf YouTube öffnen (neues Fenster)", "5 Sekunden zurück"] };
+    en: ["Video", "Close the video", "Again from ", "This video cannot be played here. The text of the scene is on the “Video & Transkript” page.", "Try again", "5 seconds back"],
+    ar: ["الفيديو", "اقفل الفيديو", "تاني من ", "لا يعمل هذا الفيديو هنا الآن. نص المشهد موجود في صفحة «Video & Transkript».", "حاول مرة أخرى", "ارجع 5 ثواني"],
+    de: ["Video", "Video schließen", "Noch einmal ab ", "Dieses Video lässt sich hier nicht abspielen. Den Text der Szene finden Sie auf der Seite „Video & Transkript“.", "Noch einmal versuchen", "5 Sekunden zurück"] };
   var scene = null;
   function sceneClose() { if (!scene) return; scene.box.remove(); window.removeEventListener("message", scene.hear); document.removeEventListener("keydown", scene.key); clearInterval(scene.ask); var f = scene.from; scene = null; if (f && document.body.contains(f)) try { f.focus({ preventScroll: true }); } catch (e) {} }
   function sceneTell(m) { try { scene.frame.contentWindow.postMessage(JSON.stringify(m), YTH); } catch (e) {} }
@@ -730,15 +732,15 @@
     document.body.appendChild(m); sceneGo(t); sceneShow(from);
   }
   function sceneUrl(id, t) { return YTH + "/embed/" + encodeURIComponent(id) + "?start=" + Math.floor(t) + "&autoplay=1&rel=0&playsinline=1&cc_lang_pref=de&hl=de&enablejsapi=1&origin=" + encodeURIComponent(location.origin); }
-  // a film that was taken down or may not be shown on other pages: say so here, the way out is a choice and not a surprise
+  // a film that was taken down or does not load: say so here; nobody is sent to another site
   function sceneNo() { scene.dead = true; var L = PT[lang] || PT.en, p = $(".dabei-yt-no", scene.box); $(".dabei-yt-film", scene.box).hidden = true; $(".dabei-yt-again", scene.box).hidden = $(".dabei-yt-back", scene.box).hidden = true; p.hidden = false;
-    p.innerHTML = esc(L[3]) + ' <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=' + encodeURIComponent(scene.id) + "&amp;t=" + Math.floor(scene.t) + 's" data-out="1">' + esc(L[4]) + "</a>"; }
+    p.textContent = L[3] + " "; var b = document.createElement("button"), id = scene.id, at = scene.t, from = scene.from; b.type = "button"; b.textContent = L[4]; b.onclick = function () { sceneClose(); playHere(id, at, from); }; p.appendChild(b); }
   // on a phone the window lies over the top of the page: the pressed button and its question move below it
   function sceneShow(from) { if (!from || !from.getBoundingClientRect) return; var it = from.closest(".item") || from, r = it.getBoundingClientRect(), w = scene.box.getBoundingClientRect();
     if (r.right > w.left && r.left < w.right && r.top < w.bottom && r.bottom > w.top) window.scrollBy({ top: w.top <= 0 ? r.top - w.bottom - 12 : r.bottom - w.top + 12, behavior: "smooth" }); }
   window.DabeiPlay = playHere;
   document.addEventListener("click", function (e) {
-    var el = e.target.closest && e.target.closest("a[href*='youtube.com/watch?v=']"); if (!el || el.dataset.out) return;
+    var el = e.target.closest && e.target.closest("a[href*='youtube.com/watch?v=']"); if (!el) return;
     var u; try { u = new URL(el.href); } catch (x) { return; }
     var id = u.searchParams.get("v"); if (!id) return;
     e.preventDefault(); e.stopPropagation(); playHere(id, parseInt(u.searchParams.get("t") || "0", 10) || 0, el);

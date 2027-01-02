@@ -1,0 +1,153 @@
+# Exam training of the interactive C1 book (tools/c1_ebook.py): our own texts and tasks, built like parts of Goethe-Zertifikat C1 and telc Deutsch C1 Hochschule.
+# K kind | part of the examination it is like | title | minutes   (kinds: words, sentences, people, listen, notes)
+# P paragraph, [1] = gap · B letter = sentence or person: text · N speaker = name · H speaker = spoken line
+# Q label = right answer | wrong | wrong …  (for kinds sentences, people and listen: only the letter; – = fits nobody) · E why: Arabic ¦ English ¦ German (one line per Q)
+@ c1-anerkennung
+K words | telc C1 Hochschule: Sprachbausteine | Ein Brief an die Anerkennungsstelle | 10
+P Sehr geehrte Frau Dr. Seidel,
+P vielen Dank für Ihr Schreiben vom 3. März, [1] Sie mir mitteilen, dass meine Unterlagen unvollständig sind. Bei der [2] meiner Unterlagen habe ich festgestellt, dass die Bescheinigung über mein praktisches Jahr tatsächlich fehlt. Ich bitte Sie, dieses Versehen zu [3].
+P [4] der langen Postwege konnte mir meine Universität das Original bisher nicht zusenden. Sie hat mir jedoch schriftlich zugesichert, dass das Dokument bis Ende April bei mir [5] werde. Ich wäre Ihnen daher sehr [6], wenn Sie mir eine Fristverlängerung von vier Wochen gewähren könnten.
+P Darüber [7] möchte ich Sie um eine Auskunft bitten: Genügt eine beglaubigte Kopie, [8] muss die Bescheinigung im Original vorliegen? Sollten Sie weitere Unterlagen benötigen, [9] ich Ihnen diese selbstverständlich umgehend nach.
+P Für Ihre Mühe danke ich Ihnen im [10].
+P Mit freundlichen Grüßen
+Q 1 = in dem | indem | in den | in das
+E das Schreiben محايد، والسؤال «أين كُتب ذلك؟» يحتاج إلى Dativ، لذلك in dem في كلمتين. أما indem فأداة ربط تعني «بأن». ¦ das Schreiben is neuter, and "where is it written?" needs the dative: in dem, two words. indem is a conjunction meaning "by doing". ¦ das Schreiben ist ein Neutrum, und auf die Frage „wo?“ steht der Dativ: in dem, zwei Wörter. indem ist eine Konjunktion.
+Q 2 = Durchsicht | Aussicht | Absicht | Nachsicht
+E die Durchsicht = مراجعة الأوراق. Aussicht = إطلالة أو أمل، وAbsicht = نيّة، وNachsicht = تسامح. ¦ die Durchsicht is looking through papers. Aussicht = view, prospect; Absicht = intention; Nachsicht = leniency. ¦ die Durchsicht ist das Durchsehen von Papieren. Aussicht = Blick oder Chance, Absicht = Plan, Nachsicht = Geduld mit Fehlern.
+Q 3 = entschuldigen | beschuldigen | versäumen | verzichten
+E نطلب من الآخر أن يعذر الخطأ: etwas entschuldigen. أما beschuldigen فتعني «يتّهم». ¦ You ask someone to excuse a mistake: etwas entschuldigen. beschuldigen means "to accuse". ¦ Man bittet jemanden, einen Fehler zu entschuldigen. beschuldigen heißt, jemandem die Schuld geben.
+Q 4 = Aufgrund | Trotz | Anlässlich | Zugunsten
+E بُعد المسافة هو سبب التأخير، لذلك aufgrund + Genitiv. ¦ The long postal route is the reason for the delay: aufgrund + genitive. ¦ Die langen Postwege sind der Grund: aufgrund + Genitiv.
+Q 5 = eintreffen | eintreten | eintragen | einreichen
+E eintreffen = يصل. eintreten = يدخل أو يحدث، وeintragen = يسجّل، وeinreichen = يقدّم. ¦ eintreffen = to arrive. eintreten = to enter or occur, eintragen = to register, einreichen = to hand in. ¦ eintreffen = ankommen. eintreten = hineingehen oder geschehen, eintragen = in eine Liste schreiben, einreichen = abgeben.
+Q 6 = dankbar | bedankt | gedankt | dankend
+E التعبير الثابت: Ich wäre Ihnen dankbar, wenn … ¦ The fixed phrase is: Ich wäre Ihnen dankbar, wenn … ¦ Die feste Wendung lautet: Ich wäre Ihnen dankbar, wenn …
+Q 7 = hinaus | hinweg | herüber | hinunter
+E darüber hinaus = «إضافةً إلى ذلك». ¦ darüber hinaus = in addition. ¦ darüber hinaus = außerdem.
+Q 8 = oder | sondern | sowohl | entweder
+E سؤال فيه احتمالان: هذا أم ذاك؟ sondern تحتاج قبلها إلى نفي. ¦ A question with two possibilities: this or that? sondern needs a negative before it. ¦ Eine Frage mit zwei Möglichkeiten: das eine oder das andere? Vor sondern müsste eine Verneinung stehen.
+Q 9 = reiche | frage | komme | gebe
+E etwas nachreichen = يقدّم ورقة بعد الموعد. والسابقة nach في آخر الجملة. ¦ etwas nachreichen = to hand something in later; the prefix nach stands at the end. ¦ etwas nachreichen = etwas später abgeben; die Vorsilbe nach steht am Satzende.
+Q 10 = Voraus | Vorteil | Vorrang | Vordergrund
+E im Voraus = مقدَّمًا. ¦ im Voraus = in advance. ¦ im Voraus = schon jetzt, vorher.
+@ c1-desinformation
+K sentences | Goethe-Zertifikat C1: Lesen, Teil 3 | Das leere Schwimmbecken | 12
+P Im Frühjahr verbreitete sich in einer Kleinstadt die Nachricht, das örtliche Freibad werde für immer geschlossen. [1] Innerhalb von zwei Tagen hatten mehrere Tausend Menschen das Bild weitergeleitet.
+P Die Stadtverwaltung reagierte zunächst gar nicht. [2] Tatsächlich geschah das Gegenteil: Je länger sie schwieg, desto mehr fühlten sich die Menschen in ihrem Verdacht bestätigt.
+P Erst eine Lokalreporterin ging der Sache nach. [3] Dabei stellte sich heraus, dass die Aufnahme vier Jahre alt war und während einer gewöhnlichen Reinigung entstanden war.
+P Die Zeitung veröffentlichte daraufhin eine Richtigstellung. [4] Das ist nicht ungewöhnlich, denn eine Korrektur löst selten so starke Gefühle aus wie die ursprüngliche Meldung.
+P Wer aber hatte das Bild ins Netz gestellt? [5] Er hatte einen Scherz machen wollen und war über die Wirkung selbst erschrocken.
+P Die Stadt zog aus dem Vorfall eine Lehre. [6] So will sie verhindern, dass beim nächsten Mal wieder mehrere Tage vergehen, bis eine Antwort kommt.
+B A = Sie wurde allerdings nur von einem Bruchteil derer gelesen, die das Gerücht geteilt hatten.
+B B = Das Becken wurde deshalb noch in derselben Woche neu gestrichen.
+B C = Man hoffte dort, die Aufregung werde sich von selbst legen.
+B D = Als Beweis diente das Foto eines leeren Beckens.
+B E = Seitdem beantwortet eine Mitarbeiterin Fragen in den sozialen Netzwerken noch am selben Tag.
+B F = Die Eintrittspreise waren zuletzt vor zehn Jahren erhöht worden.
+B G = Sie rief den Bademeister an und bat ihn, sich das Foto genau anzusehen.
+B H = Es war ein Schüler, der im Sommer regelmäßig dort schwimmen ging.
+Q 1 = D
+E بعدها das Bild، أي صورة ذُكرت قبلها: das Foto eines leeren Beckens. ¦ The next sentence says das Bild, so a picture must come before it: das Foto eines leeren Beckens. ¦ Danach steht das Bild, also muss vorher ein Bild genannt sein: das Foto eines leeren Beckens.
+Q 2 = C
+E «das Gegenteil» تحتاج إلى توقّع سبقها: كانوا يأملون أن تهدأ الضجة. وdort تعود على die Stadtverwaltung. ¦ "das Gegenteil" needs an expectation before it: they hoped the excitement would calm down. dort refers to die Stadtverwaltung. ¦ das Gegenteil braucht eine Erwartung davor: Man hoffte auf Beruhigung. dort verweist auf die Stadtverwaltung.
+Q 3 = G
+E sie هي الصحفية، وdabei تعود على فحص الصورة. ¦ sie is the reporter, and dabei refers to looking at the photo. ¦ sie ist die Reporterin, und dabei bezieht sich auf das genaue Ansehen des Fotos.
+Q 4 = A
+E sie هي die Richtigstellung، والجملة التالية تشرح لماذا قرأها قليلون. ¦ sie is die Richtigstellung, and the next sentence explains why few people read it. ¦ sie ist die Richtigstellung, und der nächste Satz erklärt, warum sie wenige gelesen haben.
+Q 5 = H
+E السؤال يبدأ بـ wer، والجملة التالية تبدأ بـ er: المقصود ein Schüler. ¦ The question asks wer, and the next sentence goes on with er: ein Schüler. ¦ Die Frage lautet wer, und der nächste Satz geht mit er weiter: ein Schüler.
+Q 6 = E
+E eine Lehre ziehen: يتبعها ما تغيّر (seitdem)، وso تعود على الرد السريع. ¦ After eine Lehre ziehen comes what has changed (seitdem); so refers to the quick answer. ¦ Nach eine Lehre ziehen folgt, was sich geändert hat (seitdem); so verweist auf die schnelle Antwort.
+@ c1-ehrenamt
+K listen | Goethe-Zertifikat C1: Hören, Teil 1 | Drei Menschen und ihr Ehrenamt | 10
+N W = Renate Berger
+N M = Jan Krüger
+N C = Selin Aydin
+H W = Als ich in Rente ging, dachte ich: Endlich habe ich Zeit für mich. Nach drei Monaten fiel mir die Decke auf den Kopf. Jetzt lese ich zweimal in der Woche kranken Kindern im Krankenhaus vor. Aus Pflichtgefühl tue ich das nicht, denn ich bekomme mindestens so viel zurück, wie ich gebe. Nur als man mir eines Tages auch Büroarbeit geben wollte, habe ich Nein gesagt. Dafür gibt es bezahlte Kräfte.
+H M = Bei mir liegt es in der Familie. Mein Großvater war bei der freiwilligen Feuerwehr, mein Vater auch, und für mich war immer klar, dass ich mitmache. Schwierig wird es, wenn nachts der Alarm kommt und ich am nächsten Morgen einen Vortrag halten muss. Mein Chef hat dafür zum Glück Verständnis. Sorgen macht mir etwas anderes: Von den Jüngeren bleibt kaum jemand länger als zwei Jahre.
+H C = Ich bin eher zufällig dazu gekommen. Eine Freundin war krank, also bin ich für sie bei der Tafel eingesprungen. Aus einem Nachmittag sind drei Jahre geworden. Ich habe dort gelernt, ein Team zu leiten, und das hilft mir heute im Beruf. Fest binden will ich mich trotzdem nicht. Ich melde mich für einzelne Einsätze an, und das passt perfekt.
+B A = Renate Berger
+B B = Jan Krüger
+B C = Selin Aydin
+Q Diese Person hat zuerst jemanden vertreten. = C
+E für jemanden einspringen = jemanden vertreten: جاءت بدلًا من صديقتها المريضة. ¦ für jemanden einspringen = jemanden vertreten: she came instead of her sick friend. ¦ für jemanden einspringen = jemanden vertreten: Sie kam für ihre kranke Freundin.
+Q Diese Person führt eine Familientradition fort. = B
+E «Bei mir liegt es in der Familie»: الجد والأب كانا أيضًا في المطافئ. ¦ "Bei mir liegt es in der Familie": his grandfather and father were in the fire brigade too. ¦ „Bei mir liegt es in der Familie“: Auch Großvater und Vater waren bei der Feuerwehr.
+Q Diese Person wollte keine bezahlte Arbeit ersetzen. = A
+E رفضت عمل المكتب: «Dafür gibt es bezahlte Kräfte». ¦ She refused office work: "Dafür gibt es bezahlte Kräfte". ¦ Sie lehnte Büroarbeit ab: „Dafür gibt es bezahlte Kräfte.“
+Q Diese Person hat etwas gelernt, das ihr im Beruf nützt. = C
+E تعلّمت قيادة فريق، وهذا يفيدها اليوم في عملها. ¦ She learned to lead a team, and that helps her at work today. ¦ Sie hat gelernt, ein Team zu leiten, und das hilft ihr heute im Beruf.
+Q Diese Person bekommt für ihren Einsatz ein wenig Geld. = –
+E لا أحد يتحدث عن مال لنفسه. bezahlte Kräfte هم موظفون آخرون. ¦ Nobody speaks of money for themselves; bezahlte Kräfte are other employees. ¦ Niemand spricht von Geld für sich selbst; bezahlte Kräfte sind andere Beschäftigte.
+Q Diese Person langweilte sich, bevor sie anfing. = A
+E «Mir fällt die Decke auf den Kopf» = أشعر بالملل والضيق في البيت. ¦ "Mir fällt die Decke auf den Kopf" = I am bored and restless at home. ¦ „Mir fällt die Decke auf den Kopf“ = Ich langweile mich zu Hause.
+Q Diese Person bedauert, dass viele früh wieder aufhören. = B
+E «Von den Jüngeren bleibt kaum jemand länger als zwei Jahre»: هذا ما يقلقه. ¦ "Von den Jüngeren bleibt kaum jemand länger als zwei Jahre": that worries him. ¦ „Von den Jüngeren bleibt kaum jemand länger als zwei Jahre“: Das macht ihm Sorgen.
+Q Diese Person möchte sich nicht auf Dauer verpflichten. = C
+E «Fest binden will ich mich trotzdem nicht»: تسجّل نفسها لمرات محددة فقط. ¦ "Fest binden will ich mich trotzdem nicht": she only signs up for single assignments. ¦ „Fest binden will ich mich trotzdem nicht“: Sie meldet sich nur für einzelne Einsätze an.
+@ c1-reparatur
+K people | Goethe-Zertifikat C1: Lesen, Teil 4 | Reparieren: Pflicht, Geschäft oder Haltung? | 12
+B A = Ines Voss, Elektromeisterin: Reparaturen lohnen sich für mich nur, wenn ich an die Teile herankomme. Oft warte ich drei Wochen auf einen Schalter, dessen Herstellung wenige Cent kostet. Was fehlt, sind aber nicht nur Ersatzteile, sondern vor allem junge Leute, die das Handwerk lernen wollen. Ohne sie nützt das beste Gesetz nichts.
+B B = Lutz Hamann, Ökonom: Geräte müssen länger halten, darüber besteht Einigkeit. Ich halte es jedoch für falsch, jedes alte Gerät um jeden Preis zu retten. Ein sehr alter Kühlschrank kann so viel Strom verbrauchen, dass ein Neukauf für die Umwelt die bessere Wahl ist. Man muss im Einzelfall rechnen.
+B C = Mariam Said, Verbraucherberaterin: Die meisten Menschen, die zu uns kommen, würden gern reparieren lassen. Sie wissen beim Kauf aber nicht, worauf sie sich einlassen. Ein verständliches Zeichen auf der Verpackung, das zeigt, wie gut sich ein Gerät reparieren lässt, würde ihnen mehr helfen als jeder Zuschuss.
+B D = Theo Brink, Student: Im Repair-Café habe ich meinen Laptop selbst geöffnet, mit zitternden Händen. Seitdem gehe ich mit Dingen anders um. Reparieren ist für mich weniger eine Frage des Geldes als der Haltung: Was man selbst in Ordnung gebracht hat, wirft man nicht so schnell weg.
+Q Kunden brauchen schon im Laden klare Informationen. = C
+E تطلب علامة مفهومة على العبوة وقت الشراء. ¦ She asks for a clear sign on the packaging at the time of buying. ¦ Sie wünscht sich beim Kauf ein verständliches Zeichen auf der Verpackung.
+Q Es gibt zu wenig Nachwuchs für diese Arbeit. = A
+E الدليل في النص: «Was fehlt, sind … vor allem junge Leute». ¦ The text says: "Was fehlt, sind … vor allem junge Leute." ¦ Beleg im Text: „Was fehlt, sind … vor allem junge Leute.“
+Q Nicht jede Reparatur ist gut für die Umwelt. = B
+E الثلاجة القديمة جدًا قد تستهلك كهرباء كثيرة، فيكون شراء الجديد أفضل للبيئة. ¦ A very old fridge can use so much electricity that a new one is better for the environment. ¦ Ein sehr alter Kühlschrank kann so viel Strom verbrauchen, dass ein neuer für die Umwelt besser ist.
+Q Der Staat sollte Reparaturen stärker bezuschussen. = –
+E يذكر أحدهم كلمة Zuschuss، لكن السيدة Said تقول إن العلامة أنفع من أي دعم. لا أحد يطالب بالدعم. ¦ Only Ms Said mentions a Zuschuss, and she says that a label would help more. Nobody asks for subsidies. ¦ Nur Frau Said nennt einen Zuschuss, hält aber ein Zeichen für hilfreicher. Niemand fordert mehr Geld vom Staat.
+Q Wer selbst repariert, geht bewusster mit seinen Sachen um. = D
+E الدليل في النص: «Seitdem gehe ich mit Dingen anders um». ¦ The text says: "Seitdem gehe ich mit Dingen anders um." ¦ Beleg im Text: „Seitdem gehe ich mit Dingen anders um.“
+Q Vorschriften allein lösen das Problem nicht. = A
+E الدليل في النص: «Ohne sie nützt das beste Gesetz nichts». ¦ The text says: "Ohne sie nützt das beste Gesetz nichts." ¦ Beleg im Text: „Ohne sie nützt das beste Gesetz nichts.“
+Q Hersteller bauen absichtlich Geräte, die schnell kaputtgehen. = –
+E لا أحد يتهم الشركات بالتعمّد. السيد Hamann يقول فقط إن الأجهزة يجب أن تعيش أطول. ¦ Nobody accuses the makers of doing it on purpose. Mr Hamann only says that devices must last longer. ¦ Niemand wirft den Herstellern Absicht vor. Herr Hamann sagt nur, dass Geräte länger halten müssen.
+@ c1-antibiotika
+K words | Goethe-Zertifikat C1: Lesen, Teil 1 | Der Arzt, der das Händewaschen einführte | 10
+P Im Jahr 1847 stand der Arzt Ignaz Semmelweis in einem Wiener Krankenhaus [1] einem Rätsel: In der einen Abteilung der Geburtsklinik starben weit mehr Mütter am Kindbettfieber als in der anderen. Semmelweis suchte hartnäckig nach der [2].
+P Schließlich fiel ihm auf, dass die Ärzte der ersten Abteilung auch Tote untersuchten und danach zu den Gebärenden gingen, ohne sich die Hände gründlich zu reinigen. Er [3] daraus, dass sie etwas Krankmachendes an den Händen trugen. Daraufhin [4] er an, dass sich alle die Hände mit einer Chlorlösung waschen mussten.
+P Der Erfolg ließ nicht lange auf sich [5]: Die Zahl der Todesfälle ging deutlich zurück. Dennoch [6] seine Lehre bei vielen Kollegen auf Ablehnung. Der Vorwurf, selbst die Krankheit zu übertragen, hatte sie in ihrer Ehre [7].
+P Erst nach seinem Tod setzte sich die Erkenntnis durch. Heute gilt die Händehygiene als eine der [8] Maßnahmen gegen die Ausbreitung von Keimen.
+Q 1 = vor | gegen | hinter | unter
+E التعبير الثابت: vor einem Rätsel stehen = لا يجد تفسيرًا. ¦ Fixed phrase: vor einem Rätsel stehen = to be puzzled. ¦ Feste Wendung: vor einem Rätsel stehen = keine Erklärung haben.
+Q 2 = Ursache | Folge | Absicht | Ausnahme
+E يبحث عن سبب الوفيات: die Ursache. أما die Folge فهي النتيجة. ¦ He looks for the cause of the deaths: die Ursache. die Folge is the result. ¦ Er sucht den Grund für die Todesfälle: die Ursache. die Folge ist das Ergebnis.
+Q 3 = schloss | beschloss | entschloss | verschloss
+E schließen aus + Dativ = يستنتج من. أما beschließen وsich entschließen فتعنيان «يقرّر»، وverschließen «يُغلق». ¦ schließen aus + dative = to conclude from. beschließen and sich entschließen = to decide, verschließen = to lock. ¦ schließen aus + Dativ = eine Schlussfolgerung ziehen. beschließen und sich entschließen = entscheiden, verschließen = zumachen.
+Q 4 = ordnete | wandte | griff | zog
+E etwas anordnen = يُصدر تعليمات بذلك، والسابقة an بعد الفاعل. ¦ etwas anordnen = to order that something be done; the prefix an stands after the subject. ¦ etwas anordnen = bestimmen, dass etwas gemacht wird; die Vorsilbe an steht nach dem Subjekt.
+Q 5 = warten | hoffen | bitten | sehen
+E auf sich warten lassen = يتأخر في المجيء. والنفي يعني أن النجاح جاء سريعًا. ¦ auf sich warten lassen = to be slow in coming; with nicht lange it came soon. ¦ auf sich warten lassen = spät kommen; mit nicht lange: Er kam bald.
+Q 6 = stieß | fiel | trat | kam
+E auf Ablehnung stoßen = يُقابَل بالرفض. ¦ auf Ablehnung stoßen = to meet with rejection. ¦ auf Ablehnung stoßen = abgelehnt werden.
+Q 7 = verletzt | verlegt | verhindert | verzichtet
+E jemanden in seiner Ehre verletzen = يجرح كرامته. ¦ jemanden in seiner Ehre verletzen = to hurt someone's honour. ¦ jemanden in seiner Ehre verletzen = jemanden tief kränken.
+Q 8 = wirksamsten | schädlichsten | nachlässigsten | überflüssigsten
+E wirksam = فعّال. الجملة السابقة تقول إن الفكرة انتصرت، لذلك لا تصلح الكلمات السلبية. ¦ wirksam = effective. The sentence before says the idea won, so the negative words do not fit. ¦ wirksam = mit guter Wirkung. Der Satz davor sagt, dass sich die Erkenntnis durchgesetzt hat; die negativen Wörter passen nicht.
+@ c1-handschrift
+K notes | telc C1 Hochschule: Hören, Teil 3 | Studieren lernen: Gut mitschreiben | 10
+N M = Dozent
+H M = Guten Morgen zusammen und willkommen zum dritten Teil unserer Reihe „Studieren lernen“. Heute geht es um das Mitschreiben.
+H M = Beginnen wir mit einem verbreiteten Irrtum. Viele glauben, eine gute Mitschrift müsse vollständig sein. Das Gegenteil ist der Fall: Wer alles notiert, hat keine Zeit mehr zum Denken.
+H M = Ich empfehle Ihnen drei Schritte. Erstens: Bereiten Sie sich vor. Zehn Minuten genügen, um die Folien vom letzten Mal anzusehen. Zweitens: Teilen Sie Ihr Blatt. Links stehen die Stichwörter, rechts bleibt Platz für eigene Fragen. Und drittens, das ist der wichtigste Schritt: Fassen Sie das Gehörte noch am selben Tag in fünf Sätzen zusammen, und zwar ohne in die Notizen zu schauen.
+H M = Ob Sie dabei einen Stift oder eine Tastatur benutzen, ist zweitrangig. Entscheidend ist, dass Sie mit eigenen Worten formulieren.
+H M = Noch ein Wort zu Aufnahmen: Bitte nehmen Sie eine Vorlesung nur auf, wenn die Dozentin oder der Dozent zugestimmt hat. Nächste Woche sprechen wir über Prüfungsangst. Dann treffen wir uns allerdings nicht hier, sondern in der Bibliothek.
+Q Thema heute: … = Mitschreiben | Prüfungsangst | Vorträge halten
+E «Heute geht es um das Mitschreiben». أما Prüfungsangst فموضوع الأسبوع القادم. ¦ "Heute geht es um das Mitschreiben." Prüfungsangst is next week's topic. ¦ „Heute geht es um das Mitschreiben.“ Prüfungsangst ist das Thema der nächsten Woche.
+Q Verbreiteter Irrtum: Eine Mitschrift muss … sein. = vollständig | kurz | ordentlich
+E الدليل في النص: «Viele glauben, eine gute Mitschrift müsse vollständig sein». ¦ The text says: "Viele glauben, eine gute Mitschrift müsse vollständig sein." ¦ Beleg im Text: „Viele glauben, eine gute Mitschrift müsse vollständig sein.“
+Q Zeit für die Vorbereitung: … = zehn Minuten | fünf Minuten | eine halbe Stunde
+E الدليل في النص: «Zehn Minuten genügen». ¦ The text says: "Zehn Minuten genügen." ¦ Beleg im Text: „Zehn Minuten genügen.“
+Q Rechte Seite des Blattes: … = eigene Fragen | Stichwörter | Zusammenfassung
+E على اليسار الكلمات المفتاحية، وعلى اليمين مكان لأسئلتك. ¦ Key words on the left, room for your own questions on the right. ¦ Links stehen die Stichwörter, rechts ist Platz für eigene Fragen.
+Q Wichtigster Schritt: … = am selben Tag ohne Notizen zusammenfassen | am nächsten Tag die Notizen abschreiben | vor der Prüfung die Folien lesen
+E الدليل في النص: «noch am selben Tag … ohne in die Notizen zu schauen». ¦ The text says: "noch am selben Tag … ohne in die Notizen zu schauen." ¦ Beleg im Text: „noch am selben Tag … ohne in die Notizen zu schauen.“
+Q Stift oder Tastatur: … = ist nicht so wichtig | besser der Stift | besser die Tastatur
+E zweitrangig = ليس الأهم. المهم أن تصوغ بكلماتك. ¦ zweitrangig = of secondary importance. What counts is using your own words. ¦ zweitrangig = nicht so wichtig. Entscheidend sind die eigenen Worte.
+Q Vorlesungen aufnehmen: … = nur mit Zustimmung | immer erlaubt | grundsätzlich verboten
+E الدليل في النص: «nur …, wenn die Dozentin oder der Dozent zugestimmt hat». ¦ The text says: "nur …, wenn die Dozentin oder der Dozent zugestimmt hat." ¦ Beleg im Text: „nur …, wenn die Dozentin oder der Dozent zugestimmt hat.“
+Q Ort nächste Woche: … = Bibliothek | derselbe Raum | online
+E الدليل في النص: «nicht hier, sondern in der Bibliothek». ¦ The text says: "nicht hier, sondern in der Bibliothek." ¦ Beleg im Text: „nicht hier, sondern in der Bibliothek.“

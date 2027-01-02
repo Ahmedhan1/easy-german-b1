@@ -81,7 +81,12 @@ export function TextPage({ chapter, number, keeper, onScore }: PageProps) {
   const [shown, show] = useState(false);
   const { h: talk } = chapter;
   const [gaps] = useState(() =>
-    chapter.gap.map(([before, word, after, others]) => ({ q: `${before}______${after}`, o: [word, ...others], a: 0 })),
+    chapter.gap.map(([before, word, after, others, [ar, en, de]]) => ({
+      q: `${before}______${after}`,
+      o: [word, ...others],
+      a: 0,
+      x: { ar, en, de },
+    })),
   );
   return (
     <>

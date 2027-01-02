@@ -26,7 +26,7 @@ export const BOOK_TEXTS = {
       goals: "بعد هذا الفصل",
       life: "من الحياة في ألمانيا",
       watch: "شاهد",
-      watchAbout: "فيديو حقيقي عن الموضوع.",
+      watchAbout: "فيديو حقيقي عن الموضوع. شاهده كاملًا مرة، ثم اكتب فكرته الأساسية في جملة واحدة وتفصيلين يدعمانها.",
     },
     text: {
       read: "النص",
@@ -67,6 +67,24 @@ export const BOOK_TEXTS = {
       knew: "عرفتها",
       notYet: "لم أعرفها",
       solution: "الحل",
+    },
+    exam: {
+      title: "تدريب على الامتحان",
+      like: "مبني على شكل:",
+      minutes: (count: number) => `نحو ${count} دقائق`,
+      own: "النص والأسئلة من تأليفنا، وليست من امتحان رسمي. لا يؤثر هذا التدريب على إكمال الفصل.",
+      tasks: {
+        words: "اقرأ النص، واختر الكلمة المناسبة لكل فراغ.",
+        sentences: "حُذفت من النص جمل. اختر لكل فراغ الجملة المناسبة. جملتان لا مكان لهما.",
+        people: "اقرأ الآراء. من يقول ذلك؟ اختر «–» إذا لم يقله أحد.",
+        listen: "اقرأ الجمل أولًا، ثم اسمع مرة واحدة. من المقصود؟ اختر «–» إذا لم ينطبق ذلك على أحد.",
+        notes: "اقرأ الملاحظات أولًا، ثم اسمع المحاضرة وأكملها.",
+      },
+      gap: "الفراغ",
+      missing: (count: number) => `بقي ${count} بلا إجابة.`,
+      result: (right: number, all: number) => `\u2066${right} / ${all}\u2069 صحيحة`,
+      again: "أعد المحاولة",
+      showText: "أظهر نص التسجيل",
     },
     speak: {
       task: "مهمة الكلام",
@@ -114,7 +132,8 @@ export const BOOK_TEXTS = {
       goals: "After this chapter",
       life: "Life in Germany",
       watch: "Watch",
-      watchAbout: "A real video about the topic.",
+      watchAbout:
+        "A real video about the topic. Watch all of it once, then write its main point in one sentence and two details that support it.",
     },
     text: {
       read: "The text",
@@ -155,6 +174,25 @@ export const BOOK_TEXTS = {
       knew: "I knew it",
       notYet: "Not yet",
       solution: "Solution",
+    },
+    exam: {
+      title: "Exam training",
+      like: "Built like:",
+      minutes: (count: number) => `about ${count} minutes`,
+      own: "We wrote the text and the questions ourselves; they are not from an official exam. This training does not change whether the chapter is finished.",
+      tasks: {
+        words: "Read the text and choose the right word for each gap.",
+        sentences:
+          "Sentences have been taken out of the text. Choose the right one for each gap. Two sentences do not fit anywhere.",
+        people: "Read the opinions. Who says this? Choose “–” if nobody does.",
+        listen: "Read the statements first, then listen once. Who is meant? Choose “–” if it is true of nobody.",
+        notes: "Read the notes first, then listen to the talk and complete them.",
+      },
+      gap: "Gap",
+      missing: (count: number) => `${count} still without an answer.`,
+      result: (right: number, all: number) => `${right} / ${all} correct`,
+      again: "Try again",
+      showText: "Show the text of the recording",
     },
     speak: {
       task: "Speaking task",
@@ -202,7 +240,8 @@ export const BOOK_TEXTS = {
       goals: "Nach diesem Kapitel",
       life: "Leben in Deutschland",
       watch: "Ansehen",
-      watchAbout: "Ein echtes Video zum Thema.",
+      watchAbout:
+        "Ein echtes Video zum Thema. Sehen Sie es einmal ganz an und notieren Sie dann die Hauptaussage in einem Satz und zwei Einzelheiten, die sie stützen.",
     },
     text: {
       read: "Der Text",
@@ -243,6 +282,25 @@ export const BOOK_TEXTS = {
       knew: "Gewusst",
       notYet: "Noch nicht",
       solution: "Lösung",
+    },
+    exam: {
+      title: "Prüfungstraining",
+      like: "Aufgebaut wie:",
+      minutes: (count: number) => `etwa ${count} Minuten`,
+      own: "Text und Fragen haben wir selbst geschrieben; sie stammen aus keiner offiziellen Prüfung. Für den Abschluss des Kapitels zählt dieses Training nicht.",
+      tasks: {
+        words: "Lesen Sie den Text und wählen Sie für jede Lücke das passende Wort.",
+        sentences: "Im Text fehlen Sätze. Wählen Sie für jede Lücke den passenden Satz. Zwei Sätze passen nirgends.",
+        people: "Lesen Sie die Meinungen. Wer sagt das? Wählen Sie „–“, wenn es niemand sagt.",
+        listen:
+          "Lesen Sie zuerst die Aussagen, dann hören Sie einmal. Wer ist gemeint? Wählen Sie „–“, wenn es auf niemanden zutrifft.",
+        notes: "Lesen Sie zuerst die Notizen, dann hören Sie den Vortrag und ergänzen Sie.",
+      },
+      gap: "Lücke",
+      missing: (count: number) => `${count} noch ohne Antwort.`,
+      result: (right: number, all: number) => `${right} / ${all} richtig`,
+      again: "Noch einmal",
+      showText: "Text der Aufnahme einblenden",
     },
     speak: {
       task: "Sprechaufgabe",
