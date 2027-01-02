@@ -22,7 +22,7 @@ export function phoneForms(value: string): string[] {
   return international ? [...new Set([number, `+${digits}`, `00${digits}`, digits])] : [number];
 }
 
-/** Where most students outside Egypt live, with the zero a number has at home and loses behind the code of the country. */
+/** Codes of countries outside Egypt whose numbers are known with a zero at home, which they lose behind the code. */
 const ABROAD = ["966", "971", "965", "974", "973", "968", "962", "961", "964", "967", "963", "970", "218", "216", "213"]
   .concat(["212", "249", "49", "43", "41", "90"])
   .sort((one, other) => other.length - one.length);

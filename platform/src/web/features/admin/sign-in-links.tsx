@@ -89,7 +89,7 @@ export function SignInAsks({ host }: { host: AdminHost }) {
         <p className={`mt-1 text-muted ${SMALL}`}>
           نسيوا كلمة المرور. اعمل رابط دخول وابعته على رقم الحساب بس. لو حد بيكلمك من رقم تاني، اتأكد الأول إنه هو.
         </p>
-        <ul className="m-0 grid list-none gap-2.5 p-0">
+        <ul className="m-0 grid max-h-80 list-none gap-2.5 overflow-auto p-0">
           {asks.map(({ id, name, phone }) => (
             <li key={id} className="flex flex-wrap items-center gap-2">
               <b className="wrap-anywhere">{name}</b>

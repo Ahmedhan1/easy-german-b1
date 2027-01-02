@@ -29,7 +29,7 @@ export function Field({ id, label, hint, error, latin, end, ...input }: FieldPro
           dir={latin ? "ltr" : undefined}
           aria-describedby={described || undefined}
           aria-invalid={error ? true : undefined}
-          className={`${inputClass} ${latin ? "font-latin" : ""} ${end ? "pe-28" : ""} ${error ? "border-danger" : ""}`}
+          className={`${inputClass} ${latin ? "font-latin" : ""} ${end ? "pe-28" : ""} ${error ? "border-danger!" : ""}`}
         />
         {end && <div className="absolute inset-y-0 end-0 flex items-center">{end}</div>}
       </div>
