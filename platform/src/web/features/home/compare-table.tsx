@@ -61,7 +61,7 @@ export function CompareTable({ config }: { config: SiteConfig }) {
     [texts.price, (offer) => price(offer, offer.price_new)],
     [texts.forLevel, (offer) => price(offer, Math.round(offer.price_new / levelsIn(offer)))],
   ];
-  const cell = "border-t border-line px-3 py-3 text-center text-[15px]";
+  const cell = "border-t border-line px-3 py-3 text-center text-[15px] max-[561px]:px-1.5 max-[561px]:text-sm";
   return (
     <section
       aria-label={texts.title}
@@ -70,7 +70,7 @@ export function CompareTable({ config }: { config: SiteConfig }) {
       tabIndex={0}
       className="relative mt-8 overflow-x-auto rounded-[20px] border border-line bg-white p-0! shadow-card"
     >
-      <table className="w-full min-w-[600px] border-collapse">
+      <table className="w-full min-w-[600px] border-collapse max-[561px]:min-w-[500px]">
         <caption className="sticky start-0 w-fit px-5 pt-5 pb-3 text-start text-[19px] font-bold">
           {texts.title}
         </caption>
@@ -81,7 +81,7 @@ export function CompareTable({ config }: { config: SiteConfig }) {
               <th
                 key={offer.id}
                 scope="col"
-                className={`px-3 py-3 text-center text-[15px] font-bold ${offer.highlight ? "rounded-t-xl bg-gold-soft" : ""}`}
+                className={`px-3 py-3 text-center text-[15px] font-bold max-[561px]:px-1.5 max-[561px]:text-sm ${offer.highlight ? "rounded-t-xl bg-gold-soft" : ""}`}
               >
                 {offer === single ? texts.oneLevel : <bdi dir="ltr">{localize(offer.name)}</bdi>}
               </th>
