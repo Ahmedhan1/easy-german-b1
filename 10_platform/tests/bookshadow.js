@@ -20,7 +20,7 @@ window.YT = { Player: function (id, o) { var self = this, t = 0, rate = 1, st = 
 (async () => {
   const b = await chromium.launch({ args: ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream'] }), errs = [];
   try {
-    const A = await b.newContext(), ap = await A.newPage(); await ap.goto(L + '/admin/'); await ap.fill('#pw', 'local-test-pass-123'); await ap.click('#lf button:not(#lts button)'); await ap.waitForSelector('.kpi');
+    const A = await b.newContext(), ap = await A.newPage(); await ap.goto(L + '/admin/'); await ap.fill('#pw', 'local-test-pass-123'); await ap.click('#lf > button'); await ap.waitForSelector('.kpi');
     const adm = (path, o) => ap.evaluate(([path, o]) => fetch(path, o ? { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(o) } : {}).then(async (r) => ({ s: r.status, j: await r.json().catch(() => null) })), [path, o]);
     // a student (A1, 3 months) and the book licence in one browser
     const student = async (tag, enroll, book = true) => {

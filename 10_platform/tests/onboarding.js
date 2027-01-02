@@ -59,7 +59,7 @@ const stamp = () => String(Date.now()).slice(-7) + Math.floor(Math.random() * 90
       ok(`${dev}: Google user: dashboard after one step`, !(await q.$('#cpf')) && /#home|\/app\/$/.test(q.url()), q.url());
       // enrolled: reminder card on the dashboard, and the level exam says what is missing
       const uid = sql(`SELECT id FROM users WHERE email = '${gm}'`)[0].id;
-      const A = await g.newPage(); await A.goto(L + '/admin/'); await A.fill('#pw', process.env.ADMIN_PW || 'local-test-pass-123'); await A.click('#lf button:not(#lts button)'); await A.waitForSelector('.kpi', { timeout: 20000 });
+      const A = await g.newPage(); await A.goto(L + '/admin/'); await A.fill('#pw', process.env.ADMIN_PW || 'local-test-pass-123'); await A.click('#lf > button'); await A.waitForSelector('.kpi', { timeout: 20000 });
       const en = await A.evaluate((uid) => fetch('/api/admin/students', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id: uid, action: 'enroll', levels: ['A1'], package: 'test', months: 1, sessions: 0, trainer_id: '' }) }).then((x) => x.json()), uid);
       ok(`${dev}: setup: enrolled`, en.ok, JSON.stringify(en));
       await q.goto(q.url().split('#')[0] + '#stats'); await q.reload(); await appReady(q);

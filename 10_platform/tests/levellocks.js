@@ -7,7 +7,7 @@ const L = process.env.BASE || 'http://127.0.0.1:8788';
 (async () => {
   const b = await chromium.launch();
   const ac = await b.newContext(), ap = await ac.newPage();
-  await ap.goto(L + '/admin/'); await ap.fill('#pw', 'local-test-pass-123'); await ap.click('#lf button:not(#lts button)'); await ap.waitForSelector('.kpi');
+  await ap.goto(L + '/admin/'); await ap.fill('#pw', 'local-test-pass-123'); await ap.click('#lf > button'); await ap.waitForSelector('.kpi');
   const ts = String(Date.now()).slice(-7), mail = 'lock' + ts + '@example.com';
   const c = await b.newContext({ viewport: { width: 1366, height: 900 } }), p = await c.newPage();
   await p.goto(L + '/account/?lang=en', { waitUntil: 'load' }); await p.waitForTimeout(2500);   // its own sign-in check must finish first: answered after the register below, it moves the page to /app/ and cut the next goto (CI)

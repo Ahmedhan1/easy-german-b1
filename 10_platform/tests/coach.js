@@ -7,7 +7,7 @@ const { chromium, devices } = require('playwright');
 const B = (process.env.BASE || 'http://127.0.0.1:8788'), errs = [];
 (async () => {
   const b = await chromium.launch();
-  const A = await b.newContext(), ap = await A.newPage(); await ap.goto(B + '/admin/'); await ap.fill('#pw', 'local-test-pass-123'); await ap.click('#lf button:not(#lts button)'); await ap.waitForSelector('.kpi');
+  const A = await b.newContext(), ap = await A.newPage(); await ap.goto(B + '/admin/'); await ap.fill('#pw', 'local-test-pass-123'); await ap.click('#lf > button'); await ap.waitForSelector('.kpi');
   for (const [lng, dev] of [['en', null], ['ar', null], ['ar', 'iPhone 13']]) {
     const c = await b.newContext(dev ? { ...devices[dev], locale: 'ar-EG' } : { viewport: { width: 1280, height: 760 }, locale: lng });
     const p = await c.newPage(); p.on('pageerror', (e) => e.message === 'gis is not defined' || errs.push(e.message));

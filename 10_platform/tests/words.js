@@ -12,7 +12,7 @@ let pass = 0, fail = 0; const ok = (name, cond, extra = '') => { cond ? pass++ :
   const b = await chromium.launch(), errs = [];
   try {
     const c = await b.newContext(), p = await c.newPage();
-    await p.goto(L + '/admin/'); await p.waitForSelector('#pw', { state: 'visible' }); await p.fill('#pw', PW); await p.click('#lf button:not(#lts button)'); await p.waitForSelector('.kpi');
+    await p.goto(L + '/admin/'); await p.waitForSelector('#pw', { state: 'visible' }); await p.fill('#pw', PW); await p.click('#lf > button'); await p.waitForSelector('.kpi');
     const api = (path, body) => p.evaluate(([path, body]) => fetch('/api/admin/' + path, { method: body ? 'POST' : 'GET', headers: { 'content-type': 'application/json' }, body: body ? JSON.stringify(body) : undefined }).then((r) => r.json()), [path, body]);
     const ts = String(Date.now()).slice(-7), sc = await b.newContext({ viewport: { width: 390, height: 800 } }), sp = await sc.newPage(); sp.on('pageerror', (e) => e.message === 'gis is not defined' || errs.push('app: ' + e.message));
     await sp.goto(L + '/account/');

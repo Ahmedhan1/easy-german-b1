@@ -32,7 +32,7 @@ let pass = 0, fail = 0; const ok = (n, c, x = '') => { c ? pass++ : fail++; cons
     // the student cannot read the list; the admin can
     ok('student cannot read the runs', (await sp.evaluate(() => fetch('/api/admin/placement-runs').then((r) => r.status))) >= 401);
     const A = await b.newContext({ viewport: { width: 1366, height: 900 } }), ap = await A.newPage(); ap.on('pageerror', (e) => e.message === 'gis is not defined' || errs.push('admin: ' + e.message));
-    await ap.goto(L + '/admin/'); await ap.fill('#pw', 'local-test-pass-123'); await ap.click('#lf button:not(#lts button)'); await ap.waitForSelector('.kpi');
+    await ap.goto(L + '/admin/'); await ap.fill('#pw', 'local-test-pass-123'); await ap.click('#lf > button'); await ap.waitForSelector('.kpi');
     const list = await ap.evaluate(() => fetch('/api/admin/placement-runs?days=7').then((r) => r.json()));
     const vis = list.runs.find((x) => x.level === 'B1' && !x.lead_id && x.country === 'DE'), stu = list.runs.find((x) => x.lead_id === pl.id);
     ok('admin list: visitor without contact + student with name/phone', !!vis && !!stu && stu.phone === phone && stu.name, JSON.stringify(list.runs.slice(0, 2)));

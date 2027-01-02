@@ -23,7 +23,7 @@ const B = (process.env.BASE || 'http://127.0.0.1:8788'), out = (m) => console.lo
   await s.waitForTimeout(500); out('AFTER submit: ' + (await s.$eval('.tcard', (e) => e.innerText.replace(/\s+/g, ' ').slice(0, 170))));
   await s.goto(B + '/app/#placement'); await s.waitForSelector('#view .card'); await s.waitForTimeout(600); out('APP placement (pending): ' + (await s.$eval('#view', (e) => e.innerText.replace(/\s+/g, ' ').slice(0, 140))));
   // 2 admin review + signature + excel
-  const ac = await mk('ar'), a = await ac.newPage(); await a.goto(B + '/admin/'); await a.waitForSelector('#pw', { state: 'visible' }); await a.fill('#pw', 'local-test-pass-123'); await a.click('#lf button:not(#lts button)'); await a.waitForSelector('.kpi');
+  const ac = await mk('ar'), a = await ac.newPage(); await a.goto(B + '/admin/'); await a.waitForSelector('#pw', { state: 'visible' }); await a.fill('#pw', 'local-test-pass-123'); await a.click('#lf > button'); await a.waitForSelector('.kpi');
   await a.click('button[data-v=signature]'); await a.waitForSelector('#sgF'); await a.setInputFiles('#sgF', __P.join(__FX, 'sig.png')); await a.waitForTimeout(800); await a.fill('#sgN', 'Ahmed Han'); await a.fill('#sgT', 'Kursleitung'); await a.click('#sgS'); await a.waitForTimeout(500); out('SIGNATURE: ' + (await a.$eval('#sgM', (e) => e.innerText)));
   await a.click('button[data-v=placements]'); await a.waitForSelector('[data-rel]', { timeout: 10000 }); await a.waitForTimeout(500);
   out('ADMIN review card: ' + (await a.$eval('#plList .pkE', (e) => e.innerText.replace(/\s+/g, ' ').slice(0, 230))));

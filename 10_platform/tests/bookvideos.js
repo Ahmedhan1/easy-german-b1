@@ -81,7 +81,7 @@ const FAKE_YT = `window.__ytCalls = []; window.YT = { Player: function (id, o) {
     ok('Compass: video plays inside the page with German subtitles', /youtube-nocookie\.com\/embed\/[\w-]{11}\?.*cc_load_policy=1&cc_lang_pref=de/.test(await p.$eval('#a1-akkusativ iframe', (f) => f.src)));
     // 6. admin changes the videos of a topic → the book shows the change
     const a = await b.newContext(), ap = await a.newPage(); ap.on('pageerror', (e) => /^(gis|solveSimpleChallenge) is not defined$/.test(e.message) || errs.push('admin: ' + e.message));
-    await ap.goto(L + '/admin/'); await ap.waitForSelector('#pw', { state: 'visible' }); await ap.fill('#pw', PW); await ap.click('#lf button:not(#lts button)'); await ap.waitForSelector('.kpi');
+    await ap.goto(L + '/admin/'); await ap.waitForSelector('#pw', { state: 'visible' }); await ap.fill('#pw', PW); await ap.click('#lf > button'); await ap.waitForSelector('.kpi');
     await ap.click('.side button[data-v=videos]'); await ap.waitForSelector('#vt-a1-negation');
     ok('admin: videos page lists the topics of the level', (await ap.$$('[id^=vt-a1-]')).length === 22);
     const tid = J.k['1:g1'], first = (await ap.evaluate(() => fetch('/app/videos.json').then((r) => r.json()))).topics.find((t) => t.id === tid).vids;   // subscribers/staff only

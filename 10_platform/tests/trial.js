@@ -28,7 +28,7 @@ const B = (process.env.BASE || 'http://127.0.0.1:8788'), out = (x) => console.lo
   const t2 = await q.evaluate(() => fetch('/api/me').then((r) => r.json()).then((j) => j.trial));
   out('DEVICE2: ' + q.url() + ' | SAME expiry both devices: ' + (me.trial === t2 && !!t2));
   // admin: trial rows hidden from placements
-  const a = await (await mk()).newPage(); await a.goto(B + '/admin/'); await a.waitForSelector('#pw', { state: 'visible' }); await a.fill('#pw', 'local-test-pass-123'); await a.click('#lf button:not(#lts button)'); await a.waitForSelector('.kpi');
+  const a = await (await mk()).newPage(); await a.goto(B + '/admin/'); await a.waitForSelector('#pw', { state: 'visible' }); await a.fill('#pw', 'local-test-pass-123'); await a.click('#lf > button'); await a.waitForSelector('.kpi');
   const pls = await a.evaluate(() => fetch('/api/admin/placements').then((r) => r.json())); out('ADMIN placements include trial row: ' + pls.some((x) => x.review === 'trial'));
   const lds = await a.evaluate((e) => fetch('/api/admin/leads').then((r) => r.json()).then((l) => l.filter((x) => x.email === e).map((x) => x.goal + '/' + x.review)), em); out('ADMIN leads for user: ' + JSON.stringify(lds));
   out('JS ERRORS: ' + (errs.join(' || ') || 'none')); await b.close();

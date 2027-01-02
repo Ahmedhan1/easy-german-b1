@@ -48,7 +48,7 @@ let pass = 0, fail = 0; const ok = (n, c, x = '') => { c ? pass++ : fail++; cons
     const r2 = await bp.goto(BK + '/band2/'); await bp.waitForTimeout(800);
     ok('book A1.2 stays locked for the trial', r2.status() === 403 || /\/(login|sso|$)|locked|gesperrt|مقفول/i.test(bp.url() + (await bp.textContent('body')).slice(0, 2000)), bp.url() + ' ' + r2.status());
     // enrolled in A2 by the admin
-    const A = await b.newContext(), ap = await A.newPage(); await ap.goto(L + '/admin/'); await ap.fill('#pw', 'local-test-pass-123'); await ap.click('#lf button:not(#lts button)'); await ap.waitForSelector('.kpi');
+    const A = await b.newContext(), ap = await A.newPage(); await ap.goto(L + '/admin/'); await ap.fill('#pw', 'local-test-pass-123'); await ap.click('#lf > button'); await ap.waitForSelector('.kpi');
     const uid = sql(`SELECT id FROM users WHERE email = '${email}'`)[0].id;
     const en = await ap.evaluate((uid) => fetch('/api/admin/students', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id: uid, action: 'enroll', levels: ['A2'], package: 'a2', months: 1, sessions: 0, trainer_id: '' }) }).then((r) => r.json()), uid);
     ok('admin enrols the trial student in A2', en.ok);

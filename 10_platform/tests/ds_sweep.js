@@ -60,7 +60,7 @@ const probe = (p, VW) => p.evaluate((VW) => {
         await c.close();
         if (lg === 'ar') {   // the admin area is Arabic only
           const A = await b.newContext({ ...dev }), ap = await A.newPage(); ap.on('pageerror', (e) => e.message === 'gis is not defined' || errs.push(`${dn} admin: ${e.message}`));
-          await ap.goto(L + '/admin/'); await ap.fill('#pw', PW); await ap.click('#lf button:not(#lts button)'); await ap.waitForSelector('.kpi', { timeout: 20000 });
+          await ap.goto(L + '/admin/'); await ap.fill('#pw', PW); await ap.click('#lf > button'); await ap.waitForSelector('.kpi', { timeout: 20000 });
           for (const v of await ap.$$eval('.side button[data-v]', (x) => x.map((e) => e.dataset.v))) { await ap.evaluate((v) => document.querySelector(`.side button[data-v="${v}"]`).click(), v); await ap.waitForTimeout(900); await check(ap, `${dn} admin ${v}`, VW); }
           await A.close();
         }

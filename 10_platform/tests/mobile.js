@@ -44,7 +44,7 @@ const probe = (p) => p.evaluate(() => {
     }
     // admin
     const A = await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }), ap = await A.newPage(); ap.on('pageerror', (e) => e.message === 'gis is not defined' || errs.push('admin: ' + e.message));
-    await ap.goto(L + '/admin/'); await ap.fill('#pw', 'local-test-pass-123'); await ap.click('#lf button:not(#lts button)'); await ap.waitForSelector('.kpi');
+    await ap.goto(L + '/admin/'); await ap.fill('#pw', 'local-test-pass-123'); await ap.click('#lf > button'); await ap.waitForSelector('.kpi');
     const av = await ap.$$eval('.side button[data-v]', (x) => x.map((e) => e.dataset.v));
     for (const v of av) { await ap.evaluate((v) => document.querySelector(`.side button[data-v="${v}"]`).click(), v); await ap.waitForTimeout(1500);
       const r = await probe(ap); ok(`admin ${v}: fits the phone`, !r.sx && !r.out.length, [r.sx ? 'page scrolls sideways' : '', ...r.out].filter(Boolean).join(' | ')); }
