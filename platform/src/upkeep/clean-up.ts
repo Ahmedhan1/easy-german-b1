@@ -1,6 +1,6 @@
 import { and, eq, isNotNull, isNull, lt, ne, notInArray, or, sql } from "drizzle-orm";
 import type { Database } from "../db/client";
-import { availOff, hits, messages, notices, serviceState, settings, slots } from "../db/schema";
+import { availOff, emailTokens, hits, messages, notices, serviceState, settings, slots } from "../db/schema";
 import { cairoDay } from "../shared/cairo";
 import { isOneOf } from "../shared/one-of";
 import { ago, clamp, parseJson, toInteger } from "../shared/values";
@@ -127,6 +127,7 @@ async function unusedOf(db: Database, folder: (typeof FOLDERS)[number], keys: st
 async function removeRows(db: Database, before: string): Promise<number> {
   const removed = await db.batch([
     db.delete(hits).where(lt(hits.exp, Math.floor(Date.now() / 1000))),
+    db.delete(emailTokens).where(lt(emailTokens.expires, before)),
     // free hours that passed without anybody booking them
     db
       .delete(slots)

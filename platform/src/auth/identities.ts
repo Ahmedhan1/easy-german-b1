@@ -3,8 +3,8 @@ import { authAccount, authSession, authUser } from "../db/auth-schema";
 import type { Database } from "../db/client";
 import { familyAccounts, users } from "../db/schema";
 import { ADMIN_ID } from "./legacy-cookies";
-import { hashPassword, needsUpgrade, verifyPassword } from "./password";
-import { normaliseEmail, phoneForms } from "./phone";
+import { hashPassword, needsUpgrade, spellingsOf, verifyPassword } from "./password";
+import { normaliseEmail, signInPhones } from "./phone";
 
 /** What parents may choose for a child: with a letter, so that it is no phone number, and without an @. */
 export const isChildName = (login: string) => /^(?=.*[a-z])[a-z0-9._-]{4,24}$/.test(login.trim().toLowerCase());
@@ -61,7 +61,7 @@ export async function saveIdentity(db: Database, account: Account): Promise<type
  */
 export function candidatesQuery(db: Database, login: string) {
   const email = normaliseEmail(login);
-  const phones = phoneForms(login);
+  const phones = signInPhones(login);
   const children = db
     .select({ id: familyAccounts.userId })
     .from(familyAccounts)
@@ -103,12 +103,18 @@ export async function isPasswordOf(
 ): Promise<boolean> {
   if (!user.pass) return false;
   const current = credential && madeFrom === user.pass ? credential : user.pass;
-  if (!(await verifyPassword(password, current))) return false;
+  let right: string | undefined;
+  for (const spelling of spellingsOf(password)) {
+    if (!(await verifyPassword(spelling, current))) continue;
+    right = spelling;
+    break;
+  }
+  if (right === undefined) return false;
   if (needsUpgrade(current, iterations)) {
     const id = String(user.id);
     const now = new Date();
     const stronger = {
-      password: await hashPassword(password, iterations),
+      password: await hashPassword(right, iterations),
       sourcePassword: user.pass,
       updatedAt: now,
     };

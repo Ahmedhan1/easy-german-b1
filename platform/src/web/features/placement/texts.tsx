@@ -63,9 +63,9 @@ export const PLACEMENT_TEXTS = {
     password: "باسورد لحسابك (8 حروف على الأقل)",
     send: "أرسل للترينر وافتح حسابي",
     sending: "جارٍ الإرسال…",
-    hello: (name: string) => `أهلاً ${name}! اضغط لترسل نتيجتك إلى الترينر المعتمد.`,
+    hello: (name: string) => `أهلاً ${name}! اضغط لترسل نتيجتك إلى المدرّب.`,
     sendSignedIn: "أرسل نتيجتي إلى الترينر",
-    sent: "✅ وصلت إلى الترينر المعتمد",
+    sent: "✅ وصلت إلى المدرّب",
     sentHint: "سيراجع تسجيلك وكتابتك ويرسل لك التقرير والشهادة على حسابك وواتساب.",
     trialReady: "🎁 ويمكنك أيضًا أن تجرّب أول وحدة A1.1 مجانًا.",
     openTrial: "ابدأ تجربة A1.1 المجانية",
@@ -95,7 +95,7 @@ export const PLACEMENT_TEXTS = {
     intro: (
       <>
         الاختبار مبني على شكل امتحانات <b className="font-latin">Goethe</b> و<b className="font-latin">telc</b> ويتكيّف
-        مع مستواك. في النهاية تحصل على تقرير تفصيلي، وتقييم لكتابتك وكلامك يراجعه مدرّب معتمد، و
+        مع مستواك. في النهاية تحصل على تقرير تفصيلي، وتقييم لكتابتك وكلامك يراجعه مدرّب، و
         <b>تجربة مجانية لأول وحدة A1.1</b>.
       </>
     ) as ReactNode,
@@ -109,8 +109,8 @@ export const PLACEMENT_TEXTS = {
     ) as ReactNode,
     lead: (
       <>
-        نتيجتك وشهادتك جاهزتان للمراجعة. سيسمع <b>الترينر المعتمد</b> تسجيلك ويراجع كتابتك، ويرسل لك{" "}
-        <b>التقرير التفصيلي والشهادة</b> على حسابك وعلى واتساب خلال 24 ساعة.
+        نتيجتك وشهادتك جاهزتان للمراجعة. سيسمع <b>المدرّب</b> تسجيلك ويراجع كتابتك، ويرسل لك{" "}
+        <b>التقرير التفصيلي والشهادة</b> على حسابك وعلى واتساب فور انتهاء المراجعة.
       </>
     ) as ReactNode,
   },
@@ -176,9 +176,9 @@ export const PLACEMENT_TEXTS = {
     password: "Password for your account (min. 8)",
     send: "Send to trainer & open my account",
     sending: "Sending…",
-    hello: (name: string) => `Hi ${name}! Send your result to the certified trainer.`,
+    hello: (name: string) => `Hi ${name}! Send your result to a trainer.`,
     sendSignedIn: "Send my result to the trainer",
-    sent: "✅ Sent to the certified trainer",
+    sent: "✅ Sent to a trainer",
     sentHint:
       "They review your recording and writing and send the report and certificate to your account and WhatsApp.",
     trialReady: "🎁 You can also try the first unit (A1.1) for free.",
@@ -211,7 +211,7 @@ export const PLACEMENT_TEXTS = {
     intro: (
       <>
         Modelled on <b>Goethe</b> and <b>telc</b> exams and adaptive to your level. At the end you get a detailed
-        report, a rating of your writing and speaking reviewed by a certified trainer, and{" "}
+        report, a rating of your writing and speaking reviewed by a trainer, and{" "}
         <b>a free trial of the first unit (A1.1)</b>.
       </>
     ) as ReactNode,
@@ -225,9 +225,9 @@ export const PLACEMENT_TEXTS = {
     ) as ReactNode,
     lead: (
       <>
-        Your result and certificate are ready for review. A <b>certified trainer</b> listens to your recording, checks
-        your writing and sends you the <b>detailed report and certificate</b> in your account and on WhatsApp within 24
-        hours.
+        Your result and certificate are ready for review. A <b>trainer</b> listens to your recording, checks your
+        writing and sends you the <b>detailed report and certificate</b> in your account and on WhatsApp as soon as the
+        review is done.
       </>
     ) as ReactNode,
   },
@@ -295,7 +295,7 @@ export const PLACEMENT_TEXTS = {
     sending: "Wird gesendet…",
     hello: (name: string) => `Hallo ${name}! Schick dein Ergebnis an die Trainerin.`,
     sendSignedIn: "Ergebnis an Trainer senden",
-    sent: "✅ An die zertifizierte Trainerin gesendet",
+    sent: "✅ An das Trainerteam gesendet",
     sentHint: "Sie prüft Aufnahme und Text und schickt Bericht und Zertifikat in dein Konto und per WhatsApp.",
     trialReady: "🎁 Außerdem kannst du die erste Einheit (A1.1) gratis testen.",
     openTrial: "Gratis-Test A1.1 starten",
@@ -326,7 +326,7 @@ export const PLACEMENT_TEXTS = {
     intro: (
       <>
         Aufgebaut wie die Prüfungen von <b>Goethe</b> und <b>telc</b> und adaptiv. Am Ende: detaillierter Bericht,
-        Bewertung von Schreiben und Sprechen durch zertifizierte Trainer und{" "}
+        Bewertung von Schreiben und Sprechen durch unser Trainerteam und{" "}
         <b>einen Gratis-Test der ersten Einheit (A1.1)</b>.
       </>
     ) as ReactNode,
@@ -338,9 +338,9 @@ export const PLACEMENT_TEXTS = {
     ) as ReactNode,
     lead: (
       <>
-        Ergebnis und Zertifikat sind bereit zur Prüfung. Eine <b>zertifizierte Trainerin</b> hört deine Aufnahme, prüft
-        deinen Text und schickt dir <b>Bericht und Zertifikat</b> in dein Konto und per WhatsApp – innerhalb von 24
-        Stunden.
+        Ergebnis und Zertifikat sind bereit zur Prüfung. Eine <b>Trainerin</b> oder ein Trainer hört deine Aufnahme,
+        prüft deinen Text und schickt dir <b>Bericht und Zertifikat</b> in dein Konto und per WhatsApp, sobald die
+        Prüfung fertig ist.
       </>
     ) as ReactNode,
   },

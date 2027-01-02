@@ -24,7 +24,7 @@ export const OVERVIEW_TEXTS = {
       add: "أكمل البيانات",
     },
     placement: {
-      waiting: "نتيجتك عند المدرّب المعتمد يراجعها (تسجيلك وكتابتك). ستصلك هنا وعلى واتساب خلال 24 ساعة.",
+      waiting: "نتيجتك عند مدرّب يراجعها (تسجيلك وكتابتك). ستظهر هنا فور انتهاء المراجعة، ونبلّغك على واتساب.",
       none: "لم تأخذ بعد اختبار المستوى. خذه الآن (بحد أقصى 55 دقيقة، كل جزء له وقته) حتى نعرف من أين تبدأ.",
       start: "ابدأ اختبار المستوى",
       later: "لاحقًا",
@@ -157,7 +157,7 @@ export const OVERVIEW_TEXTS = {
     },
     placement: {
       waiting:
-        "A certified trainer is reviewing your result (recording and writing). It will appear here and on WhatsApp within 24 hours.",
+        "A trainer is reviewing your result (recording and writing). It appears here as soon as the review is done, and we tell you on WhatsApp.",
       none: "You haven't taken the placement test yet. Take it now (55 min at most, each part has its own time) to know where to start.",
       start: "Start the placement test",
       later: "Later",
@@ -291,7 +291,7 @@ export const OVERVIEW_TEXTS = {
     },
     placement: {
       waiting:
-        "Eine zertifizierte Trainerin prüft dein Ergebnis (Aufnahme und Text). Es erscheint hier und per WhatsApp innerhalb von 24 Stunden.",
+        "Eine Trainerin oder ein Trainer prüft dein Ergebnis (Aufnahme und Text). Es erscheint hier, sobald die Prüfung fertig ist, und wir melden uns per WhatsApp.",
       none: "Du hast den Einstufungstest noch nicht gemacht. Jetzt starten (höchstens 55 Min., jeder Teil hat seine Zeit), damit du weißt, wo du anfängst.",
       start: "Einstufungstest starten",
       later: "Später",

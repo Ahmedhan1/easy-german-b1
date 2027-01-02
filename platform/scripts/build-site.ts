@@ -4,7 +4,8 @@
  *   1. the existing site (10_platform/public) without the media library, the Worker, the admin area and the pages written anew here
  *   2. its scripts and styles minified; names that other files use are kept
  *   3. the fonts of the public reading pages asked for early
- *   4. the worker of the interview lab, and the page that leads old links to the free chapter on
+ *   4. the pictures of the platform for the start page (platform/shots)
+ *   5. the worker of the interview lab, and the page that leads old links to the free chapter on
  *
  * `vite build` then adds the new pages. With --staging the copy tells search engines to stay away.
  */
@@ -47,6 +48,10 @@ const NOT_COPIED = new Set([
   "/parent/family.js",
   "/test/speak.js",
   "/trial",
+  // the pictures of the old start page; the new ones are in platform/shots
+  ...["book", "dashboard", "homework", "shadow", "test", "video"].flatMap((name) =>
+    ["", ".ar", ".de", ".en"].map((language) => `/assets/shots/${name}${language}.webp`),
+  ),
   ...["coach.css", "i18n.js", "site.js", "trialbar.js"].map((name) => `/assets/${name}`),
   "/assets/vendor/qrcode.min.js",
   ...["home.css", "landing.css", "mini-lesson.js", "pub.css", "pub.js"].map((name) => `/assets/${name}`),
@@ -77,6 +82,8 @@ cpSync(SOURCE, TARGET, {
     return name !== "/voice" && name !== "/admin" && !NOT_COPIED.has(name) && !isMediaPath(name);
   },
 });
+
+cpSync(join(import.meta.dir, "../shots"), join(TARGET, "assets/views"), { recursive: true });
 
 let before = 0;
 let after = 0;

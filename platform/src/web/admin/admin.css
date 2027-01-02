@@ -14,4 +14,6 @@
 @source "../app/ui.tsx";
 @source "../components/turnstile.tsx";
 @source "../components/button.tsx";
+@source "../components/field.tsx";
+@source "../components/password-field.tsx";
 @source ".";

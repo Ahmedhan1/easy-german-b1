@@ -46,7 +46,7 @@ F Sie hat ein Auto. | Sie hat kein Auto. | Hat sie ein Auto?
 F Wir sind zu Hause. | Wir sind nicht zu Hause. | Seid ihr zu Hause?
 X Ich habe 25 Jahre alt. | Ich bin 25 Jahre alt. | العمر بـ sein وليس haben. | Age uses sein, not haben.
 X Er habt Hunger. | Er hat Hunger. | er ← hat. | er → hat.
-X Ihr sind spät. | Ihr seid spät. | ihr ← seid. | ihr → seid.
+X Ihr sind zu spät. | Ihr seid zu spät. | ihr ← seid. | ihr → seid.
 Q Du ___ sehr nett. | bist ; ist ; hast | du ← bist. | du → bist.
 Q Wir ___ zwei Kinder. | haben ; sind ; habt | «عندنا» ← haben؛ wir haben. | “have” → haben.
 Q ___ ihr Zeit? | Habt ; Haben ; Hat | ihr ← habt. | ihr → habt.
@@ -184,19 +184,19 @@ Q Er hat ___ Kinder. | keine ; keinen ; kein | جمع ← keine. | Plural → ke
 
 @g a1-modalverben | A1 | Modalverben | Modal verbs | الأفعال المساعدة (Modalverben)
 K Modalverb|können|müssen|möchten|wollen|dürfen
-R können (يستطيع)، müssen (يجب)، wollen (يريد)، dürfen (مسموح)، sollen (المفروض)، möchten (يريد بأدب). الـ Modalverb في المكان الثاني والفعل الآخر infinitiv في نهاية الجملة. ich و er/sie/es بدون نهاية: ich kann، er kann. | können, müssen, wollen, dürfen, sollen, möchten. The modal is in position 2, the other verb (infinitive) goes to the end. ich and er have no ending: ich kann, er kann.
+R können (يستطيع)، müssen (يجب)، wollen (يريد)، dürfen (مسموح)، sollen (المفروض)، möchten (يريد بأدب). الـ Modalverb في المكان الثاني والفعل الآخر Infinitiv في نهاية الجملة. ich و er/sie/es بدون نهاية: ich kann، er kann. | können, müssen, wollen, dürfen, sollen, möchten. The modal is in position 2, the other verb (infinitive) goes to the end. ich and er have no ending: ich kann, er kann.
 F Ich kann gut kochen. | Ich kann nicht gut kochen. | Kannst du gut kochen?
 F Er muss heute arbeiten. | Er muss heute nicht arbeiten. | Muss er heute arbeiten?
 F Wir möchten ein Zimmer reservieren. | Wir möchten kein Zimmer reservieren. | Möchtet ihr ein Zimmer reservieren?
-X Ich kann spreche Deutsch. | Ich kann Deutsch sprechen. | الفعل الثاني infinitiv وفي الآخر. | Second verb: infinitive at the end.
+X Ich kann spreche Deutsch. | Ich kann Deutsch sprechen. | الفعل الثاني Infinitiv وفي الآخر. | Second verb: infinitive at the end.
 X Er kannt schwimmen. | Er kann schwimmen. | er kann دون t. | er kann – no ending.
-X Du musst arbeiten heute. | Du musst heute arbeiten. | الـ infinitiv في النهاية. | Infinitive last.
+X Du musst arbeiten heute. | Du musst heute arbeiten. | الـ Infinitiv في النهاية. | Infinitive last.
 Q Ich ___ morgen zum Arzt gehen. | muss ; müssen ; musst | ich ← muss. | ich → muss.
 Q ___ du mir helfen? | Kannst ; Kann ; Können | du ← kannst. | du → kannst.
 Q Hier ___ man nicht rauchen. | darf ; dürfen ; darfst | man مثل er ← darf. | man like er → darf.
-Q Wir wollen heute ins Kino ___ . | gehen ; gehe ; geht | نهاية الجملة infinitiv. | Infinitive at the end.
+Q Wir wollen heute ins Kino ___ . | gehen ; gehe ; geht | نهاية الجملة Infinitiv. | Infinitive at the end.
 Q Er ___ einen Kaffee. (möchten) | möchte ; möchtet ; möchten | er ← möchte. | er → möchte.
-Q Welcher Satz ist richtig? | Sie kann gut singen. ; Sie kann singen gut. ; Sie kannt gut singen. | Modalverb ثانيًا، infinitiv في النهاية. | Modal 2nd, infinitive last.
+Q Welcher Satz ist richtig? | Sie kann gut singen. ; Sie kann singen gut. ; Sie kannt gut singen. | Modalverb ثانيًا، Infinitiv في النهاية. | Modal 2nd, infinitive last.
 
 @g a1-trennbar | A1 | Trennbare Verben | Separable verbs | الأفعال المنفصلة
 K trennbar|aufstehen|anrufen|einkaufen
@@ -238,7 +238,7 @@ F Am Freitag habe ich frei. | Am Freitag habe ich nicht frei. | Hast du am Freit
 F Im August fahren wir ans Meer. | Im August fahren wir nicht weg. | Fahrt ihr im August weg?
 X Ich komme am 8 Uhr. | Ich komme um 8 Uhr. | الساعة ← um. | Clock time → um.
 X im Montag | am Montag | الأيام ← am. | Days → am.
-X Es ist halb vier. | Es ist halb fünf. | الساعة 4:30 = halb fünf: أي نصف ساعة قبل الخامسة. | 4:30 is halb fünf: half an hour before five.
+X 4:30 = Es ist halb vier. | 4:30 = Es ist halb fünf. | الساعة 4:30 = halb fünf: أي نصف ساعة قبل الخامسة. | 4:30 is halb fünf: half an hour before five.
 Q Wir treffen uns ___ 7 Uhr. | um ; am ; im | الساعة ← um. | Clock time → um.
 Q ___ Wochenende besuche ich meine Oma. | Am ; Im ; Um | am Wochenende. | am Wochenende.
 Q ___ Winter ist es kalt. | Im ; Am ; Um | الفصول ← im. | Seasons → im.
@@ -289,7 +289,7 @@ X Wenn ich Zeit habe, ich komme. | Wenn ich Zeit habe, komme ich. | الجملة
 X Ich weiß, dass sie hat ein Kind. | Ich weiß, dass sie ein Kind hat. | بعد dass الفعل في الآخر. | After dass the verb goes last.
 Q Ich lerne Deutsch, weil ich in Deutschland ___ . | arbeiten möchte ; möchte arbeiten ; arbeite möchte | الفعل المصرّف في النهاية. | Conjugated verb last.
 Q Sie sagt, dass der Kurs morgen ___ . | beginnt ; beginnen ; beginnt nicht morgen | الفعل في الآخر. | Verb last.
-Q Wenn du Hunger hast, ___ etwas. | iss ; du isst ; isst du nicht | الجملة الثانية تبدأ بالفعل (أمر). | Main clause verb first.
+Q Wenn du Hunger hast, ___ etwas. | iss ; du isst ; essen | الجملة الثانية تبدأ بالفعل (أمر). | Main clause verb first.
 Q Ich komme nicht, ___ ich arbeiten muss. | weil ; dass ; ob | سبب ← weil. | Reason → weil.
 Q Ich hoffe, ___ du bald gesund bist. | dass ; weil ; wenn | بعد hoffen ← dass. | After hoffen → dass.
 Q Welcher Satz ist richtig? | Weil ich müde bin, gehe ich ins Bett. ; Weil ich bin müde, gehe ich ins Bett. ; Weil ich müde bin, ich gehe ins Bett. | الفعل في نهاية الفرعية وفي بداية الرئيسية. | Verb last, then verb first.
@@ -376,7 +376,7 @@ Q Es ___ heute Abend kalt werden. | wird ; werdet ; wirst | es ← wird. | es �
 
 @g a2-wechselpraep | A2 | Wechselpräpositionen: Wo? / Wohin? | Two-way prepositions | حروف الجر المتغيرة (Wo? / Wohin?)
 K Wechselpräposition|Wo|Wohin|in, an, auf
-R in, an, auf, über, unter, vor, hinter, neben, zwischen: Wo? (مكان ثابت) ← Dativ؛ Wohin? (حركة لمكان) ← Akkusativ. أفعال الحركة: legen, stellen, hängen ← Akk.؛ أفعال الثبات: liegen, stehen, hängen ← Dat. | in, an, auf, über, unter, vor, hinter, neben, zwischen: Wo? (location) → dative; Wohin? (direction) → accusative. legen/stellen → Akk; liegen/stehen → Dat.
+R in, an, auf, über, unter, vor, hinter, neben, zwischen: Wo? (مكان ثابت) ← Dativ؛ Wohin? (حركة لمكان) ← Akkusativ. أفعال الحركة: legen, stellen, hängen ← Akk.؛ أفعال الثبات: liegen, stehen, hängen ← Dat. | in, an, auf, über, unter, vor, hinter, neben, zwischen: Wo? (location) → dative; Wohin? (direction) → accusative. legen, stellen, hängen (to hang something up) → accusative; liegen, stehen, hängen (to be hanging) → dative.
 F Das Buch liegt auf dem Tisch. | Das Buch liegt nicht auf dem Tisch. | Liegt das Buch auf dem Tisch?
 F Ich lege das Buch auf den Tisch. | Ich lege das Buch nicht auf den Tisch. | Legst du das Buch auf den Tisch?
 F Wir gehen in die Stadt. | Wir gehen nicht in die Stadt. | Geht ihr in die Stadt?
@@ -396,12 +396,12 @@ R للسؤال إلى أين (Wohin)؟ نستخدم nach مع المدن وال�
 F Ich fahre nach Berlin. | Ich fahre nicht nach Berlin. | Fährst du nach Berlin?
 F Wir gehen ins Kino. | Wir gehen heute nicht ins Kino. | Geht ihr ins Kino?
 F Sie geht zum Arzt. | Sie geht nicht zum Arzt. | Gehst du zum Arzt?
-X Ich gehe nach Supermarkt. | Ich gehe zum Supermarkt. | nach للمدن والدول فقط. | nach is only for cities and countries.
+X Ich gehe nach Supermarkt. | Ich gehe zum Supermarkt. | nach للمدن والدول التي بلا أداة (ومع nach Hause)، أما المتجر فمع zu. | nach is for cities and countries without an article (and nach Hause); a shop takes zu.
 X Ich fahre nach die Schweiz. | Ich fahre in die Schweiz. | الدولة التي لها أداة ← in. | Countries with an article → in.
 X Ich bin bei Hause. | Ich bin zu Hause. | في البيت ← zu Hause؛ إلى البيت ← nach Hause. | At home → zu Hause; going home → nach Hause.
 Q Morgen fliege ich ___ Ägypten. | nach ; in ; zu | دولة بلا أداة ← nach. | A country without article → nach.
 Q Am Abend gehe ich ___ meiner Tante. | zu ; nach ; in | إلى شخص ← zu. | To a person → zu.
-Q Kommst du mit ___ Schwimmbad? | ins ; zum Hause ; nach | in + das ← ins. | in + das → ins.
+Q Kommst du mit ___ Schwimmbad? | ins ; im ; nach | in + das ← ins. | in + das → ins.
 Q Ich bin heute ___ Zahnarzt. | beim ; zum ; nach | أين أنت؟ عند الطبيب ← beim. | Where? at the dentist → beim.
 Q Nach der Arbeit fahre ich ___ . | nach Hause ; zu Hause ; im Haus | إلى البيت ← nach Hause. | Going home → nach Hause.
 Q Sie fährt ___ Arbeit. | zur ; zum ; nach | die Arbeit ← zu + der = zur. | die Arbeit → zur.
@@ -472,13 +472,13 @@ Q Ich spreche mit der ___ Ärztin. | jungen ; junge ; junger | Dativ ← ‎-en�
 
 @g a2-konjunktiv2 | A2 | Konjunktiv II: würde, hätte, wäre, könnte | Polite forms and wishes | صيغة الأدب والأمنيات (Konjunktiv II)
 K Konjunktiv|würde|hätte|könnte
-R للطلب بأدب وللأمنيات والنصايح: Könnten Sie …? Ich hätte gern … Ich würde gern … Wenn ich Zeit hätte, … Du solltest … | For polite requests, wishes and advice: Könnten Sie …? Ich hätte gern … Ich würde gern … Wenn ich Zeit hätte, … Du solltest …
+R للطلب بأدب وللأمنيات والنصائح: Könnten Sie …? Ich hätte gern … Ich würde gern … Wenn ich Zeit hätte, … Du solltest … | For polite requests, wishes and advice: Könnten Sie …? Ich hätte gern … Ich würde gern … Wenn ich Zeit hätte, … Du solltest …
 F Ich würde gern reisen. | Ich würde nicht gern reisen. | Würdest du gern reisen?
-F Könnten Sie mir helfen? | Ich könnte Ihnen nicht helfen. | Könnten Sie mir helfen?
+F Ich könnte dir helfen. | Ich könnte dir heute nicht helfen. | Könnten Sie mir helfen?
 F Wenn ich Geld hätte, würde ich ein Auto kaufen. | Wenn ich kein Geld hätte, würde ich kein Auto kaufen. | Was würdest du machen, wenn du Geld hättest?
 X Ich will einen Kaffee. (beim Bestellen unhöflich) | Ich hätte gern einen Kaffee. | «أريد» بأدب ← hätte gern. | Polite “I'd like” → hätte gern.
 X Wenn ich Zeit habe, würde ich kommen. | Wenn ich Zeit hätte, würde ich kommen. | شرط غير حقيقي ← hätte. | Unreal condition → hätte.
-X Du solltest mehr schlafen gehen müssen. | Du solltest mehr schlafen. | النصيحة: solltest + infinitiv. | Advice: solltest + infinitive.
+X Du solltest mehr schläfst. | Du solltest mehr schlafen. | النصيحة: solltest + Infinitiv. | Advice: solltest + infinitive.
 Q ___ Sie bitte das Fenster schließen? | Könnten ; Könnte ; Konnten | طلب بأدب ← Könnten. | Polite → Könnten.
 Q Ich ___ gern ein Glas Wasser. | hätte ; habe ; hatte | ← hätte gern. | → hätte gern.
 Q Wenn ich du ___ , würde ich zum Arzt gehen. | wäre ; bin ; war | ← wäre. | → wäre.

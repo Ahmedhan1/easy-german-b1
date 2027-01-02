@@ -152,7 +152,8 @@ export function DialogueLesson({ keeper, kind, dialogue, back }: DialogueLessonP
             keeper={keeper}
             onScore={(score) => {
               setHeard(true);
-              keeper.mark(kind, dialogue.id, Math.max(score, keeper.best(kind, dialogue.id) ?? 0));
+              const words = dialogue.lines.reduce((sum, [, line]) => sum + line.split(/\s+/).length, 0);
+              keeper.mark(kind, dialogue.id, Math.max(score, keeper.best(kind, dialogue.id) ?? 0), words);
             }}
           />
         </div>

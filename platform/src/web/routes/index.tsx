@@ -12,7 +12,7 @@ import {
   Questions,
   Voices,
 } from "../features/home/sections";
-import { Tour } from "../features/home/tour";
+import { Tour, Week } from "../features/home/tour";
 import { Welcome } from "../features/home/welcome";
 import { usePageReady } from "../lib/page-ready";
 
@@ -24,12 +24,13 @@ function HomePage() {
     <>
       <Hero />
       <Stats />
-      <Features />
+      <PackageSection />
       <Tour />
+      <Week />
+      <Features />
       <Levels />
       <KidsCourse />
       <ForWhom />
-      <PackageSection />
       <JobsAndTravel />
       <Voices />
       <Questions />

@@ -30,7 +30,7 @@ const SETTINGS: ShopSettings = {
     { band: 2, code: "A1.2", title: "Band 2", ch: 12, pdf: null },
   ],
   usdReady: true,
-  fx: { egp: 54.3, pct: 15, rates: { USD: 1, BHD: 0.376 }, plan: { SAR: [99, 260, 830] } },
+  fx: { egp: 54.3, pct: 15, renewal: 10, rates: { USD: 1, BHD: 0.376 }, plan: { SAR: [99, 260, 830] } },
 };
 
 describe("what the shop saves", () => {

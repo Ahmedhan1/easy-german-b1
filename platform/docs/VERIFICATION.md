@@ -20,13 +20,13 @@ Measured on 28 and 29 December 2026. Production was only read. "Not checked" at 
 
 Run on one machine against a local copy; nothing was sent to staging or production.
 
-| What | Result |
-| --- | --- |
-| Types, Biome, Knip, unit tests | pass, 909 of 909 |
-| Browser tests of the platform, desktop and phone, with axe | 198 of 198 on the last code (`37d16ef10`), those of the admin area and the subscribers included |
-| The suites of the old site against the new platform | 209 of 217 on `6fb1533fb` at the first try; the other eight passed afterwards on later commits, see below. The 217 were not repeated as a whole on the last code |
-| Book suites, with the live books read only | 17 of 17; `books_lang` only after a correction |
-| Films (`videos:check`) | 1,560 of 1,560: exist, play inside our pages, length right |
+| What                                                       | Result                                                                                                                                                           |
+| ---------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Types, Biome, Knip, unit tests                             | pass, 909 of 909                                                                                                                                                 |
+| Browser tests of the platform, desktop and phone, with axe | 198 of 198 on the last code (`37d16ef10`), those of the admin area and the subscribers included                                                                  |
+| The suites of the old site against the new platform        | 209 of 217 on `6fb1533fb` at the first try; the other eight passed afterwards on later commits, see below. The 217 were not repeated as a whole on the last code |
+| Book suites, with the live books read only                 | 17 of 17; `books_lang` only after a correction                                                                                                                   |
+| Films (`videos:check`)                                     | 1,560 of 1,560: exist, play inside our pages, length right                                                                                                       |
 
 The eight: `learn2` (**a real gap**: the four new grammar topics had no films; then the test waited too short for the first save), `trainer_progress` (the
 first days of the plan ask for less; expectation changed), `publicsync`, `typecheck`, `sessions`, `market_plan` (needed a part of the internet that

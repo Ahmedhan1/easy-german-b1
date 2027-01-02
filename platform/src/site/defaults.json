@@ -49,17 +49,17 @@
     "de": "Hallo, ich habe eine Frage zu den Kursen von dabei Deutsch."
   },
   "flash": {
-    "active": true,
+    "active": false,
     "label": {
-      "ar": "عرض الافتتاح",
-      "en": "Launch offer",
-      "de": "Eröffnungsangebot"
+      "ar": "",
+      "en": "",
+      "de": ""
     },
     "ends_at": "",
     "note": {
-      "ar": "هذه الأسعار لأول 100 مشترك",
-      "en": "These prices are for the first 100 students",
-      "de": "Diese Preise gelten für die ersten 100 Teilnehmenden"
+      "ar": "",
+      "en": "",
+      "de": ""
     }
   },
   "hero": {
@@ -69,9 +69,9 @@
       "de": "Deutsch lernen – richtig. Und dranbleiben, bis du es schaffst"
     },
     "sub": {
-      "ar": "دروس مبنية على فيديوهات حقيقية من ألمانيا، ترينرز يتابعونك 24 ساعة، واجبات بتصحيح فوري، جلسة محادثة كل أسبوع، محاكاة مقابلات، وامتحانات بنظام جوته وtelc وشهادة.",
-      "en": "Lessons built on real videos from Germany, trainers who follow you 24/7, homework with instant feedback, weekly speaking sessions, interview simulations, Goethe/telc-style exams and a certificate.",
-      "de": "Lektionen mit echten Videos aus Deutschland, Trainer, die dich rund um die Uhr begleiten, Hausaufgaben mit Sofortkorrektur, wöchentliche Sprechstunden, Interview-Simulationen, Prüfungen im Goethe-/telc-Format und Zertifikat."
+      "ar": "دروس مبنية على فيديوهات حقيقية من ألمانيا، وخطة واضحة لكل يوم، وتصحيح فوري لواجباتك، وتدريب على المقابلات والامتحان بشكل جوته وtelc. ومع باقات المدرّب: مدرّب يراجع كتابتك وكلامك وجلسات محادثة مباشرة.",
+      "en": "Lessons built on real videos from Germany, a clear plan for every day, instant feedback on your homework, and practice for interviews and exams in Goethe and telc format. With a trainer package: a trainer who reviews your writing and speaking, and live speaking sessions.",
+      "de": "Lektionen mit echten Videos aus Deutschland, ein klarer Plan für jeden Tag, Sofortkorrektur deiner Hausaufgaben und Training für Gespräche und Prüfungen im Format Goethe und telc. In den Paketen mit Trainer: jemand, der dein Schreiben und Sprechen prüft, und Live-Sprechstunden."
     }
   },
   "stats": [
@@ -94,17 +94,17 @@
     {
       "n": "12",
       "t": {
-        "ar": "جلسة محادثة في باقة الـ3 شهور",
-        "en": "speaking sessions in a 3-month package",
-        "de": "Sprechstunden im 3-Monats-Paket"
+        "ar": "جلسة مباشرة في باقة المستوى مع مدرّب",
+        "en": "live sessions in the one-level package with a trainer",
+        "de": "Live-Termine im Paket für eine Stufe mit Betreuung"
       }
     },
     {
-      "n": "24/7",
+      "n": "71",
       "t": {
-        "ar": "ترينرز للمشتركين",
-        "en": "trainers for subscribers",
-        "de": "Trainer für Abonnenten"
+        "ar": "موضوع قواعد مشروحًا بالصوت",
+        "en": "grammar topics explained with sound",
+        "de": "Grammatikthemen mit Ton erklärt"
       }
     }
   ],
@@ -140,9 +140,9 @@
         "de": "Wer korrigiert meine Hausaufgaben?"
       },
       "a": {
-        "ar": "الواجب يُصحَّح فورًا مع شرح كل خطأ، والترينر الخاص بك يراجع ويتابع معك.",
-        "en": "Homework is corrected instantly with every mistake explained, and your trainer reviews it and follows up.",
-        "de": "Hausaufgaben werden sofort korrigiert, jeder Fehler wird erklärt, und dein Trainer prüft nach und begleitet dich."
+        "ar": "يُصحَّح الواجب فورًا مع شرح كل خطأ. وفي باقات المدرّب يراجعه مدرّبك أيضًا ويكتب لك ملاحظاته.",
+        "en": "Homework is corrected instantly with every mistake explained. In the packages with a trainer, your trainer reviews it as well and writes you notes.",
+        "de": "Hausaufgaben werden sofort korrigiert, jeder Fehler wird erklärt. In den Paketen mit Betreuung prüft sie auch dein Trainer und schreibt dir Hinweise."
       }
     },
     {
@@ -190,9 +190,9 @@
       "de": "Jobchancen"
     },
     "text": {
-      "ar": "نساعدك أن تجهّز السيرة الذاتية وخطاب الدافع بالألماني، وتتدرب على مقابلات العمل، ونرسل لك فرص من شركائنا عندما تصل للمستوى المطلوب.",
-      "en": "We help you prepare your German CV and cover letter, train job interviews, and share openings from our partners once you reach the required level.",
-      "de": "Wir helfen bei Lebenslauf und Anschreiben auf Deutsch, trainieren Vorstellungsgespräche und teilen Stellen unserer Partner, sobald du das Niveau erreichst."
+      "ar": "نساعدك أن تجهّز السيرة الذاتية وخطاب الدافع بالألماني، وتتدرّب على مقابلات العمل بالصوت، وتعرف أين تبحث عن الوظائف وأماكن الـ Ausbildung.",
+      "en": "We help you prepare your German CV and cover letter, practise job interviews out loud, and learn where to look for jobs and Ausbildung places.",
+      "de": "Wir helfen bei Lebenslauf und Anschreiben auf Deutsch, trainieren Vorstellungsgespräche mit Ton und zeigen, wo du Stellen und Ausbildungsplätze findest."
     }
   },
   "travel": {
@@ -209,16 +209,16 @@
   },
   "builder": {
     "levels": {
-      "A1": 999,
-      "A2": 1199,
-      "B1": 1599,
-      "B2": 1799
+      "A1": 1499,
+      "A2": 1799,
+      "B1": 2299,
+      "B2": 2599
     },
     "addons": [
       {
         "id": "trainer",
         "per_level": true,
-        "price": 1200,
+        "price": 1999,
         "name": {
           "ar": "ترينر خاص يتابعك ويصحح",
           "en": "Personal trainer & corrections",
@@ -228,7 +228,7 @@
       {
         "id": "speaking",
         "per_level": true,
-        "price": 900,
+        "price": 3999,
         "name": {
           "ar": "12 جلسة محادثة على 3 شهور (جلسة كل أسبوع)",
           "en": "12 speaking sessions over 3 months (one a week)",
@@ -238,7 +238,7 @@
       {
         "id": "exam",
         "per_level": false,
-        "price": 1200,
+        "price": 1799,
         "name": {
           "ar": "تحضير امتحان جوته / telc",
           "en": "Goethe / telc exam preparation",
@@ -248,7 +248,7 @@
       {
         "id": "career",
         "per_level": false,
-        "price": 900,
+        "price": 1299,
         "name": {
           "ar": "CV ومقابلات عمل بالألماني",
           "en": "German CV & job interviews",
@@ -258,7 +258,7 @@
       {
         "id": "travel",
         "per_level": false,
-        "price": 700,
+        "price": 999,
         "name": {
           "ar": "مساعدة السفر والأوراق",
           "en": "Moving & paperwork support",
@@ -267,9 +267,33 @@
       }
     ],
     "discounts": {
-      "2": 10,
-      "3": 15,
-      "4": 20
+      "2": 5,
+      "3": 10,
+      "4": 15
+    },
+    "abroad": {
+      "USD": {
+        "A1": 69,
+        "A2": 79,
+        "B1": 89,
+        "B2": 99,
+        "trainer": 49,
+        "speaking": 99,
+        "exam": 39,
+        "career": 29,
+        "travel": 25
+      },
+      "SAR": {
+        "A1": 259,
+        "A2": 299,
+        "B1": 329,
+        "B2": 369,
+        "trainer": 189,
+        "speaking": 379,
+        "exam": 149,
+        "career": 109,
+        "travel": 99
+      }
     }
   },
   "trial": {

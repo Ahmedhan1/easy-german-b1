@@ -1,8 +1,10 @@
+import { MOST_RENEWAL_PERCENT, RENEWAL_DAYS } from "../../../shared/renewal";
 import { AppCard } from "../../app/ui";
 import { Field, NumberField, SMALL, THREE, TWO } from "./kit";
 import type { Exchange, ShopDraft } from "./shop-settings";
 
-const PLANS = ["A1", "Pro", "الكبيرة"];
+/** The three Egyptian prices a price abroad is given for (src/shop/money.ts). */
+const PLANS = ["999 ج.م", "2,999 ج.م", "9,999 ج.م"];
 const HEADING = "mt-4 mb-1 text-[17px] font-bold";
 
 function PricesAbroad({ fx, onChange }: { fx: Exchange; onChange: (part: Partial<Exchange>) => void }) {
@@ -32,8 +34,9 @@ function PricesAbroad({ fx, onChange }: { fx: Exchange; onChange: (part: Partial
       </div>
       <h4 className="mt-3 mb-1">أسعار الباقات برة مصر</h4>
       <p className={`${SMALL} text-muted`}>
-        ثلاثة أسعار لكل عملة: A1 ثم Pro ثم الكبيرة. باقي الباقات تتحسب بينهم. الإمارات بتاخد نفس أرقام السعودية بالظبط
-        في كل حاجة. النسبة وسعر الدولار فوق للكتب والإضافات وباقي العملات.
+        باقاتنا ليها أسعار ثابتة بالدولار والريال من صفحة «الباقات والأسعار»، وباقي العملات بتتحسب من الدولار. الأرقام
+        دي بس للباقة اللي ماكتبتش لها سعر برة: كام سعرها لو سعرها في مصر 999 أو 2,999 أو 9,999 ج.م، واللي بينهم على
+        الخط.
       </p>
       {Object.entries(fx.plan).map(([currency, prices]) => (
         <div key={currency} className={THREE}>
@@ -91,6 +94,19 @@ export function ShopPayment({
     <div id="st_pay">
       <AppCard className="mb-3.5">
         <PricesAbroad fx={fx} onChange={(part) => onChange({ fx: { ...fx, ...part } })} />
+        <h3 className={HEADING}>خصم التجديد</h3>
+        <p className={`${SMALL} text-muted`}>
+          بيتحسب لوحده من السعر الحالي لما الطالب يجدد نفس الباقة، أو ينقل من مستوى لمستوى في الدراسة الذاتية، لحد{" "}
+          {RENEWAL_DAYS} يوم بعد نهاية اشتراكه. أقصى نسبة {MOST_RENEWAL_PERCENT}% عشان الباقة تفضل مغطية أجر المدرب.
+        </p>
+        <NumberField
+          label="الخصم (%)"
+          min="0"
+          max={String(MOST_RENEWAL_PERCENT)}
+          id="fxr"
+          value={fx.renewal}
+          onNumber={(renewal) => onChange({ fx: { ...fx, renewal } })}
+        />
         <h3 className={HEADING}>المستلم في Taptap Send وتطبيقات التحويل</h3>
         <p className={`${SMALL} text-muted`}>
           فاضي = العميل بيطلب البيانات منك على واتساب. البيانات دي بتظهر للعميل المسجّل بعد ما يعمل طلب بس.

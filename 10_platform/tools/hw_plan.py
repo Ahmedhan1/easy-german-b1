@@ -20,7 +20,8 @@ def speak(de, ar):
     return de + ' Nehmen Sie Ihre Antwort auf' + ('' if own else ' (1–2 Minuten)') + '. / ' + ar + ' سجّل إجابتك' + ('' if own else ' (من دقيقة إلى دقيقتين)') + '.'
 out = {}
 for lv, n in WEEKS.items():
-    r = [x for x in R if x['lv'] == lv]; h = [x for x in H if x['lv'] == lv]; w = [x for x in W if x['lv'] == lv]; s = [x for x in S if x['lv'] == lv and x.get('t')]
+    own = lambda X: [x for x in X if x['lv'] == lv and not x.get('xt')]   # xt: extra practice, in no week
+    r, h, w, s = own(R), own(H), own(W), [x for x in own(S) if x.get('t')]
     items = []
     for wk in range(1, n + 1):
         i = wk - 1

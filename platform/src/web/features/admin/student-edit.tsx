@@ -3,6 +3,7 @@ import type { AdminHost } from "../../admin/host";
 import { AppButton, appInput } from "../../app/ui";
 import { LEVELS } from "./content";
 import { Choices, SaveButton, SMALL } from "./kit";
+import { SignInLinkButton } from "./sign-in-links";
 import { changeStudent, SubscriptionForm } from "./student-subscription";
 import type { Student, StudentList } from "./students";
 
@@ -115,6 +116,7 @@ export function StudentEdit({
         <AppButton variant="soft" data-pw={id} onClick={setPassword}>
           باسورد جديد
         </AppButton>
+        <SignInLinkButton host={host} id={id} />
         {current_level && (
           <div className="w-20">
             {" "}

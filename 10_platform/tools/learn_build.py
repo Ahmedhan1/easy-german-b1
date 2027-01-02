@@ -4,6 +4,7 @@
   content/learn/reading.txt + content/learn/lex.tsv  ->  public/learn/reading.json
   content/learn/*.json (exams, writing, fun, listening, speaking)         ->  checked and copied to public/learn/
   content/learn/beruf/*.txt (Ausbildung centre, format in pflege.txt) ->  public/learn/beruf.json
+  content/learn/azubi/*.txt (the course "Your way to an Ausbildung")  ->  "way" in public/learn/beruf.json
 
   python3 tools/learn_build.py            build; stops if a word of a reading text has no dictionary entry
   python3 tools/learn_build.py --missing  only list the words that still need an entry in lex.tsv
@@ -19,32 +20,31 @@ WORD = re.compile(r"[A-Za-zÄÖÜäöüßé]+(?:-[A-Za-zÄÖÜäöüßé0-9]+)*"
 
 
 def read_lex():
-    lex, forms = [], {}
-    files = sorted(x for x in os.listdir(SRC) if x.startswith("lex") and x.endswith(".tsv"))
+    lex, forms, low = [], {}, {}   # low: lower-case fallback of a form; an entry written exactly so is stronger (weg – Weg, morgen – Morgen)
+    files = sorted((x for x in os.listdir(SRC) if x.startswith("lex") and x.endswith(".tsv")), key=lambda x: (int(re.match(r"lex(\d+)", x).group(1)), x))   # by number: as text lex10 came before lex1 and its special meanings won
     lines = [ln for f in files for ln in open(os.path.join(SRC, f), encoding="utf-8")]
     base = sum(1 for f in files[:6] for _ in open(os.path.join(SRC, f), encoding="utf-8"))   # lex1–lex6 keep their old behaviour
-    for n, ln in enumerate(lines, 1):
+    rows = list(enumerate(lines, 1))
+    for n, ln in [r for r in rows if not r[1].startswith("+")] + [r for r in rows if r[1].startswith("+")]:   # "+" lines last: their word may stand in any file
         if not ln.strip() or ln.startswith("#"): continue
         p = ln.rstrip("\n").split("\t")
         if p[0].startswith("+"):   # +lemma <TAB> more forms of a word that is already in the dictionary
             i = next((j for j, e in enumerate(lex) if e[0] == p[0][1:]), None)
             if i is None or len(p) != 2: sys.exit(f"lex.tsv line {n}: +lemma of a known word and its forms expected: {ln!r}")
             for f in [x.strip() for x in p[1].split(",") if x.strip()]:
-                for k in {f, f.lower()}: forms.setdefault(k, i)
+                forms.setdefault(f, i); low.setdefault(f.lower(), i)
             continue
         if len(p) != 5: sys.exit(f"lex.tsv line {n}: 5 columns expected, got {len(p)}: {ln!r}")
         lemma, other, gram, ar, en = (x.strip() for x in p)
         known = next((j for j, e in enumerate(lex) if e[0] == lemma), None)
         if known is not None and n > base:   # a later file lists a word again: only its new forms count
             for f in [x.strip() for x in other.split(",") if x.strip()]:
-                for k in {f, f.lower()}: forms.setdefault(k, known)
+                forms.setdefault(f, known); low.setdefault(f.lower(), known)
             continue
         i = len(lex); lex.append([lemma, gram, ar, en])
         for f in [lemma] + [x.strip() for x in other.split(",") if x.strip()]:
-            for k in {f, f.lower()}:
-                if k in forms and lex[forms[k]][0] != lemma and k == f: pass   # same form, two words: the first one wins
-                forms.setdefault(k, i)
-    return lex, forms
+            forms.setdefault(f, i); low.setdefault(f.lower(), i)   # same form, two words: the first one wins
+    return lex, {**low, **forms}
 
 
 def read_texts():
@@ -145,8 +145,15 @@ def main():
         assert all(a[0] < b[0] for a, b in zip(q, q[1:])) and all(len(set(x[2])) == 3 for x in q), k
         if k in keep: json.dump(q, open(os.path.join(VD, k + ".json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     print("videos with questions of their own:", len(os.listdir(VD)))
+    WT = {}   # films without them: a task for watching that the learner checks alone, and questions about the words of the lesson
+    for ln in open(os.path.join(SRC, "watch_tasks.txt"), encoding="utf-8"):
+        if ln.startswith("#") or not ln.strip(): continue
+        f = [x.strip() for x in ln.split("¦")]; assert len(f) == 7 and all(f), ln
+        WT.setdefault(f[0], []).append({"de": f[1], "ar": f[2], "en": f[3], "ck": {"de": f[4], "ar": f[5], "en": f[6]}})
+    assert list(WT) == ["A1", "A2", "B1", "B2", "C1"] and min(map(len, WT.values())) >= 6, {k: len(v) for k, v in WT.items()}
+    json.dump(WT, open(os.path.join(OUT, "..", "app", "watch.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     print("grammar.json ok:", len(G), "topics,", sum(len(g["q"]) for g in G), "exercises,", sum(len(g["v"]) for g in G), "videos,", sum(1 for g in G if not g["v"]), "without video")
-    B = read_beruf(); json.dump(B, open(os.path.join(OUT, "beruf.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    B = read_beruf(); B["way"] = read_way(); json.dump(B, open(os.path.join(OUT, "beruf.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     print("beruf.json ok:", len(B["fields"]), "fields,", sum(len(f["units"]) for f in B["fields"]), "dialogues,", sum(len(f["w"]) for f in B["fields"]), "words")
 
 
@@ -294,6 +301,7 @@ def read_listen():
     who A=Name ; B=Name ; C=… ; D=…    A/C women, B/D men (the recorded voices), N narrator
     sit Arabic | English | German      the situation
     pre Arabic | English               a task before listening (what to listen for)
+    xt 1                               extra practice: in the library and in the daily plan, in no week of the course
     A: line …                          the lines in order
     W German | Arabic | English        key words and phrases
     Q question | right ; wrong ; wrong | Arabic | English   (the right option first, the app shuffles)"""
@@ -306,7 +314,8 @@ def read_listen():
                 i, lv, kind, t = [x.strip() for x in ln[3:].split(" | ")]
                 cur = {"id": i, "lv": lv, "kind": kind, "t": t, "who": {}, "lines": [], "words": [], "q": []}; items.append(cur); continue
             if cur is None: sys.exit(where + ": @h first")
-            if ln.startswith("who "): cur["who"] = dict(x.strip().split("=", 1) for x in ln[4:].split(" ; "))
+            if ln == "xt 1": cur["xt"] = 1
+            elif ln.startswith("who "): cur["who"] = dict(x.strip().split("=", 1) for x in ln[4:].split(" ; "))
             elif ln.startswith("sit "): a = [x.strip() for x in ln[4:].split(" | ")]; cur["sit"] = {"ar": a[0], "en": a[1], "de": a[2]}
             elif ln.startswith("pre "): a = [x.strip() for x in ln[4:].split(" | ")]; cur["pre"] = {"ar": a[0], "en": a[1]}
             elif ln.startswith("W "): cur["words"].append([x.strip() for x in ln[2:].split(" | ")])
@@ -372,6 +381,100 @@ def read_beruf():
     ids = [u["id"] for f in fields for u in f["units"] + f["tasks"]]
     assert len(ids) == len(set(ids)), "duplicate unit id"
     return {"fields": fields}
+
+
+VOICE = {"A": "C", "B": "D"}
+SAID = {"de": ["Ich habe ungefähr eine Minute gesprochen.", "Ich habe ein Beispiel aus meinem Leben genannt.", "Ich habe frei gesprochen und nicht abgelesen."],
+        "ar": ["تكلّمت حوالي دقيقة.", "ذكرت مثالًا من حياتي.", "تكلّمت من نفسي ولم أقرأ من ورقة."],
+        "en": ["I spoke for about a minute.", "I gave an example from my own life.", "I spoke freely and did not read aloud."]}
+def read_way():
+    """content/learn/azubi/*.txt -> the course "Your way to an Ausbildung" (format: 1_verstehen.txt); stops on a malformed line."""
+    d, where = os.path.join(SRC, "azubi"), ""
+    def row(text, k):
+        p = [x.strip() for x in text.split(" | ")]
+        if len(p) != k or not all(p): sys.exit(f"{where}: {k} parts expected: {text}")
+        return p
+    tri = lambda de, ar, en: {"de": de, "ar": ar, "en": en}
+    facts = {}
+    for n, ln in enumerate(open(os.path.join(d, "facts.txt"), encoding="utf-8"), 1):
+        if not ln.strip() or ln.startswith("#"): continue
+        where = f"facts.txt:{n}"
+        id_, state, date, de, ar, en, src, url = row(ln.strip(), 8)
+        if state not in ("open", "seen", "open-question") or not re.match(r"\d{4}-\d\d-\d\d$", date) or not url.startswith("https://") or id_ in facts:
+            sys.exit(f"{where}: state, date, address or name")
+        facts[id_] = {"s": state, "d": date, "t": tri(de, ar, en), "src": src, "url": url}
+    stages, units, unit, part = [], [], None, None
+    for fn in sorted(os.listdir(d)):
+        if fn == "facts.txt" or not fn.endswith(".txt"): continue
+        for n, ln in enumerate(open(os.path.join(d, fn), encoding="utf-8"), 1):
+            ln = ln.strip()
+            if not ln or ln.startswith("#"): continue
+            where = f"{fn}:{n}"
+            if ln.startswith("@stage "):
+                _, lv, de, ar, en = row(ln[7:], 5); stages.append({"lv": lv, "t": tri(de, ar, en), "units": []}); continue
+            if ln.startswith("@unit "):
+                id_, lv, de, ar, en, img = row(ln[6:], 6)
+                unit = part = {"id": id_, "lv": lv, "t": tri(de, ar, en), "img": img, "goals": [], "info": {"de": [], "ar": [], "en": []}, "facts": [],
+                               "w": [], "p": [], "checks": [], "see": [], "links": [], "tools": []}
+                units.append(unit); stages[-1]["units"].append(id_); continue
+            if ln == "@dialog":
+                part = unit["talk"] = {"id": id_ + "-d", "lv": unit["lv"], "t": unit["t"]["de"], "who": {}, "sit": {}, "lines": [], "words": unit["w"], "q": []}; continue
+            if ln.startswith("@read "):
+                part = unit["read"] = {"id": id_ + "-r", "t": ln[6:].strip(), "text": [], "q": []}; continue
+            if ln.startswith("@write "):
+                lv, t = row(ln[7:], 2); part = unit["write"] = {"id": id_ + "-w", "lv": lv, "t": t, "task": {}, "need": [], "model": ""}; continue
+            if ln.startswith("@say "):
+                lv, t = row(ln[5:], 2)
+                part = unit["say"] = {"id": id_ + "-s", "lv": lv, "title": t, "kind": "praesentieren", "exam": lv, "t": {}, "prep": [], "phr": unit["p"], "who": {"A": "Beispiel"}, "lines": [], "need": [], "check": SAID["de"], "ck": SAID}; continue
+            if ln.startswith("@tool "):
+                part = {"k": ln[6:].strip(), "rows": []}; unit["tools"].append(part)
+                if part["k"] not in ("match", "case", "ask", "cv", "plan"): sys.exit(f"{where}: unknown tool")
+                continue
+            k, _, v = ln.partition(":"); v = v.strip()
+            if k == "goal": unit["goals"].append(tri(*row(v, 3)))
+            elif k == "check": unit["checks"].append(tri(*row(v, 3)))
+            elif k.startswith("info.") and k[5:] in ("de", "ar", "en"): unit["info"][k[5:]].append(v)
+            elif k == "fact":
+                if v not in facts: sys.exit(f"{where}: no such fact: {v}")
+                unit["facts"].append(v)
+            elif k in ("w", "p"): unit[k].append(row(v, 3))
+            elif k == "see": to, *t = row(v, 4); unit["see"].append({"to": to.split("/"), "t": tri(*t)})
+            elif k == "link": unit["links"].append(row(v, 2))
+            elif k == "who": part["who"] = dict(x.strip().split("=", 1) for x in v.split(";"))
+            elif k.startswith("sit.") or (k == "t.de" and "task" in part) or (k.startswith("t.") and ("task" in part or "t" in part)):
+                (part["sit"] if k.startswith("sit.") else part["task"] if "task" in part else part["t"])[k.split(".")[1]] = v
+            elif k in ("A", "B"): part["lines"].append([k, v])
+            elif k == "text": part["text"].append(v)
+            elif k == "q":
+                q, a, b, c, ar, en, de = row(v, 7); part["q"].append([q, [a, b, c], 0, tri(de, ar, en)])
+            elif k == "words": part["words"] = [int(x) for x in v.split("–")]
+            elif k == "need": part["need"] = [x.strip() for x in v.split(";")]
+            elif k == "voice": part["who"] = {v: "Beispiel"}
+            elif k == "model":
+                if "lines" in part: part["lines"] = [[next(iter(part["who"])), v]]; part["prep"] = part["need"]
+                else: part["model"] = v
+            elif k == "job": i, de, ar, en, years, lv, tags, f = row(v, 8); part["rows"].append({"id": i, "t": tri(de, ar, en), "years": years, "lv": lv, "tags": tags.split(), "f": f})
+            elif k == "case":
+                de, ok, ar, en, xa, xe, xd = row(v, 7)
+                if ok not in ("ok", "bad"): sys.exit(f"{where}: ok or bad")
+                part["rows"].append({"t": tri(de, ar, en), "ok": ok == "ok", "x": tri(xd, xa, xe)})
+            elif k == "ask": q, ar, en, model, xa, xe, xd = row(v, 7); part["rows"].append({"t": tri(q, ar, en), "model": model, "x": tri(xd, xa, xe)})
+            else: sys.exit(f"{where}: unknown line: {ln}")
+    for u in units:
+        i = u["info"]
+        assert len(i["de"]) == len(i["ar"]) == len(i["en"]) >= 2 and len(u["goals"]) >= 2 and len(u["checks"]) >= 2 and len(u["w"]) >= 5, u["id"]
+        for x in (u.get("talk"), u.get("read")):
+            if x: assert len(x["q"]) >= 3 and all(len(set(q[1])) == 3 for q in x["q"]), x["id"]
+        for x in (u.get("write"), u.get("say")):
+            if x:
+                t, model = x.get("task") or x["t"], x.get("model") or x["lines"][0][1]
+                assert set(t) == {"de", "ar", "en"} and all(w.lower() in model.lower() for w in x["need"]), x["id"] + ": the model must contain every required word"
+            if x and "words" in x: assert x["words"][0] <= len(x["model"].split()) <= x["words"][1] + 10, f'{x["id"]}: the model has {len(x["model"].split())} words'
+        for x in (u.get("talk"), u.get("say")):   # spoken by the second woman and man, whose recordings lie on the books host (one site holds 20,000 files)
+            if x:
+                x["who"] = {VOICE[k]: v for k, v in x["who"].items()}
+                x["lines"] = [[VOICE[k], v] for k, v in x["lines"]]
+    return {"stages": stages, "units": units, "facts": facts}
 
 
 if __name__ == "__main__":

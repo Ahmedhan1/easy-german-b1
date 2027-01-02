@@ -11,7 +11,7 @@ For each interview track (callcenter, ausbildung, visum, luftfahrt, studium):
     store how far each point moves when the mouth opens (jaw drop) and when the eyes close.
   -> public/app/avatar/<track>.webp + <track>.json   (the browser warps only these triangles: public/app/avatar/photo.js)
 Lip sync: for every line the interviewer speaks (content/learn/interview.json) the loudness of its recording
-(public/voice/<key>.mp3) every 40 ms -> public/app/avatar/env.json {key: "0-9 digits"}. Lines without a recording
+(voice_build.mp3_of) every 40 ms -> public/app/avatar/env.json {key: "0-9 digits"}. Lines without a recording
 move the mouth with a generic rhythm in the browser.
 Nothing here runs while a student uses the site."""
 import json, os, subprocess, sys
@@ -20,7 +20,6 @@ import numpy as np
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "content", "avatar")
 OUT = os.path.join(ROOT, "public", "app", "avatar")
-VOICE = os.path.join(ROOT, "public", "voice")
 WIDTH = 896
 MODEL = os.environ.get("FACE_MODEL", "/opt/face_landmarker.task")
 sys.path.insert(0, os.path.join(ROOT, "tools"))
@@ -98,7 +97,7 @@ def envelopes():
     env = {}
     for who, txt in lines:
         for s in vb.split(txt):
-            k = vb.key(vb.VO[who], s); f = os.path.join(VOICE, k + ".mp3")
+            k = vb.key(vb.VO[who], s); f = vb.mp3_of(k)
             if k in env or not os.path.exists(f): continue
             a = np.frombuffer(subprocess.run(["ffmpeg", "-loglevel", "error", "-i", f, "-f", "s16le", "-ac", "1", "-ar", "8000", "-"], capture_output=True, check=True).stdout, np.int16).astype(np.float32)
             n = 320   # 40 ms at 8 kHz

@@ -1,0 +1,255 @@
+# The course "Your way to an Ausbildung" – own texts. Format:
+# @stage number | level | German | Arabic | English
+# @unit id | level | German title | Arabic | English | picture (public/learn/img/gen)
+#   goal: de | ar | en ; info.de / info.ar / info.en: one paragraph each, as often as needed ; fact: id of facts.txt ; w / p: de | ar | en
+# @dialog ; who: A=… (a woman); B=… (a man) ; sit.de/ar/en ; A: / B: ; q: question | right | wrong | wrong | ar | en | de
+# @read German title ; text: one paragraph ; q: as above
+# @write level | German title ; t.de/ar/en ; words: least–most ; need: a; b ; model: one paragraph
+# @say level | German title ; t.de/ar/en ; need: … ; model: …
+#   voice: B (a man speaks the model answer; otherwise a woman)
+#   check: de | ar | en ; see: kind/field/id | de | ar | en ; link: title | address
+# @tool name ; its lines follow: match = job: field id | de | ar | en | years | level | tags | field of content/learn/beruf ;
+#   case = de | ok or bad | ar | en | why ar | why en | why de ; ask = question | ar | en | model answer | tip ar | tip en | tip de ; cv and plan have no lines
+# The first answer of a question is the right one; the platform mixes them.
+
+@stage 1 | A2 | Verstehen und entscheiden | افهم وقرّر | Understand and decide
+@unit az-system | A2 | Was ist eine Ausbildung? | ما هي الـ Ausbildung؟ | What is an Ausbildung? | b-az-ersttag
+goal: Ich kann duale und schulische Ausbildung unterscheiden. | أفرّق بين الـ Ausbildung المزدوجة والمدرسية. | I can tell a dual from a school-based Ausbildung.
+goal: Ich weiß, wie eine normale Woche aussieht. | أعرف كيف يكون الأسبوع العادي. | I know what a normal week looks like.
+goal: Ich kann auf Deutsch sagen, was ich machen möchte. | أقول بالألماني ماذا أريد أن أتعلّم. | I can say in German what I want to do.
+info.de: Eine Ausbildung ist der normale Weg in einen Beruf in Deutschland. Du lernst zwei bis dreieinhalb Jahre, bekommst jeden Monat Geld und machst am Ende eine Prüfung. Danach bist du eine Fachkraft, und dein Abschluss gilt in ganz Deutschland.
+info.ar: الـ Ausbildung هي الطريق العادي إلى مهنة في ألمانيا. تتعلّم من سنتين إلى ثلاث سنوات ونصف، وتأخذ راتبًا كل شهر، وفي النهاية تؤدي امتحانًا. بعدها تصبح عاملًا متخصصًا (Fachkraft)، وشهادتك معترف بها في كل ألمانيا.
+info.en: An Ausbildung is the normal way into an occupation in Germany. You learn for two to three and a half years, are paid every month and take an exam at the end. After that you are a skilled worker, and your qualification counts all over Germany.
+info.de: Es gibt zwei Formen. In der dualen Ausbildung arbeitest du in einem Betrieb und gehst an ein oder zwei Tagen in der Woche (oder in Blöcken von mehreren Wochen) in die Berufsschule. Deinen Vertrag machst du mit dem Betrieb. Beispiele: Elektroniker, Hotelfachfrau, Fachinformatiker, MFA. In der schulischen Ausbildung lernst du an einer Berufsfachschule und machst Praktika; nicht jede wird bezahlt. Die Pflege ist eine eigene Form: Du hast einen Vertrag mit einem Krankenhaus oder Heim, wirst bezahlt und gehst in Blöcken in die Pflegeschule.
+info.ar: يوجد شكلان. في الـ Ausbildung المزدوجة (dual) تعمل في شركة وتذهب إلى المدرسة المهنية يومًا أو يومين في الأسبوع (أو فترات من عدة أسابيع)، وعقدك مع الشركة. أمثلة: كهربائي، فندقة، تقنية معلومات، مساعد طبيب. وفي الـ Ausbildung المدرسية تتعلّم في مدرسة مهنية متخصصة ومعها تدريب عملي، وليست كلها براتب. والتمريض شكل خاص: لك عقد مع مستشفى أو دار رعاية، وتأخذ راتبًا، وتذهب إلى مدرسة التمريض على فترات.
+info.en: There are two forms. In the dual Ausbildung you work in a company and go to vocational school on one or two days a week (or in blocks of several weeks). Your contract is with the company. Examples: electronics technician, hotel specialist, IT specialist, medical assistant. In the school-based Ausbildung you learn at a vocational college and do placements; not every one is paid. Nursing is a form of its own: you have a contract with a hospital or care home, are paid, and go to nursing school in blocks.
+info.de: Wichtig für deine Entscheidung: Eine Ausbildung ist Arbeit, kein Sprachkurs und kein Studium. Du stehst früh auf, hast 20 bis 30 Tage Urlaub im Jahr und lernst am Abend für die Schule. Dafür hast du vom ersten Tag an Geld, Kolleginnen und Kollegen und einen Beruf, der gebraucht wird.
+info.ar: مهم قبل أن تقرّر: الـ Ausbildung عمل، وليست دورة لغة ولا جامعة. تستيقظ مبكرًا، ولك من 20 إلى 30 يوم إجازة في السنة، وتذاكر في المساء للمدرسة. وفي المقابل لك من أول يوم راتب وزملاء ومهنة مطلوبة.
+info.en: Important for your decision: an Ausbildung is work, not a language course and not a degree. You get up early, have 20 to 30 days of holiday a year and study for school in the evening. In return you have money, colleagues and an occupation that is needed from day one.
+fact: mindest27
+fact: schnitt
+fact: danach18
+w: die Ausbildung, -en | التدريب المهني | vocational training
+w: der Betrieb, -e | الشركة، الورشة | company, workplace
+w: die Berufsschule, -n | المدرسة المهنية | vocational school
+w: der Auszubildende, -n (der Azubi) | المتدرّب | trainee
+w: die Auszubildende, -n (die Azubi) | المتدرّبة | trainee (woman)
+w: der Ausbilder, - | المدرّب في الشركة | trainer, instructor
+w: die Vergütung, -en | الراتب (في الـ Ausbildung) | pay
+w: der Abschluss, ⸚e | الشهادة النهائية | qualification
+w: die Abschlussprüfung, -en | الامتحان النهائي | final exam
+w: dauern | يستمر | to last
+w: die Fachkraft, ⸚e | العامل المتخصص | skilled worker
+w: das Praktikum, die Praktika | التدريب القصير | placement, internship
+p: Ich möchte eine Ausbildung als Elektroniker machen. | أريد أن أعمل Ausbildung ككهربائي. | I would like to train as an electronics technician.
+p: Wie lange dauert die Ausbildung? | كم تستمر الـ Ausbildung؟ | How long does the training last?
+p: An welchen Tagen ist Berufsschule? | في أي أيام تكون المدرسة المهنية؟ | On which days is vocational school?
+p: Nach der Ausbildung möchte ich im Betrieb bleiben. | بعد الـ Ausbildung أريد أن أبقى في الشركة. | After the training I would like to stay with the company.
+@dialog
+who: A=Salma (möchte nach Deutschland); B=Yusuf (Azubi im 2. Jahr)
+sit.de: Salma telefoniert mit Yusuf. Er lernt in Kassel Elektroniker und erzählt von seiner Woche.
+sit.ar: سلمى تكلّم يوسف في الهاتف. هو يتعلّم مهنة الكهربائي في كاسل ويحكي لها عن أسبوعه.
+sit.en: Salma is on the phone with Yusuf. He is training as an electronics technician in Kassel and tells her about his week.
+A: Hallo Yusuf! Wie läuft deine Ausbildung?
+B: Gut, danke. Ich bin jetzt im zweiten Jahr. Von Montag bis Mittwoch arbeite ich im Betrieb.
+A: Und am Donnerstag und Freitag hast du frei?
+B: Nein, leider nicht! Da gehe ich in die Berufsschule. Dort lernen wir Theorie, zum Beispiel Mathe und Technik.
+A: Bekommst du auch Geld, wenn du in der Schule bist?
+B: Ja. Die Vergütung bekomme ich jeden Monat, auch für die Schultage.
+A: Was war am Anfang am schwersten?
+B: Der Dialekt von meinem Meister! Und das frühe Aufstehen. Wir fangen um sieben Uhr an.
+A: Und was machst du nach der Ausbildung?
+B: Mein Chef möchte mich übernehmen. Dann arbeite ich als Geselle und verdiene mehr.
+q: Was macht Yusuf am Donnerstag? | Er geht in die Berufsschule. | Er hat frei. | Er arbeitet auf der Baustelle. | الخميس والجمعة للمدرسة: «Da gehe ich in die Berufsschule.» | Thursday and Friday are school days: «Da gehe ich in die Berufsschule.» | Donnerstag und Freitag sind Schultage: «Da gehe ich in die Berufsschule.»
+q: Wann bekommt er sein Geld? | jeden Monat, auch für die Schultage | nur für die Tage im Betrieb | erst nach der Prüfung | الراتب كل شهر ويشمل أيام المدرسة أيضًا. | The pay comes every month and covers the school days too. | Die Vergütung kommt jeden Monat, auch für die Schultage.
+q: Was war am Anfang schwer? | der Dialekt und das frühe Aufstehen | die Theorie in Mathe und Physik | der lange Weg zur Berufsschule | قال: لهجة المعلّم والاستيقاظ المبكر. | He says: the master's dialect and getting up early. | Er nennt den Dialekt vom Meister und das frühe Aufstehen.
+q: Was bedeutet hier «übernehmen»? | Er bekommt nach der Ausbildung eine Stelle im Betrieb. | Er wird nach der Ausbildung der neue Chef. | Er zieht für die Arbeit in eine andere Stadt. | übernehmen في الشركات تعني: توظيف المتدرّب بعد انتهاء الـ Ausbildung. | In companies übernehmen means: the trainee gets a job after the training. | Einen Azubi übernehmen heißt: Er bekommt nach der Ausbildung eine Stelle.
+@read Zwei Wochen, zwei Wege
+text: Lina ist 21 und lernt Hotelfachfrau in Dresden. Ihre Ausbildung ist dual: Drei Wochen arbeitet sie im Hotel, dann hat sie eine Woche Berufsschule. Im Hotel steht sie am Empfang, hilft beim Frühstück und lernt, wie man Zimmer kontrolliert. Oft arbeitet sie am Wochenende, dafür hat sie am Montag und Dienstag frei.
+text: Omar ist 24 und lernt Pflegefachmann in Bremen. Er hat einen Vertrag mit einem Krankenhaus. Im Block hat er sechs Wochen Unterricht in der Pflegeschule, danach arbeitet er mehrere Wochen auf einer Station. Er hat Früh-, Spät- und manchmal Nachtdienst.
+text: Beide bekommen jeden Monat eine Vergütung und beide schreiben Prüfungen. Lina macht ihre Abschlussprüfung bei der IHK, der Industrie- und Handelskammer. Omar macht ein staatliches Examen.
+q: Wie oft hat Lina Berufsschule? | eine Woche nach drei Wochen Arbeit | jeden Montag und jeden Dienstag | nur am Wochenende und abends | «Drei Wochen arbeitet sie im Hotel, dann hat sie eine Woche Berufsschule.» | After three weeks of work she has one week of school. | Nach drei Wochen im Hotel kommt eine Woche Schule.
+q: Wo arbeitet Omar? | auf einer Station im Krankenhaus | in einer Arztpraxis in der Stadt | an der Rezeption im Hotel | له عقد مع مستشفى ويعمل في قسم (Station). | He has a contract with a hospital and works on a ward. | Er hat einen Vertrag mit einem Krankenhaus und arbeitet auf einer Station.
+q: Was haben Lina und Omar gemeinsam? | Sie bekommen Geld und machen eine Prüfung. | Sie arbeiten nie am Wochenende. | Sie machen die Prüfung bei der IHK. | «Beide bekommen … eine Vergütung und beide schreiben Prüfungen.» أما IHK فلِلينا فقط. | Both are paid and both take exams; only Lina's exam is at the IHK. | Beide bekommen eine Vergütung und schreiben Prüfungen; die IHK prüft nur Lina.
+@write A2 | Mein Plan in fünf Sätzen
+t.de: Schreib einer Freundin: Welche Ausbildung möchtest du machen? Warum? Wie lange dauert sie? Wo lernst du? Was möchtest du danach machen?
+t.ar: اكتب لصديقة: أي Ausbildung تريد؟ لماذا؟ كم تستمر؟ أين تتعلّم؟ ماذا تريد أن تعمل بعدها؟
+t.en: Write to a friend: which Ausbildung would you like to do? Why? How long does it last? Where do you learn? What would you like to do afterwards?
+words: 40–90
+need: Ausbildung; weil; dauert; danach
+model: Liebe Mona, ich möchte in Deutschland eine Ausbildung als Hotelfachfrau machen, weil ich gern mit Menschen arbeite und schon gut Englisch spreche. Die Ausbildung dauert drei Jahre. Ich arbeite im Hotel und gehe auch in die Berufsschule. Jeden Monat bekomme ich eine Vergütung. Danach möchte ich in einem großen Hotel am Empfang arbeiten. Und du? Was sind deine Pläne? Liebe Grüße, Salma
+@say A2 | Erzähl von deinem Ziel
+t.de: Sprich eine Minute: Wer bist du, welche Ausbildung möchtest du machen und warum passt sie zu dir?
+t.ar: تكلّم دقيقة: من أنت، وأي Ausbildung تريد، ولماذا تناسبك؟
+t.en: Speak for one minute: who are you, which Ausbildung would you like to do and why does it suit you?
+need: Ich heiße; Ausbildung; weil
+voice: B
+model: Ich heiße Karim und komme aus Alexandria. Ich bin 22 Jahre alt und habe Abitur. Ich möchte eine Ausbildung als Elektroniker machen, weil ich gern mit den Händen arbeite und Technik mag. Zu Hause repariere ich oft Lampen und Steckdosen für meine Familie. Die Ausbildung dauert dreieinhalb Jahre. Danach möchte ich als Fachkraft arbeiten.
+check: Ich kenne den Unterschied zwischen dual und schulisch. | أعرف الفرق بين المزدوجة والمدرسية. | I know the difference between dual and school-based.
+check: Ich weiß, dass ich im Betrieb arbeite und in der Schule lerne. | أعرف أني أعمل في الشركة وأتعلّم في المدرسة. | I know that I work in the company and learn at school.
+see: beruf/azubi/b-az-ersttag | Dialog: Der erste Tag im Betrieb | حوار: أول يوم في الشركة | Dialogue: the first day at work
+
+@unit az-beruf | A2 | Welcher Beruf passt zu mir? | أي مهنة تناسبني؟ | Which occupation suits me? | bf-handel
+goal: Ich kenne zwei oder drei Berufe, die zu mir passen. | أعرف مهنتين أو ثلاثًا تناسبني. | I know two or three occupations that suit me.
+goal: Ich kann über meine Stärken sprechen. | أتكلّم عن نقاط قوتي. | I can talk about my strengths.
+goal: Ich weiß, wo ich einen Beruf genau nachlese. | أعرف أين أقرأ عن المهنة بالتفصيل. | I know where to read about an occupation in detail.
+info.de: In Deutschland gibt es mehr als 300 anerkannte Ausbildungsberufe. Nimm nicht einfach den Beruf, in dem «alle» eine Stelle finden. Du machst ihn mindestens drei Jahre, und im Gespräch fragt man dich zuerst: Warum gerade dieser Beruf?
+info.ar: في ألمانيا أكثر من 300 مهنة Ausbildung معترف بها. لا تختر المهنة لمجرد أن «الكل» يجد فيها عملًا. ستعمل فيها ثلاث سنوات على الأقل، وأول سؤال في المقابلة: لماذا هذه المهنة بالذات؟
+info.en: There are more than 300 recognised training occupations in Germany. Do not just take the one in which "everybody" finds a place. You will do it for at least three years, and the first question in the interview is: why this occupation?
+info.de: Drei Fragen helfen: Was kann ich schon? Was mag ich auch an einem langen Tag noch? Was geht mit meiner Gesundheit und meiner Familie? Wer Rückenprobleme hat, wird im Lager nicht glücklich. Wer nachts nicht arbeiten kann, prüft Pflege und Hotel genau.
+info.ar: ثلاثة أسئلة تساعدك: ماذا أجيد الآن؟ ماذا أحب حتى في نهاية يوم طويل؟ ما الذي يناسب صحتي وعائلتي؟ من عنده مشاكل في الظهر لن يرتاح في المخازن. ومن لا يستطيع العمل ليلًا يفحص التمريض والفنادق جيدًا.
+info.en: Three questions help: What can I do already? What do I still like at the end of a long day? What fits my health and my family? Someone with back problems will not be happy in a warehouse. Someone who cannot work at night should look closely at nursing and hotels.
+info.de: Auf BERUFENET, der Seite der Bundesagentur für Arbeit, steht zu jedem Beruf: Aufgaben, Dauer, Vergütung, gewünschter Schulabschluss. Lies deinen Beruf dort auf Deutsch. Die Wörter brauchst du später in der Bewerbung.
+info.ar: في موقع BERUFENET التابع لوكالة العمل الألمانية تجد لكل مهنة: المهام، والمدة، والراتب، والشهادة المدرسية المطلوبة. اقرأ عن مهنتك هناك بالألماني. ستحتاج هذه الكلمات في طلب التقديم.
+info.en: BERUFENET, the site of the Federal Employment Agency, shows for every occupation: tasks, length, pay and the school certificate companies want. Read about yours there in German. You will need the words for your application.
+w: die Stärke, -n | نقطة القوة | strength
+w: geduldig | صبور | patient
+w: zuverlässig | يُعتمد عليه | reliable
+w: pünktlich | دقيق في المواعيد | punctual
+w: handwerklich geschickt | ماهر باليد | good with one's hands
+w: körperlich fit | لائق بدنيًا | physically fit
+w: im Team arbeiten | يعمل في فريق | to work in a team
+w: der Schichtdienst | العمل بالورديات | shift work
+w: der Kontakt mit Menschen | التعامل مع الناس | contact with people
+w: sorgfältig | دقيق ومعتنٍ | careful
+w: sich interessieren für | يهتم بـ | to be interested in
+w: passen zu | يناسب | to suit
+p: Ich arbeite gern mit den Händen. | أحب العمل بيدي. | I like working with my hands.
+p: Ich bleibe auch im Stress ruhig. | أبقى هادئًا حتى تحت الضغط. | I stay calm even under stress.
+p: Dieser Beruf passt zu mir, weil ich gern helfe. | هذه المهنة تناسبني لأني أحب المساعدة. | This occupation suits me because I like helping.
+p: Schichtdienst ist für mich kein Problem. | العمل بالورديات ليس مشكلة لي. | Shift work is no problem for me.
+fact: pflegestunden
+@tool match
+job: pflege | Pflegefachfrau / Pflegefachmann | التمريض | nursing | 3 | B1–B2 | people care shift body | pflege
+job: mfa | Medizinische Fachangestellte (MFA) | مساعد/ة الطبيب | medical assistant | 3 | B1–B2 | people care office | mfa
+job: hotel | Hotelfachfrau / Hotelfachmann | الفندقة | hotel specialist | 3 | B1 | people lang shift | hotel
+job: koch | Köchin / Koch | الطبخ | cook | 3 | A2–B1 | hands shift body | koch
+job: elektro | Elektroniker/in | الكهرباء | electronics technician | 3,5 | B1 | hands tech body | elektro
+job: mecha | Mechatroniker/in | الميكاترونكس | mechatronics technician | 3,5 | B1 | hands tech logic | elektro
+job: kfz | Kfz-Mechatroniker/in | ميكانيكا السيارات | car mechatronics technician | 3,5 | B1 | hands tech body | kfz
+job: it | Fachinformatiker/in | تقنية المعلومات | IT specialist | 3 | B1–B2 | tech logic office | it
+job: handel | Kaufleute im Einzelhandel / Verkäufer/in | البيع في المتاجر | retail sales | 3 (Verkäufer/in: 2) | B1 | people body | handel
+job: lager | Fachkraft für Lagerlogistik | المخازن واللوجستيات | warehouse logistics specialist | 3 | A2–B1 | body shift hands | logistik
+job: erz | Erzieher/in | تربية الأطفال | childcare educator | 3 bis 5 (je nach Bundesland) | B2 | people care lang | erzieher
+@dialog
+who: A=Frau Winter (Berufsberaterin); B=Hany (sucht einen Beruf)
+sit.de: Hany spricht online mit einer Berufsberaterin der Arbeitsagentur. Er weiß noch nicht, welcher Beruf zu ihm passt.
+sit.ar: هاني يتكلّم عبر الإنترنت مع مستشارة مهنية في وكالة العمل. لا يعرف بعد أي مهنة تناسبه.
+sit.en: Hany talks online to a careers adviser of the Employment Agency. He does not know yet which occupation suits him.
+A: Guten Tag, Herr Adel. Was haben Sie bisher gemacht?
+B: Ich habe Abitur und helfe seit zwei Jahren in der Werkstatt von meinem Onkel.
+A: Interessant. Was machen Sie dort am liebsten?
+B: Ich suche gern Fehler. Wenn ein Auto nicht startet, möchte ich wissen, warum.
+A: Arbeiten Sie lieber allein oder im Team?
+B: Im Team. Aber ich brauche auch Zeit, in der ich ruhig nachdenken kann.
+A: Dann sehen Sie sich zwei Berufe an: Kfz-Mechatroniker und Mechatroniker. Der zweite arbeitet mehr mit Maschinen in der Industrie.
+B: Was ist der Unterschied in der Schule?
+A: In beiden Berufen brauchen Sie Mathe und Physik. Bei den Maschinen kommt mehr Elektronik und Steuerung dazu.
+B: Das klingt gut. Ich lese heute beide Berufe auf BERUFENET.
+q: Was macht Hany am liebsten? | Er sucht Fehler. | Er verkauft Autos. | Er schreibt Rechnungen. | «Ich suche gern Fehler.» | He likes looking for faults. | «Ich suche gern Fehler.»
+q: Welche zwei Berufe nennt Frau Winter? | Kfz-Mechatroniker und Mechatroniker | Elektroniker und Verkäufer im Handel | Mechatroniker und Koch im Hotel | ذكرت ميكانيكا السيارات والميكاترونكس. | She names car mechatronics and mechatronics. | Sie nennt Kfz-Mechatroniker und Mechatroniker.
+q: Wo arbeitet ein Mechatroniker mehr? | an Maschinen in der Industrie | an Autos in der Werkstatt | am Computer im Büro | «Der zweite arbeitet mehr mit Maschinen in der Industrie.» | The second one works more with industrial machines. | «Der zweite arbeitet mehr mit Maschinen in der Industrie.»
+q: Was macht Hany heute noch? | Er liest über beide Berufe. | Er unterschreibt einen Vertrag. | Er besucht die Berufsschule. | سيقرأ عن المهنتين في BERUFENET. | He will read about both on BERUFENET. | Er liest beide Berufe auf BERUFENET.
+@read Ein Tag, den man vorher kennen sollte
+text: Mariam hat eine Ausbildung zur MFA begonnen, weil sie gern mit Menschen arbeitet. «Ich dachte, ich helfe den ganzen Tag dem Arzt», sagt sie. «In Wirklichkeit sitze ich drei Stunden am Telefon, mache Termine und schreibe Rezepte. Blut abnehmen lerne ich auch, aber erst später.»
+text: Trotzdem ist sie zufrieden. «Ich mag Ordnung, und ich bleibe freundlich, auch wenn das Wartezimmer voll ist.» Ihr Tipp: «Macht vorher ein Praktikum oder sprecht mit jemandem, der den Beruf macht. Ein Video zeigt nur die schönen Minuten.»
+q: Was hat Mariam überrascht? | Sie telefoniert viel und macht Büroarbeit. | Sie muss nachts arbeiten. | Sie darf nie mit Patienten sprechen. | توقّعت مساعدة الطبيب طوال اليوم، لكنها تقضي ثلاث ساعات في الهاتف والمواعيد. | She expected to help the doctor all day; in fact she spends three hours on the phone and with appointments. | Sie sitzt drei Stunden am Telefon, macht Termine und schreibt Rezepte.
+q: Warum ist sie trotzdem zufrieden? | Ordnung und Freundlichkeit passen zu ihr. | Sie verdient schon jetzt sehr viel. | Die Arbeit ist immer ruhig und leicht. | تحب النظام وتبقى لطيفة حتى مع الزحام. | She likes order and stays friendly even when it is busy. | Sie mag Ordnung und bleibt freundlich, auch wenn es voll ist.
+q: Was rät sie? | vorher ein Praktikum machen | nur Videos ansehen | schnell unterschreiben | «Macht vorher ein Praktikum oder sprecht mit jemandem …» | Do a placement first or talk to someone in the job. | «Macht vorher ein Praktikum oder sprecht mit jemandem, der den Beruf macht.»
+@write A2 | Meine Stärken
+t.de: Nenne drei Stärken und gib zu jeder ein Beispiel aus deinem Leben. Schreib am Ende, zu welchem Beruf sie passen.
+t.ar: اذكر ثلاث نقاط قوة ومع كل واحدة مثال من حياتك. وفي النهاية اكتب أي مهنة تناسبها.
+t.en: Name three strengths with an example from your life for each. At the end write which occupation they suit.
+words: 50–100
+need: zuverlässig; weil; zum Beispiel
+model: Ich bin zuverlässig. Zum Beispiel öffne ich jeden Morgen um sieben Uhr den Laden von meinem Vater. Außerdem bin ich geduldig, weil ich seit einem Jahr Kindern Mathe erkläre. Meine dritte Stärke ist Technik: Ich habe zu Hause einen alten Computer repariert. Diese Stärken passen zum Beruf Fachinformatiker, weil man dort Probleme sucht und Kunden geduldig hilft.
+@say A2 | Warum dieser Beruf?
+t.de: Erkläre in einer Minute, warum dein Beruf zu dir passt. Sag auch ehrlich, was daran schwer ist.
+t.ar: اشرح في دقيقة لماذا تناسبك مهنتك. وقل بصراحة أيضًا ما الصعب فيها.
+t.en: Explain in one minute why your occupation suits you. Also say honestly what is hard about it.
+need: passt zu mir; weil; schwer
+model: Der Beruf Pflegefachfrau passt zu mir, weil ich gern für Menschen da bin. Ich habe zwei Jahre meine Großmutter gepflegt und dabei viel gelernt. Ich bin geduldig und bleibe ruhig. Ich weiß aber auch, dass der Beruf schwer ist: Man arbeitet am Wochenende und manchmal nachts. Das ist für mich in Ordnung, denn die Arbeit ist wichtig.
+check: Ich habe zwei Berufe auf BERUFENET gelesen. | قرأت عن مهنتين في BERUFENET. | I have read about two occupations on BERUFENET.
+check: Ich kann drei Stärken mit Beispielen nennen. | أذكر ثلاث نقاط قوة مع أمثلة. | I can name three strengths with examples.
+check: Ich weiß, was an meinem Beruf schwer ist. | أعرف ما الصعب في مهنتي. | I know what is hard about my occupation.
+see: beruf | Alle Berufe mit Wörtern und Dialogen | كل المهن بكلماتها وحواراتها | All occupations with words and dialogues
+
+@unit az-weg | A2 | Voraussetzungen und Zeitplan | الشروط والجدول الزمني | Requirements and timetable | bf-visum
+goal: Ich weiß, was ich brauche: Schule, Deutsch, Alter, Gesundheit. | أعرف ما أحتاجه: المدرسة، والألماني، والعمر، والصحة. | I know what I need: school, German, age, health.
+goal: Ich kann meinen Weg rückwärts planen. | أخطّط طريقي من الموعد إلى الوراء. | I can plan my way backwards from the start date.
+goal: Ich weiß, welcher Schritt am längsten dauert. | أعرف أي خطوة تأخذ أطول وقت. | I know which step takes longest.
+info.de: Was du brauchst: (1) ein Schulzeugnis, zu dem der Beruf passt, meist zehn Jahre Schule oder mehr; (2) Deutsch, in der Regel B1; (3) einen Ausbildungsvertrag; (4) Gesundheit für den Beruf; (5) Geld zum Leben, das meistens aus der Vergütung kommt. Für die duale Ausbildung mit Vertrag gibt es keine allgemeine Altersgrenze. Nur das Visum zur Suche eines Platzes ist auf Menschen unter 35 beschränkt.
+info.ar: ما تحتاجه: (1) شهادة مدرسية تناسب المهنة، غالبًا عشر سنوات دراسة أو أكثر؛ (2) الألماني، في العادة ⁨B1⁩؛ (3) عقد Ausbildung؛ (4) صحة تناسب المهنة؛ (5) مال للمعيشة، ويأتي غالبًا من الراتب. لا يوجد حدّ عام للعمر في الـ Ausbildung المزدوجة مع عقد. تأشيرة البحث عن مكان فقط هي لمن هم أقل من 35 سنة.
+info.en: What you need: (1) a school certificate that fits the occupation, usually ten years of school or more; (2) German, as a rule B1; (3) a training contract; (4) health that fits the occupation; (5) money to live on, which mostly comes from your pay. There is no general age limit for a dual Ausbildung with a contract. Only the visa to look for a place is limited to people under 35.
+info.de: Plane rückwärts. Beginn: 1. September. Visum beantragen: spätestens im Mai oder Juni, sobald der Vertrag da ist. Vertrag: im Winter oder Frühling. Bewerbungen: ab August oder September des Jahres davor. B1: am besten vor den ersten Gesprächen. Von null bis B1 rechnen unsere Tagespläne mit ungefähr 420 Stunden: bei knapp zwei Stunden am Tag sind das etwa acht Monate, bei einer Stunde am Tag mehr als ein Jahr.
+info.ar: خطّط من النهاية إلى البداية. البداية: 1 سبتمبر. طلب التأشيرة: في مايو أو يونيو على أبعد تقدير، فور وصول العقد. العقد: في الشتاء أو الربيع. التقديم: من أغسطس أو سبتمبر من السنة السابقة. ⁨B1⁩: الأفضل قبل أول مقابلات. من الصفر إلى ⁨B1⁩ تحسب خططنا اليومية نحو 420 ساعة: أي حوالي ثمانية أشهر بأقل قليلًا من ساعتين يوميًا، وأكثر من سنة بساعة واحدة يوميًا.
+info.en: Plan backwards. Start: 1 September. Apply for the visa: in May or June at the latest, as soon as you have the contract. Contract: in winter or spring. Applications: from August or September of the year before. B1: best before the first interviews. From zero to B1 our daily plans allow about 420 hours: that is roughly eight months at just under two hours a day, and more than a year at one hour a day.
+info.de: Am längsten dauern die Sprache und die Papiere. Zeugnisse übersetzen, beglaubigen und legalisieren kann viele Wochen brauchen, und Termine bei Prüfungszentren und Botschaften sind oft weit im Voraus ausgebucht. Fang mit den Papieren an, sobald du A2 hast, nicht erst mit dem Vertrag.
+info.ar: أطول الخطوات هي اللغة والأوراق. ترجمة الشهادات وتوثيقها وتصديقها قد تأخذ أسابيع كثيرة، ومواعيد مراكز الامتحان والسفارات تمتلئ غالبًا قبلها بمدة طويلة. ابدأ في الأوراق عندما تصل إلى ⁨A2⁩، لا بعد العقد فقط.
+info.en: Language and papers take longest. Translating, certifying and legalising certificates can take many weeks, and appointments at exam centres and embassies are often booked up far ahead. Start with the papers as soon as you have A2, not only when you have the contract.
+fact: bewerbung1
+fact: deutschb1
+fact: goetheb1
+fact: telcb1
+fact: pflegezugang
+fact: assistenz
+w: die Voraussetzung, -en | الشرط | requirement
+w: der Schulabschluss, ⸚e | الشهادة المدرسية | school certificate
+w: das Zeugnis, -se | الشهادة | certificate, school report
+w: die Frist, -en | المهلة، آخر موعد | deadline
+w: beantragen | يقدّم طلبًا | to apply for
+w: rechtzeitig | في الوقت المناسب | in good time
+w: der Beginn | البداية | start
+w: die Unterlagen (Pl.) | الأوراق | documents
+w: übersetzen lassen | يجعله يُترجَم | to have translated
+w: das Sprachzertifikat, -e | شهادة اللغة | language certificate
+w: gelten | يسري، ساري | to be valid
+w: spätestens | على أبعد تقدير | at the latest
+p: Die Ausbildung beginnt am ersten September. | تبدأ الـ Ausbildung في الأول من سبتمبر. | The training begins on the first of September.
+p: Ich mache im Februar die B1-Prüfung. | سأؤدي امتحان B1 في فبراير. | I am taking the B1 exam in February.
+p: Bis wann kann ich mich bewerben? | حتى متى أستطيع أن أقدّم؟ | Until when can I apply?
+p: Meine Zeugnisse lasse ich gerade übersetzen. | شهاداتي الآن عند المترجم. | I am having my certificates translated at the moment.
+@tool plan
+@dialog
+who: A=Nour (lernt B1); B=Tarek (ihr Lehrer)
+sit.de: Nour möchte im September eine Ausbildung beginnen. Ihr Lehrer rechnet mit ihr den Zeitplan aus.
+sit.ar: نور تريد أن تبدأ Ausbildung في سبتمبر. معلّمها يحسب معها الجدول الزمني.
+sit.en: Nour wants to start an Ausbildung in September. Her teacher works out the timetable with her.
+A: Herr Tarek, ich möchte im September anfangen. Ist das realistisch?
+B: Rechnen wir zusammen. Heute ist der zehnte Oktober. Wann ist deine B1-Prüfung?
+A: Im Januar. Ich habe den Termin schon gebucht.
+B: Sehr gut. Dann bewirbst du dich jetzt schon und schreibst in die Bewerbung: B1-Prüfung im Januar.
+A: Und wann brauche ich das Visum?
+B: Den Antrag stellst du, sobald der Vertrag unterschrieben ist. Plane dafür mindestens drei Monate.
+A: Dann muss der Vertrag spätestens im Mai fertig sein.
+B: Richtig. Und deine Zeugnisse? Sind sie schon übersetzt?
+A: Nein, noch nicht. Ich dachte, das mache ich am Ende.
+B: Mach es diese Woche. Papiere dauern oft länger als Deutsch.
+q: Wann schreibt Nour die B1-Prüfung? | im Januar | im September | im Mai | «Im Januar. Ich habe den Termin schon gebucht.» | In January; the date is already booked. | «Im Januar. Ich habe den Termin schon gebucht.»
+q: Was soll sie in die Bewerbung schreiben? | dass sie im Januar die B1-Prüfung macht | dass sie schon das B2-Zertifikat hat | nichts über ihr Deutsch und die Prüfung | المعلّم ينصح بالصدق: «B1-Prüfung im Januar». | The teacher advises honesty: «B1-Prüfung im Januar». | Sie schreibt ehrlich: «B1-Prüfung im Januar».
+q: Wann stellt sie den Antrag auf das Visum? | sobald der Vertrag unterschrieben ist | noch vor der ersten Bewerbung | nach dem Flug in Deutschland | «sobald der Vertrag unterschrieben ist» | As soon as the contract is signed. | «Den Antrag stellst du, sobald der Vertrag unterschrieben ist.»
+q: Was soll sie diese Woche machen? | ihre Zeugnisse übersetzen lassen | eine Wohnung im Ort suchen | das Visum online bezahlen | الأوراق تأخذ وقتًا أطول من اللغة أحيانًا. | Papers often take longer than the language. | Sie soll die Zeugnisse übersetzen lassen, weil Papiere oft lange dauern.
+@read Hassans Kalender
+text: Hassan hat seinen Plan an die Wand gehängt. Im März beginnt er mit A1. Im Mai ist er bei A2, im August beginnt B1. Gleichzeitig lässt er im Juli sein Zeugnis und seine Geburtsurkunde übersetzen.
+text: Im September schreibt er die ersten Bewerbungen. Er nimmt sich vor, jede Woche drei gute Bewerbungen zu schicken, nicht dreißig gleiche. Im November macht er die B1-Prüfung. Zwei Betriebe laden ihn zu einem Videogespräch ein, im Februar bekommt er einen Vertrag.
+text: Danach hat er noch sechs Monate bis zum ersten September. Genug Zeit für den Antrag bei der Botschaft, für eine Wohnung und für den Abschied von seiner Familie.
+q: Wann lässt Hassan sein Zeugnis übersetzen? | im Juli | im November | im Februar | «… lässt er im Juli sein Zeugnis … übersetzen.» | He has his certificate translated in July. | «Gleichzeitig lässt er im Juli sein Zeugnis … übersetzen.»
+q: Wie viele Bewerbungen schickt er pro Woche? | drei gute | dreißig gleiche | eine | «jede Woche drei gute Bewerbungen … nicht dreißig gleiche» | Three good ones a week, not thirty identical ones. | Er schickt drei gute Bewerbungen, nicht dreißig gleiche.
+q: Wie viel Zeit hat er nach dem Vertrag? | sechs Monate | zwei Wochen | ein Jahr | من فبراير إلى أول سبتمبر: ستة أشهر. | From February to 1 September: six months. | «Danach hat er noch sechs Monate bis zum ersten September.»
+@write A2 | Mein Zeitplan
+t.de: Schreib deinen Plan rückwärts: Wann beginnt die Ausbildung? Wann brauchst du das Visum, den Vertrag, die Bewerbungen und B1?
+t.ar: اكتب خطتك من النهاية إلى البداية: متى تبدأ الـ Ausbildung؟ متى تحتاج التأشيرة والعقد والتقديم و⁨B1⁩؟
+t.en: Write your plan backwards: when does the training begin? When do you need the visa, the contract, the applications and B1?
+words: 50–110
+need: beginnt; spätestens; Vertrag; Prüfung
+model: Meine Ausbildung beginnt am 1. September. Das Visum beantrage ich spätestens im Mai. Deshalb brauche ich den Vertrag im März oder April. Die ersten Bewerbungen schicke ich schon im September davor, jede Woche drei. Die B1-Prüfung mache ich im November. Meine Zeugnisse lasse ich im Juli übersetzen. Jeden Tag lerne ich eine Stunde Deutsch, und am Freitag habe ich frei.
+@say A2 | Erkläre deinen Plan
+t.de: Erkläre einem Freund in einer Minute deine Schritte mit Monaten: zuerst, dann, danach, spätestens.
+t.ar: اشرح لصديق في دقيقة خطواتك مع الشهور: zuerst, dann, danach, spätestens.
+t.en: Explain your steps with the months to a friend in one minute: zuerst, dann, danach, spätestens.
+need: zuerst; dann; danach
+model: Zuerst lerne ich bis November B1 und mache die Prüfung. Gleichzeitig lasse ich meine Zeugnisse übersetzen. Dann schreibe ich Bewerbungen, drei pro Woche. Danach kommen hoffentlich die Gespräche, meistens per Video. Den Vertrag brauche ich spätestens im April, damit genug Zeit für das Visum bleibt. Am ersten September beginnt meine Ausbildung.
+check: Ich habe mein Startdatum und meinen Plan rückwärts aufgeschrieben. | كتبت تاريخ البداية وخطتي من النهاية إلى البداية. | I have written down my start date and my plan backwards.
+check: Mein Termin für die B1-Prüfung steht fest. | موعد امتحان B1 محدد. | My date for the B1 exam is fixed.
+check: Ich habe das Merkblatt meiner Botschaft gelesen. | قرأت نشرة سفارتي. | I have read the leaflet of my embassy.
+see: prep/B1 | Prüfungstraining B1 | تدريب امتحان B1 | B1 exam training

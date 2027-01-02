@@ -10,7 +10,9 @@ const SLOWEST = 0.7;
 const FAR_HOST = /^(127\.0\.0\.1|localhost)$/.test(location.hostname)
   ? `http://${location.hostname}:8797/_dabei`
   : "https://books.dabeideutsch.com/_dabei";
-const addresses = (name: string) => (isFar(name) ? [`${FAR_HOST}/voice/${name}.mp3`] : recordingAddresses(name));
+/** The old site still has what moved to the host of the books later (s, n), so a page is not silent before the books are published. */
+const addresses = (name: string) =>
+  isFar(name) ? [`${FAR_HOST}/voice/${name}.mp3`, ...recordingAddresses(name)] : recordingAddresses(name);
 
 let recordings: Promise<Set<string>> | undefined;
 let known: Set<string> | undefined;

@@ -44,7 +44,14 @@ describe("the configuration of the live site", () => {
       expect(oldSite).toContain(`${name} = "${vars[name]}"`);
     expect(Object.keys(vars).filter((name) => /MOCK|STANDBY|TEST|SECRET|PASSWORD$|_KEY$/.test(name))).toEqual([]);
     expect(vars.PASSWORD_ITERATIONS).toBe(staging.vars.PASSWORD_ITERATIONS);
-    expect(vars.LEGACY_COOKIES).toBe("keep");
+  });
+
+  it("asks the old site whose cookie it signed, and signs none in its name with another secret", () => {
+    const { vars } = production;
+    const name = /^name = "([^"]+)"/m.exec(oldSite)?.[1];
+    expect(vars.OLD_SITE).toBe(`https://${name}.pages.dev`);
+    expect(vars.LEGACY_COOKIES).toBe("drop");
+    expect(staging.vars.OLD_SITE).toBeUndefined();
   });
 
   it("has the timer of the books site, which cannot reach a Worker on a route of the same domain", () => {

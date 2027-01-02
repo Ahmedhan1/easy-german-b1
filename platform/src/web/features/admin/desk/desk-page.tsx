@@ -5,6 +5,7 @@ import { AppButton, appInput } from "../../../app/ui";
 import { stepIcon } from "../../day/step-icons";
 import { German } from "../../student/parts";
 import { openAsStudent } from "../open-as-student";
+import { SignInAsks } from "../sign-in-links";
 import { ago, counted } from "./count";
 import { byUrgency, type Desk, type DeskStudent, GROUPS, type Group, nextStep } from "./desk";
 import { MoreStudents } from "./more-students";
@@ -182,6 +183,7 @@ export function DeskPage({ host, start }: { host: AdminHost; start: Desk }) {
         كل طالب في كارت: هو في أنهي يوم من خطته، عمل إيه النهارده، وإيه اللي مستنيه منك. ابدأ من أول كارت ودوس على
         الزرار الأصفر.
       </p>
+      <SignInAsks host={host} />
       <div className="mb-2.5 flex flex-wrap gap-2">
         <Tag tone={toMark ? "attention" : "good"}>📝 {toMark ? `${toMark} للتصحيح` : "مفيش تصحيح مستني"}</Tag>
         <Tag tone={unread ? "attention" : "good"}>💬 {unread ? `${unread} رسالة جديدة` : "مفيش رسايل جديدة"}</Tag>

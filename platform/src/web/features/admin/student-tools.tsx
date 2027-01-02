@@ -148,6 +148,7 @@ export interface AuditEntry {
 const ACTIONS: Record<string, string> = {
   archive: "أرشفة",
   restore: "استرجاع",
+  sign_in_link: "رابط دخول للطالب",
   delete: "حذف نهائي",
   export: "تصدير Excel",
   perms: "تغيير صلاحيات",

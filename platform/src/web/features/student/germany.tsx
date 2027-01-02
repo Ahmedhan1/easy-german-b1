@@ -49,6 +49,8 @@ interface GuideStep {
   tips?: Explained;
   /** Leads on to the section about work. */
   beruf?: number;
+  /** Has a course of its own. */
+  weg?: number;
   links: [name: string, address: string][];
   /** Who decides. */
   by?: Localized;
@@ -262,8 +264,8 @@ function StepCard({ step, guide, host, ticks, onTick }: StepCardProps) {
       )}
       {step.beruf && (
         <p>
-          <AppButton variant="soft" data-gov="beruf" onClick={() => host.openPlace("#beruf")}>
-            <Briefcase aria-hidden className="size-4" /> {texts.toWork}
+          <AppButton variant="soft" data-gov="beruf" onClick={() => host.openPlace(step.weg ? "#beruf/weg" : "#beruf")}>
+            <Briefcase aria-hidden className="size-4" /> {step.weg ? texts.toCourse : texts.toWork}
           </AppButton>
         </p>
       )}

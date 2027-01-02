@@ -408,6 +408,7 @@ export function createStudentApp(start: Extract<Start, { kind: "ready" }>, langu
     isRecorded: (german) => isRecorded(german),
     stopSpeaking,
     currentPackage: enrollment?.package ?? "",
+    renewal: { last: account.enrollment, percent: config.renewal ?? 0 },
     family: children,
     isParent,
     salesNumber: salesPhone(config)?.number ?? "",

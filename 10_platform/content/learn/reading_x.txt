@@ -1,0 +1,315 @@
+# Extra texts (xt): in the library and as optional steps of the daily plan, in no week of the course (platform/src/course/lessons.ts).
+# They close gaps of the coverage matrix: free time and entertainment, stages of life (A2), German history and society today (B1).
+# Format: see reading.txt and reading_a1.txt. All people are invented; facts of history: bpb.de, berlin.de, destatis.de (ACADEMIC_REPORT_2.md)
+
+@text a2-konzert
+lv A2
+xt 1
+title Mein erstes Konzert in Deutschland
+ar أول حفلة موسيقية لي في ألمانيا
+en My first concert in Germany
+img rd/unterhaltung.webp
+min 5
+gram Perfekt mit haben und sein · weil-Sätze
+---
+Hallo Tarek,
+
+ich muss dir von gestern Abend erzählen! Ich war auf meinem ersten Konzert in Deutschland. Mein Kollege Jonas spielt Gitarre in einer Band, und er hat mich eingeladen. Die Karte hat nur acht Euro gekostet, weil die Band noch nicht so bekannt ist.
+
+Das Konzert war in einem kleinen Club in der Altstadt. Ich bin zu früh gekommen: Auf der Karte stand 20 Uhr, aber die Musik hat erst um neun angefangen. Also habe ich eine Limonade getrunken und mit einer Frau gesprochen. Sie heißt Mia und geht fast jede Woche auf ein Konzert.
+
+Dann ist die Band auf die Bühne gekommen. Zuerst haben sie schnelle Lieder gespielt, und alle haben getanzt. Ich tanze nicht gern, aber Mia hat gesagt: „Hier kennt dich niemand, also tanz einfach!“ Danach hat Jonas ein ruhiges Lied allein gesungen. Das hat mir am besten gefallen, weil ich den Text fast ganz verstanden habe.
+
+Nach dem Konzert bin ich mit dem letzten Bus nach Hause gefahren. Heute bin ich müde, und meine Ohren tun ein bisschen weh. Aber ich gehe bald wieder hin. Kommst du nächstes Mal mit?
+
+Viele Grüße
+Karim
+---
+Q mc | Warum war die Karte billig? | Karim hat sie von Mia bekommen. ; *Die Band ist noch nicht so bekannt. ; Das Konzert war sehr kurz. | «… weil die Band noch nicht so bekannt ist». | «… weil die Band noch nicht so bekannt ist».
+Q mc | Wann hat die Musik angefangen? | um acht Uhr ; *um neun Uhr ; um zehn Uhr | «… die Musik hat erst um neun angefangen». | «… erst um neun …».
+Q rf | Karim hat im Club mit einer Frau gesprochen. | r | «… mit einer Frau gesprochen. Sie heißt Mia …». | «… mit einer Frau gesprochen».
+Q mc | Welches Lied hat Karim am besten gefallen? | ein schnelles Lied zum Tanzen ; *ein ruhiges Lied von Jonas ; ein Lied auf Arabisch | «Danach hat Jonas ein ruhiges Lied allein gesungen. Das hat mir am besten gefallen …». | «… ein ruhiges Lied …».
+Q rf | Nach dem Konzert ist Karim mit dem Taxi gefahren. | f | «… mit dem letzten Bus nach Hause gefahren». | He took the last bus.
+Q order | Karim hat eine Limonade getrunken. ; Die Band hat schnelle Lieder gespielt. ; Jonas hat allein gesungen. ; Karim ist mit dem Bus gefahren. | المشروب، ثم الأغاني السريعة، ثم غناء يوناس وحده، ثم الحافلة. | The drink, the fast songs, Jonas alone, then the bus.
+V Konzert ; einladen ; bekannt ; Bühne ; Lied ; tanzen ; singen ; verstehen ; gefallen
+E Das hat mir am besten gefallen. | هذا أكثر ما أعجبني. | I liked that best.
+E Kommst du nächstes Mal mit? | هل تأتي معي في المرة القادمة؟ | Will you come along next time?
+
+@text a2-serien
+lv A2
+xt 1
+title Was schaut ihr gern?
+ar ماذا تحبون أن تشاهدوا؟
+en What do you like to watch?
+img rd/lifestyle.webp
+min 5
+gram dass-Sätze und weil-Sätze · gern, lieber, am liebsten
+---
+In einem Forum für Deutschlernende fragt Lina: „Ich möchte abends etwas auf Deutsch sehen. Was schaut ihr gern, und warum?“
+
+Samir, 24: Ich schaue am liebsten Serien, weil eine Folge nur dreißig Minuten dauert. Nach der Arbeit bin ich müde, und ein ganzer Film ist mir zu lang. Ich sehe jede Folge zweimal: zuerst mit Untertiteln, am nächsten Tag ohne. So lerne ich viele Wörter, die Leute im Alltag wirklich benutzen.
+
+Olena, 41: Serien finde ich langweilig. Ich gehe lieber ins Kino, jeden ersten Dienstag im Monat mit meiner Nachbarin. Dienstags sind die Karten billiger. Nach dem Film gehen wir etwas essen und sprechen über die Geschichte. Ich verstehe nicht alles, aber ich glaube, dass das normal ist.
+
+Diego, 33: Ich habe keinen Fernseher. Ich höre Hörbücher, wenn ich putze oder mit der Bahn fahre. In der Stadtbibliothek kann man sie kostenlos ausleihen. Mein Tipp: Nimm ein Buch, das du schon in deiner Sprache gelesen hast. Dann kennst du die Geschichte und hörst nur auf die Sprache.
+
+Lina schreibt am Ende: „Danke für eure Ideen! Ich fange heute mit einer kurzen Serie an. Ich hoffe, dass ich nicht die ganze Nacht schaue.“
+---
+Q mc | Warum schaut Samir lieber Serien als Filme? | Serien sind billiger. ; *Eine Folge ist kurz. ; Er schaut sie mit Freunden. | «… weil eine Folge nur dreißig Minuten dauert». | «… nur dreißig Minuten …».
+Q rf | Samir sieht jede Folge einmal. | f | «Ich sehe jede Folge zweimal …». | He watches every episode twice.
+Q mc | Wann geht Olena ins Kino? | jeden Dienstag ; *einmal im Monat ; nur am Wochenende | «… jeden ersten Dienstag im Monat …». | The first Tuesday of every month.
+Q mc | Was macht Diego beim Putzen? | Er sieht einen Film. ; Er singt. ; *Er hört ein Hörbuch. | «Ich höre Hörbücher, wenn ich putze …». | «Ich höre Hörbücher …».
+Q rf | In der Bibliothek muss man für Hörbücher nichts bezahlen. | r | «… kann man sie kostenlos ausleihen». | «… kostenlos …».
+Q mc | Was möchte Lina heute machen? | ins Kino gehen ; *eine Serie anfangen ; in die Bibliothek gehen | «Ich fange heute mit einer kurzen Serie an». | «… mit einer kurzen Serie …».
+V Serie ; Folge ; Untertitel ; Alltag ; Kino ; Geschichte ; Hörbuch ; ausleihen ; langweilig ; glauben
+E Ich glaube, dass das normal ist. | أعتقد أن هذا طبيعي. | I think that is normal.
+E Ein ganzer Film ist mir zu lang. | الفيلم الكامل طويل عليّ. | A whole film is too long for me.
+
+@text a2-lebenswege
+lv A2
+xt 1
+title Das Leben von Ruth Sommer
+ar حياة روت زومر
+en The life of Ruth Sommer
+img gen/l-a2-praktikum.webp
+min 6
+gram Präteritum von sein, haben und den Modalverben · als-Sätze
+---
+Ruth Sommer ist 78 Jahre alt und wohnt in Kassel. Ihre Enkelin Emma muss für die Schule ein Interview machen. Sie fragt: „Oma, wie war dein Leben?“
+
+Ruth erzählt: „Ich bin auf einem Bauernhof geboren. Wir waren fünf Kinder. Als ich klein war, hatten wir kein Telefon und kein Auto. Zur Schule mussten wir vier Kilometer zu Fuß gehen, auch im Winter.
+
+Mit sechzehn habe ich eine Ausbildung als Verkäuferin gemacht. Ich wollte eigentlich Lehrerin werden, aber das konnten meine Eltern nicht bezahlen. Als ich zwanzig war, habe ich deinen Opa beim Tanzen kennengelernt. Zwei Jahre später haben wir geheiratet. Dann kam deine Mutter auf die Welt.
+
+Viele Frauen sind damals zu Hause geblieben. Ich wollte aber arbeiten. Als deine Mutter in die Schule kam, bin ich wieder in das Geschäft gegangen. Abends habe ich gelernt, und mit 42 Jahren habe ich das Abitur gemacht. Ich war die Älteste im Kurs!
+
+Mit 65 bin ich in Rente gegangen. Seitdem lese ich Kindern in der Bibliothek vor. Ein bisschen bin ich also doch Lehrerin geworden.“
+
+Emma schreibt alles auf. Am Ende fragt sie: „Was war die schönste Zeit?“ Ruth lacht: „Jede Zeit hatte etwas Schönes. Aber heute habe ich endlich Zeit!“
+---
+Q mc | Warum ist Ruth nicht gleich Lehrerin geworden? | Sie hatte schlechte Noten. ; *Ihre Eltern konnten das nicht bezahlen. ; Sie wollte lieber heiraten. | «… aber das konnten meine Eltern nicht bezahlen». | «… konnten meine Eltern nicht bezahlen».
+Q rf | Als Kind ist Ruth mit dem Bus zur Schule gefahren. | f | «… mussten wir vier Kilometer zu Fuß gehen …». | They had to walk four kilometres.
+Q mc | Wo hat Ruth ihren Mann kennengelernt? | im Geschäft ; in der Schule ; *beim Tanzen | «… habe ich deinen Opa beim Tanzen kennengelernt». | «… beim Tanzen …».
+Q mc | Was hat Ruth mit 42 gemacht? | Sie hat geheiratet. ; *Sie hat das Abitur gemacht. ; Sie ist in Rente gegangen. | «… mit 42 Jahren habe ich das Abitur gemacht». | «… das Abitur gemacht».
+Q rf | Heute liest Ruth Kindern in der Bibliothek vor. | r | «Seitdem lese ich Kindern in der Bibliothek vor». | «… lese ich Kindern in der Bibliothek vor».
+Q order | Ruth hat eine Ausbildung als Verkäuferin gemacht. ; Sie hat geheiratet. ; Sie hat das Abitur gemacht. ; Sie ist in Rente gegangen. | التدريب في السادسة عشرة، ثم الزواج، ثم الثانوية في الثانية والأربعين، ثم التقاعد في الخامسة والستين. | Training at 16, the wedding, the Abitur at 42, retirement at 65.
+V geboren ; Bauernhof ; Ausbildung ; heiraten ; Welt ; Abitur ; Rente ; Enkelin ; vorlesen ; Ziel
+E Dann kam deine Mutter auf die Welt. | ثم وُلدت أمك. | Then your mother was born.
+E Ich bin in Rente gegangen. | تقاعدتُ. | I retired.
+
+@text a2-hochzeit
+lv A2
+xt 1
+title Drei Nachrichten aus der Familie
+ar ثلاث رسائل من العائلة
+en Three messages from the family
+img rd/gesellschaft.webp
+min 5
+gram Datum und Uhrzeit · Wünsche
+---
+1. Liebe Familie, liebe Freunde,
+wir heiraten! Am Samstag, dem 12. Juni, sagen wir um elf Uhr im Rathaus Ja. Danach feiern wir im Garten von Elenas Eltern. Bitte bringt keine Geschenke mit. Wir sparen für eine Reise nach Portugal und freuen uns über ein bisschen Geld. Könnt ihr uns bis zum 1. Mai schreiben, ob ihr kommt? Elena und Lukas
+
+2. Hallo zusammen,
+unsere Tochter ist da! Sie heißt Maya, ist am Montag um 4.20 Uhr auf die Welt gekommen und wiegt 3.400 Gramm. Mutter und Kind geht es gut, der Vater braucht Schlaf. Besuch ist ab nächster Woche willkommen, aber bitte nur nachmittags und nicht länger als eine Stunde. Wenn ihr etwas mitbringen wollt: Wir freuen uns über eine warme Suppe! Nadia und Paul
+
+3. Liebe Kolleginnen und Kollegen,
+nach 38 Jahren bei der Post beginnt für mich am 1. Oktober ein neues Leben: Ich gehe in Rente. Viele fragen mich, ob ich traurig bin. Ein bisschen schon, denn ich habe die Arbeit mit euch geliebt. Aber ich freue mich auch: auf meinen Garten, auf lange Frühstücke und auf meine vier Enkel. Am Freitag, dem 29. September, gibt es ab 15 Uhr Kaffee und Kuchen in der Kantine. Kommt bitte alle! Euer Bernd
+---
+Q mc | Was wünschen sich Elena und Lukas? | viele Geschenke ; *Geld für eine Reise ; Blumen für den Garten | «Wir sparen für eine Reise nach Portugal …». | «… für eine Reise nach Portugal …».
+Q mc | Bis wann sollen die Gäste antworten? | *bis zum 1. Mai ; bis zum 12. Juni ; bis zum 1. Oktober | «… bis zum 1. Mai schreiben, ob ihr kommt». | «… bis zum 1. Mai …».
+Q rf | Man kann Nadia und Paul sofort besuchen. | f | «Besuch ist ab nächster Woche willkommen …». | Visitors are welcome from next week.
+Q mc | Wann ist Maya geboren? | am Montagnachmittag ; *am Montag in der Nacht ; am Samstag um elf | «… am Montag um 4.20 Uhr auf die Welt gekommen …». | On Monday at 4.20 in the morning.
+Q rf | Bernd hat 38 Jahre bei der Post gearbeitet. | r | «… nach 38 Jahren bei der Post …». | «… nach 38 Jahren bei der Post …».
+Q mc | Was macht Bernd am 29. September? | Er fährt in den Urlaub. ; *Er feiert mit den Kollegen. ; Er beginnt eine neue Arbeit. | «… gibt es ab 15 Uhr Kaffee und Kuchen in der Kantine. Kommt bitte alle!» | Coffee and cake with everyone.
+V heiraten ; Rathaus ; feiern ; Geschenk ; wiegen ; Besuch ; Rente ; traurig ; Enkel ; Kantine
+E Unsere Tochter ist da! | وصلت ابنتنا! (وُلدت) | Our daughter is here!
+E Ich freue mich auf meinen Garten. | أتطلع إلى حديقتي. | I am looking forward to my garden.
+
+@text a2-kulturprogramm
+lv A2
+xt 1
+title Das Programm im Kulturhaus
+ar برنامج البيت الثقافي
+en What's on at the arts centre
+img rd/kultur.webp
+min 4
+gram Zeitangaben: um, ab, von … bis · für + Akkusativ
+---
+Kulturhaus am Fluss – unser Programm im November
+
+Freitag, 3. November, 19 Uhr: Filmabend. Wir zeigen eine lustige Komödie über eine Familie auf Reisen. Der Film läuft auf Deutsch mit deutschen Untertiteln. Eintritt: 6 Euro, für Studierende 4 Euro.
+
+Mittwoch, 8. November, 17 bis 19 Uhr: Wir singen zusammen! Jeder kann mitmachen, auch ohne Erfahrung. Die Texte bekommen Sie von uns. Der Eintritt ist frei. Wir freuen uns über Kuchen für die Pause.
+
+Samstag, 18. November, 15 Uhr: Theater für Kinder ab vier Jahren. „Der kleine Bär und der große Koffer“ dauert 45 Minuten. Karten kosten 5 Euro und sind nur online zu kaufen. Bitte kommen Sie zehn Minuten früher.
+
+Samstag, 25. November, 20 Uhr: Tanzabend mit Musik aus Kuba, Syrien und der Türkei. Ab 19 Uhr zeigt Ihnen Frau Santos die ersten Schritte. Eintritt: 9 Euro mit Getränk.
+
+Das Café im Kulturhaus ist eine Stunde vor jeder Veranstaltung geöffnet. Haben Sie Fragen? Rufen Sie uns an, montags bis freitags von 10 bis 14 Uhr.
+---
+Q mc | Lea studiert und möchte den Film sehen. Was bezahlt sie? | 6 Euro ; *4 Euro ; nichts | «… für Studierende 4 Euro». | «… für Studierende 4 Euro».
+Q mc | Herr Haddad singt gern, hat aber keine Erfahrung. Wann geht er hin? | am 3. November ; *am 8. November ; am 25. November | «Jeder kann mitmachen, auch ohne Erfahrung». | «… auch ohne Erfahrung».
+Q rf | Die Karten für das Kindertheater kann man an der Kasse kaufen. | f | «… sind nur online zu kaufen». | Online only.
+Q mc | Tom kann nicht tanzen und möchte es am 25. November lernen. Wann soll er kommen? | um 15 Uhr ; *um 19 Uhr ; um 20 Uhr | «Ab 19 Uhr zeigt Ihnen Frau Santos die ersten Schritte». | «Ab 19 Uhr …».
+Q rf | Am Filmabend öffnet das Café um 18 Uhr. | r | المقهى يفتح قبل كل فعالية بساعة، والفيلم الساعة 19. | The café opens one hour before each event; the film starts at 7 pm.
+Q mc | Wann kann man anrufen? | jeden Abend ; *dienstags um elf Uhr ; samstags um zehn Uhr | «… montags bis freitags von 10 bis 14 Uhr». | Monday to Friday, 10 to 2.
+V Programm ; Komödie ; Eintritt ; Studierende ; mitmachen ; Erfahrung ; Theater ; dauern ; Schritt ; Veranstaltung
+E Der Eintritt ist frei. | الدخول مجاني. | Admission is free.
+E Jeder kann mitmachen. | يمكن للجميع أن يشاركوا. | Everyone can join in.
+
+@text b1-mauerfall
+lv B1
+xt 1
+title Die Nacht, in der die Mauer aufging
+ar الليلة التي انفتح فيها الجدار
+en The night the Wall opened
+img rd/geschichte.webp
+min 7
+gram Präteritum · Temporalsätze mit als, nachdem, während
+---
+Am 9. November 1989 saß Monika Brandt, damals 27 Jahre alt, mit ihrem Mann vor dem Fernseher in Ost-Berlin. Kurz vor sieben Uhr abends sprach ein Politiker der DDR auf einer Pressekonferenz über neue Regeln für Reisen in den Westen. Ein Journalist fragte, ab wann sie gelten. Der Politiker suchte in seinen Papieren und antwortete: sofort.
+
+„Wir sahen uns an und glaubten es nicht“, erzählt Monika. Seit dem 13. August 1961 teilte die Mauer die Stadt. Wer ohne Erlaubnis in den Westen wollte, riskierte sein Leben. Monikas Tante wohnte nur drei Kilometer entfernt, aber im anderen Teil der Stadt. Zur Hochzeit ihrer Nichte durfte sie kommen, Monika durfte sie nie besuchen.
+
+Nachdem das Fernsehen die Nachricht gezeigt hatte, liefen immer mehr Menschen zu den Grenzübergängen. Die Beamten dort wussten von nichts und hatten keine klaren Anweisungen. An der Bornholmer Straße riefen Tausende: „Tor auf!“ In der Nacht öffneten die Beamten schließlich die Grenze, ohne dass ein Schuss fiel.
+
+Gegen Mitternacht stand Monika auf der Brücke. „Fremde Menschen umarmten uns. Eine Frau schenkte mir Blumen, ein Mann gab uns Tee. Um zwei Uhr klingelten wir bei meiner Tante. Sie öffnete im Nachthemd und weinte.“
+
+Am 3. Oktober 1990, nicht einmal ein Jahr später, war Deutschland wieder ein Staat. Dieser Tag ist heute ein Feiertag. Monika sagt: „Für meine Kinder ist das Geschichte aus dem Schulbuch. Für mich ist es der Geruch von Tee auf einer kalten Brücke.“
+---
+Q mc | Worüber sprach der Politiker auf der Pressekonferenz? | über das Ende der DDR ; *über neue Regeln für Reisen ; über den Bau einer Brücke | «… über neue Regeln für Reisen in den Westen». | «… über neue Regeln für Reisen …».
+Q rf | Monika und ihr Mann glaubten die Nachricht sofort. | f | «Wir sahen uns an und glaubten es nicht». | «… glaubten es nicht».
+Q mc | Was war vor 1989 das Problem mit Monikas Tante? | Sie lebte in einer anderen Stadt. ; *Monika durfte sie nicht besuchen. ; Sie wollte keinen Kontakt. | «… Monika durfte sie nie besuchen». | «… durfte sie nie besuchen».
+Q mc | Warum konnten die Beamten an der Grenze zuerst nichts entscheiden? | Sie hatten Angst vor den Journalisten. ; *Sie hatten keine klaren Anweisungen. ; Die Brücke war kaputt. | «Die Beamten dort wussten von nichts und hatten keine klaren Anweisungen». | «… keine klaren Anweisungen».
+Q rf | Bei der Öffnung der Grenze an der Bornholmer Straße wurde geschossen. | f | «… ohne dass ein Schuss fiel». | Not one shot was fired.
+Q mc | Was feiert man in Deutschland am 3. Oktober? | den Bau der Mauer ; die Pressekonferenz ; *dass Deutschland wieder ein Staat ist | «Am 3. Oktober 1990 … war Deutschland wieder ein Staat. Dieser Tag ist heute ein Feiertag». | The day Germany became one state again.
+Q order | Die Mauer wird gebaut. ; Im Fernsehen kommt die Nachricht von den neuen Regeln. ; Die Beamten öffnen die Grenze. ; Deutschland ist wieder ein Staat. | 1961، ثم مساء 9 نوفمبر 1989، ثم الليلة نفسها، ثم 1990. | 1961, the evening of 9 November 1989, that night, 1990.
+V Mauer ; Pressekonferenz ; gelten ; riskieren ; Grenze ; Anweisung ; Schuss ; umarmen ; Staat ; Feiertag
+E Wir glaubten es nicht. | لم نصدّق ذلك. | We could not believe it.
+E nicht einmal ein Jahr später | بعد أقل من سنة | less than a year later
+
+@text b1-zweistaaten
+lv B1
+xt 1
+title Vier Jahrzehnte, zwei Staaten
+ar أربعة عقود ودولتان
+en Four decades, two states
+img rd/politik.webp
+min 7
+gram Passiv Präteritum · Nebensätze mit weil, obwohl
+---
+1945 war der Zweite Weltkrieg zu Ende. Deutschland hatte ihn begonnen und war verantwortlich für die Ermordung von sechs Millionen Juden und von vielen anderen Menschen. Die Städte waren zerstört, Millionen suchten eine neue Heimat. Die Sieger teilten das Land in vier Zonen: eine amerikanische, eine britische, eine französische und eine sowjetische. Auch Berlin wurde geteilt.
+
+1949 entstanden zwei Staaten. Im Westen wurde die Bundesrepublik gegründet, im Osten die Deutsche Demokratische Republik, kurz DDR. In der Bundesrepublik konnten die Bürger zwischen verschiedenen Parteien wählen. In der DDR bestimmte eine einzige Partei fast alles, obwohl das Wort „demokratisch“ im Namen stand.
+
+Der Alltag war sehr verschieden. In der DDR waren Mieten und Brot billig, und fast alle Frauen hatten eine Arbeit, weil es genug Plätze in Kindergärten gab. Dafür fehlten viele Waren, auf ein Auto wartete man oft länger als zehn Jahre, und wer die Regierung kritisierte, konnte im Gefängnis landen. Im Westen waren die Geschäfte voll, und die Wirtschaft wuchs schnell. Deshalb kamen ab 1955 auch viele Arbeiter aus Italien, Griechenland, der Türkei und anderen Ländern in die Bundesrepublik.
+
+Bis 1961 verließen fast drei Millionen Menschen den Osten. Dann wurde die Mauer gebaut. Erst 1989 gingen so viele Menschen friedlich auf die Straße, dass die Regierung der DDR aufgab.
+
+Seit 1990 ist Deutschland wieder ein Land. Manche Unterschiede sind aber geblieben: Im Osten sind die Löhne noch immer niedriger. Wer heute durch Deutschland reist, sieht die alte Grenze kaum noch. In Gesprächen hört man manchmal, dass es sie gegeben hat.
+---
+Q mc | In wie viele Zonen wurde Deutschland 1945 geteilt? | in zwei ; in drei ; *in vier | «Die Sieger teilten das Land in vier Zonen …». | «… in vier Zonen …».
+Q rf | In der DDR konnten die Bürger frei zwischen vielen Parteien wählen. | f | «In der DDR bestimmte eine einzige Partei fast alles …». | One single party decided almost everything.
+Q mc | Warum konnten in der DDR fast alle Frauen arbeiten? | Die Löhne waren sehr hoch. ; *Es gab genug Plätze in Kindergärten. ; Die Männer blieben zu Hause. | «… weil es genug Plätze in Kindergärten gab». | «… genug Plätze in Kindergärten …».
+Q mc | Warum kamen ab 1955 Arbeiter aus anderen Ländern in den Westen? | *Die Wirtschaft wuchs schnell. ; Die Mieten waren dort billig. ; Die Mauer war noch nicht gebaut. | «… die Wirtschaft wuchs schnell. Deshalb kamen ab 1955 auch viele Arbeiter …». | The economy was growing fast.
+Q rf | Auf ein Auto musste man in der DDR lange warten. | r | «… auf ein Auto wartete man oft länger als zehn Jahre …». | «… oft länger als zehn Jahre …».
+Q mc | Welcher Unterschied ist nach dem Text bis heute geblieben? | Im Osten gibt es andere Parteien. ; *Im Osten verdient man im Durchschnitt weniger. ; Im Osten fehlen viele Waren. | «Im Osten sind die Löhne noch immer niedriger». | «… die Löhne noch immer niedriger».
+Q order | Der Krieg ist zu Ende. ; Zwei Staaten entstehen. ; Die Mauer wird gebaut. ; Deutschland ist wieder ein Land. | 1945، ثم 1949، ثم 1961، ثم 1990. | 1945, 1949, 1961, 1990.
+V Krieg ; Sieger ; Zone ; entstehen ; gründen ; Partei ; bestimmen ; Ware ; Gefängnis ; friedlich
+E Die Menschen gingen auf die Straße. | خرج الناس في مظاهرات. | People took to the streets.
+E Manche Unterschiede sind geblieben. | بقيت بعض الفروق. | Some differences have remained.
+
+@text b1-vielfalt
+lv B1
+xt 1
+title Eine Straße, viele Geschichten
+ar شارع واحد وقصص كثيرة
+en One street, many stories
+img rd/persoenliche-entwicklung.webp
+min 6
+gram Relativsätze · obwohl und trotzdem
+---
+In Deutschland hat rund jeder vierte Mensch eine Einwanderungsgeschichte: Er selbst ist eingewandert, oder beide Eltern sind es. So rechnet das Statistische Bundesamt. Wie sieht das im Alltag aus? Wir haben drei Menschen aus einer Straße in Mannheim gefragt.
+
+Giuseppe Conti, 81, kam 1964 aus Italien. „In der Fabrik suchten sie junge Männer. Ich wollte zwei Jahre bleiben.“ Aus zwei Jahren wurden über sechzig. Er hat ein Eiscafé eröffnet, das heute seine Enkelin führt. „Früher haben mich die Leute nach meiner Heimat gefragt“, sagt er. „Ich antworte: Mannheim. Aber beim Fußball bin ich für Italien.“
+
+Hanan Aziz, 36, ist Ärztin und lebt seit 2015 hier. Ihr Studium aus Aleppo wurde erst nach drei Jahren anerkannt. In dieser Zeit hat sie in einer Bäckerei gearbeitet. „Das war hart, trotzdem habe ich dort am besten Deutsch gelernt.“ Seit zwei Jahren ist sie deutsche Staatsbürgerin und darf wählen.
+
+Tim Berger, 52, ist in der Straße geboren. Ihn stört, dass die Mieten steigen und kleine Läden schließen. „Manche geben den Zugewanderten die Schuld. Das ist zu einfach.“ Mit Nachbarn organisiert er jedes Jahr ein Straßenfest, zu dem jeder etwas zu essen mitbringt.
+
+Nicht alles ist leicht. Hanan erzählt, dass ein Patient nicht von ihr behandelt werden wollte, obwohl sie die einzige Ärztin auf der Station war. Ihre Chefin stellte sich klar hinter sie. „Solche Tage gibt es“, sagt Hanan. „Aber es gibt viel mehr Tage, an denen sich jemand bedankt.“
+---
+Q mc | Wie viele Menschen in Deutschland haben eine Einwanderungsgeschichte? | etwa die Hälfte ; *ungefähr ein Viertel ; weniger als ein Zehntel | «… rund jeder vierte Mensch …». | «… rund jeder vierte Mensch …».
+Q rf | Giuseppe wollte für immer in Deutschland bleiben. | f | «Ich wollte zwei Jahre bleiben». | He planned to stay for two years.
+Q mc | Was sagt Hanan über die Arbeit in der Bäckerei? | Sie hat dort gut verdient. ; *Sie hat dort am besten Deutsch gelernt. ; Sie möchte wieder dort arbeiten. | «… trotzdem habe ich dort am besten Deutsch gelernt». | «… am besten Deutsch gelernt».
+Q mc | Warum darf Hanan wählen? | Sie arbeitet als Ärztin. ; *Sie ist deutsche Staatsbürgerin. ; Sie lebt seit 2015 hier. | «… ist sie deutsche Staatsbürgerin und darf wählen». | «… deutsche Staatsbürgerin …».
+Q mc | Was meint Tim? | Die Zugewanderten sind an den hohen Mieten schuld. ; *Es ist zu einfach, den Zugewanderten die Schuld zu geben. ; Das Straßenfest kostet zu viel. | «Manche geben den Zugewanderten die Schuld. Das ist zu einfach». | «… Das ist zu einfach».
+Q rf | Die Chefin hat Hanan unterstützt. | r | «Ihre Chefin stellte sich klar hinter sie». | «… stellte sich klar hinter sie».
+V einwandern ; Fabrik ; eröffnen ; anerkennen ; Staatsbürgerin ; wählen ; stören ; Schuld ; organisieren ; behandeln
+E Aus zwei Jahren wurden über sechzig. | صارت السنتان أكثر من ستين سنة. | Two years turned into more than sixty.
+E Sie stellte sich hinter mich. | وقفت إلى جانبي. | She stood by me.
+
+@text b1-wahlen
+lv B1
+xt 1
+title Mitbestimmen, auch ohne deutschen Pass
+ar المشاركة في القرار حتى دون جواز ألماني
+en Having a say, even without a German passport
+img gen/b1-w2.webp
+min 6
+gram Passiv Präsens · Bedingungen mit wenn
+---
+Alle vier Jahre wird in Deutschland der Bundestag gewählt. Wählen darf, wer die deutsche Staatsangehörigkeit hat und mindestens 18 Jahre alt ist. Jeder hat zwei Stimmen: Mit der ersten wählt man eine Person aus dem eigenen Wahlkreis, mit der zweiten eine Partei. Die zweite Stimme entscheidet, wie viele Plätze eine Partei bekommt. Die Wahl ist frei und geheim. Niemand darf fragen, wen man gewählt hat.
+
+Und wer keinen deutschen Pass hat? Bürger aus Ländern der Europäischen Union dürfen in ihrer Stadt oder Gemeinde mitwählen. Für andere gilt das nicht. Trotzdem können sie mitbestimmen, zum Beispiel an vier Stellen:
+
+Im Betrieb: Der Betriebsrat wird von allen Beschäftigten ab 16 Jahren gewählt, der Pass spielt keine Rolle. Nach sechs Monaten in der Firma kann man auch selbst gewählt werden, wenn man 18 ist.
+
+In der Schule: Eltern wählen Vertreter für jede Klasse. Hier fehlen oft Leute, und gute Ideen sind wichtiger als perfekte Grammatik.
+
+Im Verein: Jedes Mitglied hat bei der Versammlung eine Stimme. Man entscheidet über Geld, Termine und den Vorstand.
+
+In der Stadt: In vielen Städten gibt es einen Integrationsrat. Er wird von Menschen mit Einwanderungsgeschichte gewählt und berät die Politik.
+
+Außerdem dürfen alle Menschen in Deutschland eine Petition unterschreiben, also eine schriftliche Bitte an das Parlament. Yusuf Kaya ist seit einem Jahr Elternvertreter. Er sagt: „Am Anfang habe ich nur zugehört. Dann habe ich eine Frage gestellt. Heute leite ich die Gruppe für den Schulhof.“
+---
+Q mc | Wer darf den Bundestag wählen? | alle, die in Deutschland arbeiten ; *Deutsche ab 18 Jahren ; alle Bürger der Europäischen Union | «Wählen darf, wer die deutsche Staatsangehörigkeit hat und mindestens 18 Jahre alt ist». | Germans aged 18 or over.
+Q mc | Was wählt man mit der zweiten Stimme? | eine Person ; *eine Partei ; den Betriebsrat | «… mit der zweiten eine Partei». | «… mit der zweiten eine Partei».
+Q rf | Der Chef darf fragen, welche Partei man gewählt hat. | f | «Niemand darf fragen, wen man gewählt hat». | Nobody may ask.
+Q mc | Was braucht man, um den Betriebsrat zu wählen? | einen deutschen Pass ; sechs Jahre Erfahrung ; *eine Arbeit im Betrieb und ein Alter ab 16 Jahren | «… von allen Beschäftigten ab 16 Jahren gewählt, der Pass spielt keine Rolle». | Every employee from 16; the passport does not matter.
+Q rf | Eine Petition dürfen nur Deutsche unterschreiben. | f | «… dürfen alle Menschen in Deutschland eine Petition unterschreiben …». | Everyone in Germany may sign one.
+Q mc | Wie hat Yusuf angefangen? | Er hat gleich die Gruppe geleitet. ; *Er hat zuerst nur zugehört. ; Er hat eine Petition geschrieben. | «Am Anfang habe ich nur zugehört». | «… nur zugehört».
+V wählen ; Staatsangehörigkeit ; Stimme ; Partei ; geheim ; gelten ; Betriebsrat ; Vertreter ; Versammlung ; unterschreiben
+E Der Pass spielt keine Rolle. | جواز السفر ليس له دور. | The passport does not matter.
+E Jeder hat eine Stimme. | لكل شخص صوت. | Everyone has one vote.
+
+@text b1-serienabend
+lv B1
+xt 1
+title Nur noch eine Folge
+ar حلقة واحدة فقط
+en Just one more episode
+img gen/h-a2-wochenende.webp
+min 6
+gram Konjunktiv II für Ratschläge · wenn-Sätze
+---
+Es ist halb zwölf, morgen klingelt der Wecker um sechs. Auf dem Bildschirm steht: „Die nächste Folge beginnt in 5, 4, 3 …“ Wer kennt das nicht? Man wollte eine Folge sehen und hat plötzlich vier gesehen.
+
+Dass wir nicht aufhören können, hat einen einfachen Grund. Serien enden oft an der spannendsten Stelle: Jemand öffnet eine Tür, und wir erfahren nicht, wer dahinter steht. Unser Kopf mag keine offenen Fragen. Dazu kommt die Technik: Die nächste Folge startet von selbst. Wenn man nichts tut, schaut man weiter.
+
+Schlimm ist das nicht, findet die Lehrerin Katrin Weber. Sie benutzt Serien sogar im Deutschkurs. „Menschen in Serien sprechen, wie Menschen wirklich sprechen: mit kurzen Sätzen, mit ,doch‘ und ,mal‘. Das steht in keiner Tabelle.“ Sie gibt ihren Gruppen drei Ratschläge.
+
+Erstens: Lieber zwanzig Minuten genau als zwei Stunden nebenbei. Zweitens: Vor dem Start eine Frage aufschreiben, zum Beispiel: Wer lügt in dieser Folge? Dann hört man gezielt zu. Drittens: Mitten in der Folge aufhören, nicht am Ende. In der Mitte ist die Spannung kleiner, und man kann leichter ausschalten.
+
+Und wenn es doch wieder Mitternacht ist? „Dann würde ich am nächsten Tag wenigstens erzählen, worum es ging“, sagt Katrin Weber und lacht. „Auf Deutsch natürlich. So hat sich der müde Morgen gelohnt.“
+---
+Q mc | Warum schauen viele Menschen weiter? | Sie haben am nächsten Tag frei. ; *Serien enden oft an einer spannenden Stelle. ; Die Folgen sind sehr kurz. | «Serien enden oft an der spannendsten Stelle …». | «… an der spannendsten Stelle …».
+Q rf | Die nächste Folge startet, auch wenn man nichts tut. | r | «Die nächste Folge startet von selbst». | «… startet von selbst».
+Q mc | Was ist für Katrin Weber der Vorteil von Serien? | Sie erklären die Grammatik. ; *Man hört Sprache, wie sie wirklich gesprochen wird. ; Sie sind kürzer als Filme. | «Menschen in Serien sprechen, wie Menschen wirklich sprechen …». | Real spoken language.
+Q mc | Was soll man vor dem Start machen? | die Untertitel ausschalten ; *eine Frage aufschreiben ; den Wecker stellen | «Vor dem Start eine Frage aufschreiben …». | «… eine Frage aufschreiben …».
+Q mc | Wann kann man leichter ausschalten? | am Ende der Folge ; *in der Mitte der Folge ; nach der vierten Folge | «In der Mitte ist die Spannung kleiner …». | «In der Mitte …».
+Q rf | Katrin Weber verbietet ihren Gruppen Serien. | f | «Sie benutzt Serien sogar im Deutschkurs». | She even uses them in class.
+V Folge ; aufhören ; spannend ; erfahren ; Technik ; Ratschlag ; gezielt ; ausschalten ; lohnen ; Spannung
+E Wer kennt das nicht? | من منّا لا يعرف هذا؟ | Who doesn't know that?
+E Dann hat es sich gelohnt. | إذن كان الأمر يستحق. | Then it was worth it.

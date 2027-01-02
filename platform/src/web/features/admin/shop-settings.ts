@@ -29,6 +29,8 @@ export interface Exchange {
   egp: number;
   /** How much more it costs abroad, in per cent. */
   pct: number;
+  /** What a renewal costs less, in percent. */
+  renewal: number;
   rates: Record<string, number>;
   /** Three prices in each currency: A1, Pro, the largest. */
   plan: Record<string, number[]>;

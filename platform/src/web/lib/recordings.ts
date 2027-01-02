@@ -14,7 +14,7 @@ const VOICES = {
 };
 export type Speaker = keyof typeof VOICES;
 /** These lie on the host of the books: one site may only have 20,000 files. */
-const FAR_VOICES = "wmgb";
+const FAR_VOICES = "wmgbsn";
 export const isFar = (recording: string) => FAR_VOICES.includes(recording.charAt(0));
 
 const tidy = (text: string) => text.replace(/\s+/g, " ").trim();

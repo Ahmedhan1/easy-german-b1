@@ -7,6 +7,8 @@ import { startLocalEnvironment } from "./local-worker";
 /** Prices follow the country of a request; on this address the header X-Test-Market stands in for it. */
 const LOCAL = "http://localhost";
 const COUNTRIES = ["EG", "SA", "AE", "QA", "KW", "BH", "OM", "JO", "IQ", "LY", "MA", "SY", "US", "DE"];
+/** They pay other prices than on the old site (prices.test.ts). */
+const MIDDLE_PRICE = ["JO", "IQ", "LY", "MA"];
 const SARA = 1;
 const PARENT = 2;
 const CHILD = 3;
@@ -91,6 +93,7 @@ const lastOrder = async () =>
     status: string;
     total: number;
     user_id: number;
+    items: string;
   };
 
 beforeAll(async () => {
@@ -223,7 +226,7 @@ describe("shop: the same answers as the existing Worker", () => {
     expect((await both("/api/shop/package", { user: SARA, body: { id: "gone" } })).status).toBe(400);
     expect((await both("/api/shop/package", { user: PARENT, body: { id: "kids", child: SARA } })).status).toBe(403);
     expect((await both("/api/shop/package", { user: PARENT, body: { id: "kids", child: CHILD } })).status).toBe(200);
-    expect(await lastOrder()).toMatchObject({ user_id: CHILD, total: 1499 });
+    expect(await lastOrder()).toMatchObject({ user_id: CHILD, total: 2199 });
     await both("/api/shop/orders?lang=en", { user: PARENT });
     await both("/api/shop/orders?lang=en", { user: CHILD });
     await both("/api/shop/orders?lang=en", { user: OTHER });
@@ -235,7 +238,43 @@ describe("shop: the same answers as the existing Worker", () => {
       SARA,
     ).run();
     expect((await both("/api/shop/package", { user: SARA, body: { id: "kids" } })).status).toBe(409);
-    expect((await both("/api/shop/package", { user: SARA, body: { id: "a2" } })).status).toBe(200);
+    expect((await both("/api/shop/package", { user: SARA, body: { id: "exam", level: "B1" } })).status).toBe(200);
+  });
+
+  it("who renews pays the price of today less the discount, and the order says so", async () => {
+    const had = (user: number, name: string, end: string) =>
+      sql(
+        "INSERT INTO enrollments (user_id, created, package, levels, start, end, status) VALUES (?, 'x', ?, '[]', 'x', ?, 'active')",
+        ...[user, name, end],
+      ).run();
+    const ask = async (user: number, body: object) => {
+      const answer = await send("new", "/api/shop/package?lang=en", { user, body });
+      return answer.status;
+    };
+    const quote = (total: number) => ({ currency: "EGP", total });
+    await had(SARA, "pro", "2099-01-01");
+    expect(await ask(SARA, { id: "pro", level: "A2", quote: quote(5850) })).toBe(200);
+    const order = await lastOrder();
+    expect(order.total).toBe(5850);
+    expect(JSON.parse(order.items)[0]).toMatchObject({ off: 10, price: 5850 });
+    expect(order.items).toContain("renewal discount 10%");
+    // a page that showed the full price, or a price that never was one
+    expect(await ask(SARA, { id: "pro", level: "A2", quote: quote(6499) })).toBe(200);
+    expect((await lastOrder()).total).toBe(5850);
+    expect(await ask(SARA, { id: "pro", level: "A2", quote: quote(5000) })).toBe(409);
+    // another package is no renewal
+    expect(await ask(SARA, { id: "komplett", quote: quote(21_600) })).toBe(409);
+    expect(await ask(SARA, { id: "komplett", quote: quote(23_999) })).toBe(200);
+    expect((await lastOrder()).total).toBe(23_999);
+    // long over
+    await sql("DELETE FROM enrollments").run();
+    await had(SARA, "pro", "2020-01-01");
+    expect(await ask(SARA, { id: "pro", level: "A2" })).toBe(200);
+    expect((await lastOrder()).total).toBe(6499);
+    // the child's subscription counts, not the parent's
+    await had(CHILD, "kids", "2099-01-01");
+    expect(await ask(PARENT, { id: "kids", child: CHILD, quote: quote(2199) })).toBe(200);
+    expect((await lastOrder()).total).toBe(1980);
   });
 
   it("the team's own packages take the place of the usual ones", async () => {
@@ -323,7 +362,7 @@ describe("shop: the same answers as the existing Worker", () => {
   });
 
   it("subscription prices in every other market", async () => {
-    for (const country of COUNTRIES) {
+    for (const country of COUNTRIES.filter((name) => !MIDDLE_PRICE.includes(name))) {
       await both("/api/shop/package", { user: SARA, country, body: { id: "a2" } });
       await sql("DELETE FROM shop_orders").run();
     }

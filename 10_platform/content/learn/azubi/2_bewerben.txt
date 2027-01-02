@@ -1,0 +1,142 @@
+# Stage 2: finding a place, CV, letter. Format: see 1_verstehen.txt
+
+@stage 2 | B1 | Suchen und bewerben | ابحث وقدّم | Search and apply
+@unit az-suche | B1 | Einen Ausbildungsplatz finden | كيف تجد مكان Ausbildung | Finding a place | bf-bewerbung
+goal: Ich weiß, wo echte Ausbildungsplätze stehen. | أعرف أين تُنشر الأماكن الحقيقية. | I know where real places are advertised.
+goal: Ich verstehe eine Anzeige ohne Übersetzer. | أفهم الإعلان بدون مترجم. | I understand an advert without a translator.
+goal: Ich erkenne Betrug, bevor ich bezahle. | أكتشف الاحتيال قبل أن أدفع. | I recognise fraud before I pay.
+info.de: Suche zuerst dort, wo es nichts kostet und die Betriebe geprüft sind: in der Jobsuche der Bundesagentur für Arbeit (Filter «Ausbildung»), in den Lehrstellenbörsen von IHK und Handwerkskammer und auf den Internetseiten der Betriebe selbst. Krankenhäuser und Hotels haben oft eine eigene Seite «Karriere» oder «Ausbildung».
+info.ar: ابحث أولًا حيث لا تدفع شيئًا والشركات معروفة: بحث الوظائف في وكالة العمل الألمانية (اختر «Ausbildung»)، وبورصات الأماكن عند غرف IHK وغرف الحِرف، ومواقع الشركات نفسها. وكثير من المستشفيات والفنادق عندها صفحة اسمها «Karriere» أو «Ausbildung».
+info.en: Look first where it costs nothing and the companies are known: the job search of the Federal Employment Agency (filter "Ausbildung"), the training-place exchanges of the IHK and the chamber of crafts, and the websites of the companies themselves. Hospitals and hotels often have a page called "Karriere" or "Ausbildung".
+info.de: Führe eine Liste: Betrieb, Ort, Kontaktperson, Datum, Antwort. Drei Bewerbungen pro Woche, die wirklich zum Betrieb passen, bringen mehr als dreißig gleiche. Nach zwei Wochen ohne Antwort darfst du höflich nachfragen. Absagen gehören dazu.
+info.ar: اعمل قائمة: الشركة، والمدينة، واسم المسؤول، والتاريخ، والرد. ثلاثة طلبات في الأسبوع مكتوبة لهذه الشركة بالذات أفضل من ثلاثين طلبًا متشابهًا. إذا لم يصلك رد بعد أسبوعين فاسأل بأدب. والرفض جزء عادي من الطريق.
+info.en: Keep a list: company, town, contact person, date, answer. Three applications a week that really fit the company do more than thirty identical ones. After two weeks without an answer you may ask politely. Rejections are part of it.
+info.de: Kein echter Betrieb verlangt Geld für einen Vertrag, ein Gespräch oder ein Visum. Bei kleinen Zweifeln: Suche die Telefonnummer auf der offiziellen Internetseite des Betriebs und ruf dort an, nicht unter der Nummer aus der Nachricht.
+info.ar: لا توجد شركة حقيقية تطلب مالًا مقابل عقد أو مقابلة أو تأشيرة. وإذا شككت قليلًا فابحث عن رقم الهاتف في الموقع الرسمي للشركة واتصل به، لا بالرقم المكتوب في الرسالة.
+info.en: No real company asks for money for a contract, an interview or a visa. If you have the slightest doubt, look up the phone number on the company's official website and call that one, not the number in the message.
+fact: bewerbung1
+fact: vermittler
+fact: botschaftwarnt
+fact: platzsuche
+w: die Anzeige, -n | الإعلان | advert
+w: die Stelle, -n | الوظيفة، المكان | position
+w: voraussetzen | يشترط | to require
+w: die Kenntnisse (Pl.) | المعرفة، المهارة | knowledge, skills
+w: die Unterkunft, ⸚e | السكن | accommodation
+w: die Ansprechpartnerin, -nen | المسؤولة عن التواصل | contact person
+w: nachfragen | يستفسر | to ask, follow up
+w: die Absage, -n | الرفض | rejection
+w: der Betrug | الاحتيال | fraud
+p: Ist die Stelle noch frei? | هل المكان ما زال متاحًا؟ | Is the position still open?
+p: Ich habe Ihre Anzeige auf der Seite der Arbeitsagentur gelesen. | قرأت إعلانكم في موقع وكالة العمل. | I read your advert on the Employment Agency's site.
+p: Darf ich mich auch aus dem Ausland bewerben? | هل يمكنني التقديم من خارج ألمانيا؟ | May I apply from abroad as well?
+@read Die Anzeige vom Hotel am See
+text: Hotel am See, Konstanz. Wir suchen zum 1. September zwei Auszubildende (m/w/d) als Hotelfachfrau oder Hotelfachmann. Die Ausbildung dauert drei Jahre.
+text: Ihre Aufgaben: Sie lernen alle Abteilungen kennen: Empfang, Service, Küche und Büro. Ihr Profil: Schulabschluss, Deutsch mindestens B1, Englisch von Vorteil. Sie sind freundlich und arbeiten auch am Wochenende gern.
+text: Wir bieten: eine Vergütung nach Tarif, ein Zimmer im Personalhaus für die ersten sechs Monate und eine Patin aus dem zweiten Lehrjahr. Bitte senden Sie Anschreiben, Lebenslauf und Zeugnisse bis zum 31. Januar als eine PDF-Datei an Frau Keller. Bewerbungen aus dem Ausland sind willkommen.
+q: Was müssen Bewerber haben? | Deutsch auf B1 oder besser | sehr gutes Englisch | Erfahrung in einem Hotel | «Deutsch mindestens B1» شرط، أما «Englisch von Vorteil» فميزة وليست شرطًا. | «Mindestens B1» is required; English is only «von Vorteil», an advantage. | «Mindestens B1» ist Pflicht, Englisch ist nur «von Vorteil».
+q: Was bietet das Hotel am Anfang? | ein Zimmer für sechs Monate | eine Wohnung für drei Jahre | einen Deutschkurs | «ein Zimmer im Personalhaus für die ersten sechs Monate» | A room in the staff house for the first six months. | «ein Zimmer im Personalhaus für die ersten sechs Monate»
+q: Wie schickt man die Bewerbung? | alle Papiere in einer PDF-Datei | jedes Papier in einer E-Mail | nur den Lebenslauf per Post | «als eine PDF-Datei an Frau Keller» | Everything as one PDF to Frau Keller. | «als eine PDF-Datei an Frau Keller»
+q: Was bedeutet (m/w/d)? | Alle Menschen können sich bewerben. | Man muss Deutsch sprechen. | Die Stelle ist schon besetzt. | männlich / weiblich / divers: الإعلان للجميع. | männlich, weiblich, divers: the advert is open to everyone. | männlich, weiblich, divers: Die Anzeige ist für alle.
+@tool case
+case: Ein «Agent» schreibt auf WhatsApp: «Vertrag in einer Woche, 2.000 Euro, B1 nicht nötig.» | bad | «وكيل» يكتب على واتساب: عقد في أسبوع مقابل 2000 يورو وبدون B1. | An "agent" writes on WhatsApp: a contract in a week, 2,000 euros, no B1 needed. | احتيال. من يتوسّط في أماكن الـ Ausbildung لا يجوز له أن يأخذ منك مالًا، ولا أحد يقدر أن يعدك بعقد بلا مقابلة ولا لغة. | Fraud. Whoever arranges training places may not take money from you, and nobody can promise a contract without an interview or German. | Betrug. Wer Ausbildungsplätze vermittelt, darf kein Geld von dir nehmen, und niemand kann einen Vertrag ohne Gespräch und ohne Deutsch versprechen.
+case: Ein Krankenhaus lädt dich zu einem Videogespräch ein. Die E-Mail endet auf den Namen des Krankenhauses, und die Nummer steht auch auf seiner Internetseite. | ok | مستشفى يدعوك إلى مقابلة فيديو. عنوان البريد باسم المستشفى، والرقم موجود أيضًا في موقعه. | A hospital invites you to a video interview. The e-mail address carries the hospital's name and the number is on its website too. | يبدو حقيقيًا: العنوان والرقم يطابقان الموقع الرسمي، ومقابلة الفيديو أمر عادي. | This looks real: address and number match the official website, and a video interview is normal. | Das sieht echt aus: Adresse und Nummer passen zur offiziellen Seite, und ein Videogespräch ist normal.
+case: Nach dem Gespräch sollst du sofort 350 Euro für die «Reservierung» des Platzes überweisen. | bad | بعد المقابلة يطلبون منك تحويل 350 يورو فورًا من أجل «حجز» المكان. | After the interview you are asked to transfer 350 euros at once to "reserve" the place. | توقّف ولا تدفع. لا يجوز أن تدفع مقابل الـ Ausbildung، و«فورًا» علامة معروفة للاحتيال. | Stop and do not pay. You may not be charged for an Ausbildung, and "at once" is a typical sign of fraud. | Stopp, nicht bezahlen. Für die Ausbildung darf niemand Geld von dir verlangen, und «sofort» ist ein typisches Zeichen für Betrug.
+case: Ein Betrieb möchte vor dem Vertrag deine Zeugnisse und dein B1-Zertifikat als PDF sehen. | ok | شركة تريد أن ترى شهاداتك وشهادة B1 بصيغة PDF قبل العقد. | A company wants to see your certificates and your B1 certificate as PDFs before the contract. | هذا طبيعي. أرسل نسخًا، ولا ترسل الأصل أبدًا، ولا كلمات السر أو بيانات البنك. | That is normal. Send copies, never the originals, and never passwords or bank details. | Das ist normal. Schick Kopien, nie die Originale und nie Passwörter oder Bankdaten.
+case: Jemand bietet dir ein «fertiges» B1-Zertifikat ohne Prüfung an. | bad | شخص يعرض عليك شهادة B1 «جاهزة» بدون امتحان. | Someone offers you a "ready-made" B1 certificate without an exam. | تزوير. السفارة تفحص الشهادات، والورق المزوّر يؤدي إلى الرفض وقد تكون له عواقب قانونية. | Forgery. The embassy checks certificates; forged papers lead to refusal and can have legal consequences. | Fälschung. Die Botschaft prüft Zertifikate; gefälschte Papiere führen zur Ablehnung und können strafbar sein.
+@write B1 | Eine höfliche Nachfrage
+t.de: Du hast dich vor zwei Wochen beim Hotel am See beworben und noch keine Antwort. Schreib Frau Keller eine kurze E-Mail: Wann und wofür hast du dich beworben? Was möchtest du wissen? Biete ein Videogespräch an.
+t.ar: قدّمت قبل أسبوعين في Hotel am See ولم يصلك رد. اكتب إلى السيدة Keller رسالة قصيرة: متى وعلى ماذا قدّمت؟ ماذا تريد أن تعرف؟ واعرض مقابلة بالفيديو.
+t.en: You applied to Hotel am See two weeks ago and have no answer yet. Write Frau Keller a short e-mail: when and what did you apply for? What would you like to know? Offer a video interview.
+words: 50–90
+need: beworben; Ausbildung; gern; Grüßen
+model: Sehr geehrte Frau Keller, vor zwei Wochen habe ich mich bei Ihnen um eine Ausbildung als Hotelfachfrau beworben. Ich möchte höflich nachfragen, ob meine Unterlagen gut angekommen sind und wann ich mit einer Antwort rechnen kann. Die Ausbildung in Ihrem Haus interessiert mich weiterhin sehr. Gern stelle ich mich auch in einem Videogespräch vor. Mit freundlichen Grüßen Salma Hassan
+check: Ich habe zehn passende Betriebe auf meiner Liste. | في قائمتي عشر شركات تناسبني. | I have ten suitable companies on my list.
+check: Ich weiß, dass ich für einen Platz nie bezahle. | أعرف أني لا أدفع أبدًا مقابل مكان. | I know that I never pay for a place.
+see: beruf/bewerbung/b-bw-anruf | Dialog: Gibt es noch freie Plätze? | حوار: هل توجد أماكن متاحة؟ | Dialogue: are there places left?
+link: Jobsuche der Bundesagentur für Arbeit | https://www.arbeitsagentur.de/jobsuche/
+link: Make it in Germany | https://www.make-it-in-germany.com/de/studium-ausbildung/ausbildung-in-deutschland
+
+@unit az-lebenslauf | B1 | Der deutsche Lebenslauf | السيرة الذاتية الألمانية | The German CV | b-bw-gespraech
+goal: Mein Lebenslauf passt auf eine bis zwei Seiten. | سيرتي الذاتية في صفحة أو صفحتين. | My CV fits on one or two pages.
+goal: Ich beschreibe Aufgaben mit genauen Verben. | أصف مهامي بأفعال دقيقة. | I describe my tasks with precise verbs.
+goal: Ich habe keine Lücke, die ich nicht erklären kann. | لا توجد فترة فارغة لا أستطيع شرحها. | I have no gap I cannot explain.
+info.de: Ein deutscher Lebenslauf ist eine Tabelle, kein Aufsatz. Die Reihenfolge: Kontakt, Berufsziel, Berufserfahrung und Praktika, Schule und Studium, Sprachen, Computer, Interessen. Das Neueste steht immer oben. Links steht die Zeit (09/2025 – heute), rechts, was du gemacht hast.
+info.ar: السيرة الذاتية الألمانية جدول وليست مقالًا. الترتيب: بيانات الاتصال، والهدف المهني، والخبرة والتدريب، والمدرسة والدراسة، واللغات، والكمبيوتر، والاهتمامات. الأحدث دائمًا في الأعلى. على اليسار الفترة (⁨09/2025 – heute⁩) وعلى اليمين ماذا عملت.
+info.en: A German CV is a table, not an essay. The order: contact, career goal, work experience and placements, school and studies, languages, computer skills, interests. The newest entry is always on top. The time is on the left (09/2025 – heute), what you did on the right.
+info.de: Ein Foto ist üblich, aber freiwillig. Religion, Familienstand und der Beruf der Eltern gehören nicht hinein. Nenne dein Sprachniveau ehrlich mit Zertifikat oder Prüfungstermin: «Deutsch B1 (Prüfung im Februar)». Im Gespräch merkt man es in zwei Minuten.
+info.ar: الصورة معتادة لكنها اختيارية. لا تكتب الديانة ولا الحالة الاجتماعية ولا مهنة الوالدين. واكتب مستواك في اللغة بصدق مع الشهادة أو موعد الامتحان: «Deutsch B1 (Prüfung im Februar)». في المقابلة يظهر المستوى الحقيقي خلال دقيقتين.
+info.en: A photo is usual but voluntary. Religion, marital status and your parents' occupations do not belong in it. State your language level honestly with the certificate or exam date: "Deutsch B1 (Prüfung im Februar)". In the interview they notice within two minutes.
+info.de: Kein Praktikum? Hilfe im Familienbetrieb, Ehrenamt, Reparaturen, Nachhilfe und Pflege von Angehörigen sind auch Erfahrung, wenn sie zum Beruf passen und stimmen. Erfinde nichts: Falsche Angaben können später die Stelle kosten.
+info.ar: ليس عندك تدريب؟ المساعدة في عمل العائلة، والعمل التطوّعي، والإصلاحات، والدروس الخصوصية، ورعاية قريب مريض خبرة أيضًا إذا كانت صحيحة وتناسب المهنة. لا تخترع شيئًا، فالمعلومات الكاذبة قد تُفقدك المكان لاحقًا.
+info.en: No placement yet? Helping in the family business, voluntary work, repairs, tutoring and caring for relatives are experience too, if they are true and fit the occupation. Invent nothing: false statements can cost you the position later.
+w: der Lebenslauf, ⸚e | السيرة الذاتية | CV
+w: das Berufsziel, -e | الهدف المهني | career goal
+w: die Berufserfahrung | الخبرة العملية | work experience
+w: das Ehrenamt | العمل التطوّعي | voluntary work
+w: die Muttersprache, -n | اللغة الأم | mother tongue
+w: lückenlos | بدون فترات فارغة | without gaps
+w: unterstützen | يساعد، يدعم | to support
+w: verantwortlich für | مسؤول عن | responsible for
+w: durchführen | ينفّذ | to carry out
+p: Verkauf und Beratung von Kunden | بيع ونصح العملاء | sales and advising customers
+p: Unterstützung bei der Reparatur von Haushaltsgeräten | المساعدة في إصلاح الأجهزة المنزلية | helping to repair household appliances
+p: Betreuung meiner Großmutter (Mahlzeiten, Medikamente nach Plan) | رعاية جدتي (الوجبات، والأدوية حسب الجدول) | caring for my grandmother (meals, medicines as scheduled)
+@read Lebenslauf von Karim Adel
+text: Karim Adel, geboren am 14.03.2004 in Alexandria. Telefon: +20 100 000 0000. E-Mail: karim.adel@example.com. Berufsziel: Ausbildung zum Elektroniker für Energie- und Gebäudetechnik ab September.
+text: Erfahrung. 06/2024 – heute: Mitarbeit im Elektrogeschäft meines Onkels, Alexandria. Beratung von Kunden, Einbau von Lampen und Steckdosen unter Anleitung, Bestellung von Material. 07/2023 – 08/2023: Praktikum in einer Aufzugsfirma, Kairo. Unterstützung bei der Wartung, Führen der Werkzeugliste.
+text: Schule. 09/2019 – 07/2022: Sekundarschule, Abschluss Thanaweya Amma. Sprachen: Arabisch (Muttersprache), Deutsch B1 (Zertifikat vom 12/2026), Englisch A2. Computer: Word, Excel. Interessen: Fußball im Verein, Reparatur alter Radios.
+q: Was ist Karims neueste Tätigkeit? | Er arbeitet im Geschäft seines Onkels. | Er macht ein Praktikum in Kairo. | Er geht zur Sekundarschule. | الأحدث في الأعلى: «06/2024 – heute». | The newest entry is on top: «06/2024 – heute». | Das Neueste steht oben: «06/2024 – heute».
+q: Wie schreibt man Aufgaben im Lebenslauf? | kurz mit Nomen: «Beratung von Kunden» | in langen Sätzen mit «ich habe …» | gar nicht, nur den Namen der Firma | في السيرة تُكتب المهام باختصار وبالأسماء، بدون ich. | In a CV tasks are written briefly with nouns, without «ich». | Im Lebenslauf stehen Aufgaben kurz und mit Nomen, ohne «ich».
+q: Welche Zeit sollte Karim im Gespräch erklären können? | von Juli 2022 bis Juli 2023 | von Juni 2024 bis heute | von 2019 bis 2022 | بين نهاية المدرسة (07/2022) والتدريب (07/2023) سنة فارغة، وسيسألونه عنها. | There is a year between leaving school (07/2022) and the placement (07/2023); he will be asked about it. | Zwischen Schulende (07/2022) und Praktikum (07/2023) liegt ein Jahr ohne Eintrag; danach wird man fragen.
+@tool cv
+@say B1 | Dein Lebenslauf in einer Minute
+t.de: «Erzählen Sie etwas über sich.» Antworte in einer Minute: Wer bist du, was hast du gemacht, warum passt das zum Beruf?
+t.ar: «Erzählen Sie etwas über sich.» أجب في دقيقة: من أنت، ماذا عملت، ولماذا يناسب ذلك المهنة؟
+t.en: "Erzählen Sie etwas über sich." Answer in one minute: who are you, what have you done, why does it fit the occupation?
+need: Erfahrung; gelernt; deshalb
+voice: B
+model: Mein Name ist Karim Adel, ich bin 22 Jahre alt und komme aus Alexandria. Nach der Schule habe ich meinem Vater geholfen, der krank war. Seit zweieinhalb Jahren arbeite ich im Elektrogeschäft meines Onkels. Dort habe ich gelernt, genau zu arbeiten und mit Kunden zu sprechen. Diese Erfahrung hat mir gezeigt, dass mir Technik Freude macht. Deshalb möchte ich den Beruf richtig lernen.
+check: Mein Lebenslauf ist fertig und eine zweite Person hat ihn gelesen. | سيرتي الذاتية جاهزة وقرأها شخص آخر. | My CV is finished and someone else has read it.
+check: Ich kann jede Lücke in einem Satz erklären. | أستطيع شرح كل فترة فارغة بجملة واحدة. | I can explain every gap in one sentence.
+
+@unit az-anschreiben | B1 | Anschreiben und E-Mail | خطاب التقديم والإيميل | Letter and e-mail | bf-azubi
+goal: Ich schreibe ein Anschreiben, das nur zu diesem Betrieb passt. | أكتب خطابًا يناسب هذه الشركة وحدها. | I write a letter that fits only this company.
+goal: Ich verschicke die Bewerbung ohne typische Fehler. | أرسل الطلب بدون الأخطاء المعروفة. | I send the application without the typical mistakes.
+info.de: Das Anschreiben hat eine Seite und vier Teile: (1) Warum schreibst du, und wo hast du die Stelle gefunden? (2) Warum dieser Beruf? Ein Beispiel aus deinem Leben. (3) Warum dieser Betrieb? Ein Detail von seiner Internetseite. (4) Wann kannst du anfangen, wie ist dein Deutsch, und dass du dich auf ein Gespräch freust.
+info.ar: الخطاب صفحة واحدة وأربعة أجزاء: (1) لماذا تكتب وأين وجدت المكان؟ (2) لماذا هذه المهنة؟ مع مثال من حياتك. (3) لماذا هذه الشركة؟ مع معلومة من موقعها. (4) متى تستطيع أن تبدأ، وما مستواك في الألمانية، وأنك تسعد بالمقابلة.
+info.en: The letter is one page with four parts: (1) Why are you writing and where did you find the position? (2) Why this occupation? One example from your life. (3) Why this company? One detail from its website. (4) When can you start, how good is your German, and that you look forward to an interview.
+info.de: Schreib den Namen der Ansprechpartnerin richtig. Nur wenn du keinen Namen findest, schreibst du «Sehr geehrte Damen und Herren». Lass dir beim Deutschen helfen, aber lass nicht alles schreiben: Im Gespräch fragt man nach jedem Satz.
+info.ar: اكتب اسم المسؤولة بشكل صحيح. فقط إذا لم تجد اسمًا تكتب «Sehr geehrte Damen und Herren». اطلب مساعدة في اللغة، لكن لا تترك غيرك يكتب كل شيء، ففي المقابلة قد يسألونك عن كل جملة.
+info.en: Spell the contact person's name correctly. Only if you cannot find a name do you write "Sehr geehrte Damen und Herren". Get help with the German, but do not have everything written for you: in the interview they ask about every sentence.
+info.de: In die E-Mail kommen drei oder vier Sätze und eine einzige PDF-Datei mit klarem Namen: «Bewerbung_Karim_Adel.pdf». Darin in dieser Reihenfolge: Anschreiben, Lebenslauf, Zeugnisse mit Übersetzung, Sprachzertifikat. Prüfe die Datei auf dem Handy, bevor du sie verschickst.
+info.ar: في الإيميل ثلاث أو أربع جمل وملف PDF واحد باسم واضح: ⁨Bewerbung_Karim_Adel.pdf⁩. وفيه بهذا الترتيب: الخطاب، والسيرة الذاتية، والشهادات مع الترجمة، وشهادة اللغة. افتح الملف على الهاتف وافحصه قبل الإرسال.
+info.en: The e-mail has three or four sentences and one single PDF with a clear name: "Bewerbung_Karim_Adel.pdf". In it, in this order: letter, CV, certificates with translation, language certificate. Check the file on a phone before you send it.
+w: das Anschreiben, - | خطاب التقديم | cover letter
+w: der Betreff | موضوع الرسالة | subject line
+w: der Anhang, ⸚e | المرفق | attachment
+w: aufmerksam werden auf | ينتبه إلى، يعرف عن | to come across
+w: überzeugen | يقنع | to convince
+w: sich freuen auf | يتطلّع إلى | to look forward to
+w: beifügen | يُرفق | to enclose
+p: mit großem Interesse habe ich Ihre Anzeige gelesen | قرأت إعلانكم باهتمام كبير | I read your advert with great interest
+p: Besonders gefällt mir, dass … | يعجبني بشكل خاص أن … | I especially like that …
+p: Im Anhang finden Sie meine Unterlagen. | تجدون أوراقي في المرفق. | Please find my documents attached.
+p: Über eine Einladung zu einem Gespräch freue ich mich sehr. | يسعدني جدًا أن تدعوني إلى مقابلة. | I would be very pleased to be invited to an interview.
+@read Zwei Anschreiben, eine Einladung
+text: Anschreiben 1: «Sehr geehrte Damen und Herren, hiermit bewerbe ich mich um einen Ausbildungsplatz in Ihrer Firma. Ich bin motiviert, flexibel und teamfähig. Ich möchte gern in Deutschland leben. Ich lerne schnell. Mit freundlichen Grüßen»
+text: Anschreiben 2: «Sehr geehrter Herr Brandt, auf Ihrer Internetseite habe ich gesehen, dass Ihre Azubis im ersten Jahr selbst eine Solaranlage planen. Genau das möchte ich lernen. Im Geschäft meines Onkels habe ich zwei Jahre lang Lampen und Steckdosen eingebaut, immer mit einem erfahrenen Kollegen. Dabei habe ich verstanden, wie wichtig Sicherheit ist.»
+text: Herr Brandt liest jeden Tag viele Bewerbungen. Den ersten Brief legt er nach zehn Sekunden weg, weil er an jede Firma gehen könnte. Den zweiten Bewerber lädt er ein.
+q: Warum legt Herr Brandt den ersten Brief weg? | Er passt zu jeder Firma. | Er ist viel zu lang. | Es fehlt ein Foto. | «weil er an jede Firma gehen könnte» | Because it could be sent to any company. | «weil er an jede Firma gehen könnte»
+q: Was macht der zweite Bewerber gut? | Er nennt ein Detail vom Betrieb und ein Beispiel. | Er schreibt, dass er sehr motiviert ist. | Er fragt zuerst nach Geld und Urlaub. | ذكر معلومة من موقع الشركة ومثالًا من خبرته. | He names a detail about the company and an example from his experience. | Er nennt ein Detail von der Internetseite und ein Beispiel aus seiner Erfahrung.
+q: Welches Argument passt nicht in ein Anschreiben? | «Ich möchte gern in Deutschland leben.» | «Sicherheit ist mir wichtig.» | «Ich habe zwei Jahre Erfahrung.» | الشركة تريد أن تعرف لماذا هذه المهنة وهذه الشركة، لا لماذا ألمانيا. | The company wants to know why this occupation and this company, not why Germany. | Der Betrieb möchte wissen: Warum dieser Beruf, warum wir? Nicht: Warum Deutschland?
+@write B1 | Die E-Mail zur Bewerbung
+t.de: Schreib die kurze E-Mail, mit der du deine Bewerbung an Herrn Brandt schickst: Wofür bewirbst du dich? Was ist im Anhang? Wann hast du B1? Wie erreicht man dich?
+t.ar: اكتب الإيميل القصير الذي ترسل به طلبك إلى السيد Brandt: على ماذا تقدّم؟ ماذا في المرفق؟ متى تحصل على B1؟ كيف يصلون إليك؟
+t.en: Write the short e-mail with which you send your application to Herr Brandt: what are you applying for? What is attached? When do you get B1? How can you be reached?
+words: 50–90
+need: bewerbe; Anhang; B1; Grüßen
+model: Sehr geehrter Herr Brandt, ich bewerbe mich um die Ausbildung zum Elektroniker ab September. Im Anhang finden Sie mein Anschreiben, meinen Lebenslauf und meine Zeugnisse mit Übersetzung in einer PDF-Datei. Mein Zertifikat B1 habe ich seit Dezember. Sie erreichen mich am besten per E-Mail; ein Videogespräch ist jederzeit möglich. Ich freue mich auf Ihre Antwort. Mit freundlichen Grüßen Karim Adel
+check: Mein Anschreiben nennt ein Detail, das nur zu diesem Betrieb passt. | في خطابي معلومة لا تناسب إلا هذه الشركة. | My letter names a detail that fits only this company.
+check: Alles steckt in einer PDF-Datei mit meinem Namen. | كل شيء في ملف PDF واحد باسمي. | Everything is in one PDF with my name.
+see: beruf/bewerbung/b-bw-anschreiben | Schreibaufgabe: Dein eigenes Anschreiben | تمرين كتابة: خطابك أنت | Writing task: your own letter

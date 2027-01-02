@@ -57,7 +57,10 @@
   "vars": {
     "DESK_PLACE": "weur",
     "PUBLIC_ORIGIN": "https://dabeideutsch.com",
-    "LEGACY_COOKIES": "keep",
+    // the SECRET of the old site cannot be read: the old site itself says whose cookie this is, once for each browser,
+    // and nobody signs in again because of the move (src/auth/old-site.ts). It has to stay deployed for that
+    "LEGACY_COOKIES": "drop",
+    "OLD_SITE": "https://dabeideutsch.pages.dev",
     "PASSWORD_ITERATIONS": "100000",
     "SETTINGS_MAX_AGE_MS": "10000",
     "GOOGLE_CLIENT_ID": "1034143294736-ln0nfrhtbf9eblevo8j7l9c67njveo13.apps.googleusercontent.com",

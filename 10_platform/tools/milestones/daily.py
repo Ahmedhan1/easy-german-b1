@@ -5,7 +5,7 @@ a speaking task, what the student can do in the evening, two quick questions; wi
   python3 tools/milestones/daily.py json [vol …]          → public/learn/daily/<vol>.<lang>.json (the page «My daily plan»)
   python3 tools/milestones/daily.py pdf OUT [vol …] [--lang ar]   → OUT/<vol>.<lang>.pdf (R2 staff-only upload: daily_pdf.py)
 Volumes: <level>-<days>-<sessions>, e.g. a1-60-0; exam-b1, exam-b2, career, club-a1 … club-c1, kids, kids-pro."""
-import json, random, re, sys, zlib
+import itertools, json, random, re, sys, zlib
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 import plans as P
@@ -87,7 +87,11 @@ TOPIC = [("التعارف وحياتي", "Getting to know each other", "Kennenle
 # the playlists of each level, and the fields of work by the level they start at
 PLAY, JOBS = {}, {}
 for _p in json.loads((P.D.parents[1] / "public/learn/fun.json").read_text())["playlists"]: PLAY.setdefault(_p["lv"], []).append(_p)
-for _b in json.loads((P.D.parents[1] / "public/learn/beruf.json").read_text())["fields"]: JOBS.setdefault(_b["lv"][:2], []).append(_b)
+_work = json.loads((P.D.parents[1] / "public/learn/beruf.json").read_text())
+for _b in _work["fields"]: JOBS.setdefault(_b["lv"][:2], []).append(_b)
+# the course "Your way to an Ausbildung": its units in order, those of level A2 with the plan of A2, the others with B1
+WAY = {lv: [(n, u) for n, u in enumerate(_work["way"]["units"], 1) if (u["lv"] == "A2") == (lv == "A2")] for lv in ("A2", "B1")}
+WAY_N = len(_work["way"]["units"])
 SOUNDS = [dict(x["t"], id=x["id"]) for x in json.loads((P.D.parents[1] / "content/learn/phonetik.json").read_text(encoding="utf-8"))["lessons"]]
 def pages(vol, lang):
     """the days of one volume, ready for the page and for the PDF"""
@@ -97,8 +101,12 @@ def pages(vol, lang):
         v = HOW.get(k)
         if not v: return ""
         n = turn[k] = turn.get(k, -1) + 1; return t3(v[n % len(v)])
+    WHY = {"fun": ("شاهد أولًا دون أن توقف الفيديو، ثم مرة ثانية واكتب 3 تعبيرات جديدة. هكذا تسمع الألمانية كما يتكلمها الناس.", "Watch once without stopping, then again and write down 3 new phrases. This is how you hear German the way people speak it.", "Sieh zuerst ohne Pause, dann noch einmal und schreib 3 neue Wendungen auf. So hörst du Deutsch, wie man es wirklich spricht."),
+           "book": ("اختر فصلًا واحدًا، الأصعب عليك. إعادة القاعدة في جمل جديدة تثبّتها.", "Choose one chapter, the one you find hardest. Meeting a rule again in new sentences makes it stay.", "Wähl ein Kapitel, und zwar das schwerste. Wer eine Regel in neuen Sätzen wiedersieht, behält sie."),
+           "beruf": ("افتح هذا القسم إذا كان مجالك: اسمع الحوار الأول، واحفظ 5 كلمات تحتاجها في عملك. ليس مجالك؟ اتركه.", "Open this if it is your field: listen to the first dialogue and learn 5 words you need at work. Not your field? Skip it.", "Öffne das, wenn es dein Beruf ist: Hör den ersten Dialog und lern 5 Wörter für deine Arbeit. Nicht dein Beruf? Dann lass es aus.")}
     def tk(k, title, go=None, url=None, sub="", mins=None, hw=None, opt=0):
         d = {"k": k, "s": t3(SECN[k]), "t": title, "m": mins or (MOCKM[go[1]] if k == "mock" else MINS[k]), "h": how(k) if hw is None else hw}
+        if opt and not d["h"] and k in WHY: d["h"] = t3(WHY[k])   # every step for learning says how and what for
         if sub: d["x"] = sub
         if go: d["go"] = go
         if url: d["u"] = url
@@ -180,6 +188,9 @@ def pages(vol, lang):
                 d = min(days, key=lambda d: d["min"]); i = next(i for w in COURSE[lv] for i in w["items"] if i["k"] == k and i["id"] == back[1]); had.remove(back); had.append([d["n"], back[1]])
                 x = item(lv, i); x["x"], x["h"] = TIP[k]; x["r"] = 1   # r: comes back on purpose
                 at = next((j for j, y in enumerate(d["tasks"]) if y["k"] == "sess"), len(d["tasks"])); d["tasks"].insert(at, x); d["min"] += x["m"]
+    XT = {"read": T("قراءة إضافية للمتعة: اقرأ مرة واحدة دون قاموس، ثم أجب. من يقرأ أكثر يتعلم كلمات أكثر.", "Extra reading for pleasure: read once without a dictionary, then answer. The more you read, the more words you learn.", "Extra-Text zum Vergnügen: Lies einmal ohne Wörterbuch und antworte dann. Wer mehr liest, lernt mehr Wörter."),
+          "hear": T("استماع إضافي: اسمع مرتين دون النص، ثم أجب. الهدف أن تعتاد الأذن على السرعة الطبيعية.", "Extra listening: listen twice without the text, then answer. The aim is to get used to natural speed.", "Extra-Hörtext: Hör zweimal ohne Text und antworte dann. So gewöhnst du dich an das natürliche Tempo."),
+          "write": T("نقل الرسالة: اقرأ الرسالة واكتب بالألمانية ما يحتاجه القارئ فقط، دون ترجمة كل جملة. هذا ما تفعله كل يوم لأهلك وأصدقائك.", "Passing on a message: read it and write in German only what the reader needs, without translating every sentence. You do this every day for family and friends.", "Sprachmittlung: Lies die Nachricht und schreib auf Deutsch nur, was der Leser braucht. Übersetze nicht jeden Satz. Das machst du im Alltag für Familie und Freunde.")}
     def beside(lv):
         """optional steps beside the lessons: in A1 the twelve lessons of the pronunciation course on the first twelve study days; the extra grammar
         topics, which stand in no week, on a light day at least five days after their main topic; and on a review day a topic of three weeks ago"""
@@ -197,6 +208,18 @@ def pages(vol, lang):
                 if not x or any(y["k"] in ("test", "mock", "exam") for y in d["tasks"]): continue
                 more.remove(x); m_ = IDX["gram", lv, x["xt"]]
                 d["tasks"].append(dict(tk("mis", x["de"], ["gram", lv, x["id"]], sub=tr(x["ar"], x["en"]), mins=15, opt=1, hw=T(f"يكمّل موضوع «{m_['ar']}».", f"It goes with “{m_['en']}”.", f"Es gehört zu „{m_['de']}“.")), s=T("قواعد", "Grammar", "Grammatik")))
+        # extra texts, recordings and mediation tasks (xt), which stand in no week: one a week from the third week on, on the lightest day,
+        # never on the day of a test. They raise the amount read and heard without a day becoming longer.
+        kinds = [[(k, x) for (k, l, _), x in IDX.items() if k == k_ and l == lv and x.get("xt")] for k_ in ("read", "hear", "write")]
+        rest = [x for three in itertools.zip_longest(*kinds) for x in three if x]
+        opt_ = lambda d: sum(1 for y in d["tasks"] if y.get("o")); weeks_ = {}
+        for d in out:
+            if d["n"] > 14 and d["kind"] in ("free", "rev", "study") and not any(y["k"] in ("test", "mock", "exam") for y in d["tasks"]): weeks_.setdefault((d["n"] - 1) // 7, []).append(d)
+        weeks_ = list(weeks_.values())
+        for j, (k, x) in enumerate(rest):   # one in a week: the light day with the fewest optional steps, else the shortest study day
+            week = weeks_[j * len(weeks_) // len(rest)]; d = min(week, key=lambda d: (opt_(d) > 1, d["kind"] == "study", opt_(d), d["min"]))
+            t = x.get("title") or x.get("t")
+            d["tasks"].append(dict(item(lv, {"k": k, "id": x["id"], "t": t, "go": [k, lv, x["id"]]}, opt=1), h=XT[k]))
         for d in out:
             st = next((x for x in d["tasks"] if x["k"] == "rep" and d["kind"] == "rev"), None); old = [g_ for g_, n_ in day_.items() if 14 <= d["n"] - n_ <= 30]
             if st and old: x = IDX["gram", lv, min(old, key=lambda g_: abs(d["n"] - day_[g_] - 21))]; st["x"] = T(f"ثم أعد أسئلة موضوع من قبل ثلاثة أسابيع تقريبًا: {x['ar']}", f"Then repeat the questions of a topic from about three weeks ago: {x['en']}", f"Danach ein Thema, das du vor etwa drei Wochen gelernt hast: {x['de']}")
@@ -289,6 +312,10 @@ def pages(vol, lang):
             if slot is not None: light[j]["tasks"][slot] = t
             else: (light[j] if j < len(light) else revs[j % len(revs)])["tasks"].append(t)
         for j, b in enumerate(JOBS.get(lv, [])): revs[max(1, (j + 1) * len(revs) // (len(JOBS[lv]) + 1)) if len(revs) > 1 else 0]["tasks"].append(tk("beruf", b["de"], ["beruf", b["id"]], sub=T("اختر مجالك: ", "Choose your field: ", "") + tr(b["t"]["ar"], b["t"]["en"]), hw="", opt=1))
+        for j, (n, u) in enumerate(WAY.get(lv, [])):   # for whoever wants an Ausbildung: one unit of the course on a weekly review (two in a short plan)
+            t = tk("beruf", T(u["t"]["ar"], u["t"]["en"], u["t"]["de"]), ["beruf", "weg", u["id"]], sub=T(f"هدفك Ausbildung؟ الوحدة {n} من {WAY_N}", f"Is an Ausbildung your goal? Unit {n} of {WAY_N}", f"Dein Ziel ist eine Ausbildung? Einheit {n} von {WAY_N}"), mins=45,
+                   hw=T("اقرأ الشرح، واعمل الحوار أو النص، ثم ضع علاماتك في آخر الوحدة. الكتابة والكلام في يوم آخر من الأسبوع. ليس هذا هدفك؟ اتركها.", "Read the explanation, do the dialogue or the text, then tick the list at the end. Leave writing and speaking for another day of the week. Not your goal? Skip it.", "Lies die Erklärung, mach den Dialog oder den Text und hak am Ende ab, was stimmt. Schreiben und Sprechen machst du an einem anderen Tag der Woche. Nicht dein Ziel? Lass es aus."), opt=1)
+            revs[j * len(revs) // len(WAY[lv])]["tasks"].append(t)
         for d in out:   # a light day that carries a lesson says so
             if d["kind"] == "free" and any(x.get("e") for x in d["tasks"]): d["title"] = T("يوم تثبيت خفيف", "Light catch-up day", "Leichter Übungstag"); d["goal"] = T("أثبّت كلمات الأسبوع بدرس قصير، ثم أستمتع بشيء بالألمانية.", "Settle the week with a short lesson, then enjoy something in German.", "Die Woche mit einer kurzen Lektion festigen, dann etwas Schönes auf Deutsch.")
         for w in range(1, N + 1):
@@ -429,6 +456,8 @@ def pages(vol, lang):
             # a day with this much to do is not a light day
             if d["kind"] == "free" and d["min"] > 45: d["title"] = T("يوم الكتاب والتعويض", "Book and catch-up day", "Buch- und Nachholtag"); d["goal"] = T("لا درس جديد اليوم: أكمل صفحات الكتاب وما فاتك هذا الأسبوع.", "No new lesson today: finish the book pages and whatever is left of this week.", "Heute keine neue Lektion: Buchseiten und Offenes aus dieser Woche schaffen."); d["out"] = [T("أنهيت خطوات هذا الأسبوع، ولا شيء متأخر.", "I finished this week's steps; nothing is left behind.", "Ich habe die Schritte dieser Woche geschafft; nichts ist offen.")]
             assert d["min"] <= 120, (vol, d["n"], d["min"])
+        if lv == "C1":   # said openly: the required steps alone stay a little below the guide value for C1 (docs/content/LEARNING_STRATEGY.md, section 3)
+            out[0]["goal"] += " " + T("للعلم: الخطوات الأساسية نحو 90 ساعة، والاختيارية نحو 55 ساعة أخرى. من يريد امتحان C1 يحتاج إلى معظم الخطوات الاختيارية أيضًا.", "Good to know: the required steps take about 90 hours, the optional ones about 55 more. If you want to take a C1 exam, do most of the optional steps as well.", "Gut zu wissen: Die Pflichtschritte dauern etwa 90 Stunden, die freiwilligen noch einmal etwa 55. Für eine C1-Prüfung brauchst du auch die meisten freiwilligen Schritte.")
         assert len(out) == D, (vol, len(out), D); return out
 
     # ---------- exam training: eight weeks, each with one part of the exam in focus
@@ -496,9 +525,9 @@ def pages(vol, lang):
     if vol == "career":
         lv = "B1"; pw = lambda n: words(lv, [{"k": "hear", "id": x["id"]} for x in [v for (k, l, _), v in IDX.items() if k == "hear" and l == lv][n:n + 2]])[:6]
         X = [(("الامتحان الرسمي", "The official exam", "Die offizielle Prüfung"), ("أتدرّب على شكل امتحان B1 الرسمي بالوقت.", "Practise the official B1 format against the clock.", "Das offizielle B1-Format auf Zeit üben."), "learn/img/gen/b1-w8.webp", [("rep", ("شكل الامتحان", "Exam format", "Prüfungsformat"), ["prep", "B1"]), ("read", ("4 نصوص بالوقت", "4 timed texts", "4 Texte auf Zeit"), ["read", "B1"]), ("hear", ("5 تدريبات استماع", "5 listening tasks", "5 Hörübungen"), ["hear", "B1"]), ("write", ("رسالتان في 60 دقيقة", "2 texts in 60 minutes", "2 Texte in 60 Minuten"), ["write", "B1"]), ("mock", ("امتحان تجريبي كامل", "Full mock exam", "Komplette Probeprüfung"), ["prep", "B1", "mock"])], ["Erzählen Sie etwas über sich.", "Wie bereiten Sie sich auf die Prüfung vor?", "Was fällt Ihnen beim Deutschlernen schwer?"]),
-             (("السيرة الذاتية والخطاب", "CV and cover letter", "Lebenslauf und Anschreiben"), ("أكتب سيرتي وخطاب الدافع بالألمانية.", "Write my CV and cover letter in German.", "Lebenslauf und Anschreiben auf Deutsch schreiben."), "learn/img/gen/bf-bewerbung.webp", [("beruf", ("كلمات التقديم", "Application words", "Bewerbungswörter"), ["beruf", "bewerbung"]), ("mis", ("سيرة ذاتية في صفحة واحدة: بياناتك، الدراسة، الخبرة، اللغات", "A one-page CV: details, education, experience, languages", "Eine Seite Lebenslauf: Daten, Ausbildung, Erfahrung, Sprachen"), None), ("mis", ("خطاب الدافع: لماذا هذه المهنة ولماذا أنت (150 كلمة)", "Cover letter: why this job, why you (150 words)", "Anschreiben: Warum dieser Beruf, warum du (150 Wörter)"), None), ("fix", ("أرسل الملفين لمدرّبك وطبّق ملاحظاته", "Send both to your trainer and apply the comments", "Beides an die Betreuung schicken und Hinweise einarbeiten"), ["msgs"]), ("beruf", ("حوارات مجالك", "Dialogues of your field", "Dialoge deines Fachs"), ["beruf"])], ["Warum haben Sie sich für diesen Beruf entschieden?", "Was sind Ihre Stärken?", "Welche Erfahrung haben Sie schon?"]),
+             (("السيرة الذاتية والخطاب", "CV and cover letter", "Lebenslauf und Anschreiben"), ("أكتب سيرتي وخطاب الدافع بالألمانية.", "Write my CV and cover letter in German.", "Lebenslauf und Anschreiben auf Deutsch schreiben."), "learn/img/gen/bf-bewerbung.webp", [("beruf", ("كلمات التقديم", "Application words", "Bewerbungswörter"), ["beruf", "bewerbung"]), ("mis", ("سيرة ذاتية في صفحة واحدة: بياناتك، الدراسة، الخبرة، اللغات", "A one-page CV: details, education, experience, languages", "Eine Seite Lebenslauf: Daten, Ausbildung, Erfahrung, Sprachen"), ["beruf", "weg", "az-lebenslauf"]), ("mis", ("خطاب الدافع: لماذا هذه المهنة ولماذا أنت (150 كلمة)", "Cover letter: why this job, why you (150 words)", "Anschreiben: Warum dieser Beruf, warum du (150 Wörter)"), ["beruf", "weg", "az-anschreiben"]), ("fix", ("أرسل الملفين لمدرّبك وطبّق ملاحظاته", "Send both to your trainer and apply the comments", "Beides an die Betreuung schicken und Hinweise einarbeiten"), ["msgs"]), ("beruf", ("حوارات مجالك", "Dialogues of your field", "Dialoge deines Fachs"), ["beruf"])], ["Warum haben Sie sich für diesen Beruf entschieden?", "Was sind Ihre Stärken?", "Welche Erfahrung haben Sie schon?"]),
              (("المقابلة", "The interview", "Das Gespräch"), ("أجيب عن أسئلة المقابلة بثقة.", "Answer interview questions with confidence.", "Fragen im Gespräch sicher beantworten."), "learn/img/gen/b-bw-gespraech.webp", [("interview", ("مقابلة الأوسبيلدونج", "Ausbildung interview", "Ausbildungsgespräch"), ["interview", "ausbildung"]), ("interview", ("أعد المقابلة بعد قراءة التقييم", "Repeat it after reading the feedback", "Nach dem Feedback wiederholen"), ["interview", "ausbildung"]), ("interview", ("مقابلة السفارة", "Embassy interview", "Botschaftsgespräch"), ["interview", "visum"]), ("interview", ("مقابلة وظيفة", "Job interview", "Jobinterview"), ["interview", "callcenter"]), ("interview", ("بروفة كاملة بلا توقف", "Full rehearsal without a break", "Generalprobe ohne Pause"), ["interview"])], ["Warum möchten Sie nach Deutschland kommen?", "Wo sehen Sie sich in fünf Jahren?", "Haben Sie noch Fragen an uns?"]),
-             (("الأوراق والسفر", "Papers and travel", "Unterlagen und Reise"), ("أعرف خطواتي وأوراقي القادمة.", "Know my next steps and papers.", "Die nächsten Schritte und Unterlagen kennen."), "learn/img/gen/bf-visum.webp", [("rep", ("خطوات السفر والأوراق", "Steps and paperwork", "Schritte und Unterlagen"), ["germany"]), ("beruf", ("ألماني للمكاتب والفيزا", "German for offices and visa", "Deutsch für Ämter und Visum"), ["beruf", "visum"]), ("rep", ("أعد أضعف 3 قواعد", "Repeat your 3 weakest topics", "Die 3 schwächsten Themen wiederholen"), ["gram", "B1"]), ("speak", ("تكلّم 5 دقائق عن خطتك في ألمانيا", "Speak 5 minutes about your plan", "Fünf Minuten über deinen Plan sprechen"), ["speak", "B1"]), ("cert", ("حمّل شهاداتك الثلاث", "Download your three certificates", "Deine drei Zertifikate herunterladen"), ["certs"])], ["Welche Unterlagen brauchen Sie?", "Wann möchten Sie anfangen?", "Wo möchten Sie wohnen?"])]
+             (("الأوراق والسفر", "Papers and travel", "Unterlagen und Reise"), ("أعرف خطواتي وأوراقي القادمة.", "Know my next steps and papers.", "Die nächsten Schritte und Unterlagen kennen."), "learn/img/gen/bf-visum.webp", [("rep", ("خطوات السفر والأوراق", "Steps and paperwork", "Schritte und Unterlagen"), ["beruf", "weg", "az-visum"]), ("beruf", ("ألماني للمكاتب والفيزا", "German for offices and visa", "Deutsch für Ämter und Visum"), ["beruf", "visum"]), ("rep", ("أعد أضعف 3 قواعد", "Repeat your 3 weakest topics", "Die 3 schwächsten Themen wiederholen"), ["gram", "B1"]), ("speak", ("تكلّم 5 دقائق عن خطتك في ألمانيا", "Speak 5 minutes about your plan", "Fünf Minuten über deinen Plan sprechen"), ["speak", "B1"]), ("cert", ("حمّل شهاداتك الثلاث", "Download your three certificates", "Deine drei Zertifikate herunterladen"), ["certs"])], ["Welche Unterlagen brauchen Sie?", "Wann möchten Sie anfangen?", "Wo möchten Sie wohnen?"])]
         gs = [i for w in COURSE["B1"] for i in w["items"] if i["k"] == "gram"]
         for w, (tt, gg, im, rows, qs) in enumerate(X, 1):
             for j, (k, t, go) in enumerate(rows): add("study", w, t3(tt), t3(gg), [warm(), tk(k, t3(t), go, hw=None if k != "mis" else T("اكتب مسودة بسرعة، ثم صحّحها جملة جملة.", "Draft quickly, then correct it sentence by sentence.", "Schnell entwerfen, dann Satz für Satz verbessern."), mins=30 if k == "mis" else None)], im, words=pw(w * 5 + j * 2), rule=rule(lv, gs[(w * 5 + j) % len(gs)], j), say={"t": T("سؤال مقابلة. أجب بثلاث جمل:", "Interview question. Answer in three sentences:", "Interviewfrage. Antworte in drei Sätzen:"), "q": [qs[j % 3]], "st": ["Ich habe …", "Außerdem …", "Zum Beispiel …"]}, out=[t3(gg)], quiz=quiz(lv, gs[(w * 5 + j) % len(gs)], 0))

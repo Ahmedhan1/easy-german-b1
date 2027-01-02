@@ -62,7 +62,10 @@ export function PictureCard({ to, className = "", children }: { to: Place; class
   );
 }
 
-/** The way back to the list. While a step of the day is open, there is one way back: to the day. */
+/**
+ * The way back to the list. While a step of the day is open, there is one way back: to the day. Inside
+ * the course to an Ausbildung the way back to the unit stays, because an exercise there is a part of its unit.
+ */
 export const BackTo = ({ to }: { to: Place }) => {
   const Arrow = useLanguage().language === "ar" ? ChevronRight : ChevronLeft;
   const texts = useTexts(LESSON_TEXTS);
@@ -70,7 +73,7 @@ export const BackTo = ({ to }: { to: Place }) => {
     <button
       type="button"
       data-lgo={JSON.stringify(to)}
-      className={`${lessonButton("soft")} in-[#view:has(#stepEnd)]:hidden`}
+      className={`${lessonButton("soft")} ${to[1] === "weg" ? "" : "in-[#view:has(#stepEnd)]:hidden"}`}
     >
       <Arrow aria-hidden className="size-4 flex-none" /> {texts.back}
     </button>

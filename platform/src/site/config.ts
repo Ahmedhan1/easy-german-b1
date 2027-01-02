@@ -16,7 +16,7 @@ import { addToTotal, countUse } from "../shared/rate-limit";
 import { parseJson } from "../shared/values";
 import { countryOf } from "../shop/country";
 import { type Market, marketOf } from "../shop/money";
-import { packagesOnSale, packagesQuery } from "../shop/packages";
+import { packagesOnSale, packagesQuery, type SoldPackage } from "../shop/packages";
 import { describePlan } from "../shop/plan-description";
 import type { ShopSettings } from "../shop/settings";
 import defaults from "./defaults.json";
@@ -42,27 +42,39 @@ interface Faq {
 }
 interface Builder {
   levels?: Record<string, number>;
-  addons?: { price: number }[];
+  addons?: { id: string; price: number }[];
+  /** Prices of the levels and extras in dollars and riyals, by level or id. */
+  abroad?: Partial<Record<"USD" | "SAR", Record<string, number>>>;
 }
 
 /** What the answer is made of; together one way to the database, also with the queries of another page. */
 export const configQueries = (db: Database) =>
   [db.select().from(settings).where(inArray(settings.key, KEYS)), packagesQuery(db)] as const;
 
-export const priceIn = (price: (pounds: number) => number, pounds: unknown) =>
+const priceIn = (price: (pounds: number) => number, pounds: unknown) =>
   Number(pounds) > 0 ? price(Number(pounds)) : 0;
+
+/** What a package costs in a market; its old price, if it has one, is worked out from the pounds. */
+export const planPriceIn = ({ planPrice }: Market, { price_new, prices }: SoldPackage) =>
+  priceIn((pounds) => planPrice(pounds, prices), price_new);
 
 /** The contents that are different outside Egypt. */
 function abroad({ labels, planPrice, bookPrice }: Market, faqs: Faq[], builder: Builder) {
-  const { levels = {}, addons = [] } = builder;
-  const prices = Object.entries(levels).map(([level, pounds]) => [level, priceIn(planPrice, pounds)]);
+  const { levels = {}, addons = [], abroad: fixed = {} } = builder;
+  const own = (name: string) => ({ USD: fixed.USD?.[name], SAR: fixed.SAR?.[name] });
+  const prices = Object.entries(levels).map(([level, pounds]) => [
+    level,
+    priceIn((value) => planPrice(value, own(level)), pounds),
+  ]);
+  const addonPrice = (id: string) => (pounds: number) => (own(id).USD ? planPrice(pounds, own(id)) : bookPrice(pounds));
   return {
     currency: labels,
     faqs: faqs.map((faq) => (/InstaPay/i.test(JSON.stringify(faq.a)) ? { ...faq, a: PAYMENT_ABROAD } : faq)),
     builder: {
       ...builder,
+      abroad: undefined,
       levels: Object.fromEntries(prices),
-      addons: addons.map((addon) => ({ ...addon, price: priceIn(bookPrice, addon.price) })),
+      addons: addons.map((addon) => ({ ...addon, price: priceIn(addonPrice(addon.id), addon.price) })),
     },
   };
 }
@@ -82,14 +94,18 @@ export function configOf(c: ConfigContext, [rows, packages]: RowsOf<ReturnType<t
     games: rulesOf(saved(ARCADE_SETTING) as Partial<ArcadeRules> | null),
     hasDailyReading: readingRules(setting(READING_SETTING)).enabled,
   };
+  const builder = contents.builder as Builder | null;
   return {
     ...contents,
-    ...(market.labels && abroad(market, (contents.faqs ?? []) as Faq[], (contents.builder ?? {}) as Builder)),
+    builder: builder && { ...builder, abroad: undefined },
+    ...(market.labels && abroad(market, (contents.faqs ?? []) as Faq[], builder ?? {})),
     packages: packagesOnSale(packages).map((plan) => ({
       ...describePlan(plan, rules),
-      price_new: priceIn(market.planPrice, plan.price_new),
+      price_new: planPriceIn(market, plan),
       price_old: priceIn(market.planPrice, plan.price_old),
+      prices: undefined,
     })),
+    renewal: market.renewal,
     turnstile: env.TURNSTILE_SITEKEY ?? "",
     google: env.GOOGLE_CLIENT_ID ?? "",
     mail: canSendMail(env),

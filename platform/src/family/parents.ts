@@ -4,6 +4,7 @@ import * as z from "zod";
 import { accountVisit } from "../access/visit";
 import { type Api, bodyOf, languageOf, type StudentApi } from "../api/context";
 import { constantTimeEqual, hmac } from "../auth/crypto";
+import { askOldSite } from "../auth/old-site";
 import { parentLinks, parentMail, users } from "../db/schema";
 import { canSendMail, sendMail } from "../mail/send";
 import { anything, flag, integer, text } from "../shared/fields";
@@ -100,8 +101,14 @@ export async function readReport(c: Context<Api>) {
   const visitor = c.req.header("CF-Connecting-IP") ?? "x";
   if (await isLimited(db, `parentv:${visitor}`, REPORTS, QUARTER_HOUR)) return failure("many", 429);
   const { token, mail: mailOf, act } = await bodyOf(c, 500, reportSchema);
-  const notFound = () => json({ ok: false }, 404);
-  if (!/^[0-9a-f]{48}$/.test(token)) return notFound();
+  // links from before the move are signed with the secret of the old site, which answers for them from the same database
+  const notFound = async () => {
+    const body = JSON.stringify({ token, ...(mailOf && { mail: mailOf, act }) });
+    const init = { method: "POST", headers: { "Content-Type": "application/json" }, body };
+    const old = await askOldSite(c.env, "/api/parent", init);
+    return old?.ok ? json((await old.json()) as object) : json({ ok: false }, 404);
+  };
+  if (!/^[0-9a-f]{48}$/.test(token)) return json({ ok: false }, 404);
   const show = async (userId: number) => {
     const [names, ...rows] = await db.batch([packageNamesQuery(db), ...reportQueries(db, userId)]);
     const report = reportOf(rows satisfies ReportRows, names);

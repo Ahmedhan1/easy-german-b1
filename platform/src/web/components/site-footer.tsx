@@ -7,7 +7,7 @@ import { WhatsAppMark } from "./whatsapp-mark";
 
 const TEXTS = {
   ar: {
-    tagline: "تعلّم ألماني مع ترينرز يتابعونك حتى تصل.",
+    tagline: "تعلّم ألماني خطوة بخطوة، وحدك أو مع مدرّب.",
     platform: "المنصة",
     learn: "تعلّم مجانًا",
     sales: "المبيعات والاشتراك",
@@ -31,7 +31,7 @@ const TEXTS = {
     ],
   },
   en: {
-    tagline: "Learn German with trainers who follow you – until you make it.",
+    tagline: "Learn German step by step, on your own or with a trainer.",
     platform: "Platform",
     learn: "Learn for free",
     sales: "Sales & subscriptions",
@@ -55,7 +55,7 @@ const TEXTS = {
     ],
   },
   de: {
-    tagline: "Deutsch lernen mit Trainern, die dich begleiten – bis du es schaffst.",
+    tagline: "Deutsch lernen, Schritt für Schritt – allein oder mit Trainer.",
     platform: "Plattform",
     learn: "Kostenlos lernen",
     sales: "Vertrieb & Buchung",
