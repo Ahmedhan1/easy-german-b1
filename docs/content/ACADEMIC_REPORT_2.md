@@ -65,7 +65,7 @@ Facts in the new texts were checked by search: bpb.de and berlin.de (13 August 1
 
 ## 7. Recordings and files
 
-- 861 new recordings (voices of the project), 270 old ones no longer used. **QA_LINE**
+- 861 new recordings (voices of the project), 270 old ones no longer used. Speech recognition heard 425 new sentences of three words or more: 421 as written. The four others are `Na siehst du.`, `Das war nichts für mich.`, `4:30 = Es ist halb fünf.` and a name spelt letter by letter (`l-a2-konzertkarten`); a person should listen to them. Single words and shorter phrases were not checked. All 915 tests of the platform pass.
 - Limit of 20,000 files: the voices `s` and `n` moved to `05_digital/scale/voice` (books host). `10_platform/public` now has 19,345 files. **At the release the books site must be published first**, otherwise these two voices are silent in the old app; the new platform falls back to the old address.
 
 ## 8. What a certified teacher should read
