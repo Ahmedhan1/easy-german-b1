@@ -391,6 +391,29 @@ for (const language of LANGUAGES) {
   });
 }
 
+test("the exam training of the C1 book is solved, checked and explained", async ({ page, browser, baseURL }) => {
+  const password = process.env.E2E_ADMIN_PASSWORD;
+  test.skip(!password, "only an administrator can enrol a student: set E2E_ADMIN_PASSWORD");
+  test.slow();
+  await enrol(page, browser, baseURL, String(password), "C1");
+  const errors = collectErrors(page);
+  for (const chapter of [5, 6, 9, 11]) {
+    await page.goto(`/app/?lang=ar#book/${chapter}/ex`);
+    const exam = page.locator("#cbExam");
+    const questions = exam.locator("[data-e]");
+    await expect(questions.first()).toBeVisible();
+    await exam.locator("[data-ec]").click();
+    await expect(exam.getByRole("status")).not.toBeEmpty();
+    const count = await questions.count();
+    for (let index = 0; index < count; index++) await questions.nth(index).locator("[data-eo]").first().click();
+    await exam.locator("[data-ec]").click();
+    await expect(exam.getByRole("status")).toContainText(`/ ${count}`);
+    await expect(questions.last().locator("p")).toContainText(/[\u0600-\u06ff]/);
+    await expectSound(page, "#cbExam");
+  }
+  expect(errors).toEqual([]);
+});
+
 test("interview simulator: the pages, a whole interview with its report, and leaving in the middle", async ({
   page,
   browser,

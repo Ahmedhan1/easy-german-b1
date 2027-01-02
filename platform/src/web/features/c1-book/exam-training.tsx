@@ -39,16 +39,16 @@ function ExamQuestion({
   const texts = useTexts(BOOK_TEXTS).exam;
   const { language } = useLanguage();
   const lookOf = (option: number) => {
-    if (checked && option === right) return `border-2 ${RIGHT_LOOK}`;
-    if (checked && option === chosen) return `border-2 ${WRONG_LOOK}`;
+    if (checked && option === right) return `border-2 disabled:text-ink ${RIGHT_LOOK}`;
+    if (checked && option === chosen) return `border-2 disabled:text-ink ${WRONG_LOOK}`;
     return option === chosen ? "border-navy bg-navy text-white" : "border-[#c6cfdd] bg-white text-ink";
   };
   return (
     <fieldset className={`m-0 p-0 ${EXERCISE}`} data-e={index}>
-      <legend className="p-0 text-[16px] font-semibold">
+      <legend className="float-left mt-3 w-full p-0 text-[16px] font-semibold">
         {isGap ? `${texts.gap} ${label}` : <German>{`${index + 1}. ${label}`}</German>}
       </legend>
-      <div className="mt-2 flex flex-wrap gap-2 [direction:ltr]">
+      <div className="clear-both flex flex-wrap gap-2 pt-2 [direction:ltr]">
         {options.map((option, place) => (
           <button
             key={option}
