@@ -55,7 +55,8 @@ class Browser {
   }
   async json(path: string, body?: unknown) {
     const response = await this.send(path, body);
-    return { status: response.status, ...((await response.json()) as Json) };
+    const answer: Json & { status: number } = { ...((await response.json()) as Json), status: response.status };
+    return answer;
   }
   me = async () => ((await this.json("/api/me")).user as { id: number } | undefined)?.id;
   signIn = (login: string, password = PASSWORD) => this.json("/api/auth/login", { login, password, lang: "en" });
@@ -332,16 +333,18 @@ describe("what protects the sign-in", () => {
   it("refuses what a page of somebody else sends", async () => {
     const browser = new Browser();
     const body = { login: "01012345678", password: PASSWORD };
-    for (const headers of [
+    const foreign: Record<string, string>[] = [
       { "Sec-Fetch-Site": "cross-site" },
       { Origin: "https://evil.example" },
       { Origin: "https://staging.test.evil.example" },
       { Origin: "null" },
-    ]) {
+    ];
+    for (const headers of foreign) {
       expect((await browser.send("/api/auth/login", body, headers)).status, JSON.stringify(headers)).toBe(403);
       expect(browser.cookies.size).toBe(0);
     }
-    for (const headers of [{ "Sec-Fetch-Site": "same-origin", Origin: ORIGIN }, { Origin: ORIGIN }, {}]) {
+    const own: Record<string, string>[] = [{ "Sec-Fetch-Site": "same-origin", Origin: ORIGIN }, { Origin: ORIGIN }, {}];
+    for (const headers of own) {
       expect((await browser.send("/api/auth/login", body, headers)).status).toBe(200);
     }
   });

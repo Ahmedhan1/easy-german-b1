@@ -39,7 +39,7 @@ class Browser {
   constructor(readonly address = "203.0.113.7") {}
 
   private async send(worker: Worker, env: object, path: string, init: RequestInit = {}) {
-    const headers = new Headers(init.headers);
+    const headers = new Headers(init.headers as Record<string, string>);
     headers.set("Cookie", [...this.cookies].map(([name, value]) => `${name}=${value}`).join("; "));
     headers.set("CF-Connecting-IP", this.address);
     const response = await worker.fetch(new Request(ORIGIN + path, { ...init, headers }), env, ctx);

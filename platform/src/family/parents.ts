@@ -106,7 +106,7 @@ export async function readReport(c: Context<Api>) {
     const body = JSON.stringify({ token, ...(mailOf && { mail: mailOf, act }) });
     const init = { method: "POST", headers: { "Content-Type": "application/json" }, body };
     const old = await askOldSite(c.env, "/api/parent", init);
-    return old?.ok ? json(await old.json<object>()) : json({ ok: false }, 404);
+    return old?.ok ? json((await old.json()) as object) : json({ ok: false }, 404);
   };
   if (!/^[0-9a-f]{48}$/.test(token)) return json({ ok: false }, 404);
   const show = async (userId: number) => {

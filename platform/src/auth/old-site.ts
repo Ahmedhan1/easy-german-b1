@@ -92,7 +92,7 @@ export async function vouchedFor(
   const { path, identityIn } = QUESTIONS[realm];
   const headers = { Cookie: `${REALMS[realm].cookie}=${value}`, Accept: "application/json" };
   const response = await askOldSite(env, path, { headers });
-  const answer = response?.ok ? await response.json<Answer>().catch(() => null) : null;
+  const answer = response?.ok ? ((await response.json().catch(() => null)) as Answer | null) : null;
   if (answer?.ok && identityIn(answer) === claim.session.identity) {
     if (known.size >= MOST_KEPT) known.clear();
     known.set(mark, { session: claim.session, until: Date.now() + KEEP_MS });
