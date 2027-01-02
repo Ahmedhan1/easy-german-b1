@@ -6,7 +6,8 @@ import { compareWords } from "../lessons/compare-words";
 import { GoTo, Say } from "../lessons/parts";
 import { Comparison } from "../lessons/practice-parts";
 import { German } from "../student/parts";
-import { isRightSentence, isSameSentence, mixedParts } from "./book";
+import { type Chapter, isRightSentence, isSameSentence, mixedParts, whyIn } from "./book";
+import { ExamTraining } from "./exam-training";
 import {
   ANSWER_FIELD,
   EXERCISE,
@@ -30,14 +31,15 @@ type Kept = [string, string, boolean, string];
 function Rephrase({
   keeper,
   number,
-  exercise: [sentence, cue, solution],
+  exercise: [sentence, cue, solution, why],
   onAnswer,
 }: Pick<PageProps, "keeper"> & {
   number: number;
-  exercise: [string, string, string];
+  exercise: Chapter["U"][number];
   onAnswer: (score: number, answer: Kept) => void;
 }) {
   const { grammar: texts, check, right } = useTexts(BOOK_TEXTS);
+  const { language } = useLanguage();
   const field = useRef<HTMLTextAreaElement>(null);
   const [compared, setCompared] = useState<ReturnType<typeof compareWords> & { same: boolean }>();
   function compare() {
@@ -77,6 +79,7 @@ function Rephrase({
                   <Comparison {...compared} />
                 </German>
               )}
+              <span className="mt-1 block text-muted">{whyIn(why, language)}</span>
             </span>
             <Say text={solution} keeper={keeper} />
           </div>
@@ -91,7 +94,6 @@ export function GrammarPage({ chapter, number, keeper, onScore }: PageProps) {
   const texts = useTexts(BOOK_TEXTS).grammar;
   const { language } = useLanguage();
   const { g: topic, U: exercises } = chapter;
-  const inArabic = language === "ar";
   const answers = useRef<{ score: number; answer: Kept }[]>([]);
   function keep(index: number, score: number, answer: Kept) {
     answers.current[index] = { score, answer };
@@ -111,8 +113,8 @@ export function GrammarPage({ chapter, number, keeper, onScore }: PageProps) {
         <PartTitle>
           <German>{topic.de}</German>
         </PartTitle>
-        {language !== "de" && <Hint>{inArabic ? topic.ar : topic.en}</Hint>}
-        <p className="mb-0 leading-[1.85]">{inArabic ? topic.r.ar : topic.r.en}</p>
+        {language !== "de" && <Hint>{language === "ar" ? topic.ar : topic.en}</Hint>}
+        <p className="mb-0 leading-[1.85]">{topic.r[language]}</p>
       </Part>
       <Part>
         <PartTitle>{texts.examples}</PartTitle>
@@ -144,7 +146,7 @@ export function GrammarPage({ chapter, number, keeper, onScore }: PageProps) {
       </Part>
       <Part>
         <PartTitle>{texts.mistakes}</PartTitle>
-        {topic.x.map(([wrong, right, arabic, english]) => (
+        {topic.x.map(([wrong, right, ...why]) => (
           <div key={wrong} className={EXERCISE}>
             <div lang="de" className={`text-danger line-through ${GERMAN}`}>
               {wrong}
@@ -152,7 +154,7 @@ export function GrammarPage({ chapter, number, keeper, onScore }: PageProps) {
             <div lang="de" className={`font-bold ${GERMAN}`}>
               ✓ {right}
             </div>
-            <div className="text-muted">{inArabic ? arabic : english}</div>
+            <div className="text-muted">{whyIn(why, language)}</div>
           </div>
         ))}
       </Part>
@@ -341,6 +343,7 @@ export function ExercisesPage({ chapter, number, keeper, onScore }: PageProps) {
           />
         ))}
       </Part>
+      {chapter.E && <ExamTraining task={chapter.E} number={number} keeper={keeper} />}
     </>
   );
 }

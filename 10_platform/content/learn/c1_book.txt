@@ -9,9 +9,9 @@ K Ich kann Verbalstil in Nominalstil umwandeln und umgekehrt. = I can switch bet
 K Ich kann einen gegliederten Kurzvortrag halten. = I can give a structured short talk.
 K Ich kann Chancen und Risiken in einem Forumsbeitrag abwägen. = I can weigh opportunities and risks in a forum post.
 L Mitbestimmung im Betrieb = In deutschen Betrieben mit mindestens fünf Beschäftigten kann ein Betriebsrat gewählt werden. Führt die Firma technische Systeme ein, die Verhalten oder Leistung der Beschäftigten überwachen können, hat er mitzubestimmen. Deshalb wird über neue Software oft erst verhandelt, bevor sie eingesetzt wird.
-M Arbeit = der Ablauf, die Belegschaft, die Fachkraft, die Weiterbildung
+M Arbeit = der Ablauf, die Belegschaft, die Fachkraft, die Weiterbildung, die Anforderung
 M Veränderung = der Wandel, verdrängen, hervorbringen, verunsichern
-M Verantwortung = das Urteilsvermögen, haften für, bemängeln, die Anforderung
+M Verantwortung = das Urteilsvermögen, haften für, bemängeln
 D die Belegschaft = alle Beschäftigten eines Betriebs
 D haften = für einen Schaden rechtlich verantwortlich sein
 D bemängeln = etwas als Fehler oder Schwäche kritisieren
@@ -45,8 +45,8 @@ K Ich kann erweiterte Partizipialattribute verstehen und auflösen. = I can unde
 K Ich kann in einer Diskussion widersprechen und Kompromisse vorschlagen. = I can disagree and propose compromises.
 K Ich kann Kritik in einer formellen Mail höflich formulieren. = I can phrase criticism politely in a formal e-mail.
 L Reglementierte Berufe = Wer in Deutschland als Ärztin, Pflegefachmann oder Lehrerin arbeiten will, braucht eine staatliche Erlaubnis. Andere Berufe, etwa in der Informatik oder im Handel, sind nicht reglementiert: Hier darf man auch ohne Anerkennungsbescheid arbeiten. Das offizielle Portal heißt „Anerkennung in Deutschland“.
-M Verfahren = der Antragsteller, die Zuständigkeit, die Anerkennung, beglaubigt
-M Nachweis = die Kenntnisprüfung, die Anpassungsmaßnahme, gleichwertig
+M Verfahren = der Antragsteller, die Zuständigkeit, die Anerkennung
+M Nachweis = die Kenntnisprüfung, die Anpassungsmaßnahme, gleichwertig, beglaubigt
 M Beruf = die Zulassung, reglementiert, einen Beruf ausüben, unbesetzt
 D die Zulassung = die offizielle Erlaubnis, einen Beruf auszuüben
 D gleichwertig = von gleicher Qualität oder Bedeutung
@@ -152,7 +152,7 @@ K Ich kann die Glaubwürdigkeit einer Quelle beurteilen. = I can judge how credi
 K Ich kann Vermutungen und Zweifel sprachlich abstufen. = I can grade assumptions and doubt.
 K Ich kann in einer Gehaltsverhandlung argumentieren. = I can argue in a salary negotiation.
 K Ich kann eine Beschwerde mit rechtlichem Bezug verfassen. = I can write a complaint with a legal reference.
-L Presserat und Gegendarstellung = Zeitungen und Online-Medien orientieren sich in Deutschland am Pressekodex des Deutschen Presserats. Wer sich beschweren will, kann das dort kostenlos tun. Bei schweren Verstößen spricht der Presserat eine öffentliche Rüge aus.
+L Der Deutsche Presserat = Zeitungen und Online-Medien orientieren sich in Deutschland am Pressekodex des Deutschen Presserats. Wer sich beschweren will, kann das dort kostenlos tun. Bei schweren Verstößen spricht der Presserat eine öffentliche Rüge aus.
 M Verbreitung = verbreiten, auslösen, die Empörung, verschärfen
 M Täuschung = täuschen, hereinfallen auf, die Fälschung, die Anfälligkeit
 M Gegenmittel = die Quelle, die Richtigstellung, verpflichten, verringern
@@ -162,7 +162,7 @@ D die Empörung = starke Wut über ein Unrecht
 D die Anfälligkeit = die Neigung, leicht beeinflusst zu werden
 D verschärfen = strenger oder schlimmer machen
 D die Fälschung = etwas Unechtes, das echt wirken soll
-S Der Politiker / soll / das Zitat / nie / gesagt / haben
+S Der Politiker / soll / diesen Satz / nie / gesagt / haben
 S Das Foto / dürfte / schon / mehrere Jahre / alt / sein
 S Bis morgen / wird / sich / die Meldung / überall / verbreitet haben
 U Vermutlich ist das Bild gefälscht. > dürfte > Das Bild dürfte gefälscht sein.
@@ -190,7 +190,7 @@ K Ich kann eine Besprechung eröffnen, leiten und abschließen. = I can open, ru
 K Ich kann Daten aus einer Grafik in einen Text einbauen. = I can work chart data into a text.
 L Freiwillige Feuerwehr = In den meisten deutschen Gemeinden löschen keine Berufsfeuerwehrleute, sondern Freiwillige. Sie üben abends und lassen bei einem Einsatz ihre Arbeit liegen; der Arbeitgeber muss sie dafür freistellen. Nur größere Städte haben eine Berufsfeuerwehr.
 M Engagement = sich engagieren für, mitgestalten, erwerben, unentgeltlich
-M Verein = der Vorstand, die Ermäßigung, die Pauschale, vereinbaren
+M Verein und Geld = der Vorstand, die Ermäßigung, die Pauschale
 M Gesellschaft = der Zusammenhalt, die Spaltung, abwälzen auf, missbrauchen
 D der Zusammenhalt = das Gefühl und die Praxis, füreinander da zu sein
 D abwälzen auf = eine Last einem anderen aufdrücken
@@ -203,7 +203,7 @@ S Während / die einen / sich / langfristig binden, / bevorzugen / andere / kurz
 S Ungeachtet / der hohen Belastung / bleiben / viele / dem Verein / treu
 U Obwohl er wenig Zeit hat, hilft er mit. > dennoch > Er hat wenig Zeit, dennoch hilft er mit.
 U Sie hilft gern, aber ihr Bruder nicht. > wohingegen > Sie hilft gern, wohingegen ihr Bruder nicht gern hilft.
-U Weil die Vereine Geld brauchen, sammeln sie Spenden. > zumal > Die Vereine sammeln Spenden, zumal sie Geld brauchen.
+U Viele helfen gern mit, vor allem weil sie dabei neue Leute kennenlernen. > zumal > Viele helfen gern mit, zumal sie dabei neue Leute kennenlernen.
 U Trotz des Regens kamen viele Helfer. > obgleich > Obgleich es regnete, kamen viele Helfer.
 P Helfer gesucht = Ihr Verein braucht zehn neue Freiwillige. Halten Sie eine zweiminütige Werberede vor Studierenden und nehmen Sie einen Einwand vorweg.
 A Vielleicht denken Sie jetzt: …
@@ -226,8 +226,8 @@ K Ich kann mündlich Stellung nehmen. = I can state and defend a position orally
 K Ich kann ein überzeugendes Motivationsschreiben verfassen. = I can write a convincing letter of motivation.
 L Mindestens haltbar oder verbrauchen? = Das Mindesthaltbarkeitsdatum sagt nur, bis wann ein Produkt seine Eigenschaften sicher behält; danach ist es oft noch gut. Anders das Verbrauchsdatum, zum Beispiel auf Hackfleisch: Danach darf man das Produkt nicht mehr essen. Die gemeinnützigen Tafeln verteilen überschüssige Lebensmittel an Menschen mit wenig Geld.
 M Problem = die Verschwendung, die Entsorgung, das Treibhausgas, verleiten zu
-M Zu Hause = der Vorrat, das Mindesthaltbarkeitsdatum, verwerten
-M Gesellschaft = der/die Bedürftige, überschüssig, einwandfrei
+M Ware und Vorrat = der Vorrat, das Mindesthaltbarkeitsdatum, verwerten, einwandfrei
+M Spenden = der/die Bedürftige, überschüssig
 D die Entsorgung = das Wegbringen von Abfall
 D der Vorrat = was man zu Hause für später aufbewahrt
 D verwerten = etwas sinnvoll nutzen, statt es wegzuwerfen
@@ -271,7 +271,7 @@ D auskommen mit = genug haben, nicht mehr brauchen
 D die Einsicht = eine wichtige Erkenntnis
 D das Stadium = ein Abschnitt in einer Entwicklung
 S Infolge / des Schlafmangels / nimmt / die Konzentration / spürbar / ab
-S Innerhalb / weniger Tage / gewöhnt / sich / der Körper / um
+S Innerhalb / weniger Tage / stellt / sich / der Körper / um
 S Angesichts / dieser Befunde / sollte / die Schule / später / beginnen
 U Weil er krank war, fehlte er. > aufgrund > Aufgrund seiner Krankheit fehlte er.
 U Wenn man die Kosten bedenkt, ist das unklug. > angesichts > Angesichts der Kosten ist das unklug.
@@ -297,9 +297,9 @@ K Ich kann über nicht genutzte Möglichkeiten sprechen. = I can talk about miss
 K Ich kann in einem Projekt mit Verzug verhandeln. = I can negotiate when a project is delayed.
 K Ich kann in einem Forumsbeitrag Lösungen vorschlagen. = I can propose solutions in a forum post.
 L Repair-Cafés = In vielen Städten treffen sich Menschen in Repair-Cafés. Ehrenamtliche helfen dort, Toaster, Kleidung oder Fahrräder selbst zu reparieren; bezahlt wird meist nur eine Spende. Das erste Repair-Café entstand 2009 in Amsterdam.
-M Gerät = das Ersatzteil, verkleben, die Lebensdauer, die Reparierbarkeit
+M Gerät = das Ersatzteil, verkleben, die Lebensdauer, instand setzen
 M Umwelt = der Elektroschrott, schonen, die Umweltbelastung
-M Politik = der Zuschuss, nachweisen, instand setzen
+M Politik und Recht = der Zuschuss, nachweisen, zugänglich
 D das Ersatzteil = ein neues Stück für ein kaputtes Gerät
 D der Zuschuss = Geld, das jemand zu den Kosten dazugibt
 D nachweisen = mit Belegen zeigen, dass etwas stimmt
@@ -328,14 +328,14 @@ T Welches Gerät haben Sie zuletzt repariert statt ersetzt?
 T Was hätten Sie in Ihrem Leben gern anders gemacht?
 @ c1-land
 I Der Bus fährt zweimal am Tag, der nächste Arzt ist 20 Kilometer entfernt. Wie bleibt man auf dem Land mobil? Sie lesen über neue Ideen und lernen, Sätze so zu bauen, dass das Wichtige an der richtigen Stelle steht.
-K Ich kann Vor- und Nachteile von Lösungen vergleichen. = I can compare solutions.
+K Ich kann Vor- und Nachteile von Lösungen vergleichen. = I can compare the advantages and disadvantages of solutions.
 K Ich kann Informationen im Satz gezielt betonen. = I can place emphasis within a sentence.
 K Ich kann ein Gespräch in der Visastelle führen. = I can handle a visa interview.
 K Ich kann eine formelle Mitteilung mit Vorschlägen schreiben. = I can write a formal message with proposals.
 L Das Deutschlandticket = Mit dem Deutschlandticket fährt man seit Mai 2023 für einen monatlichen Festpreis in ganz Deutschland mit Bussen, Straßenbahnen und Regionalzügen. Im Fernverkehr, also im ICE und IC, gilt es in der Regel nicht. Wo selten ein Bus fährt, hilft es allerdings wenig.
-M Verkehr = die Anbindung, abstimmen auf, die Emission, die Lücke
+M Verkehr heute = die Anbindung, die Emission, die Lücke, die Unannehmlichkeit
 M Dorf = die Überalterung, die Teilhabe, die Genossenschaft
-M Lösung = erproben, beschleunigen, der Verzicht, die Unannehmlichkeit
+M Neue Lösungen = erproben, abstimmen auf, der Verzicht
 D erproben = in der Praxis testen
 D die Teilhabe = die Möglichkeit, am sozialen Leben mitzumachen
 D die Genossenschaft = ein Unternehmen, das seinen Mitgliedern gehört
@@ -347,7 +347,7 @@ S Entscheidend / ist, / dass / die Fahrpläne / aufeinander / abgestimmt / sind
 S Gefahren / wird / nur, / wenn / vorher / jemand / anruft
 U Ich habe das meinem Chef gestern gesagt. > Vorfeld: gestern > Gestern habe ich das meinem Chef gesagt.
 U Er ist mit dem Bus gestern zu spät gekommen. > te-ka-mo-lo > Er ist gestern mit dem Bus zu spät gekommen.
-U Wir haben über das Problem lange gesprochen. > Ausklammerung > Wir haben lange gesprochen über das Problem.
+U Er hat in diesem Jahr mehr als im letzten Jahr gearbeitet. > Ausklammerung von „als …“ > Er hat in diesem Jahr mehr gearbeitet als im letzten Jahr.
 U Man braucht vor allem Geduld. > Was … > Was man vor allem braucht, ist Geduld.
 P Dorfgespräch = Ihre Gemeinde hat Geld für ein Projekt: Rufbus, Mitfahrbank oder Leihautos. Wählen Sie eines und verteidigen Sie es.
 A Was wir vor allem brauchen, ist …
@@ -371,7 +371,7 @@ K Ich kann in einer Erörterung Maßnahmen bewerten. = I can evaluate measures i
 L Arzt und Apotheke = Antibiotika bekommt man in Deutschland nur auf Rezept in der Apotheke. Gesetzlich Versicherte erhalten das Rezept inzwischen meist elektronisch über ihre Gesundheitskarte. Nachts und sonntags hat immer eine Apotheke in der Umgebung Notdienst.
 M Medizin = der Wirkstoff, verschreiben, verabreichen, die Verordnung
 M Bakterien = der Erreger, die Resistenz, sich vermehren, das Erbgut
-M Forschung = der Fortschritt, der Anreiz
+M Forschung = der Fortschritt, der Anreiz, lukrativ
 D der Erreger = ein Bakterium oder Virus, das krank macht
 D der Wirkstoff = die Substanz im Medikament, die hilft
 D verabreichen = jemandem ein Medikament geben
@@ -382,8 +382,8 @@ S Antibiotika / wirken / gegen Bakterien, / nicht aber / gegen Viren
 S Je öfter / ein Mittel / eingesetzt wird, / desto schneller / entstehen / Resistenzen
 S Neue Wirkstoffe / zu entwickeln, / lohnt sich / für viele Firmen / kaum
 U Man kann das nicht verstehen. > un- … -lich > Das ist unverständlich.
-U ein Mittel, das gegen Bakterien wirkt > -wirksam > ein gegen Bakterien wirksames Mittel
-U Die Kosten werden kleiner. > ver- (Verb zu „klein“) > Die Kosten verkleinern sich. / Die Kosten verringern sich.
+U ein Mittel, das gegen Bakterien wirkt > wirksam > ein gegen Bakterien wirksames Mittel
+U Der Abstand wird größer. > ver- (Verb zu „groß“) > Der Abstand vergrößert sich.
 U die Entwicklung von Medikamenten > Kompositum > die Medikamentenentwicklung
 P Im Wartezimmer = Ein Freund will gegen seine Erkältung übrig gebliebene Antibiotika nehmen. Erklären Sie ihm, warum das keine gute Idee ist.
 A Das Problem dabei ist, dass …
@@ -404,10 +404,10 @@ K Ich kann Argumente für lebenslanges Lernen darstellen. = I can present argume
 K Ich kann komplexe Relativsätze bilden. = I can form complex relative clauses.
 K Ich kann mein Berufsfeld Fachleuten erklären. = I can explain my field to experts.
 K Ich kann zu einem Gutachten Stellung nehmen. = I can respond to an expert report.
-L Volkshochschule und Bildungsurlaub = Volkshochschulen bieten fast überall günstige Kurse an, von Buchhaltung bis Portugiesisch. In den meisten Bundesländern haben Beschäftigte außerdem Anspruch auf Bildungsurlaub: meist fünf bezahlte Tage im Jahr für einen anerkannten Kurs. In Bayern und Sachsen gab es diesen Anspruch lange nicht.
+L Volkshochschule und Bildungsurlaub = Volkshochschulen bieten fast überall günstige Kurse an, von Buchhaltung bis Portugiesisch. In den meisten Bundesländern haben Beschäftigte außerdem Anspruch auf Bildungsurlaub: meist fünf bezahlte Tage im Jahr für einen anerkannten Kurs. In Sachsen gilt seit 2027 ein Anspruch auf drei Tage; in Bayern gibt es keinen.
 M Lernen = das Vorwissen, anknüpfen an, das Muster
-M Beruf = die Beschäftigungsfähigkeit, die Notwendigkeit, sich auszahlen
-M Bedingungen = die Voraussetzung, das Auslaufmodell
+M Beruf = die Beschäftigungsfähigkeit, das Auslaufmodell, sich auszahlen
+M Bedingungen = die Voraussetzung, die Notwendigkeit
 D das Vorwissen = was man über ein Thema schon weiß
 D anknüpfen an = etwas Bekanntes fortsetzen
 D die Voraussetzung = was vorhanden sein muss, damit etwas möglich ist

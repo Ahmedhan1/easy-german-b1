@@ -1,3 +1,4 @@
+import type { Language } from "../../../shared/languages";
 import type { LessonKeeper } from "../lessons/lessons";
 import type { NewWord } from "../lessons/vocabulary";
 
@@ -7,6 +8,25 @@ export type PageName = (typeof PAGES)[number];
 export const isPage = (name: string | undefined): name is PageName => PAGES.includes(name as PageName);
 
 type Translated = [german: string, arabic: string, english: string];
+/** An explanation in the languages of the page. */
+export type Why = [arabic: string, english: string, german: string];
+
+/** Exam training: one part of an examination with our own text. */
+export interface ExamTask {
+  /** words and sentences: gaps in a text; people: who says it; listen and notes: the text is heard. */
+  k: "words" | "sentences" | "people" | "listen" | "notes";
+  /** The part of the examination it is built like. */
+  like: string;
+  t: string;
+  min: number;
+  /** The text; [1] is the first gap. */
+  p: string[];
+  /** Sentences or persons with their letter. */
+  b: [letter: string, text: string][];
+  who: Record<string, string>;
+  lines: [speaker: string, text: string][];
+  q: [label: string, options: string[], right: number, why: Why][];
+}
 
 /** A chapter as tools/c1_ebook.py writes it. */
 export interface Chapter {
@@ -26,16 +46,18 @@ export interface Chapter {
   vid: [id: string, title: string, seconds: number][];
   /** Life in Germany: title and text. */
   L: [string, string];
-  /** Gaps: the text before, the word, the text after, the wrong words. */
-  gap: [string, string, string, string[]][];
+  /** Gaps: the text before, the word, the text after, the wrong words, what the word means. */
+  gap: [string, string, string, string[], Why][];
   /** Words to sort: the name of a group and its words. */
   M: [string, string[]][];
   /** Words and their meaning in German. */
   D: [string, string][];
   /** Sentences in parts, in the right order. */
   S: string[][];
-  /** Sentences to rephrase: the sentence, what to use, the solution. */
-  U: [string, string, string][];
+  /** Sentences to rephrase: the sentence, what to use, the solution, why it looks like that. */
+  U: [string, string, string, Why][];
+  /** Some chapters train a part of an examination. */
+  E?: ExamTask;
   /** Quick questions and their answers. */
   Q: [string, string][];
   /** The speaking task, useful phrases, and what to look at afterwards. */
@@ -55,9 +77,9 @@ export interface Chapter {
     de: string;
     ar: string;
     en: string;
-    r: { ar: string; en: string };
+    r: { ar: string; en: string; de: string };
     f: string[][];
-    x: [wrong: string, right: string, arabic: string, english: string][];
+    x: [wrong: string, right: string, arabic: string, english: string, german: string][];
   };
   h: {
     id: string;
@@ -67,6 +89,9 @@ export interface Chapter {
     words?: Translated[];
   };
 }
+
+/** An explanation in the language of the page. */
+export const whyIn = ([ar, en, de]: Why, language: Language) => ({ ar, en, de })[language];
 
 /** The best score of each page of a chapter, when it was finished and when it was last worked on. */
 export interface ChapterProgress {
@@ -118,13 +143,13 @@ export function mixedParts(keeper: Pick<LessonKeeper, "shuffled">, parts: string
 const ALSO_RIGHT = new Set([
   "Versiegelte Flächen lassen sich wieder nur mit großem Aufwand öffnen",
   "Das Regenwasser ist vor Ort möglichst zu speichern",
-  "Der Politiker soll nie das Zitat gesagt haben",
+  "Der Politiker soll nie diesen Satz gesagt haben",
   "Bis morgen wird die Meldung sich überall verbreitet haben",
   "Während sich die einen langfristig binden, bevorzugen andere kurze Projekte",
   "Ungeachtet der hohen Belastung bleiben dem Verein viele treu",
   "Die Politik sollte wirksame Maßnahmen endlich ergreifen",
   "Infolge des Schlafmangels nimmt spürbar die Konzentration ab",
-  "Innerhalb weniger Tage gewöhnt der Körper sich um",
+  "Innerhalb weniger Tage stellt der Körper sich um",
   "Man hätte auch den Akku verschrauben können",
   "Auf das Auto verzichten können nur wenige auf dem Land",
   "Gefahren wird nur, wenn jemand vorher anruft",

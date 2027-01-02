@@ -170,7 +170,7 @@ function openedBook({ band, data, updated }: FileRows[2][number]) {
 /** The parts of a chapter in the C1 book of the app. */
 const PARTS_OF_CHAPTER: Record<string, string> = {
   ...{ start: "Start", text: "Lesen und Hören", words: "Wörter", gram: "Grammatik", ex: "Übungen" },
-  ...{ speak: "Sprechen und Schreiben", memo: "Meine Meinung", write: "Schreibaufgabe" },
+  ...{ speak: "Sprechen und Schreiben", memo: "Meine Meinung", write: "Schreibaufgabe", exam: "Prüfungstraining" },
 };
 /** The C1 book inside the app, as one more opened book. */
 function bookOfApp(learn: Record<string, unknown>) {

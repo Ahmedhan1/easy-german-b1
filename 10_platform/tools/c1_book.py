@@ -11,6 +11,7 @@ import io, json, random, re, subprocess, sys, tempfile
 from pathlib import Path
 from PIL import Image
 from pdf_books import LV, PUB, R, e, pdf
+from c1_ebook import whys
 ROOT = R.parent; FT = ROOT / "04_design" / "fonts"; IC = ROOT / "03_assets" / "icons"
 J = lambda f: json.loads((LV / "C1" / f"{f}.json").read_text(encoding="utf-8"))
 AB = "abcdefg"
@@ -94,8 +95,8 @@ def art(w):
 POS = r"(Adjektiv|Adverb|Verb|Partizip|Präposition|Konjunktion|Pronomen|Partikel|Ausdruck|Phrase|Artikelwort|trennbar)"
 def book(vol):
     T, G, H, W, S = J("reading")["texts"], J("grammar")["topics"], J("listening")["items"], J("writing")["tasks"], J("speaking")["units"]
-    LEX = json.loads((LV / "common" / "reading.json").read_text(encoding="utf-8"))["lex"]; X = extra()
-    T, G, H = T[:12], G[:12], H[:12]   # later texts and recordings are extra practice in the app
+    LEX = json.loads((LV / "common" / "reading.json").read_text(encoding="utf-8"))["lex"]; X = extra(); WHY = whys()
+    T, G, H, W, S = (L[:12] for L in (T, G, H, W, S))   # later texts, recordings and mediation tasks are extra practice in the app
     assert len(T) == len(G) == len(H) == len(W) == len(S) == 12 and all(t["id"] in X for t in T)
     test = J("exams")["tests"]["C1"][vol - 1]; ch = range(1, 7) if vol == 1 else range(7, 13)
     B, KEY, words, pages, toc = [], [], {}, [], []
@@ -152,7 +153,7 @@ def book(vol):
         inner, A = "", []
         for i, q in enumerate([x for x in g["q"] if x.get("t", "mc") == "mc"], 1): op, a = shuf(q["o"], q["a"]); inner += mc(i, q["q"], op); A.append(f"{i}{AB[a]}")
         o += ue("Formen und Bedeutung", "GRAMMATIK", "Was ist richtig?", "Choose.", inner, " · ".join(A))
-        o += ue("Umformen", "GRAMMATIK", "Formen Sie die Sätze um.", "Rewrite the sentences with the word in brackets.", "".join(f'<div class="q">{i}. {e(a)} <b>({e(b)})</b><div class="ln"></div></div>' for i, (a, b, _) in enumerate(x["U"], 1)), " · ".join(f"{i} {e(c)}" for i, (_, _, c) in enumerate(x["U"], 1)))
+        o += ue("Umformen", "GRAMMATIK", "Formen Sie die Sätze um.", "Rewrite the sentences with the word in brackets.", "".join(f'<div class="q">{i}. {e(a)} <b>({e(b)})</b><div class="ln"></div></div>' for i, (a, b, _) in enumerate(x["U"], 1)), "".join(f'<div>{i} {e(c)} <span class="ar" dir="rtl" style="display:block;color:#555">{e(y[0])}</span></div>' for i, ((_, _, c), y) in enumerate(zip(x["U"], WHY[t["id"]]["W"]), 1)))
         inner = ""
         for i, y in enumerate(x["S"], 1): z = y[:]; rnd.shuffle(z); inner += f'<div class="q">{i}. <div class="ch">' + "".join(f"<span>{e(q)}</span>" for q in z) + '</div><div class="ln"></div></div>'
         o += ue("Sätze bauen", "SATZBAU", "Bilden Sie Sätze.", "Build sentences.", inner, " · ".join(f"{i} {e(' '.join(y))}{'' if y[-1][-1] in '.!?' else '.'}" for i, y in enumerate(x["S"], 1)))
