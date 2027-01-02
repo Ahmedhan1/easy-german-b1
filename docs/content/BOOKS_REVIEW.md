@@ -125,11 +125,13 @@ Publish the books site before the website. 32 of the new recordings are on the b
 
 | Book, chapter, point | Fault | Now |
 |---|---|---|
-| 13, 15, g1 | after *alles* and *nichts* the relative word was given as *das* | *was* after alles/nichts; *das* or *was* after etwas |
+| 13, 15, g1 | after *alles* and *nichts* the relative word was given as *das* (the German was already mended in `book_grammar.json`; the Arabic still had it) | *was* after alles/nichts; *das* or *was* after etwas |
 | 13, 1, g2 | the title names *je … desto*, the text did not explain it; the only example for als + clause was hard to follow | both have a clear example |
 | 14, 5, g1 | the wrong form shown as a warning does not exist ("hätte haben würde") | "wenn ich Angst haben würde" |
 | 15, 5, g2 | *das Grüezi* given as a diminutive | removed |
 | 15, 2, g2 | *nach Frankreich* listed as accusative | only *in die Schweiz* = in + accusative |
 | 16, 16, g1 | *Schleimbeutelentzündung* given as an example with a linking letter | named as a word without one |
+
+One film question (book 13, chapter 14, question 2) began three seconds late because its correction never took effect; mended in `book_views.json`.
 
 The explanations reach the live books only with the upload of `dabei:/band12` to `dabei:/band16` (`build_i18n.py --upload`), which is a step of the release.
