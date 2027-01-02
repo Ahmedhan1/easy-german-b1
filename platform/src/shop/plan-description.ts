@@ -49,9 +49,9 @@ const BOOKS: Texts = {
   de: "Interaktive Bücher für deine Stufen: Video, Audio mit Text und Übungen",
 };
 const C1_BOOKS: Texts = {
-  ar: "كتابا C1.1 وC1.2 (PDF): 12 وحدة مصوّرة مع الحلول ونصوص الاستماع",
-  en: "Two C1 books (PDF): 12 illustrated units with answers and transcripts",
-  de: "Zwei C1-Bücher (PDF): 12 bebilderte Kapitel mit Lösungen und Hörtexten",
+  ar: "3 كتب C1 (PDF): 16 وحدة مصوّرة مع الحلول ونصوص الاستماع",
+  en: "Three C1 books (PDF): 16 illustrated units with answers and transcripts",
+  de: "Drei C1-Bücher (PDF): 16 bebilderte Kapitel mit Lösungen und Hörtexten",
 };
 const HOMEWORK: Texts = {
   ar: "واجبات بتصحيح فوري مع شرح الخطأ، وامتحان نهاية المستوى بشهادة برقم تحقق",

@@ -2,7 +2,7 @@
 """Build the dabei Deutsch extra layer for the books (private: this folder is NOT copied to the public deploy repo).
 
 Outputs (JSON), uploaded to KV BOOKS only under NEW keys (never pack:* or asset:*):
-  dabei:/band<N>        explanations of one book in Arabic (ar) and German (de), map grammar point -> Grammar Compass
+  dabei:/band<N>        explanations of one book in Arabic (ar) and German (de), and in English (en) where the book itself explains in German (B2), map grammar point -> Grammar Compass
                         topic (k), the compass text of those topics as fallback (kx) and the native-speaker videos (vids)
   dabei:videos          all videos per compass topic (the admin can override them in the platform: settings "videos")
   dabei:kompass:<LEVEL> Grammar Compass of one level (A1, A2, B1, B2), with the chapters that use each topic
@@ -11,6 +11,7 @@ Sources:
   ar/band<N>.txt   lines "T kap ¦ title", "O kap:i ¦ goal", "G kap:gid ¦ title ¦ explanation ¦ pitfall"
   ar/vocab_<L>.tsv "de<TAB>en<TAB>ar" (word meanings in Arabic, keyed by the German word and its English meaning)
   de/band<N>.txt   same format as ar/ (German explanations; T and O lines are optional: the book has title_de and goals in German)
+  en/band<N>.txt   G lines only, for the B2 books (their own explanations are German; words and titles have English in the book)
   de/vocab_<L>.tsv "de<TAB>en<TAB>Erklärung auf Deutsch"
   videos.txt       "topic ¦ YouTube id ¦ channel ¦ title ¦ length" (videos by native German teachers, checked: embeddable)
   kompass/<L>.txt  topics (see the header of A1.txt); kompass/<L>.de.txt the German explanation of each topic
@@ -317,14 +318,18 @@ def main():
         B = books[n]
         L = B["book"]["code"][:2]
         ov = {"v": 2}
-        for lg in ("ar", "de"):
+        for lg in ("ar", "de", "en"):
             p = os.path.join(HERE, lg, f"band{n}.txt")
             if not os.path.exists(p):
                 continue
             t, o, g = parse_band(p)
             miss = check_overlay(n, B, t, o, g)
-            if lg == "de":   # titles and goals exist in German in the book itself
+            if lg != "ar":   # titles and goals exist in German and English in the book itself
                 miss = [x for x in miss if x[0] == "G"]
+            if lg == "en":
+                if t or o or miss: raise SystemExit(f"band {n} en: only G lines, one for every grammar point: {miss[:6]}")
+                ov["en"] = {"g": g}
+                print(f"band {n} ({B['book']['code']}) en: {len(g)} grammar"); continue
             voc_all = parse_vocab(os.path.join(HERE, lg, f"vocab_{L}.tsv"))
             voc = {}
             vmiss = 0

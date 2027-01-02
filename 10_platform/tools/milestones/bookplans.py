@@ -8,25 +8,25 @@ import plans as P, render as RD
 Lang, BK, APP, D = P.Lang, P.BK, P.APP, P.D; ROOT = D.parents[2]; PUB = D.parents[1] / "public"
 SRC = (PUB / "_worker.js").read_text(encoding="utf-8"); SHOP = {int(a): (b, c) for a, b, c in re.findall(r'\[(\d+), "([ABC]\d\.\d)", "([^"]+)", \d+\]', SRC[SRC.index("const SHOP_BOOKS"):][:2600])}
 COVER = lambda n: ROOT / f"05_digital/scale/dist/band{n}/img/cover.jpg"
-def c1():   # chapter titles, first pages and focus from the table of contents of the two C1 books
+def c1():   # chapter titles, first pages and focus from the table of contents of the three C1 books
     o = []
-    for b in (1, 2):
+    for b in (1, 2, 3):
         t = subprocess.run(["pdftotext", "-layout", "-f", "2", "-l", "3", str(PUB / f"learn/lv/C1/book-c1-{b}.pdf"), "-"], capture_output=True, text=True).stdout; c = None
         for l in t.split("\n"):
             m = re.match(r"\s*(\d+)\s{2,}(\S.*?)\s{3,}(\d+)\s*$", l); g = re.match(r"\s*Grammatik\s+(.+)", l)
             if m: c = [b, int(m[1]), m[2], int(m[3]), ""]; o.append(c)
             elif g and c: c[4] = g[1].strip()
-    assert [x[1] for x in o] == list(range(1, 13)), o
+    assert [x[1] for x in o] == list(range(1, 17)), o
     return o
 DAY = lambda T, i: T(f"أسبوع {i // 5 + 1} · يوم {i % 5 + 1}", f"Week {i // 5 + 1} · day {i % 5 + 1}", f"Woche {i // 5 + 1} · Tag {i % 5 + 1}")
 def cover(T, title, sub, img, facts): return ("cover", {"badge": T("خطة طريق الكتب", "Book milestone plan", "Meilensteinplan für die Bücher"), "title": title, "sub": T(*sub), "img": img, "facts": [(a, T(*b)) for a, b in facts]})
 
 def adults(T):
     CH = [c for v in P.TOC.values() for c in v if f"{c[0]}/{c[2]}" not in P.OFF]; C1 = c1(); o = []; lvl = None
-    per = {l: len([c for c in CH if c[1].startswith(l)]) for l in ("A1", "A2", "B1", "B2")}; per["C1"] = 12
+    per = {l: len([c for c in CH if c[1].startswith(l)]) for l in ("A1", "A2", "B1", "B2")}; per["C1"] = 16
     wk = lambda n, k: str(-(-n // k))
-    o += [cover(T, T("كتب الكبار\nA1 → C1", "Books for adults\nA1 → C1", "Bücher für Erwachsene\nA1 → C1"), ("25 كتابًا: ماذا تقرأ كل يوم، ومتى تنتهي", "25 books: what to read each day and when you finish", "25 Bücher: was du jeden Tag machst und wann du fertig bist"), "learn/img/gen/s-b1-planen.webp", [("25", ("كتابًا", "books", "Bücher")), (str(sum(per.values())), ("فصلًا في الخطة", "chapters in the plan", "Kapitel im Plan")), ("45", ("دقيقة لكل فصل", "minutes a chapter", "Minuten pro Kapitel")), ("5", ("أيام في الأسبوع", "days a week", "Tage pro Woche"))]),
-        ("h1", T("كيف تذاكر من الكتاب؟", "How to study with the book", "So lernst du mit dem Buch")), ("p", T("الفصل الواحد فيديو حقيقي من ألمانيا مع نصه وكلماته وقواعده وتمارينه. من A1 إلى B2 الكتاب موجود بنسختين: تفاعلي على الموقع، وPDF للطباعة. كتابا C1 نسخة PDF.", "Each chapter is a real video from Germany with its text, words, grammar and exercises. From A1 to B2 every book is interactive on the site and also a PDF. The two C1 books are PDFs.", "Jedes Kapitel ist ein echtes Video aus Deutschland mit Text, Wörtern, Grammatik und Übungen. Von A1 bis B2 gibt es jedes Buch interaktiv und als PDF. Die zwei C1-Bücher sind PDFs.")),
+    o += [cover(T, T("كتب الكبار\nA1 → C1", "Books for adults\nA1 → C1", "Bücher für Erwachsene\nA1 → C1"), ("26 كتابًا: ماذا تقرأ كل يوم، ومتى تنتهي", "26 books: what to read each day and when you finish", "26 Bücher: was du jeden Tag machst und wann du fertig bist"), "learn/img/gen/s-b1-planen.webp", [("25", ("كتابًا", "books", "Bücher")), (str(sum(per.values())), ("فصلًا في الخطة", "chapters in the plan", "Kapitel im Plan")), ("45", ("دقيقة لكل فصل", "minutes a chapter", "Minuten pro Kapitel")), ("5", ("أيام في الأسبوع", "days a week", "Tage pro Woche"))]),
+        ("h1", T("كيف تذاكر من الكتاب؟", "How to study with the book", "So lernst du mit dem Buch")), ("p", T("الفصل الواحد فيديو حقيقي من ألمانيا مع نصه وكلماته وقواعده وتمارينه. من A1 إلى B2 الكتاب موجود بنسختين: تفاعلي على الموقع، وPDF للطباعة. كتب C1 الثلاثة نسخة PDF.", "Each chapter is a real video from Germany with its text, words, grammar and exercises. From A1 to B2 every book is interactive on the site and also a PDF. The three C1 books are PDFs.", "Jedes Kapitel ist ein echtes Video aus Deutschland mit Text, Wörtern, Grammatik und Übungen. Von A1 bis B2 gibt es jedes Buch interaktiv und als PDF. Die drei C1-Bücher sind PDFs.")),
         ("table", [T("الدقائق", "Minutes", "Minuten"), T("الخطوة", "Step", "Schritt")], [["{{" + m + "}}", T(*x)] for m, *x in (("0–10", "شاهد الفيديو بدون نص. ماذا فهمت؟", "Watch without the text. What did you understand?", "Video ohne Text ansehen. Was hast du verstanden?"), ("10–20", "شاهده مع النص، واضغط على الكلمات الجديدة.", "Watch with the text and tap new words.", "Mit Text ansehen und neue Wörter antippen."), ("20–30", "اقرأ القاعدة، وحل أول تمرينين.", "Read the grammar and do two exercises.", "Grammatik lesen und zwei Übungen machen."), ("30–40", "أكمل التمارين، وراجع الحلول.", "Finish the exercises and check the answers.", "Übungen fertig machen, Lösungen prüfen."), ("40–45", "تكلّم دقيقة عن موضوع الفصل وسجّل صوتك.", "Speak for one minute about the topic and record it.", "Eine Minute zum Thema sprechen und aufnehmen."))], [2, 12]),
         ("photos", [COVER(1), COVER(6), COVER(21), COVER(12)]),
         ("h1", T("متى أنتهي؟", "When will I finish?", "Wann bin ich fertig?")), ("table", [T("المستوى", "Level", "Niveau"), T("الفصول", "Chapters", "Kapitel"), T("هادئ: 3 في الأسبوع", "Easy: 3 a week", "Ruhig: 3 pro Woche"), T("عادي: 5 في الأسبوع", "Normal: 5 a week", "Normal: 5 pro Woche"), T("سريع: 7 في الأسبوع", "Fast: 7 a week", "Schnell: 7 pro Woche")], [[l, str(n)] + ([T.j(f"{wk(n, k)} أسبوعًا" if int(wk(n, k)) > 10 else f"{wk(n, k)} أسابيع", f"{wk(n, k)} weeks", f"{wk(n, k)} Wochen") for k in (3, 5, 7)] if l != "C1" else [T.j("12 أسبوعًا (فصل كل أسبوع)", "12 weeks (one a week)", "12 Wochen (eins pro Woche)"), "–", "–"]) for l, n in per.items()], [3, 3, 5, 5, 5]),
@@ -40,7 +40,7 @@ def adults(T):
         o += [("img", COVER(n), "", 42), ("table", HD, R, [4, 12, 2]),
             ("note", "🏁 " + T(f"**محطة {code}:** أنهيت {len(rows)} فصلًا. راجع كلماتك من البطاقات، ثم تكلّم دقيقتين عن أحب فصل إليك." if len(rows) > 10 else f"**محطة {code}:** أنهيت {len(rows)} فصول. راجع كلماتك من البطاقات، ثم تكلّم دقيقتين عن أحب فصل إليك.", f"**Milestone {code}:** {len(rows)} chapters done. Review your word cards, then speak for two minutes about your favourite chapter.", f"**Meilenstein {code}:** {len(rows)} Kapitel geschafft. Wortkarten wiederholen, dann zwei Minuten über dein Lieblingskapitel sprechen."))]
     o += [("h1", T.j("المستوى C1", "Level C1", "Niveau C1"), True), ("p", "🎯 " + T(*P.CAN["C1"])), ("p", T("فصول C1 أطول: خصّص أسبوعًا لكل فصل. يوم للنص، ويوم للكلمات والقواعد، ويوم للاستماع، ويوم للكلام، ويوم للكتابة.", "C1 chapters are longer: one week each. One day each for the text, words and grammar, listening, speaking and writing.", "C1-Kapitel sind länger: eine Woche pro Kapitel. Je ein Tag für Text, Wörter und Grammatik, Hören, Sprechen und Schreiben."))]
-    for b, t in ((1, "Arbeit, Stadt & Gesellschaft"), (2, "Umwelt, Gesundheit & Bildung")):
+    for b, t in ((1, "Arbeit, Stadt & Gesellschaft"), (2, "Umwelt, Gesundheit & Bildung"), (3, "Zusammenleben, Mobilität & Lernen")):
         o += [("h2", f"C1.{b} · {{{{{t}}}}} · PDF"), ("table", [T("الأسبوع", "Week", "Woche"), T("الفصل والقواعد", "Chapter and grammar", "Kapitel und Grammatik"), T("صفحة", "Page", "Seite"), T("تم", "Done", "Fertig")], [[str(c[1]), f"[[{c[2]}|{APP}#mybooks]]\n{{{{{c[4]}}}}}", str(c[3]), "☐"] for c in C1 if c[0] == b], [2, 12, 2, 2])]
     o += [("photos", [f"learn/img/gen/c1-w{i}.webp" for i in (1, 3, 8)])] + P.certs(T, ["C1"])
     return o

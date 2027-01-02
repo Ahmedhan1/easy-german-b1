@@ -1,0 +1,204 @@
+# Speaking and writing of the third C1 book (chapters 13–16) and its practice test; only for the printed book (tools/c1_book.py). Everything else comes from the lessons and c1_ebook.txt.
+# S title | kind of task · T the speaking task: German ¦ Arabic · V preparation, steps separated by / · R phrase: German ¦ Arabic ¦ English · N speaker = name · H speaker = line of the model dialogue · C check
+# W kind of writing task | minutes | fewest–most words · P point of the task · A the writing task in Arabic · F phrase for writing · K check · M paragraph of the model text
+# ? practice test: question = right answer | wrong | wrong
+@ c1-pflege
+S Beratungsgespräch: Hilfe für die Mutter | Übung · Sprechen C1 (Beratungsgespräch)
+T Ihre Mutter ist 78, lebt allein und kommt seit einem Sturz im Alltag nicht mehr gut zurecht. Sprechen Sie mit einer Beraterin: Schildern Sie die Lage, fragen Sie nach Möglichkeiten und vereinbaren Sie den nächsten Schritt. ¦ والدتك عمرها 78 سنة وتعيش وحدها، ومنذ أن وقعت لم تعد تدبّر أمورها اليومية بسهولة. تحدّث مع مستشارة: اشرح الوضع، واسأل عن الإمكانات، واتفقا على الخطوة التالية.
+V Lage schildern / eigene Grenzen nennen / nach Leistungen fragen / nächsten Schritt festhalten
+R Auf Dauer lässt sich das so nicht durchhalten. ¦ لا يمكن الاستمرار على هذا الحال طويلًا. ¦ This can't go on like this in the long run.
+R Was müsste ich tun, um … zu beantragen? ¦ ماذا عليّ أن أفعل لأقدّم طلبًا للحصول على …؟ ¦ What would I have to do to apply for …?
+R Wovon hängt es ab, ob …? ¦ علامَ يتوقف الأمر إن كان …؟ ¦ What does it depend on whether …?
+R Habe ich Sie richtig verstanden, dass …? ¦ هل فهمتُ كلامك صحيحًا: …؟ ¦ Did I understand you correctly that …?
+R Könnte in der Zwischenzeit schon …? ¦ هل يمكن في هذه الأثناء أن …؟ ¦ In the meantime, could … already …?
+R Damit haben Sie mir wirklich weitergeholfen. ¦ لقد ساعدتِني بهذا حقًا. ¦ That has really helped me.
+N B = Beraterin
+N S = Sie
+H B = Guten Tag. Was kann ich denn für Sie tun?
+H S = Guten Tag. Es geht um meine Mutter. Sie ist 78 und lebt allein. Bisher ist sie gut zurechtgekommen, aber seit ihrem Sturz im Herbst schafft sie den Haushalt nicht mehr.
+H B = Das tut mir leid. Wer kümmert sich denn im Moment um sie?
+H S = Vor allem ich, neben der Arbeit. Meine Geschwister wohnen ja alle weit weg. Ich mache das gern, aber auf Dauer lässt sich das so nicht durchhalten.
+H B = Das kann ich gut verstehen. Haben Sie schon einen Pflegegrad beantragt?
+H S = Nein. Ich dachte, das lohnt sich erst, wenn jemand nicht mehr aufstehen kann.
+H B = Das glauben viele, es stimmt aber nicht. Entscheidend ist, wie selbstständig jemand im Alltag noch ist. Stellen Sie den Antrag doch gleich in dieser Woche bei der Pflegekasse.
+H S = Und was passiert danach?
+H B = Eine Gutachterin oder ein Gutachter besucht Ihre Mutter zu Hause. Schreiben Sie vorher am besten eine Woche lang auf, wobei sie Hilfe braucht.
+H S = Könnte in der Zwischenzeit schon ein Pflegedienst kommen?
+H B = Das lässt sich schon organisieren. Ob und in welcher Höhe die Kosten übernommen werden, hängt allerdings vom Pflegegrad ab.
+H S = Gut, dann stelle ich zuerst den Antrag und melde mich, sobald der Termin feststeht. Damit haben Sie mir wirklich weitergeholfen.
+C Ich habe die Lage genau beschrieben.
+C Der nächste Schritt ist klar.
+W Übung im Format C1 · Leserbrief | 60 | 180–220
+P Geben Sie die Behauptung der Zeitung wieder.
+P Nehmen Sie Stellung und begründen Sie Ihre Meinung.
+P Nennen Sie ein Beispiel.
+P Machen Sie einen Vorschlag.
+A كتبت صحيفة: «رعاية كبار السن شأن الأسرة لا شأن الدولة». اكتب رسالة إلى الصحيفة (نحو 200 كلمة): انقل هذا الرأي، وعبّر عن موقفك، واذكر مثالًا، وقدّم اقتراحًا.
+F In Ihrem Artikel behaupten Sie, … sei …
+F Dieser Satz klingt vernünftig, geht aber an der Wirklichkeit vorbei.
+F Ich weiß, wovon ich spreche: …
+F … sind keine Gegner, sondern aufeinander angewiesen.
+F Ich schlage deshalb vor, dass …
+K Behauptung in indirekter Rede
+K klare Stellungnahme mit Begründung
+K Beispiel aus dem Alltag
+K ein Vorschlag, den man umsetzen kann
+K Anrede und Gruß, Absätze
+M Sehr geehrte Damen und Herren,
+M in Ihrem Artikel vom Montag behaupten Sie, Pflege sei Sache der Familie, nicht des Staates. Dieser Satz klingt vernünftig, geht aber an der Wirklichkeit vorbei.
+M Natürlich möchten die meisten Menschen am liebsten von ihren Angehörigen versorgt werden. Das geschieht ja auch: Der größte Teil der Pflege findet zu Hause statt. Doch viele Familien wohnen über das ganze Land verstreut, und kaum jemand kann es sich leisten, jahrelang auf sein Einkommen zu verzichten.
+M Ich weiß, wovon ich spreche: Meine Tante hat fünf Jahre lang ihren kranken Mann gepflegt, Tag und Nacht, ohne einen einzigen freien Tag. Am Ende war sie selbst krank. Erst als morgens und abends ein Pflegedienst kam, hatte sie wieder Kraft, nicht nur seine Pflegerin, sondern auch seine Frau zu sein.
+M Familie und Staat sind daher keine Gegner, sondern aufeinander angewiesen. Wer Angehörige entlastet, ersetzt die Familie nicht, sondern stärkt sie.
+M Ich schlage deshalb vor, dass jede Gemeinde eine feste Anlaufstelle einrichtet, die berät, Anträge erklärt und kurzfristig eine Vertretung vermittelt. Das kostet Geld, gewiss. Teurer wird es aber, wenn auch noch die Pflegenden ausfallen.
+M Mit freundlichen Grüßen
+M Samira Lang
+@ c1-ankommen
+S Gespräch unter Kolleginnen und Kollegen: Bleiben oder gehen? | Übung · Sprechen C1 (persönliches Gespräch)
+T Eine Kollegin ist vor drei Monaten nach Deutschland gezogen und überlegt, wieder zurückzugehen. Hören Sie zu, fragen Sie nach, erzählen Sie von eigenen Erfahrungen und machen Sie einen konkreten Vorschlag. ¦ زميلة لك انتقلت إلى ألمانيا قبل ثلاثة أشهر وتفكّر في العودة. استمع إليها، واطرح عليها أسئلة، واحكِ عن تجربتك، وقدّم اقتراحًا محددًا.
+V zuhören und nachfragen / eigene Erfahrung / Vorschlag / Verabredung
+R Woran liegt es denn? ¦ وما السبب يا ترى؟ ¦ What is the reason, then?
+R Das kenne ich gut. Ich musste mich auch erst daran gewöhnen, dass … ¦ أعرف هذا الشعور جيدًا. أنا أيضًا احتجت إلى وقت لأعتاد على أنّ … ¦ I know that feeling well. I had to get used to … too.
+R Entscheidend beigetragen hat … ¦ أكثر ما ساعد هو … ¦ What helped most was …
+R Hättest du Interesse an …? ¦ هل تهتمين بـ …؟ ¦ Would you be interested in …?
+R Darauf nehmen die meisten Rücksicht. ¦ معظم الناس يراعون ذلك. ¦ Most people are considerate about that.
+R Darauf kannst du dich verlassen. ¦ يمكنك الاعتماد على ذلك. ¦ You can count on it.
+N K = Kollegin
+N S = Sie
+H K = Ehrlich gesagt zweifle ich gerade daran, dass der Umzug die richtige Entscheidung war.
+H S = Das klingt, als hättest du eine schwere Zeit. Woran liegt es denn?
+H K = An der Arbeit jedenfalls nicht. Aber abends sitze ich allein in meiner Wohnung. Ich bin es nicht gewohnt, dass man sich zwei Wochen im Voraus verabredet.
+H S = Das kenne ich gut. Ich musste mich auch erst daran gewöhnen. Bei mir hat es fast ein Jahr gedauert, bis ich mich zugehörig gefühlt habe.
+H K = Und was hat dir geholfen?
+H S = Entscheidend beigetragen hat der Chor. Dort war ich nicht „die Person aus dem Ausland“, sondern einfach eine Stimme mehr. Hättest du Interesse an Musik?
+H K = Nein, aber früher habe ich Volleyball gespielt. Ich habe nur Angst davor, dass ich nichts verstehe, wenn alle durcheinanderreden.
+H S = Darauf nehmen die meisten Rücksicht, wenn du es am Anfang sagst. Viele Vereine bieten ein kostenloses Probetraining an.
+H K = Würdest du beim ersten Mal mitkommen?
+H S = Gern, darauf kannst du dich verlassen. Und über das Zurückgehen reden wir im Sommer noch einmal, einverstanden?
+H K = Einverstanden. Danke, dass du nachgefragt hast.
+C Ich habe nachgefragt, statt sofort Ratschläge zu geben.
+C Wir haben etwas Konkretes verabredet.
+W Übung im Format C1 · Beitrag für eine Webseite | 60 | 180–220
+P Nennen Sie zwei Gründe für einen Vereinsbeitritt.
+P Erzählen Sie ein Beispiel.
+P Geben Sie einen praktischen Tipp.
+A اكتب مقالًا لموقع أحد الأندية (نحو 200 كلمة): لماذا يستحق الانضمام إلى نادٍ أن يجرّبه القادمون الجدد؟ اذكر سببين ومثالًا ونصيحة عملية.
+F Wer neu in einer Stadt ist, …
+F Genau dazu kann ein Verein beitragen.
+F Freundschaften entstehen selten an einem Abend, sondern dadurch, dass …
+F Unser Tipp: Legen Sie sich nicht sofort fest.
+F … ist aus unserem Verein nicht mehr wegzudenken.
+K Überschrift, die neugierig macht
+K zwei Gründe, ein Beispiel, ein Tipp
+K direkte Ansprache mit „Sie“
+K feste Präpositionen richtig verwendet
+M Neu in der Stadt? Kommen Sie zu uns!
+M Wer in eine fremde Stadt zieht, kümmert sich zuerst um Wohnung, Arbeit und Papiere. Was danach oft fehlt, sind Menschen, mit denen man lachen kann. Genau dazu kann ein Verein beitragen.
+M Erstens trifft man sich regelmäßig. Freundschaften entstehen selten an einem einzigen Abend, sondern dadurch, dass man sich jede Woche wiedersieht. Zweitens lernt man die Sprache nebenbei. Beim Tischtennis verbessert niemand Ihre Grammatik, und trotzdem verstehen Sie nach einigen Monaten auch die Witze.
+M Ein gutes Beispiel ist Farid, der vor zwei Jahren unserer Tischtennisgruppe beigetreten ist. Am Anfang sprach er kaum ein Wort und verließ sich auf Gesten. Heute leitet er das Training der Jugendlichen und ist aus unserem Verein nicht mehr wegzudenken.
+M Unser Tipp: Legen Sie sich nicht sofort fest. Kommen Sie dreimal kostenlos zum Probetraining, und entscheiden Sie erst danach, ob Sie Mitglied werden möchten. Bringen Sie ruhig jemanden mit, wenn Sie nicht allein kommen wollen. Für Menschen mit geringem Einkommen gibt es einen ermäßigten Beitrag; fragen Sie einfach danach.
+M Wir treffen uns jeden Dienstag um 18 Uhr in der Sporthalle der Schillerschule. Wir freuen uns auf Sie!
+@ c1-verkehr
+S Diskussion: Eine Innenstadt ohne Autos? | Format: Goethe C1 · Sprechen Teil 2 (Diskussion)
+T Diskutieren Sie mit Ihrem Partner: „Sollte die Innenstadt für Autos gesperrt werden?“ Bringen Sie Argumente vor, gehen Sie auf seine Einwände ein und suchen Sie eine gemeinsame Lösung. ¦ ناقش مع زميلك: «هل ينبغي إغلاق وسط المدينة أمام السيارات؟» قدّم حججك، وردّ على اعتراضاته، وابحثا عن حلّ مشترك.
+V eigene Position / zwei Einwände / auf den Partner eingehen / Lösung festhalten
+R Das Ziel teile ich, … halte ich hingegen für voreilig. ¦ أتفق مع الهدف، لكني أرى أن … خطوة متسرّعة. ¦ I share the aim, but I think … would be too hasty.
+R Damit wäre dieser Einwand ausgeräumt. ¦ بهذا يكون هذا الاعتراض قد حُلّ. ¦ That would settle this objection.
+R Das mag für … zutreffen, für … jedoch nicht. ¦ قد يصحّ هذا على …، لكنه لا يصحّ على … ¦ That may be true of …, but not of …
+R Auf die Reihenfolge kommt es an. ¦ المهم هو ترتيب الخطوات. ¦ The order of the steps is what matters.
+R Einverstanden, sofern … ¦ موافق، بشرط أن … ¦ Agreed, as long as …
+R Halten wir also fest: … ¦ لنلخّص إذن ما اتفقنا عليه: … ¦ So let us sum up what we have agreed: …
+N P = Partner
+N S = Sie
+H P = Ich bin dafür, die Innenstadt für Autos komplett zu sperren. Die Luft wäre besser, und Kinder könnten wieder sicher zur Schule gehen.
+H S = Das Ziel teile ich, eine komplette Sperrung halte ich hingegen für voreilig. Was machen Menschen, die auf das Auto angewiesen sind, etwa nach einer Operation?
+H P = Für sie müsste es selbstverständlich Ausnahmen geben, ebenso für Handwerker und Lieferdienste.
+H S = Damit wäre dieser Einwand ausgeräumt. Ein zweiter betrifft den Handel: Viele Geschäftsleute befürchten, dass ihre Kundschaft ausbleibt.
+H P = Diese Sorge ist verständlich. In beruhigten Straßen zählen viele Geschäfte allerdings mehr Besucher als vorher.
+H S = Das mag für große Städte zutreffen, für eine kleine Stadt ohne gute Busverbindung jedoch nicht. Dort fahren die Leute womöglich einfach ins Einkaufszentrum am Stadtrand.
+H P = Dann müsste man zuerst das Angebot an Bussen verbessern und erst danach die Straßen sperren.
+H S = Genau, auf die Reihenfolge kommt es an. Wie wäre es, wenn man mit einer einzigen Straße beginnt, und zwar für ein Jahr auf Probe?
+H P = Einverstanden, sofern man vorher und nachher zählt, wie viele Menschen dort unterwegs sind.
+H S = Halten wir also fest: erst bessere Busse, dann ein Versuch mit Ausnahmen und danach eine Entscheidung auf der Grundlage von Zahlen.
+C Ich bin auf jeden Einwand eingegangen.
+C Am Ende steht eine gemeinsame Lösung.
+W Übung im Format C1 · Formelle Stellungnahme | 60 | 180–220
+P Nennen Sie Ihre Position.
+P Begründen Sie sie mit zwei Argumenten.
+P Gehen Sie auf einen Einwand der Gegenseite ein.
+P Machen Sie einen Vorschlag.
+A تخطط المدينة لاستبدال كل مواقف السيارات في شارعك بأشجار وحوامل للدراجات. اكتب بيانًا رسميًا إلى البلدية (نحو 200 كلمة): موقفك، وحجّتان، واعتراض للطرف الآخر، واقتراح.
+F Als Anwohnerin / Anwohner der … nehme ich zu Ihrem Plan Stellung, …
+F Das Ziel begrüße ich ausdrücklich, …
+F Zum einen …, zum anderen …
+F Dagegen wird eingewandt, dass …
+F Ich schlage daher vor, zunächst …
+K Betreff, Anrede und Gruß
+K Position am Anfang
+K zwei Argumente, mit Konnektoren verbunden
+K Einwand ernst genommen
+K sachlicher Ton
+M Stellungnahme zur geplanten Umgestaltung der Lindenstraße
+M Sehr geehrte Damen und Herren,
+M als Anwohnerin der Lindenstraße nehme ich zu Ihrem Plan Stellung, sämtliche Parkplätze durch Bäume und Radständer zu ersetzen. Das Ziel begrüße ich ausdrücklich, die Umsetzung halte ich in dieser Form jedoch für problematisch.
+M Für die Umgestaltung sprechen vor allem zwei Gründe. Zum einen heizt sich unsere Straße im Sommer stark auf. Bäume würden Schatten spenden und damit gerade ältere Menschen entlasten. Zum anderen ist der Gehweg so schmal, dass zwei Kinderwagen kaum aneinander vorbeikommen. Ohne parkende Autos ließe er sich verbreitern.
+M Dagegen wird eingewandt, dass viele Nachbarn auf ihr Auto angewiesen seien. Dieser Einwand ist ernst zu nehmen, denn der letzte Bus fährt bereits um 20 Uhr. Wer im Schichtdienst arbeitet, hat folglich keine Alternative.
+M Ich schlage daher vor, zunächst nur die Hälfte der Parkplätze umzuwandeln. Von den übrigen sollten zwei für Menschen mit Behinderung und einer für Lieferungen reserviert werden. Nach einem Jahr könnte man die Anwohnerinnen und Anwohner befragen und anschließend über die andere Hälfte entscheiden.
+M Über eine Einladung zu einem Gespräch vor Ort würde ich mich freuen.
+M Mit freundlichen Grüßen
+M Nadia Sommer
+@ c1-handschrift
+S Diskussion: Prüfungen nur noch am Computer? | Format: Goethe C1 · Sprechen Teil 2 (Diskussion)
+T Diskutieren Sie mit Ihrer Partnerin: „Sollten Prüfungen an der Hochschule nur noch am Computer geschrieben werden?“ Wägen Sie Vor- und Nachteile ab und einigen Sie sich auf einen Vorschlag. ¦ ناقش مع زميلتك: «هل ينبغي أن تُكتب امتحانات الجامعة على الحاسوب فقط؟» وازنا بين المزايا والعيوب واتفقا على اقتراح.
+V eigene Position / Vorteil und Nachteil / Gerechtigkeit / Einigung
+R Es wäre voreilig, daraus zu schließen, dass … ¦ من التسرّع أن نستنتج من ذلك أنّ … ¦ It would be hasty to conclude from this that …
+R Gerade das hat auch einen Nachteil. ¦ هذه النقطة بالذات لها عيب أيضًا. ¦ That very point has a downside too.
+R Je …, desto … ¦ كلما … كلما … ¦ The more …, the more …
+R Umgekehrt sind diejenigen im Nachteil, die … ¦ وفي المقابل يتضرر الذين … ¦ On the other hand, those who … are at a disadvantage.
+R Das wäre gerecht, solange … ¦ سيكون هذا عادلًا ما دام … ¦ That would be fair as long as …
+R Dann sind wir uns einig: … ¦ إذن نحن متفقون: … ¦ Then we agree: …
+N P = Partnerin
+N S = Sie
+H P = An unserer Hochschule sollen Prüfungen künftig am Computer geschrieben werden. Ich finde das längst überfällig. Im Beruf schreibt doch niemand mehr fünf Seiten mit der Hand.
+H S = Das stimmt. Trotzdem wäre es voreilig, daraus zu schließen, dass die Handschrift in Prüfungen überflüssig ist.
+H P = Warum denn? Getippte Texte sind leserlicher, und man kann Sätze nachträglich umstellen, ohne alles durchzustreichen.
+H S = Gerade das hat auch einen Nachteil. Je leichter sich etwas ändern lässt, desto weniger plant man vorher.
+H P = Das lässt sich üben. Wichtiger finde ich die Gerechtigkeit: Wer eine schlechte Handschrift hat, bekommt womöglich schlechtere Noten.
+H S = Umgekehrt sind diejenigen im Nachteil, die nicht schnell tippen können. Man müsste also allen vorher Gelegenheit geben, das zu üben.
+H P = Einverstanden. Und die Technik muss funktionieren, sonst sitzen zweihundert Leute vor schwarzen Bildschirmen.
+H S = Wie wäre es, wenn die Studierenden eine Zeit lang selbst wählen dürften, ob sie tippen oder mit der Hand schreiben?
+H P = Das wäre gerecht, solange alle dieselben Aufgaben und gleich viel Zeit bekommen.
+H S = Dann sind wir uns einig: In den ersten zwei Jahren gibt es beide Möglichkeiten, und danach wertet die Hochschule die Ergebnisse aus.
+C Ich habe einen Nachteil genannt, der zu meiner eigenen Position gehört.
+C Wir haben uns auf einen Vorschlag geeinigt.
+W Übung im Format C1 · Zusammenfassung einer Debatte | 60 | 180–220
+P Stellen Sie beide Positionen dar.
+P Erklären Sie, was die Forschung wirklich sagt.
+P Ziehen Sie ein eigenes Fazit.
+A لخّص نقاش «القلم أم لوحة المفاتيح؟» لمجلة مدرسية (نحو 200 كلمة): الموقفان، وما الذي تقوله الأبحاث فعلًا، وخلاصتك الشخصية.
+F Die einen sind überzeugt, dass …, die anderen …
+F Was sagt die Forschung dazu?
+F Ganz so einfach ist es allerdings nicht.
+F Entscheidend ist weniger … als …
+F Mein Fazit: …
+K beide Seiten fair dargestellt
+K Forschung vorsichtig wiedergegeben
+K eigenes Fazit erst am Schluss
+K Ton passt zu einer Schülerzeitung
+M Stift oder Tastatur?
+M Im Unterricht klappern die Tasten, und der Füller bleibt immer öfter in der Tasche. Ist das ein Fortschritt oder ein Verlust? Darüber wird gerade viel gestritten.
+M Die einen sind überzeugt, dass wir mit der Hand besser lernen. Weil man langsamer schreibt, müsse man auswählen und umformulieren, statt alles Wort für Wort festzuhalten. Die anderen halten das für Nostalgie. Getippte Texte seien leserlich, leicht zu ändern und schnell geteilt, und im Beruf brauche man ohnehin die Tastatur.
+M Was sagt die Forschung dazu? Eine bekannte Untersuchung aus den USA schien den Vorteil der Handschrift zu belegen. Ganz so einfach ist es allerdings nicht, denn spätere Versuche konnten das Ergebnis nur teilweise bestätigen. Entscheidend ist offenbar weniger das Werkzeug als die Art, wie man es benutzt. Wer am Laptop mitdenkt und zusammenfasst, lernt ebenso gut. Wer nebenbei Nachrichten beantwortet, dem hilft auch der schönste Füller nicht.
+M Mein Fazit: Wir sollten beides können. Für eine Karte an die Großmutter nehme ich den Stift, für ein langes Referat den Computer. Dumm wäre es nur, eine Fähigkeit aufzugeben, bloß weil es eine zweite gibt. Und falls du diesen Artikel auf dem Handy liest: Schreib dir doch einen Satz daraus mit der Hand auf. Vielleicht bleibt er länger im Kopf.
+@ test
+? „Der letzte Bus ist weg.“ – „Dann gehen wir ___ zu Fuß.“ (Es geht nicht anders.) = eben | denn | etwa
+? Er geht nicht ans Telefon. Er wird ___ noch in der Sitzung sein. (Vermutung) = wohl | denn | etwa
+? Der Erfolg hängt ___ ab, wie gut alle zusammenarbeiten. = davon | daran | darauf
+? Sie ist ___ angewiesen, dass ihr jemand hilft. = darauf | davon | daran
+? Der Mangel ___ Pflegekräften macht vielen Kliniken Sorgen. = an | über | für
+? Zur Wahl stehen mehr Busse und mehr Radwege. ___ wären billiger. (die Radwege) = Letztere | Erstere | Jene
+? Die Materialkosten sind gestiegen. ___ muss der Preis angepasst werden. (Folge) = Folglich | Hingegen | Dennoch
+? Im Winter ist das Café fast leer, im Sommer ___ findet man kaum einen Platz. = hingegen | folglich | nämlich
+? Man spart Energie, ___ man nachts die Heizung herunterdreht. = indem | obwohl | ohne dass
+? Je länger sie wartete, ___ unruhiger wurde sie. = desto | als | wie
+? Er tut so, ___ er nichts davon wüsste. = als ob | als | dass
+? Sie verließ das Haus, ohne den Brief ___. = mitzunehmen | zu mitnehmen | mitnehmen

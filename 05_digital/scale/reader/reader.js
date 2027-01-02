@@ -101,7 +101,7 @@
   // ---------- explanation language (data swap, then the page is drawn again) ----------
   function topicOf(ch, g) { return X && X.k && X.k[ch.kap + ":" + g.id]; }
   function apply() {
-    var A = X && lang !== "en" ? X[lang] || {} : null, KX = (X && X.kx) || {};
+    var A = X && lang !== "en" ? X[lang] || {} : null, EN = X && X.en && X.en.g, KX = (X && X.kx) || {};
     document.documentElement.classList.toggle("dabei-ar", lang === "ar");
     document.documentElement.classList.toggle("dabei-de", lang === "de");
     B.chapters.forEach(function (ch) {
@@ -111,9 +111,10 @@
       (ch.outcomes || []).forEach(function (o, i) { if (o._en === undefined) o._en = o.en; o.en = !A ? o._en : (A.o && A.o[k + ":" + i]) || (lang === "de" ? "" : o._en); });
       (ch.grammar || []).forEach(function (g) {
         if (!g._en) g._en = { title_en: g.title_en, explanation: g.explanation, pitfall: g.pitfall };
-        var a = A && A.g && A.g[k + ":" + g.id], tp = A && !a && KX[topicOf(ch, g)];
+        var a = A && A.g && A.g[k + ":" + g.id], tp = A && !a && !(EN && lang === "de") && KX[topicOf(ch, g)], e = EN && lang === "en" && EN[k + ":" + g.id];   // a book with English explanations of its own layer explains in German itself (B2)
         g._fb = !!(tp && tp["x_" + lang]);
         if (a) { g.title_en = lang === "de" ? (a.t && a.t !== g.title_de ? a.t : "") : a.t || g._en.title_en; g.explanation = a.x || g._en.explanation; g.pitfall = a.p || g._en.pitfall; }
+        else if (e) { g.title_en = g._en.title_en; g.explanation = e.x; g.pitfall = e.p; }
         else if (g._fb) { g.title_en = lang === "de" ? "" : tp[lang] || g._en.title_en; g.explanation = tp["x_" + lang]; g.pitfall = tp["tip_" + lang] || ""; }
         else { g.title_en = g._en.title_en; g.explanation = g._en.explanation; g.pitfall = g._en.pitfall; }
       });
@@ -127,7 +128,7 @@
   function redraw() { stopVideo(); apply(); if (window.__eg && window.__eg.route) try { window.__eg.route(); } catch (e) {} }
   function setLang(l) { lang = l; try { localStorage.setItem(LKEY, l); } catch (e) {} redraw(); wBadge(); var k = $("#dabeiKb"); if (k) { k.remove(); kbButton(); } }
   fetch("/band" + NO + "/dabei.json", { credentials: "same-origin" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
-    X = j || {}; apply(); switcher(); kbButton(); if (lang !== "en") redraw(); else decorate();
+    X = j || {}; apply(); switcher(); kbButton(); if (lang !== "en" || X.en) redraw(); else decorate();
   }).catch(function () { X = {}; switcher(); });
 
   function switcher() {

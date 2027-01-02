@@ -110,7 +110,26 @@ Publish the books site before the website. 32 of the new recordings are on the b
 ## For the owner
 
 1. Have a certified C1 teacher read the six exam trainings.
-2. C1 chapters 13 to 16 are in no print volume. Should there be a third volume?
-3. The B2 books (12 to 16) explain in German only, on purpose. About 176 explanations could be translated into English.
+2. ~~C1 chapters 13 to 16 are in no print volume.~~ Done: a third volume, `book-c1-3.pdf` (see below).
+3. ~~The B2 books (12 to 16) explain in German only.~~ Done: 176 English explanations (see below).
 4. 15 chapters in books 2, 3, 4, 6, 7, 8 and 9 have no culture note.
 5. The listening text of some C1 chapters has another topic than the chapter, because the course weeks use it. Changing it would move course weeks.
+
+## Added after the owner's decision (2 January 2027)
+
+**Third print volume, C1.3 "Zusammenleben, Mobilität & Lernen", chapters 13 to 16, 62 pages.** Texts, words, grammar and recordings are those of the lessons. New and written for the book in `10_platform/content/learn/c1_band3.txt`: four speaking units with a model dialogue, four model texts (180 to 220 words) and a practice test of 12 items. They were read twice by the same reviewer; a certified C1 teacher should read them before printing in numbers. The pictures come from our own lessons, because there are no photos made for this volume. Build: `python3 10_platform/tools/c1_book.py 3`. Volume 1 was rebuilt with the changed tool and its text is the same as before.
+
+**B2 books (12 to 16) in English.** `05_digital/scale/i18n/en/band12.txt` to `band16.txt` hold one explanation and one common mistake for each of the 176 grammar points. Arabic for all 176 was there already. In English the book shows the English text, in German the book's own text. The test `books_b2lang.js` compares every point in all three languages.
+
+**Six faults in the German originals, found while translating**, corrected in German and Arabic:
+
+| Book, chapter, point | Fault | Now |
+|---|---|---|
+| 13, 15, g1 | after *alles* and *nichts* the relative word was given as *das* | *was* after alles/nichts; *das* or *was* after etwas |
+| 13, 1, g2 | the title names *je … desto*, the text did not explain it; the only example for als + clause was hard to follow | both have a clear example |
+| 14, 5, g1 | the wrong form shown as a warning does not exist ("hätte haben würde") | "wenn ich Angst haben würde" |
+| 15, 5, g2 | *das Grüezi* given as a diminutive | removed |
+| 15, 2, g2 | *nach Frankreich* listed as accusative | only *in die Schweiz* = in + accusative |
+| 16, 16, g1 | *Schleimbeutelentzündung* given as an example with a linking letter | named as a word without one |
+
+The explanations reach the live books only with the upload of `dabei:/band12` to `dabei:/band16` (`build_i18n.py --upload`), which is a step of the release.

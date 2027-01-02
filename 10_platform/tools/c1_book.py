@@ -1,17 +1,18 @@
 #!/usr/bin/env python3
-"""The two C1 books (C1.1 = chapters 1–6, C1.2 = chapters 7–12) in the layout of the A1–B2 book series: chapter opener
+"""The three C1 books (C1.1 = chapters 1–6, C1.2 = chapters 7–12, C1.3 = chapters 13–16) in the layout of the A1–B2 book series: chapter opener
 with picture, vocabulary cards with article colours, vocabulary map, grammar frame, many exercise types, speaking
 mission, quick quiz, summary page, answer key, transcripts, model texts, practice test and alphabetical word list.
 
-  python3 tools/c1_book.py [1|2]
+  python3 tools/c1_book.py [1|2|3]
 
-Sources: public/learn/lv/C1/*.json (tools/learn_split.py) and content/learn/c1_book.txt (written for the books).
-Results: public/learn/lv/C1/book-c1-1.pdf and book-c1-2.pdf (served only after the entitlement check)."""
+Sources: public/learn/lv/C1/*.json (tools/learn_split.py), content/learn/c1_book.txt and c1_ebook.txt (written for the books) and
+c1_band3.txt (speaking, writing and practice test of the third book, whose chapters have no such lessons in the course).
+Results: public/learn/lv/C1/book-c1-1.pdf, book-c1-2.pdf and book-c1-3.pdf (served only after the entitlement check)."""
 import io, json, random, re, subprocess, sys, tempfile
 from pathlib import Path
 from PIL import Image
 from pdf_books import LV, PUB, R, e, pdf
-from c1_ebook import whys
+from c1_ebook import parse, whys
 ROOT = R.parent; FT = ROOT / "04_design" / "fonts"; IC = ROOT / "03_assets" / "icons"
 J = lambda f: json.loads((LV / "C1" / f"{f}.json").read_text(encoding="utf-8"))
 AB = "abcdefg"
@@ -64,18 +65,36 @@ table{border-collapse:collapse;width:100%;font-size:9.8pt;margin:1mm 0 3mm}th{ba
 """
 
 
-def extra():
-    out, c = {}, None
-    for l in (R / "content" / "learn" / "c1_book.txt").read_text(encoding="utf-8").splitlines():
-        if l.startswith("@ "): c = out[l[2:].strip()] = {k: [] for k in "KLMDSUPACQT"} | {"I": ""}
-        elif l and l[0] != "#" and c is not None:
-            k, v = l[0], l[2:]
-            if k == "I": c["I"] = v
-            elif k in "KLMDPQ": c[k].append(re.split(r" = ", v, maxsplit=1))
-            elif k == "U": c[k].append(v.split(" > "))
-            elif k == "S": c[k].append([x.strip() for x in v.split(" / ")])
-            else: c[k].append(v)
-    return out
+def third():
+    """({chapter: (speaking unit, writing task)}, practice test) from c1_band3.txt, in the form of the lessons."""
+    out, test, c = {}, [], None
+    for n, l in enumerate((R / "content" / "learn" / "c1_band3.txt").read_text(encoding="utf-8").splitlines(), 1):
+        if l.startswith("@ "):
+            c = l[2:].strip()
+            if c != "test": out[c] = ({"phr": [], "who": {}, "lines": [], "check": []}, {"points": [], "red": [], "check": [], "model": ""}); s, w = out[c]
+            continue
+        if not l.strip() or l[0] == "#": continue
+        k, v = l[0], l[2:].strip(); at = f"c1_band3.txt:{n}"
+        if k == "?": q, o = v.split(" = "); o = [x.strip() for x in o.split("|")]; assert len(set(o)) == 3, at; test.append([q, o, 0])
+        elif k == "S": s["title"], s["exam"] = (x.strip() for x in v.split("|"))
+        elif k == "T": de, ar = v.split(" ¦ "); s["t"] = {"de": de, "ar": ar}
+        elif k == "V": s["prep"] = v.split(" / ")
+        elif k == "R": p = v.split(" ¦ "); assert len(p) == 3, at; s["phr"].append(p)
+        elif k == "N": a, b = v.split(" = "); s["who"][a] = b
+        elif k == "H": a, b = v.split(" = ", 1); assert a in s["who"], at; s["lines"].append([a, b])
+        elif k == "C": s["check"].append(v)
+        elif k == "W": w["exam"], w["min"], x = (x.strip() for x in v.split("|")); w["words"] = [int(y) for y in x.split("–")]
+        elif k == "A": w["ar"] = v
+        elif k == "M": w["model"] += v + "\n"
+        elif k in "PFK": w[{"P": "points", "F": "red", "K": "check"}[k]].append(v)
+        else: raise AssertionError(at)
+    for i, (_, w) in out.items():
+        n = len(w["model"].split()); assert w["words"][0] <= n <= w["words"][1], f"{i}: the model text has {n} words"
+    return out, {"t": "Übungstest C1 · Kapitel 13–16", "items": test}
+
+
+PIC3 = {"c1-pflege": ("l-b2-pflege-angehoerige", "b2-w8"), "c1-ankommen": ("s-b1-erfahrung", "b1-verein"),
+        "c1-verkehr": ("l-b2-diskussion-auto", "s-b2-stellungnahme"), "c1-handschrift": ("l-c1-studienberatung", "c1-w9")}   # speaking, writing
 
 
 def qr(url):
@@ -95,10 +114,11 @@ def art(w):
 POS = r"(Adjektiv|Adverb|Verb|Partizip|Präposition|Konjunktion|Pronomen|Partikel|Ausdruck|Phrase|Artikelwort|trennbar)"
 def book(vol):
     T, G, H, W, S = J("reading")["texts"], J("grammar")["topics"], J("listening")["items"], J("writing")["tasks"], J("speaking")["units"]
-    LEX = json.loads((LV / "common" / "reading.json").read_text(encoding="utf-8"))["lex"]; X = extra(); WHY = whys()
-    T, G, H, W, S = (L[:12] for L in (T, G, H, W, S))   # later texts, recordings and mediation tasks are extra practice in the app
-    assert len(T) == len(G) == len(H) == len(W) == len(S) == 12 and all(t["id"] in X for t in T)
-    test = J("exams")["tests"]["C1"][vol - 1]; ch = range(1, 7) if vol == 1 else range(7, 13)
+    LEX = json.loads((LV / "common" / "reading.json").read_text(encoding="utf-8"))["lex"]; X = parse(); WHY = whys()
+    new, test3 = third(); T, G, H = (L[:16] for L in (T, G, H))   # later texts, recordings and mediation tasks are extra practice in the app
+    S = S[:12] + [new[t["id"]][0] for t in T[12:]]; W = W[:12] + [new[t["id"]][1] | {"t": X[t["id"]]["V"]} for t in T[12:]]
+    assert len(T) == len(G) == len(H) == len(W) == len(S) == 16 and all(t["id"] in X for t in T)
+    test = test3 if vol == 3 else J("exams")["tests"]["C1"][vol - 1]; ch = {1: range(1, 7), 2: range(7, 13), 3: range(13, 17)}[vol]
     B, KEY, words, pages, toc = [], [], {}, [], []
     lic = "https://dabeideutsch.com/app/?lang=ar#learn="
     for n in ch:
@@ -110,7 +130,7 @@ def book(vol):
             return f'<div class="ue"><h3 class="k"><u>{num[0]}</u>{title}<span class="tag">{kind}</span></h3><p style="margin-left:10mm;break-after:avoid"><b>{de}</b> <i style="color:#6b6b6b">{en}</i></p>{inner}</div>'
         def mc(i, q, o): inline = sum(map(len, o)) < 95; return f'<div class="q">{i}. {e(q)}<div class="{"op3" if inline else "op3 v"}"{"" if inline else " style=display:block"}>' + "".join(f"<span{'' if inline else ' style=display:block'}><b>{AB[j]}</b> {e(y)}</span>" for j, y in enumerate(o)) + "</div></div>"
         pages.append(f'@page c{n}{{@top-left{{content:"KAPITEL {n} · {t["title"].upper()}";font:500 7.5pt Osw;letter-spacing:.3mm;color:#0F5C6E}}@top-right{{content:"C1.{vol}";font:700 9pt Osw;color:#0F5C6E}}@bottom-center{{content:"DABEI DEUTSCH · C1.{vol}";font:500 6.6pt Osw;color:#6b6b6b;letter-spacing:.3mm}}@bottom-right{{content:counter(page);font:700 10pt Osw;color:#0F5C6E}}@right-middle{{content:"{n}";background:#0B2E3A;color:#fff;font:700 11pt/12mm Osw;height:12mm;width:9mm;text-align:center;margin-left:8mm}}}}')
-        im = img(t["img"]) if t.get("img") else ""; lim, sim, wim = img(f"gen/{h['id']}.webp"), img(f"b/b-{t['id']}-1.webp"), img(f"b/b-{t['id']}-2.webp")
+        im = img(t["img"]) if t.get("img") else ""; lim = img(f"gen/{h['id']}.webp"); sim, wim = (img(f"gen/{p}.webp") for p in PIC3[t["id"]]) if vol == 3 else (img(f"b/b-{t['id']}-{i}.webp") for i in (1, 2))
         voc = []
         for k in t["voc"]:
             v = LEX[k]; a, f = v[0], v[1]
@@ -187,7 +207,7 @@ def book(vol):
     app += f'<h1 class="big" id="wort">Wortliste</h1><p>{len(words)} Wörter · die Zahl nennt das Kapitel.</p><div class="wl">{ab}</div>'
     app += '<h1 class="big" id="hinw">Hinweise</h1><p><b>So arbeiten Sie mit dem Buch.</b> Planen Sie pro Kapitel eine bis zwei Wochen: Tag 1 Lesen, Tag 2 Wortschatz, Tag 3 Grammatik, Tag 4 Hören, Tag 5 Sprechen, Tag 6 Schreiben, Tag 7 „Auf einen Blick“ und Wiederholung. Den Text aus Teil F geben Sie in der App ab und erhalten eine Korrektur.</p><p>Die Aufgaben orientieren sich am Aufbau der Prüfungen Goethe-Zertifikat C1 und telc C1. Es sind eigene Übungen, keine Originalprüfungen; dabei Deutsch ist unabhängig von den Prüfungsanbietern.</p><p>Texte, Dialoge und Aufgaben: dabei Deutsch. Illustrationen: dabei Deutsch.</p><p class="ar">خصّص لكل وحدة أسبوعًا أو أسبوعين، وسلّم نص الكتابة داخل المنصة لتحصل على التصحيح. التمارين من إعداد dabei Deutsch على غرار بنية امتحانات C1، وليست امتحانات أصلية.</p>'
     extra_toc = "".join(f'<div class="tc" style="margin-bottom:1.5mm;padding:0;border:0"><a style="background:var(--t);color:var(--d)" href="#{a}"><span>{b}</span><span>§{a}§</span></a></div>' for a, b in (("test", "Übungstest"), ("loes", "Lösungen"), ("hoer", "Hörtexte"), ("must", "Mustertexte zum Schreiben"), ("mudi", "Musterdialoge zum Sprechen"), ("wort", "Alphabetische Wortliste"), ("hinw", "Hinweise")))
-    cov = f'<section class="cv"><div class="tp"><h1><em>dabei</em> Deutsch C1</h1><div class="st">KURS- &amp; ÜBUNGSBUCH</div><div class="cp" style="background-image:url({img(f'b/b-c1-cover{vol}.webp')})"></div></div><div class="bt"><b>C1 · C1.{vol}</b><h2>{TIT[vol]}</h2><p style="font-size:12pt">Band {vol} · Kapitel {ch[0]}–{ch[-1]}<br>Lesen, Wortschatz, Grammatik, Hören, Sprechen, Schreiben<br>Mit Lösungen, Hörtexten, Mustertexten, Übungstest und Wortliste</p><p class="ar" style="text-align:left;font-size:12pt">كتاب المستوى C1، الجزء {"الأول" if vol == 1 else "الثاني"}: شرح بالعربية والإنجليزية مع كل الحلول</p><img src="{(PUB / "assets" / "logo-dark.svg").as_uri()}"></div></section>'
+    cov = f'<section class="cv"><div class="tp"><h1><em>dabei</em> Deutsch C1</h1><div class="st">KURS- &amp; ÜBUNGSBUCH</div><div class="cp" style="background-image:url({img("gen/s-b2-diskussion.webp" if vol == 3 else f"b/b-c1-cover{vol}.webp")})"></div></div><div class="bt"><b>C1 · C1.{vol}</b><h2>{TIT[vol]}</h2><p style="font-size:12pt">Band {vol} · Kapitel {ch[0]}–{ch[-1]}<br>Lesen, Wortschatz, Grammatik, Hören, Sprechen, Schreiben<br>Mit Lösungen, Hörtexten, Mustertexten, Übungstest und Wortliste</p><p class="ar" style="text-align:left;font-size:12pt">كتاب المستوى C1، الجزء {("الأول", "الثاني", "الثالث")[vol - 1]}: شرح بالعربية والإنجليزية مع كل الحلول</p><img src="{(PUB / "assets" / "logo-dark.svg").as_uri()}"></div></section>'
     body = cov + '<h1 class="big" style="break-before:auto">Inhalt</h1>' + "".join(toc) + extra_toc + "".join(B) + app
     css = CSS + "@page:first{margin:0}.op{page:op}@page op{margin:0;@top-left{content:none}@bottom-right{content:none}}@page{@bottom-right{content:counter(page);font:700 10pt Osw;color:#0F5C6E}}" + "".join(pages)
     out = LV / "C1" / f"book-c1-{vol}.pdf"; nums = {}
@@ -203,6 +223,6 @@ def TQ(q):   # one item of the practice test: {q,o,a} or [q,o,a]
     return (q["q"], q["o"], q["a"]) if isinstance(q, dict) else (q[0], q[1], q[2])
 
 
-TIT = {1: "Arbeit, Stadt &amp; Gesellschaft", 2: "Umwelt, Gesundheit &amp; Bildung"}
+TIT = {1: "Arbeit, Stadt &amp; Gesellschaft", 2: "Umwelt, Gesundheit &amp; Bildung", 3: "Zusammenleben, Mobilität &amp; Lernen"}
 if __name__ == "__main__":
-    for v in map(int, sys.argv[1:] or ["1", "2"]): book(v)
+    for v in map(int, sys.argv[1:] or ["1", "2", "3"]): book(v)

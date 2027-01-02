@@ -17,10 +17,11 @@ export interface ShelfLinks {
   publisher?: (address: string) => string;
 }
 
-/** The two printed C1 books, which are plain files. */
+/** The printed C1 books, which are plain files. */
 const C1_BOOKS = [
-  { title: "Arbeit, Stadt & Gesellschaft", file: "c1-1" },
-  { title: "Umwelt, Gesundheit & Bildung", file: "c1-2" },
+  { title: "Arbeit, Stadt & Gesellschaft", file: "c1-1", chapters: 6 },
+  { title: "Umwelt, Gesundheit & Bildung", file: "c1-2", chapters: 6 },
+  { title: "Zusammenleben, Mobilität & Lernen", file: "c1-3", chapters: 4 },
 ];
 const C1_CHAPTERS = 16;
 const KIDS_EDITIONS = ["", "-en", "-de"];
@@ -124,13 +125,13 @@ function C1Books({ done, links }: { done: number; links: ShelfLinks }) {
       >
         {links.c1(<Interactive />)}
       </BookCard>
-      {C1_BOOKS.map(({ title, file }, index) => (
+      {C1_BOOKS.map(({ title, file, chapters }, index) => (
         <BookCard
           key={file}
           cover={`/learn/img/books/${file}.webp`}
           code={`C1.${index + 1}`}
           title={<German>{title}</German>}
-          details={texts.chapters(6)}
+          details={texts.chapters(chapters)}
         >
           <File href={`/learn/lv/C1/book-${file}.pdf`}>{texts.pdf}</File>
         </BookCard>
