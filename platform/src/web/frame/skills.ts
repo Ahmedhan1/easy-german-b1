@@ -43,7 +43,8 @@ export interface SkillOptions {
 export function skillsOf(level: string, files: SkillFiles, options: SkillOptions): Skill[] {
   const { texts, isDone, isHandedIn } = options;
   const say = (name: string) => String(texts[name] ?? "");
-  const ofLevel = <T extends Titled>(list: T[]) => list.filter(({ lv }) => lv === level);
+  /** Extra lessons stand in the library but do not count: new ones must not make anybody's progress smaller. */
+  const ofLevel = <T extends Titled & { xt?: unknown }>(list: T[]) => list.filter(({ lv, xt }) => lv === level && !xt);
   const readings = ofLevel(files.reading.texts);
   const item = (kind: string, id: string, t: string, view = kind, place = id): Item => ({
     id,
@@ -58,9 +59,7 @@ export function skillsOf(level: string, files: SkillFiles, options: SkillOptions
       k: "gram",
       t: say("gram"),
       x: say("gramX"),
-      items: ofLevel(files.grammar.topics)
-        .filter(({ xt }) => !xt)
-        .map(({ id, de }) => item("gram", id, de)),
+      items: ofLevel(files.grammar.topics).map(({ id, de }) => item("gram", id, de)),
     },
     {
       k: "voc",

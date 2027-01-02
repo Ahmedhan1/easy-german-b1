@@ -7,7 +7,7 @@
 window.DSpeak = (() => {
   const base = (document.currentScript && /^https?:/.test(document.currentScript.src) ? new URL("/voice/", document.currentScript.src).href : "/voice/");
   const far = /^(127\.0\.0\.1|localhost)$/.test(location.hostname) ? `http://${location.hostname}:8797/_dabei/voice/` : "https://books.dabeideutsch.com/_dabei/voice/";
-  const file = (k) => ("wmgb".includes(k[0]) ? far : base) + k + ".mp3";
+  const file = (k) => ("wmgbsn".includes(k[0]) ? far : base) + k + ".mp3";
   const VO = { A: "f", B: "h", N: "h", C: "s", D: "n", W: "w", M: "m", G: "g", O: "b" };   // W, M: C1 woman and man; G, O: girl and boy (kids' course)
   // sentence split — the same rules as tools/voice_build.py (keep both in step)
   const AB = /^(?:[A-Za-zÄÖÜäöü]|\d+|usw|bzw|ca|Dr|Nr|Str|Hr|Fr|Prof|etc|ggf|evtl|inkl|vgl|Tel|Mio|Mrd|St|Std|Min|Jh|Abs|bspw|zzgl|Mo|Di|Mi|Do|Sa)$/;

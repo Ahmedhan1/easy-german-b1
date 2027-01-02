@@ -6,23 +6,24 @@ Dabei Deutsch. Written by the academic reviewer, December 2026.
 **How to read the sources.** `[opened]` = the page or file itself was read. `[search]` = the statement comes from the text a search
 engine returned for that address; the page itself could not be opened from the review machine (its network allows few hosts) and must be
 read before the number is used in public. `[own]` = counted in our own content by a program. Nothing here comes from memory without a mark.
+`[search ×2]` = a second, independent search on 2 January 2027 returned the same number (still not the page itself).
 
 ## 1. What makes a learner acquire a language
 
 | # | Principle | Evidence | Rule for our plan |
 | -- | -- | -- | -- |
 | 1 | **Four equal strands**: meaning-focused input, meaning-focused output, study of the language itself, fluency practice | Nation 2007, *The four strands* `[search]` [1] | No strand is missing for a week |
-| 2 | **Comprehensible input**: a text is understood well without help when about 98 % of its words are known (95 % gives a first understanding; listening also works from about 95 %) | Hu & Nation 2000, and the replication by Kremmel et al. 2023 that supports it only in part; Schmitt et al. 2011; van Zeeland & Schmitt 2013 `[search]` [2] | Texts below that need help: tap a word, sound, key words before the text |
-| 3 | **A lot of easy input** (extensive reading and listening) | Jeon & Day 2016: d = 0.70 between groups; Hamada 2020 for listening `[search]` [3] | Easy, long, chosen by the learner, every week, not only tested short texts |
-| 4 | **Captions in the foreign language** help listening and words | Montero Perez et al. 2013: g = 0.99 for comprehension, 0.87 for words `[search]` [4] | German captions first, the translation only on request |
+| 2 | **Comprehensible input**: a text is understood well without help when about 98 % of its words are known (95 % gives a first understanding; listening also works from about 95 %) | Hu & Nation 2000, and the replication by Kremmel et al. 2023, which could not fully repeat it; Webb et al. 2025 found no clear difference between 90, 95 and 98 %; Schmitt et al. 2011; van Zeeland & Schmitt 2013 `[search ×2]` [2] | Texts below that need help: tap a word, sound, key words before the text |
+| 3 | **A lot of easy input** (extensive reading and listening) | Jeon & Day 2016: medium effect on reading, about d = 0.5 to 0.6 between groups (the 0.70 that stood here was found nowhere again); Hamada 2020 corrects a 0.55 to 0.37 for the way the studies were chosen. Both are about **reading**; for listening no study was found `[search ×2]` [3] | Easy, long, chosen by the learner, every week, not only tested short texts |
+| 4 | **Captions in the foreign language** help listening and words | Montero Perez et al. 2013: g = 0.99 for comprehension, 0.87 for words (18 studies) `[search ×2]` [4] | German captions first, the translation only on request |
 | 5 | **Output and interaction**: speaking and writing show the learner what is missing; talk with a partner helps more than exposure alone | Mackey & Goo 2007 (28 studies); Izumi et al. 1999, with mixed results for output `[search]` [5] | Something is spoken every day, a longer task every week, a partner or trainer where the package has one |
-| 6 | **Corrective feedback**, also as a prompt to correct oneself | Li 2010: d = 0.61–0.64; Lyster & Saito 2010 `[search]` [6] | First find the mistake, then see the correct form, then say it |
-| 7 | **Explicit rules plus use** beat exposure alone for grammar | Norris & Ortega 2000; Goo et al. 2015 `[search]` [7] | Rule, steps, table, typical mistakes, then use in text and speech |
-| 8 | **Spaced retrieval**: asking again after growing pauses; the best pause grows with the time one wants to remember | Cepeda et al. 2008; Kim & Webb 2022 for languages `[search]` [8] | Words and rules come back after about 2, 7, 21 and 45 days, as questions, not as rereading |
+| 6 | **Corrective feedback**, also as a prompt to correct oneself | Li 2010: d = 0.61–0.64; Lyster & Saito 2010 `[search ×2]` [6] | First find the mistake, then see the correct form, then say it |
+| 7 | **Explicit rules plus use** beat exposure alone for grammar | Norris & Ortega 2000 (d = 1.13 explicit, 0.54 implicit; many tests favoured explicit teaching); Goo et al. 2015 with the same result `[search ×2]` [7] | Rule, steps, table, typical mistakes, then use in text and speech |
+| 8 | **Spaced retrieval**: asking again after growing pauses; the best pause grows with the time one wants to remember | Cepeda et al. 2008; Kim & Webb 2022 for languages (48 experiments; longer pauses win in the later test, not in the one right away) `[search ×2]` [8] | Words and rules come back after about 2, 7, 21 and 45 days, as questions, not as rereading |
 | 9 | **Interleaving**: mixing topics is harder during practice; studies of grammar found a gain later, another found none | Nakata & Suzuki 2019; Pan et al. 2019 disagree `[search]` [9] | Old topics are mixed into the daily check; no promise is made about it |
-| 10 | **Meeting a word many times** | Uchihara, Webb & Yanagisawa 2019: r = .34 between the number of encounters and learning `[search]` [10] | Word in card, text, listening and own sentence |
+| 10 | **Meeting a word many times** | Uchihara, Webb & Yanagisawa 2019: r = .34 between the number of encounters and learning `[search ×2]` [10] | Word in card, text, listening and own sentence |
 | 11 | **Repeating the same task** makes speech more fluent; accuracy and complexity gain less surely | Bygate; meta-analysis of written tasks 2025: g = 0.51 for fluency `[search]` [11] | Speaking and writing tasks come a second time later on |
-| 12 | **Pronunciation teaching works** | Lee, Jang & Plonsky 2015: 86 studies, d = 0.80 `[search]` [12] | Sounds from day 1, short and optional |
+| 12 | **Pronunciation teaching works** | Lee, Jang & Plonsky 2015: 86 studies, d = 0.80 `[search ×2]` [12] | Sounds from day 1, short and optional |
 | 13 | **Habit**: a new daily habit needed 66 days on average, with a wide range, and one missed day did not spoil it | Lally et al. 2010 `[search]` [13] | Small first week, fixed time, a day can be missed without punishment |
 
 ## 2. How institutions divide the levels
@@ -30,7 +31,7 @@ read before the number is used in public. `[own]` = counted in our own content b
 | Institution | Division | Time they name | Source |
 | -- | -- | -- | -- |
 | Council of Europe, CEFR; Companion Volume 2020 | A1, A2, B1, B2, C1, C2 with a Pre-A1; reception, production, interaction, mediation; a new scale for pronunciation | none | `[search]` [14] |
-| Goethe-Institut | A1–C2 | guide values up to the level, in units of 45 min: A1 80–200, A2 200–350, B1 350–650, B2 600–800, C1 800–1,000 (as noted in `qa/journeys/register.mjs`); a page of the institute in Poland: 150 / 300 / 450 / 600 / 750 / 900 | `[search]` [15] |
+| Goethe-Institut | A1–C2 | guide values up to the level, in units of 45 min: A1 80–200, A2 200–350, B1 350–650, B2 600–800, C1 800–1,000 (as noted in `qa/journeys/register.mjs`; for C1 the pages of the institute say the same `[search ×2]`); a page of the institute in Poland: 150 / 300 / 450 / 600 / 750 / 900 | `[search]` [15] |
 | telc | Course book A1 in two half levels, grammar in order; B1+ Beruf handbook with the CEFR scales for B1 and the tasks of the examination | not named in the two files | `[opened]` [16] |
 | ÖSD | A1–C2, B1 examination shared with Goethe | none found | – |
 | BAMF Integrationskurs (vhs and other schools) | language course 6 × 100 units to B1, then 100 units orientation; up to 900 + 100 for special courses | 600 units to B1; job German B2 400–500 units | `[search]` [17] |
@@ -56,28 +57,29 @@ Required time in the plans with their own pace (`a1-60-0`, `a2-90-0`, `b1-90-0`,
 | Level | Our hours | Added up | In units | Goethe guide value up to the level | Finding |
 | -- | -- | -- | -- | -- | -- |
 | A1 | 98 + 21 | 98 h | 131 | 80–200 | inside |
-| A2 | 130 + 21 | 228 h | 304 | 200–350 | inside |
-| B1 | 129 + 21 | 357 h | 476 | 350–650 | inside the wide value; below the 600 units of the Integrationskurs |
-| B2 | 129 + 15 | 486 h | 648 | 600–800 | inside, near the lower end |
-| C1 | 86 + 56 | 572 h (628 h with the extra steps from C1) | 763 (837) | 800–1,000 | **a little below** with required steps only; inside with the extra ones |
+| A2 | 130 + 24 | 228 h | 304 | 200–350 | inside |
+| B1 | 129 + 24 | 357 h | 476 | 350–650 | inside the wide value; below the 600 units of the Integrationskurs |
+| B2 | 129 + 16 | 486 h | 648 | 600–800 | inside, near the lower end |
+| C1 | 86 + 57 | 572 h (629 h with the extra steps from C1) | 763 (839) | 800–1,000 | **a little below** with required steps only; inside with the extra ones |
 
 A plan of 60 to 90 days therefore fits a motivated adult who studies about 90 minutes a day and keeps the days. It is not a promise. For
 B1 and above the honest advice is: if the mock examination is below 60 %, take the extra steps and 30 more days before the real
-examination.
+examination. The C1 plan says this to the student on its first day: about 90 hours required, about 55 more optional, and most of these are needed
+for an examination.
 
 **Words** `[own]`: distinct dictionary words in the reading and listening lessons, added up from A1, and running words of all lessons
 of the level.
 
-| Level | Dictionary words, added up | Running words in texts and listening | Known share of the words when a student meets a text in our order (median) |
+| Level | Dictionary words, added up | Running words in texts and listening | Known share of the words when a student meets a text in our order (median, December 2026) |
 | -- | -- | -- | -- |
-| A1 | 700 | 3,833 | 84 % |
-| A2 | 1,164 | 5,122 | 93 % |
-| B1 | 1,791 | 6,739 | 94 % |
-| B2 | 2,697 | 8,082 | 96 % |
-| C1 | 3,454 | 12,182 | 99 % |
+| A1 | 706 | 3,835 | 84 % |
+| A2 | 1,263 | 6,596 | 93 % |
+| B1 | 2,022 | 8,518 | 94 % |
+| B2 | 2,921 | 8,088 | 96 % |
+| C1 | 3,663 | 12,171 | 99 % |
 
 "Known" is generous here: it means "has stood in an earlier lesson". Two things follow. Help inside the text is not decoration but
-necessary, above all at A1. And the lessons alone hold about 36,000 running words, which is intensive reading: the **amount** of easy
+necessary, above all at A1. And the lessons alone hold about 39,000 running words, which is intensive reading: the **amount** of easy
 input must come from the interactive books, the daily reading and the films. The B1 list of the Goethe-Institut (about 2,400) is not
 reached by reading and listening lessons alone; the books (12,144 word entries over all volumes) carry the rest.
 
@@ -87,7 +89,7 @@ reached by reading and listening lessons alone; the books (12,144 word entries o
 | -- | -- | -- |
 | Four strands | plan steps `gram` / `read` / `hear` / `speak` / `write` / `fun`; checked for each week by `plan-principles` | fluency practice has no step of its own; shadowing and the second round come closest |
 | Comprehensible input | word cards before a text, tap for a meaning, sound for each sentence, short words list `vw` | A1 texts: 84 % known words, see above |
-| Extensive input | interactive books, daily reading, 43 "Watch" films, film lists | no count of "words read this week"; proposal in the report |
+| Extensive input | interactive books, daily reading, 43 "Watch" films, film lists | the lists of reading and listening show the words of this week since January 2027; the books and the daily reading are not counted |
 | Captions | lesson films with German captions and the translation on demand | captions depend on YouTube |
 | Output, interaction | daily sentence to say (`say`), speaking and writing tasks, live sessions, speaking club, interview simulator | packages without a trainer have no human partner |
 | Feedback | instant correction, homework marked on the word itself, page "Your corrections" | – |

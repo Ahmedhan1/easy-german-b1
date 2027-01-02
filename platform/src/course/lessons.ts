@@ -29,15 +29,14 @@ interface Entry {
   id: string;
   lv: string;
 }
-/** /learn/index.json: what there is in every level, without the lessons themselves. */
+/** /learn/index.json. `xt` is extra practice, in the library but in no week: what there is in every level, without the lessons themselves. */
 export interface CourseIndex {
   grammar?: { topics?: (Entry & { de: string; xt?: string })[] };
-  reading?: { texts?: (Entry & { title: string; voc?: number[] })[] };
-  listening?: { items?: (Entry & { t: string })[] };
-  writing?: { tasks?: (Entry & { t: string; exam: string; optional?: boolean })[] };
+  reading?: { texts?: (Entry & { title: string; voc?: number[]; xt?: string })[] };
+  listening?: { items?: (Entry & { t: string; xt?: number })[] };
+  writing?: { tasks?: (Entry & { t: string; exam: string; optional?: boolean; xt?: number })[] };
   speaking?: { units?: (Entry & { title: string; t?: number })[] };
   fun?: { items?: (Entry & { t: string; opt?: number })[] };
-  /** `xt`: extra practice, in the library but in no week. */
   exams?: { tests?: Record<string, { id: string; t: string; optional?: boolean; xt?: number }[]> };
 }
 
@@ -56,8 +55,8 @@ export function courseWeeks(index: CourseIndex, level: Level, sections?: readonl
   const lastWeek = count - 1;
   const add = (week: number, lesson: Lesson, order = ORDER[lesson.k] + (lesson.opt ? OPTIONAL_LATER : 0)) =>
     weeks[week]?.push({ ...lesson, order });
-  const ofLevel = <T extends Entry>(section: Section, entries: T[] | undefined): T[] =>
-    !sections || sections.includes(section) ? (entries ?? []).filter((entry) => entry.lv === level) : [];
+  const ofLevel = <T extends Entry & { xt?: unknown }>(section: Section, entries: T[] | undefined): T[] =>
+    !sections || sections.includes(section) ? (entries ?? []).filter(({ lv, xt }) => lv === level && !xt) : [];
 
   /** Spread evenly over the weeks. */
   const evenly = (position: number, total: number) =>
@@ -69,7 +68,7 @@ export function courseWeeks(index: CourseIndex, level: Level, sections?: readonl
       : Math.min(lastWeek, Math.floor(((position - count) * count) / Math.max(1, total - count)));
   const isExtra = (position: number) => position >= count;
 
-  const topics = ofLevel("gram", index.grammar?.topics).filter((topic) => !topic.xt);
+  const topics = ofLevel("gram", index.grammar?.topics);
   topics.forEach(({ id, de }, position) => {
     add(evenly(position, topics.length), { k: "gram", id, t: de, go: ["gram", level, id] });
   });

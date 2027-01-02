@@ -5,7 +5,7 @@ a speaking task, what the student can do in the evening, two quick questions; wi
   python3 tools/milestones/daily.py json [vol …]          → public/learn/daily/<vol>.<lang>.json (the page «My daily plan»)
   python3 tools/milestones/daily.py pdf OUT [vol …] [--lang ar]   → OUT/<vol>.<lang>.pdf (R2 staff-only upload: daily_pdf.py)
 Volumes: <level>-<days>-<sessions>, e.g. a1-60-0; exam-b1, exam-b2, career, club-a1 … club-c1, kids, kids-pro."""
-import json, random, re, sys, zlib
+import itertools, json, random, re, sys, zlib
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 import plans as P
@@ -97,8 +97,12 @@ def pages(vol, lang):
         v = HOW.get(k)
         if not v: return ""
         n = turn[k] = turn.get(k, -1) + 1; return t3(v[n % len(v)])
+    WHY = {"fun": ("شاهد أولًا دون أن توقف الفيديو، ثم مرة ثانية واكتب 3 تعبيرات جديدة. هكذا تسمع الألمانية كما يتكلمها الناس.", "Watch once without stopping, then again and write down 3 new phrases. This is how you hear German the way people speak it.", "Sieh zuerst ohne Pause, dann noch einmal und schreib 3 neue Wendungen auf. So hörst du Deutsch, wie man es wirklich spricht."),
+           "book": ("اختر فصلًا واحدًا، الأصعب عليك. إعادة القاعدة في جمل جديدة تثبّتها.", "Choose one chapter, the one you find hardest. Meeting a rule again in new sentences makes it stay.", "Wähl ein Kapitel, und zwar das schwerste. Wer eine Regel in neuen Sätzen wiedersieht, behält sie."),
+           "beruf": ("افتح هذا القسم إذا كان مجالك: اسمع الحوار الأول، واحفظ 5 كلمات تحتاجها في عملك. ليس مجالك؟ اتركه.", "Open this if it is your field: listen to the first dialogue and learn 5 words you need at work. Not your field? Skip it.", "Öffne das, wenn es dein Beruf ist: Hör den ersten Dialog und lern 5 Wörter für deine Arbeit. Nicht dein Beruf? Dann lass es aus.")}
     def tk(k, title, go=None, url=None, sub="", mins=None, hw=None, opt=0):
         d = {"k": k, "s": t3(SECN[k]), "t": title, "m": mins or (MOCKM[go[1]] if k == "mock" else MINS[k]), "h": how(k) if hw is None else hw}
+        if opt and not d["h"] and k in WHY: d["h"] = t3(WHY[k])   # every step for learning says how and what for
         if sub: d["x"] = sub
         if go: d["go"] = go
         if url: d["u"] = url
@@ -180,6 +184,9 @@ def pages(vol, lang):
                 d = min(days, key=lambda d: d["min"]); i = next(i for w in COURSE[lv] for i in w["items"] if i["k"] == k and i["id"] == back[1]); had.remove(back); had.append([d["n"], back[1]])
                 x = item(lv, i); x["x"], x["h"] = TIP[k]; x["r"] = 1   # r: comes back on purpose
                 at = next((j for j, y in enumerate(d["tasks"]) if y["k"] == "sess"), len(d["tasks"])); d["tasks"].insert(at, x); d["min"] += x["m"]
+    XT = {"read": T("قراءة إضافية للمتعة: اقرأ مرة واحدة دون قاموس، ثم أجب. من يقرأ أكثر يتعلم كلمات أكثر.", "Extra reading for pleasure: read once without a dictionary, then answer. The more you read, the more words you learn.", "Extra-Text zum Vergnügen: Lies einmal ohne Wörterbuch und antworte dann. Wer mehr liest, lernt mehr Wörter."),
+          "hear": T("استماع إضافي: اسمع مرتين دون النص، ثم أجب. الهدف أن تعتاد الأذن على السرعة الطبيعية.", "Extra listening: listen twice without the text, then answer. The aim is to get used to natural speed.", "Extra-Hörtext: Hör zweimal ohne Text und antworte dann. So gewöhnst du dich an das natürliche Tempo."),
+          "write": T("نقل الرسالة: اقرأ الرسالة واكتب بالألمانية ما يحتاجه القارئ فقط، دون ترجمة كل جملة. هذا ما تفعله كل يوم لأهلك وأصدقائك.", "Passing on a message: read it and write in German only what the reader needs, without translating every sentence. You do this every day for family and friends.", "Sprachmittlung: Lies die Nachricht und schreib auf Deutsch nur, was der Leser braucht. Übersetze nicht jeden Satz. Das machst du im Alltag für Familie und Freunde.")}
     def beside(lv):
         """optional steps beside the lessons: in A1 the twelve lessons of the pronunciation course on the first twelve study days; the extra grammar
         topics, which stand in no week, on a light day at least five days after their main topic; and on a review day a topic of three weeks ago"""
@@ -197,6 +204,18 @@ def pages(vol, lang):
                 if not x or any(y["k"] in ("test", "mock", "exam") for y in d["tasks"]): continue
                 more.remove(x); m_ = IDX["gram", lv, x["xt"]]
                 d["tasks"].append(dict(tk("mis", x["de"], ["gram", lv, x["id"]], sub=tr(x["ar"], x["en"]), mins=15, opt=1, hw=T(f"يكمّل موضوع «{m_['ar']}».", f"It goes with “{m_['en']}”.", f"Es gehört zu „{m_['de']}“.")), s=T("قواعد", "Grammar", "Grammatik")))
+        # extra texts, recordings and mediation tasks (xt), which stand in no week: one a week from the third week on, on the lightest day,
+        # never on the day of a test. They raise the amount read and heard without a day becoming longer.
+        kinds = [[(k, x) for (k, l, _), x in IDX.items() if k == k_ and l == lv and x.get("xt")] for k_ in ("read", "hear", "write")]
+        rest = [x for three in itertools.zip_longest(*kinds) for x in three if x]
+        opt_ = lambda d: sum(1 for y in d["tasks"] if y.get("o")); weeks_ = {}
+        for d in out:
+            if d["n"] > 14 and d["kind"] in ("free", "rev", "study") and not any(y["k"] in ("test", "mock", "exam") for y in d["tasks"]): weeks_.setdefault((d["n"] - 1) // 7, []).append(d)
+        weeks_ = list(weeks_.values())
+        for j, (k, x) in enumerate(rest):   # one in a week: the light day with the fewest optional steps, else the shortest study day
+            week = weeks_[j * len(weeks_) // len(rest)]; d = min(week, key=lambda d: (opt_(d) > 1, d["kind"] == "study", opt_(d), d["min"]))
+            t = x.get("title") or x.get("t")
+            d["tasks"].append(dict(item(lv, {"k": k, "id": x["id"], "t": t, "go": [k, lv, x["id"]]}, opt=1), h=XT[k]))
         for d in out:
             st = next((x for x in d["tasks"] if x["k"] == "rep" and d["kind"] == "rev"), None); old = [g_ for g_, n_ in day_.items() if 14 <= d["n"] - n_ <= 30]
             if st and old: x = IDX["gram", lv, min(old, key=lambda g_: abs(d["n"] - day_[g_] - 21))]; st["x"] = T(f"ثم أعد أسئلة موضوع من قبل ثلاثة أسابيع تقريبًا: {x['ar']}", f"Then repeat the questions of a topic from about three weeks ago: {x['en']}", f"Danach ein Thema, das du vor etwa drei Wochen gelernt hast: {x['de']}")
@@ -429,6 +448,8 @@ def pages(vol, lang):
             # a day with this much to do is not a light day
             if d["kind"] == "free" and d["min"] > 45: d["title"] = T("يوم الكتاب والتعويض", "Book and catch-up day", "Buch- und Nachholtag"); d["goal"] = T("لا درس جديد اليوم: أكمل صفحات الكتاب وما فاتك هذا الأسبوع.", "No new lesson today: finish the book pages and whatever is left of this week.", "Heute keine neue Lektion: Buchseiten und Offenes aus dieser Woche schaffen."); d["out"] = [T("أنهيت خطوات هذا الأسبوع، ولا شيء متأخر.", "I finished this week's steps; nothing is left behind.", "Ich habe die Schritte dieser Woche geschafft; nichts ist offen.")]
             assert d["min"] <= 120, (vol, d["n"], d["min"])
+        if lv == "C1":   # said openly: the required steps alone stay a little below the guide value for C1 (docs/content/LEARNING_STRATEGY.md, section 3)
+            out[0]["goal"] += " " + T("للعلم: الخطوات الأساسية نحو 90 ساعة، والاختيارية نحو 55 ساعة أخرى. من يريد امتحان C1 يحتاج إلى معظم الخطوات الاختيارية أيضًا.", "Good to know: the required steps take about 90 hours, the optional ones about 55 more. If you want to take a C1 exam, do most of the optional steps as well.", "Gut zu wissen: Die Pflichtschritte dauern etwa 90 Stunden, die freiwilligen noch einmal etwa 55. Für eine C1-Prüfung brauchst du auch die meisten freiwilligen Schritte.")
         assert len(out) == D, (vol, len(out), D); return out
 
     # ---------- exam training: eight weeks, each with one part of the exam in focus

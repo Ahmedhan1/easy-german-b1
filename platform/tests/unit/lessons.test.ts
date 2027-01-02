@@ -1,8 +1,10 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, test } from "vitest";
 import { checkWriting, countWords } from "../../src/web/features/lessons/check-writing";
 import { compareWords } from "../../src/web/features/lessons/compare-words";
 import { levelsOf, partBefore, partsOf, playlistAddress } from "../../src/web/features/lessons/film-address";
-import { questionsFor } from "../../src/web/features/lessons/film-questions";
+import { questionsFor, type WatchTask, watchTaskFor } from "../../src/web/features/lessons/film-questions";
 import {
   examplesApart,
   findPassage,
@@ -208,6 +210,27 @@ describe("films", () => {
     expect(questionsFor(100, [], [], [["Ich finde …"]], "en").map(({ german }) => german)).toEqual(
       Array(3).fill("Ich finde …"),
     );
+  });
+});
+
+describe("the tasks for watching a film whose spoken text nobody proved", () => {
+  const levels = JSON.parse(
+    readFileSync(join(import.meta.dirname, "../../../10_platform/public/app/watch.json"), "utf8"),
+  ) as Record<string, WatchTask[]>;
+  test("every level has at least six, each with its own check in three languages", () => {
+    expect(Object.keys(levels)).toEqual(["A1", "A2", "B1", "B2", "C1"]);
+    for (const tasks of Object.values(levels)) {
+      expect(new Set(tasks.map(({ de }) => de)).size).toBe(tasks.length);
+      expect(tasks.length).toBeGreaterThanOrEqual(6);
+      for (const { de, ar, en, ck } of tasks)
+        for (const text of [de, ar, en, ck.de, ck.ar, ck.en]) expect(text).toBeTruthy();
+    }
+  });
+  test("a film always brings the same one, and the next film of the lesson another", () => {
+    const tasks = levels.A1 ?? [];
+    expect(watchTaskFor(tasks, "a1-markt", 0)).toBe(watchTaskFor(tasks, "a1-markt", 0));
+    expect(watchTaskFor(tasks, "a1-markt", 1)).not.toBe(watchTaskFor(tasks, "a1-markt", 0));
+    expect(watchTaskFor([], "a1-markt", 0)).toBeUndefined();
   });
 });
 

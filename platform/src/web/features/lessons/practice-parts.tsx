@@ -19,9 +19,16 @@ export function ListIntro({
   view: string;
   about: string;
 }) {
+  const texts = useTexts(PRACTICE_TEXTS);
+  const week = ["read", "hear"].includes(view) ? keeper.wordsThisWeek() : { words: 0, texts: 0 };
   return (
     <>
       <p className="mt-0 mb-4 max-w-[68ch] text-[15px] text-muted">{about}</p>
+      {week.texts > 0 && (
+        <p id="wordsWeek" className="mt-0 mb-4 rounded-[10px] bg-[#e8f7ee] px-3 py-2 text-[15px]">
+          {texts.thisWeek(texts.words(week.words), texts.lessons(week.texts))}
+        </p>
+      )}
       <LevelBar keeper={keeper} level={level} view={view} />
     </>
   );

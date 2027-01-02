@@ -35,7 +35,7 @@ Familie	Familien	die Familie, -n	عائلة	family
 Film	Filme	der Film, -e	فيلم	film
 frei	freie	Adjektiv: frei haben = nicht arbeiten	خالٍ / عطلة / حر	free, off
 Freitag	Freitage	der Freitag, -e (am Freitag)	الجمعة	Friday
-Freitagabend	Freitagabend	der Freitagabend, -e (am Freitagabend)	ليلة الجمعة (مساء الجمعة)	Friday evening
+Freitagabend	Freitagabend	der Freitagabend, -e (am Freitagabend)	مساء الجمعة	Friday evening
 Freundin	Freundinnen	die Freundin, -nen	صديقة	friend (female); girlfriend
 gehen	geht,gehe,gehst,ging,gegangen	Verb: er geht, ging, ist gegangen	يذهب / يمشي	to go, to walk
 heißen	heißt,heiße,hieß,geheißen	Verb: er heißt, hieß, hat geheißen (das heißt = also)	اسمه / يعني (das heißt)	to be called; that is
@@ -61,7 +61,7 @@ Schwester	Schwestern	die Schwester, -n	أخت	sister
 sieben	Sieben	Zahl	سبعة	seven
 Sommer	Sommer	der Sommer, - (im Sommer)	الصيف	summer
 sprechen	spricht,spreche,sprechen,sprach,gesprochen	Verb: er spricht, sprach, hat gesprochen (mit + Dat., über + Akk.)	يتكلم	to speak, to talk
-aufstehen	steht auf,aufgestanden	trennbar: er steht um 7 Uhr auf	يستيقظ (ينهض من السرير)	to get up
+aufstehen	steht auf,aufgestanden	Verb: er steht auf, stand auf, ist aufgestanden	يستيقظ (ينهض من السرير)	to get up
 stehen	steht,stand,gestanden	Verb: er steht, stand, hat gestanden (Im Zimmer stehen ein Bett …)	يقف / موجود (واقف)	to stand
 Stunde	Stunden	die Stunde, -n	ساعة (مدة)	hour
 suchen	sucht,suchte,gesucht	Verb: er sucht, suchte, hat gesucht (nach + Dat.)	يبحث عن	to look for, to search
@@ -85,7 +85,7 @@ Bahnhof	Bahnhöfe	der Bahnhof, ¨-e	محطة القطار	station
 Beispiel	Beispiele	das Beispiel, -e (zum Beispiel z. B.)	مثال	example
 Bett	Betten	das Bett, -en	سرير	bed
 billig	billige,billiger	Adjektiv: billig, billiger, am billigsten (Gegenteil: teuer)	رخيص	cheap
-brauchen	braucht,brauche,brauchte,brauchten,gebraucht	Verb: er braucht, brauchte, hat gebraucht	يحتاج / يستغرق (وقتًا)	to need; to take (time)
+brauchen	braucht,brauche,brauchte,brauchten,gebraucht	Verb: er braucht, brauchte, hat gebraucht; gebraucht (Adjektiv) = nicht neu	يحتاج / يستغرق (وقتًا)؛ gebraucht (صفة) = مستعمل	to need; to take (time); (adjective gebraucht) used
 Buch	Bücher	das Buch, ¨-er	كتاب	book
 Dresden	Dresden	Stadt in Deutschland	دريسدن	Dresden
 dunkel	dunkle	Adjektiv: dunkel, dunkler, am dunkelsten (Gegenteil: hell)	مظلم / داكن	dark
@@ -145,7 +145,7 @@ Brille	Brillen	die Brille, -n	نظارة	glasses
 Drehmomentschlüssel	Drehmomentschlüssel	der Drehmomentschlüssel, -	مفتاح عزم (أداة)	torque wrench
 Eingang	Eingänge	der Eingang, ¨-e	المدخل	entrance
 erklären	erklärt,erklärte,erklärt	Verb: er erklärt, erklärte, hat erklärt	يشرح	to explain
-erste	ersten,erster,erstes	Ordinalzahl: der erste Tag	أولًا	first
+erste	ersten,erster,erstes	Ordinalzahl: der erste Tag	الأول / الأولى	first
 erzählen	erzählt,erzählte	Verb: er erzählt, erzählte, hat erzählt (von + Dat.)	يحكي	to tell
 fragen	fragt,frage,fragte,gefragt	Verb: er fragt, fragte, hat gefragt (nach + Dat.)	يسأل	to ask
 Frau	Frauen	die Frau, -en (Frau Keller = Anrede)	سيدة / السيدة	woman; Mrs/Ms
@@ -165,7 +165,7 @@ Hose	Hosen	die Hose, -n	سروال / بنطال	trousers
 Jacke	Jacken	die Jacke, -n	سترة	jacket
 Kantine	Kantinen	die Kantine, -n	كانتين / مطعم العمل	canteen
 Keller	Keller	Name (Frau Keller)	كيلر (اسم)	Keller (name)
-kennenlernen	kennen,lernt kennen,kennengelernt	Verb: er lernt kennen, lernte kennen, hat kennengelernt (er lernt Ben kennen)	يتعرّف على	to get to know, to meet
+kennenlernen	lernt kennen,kennengelernt	Verb: er lernt kennen, lernte kennen, hat kennengelernt (er lernt Ben kennen)	يتعرّف على	to get to know, to meet
 Kfz-Mechatroniker	Kfz-Mechatronikerin	der Kfz-Mechatroniker, - (Kfz = Kraftfahrzeug = Auto)	فني ميكاترونكس سيارات	car mechatronics technician
 Mechatroniker	Mechatronikerin	der Mechatroniker, -	فني ميكاترونكس	mechatronics technician
 Koch	Köchin	der Koch, ¨-e / die Köchin, -nen	طبّاخ / شيف	cook, chef
@@ -174,7 +174,7 @@ langweilig	langweilige	Adjektiv (Gegenteil: interessant, spannend)	ممل	boring
 laut	lauter	Adjektiv: laut, lauter, am lautesten (Gegenteil: leise)	ضجيج / مرتفع الصوت	loud, noisy
 Lehrer	Lehrerin,Lehrerinnen	der Lehrer, - / die Lehrerin, -nen	معلّم / معلّمة	teacher
 Mama	Mama	die Mama, -s	أمي	mum
-Monate	Monate	Plural von der Monat	شهور	months
+Monate	Monate	Plural von „der Monat“	شهور	months
 Montag	Montage	der Montag, -e (am Montag)	الاثنين	Monday
 Morgen	morgen	der Morgen, - (früh am Tag; morgen = am nächsten Tag)	الصباح / غدًا (morgen)	morning; tomorrow
 Mutter	Mütter	die Mutter, ¨-	أم	mother
@@ -212,7 +212,7 @@ zwölf	Zwölf	Zahl	اثنا عشر	twelve
 bedeuten	bedeutet,bedeutete	Verb: es bedeutet, bedeutete, hat bedeutet (Was bedeutet …?)	يعني	to mean
 beide	beiden	die beiden = die zwei	الاثنين	both, the two
 Berlin	Berlin	Hauptstadt von Deutschland	برلين	Berlin
-bleiben	bleibt,blieb,geblieben	Verb: er bleibt, blieb, ist geblieben	يبقى	to stay
+bleiben	bleibt,blieb,geblieben,zusammengeblieben	Verb: er bleibt, blieb, ist geblieben	يبقى	to stay
 Blick	Blicke	der Blick, -e	منظر / نظرة	view, look
 Boot	Boote	das Boot, -e	قارب	boat
 Container	Container	der Container, -	كونتينر / حاوية	container
@@ -242,7 +242,7 @@ Kleidung	Kleidung	die Kleidung (Sg.)	ملابس	clothes
 Konzerthaus	Konzerthäuser	das Konzerthaus, ¨-er	قاعة حفلات موسيقى	concert hall
 Kran	Kräne	der Kran, ¨-e	رافعة	crane
 lecker	leckere	Adjektiv	لذيذ	tasty, delicious
-lieb	Liebe,liebe,lieben,liebsten	Liebe Nour, … (Brief); Liebe Grüße	عزيزتي / مع حبي	dear; love (letter)
+lieb	Liebe,liebe,liebsten	Liebe Nour, … (Brief); Liebe Grüße	عزيزتي / مع حبي	dear; love (letter)
 modern	moderne,modernes,modernen	Adjektiv (Gegenteil: altmodisch)	حديث / عصري	modern
 Nour	Nour,Nours	Name	نور (اسم)	Nour (name)
 probieren	probiert,probierte	Verb: er probiert, probierte, hat probiert	يجرّب / يتذوّق	to try, to taste

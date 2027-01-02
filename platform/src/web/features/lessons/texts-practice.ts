@@ -5,6 +5,9 @@ export const PRACTICE_TEXTS = {
   ar: {
     start: "ابدأ",
     words: (n: number) => arabicCount(n, "كلمة واحدة", "كلمتان", "كلمات", "كلمة"),
+    lessons: (n: number) => arabicCount(n, "نص واحد", "نصين", "نصوص", "نصًا"),
+    thisWeek: (words: string, lessons: string) =>
+      `قرأت وسمعت هذا الأسبوع: ${words} في ${lessons}. كلما قرأت وسمعت أكثر، ثبتت الكلمات.`,
     minutes: (n: number) => arabicCount(n, "دقيقة واحدة", "دقيقتان", "دقائق", "دقيقة"),
     sentences: (n: number) => arabicCount(n, "جملة واحدة", "جملتان", "جمل", "جملة"),
     listen: "استمع",
@@ -65,6 +68,9 @@ export const PRACTICE_TEXTS = {
   en: {
     start: "Start",
     words: (n: number) => `${n} words`,
+    lessons: (n: number) => (n === 1 ? "one text" : `${n} texts`),
+    thisWeek: (words: string, lessons: string) =>
+      `Read and heard this week: ${words} in ${lessons}. The more you read and hear, the better words stay.`,
     minutes: (n: number) => `${n} min`,
     sentences: (n: number) => `${n} sentences`,
     listen: "Listen",
@@ -125,6 +131,9 @@ export const PRACTICE_TEXTS = {
   de: {
     start: "Los",
     words: (n: number) => `${n} Wörter`,
+    lessons: (n: number) => (n === 1 ? "einem Text" : `${n} Texten`),
+    thisWeek: (words: string, lessons: string) =>
+      `Diese Woche gelesen und gehört: ${words} in ${lessons}. Je mehr du liest und hörst, desto besser bleiben Wörter.`,
     minutes: (n: number) => `${n} Min.`,
     sentences: (n: number) => `${n} Sätze`,
     listen: "Anhören",

@@ -31,8 +31,25 @@ def why(ar, en):
     return {"ar": ar if AR.search(ar) else f"قيل في الفيديو: «{q(ar)}».", "en": en if en != ar else f"In the video: “{q(en)}”."}
 
 
+def word_questions():
+    """content/learn/film_questions.txt -> {film: [(question, [right, wrong, wrong], Arabic, English)]}: about the key words, right without the film"""
+    Q = {}
+    for n, ln in enumerate(open(os.path.join(HERE, "..", "content", "learn", "film_questions.txt"), encoding="utf-8"), 1):
+        ln = ln.strip()
+        if ln.startswith("@film "): cur = Q.setdefault(ln[6:], [])
+        elif ln.startswith("Q "):
+            f = [p.strip() for p in ln[2:].split(" | ")]; o = f[1].split(" ; "); assert len(f) == 4 and len(o) == 3 and all(f), f"film_questions.txt:{n}"; cur.append((f[0], o, f[2], f[3]))
+        else: assert not ln or ln.startswith("#"), f"film_questions.txt:{n}"
+    return Q
+
+
+WORDS = word_questions()
+
+
 def item(x):
-    s = SEC[x["id"]]; at = [q[0] for q in x["q"]]
+    s = SEC[x["id"]]
+    if not x.get("q"): w = WORDS.pop(x["id"]); x = dict(x, q=[(s - 3 - len(w) + j, *q) for j, q in enumerate(w)])   # asked when the film is over: nothing about the film itself
+    at = [q[0] for q in x["q"]]
     assert at == sorted(at) and at[-1] <= s and all(len(q[2]) == 3 and len(set(q[2])) == 3 for q in x["q"]), x["id"]
     return {"id": x["id"], "s": x["s"], "lv": x["lv"], "yt": x["yt"], "t": x.get("t") or T[x["id"]], "len": (f"{s // 3600}:{s % 3600 // 60:02d}" if s >= 3600 else f"{s // 60}") + f":{s % 60:02d}", **({} if x["id"] in OLD else {"opt": 1}),
             "words": [list(w) for w in x["words"]], "task": dict(zip(("ar", "en", "de"), x["task"])), "at": at, "q": [[q[1], q[2], 0, why(q[3], q[4])] for q in x["q"]]}
@@ -42,5 +59,6 @@ if __name__ == "__main__":
     F = json.load(open(FUN, encoding="utf-8"))
     F["series"] = [s for s in F["series"] if s["id"] not in {n["id"] for n in SERIES}] + SERIES
     F["items"] = [item(x) for x in A + B]
+    assert not WORDS, f"film_questions.txt: no such film {list(WORDS)}"
     json.dump(F, open(FUN, "w", encoding="utf-8"), ensure_ascii=False, indent=1); open(FUN, "a").write("\n")
     print(len(F["items"]), "videos,", sum(len(x["q"]) for x in F["items"]), "questions")

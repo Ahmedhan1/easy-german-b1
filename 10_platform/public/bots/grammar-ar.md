@@ -296,7 +296,7 @@ Examples: Ich wohne seit drei Jahren hier. Er ist vor einer Woche gekommen. Als 
 ## ما Partizip II لأهم الأفعال الشاذة؟
 Level A2 · Perfekt: unregelmäßige und trennbare Verben · https://dabeideutsch.com/grammar/a2-perfekt/
 
-الأفعال الشاذة تنتهي في Partizip II بـ -en وقد يتغيّر حرفها: finden ← gefunden. وفي الأفعال المنفصلة تأتي ge في الوسط: angerufen. والأفعال التي تبدأ بـ be- وver- وer- لا تأخذ ge: verstanden.
+الأفعال الشاذة تنتهي غالبًا في Partizip II بـ -en وكثيرًا ما يتغيّر حرفها: finden ← gefunden. وبعضها ينتهي بـ -t: bringen ← gebracht. وفي الأفعال المنفصلة تأتي ge في الوسط: angerufen. والأفعال التي تبدأ بـ be- وver- وer- لا تأخذ ge: verstanden.
 
 | المصدر | المعنى | Perfekt |
 |---|---|---|
@@ -459,7 +459,7 @@ Level A2 · Konjunktiv II: würde, hätte, wäre, könnte · https://dabeideutsc
 | ihr | würdet | hättet | wärt | könntet |
 | sie / Sie | würden | hätten | wären | könnten |
 
-Examples: Ich würde gern reisen. Könnten Sie mir helfen? Wenn ich Geld hätte, würde ich ein Auto kaufen.
+Examples: Ich würde gern reisen. Ich könnte dir helfen. Wenn ich Geld hätte, würde ich ein Auto kaufen.
 
 ## متى أستخدم zu قبل الفعل؟
 Level A2 · Infinitiv mit zu · https://dabeideutsch.com/grammar/a2-infinitiv-zu/
@@ -983,7 +983,7 @@ Examples: Gestern hat sie es ihm wegen des Streiks mit dem Auto gebracht. Dieses
 ## كيف أخمّن معنى كلمة ألمانية جديدة من أجزائها؟
 Level C1 · Wortbildung: Präfixe, Suffixe, Komposita · https://dabeideutsch.com/grammar/c1-wortbildung/
 
-ابدأ من آخر الكلمة: في الكلمات المركبة يحدد الجزء الأخير المعنى الأساسي والأداة: die Krankenversicherungskarte = بطاقة (التأمين (للمرضى)). ثم انظر إلى السوابق واللواحق.
+ابدأ من آخر الكلمة: في الكلمات المركبة يحدد الجزء الأخير المعنى الأساسي والأداة: die Krankenversicherungskarte = بطاقة التأمين الصحي. ثم انظر إلى السوابق واللواحق.
 
 | الجزء | المعنى | مثال |
 |---|---|---|

@@ -9,6 +9,7 @@ import { today } from "../shared/values";
 export type Progress = Record<string, unknown>;
 
 type Fields = Record<string, unknown>;
+const DAY_MS = 86_400_000;
 const isObject = (value: unknown): value is Fields =>
   typeof value === "object" && value !== null && !Array.isArray(value);
 export const fieldsOf = (value: unknown): Fields =>
@@ -17,7 +18,7 @@ export const fieldsOf = (value: unknown): Fields =>
 /** The parts of the progress that a page may save. */
 const PARTS = [
   ...["read", "test", "write", "fun", "words", "days", "srs", "dict", "speak", "hear", "beruf", "goal", "gram", "voc"],
-  ...["mock", "hire", "kids", "bm", "book", "plan"],
+  ...["mock", "hire", "kids", "bm", "book", "plan", "rw"],
 ];
 export const savedParts = (sent: Progress): Progress =>
   Object.fromEntries(
@@ -31,6 +32,14 @@ function best(before: unknown, sent: unknown): unknown {
   const added = Object.entries(sent).map(([key, value]) => [key, key in before ? best(before[key], value) : value]);
   return { ...before, ...Object.fromEntries(added) };
 }
+
+/** The words read and heard in each week (2026-12-28/read/a2-konzert): weeks of long ago are not kept. */
+const WEEKS = "rw";
+const WEEKS_KEPT = 9;
+const withoutOldWeeks = (weeks: unknown) => {
+  const oldest = new Date(Date.now() - WEEKS_KEPT * 7 * DAY_MS).toISOString().slice(0, 10);
+  return Object.fromEntries(Object.entries(fieldsOf(weeks)).filter(([name]) => name >= oldest));
+};
 
 /** Parts where 0 has a meaning: taken off the list, unticked by the student. */
 const NEWEST_COUNTS = new Set(["words", "bm", "fun", "plan"]);
@@ -50,6 +59,7 @@ function newerCards(before: Fields, sent: Fields): Fields {
 export function mergeProgress(before: Progress, sent: Progress): Progress {
   const joined = Object.entries(sent).map(([part, value]) => {
     const old = before[part];
+    if (part === WEEKS) return [part, withoutOldWeeks(best(old, value))];
     if (!isObject(old) || !isObject(value)) return [part, value];
     if (NEWEST_COUNTS.has(part)) return [part, { ...old, ...value }];
     return [part, part === CARDS ? newerCards(old, value) : best(old, value)];
@@ -125,7 +135,6 @@ export function changesIn(before: Progress, after: Progress): Change[] {
   return changes;
 }
 
-const DAY_MS = 86_400_000;
 const LONGEST_RUN = 401;
 const dayBefore = (day: string) => new Date(Date.parse(day) - DAY_MS).toISOString().slice(0, 10);
 

@@ -21,7 +21,7 @@ const PAGES = ['/', '/app/', '/account/', '/test/', '/shop/', '/trial/', '/verif
   const kinds = [...new Set(V.map((k) => k[0]))], picks = kinds.map((c) => V.find((k) => k[0] === c));
   ok('voice.json: a list of recording keys of several kinds', Array.isArray(V) && V.length > 1000 && picks.length >= 2 && picks.every(Boolean), kinds.join(''));
   //    the voices w, m, g, b (kids, C1) are served by the books host
-  const far = (k) => 'wmgb'.includes(k[0]);
+  const far = (k) => 'wmgbsn'.includes(k[0]);
   for (const [f, disk, url] of [...['app/learn.js', 'learn/voice.json', 'test/score.js', ...picks.filter((k) => !far(k)).map((k) => 'voice/' + k + '.mp3')].map((f) => [f, path.join(PUB, f), MAIN + '/' + f]), ...picks.filter(far).map((k) => [k + '.mp3', path.join(__dirname, '../../05_digital/scale/voice', k + '.mp3'), BK + '/_dabei/voice/' + k + '.mp3'])]) {
     // a script is asked for with its version (?v=…); the address without it may be an older copy in the cache for a day and no page uses it
     const ver = /^app\//.test(f) ? ((await live(MAIN + '/app/')).toString().match(new RegExp(path.basename(f).replace('.', '\\.') + '(\\?v=[a-z0-9]+)')) || [])[1] || '' : '', a = sha(fs.readFileSync(disk)), b = sha(await live(url + ver));

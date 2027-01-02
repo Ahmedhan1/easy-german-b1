@@ -34,6 +34,18 @@ for (const { id, de, q } of readJson<{ topics: Topic[] }>("grammar.json").topics
 }
 const index = readJson<CourseIndex>("index.json");
 
+/** The lessons of no week (`xt`), such as read/a2-konzert, with their level. */
+const extraLessons = new Map(
+  Object.entries({
+    read: index.reading?.texts ?? [],
+    hear: index.listening?.items ?? [],
+    write: index.writing?.tasks ?? [],
+  }).flatMap(([kind, all]) => all.filter(({ xt }) => xt).map(({ id, lv }) => [`${kind}/${id}`, lv] as const)),
+);
+
+/** Steps that explain themselves: the certificate, a message to the school. */
+const WITHOUT_ADVICE = new Set(["cert", "hw", "mis", "sess"]);
+
 const LIMIT = { day: 120, firstDays: 95, firstWeek: 105, kids: 40, studyDaysInARow: 6 };
 /** After the lesson a topic is asked again within these days. */
 const RETURNS: [name: string, from: number, to: number][] = [
@@ -95,6 +107,25 @@ function courseFaults(name: string, days: PlanDay[]): string[] {
     wanted.includes(id),
   );
   if (planned.join() !== wanted.join()) faults.push("the lessons are not those of the course, in its order");
+
+  // extra lessons: each one once, optional, after the first two weeks, on no day of a test
+  const places = new Map<string, number[]>();
+  for (const day of days)
+    for (const step of stepsOf(day)) {
+      const extra = step.p && `${step.p[1]}/${step.p[2]}`;
+      if (!extra || !extraLessons.has(extra)) continue;
+      places.set(extra, [...(places.get(extra) ?? []), day.n]);
+      if (isRequired(step) || day.n <= 14 || count([day], "test", "mock", "exam"))
+        faults.push(`day ${day.n}: the extra lesson ${extra} is in the way`);
+    }
+  for (const [extra, ofLevel] of extraLessons)
+    if (ofLevel === level && places.get(extra)?.length !== 1)
+      faults.push(`extra lesson ${extra} is on ${places.get(extra)?.length ?? 0} days`);
+
+  // every step says how long it takes, and a step for learning says how and what for
+  for (const day of days)
+    for (const { k, t, m, h } of stepsOf(day))
+      if (!t || !m || (!h && !WITHOUT_ADVICE.has(k))) faults.push(`day ${day.n}: «${t}» does not say how or how long`);
 
   // every skill, every week
   const weeks = weeksOf(days.filter(({ kind }) => kind !== "final"));

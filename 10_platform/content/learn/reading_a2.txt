@@ -106,7 +106,7 @@ img gen/a2-minijob.webp
 min 5
 gram Nebensätze mit dass und wenn · Modalverben im Präteritum
 ---
-Ich heiße Samir und studiere seit einem Jahr Maschinenbau in Aachen. Das Studium ist schwer, und das Leben in Deutschland ist nicht billig. Die Miete für mein WG-Zimmer kostet 420 Euro im Monat. Deshalb habe ich einen Minijob gesucht.
+Ich heiße Samir und studiere seit einem Jahr Maschinenbau in Aachen. Das Studium ist schwer, und das Leben in Deutschland ist nicht billig. Mein WG-Zimmer kostet 420 Euro im Monat. Deshalb habe ich einen Minijob gesucht.
 
 Zuerst habe ich im Internet gesucht. Ich habe drei Bewerbungen geschrieben, aber nur ein Café hat geantwortet. Ich musste zu einem kurzen Gespräch kommen. Die Chefin, Frau Petersen, hat gefragt, ob ich Erfahrung habe. Ich habe gesagt, dass ich in Kairo zwei Jahre in einem Restaurant gearbeitet habe. Das hat ihr gefallen. Ich konnte am nächsten Samstag einen Probetag machen.
 
@@ -114,7 +114,7 @@ Jetzt arbeite ich zweimal pro Woche im Café, immer am Samstag und am Sonntag vo
 
 Meine Aufgaben sind verschieden: Ich mache Kaffee, bediene die Gäste und räume die Tische ab. Am Anfang war das stressig, weil ich die Gäste manchmal nicht verstanden habe. Viele sprechen schnell oder mit Dialekt. Wenn ich etwas nicht verstehe, frage ich jetzt einfach nach: „Entschuldigung, können Sie das bitte wiederholen?“
 
-Der Job ist gut für mein Deutsch. Ich spreche jeden Tag mit vielen Menschen und lerne neue Wörter. Meine Kollegen sind nett, und manchmal bekomme ich viel Trinkgeld. Nur das frühe Aufstehen am Sonntag mag ich nicht!
+Der Job ist gut für mein Deutsch. Ich spreche dort mit vielen Menschen und lerne neue Wörter. Meine Kollegen sind nett, und manchmal bekomme ich viel Trinkgeld. Nur das frühe Aufstehen am Sonntag mag ich nicht!
 ---
 Q mc | Was studiert Samir? | Medizin ; *Maschinenbau ; Informatik | «… studiere seit einem Jahr Maschinenbau in Aachen». | «… Maschinenbau …».
 Q mc | Wie viel kostet sein Zimmer? | 320 Euro ; *420 Euro ; 633 Euro | «… kostet 420 Euro im Monat». | «… 420 Euro …».
@@ -126,7 +126,7 @@ Q mc | Was macht Samir, wenn er einen Gast nicht versteht? | Er ruft die Chefin.
 Q order | Samir sucht einen Minijob im Internet. ; Er hat ein Gespräch mit der Chefin. ; Er macht einen Probetag. ; Er arbeitet am Wochenende im Café. | البحث، المقابلة، يوم التجربة، العمل. | Search, interview, trial day, job.
 V Miete ; Bewerbung ; Gespräch ; Erfahrung ; Probetag ; verdienen ; Steuer ; Aufgabe ; bedienen ; Gast ; Trinkgeld ; Kollege
 E Können Sie das bitte wiederholen? | هل يمكن أن تعيد ذلك من فضلك؟ | Could you repeat that, please?
-E Ich habe Erfahrung als Kellner. | لدي خبرة نادلًا. | I have experience as a waiter.
+E Ich habe Erfahrung als Kellner. | لديّ خبرة في العمل نادلًا. | I have experience as a waiter.
 E 14,60 Euro pro Stunde | 14٫60 يورو في الساعة | €14.60 an hour
 
 @text a2-sport
