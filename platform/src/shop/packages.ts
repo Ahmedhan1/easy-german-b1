@@ -3,8 +3,8 @@ import type { Database } from "../db/client";
 import { packages2 } from "../db/schema";
 import type { Language, Localized } from "../shared/languages";
 import { parseJson, toInteger } from "../shared/values";
-
 import defaultPackages from "./default-packages.json";
+import type { OwnPrices } from "./money";
 
 const USUAL_MONTHS = 3;
 const LEVELS = ["A1", "A2", "B1", "B2", "C1"];
@@ -24,6 +24,8 @@ export interface Package {
   name: Localized;
   /** in Egyptian pounds */
   price: number;
+  /** in dollars and riyals */
+  prices?: OwnPrices | undefined;
   gives: Entitlement;
 }
 
@@ -41,6 +43,8 @@ interface SavedPackage {
   duration?: Localized;
   price_new?: unknown;
   price_old?: unknown;
+  /** Fixed prices abroad; without them they are worked out from the pounds. */
+  prices?: OwnPrices | undefined;
   coming_soon?: unknown;
   ent?: Partial<Record<keyof Entitlement, unknown>>;
 }
@@ -77,7 +81,7 @@ function entitlementOf(id: string, saved: SavedPackage["ent"]): Entitlement {
   };
 }
 const fromSaved = (id: string, saved: SavedPackage): Package => ({
-  ...{ id, name: saved.name ?? id, price: Number(saved.price_new) || 0 },
+  ...{ id, name: saved.name ?? id, price: Number(saved.price_new) || 0, prices: saved.prices },
   gives: entitlementOf(id, saved.ent),
 });
 

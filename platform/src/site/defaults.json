@@ -209,16 +209,16 @@
   },
   "builder": {
     "levels": {
-      "A1": 1299,
-      "A2": 1499,
-      "B1": 1899,
-      "B2": 2199
+      "A1": 1499,
+      "A2": 1799,
+      "B1": 2299,
+      "B2": 2599
     },
     "addons": [
       {
         "id": "trainer",
         "per_level": true,
-        "price": 1500,
+        "price": 1999,
         "name": {
           "ar": "ترينر خاص يتابعك ويصحح",
           "en": "Personal trainer & corrections",
@@ -228,7 +228,7 @@
       {
         "id": "speaking",
         "per_level": true,
-        "price": 2999,
+        "price": 3999,
         "name": {
           "ar": "12 جلسة محادثة على 3 شهور (جلسة كل أسبوع)",
           "en": "12 speaking sessions over 3 months (one a week)",
@@ -238,7 +238,7 @@
       {
         "id": "exam",
         "per_level": false,
-        "price": 1500,
+        "price": 1799,
         "name": {
           "ar": "تحضير امتحان جوته / telc",
           "en": "Goethe / telc exam preparation",
@@ -248,7 +248,7 @@
       {
         "id": "career",
         "per_level": false,
-        "price": 1200,
+        "price": 1299,
         "name": {
           "ar": "CV ومقابلات عمل بالألماني",
           "en": "German CV & job interviews",
@@ -258,7 +258,7 @@
       {
         "id": "travel",
         "per_level": false,
-        "price": 900,
+        "price": 999,
         "name": {
           "ar": "مساعدة السفر والأوراق",
           "en": "Moving & paperwork support",
@@ -270,6 +270,30 @@
       "2": 5,
       "3": 10,
       "4": 15
+    },
+    "abroad": {
+      "USD": {
+        "A1": 69,
+        "A2": 79,
+        "B1": 89,
+        "B2": 99,
+        "trainer": 49,
+        "speaking": 99,
+        "exam": 39,
+        "career": 29,
+        "travel": 25
+      },
+      "SAR": {
+        "A1": 259,
+        "A2": 299,
+        "B1": 329,
+        "B2": 369,
+        "trainer": 189,
+        "speaking": 379,
+        "exam": 149,
+        "career": 109,
+        "travel": 99
+      }
     }
   },
   "trial": {

@@ -18,6 +18,8 @@ export interface Package {
   extras?: Texts<string[]>;
   price_old: number;
   price_new: number;
+  /** Fixed prices abroad; without them they are worked out from the pounds. */
+  prices?: { USD?: number; SAR?: number };
   highlight: unknown;
   coming_soon: unknown;
   active: unknown;

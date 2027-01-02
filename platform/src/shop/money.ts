@@ -35,16 +35,16 @@ const STEPS: Record<string, { book: number; plan: number }> = {
   DZD: { book: 10, plan: 100 },
 };
 const USUAL_STEPS = { book: 1, plan: 5 };
-/** The Gulf pays the Saudi price of a plan in its own currency (the Emirates even the same number, Kuwait dollars). */
-const GULF = ["QAR", "BHD", "OMR"];
+/** What something costs abroad when the team fixed it: a price in dollars and one in riyals. */
+export type OwnPrices = Record<string, number | undefined>;
 
 type PlanPrices = [number, number, number];
 /**
- * What a plan costs abroad that costs 999, 2,999 or 9,999 pounds in Egypt; every other plan lies on the line through these
- * three points, also above the last one. Why these numbers: docs/business/PRICING.md.
+ * Our packages have prices of their own in dollars and riyals (default-packages.json; why: docs/business/PRICING.md). A
+ * package the team adds without them gets what this line says for 999, 2,999 and 9,999 pounds and everything between.
  */
 const PLAN_POUNDS: PlanPrices = [999, 2999, 9999];
-export const PLAN_PRICES: Record<string, PlanPrices> = { SAR: [146, 299, 999], USD: [49, 86, 291] };
+export const PLAN_PRICES: Record<string, PlanPrices> = { SAR: [179, 369, 939], USD: [49, 99, 249] };
 
 const CURRENCY_OF: Record<string, string> = {
   SA: "SAR",
@@ -128,7 +128,8 @@ export interface Market {
   /** null in Egypt, where the currency's name comes from the site settings. */
   labels: Labels | null;
   bookPrice: (pounds: number) => number;
-  planPrice: (pounds: number) => number;
+  /** `own`: the prices abroad that belong to this package. */
+  planPrice: (pounds: number, own?: OwnPrices) => number;
 }
 
 /** The currency and prices for the country a request comes from. */
@@ -143,18 +144,18 @@ export function marketOf(country: string, settings: ExchangeSettings | undefined
   const perPound = (rateOf(settings, priced) * (1 + marginOf(settings) / 100)) / poundsPerDollar(settings);
   const converted = (pounds: number, unit: number) =>
     pounds > 0 ? Math.max(unit, Math.round(Math.ceil((pounds * perPound) / unit - TINY) * unit * 100) / 100) : 0;
-  const inGulf = GULF.includes(currency);
-  const perRiyal = inGulf ? rateOf(settings, currency) / rateOf(settings, "SAR") : 1;
-  const ownPrices =
-    ARAB_IN_DOLLARS.includes(country) && country !== "KW" ? undefined : planPrices(settings, inGulf ? "SAR" : priced);
-  const ownPrice = (pounds: number, prices: PlanPrices) => {
-    const price = onPlanLine(pounds, prices, inGulf ? USUAL_STEPS.plan : step.plan);
-    return inGulf ? Math.max(step.plan, Math.round((price * perRiyal) / step.plan) * step.plan) : price;
+  const ownLine = ARAB_IN_DOLLARS.includes(country) && country !== "KW" ? undefined : planPrices(settings, priced);
+  const planPrice = (pounds: number, own: OwnPrices = {}) => {
+    if (!(pounds > 0)) return 0;
+    const fixed = own[priced];
+    if (fixed) return fixed;
+    if (own.USD) return Math.ceil((own.USD * rateOf(settings, priced)) / step.plan - TINY) * step.plan;
+    return ownLine ? onPlanLine(pounds, ownLine, step.plan) : converted(pounds, step.plan);
   };
   return {
     currency,
     labels: currencyLabels(currency),
     bookPrice: (pounds) => converted(pounds, step.book),
-    planPrice: (pounds) => (ownPrices && pounds > 0 ? ownPrice(pounds, ownPrices) : converted(pounds, step.plan)),
+    planPrice,
   };
 }

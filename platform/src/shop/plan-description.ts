@@ -84,6 +84,13 @@ const GAMES: Texts = {
   en: "daily game sessions after the learning mission",
   de: "Spielrunden täglich nach der Lernaufgabe",
 };
+const OPEN_GAMES: Texts = {
+  ar: "كل الألعاب مفتوحة يوميًا بعد مهمة التعلّم",
+  en: "All games open every day after the learning mission",
+  de: "Alle Spiele jeden Tag offen, nach der Lernaufgabe",
+};
+/** So many rounds a day are no limit anybody reaches: a number would only puzzle. */
+const WITHOUT_LIMIT = 50;
 const access: Record<Language, (days: string) => string> = {
   ar: (days) => `مدة الوصول ${days} من التفعيل`,
   en: (days) => `Access for ${days} from activation`,
@@ -151,7 +158,7 @@ function featuresOf(plan: SoldPackage, { planSetting, games, hasDailyReading }: 
     sessions ? sessionsText[language](sessions) : NO_SESSIONS[language],
     open.includes("interview") && INTERVIEW[language],
     open.includes("read") && hasDailyReading && DAILY_READING[language],
-    daily > 0 && `${GAMES[language]} × ${daily}`,
+    daily > 0 && (daily < WITHOUT_LIMIT ? `${GAMES[language]} × ${daily}` : OPEN_GAMES[language]),
     ...(Array.isArray(own) ? own : []),
   ].filter((line): line is string => Boolean(line));
 }
