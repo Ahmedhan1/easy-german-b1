@@ -18,7 +18,7 @@ import { marketOf } from "../shop/money";
 import { allPackages, PLAN_INTROS } from "../shop/packages";
 import { describePlan } from "../shop/plan-description";
 import type { ShopSettings } from "../shop/settings";
-import { configQueries, PUBLIC_KEYS, priceIn } from "../site/config";
+import { configQueries, PUBLIC_KEYS, planPriceIn } from "../site/config";
 import defaults from "../site/defaults.json";
 import { ERRORS_SETTING } from "../visitors/activity";
 import { type AdminApi, PERMISSIONS_SETTING } from "./staff";
@@ -73,14 +73,13 @@ export async function packageList(c: Context<AdminApi>) {
     games: rulesOf(parseJson<Partial<ArcadeRules>>(setting(ARCADE_SETTING))),
     hasDailyReading: readingRules(setting(READING_SETTING)).enabled,
   };
-  const dollars = marketOf("US", rates).planPrice;
-  const riyals = marketOf("SA", rates).planPrice;
+  const [dollars, riyals] = [marketOf("US", rates), marketOf("SA", rates)];
   const nothingAdded = { ar: [], en: [], de: [] };
   return json(
     allPackages(packages).map((plan) => {
       const shown = describePlan({ ...plan, extras: nothingAdded }, rules);
       return {
-        ...{ ...plan, usd: priceIn(dollars, plan.price_new), sar: priceIn(riyals, plan.price_new) },
+        ...{ ...plan, usd: planPriceIn(dollars, plan), sar: planPriceIn(riyals, plan) },
         ...{ preview: shown.features, intro: shown.tagline },
         extras: plan.extras || (Object.hasOwn(PLAN_INTROS, plan.id) ? {} : plan.features),
       };
@@ -90,9 +89,10 @@ export async function packageList(c: Context<AdminApi>) {
 
 const MOST_PACKAGES = 30;
 const LONGEST_PACKAGE = 20_000;
+const abroadSchema = z.object({ USD: z.number().positive(), SAR: z.number().positive() }).partial().optional();
 const isPrice = (value: unknown) => Number.isSafeInteger(value) && Number(value) >= 0;
 const packageSchema = z
-  .looseObject({ id: z.string().regex(/^[\w-]{1,30}$/) })
+  .looseObject({ id: z.string().regex(/^[\w-]{1,30}$/), prices: abroadSchema })
   .refine(({ price_new, price_old }) => isPrice(price_new) && isPrice(price_old || 0))
   .refine((plan) => JSON.stringify(plan).length <= LONGEST_PACKAGE);
 const packagesSchema = z.object({

@@ -15,6 +15,43 @@ export interface Builder {
   addons: Addon[];
   /** Per cent, by the number of levels. */
   discounts?: Record<string, number>;
+  /** Fixed prices abroad, by level or extra. */
+  abroad?: Record<string, Record<string, number>>;
+}
+
+const CURRENCIES = [
+  ["USD", "بالدولار"],
+  ["SAR", "بالريال (السعودية والإمارات)"],
+] as const;
+/** The same levels and extras in dollars and riyals; an empty one is worked out from the pounds. */
+function PricesAbroad({ prices, change }: { prices: Builder; change: (part: Partial<Builder>) => void }) {
+  const names: [string, string][] = [
+    ...Object.keys(prices.levels).map((level): [string, string] => [level, level]),
+    ...prices.addons.map(({ id, name }): [string, string] => [id, textIn(name, "ar") ?? id]),
+  ];
+  return CURRENCIES.map(([currency, title]) => (
+    <AppCard key={currency} className="mt-3">
+      <b>الأسعار {title}</b>
+      <div className="grid grid-cols-4 items-end gap-3 max-[861px]:grid-cols-2">
+        {names.map(([id, label]) => (
+          <Field
+            key={id}
+            label={label}
+            type="number"
+            data-abroad={`${currency}-${id}`}
+            value={prices.abroad?.[currency]?.[id] ?? ""}
+            placeholder="محسوب"
+            onChange={({ target }) => {
+              const { [id]: _, ...others } = prices.abroad?.[currency] ?? {};
+              const price = Number(target.value);
+              const now = price > 0 ? { ...others, [id]: price } : others;
+              change({ abroad: { ...prices.abroad, [currency]: now } });
+            }}
+          />
+        ))}
+      </div>
+    </AppCard>
+  ));
 }
 
 /** The prices of the packages that visitors put together themselves. */
@@ -121,6 +158,7 @@ export function BuilderPage({ host, start }: { host: AdminHost; start: Builder }
           ))}
         </div>
       </AppCard>
+      <PricesAbroad prices={prices} change={change} />
       <SaveBar>
         <AppButton
           variant="gold"

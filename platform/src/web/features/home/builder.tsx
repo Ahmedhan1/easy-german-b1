@@ -7,8 +7,8 @@ import { useLanguage, useTexts } from "../../lib/language";
 import type { SiteConfig } from "../../lib/site-config";
 import { readText } from "../../lib/storage";
 import { whatsappLink } from "../../lib/whatsapp";
-import { useAmount } from "./package-card";
 import { builderLevels, builderTotal } from "./packages";
+import { useAmount } from "./price-notes";
 import { PACKAGE_TEXTS } from "./texts-packages";
 
 const toggled = (list: string[], item: string) =>
@@ -19,7 +19,7 @@ const chip =
 
 /** A package of one's own: levels and extras with the price at once; the order goes through WhatsApp. */
 export function Builder({ config }: { config: SiteConfig }) {
-  const { builder: texts, subscribe, soon } = useTexts(PACKAGE_TEXTS);
+  const { builder: texts, orderOnWhatsApp, soon } = useTexts(PACKAGE_TEXTS);
   const { localize } = useLanguage();
   const amount = useAmount();
   const [levels, setLevels] = useState<string[]>([]);
@@ -45,8 +45,6 @@ export function Builder({ config }: { config: SiteConfig }) {
   return (
     <div className="grid grid-cols-[1.3fr_0.9fr] items-start gap-[22px] max-[901px]:grid-cols-1">
       <Card className="min-w-0">
-        <h3 className="mb-[0.5em] text-[19px]/[1.25] font-bold">{texts.title}</h3>
-        <p className="mb-[1em] text-muted">{texts.lead}</p>
         <fieldset>
           <legend className="mb-2 font-bold">{texts.levels}</legend>
           <div className="flex flex-wrap gap-2.5">
@@ -82,7 +80,7 @@ export function Builder({ config }: { config: SiteConfig }) {
           {prices.addons?.map((extra) => (
             <label
               key={extra.id}
-              className="mb-2.5 flex cursor-pointer items-center gap-3 rounded-[14px] border-[1.5px] border-line bg-white px-3.5 py-3 has-checked:border-navy has-checked:bg-[#f6f8fc]"
+              className="mb-2.5 grid cursor-pointer grid-cols-[auto_1fr_auto] items-center gap-x-3 gap-y-1 rounded-[14px] border-[1.5px] border-line bg-white px-3.5 py-3 has-checked:border-navy has-checked:bg-[#f6f8fc]"
             >
               <input
                 type="checkbox"
@@ -93,7 +91,7 @@ export function Builder({ config }: { config: SiteConfig }) {
                 className="size-6 flex-none accent-navy"
               />
               <span className="min-w-0">{localize(extra.name)}</span>
-              <span className="ms-auto font-latin text-[15px] font-bold whitespace-nowrap">
+              <span className="font-latin text-[15px] font-bold whitespace-nowrap max-[561px]:col-start-2">
                 {price(extra.price)}
                 {extra.per_level && <small className="text-muted"> / {texts.perLevel}</small>}
               </span>
@@ -102,7 +100,7 @@ export function Builder({ config }: { config: SiteConfig }) {
         </fieldset>
       </Card>
       <Card id="sum" aria-live="polite" className="sticky top-[90px] max-[901px]:static">
-        <h3 className="mb-[0.5em] text-[19px]/[1.25] font-bold">{texts.total}</h3>
+        <h4 className="mb-[0.5em] text-[19px]/[1.25] font-bold">{texts.total}</h4>
         <p className={row}>
           <span>{texts.levels}</span>
           <span className="font-latin">{chosen.join(" · ") || "—"}</span>
@@ -137,7 +135,7 @@ export function Builder({ config }: { config: SiteConfig }) {
             rel="noopener"
             className={buttonClass({ variant: "gold", className: "mt-4 w-full" })}
           >
-            <WhatsAppMark className="size-[19px]" /> {subscribe}
+            <WhatsAppMark className="size-[19px]" /> {orderOnWhatsApp}
           </a>
         ) : (
           <p className="my-[1em] text-muted">{texts.pick}</p>

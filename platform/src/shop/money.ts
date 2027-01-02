@@ -35,11 +35,16 @@ const STEPS: Record<string, { book: number; plan: number }> = {
   DZD: { book: 10, plan: 100 },
 };
 const USUAL_STEPS = { book: 1, plan: 5 };
+/** What something costs abroad when the team fixed it: a price in dollars and one in riyals. */
+export type OwnPrices = Record<string, number | undefined>;
 
 type PlanPrices = [number, number, number];
-/** The owner's own plan prices at three Egyptian prices; the other plans lie on the line between them. */
+/**
+ * Our packages have prices of their own in dollars and riyals (default-packages.json; why: docs/business/PRICING.md). A
+ * package the team adds without them gets what this line says for 999, 2,999 and 9,999 pounds and everything between.
+ */
 const PLAN_POUNDS: PlanPrices = [999, 2999, 9999];
-const PLAN_PRICES: Record<string, PlanPrices> = { SAR: [99, 260, 830], USD: [45, 75, 240] };
+export const PLAN_PRICES: Record<string, PlanPrices> = { SAR: [179, 369, 939], USD: [49, 99, 249] };
 
 const CURRENCY_OF: Record<string, string> = {
   SA: "SAR",
@@ -123,7 +128,8 @@ export interface Market {
   /** null in Egypt, where the currency's name comes from the site settings. */
   labels: Labels | null;
   bookPrice: (pounds: number) => number;
-  planPrice: (pounds: number) => number;
+  /** `own`: the prices abroad that belong to this package. */
+  planPrice: (pounds: number, own?: OwnPrices) => number;
 }
 
 /** The currency and prices for the country a request comes from. */
@@ -138,12 +144,18 @@ export function marketOf(country: string, settings: ExchangeSettings | undefined
   const perPound = (rateOf(settings, priced) * (1 + marginOf(settings) / 100)) / poundsPerDollar(settings);
   const converted = (pounds: number, unit: number) =>
     pounds > 0 ? Math.max(unit, Math.round(Math.ceil((pounds * perPound) / unit - TINY) * unit * 100) / 100) : 0;
-  const ownPrices = ARAB_IN_DOLLARS.includes(country) && country !== "KW" ? undefined : planPrices(settings, priced);
+  const ownLine = ARAB_IN_DOLLARS.includes(country) && country !== "KW" ? undefined : planPrices(settings, priced);
+  const planPrice = (pounds: number, own: OwnPrices = {}) => {
+    if (!(pounds > 0)) return 0;
+    const fixed = own[priced];
+    if (fixed) return fixed;
+    if (own.USD) return Math.ceil((own.USD * rateOf(settings, priced)) / step.plan - TINY) * step.plan;
+    return ownLine ? onPlanLine(pounds, ownLine, step.plan) : converted(pounds, step.plan);
+  };
   return {
     currency,
     labels: currencyLabels(currency),
     bookPrice: (pounds) => converted(pounds, step.book),
-    planPrice: (pounds) =>
-      ownPrices && pounds > 0 ? onPlanLine(pounds, ownPrices, step.plan) : converted(pounds, step.plan),
+    planPrice,
   };
 }

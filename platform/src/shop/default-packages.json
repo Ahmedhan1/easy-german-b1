@@ -8,8 +8,12 @@
       "en": "From zero to your first conversations",
       "de": "Von null zu den ersten Gesprächen"
     },
-    "price_old": 1500,
-    "price_new": 999,
+    "price_old": 0,
+    "price_new": 1499,
+    "prices": {
+      "USD": 69,
+      "SAR": 259
+    },
     "duration": {
       "ar": "شهرين",
       "en": "2 months",
@@ -61,8 +65,12 @@
       "en": "Handle everyday life",
       "de": "Den Alltag meistern"
     },
-    "price_old": 1800,
-    "price_new": 1199,
+    "price_old": 0,
+    "price_new": 1799,
+    "prices": {
+      "USD": 79,
+      "SAR": 299
+    },
     "duration": {
       "ar": "3 شهور",
       "en": "3 months",
@@ -114,8 +122,12 @@
       "en": "The level for visas and jobs",
       "de": "Das Niveau für Visum und Job"
     },
-    "price_old": 2400,
-    "price_new": 1599,
+    "price_old": 0,
+    "price_new": 2299,
+    "prices": {
+      "USD": 89,
+      "SAR": 329
+    },
     "duration": {
       "ar": "3 شهور",
       "en": "3 months",
@@ -146,11 +158,7 @@
     },
     "highlight": 0,
     "coming_soon": 0,
-    "badge": {
-      "ar": "الأكثر طلبًا للسفر",
-      "en": "Top for moving abroad",
-      "de": "Beliebt fürs Ausland"
-    },
+    "badge": "",
     "ent": {
       "levels": ["B1"],
       "months": 3,
@@ -171,8 +179,12 @@
       "en": "For university and professional work",
       "de": "Für Studium und Beruf"
     },
-    "price_old": 2700,
-    "price_new": 1799,
+    "price_old": 0,
+    "price_new": 2599,
+    "prices": {
+      "USD": 99,
+      "SAR": 369
+    },
     "duration": {
       "ar": "3 شهور",
       "en": "3 months",
@@ -224,8 +236,12 @@
       "en": "One full level with a personal trainer",
       "de": "Ein Niveau mit persönlichem Trainer"
     },
-    "price_old": 4500,
-    "price_new": 2999,
+    "price_old": 0,
+    "price_new": 6499,
+    "prices": {
+      "USD": 159,
+      "SAR": 599
+    },
     "duration": {
       "ar": "3 شهور",
       "en": "3 months",
@@ -257,12 +273,12 @@
         "Niveau-Prüfung + Zertifikat"
       ]
     },
-    "highlight": 1,
+    "highlight": 0,
     "coming_soon": 0,
     "badge": {
-      "ar": "الأكثر طلبًا",
-      "en": "Most popular",
-      "de": "Am beliebtesten"
+      "ar": "مستوى واحد مع مدرّب",
+      "en": "One level with a trainer",
+      "de": "Eine Stufe mit Betreuung"
     },
     "ent": {
       "pick": ["A1", "A2", "B1", "B2"],
@@ -285,8 +301,12 @@
       "en": "Zero to B1 · exam, visa and job",
       "de": "Von null bis B1 · Prüfung, Visum, Job"
     },
-    "price_old": 12000,
-    "price_new": 7999,
+    "price_old": 0,
+    "price_new": 16999,
+    "prices": {
+      "USD": 429,
+      "SAR": 1599
+    },
     "duration": {
       "ar": "6–9 شهور",
       "en": "6–9 months",
@@ -320,7 +340,11 @@
     },
     "highlight": 0,
     "coming_soon": 0,
-    "badge": "",
+    "badge": {
+      "ar": "من الصفر إلى B1",
+      "en": "From zero to B1",
+      "de": "Von null bis B1"
+    },
     "ent": {
       "levels": ["A1", "A2", "B1"],
       "months": 9,
@@ -342,8 +366,12 @@
       "en": "The whole journey to C1",
       "de": "Die ganze Reise bis C1"
     },
-    "price_old": 16000,
-    "price_new": 9999,
+    "price_old": 0,
+    "price_new": 23999,
+    "prices": {
+      "USD": 599,
+      "SAR": 2249
+    },
     "duration": {
       "ar": "12 شهر",
       "en": "12 months",
@@ -372,12 +400,12 @@
         "Job- und Umzugshilfe"
       ]
     },
-    "highlight": 0,
+    "highlight": 1,
     "coming_soon": 0,
     "badge": {
-      "ar": "أوفر سعر",
-      "en": "Best value",
-      "de": "Bester Preis"
+      "ar": "أوفر سعر لكل مستوى",
+      "en": "Lowest price per level",
+      "de": "Günstigster Preis pro Stufe"
     },
     "ent": {
       "levels": ["A1", "A2", "B1", "B2", "C1"],
@@ -400,8 +428,12 @@
       "en": "Official B1 or B2 exam prep",
       "de": "Vorbereitung B1- oder B2-Prüfung"
     },
-    "price_old": 2500,
-    "price_new": 1699,
+    "price_old": 0,
+    "price_new": 2999,
+    "prices": {
+      "USD": 89,
+      "SAR": 329
+    },
     "duration": {
       "ar": "6 أسابيع",
       "en": "6 weeks",
@@ -451,8 +483,12 @@
       "en": "Speak German every week",
       "de": "Jede Woche Deutsch sprechen"
     },
-    "price_old": 900,
-    "price_new": 599,
+    "price_old": 0,
+    "price_new": 1299,
+    "prices": {
+      "USD": 49,
+      "SAR": 179
+    },
     "duration": {
       "ar": "شهريًا",
       "en": "monthly",
@@ -486,8 +522,12 @@
       "en": "10 private lessons",
       "de": "10 Einzelstunden"
     },
-    "price_old": 5000,
-    "price_new": 3500,
+    "price_old": 0,
+    "price_new": 5999,
+    "prices": {
+      "USD": 169,
+      "SAR": 629
+    },
     "duration": {
       "ar": "على راحتك",
       "en": "flexible",
@@ -522,8 +562,12 @@
       "en": "The kids' course for ages 5 to 15",
       "de": "Der Kinderkurs von 5 bis 15 Jahren"
     },
-    "price_old": 2200,
-    "price_new": 1499,
+    "price_old": 0,
+    "price_new": 2199,
+    "prices": {
+      "USD": 85,
+      "SAR": 319
+    },
     "duration": {
       "ar": "6 شهور",
       "en": "6 months",
@@ -579,8 +623,12 @@
       "en": "The kids' course with a personal trainer and live sessions",
       "de": "Der Kinderkurs mit Trainer und Live-Terminen"
     },
-    "price_old": 5200,
-    "price_new": 3499,
+    "price_old": 0,
+    "price_new": 7999,
+    "prices": {
+      "USD": 189,
+      "SAR": 699
+    },
     "duration": {
       "ar": "6 شهور",
       "en": "6 months",
@@ -632,8 +680,12 @@
       "en": "For university and professional work",
       "de": "Für Studium und Beruf"
     },
-    "price_old": 2999,
-    "price_new": 1999,
+    "price_old": 0,
+    "price_new": 2999,
+    "prices": {
+      "USD": 109,
+      "SAR": 409
+    },
     "duration": {
       "ar": "3 شهور",
       "en": "3 months",

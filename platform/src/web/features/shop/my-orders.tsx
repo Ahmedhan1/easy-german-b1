@@ -2,6 +2,7 @@ import type { Order, MyOrders as Orders } from "../../../shop/types";
 import { Button, buttonClass } from "../../components/button";
 import { useLanguage, useTexts } from "../../lib/language";
 import { Cover } from "./cover";
+import { priceText } from "./price-text";
 import { needsPayment, orderPath, orderTitle, pdfPath, wasReturned } from "./shop-api";
 import { CATALOG_TEXTS } from "./texts-catalog";
 
@@ -47,10 +48,7 @@ function OrderCard({ order, onCancel }: { order: Order; onCancel: (id: string) =
       <div className="flex flex-wrap justify-between gap-2">
         <b dir="ltr">{order.id}</b>
         <span>
-          {texts.status[order.status]} ·{" "}
-          <b>
-            {order.total} {order.unit}
-          </b>
+          {texts.status[order.status]} · <b>{priceText(order.total, order.unit)}</b>
         </span>
       </div>
       <Steps order={order} />

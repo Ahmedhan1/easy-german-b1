@@ -232,7 +232,7 @@ async function orderPackage(visit: Visit): Promise<Response> {
   const body = await bodyOf(c, 4000, packageSchema);
   const wanted = findPackage(body.id, await db.select().from(packages2));
   if (!wanted) return fail("noPackage", 400);
-  const price = market.planPrice(wanted.price);
+  const price = market.planPrice(wanted.price, wanted.prices);
   if (isOutdated(body.quote, market, price)) return fail("priceChanged", 409);
   const { pick, months, sessions, trainer, manual } = wanted.gives;
   const { level } = body;
