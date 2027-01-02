@@ -146,6 +146,8 @@ export interface WritingTask extends Pick<Lesson, "id" | "lv">, WithVideos {
   n?: Record<Language, string>;
   ar: string;
   exam: string;
+  /** Mediation: the message whose content has to be passed on in German. */
+  src?: { ar: string; en: string };
   img?: string;
   min: number;
   words: [least: number, most: number];
@@ -268,8 +270,10 @@ export interface LessonKeeper {
   best: (kind: LessonKind, id: string) => number | undefined;
   /** The progress of the account has arrived from the server (or takes too long). */
   ready: () => Promise<unknown>;
-  /** Keeps a result and tells the rest of the app. */
-  mark: (kind: LessonKind, id: string, score: number) => void;
+  /** Keeps a result and tells the rest of the app; `words`: how long the text or the recording was. */
+  mark: (kind: LessonKind, id: string, score: number, words?: number) => void;
+  /** What was read and heard since Monday. */
+  wordsThisWeek: () => { words: number; texts: number };
   say: (german: string, rate?: number) => void;
   /** The levels, and which of them this account may open. */
   levels: () => { name: string; open: boolean }[];

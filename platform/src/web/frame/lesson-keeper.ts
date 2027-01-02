@@ -24,7 +24,7 @@ import { lessonPicture } from "./lesson-pictures";
 import { orderOf, practiceSentences, shuffled, voicesOf } from "./lesson-tools";
 import { whileOpen } from "./open-view";
 import type { ProgressStore } from "./progress";
-import { part, type ScoredKind } from "./progress-data";
+import { countWords, part, type ScoredKind, wordsThisWeek } from "./progress-data";
 import { wordPicture } from "./word-pictures";
 import type { createWords } from "./words";
 
@@ -166,7 +166,11 @@ export function createLessonKeeper(options: LessonKeeperOptions): LessonKeeper {
     levelOf: rights.levelOf,
     best: (kind, id) => (data[kind as ScoredKind] as Record<string, number> | undefined)?.[id],
     ready: () => whileOpen(progress.ready),
-    mark: progress.mark,
+    mark: (kind, id, score, words) => {
+      if (words) countWords(data, kind, id, words);
+      progress.mark(kind, id, score);
+    },
+    wordsThisWeek: () => wordsThisWeek(data),
     say: (german, rate = NORMAL) => void speak([["N", german]], rate),
     sayParts: (parts, rate, on) => void speak(parts, rate, on),
     stopSpeaking,

@@ -300,6 +300,7 @@ def read_listen():
     who A=Name ; B=Name ; C=… ; D=…    A/C women, B/D men (the recorded voices), N narrator
     sit Arabic | English | German      the situation
     pre Arabic | English               a task before listening (what to listen for)
+    xt 1                               extra practice: in the library and in the daily plan, in no week of the course
     A: line …                          the lines in order
     W German | Arabic | English        key words and phrases
     Q question | right ; wrong ; wrong | Arabic | English   (the right option first, the app shuffles)"""
@@ -312,7 +313,8 @@ def read_listen():
                 i, lv, kind, t = [x.strip() for x in ln[3:].split(" | ")]
                 cur = {"id": i, "lv": lv, "kind": kind, "t": t, "who": {}, "lines": [], "words": [], "q": []}; items.append(cur); continue
             if cur is None: sys.exit(where + ": @h first")
-            if ln.startswith("who "): cur["who"] = dict(x.strip().split("=", 1) for x in ln[4:].split(" ; "))
+            if ln == "xt 1": cur["xt"] = 1
+            elif ln.startswith("who "): cur["who"] = dict(x.strip().split("=", 1) for x in ln[4:].split(" ; "))
             elif ln.startswith("sit "): a = [x.strip() for x in ln[4:].split(" | ")]; cur["sit"] = {"ar": a[0], "en": a[1], "de": a[2]}
             elif ln.startswith("pre "): a = [x.strip() for x in ln[4:].split(" | ")]; cur["pre"] = {"ar": a[0], "en": a[1]}
             elif ln.startswith("W "): cur["words"].append([x.strip() for x in ln[2:].split(" | ")])

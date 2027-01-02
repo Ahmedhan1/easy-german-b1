@@ -47,6 +47,8 @@ export interface Progress extends Partial<Record<ScoredKind | "fun" | "plan" | "
   kids?: KidsProgress;
   book?: BookProgress;
   hire?: HireProgress;
+  /** Words read and heard: the Monday of the week, the kind and the lesson (2026-12-28/read/a2-konzert). */
+  rw?: Scores;
   /** When a level was started again. */
   rst?: Record<string, number>;
 }
@@ -97,7 +99,7 @@ export function mergeProgress(mine: Progress, theirs: unknown): void {
   }
   // A part the server does not have is not begun here either: any difference to the server means another save.
   const has = (name: keyof Progress) => entries(given[name]).length > 0;
-  for (const kind of [...SCORED, "days"] as const) if (has(kind)) takeBetter(part(mine, kind), given[kind]);
+  for (const kind of [...SCORED, "days", "rw"] as const) if (has(kind)) takeBetter(part(mine, kind), given[kind]);
   for (const kind of ["fun", "words", "bm", "plan"] as const) {
     if (!has(kind)) continue;
     const own = part(mine, kind) as Record<string, unknown>;
@@ -134,6 +136,22 @@ export const dayName = (date = new Date()) =>
   new Date(date.getTime() - date.getTimezoneOffset() * 60_000).toISOString().slice(0, 10);
 
 const DAY = 86_400_000;
+/** The Monday of the week of this day. */
+const mondayOf = (date: Date) => dayName(new Date(date.getTime() - ((date.getDay() + 6) % 7) * DAY));
+
+/** A text that was read or heard counts once a week; after about two months it is forgotten. */
+export function countWords(progress: Progress, kind: string, id: string, words: number, now = new Date()): void {
+  const counted = part(progress, "rw");
+  counted[`${mondayOf(now)}/${kind}/${id}`] = words;
+  const oldest = dayName(new Date(now.getTime() - 60 * DAY));
+  for (const name of Object.keys(counted)) if (name < oldest) delete counted[name];
+}
+
+/** How many words in how many texts and recordings since Monday. */
+export function wordsThisWeek({ rw }: Progress, now = new Date()): { words: number; texts: number } {
+  const own = Object.entries(rw ?? {}).filter(([name]) => name.startsWith(`${mondayOf(now)}/`));
+  return { words: own.reduce((sum, [, words]) => sum + words, 0), texts: own.length };
+}
 /** The days in a row on which something was learned; today may still be missing. */
 export function daysInARow(days: Scores | undefined, now = new Date()): number {
   const learned = days ?? {};

@@ -25,6 +25,8 @@ export const FILM_TEXTS = {
     lesson: "شاهد الموضوع في فيديو",
     watchTask: "مهمتك أثناء المشاهدة:",
     checkAlone: "كيف تراجع إجابتك بنفسك",
+    checkTask:
+      "شاهد مرة ثانية بالترجمة الألمانية المكتوبة وأوقف الفيديو عند الجمل التي اعتمدت عليها. هل وجدتها كلها؟ إذن إجابتك صحيحة.",
     guess: "قبل المشاهدة: انظر إلى اللقطات الثلاث. ماذا يحدث؟ خمّن ثم شغّل.",
     stops: (n: number) => `يتوقف الفيديو ${arabicCount(n, "مرة واحدة", "مرتين", "مرات", "مرة")} ويسألك.`,
     after: (n: number) => `بعد الفيديو ${arabicCount(n, "سؤال واحد", "سؤالان", "أسئلة", "سؤالًا")}.`,
@@ -70,6 +72,8 @@ export const FILM_TEXTS = {
     lesson: "Watch the topic",
     watchTask: "Your task while watching:",
     checkAlone: "How to check it yourself",
+    checkTask:
+      "Watch again with German subtitles and stop at the sentences your answer rests on. Found them all? Then it is right.",
     guess: "Before you watch: look at the three pictures. What happens? Guess, then press play.",
     stops: (n: number) => `The video stops ${n === 2 ? "twice" : `${n} times`} and asks you something.`,
     after: (n: number) => `After the video: ${n} questions.`,
@@ -116,6 +120,8 @@ export const FILM_TEXTS = {
     lesson: "Das Thema im Video",
     watchTask: "Deine Aufgabe beim Ansehen:",
     checkAlone: "So prüfst du dich selbst",
+    checkTask:
+      "Sieh noch einmal mit deutschen Untertiteln und halte bei den Sätzen an, auf die sich deine Antwort stützt. Alle gefunden? Dann stimmt sie.",
     guess: "Vor dem Sehen: Sieh dir die drei Bilder an. Was passiert? Rate und starte dann.",
     stops: (n: number) => `Das Video stoppt ${n === 2 ? "zweimal" : `${n}-mal`} und fragt dich etwas.`,
     after: (n: number) => `Nach dem Video: ${n} Fragen.`,

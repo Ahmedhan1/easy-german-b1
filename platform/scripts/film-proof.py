@@ -41,6 +41,11 @@ def unproven(film, questions):
 if __name__ == "__main__":
     heard = json.load(open(os.path.join(ROOT, "10_platform/content/learn/heard.json"), encoding="utf-8"))
     faults = {film: unproven(film, questions) for film, questions in heard.items()}
+    # «Watch and learn»: a question while the film runs is about what is said, so the film needs subtitles here; after the film only its key words are asked
+    fun = json.load(open(os.path.join(ROOT, "10_platform/content/learn/fun.json"), encoding="utf-8"))["items"]
+    for x in fun:
+        at = x.get("at") or []
+        if at and at[-1] - at[0] != len(at) - 1 and not list(subtitles(x["yt"])): faults[x["id"]] = [f"{x['id']}: asks about the spoken text, but there are no subtitles to prove it"]
     missing = [f for f, x in faults.items() if x and x[0].endswith("01_sources")]
     rest = [line for f, x in faults.items() if f not in missing for line in x]
     print("\n".join(rest))

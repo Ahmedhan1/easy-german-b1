@@ -3,6 +3,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { type CourseIndex, courseWeeks } from "../../src/course/lessons";
+import { countWords } from "../../src/web/features/lessons/check-writing";
 import { GRAMMAR as PLACEMENT } from "../../src/web/features/placement/bank";
 
 const LEARN = join(import.meta.dirname, "../../../10_platform/public/learn");
@@ -392,6 +393,39 @@ describe("the short tests of a level", () => {
         inWeeks.map(({ t }) => t.slice(-1)),
         level,
       ).toEqual(["1", "2", "3"]);
+    }
+  });
+});
+
+describe("extra lessons", () => {
+  const index = read("index.json") as CourseIndex;
+  const extra = {
+    read: (index.reading?.texts ?? []).filter(({ xt }) => xt),
+    hear: (index.listening?.items ?? []).filter(({ xt }) => xt),
+    write: (index.writing?.tasks ?? []).filter(({ xt }) => xt),
+  };
+
+  it("stand in no week, so the plan of nobody moves", () => {
+    expect([extra.read.length, extra.hear.length, extra.write.length]).toEqual([10, 8, 8]);
+    const without: CourseIndex = {
+      ...index,
+      reading: { texts: (index.reading?.texts ?? []).filter(({ xt }) => !xt) },
+      listening: { items: (index.listening?.items ?? []).filter(({ xt }) => !xt) },
+      writing: { tasks: (index.writing?.tasks ?? []).filter(({ xt }) => !xt) },
+    };
+    for (const level of ["A1", "A2", "B1", "B2", "C1"] as const)
+      expect(courseWeeks(index, level), level).toEqual(courseWeeks(without, level));
+  });
+
+  it("give the message to pass on in Arabic and English, and an answer of the right length", () => {
+    type Mediation = { id: string; lv: string; src?: Record<string, string>; model: string; words: [number, number] };
+    const tasks = (read("writing.json").tasks as Mediation[]).filter(({ src }) => src);
+    expect(tasks.map(({ lv }) => lv)).toEqual(["A2", "A2", "B1", "B1", "B2", "B2", "C1", "C1"]);
+    for (const { id, src, model, words } of tasks) {
+      expect(src?.ar, id).toMatch(/[\u0600-\u06FF]/);
+      expect(src?.en.length, id).toBeGreaterThan(100);
+      expect(countWords(model), id).toBeGreaterThanOrEqual(words[0]);
+      expect(countWords(model), id).toBeLessThanOrEqual(words[1]);
     }
   });
 });
