@@ -20,6 +20,14 @@ const BORROWED: Record<string, string> = {
   "b2-adversativ": "l-b2-homeoffice",
   "b2-praep-grund": "b2-energiewende",
   "b2-satzstellung": "l-b2-ausbildung-it",
+  "l-a2-kino": "a1-w6",
+  "l-a2-konzertkarten": "b1-w5",
+  "l-a2-oma-erzaehlt": "s-a1-familie",
+  "l-a2-klassentreffen": "a2-freunde",
+  "l-b1-zeitzeugin": "l-b1-stadtfuehrung",
+  "l-b1-einbuergerung": "l-a1-amt",
+  "l-b1-filmabend": "a1-w6",
+  "l-b1-audioguide": "l-b2-fuehrung-museum",
 };
 
 export const lessonPicture = (id: string) => `/learn/img/gen/${BORROWED[id] ?? id}.webp`;
