@@ -17,6 +17,12 @@ export function CompareTable({ config }: { config: SiteConfig }) {
   if (bundles.length < 2) return null;
   const columns = single ? [...bundles, single] : bundles;
   const currency = localize(config.currency);
+  /** The levels run for two or three months. */
+  const months = (offer: CoursePackage) => {
+    const all = (offer === single ? inCategory(offers, "level") : [offer]).map(({ ent }) => ent?.months ?? 0);
+    const [shortest, longest] = [Math.min(...all), Math.max(...all)];
+    return `${shortest < longest ? `${shortest}–` : ""}${texts.months(longest)}`;
+  };
 
   const answer = (isSo: boolean) => (
     <>
@@ -47,7 +53,7 @@ export function CompareTable({ config }: { config: SiteConfig }) {
           </bdi>
         ),
     ],
-    [texts.time, ({ ent }) => texts.months(ent?.months ?? 0)],
+    [texts.time, months],
     [texts.content, () => answer(true)],
     [texts.instant, () => answer(true)],
     [texts.trainer, ({ ent }) => answer(Boolean(ent?.trainer))],

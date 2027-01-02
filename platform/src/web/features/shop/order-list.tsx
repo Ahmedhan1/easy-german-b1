@@ -5,6 +5,7 @@ import { longDate } from "../../lib/dates";
 import { useLanguage, useTexts } from "../../lib/language";
 import { Cover } from "./cover";
 import { EmptyCard } from "./parts";
+import { priceText } from "./price-text";
 import { needsPayment, orderPath, orderTitle } from "./shop-api";
 import { ORDER_TEXTS } from "./texts-orders";
 
@@ -25,7 +26,7 @@ function OrderCard({ order }: { order: Order }) {
   const Icon = order.kind === "package" ? GraduationCap : FileText;
   const facts = [
     { label: texts.placed, value: longDate(order.created, language) },
-    { label: texts.total, value: `${order.total} ${order.unit}` },
+    { label: texts.total, value: priceText(order.total, order.unit) },
     { label: texts.number, value: <bdi dir="ltr">{order.id}</bdi> },
   ];
   return (

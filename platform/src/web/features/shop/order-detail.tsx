@@ -9,6 +9,7 @@ import { useLanguage, useTexts } from "../../lib/language";
 import { Cover } from "./cover";
 import { ITEM_COVER, ItemRow, Section, Stepper, SummaryRow, TwoColumns } from "./parts";
 import { Payment } from "./payment";
+import { priceText } from "./price-text";
 import { pdfPath, wasReturned } from "./shop-api";
 import { ABROAD_TEXTS, ORDER_TEXTS } from "./texts-orders";
 
@@ -151,7 +152,7 @@ export function OrderDetail({ order, mine, instapay, showToast, reload, onCancel
     return () => clearInterval(timer);
   }, [inReview, reload]);
 
-  const amount = `${order.total} ${order.unit}`;
+  const amount = priceText(order.total, order.unit);
   const method = order.abroad ? abroad.title : order.method === "whatsapp" ? texts.whatsapp : texts.instapay;
   const id = (
     <bdi dir="ltr" className="font-bold">
@@ -246,7 +247,7 @@ export function OrderDetail({ order, mine, instapay, showToast, reload, onCancel
                     {order.kind === "package" ? texts.subscription : "PDF"}
                   </span>
                 }
-                price={typeof item.price === "number" && <b>{`${item.price} ${order.unit}`}</b>}
+                price={typeof item.price === "number" && <b>{priceText(item.price, order.unit)}</b>}
               />
             );
           })}

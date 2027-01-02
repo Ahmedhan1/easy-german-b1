@@ -7,6 +7,7 @@ import { inputClass } from "../../components/field";
 import { WhatsAppMark } from "../../components/whatsapp-mark";
 import { useLanguage, useTexts } from "../../lib/language";
 import { NumberBadge, Section } from "./parts";
+import { priceText } from "./price-text";
 import { needsPayment, orderTitle, reportTransfer, uploadReceipt } from "./shop-api";
 import { ABROAD_TEXTS, ORDER_TEXTS } from "./texts-orders";
 
@@ -88,9 +89,7 @@ function LocalPayment({ instapay, ...props }: PaymentProps & { instapay: Catalog
       <Section badge={<CreditCard aria-hidden className="size-[22px]" />} title={texts.payTitle}>
         <div className={COPY_ROW}>
           <span>{texts.amount}</span>
-          <span>
-            {order.total} {order.unit}
-          </span>
+          <span>{priceText(order.total, order.unit)}</span>
           <CopyButton value={String(order.total)} label={texts.amount} />
         </div>
         {hasTransfer && (
@@ -229,9 +228,7 @@ function PaymentFromAbroad(props: PaymentProps) {
       <Section badge={<CreditCard aria-hidden className="size-[22px]" />} title={texts.title}>
         <div className="grid gap-0.5 rounded-[14px] bg-[#102f4f] p-4 text-white wrap-anywhere">
           <small>{texts.amount}</small>
-          <b className="justify-self-start text-[30px]/snug text-[#ffda77]">
-            {order.total} {order.unit}
-          </b>
+          <b className="justify-self-start text-[30px]/snug text-[#ffda77]">{priceText(order.total, order.unit)}</b>
           {order.currency !== "USD" && <span>{equals(order.usd)}</span>}
           <bdi>{orderTitle(order)}</bdi>
         </div>

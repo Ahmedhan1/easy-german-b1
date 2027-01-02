@@ -88,7 +88,7 @@ export function PackageCard({
   return (
     <article
       data-package={offer.id}
-      className={`pk relative min-w-0 rounded-[20px] p-7 max-[401px]:p-5 ${wide} ${look}`}
+      className={`pk relative min-w-0 rounded-[20px] p-7 max-[401px]:p-5 ${offer.category === "level" ? "min-[1102px]:p-5" : ""} ${wide} ${look}`}
     >
       {mark && (
         <span
@@ -151,7 +151,10 @@ export function PackageCard({
           <a
             href={`/account/?${new URLSearchParams({ plan: offer.id, level: foundFor ?? "" })}`}
             aria-label={`${texts.subscribe}: ${name}`}
-            className={buttonClass({ variant: isMain ? "gold" : "navy", className: "w-full max-[901px]:mb-2" })}
+            className={buttonClass({
+              variant: isMain ? "gold" : "navy",
+              className: "w-full px-3! text-center whitespace-normal! max-[901px]:mb-2",
+            })}
           >
             {texts.subscribe}
           </a>
