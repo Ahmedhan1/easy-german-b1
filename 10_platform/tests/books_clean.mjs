@@ -14,7 +14,7 @@ console.log(d.edition, '|', d.chapters[1].title_de, '|', JSON.stringify(texts), 
 const ok = d.edition === 'dabei Deutsch' && /Teil 2/.test(d.chapters[1].title_de) && !/Teil/.test(d.chapters[0].title_de) && texts.length === 3 && texts.includes('Die Werbung ist vorbei, der Film geht weiter.') && !d.chapters[0].transcript.some((x) => x.flag) && out.endsWith(';');
 console.log((ok ? 'PASS' : 'FAIL') + ' pilot label, editor marks and ads removed, duplicate titles numbered, real dialogue kept');
 const bad = cleanBook('window.BOOK=null;') === 'window.BOOK=null;'; console.log((bad ? 'PASS' : 'FAIL') + ' a book that cannot be read is passed on unchanged');
-// exercises: several lines with one time, words in brackets, pieces of film sentences, the place of the right option
+// exercises: several lines with one time, words in brackets, pieces of film sentences
 const gaps = (title, qs) => ({ type: 'gap', title_de: title, items: qs.map(([q, a, t]) => ({ q, answers: [a], t })) });
 const film = [{ video_id: 'x', transcript: [T(0, 'Hallo, das ist ein ziemlich langer erster Satz, der hier nur steht.'), T(50, 'Ich hatte früher zu Hause 22 Tauben.'), T(50, 'Das war schön.'), T(60, 'Ich lerne gern.')],
   viewing_tasks: { first_watch: { items: [{ q: 'Wie viele?', options: ['22', '2'], answer: 0, t: 50 }] } },
