@@ -13,41 +13,41 @@ complete in Arabic, English, German; article, plural and verb forms; recording t
 
 | | Source (`10_platform/content/learn`) | First pass | Second pass, other order |
 | -- | -- | -- | -- |
-| 1.1 | `grammar_a.txt`, `grammar_b.txt`, `grammar_c.txt`, `grammar_x.txt` | [ ] | [ ] |
-| 1.2 | `gaps.txt`, `steps_a/b/x.txt`, `finer_points.txt`, `notes_de.txt` | [ ] | [ ] |
-| 1.3 | `reading*.txt` | [ ] | [ ] |
-| 1.4 | `listening.json`, `listening_*.txt` | [ ] | [ ] |
-| 1.5 | `speaking.json`, `writing.json` | [ ] | [ ] |
-| 1.6 | `lex*.tsv` | [ ] | [ ] |
-| 1.7 | `phonetik.json`, `checks.tsv`, `exams.json`, homework | [ ] | [ ] |
+| 1.1 | `grammar_a.txt`, `grammar_b.txt`, `grammar_c.txt`, `grammar_x.txt` | [x] | [x] |
+| 1.2 | `gaps.txt`, `steps_a/b/x.txt`, `finer_points.txt`, `notes_de.txt` | [x] | [~] |
+| 1.3 | `reading*.txt` | [x] | [~] |
+| 1.4 | `listening.json`, `listening_*.txt` | [x] | [x] |
+| 1.5 | `speaking.json`, `writing.json` | [x] | [ ] |
+| 1.6 | `lex*.tsv` | [x] | [~] |
+| 1.7 | `phonetik.json`, `checks.tsv`, `exams.json`, homework | [x] | [~] |
 
 Faults are noted one by one in `docs/content/review-2/faults.tsv` (source, place, kind, before, after).
 
 ## 2. Gaps
 
-- [ ] Entertainment (A2), life stages (A2), history and present society (B1): reading and listening of our own
-- [ ] Mediation from Arabic into German, A2 to C1
-- [ ] Words read this week
-- [ ] Hours for C1
-- [ ] Amount of reading and listening at A2 and B1
-- [ ] New lessons stand outside the fixed course weeks, so nobody's plan moves
+- [x] Entertainment (A2), life stages (A2), history and present society (B1): reading and listening of our own
+- [x] Mediation from Arabic into German, A2 to C1
+- [x] Words read this week
+- [x] Hours for C1
+- [x] Amount of reading and listening at A2 and B1
+- [x] New lessons stand outside the fixed course weeks, so nobody's plan moves
 
 ## 3. Films
 
-- [ ] List of all questions whose key rests on the spoken text and is not proven
-- [ ] Each one replaced or proven; 0 unproven keys
-- [ ] Lessons without a film, with one weak film or a wrong level
-- [ ] Every film checked: exists, may be embedded
+- [x] List of all questions whose key rests on the spoken text and is not proven
+- [x] Each one replaced or proven; 0 unproven keys
+- [~] Lessons without a film, with one weak film or a wrong level
+- [x] Every film checked: exists, may be embedded
 
 ## 4. Plans
 
-- [ ] Every step says what, why, how long
-- [ ] New rules in `plan-principles.ts`, 0 faults
+- [x] Every step says what, why, how long
+- [x] New rules in `plan-principles.ts`, 0 faults
 
 ## 5. Research
 
-- [ ] Sources marked `[search]` opened where the network allows it
+- [~] Sources marked `[search]` opened where the network allows it
 
 ## 6. Proof
 
-- [ ] Tests green, inventory renewed, `ACADEMIC_REPORT_2.md` written
+- [x] Tests green, inventory renewed, `ACADEMIC_REPORT_2.md` written
