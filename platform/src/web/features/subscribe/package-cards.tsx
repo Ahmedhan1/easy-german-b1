@@ -7,6 +7,10 @@ import { WhatsAppMark } from "../../components/whatsapp-mark";
 import { useLanguage, useTexts } from "../../lib/language";
 import type { CoursePackage } from "../../lib/site-config";
 import { whatsappLink } from "../../lib/whatsapp";
+import { CompareTable } from "../home/compare-table";
+import { categoriesOf, featuresOf, inCategory, sharedFeatures } from "../home/packages";
+import { PriceNotes } from "../home/price-notes";
+import { PACKAGE_TEXTS } from "../home/texts-packages";
 import { codeOf, orderPath, requestPackage } from "../shop/shop-api";
 import { keepFromApp } from "./keep-from-app";
 import { SUBSCRIBE_TEXTS } from "./texts";
@@ -120,19 +124,31 @@ function RequestForm({ host, offer, choice }: { host: AppHost; offer: CoursePack
   );
 }
 
-function PackageCard({ host, offer, choice }: { host: AppHost; offer: CoursePackage; choice: Choice | null }) {
+interface PackageCardProps {
+  host: AppHost;
+  offer: CoursePackage;
+  choice: Choice | null;
+  /** What every course package holds: opens on the card, or stands under the group. */
+  basics: string[];
+  hasBasicsBeside: boolean;
+  isWide: boolean;
+}
+function PackageCard({ host, offer, choice, basics, hasBasicsBeside, isWide }: PackageCardProps) {
   const { language } = useLanguage();
   const texts = useTexts(SUBSCRIBE_TEXTS);
+  const { andAll } = useTexts(PACKAGE_TEXTS);
   const [open, setOpen] = useState(choice !== null);
   const contents = useContents(offer);
   const text = (value: Localized | undefined) => localized(value, language);
   const name = text(offer.name);
   const badge = text(offer.badge);
   const duration = text(offer.duration);
-  const features = offer.features?.[language] ?? offer.features?.en ?? offer.features?.ar ?? [];
+  const features = featuresOf(offer, language);
+  const own = features.filter((feature) => isWide || !basics.includes(feature));
+  const common = hasBasicsBeside ? [] : features.filter((feature) => !own.includes(feature));
   const running = host.currentPackage === offer.id;
-  const list = "mt-2 mb-3.5 flex-1 list-none p-0 text-sm";
-  const line = "relative py-1 ps-5";
+  const list = "mt-2 mb-3.5 list-none p-0 text-sm";
+  const line = "relative break-inside-avoid py-1 ps-5";
   const tick = <Check aria-hidden className="absolute start-0 top-2 size-3.5 stroke-[3] text-success" />;
 
   return (
@@ -142,7 +158,7 @@ function PackageCard({ host, offer, choice }: { host: AppHost; offer: CoursePack
       ref={(element) => {
         if (choice) element?.scrollIntoView({ block: choice.child ? "center" : "start" });
       }}
-      className={`pk relative flex flex-col rounded-[14px] bg-white p-[18px] max-[701px]:flex-[0_0_78%] max-[701px]:snap-center ${
+      className={`pk relative flex flex-col rounded-[14px] bg-white p-[18px] ${isWide ? "col-span-full" : ""} ${
         offer.highlight ? "border-2 border-gold shadow-[0_10px_26px_rgb(245_183_0/.16)]" : "border border-line"
       }`}
     >
@@ -151,15 +167,18 @@ function PackageCard({ host, offer, choice }: { host: AppHost; offer: CoursePack
           {badge}
         </span>
       )}
-      <h4 className="mt-0 mb-1 font-latin text-[15px] font-bold">{name}</h4>
+      <h4 className={`mt-0 mb-1 font-latin font-bold ${isWide ? "text-[20px]" : "text-[16px]"}`}>{name}</h4>
       <p className="mt-0 mb-2.5 text-[14px] text-muted">{text(offer.tagline)}</p>
       <div className="pkp my-1 flex flex-wrap items-baseline gap-2">
-        <b className="font-latin text-[24px] leading-[normal] font-extrabold text-navy">
+        <b className={`font-latin leading-[normal] font-extrabold text-navy ${isWide ? "text-[34px]" : "text-[24px]"}`}>
           {amount(offer.price_new)} {text(host.config.currency) || "EGP"}
         </b>
         {(offer.price_old ?? 0) > offer.price_new && <s className="text-muted">{amount(offer.price_old ?? 0)}</s>}
       </div>
-      {duration && <p className="mt-0 mb-2.5 text-[13.6px] text-muted">{duration}</p>}
+      {duration && <p className="m-0 text-[13.6px] text-muted">{duration}</p>}
+      <div className="mb-2 [&_p]:my-1">
+        <PriceNotes config={host.config} offer={offer} />
+      </div>
       {!(duration && features.length) && (
         <ul className={list}>
           {contents.map((content) => (
@@ -170,14 +189,31 @@ function PackageCard({ host, offer, choice }: { host: AppHost; offer: CoursePack
           ))}
         </ul>
       )}
-      <ul className={list}>
-        {features.map((feature) => (
-          <li key={feature} className={line}>
-            {tick}
-            {feature}
-          </li>
-        ))}
-      </ul>
+      <div className="flex-1">
+        <ul className={`${list} ${isWide ? "min-[901px]:columns-2 min-[901px]:gap-x-8" : ""}`}>
+          {own.map((feature) => (
+            <li key={feature} className={line}>
+              {tick}
+              {feature}
+            </li>
+          ))}
+        </ul>
+        {common.length > 0 && (
+          <details className="-mt-2 mb-3">
+            <summary className="flex min-h-11 w-fit cursor-pointer items-center text-sm font-semibold underline underline-offset-4">
+              {andAll}
+            </summary>
+            <ul className="m-0 list-none p-0 text-sm">
+              {common.map((feature) => (
+                <li key={feature} className={line}>
+                  {tick}
+                  {feature}
+                </li>
+              ))}
+            </ul>
+          </details>
+        )}
+      </div>
       {running && (
         <span className="mb-1.5 inline-flex items-center gap-1.5 self-start rounded-full bg-[#e8f7ee] px-3 py-1 text-[13px] font-semibold">
           <Check aria-hidden className="size-3.5" />
@@ -209,18 +245,51 @@ function PackageCard({ host, offer, choice }: { host: AppHost; offer: CoursePack
   );
 }
 
+/** Every package on one page, as on the home page: the bundles first, the large one over the whole width. */
 export function PackageCards({ host, choice }: { host: AppHost; choice?: Choice }) {
+  const { language } = useLanguage();
   const texts = useTexts(SUBSCRIBE_TEXTS);
+  const { groups, inEvery } = useTexts(PACKAGE_TEXTS);
   const offers = (host.config.packages ?? []).filter((offer) => offer.active !== 0 && !offer.coming_soon);
   if (!offers.length) return null;
+  const basics = sharedFeatures(inCategory(offers, "level"), language);
   return (
     <>
       <CardTitle>{texts.packages}</CardTitle>
-      <div className="pkg grid grid-cols-[repeat(auto-fill,minmax(230px,1fr))] gap-3.5 max-[701px]:-mx-1 max-[701px]:flex max-[701px]:snap-x max-[701px]:snap-mandatory max-[701px]:overflow-x-auto max-[701px]:px-0.5 max-[701px]:pt-3 max-[701px]:pb-3">
-        {offers.map((offer) => (
-          <PackageCard key={offer.id} host={host} offer={offer} choice={choice?.plan === offer.id ? choice : null} />
-        ))}
-      </div>
+      {categoriesOf(offers).map((category) => {
+        if (category === "builder") return null;
+        const hasBasicsBeside = category === "level" && basics.length > 0;
+        return (
+          <div key={category} className="mb-7">
+            <h3 className="mt-3 mb-0.5 text-[17px] font-bold">{groups[category].title}</h3>
+            <p className="mt-0 mb-4 text-sm text-muted">{groups[category].lead}</p>
+            <div className="pkg grid grid-cols-[repeat(auto-fill,minmax(min(270px,100%),1fr))] gap-x-3.5 gap-y-5">
+              {inCategory(offers, category).map((offer, index) => (
+                <PackageCard
+                  key={offer.id}
+                  host={host}
+                  offer={offer}
+                  choice={choice?.plan === offer.id ? choice : null}
+                  basics={basics}
+                  hasBasicsBeside={hasBasicsBeside}
+                  isWide={category === "bundle" && index === 0 && Boolean(offer.highlight)}
+                />
+              ))}
+            </div>
+            {hasBasicsBeside && (
+              <div className="mt-3.5 rounded-[14px] bg-soft p-[18px] text-sm">
+                <b>{inEvery}</b>
+                <ul className="mt-1.5 mb-0 ps-5">
+                  {basics.map((feature) => (
+                    <li key={feature}>{feature}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            {category === "bundle" && <CompareTable config={host.config} />}
+          </div>
+        );
+      })}
     </>
   );
 }

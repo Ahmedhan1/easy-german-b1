@@ -1,102 +1,77 @@
-import { ArrowRight, Check } from "lucide-react";
-import { useState } from "react";
+import { ArrowRight } from "lucide-react";
 import { buttonClass } from "../../components/button";
 import { SectionHead } from "../../components/section-head";
 import { useLanguage, useTexts } from "../../lib/language";
-import { TOUR_TEXTS } from "./texts-tour";
+import { TOUR_TEXTS, VIEWS, WEEK_MINUTES, WEEK_TEXTS } from "./texts-tour";
 
-/** The picture of each view and where it can be tried. */
-const VIEWS = [
-  ["video", "/test/"],
-  ["shadow", "/test/"],
-  ["homework", "/test/"],
-  ["test", "/test/"],
-  ["dashboard", "/account/#register"],
-  ["cert", null],
-] as const;
-const DOTS = ["bg-[#ff6159]", "bg-[#ffbd2e]", "bg-[#28c840]"];
+const wrap = "mx-auto max-w-[1200px] px-[22px]";
 
-export const tabClass =
-  "flex cursor-pointer items-center gap-1.5 rounded-[10px] border-0 bg-transparent px-4 py-2 text-[15px] font-semibold text-muted aria-pressed:bg-white aria-pressed:text-ink aria-pressed:shadow-card max-[901px]:min-h-11";
-export const tabsClass = "mx-auto mb-[34px] flex w-fit flex-wrap justify-center gap-1.5 rounded-[14px] bg-soft p-1.5";
-
-function Picture({ name, label }: { name: string; label: string }) {
+/** What the platform holds, each part with a picture of its page. */
+export function Tour() {
+  const texts = useTexts(TOUR_TEXTS);
   const { language } = useLanguage();
-  if (name === "cert")
-    return (
-      <img
-        src="/assets/shots/cert.webp"
-        alt="Zertifikat dabei Deutsch"
-        loading="lazy"
-        width="794"
-        height="1123"
-        className="mx-auto block h-auto w-full max-w-[420px] rounded-md shadow-menu"
-      />
-    );
   return (
-    <div className="overflow-hidden rounded-2xl border border-white/14 bg-white shadow-[0_40px_100px_rgb(0_0_0/0.5)]">
-      <div dir="ltr" className="flex h-[34px] items-center gap-1.5 bg-[#eef1f7] px-3">
-        {DOTS.map((colour) => (
-          <i key={colour} className={`size-2.5 rounded-full ${colour}`} />
-        ))}
-        <span className="ms-3 rounded-md bg-white px-2.5 py-[3px] font-latin text-xs font-medium text-muted">
-          dabeideutsch.com
-        </span>
+    <section id="tour" className="bg-soft py-20 max-[701px]:py-14">
+      <div className={wrap}>
+        <SectionHead {...texts} />
+        <ul className="grid grid-cols-3 gap-5 max-[1021px]:grid-cols-2 max-[561px]:grid-cols-1">
+          {VIEWS.map((view, index) => {
+            const [title = "", text = ""] = texts.views[index] ?? [];
+            return (
+              <li
+                key={view}
+                className="min-w-0 overflow-hidden rounded-[18px] border border-line bg-white shadow-card max-[561px]:grid max-[561px]:grid-cols-[42%_1fr] max-[561px]:items-center"
+              >
+                <img
+                  src={`/assets/views/${view}.${language}.webp`}
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                  width="800"
+                  height="500"
+                  className="block aspect-[8/5] h-auto w-full border-b border-line object-cover object-top max-[561px]:aspect-auto max-[561px]:h-full max-[561px]:min-h-[132px] max-[561px]:border-0 max-[561px]:object-right-top max-[561px]:ltr:object-left-top"
+                />
+                <div className="p-5 max-[561px]:p-4">
+                  <h3 className="mb-1 text-[18px]/[1.3] font-bold max-[561px]:text-base">{title}</h3>
+                  <p className="text-[15px]/[1.6] text-muted max-[561px]:text-sm/[1.55]">{text}</p>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+        <p className="mt-9 text-center">
+          <a href="/trial/" className={buttonClass({ variant: "navy" })}>
+            {texts.tryIt} <ArrowRight aria-hidden className="size-[19px] rtl:-scale-x-100" />
+          </a>
+        </p>
       </div>
-      <img
-        src={`/assets/shots/${name}.${language}.webp`}
-        alt={label}
-        loading="lazy"
-        width="1300"
-        height="812"
-        className="block h-auto w-full"
-      />
-    </div>
+    </section>
   );
 }
 
-export function Tour() {
-  const texts = useTexts(TOUR_TEXTS);
-  const [current, setCurrent] = useState(0);
-  const view = texts.views[current];
-  const [picture, link] = VIEWS[current] ?? VIEWS[0];
+/** A week as the plan really gives it, so that nobody has to guess what a package means every day. */
+export function Week() {
+  const texts = useTexts(WEEK_TEXTS);
   return (
-    <section id="tour" className="bg-soft py-24">
-      <div className="mx-auto max-w-[1200px] px-[22px]">
+    <section id="week" className="pt-20 max-[701px]:pt-14">
+      <div className={wrap}>
         <SectionHead {...texts} />
-        <div id="tourTabs" className={tabsClass}>
-          {texts.views.map(({ tab }, index) => (
-            <button
-              key={tab}
-              type="button"
-              aria-pressed={index === current}
-              onClick={() => setCurrent(index)}
-              className={tabClass}
+        <ol className="grid grid-cols-7 gap-3 max-[1101px]:grid-cols-2 max-[561px]:grid-cols-1">
+          {texts.days.map((text, index) => (
+            <li
+              key={text}
+              className="flex flex-col rounded-[16px] border border-line bg-white p-4 last:border-gold last:bg-gold-soft max-[561px]:grid max-[561px]:grid-cols-[92px_1fr] max-[561px]:items-baseline max-[561px]:py-3"
             >
-              {tab}
-            </button>
+              <b className="whitespace-nowrap">
+                {texts.day} <span className="font-latin">{index + 1}</span>
+              </b>
+              <p className="mt-1.5 mb-3 flex-1 text-[14.5px]/[1.55] text-muted max-[561px]:m-0">{text}</p>
+              <small className="text-[13.5px] font-semibold text-[#8a5e00] max-[561px]:col-start-2">
+                <span className="font-latin">{WEEK_MINUTES[index]}</span> {texts.minutes}
+              </small>
+            </li>
           ))}
-        </div>
-        {view && (
-          <div className="grid grid-cols-[0.9fr_1.1fr] items-center gap-12 max-[901px]:grid-cols-1">
-            <div className="min-w-0">
-              <h3 className="text-[26px]/[1.25] font-bold">{view.title}</h3>
-              <ul className="mt-3.5 mb-[22px]">
-                {view.points.map((point) => (
-                  <li key={point} className="flex gap-2.5 py-[7px] text-muted">
-                    <Check aria-hidden className="mt-[3px] size-[22px] flex-none text-success" /> {point}
-                  </li>
-                ))}
-              </ul>
-              {link && (
-                <a href={link} className={buttonClass({ variant: "navy" })}>
-                  {texts.tryIt} <ArrowRight aria-hidden className="size-[19px] rtl:-scale-x-100" />
-                </a>
-              )}
-            </div>
-            <Picture key={picture} name={picture} label={view.tab} />
-          </div>
-        )}
+        </ol>
       </div>
     </section>
   );

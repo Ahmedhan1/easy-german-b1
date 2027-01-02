@@ -1,6 +1,6 @@
 /**
  * Takes the pictures of the home page from the platform itself, in every language, into shots/ (scripts/build-site.ts
- * copies them to /assets/shots/). Needs a started local copy and its admin password; the student is made up.
+ * copies them to /assets/views/). Needs a started local copy and its admin password; the student is made up.
  *
  *   BASE_URL=http://127.0.0.1:8819 E2E_ADMIN_PASSWORD=… bun scripts/take-shots.ts [view …]
  */
@@ -11,11 +11,10 @@ import { type Browser, chromium, type Page } from "@playwright/test";
 import { LANGUAGES, type Language } from "../src/shared/languages";
 
 const { BASE_URL = "http://127.0.0.1:8790", E2E_ADMIN_PASSWORD: password } = env;
-const FOLDER = join(import.meta.dir, "../shots");
+const FOLDER = join(import.meta.dirname, "../shots");
 const PASSWORD = "shots-secret-1";
 const SCREEN = { width: 1000, height: 625 };
 const PICTURE_WIDTH = 800;
-const MARGIN = 16;
 
 /** Whose view it is, its address, and what has to be there before the picture is taken. */
 const VIEWS: Record<string, { plan: keyof typeof PLANS; address: string; sign: string }> = {
@@ -27,18 +26,24 @@ const VIEWS: Record<string, { plan: keyof typeof PLANS; address: string; sign: s
   live: { plan: "pro", address: "/app/#sess", sign: "#sessInfo, [data-book]" },
   games: { plan: "komplett", address: "/arcade/", sign: "#lsw" },
   exam: { plan: "pro", address: "/app/#prep/A2", sign: "#mockCard" },
-  interview: { plan: "pro", address: "/app/#interview", sign: "#view img" },
+  interview: { plan: "job", address: "/app/#interview", sign: "img[src*=avatar]" },
 };
 const PLANS = {
-  pro: { levels: ["A2"], months: 3, sessions: 12 },
-  komplett: { levels: ["A1", "A2", "B1", "B2", "C1"], months: 12, sessions: 48 },
+  pro: { package: "pro", levels: ["A2"], months: 3, sessions: 12 },
+  job: { package: "pro", levels: ["B1"], months: 3, sessions: 12 },
+  komplett: { package: "komplett", levels: ["A1", "A2", "B1", "B2", "C1"], months: 12, sessions: 48 },
 };
 
-const call = (page: Page, path: string, data?: object) =>
-  page.evaluate(async ([address, body]) => (await fetch(address, body ? { method: "POST", body } : {})).json(), [
-    path,
-    data && JSON.stringify(data),
-  ] as const);
+interface Answer {
+  ok?: boolean;
+  error?: string;
+  user?: { id: number };
+}
+const call = <T = Answer>(page: Page, path: string, data?: object): Promise<T> =>
+  page.evaluate(
+    async ([address, body]) => (await fetch(address, body ? { method: "POST", body } : {})).json() as Promise<T>,
+    [path, data ? JSON.stringify(data) : ""] as const,
+  );
 
 async function signIn(browser: Browser): Promise<Page> {
   const admin = await browser.newPage({ baseURL: BASE_URL });
@@ -49,10 +54,10 @@ async function signIn(browser: Browser): Promise<Page> {
 }
 
 /** A trainer with free hours on three days of the week. */
-async function trainerWithTimes(admin: Page): Promise<number> {
+async function trainerWithTimes(admin: Page) {
   const email = "sara.demo@example.com";
   const known = async () =>
-    (await call(admin, "/api/admin/trainers")).find((trainer: { email: string }) => trainer.email === email)?.id;
+    (await call<{ id: number; email: string }[]>(admin, "/api/admin/trainers")).find((one) => one.email === email)?.id;
   if (!(await known())) {
     await call(admin, "/api/admin/trainers", { name: "Sara", phone: "01200000077", email, password: PASSWORD });
     const add = { dows: [0, 2, 4], hm: "18:00", minutes: 45, capacity: 1, level: "" };
@@ -61,7 +66,12 @@ async function trainerWithTimes(admin: Page): Promise<number> {
   return known();
 }
 
-async function newStudent(browser: Browser, admin: Page, trainer: number, name: keyof typeof PLANS): Promise<Page> {
+async function newStudent(
+  browser: Browser,
+  admin: Page,
+  trainer: number | undefined,
+  name: keyof typeof PLANS,
+): Promise<Page> {
   const context = await browser.newContext({ baseURL: BASE_URL, viewport: SCREEN, deviceScaleFactor: 1 });
   const page = await context.newPage();
   await page.goto("/robots.txt");
@@ -70,7 +80,7 @@ async function newStudent(browser: Browser, admin: Page, trainer: number, name: 
   const made = await call(page, "/api/auth/register", form);
   if (!made.ok) throw new Error(`account: ${made.error}`);
   const { user } = await call(page, "/api/me");
-  const plan = { id: user.id, action: "enroll", package: name, trainer_id: trainer, ...PLANS[name] };
+  const plan = { id: user?.id, action: "enroll", trainer_id: trainer, ...PLANS[name] };
   const enrolled = await call(admin, "/api/admin/students", plan);
   if (!enrolled.ok) throw new Error(`enrolment: ${enrolled.error}`);
   return page;
@@ -110,8 +120,8 @@ async function take(page: Page, name: string, language: Language) {
     .boundingBox({ timeout: 1000 })
     .catch(() => null);
   if (!box) return page.screenshot();
-  const width = Math.min(SCREEN.width, box.width + 2 * MARGIN);
-  const x = Math.max(0, Math.min(SCREEN.width - width, box.x - MARGIN));
+  const width = Math.min(SCREEN.width, box.width);
+  const x = Math.max(0, Math.min(SCREEN.width - width, box.x));
   return page.screenshot({ clip: { x, y: 0, width, height: (width * SCREEN.height) / SCREEN.width } });
 }
 
@@ -122,6 +132,7 @@ const admin = await signIn(browser);
 const trainer = await trainerWithTimes(admin);
 const students = {
   pro: await newStudent(browser, admin, trainer, "pro"),
+  job: await newStudent(browser, admin, trainer, "job"),
   komplett: await newStudent(browser, admin, trainer, "komplett"),
 };
 const empty = await browser.newPage();

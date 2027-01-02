@@ -1,16 +1,58 @@
+import type { Language } from "../../../shared/languages";
 import type { BuilderPrices, CoursePackage } from "../../lib/config-types";
 
 export const COURSE_LEVELS = ["A1", "A2", "B1", "B2", "C1"];
 
-const CATEGORIES = ["level", "bundle", "kids", "special", "builder"] as const;
+/** The groups of the page in their order: what holds the most first. */
+const CATEGORIES = ["bundle", "level", "kids", "special", "builder"] as const;
 export type Category = (typeof CATEGORIES)[number];
 
-export const inCategory = (offers: CoursePackage[], category: Category) =>
-  offers.filter((offer) => (offer.category || "bundle") === category);
+/** A group of the page: the highlighted package first, bundles from the largest to the smallest. */
+export function inCategory(offers: CoursePackage[], category: Category): CoursePackage[] {
+  const group = offers.filter((offer) => (offer.category || "bundle") === category);
+  if (category !== "bundle") return group;
+  const rank = ({ highlight, coming_soon }: CoursePackage) => (highlight && !coming_soon ? 1 : 0);
+  return group.sort((one, other) => rank(other) - rank(one) || other.price_new - one.price_new);
+}
 
-/** The tabs that hold something; putting a package together is always possible. */
+/** The groups that hold something; putting a package together is always possible. */
 export const categoriesOf = (offers: CoursePackage[]): Category[] =>
   CATEGORIES.filter((category) => category === "builder" || inCategory(offers, category).length > 0);
+
+const canBeBought = ({ coming_soon, active, price_new }: CoursePackage) =>
+  !coming_soon && active !== false && active !== 0 && price_new > 0;
+
+/** What the levels of a large package cost one by one, with as many sessions as in it; 0 when that is not more. */
+export function partsPrice(offers: CoursePackage[], { ent = {}, price_new }: CoursePackage): number {
+  const { levels = [], pick, sessions = 0, trainer } = ent;
+  if (!trainer || pick?.length || levels.length < 2) return 0;
+  const sold = offers.filter((offer) => canBeBought(offer) && !offer.ent?.manual);
+  const parts = levels.map(
+    (level) =>
+      sold.find(({ category, ent: part }) => category === "bundle" && part?.trainer && part.pick?.includes(level)) ??
+      sold.find(({ category, ent: part }) => category === "level" && part?.levels?.join() === level),
+  );
+  const sum = parts.reduce((total, part) => total + (part?.price_new ?? 0), 0);
+  const sessionsInParts = parts.reduce((total, part) => total + (part?.ent?.sessions ?? 0), 0);
+  return parts.every(Boolean) && sessionsInParts <= sessions && sum > price_new ? sum : 0;
+}
+
+export const percentBelow = (price: number, full: number) => Math.round((1 - price / full) * 100);
+
+/** The price of a month, for packages that run for several. */
+export const monthlyPrice = ({ ent, price_new }: CoursePackage): number =>
+  (ent?.months ?? 0) > 1 ? Math.round(price_new / (ent?.months ?? 1)) : 0;
+
+export const featuresOf = ({ features }: CoursePackage, language: Language): string[] =>
+  features?.[language] ?? features?.ar ?? features?.en ?? [];
+
+/** The lines that every package of a group has: said once for all of them. */
+export function sharedFeatures(offers: CoursePackage[], language: Language): string[] {
+  const [first, ...others] = offers
+    .filter(({ coming_soon }) => !coming_soon)
+    .map((offer) => featuresOf(offer, language));
+  return others.length ? (first ?? []).filter((line) => others.every((lines) => lines.includes(line))) : [];
+}
 
 /** The levels a package opens, or the ones a student can choose from. */
 export const levelsOf = ({ ent = {} }: CoursePackage): string[] => (ent.pick?.length ? ent.pick : (ent.levels ?? []));
@@ -43,7 +85,7 @@ export function matchingPackages(offers: CoursePackage[], level: string, mode: M
 
 /** The saving in percent, 0 without one. */
 export const savingOf = ({ price_old = 0, price_new }: CoursePackage): number =>
-  price_new && price_old > price_new ? Math.round((1 - price_new / price_old) * 100) : 0;
+  price_new && price_old > price_new ? percentBelow(price_new, price_old) : 0;
 
 /** The price list of the builder; C1 has none of its own as long as the shop does not list it, then it is the package's. */
 export function builderLevels(prices: BuilderPrices, offers: CoursePackage[]): Record<string, number> {

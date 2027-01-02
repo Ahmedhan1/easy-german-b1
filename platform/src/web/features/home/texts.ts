@@ -2,18 +2,18 @@
 export const HOME_TEXTS = {
   ar: {
     hero: {
-      pill: "A1 → C1 · ترينرز حقيقيين + جلسات محادثة",
+      pill: "من A1 إلى C1 · وحدك أو مع مدرّب",
       title: "تعلّم ألماني بجد… وأكمل حتى تصل",
-      sub: "دروس مبنية على فيديوهات حقيقية من ألمانيا، ترينرز يتابعونك 24 ساعة، واجبات بتصحيح فوري، جلسة محادثة كل أسبوع، محاكاة مقابلات، وامتحانات بنظام جوته وtelc وشهادة.",
+      sub: "دروس مبنية على فيديوهات حقيقية من ألمانيا، وخطة واضحة لكل يوم، وتصحيح فوري لواجباتك، وتدريب على المقابلات والامتحان بشكل جوته وtelc. ومع باقات المدرّب: مدرّب يراجع كتابتك وكلامك وجلسات محادثة مباشرة.",
       test: "اختبر مستواك مجانًا",
       packages: "شاهد الباقات",
       chapter: "جرّب فصل كامل مجانًا",
       note: "جرّب أول وحدة A1.1 مجانًا بعد أن تنشئ حسابك – دروس وكتاب A1.1 التفاعلي وتمارين، بدون دفع",
     },
     features: {
-      eyebrow: "له dabei Deutsch؟",
+      eyebrow: "لماذا dabei Deutsch؟",
       title: "نظام كامل يصلك… ليس مجرد كورس",
-      lead: "تتعلّم، تتمرّن، تُصحَّح، تتكلّم، تُمتحن، وتأخذ شهادة… ومعك ترينرز يتابعونك خطوة بخطوة.",
+      lead: "تتعلّم وتتمرّن وتتكلّم وتُمتحن، وكل خطأ تجد له شرحًا. ومع باقات المدرّب يتابعك مدرّب خطوة بخطوة.",
     },
     featureList: [
       {
@@ -21,48 +21,16 @@ export const HOME_TEXTS = {
         text: "دروس مبنية على فيديوهات حقيقية لأشخاص في ألمانيا، وليست حوارات كتب مصطنعة.",
       },
       {
-        title: "كتب تفاعلية A1 → B2",
-        text: "23 كتاب و217 درس: تفريغ متزامن، مفردات، قواعد، وتمارين تُصحَّح فورًا.",
-      },
-      {
-        title: "ترينرز للمشتركين 24 ساعة",
-        text: "اسأل في أي وقت: ترينرز يتابعونك، وتصحيح فوري لكتابتك وكلامك يشرح لك كل خطأ بالعربي.",
-      },
-      {
-        title: "ترينر خاص بك",
-        text: "متابعة شخصية، مراجعة واجباتك وتسجيلاتك، ورسائل مباشرة.",
-      },
-      {
-        title: "جلسة محادثة مع الترينر",
-        text: "12 جلسة محادثة على 3 شهور (جلسة كل أسبوع) في باقات الترينر، محاكاة مقابلات عمل وفيزا، وأسئلة محادثة كثيرة للتدريب. تحجز ميعادك بنفسك.",
-      },
-      {
         title: "استوديو الشادوينج",
         text: "استمع إلى الجملة من الفيديو، سجّل صوتك، وخذ تقييم نطق كلمة بكلمة.",
-      },
-      {
-        title: "واجبات وتذكير",
-        text: "واجب بعد كل درس بموعد تسليم، والمنصة تذكّرك إذا تأخّرت.",
-      },
-      {
-        title: "امتحانات بنظام جوته وtelc",
-        text: "Lesen, Hören, Schreiben, Sprechen بوقت ودرجات. لن تتجاوز مستوى قبل أن تنجح.",
-      },
-      {
-        title: "شهادات تلقائية",
-        text: "شهادة لكل مستوى بلوجو dabei Deutsch ورقم تحقق، تضعها في الـ CV وLinkedIn.",
       },
       {
         title: "فلاش كاردز بالتكرار المتباعد",
         text: "تكرر الكلمات التي تنساها أكثر حتى تثبت.",
       },
       {
-        title: "فرص عمل",
-        text: "CV وخطاب دافع بالألماني، تدريب مقابلات، وفرص من شركائنا.",
-      },
-      {
-        title: "سفر وجالية عربية",
-        text: "خطوات السفر والأوراق، أول أيامك في ألمانيا، والجالية العربية هناك.",
+        title: "شهادات تلقائية",
+        text: "شهادة لكل مستوى بلوجو dabei Deutsch ورقم تحقق، تضعها في الـ CV وLinkedIn.",
       },
     ],
     levels: {
@@ -102,11 +70,11 @@ export const HOME_TEXTS = {
       },
       {
         title: "اختر أو صمّم باقتك",
-        text: "ونفعّل حسابك في نفس اليوم.",
+        text: "وادفع بالطريقة التي تناسب بلدك، ونفعّل حسابك بعد مراجعة التحويل.",
       },
       {
-        title: "تعلّم مع ترينرز وجلسات كلام",
-        text: "دروس، واجبات، شادوينج، وجلسة كلام.",
+        title: "ذاكر يومًا بيوم",
+        text: "دروس وواجبات وكتب وألعاب، وجلسات مباشرة في باقات المدرّب.",
       },
       {
         title: "امتحن وخذ شهادتك",
@@ -169,16 +137,16 @@ export const HOME_TEXTS = {
     },
     welcome: {
       title: "أهلاً بك في dabei Deutsch 👋",
-      text: "هل نبدأ بالطريقة الصحيحة؟ خذ اختبار تحديد المستوى المجاني (55 دقيقة بحد أقصى)، والترينر المعتمد سيرسل لك تقريرك وشهادتك، ويمكنك أن تجرّب أول وحدة A1.1 مجانًا.",
+      text: "هل نبدأ بالطريقة الصحيحة؟ خذ اختبار تحديد المستوى المجاني (55 دقيقة بحد أقصى)، وستحصل على تقرير بمستواك في كل مهارة، ويمكنك أن تجرّب أول وحدة A1.1 مجانًا.",
       test: "ابدأ الاختبار",
       skip: "تخطّي – سأجريه لاحقًا",
     },
   },
   en: {
     hero: {
-      pill: "A1 → C1 · Real trainers + speaking sessions",
+      pill: "A1 to C1 · on your own or with a trainer",
       title: "Learn German for real… and keep going until you make it",
-      sub: "Lessons built on real videos from Germany, trainers who follow you 24/7, homework with instant feedback, weekly speaking sessions, interview simulations, Goethe/telc-style exams and a certificate.",
+      sub: "Lessons built on real videos from Germany, a clear plan for every day, instant feedback on your homework, and practice for interviews and exams in Goethe and telc format. With a trainer package: a trainer who reviews your writing and speaking, and live speaking sessions.",
       test: "Take the free placement test",
       packages: "See packages",
       chapter: "Try a full chapter free",
@@ -187,7 +155,7 @@ export const HOME_TEXTS = {
     features: {
       eyebrow: "Why dabei Deutsch?",
       title: "A complete system that gets you there – not just a course",
-      lead: "Learn, practise, get corrected, speak, take exams and earn a certificate – with trainers following you step by step.",
+      lead: "Learn, practise, speak, take exams – and every mistake is explained. In the trainer packages a trainer follows you step by step.",
     },
     featureList: [
       {
@@ -195,48 +163,16 @@ export const HOME_TEXTS = {
         text: "Lessons built on real videos of people in Germany – not artificial textbook dialogues.",
       },
       {
-        title: "Interactive books A1 → B2",
-        text: "23 books, 217 lessons: synced transcripts, vocabulary, grammar and self-correcting exercises.",
-      },
-      {
-        title: "Trainers for subscribers, 24/7",
-        text: "Ask any time: trainers follow up with you, and your writing and speaking get instant feedback with every mistake explained.",
-      },
-      {
-        title: "Your personal trainer",
-        text: "Personal follow-up, review of your homework and recordings, direct messages.",
-      },
-      {
-        title: "Speaking sessions with your trainer",
-        text: "12 speaking sessions over 3 months (one a week) in the trainer packages, job and visa interview simulations, and lots of speaking questions to practise. Book your own time.",
-      },
-      {
         title: "Shadowing studio",
         text: "Hear the sentence, record yourself and get word-by-word pronunciation feedback.",
-      },
-      {
-        title: "Homework & reminders",
-        text: "Homework after every lesson with deadlines and reminders if you fall behind.",
-      },
-      {
-        title: "Goethe & telc-style exams",
-        text: "Lesen, Hören, Schreiben, Sprechen – timed and scored. You only move on once you pass.",
-      },
-      {
-        title: "Automatic certificates",
-        text: "A certificate for each level with a verification ID – add it to your CV and LinkedIn.",
       },
       {
         title: "Spaced-repetition flashcards",
         text: "Repeats the words you forget most until they stick.",
       },
       {
-        title: "Job opportunities",
-        text: "German CV and cover letter, interview training and openings from partners.",
-      },
-      {
-        title: "Moving & Arab community",
-        text: "Visa steps and paperwork, your first days in Germany, and the Arab community there.",
+        title: "Automatic certificates",
+        text: "A certificate for each level with a verification ID – add it to your CV and LinkedIn.",
       },
     ],
     levels: {
@@ -276,11 +212,11 @@ export const HOME_TEXTS = {
       },
       {
         title: "Pick or build your package",
-        text: "We activate your account the same day.",
+        text: "Pay the way that suits your country; we activate your account once the transfer is checked.",
       },
       {
-        title: "Learn with trainers and speaking sessions",
-        text: "Lessons, homework, shadowing and speaking sessions.",
+        title: "Study day by day",
+        text: "Lessons, homework, books and games, plus live sessions in the trainer packages.",
       },
       {
         title: "Pass and get certified",
@@ -343,16 +279,16 @@ export const HOME_TEXTS = {
     },
     welcome: {
       title: "Welcome to dabei Deutsch 👋",
-      text: "Let's start right: take the free placement test (55 minutes at most). A certified trainer sends you your report and certificate – and you can try the first unit (A1.1) for free.",
+      text: "Let's start right: take the free placement test (55 minutes at most). You get a report with your level in every skill – and you can try the first unit (A1.1) for free.",
       test: "Start the test",
       skip: "Skip – I'll do it later",
     },
   },
   de: {
     hero: {
-      pill: "A1 → C1 · Echte Trainer + Sprechstunden",
+      pill: "A1 bis C1 · allein oder mit Trainer",
       title: "Deutsch lernen – richtig. Und dranbleiben, bis du es schaffst",
-      sub: "Lektionen mit echten Videos aus Deutschland, Trainer, die dich rund um die Uhr begleiten, Hausaufgaben mit Sofortkorrektur, wöchentliche Sprechstunden, Interview-Simulationen, Prüfungen im Goethe-/telc-Format und Zertifikat.",
+      sub: "Lektionen mit echten Videos aus Deutschland, ein klarer Plan für jeden Tag, Sofortkorrektur deiner Hausaufgaben und Training für Gespräche und Prüfungen im Format Goethe und telc. In den Paketen mit Trainer: jemand, der dein Schreiben und Sprechen prüft, und Live-Sprechstunden.",
       test: "Kostenlos einstufen",
       packages: "Pakete ansehen",
       chapter: "Ein Kapitel gratis testen",
@@ -361,7 +297,7 @@ export const HOME_TEXTS = {
     features: {
       eyebrow: "Warum dabei Deutsch?",
       title: "Ein komplettes System, das dich ans Ziel bringt",
-      lead: "Lernen, üben, korrigieren lassen, sprechen, Prüfung ablegen, Zertifikat bekommen – mit Trainern, die dich Schritt für Schritt begleiten.",
+      lead: "Lernen, üben, sprechen, Prüfungen ablegen – und jeder Fehler wird erklärt. In den Paketen mit Betreuung begleitet dich ein Trainer Schritt für Schritt.",
     },
     featureList: [
       {
@@ -369,48 +305,16 @@ export const HOME_TEXTS = {
         text: "Lektionen mit echten Videos von Menschen in Deutschland – keine künstlichen Lehrbuchdialoge.",
       },
       {
-        title: "Interaktive Bücher A1 → B2",
-        text: "23 Bücher, 217 Lektionen: Transkript, Wortschatz, Grammatik und Übungen mit Sofort-Korrektur.",
-      },
-      {
-        title: "Trainer für Abonnenten rund um die Uhr",
-        text: "Frag jederzeit: Trainer begleiten dich, und Schreiben und Sprechen bekommen Sofortkorrektur – jeder Fehler erklärt.",
-      },
-      {
-        title: "Dein persönlicher Trainer",
-        text: "Persönliche Betreuung, Korrektur deiner Aufgaben und Aufnahmen, Direktnachrichten.",
-      },
-      {
-        title: "Sprechstunden mit deinem Trainer",
-        text: "12 Sprechstunden in 3 Monaten, Simulationen von Job- und Visa-Interviews und viele Sprechfragen zum Üben. Termine buchst du selbst.",
-      },
-      {
         title: "Shadowing-Studio",
         text: "Satz hören, nachsprechen, aufnehmen – mit Wort-für-Wort-Bewertung.",
-      },
-      {
-        title: "Hausaufgaben & Erinnerungen",
-        text: "Hausaufgabe nach jeder Lektion mit Frist – und Erinnerung, wenn du hinterherhinkst.",
-      },
-      {
-        title: "Prüfungen wie Goethe & telc",
-        text: "Lesen, Hören, Schreiben, Sprechen mit Zeit und Punkten. Weiter erst nach Bestehen.",
-      },
-      {
-        title: "Automatische Zertifikate",
-        text: "Zertifikat je Niveau mit Prüfnummer – für Lebenslauf und LinkedIn.",
       },
       {
         title: "Karteikarten mit Wiederholungssystem",
         text: "Wiederholt die Wörter, die du vergisst, bis sie sitzen.",
       },
       {
-        title: "Jobchancen",
-        text: "Lebenslauf und Anschreiben, Interviewtraining und Stellen von Partnern.",
-      },
-      {
-        title: "Ankommen & Community",
-        text: "Visum und Unterlagen, die ersten Tage in Deutschland und die arabische Community.",
+        title: "Automatische Zertifikate",
+        text: "Zertifikat je Niveau mit Prüfnummer – für Lebenslauf und LinkedIn.",
       },
     ],
     levels: {
@@ -450,11 +354,11 @@ export const HOME_TEXTS = {
       },
       {
         title: "Paket wählen oder bauen",
-        text: "Freischaltung am selben Tag.",
+        text: "Zahle, wie es in deinem Land passt; nach Prüfung der Überweisung schalten wir dich frei.",
       },
       {
-        title: "Lernen mit Trainern und Sprechstunden",
-        text: "Lektionen, Hausaufgaben, Shadowing, Sprechstunden.",
+        title: "Tag für Tag lernen",
+        text: "Lektionen, Hausaufgaben, Bücher und Spiele, dazu Live-Termine in den Paketen mit Betreuung.",
       },
       {
         title: "Bestehen und Zertifikat",
@@ -517,7 +421,7 @@ export const HOME_TEXTS = {
     },
     welcome: {
       title: "Willkommen bei dabei Deutsch 👋",
-      text: "Starte richtig: Mach den kostenlosen Einstufungstest (höchstens 55 Minuten). Eine zertifizierte Trainerin schickt dir Bericht und Zertifikat – und du kannst die erste Einheit (A1.1) gratis testen.",
+      text: "Starte richtig: Mach den kostenlosen Einstufungstest (höchstens 55 Minuten). Du bekommst einen Bericht mit deinem Niveau in jeder Fertigkeit – und du kannst die erste Einheit (A1.1) gratis testen.",
       test: "Test starten",
       skip: "Überspringen – später",
     },

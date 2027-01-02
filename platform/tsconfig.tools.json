@@ -6,5 +6,6 @@
   },
   "files": [],
   "include": ["scripts", "tests/unit", "*.config.ts", "src/edge/legacy.d.ts"],
+  "exclude": ["scripts/take-shots.ts"],
   "references": []
 }
