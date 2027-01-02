@@ -423,7 +423,7 @@ describe("extra lessons", () => {
     expect(tasks.map(({ lv }) => lv)).toEqual(["A2", "A2", "B1", "B1", "B2", "B2", "C1", "C1"]);
     for (const { id, src, model, words } of tasks) {
       expect(src?.ar, id).toMatch(/[\u0600-\u06FF]/);
-      expect(src?.en.length, id).toBeGreaterThan(100);
+      expect(src?.en?.length, id).toBeGreaterThan(100);
       expect(countWords(model), id).toBeGreaterThanOrEqual(words[0]);
       expect(countWords(model), id).toBeLessThanOrEqual(words[1]);
     }

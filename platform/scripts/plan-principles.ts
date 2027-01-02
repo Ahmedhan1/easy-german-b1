@@ -112,7 +112,7 @@ function courseFaults(name: string, days: PlanDay[]): string[] {
   const places = new Map<string, number[]>();
   for (const day of days)
     for (const step of stepsOf(day)) {
-      const extra = step.p && `${step.p[1]}/${step.p[2]}`;
+      const extra = step.p && (`${step.p[1]}/${step.p[2]}` as const);
       if (!extra || !extraLessons.has(extra)) continue;
       places.set(extra, [...(places.get(extra) ?? []), day.n]);
       if (isRequired(step) || day.n <= 14 || count([day], "test", "mock", "exam"))
