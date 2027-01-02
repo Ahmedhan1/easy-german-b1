@@ -9,7 +9,9 @@ let pass = 0, fail = 0; const ok = (n, c, x = "") => { c ? pass++ : fail++; cons
 const webp = (f) => { const b = fs.readFileSync(f); if (b.toString("ascii", 0, 4) !== "RIFF" || b.toString("ascii", 8, 12) !== "WEBP") return null;
   const k = b.toString("ascii", 12, 16); if (k === "VP8 ") return [b.readUInt16LE(26) & 0x3fff, b.readUInt16LE(28) & 0x3fff];
   if (k === "VP8L") { const v = b.readUInt32LE(21); return [(v & 0x3fff) + 1, ((v >> 14) & 0x3fff) + 1]; } if (k === "VP8X") return [1 + b.readUIntLE(24, 3), 1 + b.readUIntLE(27, 3)]; return null; };
-const files = [...J("listening").items.map((x) => "gen/" + x.id + ".webp"), ...J("speaking").units.map((u) => u.img || "gen/" + u.id + ".webp")];
+// a lesson without a picture of its own borrows one (platform/src/web/frame/lesson-pictures.ts)
+const BORROWED = Object.fromEntries([...fs.readFileSync(new URL("../../platform/src/web/frame/lesson-pictures.ts", import.meta.url), "utf8").matchAll(/"([\w-]+)": "([\w-]+)"/g)].map((m) => [m[1], m[2]]));
+const files = [...J("listening").items.map((x) => "gen/" + (BORROWED[x.id] || x.id) + ".webp"), ...J("speaking").units.map((u) => u.img || "gen/" + u.id + ".webp")];
 const bad = [], big = [];
 for (const f of files) { const p = IMG + f; if (!fs.existsSync(p)) { bad.push(f + " missing"); continue; } const d = webp(p); if (!d || (f.startsWith("gen/") || f.startsWith("scene/")) && (d[0] !== 768 || d[1] !== 512)) bad.push(f + " " + d); if (fs.statSync(p).size > 80 * 1024) big.push(f + " " + Math.round(fs.statSync(p).size / 1024) + " KB"); }
 ok(files.length + " Speaking/Listening pictures exist as 768×512 WebP", !bad.length, bad.slice(0, 5).join(", "));

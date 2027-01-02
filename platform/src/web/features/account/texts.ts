@@ -11,19 +11,23 @@ export const ACCOUNT_TEXTS = {
     signInTab: "تسجيل دخول",
     registerTab: "حساب جديد",
     login: "رقم الهاتف أو البريد الإلكتروني (أو اسم دخول الطفل)",
+    googleNotHere: "الدخول بجوجل لا يعمل داخل هذا التطبيق. افتح الصفحة في Chrome أو Safari، أو ادخل برقم هاتفك.",
     password: "كلمة المرور",
     signIn: "دخول",
     forgotLink: "نسيت كلمة المرور؟",
-    forgotTitle: "استرجاع كلمة المرور",
+    forgotTitle: "نرجّعك لحسابك",
     forgotIntro:
-      "اكتب البريد الإلكتروني أو رقم الهاتف المسجّل به، وسنرسل لك رابط على بريدك الإلكتروني تختار به كلمة مرور جديدة.",
-    forgotLogin: "البريد الإلكتروني أو رقم الهاتف",
-    forgotSend: "أرسل الرابط",
+      "اكتب رقم الهاتف أو البريد الإلكتروني المسجّل به. لو على حسابك بريد إلكتروني نرسل لك رابطًا عليه، ولو لا، يرسل لك فريقنا رابط دخول على واتساب.",
+    forgotLogin: "رقم الهاتف أو البريد الإلكتروني (أو اسم دخول الطفل)",
+    forgotSend: "أريد رابط دخول",
     forgotBack: "رجوع لتسجيل الدخول",
     forgotSent:
       "لو هذه البيانات عليها حساب ببريد إلكتروني، سيصلك رابط خلال دقائق. تأكّد من مجلد Spam أيضًا. الرابط يعمل ساعة.",
-    forgotUnavailable:
-      "استرجاع كلمة المرور بالبريد الإلكتروني غير متاح الآن. راسل الدعم الفني على واتساب ونعيّن لك كلمة مرور جديدة.",
+    forgotAsked: "وصل طلبك. لو هذه البيانات عليها حساب، يرسل لك فريقنا رابط الدخول على واتساب الرقم المسجّل في الحساب.",
+    askTeam: "ليس عندك بريد إلكتروني في الحساب، أو مستعجل؟ راسلنا على واتساب من رقمك المسجّل ونرسل لك رابط دخول.",
+    askTeamButton: "أرسل لي الرابط على واتساب",
+    askTeamMessage: (login: string) =>
+      `السلام عليكم، نسيت كلمة المرور وأحتاج رابط دخول لحسابي.\nبيانات الدخول: ${login}`,
     verificationFailed: "رابط هذا التأكيد انتهى أو استُخدم من قبل. ادخل حسابك وأرسل رابط جديد.",
     who: "الحساب لمن؟",
     student: "🎓 طالب",
@@ -34,8 +38,17 @@ export const ACCOUNT_TEXTS = {
     phone: "رقم الهاتف (واتساب)",
     phoneHint: "للدعم على واتساب ولترينرك. لن نشاركه مع أحد. باقي البيانات (تاريخ الميلاد…) تُطلب لاحقًا للشهادة فقط.",
     email: "البريد الإلكتروني (اختياري)",
+    emailHint: "لو نسيت كلمة المرور يصلك عليه رابط دخول.",
     newPassword: "كلمة مرور (8 حروف على الأقل)",
     register: "إنشاء الحساب",
+    known: "هذا الرقم أو البريد عليه حساب من قبل. ادخل به من هنا.",
+    wrong: {
+      first_name: "اكتب اسمك الأول.",
+      last_name: "اكتب اسم العائلة.",
+      phone: "اكتب رقم هاتفك كاملًا، مثل 01012345678، ولو خارج مصر ابدأ بكود الدولة، مثل \u2066+966\u2069.",
+      email: "البريد الإلكتروني ناقص. مثال: name@gmail.com، أو اترك الخانة فارغة.",
+      password: "كلمة المرور 8 حروف أو أرقام على الأقل.",
+    },
     trial:
       "أنشئ حسابًا مجاني في دقيقة (أو ادخل بحسابك / بجوجل) وجرّب أول وحدة A1.1 مجانًا: دروس وتمارين، وكتاب A1.1 التفاعلي.",
     or: "أو",
@@ -53,18 +66,26 @@ export const ACCOUNT_TEXTS = {
     signInTab: "Log in",
     registerTab: "Create account",
     login: "Mobile number or email (or the child's user name)",
+    googleNotHere:
+      "Google sign-in does not work inside this app. Open the page in Chrome or Safari, or use your mobile number.",
     password: "Password",
     signIn: "Log in",
     forgotLink: "Forgot your password?",
-    forgotTitle: "Reset your password",
-    forgotIntro: "Enter the email or mobile number of your account. We'll email you a link to choose a new password.",
-    forgotLogin: "Email or mobile number",
-    forgotSend: "Send the link",
+    forgotTitle: "Back into your account",
+    forgotIntro:
+      "Enter the mobile number or email of your account. If it has an email, we send a link there. If not, our team sends you a sign-in link on WhatsApp.",
+    forgotLogin: "Mobile number or email (or the child's user name)",
+    forgotSend: "Get a sign-in link",
     forgotBack: "Back to log in",
     forgotSent:
       "If an account with an email exists for this, a link is on its way. Check your spam folder too. The link is valid for one hour.",
-    forgotUnavailable:
-      "Password reset by email isn't available right now. Message support on WhatsApp and we'll set a new one.",
+    forgotAsked:
+      "We have your request. If there is an account for this, our team sends the sign-in link on WhatsApp to the number saved in the account.",
+    askTeam:
+      "No email in your account, or in a hurry? Message us on WhatsApp from your registered number and we send you a sign-in link.",
+    askTeamButton: "Send me the link on WhatsApp",
+    askTeamMessage: (login: string) =>
+      `Hello, I forgot my password and need a sign-in link for my account.\nMy login: ${login}`,
     verificationFailed: "This confirmation link has expired or was already used. Log in and send a new one.",
     who: "Who is the account for?",
     student: "🎓 Student",
@@ -77,8 +98,17 @@ export const ACCOUNT_TEXTS = {
     phoneHint:
       "For WhatsApp support and your trainer – we never share it. Certificate details (birth date …) are asked later, only when you need them.",
     email: "Email (optional)",
+    emailHint: "If you forget your password, we send a sign-in link there.",
     newPassword: "Password (min. 8 characters)",
     register: "Create account",
+    known: "This number or email already has an account. Log in with it here.",
+    wrong: {
+      first_name: "Enter your first name.",
+      last_name: "Enter your last name.",
+      phone: "Enter your full number, like 01012345678. Outside Egypt start with the country code, like +966.",
+      email: "This email is not complete. Example: name@gmail.com – or leave it empty.",
+      password: "The password needs at least 8 characters.",
+    },
     trial:
       "Create a free account in a minute (or log in / use Google) and try the first unit (A1.1) for free: lessons, exercises and the interactive A1.1 book.",
     or: "or",
@@ -96,19 +126,26 @@ export const ACCOUNT_TEXTS = {
     signInTab: "Einloggen",
     registerTab: "Konto erstellen",
     login: "Handynummer oder E-Mail (oder Benutzername des Kindes)",
+    googleNotHere:
+      "Die Google-Anmeldung geht in dieser App nicht. Öffne die Seite in Chrome oder Safari, oder nimm deine Handynummer.",
     password: "Passwort",
     signIn: "Einloggen",
     forgotLink: "Passwort vergessen?",
-    forgotTitle: "Passwort zurücksetzen",
+    forgotTitle: "Zurück in dein Konto",
     forgotIntro:
-      "Gib die E-Mail oder Handynummer deines Kontos ein. Wir schicken dir einen Link, um ein neues Passwort zu wählen.",
-    forgotLogin: "E-Mail oder Handynummer",
-    forgotSend: "Link senden",
+      "Gib die Handynummer oder E-Mail deines Kontos ein. Hat es eine E-Mail, schicken wir dir dorthin einen Link. Wenn nicht, schickt dir unser Team einen Anmeldelink per WhatsApp.",
+    forgotLogin: "Handynummer oder E-Mail (oder Benutzername des Kindes)",
+    forgotSend: "Anmeldelink anfordern",
     forgotBack: "Zurück zum Login",
     forgotSent:
       "Falls es dazu ein Konto mit E-Mail gibt, ist ein Link unterwegs. Schau auch im Spam-Ordner. Der Link gilt eine Stunde.",
-    forgotUnavailable:
-      "Zurücksetzen per E-Mail ist gerade nicht verfügbar. Schreib dem Support per WhatsApp – wir setzen ein neues Passwort.",
+    forgotAsked:
+      "Deine Anfrage ist da. Falls es dazu ein Konto gibt, schickt unser Team den Anmeldelink per WhatsApp an die Nummer im Konto.",
+    askTeam:
+      "Keine E-Mail im Konto, oder es eilt? Schreib uns per WhatsApp von deiner registrierten Nummer, dann schicken wir dir einen Anmeldelink.",
+    askTeamButton: "Link per WhatsApp schicken",
+    askTeamMessage: (login: string) =>
+      `Hallo, ich habe mein Passwort vergessen und brauche einen Anmeldelink für mein Konto.\nMein Login: ${login}`,
     verificationFailed:
       "Dieser Bestätigungslink ist abgelaufen oder wurde schon benutzt. Logge dich ein und fordere einen neuen an.",
     who: "Für wen ist das Konto?",
@@ -122,8 +159,17 @@ export const ACCOUNT_TEXTS = {
     phoneHint:
       "Für WhatsApp-Support und deinen Trainer – wir geben sie nie weiter. Angaben fürs Zertifikat (Geburtsdatum …) fragen wir erst später, wenn du sie brauchst.",
     email: "E-Mail (optional)",
+    emailHint: "Falls du dein Passwort vergisst, schicken wir dorthin einen Anmeldelink.",
     newPassword: "Passwort (mind. 8 Zeichen)",
     register: "Konto erstellen",
+    known: "Für diese Nummer oder E-Mail gibt es schon ein Konto. Hier damit einloggen.",
+    wrong: {
+      first_name: "Gib deinen Vornamen ein.",
+      last_name: "Gib deinen Nachnamen ein.",
+      phone: "Gib deine ganze Nummer ein, z. B. 01012345678. Außerhalb Ägyptens mit Ländervorwahl, z. B. +49.",
+      email: "Die E-Mail ist nicht vollständig. Beispiel: name@gmail.com – oder lass das Feld leer.",
+      password: "Das Passwort braucht mindestens 8 Zeichen.",
+    },
     trial:
       "Erstelle in einer Minute ein Gratis-Konto (oder logge dich ein / mit Google) – und teste die erste Einheit (A1.1) gratis: Lektionen, Übungen und das interaktive Buch A1.1.",
     or: "oder",

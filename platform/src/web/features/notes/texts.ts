@@ -62,6 +62,7 @@ export const NOTES_TEXTS = {
       active: ({ t }) => ["اشتراكك مفعّل", t],
       order: ({ q }) => ["طلبك يحتاج شيئًا منك", q],
       books: () => ["كتبك PDF جاهزة للتحميل"],
+      link: () => ["دخول إلى حسابك برابط من فريقنا", "لو لم تكن أنت، راسلنا واختر كلمة مرور جديدة من «حسابي»."],
     } as Record<string, NoticeText>,
   },
   en: {
@@ -128,6 +129,10 @@ export const NOTES_TEXTS = {
       active: ({ t }) => ["Your subscription is active", t],
       order: ({ q }) => ["Your order needs something from you", q],
       books: () => ["Your PDF books are ready to download"],
+      link: () => [
+        "Your account was opened with a link from our team",
+        "If that was not you, tell us and choose a new password under “My account”.",
+      ],
     } as Record<string, NoticeText>,
   },
   de: {
@@ -195,6 +200,10 @@ export const NOTES_TEXTS = {
       active: ({ t }) => ["Dein Abo ist aktiv", t],
       order: ({ q }) => ["Für deine Bestellung fehlt noch etwas", q],
       books: () => ["Deine PDF-Bücher sind bereit"],
+      link: () => [
+        "Dein Konto wurde mit einem Link unseres Teams geöffnet",
+        "Warst du das nicht? Sag uns Bescheid und wähle unter „Mein Konto“ ein neues Passwort.",
+      ],
     } as Record<string, NoticeText>,
   },
 };

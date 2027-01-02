@@ -26,8 +26,8 @@ import pronounce   # words and numbers the voices read wrongly
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PUB, OUT = os.path.join(ROOT, "public"), os.path.join(ROOT, "public", "voice")
-FAR = os.path.join(ROOT, "..", "05_digital", "scale", "voice")   # w, m, g, b (kids, C1): served by the books host, one site may only have 20,000 files
-mp3_of = lambda k: os.path.join(FAR if k[0] in "wmgb" else OUT, k + ".mp3")
+FAR = os.path.join(ROOT, "..", "05_digital", "scale", "voice")   # w, m, g, b (kids, C1) and s, n (the second woman and man): served by the books host, one site may only have 20,000 files
+mp3_of = lambda k: os.path.join(FAR if k[0] in "wmgbsn" else OUT, k + ".mp3")
 SRC = os.path.join(ROOT, "content", "learn")
 VOICES = os.environ.get("VOICES", "/opt/voices")
 MODEL = {"f": "de_DE-kerstin-medium", "h": "de_DE-thorsten-medium", "s": "supertonic:F2", "n": "supertonic:M3",

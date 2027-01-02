@@ -34,3 +34,19 @@ export async function verifyPassword(password: string, stored: string): Promise<
 
 export const needsUpgrade = (stored: string, iterations: number): boolean =>
   !stored.startsWith(`${PREFIX}$${iterations}$`);
+
+const isArabic = (code: number) => (code >= 0x0660 && code <= 0x0669) || (code >= 0x06f0 && code <= 0x06f9);
+const latinDigits = (text: string) =>
+  text.replace(/[\u0660-\u0669\u06F0-\u06F9]/g, (digit) => String(digit.charCodeAt(0) & 15));
+const arabicDigits = (text: string) => text.replace(/\d/g, (digit) => String.fromCharCode(0x0660 + Number(digit)));
+
+/**
+ * The same password as another keyboard writes it: a phone in Arabic types ٥ where a computer types 5, and a password
+ * copied from a chat brings a space along. At most two more tries, which count as one for the limits. Capital letters and
+ * everything else must be right.
+ */
+export function spellingsOf(password: string): string[] {
+  const trimmed = password.trim();
+  const hasArabic = [...trimmed].some((letter) => isArabic(letter.charCodeAt(0)));
+  return [...new Set([password, trimmed, hasArabic ? latinDigits(trimmed) : arabicDigits(trimmed)])].filter(Boolean);
+}

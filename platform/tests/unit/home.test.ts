@@ -5,8 +5,11 @@ import {
   builderTotal,
   categoriesOf,
   findableLevels,
+  inCategory,
   matchingPackages,
+  partsPrice,
   savingOf,
+  sharedFeatures,
 } from "../../src/web/features/home/packages";
 
 const offer = (id: string, price_new: number, rest: object = {}) => ({ id, name: id, price_new, ...rest });
@@ -32,11 +35,36 @@ describe("the packages on the home page", () => {
   });
   test("offer only levels and tabs that hold something", () => {
     expect(findableLevels(OFFERS)).toEqual(["A1", "A2", "B1", "C1"]);
-    expect(categoriesOf(OFFERS)).toEqual(["level", "bundle", "kids", "builder"]);
+    expect(categoriesOf(OFFERS)).toEqual(["bundle", "level", "kids", "builder"]);
     expect(categoriesOf([])).toEqual(["builder"]);
   });
   test("show a saving only when there is one", () => {
     expect(OFFERS.slice(0, 2).map(savingOf)).toEqual([33, 0]);
+  });
+});
+
+describe("the bundles", () => {
+  const trainer = { trainer: true, sessions: 12 };
+  const one = offer("one", 4000, { category: "bundle", ent: { pick: ["A1", "A2"], ...trainer } });
+  const c1 = offer("c1", 2000, { category: "level", ent: { levels: ["C1"], sessions: 0 } });
+  const large = (price: number, rest: object = {}) =>
+    offer("large", price, { highlight: 1, ent: { levels: ["A1", "A2", "C1"], ...trainer, sessions: 24, ...rest } });
+
+  test("come with the highlighted one first, then from the largest to the smallest", () => {
+    const offers = [one, offer("two", 9000), large(7000), c1];
+    expect(inCategory(offers, "bundle").map(({ id }) => id)).toEqual(["large", "two", "one"]);
+  });
+  test("name the price of their levels one by one only when that is true", () => {
+    expect(partsPrice([one, c1], large(8000))).toBe(10_000);
+    expect(partsPrice([one, c1], large(10_000))).toBe(0);
+    expect(partsPrice([one], large(8000)), "a level nobody can buy alone").toBe(0);
+    expect(partsPrice([one, c1], large(8000, { sessions: 20 })), "fewer sessions than the parts").toBe(0);
+    expect(partsPrice([one, c1], one)).toBe(0);
+  });
+  test("say what all have in common once", () => {
+    const withLines = (...en: string[]) => offer("x", 1, { features: { en } });
+    expect(sharedFeatures([withLines("a", "b"), withLines("b", "c")], "en")).toEqual(["b"]);
+    expect(sharedFeatures([withLines("a")], "en")).toEqual([]);
   });
 });
 

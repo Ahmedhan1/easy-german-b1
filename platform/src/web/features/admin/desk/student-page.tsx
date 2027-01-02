@@ -4,6 +4,7 @@ import type { AdminHost } from "../../../admin/host";
 import { AppButton, appButton } from "../../../app/ui";
 import { whatsappLink } from "../../../lib/whatsapp";
 import { openAsStudent } from "../open-as-student";
+import { SignInLinkButton } from "../sign-in-links";
 import { DayTab } from "./day-tab";
 import { HomeworkTab } from "./homework-tab";
 import { MessagesTab } from "./messages-tab";
@@ -117,6 +118,7 @@ function Header({ host, student, tab, open }: Pick<TabProps, "host" | "student" 
             واتساب
           </a>
         )}
+        <SignInLinkButton host={host} id={user.id} />
       </div>
       <div role="tablist" className="tb mt-2 flex gap-1.5 overflow-x-auto [scrollbar-width:none] max-[861px]:flex-wrap">
         {TABS.map((name) => {

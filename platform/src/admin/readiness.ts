@@ -78,10 +78,7 @@ export function readinessOf(rows: RowsOf<ReturnType<typeof readinessQueries>>, c
   const saved = <T>(key: string) => parseJson<T>(settingRows.find((row) => row.key === key)?.value);
   const { shop } = parseSettings(settingRows);
   const { handle, phone, link } = shop.instapay;
-  // until the team changes it, the launch offer runs without an end
-  const offer = settingRows.some(({ key }) => key === "flash")
-    ? saved<{ active?: boolean; ends_at?: string }>("flash")
-    : { active: true, ends_at: "" };
+  const offer = saved<{ active?: boolean; ends_at?: string }>("flash");
   const list = faults.map(({ k, v }) => `${k.slice("err:".length)} (${reasonOf(v)})`).join("، ");
   const hints: [boolean, Hint["level"], string][] = [
     [faults.length > 0, "warn", `أعطال قصيرة في آخر 24 ساعة: ${list}`],

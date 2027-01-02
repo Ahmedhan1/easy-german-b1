@@ -3238,9 +3238,9 @@ function courseMap(F, lv, sec) {
   const M = Array.from({ length: n }, (_, i) => ({ w: i + 1, items: /** @type {CItem[]} */ ([]) }));
   const wkOf = (/** @type {number} */ j, /** @type {number} */ m, hw = 0) => hw ? (j < n ? j : Math.min(n - 1, Math.floor(((j - n) * n) / Math.max(1, m - n)))) : Math.min(n - 1, Math.floor((j * n) / Math.max(1, m)));
   const add = (/** @type {number} */ w, /** @type {string} */ k, /** @type {any} */ id, /** @type {any} */ t, /** @type {any[]} */ go, o = {}) => M[w].items.push({ k, id: String(id), t: String(t || ""), go, r: CRANK[k] + (/** @type {any} */ (o).opt ? 8 : 0), ...o });
-  const of = (/** @type {string} */ f, /** @type {string} */ key) => /** @type {any[]} */ (((F[f] || {})[key]) || []).filter((x) => x && x.lv === lv);
+  const of = (/** @type {string} */ f, /** @type {string} */ key) => /** @type {any[]} */ (((F[f] || {})[key]) || []).filter((x) => x && x.lv === lv && !x.xt);   // xt: extra practice, in no week
   const rd = has("read") ? of("reading", "texts") : [], hr = has("hear") ? of("listening", "items") : [], wr = has("write") ? of("writing", "tasks") : [];
-  const sp = has("speak") ? of("speaking", "units").filter((u) => u.t) : [], gr = has("gram") ? of("grammar", "topics").filter((g) => !g.xt) : [], fn = has("fun") ? of("fun", "items") : [];
+  const sp = has("speak") ? of("speaking", "units").filter((u) => u.t) : [], gr = has("gram") ? of("grammar", "topics") : [], fn = has("fun") ? of("fun", "items") : [];
   const ts = has("prep") ? /** @type {any[]} */ ((((F.exams || {}).tests || {})[lv]) || []) : [];
   gr.forEach((g, j) => add(wkOf(j, gr.length), "gram", g.id, g.de, ["gram", lv, g.id]));
   rd.forEach((t, j) => { const w = wkOf(j, rd.length, 1), opt = j >= n;
@@ -4503,7 +4503,7 @@ async function studentApi(req, env, p, ctx) {
     let d; try { const b0 = await body(req, 1200000); if (b0.uid && int(b0.uid) !== int(u.id)) return json({ ok: false, error: "account" }, 409); d = b0.data; } catch { return json({ ok: false, error: "too large" }, 413); }   // a page of another account that is still open never writes here
     if (!d || typeof d !== "object" || Array.isArray(d)) return json({ ok: false }, 400);
     if (u._view) return json({ ok: true, updated: Date.now() });   // the team looks at the platform as this student: answered, nothing is stored
-    let keep = /** @type {Record<string, any>} */ ({}); for (const k of ["read", "test", "write", "fun", "words", "days", "srs", "dict", "speak", "hear", "beruf", "goal", "gram", "voc", "mock", "hire", "kids", "bm", "book", "plan"]) if (d[k] != null) keep[k] = d[k];
+    let keep = /** @type {Record<string, any>} */ ({}); for (const k of ["read", "test", "write", "fun", "words", "days", "srs", "dict", "speak", "hear", "beruf", "goal", "gram", "voc", "mock", "hire", "kids", "bm", "book", "plan", "rw"]) if (d[k] != null) keep[k] = d[k];
     await learnTable(DB); await activityTable(DB);
     const sent = JSON.stringify(keep);
     // two devices (or two tabs) may save in the same moment: the record is written only when it is still the one that was read, otherwise read and joined again

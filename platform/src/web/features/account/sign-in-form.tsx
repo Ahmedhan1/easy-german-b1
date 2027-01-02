@@ -1,26 +1,22 @@
 import { Button } from "../../components/button";
 import { Field } from "../../components/field";
+import { PasswordField } from "../../components/password-field";
 import { type ApiResult, post } from "../../lib/api";
 import { onSubmit } from "../../lib/form";
 import { useLanguage, useTexts } from "../../lib/language";
-import { useSiteConfig } from "../../lib/site-config";
-import { whatsappLink } from "../../lib/whatsapp";
 import { ACCOUNT_TEXTS } from "./texts";
 
 interface SignInFormProps {
   /** The forms stay in the page, so nothing typed is lost when the visitor switches between them. */
   hidden: boolean;
   onResult: (result: ApiResult) => void;
-  onForgot: () => void;
-  /** Password reset by mail is switched off: show how to reach support instead. */
-  resetUnavailable: boolean;
+  /** With what stands in the field for the name, so that nobody types it again. */
+  onForgot: (login: string) => void;
 }
 
-export function SignInForm({ hidden, onResult, onForgot, resetUnavailable }: SignInFormProps) {
+export function SignInForm({ hidden, onResult, onForgot }: SignInFormProps) {
   const texts = useTexts(ACCOUNT_TEXTS);
-  const { language, localize } = useLanguage();
-  const { config } = useSiteConfig();
-  const support = config?.phones?.support?.[0]?.number;
+  const { language } = useLanguage();
   return (
     <form
       id="fL"
@@ -28,39 +24,34 @@ export function SignInForm({ hidden, onResult, onForgot, resetUnavailable }: Sig
       method="post"
       onSubmit={onSubmit(async (fields) => onResult(await post("/api/auth/login", fields, language)))}
     >
-      <Field id="lLoginI" label={texts.login} name="login" required autoComplete="username" latin />
       <Field
-        id="lPwI"
-        label={texts.password}
-        name="password"
-        type="password"
+        id="lLoginI"
+        label={texts.login}
+        name="login"
         required
-        autoComplete="current-password"
+        autoComplete="username"
+        autoCapitalize="none"
+        autoCorrect="off"
+        spellCheck={false}
+        latin
       />
+      <PasswordField id="lPwI" label={texts.password} name="password" required autoComplete="current-password" />
       <Button id="bL" type="submit" variant="navy" className="mt-4 min-h-12 w-full">
         {texts.signIn}
       </Button>
       <p className="mt-2.5 text-sm">
-        <button id="fgLink" type="button" onClick={onForgot} className="cursor-pointer underline max-[901px]:min-h-11">
+        <button
+          id="fgLink"
+          type="button"
+          onClick={({ currentTarget }) => {
+            const login = currentTarget.form?.elements.namedItem("login");
+            onForgot(login instanceof HTMLInputElement ? login.value : "");
+          }}
+          className="min-h-11 cursor-pointer font-semibold underline"
+        >
           {texts.forgotLink}
         </button>
       </p>
-      {resetUnavailable && (
-        <p className="mt-3.5 text-sm text-muted">
-          {texts.forgotUnavailable}{" "}
-          {support && (
-            <a
-              href={whatsappLink(support, localize(config?.wa_ask))}
-              target="_blank"
-              rel="noopener"
-              dir="ltr"
-              className="font-latin underline"
-            >
-              {support}
-            </a>
-          )}
-        </p>
-      )}
     </form>
   );
 }

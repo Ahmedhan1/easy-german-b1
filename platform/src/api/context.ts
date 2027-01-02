@@ -17,8 +17,10 @@ import { addToTotal, forgetOldUses } from "../shared/rate-limit";
 export interface Env extends AiEnv, MailEnv {
   DB: D1Database;
   SECRET: string;
-  /** "keep": the cookie of the old site is still handed out next to the new one, so a way back signs nobody out. */
+  /** "keep": the cookie of the old site is still handed out next to the new one, for a site with the same SECRET. */
   LEGACY_COOKIES: "keep" | "drop";
+  /** Address of the old site while it has a SECRET of its own: it vouches for the cookies it signed (auth/old-site.ts). */
+  OLD_SITE?: string;
   UPLOADS: R2Bucket;
   /** JSON with the account for transfers from abroad. */
   USD_BANK_JSON?: string;

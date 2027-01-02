@@ -89,7 +89,8 @@ test("the notifications say the same as before in every language", () => {
     runInNewContext(code, { ...context, document });
     const old = context.window.DDFix({ lang: language, dt: time }).T.k as Record<string, (d: object) => string[]>;
     const now = NOTES_TEXTS[language].notices;
-    expect(Object.keys(now).sort()).toEqual(Object.keys(old).sort());
+    // new since: somebody came in with a link of the team (account/mail-links.ts)
+    expect(Object.keys(now).sort()).toEqual([...Object.keys(old), "link"].sort());
     for (const [kind, text] of Object.entries(old))
       for (const one of data)
         expect([kind, ...(now[kind]?.(one, time) ?? []), ""].slice(0, 3).map(plain)).toEqual(

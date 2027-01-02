@@ -10,7 +10,7 @@ import type { Database } from "../db/client";
 import { familyAccounts, users } from "../db/schema";
 import { sendVerification } from "../mail/account-mail";
 import { anything, languageField, text } from "../shared/fields";
-import { failure } from "../shared/http";
+import { failure, json } from "../shared/http";
 import { timestamp } from "../shared/values";
 import {
   emailField,
@@ -55,9 +55,11 @@ export async function registerAccount(c: Context<Api>) {
   const isComplete = name.length >= 2 && phone.length >= SHORTEST_PHONE && password.length >= SHORTEST_PASSWORD;
   if (!isComplete || (email && !isEmail(email))) return failure(INCOMPLETE[language], 400);
 
-  const isSame = or(inArray(users.phone, phoneForms(phone)), email ? eq(users.email, email) : undefined);
-  const [existing] = await db.select({ id: users.id }).from(users).where(isSame).limit(1);
-  if (existing) return failure(TAKEN[language], 409);
+  const taken = (by: "phone" | "email") => json({ ok: false, code: "taken", by, error: TAKEN[language] }, 409);
+  const phones = phoneForms(phone);
+  const isSame = or(inArray(users.phone, phones), email ? eq(users.email, email) : undefined);
+  const [existing] = await db.select({ phone: users.phone }).from(users).where(isSame).limit(1);
+  if (existing) return taken(phones.includes(existing.phone ?? "") ? "phone" : "email");
   const [first = "", ...others] = name.split(" ");
   const firstName = form.first_name || first;
   const isParent = form.kind === PARENT;
@@ -71,7 +73,7 @@ export async function registerAccount(c: Context<Api>) {
     db.insert(users).values(account).onConflictDoNothing().returning(),
     ...(isParent ? [newestIsParent(db)] : []),
   ]);
-  if (!added) return failure(TAKEN[language], 409);
+  if (!added) return taken("phone");
   if (email) {
     const newcomer = { id: added.id, email, emailVerified: 0, firstName: form.first_name, name };
     const mail = sendVerification(db, c.env, newcomer, lang);

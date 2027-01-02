@@ -296,7 +296,7 @@ Examples: Ich wohne seit drei Jahren hier. Er ist vor einer Woche gekommen. Als 
 ## What are the past participles of the most common irregular German verbs?
 Level A2 · Perfekt: unregelmäßige und trennbare Verben · https://dabeideutsch.com/en/grammar/a2-perfekt/
 
-Irregular verbs end in -en in the past participle and may change their vowel: finden → gefunden. Separable verbs put ge in the middle: angerufen. Verbs with be-, ver- or er- take no ge: verstanden.
+Irregular verbs mostly end in -en in the past participle and often change their vowel: finden → gefunden. Some end in -t: bringen → gebracht. Separable verbs put ge in the middle: angerufen. Verbs with be-, ver- or er- take no ge: verstanden.
 
 | Infinitive | Meaning | Perfekt |
 |---|---|---|
@@ -459,7 +459,7 @@ It is used for polite requests, wishes and advice. Most verbs use würde + infin
 | ihr | würdet | hättet | wärt | könntet |
 | sie / Sie | würden | hätten | wären | könnten |
 
-Examples: Ich würde gern reisen. Könnten Sie mir helfen? Wenn ich Geld hätte, würde ich ein Auto kaufen.
+Examples: Ich würde gern reisen. Ich könnte dir helfen. Wenn ich Geld hätte, würde ich ein Auto kaufen.
 
 ## When do you put zu before a German infinitive?
 Level A2 · Infinitiv mit zu · https://dabeideutsch.com/en/grammar/a2-infinitiv-zu/

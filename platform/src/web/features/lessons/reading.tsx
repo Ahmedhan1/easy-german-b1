@@ -304,7 +304,9 @@ function Lesson({ keeper, loaded, text }: { keeper: LessonKeeper; loaded: Loaded
           place={place}
           byServer={!!text.kx}
           keeper={keeper}
-          onScore={(score) => keeper.mark("read", text.id, Math.max(score, keeper.best("read", text.id) ?? 0))}
+          onScore={(score) =>
+            keeper.mark("read", text.id, Math.max(score, keeper.best("read", text.id) ?? 0), text.words)
+          }
         />
       </div>
     </>

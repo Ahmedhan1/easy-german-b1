@@ -380,6 +380,9 @@ async function askServer(place: LessonPlace, question: number, option: string, l
   return { right: !!answer.right, why: answer.x?.[language as keyof Explained] ?? answer.x?.en };
 }
 
+/** Questions in one second after the other: they are asked when the film is over. */
+const afterFilm = (stops: number[]) => stops.length > 1 && (stops.at(-1) ?? 0) - (stops[0] ?? 0) === stops.length - 1;
+
 function FilmPage({ keeper, loaded, film }: { keeper: LessonKeeper; loaded: LoadedFilms; film: Film }) {
   const { language } = useLanguage();
   const texts = useTexts(FILM_TEXTS);
@@ -451,7 +454,9 @@ function FilmPage({ keeper, loaded, film }: { keeper: LessonKeeper; loaded: Load
           </Player>
           {stops.length > 0 && (
             <div className="mt-2.5 mb-3.5 flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5">
-              <span className="text-muted">{texts.stops(stops.length)}</span>
+              <span className="text-muted">
+                {afterFilm(stops) ? texts.after(stops.length) : texts.stops(stops.length)}
+              </span>
               {asking.at < stops.length && !asking.isMissing && (
                 <AppButton variant="navy" id="vsNow" onClick={asking.ask}>
                   {texts.askNow}
@@ -464,6 +469,9 @@ function FilmPage({ keeper, loaded, film }: { keeper: LessonKeeper; loaded: Load
               <Eye aria-hidden className="size-4.5" /> {texts.whileWatching}
             </CardTitle>
             <p className="m-0">{film.task?.[language] ?? film.task?.en}</p>
+            <p className="mt-2 mb-0 text-[14px] text-muted">
+              <b>{texts.checkAlone}:</b> {texts.checkTask}
+            </p>
           </AppCard>
         </div>
         <div>

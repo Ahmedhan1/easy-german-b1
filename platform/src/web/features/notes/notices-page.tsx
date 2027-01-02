@@ -8,6 +8,7 @@ import {
   CircleCheck,
   FilePen,
   Goal,
+  KeyRound,
   type LucideIcon,
   Mail,
   PartyPopper,
@@ -45,6 +46,7 @@ const NOTICE_ICONS: Record<string, LucideIcon> = {
   active: PartyPopper,
   order: ReceiptText,
   books: BookOpen,
+  link: KeyRound,
 };
 export const WORK_ICONS: Record<WorkKind, LucideIcon> = {
   sub: FilePen,

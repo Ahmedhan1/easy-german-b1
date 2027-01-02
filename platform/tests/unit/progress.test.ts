@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { dayName, daysInARow, mergeProgress, type Progress } from "../../src/web/frame/progress-data";
+import {
+  countWords,
+  dayName,
+  daysInARow,
+  mergeProgress,
+  type Progress,
+  wordsThisWeek,
+} from "../../src/web/frame/progress-data";
 import { oldLines } from "./old-app";
 
 type Merge = (progress: Progress) => (saved: unknown) => void;
@@ -32,6 +39,7 @@ function someProgress(roll: () => number): Progress {
     ...some(["read", "test", "dict", "write", "speak", "hear", "gram", "voc", "mock", "beruf"], scores),
     ...some(["fun", "plan"], () => some(["x", "y", "z"], () => pick([0, 1]))),
     ...some(["days"], () => some(["2026-12-28", "2026-12-29"], score)),
+    ...some(["rw"], () => some(["2026-12-28/read/a", "2026-12-28/hear/b"], score)),
     ...some(["words"], () => some(["Haus", "gehen"], () => pick([0, ["", "a", "b"]]))),
     ...some(["srs"], () => some(["Haus", "gehen"], () => ({ b: score(), d: 1, ...(roll() < 0.7 && { t: score() }) }))),
     ...some(["bm"], () => some(["A1|read|x"], () => pick([0, { t: "x", go: ["read"], at: 1 }]))),
@@ -88,5 +96,23 @@ describe("the days in a row", () => {
     expect(daysInARow({ [ago(1)]: 1, [ago(2)]: 1 }, now)).toBe(2);
     expect(daysInARow({ [ago(2)]: 1 }, now)).toBe(0);
     expect(daysInARow(undefined, now)).toBe(0);
+  });
+});
+
+describe("the words read and heard in a week", () => {
+  it("counts a text once a week, from Monday to Sunday", () => {
+    const progress: Progress = {};
+    const day = (date: string) => new Date(`${date}T12:00:00`);
+    countWords(progress, "read", "a2-konzert", 200, day("2026-12-28"));
+    countWords(progress, "read", "a2-konzert", 200, day("2027-01-03"));
+    countWords(progress, "hear", "l-a2-kino", 150, day("2027-01-03"));
+    expect(wordsThisWeek(progress, day("2027-01-03"))).toEqual({ words: 350, texts: 2 });
+    expect(wordsThisWeek(progress, day("2027-01-04"))).toEqual({ words: 0, texts: 0 });
+  });
+
+  it("forgets what is older than two months", () => {
+    const progress: Progress = { rw: { "2026-10-05/read/old": 100 } };
+    countWords(progress, "read", "new", 100, new Date("2027-01-02T12:00:00"));
+    expect(Object.keys(progress.rw ?? {})).toEqual(["2026-12-28/read/new"]);
   });
 });

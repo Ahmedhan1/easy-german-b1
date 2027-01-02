@@ -108,6 +108,14 @@ jobs:
           echo "way back for damaged data:"; bunx wrangler d1 time-travel info dabei --config "$CONFIG" | grep -i bookmark | tee -a "$GITHUB_STEP_SUMMARY"
           curl -s -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "https://api.cloudflare.com/client/v4/zones/$ZONE/workers/routes" \
             | jq -e 'if .success then "routes: \([.result[] | "\(.pattern) -> \(.script)"])" else error("the token of this repository cannot read routes") end'
+      - name: The old site vouches for those who are signed in (reads only)
+        if: inputs.step != 'back'
+        run: |
+          old=$(sed -nE 's/^ *"OLD_SITE": "([^"]+)".*/\1/p' wrangler.production.jsonc); [ -n "$old" ]
+          for path in /api/me /api/admin/whoami; do
+            code=$(curl -s --max-time 20 -o "$RUNNER_TEMP/who.json" -w '%{http_code}' "$old$path"); echo "$old$path: $code"
+            [ "$code" = 401 ] && jq -e '.ok == false' "$RUNNER_TEMP/who.json" > /dev/null || { echo "::error::$old$path does not answer like the old site; everybody would have to sign in again"; exit 1; }
+          done
 
       - name: New tables and indexes
         if: inputs.step == 'prepare'
@@ -119,7 +127,7 @@ jobs:
         run: |
           bun scripts/keep-build.ts "$CONFIG"
           bunx wrangler deploy --config "$CONFIG" | grep -vi token | tail -5
-          # nobody can read the old SECRET, so the Worker gets one of its own, once: everybody signs in again one time
+          # nobody can read the old SECRET, so the Worker gets one of its own, once. Nobody signs in again: the old site vouches for its cookies (src/auth/old-site.ts)
           bunx wrangler secret list --config "$CONFIG" | grep -q '"SECRET"' || openssl rand -hex 32 | bunx wrangler secret put SECRET --config "$CONFIG" > /dev/null
       - name: Secrets of the Worker (names only)
         if: inputs.step == 'prepare' || inputs.step == 'open'

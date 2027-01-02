@@ -1,24 +1,20 @@
 import {
   ArrowRight,
   Award,
-  BookOpen,
-  Bot,
   BriefcaseBusiness,
   Film,
   HeartHandshake,
   Layers,
-  ListChecks,
   type LucideIcon,
   MapPin,
   Mic,
   Plane,
   Star,
   Target,
-  UserCheck,
-  Users,
 } from "lucide-react";
 import { buttonClass } from "../../components/button";
 import { PhoneCards } from "../../components/phone-cards";
+import { Question } from "../../components/question";
 import { SectionHead } from "../../components/section-head";
 import { localizedPath, useLanguage, useTexts } from "../../lib/language";
 import { useSiteConfig } from "../../lib/site-config";
@@ -27,7 +23,7 @@ import { HOME_TEXTS } from "./texts";
 
 const wrap = "mx-auto max-w-[1200px] px-[22px]";
 const threeColumns = "grid grid-cols-3 gap-5 max-[1021px]:grid-cols-2 max-[641px]:grid-cols-1";
-const card = "block min-w-0 rounded-[18px] border border-[#e1e6ef] bg-white p-[26px]";
+const card = "block min-w-0 rounded-[18px] border border-[#e1e6ef] bg-white p-[26px] max-[561px]:p-4";
 /** The flat gold button of the home page. */
 export const goldButton = (className = "") =>
   buttonClass({ variant: "gold", className: `shadow-[0_3px_0_#c98f00]! ${className}` });
@@ -39,33 +35,20 @@ const IconBox = ({ icon: Icon, colour = "bg-gold-soft text-[#8a5e00]" }: { icon:
 );
 const CardText = ({ title, text }: { title: string; text: string }) => (
   <>
-    <h3 className="mb-1.5 text-[19px]/[1.25] font-bold text-balance">{title}</h3>
-    <p className="text-[15.5px]/[1.65] text-muted">{text}</p>
+    <h3 className="mb-1.5 text-[19px]/[1.25] font-bold text-balance max-[561px]:text-base/[1.35]">{title}</h3>
+    <p className="text-[15.5px]/[1.65] text-muted max-[561px]:text-sm/[1.6]">{text}</p>
   </>
 );
 const lift = "transition hover:-translate-y-[3px] hover:shadow-menu";
 
-const FEATURE_ICONS: LucideIcon[] = [
-  Film,
-  BookOpen,
-  Bot,
-  UserCheck,
-  Users,
-  Mic,
-  ListChecks,
-  Target,
-  Award,
-  Layers,
-  BriefcaseBusiness,
-  Plane,
-];
+const FEATURE_ICONS: LucideIcon[] = [Film, Mic, Layers, Award];
 export function Features() {
   const texts = useTexts(HOME_TEXTS);
   return (
-    <section id="features" className="py-24">
+    <section id="features" className="pt-20">
       <div className={wrap}>
         <SectionHead {...texts.features} />
-        <div className={threeColumns}>
+        <div className="grid grid-cols-4 gap-5 max-[1021px]:grid-cols-2 max-[561px]:gap-2.5">
           {texts.featureList.map((feature, index) => (
             <div key={feature.title} className={`${card} ${lift}`}>
               <IconBox icon={FEATURE_ICONS[index] ?? Star} />
@@ -91,15 +74,15 @@ export function Levels() {
   const texts = useTexts(HOME_TEXTS);
   const { language } = useLanguage();
   return (
-    <section id="levels" className="py-24">
+    <section id="levels" className="py-20 max-[701px]:py-14">
       <div className={wrap}>
         <SectionHead {...texts.levels} />
-        <div className="grid grid-cols-5 gap-3.5 max-[1021px]:grid-cols-2 max-[561px]:grid-cols-1">
+        <div className="grid grid-cols-5 gap-3.5 max-[1021px]:grid-cols-2 max-[561px]:gap-2.5">
           {texts.levelList.map(({ name, text }, index) => (
             <a
               key={name}
               href={localizedPath(`/courses/${COURSE_LEVELS[index]?.toLowerCase()}/`, language)}
-              className={`flex min-h-[230px] flex-col rounded-[20px] p-[22px] text-white ${LEVEL_COLOURS[index]}`}
+              className={`flex min-h-[230px] flex-col rounded-[20px] p-[22px] text-white max-[561px]:min-h-0 max-[561px]:p-4 ${LEVEL_COLOURS[index]}`}
             >
               <span className="mb-2 font-latin text-[46px]/none font-black">{COURSE_LEVELS[index]}</span>
               <b>{name}</b>
@@ -110,7 +93,7 @@ export function Levels() {
             </a>
           ))}
         </div>
-        <ol className="mt-14 grid grid-cols-4 gap-5 max-[1021px]:grid-cols-2 max-[641px]:grid-cols-1">
+        <ol className="mt-14 grid grid-cols-4 gap-5 max-[1021px]:grid-cols-2 max-[561px]:mt-9 max-[561px]:gap-3.5">
           {texts.steps.map(({ title, text }, index) => (
             <li key={title}>
               <span
@@ -133,7 +116,7 @@ export function KidsCourse() {
   const { kids: texts } = useTexts(HOME_TEXTS);
   const { language } = useLanguage();
   return (
-    <section id="kids" className="pb-24">
+    <section id="kids" className="pb-20 max-[701px]:pb-14">
       <div className={wrap}>
         <div
           id="kidsBox"
@@ -181,10 +164,10 @@ export function ForWhom() {
   const texts = useTexts(HOME_TEXTS);
   const { language } = useLanguage();
   return (
-    <section id="who" className="bg-soft py-24">
+    <section id="who" className="bg-soft py-20 max-[701px]:py-14">
       <div className={wrap}>
         <SectionHead {...texts.who} />
-        <div className="grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-5">
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-5 max-[561px]:grid-cols-2 max-[561px]:gap-2.5">
           {GOALS.map(([icon, path], index) => (
             <a key={path} href={localizedPath(path, language)} className={`${card} ${lift}`}>
               <IconBox icon={icon} />
@@ -208,7 +191,7 @@ export function JobsAndTravel() {
     [Plane, config?.travel],
   ] as const;
   return (
-    <section id="extra" className="py-24">
+    <section id="extra" className="py-20 max-[701px]:py-14">
       <div className={`${wrap} grid grid-cols-2 gap-5 max-[641px]:grid-cols-1`}>
         {sections.map(
           ([icon, content], index) =>
@@ -230,7 +213,7 @@ export function Voices() {
   const voices = useSiteConfig().config?.testimonials;
   if (!voices?.length) return null;
   return (
-    <section id="voices" className="pb-24">
+    <section id="voices" className="pb-20 max-[701px]:pb-14">
       <div className={wrap}>
         <SectionHead title={texts.voices} />
         <div className={threeColumns}>
@@ -253,24 +236,12 @@ export function Questions() {
   const { localize } = useLanguage();
   const { config } = useSiteConfig();
   return (
-    <section id="faq" className="pb-24">
+    <section id="faq" className="pb-20 max-[701px]:pb-14">
       <div className="mx-auto max-w-[860px] px-[22px]">
         <SectionHead {...texts} />
         <div id="faqList">
           {config?.faqs?.map(({ q, a }) => (
-            <details
-              key={localize(q)}
-              className="group mb-2.5 rounded-[14px] border border-line bg-white px-[22px] py-[18px]"
-            >
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-3 font-semibold max-[901px]:min-h-11">
-                {localize(q)}
-                <span aria-hidden className="text-[22px]/none text-muted">
-                  <span className="group-open:hidden">+</span>
-                  <span className="hidden group-open:inline">–</span>
-                </span>
-              </summary>
-              <p className="mt-2.5 text-muted">{localize(a)}</p>
-            </details>
+            <Question key={localize(q)} question={localize(q)} answer={localize(a)} />
           ))}
         </div>
       </div>
@@ -293,12 +264,16 @@ export function Guides() {
   const texts = useTexts(HOME_TEXTS);
   const { language } = useLanguage();
   return (
-    <section id="guides" className="pb-24">
+    <section id="guides" className="pb-20 max-[701px]:pb-14">
       <div className={wrap}>
         <SectionHead title={texts.guides} />
-        <div className={threeColumns}>
+        <div className="grid grid-cols-3 gap-3 max-[1021px]:grid-cols-2">
           {GUIDES.map((path, index) => (
-            <a key={path} href={localizedPath(path, language)} className={`${card} font-semibold shadow-card`}>
+            <a
+              key={path}
+              href={localizedPath(path, language)}
+              className="flex min-h-11 items-center rounded-[14px] border border-line bg-white px-5 py-4 font-semibold max-[561px]:px-3.5 max-[561px]:py-3 max-[561px]:text-[14.5px]"
+            >
               {texts.guideList[index]}
             </a>
           ))}
@@ -313,7 +288,7 @@ export function Contact() {
   return (
     <section
       id="contact"
-      className="bg-deep bg-[radial-gradient(600px_300px_at_90%_0,rgb(242_183_5/0.15),transparent_60%)] py-24 text-white"
+      className="bg-deep bg-[radial-gradient(600px_300px_at_90%_0,rgb(242_183_5/0.15),transparent_60%)] py-20 max-[701px]:py-14 text-white"
     >
       <div className={wrap}>
         <SectionHead dark title={texts.title} lead={texts.lead} />

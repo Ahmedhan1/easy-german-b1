@@ -4,10 +4,19 @@ import type { Api, Env } from "../api/context";
 import { createDatabase, type Database } from "../db/client";
 import { patientDatabase } from "../db/patient";
 import type { Cookies } from "../shared/cookies";
-import { json } from "../shared/http";
+import { failure, json } from "../shared/http";
 import { type Auth, createAuth } from "./auth";
 import { type Account, saveIdentity } from "./identities";
-import { ADMIN_ID, legacySetCookie, REALMS, type Realm, readLegacyValue, type Session } from "./legacy-cookies";
+import {
+  ADMIN_ID,
+  forgetLegacyCookie,
+  legacySetCookie,
+  REALMS,
+  type Realm,
+  readLegacyValue,
+  type Session,
+} from "./legacy-cookies";
+import { spendOldCookie, vouchedFor } from "./old-site";
 
 /** Who is signed in with this browser: as a student, as a member of the team, or both. */
 export interface Sessions extends Partial<Record<Realm, Session>> {
@@ -61,31 +70,42 @@ async function readSession(env: Env, realm: Realm, request: Request, token: stri
   return { renewed, session: { realm, identity: session.userId, issuedAt: new Date(session.createdAt) } };
 }
 
-/** Opens a session for somebody who has proved who they are, and returns its cookies. */
-export async function openSession(
-  { env, var: { db } }: { env: Env; var: { db: Database } },
-  realm: Realm,
-  account: Account,
-  issuedAt = new Date(),
-): Promise<string[]> {
+interface Opener {
+  env: Env;
+  var: { db: Database };
+}
+async function startSession({ env, var: { db } }: Opener, realm: Realm, account: Account, issuedAt: Date) {
   const user = await saveIdentity(db, account);
-  if (!user) return [];
+  if (!user) return null;
   const response = await (await authOf(env, realm)).api.openSession({
     body: { user, issuedAt },
     headers: new Headers(),
     asResponse: true,
   });
+  return { identity: user.id, cookies: response.headers.getSetCookie() };
+}
+
+/** Opens a session for somebody who has proved who they are, and returns its cookies. */
+export async function openSession(c: Opener, realm: Realm, account: Account, issuedAt = new Date()): Promise<string[]> {
+  const session = await startSession(c, realm, account, issuedAt);
+  if (!session) return [];
+  const { SECRET, LEGACY_COOKIES } = c.env;
+  const { identity, cookies } = session;
+  // without a shared secret the old cookie may still name whoever used this browser before
   const old =
-    env.LEGACY_COOKIES === "keep" ? [await legacySetCookie(env.SECRET, { realm, identity: user.id, issuedAt })] : [];
-  return [...old, ...response.headers.getSetCookie()];
+    LEGACY_COOKIES === "keep"
+      ? await legacySetCookie(SECRET, { realm, identity, issuedAt })
+      : forgetLegacyCookie(realm);
+  return [old, ...cookies];
 }
 
 /** Ends the session of this browser, and returns the cookies that make the browser forget it. */
 export async function closeSession(
-  { env, req, var: { cookies } }: { env: Env; req: { raw: Request }; var: { cookies: Cookies } },
+  { env, req, var: { cookies, db } }: { env: Env; req: { raw: Request }; var: { cookies: Cookies; db: Database } },
   realm: Realm,
 ): Promise<string[]> {
-  const forgotten = [`${REALMS[realm].cookie}=; Path=/; Max-Age=0`];
+  const forgotten = [forgetLegacyCookie(realm)];
+  await spendOldCookie(env, db, realm, cookies.get(REALMS[realm].cookie) ?? "");
   if (!cookies.has(tokenCookie(realm))) return forgotten;
   const auth = await authOf(env, realm);
   const response = await auth.api.signOut({ headers: req.raw.headers, asResponse: true });
@@ -108,15 +128,20 @@ export const signedOutAnswer = async (c: Caller) => withCookies(json({ ok: true 
  * A browser that still holds only the cookie of the old site gets a session with the request every signed-in page starts
  * with. Only with that one: parallel requests would each open a session.
  */
-const ADOPTING_PATHS = new Set(["/api/me", "/api/admin/whoami"]);
+const OPENS: Record<Realm, string> = { student: "/api/me", staff: "/api/admin/whoami" };
+const ADOPTING_PATHS = new Set(Object.values(OPENS));
+
+/** The pages of the app ask this one again after a moment, and show what they know until then. */
+const NOT_SURE = { error: "try again in a moment", status: 503 } as const;
 
 /** Finds out who is signed in, for all routes. */
 export const readSessions = createMiddleware<Api>(async (c, next) => {
   const { env, req } = c;
-  const { cookies } = c.var;
+  const { cookies, db } = c.var;
   const sessions: Sessions = {};
   const adopted: Session[] = [];
   const first: string[] = [];
+  const opensPage = req.method === "GET" && ADOPTING_PATHS.has(req.path);
   for (const realm of realms) {
     const token = cookies.get(tokenCookie(realm));
     if (token !== undefined) {
@@ -125,17 +150,26 @@ export const readSessions = createMiddleware<Api>(async (c, next) => {
       first.push(...renewed);
       continue;
     }
-    const old = await readLegacyValue(env.SECRET, realm, cookies.get(REALMS[realm].cookie) ?? "");
+    const value = cookies.get(REALMS[realm].cookie);
+    if (!value) continue;
+    let old = await readLegacyValue(env.SECRET, realm, value);
+    if (!old && env.OLD_SITE) {
+      const word = await vouchedFor(env, db, req.header("CF-Connecting-IP") ?? "0", realm, value);
+      if (word.kind === "genuine") old = word.session;
+      else if (word.kind === "refused" && word.forget) first.push(forgetLegacyCookie(realm));
+      else if (word.kind === "unknown" && req.path === OPENS[realm]) return failure(NOT_SURE.error, NOT_SURE.status);
+    }
     if (!old) continue;
     sessions[realm] = old;
-    if (req.method === "GET" && ADOPTING_PATHS.has(req.path)) adopted.push(old);
+    if (opensPage) adopted.push(old);
   }
   c.set("sessions", sessions);
   await next();
-  // the old cookie is enough for this request; the new session can also begin with the next one
+  // the old cookie is enough for this request; the new session can also begin with the next one. It stays in the browser
+  // until the person signs out: after a way back to the old site they are still signed in there
   for (const { realm, identity, issuedAt } of c.res.ok ? adopted : []) {
     const account = identity === ADMIN_ID ? ADMIN_ID : Number(identity);
-    first.push(...(await openSession(c, realm, account, issuedAt).catch(() => [])));
+    first.push(...((await startSession(c, realm, account, issuedAt).catch(() => null))?.cookies ?? []));
   }
   if (!first.length) return;
   // what the route itself sets comes last, so that a sign-out is not undone

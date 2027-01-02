@@ -150,6 +150,7 @@ function Task({ keeper, level, task }: { keeper: LessonKeeper; level: string; ta
               {task.t}
             </p>
             {language === "ar" && <p className="text-muted">{task.ar}</p>}
+            {task.src && <Message source={task.src} />}
             <b>{texts.points}:</b>
             <ul lang="de" dir="ltr" className="de my-2 list-disc ps-6 text-left font-latin">
               {task.points.map((point) => (
@@ -189,6 +190,28 @@ function Task({ keeper, level, task }: { keeper: LessonKeeper; level: string; ta
         </div>
         <Answer keeper={keeper} level={level} task={task} field={field} text={text} onChange={change} />
       </div>
+    </>
+  );
+}
+
+/** The message to pass on, in the language of the page; the German page shows both. */
+function Message({ source }: { source: NonNullable<WritingTask["src"]> }) {
+  const { language } = useLanguage();
+  const texts = useTexts(WRITING_TEXTS);
+  const shown = language === "de" ? (["ar", "en"] as const) : [language];
+  return (
+    <>
+      <b>{texts.message}:</b>
+      {shown.map((one) => (
+        <blockquote
+          key={one}
+          lang={one}
+          dir={one === "ar" ? "rtl" : "ltr"}
+          className="mx-0 my-2 rounded-xl bg-[#fff8e6] px-3.5 py-3 text-start leading-[1.7] whitespace-pre-line"
+        >
+          {source[one]}
+        </blockquote>
+      ))}
     </>
   );
 }

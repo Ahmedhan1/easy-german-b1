@@ -18,7 +18,6 @@ test("a visitor finds a package and puts one together", async ({ page }) => {
   await expect(page.locator("#goalStatus")).toContainText("matching plans");
   await expect(page.locator("#pkGrid .pk").first()).toBeVisible();
 
-  await page.getByRole("button", { name: "Build your own" }).click();
   await page.locator("#builder").getByText("A1", { exact: true }).click();
   await page.locator("#builder").getByText("A2", { exact: true }).click();
   const order = await page.locator("#sum a").getAttribute("href");

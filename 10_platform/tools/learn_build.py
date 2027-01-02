@@ -19,32 +19,31 @@ WORD = re.compile(r"[A-Za-zÄÖÜäöüßé]+(?:-[A-Za-zÄÖÜäöüßé0-9]+)*"
 
 
 def read_lex():
-    lex, forms = [], {}
-    files = sorted(x for x in os.listdir(SRC) if x.startswith("lex") and x.endswith(".tsv"))
+    lex, forms, low = [], {}, {}   # low: lower-case fallback of a form; an entry written exactly so is stronger (weg – Weg, morgen – Morgen)
+    files = sorted((x for x in os.listdir(SRC) if x.startswith("lex") and x.endswith(".tsv")), key=lambda x: (int(re.match(r"lex(\d+)", x).group(1)), x))   # by number: as text lex10 came before lex1 and its special meanings won
     lines = [ln for f in files for ln in open(os.path.join(SRC, f), encoding="utf-8")]
     base = sum(1 for f in files[:6] for _ in open(os.path.join(SRC, f), encoding="utf-8"))   # lex1–lex6 keep their old behaviour
-    for n, ln in enumerate(lines, 1):
+    rows = list(enumerate(lines, 1))
+    for n, ln in [r for r in rows if not r[1].startswith("+")] + [r for r in rows if r[1].startswith("+")]:   # "+" lines last: their word may stand in any file
         if not ln.strip() or ln.startswith("#"): continue
         p = ln.rstrip("\n").split("\t")
         if p[0].startswith("+"):   # +lemma <TAB> more forms of a word that is already in the dictionary
             i = next((j for j, e in enumerate(lex) if e[0] == p[0][1:]), None)
             if i is None or len(p) != 2: sys.exit(f"lex.tsv line {n}: +lemma of a known word and its forms expected: {ln!r}")
             for f in [x.strip() for x in p[1].split(",") if x.strip()]:
-                for k in {f, f.lower()}: forms.setdefault(k, i)
+                forms.setdefault(f, i); low.setdefault(f.lower(), i)
             continue
         if len(p) != 5: sys.exit(f"lex.tsv line {n}: 5 columns expected, got {len(p)}: {ln!r}")
         lemma, other, gram, ar, en = (x.strip() for x in p)
         known = next((j for j, e in enumerate(lex) if e[0] == lemma), None)
         if known is not None and n > base:   # a later file lists a word again: only its new forms count
             for f in [x.strip() for x in other.split(",") if x.strip()]:
-                for k in {f, f.lower()}: forms.setdefault(k, known)
+                forms.setdefault(f, known); low.setdefault(f.lower(), known)
             continue
         i = len(lex); lex.append([lemma, gram, ar, en])
         for f in [lemma] + [x.strip() for x in other.split(",") if x.strip()]:
-            for k in {f, f.lower()}:
-                if k in forms and lex[forms[k]][0] != lemma and k == f: pass   # same form, two words: the first one wins
-                forms.setdefault(k, i)
-    return lex, forms
+            forms.setdefault(f, i); low.setdefault(f.lower(), i)   # same form, two words: the first one wins
+    return lex, {**low, **forms}
 
 
 def read_texts():
@@ -145,6 +144,13 @@ def main():
         assert all(a[0] < b[0] for a, b in zip(q, q[1:])) and all(len(set(x[2])) == 3 for x in q), k
         if k in keep: json.dump(q, open(os.path.join(VD, k + ".json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     print("videos with questions of their own:", len(os.listdir(VD)))
+    WT = {}   # films without them: a task for watching that the learner checks alone, and questions about the words of the lesson
+    for ln in open(os.path.join(SRC, "watch_tasks.txt"), encoding="utf-8"):
+        if ln.startswith("#") or not ln.strip(): continue
+        f = [x.strip() for x in ln.split("¦")]; assert len(f) == 7 and all(f), ln
+        WT.setdefault(f[0], []).append({"de": f[1], "ar": f[2], "en": f[3], "ck": {"de": f[4], "ar": f[5], "en": f[6]}})
+    assert list(WT) == ["A1", "A2", "B1", "B2", "C1"] and min(map(len, WT.values())) >= 6, {k: len(v) for k, v in WT.items()}
+    json.dump(WT, open(os.path.join(OUT, "..", "app", "watch.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     print("grammar.json ok:", len(G), "topics,", sum(len(g["q"]) for g in G), "exercises,", sum(len(g["v"]) for g in G), "videos,", sum(1 for g in G if not g["v"]), "without video")
     B = read_beruf(); json.dump(B, open(os.path.join(OUT, "beruf.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     print("beruf.json ok:", len(B["fields"]), "fields,", sum(len(f["units"]) for f in B["fields"]), "dialogues,", sum(len(f["w"]) for f in B["fields"]), "words")
@@ -294,6 +300,7 @@ def read_listen():
     who A=Name ; B=Name ; C=… ; D=…    A/C women, B/D men (the recorded voices), N narrator
     sit Arabic | English | German      the situation
     pre Arabic | English               a task before listening (what to listen for)
+    xt 1                               extra practice: in the library and in the daily plan, in no week of the course
     A: line …                          the lines in order
     W German | Arabic | English        key words and phrases
     Q question | right ; wrong ; wrong | Arabic | English   (the right option first, the app shuffles)"""
@@ -306,7 +313,8 @@ def read_listen():
                 i, lv, kind, t = [x.strip() for x in ln[3:].split(" | ")]
                 cur = {"id": i, "lv": lv, "kind": kind, "t": t, "who": {}, "lines": [], "words": [], "q": []}; items.append(cur); continue
             if cur is None: sys.exit(where + ": @h first")
-            if ln.startswith("who "): cur["who"] = dict(x.strip().split("=", 1) for x in ln[4:].split(" ; "))
+            if ln == "xt 1": cur["xt"] = 1
+            elif ln.startswith("who "): cur["who"] = dict(x.strip().split("=", 1) for x in ln[4:].split(" ; "))
             elif ln.startswith("sit "): a = [x.strip() for x in ln[4:].split(" | ")]; cur["sit"] = {"ar": a[0], "en": a[1], "de": a[2]}
             elif ln.startswith("pre "): a = [x.strip() for x in ln[4:].split(" | ")]; cur["pre"] = {"ar": a[0], "en": a[1]}
             elif ln.startswith("W "): cur["words"].append([x.strip() for x in ln[2:].split(" | ")])

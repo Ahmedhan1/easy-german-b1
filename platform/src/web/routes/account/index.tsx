@@ -3,7 +3,7 @@ import { Check } from "lucide-react";
 import { useState } from "react";
 import { Message, type Notice } from "../../components/message";
 import { destinationAfterSignIn } from "../../features/account/destination";
-import { ForgotPasswordForm } from "../../features/account/forgot-password-form";
+import { ForgotPasswordForm, type ForgotResult } from "../../features/account/forgot-password-form";
 import { GoogleSignIn } from "../../features/account/google-sign-in";
 import { type AccountKind, RegisterForm } from "../../features/account/register-form";
 import { SignInForm } from "../../features/account/sign-in-form";
@@ -44,7 +44,6 @@ function AccountPage() {
   const { config } = useSiteConfig();
   const [view, setView] = useState<View>(startsWithRegister ? "register" : "sign-in");
   const [kind, setKind] = useState<AccountKind>(asParent ? "parent" : "student");
-  const [resetUnavailable, setResetUnavailable] = useState(false);
   const [notice, setNotice] = useState<Notice | null>(
     query.get("verify") === "failed" ? { tone: "error", text: texts.verificationFailed } : null,
   );
@@ -57,15 +56,15 @@ function AccountPage() {
     if (result.ok) location.replace(destinationAfterSignIn(location.search, result.family));
     else setNotice({ tone: "error", text: result.error ?? "…" });
   };
-  const afterForgot = (result: ApiResult) => {
-    if (result.ok) {
-      setNotice({ tone: "success", text: texts.forgotSent });
-    } else if (result.code === "nomail") {
-      setResetUnavailable(true);
-      show("sign-in");
-    } else {
-      setNotice({ tone: "error", text: result.error ?? "…" });
-    }
+  /** Takes what was typed in one form along to another one. */
+  const showWith = (next: View, field: string, login: string) => {
+    show(next);
+    const input = document.getElementById(field) as HTMLInputElement | null;
+    if (input && login) input.value = login;
+  };
+  const afterForgot = (result: ForgotResult) => {
+    const sent = result.mail ? texts.forgotSent : texts.forgotAsked;
+    setNotice(result.ok ? { tone: "success", text: sent } : { tone: "error", text: result.error ?? "…" });
   };
 
   const tab = (id: string, target: "sign-in" | "register", label: string) => (
@@ -107,16 +106,7 @@ function AccountPage() {
               {texts.trial}
             </div>
           )}
-          <SignInForm
-            hidden={view !== "sign-in"}
-            onResult={enter}
-            onForgot={() => show("forgot")}
-            resetUnavailable={resetUnavailable}
-          />
-          <ForgotPasswordForm hidden={view !== "forgot"} onResult={afterForgot} onBack={() => show("sign-in")} />
-          <RegisterForm hidden={view !== "register"} kind={kind} onKind={setKind} onResult={enter} />
-          <Message notice={notice} />
-          {(!config || config.google) && (
+          {view !== "forgot" && (!config || config.google) && (
             <GoogleSignIn
               clientId={config?.google}
               kind={view === "register" ? kind : ""}
@@ -124,6 +114,20 @@ function AccountPage() {
               onResult={enter}
             />
           )}
+          <SignInForm
+            hidden={view !== "sign-in"}
+            onResult={enter}
+            onForgot={(login) => showWith("forgot", "fgLI", login)}
+          />
+          <ForgotPasswordForm hidden={view !== "forgot"} onResult={afterForgot} onBack={() => show("sign-in")} />
+          <RegisterForm
+            hidden={view !== "register"}
+            kind={kind}
+            onKind={setKind}
+            onResult={(result) => (result.code === "taken" ? setNotice(null) : enter(result))}
+            onKnown={(login) => showWith("sign-in", "lLoginI", login)}
+          />
+          <Message notice={notice} />
         </div>
       </div>
     </div>

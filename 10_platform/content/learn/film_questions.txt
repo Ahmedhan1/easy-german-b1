@@ -1,0 +1,286 @@
+# Questions of the films of «Watch and learn» (fun.json), asked when the film is over. Nothing here claims what is said in a film: we have no
+# subtitles of these films (YouTube and DW do not allow fetching them), so such a key could not be proven. Every question is about the German of the
+# key words of the film (tools/watch_a.py, watch_b.py) and is right without the film. The content is worked on with the task for watching.
+# @film id ; Q question | right ; wrong ; wrong | why, Arabic | why, English
+
+@film nico-a1-1
+Q Es ist acht Uhr am Morgen. Was sagen Sie? | Guten Morgen! ; Gute Nacht! ; Guten Abend! | في الصباح نقول: Guten Morgen. | In the morning we say: Guten Morgen.
+Q Wie fragt man höflich (mit Sie)? | Wie geht es Ihnen? ; Wie geht's dir? ; Na, wie geht's? | الصيغة الرسمية: Ihnen. مع الأصدقاء: dir. | The formal form is Ihnen; with friends it is dir.
+Q „Wie geht's dir?“ – „…“ | Danke, gut! ; Ich heiße Tom. ; Aus Köln. | السؤال عن الحال، والجواب: Danke, gut. | The question is about how you are: Danke, gut.
+Q Die Tasche ist nicht hässlich. Sie ist … | schön. ; gut. ; müde. | عكس hässlich هو schön. | The opposite of hässlich is schön.
+
+@film nico-a1-2
+Q „Kein Problem!“ bedeutet: | Ja, das geht. ; Nein, das geht nicht. ; Ich verstehe nicht. | Kein Problem تعني: نعم، هذا ممكن. | Kein Problem means: yes, that is fine.
+Q Sie schlafen auf einer Reise … | im Hotel. ; im Zentrum. ; im Problem. | ننام في السفر في الفندق: im Hotel. | On a trip you sleep im Hotel.
+Q Sie möchten in die Stadtmitte. Sie sagen im Taxi: | Ins Zentrum, bitte! ; Im Zentrum, danke! ; Noch mal, bitte! | إلى أين؟ ins Zentrum (Akkusativ). أما im Zentrum فمعناها: أين؟ | Where to? ins Zentrum. im Zentrum answers: where?
+Q Sie haben etwas nicht gehört. Sie sagen: | Noch mal, bitte! ; Kein Problem! ; Ins Hotel! | Noch mal تعني: مرة أخرى. | Noch mal means: again.
+
+@film nico-a1-3
+Q Eine Freundin fährt in den Urlaub. Sie sagen: | Gute Reise! ; Gute Nacht! ; Guten Tag! | Gute Reise نقولها لمن يسافر. | Gute Reise is for someone who is travelling.
+Q Welcher Abschied passt zu „Sie“? | Auf Wiedersehen! ; Tschüss, bis bald! ; Mach's gut! | الوداع الرسمي: Auf Wiedersehen. | The formal goodbye is Auf Wiedersehen.
+Q Die Tasche ist weg. Das bedeutet: | Sie ist nicht mehr da. ; Sie ist sehr schön. ; Sie ist im Hotel. | weg تعني: لم يعد موجودًا. | weg means: no longer there.
+Q „Ich brauche …!“ – „Was kann ich für dich tun?“ | Hilfe ; Reise ; Tschüss | المتكلم يحتاج إلى مساعدة: Hilfe. | The speaker needs Hilfe.
+
+@film nico-a1-4
+Q Zu einer Adresse gehören: | Straße und Hausnummer ; Name, Alter und Beruf ; Tag und Uhrzeit | العنوان: Straße, Hausnummer. | An address: Straße, Hausnummer.
+Q Die Schwester von meiner Mutter ist meine … | Tante. ; Oma. ; Tochter. | أخت الأم أو الأب: die Tante. | Your mother's or father's sister: die Tante.
+Q „Wir helfen …!“ (zu einem Freund) | dir ; dich ; du | بعد helfen يأتي Dativ: dir. | helfen takes the dative: dir.
+Q Goethestraße 12: Was ist „12“? | die Hausnummer ; die Telefonnummer ; die Straße | الرقم بعد اسم الشارع هو رقم المنزل. | The number after the street is the house number.
+
+@film nico-a1-5
+Q Welche Frage passt? „…?“ – „Ich heiße Emma.“ | Wie heißt du ; Wo wohnst du ; Woher kommst du | السؤال عن الاسم: Wie heißt du? | The question about the name: Wie heißt du?
+Q Ich … Lisa. | heiße ; heißt ; heißen | مع ich: heiße. | With ich: heiße.
+Q „Mir geht es gut. …?“ | Und du ; Und dir ; Und dich | بعد «Mir geht es …» نردّ السؤال بالـ Dativ: Und dir? | After «Mir geht es …» you return the question in the dative: Und dir?
+Q „Moment bitte!“ bedeutet: | Warte kurz. ; Komm schnell. ; Geh weg. | Moment bitte تعني: انتظر قليلًا. | Moment bitte means: wait a second.
+
+@film nico-a1-6
+Q „Keine Ahnung.“ bedeutet: | Ich weiß es nicht. ; Ich habe keine Zeit. ; Das ist richtig. | Keine Ahnung تعني: لا أعرف. | Keine Ahnung means: I don't know.
+Q Wo ist … Tasche? | die ; der ; das | الحقيبة مؤنثة: die Tasche. | Tasche is feminine: die Tasche.
+Q Die Tasche ist weg. Nico … die Tasche. | sucht ; kommt ; heißt | عندما يضيع الشيء نبحث عنه: suchen. | When something is gone, you look for it: suchen.
+Q Sie stehen an der Tür und rufen einen Freund zu sich. Sie sagen: | Komm! ; Kommen! ; Kommst! | الأمر مع du: Komm! | The command for du: Komm!
+
+@film nico-a1-7
+Q „Woher kommst du?“ – „Ich komme … Ägypten.“ | aus ; in ; nach | البلد الذي جئت منه: aus. | The country you come from: aus.
+Q „Wo wohnst du?“ – „Ich wohne … Berlin.“ | in ; aus ; nach | مكان السكن: in. | Where you live: in.
+Q Ich rufe meine Tante … | an. ; auf. ; aus. | الفعل anrufen منفصل: Ich rufe … an. | anrufen is separable: Ich rufe … an.
+Q Ihre Tasche ist gestohlen. Wohin gehen Sie? | zur Polizei ; zur Schule ; ins Kino | عند السرقة نذهب إلى الشرطة: zur Polizei. | After a theft you go to the police: zur Polizei.
+
+@film nico-a1-8
+Q „Du siehst traurig aus. …?“ | Was ist los ; Viel Erfolg ; Keine Sorge | Was ist los? تعني: ما الأمر؟ | Was ist los? means: what's the matter?
+Q „Keine Sorge!“ bedeutet: | Hab keine Angst, alles wird gut. ; Das ist ein großes Problem. ; Ich habe keine Zeit für dich. | Keine Sorge تعني: لا تقلق. | Keine Sorge means: don't worry.
+Q Sie fliegen nach Ägypten. Was brauchen Sie am Flughafen? | den Pass ; das Geschäft ; die Hausnummer | للسفر نحتاج إلى جواز السفر: der Pass. | For the flight you need your passport: der Pass.
+Q Ein Freund hat morgen eine Prüfung. Sie sagen: | Viel Erfolg! ; Gute Besserung! ; Herzlich willkommen! | قبل الامتحان نقول: Viel Erfolg! | Before an exam we say: Viel Erfolg!
+
+@film nico-a1-9
+Q 38 = | achtunddreißig ; dreiundachtzig ; achtzehn | في الألمانية نقول الآحاد أولًا: acht-und-dreißig. | German says the ones first: acht-und-dreißig.
+Q … Kinder hast du? | Wie viele ; Wie viel ; Wie alt | مع ما يُعدّ في الجمع: Wie viele. | With things you can count: Wie viele.
+Q Anna hat Geburtstag. Ich bringe ein … mit. | Geschenk ; Zahl ; Einladung | في عيد الميلاد نحضر هدية: das Geschenk. | To a birthday you bring a present: das Geschenk.
+Q Zwanzig plus eins ist … | einundzwanzig. ; einszwanzig. ; zwanzigeins. | 21 = einundzwanzig (ein دون s). | 21 = einundzwanzig (ein without s).
+
+@film nico-a1-10
+Q Zum Geburtstag sagt man: | Herzlichen Glückwunsch! ; Gute Besserung, Anna! ; Gute Reise und bis bald! | في عيد الميلاد: Herzlichen Glückwunsch. | For a birthday: Herzlichen Glückwunsch.
+Q Ich … acht Jahre alt. | bin ; habe ; werde von | العمر مع sein: Ich bin … Jahre alt. | Age goes with sein: Ich bin … Jahre alt.
+Q Sie haben im Bus Ihren Schirm vergessen. Wo fragen Sie? | im Fundbüro ; im Restaurant ; in der Apotheke | الأشياء الضائعة تجدها في Fundbüro. | Lost things end up in the Fundbüro.
+Q Ich habe mein Telefon … | verloren. ; verliert. ; verlieren. | الماضي من verlieren: hat verloren. | The perfect of verlieren: hat verloren.
+
+@film nico-a1-11
+Q „Ich komme um acht.“ – „Alles klar!“ Das bedeutet: | Gut, ich habe verstanden. ; Nein, das geht nicht. ; Wie bitte? | Alles klar تعني: فهمت، حسنًا. | Alles klar means: okay, understood.
+Q Die Nacht ist dunkel, der Kaffee ohne Milch ist … | schwarz. ; weiß. ; blau. | القهوة دون حليب سوداء: schwarz. | Coffee without milk is black: schwarz.
+Q Ich suche meine Tasche. Ich kann sie nicht … | finden. ; gefunden. ; findest. | بعد kann يأتي المصدر في النهاية: finden. | After kann comes the infinitive: finden.
+Q Meine Nummer ist 0171 …: Das ist eine … | Handynummer. ; Hausnummer. ; Passnummer. | هذا رقم هاتف محمول: die Handynummer. | That is a mobile number: die Handynummer.
+
+@film nico-a1-12
+Q „12.04.1998“ – Was ist das auf einem Formular? | das Geburtsdatum ; die Passnummer ; die Adresse | هذا تاريخ الميلاد: das Geburtsdatum. | That is the date of birth: das Geburtsdatum.
+Q Auf dem Amt: „Bitte … Sie sich!“ | setzen ; sitzen ; setzt | نقول: Setzen Sie sich! أما sitzen فتصف الوضع: أنا جالس. | Setzen Sie sich! = sit down; sitzen is for being seated.
+Q „Ich bin Frau Kamp.“ – „…“ | Freut mich! ; Warum? ; Gute Besserung! | عند التعارف: Freut mich! | When you meet someone: Freut mich!
+Q „… ist der Pass weg?“ – „Weil die Tasche weg ist.“ | Warum ; Wohin ; Wer | الجواب بـ weil، إذن السؤال: Warum? | The answer begins with weil, so the question is Warum?
+
+@film nico-a2-1
+Q Wir … uns seit zehn Jahren. | kennen ; wissen ; können | نعرف الأشخاص: kennen، ونعرف المعلومات: wissen. | You know people: kennen; you know facts: wissen.
+Q Ich bin … ein paar Wochen nach Deutschland gekommen. | vor ; seit ; in | حدث انتهى قبل مدة: vor. ما زال مستمرًا: seit. | Finished some time ago: vor. Still going on: seit.
+Q Ich lerne … ein paar Wochen Deutsch und lerne weiter. | seit ; vor ; nach | ما زال مستمرًا، لذلك seit. | It is still going on, so seit.
+Q „Sprichst du Deutsch?“ – „Ja, aber nur …“ | ein bisschen. ; ein paar wenige. ; viele. | الكمية القليلة التي لا تُعدّ: ein bisschen. | A small amount you cannot count: ein bisschen.
+Q Oma … uns gern Geschichten. | erzählt ; spricht ; redet | القصة تُحكى: eine Geschichte erzählen. | You tell a story: eine Geschichte erzählen.
+
+@film nico-a2-2
+Q Wer traurig ist, weil er weit weg von zu Hause ist, hat … | Heimweh. ; Hunger. ; Husten. | الحنين إلى الوطن: das Heimweh. | Longing for home: das Heimweh.
+Q Meine Familie ist weit weg. Ich … sie sehr. | vermisse ; verlasse ; vergesse | vermissen تعني: يشتاق إلى. | vermissen means: to miss.
+Q Mit zwanzig hat Karim sein Heimatland … | verlassen. ; verließ. ; verlasst. | الماضي التام: hat verlassen. | The perfect: hat verlassen.
+Q Ich kenne hier noch niemanden. Alles ist mir … | fremd. ; bekannt. ; gleich alt. | ما لا نعرفه غريب علينا: fremd. | What you do not know is fremd.
+Q Hier fühle ich mich wohl, hier ist mein … | Zuhause. ; zu Hause. ; nach Hause. | الاسم das Zuhause يُكتب كلمة واحدة بحرف كبير. | The noun das Zuhause is one word with a capital letter.
+
+@film dlab-schule
+Q Kinder ab sechs Jahren gehen in Deutschland zuerst in die … | Grundschule. ; Universität. ; Berufsschule. | أول مدرسة هي Grundschule. | The first school is the Grundschule.
+Q Mit welchem Abschluss kann man direkt an der Universität studieren? | mit dem Abitur ; mit dem Referat ; mit dem Lieblingsfach | الثانوية العامة التي تفتح الجامعة: das Abitur. | The school-leaving exam that opens university: das Abitur.
+Q Mathe macht mir am meisten Spaß. Das ist mein … | Lieblingsfach. ; Schulabschluss. ; Stundenplan. | المادة المفضلة: das Lieblingsfach. | Favourite subject: das Lieblingsfach.
+Q Ich muss morgen vor der Klasse ein Referat … | halten. ; machen lassen. ; sagen. | نقول: ein Referat halten. | The fixed phrase is: ein Referat halten.
+Q Mittags essen die Schüler in der … | Mensa. ; Turnhalle. ; Bibliothek. | مطعم المدرسة أو الجامعة: die Mensa. | The school or university canteen: die Mensa.
+
+@film dlab-wohnen
+Q Die Wohnung gehört uns nicht. Wir wohnen … | zur Miete. ; zu Fuß. ; zu Besuch beim Nachmieter. | السكن بالإيجار: zur Miete wohnen. | To rent: zur Miete wohnen.
+Q Wem zahlt man die Miete? | dem Vermieter ; dem Nachmieter ; dem Nachbarn | المؤجر: der Vermieter. | The landlord: der Vermieter.
+Q Wir ziehen aus und suchen jemanden, der danach einzieht, also einen … | Nachmieter. ; Vermieter. ; Makler. | المستأجر التالي: der Nachmieter. | The next tenant: der Nachmieter.
+Q Die Wohnung ist 65 … groß. | Quadratmeter ; Quadratkilometer ; Zimmer | المساحة بالمتر المربع: Quadratmeter. | Floor space is measured in Quadratmeter.
+Q Warmes Licht, ein weiches Sofa: Hier ist es … | gemütlich. ; pünktlich. ; gefährlich. | مريح ودافئ: gemütlich. | Cosy: gemütlich.
+
+@film dlab-muell
+Q Papier hier, Glas dort: Wir … den Müll. | trennen ; teilen ; öffnen | فرز النفايات: Müll trennen. | To sort rubbish: Müll trennen.
+Q Wohin wirft man den Müll vor dem Haus? | in die Mülltonne ; in den Briefkasten ; in die Verpackung | صندوق القمامة: die Mülltonne. | The dustbin: die Mülltonne.
+Q Wer mit einer eigenen Tasche einkauft, kann Müll … | vermeiden. ; verpacken. ; verlieren. | نتجنب النفايات: Müll vermeiden. | To avoid waste: Müll vermeiden.
+Q Die Plastikfolie um den Käse ist eine … | Verpackung. ; Mülltonne. ; Bestellung. | الغلاف: die Verpackung. | Packaging: die Verpackung.
+Q Das Radio geht nicht mehr. Es ist … | kaputt. ; gesund. ; satt. | معطل: kaputt. | Broken: kaputt.
+
+@film maus-muecke
+Q Eine Mücke hat mich … | gestochen. ; gestecht. ; gestanden. | الماضي التام من stechen: hat gestochen. | The perfect of stechen: hat gestochen.
+Q Aus dem … kommt später ein junges Tier. | Ei ; Blut ; Flügel | من البيضة يخرج الصغير: das Ei. | The young animal comes out of the egg: das Ei.
+Q Womit fliegt ein Insekt? | mit den Flügeln ; mit den Eiern ; mit dem Blut | الأجنحة: die Flügel. | Wings: die Flügel.
+Q Ich habe mich geschnitten, der Finger … | blutet. ; fliegt. ; sticht. | من das Blut يأتي الفعل bluten. | The verb from das Blut is bluten.
+Q Die Mücke ist durch das Fenster ins Zimmer … | geflogen. ; gefliegt. ; gefahren. | fliegen – ist geflogen. | fliegen – ist geflogen.
+
+@film maus-hund
+Q Wer nichts sehen kann, ist … | blind. ; taub. ; blond. | من لا يرى: blind. من لا يسمع: taub. | Cannot see: blind. Cannot hear: taub.
+Q Ein Blindenhund … einen Menschen sicher durch die Stadt. | führt ; folgt ; füttert | يقود: führen + Akkusativ. | To lead: führen + accusative.
+Q Der Hund hat alles richtig gemacht und bekommt eine … | Belohnung. ; Rechnung. ; Hindernis. | المكافأة: die Belohnung. | A reward: die Belohnung.
+Q Ein Fahrrad steht mitten auf dem Gehweg. Es ist ein … | Hindernis. ; Ergebnis. ; Zeugnis. | العائق: das Hindernis. | An obstacle: das Hindernis.
+Q Die Ampel ist rot. Der Hund … | bleibt stehen. ; bleibt sitzend. ; steht auf. | يتوقف: stehen bleiben. | To stop walking: stehen bleiben.
+
+@film nico-b1-1
+Q Nach der Schule möchte sie eine Ausbildung als Köchin … | beginnen. ; besuchen. ; bestehen auf. | نقول: eine Ausbildung beginnen. | You say: eine Ausbildung beginnen.
+Q Für die Anmeldung braucht man einen … über Deutschkenntnisse. | Nachweis ; Nachteil ; Nachbarn | وثيقة تثبت المستوى: der Nachweis. | A document that proves it: der Nachweis.
+Q Manche Hochschulen … eine Aufnahmeprüfung. | verlangen ; verlängern ; verlieren | تشترط: verlangen. أما verlängern فتعني: يمدّد. | To require: verlangen; verlängern means to extend.
+Q Wer studieren möchte und vorher einen Test machen muss, macht eine … | Aufnahmeprüfung. ; Abschlussfeier. ; Einladung. | اختبار القبول: die Aufnahmeprüfung. | Entrance examination: die Aufnahmeprüfung.
+Q Auf dem … treffen Arbeitgeber und Arbeitsuchende zusammen. | Arbeitsmarkt ; Arbeitsplan ; Flohmarkt | سوق العمل: der Arbeitsmarkt. | The labour market: der Arbeitsmarkt.
+
+@film job-lebenslauf
+Q Die Bewerbung muss bis Freitag da sein. Freitag ist die … | Frist. ; Kenntnis. ; Pause. | آخر موعد: die Frist. | The deadline: die Frist.
+Q Im Lebenslauf stehen … | Schule, Ausbildung und Berufserfahrung. ; nur die Gründe für die Bewerbung. ; die Fragen an den Arbeitgeber. | السيرة الذاتية تعرض محطات الدراسة والعمل. | A CV lists education and work experience.
+Q Sie hilft im Tierheim und bekommt kein Geld dafür. Sie arbeitet dort … | ehrenamtlich. ; hauptberuflich. ; in Vollzeit. | التطوع دون أجر: ehrenamtlich. | Unpaid: ehrenamtlich.
+Q Ich habe gute … in Englisch. | Kenntnisse ; Kenntnis ; Bekannte | في السيرة الذاتية نستخدم الجمع: Kenntnisse. | In a CV the plural is used: Kenntnisse.
+Q Er hat drei Jahre als Koch gearbeitet. Er hat also … | Berufserfahrung. ; ein Anschreiben. ; eine Frist. | خبرة مهنية: die Berufserfahrung. | Work experience: die Berufserfahrung.
+
+@film job-gespraech
+Q Wir haben Ihre Unterlagen erhalten und … uns nächste Woche bei Ihnen. | melden ; treffen ; erinnern | يتواصل معك: sich bei jemandem melden. | To get in touch: sich bei jemandem melden.
+Q Ich bereite mich … das Gespräch vor. | auf ; für ; an | sich vorbereiten auf + Akkusativ. | sich vorbereiten auf + accusative.
+Q Wer pünktlich und freundlich ist, hinterlässt einen guten … | Eindruck. ; Ausdruck. ; Druck. | الانطباع: der Eindruck. | The impression: der Eindruck.
+Q Die Prüfung ist vorbei und bestanden. Jetzt bin ich … | erleichtert. ; verärgert. ; leicht. | مرتاح بعد قلق: erleichtert. | Relieved: erleichtert.
+Q Eine Firma möchte Sie kennenlernen. Sie schickt Ihnen eine … | Einladung zum Gespräch. ; Kündigung zum Monatsende. ; Absage. | الدعوة إلى المقابلة: die Einladung. | An invitation to an interview: die Einladung.
+
+@film job-erster-tag
+Q In einer neuen Firma muss man sich zuerst … | orientieren. ; organisiert. ; kündigen. | يتعرف على المكان: sich orientieren. | To find your way around: sich orientieren.
+Q Bei Fragen können Sie sich an Ihre … wenden. | Ansprechperson ; Unterschrift ; Freizeit | الشخص الذي نسأله: die Ansprechperson. | The person to ask: die Ansprechperson.
+Q Vor der Arbeit an der Maschine gibt es eine … | Einweisung. ; Einladung. ; Überweisung. | الشرح العملي قبل العمل: die Einweisung. | Instructions before the work: die Einweisung.
+Q Zehn Stunden auf den Beinen – der Tag war … | anstrengend. ; angestrengt. ; anstrengen. | اليوم متعب: anstrengend (Partizip I). | The day is tiring: anstrengend (present participle).
+Q In der Pause … sich die Kollegen über das Projekt aus. | tauschen ; täuschen ; teilen | يتبادلون الآراء: sich austauschen über. | To exchange views: sich austauschen über.
+
+@film job-anschreiben
+Q Welche Anrede passt, wenn man den Namen nicht kennt? | Sehr geehrte Damen und Herren, ; Liebe Leute in der Firma, ; Hallo Chef, | التحية الرسمية دون اسم. | The formal greeting without a name.
+Q „Bewerbung als Verkäuferin“ über dem Brief ist … | der Betreff. ; die Anrede. ; die Grußformel. | سطر الموضوع: der Betreff. | The subject line: der Betreff.
+Q „Mit freundlichen Güßen“: Hier ist ein … | Flüchtigkeitsfehler. ; Höflichkeitsfehler. ; Kompliment. | خطأ من قلة الانتباه: der Flüchtigkeitsfehler (الصحيح: Grüßen). | A careless mistake: der Flüchtigkeitsfehler (right: Grüßen).
+Q Ich beziehe mich … Ihre Anzeige vom 3. Mai. | auf ; an ; über | sich beziehen auf + Akkusativ. | sich beziehen auf + accusative.
+Q Ich arbeite sehr genau. Das ist eine meiner … | Stärken. ; Schwächen. ; Stellen. | نقاط القوة: die Stärken. | Strengths: die Stärken.
+
+@film job-smalltalk
+Q In der Pause … wir uns über das Wochenende. | unterhalten ; erhalten ; behalten | يتحدث مع: sich unterhalten über. | To chat: sich unterhalten über.
+Q Es hat die ganze Zeit geregnet. Der Urlaub war … | verregnet. ; regnerischen. ; beregnend. | عطلة أفسدها المطر: verregnet. | Spoilt by rain: verregnet.
+Q Wir kochen beide gern. Das ist eine … | Gemeinsamkeit. ; Gemeinde. ; Einsamkeit. | شيء مشترك: die Gemeinsamkeit. | Something in common: die Gemeinsamkeit.
+Q Das Team arbeitet seit Jahren zusammen und ist gut … | eingespielt. ; eingeladen. ; einsam. | فريق متناغم: eingespielt. | A team that works well together: eingespielt.
+Q Ich weiß, dass ich mich auf ihn verlassen kann. Ich habe … zu ihm. | Vertrauen ; Verständigung ; Verspätung | الثقة: das Vertrauen zu + Dativ. | Trust: das Vertrauen zu + dative.
+
+@film maus-iss
+Q Im All fallen Dinge nicht auf den Boden, sie … | schweben. ; schwitzen. ; schweigen. | تطفو: schweben. | To float: schweben.
+Q Wenn im All nichts mehr ein Gewicht hat, nennt man das … | Schwerelosigkeit. ; Schwierigkeit. ; Arbeitslosigkeit. | انعدام الوزن: die Schwerelosigkeit. | Weightlessness: die Schwerelosigkeit.
+Q Von oben sehen die Häuser … aus. | winzig ; riesig ; geizig | صغيرة جدًا: winzig. | Tiny: winzig.
+Q Vom Turm hat man eine schöne … über die Stadt. | Aussicht ; Ansicht ; Absicht | المنظر: die Aussicht. أما Ansicht فرأي، وAbsicht نية. | The view: die Aussicht; Ansicht is an opinion, Absicht an intention.
+Q Womit macht man Kinderschuhe ohne Schnürsenkel zu? | mit einem Klettverschluss ; mit einer Raumstation ; mit einem Schlüssel | اللاصق: der Klettverschluss. | Velcro: der Klettverschluss.
+
+@film nico-b1-geld
+Q Er muss der Bank noch 5.000 Euro zurückzahlen. Er hat … | Schulden. ; Schuld daran. ; Gehalt. | الديون: die Schulden (جمع). أما die Schuld فهي الذنب. | Debts: die Schulden (plural); die Schuld is guilt.
+Q Der Vertrag kommt doch nicht zustande. Das Geschäft ist … | geplatzt. ; gepflanzt. ; geplant. | فشلت الصفقة: ist geplatzt. | The deal fell through: ist geplatzt.
+Q Gestern war sie dafür, heute ist sie dagegen. Sie hat ihre Meinung … | geändert. ; gewechselt an. ; getauscht. | نقول: die Meinung ändern. | The phrase is: die Meinung ändern.
+Q Das war nicht die Wahrheit. Du hast … | gelogen. ; gelegen. ; gelegt. | lügen – hat gelogen. أما gelegen فمن liegen. | lügen – hat gelogen; gelegen comes from liegen.
+Q Mein Sohn hat bestanden. Ich bin stolz … ihn. | auf ; über ; von | stolz auf + Akkusativ. | stolz auf + accusative.
+
+@film dw-viertagewoche
+Q Ein Betrieb findet keine ausgebildeten Mitarbeiter. Es herrscht … | Fachkräftemangel. ; Leerlauf. ; Überangebot. | نقص العمالة الماهرة: der Fachkräftemangel. | A shortage of skilled workers: der Fachkräftemangel.
+Q Die Maschine läuft, aber niemand hat etwas zu tun. Das ist … | Leerlauf. ; Produktivität. ; ein Arbeitspensum. | وقت ضائع دون عمل: der Leerlauf. | Idle time: der Leerlauf.
+Q Wer in weniger Zeit gleich viel schafft, steigert seine … | Produktivität. ; Pünktlichkeit. ; Arbeitslosigkeit. | الإنتاجية: die Produktivität. | Productivity: die Produktivität.
+Q Das Projekt hat sein Ziel nicht erreicht. Es ist … | gescheitert. ; gescheit. ; geschieden. | فشل: scheitern – ist gescheitert. | To fail: scheitern – ist gescheitert.
+Q Sechzig Aufgaben in einer Woche: Dieses … ist kaum zu schaffen. | Arbeitspensum ; Arbeitszeugnis ; Arbeitsklima | حجم العمل المطلوب: das Arbeitspensum. | Workload: das Arbeitspensum.
+
+@film dw-homeoffice
+Q Zuerst das Wichtigste, dann der Rest: Man muss Prioritäten … | setzen. ; stellen. ; legen. | نقول: Prioritäten setzen. | The fixed phrase is: Prioritäten setzen.
+Q Alle zehn Minuten klingelt das Telefon. Diese … stören die Konzentration. | Unterbrechungen ; Unterlagen ; Unterkünfte | المقاطعات: die Unterbrechungen. | Interruptions: die Unterbrechungen.
+Q Vor der Entscheidung sollten wir die Vor- und Nachteile … | abwägen. ; abwiegen lassen. ; abnehmen. | يوازن بين الأمور: abwägen. أما abwiegen فوزن الأشياء. | To weigh up arguments: abwägen; abwiegen is for goods on a scale.
+Q Um 17 Uhr mache ich den Rechner aus. Dann habe ich … | Feierabend. ; Feiertag. ; Urlaubsgeld. | نهاية يوم العمل: der Feierabend. أما Feiertag فعطلة رسمية. | The end of the working day: der Feierabend; Feiertag is a public holiday.
+Q Bitte nehmen Sie mich in den … auf, damit ich die E-Mails auch bekomme. | Verteiler ; Verkehr ; Vertrag | قائمة المراسلة: der Verteiler. | The mailing list: der Verteiler.
+
+@film dw-nahverkehr
+Q Der Zug kommt … um 14 Uhr an, sicher ist es nicht. | voraussichtlich ; vorsichtig ; nachsichtig | من المتوقع: voraussichtlich. | Probably, as expected: voraussichtlich.
+Q Eine Bäckerin wird Busfahrerin. Sie macht eine … | Umschulung. ; Umleitung. ; Umfrage. | إعادة التأهيل لمهنة أخرى: die Umschulung. | Retraining for another job: die Umschulung.
+Q Mein Abschluss wurde in Deutschland … | anerkannt. ; erkannt an. ; bekannt. | anerkennen – hat anerkannt (Passiv: wurde anerkannt). | anerkennen – hat anerkannt (passive: wurde anerkannt).
+Q Von diesem Gehalt kann sie ihren Lebensunterhalt … | bestreiten. ; streiten. ; besteigen. | نقول: den Lebensunterhalt bestreiten. | The phrase is: den Lebensunterhalt bestreiten.
+Q Die Firma kümmert sich um eine Wohnung für neue Mitarbeiter, also um ihre … | Unterbringung. ; Unterhaltung. ; Unterschrift. | توفير السكن: die Unterbringung. | Accommodation: die Unterbringung.
+
+@film dw-berufsabschluss
+Q Der Antrag wurde nicht angenommen, sondern … | abgelehnt. ; angelehnt. ; zugestimmt. | رُفض: ablehnen – wurde abgelehnt. | Rejected: ablehnen – wurde abgelehnt.
+Q Ich stimme … zu. | Ihrem Vorschlag ; Ihren Vorschlag ; für Ihren Vorschlag | zustimmen + Dativ. | zustimmen takes the dative.
+Q Wer im Handwerk andere ausbilden will, macht oft die … | Meisterprüfung. ; Fahrprüfung. ; Aufnahmeprüfung. | امتحان المعلّم الحرفي: die Meisterprüfung. | The master craftsman's exam: die Meisterprüfung.
+Q Auf Waren aus dem Ausland muss man manchmal … zahlen. | Zoll ; Miete ; Trinkgeld | الرسوم الجمركية: der Zoll. | Customs duty: der Zoll.
+Q Lange Wartezeiten … die Wirtschaft. | bremsen ; brennen ; bringen | يبطئ: bremsen. | To slow down: bremsen.
+
+@film dw-plastik
+Q Mit dem Handy kann man das gestohlene Fahrrad … | orten. ; ordnen. ; orientieren. | يحدد الموقع: orten. | To locate: orten.
+Q Für morgen ist Regen … | vorhergesagt. ; nachgesagt. ; abgesagt. | متوقّع: vorhersagen. أما absagen فيلغي. | Forecast: vorhersagen; absagen is to cancel.
+Q Die Forscher haben Tausende Fotos … | ausgewertet. ; ausgewandert. ; ausgeruht. | حلّلوا: auswerten. | Analysed: auswerten.
+Q Nicht zufällig, sondern …: Die Hilfe geht an die, die sie brauchen. | gezielt ; geziert ; vergeblich | بشكل موجّه: gezielt. | In a targeted way: gezielt.
+Q In der Fabrik laufen die Flaschen über ein … | Förderband. ; Armband. ; Tonband. | السير الناقل: das Förderband. | A conveyor belt: das Förderband.
+
+@film dw-rhein
+Q Monatelang fällt kein Regen. Es herrscht … | Trockenheit. ; Feuchtigkeit. ; Dunkelheit. | الجفاف: die Trockenheit. | Drought: die Trockenheit.
+Q Ohne Brücke kommt man nur mit der … über den Fluss. | Fähre ; Ferne ; Gefahr | العبّارة: die Fähre. | The ferry: die Fähre.
+Q Viele Firmen sind … die Schifffahrt angewiesen. | auf ; an ; von | angewiesen sein auf + Akkusativ. | angewiesen sein auf + accusative.
+Q Weil Aufträge fehlen, arbeiten alle für einige Monate weniger Stunden. Das heißt … | Kurzarbeit. ; Nachtarbeit. ; Überstunden. | العمل بساعات مخفّضة: die Kurzarbeit. | Short-time work: die Kurzarbeit.
+Q Das Schiff darf nur zur Hälfte … werden. | beladen ; eingeladen ; überladet | يُحمَّل: beladen (Partizip: beladen). | Loaded: beladen (the participle is also beladen).
+
+@film dw-stress
+Q Lob und Respekt vom Chef sind Zeichen von … | Wertschätzung. ; Wertlosigkeit. ; Abschätzung. | التقدير: die Wertschätzung. | Appreciation: die Wertschätzung.
+Q Nach Monaten ohne Pause leidet er unter völliger … | Erschöpfung. ; Erfindung. ; Eröffnung. | الإرهاق الشديد: die Erschöpfung. | Exhaustion: die Erschöpfung.
+Q Impfungen und Sport dienen der … von Krankheiten. | Vorbeugung ; Verbreitung ; Verbeugung | الوقاية: die Vorbeugung. أما Verbeugung فانحناءة. | Prevention: die Vorbeugung; Verbeugung is a bow.
+Q Sie war wegen Krankheit nicht bei der Arbeit. Das zählt als … | Fehltag. ; Feiertag. ; Werktag. | يوم غياب: der Fehltag. | A day of absence: der Fehltag.
+Q Er hat zu nichts mehr Lust, ihm fehlt der … | Antrieb. ; Betrieb. ; Vertrieb. | الدافع: der Antrieb. | Drive, motivation: der Antrieb.
+
+@film dw-algorithmen
+Q Der Preis gab am Ende den Ausschlag, er war … | ausschlaggebend. ; ausschweifend. ; ausgeschlagen. | حاسم: ausschlaggebend. | Decisive: ausschlaggebend.
+Q Man hat den Kunden wichtige Informationen … | vorenthalten. ; vorgehalten. ; unterhalten. | حُجبت عنهم: jemandem etwas vorenthalten. | Withheld from them: jemandem etwas vorenthalten.
+Q Aus den Daten lässt sich …, dass die Nachfrage sinkt. | schlussfolgern ; verfolgen ; befolgen | يستنتج: schlussfolgern. | To conclude: schlussfolgern.
+Q Das Geld, das eine Firma verdient, sind ihre … | Einnahmen. ; Ausgaben. ; Annahmen. | الإيرادات: die Einnahmen. | Revenue: die Einnahmen.
+Q Diese Entscheidung kann man nicht mehr … machen. | rückgängig ; rückwärts ; rückständig | يلغي: rückgängig machen. | To undo: rückgängig machen.
+
+@film dw-filterblase
+Q Wer online nur noch Meinungen sieht, die der eigenen gleichen, steckt in einer … | Filterblase. ; Seifenblase. ; Warteschleife. | فقاعة المعلومات: die Filterblase. | A filter bubble: die Filterblase.
+Q Neue Erfahrungen … den Horizont. | erweitern ; verlängern ; erhöhen | نقول: den Horizont erweitern. | The phrase is: den Horizont erweitern.
+Q Die Untersuchung … die Vermutung: Sie war richtig. | bestätigt ; betätigt ; bestattet | يؤكد: bestätigen. | To confirm: bestätigen.
+Q Strenge Regeln … die Freiheit ein. | schränken ; schenken ; schalten | يحدّ من: einschränken. | To restrict: einschränken.
+Q Ehrlichkeit und Gerechtigkeit gehören zu meinen … | Wertvorstellungen. ; Wertpapieren. ; Vorstellungsgesprächen. | القيم: die Wertvorstellungen. | Values: die Wertvorstellungen.
+
+@film dw-ethik
+Q Ein Urteil über Menschen, die man gar nicht kennt, ist ein … | Vorurteil. ; Vorteil. ; Gutachten. | الحكم المسبق: das Vorurteil. | A prejudice: das Vorurteil.
+Q Die Firma muss ihre Zahlen veröffentlichen, also … | offenlegen. ; ablegen. ; hinterlegen. | يكشف: offenlegen. | To disclose: offenlegen.
+Q Die Rechnung beruht auf der …, dass die Preise stabil bleiben. | Annahme ; Abnahme ; Ausnahme | الافتراض: die Annahme. | The assumption: die Annahme.
+Q Der … des Konzerts geht an ein Kinderheim. | Erlös ; Erlass ; Erfolg | العائد: der Erlös. | The proceeds: der Erlös.
+Q Alte Fahrräder sind gerade sehr beliebt, sie stehen hoch … | im Kurs. ; auf dem Kurs. ; im Preisgeld. | نقول: hoch im Kurs stehen. | The idiom is: hoch im Kurs stehen.
+
+@film dw-faul
+Q Rauchen im Büro wird heute kaum noch akzeptiert, es ist … | verpönt. ; verwöhnt. ; versöhnt. | مستهجن: verpönt. | Frowned upon: verpönt.
+Q Er schreibt den Bericht wieder nicht heute, sondern … ihn auf. | schiebt ; hebt ; gibt | يؤجل: aufschieben. | To put off: aufschieben.
+Q Das Ausfüllen dauert Stunden, es ist sehr … | zeitraubend. ; zeitgemäß. ; zeitgleich. | يستهلك الوقت: zeitraubend. | Time-consuming: zeitraubend.
+Q Die blauen Augen hat ihr die Großmutter … | vererbt. ; geerbt. ; verehrt. | الجدة أورثت: vererben، والحفيدة ورثت: erben. | The grandmother passed them on: vererben; the granddaughter inherited them: erben.
+Q Freie Zeit, um in Ruhe nachzudenken, nennt man … | Muße. ; Mühe. ; Maß. | وقت الصفاء: die Muße. | Leisure to think: die Muße.
+
+@film dw-reisen
+Q Wer nur so viel Holz fällt, wie nachwächst, wirtschaftet … | nachhaltig. ; nachträglich. ; nachlässig. | مستدام: nachhaltig. | Sustainably: nachhaltig.
+Q Zu Fuß kann man eine Stadt am besten … | erkunden. ; erkundigen. ; verkünden. | يستكشف: erkunden. أما sich erkundigen فيستفسر. | To explore: erkunden; sich erkundigen is to enquire.
+Q Die … mit dem Zug dauert zwei Stunden, dann sind wir am Ziel. | Anfahrt ; Abfahrt ; Auffahrt | الطريق إلى المكان: die Anfahrt. | The journey there: die Anfahrt.
+Q Sie gleicht ihrer Mutter völlig, sie ist ihr … | Ebenbild. ; Vorbild. ; Weltbild. | نسخة مطابقة: das Ebenbild. أما Vorbild فقدوة. | The exact likeness: das Ebenbild; Vorbild is a role model.
+Q Ein Betrieb, der unterm Strich keine Treibhausgase verursacht, arbeitet … | klimaneutral. ; klimatisiert. ; klimatisch. | محايد مناخيًا: klimaneutral. أما klimatisiert فمكيّف. | Climate-neutral: klimaneutral; klimatisiert means air-conditioned.
+
+@film dw-lifi
+Q Ein Gerät sendet die Daten, das andere ist der … | Empfänger. ; Empfang. ; Absender. | المستقبِل: der Empfänger. | The receiver: der Empfänger.
+Q Manche Töne sind so hoch, dass wir sie nicht … können. | wahrnehmen ; wahrsagen ; wahrmachen | يدرك بالحواس: wahrnehmen. | To perceive: wahrnehmen.
+Q Ein Abschluss ist … für diese Stelle; ohne ihn wird man nicht eingeladen. | Voraussetzung ; Vorstellung ; Folge | الشرط: die Voraussetzung. | A requirement: die Voraussetzung.
+Q Der … an Wohnungen steigt, es werden immer mehr gebraucht. | Bedarf ; Betrag ; Verzicht | الحاجة: der Bedarf an + Dativ. | The demand: der Bedarf an + dative.
+Q Das Kopieren der Fotos auf den Rechner ist eine Form der … | Datenübertragung. ; Datenerhebung. ; Datenlöschung. | نقل البيانات: die Datenübertragung. | Data transmission: die Datenübertragung.
+
+@film dw-fischerei
+Q Delfine, die ungewollt im Netz landen, sind … | Beifang. ; Beilage. ; Beitrag. | الصيد غير المقصود: der Beifang. | Bycatch: der Beifang.
+Q Von dieser Art leben nur noch wenige Tiere, sie ist … | gefährdet. ; gefährlich. ; gefahrlos. | مهدد: gefährdet. أما gefährlich فخطير. | Endangered: gefährdet; gefährlich means dangerous.
+Q Niemand war da, wir fuhren unverrichteter … wieder nach Hause. | Dinge ; Sachen ; Weise | تعبير ثابت: unverrichteter Dinge. | A fixed phrase: unverrichteter Dinge.
+Q Weil es keine Arbeit gibt, … viele junge Leute in die Städte ab. | wandern ; wandeln ; warten | يهاجر بحثًا عن عمل: abwandern. | To move away: abwandern.
+Q Bevor wir planen, prüfen wir, was vorhanden ist. Wir machen eine … | Bestandsaufnahme. ; Bestandsgarantie. ; Kreditaufnahme. | حصر الموجود: die Bestandsaufnahme. | Stocktaking: die Bestandsaufnahme.
+
+@film dw-permafrost
+Q Die Wärme lässt das Eis … | auftauen. ; einfrieren. ; auftauchen. | يذوب: auftauen. أما auftauchen فيظهر. | To thaw: auftauen; auftauchen is to appear.
+Q Beim Verbrennen von Kohle wird CO2 … | freigesetzt. ; freigesprochen. ; freigenommen. | ينطلق: freisetzen. | Released: freisetzen.
+Q Aus Angst schläft sie schlecht, und weil sie schlecht schläft, wächst die Angst: ein … | Teufelskreis. ; Freundeskreis. ; Landkreis. | الحلقة المفرغة: der Teufelskreis. | A vicious circle: der Teufelskreis.
+Q Die Kosten sind nicht nur ein wenig, sondern … gestiegen. | erheblich ; erhältlich ; ehrlich | بشكل كبير: erheblich. | Considerably: erheblich.
+Q Der kleine Fehler hatte … Folgen: Die ganze Anlage fiel aus. | fatale ; banale ; vorteilhafte | عواقب وخيمة: fatale Folgen. | Fatal consequences: fatale Folgen.

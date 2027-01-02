@@ -8,6 +8,8 @@
 @import "./shades.css";
 @import "tailwindcss/utilities" layer(utilities) source(none) important;
 @source "../features/subscribe";
+@source "../features/home/price-notes.tsx";
+@source "../features/home/compare-table.tsx";
 @source "../features/student";
 @source "../features/hire";
 @source "../features/homework";

@@ -1,11 +1,7 @@
-import { and, eq, isNull } from "drizzle-orm";
-import { sha256 } from "../auth/crypto";
+import { newLink } from "../account/sign-in-links";
 import type { Student } from "../auth/student";
 import type { Database } from "../db/client";
-import { emailTokens } from "../db/schema";
 import type { Language } from "../shared/languages";
-import { hexNumber } from "../shared/random";
-import { timestamp } from "../shared/values";
 import { canSendMail, escapeHtml, isAllowanceUsed, type Mail, type MailEnv, sendMail, sentTodayQuery } from "./send";
 
 type Kind = "verify" | "reset";
@@ -84,23 +80,6 @@ function accountMail(language: Language, kind: Kind, name: string, link: string)
   return { subject, html, text };
 }
 
-/** A secret for a link in a mail; the database only keeps its hash. An earlier link of the same kind ends. */
-async function newToken(db: Database, userId: number, kind: Kind, email: string, lifetimeMs: number) {
-  const token = hexNumber(32);
-  const at = timestamp();
-  const isEarlier = and(eq(emailTokens.userId, userId), eq(emailTokens.kind, kind), isNull(emailTokens.used));
-  await db.batch([
-    db.update(emailTokens).set({ used: at }).where(isEarlier),
-    db.insert(emailTokens).values({
-      ...{ hash: await sha256(token), userId, kind, email, created: at },
-      expires: new Date(Date.now() + lifetimeMs).toISOString(),
-    }),
-  ]);
-  return token;
-}
-
-const VERIFY_LIFETIME_MS = 3 * 86_400_000;
-const RESET_LIFETIME_MS = 3_600_000;
 type Receiver = Pick<Student, "id" | "email" | "firstName" | "name">;
 type SiteEnv = MailEnv & { PUBLIC_ORIGIN: string };
 
@@ -112,8 +91,9 @@ export async function sendVerification(
   language: Language,
 ): Promise<boolean> {
   if (!email || emailVerified || !canSendMail(env) || isAllowanceUsed(await sentTodayQuery(db))) return false;
-  const token = await newToken(db, id, "verify", email, VERIFY_LIFETIME_MS);
-  const link = `${env.PUBLIC_ORIGIN}/api/auth/verify?t=${token}`;
+  const { secret, queries } = await newLink(db, id, "verify", email);
+  await db.batch(queries);
+  const link = `${env.PUBLIC_ORIGIN}/api/auth/verify?t=${secret}`;
   return sendMail(db, env, email, "verify", accountMail(language, "verify", firstName || name, link));
 }
 
@@ -125,7 +105,8 @@ export async function sendPasswordLink(
   language: Language,
 ): Promise<boolean> {
   if (!email) return false;
-  const token = await newToken(db, id, "reset", email, RESET_LIFETIME_MS);
-  const link = `${env.PUBLIC_ORIGIN}/account/reset/?t=${token}`;
+  const { secret, queries } = await newLink(db, id, "reset", email);
+  await db.batch(queries);
+  const link = `${env.PUBLIC_ORIGIN}/account/reset/?t=${secret}`;
   return sendMail(db, env, email, "reset", accountMail(language, "reset", firstName || name, link));
 }

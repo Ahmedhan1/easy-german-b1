@@ -32,7 +32,6 @@ export function Countdown({ until, className = "bg-black/28" }: { until: number;
   );
 }
 
-// a first visit keeps the height of the offer free (two lines on a phone), so the page does not move when it arrives
 const FRAME =
   "flex min-h-[41px] flex-wrap items-center justify-center gap-3 bg-deep px-3.5 py-1.5 text-[13px] font-semibold text-[#fff4cf] max-[561px]:gap-x-2.5 max-[561px]:gap-y-1.5";
 
@@ -51,8 +50,8 @@ export function OfferBar() {
   const { localize } = useLanguage();
   const { config, knownOffer } = useSiteConfig();
   const offer = config ? config.flash : knownOffer;
-  if (offer === undefined && !config) return <div className={`${FRAME} min-h-[54.5px]! max-[561px]:min-h-[82.6px]!`} />;
   const until = endOf(offer);
+  // no place is kept free on a first visit: usually there is no offer
   if (!isRunning(offer)) return <div id="flash" hidden />;
   return <Offer text={`${localize(offer.label)} – ${localize(offer.note)}`} until={until} />;
 }

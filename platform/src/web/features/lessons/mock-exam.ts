@@ -74,11 +74,11 @@ export interface MockContents {
   speaking: SpeakingTask[];
 }
 
-type Closed = { lock?: unknown; kx?: unknown };
+type Closed = { lock?: unknown; kx?: unknown; xt?: unknown };
 const isOpen = (level: string) => (lesson: { lv: string } & Closed) =>
-  lesson.lv === level && !lesson.lock && !lesson.kx;
+  lesson.lv === level && !lesson.lock && !lesson.kx && !lesson.xt;
 
-/** What the exams of a level can use: in a running course only passed lessons, because the server keeps the other answers. */
+/** What the exams of a level can use, without the extra lessons: in a running course only passed lessons, because the server keeps the other answers. */
 export const contentsFor = (level: string, all: MockContents): MockContents => ({
   texts: all.texts.filter(isOpen(level)).filter(({ q }) => q?.some(({ t }) => t === "mc" || t === "rf")),
   dialogues: all.dialogues.filter(isOpen(level)).filter(({ q }) => q?.length > 0),

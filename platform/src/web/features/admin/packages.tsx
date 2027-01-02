@@ -58,6 +58,17 @@ function PackageBox({
     onChange: ({ target }: { target: HTMLInputElement }) =>
       onChange({ [name]: Number(target.value), ...(name === "price_new" && { repriced: true }) }),
   });
+  const abroad = (currency: "USD" | "SAR") => ({
+    "data-k": currency,
+    type: "number",
+    value: entry.prices?.[currency] ?? "",
+    placeholder: "محسوب من سعر مصر",
+    onChange: ({ target }: { target: HTMLInputElement }) => {
+      const { [currency]: _, ...others } = entry.prices ?? {};
+      const price = Number(target.value);
+      onChange({ prices: price > 0 ? { ...others, [currency]: price } : others, repriced: true });
+    },
+  });
   const mark = (name: "highlight" | "coming_soon" | "active") => ({
     "data-k": name,
     checked: name === "active" ? entry.active !== 0 : !!entry[name],
@@ -78,7 +89,9 @@ function PackageBox({
           onChange={({ target }) => onChange({ category: target.value })}
         />
         <Field label="السعر القديم" {...price("price_old")} />
-        <Field label="السعر الجديد" {...price("price_new")} />
+        <Field label="السعر في مصر" {...price("price_new")} />
+        <Field label="السعر بالدولار" {...abroad("USD")} />
+        <Field label="السعر بالريال (السعودية والإمارات)" {...abroad("SAR")} />
         <div>
           <div className="mt-3.5 mb-1.5 text-[14.5px] font-semibold">مدة الوصول</div>
           <b>{entry.coming_soon ? "قريبًا" : `${daysOf(entry.ent?.months || 3)} يوم`}</b>
@@ -100,7 +113,10 @@ function PackageBox({
             {entry.usd ?? "–"} USD · {entry.sar ?? "–"} SAR / AED
           </b>
         )}
-        <span className="text-muted"> · برة مصر (سعر مصر + النسبة. النسبة وسعر الصرف من «متجر الكتب ← الدفع»)</span>
+        <span className="text-muted">
+          {" "}
+          · برة مصر. باقي العملات بتتحسب من سعر الدولار. لو غيّرت سعر مصر راجع الدولار والريال كمان.
+        </span>
         <br />
         {entry.preview?.[language]?.join(" • ")}
       </div>
@@ -169,9 +185,9 @@ export function PackagesPage({ host, start }: { host: AdminHost; start: Package[
     <>
       <h2>الباقات والأسعار</h2>
       <p className="text-muted">
-        اكتب نصوص كل باقة بالعربي، وبعدين بدّل اللغة فوق واكتبها بالإنجليزي والألماني (لو سبتها فاضية بيظهر العربي).
-        الأسعار بالجنيه. خارج مصر السعر بيتحسب لوحده: سعر مصر + النسبة اللي إنت محددها، بعملة البلد في الدول العربية
-        وبالدولار في باقي العالم. الصلاحيات الأساسية بتتولد من الإعدادات، وأي وصف إضافي لا يفتح صلاحيات.
+        اكتب نصوص كل باقة بالعربي، وبعدين بدّل اللغة فوق واكتبها بالإنجليزي والألماني (لو سبتها فاضية بيظهر العربي). كل
+        باقة ليها سعر بالجنيه وسعر بالدولار وسعر بالريال. لو سبت الدولار أو الريال فاضي بيتحسب من سعر مصر. الصلاحيات
+        الأساسية بتتولد من الإعدادات، وأي وصف إضافي لا يفتح صلاحيات.
       </p>
       {languageBar}
       {entries.map((entry, place) => (

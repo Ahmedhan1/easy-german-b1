@@ -439,7 +439,7 @@
     25,
     40
    ],
-   "t": "Ihre Familie besucht Sie nächste Woche. Schreiben Sie Ihrem Chef, Herrn Lang, eine E-Mail: Sie möchten zwei Tage frei nehmen.",
+   "t": "Ihre Familie besucht Sie nächste Woche. Schreiben Sie Ihrem Chef, Herrn Lang, eine E-Mail: Sie möchten zwei Tage freinehmen.",
    "points": [
     "Wer kommt und wann?",
     "Welche Tage möchten Sie frei haben?",
@@ -449,7 +449,7 @@
    "red": [
     "Sehr geehrter Herr Lang,",
     "nächste Woche kommt meine …",
-    "Ich möchte am … und … frei nehmen.",
+    "Ich möchte am … und … freinehmen.",
     "Ist das möglich?",
     "Vielen Dank!",
     "Mit freundlichen Grüßen"
@@ -460,10 +460,10 @@
     "Verb auf Position 2",
     "Gruß und Name am Ende"
    ],
-   "model": "Sehr geehrter Herr Lang,\nnächste Woche kommen meine Eltern aus Marokko. Ich möchte am Donnerstag und Freitag frei nehmen. Ist das möglich? Am Montag bin ich wieder da.\nVielen Dank!\nMit freundlichen Grüßen\nYoussef Amrani",
+   "model": "Sehr geehrter Herr Lang,\nnächste Woche kommen meine Eltern aus Marokko. Ich möchte am Donnerstag und Freitag freinehmen. Ist das möglich? Am Montag bin ich wieder da.\nVielen Dank!\nMit freundlichen Grüßen\nYoussef Amrani",
    "voc": [
     [
-     "frei nehmen",
+     "freinehmen",
      "يأخذ إجازة",
      "to take time off"
     ],
@@ -1653,7 +1653,7 @@
     "Bezug zur Anzeige",
     "Eintritt, Gehalt, Schlussformel"
    ],
-   "model": "Bewerbung als Teamleitung Lager – Ihre Anzeige vom 2. Oktober auf stepstone.de\n\nSehr geehrte Frau Hartmann,\nmit großem Interesse habe ich Ihre Anzeige gelesen. Derzeit bin ich als stellvertretender Schichtleiter bei der Firma Transnord in Bremen tätig. Zu meinen Aufgaben gehören die Einsatzplanung von zwölf Mitarbeitenden, die Kontrolle der Wareneingänge und die Einarbeitung neuer Kollegen.\nIn den letzten zwei Jahren habe ich die Fehlerquote bei der Kommissionierung durch klare Abläufe um fast 30 Prozent gesenkt. Dabei konnte ich unter Beweis stellen, dass ich auch in stressigen Phasen ruhig bleibe und ein Team motivieren kann. Einen Staplerschein sowie gute Kenntnisse in SAP bringe ich mit.\nIch bin überzeugt, dass ich mit meiner Erfahrung gut zu Ihrem wachsenden Unternehmen passe. Ich könnte zum 1. Januar beginnen; meine Gehaltsvorstellung liegt bei 46.000 Euro brutto im Jahr.\nÜber die Einladung zu einem persönlichen Gespräch freue ich mich sehr.\nMit freundlichen Grüßen\nMehmet Aksoy",
+   "model": "Bewerbung als Teamleitung Lager – Ihre Anzeige vom 2. Oktober auf stepstone.de\n\nSehr geehrte Frau Hartmann,\nmit großem Interesse habe ich Ihre Anzeige gelesen. Derzeit bin ich als stellvertretender Schichtleiter bei der Firma Transnord in Bremen tätig. Zu meinen Aufgaben gehören die Einsatzplanung von zwölf Mitarbeitenden, die Kontrolle aller Wareneingänge sowie die sorgfältige Einarbeitung neuer Kollegen.\nIn den letzten zwei Jahren habe ich die Fehlerquote bei der Kommissionierung durch klare Abläufe um fast 30 Prozent gesenkt. Dabei konnte ich unter Beweis stellen, dass ich auch in stressigen Phasen ruhig bleibe und ein Team motivieren kann. Einen Staplerschein sowie gute Kenntnisse in SAP bringe ich mit.\nIch bin überzeugt, dass ich mit meiner Erfahrung gut zu Ihrem wachsenden Unternehmen passe. Ich könnte bereits zum 1. Januar beginnen; meine Gehaltsvorstellung liegt bei 46.000 Euro brutto im Jahr.\nÜber die Einladung zu einem persönlichen Gespräch freue ich mich sehr.\nMit freundlichen Grüßen\nMehmet Aksoy",
    "voc": [
     [
      "das Anschreiben",
@@ -2093,14 +2093,14 @@
     220,
     260
    ],
-   "t": "Eine Umfrage zeigt: 62 % der Befragten lesen Nachrichten hauptsächlich in sozialen Netzwerken, 2015 waren es 25 %. Schreiben Sie für das Forum einer Bildungsplattform einen Beitrag zum Thema „Woher beziehen wir unsere Informationen?“.",
+   "t": "Angenommen, eine Umfrage zeigt (erfundene Zahlen zum Üben): 62 % der Befragten lesen Nachrichten hauptsächlich in sozialen Netzwerken, 2015 waren es 25 %. Schreiben Sie für das Forum einer Bildungsplattform einen Beitrag zum Thema „Woher beziehen wir unsere Informationen?“.",
    "points": [
     "Beschreiben Sie die Entwicklung und mögliche Gründe.",
     "Erläutern Sie die Folgen für die Meinungsbildung.",
     "Vergleichen Sie mit der Situation in Ihrem Land.",
     "Schlagen Sie vor, wie man Medienkompetenz fördern kann."
    ],
-   "ar": "اكتب مشاركة (نحو 230 كلمة) عن استطلاع يُظهر أنّ 62٪ يقرؤون الأخبار عبر وسائل التواصل الاجتماعي: صف التطور وأسبابه المحتملة، وأثره في تكوين الرأي، وقارن ببلدك، واقترح سبلًا لتعزيز الوعي الإعلامي.",
+   "ar": "اكتب مشاركة (نحو 230 كلمة) عن استطلاع (أرقامه متخيَّلة للتدريب) يُظهر أنّ 62٪ يقرؤون الأخبار عبر وسائل التواصل الاجتماعي: صف التطور وأسبابه المحتملة، وأثره في تكوين الرأي، وقارن ببلدك، واقترح سبلًا لتعزيز الوعي الإعلامي.",
    "red": [
     "Aus der Umfrage geht hervor, dass …",
     "Der Anteil hat sich mehr als verdoppelt.",
@@ -2341,6 +2341,478 @@
    "model": "Sehr geehrte Mitglieder des Stadtrats,\n\ndas kürzlich vorgestellte Gutachten empfiehlt, die sechs Stadtteilbibliotheken zu schließen. Die Verfasser argumentieren, die Zahl der Ausleihen gehe zurück, während die Nachfrage nach digitalen Angeboten steige. Eine moderne Zentralbibliothek sei daher wirtschaftlicher.\n\nZu begrüßen ist zweifellos, dass die Stadt in digitale Medien investieren möchte. Längere Öffnungszeiten und ein größeres Angebot an E-Books kämen vielen Berufstätigen entgegen.\n\nUnberücksichtigt bleibt jedoch, dass Bibliotheken längst mehr sind als Orte der Ausleihe. In unserem Stadtteil machen Kinder dort ihre Hausaufgaben, Neuzugewanderte üben Deutsch, und ältere Menschen lassen sich bei Online-Formularen helfen. Insbesondere für diejenigen, die zu Hause weder Ruhe noch einen Computer haben, hätte eine Schließung zur Folge, dass sie den Zugang zu Bildung teilweise verlören. Eine Fahrt ins Zentrum ist für Grundschulkinder allein kaum zumutbar. Für viele ältere Bewohner ginge zudem ein wichtiger Treffpunkt in ihrer unmittelbaren Nachbarschaft verloren.\n\nIch rege daher an, eine abgestufte Lösung zu prüfen: Drei gut besuchte Standorte könnten erhalten und mit digitalen Arbeitsplätzen ausgestattet werden, während die übrigen durch einen Bücherbus ersetzt würden. Zusätzlich sollten die Nutzerinnen und Nutzer befragt werden, bevor eine endgültige Entscheidung fällt.\n\nVor diesem Hintergrund bitte ich Sie, dem Vorschlag in seiner jetzigen Form nicht zuzustimmen.\n\nMit freundlichen Grüßen\nLeila Mansour",
    "lv": "C1",
    "img": "gen/c1-w12.webp"
+  },
+  {
+   "id": "a2-m1",
+   "lv": "A2",
+   "exam": "Sprachmittlung: Arabisch → Deutsch",
+   "xt": 1,
+   "min": 15,
+   "words": [
+    35,
+    55
+   ],
+   "t": "Ihre Freundin Salma spricht noch kein Deutsch. Sie hat Ihnen eine Nachricht geschrieben. Ihre Nachbarin Frau Kern soll sie lesen. Schreiben Sie Frau Kern auf Deutsch, was wichtig ist. Übersetzen Sie nicht Wort für Wort.",
+   "points": [
+    "Salma kann morgen nicht kommen: warum?",
+    "ein neuer Termin",
+    "ihre Bitte"
+   ],
+   "ar": "صديقتك سلمى لا تتكلم الألمانية بعد. انقل أهم ما في رسالتها إلى جارتك السيدة Kern بالألمانية. لا تترجم كلمة بكلمة.",
+   "src": {
+    "ar": "مرحبًا، أنا آسفة جدًا! كنت سأزور السيدة كيرن غدًا لنشرب القهوة، لكن ابني عنده حرارة منذ الليلة الماضية ويجب أن أبقى معه. هل يناسبها يوم الخميس الساعة الرابعة؟ وقل لها من فضلك أن تكتب لي وصفة كعكة التفاح، فقد كانت لذيذة جدًا في المرة الماضية!",
+    "en": "Hi, I'm so sorry! I was going to have coffee with Mrs Kern tomorrow, but my son has had a temperature since last night and I have to stay with him. Would Thursday at four suit her? And please ask her to write down the recipe for her apple cake. It was so good last time!"
+   },
+   "red": [
+    "Salma schreibt, dass …",
+    "Sie kann morgen nicht kommen, weil …",
+    "Passt es Ihnen am … um …?",
+    "Sie möchte gern …",
+    "Viele Grüße"
+   ],
+   "check": [
+    "alle 3 Punkte",
+    "Sie-Form",
+    "weil / dass / aber benutzt",
+    "Gruß am Ende"
+   ],
+   "model": "Liebe Frau Kern,\nSalma schreibt, dass sie morgen leider nicht kommen kann, weil ihr Sohn Fieber hat. Sie muss bei ihm bleiben. Passt es Ihnen am Donnerstag um vier Uhr? Sie möchte auch gern das Rezept für Ihren Apfelkuchen haben. Er hat ihr sehr gut geschmeckt!\nViele Grüße\nKarim",
+   "voc": [
+    [
+     "das Fieber",
+     "الحرارة (المرض)",
+     "temperature, fever"
+    ],
+    [
+     "bei ihm bleiben",
+     "يبقى معه",
+     "to stay with him"
+    ],
+    [
+     "das Rezept",
+     "الوصفة",
+     "recipe"
+    ]
+   ],
+   "img": "gen/a2-w1.webp"
+  },
+  {
+   "id": "a2-m2",
+   "lv": "A2",
+   "exam": "Sprachmittlung: Arabisch → Deutsch",
+   "xt": 1,
+   "min": 15,
+   "words": [
+    35,
+    55
+   ],
+   "t": "Ihr Vater schickt Ihnen eine Nachricht. Die Nachbarn im Haus sollen das auch wissen. Schreiben Sie einen kurzen Zettel auf Deutsch für die Haustür.",
+   "points": [
+    "Was ist am Samstag?",
+    "Was sollen die Nachbarn tun?",
+    "Wen kann man anrufen?"
+   ],
+   "ar": "والدك أرسل لك رسالة. الجيران يجب أن يعرفوا الأمر أيضًا. اكتب ورقة قصيرة بالألمانية لباب المبنى.",
+   "src": {
+    "ar": "يوم السبت سننتقل إلى الشقة الجديدة في الطابق الثالث. الشاحنة ستقف أمام الباب من التاسعة صباحًا حتى الواحدة ظهرًا، وستكون هناك ضوضاء. اطلب من الجيران ألا يتركوا دراجاتهم في المدخل يوم السبت. ومن عنده سؤال يتصل بي. لا تنسَ أن تكتب رقمي: 0123 456789. وهل أكلت اليوم؟",
+    "en": "On Saturday we are moving into the new flat on the third floor. The van will be outside the door from nine in the morning until one, and it will be noisy. Ask the neighbours not to leave their bikes in the entrance on Saturday. Anyone with a question can call me. Don't forget to write my number: 0123 456789. And have you eaten today?"
+   },
+   "red": [
+    "Liebe Nachbarn,",
+    "am Samstag ziehen wir …",
+    "Von … bis … Uhr …",
+    "Bitte stellen Sie …",
+    "Haben Sie Fragen? Rufen Sie … an:"
+   ],
+   "check": [
+    "alle 3 Punkte",
+    "Sie-Form",
+    "Anrede am Anfang",
+    "Gruß und Name am Ende"
+   ],
+   "model": "Liebe Nachbarn,\nam Samstag ziehen wir in den dritten Stock. Von 9 bis 13 Uhr steht ein Lkw vor der Tür, und es ist ein bisschen laut. Bitte stellen Sie am Samstag keine Fahrräder in den Eingang. Haben Sie Fragen? Rufen Sie meinen Vater an: 0123 456789.\nVielen Dank!\nFamilie Haddad",
+   "voc": [
+    [
+     "umziehen",
+     "ينتقل إلى سكن آخر",
+     "to move house"
+    ],
+    [
+     "der Lkw",
+     "الشاحنة",
+     "lorry, van"
+    ],
+    [
+     "der Eingang",
+     "المدخل",
+     "entrance"
+    ]
+   ],
+   "img": "gen/a2-w4.webp"
+  },
+  {
+   "id": "b1-m1",
+   "lv": "B1",
+   "exam": "Sprachmittlung: Arabisch → Deutsch",
+   "xt": 1,
+   "min": 20,
+   "words": [
+    70,
+    100
+   ],
+   "t": "Ihre Mutter hat einen Termin in einer Arztpraxis und spricht wenig Deutsch. Sie schreibt Ihnen. Schreiben Sie für sie eine E-Mail an die Praxis. Wählen Sie aus, was für die Praxis wichtig ist.",
+   "points": [
+    "ihre Beschwerden und seit wann",
+    "Medikament und Allergie",
+    "die Frage zum Termin"
+   ],
+   "ar": "أمك لديها موعد في عيادة ولا تتكلم الألمانية جيدًا. اكتب عنها رسالة إلى العيادة، واختر ما يهم الطبيب فقط.",
+   "src": {
+    "ar": "حبيبي، عندي موعد عند الدكتورة فايس يوم الأربعاء الساعة العاشرة. اكتب لهم من فضلك: منذ أسبوعين أشعر بدوار، خاصة عندما أقوم في الصباح. آخذ حبوب الضغط كل يوم منذ سنة. وعندي حساسية من البنسلين، هذا مهم جدًا! خالتك أيضًا عندها ضغط، لكنها لا تسمع كلام أحد. واسألهم: هل يجب أن آتي دون فطور من أجل تحليل الدم؟ وهل يمكنك أن تدخل معي لتترجم؟",
+    "en": "Darling, I have an appointment with Dr Weiß on Wednesday at ten. Please write to them: for two weeks I have felt dizzy, especially when I get up in the morning. I have been taking blood pressure tablets every day for a year. And I am allergic to penicillin, that is very important! Your aunt has high blood pressure too, but she never listens to anyone. And ask them: do I have to come without breakfast because of the blood test? And can you come in with me to interpret?"
+   },
+   "red": [
+    "Sehr geehrte Damen und Herren,",
+    "ich schreibe für meine Mutter, …",
+    "Seit zwei Wochen …",
+    "Außerdem ist wichtig, dass …",
+    "Könnten Sie uns bitte sagen, ob …?",
+    "Mit freundlichen Grüßen"
+   ],
+   "check": [
+    "alle 3 Punkte, jeder mit 2–3 Sätzen",
+    "formelle Anrede und Gruß",
+    "indirekte Fragen (ob, wann)",
+    "70–100 Wörter"
+   ],
+   "model": "Sehr geehrte Damen und Herren,\nich schreibe für meine Mutter, Frau Amal Haddad. Sie hat am Mittwoch um 10 Uhr einen Termin bei Frau Dr. Weiß.\nSeit zwei Wochen ist ihr oft schwindelig, vor allem morgens beim Aufstehen. Sie nimmt seit einem Jahr täglich Tabletten gegen hohen Blutdruck. Außerdem ist wichtig, dass sie gegen Penicillin allergisch ist.\nKönnten Sie uns bitte sagen, ob sie für die Blutuntersuchung nüchtern kommen muss? Meine Mutter spricht wenig Deutsch. Darf ich mitkommen und übersetzen?\nMit freundlichen Grüßen\nKarim Haddad",
+   "voc": [
+    [
+     "Mir ist schwindelig.",
+     "أشعر بدوار.",
+     "I feel dizzy."
+    ],
+    [
+     "der Blutdruck",
+     "ضغط الدم",
+     "blood pressure"
+    ],
+    [
+     "nüchtern",
+     "على الريق",
+     "on an empty stomach"
+    ],
+    [
+     "allergisch gegen + Akk.",
+     "عنده حساسية من",
+     "allergic to"
+    ]
+   ],
+   "img": "gen/b1-w4.webp"
+  },
+  {
+   "id": "b1-m2",
+   "lv": "B1",
+   "exam": "Sprachmittlung: Arabisch → Deutsch",
+   "xt": 1,
+   "min": 25,
+   "words": [
+    80,
+    100
+   ],
+   "t": "In einem deutschen Forum fragt Jana: „Ich fahre im Sommer zum ersten Mal nach Ägypten. Worauf soll ich achten?“ Ihre Cousine in Kairo hat Ihnen dazu geschrieben. Geben Sie ihre Tipps auf Deutsch weiter.",
+   "points": [
+    "Hitze und Tageszeit",
+    "Kleidung",
+    "Preise und Trinkgeld",
+    "ein Tipp zum Essen"
+   ],
+   "ar": "تسأل Jana في منتدى ألماني عن السفر إلى مصر في الصيف. ابنة خالتك في القاهرة كتبت لك نصائح. انقلها بالألمانية.",
+   "src": {
+    "ar": "قل لها أهلًا وسهلًا! أهم شيء: الحر شديد بعد الظهر، فلتزر الأماكن الأثرية في الصباح الباكر ولتحمل معها ماءً دائمًا. يمكنها أن تلبس ما تريد على الشاطئ، لكن في المساجد تغطي كتفيها وركبتيها. في السوق السعر الأول ليس السعر الأخير، فلتساوم وهي تبتسم. والبقشيش عادي في المطاعم، نحو عشرة بالمئة. ولا تسافر قبل أن تأكل الكشري! أنا أعرف أفضل محل في وسط البلد، لكنه سرّي الصغير.",
+    "en": "Tell her she's very welcome! The main thing: it is extremely hot in the afternoon, so she should visit the ancient sites early in the morning and always carry water. She can wear what she likes on the beach, but in mosques she should cover her shoulders and knees. At the market the first price is not the last, so she should bargain with a smile. Tips are normal in restaurants, about ten per cent. And she must not leave before eating koshari! I know the best place in the city centre, but that's my little secret."
+   },
+   "red": [
+    "Hallo Jana,",
+    "meine Cousine lebt in Kairo und rät dir, …",
+    "Nachmittags ist es …, deshalb …",
+    "In Moscheen solltest du …",
+    "Auf dem Markt …",
+    "Auf jeden Fall musst du …"
+   ],
+   "check": [
+    "alle 4 Punkte",
+    "du-Form",
+    "Konnektoren (z. B. weil, deshalb, zum Beispiel)"
+   ],
+   "model": "Hallo Jana,\nmeine Cousine lebt in Kairo und hat ein paar Tipps für dich. Nachmittags ist es sehr heiß, deshalb solltest du Sehenswürdigkeiten früh am Morgen besuchen und immer Wasser dabeihaben. Am Strand kannst du anziehen, was du willst. In Moscheen solltest du aber Schultern und Knie bedecken.\nAuf dem Markt ist der erste Preis nicht der letzte. Du darfst also freundlich handeln. In Restaurants gibt man ungefähr zehn Prozent Trinkgeld. Und auf jeden Fall musst du Kuschari probieren, ein Gericht aus Reis, Nudeln und Linsen.\nGute Reise!\nMona",
+   "voc": [
+    [
+     "bedecken",
+     "يغطّي",
+     "to cover"
+    ],
+    [
+     "handeln",
+     "يساوم",
+     "to bargain"
+    ],
+    [
+     "das Trinkgeld",
+     "البقشيش",
+     "tip"
+    ],
+    [
+     "die Linse, -n",
+     "العدس",
+     "lentil"
+    ]
+   ],
+   "img": "gen/b1-w2.webp"
+  },
+  {
+   "id": "b2-m1",
+   "lv": "B2",
+   "exam": "Sprachmittlung: Arabisch → Deutsch",
+   "xt": 1,
+   "min": 35,
+   "words": [
+    120,
+    150
+   ],
+   "t": "Sie arbeiten bei einer deutschen Firma für Küchengeräte. Eine Kundin aus Amman hat auf Arabisch geschrieben. Ihre Chefin, Frau Brandt, versteht kein Arabisch. Fassen Sie das Schreiben in einer E-Mail an sie sachlich zusammen und schlagen Sie eine Lösung vor.",
+   "points": [
+    "Wer schreibt und worum geht es?",
+    "Was ist genau passiert?",
+    "Was fordert die Kundin bis wann?",
+    "Ihr Vorschlag"
+   ],
+   "ar": "تعمل في شركة ألمانية لأجهزة المطبخ. زبونة من عمّان كتبت بالعربية. لخّص رسالتها لمديرتك السيدة Brandt بأسلوب محايد واقترح حلًّا.",
+   "src": {
+    "ar": "السادة المحترمون، أنا زبونتكم منذ ست سنوات ولم أتوقع منكم هذا أبدًا! طلبت خلّاطين لمقهاي في الثالث من مارس، رقم الطلب 7714. وصل الطلب متأخرًا ثلاثة أسابيع، وكان أحد الجهازين مكسورًا. كتبت لكم مرتين ولم يردّ عليّ أحد. هل هكذا تعاملون الناس؟ اضطررت إلى استئجار جهاز آخر بثمانين دينارًا لأن المقهى لا يمكن أن يتوقف. أريد جهازًا جديدًا قبل العشرين من أبريل، وأريد أن تدفعوا ثمن الإيجار. وإلا فسأشتري من شركة أخرى، وسأحكي للجميع! رنا القاسم",
+    "en": "Dear Sir or Madam, I have been your customer for six years and would never have expected this of you! On 3 March I ordered two blenders for my café, order number 7714. The delivery arrived three weeks late, and one of the two machines was broken. I wrote to you twice and nobody answered. Is this how you treat people? I had to hire another machine for eighty dinars, because the café cannot stand still. I want a new machine before 20 April, and I want you to pay the hire costs. Otherwise I will buy from another company, and I will tell everybody! Rana al-Qasim"
+   },
+   "red": [
+    "Liebe Frau Brandt,",
+    "Frau al-Qasim aus Amman teilt uns mit, dass …",
+    "Nach ihren Angaben …",
+    "Sie fordert …",
+    "Andernfalls …",
+    "Ich schlage vor, dass wir …"
+   ],
+   "check": [
+    "sachlicher Ton",
+    "alle 4 Punkte",
+    "keine eigene Meinung",
+    "Vorschlag begründet"
+   ],
+   "model": "Liebe Frau Brandt,\neine langjährige Kundin aus Amman, Frau Rana al-Qasim, hat sich über ihre Bestellung Nr. 7714 beschwert. Sie hatte am 3. März zwei Mixer für ihr Café bestellt. Nach ihren Angaben kam die Lieferung drei Wochen zu spät an, und eines der Geräte war defekt. Auf zwei Schreiben habe sie keine Antwort erhalten. Um das Café weiterführen zu können, habe sie für 80 Dinar ein Ersatzgerät gemietet.\nFrau al-Qasim fordert bis zum 20. April ein neues Gerät und die Erstattung der Mietkosten. Andernfalls werde sie künftig bei einer anderen Firma kaufen.\nDa sie seit sechs Jahren bei uns bestellt, schlage ich vor, dass wir uns noch heute entschuldigen, das Gerät per Express schicken und die Mietkosten übernehmen. Die Antwort kann ich gern auf Arabisch schreiben.\nViele Grüße\nSami Nasser",
+   "voc": [
+    [
+     "langjährig",
+     "منذ سنوات طويلة",
+     "long-standing"
+    ],
+    [
+     "das Ersatzgerät",
+     "جهاز بديل",
+     "replacement machine"
+    ],
+    [
+     "die Erstattung",
+     "ردّ المبلغ",
+     "refund"
+    ],
+    [
+     "andernfalls",
+     "وإلا",
+     "otherwise"
+    ]
+   ],
+   "img": "gen/b2-w3.webp"
+  },
+  {
+   "id": "b2-m2",
+   "lv": "B2",
+   "exam": "Sprachmittlung: Arabisch → Deutsch",
+   "xt": 1,
+   "min": 35,
+   "words": [
+    120,
+    150
+   ],
+   "t": "Ihr Deutschkurs sammelt Beiträge zum Thema „Homeoffice in aller Welt“. Eine Freundin hat in ihrer Firma in Tunis eine kleine Umfrage gemacht und Ihnen das Ergebnis geschickt. Stellen Sie es auf Deutsch vor und vergleichen Sie es mit Ihrer Erfahrung.",
+   "points": [
+    "Wer wurde gefragt?",
+    "die wichtigsten Ergebnisse",
+    "die Gründe",
+    "Vergleich mit Ihrer Erfahrung"
+   ],
+   "ar": "مجموعتك تجمع مقالات عن العمل من المنزل في العالم. صديقتك أجرت استطلاعًا صغيرًا في شركتها في تونس. اعرض النتيجة بالألمانية وقارنها بتجربتك.",
+   "src": {
+    "ar": "سألنا أربعين زميلًا وزميلة في شركتنا. ثلاثون منهم يريدون العمل من المنزل يومين في الأسبوع، وستة فقط يريدون ذلك كل يوم، وأربعة لا يريدونه أبدًا. أهم سبب عند الأغلبية هو الطريق: كثيرون يقضون ساعتين يوميًا في الزحام. أما من يرفضون فيقولون إن البيت مليء بالناس ولا توجد غرفة هادئة، وإن الإنترنت ينقطع أحيانًا. وقالت زميلة جملة أعجبتني: «في البيت أعمل أكثر، لكن أضحك أقل.» طبعًا هذا ليس بحثًا علميًا، مجرد سؤال صغير عندنا.",
+    "en": "We asked forty colleagues in our company. Thirty of them want to work from home two days a week, only six want to do so every day, and four never. For most people the main reason is the journey: many spend two hours a day in traffic. Those who are against it say that their home is full of people and there is no quiet room, and that the internet sometimes breaks down. One colleague said something I liked: “At home I work more but laugh less.” Of course this is not a scientific study, just a little question at our place."
+   },
+   "red": [
+    "In einer kleinen Umfrage …",
+    "Drei Viertel der Befragten …",
+    "Der wichtigste Grund ist …",
+    "Wer dagegen ist, nennt …",
+    "Im Vergleich dazu …",
+    "Meiner Erfahrung nach …"
+   ],
+   "check": [
+    "Zahlen korrekt wiedergegeben",
+    "alle 4 Punkte",
+    "Vergleich",
+    "eigene Worte, keine ganzen Sätze kopiert"
+   ],
+   "model": "Eine Freundin hat in ihrer Firma in Tunis vierzig Kolleginnen und Kollegen zum Homeoffice befragt. Die Umfrage ist klein und nicht repräsentativ, aber interessant.\nDrei Viertel der Befragten möchten zwei Tage pro Woche zu Hause arbeiten. Nur sechs Personen wünschen sich das jeden Tag, vier lehnen es ganz ab. Der wichtigste Grund ist der Arbeitsweg, denn viele stehen täglich zwei Stunden im Stau. Wer dagegen ist, nennt zu wenig Ruhe in der Wohnung und Probleme mit dem Internet. Eine Kollegin meint, sie arbeite zu Hause zwar mehr, lache aber weniger.\nIm Vergleich dazu ist mein Arbeitsweg in Deutschland kurz. Trotzdem arbeite ich freitags gern zu Hause, weil ich mich dort besser konzentrieren kann. Das Lachen mit den Kollegen würde mir aber auch fehlen.",
+   "voc": [
+    [
+     "der/die Befragte, -n",
+     "المشارك في الاستطلاع",
+     "respondent"
+    ],
+    [
+     "repräsentativ",
+     "ممثِّل إحصائيًا",
+     "representative"
+    ],
+    [
+     "im Stau stehen",
+     "يعلق في الزحام",
+     "to be stuck in traffic"
+    ],
+    [
+     "ablehnen",
+     "يرفض",
+     "to reject"
+    ]
+   ],
+   "img": "gen/b2-w1.webp"
+  },
+  {
+   "id": "c1-m1",
+   "lv": "C1",
+   "exam": "Sprachmittlung: Arabisch → Deutsch",
+   "xt": 1,
+   "min": 50,
+   "words": [
+    170,
+    210
+   ],
+   "t": "Ihr Team in einer Stadtverwaltung plant ein Projekt zur Anwerbung von Pflegekräften. Sie haben ein arabisches Interview mit der Krankenschwester Huda Salem gefunden. Fassen Sie die Aussagen für Ihre Kolleginnen und Kollegen zusammen, ordnen Sie sie und leiten Sie daraus zwei Empfehlungen ab. Erklären Sie Begriffe, die in Deutschland nicht bekannt sind.",
+   "points": [
+    "Person und Anlass des Interviews",
+    "die Schwierigkeiten, sinnvoll geordnet",
+    "was ihr geholfen hat",
+    "zwei Empfehlungen für das Projekt"
+   ],
+   "ar": "فريقك في إدارة المدينة يخطط لمشروع لجذب الممرضين. وجدتَ مقابلة بالعربية مع الممرضة هدى سالم. لخّص أقوالها لزملائك، ورتّبها، واستخلص توصيتين. اشرح ما لا يعرفه القارئ الألماني.",
+   "src": {
+    "ar": "– كيف كانت السنة الأولى؟\n– بصراحة، صعبة. في القاهرة كنت رئيسة قسم، وهنا بدأت مساعدة لأن شهادتي لم تُعادَل إلا بعد أربعة عشر شهرًا. لم يكن المال ما آلمني، بل أن أحدًا لم يسألني عن رأيي.\n– واللغة؟\n– معي شهادة B2، لكن المرضى يتكلمون لهجة! في الأسبوع الأول قالت لي مريضة شيئًا فابتسمتُ وهززت رأسي، ثم عرفت أنها كانت تشكو من الألم. لم أنسَ ذلك أبدًا.\n– ما الذي ساعدك؟\n– زميلة اسمها أوته. كانت تجلس معي ربع ساعة بعد كل مناوبة، وأسألها عن كل كلمة لم أفهمها. وكذلك الجمعية: نحن نضع مبلغًا كل شهر ويأخذه كل مرة واحد منا. هكذا دفعت رسوم الأوراق دون بنك.\n– وماذا تقولين لمن يريد أن يأتي؟\n– تعال، لكن اسأل قبل السفر: من سيكون أوته الخاصة بك؟",
+    "en": "– How was the first year?\n– Honestly, hard. In Cairo I was head of a ward; here I started as an assistant, because my diploma was only recognised after fourteen months. It wasn't the money that hurt, but that nobody asked for my opinion.\n– And the language?\n– I have a B2 certificate, but the patients speak dialect! In the first week a patient said something to me, and I smiled and nodded. Then I learned that she had been complaining of pain. I have never forgotten it.\n– What helped you?\n– A colleague called Ute. She sat with me for a quarter of an hour after every shift, and I asked her about every word I hadn't understood. And the gam'iyya: we each put in a sum every month, and each time one of us takes it all. That is how I paid the fees for my papers without a bank.\n– And what do you say to people who want to come?\n– Come, but ask before you travel: who will be your Ute?"
+   },
+   "red": [
+    "Anlass dieser Zusammenfassung ist …",
+    "Nach Aussage von Frau Salem …",
+    "Als belastend beschreibt sie …",
+    "Hinzu kommt, dass …",
+    "Hilfreich sei vor allem … gewesen.",
+    "Daraus lassen sich zwei Empfehlungen ableiten: …"
+   ],
+   "check": [
+    "Redewiedergabe (Konjunktiv I, zufolge)",
+    "alle Hauptpunkte",
+    "eigene Worte, keine ganzen Sätze kopiert",
+    "konkrete Vorschläge"
+   ],
+   "model": "Zur Vorbereitung unseres Projekts fasse ich ein Interview mit der ägyptischen Krankenschwester Huda Salem zusammen, die heute in Deutschland arbeitet.\nAls belastend beschreibt Frau Salem vor allem den beruflichen Abstieg: In Kairo habe sie eine Station geleitet, hier jedoch zunächst als Helferin gearbeitet, da ihr Abschluss erst nach vierzehn Monaten anerkannt worden sei. Schwerer als das geringere Gehalt habe gewogen, dass niemand nach ihrer Meinung gefragt habe. Hinzu kam die Sprache. Trotz eines B2-Zertifikats verstand sie den Dialekt der Patienten anfangs nicht und deutete einmal eine Klage über Schmerzen falsch.\nGeholfen habe ihr eine Kollegin, die nach jeder Schicht eine Viertelstunde lang Fragen beantwortete. Die Gebühren für ihre Papiere bezahlte sie über eine „Gamiya“. Das ist ein privater Sparkreis, in den alle monatlich einzahlen und aus dem reihum jeweils ein Mitglied die ganze Summe erhält.\nDaraus lassen sich zwei Empfehlungen ableiten: Erstens sollte jede neue Kraft vom ersten Tag an eine feste Ansprechperson haben, der dafür Arbeitszeit angerechnet wird. Zweitens sollten wir die Kosten der Anerkennung vorstrecken und die Wartezeit für ein Training in Dialekt und Patientengespräch nutzen.\nEin einzelnes Interview ist natürlich kein Beleg, aber ein guter Ausgangspunkt für unsere Befragung.",
+   "voc": [
+    [
+     "der berufliche Abstieg",
+     "التراجع الوظيفي",
+     "step down in one's career"
+    ],
+    [
+     "reihum",
+     "بالدور",
+     "in turn"
+    ],
+    [
+     "vorstrecken",
+     "يدفع مقدمًا عن غيره",
+     "to advance (money)"
+    ],
+    [
+     "die Ansprechperson",
+     "الشخص المسؤول عن الأسئلة",
+     "contact person"
+    ]
+   ],
+   "img": "gen/c1-w4.webp"
+  },
+  {
+   "id": "c1-m2",
+   "lv": "C1",
+   "exam": "Sprachmittlung: Arabisch → Deutsch",
+   "xt": 1,
+   "min": 50,
+   "words": [
+    170,
+    210
+   ],
+   "t": "In Ihrem Kulturverein gibt es Streit über das Sommerfest. Herr Mansour, ein älteres Mitglied, hat Ihnen auf Arabisch geschrieben. Er ist verärgert. Schreiben Sie dem Vorsitzenden, Herrn Lindner, auf Deutsch. Geben Sie das Anliegen so wieder, dass es verstanden wird und niemand das Gesicht verliert, und machen Sie einen Vorschlag.",
+   "points": [
+    "Anlass und Anliegen von Herrn Mansour",
+    "der eigentliche Grund für seinen Ärger",
+    "Verständnis für beide Seiten",
+    "ein Vorschlag für das Gespräch"
+   ],
+   "ar": "في جمعيتكم الثقافية خلاف حول حفل الصيف. السيد منصور، وهو عضو كبير في السن، كتب لك بالعربية وهو غاضب. انقل طلبه إلى رئيس الجمعية السيد Lindner بطريقة تُفهم ولا تحرج أحدًا، واقترح حلًّا.",
+   "src": {
+    "ar": "يا ابني، أكتب لك لأنك تعرف كيف تتكلم معهم. قرأت في البريد أن حفل الصيف سيكون هذا العام دون العشاء المشترك، فقط شطائر من متجر! اثنتا عشرة سنة ونحن نطبخ لهذا الحفل، زوجتي رحمها الله بدأت ذلك. ولم يتصل بي أحد، رسالة من سطرين وانتهى الأمر. أهكذا يُعامَل الكبار؟ يقولون إن السبب قواعد النظافة وأن العمل كثير. طيب، لو سألوني لقلت لهم إن ابنة أخي عندها مطبخ مرخّص. قل للسيد ليندنر إنني لن آتي هذا العام. لا، لا تقلها هكذا. قل له إنني حزين.",
+    "en": "My son, I am writing to you because you know how to talk to them. I read in an e-mail that this year's summer party will be without the shared dinner, just sandwiches from a shop! For twelve years we have cooked for this party; my late wife started it. And nobody called me: a message of two lines and that was that. Is that how you treat older people? They say the reason is hygiene rules and that it is too much work. Well, if they had asked me, I would have told them that my niece has a licensed kitchen. Tell Mr Lindner that I am not coming this year. No, don't put it like that. Tell him that I am sad."
+   },
+   "red": [
+    "Sehr geehrter Herr Lindner,",
+    "ich wende mich an Sie, weil …",
+    "Herrn Mansour geht es weniger um … als um …",
+    "Zugleich ist nachvollziehbar, dass …",
+    "Vielleicht ließe sich …",
+    "Ich wäre gern bereit, …"
+   ],
+   "check": [
+    "Anliegen im ersten Absatz",
+    "Ursache erklärt, nicht gerechtfertigt",
+    "beide Seiten",
+    "höfliche Vorschläge (Konjunktiv II)"
+   ],
+   "model": "Sehr geehrter Herr Lindner,\nich wende mich wegen des Sommerfests an Sie. Herr Mansour hat mir geschrieben, dass ihn die Absage des gemeinsamen Abendessens sehr traurig macht.\nDabei geht es ihm weniger um das Essen selbst als um dessen Bedeutung: Seine verstorbene Frau hat diese Tradition vor zwölf Jahren begonnen. Dass er von der Änderung nur durch eine kurze E-Mail erfahren hat, hat ihn verletzt. Ein Anruf bei älteren Mitgliedern gilt in vielen arabischen Familien als Zeichen des Respekts, und gerade darauf hatte er vermutlich gehofft.\nZugleich ist gut nachvollziehbar, dass der Vorstand die Hygieneregeln einhalten und die Helfer entlasten möchte. Ich bin sicher, dass niemand ihn übergehen wollte.\nVielleicht ließe sich beides verbinden: Die Nichte von Herrn Mansour verfügt über eine zugelassene Küche. Dort könnte zumindest ein Teil der Speisen vorbereitet werden. Wären Sie bereit, ihn in den nächsten Tagen anzurufen und nach seiner Meinung zu fragen? Ich glaube, das würde ihm mehr bedeuten als jedes Ergebnis. Bei dem Gespräch übersetze ich gern, falls es nötig ist.\nMit freundlichen Grüßen\nYoussef Amin",
+   "voc": [
+    [
+     "nachvollziehbar",
+     "مفهوم / يمكن تفهّمه",
+     "understandable"
+    ],
+    [
+     "jemanden übergehen",
+     "يتجاهل شخصًا",
+     "to pass someone over"
+    ],
+    [
+     "entlasten",
+     "يخفّف العبء عن",
+     "to relieve"
+    ],
+    [
+     "zugelassen",
+     "مرخّص",
+     "licensed"
+    ]
+   ],
+   "img": "gen/c1-w2.webp"
   }
  ]
 }

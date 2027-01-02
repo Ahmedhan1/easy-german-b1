@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { AdminHost } from "../../admin/host";
 import { AppButton, AppCard, appInput } from "../../app/ui";
 import { SMALL, Table } from "./kit";
+import { SignInAsks } from "./sign-in-links";
 import { StudentRow } from "./student-row";
 import { type AuditEntry, AuditLog, NewStudent, StudentExport } from "./student-tools";
 import { isOfKind, type Kind, matcher, type StudentList } from "./students";
@@ -78,6 +79,7 @@ export function StudentsPage({ host, start }: { host: AdminHost; start: StudentL
         <b>كود الكتب بيتعمل لوحده</b>. حسابات التجربة: علّم عليها 🧪، وبعدين أرشفها أو امسحها نهائي بزرار 🗑 (للأدمن بس).
       </p>
       {host.may("manage_students") && !archived && <NewStudent host={host} onCreated={refresh} />}
+      {!archived && <SignInAsks host={host} />}
       <AppCard className="mb-2.5 flex flex-wrap items-center gap-2">
         <input
           id="flt"

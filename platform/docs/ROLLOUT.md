@@ -34,7 +34,8 @@ on the working branch, one step after the other. Everything but `check` asks for
    The first time it stops and names the secrets that are missing. Enter them in Cloudflare (Workers, `dabei-platform`, Settings, Variables and Secrets) and start it again:
    - `ADMIN_PASSWORD`: the password of the admin area. Production has none saved in its settings, so without this nobody gets in with the password alone.
    - `TURNSTILE_SECRET`: Cloudflare, Turnstile, "dabei Deutsch", secret key.
-   - `SECRET` is made by the workflow. Cloudflare shows the one of the old site to nobody, so **everybody signs in again once**. No password changes. On 31 December production had 14 accounts.
+   - `SECRET` is made by the workflow. **Nobody signs in again**: for a browser that is signed in at the old site, the new one asks the old one once whose cookie it is, and opens a session of its own
+     ([SIGN_IN.md](../../docs/ops/SIGN_IN.md)). There is nothing to do for it. The step `check` makes sure that the old site answers at `dabeideutsch.pages.dev`.
    - `GEMINI_API_KEY` and `GROQ_API_KEY` only if they are not saved in the admin area under the keys of the language models (production has saved keys there; look before opening).
      Also add `dabei-platform.gymio-lic.workers.dev` to the hostnames of the widget "dabei Deutsch" (Cloudflare, Turnstile): signing in to the admin area and registering need the bot check, and
      on 31 December it was allowed on the present addresses only. Google sign-in works on `dabeideutsch.com` only and cannot be tried here.
@@ -44,7 +45,12 @@ on the working branch, one step after the other. Everything but `check` asks for
    site starts that work, but a Worker cannot reach a route on its own domain ([Cloudflare](https://developers.cloudflare.com/workers/configuration/compatibility-flags/#global-fetch-strictly-public)):
    it would have gone on starting it on the old site. `back` gives it back. Then it loads the corrected articles of the daily reading; articles already published stay as they are. `www` goes on leading to `dabeideutsch.com` by a rule of the domain.
 5. Watch errors, processor time and sign-ins for a day. After ten minutes the row `tick` in `service_state` has a new time.
-6. The recordings need no step of their own: the build asks (`scripts/voice-host.ts`) whether the old site on `dabeideutsch.pages.dev` serves them and
+6. The new packages and prices (`docs/business/PRICING.md`) come with the release, because production has no packages of its own. The prices of the
+   builder and some texts of the start page are rows of the settings: `bun scripts/price-change.ts <folder> <day>` writes `apply.sql` and `rollback.sql`.
+   With the word of the owner, and right after `open`: `wrangler d1 execute dabei --remote --file <folder>/apply.sql`. Without it the builder keeps the
+   prices of 2026 and a package put together costs less than the ready one. The same way `rollback.sql` takes it back. The step `back` above brings
+   the old prices of the packages back by itself, but not the rows: run `rollback.sql` then, too.
+7. The recordings need no step of their own: the build asks (`scripts/voice-host.ts`) whether the old site on `dabeideutsch.pages.dev` serves them and
    then takes them from there. They are static files of Cloudflare Pages: free, without a limit, and no request of the Worker, which saves about half of
    all requests. When that address does not answer, for the build or later for one student, the Worker serves them as before. So the Pages project
    `dabeideutsch` stays deployed, also when it is no longer needed as the way back. The bucket `dabei-media` gets no address of its own: it still holds
@@ -54,7 +60,8 @@ on the working branch, one step after the other. Everything but `check` asks for
 
 The step `back` takes the route away; the old site was there all the time and answers again. No data has to be restored:
 
-- Everybody signs in again once, because the two sites have different values of `SECRET`.
+- Whoever was signed in before the move still is: the new site leaves the old cookie in the browser. Only those who signed in on the new site since then sign in again once, because the two
+  sites have different values of `SECRET`. Links for parents made on the new site have to be made again.
 - `users.pass` is still the reference for passwords. Changes made while the new site was live are in it.
 - The old site does not read the `auth_*` tables. They can stay.
 
@@ -67,7 +74,8 @@ What has been tried:
 - `tests/unit/auth.test.ts`, "the way back to the existing site": a sign-in from the new site is accepted by the existing Worker alone, and so is
   the password after it has been strengthened.
 - `migrations/` on an empty database with the structure of production (31 December): all five files run, and no existing table or index changes.
-- **Not tried:** the route itself. That needs production. Cloudflare describes it as the way to test a move from Pages
+- `tests/unit/old-site.test.ts`: the move and the way back with the real old Worker, two different secrets and one database, for students, children, parents, trainers and the administrator.
+- **Not tried:** the route itself, and the question to the live `dabeideutsch.pages.dev` (the step `check` asks it). That needs production. Cloudflare describes it as the way to test a move from Pages
   ([Migrate from Pages](https://developers.cloudflare.com/workers/static-assets/migration-guides/migrate-from-pages/)).
 - Time Travel restores the database to a minute of the last days. It also undoes everything customers did since, so it is only for damaged data.
 
@@ -86,7 +94,8 @@ Going back: `wrangler rollback 50c7bb97-7520-47ca-b628-9a3831b04d1c --name easyg
 
 ## After a quiet month
 
-1. Set `LEGACY_COOKIES=drop`.
+1. Leave `OLD_SITE` and the Pages project as they are for 180 days after the move: that is how long an old sign-in lasts. Then remove `OLD_SITE`. Removed earlier, or with the Pages project gone,
+   nothing breaks for those who have visited since the move; the others sign in once, and links sent to parents before the move stop working.
 2. Remove the large PDFs from Git, and the media steps from the old release workflow. `/voice` stays, and so does the Pages project: the recordings are
    served from it.
 
